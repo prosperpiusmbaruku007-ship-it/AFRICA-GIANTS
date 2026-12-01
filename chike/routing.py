@@ -2220,6 +2220,19 @@ _OWN_OBLIGATION = re.compile(
     _OWN_OBLIGATION_AFFIRMATIVE + "|" + _OWN_OBLIGATION_NEGATED, re.IGNORECASE)
 
 
+# 2026-12-01 (founder, live demo): the first-person applicability asks that carry no "je" and no own-obligation verb of the older list: "Natakiwa kulipa SDL?", "Nina wajibu wa kulipa SDL?", "tunalipa SDL?". These are NOT added to
+# _OWN_OBLIGATION (shared by every levy statement): the probes found that widening it diverted "Natakiwa kulipa SDL ngapi?" (a how-much ask), "Natakiwa kulipa SDL, na nikichelewa nitatozwa nini?" (a second question whose half
+# would be dropped) and "... kwa wafanyakazi wa nyumbani?" (an unsettled nuance the fact path carries). So they count ONLY as a SHORT, SINGLE, FIGURE-FREE ask: at most 6 words, no comma/semicolon/digit, no how-much / when word.
+# WORD-BOUNDED: "natakiwa kulipa" sits inside the third-person "a-natakiwa kulipa".
+_OWN_FIRST_PERSON_BARE = re.compile(
+    r"(?<![a-z])(?:natakiwa|tunatakiwa)\s+(?:kulipa|kuchangia)(?![a-z])|(?<![a-z])(?:nina|tuna)\s+wajibu\b|(?<![a-z])(?:tunalipa|tunachangia)(?![a-z])")
+_HOW_MUCH_OR_WHEN = re.compile(r"\b(?:ngapi|kiasi|gani|lini|kiwango|asilimia|tarehe|siku)\b")
+
+
+def _is_short_single_ask(ql: str) -> bool:
+    return (len(ql.split()) <= 6 and not re.search(r"[,;\d]", ql) and ql.count("?") <= 1 and not _HOW_MUCH_OR_WHEN.search(ql))
+
+
 def asks_levy_statement(text: str) -> bool:
     """True when a levy question is answerable by a STATEMENT — rate, method, or applicability
     — i.e. by a constant the engine already holds, with no figure from the user.
@@ -2243,7 +2256,8 @@ def asks_levy_statement(text: str) -> bool:
     if _OPTIONALITY_ASK.search(text):
         return True
     # V4 — applicability only where the asker is asking about their own obligation
-    return bool(is_applicability_question(text) and _OWN_OBLIGATION.search(ql))
+    return bool(is_applicability_question(text)
+                and (_OWN_OBLIGATION.search(ql) or (_OWN_FIRST_PERSON_BARE.search(ql) and _is_short_single_ask(ql))))
 
 
 # 2026-11-22 (preliminary Gate 2 control #24): the everyday first-person "am I REQUIRED to pay" form. "lazima kulipa" and "wajibu wa kulipa" were cues; "natakiwa kulipa" was not, so
@@ -2251,6 +2265,12 @@ def asks_levy_statement(text: str) -> bool:
 # "natakiwa kuchangia" sits inside the THIRD-person "a-natakiwa kuchangia" and "i-natakiwa kulipa", and the first draft of this change diverted "Kama mfanyakazi anafikisha miaka 60, je bado anatakiwa kuchangia NSSF?"
 # (a retirement-age question) to the NSSF applicability engine. Money asks still win (asks_applicability's veto).
 _APPLICABILITY_FIRST_PERSON = re.compile(r"(?<![a-z])(?:natakiwa|tunatakiwa)\s+(?:kulipa|kuchangia)(?![a-z])")
+
+
+# 2026-12-01 (founder, live demo): "nalipa SDL?" -- the first-person "do I pay X" with NO "je" -- matched no applicability cue (the cues in _GAP_B are all "je"-anchored because a bare "nalipa" appears in deadline and
+# mechanism facts). The form here is anchored the other way round: the verb, then a NAMED levy, then the question mark ending the message. "nalipa SDL kila mwezi" (a statement) and "nalipa SDL lini?" (a deadline
+# ask, vetoed again by V1) do not match.
+_APPLICABILITY_BARE_PAY = re.compile(r"(?<![a-z])(?:nalipa|tunalipa|nachangia|tunachangia)\s+(?:sdl|nssf|wcf)\s*\?\s*$")
 
 
 def asks_applicability(text: str) -> bool:
@@ -2267,6 +2287,7 @@ def asks_applicability(text: str) -> bool:
         return False
     return (any(cue in ql for cue in _APPLICABILITY_CUES)
             or bool(_APPLICABILITY_FIRST_PERSON.search(ql))
+            or bool(_APPLICABILITY_BARE_PAY.search(ql))
             or bool(_APPLICABILITY_CONCORD.search(ql))
             # ROUTING-GAP-B: the which-of-these and rate-base forms. Both sit behind the
             # money-ask veto above, exactly like every other cue here, so a question that
