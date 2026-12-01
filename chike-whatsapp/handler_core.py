@@ -114,6 +114,10 @@ class Settings:
     # than keeping a GPU warm. 0 DISABLES THE ACK (the kill switch; a reviewer-requested retry uses it).
     slow_ack_after_s: float = 12.0
 
+    # ⚖️ INSTANT CLARIFICATION (founder amendment 2026-12-01; CLAUDE.md). ON by decision; "0/false/no/off" is the kill switch and an unparseable value reads as OFF (parse_instant_clarify).
+    # /health reports the PARSED value.
+    instant_clarify: bool = True
+
     # A PROXY, not a measurement — neither Modal's response nor its Python API tells the
     # handler whether the container was cold. Warm p90 was 9.8s over 48 questions
     # (2026-08-11); cold starts 64s+. The transcript field keeps the word `suspected`.
@@ -581,6 +585,189 @@ def _blank_row(kind, sender, settings, build):
     }
 
 
+# ═══ INSTANT CLARIFICATION (founder amendment, 2026-12-01) ═══════════════════════════════════════════════════════════════════════════════════════════
+# A clarifying question that is a FIXED STRING, written by no model, asserting only a locked fact, is sent at once instead of being held for a reviewer. Everything else is still held.
+# The strings are a CLOSED TABLE: a reply qualifies only by being EXACTLY one of them (so a model sentence appended to it, a changed figure, a second part of a multi-part answer: none can ride
+# along). Dual-file parity: INSTANT_CLARIFICATION_TEXTS must equal chike.clarification.INSTANT_CLARIFICATION_TEXTS (tests/test_instant_clarification.py asserts it).
+INSTANT_CLARIFICATION_TEXTS = frozenset({
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+})
+INSTANT_CLARIFICATION_PATHS = frozenset({"engine:sdl:ask"})
+
+
+def parse_instant_clarify(v):
+    """Unset -> True (approved ON). "1/true/yes/on" -> True. "0/false/no/off" -> False. ANYTHING ELSE (a typo) -> False: a widening feature must fail closed."""
+    if v is None or str(v).strip() == "":
+        return True
+    return str(v).strip().lower() in ("1", "true", "yes", "on")
+
+
+def instant_clarification_verdict(reply, path, model_calls, guards, enabled=True):
+    """(send_now: bool, reason). PURE. Every limb must hold and every missing/odd value fails CLOSED:
+    enabled; the reply is EXACTLY a table string; the path is exactly an allowlisted clarification route (not a multi-part `a+b`); model_calls is an explicit int 0 (not None, not bool);
+    guards is an explicit EMPTY list (None = unknown = no)."""
+    if not enabled:
+        return False, "disabled"
+    if not isinstance(reply, str) or reply.strip() not in INSTANT_CLARIFICATION_TEXTS:
+        return False, "not a table string"
+    if path not in INSTANT_CLARIFICATION_PATHS:
+        return False, "route not allowlisted"
+    if isinstance(model_calls, bool) or not isinstance(model_calls, int) or model_calls != 0:
+        return False, "model was called or the count is unknown"
+    if not isinstance(guards, (list, tuple)) or len(guards) != 0:
+        return False, "a guard fired or guards unknown"
+    return True, "ok"
+
+
+# ═══ CLARIFICATION MEMORY (founder-approved, 2026-12-01) ══════════════════════════════════════════════════════════════════════════════════════════════
+# When Chike asks a clarifying question, the NEXT message from that sender may be only the answer ("6"). Without memory it was a new question with no context (live 2026-11-30).
+# A short-lived slot per sender records the ORIGINAL question and WHAT is missing; a reply that fills it completes the ORIGINAL question (original wording + the filled value) through the
+# normal path. Anything unrelated clears the slot. Two kinds only -- `count` (employee headcount) and `amount` (the generic "niambie mshahara" ask) -- recognised from the EXACT copy
+# of the question we sent, never inferred: a "which period?" or residency ask gets no slot, so a bare number can never be poured into a question that did not ask for one.
+CLARIFY_SLOT_TTL_S = 30 * 60.0
+_SLOT_COUNT_ASK = "niambie una wafanyakazi wangapi"
+_SLOT_COUNT_ASK2_TAIL = "niambie idadi ya wafanyakazi walio kwenye orodha ya mishahara."
+# MUST equal chike.clarification.PAYROLL_AMOUNT (parity test).
+SLOT_PAYROLL_AMOUNT = (
+    "Ili nikuhesabie makato ya mshahara (kama PAYE, NSSF, SDL) kwa usahihi, nahitaji "
+    "kiasi cha mshahara au jumla ya mishahara kwa mwezi. Tafadhali niambie mshahara ni "
+    "shilingi ngapi, kisha nitakuletea hesabu kamili."
+)
+
+
+def slot_kind_for_reply(reply):
+    """'count' | 'amount' | None -- from the exact copy of the clarification we sent."""
+    if not isinstance(reply, str):
+        return None
+    r = reply.strip()
+    if r.startswith("Ili nijue kama SDL inakuhusu,") and _SLOT_COUNT_ASK in r:
+        return "count"
+    if r.startswith("Ili nihesabu ") and r.endswith(_SLOT_COUNT_ASK2_TAIL) and "\n" not in r:
+        return "count"
+    if r.startswith(SLOT_PAYROLL_AMOUNT):
+        return "amount"
+    return None
+
+
+def make_slot(question, reply, now_ts):
+    """The slot to store after a clarification, or None. `question` is the text that produced the clarification (the completed text if this was itself a completion)."""
+    kind = slot_kind_for_reply(reply)
+    if kind is None or not isinstance(question, str) or not question.strip():
+        return None
+    return {"kind": kind, "question": question.strip()[:1500], "asked_at": float(now_ts)}
+
+
+def slot_fresh(slot, now_ts, ttl_s=CLARIFY_SLOT_TTL_S):
+    try:
+        return isinstance(slot, dict) and 0 <= float(now_ts) - float(slot["asked_at"]) <= ttl_s
+    except Exception:                                                         # noqa: BLE001
+        return False
+
+
+_SLOT_ONES = {"moja": 1, "mmoja": 1, "mbili": 2, "wawili": 2, "tatu": 3, "watatu": 3, "nne": 4, "wanne": 4, "tano": 5, "watano": 5,
+              "sita": 6, "saba": 7, "nane": 8, "tisa": 9}
+_SLOT_TENS = {"kumi": 10, "ishirini": 20, "thelathini": 30, "arobaini": 40, "hamsini": 50}
+_SLOT_NOUNS = r"wafanyakazi|wafanyakayi|wafanyakaz|wafanyikazi|wafanya\s+kazi|waajiriwa|watu|staff|employees|employee"
+_SLOT_COPULA = r"tuko|tupo|tuna|nina|nna|wapo|wako|ni"
+_SLOT_FILLER = frozenset({"ni", "tuko", "tupo", "tuna", "nina", "nna", "wapo", "wako", "tu", "pekee", "hivi", "sasa", "wangu", "wetu", "wafanyakazi", "wafanyakayi",
+                          "wafanyakaz", "wafanyikazi", "wafanya", "kazi", "waajiriwa", "watu", "staff", "employees", "employee", "ndio", "ndiyo", "kabisa"})
+
+
+def _spelled_value(tokens):
+    """tokens like ['sita'] / ['kumi','na','mbili'] / ['ishirini'] -> int, else None."""
+    if len(tokens) == 1:
+        t = tokens[0]
+        return _SLOT_ONES.get(t) or _SLOT_TENS.get(t)
+    if len(tokens) == 3 and tokens[1] == "na" and tokens[0] in _SLOT_TENS and tokens[2] in _SLOT_ONES:
+        return _SLOT_TENS[tokens[0]] + _SLOT_ONES[tokens[2]]
+    return None
+
+
+def _count_from_short_reply(text):
+    """The headcount in a message that is NOTHING BUT a count ("6", "ni 6", "sita", "tuko 12", "wafanyakazi 6", "kumi na mbili", "sina wafanyakazi"), else None. 0 = an explicit none."""
+    t = re.sub(r"[.!,;:]+", " ", text.lower()).strip()
+    toks = t.split()
+    if not toks or len(toks) > 6:
+        return None
+    if set(toks) <= {"sina", "hakuna", "kabisa", "wafanyakazi", "wafanyakayi", "wafanyikazi", "waajiriwa", "watu"} and ("sina" in toks or "hakuna" in toks):
+        return 0
+    rest = [x for x in toks if x not in _SLOT_FILLER]
+    if len(rest) == 1 and re.fullmatch(r"\d{1,4}", rest[0]):
+        return int(rest[0])
+    v = _spelled_value(rest)
+    return int(v) if v else None
+
+
+_SLOT_COUNT_IN_TEXT = re.compile(
+    rf"\b(?:{_SLOT_COPULA})\s+(?:(?:{_SLOT_NOUNS})\s+)?(\d{{1,4}})\b|\b(?:{_SLOT_NOUNS})\s+(\d{{1,4}})\b|\b(\d{{1,4}})\s+(?:{_SLOT_NOUNS})\b")
+
+
+_SLOT_BARE_INT = re.compile(r"(?<![\d,.])\d{1,4}(?!\d|,\d|\.\d)")
+
+
+def _count_in_longer_reply(text):
+    """A headcount stated INSIDE a longer, non-question reply ('tuko 12, mshahara jumla 8,000,000'): the digit form only, and only when exactly one distinct count is stated."""
+    if "?" in text or len(text) > 160:
+        return None
+    hits = {int(next(g for g in m if g)) for m in _SLOT_COUNT_IN_TEXT.findall(text.lower())}
+    if len(hits) != 1:
+        return None
+    # any OTHER standalone small number ("tuko 6 na 8 hapa") makes the headcount ambiguous; money (8,000,000) and the stated count itself are not "other"
+    others = {int(x) for x in _SLOT_BARE_INT.findall(text)} - hits
+    return hits.pop() if not others else None
+
+
+_SLOT_AMOUNT_RE = re.compile(r"(?<![\d,.])(\d{1,3}(?:,\d{3})+|\d+)(?![\d,]|\.\d)")
+_SLOT_MULT = {"elfu": 1_000, "laki": 100_000, "milioni": 1_000_000}
+_SLOT_MIN_AMOUNT = 10_000
+_SLOT_AMOUNT_WORDS = re.compile(r"\b(?:tzs|tsh|sh|shilingi|ni|ya|kwa|mwezi|mshahara|wangu|wake)\b|/=|[=:]")
+
+
+def _amount_from_short_reply(text):
+    """The money figure in a message that is only an amount ("800000", "800,000", "TZS 800,000", "laki nane", "milioni 2"), else None. Anything ambiguous (1,500 / 1.500 / 800k / two
+    figures / below 10,000, which is not a plausible monthly wage) is NOT a fill: the slot clears and the normal path asks again."""
+    low = text.lower().strip()
+    if "?" in low or len(low.split()) > 8:
+        return None
+    m = re.fullmatch(r"(?:(?:tzs|sh|shilingi|tsh)\s*)?(elfu|laki|milioni)\s+(\d{1,3}|" + "|".join(_SLOT_ONES) + r"|kumi)[.!]?", low)
+    if m:
+        n = int(m.group(2)) if m.group(2).isdigit() else (_SLOT_ONES.get(m.group(2)) or 10)
+        v = _SLOT_MULT[m.group(1)] * n
+        return v if v >= _SLOT_MIN_AMOUNT else None
+    cleaned = _SLOT_AMOUNT_WORDS.sub(" ", low)
+    nums = _SLOT_AMOUNT_RE.findall(cleaned)
+    leftover = _SLOT_AMOUNT_RE.sub(" ", cleaned)
+    if len(nums) != 1 or re.search(r"[a-z]", leftover):
+        return None
+    if "," in nums[0] and not re.fullmatch(r"\d{1,3}(?:,\d{3})+", nums[0]):
+        return None
+    v = int(nums[0].replace(",", ""))
+    return v if v >= _SLOT_MIN_AMOUNT else None
+
+
+def complete_slot(slot, text):
+    """The COMPLETED question (original wording + the filled value) if `text` fills the slot, else None (= unrelated: the caller clears the slot and answers `text` normally).
+    PURE. A count completes as 'Nina wafanyakazi N.' for a bare reply, or the user's OWN words appended verbatim when the count sits inside a longer non-question message."""
+    if not isinstance(slot, dict) or not isinstance(text, str) or not text.strip():
+        return None
+    q = str(slot.get("question") or "").strip()
+    if not q:
+        return None
+    if slot.get("kind") == "count":
+        n = _count_from_short_reply(text)
+        if n is not None:
+            return f"{q} " + ("Sina wafanyakazi." if n == 0 else f"Nina wafanyakazi {n}.")
+        if _count_in_longer_reply(text) is not None:
+            return f"{q} {text.strip()}"
+        return None
+    if slot.get("kind") == "amount":
+        v = _amount_from_short_reply(text)
+        if v is not None:
+            return f"{q} Mshahara kwa mwezi ni TZS {v:,}."
+        return None
+    return None
+
+
 async def deliver(sender, text, ask, send_once, settings, build="dev",
                   hold_reply=None):
     """Answer one question. MUST NOT RAISE.
@@ -672,7 +859,19 @@ async def deliver(sender, text, ask, send_once, settings, build="dev",
         # must NOT silently fall back to sending: that is the failure direction that
         # breaks the founder's R7 condition while looking like it works, so it is recorded
         # as a handler bug and the answer is withheld.
-        if settings.supervised and hold_reply is None:
+        # ⚖️ INSTANT CLARIFICATION (founder amendment 2026-12-01): a closed-table, model-free, guard-free clarification is SENT, not held. Every limb is in instant_clarification_verdict and
+        # fails closed; the path/model_calls/guards come from the model result, and a missing one means "not eligible".
+        instant = False
+        if settings.supervised and hold_reply is not None and error_class is None and not row.get("fallback") and isinstance(result, dict):
+            instant, instant_reason = instant_clarification_verdict(reply, result.get("path"), result.get("model_calls"), result.get("guards"), enabled=settings.instant_clarify)
+            row["instant_clarification_verdict"] = instant_reason
+        if instant:
+            row["supervision"] = "instant_clarification"
+            ok, send_error = await send_with_retry(send_once, sender, reply, settings)
+            row["send_ok"] = ok
+            row["send_error"] = send_error
+            row["send_state"] = send_state(ok, send_error)
+        elif settings.supervised and hold_reply is None:
             row["supervision"] = "misconfigured"
             row["error_class"] = row["error_class"] or "handler_bug"
             row["error_detail"] = ("supervised=True with no hold_reply — the answer was "
@@ -1389,7 +1588,9 @@ def summarize_answer_paths(rows, include_test=False, test_hashes=()):
     test = [r for r in rows if _is_test_item(r, test_hashes)]          # the ONE definition of a test item (the structural guard forbids a second reader of test_sender)
     live = rows if include_test else [r for r in rows if not _is_test_item(r, test_hashes)]
     out = {"n": len(live), "excluded_test": 0 if include_test else len(test), "untraced": 0, "by_class": {}, "by_route": {},
-           "model_free": 0, "model_called": 0, "model_calls_unknown": 0, "guard_fired": 0}
+           "model_free": 0, "model_called": 0, "model_calls_unknown": 0, "guard_fired": 0,
+           # INSTANT CLARIFICATIONS SENT without a reviewer (founder amendment 2026-12-01): counted from the row's `supervision`, a SEPARATE event from the answer path, never netted out.
+           "instant_clarification_sent": sum(1 for r in live if r.get("supervision") == "instant_clarification")}
     for r in live:
         t = r.get("answer_trace")
         if not isinstance(t, dict):
@@ -3454,7 +3655,7 @@ def futa_purge(stores, hashes, digits, ledger_hashes=()):
     needles = _futa_needles(hashes, digits)
     canon = canonical_tz_digits(digits)
     digs = canon if len(canon) >= 9 else None
-    counts = {name: 0 for name in ("transcripts", "review", "pending_rows", "disclosures", "daily", "inflight", "autosend", "bridge_ledger", "futa_pending", "aliases", "ledger_index")}
+    counts = {name: 0 for name in ("transcripts", "review", "pending_rows", "disclosures", "daily", "inflight", "autosend", "bridge_ledger", "futa_pending", "aliases", "ledger_index", "clarify_slots")}
     if not needles:
         return counts
     tkeys, rids = set(), set()
@@ -3496,6 +3697,10 @@ def futa_purge(stores, hashes, digits, ledger_hashes=()):
         if k in hs:
             stores["futa_pending"].pop(k, None)
             counts["futa_pending"] += 1
+    for k in list((stores.get("clarify_slots") or {}).keys()):          # the pending-clarification slot: keyed by the sender hash, holds the person's own words
+        if k in hs:
+            stores["clarify_slots"].pop(k, None)
+            counts["clarify_slots"] += 1
     for k in list((stores.get("aliases") or {}).keys()):                 # the recorded LID <-> phone pairs (salted hashes only): either end
         if any(part in hs for part in str(k).split(":")):
             stores["aliases"].pop(k, None)

@@ -248,6 +248,9 @@ LEDGER_INDEX = modal.Dict.from_name("chike-ledger-index-kv", create_if_missing=T
 # REPLY-TO-APPROVE (founder amendment, 2026-11-28): WhatsApp message id of every reviewer CARD we push -> {review_id, reviewer, draft_sha, ts}. A quoted "TUMA" is mapped back to ONE draft through this and nothing else;
 # an id not in here is "unknown card" and approves nothing. Holds reviewer numbers (roster, not participants) and review ids only; pruned after 14 days by the archive run.
 REVIEW_PUSHES = modal.Dict.from_name("chike-review-pushes-kv", create_if_missing=True)
+# CLARIFICATION MEMORY (founder-approved 2026-12-01): one key per sender hash -> {kind, question, asked_at}. Holds the person's own question text, so FUTA deletes it (futa_purge `clarify_slots`).
+# Never appended to: a single put/pop per sender, no read-modify-write across an await.
+CLARIFY_SLOTS = modal.Dict.from_name("chike-clarify-slots-kv", create_if_missing=True)
 # BRIDGE_SEND_TOKEN is the only key used from it; attached here so no one has to copy a token
 # between secrets by hand.
 BRIDGE_SECRET = modal.Secret.from_name("chike-bridge")
@@ -266,6 +269,7 @@ def _settings():
         max_renotifies=int(os.environ.get("MAX_RENOTIFIES", "1") or 1),
         digest_min_wait_s=_core().parse_digest_min_wait(os.environ.get("DIGEST_MIN_WAIT_S")),
         slow_ack_after_s=float(os.environ.get("SLOW_ACK_AFTER_S", "12")),
+        instant_clarify=_core().parse_instant_clarify(os.environ.get("INSTANT_CLARIFY")),
         cold_start_suspected_s=float(os.environ.get("COLD_START_SUSPECTED_S", "30")),
         send_attempts=int(os.environ.get("SEND_ATTEMPTS", "2")),
         sender_salt=os.environ.get("SENDER_SALT", ""),
@@ -407,6 +411,22 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     elif await _daily_limit_gate(sender, settings):                     # item C: a reviewer-requested retry never counts against the participant
         return {"fallback": False, "error_class": None, "supervision": None, "daily_limit": True}
 
+    # CLARIFICATION MEMORY: a reply that fills the pending slot is answered AS the original question plus the filled value. The stored row keeps what the person actually typed.
+    import time as _time
+    _sh = core.sender_ids(sender, settings.sender_salt)[0]
+    _completed = {"text": None, "kind": None, "cleared": False}
+    if not retry_of:
+        try:
+            _slot = CLARIFY_SLOTS.get(_sh)
+            if _slot is not None:
+                CLARIFY_SLOTS.pop(_sh, None)                              # consumed OR cleared either way: one slot, used once
+                if core.slot_fresh(_slot, _time.time()):
+                    _completed["text"] = core.complete_slot(_slot, text)
+                    _completed["kind"] = _slot.get("kind") if _completed["text"] else None
+                _completed["cleared"] = _completed["text"] is None
+        except Exception as e:                                           # noqa: BLE001
+            print(f"[slot] read failed ({type(e).__name__}); answering the message as a new question")
+
     async def ask(message):
         out = await ChikeModel().run.remote.aio(message)
         _note_model_touch()                      # the container was just used: a greeting in the next 5 minutes needs no warm-up
@@ -492,12 +512,24 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     if settings.disclosure_enabled and not retry_of:
         disclosure = await _ensure_disclosure(sender, settings, alias=sender_lid)
     row = await core.deliver(
-        sender, text, ask_capturing,      # ALWAYS capturing (2026-11-25): the answer-path log needs path / model_calls / guards in every mode
+        sender, (_completed["text"] or text), ask_capturing,      # the COMPLETED question when a slot was filled, so the reviewer card shows the context, not a bare "6"      # ALWAYS capturing (2026-11-25): the answer-path log needs path / model_calls / guards in every mode
         _send_once, settings, BUILD,
         hold_reply=_hold_for_review if settings.supervised else None)
     if retry_of:
         row["retry_of"] = retry_of
     row.update(disclosure)
+    if _completed["text"]:
+        row["typed"] = text                                              # what the person actually sent (the row's `question` is the completed text)
+    row["slot_completed"] = _completed["kind"]                          # 'count' | 'amount' | None: the kind only, never the text
+    row["slot_cleared"] = _completed["cleared"]
+    if not retry_of and not row.get("fallback") and row.get("error_class") is None:
+        try:                                                              # a clarification we just asked may be answered by the next message (30 min)
+            _new_slot = core.make_slot(_completed["text"] or text, row.get("reply"), _time.time())
+            if _new_slot is not None:
+                CLARIFY_SLOTS.put(_sh, _new_slot)
+                row["slot_set"] = _new_slot["kind"]
+        except Exception as e:                                           # noqa: BLE001
+            print(f"[slot] write failed ({type(e).__name__})")
     row["answer_path"] = captured.get("path")
     row["answer_trace"] = core.answer_trace_record(captured.get("path"), captured.get("model_calls"), captured.get("guards"), row.get("fallback"), row.get("error_class"))
     _record_model_outcome(row)
@@ -512,6 +544,15 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
 # precede) that asks the GPU app to start a container by SPAWNING a cheap existing method. No user content is sent, no output is used, and every failure is swallowed: a warm-up can never
 # cost a participant their greeting. The model-touch stamp (written after every real model call and at every warm-up) is what makes it idempotent: a container used in the last 5 minutes is warm.
 _PREWARM_TOUCH_KEY = "prewarm:last_touch"
+
+
+def _health_instant_clarify():
+    """The PARSED flag (never the raw env) plus the raw value, or None when it cannot be determined. A typo reads as OFF (fail closed) and is visible here as raw != parsed."""
+    raw = os.environ.get("INSTANT_CLARIFY")
+    try:
+        return {"instant_clarify": _settings().instant_clarify, "raw_env": raw}
+    except Exception as e:                                           # noqa: BLE001
+        return {"instant_clarify": None, "raw_env": raw, "error": f"{type(e).__name__}: {e}"}
 
 
 def _health_prewarm():
@@ -2463,7 +2504,8 @@ def run_archive():
 def _futa_stores():
     """Every hot store that can hold a participant's records, by the names handler_core.futa_purge expects."""
     return {"transcripts": TRANSCRIPTS, "review": REVIEW_QUEUE, "pending_rows": PENDING_ROWS, "disclosures": DISCLOSURES, "daily": DAILY_LIMIT,
-            "inflight": INFLIGHT, "autosend": AUTOSEND, "bridge_ledger": BRIDGE_LEDGER, "futa_pending": FUTA_PENDING, "aliases": IDENTITY_ALIASES, "ledger_index": LEDGER_INDEX}
+            "inflight": INFLIGHT, "autosend": AUTOSEND, "bridge_ledger": BRIDGE_LEDGER, "futa_pending": FUTA_PENDING, "aliases": IDENTITY_ALIASES, "ledger_index": LEDGER_INDEX,
+            "clarify_slots": CLARIFY_SLOTS}
 
 
 def _record_alias(sender, sender_lid):
@@ -3243,6 +3285,7 @@ def health():
         "review_timeout": _review_timeout_health(),
         "slow_ack_after_s": float(os.environ.get("SLOW_ACK_AFTER_S", "12")),
         "prewarm": _health_prewarm(),
+        "instant_clarify": _health_instant_clarify(),
         # Reported so the live check can prove WHICH ack timing is serving. R16: a
         # config-only change has no code diff to remind you a deploy happened, and a
         # warm container will happily keep the old value.

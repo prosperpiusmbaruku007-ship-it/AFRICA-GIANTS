@@ -29,6 +29,7 @@ def render(s):
     for k, v in sorted(s["by_class"].items(), key=lambda kv: -kv[1]):
         lines.append(f"  {k:<16}{v:>5}  {100 * v / max(1, s['n'] - s['untraced']):5.1f}%")
     lines.append("routes: " + (", ".join(f"{k}={v}" for k, v in sorted(s["by_route"].items(), key=lambda kv: -kv[1])) or "-"))
+    lines.append(f"instant clarifications sent without a reviewer: {s.get('instant_clarification_sent', 0)}")
     lines.append(f"model-free {s['model_free']} | model called {s['model_called']} | calls unknown {s['model_calls_unknown']} | guard fired {s['guard_fired']}")
     return "\n".join(lines)
 
