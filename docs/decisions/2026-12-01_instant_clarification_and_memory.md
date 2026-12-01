@@ -25,8 +25,15 @@
 
 ## Limits stated plainly
 - **Slot kinds are two: `count` and `amount`**, recognised from the EXACT copy of the question we sent. Residency, period ("per day?"), sector and the like get no slot (a bare number does not answer them): the next message is treated normally.
-- **A slot is created when the clarification is drafted, not when it is delivered.** The SDL count question is instant, so the two coincide. An `amount` question is held for review; a participant answering after the reviewer's median delay (~12 min) is inside
-  the 30-minute window, one answering after the p90 (~84 min) is not. A reviewer who edits the question text does not change the slot kind.
-- **Without a figure or an explicit SDL-applicability ask, "natakiwa kulipa sdl" still routes `none` (fact path)** (routing needs a number or an ask); not changed here.
 - **No ack is sent for an instant clarification that arrives inside 12 s.** On a cold start the ack ladder (12 s) still fires before the clarification: a model-free answer is still computed on the GPU container.
 - Reviewer cards for a completed slot show the COMPLETED question; `typed` holds what the person actually sent.
+
+## Follow-ups approved with the push (founder, 2026-12-01)
+1. **Routing gap closed:** "Natakiwa kulipa SDL?", "nalipa SDL?", "Nina wajibu wa kulipa SDL?", "tunalipa SDL?" now reach `engine:sdl:ask` (the instant clarification). **The first draft was wrong and the corpus sweep could not see it (R17):** adding the forms to the shared
+   `_OWN_OBLIGATION` list diverted "Natakiwa kulipa SDL ngapi?" (a how-much ask), "Natakiwa kulipa SDL, na nikichelewa nitatozwa nini?" (a second question whose half would be dropped) and "... kwa wafanyakazi wa nyumbani?" (an unsettled nuance the fact path carries).
+   The forms now count only as a SHORT SINGLE FIGURE-FREE ask (<= 6 words, no comma/semicolon/digit, no how-much/when word) and are word-bounded against the third person ("anatakiwa kulipa"). Corpus sweep (`eval/results/sweep_routing_bare_applicability_2026_12_01.json`, 2,707
+   questions, before = the previous commit): **2 diversions, both read**: `Je, nalipa NSSF?` -> the NSSF applicability statement ("Ndiyo. NSSF haina kizingiti ...", correct, same as the comma-less form that already routed) and `Wafanyakazi wa muda (part-time) 4 na wa kudumu 8 — nalipa SDL?` -> the instant
+   headcount question (two stated groups are never summed, existing never-guess; it now asks, and the reply "12" completes it). 23 authored probes (`tests/test_routing_bare_applicability.py`), 9 plants caught.
+2. **Slot clock starts at DELIVERY:** an instant send stores the slot delivered; a HELD clarification is stored UNDELIVERED (not fillable, not consumed by an unrelated message, dropped after 24 h) and the 30 minutes start when the reviewer's approval is SENT (`_slot_after_review_send`,
+   in `_decide_and_send`, the one place both the page and a TUMA reply go through); a reviewer edit that no longer asks the same thing drops the slot.
+3. **Variant spelling and number words confirmed** end to end and as slot replies: wafanyikazi, sita, kumi, kumi na mbili, ishirini (`tests/test_clarification_slot.py`); no code change was needed.
