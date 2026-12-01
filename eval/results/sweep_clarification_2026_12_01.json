@@ -1,0 +1,762 @@
+{
+ "_what": "2026-12-01 sweep for the clarification work (B headcount nouns, C deterministic-only count, D SDL rate line) over EVERY corpus question, BEFORE vs AFTER.",
+ "questions_swept": 2707,
+ "moved": 34,
+ "by_kind": {
+  "C": 21,
+  "D": 12,
+  "BC": 1
+ },
+ "unexpected": 0,
+ "moved_rows": [
+  {
+   "kind": "C",
+   "question": "nina wafanyakazi 15 je SDL inanihusu",
+   "count": [
+    15,
+    15
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 15 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 15 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "D",
+   "question": "nina wafanyakazi 6 tu je SDL inanihusu",
+   "count": [
+    6,
+    6
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Hapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi.",
+   "text_after": "Hapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "nina vibarua 12 kwenye kiwanda changu je ile tozo ya mafunzo inanihusu",
+   "count": [
+    12,
+    12
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "nimeongeza watu sasa tuko kumi na mmoja je ile ya mafunzo inanianza lini",
+   "count": [
+    11,
+    11
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 11 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 11 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "nimenunua mashine za kiwanda za milioni 50 na nina wafanyakazi 12 hiyo ya mafunzo nitalipa asilimia tatu na nusu ya nini",
+   "count": [
+    12,
+    12
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "BC",
+   "question": "boss nina staff 25 total payroll ni milioni 15 kwa mwezi hiyo SDL yangu ni ngapi",
+   "count": [
+    null,
+    25
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl:ask",
+    "engine:sdl"
+   ],
+   "calls": [
+    1,
+    2
+   ],
+   "text_before": "Ili nihesabu SDL, niambie kama kiasi ni kwa kila mfanyakazi au ni jumla ya wote, pamoja na idadi ya wafanyakazi.",
+   "text_after": "SDL = 3.5% × TZS 15,000,000 = TZS 525,000"
+  },
+  {
+   "kind": "D",
+   "question": "tuko na watu 9 tu mishahara milioni 4 kwa mwezi nilipe nini kati ya ile ya mafunzo ya fidia na ya uzeeni",
+   "count": [
+    9,
+    9
+   ],
+   "intent": [
+    "nssf",
+    "nssf"
+   ],
+   "path": [
+    "engine:nssf+engine:sdl+engine:wcf",
+    "engine:nssf+engine:sdl+engine:wcf"
+   ],
+   "calls": [
+    4,
+    3
+   ],
+   "text_before": "Ndiyo. NSSF haina kizingiti cha idadi ya wafanyakazi — inahusu mwajiri kutoka mfanyakazi wa kwanza. NSSF ni asilimia 20 ya mshahara ghafi (10% mwajiri + 10% mfanyakazi).\n\nHapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi.\n\nNdiyo. WCF inahusu waajiri wote kutoka mfanyakazi wa kwanza — hakuna kizingiti cha idadi ya wafanyakazi. WCF ni asilimia ",
+   "text_after": "Ndiyo. NSSF haina kizingiti cha idadi ya wafanyakazi — inahusu mwajiri kutoka mfanyakazi wa kwanza. NSSF ni asilimia 20 ya mshahara ghafi (10% mwajiri + 10% mfanyakazi).\n\nHapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.\n\nNdiyo. WCF inahusu waajiri wote kutoka mfany"
+  },
+  {
+   "kind": "C",
+   "question": "tuko na vibarua 8 wa kudumu na wawili wa muda kwenye gereji yangu je ile tozo ya mafunzo kwa waajiri inanihusu",
+   "count": [
+    null,
+    null
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl:ask",
+    "engine:sdl:ask"
+   ],
+   "calls": [
+    1,
+    0
+   ],
+   "text_before": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+   "text_after": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+  },
+  {
+   "kind": "C",
+   "question": "Nina wafanyakazi 12 lakini wote ni wa muda (part-time), je bado nafikia kizingiti cha SDL?",
+   "count": [
+    12,
+    12
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "Nina wafanyakazi 15 na wote ni wa kudumu, je SDL inanihusu?",
+   "count": [
+    15,
+    15
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 15 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 15 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "nina vibarua 6 wa kudumu na watatu wa muda, je SDL inanihusu",
+   "count": [
+    null,
+    null
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl:ask",
+    "engine:sdl:ask"
+   ],
+   "calls": [
+    1,
+    0
+   ],
+   "text_before": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+   "text_after": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+  },
+  {
+   "kind": "D",
+   "question": "Je, mwajiri mwenye wafanyakazi 8 ana wajibu wa kulipa SDL?",
+   "count": [
+    8,
+    8
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Hapana. SDL haihusiki: una wafanyakazi 8 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi.",
+   "text_after": "Hapana. SDL haihusiki: una wafanyakazi 8 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "D",
+   "question": "Nina wafanyakazi 9 na mishahara TZS 3,600,000 — je SDL inanihusu?",
+   "count": [
+    9,
+    9
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi.",
+   "text_after": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "D",
+   "question": "Kampuni yenye wafanyakazi 9 haitakiwi kulipa SDL, sivyo?",
+   "count": [
+    9,
+    9
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    1,
+    0
+   ],
+   "text_before": "Ndiyo, ni kweli — SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi.",
+   "text_after": "Ndiyo, ni kweli — SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "nina vibarua 14 kwenye kiwanda, je SDL inanihusu",
+   "count": [
+    14,
+    14
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 14 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 14 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "nimeajiri watumishi 25 je nalipa SDL",
+   "count": [
+    25,
+    25
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 25 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 25 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "D",
+   "question": "Nina wafanyakazi 9 na mishahara TZS 3,600,000 je SDL inanihusu",
+   "count": [
+    9,
+    9
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi.",
+   "text_after": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "D",
+   "question": "Je, mwajiri mwenye wafanyakazi 8 ana wajibu wa kulipa SDL",
+   "count": [
+    8,
+    8
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Hapana. SDL haihusiki: una wafanyakazi 8 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi.",
+   "text_after": "Hapana. SDL haihusiki: una wafanyakazi 8 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "tuna vibarua 11 kwenye shamba letu je SDL inatuhusu",
+   "count": [
+    11,
+    11
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 11 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 11 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "Nina mfanyakazi mmoja wa kudumu na wawili wa muda — SDL inanihusu?",
+   "count": [
+    null,
+    null
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl:ask",
+    "engine:sdl:ask"
+   ],
+   "calls": [
+    1,
+    0
+   ],
+   "text_before": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+   "text_after": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+  },
+  {
+   "kind": "C",
+   "question": "Nina wafanyakazi 11 — je nalipa SDL?",
+   "count": [
+    11,
+    11
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 11 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 11 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "D",
+   "question": "Nina wafanyakazi 9 — je nalipa SDL?",
+   "count": [
+    9,
+    9
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi.",
+   "text_after": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "nina wafanyakazi 15 je tozo ya mafunzo inawahusu",
+   "count": [
+    15,
+    15
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 15 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 15 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "nina wafanyakazi 12 je tozo ya mafunzo itanianza lini",
+   "count": [
+    12,
+    12
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "tuna wafanyakazi 11 je tozo ya mafunzo itatuhusu",
+   "count": [
+    11,
+    11
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 11 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 11 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "D",
+   "question": "nina wafanyakazi 6 je tozo ya mafunzo hainihusu",
+   "count": [
+    6,
+    6
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo, ni kweli — SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi.",
+   "text_after": "Ndiyo, ni kweli — SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "biashara yangu ya foroza ina wafanyakazi 15 je nalipa SDL",
+   "count": [
+    15,
+    15
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 15 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 15 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "Nina shule yenye wafanyakazi 15, je natakiwa kulipa SDL?",
+   "count": [
+    15,
+    15
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 15 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 15 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "C",
+   "question": "Nina wafanyakazi 10 kamili — nalazimika kulipa SDL?",
+   "count": [
+    10,
+    10
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Ndiyo. Una wafanyakazi 10 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+   "text_after": "Ndiyo. Una wafanyakazi 10 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "D",
+   "question": "Nina wafanyakazi 9 tu — je nalipa SDL?",
+   "count": [
+    9,
+    9
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl",
+    "engine:sdl"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi.",
+   "text_after": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara."
+  },
+  {
+   "kind": "D",
+   "question": "Nafungua duka la rejareja, nina wafanyakazi 3 na mauzo TZS 5,000,000 kwa mwezi — nianze na nini na je VAT na SDL zinanihusu?",
+   "count": [
+    3,
+    3
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl+fact",
+    "engine:sdl+fact"
+   ],
+   "calls": [
+    3,
+    2
+   ],
+   "text_before": "Hapana. SDL haihusiki: una wafanyakazi 3 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi.\n\n",
+   "text_after": "Hapana. SDL haihusiki: una wafanyakazi 3 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.\n\n"
+  },
+  {
+   "kind": "D",
+   "question": "Nina wafanyakazi 7 wa kudumu na 4 vibarua — SDL inanihusu na je vibarua wanakatwa PAYE?",
+   "count": [
+    7,
+    7
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl+engine:paye:ask",
+    "engine:sdl+engine:paye:ask"
+   ],
+   "calls": [
+    3,
+    2
+   ],
+   "text_before": "Hapana. SDL haihusiki: una wafanyakazi 7 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi.\n\nIli nikuhesabie makato ya mshahara (kama PAYE, NSSF, SDL) kwa usahihi, nahitaji kiasi cha mshahara au jumla ya mishahara kwa mwezi. Tafadhali niambie mshahara ni shilingi ngapi, kisha nitakuletea hesabu kamili.",
+   "text_after": "Hapana. SDL haihusiki: una wafanyakazi 7 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.\n\nIli nikuhesabie makato ya mshahara (kama PAYE, NSSF, SDL) kwa usahihi, nahitaji kiasi cha mshahara au jumla ya mishahara kwa mwezi. Tafadhali niambie mshahara ni shilingi ngapi, kisha nitakuletea hesabu kamili."
+  },
+  {
+   "kind": "C",
+   "question": "Tuna wafanyakazi ka-12 hivi, SDL inatuhusu?",
+   "count": [
+    null,
+    null
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl:ask",
+    "engine:sdl:ask"
+   ],
+   "calls": [
+    1,
+    0
+   ],
+   "text_before": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+   "text_after": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+  },
+  {
+   "kind": "C",
+   "question": "Nina wafanyakazi wachache tu, SDL itanihusu?",
+   "count": [
+    null,
+    null
+   ],
+   "intent": [
+    "sdl",
+    "sdl"
+   ],
+   "path": [
+    "engine:sdl:ask",
+    "engine:sdl:ask"
+   ],
+   "calls": [
+    1,
+    0
+   ],
+   "text_before": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+   "text_after": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+  }
+ ],
+ "_bound": "R21: a lower bound on cost; corpora share vocabulary with the facts by construction."
+}
