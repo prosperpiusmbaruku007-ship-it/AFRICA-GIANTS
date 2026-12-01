@@ -1565,6 +1565,20 @@ introduced it.
    locked. **So the trigger to re-check refusals is ADDING A DOMAIN, not editing a phrase** —
    and adding a domain does not look like touching refusals, which is exactly why it is missed.
 
+### ⛔⛔ R45 — EVERY LIVE MISUNDERSTANDING BECOMES A PERMANENT CONVERSATION TEST THE SAME DAY, AND A DEMO IS REHEARSED BEFORE IT IS GIVEN. (founder's rule, 2026-12-02)
+
+**Origin.** The 2026-11-30 demo and the 2026-12-01 live checks exposed, in two days, a typo that hid a stated headcount ("nna wafanyakayi 6"), a bare "6" answered with an unrelated GN487A paragraph, PAYE computed on a TOTAL payroll as one salary,
+an SDL verdict with no amount, a duplicated answer, and an approved answer lost to the per-recipient send ceiling. Each was found by a person reading a phone, none by a column, and a fix with no test is a fix that decays (R30, R35).
+
+1. **Every live exchange that went wrong is added, verbatim, to `eval/conversation/build_suite.py` (class `K_live`) the SAME DAY**, with the TARGET behaviour as the expectation (not today's output), and the suite file is append-only. The suite measures
+   understanding (reply TYPE and, where deterministic, content); `eval/conversation/run_baseline.py` re-runs it. **Baseline 2026-12-02: production `307637e` 122/321 conversations (38.0%), working tree 148/321 (46.1%); classes B (fragment with no context), C (follow-up),
+   D (correction) and H (small talk) are at 0%.** The proposal that would move them is `docs/decisions/2026-12-02_conversation_understanding.md` (NOT built; founder's approval first).
+2. **A demo is rehearsed first:** `python eval/conversation/demo_rehearsal.py` prints the live stack (builds, flags, queue, bridge), runs the demo exchanges through the DEPLOYED inference, and prints the exact messages to send from the phone with what each must contain.
+   A rehearsal that finds a defect is the demo working, not failing.
+3. **A reported cause is a claim, not a finding (R34's founder-side twin).** On 2026-12-01 the founder reported "the bridge was down at that moment" for an answer that never arrived; the stored send error was `send ceiling reached (recipient): refused` and the bridge
+   showed `disconnects_24h 0`. The test phone had been sent 20 messages in 8 minutes (an ack AND an answer per held question). Re-derive a reported cause from the stored row before building a fix for it; here that changed the fix from "retry on reconnect" to
+   "retry through the ceilings, and send fewer messages" (one ack per 30-minute conversation).
+
 ### ⛔⛔ R44 — SWAHILI ANSWER TEXT NAMES A CONSOLIDATED ACT WITHOUT A SECTION NUMBER. SECTION NUMBERS LIVE ONLY IN SOURCE METADATA. (standing rule, founder's decision 2026-11-16; origin 2026-07)
 
 **Origin.** The 2026-07 BRELA verification set it ("cite the Act without a section number in the Swahili answer text; section numbers only in
