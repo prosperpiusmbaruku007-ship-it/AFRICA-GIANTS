@@ -1815,6 +1815,15 @@ Commits: `b331896` (B-a parallel pushes, B2 reply-approve, route + delivery stam
 
 **Engineering paused for wave 1.**
 
+### 4ci. 2026-12-01 — LIVE DEMO BUG (SDL CLARIFICATION): DIAGNOSED, A/B/C/D BUILT AND SWEPT (NOT PUSHED, NOT DEPLOYED)
+
+Full record: `docs/decisions/2026-12-01_instant_clarification_and_memory.md`. **Diagnosis (stored rows, read-only):** (B) `wafanyakayi` was not in the people-noun list, so the stated 6 was invisible; (A) no per-sender state, so the bare "6" was a context-free fact-path question;
+(C) the clarification had `model_calls 1` (extractor model fallback) and was held and acked like any answer. **Founder decisions:** C approved narrow (CLAUDE.md amendment 2026-12-01, void-list item 8), D rate line read from the rate constant, A completes with the original wording + the value.
+**Built:** B (explicit noun list incl. `wafanya kazi`, staff, employees), C (closed table, `deterministic_only` headcount, instant send, logged and counted `instant_clarification_sent`), D, A (`CLARIFY_SLOTS`, 30 min, count + amount kinds, FUTA purges it).
+**Evidence:** 109 new tests; **10 plants, each caught** (`scratch/plants.py`, one per limb/branch); two existing tests updated for the approved behaviour (`test_orchestrator` SDL clarification now 0 model calls; `INSTANT_CLARIFY` listed as a tunable). **Sweep** `eval/routing/sweep_clarification_2026_12_01.py`
+-> `eval/results/sweep_clarification_2026_12_01.json`: 2,707 unique corpus questions (includes the 400 gate rows), BEFORE = HEAD in a worktree + separate process: **34 moved, 0 unexpected** (21 only `model_calls` down, 12 SDL below-threshold rate line, 1 count now parsed: `staff 25 ... milioni 15` -> SDL 525,000 instead of a clarification).
+**R21 bound:** corpora share vocabulary with the facts; this is a lower bound. **Not yet done:** push approval, deploy windows (chike-inference for `deterministic_only`, chike-whatsapp for the handler), live checks from the founder's phone.
+
 ### 4cg. 2026-11-28 — QUESTION-TO-ANSWER TIME FOR WAVE 1: MEASURED, PRE-WARM BUILT (NOT PUSHED, NOT DEPLOYED); REVIEW CARD, SNAPSHOTS AND IMMEDIATE-SEND ARE PROPOSALS
 
 Full record and every source: `docs/decisions/2026-11-28_question_to_answer_time.md`. Harnesses and aggregates-only artifacts committed (R18): `eval/controls/measure_latency_legs_2026_11_28.py` -> `eval/results/latency_legs_2026_11_28.json`; `eval/controls/fs_route_evidence_2026_11_28.py` -> `eval/results/fs_route_evidence_2026_11_28.json`.

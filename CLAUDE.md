@@ -1341,6 +1341,18 @@ shipping — ON THE CONDITION BELOW.**
 > `whatsapp_reply`) beside WHO decided, so each channel's edit rate can be read separately.
 > **Needs the bridge to forward the quoted-message id** (until the `chike-bridge` redeploy a reply arrives with no quote and is refused with "no quote", never approved). Full record: `docs/decisions/2026-11-28_reply_approve_and_parallel_pushes.md`.
 
+> ### ⚖️ **AMENDMENT 2026-12-01 — A CLOSED TABLE OF MODEL-FREE CLARIFYING QUESTIONS MAY SEND WITHOUT A REVIEWER (founder; recorded at their instruction, not a quiet edit).**
+> **FROM:** every clarifying question was held for review like any other reply (the 2026-11-30 demo: a one-line "how many employees?" sat in review, with an ack, while the asker waited). **TO:** a clarification is **sent at once** when
+> it is **exactly** a string in the closed table `clarification.INSTANT_CLARIFICATION_TEXTS` (dual-file copy `handler_core.INSTANT_CLARIFICATION_TEXTS`, equality tested) **and** `model_calls == 0` (an explicit int, not None, not bool)
+> **and** the route is exactly `engine:sdl:ask` **and** `guards` is an explicit empty list. **Today the table has ONE string: the SDL headcount question; its only figure is the locked threshold of 10.**
+>
+> **WHAT THIS DOES AND DOES NOT CHANGE.** It widens WHAT may send unreviewed (the 2026-11-13 amendment widened it to model-free engine answers after 15 minutes; this one is IMMEDIATE but far narrower: a fixed question, asserting nothing the
+> asker could act on as advice). **Every other reply, every model-path reply and every clarification NOT in the table are still held.** Each limb is a separate refusal in `handler_core.instant_clarification_verdict` and fails closed on
+> missing/odd values (`tests/test_instant_clarification.py`, one planted case per limb). **To make the headcount question model-free the extractor no longer asks the model for it** (`SlotExtractor.extract(..., deterministic_only=True)`): a
+> phrasing the deterministic parser misses now gets the clarification, not a model guess (the safe direction; founder's decision). The flag `INSTANT_CLARIFY` is ON unless explicitly `0/false/no/off`; an unparseable value reads OFF; `/health`
+> reports the PARSED value. Instant sends are logged (`supervision: instant_clarification`) and COUNTED in the answer-path report (`instant_clarification_sent`), never netted out. **Adding a string to the table is a change to this amendment, not a code change.**
+> Full record: `docs/decisions/2026-12-01_instant_clarification_and_memory.md`.
+
 **WHY THE CONDITION IS THE WHOLE RULING AND NOT A CAVEAT.** What R7 forbids is an unsupervised
 system giving a Tanzanian employer a confident wrong compliance answer. A cohort where a human
 reads every reply before it goes is **not that system** — the human is the gate. Remove the
@@ -1419,6 +1431,8 @@ widen it.** Any one of these ends it and puts the cohort back under R7 as a laun
 6. **collapsing draft/final into one field**, or dropping per-reviewer attribution;
 7. **a reply-approve that approves without a quote of a specific pending card pushed to that reviewer, from a sender not on the roster, on any text other than exactly `TUMA`, or for a draft changed since the card was pushed**
    (added 2026-11-28): each of those is a separate refusal in `reply_approve_verdict` with its own plant in `tests/test_reply_approve.py`; weakening any one is a change to this reading, not a bug fix.
+8. **an instant clarification that is not an exact table string, or that sends with `model_calls` not an explicit 0, a guard fired, a route off the allowlist, or the table widened without recording it here** (added 2026-12-01): each is a
+   separate refusal in `instant_clarification_verdict` with its own plant; weakening any one is a change to this reading, not a bug fix.
 
 **"We ran a pilot before the gates passed" is not a precedent for the next one** — the
 precedent is the condition, not the pilot.
