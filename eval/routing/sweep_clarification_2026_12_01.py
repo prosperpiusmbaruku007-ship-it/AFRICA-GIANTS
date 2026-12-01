@@ -10,6 +10,7 @@ Expected moves, and ONLY these (anything else is printed as UNEXPECTED and the e
   C   ONLY model_calls went down; route, parsed count and text are identical                               (the extractor's model fallback no longer runs for the SDL headcount)
   D   the text of an SDL below-threshold answer gained the rate line
   BC  a row whose route/text moved BECAUSE its count is now parsed
+  R   intent none -> sdl/nssf/wcf from the 2026-12-01 routing cues (each diversion is READ, not counted)
 R21: a lower bound. These corpora share vocabulary with the facts by construction.
 Run: python eval/routing/sweep_clarification_2026_12_01.py     -> eval/results/sweep_clarification_2026_12_01.json"""
 import argparse
@@ -77,6 +78,9 @@ def classify(b, a):
     # C: ONLY the model-call count moved, and it went DOWN (the SDL headcount no longer asks the model; the answer text, route and parsed count are identical)
     if only_calls and a["calls"] is not None and b["calls"] is not None and a["calls"] < b["calls"]:
         return "C"
+    # R (2026-12-01, routing): a bare first-person applicability ask ("Natakiwa kulipa SDL?", "nalipa SDL?", "Nina wajibu wa kulipa SDL?") moved from the fact path (intent none) to a levy engine. EVERY one is read by hand.
+    if b["intent"] == "none" and a["intent"] in ("sdl", "nssf", "wcf") and not count_moved:
+        return "R"
     if count_moved and b["count"] is None:
         return "B" if not (text_moved or route_moved) else "BC"
     if text_moved and not route_moved and not count_moved and "SDL haihusiki" in a["text"] and a["text"].startswith(b["text"][:60]) \
@@ -93,6 +97,8 @@ def main():
     ap.add_argument("--tree", default=REPO)
     ap.add_argument("--questions")
     ap.add_argument("--out")
+    ap.add_argument("--before", default="HEAD", help="the BEFORE revision (default HEAD)")
+    ap.add_argument("--artifact", default=OUT, help="where the result is written")
     args = ap.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -116,7 +122,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="sweep_clar_before_")
     wt = os.path.join(tmp, "tree")
     try:
-        r = subprocess.run(["git", "worktree", "add", "--detach", wt, "HEAD"], cwd=REPO, capture_output=True, text=True)
+        r = subprocess.run(["git", "worktree", "add", "--detach", wt, args.before], cwd=REPO, capture_output=True, text=True)
         assert r.returncode == 0, r.stderr[:300]
         qf = os.path.join(tmp, "q.json")
         io.open(qf, "w", encoding="utf-8").write(json.dumps(qs, ensure_ascii=False))
@@ -142,7 +148,8 @@ def main():
     unexpected = [m for m in moved if m["kind"].startswith("UNEXPECTED")]
     res = {"_what": __doc__.split("\n")[0], "questions_swept": len(qs), "moved": len(moved), "by_kind": by, "unexpected": len(unexpected), "moved_rows": moved,
            "_bound": "R21: a lower bound on cost; corpora share vocabulary with the facts by construction."}
-    io.open(OUT, "w", encoding="utf-8").write(json.dumps(res, ensure_ascii=False, indent=1))
+    res["before_rev"] = args.before
+    io.open(args.artifact, "w", encoding="utf-8").write(json.dumps(res, ensure_ascii=False, indent=1))
     print(f"questions {len(qs)} | moved {len(moved)} | by kind {by} | UNEXPECTED {len(unexpected)}")
     for m in moved:
         print(f"  [{m['kind']}] {m['question'][:110]!r} count {m['count']} intent {m['intent']} calls {m['calls']}")

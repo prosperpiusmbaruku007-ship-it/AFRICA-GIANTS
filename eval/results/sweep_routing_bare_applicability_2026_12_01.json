@@ -1,0 +1,57 @@
+{
+ "_what": "2026-12-01 sweep for the clarification work (B headcount nouns, C deterministic-only count, D SDL rate line) over EVERY corpus question, BEFORE vs AFTER.",
+ "questions_swept": 2707,
+ "moved": 2,
+ "by_kind": {
+  "R": 2
+ },
+ "unexpected": 0,
+ "moved_rows": [
+  {
+   "kind": "R",
+   "question": "Je, nalipa NSSF?",
+   "count": [
+    null,
+    null
+   ],
+   "intent": [
+    "none",
+    "nssf"
+   ],
+   "path": [
+    "fact",
+    "engine:nssf"
+   ],
+   "calls": [
+    2,
+    1
+   ],
+   "text_before": "",
+   "text_after": "Ndiyo. NSSF haina kizingiti cha idadi ya wafanyakazi — inahusu mwajiri kutoka mfanyakazi wa kwanza. NSSF ni asilimia 20 ya mshahara ghafi (10% mwajiri + 10% mfanyakazi)."
+  },
+  {
+   "kind": "R",
+   "question": "Wafanyakazi wa muda (part-time) 4 na wa kudumu 8 — nalipa SDL?",
+   "count": [
+    null,
+    null
+   ],
+   "intent": [
+    "none",
+    "sdl"
+   ],
+   "path": [
+    "fact",
+    "engine:sdl:ask"
+   ],
+   "calls": [
+    2,
+    0
+   ],
+   "text_before": "",
+   "text_after": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+  }
+ ],
+ "_bound": "R21: a lower bound on cost; corpora share vocabulary with the facts by construction.",
+ "before_rev": "HEAD"
+}
