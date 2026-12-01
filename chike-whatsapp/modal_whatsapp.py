@@ -248,7 +248,7 @@ LEDGER_INDEX = modal.Dict.from_name("chike-ledger-index-kv", create_if_missing=T
 # REPLY-TO-APPROVE (founder amendment, 2026-11-28): WhatsApp message id of every reviewer CARD we push -> {review_id, reviewer, draft_sha, ts}. A quoted "TUMA" is mapped back to ONE draft through this and nothing else;
 # an id not in here is "unknown card" and approves nothing. Holds reviewer numbers (roster, not participants) and review ids only; pruned after 14 days by the archive run.
 REVIEW_PUSHES = modal.Dict.from_name("chike-review-pushes-kv", create_if_missing=True)
-# CLARIFICATION MEMORY (founder-approved 2026-12-01): one key per sender hash -> {kind, question, asked_at}. Holds the person's own question text, so FUTA deletes it (futa_purge `clarify_slots`).
+# CLARIFICATION MEMORY (founder-approved 2026-12-01): one key per sender hash -> {kind, question, drafted_at, delivered_at}. Holds the person's own question text, so FUTA deletes it (futa_purge `clarify_slots`).
 # Never appended to: a single put/pop per sender, no read-modify-write across an await.
 CLARIFY_SLOTS = modal.Dict.from_name("chike-clarify-slots-kv", create_if_missing=True)
 # BRIDGE_SEND_TOKEN is the only key used from it; attached here so no one has to copy a token
@@ -418,7 +418,11 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     if not retry_of:
         try:
             _slot = CLARIFY_SLOTS.get(_sh)
-            if _slot is not None:
+            if _slot is not None and core.slot_undelivered(_slot):
+                # NOT DELIVERED YET (a held clarification still in review): the participant has not seen the question, so this message cannot be its answer and must NOT consume the slot.
+                if core.slot_hygiene_expired(_slot, _time.time()):
+                    CLARIFY_SLOTS.pop(_sh, None)
+            elif _slot is not None:
                 CLARIFY_SLOTS.pop(_sh, None)                              # consumed OR cleared either way: one slot, used once
                 if core.slot_fresh(_slot, _time.time()):
                     _completed["text"] = core.complete_slot(_slot, text)
@@ -524,7 +528,9 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     row["slot_cleared"] = _completed["cleared"]
     if not retry_of and not row.get("fallback") and row.get("error_class") is None:
         try:                                                              # a clarification we just asked may be answered by the next message (30 min)
-            _new_slot = core.make_slot(_completed["text"] or text, row.get("reply"), _time.time())
+            # delivered NOW only for an instant send that went out; a held draft is stored UNDELIVERED and the clock starts when its approval is sent (_slot_after_review_send)
+            _new_slot = core.make_slot(_completed["text"] or text, row.get("reply"), _time.time(),
+                                       delivered=(row.get("supervision") == "instant_clarification" and row.get("send_ok") is True))
             if _new_slot is not None:
                 CLARIFY_SLOTS.put(_sh, _new_slot)
                 row["slot_set"] = _new_slot["kind"]
@@ -2174,6 +2180,26 @@ async def review_claim(request: Request):
                   "status": updated.get("status")})
 
 
+def _slot_after_review_send(updated, existing, sent_text):
+    """A reviewer's send DELIVERED a clarification: if a pending (undelivered) slot belongs to THIS draft, start its 30-minute clock now; if the reviewer edited the text into something that no longer asks the
+    same thing, drop the slot. Never raises (a lost slot costs the participant one re-ask, never a decision)."""
+    try:
+        import time as _t
+        sh = updated.get("sender_hash")
+        slot = CLARIFY_SLOTS.get(sh) if sh else None
+        if slot is None or not _core().slot_undelivered(slot):
+            return
+        if str(slot.get("question") or "") != str(existing.get("question") or "").strip()[:1500]:
+            return                                                       # a slot from a different, later question: not this draft's
+        new = _core().deliver_slot(slot, sent_text, _t.time())
+        if new is None:
+            CLARIFY_SLOTS.pop(sh, None)
+        else:
+            CLARIFY_SLOTS.put(sh, new)
+    except Exception as e:                                               # noqa: BLE001
+        print(f"[slot] delivery stamp failed ({type(e).__name__})")
+
+
 async def _decide_and_send(rid, existing, number, name, action, edited, reason, via="page"):
     """THE ONE PLACE A DECISION IS STORED, SENT AND RECORDED (shared by the review page and a WhatsApp reply, 2026-11-28). Returns (payload, http status). Everything that makes a decision safe lives
     in core.apply_decision (claim held by THIS reviewer, reason for a departure, the draft kept verbatim) and in the order below (store the decision BEFORE sending); a reply-to-approve gets all of it
@@ -2218,6 +2244,8 @@ async def _decide_and_send(rid, existing, number, name, action, edited, reason, 
         from datetime import datetime as _dt, timezone as _tz
         _t0 = _t.monotonic()
         send_ok, send_error = await _send_once(existing["sender"], to_send)
+        if send_ok:
+            _slot_after_review_send(updated, existing, to_send)           # the clarification-memory clock starts HERE (founder, 2026-12-01)
         updated["send_ok"], updated["send_error"] = send_ok, send_error
         updated["send_state"] = core.send_state(send_ok, send_error)
         # THE DELIVERY STAMP (founder, 2026-11-28): when the send call RETURNED (on WhatsApp's delivery receipt when send_state is "delivered") and how long it took, so decision -> delivered is measurable per row.

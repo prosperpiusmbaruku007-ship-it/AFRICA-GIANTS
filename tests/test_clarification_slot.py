@@ -72,12 +72,39 @@ def test_no_slot_for_asks_that_a_bare_number_does_not_answer(reply):
     assert hc.make_slot("q", reply, NOW) is None
 
 
-def test_slot_expires_after_thirty_minutes():
-    slot = _count_slot()
-    assert hc.slot_fresh(slot, NOW + 29 * 60)
-    assert not hc.slot_fresh(slot, NOW + 31 * 60)
-    assert not hc.slot_fresh({"kind": "count", "question": "q"}, NOW), "a malformed slot is not fresh"
+def test_slot_clock_starts_at_delivery_not_at_drafting():
+    held = hc.make_slot("q", SDL_ASK, NOW)                                  # a HELD clarification: drafted, not yet seen by the participant
+    assert held["delivered_at"] is None and not hc.slot_fresh(held, NOW), "an undelivered slot cannot be filled: the question has not been seen"
+    assert not hc.slot_fresh(held, NOW + 3600), "and drafting time alone never makes it fresh, however recent"
+    delivered = hc.deliver_slot(held, SDL_ASK, NOW + 40 * 60)               # the reviewer approves 40 minutes after drafting
+    assert delivered["delivered_at"] == NOW + 40 * 60
+    assert hc.slot_fresh(delivered, NOW + 40 * 60 + 29 * 60), "30 minutes run from DELIVERY: 69 minutes after drafting is still fresh"
+    assert not hc.slot_fresh(delivered, NOW + 40 * 60 + 31 * 60)
+    instant = hc.make_slot("q", SDL_ASK, NOW, delivered=True)               # an instant send: delivered when drafted
+    assert hc.slot_fresh(instant, NOW + 29 * 60) and not hc.slot_fresh(instant, NOW + 31 * 60)
+
+
+def test_malformed_and_future_slots_are_not_fresh():
+    assert not hc.slot_fresh({"kind": "count", "question": "q"}, NOW)
+    assert not hc.slot_fresh({"kind": "count", "question": "q", "delivered_at": "soon"}, NOW)
+    assert not hc.slot_fresh(hc.make_slot("q", SDL_ASK, NOW + 100, delivered=True), NOW), "a slot delivered in the future is not fresh"
     assert not hc.slot_fresh(None, NOW)
+
+
+def test_a_reviewer_edit_that_changes_the_question_drops_the_slot():
+    held = hc.make_slot("q", clar.PAYROLL_AMOUNT, NOW)
+    assert hc.deliver_slot(held, clar.PAYROLL_AMOUNT, NOW + 5)["delivered_at"] == NOW + 5
+    assert hc.deliver_slot(held, "Kwa sekta gani?", NOW + 5) is None, "the edited text no longer asks for an amount: no slot"
+    assert hc.deliver_slot(held, SDL_ASK, NOW + 5) is None, "a different KIND of question: no slot"
+    done = hc.deliver_slot(held, clar.PAYROLL_AMOUNT, NOW + 5)
+    assert hc.deliver_slot(done, "chochote", NOW + 99) == done, "an already-delivered slot is never restarted"
+
+
+def test_an_undelivered_slot_lapses_after_a_day_and_a_delivered_one_does_not_count_as_undelivered():
+    held = hc.make_slot("q", SDL_ASK, NOW)
+    assert hc.slot_undelivered(held) and not hc.slot_hygiene_expired(held, NOW + 23 * 3600) and hc.slot_hygiene_expired(held, NOW + 25 * 3600)
+    assert not hc.slot_undelivered(hc.make_slot("q", SDL_ASK, NOW, delivered=True))
+    assert hc.slot_hygiene_expired({"kind": "count"}, NOW), "malformed is dropped"
 
 
 # --- A: filling it -----------------------------------------------------------------------------------------------------------------------------------
@@ -150,8 +177,28 @@ def test_futa_deletes_the_slot_and_the_residue_scan_can_find_one():
     h = "a1b2c3d4e5f6"
     names = ("transcripts", "review", "pending_rows", "disclosures", "daily", "inflight", "autosend", "bridge_ledger", "futa_pending", "aliases", "ledger_index")
     stores = {n: _D() for n in names}
-    stores["clarify_slots"] = _D({h: {"kind": "count", "question": "swali la mtu huyu", "asked_at": NOW}, "ffffffffffff": {"kind": "count", "question": "mwingine", "asked_at": NOW}})
+    stores["clarify_slots"] = _D({h: {"kind": "count", "question": "swali la mtu huyu", "drafted_at": NOW, "delivered_at": NOW}, "ffffffffffff": {"kind": "count", "question": "mwingine", "drafted_at": NOW, "delivered_at": NOW}})
     assert any(n == "clarify_slots" for n, _ in hc.futa_residue(stores, [h], "")), "positive control: the scan CAN find a slot"
     counts = hc.futa_purge(stores, [h], "255700000001")
     assert counts["clarify_slots"] == 1 and h not in stores["clarify_slots"] and "ffffffffffff" in stores["clarify_slots"]
     assert not [x for x in hc.futa_residue(stores, [h], "") if x[0] == "clarify_slots"]
+
+
+# --- founder item 3 (2026-12-01): the variant spelling and the number words are confirmed, end to end and as slot replies ------------------------------------------------------
+
+@pytest.mark.parametrize("q,verdict_start", [
+    ("Nina wafanyikazi 8, je SDL inanihusu?", "Hapana"), ("Nina wafanyikazi sita, je SDL inanihusu?", "Hapana"), ("Nina wafanyakazi sita, SDL inanihusu?", "Hapana"),
+    ("Nina wafanyakazi kumi na mbili, SDL inanihusu?", "Ndiyo"), ("Nina wafanyikazi kumi na mbili, SDL inanihusu?", "Ndiyo"), ("tuko kumi na mbili, SDL inanihusu?", "Ndiyo"),
+    ("Nina wafanyikazi kumi, SDL inanihusu?", "Ndiyo"), ("Nina wafanyikazi tisa, SDL inanihusu?", "Hapana"),
+])
+def test_variant_spelling_and_number_words_reach_the_engine_verdict(q, verdict_start):
+    from chike.model_abstraction import FakeBackend
+    from chike.orchestrator import Orchestrator
+    r = Orchestrator(backend=FakeBackend(scripted_reply="x"), retriever=lambda _q: []).answer(q)
+    assert verdict_start in r.text, "the stated count was read, not re-asked"
+    assert "niambie una wafanyakazi wangapi" not in r.text
+
+
+@pytest.mark.parametrize("reply,n", [("wafanyikazi 6", 6), ("wafanyikazi sita", 6), ("sita", 6), ("kumi na mbili", 12), ("kumi", 10), ("ishirini", 20), ("tuko kumi na mbili", 12), ("Wafanyikazi kumi na mbili.", 12)])
+def test_variant_spelling_and_number_words_fill_the_slot(reply, n):
+    assert hc.complete_slot(_count_slot("natakiwa kulipa sdl"), reply) == f"natakiwa kulipa sdl Nina wafanyakazi {n}."

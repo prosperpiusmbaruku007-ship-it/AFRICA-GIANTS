@@ -649,19 +649,48 @@ def slot_kind_for_reply(reply):
     return None
 
 
-def make_slot(question, reply, now_ts):
-    """The slot to store after a clarification, or None. `question` is the text that produced the clarification (the completed text if this was itself a completion)."""
+def make_slot(question, reply, now_ts, delivered=False):
+    """The slot to store after a clarification, or None. `question` is the text that produced the clarification (the completed text if this was itself a completion).
+
+    THE 30-MINUTE CLOCK STARTS AT DELIVERY, NOT AT DRAFTING (founder, 2026-12-01). `delivered_at` is set now only for an instant send that was delivered; a HELD clarification is stored UNDELIVERED
+    (`delivered_at` None) and the clock starts when a reviewer's approval is actually sent (`deliver_slot`). An undelivered slot is not fillable: the participant has not seen the question."""
     kind = slot_kind_for_reply(reply)
     if kind is None or not isinstance(question, str) or not question.strip():
         return None
-    return {"kind": kind, "question": question.strip()[:1500], "asked_at": float(now_ts)}
+    return {"kind": kind, "question": question.strip()[:1500], "drafted_at": float(now_ts), "delivered_at": float(now_ts) if delivered else None}
 
 
 def slot_fresh(slot, now_ts, ttl_s=CLARIFY_SLOT_TTL_S):
+    """Fillable now: it was DELIVERED, and at most `ttl_s` ago. Undelivered / malformed / future-dated = not fresh."""
     try:
-        return isinstance(slot, dict) and 0 <= float(now_ts) - float(slot["asked_at"]) <= ttl_s
+        return isinstance(slot, dict) and slot.get("delivered_at") is not None and 0 <= float(now_ts) - float(slot["delivered_at"]) <= ttl_s
     except Exception:                                                         # noqa: BLE001
         return False
+
+
+CLARIFY_SLOT_UNDELIVERED_CAP_S = 24 * 3600.0
+
+
+def slot_undelivered(slot):
+    return isinstance(slot, dict) and slot.get("delivered_at") is None
+
+
+def slot_hygiene_expired(slot, now_ts):
+    """An UNDELIVERED slot older than 24 h (the reviewer never approved, or the send failed) is dropped so it does not linger; a malformed slot is dropped too."""
+    try:
+        return slot_undelivered(slot) and float(now_ts) - float(slot["drafted_at"]) > CLARIFY_SLOT_UNDELIVERED_CAP_S
+    except Exception:                                                         # noqa: BLE001
+        return True
+
+
+def deliver_slot(slot, sent_text, now_ts):
+    """The slot as it stands after a REVIEWER'S SEND of `sent_text` for the draft that created it: delivered NOW if what was sent is still a clarification of the same kind; None (drop it) if the
+    reviewer edited it into something else. PURE; the caller stores or pops."""
+    if not slot_undelivered(slot):
+        return slot
+    if slot_kind_for_reply(sent_text) != slot.get("kind"):
+        return None
+    return {**slot, "delivered_at": float(now_ts)}
 
 
 _SLOT_ONES = {"moja": 1, "mmoja": 1, "mbili": 2, "wawili": 2, "tatu": 3, "watatu": 3, "nne": 4, "wanne": 4, "tano": 5, "watano": 5,

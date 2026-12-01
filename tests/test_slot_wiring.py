@@ -50,3 +50,18 @@ def test_health_reports_the_parsed_instant_clarify_flag():
     spec.loader.exec_module(mw)
     h = mw._health_instant_clarify()
     assert h["instant_clarify"] in (True, False, None) and "raw_env" in h
+
+
+def test_the_clock_starts_at_the_reviewers_send_and_at_an_instant_send():
+    # held clarifications are stored undelivered; the reviewer's SEND stamps delivery; an instant send is stored delivered
+    send_calls = [c for o, a, c in _calls(_fn("_decide_and_send")) if a == "_slot_after_review_send"]
+    assert len(send_calls) == 1, "_decide_and_send must start the slot clock when the approval is SENT"
+    assert any(a == "deliver_slot" for _, a, _ in _calls(_fn("_slot_after_review_send"))), "the helper must restart the clock through core.deliver_slot (which also drops an edited-away slot)"
+    mk = [c for o, a, c in _calls(_fn("answer_and_send")) if (o, a) == ("core", "make_slot")]
+    assert len(mk) == 1 and any(k.arg == "delivered" for k in mk[0].keywords), "make_slot must say whether the clarification was delivered"
+    assert "instant_clarification" in ast.dump(next(k.value for k in mk[0].keywords if k.arg == "delivered"))
+
+
+def test_an_undelivered_slot_is_not_consumed_by_an_unrelated_message():
+    src = ast.get_source_segment(_SRC, _fn("answer_and_send"))
+    assert "slot_undelivered" in src and "slot_hygiene_expired" in src
