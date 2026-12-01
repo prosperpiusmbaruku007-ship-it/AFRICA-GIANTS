@@ -264,9 +264,10 @@ def test_the_paye_rule_is_wired_into_the_compute_branch(monkeypatch):
                     "Kumbuka: TZS 760,000 ni kiwango cha pili cha PAYE (8%), na TZS 40,000 ni ziada juu ya hapo. Thibitisha na TRA (tra.go.tz)."])
     monkeypatch.setattr(fidelity, "body_misnames_paye_band", lambda b: False)
     unwired = Orchestrator(_Backend(body), retriever=lambda q: ["Ukweli."], ooc_phrases=[], in_scope_phrases=[]).answer(Q_PAYE)
-    assert "760,000 ni kiwango cha pili" in unwired.text and answer_trace.trace(unwired)["guards"] == [], "plant: unwired, the wrong narration is served (the live behaviour)"
+    # 2026-12-02 (founder, C): the compute path no longer generates a model body, so the live mis-narration CANNOT be served even with the rule unwired: the class is closed by construction. The rule stays as defence in depth.
+    assert "760,000 ni kiwango cha pili" not in unwired.text and answer_trace.trace(unwired)["guards"] == [], "closed by construction: no model body, so nothing to mis-narrate"
     monkeypatch.undo()
     wired = Orchestrator(_Backend(body), retriever=lambda q: ["Ukweli."], ooc_phrases=[], in_scope_phrases=[]).answer(Q_PAYE)
     t = answer_trace.trace(wired)
-    assert "760,000 ni kiwango cha pili" not in wired.text and t["guards"] == ["blanked"], t
+    assert "760,000 ni kiwango cha pili" not in wired.text and t["guards"] == [], t        # nothing to blank: no body was generated
     assert "78,000" in wired.text, "the engine's working must still render"

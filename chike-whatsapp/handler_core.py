@@ -81,7 +81,9 @@ FALLBACK = (
 # THE ONE ACKNOWLEDGEMENT (founder, 2026-11-27). Sent ONCE per question, at the first threshold (`slow_ack_after_s`, 12 s), and never again: no second ack, even on a cold
 # start. It replaces BOTH earlier texts (the 12 s "Nimepokea swali lako..." / supervised ack, and the 45 s cold-start "Bado ninafanya kazi..." with its English copy). The 15-minute
 # HOLDING message (handler_core.holding_text) is a separate event and is unchanged. Swahili only.
-ACK_TEXT = "Nimepata swali lako 🙏 Jibu linaandaliwa na kukaguliwa; litakufikia hapa hapa."
+# 2026-12-02 (founder): the second sentence is dropped.
+ACK_TEXT = "Nimepata swali lako 🙏"
+ACK_SESSION_S = 30 * 60.0          # at most ONE ack per conversation: a sender who was acked in the last 30 minutes is not acked again
 
 
 @dataclass
@@ -112,7 +114,7 @@ class Settings:
     # One short "I'm working on it" if the answer is slow. A user who hears nothing for
     # three minutes concludes the service is broken; one Wappfly message is far cheaper
     # than keeping a GPU warm. 0 DISABLES THE ACK (the kill switch; a reviewer-requested retry uses it).
-    slow_ack_after_s: float = 12.0
+    slow_ack_after_s: float = 60.0
 
     # ⚖️ INSTANT CLARIFICATION (founder amendment 2026-12-01; CLAUDE.md). ON by decision; "0/false/no/off" is the kill switch and an unparseable value reads as OFF (parse_instant_clarify).
     # /health reports the PARSED value.
@@ -517,9 +519,83 @@ def extract_reply(result):
     if not isinstance(result, dict):
         return None, "bad_response", f"expected object, got {type(result).__name__}"
     reply = (result.get("reply") or "").strip()
-    if not reply:
+    if is_blank_reply(reply):
         return None, "no_reply_field", f"keys={sorted(result)[:8]}"
     return reply, None, None
+
+
+def is_blank_reply(text):
+    """True for a reply with nothing a participant could read: empty, whitespace, zero-width / format characters, or punctuation only (founder, 2026-12-02: a blank model draft is never held or sent; it becomes the
+    standard FALLBACK and is logged as `no_reply_field`). Found live: the domestic-workers SDL question returned '' with two model calls."""
+    import unicodedata
+    return not any(ch.isalnum() for ch in unicodedata.normalize("NFKC", str(text if text is not None else "")) if unicodedata.category(ch)[0] in "LN")
+
+
+# ═══ OUTBOX (founder, 2026-12-02) ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# A participant's ANSWER that could not be sent for a TRANSIENT reason is queued and retried, not dropped. Found live (2026-12-01 12:38 EAT): a reviewer-approved answer hit the per-recipient send ceiling
+# (20 an hour; the test phone had been sent 20 messages in 8 minutes) and never reached the participant. Classes:
+#   ceiling      "send ceiling reached" / ledger unavailable  -> retry later; the retry goes through the SAME ceilings (never around them)
+#   unreachable  the bridge refused or could not be reached  -> retry when it is back
+#   ambiguous    PENDING_RECEIPT (accepted, no receipt): a resend could DUPLICATE -> NEVER retried
+#   permanent    anything else (a rejected token, a bad request) -> not retried, alerted
+OUTBOX_MAX_ATTEMPTS = 5
+OUTBOX_MAX_AGE_S = 2 * 3600.0
+OUTBOX_BACKOFF_S = (60.0, 180.0, 600.0, 1800.0, 3600.0)
+OUTBOX_INFLIGHT_STALE_S = 300.0
+OUTBOX_SENT_TEXT = "Jibu lililoidhinishwa limetumwa baada ya kujaribu tena ✓"
+OUTBOX_FINAL_FAILURE_TEXT = "Jibu halikuweza kutumwa baada ya majaribio kadhaa; mshiriki HAJALIPATA. Angalia kadi na umwandikie mwenyewe."
+OUTBOX_AMBIGUOUS_TEXT = "Matokeo ya kutuma hayajulikani (huenda lilitumwa). Sitatuma tena ili lisirudiwe; thibitisha na mshiriki."
+OUTBOX_QUEUED_TEXT = "Uamuzi umehifadhiwa. Kutuma kumechelewa kwa muda; nitajaribu tena kiotomatiki na kukujulisha."
+
+
+def classify_send_failure(detail):
+    """'ceiling' | 'unreachable' | 'ambiguous' | 'permanent' | None (no failure given). PURE."""
+    if detail is None or str(detail).strip() == "":
+        return None
+    d = str(detail)
+    if is_pending_receipt(d):
+        return "ambiguous"
+    if d.startswith("send ceiling reached") or d.startswith("send ceiling ledger unavailable"):
+        return "ceiling"
+    if d.startswith("bridge unreachable") or d.startswith("bridge not connected"):
+        return "unreachable"
+    m = re.match(r"bridge HTTP (\d{3})", d)
+    if m and int(m.group(1)) in (502, 503, 504):
+        return "unreachable"
+    return "permanent"
+
+
+def send_failure_retryable(detail):
+    return classify_send_failure(detail) in ("ceiling", "unreachable")
+
+
+def outbox_entry(key, kind, to, text, now_ts, detail, review_id=None, sender_hash=None, notify=None):
+    """The queued record. `key` is the IDEMPOTENCY KEY (the review id, or `instant:<hash>:<ts>`): enqueueing the same key twice is one entry (the store uses put(skip_if_exists))."""
+    return {"key": str(key), "kind": kind, "to": to, "text": text, "review_id": review_id, "created": float(now_ts), "attempts": 0,
+            "next_try": float(now_ts) + OUTBOX_BACKOFF_S[0], "last_detail": str(detail)[:160], "last_class": classify_send_failure(detail), "inflight_ts": None,
+            "sender_hash": sender_hash, "notify": notify}
+
+
+def outbox_state(entry, now_ts):
+    """'due' | 'wait' | 'expired' | 'exhausted' | 'ambiguous' (an attempt started and never reported: it may have been sent, so NEVER resend). PURE."""
+    if not isinstance(entry, dict):
+        return "expired"
+    if entry.get("inflight_ts") is not None:
+        return "ambiguous" if now_ts - float(entry["inflight_ts"]) > OUTBOX_INFLIGHT_STALE_S else "wait"
+    if int(entry.get("attempts") or 0) >= OUTBOX_MAX_ATTEMPTS:
+        return "exhausted"
+    if now_ts - float(entry.get("created") or 0) > OUTBOX_MAX_AGE_S:
+        return "expired"
+    return "due" if now_ts >= float(entry.get("next_try") or 0) else "wait"
+
+
+def outbox_after_failure(entry, now_ts, detail):
+    """The entry after one failed retry (attempts + 1, next_try backed off, inflight cleared), or None when the failure is not retryable. PURE."""
+    if not send_failure_retryable(detail):
+        return None
+    n = int(entry.get("attempts") or 0) + 1
+    gap = OUTBOX_BACKOFF_S[min(n, len(OUTBOX_BACKOFF_S) - 1)]
+    return {**entry, "attempts": n, "next_try": float(now_ts) + gap, "last_detail": str(detail)[:160], "last_class": classify_send_failure(detail), "inflight_ts": None}
 
 
 async def send_with_retry(send_once, to, text, settings):
@@ -589,10 +665,25 @@ def _blank_row(kind, sender, settings, build):
 # A clarifying question that is a FIXED STRING, written by no model, asserting only a locked fact, is sent at once instead of being held for a reviewer. Everything else is still held.
 # The strings are a CLOSED TABLE: a reply qualifies only by being EXACTLY one of them (so a model sentence appended to it, a changed figure, a second part of a multi-part answer: none can ride
 # along). Dual-file parity: INSTANT_CLARIFICATION_TEXTS must equal chike.clarification.INSTANT_CLARIFICATION_TEXTS (tests/test_instant_clarification.py asserts it).
-INSTANT_CLARIFICATION_TEXTS = frozenset({
-    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+# 2026-12-02: PAIRS of (exact text, exact route). PAYE asks are model-free too: the fact-path guard asks for ONE employee's salary, and a total payroll offered for PAYE is explained and asked back per employee.
+# Dual-file parity: must equal chike.clarification.INSTANT_CLARIFICATION_PAIRS (tests/test_instant_clarification.py).
+SDL_COUNT_ASK = "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+PAYE_SALARY_ASK = (
+    "Ili nihesabu PAYE, niambie mshahara wa mwezi wa mfanyakazi MMOJA (kabla ya makato). "
+    "PAYE hukokotolewa kwa kila mfanyakazi, si kwa jumla ya mishahara."
+)
+PAYE_PER_EMPLOYEE = (
+    "PAYE hukokotolewa kwa kila mfanyakazi kivyake, si kwa jumla ya mishahara ya wote. "
+    "Niambie mshahara wa mwezi wa kila mfanyakazi (au wa mfanyakazi mmoja unayetaka kujua), nami nitahesabu PAYE yake."
+)
+INSTANT_CLARIFICATION_PAIRS = frozenset({
+    (SDL_COUNT_ASK, "engine:sdl:ask"),
+    (PAYE_SALARY_ASK, "clarification"),
+    (PAYE_PER_EMPLOYEE, "clarification"),
+    (PAYE_PER_EMPLOYEE, "engine:paye:ask"),
 })
-INSTANT_CLARIFICATION_PATHS = frozenset({"engine:sdl:ask"})
+INSTANT_CLARIFICATION_TEXTS = frozenset(t for t, _ in INSTANT_CLARIFICATION_PAIRS)
+INSTANT_CLARIFICATION_PATHS = frozenset(p for _, p in INSTANT_CLARIFICATION_PAIRS)
 
 
 def parse_instant_clarify(v):
@@ -610,8 +701,8 @@ def instant_clarification_verdict(reply, path, model_calls, guards, enabled=True
         return False, "disabled"
     if not isinstance(reply, str) or reply.strip() not in INSTANT_CLARIFICATION_TEXTS:
         return False, "not a table string"
-    if path not in INSTANT_CLARIFICATION_PATHS:
-        return False, "route not allowlisted"
+    if (reply.strip(), path) not in INSTANT_CLARIFICATION_PAIRS:
+        return False, "route not allowlisted for this string"
     if isinstance(model_calls, bool) or not isinstance(model_calls, int) or model_calls != 0:
         return False, "model was called or the count is unknown"
     if not isinstance(guards, (list, tuple)) or len(guards) != 0:
@@ -644,9 +735,15 @@ def slot_kind_for_reply(reply):
         return "count"
     if r.startswith("Ili nihesabu ") and r.endswith(_SLOT_COUNT_ASK2_TAIL) and "\n" not in r:
         return "count"
-    if r.startswith(SLOT_PAYROLL_AMOUNT):
+    if r.startswith(SLOT_PAYROLL_AMOUNT) or r.startswith(PAYE_SALARY_ASK) or r.startswith(PAYE_PER_EMPLOYEE):
         return "amount"
     return None
+
+
+def slot_subject_for_reply(reply):
+    """'paye' for the two PAYE asks (their completion is ONE employee's salary), else None."""
+    r = reply.strip() if isinstance(reply, str) else ""
+    return "paye" if (r.startswith(PAYE_SALARY_ASK) or r.startswith(PAYE_PER_EMPLOYEE)) else None
 
 
 def make_slot(question, reply, now_ts, delivered=False):
@@ -657,7 +754,8 @@ def make_slot(question, reply, now_ts, delivered=False):
     kind = slot_kind_for_reply(reply)
     if kind is None or not isinstance(question, str) or not question.strip():
         return None
-    return {"kind": kind, "question": question.strip()[:1500], "drafted_at": float(now_ts), "delivered_at": float(now_ts) if delivered else None}
+    return {"kind": kind, "question": question.strip()[:1500], "drafted_at": float(now_ts), "delivered_at": float(now_ts) if delivered else None,
+            "subject": slot_subject_for_reply(reply)}
 
 
 def slot_fresh(slot, now_ts, ttl_s=CLARIFY_SLOT_TTL_S):
@@ -792,17 +890,22 @@ def complete_slot(slot, text):
     if slot.get("kind") == "amount":
         v = _amount_from_short_reply(text)
         if v is not None:
+            if slot.get("subject") == "paye":
+                # "kila mmoja" is the per-person marker the PAYE total-guard reads: the figure is ONE employee's salary, so the completed question computes instead of asking again.
+                return f"{q} Mshahara wa kila mmoja kwa mwezi ni TZS {v:,}."
             return f"{q} Mshahara kwa mwezi ni TZS {v:,}."
         return None
     return None
 
 
 async def deliver(sender, text, ask, send_once, settings, build="dev",
-                  hold_reply=None):
+                  hold_reply=None, ack_claim=None, reply_reached=None):
     """Answer one question. MUST NOT RAISE.
 
     `ask` is an async callable taking the message and returning the model's dict.
     `send_once` is an async callable (to, text) -> (ok, detail).
+    `ack_claim(sender) -> bool` (optional): True when this sender may be acked now AND records it (one ack per 30-minute conversation). `reply_reached(row) -> awaitable bool` (optional): True when the held
+    answer has already reached the participant (a fast reviewer), so no ack is needed. Both None = the old behaviour (an ack whenever the rule says).
     `hold_reply` is an async callable (to, text, row) -> (ok, detail) used for the ANSWER
     ONLY when `settings.supervised` is on — it stores a draft instead of sending it. The ack
     ladder keeps `send_once` regardless, which is the whole reason this is a second
@@ -832,6 +935,8 @@ async def deliver(sender, text, ask, send_once, settings, build="dev",
                 return                     # the answer beat the threshold: stay quiet
             except asyncio.TimeoutError:
                 pass
+            if ack_claim is not None and not ack_claim(sender):
+                return                     # already acked in this conversation (30-minute session)
             state["acks_sent"] += 1
             await send_with_retry(send_once, sender, ACK_TEXT, settings)
 
@@ -936,13 +1041,27 @@ async def deliver(sender, text, ask, send_once, settings, build="dev",
             # it. Nothing is delivered on this path (a model-free auto-send only happens after the review timeout, later and elsewhere), so there is no "answer already
             # delivered" case to suppress here. Still at most ONE ack per question (`acks_sent`), and the 0 kill switch still disables it.
             if ok and state["acks_sent"] == 0 and settings.slow_ack_after_s > 0:
-                state["acks_sent"] += 1
-                try:
-                    await send_with_retry(send_once, sender, ACK_TEXT, settings)
-                except Exception as e:                               # noqa: BLE001
-                    print(f"[ack] held-ack failed - {scrub(e, settings.secrets)}")
-                row["acks_sent"] = state["acks_sent"]
-                row["ack_sent"] = True
+                # 2026-12-02 (founder): the ack is for a participant who has HEARD NOTHING for the threshold (~60 s) -- not for every held question. Wait out the rest of the threshold; if a reviewer's
+                # answer reached them meanwhile, or they were acked within this 30-minute conversation, say nothing.
+                # The wait applies in the SESSION-AWARE mode production uses (ack_claim / reply_reached supplied). Without them (a caller that wired neither) the ack is immediate, as before: waiting a full threshold
+                # in a caller that cannot say whether a reply reached the user would only delay the ack.
+                remaining = settings.slow_ack_after_s - (time.monotonic() - t0)
+                if remaining > 0 and (ack_claim is not None or reply_reached is not None):
+                    await asyncio.sleep(remaining)
+                reached = False
+                if reply_reached is not None:
+                    try:
+                        reached = bool(await reply_reached(row))
+                    except Exception:                                # noqa: BLE001
+                        reached = False
+                if not reached and (ack_claim is None or ack_claim(sender)):
+                    state["acks_sent"] += 1
+                    try:
+                        await send_with_retry(send_once, sender, ACK_TEXT, settings)
+                    except Exception as e:                           # noqa: BLE001
+                        print(f"[ack] held-ack failed - {scrub(e, settings.secrets)}")
+                    row["acks_sent"] = state["acks_sent"]
+                    row["ack_sent"] = True
             # `reply` here is the DRAFT, not what the user received. Renaming the field
             # would break every existing transcript reader, so the distinction is carried
             # by `supervision` — and a reader that ignores it will over-count deliveries,
@@ -1731,6 +1850,7 @@ REPLY_REASONS = {
     "draft_changed": "Hakuna kilichotumwa: rasimu imebadilika tangu kadi hii ilipotumwa. Fungua kiungo kuona ya sasa.",
     "held_by_other": "Hakuna kilichotumwa: rasimu inashikiliwa na {holder} kwa sasa.",
     "send_failed": "Uamuzi umehifadhiwa lakini kutuma kumeshindikana. Angalia kiungo kwenye kadi.",
+    "send_queued": "Uamuzi umehifadhiwa. Kutuma kumechelewa kwa muda; nitajaribu tena kiotomatiki na kukujulisha.",
 }
 
 
@@ -3684,7 +3804,7 @@ def futa_purge(stores, hashes, digits, ledger_hashes=()):
     needles = _futa_needles(hashes, digits)
     canon = canonical_tz_digits(digits)
     digs = canon if len(canon) >= 9 else None
-    counts = {name: 0 for name in ("transcripts", "review", "pending_rows", "disclosures", "daily", "inflight", "autosend", "bridge_ledger", "futa_pending", "aliases", "ledger_index", "clarify_slots")}
+    counts = {name: 0 for name in ("transcripts", "review", "pending_rows", "disclosures", "daily", "inflight", "autosend", "bridge_ledger", "futa_pending", "aliases", "ledger_index", "clarify_slots", "outbox", "ack_sessions")}
     if not needles:
         return counts
     tkeys, rids = set(), set()
@@ -3726,6 +3846,14 @@ def futa_purge(stores, hashes, digits, ledger_hashes=()):
         if k in hs:
             stores["futa_pending"].pop(k, None)
             counts["futa_pending"] += 1
+    for k, v in list(_safe_items(stores["outbox"])) if stores.get("outbox") is not None else ():        # queued answers: the participant's number and the answer text
+        if isinstance(v, dict) and (v.get("sender_hash") in hs or (digs and canonical_tz_digits(v.get("to")) == digs)):
+            stores["outbox"].pop(k, None)
+            counts["outbox"] += 1
+    for k in list((stores.get("ack_sessions") or {}).keys()):          # the last-ack time: keyed by the sender hash
+        if k in hs:
+            stores["ack_sessions"].pop(k, None)
+            counts["ack_sessions"] += 1
     for k in list((stores.get("clarify_slots") or {}).keys()):          # the pending-clarification slot: keyed by the sender hash, holds the person's own words
         if k in hs:
             stores["clarify_slots"].pop(k, None)

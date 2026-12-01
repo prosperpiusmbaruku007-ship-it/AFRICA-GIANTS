@@ -58,8 +58,10 @@ def test_both_missing_asks_for_payroll_and_count():
 
 def test_vague_amount_falls_back_to_generic_salary_ask():
     # An unrecognised blocker -> the generic PAYROLL_AMOUNT (still names the salary need).
-    copy = clarification.compute_clarification("paye", ["monthly_salary: low (model)"])
+    copy = clarification.compute_clarification("nssf", ["gross_monthly_payroll: low (model)"])
     assert copy == clarification.PAYROLL_AMOUNT
+    # 2026-12-02 (founder): PAYE asks for ONE employee's salary, never "mshahara au jumla ya mishahara"
+    assert clarification.compute_clarification("paye", ["monthly_salary: low (model)"]) == clarification.PAYE_SALARY_ASK
 
 
 def test_ambiguous_levy_lists_the_four_levies():

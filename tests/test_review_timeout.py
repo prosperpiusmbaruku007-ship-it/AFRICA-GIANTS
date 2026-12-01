@@ -58,16 +58,18 @@ def test_a_statement_route_calls_the_model_zero_times():
     assert t["path"] == "engine:vat_registration" and t["working"] and t["model_calls"] == 0 and t["guards"] == []
 
 
-def test_an_engine_path_whose_body_the_model_wrote_is_NOT_model_free():
-    """The founder's literal rule ('path: engine:*') would send this. It has a model-written sentence in front of the working."""
-    for q in ("Nina wafanyakazi 15, je SDL inanihusu?",
-              "Mfanyakazi ana mshahara wa jumla wa TZS 500,000 kwa mwezi — mwajiri anachangia kiasi gani NSSF"):
-        t = _trace(q)
-        assert t["path"].startswith("engine:") and t["working"], t
-        assert t["model_calls"] and t["model_calls"] > 0, f"model_calls must reflect the generation: {q}"
-        ok, why = core.engine_only_verdict({"answer_path": t["path"], "engine_working": t["working"], "facts": t["facts"],
-                                           "model_calls": t["model_calls"], "guards": t["guards"], "draft": "x"})
-        assert ok is False and "model" in why
+def test_model_calls_counts_EVERY_model_call_not_only_a_written_body():
+    """2026-12-02 (founder, C): an engine answer no longer carries a model-written sentence, so 'the body the model wrote' is gone as a reason to refuse auto-send. What `model_calls` must still do is count EVERY call: the
+    extractor's fallback is a model call that writes no text and still means a model read the question, so a COMPUTE answer (extraction ran) stays NOT model-free, while an applicability VERDICT (headcount read
+    deterministically) is 0 and is the answer class that became auto-send eligible (measured: eval/results/sweep_engine_only_2026_12_02.json, `newly_autosend_eligible`)."""
+    t = _trace("Mfanyakazi ana mshahara wa jumla wa TZS 500,000 kwa mwezi — mwajiri anachangia kiasi gani NSSF")
+    assert t["path"].startswith("engine:") and t["working"], t
+    assert t["model_calls"] and t["model_calls"] > 0, "the extractor's model call is a model call"
+    ok, why = core.engine_only_verdict({"answer_path": t["path"], "engine_working": t["working"], "facts": t["facts"],
+                                       "model_calls": t["model_calls"], "guards": t["guards"], "draft": "x"})
+    assert ok is False and "model" in why
+    v = _trace("Nina wafanyakazi 15, je SDL inanihusu?")
+    assert v["path"] == "engine:sdl" and v["model_calls"] == 0 and v["guards"] == []
 
 
 def test_a_fact_answer_counts_the_model_call():
@@ -136,19 +138,18 @@ def _guarded(question, body, facts=()):
 
 
 def test_a_BLANKING_guard_is_recorded_and_the_item_it_makes_is_refused():
-    """D-FIDELITY-6: the body states 10% for WCF. The guard deletes the model's sentence and keeps the engine's working --
-    so the reply LOOKS deterministic, which is exactly why 'a guard fired' must be its own refusal (void-list item b)."""
+    """The refusal rule: an item whose guard record says 'blanked' is refused auto-send (void-list item b), because the reply LOOKS deterministic once a guard deleted the model's sentence.
+    2026-12-02 (founder, C): the compute path no longer generates a body, so D-FIDELITY-6 can no longer FIRE there (the WCF 10% sentence is never written). The rule is therefore pinned on a constructed
+    item carrying the guard record, and the live path is pinned to produce NO guard and NO body."""
     r, t = _guarded("Mshahara wa jumla ni TZS 800,000 kwa mwezi, WCF ni kiasi gani?",
                     "Kiwango cha WCF ni asilimia 10 ya mshahara, kwa hiyo unalipa TZS 80,000 kwa ajili ya WCF.")
-    assert t["path"] == "engine:wcf" and t["working"] and t["guards"] == ["blanked"], t
-    assert [sa.guard for sa in r.sub_answers] == ["blanked"] and r.sub_answers[0].text == ""
-    item = {"answer_path": t["path"], "engine_working": t["working"], "facts": t["facts"], "model_calls": t["model_calls"],
-            "guards": t["guards"], "draft": r.text}
+    assert t["path"] == "engine:wcf" and t["working"] and t["guards"] == [] and r.sub_answers[0].text == "", t
+    assert "asilimia 10" not in r.text
+    item = {"answer_path": t["path"], "engine_working": t["working"], "facts": t["facts"], "model_calls": 0, "guards": ["blanked"], "draft": r.text}
     ok, why = core.engine_only_verdict(item)
-    assert ok is False and ("guard" in why or "model" in why)
-    # the guard record ALONE is enough to refuse: pretend the model count had been lost
-    ok, why = core.engine_only_verdict(dict(item, model_calls=0))
     assert ok is False and "guard fired" in why
+    ok, why = core.engine_only_verdict(dict(item, guards=[], model_calls=t["model_calls"]))
+    assert ok is False and "model" in why, "and the extractor's model call keeps the compute answer ineligible"
 
 
 def test_a_REPLACING_guard_is_recorded():
@@ -572,7 +573,10 @@ def test_only_the_two_timeout_helpers_send_to_a_participant_without_a_human_deci
     # (tests/test_reply_approve.py proves by AST that no participant address can reach them). The two stale names were REMOVED, not kept, so they cannot be re-used as a place to add a send.
     allowed = {"_do_auto_send", "_do_holding_notice", "_decide_and_send", "_push_card", "review_reply_and_act", "tell", "_ensure_disclosure", "_send_digest",
                "deliver_pending_notice", "greet_and_send", "answer_and_send", "mint_review_link", "_send_pending_notice",
-               "_hold_for_review", "send_probe"}      # send_probe: roster[0] only, never a participant
+               "_hold_for_review", "send_probe",      # send_probe: roster[0] only, never a participant
+               # 2026-12-02 (founder, B). The OUTBOX re-sends an answer that a REVIEWER ALREADY DECIDED (kind "review": the exact stored `to_send`) or a closed-table instant clarification (kind "instant": the exact
+               # table string); it composes no text and decides nothing. `_outbox_notify` messages REVIEWERS only. Both are pinned by test_outbox_sends_only_decided_text below.
+               "_outbox_sweep", "_outbox_notify"}
     unknown = set(senders) - allowed
     assert not unknown, f"a new function sends: {unknown} -- is it a participant send path, and does R7 allow it?"
 
@@ -993,3 +997,17 @@ def test_health_latency_excludes_an_unstamped_tester_row_by_the_TEST_SENDERS_lis
     mw.REVIEW_QUEUE[row["review_id"]] = row
     lat = mw._review_queue_health()["latency_24h"]
     assert lat["real_participants"]["delivered"] == 0 and lat["including_test_senders"]["delivered"] == 1
+
+
+def test_outbox_sends_only_decided_text_to_the_stored_recipient():
+    """R7: a retry is not a new unreviewed send. The sweep may send ONLY `entry["text"]` to `entry["to"]` (what a reviewer decided, or a closed-table instant string), and entries are created ONLY from those two sources."""
+    fn = _fn("_outbox_sweep")
+    sends = [n for n in ast.walk(fn) if isinstance(n, ast.Call) and getattr(n.func, "id", None) == "_send_once"]
+    assert len(sends) == 1
+    a0, a1 = [ast.get_source_segment(open(os.path.join(_ROOT, "chike-whatsapp", "modal_whatsapp.py"), encoding="utf-8").read(), x) for x in sends[0].args]
+    assert a0 == 'entry["to"]' and a1 == 'entry["text"]', (a0, a1)
+    src = open(os.path.join(_ROOT, "chike-whatsapp", "modal_whatsapp.py"), encoding="utf-8").read()
+    puts = [ast.get_source_segment(src, n) for f in ast.walk(ast.parse(src)) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
+            for n in ast.walk(f) if isinstance(n, ast.Call) and getattr(n.func, "id", None) == "outbox_entry" or (isinstance(n, ast.Call) and getattr(n.func, "attr", None) == "outbox_entry")]
+    assert len(puts) == 2, "exactly two enqueue sites: the reviewer's decided text and the instant clarification"
+    assert any("to_send" in p and '"review"' in p for p in puts) and any('"instant"' in p and 'row.get("reply")' in p for p in puts)

@@ -286,18 +286,36 @@ def test_a_draft_changed_after_the_card_was_pushed_is_refused_through_the_handle
     assert _to(mw, PARTICIPANT) == []
 
 
-def test_a_failed_participant_send_is_recorded_and_the_reviewer_is_not_told_it_was_sent(mw, monkeypatch):
+def test_a_permanent_send_failure_is_recorded_and_the_reviewer_is_not_told_it_was_sent(mw, monkeypatch):
     it = _hold(mw)
 
     async def failing(to, text):
         mw.sent.append((to, text))
-        return (False, "bridge HTTP 502: send_threw") if to == PARTICIPANT else (True, None)
+        return (False, "bridge rejected the send token") if to == PARTICIPANT else (True, None)    # permanent: a retry cannot help
     monkeypatch.setattr(mw, "_send_once", failing)
     out = _reply(mw)
     assert out["approved"] is True and out["code"] == "send_failed"
     done = mw.REVIEW_QUEUE[it["review_id"]]
     assert done["status"] == "sent" and done["send_state"] == "failed", "the decision is stored; the failure is visible"
     assert "Imetumwa ✓" not in _to(mw, PROSPER) and core.REPLY_REASONS["send_failed"] in _to(mw, PROSPER)
+    assert it["review_id"] not in mw.OUTBOX, "a permanent failure is not queued"
+
+
+def test_a_TRANSIENT_send_failure_is_queued_not_lost_and_the_reviewer_is_told_so(mw, monkeypatch):
+    # 2026-12-02 (founder, B): the 2026-12-01 12:38 specimen was a send-ceiling refusal; a bridge 502 is the other retryable class. Both are queued under the review id and retried through the same ceilings.
+    for detail in ("bridge HTTP 502: send_threw", "send ceiling reached (recipient): refused"):
+        it = _hold(mw)
+
+        async def failing(to, text, detail=detail):
+            mw.sent.append((to, text))
+            return (False, detail) if to == PARTICIPANT else (True, None)
+        monkeypatch.setattr(mw, "_send_once", failing)
+        out = _reply(mw)
+        assert out["approved"] is True and out["code"] == "send_queued", detail
+        done = mw.REVIEW_QUEUE[it["review_id"]]
+        assert done["status"] == "sent" and done["send_state"] == "failed" and done["send_queued"] is True
+        assert it["review_id"] in mw.OUTBOX and mw.OUTBOX[it["review_id"]]["text"] == done["final"], "queued under the review id with the SAME text"
+        assert "Imetumwa ✓" not in _to(mw, PROSPER) and core.REPLY_REASONS["send_queued"] in _to(mw, PROSPER)
 
 
 def test_an_accepted_but_not_yet_receipted_send_counts_as_sent_to_the_reviewer(mw, monkeypatch):

@@ -136,7 +136,8 @@ def test_orchestrator_blanks_contradictory_body_and_renders_working_only():
     # added in the Phase D re-run cycle, which keeps the model in the loop — so this also
     # pins that the fidelity guard still blanks a contradictory body on that path.
     assert "TZS 0" in reply.text and "chini ya 10" in reply.text
-    assert reply.sub_answers[0].raw_text == wrong_body  # raw generation preserved for offline rescore
+    # 2026-12-02 (founder, C): the SDL-zero branch no longer asks the model for a body, so the wrong body is never even GENERATED (the fidelity guard that blanked it stays as defence in depth).
+    assert fake.call_count == 0 and reply.sub_answers[0].text == "" and wrong_body not in reply.text
 
 
 def test_orchestrator_keeps_a_faithful_compute_body():
@@ -150,4 +151,5 @@ def test_orchestrator_keeps_a_faithful_compute_body():
     reply = orch.answer("SDL kwa wafanyakazi 15 wenye jumla ya mshahara 6,750,000 ni ngapi?")
 
     assert "236,250" in reply.text
-    assert reply.sub_answers[0].text == good_body       # faithful body retained
+    # 2026-12-02 (founder, C): there is no model body to retain; the engine's text is the whole answer and the model made exactly ONE call (the extractor's), whose reply was not used as text.
+    assert reply.sub_answers[0].text == "" and good_body not in reply.text and fake.call_count == 1

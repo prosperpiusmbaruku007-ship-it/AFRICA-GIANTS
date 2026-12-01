@@ -290,7 +290,7 @@ def test_the_kill_switch_disables_the_ack():
 
 
 def test_the_ack_is_exactly_the_founders_text_and_swahili_only():
-    assert core.ACK_TEXT == "Nimepata swali lako \U0001f64f Jibu linaandaliwa na kukaguliwa; litakufikia hapa hapa."
+    assert core.ACK_TEXT == "Nimepata swali lako \U0001f64f"      # 2026-12-02 (founder): the second sentence is dropped
     for english in ("Got your question", "Still working", "One moment", "I won't leave", "system starts"):
         assert english not in core.ACK_TEXT
     assert "\n" not in core.ACK_TEXT, "one line: there is no second (English) line any more"

@@ -55,9 +55,12 @@ def test_PLANT_a_bare_first_person_veto_removes_the_regime_question(monkeypatch)
 
 def test_the_extra_residency_line_only_for_first_person_foreign_paye_with_no_figure():
     L = clarification.PAYROLL_AMOUNT_RESIDENCY_LINE
-    assert clarification.payroll_amount_for(FIRST_PERSON_AMOUNT) == clarification.PAYROLL_AMOUNT + L
-    assert clarification.payroll_amount_for("PAYE yangu kama mgeni ni kiasi gani?") == clarification.PAYROLL_AMOUNT + L
-    for q in ("Nikatwe PAYE kiasi gani mimi?", R1, "Mgeni PAYE kiasi gani mimi, mshahara 2,000,000?", "", "SDL yangu ni kiasi gani mimi?"):
+    # 2026-12-02: a PAYE ask is the PER-EMPLOYEE copy (PAYE_SALARY_ASK); the residency line rides on it exactly as it rode on the generic ask
+    assert clarification.payroll_amount_for(FIRST_PERSON_AMOUNT) == clarification.PAYE_SALARY_ASK + L
+    assert clarification.payroll_amount_for("PAYE yangu kama mgeni ni kiasi gani?") == clarification.PAYE_SALARY_ASK + L
+    for q in ("Nikatwe PAYE kiasi gani mimi?", R1, "Mgeni PAYE kiasi gani mimi, mshahara 2,000,000?"):
+        assert clarification.payroll_amount_for(q) == clarification.PAYE_SALARY_ASK, q
+    for q in ("", "SDL yangu ni kiasi gani mimi?"):
         assert clarification.payroll_amount_for(q) == clarification.PAYROLL_AMOUNT, q
     assert "UKAAZI WA KIKODI" in L and "si uraia" in L
 
@@ -70,7 +73,7 @@ def test_end_to_end_orchestrator_first_person_foreign_gets_the_clarification_plu
     fake = FakeBackend(scripted_reply="SHOULD NOT BE CALLED")
     reply = Orchestrator(backend=fake, retriever=lambda q: []).answer(FIRST_PERSON_AMOUNT)
     assert reply.needs_clarification is True and fake.call_count == 0
-    assert reply.text == clarification.PAYROLL_AMOUNT + clarification.PAYROLL_AMOUNT_RESIDENCY_LINE
+    assert reply.text == clarification.PAYE_SALARY_ASK + clarification.PAYROLL_AMOUNT_RESIDENCY_LINE
 
 
 def test_end_to_end_orchestrator_R1_and_R2_are_model_free_statements():

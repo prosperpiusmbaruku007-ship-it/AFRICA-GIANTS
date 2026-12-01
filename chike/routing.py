@@ -2633,6 +2633,32 @@ _PENALTY_ASK = re.compile(r"(?<![a-z])(?:riba|adhabu|faini|penalty|interest|fine
 _NO_EMPLOYEES = re.compile(r"(?<![a-z])(?:sina|hatuna|hakuna)\s+(?:wafanyakazi|mfanyakazi|waajiriwa)(?![a-z])")
 
 
+_PAYE_PER_PERSON = re.compile(r"kila\s+(?:mmoja|mfanyakazi|mtu|mmojawapo|mwajiriwa|kichwa)")
+_PAYE_TOTAL_CUE = re.compile(r"\bjumla\b|\byote\b|\bwote\b|kwa\s+pamoja|payroll\s+yote")
+
+
+_PAYE_SINGULAR = re.compile(r"\bmfanyakazi\b|\byake\b|\bwake\b|\bmmoja\b")
+# ONE named employee with a salary ("Mfanyakazi anapata TZS 760,000 na nataka PAYE yake"): a "jumla" elsewhere in the sentence belongs to another levy (SDL's total payroll), not to this salary.
+_PAYE_ONE_EMPLOYEES_SALARY = re.compile(r"\bmfanyakazi\b[^.?!]{0,40}\b(?:anapata|analipwa|mshahara)\b|\bmshahara\s+wa(?:ke|\s+mfanyakazi)\b")
+
+
+def paye_offered_a_total(text: str) -> bool:
+    """True when a PAYE question offers a TOTAL payroll, or several employees with no sign that the figure is ONE person's. PAYE is computed per employee, so such a question is asked back
+    (clarification.PAYE_PER_EMPLOYEE), never computed. NOT a total (it computes): a per-person marker ("kila mmoja"); an enumeration of individual salaries ("mmoja anapata A mwingine B", which the engine
+    already answers employee by employee); a total CUE absent and a singular employee named ("Mfanyakazi analipwa 900,000 ... nina wafanyakazi 12 -- PAYE yake"). Pure string logic.
+
+    Narrowed after the 2026-12-02 corpus sweep: the first draft also fired on any headcount above 1, which blocked a correct per-employee computation and a one-employee question that merely mentioned the headcount."""
+    ql = text.lower()
+    if _PAYE_PER_PERSON.search(ql):
+        return False
+    if swn.parse_individual_salaries(text) or _PAYE_ONE_EMPLOYEES_SALARY.search(ql):
+        return False
+    if _PAYE_TOTAL_CUE.search(ql):
+        return True
+    count = swn.parse_count(text)
+    return count is not None and count > 1 and not _PAYE_SINGULAR.search(ql)
+
+
 def is_uncomputable_payroll_amount(text: str) -> bool:
     """Never-guess (R8) fabrication guard for the FACT/RAG path.
 

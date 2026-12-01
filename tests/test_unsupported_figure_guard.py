@@ -152,7 +152,9 @@ def test_the_guard_is_WIRED_on_the_compute_path_and_NOT_on_the_fact_path():
     assert "WCF inahusu waajiri wote" in reply.text, (
         f"the engine's working must still render — blanking the body may never ship silence "
         f"where a working exists: {reply.text!r}")
-    assert fake.call_count == 1, "the model was in the loop, so this exercised the real path"
+    # 2026-12-02 (founder, C): the WCF applicability verdict is the engine's text alone, so the model is not called and the fabricated figure cannot be generated at all (closed by construction); the rule below
+    # stays for any path that regains a model body, and the fact-path test after this one still pins why it is NOT widened there.
+    assert fake.call_count == 0, "no model body is generated for an engine verdict"
 
 
 def test_the_FACT_path_is_deliberately_untouched_and_the_probe_says_why():

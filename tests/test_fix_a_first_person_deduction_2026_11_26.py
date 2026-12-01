@@ -75,7 +75,8 @@ def test_end_to_end_the_specimen_gets_the_clarification_and_never_the_model(q):
     fake = FakeBackend(scripted_reply="Kwa mshahara wa TZS 800,000, PAYE ni TZS 78,000.")
     reply = Orchestrator(backend=fake, retriever=lambda x: []).answer(q)
     assert reply.needs_clarification is True and fake.call_count == 0
-    assert reply.text == clarification.PAYROLL_AMOUNT, "no residency line: these are not foreign"
+    want = clarification.PAYE_SALARY_ASK if "paye" in q.lower() else clarification.PAYROLL_AMOUNT   # 2026-12-02: a PAYE ask is the per-employee copy; a bare "kodi" ask stays the generic payroll ask
+    assert reply.text == want, "no residency line: these are not foreign"
 
 
 def test_end_to_end_the_shop_owner_still_reaches_the_model_path():

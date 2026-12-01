@@ -28,9 +28,13 @@ PAYROLL_AMOUNT_RESIDENCY_LINE = " Kumbuka: kiwango cha PAYE kinategemea UKAAZI W
 
 
 def payroll_amount_for(question: str = "") -> str:
-    """PAYROLL_AMOUNT, plus the one residency line when the question is a first-person no-figure PAYE ask naming mgeni / foreign status."""
+    """The no-figure payroll ask. For a question that names PAYE (and no other levy) it is the PER-EMPLOYEE copy (PAYE_SALARY_ASK, or PAYE_PER_EMPLOYEE when a total / several employees was offered); otherwise
+    PAYROLL_AMOUNT. Plus the one residency line when the question is a first-person no-figure PAYE ask naming mgeni / foreign status."""
     from . import routing
-    return PAYROLL_AMOUNT + (PAYROLL_AMOUNT_RESIDENCY_LINE if question and routing.first_person_foreign_paye_no_figure(question) else "")
+    residency = PAYROLL_AMOUNT_RESIDENCY_LINE if question and routing.first_person_foreign_paye_no_figure(question) else ""
+    if question and routing.all_explicit_levies(question) == ["paye"]:
+        return (PAYE_PER_EMPLOYEE if _AGGREGATE_ASK.search(question.lower()) else PAYE_SALARY_ASK) + residency
+    return PAYROLL_AMOUNT + residency
 
 
 # Compute-intent but the specific levy is unresolved ('ambiguous_multi').
@@ -305,7 +309,55 @@ def applicability_clarification(computation_type):
 # ⚖️ CLOSED TABLE of clarification strings that may be SENT WITHOUT A REVIEWER (founder amendment 2026-12-01; CLAUDE.md). Fixed text, no model wrote it, no figure in it except a locked fact
 # (the SDL threshold of 10: locked fact sdl_threshold, via rates.SDL_MIN_EMPLOYEES). Adding a string here widens what sends unreviewed: that is a change to the amendment, not a code change.
 # chike-whatsapp/handler_core.INSTANT_CLARIFICATION_TEXTS is the dual-file copy (tests/test_instant_clarification.py asserts equality).
-INSTANT_CLARIFICATION_TEXTS = frozenset({applicability_clarification("sdl")})
+# PAYE (founder, 2026-12-02): PAYE is computed PER EMPLOYEE, so the ask is for ONE employee's monthly salary, never "mshahara au jumla ya mishahara" (which invited a total payroll that PAYE must not be computed on).
+PAYE_SALARY_ASK = (
+    "Ili nihesabu PAYE, niambie mshahara wa mwezi wa mfanyakazi MMOJA (kabla ya makato). "
+    "PAYE hukokotolewa kwa kila mfanyakazi, si kwa jumla ya mishahara."
+)
+# Shown when the asker gave a TOTAL payroll or several employees: explain, then ask per employee. Never a PAYE figure on a total.
+PAYE_PER_EMPLOYEE = (
+    "PAYE hukokotolewa kwa kila mfanyakazi kivyake, si kwa jumla ya mishahara ya wote. "
+    "Niambie mshahara wa mwezi wa kila mfanyakazi (au wa mfanyakazi mmoja unayetaka kujua), nami nitahesabu PAYE yake."
+)
+
+# The authority that owns a figure, as ONE fixed closing line on an engine-only answer (founder, 2026-12-02: "answer first; the 'Thibitisha na ...' line last"). A computation type with no entry gets NO line:
+# a wrong authority is a fabricated source, so absence is the safe direction. Authorities are whitelisted portals only (tra.go.tz, nssf.go.tz, wcf.go.tz, kazi.go.tz).
+_VERIFY_AUTHORITY = {
+    "paye": "TRA (tra.go.tz)", "sdl": "TRA (tra.go.tz)", "presumptive": "TRA (tra.go.tz)", "corporate_tax": "TRA (tra.go.tz)", "partnership_tax": "TRA (tra.go.tz)",
+    "rent_wht": "TRA (tra.go.tz)", "vat_registration": "TRA (tra.go.tz)", "efd_requirement": "TRA (tra.go.tz)",
+    "nssf": "NSSF (nssf.go.tz)", "wcf": "WCF (wcf.go.tz)", "minimum_wage": "Wizara ya Kazi (kazi.go.tz)",
+}
+
+
+def verify_authority(computation_name):
+    """'TRA (tra.go.tz)' etc. for a computation type, or None."""
+    return _VERIFY_AUTHORITY.get(str(computation_name or ""))
+
+
+def verify_line(computation_name):
+    """The closing 'Thibitisha na ...' line for ONE computation type, or None."""
+    a = verify_authority(computation_name)
+    return f"Thibitisha na {a}." if a else None
+
+
+def combined_verify_line(computation_names):
+    """ONE closing line for a whole (possibly multi-part) reply: the distinct authorities in order of first appearance, 'Thibitisha na TRA (tra.go.tz), NSSF (nssf.go.tz).' None if there are none."""
+    seen = []
+    for n in computation_names:
+        a = verify_authority(n)
+        if a and a not in seen:
+            seen.append(a)
+    return f"Thibitisha na {', '.join(seen)}." if seen else None
+
+
+# (text, route) PAIRS: a reply qualifies only as EXACTLY one of these strings on exactly its route.
+INSTANT_CLARIFICATION_PAIRS = frozenset({
+    (applicability_clarification("sdl"), "engine:sdl:ask"),
+    (PAYE_SALARY_ASK, "clarification"),
+    (PAYE_PER_EMPLOYEE, "clarification"),
+    (PAYE_PER_EMPLOYEE, "engine:paye:ask"),     # the PAYE total-payroll guard in the compute path (model-free: no extraction ran)
+})
+INSTANT_CLARIFICATION_TEXTS = frozenset(t for t, _ in INSTANT_CLARIFICATION_PAIRS)
 
 
 def compute_clarification(computation_type, reasons, question=""):
@@ -364,6 +416,12 @@ def compute_clarification(computation_type, reasons, question=""):
         return f"Ili nihesabu {levy}, {ask}. Kisha nitahesabu."
     if ("role ambiguous" in blob or "base ambiguous" in blob
             or "per-person" in blob or "per person" in blob):
+        if computation_type == "paye":
+            # PAYE is per employee: never "is this the total?" (founder, 2026-12-02). The per-employee EXPLANATION is for a question that suggests a total or several people; a single employee with ambiguous figures
+            # (basic + allowance, a bonus) is asked for the one monthly salary before deductions (the sweep showed the explanation was a poor fit there).
+            from . import routing, swahili_numbers
+            plural = bool(question) and (_AGGREGATE_ASK.search(question.lower()) or (swahili_numbers.parse_count(question) or 0) > 1)
+            return PAYE_PER_EMPLOYEE if plural else PAYE_SALARY_ASK
         return (f"Ili nihesabu {levy}, niambie kama kiasi ni kwa kila mfanyakazi au ni jumla "
                 "ya wote, pamoja na idadi ya wafanyakazi.")
 
@@ -374,7 +432,9 @@ def compute_clarification(computation_type, reasons, question=""):
     if "employee_count" in missing and amount_missing:
         return (f"Ili nihesabu {levy}, nahitaji jumla ya mishahara kwa mwezi NA idadi ya "
                 "wafanyakazi. Tafadhali nipe namba hizo mbili.")
-    # Missing/vague amount, wrong-base, too-small, or any other blocker -> ask for the salary.
+    # Missing/vague amount, wrong-base, too-small, or any other blocker -> ask for the salary. PAYE asks for ONE employee's salary (founder, 2026-12-02).
+    if computation_type == "paye":
+        return PAYE_PER_EMPLOYEE if (question and _AGGREGATE_ASK.search(question.lower())) else PAYE_SALARY_ASK
     return PAYROLL_AMOUNT
 
 

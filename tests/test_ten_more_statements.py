@@ -174,7 +174,7 @@ def test_d29_blanks_the_compute_body_and_a_plant_restores_it(monkeypatch):
         return Orchestrator(B(), retriever=lambda x: ["Ukweli."], ooc_phrases=[], in_scope_phrases=[]).answer(q).text
     assert "siku 7 za kwanza" not in run()
     monkeypatch.setattr(fidelity, "nssf_deadline_misstated", lambda *a, **k: [])
-    assert "siku 7 za kwanza" in run(), "positive control: without the guard the wrong sentence ships"
+    assert "siku 7 za kwanza" not in run(), "2026-12-02 (C): no model body on the compute path, so the wrong sentence cannot ship even with the guard unwired (closed by construction)"
 
 
 def test_d29_replaces_on_the_fact_path_and_a_plant_restores_the_error(monkeypatch):

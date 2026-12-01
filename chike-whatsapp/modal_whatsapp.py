@@ -251,6 +251,11 @@ REVIEW_PUSHES = modal.Dict.from_name("chike-review-pushes-kv", create_if_missing
 # CLARIFICATION MEMORY (founder-approved 2026-12-01): one key per sender hash -> {kind, question, drafted_at, delivered_at}. Holds the person's own question text, so FUTA deletes it (futa_purge `clarify_slots`).
 # Never appended to: a single put/pop per sender, no read-modify-write across an await.
 CLARIFY_SLOTS = modal.Dict.from_name("chike-clarify-slots-kv", create_if_missing=True)
+# OUTBOX (founder, 2026-12-02): an answer that could not be SENT for a transient reason (send ceiling, bridge down) is queued here and retried by the one-minute sweep. Key = the idempotency key (the review id,
+# or a hash for an instant send); put(skip_if_exists) makes a second enqueue a no-op. Values hold the participant's number and the answer text, so FUTA deletes them (futa_purge `outbox`).
+OUTBOX = modal.Dict.from_name("chike-outbox-kv", create_if_missing=True)
+# ACK SESSIONS (founder, 2026-12-02): sender hash -> time of the last "Nimepata swali lako" ack. At most ONE ack per 30-minute conversation. Hash and a timestamp only.
+ACK_SESSIONS = modal.Dict.from_name("chike-ack-sessions-kv", create_if_missing=True)
 # BRIDGE_SEND_TOKEN is the only key used from it; attached here so no one has to copy a token
 # between secrets by hand.
 BRIDGE_SECRET = modal.Secret.from_name("chike-bridge")
@@ -268,7 +273,7 @@ def _settings():
         supervised_model_timeout_s=float(os.environ.get("SUPERVISED_MODEL_TIMEOUT_S", "1800")),
         max_renotifies=int(os.environ.get("MAX_RENOTIFIES", "1") or 1),
         digest_min_wait_s=_core().parse_digest_min_wait(os.environ.get("DIGEST_MIN_WAIT_S")),
-        slow_ack_after_s=float(os.environ.get("SLOW_ACK_AFTER_S", "12")),
+        slow_ack_after_s=float(os.environ.get("SLOW_ACK_AFTER_S", "60")),
         instant_clarify=_core().parse_instant_clarify(os.environ.get("INSTANT_CLARIFY")),
         cold_start_suspected_s=float(os.environ.get("COLD_START_SUSPECTED_S", "30")),
         send_attempts=int(os.environ.get("SEND_ATTEMPTS", "2")),
@@ -460,12 +465,37 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
             captured["guards"] = list(g) if isinstance(g, (list, tuple)) else None
         return result
 
+    def _ack_claim(to):
+        """True when this sender may be acked now; records it. One ack per 30-minute conversation (founder, 2026-12-02). Fails OPEN to 'ack' only if the store cannot be read: a missing ack is the lesser harm."""
+        try:
+            h = core.sender_ids(to, settings.sender_salt)[0]
+            last = ACK_SESSIONS.get(h)
+            now_t = _time.time()
+            if last is not None and 0 <= now_t - float(last) < core.ACK_SESSION_S:
+                return False
+            ACK_SESSIONS.put(h, now_t)
+            return True
+        except Exception:                                            # noqa: BLE001
+            return True
+
+    async def _reply_reached(_row):
+        """Has the HELD answer already reached the participant (a fast reviewer)? Then no ack is needed."""
+        rid = captured.get("rid")
+        if not rid:
+            return False
+        try:
+            it = REVIEW_QUEUE.get(rid)
+            return bool(isinstance(it, dict) and it.get("send_ok") is True)
+        except Exception:                                            # noqa: BLE001
+            return False
+
     async def _hold_for_review(to, reply_text, row):
         item = core.review_item(row=row, sender=to, draft=reply_text,
                                 engine_working=captured.get("working"),
                                 facts=captured.get("facts", ()),
                                 model_calls=captured.get("model_calls"), guards=captured.get("guards"))
         item["retry_of"] = retry_of
+        captured["rid"] = item.get("review_id")
         item["disclosure_state"] = disclosure.get("disclosure_state")     # the card warns if it failed
         item["answer_path"] = captured.get("path")                         # engine vs model, on the card
         item["answer_trace"] = core.answer_trace_record(captured.get("path"), captured.get("model_calls"), captured.get("guards"), row.get("fallback"), row.get("error_class"))
@@ -518,12 +548,21 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     row = await core.deliver(
         sender, (_completed["text"] or text), ask_capturing,      # the COMPLETED question when a slot was filled, so the reviewer card shows the context, not a bare "6"      # ALWAYS capturing (2026-11-25): the answer-path log needs path / model_calls / guards in every mode
         _send_once, settings, BUILD,
-        hold_reply=_hold_for_review if settings.supervised else None)
+        hold_reply=_hold_for_review if settings.supervised else None,
+        ack_claim=None if retry_of else _ack_claim, reply_reached=_reply_reached)
     if retry_of:
         row["retry_of"] = retry_of
     row.update(disclosure)
     if _completed["text"]:
         row["typed"] = text                                              # what the person actually sent (the row's `question` is the completed text)
+    if (row.get("supervision") == "instant_clarification" and row.get("send_ok") is False and core.send_failure_retryable(row.get("send_error"))):
+        try:                                                              # an instant question that could not be sent (ceiling / bridge down) is queued, not dropped
+            import hashlib as _hl
+            _k = "instant:" + _hl.sha256(f"{_sh}:{row.get('ts')}:{row.get('reply')}".encode("utf-8")).hexdigest()[:20]
+            if _outbox_put(core.outbox_entry(_k, "instant", sender, row.get("reply"), _time.time(), row.get("send_error"), sender_hash=_sh)):
+                row["send_queued"] = True
+        except Exception as e:                                           # noqa: BLE001
+            print(f"[outbox] instant enqueue failed ({type(e).__name__})")
     row["slot_completed"] = _completed["kind"]                          # 'count' | 'amount' | None: the kind only, never the text
     row["slot_cleared"] = _completed["cleared"]
     if not retry_of and not row.get("fallback") and row.get("error_class") is None:
@@ -2248,6 +2287,11 @@ async def _decide_and_send(rid, existing, number, name, action, edited, reason, 
             _slot_after_review_send(updated, existing, to_send)           # the clarification-memory clock starts HERE (founder, 2026-12-01)
         updated["send_ok"], updated["send_error"] = send_ok, send_error
         updated["send_state"] = core.send_state(send_ok, send_error)
+        if (not send_ok) and core.send_failure_retryable(send_error):
+            # OUTBOX (founder, 2026-12-02): a transient failure (send ceiling, bridge down) must not lose a reviewed answer. Queue it under the review id (the idempotency key), bounded attempts, same ceilings.
+            if _outbox_put(core.outbox_entry(rid, "review", existing["sender"], to_send, _t.time(), send_error, review_id=rid, sender_hash=updated.get("sender_hash"),
+                                             notify=number)):
+                updated["send_queued"] = True
         # THE DELIVERY STAMP (founder, 2026-11-28): when the send call RETURNED (on WhatsApp's delivery receipt when send_state is "delivered") and how long it took, so decision -> delivered is measurable per row.
         updated["send_returned_ts"] = _dt.now(_tz.utc).isoformat(timespec="seconds")
         updated["send_ms"] = int((_t.monotonic() - _t0) * 1000)
@@ -2287,7 +2331,7 @@ async def _decide_and_send(rid, existing, number, name, action, edited, reason, 
     print(f"[review] {updated['status'].upper()} {rid} by {name} "
           f"latency={updated.get('decision_latency_s')}s "
           f"reason={updated.get('edit_reason')!r}", flush=True)
-    return {"ok": True, "status": updated["status"], "by": name, "send_ok": send_ok,
+    return {"ok": True, "status": updated["status"], "by": name, "send_ok": send_ok, "queued": bool(updated.get("send_queued")),
             "send_error": send_error, "send_state": updated.get("send_state")}, 200
 
 
@@ -2375,6 +2419,9 @@ async def review_reply_and_act(sender: str, text: str, quoted_id: str = None, se
     if body.get("ok") and (body.get("send_ok") or core.is_pending_receipt(body.get("send_error"))):
         await tell(number, core.REPLY_APPROVED_TEXT)
         return {"approved": True, "code": "approve"}
+    if body.get("ok") and body.get("queued"):
+        await tell(number, core.REPLY_REASONS["send_queued"])
+        return {"approved": True, "code": "send_queued"}
     await tell(number, core.REPLY_REASONS["send_failed"] if body.get("ok") else core.REPLY_REASONS["decided"].format(status="?", by="?"))
     return {"approved": bool(body.get("ok")), "code": "send_failed" if body.get("ok") else "decide_refused"}
 
@@ -2533,7 +2580,7 @@ def _futa_stores():
     """Every hot store that can hold a participant's records, by the names handler_core.futa_purge expects."""
     return {"transcripts": TRANSCRIPTS, "review": REVIEW_QUEUE, "pending_rows": PENDING_ROWS, "disclosures": DISCLOSURES, "daily": DAILY_LIMIT,
             "inflight": INFLIGHT, "autosend": AUTOSEND, "bridge_ledger": BRIDGE_LEDGER, "futa_pending": FUTA_PENDING, "aliases": IDENTITY_ALIASES, "ledger_index": LEDGER_INDEX,
-            "clarify_slots": CLARIFY_SLOTS}
+            "clarify_slots": CLARIFY_SLOTS, "outbox": OUTBOX, "ack_sessions": ACK_SESSIONS}
 
 
 def _record_alias(sender, sender_lid):
@@ -3034,6 +3081,114 @@ async def _do_holding_notice(it, settings):
 
 @app.function(image=image, secrets=SECRETS, timeout=300, schedule=_sched(modal.Period(minutes=1)))
 async def review_timeout_sweep():
+    await _outbox_sweep()
+    return await _review_timeout_sweep_inner()
+
+
+def _outbox_put(entry):
+    """Queue one entry under its idempotency key. True if it is now queued (new, or already there). Never raises."""
+    try:
+        OUTBOX.put(entry["key"], entry, skip_if_exists=True)
+        return True
+    except Exception as e:                                           # noqa: BLE001
+        print(f"[outbox] not queued ({type(e).__name__})", flush=True)
+        return False
+
+
+async def _outbox_notify(entry, text):
+    """Tell the deciding reviewer (or the roster if unknown). Best effort; a failure to tell never undoes anything."""
+    core = _core()
+    settings = _settings()
+    targets = [entry["notify"]] if entry.get("notify") else [n for n, _ in settings.roster]
+    for n in targets:
+        try:
+            await _send_once(n, text)
+        except Exception as e:                                       # noqa: BLE001
+            print(f"[outbox] reviewer notice failed ({type(e).__name__})", flush=True)
+
+
+async def _outbox_final(key, entry, why):
+    """The retry budget is spent (or the failure is permanent / ambiguous): remove the entry, record it on the review item, tell the reviewer, and fail-ping healthchecks (at most hourly)."""
+    core = _core()
+    ambiguous = why == "ambiguous"
+    try:
+        OUTBOX.pop(key, None)
+    except Exception:                                                # noqa: BLE001
+        pass
+    if entry.get("review_id"):
+        try:
+            it = REVIEW_QUEUE.get(entry["review_id"])
+            if isinstance(it, dict):
+                it["send_final_failure"] = why
+                REVIEW_QUEUE[entry["review_id"]] = it
+        except Exception:                                            # noqa: BLE001
+            pass
+    await _outbox_notify(entry, core.OUTBOX_AMBIGUOUS_TEXT if ambiguous else core.OUTBOX_FINAL_FAILURE_TEXT)
+    await _ceiling_alert("outbox_final", f"answer not delivered ({why}) after {entry.get('attempts')} attempts", label="OUTBOX")
+    print(f"[outbox] FINAL {why} key-class={entry.get('kind')} attempts={entry.get('attempts')}", flush=True)
+
+
+async def _outbox_sweep():
+    """Once a minute (inside review_timeout_sweep: the workspace is at its scheduled-function limit). Retries due entries THROUGH THE SAME CEILINGS; bounded attempts and age; an attempt is marked inflight BEFORE
+    the send, so a crash mid-send leaves an entry that is reported as AMBIGUOUS and never resent (at-most-once beats a duplicate answer)."""
+    import time as _t
+    core = _core()
+    out = {"seen": 0, "sent": 0, "retried": 0, "final": 0}
+    try:
+        items = list(OUTBOX.items())
+    except Exception as e:                                           # noqa: BLE001
+        print(f"[outbox] unreadable ({type(e).__name__})", flush=True)
+        return out
+    for key, entry in items[:25]:
+        if not isinstance(entry, dict) or str(key).startswith("claim:"):
+            continue
+        out["seen"] += 1
+        now_t = _t.time()
+        st = core.outbox_state(entry, now_t)
+        if st == "wait":
+            continue
+        if st in ("expired", "exhausted", "ambiguous"):
+            await _outbox_final(key, entry, st)
+            out["final"] += 1
+            continue
+        # st == "due": claim THIS attempt (one container proceeds), mark inflight, send, record the outcome
+        try:
+            if not OUTBOX.put(f"claim:{key}:{int(entry.get('attempts') or 0)}", now_t, skip_if_exists=True):
+                continue
+            entry = {**entry, "inflight_ts": now_t}
+            OUTBOX[key] = entry
+        except Exception:                                            # noqa: BLE001
+            continue
+        ok, detail = await _send_once(entry["to"], entry["text"])
+        if ok:
+            OUTBOX.pop(key, None)
+            out["sent"] += 1
+            if entry.get("review_id"):
+                try:
+                    it = REVIEW_QUEUE.get(entry["review_id"])
+                    if isinstance(it, dict):
+                        it.update(send_ok=True, send_error=None, send_state="delivered", sent_after_retry=True, retry_attempts=int(entry.get("attempts") or 0) + 1)
+                        REVIEW_QUEUE[entry["review_id"]] = it
+                except Exception:                                    # noqa: BLE001
+                    pass
+            if entry.get("kind") == "review":
+                await _outbox_notify(entry, core.OUTBOX_SENT_TEXT)
+            continue
+        if core.classify_send_failure(detail) == "ambiguous":
+            await _outbox_final(key, entry, "ambiguous")
+            out["final"] += 1
+            continue
+        nxt = core.outbox_after_failure(entry, _t.time(), detail)
+        if nxt is None:
+            await _outbox_final(key, entry, "permanent")
+            out["final"] += 1
+        else:
+            OUTBOX[key] = nxt
+            out["retried"] += 1
+    return out
+
+
+async def _review_timeout_sweep_inner():
     """Once a minute: for each pending draft past the window, auto-send a model-free engine answer, or send ONE holding
     message for anything else. A no-op unless AUTOSEND_ENGINE is explicitly on (fail-closed)."""
     core = _core()
@@ -3311,7 +3466,7 @@ def health():
         "daily_question_limit": _health_daily_limit(),
         "digest_min_wait_s": _health_digest_min_wait(),
         "review_timeout": _review_timeout_health(),
-        "slow_ack_after_s": float(os.environ.get("SLOW_ACK_AFTER_S", "12")),
+        "slow_ack_after_s": float(os.environ.get("SLOW_ACK_AFTER_S", "60")),
         "prewarm": _health_prewarm(),
         "instant_clarify": _health_instant_clarify(),
         # Reported so the live check can prove WHICH ack timing is serving. R16: a

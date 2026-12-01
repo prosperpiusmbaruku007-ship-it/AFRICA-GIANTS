@@ -317,6 +317,10 @@ class Orchestrator:
         # produced the correct comparison).
         if sq.computation_type == "minimum_wage":
             return self._answer_minimum_wage(sq)
+        # PAYE IS PER EMPLOYEE, SO IT IS NEVER COMPUTED ON A TOTAL (founder, 2026-12-02). Found live: "PAYE ya jumla ya mishahara ya wafanyakazi wote TZS 8,000,000" returned PAYE on 8,000,000 as ONE salary
+        # (2,228,000). A question that offers a TOTAL payroll, or several employees with no per-person marker ("kila mmoja"), gets the per-employee explanation + ask, model-free. Safe direction: it asks.
+        if sq.computation_type == "paye" and routing.paye_offered_a_total(sq.text):
+            return SubAnswer(sub_question=sq, text=clarification.PAYE_PER_EMPLOYEE, needs_clarification=True)
         # VAT REGISTRATION / EFD — same treatment, same reason (SAFETY-3: the threshold was
         # recited correctly in the sentence that misapplied it). No REQUIRED_FIELDS, no slot
         # extractor, no model on the path.
@@ -418,9 +422,8 @@ class Orchestrator:
                 # figure without also changing their register, and _render appends `working`
                 # verbatim so 'TZS 0' is guaranteed present whatever the model says.
                 result = rules_engine.sdl_zero_below_threshold(zero_count)
-                prompt = self._build_compute_prompt(sq.text, result)
-                reply = self._generate(prompt)
-                return SubAnswer(sub_question=sq, text=reply, computation=result)
+                # 2026-12-02 (founder, C): a deterministic answer is the ENGINE'S TEXT ONLY -- no model-written sentence before or after it. The verify line is appended by _render, last.
+                return self._deterministic_answer(sq, result)
 
         # PATTERN F2. The headcount differs BY NAMED MONTH and straddles the threshold
         # (eval_329: Januari 9, Februari 10, one payroll). One figure is wrong whichever month
@@ -552,9 +555,8 @@ class Orchestrator:
                         inputs["employer_rate"], inputs["employee_rate"] = split
                         inputs["party"] = "total"
                 result = rules_engine.compute(sq.computation_type, **inputs)
-                prompt = self._build_compute_prompt(sq.text, result)
-                reply = self._generate(prompt)
-                return SubAnswer(sub_question=sq, text=reply, computation=result)
+                # 2026-12-02 (founder, C): a deterministic answer is the ENGINE'S TEXT ONLY -- no model-written sentence before or after it. The verify line is appended by _render, last.
+                return self._deterministic_answer(sq, result)
             # PREREQ-1 M1/M2/M3: the compute path is blocked because the only figure offered
             # is NOT a payroll base (a loan, rent, market value, utility bill, or a count of
             # machines/invoices/branches). Asking for a salary here validates the false
@@ -605,9 +607,8 @@ class Orchestrator:
                                  needs_clarification=True)
             inputs["resident"] = routing.paye_resident(sq.text)
         result = rules_engine.compute(sq.computation_type, **inputs)
-        prompt = self._build_compute_prompt(sq.text, result)
-        reply = self._generate(prompt)
-        return SubAnswer(sub_question=sq, text=reply, computation=result)
+        # 2026-12-02 (founder, C): a deterministic answer is the ENGINE'S TEXT ONLY -- no model-written sentence before or after it. The verify line is appended by _render, last.
+        return self._deterministic_answer(sq, result)
 
     def _generate(self, prompt):
         self._model_calls += 1
@@ -943,9 +944,19 @@ class Orchestrator:
                     result, confirmed_when_applicable=True, restate=claim)
                 if agrees else
                 rules_engine.deny_positive_premise(result, restate=claim))
-        prompt = self._build_compute_prompt(sq.text, result)
-        reply = self._generate(prompt)
-        return SubAnswer(sub_question=sq, text=reply, computation=result)
+        # 2026-12-02 (founder, D): an SDL verdict "applies" (10 or more employees) whose question ALSO states the payroll gets the AMOUNT too: 3.5% x payroll, from the locked rate via compute_sdl. The payroll
+        # goes through the SAME deterministic extractor checks as the compute path (wage evidence, non-payroll bases such as mauzo/faida/mtaji, foreign currency, vague/approximate quantities): a figure that
+        # does not pass them is NOT used and the reply stays the verdict alone. No model fallback, so the answer stays model-free.
+        if sq.computation_type == "sdl" and result.applicable and "employee_count" in inputs:
+            pay = self.extractor.extract(sq.text, ("gross_monthly_payroll",), "sdl", deterministic_only=True)
+            if pay.usable(("gross_monthly_payroll",)):
+                comp = rules_engine.compute("sdl", gross_monthly_payroll=pay.fields["gross_monthly_payroll"].value,
+                                            employee_count=inputs["employee_count"])
+                if comp.applicable and comp.amount is not None:
+                    result = dataclasses.replace(result, amount=comp.amount, working=f"{result.working}\n{comp.working}",
+                                                 inputs={**result.inputs, "gross_monthly_payroll": pay.fields["gross_monthly_payroll"].value})
+        # 2026-12-02 (founder, C): a deterministic answer is the ENGINE'S TEXT ONLY -- no model-written sentence before or after it. The verify line is appended by _render, last.
+        return self._deterministic_answer(sq, result)
 
     def _answer_fact(self, sq: SubQuestion) -> SubAnswer:
         # Never-guess (R8) fabrication guard: a situation-specific payroll-levy AMOUNT
@@ -1305,8 +1316,20 @@ class Orchestrator:
         if sub.computation is not None:
             body = sub.text.strip()
             working = sub.computation.working
-            return f"{body}\n{working}" if body else working
+            if body:
+                return f"{body}\n{working}"
+            # ENGINE-ONLY answer (founder, 2026-12-02): the engine's text alone. The fixed verify line is added ONCE, LAST, for the whole reply (see _with_verify_line), never per part and never model-written.
+            return working
         return sub.text.strip()
+
+    @staticmethod
+    def _with_verify_line(text: str, sub_answers) -> str:
+        """Append ONE closing 'Thibitisha na ...' line naming each authority whose engine-only answer is in the reply (founder, 2026-12-02: answer first, the verify line last). Nothing is added to a reply with no
+        engine-only part, to a clarification, or when the engine's own text already carries a 'Thibitisha' line."""
+        names = [sa.computation.computation for sa in sub_answers
+                 if sa.computation is not None and not sa.text.strip() and not sa.needs_clarification and "Thibitisha" not in (sa.computation.working or "")]
+        line = clarification.combined_verify_line(names)
+        return f"{text}\n{line}" if line and text.strip() else text
 
     @staticmethod
     def _raw_render(sub: SubAnswer) -> str:
@@ -1430,7 +1453,7 @@ class Orchestrator:
             subs.extend(refusals)
             sub_answers = tuple(subs)
 
-        merged = "\n\n".join(self._render(sa) for sa in sub_answers)
+        merged = self._with_verify_line("\n\n".join(self._render(sa) for sa in sub_answers), sub_answers)
         merged_raw = "\n\n".join(self._raw_render(sa) for sa in sub_answers)
 
         # Merge-time empty guard: a genuinely empty merged reply (every sub-answer came back
@@ -1440,7 +1463,7 @@ class Orchestrator:
             fallback = self._answer_facts_single_pass(
                 [sq.text for sq in routed], question)
             sub_answers = (fallback,)
-            merged = self._render(fallback)
+            merged = self._with_verify_line(self._render(fallback), sub_answers)
             merged_raw = self._raw_render(fallback)
 
         # `refused` is True only when EVERY part was refused. A mixed message answered its

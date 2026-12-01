@@ -138,7 +138,8 @@ def test_d31_wired_blanks_the_live_specimen_body_and_a_plant_restores_it(monkeyp
     t = run()
     assert "150,000" not in t and "TZS 210,000" in t and "TZS 1,200,000" in t          # the working still renders
     monkeypatch.setattr(fidelity, "body_states_unproduced_figure", lambda *a, **k: False)
-    assert "150,000" in run(), "positive control: without the guard the invented figure ships"
+    # 2026-12-02 (founder, C): no model body on the compute path, so the invented figure cannot ship even with the guard unwired (closed by construction; the guard remains for any path that regains a body).
+    assert "150,000" not in run(), "closed by construction: there is no model body to carry an invented figure"
 
 
 def test_d31_never_touches_a_model_free_statement():

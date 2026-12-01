@@ -58,13 +58,18 @@ def test_real_path_blanks_the_body_and_keeps_the_working():
     assert "hauhitaji" not in t and "Ndiyo" in t and "15" in t     # the contradicting sentence is gone; the engine's verdict and working render
 
 
-def test_real_path_leaves_an_agreeing_body_alone():
-    assert "Ndiyo, unatakiwa kulipa SDL" in _answer(Q15, "Ndiyo, unatakiwa kulipa SDL asilimia 3.5 ya mishahara.")
+def test_real_path_has_no_model_body_at_all_even_when_it_agrees():
+    # 2026-12-02 (founder, C): an engine answer is the engine's text ONLY. The model is not asked to write a sentence around it, so an agreeing body cannot appear either.
+    t = _answer(Q15, "Ndiyo, unatakiwa kulipa SDL asilimia 3.5 ya mishahara.")
+    assert "unatakiwa kulipa SDL asilimia 3.5 ya mishahara" not in t and t.startswith("Ndiyo.")
 
 
-def test_plant_unwired_lets_the_contradiction_through(monkeypatch):
+def test_a_contradicting_model_body_cannot_reach_the_user_even_with_the_guard_unwired(monkeypatch):
+    # Before 2026-12-02 this was the PLANT proving the real-path test could fail: unwire the guard and the model's contradiction reached the user. The class is now closed by construction (no body is generated),
+    # so the stronger statement is asserted: with the guard removed the contradiction STILL cannot appear. The pure guard keeps its own unit tests above and below (it still protects the FACT path).
     monkeypatch.setattr(fidelity, "sdl_body_contradicts_verdict", lambda q, b, c: [])
-    assert "hauhitaji kulipa SDL" in _answer(Q15, "Hapana, hauhitaji kulipa SDL kwa sababu ni duka dogo."), "unwired, the contradiction must reach the user; else the real-path test proves nothing"
+    t = _answer(Q15, "Hapana, hauhitaji kulipa SDL kwa sababu ni duka dogo.")
+    assert "hauhitaji kulipa SDL" not in t and t.startswith("Ndiyo.")
 
 
 def test_plant_condition_1_removed_judges_a_negated_question(monkeypatch):

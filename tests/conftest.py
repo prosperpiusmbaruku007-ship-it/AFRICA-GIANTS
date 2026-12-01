@@ -36,6 +36,9 @@ _os_art.environ.setdefault("CHIKE_ARTIFACT_DIR", _tmp_art.mkdtemp(prefix="chike_
 # whose subprocesses STRIP this variable.
 import os as _os_tun
 _os_tun.environ.setdefault("CHIKE_TUNABLES_OVERRIDE", "test suite: fixtures set their own tunables")
+# 2026-12-02: the production ack threshold is 60 s (founder: the participant has heard NOTHING for a minute). Tests that run the whole answer_and_send flow must not sleep a minute per held question; a test that asserts the
+# threshold sets its own value (tests/test_deploy_tunables.py asserts the COMMITTED file says 60).
+_os_tun.environ.setdefault("SLOW_ACK_AFTER_S", "0.05")
 
 import socket
 

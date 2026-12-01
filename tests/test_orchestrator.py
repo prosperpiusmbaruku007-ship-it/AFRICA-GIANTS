@@ -64,7 +64,7 @@ def test_compute_question_routes_to_rules_engine_and_output_reaches_reply():
         '{"gross_monthly_payroll": {"value": 6750000, "confidence": "high"}, '
         '"employee_count": {"value": 15, "confidence": "high"}}'
     )
-    fake = FakeBackend(replies=[extraction, "Hii ndio hesabu yako ya SDL:"])
+    fake = FakeBackend(replies=[extraction, "Hii ndio hesabu yako ya SDL:"])      # the second reply must NOT be used: 2026-12-02 (founder, C) an engine answer is the engine's text only
     orch = Orchestrator(backend=fake)
 
     reply = orch.answer("SDL kwa wafanyakazi 15 wenye jumla ya mshahara 6,750,000")
@@ -76,10 +76,10 @@ def test_compute_question_routes_to_rules_engine_and_output_reaches_reply():
     assert sub.computation.computation == "sdl"
     assert sub.computation.amount == Decimal("236250")   # deterministic engine result
 
-    # Both the model persona text AND the authoritative working reach final reply.
-    assert "Hii ndio hesabu yako ya SDL" in reply.text
-    assert "TZS 236,250" in reply.text
-    assert fake.call_count == 2                           # extraction + formatting
+    # 2026-12-02 (founder, C): NO model persona text. The authoritative working alone, then the fixed verify line last.
+    assert "Hii ndio hesabu yako ya SDL" not in reply.text
+    assert reply.text == "SDL = 3.5% × TZS 6,750,000 = TZS 236,250\nThibitisha na TRA (tra.go.tz)."
+    assert fake.call_count == 1                           # extraction only: no formatting call
 
 
 def test_compute_below_threshold_returns_not_applicable_working():
@@ -169,7 +169,7 @@ def test_sdl_applicability_at_threshold_answers_yes_from_headcount():
 
 def test_nssf_applicability_answers_yes_with_no_extraction_call():
     # eval_308 shape: NSSF has no headcount threshold -> answer directly, NO field needed,
-    # so the backend is called ONCE (formatting only) — no extraction round-trip.
+    # so the backend is called ZERO times: no extraction round-trip, and (2026-12-02, C) no formatting call either -- the verdict is the engine's text.
     fake = FakeBackend(replies=["Ndiyo, NSSF inakuhusu:"])
     orch = Orchestrator(backend=fake)
 
@@ -179,7 +179,7 @@ def test_nssf_applicability_answers_yes_with_no_extraction_call():
     assert sub.computation.computation == "nssf"
     assert sub.computation.applicable is True
     assert "kizingiti" in sub.computation.working.lower()  # 'no headcount threshold' verdict
-    assert fake.call_count == 1                            # NO extraction call
+    assert fake.call_count == 0 and "Ndiyo, NSSF inakuhusu:" not in reply.text
 
 
 def test_wcf_applicability_answers_yes_with_no_extraction_call():
@@ -193,7 +193,7 @@ def test_wcf_applicability_answers_yes_with_no_extraction_call():
     sub = reply.sub_answers[0]
     assert sub.computation.computation == "wcf"
     assert sub.computation.applicable is True
-    assert fake.call_count == 1
+    assert fake.call_count == 0 and "Ndiyo, WCF inakuhusu:" not in reply.text
 
 
 def test_sdl_applicability_without_a_count_clarifies_for_headcount_not_salary():
@@ -317,8 +317,8 @@ def test_mixed_compute_and_fact_keeps_two_distinct_sources():
         '{"gross_monthly_payroll": {"value": 6750000, "confidence": "high"}, '
         '"employee_count": {"value": 15, "confidence": "high"}}'
     )
-    fake = FakeBackend(replies=[extraction, "Hii ndio hesabu yako ya SDL:",
-                                "Kwa GN487A, biashara ya rejareja imezuiliwa kwa wasio raia."])
+    fake = FakeBackend(replies=[extraction,
+                                "Kwa GN487A, biashara ya rejareja imezuiliwa kwa wasio raia."])      # (2026-12-02, C) no compute-format reply any more
     orch = Orchestrator(backend=fake, retriever=lambda q: [])
 
     reply = orch.answer(q)
@@ -334,7 +334,7 @@ def test_mixed_compute_and_fact_keeps_two_distinct_sources():
     assert compute_subs[0].computation.amount == Decimal("236250")   # deterministic engine
     assert "TZS 236,250" in reply.text                               # authoritative working survives
     assert "GN487A" in reply.text                                     # fact source survives
-    assert fake.call_count == 3            # extract + compute-format + one pooled fact gen
+    assert fake.call_count == 2            # extract + one pooled fact gen (the compute part writes no model text)
 
 
 def test_multi_compute_parts_are_not_collapsed():
@@ -346,7 +346,7 @@ def test_multi_compute_parts_are_not_collapsed():
         '"employee_count": {"value": 15, "confidence": "high"}}'
     )
     nssf_extract = '{"gross_monthly_payroll": {"value": 800000, "confidence": "high"}}'
-    fake = FakeBackend(replies=[sdl_extract, "Hesabu ya SDL", nssf_extract, "Hesabu ya NSSF"])
+    fake = FakeBackend(replies=[sdl_extract, nssf_extract])
     orch = Orchestrator(backend=fake, retriever=lambda q: [])
 
     reply = orch.answer(
@@ -355,9 +355,9 @@ def test_multi_compute_parts_are_not_collapsed():
 
     assert len(reply.sub_answers) == 2
     computed = [s.computation.computation for s in reply.sub_answers if s.computation]
-    assert len(computed) == 2, "both compute parts must keep their own generation"
+    assert len(computed) == 2, "both compute parts must keep their own engine answer"
     assert set(computed) == {"sdl", "nssf"}
-    assert fake.call_count == 4            # (extract + format) x 2, no fact pooling
+    assert fake.call_count == 2            # extract x 2 (2026-12-02, C: no format call), no fact pooling
 
 
 # --- D-DECOMP-1: multi-levy compute fan-out --------------------------------
@@ -400,8 +400,7 @@ def test_multi_levy_part_computes_each_levy_plus_fact_survives():
     sdl_extract = ('{"gross_monthly_payroll": {"value": 5500000, "confidence": "high"}, '
                    '"employee_count": {"value": 11, "confidence": "high"}}')
     nssf_extract = '{"gross_monthly_payroll": {"value": 5500000, "confidence": "high"}}'
-    fake = FakeBackend(replies=[sdl_extract, "Hesabu ya SDL:", nssf_extract, "Hesabu ya NSSF:",
-                                "Ndiyo, unatakiwa kusajili VAT."])
+    fake = FakeBackend(replies=[sdl_extract, nssf_extract, "Ndiyo, unatakiwa kusajili VAT."])
     orch = Orchestrator(backend=fake, retriever=lambda q: [])
 
     reply = orch.answer(
@@ -423,7 +422,7 @@ def test_multi_levy_part_computes_each_levy_plus_fact_survives():
     assert "TZS 192,500" in reply.text
     assert "TZS 1,100,000" in reply.text                               # NSSF no longer dropped
     assert "VAT" in reply.text
-    assert fake.call_count == 4            # (extract+format) x 2 computes; the VAT limb no longer costs a model call (was 5 with a pooled fact generation)
+    assert fake.call_count == 2            # extract x 2 computes (2026-12-02, C: no format call); the VAT limb costs no model call (was 5 with a pooled fact generation)
 
 
 # --- Real-weights confirmation (Phase D Stage 1) ---------------------------
