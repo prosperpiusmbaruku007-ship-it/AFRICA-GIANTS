@@ -7,11 +7,12 @@
 import http from "node:http";
 import QRCode from "qrcode";
 import { makeKv, useKvAuthState } from "./authstate.mjs";
+import { resolveWaVersion, backoffSeconds } from "./waversion.mjs";
 import { createPacer, pacerConfig } from "./pacer.mjs";
 import { extractInbound, wantsReceiptWait } from "./inbound.mjs";
 import pino from "pino";
 import makeWASocket, {
-  DisconnectReason, fetchLatestBaileysVersion, Browsers,
+  DisconnectReason, fetchLatestBaileysVersion, fetchLatestWaWebVersion, Browsers,
 } from "@whiskeysockets/baileys";
 
 const PORT = Number(process.env.PORT || 8080);
@@ -72,7 +73,11 @@ async function start() {
       if (!LEDGER.has(id)) LEDGER.set(id, row);
     }
   } catch (e) { ev("ledger_load_error"); log.error(e); }
-  const { version } = await fetchLatestBaileysVersion();
+  // 2026-12-01: ask WhatsApp Web ITSELF for its current revision (waversion.mjs). `fetchLatestBaileysVersion()` returns a constant from the Baileys repo that WhatsApp stopped accepting (close 405).
+  const wv = await resolveWaVersion({ fetchLive: () => fetchLatestWaWebVersion({}), fetchRepo: () => fetchLatestBaileysVersion() });
+  const version = wv.version;
+  S.wa_version = version ? version.join(".") : null; S.wa_version_source = wv.source; S.wa_version_error = wv.error;
+  log.info({ wa_version: S.wa_version, source: wv.source, lookup_error: wv.error }, "connecting with WhatsApp Web version");
   S.connection = "connecting"; ev("connecting");
   sock = makeWASocket({
     version, auth: state, logger: log, browser: Browsers.ubuntu("Chike"),
@@ -101,9 +106,8 @@ async function start() {
       }
       S.connection = "close";
       // 440 = another socket took the session. Reconnecting at once starts a fight, so wait.
-      const base = code === DisconnectReason.connectionReplaced ? 60 : 2;
-      const wait = Math.min(120, base * 2 ** Math.min(S.reconnect_attempts, 5))
-        + Math.floor(Math.random() * 3);
+      // 2026-12-01: backoff up to ONE HOUR (waversion.mjs). The old 120 s cap retried ~249 times in 8 h against a 405 that reconnecting cannot fix.
+      const wait = backoffSeconds(S.reconnect_attempts, code);
       S.reconnect_attempts += 1; S.next_reconnect_ts = now() + wait;
       connecting = false;
       setTimeout(() => start().catch((e) => { connecting = false; ev("start_error"); S.connection = "close"; log.error(e); }),
@@ -198,7 +202,9 @@ function state() {
   return {
     connection: S.connection, last_event: S.last_event, last_event_age_s: ago(S.last_event_ts),
     last_disconnect: S.last_disconnect, disconnects_24h: S.disconnects.length,
-    reconnect_attempts: S.reconnect_attempts, connected_for_s: ago(S.connected_since_ts),
+    reconnect_attempts: S.reconnect_attempts, next_reconnect_in_s: S.next_reconnect_ts ? Math.max(0, S.next_reconnect_ts - t) : null,
+    wa_version: S.wa_version || null, wa_version_source: S.wa_version_source || null, wa_version_error: S.wa_version_error || null,
+    connected_for_s: ago(S.connected_since_ts),
     since_inbound_s: ago(S.last_inbound_ts), since_outbound_s: ago(S.last_outbound_ts),
     since_receipt_s: ago(S.last_receipt_ts), uptime_s: t - S.started_ts,
     has_qr: !!S.qr, paired: !!S.me, outbound: ledgerSummary(), pacing: pacer.stats(),
