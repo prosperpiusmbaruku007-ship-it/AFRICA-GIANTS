@@ -1,0 +1,288 @@
+{
+ "harness": "run_inference_check.py",
+ "expect_build": "556e636",
+ "started": "2026-12-01T08:19:16Z",
+ "rows": [
+  {
+   "id": "c1_je_sdl_inanihusu",
+   "kind": "change",
+   "question": "Je, SDL inanihusu?",
+   "expect": {
+    "path": "engine:sdl:ask",
+    "calls": 0,
+    "text": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   },
+   "result": {
+    "reply": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+    "path": "engine:sdl:ask",
+    "model_calls": 0,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "c2_natakiwa_kulipa_sdl",
+   "kind": "change",
+   "question": "Natakiwa kulipa SDL?",
+   "expect": {
+    "path": "engine:sdl:ask",
+    "calls": 0,
+    "text": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   },
+   "result": {
+    "reply": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+    "path": "engine:sdl:ask",
+    "model_calls": 0,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "c3_nalipa_sdl",
+   "kind": "change",
+   "question": "nalipa SDL?",
+   "expect": {
+    "path": "engine:sdl:ask",
+    "calls": 0,
+    "text": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   },
+   "result": {
+    "reply": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+    "path": "engine:sdl:ask",
+    "model_calls": 0,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "c4_nina_wajibu",
+   "kind": "change",
+   "question": "Nina wajibu wa kulipa SDL?",
+   "expect": {
+    "path": "engine:sdl:ask",
+    "calls": 0,
+    "text": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   },
+   "result": {
+    "reply": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+    "path": "engine:sdl:ask",
+    "model_calls": 0,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "c5_typo_count_and_rate_line",
+   "kind": "change",
+   "question": "nna wafanyakayi 6 natakiwa kulipa sdl",
+   "expect": {
+    "path": "engine:sdl",
+    "contains": [
+     "SDL haihusiki",
+     "wafanyakazi 6",
+     "asilimia 3.5 ya jumla ya mishahara"
+    ]
+   },
+   "result": {
+    "reply": "Hapana, chini ya wafanyakazi 10 huwezi kulazimika kulipa SDL. Thibitisha na tra.go.tz.\nHapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.",
+    "path": "engine:sdl",
+    "model_calls": 1,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "c6_wafanyikazi_sita",
+   "kind": "change",
+   "question": "Nina wafanyikazi sita, je SDL inanihusu?",
+   "expect": {
+    "path": "engine:sdl",
+    "contains": [
+     "SDL haihusiki",
+     "wafanyakazi 6"
+    ]
+   },
+   "result": {
+    "reply": "Hapana, bado haujafika kiwango cha chini cha wafanyikazi 10 ili kuanza kulipa SDL. Thibitisha na tra.go.tz.\nHapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.",
+    "path": "engine:sdl",
+    "model_calls": 1,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "c7_completed_slot_text",
+   "kind": "change",
+   "question": "Natakiwa kulipa SDL? Nina wafanyakazi 8.",
+   "expect": {
+    "path": "engine:sdl",
+    "contains": [
+     "SDL haihusiki",
+     "wafanyakazi 8",
+     "asilimia 3.5"
+    ]
+   },
+   "result": {
+    "reply": "Thibitisha na TRA (tra.go.tz).\nHapana. SDL haihusiki: una wafanyakazi 8 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.",
+    "path": "engine:sdl",
+    "model_calls": 1,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "c8_completed_slot_text_12",
+   "kind": "change",
+   "question": "Natakiwa kulipa SDL? Nina wafanyakazi 12.",
+   "expect": {
+    "path": "engine:sdl",
+    "contains": [
+     "Ndiyo",
+     "wafanyakazi 12"
+    ]
+   },
+   "result": {
+    "reply": "Thibitisha na TRA (tra.go.tz).\nNdiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+    "path": "engine:sdl",
+    "model_calls": 1,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "n1_how_much",
+   "kind": "negative",
+   "question": "Natakiwa kulipa SDL ngapi?",
+   "expect": {
+    "not_path": "engine:sdl:ask"
+   },
+   "result": {
+    "reply": "Kuna viwango tofauti vya SDL kulingana na idadi ya wafanyakazi. Thibitisha na tra.go.tz.",
+    "path": "fact",
+    "model_calls": 1,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "n2_two_questions",
+   "kind": "negative",
+   "question": "Natakiwa kulipa SDL, na nikichelewa nitatozwa nini?",
+   "expect": {
+    "not_path": "engine:sdl:ask"
+   },
+   "result": {
+    "reply": "Kukosa kulipa SDL kwa wakati kunaweza kusababisha adhabu na riba. Thibitisha na TRA (tra.go.tz).",
+    "path": "fact",
+    "model_calls": 1,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "n3_third_person",
+   "kind": "negative",
+   "question": "anatakiwa kulipa SDL?",
+   "expect": {
+    "not_path": "engine:sdl:ask"
+   },
+   "result": {
+    "reply": "Kwa mujibu wa taarifa uliyonipa, unapaswa kuwa na wafanyakazi 10 au zaidi ili kulazimika kulipa SDL. Thibitisha na TRA (tra.go.tz).",
+    "path": "fact",
+    "model_calls": 1,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "n4_domestic",
+   "kind": "negative",
+   "question": "Natakiwa kulipa SDL kwa wafanyakazi wa nyumbani?",
+   "expect": {
+    "not_path": "engine:sdl:ask"
+   },
+   "result": {
+    "reply": "",
+    "path": "fact",
+    "model_calls": 2,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "n5_paye_ask_not_instant",
+   "kind": "negative",
+   "question": "Nilipe PAYE kiasi gani?",
+   "expect": {
+    "not_text": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   },
+   "result": {
+    "reply": "Ili nikuhesabie makato ya mshahara (kama PAYE, NSSF, SDL) kwa usahihi, nahitaji kiasi cha mshahara au jumla ya mishahara kwa mwezi. Tafadhali niambie mshahara ni shilingi ngapi, kisha nitakuletea hesabu kamili.",
+    "path": "clarification",
+    "model_calls": 0,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "k1_stated_12",
+   "kind": "control",
+   "question": "Nina wafanyakazi 12, SDL inanihusu?",
+   "expect": {
+    "path": "engine:sdl",
+    "contains": [
+     "Ndiyo"
+    ]
+   },
+   "result": {
+    "reply": "Ndiyo, unapaswa kulipa SDL. Kizingiti cha SDL ni wafanyakazi 10 au zaidi. Thibitisha na TRA (tra.go.tz).\nNdiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.",
+    "path": "engine:sdl",
+    "model_calls": 1,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "k2_sdl_rate",
+   "kind": "control",
+   "question": "SDL ni asilimia ngapi?",
+   "expect": {
+    "path": "engine:sdl"
+   },
+   "result": {
+    "reply": "Kiwango cha SDL ni asilimia 3.5 — hakitegemei mshahara wa mtu mmoja. SDL hutozwa kwa JUMLA ya mishahara ya wafanyakazi wote, na tu kwa mwajiri mwenye wafanyakazi 10 au zaidi. SDL inalipwa na mwajiri peke yake — haikatwi kwenye mshahara wa mfanyakazi. Hivyo hakuna SDL ya kila mtu; nipe jumla ya mishahara na idadi ya wafanyakazi ili nihesabu.",
+    "path": "engine:sdl",
+    "model_calls": 0,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  },
+  {
+   "id": "k3_nssf",
+   "kind": "control",
+   "question": "Je nalipa NSSF?",
+   "expect": {
+    "path": "engine:nssf"
+   },
+   "result": {
+    "reply": "Ndiyo, unatakiwa kulipa NSSF. Thibitisha na NSSF (nssf.go.tz).\nNdiyo. NSSF haina kizingiti cha idadi ya wafanyakazi — inahusu mwajiri kutoka mfanyakazi wa kwanza. NSSF ni asilimia 20 ya mshahara ghafi (10% mwajiri + 10% mfanyakazi).",
+    "path": "engine:nssf",
+    "model_calls": 1,
+    "guards": []
+   },
+   "verdict_indicative": "OK (indicative)"
+  }
+ ],
+ "health": {
+  "build": "556e636",
+  "status": "ok",
+  "app": "chike-inference"
+ },
+ "gpu_identity": {
+  "build": "556e636",
+  "rag_rows_loaded": 224,
+  "digest": "e97ed6019e2a90d96800204acc141f4e44408a46c5fa82ffe996db0b37928f6b",
+  "gpu": "Tesla T4"
+ },
+ "identity_ok": true
+}
