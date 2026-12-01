@@ -148,10 +148,15 @@ class SlotExtractor:
         self.params = params
 
     def extract(self, sub_question: str, required: Sequence[str],
-                computation_type: Optional[str] = None) -> Extraction:
+                computation_type: Optional[str] = None, deterministic_only: bool = False) -> Extraction:
         # The model is consulted exactly once (DI contract), but it is now a FALLBACK:
         # deterministic values win, and the model is used only where regex found nothing
         # AND the model did not go off-script into a compliance answer.
+        #
+        # `deterministic_only` (2026-12-01, founder-approved instant clarification): NO model call at all. A phrasing the deterministic layer misses then clarifies instead of getting a model
+        # guess -- the safe direction -- and the clarification reply has model_calls == 0, which is what lets it be sent without a reviewer (handler_core.instant_clarification_verdict).
+        if deterministic_only:
+            return self._reconcile(sub_question, required, computation_type, {})
         raw = self.backend.generate(self._build_prompt(sub_question, required), self.params)
         offscript = bool(_OFFSCRIPT.search(raw or ""))
         model_fields = {} if offscript else self._parse(raw)

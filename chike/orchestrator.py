@@ -894,7 +894,8 @@ class Orchestrator:
         truth through the same compute prompt (Finding 1)."""
         appl_required = APPLICABILITY_REQUIRED_FIELDS[sq.computation_type]
         if appl_required:
-            extraction = self.extractor.extract(sq.text, appl_required, sq.computation_type)
+            # 2026-12-01: the HEADCOUNT is read deterministically only (no model fallback): see SlotExtractor.extract.
+            extraction = self.extractor.extract(sq.text, appl_required, sq.computation_type, deterministic_only=True)
             if not extraction.usable(appl_required):
                 return SubAnswer(
                     sub_question=sq,

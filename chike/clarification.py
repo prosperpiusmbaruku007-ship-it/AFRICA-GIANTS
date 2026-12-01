@@ -302,6 +302,12 @@ def applicability_clarification(computation_type):
             "(kizingiti ni wafanyakazi 10).")
 
 
+# ⚖️ CLOSED TABLE of clarification strings that may be SENT WITHOUT A REVIEWER (founder amendment 2026-12-01; CLAUDE.md). Fixed text, no model wrote it, no figure in it except a locked fact
+# (the SDL threshold of 10: locked fact sdl_threshold, via rates.SDL_MIN_EMPLOYEES). Adding a string here widens what sends unreviewed: that is a change to the amendment, not a code change.
+# chike-whatsapp/handler_core.INSTANT_CLARIFICATION_TEXTS is the dual-file copy (tests/test_instant_clarification.py asserts equality).
+INSTANT_CLARIFICATION_TEXTS = frozenset({applicability_clarification("sdl")})
+
+
 def compute_clarification(computation_type, reasons, question=""):
     """Reason-aware clarification for a compute question whose extraction was UNUSABLE.
 

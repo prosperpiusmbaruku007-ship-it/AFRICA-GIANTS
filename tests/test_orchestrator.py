@@ -212,7 +212,7 @@ def test_sdl_applicability_without_a_count_clarifies_for_headcount_not_salary():
     assert sub.computation is None                         # rules engine NOT called
     assert "wafanyakazi" in reply.text.lower()             # asks for the COUNT
     assert "mshahara ni shilingi" not in reply.text.lower()  # NOT the salary-ask copy
-    assert fake.call_count == 1                            # extraction only
+    assert fake.call_count == 0                            # 2026-12-01: the headcount is read deterministically, no model fallback (instant-clarification amendment)
 
 
 # --- Route-aware merge (ADR 0001 Phase B) ----------------------------------

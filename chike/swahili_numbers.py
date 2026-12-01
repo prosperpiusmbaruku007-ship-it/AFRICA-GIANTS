@@ -584,7 +584,10 @@ def parse_individual_salaries(text):
 # PREREQ-2 pattern I. People-nouns parse_count recognises. 'vibarua/kibarua/watumishi' are
 # the INFORMAL employment words PREREQ-1 added to routing._PAYROLL_CTX; they were never added
 # here, so a question could route to a levy and then be told its headcount was missing.
-_PEOPLE_NOUN = r"wafanyakazi|watu|wafanyikazi|waajiriwa|vibarua|kibarua|watumishi|wafanyabiashara"
+# 2026-12-01 (live demo bug): "nna wafanyakayi 6" -- a one-letter typo of the noun hid a stated headcount. The typo/variant forms are an explicit LIST, never a fuzzy match (a loose match deletes
+# findings silently, R39): wafanyakayi / wafanyakaz (typos), wafanyikazi (Kenyan), wafanya kazi (split), staff / employees / employee (code-switched business register). "watu" was already here.
+_PEOPLE_NOUN = (r"wafanyakazi|wafanyakayi|wafanyakaz|wafanya\s+kazi|watu|wafanyikazi|waajiriwa|vibarua|kibarua|watumishi|wafanyabiashara|"
+                r"staff|employees|employee")
 # Spelled small counts ("wafanyakazi tisa"), on top of the existing tens.
 _SPELLED_COUNT = (r"moja|mmoja|wawili|mbili|watatu|tatu|wanne|nne|watano|tano|sita|saba|"
                   r"nane|tisa|kumi|ishirini|thelathini|arobaini|hamsini")

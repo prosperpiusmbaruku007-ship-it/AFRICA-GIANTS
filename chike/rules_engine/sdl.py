@@ -102,6 +102,11 @@ def sdl_crosses_threshold(ordinal: int) -> ComputationResult:
         lead_claim=(premise.OBLIGATION_APPLIES, True),
     )
 
+def _sdl_pct() -> str:
+    """SDL_RATE as a percentage string ('3.5'). Read at CALL time so a changed constant changes the text."""
+    from . import rates
+    return f"{(rates.SDL_RATE * 100).normalize():f}"
+
 
 def sdl_applies(employee_count: int) -> ComputationResult:
     """Applicability-only answer: does SDL apply, from headcount alone (no salary)?
@@ -117,7 +122,10 @@ def sdl_applies(employee_count: int) -> ComputationResult:
             working=(
                 f"Hapana. SDL haihusiki: una wafanyakazi {employee_count} "
                 f"(chini ya {SDL_MIN_EMPLOYEES}). SDL inahusu waajiri wenye "
-                f"wafanyakazi {SDL_MIN_EMPLOYEES} au zaidi."
+                f"wafanyakazi {SDL_MIN_EMPLOYEES} au zaidi. "
+                # 2026-12-01 (founder): the rate that applies once the threshold is reached. Rendered FROM rates.SDL_RATE (locked fact sdl_rate), never typed here;
+                # tests/test_sdl_below_threshold_rate.py moves the constant and requires the text to follow.
+                f"Ukifikia wafanyakazi {SDL_MIN_EMPLOYEES} au zaidi, SDL ni asilimia {_sdl_pct()} ya jumla ya mishahara."
             ),
             inputs={"employee_count": employee_count},
             note="below SDL 10-employee threshold",
