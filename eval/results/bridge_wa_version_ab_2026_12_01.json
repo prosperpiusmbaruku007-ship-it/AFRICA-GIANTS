@@ -1,0 +1,85 @@
+{
+ "_what": "Unpaired throwaway client, isolated empty in-memory auth store; never the real session. new = server.mjs as committed; old = a temporary copy pinned to the old repo constant.",
+ "new": {
+  "seconds": 24,
+  "connect": true,
+  "states": [
+   {
+    "t": 3,
+    "connection": "qr",
+    "last_event": "qr",
+    "wa_version": "2.3000.1056665813",
+    "source": "wa_web",
+    "attempts": 0,
+    "next_in": null,
+    "has_qr": true,
+    "last_close": null
+   }
+  ],
+  "close_405_seen": false,
+  "qr_seen": true
+ },
+ "old": {
+  "seconds": 24,
+  "connect": true,
+  "states": [
+   {
+    "t": 3,
+    "connection": "connecting",
+    "last_event": "connecting",
+    "wa_version": "2.3000.1043857760",
+    "source": "wa_web",
+    "attempts": 0,
+    "next_in": null,
+    "has_qr": false,
+    "last_close": null
+   },
+   {
+    "t": 6,
+    "connection": "close",
+    "last_event": "close:405",
+    "wa_version": "2.3000.1043857760",
+    "source": "wa_web",
+    "attempts": 1,
+    "next_in": 4,
+    "has_qr": false,
+    "last_close": "405"
+   },
+   {
+    "t": 12,
+    "connection": "close",
+    "last_event": "close:405",
+    "wa_version": "2.3000.1043857760",
+    "source": "wa_web",
+    "attempts": 2,
+    "next_in": 6,
+    "has_qr": false,
+    "last_close": "405"
+   },
+   {
+    "t": 18,
+    "connection": "connecting",
+    "last_event": "connecting",
+    "wa_version": "2.3000.1043857760",
+    "source": "wa_web",
+    "attempts": 2,
+    "next_in": 0,
+    "has_qr": false,
+    "last_close": "405"
+   },
+   {
+    "t": 21,
+    "connection": "close",
+    "last_event": "close:405",
+    "wa_version": "2.3000.1043857760",
+    "source": "wa_web",
+    "attempts": 3,
+    "next_in": 8,
+    "has_qr": false,
+    "last_close": "405"
+   }
+  ],
+  "close_405_seen": true,
+  "qr_seen": false
+ }
+}
