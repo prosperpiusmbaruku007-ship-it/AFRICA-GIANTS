@@ -131,7 +131,16 @@ _PING = [{"role": "user", "content": "ping"}]
 _PING_SCHEMA = {"type": "object", "properties": {"a": {"type": "integer"}}, "required": ["a"], "additionalProperties": False}
 
 
-@app.cls(image=image, gpu="L4", volumes={WEIGHTS_DIR: weights}, secrets=secrets, scaledown_window=600, timeout=1800,
+# EXPERIMENT (founder, 2026-12-03, decision 2): an explicit MEMORY REQUEST. Evidence: over 5 hours of container logs 13 of 16 snapshot restores FAILED with exit code 137 ("Will retry with no snapshots"), each costing ~130 s; forced
+# and natural starts failed alike (eval/results/cold_start_restore_timeline_2026_12_03.json). vLLM sleep mode backs up ~9.6 GiB of weights in CPU RAM and the log says so ("CuMemAllocator: sleep freed 18.71 GiB ... 9.61 GiB is
+# backed up in CPU"), and NO memory is set here. Modal's resources page: the default is "a default request of 0.125 CPU cores and 128 MiB of memory", a container "can exceed" its request only when the worker has spare, and a hard
+# limit (the tuple form) is what OOM-kills. So a restore needing ~10 GiB+ can land on a worker with little spare. This sets a REQUEST ONLY, sized at ~2.5x the CPU backup for the engine's own host memory; deliberately NO hard limit
+# (a limit would make the symptom a cause). Modal's snapshot guide says a redeploy with new config makes the previous snapshots obsolete, so this also forces a fresh snapshot. Whether it helps is MEASURED, not assumed:
+# `python scripts/post_deploy_warm.py --repeat 4` (the log verdict), compared with 3 of 16 before. The docs do not say whether a changed memory request invalidates a snapshot or how much host memory a GPU restore needs.
+CORE_MEMORY_MIB = 24576
+
+
+@app.cls(image=image, gpu="L4", volumes={WEIGHTS_DIR: weights}, secrets=secrets, scaledown_window=600, timeout=1800, memory=CORE_MEMORY_MIB,
          enable_memory_snapshot=True, experimental_options={"enable_gpu_snapshot": True})
 class CoreQwen(_Core):
     """PRODUCTION. Founder's decision 2026-12-03: GPU snapshot + vLLM sleep mode, scale to zero, NO keep-warm. Measured cold start 205 s -> 18 s (eval/results/core_cold_start_options.json).

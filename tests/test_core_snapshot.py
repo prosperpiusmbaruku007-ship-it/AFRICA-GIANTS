@@ -26,6 +26,16 @@ def test_production_coreqwen_is_the_snapshot_class_scale_to_zero_with_no_keep_wa
     assert "SLEEP, COMPILE_CACHE = QWEN_ID, \"awq_marlin\", True, True" in seg, "sleep mode for the snapshot, compile cache for the fallback"
 
 
+def test_the_core_has_an_explicit_memory_REQUEST_sized_for_sleep_modes_cpu_backup_and_no_hard_limit():
+    """2026-12-03 (founder, decision 2): 13 of 16 restores failed with exit 137 while NO memory was set (Modal's default request is 128 MiB). vLLM sleep mode backs up ~9.6 GiB of weights in CPU RAM; the request is ~2.5x that.
+    A REQUEST only: the tuple (request, limit) form sets the hard limit that OOM-kills, which would turn the symptom into a cause."""
+    deco = ast.get_source_segment(CORE, _cls("CoreQwen").decorator_list[0])
+    assert "memory=CORE_MEMORY_MIB" in deco and "memory=(" not in deco, "a plain request, never the (request, limit) tuple"
+    mib = next(n.value.value for n in ast.parse(CORE).body if isinstance(n, ast.Assign) and any(getattr(t, "id", "") == "CORE_MEMORY_MIB" for t in n.targets))
+    assert isinstance(mib, int) and mib >= int(9.61 * 1024 * 2), "must exceed twice sleep mode's 9.61 GiB CPU backup"
+    assert mib <= 64 * 1024, "a request above Modal's per-container maximum is rejected at creation"
+
+
 def test_the_snapshot_phase_loads_warms_and_sleeps_and_the_restore_phase_wakes_and_verifies():
     seg = ast.get_source_segment(CORE, _cls("CoreQwen"))
     assert "@modal.enter(snap=True)" in seg and "@modal.enter(snap=False)" in seg
