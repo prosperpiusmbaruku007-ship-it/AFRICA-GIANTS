@@ -742,6 +742,17 @@ def parse_core_v2_senders(v):
     return frozenset(t for t in re.split(r"[\s,;]+", str(v).strip().lower()) if _SENDER_HASH_RE.match(t) and not re.fullmatch(r"255\d{9}", t))
 
 
+def core_v2_allowlist_summary(raw):
+    """COUNTS ONLY for /health (never a hash, never a number): how many well-formed sender hashes the CORE_V2_SENDERS value parsed to, how many entries were DROPPED (a typo or a pasted phone number can
+    only shrink the set), and whether the key is present at all. Added 2026-12-02: /health could not prove which senders v2 serves (a typo read as 'nobody' with no signal). PURE."""
+    present = raw is not None and str(raw).strip() != ""
+    toks = [t for t in re.split(r"[\s,;]+", str(raw).strip().lower()) if t] if present else []
+    listed = len(parse_core_v2_senders(raw))
+    # an entry is REJECTED when the parser itself drops it (asked token by token, so the rule has ONE owner and a duplicated valid hash is not miscounted as rejected)
+    rejected = sum(1 for t in toks if not parse_core_v2_senders(t))
+    return {"listed": listed, "rejected_entries": rejected, "env_present": present}
+
+
 def core_v2_enabled_for(sender_hash, senders):
     """True only for a hash that is explicitly in the allowlist. Non-string, empty or unknown -> False (fail closed)."""
     return isinstance(sender_hash, str) and bool(sender_hash) and sender_hash in (senders or ())

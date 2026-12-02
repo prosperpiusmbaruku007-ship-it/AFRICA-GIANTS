@@ -626,6 +626,14 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
 _PREWARM_TOUCH_KEY = "prewarm:last_touch"
 
 
+def _health_core_v2():
+    """COUNTS of the v2 allowlist, PARSED by the handler's own rule (no hash, no number is ever reported); `listed: None` when it cannot be determined, which is different from 0 (= nobody on v2)."""
+    try:
+        return _core().core_v2_allowlist_summary(os.environ.get("CORE_V2_SENDERS"))
+    except Exception as e:                                           # noqa: BLE001
+        return {"listed": None, "rejected_entries": None, "env_present": bool(os.environ.get("CORE_V2_SENDERS", "").strip()), "error": f"{type(e).__name__}: {e}"}
+
+
 def _health_instant_clarify():
     """The PARSED flag (never the raw env) plus the raw value, or None when it cannot be determined. A typo reads as OFF (fail closed) and is visible here as raw != parsed."""
     raw = os.environ.get("INSTANT_CLARIFY")
@@ -3553,6 +3561,7 @@ def health():
         "slow_ack_after_s": float(os.environ.get("SLOW_ACK_AFTER_S", "60")),
         "prewarm": _health_prewarm(),
         "instant_clarify": _health_instant_clarify(),
+        "core_v2": _health_core_v2(),
         # Reported so the live check can prove WHICH ack timing is serving. R16: a
         # config-only change has no code diff to remind you a deploy happened, and a
         # warm container will happily keep the old value.
