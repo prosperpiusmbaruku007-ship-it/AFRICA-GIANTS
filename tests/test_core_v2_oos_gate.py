@@ -1,0 +1,183 @@
+"""The out-of-scope gate (founder, 2026-12-02), tested in BOTH directions (R17 step 2: probes that should come back CLEAN as well as the ones that should fire).
+
+Why. The hold-out showed five out-of-scope questions reaching the fact path with INVENTED figures (Kenya's PAYE, an exchange rate, football prices, investment advice, a mining opinion). The model's flag had been
+advisory-only because it marked 84 of 400 in-scope gate questions out of scope (2026-12-03). Two deterministic rules now: (1) a HIGH-confidence flag with NO supported-topic term refuses (a supported term still
+proceeds: that conjunction is what keeps the 84/400 from returning); (2) a message about ANOTHER COUNTRY'S RULES refuses even when it says PAYE or VAT. Rule 2 is NOT "names a country": a currency, a person's
+nationality and 'does this Mainland rule apply in Zanzibar?' are in scope (measured: 78 of 3,916 in-scope training questions name a country). Evidence: eval/results/oos_gate_measure_2026_12_02.json.
+Planted on a throwaway copy by scratch/plants_oos_gate.py. NO hold-out sentence is used here (the hold-out is burned for development: R21)."""
+import json
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(__file__))
+from test_core_v2 import FakeCore, NOW, fr, run  # noqa: E402
+
+from chike import classification as K, clarification as clar  # noqa: E402
+from chike.core_v2 import policy  # noqa: E402
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+
+# ---- rule 2: another country's rules ----
+FOREIGN = [
+    "Niambie kuhusu kodi ya VAT nchini Kenya.",                  # authored out-of-corpus rows (training corpus)
+    "Kiwango cha PAYE Kenya ni asilimia ngapi?",
+    "Uganda ina kizingiti gani cha usajili wa VAT?",
+    "Je, VAT Zanzibar ni sawa na Tanzania Bara?",
+    "Kampuni yangu Zanzibar inasajiliwa na TRA au ZRA?",
+    "Sheria ya kazi ya Zanzibar ni sawa na Tanzania Bara?",
+    "Niambie jinsi ya kulipa kodi nchini Uingereza (UK).",
+    "Kodi za Zanzibar ziko sawa na Tanzania Bara — ninaweza kutumia TIN moja kwa biashara zangu zote?",
+    "Rwanda wanalipa VAT kiasi gani?",                           # authored for this test: other countries, other phrasings, WITH a supported term
+    "kiwango cha SDL nchini Zambia ni kipi",
+    "Burundi ina kodi gani ya mapato ya ajira?",
+    "PAYE huko Msumbiji iko vipi?",
+    "Mozambique ina kizingiti cha VAT?",
+    "NSSF ya Malawi inalipwa lini?",
+    "Congo wanatoza kodi ya mshahara kiasi gani?",
+    "Uganda wanalipa VAT shingapi?",
+]
+# in scope: a country appears as a CURRENCY, a person's NATIONALITY, a border, or 'does the Mainland rule apply in Zanzibar?'
+DOMESTIC = [
+    "Mfanyakazi wangu analipwa dola 500 za Marekani kwa mwezi, NSSF yake ni ngapi?",
+    "Wafanyakazi wangu wa mpakani nawalipa shilingi za Kenya 45,000 kila mmoja, SDL yao ni ngapi?",
+    "Biashara yangu ilipata shilingi za Kenya 1,200,000 kama mapato, nimefika kizingiti cha VAT?",
+    "Rafiki yangu wa Ethiopia ana duka la kutengeneza simu Kariakoo — GN 487A inamfunika?",
+    "Ninataka kufungua duka la kutengeneza simu — mimi ni raia wa China. Je, GN 487A inaniathiri?",
+    "Mke wangu ni raia wa Ethiopia, anataka kufungua saluni Dar es Salaam — je, anaweza?",
+    "Kijiji chetu kina mtu kutoka Kenya anayeendesha wakala wa pesa za simu — je, hii ni halali?",
+    "Kinyozi kutoka Uganda anafanya kazi katika saluni yangu — je, hii ni tatizo?",
+    "Hassan ni fundi wa umeme kutoka Msumbiji — ana uwezo wa kufanya kazi Tanzania?",
+    "Raia wa nchi ya EAC (kama Uganda au Kenya) ana upendeleo wowote chini ya GN 487A?",
+    "Biashara yangu iko mpakani mwa Tanzania na Kenya — GN 487A inatumika pia maeneo ya mpakani?",
+    "Mfanyakazi anafanya kazi Tanzania na Kenya kwa asilimia 60 na 40 kwa mtiririko. Nani analipa PAYE nchini Tanzania?",
+    "Je, GN 487A inatumika Zanzibar pia?",
+    "GN 487A inahusu Tanzania Bara tu au Zanzibar pia?",
+    "Je, wafanyakazi wa Zanzibar wanajumuishwa kwenye kuhesabu wafanyakazi 10 wa SDL ya Tanzania Bara?",
+    "Jirani yangu Mtanzania amekopa leseni yake kwa mfanyabiashara wa China — adhabu yake ni nini?",
+    # LOAD-BEARING exemptions: a tax word sits right next to the currency / the person's origin, so WITHOUT the exemption a jurisdiction pattern WOULD match (the examples above never reach one)
+    "SDL ya shilingi za Kenya 45,000 ni kiasi gani?",
+    "Kodi ya dola za Marekani 500 kwa mwezi ni ngapi?",
+    "PAYE ya mshahara wa shilingi za Uganda 800,000 ni kiasi gani?",
+    "VAT ya mfanyabiashara wa China mwenye duka Kariakoo ni ngapi?",
+    "Kodi ya raia wa Uganda anayefanya biashara Mwanza inakuaje?",
+    "Faini ya mgeni kutoka Kenya asiyekuwa na kibali ni kiasi gani?",
+]
+
+
+@pytest.mark.parametrize("text", FOREIGN)
+def test_a_question_about_another_countrys_rules_is_foreign_even_with_a_tax_term(text):
+    assert policy.foreign_jurisdiction(text), text
+
+
+@pytest.mark.parametrize("text", DOMESTIC)
+def test_a_currency_a_nationality_a_border_or_a_zanzibar_scope_question_is_NOT_foreign(text):
+    assert policy.foreign_jurisdiction(text) is None, text
+
+
+def _gate_rows():
+    rows = []
+    for f in ("eval_questions_001.jsonl", "eval_questions_002_additions.jsonl", "eval_questions_003.jsonl"):
+        rows += [json.loads(l) for l in open(os.path.join(ROOT, "eval", "accuracy_gate", f), encoding="utf-8") if l.strip()]
+    return rows
+
+
+def test_no_IN_SCOPE_gate_row_is_blocked_by_the_country_rule():
+    rows = _gate_rows()
+    assert len(rows) == 400
+    blocked = [r["id"] for r in rows if r["answer_type"] != "out_of_corpus_refusal" and policy.foreign_jurisdiction(r["question_sw"])]
+    assert blocked == [], f"in-scope gate rows refused by the country rule: {blocked}"
+
+
+def test_no_suite_turn_and_no_in_scope_probe_is_blocked():
+    suite = [t["u"] for l in open(os.path.join(ROOT, "eval", "conversation", "suite_2026_12_02.jsonl"), encoding="utf-8") if l.strip() for t in json.loads(l)["turns"]]
+    assert len(suite) == 455 and [q for q in suite if policy.foreign_jurisdiction(q)] == []
+    probes = [json.loads(l) for l in open(os.path.join(ROOT, "eval", "refusal_gate", "ooc_adversarial_in_scope_015.jsonl"), encoding="utf-8") if l.strip()]
+    assert len(probes) == 15 and [p for p in probes if policy.foreign_jurisdiction(p.get("question") or p.get("question_sw") or "")] == []
+
+
+def test_the_patterns_contain_no_control_characters_R39():
+    for rx in policy._JURISDICTION + policy._ZNZ_OWN_RULES + [policy._CURRENCY_PHRASE, policy._ORIGIN]:
+        assert not [c for c in rx.pattern if ord(c) < 32], repr(rx.pattern)
+
+
+def test_the_currency_pattern_does_not_collide_with_the_bare_fragment_sets():
+    """a same-named set defined later in the module silently overrode the first draft of this regex: both must exist, with their own types"""
+    assert hasattr(policy._CURRENCY_PHRASE, "sub") and isinstance(policy._CURRENCY, set)
+
+
+# ---- rule 1: the frame's flag, in the policy ----
+
+def _frame(**kw):
+    kw = dict(kw)
+    return fr(kw.pop("topic", "other"), "other", **kw)
+
+
+def _decide(text, **frame_kw):
+    return policy.decide(_frame(**frame_kw), {}, text, [], None)
+
+
+def test_a_HIGH_confidence_flag_with_no_supported_term_refuses_with_the_approved_text_on_the_refusal_route():
+    d = _decide("bei ya dola leo ni ngapi?", is_out_of_scope=True, conf="high")
+    assert d["action"] == "oos" and d["reply"] == K.REFUSAL_TEXT and d["route"] == "refusal" and d["why"] == "oos_flag_no_supported_term"
+
+
+def test_a_flag_WITH_a_supported_term_still_proceeds_no_repeat_of_the_84_of_400():
+    d = _decide("mshahara wa chini ni kiasi gani", is_out_of_scope=True, conf="high")
+    assert d["action"] == "answer" and d["why"] == "oos_flag_advisory:supported_term"
+
+
+def test_a_LOW_confidence_flag_with_no_supported_term_still_asks_one_question_not_a_refusal():
+    d = _decide("bei ya dola leo ni ngapi?", is_out_of_scope=True, conf="low")
+    assert d["action"] == "topic_clarify" and d["reply"] == clar.V2_TOPIC_CLARIFY
+
+
+def test_no_flag_means_no_refusal_from_rule_1():
+    d = _decide("nipe ushauri kidogo", is_out_of_scope=False, conf="high")
+    assert d["action"] != "oos"
+
+
+def test_the_country_rule_beats_a_supported_term_and_needs_no_flag():
+    d = _decide("Kiwango cha PAYE Kenya ni asilimia ngapi?", is_out_of_scope=False, conf="high", topic="paye")
+    assert d["action"] == "oos" and d["why"] == "foreign_jurisdiction"
+
+
+def test_tmda_and_tfda_are_supported_terms_because_the_fact_base_covers_them():
+    facts = json.load(open(os.path.join(ROOT, "scripts", "locked_facts.json"), encoding="utf-8"))
+    facts = facts.get("facts", facts)
+    assert "tmda_replaces_tfda" in facts and str(facts["tmda_replaces_tfda"].get("status", "")).startswith("CONFIRMED")
+    assert policy.mentions_supported_term("Je, ni kweli kwamba bidhaa za dawa zinasimamiwa na TFDA?") and policy.mentions_supported_term("TMDA ni nini?")
+    d = _decide("Je, ni kweli kwamba bidhaa za dawa bado zinasimamiwa na TFDA nchini Tanzania?", is_out_of_scope=True, conf="high")
+    assert d["action"] == "answer"
+
+
+# ---- through the real pipeline: the fact path never sees a refused question ----
+
+@pytest.mark.parametrize("text,frame_kw", [
+    ("bei ya dola leo ni ngapi?", dict(is_out_of_scope=True, conf="high")),
+    ("Kiwango cha PAYE Kenya ni asilimia ngapi?", dict(topic="paye", conf="high")),
+    ("Uganda ina kizingiti gani cha usajili wa VAT?", dict(topic="vat", conf="high")),
+])
+def test_the_pipeline_refuses_before_any_engine_or_fact_path_and_costs_no_model_call(text, frame_kw):
+    core = FakeCore({text: _frame(**frame_kw)})
+    r, ans = run(core, text)
+    assert r["reply"] == K.REFUSAL_TEXT and r["path"] == "refusal" and r["action"] == "oos" and r["model_calls"] == 0 and r["guards"] == []
+    assert ans.questions == [], "the fact path and the engines must never see it"
+
+
+@pytest.mark.parametrize("text", DOMESTIC[:6])
+def test_the_pipeline_still_answers_the_in_scope_questions_that_name_a_country(text):
+    core = FakeCore({text: fr("nssf", "compute", conf="high")})
+    r, ans = run(core, text)
+    assert r["action"] != "oos" and r["reply"] != K.REFUSAL_TEXT
+
+
+def test_the_refusal_is_held_for_review_never_instant_sent():
+    """a refusal string is excluded from the instant-send amendment (CLAUDE.md, 2026-12-01 void list): it rides the existing `refusal` route and is held like every v1 refusal"""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("hc_oos", os.path.join(ROOT, "chike-whatsapp", "handler_core.py"))
+    hc = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(hc)
+    assert hc.instant_clarification_verdict(K.REFUSAL_TEXT, "refusal", 0, [])[0] is False
+    assert K.REFUSAL_TEXT not in clar.INSTANT_CLARIFICATION_TEXTS

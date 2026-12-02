@@ -7,6 +7,7 @@ OOS SAFETY (founder, 2026-12-02): a frame that says out-of-scope is honoured ONL
 """
 import re
 
+from chike import classification as K      # REFUSAL_TEXT: the approved polite out-of-scope reply (v1's), so v2 never carries a second copy
 from chike import clarification as C
 
 COMPUTE_TOPICS = ("sdl", "paye", "nssf", "wcf")
@@ -16,6 +17,7 @@ OOS_CONFIDENCE_FLOOR = "high"          # only a HIGH-confidence out-of-scope fra
 # Words that mean the message is about something Chike supports. Substring-safe forms only (word-bounded); extend by adding a probe, never by guessing.
 _SUPPORTED = re.compile(
     r"\b(?:paye|nssf|sdl|wcf|vat|efd|tin|tra|brela|osha|nhif|kodi|ushuru|leseni|lesen|licence|license|usajili|sajili|kampuni|jina\s+la\s+biashara|mgeni|wageni|raia|"
+    r"tmda|tfda|"      # 2026-12-02: the fact base covers them (locked fact tmda_replaces_tfda, CONFIRMED, in the served index); gate row eval_212 is a premise correction about them
     r"mshahara|mishahara|mshahra|mfanyakazi|wafanyakazi|wafanyakayi|wafanyikazi|mwajiri|ajira|mkataba|likizo|notisi|fidia|faini|ada|risiti|mauzo|faida|return|"
     r"employees?|payroll|salary|wages?|tax|levy|registration|invoice|turnover|gn\s*487a|gn\s*605a|kima\s+cha\s+chini)\b",
     re.IGNORECASE)
@@ -23,6 +25,47 @@ _SUPPORTED = re.compile(
 
 def mentions_supported_term(text):
     return bool(_SUPPORTED.search(text or ""))
+
+
+# OUT-OF-SCOPE GATE (founder, 2026-12-02, after the hold-out: 5 of 41 replies were out-of-scope leaks with INVENTED figures -- Kenya's PAYE, a USD rate, football prices -- because the model's flag was advisory
+# and v1's phrase classifier is the only gate and misses them). Two deterministic rules, both measured in BOTH directions before shipping (eval/results/oos_gate_measure_2026_12_02.json):
+#   1. the frame says out_of_scope (HIGH confidence) AND the message names no supported-topic term -> the polite refusal; the fact path never sees it. A supported term still proceeds (no repeat of the 84/400 over-block).
+#   2. a message about ANOTHER COUNTRY'S RULES is out of scope even when it says PAYE or VAT ("Kenya wanalipa PAYE", "VAT nchini Kenya", "Uganda ina kizingiti cha VAT").
+# THE SECOND RULE IS NOT "names a country". Measured on the in-scope data: a country is named in 78 of 3,916 authored in-scope training questions, as a CURRENCY ("shilingi za Kenya 45,000 ... SDL yao"), a person's
+# NATIONALITY ("raia wa China ... GN 487A inaniathiri?") or a Zanzibar-scope question ("GN 487A inatumika Zanzibar?"). Refusing those would repeat the 84/400 over-block. The rule fires only when the country is the
+# JURISDICTION whose rules are asked about, after currency and nationality phrases are set aside.
+_COUNTRIES = (r"kenya|uganda|rwanda|burundi|zambia|malawi|msumbiji|mozambique|drc|congo|kongo|ethiopia|somalia|sudan\s+kusini|south\s+sudan|sudan|zimbabwe|botswana|namibia|nigeria|ghana|"
+              r"afrika\s+kusini|south\s+africa|misri|egypt|marekani|usa|uingereza|china|india|dubai|uae|ujerumani|ufaransa")
+_TAXWORD = r"(?:kodi|vat|paye|nssf|sdl|wcf|ushuru|forodha|kizingiti|kiwango|sheria|usajili|faini|ada)"
+# a currency or a person's origin is NOT a jurisdiction: set these phrases aside before looking for one
+_CURRENCY_PHRASE = re.compile(r"\b(?:shilingi|shilling|dola|dollar|euro|sarafu|fedha|pesa)\s+(?:za|ya)\s+(?:%s)\b" % _COUNTRIES, re.I)      # NOT `_CURRENCY`: that name is the bare-fragment rule's SET, defined later in this file and silently overriding
+_ORIGIN = re.compile(r"\b(?:raia|mtu|mgeni|wageni|mfanyakazi|wafanyakazi|mwekezaji|wawekezaji|mfanyabiashara|wafanyabiashara|rafiki|mke|mume|jirani|fundi|kinyozi|muuzaji|mama|baba|kampuni)\s+"
+                     r"(?:\w+\s+){0,2}?(?:wa|kutoka|ya)\s+(?:%s)\b" % _COUNTRIES, re.I)
+_JURISDICTION = [
+    re.compile(r"\b(?:nchini|huko|kule|katika\s+nchi\s+ya)\s+(?:%s)\b" % _COUNTRIES, re.I),                                   # "nchini Kenya", "huko Uganda"
+    re.compile(r"\b(?:%s)\s+(?:wanalipa|walipa|wanatoza|inatoza|ina|wana|ina\s+kiwango)\b" % _COUNTRIES, re.I),                  # "Kenya wanalipa PAYE", "Uganda ina kizingiti"
+    re.compile(r"\b%s\s+(?:ya\s+|za\s+|wa\s+|cha\s+)?(?:\w+\s+){0,3}?(?:%s)\b" % (_TAXWORD, _COUNTRIES), re.I),                 # "PAYE Kenya", "kodi ya VAT Kenya", "kiwango cha PAYE Kenya"
+]
+# Zanzibar has its own tax authority and law: a question about ITS rules is out of scope; a question whether a Mainland rule applies there is in scope (GN 487A, SDL headcount).
+_ZNZ_OWN_RULES = [
+    re.compile(r"\bzra\b", re.I),
+    re.compile(r"\b%s\s+(?:ya\s+|za\s+|wa\s+|cha\s+)?(?:\w+\s+){0,3}?(?:zanzibar|visiwani|unguja|pemba)\b" % _TAXWORD, re.I),      # "VAT Zanzibar", "sheria ya kazi ya Zanzibar"
+    re.compile(r"\b(?:zanzibar|visiwani)\s+(?:wanalipa|ina|wana|inatoza)\b", re.I),
+]
+
+
+def foreign_jurisdiction(text):
+    """The first foreign country or Zanzibar-own-rules the message asks ABOUT, else None. PURE. Currency and a person's origin do not count (see above)."""
+    t = _ORIGIN.sub(" ", _CURRENCY_PHRASE.sub(" ", text or ""))
+    for rx in _JURISDICTION:
+        m = rx.search(t)
+        if m:
+            return m.group(0).strip().lower()[:40]
+    for rx in _ZNZ_OWN_RULES:
+        m = rx.search(t)
+        if m:
+            return m.group(0).strip().lower()[:40]
+    return None
 
 
 _SMALL = [
@@ -126,6 +169,11 @@ def decide(frame, merged_slots, text, violations, session, context=True, current
     if meta == "repair" and not supported:
         return {"action": "repair", "reply": C.V2_REPAIR, "route": C.V2_ROUTE_REPAIR, "pending": None, "why": "meta_repair"}
 
+    # 0b. ANOTHER COUNTRY'S RULES (founder, 2026-12-02): out of scope even when the message says PAYE or VAT. The polite refusal (the approved v1 text, on the `refusal` route: held for review like every
+    #     refusal, never instant-sent). Deterministic, so it does not depend on the model's flag. Currency and a person's nationality are not a foreign jurisdiction (see foreign_jurisdiction).
+    if foreign_jurisdiction(text):
+        return {"action": "oos", "reply": K.REFUSAL_TEXT, "route": "refusal", "pending": None, "why": "foreign_jurisdiction"}
+
     # 1. small talk (only when the message names no supported topic: "asante, na SDL je?" is a question)
     if frame.get("is_smalltalk") and not supported:
         return {"action": "smalltalk", "reply": C.V2_SMALLTALK[smalltalk_kind(text)], "route": C.V2_ROUTE_SMALLTALK, "pending": None, "why": "smalltalk"}
@@ -135,12 +183,16 @@ def decide(frame, merged_slots, text, violations, session, context=True, current
     if frame.get("is_followup") and topic == "other" and not supported and not (session or {}).get("turns"):
         return {"action": "not_understood", "reply": C.V2_NOT_UNDERSTOOD, "route": C.V2_ROUTE_NOT_UNDERSTOOD, "pending": None, "why": "followup_without_context"}
 
-    # 2. out of scope: the model's flag is ADVISORY ONLY (measured 2026-12-03: it flagged 84 of 400 IN-SCOPE gate questions; v1's deterministic classifier and refusal behaviour stay the authority).
-    #    It never refuses. Low confidence with no supported term: ONE question. Anything else is handed to the existing path with the user's own words, which answers or refuses by its own rules.
+    # 2. out of scope. WAS advisory-only (measured 2026-12-03: the flag marked 84 of 400 IN-SCOPE gate questions, so it could not refuse on its own). CHANGED 2026-12-02 (founder), after the hold-out showed the
+    #    advisory flag letting five out-of-scope questions through to the fact path, where invented figures were written: the flag now refuses when it is HIGH-confidence AND the message names NO supported-topic
+    #    term (a supported term still proceeds: that conjunction is what keeps the 84/400 from coming back; measured: 20 flagged gate frames, 18 name a supported term). A LOW-confidence flag with no supported
+    #    term still asks ONE question (the cheap direction), and a flag WITH a supported term proceeds to the existing path as before.
     if frame.get("is_out_of_scope"):
-        if conf != OOS_CONFIDENCE_FLOOR and not supported:
+        if supported:
+            return {"action": "answer", "reply": None, "route": None, "pending": None, "why": "oos_flag_advisory:supported_term"}
+        if conf != OOS_CONFIDENCE_FLOOR:
             return {"action": "topic_clarify", "reply": C.V2_TOPIC_CLARIFY, "route": C.V2_ROUTE_TOPIC_CLARIFY, "pending": None, "why": "oos_flag_low_confidence_asks"}
-        return {"action": "answer", "reply": None, "route": None, "pending": None, "why": "oos_flag_advisory:" + ("supported_term" if supported else "high_confidence_handed_to_v1")}
+        return {"action": "oos", "reply": K.REFUSAL_TEXT, "route": "refusal", "pending": None, "why": "oos_flag_no_supported_term"}
 
     # 3. compute topics, CONTEXTUAL turns only: a PAYE total is never one salary; a missing required slot is ONE fixed question. A SELF-CONTAINED message is handed to the existing path untouched --
     #    it asks for what it needs itself (measured 2026-12-03: asking first interrupted 30 of 400 gate questions the engines answer, because the frame mislabels topics such as OSHA as SDL).

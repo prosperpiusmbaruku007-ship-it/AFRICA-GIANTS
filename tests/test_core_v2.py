@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-from chike import answer_trace, clarification as clar
+from chike import answer_trace, classification as K, clarification as clar
 from chike.core_v2 import checker, frame as F, pipeline as P, policy, session as S, validate as V
 from chike.model_abstraction import FakeBackend
 from chike.orchestrator import Orchestrator
@@ -189,12 +189,14 @@ def test_small_talk_that_names_a_supported_topic_is_a_question_not_small_talk():
     assert r["reply"] not in clar.V2_SMALLTALK.values()
 
 
-def test_the_models_out_of_scope_flag_never_refuses_it_is_handed_to_the_existing_path():
-    """Measured 2026-12-03: the flag marked 84 of 400 IN-SCOPE gate questions out of scope. v1's deterministic classifier stays the authority, so a confident flag with no supported term is HANDED to v1."""
+def test_a_confident_out_of_scope_flag_with_no_supported_term_now_REFUSES_and_the_fact_path_never_sees_it():
+    """CONTRACT CHANGED 2026-12-02 (founder, after the hold-out). This test used to assert the OPPOSITE ("the flag never refuses, it is handed to the existing path"), written when the flag marked 84 of 400
+    IN-SCOPE gate questions out of scope (2026-12-03). The hold-out then showed five out-of-scope questions (an exchange rate among them: this very example) reaching the fact path, where invented figures were
+    written. The flag now refuses ONLY when it is high-confidence AND the message names no supported-topic term; the conjunction is what keeps the 84/400 from returning (tests/test_core_v2_oos_gate.py)."""
     core = FakeCore({"bei ya dola leo ni ngapi?": fr("other", "other", is_out_of_scope=True, conf="high")})
     r, ans = run(core, "bei ya dola leo ni ngapi?")
-    assert r["v2"]["policy"].startswith("oos_flag_advisory") and ans.questions == ["bei ya dola leo ni ngapi?"], "the user's own words go to the existing path unchanged"
-    assert r["reply"] != clar.V2_TOPIC_CLARIFY
+    assert r["v2"]["policy"] == "oos_flag_no_supported_term" and ans.questions == [], "the fact path must never see it"
+    assert r["reply"] == K.REFUSAL_TEXT and r["path"] == "refusal" and r["model_calls"] == 0
 
 
 @pytest.mark.parametrize("text,conf", [
