@@ -15,6 +15,9 @@ SEED = 7
 
 
 def subset():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "conversation"))
+    import suite_pin
+    suite_pin.assert_suite_pinned()      # refuse a suite that is not the pinned one (founder, 2026-12-02)
     rows = [json.loads(l) for l in open(SUITE, encoding="utf-8")]
     rng = random.Random(SEED)
     out = []

@@ -27,6 +27,7 @@ sys.path.insert(0, HERE)
 import atomic_artifact  # noqa: E402
 import run_baseline as RB  # noqa: E402  (classify / type_ok / summarise: ONE scoring definition for v1 and v2)
 import split as SPLIT  # noqa: E402
+import suite_pin  # noqa: E402
 from chike import answer_trace  # noqa: E402
 from chike.core_v2 import pipeline as P  # noqa: E402
 from chike.model_abstraction import FakeBackend  # noqa: E402
@@ -295,6 +296,7 @@ def run_oos(inst, args, label):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    suite_pin.assert_suite_pinned()      # EVERY mode, before any model call: a run against a suite that is not the pinned one is refused (founder, 2026-12-02)
     app, mode = sys.argv[1], sys.argv[2]
     args = sys.argv[3:]
     cls = "CoreQwen"

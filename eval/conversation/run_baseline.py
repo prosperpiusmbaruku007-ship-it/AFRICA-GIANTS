@@ -21,6 +21,8 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, "eval", "controls"))
 import atomic_artifact  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import suite_pin  # noqa: E402
 
 SUITE = os.path.join(HERE, "suite_2026_12_02.jsonl")
 OUT = os.path.join(REPO, "eval", "results", "conversation_baseline_2026_12_02.json")
@@ -113,6 +115,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:                                              # noqa: BLE001
         pass
+    suite_pin.assert_suite_pinned()      # refuse a suite that is not the pinned one (founder, 2026-12-02)
     convs = [json.loads(l) for l in io.open(SUITE, encoding="utf-8") if l.strip()]
     results = []
     if os.path.exists(OUT):                                        # RESUME: measurements only; the summary and every verdict are re-derived
