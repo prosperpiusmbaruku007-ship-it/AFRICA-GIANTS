@@ -55,11 +55,11 @@ def _health_fn(env, core_obj):
 
 def test_the_endpoint_body_reports_the_counts_from_the_environment():
     out = _health_fn({"CORE_V2_SENDERS": f"{H1},oops"}, hc)()
-    assert out == {"listed": 1, "rejected_entries": 1, "env_present": True}
+    assert out == {"listed": 1, "rejected_entries": 1, "env_present": True, "phrase": {"listed": 0, "rejected_entries": 0, "env_present": False}}
 
 
 def test_the_endpoint_body_reports_nobody_when_the_key_is_absent():
-    assert _health_fn({}, hc)() == {"listed": 0, "rejected_entries": 0, "env_present": False}
+    assert _health_fn({}, hc)() == {"listed": 0, "rejected_entries": 0, "env_present": False, "phrase": {"listed": 0, "rejected_entries": 0, "env_present": False}}
 
 
 def test_cannot_tell_is_None_not_zero():
@@ -74,3 +74,12 @@ def test_the_health_payload_carries_the_block():
     tree = ast.parse(open(MW, encoding="utf-8").read())
     hits = [n for n in ast.walk(tree) if isinstance(n, ast.Dict) and any(isinstance(k, ast.Constant) and k.value == "core_v2" and isinstance(v, ast.Call) and getattr(v.func, "id", "") == "_health_core_v2" for k, v in zip(n.keys, n.values))]
     assert hits, "the /health payload does not call _health_core_v2 under the key 'core_v2'"
+
+
+def test_the_phrase_senders_list_is_reported_as_counts_too_and_is_independent_of_the_v2_list():
+    """CORE_V2_PHRASE_SENDERS is its OWN list (founder, 2026-12-02): a typo in it must be visible, and it must not be read from the v2 list"""
+    out = _health_fn({"CORE_V2_SENDERS": H1, "CORE_V2_PHRASE_SENDERS": f"{H1},oops,255712345678"}, hc)()
+    assert out["listed"] == 1 and out["phrase"] == {"listed": 1, "rejected_entries": 2, "env_present": True}
+    out2 = _health_fn({"CORE_V2_SENDERS": f"{H1},{H2}"}, hc)()
+    assert out2["listed"] == 2 and out2["phrase"] == {"listed": 0, "rejected_entries": 0, "env_present": False}, "the phrase list is NOT inferred from the v2 list"
+    assert H1 not in json.dumps(out) and H2 not in json.dumps(out2)

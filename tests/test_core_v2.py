@@ -267,17 +267,9 @@ def test_checker_blocks_a_figure_that_traces_to_nothing_and_passes_traced_ones()
 FACT = "Kiwango cha kila mwaka cha ada ya BRELA ni TZS 22,000."
 
 
-def test_phrase_is_used_only_when_every_figure_traces_to_a_retrieved_fact():
-    q = "ada ya kila mwaka ya BRELA ni kiasi gani?"
-    good = FakeCore({q: fr("business_registration", "rate")}, phrase="Ada ya kila mwaka ni TZS 22,000.\nThibitisha na BRELA.")
-    ans = Ans(facts=[FACT])
-    r, _ = run(good, q, ans=ans, phrase=True)
-    assert r["path"] == "fact:v2" and "22,000" in r["reply"] and ans.questions == [] and r["model_calls"] == 2
-    bad = FakeCore({q: fr("business_registration", "rate")}, phrase="Ada ya kila mwaka ni TZS 25,000.")
-    ans2 = Ans(facts=[FACT])
-    r2, _ = run(bad, q, ans=ans2, phrase=True)
-    assert r2["path"] != "fact:v2" and ans2.questions == [q], "an untraceable figure is blocked and v1 answers"
-    assert r2["v2"]["phrase"]["untraced"] == ["25000"]
+# CONTRACT CHANGED 2026-12-02 (founder, step 2): the old test here drove the UNSCORED phrase step (core.phrase free text, a bare retrieve()). The step is now chike/core_v2/phrase.py: scored retrieval,
+# a similarity floor, guided JSON {covers, answer, authority}, a closed authority list, a checker with spelled-number and domain rules, and "Sina uhakika" when nothing covers the question. Every limb of it
+# is tested and planted in tests/test_core_v2_phrase.py; the old test's two claims (a traced figure is used, an untraced figure falls back to v1) are cases 1 and 2 there.
 
 
 def test_phrase_is_off_unless_enabled():
