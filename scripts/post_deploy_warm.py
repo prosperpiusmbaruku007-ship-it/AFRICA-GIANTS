@@ -47,9 +47,14 @@ def core_container_ids(listing, app_name):
 def _stop_containers(app_name):
     r = subprocess.run([sys.executable, "-m", "modal", "container", "list", "--json"], capture_output=True, text=True, timeout=60)
     ids = core_container_ids(json.loads(r.stdout or "[]"), app_name)
+    stopped = 0
     for cid in ids:
-        subprocess.run([sys.executable, "-m", "modal", "container", "stop", cid], capture_output=True, text=True, timeout=60)
-    return len(ids)
+        # `--yes` is REQUIRED: `modal container stop` prompts and ABORTS SILENTLY in a non-interactive shell (the R16 trap, hit here on 2026-12-03). The OUTCOME is checked, never assumed.
+        r = subprocess.run([sys.executable, "-m", "modal", "container", "stop", cid, "--yes"], capture_output=True, text=True, timeout=60)
+        if r.returncode != 0 or "Aborted" in ((r.stdout or "") + (r.stderr or "")):
+            raise RuntimeError(f"container stop did NOT stop ...{cid[-6:]}: {((r.stdout or '') + (r.stderr or ''))[:120]}")
+        stopped += 1
+    return stopped
 
 
 def _wait_gone(app_name, timeout_s=150, poll_s=5):
@@ -74,7 +79,12 @@ def main(argv=None):
     ok_all, history = True, []
     for i in range(1, max(1, a.cycles) + 1):
         if not a.no_stop:
-            n = _stop_containers(a.core_app)           # EVERY counted start must be COLD: stop what is running and wait until it is really gone
+            try:
+                n = _stop_containers(a.core_app)       # EVERY counted start must be COLD: stop what is running and wait until it is really gone
+            except Exception as e:                     # noqa: BLE001
+                print(f"[warm] {a.core_app}: FAILED to stop ({type(e).__name__}: {str(e)[:140]}); aborting")
+                ok_all = False
+                break
             if n:
                 print(f"[warm] stopped {n} running container(s) before start {i}")
             if not _wait_gone(a.core_app):

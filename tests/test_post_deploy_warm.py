@@ -176,3 +176,71 @@ def test_wait_gone_gives_up_with_false_when_the_container_never_goes(monkeypatch
     monkeypatch.setattr(pdw.time, "time", lambda: now.__setitem__("t", now["t"] + 10.0) or now["t"])
     monkeypatch.setattr(pdw.time, "sleep", lambda s: None)
     assert pdw._wait_gone("chike-core", timeout_s=30, poll_s=1) is False
+
+
+# ---------------- the stop command itself (R16: `modal container stop` aborts silently without --yes) ----------------
+
+def _fake_run_factory(listing, stop_result):
+    import json
+    seen = []
+
+    class _R:
+        def __init__(self, rc=0, out="", err=""):
+            self.returncode, self.stdout, self.stderr = rc, out, err
+
+    def fake_run(cmd, **k):
+        seen.append(list(cmd))
+        if "list" in cmd:
+            return _R(0, json.dumps(listing))
+        return stop_result
+    return fake_run, seen, _R
+
+
+def test_the_stop_command_carries_yes_and_targets_only_the_named_app(monkeypatch):
+    import subprocess
+    listing = [{"app_name": "chike-core", "container_id": "ta-AAAAAA"}, {"app_name": "chike-whatsapp", "container_id": "ta-BBBBBB"}]
+    fake_run, seen, R = _fake_run_factory(listing, None)
+    stop_ok = R(0, "")
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **k: (fake_run(cmd, **k) if "list" in cmd else (seen.append(list(cmd)) or stop_ok)))
+    assert pdw._stop_containers("chike-core") == 1
+    stops = [c for c in seen if "stop" in c]
+    assert len(stops) == 1 and stops[0][-1] == "--yes" and "ta-AAAAAA" in stops[0] and not any("ta-BBBBBB" in c for c in stops), stops
+
+
+def test_a_stop_that_aborts_or_fails_is_an_error_not_a_count(monkeypatch):
+    import subprocess
+    import pytest
+    listing = [{"app_name": "chike-core", "container_id": "ta-AAAAAA"}]
+    _f, _seen, R = _fake_run_factory(listing, None)
+    import json
+    for bad in (R(0, "Are you sure you want to stop container? [y/N]: Aborted!"), R(1, "", "boom")):
+        monkeypatch.setattr(subprocess, "run", lambda cmd, bad=bad, **k: R(0, json.dumps(listing)) if "list" in cmd else bad)
+        with pytest.raises(RuntimeError):
+            pdw._stop_containers("chike-core")
+
+
+def test_main_aborts_and_fails_when_the_stop_itself_fails(monkeypatch):
+    import sys
+    import types
+    calls = {"health": 0}
+    fake = types.ModuleType("modal")
+
+    class _Health:
+        def remote(self):
+            calls["health"] += 1
+            return {"restore": "snapshot"}
+
+    class _Inst:
+        health = _Health()
+
+    class _Cls:
+        @staticmethod
+        def from_name(*a, **k):
+            return lambda: _Inst()
+    fake.Cls = _Cls
+    monkeypatch.setitem(sys.modules, "modal", fake)
+
+    def boom(app):
+        raise RuntimeError("container stop did NOT stop")
+    monkeypatch.setattr(pdw, "_stop_containers", boom)
+    assert pdw.main(["--no-inference", "--cycles", "3"]) == 1 and calls["health"] == 0
