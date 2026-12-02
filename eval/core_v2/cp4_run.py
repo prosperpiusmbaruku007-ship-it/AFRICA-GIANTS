@@ -106,6 +106,10 @@ def v2_type(res):
         return "NOT_UNDERSTOOD"
     if a == "clarify":
         return "CLARIFY"
+    if a == "privacy":
+        return "PRIVACY"
+    if a == "repair":
+        return "REPAIR"
     return RB.classify({"path": res.get("path")}, res.get("reply"))
 
 

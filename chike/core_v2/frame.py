@@ -25,8 +25,9 @@ SCHEMA = {
         "is_out_of_scope": {"type": "boolean"},
         "multi_topics": {"type": "array", "items": {"type": "string", "enum": TOPICS}},
         "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+        "meta_intent": {"type": "string", "enum": ["none", "privacy", "repair"]},
     },
-    "required": ["topic", "task", "slots", "missing", "is_followup", "is_correction", "is_smalltalk", "is_out_of_scope", "multi_topics", "confidence"],
+    "required": ["topic", "task", "slots", "missing", "is_followup", "is_correction", "is_smalltalk", "is_out_of_scope", "multi_topics", "confidence", "meta_intent"],
     "additionalProperties": False,
 }
 
@@ -39,6 +40,7 @@ SYSTEM = (
     "- Mtumiaji akijibu swali ambalo Chike ameuliza (kwa mfano nambari tu baada ya swali la idadi ya wafanyakazi), topic na task ni za swali lile, is_followup = true.\n"
     "- Mtumiaji akirekebisha (kwa mfano \"si hivyo, ni 8\"), is_correction = true na slot mpya inachukua nafasi.\n"
     "- missing = slots zinazohitajika kujibu lakini hazijatajwa (SDL inahitaji employee_count; PAYE inahitaji salary_one_employee). Kama ujumbe hauhusu kodi au kazi, missing = [].\n"
+    "- meta_intent = privacy kama mtu anauliza ulipataje namba yake ya simu au taarifa zake; meta_intent = repair kama anasema hakuelewa jibu, au anakuomba urudie au ufafanue; vinginevyo none. Hizi mbili si maswali ya kodi: topic = other.\n"
     "- Salamu, shukrani, \"sawa\", \"ok\", \"wewe ni nani\": is_smalltalk = true, topic = other.\n"
     "- is_out_of_scope = true TU kwa mambo yasiyohusu kodi, biashara, usajili, leseni, ajira, wageni na biashara, NSSF, WCF, OSHA au EFD kabisa (kwa mfano mpira, dawa, hali ya hewa, mapishi). "
     "Swali lolote la kodi, usajili, leseni, TIN, rufaa za kodi, ajira, mshahara au biashara ya wageni LINAHUSU: is_out_of_scope = false hata kama topic = other.\n"
@@ -60,9 +62,9 @@ def _slots(**kw):
     d = dict(_S); d.update(kw); return d
 
 
-def _f(topic, task, slots, missing=(), fu=False, corr=False, st=False, oos=False, multi=(), conf="high"):
+def _f(topic, task, slots, missing=(), fu=False, corr=False, st=False, oos=False, multi=(), conf="high", meta="none"):
     return {"topic": topic, "task": task, "slots": slots, "missing": list(missing), "is_followup": fu, "is_correction": corr,
-            "is_smalltalk": st, "is_out_of_scope": oos, "multi_topics": list(multi), "confidence": conf}
+            "is_smalltalk": st, "is_out_of_scope": oos, "multi_topics": list(multi), "confidence": conf, "meta_intent": meta}
 
 
 # AUTHORED few-shot (distinct wording/numbers from the suite). (history, new message, frame)
@@ -84,6 +86,10 @@ FEWSHOT = [
     ([], "Nawezaje kusajili mashine mpya ya EFD?", _f("efd", "registration", _slots())),
     ([], "Timu gani itashinda kombe la dunia?", _f("other", "other", _slots(), oos=True)),
     ([], "Nipe ushauri wa dawa ya homa", _f("other", "other", _slots(), oos=True)),
+    # added 2026-12-03: two meta intents that are not tax questions (authored; NOT the founder hold-out, which is never used for examples)
+    ([], "ulipata wapi namba yangu ya simu?", _f("other", "other", _slots(), meta="privacy")),
+    ([("user", "PAYE ya mshahara wa 800000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "sikuelewi, rudia kwa urahisi", _f("other", "other", _slots(), fu=True, meta="repair")),
+    ([], "hujanielewa hata kidogo", _f("other", "other", _slots(), meta="repair")),
 ]
 
 

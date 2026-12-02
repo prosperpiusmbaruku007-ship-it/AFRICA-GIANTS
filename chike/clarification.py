@@ -373,6 +373,15 @@ V2_SMALLTALK = {
     ),
     "generic": "Sawa. Niulize swali lako la kodi au kazi, nitajibu kadiri ninavyoweza.",
 }
+# PRIVACY: the founder's own proposed wording (2026-12-03), "for my approval": until he approves it, v2 reaches nobody but his test sender.
+V2_PRIVACY = "Timu ya Africa Giants ilikutumia mwaliko huu. Samahani kama hukutarajia ujumbe huu. Ukitaka tusikutumie tena, andika ACHA."
+# REPAIR: apologise and ask again simply (it never restates a tax answer and is never a tax question). Wording for the founder's approval.
+V2_REPAIR = (
+    "Samahani kama sikuwa wazi. Niambie unachotaka kujua kwa maneno machache, kwa mfano: "
+    "\"Nina wafanyakazi 6, SDL inanihusu?\" au \"PAYE ya mshahara wa TZS 800,000 ni kiasi gani?\" - nitajibu kwa maneno rahisi."
+)
+V2_ROUTE_PRIVACY = "v2:privacy"
+V2_ROUTE_REPAIR = "v2:repair"
 V2_ROUTE_NOT_UNDERSTOOD = "v2:not_understood"
 V2_ROUTE_TOPIC_CLARIFY = "v2:topic_clarify"
 V2_ROUTE_SMALLTALK = "v2:smalltalk"
@@ -385,6 +394,8 @@ INSTANT_CLARIFICATION_PAIRS = frozenset({
     (PAYE_PER_EMPLOYEE, "engine:paye:ask"),     # the PAYE total-payroll guard in the compute path (model-free: no extraction ran)
 
     (V2_NOT_UNDERSTOOD, V2_ROUTE_NOT_UNDERSTOOD),
+    (V2_PRIVACY, V2_ROUTE_PRIVACY),
+    (V2_REPAIR, V2_ROUTE_REPAIR),
     (V2_TOPIC_CLARIFY, V2_ROUTE_TOPIC_CLARIFY),
     *[(t, V2_ROUTE_SMALLTALK) for t in V2_SMALLTALK.values()],
 })

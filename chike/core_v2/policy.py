@@ -49,6 +49,14 @@ def decide(frame, merged_slots, text, violations, session, context=True, current
     conf = frame.get("confidence") or "low"
     supported = mentions_supported_term(text)
 
+    # 0. META intents (founder, 2026-12-03): "where did you get my number?" and "I don't understand you" are NOT tax questions. Each is ONE fixed model-free reply; a message that also names a supported
+    #    topic ("mbona PAYE ni 20%?") is a question and is never captured here.
+    meta = frame.get("meta_intent") or "none"
+    if meta == "privacy" and not supported:
+        return {"action": "privacy", "reply": C.V2_PRIVACY, "route": C.V2_ROUTE_PRIVACY, "pending": None, "why": "meta_privacy"}
+    if meta == "repair" and not supported:
+        return {"action": "repair", "reply": C.V2_REPAIR, "route": C.V2_ROUTE_REPAIR, "pending": None, "why": "meta_repair"}
+
     # 1. small talk (only when the message names no supported topic: "asante, na SDL je?" is a question)
     if frame.get("is_smalltalk") and not supported:
         return {"action": "smalltalk", "reply": C.V2_SMALLTALK[smalltalk_kind(text)], "route": C.V2_ROUTE_SMALLTALK, "pending": None, "why": "smalltalk"}
