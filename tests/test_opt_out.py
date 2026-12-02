@@ -36,10 +36,23 @@ def test_futa_and_greeting_keep_their_own_kinds():
     assert hc.parse_webhook(_body("SDL inanihusu?"))["kind"] == "question"
 
 
-def test_the_confirmation_is_fixed_offers_futa_and_promises_no_more_first_contact():
+def test_the_confirmation_is_the_founders_text_offers_futa_and_promises_no_contact_unless_they_start():
     t = hc.OPT_OUT_TEXT
-    assert "FUTA" in t and "hatutakutumia tena" in t and "Ukiuliza swali mwenyewe, tutajibu" in t
+    assert t == "Sawa, hatutakutumia ujumbe tena bila wewe kuanza. Ukitaka pia tufute taarifa zako zote, andika FUTA."
     assert not any(ch.isdigit() for ch in t), "no figure, no number"
+
+
+def test_the_futa_confirmation_tells_the_person_what_the_kept_opt_out_record_is():
+    t = hc.FUTA_DONE_TEXT
+    assert "ACHA" in t and "tarehe" in t and "kitambulisho chako kilichofichwa" in t and "si namba yako" in t, "FUTA says what is kept (founder, 2026-12-03)"
+    assert "Ukitaka hiyo pia ifutwe, tuambie" in t, "and that it can be deleted on request"
+
+
+def test_the_stored_opt_out_record_is_only_a_flag_and_a_date_beside_the_salted_hash():
+    seg = ast.get_source_segment(MW, _fn("opt_out_request"))
+    call = next(n for n in ast.walk(ast.parse(seg)) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "put")
+    value = call.args[1]
+    assert isinstance(value, ast.Dict) and sorted(k.value for k in value.keys) == ["date", "opt_out"], "hash (the key) + opt_out flag + date: nothing else is stored"
 
 
 def test_invite_blocked_matches_only_a_recorded_hash():
@@ -62,7 +75,7 @@ def test_the_webhook_routes_an_opt_out_before_any_question_logic():
 
 def test_opt_out_request_records_confirms_and_never_calls_the_model():
     seg = ast.get_source_segment(MW, _fn("opt_out_request"))
-    assert "INVITE_BLOCKLIST.put(h, {\"ts\": _t.time()}, skip_if_exists=True)" in seg
+    assert 'INVITE_BLOCKLIST.put(h, {"opt_out": True, "date": _t.strftime("%Y-%m-%d", _t.gmtime())}, skip_if_exists=True)' in seg
     assert "core.OPT_OUT_TEXT" in seg and "ChikeModel" not in seg and "REVIEW_QUEUE" not in seg and "_write_row" not in seg
     assert "sender_lid" in seg, "a linked-ID the person also writes from is recorded too"
 

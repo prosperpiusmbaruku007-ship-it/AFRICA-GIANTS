@@ -1106,6 +1106,7 @@ Hence three gates, in increasing cost:
    > judge votes, timings, errors — and **re-derive every verdict, every run.** R39's direction
    > exactly: it fails silently, and it fails in the reassuring direction, because a resumed row
    > looks measured.
+1b. **After a chike-inference or chike-core deploy run `python scripts/post_deploy_warm.py`** (added 2026-12-03, founder): a new deploy has no GPU snapshot yet, so the FIRST cold start of chike-core builds it (measured 120-243 s) and later ones restore it (18 s). The script makes that first start happen before any user does, reports which path each app took, and exits non-zero on a failure or a restore that fell back.
 2. Run a **live check that exercises the specific change** — a request whose behaviour is
    different before and after. A health check, a sanity question, or the deploy log prove
    nothing about the change.

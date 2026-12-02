@@ -691,7 +691,7 @@ V2_SMALLTALK = {
     "generic": "Sawa. Niulize swali lako la kodi au kazi, nitajibu kadiri ninavyoweza.",
 }
 V2_PRIVACY = "Timu ya Africa Giants ilikutumia mwaliko huu. Samahani kama hukutarajia ujumbe huu. Ukitaka tusikutumie tena, andika ACHA."
-V2_REPAIR = "Samahani kama sikuwa wazi. Niambie unachotaka kujua kwa maneno machache, kwa mfano: \"Nina wafanyakazi 6, SDL inanihusu?\" au \"PAYE ya mshahara wa TZS 800,000 ni kiasi gani?\" - nitajibu kwa maneno rahisi."
+V2_REPAIR = "Samahani kwa kutokueleweka 🙏 Niambie kwa maneno mengine unahitaji msaada gani, kwa mfano PAYE, NSSF, VAT au leseni."
 V2_ROUTE_PRIVACY = "v2:privacy"
 V2_ROUTE_REPAIR = "v2:repair"
 V2_ROUTE_NOT_UNDERSTOOD = "v2:not_understood"
@@ -3701,6 +3701,7 @@ FUTA_PROMPT_TEXT = (
 FUTA_DONE_TEXT = (
     "Imekamilika. Maswali yako, majibu na rekodi za ukaguzi zimefutwa. Tumebaki na hesabu tu zisizo na maandishi yako wala namba yako. "
     "(Mazungumzo yaliyo kwenye simu yako au WhatsApp hayabadiliki.) Ukiuliza tena, utaanza upya."
+    " Ukiwa umewahi kuandika ACHA, tunabaki na alama hiyo tu: kitambulisho chako kilichofichwa (si namba yako), alama ya ACHA na tarehe, ili tusikutumie ujumbe tena. Ukitaka hiyo pia ifutwe, tuambie."
 )
 FUTA_ACK_TEXT = "Sawa, ninafuta taarifa zako sasa. Itachukua dakika chache; nitakujulisha ikikamilika."   # sent the moment NDIO arrives, BEFORE any scan (founder, 2026-11-27)
 FUTA_INCOMPLETE_TEXT = (
@@ -3712,13 +3713,10 @@ def _plain_word(text):
     return re.sub(r"[^\w]", "", str(text or "").lower())
 
 
-# OPT-OUT (founder, 2026-12-03): the exact word ACHA or STOP from ANY sender. Model-free, never a question, never held for review. It records the sender in the INVITE BLOCKLIST (a salted hash and a
-# timestamp: nothing else), confirms, and offers FUTA. The blocklist entry deliberately SURVIVES a FUTA deletion: it is the minimum record needed to keep honouring "do not contact me", and
+# OPT-OUT (founder, 2026-12-03): the exact word ACHA or STOP from ANY sender. Model-free, never a question, never held for review. It records the sender in the INVITE BLOCKLIST (a salted hash, an opt-out
+# flag and a date: nothing else), confirms, and offers FUTA. The FUTA confirmation tells the person this record is kept. The blocklist entry deliberately SURVIVES a FUTA deletion: it is the minimum record needed to keep honouring "do not contact me", and
 # deleting it would silently re-allow contact.
-OPT_OUT_TEXT = (
-    "Sawa, hatutakutumia tena ujumbe wa mwaliko wala ujumbe wowote wa kwanza kutoka kwetu. "
-    "Ukiuliza swali mwenyewe, tutajibu. Ukitaka pia taarifa zako zifutwe, andika *FUTA*."
-)
+OPT_OUT_TEXT = "Sawa, hatutakutumia ujumbe tena bila wewe kuanza. Ukitaka pia tufute taarifa zako zote, andika FUTA."
 
 
 def opt_out_word(text):

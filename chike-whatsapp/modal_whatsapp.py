@@ -253,7 +253,7 @@ REVIEW_PUSHES = modal.Dict.from_name("chike-review-pushes-kv", create_if_missing
 CLARIFY_SLOTS = modal.Dict.from_name("chike-clarify-slots-kv", create_if_missing=True)
 # CHIKE v2 conversation memory per sender hash (last 6 turns + stated figures, 30 min). FUTA deletes it (futa_purge "core_sessions").
 CORE_SESSIONS = modal.Dict.from_name("chike-core-sessions-kv", create_if_missing=True)
-# INVITE BLOCKLIST: senders who wrote ACHA / STOP. A salted hash and a timestamp only. NOT in _futa_stores on purpose: a FUTA deletion must not re-allow contact (handler_core.OPT_OUT_TEXT).
+# INVITE BLOCKLIST: senders who wrote ACHA / STOP. A salted hash, an opt-out flag and a date only. NOT in _futa_stores on purpose: a FUTA deletion must not re-allow contact (handler_core.OPT_OUT_TEXT).
 INVITE_BLOCKLIST = modal.Dict.from_name("chike-invite-blocklist-kv", create_if_missing=True)
 # chike-core's operational events (a GPU-snapshot restore that fell back to a normal load). Read by the one-minute sweep below; contains reasons and builds only.
 CORE_OPS = modal.Dict.from_name("chike-core-ops-kv", create_if_missing=True)
@@ -2745,7 +2745,7 @@ async def opt_out_request(sender: str, sender_lid: str = None):
     core = _core()
     settings = _settings()
     for h in {_sender_key(sender, settings), *(([core.sender_ids(sender_lid, settings.sender_salt)[0]]) if sender_lid else [])}:
-        INVITE_BLOCKLIST.put(h, {"ts": _t.time()}, skip_if_exists=True)
+        INVITE_BLOCKLIST.put(h, {"opt_out": True, "date": _t.strftime("%Y-%m-%d", _t.gmtime())}, skip_if_exists=True)
     try:
         print(f"[opt-out] recorded ({len(INVITE_BLOCKLIST)} on the blocklist)", flush=True)
     except Exception:                                                # noqa: BLE001
