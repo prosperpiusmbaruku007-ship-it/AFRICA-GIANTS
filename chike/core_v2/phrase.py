@@ -1,0 +1,181 @@
+# -*- coding: utf-8 -*-
+"""CHIKE v2 PHRASE step (founder, 2026-12-02): the fact-path answer, written by Qwen from the RETRIEVED VERIFIED FACTS ONLY, checked by code, behind a per-sender flag.
+
+WHY. The hold-out showed the v1 8B model's free-form fact-path answers were the ceiling (13 of 27 correct): a non-citizen salon said to be allowed, NSSF due "the 10th", an invented salary, invented
+figures for out-of-scope questions. Retrieval often HAD the right fact. This step makes the model a writer of the facts it is handed, not a source of them, and lets it say it does not know.
+
+THE RULES (each is a mechanism, each is tested and planted):
+  1. The model sees ONLY the retrieved facts that pass a similarity floor. Nothing else is offered as knowledge.
+  2. Nothing covers the question -> "Sina uhakika na hilo; thibitisha na <authority>." Two ways: the best retrieval score is below the floor (NO model call at all), or the model itself reports
+     `covers: false` (a guided-JSON boolean, so it cannot be hedged around in prose). Never a free guess.
+  3. The authority is chosen from a CLOSED list (a guided-JSON enum); the unsure reply uses a deterministic mapping, not the model. No authority name or URL can be invented.
+  4. The checker has the last word: every number (digits AND spelled-out number words) must trace to a retrieved fact or the participant's own words; no URL or domain that the facts do not contain.
+  5. Any failure (core error, bad JSON, checker rejection, no scores) falls back to the EXISTING v1 8B answer, unchanged. The 8B model is NOT retired by this step.
+The reply is never instant-sent: it carries a model call, so it is held for review like every model-path reply."""
+import json
+import re
+
+from chike.core_v2 import checker
+
+# the closed list of bodies a reply may send the participant to (all whitelisted government portals; `general` names no site)
+AUTHORITIES = {
+    "tra": "TRA (tra.go.tz)",
+    "nssf": "NSSF (nssf.go.tz)",
+    "wcf": "WCF (wcf.go.tz)",
+    "brela": "BRELA (brela.go.tz)",
+    "osha": "OSHA (osha.go.tz)",
+    "kazi": "Wizara ya Kazi (kazi.go.tz)",
+    "tmda": "TMDA (tmda.go.tz)",
+    "ppra": "PPRA (ppra.go.tz)",
+    "licence": "halmashauri yako, au BRELA kwa kundi A (brela.go.tz)",
+    "general": "mamlaka husika",
+}
+DEFAULT_MIN_SCORE = 0.80          # CALIBRATED on the 400 gate (eval/results/phrase_calibration_2026_12_02.json); overridable per call for the measurement harness
+MAX_FACTS = 4
+MAX_ANSWER_CHARS = 700
+
+PHRASE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "covers": {"type": "boolean"},
+        "answer": {"type": "string"},
+        "authority": {"type": "string", "enum": sorted(AUTHORITIES)},
+    },
+    "required": ["covers", "answer", "authority"],
+    "additionalProperties": False,
+}
+
+PHRASE_SYSTEM = (
+    "Wewe ni mwandishi wa majibu ya Chike, msaidizi wa kodi na kazi Tanzania. Utapewa swali na UKWELI ULIOTHIBITISHWA. Andika jibu kwa Kiswahili kwa kutumia TU ukweli huo.\n"
+    "Kanuni:\n"
+    "- Anza na jibu lenyewe, sentensi 4 au chache. Usianze na \"Ndiyo\" au \"Hapana\" isipokuwa ukweli unasema hivyo wazi.\n"
+    "- Usiongeze nambari, asilimia, tarehe, kiasi, jina la mamlaka wala tovuti ambavyo havipo kwenye ukweli. Usikisie.\n"
+    "- Kama ukweli UNAJIBU swali: covers = true na uandike jibu.\n"
+    "- Kama ukweli HAUJIBU swali (unahusu jambo jingine, au hautoshi): covers = false na answer = \"\". Usijibu kwa kubahatisha.\n"
+    "- authority = mamlaka inayohusika na mada ya swali, chagua kutoka orodha uliyopewa (tra, nssf, wcf, brela, osha, kazi, tmda, ppra, licence, general). Usiandike mstari wa \"Thibitisha na\" ndani ya answer."
+)
+
+_UNSURE = "Sina uhakika na hilo; thibitisha na {authority}."
+
+
+def unsure_reply(authority_key):
+    return _UNSURE.format(authority=AUTHORITIES.get(authority_key, AUTHORITIES["general"]))
+
+
+# deterministic authority for a question and its facts (used for the 'Sina uhakika' reply: the model's pick is never trusted there). First match wins.
+_AUTH_RULES = [
+    ("nssf", re.compile(r"\bnssf\b|hifadhi\s+ya\s+jamii|pensheni", re.I)),
+    ("wcf", re.compile(r"\bwcf\b|fidia\s+ya\s+wafanyakazi|ajali\s+kazini", re.I)),
+    ("osha", re.compile(r"\bosha\b|usalama\s+kazini|afya\s+na\s+usalama", re.I)),
+    ("tmda", re.compile(r"\btmda\b|\btfda\b|dawa|vifaa\s+tiba", re.I)),
+    ("ppra", re.compile(r"\bppra\b|\bnest\b|zabuni|manunuzi", re.I)),
+    ("licence", re.compile(r"leseni|lesen\b|licen[cs]e", re.I)),
+    ("brela", re.compile(r"\bbrela\b|jina\s+la\s+biashara|kusajili\s+kampuni|usajili\s+wa\s+kampuni|ada\s+ya\s+mwaka\s+ya\s+kampuni|annual\s+return", re.I)),
+    ("kazi", re.compile(r"likizo|notisi|mkataba\s+wa\s+ajira|kuachishwa|kuachisha|mshahara\s+wa\s+chini|kima\s+cha\s+chini|\belra\b|ajira|mwajiriwa", re.I)),
+    ("tra", re.compile(r"\bpaye\b|\bvat\b|\bsdl\b|\befd\b|\btin\b|\btra\b|kodi|ushuru|faini|risiti|mapato", re.I)),
+]
+
+
+def authority_for(question, facts=()):
+    blob = (question or "") + " " + " ".join(facts or ())
+    for key, rx in _AUTH_RULES:
+        if rx.search(question or ""):          # the QUESTION decides first: facts are noisy
+            return key
+    for key, rx in _AUTH_RULES:
+        if rx.search(blob):
+            return key
+    return "general"
+
+
+def select_facts(scored, min_score):
+    """[(text, score)] -> (facts above the floor, best score). `scored` must be a list of (str, number); anything else is 'no scores' (fail closed)."""
+    if not isinstance(scored, (list, tuple)) or not scored:
+        return [], None
+    pairs = []
+    for it in scored:
+        if not (isinstance(it, (list, tuple)) and len(it) == 2 and isinstance(it[0], str) and isinstance(it[1], (int, float)) and not isinstance(it[1], bool)):
+            return [], None
+        pairs.append((it[0], float(it[1])))
+    best = max(s for _t, s in pairs)
+    keep = [t for t, s in sorted(pairs, key=lambda x: -x[1]) if s >= min_score][:MAX_FACTS]
+    return keep, best
+
+
+def build_messages(question, facts):
+    block = "\n".join(f"{i}. {f}" for i, f in enumerate(facts, 1))
+    return [{"role": "system", "content": PHRASE_SYSTEM},
+            {"role": "user", "content": f"Swali: {question}\n\nUKWELI ULIOTHIBITISHWA (tumia hivi TU):\n{block}\n\nToa JSON."}]
+
+
+# number WORDS the digit checker cannot see: "asilimia kumi" must trace like "asilimia 10"
+_NUMBER_WORDS = ("moja", "mbili", "tatu", "nne", "tano", "sita", "saba", "nane", "tisa", "kumi", "ishirini", "thelathini", "arobaini", "hamsini", "sitini", "sabini", "themanini", "tisini",
+                 "mia", "elfu", "milioni", "bilioni", "laki", "nusu", "robo", "mmoja", "wawili", "watatu", "wanne", "watano", "wawili")
+_WORD_RX = re.compile(r"\b(?:%s)\b" % "|".join(sorted(set(_NUMBER_WORDS), key=len, reverse=True)), re.I)
+_DOMAIN_RX = re.compile(r"(?:https?://\S+|\b[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:go\.tz|or\.tz|co\.tz|ac\.tz|com|org|net|info|tz)\b)", re.I)
+
+
+def check_phrased(answer, facts, user_texts):
+    """-> (ok, reasons). PURE. The checker's last word on a model-PHRASED answer."""
+    reasons = []
+    if not isinstance(answer, str) or not answer.strip():
+        return False, ["blank"]
+    if len(answer) > MAX_ANSWER_CHARS:
+        reasons.append("too_long")
+    ok, untraced = checker.trace_check(answer, list(facts) + list(user_texts))
+    if not ok:
+        reasons.append("untraced_number:" + ",".join(untraced)[:60])
+    allowed_text = " ".join(list(facts) + list(user_texts)).lower()
+    for w in {m.group(0).lower() for m in _WORD_RX.finditer(answer)}:
+        if not re.search(r"\b%s\b" % re.escape(w), allowed_text):
+            reasons.append("untraced_number_word:" + w)
+    for m in _DOMAIN_RX.finditer(answer):
+        d = m.group(0).lower().rstrip(".,;:)")
+        if d not in allowed_text:
+            reasons.append("untraced_domain:" + d[:40])
+    return (not reasons), reasons
+
+
+def compose(answer, authority_key):
+    body = "\n".join(l for l in answer.strip().splitlines() if not l.strip().lower().startswith("thibitisha")).strip()
+    return f"{body}\nThibitisha na {AUTHORITIES[authority_key]}."
+
+
+def run(core, answerer, question, user_texts, min_score=None):
+    """The whole step. -> {"kind": "phrased" | "unsure" | "fallback", "text", "model_calls", "facts", "diag"}. Never raises: any failure is a 'fallback' (the caller answers with v1, unchanged).
+    `facts` is ALWAYS what retrieval served (even when the answer is 'Sina uhakika'): the reviewer judges a draft against its evidence (R41)."""
+    floor = DEFAULT_MIN_SCORE if min_score is None else float(min_score)
+    diag = {"min_score": floor}
+    evidence = []
+
+    def out(kind, text, model_calls, why, **extra):
+        return {"kind": kind, "text": text, "model_calls": model_calls, "facts": list(evidence), "diag": {**diag, "why": why, **extra}}
+
+    scorer = getattr(answerer, "retrieve_scored", None)
+    if scorer is None:
+        return out("fallback", "", 0, "no_scored_retrieval")
+    try:
+        scored = scorer(question)
+    except Exception as e:                                           # noqa: BLE001
+        return out("fallback", "", 0, "retrieval_error:" + type(e).__name__)
+    facts, best = select_facts(scored, floor)
+    diag["best_score"] = None if best is None else round(best, 4)
+    if best is None:
+        return out("fallback", "", 0, "no_scores")
+    evidence.extend([it[0] for it in scored][:MAX_FACTS])
+    if not facts:                                                    # nothing retrieved is close enough: NO model call, never a guess
+        return out("unsure", unsure_reply(authority_for(question)), 0, "below_floor")
+    try:
+        raw = core.phrase_json(build_messages(question, facts), PHRASE_SCHEMA, 450)
+        obj = json.loads(raw)
+    except Exception as e:                                           # noqa: BLE001
+        return out("fallback", "", 1, "phrase_error:" + type(e).__name__)
+    if (not isinstance(obj, dict) or not isinstance(obj.get("covers"), bool) or not isinstance(obj.get("answer"), str) or obj.get("authority") not in AUTHORITIES):
+        return out("fallback", "", 1, "bad_shape")
+    diag["covers"] = obj["covers"]
+    if not obj["covers"]:
+        return out("unsure", unsure_reply(authority_for(question, facts)), 1, "model_says_not_covered")
+    ok, reasons = check_phrased(obj["answer"], facts, user_texts)
+    diag["checker"] = "ok" if ok else reasons
+    if not ok:
+        return out("fallback", "", 1, "checker_rejected")
+    return out("phrased", compose(obj["answer"], obj["authority"]), 1, "phrased", n_facts=len(facts))

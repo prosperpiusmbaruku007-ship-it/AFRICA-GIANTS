@@ -36,3 +36,7 @@ class ModalCore:
 
     def phrase(self, messages, max_tokens):
         return self._call(messages, None, max_tokens)
+
+    def phrase_json(self, messages, schema, max_tokens):
+        """The PHRASE step's call (chike/core_v2/phrase.py): GUIDED JSON ({covers, answer, authority}), so 'the facts do not answer this' is a boolean the model must set, not prose, and the authority is an enum."""
+        return self._call(messages, schema, max_tokens)

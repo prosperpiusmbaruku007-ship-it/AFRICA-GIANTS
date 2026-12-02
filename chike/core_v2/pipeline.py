@@ -14,15 +14,7 @@ import json
 import re
 
 from chike import clarification as clar, swahili_numbers as swn
-from chike.core_v2 import checker, frame as F, policy, session as S, validate as V
-
-PHRASE_SYSTEM = (
-    "Andika jibu fupi la Kiswahili (sentensi 4 au chache) kwa kutumia TU ukweli uliotolewa hapa chini. "
-    "Usiongeze nambari, asilimia, tarehe, kiasi wala chanzo ambacho hakipo kwenye ukweli. "
-    "Anza na jibu lenyewe. Kama ukweli hautoshi kujibu, sema hivyo kwa ufupi. "
-    "Mstari wa mwisho uwe: Thibitisha na <mamlaka husika>."
-)
-
+from chike.core_v2 import checker, frame as F, phrase as PH, policy, session as S, validate as V
 
 def _fmt(n):
     return f"{int(n):,}"
@@ -134,7 +126,7 @@ def _run_answer(answerer, question):
     return out
 
 
-def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
+def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phrase_min_score=None):
     """One message -> result dict (the v1 `run` contract plus session/frame/v2 diagnostics)."""
     sess = S.load(session_raw, now)
     diag = {"pending_used": False, "violations": [], "understood_by_model": False, "phrase": None}
@@ -240,13 +232,14 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
     diag["canonical"] = q
     diag["rewritten"] = q != text
     if phrase_enabled and q == text and answerer.is_fact(q):
-        facts = list(answerer.retrieve(q))
-        if facts:
-            ph = _phrase(core, text, facts, texts)
-            diag["phrase"] = ph["diag"]
-            if ph["ok"]:
-                res = {"reply": ph["text"], "path": "fact:v2", "working": None, "facts": facts, "model_calls": 2, "guards": [], "frame": frame, "action": "answer"}
-                return finish(res)
+        # THE PHRASE STEP (founder, 2026-12-02; chike/core_v2/phrase.py): Qwen writes ONLY from the retrieved facts above a similarity floor, the checker has the last word, and "no covering fact" is
+        # "Sina uhakika na hilo; thibitisha na <authority>", never a guess. ANY failure falls through to the EXISTING v1 answer below, unchanged: the 8B model is not retired by this step.
+        ph = PH.run(core, answerer, text, texts, min_score=phrase_min_score)
+        diag["phrase"] = ph["diag"]
+        if ph["kind"] in ("phrased", "unsure"):
+            res = {"reply": ph["text"], "path": "fact:v2" if ph["kind"] == "phrased" else "fact:v2:unsure", "working": None, "facts": ph["facts"], "model_calls": 1 + ph["model_calls"], "guards": [],
+                   "frame": frame, "action": "answer", "clarify": False}
+            return finish(res)
     out = _run_answer(answerer, q)
     if not ctx:
         out = _recover(out, frame, merged, text, answerer, diag)
@@ -308,15 +301,3 @@ def _is_slot_ask(out):
     if r in (clar.PAYE_SALARY_ASK, clar.PAYE_PER_EMPLOYEE):
         return ("salary_one_employee", "paye")
     return None
-
-
-def _phrase(core, user_text, facts, user_texts):
-    block = "\n".join(f"- {f}" for f in facts[:6])
-    msgs = [{"role": "system", "content": PHRASE_SYSTEM},
-            {"role": "user", "content": f"Swali: {user_text}\n\nUkweli uliothibitishwa:\n{block}\n\nToa jibu."}]
-    try:
-        text = core.phrase(msgs, 400).strip()
-    except Exception as e:                                           # noqa: BLE001
-        return {"ok": False, "text": "", "diag": {"error": type(e).__name__}}
-    ok, untraced = checker.trace_check(text, list(facts) + list(user_texts))
-    return {"ok": ok, "text": text, "diag": {"traced": ok, "untraced": untraced}}
