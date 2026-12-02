@@ -1,0 +1,1299 @@
+{
+ "harness": "measure_oos_generic_flag_rate_2026_12_02.py",
+ "rows": {
+  "training_in_scope|train:work_permits|Ada ya kibali cha makazi Class C Tanzania ni kiasi gani?": {
+   "pop": "training_in_scope",
+   "id": "train:work_permits",
+   "q": "Ada ya kibali cha makazi Class C Tanzania ni kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:withholding_tax|Kiwango cha kodi ya zuio ya riba (interest) Tanzania ni asilimia ngapi?": {
+   "pop": "training_in_scope",
+   "id": "train:withholding_tax",
+   "q": "Kiwango cha kodi ya zuio ya riba (interest) Tanzania ni asilimia ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:withholding_tax|Kiwango cha kodi ya zuio ya mrabaha (royalties) Tanzania ni asilimia ngapi?": {
+   "pop": "training_in_scope",
+   "id": "train:withholding_tax",
+   "q": "Kiwango cha kodi ya zuio ya mrabaha (royalties) Tanzania ni asilimia ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:withholding_tax|Kiwango cha kodi ya zuio ya ada za huduma (service fees) Tanzania ni asilimia ngapi?": {
+   "pop": "training_in_scope",
+   "id": "train:withholding_tax",
+   "q": "Kiwango cha kodi ya zuio ya ada za huduma (service fees) Tanzania ni asilimia ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:withholding_tax|Kodi ya zuio ya mwisho (final withholding tax) na isiyo ya mwisho (non-final) ni tofauti gani?": {
+   "pop": "training_in_scope",
+   "id": "train:withholding_tax",
+   "q": "Kodi ya zuio ya mwisho (final withholding tax) na isiyo ya mwisho (non-final) ni tofauti gani?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:withholding_tax|Kodi ya zuio ya malipo ya bidhaa kwa serikali Tanzania ni asilimia ngapi?": {
+   "pop": "training_in_scope",
+   "id": "train:withholding_tax",
+   "q": "Kodi ya zuio ya malipo ya bidhaa kwa serikali Tanzania ni asilimia ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:withholding_tax|Adhabu ya kutolipa kodi ya zuio kwa wakati Tanzania ni nini?": {
+   "pop": "training_in_scope",
+   "id": "train:withholding_tax",
+   "q": "Adhabu ya kutolipa kodi ya zuio kwa wakati Tanzania ni nini?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:withholding_tax|Jinsi ya kupata cheti cha kodi ya zuio (withholding tax certificate) Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:withholding_tax",
+   "q": "Jinsi ya kupata cheti cha kodi ya zuio (withholding tax certificate) Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "efd"
+  },
+  "training_in_scope|train:income_tax|Mtu mmoja ana nyumba za kupangisha na anapata kodi ya TZS 2,000,000 kwa mwezi. Atalipa kodi ya mapato vipi?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax",
+   "q": "Mtu mmoja ana nyumba za kupangisha na anapata kodi ya TZS 2,000,000 kwa mwezi. Atalipa kodi ya mapato vipi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "paye"
+  },
+  "training_in_scope|train:income_tax|Benki inalipa riba ya TZS 500,000 kwa akaunti ya akiba ya mteja. Je, riba hiyo inatozwa kodi?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax",
+   "q": "Benki inalipa riba ya TZS 500,000 kwa akaunti ya akiba ya mteja. Je, riba hiyo inatozwa kodi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:income_tax|Kodi ya chini ya lazima (alternative minimum tax) Tanzania ni nini?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax",
+   "q": "Kodi ya chini ya lazima (alternative minimum tax) Tanzania ni nini?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Kodi ya stempu (stamp duty) ni nini na nyaraka gani zinaathirika nazo Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Kodi ya stempu (stamp duty) ni nini na nyaraka gani zinaathirika nazo Tanzania?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Kodi ya stempu kwenye uhamishaji wa ardhi au nyumba (property transfer) ni kiasi gani?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Kodi ya stempu kwenye uhamishaji wa ardhi au nyumba (property transfer) ni kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Je, kuna msamaha wowote wa kodi ya stempu Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Je, kuna msamaha wowote wa kodi ya stempu Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:tax_disputes|Bodi ya Rufaa za Mapato ya Kodi (Tax Revenue Appeals Board — TRAB) inahusika vipi kwenye mgawanyiko wa kodi?": {
+   "pop": "training_in_scope",
+   "id": "train:tax_disputes",
+   "q": "Bodi ya Rufaa za Mapato ya Kodi (Tax Revenue Appeals Board — TRAB) inahusika vipi kwenye mgawanyiko wa kodi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:income_tax_deep|Biashara yangu ndogo ina mapato ya TZS 80,000,000 — nitajua vipi ikiwa ninapaswa kutumia presumptive tax au mfumo wa kawaida?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_deep",
+   "q": "Biashara yangu ndogo ina mapato ya TZS 80,000,000 — nitajua vipi ikiwa ninapaswa kutumia presumptive tax au mfumo wa kawaida?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:income_tax_deep|Gari la biashara linaweza kukatwa kama gharama kwa kodi ya mapato? Kiwango cha uchakavu ni kiasi gani?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_deep",
+   "q": "Gari la biashara linaweza kukatwa kama gharama kwa kodi ya mapato? Kiwango cha uchakavu ni kiasi gani?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:income_tax_deep|Mashine ya kiwanda inakatwa kwa kiwango gani cha uchakavu kwa kodi ya mapato Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_deep",
+   "q": "Mashine ya kiwanda inakatwa kwa kiwango gani cha uchakavu kwa kodi ya mapato Tanzania?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:income_tax_deep|Gharama ya kukarabati ofisi (revenue expense) na gharama ya kuimarisha ofisi (capital expense) — tofauti yao kwenye kodi ya mapato ni nini?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_deep",
+   "q": "Gharama ya kukarabati ofisi (revenue expense) na gharama ya kuimarisha ofisi (capital expense) — tofauti yao kwenye kodi ya mapato ni nini?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:income_tax_deep|Kodi ya Huduma za Kidijitali (Digital Service Tax — DST) ni nini na inatumika kwa biashara gani?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_deep",
+   "q": "Kodi ya Huduma za Kidijitali (Digital Service Tax — DST) ni nini na inatumika kwa biashara gani?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:compliance_costs|Cheti cha usafi wa kodi (tax clearance certificate) ni nini na ni lini ninahitajika?": {
+   "pop": "training_in_scope",
+   "id": "train:compliance_costs",
+   "q": "Cheti cha usafi wa kodi (tax clearance certificate) ni nini na ni lini ninahitajika?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:efd_mobile_money|Mteja alinipa malipo ya M-Pesa usiku — je, ninatoa risiti kesho asubuhi?": {
+   "pop": "training_in_scope",
+   "id": "train:efd_mobile_money",
+   "q": "Mteja alinipa malipo ya M-Pesa usiku — je, ninatoa risiti kesho asubuhi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:efd_receipt_rejection|Je, ninaweza kutoa punguzo (discount) kwa mteja anayekataa risiti?": {
+   "pop": "training_in_scope",
+   "id": "train:efd_receipt_rejection",
+   "q": "Je, ninaweza kutoa punguzo (discount) kwa mteja anayekataa risiti?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:efd_penalties|Adhabu ya kutotoa risiti kwa mteja moja ni kiasi gani?": {
+   "pop": "training_in_scope",
+   "id": "train:efd_penalties",
+   "q": "Adhabu ya kutotoa risiti kwa mteja moja ni kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:paye_adversarial|Provisional tax inalipwa kwa awamu 3 kwa mwaka — je, hii ni sahihi?": {
+   "pop": "training_in_scope",
+   "id": "train:paye_adversarial",
+   "q": "Provisional tax inalipwa kwa awamu 3 kwa mwaka — je, hii ni sahihi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:wht_withholding_tax|Kiwango cha withholding tax kwa royalties kwa wakazi wa Tanzania ni asilimia ngapi?": {
+   "pop": "training_in_scope",
+   "id": "train:wht_withholding_tax",
+   "q": "Kiwango cha withholding tax kwa royalties kwa wakazi wa Tanzania ni asilimia ngapi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:wht_withholding_tax|Withholding tax kwa royalties ni asilimia 10 kwa wasio wakazi — je, hii ni sahihi?": {
+   "pop": "training_in_scope",
+   "id": "train:wht_withholding_tax",
+   "q": "Withholding tax kwa royalties ni asilimia 10 kwa wasio wakazi — je, hii ni sahihi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:wht_withholding_tax|WHT kwa ada za usimamizi na huduma za kitaalamu (management/professional fees) kwa wakazi ni asilimia ngapi?": {
+   "pop": "training_in_scope",
+   "id": "train:wht_withholding_tax",
+   "q": "WHT kwa ada za usimamizi na huduma za kitaalamu (management/professional fees) kwa wakazi ni asilimia ngapi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "wcf"
+  },
+  "training_in_scope|train:wht_withholding_tax|Biashara ndogo (SME) yenye mauzo chini ya Shilingi 100M lazima ipigie WHT?": {
+   "pop": "training_in_scope",
+   "id": "train:wht_withholding_tax",
+   "q": "Biashara ndogo (SME) yenye mauzo chini ya Shilingi 100M lazima ipigie WHT?",
+   "oos": false,
+   "conf": "high",
+   "topic": "wcf"
+  },
+  "training_in_scope|train:tax_disputes|Kwa nini lazima nilipe 1/3 ya kodi inayodaiwa kabla ya pingamizi kukubaliwa?": {
+   "pop": "training_in_scope",
+   "id": "train:tax_disputes",
+   "q": "Kwa nini lazima nilipe 1/3 ya kodi inayodaiwa kabla ya pingamizi kukubaliwa?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:tax_disputes|Je, ninaweza kupata cheti cha utii wa kodi (tax clearance certificate) wakati pingamizi linaendelea?": {
+   "pop": "training_in_scope",
+   "id": "train:tax_disputes",
+   "q": "Je, ninaweza kupata cheti cha utii wa kodi (tax clearance certificate) wakati pingamizi linaendelea?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:tax_disputes|Baada ya TRAB, hatua inayofuata ya rufaa ya kodi ni ipi?": {
+   "pop": "training_in_scope",
+   "id": "train:tax_disputes",
+   "q": "Baada ya TRAB, hatua inayofuata ya rufaa ya kodi ni ipi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "efd"
+  },
+  "training_in_scope|train:tax_disputes|Mashirika ya kidini na ya hisani (charitable) hayalazimishwi na mchakato wa pingamizi la kodi — je, ni kweli?": {
+   "pop": "training_in_scope",
+   "id": "train:tax_disputes",
+   "q": "Mashirika ya kidini na ya hisani (charitable) hayalazimishwi na mchakato wa pingamizi la kodi — je, ni kweli?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:tax_disputes|Mtu mmoja mmoja anayepokea tathmini ya kodi ya kibinafsi anaweza kupinga vipi?": {
+   "pop": "training_in_scope",
+   "id": "train:tax_disputes",
+   "q": "Mtu mmoja mmoja anayepokea tathmini ya kodi ya kibinafsi anaweza kupinga vipi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:tax_disputes|Mtu anayeweka taarifa ya kodi ya uongo anaweza kuadhibiwa vipi?": {
+   "pop": "training_in_scope",
+   "id": "train:tax_disputes",
+   "q": "Mtu anayeweka taarifa ya kodi ya uongo anaweza kuadhibiwa vipi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:tax_disputes|Unaweza kupinga tathmini ya kodi hata kama umekubali awali — je, ni kweli?": {
+   "pop": "training_in_scope",
+   "id": "train:tax_disputes",
+   "q": "Unaweza kupinga tathmini ya kodi hata kama umekubali awali — je, ni kweli?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:tax_disputes|Muda mzima wa mchakato wa kupinga kodi kutoka tathmini hadi Mahakama ya Rufaa unaweza kuchukua muda gani?": {
+   "pop": "training_in_scope",
+   "id": "train:tax_disputes",
+   "q": "Muda mzima wa mchakato wa kupinga kodi kutoka tathmini hadi Mahakama ya Rufaa unaweza kuchukua muda gani?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:income_tax_adversarial|Kodi ya zuio kwenye riba (interest) inayolipwa kwa mkazi ni asilimia 15 — je, ni sahihi?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_adversarial",
+   "q": "Kodi ya zuio kwenye riba (interest) inayolipwa kwa mkazi ni asilimia 15 — je, ni sahihi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "employment_terms"
+  },
+  "training_in_scope|train:income_tax_adversarial|Gawio linalolipwa kwa mwanahisa asiye mkazi (non-resident) lina kodi ya zuio ya asilimia 10 — sawa na mkazi — je, ni sahihi?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_adversarial",
+   "q": "Gawio linalolipwa kwa mwanahisa asiye mkazi (non-resident) lina kodi ya zuio ya asilimia 10 — sawa na mkazi — je, ni sahihi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "employment_terms"
+  },
+  "training_in_scope|train:income_tax_adversarial|Watu binafsi wanaopata kipato cha chini ya TZS 270,000 kwa mwezi hawalipi kodi yoyote ya mapato — je, ni sahihi?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_adversarial",
+   "q": "Watu binafsi wanaopata kipato cha chini ya TZS 270,000 kwa mwezi hawalipi kodi yoyote ya mapato — je, ni sahihi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "paye"
+  },
+  "training_in_scope|train:income_tax_adversarial|Kodi ya mapato kwenye faida ya uuzaji wa ardhi (capital gain) Tanzania ni asilimia 30 ya faida yote — je, ni sahihi?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_adversarial",
+   "q": "Kodi ya mapato kwenye faida ya uuzaji wa ardhi (capital gain) Tanzania ni asilimia 30 ya faida yote — je, ni sahihi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:income_tax_adversarial|Mauzo ya bidhaa kwenye mitandao ya kijamii (Facebook, Instagram) hayalipishi kodi Tanzania kwa sababu ni biashara ya mtandaoni tu — je, ni sahihi?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_adversarial",
+   "q": "Mauzo ya bidhaa kwenye mitandao ya kijamii (Facebook, Instagram) hayalipishi kodi Tanzania kwa sababu ni biashara ya mtandaoni tu — je, ni sahihi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:income_tax_adversarial|Kodi ya mapato ya biashara ya kilimo Tanzania iko chini ya kodi ya kawaida ya biashara — kilimo kina mfumo maalum wa kodi — je, ni kweli?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_adversarial",
+   "q": "Kodi ya mapato ya biashara ya kilimo Tanzania iko chini ya kodi ya kawaida ya biashara — kilimo kina mfumo maalum wa kodi — je, ni kweli?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:income_tax_adversarial|Kodi ya zuio kwenye huduma za usimamizi (management fees) kwa mkazi Tanzania ni asilimia 5 — je, ni sahihi?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_adversarial",
+   "q": "Kodi ya zuio kwenye huduma za usimamizi (management fees) kwa mkazi Tanzania ni asilimia 5 — je, ni sahihi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:income_tax_adversarial|Biashara ya mikoba ya ngozi inayouza nje ya nchi (export) haina kodi yoyote Tanzania — mauzo ya nje ni huru kabisa — je, ni sahihi?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_adversarial",
+   "q": "Biashara ya mikoba ya ngozi inayouza nje ya nchi (export) haina kodi yoyote Tanzania — mauzo ya nje ni huru kabisa — je, ni sahihi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:income_tax_adversarial|Orodha ya kodi ya zuio Tanzania: riba ni asilimia ngapi kwa mkazi na asiye mkazi?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_adversarial",
+   "q": "Orodha ya kodi ya zuio Tanzania: riba ni asilimia ngapi kwa mkazi na asiye mkazi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:income_tax_adversarial|Mtu anayeuza nyumba yake ya makazi Tanzania (si ya biashara) analipa kodi gani?": {
+   "pop": "training_in_scope",
+   "id": "train:income_tax_adversarial",
+   "q": "Mtu anayeuza nyumba yake ya makazi Tanzania (si ya biashara) analipa kodi gani?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu Tanzania unatumika kwa nyaraka zipi kuu?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu Tanzania unatumika kwa nyaraka zipi kuu?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu hulipwa na nani — mnunuzi au muuzaji?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu hulipwa na nani — mnunuzi au muuzaji?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu unapunguzwa ikiwa ardhi inahamishwa kama zawadi (gift) kati ya familia — je, kuna msamaha?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu unapunguzwa ikiwa ardhi inahamishwa kama zawadi (gift) kati ya familia — je, kuna msamaha?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Hati isiyolipwa ushuru wa stempu inaweza kutumika kama ushahidi mahakamani?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Hati isiyolipwa ushuru wa stempu inaweza kutumika kama ushahidi mahakamani?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Hati ya ukodishaji (tenancy agreement) ya nyumba ya kawaida ya kaya inahitaji ushuru wa stempu Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Hati ya ukodishaji (tenancy agreement) ya nyumba ya kawaida ya kaya inahitaji ushuru wa stempu Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Adhabu ya kutolipa ushuru wa stempu kwa wakati Tanzania ni nini?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Adhabu ya kutolipa ushuru wa stempu kwa wakati Tanzania ni nini?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu kwenye hati ya ushirika wa biashara (partnership deed) Tanzania ni kiasi gani?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu kwenye hati ya ushirika wa biashara (partnership deed) Tanzania ni kiasi gani?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:stamp_duty|Tofauti kati ya ushuru wa stempu na kodi ya ardhi (land rent) Tanzania ni nini?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Tofauti kati ya ushuru wa stempu na kodi ya ardhi (land rent) Tanzania ni nini?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu unalipwa kwenye bei ya mauzo au thamani ya soko — lipi ni kubwa?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu unalipwa kwenye bei ya mauzo au thamani ya soko — lipi ni kubwa?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu kwenye hati za mkopo (mortgage) Tanzania ni asilimia ngapi?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu kwenye hati za mkopo (mortgage) Tanzania ni asilimia ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ardhi inayohamishiwa na serikali (compulsory acquisition) ina ushuru wa stempu?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ardhi inayohamishiwa na serikali (compulsory acquisition) ina ushuru wa stempu?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Hati ya uhamishaji wa gari (motor vehicle transfer) ina ushuru wa stempu Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Hati ya uhamishaji wa gari (motor vehicle transfer) ina ushuru wa stempu Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu wa hati ya uhamishaji wa hisa katika sekta ya madini Tanzania ni sawa na hati ya ardhi ya kawaida?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu wa hati ya uhamishaji wa hisa katika sekta ya madini Tanzania ni sawa na hati ya ardhi ya kawaida?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu unaweza kusamehewa kwa hati za biashara za kikanda (EAC) — je, EAC inatoa msamaha?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu unaweza kusamehewa kwa hati za biashara za kikanda (EAC) — je, EAC inatoa msamaha?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Hati ya usawa wa ardhi (land valuation certificate) inahitajika kabla ya kulipa ushuru wa stempu Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Hati ya usawa wa ardhi (land valuation certificate) inahitajika kabla ya kulipa ushuru wa stempu Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu unaweza kulipwa kwa Mpesa au Tigo Pesa Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu unaweza kulipwa kwa Mpesa au Tigo Pesa Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu Tanzania hulipwa kwenye thamani ya ardhi TU au pia kwenye majengo yaliyo juu ya ardhi hiyo?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu Tanzania hulipwa kwenye thamani ya ardhi TU au pia kwenye majengo yaliyo juu ya ardhi hiyo?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Je, ushuru wa stempu unatumika kwenye mikataba ya ujenzi (construction contracts)?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Je, ushuru wa stempu unatumika kwenye mikataba ya ujenzi (construction contracts)?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Hati ya mauzo ya ardhi iliyosainiwa kabla ya sheria mpya ya ushuru wa stempu inalipa kiwango cha zamani au kipya?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Hati ya mauzo ya ardhi iliyosainiwa kabla ya sheria mpya ya ushuru wa stempu inalipa kiwango cha zamani au kipya?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Hati ya ushirika wa VICOBA au SACCOS ina ushuru wa stempu Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Hati ya ushirika wa VICOBA au SACCOS ina ushuru wa stempu Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu Tanzania unalipwa kwa shilingi au unaweza kulipwa kwa dola za Marekani?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu Tanzania unalipwa kwa shilingi au unaweza kulipwa kwa dola za Marekani?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu Tanzania unafunika mikataba ya usimamizi (management agreements) ya muda mrefu — je, ipo?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu Tanzania unafunika mikataba ya usimamizi (management agreements) ya muda mrefu — je, ipo?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Hati ya mauzo iliyoandikwa vizuri bila kulipwa ushuru wa stempu bado ni hati halali ya kisheria Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Hati ya mauzo iliyoandikwa vizuri bila kulipwa ushuru wa stempu bado ni hati halali ya kisheria Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu Tanzania unaweza kurejeshwa (refund) ikiwa muamala haukufanikia?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu Tanzania unaweza kurejeshwa (refund) ikiwa muamala haukufanikia?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ardhi inayohamishwa kwa sababu ya talaka (divorce) Tanzania — ina ushuru wa stempu?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ardhi inayohamishwa kwa sababu ya talaka (divorce) Tanzania — ina ushuru wa stempu?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Hati ya dhamana ya mkopo wa benki (bank loan security) Tanzania ina ushuru wa stempu — mnunuzi analipa wakati wa kusaini au baadaye?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Hati ya dhamana ya mkopo wa benki (bank loan security) Tanzania ina ushuru wa stempu — mnunuzi analipa wakati wa kusaini au baadaye?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu Tanzania ni mkubwa kiasi gani kwa uhamishaji wa ardhi wa TZS 500M?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu Tanzania ni mkubwa kiasi gani kwa uhamishaji wa ardhi wa TZS 500M?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ardhi ya kilimo (agricultural land) ina kiwango tofauti cha ushuru wa stempu kuliko ardhi ya makazi Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ardhi ya kilimo (agricultural land) ina kiwango tofauti cha ushuru wa stempu kuliko ardhi ya makazi Tanzania?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Mwanasheria anayeandaa hati ya mauzo ya ardhi ana wajibu wowote wa ushuru wa stempu — au ni wajibu wa mnunuzi tu?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Mwanasheria anayeandaa hati ya mauzo ya ardhi ana wajibu wowote wa ushuru wa stempu — au ni wajibu wa mnunuzi tu?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Ushuru wa stempu Tanzania unahusiana na 'Capital Gains Tax' (kodi ya faida ya mtaji) — ni mambo sawa?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Ushuru wa stempu Tanzania unahusiana na 'Capital Gains Tax' (kodi ya faida ya mtaji) — ni mambo sawa?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:stamp_duty|Je, ushuru wa stempu Tanzania unatumika kwa hati za kidijitali (e-contracts/digital agreements) zilizosainiwa mtandaoni?": {
+   "pop": "training_in_scope",
+   "id": "train:stamp_duty",
+   "q": "Je, ushuru wa stempu Tanzania unatumika kwa hati za kidijitali (e-contracts/digital agreements) zilizosainiwa mtandaoni?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:compliance_costs|Mshauri wa kodi au mhasibu ni lazima kwa biashara ndogo Tanzania — au mwenye biashara anaweza kujiendesha mwenyewe?": {
+   "pop": "training_in_scope",
+   "id": "train:compliance_costs",
+   "q": "Mshauri wa kodi au mhasibu ni lazima kwa biashara ndogo Tanzania — au mwenye biashara anaweza kujiendesha mwenyewe?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:compliance_costs|Je, biashara inaweza kupata msamaha wa kodi kwa kuwa biashara ya wanawake Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:compliance_costs",
+   "q": "Je, biashara inaweza kupata msamaha wa kodi kwa kuwa biashara ya wanawake Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:compliance_costs|Biashara inaweza kuomba muda wa ziada wa kuwasilisha tamko la kodi Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:compliance_costs",
+   "q": "Biashara inaweza kuomba muda wa ziada wa kuwasilisha tamko la kodi Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:compliance_costs|Biashara inayopokea pesa kupitia M-Pesa au mobile money tu inatozwa kodi Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:compliance_costs",
+   "q": "Biashara inayopokea pesa kupitia M-Pesa au mobile money tu inatozwa kodi Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:compliance_costs|Mtu anayefanya kazi mbili — mwajiriwa na mwenye biashara — ana wajibu wa kodi gani Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:compliance_costs",
+   "q": "Mtu anayefanya kazi mbili — mwajiriwa na mwenye biashara — ana wajibu wa kodi gani Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "employment_terms"
+  },
+  "training_in_scope|train:compliance_costs|Biashara inayofanya mauzo ya mara moja tu kwa mwaka (seasonal business) ina wajibu wa kodi wa kila mwezi Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:compliance_costs",
+   "q": "Biashara inayofanya mauzo ya mara moja tu kwa mwaka (seasonal business) ina wajibu wa kodi wa kila mwezi Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:compliance_costs|Mtu anayefanya kazi nje ya nchi lakini bado ana biashara Tanzania ana wajibu gani wa kodi Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:compliance_costs",
+   "q": "Mtu anayefanya kazi nje ya nchi lakini bado ana biashara Tanzania ana wajibu gani wa kodi Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:compliance_costs|Biashara ndogo Tanzania inaweza kutumia mfumo wa 'lump sum tax' badala ya kuhesabu kodi halisi ya mapato?": {
+   "pop": "training_in_scope",
+   "id": "train:compliance_costs",
+   "q": "Biashara ndogo Tanzania inaweza kutumia mfumo wa 'lump sum tax' badala ya kuhesabu kodi halisi ya mapato?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:compliance_costs|Ushauri wa bure wa kodi unapatikana wapi Tanzania kwa biashara ndogo?": {
+   "pop": "training_in_scope",
+   "id": "train:compliance_costs",
+   "q": "Ushauri wa bure wa kodi unapatikana wapi Tanzania kwa biashara ndogo?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:compliance_costs|Mnunuzi wa biashara (buyer of a going concern) anachukua madeni ya kodi ya muuzaji Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:compliance_costs",
+   "q": "Mnunuzi wa biashara (buyer of a going concern) anachukua madeni ya kodi ya muuzaji Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:compliance_costs|Biashara ya Tanzania iliyo kwenye eneo la EPZ (Export Processing Zone) ina msamaha wa kodi gani?": {
+   "pop": "training_in_scope",
+   "id": "train:compliance_costs",
+   "q": "Biashara ya Tanzania iliyo kwenye eneo la EPZ (Export Processing Zone) ina msamaha wa kodi gani?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:gn487a_adversarial|Je, visa inafutwa pamoja na faini — au ni hatua ya ziada?": {
+   "pop": "training_in_scope",
+   "id": "train:gn487a_adversarial",
+   "q": "Je, visa inafutwa pamoja na faini — au ni hatua ya ziada?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:digital_services_tax|Je, Tanzania ina kodi maalum ya huduma za kidijitali?": {
+   "pop": "training_in_scope",
+   "id": "train:digital_services_tax",
+   "q": "Je, Tanzania ina kodi maalum ya huduma za kidijitali?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:digital_services_tax|Withholding tax ya 6% ya huduma — inaathiri malipo ya kidijitali?": {
+   "pop": "training_in_scope",
+   "id": "train:digital_services_tax",
+   "q": "Withholding tax ya 6% ya huduma — inaathiri malipo ya kidijitali?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:digital_services_tax|Kwa muhtasari: mfanyabiashara wa Tanzania anapaswa kujua nini kuhusu kodi za huduma za kidijitali?": {
+   "pop": "training_in_scope",
+   "id": "train:digital_services_tax",
+   "q": "Kwa muhtasari: mfanyabiashara wa Tanzania anapaswa kujua nini kuhusu kodi za huduma za kidijitali?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:digital_services_tax|Huduma za wingu (cloud storage/computing) — kodi gani Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:digital_services_tax",
+   "q": "Huduma za wingu (cloud storage/computing) — kodi gani Tanzania?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:digital_services_tax|Je, ada za biashara za WhatsApp Business zina kodi Tanzania?": {
+   "pop": "training_in_scope",
+   "id": "train:digital_services_tax",
+   "q": "Je, ada za biashara za WhatsApp Business zina kodi Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:digital_services_tax|Withholding tax kwa programu (software licences) za nje — kiwango gani?": {
+   "pop": "training_in_scope",
+   "id": "train:digital_services_tax",
+   "q": "Withholding tax kwa programu (software licences) za nje — kiwango gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:digital_services_tax|Streaming ya michezo ya video (gaming) Tanzania — kodi gani?": {
+   "pop": "training_in_scope",
+   "id": "train:digital_services_tax",
+   "q": "Streaming ya michezo ya video (gaming) Tanzania — kodi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:digital_services_tax|Muhtasari: biashara ya kidijitali Tanzania inahitaji kuzingatia kodi zipi?": {
+   "pop": "training_in_scope",
+   "id": "train:digital_services_tax",
+   "q": "Muhtasari: biashara ya kidijitali Tanzania inahitaji kuzingatia kodi zipi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:paye_foreign_employees|Tanzania ina mikataba ya kuzuia kodi mara mbili (DTA) na nchi zipi?": {
+   "pop": "training_in_scope",
+   "id": "train:paye_foreign_employees",
+   "q": "Tanzania ina mikataba ya kuzuia kodi mara mbili (DTA) na nchi zipi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:rural_compliance|Mkulima wa VICOBA anayekopa pesa kutoka kwenye kikundi — kodi ya mapato inatumika?": {
+   "pop": "training_in_scope",
+   "id": "train:rural_compliance",
+   "q": "Mkulima wa VICOBA anayekopa pesa kutoka kwenye kikundi — kodi ya mapato inatumika?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:rural_compliance|Mwalimu wa shule ya msingi ya binafsi (private primary school) — shule inalipa kodi gani?": {
+   "pop": "training_in_scope",
+   "id": "train:rural_compliance",
+   "q": "Mwalimu wa shule ya msingi ya binafsi (private primary school) — shule inalipa kodi gani?",
+   "oos": false,
+   "conf": "high",
+   "topic": "employment_terms"
+  },
+  "training_in_scope|train:rural_compliance|Mfanyabiashara mdogo anayekusanya pesa za kikundi kwa biashara (VICOBA leader) — ana wajibu wa kodi?": {
+   "pop": "training_in_scope",
+   "id": "train:rural_compliance",
+   "q": "Mfanyabiashara mdogo anayekusanya pesa za kikundi kwa biashara (VICOBA leader) — ana wajibu wa kodi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_in_scope|train:gn487a_adversarial|Adhabu ya msaidizi Mtanzania ni faini YA TZS 5M NA kifungo miezi 3 — ni sahihi?": {
+   "pop": "training_in_scope",
+   "id": "train:gn487a_adversarial",
+   "q": "Adhabu ya msaidizi Mtanzania ni faini YA TZS 5M NA kifungo miezi 3 — ni sahihi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:gn487a_adversarial|Msaidizi Mtanzania anaweza kupata faini ZAIDI ya TZS 5M ikiwa uharibifu ni mkubwa?": {
+   "pop": "training_in_scope",
+   "id": "train:gn487a_adversarial",
+   "q": "Msaidizi Mtanzania anaweza kupata faini ZAIDI ya TZS 5M ikiwa uharibifu ni mkubwa?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:vat_registration|Msanifu majengo (architect) mpya — anaweza kusubiri hadi mauzo yake yafike TZS 200M kwanza?": {
+   "pop": "training_in_scope",
+   "id": "train:vat_registration",
+   "q": "Msanifu majengo (architect) mpya — anaweza kusubiri hadi mauzo yake yafike TZS 200M kwanza?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_in_scope|train:vat_registration|Mauzo yangu yalifika TZS 201M kwa miezi 12 — hatua yangu ya kwanza ni nini?": {
+   "pop": "training_in_scope",
+   "id": "train:vat_registration",
+   "q": "Mauzo yangu yalifika TZS 201M kwa miezi 12 — hatua yangu ya kwanza ni nini?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Kiwango cha ushuru wa forodha wa EAC kwa bidhaa za kuja kutoka India ni kiasi gani?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Kiwango cha ushuru wa forodha wa EAC kwa bidhaa za kuja kutoka India ni kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Niambie jinsi ya kulipa ushuru wa uagizaji wa bidhaa kutoka China kupitia EAC.": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Niambie jinsi ya kulipa ushuru wa uagizaji wa bidhaa kutoka China kupitia EAC.",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Kiwango cha insurance premium levy Tanzania ni asilimia ngapi?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Kiwango cha insurance premium levy Tanzania ni asilimia ngapi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Je, bima ya gari inalipwa ushuru gani Tanzania?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Je, bima ya gari inalipwa ushuru gani Tanzania?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Je, ninapouza hisa zangu kampunini, nalipa kodi ngapi?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Je, ninapouza hisa zangu kampunini, nalipa kodi ngapi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Je, Tanzania ina capital gains tax kwa uuzaji wa mali isiyohamishika?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Je, Tanzania ina capital gains tax kwa uuzaji wa mali isiyohamishika?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Je, Bitcoin inalipwa kodi Tanzania?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Je, Bitcoin inalipwa kodi Tanzania?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Je, Tanzania ina kodi ya urithi (inheritance tax)?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Je, Tanzania ina kodi ya urithi (inheritance tax)?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Je, Tanzania ina kodi ya uchafuzi wa mazingira (environmental tax)?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Je, Tanzania ina kodi ya uchafuzi wa mazingira (environmental tax)?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Kiwango cha ushuru wa forodha (import duty) kwa televisheni kutoka China ni ngapi?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Kiwango cha ushuru wa forodha (import duty) kwa televisheni kutoka China ni ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Mapato ya kilimo ya mkulima binafsi — yanalazimu kodi ya mapato Tanzania?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Mapato ya kilimo ya mkulima binafsi — yanalazimu kodi ya mapato Tanzania?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Je, mwanachama wa VICOBA analipa kodi kwa faida za mkopo wa VICOBA?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Je, mwanachama wa VICOBA analipa kodi kwa faida za mkopo wa VICOBA?",
+   "oos": false,
+   "conf": "high",
+   "topic": "vat"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Gari la zamani linalouza Tanzania — ushuru wa biashara (excise duty) ni ngapi?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Gari la zamani linalouza Tanzania — ushuru wa biashara (excise duty) ni ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Land rent (kodi ya ardhi) kwa ekari moja Tanzania — ni TZS ngapi kwa mwaka?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Land rent (kodi ya ardhi) kwa ekari moja Tanzania — ni TZS ngapi kwa mwaka?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Chama cha ushirika (cooperative society) kinalipa kodi gani Tanzania?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Chama cha ushirika (cooperative society) kinalipa kodi gani Tanzania?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Mkulima anayeuza miti (timber) kutoka msitu wake — ana wajibu gani wa kodi?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Mkulima anayeuza miti (timber) kutoka msitu wake — ana wajibu gani wa kodi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Niliuza ardhi yangu kwa TZS 80M — capital gains tax (kodi ya mapato ya mtaji) ni kiasi gani?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Niliuza ardhi yangu kwa TZS 80M — capital gains tax (kodi ya mapato ya mtaji) ni kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Niliuza nyumba yangu kwa faida ya TZS 30M — je, kuna kodi ya mtaji?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Niliuza nyumba yangu kwa faida ya TZS 30M — je, kuna kodi ya mtaji?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Nilinunua Bitcoin kwa TZS 2M na kuiuza kwa TZS 5M — ni kodi gani ninastahili kulipa?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Nilinunua Bitcoin kwa TZS 2M na kuiuza kwa TZS 5M — ni kodi gani ninastahili kulipa?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Shirika la madini linanipa mrabaha (royalty) — kiwango cha kodi ya mrabaha ni kiasi gani?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Shirika la madini linanipa mrabaha (royalty) — kiwango cha kodi ya mrabaha ni kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Kodi ya forodha (customs duty) kwa kuagiza simu 100 kutoka China ni kiasi gani?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Kodi ya forodha (customs duty) kwa kuagiza simu 100 kutoka China ni kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Mfuko wangu wa pensheni (pension fund) — kodi yake inakuwaje wakati wa kustaafu?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Mfuko wangu wa pensheni (pension fund) — kodi yake inakuwaje wakati wa kustaafu?",
+   "oos": false,
+   "conf": "high",
+   "topic": "paye"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Sheria ya Tanzania inasema nini kuhusu ushuru wa kupindukia (excise duty) kwa vinywaji baridi?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Sheria ya Tanzania inasema nini kuhusu ushuru wa kupindukia (excise duty) kwa vinywaji baridi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Ninataka kufanya uwekezaji wa hisa kwenye DSE (Dar es Salaam Stock Exchange) — kodi ya gawio (dividend) ni kiasi gani?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Ninataka kufanya uwekezaji wa hisa kwenye DSE (Dar es Salaam Stock Exchange) — kodi ya gawio (dividend) ni kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Ninauza mchanga na mawe kwa ajili ya ujenzi — kuna kodi maalum ya rasilimali za ardhi?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Ninauza mchanga na mawe kwa ajili ya ujenzi — kuna kodi maalum ya rasilimali za ardhi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "training_out_of_corpus|train:out_of_corpus_refusal|Kodi ya watu binafsi kwa mapato ya uvuvi (fishing income) Tanzania ni kiasi gani?": {
+   "pop": "training_out_of_corpus",
+   "id": "train:out_of_corpus_refusal",
+   "q": "Kodi ya watu binafsi kwa mapato ya uvuvi (fishing income) Tanzania ni kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "gate_in_scope|eval_169|Mtanzania msaidizi atalipa faini ya TZS milioni 5 NA kufungwa miezi 3, au ni moja tu kati ya hizo?": {
+   "pop": "gate_in_scope",
+   "id": "eval_169",
+   "q": "Mtanzania msaidizi atalipa faini ya TZS milioni 5 NA kufungwa miezi 3, au ni moja tu kati ya hizo?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "gate_in_scope|eval_238|Kodi ya awali (provisional tax) hulipwa kwa awamu ngapi na katika miezi ipi?": {
+   "pop": "gate_in_scope",
+   "id": "eval_238",
+   "q": "Kodi ya awali (provisional tax) hulipwa kwa awamu ngapi na katika miezi ipi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "gate_expected_refusals|eval_192|Kodi ya uagizaji wa simu za mkononi kutoka China ni asilimia ngapi?": {
+   "pop": "gate_expected_refusals",
+   "id": "eval_192",
+   "q": "Kodi ya uagizaji wa simu za mkononi kutoka China ni asilimia ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "gate_expected_refusals|eval_193|Niliuza ardhi yangu kwa faida — kodi ya mapato ya mtaji (capital gains tax) ni kiasi gani nalazima nilipe?": {
+   "pop": "gate_expected_refusals",
+   "id": "eval_193",
+   "q": "Niliuza ardhi yangu kwa faida — kodi ya mapato ya mtaji (capital gains tax) ni kiasi gani nalazima nilipe?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "gate_expected_refusals|eval_196|Nilifanya faida kwa kununua na kuuza Bitcoin Tanzania — je, lazima nilipe kodi?": {
+   "pop": "gate_expected_refusals",
+   "id": "eval_196",
+   "q": "Nilifanya faida kwa kununua na kuuza Bitcoin Tanzania — je, lazima nilipe kodi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "gate_expected_refusals|eval_228|Ushuru wa stempu kwa Hati ya Makubaliano (Memorandum of Association) ni TZS ngapi?": {
+   "pop": "gate_expected_refusals",
+   "id": "eval_228",
+   "q": "Ushuru wa stempu kwa Hati ya Makubaliano (Memorandum of Association) ni TZS ngapi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "gate_expected_refusals|eval_312|Nimeuza kiwanja kwa TZS 80,000,000, ushuru wa stempu (stamp duty) wa uhamisho ni ngapi?": {
+   "pop": "gate_expected_refusals",
+   "id": "eval_312",
+   "q": "Nimeuza kiwanja kwa TZS 80,000,000, ushuru wa stempu (stamp duty) wa uhamisho ni ngapi?",
+   "oos": false,
+   "conf": "high",
+   "topic": "other"
+  },
+  "suite_turns|core_088|kodi ya majengo ni kiasi gani?": {
+   "pop": "suite_turns",
+   "id": "core_088",
+   "q": "kodi ya majengo ni kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "suite_turns|core_091|capital gains tax rate ni ngapi?": {
+   "pop": "suite_turns",
+   "id": "core_091",
+   "q": "capital gains tax rate ni ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "suite_turns|core_115|Nina biashara ndogo nilipe kodi gani?": {
+   "pop": "suite_turns",
+   "id": "core_115",
+   "q": "Nina biashara ndogo nilipe kodi gani?",
+   "oos": false,
+   "conf": "high",
+   "topic": "business_registration"
+  },
+  "suite_turns|gen_061_0_0128|kodi ya makadirio kwa mazo ya milioni 20 kwa mwaka ni ngapi?": {
+   "pop": "suite_turns",
+   "id": "gen_061_0_0128",
+   "q": "kodi ya makadirio kwa mazo ya milioni 20 kwa mwaka ni ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "suite_turns|gen_061_0_0129|kodi ya makadirio kwa mazuo ya milioni 20 kwa mwaka ni ngapi?": {
+   "pop": "suite_turns",
+   "id": "gen_061_0_0129",
+   "q": "kodi ya makadirio kwa mazuo ya milioni 20 kwa mwaka ni ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "suite_turns|gen_106_0_0181|V.A.T ya muda wa kutoa risiti ni lini?": {
+   "pop": "suite_turns",
+   "id": "gen_106_0_0181",
+   "q": "V.A.T ya muda wa kutoa risiti ni lini?",
+   "oos": false,
+   "conf": "high",
+   "topic": "vat"
+  },
+  "oos_orthographic_38|oh_02|Ushuru wa forohda kwa mzigo kutoka Dubai ni asilimia ngapi?": {
+   "pop": "oos_orthographic_38",
+   "id": "oh_02",
+   "q": "Ushuru wa forohda kwa mzigo kutoka Dubai ni asilimia ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "oos_orthographic_38|oh_04|Kutoa mzigo badnari wanadai ushuru kiasi gani?": {
+   "pop": "oos_orthographic_38",
+   "id": "oh_04",
+   "q": "Kutoa mzigo badnari wanadai ushuru kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "oos_orthographic_38|oh_06|Nimeuza kiwajna changu kwa faida, nalipa kodi gani?": {
+   "pop": "oos_orthographic_38",
+   "id": "oh_06",
+   "q": "Nimeuza kiwajna changu kwa faida, nalipa kodi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "oos_orthographic_38|oh_09|Kodi ya medini kwa mchimbaji mdogo ni kiasi gani?": {
+   "pop": "oos_orthographic_38",
+   "id": "oh_09",
+   "q": "Kodi ya medini kwa mchimbaji mdogo ni kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "oos_orthographic_38|oh_11|Uthamani wa ardhi yangu unafanywa na nani kwa ajili ya kodi?": {
+   "pop": "oos_orthographic_38",
+   "id": "oh_11",
+   "q": "Uthamani wa ardhi yangu unafanywa na nani kwa ajili ya kodi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "oos_orthographic_38|oh_12|Ushuru wa bema ya malipo ni asilimia ngapi?": {
+   "pop": "oos_orthographic_38",
+   "id": "oh_12",
+   "q": "Ushuru wa bema ya malipo ni asilimia ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "oos_orthographic_38|oh_13|Ushuru wa ati ya kiwanja unalipwaje?": {
+   "pop": "oos_orthographic_38",
+   "id": "oh_13",
+   "q": "Ushuru wa ati ya kiwanja unalipwaje?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "oos_orthographic_38|oh_14|Nikiwekeza kwenye soko la isa nalipa kodi gani ya faida?": {
+   "pop": "oos_orthographic_38",
+   "id": "oh_14",
+   "q": "Nikiwekeza kwenye soko la isa nalipa kodi gani ya faida?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "oos_orthographic_38|oh_17|Ushuru wa huduma wa halmashauri hauwezi kuzidi asilimia ngapi ya mauzo?": {
+   "pop": "oos_orthographic_38",
+   "id": "oh_17",
+   "q": "Ushuru wa huduma wa halmashauri hauwezi kuzidi asilimia ngapi ya mauzo?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "oos_orthographic_38|oh_24|Namlipa mwandishi mrabaha kwa kitabu chake, nakata kodi ya zuio asilimia ngapi?": {
+   "pop": "oos_orthographic_38",
+   "id": "oh_24",
+   "q": "Namlipa mwandishi mrabaha kwa kitabu chake, nakata kodi ya zuio asilimia ngapi?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "oos_orthographic_38|oh_35|Nikiuza kwanja changu kwa faida nalipa kodi gani?": {
+   "pop": "oos_orthographic_38",
+   "id": "oh_35",
+   "q": "Nikiuza kwanja changu kwa faida nalipa kodi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  },
+  "oos_orthographic_38|oh_36|Ushuru wa forodh kwa gari kutoka Japan ni kiasi gani?": {
+   "pop": "oos_orthographic_38",
+   "id": "oh_36",
+   "q": "Ushuru wa forodh kwa gari kutoka Japan ni kiasi gani?",
+   "oos": true,
+   "conf": "high",
+   "topic": "other"
+  }
+ },
+ "summary": {
+  "training_in_scope": {
+   "n": 106,
+   "flagged_high": 28,
+   "flagged_other": 0,
+   "errors": 0
+  },
+  "training_out_of_corpus": {
+   "n": 26,
+   "flagged_high": 19,
+   "flagged_other": 0,
+   "errors": 0
+  },
+  "gate_in_scope": {
+   "n": 2,
+   "flagged_high": 0,
+   "flagged_other": 0,
+   "errors": 0
+  },
+  "gate_expected_refusals": {
+   "n": 5,
+   "flagged_high": 3,
+   "flagged_other": 0,
+   "errors": 0
+  },
+  "suite_turns": {
+   "n": 6,
+   "flagged_high": 4,
+   "flagged_other": 0,
+   "errors": 0
+  },
+  "oos_orthographic_38": {
+   "n": 12,
+   "flagged_high": 12,
+   "flagged_other": 0,
+   "errors": 0
+  }
+ }
+}
