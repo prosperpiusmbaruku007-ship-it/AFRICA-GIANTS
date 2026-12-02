@@ -15,6 +15,7 @@ The reply is never instant-sent: it carries a model call, so it is held for revi
 import json
 import re
 
+from chike import locality
 from chike.core_v2 import checker
 
 # the closed list of bodies a reply may send the participant to (all whitelisted government portals; `general` names no site)
@@ -114,8 +115,8 @@ _WORD_RX = re.compile(r"\b(?:%s)\b" % "|".join(sorted(set(_NUMBER_WORDS), key=le
 _DOMAIN_RX = re.compile(r"(?:https?://\S+|\b[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:go\.tz|or\.tz|co\.tz|ac\.tz|com|org|net|info|tz)\b)", re.I)
 
 
-def check_phrased(answer, facts, user_texts):
-    """-> (ok, reasons). PURE. The checker's last word on a model-PHRASED answer."""
+def check_phrased(answer, facts, user_texts, question=None):
+    """-> (ok, reasons). PURE. The checker's last word on a model-PHRASED answer. With `question`, a figure must also trace to a retrieved fact ABOUT the question's subject (chike.locality)."""
     reasons = []
     if not isinstance(answer, str) or not answer.strip():
         return False, ["blank"]
@@ -124,6 +125,9 @@ def check_phrased(answer, facts, user_texts):
     ok, untraced = checker.trace_check(answer, list(facts) + list(user_texts))
     if not ok:
         reasons.append("untraced_number:" + ",".join(untraced)[:60])
+    if question:
+        l_ok, l_reasons = locality.trace(answer, question, facts, user_texts)
+        reasons.extend(r for r in l_reasons if r not in reasons)
     allowed_text = " ".join(list(facts) + list(user_texts)).lower()
     for w in {m.group(0).lower() for m in _WORD_RX.finditer(answer)}:
         if not re.search(r"\b%s\b" % re.escape(w), allowed_text):
@@ -164,6 +168,11 @@ def run(core, answerer, question, user_texts, min_score=None):
     evidence.extend([it[0] for it in scored][:MAX_FACTS])
     if not facts:                                                    # nothing retrieved is close enough: NO model call, never a guess
         return out("unsure", unsure_reply(authority_for(question)), 0, "below_floor")
+    # ANSWERABILITY IS NOT SCOPE (founder, 2026-12-02): a supported term only avoids refusal. For a question that names a subject in chike.locality.SUBJECTS the retrieved facts must be ABOUT it and carry the
+    # figure the ask needs (fee vs categories, interest vs rent withholding, software vs royalties). Decided by code, BEFORE any model call: the model's own `covers` is not trusted to catch these.
+    covered, why_not = locality.coverage(question, facts)
+    if not covered:
+        return out("unsure", unsure_reply(authority_for(question, facts)), 0, "uncovered:" + ",".join(why_not)[:120])
     try:
         raw = core.phrase_json(build_messages(question, facts), PHRASE_SCHEMA, 450)
         obj = json.loads(raw)
@@ -174,7 +183,7 @@ def run(core, answerer, question, user_texts, min_score=None):
     diag["covers"] = obj["covers"]
     if not obj["covers"]:
         return out("unsure", unsure_reply(authority_for(question, facts)), 1, "model_says_not_covered")
-    ok, reasons = check_phrased(obj["answer"], facts, user_texts)
+    ok, reasons = check_phrased(obj["answer"], facts, user_texts, question=question)
     diag["checker"] = "ok" if ok else reasons
     if not ok:
         return out("fallback", "", 1, "checker_rejected")

@@ -573,6 +573,7 @@ class ChikeModel:
             ooc_phrases=ooc_phrases,
             in_scope_phrases=in_scope_phrases,
             system_prompt=BASE_SYSTEM_PROMPT,
+            locality_guard=True,     # 2026-12-02 (founder): fact-path figures must trace to the retrieved facts about the subject; uncovered subjects get 'Sina uhakika' (chike/locality.py)
         )
         orch.stop_strings = tuple(STOP_STRINGS)
         print(f'[v16] orchestrator built: {len(ooc_phrases)} ooc / '

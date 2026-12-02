@@ -44,6 +44,7 @@ from . import classification
 from . import clarification
 from . import fidelity
 from . import coverage
+from . import locality
 
 # --- Stage-level configuration ---------------------------------------------
 
@@ -161,6 +162,7 @@ class Orchestrator:
         extractor: Optional[SlotExtractor] = None,
         system_prompt: Optional[str] = None,
         coverage_gate: bool = False,
+        locality_guard: bool = False,
     ):
         self.backend = backend
         # THE COVERAGE GATE IS OFF BY DEFAULT AND MUST STAY OFF UNTIL ITS SIGNAL IMPROVES.
@@ -179,6 +181,8 @@ class Orchestrator:
         #
         # With the flag off, every path below is byte-identical to the pre-gate orchestrator.
         self.coverage_gate = coverage_gate
+        # LOCALITY + COVERAGE guard on the fact path (chike/locality.py, founder 2026-12-02). Default OFF so every existing caller is byte-identical; production turns it on (modal_app.py).
+        self.locality_guard = locality_guard
         # Default to the real v15 retrieval; an injected retriever overrides it.
         self.retriever = retriever if retriever is not None else default_retrieve
         # OOC classifier phrase lists: default to the production set resolved from
@@ -1239,6 +1243,16 @@ class Orchestrator:
             return dataclasses.replace(
                 sub, text=clarification.derived_amount_withheld(rate_text),
                 raw_text=sub.text, needs_clarification=True, guard="replaced")
+        elif (self.locality_guard and sub.computation is None and cleaned.strip() and not locality.verdict(sub.sub_question.text, cleaned, tuple(str(f) for f in (sub.facts or ())))[0]):
+            # LOCALITY + COVERAGE (founder, 2026-12-02; chike/locality.py). A fact-path body is kept only if (1) every figure in it traces to the facts RETRIEVED for this answer -- to a fact ABOUT the
+            # question's subject when it names one -- and (2) for a question naming a listed subject (Class C permit fee, interest / software withholding, a non-citizen employee under GN 487A) a retrieved
+            # fact is ABOUT it and carries the figure asked for. The live specimens: Class C fee "TZS 250,000" (an OSHA course fee elsewhere in the index), interest / software WHT "10%" (the RENT rate),
+            # AMT on "mapato ghafi" (the fact says turnover), a Kenyan employee answered as a Tanzanian one. REPLACED, not blanked (the fact path returns the body alone: blanking ships silence) by the
+            # approved "Sina uhakika na hilo; thibitisha na <authority>". A model-path reply (model_calls > 0, guard 'replaced'): never auto-send eligible.
+            from .core_v2 import phrase as _phrase
+            return dataclasses.replace(
+                sub, text=_phrase.unsure_reply(_phrase.authority_for(sub.sub_question.text, tuple(str(f) for f in (sub.facts or ())))),
+                raw_text=sub.text, needs_clarification=False, guard="replaced")
         # D-FIDELITY-14 (2026-11-16): a WRONG authority named in the "Thibitisha na ..." tail (np_19 immigration.go.tz on maternity leave, np_12 osha.go.tz on annual leave). REPAIRED, never withheld: one clause changes,
         # nothing is blocked. Applies to every model-written body that reaches here; R25's justification and every exclusion are at fidelity.repair_authority.
         repaired = fidelity.repair_authority(sub.sub_question.text, cleaned)
