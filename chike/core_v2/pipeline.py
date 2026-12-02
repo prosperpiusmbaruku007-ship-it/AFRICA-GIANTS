@@ -254,7 +254,7 @@ def _recover(out, frame, merged, text, answerer, diag):
     topic, task = frame.get("topic"), frame.get("task")
     if not _engine_missed(out) or task not in ("compute", "applicability"):
         return out
-    if frame.get("multi_topics") or text.count("?") > 1 or re.search(r"na pia", text.lower()):
+    if frame.get("multi_topics") or text.count("?") > 1 or re.search(r"\bna pia\b", text.lower()):
         return out                        # the message asks several things: a single-question rewrite would silently drop the others
     if topic == "sdl":
         cnt = merged.get("employee_count")

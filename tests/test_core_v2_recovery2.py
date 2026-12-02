@@ -143,3 +143,24 @@ def test_a_message_the_frame_says_has_several_topics_is_never_recovered_as_one()
     core = FakeCore({text: fr("sdl", "applicability", slots={"employee_count": 6}, multi_topics=["sdl", "nssf"])})
     r, ans = run(core, text)
     assert ans.questions == [text] and not r["v2"].get("recovered_headcount")
+
+
+def test_the_na_pia_marker_alone_blocks_a_recovery():
+    """One '?' and no multi-topic frame: ONLY the 'na pia' (and also) marker says the message asks more than one thing. A pattern that never matched (a literal backspace for \b) would let this through."""
+    text = "nina wafanyakazi 6, SDL inanihhusu na pia ada ya BRELA ni ngapi?"
+    assert Ans().answer(text)["path"] in ("fact", "engine:sdl+fact", "engine:sdl")
+    core = FakeCore({text: fr("sdl", "applicability", slots={"employee_count": 6})})
+    r, ans = run(core, text)
+    assert not r["v2"].get("recovered_headcount")
+
+
+@pytest.mark.parametrize("path,missed", [
+    ("engine:sdl+engine:nssf+engine:vat_registration:ask", False),     # eval_318: two parts answered, one asked
+    ("engine:sdl+fact", False),
+    ("engine:sdl+engine:paye:ask", False),
+    ("fact", True), ("engine:sdl:ask", True), ("engine:paye:ask", True), ("clarification", True),
+    ("engine:sdl", False), ("engine:nssf", False), ("engine:fixed_statement", False), (None, False),
+])
+def test_only_a_single_part_fact_or_ask_counts_as_the_existing_path_missing(path, missed):
+    from chike.core_v2 import pipeline as P
+    assert P._engine_missed({"path": path}) is missed
