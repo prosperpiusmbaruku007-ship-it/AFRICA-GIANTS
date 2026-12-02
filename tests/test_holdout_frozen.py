@@ -17,7 +17,10 @@ def _messages():
 
 
 def test_the_holdout_file_is_byte_for_byte_the_one_that_was_frozen():
-    assert hashlib.sha256(open(HO, "rb").read()).hexdigest() == open(PIN).read().strip(), "the hold-out was edited: it is no longer the set the founder wrote"
+    raw = open(HO, "rb").read().replace(b"
+", b"
+")      # line endings are not content: a Windows checkout may convert them
+    assert hashlib.sha256(raw).hexdigest() == open(PIN).read().strip(), "the hold-out was edited: it is no longer the set the founder wrote"
 
 
 def test_the_holdout_has_the_founders_36_items_and_keeps_typos_verbatim():
