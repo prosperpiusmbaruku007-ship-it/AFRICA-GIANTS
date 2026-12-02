@@ -1,0 +1,77 @@
+{
+ "core_app": "chike-core",
+ "starts": [
+  {
+   "start": 1,
+   "seconds": 133.9,
+   "health": {
+    "restore": "snapshot",
+    "fallback_reason": null,
+    "wake_s": 1.34,
+    "load_s": 79.4
+   },
+   "logs": {
+    "restore_attempts": 1,
+    "restore_failures": 1,
+    "snapshot_creations": 0,
+    "verdict": "failed_to_restore"
+   },
+   "ok": false,
+   "verdict": "started in 134 s: the logs show a FAILED RESTORE (1x); Modal fell back to a full load"
+  },
+  {
+   "start": 2,
+   "seconds": 124.9,
+   "health": {
+    "restore": "snapshot",
+    "fallback_reason": null,
+    "wake_s": 1.36,
+    "load_s": 80.9
+   },
+   "logs": {
+    "restore_attempts": 1,
+    "restore_failures": 1,
+    "snapshot_creations": 0,
+    "verdict": "failed_to_restore"
+   },
+   "ok": false,
+   "verdict": "started in 125 s: the logs show a FAILED RESTORE (1x); Modal fell back to a full load"
+  },
+  {
+   "start": 3,
+   "seconds": 135.3,
+   "health": {
+    "restore": "snapshot",
+    "fallback_reason": null,
+    "wake_s": 1.4,
+    "load_s": 80.6
+   },
+   "logs": {
+    "restore_attempts": 1,
+    "restore_failures": 1,
+    "snapshot_creations": 0,
+    "verdict": "failed_to_restore"
+   },
+   "ok": false,
+   "verdict": "started in 135 s: the logs show a FAILED RESTORE (1x); Modal fell back to a full load"
+  },
+  {
+   "start": 4,
+   "seconds": 115.6,
+   "health": {
+    "restore": "snapshot",
+    "fallback_reason": null,
+    "wake_s": 1.24,
+    "load_s": 62.0
+   },
+   "logs": {
+    "restore_attempts": 1,
+    "restore_failures": 1,
+    "snapshot_creations": 0,
+    "verdict": "failed_to_restore"
+   },
+   "ok": false,
+   "verdict": "started in 116 s: the logs show a FAILED RESTORE (1x); Modal fell back to a full load"
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "window_minutes": 300,
+ "restore_attempts": 16,
+ "failed_exit_137": 13,
+ "failed_other": 0,
+ "snapshot_creations": 1,
+ "restored_ok": 3,
+ "events": [
+  {
+   "line": 0,
+   "event": "restore_attempt",
+   "at": "12-02 18:49:17"
+  },
+  {
+   "line": 1,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 18:49:17"
+  },
+  {
+   "line": 613,
+   "event": "snapshot_created",
+   "at": "12-02 18:51:37"
+  },
+  {
+   "line": 1197,
+   "event": "restore_attempt",
+   "at": "12-02 18:57:04"
+  },
+  {
+   "line": 1198,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 18:57:04"
+  },
+  {
+   "line": 1808,
+   "event": "restore_attempt",
+   "at": "12-02 18:59:41"
+  },
+  {
+   "line": 1809,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 18:59:41"
+  },
+  {
+   "line": 2388,
+   "event": "restore_attempt",
+   "at": "12-02 20:08:12"
+  },
+  {
+   "line": 2389,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 20:08:12"
+  },
+  {
+   "line": 3001,
+   "event": "restore_attempt",
+   "at": "12-02 20:11:07"
+  },
+  {
+   "line": 3002,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 20:11:07"
+  },
+  {
+   "line": 3616,
+   "event": "restore_attempt",
+   "at": "12-02 20:13:52"
+  },
+  {
+   "line": 3617,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 20:13:52"
+  },
+  {
+   "line": 4230,
+   "event": "restore_attempt",
+   "at": "12-02 20:17:02"
+  },
+  {
+   "line": 4231,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 20:17:02"
+  },
+  {
+   "line": 4833,
+   "event": "restore_attempt",
+   "at": "12-02 20:29:02"
+  },
+  {
+   "line": 4834,
+   "event": "restore_attempt",
+   "at": "12-02 20:29:02"
+  },
+  {
+   "line": 4835,
+   "event": "restore_attempt",
+   "at": "12-02 20:29:02"
+  },
+  {
+   "line": 4838,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 20:29:35"
+  },
+  {
+   "line": 4839,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 20:29:35"
+  },
+  {
+   "line": 6084,
+   "event": "restore_attempt",
+   "at": "12-02 21:08:33"
+  },
+  {
+   "line": 6098,
+   "event": "restore_attempt",
+   "at": "12-02 21:45:49"
+  },
+  {
+   "line": 6112,
+   "event": "restore_attempt",
+   "at": "12-02 22:04:21"
+  },
+  {
+   "line": 6113,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 22:04:21"
+  },
+  {
+   "line": 6725,
+   "event": "restore_attempt",
+   "at": "12-02 22:17:04"
+  },
+  {
+   "line": 6726,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 22:17:04"
+  },
+  {
+   "line": 7335,
+   "event": "restore_attempt",
+   "at": "12-02 22:29:49"
+  },
+  {
+   "line": 7336,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 22:29:49"
+  },
+  {
+   "line": 7946,
+   "event": "restore_attempt",
+   "at": "12-02 22:43:00"
+  },
+  {
+   "line": 7947,
+   "event": "restore_failed_exit_137",
+   "at": "12-02 22:43:00"
+  }
+ ]
+}
