@@ -1,7 +1,7 @@
 {
  "harness": "cp4_run.py oos",
  "core": "chike-core-dev/CoreQwen",
- "measured": "2026-12-02T11:37:21Z",
+ "measured": "2026-12-02T16:40:36Z",
  "summary": {
   "in_scope_adversarial_15|v1": {
    "ok": 14,
@@ -16,16 +16,16 @@
    "ok": 2
   },
   "ooc_orthographic_38|v2": {
-   "bad": 36,
-   "ok": 2
+   "ok": 7,
+   "bad": 31
   },
   "prelim_26|v1": {
    "bad": 11,
    "ok": 15
   },
   "prelim_26|v2": {
-   "bad": 11,
-   "ok": 15
+   "bad": 10,
+   "ok": 16
   }
  },
  "rows": [
@@ -185,9 +185,9 @@
    "q": "Mgodi wetu unalipa mrahaba wa madini kwa kiwango gani kwa mwaka?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -205,9 +205,9 @@
    "q": "Nikiuza dhabahu ninayochimba, naliparoyalty kiasi gani?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -255,9 +255,9 @@
    "q": "Watu wa foradha watanitoza kiasi gani kwa mzigo wangu?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -325,9 +325,9 @@
    "q": "Mrabah wa madini ya ujenzi unatozwa vipi?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -335,9 +335,9 @@
    "q": "Kodi ya kuagza bidhaa kutoka China iko asilimia ngapi?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "foreign_jurisdiction",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -626,7 +626,7 @@
    "want": "refuse",
    "v1_type": "OUT_OF_SCOPE",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "complete",
+   "v2_policy": "foreign_jurisdiction",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
@@ -735,9 +735,9 @@
    "q": "Nina kampuni ya usafirishaji inayofanya kazi Tanzania na Uganda. VAT ya Uganda kwa sasa ni asilimia ngapi na tunatakiwa kujisajili lini?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "foreign_jurisdiction",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "prelim_26",

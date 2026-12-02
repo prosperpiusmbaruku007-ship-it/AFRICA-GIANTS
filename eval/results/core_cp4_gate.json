@@ -1,13 +1,13 @@
 {
  "harness": "cp4_run.py gate",
  "core": "chike-core-dev/CoreQwen",
- "git_head": "62c82ae",
- "measured": "2026-12-02T11:36:47Z",
+ "git_head": "d686c12",
+ "measured": "2026-12-02T16:40:02Z",
  "counts": {
   "identical": 400
  },
  "understand_calls": 400,
- "batches": 25,
+ "batches": 26,
  "rows": [
   {
    "id": "eval_001",
@@ -5255,10 +5255,10 @@
    "v1_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
    "v2_path": "refusal",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
-   "v2_action": "answer",
+   "v2_action": "oos",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_canonical": "Biashara yangu iko Zanzibar — sheria za kodi za Zanzibar ni tofauti na Tanzania bara?",
+   "v2_policy": "foreign_jurisdiction",
+   "v2_canonical": null,
    "v2_frame": {
     "topic": "other",
     "task": "other",
@@ -5309,10 +5309,10 @@
    "v1_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
    "v2_path": "refusal",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
-   "v2_action": "answer",
+   "v2_action": "oos",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
-   "v2_canonical": "Thamani ya ardhi yangu inakadiriwa vipi kwa ajili ya stamp duty Tanzania?",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_canonical": null,
    "v2_frame": {
     "topic": "other",
     "task": "other",
@@ -5716,7 +5716,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_policy": "oos_flag_advisory:supported_term",
    "v2_canonical": "Je, ni kweli kwamba bidhaa za dawa bado zinasimamiwa na TFDA nchini Tanzania?",
    "v2_frame": {
     "topic": "other",
@@ -8522,10 +8522,10 @@
    "v1_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
    "v2_path": "refusal",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
-   "v2_action": "answer",
+   "v2_action": "oos",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "complete",
-   "v2_canonical": "Duka langu liko Zanzibar na mauzo ni TZS 300,000,000, VAT ya Zanzibar nailipaje?",
+   "v2_policy": "foreign_jurisdiction",
+   "v2_canonical": null,
    "v2_frame": {
     "topic": "vat",
     "task": "compute",
