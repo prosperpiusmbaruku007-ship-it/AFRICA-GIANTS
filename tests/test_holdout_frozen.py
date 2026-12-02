@@ -3,9 +3,6 @@ prompt or the few-shot examples (it is never used for development, tuning or few
 import hashlib
 import json
 import os
-import re
-
-import pytest
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 HO = os.path.join(ROOT, "eval", "conversation", "holdout_founder", "holdout_v1.jsonl")
@@ -17,9 +14,7 @@ def _messages():
 
 
 def test_the_holdout_file_is_byte_for_byte_the_one_that_was_frozen():
-    raw = open(HO, "rb").read().replace(b"
-", b"
-")      # line endings are not content: a Windows checkout may convert them
+    raw = open(HO, "rb").read().replace(b"\r\n", b"\n")      # line endings are not content: a Windows checkout may convert them
     assert hashlib.sha256(raw).hexdigest() == open(PIN).read().strip(), "the hold-out was edited: it is no longer the set the founder wrote"
 
 
