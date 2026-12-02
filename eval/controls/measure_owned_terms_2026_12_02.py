@@ -1,9 +1,10 @@
+# SETUP (once): git show c7c0b36~1:chike/core_v2/policy.py > scratch/policy_old.py   (the term list BEFORE the nine owned terms)
 # Measures the 9 confirmed-fact terms in BOTH directions: old (HEAD) vs new term list. Offline, deterministic.
 import json, sys, importlib.util, collections
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, ".")
 from chike.core_v2 import policy as new
-sp = importlib.util.spec_from_file_location("old", "scratch/policy_old.py  # created by: git show HEAD~1:chike/core_v2/policy.py > scratch/policy_old.py"); old = importlib.util.module_from_spec(sp); sp.loader.exec_module(old)
+sp = importlib.util.spec_from_file_location("old", "scratch/policy_old.py"); old = importlib.util.module_from_spec(sp); sp.loader.exec_module(old)
 art = json.load(open("eval/results/core_cp4_oos_run11_oos_gate.json", encoding="utf-8"))
 an = json.load(open("eval/results/oos_generic_flag_rate_analysis_2026_12_02.json", encoding="utf-8"))
 res = {"wrongly_refused_now_proceeding": [], "wrongly_refused_still_refused": [], "oos_rows_newly_excused": []}
