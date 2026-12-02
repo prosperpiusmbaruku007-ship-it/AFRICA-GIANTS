@@ -41,6 +41,11 @@ def mw(monkeypatch, tmp_path):
         return m.archive_delete_senders.get_raw_f()(list(hashes))
     monkeypatch.setattr(m, "_futa_volume_delete", vol_delete)
     monkeypatch.setattr(m, "_ping_healthcheck", lambda *a, **k: (True, None))
+    m.spawned = []                                           # an expired confirmation is handed to normal handling (answer_and_send.spawn.aio): recorded, never run
+
+    async def fake_aio(*a, **k):
+        m.spawned.append((a, k))
+    monkeypatch.setattr(m, "answer_and_send", type("F", (), {"spawn": type("S", (), {"aio": staticmethod(fake_aio)})()})())
     m.h = {A: core.sender_ids(A, "salt")[0], B: core.sender_ids(B, "salt")[0]}
     for s in (A, B):
         _seed(m, s)
@@ -141,13 +146,17 @@ def test_the_request_asks_for_confirmation_and_deletes_nothing(mw):
 
 
 def test_PLANT_a_confirmation_with_no_request_deletes_nothing(mw):
+    # CONTRACT CHANGED 2026-12-02 (founder: "a confirmation word with NO pending flow must fall through to normal handling"; found live when "ndiyo" produced no reply). The DELETION half is unchanged:
+    # nothing is deleted and nothing is sent. The status used to be a bare "expired" with the participant's word vanishing; it is now handed to the ordinary answer path with the word they wrote.
     out = _run(mw.futa_confirm.get_raw_f()(A))
-    assert out == {"status": "expired"} and all_residue(mw, A)["dicts"] and mw.sent == []
+    assert out == {"status": "expired_handled_as_message"} and all_residue(mw, A)["dicts"] and mw.sent == []
+    assert len(mw.spawned) == 1 and mw.spawned[0][0][1] == "NDIO", "the word must reach normal handling, not vanish"
 
 
 def test_PLANT_a_confirmation_after_ten_minutes_deletes_nothing(mw):
     mw.FUTA_PENDING[mw.h[A]] = {"ts": time.time() - 700}
-    assert _run(mw.futa_confirm.get_raw_f()(A)) == {"status": "expired"} and all_residue(mw, A)["dicts"]
+    assert _run(mw.futa_confirm.get_raw_f()(A, None, "ndiyo")) == {"status": "expired_handled_as_message"} and all_residue(mw, A)["dicts"]
+    assert len(mw.spawned) == 1 and mw.spawned[0][0][1] == "ndiyo" and mw.sent == []
 
 
 # ── the deletion: gone from both stores, the other sender untouched ──────────────────────────────────────────

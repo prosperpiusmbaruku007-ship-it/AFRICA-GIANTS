@@ -226,6 +226,9 @@ AUTOSEND = modal.Dict.from_name("chike-autosend-kv", create_if_missing=True)
 # A question that is being answered RIGHT NOW (before a draft exists to be 'pending' in the review queue).
 # Keyed by sender hash; stamped at the start of answer_and_send, cleared when it ends, ignored once stale.
 INFLIGHT = modal.Dict.from_name("chike-inflight-kv", create_if_missing=True)
+# WhatsApp message ids already accepted by the webhook (`in:<id>` -> {ts}, put-if-absent): the bridge RETRIES a forward that fails (2026-12-02), so a message that WAS processed but whose response was lost
+# must be a no-op the second time, never a second answer. Holds ids and timestamps only: no text, no sender, nothing for FUTA to purge. Modal expires Dict entries on its own.
+INBOUND_SEEN = modal.Dict.from_name("chike-inbound-seen-kv", create_if_missing=True)
 BRIDGE_LEDGER = modal.Dict.from_name("chike-bridge-ledger-kv", create_if_missing=True)
 # Rolling-hour send counts (no phone numbers: `<epoch_ms>:<salted recipient tag>:<nonce>` keys) -- see _send_once / core.send_ceiling_decision.
 SEND_CEILING = modal.Dict.from_name("chike-send-ceiling-kv", create_if_missing=True)
@@ -1405,7 +1408,9 @@ def alert_test_remote(kind: str = "fail"):
 @modal.fastapi_endpoint(method="POST")
 def webhook(item: dict, token: str = None):
     """Always returns 200. Wappfly must never see an error it might redeliver — there
-    is still no dedupe on redelivery, so a retry would mean a duplicate answer."""
+    was no dedupe on redelivery (until 2026-12-02), so a retry meant a duplicate answer. NOW the bridge retries a failed forward and this endpoint de-duplicates by WhatsApp message id
+    (INBOUND_SEEN), and EVERY exit records an outcome: a spawned reply, a held item, or a ROW saying why nothing was sent (duplicate / ignored / unauthorized / dropped_not_roster / error)."""
+    seen_key = None           # set once this delivery is claimed in INBOUND_SEEN; released if the dispatch fails, so the bridge's retry is not mistaken for a duplicate
     try:
         core = _core()
         expected = os.environ.get("WEBHOOK_TOKEN", "")
@@ -1470,21 +1475,39 @@ def webhook(item: dict, token: str = None):
         except Exception:                                            # noqa: BLE001
             _known_card = False
         _reply_class = core.classify_reviewer_reply(parsed, _settings().roster, _known_card)
-        if _reply_class == "review":
+        # DE-DUPLICATE by WhatsApp message id (put-if-absent: the exactly-once decision, R43). The bridge RETRIES a forward that failed or whose response was lost, so a message that WAS processed must be
+        # a no-op the second time. A delivery with no id, or an unreadable store, is processed once as before (a duplicate answer is the lesser harm than a lost message).
+        _sk = core.inbound_seen_key(parsed)
+        if _sk:
+            import time as _t
+            try:
+                _first = INBOUND_SEEN.put(_sk, {"ts": _t.time()}, skip_if_exists=True)
+            except Exception as _e:                                  # noqa: BLE001
+                _first = True
+                print(f"[webhook] dedupe store unreadable ({type(_e).__name__}): processing without it", flush=True)
+            if not _first:
+                print("[webhook] duplicate delivery of a message already handled: no second answer (deliberate)", flush=True)
+                _write_row(core.rejection_row("duplicate", item, _settings(), BUILD))
+                return {"status": "duplicate"}
+            seen_key = _sk
+        _futa_pending = _futa_is_pending(parsed["sender"]) if core.futa_confirm_word(parsed["text"]) else False       # a confirmation word with NO live request is an ordinary message
+        branch = core.inbound_branch(parsed, _reply_class, _futa_pending)
+        if branch == "review_reply":
             review_reply_and_act.spawn(parsed["sender"], parsed["text"], _quoted, sender_lid=parsed.get("sender_lid"))
             return {"status": "ok"}
-        if _reply_class == "drop":
+        if branch == "dropped_not_roster":
             print("[review/reply] not_roster (a non-roster sender quoted a card; dropped)", flush=True)
+            _write_row(core.rejection_row("dropped_not_roster", item, _settings(), BUILD))      # a ROW, not only a log line: the invariant is no silent no-reply
             return {"status": "ignored"}
         _record_alias(parsed["sender"], parsed.get("sender_lid"))
-        if parsed["kind"] == "greeting":
+        if branch == "greeting":
             greet_and_send.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"))
-        elif parsed["kind"] == "futa":
+        elif branch == "futa":
             futa_request.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"))
-        elif parsed["kind"] == "opt_out":
+        elif branch == "opt_out":
             opt_out_request.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"))
-        elif core.futa_confirm_word(parsed["text"]) and _futa_is_pending(parsed["sender"]):
-            futa_confirm.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"))
+        elif branch == "futa_confirm":
+            futa_confirm.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"), text=parsed["text"])
         else:
             answer_and_send.spawn(parsed["sender"], parsed["text"],
                                   sender_lid=parsed.get("sender_lid"))
@@ -1494,6 +1517,12 @@ def webhook(item: dict, token: str = None):
         print(f"[webhook] Error: {type(e).__name__}: {e}")
         import traceback
         traceback.print_exc()
+        try:
+            if seen_key:
+                INBOUND_SEEN.pop(seen_key, None)                     # release the claim: the bridge's retry must be PROCESSED, not dismissed as a duplicate
+            _write_row(core.rejection_row("error", item, _settings(), BUILD))          # was print-only: an exception here lost the message without a trace
+        except Exception:                                            # noqa: BLE001
+            pass
         return {"status": "error"}
 
 
@@ -2780,7 +2809,7 @@ def invite_check_remote(numbers: list):
 
 
 @app.function(image=image, secrets=SECRETS, timeout=1800)
-async def futa_confirm(sender: str, sender_lid: str = None):
+async def futa_confirm(sender: str, sender_lid: str = None, text: str = "NDIO"):
     """Step 2: ACKNOWLEDGE AT ONCE (before any scan), then delete the sender's records from the hot Dicts (the bridge ledger BY KEY, never scanned), then (through the single
     archiver writer) from the archive Volume, then VERIFY, then say "Imekamilika". The log records numbers and a verdict only: no text, no hash, no number. No transcript row
     is written for any of it. Idempotent: a second NDIO while this runs is swallowed (`already_running`) and never becomes a question for the model. Timeout 1800 s is a
@@ -2791,12 +2820,17 @@ async def futa_confirm(sender: str, sender_lid: str = None):
     settings = _settings()
     hashes = _futa_hashes(sender, sender_lid, settings)
     if not core.futa_pending_live(FUTA_PENDING.get(hashes[0]), _t.time()):
-        return {"status": "expired"}
+        # The request was live when the webhook dispatched this and is gone now (a race at the 10-minute edge). The word is then an ORDINARY message, not a confirmation: hand it to normal handling
+        # (v2: the fixed NOT_UNDERSTOOD text) instead of returning a status and saying nothing. Nothing is deleted.
+        print("[futa] confirmation arrived after the request expired: handled as an ordinary message (nothing deleted)", flush=True)
+        await answer_and_send.spawn.aio(sender, text, sender_lid=sender_lid)        # `.aio`: this is an async function (Modal's own warning on the blocking form)
+        return {"status": "expired_handled_as_message"}
     run_key = f"futa_running:{hashes[0]}"
     now = _t.time()
     if not ARCHIVE_STATE.put(run_key, {"ts": now}, skip_if_exists=True):
         cur = ARCHIVE_STATE.get(run_key) or {}
         if now - float((cur or {}).get("ts") or 0) < 1800:
+            print("[futa] second confirmation while a deletion already runs: deliberately NOT answered (the acknowledgement was already sent)", flush=True)     # logged with its reason: never a silent no-reply
             return {"status": "already_running"}
         ARCHIVE_STATE[run_key] = {"ts": now}                    # a run that died holding the key more than 30 minutes ago: take over
     try:

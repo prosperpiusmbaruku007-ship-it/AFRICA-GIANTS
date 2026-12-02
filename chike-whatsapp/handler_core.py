@@ -500,6 +500,9 @@ def parse_webhook(body):
     quoted = messages.get("quotedId") or (messages.get("key") or {}).get("quotedId")      # the bridge forwards the quoted message id (2026-11-28, reply-to-approve)
     if isinstance(quoted, str) and quoted.strip():
         out["quoted_id"] = quoted.strip()
+    mid = (messages.get("key") or {}).get("id") or messages.get("id")      # the WhatsApp message id: what lets the webhook de-duplicate a re-delivery (the bridge now RETRIES, 2026-12-02)
+    if isinstance(mid, str) and mid.strip():
+        out["message_id"] = mid.strip()
     if sender.endswith("@lid"):
         # A linked-ID is not a phone number. Wappfly also sends the phone in
         # `cleanedSenderPn` / `senderPn` (seen 2026-11-10), and a phone JID is the address
@@ -1972,6 +1975,48 @@ def classify_reviewer_reply(parsed, roster, quoted_is_known_card):
     if quoted_is_known_card and not is_roster:
         return "drop"
     return "none"
+
+
+# ═══ THE INBOUND INVARIANT (founder, 2026-12-02) ═════════════════════════════════════════════════════════════════════════════════════════════════
+# EVERY inbound message from a participant ends in EXACTLY ONE outcome: a reply, a held review item, or a deliberate no-reply that is LOGGED with a reason and stored as a row. Never silence.
+# Found live (2026-12-02 17:33 EAT): "ndiyo" produced nothing. The cause was in the BRIDGE (one fetch, no retry: bridge/forward.mjs), not here -- but the audit that followed found this side had
+# silent exits of its own (a non-roster card quote and an exception only printed; a FUTA confirmation that expired in a race, or arrived while a deletion ran, returned a status and nothing else).
+# The webhook's dispatch is therefore ONE PURE FUNCTION whose branches each name their outcome class, so a test can enumerate every message shape and prove none maps to "nothing".
+INBOUND_OUTCOME = {
+    "review_reply": "consumed_by_review",     # a roster reviewer's TUMA / quoted reply: a review interaction, answered by the review path (never a participant question)
+    "dropped_not_roster": "logged_no_reply",  # a NON-roster sender quoting one of our cards: nothing is sent or approved; a ROW records it
+    "greeting": "reply",
+    "futa": "reply",                          # the confirmation prompt
+    "opt_out": "reply",                       # the opt-out confirmation
+    "futa_confirm": "reply",                  # the deletion acknowledgement (or a deliberate, logged swallow while a deletion already runs)
+    "answer": "reply_or_held",                # the normal path: a reply, a held review item, or the standard fallback; always a transcript row
+}
+
+
+def inbound_branch(parsed, reviewer_class, futa_pending):
+    """Which branch of the webhook a parsed inbound message takes. PURE; the webhook uses THIS function (tests/test_inbound_invariant.py enumerates it).
+    `reviewer_class` is classify_reviewer_reply's verdict; `futa_pending` is True only when this sender has a LIVE deletion request waiting for its NDIO.
+    A confirmation word (ndio / ndiyo, any case) goes to the FUTA confirmation ONLY with a live pending request. With none it is an ordinary message and falls through to normal handling."""
+    if reviewer_class == "review":
+        return "review_reply"
+    if reviewer_class == "drop":
+        return "dropped_not_roster"
+    kind = (parsed or {}).get("kind")
+    if kind == "greeting":
+        return "greeting"
+    if kind == "futa":
+        return "futa"
+    if kind == "opt_out":
+        return "opt_out"
+    if futa_confirm_word((parsed or {}).get("text")) and bool(futa_pending):
+        return "futa_confirm"
+    return "answer"
+
+
+def inbound_seen_key(parsed):
+    """The de-duplication key for a re-delivered message, or None when the delivery carried no id (then nothing can be de-duplicated and the message is processed once as before)."""
+    mid = (parsed or {}).get("message_id")
+    return f"in:{mid}" if isinstance(mid, str) and mid.strip() else None
 
 
 def reply_approve_verdict(*, roster, sender, text, quoted_id, push, item, now=None):

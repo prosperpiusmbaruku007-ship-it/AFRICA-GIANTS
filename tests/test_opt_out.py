@@ -69,7 +69,8 @@ def _fn(name, kind=ast.AsyncFunctionDef):
 
 def test_the_webhook_routes_an_opt_out_before_any_question_logic():
     seg = ast.get_source_segment(MW, _fn("webhook", ast.FunctionDef))
-    i_opt, i_answer = seg.index('parsed["kind"] == "opt_out"'), seg.index("answer_and_send.spawn")
+    # 2026-12-02: the dispatch is the pure core.inbound_branch (tests/test_inbound_invariant.py runs the real webhook over every message shape); the branch name replaced the old `parsed["kind"]` chain
+    i_opt, i_answer = seg.index('branch == "opt_out"'), seg.index("answer_and_send.spawn")
     assert i_opt < i_answer and "opt_out_request.spawn(parsed[\"sender\"]" in seg
 
 
