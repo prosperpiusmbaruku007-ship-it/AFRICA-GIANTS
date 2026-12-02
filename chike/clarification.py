@@ -381,6 +381,47 @@ V2_ROUTE_PRIVACY = "v2:privacy"
 V2_ROUTE_REPAIR = "v2:repair"
 V2_ROUTE_NOT_UNDERSTOOD = "v2:not_understood"
 V2_ROUTE_TOPIC_CLARIFY = "v2:topic_clarify"
+V2_ROUTE_TOPIC_MENU = "v2:topic_menu"
+
+# NUMBERED-CHOICE MENUS (founder, 2026-12-02): a short continuation opener ("na NSSF je?", "vipi kuhusu PAYE?") with NO session context and a supported topic is asked as ONE model-free menu, never guessed
+# at. Every choice is (label, the question the existing path answers, the LOCKED FACT KEY that owns the answer): the lists are built ONLY from that topic's locked facts (tests/test_core_v2_menu.py checks
+# each key exists and is CONFIRMED). A menu is NOT in INSTANT_CLARIFICATION_PAIRS: it is held for review like any other reply (adding it would widen the instant-send amendment).
+TOPIC_MENUS = {
+    "nssf": ("NSSF", [
+        ("Kiwango cha mchango", "Kiwango cha mchango wa NSSF ni asilimia ngapi?", "nssf_total_rate"),
+        ("Tarehe ya mwisho ya kulipa", "Michango ya NSSF inalipwa lini?", "nssf_payment_deadline"),
+        ("Adhabu ya kuchelewa kulipa", "Adhabu ya kuchelewa kulipa michango ya NSSF ni ipi?", "nssf_penalty")]),
+    "paye": ("PAYE", [
+        ("Viwango vya PAYE (bendi)", "Viwango vya PAYE kwa mwezi ni vipi?", "paye_bands_monthly_2025_26"),
+        ("Tarehe ya mwisho ya kulipa", "PAYE inalipwa lini?", "paye_remittance_deadline"),
+        ("Adhabu ya kuchelewa", "Adhabu ya kuchelewa kulipa PAYE ni ipi?", "paye_penalty_rate")]),
+    "sdl": ("SDL", [
+        ("Kiwango cha SDL", "Kiwango cha SDL ni asilimia ngapi?", "sdl_rate"),
+        ("Nani anahusika (idadi ya wafanyakazi)", "Ni waajiri gani wanalipa SDL?", "sdl_threshold"),
+        ("Nani analipa (mwajiri au mfanyakazi)", "Nani analipa SDL, mwajiri au mfanyakazi?", "sdl_payer")]),
+    "wcf": ("WCF", [
+        ("Kusajili mwajiri mpya", "Mwajiri mpya anatakiwa kujisajili WCF ndani ya siku ngapi?", "wcf_new_employer_registration"),
+        ("Kuripoti ajali kazini", "Nina siku ngapi za kupeleka taarifa ya ajali kwa WCF?", "wcf_accident_reporting_deadline"),
+        ("WCF inalipwa wapi", "WCF inalipwa wapi, TRA au WCF?", "wcf_paid_to_fund_not_tra")]),
+}
+
+
+def topic_menu_text(topic):
+    name, items = TOPIC_MENUS[topic]
+    lines = [f"Ungependa kujua nini kuhusu {name}?"] + [f"{i}) {label}" for i, (label, _q, _k) in enumerate(items, 1)]
+    return "\n".join(lines) + "\nJibu kwa namba (1, 2 au 3)."
+
+
+_MENU_CHOICE = re.compile(r"^\s*(?:chaguo\s*(?:la\s*)?)?([1-9])\s*[).]?\s*$", re.I)
+
+
+def topic_menu_question(topic, text):
+    """The existing-path question for a reply of exactly '1' / '2' / '3' (also '2)' or 'chaguo 2'), else None. PURE."""
+    m = _MENU_CHOICE.match(text or "")
+    items = TOPIC_MENUS[topic][1]
+    if not m or not (1 <= int(m.group(1)) <= len(items)):
+        return None
+    return items[int(m.group(1)) - 1][1]
 V2_ROUTE_SMALLTALK = "v2:smalltalk"
 
 # (text, route) PAIRS: a reply qualifies only as EXACTLY one of these strings on exactly its route.
