@@ -10,6 +10,7 @@ import { makeKv, useKvAuthState } from "./authstate.mjs";
 import { resolveWaVersion, backoffSeconds } from "./waversion.mjs";
 import { createPacer, pacerConfig } from "./pacer.mjs";
 import { extractInbound, wantsReceiptWait } from "./inbound.mjs";
+import { handleInbound, retryTick, recoverOrphans, newCounters, inboundSummary, RETRY_TICK_S } from "./forward.mjs";
 import pino from "pino";
 import makeWASocket, {
   DisconnectReason, fetchLatestBaileysVersion, fetchLatestWaWebVersion, Browsers,
@@ -61,6 +62,27 @@ function codeName(code) {
 
 const kv = makeKv(KV, CTL_TOKEN);
 
+// ---- inbound forwarding (forward.mjs). Message TEXT stays in this process's memory; the durable record (the ledger Dict, key `in:<id>`) is metadata only, so FUTA has nothing to purge. ----
+const INBOUND = new Map();             // "in:<id>" -> pending row (carries the body)
+const INBOUND_ACTIVE = new Set();      // ids being forwarded right now (a reconnect must not treat them as orphans)
+const INBOUND_COUNTERS = newCounters();
+const INBOUND_CHAINS = new Map();      // remoteJid -> promise: per-sender ordering
+let inboundRecovered = false;
+const inboundLog = (line) => console.log(line);
+const capped = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("store timeout")), ms))]);
+const inboundStore = { put: (k, v) => capped(kv.ledgerPut(k, v), 3000), del: (k) => capped(kv.ledgerDel(k), 3000) };
+async function postWebhook(body) {
+  try {
+    const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
+    let j = null; try { j = await r.json(); } catch { /* unreadable body: classified as retryable */ }
+    if (!r.ok) ev("webhook_http_" + r.status);
+    return { http: r.status, json: j };
+  } catch (e) {
+    ev("webhook_error"); log.error(e);
+    return { error: [e?.message, e?.cause?.code || e?.cause?.message].filter(Boolean).join(": ").slice(0, 120) };
+  }
+}
+
 let connecting = false;
 async function start() {
   if (connecting) return; connecting = true;
@@ -68,9 +90,16 @@ async function start() {
   // The send ledger survives restarts: a message accepted just before a restart must still be
   // watched for its receipt and flagged, or "pending" becomes a silent loss.
   try {
+    const inStored = {};
     for (const [id, row] of Object.entries(await kv.ledgerAll())) {
+      if (id.startsWith("in:")) { inStored[id] = row; continue; }          // inbound metadata records: NOT outbound sends (kept out of LEDGER and its summary)
       if (now() - row.ts > 86400) { kv.ledgerDel(id).catch(() => {}); continue; }
       if (!LEDGER.has(id)) LEDGER.set(id, row);
+    }
+    if (!inboundRecovered) {                                               // ONCE per process: a reconnect re-runs start() and must not touch live messages
+      inboundRecovered = true;
+      const n = await recoverOrphans({ stored: inStored, pending: INBOUND, active: INBOUND_ACTIVE, store: inboundStore, counters: INBOUND_COUNTERS, log: inboundLog });
+      if (n) ev("inbound_lost_on_restart");
     }
   } catch (e) { ev("ledger_load_error"); log.error(e); }
   // 2026-12-01: ask WhatsApp Web ITSELF for its current revision (waversion.mjs). `fetchLatestBaileysVersion()` returns a constant from the Baileys repo that WhatsApp stopped accepting (close 405).
@@ -130,11 +159,15 @@ async function start() {
       const body = { event: "messages.received",
         data: { messages: { key, conversation: text, messageTimestamp: m.messageTimestamp,
                             pushName: m.pushName, ...(quotedId ? { quotedId } : {}) } } };
-      try {
-        const r = await fetch(WEBHOOK_URL, { method: "POST",
-          headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-        if (!r.ok) { ev("webhook_http_" + r.status); }
-      } catch (e) { ev("webhook_error"); log.error(e); }
+      // 2026-12-02: a SINGLE fetch with no retry lost a participant's "ndiyo" to one connect timeout (forward.mjs has the whole story). Every message now ends in exactly one outcome:
+      // delivered, held pending and retried, or a deliberate drop that is logged and counted. Messages from ONE sender are forwarded in order (a retrying "SDL?" must not be overtaken by "6").
+      const mid = m.key.id || ("noid-" + now() + "-" + Math.random().toString(36).slice(2, 8));
+      const chainKey = m.key.remoteJid || "unknown";
+      const prev = INBOUND_CHAINS.get(chainKey) || Promise.resolve();
+      const job = prev.then(() => handleInbound({ id: mid, body, store: inboundStore, post: postWebhook, sleep: (ms) => new Promise((r) => setTimeout(r, ms)), now,
+        counters: INBOUND_COUNTERS, pending: INBOUND, active: INBOUND_ACTIVE, log: inboundLog })).catch((e) => { ev("inbound_handler_error"); log.error(e); inboundLog(`[inbound] handler threw for id=${mid}: ${e?.message || e}`); });
+      INBOUND_CHAINS.set(chainKey, job);
+      job.finally(() => { if (INBOUND_CHAINS.get(chainKey) === job) INBOUND_CHAINS.delete(chainKey); });
     }
   });
 
@@ -208,6 +241,7 @@ function state() {
     since_inbound_s: ago(S.last_inbound_ts), since_outbound_s: ago(S.last_outbound_ts),
     since_receipt_s: ago(S.last_receipt_ts), uptime_s: t - S.started_ts,
     has_qr: !!S.qr, paired: !!S.me, outbound: ledgerSummary(), pacing: pacer.stats(),
+    inbound: inboundSummary(INBOUND, INBOUND_COUNTERS, t),     // pending / oldest / dropped-with-reason: a stuck or lost inbound is VISIBLE
   };
 }
 
@@ -255,4 +289,6 @@ if (!ADMIN_TOKEN || !SEND_TOKEN || !CTL_TOKEN) { console.error("BRIDGE_ADMIN_TOK
 // Listening is NOT connecting: the socket opens only when the supervisor says it holds the lease.
 S.connection = "idle";
 server.listen(PORT, "0.0.0.0", () => console.log("bridge listening", PORT));
+// The background retrier for inbound messages that could not be delivered in-process (forward.mjs). unref'd: it must never keep a stopping process alive.
+setInterval(() => { retryTick({ pending: INBOUND, store: inboundStore, post: postWebhook, now, counters: INBOUND_COUNTERS, log: inboundLog }).catch((e) => { ev("inbound_retry_error"); log.error(e); }); }, RETRY_TICK_S * 1000).unref();
 for (const sig of ["SIGTERM", "SIGINT"]) process.on(sig, () => { stopping = true; try { sock?.end(); } catch {} setTimeout(() => process.exit(0), 1500); });
