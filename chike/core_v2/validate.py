@@ -85,3 +85,45 @@ def count_near_people_noun(value, text):
                 if not w.isdigit() and len(w) >= 4 and difflib.get_close_matches(w, _PEOPLE_FUZZY, n=1, cutoff=0.74):
                     return True
     return False
+
+
+_WAGE_FUZZY = ["mshahara", "mishahara", "salary", "salaries", "wage", "wages", "payroll"]
+_NON_WAGE = ["mtaji", "faida", "mauzo", "mapato", "invoice", "bei", "thamani", "deni", "akiba", "risiti", "gharama", "profit", "sales", "revenue", "capital", "loan", "savings", "hisa", "mzunguko", "kodi"]
+_FIRST_PERSON = re.compile(r"\b(?:nina|nna|tuna|tuko|tupo|nipo|wangu|wetu|yangu|yetu|langu|letu|mimi|my|our|we|i)\b", re.IGNORECASE)
+_SDL_NAMED = re.compile(r"\bs\.?\s?d\.?\s?l\b", re.IGNORECASE)
+
+
+def _window(value, text, before, after):
+    low = (text or "").lower()
+    flat = re.sub(r"(?<=\d)[,.](?=\d{3}\b)", "", low)          # "800,000" / "1,200,000" are ONE number
+    flat = re.sub(r"\b(\d+)\s?k\b", lambda m: str(int(m.group(1)) * 1000), flat)             # "500k"
+    flat = re.sub(r"\b(\d+)\s?m\b", lambda m: str(int(m.group(1)) * 1000000), flat)          # "8m"
+    toks = re.findall(r"[a-z0-9]+", flat)
+    for i, t in enumerate(toks):
+        if t.isdigit() and int(t) == value:
+            return toks[max(0, i - before): i + after + 1]
+    return []
+
+
+def wage_word_near(value, text):
+    """True when `value` sits within four tokens of a word CLOSE to a wage word ('mshahhara', 'mshagara', 'salary') and within five tokens of NO non-wage base word (mtaji, faida, mauzo, bei...).
+    Used ONLY to recover a wage v1's wage-evidence check missed because of a typo; the non-wage list is the guard against laundering a profit / capital / price into a wage."""
+    win = _window(value, text, 4, 4)
+    if not win:
+        return False
+    wide = _window(value, text, 5, 5)
+    if any(difflib.get_close_matches(w, _NON_WAGE, n=1, cutoff=0.8) for w in wide if not w.isdigit() and len(w) >= 3):
+        return False
+    return any(difflib.get_close_matches(w, _WAGE_FUZZY, n=1, cutoff=0.74) for w in win if not w.isdigit() and len(w) >= 4)
+
+
+def first_person(text):
+    return bool(_FIRST_PERSON.search(text or ""))
+
+
+def sdl_named(text):
+    return bool(_SDL_NAMED.search(text or ""))
+
+
+def levy_named(topic, text):
+    return bool(re.search(r"\b" + r"\.?\s?".join(topic) + r"\b", (text or "").lower()))

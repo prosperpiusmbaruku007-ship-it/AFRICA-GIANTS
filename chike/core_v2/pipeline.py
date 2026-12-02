@@ -83,6 +83,10 @@ def _one(topic, task, slots, text, solo):
         base = sal if sal is not None else tot
         if task in ("compute", "applicability") and base is not None and solo:
             return f"{label} ya mshahara wa TZS {_fmt(base)}?"
+        if solo and task == "applicability":
+            return f"Je, {label} inanihusu?"                # "na NSSF je?" after another levy: the applicability verdict needs no figure
+        if solo and task == "rate":
+            return f"Kiwango cha {label} ni asilimia ngapi?"
         return None if solo else f"Kiwango cha {label} ni asilimia ngapi?"
     return None if solo else text
 
@@ -182,6 +186,13 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
         sess["topic"] = frame["topic"]
     elif sess.get("topic") and frame.get("is_followup") and frame.get("topic") == "other":
         frame["topic"] = sess["topic"]
+    # CORRECTION OVERRIDE (deterministic): on a correction turn the model may hand back the OLD value (measured: "hapana ni laki tisa" returned the remembered 800,000 and PAYE was computed on it). If the
+    # message itself carries exactly one plausible wage amount the existing parsers can read, that amount IS the corrected wage.
+    if frame.get("is_correction") and frame.get("topic") in ("paye", "nssf", "wcf"):
+        amts = {int(v) for v in swn.parse_amounts(text) if int(v) >= 10000}
+        if len(amts) == 1:
+            S.set_slot(sess, "salary_one_employee", next(iter(amts)))
+            diag["correction_override"] = next(iter(amts))
     merged = dict(sess["slots"])
     # a stated zero headcount ("sina wafanyakazi") is a slot the model may have missed: read it deterministically
     if frame.get("topic") == "sdl" and swn.states_no_employees(text) and not re.search(r"\d", text) and swn.sole_headcount(text) is None:   # a stated zero also CORRECTS a remembered count
@@ -212,16 +223,8 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
                 res = {"reply": ph["text"], "path": "fact:v2", "working": None, "facts": facts, "model_calls": 2, "guards": [], "frame": frame, "action": "answer"}
                 return finish(res)
     out = _run_answer(answerer, q)
-    if not ctx and _is_slot_ask(out) == ("employee_count", "sdl"):
-        # RECOVERY (self-contained message): the existing path asked for a headcount. If the frame read one that is grounded in THIS message and sits next to a people-noun-like word ("wafanyakayi 6"),
-        # the existing parser merely missed a typo: retry with the validated count. A number next to anything else ("matawi 6") is never a headcount.
-        cnt = merged.get("employee_count")
-        if cnt is not None and frame.get("topic") == "sdl" and V.grounded(cnt, [text]) and V.count_near_people_noun(cnt, text):
-            retry = _run_answer(answerer, canonical_question({**frame, "task": "applicability", "multi_topics": []}, merged, text, context=True))
-            if _is_slot_ask(retry) is None:
-                diag["recovered_headcount"] = True
-                diag["canonical"] = f"recovered: {cnt}"
-                out = retry
+    if not ctx:
+        out = _recover(out, frame, merged, text, answerer, diag)
     out["frame"] = frame
     out["action"] = "answer"
     # the understanding call chose the slots the engine used: count it, so a model-understood engine answer is never mistaken for a model-free one
@@ -234,6 +237,38 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
     if ask:
         S.set_pending(sess, *ask)                       # whatever the existing path asked, the NEXT bare number answers it
     return finish(out)
+
+
+def _engine_missed(out):
+    """The existing path produced NO engine answer: it fell to the fact path or it asked."""
+    p = out.get("path") or ""
+    return p == "fact" or p.endswith(":ask") or p == "clarification"
+
+
+def _recover(out, frame, merged, text, answerer, diag):
+    """Narrow, deterministic RECOVERIES for a self-contained message the existing path could not route or read (typos). Each fires only when the existing path produced NO engine answer, the frame's
+    slot is grounded in THIS message, the message itself names the levy, and a surface check (people-noun / wage-word closeness, first person, no non-wage base word) says the number is what the frame
+    says it is. An engine answer is never replaced (its base / party / premise guards stay in force), and a premise or a number beside anything else is never recovered."""
+    topic, task = frame.get("topic"), frame.get("task")
+    if not _engine_missed(out) or task not in ("compute", "applicability"):
+        return out
+    if topic == "sdl":
+        cnt = merged.get("employee_count")
+        if (cnt is not None and V.sdl_named(text) and V.first_person(text) and V.grounded(cnt, [text]) and V.count_near_people_noun(cnt, text)):
+            retry = _run_answer(answerer, canonical_question({**frame, "task": "applicability", "multi_topics": []}, merged, text, context=True))
+            if (retry.get("path") or "").startswith("engine:sdl") and not _engine_missed(retry):
+                diag["recovered_headcount"] = True
+                diag["canonical"] = f"recovered headcount: {cnt}"
+                return retry
+    elif topic in ("paye", "nssf", "wcf"):
+        wage = merged.get("salary_one_employee")
+        if (wage is not None and V.levy_named(topic, text) and V.grounded(wage, [text]) and V.wage_word_near(wage, text)):
+            retry = _run_answer(answerer, canonical_question({**frame, "task": "compute", "multi_topics": []}, merged, text, context=True))
+            if (retry.get("path") or "").startswith(f"engine:{topic}") and not _engine_missed(retry):
+                diag["recovered_wage"] = True
+                diag["canonical"] = f"recovered wage: {wage}"
+                return retry
+    return out
 
 
 def _is_slot_ask(out):

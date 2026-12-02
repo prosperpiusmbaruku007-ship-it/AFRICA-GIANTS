@@ -1,0 +1,123 @@
+"""CHIKE v2 (2026-12-03): the narrow RECOVERIES, the correction override, and NSSF/WCF follow-ups. Found by the final CP4 suite run: after v2 stopped rewriting self-contained messages it lost
+(a) sentences the existing router sends to the fact path although they state a headcount ('nina employees 6 na nataka kulipa SDL'), (b) a wage word with a typo ('mshahhara') that the existing
+wage-evidence check refuses, (c) a correction where the model handed back the OLD amount, (d) 'na NSSF je?' with no wage to rewrite from.
+Every recovery fires only when the existing path produced NO engine answer, the slot is grounded in THIS message, the message names the levy, and a surface check agrees. Specimens were verified
+against the existing path (scratch/probe_specimens*.py). Planted in scratch/plants_core_v2.py."""
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(__file__))
+from test_core_v2 import Ans, FakeCore, NOW, fr, run  # noqa: E402
+
+from chike import clarification as clar  # noqa: E402
+from chike.core_v2 import validate as V  # noqa: E402
+
+# ---------------- SDL headcount recovery ----------------
+
+
+@pytest.mark.parametrize("text", ["nina wafanyakazi 6, SDL inanihhusu?", "nina employees 6 na nataka kulipa SDL", "my staff are 6, SDL inatakiwa?"])
+def test_a_headcount_sentence_the_existing_router_sends_to_the_fact_path_is_recovered(text):
+    assert Ans().answer(text)["path"] == "fact", "specimen check: the existing path really cannot route this"
+    core = FakeCore({text: fr("sdl", "applicability", slots={"employee_count": 6})})
+    r, ans = run(core, text)
+    assert r["v2"].get("recovered_headcount") is True and ans.questions == [text, "Nina wafanyakazi 6, SDL inanihusu?"]
+    assert r["reply"].startswith("Hapana") and "wafanyakazi 6" in r["reply"]
+
+
+def test_a_premise_about_the_threshold_is_not_recovered_as_a_headcount():
+    text = "Kizingiti cha SDL ni wafanyakazi 4, sivyo?"
+    assert Ans().answer(text)["path"] == "fact"
+    core = FakeCore({text: fr("sdl", "applicability", slots={"employee_count": 4})})
+    r, ans = run(core, text)
+    assert ans.questions == [text] and not r["v2"].get("recovered_headcount"), "no first person: it is a claim about the threshold, not the asker's headcount"
+
+
+def test_a_message_that_does_not_name_sdl_is_not_recovered_even_if_the_model_calls_it_sdl():
+    text = "Biashara yangu ina wafanyakazi 2 tu - kiwango cha chini cha wafanyakazi kwa usajili wa OSHA ni wangapi?"
+    assert Ans().answer(text)["path"] == "fact"
+    core = FakeCore({text: fr("sdl", "applicability", slots={"employee_count": 2})})                 # the model MISLABELS an OSHA question
+    r, ans = run(core, text)
+    assert ans.questions == [text] and not r["v2"].get("recovered_headcount")
+
+
+def test_an_engine_answer_is_never_replaced_by_a_recovery():
+    text = "Je, SDL inanihusu? Nina wafanyakazi 12"
+    assert Ans().answer(text)["path"] == "engine:sdl"
+    core = FakeCore({text: fr("sdl", "applicability", slots={"employee_count": 12})})
+    r, ans = run(core, text)
+    assert ans.questions == [text] and not r["v2"].get("recovered_headcount") and r["reply"].startswith("Ndiyo")
+
+
+# ---------------- wage recovery ----------------
+
+@pytest.mark.parametrize("text", ["PAYE ya mshahhara wa 800000 ni ngapi?", "what is PAYE kwa salary ya 800000?"])
+def test_a_wage_word_with_a_typo_the_existing_check_refuses_is_recovered(text):
+    assert Ans().answer(text)["path"] == "engine:paye:ask", "specimen check: the existing path asks to confirm the amount is a salary"
+    core = FakeCore({text: fr("paye", "compute", slots={"salary_one_employee": 800000})})
+    r, ans = run(core, text)
+    assert r["v2"].get("recovered_wage") is True and "TZS 78,000" in r["reply"]
+    assert ans.questions == [text, "PAYE ya mshahara wa TZS 800,000 kwa mwezi ni kiasi gani?"]
+
+
+@pytest.mark.parametrize("text", ["what is PAYE kwa profit ya 900000?", "what is PAYE kwa capital ya 900000?", "what is PAYE kwa salary na profit ya 900000?"])
+def test_a_non_wage_base_is_never_recovered_into_a_wage(text):
+    assert Ans().answer(text)["path"] == "engine:paye:ask", "specimen check: the existing path asks, so an unguarded recovery WOULD fire"
+    core = FakeCore({text: fr("paye", "compute", slots={"salary_one_employee": 900000})})            # the model calls the profit a salary
+    r, ans = run(core, text)
+    assert not r["v2"].get("recovered_wage") and ans.questions == [text]
+    assert "PAYE =" not in r["reply"]
+
+
+def test_a_wage_recovery_needs_the_levy_named_in_the_message():
+    text = "ushuru wa mshahhara wa 800000 ni ngapi?"
+    core = FakeCore({text: fr("paye", "compute", slots={"salary_one_employee": 800000})})
+    r, ans = run(core, text)
+    assert not r["v2"].get("recovered_wage")
+
+
+def test_slang_amounts_are_read_for_the_wage_check():
+    assert V.wage_word_near(500000, "NSSF contribution ya salary ya 500k ni ngapi?") is True
+    assert V.wage_word_near(8000000, "faida yangu ni 8m, PAYE?") is False
+
+
+# ---------------- correction override ----------------
+
+def test_a_correction_the_model_hands_back_as_the_OLD_amount_is_overridden_by_the_amount_in_the_message():
+    core = FakeCore({"PAYE ya mshahara wa 800000 ni ngapi?": fr("paye", "compute", slots={"salary_one_employee": 800000}),
+                     "hapana ni laki tisa": fr("paye", "compute", slots={"salary_one_employee": 800000}, is_followup=True, is_correction=True)})   # stale 800000 from the model
+    r1, _ = run(core, "PAYE ya mshahara wa 800000 ni ngapi?")
+    r2, ans = run(core, "hapana ni laki tisa", sess=r1["session"], now=NOW + 20)
+    assert r2["v2"].get("correction_override") == 900000
+    assert "TZS 900,000" in ans.questions[-1] and "800,000" not in ans.questions[-1]
+    assert "TZS 78,000" not in r2["reply"], "the answer must not be computed on the stale amount"
+
+
+def test_the_correction_override_does_not_fire_on_an_ordinary_turn_or_with_two_amounts():
+    core = FakeCore({"PAYE ya mshahara wa 800000 ni ngapi?": fr("paye", "compute", slots={"salary_one_employee": 800000}),
+                     "au 900000 au 950000": fr("paye", "compute", slots={"salary_one_employee": 900000}, is_followup=True, is_correction=True)})
+    r1, _ = run(core, "PAYE ya mshahara wa 800000 ni ngapi?")
+    assert "correction_override" not in r1["v2"]
+    r2, _ = run(core, "au 900000 au 950000", sess=r1["session"], now=NOW + 20)
+    assert "correction_override" not in r2["v2"], "two candidate amounts: the override must not pick one"
+
+
+# ---------------- NSSF / WCF follow-ups ----------------
+
+@pytest.mark.parametrize("text,label", [("na NSSF je?", "NSSF"), ("na WCF?", "WCF")])
+def test_an_applicability_followup_for_nssf_or_wcf_needs_no_figure(text, label):
+    core = FakeCore({"nina wafanyakazi 6, SDL inanihusu?": fr("sdl", "applicability", slots={"employee_count": 6}),
+                     text: fr(label.lower(), "applicability", is_followup=True)})
+    r1, _ = run(core, "nina wafanyakazi 6, SDL inanihusu?")
+    r2, ans = run(core, text, sess=r1["session"], now=NOW + 20)
+    assert ans.questions[-1] == f"Je, {label} inanihusu?" and r2["path"].startswith(f"engine:{label.lower()}")
+
+
+@pytest.mark.parametrize("text", ["what is PAYE kwa amount ya 900000?", "what is PAYE kwa figure ya 900000?", "what is PAYE kwa total ya 900000?"])
+def test_a_figure_with_no_wage_word_at_all_is_not_recovered_as_a_wage(text):
+    """Neither a wage word nor a known non-wage word is near the number, so only the closeness cutoff keeps this out (a loose cutoff matches 'what' to 'wage')."""
+    assert Ans().answer(text)["path"] == "engine:paye:ask", "specimen check: the existing path asks"
+    core = FakeCore({text: fr("paye", "compute", slots={"salary_one_employee": 900000})})
+    r, ans = run(core, text)
+    assert not r["v2"].get("recovered_wage") and ans.questions == [text]
