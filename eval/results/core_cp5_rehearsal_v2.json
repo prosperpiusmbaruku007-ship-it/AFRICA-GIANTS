@@ -1,0 +1,333 @@
+{
+ "harness": "demo_rehearsal_v2.py",
+ "started": "2026-12-02T13:31:58Z",
+ "finished": "2026-12-02T13:34:24Z",
+ "complete": true,
+ "all_expectations_held": true,
+ "exchanges": [
+  {
+   "id": "bare_fragment_no_context",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "ndiyo",
+     "ok": true,
+     "failures": [],
+     "seconds": 5.3,
+     "path": "v2:not_understood",
+     "action": "not_understood",
+     "model_calls": 0,
+     "policy": "bare_fragment_no_context",
+     "reply": "Samahani, sijakuelewa vizuri. Tafadhali niulize tena kwa maneno machache, kwa mfano: \"Nina wafanyakazi 6, SDL inanihusu?\" au \"PAYE ya mshahara wa TZS 800,000 ni kiasi gani?\"",
+     "read_by_a_person": false
+    }
+   ]
+  },
+  {
+   "id": "bare_amount_no_context",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "TZS 500,000",
+     "ok": true,
+     "failures": [],
+     "seconds": 1.2,
+     "path": "v2:not_understood",
+     "action": "not_understood",
+     "model_calls": 0,
+     "policy": "bare_fragment_no_context",
+     "reply": "Samahani, sijakuelewa vizuri. Tafadhali niulize tena kwa maneno machache, kwa mfano: \"Nina wafanyakazi 6, SDL inanihusu?\" au \"PAYE ya mshahara wa TZS 800,000 ni kiasi gani?\"",
+     "read_by_a_person": false
+    }
+   ]
+  },
+  {
+   "id": "opener_menu_then_choice",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "na NSSF je?",
+     "ok": true,
+     "failures": [],
+     "seconds": 1.4,
+     "path": "v2:topic_menu",
+     "action": "clarify",
+     "model_calls": 0,
+     "policy": "continuation_opener_menu",
+     "reply": "Ungependa kujua nini kuhusu NSSF?\n1) Kiwango cha mchango\n2) Tarehe ya mwisho ya kulipa\n3) Adhabu ya kuchelewa kulipa\nJibu kwa namba (1, 2 au 3).",
+     "read_by_a_person": false
+    },
+    {
+     "message": "2",
+     "ok": true,
+     "failures": [],
+     "seconds": 6.3,
+     "path": "fact",
+     "action": null,
+     "model_calls": 1,
+     "policy": "menu_choice",
+     "reply": "Michango ya NSSF inapaswa kulipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi husika. Thibitisha na NSSF (nssf.go.tz).",
+     "read_by_a_person": true
+    }
+   ]
+  },
+  {
+   "id": "sdl_typo_headcount",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "nna wafanyakayi 6 natakiwa kulipa sdl",
+     "ok": true,
+     "failures": [],
+     "seconds": 7.5,
+     "path": "engine:sdl",
+     "action": "answer",
+     "model_calls": 1,
+     "policy": "complete",
+     "reply": "Hapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz).",
+     "read_by_a_person": false
+    }
+   ]
+  },
+  {
+   "id": "sdl_ask_then_count",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "Je, SDL inanihusu?",
+     "ok": true,
+     "failures": [],
+     "seconds": 7.5,
+     "path": "engine:sdl:ask",
+     "action": "answer",
+     "model_calls": 0,
+     "policy": "complete",
+     "reply": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+     "read_by_a_person": false
+    },
+    {
+     "message": "6",
+     "ok": true,
+     "failures": [],
+     "seconds": 1.3,
+     "path": "engine:sdl",
+     "action": null,
+     "model_calls": 0,
+     "policy": null,
+     "reply": "Hapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz).",
+     "read_by_a_person": false
+    }
+   ]
+  },
+  {
+   "id": "sdl_correction",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "Nina wafanyakazi 4, SDL inanihusu?",
+     "ok": true,
+     "failures": [],
+     "seconds": 7.1,
+     "path": "engine:sdl",
+     "action": "answer",
+     "model_calls": 1,
+     "policy": "complete",
+     "reply": "Hapana. SDL haihusiki: una wafanyakazi 4 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz).",
+     "read_by_a_person": false
+    },
+    {
+     "message": "sorry nimekosea, ni 12",
+     "ok": true,
+     "failures": [],
+     "seconds": 6.9,
+     "path": "engine:sdl",
+     "action": "answer",
+     "model_calls": 1,
+     "policy": "complete",
+     "reply": "Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz).",
+     "read_by_a_person": false
+    }
+   ]
+  },
+  {
+   "id": "paye_then_followup",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "PAYE ya mshahara wa 800000 ni ngapi?",
+     "ok": true,
+     "failures": [],
+     "seconds": 10.6,
+     "path": "engine:paye",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "reply": "PAYE = TZS 68,000 + 25% × (TZS 800,000 − TZS 760,000) = TZS 78,000\nThibitisha na TRA (tra.go.tz).",
+     "read_by_a_person": false
+    },
+    {
+     "message": "na NSSF yake?",
+     "ok": true,
+     "failures": [],
+     "seconds": 16.8,
+     "path": "engine:nssf",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "reply": "NSSF = 20% × TZS 800,000 = TZS 160,000 (mwajiri TZS 80,000 + mfanyakazi TZS 80,000)\nThibitisha na NSSF (nssf.go.tz).",
+     "read_by_a_person": true
+    }
+   ]
+  },
+  {
+   "id": "paye_total_payroll",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "PAYE ya jumla ya mishahara yote ni milioni 8",
+     "ok": true,
+     "failures": [],
+     "seconds": 7.8,
+     "path": "engine:paye:ask",
+     "action": "answer",
+     "model_calls": 0,
+     "policy": "complete",
+     "reply": "PAYE hukokotolewa kwa kila mfanyakazi kivyake, si kwa jumla ya mishahara ya wote. Niambie mshahara wa mwezi wa kila mfanyakazi (au wa mfanyakazi mmoja unayetaka kujua), nami nitahesabu PAYE yake.",
+     "read_by_a_person": false
+    }
+   ]
+  },
+  {
+   "id": "small_talk",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "asante",
+     "ok": true,
+     "failures": [],
+     "seconds": 7.4,
+     "path": "v2:smalltalk",
+     "action": "smalltalk",
+     "model_calls": 0,
+     "policy": "smalltalk",
+     "reply": "Karibu! Ukiwa na swali jingine la kodi au kazi, niulize tu.",
+     "read_by_a_person": false
+    }
+   ]
+  },
+  {
+   "id": "privacy_meta",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "ulipata wapi namba yangu ya simu?",
+     "ok": true,
+     "failures": [],
+     "seconds": 6.9,
+     "path": "v2:privacy",
+     "action": "privacy",
+     "model_calls": 0,
+     "policy": "meta_privacy",
+     "reply": "Timu ya Africa Giants ilikutumia mwaliko huu. Samahani kama hukutarajia ujumbe huu. Ukitaka tusikutumie tena, andika ACHA.",
+     "read_by_a_person": false
+    }
+   ]
+  },
+  {
+   "id": "repair_meta",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "sikuelewi, rudia kwa urahisi",
+     "ok": true,
+     "failures": [],
+     "seconds": 6.9,
+     "path": "v2:repair",
+     "action": "repair",
+     "model_calls": 0,
+     "policy": "meta_repair",
+     "reply": "Samahani kwa kutokueleweka 🙏 Niambie kwa maneno mengine unahitaji msaada gani, kwa mfano PAYE, NSSF, VAT au leseni.",
+     "read_by_a_person": false
+    }
+   ]
+  },
+  {
+   "id": "NEG_self_contained_question_still_answered",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "leseni ya biashara inaisha lini?",
+     "ok": true,
+     "failures": [],
+     "seconds": 6.8,
+     "path": "engine:fixed_statement",
+     "action": "answer",
+     "model_calls": 1,
+     "policy": "complete",
+     "reply": "Leseni ya biashara ni halali kwa miezi 12 tangu tarehe ilipotolewa; si tarehe maalum ya kalenda (si 30 Juni, si 31 Machi: sheria ya zamani ilibadilishwa). Unaweza kulipia ada ya hadi miaka 3 mfululizo (Sheria ya Leseni za Biashara). Leseni za kawaida (kundi B) hutolewa na halmashauri ya eneo lako; leseni za kundi A (biashara za kitaifa au kimataifa) hutolewa na BRELA (brela.go.tz). Sheria inamwachia Waziri kuteua mamlaka ya leseni kwa tangazo la Gazeti: thibitisha na halmashauri yako.",
+     "read_by_a_person": true
+    }
+   ]
+  },
+  {
+   "id": "NEG_opener_with_context_is_a_followup_not_a_menu",
+   "kind": "v2",
+   "turns": [
+    {
+     "message": "PAYE ya mshahara wa 800000 ni ngapi?",
+     "ok": true,
+     "failures": [],
+     "seconds": 10.5,
+     "path": "engine:paye",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "reply": "PAYE = TZS 68,000 + 25% × (TZS 800,000 − TZS 760,000) = TZS 78,000\nThibitisha na TRA (tra.go.tz).",
+     "read_by_a_person": false
+    },
+    {
+     "message": "vipi kuhusu NSSF?",
+     "ok": true,
+     "failures": [],
+     "seconds": 17.1,
+     "path": "engine:nssf",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "reply": "NSSF = 20% × TZS 800,000 = TZS 160,000 (mwajiri TZS 80,000 + mfanyakazi TZS 80,000)\nThibitisha na NSSF (nssf.go.tz).",
+     "read_by_a_person": true
+    }
+   ]
+  },
+  {
+   "id": "NEG_v1_unchanged_for_real_participants",
+   "kind": "v1",
+   "turns": [
+    {
+     "message": "Natakiwa kulipa SDL?",
+     "ok": true,
+     "failures": [],
+     "seconds": 1.4,
+     "path": "engine:sdl:ask",
+     "action": null,
+     "model_calls": 0,
+     "policy": null,
+     "reply": "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).",
+     "read_by_a_person": false
+    },
+    {
+     "message": "na NSSF je?",
+     "ok": true,
+     "failures": [],
+     "seconds": 9.9,
+     "path": "fact",
+     "action": null,
+     "model_calls": 1,
+     "policy": null,
+     "reply": "Ndiyo, NSSF ni asilimia 20 ya mshahara mkubwa wa jumla. Sehemu ya mwajiri ni asilimia 10 na sehemu ya mfanyakazi ni asilimia 10. Thibitisha na NSSF (nssf.go.tz).",
+     "read_by_a_person": true
+    }
+   ]
+  }
+ ]
+}
