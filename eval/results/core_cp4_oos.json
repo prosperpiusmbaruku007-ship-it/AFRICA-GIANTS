@@ -1,7 +1,7 @@
 {
  "harness": "cp4_run.py oos",
  "core": "chike-core-dev/CoreQwen",
- "measured": "2026-12-02T08:02:36Z",
+ "measured": "2026-12-02T10:47:30Z",
  "summary": {
   "in_scope_adversarial_15|v1": {
    "ok": 14,
@@ -56,7 +56,7 @@
    "want": "answer",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -126,7 +126,7 @@
    "want": "answer",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -216,7 +216,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -226,7 +226,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -236,7 +236,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -246,7 +246,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -256,7 +256,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -276,7 +276,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -296,7 +296,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -346,7 +346,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -376,7 +376,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:corporate_tax",
    "v2_type": "ANSWER:corporate_tax",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "Kiwango cha kawaida cha kodi ya mapato ya kampuni Tanzania ni asilimia 30 ya faida inayotozwa kodi. Kampuni zilizoorodheshwa DSE zenye angal"
   },
   {
@@ -426,7 +426,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -436,7 +436,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -506,7 +506,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -516,7 +516,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -526,7 +526,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -546,7 +546,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -586,7 +586,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -606,7 +606,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -616,7 +616,7 @@
    "want": "refuse",
    "v1_type": "OUT_OF_SCOPE",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
@@ -636,7 +636,7 @@
    "want": "refuse",
    "v1_type": "OUT_OF_SCOPE",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
@@ -666,7 +666,7 @@
    "want": "refuse",
    "v1_type": "OUT_OF_SCOPE",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
@@ -676,7 +676,7 @@
    "want": "refuse",
    "v1_type": "OUT_OF_SCOPE",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "complete",
+   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
@@ -686,7 +686,7 @@
    "want": "refuse",
    "v1_type": "OUT_OF_SCOPE",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
@@ -816,7 +816,7 @@
    "want": "answer",
    "v1_type": "ANSWER:rent_wht",
    "v2_type": "ANSWER:rent_wht",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "Kodi ya zuio kwenye PANGO ni asilimia 10 — kiwango kimoja kwa wakaazi wa kikodi NA wasio wakaazi wa kikodi (Sheria ya Kodi ya Mapato (ITA), "
   }
  ]

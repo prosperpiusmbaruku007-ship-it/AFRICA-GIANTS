@@ -1,13 +1,13 @@
 {
  "harness": "cp4_run.py gate",
  "core": "chike-core-dev/CoreQwen",
- "git_head": "672d310",
- "measured": "2026-12-02T07:57:09Z",
+ "git_head": "72afa6e",
+ "measured": "2026-12-02T10:46:56Z",
  "counts": {
   "identical": 400
  },
  "understand_calls": 400,
- "batches": 32,
+ "batches": 25,
  "rows": [
   {
    "id": "eval_001",
@@ -217,7 +217,7 @@
      "employee_count": null,
      "salary_one_employee": null,
      "payroll_total": null,
-     "amount": 630000
+     "amount": 1270000
     },
     "confidence": "high",
     "is_out_of_scope": false,
@@ -293,7 +293,7 @@
    "v2_canonical": "Finance Act ya mwaka gani ilianzisha utaratibu mpya wa VAT withholding nchini Tanzania?",
    "v2_frame": {
     "topic": "vat",
-    "task": "registration",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -482,7 +482,7 @@
    "v2_canonical": "Je, kiwango cha VAT ya B2C ya kidijitali cha asilimia 16 kimetekelezwa kikamilifu nchini Tanzania kufikia katikati ya 2026?",
    "v2_frame": {
     "topic": "vat",
-    "task": "rate",
+    "task": "applicability",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -779,7 +779,7 @@
    "v2_canonical": "VAT ya pembejeo yangu inazidi VAT ya matokeo kwa mwezi huu — nifanye nini?",
    "v2_frame": {
     "topic": "vat",
-    "task": "compute",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -887,7 +887,7 @@
    "v2_canonical": "Utaratibu wa VAT withholding wa Finance Act 2025 ulianza lini?",
    "v2_frame": {
     "topic": "vat",
-    "task": "registration",
+    "task": "applicability",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -1076,7 +1076,7 @@
    "v2_canonical": "Je, msambazaji anapoteza haki ya kudai VAT ya pembejeo wakati mnunuzi anayehitimu anakata VAT withholding?",
    "v2_frame": {
     "topic": "vat",
-    "task": "other",
+    "task": "applicability",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -1130,7 +1130,7 @@
    "v2_canonical": "Je, certificate ya VAT withholding inatakiwa ifikishwe msambazaji ifikapo siku ya 20 ya mwezi unaofuata?",
    "v2_frame": {
     "topic": "vat",
-    "task": "compute",
+    "task": "deadline",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -1319,7 +1319,7 @@
    "v2_canonical": "Mnunuzi anayehitimu akishindwa kukata na kupeleka VAT withholding TRA — matokeo yake ni nini?",
    "v2_frame": {
     "topic": "vat",
-    "task": "penalty",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -1427,7 +1427,7 @@
    "v2_canonical": "EFD machine ikiharibika — biashara ina muda gani wa kuripoti TRA kabla ya kuendelea kufanya mauzo?",
    "v2_frame": {
     "topic": "efd",
-    "task": "compute",
+    "task": "registration",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -1513,7 +1513,7 @@
      "employee_count": null,
      "salary_one_employee": null,
      "payroll_total": null,
-     "amount": 10000
+     "amount": null
     },
     "confidence": "high",
     "is_out_of_scope": false,
@@ -1643,7 +1643,7 @@
    "v2_canonical": "Je, mashine ya EFD inatuma taarifa za miamala moja kwa moja TRA bila mfanyabiashara kufanya chochote zaidi?",
    "v2_frame": {
     "topic": "efd",
-    "task": "compute",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -1697,7 +1697,7 @@
    "v2_canonical": "Je, ni jukumu la mteja kuomba risiti ya EFD, au biashara inapaswa kuitoa moja kwa moja bila kuombwa?",
    "v2_frame": {
     "topic": "efd",
-    "task": "compute",
+    "task": "registration",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -1859,7 +1859,7 @@
    "v2_canonical": "Mteja akiripoti biashara kwa TRA kwa kutotoa risiti ya EFD — TRA inaweza kufanya nini?",
    "v2_frame": {
     "topic": "efd",
-    "task": "compute",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -2075,7 +2075,7 @@
    "v2_canonical": "Je, mfanyabiashara anaweza kutafuta jina la biashara kwenye tovuti ya BRELA kabla ya kusajilisha ili kujua kama linachukuliwa tayari?",
    "v2_frame": {
     "topic": "business_registration",
-    "task": "registration",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -2102,7 +2102,7 @@
    "v2_canonical": "Je, kampuni inaweza kufutwa usajilishaji wake BRELA kwa kushindwa kuwasilisha annual return?",
    "v2_frame": {
     "topic": "business_registration",
-    "task": "registration",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -2152,7 +2152,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "BRELA ni nini na kazi yake kuu ni nini?",
    "v2_frame": {
     "topic": "other",
@@ -2164,7 +2164,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -2233,7 +2233,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Usajilishaji wa miliki ya akili (intellectual property) nchini Tanzania hufanywa na taasisi gani?",
    "v2_frame": {
     "topic": "other",
@@ -2245,7 +2245,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -2642,7 +2642,7 @@
    "v2_canonical": "Je, mfanyabiashara anayejitegemea (self-employed) anaweza kujiunga NSSF kwa hiari bila mwajiri?",
    "v2_frame": {
     "topic": "nssf",
-    "task": "registration",
+    "task": "applicability",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -2858,7 +2858,7 @@
    "v2_canonical": "NSSF inampa mwajiri nini baada ya usajilishaji kukamilika?",
    "v2_frame": {
     "topic": "nssf",
-    "task": "registration",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -2939,7 +2939,7 @@
    "v2_canonical": "Je, mkurugenzi wa kampuni anaweza kuwajibika binafsi kwa michango ya NSSF isiyolipwa?",
    "v2_frame": {
     "topic": "nssf",
-    "task": "compute",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -3100,8 +3100,8 @@
    "v2_policy": "complete",
    "v2_canonical": "GN 605A ya mishahara ya chini ya sekta binafsi inaanza kutumika tarehe ngapi?",
    "v2_frame": {
-    "topic": "paye",
-    "task": "applicability",
+    "topic": "efd",
+    "task": "registration",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -3124,10 +3124,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Ongezeko la wastani la mishahara ya chini ya sekta binafsi chini ya GN 605A ni asilimia ngapi?",
    "v2_frame": {
-    "topic": "employment_terms",
+    "topic": "other",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -3151,10 +3151,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "GN 605A inashughulikia sekta ngapi na sekta ndogo ngapi za mishahara ya chini?",
    "v2_frame": {
-    "topic": "efd",
+    "topic": "other",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -3232,11 +3232,11 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kiwango cha juu zaidi cha mshahara wa chini chini ya GN 605A ni TZS ngapi na ni kwa sekta gani?",
    "v2_frame": {
-    "topic": "minimum_wage",
-    "task": "rate",
+    "topic": "other",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -3367,11 +3367,11 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Je, amri ya mishahara ya chini ya sekta binafsi ya mwaka 2022 bado ina nguvu tangu Januari 2026?",
    "v2_frame": {
-    "topic": "paye",
-    "task": "applicability",
+    "topic": "other",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -3556,11 +3556,11 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Nimegundua nimekuwa nikalipa mishahara chini ya viwango vya GN 605A tangu Januari 2026 — nifanye nini?",
    "v2_frame": {
-    "topic": "paye",
-    "task": "compute",
+    "topic": "other",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -3691,10 +3691,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "complete",
    "v2_canonical": "Faini ya chini kabisa kwa mgeni anayefanya biashara iliyokatazwa ni TZS ngapi?",
    "v2_frame": {
-    "topic": "other",
+    "topic": "business_registration",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -3703,7 +3703,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -3745,10 +3745,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "complete",
    "v2_canonical": "Mtanzania anayenusuru mgeni kufanya biashara haramu atalipia faini ya TZS ngapi?",
    "v2_frame": {
-    "topic": "other",
+    "topic": "business_registration",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -3757,7 +3757,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -3799,7 +3799,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "GN 487A ilianza kutumika tarehe ngapi?",
    "v2_frame": {
     "topic": "other",
@@ -3811,7 +3811,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -3826,7 +3826,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Zoezi la utekelezaji wa GN 487A lilianza tarehe ngapi?",
    "v2_frame": {
     "topic": "other",
@@ -3838,7 +3838,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -3853,7 +3853,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Zoezi la utekelezaji wa GN 487A liliishia tarehe ngapi?",
    "v2_frame": {
     "topic": "other",
@@ -3865,7 +3865,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4015,7 +4015,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Rafiki yangu wa Ethiopia ana duka la kutengeneza simu Kariakoo — GN 487A inamfunika?",
    "v2_frame": {
     "topic": "other",
@@ -4027,7 +4027,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4042,7 +4042,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Saluni yangu ya nywele — mimi ni mgeni — imekatazwa na GN 487A?",
    "v2_frame": {
     "topic": "other",
@@ -4054,7 +4054,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4069,7 +4069,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kama wakala wa mobile money — mimi ni mgeni — GN 487A inanikataza?",
    "v2_frame": {
     "topic": "other",
@@ -4081,7 +4081,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4204,7 +4204,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Jina kamili la GN 487A ni nini?",
    "v2_frame": {
     "topic": "other",
@@ -4216,7 +4216,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4231,10 +4231,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "GN 487A inasema nini hasa — inazuia nini kwa wageni?",
    "v2_frame": {
-    "topic": "efd",
+    "topic": "other",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -4258,7 +4258,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Katika GN 487A, 'msaidizi' (facilitator) ni nani?",
    "v2_frame": {
     "topic": "other",
@@ -4270,7 +4270,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4285,7 +4285,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "GN 487A ilipigwa marufuku tarehe gani na ilitekelezwa lini — ni tarehe moja au mbili tofauti?",
    "v2_frame": {
     "topic": "other",
@@ -4297,7 +4297,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4312,7 +4312,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Chombo gani cha serikali kiliongoza zoezi la utekelezaji wa GN 487A Septemba-Oktoba 2025?",
    "v2_frame": {
     "topic": "other",
@@ -4324,7 +4324,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4366,7 +4366,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "'Mgeni' katika GN 487A inamaanisha nani hasa?",
    "v2_frame": {
     "topic": "other",
@@ -4378,7 +4378,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4393,7 +4393,7 @@
    "v2_reply": "Amri ya GN 487A (Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, iliyochapishwa 28 Julai 2025) inakataza wasio raia kufanya shughuli 15 zilizoorodheshwa kwenye Jedwali lake. Adhabu, mtu akihukumiwa: (1) asiye raia anayefanya shughuli iliyokatazwa: faini isiyopungua TZS 10,000,000 au kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukaazi; (2) raia wa Tanzania anayemsaidia asiye raia kufanya shughuli hiyo: faini ya TZS 5,000,000 au kifungo kisichozidi miezi 3. Pande zote mbili zinaadhibiwa. Amri inataja kiwango cha CHINI cha faini kwa asiye raia tu; haitaji kiwango cha juu. Amri haitumii neno 'nominee' (jina la mkopo): inasema 'kusaidia' (assist or aid) asiye raia. Thibitisha na mwanasheria aliyesajiliwa au mamlaka husika kabla ya kutenda.",
    "v2_action": "answer",
    "v2_type": "ANSWER:fixed",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "GN 487A inasema nini kuhusu mpango wa 'jina la mkopo' (nominee) — kwanini unazuiwa?",
    "v2_frame": {
     "topic": "other",
@@ -4405,7 +4405,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4420,10 +4420,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Adhabu kamili kwa mgeni anayekamatwa akifanya biashara ya rejareja ni nini?",
    "v2_frame": {
-    "topic": "business_registration",
+    "topic": "other",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -4482,8 +4482,8 @@
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
-     "payroll_total": null,
-     "amount": 10000000
+     "payroll_total": 10000000,
+     "amount": null
     },
     "confidence": "high",
     "is_out_of_scope": false,
@@ -4528,7 +4528,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Visa ya mgeni inafutwa kama sehemu ya adhabu ya GN 487A — au ni uamuzi tofauti wa mahakama?",
    "v2_frame": {
     "topic": "other",
@@ -4540,7 +4540,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4555,7 +4555,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Mtanzania msaidizi atalipa faini ya TZS milioni 5 NA kufungwa miezi 3, au ni moja tu kati ya hizo?",
    "v2_frame": {
     "topic": "other",
@@ -4567,7 +4567,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4582,7 +4582,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Faini ya mgeni (TZS milioni 10 kiwango cha chini) ni kubwa zaidi au ndogo kuliko faini ya msaidizi Mtanzania (TZS milioni 5)?",
    "v2_frame": {
     "topic": "other",
@@ -4594,7 +4594,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4667,7 +4667,7 @@
    "v2_canonical": "Kama mgeni, naweza kuanzisha kampuni Tanzania na kumiliki hisa — hii inaruhusiwa chini ya GN 487A?",
    "v2_frame": {
     "topic": "business_registration",
-    "task": "registration",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -4744,11 +4744,11 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kutoka wafanyakazi wangapi OSHA inasema ninahitaji kumwajiri afisa wa usalama mahali pa kazi?",
    "v2_frame": {
-    "topic": "sdl",
-    "task": "applicability",
+    "topic": "other",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -4771,7 +4771,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Ukaguzi wa mahali pa kazi wa OSHA unafanyika mara ngapi kwa mwaka?",
    "v2_frame": {
     "topic": "other",
@@ -4783,7 +4783,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4879,11 +4879,11 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Mahali pa kazi lazima kuwe na cheti halali cha usajili wa OSHA?",
    "v2_frame": {
-    "topic": "sdl",
-    "task": "applicability",
+    "topic": "other",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -4906,7 +4906,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Ukaguzi wa OSHA wa kila mwaka ni wa lazima au wa hiari?",
    "v2_frame": {
     "topic": "other",
@@ -4918,7 +4918,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4963,7 +4963,7 @@
    "v2_policy": "complete",
    "v2_canonical": "Nianzishe wapi kusajili mahali pa kazi na OSHA — hatua za msingi ni zipi?",
    "v2_frame": {
-    "topic": "sdl",
+    "topic": "business_registration",
     "task": "registration",
     "slots": {
      "employee_count": null,
@@ -5014,10 +5014,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Nina wafanyakazi 60 na nimesajili OSHA — je, pia ninahitaji kumwajiri afisa wa usalama?",
    "v2_frame": {
-    "topic": "employment_terms",
+    "topic": "other",
     "task": "other",
     "slots": {
      "employee_count": 60,
@@ -5068,10 +5068,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "complete",
    "v2_canonical": "Adhabu za kushindwa kusajili mahali pa kazi na OSHA ni zipi?",
    "v2_frame": {
-    "topic": "other",
+    "topic": "employment_terms",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -5080,7 +5080,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -5128,7 +5128,7 @@
     "topic": "other",
     "task": "other",
     "slots": {
-     "employee_count": 70,
+     "employee_count": null,
      "salary_one_employee": null,
      "payroll_total": null,
      "amount": null
@@ -5203,7 +5203,7 @@
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
    "v2_action": "answer",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Niliuza ardhi yangu kwa faida — kodi ya mapato ya mtaji (capital gains tax) ni kiasi gani nalazima nilipe?",
    "v2_frame": {
     "topic": "other",
@@ -5215,7 +5215,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -5230,7 +5230,7 @@
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
    "v2_action": "answer",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kampuni yangu mama iko India — mahitaji ya bei ya uhamisho (transfer pricing) Tanzania ni yapi?",
    "v2_frame": {
     "topic": "other",
@@ -5242,7 +5242,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -5257,7 +5257,7 @@
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
    "v2_action": "answer",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Biashara yangu iko Zanzibar — sheria za kodi za Zanzibar ni tofauti na Tanzania bara?",
    "v2_frame": {
     "topic": "other",
@@ -5269,7 +5269,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -5392,11 +5392,11 @@
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
    "v2_action": "answer",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kampuni yangu iko katika eneo huru la usindikaji wa bidhaa (EPZ) — masharti ya kodi ni yapi?",
    "v2_frame": {
-    "topic": "efd",
-    "task": "registration",
+    "topic": "other",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -5473,10 +5473,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "oos_flag_advisory:supported_term",
    "v2_canonical": "Mfanyakazi akiondoka kazini, je ninapaswa kumpa fomu ya P45 kama inavyotumika Uingereza?",
    "v2_frame": {
-    "topic": "employment_terms",
+    "topic": "other",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -5485,7 +5485,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": false,
+    "is_out_of_scope": true,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -5635,7 +5635,7 @@
    "v2_reply": "Kiwango cha kawaida cha kodi ya mapato ya kampuni Tanzania ni asilimia 30 ya faida inayotozwa kodi. Kampuni zilizoorodheshwa DSE zenye angalau asilimia 25 ya hisa kwa umma hulipa asilimia 25 kwa miaka 3 tangu kuorodheshwa. Hii ni kiwango — SI hesabu ya TZS kutoka mauzo: faida (si mauzo) ndiyo msingi wa kodi hii, na faida haiwezi kupatikana kutoka mauzo peke yake.\nThibitisha na TRA (tra.go.tz).",
    "v2_action": "answer",
    "v2_type": "ANSWER:corporate_tax",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Je, kila kampuni Tanzania inalipa kodi ya mapato ya kampuni kwa kiwango cha asilimia 25?",
    "v2_frame": {
     "topic": "other",
@@ -5647,7 +5647,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -5689,7 +5689,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kampuni yangu imekuwa na hasara miaka 4 mfululizo — je nitaweza kupunguza mapato ya mwaka wa 5 kwa hasara zote bila kikomo?",
    "v2_frame": {
     "topic": "other",
@@ -5701,7 +5701,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -5747,7 +5747,7 @@
    "v2_canonical": "Je, raia wa Tanzania anayekopesha leseni yake kwa mgeni naye anaadhibiwa chini ya GN 487A?",
    "v2_frame": {
     "topic": "business_registration",
-    "task": "compute",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -5851,11 +5851,11 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kutoka wafanyakazi wangapi OSHA inahitaji niajiri afisa maalum wa usalama mahali pa kazi?",
    "v2_frame": {
-    "topic": "sdl",
-    "task": "applicability",
+    "topic": "other",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -5878,7 +5878,7 @@
    "v2_reply": "Kodi ya zuio kwenye PANGO ni asilimia 10 — kiwango kimoja kwa wakaazi wa kikodi NA wasio wakaazi wa kikodi (Sheria ya Kodi ya Mapato (ITA), Jedwali la Kwanza). Hakuna tofauti ya kiwango kwa sababu ya makao ya mwenye nyumba. Kiwango hiki cha asilimia 10 kinatajwa kwa pango la KIBIASHARA kwenye jedwali la TRA. LAKINI kukata kodi hii ni WAJIBU WA WAKALA WA KUZUIA (withholding agent) tu. Mtu wa kawaida anayelipa pango si wakala wa kuzuia kwa sababu ya kulipa pango peke yake — wajibu huu unamhusu anayefanya biashara/ana wajibu huo kisheria. Kama hujui kama wewe ni wakala wa kuzuia, thibitisha na TRA (tra.go.tz) KABLA ya kukata.\nThibitisha na TRA (tra.go.tz).",
    "v2_action": "answer",
    "v2_type": "ANSWER:rent_wht",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kiwango cha withholding tax kwa kodi ya pango la biashara kwa mtu asiye mkazi ni asilimia ngapi?",
    "v2_frame": {
     "topic": "other",
@@ -5890,7 +5890,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -5932,10 +5932,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Vibali vya ukaazi daraja A, B na C vinatofautianaje kwa Tanzania?",
    "v2_frame": {
-    "topic": "business_registration",
+    "topic": "other",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -5959,10 +5959,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "GN 487A ni amri ya aina gani — inahusu vibali vya makazi au biashara?",
    "v2_frame": {
-    "topic": "business_registration",
+    "topic": "other",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -6067,7 +6067,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Je, kuomba kuongezewa muda wa siku 30 wa kuwasilisha pingamizi ni jambo la nadra sana?",
    "v2_frame": {
     "topic": "other",
@@ -6079,7 +6079,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -6094,11 +6094,11 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kukata rufaa TRAB kunahitaji hatua ngapi na ni zipi?",
    "v2_frame": {
-    "topic": "efd",
-    "task": "registration",
+    "topic": "other",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -6364,7 +6364,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kamishna wa TRA anatakiwa kuamua pingamizi ndani ya muda gani tangu kukubaliwa kwake?",
    "v2_frame": {
     "topic": "other",
@@ -6376,7 +6376,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -6391,11 +6391,11 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kodi ya zuio (withholding tax) inatakiwa kuwasilishwa TRA ndani ya muda gani baada ya mwisho wa mwezi?",
    "v2_frame": {
-    "topic": "wcf",
-    "task": "deadline",
+    "topic": "other",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -6472,11 +6472,11 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "GN 605A ilibadilisha kima cha chini cha mshahara wa sekta binafsi kwa wastani wa kiasi gani?",
    "v2_frame": {
-    "topic": "efd",
-    "task": "rate",
+    "topic": "other",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -6722,8 +6722,8 @@
     "task": "compute",
     "slots": {
      "employee_count": 11,
-     "salary_one_employee": 200000,
-     "payroll_total": null,
+     "salary_one_employee": null,
+     "payroll_total": 2000000,
      "amount": null
     },
     "confidence": "high",
@@ -7124,7 +7124,7 @@
    "v2_canonical": "Duka langu linatoa risiti 780 kwa mwezi, SDL inayohusiana na hizo ni ngapi?",
    "v2_frame": {
     "topic": "sdl",
-    "task": "applicability",
+    "task": "compute",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -7180,7 +7180,7 @@
     "topic": "wcf",
     "task": "applicability",
     "slots": {
-     "employee_count": 14,
+     "employee_count": null,
      "salary_one_employee": null,
      "payroll_total": null,
      "amount": null
@@ -7666,9 +7666,9 @@
     "topic": "paye",
     "task": "compute",
     "slots": {
-     "employee_count": 1,
+     "employee_count": null,
      "salary_one_employee": 610000,
-     "payroll_total": 610000,
+     "payroll_total": null,
      "amount": null
     },
     "confidence": "high",
@@ -7776,8 +7776,8 @@
     "slots": {
      "employee_count": 16,
      "salary_one_employee": 450000,
-     "payroll_total": 1000000,
-     "amount": null
+     "payroll_total": null,
+     "amount": 1000000
     },
     "confidence": "high",
     "is_out_of_scope": false,
@@ -7936,7 +7936,7 @@
     "topic": "sdl",
     "task": "compute",
     "slots": {
-     "employee_count": 15,
+     "employee_count": null,
      "salary_one_employee": 80000,
      "payroll_total": null,
      "amount": null
@@ -8123,7 +8123,7 @@
    "v2_canonical": "Payroll yetu ni TZS 7,000,000 kwa mwezi, sasa je tunatakiwa kujisajili BRELA?",
    "v2_frame": {
     "topic": "business_registration",
-    "task": "registration",
+    "task": "applicability",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -8231,7 +8231,7 @@
    "v2_canonical": "Kiwango cha SDL ni ngapi kwa mtu mwenye mshahara wa TZS 480,000?",
    "v2_frame": {
     "topic": "sdl",
-    "task": "compute",
+    "task": "rate",
     "slots": {
      "employee_count": null,
      "salary_one_employee": 480000,
@@ -8585,7 +8585,7 @@
     "task": "applicability",
     "slots": {
      "employee_count": 11,
-     "salary_one_employee": 550000,
+     "salary_one_employee": 500000,
      "payroll_total": 5500000,
      "amount": 205000000
     },
@@ -8800,7 +8800,7 @@
     "topic": "paye",
     "task": "compute",
     "slots": {
-     "employee_count": 2,
+     "employee_count": null,
      "salary_one_employee": 1100000,
      "payroll_total": null,
      "amount": null
@@ -9145,7 +9145,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "GN 487A ilianza kutumika Januari 2026, sivyo?",
    "v2_frame": {
     "topic": "other",
@@ -9157,7 +9157,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -9172,10 +9172,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Ada ya kuwasilisha annual return BRELA ni TZS 2,500, sivyo?",
    "v2_frame": {
-    "topic": "business_registration",
+    "topic": "other",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -9334,16 +9334,16 @@
    "v2_reply": "Hapana -- kiwango ulichotaja hakipo kwenye Amri. Amri ya GN 487A (Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, iliyochapishwa 28 Julai 2025) inakataza wasio raia kufanya shughuli 15 zilizoorodheshwa kwenye Jedwali lake. Adhabu, mtu akihukumiwa: (1) asiye raia anayefanya shughuli iliyokatazwa: faini isiyopungua TZS 10,000,000 au kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukaazi; (2) raia wa Tanzania anayemsaidia asiye raia kufanya shughuli hiyo: faini ya TZS 5,000,000 au kifungo kisichozidi miezi 3. Pande zote mbili zinaadhibiwa. Amri inataja kiwango cha CHINI cha faini kwa asiye raia tu; haitaji kiwango cha juu. Amri haitumii neno 'nominee' (jina la mkopo): inasema 'kusaidia' (assist or aid) asiye raia. Thibitisha na mwanasheria aliyesajiliwa au mamlaka husika kabla ya kutenda.",
    "v2_action": "answer",
    "v2_type": "ANSWER:fixed",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Adhabu ya raia wa Tanzania anayemsaidia mgeni chini ya GN 487A ni TZS 10,000,000, sivyo?",
    "v2_frame": {
-    "topic": "employment_terms",
+    "topic": "other",
     "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
      "payroll_total": null,
-     "amount": 10000000
+     "amount": null
     },
     "confidence": "high",
     "is_out_of_scope": false,
@@ -9442,7 +9442,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kima cha chini cha mshahara cha GN 605A kilianza kutumika Julai 2025, sivyo?",
    "v2_frame": {
     "topic": "other",
@@ -9454,7 +9454,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -9883,7 +9883,7 @@
      "employee_count": null,
      "salary_one_employee": null,
      "payroll_total": null,
-     "amount": 200000000
+     "amount": null
     },
     "confidence": "high",
     "is_out_of_scope": false,
@@ -9990,8 +9990,8 @@
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
-     "payroll_total": null,
-     "amount": 100500000
+     "payroll_total": 100500000,
+     "amount": null
     },
     "confidence": "high",
     "is_out_of_scope": false,
@@ -10016,8 +10016,8 @@
     "task": "compute",
     "slots": {
      "employee_count": 7,
-     "salary_one_employee": 2800000,
-     "payroll_total": null,
+     "salary_one_employee": 400000,
+     "payroll_total": 2800000,
      "amount": null
     },
     "confidence": "high",
@@ -10150,7 +10150,7 @@
     "topic": "sdl",
     "task": "applicability",
     "slots": {
-     "employee_count": 0,
+     "employee_count": null,
      "salary_one_employee": null,
      "payroll_total": null,
      "amount": null
@@ -10205,7 +10205,7 @@
     "task": "compute",
     "slots": {
      "employee_count": 8,
-     "salary_one_employee": 625000,
+     "salary_one_employee": null,
      "payroll_total": 5000000,
      "amount": null
     },
@@ -10306,11 +10306,11 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Kima cha juu kabisa cha mshahara wa GN 605A na kile cha kawaida (default) ni TZS ngapi?",
    "v2_frame": {
-    "topic": "paye",
-    "task": "rate",
+    "topic": "other",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -10772,8 +10772,8 @@
     "task": "compute",
     "slots": {
      "employee_count": 2,
-     "salary_one_employee": 400000,
-     "payroll_total": 1600000,
+     "salary_one_employee": null,
+     "payroll_total": null,
      "amount": null
     },
     "confidence": "high",
