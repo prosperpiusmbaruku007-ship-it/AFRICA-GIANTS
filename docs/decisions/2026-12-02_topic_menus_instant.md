@@ -1,0 +1,33 @@
+# 2026-12-02 — Numbered topic menus: model-free, and instant-send as a NARROW extension of the 2026-12-01 amendment
+
+**Decided by the founder, 2026-12-02. Recorded at their instruction (not a quiet edit).**
+
+## What
+A short continuation opener ("na NSSF je?", "vipi kuhusu PAYE?", "na SDL?") with **no pending question and no session context** and exactly one menu topic gets ONE fixed menu, before the model is called:
+
+```
+Ungependa kujua nini kuhusu NSSF?
+1) Kiwango cha mchango
+2) Tarehe ya mwisho ya kulipa
+3) Adhabu ya kuchelewa kulipa
+Jibu kwa namba (1, 2 au 3).
+```
+
+Topics: NSSF, PAYE, SDL, WCF (`chike/clarification.py: TOPIC_MENUS`). The reply `1`/`2`/`3` (also `2)` or `chaguo 2`) fills it through the pending slot, with no model call, and asks the existing path a fixed question. **With session context the same opener stays a follow-up.** A reply that is not a choice clears the menu and is understood normally. Rule code: `chike/core_v2/policy.py` (`continuation_opener_topic`, `menu_decision`), `chike/core_v2/pipeline.py` (2c and the menu-reply branch).
+
+## Why not NOT_UNDERSTOOD
+The topic is known; asking "what did you mean?" throws that away, and answering through the fact path guesses which of several things the person meant. A menu asks the one question that is missing (CP4: `core_031`, "na NSSF je?" with no context, was answered through the fact path in runs 6-9).
+
+## The instant-send extension (what it widens, and its limits)
+**FROM:** every v2 menu would be held for review. **TO:** a menu is sent at once when it is **exactly** one of the four strings in `INSTANT_CLARIFICATION_PAIRS` on **exactly** the route `v2:topic_menu`, with `model_calls == 0` (an explicit int, not None, not bool) and `guards` an explicit empty list. Dual-file copy in `chike-whatsapp/handler_core.py` (`V2_TOPIC_MENUS`), equality tested.
+
+- **Choices are sourced only from CONFIRMED locked facts of the topic.** Each choice carries its fact key; the test re-derives, on every run, that the key exists, is CONFIRMED and starts with the topic. WCF's rate fact is only PARTIAL, so the WCF menu offers registration, accident reporting and where to pay.
+- **A menu asserts no figure.** The labels name subjects; the answer to a choice goes through the existing engines or fact path and is held like any other reply.
+- **Each limb is a separate refusal** in `instant_clarification_verdict` and each is planted (`scratch/plants_menu_instant.py`): wrong route, a fact path, a model call, an unknown count, a bool count, a guard, unknown guards, a sentence appended, a changed menu, the flag off, the handler copy drifting, a menu built from a non-CONFIRMED fact.
+- **Adding a menu or a choice is a change to this amendment, not a code change.** Live only for a sender on `CORE_V2_SENDERS`; the flag `INSTANT_CLARIFY` and its parsed `/health` value apply unchanged.
+
+## Also decided the same day
+- `core_031`'s expectation gains CLARIFY (that row only). The jsonl was edited by hand on that single line: regenerating the suite changed 108 rows (the variant generator is not deterministic), which would have replaced the suite under measurement. `build_suite.py` carries the same one-row rule.
+- A follow-up flag with no earlier turn and no named topic asks (NOT_UNDERSTOOD): approved.
+- Stop tuning few-shot wording to chase the suite score (it swung 273-293 on wording alone). Two bars, kept separate: **CP5 (test phone only)**: suite >= 287/321, 0 no-context fragment or follow-up reaching the fact path, gate 400/400 identical, out-of-scope unchanged. **Switch for real participants (later)**: >= 293/321 + the founder hold-out scored once + the UNDERSTAND LoRA adapter trained (data from the suite generator and fact base, never the hold-out) + stable results across two runs.
+- CP4 run 10 (final): suite 292/321 as run (293 with the `core_031` expectation), gate 400/400 identical, out-of-scope unchanged, 0 unrelated answers.
