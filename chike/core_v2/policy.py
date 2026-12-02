@@ -7,6 +7,7 @@ OOS SAFETY (founder, 2026-12-02): a frame that says out-of-scope is honoured ONL
 """
 import re
 
+from chike import routing
 from chike import classification as K      # REFUSAL_TEXT: the approved polite out-of-scope reply (v1's), so v2 never carries a second copy
 from chike import clarification as C
 
@@ -40,6 +41,17 @@ def mentions_supported_term(text):
 def mentions_specific_term(text):
     """A supported term that is NOT one of the generic tax words. Used ONLY by the out-of-scope frame rule's escape."""
     return bool(_SUPPORTED_SPECIFIC.search(text or ""))
+
+
+def router_owns(text):
+    """True when the EXISTING deterministic router recognises the message as an engine / fixed-statement topic (routing.detect_intent != 'none'). Such a message is in scope whatever words it uses.
+    ADDED 2026-12-02 after CP4 run 12: the narrow-term rule refused 'kodi ya makadirio kwa mauzo ya milioni 20...' (presumptive tax: only generic words plus 'makadirio', which is not a listed term) --
+    an in-scope question with its own engine. Measured (eval/results/oos_router_escape_option_2026_12_02.json): rescues exactly those 3 suite turns + 1 gate row + 16 training questions; owns 0 of the
+    out-of-scope rows that use only generic words (0/13 orthographic, 0/6 prelim, 0/6 expected gate refusals, 0/61 authored out-of-corpus). Never raises: an error means 'not owned' (refuse is the rule's default)."""
+    try:
+        return routing.detect_intent(text or "") != "none"
+    except Exception:                                                # noqa: BLE001
+        return False
 
 
 # OUT-OF-SCOPE GATE (founder, 2026-12-02, after the hold-out: 5 of 41 replies were out-of-scope leaks with INVENTED figures -- Kenya's PAYE, a USD rate, football prices -- because the model's flag was advisory
@@ -203,7 +215,7 @@ def decide(frame, merged_slots, text, violations, session, context=True, current
     #    term (a supported term still proceeds: that conjunction is what keeps the 84/400 from coming back; measured: 20 flagged gate frames, 18 name a supported term). A LOW-confidence flag with no supported
     #    term still asks ONE question (the cheap direction), and a flag WITH a supported term proceeds to the existing path as before.
     if frame.get("is_out_of_scope"):
-        if mentions_specific_term(text):                      # a SPECIFIC supported term proceeds; a generic tax word (kodi, ushuru...) alone does not (see GENERIC_TAX_WORDS)
+        if mentions_specific_term(text) or router_owns(text):   # a SPECIFIC term, or a topic the router already owns, proceeds; a generic tax word (kodi, ushuru...) alone does not (see GENERIC_TAX_WORDS)
             return {"action": "answer", "reply": None, "route": None, "pending": None, "why": "oos_flag_advisory:supported_term"}
         if conf != OOS_CONFIDENCE_FLOOR:
             return {"action": "topic_clarify", "reply": C.V2_TOPIC_CLARIFY, "route": C.V2_ROUTE_TOPIC_CLARIFY, "pending": None, "why": "oos_flag_low_confidence_asks"}

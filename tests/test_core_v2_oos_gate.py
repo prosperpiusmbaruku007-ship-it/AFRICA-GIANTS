@@ -221,3 +221,51 @@ def test_every_OTHER_use_of_the_supported_list_is_unchanged_generic_words_still_
     assert not policy.is_bare_fragment("kodi"), "the bare-fragment rule still treats 'kodi' as a supported term"
     d = _decide("mbona kodi ni kubwa, sielewi", meta_intent="repair", conf="high")
     assert d["action"] != "repair", "a meta intent that names a (generic) supported term is still a question, as before"
+
+
+# ---- the router-owns escape (CP4 run 12: the narrow-term rule refused a presumptive-tax question) ----
+
+PRESUMPTIVE = ["kodi ya makadirio kwa mauzo ya milioni 20 kwa mwaka ni ngapi?", "kodi ya makadirio kwa mauzo ya milioni 20 kwa mwaka ni how much?", "kodi ya makadirio kwa mauzo ya milioni 20 kwa mwaka ni ngpi?"]
+
+
+@pytest.mark.parametrize("text", PRESUMPTIVE)
+def test_a_presumptive_tax_question_with_only_generic_words_is_NOT_refused_when_flagged_because_the_router_owns_it(text):
+    assert policy.mentions_supported_term(text) and not policy.mentions_specific_term(text), "the shape of the regression: generic words only"
+    assert policy.router_owns(text)
+    d = _decide(text, is_out_of_scope=True, conf="high")
+    assert d["action"] == "answer" and d["why"] == "oos_flag_advisory:supported_term"
+
+
+@pytest.mark.parametrize("text", ["Kodi ya madini kwa mchimbaji mdogo ni kiasi gani?", "Ushuru wa forodha kwa mzigo kutoka Dubai ni asilimia ngapi?", "Ushuru wa stempu kwa hati ya nyumba ni kiasi gani?",
+                                  "Nimeuza kiwanja changu kwa faida, nalipa kodi gani?"])
+def test_the_router_does_not_own_the_out_of_scope_questions_that_use_generic_words(text):
+    assert not policy.router_owns(text)
+    assert _decide(text, is_out_of_scope=True, conf="high")["action"] == "oos"
+
+
+@pytest.mark.parametrize("text", ["PAYE ya mshahara wa 800000 ni ngapi?", "Nina wafanyakazi 12, SDL inanihusu?", "NSSF ya mshahara wa 1200000 ni shingapi?"])
+def test_the_router_owns_engine_questions(text):
+    assert policy.router_owns(text)
+
+
+def test_a_router_error_means_not_owned_so_the_default_stays_refuse(monkeypatch):
+    def boom(_t):
+        raise RuntimeError("router down")
+    monkeypatch.setattr(policy.routing, "detect_intent", boom)
+    assert policy.router_owns(PRESUMPTIVE[0]) is False
+    assert _decide("Kodi ya madini kwa mchimbaji mdogo ni kiasi gani?", is_out_of_scope=True, conf="high")["action"] == "oos"
+
+
+def test_every_suite_turn_is_decided_consistently_generic_only_and_owned_proceeds_generic_only_and_unowned_refuses():
+    suite = [t["u"] for l in open(os.path.join(ROOT, "eval", "conversation", "suite_2026_12_02.jsonl"), encoding="utf-8") if l.strip() for t in json.loads(l)["turns"]]
+    owned_n = unowned_n = 0
+    for q in suite:
+        if policy.mentions_supported_term(q) and not policy.mentions_specific_term(q) and not policy.foreign_jurisdiction(q):
+            d = _decide(q, is_out_of_scope=True, conf="high")
+            if policy.router_owns(q):
+                assert d["action"] == "answer", q
+                owned_n += 1
+            else:
+                assert d["action"] == "oos", q
+                unowned_n += 1
+    assert owned_n >= 3 and unowned_n >= 1, "the loop must actually exercise both branches"
