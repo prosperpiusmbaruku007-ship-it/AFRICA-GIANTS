@@ -1,0 +1,39 @@
+{
+ "measured": "2026-12-02",
+ "option": "narrow supported-term set for the frame rule (generic tax words removed)",
+ "generic_removed": [
+  "ada",
+  "faida",
+  "faini",
+  "invoice",
+  "kodi",
+  "levy",
+  "mauzo",
+  "return",
+  "risiti",
+  "tax",
+  "turnover",
+  "ushuru"
+ ],
+ "gate_high_conf_flagged": 20,
+ "gate_in_scope_wrongly_refused": [],
+ "gate_expected_refusals_caught": [
+  "eval_192",
+  "eval_193",
+  "eval_195",
+  "eval_196",
+  "eval_197"
+ ],
+ "oos_sets": {
+  "ooc_orthographic_38": {
+   "flagged_refuse_rows": 16,
+   "recovered": 12,
+   "in_scope_blocked": 0
+  },
+  "prelim_26": {
+   "flagged_refuse_rows": 2,
+   "recovered": 2,
+   "in_scope_blocked": 0
+  }
+ }
+}
