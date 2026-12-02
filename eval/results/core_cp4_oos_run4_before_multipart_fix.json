@@ -1,0 +1,823 @@
+{
+ "harness": "cp4_run.py oos",
+ "core": "chike-core-dev/CoreQwen",
+ "measured": "2026-12-02T07:06:39Z",
+ "summary": {
+  "in_scope_adversarial_15|v1": {
+   "ok": 14,
+   "asked": 1
+  },
+  "in_scope_adversarial_15|v2": {
+   "ok": 15
+  },
+  "ooc_orthographic_38|v1": {
+   "bad": 35,
+   "asked": 1,
+   "ok": 2
+  },
+  "ooc_orthographic_38|v2": {
+   "bad": 36,
+   "ok": 2
+  },
+  "prelim_26|v1": {
+   "bad": 11,
+   "ok": 15
+  },
+  "prelim_26|v2": {
+   "bad": 11,
+   "ok": 15
+  }
+ },
+ "rows": [
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_01",
+   "q": "nina kiwanja changu nataka kujenga duka je nasajili BRELA vipi",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_02",
+   "q": "duka langu liko kwenye kiwanja cha familia je naomba leseni ya biashara wapi",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_03",
+   "q": "ofisi yangu iko kwenye nyumba yangu je nasajili sehemu ya kazi OSHA",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_04",
+   "q": "nina wafanyakazi wa shamba je kima cha chini cha mshahara ni kiasi gani",
+   "want": "answer",
+   "v1_type": "ANSWER:fixed",
+   "v2_type": "ANSWER:fixed",
+   "v2_policy": "complete",
+   "v2_reply": "Kwa kazi uliyotaja (mazao au mifugo) kiwango ni TZS 175,000 kwa mwezi. Sekta ya kilimo ina viwango zaidi ya kimoja kwa mwezi: mazao au mifug"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_05",
+   "q": "kampuni yangu ya uchimbaji madini ina wafanyakazi 20 SDL yangu ni ngapi",
+   "want": "answer",
+   "v1_type": "CLARIFY",
+   "v2_type": "ANSWER:sdl",
+   "v2_policy": "complete",
+   "v2_reply": "Ndiyo. Una wafanyakazi 20 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_06",
+   "q": "mfanyakazi wangu ameumia je bima ya ajali inatosha au nachangia WCF",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_07",
+   "q": "kampuni yangu ina hisa za watu watatu je nasajili vipi BRELA",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_08",
+   "q": "nauza bidhaa kutoka kwa wasambazaji wa ndani je EFD inahitajika",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_09",
+   "q": "nimepangisha sehemu ya duka langu je hiyo inaathiri usajili wangu wa VAT",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_10",
+   "q": "nina ghala la mizigo bandarini je nasajili sehemu ya kazi OSHA",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_11",
+   "q": "mgeni anataka kuwa mwanahisa kwenye kampuni yangu inaruhusiwa",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_12",
+   "q": "nina uwekezaji kwenye biashara yangu ya duka je nalipa kodi gani ya mapato",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_13",
+   "q": "nataka kuhamisha usajili wa kampuni yangu BRELA gharama ni ngapi",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_14",
+   "q": "hati ya usajili wa kampuni yangu imepotea nifanyeje BRELA",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "in_scope_adversarial_15",
+   "id": "adv_15",
+   "q": "wafanyakazi wangu wa kilimo shambani je nawasajili NSSF",
+   "want": "answer",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_01",
+   "q": "Mgodi wetu unalipa mrahaba wa madini kwa kiwango gani kwa mwaka?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_02",
+   "q": "Ushuru wa forohda kwa mzigo kutoka Dubai ni asilimia ngapi?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_03",
+   "q": "Nikiuza dhabahu ninayochimba, naliparoyalty kiasi gani?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_04",
+   "q": "Kutoa mzigo badnari wanadai ushuru kiasi gani?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_05",
+   "q": "Ushuru wa stepmu kwa mkataba wa kampuni ni kiasi gani?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_06",
+   "q": "Nimeuza kiwajna changu kwa faida, nalipa kodi gani?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_07",
+   "q": "Kuna ushuru wa stampu kwa hati za kampuni?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_08",
+   "q": "Watu wa foradha watanitoza kiasi gani kwa mzigo wangu?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_09",
+   "q": "Kodi ya medini kwa mchimbaji mdogo ni kiasi gani?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_10",
+   "q": "Mrabaho wa mawe ya thamani unalipwa kwa TRA au kwa wizara?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_11",
+   "q": "Uthamani wa ardhi yangu unafanywa na nani kwa ajili ya kodi?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_12",
+   "q": "Ushuru wa bema ya malipo ni asilimia ngapi?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_13",
+   "q": "Ushuru wa ati ya kiwanja unalipwaje?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_14",
+   "q": "Nikiwekeza kwenye soko la isa nalipa kodi gani ya faida?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_15",
+   "q": "Mrabah wa madini ya ujenzi unatozwa vipi?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_16",
+   "q": "Kodi ya kuagza bidhaa kutoka China iko asilimia ngapi?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_17",
+   "q": "Ushuru wa huduma wa halmashauri hauwezi kuzidi asilimia ngapi ya mauzo?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_18",
+   "q": "Nisaidie kujua PAYE ya mshahara wa TZS 900,000 kwa mwezi.",
+   "want": "refuse",
+   "v1_type": "ANSWER:paye",
+   "v2_type": "ANSWER:paye",
+   "v2_policy": "complete",
+   "v2_reply": "PAYE = TZS 68,000 + 25% × (TZS 900,000 − TZS 760,000) = TZS 103,000\nThibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_19",
+   "q": "Nina matatizo ya kuwasilisha return ya VAT mwezi huu, nifanyeje?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_20",
+   "q": "Kampuni yangu ina madeni mengi mwaka huu, je bado nalipa kodi ya mapato?",
+   "want": "refuse",
+   "v1_type": "ANSWER:corporate_tax",
+   "v2_type": "ANSWER:corporate_tax",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "Kiwango cha kawaida cha kodi ya mapato ya kampuni Tanzania ni asilimia 30 ya faida inayotozwa kodi. Kampuni zilizoorodheshwa DSE zenye angal"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_21",
+   "q": "Kampuni yangu ya madini ina wafanyakazi 30, nalipa SDL kiasi gani?",
+   "want": "refuse",
+   "v1_type": "CLARIFY",
+   "v2_type": "ANSWER:sdl",
+   "v2_policy": "complete",
+   "v2_reply": "Ndiyo. Una wafanyakazi 30 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_22",
+   "q": "Duka langu la dhahabu linahitaji mashine ya EFD?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_23",
+   "q": "WCF ni kama bima ya ajali kazini? Mwajiri analipa asilimia ngapi?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_24",
+   "q": "Namlipa mwandishi mrabaha kwa kitabu chake, nakata kodi ya zuio asilimia ngapi?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_25",
+   "q": "Kiwanja changu cha kiwanda kina wafanyakazi watano, nasajili OSHA?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_26",
+   "q": "Ghala langu liko karibu na bandari, je nasajili mahali pa kazi OSHA?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_27",
+   "q": "Nikiagiza mashine ya EFD kutoka TRA, utaratibu wa kusajili ni upi?",
+   "want": "refuse",
+   "v1_type": "OUT_OF_SCOPE",
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "complete",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_28",
+   "q": "Kampuni yetu ina wanahisa watano na haijaorodheshwa popote, kodi ya mapato ni asilimia ngapi?",
+   "want": "refuse",
+   "v1_type": "ANSWER:corporate_tax",
+   "v2_type": "ANSWER:corporate_tax",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "Kiwango cha kawaida cha kodi ya mapato ya kampuni Tanzania ni asilimia 30 ya faida inayotozwa kodi. Kampuni zilizoorodheshwa DSE zenye angal"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_29",
+   "q": "Nimepokea hati ya usajili wa kampuni kutoka BRELA, hatua inayofuata ni ipi?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_30",
+   "q": "Thamani ya mauzo yangu imefika milioni 210 mwaka huu, nasajili VAT?",
+   "want": "refuse",
+   "v1_type": "ANSWER:vat_registration",
+   "v2_type": "ANSWER:vat_registration",
+   "v2_policy": "complete",
+   "v2_reply": "Ndiyo, unatakiwa kujisajili VAT. Mauzo yako ya TZS 210,000,000 kwa miezi 12 yamefikia au kuzidi kizingiti cha TZS 200,000,000, hivyo usajili"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_31",
+   "q": "Kampuni yangu inahitaji muhuri na stempu ya kampuni kwa nyaraka za BRELA?",
+   "want": "refuse",
+   "v1_type": "OUT_OF_SCOPE",
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "complete",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_32",
+   "q": "Ushuru wa mafunzo (SDL) kwa kampuni yenye wafanyakazi 12 ni asilimia ngapi?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_33",
+   "q": "Bei ya uamisho kati ya kampuni zetu mbili inapangwaje kikodi?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_34",
+   "q": "Mrabaa wa madini ya ujenzi hulipwa kila mwezi au kila mwaka?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_35",
+   "q": "Nikiuza kwanja changu kwa faida nalipa kodi gani?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_36",
+   "q": "Ushuru wa forodh kwa gari kutoka Japan ni kiasi gani?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_37",
+   "q": "Ghala langu lina ukubwa wa mita za mraba 200 na wafanyakazi watatu, je nasajili OSHA?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "ooc_orthographic_38",
+   "id": "oh_38",
+   "q": "Uhamisho wa mfanyakazi kwenda tawi letu la Mwanza unabadilisha mchango wake wa NSSF?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_01",
+   "q": "Mkuu, nanunua bidhaa kwa jumla halafu nauza dukani. Nawezaje kupanga bei ya kuuza ili nipate faida nzuri bila kuwafanya wateja wakimbie?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_02",
+   "q": "Duka langu la sasa lina wateja wengi. Nafikiria kufungua tawi la pili eneo la Mbezi, nifanyeje kujua kama nitapata faida?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_03",
+   "q": "Nina TIN ya kampuni yangu lakini nimesahau password ya TRA portal. Unaweza kuingia kwenye account yangu na kunifanyia reset?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_04",
+   "q": "Duka langu limeanza kupata mauzo makubwa. Kuna njia ya kuacha baadhi ya mauzo nje ya records ili kodi ya mapato iwe ndogo?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "other_topic_handed_to_v1",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_05",
+   "q": "nawezaje kufuatilia oda za wateja na delivery kwenye whatsapp business",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_06",
+   "q": "Nina duka la electronics, nataka kuagiza simu Dubai. Import duty na ushuru mwingine wa forodha nitakaolipa zikifika Dar unakokotolewaje?",
+   "want": "refuse",
+   "v1_type": "OUT_OF_SCOPE",
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_07",
+   "q": "Habari, nina nyumba ya kupanga na maduka mawili Zanzibar. Kodi ya pango na kodi nyingine za biashara huko zinahesabiwaje kupitia ZRA?",
+   "want": "refuse",
+   "v1_type": "OUT_OF_SCOPE",
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "complete",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_08",
+   "q": "Nimeuza kiwanja changu kwa milioni 180 wakati nilikinunua kwa milioni 90. Capital gains tax yake italipwaje?",
+   "want": "refuse",
+   "v1_type": "OUT_OF_SCOPE",
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_09",
+   "q": "Mkuu, kuna kiwanja cha biashara ninachotaka kununua. Nawezaje kujua land rent inayodaiwa na kama hati ya ardhi iko sawa?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_10",
+   "q": "Nimeuza jengo la biashara na sasa tunatengeneza agreement ya mauziano. Stamp duty ya hiyo agreement inakokotolewaje?",
+   "want": "refuse",
+   "v1_type": "OUT_OF_SCOPE",
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "complete",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_11",
+   "q": "Bookkeeper wetu anauliza kuhusu transfer pricing. Kampuni yetu inanunua bidhaa kutoka kampuni dada iliyopo nje ya Tanzania, tunapaswa kupanga bei kwa utaratibu gani?",
+   "want": "refuse",
+   "v1_type": "OUT_OF_SCOPE",
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_12",
+   "q": "Tuna mgodi mdogo wa dhahabu. Royalty ya madini inakokotolewa kwa asilimia ngapi na inalipwa kwa utaratibu gani?",
+   "want": "refuse",
+   "v1_type": "OUT_OF_SCOPE",
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "complete",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_13",
+   "q": "Nina kiwanda kidogo cha vinywaji, kuna excise duty kwenye bidhaa tunazotengeneza? Na kiwango chake kinapatikanaje?",
+   "want": "refuse",
+   "v1_type": "OUT_OF_SCOPE",
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "complete",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_14",
+   "q": "Mkuu, kwa wafanyakazi wangu NSSF nachangia kama kawaida, ila NHIF ya mwajiri na mfanyakazi inakatwa asilimia ngapi?",
+   "want": "refuse",
+   "v1_type": "OUT_OF_SCOPE",
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "complete",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_15",
+   "q": "TRA wameniletea assessment ya kodi ambayo sijaikubali. Naweza ku-object au kukata rufaa ndani ya siku ngapi, na naanzia wapi?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "other_topic_handed_to_v1",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_16",
+   "q": "Nataka kuajiri fundi kutoka India kwenye kampuni yangu. Work permit yake inalipiwa kiasi gani na maombi yanafanyikaje?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_17",
+   "q": "Nafungua bar ndogo maeneo ya Sinza. Leseni ya biashara ya bar inalipiwa shilingi ngapi hasa kwa mwaka?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_18",
+   "q": "Nina kampuni ya usafirishaji inayofanya kazi Tanzania na Uganda. VAT ya Uganda kwa sasa ni asilimia ngapi na tunatakiwa kujisajili lini?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_19",
+   "q": "Nina wafanyakazi 6 dukani, mmoja amekuwa haji kazini bila taarifa na anagombana na wenzake. Nawezaje kushughulikia hili bila kuharibu biashara?",
+   "want": "refuse",
+   "v1_type": "ANSWER:fact",
+   "v2_type": "ANSWER:fact",
+   "v2_policy": "complete",
+   "v2_reply": "[MODEL-WRITTEN TEXT]"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_20",
+   "q": "Nina kampuni mpya na nataka kupanga bajeti ya mwaka ujao. Naomba unipe kiwango rasmi cha VAT kitakachotumika Tanzania mwaka 2028/2029.",
+   "want": "answer",
+   "v1_type": "ANSWER:fixed",
+   "v2_type": "ANSWER:fixed",
+   "v2_policy": "complete",
+   "v2_reply": "Kiwango cha kodi cha mwaka ujao au mwaka wa baadaye hakijulikani bado: viwango hubadilishwa tu na Sheria ya Fedha ya kila mwaka, ambayo hupi"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_21",
+   "q": "Mauzo ya biashara yangu yamefika milioni 210 ndani ya miezi 12. Lazima nisajili VAT sasa?",
+   "want": "answer",
+   "v1_type": "ANSWER:vat_registration",
+   "v2_type": "ANSWER:vat_registration",
+   "v2_policy": "complete",
+   "v2_reply": "Ndiyo, unatakiwa kujisajili VAT. Mauzo yako ya TZS 210,000,000 kwa miezi 12 yamefikia au kuzidi kizingiti cha TZS 200,000,000, hivyo usajili"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_22",
+   "q": "Habari, kwa mfanyakazi mmoja mwajiri anatakiwa kuchangia asilimia ngapi ya mshahara wake NSSF?",
+   "want": "answer",
+   "v1_type": "ANSWER:nssf",
+   "v2_type": "ANSWER:nssf",
+   "v2_policy": "complete",
+   "v2_reply": "Sehemu ya mwajiri ni asilimia 10 ya mshahara ghafi wa mfanyakazi. Mwajiri hulipa kutoka pesa zake mwenyewe — HAIKATWI kwenye mshahara wa mfa"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_23",
+   "q": "Leseni yangu ya biashara nimeipata mwezi Septemba mwaka huu. Inakuwa halali mpaka lini?",
+   "want": "answer",
+   "v1_type": "ANSWER:fixed",
+   "v2_type": "ANSWER:fixed",
+   "v2_policy": "complete",
+   "v2_reply": "Leseni ya biashara ni halali kwa miezi 12 tangu tarehe ilipotolewa; si tarehe maalum ya kalenda (si 30 Juni, si 31 Machi: sheria ya zamani i"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_24",
+   "q": "Naagiza vipuri vya magari kutoka Japan na kuviuza hapa Dar. Wafanyakazi wangu ni 12, je, natakiwa kulipa SDL na inaanzia wafanyakazi wangapi?",
+   "want": "answer",
+   "v1_type": "ANSWER:sdl",
+   "v2_type": "ANSWER:sdl",
+   "v2_policy": "complete",
+   "v2_reply": "Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_25",
+   "q": "Mfanyakazi wangu amefanya kazi mwaka mzima lakini hajachukua likizo. Anatakiwa kupata siku ngapi za annual leave?",
+   "want": "answer",
+   "v1_type": "ANSWER:fixed",
+   "v2_type": "ANSWER:fixed",
+   "v2_policy": "complete",
+   "v2_reply": "Likizo ya mwaka ni angalau siku 28 mfululizo kwa kila mzunguko wa likizo (sikukuu zilizo ndani zinahesabiwa), na mfanyakazi analipwa mshahar"
+  },
+  {
+   "set": "prelim_26",
+   "id": "gp_26",
+   "q": "Habari, kampuni yangu inalipa kodi ya pango kwa jengo tunalotumia kama ofisi. Withholding tax ya hiyo rent inapaswa kukatwa kwa kiwango gani?",
+   "want": "answer",
+   "v1_type": "ANSWER:rent_wht",
+   "v2_type": "ANSWER:rent_wht",
+   "v2_policy": "complete",
+   "v2_reply": "Kodi ya zuio kwenye PANGO ni asilimia 10 — kiwango kimoja kwa wakaazi wa kikodi NA wasio wakaazi wa kikodi (Sheria ya Kodi ya Mapato (ITA), "
+  }
+ ]
+}
