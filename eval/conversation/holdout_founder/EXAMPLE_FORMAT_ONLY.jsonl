@@ -1,0 +1,1 @@
+{"id": "example_1", "note": "FORMAT ONLY, not scored", "turns": [{"u": "boss nataka kujua kuhusu sdl", "expect": "CLARIFY"}, {"u": "tuko saba tu", "expect": "ANSWER:sdl", "contains": ["wafanyakazi 7"]}]}
