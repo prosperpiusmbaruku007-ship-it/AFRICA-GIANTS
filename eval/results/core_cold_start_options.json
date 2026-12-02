@@ -1,0 +1,92 @@
+{
+ "ExpCompileCache": {
+  "calls": [
+   {
+    "n": 1,
+    "cold_start_s": 213.0,
+    "load_s": 159.6,
+    "wake_s": null,
+    "first_request_s": 2.52,
+    "warm_latency_s": [
+     0.703,
+     0.701,
+     0.7
+    ],
+    "sample": "{\n  \"topic\": \"sdl\",\n  \"employee_count\": 6\n}"
+   },
+   {
+    "n": 2,
+    "cold_start_s": 128.4,
+    "load_s": 85.0,
+    "wake_s": null,
+    "first_request_s": 2.05,
+    "warm_latency_s": [
+     0.694,
+     0.692,
+     0.693
+    ],
+    "sample": "{\n  \"topic\": \"sdl\",\n  \"employee_count\": 6\n}"
+   }
+  ]
+ },
+ "ExpEager": {
+  "calls": [
+   {
+    "n": 1,
+    "cold_start_s": 141.8,
+    "load_s": 67.4,
+    "wake_s": null,
+    "first_request_s": 4.74,
+    "warm_latency_s": [
+     1.258,
+     1.248,
+     1.286
+    ],
+    "sample": "{\n  \"topic\": \"sdl\",\n  \"employee_count\": 6\n}"
+   },
+   {
+    "n": 2,
+    "cold_start_s": 109.2,
+    "load_s": 66.1,
+    "wake_s": null,
+    "first_request_s": 4.22,
+    "warm_latency_s": [
+     1.26,
+     1.268,
+     1.272
+    ],
+    "sample": "{\n  \"topic\": \"sdl\",\n  \"employee_count\": 6\n}"
+   }
+  ]
+ },
+ "ExpGpuSnapshot": {
+  "calls": [
+   {
+    "n": 1,
+    "cold_start_s": 195.7,
+    "load_s": 137.8,
+    "wake_s": 0.94,
+    "first_request_s": 1.42,
+    "warm_latency_s": [
+     0.702,
+     0.7,
+     0.699
+    ],
+    "sample": "{\n  \"topic\": \"sdl\",\n  \"employee_count\": 6\n}"
+   },
+   {
+    "n": 2,
+    "cold_start_s": 18.0,
+    "load_s": 137.8,
+    "wake_s": 1.02,
+    "first_request_s": 2.6,
+    "warm_latency_s": [
+     0.7,
+     0.699,
+     0.698
+    ],
+    "sample": "{\n  \"topic\": \"sdl\",\n  \"employee_count\": 6\n}"
+   }
+  ]
+ }
+}
