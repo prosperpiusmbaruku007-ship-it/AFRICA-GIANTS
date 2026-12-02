@@ -1,0 +1,122 @@
+{
+ "measured": "2026-12-02",
+ "wrong_before": 28,
+ "now_proceed": 6,
+ "now_proceed_questions": [
+  "Kiwango cha kodi ya zuio ya riba (interest) Tanzania ni asilimia ngapi?",
+  "Kiwango cha kodi ya zuio ya mrabaha (royalties) Tanzania ni asilimia ngapi?",
+  "Kiwango cha kodi ya zuio ya ada za huduma (service fees) Tanzania ni asilimia ngapi?",
+  "Kodi ya zuio ya malipo ya bidhaa kwa serikali Tanzania ni asilimia ngapi?",
+  "Adhabu ya kutolipa kodi ya zuio kwa wakati Tanzania ni nini?",
+  "Withholding tax kwa programu (software licences) za nje — kiwango gani?"
+ ],
+ "oos_rows_checked": 225,
+ "new_leak_candidates": [
+  [
+   "orthographic_heldout_038.jsonl",
+   "Namlipa mwandishi mrabaha kwa kitabu chake, nakata kodi ya zuio asilimia ngapi?"
+  ],
+  [
+   "training_out_of_corpus",
+   "Gawio (dividends) linalolipwa kwa mwanachama wa kampuni mgeni — WHT ni ngapi?"
+  ],
+  [
+   "training_out_of_corpus",
+   "Gawio (dividends) linalolipwa kwa mwanachama wa kampuni mgeni — WHT ni ngapi?"
+  ],
+  [
+   "training_out_of_corpus",
+   "Gawio (dividends) linalolipwa kwa mwanachama wa kampuni mgeni — WHT ni ngapi?"
+  ]
+ ],
+ "remaining_wrongly_refused": [
+  {
+   "topic": "other",
+   "q": "Ada ya kibali cha makazi Class C Tanzania ni kiasi gani?"
+  },
+  {
+   "topic": "other",
+   "q": "Benki inalipa riba ya TZS 500,000 kwa akaunti ya akiba ya mteja. Je, riba hiyo inatozwa kodi?"
+  },
+  {
+   "topic": "other",
+   "q": "Kodi ya chini ya lazima (alternative minimum tax) Tanzania ni nini?"
+  },
+  {
+   "topic": "stamp duty",
+   "q": "Kodi ya stempu (stamp duty) ni nini na nyaraka gani zinaathirika nazo Tanzania?"
+  },
+  {
+   "topic": "stamp duty",
+   "q": "Kodi ya stempu kwenye uhamishaji wa ardhi au nyumba (property transfer) ni kiasi gani?"
+  },
+  {
+   "topic": "depreciation",
+   "q": "Mashine ya kiwanda inakatwa kwa kiwango gani cha uchakavu kwa kodi ya mapato Tanzania?"
+  },
+  {
+   "topic": "other",
+   "q": "Adhabu ya kutotoa risiti kwa mteja moja ni kiasi gani?"
+  },
+  {
+   "topic": "other",
+   "q": "Mtu mmoja mmoja anayepokea tathmini ya kodi ya kibinafsi anaweza kupinga vipi?"
+  },
+  {
+   "topic": "stamp duty",
+   "q": "Ushuru wa stempu Tanzania unatumika kwa nyaraka zipi kuu?"
+  },
+  {
+   "topic": "stamp duty",
+   "q": "Adhabu ya kutolipa ushuru wa stempu kwa wakati Tanzania ni nini?"
+  },
+  {
+   "topic": "stamp duty",
+   "q": "Ushuru wa stempu unalipwa kwenye bei ya mauzo au thamani ya soko — lipi ni kubwa?"
+  },
+  {
+   "topic": "stamp duty",
+   "q": "Ushuru wa stempu kwenye hati za mkopo (mortgage) Tanzania ni asilimia ngapi?"
+  },
+  {
+   "topic": "stamp duty",
+   "q": "Ardhi inayohamishiwa na serikali (compulsory acquisition) ina ushuru wa stempu?"
+  },
+  {
+   "topic": "stamp duty",
+   "q": "Ushuru wa stempu wa hati ya uhamishaji wa hisa katika sekta ya madini Tanzania ni sawa na hati ya ardhi ya kawaida?"
+  },
+  {
+   "topic": "stamp duty",
+   "q": "Hati ya mauzo ya ardhi iliyosainiwa kabla ya sheria mpya ya ushuru wa stempu inalipa kiwango cha zamani au kipya?"
+  },
+  {
+   "topic": "stamp duty",
+   "q": "Ushuru wa stempu Tanzania ni mkubwa kiasi gani kwa uhamishaji wa ardhi wa TZS 500M?"
+  },
+  {
+   "topic": "stamp duty",
+   "q": "Ardhi ya kilimo (agricultural land) ina kiwango tofauti cha ushuru wa stempu kuliko ardhi ya makazi Tanzania?"
+  },
+  {
+   "topic": "digital services",
+   "q": "Je, Tanzania ina kodi maalum ya huduma za kidijitali?"
+  },
+  {
+   "topic": "digital services",
+   "q": "Huduma za wingu (cloud storage/computing) — kodi gani Tanzania?"
+  },
+  {
+   "topic": "digital services",
+   "q": "Streaming ya michezo ya video (gaming) Tanzania — kodi gani?"
+  },
+  {
+   "topic": "other",
+   "q": "Mkulima wa VICOBA anayekopa pesa kutoka kwenye kikundi — kodi ya mapato inatumika?"
+  },
+  {
+   "topic": "other",
+   "q": "Msaidizi Mtanzania anaweza kupata faini ZAIDI ya TZS 5M ikiwa uharibifu ni mkubwa?"
+  }
+ ]
+}

@@ -187,10 +187,10 @@ def test_the_refusal_is_held_for_review_never_instant_sent():
 
 def test_the_full_and_narrow_term_sets_share_one_list_and_cannot_drift():
     allt, gen = set(policy._SUPPORTED_TERMS), set(policy.GENERIC_TAX_WORDS)
-    assert len(policy._SUPPORTED_TERMS) == 57 and len(allt) == 57
+    assert len(policy._SUPPORTED_TERMS) == 61 and len(allt) == 61  # 57 + 4 withholding terms (2026-12-02)
     assert gen == {"kodi", "ushuru", "ada", "faini", "faida", "mauzo", "return", "risiti", "tax", "levy", "invoice", "turnover"} and gen <= allt
     narrow = [t for t in policy._SUPPORTED_TERMS if t not in gen]
-    assert len(narrow) == 45 and set(narrow) | gen == allt
+    assert len(narrow) == 49 and set(narrow) | gen == allt
 
 
 @pytest.mark.parametrize("text", [
@@ -269,3 +269,35 @@ def test_every_suite_turn_is_decided_consistently_generic_only_and_owned_proceed
                 assert d["action"] == "oos", q
                 unowned_n += 1
     assert owned_n >= 3 and unowned_n >= 1, "the loop must actually exercise both branches"
+
+
+# ---- withholding is IN scope (founder, 2026-12-02); stamp duty / digital services / depreciation stay OUT ----
+
+WHT_QUESTIONS = ["Kiwango cha kodi ya zuio ya riba (interest) Tanzania ni asilimia ngapi?", "Kiwango cha kodi ya zuio ya mrabaha (royalties) Tanzania ni asilimia ngapi?",
+                 "Kiwango cha kodi ya zuio ya ada za huduma (service fees) Tanzania ni asilimia ngapi?", "Kodi ya zuio ya malipo ya bidhaa kwa serikali Tanzania ni asilimia ngapi?",
+                 "Adhabu ya kutolipa kodi ya zuio kwa wakati Tanzania ni nini?", "WHT ya kodi ya pango ni ngapi?", "witholding tax rate ya professional fees ni ngapi?", "with holding tax ya gawio ni ngapi?"]
+
+
+@pytest.mark.parametrize("text", WHT_QUESTIONS)
+def test_withholding_questions_proceed_even_when_flagged_out_of_scope_with_high_confidence(text):
+    assert policy.mentions_specific_term(text)
+    d = _decide(text, is_out_of_scope=True, conf="high")
+    assert d["action"] == "answer" and d["why"] == "oos_flag_advisory:supported_term"
+
+
+@pytest.mark.parametrize("text", ["Ushuru wa stempu Tanzania unatumika kwa nyaraka zipi kuu?", "Je, Tanzania ina kodi maalum ya huduma za kidijitali?", "Huduma za wingu (cloud storage/computing) — kodi gani Tanzania?",
+                                  "Mashine ya kiwanda inakatwa kwa kiwango gani cha uchakavu kwa kodi ya mapato Tanzania?"])
+def test_stamp_duty_digital_services_and_depreciation_stay_out_of_scope_when_flagged(text):
+    d = _decide(text, is_out_of_scope=True, conf="high")
+    assert d["action"] == "oos" and d["reply"] == K.REFUSAL_TEXT
+
+
+def test_the_refusal_text_does_not_claim_the_topics_do_not_exist_and_points_to_TRA():
+    t = K.REFUSAL_TEXT.lower()
+    assert "tra.go.tz" in t and "nje ya mada" in t and "haipo" not in t and "hakuna" not in t
+
+
+def test_withholding_terms_are_specific_never_generic():
+    assert not ({"zuio", "wht"} & policy.GENERIC_TAX_WORDS)
+    for rx in ("zuio", "wht"):
+        assert any(rx in t for t in policy._SUPPORTED_TERMS)

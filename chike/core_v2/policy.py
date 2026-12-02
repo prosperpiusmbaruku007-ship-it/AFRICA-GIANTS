@@ -21,6 +21,8 @@ _SUPPORTED_TERMS = (
     r"jina\s+la\s+biashara", r"mgeni", r"wageni", r"raia",
     r"tmda", r"tfda",      # 2026-12-02: the fact base covers them (locked fact tmda_replaces_tfda, CONFIRMED, in the served index); gate row eval_212 is a premise correction about them
     r"mshahara", r"mishahara", r"mshahra", r"mfanyakazi", r"wafanyakazi", r"wafanyakayi", r"wafanyikazi", r"mwajiri", r"ajira", r"mkataba", r"likizo", r"notisi", r"fidia", r"faini", r"ada", r"risiti",
+    # 2026-12-02 (founder): WITHHOLDING is in scope (rent, services, dividends, professional fees have locked facts). Specific terms, with spelling variants; never added to GENERIC_TAX_WORDS.
+    r"zuio", r"with\s?-?holding", r"with?hold(?:ing)?", r"wht",
     r"mauzo", r"faida", r"return", r"employees?", r"payroll", r"salary", r"wages?", r"tax", r"levy", r"registration", r"invoice", r"turnover", r"gn\s*487a", r"gn\s*605a", r"kima\s+cha\s+chini",
 )
 _SUPPORTED = re.compile(r"\b(?:" + "|".join(_SUPPORTED_TERMS) + r")\b", re.IGNORECASE)
