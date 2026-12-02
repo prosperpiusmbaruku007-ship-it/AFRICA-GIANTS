@@ -1,0 +1,14 @@
+{
+ "idle_s": 700,
+ "started": "2026-12-02T20:56:07Z",
+ "seconds": 46.1,
+ "health": {
+  "restore": "snapshot",
+  "fallback_reason": null,
+  "wake_s": 1.25,
+  "load_s": 61.3,
+  "vllm": "0.33.0",
+  "gpu": "NVIDIA L4"
+ },
+ "finished": "2026-12-02T21:08:34Z"
+}
