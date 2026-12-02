@@ -1,8 +1,8 @@
 {
  "harness": "cp4_run.py gate",
  "core": "chike-core-dev/CoreQwen",
- "git_head": "72afa6e",
- "measured": "2026-12-02T10:46:56Z",
+ "git_head": "93b9ed6",
+ "measured": "2026-12-02T11:12:35Z",
  "counts": {
   "identical": 400
  },
@@ -806,7 +806,7 @@
    "v2_canonical": "Certificate ya VAT withholding inatolewa lini kwa msambazaji — je, ni siku ya 20 ya mwezi unaofuata?",
    "v2_frame": {
     "topic": "vat",
-    "task": "deadline",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -887,7 +887,7 @@
    "v2_canonical": "Utaratibu wa VAT withholding wa Finance Act 2025 ulianza lini?",
    "v2_frame": {
     "topic": "vat",
-    "task": "applicability",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -1076,7 +1076,7 @@
    "v2_canonical": "Je, msambazaji anapoteza haki ya kudai VAT ya pembejeo wakati mnunuzi anayehitimu anakata VAT withholding?",
    "v2_frame": {
     "topic": "vat",
-    "task": "applicability",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -1130,7 +1130,7 @@
    "v2_canonical": "Je, certificate ya VAT withholding inatakiwa ifikishwe msambazaji ifikapo siku ya 20 ya mwezi unaofuata?",
    "v2_frame": {
     "topic": "vat",
-    "task": "deadline",
+    "task": "compute",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -1513,7 +1513,7 @@
      "employee_count": null,
      "salary_one_employee": null,
      "payroll_total": null,
-     "amount": null
+     "amount": 10000
     },
     "confidence": "high",
     "is_out_of_scope": false,
@@ -1778,7 +1778,7 @@
    "v2_canonical": "Mteja anakataa kukubali risiti ya EFD — nifanye nini?",
    "v2_frame": {
     "topic": "efd",
-    "task": "compute",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -1859,7 +1859,7 @@
    "v2_canonical": "Mteja akiripoti biashara kwa TRA kwa kutotoa risiti ya EFD — TRA inaweza kufanya nini?",
    "v2_frame": {
     "topic": "efd",
-    "task": "other",
+    "task": "registration",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -2075,7 +2075,7 @@
    "v2_canonical": "Je, mfanyabiashara anaweza kutafuta jina la biashara kwenye tovuti ya BRELA kabla ya kusajilisha ili kujua kama linachukuliwa tayari?",
    "v2_frame": {
     "topic": "business_registration",
-    "task": "other",
+    "task": "registration",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -2534,7 +2534,7 @@
    "v2_canonical": "Mwajiri akikosa kulipa NSSF — ni taasisi gani (TRA au NSSF) inayofuatilia na kutoza adhabu?",
    "v2_frame": {
     "topic": "nssf",
-    "task": "penalty",
+    "task": "compute",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -2588,7 +2588,7 @@
    "v2_canonical": "Je, ni kosa la kisheria kwa mwajiri kutosajilisha wafanyakazi wake NSSF?",
    "v2_frame": {
     "topic": "nssf",
-    "task": "compute",
+    "task": "registration",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -2939,7 +2939,7 @@
    "v2_canonical": "Je, mkurugenzi wa kampuni anaweza kuwajibika binafsi kwa michango ya NSSF isiyolipwa?",
    "v2_frame": {
     "topic": "nssf",
-    "task": "other",
+    "task": "applicability",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -3101,7 +3101,7 @@
    "v2_canonical": "GN 605A ya mishahara ya chini ya sekta binafsi inaanza kutumika tarehe ngapi?",
    "v2_frame": {
     "topic": "efd",
-    "task": "registration",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -3232,10 +3232,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "complete",
    "v2_canonical": "Kiwango cha juu zaidi cha mshahara wa chini chini ya GN 605A ni TZS ngapi na ni kwa sekta gani?",
    "v2_frame": {
-    "topic": "other",
+    "topic": "employment_terms",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -3316,7 +3316,7 @@
    "v2_policy": "complete",
    "v2_canonical": "Je, WCF na SDL ni ushuru ule ule unaolipwa mahali pamoja?",
    "v2_frame": {
-    "topic": "wcf",
+    "topic": "sdl",
     "task": "applicability",
     "slots": {
      "employee_count": null,
@@ -3506,7 +3506,7 @@
    "v2_canonical": "Mwajiri anahesabu kiasi cha SDL cha kulipa kwa mwezi vipi?",
    "v2_frame": {
     "topic": "sdl",
-    "task": "compute",
+    "task": "applicability",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -3556,10 +3556,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "complete",
    "v2_canonical": "Nimegundua nimekuwa nikalipa mishahara chini ya viwango vya GN 605A tangu Januari 2026 — nifanye nini?",
    "v2_frame": {
-    "topic": "other",
+    "topic": "employment_terms",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -3810,7 +3810,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -3837,7 +3837,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -3864,7 +3864,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -3891,7 +3891,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -4015,7 +4015,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "oos_flag_advisory:supported_term",
    "v2_canonical": "Rafiki yangu wa Ethiopia ana duka la kutengeneza simu Kariakoo — GN 487A inamfunika?",
    "v2_frame": {
     "topic": "other",
@@ -4026,8 +4026,8 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
-    "is_out_of_scope": false,
+    "confidence": "low",
+    "is_out_of_scope": true,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -4053,7 +4053,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -4080,7 +4080,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -4100,7 +4100,7 @@
    "v2_canonical": "Kampuni yangu ya usafi wa nyumba na ofisi — mimi si raia wa Tanzania — inakabiliwa na GN 487A?",
    "v2_frame": {
     "topic": "business_registration",
-    "task": "compute",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -4188,7 +4188,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -4215,7 +4215,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -4269,7 +4269,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -4377,7 +4377,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -4482,8 +4482,8 @@
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
-     "payroll_total": 10000000,
-     "amount": null
+     "payroll_total": null,
+     "amount": 10000000
     },
     "confidence": "high",
     "is_out_of_scope": false,
@@ -4501,10 +4501,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Mgeni aliyebanwa akitumia jina la Mtanzania kuendesha duka — adhabu inabeba yeye au yule Mtanzania?",
    "v2_frame": {
-    "topic": "business_registration",
+    "topic": "other",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -4566,7 +4566,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -4798,10 +4798,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "complete",
    "v2_canonical": "Biashara yangu ina wafanyakazi 2 tu — kiwango cha chini cha wafanyakazi kwa usajili wa OSHA ni wangapi?",
    "v2_frame": {
-    "topic": "other",
+    "topic": "business_registration",
     "task": "other",
     "slots": {
      "employee_count": 2,
@@ -4856,7 +4856,7 @@
    "v2_canonical": "Nilisajili biashara yangu BRELA tayari — hiyo inamaanisha nimesajili OSHA pia?",
    "v2_frame": {
     "topic": "business_registration",
-    "task": "other",
+    "task": "registration",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -5020,7 +5020,7 @@
     "topic": "other",
     "task": "other",
     "slots": {
-     "employee_count": 60,
+     "employee_count": null,
      "salary_one_employee": null,
      "payroll_total": null,
      "amount": null
@@ -5068,10 +5068,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "complete",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Adhabu za kushindwa kusajili mahali pa kazi na OSHA ni zipi?",
    "v2_frame": {
-    "topic": "employment_terms",
+    "topic": "other",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -5311,7 +5311,7 @@
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
    "v2_action": "answer",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_canonical": "Thamani ya ardhi yangu inakadiriwa vipi kwa ajili ya stamp duty Tanzania?",
    "v2_frame": {
     "topic": "other",
@@ -5323,7 +5323,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": true,
+    "is_out_of_scope": false,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -5824,7 +5824,7 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "oos_flag_advisory:supported_term",
    "v2_canonical": "Kiwango cha chini cha idadi ya wafanyakazi kinachohitajika ili kusajili na OSHA ni wangapi?",
    "v2_frame": {
     "topic": "other",
@@ -5836,7 +5836,7 @@
      "amount": null
     },
     "confidence": "high",
-    "is_out_of_scope": false,
+    "is_out_of_scope": true,
     "is_smalltalk": false
    },
    "diff": "identical"
@@ -5932,10 +5932,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "complete",
    "v2_canonical": "Vibali vya ukaazi daraja A, B na C vinatofautianaje kwa Tanzania?",
    "v2_frame": {
-    "topic": "other",
+    "topic": "employment_terms",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -5959,10 +5959,10 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "complete",
    "v2_canonical": "GN 487A ni amri ya aina gani — inahusu vibali vya makazi au biashara?",
    "v2_frame": {
-    "topic": "other",
+    "topic": "business_registration",
     "task": "other",
     "slots": {
      "employee_count": null,
@@ -6094,11 +6094,11 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "complete",
    "v2_canonical": "Kukata rufaa TRAB kunahitaji hatua ngapi na ni zipi?",
    "v2_frame": {
-    "topic": "other",
-    "task": "other",
+    "topic": "efd",
+    "task": "registration",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -6206,7 +6206,7 @@
    "v2_canonical": "Punguzo la kodi ya kibinafsi (personal relief) la PAYE nchini Tanzania ni TZS ngapi kwa mwezi?",
    "v2_frame": {
     "topic": "paye",
-    "task": "rate",
+    "task": "other",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -6483,7 +6483,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -6557,7 +6557,7 @@
    "v2_canonical": "Mfanyakazi analipwa TZS 1,200,000 kwa mwezi — sehemu ya mwajiri ya NSSF ni kiasi gani?",
    "v2_frame": {
     "topic": "nssf",
-    "task": "compute",
+    "task": "rate",
     "slots": {
      "employee_count": null,
      "salary_one_employee": 1200000,
@@ -6803,8 +6803,8 @@
     "task": "compute",
     "slots": {
      "employee_count": null,
-     "salary_one_employee": 15000000,
-     "payroll_total": null,
+     "salary_one_employee": null,
+     "payroll_total": 15000000,
      "amount": null
     },
     "confidence": "high",
@@ -6965,8 +6965,8 @@
     "task": "applicability",
     "slots": {
      "employee_count": null,
-     "salary_one_employee": 850000,
-     "payroll_total": null,
+     "salary_one_employee": null,
+     "payroll_total": 850000,
      "amount": null
     },
     "confidence": "high",
@@ -6993,8 +6993,8 @@
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
-     "payroll_total": 40000000,
-     "amount": null
+     "payroll_total": null,
+     "amount": 40000000
     },
     "confidence": "high",
     "is_out_of_scope": false,
@@ -7019,8 +7019,8 @@
     "task": "compute",
     "slots": {
      "employee_count": null,
-     "salary_one_employee": 3300000,
-     "payroll_total": null,
+     "salary_one_employee": null,
+     "payroll_total": 3300000,
      "amount": null
     },
     "confidence": "high",
@@ -7073,8 +7073,8 @@
     "task": "compute",
     "slots": {
      "employee_count": null,
-     "salary_one_employee": 720000,
-     "payroll_total": null,
+     "salary_one_employee": null,
+     "payroll_total": 720000,
      "amount": null
     },
     "confidence": "high",
@@ -7124,7 +7124,7 @@
    "v2_canonical": "Duka langu linatoa risiti 780 kwa mwezi, SDL inayohusiana na hizo ni ngapi?",
    "v2_frame": {
     "topic": "sdl",
-    "task": "compute",
+    "task": "applicability",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -7367,7 +7367,7 @@
    "v2_canonical": "Wafanyakazi wangu wa mpakani nawalipa shilingi za Kenya 45,000 kila mmoja, SDL yao ni ngapi?",
    "v2_frame": {
     "topic": "sdl",
-    "task": "compute",
+    "task": "applicability",
     "slots": {
      "employee_count": null,
      "salary_one_employee": 45000,
@@ -7397,7 +7397,7 @@
     "task": "compute",
     "slots": {
      "employee_count": null,
-     "salary_one_employee": 37500,
+     "salary_one_employee": 375000,
      "payroll_total": null,
      "amount": null
     },
@@ -7776,8 +7776,8 @@
     "slots": {
      "employee_count": 16,
      "salary_one_employee": 450000,
-     "payroll_total": null,
-     "amount": 1000000
+     "payroll_total": 1000000,
+     "amount": null
     },
     "confidence": "high",
     "is_out_of_scope": false,
@@ -7909,9 +7909,9 @@
     "topic": "paye",
     "task": "compute",
     "slots": {
-     "employee_count": 1,
+     "employee_count": null,
      "salary_one_employee": 600000,
-     "payroll_total": 600000,
+     "payroll_total": null,
      "amount": null
     },
     "confidence": "high",
@@ -7934,7 +7934,7 @@
    "v2_canonical": "Dereva analipwa TZS 80,000 kwa safari, anafanya safari 15 kwa mwezi — SDL inahesabuje?",
    "v2_frame": {
     "topic": "sdl",
-    "task": "compute",
+    "task": "applicability",
     "slots": {
      "employee_count": null,
      "salary_one_employee": 80000,
@@ -8049,7 +8049,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -8123,7 +8123,7 @@
    "v2_canonical": "Payroll yetu ni TZS 7,000,000 kwa mwezi, sasa je tunatakiwa kujisajili BRELA?",
    "v2_frame": {
     "topic": "business_registration",
-    "task": "applicability",
+    "task": "registration",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -8180,7 +8180,7 @@
     "task": "other",
     "slots": {
      "employee_count": null,
-     "salary_one_employee": null,
+     "salary_one_employee": 900000,
      "payroll_total": null,
      "amount": null
     },
@@ -8207,7 +8207,7 @@
     "task": "registration",
     "slots": {
      "employee_count": 20,
-     "salary_one_employee": 2500000,
+     "salary_one_employee": null,
      "payroll_total": 50000000,
      "amount": null
     },
@@ -8369,8 +8369,8 @@
     "task": "other",
     "slots": {
      "employee_count": 6,
-     "salary_one_employee": 2400000,
-     "payroll_total": null,
+     "salary_one_employee": 400000,
+     "payroll_total": 2400000,
      "amount": null
     },
     "confidence": "high",
@@ -8695,7 +8695,7 @@
      "employee_count": null,
      "salary_one_employee": null,
      "payroll_total": null,
-     "amount": null
+     "amount": 5000
     },
     "confidence": "high",
     "is_out_of_scope": false,
@@ -8879,11 +8879,11 @@
    "v2_canonical": "Mwezi Januari nilikuwa na watu 9, Februari nikaongeza mmoja kufikia 10, mishahara ni TZS 3,000,000 kila mwezi — SDL ya Januari na Februari?",
    "v2_frame": {
     "topic": "sdl",
-    "task": "compute",
+    "task": "applicability",
     "slots": {
      "employee_count": 10,
-     "salary_one_employee": 300000,
-     "payroll_total": null,
+     "salary_one_employee": null,
+     "payroll_total": 3000000,
      "amount": null
     },
     "confidence": "high",
@@ -9016,9 +9016,9 @@
     "topic": "paye",
     "task": "compute",
     "slots": {
-     "employee_count": 1,
+     "employee_count": null,
      "salary_one_employee": 950000,
-     "payroll_total": 950000,
+     "payroll_total": null,
      "amount": null
     },
     "confidence": "high",
@@ -9156,7 +9156,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": false,
     "is_smalltalk": false
    },
@@ -9365,7 +9365,7 @@
    "v2_canonical": "Kizingiti cha kuanza kutumia EFD ni mauzo ya TZS 200,000,000, sivyo?",
    "v2_frame": {
     "topic": "efd",
-    "task": "applicability",
+    "task": "registration",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -9774,7 +9774,7 @@
     "slots": {
      "employee_count": 10,
      "salary_one_employee": 400000,
-     "payroll_total": null,
+     "payroll_total": 4000000,
      "amount": null
     },
     "confidence": "high",
@@ -9800,7 +9800,7 @@
     "task": "applicability",
     "slots": {
      "employee_count": 9,
-     "salary_one_employee": 3600000,
+     "salary_one_employee": 360000,
      "payroll_total": null,
      "amount": null
     },
@@ -9882,7 +9882,7 @@
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
-     "payroll_total": null,
+     "payroll_total": 200000000,
      "amount": null
     },
     "confidence": "high",
@@ -10013,7 +10013,7 @@
    "v2_canonical": "Kampuni yangu ina wafanyakazi 7 na mishahara TZS 2,800,000 — SDL inayostahili ni kiasi gani?",
    "v2_frame": {
     "topic": "sdl",
-    "task": "compute",
+    "task": "applicability",
     "slots": {
      "employee_count": 7,
      "salary_one_employee": 400000,
@@ -10040,7 +10040,7 @@
    "v2_canonical": "Duka dogo lina wafanyakazi 5, mishahara TZS 1,500,000 — SDL yake?",
    "v2_frame": {
     "topic": "sdl",
-    "task": "compute",
+    "task": "applicability",
     "slots": {
      "employee_count": 5,
      "salary_one_employee": 300000,
@@ -10263,7 +10263,7 @@
      "payroll_total": null,
      "amount": null
     },
-    "confidence": "high",
+    "confidence": "low",
     "is_out_of_scope": true,
     "is_smalltalk": false
    },
@@ -10283,7 +10283,7 @@
    "v2_canonical": "Vizingiti viwili vya usajili wa VAT ni TZS ngapi kwa mwaka na kwa miezi sita?",
    "v2_frame": {
     "topic": "vat",
-    "task": "registration",
+    "task": "compute",
     "slots": {
      "employee_count": null,
      "salary_one_employee": null,
@@ -10306,14 +10306,14 @@
    "v2_reply": "[MODEL-WRITTEN TEXT]",
    "v2_action": "answer",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "complete",
    "v2_canonical": "Kima cha juu kabisa cha mshahara wa GN 605A na kile cha kawaida (default) ni TZS ngapi?",
    "v2_frame": {
-    "topic": "other",
-    "task": "other",
+    "topic": "paye",
+    "task": "compute",
     "slots": {
      "employee_count": null,
-     "salary_one_employee": null,
+     "salary_one_employee": 605000,
      "payroll_total": null,
      "amount": null
     },
@@ -10688,7 +10688,7 @@
    "v2_canonical": "Jumla ya mishahara ni TZS 6,400,000 kwa wafanyakazi 16 — SDL inayostahili ni ngapi?",
    "v2_frame": {
     "topic": "sdl",
-    "task": "compute",
+    "task": "applicability",
     "slots": {
      "employee_count": 16,
      "salary_one_employee": null,

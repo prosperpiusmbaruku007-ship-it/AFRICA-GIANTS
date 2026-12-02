@@ -91,13 +91,13 @@ FEWSHOT = [
     ([], "ulipata wapi namba yangu ya simu?", _f("other", "other", _slots(), meta="privacy")),
     ([("user", "PAYE ya mshahara wa 800000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "sikuelewi, rudia kwa urahisi", _f("other", "other", _slots(), fu=True, meta="repair")),
     ([], "hujanielewa hata kidogo", _f("other", "other", _slots(), meta="repair")),
-    # added 2026-12-02 after CP4 run 7 (authored variants, NOT the suite's wording and NOT the hold-out): a follow-up after an answer is a follow-up, not a repair; a bare fragment with no history is low-confidence 'other'
-    ([("user", "PAYE ya mshahara wa 950000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "kwa nini iko hivyo?", _f("paye", "other", _slots(salary_one_employee=950000), fu=True)),
-    ([("user", "Nina wafanyakazi 12, SDL inanihusu?"), ("assistant", ANSWER_PLACEHOLDER)], "na ile ya NSSF je?", _f("nssf", "rate", _slots(), fu=True)),
-    ([("user", "PAYE ya mshahara wa 950000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "vipi hiyo nyingine?", _f("paye", "other", _slots(salary_one_employee=950000), fu=True)),
-    ([], "ndiyo", _f("other", "other", _slots(), conf="low")),
-    ([], "TZS 750,000", _f("other", "other", _slots(), conf="low")),
-    ([], "kwa nini hivyo?", _f("other", "other", _slots(), conf="low")),
+    # added 2026-12-02 after CP4 run 7 (authored variants, NOT the suite's wording and NOT the hold-out): a follow-up after an answer is a follow-up (NOT a repair) and carries the PREVIOUS answer's
+    # topic AND task. Measured (run 8): follow-ups written with task "other" made the model copy it, which broke every "vipi ukiwa N?" / "kwa nini?" PAYE follow-up; low-confidence bare-fragment examples made
+    # "poa" / "unafanya nini?" stop being small talk. Bare fragments with no context are handled DETERMINISTICALLY by policy.bare_fragment_decision, not by examples.
+    ([("user", "PAYE ya mshahara wa 950000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "kwa nini iko hivyo?", _f("paye", "compute", _slots(salary_one_employee=950000), fu=True)),
+    ([("user", "PAYE ya mshahara wa 950000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "na ya NSSF je?", _f("nssf", "compute", _slots(salary_one_employee=950000), fu=True)),
+    ([("user", "PAYE ya mshahara wa 950000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "vipi hiyo nyingine?", _f("paye", "compute", _slots(salary_one_employee=950000), fu=True)),
+    ([], "safi sana, nimeelewa", _f("other", "other", _slots(), st=True)),
 ]
 
 

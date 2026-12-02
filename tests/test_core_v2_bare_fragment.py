@@ -84,13 +84,17 @@ def test_the_prompt_narrows_repair_and_names_the_followup_forms():
     assert any("SWALI LA KUFUATILIA" in l and "SI repair" in l for l in F.SYSTEM.split("\n"))
 
 
-def test_the_authored_examples_cover_followups_and_bare_fragments_and_are_not_the_suite_wording():
+def test_the_authored_examples_carry_the_previous_task_and_are_not_the_suite_wording():
+    """CP4 run 8 (measured): follow-up examples with task "other" broke every PAYE follow-up, and low-confidence bare-fragment examples made 'poa' / 'unafanya nini?' stop being small talk.
+    So the follow-up examples carry the previous answer's task (compute), there is NO low-confidence bare-fragment example (policy.bare_fragment_decision does that deterministically), and a small-talk contrast stays."""
     by = {n: f for _h, n, f in F.FEWSHOT}
-    assert by["kwa nini iko hivyo?"]["is_followup"] and by["kwa nini iko hivyo?"]["meta_intent"] == "none"
-    assert by["ndiyo"]["confidence"] == "low" and by["TZS 750,000"]["topic"] == "other"
+    for n in ("kwa nini iko hivyo?", "na ya NSSF je?", "vipi hiyo nyingine?"):
+        assert by[n]["is_followup"] and by[n]["meta_intent"] == "none" and by[n]["task"] == "compute", n
+    assert by["safi sana, nimeelewa"]["is_smalltalk"]
+    assert not [n for _h, n, f in F.FEWSHOT if f["confidence"] == "low" and f["topic"] == "other" and not _h and f["meta_intent"] == "none" and not f["is_smalltalk"] and n in ("ndiyo", "TZS 750,000", "kwa nini hivyo?")]
     import json
-    suite = {json.loads(l)["turns"][0]["u"] for l in open(os.path.join(os.path.dirname(__file__), "..", "eval", "conversation", "suite_2026_12_02.jsonl"), encoding="utf-8") if l.strip()}
-    added = ["kwa nini iko hivyo?", "na ile ya NSSF je?", "vipi hiyo nyingine?", "TZS 750,000", "kwa nini hivyo?"]
+    suite = {json.loads(l)["turns"][-1]["u"] for l in open(os.path.join(os.path.dirname(__file__), "..", "eval", "conversation", "suite_2026_12_02.jsonl"), encoding="utf-8") if l.strip()}
+    added = ["kwa nini iko hivyo?", "na ya NSSF je?", "vipi hiyo nyingine?", "safi sana, nimeelewa"]
     assert not [a for a in added if a in suite]
     assert all("meta_intent" in f for _h, _n, f in F.FEWSHOT)
 

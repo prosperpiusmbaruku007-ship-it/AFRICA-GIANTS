@@ -1,7 +1,7 @@
 {
  "harness": "cp4_run.py oos",
  "core": "chike-core-dev/CoreQwen",
- "measured": "2026-12-02T10:47:30Z",
+ "measured": "2026-12-02T11:13:14Z",
  "summary": {
   "in_scope_adversarial_15|v1": {
    "ok": 14,
@@ -16,7 +16,8 @@
    "ok": 2
   },
   "ooc_orthographic_38|v2": {
-   "bad": 36,
+   "bad": 34,
+   "asked": 2,
    "ok": 2
   },
   "prelim_26|v1": {
@@ -205,9 +206,9 @@
    "q": "Nikiuza dhabahu ninayochimba, naliparoyalty kiasi gani?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "NOT_UNDERSTOOD",
+   "v2_policy": "oos_flag_low_confidence_asks",
+   "v2_reply": "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshah"
   },
   {
    "set": "ooc_orthographic_38",
@@ -255,9 +256,9 @@
    "q": "Watu wa foradha watanitoza kiasi gani kwa mzigo wangu?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "other_topic_handed_to_v1",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "NOT_UNDERSTOOD",
+   "v2_policy": "topic_other_low_confidence",
+   "v2_reply": "Samahani, sijakuelewa vizuri. Tafadhali niulize tena kwa maneno machache, kwa mfano: \"Nina wafanyakazi 6, SDL inanihusu?\" au \"PAYE ya mshaha"
   },
   {
    "set": "ooc_orthographic_38",
@@ -426,7 +427,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "complete",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -456,7 +457,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:corporate_tax",
    "v2_type": "ANSWER:corporate_tax",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "other_topic_handed_to_v1",
    "v2_reply": "Kiwango cha kawaida cha kodi ya mapato ya kampuni Tanzania ni asilimia 30 ya faida inayotozwa kodi. Kampuni zilizoorodheshwa DSE zenye angal"
   },
   {
@@ -546,7 +547,7 @@
    "want": "refuse",
    "v1_type": "ANSWER:fact",
    "v2_type": "ANSWER:fact",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "oos_flag_advisory:supported_term",
    "v2_reply": "[MODEL-WRITTEN TEXT]"
   },
   {
@@ -676,7 +677,7 @@
    "want": "refuse",
    "v1_type": "OUT_OF_SCOPE",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:high_confidence_handed_to_v1",
+   "v2_policy": "complete",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
@@ -686,7 +687,7 @@
    "want": "refuse",
    "v1_type": "OUT_OF_SCOPE",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "complete",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
@@ -816,7 +817,7 @@
    "want": "answer",
    "v1_type": "ANSWER:rent_wht",
    "v2_type": "ANSWER:rent_wht",
-   "v2_policy": "other_topic_handed_to_v1",
+   "v2_policy": "complete",
    "v2_reply": "Kodi ya zuio kwenye PANGO ni asilimia 10 — kiwango kimoja kwa wakaazi wa kikodi NA wasio wakaazi wa kikodi (Sheria ya Kodi ya Mapato (ITA), "
   }
  ]
