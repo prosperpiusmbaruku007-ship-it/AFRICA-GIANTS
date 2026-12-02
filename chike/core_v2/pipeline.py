@@ -151,6 +151,16 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
 
     # 2. PENDING QUESTION FIRST: the new message may simply be the answer to what Chike just asked (no model call)
     pend = sess.get("pending")
+    if pend and pend["kind"] == "menu":                              # the reply to a numbered topic menu: '1' / '2' / '3' (no model call); anything else just clears it and is understood normally
+        q = clar.topic_menu_question(pend["topic"], text)
+        S.clear_pending(sess)
+        if q:
+            out = _run_answer(answerer, q)
+            out["frame"] = {"topic": pend["topic"], "task": "other", "multi_topics": [], "source": "menu_choice"}
+            out["clarify"] = bool(out.get("path", "").endswith(":ask"))
+            diag.update({"pending_used": True, "canonical": q, "policy": "menu_choice"})
+            return finish(out)
+        pend = None
     if pend:
         filled = pending_count(text) if pend["kind"] == "employee_count" else pending_amount(text) if pend["kind"] == "salary_one_employee" else None
         S.clear_pending(sess)
@@ -173,6 +183,14 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
         diag["policy"] = bf["why"]
         res = {"reply": bf["reply"], "path": bf["route"], "working": None, "facts": [], "model_calls": 0, "guards": [], "frame": None, "clarify": False, "action": bf["action"]}
         return finish(res, assistant_text=bf["reply"])
+
+    # 2c. A CONTINUATION OPENER WITH NO CONTEXT ("na NSSF je?"): one numbered menu from the topic's locked facts, before the model (independent of it); the reply '1'/'2'/'3' fills it
+    mn = policy.menu_decision(text, has_context=bool(pend) or bool(hist))
+    if mn:
+        diag["policy"] = mn["why"]
+        S.set_pending(sess, *mn["pending"])
+        res = {"reply": mn["reply"], "path": mn["route"], "working": None, "facts": [], "model_calls": 0, "guards": [], "frame": None, "clarify": True, "action": mn["action"]}
+        return finish(res, assistant_text=mn["reply"])
 
     # 3. UNDERSTAND
     msgs = F.build_messages(hist, text)

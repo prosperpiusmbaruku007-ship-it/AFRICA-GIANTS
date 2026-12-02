@@ -78,6 +78,38 @@ def bare_fragment_decision(text, has_context):
     return {"action": "not_understood", "reply": C.V2_NOT_UNDERSTOOD, "route": C.V2_ROUTE_NOT_UNDERSTOOD, "pending": None, "why": "bare_fragment_no_context"}
 
 
+# CONTINUATION OPENER, NO CONTEXT (founder, 2026-12-02): "na NSSF je?" / "vipi kuhusu PAYE?" with nothing before it names a supported topic but asks NOTHING by itself. It is not a NOT_UNDERSTOOD
+# (the topic is known) and not guessed at: ONE model-free numbered menu built from that topic's locked facts (clarification.TOPIC_MENUS). With session context the same opener stays a follow-up.
+_OPENER = re.compile(r"^\s*(?:je[,]?\s+)?(?:na\s+vipi\s+kuhusu|vipi\s+kuhusu|na|vipi)\s+(?P<x>[^?!.\n]{1,40}?)\s*[?!.]*\s*$", re.I)
+_MENU_TOPIC_TERMS = {t: re.compile(r"\b" + t + r"\b", re.I) for t in ("nssf", "paye", "sdl", "wcf")}
+_OPENER_FILLER = {"je", "yake", "zake", "pia", "hiyo", "ile", "ya", "yao"}
+
+
+def continuation_opener_topic(text):
+    """The menu topic of a SHORT continuation opener naming exactly one menu topic and nothing else (no number, no other supported term), else None. PURE."""
+    m = _OPENER.match(text or "")
+    if not m:
+        return None
+    toks = [t for t in _TOKEN.findall(m.group("x").lower()) if t not in _OPENER_FILLER]
+    if not 1 <= len(toks) <= 2:
+        return None
+    hit = [t for t, rx in _MENU_TOPIC_TERMS.items() if rx.search(m.group("x"))]
+    rest = [t for t in toks if t not in hit]
+    if len(hit) != 1 or rest:
+        return None
+    return hit[0]
+
+
+def menu_decision(text, has_context):
+    """-> a `clarify` decision carrying the topic menu (pending = the menu choice) for a continuation opener with NO pending question and NO session context; else None."""
+    if has_context:
+        return None
+    topic = continuation_opener_topic(text)
+    if topic is None:
+        return None
+    return {"action": "clarify", "reply": C.topic_menu_text(topic), "route": C.V2_ROUTE_TOPIC_MENU, "pending": ("menu", topic), "why": "continuation_opener_menu"}
+
+
 def decide(frame, merged_slots, text, violations, session, context=True, current=None):
     """-> dict {action, reply, route, pending (kind, topic)|None, why}. PURE.
 
@@ -97,6 +129,11 @@ def decide(frame, merged_slots, text, violations, session, context=True, current
     # 1. small talk (only when the message names no supported topic: "asante, na SDL je?" is a question)
     if frame.get("is_smalltalk") and not supported:
         return {"action": "smalltalk", "reply": C.V2_SMALLTALK[smalltalk_kind(text)], "route": C.V2_ROUTE_SMALLTALK, "pending": None, "why": "smalltalk"}
+
+    # 1b. A FOLLOW-UP WITH NOTHING TO FOLLOW (CP4 run 9: "vipi kuhusu hiyo?" with no history came back as a high-confidence follow-up of topic 'other' and was answered through the fact path). The flag is
+    #     self-contradictory when the session has no earlier turn, so the policy asks; a named topic or a stated number is not this case (topic is not 'other' then).
+    if frame.get("is_followup") and topic == "other" and not supported and not (session or {}).get("turns"):
+        return {"action": "not_understood", "reply": C.V2_NOT_UNDERSTOOD, "route": C.V2_ROUTE_NOT_UNDERSTOOD, "pending": None, "why": "followup_without_context"}
 
     # 2. out of scope: the model's flag is ADVISORY ONLY (measured 2026-12-03: it flagged 84 of 400 IN-SCOPE gate questions; v1's deterministic classifier and refusal behaviour stay the authority).
     #    It never refuses. Low confidence with no supported term: ONE question. Anything else is handed to the existing path with the user's own words, which answers or refuses by its own rules.
