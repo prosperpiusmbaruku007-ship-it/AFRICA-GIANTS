@@ -17,6 +17,7 @@ import os
 import random
 import re
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -32,14 +33,20 @@ SBS = os.path.join(RES, "phrase_sidebyside_2026_12_02.json")
 ANA = os.path.join(RES, "phrase_analysis_2026_12_02.json")
 
 
+_WRITE_LOCK = threading.Lock()      # six worker threads share one artifact: unserialised, two of them collided on the same .tmp (WinError 32, the 2026-12-02 calibrate crash)
+
+
 def _write(path, obj):
-    try:
-        import atomic_artifact
-        atomic_artifact.write_json(path, obj, ensure_ascii=False, indent=1)
-    except Exception:                                                # noqa: BLE001
+    with _WRITE_LOCK:
         tmp = path + ".tmp"
         with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             json.dump(obj, f, ensure_ascii=False, indent=1)
+        for attempt in range(8):                                     # an antivirus / indexer can hold the target for a moment on Windows: retry, never lose the run
+            try:
+                os.replace(tmp, path)
+                return
+            except PermissionError:
+                time.sleep(0.25 * (attempt + 1))
         os.replace(tmp, path)
 
 
