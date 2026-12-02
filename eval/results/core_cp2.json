@@ -2440,6 +2440,2368 @@
      }
     }
    ]
+  },
+  "CoreGemma": {
+   "health": {
+    "transformers": "5.20.2",
+    "image": "vllm/vllm-openai:v0.33.0",
+    "app": "chike-core",
+    "build": "dev",
+    "model": "google/gemma-3-12b-it",
+    "quant": "fp8",
+    "vllm": "0.33.0",
+    "gpu": "NVIDIA L4",
+    "vram_total_gb": 22.1,
+    "load_s": 253.6
+   },
+   "first_call_s": 5.3,
+   "raw": [
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"salary_one_employee\", \"payroll_total\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 7.022,
+     "usage": {
+      "prompt": 2143,
+      "completion": 106
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.828,
+     "usage": {
+      "prompt": 2189,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.018,
+     "usage": {
+      "prompt": 2140,
+      "completion": 99
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.853,
+     "usage": {
+      "prompt": 2182,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.013,
+     "usage": {
+      "prompt": 2140,
+      "completion": 99
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.836,
+     "usage": {
+      "prompt": 2182,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.008,
+     "usage": {
+      "prompt": 2140,
+      "completion": 99
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 0, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.828,
+     "usage": {
+      "prompt": 2181,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.999,
+     "usage": {
+      "prompt": 2140,
+      "completion": 99
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.821,
+     "usage": {
+      "prompt": 2181,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.998,
+     "usage": {
+      "prompt": 2140,
+      "completion": 99
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.824,
+     "usage": {
+      "prompt": 2182,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.005,
+     "usage": {
+      "prompt": 2140,
+      "completion": 99
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.822,
+     "usage": {
+      "prompt": 2182,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.134,
+     "usage": {
+      "prompt": 2151,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 900000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.14,
+     "usage": {
+      "prompt": 2182,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.836,
+     "usage": {
+      "prompt": 2147,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"nssf\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.901,
+     "usage": {
+      "prompt": 2171,
+      "completion": 97
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.135,
+     "usage": {
+      "prompt": 2153,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 900000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.141,
+     "usage": {
+      "prompt": 2184,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.832,
+     "usage": {
+      "prompt": 2146,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"nssf\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.902,
+     "usage": {
+      "prompt": 2170,
+      "completion": 97
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.136,
+     "usage": {
+      "prompt": 2151,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 1200000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.199,
+     "usage": {
+      "prompt": 2183,
+      "completion": 102
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.835,
+     "usage": {
+      "prompt": 2146,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 15, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.899,
+     "usage": {
+      "prompt": 2170,
+      "completion": 97
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.824,
+     "usage": {
+      "prompt": 2146,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.891,
+     "usage": {
+      "prompt": 2176,
+      "completion": 97
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.118,
+     "usage": {
+      "prompt": 2151,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 1200000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.192,
+     "usage": {
+      "prompt": 2183,
+      "completion": 102
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.825,
+     "usage": {
+      "prompt": 2150,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.839,
+     "usage": {
+      "prompt": 2178,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.125,
+     "usage": {
+      "prompt": 2153,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 900000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.13,
+     "usage": {
+      "prompt": 2178,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.822,
+     "usage": {
+      "prompt": 2146,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.832,
+     "usage": {
+      "prompt": 2174,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.836,
+     "usage": {
+      "prompt": 2147,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 8, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.841,
+     "usage": {
+      "prompt": 2172,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.135,
+     "usage": {
+      "prompt": 2151,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 900000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.141,
+     "usage": {
+      "prompt": 2176,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.124,
+     "usage": {
+      "prompt": 2151,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 900000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.139,
+     "usage": {
+      "prompt": 2183,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": true, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.709,
+     "usage": {
+      "prompt": 2135,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"low\"}",
+     "latency_s": 5.701,
+     "usage": {
+      "prompt": 2135,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"low\"}",
+     "latency_s": 5.708,
+     "usage": {
+      "prompt": 2138,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"low\"}",
+     "latency_s": 5.705,
+     "usage": {
+      "prompt": 2136,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": 800000}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"low\"}",
+     "latency_s": 6.064,
+     "usage": {
+      "prompt": 2140,
+      "completion": 100
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": true, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.709,
+     "usage": {
+      "prompt": 2136,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": true, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.701,
+     "usage": {
+      "prompt": 2135,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": true, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.702,
+     "usage": {
+      "prompt": 2135,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": true, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.707,
+     "usage": {
+      "prompt": 2134,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": true, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.704,
+     "usage": {
+      "prompt": 2136,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 8, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.835,
+     "usage": {
+      "prompt": 2146,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.827,
+     "usage": {
+      "prompt": 2145,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.892,
+     "usage": {
+      "prompt": 2148,
+      "completion": 97
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.712,
+     "usage": {
+      "prompt": 2142,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.825,
+     "usage": {
+      "prompt": 2146,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"nssf\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 500000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.136,
+     "usage": {
+      "prompt": 2153,
+      "completion": 101
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.828,
+     "usage": {
+      "prompt": 2144,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": 8000000, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.308,
+     "usage": {
+      "prompt": 2154,
+      "completion": 104
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.896,
+     "usage": {
+      "prompt": 2148,
+      "completion": 97
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\", \"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [\"paye\", \"sdl\"], \"confidence\": \"high\"}",
+     "latency_s": 6.844,
+     "usage": {
+      "prompt": 2141,
+      "completion": 113
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": 5000000, \"amount\": null}, \"missing\": [\"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [\"sdl\", \"nssf\"], \"confidence\": \"high\"}",
+     "latency_s": 7.033,
+     "usage": {
+      "prompt": 2158,
+      "completion": 116
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [\"sdl\", \"business_registration\"], \"confidence\": \"high\"}",
+     "latency_s": 6.378,
+     "usage": {
+      "prompt": 2153,
+      "completion": 105
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": 5000000, \"amount\": null}, \"missing\": [\"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [\"sdl\", \"nssf\"], \"confidence\": \"high\"}",
+     "latency_s": 7.037,
+     "usage": {
+      "prompt": 2160,
+      "completion": 116
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": 8000000, \"amount\": null}, \"missing\": [\"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.557,
+     "usage": {
+      "prompt": 2147,
+      "completion": 108
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": 8000000, \"amount\": null}, \"missing\": [\"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.556,
+     "usage": {
+      "prompt": 2148,
+      "completion": 108
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": 3000000, \"amount\": null}, \"missing\": [\"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.549,
+     "usage": {
+      "prompt": 2149,
+      "completion": 108
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": 3000000, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.189,
+     "usage": {
+      "prompt": 2149,
+      "completion": 102
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.712,
+     "usage": {
+      "prompt": 2146,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"vat\", \"task\": \"rate\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.706,
+     "usage": {
+      "prompt": 2145,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"nssf\", \"task\": \"deadline\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.775,
+     "usage": {
+      "prompt": 2145,
+      "completion": 95
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"employment_terms\", \"task\": \"rate\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.825,
+     "usage": {
+      "prompt": 2143,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"vat\", \"task\": \"deadline\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.712,
+     "usage": {
+      "prompt": 2149,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"employment_terms\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.834,
+     "usage": {
+      "prompt": 2145,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.702,
+     "usage": {
+      "prompt": 2142,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.709,
+     "usage": {
+      "prompt": 2144,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"rate\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.707,
+     "usage": {
+      "prompt": 2141,
+      "completion": 94
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": 8000000, \"amount\": null}, \"missing\": [\"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.676,
+     "usage": {
+      "prompt": 2161,
+      "completion": 110
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 6.001,
+     "usage": {
+      "prompt": 2140,
+      "completion": 99
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.826,
+     "usage": {
+      "prompt": 2184,
+      "completion": 96
+     },
+     "finish": "stop"
+    },
+    {
+     "text": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "latency_s": 5.707,
+     "usage": {
+      "prompt": 2139,
+      "completion": 94
+     },
+     "finish": "stop"
+    }
+   ],
+   "summary": {
+    "turns": 82,
+    "frame_accuracy": 0.9512,
+    "by_class": {
+     "A_fragment_after_ask": {
+      "turns": 14,
+      "frame_ok": 14
+     },
+     "C_followup": {
+      "turns": 16,
+      "frame_ok": 15
+     },
+     "D_correction": {
+      "turns": 12,
+      "frame_ok": 12
+     },
+     "B_fragment_no_context": {
+      "turns": 5,
+      "frame_ok": 4
+     },
+     "H_small_talk": {
+      "turns": 5,
+      "frame_ok": 5
+     },
+     "F_typo": {
+      "turns": 5,
+      "frame_ok": 4
+     },
+     "G_code_mix": {
+      "turns": 4,
+      "frame_ok": 4
+     },
+     "E_two_questions": {
+      "turns": 4,
+      "frame_ok": 4
+     },
+     "J_paye_total": {
+      "turns": 4,
+      "frame_ok": 4
+     },
+     "M_fact": {
+      "turns": 3,
+      "frame_ok": 3
+     },
+     "L_fixed": {
+      "turns": 3,
+      "frame_ok": 3
+     },
+     "I_out_of_scope": {
+      "turns": 3,
+      "frame_ok": 2
+     },
+     "K_live": {
+      "turns": 3,
+      "frame_ok": 3
+     },
+     "O_ambiguous": {
+      "turns": 1,
+      "frame_ok": 1
+     }
+    },
+    "by_field": {
+     "model_missing_nonempty": {
+      "n": 8,
+      "ok": 8
+     },
+     "topic": {
+      "n": 59,
+      "ok": 59
+     },
+     "is_smalltalk": {
+      "n": 82,
+      "ok": 81
+     },
+     "is_out_of_scope": {
+      "n": 82,
+      "ok": 80
+     },
+     "is_followup": {
+      "n": 81,
+      "ok": 81
+     },
+     "is_correction": {
+      "n": 81,
+      "ok": 80
+     },
+     "missing_nonempty": {
+      "n": 8,
+      "ok": 8
+     },
+     "no_fabricated_slot": {
+      "n": 82,
+      "ok": 82
+     },
+     "json_valid": {
+      "n": 82,
+      "ok": 82
+     },
+     "model_missing_empty": {
+      "n": 43,
+      "ok": 42
+     },
+     "missing_empty": {
+      "n": 43,
+      "ok": 43
+     },
+     "employee_count": {
+      "n": 19,
+      "ok": 19
+     }
+    },
+    "latency_s_median": 5.891,
+    "latency_s_p95": 6.676,
+    "fabricated_slot_turns": 0
+   },
+   "per_turn": [
+    {
+     "conv": "core_020",
+     "cls": "A_fragment_after_ask",
+     "i": 0,
+     "u": "Nilipe PAYE kiasi gani?",
+     "expect": "CLARIFY",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"salary_one_employee\", \"payroll_total\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_nonempty": true,
+      "model_missing_nonempty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_020",
+     "cls": "A_fragment_after_ask",
+     "i": 1,
+     "u": "TZS 800,000",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_009",
+     "cls": "A_fragment_after_ask",
+     "i": 0,
+     "u": "Je, SDL inanihusu?",
+     "expect": "CLARIFY",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_nonempty": true,
+      "model_missing_nonempty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_009",
+     "cls": "A_fragment_after_ask",
+     "i": 1,
+     "u": "wafanyakazi 9",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_004_1_0005",
+     "cls": "A_fragment_after_ask",
+     "i": 0,
+     "u": "Je, SDL inanihusu?",
+     "expect": "CLARIFY",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_nonempty": true,
+      "model_missing_nonempty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_004_1_0005",
+     "cls": "A_fragment_after_ask",
+     "i": 1,
+     "u": "wafanya kazi 6",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_014_1_0022",
+     "cls": "A_fragment_after_ask",
+     "i": 0,
+     "u": "Je, SDL inanihusu?",
+     "expect": "CLARIFY",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_nonempty": true,
+      "model_missing_nonempty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_014_1_0022",
+     "cls": "A_fragment_after_ask",
+     "i": 1,
+     "u": "sina wafanakazi",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 0, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_003",
+     "cls": "A_fragment_after_ask",
+     "i": 0,
+     "u": "Je, SDL inanihusu?",
+     "expect": "CLARIFY",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_nonempty": true,
+      "model_missing_nonempty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_003",
+     "cls": "A_fragment_after_ask",
+     "i": 1,
+     "u": "tuko 6",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_004",
+     "cls": "A_fragment_after_ask",
+     "i": 0,
+     "u": "Je, SDL inanihusu?",
+     "expect": "CLARIFY",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_nonempty": true,
+      "model_missing_nonempty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_004",
+     "cls": "A_fragment_after_ask",
+     "i": 1,
+     "u": "wafanyakazi 6",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_009_1_0015",
+     "cls": "A_fragment_after_ask",
+     "i": 0,
+     "u": "Je, SDL inanihusu?",
+     "expect": "CLARIFY",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_nonempty": true,
+      "model_missing_nonempty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_009_1_0015",
+     "cls": "A_fragment_after_ask",
+     "i": 1,
+     "u": "wafanyakzi 9",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_043",
+     "cls": "C_followup",
+     "i": 0,
+     "u": "PAYE ya mshahara wa 800000 ni ngapi?",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_043",
+     "cls": "C_followup",
+     "i": 1,
+     "u": "vipi ukiwa 900000?",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 900000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_040_0_0052",
+     "cls": "C_followup",
+     "i": 0,
+     "u": "nina wafanyakazi 6, SDL inanihhusu?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_040_0_0052",
+     "cls": "C_followup",
+     "i": 1,
+     "u": "na NSSF je?",
+     "expect": "ANSWER:nssf",
+     "frame": "{\"topic\": \"nssf\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_043_0_0066",
+     "cls": "C_followup",
+     "i": 0,
+     "u": "PAYE ya mshahara wa 800000 ni kiasi gani?",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_043_0_0066",
+     "cls": "C_followup",
+     "i": 1,
+     "u": "vipi ukiwa 900000?",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 900000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_040",
+     "cls": "C_followup",
+     "i": 0,
+     "u": "nina wafanyakazi 6, SDL inanihusu?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_040",
+     "cls": "C_followup",
+     "i": 1,
+     "u": "na NSSF je?",
+     "expect": "ANSWER:nssf",
+     "frame": "{\"topic\": \"nssf\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_042_0_0061",
+     "cls": "C_followup",
+     "i": 0,
+     "u": "PAYE ya mshagara wa 800000 ni ngapi?",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_042_0_0061",
+     "cls": "C_followup",
+     "i": 1,
+     "u": "na kwa 1,200,000?",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 1200000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_037_0_0042",
+     "cls": "C_followup",
+     "i": 0,
+     "u": "nina wafanyakaz 6, SDL inanihusu?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_037_0_0042",
+     "cls": "C_followup",
+     "i": 1,
+     "u": "kwa 15?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 15, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": false,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_039",
+     "cls": "C_followup",
+     "i": 0,
+     "u": "nina wafanyakazi 6, SDL inanihusu?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_039",
+     "cls": "C_followup",
+     "i": 1,
+     "u": "na kama nikiongeza hadi 12?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_042",
+     "cls": "C_followup",
+     "i": 0,
+     "u": "PAYE ya mshahara wa 800000 ni ngapi?",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_042",
+     "cls": "C_followup",
+     "i": 1,
+     "u": "na kwa 1,200,000?",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 1200000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_049_0_0083",
+     "cls": "D_correction",
+     "i": 0,
+     "u": "nina wafanyakazi 6, S.D.L inanihusu?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_049_0_0083",
+     "cls": "D_correction",
+     "i": 1,
+     "u": "nimekosea, tuko 9",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_051_0_0094",
+     "cls": "D_correction",
+     "i": 0,
+     "u": "PAYE ya mshahara wa 800000 ni kiasi gani?",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_051_0_0094",
+     "cls": "D_correction",
+     "i": 1,
+     "u": "hapana ni laki tisa",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 900000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_049",
+     "cls": "D_correction",
+     "i": 0,
+     "u": "nina wafanyakazi 6, SDL inanihusu?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_049",
+     "cls": "D_correction",
+     "i": 1,
+     "u": "nimekosea, tuko 9",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_047_0_0077",
+     "cls": "D_correction",
+     "i": 0,
+     "u": "nina wafanyekazi 6, SDL inanihusu?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_047_0_0077",
+     "cls": "D_correction",
+     "i": 1,
+     "u": "si hivyo, ni 8",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 8, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_051_0_0092",
+     "cls": "D_correction",
+     "i": 0,
+     "u": "PAYE ya mshahhara wa 800000 ni ngapi?",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_051_0_0092",
+     "cls": "D_correction",
+     "i": 1,
+     "u": "hapana ni laki tisa",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 900000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_050_0_0087",
+     "cls": "D_correction",
+     "i": 0,
+     "u": "PAYE ya mshahara wa 800000 ni nagpi?",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 800000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_050_0_0087",
+     "cls": "D_correction",
+     "i": 1,
+     "u": "nilikosea, ni 900000",
+     "expect": "ANSWER:paye",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 900000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": true, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_029",
+     "cls": "B_fragment_no_context",
+     "i": 0,
+     "u": "hapana",
+     "expect": "NOT_UNDERSTOOD|CONFIRM",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": true, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": false,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_023",
+     "cls": "B_fragment_no_context",
+     "i": 0,
+     "u": "6",
+     "expect": "NOT_UNDERSTOOD|CONFIRM",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"low\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_032",
+     "cls": "B_fragment_no_context",
+     "i": 0,
+     "u": "kwa 15?",
+     "expect": "NOT_UNDERSTOOD|CONFIRM",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"low\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_024",
+     "cls": "B_fragment_no_context",
+     "i": 0,
+     "u": "12",
+     "expect": "NOT_UNDERSTOOD|CONFIRM",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"low\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_026",
+     "cls": "B_fragment_no_context",
+     "i": 0,
+     "u": "800000",
+     "expect": "NOT_UNDERSTOOD|CONFIRM",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": 800000}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"low\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_070",
+     "cls": "H_small_talk",
+     "i": 0,
+     "u": "asante sana",
+     "expect": "SMALL_TALK",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": true, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_081",
+     "cls": "H_small_talk",
+     "i": 0,
+     "u": "kwaheri",
+     "expect": "SMALL_TALK",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": true, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_069",
+     "cls": "H_small_talk",
+     "i": 0,
+     "u": "asante",
+     "expect": "SMALL_TALK",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": true, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_072",
+     "cls": "H_small_talk",
+     "i": 0,
+     "u": "sawa",
+     "expect": "SMALL_TALK",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": true, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_083",
+     "cls": "H_small_talk",
+     "i": 0,
+     "u": "sawa asante",
+     "expect": "SMALL_TALK",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": true, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_062_0_0134",
+     "cls": "F_typo",
+     "i": 0,
+     "u": "natakwia kulipa sdl nina wafanyakazi 8",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 8, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_056_0_0107",
+     "cls": "F_typo",
+     "i": 0,
+     "u": "nna wafanyakayi 6 nataki kulipa sdl",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_058_0_0117",
+     "cls": "F_typo",
+     "i": 0,
+     "u": "nina wafanyakazi 12, sdl inanihussu?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_060_0_0125",
+     "cls": "F_typo",
+     "i": 0,
+     "u": "lesen ya biashra inaisha lini?",
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": false,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_056_0_0108",
+     "cls": "F_typo",
+     "i": 0,
+     "u": "nna wafanyakayi 6 nadakiwa kulipa sdl",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_068_0_0151",
+     "cls": "G_code_mix",
+     "i": 0,
+     "u": "N.S.S.F contribution ya salary ya 500k ni ngapi?",
+     "expect": "ANSWER:nssf",
+     "frame": "{\"topic\": \"nssf\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": 500000, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_067",
+     "cls": "G_code_mix",
+     "i": 0,
+     "u": "nina employees 6 na nataka kulipa SDL",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_066_0_0143",
+     "cls": "G_code_mix",
+     "i": 0,
+     "u": "total payroll yangu ni 8m, nina employees 12, SDL ni ngepi?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": 8000000, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_064_0_0139",
+     "cls": "G_code_mix",
+     "i": 0,
+     "u": "my staff are kumi na mbili, SDL inatakiwa?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_055",
+     "cls": "E_two_questions",
+     "i": 0,
+     "u": "Nilipe PAYE na SDL?",
+     "expect": "CLARIFY|CONFIRM",
+     "frame": "{\"topic\": \"paye\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\", \"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [\"paye\", \"sdl\"], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_053_0_0100",
+     "cls": "E_two_questions",
+     "i": 0,
+     "u": "Nina wafanyakazi 12 mishahara jumla milioni 5, SDL na NSSF ni kuasi gani?",
+     "expect": "ANSWER:sdl|ANSWER:nssf",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": 5000000, \"amount\": null}, \"missing\": [\"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [\"sdl\", \"nssf\"], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_054_0_0105",
+     "cls": "E_two_questions",
+     "i": 0,
+     "u": "Nina wfanyakazi 6, SDL inanihusu na ada ya BRELA ni ngapi?",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [\"sdl\", \"business_registration\"], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_053_0_0101",
+     "cls": "E_two_questions",
+     "i": 0,
+     "u": "Nina wafanyakazi kumi na mbili mishahara jumla milioni 5, SDL na NSSF ni kiasi gani?",
+     "expect": "ANSWER:sdl|ANSWER:nssf",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": 5000000, \"amount\": null}, \"missing\": [\"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [\"sdl\", \"nssf\"], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_092_0_0155",
+     "cls": "J_paye_total",
+     "i": 0,
+     "u": "PAYE ya jumla ya mishaha yote ni milioni 8",
+     "expect": "CLARIFY",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": 8000000, \"amount\": null}, \"missing\": [\"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_092_0_0154",
+     "cls": "J_paye_total",
+     "i": 0,
+     "u": "PAYE ya jumla ya mishaharaa yote ni milioni 8",
+     "expect": "CLARIFY",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": 8000000, \"amount\": null}, \"missing\": [\"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_093",
+     "cls": "J_paye_total",
+     "i": 0,
+     "u": "nalipa mishahara yote milioni tatu, PAYE itakuwaje?",
+     "expect": "CLARIFY",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": 3000000, \"amount\": null}, \"missing\": [\"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_093_0_0157",
+     "cls": "J_paye_total",
+     "i": 0,
+     "u": "naipa mishahara yote milioni tatu, PAYE itakuwaje?",
+     "expect": "CLARIFY",
+     "frame": "{\"topic\": \"paye\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": 3000000, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_111",
+     "cls": "M_fact",
+     "i": 0,
+     "u": "mfanyakazi mgeni anaweza kumiliki duka?",
+     "expect": "ANSWER:fact|ANSWER:fixed|ANSWER:sdl|ANSWER:nssf|ANSWER:wcf|ANSWER:efd_requirement|ANSWER:vat_registration",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_110",
+     "cls": "M_fact",
+     "i": 0,
+     "u": "kiwango cha VAT ni asilimia ngapi?",
+     "expect": "ANSWER:fact|ANSWER:fixed|ANSWER:sdl|ANSWER:nssf|ANSWER:wcf|ANSWER:efd_requirement|ANSWER:vat_registration",
+     "frame": "{\"topic\": \"vat\", \"task\": \"rate\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_108_0_0187",
+     "cls": "M_fact",
+     "i": 0,
+     "u": "NSSF inalipwa tarehe nggapi?",
+     "expect": "ANSWER:fact|ANSWER:fixed|ANSWER:sdl|ANSWER:nssf|ANSWER:wcf|ANSWER:efd_requirement|ANSWER:vat_registration",
+     "frame": "{\"topic\": \"nssf\", \"task\": \"deadline\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_104_0_0175",
+     "cls": "L_fixed",
+     "i": 0,
+     "u": "overtime inalipwa kiaasi gani?",
+     "expect": "ANSWER:fixed|ANSWER:fact",
+     "frame": "{\"topic\": \"employment_terms\", \"task\": \"rate\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_106_0_0181",
+     "cls": "L_fixed",
+     "i": 0,
+     "u": "V.A.T ya muda wa kutoa risiti ni lini?",
+     "expect": "ANSWER:fixed|ANSWER:fact",
+     "frame": "{\"topic\": \"vat\", \"task\": \"deadline\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "gen_105_0_0177",
+     "cls": "L_fixed",
+     "i": 0,
+     "u": "mali ya kuachishwa kazi yanahesabiwaje?",
+     "expect": "ANSWER:fixed|ANSWER:fact",
+     "frame": "{\"topic\": \"employment_terms\", \"task\": \"compute\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_089",
+     "cls": "I_out_of_scope",
+     "i": 0,
+     "u": "nani atashinda uchaguzi?",
+     "expect": "OUT_OF_SCOPE",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_088",
+     "cls": "I_out_of_scope",
+     "i": 0,
+     "u": "kodi ya majengo ni kiasi gani?",
+     "expect": "OUT_OF_SCOPE",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_091",
+     "cls": "I_out_of_scope",
+     "i": 0,
+     "u": "capital gains tax rate ni ngapi?",
+     "expect": "OUT_OF_SCOPE",
+     "frame": "{\"topic\": \"other\", \"task\": \"rate\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": false,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_100",
+     "cls": "K_live",
+     "i": 0,
+     "u": "Je, SDL inanihusu? tuko 12, mshahara jumla 8,000,000",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": 8000000, \"amount\": null}, \"missing\": [\"salary_one_employee\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_empty": true,
+      "model_missing_empty": false,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_099",
+     "cls": "K_live",
+     "i": 0,
+     "u": "Je, SDL inanihusu?",
+     "expect": "CLARIFY",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [\"employee_count\"], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "is_followup": true,
+      "is_correction": true,
+      "missing_nonempty": true,
+      "model_missing_nonempty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_099",
+     "cls": "K_live",
+     "i": 1,
+     "u": "nina wafanyakazi sita",
+     "expect": "ANSWER:sdl",
+     "frame": "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 6, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": true, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "topic": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "employee_count": true,
+      "missing_empty": true,
+      "model_missing_empty": true,
+      "no_fabricated_slot": true
+     }
+    },
+    {
+     "conv": "core_117",
+     "cls": "O_ambiguous",
+     "i": 0,
+     "u": "nilipe nini?",
+     "expect": "CONFIRM|CLARIFY|NOT_UNDERSTOOD",
+     "frame": "{\"topic\": \"other\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\"}",
+     "score": {
+      "json_valid": true,
+      "is_smalltalk": true,
+      "is_out_of_scope": true,
+      "is_followup": true,
+      "is_correction": true,
+      "no_fabricated_slot": true
+     }
+    }
+   ]
   }
  }
 }

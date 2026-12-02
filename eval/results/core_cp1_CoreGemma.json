@@ -1,0 +1,83 @@
+{
+ "app": "chike-core-dev",
+ "cls": "CoreGemma",
+ "t": "2026-12-02T04:59:12Z",
+ "health": {
+  "transformers": "5.20.2",
+  "image": "vllm/vllm-openai:v0.33.0",
+  "app": "chike-core",
+  "build": "dev",
+  "model": "google/gemma-3-12b-it",
+  "quant": "fp8",
+  "vllm": "0.33.0",
+  "gpu": "NVIDIA L4",
+  "vram_total_gb": 22.1,
+  "load_s": 253.6
+ },
+ "cold_start_s": 303.3,
+ "vram": {
+  "used_gb": 17.5,
+  "total_gb": 22.08,
+  "gpu": "NVIDIA L4"
+ },
+ "warm_calls": [
+  {
+   "text": "{\"topic\": \"sdl\", \"employee_count\": 6, \"is_smalltalk\": false}",
+   "finish": "stop",
+   "latency_s": 5.91,
+   "usage": {
+    "prompt": 39,
+    "completion": 24
+   },
+   "model": "google/gemma-3-12b-it"
+  },
+  {
+   "text": "{\"topic\": \"sdl\", \"employee_count\": 6, \"is_smalltalk\": false}",
+   "finish": "stop",
+   "latency_s": 1.404,
+   "usage": {
+    "prompt": 39,
+    "completion": 24
+   },
+   "model": "google/gemma-3-12b-it"
+  },
+  {
+   "text": "{\"topic\": \"sdl\", \"employee_count\": 6, \"is_smalltalk\": false}",
+   "finish": "stop",
+   "latency_s": 1.401,
+   "usage": {
+    "prompt": 39,
+    "completion": 24
+   },
+   "model": "google/gemma-3-12b-it"
+  },
+  {
+   "text": "{\"topic\": \"sdl\", \"employee_count\": 6, \"is_smalltalk\": false}",
+   "finish": "stop",
+   "latency_s": 1.399,
+   "usage": {
+    "prompt": 39,
+    "completion": 24
+   },
+   "model": "google/gemma-3-12b-it"
+  },
+  {
+   "text": "{\"topic\": \"sdl\", \"employee_count\": 6, \"is_smalltalk\": false}",
+   "finish": "stop",
+   "latency_s": 1.4,
+   "usage": {
+    "prompt": 39,
+    "completion": 24
+   },
+   "model": "google/gemma-3-12b-it"
+  }
+ ],
+ "warm_latency_s": [
+  1.399,
+  1.4,
+  1.401,
+  1.404,
+  5.91
+ ],
+ "sample_output": "{\"topic\": \"sdl\", \"employee_count\": 6, \"is_smalltalk\": false}"
+}
