@@ -41,6 +41,43 @@ def smalltalk_kind(text):
     return "generic"
 
 
+# BARE FRAGMENT, NO CONTEXT (founder, 2026-12-02; measured: with the meta_intent prompt a bare "ndiyo" / "hapana" / "TZS 500,000" came back with a confident frame and was answered through the fact path).
+# DETERMINISTIC and independent of the model: it runs before the model is called, so a model error or a re-worded prompt cannot let a fragment reach the fact path or an engine.
+_CURRENCY = {"tzs", "tsh", "tshs", "sh", "shs", "shilingi", "usd"}
+_MAGNITUDE = {"laki", "elfu", "milioni", "mia", "bilioni", "k", "m"}
+_YES_NO = {"ndiyo", "ndio", "hapana", "la", "ndiyo ndiyo"}
+_PASS_THROUGH = re.compile(r"\b(?:kwaheri|baadaye|tutaonana|usiku\s+mwema)\b", re.I)    # small talk the model/small-talk path already handles
+_TOKEN = re.compile(r"[^\W_]+(?:[.,][^\W_]+)*", re.UNICODE)
+
+
+def is_bare_fragment(text):
+    """True for a message that carries no question by itself: ONLY a number/amount, ndiyo/hapana, or at most two words naming no supported topic. Greetings, thanks, pure acknowledgements
+    (sawa/ok/poa) and farewells are NOT fragments (they are small talk); a message with no letters or digits at all (an emoji) is left to the model. PURE."""
+    t = (text or "").lower().replace("/=", " ")
+    toks = _TOKEN.findall(t)
+    if not toks or mentions_supported_term(text):
+        return False
+    if all(k.replace(",", "").replace(".", "").isdigit() or k in _CURRENCY or k in _MAGNITUDE for k in toks) and any(ch.isdigit() for ch in t):
+        return True                                                   # only a number / amount
+    if all(k in _YES_NO for k in toks):
+        return True
+    if len(toks) <= 2:
+        if any(rx.search(text) for kind, rx in _SMALL if kind != "ack") or _PASS_THROUGH.search(text):
+            return False
+        if all(k in {"sawa", "ok", "okay", "poa", "vizuri", "nimeelewa", "nimeona", "safi", "haya"} for k in toks):
+            return False                                              # a pure acknowledgement is small talk
+        return True
+    return False
+
+
+def bare_fragment_decision(text, has_context):
+    """-> a `not_understood` decision (the fixed 'sijakuelewa vizuri' clarification + examples) when the message is a bare fragment and there is NO pending question and NO session context; else None.
+    With context the same fragments are answers to what Chike just asked and continue normally."""
+    if has_context or not is_bare_fragment(text):
+        return None
+    return {"action": "not_understood", "reply": C.V2_NOT_UNDERSTOOD, "route": C.V2_ROUTE_NOT_UNDERSTOOD, "pending": None, "why": "bare_fragment_no_context"}
+
+
 def decide(frame, merged_slots, text, violations, session, context=True, current=None):
     """-> dict {action, reply, route, pending (kind, topic)|None, why}. PURE.
 

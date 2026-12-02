@@ -167,6 +167,13 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
             diag["canonical"] = q
             return finish(out)
 
+    # 2b. BARE FRAGMENT WITH NO PENDING QUESTION AND NO SESSION CONTEXT: one fixed clarification, BEFORE the model (independent of it); never the fact path or an engine
+    bf = policy.bare_fragment_decision(text, has_context=bool(pend) or bool(hist))
+    if bf:
+        diag["policy"] = bf["why"]
+        res = {"reply": bf["reply"], "path": bf["route"], "working": None, "facts": [], "model_calls": 0, "guards": [], "frame": None, "clarify": False, "action": bf["action"]}
+        return finish(res, assistant_text=bf["reply"])
+
     # 3. UNDERSTAND
     msgs = F.build_messages(hist, text)
     try:
