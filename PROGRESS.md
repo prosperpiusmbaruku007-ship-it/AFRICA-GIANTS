@@ -1,5 +1,62 @@
 # Africa Giants — Project Progress
 
+## 📋 2026-12-02/03 — **THE OUT-OF-SCOPE GATE AND THE LOCALITY GUARD ARE LIVE; THE PHRASE STEP MEASURED WORSE THAN v1 AND STAYS OFF; SNAPSHOT RESTORES FAIL 81% OF THE TIME AND I TOLD YOU THEY DIDN'T.**
+
+> **Provenance of this entry.** Everything below is from this session's own measurements; each claim cites the artifact or commit that holds it. The hand adjudications are **one reader (Claude, in-session)** and are
+> **not** the R7 / Gate 2 expert sign-off; the rows are in the artifacts so a second reader can overrule any call. **Two of my own claims from earlier in this session were wrong and are corrected in section 5.**
+> **State at the end of this entry:** production runs `f71055f` (chike-inference); **5 commits are local-only** (SELECT, the hard rule, the phrase fixes, the warm-script rewrite, the three-arm harness): **not pushed, not deployed, the
+> three-arm measurement has NOT been run**; `CORE_V2_PHRASE_SENDERS` is untouched and the phrase flag stays OFF (founder).
+
+### 1. Out-of-scope gate, narrow terms, router escape, withholding, owned-fact terms (all in v2; reach only senders on `CORE_V2_SENDERS`)
+- A high-confidence out-of-scope frame with no *specific* supported term gets the approved refusal (never instant-sent); 12 generic tax words (`kodi`, `ushuru`, `ada`, `faini`, ...) no longer excuse it; a message the existing router owns
+  (`detect_intent != none`) is in scope; withholding (`zuio`, `withholding`, `wht`) and nine terms each owned by a CONFIRMED locked fact (objection, TRAB appeal, Class C permit, AMT) are specific terms. Not added: EFD receipt fine (no CONFIRMED fact),
+  GN 487A facilitator fine (fact is `LOCKED`), savings-interest tax, VICOBA borrowing. Commit `c7c0b36`; measured both ways, 0 new leaks over 581 refusal-gate questions.
+- **R16 live check of that deploy (`936d6b7`) found the real problem:** a supported term only decides *refusal*, not whether we *hold the answer*. Four widened replies stated figures no retrieved fact supported (Class C fee "TZS 250,000" from an unrelated OSHA
+  row; interest and software WHT "10%", the rent rate; AMT on "mapato ghafi"; a Kenyan employee answered as a Tanzanian). `eval/results/verify_oos_terms_deploy_live_2026_12_02.json`.
+
+### 2. Locality + coverage (`chike/locality.py`, live at `7c05968`, authority fix live at `f71055f`)
+- A figure must trace to the facts **retrieved for this answer**, and for a question naming a listed subject (Class C, interest WHT, software WHT, AMT, non-citizen employee under GN 487A) to a fact **about that subject**; that subject's fact must also carry
+  the figure asked for, else "Sina uhakika na hilo; thibitisha na <authority>". The five live inventions are permanent tests on the real index rows (R45): `tests/test_locality_2026_12_02.py`, 12 plants.
+- **Priced before deploy (R21/R22):** the GLOBAL figure trace would flag **59 of 234** gate fact-path rows, **48 judged correct** by the last gate, so the v1 path uses the narrow subject-only form (**0 of 234**); the phrase step keeps the global one.
+  `docs/decisions/2026-12-02_locality_and_coverage.md`, `eval/results/locality_guard_price_2026_12_02.json`. **Seen-population caveat:** the independent test is the founder's hold-out.
+- The first pricing run read `[MODEL-WRITTEN TEXT]` (the CP4 artifact redacts model text) and reported 0 flags: an **inert instrument**, caught by counting figures in the replies it saw; the script now asserts real text.
+- Live check of the authority fix (`eval/results/verify_locality_deploy_live_2026_12_02.json`): five specimens blocked with the right authority (Class C fee and the Kenyan employee to Idara ya Uhamiaji, the rest to TRA), five negatives still answered.
+- **Queued, not done (R10 dir):** `kaggle/eval_gate_production_*.py` does not pass `locality_guard`; propose the change at the next gate refresh.
+
+### 3. The phrase step, measured: it is WORSE than v1 and stays OFF
+- 512-row side-by-side on the live stack (`eval/results/phrase_sidebyside_2026_12_02.json`), floor 0.80 (calibration: 0.80 keeps 42/42 covered number rows and drops 1/16 out-of-corpus; 0.84 keeps 39/42, drops 9/16; the gate is the calibration population, so indicative).
+- **Hand read of 142 rows** (`eval/results/phrase_hand_adjudication_2026_12_02.json`): **24 better / 82 equal / 36 worse**; on the 30 gate rows **4 / 10 / 16**. Failures: degenerate Swahili, an unrelated fact bleeding in, one invented "TZS 120,000", non-answers to covered
+  questions, and **the model-chosen authority naming the Labour Ministry on 42 of 264 phrased replies (0 in the v1 arm)**. Most of the 12 "better" rows on the out-of-scope sets are the out-of-scope gate, which a v2 sender gets without the phrase flag.
+- **Phrased text bypassed the whole fidelity battery** (it sits in the orchestrator's clean stage; the phrase step never passed through it).
+
+### 4. Built after that, NOT yet deployed or measured (local commits `6c6d617`, `9bb6259`, and the harness)
+- **SELECT** (`chike/core_v2/selection.py`): the model only PICKS a retrieved fact (guided JSON `{covers, picks}`); the reply is that fact's own text (leading question and any inner "Thibitisha" sentence trimmed, no word rewritten) + the deterministic authority line.
+  **Constraint found while building it: 123 of the 224 index rows are English "key: value" rows written for the model.** Sending one verbatim would put English in front of a participant, so a pick of one is *not* sent ("Sina uhakika", diag `picked_english_row`),
+  which counts the cost of that limit; the fix is Swahili renderings, not written here.
+- **THE HARD RULE:** every phrased or selected reply passes `Orchestrator.guard_text` (the production guard stage) before it is sent; if the guard stage cannot run, nothing unguarded is sent (falls to v1). A selected row stating a wrong dividend rate is replaced by the locked
+  statement on both new paths (test). **Gap found:** a fact-path "NSSF due on the 10th" is **not** caught, because D-FIDELITY-29 runs on the compute path only.
+- **Phrase fixes:** no model authority (schema field removed), top fact + a second only within 0.03, a degenerate/echo detector (a `?` in the answer, or a repeated 5-word run; it catches 10 of the 36 "worse" rows and flags 9 acceptable ones, which fall back to v1). 30 + 29 tests, 21 plants.
+- Three-arm harness (`eval/controls/three_arm_measure_2026_12_03.py`, 13 tests, 7 plants) is committed **before** any result (R18). **Waiting on push + deploy approval.**
+
+### 5. Cold start, and two claims of mine that were wrong
+- **Wrong claim 1:** "natural starts restore fine; the warm script's forced stop causes the failures." **Wrong claim 2:** "three concurrent restores succeeded" (it was **one success and two failures**).
+- **Measured from the container logs** (`eval/results/cold_start_restore_timeline_2026_12_03.json`): over 5 hours **16 restore attempts, 13 failed (exit 137, "Will retry with no snapshots"), 3 ok, 1 snapshot creation (the original, 18:51)**. A failed restore falls back to a full load and
+  creates no new snapshot, so every later start retries the same one. The rewritten warm script made **4 natural starts, all 4 failed** (116-135 s each; `eval/results/natural_cold_start_repeat_2026_12_03.json`). Forced vs natural does not separate the outcomes.
+- **A failed restore costs about 130 s, the same as the no-snapshot compile-cache path (128 s measured), so today the snapshot buys almost nothing.** Cause not established; candidates (none tested): the worker the container lands on lacking the snapshot in its local cache,
+  a memory limit (exit 137 = SIGKILL; sleep mode backs up 9.6 GiB in CPU RAM and no `memory=` is set), snapshots being specific to a worker type (Modal: "2-3 snapshots per GPU type"). **Not changed:** any chike-core redeploy needs your approval.
+- `scripts/post_deploy_warm.py` rewritten (`9bb6259`): one natural start per iteration, nothing is ever stopped, the verdict is read from the logs (a duration cannot tell a restore from a failed one, and `health()` says "snapshot" either way), exit 1 on any failed restore, unreadable
+  logs, a repeated build or an app that never scales down. It caught all four failures. 25 tests, 11 plants. **Never pipe it** (CLAUDE.md 1b): the earlier "exit 0" was `tail`'s.
+
+### 6. Process notes worth keeping
+- R39 hit **twice** in one module while writing it (a non-raw `\b` compiled to a backspace in the number-scale pattern and in the AMT subject); found by introspecting compiled patterns, now a permanent test.
+- Two plants were **equivalent mutants** (the facts fallback for the authority can no longer change the outcome once every subject question matches a question-level rule); recorded as such rather than asserted around.
+- `pipeline.py` was briefly corrupted by a patch script whose slice anchors were wrong (an earlier identical line made the slice empty); restored from git and redone with explicit edits.
+
+### 7. Open, in order
+1. **Push approval** for the 5 local commits, then deploy (R16) and run the three-arm measurement on the same 142 rows; hand-read the rows where an arm's text differs from v1; founder writes hold-out v2 for the final check.
+2. **Cold start:** decide whether to test an explicit `memory=` and/or a chike-core redeploy (re-snapshot) and re-measure with the new script; until then the honest figure is **about 130 s per chike-core cold start, 81% of the time**, which a supervised pilot absorbs (review waits are minutes to hours).
+3. English-key rows: Swahili renderings are what unlocks SELECT's coverage. 4. The NSSF-"10th" fact-path gap. 5. The kaggle gate flag.
+
 ## 📋 2026-11-11 — **WHATSAPP MOVED OFF WAPPFLY ONTO OUR OWN BRIDGE; SUPERVISED REVIEW NOW SURVIVES A 20-MINUTE GPU START; THE "OFFLINE" SUITE WAS NOT OFFLINE.**
 
 > **Provenance of this entry.** Commit-derived facts cite their SHA. The Wappfly failure history and the
