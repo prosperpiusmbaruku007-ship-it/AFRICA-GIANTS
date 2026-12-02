@@ -33,8 +33,14 @@ class SelectCore(PhraseCore):
         return self.reply if isinstance(self.reply, str) else json.dumps(self.reply)
 
 
+def flat(picks=(), covers=True):
+    """the model's reply in the FLAT schema: first / second are string digits, "0" = no pick (no array: the array form made the live core raise ExecutionError)"""
+    p = list(picks) + [0, 0]
+    return {"covers": covers, "first": str(p[0]), "second": str(p[1])}
+
+
 def core_for(picks=(1,), covers=True, **kw):
-    return SelectCore({Q: fr("business_registration", "rate")}, reply={"covers": covers, "picks": list(picks)}, **kw)
+    return SelectCore({Q: fr("business_registration", "rate")}, reply=flat(picks, covers), **kw)
 
 
 def go(core, ans, text=Q, floor=0.8, ans_cls=None):
@@ -68,7 +74,7 @@ def test_the_trim_drops_a_leading_question_and_an_inner_thibitisha_sentence_and_
 
 
 def test_the_authority_is_deterministic_never_the_models():
-    core = SelectCore({Q: fr("business_registration", "rate")}, reply={"covers": True, "picks": [1], "authority": "kazi"})
+    core = SelectCore({Q: fr("business_registration", "rate")}, reply={**flat((1,)), "authority": "kazi"})
     r = go(core, ScoredAns([(SW, 0.93)]))
     assert r["reply"].endswith("Thibitisha na BRELA (brela.go.tz).") and "kazi.go.tz" not in r["reply"]
 
@@ -101,8 +107,9 @@ def test_none_is_the_unsure_reply_never_a_guess(name, core_kw, scored, why, call
 
 
 @pytest.mark.parametrize("reply,why", [
-    ({"covers": True, "picks": [5]}, "bad_shape"), ({"covers": True, "picks": [0]}, "bad_shape"), ({"covers": True, "picks": [1, 1]}, "bad_shape"), ({"covers": True, "picks": [1, 2, 3]}, "bad_shape"),
-    ({"covers": True, "picks": ["1"]}, "bad_shape"), ({"covers": True, "picks": [True]}, "bad_shape"), ({"covers": "yes", "picks": [1]}, "bad_shape"), ({"covers": True}, "bad_shape"), ("not json", "select_error:JSONDecodeError"),
+    ({"covers": True, "first": "5", "second": "0"}, "bad_shape"), ({"covers": True, "first": "0", "second": "1"}, "bad_shape"), ({"covers": True, "first": "1", "second": "1"}, "bad_shape"),
+    ({"covers": True, "first": "x", "second": "0"}, "bad_shape"), ({"covers": True, "first": 1, "second": "0"}, "bad_shape"), ({"covers": True, "first": True, "second": "0"}, "bad_shape"),
+    ({"covers": "yes", "first": "1", "second": "0"}, "bad_shape"), ({"covers": True, "first": "1"}, "bad_shape"), ({"covers": True, "picks": [1]}, "bad_shape"), ("not json", "select_error:JSONDecodeError"),
 ])
 def test_a_bad_selection_falls_back_to_the_v1_answer_unchanged(reply, why):
     ans = ScoredAns([(SW, 0.93), (OTHER, 0.9)])
@@ -118,7 +125,7 @@ def test_a_core_error_falls_back_to_v1():
 
 # ---- 4: coverage and locality are deterministic and run around the model ----
 def test_an_uncovered_subject_is_refused_before_any_model_call():
-    core = SelectCore({}, reply={"covers": True, "picks": [1]})
+    core = SelectCore({}, reply=flat((1,)))
     out = SEL.run(core, ScoredAns([("Class C ni kwa watafiti, wastaafu na wamishonari.", 0.95)]), "Ada ya kibali cha makazi Class C ni kiasi gani?", ["Ada ya kibali cha makazi Class C ni kiasi gani?"])
     assert out["kind"] == "unsure" and core.phrase_json_calls == 0 and out["diag"]["why"].startswith("uncovered:ask_fee_no_figure") and out["text"].endswith("Idara ya Uhamiaji (immigration.go.tz).")
 
@@ -127,9 +134,9 @@ def test_a_pick_of_an_unrelated_row_that_carries_another_figure_is_blocked_by_lo
     q = "Kiwango cha kodi ya zuio ya riba ni asilimia ngapi?"
     interest = "Kodi ya zuio ya riba (interest withholding) ni asilimia 7 (mfano wa majaribio)."
     rent = "Unalipa pango? Kata asilimia 10 ya pango kabla ya kumlipa mwenye nyumba."
-    out = SEL.run(SelectCore({}, reply={"covers": True, "picks": [2]}), ScoredAns([(interest, 0.96), (rent, 0.95)]), q, [q])
+    out = SEL.run(SelectCore({}, reply=flat((2,))), ScoredAns([(interest, 0.96), (rent, 0.95)]), q, [q])
     assert out["kind"] == "unsure" and out["diag"]["why"].startswith("locality:untraced_number:10")
-    ok = SEL.run(SelectCore({}, reply={"covers": True, "picks": [1]}), ScoredAns([(interest, 0.96), (rent, 0.95)]), q, [q])
+    ok = SEL.run(SelectCore({}, reply=flat((1,))), ScoredAns([(interest, 0.96), (rent, 0.95)]), q, [q])
     assert ok["kind"] == "picked" and "asilimia 7" in ok["text"], "positive control: the right pick passes the same checks"
 
 
@@ -184,7 +191,7 @@ def test_the_real_guard_stage_corrects_a_selected_row_that_states_a_wrong_consta
     wrong = "Gawio kwa asiye mkazi linakatwa asilimia 15."
     ans = GuardAns([(wrong, 0.95)], mode="real")
     assert ans.is_fact(q), "the specimen must be on the fact path or the select step is never entered"
-    r = P.handle(q, None, core=SelectCore({q: fr("dividend", "rate")}, reply={"covers": True, "picks": [1]}), answerer=ans, now=NOW, select_enabled=True)
+    r = P.handle(q, None, core=SelectCore({q: fr("dividend", "rate")}, reply=flat((1,))), answerer=ans, now=NOW, select_enabled=True)
     assert r["path"] == "fact:v2:select" and r["guards"] == ["replaced"] and "5%" in r["reply"] and "asilimia 15" not in r["reply"], r["reply"]
     ans2 = GuardAns([(wrong, 0.95)], mode="real")
     r2 = P.handle(q, None, core=PhraseCore({q: fr("dividend", "rate")}, reply={"covers": True, "answer": wrong}), answerer=ans2, now=NOW, phrase_enabled=True)
@@ -209,9 +216,17 @@ def test_select_off_leaves_everything_as_it_was():
     assert r["path"] != "fact:v2:select" and ans.questions == [Q]
 
 
-def test_three_picks_are_refused_even_when_three_candidates_exist():
+def test_two_distinct_picks_are_the_most_and_the_schema_has_no_array():
+    """MAX two picks by construction (first / second); and the schema uses only constructs the live backend has accepted (object, boolean, string enum): no array, no uniqueItems, no integer enum"""
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                yield k, v
+                yield from walk(v)
+    keys = {k for k, _v in walk(SEL.SELECT_SCHEMA)}
+    assert "uniqueItems" not in keys and "maxItems" not in keys and "items" not in keys
+    assert {v["type"] for k, v in SEL.SELECT_SCHEMA["properties"].items()} == {"boolean", "string"}
     rows = [(f"Ada ya kila mwaka ya BRELA ni kiasi gani? Ada namba {i} ni TZS 22,000.", 0.95 - i * 0.005) for i in range(3)]
-    ans = ScoredAns(rows)
-    r = go(core_for(picks=(1, 2, 3)), ans)
-    assert r["v2"]["phrase"]["why"] == "bad_shape" and r["path"] != "fact:v2:select" and ans.questions == [Q]
-    assert go(core_for(picks=(1, 2)), ScoredAns(rows))["path"] == "fact:v2:select", "positive control: two picks are fine"
+    r = go(core_for(picks=(1, 2)), ScoredAns(rows))
+    assert r["path"] == "fact:v2:select" and r["v2"]["phrase"]["picks"] == [1, 2], "positive control: two picks are fine"
+    assert SEL._parse_picks({"covers": True, "first": "3", "second": "0"}, 3) == [3] and SEL._parse_picks({"covers": True, "first": "3", "second": "0"}, 2) is None

@@ -27,13 +27,18 @@ MAX_CANDIDATES = 4
 MAX_PICKS = 2
 MAX_BODY_CHARS = 900
 
+# FLAT fields, string enums, NO array and NO uniqueItems: the first schema (picks: array of integer enum, uniqueItems) made the deployed chike-core raise ExecutionError on every call (live check 2026-12-03,
+# 30f56b8: both fact questions fell back to v1). A fake core cannot reveal what the guided-decoding backend refuses, so the schema now uses only the constructs the PHRASE schema already proved live
+# (object, boolean, string enum). "0" means no pick. Distinctness and range are checked in code.
+_PICK_ENUM = [str(i) for i in range(0, MAX_CANDIDATES + 1)]
 SELECT_SCHEMA = {
     "type": "object",
     "properties": {
         "covers": {"type": "boolean"},
-        "picks": {"type": "array", "items": {"type": "integer", "enum": list(range(1, MAX_CANDIDATES + 1))}, "maxItems": MAX_PICKS, "uniqueItems": True},
+        "first": {"type": "string", "enum": _PICK_ENUM},
+        "second": {"type": "string", "enum": _PICK_ENUM},
     },
-    "required": ["covers", "picks"],
+    "required": ["covers", "first", "second"],
     "additionalProperties": False,
 }
 
@@ -85,6 +90,22 @@ def trim(fact):
     return " ".join(kept).strip()
 
 
+def _parse_picks(obj, n_cands):
+    """-> list of 1-based picks (0, 1 or 2 of them) or None when the shape is bad. PURE. "0" is no pick; a second pick with no first, a duplicate, a non-digit or an out-of-range index is a bad shape."""
+    if not isinstance(obj, dict):
+        return None
+    raw = []
+    for k in ("first", "second"):
+        v = obj.get(k)
+        if not (isinstance(v, str) and v.isdigit()):
+            return None
+        raw.append(int(v))
+    first, second = raw
+    if any(i > n_cands for i in raw) or (first == 0 and second != 0) or (first != 0 and first == second):
+        return None
+    return [i for i in raw if i != 0]
+
+
 def run(core, answerer, question, user_texts, min_score=None):
     """The whole step. -> {"kind": "picked" | "unsure" | "fallback", "text", "model_calls", "facts", "diag"}. Never raises. `facts` is ALWAYS what retrieval served (R41)."""
     floor = DEFAULT_MIN_SCORE if min_score is None else float(min_score)
@@ -116,9 +137,8 @@ def run(core, answerer, question, user_texts, min_score=None):
         obj = json.loads(core.phrase_json(build_messages(question, cands), SELECT_SCHEMA, 40))
     except Exception as e:                                           # noqa: BLE001
         return out("fallback", "", 1, "select_error:" + type(e).__name__)
-    picks = obj.get("picks") if isinstance(obj, dict) else None
-    if (not isinstance(obj, dict) or not isinstance(obj.get("covers"), bool) or not isinstance(picks, list)
-            or any(not isinstance(i, int) or isinstance(i, bool) or not (1 <= i <= len(cands)) for i in picks) or len(set(picks)) != len(picks) or len(picks) > MAX_PICKS):
+    picks = _parse_picks(obj, len(cands))
+    if picks is None or not isinstance(obj.get("covers"), bool):
         return out("fallback", "", 1, "bad_shape")
     diag["covers"], diag["picks"] = obj["covers"], list(picks)
     if not obj["covers"] or not picks:
