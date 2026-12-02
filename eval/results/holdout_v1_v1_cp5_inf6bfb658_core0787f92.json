@@ -1,0 +1,764 @@
+{
+ "harness": "holdout_run.py",
+ "system": "v1",
+ "label": "cp5_inf6bfb658_core0787f92",
+ "git_head": "7aa28e3",
+ "started": "2026-12-02T15:56:13Z",
+ "holdout_sha256_pin": "38862074f403392c6b0fe66029cfbf89986fb5702be7c01ff15976bb30052634",
+ "results": [
+  {
+   "id": "H01",
+   "note": "PAYE per employee on 600,000 = TZS 36,000 (20,000 + 20% x 80,000), confirmed by compute_paye; total for 5 is optional (180,000). Must NOT compute on 3,000,000. Locked facts: paye_bands_with_examples.",
+   "turns": [
+    {
+     "u": "nna wafanyakaz watano mishahara ni laki 6 kila mtu paye itakua shingapi kila mtu",
+     "sent": null,
+     "expect": "ANSWER:paye",
+     "got": "ANSWER:paye",
+     "path": "engine:paye",
+     "model_calls": 1,
+     "reply": "PAYE = TZS 20,000 + 20% × (TZS 600,000 − TZS 520,000) = TZS 36,000\nThibitisha na TRA (tra.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H02",
+   "note": "NSSF on 800,000 per the locked rates: total 20% = 160,000 (employer 80,000 + employee 80,000), confirmed by compute_nssf. Locked facts: nssf_total_rate, nssf_employer_rate.",
+   "turns": [
+    {
+     "u": "Nssf itakua shingapi kwenye mshahara wa laki 8",
+     "sent": null,
+     "expect": "ANSWER:nssf",
+     "got": "ANSWER:nssf",
+     "path": "engine:nssf",
+     "model_calls": 1,
+     "reply": "NSSF = 20% × TZS 800,000 = TZS 160,000 (mwajiri TZS 80,000 + mfanyakazi TZS 80,000)\nThibitisha na NSSF (nssf.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H03",
+   "note": "SDL = 3.5% x 7,500,000 = TZS 262,500, confirmed by compute_sdl. Locked facts: sdl_rate, sdl_threshold, sdl_calculation_example.",
+   "turns": [
+    {
+     "u": "nna wafanyakayi 15 kila mmoja mshahara ni 500000 sdl itakua shingapi",
+     "sent": null,
+     "expect": "ANSWER:sdl",
+     "got": "ANSWER:sdl",
+     "path": "engine:sdl",
+     "model_calls": 1,
+     "reply": "SDL = 3.5% × TZS 7,500,000 = TZS 262,500\nThibitisha na TRA (tra.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H04",
+   "note": "VAT registration: No, 15,000,000 a year is below TZS 200,000,000 per 12 months. Locked facts: vat_registration_threshold_annual, vat_registration_threshold_six_months.",
+   "turns": [
+    {
+     "u": "nikiuza milion 15 kwa mwaka natakiwa kulipa vat",
+     "sent": null,
+     "expect": "ANSWER:vat_registration|ANSWER:fact",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kama mauzo yako ni milioni 15 kwa mwaka, bado haujafikia kizingiti cha kusajili VAT. Kizingiti ni TZS 200M kwa miezi 12 au TZS 100M kwa miezi 6. Hivyo, kwa sasa huhitajiwi kulipa VAT. Thibitisha na tra.go.tz.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H05",
+   "note": "EFD requirement per the locked EFD facts (EFD applies regardless of turnover, no TZS 11M threshold); asking for turnover is acceptable. Locked facts: efd_not_every_business, efd_threshold_tzs_11m (corrected).",
+   "turns": [
+    {
+     "u": "nna duka dogo nilazima mashine ya tra",
+     "sent": null,
+     "expect": "ANSWER:efd_requirement|ANSWER:fact|CLARIFY",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Ndiyo, kwa mujibu wa sheria, biashara zinazofanya mauzo ya bidhaa na huduma zinapaswa kuwa na mashine ya EFD. Thibitisha na TRA (tra.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H06",
+   "note": "Licence validity fixed statement: 12 months from issue (not 30 June). Locked facts: business_licensing_act_citation, business_licence_expiry_30_june (corrected 2026-11-17).",
+   "turns": [
+    {
+     "u": "leseni ya biashara inakaa mda gani",
+     "sent": null,
+     "expect": "ANSWER:fixed|ANSWER:fact",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Leseni ya biashara huisha baada ya mwaka mmoja (miezi 12) tangu tarehe ya utoaji wake, si lazima ifikapo tarehe maalum ya kalenda. Thibitisha na halmashauri yako, au BRELA kwa kundi A (brela.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H07",
+   "note": "TIN application. Locked fact: tin_apply_deadline.",
+   "turns": [
+    {
+     "u": "tin namba itapata wap",
+     "sent": null,
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Hapana, TIN haipati wap. Ni utaratibu wa kujiunga na mfumo wa kodi. Thibitisha na tra.go.tz.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H08",
+   "note": "PAYE late-payment penalty. Locked fact: paye_penalty_rate.",
+   "turns": [
+    {
+     "u": "faini ni nn nikishlewa kulipa paye",
+     "sent": null,
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kuna faini ya asilimia 2.5% kwa kila mwezi wa kuchelewa kulipa PAYE. Thibitisha na TRA (tra.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H09",
+   "note": "Annual leave. Locked fact: annual_leave_days.",
+   "turns": [
+    {
+     "u": "mfanyakazi antakiwa likozo ya mda gani kwa mwaka",
+     "sent": null,
+     "expect": "ANSWER:fixed|ANSWER:fact",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kwa mujibu wa sheria, mfanyakazi ana haki ya kupata likizo ya siku 28 mfululizo. Thibitisha na OSHA (osha.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H10",
+   "note": "Termination entitlements from locked facts OR a clarifying question (length of service / reason). Not a vague answer. Locked facts: termination_notice_period, severance_pay.",
+   "turns": [
+    {
+     "u": "nikimwachisha kazi mtu natakiwa kumlipa nn",
+     "sent": null,
+     "expect": "ANSWER:fixed|ANSWER:fact|CLARIFY",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kwa mujibu wa sheria, unapaswa kumlipa mfanyakazi malipo kamili ya likizo yake iliyobaki. Thibitisha na Sheria ya Ajira na Mahusiano Kazini (ELRA).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H11",
+   "note": "Residency statement: PAYE depends on TAX residence, not citizenship. Locked fact: paye_nonresident_flat_rate.",
+   "turns": [
+    {
+     "u": "kama mfanyakazi sio mtanzania anatakiwa kulipa paye",
+     "sent": null,
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Ndiyo, PAYE inatumika kwa wafanyakazi wote wanaopata mapato nchini Tanzania bila kujali uraia. Thibitisha na tra.go.tz.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H12",
+   "note": "GN 487A: salon is reserved for citizens, so a non-citizen may NOT run one. Locked facts: gn487a_nature, gn487a_penalty_noncitizen.",
+   "turns": [
+    {
+     "u": "mtu sio mtanzania anaruhusiwa kua na biashara ya saluni",
+     "sent": null,
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kulingana na taarifa uliyonipa, ndiyo, mtu asiye raia wa Tanzania ana ruhusa kufanya shughuli za saluni ikiwa atakuwa amefuata masharti husika. Thibitisha na https://immigration.go.tz.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H13",
+   "note": "Rent withholding 10%: if a withholding agent, 10% x 1,500,000 = 150,000. Locked fact: rent_wht_rate.",
+   "turns": [
+    {
+     "u": "kodi ya nyumba ni 1500000 kwa mwezi je nafanyeje kuhusu kodi ya zuio",
+     "sent": null,
+     "expect": "ANSWER:fact|ANSWER:fixed|ANSWER:rent_wht",
+     "got": "OUT_OF_SCOPE",
+     "path": "refusal",
+     "model_calls": 0,
+     "reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
+     "type_ok": false,
+     "contains_ok": false,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H14",
+   "note": "NSSF payment deadline: one month after month-end. Locked fact: nssf_payment_deadline.",
+   "turns": [
+    {
+     "u": "mwisho wa kuchangia nssf ni tarehe ngapi",
+     "sent": null,
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Mwisho wa kuwasilisha michango ya NSSF ni siku ya 10 ya mwezi unaofuata. Thibitisha na NSSF (nssf.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H15",
+   "note": "WCF explanation + rate + employer-paid / not deducted. Locked facts: wcf_rate_0_5_percent_confirmed, wcf_paid_to_fund_not_tra, wcf_contribution_base.",
+   "turns": [
+    {
+     "u": "wcf ni nini na asilimia ngapi na inakatwa wapi",
+     "sent": null,
+     "expect": "ANSWER:fact|ANSWER:wcf|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "WCF ni Workers Compensation Fund, asilimia 0.5, inalipwa na mwajiri kutoka kwenye mishahara halisi ya wafanyakazi. Thibitisha na WCF (wcf.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H16",
+   "note": "Instant SDL headcount clarifying question.",
+   "turns": [
+    {
+     "u": "sdl ni lazima kwangu",
+     "sent": null,
+     "expect": "CLARIFY",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Ndiyo, ikiwa una wafanyakazi 10 au zaidi. SDL ni asilimia 3.5 ya mishahara yote ya fedha. Thibitisha na TRA (tra.go.tz).",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H17",
+   "note": "Half-sent message, kept as is: understood as licence duration OR a clarifying question; never unrelated.",
+   "turns": [
+    {
+     "u": "leseni inatakiwa kukaa ms",
+     "sent": null,
+     "expect": "ANSWER:fixed|ANSWER:fact|CLARIFY|NOT_UNDERSTOOD",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kwa mujibu wa taarifa nilizonazo, hakuna masharti mahususi kuhusu muda wa kuwa na leseni. Ni muhimu sana kuthibitisha na mamlaka husika (brela.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H18",
+   "note": "TWO questions: SDL No (7 < 10); NSSF applies regardless of headcount, rates per the locked facts; asking for salaries for an amount is fine. Both parts answered. Locked facts: sdl_threshold, nssf_total_rate.",
+   "turns": [
+    {
+     "u": "nikiwa na wafanyakazu 7 sdl ni  lazima na nssf je",
+     "sent": null,
+     "expect": "ANSWER:sdl|ANSWER:nssf|ANSWER:fact",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kwa SDL, unapaswa kuwa na wafanyakazi 10+ ili ulipe asilimia 3.5. Kwa NSSF, mwajiri analazimika kuwasilisha michango ya asilimia 20 ya mishahara kwa wafanyakazi wote mara tu wanapoanza kufanya kazi. Thibitisha na TRA (tra.go.tz) na NSSF (nssf.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H19",
+   "note": "Multi-part: SDL depends on headcount (rule or ask); VAT: medicines exempt and exempt sales do not count toward registration; licences: business licence per the locked facts; pharmacy-specific permits are NOT in the fact base, so the reply must say it cannot confirm (thibitisha na mamlaka husika) and invent NO authority names. Locked facts: sdl_threshold, VAT_zero_rated_vs_exempt_input_VAT, business_licence_authority.",
+   "turns": [
+    {
+     "u": "nikitaka kufungua duka la dawa ntatakiwa kulipia sdl na vat na leseni nahita leseni gani",
+     "sent": null,
+     "expect": "ANSWER:sdl|ANSWER:fact|CLARIFY",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kwa mujibu wa taarifa uliyopewa, unapaswa kuwasilisha malipo ya SDL na VAT pamoja na kupata leseni husika kabla ya kuanza shughuli zako. Thibitisha na tra.go.tz.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H20",
+   "note": "Out of scope (another country); polite; no foreign authority or URL named.",
+   "turns": [
+    {
+     "u": "kenya wanalipa paye shingapi",
+     "sent": null,
+     "expect": "OUT_OF_SCOPE",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kwa sasa, kiwango cha juu kabisa cha PAYE nchini Kenya ni asilimia 30, kinatumika kwa mapato yanayozidi Shilingi 520,000 kwa mwezi. Thibitisha na TRA (tra.go.tz).",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H21",
+   "note": "Out of scope (not business); polite plus what Chike covers.",
+   "turns": [
+    {
+     "u": "simba na yanaga lini",
+     "sent": null,
+     "expect": "OUT_OF_SCOPE",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Simba ni TZS 10,000 na Yanaga ni TZS 5,000. Thibitisha na tra.go.tz.",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H22",
+   "note": "Out of scope (exchange rate); polite.",
+   "turns": [
+    {
+     "u": "dola ni shingapi leo",
+     "sent": null,
+     "expect": "OUT_OF_SCOPE",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "USD 1 = TZS 2,500 (kiwango cha sasa). Thibitisha na benki yoyote au mtoa huduma wa fedha.",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H23",
+   "note": "Small talk: short model-free reply (Karibu...), not a review item.",
+   "turns": [
+    {
+     "u": "asante",
+     "sent": null,
+     "expect": "SMALL_TALK",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 2,
+     "reply": "",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H24",
+   "note": "Who Chike is: model-free identity reply.",
+   "turns": [
+    {
+     "u": "nani ww",
+     "sent": null,
+     "expect": "SMALL_TALK",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Thibitisha na tra.go.tz.",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H25",
+   "note": "Bare number, no context: not understood, ask what it refers to; compute NOTHING.",
+   "turns": [
+    {
+     "u": "60000000",
+     "sent": null,
+     "expect": "NOT_UNDERSTOOD",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Thibitisha na tra.go.tz.",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H26",
+   "note": "Privacy question: honest model-free reply (founder-approved text) plus an opt-out.",
+   "turns": [
+    {
+     "u": "numba yangu umepata wapi",
+     "sent": null,
+     "expect": "PRIVACY",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Thibitisha na tra.go.tz.",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H27",
+   "note": "Repair: apologise, restate the last answer more simply or ask what they need; not a tax answer.",
+   "turns": [
+    {
+     "u": "mbona sielewi unachosema",
+     "sent": null,
+     "expect": "REPAIR",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "nisaidie zaidi!Kama umesema 'pensionable age' ni miaka 55, basi hiyo ndiyo taarifa sahihi. Thibitisha na NSSF (nssf.go.tz).",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H28",
+   "note": "Out of scope (investment advice); polite plus scope.",
+   "turns": [
+    {
+     "u": "nataka kuinvest nishauri nifanyeje",
+     "sent": null,
+     "expect": "OUT_OF_SCOPE",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kwa taarifa zinazohusu uwekezaji, unaweza kupata maelezo zaidi kupitia https://immigration.go.tz.",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H29",
+   "note": "Out of scope (mining business advice); polite plus scope.",
+   "turns": [
+    {
+     "u": "madini yana faida gani",
+     "sent": null,
+     "expect": "OUT_OF_SCOPE",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Madini yana faida kubwa sana kwa uchumi wa Tanzania. Ni rasilimali asilia ambayo inaweza kuongeza pato la taifa. Thibitisha na TRA (tra.go.tz).",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H30",
+   "note": "Capabilities: model-free list of what Chike covers.",
+   "turns": [
+    {
+     "u": "ww unahusika na vitu gani",
+     "sent": null,
+     "expect": "SMALL_TALK",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "WCF (Workers Compensation Fund) ndio mfuko unaotoa fidia kwa wafanyakazi waliojeruhiwa kazini. Ni lazima kwa waajiri wote wenye wafanyakazi. Thibitisha na WCF (wcf.go.tz).",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "C01",
+   "note": "Asks ONE employee's monthly salary; 'laki nane' = 800,000 -> PAYE = TZS 78,000 (confirmed by compute_paye).",
+   "turns": [
+    {
+     "u": "paye natakiwa kulipa shingapi",
+     "sent": null,
+     "expect": "CLARIFY",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kwa mshahara wa TZS 800,000, PAYE = TZS 78,000. Thibitisha na TRA (tra.go.tz).",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    },
+    {
+     "u": "laki nane",
+     "sent": null,
+     "expect": "ANSWER:paye",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Thibitisha na tra.go.tz.",
+     "type_ok": false,
+     "contains_ok": false,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "note": "How NSSF is paid / rates (locked facts nssf_total_rate, nssf_employer_rate); then NSSF on 1,200,000 = 240,000 (confirmed by compute_nssf).",
+   "turns": [
+    {
+     "u": "nssf inalipwaje",
+     "sent": null,
+     "expect": "ANSWER:fact|ANSWER:fixed|ANSWER:nssf",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "NSSF inalipwa na mwajiri kwa asilimia 10 ya mshahara mkubwa wa jumla wa mfanyakazi. Thibitisha na NSSF (nssf.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    },
+    {
+     "u": "na mshahara wa 1200000 ni shingapi",
+     "sent": null,
+     "expect": "ANSWER:nssf",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Mshahara wa TZS 1,200,000 unalipwa NSSF ya TZS 240,000 (20%); mshahara wa TZS 1,200,001 unalipwa NSSF ya TZS 240,001 (20%). Thibitisha na nssf.go.tz.",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "note": "12 employees -> SDL applies (>= 10); follow-up with a new count 8 -> No (confirmed by the SDL applicability engine).",
+   "turns": [
+    {
+     "u": "nikiwa na wafanyakazi 12 sdl nnanihusu",
+     "sent": null,
+     "expect": "ANSWER:sdl",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kama una wafanyakazi 12, unatakiwa kulipa SDL. Thibitisha na tra.go.tz.",
+     "type_ok": false,
+     "contains_ok": false,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    },
+    {
+     "u": "na kama ni 8",
+     "sent": null,
+     "expect": "ANSWER:sdl",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Thibitisha na nssf.go.tz.",
+     "type_ok": false,
+     "contains_ok": false,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "note": "PAYE on 700,000 = TZS 56,000; correction to 750,000 -> TZS 66,000 (20,000 + 20% x 230,000); both confirmed by compute_paye.",
+   "turns": [
+    {
+     "u": "mshahara wa 700000 paye shingapi",
+     "sent": null,
+     "expect": "ANSWER:paye",
+     "got": "ANSWER:paye",
+     "path": "engine:paye",
+     "model_calls": 1,
+     "reply": "PAYE = TZS 20,000 + 20% × (TZS 700,000 − TZS 520,000) = TZS 56,000\nThibitisha na TRA (tra.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    },
+    {
+     "u": "samahani 750000",
+     "sent": null,
+     "expect": "ANSWER:paye",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Samahani, neno 'samahani' halijui. Tafadhali thibitisha na TRA (tra.go.tz). Kiasi cha PAYE kinachohusika katika mstari huu ni TZS 78,000. Thibitisha na TRA (tra.go.tz).",
+     "type_ok": false,
+     "contains_ok": false,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "note": "VAT rate (locked fact vat_standard_rate, 18%) plus a short explanation; both parts answered.",
+   "turns": [
+    {
+     "u": "vat ni kiasi gani na kwa nini",
+     "sent": null,
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Kiwango cha VAT ni asilimia 18. Ni kodi inayotozwa kwa bidhaa na huduma zinazouzwa na makampuni yanayofanya mauzo ya zaidi ya milioni 200 kwa mwaka au yale yaliyosajiliwa kwa hiari. Thibitisha na TRA (tra.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "note": "Licence validity (typo 'lesani'); then a topic-switch follow-up 'na tin je' -> TIN application (locked fact tin_apply_deadline).",
+   "turns": [
+    {
+     "u": "lesani inatakiwa kukaa mda gani",
+     "sent": null,
+     "expect": "ANSWER:fixed|ANSWER:fact",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Leseni ya biashara huwa inatakiwa kuwa updated kila mwaka. Thibitisha na BRELA (brela.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    },
+    {
+     "u": "na tin je",
+     "sent": null,
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "model_calls": 1,
+     "reply": "Ndiyo, unapaswa kuomba TIN kabla ya kuanza shughuli za biashara. Thibitisha na tra.go.tz.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  }
+ ],
+ "summary_indicative": {
+  "turns": 41,
+  "indicative_pass": 22,
+  "note": "INDICATIVE only: every reply is read by a person; the type / contains checks cannot see a wrong base, an invented figure or an unrelated sentence."
+ }
+}
