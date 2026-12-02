@@ -33,7 +33,7 @@ SBS = os.path.join(RES, "phrase_sidebyside_2026_12_02.json")
 ANA = os.path.join(RES, "phrase_analysis_2026_12_02.json")
 
 
-_WRITE_LOCK = threading.Lock()      # six worker threads share one artifact: unserialised, two of them collided on the same .tmp (WinError 32, the 2026-12-02 calibrate crash)
+_WRITE_LOCK = threading.RLock()      # six worker threads share one artifact: unserialised, two of them collided on the same .tmp (WinError 32, the 2026-12-02 calibrate crash)
 
 
 def _write(path, obj):
@@ -124,9 +124,10 @@ def calibrate(clients, rows, workers=6, path=CAL):
 
     def one(r):
         res = _timed(clients.scored, r["q"])
-        done[r["id"]] = {"pop": r["pop"], "answer_type": r["answer_type"], "q": r["q"], "scored": [[t, round(float(s), 4)] for t, s in res["out"]] if res["ok"] else None,
-                         "error": None if res["ok"] else res["error"], "seconds": res["seconds"]}
-        _write(path, {"harness": "phrase_measure_2026_12_02.py calibrate", "rows": done})
+        with _WRITE_LOCK:                                           # the mutation AND the dump under one lock: a dict that changes size while another thread serialises it crashed the run
+            done[r["id"]] = {"pop": r["pop"], "answer_type": r["answer_type"], "q": r["q"], "scored": [[t, round(float(s), 4)] for t, s in res["out"]] if res["ok"] else None,
+                             "error": None if res["ok"] else res["error"], "seconds": res["seconds"]}
+            _write(path, {"harness": "phrase_measure_2026_12_02.py calibrate", "rows": done})
     with ThreadPoolExecutor(max_workers=workers) as ex:
         list(ex.map(one, todo))
     return done
@@ -165,8 +166,9 @@ def sidebyside(clients, rows, floor, workers=6, path=SBS):
         prev = done.get(r["id"]) or {}
         v1 = prev.get("v1") if (prev.get("v1") or {}).get("ok") else _timed(clients.v1, r["q"])
         v2 = prev.get("v2") if (prev.get("v2") or {}).get("ok") else _timed(clients.v2, r["q"], floor)
-        done[r["id"]] = {"id": r["id"], "pop": r["pop"], "answer_type": r["answer_type"], "q": r["q"], "gold": r["gold"], "v1": v1, "v2": v2}
-        _write(path, {"harness": "phrase_measure_2026_12_02.py sidebyside", "floor": floor, "rows": done})
+        with _WRITE_LOCK:
+            done[r["id"]] = {"id": r["id"], "pop": r["pop"], "answer_type": r["answer_type"], "q": r["q"], "gold": r["gold"], "v1": v1, "v2": v2}
+            _write(path, {"harness": "phrase_measure_2026_12_02.py sidebyside", "floor": floor, "rows": done})
     with ThreadPoolExecutor(max_workers=workers) as ex:
         list(ex.map(one, todo))
     return done

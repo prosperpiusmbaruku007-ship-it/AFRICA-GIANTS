@@ -132,3 +132,14 @@ def test_analyze_counts_states_and_samples_small_populations_in_full_determinist
 
 def test_percentile_helper_ignores_missing_values():
     assert PM.pct([1, 2, 3, 4, 5], 50) == 3 and PM.pct([None, 10], 50) == 10 and PM.pct([], 50) is None
+
+
+def test_many_workers_writing_one_artifact_do_not_crash_or_lose_rows(tmp_path):
+    """2026-12-02: two real crashes, both thread races on the shared artifact (a shared .tmp -> WinError 32; a dict that changed size while another thread serialised it). 6 workers, 120 rows."""
+    big = [{"pop": "gate", "id": f"r{i}", "q": f"q{i}", "answer_type": "number", "gold": "g", "subdomain": "s"} for i in range(120)]
+    path = str(tmp_path / "cal.json")
+    done = PM.calibrate(Fake(), big, workers=6, path=path)
+    assert len(done) == 120 and len(json.load(open(path, encoding="utf-8"))["rows"]) == 120
+    sbs = str(tmp_path / "sbs.json")
+    PM.sidebyside(Fake(), big, 0.8, workers=6, path=sbs)
+    assert len(json.load(open(sbs, encoding="utf-8"))["rows"]) == 120
