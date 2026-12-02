@@ -253,6 +253,8 @@ REVIEW_PUSHES = modal.Dict.from_name("chike-review-pushes-kv", create_if_missing
 CLARIFY_SLOTS = modal.Dict.from_name("chike-clarify-slots-kv", create_if_missing=True)
 # CHIKE v2 conversation memory per sender hash (last 6 turns + stated figures, 30 min). FUTA deletes it (futa_purge "core_sessions").
 CORE_SESSIONS = modal.Dict.from_name("chike-core-sessions-kv", create_if_missing=True)
+# INVITE BLOCKLIST: senders who wrote ACHA / STOP. A salted hash and a timestamp only. NOT in _futa_stores on purpose: a FUTA deletion must not re-allow contact (handler_core.OPT_OUT_TEXT).
+INVITE_BLOCKLIST = modal.Dict.from_name("chike-invite-blocklist-kv", create_if_missing=True)
 # chike-core's operational events (a GPU-snapshot restore that fell back to a normal load). Read by the one-minute sweep below; contains reasons and builds only.
 CORE_OPS = modal.Dict.from_name("chike-core-ops-kv", create_if_missing=True)
 # OUTBOX (founder, 2026-12-02): an answer that could not be SENT for a transient reason (send ceiling, bridge down) is queued here and retried by the one-minute sweep. Key = the idempotency key (the review id,
@@ -1471,6 +1473,8 @@ def webhook(item: dict, token: str = None):
             greet_and_send.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"))
         elif parsed["kind"] == "futa":
             futa_request.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"))
+        elif parsed["kind"] == "opt_out":
+            opt_out_request.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"))
         elif core.futa_confirm_word(parsed["text"]) and _futa_is_pending(parsed["sender"]):
             futa_confirm.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"))
         else:
@@ -2731,6 +2735,40 @@ async def futa_request(sender: str, sender_lid: str = None):
     FUTA_PENDING[_sender_key(sender, settings)] = {"ts": _t.time()}
     await core.send_with_retry(_send_once, sender, core.FUTA_PROMPT_TEXT, settings)
     return {"status": "asked"}
+
+
+@app.function(image=image, secrets=SECRETS, timeout=300, retries=0)
+async def opt_out_request(sender: str, sender_lid: str = None):
+    """ACHA / STOP: record the sender on the invite blocklist (hash + timestamp), confirm in one fixed message that offers FUTA. No model, no review, no transcript row. Idempotent. The log says
+    a count only, never a hash or a number."""
+    import time as _t
+    core = _core()
+    settings = _settings()
+    for h in {_sender_key(sender, settings), *(([core.sender_ids(sender_lid, settings.sender_salt)[0]]) if sender_lid else [])}:
+        INVITE_BLOCKLIST.put(h, {"ts": _t.time()}, skip_if_exists=True)
+    try:
+        print(f"[opt-out] recorded ({len(INVITE_BLOCKLIST)} on the blocklist)", flush=True)
+    except Exception:                                                # noqa: BLE001
+        print("[opt-out] recorded", flush=True)
+    await core.send_with_retry(_send_once, sender, core.OPT_OUT_TEXT, settings)
+    return {"status": "opted_out"}
+
+
+@app.function(image=image, secrets=SECRETS)
+def invite_check_remote(numbers: list):
+    """For the INVITE PROCESS: which of these numbers have opted out? Callable only with workspace credentials (no HTTP surface). Returns a list of booleans (True = DO NOT CONTACT), in order. The numbers
+    are hashed here with the server-side salt and are never logged or stored. An unreadable blocklist returns True for everyone (fail closed)."""
+    core = _core()
+    settings = _settings()
+    try:
+        keys = set(INVITE_BLOCKLIST.keys())
+    except Exception:                                                # noqa: BLE001
+        return [True for _ in numbers]
+    out = []
+    for n in numbers:                                                # every STRING FORM of the number (255..., +255..., 0..., @s.whatsapp.net, @c.us): the webhook records the form it was delivered, which is not the form an invite list holds
+        forms = {str(n), *core.futa_identity_forms(str(n))}
+        out.append(any(core.invite_blocked(core.sender_ids(f, settings.sender_salt)[0], keys) for f in forms))
+    return out
 
 
 @app.function(image=image, secrets=SECRETS, timeout=1800)

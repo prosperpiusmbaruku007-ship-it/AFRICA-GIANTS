@@ -495,7 +495,7 @@ def parse_webhook(body):
               or (messages.get("key") or {}).get("remoteJid") or "")
     if not text or not sender:
         return None
-    kind = "futa" if futa_word(text) else ("greeting" if text.lower() in GREETINGS else "question")
+    kind = "futa" if futa_word(text) else ("opt_out" if opt_out_word(text) else ("greeting" if text.lower() in GREETINGS else "question"))
     out = {"kind": kind, "sender": sender, "text": text}
     quoted = messages.get("quotedId") or (messages.get("key") or {}).get("quotedId")      # the bridge forwards the quoted message id (2026-11-28, reply-to-approve)
     if isinstance(quoted, str) and quoted.strip():
@@ -3704,6 +3704,25 @@ FUTA_INCOMPLETE_TEXT = (
 
 def _plain_word(text):
     return re.sub(r"[^\w]", "", str(text or "").lower())
+
+
+# OPT-OUT (founder, 2026-12-03): the exact word ACHA or STOP from ANY sender. Model-free, never a question, never held for review. It records the sender in the INVITE BLOCKLIST (a salted hash and a
+# timestamp: nothing else), confirms, and offers FUTA. The blocklist entry deliberately SURVIVES a FUTA deletion: it is the minimum record needed to keep honouring "do not contact me", and
+# deleting it would silently re-allow contact.
+OPT_OUT_TEXT = (
+    "Sawa, hatutakutumia tena ujumbe wa mwaliko wala ujumbe wowote wa kwanza kutoka kwetu. "
+    "Ukiuliza swali mwenyewe, tutajibu. Ukitaka pia taarifa zako zifutwe, andika *FUTA*."
+)
+
+
+def opt_out_word(text):
+    """True only for the exact word ACHA or STOP (any case, surrounding punctuation ignored). 'acha kunitumia', 'stop sending' and any sentence are ordinary text."""
+    return _plain_word(text) in ("acha", "stop")
+
+
+def invite_blocked(sender_hash, blocklist_keys):
+    """True when this sender hash is on the invite blocklist. Fails to NOT-blocked only for a malformed hash (nothing to match); an unreadable store is the caller's to treat as blocked."""
+    return isinstance(sender_hash, str) and bool(sender_hash) and sender_hash in set(blocklist_keys or ())
 
 
 def futa_word(text):
