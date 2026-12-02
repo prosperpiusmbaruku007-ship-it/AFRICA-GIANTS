@@ -1,0 +1,10 @@
+{
+  "app": "chike-core (new production core app, deployed 2026-12-02 12:50Z from 6bfb658) and chike-core-dev",
+  "mode": "post_deploy_warm cycling, every counted start COLD (stop with --yes, wait until gone, then time the first health call)",
+  "pass_1": {"started": "2026-12-02T12:51:43Z", "finished": "2026-12-02T13:05:14Z", "cycles": 6, "starts_s": [119, 134, 11, 100, 133, 111], "exit_code": 1},
+  "pass_2": {"started": "2026-12-02T13:05:36Z", "finished": "2026-12-02T13:24:54Z", "cycles": 8, "starts_s": [155, 241, 23, 104, 128, 99, 99, 131], "exit_code": 1},
+  "totals": {"cold_starts": 14, "snapshot_builds_gt_60s": 12, "restores": 2, "restore_s": [11, 23], "two_consecutive_restores": false},
+  "health_after_pass_2": {"chike-core": {"restore": "snapshot", "fallback_reason": null, "load_s": 78.3, "build": "6bfb658"}, "chike-core-dev": {"restore": "snapshot", "fallback_reason": null, "load_s": 62.1, "build": "59c68d8", "note": "its own first start in this check took 99 s"}},
+  "contrast": "chike-core-dev SETTLED earlier the same day (core_snapshot_restore_live_run5_cycling.json: 137/135/131 builds then 19/19 s restores at 11:42-11:51Z) and then needed 99 s (a build) for a start roughly 90 minutes later.",
+  "reading": "What is MEASURED: on the production core app 12 of 14 cold starts built a snapshot (99-241 s) and only 2 restored (11 s, 23 s), never twice in a row; the dev app that restored at 19 s at 11:51Z took 99 s ~90 minutes later. No restore fell back (restore=snapshot, fallback_reason null). What is NOT established: why. Candidates, none tested: snapshots are not durable across idle time, they are per worker host type and L4 hosts vary, or the weights/compile-cache state the snapshot depends on changes. CONSEQUENCE for planning: a cold start of the core after idle should be budgeted at ~100-240 s, not 18 s; restores happen but cannot be relied on. Fine for the founder's test phone (the slow-ack ladder covers it); it is a decision point before real participants (keep-warm costs ~$9/day, measured earlier) and the 18 s figure must not be quoted as the cold-start cost without this caveat."
+}
