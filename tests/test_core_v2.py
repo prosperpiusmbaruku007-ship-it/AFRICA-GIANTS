@@ -141,7 +141,8 @@ def test_a_slot_value_the_user_never_wrote_is_dropped_and_the_engine_asks_instea
     core = FakeCore({"natakiwa kulipa SDL?": fr("sdl", "applicability", slots={"employee_count": 6})})   # the model INVENTED 6
     r, ans = run(core, "natakiwa kulipa SDL?")
     assert r["reply"] == clar.applicability_clarification("sdl") and r["v2"]["violations"] == ["employee_count"]
-    assert ans.questions == [], "an ungrounded figure never reaches an engine"
+    assert ans.questions == ["natakiwa kulipa SDL?"], "the engine got the user's own words; the invented 6 never reached it"
+    assert r["session"]["slots"]["employee_count"] is None, "and it was not remembered"
 
 
 @pytest.mark.parametrize("value,text,ok", [
@@ -155,7 +156,7 @@ def test_grounding_reads_the_users_own_words_the_way_v1_does(value, text, ok):
 def test_paye_is_never_computed_on_a_total():
     core = FakeCore({"PAYE ya jumla ya mishahara yote ni milioni 8": fr("paye", "compute", slots={"payroll_total": 8000000})})
     r, ans = run(core, "PAYE ya jumla ya mishahara yote ni milioni 8")
-    assert r["reply"] == clar.PAYE_PER_EMPLOYEE and "2,228,000" not in r["reply"] and ans.questions == []
+    assert r["reply"] == clar.PAYE_PER_EMPLOYEE and "2,228,000" not in r["reply"] and ans.questions == ["PAYE ya jumla ya mishahara yote ni milioni 8"], "the existing path's own total guard answered, in the user's words"
     assert r["session"]["pending"] == {"kind": "salary_one_employee", "topic": "paye"}
 
 

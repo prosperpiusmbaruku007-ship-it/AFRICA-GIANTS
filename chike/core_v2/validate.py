@@ -5,6 +5,7 @@ A slot value is GROUNDED only if it can be read from the participant's OWN words
 '500k' / '8m' slang, scale words (laki / elfu / milioni), spelled counts, and an explicit 'sina wafanyakazi' for a headcount of 0. An ungrounded value is DROPPED (never repaired), so a model
 that invents or computes a figure cannot get it into an engine; the policy then asks. PAYE is per employee: a payroll TOTAL is never accepted as one salary.
 """
+import difflib
 import re
 
 from chike import swahili_numbers as swn
@@ -69,3 +70,18 @@ def validate_slots(frame, texts):
 def paye_offered_a_total(frame_slots, text):
     """PAYE is per employee. True when the participant gave a payroll TOTAL and no single salary."""
     return frame_slots.get("payroll_total") is not None and frame_slots.get("salary_one_employee") is None
+
+
+_PEOPLE_FUZZY = ["wafanyakazi", "wafanyikazi", "waajiriwa", "watu", "vibarua", "wafanyabiashara", "employees", "employee", "staff", "workers", "worker"]
+
+
+def count_near_people_noun(value, text):
+    """True when the number `value` appears in `text` within three tokens of a word that is CLOSE to a people noun ('wafanyakayi', 'wafanyikazi', 'employees'...). The cutoff is deliberate: 'matawi'
+    (branches) must NOT count, because a number is only a headcount when it counts people. Fuzzy on the noun, exact on the number; used ONLY to recover a headcount v1's own parser missed."""
+    toks = re.findall(r"[a-z0-9]+", (text or "").lower())
+    for i, t in enumerate(toks):
+        if t.isdigit() and int(t) == value:
+            for w in toks[max(0, i - 3): i + 4]:
+                if not w.isdigit() and len(w) >= 4 and difflib.get_close_matches(w, _PEOPLE_FUZZY, n=1, cutoff=0.74):
+                    return True
+    return False

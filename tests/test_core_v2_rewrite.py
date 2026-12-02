@@ -82,7 +82,8 @@ def test_a_slot_is_asked_for_only_when_the_task_needs_it(task):
 def test_a_slot_is_still_asked_for_when_the_task_computes(task):
     core = FakeCore({"Natakiwa kulipa SDL?": fr("sdl", task)})
     r, ans = run(core, "Natakiwa kulipa SDL?")
-    assert r["reply"] == clar.applicability_clarification("sdl") and ans.questions == []
+    assert r["reply"] == clar.applicability_clarification("sdl") and ans.questions == ["Natakiwa kulipa SDL?"], "a self-contained ask is the existing path's own question"
+    assert r["session"]["pending"] == {"kind": "employee_count", "topic": "sdl"} and r["model_calls"] == 0, "pending is set from the existing path's ask, and the fixed ask stays instant-eligible"
 
 
 def test_a_complete_question_the_frame_could_not_classify_is_handed_on_but_a_low_confidence_fragment_is_not():

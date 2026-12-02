@@ -13,7 +13,7 @@ The model understands and phrases; it is never a source of facts or numbers. If 
 import json
 import re
 
-from chike import swahili_numbers as swn
+from chike import clarification as clar, swahili_numbers as swn
 from chike.core_v2 import checker, frame as F, policy, session as S, validate as V
 
 PHRASE_SYSTEM = (
@@ -54,7 +54,14 @@ def canonical_question(frame, slots, text, context=True):
     return " na pia ".join(parts)
 
 
+_ANCHOR = {"sdl": "SDL", "paye": "PAYE", "nssf": "NSSF", "wcf": "WCF", "vat": "VAT", "efd": "EFD"}
+
+
 def _one(topic, task, slots, text, solo):
+    if task not in ("compute", "applicability", "rate") and solo:
+        # a deadline / penalty / procedure / registration follow-up is NOT a computation: keep the user's own words and only ANCHOR the remembered subject ("na inalipwa lini?" -> "SDL: na inalipwa lini?")
+        label = _ANCHOR.get(topic)
+        return f"{label}: {text}" if label and label.lower() not in text.lower() else text
     emp, sal, tot = (slots.get(k) for k in ("employee_count", "salary_one_employee", "payroll_total"))   # NOT `amount`: a generic figure is never relabelled as a wage
     if topic == "sdl":
         if task == "rate":
@@ -177,12 +184,14 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
         frame["topic"] = sess["topic"]
     merged = dict(sess["slots"])
     # a stated zero headcount ("sina wafanyakazi") is a slot the model may have missed: read it deterministically
-    if frame.get("topic") == "sdl" and merged.get("employee_count") is None and swn.states_no_employees(text):
+    if frame.get("topic") == "sdl" and swn.states_no_employees(text) and not re.search(r"\d", text) and swn.sole_headcount(text) is None:   # a stated zero also CORRECTS a remembered count
         merged["employee_count"] = 0
         S.set_slot(sess, "employee_count", 0)
 
-    # 5. POLICY
-    pol = policy.decide(frame, merged, text, bad, sess)
+    # 5. POLICY (slot clarifications only for contextual turns; a self-contained message is answered by the existing path in the user's own words)
+    ctx = context_needed(frame, merged, text)
+    cur_keep, _ = V.validate_slots(frame, [text])           # what THIS message states, as opposed to what memory holds
+    pol = policy.decide(frame, merged, text, bad, sess, context=ctx, current=cur_keep)
     diag["policy"] = pol["why"]
     if pol["action"] != "answer":
         if pol["pending"]:
@@ -191,7 +200,6 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
         return finish(res, assistant_text=pol["reply"])
 
     # 6. ANSWER through the existing engines / fixed statements / fact retrieval
-    ctx = context_needed(frame, merged, text)
     q = canonical_question(frame, merged, text, context=ctx)
     diag["canonical"] = q
     diag["rewritten"] = q != text
@@ -204,13 +212,38 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
                 res = {"reply": ph["text"], "path": "fact:v2", "working": None, "facts": facts, "model_calls": 2, "guards": [], "frame": frame, "action": "answer"}
                 return finish(res)
     out = _run_answer(answerer, q)
+    if not ctx and _is_slot_ask(out) == ("employee_count", "sdl"):
+        # RECOVERY (self-contained message): the existing path asked for a headcount. If the frame read one that is grounded in THIS message and sits next to a people-noun-like word ("wafanyakayi 6"),
+        # the existing parser merely missed a typo: retry with the validated count. A number next to anything else ("matawi 6") is never a headcount.
+        cnt = merged.get("employee_count")
+        if cnt is not None and frame.get("topic") == "sdl" and V.grounded(cnt, [text]) and V.count_near_people_noun(cnt, text):
+            retry = _run_answer(answerer, canonical_question({**frame, "task": "applicability", "multi_topics": []}, merged, text, context=True))
+            if _is_slot_ask(retry) is None:
+                diag["recovered_headcount"] = True
+                diag["canonical"] = f"recovered: {cnt}"
+                out = retry
     out["frame"] = frame
     out["action"] = "answer"
     # the understanding call chose the slots the engine used: count it, so a model-understood engine answer is never mistaken for a model-free one
     mc = out.get("model_calls")
-    out["model_calls"] = None if mc is None else mc + 1
-    out["clarify"] = bool(out.get("path", "").endswith(":ask"))
+    ask = _is_slot_ask(out)
+    # ...EXCEPT when the reply is exactly one of the FIXED slot questions: the frame only decided to hand the message on, it chose nothing in that text, so the existing path's own count stands
+    # (0 for the SDL / PAYE asks -> they stay instant, as the founder approved, for a v2 sender too).
+    out["model_calls"] = None if mc is None else (mc if ask else mc + 1)
+    out["clarify"] = bool(out.get("path", "").endswith(":ask") or out.get("path") == "clarification")
+    if ask:
+        S.set_pending(sess, *ask)                       # whatever the existing path asked, the NEXT bare number answers it
     return finish(out)
+
+
+def _is_slot_ask(out):
+    """(pending kind, topic) when the existing path's reply is exactly one of the slot questions v2 can take the next message as the answer to, else None."""
+    r = (out.get("reply") or "").strip()
+    if r == clar.applicability_clarification("sdl"):
+        return ("employee_count", "sdl")
+    if r in (clar.PAYE_SALARY_ASK, clar.PAYE_PER_EMPLOYEE):
+        return ("salary_one_employee", "paye")
+    return None
 
 
 def _phrase(core, user_text, facts, user_texts):

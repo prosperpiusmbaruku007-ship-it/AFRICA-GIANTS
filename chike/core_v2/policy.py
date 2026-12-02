@@ -41,7 +41,7 @@ def smalltalk_kind(text):
     return "generic"
 
 
-def decide(frame, merged_slots, text, violations, session):
+def decide(frame, merged_slots, text, violations, session, context=True, current=None):
     """-> dict {action, reply, route, pending (kind, topic)|None, why}. PURE.
 
     `frame` is the parsed model frame; `merged_slots` the validated slots after memory; `violations` the slot keys dropped as ungrounded."""
@@ -60,10 +60,13 @@ def decide(frame, merged_slots, text, violations, session):
             return {"action": "topic_clarify", "reply": C.V2_TOPIC_CLARIFY, "route": C.V2_ROUTE_TOPIC_CLARIFY, "pending": None, "why": "oos_flag_low_confidence_asks"}
         return {"action": "answer", "reply": None, "route": None, "pending": None, "why": "oos_flag_advisory:" + ("supported_term" if supported else "high_confidence_handed_to_v1")}
 
-    # 3. compute topics: a PAYE total is never one salary; a missing required slot is ONE fixed question
-    if topic == "paye" and frame.get("task") in ("compute", "applicability", "other") and merged_slots.get("payroll_total") is not None and merged_slots.get("salary_one_employee") is None:
+    # 3. compute topics, CONTEXTUAL turns only: a PAYE total is never one salary; a missing required slot is ONE fixed question. A SELF-CONTAINED message is handed to the existing path untouched --
+    #    it asks for what it needs itself (measured 2026-12-03: asking first interrupted 30 of 400 gate questions the engines answer, because the frame mislabels topics such as OSHA as SDL).
+    # the PAYE-total rule looks at what THIS message states (`current`), not at the merged memory: a remembered one-employee salary must not silently override a payroll total the person just gave
+    cur = merged_slots if current is None else current
+    if context and topic == "paye" and frame.get("task") in ("compute", "applicability", "other") and cur.get("payroll_total") is not None and cur.get("salary_one_employee") is None:
         return {"action": "clarify", "reply": C.PAYE_PER_EMPLOYEE, "route": "clarification", "pending": ("salary_one_employee", "paye"), "why": "paye_total_offered"}
-    if topic in ("sdl", "paye") and frame.get("task") in SLOT_TASKS:
+    if context and topic in ("sdl", "paye") and frame.get("task") in SLOT_TASKS:
         missing = [k for k in ({"sdl": ["employee_count"], "paye": ["salary_one_employee"]}[topic]) if merged_slots.get(k) is None]
         if missing:
             if topic == "sdl":
