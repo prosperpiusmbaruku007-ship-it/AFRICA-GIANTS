@@ -6,7 +6,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, REPO)
 from chike.core_v2.frame import FEWSHOT  # noqa: E402
-TYPES = {"ANSWER:sdl", "ANSWER:paye", "ANSWER:nssf", "ANSWER:wcf", "ANSWER:fact", "ANSWER:fixed", "ANSWER:efd_requirement", "ANSWER:vat_registration", "CLARIFY", "NOT_UNDERSTOOD", "SMALL_TALK", "OUT_OF_SCOPE", "CONFIRM"}
+TYPES = {"CLARIFY", "NOT_UNDERSTOOD", "SMALL_TALK", "OUT_OF_SCOPE", "CONFIRM", "PRIVACY", "REPAIR", "OPT_OUT"}   # plus any ANSWER:<route> (see valid_type)
+
+
+def valid_type(x):
+    return x in TYPES or bool(re.fullmatch(r"ANSWER:[a-z_]+", x))
 
 
 def norm(s):
@@ -14,7 +18,7 @@ def norm(s):
 
 
 def load(path=None):
-    path = path or os.path.join(HERE, "holdout.jsonl")
+    path = path or os.path.join(HERE, "holdout_v1.jsonl")
     if not os.path.exists(path):
         raise SystemExit("holdout.jsonl does not exist yet (the founder writes it)")
     rows = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
@@ -31,7 +35,7 @@ def load(path=None):
             if not isinstance(t.get("u"), str) or not t["u"].strip():
                 errs.append(f"{r['id']} turn {i}: empty message")
                 continue
-            bad = [x for x in t.get("expect", "").split("|") if x not in TYPES]
+            bad = [x for x in t.get("expect", "").split("|") if not valid_type(x)]
             if not t.get("expect") or bad:
                 errs.append(f"{r['id']} turn {i}: expect {t.get('expect')!r} not in {sorted(TYPES)}")
             if norm(t["u"]) in shots:
