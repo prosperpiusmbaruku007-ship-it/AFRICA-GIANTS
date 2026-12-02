@@ -1243,7 +1243,7 @@ class Orchestrator:
             return dataclasses.replace(
                 sub, text=clarification.derived_amount_withheld(rate_text),
                 raw_text=sub.text, needs_clarification=True, guard="replaced")
-        elif (self.locality_guard and sub.computation is None and cleaned.strip() and not locality.verdict(sub.sub_question.text, cleaned, tuple(str(f) for f in (sub.facts or ())))[0]):
+        elif (self.locality_guard and sub.computation is None and cleaned.strip() and not locality.verdict(sub.sub_question.text, cleaned, tuple(str(f) for f in (sub.facts or ())), subject_only=True)[0]):
             # LOCALITY + COVERAGE (founder, 2026-12-02; chike/locality.py). A fact-path body is kept only if (1) every figure in it traces to the facts RETRIEVED for this answer -- to a fact ABOUT the
             # question's subject when it names one -- and (2) for a question naming a listed subject (Class C permit fee, interest / software withholding, a non-citizen employee under GN 487A) a retrieved
             # fact is ABOUT it and carries the figure asked for. The live specimens: Class C fee "TZS 250,000" (an OSHA course fee elsewhere in the index), interest / software WHT "10%" (the RENT rate),

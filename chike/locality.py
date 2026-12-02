@@ -27,6 +27,7 @@ SUBJECTS = {
     "interest_withholding": ([r"\briba\b|\binterest\b", _WITHHOLD], [r"\briba\b|\binterest\b", _WITHHOLD], "rate"),
     "digital_software_withholding": ([r"software|programu|kidijitali|digital|\bwingu\b|\bcloud\b|streaming", _WITHHOLD + r"|\btax\b|\bkodi\b"],
                                      [r"software|programu|kidijitali|digital|\bwingu\b|\bcloud\b|streaming", _WITHHOLD + r"|\btax\b|\bkodi\b|\brate\b|\bkiwango\b"], "rate"),
+    "alternative_minimum_tax": ([r"alternative\s+minimum|\bamt\b|kodi\s+ya\s+chini\s+ya\s+lazima"], [r"alternative\s+minimum|\bamt\b"], None),
     "gn487a_noncitizen_employee": ([r"gn\s*487a", r"mfanyakazi|wafanyakazi|\bemployee|ajiri|ajira", r"\bkenya\b|\buganda\b|raia\s+wa\s+(?!tanzania)|mgeni|wageni|non-?citizen|asiye\s+raia|wasio\s+raia"],
                                    [r"gn\s*487a", r"mfanyakazi|wafanyakazi|\bemployee|ajiri|ajira"], None),
 }
@@ -52,17 +53,48 @@ def _about(fact, name):
     return all(p.search(fact or "") for p in _SUBJ[name][1])
 
 
-def numbers(text):
-    t = _ENUM.sub(" ", text or "")
-    out = set()
-    for m in _NUM.findall(t):
-        s = m.replace(",", "").rstrip(".")
-        try:
-            f = float(s)
-        except ValueError:
-            out.add(s)
+_SCALE = re.compile(r"(?:\bmilioni\s+(\d[\d,.]*)|(\d[\d,.]*)\s*(?:milioni\b|million\b|m\b)|\bbilioni\s+(\d[\d,.]*)|(\d[\d,.]*)\s*(?:bilioni\b|billion\b|b\b)|\belfu\s+(\d[\d,.]*)|(\d[\d,.]*)\s*elfu\b)", re.I)
+_SCALE_MULT = (1e6, 1e6, 1e9, 1e9, 1e3, 1e3)
+_INLINE_ENUM = re.compile(r"\(\d{1,2}\)")
+
+
+def _canon(tok):
+    s = tok.replace(",", "").rstrip(".")
+    try:
+        f = float(s)
+    except ValueError:
+        return s
+    return str(int(f)) if f == int(f) else str(f)
+
+
+def figure_groups(text):
+    """[frozenset of equivalent renderings] one per figure in `text`. "milioni 100", "100M" and "100,000,000" are ONE figure with three spellings; a list marker is not a figure. PURE."""
+    t = _INLINE_ENUM.sub(" ", _ENUM.sub(" ", text or ""))
+    groups = []
+    scaled_spans = []
+    for m in _SCALE.finditer(t):
+        for i, mult in enumerate(_SCALE_MULT):
+            g = m.group(i + 1)
+            if g:
+                base = _canon(g)
+                try:
+                    groups.append(frozenset({base, _canon(str(float(base) * mult))}))
+                except ValueError:
+                    groups.append(frozenset({base}))
+                scaled_spans.append(m.span())
+                break
+    for m in _NUM.finditer(t):
+        if any(a <= m.start() < b for a, b in scaled_spans):
             continue
-        out.add(str(int(f)) if f == int(f) else str(f))
+        groups.append(frozenset({_canon(m.group(0))}))
+    return groups
+
+
+def numbers(text):
+    """every rendering of every figure in `text` (the ALLOWED pool and the legacy flat view). PURE."""
+    out = set()
+    for g in figure_groups(text):
+        out |= g
     return out
 
 
@@ -90,7 +122,7 @@ def trace(reply, question, facts, user_texts=()):
     allowed = set()
     for t in list(pool) + list(user_texts or ()) + [question or ""]:
         allowed |= numbers(t)
-    untraced = sorted(n for n in numbers(reply) if n not in allowed)
+    untraced = sorted(min(g, key=lambda x: (len(x), x)) for g in figure_groups(reply) if not (g & allowed))
     if untraced:
         reasons.append("untraced_number:" + ",".join(untraced)[:60])
     if _PERCENT.search(reply or ""):
@@ -101,8 +133,13 @@ def trace(reply, question, facts, user_texts=()):
     return (not reasons), reasons
 
 
-def verdict(question, reply, facts, user_texts=()):
-    """-> (ok, reasons) for a WRITTEN reply: covered AND traced. PURE."""
+def verdict(question, reply, facts, user_texts=(), subject_only=False):
+    """-> (ok, reasons) for a WRITTEN reply: covered AND traced. PURE.
+    `subject_only=True` (the v1-written path): act ONLY on a question that names a SUBJECTS subject. Priced 2026-12-02 on the 234 gate rows answered on the v1 fact path: the GLOBAL figure trace flagged 72
+    (31%), 59 of them rows the last gate judged CORRECT -- notation, derived figures and list markers the trace cannot equate. Declining a correct answer is the expensive direction (R21), so the global form
+    is for the phrase step only, where a rejection falls back to the v1 answer instead of silence."""
+    if subject_only and not subjects_in(question):
+        return True, []
     c_ok, c_r = coverage(question, facts)
     t_ok, t_r = trace(reply, question, facts, user_texts)
     return (c_ok and t_ok), c_r + t_r

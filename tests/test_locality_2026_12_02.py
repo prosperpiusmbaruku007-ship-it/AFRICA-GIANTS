@@ -199,3 +199,33 @@ def test_a_rate_ask_needs_a_subject_fact_that_carries_a_rate():
     with_rate = "Kodi ya zuio ya riba (interest withholding) ni asilimia 10 (mfano wa majaribio)."
     assert L.coverage(Q_INTEREST, [no_rate])[1] == ["ask_rate_no_figure:interest_withholding"]
     assert L.coverage(Q_INTEREST, [no_rate, with_rate])[0] is True
+
+
+def test_no_compiled_pattern_in_locality_holds_a_control_character():
+    """R39 (2026-10-09): a '\b' written through a NON-raw string compiles to a literal backspace; the source looks right and the pattern matches nothing. Happened twice while writing this module (the
+    number-scale pattern and the AMT subject) and was found only by introspecting the compiled objects. A silent failure here DELETES matches (an inert subject = an unguarded specimen)."""
+    import re
+    bad = [n for n in dir(L) if isinstance(getattr(L, n), re.Pattern) and any(ord(c) < 32 for c in getattr(L, n).pattern)]
+    for k, (qp, fp, _need) in L._SUBJ.items():
+        bad += [k for rx in list(qp) + list(fp) if any(ord(c) < 32 for c in rx.pattern)]
+    assert bad == [], bad
+
+
+def test_the_amt_subject_is_live_and_a_notation_variant_is_one_figure():
+    assert L.subjects_in(Q_AMT) == ["alternative_minimum_tax"] and L.subjects_in("AMT inamhusu nani?") == ["alternative_minimum_tax"]
+    assert L.figure_groups("milioni 100") == [frozenset({"100", "100000000"})]
+    assert L.trace("Kizingiti ni milioni 100.", "kizingiti?", ["Kizingiti ni TZS 100,000,000."])[0] is True
+    assert L.trace("Kizingiti ni milioni 150.", "kizingiti?", ["Kizingiti ni TZS 100,000,000."])[0] is False
+
+
+def test_the_v1_path_acts_only_on_a_named_subject_but_the_phrase_checker_is_global():
+    """priced 2026-12-02: the global trace on the v1 path flagged 72 of 234 fact rows (59 judged correct); documented here so widening it is a decision, not a drift"""
+    q, a, facts = "Ada ya mwaka ya BRELA ni kiasi gani?", "Ada ni TZS 99,999.", ["Ada ya mwaka ya BRELA ni TZS 22,000."]
+    assert L.verdict(q, a, facts, subject_only=True)[0] is True, "no listed subject: the v1 guard does not act"
+    assert L.verdict(q, a, facts)[0] is False, "the global form would have"
+
+
+def test_through_the_real_v1_path_a_non_subject_question_with_an_untraced_figure_is_left_alone():
+    """the pricing result as a wiring test: 31% of correct fact replies would be declined if the v1 guard were global"""
+    r = v1("Ada ya mwaka ya BRELA ni kiasi gani?", "Ada ni TZS 99,999. Thibitisha na BRELA (brela.go.tz).", ["Ada ya mwaka ya BRELA ni TZS 22,000."])
+    assert "99,999" in r.text and not r.text.startswith("Sina uhakika")

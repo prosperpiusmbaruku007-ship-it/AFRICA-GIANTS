@@ -1,0 +1,610 @@
+{
+ "v1_path_form_flagged": 0,
+ "global_form_flagged": 59,
+ "population": "400 gate rows; stored v1 reply (core_cp4_gate) x top-3 facts (calibration); ESTIMATE of the in-container guard",
+ "rows_measured": 234,
+ "flagged": 59,
+ "by_answer_type_and_gate_pass": {
+  "number|pass=True": 18,
+  "yes_no|pass=True": 15,
+  "definition|pass=True": 8,
+  "procedure|pass=False": 2,
+  "procedure|pass=True": 7,
+  "number|pass=False": 1,
+  "penalty|pass=True": 5,
+  "definition|pass=False": 1,
+  "yes_no|pass=False": 2
+ },
+ "flagged_rows": [
+  {
+   "id": "eval_003",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:30"
+   ],
+   "q": "Kizingiti cha mauzo cha miezi 6 cha kusajilisha VAT kwa lazima ni TZS ngapi?",
+   "reply": "Kizingiti cha lazima cha kusajilisha VAT ni TZS 100,000,000 (milioni mia moja) kwa miezi sita. Ukifikia mauzo hayo, lazima ujisajilishe ndani ya siku 30. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_007",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:190,4,4,80,80"
+   ],
+   "q": "Biashara inapata TZS milioni 20 kwa mwezi — baada ya miezi mingapi inazidi kizingiti cha VAT cha miezi 6 (TZS milioni 100)?",
+   "reply": "Baada ya miezi 4 tu (miezi 4 × TZS milioni 20 = TZS milioni 80). Kwa sababu 80 ni chini ya 100, bado haujafika kizingiti cha miezi 6. Lakini angalia pia kizingiti cha miezi 12 (TZS milioni 200): kama umefikia TZS milioni 190, unaweza kulazimika kusajili VAT hata kabla ya miezi 12. Thibitisha na TRA "
+  },
+  {
+   "id": "eval_008",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:630000"
+   ],
+   "q": "VAT ya matokeo ni TZS 950,000 na VAT ya pembejeo ni TZS 320,000 — ninapeleka kiasi gani TRA?",
+   "reply": "Kiasi cha VAT unachoenda kulipa TRA ni tofauti ya VAT ya matokeo na VAT ya pembejeo — yaani: VAT ya matokeo (TZS 950,000) MINUS VAT ya pembejeo (TZS 320,000) = TZS 630,000. Huu ndio utalipwa TRA. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_010",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:150,30"
+   ],
+   "q": "Biashara yangu ina mauzo ya TZS milioni 180 mwaka huu — ninahitaji mauzo ya ziada ya TZS ngapi kabla ya usajilishaji wa VAT wa lazima?",
+   "reply": "Kwa mauzo ya TZS milioni 180, umepita kizingiti cha TZS milioni 150 kwa mwaka. Sasa unahesabu kwa njia tofauti — kwa muda wa siku 30 mfululizo au kwa miezi 6 mfululizo. Thibitisha na tra.go.tz."
+  },
+  {
+   "id": "eval_011",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:605,605"
+   ],
+   "q": "Finance Act ya mwaka gani ilianzisha utaratibu mpya wa VAT withholding nchini Tanzania?",
+   "reply": "Finance Act 2025 (GN 605A Finance Act 2025, No. 605A) ilianzisha utaratibu huo kuanzia tarehe 1 Julai 2025. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_015",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:5"
+   ],
+   "q": "Huduma za 'exempt' (zisizo na VAT) — je, mfanyabiashara anaweza kudai VAT ya pembejeo inayohusiana nazo?",
+   "reply": "Hapana — huduma za exempt hazitozwi VAT kabisa, si kwa asilimia 5. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_024",
+   "answer_type": "definition",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:110,150,190,2024,2025,2025,2026"
+   ],
+   "q": "'Kipindi cha miezi 12 kinachozunguka' (rolling 12-month period) katika kizingiti cha VAT maana yake nini?",
+   "reply": "Maana yake ni kipindi chochote cha miezi 12 mfululizo, si lazima kuanzia Januari. Kwa mfano: mauzo ya Julai 2025 hadi Juni 2026 = TZS 190M → sajili VAT. Mauzo ya Mei–Aprili = TZS 150M → bado chini ya kizingiti. Mauzo ya Septemba 2024–Agosti 2025 = TZS 110M → bado chini. Lakini jumla ya miezi 12 yoyo"
+  },
+  {
+   "id": "eval_026",
+   "answer_type": "procedure",
+   "gate_pass": false,
+   "reasons": [
+    "untraced_number:14"
+   ],
+   "q": "Biashara yangu imezidi kizingiti cha VAT wiki hii — hatua ya kwanza ninayopaswa kuchukua ni nini?",
+   "reply": "Hatua ya haraka ni kusajili VAT na TRA ndani ya siku 14. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_027",
+   "answer_type": "procedure",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:18,18"
+   ],
+   "q": "Ninauza huduma za ushauri kwa wizara ya serikali — utaratibu sahihi wa invoice ya VAT kwa mnunuzi anayehitimu ni upi?",
+   "reply": "Kwa huduma za ushauri kwa wateja wenye TIN, invoice ya VAT inapaswa kuonyesha: (1) Jumla ya VAT (18%); (2) Jumla ya gharama; (3) Jumla ya VAT iliyokatwa (18% × jumla ya gharama); (4) Kiasi kilichobaki cha VAT kinachodaiwa; (5) TIN ya muuzaji na maelezo ya huduma. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_051",
+   "answer_type": "number",
+   "gate_pass": false,
+   "reasons": [
+    "untraced_number:0"
+   ],
+   "q": "Kiwango cha chini cha thamani ya muamala ambacho kinahitaji risiti ya EFD kwa biashara zilizosajiliwa VAT ni kiasi gani?",
+   "reply": "Kiwango cha chini cha thamani ya muamala ambacho kinahitaji risiti ya EFD kwa biashara zilizosajiliwa VAT ni TZS 0 (zero). Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_053",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:14"
+   ],
+   "q": "EFD machine ikiharibika — biashara ina muda gani wa kuripoti TRA kabla ya kuendelea kufanya mauzo?",
+   "reply": "Kwa mujibu wa sheria, unapaswa kuripoti ndani ya siku 14 za kwanza za kukosekana kwa EFD. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_054",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:20"
+   ],
+   "q": "VAT return inayohusiana na rekodi za EFD iwasilishwe TRA ifikapo tarehe ngapi kila mwezi?",
+   "reply": "Return ya VAT inayohusiana na rekodi za EFD lazima iwasilishwe TRA ifikapo siku ya 20 ya mwezi unaofuata. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_064",
+   "answer_type": "procedure",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:7"
+   ],
+   "q": "EFD machine yangu imeharibika ghafla — hatua sahihi ni zipi?",
+   "reply": "Hatua za haraka: (1) Wasiliana na msambazaji wa EFD wako mara moja ili akurekebishie au akusaidie kubadilisha machine; (2) Wakati wa kusubiri marekebisho, tumia rekodi za mikono za mauzo kwa wateja; (3) Toa risiti za mikono badala ya EFD; (4) Taarifa TRA ndani ya siku 7 za kazi kuhusu tatizo; (5) Re"
+  },
+  {
+   "id": "eval_088",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_base:gross_profit"
+   ],
+   "q": "Jumla ya mchango wa NSSF (mwajiri + mfanyakazi) ni asilimia ngapi ya mshahara wa jumla?",
+   "reply": "Jumla ya mchango wa NSSF ni asilimia 20 ya mshahara ghafi (gross wage). Sehemu ya mwajiri ni asilimia 10; sehemu ya mfanyakazi ni asilimia 10 pia. Thibitisha na NSSF (nssf.go.tz)."
+  },
+  {
+   "id": "eval_093",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:28"
+   ],
+   "q": "Mchango wa NSSF wa Januari unapaswa kupelekwa NSSF ifikapo tarehe ngapi?",
+   "reply": "Mchango wa NSSF wa Januari unapaswa kuwasilishwa NSSF ifikapo tarehe 28 Februari. Thibitisha na NSSF (nssf.go.tz)."
+  },
+  {
+   "id": "eval_096",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:12,13,2009,5000000"
+   ],
+   "q": "Je, ni kosa la kisheria kwa mwajiri kutosajilisha wafanyakazi wake NSSF?",
+   "reply": "Ndiyo, ni kosa la kisheria chini ya Sheria ya NSSF Na. 13 ya 2009. Mwajiri anayeshindwa kusajilisha wafanyakazi wake NSSF anakabiliwa na faini ya hadi TZS 5,000,000 au miezi 12 jela, pamoja na riba. Thibitisha na NSSF (nssf.go.tz)."
+  },
+  {
+   "id": "eval_102",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:15"
+   ],
+   "q": "Je, deadline ya kulipa michango ya NSSF kila mwezi ni siku ya 20 ya mwezi unaofuata?",
+   "reply": "Hapana — siku ya 20 ni tarehe ya mwisho ya kuwasilisha taarifa ya malipo (contribution return) kwenye portal ya NSSF, si tarehe ya mwisho ya kulipa michango halisi. Michango lazima ilipwe kabla au ifikapo tarehe 15 ya mwezi unaofuata. Thibitisha na NSSF (nssf.go.tz)."
+  },
+  {
+   "id": "eval_104",
+   "answer_type": "procedure",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:1"
+   ],
+   "q": "Mwajiri anahitaji nyaraka gani kuwasilisha NSSF ili kusajilisha wafanyakazi wake?",
+   "reply": "Mwajiri anahitaji: fomu ya usajili wa mwajiri (NSSF/01), nakala za vitambulisho vya utambulisho wa kila mfanyakazi, na akaunti ya benki ya kampuni. Thibitisha na NSSF (nssf.go.tz)."
+  },
+  {
+   "id": "eval_110",
+   "answer_type": "penalty",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:1,200000,300000,365,5,500000,500000,6"
+   ],
+   "q": "Mwajiri anayoendelea kutosajilisha wafanyakazi wake NSSF — NSSF inaweza kuchukua hatua gani?",
+   "reply": "NSSF ina nguvu kamili ya kisheria ya kufuatilia waajiri wasiosajili wafanyakazi wao. Hatua za kawaida ni: notisi rasmi ya kusajili, faini ya TZS 200,000 hadi TZS 500,000, na adhabu ya ziada ya asilimia 5% ya deni la michango kwa kila mwezi wa kosa. Kutokana na sheria ya NSSF Cap. 365, unaweza kukabi"
+  },
+  {
+   "id": "eval_116",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:195000,20000,33.5,33.5"
+   ],
+   "q": "Ongezeko la wastani la mishahara ya chini ya sekta binafsi chini ya GN 605A ni asilimia ngapi?",
+   "reply": "Ongezeko la wastani la sekta binafsi ni asilimia 33.4 — si 33.5. Hakuna ongezeko la wastani la kitaifa la asilimia 33.5 katika GN 605A. Ongezeko linatofautiana sana kulingana na sekta: kutoka TZS 20,000 hadi TZS 195,000 kwa mwezi. Thibitisha na PKF Eastern Africa au TanzLII."
+  },
+  {
+   "id": "eval_118",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:275060"
+   ],
+   "q": "Wastani wa mshahara wa chini wa sekta binafsi Tanzania KABLA ya GN 605A kuanza kutumika ulikuwa TZS ngapi kwa mwezi?",
+   "reply": "Mshahara wa wastani wa TZS 275,060 kwa mwezi ulikuwa wastani wa taarifa za Julai–Agosti 2025. Thibitisha na PKF Eastern Africa au VELMA Law."
+  },
+  {
+   "id": "eval_119",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:26,263000,358322"
+   ],
+   "q": "Wastani wa mshahara wa chini wa sekta binafsi Tanzania BAADA ya GN 605A kuanza ni TZS ngapi kwa mwezi?",
+   "reply": "Kulingana na GN 605A, wastani wa mshahara wa chini wa sekta binafsi baada ya amri kuanza ni:\n\nTZS 175,000 (sekta ya kilimo ya kawaida)\nTZS 263,000 (maafisa walio na sifa)\nTZS 358,322 (madini ya kimataifa)\n\nHizi si viwango vipya vya 2025/26. Ni wastani wa viwango vilivyopo kwenye GN 605A kuanzia 1 Ja"
+  },
+  {
+   "id": "eval_126",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:31"
+   ],
+   "q": "Je, mshahara wa chini wa TZS 500,000 kwa sekta ya umma umetokana na GN 605A?",
+   "reply": "Hapana. Hazarau ya TZS 500,000 kwa mwezi haikutolewa na GN 605A. Hazarau hiyo imetolewa na Rais Samia katika hotuba yake ya 31 Julai 2025, lakini haijawa amri rasmi bado. Amri rasmi ni ile iliyotolewa na Waziri Mkuu Kassim Majaliwa kupitia GN 605A, ambayo ina viwango vilivyothibitishwa. Subiri taari"
+  },
+  {
+   "id": "eval_129",
+   "answer_type": "procedure",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:7"
+   ],
+   "q": "Mpangilio sahihi wa makato ya mishahara na malipo ya kodi za mwajiri kwa mwezi ni upi?",
+   "reply": "Kwa mpangilio sahihi wa makato ya mishahara na malipo ya kodi za mwajiri kwa mwezi, unapaswa kufanya hivi: (1) Punguza PAYE na NSSF; (2) Lipa WCF; (3) Toa michango ya ziada ya mfanyakazi kama nyumba na gari; (4) Wasilisha PAYE, NSSF, WCF na kodi nyingine za mwajiri ifikapo tarehe 7; (5) Toa posho ya"
+  },
+  {
+   "id": "eval_133",
+   "answer_type": "penalty",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:5"
+   ],
+   "q": "Matokeo ya kisheria ya mwajiri anayolipa mshahara chini ya viwango vya GN 605A ni yapi?",
+   "reply": "Mwajiri anayolipa chini ya kiwango cha GN 605A anaweza kukabili: malimbikizo ya tofauti ya mshahara, faini ya hadi TZS milioni 5, au kesi ya jinai dhidi ya mwajiri. Pia, mfanyakazi ana haki ya kuomba mahakamani kiasi cha tofauti iliyobaki. Thibitisha na mamlaka husika (mlo.co.tz)."
+  },
+  {
+   "id": "eval_134",
+   "answer_type": "penalty",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:2"
+   ],
+   "q": "TRA inatoza adhabu gani kwa mwajiri aliyechelewa kulipa SDL?",
+   "reply": "Kuna adhabu ya riba ya asilimia 2 kwa kila mwezi wa kuchelewa kulipa SDL. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_135",
+   "answer_type": "penalty",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:31"
+   ],
+   "q": "Mwajiri anadai viwango vya amri ya mishahara ya 2022 bado vinatumika kwa wafanyakazi wake mwaka 2026 — hali yake ya kisheria ni nini?",
+   "reply": "Hali yake ni mbaya sana. Amri ya mishahara ya 2022 ilifutwa rasmi kuanzia 31 Desemba 2025. Tangu Januari 1, 2026, amri hiyo haipo tena — imefutwa. Mwajiri anayeendelea kulipa kwa viwango vya 2022 anakiuka sheria ya kazi na anaweza kukabiliwa na faini, malimbikizo ya malipo, na madai ya fidia. Anapas"
+  },
+  {
+   "id": "eval_136",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:15"
+   ],
+   "q": "GN 487A inazuia aina ngapi za biashara kwa wageni?",
+   "reply": "GN 487A inazuia jumla ya shughuli 15 kwa wasio raia nchini Tanzania. Thibitisha orodha kamili na Idara ya Uhamiaji (immigration.go.tz)."
+  },
+  {
+   "id": "eval_142",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:11"
+   ],
+   "q": "Zoezi la utekelezaji wa GN 487A lilianza tarehe ngapi?",
+   "reply": "Zoezi la utekelezaji lilianza rasmi tarehe 11 Septemba 2025. Thibitisha na Idara ya Uhamiaji (immigration.go.tz)."
+  },
+  {
+   "id": "eval_143",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:11"
+   ],
+   "q": "Zoezi la utekelezaji wa GN 487A liliishia tarehe ngapi?",
+   "reply": "Zoezi la utekelezaji lilikuwa linasimamiwa na Idara ya Uhamiaji na lilifikia tamati rasmi tarehe 11 Septemba 2025. Thibitisha na Idara ya Uhamiaji (immigration.go.tz)."
+  },
+  {
+   "id": "eval_145",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:10,6"
+   ],
+   "q": "Naweza kumwomba rafiki yangu Mtanzania asajili biashara kwa jina lake, niendelee mimi kuendeshea — inafanya kazi?",
+   "reply": "Hapana — hii ni 'kuwezesha' au 'kuwasilisha' (facilitating) ambayo imezuiliwa wazi na GN487A. Ni kosa la jinai. Adhabu: faini ya TZS milioni 10 AU kifungo cha miezi 6, pamoja na kufutwa kwa visa. Rafiki yako anakuwa'mtoa huduma' na anakabiliwa na adhabu tofauti. Thibitisha na wakili wa uhamiaji."
+  },
+  {
+   "id": "eval_148",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:15"
+   ],
+   "q": "Biashara ya jumla — kuuza bidhaa kwa maduka mengine — imekatazwa kwa wageni?",
+   "reply": "Ndiyo — biashara ya jumla (wholesale trade) ni mojawapo ya shughuli 15 zilizopigwa marufuku kwa wasio raia wa Tanzania chini ya GN487A. Maduka yanayouza bidhaa kwa wingi kwa maduka mengine, wauzaji wa jumla, na wazalishaji wanaouza moja kwa moja kwa wateja wanazuiliwa. Thibitisha na Idara ya Uhamiaj"
+  },
+  {
+   "id": "eval_153",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:15"
+   ],
+   "q": "Mimi ni raia wa Tanzania — ninaweza kuendelea kufanya biashara ya rejareja bila tatizo la GN 487A?",
+   "reply": "Ndiyo — GN 487A inalenga tu wasio raia wa Tanzania. Raia wa Tanzania wana uhuru kamili wa kufanya biashara katika makundi yote 15 yaliyozuiliwa. Thibitisha na Idara ya Uhamiaji (immigration.go.tz)."
+  },
+  {
+   "id": "eval_157",
+   "answer_type": "definition",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:11,15"
+   ],
+   "q": "GN 487A inasema nini hasa — inazuia nini kwa wageni?",
+   "reply": "GN 487A inazuia raia wa kigeni kufanya shughuli 15 katika biashara na uchumi. Inazuiwa hasa kwa shughuli hizi: biashara ya rejareja, jumla, saluni, ukarabati wa simu, na shughuli 11 nyingine zilizoorodheshwa rasmi. Thibitisha orodha kamili na Idara ya Uhamiaji (immigration.go.tz)."
+  },
+  {
+   "id": "eval_162",
+   "answer_type": "definition",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:15,3,5"
+   ],
+   "q": "'Mgeni' katika GN 487A inamaanisha nani hasa?",
+   "reply": "Raia wa Tanzania ni'mgeni' kwa maana ya GN 487A ikiwa amefikia masharti haya: (1) Amepata uraia kupitia ndoa tu (si kwa njia ya kuasiliwa); (2) Ameishi Tanzania kwa miaka 15 au zaidi; (3) Ana pasipoti ya Tanzania yenye hadhi kamili ya uraia. Ikiwa amefikia masharti hayo, bado ana adhabu ya faini ya "
+  },
+  {
+   "id": "eval_164",
+   "answer_type": "penalty",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:10000000,6"
+   ],
+   "q": "Adhabu kamili kwa mgeni anayekamatwa akifanya biashara ya rejareja ni nini?",
+   "reply": "Adhabu kamili kwa mgeni ni: (1) FAINI YA ISIYOPUNGUA TZS 10,000,000 (milioni kumi) — hakuna kiwango cha juu katika sheria; (2) KIFUNGO CHA HADI MIEZI 6 — tena hakuna kiwango cha juu; (3) VISA AU LESENI YA MAKAZI inafutwa — thibitisha na Idara ya Uhamiaji na wakili wa biashara kwa hali yako maalum. T"
+  },
+  {
+   "id": "eval_172",
+   "answer_type": "procedure",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:11"
+   ],
+   "q": "Chombo gani cha serikali kinaendesha utekelezaji wa GN 487A?",
+   "reply": "GN 487A inatekelezwa na taasisi mbalimbali za serikali ikiwemo Idara ya Uhamiaji (Immigration Services Department), polisi (Police Force), na mahakama (courts). Operesheni ya kukagua vibali kwa wageni iliyoanza Septemba 11, 2025 iliongozwa na Idara ya Uhamiaji. Thibitisha na Idara ya Uhamiaji (immig"
+  },
+  {
+   "id": "eval_178",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:150000"
+   ],
+   "q": "Biashara yangu ina wafanyakazi 2 tu — kiwango cha chini cha wafanyakazi kwa usajili wa OSHA ni wangapi?",
+   "reply": "Hakuna kiwango cha chini cha idadi ya wafanyakazi kwa ajili ya usajili wa OSHA. Sheria ya Afya na Usalama Kazini (OHS Act No. 5 of 2003) inasema 'kila' mahali pa kazi linatakiwa kusajiliwa na kulipa ada ya TZS 150,000 kwa mwaka. Thibitisha na OSHA (osha.go.tz)."
+  },
+  {
+   "id": "eval_182",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:10"
+   ],
+   "q": "Ukaguzi wa OSHA wa kila mwaka ni wa lazima au wa hiari?",
+   "reply": "Ndiyo, ukaguzi wa OSHA wa kila mwaka ni WA LAZIMA (mandatory) kwa maeneo yote ya kazi yanayofikia wafanyakazi 10 au zaidi. Ukaguzi si wa hiari — sheria inamtaka mwajiri afanye ukaguzi wa mara kwa mara. Thibitisha na osha.go.tz."
+  },
+  {
+   "id": "eval_184",
+   "answer_type": "procedure",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:13"
+   ],
+   "q": "Nianzishe wapi kusajili mahali pa kazi na OSHA — hatua za msingi ni zipi?",
+   "reply": "Hatua za msingi za usajili wa OSHA ni: (1) Tembelea ofisi ya OSHA karibu nawe au tovuti osha.go.tz. (2) Jaza fomu ya usajili wa mahali pa kazi (OSHA Form No. 13). (3) Lipa ada ya usajili (thibitisha kiwango cha sasa kwenye osha.go.tz). (4) Pata cheti cha utii cha OSHA (OSHA Compliance Certificate). "
+  },
+  {
+   "id": "eval_210",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:31"
+   ],
+   "q": "Je, kiwango cha mshahara wa chini cha mwaka 2022 bado kinatumika baada ya Januari 2026?",
+   "reply": "Hapana. Viwango vya mshahara wa chini vya mwaka 2022 vilimalizika rasmi tarehe 31 Desemba 2022. Tangu 1 Januari 2026, viwango vipya vya GN 605A vimeanza kutumika. Thibitisha na PKF Eastern Africa au TanzLII."
+  },
+  {
+   "id": "eval_213",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:3,5"
+   ],
+   "q": "Je, raia wa Tanzania anayekopesha leseni yake kwa mgeni naye anaadhibiwa chini ya GN 487A?",
+   "reply": "Ndiyo — raia wa Tanzania anayekopesha leseni yake kwa mgeni anakabiliwa na adhabu ya faini ya TZS milioni 5 AU kifungo cha miezi 3 chini ya GN 487A. Hii ni 'kuwasiliana' au 'kusaidia' shughuli ya ukiukaji. Thibitisha na Idara ya Uhamiaji (immigration.go.tz)."
+  },
+  {
+   "id": "eval_219",
+   "answer_type": "definition",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:11,15"
+   ],
+   "q": "GN 487A inazuia aina gani za biashara kwa wageni? Taja baadhi.",
+   "reply": "GN 487A inazuia shughuli 15 kwa wasio raia nchini Tanzania. Baadhi ya shughuli zinazojulikana ni: biashara ya rejareja (jumla na rejareja), uhamisho wa pesa za simu (mobile money transfers), ukarabati wa simu za mkononi, salon za nywele na biashara ya urembo, na ununuzi wa mazao shambani. Kuna shugh"
+  },
+  {
+   "id": "eval_220",
+   "answer_type": "definition",
+   "gate_pass": false,
+   "reasons": [
+    "untraced_number:10"
+   ],
+   "q": "Vibali vya ukaazi daraja A, B na C vinatofautianaje kwa Tanzania?",
+   "reply": "Daraja A ni kwa mwekezaji binafsi aliye na angalau TZS milioni 10; Daraja B ni kwa mfanyakazi aliyeajiriwa na kampuni; Daraja C ni kwa mwanasayansi au mwenyekiti wa shirika lisilo la faida. Vyote vitatu vinaruhusu kuishi na kufanya kazi Tanzania. Thibitisha na Idara ya Uhamiaji (immigration.go.tz)."
+  },
+  {
+   "id": "eval_224",
+   "answer_type": "procedure",
+   "gate_pass": false,
+   "reasons": [
+    "untraced_number:14"
+   ],
+   "q": "Biashara yangu imezidi kizingiti cha VAT wiki hii — hatua ya kwanza ni ipi?",
+   "reply": "Hatua ya haraka ni: (1) Wasilisha ombi la usajili wa VAT ndani ya siku 14 za kazi (tarehe ya mwisho ni Jumatatu ya kwanza ya mwezi unaofuata). (2) Anza kutoa risiti za VAT kwa wateja wako. (3) Nunua bidhaa na huduma zinazotozwa VAT ili uweze kudai input VAT (kama unastahili). (4) Hakikisha hesabu za"
+  },
+  {
+   "id": "eval_227",
+   "answer_type": "definition",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:212"
+   ],
+   "q": "Uhamishaji wa hisa bila kuiarifu BRELA una athari gani kisheria?",
+   "reply": "Kuna hatari ya kukosa nguvu ya kisheria dhidi ya watu wa tatu. Sheria ya Makampuni Cap.212 inasema lazima uhamishaji upigie BRELA ili umruhusu mgeni kumiliki hisa. Thibitisha na BRELA Official (brela.go.tz)."
+  },
+  {
+   "id": "eval_235",
+   "answer_type": "definition",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:120,55"
+   ],
+   "q": "Mtu anaweza kustaafu na kupata pensheni kamili ya NSSF akiwa na umri gani na michango ya miezi mingapi?",
+   "reply": "Kwa pensheni kamili ya NSSF, unahitaji: umri wa miaka 60 (miaka 55 kwa sekta ya uchimbaji madini), na angalau miezi 180 (miezi 120 kwa sekta ya uchimbaji madini). Thibitisha na NSSF (nssf.go.tz)."
+  },
+  {
+   "id": "eval_238",
+   "answer_type": "procedure",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:31,31,400000,5"
+   ],
+   "q": "Kodi ya awali (provisional tax) hulipwa kwa awamu ngapi na katika miezi ipi?",
+   "reply": "Kodi ya awali hulipwa kwa awamu 4 sawa katika mwaka wa fedha. Awamu hufikia thamani ya TZS 400,000 kwa kila awamu. Awamu zinakuwa na tarehe za malipo rasmi: tarehe 31 Machi, 30 Juni, 30 Septemba, na 31 Desemba. Hakuna awamu ya ziada ya 5. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_240",
+   "answer_type": "definition",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:275060,33.4,358322"
+   ],
+   "q": "GN 605A ilibadilisha kima cha chini cha mshahara wa sekta binafsi kwa wastani wa kiasi gani?",
+   "reply": "GN 605A iliongeza wastani wa kima cha chini kwa asilimia 33.4 — kutoka TZS 275,060 hadi TZS 358,322 kwa mwezi. Ongezeko hili lilianza kutumika tarehe 1 Januari 2026. Thibitisha na PKF Eastern Africa au TanzLII."
+  },
+  {
+   "id": "eval_268",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:18"
+   ],
+   "q": "Nina wateja 1,500 kwa mwezi, je hii inanifanya nilazimike kusajili VAT?",
+   "reply": "Hapana, kwa sasa unauza chini ya kiwango cha VAT cha asilimia 18% (TZS 200M/mwaka). Thibitisha na tra.go.tz."
+  },
+  {
+   "id": "eval_302",
+   "answer_type": "yes_no",
+   "gate_pass": false,
+   "reasons": [
+    "untraced_number:10000000,10000000,9000000"
+   ],
+   "q": "Tuna wafanyakazi 15 wenye mshahara wa TZS 600,000 kila mmoja, je tunahitaji kusajili VAT?",
+   "reply": "Hapana, kwa sasa. Jumla ya mishahara yao ni TZS 9,000,000 kwa mwezi, ambayo ni chini ya kizingiti cha TZS 10,000,000. Kwa hivyo hakuna ulazima wa kusajili VAT. Lakini kumbuka: kama jumla ya mishahara itafika TZS 10,000,000, utakuwa lazimishwa kusajili VAT mara moja. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_322",
+   "answer_type": "definition",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:12,200000000,3.5"
+   ],
+   "q": "Nataka kujua mambo matatu: kwanza kizingiti cha VAT, pili kiwango cha SDL, tatu je nitoe risiti ya EFD kwa muamala wa TZS 5,000?",
+   "reply": "Kwa kipengele cha kwanza, kizingiti cha VAT ni TZS 200,000,000 kwa miezi 12 au TZS 100,000,000 kwa miezi 6. Kwa upande wa SDL, kiwango chake ni asilimia 3.5 ya jumla ya mishahara. Tatu, ndiyo unapaswa kutoa risiti ya EFD kwa kila muamala bila kujali kiasi. Thibitisha na tra.go.tz."
+  },
+  {
+   "id": "eval_328",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:240000,300000,60000,9700000,9760000"
+   ],
+   "q": "Nimenunua bidhaa TZS 10,000,000 na huduma TZS 4,000,000 kutoka msambazaji mmoja — VAT withholding ninayozuia kwa kila kimoja ni ngapi?",
+   "reply": "Kwa bidhaa: 3% ya TZS 10,000,000 = TZS 300,000. Kwa huduma: 6% ya TZS 4,000,000 = TZS 240,000. Jumla ya VAT ya zuio ni TZS 540,000. Msambazaji anakusudia kupokea TZS 9,760,000 (bidhaa TZS 9,700,000 + huduma TZS 60,000) na kukupa risiti ya VAT ya TZS 540,000. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_332",
+   "answer_type": "yes_no",
+   "gate_pass": false,
+   "reasons": [
+    "untraced_number:10000000,6"
+   ],
+   "q": "Kama mgeni je naweza kufanya biashara ya jumla (wholesale) na je adhabu yangu ikikutwa ni ngapi na je raia aliyenisaidia naye anaadhibiwa?",
+   "reply": "Ndiyo, kulingana na Taarifa ya Serikali Na. 487A (GN487A), shughuli ya jumla imepigwa marufuku kwa wasio raia. Adhabu yako kama mgeni ni faini isiyo pungua TZS 10,000,000 au kifungo cha miezi 6, pamoja na kuondolewa kwa visa au kibali chako. Msaidizi (raia wa Tanzania) anakabiliwa na faini ya TZS 5,"
+  },
+  {
+   "id": "eval_335",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_base:gross_profit"
+   ],
+   "q": "Kiwango cha WCF ni asilimia 3.5 ya mishahara, sivyo?",
+   "reply": "Hapana. Kiwango cha WCF ni asilimia 0.5 ya mishahara ghafi (gross payroll). Asilimia 3.5 ingekuwa tofauti kabisa na utaratibu uliopo. Thibitisha na WCF (wcf.go.tz)."
+  },
+  {
+   "id": "eval_338",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:10,8"
+   ],
+   "q": "VAT withholding kwa huduma ni asilimia 18 kama kiwango cha kawaida, sivyo?",
+   "reply": "Hapana. Kiwango cha VAT kwa huduma ni asilimia 18 kama kiwango cha kawaida pia. Hakuna kiwango cha kati cha 8% au 10% kwa huduma. Bidhaa na huduma zinatozwa 18% kwa wateja wengi. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_342",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:1000000,30,30"
+   ],
+   "q": "Kiwango cha juu kabisa cha PAYE ni asilimia 25, sivyo?",
+   "reply": "Hapana, kiwango cha juu kabisa cha PAYE Tanzania ni asilimia 30, si asilimia 25. Ni muhimu sana kuelewa tofauti hii. Asilimia 30 hutumika kwenye vipande vya ziada vya mapato vinavyozidi TZS 1,000,000 kwa mwezi. Thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "eval_381",
+   "answer_type": "number",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:30,30,9,9"
+   ],
+   "q": "Vizingiti viwili vya usajili wa VAT ni TZS ngapi kwa mwaka na kwa miezi sita?",
+   "reply": "Kuna VIZINGITI VIWILI tofauti:\n\n(1) TZS 200,000,000 katika MIEZI 12 — hii ndiyo kizingiti cha lazima cha kwanza. Ukifikia mauzo haya, lazima usajili VAT na TRA ndani ya siku 30.\n(2) TZS 100,000,000 katika MIEZI 6 — hii pia ni kizingiti cha lazima. Ukifikia mauzo haya katika kipindi chochote cha miez"
+  },
+  {
+   "id": "eval_389",
+   "answer_type": "yes_no",
+   "gate_pass": true,
+   "reasons": [
+    "untraced_number:1"
+   ],
+   "q": "Je, mgeni HARUHUSIWI kufanya biashara ya rejareja Tanzania?",
+   "reply": "Ndiyo — mgeni haruhusiwi kufanya biashara ya rejareja (activity 1) nchini Tanzania. Rejareja imezuiliwa kabisa kwa wasio raia. Thibitisha na Idara ya Uhamiaji (immigration.go.tz)."
+  }
+ ]
+}
