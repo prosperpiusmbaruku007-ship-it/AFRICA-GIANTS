@@ -181,3 +181,43 @@ def test_the_refusal_is_held_for_review_never_instant_sent():
     sp.loader.exec_module(hc)
     assert hc.instant_clarification_verdict(K.REFUSAL_TEXT, "refusal", 0, [])[0] is False
     assert K.REFUSAL_TEXT not in clar.INSTANT_CLARIFICATION_TEXTS
+
+
+# ---- the narrow-term option (founder, 2026-12-02: SHIP IT): generic tax words alone no longer excuse a flagged message ----
+
+def test_the_full_and_narrow_term_sets_share_one_list_and_cannot_drift():
+    allt, gen = set(policy._SUPPORTED_TERMS), set(policy.GENERIC_TAX_WORDS)
+    assert len(policy._SUPPORTED_TERMS) == 57 and len(allt) == 57
+    assert gen == {"kodi", "ushuru", "ada", "faini", "faida", "mauzo", "return", "risiti", "tax", "levy", "invoice", "turnover"} and gen <= allt
+    narrow = [t for t in policy._SUPPORTED_TERMS if t not in gen]
+    assert len(narrow) == 45 and set(narrow) | gen == allt
+
+
+@pytest.mark.parametrize("text", [
+    "Kodi ya madini kwa mchimbaji mdogo ni kiasi gani?", "Ushuru wa forodha kwa mzigo kutoka Dubai ni asilimia ngapi?", "Ushuru wa stempu kwa hati ya nyumba ni kiasi gani?",
+    "Nimeuza kiwanja changu kwa faida, nalipa kodi gani?", "Nikiwekeza kwenye soko la hisa nalipa kodi gani ya faida?"])
+def test_a_flagged_message_with_ONLY_generic_tax_words_is_refused(text):
+    assert policy.mentions_supported_term(text) and not policy.mentions_specific_term(text)
+    d = _decide(text, is_out_of_scope=True, conf="high")
+    assert d["action"] == "oos" and d["reply"] == K.REFUSAL_TEXT
+
+
+@pytest.mark.parametrize("text", [
+    "Kodi ya PAYE kwa mshahara huu ni ngapi", "Ushuru wa forodha na VAT ya bidhaa za kuingiza", "Faini ya kuchelewa NSSF ni kiasi gani?", "Nikiuza dawa, TMDA wanasemaje?",
+    "Mfanyakazi wangu anaondoka, ushuru wowote?", "Kodi ya mapato ya kampuni yangu ni ngapi?"])
+def test_a_flagged_message_with_a_SPECIFIC_term_still_proceeds(text):
+    assert policy.mentions_specific_term(text)
+    d = _decide(text, is_out_of_scope=True, conf="high")
+    assert d["action"] == "answer" and d["why"] == "oos_flag_advisory:supported_term"
+
+
+def test_without_the_flag_a_generic_only_message_is_untouched_by_the_frame_rule():
+    d = _decide("Kodi ya madini kwa mchimbaji mdogo ni kiasi gani?", is_out_of_scope=False, conf="high")
+    assert d["action"] != "oos"
+
+
+def test_every_OTHER_use_of_the_supported_list_is_unchanged_generic_words_still_count_there():
+    assert policy.mentions_supported_term("kodi") and policy.mentions_supported_term("ushuru wa forodha")
+    assert not policy.is_bare_fragment("kodi"), "the bare-fragment rule still treats 'kodi' as a supported term"
+    d = _decide("mbona kodi ni kubwa, sielewi", meta_intent="repair", conf="high")
+    assert d["action"] != "repair", "a meta intent that names a (generic) supported term is still a question, as before"

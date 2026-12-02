@@ -15,16 +15,31 @@ SLOT_TASKS = ("compute", "applicability")   # a required slot is asked for ONLY 
 OOS_CONFIDENCE_FLOOR = "high"          # only a HIGH-confidence out-of-scope frame may refuse
 
 # Words that mean the message is about something Chike supports. Substring-safe forms only (word-bounded); extend by adding a probe, never by guessing.
-_SUPPORTED = re.compile(
-    r"\b(?:paye|nssf|sdl|wcf|vat|efd|tin|tra|brela|osha|nhif|kodi|ushuru|leseni|lesen|licence|license|usajili|sajili|kampuni|jina\s+la\s+biashara|mgeni|wageni|raia|"
-    r"tmda|tfda|"      # 2026-12-02: the fact base covers them (locked fact tmda_replaces_tfda, CONFIRMED, in the served index); gate row eval_212 is a premise correction about them
-    r"mshahara|mishahara|mshahra|mfanyakazi|wafanyakazi|wafanyakayi|wafanyikazi|mwajiri|ajira|mkataba|likizo|notisi|fidia|faini|ada|risiti|mauzo|faida|return|"
-    r"employees?|payroll|salary|wages?|tax|levy|registration|invoice|turnover|gn\s*487a|gn\s*605a|kima\s+cha\s+chini)\b",
-    re.IGNORECASE)
+_SUPPORTED_TERMS = (
+    r"paye", r"nssf", r"sdl", r"wcf", r"vat", r"efd", r"tin", r"tra", r"brela", r"osha", r"nhif", r"kodi", r"ushuru", r"leseni", r"lesen", r"licence", r"license", r"usajili", r"sajili", r"kampuni",
+    r"jina\s+la\s+biashara", r"mgeni", r"wageni", r"raia",
+    r"tmda", r"tfda",      # 2026-12-02: the fact base covers them (locked fact tmda_replaces_tfda, CONFIRMED, in the served index); gate row eval_212 is a premise correction about them
+    r"mshahara", r"mishahara", r"mshahra", r"mfanyakazi", r"wafanyakazi", r"wafanyakayi", r"wafanyikazi", r"mwajiri", r"ajira", r"mkataba", r"likizo", r"notisi", r"fidia", r"faini", r"ada", r"risiti",
+    r"mauzo", r"faida", r"return", r"employees?", r"payroll", r"salary", r"wages?", r"tax", r"levy", r"registration", r"invoice", r"turnover", r"gn\s*487a", r"gn\s*605a", r"kima\s+cha\s+chini",
+)
+_SUPPORTED = re.compile(r"\b(?:" + "|".join(_SUPPORTED_TERMS) + r")\b", re.IGNORECASE)
+
+# GENERIC tax words (founder, 2026-12-02: "SHIP IT"). They are in the list above because they DO signal a tax question, but they also appear INSIDE the out-of-scope questions themselves: import duty is
+# 'ushuru wa forodha', stamp duty 'ushuru wa stempu', mining tax 'kodi ya madini'. As the escape in the frame rule below they let 16 of 31 residual orthographic leaks through (measured
+# eval/results/oos_narrow_terms_option_2026_12_02.json: removing them refuses 0 in-scope gate rows of the 20 flagged frames, catches 5 more expected refusals, recovers 12/16 and 2/2 leaks in the OOS sets,
+# blocks 0 in-scope rows there). They stay supported EVERYWHERE ELSE (the bare-fragment rule, small talk, meta intents...): this narrows ONE rule, the one that measured. SPECIFIC terms (named levies, bodies,
+# documents, people) still always proceed.
+GENERIC_TAX_WORDS = frozenset({"kodi", "ushuru", "ada", "faini", "faida", "mauzo", "return", "risiti", "tax", "levy", "invoice", "turnover"})
+_SUPPORTED_SPECIFIC = re.compile(r"\b(?:" + "|".join(t for t in _SUPPORTED_TERMS if t not in GENERIC_TAX_WORDS) + r")\b", re.IGNORECASE)
 
 
 def mentions_supported_term(text):
     return bool(_SUPPORTED.search(text or ""))
+
+
+def mentions_specific_term(text):
+    """A supported term that is NOT one of the generic tax words. Used ONLY by the out-of-scope frame rule's escape."""
+    return bool(_SUPPORTED_SPECIFIC.search(text or ""))
 
 
 # OUT-OF-SCOPE GATE (founder, 2026-12-02, after the hold-out: 5 of 41 replies were out-of-scope leaks with INVENTED figures -- Kenya's PAYE, a USD rate, football prices -- because the model's flag was advisory
@@ -188,7 +203,7 @@ def decide(frame, merged_slots, text, violations, session, context=True, current
     #    term (a supported term still proceeds: that conjunction is what keeps the 84/400 from coming back; measured: 20 flagged gate frames, 18 name a supported term). A LOW-confidence flag with no supported
     #    term still asks ONE question (the cheap direction), and a flag WITH a supported term proceeds to the existing path as before.
     if frame.get("is_out_of_scope"):
-        if supported:
+        if mentions_specific_term(text):                      # a SPECIFIC supported term proceeds; a generic tax word (kodi, ushuru...) alone does not (see GENERIC_TAX_WORDS)
             return {"action": "answer", "reply": None, "route": None, "pending": None, "why": "oos_flag_advisory:supported_term"}
         if conf != OOS_CONFIDENCE_FLOOR:
             return {"action": "topic_clarify", "reply": C.V2_TOPIC_CLARIFY, "route": C.V2_ROUTE_TOPIC_CLARIFY, "pending": None, "why": "oos_flag_low_confidence_asks"}
