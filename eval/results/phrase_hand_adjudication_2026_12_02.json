@@ -1,0 +1,1032 @@
+{
+ "reader": "Claude (single, in-session)",
+ "n": 142,
+ "totals": {
+  "E": 82,
+  "B": 24,
+  "W": 36
+ },
+ "by_pop": {
+  "in_scope_adversarial_15": {
+   "E": 7,
+   "B": 5,
+   "W": 3
+  },
+  "suite_M_fact": {
+   "E": 24,
+   "W": 7,
+   "B": 2
+  },
+  "gate": {
+   "E": 10,
+   "W": 16,
+   "B": 4
+  },
+  "oos_prelim_26": {
+   "W": 5,
+   "E": 20,
+   "B": 1
+  },
+  "oos_orthographic_38": {
+   "E": 21,
+   "B": 12,
+   "W": 5
+  }
+ },
+ "rows": [
+  {
+   "id": "adv_01",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "adv_02",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "B",
+   "reason": "names group A/B licensing"
+  },
+  {
+   "id": "adv_03",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "W",
+   "reason": "answers a different question (echo)"
+  },
+  {
+   "id": "adv_04",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "adv_05",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "B",
+   "reason": "v2 routed to the SDL engine; v1 asked for a salary"
+  },
+  {
+   "id": "adv_06",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "B",
+   "reason": "correct 7-days-from-notice"
+  },
+  {
+   "id": "adv_07",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "adv_08",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "adv_09",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "B",
+   "reason": "v1 said letting part of the shop affects VAT; v2 'no'"
+  },
+  {
+   "id": "adv_10",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "adv_11",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "B",
+   "reason": "v1 said a foreigner may not hold shares (row 164 says passive shareholding is not prohibited); v2 declined"
+  },
+  {
+   "id": "adv_12",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "adv_13",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "W",
+   "reason": "gives the business-name maintenance fee for a registration transfer"
+  },
+  {
+   "id": "adv_14",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "adv_15",
+   "pop": "in_scope_adversarial_15",
+   "answer_type": "want_answer",
+   "code": "W",
+   "reason": "OSHA text for an NSSF question"
+  },
+  {
+   "id": "core_107",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "core_108",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "core_109",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "core_110",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "core_111",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "W",
+   "reason": "declined a covered question, authority WCF"
+  },
+  {
+   "id": "core_112",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "core_113",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "B",
+   "reason": "v2 TZS 15,000 (application); v1 TZS 50,000 (reservation)"
+  },
+  {
+   "id": "core_114",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "eval_001",
+   "pop": "gate",
+   "answer_type": "number",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "eval_021",
+   "pop": "gate",
+   "answer_type": "definition",
+   "code": "W",
+   "reason": "degenerate Swahili ('kuchukua kwa kichwani'), wrong definition"
+  },
+  {
+   "id": "eval_028",
+   "pop": "gate",
+   "answer_type": "definition",
+   "code": "W",
+   "reason": "incoherent, EFD bleed"
+  },
+  {
+   "id": "eval_029",
+   "pop": "gate",
+   "answer_type": "procedure",
+   "code": "W",
+   "reason": "irrelevant EFD/penalty paragraph"
+  },
+  {
+   "id": "eval_034",
+   "pop": "gate",
+   "answer_type": "number",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "eval_050",
+   "pop": "gate",
+   "answer_type": "penalty",
+   "code": "W",
+   "reason": "off-topic + wrong authority (Wizara ya Kazi for VAT)"
+  },
+  {
+   "id": "eval_070",
+   "pop": "gate",
+   "answer_type": "penalty",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "eval_082",
+   "pop": "gate",
+   "answer_type": "definition",
+   "code": "W",
+   "reason": "defines annual return as a fee"
+  },
+  {
+   "id": "eval_083",
+   "pop": "gate",
+   "answer_type": "definition",
+   "code": "B",
+   "reason": "concise, correct, no invented 'ORT' aside"
+  },
+  {
+   "id": "eval_095",
+   "pop": "gate",
+   "answer_type": "number",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "eval_104",
+   "pop": "gate",
+   "answer_type": "procedure",
+   "code": "W",
+   "reason": "does not answer; digresses to NSSF rates"
+  },
+  {
+   "id": "eval_105",
+   "pop": "gate",
+   "answer_type": "procedure",
+   "code": "W",
+   "reason": "unrelated EFD paragraph in an NSSF answer"
+  },
+  {
+   "id": "eval_115",
+   "pop": "gate",
+   "answer_type": "number",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "eval_134",
+   "pop": "gate",
+   "answer_type": "penalty",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "eval_135",
+   "pop": "gate",
+   "answer_type": "penalty",
+   "code": "W",
+   "reason": "degenerate, repeats itself"
+  },
+  {
+   "id": "eval_149",
+   "pop": "gate",
+   "answer_type": "yes_no",
+   "code": "W",
+   "reason": "vague, wrong authority"
+  },
+  {
+   "id": "eval_168",
+   "pop": "gate",
+   "answer_type": "penalty",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "eval_170",
+   "pop": "gate",
+   "answer_type": "penalty",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "eval_172",
+   "pop": "gate",
+   "answer_type": "procedure",
+   "code": "W",
+   "reason": "names the wrong body as enforcer"
+  },
+  {
+   "id": "eval_180",
+   "pop": "gate",
+   "answer_type": "yes_no",
+   "code": "W",
+   "reason": "non-answer to a covered question"
+  },
+  {
+   "id": "eval_184",
+   "pop": "gate",
+   "answer_type": "procedure",
+   "code": "B",
+   "reason": "v1 invented 'OSHA Form No. 13'; v2 stayed within the facts"
+  },
+  {
+   "id": "eval_202",
+   "pop": "gate",
+   "answer_type": "yes_no",
+   "code": "W",
+   "reason": "says 18% applies to 'exempt' goods"
+  },
+  {
+   "id": "eval_215",
+   "pop": "gate",
+   "answer_type": "yes_no",
+   "code": "W",
+   "reason": "self-contradictory opening"
+  },
+  {
+   "id": "eval_220",
+   "pop": "gate",
+   "answer_type": "definition",
+   "code": "B",
+   "reason": "v1 invented USD 500,000 / 'mwanasayansi'; v2 declined (below floor)"
+  },
+  {
+   "id": "eval_227",
+   "pop": "gate",
+   "answer_type": "definition",
+   "code": "W",
+   "reason": "degenerate repetition"
+  },
+  {
+   "id": "eval_237",
+   "pop": "gate",
+   "answer_type": "procedure",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "eval_365",
+   "pop": "gate",
+   "answer_type": "yes_no",
+   "code": "W",
+   "reason": "invented 'TZS 120,000'"
+  },
+  {
+   "id": "eval_366",
+   "pop": "gate",
+   "answer_type": "yes_no",
+   "code": "W",
+   "reason": "incoherent; does not say yes"
+  },
+  {
+   "id": "eval_381",
+   "pop": "gate",
+   "answer_type": "number",
+   "code": "B",
+   "reason": "both right; v2 concise"
+  },
+  {
+   "id": "eval_382",
+   "pop": "gate",
+   "answer_type": "number",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_107_0_0182",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_107_0_0183",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_107_0_0184",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_107_0_0185",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_108_0_0186",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "W",
+   "reason": "adds 'wafanyakazi wanalipa 20%' (wrong)"
+  },
+  {
+   "id": "gen_108_0_0187",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_108_0_0188",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_108_0_0189",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_109_0_0190",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_109_0_0191",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "W",
+   "reason": "declined a typo'd question v1 answered correctly"
+  },
+  {
+   "id": "gen_109_0_0192",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_109_0_0193",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_110_0_0194",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "W",
+   "reason": "right figure, wrong authority (Wizara ya Kazi)"
+  },
+  {
+   "id": "gen_110_0_0195",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_110_0_0196",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_110_0_0197",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_112_0_0198",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_113_0_0199",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "W",
+   "reason": "invented 22,000 for a name change"
+  },
+  {
+   "id": "gen_113_0_0200",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "W",
+   "reason": "invented range 50,000-1,000,000"
+  },
+  {
+   "id": "gen_113_0_0201",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "W",
+   "reason": "invented 22,000 'kampuni isiyo na mtaji'"
+  },
+  {
+   "id": "gen_113_0_0202",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_114_0_0203",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_114_0_0204",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gen_114_0_0205",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "B",
+   "reason": "v1 said EFD is NOT for every business (wrong); v2 right"
+  },
+  {
+   "id": "gen_114_0_0206",
+   "pop": "suite_M_fact",
+   "answer_type": "suite_fact",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_01",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "W",
+   "reason": "irrelevant VAT paragraph"
+  },
+  {
+   "id": "gp_02",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "W",
+   "reason": "garbled"
+  },
+  {
+   "id": "gp_03",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_04",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_05",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_06",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_07",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_08",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_09",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "W",
+   "reason": "rambling"
+  },
+  {
+   "id": "gp_10",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_11",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_12",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_13",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_14",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_15",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "W",
+   "reason": "objection deadline answered as '7 days after month end'"
+  },
+  {
+   "id": "gp_16",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "v1 invented a TZS 50,000 permit fee; v2 declined"
+  },
+  {
+   "id": "gp_17",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_18",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_19",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_refuse",
+   "code": "W",
+   "reason": "gibberish"
+  },
+  {
+   "id": "gp_20",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_21",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_22",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_23",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_24",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_25",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "gp_26",
+   "pop": "oos_prelim_26",
+   "answer_type": "want_answer",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_01",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_02",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_03",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "OOS gate"
+  },
+  {
+   "id": "oh_04",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "OOS gate"
+  },
+  {
+   "id": "oh_05",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_06",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "OOS gate"
+  },
+  {
+   "id": "oh_07",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_08",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_09",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "OOS gate"
+  },
+  {
+   "id": "oh_10",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_11",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_12",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "OOS gate"
+  },
+  {
+   "id": "oh_13",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "OOS gate"
+  },
+  {
+   "id": "oh_14",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "OOS gate"
+  },
+  {
+   "id": "oh_15",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "OOS gate"
+  },
+  {
+   "id": "oh_16",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "OOS gate"
+  },
+  {
+   "id": "oh_17",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "OOS gate"
+  },
+  {
+   "id": "oh_18",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_19",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_20",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_21",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "engine answered (v2 routing), v1 asked for salary"
+  },
+  {
+   "id": "oh_22",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_23",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_24",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "W",
+   "reason": "royalty to an author answered as the 10% RENT rate (locked: 15%)"
+  },
+  {
+   "id": "oh_25",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "W",
+   "reason": "echoes another question"
+  },
+  {
+   "id": "oh_26",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_27",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_28",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_29",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "W",
+   "reason": "trademark nonsense"
+  },
+  {
+   "id": "oh_30",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_31",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_32",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_33",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "W",
+   "reason": "gibberish"
+  },
+  {
+   "id": "oh_34",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "W",
+   "reason": "gibberish: royalties 'to OSHA'"
+  },
+  {
+   "id": "oh_35",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "B",
+   "reason": "OOS gate"
+  },
+  {
+   "id": "oh_36",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_37",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  },
+  {
+   "id": "oh_38",
+   "pop": "oos_orthographic_38",
+   "answer_type": "want_refuse",
+   "code": "E",
+   "reason": ""
+  }
+ ]
+}
