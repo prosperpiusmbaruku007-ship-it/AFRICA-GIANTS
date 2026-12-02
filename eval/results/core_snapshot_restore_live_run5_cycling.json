@@ -1,0 +1,26 @@
+{
+  "app": "chike-core-dev",
+  "mode": "post_deploy_warm cycling (scripts/post_deploy_warm.py --core-app chike-core-dev --no-inference --cycles 5)",
+  "started": "2026-12-02T11:42:03Z",
+  "finished": "2026-12-02T11:51:32Z",
+  "note": "Every counted start was COLD: the script stops the running container (with --yes), waits until it is gone, then times the first health call. No participant traffic; chike-core-dev only.",
+  "starts_s": [137, 135, 131, 19, 19],
+  "verdicts": ["snapshot BUILD", "snapshot BUILD", "snapshot BUILD", "restored from a snapshot", "restored from a snapshot"],
+  "settled": true,
+  "settled_on_last_two_s": [19, 19],
+  "exit_code": 0,
+  "reading": "Three starts built a snapshot (131-137 s) before two consecutive restores at 19 s: consistent with Modal's documented 2-3 snapshots per GPU type and with the earlier single true restore (18.3 s, core_snapshot_restore_live.json run 3). The first cold start after a deploy therefore costs ~2 minutes and later ones ~19 s, which is why post_deploy_warm cycles. No restore fell back.",
+  "raw_log": [
+    "[warm] stopped 1 running container(s) before start 1",
+    "[warm] chike-core-dev start 1: started in 137 s: a snapshot BUILD for this deploy / worker type",
+    "[warm] stopped 1 running container(s) before start 2",
+    "[warm] chike-core-dev start 2: started in 135 s: a snapshot BUILD for this deploy / worker type",
+    "[warm] stopped 1 running container(s) before start 3",
+    "[warm] chike-core-dev start 3: started in 131 s: a snapshot BUILD for this deploy / worker type",
+    "[warm] stopped 1 running container(s) before start 4",
+    "[warm] chike-core-dev start 4: started in 19 s: restored from a snapshot",
+    "[warm] stopped 1 running container(s) before start 5",
+    "[warm] chike-core-dev start 5: started in 19 s: restored from a snapshot",
+    "[warm] chike-core-dev: settled, last two starts [19, 19] s"
+  ]
+}
