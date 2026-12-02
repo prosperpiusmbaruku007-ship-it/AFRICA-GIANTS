@@ -20,7 +20,7 @@ MW = os.path.join(_here, "..", "chike-whatsapp", "modal_whatsapp.py")
 _TREE = ast.parse(open(MW, encoding="utf-8").read())
 
 SENDER = "255700000001@s.whatsapp.net"
-ROSTER = (("255700000009", "Reviewer"),)
+ROSTER = (("255700000002", "Reviewer"),)
 
 
 def payload(text, mid="MSG1", sender=SENDER, quoted=None):
@@ -229,7 +229,7 @@ def test_a_non_roster_sender_quoting_a_card_is_dropped_WITH_a_row_not_only_a_log
 
 def test_a_roster_reviewers_reply_is_consumed_by_the_review_path_not_answered_as_a_question():
     wh, spawns, rows, _ = make_webhook(known_cards={"CARD1"})
-    assert wh(payload("TUMA", mid="R1", sender="255700000009@s.whatsapp.net", quoted="CARD1")) == {"status": "ok"}
+    assert wh(payload("TUMA", mid="R1", sender="255700000002@s.whatsapp.net", quoted="CARD1")) == {"status": "ok"}
     assert [s[0] for s in spawns] == ["review"] and not rows
 
 
