@@ -1,0 +1,18 @@
+{
+ "app": "chike-core-dev",
+ "mode": "restore",
+ "started": "2026-12-02T09:34:55Z",
+ "calls": [
+  {
+   "n": 1,
+   "cold_start_s": 117.8,
+   "restore": "snapshot",
+   "wake_s": 1.23,
+   "load_s": 58.8,
+   "fallback_reason": null,
+   "guided_json_valid": true,
+   "sample": "{\n  \"topic\": \"sdl\",\n  \"employee_count\": 6\n}",
+   "warm_latency_s": 0.699
+  }
+ ]
+}

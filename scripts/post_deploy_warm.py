@@ -1,19 +1,24 @@
 # -*- coding: utf-8 -*-
-"""POST-DEPLOY WARM (founder, 2026-12-03): run this after EVERY chike-inference (and chike-core) deploy so the first user never pays the 2-3 minute GPU-snapshot creation.
+"""POST-DEPLOY WARM (founder, 2026-12-03): run this after EVERY chike-inference (and chike-core) deploy so the first user never pays a GPU-snapshot build.
 
-A new deploy has no snapshot yet: the first cold start of chike-core builds it (measured 120-243 s); later cold starts restore it (18 s). This calls chike-core (the snapshot class) and chike-inference once,
-reports which path each took, and exits non-zero on any failure or on a restore that fell back, so a deploy step that depends on it cannot silently pass.
-  python scripts/post_deploy_warm.py [--core-app chike-core] [--no-inference]
-Never sends a participant message and uses no participant text."""
+WHY IT CYCLES. Modal documents that Memory Snapshots are specific to the underlying worker type and that "GPU Functions need 2-3 snapshots per GPU type" (modal.com/docs/guide/memory-snapshots, "When are
+Memory Snapshots updated?"): the first few cold starts after a deploy can each BUILD a snapshot (measured here: 117-243 s) before restores settle at about 18 s. One warm call is therefore not enough. This
+calls chike-core, stops its (idle, pre-user) container, and calls again, until TWO CONSECUTIVE starts are restore-speed or the cycle budget is spent; it then warms chike-inference once. It exits non-zero on
+a failure, on a restore that fell back, or when it could not reach two fast restores, so a deploy step that depends on it cannot silently pass.
+  python scripts/post_deploy_warm.py [--core-app chike-core] [--cycles 4] [--no-stop] [--no-inference]
+Run it BEFORE users: stopping a container cancels and reschedules whatever it is running. Never sends a participant message and uses no participant text."""
 import argparse
+import json
+import subprocess
 import sys
 import time
 
-CREATION_THRESHOLD_S = 60.0       # a cold start slower than this was a snapshot CREATION (or a fallback load), not a restore (measured: restore 18 s, creation 120-243 s)
+CREATION_THRESHOLD_S = 60.0       # a cold start slower than this BUILT a snapshot (or fell back); measured restore: 18 s
+RESTORE_FAST_S = 40.0             # a start faster than this was a restore
 
 
 def interpret(health, cold_start_s):
-    """-> (ok: bool, verdict: str). PURE. `health` is CoreQwen.health(). A restore that FELL BACK is not ok (it needs a look); a slow snapshot start is ok but says it was a creation."""
+    """-> (ok: bool, verdict: str). PURE. A restore that FELL BACK is not ok (it needs a look); a slow snapshot start is ok but says it was a build."""
     if not isinstance(health, dict):
         return False, "no health answer"
     if health.get("restore") == "fallback":
@@ -21,26 +26,64 @@ def interpret(health, cold_start_s):
     if health.get("restore") != "snapshot":
         return False, f"unexpected restore path {health.get('restore')!r} (expected the snapshot class)"
     if cold_start_s > CREATION_THRESHOLD_S:
-        return True, f"warm after {cold_start_s:.0f} s: this was the snapshot CREATION for this deploy; the next cold start restores in about 18 s"
-    return True, f"warm after {cold_start_s:.0f} s: restored from the snapshot"
+        return True, f"started in {cold_start_s:.0f} s: a snapshot BUILD for this deploy / worker type"
+    return True, f"started in {cold_start_s:.0f} s: restored from a snapshot"
+
+
+def settled(history, fast_s=RESTORE_FAST_S):
+    """True when the last TWO cold starts were both restore-speed. PURE."""
+    return len(history) >= 2 and all(h < fast_s for h in history[-2:])
+
+
+def core_container_ids(listing, app_name):
+    """The container ids of `app_name` in a `modal container list --json` listing. PURE. Anything malformed is skipped."""
+    out = []
+    for c in listing or ():
+        if isinstance(c, dict) and c.get("app_name") == app_name and isinstance(c.get("container_id"), str):
+            out.append(c["container_id"])
+    return out
+
+
+def _stop_containers(app_name):
+    r = subprocess.run([sys.executable, "-m", "modal", "container", "list", "--json"], capture_output=True, text=True, timeout=60)
+    ids = core_container_ids(json.loads(r.stdout or "[]"), app_name)
+    for cid in ids:
+        subprocess.run([sys.executable, "-m", "modal", "container", "stop", cid], capture_output=True, text=True, timeout=60)
+    return len(ids)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--core-app", default="chike-core")
+    ap.add_argument("--cycles", type=int, default=4)
+    ap.add_argument("--no-stop", action="store_true")
     ap.add_argument("--no-inference", action="store_true")
     a = ap.parse_args(argv)
     import modal
-    ok_all = True
-    try:
-        t0 = time.time()
-        h = modal.Cls.from_name(a.core_app, "CoreQwen")().health.remote()
-        ok, verdict = interpret(h, time.time() - t0)
-        print(f"[warm] {a.core_app}: {verdict}")
-        ok_all = ok_all and ok
-    except Exception as e:                                           # noqa: BLE001
-        print(f"[warm] {a.core_app}: FAILED ({type(e).__name__}: {str(e)[:120]})")
+    ok_all, history = True, []
+    for i in range(1, max(1, a.cycles) + 1):
+        try:
+            t0 = time.time()
+            h = modal.Cls.from_name(a.core_app, "CoreQwen")().health.remote()
+            cold = time.time() - t0
+            ok, verdict = interpret(h, cold)
+            history.append(cold)
+            print(f"[warm] {a.core_app} start {i}: {verdict}")
+            if not ok:
+                ok_all = False
+                break
+        except Exception as e:                                       # noqa: BLE001
+            print(f"[warm] {a.core_app}: FAILED ({type(e).__name__}: {str(e)[:120]})")
+            ok_all = False
+            break
+        if settled(history) or a.no_stop or i == a.cycles:
+            break
+        print(f"[warm] stopped {_stop_containers(a.core_app)} container(s) to force the next start")
+    if ok_all and not a.no_stop and not settled(history):
+        print(f"[warm] {a.core_app}: did NOT reach two consecutive restore-speed starts in {len(history)} cycle(s): {[round(x) for x in history]}")
         ok_all = False
+    elif ok_all and settled(history):
+        print(f"[warm] {a.core_app}: settled, last two starts {[round(x) for x in history[-2:]]} s")
     if not a.no_inference:
         try:
             t0 = time.time()
