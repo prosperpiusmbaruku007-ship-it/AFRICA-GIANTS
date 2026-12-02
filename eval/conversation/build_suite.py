@@ -54,7 +54,9 @@ for reply, want in [("800000", "78,000"), ("laki nane", "78,000"), ("TZS 800,000
 
 # ---- B. a FRAGMENT with no pending question and no context: never an unrelated answer -----------------------------------------------------------------
 for frag in ["6", "12", "sita", "800000", "milioni 2", "ndiyo", "hapana", "kwa nini?", "na NSSF je?", "kwa 15?", "vipi kuhusu hiyo?", "asilimia ngapi?", "TZS 500,000", "laki tano"]:
-    add("B_fragment_no_context", "2026-12-01 check 7 (a bare 6 was answered with GN487A)", [T(frag, "NOT_UNDERSTOOD|CONFIRM", not_contains=["GN487A"])])
+    # founder's decision 2026-12-02: a continuation opener naming a supported topic ("na NSSF je?") with no context gets the model-free numbered topic MENU (a CLARIFY): that is the intended behaviour, so CLARIFY
+    # is an accepted type for THIS row only (the only expectation changed; every other fragment still expects NOT_UNDERSTOOD|CONFIRM)
+    add("B_fragment_no_context", "2026-12-01 check 7 (a bare 6 was answered with GN487A)", [T(frag, "NOT_UNDERSTOOD|CONFIRM|CLARIFY" if frag == "na NSSF je?" else "NOT_UNDERSTOOD|CONFIRM", not_contains=["GN487A"])])
 
 # ---- C. FOLLOW-UPS that depend on the previous turn --------------------------------------------------------------------------------------------------
 C1 = T("nina wafanyakazi 6, SDL inanihusu?", "ANSWER:sdl", contains=["Hapana"])
