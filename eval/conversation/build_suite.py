@@ -15,8 +15,8 @@ REPLY TYPES  (alternatives with '|')
   SMALL_TALK       a model-free polite reply (greeting, thanks, who are you)
 A turn may also carry `gap_s` (seconds since the previous turn: 1900 = past the 30-minute memory), `contains` (every string must be in the reply) and `not_contains`.
 
-The hand-authored CORE is below; variants.py then multiplies seeds (typos, number forms, code-mixing) deterministically. The output file is FROZEN in git: regenerate only to ADD conversations.
-Run: python eval/conversation/build_suite.py  ->  eval/conversation/suite_2026_12_02.jsonl"""
+The hand-authored CORE is below; variants.py then multiplies seeds (typos, number forms, code-mixing) deterministically. The output file is FROZEN in git and PINNED by sha256 (suite_pin.py, suite_2026_12_02.pin.json): regenerate only to ADD conversations, with --repin --reason.
+Run: python eval/conversation/build_suite.py [--check]  ->  eval/conversation/suite_2026_12_02.jsonl (a no-op unless the build equals the pin)"""
 import io
 import json
 import os
@@ -24,10 +24,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import suite_pin  # noqa: E402
 import variants  # noqa: E402
 
 OUT = os.path.join(HERE, "suite_2026_12_02.jsonl")
 SEED = "chike-2026-12-02"
+DEFAULT_PER_SEED = 4        # the value the committed suite was built with (recorded 2026-12-02: it had been an UNRECORDED command-line argument; the old default of 2 builds a different suite)
 
 
 def T(u, expect, contains=(), not_contains=(), gap_s=0):
@@ -138,7 +140,7 @@ for q in ["Nina biashara ndogo nilipe kodi gani?", "nataka kujua kuhusu malipo",
     add("O_ambiguous", "design", [T(q, "CONFIRM|CLARIFY|NOT_UNDERSTOOD")])
 
 
-def build(per_seed=2):
+def build(per_seed=DEFAULT_PER_SEED):
     """CORE + deterministic variants of the turns each seed lists in `vary`. Returns the list of conversations."""
     out = []
     for i, c in enumerate(CORE):
@@ -155,22 +157,64 @@ def build(per_seed=2):
     return out
 
 
-if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    per = int(sys.argv[1]) if len(sys.argv) > 1 else 2
-    suite = build(per)
+def unique(suite):
+    """no two conversations with identical user text"""
     seen, uniq = set(), []
-    for c in suite:                                   # no two conversations with identical user text
+    for c in suite:
         key = tuple(t["u"] for t in c["turns"])
         if key not in seen:
             seen.add(key)
             uniq.append(c)
-    with io.open(OUT, "w", encoding="utf-8", newline="\n") as f:
-        for c in uniq:
-            f.write(json.dumps(c, ensure_ascii=False) + "\n")
+    return uniq
+
+
+def render(uniq):
+    """The exact text of the suite file (LF line endings, one JSON object per line). PURE: the same CORE, SEED and per_seed always give the same bytes."""
+    return "".join(json.dumps(c, ensure_ascii=False) + "\n" for c in uniq)
+
+
+def main(argv):
+    """python build_suite.py [--check] [--repin --reason "..."] [per_seed]
+    Default: build with DEFAULT_PER_SEED and WRITE only if the result equals the pinned suite (a no-op by construction). A different result is REFUSED (exit 2) unless --repin is given with a reason.
+    --check: build in memory and compare with the pin AND the file on disk; writes nothing (exit 1 on any difference)."""
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    args = list(argv)
+    check, repin = "--check" in args, "--repin" in args
+    reason = args[args.index("--reason") + 1] if "--reason" in args and args.index("--reason") + 1 < len(args) else ""
+    nums = [a for a in args if a.isdigit()]
+    per = int(nums[0]) if nums else DEFAULT_PER_SEED
+    uniq = unique(build(per))
+    text = render(uniq)
+    got = suite_pin.sha256_text(text)
+    pin = suite_pin.read_pin() if os.path.exists(suite_pin.PIN) else None
     by = {}
     for c in uniq:
         by[c["cls"]] = by.get(c["cls"], 0) + 1
-    print(f"{len(uniq)} conversations ({sum(1 for c in uniq if not c['generated'])} authored, {sum(1 for c in uniq if c['generated'])} generated), {sum(len(c['turns']) for c in uniq)} turns")
+    print(f"{len(uniq)} conversations ({sum(1 for c in uniq if not c['generated'])} authored, {sum(1 for c in uniq if c['generated'])} generated), {sum(len(c['turns']) for c in uniq)} turns; per_seed={per}; sha256 {got[:16]}...")
     for k in sorted(by):
         print(f"  {k:<24}{by[k]:>4}")
+    if check:
+        ok = pin is not None and got == pin["sha256_lf"] and os.path.exists(OUT) and suite_pin.sha256_lf(OUT) == got
+        print("CHECK:", "build == pin == file on disk" if ok else "MISMATCH (build, pin and file on disk are not all the same suite)")
+        return 0 if ok else 1
+    if pin is not None and got != pin["sha256_lf"] and not repin:
+        print(f"REFUSED: this build (sha256 {got[:16]}..., per_seed={per}) is not the pinned suite ({pin['sha256_lf'][:16]}..., per_seed={pin.get('per_seed')}). "
+              "Nothing written. To change the suite on purpose (ADD conversations) use --repin --reason \"...\" and record it.")
+        return 2
+    if repin:
+        if not reason.strip():
+            print("REFUSED: --repin needs --reason \"...\" (the pin history says why the suite changed).")
+            return 2
+        history = list((pin or {}).get("history", [])) + [{"sha256_lf": got, "rows": len(uniq), "per_seed": per, "reason": reason.strip()}]
+        with io.open(suite_pin.PIN, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"suite": os.path.basename(OUT), "sha256_lf": got, "rows": len(uniq), "turns": sum(len(c["turns"]) for c in uniq), "seed": SEED, "per_seed": per,
+                       "generated_by": "eval/conversation/build_suite.py", "history": history}, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        print("PIN WRITTEN:", suite_pin.PIN)
+    with io.open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

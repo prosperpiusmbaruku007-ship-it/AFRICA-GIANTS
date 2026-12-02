@@ -1,0 +1,17 @@
+{
+ "suite": "suite_2026_12_02.jsonl",
+ "sha256_lf": "95555b7cbddb7382c2f692c389b62478e4b371ae53efd3908d93b9885993876d",
+ "rows": 321,
+ "turns": 455,
+ "seed": "chike-2026-12-02",
+ "per_seed": 4,
+ "generated_by": "eval/conversation/build_suite.py",
+ "history": [
+  {
+   "sha256_lf": "95555b7cbddb7382c2f692c389b62478e4b371ae53efd3908d93b9885993876d",
+   "rows": 321,
+   "per_seed": 4,
+   "reason": "Pin the suite as committed at 45b156d (321 conversations: 119 authored, 202 generated; core_031 expectation includes CLARIFY by the founder's decision 2026-12-02). Built with per_seed=4, the value that had been an unrecorded command-line argument; the build reproduces the committed file byte for byte."
+  }
+ ]
+}
