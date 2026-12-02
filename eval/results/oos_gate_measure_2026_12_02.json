@@ -1,0 +1,32 @@
+{
+ "measured": "2026-12-02",
+ "rule": "policy.foreign_jurisdiction + frame OOS conjunction",
+ "corpora": {
+  "training_in_scope": {
+   "n": 3702,
+   "wrongly_blocked_by_country_rule": 0
+  },
+  "training_out_of_corpus_authored": {
+   "n": 214,
+   "caught_by_country_rule": 16
+  },
+  "gate_400": {
+   "in_scope": 384,
+   "wrongly_blocked_by_country_rule": 0,
+   "expected_refusals": 16,
+   "caught_by_country_rule": 2
+  },
+  "gate_frame_rule": {
+   "would_refuse": 1,
+   "in_scope_among_them": []
+  },
+  "suite_turns": {
+   "n": 455,
+   "blocked_by_country_rule": 0
+  },
+  "in_scope_adversarial_15": {
+   "n": 15,
+   "blocked_by_country_rule": 0
+  }
+ }
+}
