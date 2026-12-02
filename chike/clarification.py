@@ -385,7 +385,7 @@ V2_ROUTE_TOPIC_MENU = "v2:topic_menu"
 
 # NUMBERED-CHOICE MENUS (founder, 2026-12-02): a short continuation opener ("na NSSF je?", "vipi kuhusu PAYE?") with NO session context and a supported topic is asked as ONE model-free menu, never guessed
 # at. Every choice is (label, the question the existing path answers, the LOCKED FACT KEY that owns the answer): the lists are built ONLY from that topic's locked facts (tests/test_core_v2_menu.py checks
-# each key exists and is CONFIRMED). A menu is NOT in INSTANT_CLARIFICATION_PAIRS: it is held for review like any other reply (adding it would widen the instant-send amendment).
+# each key exists and is CONFIRMED). INSTANT-SEND (founder, 2026-12-02: a NARROW extension of the 2026-12-01 amendment, recorded in CLAUDE.md): each menu string is in INSTANT_CLARIFICATION_PAIRS on exactly the route v2:topic_menu.
 TOPIC_MENUS = {
     "nssf": ("NSSF", [
         ("Kiwango cha mchango", "Kiwango cha mchango wa NSSF ni asilimia ngapi?", "nssf_total_rate"),
@@ -435,6 +435,7 @@ INSTANT_CLARIFICATION_PAIRS = frozenset({
     (V2_PRIVACY, V2_ROUTE_PRIVACY),
     (V2_REPAIR, V2_ROUTE_REPAIR),
     (V2_TOPIC_CLARIFY, V2_ROUTE_TOPIC_CLARIFY),
+    *[(topic_menu_text(t), V2_ROUTE_TOPIC_MENU) for t in TOPIC_MENUS],     # founder, 2026-12-02: a menu is a closed-table string built only from CONFIRMED locked facts
     *[(t, V2_ROUTE_SMALLTALK) for t in V2_SMALLTALK.values()],
 })
 INSTANT_CLARIFICATION_TEXTS = frozenset(t for t, _ in INSTANT_CLARIFICATION_PAIRS)

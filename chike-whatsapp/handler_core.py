@@ -697,6 +697,14 @@ V2_ROUTE_REPAIR = "v2:repair"
 V2_ROUTE_NOT_UNDERSTOOD = "v2:not_understood"
 V2_ROUTE_TOPIC_CLARIFY = "v2:topic_clarify"
 V2_ROUTE_SMALLTALK = "v2:smalltalk"
+V2_ROUTE_TOPIC_MENU = "v2:topic_menu"
+# Numbered topic menus (founder, 2026-12-02): MUST equal chike.clarification.topic_menu_text(topic) for every topic in TOPIC_MENUS (tests/test_instant_clarification.py parity).
+V2_TOPIC_MENUS = {
+    "nssf": "Ungependa kujua nini kuhusu NSSF?\n1) Kiwango cha mchango\n2) Tarehe ya mwisho ya kulipa\n3) Adhabu ya kuchelewa kulipa\nJibu kwa namba (1, 2 au 3).",
+    "paye": "Ungependa kujua nini kuhusu PAYE?\n1) Viwango vya PAYE (bendi)\n2) Tarehe ya mwisho ya kulipa\n3) Adhabu ya kuchelewa\nJibu kwa namba (1, 2 au 3).",
+    "sdl": "Ungependa kujua nini kuhusu SDL?\n1) Kiwango cha SDL\n2) Nani anahusika (idadi ya wafanyakazi)\n3) Nani analipa (mwajiri au mfanyakazi)\nJibu kwa namba (1, 2 au 3).",
+    "wcf": "Ungependa kujua nini kuhusu WCF?\n1) Kusajili mwajiri mpya\n2) Kuripoti ajali kazini\n3) WCF inalipwa wapi\nJibu kwa namba (1, 2 au 3).",
+}
 
 INSTANT_CLARIFICATION_PAIRS = frozenset({
     (SDL_COUNT_ASK, "engine:sdl:ask"),
@@ -707,6 +715,7 @@ INSTANT_CLARIFICATION_PAIRS = frozenset({
     (V2_PRIVACY, V2_ROUTE_PRIVACY),
     (V2_REPAIR, V2_ROUTE_REPAIR),
     (V2_TOPIC_CLARIFY, V2_ROUTE_TOPIC_CLARIFY),
+    *[(t, V2_ROUTE_TOPIC_MENU) for t in V2_TOPIC_MENUS.values()],
     *[(t, V2_ROUTE_SMALLTALK) for t in V2_SMALLTALK.values()],
 })
 INSTANT_CLARIFICATION_TEXTS = frozenset(t for t, _ in INSTANT_CLARIFICATION_PAIRS)

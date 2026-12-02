@@ -84,11 +84,48 @@ def test_things_that_are_not_a_short_single_topic_opener_get_no_menu(text):
     assert policy.continuation_opener_topic(text) is None
 
 
-def test_the_menu_is_not_in_the_instant_send_table():
-    """held for review like any other reply: adding a string to the instant table is a change to the 2026-12-01 amendment, not a code change"""
-    texts = {clar.topic_menu_text(t) for t in clar.TOPIC_MENUS}
-    assert not texts & set(clar.INSTANT_CLARIFICATION_TEXTS)
-    assert clar.V2_ROUTE_TOPIC_MENU not in {p for _t, p in clar.INSTANT_CLARIFICATION_PAIRS}
+def _hc():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("hc_menu", os.path.join(os.path.dirname(__file__), "..", "chike-whatsapp", "handler_core.py"))
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+@pytest.mark.parametrize("topic", sorted(clar.TOPIC_MENUS))
+def test_a_menu_is_instant_send_only_as_its_exact_string_on_its_exact_route_with_no_model_and_no_guard(topic):
+    """founder, 2026-12-02: a NARROW extension of the 2026-12-01 amendment (CLAUDE.md). Every limb is a separate refusal."""
+    hc = _hc()
+    x = clar.topic_menu_text(topic)
+    assert hc.V2_TOPIC_MENUS[topic] == x and hc.instant_clarification_verdict(x, clar.V2_ROUTE_TOPIC_MENU, 0, [])[0] is True
+    assert hc.instant_clarification_verdict(x, "v2:not_understood", 0, [])[0] is False, "wrong route"
+    assert hc.instant_clarification_verdict(x, "fact", 0, [])[0] is False, "a fact path never qualifies"
+    assert hc.instant_clarification_verdict(x, clar.V2_ROUTE_TOPIC_MENU, 1, [])[0] is False, "a model call"
+    assert hc.instant_clarification_verdict(x, clar.V2_ROUTE_TOPIC_MENU, None, [])[0] is False, "unknown model calls"
+    assert hc.instant_clarification_verdict(x, clar.V2_ROUTE_TOPIC_MENU, True, [])[0] is False, "bool is not an int 0"
+    assert hc.instant_clarification_verdict(x, clar.V2_ROUTE_TOPIC_MENU, 0, ["fidelity"])[0] is False, "a guard fired"
+    assert hc.instant_clarification_verdict(x, clar.V2_ROUTE_TOPIC_MENU, 0, None)[0] is False, "guards unknown"
+    assert hc.instant_clarification_verdict(x + " PAYE ni 8%.", clar.V2_ROUTE_TOPIC_MENU, 0, [])[0] is False, "a sentence appended"
+    assert hc.instant_clarification_verdict(x.replace("1)", "1."), clar.V2_ROUTE_TOPIC_MENU, 0, [])[0] is False, "a changed menu"
+    assert hc.instant_clarification_verdict(x, clar.V2_ROUTE_TOPIC_MENU, 0, [], enabled=False)[0] is False, "flag off"
+
+
+def test_the_table_holds_exactly_the_menus_whose_choices_are_all_confirmed_locked_facts():
+    """the table must not hold a menu that is not built from CONFIRMED facts of ITS topic: the table's menu strings are re-derived from TOPIC_MENUS and each key is re-checked"""
+    hc = _hc()
+    menu_pairs = {t for t, route in clar.INSTANT_CLARIFICATION_PAIRS if route == clar.V2_ROUTE_TOPIC_MENU}
+    assert menu_pairs == {clar.topic_menu_text(t) for t in clar.TOPIC_MENUS} == set(hc.V2_TOPIC_MENUS.values())
+    for topic, (_n, items) in clar.TOPIC_MENUS.items():
+        for _l, _q, key in items:
+            assert str(LOCKED[key].get("status", "")).upper().startswith("CONFIRMED") and key.startswith(topic), (topic, key)
+    assert hc.INSTANT_CLARIFICATION_PAIRS == clar.INSTANT_CLARIFICATION_PAIRS
+
+
+def test_the_menu_route_sends_nothing_else_unreviewed():
+    """the route is closed: only menu strings ride on it"""
+    assert {t for t, route in clar.INSTANT_CLARIFICATION_PAIRS if route == clar.V2_ROUTE_TOPIC_MENU} <= {clar.topic_menu_text(t) for t in clar.TOPIC_MENUS}
+    hc = _hc()
+    assert hc.instant_clarification_verdict("Ungependa kujua nini kuhusu NSSF?\n1) Kiwango cha mchango\nJibu kwa namba (1, 2 au 3).", clar.V2_ROUTE_TOPIC_MENU, 0, [])[0] is False
 
 
 # ---- a follow-up with nothing to follow ----
