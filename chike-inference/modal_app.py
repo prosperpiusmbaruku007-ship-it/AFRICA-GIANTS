@@ -641,7 +641,7 @@ class ChikeModel:
         return self.retrieve_scored(question, top_k)
 
     @modal.method()
-    def run_v2(self, message: str, session: dict = None, phrase: bool = False, phrase_min_score: float = None) -> dict:
+    def run_v2(self, message: str, session: dict = None, phrase: bool = False, phrase_min_score: float = None, select: bool = False) -> dict:
         """CHIKE v2 entry point (CORE_V2, test senders only; the handler decides who). Same return contract as `run` plus `session`, `frame`, `v2`.
         The model (chike-core) understands; THIS container's engines, fixed statements and fact retrieval answer; the checker has the last word. On any core failure the result is
         {'fallback_v1': True, ...} and the handler answers with `run` instead (never silence)."""
@@ -676,9 +676,14 @@ class ChikeModel:
             def retrieve_scored(self_, q):
                 return [(str(t), float(s)) for t, s in self.retrieve_scored(q, 4)]
 
+            def guard_text(self_, q, text, facts):
+                # THE HARD RULE (2026-12-02): a phrased / selected reply passes the SAME guard stage the v1 reply does, before it is sent (chike.orchestrator.Orchestrator.guard_text)
+                return orch.guard_text(q, text, facts)
+
         # THE PHRASE STEP (founder, 2026-12-02) runs ONLY when the CALLER asks (`phrase=True`: the handler passes it for senders on CORE_V2_PHRASE_SENDERS and nobody else) or the legacy env flag is on.
         out = v2pipe.handle(message, session, core=ModalCore(), answerer=_Answerer(), now=_t.time(),
-                            phrase_enabled=bool(phrase) or os.environ.get('CORE_V2_PHRASE', '0') == '1', phrase_min_score=phrase_min_score)
+                            phrase_enabled=bool(phrase) or os.environ.get('CORE_V2_PHRASE', '0') == '1', phrase_min_score=phrase_min_score,
+                            select_enabled=bool(select))
         print(f"[chike/v2] path={out.get('path')} action={out.get('action')} fallback={out.get('fallback_v1', False)} policy={(out.get('v2') or {}).get('policy')}")
         return out
 

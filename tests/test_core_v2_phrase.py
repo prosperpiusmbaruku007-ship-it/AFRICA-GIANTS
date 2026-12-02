@@ -137,11 +137,44 @@ def test_the_authority_mapping(q, key):
     assert PH.authority_for(q) == key
 
 
-def test_every_authority_is_a_government_portal_or_the_generic_phrase_and_the_schema_enum_matches():
-    assert set(PH.PHRASE_SCHEMA["properties"]["authority"]["enum"]) == set(PH.AUTHORITIES)
+def test_every_authority_is_a_government_portal_or_the_generic_phrase_and_the_model_names_none():
+    """2026-12-03: the model no longer chooses the authority (the hand read: the Labour Ministry named on 42 of 264 phrased replies, 0 in the v1 arm). The schema has no authority field."""
+    assert "authority" not in PH.PHRASE_SCHEMA["properties"] and "authority" not in PH.PHRASE_SCHEMA["required"]
     for k, v in PH.AUTHORITIES.items():
         assert k == "general" or ".go.tz" in v, (k, v)
-    assert PH.PHRASE_SCHEMA["additionalProperties"] is False and set(PH.PHRASE_SCHEMA["required"]) == {"covers", "answer", "authority"}
+    assert PH.PHRASE_SCHEMA["additionalProperties"] is False and set(PH.PHRASE_SCHEMA["required"]) == {"covers", "answer"}
+
+
+def test_a_model_supplied_authority_is_ignored_the_line_is_deterministic():
+    """the specimen: VAT / GN 487A / business-name questions got 'Thibitisha na Wizara ya Kazi (kazi.go.tz)' from the model's own pick"""
+    for q, facts, want in [("Kiwango cha VAT Tanzania kwa bidhaa za kawaida ni asilimia ngapi?", ["Kiwango cha VAT ni asilimia 18."], "TRA (tra.go.tz)"),
+                           ("GN 487A inazuia shughuli ngapi?", ["GN 487A inazuia shughuli 15."], "Idara ya Uhamiaji (immigration.go.tz)")]:
+        core = PhraseCore({q: fr("vat", "applicability")}, reply={"covers": True, "answer": facts[0], "authority": "kazi"})
+        out = PH.run(core, ScoredAns([(facts[0], 0.95)]), q, [q])
+        assert out["kind"] == "phrased" and out["text"].endswith(f"Thibitisha na {want}.") and "kazi.go.tz" not in out["text"], out["text"]
+
+
+# ---- the degenerate / echo detector (hand read 2026-12-02; measured on the 264 stored phrased replies) ----
+@pytest.mark.parametrize("answer,reason", [
+    ("Je, unahitaji mashine ya risiti (EFD)? Ndiyo, kwa default.", "question_in_answer"),
+    ("Mnunuzi anayehitimu ni mwanachama anayetumia mfumo wa kuchukua VAT kwa kichwani kwa mengine, na kuchukua kwa kichwani huo kwa TRA kwa wakati wa kusajili kwa kichwani, haja ya kusajili kwa kichwani kwa TRA kwa wakati wa kusajili kwa kichwani.", "repetition"),
+    ("Hali hii inaweza kushindwa kwa watumiaji wengine kwa sababu hajuiwe kwa mamlaka ya BRELA. Hali hii inaweza kushindwa kwa watumiaji wengine kwa sababu hajuiwe kwa mamlaka ya BRELA.", "repetition"),
+])
+def test_a_degenerate_or_echoing_answer_is_detected(answer, reason):
+    assert reason in PH.degenerate(answer)
+    ok, reasons = PH.check_phrased(answer, [answer], [])
+    assert not ok and reason in reasons
+
+
+@pytest.mark.parametrize("answer", ["Ada ya kila mwaka ni TZS 22,000.", "NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 10. Faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi.",
+                                    "Kiwango cha VAT ni asilimia 18 kwa bidhaa na huduma za kawaida."])
+def test_a_clean_answer_is_not_flagged_degenerate(answer):
+    assert PH.degenerate(answer) == []
+
+
+def test_a_degenerate_phrased_answer_falls_back_to_v1_unchanged():
+    out = PH.run(core_for({"covers": True, "answer": "Je, ada ni kiasi gani? Ada ni TZS 22,000.", "authority": "brela"}), ScoredAns([(FACT, 0.91)]), Q, [Q])
+    assert out["kind"] == "fallback" and out["diag"]["why"] == "checker_rejected" and any("question_in_answer" in r for r in out["diag"]["checker"])
 
 
 # ---- 5: every failure falls back to the EXISTING v1 answer ----
@@ -149,7 +182,6 @@ def test_every_authority_is_a_government_portal_or_the_generic_phrase_and_the_sc
 @pytest.mark.parametrize("name,kw,why", [
     ("core error", dict(boom=True), "phrase_error:RuntimeError"),
     ("not JSON", dict(reply="this is not json"), "phrase_error:JSONDecodeError"),
-    ("authority not in the closed list", dict(reply={"covers": True, "answer": "Ada ni TZS 22,000.", "authority": "kra"}), "bad_shape"),
     ("covers is not a boolean", dict(reply={"covers": "yes", "answer": "Ada ni TZS 22,000.", "authority": "tra"}), "bad_shape"),
     ("answer is not a string", dict(reply={"covers": True, "answer": 5, "authority": "tra"}), "bad_shape"),
     ("a blank answer that claims to cover", dict(reply={"covers": True, "answer": "   ", "authority": "tra"}), "checker_rejected"),
@@ -185,14 +217,26 @@ def test_a_retrieval_error_falls_back():
 
 # ---- the model sees ONLY the facts above the floor ----
 
-def test_only_facts_above_the_floor_reach_the_model_and_at_most_four():
+def test_only_the_top_fact_and_a_close_second_reach_the_model_and_never_below_the_floor():
+    """2026-12-03: top fact always (if above the floor); a second ONLY within SECOND_FACT_MARGIN of it; never more than MAX_FACTS (2); never below the floor. The hand read found a fourth, unrelated fact bleeding in."""
     many = [(f"Ukweli namba {i} wa BRELA ni muhimu.", 0.95 - i * 0.01) for i in range(6)] + [("UKWELI USIOHUSIKA kuhusu mpira.", 0.40)]
     core = core_for()
     go(core, ScoredAns(many))
     prompt = core.prompts[0][1]["content"]
     assert "UKWELI USIOHUSIKA" not in prompt, "a fact below the floor must never be offered to the model"
-    assert sum(1 for i in range(6) if f"Ukweli namba {i}" in prompt) == 4, "at most MAX_FACTS"
-    assert prompt.index("Ukweli namba 0") < prompt.index("Ukweli namba 3"), "best first"
+    assert sum(1 for i in range(6) if f"Ukweli namba {i}" in prompt) == 2 == PH.MAX_FACTS, "at most MAX_FACTS"
+    assert "Ukweli namba 0" in prompt and "Ukweli namba 1" in prompt and prompt.index("Ukweli namba 0") < prompt.index("Ukweli namba 1"), "best first"
+    far = [("Ukweli wa kwanza wa BRELA ni muhimu.", 0.95), ("Ukweli wa pili wa BRELA ni mbali.", 0.95 - PH.SECOND_FACT_MARGIN - 0.01)]
+    core2 = core_for()
+    go(core2, ScoredAns(far))
+    assert "Ukweli wa pili" not in core2.prompts[0][1]["content"], "a second fact further than the margin from the best is not offered"
+    assert PH.select_facts([("a", 0.95), ("b", 0.93), ("c", 0.93)], 0.8)[0] == ["a", "b"] and PH.select_facts([("a", 0.95), ("b", 0.80)], 0.8)[0] == ["a"]
+
+
+def test_the_reviewer_still_sees_the_top_four_retrieved_facts_whatever_the_model_was_shown():
+    many = [(f"Ukweli namba {i} wa BRELA ni muhimu.", 0.95 - i * 0.01) for i in range(6)]
+    r = go(core_for({"covers": True, "answer": "Ukweli namba 0 wa BRELA ni muhimu."}), ScoredAns(many))
+    assert r["path"] == "fact:v2" and len(r["facts"]) == PH.EVIDENCE_FACTS == 4
 
 
 def test_the_answers_own_closing_line_is_not_duplicated():

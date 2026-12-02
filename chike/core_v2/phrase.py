@@ -33,17 +33,18 @@ AUTHORITIES = {
     "general": "mamlaka husika",
 }
 DEFAULT_MIN_SCORE = 0.80          # CALIBRATED on the 400 gate (eval/results/phrase_calibration_2026_12_02.json); overridable per call for the measurement harness
-MAX_FACTS = 4
+MAX_FACTS = 2             # 2026-12-03: the model sees the TOP fact and a second ONLY when it scores within SECOND_FACT_MARGIN of it. Reading the 142-row sample (2026-12-02): with four facts it dragged an unrelated
+SECOND_FACT_MARGIN = 0.03  # one in ("Je, unahitaji mashine ya risiti (EFD)?" inside an NSSF answer; the 10% rent rate inside a royalty answer). Fewer facts, less to bleed.
+EVIDENCE_FACTS = 4        # what the REVIEWER sees is still the top four retrieved (R41): the reviewer judges a draft against its evidence, not against what the model was shown
 MAX_ANSWER_CHARS = 700
 
 PHRASE_SCHEMA = {
     "type": "object",
     "properties": {
         "covers": {"type": "boolean"},
-        "answer": {"type": "string"},
-        "authority": {"type": "string", "enum": sorted(AUTHORITIES)},
+        "answer": {"type": "string"},      # 2026-12-03: NO model-chosen authority. The hand read found the model naming the Labour Ministry on 42 of 264 phrased replies (VAT, GN 487A, business names); the authority line is deterministic.
     },
-    "required": ["covers", "answer", "authority"],
+    "required": ["covers", "answer"],
     "additionalProperties": False,
 }
 
@@ -54,7 +55,7 @@ PHRASE_SYSTEM = (
     "- Usiongeze nambari, asilimia, tarehe, kiasi, jina la mamlaka wala tovuti ambavyo havipo kwenye ukweli. Usikisie.\n"
     "- Kama ukweli UNAJIBU swali: covers = true na uandike jibu.\n"
     "- Kama ukweli HAUJIBU swali (unahusu jambo jingine, au hautoshi): covers = false na answer = \"\". Usijibu kwa kubahatisha.\n"
-    "- authority = mamlaka inayohusika na mada ya swali, chagua kutoka orodha uliyopewa (tra, nssf, wcf, brela, osha, kazi, uhamiaji, tmda, ppra, licence, general). Usiandike mstari wa \"Thibitisha na\" ndani ya answer."
+    "- Usiandike mstari wa \"Thibitisha na\" wala jina la mamlaka ndani ya answer: huongezwa na mfumo."
 )
 
 _UNSURE = "Sina uhakika na hilo; thibitisha na {authority}."
@@ -100,7 +101,8 @@ def select_facts(scored, min_score):
             return [], None
         pairs.append((it[0], float(it[1])))
     best = max(s for _t, s in pairs)
-    keep = [t for t, s in sorted(pairs, key=lambda x: -x[1]) if s >= min_score][:MAX_FACTS]
+    ordered = sorted(pairs, key=lambda x: -x[1])
+    keep = [t for i, (t, s) in enumerate(ordered) if s >= min_score and (i == 0 or s >= best - SECOND_FACT_MARGIN)][:MAX_FACTS]
     return keep, best
 
 
@@ -117,6 +119,27 @@ _WORD_RX = re.compile(r"\b(?:%s)\b" % "|".join(sorted(set(_NUMBER_WORDS), key=le
 _DOMAIN_RX = re.compile(r"(?:https?://\S+|\b[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:go\.tz|or\.tz|co\.tz|ac\.tz|com|org|net|info|tz)\b)", re.I)
 
 
+def degenerate(answer):
+    """-> list of reasons. PURE. A model-PHRASED answer that is a loop or a copied question is not an answer (2026-12-02 hand read of the 142-row sample: "kuchukua kwa kichwani ... kusajili kwa kichwani" x4,
+    "hajuiwe kwa mamlaka ya BRELA" x3, and replies that open by echoing an index row's own question). Two deterministic signals, both measured on the 264 stored phrased replies before use:
+    a '?' anywhere in the reply (index rows begin with the question they answer, and the model copies it), and a repeated 5-word run or a 3-word run four or more times."""
+    reasons = []
+    text = answer or ""
+    if "?" in text:
+        reasons.append("question_in_answer")
+    words = re.findall(r"\w+", text.lower())
+    five = {}
+    three = {}
+    for i in range(len(words)):
+        if i + 5 <= len(words):
+            five[tuple(words[i:i + 5])] = five.get(tuple(words[i:i + 5]), 0) + 1
+        if i + 3 <= len(words):
+            three[tuple(words[i:i + 3])] = three.get(tuple(words[i:i + 3]), 0) + 1
+    if any(c >= 2 for c in five.values()) or any(c >= 4 for c in three.values()):
+        reasons.append("repetition")
+    return reasons
+
+
 def check_phrased(answer, facts, user_texts, question=None):
     """-> (ok, reasons). PURE. The checker's last word on a model-PHRASED answer. With `question`, a figure must also trace to a retrieved fact ABOUT the question's subject (chike.locality)."""
     reasons = []
@@ -124,6 +147,7 @@ def check_phrased(answer, facts, user_texts, question=None):
         return False, ["blank"]
     if len(answer) > MAX_ANSWER_CHARS:
         reasons.append("too_long")
+    reasons.extend(r for r in degenerate(answer) if r not in reasons)
     ok, untraced = checker.trace_check(answer, list(facts) + list(user_texts))
     if not ok:
         reasons.append("untraced_number:" + ",".join(untraced)[:60])
@@ -167,7 +191,7 @@ def run(core, answerer, question, user_texts, min_score=None):
     diag["best_score"] = None if best is None else round(best, 4)
     if best is None:
         return out("fallback", "", 0, "no_scores")
-    evidence.extend([it[0] for it in scored][:MAX_FACTS])
+    evidence.extend([it[0] for it in scored][:EVIDENCE_FACTS])
     if not facts:                                                    # nothing retrieved is close enough: NO model call, never a guess
         return out("unsure", unsure_reply(authority_for(question)), 0, "below_floor")
     # ANSWERABILITY IS NOT SCOPE (founder, 2026-12-02): a supported term only avoids refusal. For a question that names a subject in chike.locality.SUBJECTS the retrieved facts must be ABOUT it and carry the
@@ -180,7 +204,7 @@ def run(core, answerer, question, user_texts, min_score=None):
         obj = json.loads(raw)
     except Exception as e:                                           # noqa: BLE001
         return out("fallback", "", 1, "phrase_error:" + type(e).__name__)
-    if (not isinstance(obj, dict) or not isinstance(obj.get("covers"), bool) or not isinstance(obj.get("answer"), str) or obj.get("authority") not in AUTHORITIES):
+    if (not isinstance(obj, dict) or not isinstance(obj.get("covers"), bool) or not isinstance(obj.get("answer"), str)):
         return out("fallback", "", 1, "bad_shape")
     diag["covers"] = obj["covers"]
     if not obj["covers"]:
@@ -189,4 +213,4 @@ def run(core, answerer, question, user_texts, min_score=None):
     diag["checker"] = "ok" if ok else reasons
     if not ok:
         return out("fallback", "", 1, "checker_rejected")
-    return out("phrased", compose(obj["answer"], obj["authority"]), 1, "phrased", n_facts=len(facts))
+    return out("phrased", compose(obj["answer"], authority_for(question)), 1, "phrased", n_facts=len(facts))

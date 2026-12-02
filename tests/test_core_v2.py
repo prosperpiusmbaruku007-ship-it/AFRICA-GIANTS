@@ -69,10 +69,14 @@ class Ans:
     def retrieve(self, q):
         return list(self._facts)
 
+    def guard_text(self, q, text, facts):
+        """the production guard stage, exactly as chike-inference's answerer exposes it (the HARD RULE: a written / selected reply passes it before it is sent)"""
+        return self.orch.guard_text(q, text, facts)
 
-def run(core, text, sess=None, now=NOW, ans=None, phrase=False):
+
+def run(core, text, sess=None, now=NOW, ans=None, phrase=False, select=False):
     ans = ans or Ans()
-    return P.handle(text, sess, core=core, answerer=ans, now=now, phrase_enabled=phrase), ans
+    return P.handle(text, sess, core=core, answerer=ans, now=now, phrase_enabled=phrase, select_enabled=select), ans
 
 
 # ---------------- 1. pending question first (no model) + memory ----------------

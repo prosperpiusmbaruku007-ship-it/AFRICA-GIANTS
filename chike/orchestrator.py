@@ -1382,6 +1382,15 @@ class Orchestrator:
             out.append(sq)
         return out
 
+    def guard_text(self, question: str, text: str, facts: Sequence = ()) -> tuple:
+        """THE HARD RULE (founder, 2026-12-02): EVERY final reply, however it was produced (v1-written, phrased, selected), passes ALL the constant / fidelity guards and the locality check before it is sent.
+        The v1 path gets them inside `_validate_and_clean`; a v2 reply (phrase / select) never went through that stage, so this runs the SAME stage on the text. -> (text, guard) where guard is
+        "" (untouched) | "replaced" | "blanked" | "repaired". It is the production battery, not a copy of it: one method, so a guard added there is applied here by construction.
+        `facts` are the facts the text was written from (the locality check and the name guard read them). Fact path only (no computation): an engine answer already went through the stage."""
+        sq = SubQuestion(text=question, kind="fact")
+        sub = self._validate_and_clean(SubAnswer(sub_question=sq, text=text, facts=tuple(str(f) for f in (facts or ()))))
+        return sub.text, sub.guard
+
     def answer(self, question: str) -> Reply:
         """Full pipeline entry point; stamps `Reply.model_calls` (see Reply). The pipeline itself is `_answer`."""
         before = self._model_calls

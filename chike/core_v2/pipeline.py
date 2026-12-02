@@ -14,7 +14,7 @@ import json
 import re
 
 from chike import clarification as clar, swahili_numbers as swn
-from chike.core_v2 import checker, frame as F, phrase as PH, policy, session as S, validate as V
+from chike.core_v2 import checker, frame as F, phrase as PH, policy, selection as SEL, session as S, validate as V
 
 def _fmt(n):
     return f"{int(n):,}"
@@ -126,7 +126,7 @@ def _run_answer(answerer, question):
     return out
 
 
-def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phrase_min_score=None):
+def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phrase_min_score=None, select_enabled=False):
     """One message -> result dict (the v1 `run` contract plus session/frame/v2 diagnostics)."""
     sess = S.load(session_raw, now)
     diag = {"pending_used": False, "violations": [], "understood_by_model": False, "phrase": None}
@@ -231,15 +231,29 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
     q = canonical_question(frame, merged, text, context=ctx)
     diag["canonical"] = q
     diag["rewritten"] = q != text
-    if phrase_enabled and q == text and answerer.is_fact(q):
-        # THE PHRASE STEP (founder, 2026-12-02; chike/core_v2/phrase.py): Qwen writes ONLY from the retrieved facts above a similarity floor, the checker has the last word, and "no covering fact" is
-        # "Sina uhakika na hilo; thibitisha na <authority>", never a guess. ANY failure falls through to the EXISTING v1 answer below, unchanged: the 8B model is not retired by this step.
-        ph = PH.run(core, answerer, text, texts, min_score=phrase_min_score)
+    if (phrase_enabled or select_enabled) and q == text and answerer.is_fact(q):
+        # THE PHRASE STEP (founder, 2026-12-02; chike/core_v2/phrase.py) or the SELECT step (founder, 2026-12-03; chike/core_v2/selection.py: the model only PICKS a retrieved fact, the reply is that fact's
+        # own text). SELECT wins when both are asked for. "No covering fact" is "Sina uhakika na hilo; thibitisha na <authority>", never a guess. ANY failure falls through to the EXISTING v1 answer below.
+        step = SEL if select_enabled else PH
+        ph = step.run(core, answerer, text, texts, min_score=phrase_min_score)
         diag["phrase"] = ph["diag"]
-        if ph["kind"] in ("phrased", "unsure"):
-            res = {"reply": ph["text"], "path": "fact:v2" if ph["kind"] == "phrased" else "fact:v2:unsure", "working": None, "facts": ph["facts"], "model_calls": 1 + ph["model_calls"], "guards": [],
-                   "frame": frame, "action": "answer", "clarify": False}
-            return finish(res)
+        kind_ok = "picked" if select_enabled else "phrased"
+        tag = "fact:v2:select" if select_enabled else "fact:v2"
+        if ph["kind"] in (kind_ok, "unsure"):
+            body, guard = ph["text"], ""
+            if ph["kind"] == kind_ok:
+                # THE HARD RULE (founder, 2026-12-02): every final reply passes the production guard stage + the locality check before it is sent. A written or selected reply never bypasses them. If the
+                # guard stage cannot run, nothing unguarded is sent: fall through to the v1 answer.
+                try:
+                    body, guard = answerer.guard_text(text, ph["text"], ph["facts"])
+                except Exception as e:                                      # noqa: BLE001
+                    diag["phrase"] = {**ph["diag"], "guard_error": type(e).__name__}
+                    body = None
+                diag["guard"] = guard
+            if body is not None and body.strip():
+                res = {"reply": body, "path": tag if ph["kind"] == kind_ok else tag + ":unsure", "working": None, "facts": ph["facts"], "model_calls": 1 + ph["model_calls"],
+                       "guards": [guard] if guard else [], "frame": frame, "action": "answer", "clarify": False}
+                return finish(res)
     out = _run_answer(answerer, q)
     if not ctx:
         out = _recover(out, frame, merged, text, answerer, diag)
