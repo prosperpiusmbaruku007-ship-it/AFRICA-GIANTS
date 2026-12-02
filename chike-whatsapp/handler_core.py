@@ -120,6 +120,9 @@ class Settings:
     # /health reports the PARSED value.
     instant_clarify: bool = True
 
+    # CHIKE v2 (CORE_V2): the sender HASHES (never numbers) that are answered by the v2 conversational core. EMPTY = nobody (v1 for everyone). Fail closed: see parse_core_v2_senders.
+    core_v2_senders: frozenset = frozenset()
+
     # A PROXY, not a measurement — neither Modal's response nor its Python API tells the
     # handler whether the container was cold. Warm p90 was 9.8s over 48 questions
     # (2026-08-11); cold starts 64s+. The transcript field keeps the word `suspected`.
@@ -676,14 +679,48 @@ PAYE_PER_EMPLOYEE = (
     "PAYE hukokotolewa kwa kila mfanyakazi kivyake, si kwa jumla ya mishahara ya wote. "
     "Niambie mshahara wa mwezi wa kila mfanyakazi (au wa mfanyakazi mmoja unayetaka kujua), nami nitahesabu PAYE yake."
 )
+# CHIKE v2 fixed copy (CORE_V2): MUST equal chike.clarification.V2_* (tests/test_instant_clarification.py parity). Closed-table pairs on v2 routes only.
+V2_NOT_UNDERSTOOD = "Samahani, sijakuelewa vizuri. Tafadhali niulize tena kwa maneno machache, kwa mfano: \"Nina wafanyakazi 6, SDL inanihusu?\" au \"PAYE ya mshahara wa TZS 800,000 ni kiasi gani?\""
+V2_TOPIC_CLARIFY = "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+V2_OOS = "Samahani, swali hili liko nje ya mada yangu. Ninasaidia maswali ya kodi na kazi Tanzania Bara tu (PAYE, NSSF, SDL, WCF, VAT, EFD, leseni, mshahara wa chini). Kwa swali hili, wasiliana na mtaalamu husika."
+V2_SMALLTALK = {
+    "thanks": "Karibu! Ukiwa na swali jingine la kodi au kazi, niulize tu.",
+    "ack": "Sawa. Niulize ukiwa na swali jingine la kodi au kazi.",
+    "greeting": "Habari! Mimi ni Chike, msaidizi wa kodi na kazi Tanzania. Niulize swali lako.",
+    "who": "Mimi ni Chike, msaidizi wa AFRICA GIANTS. Ninajibu maswali ya kodi na kazi Tanzania (PAYE, NSSF, SDL, WCF, VAT, mshahara wa chini, usajili wa biashara). Majibu mengi husomwa na mtu kabla ya kutumwa.",
+    "can": "Naweza kukusaidia na PAYE, NSSF, SDL, WCF, VAT, EFD, mshahara wa chini na usajili wa biashara. Mfano: \"Nina wafanyakazi 6, SDL inanihusu?\"",
+    "generic": "Sawa. Niulize swali lako la kodi au kazi, nitajibu kadiri ninavyoweza.",
+}
+V2_ROUTE_NOT_UNDERSTOOD = "v2:not_understood"
+V2_ROUTE_TOPIC_CLARIFY = "v2:topic_clarify"
+V2_ROUTE_OOS = "v2:oos"
+V2_ROUTE_SMALLTALK = "v2:smalltalk"
+
 INSTANT_CLARIFICATION_PAIRS = frozenset({
     (SDL_COUNT_ASK, "engine:sdl:ask"),
     (PAYE_SALARY_ASK, "clarification"),
     (PAYE_PER_EMPLOYEE, "clarification"),
     (PAYE_PER_EMPLOYEE, "engine:paye:ask"),
+    (V2_NOT_UNDERSTOOD, V2_ROUTE_NOT_UNDERSTOOD),
+    (V2_TOPIC_CLARIFY, V2_ROUTE_TOPIC_CLARIFY),
+    (V2_OOS, V2_ROUTE_OOS),
+    *[(t, V2_ROUTE_SMALLTALK) for t in V2_SMALLTALK.values()],
 })
 INSTANT_CLARIFICATION_TEXTS = frozenset(t for t, _ in INSTANT_CLARIFICATION_PAIRS)
 INSTANT_CLARIFICATION_PATHS = frozenset(p for _, p in INSTANT_CLARIFICATION_PAIRS)
+
+
+def parse_core_v2_senders(v):
+    """CORE_V2_SENDERS: comma/space separated sender HASHES. Anything that is not a well-formed hash is DROPPED (a typo can only shrink the set, never widen it); unset/blank = empty = v1 for everyone."""
+    if v is None:
+        return frozenset()
+    # A 12-digit Tanzanian number (255 + 9 digits) is ALSO a valid 12-hex string: reject it explicitly, so a pasted phone number is never accepted as an entry (and never sits in config).
+    return frozenset(t for t in re.split(r"[\s,;]+", str(v).strip().lower()) if _SENDER_HASH_RE.match(t) and not re.fullmatch(r"255\d{9}", t))
+
+
+def core_v2_enabled_for(sender_hash, senders):
+    """True only for a hash that is explicitly in the allowlist. Non-string, empty or unknown -> False (fail closed)."""
+    return isinstance(sender_hash, str) and bool(sender_hash) and sender_hash in (senders or ())
 
 
 def parse_instant_clarify(v):
@@ -3804,7 +3841,7 @@ def futa_purge(stores, hashes, digits, ledger_hashes=()):
     needles = _futa_needles(hashes, digits)
     canon = canonical_tz_digits(digits)
     digs = canon if len(canon) >= 9 else None
-    counts = {name: 0 for name in ("transcripts", "review", "pending_rows", "disclosures", "daily", "inflight", "autosend", "bridge_ledger", "futa_pending", "aliases", "ledger_index", "clarify_slots", "outbox", "ack_sessions")}
+    counts = {name: 0 for name in ("transcripts", "review", "pending_rows", "disclosures", "daily", "inflight", "autosend", "bridge_ledger", "futa_pending", "aliases", "ledger_index", "clarify_slots", "outbox", "ack_sessions", "core_sessions")}
     if not needles:
         return counts
     tkeys, rids = set(), set()
@@ -3854,6 +3891,10 @@ def futa_purge(stores, hashes, digits, ledger_hashes=()):
         if k in hs:
             stores["ack_sessions"].pop(k, None)
             counts["ack_sessions"] += 1
+    for k in list((stores.get("core_sessions") or {}).keys()):          # the v2 conversation memory (last turns = the person's own words, stated figures): keyed by the sender hash
+        if k in hs:
+            stores["core_sessions"].pop(k, None)
+            counts["core_sessions"] += 1
     for k in list((stores.get("clarify_slots") or {}).keys()):          # the pending-clarification slot: keyed by the sender hash, holds the person's own words
         if k in hs:
             stores["clarify_slots"].pop(k, None)

@@ -350,12 +350,49 @@ def combined_verify_line(computation_names):
     return f"Thibitisha na {', '.join(seen)}." if seen else None
 
 
+# ═══ CHIKE v2 FIXED COPY (CORE_V2, founder's plan 2026-12-02). Model-free strings; the instant table below sends them without a reviewer ONLY as (exact text, exact route) pairs on a v2 route. ═══
+V2_NOT_UNDERSTOOD = (
+    "Samahani, sijakuelewa vizuri. Tafadhali niulize tena kwa maneno machache, kwa mfano: "
+    "\"Nina wafanyakazi 6, SDL inanihusu?\" au \"PAYE ya mshahara wa TZS 800,000 ni kiasi gani?\""
+)
+V2_TOPIC_CLARIFY = (
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania "
+    "(kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+)
+V2_OOS = (
+    "Samahani, swali hili liko nje ya mada yangu. Ninasaidia maswali ya kodi na kazi Tanzania Bara tu "
+    "(PAYE, NSSF, SDL, WCF, VAT, EFD, leseni, mshahara wa chini). Kwa swali hili, wasiliana na mtaalamu husika."
+)
+V2_SMALLTALK = {
+    "thanks": "Karibu! Ukiwa na swali jingine la kodi au kazi, niulize tu.",
+    "ack": "Sawa. Niulize ukiwa na swali jingine la kodi au kazi.",
+    "greeting": "Habari! Mimi ni Chike, msaidizi wa kodi na kazi Tanzania. Niulize swali lako.",
+    "who": (
+        "Mimi ni Chike, msaidizi wa AFRICA GIANTS. Ninajibu maswali ya kodi na kazi Tanzania "
+        "(PAYE, NSSF, SDL, WCF, VAT, mshahara wa chini, usajili wa biashara). Majibu mengi husomwa na mtu kabla ya kutumwa."
+    ),
+    "can": (
+        "Naweza kukusaidia na PAYE, NSSF, SDL, WCF, VAT, EFD, mshahara wa chini na usajili wa biashara. "
+        "Mfano: \"Nina wafanyakazi 6, SDL inanihusu?\""
+    ),
+    "generic": "Sawa. Niulize swali lako la kodi au kazi, nitajibu kadiri ninavyoweza.",
+}
+V2_ROUTE_NOT_UNDERSTOOD = "v2:not_understood"
+V2_ROUTE_TOPIC_CLARIFY = "v2:topic_clarify"
+V2_ROUTE_OOS = "v2:oos"
+V2_ROUTE_SMALLTALK = "v2:smalltalk"
+
 # (text, route) PAIRS: a reply qualifies only as EXACTLY one of these strings on exactly its route.
 INSTANT_CLARIFICATION_PAIRS = frozenset({
     (applicability_clarification("sdl"), "engine:sdl:ask"),
     (PAYE_SALARY_ASK, "clarification"),
     (PAYE_PER_EMPLOYEE, "clarification"),
     (PAYE_PER_EMPLOYEE, "engine:paye:ask"),     # the PAYE total-payroll guard in the compute path (model-free: no extraction ran)
+
+    (V2_NOT_UNDERSTOOD, V2_ROUTE_NOT_UNDERSTOOD),
+    (V2_TOPIC_CLARIFY, V2_ROUTE_TOPIC_CLARIFY),
+    (V2_OOS, V2_ROUTE_OOS),
+    *[(t, V2_ROUTE_SMALLTALK) for t in V2_SMALLTALK.values()],
 })
 INSTANT_CLARIFICATION_TEXTS = frozenset(t for t, _ in INSTANT_CLARIFICATION_PAIRS)
 

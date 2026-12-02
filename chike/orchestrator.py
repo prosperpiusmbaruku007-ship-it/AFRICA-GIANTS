@@ -894,7 +894,13 @@ class Orchestrator:
         field (flat no-threshold rule). The verdict's `working` is rendered as ground
         truth through the same compute prompt (Finding 1)."""
         appl_required = APPLICABILITY_REQUIRED_FIELDS[sq.computation_type]
-        if appl_required:
+        # 2026-12-03 (founder, v2 plan item 4): an explicitly STATED ZERO headcount ("sina wafanyakazi") is a headcount of 0, read deterministically; it used to re-ask the headcount. Only when no
+        # other people-count is stated (sole_headcount None), so "sina wafanyakazi wa kudumu, nina 12 vibarua" is not taken as zero.
+        if (sq.computation_type == "sdl" and tuple(appl_required) == ("employee_count",)
+                and swn.states_no_employees(sq.text) and swn.sole_headcount(sq.text) is None
+                and not re.search(r"\d", sq.text)):
+            inputs = {"employee_count": 0}
+        elif appl_required:
             # 2026-12-01: the HEADCOUNT is read deterministically only (no model fallback): see SlotExtractor.extract.
             extraction = self.extractor.extract(sq.text, appl_required, sq.computation_type, deterministic_only=True)
             if not extraction.usable(appl_required):
