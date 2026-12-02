@@ -26,6 +26,7 @@ AUTHORITIES = {
     "brela": "BRELA (brela.go.tz)",
     "osha": "OSHA (osha.go.tz)",
     "kazi": "Wizara ya Kazi (kazi.go.tz)",
+    "uhamiaji": "Idara ya Uhamiaji (immigration.go.tz)",      # 2026-12-02: the live check sent a Class C permit fee to OSHA and a GN 487A employee question to the licensing authority; same host the fidelity authority repair names for immigration
     "tmda": "TMDA (tmda.go.tz)",
     "ppra": "PPRA (ppra.go.tz)",
     "licence": "halmashauri yako, au BRELA kwa kundi A (brela.go.tz)",
@@ -53,7 +54,7 @@ PHRASE_SYSTEM = (
     "- Usiongeze nambari, asilimia, tarehe, kiasi, jina la mamlaka wala tovuti ambavyo havipo kwenye ukweli. Usikisie.\n"
     "- Kama ukweli UNAJIBU swali: covers = true na uandike jibu.\n"
     "- Kama ukweli HAUJIBU swali (unahusu jambo jingine, au hautoshi): covers = false na answer = \"\". Usijibu kwa kubahatisha.\n"
-    "- authority = mamlaka inayohusika na mada ya swali, chagua kutoka orodha uliyopewa (tra, nssf, wcf, brela, osha, kazi, tmda, ppra, licence, general). Usiandike mstari wa \"Thibitisha na\" ndani ya answer."
+    "- authority = mamlaka inayohusika na mada ya swali, chagua kutoka orodha uliyopewa (tra, nssf, wcf, brela, osha, kazi, uhamiaji, tmda, ppra, licence, general). Usiandike mstari wa \"Thibitisha na\" ndani ya answer."
 )
 
 _UNSURE = "Sina uhakika na hilo; thibitisha na {authority}."
@@ -70,10 +71,11 @@ _AUTH_RULES = [
     ("osha", re.compile(r"\bosha\b|usalama\s+kazini|afya\s+na\s+usalama", re.I)),
     ("tmda", re.compile(r"\btmda\b|\btfda\b|dawa|vifaa\s+tiba", re.I)),
     ("ppra", re.compile(r"\bppra\b|\bnest\b|zabuni|manunuzi", re.I)),
+    ("uhamiaji", re.compile(r"\bgn\s*487a\b|non-?citizen|\bwageni\b|\bmgeni\b|uhamiaji|\bvisa\b|kibali\s+cha\s+(?:makazi|ukaazi|ukazi|kazi)|\bclass\s*[abc]\b|\bdaraja\s+(?:la\s+)?[abc]\b|residence\s+permit", re.I)),
     ("licence", re.compile(r"leseni|lesen\b|licen[cs]e", re.I)),
     ("brela", re.compile(r"\bbrela\b|jina\s+la\s+biashara|kusajili\s+kampuni|usajili\s+wa\s+kampuni|ada\s+ya\s+mwaka\s+ya\s+kampuni|annual\s+return", re.I)),
     ("kazi", re.compile(r"likizo|notisi|mkataba\s+wa\s+ajira|kuachishwa|kuachisha|mshahara\s+wa\s+chini|kima\s+cha\s+chini|\belra\b|ajira|mwajiriwa", re.I)),
-    ("tra", re.compile(r"\bpaye\b|\bvat\b|\bsdl\b|\befd\b|\btin\b|\btra\b|kodi|ushuru|faini|risiti|mapato", re.I)),
+    ("tra", re.compile(r"\bpaye\b|\bvat\b|\bsdl\b|\befd\b|\btin\b|\btra\b|kodi|ushuru|faini|risiti|mapato|withholding|\btax\b|zuio|\bwht\b", re.I)),
 ]
 
 
@@ -172,7 +174,7 @@ def run(core, answerer, question, user_texts, min_score=None):
     # figure the ask needs (fee vs categories, interest vs rent withholding, software vs royalties). Decided by code, BEFORE any model call: the model's own `covers` is not trusted to catch these.
     covered, why_not = locality.coverage(question, facts)
     if not covered:
-        return out("unsure", unsure_reply(authority_for(question, facts)), 0, "uncovered:" + ",".join(why_not)[:120])
+        return out("unsure", unsure_reply(authority_for(question)), 0, "uncovered:" + ",".join(why_not)[:120])
     try:
         raw = core.phrase_json(build_messages(question, facts), PHRASE_SCHEMA, 450)
         obj = json.loads(raw)

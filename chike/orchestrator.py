@@ -1251,7 +1251,7 @@ class Orchestrator:
             # approved "Sina uhakika na hilo; thibitisha na <authority>". A model-path reply (model_calls > 0, guard 'replaced'): never auto-send eligible.
             from .core_v2 import phrase as _phrase
             return dataclasses.replace(
-                sub, text=_phrase.unsure_reply(_phrase.authority_for(sub.sub_question.text, tuple(str(f) for f in (sub.facts or ())))),
+                sub, text=_phrase.unsure_reply(_phrase.authority_for(sub.sub_question.text)),   # the QUESTION alone: the retrieved facts are the noisy part when a subject is uncovered (the live Class C fee question retrieved an OSHA row and was sent to OSHA)
                 raw_text=sub.text, needs_clarification=False, guard="replaced")
         # D-FIDELITY-14 (2026-11-16): a WRONG authority named in the "Thibitisha na ..." tail (np_19 immigration.go.tz on maternity leave, np_12 osha.go.tz on annual leave). REPAIRED, never withheld: one clause changes,
         # nothing is blocked. Applies to every model-written body that reaches here; R25's justification and every exclusion are at fidelity.repair_authority.

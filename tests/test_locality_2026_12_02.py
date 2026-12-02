@@ -229,3 +229,18 @@ def test_through_the_real_v1_path_a_non_subject_question_with_an_untraced_figure
     """the pricing result as a wiring test: 31% of correct fact replies would be declined if the v1 guard were global"""
     r = v1("Ada ya mwaka ya BRELA ni kiasi gani?", "Ada ni TZS 99,999. Thibitisha na BRELA (brela.go.tz).", ["Ada ya mwaka ya BRELA ni TZS 22,000."])
     assert "99,999" in r.text and not r.text.startswith("Sina uhakika")
+
+
+# ---- the authority named in the 'Sina uhakika' reply (R16 live check of 7c05968: the Class C fee question was sent to OSHA, the GN 487A employee question to the licensing authority) ----
+@pytest.mark.parametrize("name,q,a,facts,want", [
+    ("class_c_fee", Q_CLASS_C, A_CLASS_C, [CLASS_C, NO_CLASS_D, OSHA_250], "Idara ya Uhamiaji (immigration.go.tz)"),
+    ("kenyan_employee", Q_KENYAN, A_KENYAN, [GN_NATURE, GN_DEF, GN_MARRY], "Idara ya Uhamiaji (immigration.go.tz)"),
+    ("interest_wht", Q_INTEREST, A_INTEREST, [RENT, PROF, DIVIDEND], "TRA (tra.go.tz)"),
+    ("software_wht", Q_SOFTWARE, A_SOFTWARE, [ROYALTY, DIRECTOR, PROF], "TRA (tra.go.tz)"),
+    ("amt", Q_AMT, A_AMT, [AMT], "TRA (tra.go.tz)"),
+])
+def test_the_unsure_reply_names_the_right_authority_even_when_a_retrieved_fact_is_about_another_body(name, q, a, facts, want):
+    assert v1(q, a, facts).text == f"Sina uhakika na hilo; thibitisha na {want}."
+    if name != "amt":
+        out = PH.run(_Core({"covers": True, "answer": a, "authority": "tra"}), _Ans(facts), q, [q])
+        assert out["text"] == f"Sina uhakika na hilo; thibitisha na {want}."
