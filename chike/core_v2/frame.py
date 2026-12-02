@@ -40,7 +40,8 @@ SYSTEM = (
     "- Mtumiaji akijibu swali ambalo Chike ameuliza (kwa mfano nambari tu baada ya swali la idadi ya wafanyakazi), topic na task ni za swali lile, is_followup = true.\n"
     "- Mtumiaji akirekebisha (kwa mfano \"si hivyo, ni 8\"), is_correction = true na slot mpya inachukua nafasi.\n"
     "- missing = slots zinazohitajika kujibu lakini hazijatajwa (SDL inahitaji employee_count; PAYE inahitaji salary_one_employee). Kama ujumbe hauhusu kodi au kazi, missing = [].\n"
-    "- meta_intent = privacy kama mtu anauliza ulipataje namba yake ya simu au taarifa zake; meta_intent = repair kama anasema hakuelewa jibu, au anakuomba urudie au ufafanue; vinginevyo none. Hizi mbili si maswali ya kodi: topic = other.\n"
+    "- meta_intent = privacy kama mtu anauliza ulipataje namba yake ya simu au taarifa zake; meta_intent = repair TU kama anasema wazi kuwa hakuelewa au anaomba urudie (kwa mfano \"sikuelewi\", \"sielewi\", \"hujanielewa\", \"rudia\"); vinginevyo none. Hizi mbili si maswali ya kodi: topic = other.\n"
+    "- \"kwa nini?\", \"vipi kuhusu hiyo?\", \"na hiyo je?\" baada ya jibu la Chike NI SWALI LA KUFUATILIA (is_followup = true, topic na task za jibu lililopita, meta_intent = none), SI repair.\n"
     "- Salamu, shukrani, \"sawa\", \"ok\", \"wewe ni nani\": is_smalltalk = true, topic = other.\n"
     "- is_out_of_scope = true TU kwa mambo yasiyohusu kodi, biashara, usajili, leseni, ajira, wageni na biashara, NSSF, WCF, OSHA au EFD kabisa (kwa mfano mpira, dawa, hali ya hewa, mapishi). "
     "Swali lolote la kodi, usajili, leseni, TIN, rufaa za kodi, ajira, mshahara au biashara ya wageni LINAHUSU: is_out_of_scope = false hata kama topic = other.\n"
@@ -90,6 +91,13 @@ FEWSHOT = [
     ([], "ulipata wapi namba yangu ya simu?", _f("other", "other", _slots(), meta="privacy")),
     ([("user", "PAYE ya mshahara wa 800000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "sikuelewi, rudia kwa urahisi", _f("other", "other", _slots(), fu=True, meta="repair")),
     ([], "hujanielewa hata kidogo", _f("other", "other", _slots(), meta="repair")),
+    # added 2026-12-02 after CP4 run 7 (authored variants, NOT the suite's wording and NOT the hold-out): a follow-up after an answer is a follow-up, not a repair; a bare fragment with no history is low-confidence 'other'
+    ([("user", "PAYE ya mshahara wa 950000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "kwa nini iko hivyo?", _f("paye", "other", _slots(salary_one_employee=950000), fu=True)),
+    ([("user", "Nina wafanyakazi 12, SDL inanihusu?"), ("assistant", ANSWER_PLACEHOLDER)], "na ile ya NSSF je?", _f("nssf", "rate", _slots(), fu=True)),
+    ([("user", "PAYE ya mshahara wa 950000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "vipi hiyo nyingine?", _f("paye", "other", _slots(salary_one_employee=950000), fu=True)),
+    ([], "ndiyo", _f("other", "other", _slots(), conf="low")),
+    ([], "TZS 750,000", _f("other", "other", _slots(), conf="low")),
+    ([], "kwa nini hivyo?", _f("other", "other", _slots(), conf="low")),
 ]
 
 
