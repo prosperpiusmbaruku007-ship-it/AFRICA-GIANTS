@@ -188,10 +188,12 @@ def test_small_talk_that_names_a_supported_topic_is_a_question_not_small_talk():
     assert r["reply"] not in clar.V2_SMALLTALK.values()
 
 
-def test_out_of_scope_refuses_only_when_confident_and_no_supported_term():
+def test_the_models_out_of_scope_flag_never_refuses_it_is_handed_to_the_existing_path():
+    """Measured 2026-12-03: the flag marked 84 of 400 IN-SCOPE gate questions out of scope. v1's deterministic classifier stays the authority, so a confident flag with no supported term is HANDED to v1."""
     core = FakeCore({"bei ya dola leo ni ngapi?": fr("other", "other", is_out_of_scope=True, conf="high")})
     r, ans = run(core, "bei ya dola leo ni ngapi?")
-    assert r["reply"] == clar.V2_OOS and r["path"] == clar.V2_ROUTE_OOS and ans.questions == []
+    assert r["v2"]["policy"].startswith("oos_flag_advisory") and ans.questions == ["bei ya dola leo ni ngapi?"], "the user's own words go to the existing path unchanged"
+    assert r["reply"] != clar.V2_TOPIC_CLARIFY
 
 
 @pytest.mark.parametrize("text,conf", [
@@ -199,19 +201,24 @@ def test_out_of_scope_refuses_only_when_confident_and_no_supported_term():
     ("lesen ya biashra inaisha lini?", "high"),
     ("mfanyakazi mgeni anaweza kumiliki duka?", "low"),            # CP2 miss 2 (GN487A question marked out of scope)
     ("mfanyakazi mgeni anaweza kumiliki duka?", "high"),
-    ("bei ya dola leo ni ngapi?", "low"),                           # a low-confidence OOS never refuses either
 ])
-def test_the_two_cp2_misses_and_low_confidence_get_a_question_not_a_refusal(text, conf):
+def test_the_two_cp2_misses_are_answered_by_the_existing_path_never_refused_never_asked(text, conf):
     core = FakeCore({text: fr("other", "other", is_out_of_scope=True, conf=conf)})
     r, ans = run(core, text)
-    assert r["reply"] == clar.V2_TOPIC_CLARIFY and r["reply"] != clar.V2_OOS and ans.questions == []
+    assert ans.questions == [text] and r["reply"] != clar.V2_TOPIC_CLARIFY and r["v2"]["policy"].startswith("oos_flag_advisory")
+
+
+def test_only_a_low_confidence_out_of_scope_flag_with_no_supported_term_asks_one_question():
+    core = FakeCore({"nani atashinda uchaguzi?": fr("other", "other", is_out_of_scope=True, conf="low")})
+    r, ans = run(core, "nani atashinda uchaguzi?")
+    assert r["reply"] == clar.V2_TOPIC_CLARIFY and r["path"] == clar.V2_ROUTE_TOPIC_CLARIFY and ans.questions == [] and r["model_calls"] == 0
 
 
 @pytest.mark.parametrize("text", ["leseni", "paye", "NSSF", "SDL", "VAT", "EFD", "TIN", "BRELA", "mgeni", "mshahara", "wafanyakazi", "mfanyakazi"])
-def test_every_named_supported_term_blocks_a_refusal(text):
+def test_every_named_supported_term_hands_an_out_of_scope_flag_to_the_existing_path(text):
     assert policy.mentions_supported_term(f"swali kuhusu {text} ya biashara yangu")
-    d = policy.decide(fr("other", "other", is_out_of_scope=True, conf="high"), {}, f"swali kuhusu {text}", [], S.new_session(NOW))
-    assert d["action"] == "topic_clarify"
+    d = policy.decide(fr("other", "other", is_out_of_scope=True, conf="low"), {}, f"swali kuhusu {text}", [], S.new_session(NOW))
+    assert d["action"] == "answer", "even at LOW confidence a supported term means the message is handed on, not asked about"
 
 
 def test_a_stated_zero_headcount_is_answered_hapana_by_the_pending_path_and_by_the_model_path():
@@ -280,12 +287,13 @@ def test_phrase_is_off_unless_enabled():
 # ---------------- 6. the instant table: v2 strings send without a reviewer ONLY as exact (text, route) pairs ----------------
 
 def test_the_v2_copy_is_identical_in_both_files():
-    assert hc.V2_NOT_UNDERSTOOD == clar.V2_NOT_UNDERSTOOD and hc.V2_TOPIC_CLARIFY == clar.V2_TOPIC_CLARIFY and hc.V2_OOS == clar.V2_OOS
+    assert hc.V2_NOT_UNDERSTOOD == clar.V2_NOT_UNDERSTOOD and hc.V2_TOPIC_CLARIFY == clar.V2_TOPIC_CLARIFY
+    assert not hasattr(clar, "V2_OOS") and not hasattr(hc, "V2_OOS"), "v2 never refuses by itself: no refusal string in the instant table"
     assert hc.V2_SMALLTALK == clar.V2_SMALLTALK
     assert hc.INSTANT_CLARIFICATION_PAIRS == clar.INSTANT_CLARIFICATION_PAIRS
 
 
-@pytest.mark.parametrize("text,route", [(clar.V2_NOT_UNDERSTOOD, clar.V2_ROUTE_NOT_UNDERSTOOD), (clar.V2_TOPIC_CLARIFY, clar.V2_ROUTE_TOPIC_CLARIFY), (clar.V2_OOS, clar.V2_ROUTE_OOS),
+@pytest.mark.parametrize("text,route", [(clar.V2_NOT_UNDERSTOOD, clar.V2_ROUTE_NOT_UNDERSTOOD), (clar.V2_TOPIC_CLARIFY, clar.V2_ROUTE_TOPIC_CLARIFY),
                                          (clar.V2_SMALLTALK["thanks"], clar.V2_ROUTE_SMALLTALK)])
 def test_v2_strings_send_instantly_only_on_their_own_route_with_zero_model_calls(text, route):
     assert hc.instant_clarification_verdict(text, route, 0, [])[0] is True
@@ -297,7 +305,7 @@ def test_v2_strings_send_instantly_only_on_their_own_route_with_zero_model_calls
 
 def test_every_pipeline_fixed_reply_is_in_the_instant_table_on_its_route():
     core = FakeCore({"6": fr("other", "other", conf="low"), "asante": fr("other", "other", is_smalltalk=True),
-                     "bei ya dola?": fr("other", "other", is_out_of_scope=True), "Nilipe PAYE kiasi gani?": fr("paye", "compute")})
-    for text in ("6", "asante", "bei ya dola?", "Nilipe PAYE kiasi gani?"):
+                     "nani atashinda?": fr("other", "other", is_out_of_scope=True, conf="low"), "Nilipe PAYE kiasi gani?": fr("paye", "compute")})
+    for text in ("6", "asante", "nani atashinda?", "Nilipe PAYE kiasi gani?"):
         r, _ = run(core, text)
         assert hc.instant_clarification_verdict(r["reply"], r["path"], r["model_calls"], r["guards"])[0] is True, (text, r["reply"], r["path"])

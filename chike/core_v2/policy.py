@@ -10,6 +10,7 @@ import re
 from chike import clarification as C
 
 COMPUTE_TOPICS = ("sdl", "paye", "nssf", "wcf")
+SLOT_TASKS = ("compute", "applicability")   # a required slot is asked for ONLY when the task needs it: a deadline, penalty, procedure or rate question needs no headcount/salary
 OOS_CONFIDENCE_FLOOR = "high"          # only a HIGH-confidence out-of-scope frame may refuse
 
 # Words that mean the message is about something Chike supports. Substring-safe forms only (word-bounded); extend by adding a probe, never by guessing.
@@ -52,28 +53,28 @@ def decide(frame, merged_slots, text, violations, session):
     if frame.get("is_smalltalk") and not supported:
         return {"action": "smalltalk", "reply": C.V2_SMALLTALK[smalltalk_kind(text)], "route": C.V2_ROUTE_SMALLTALK, "pending": None, "why": "smalltalk"}
 
-    # 2. out of scope: refuse ONLY when high confidence AND nothing supported is mentioned; otherwise ask
+    # 2. out of scope: the model's flag is ADVISORY ONLY (measured 2026-12-03: it flagged 84 of 400 IN-SCOPE gate questions; v1's deterministic classifier and refusal behaviour stay the authority).
+    #    It never refuses. Low confidence with no supported term: ONE question. Anything else is handed to the existing path with the user's own words, which answers or refuses by its own rules.
     if frame.get("is_out_of_scope"):
-        if conf == OOS_CONFIDENCE_FLOOR and not supported and topic == "other":
-            return {"action": "oos", "reply": C.V2_OOS, "route": C.V2_ROUTE_OOS, "pending": None, "why": "oos_high_confidence_no_supported_term"}
-        return {"action": "topic_clarify", "reply": C.V2_TOPIC_CLARIFY, "route": C.V2_ROUTE_TOPIC_CLARIFY, "pending": None,
-                "why": "oos_overridden:" + ("supported_term" if supported else "low_confidence")}
+        if conf != OOS_CONFIDENCE_FLOOR and not supported:
+            return {"action": "topic_clarify", "reply": C.V2_TOPIC_CLARIFY, "route": C.V2_ROUTE_TOPIC_CLARIFY, "pending": None, "why": "oos_flag_low_confidence_asks"}
+        return {"action": "answer", "reply": None, "route": None, "pending": None, "why": "oos_flag_advisory:" + ("supported_term" if supported else "high_confidence_handed_to_v1")}
 
     # 3. compute topics: a PAYE total is never one salary; a missing required slot is ONE fixed question
     if topic == "paye" and frame.get("task") in ("compute", "applicability", "other") and merged_slots.get("payroll_total") is not None and merged_slots.get("salary_one_employee") is None:
         return {"action": "clarify", "reply": C.PAYE_PER_EMPLOYEE, "route": "clarification", "pending": ("salary_one_employee", "paye"), "why": "paye_total_offered"}
-    if topic in ("sdl", "paye") and frame.get("task") != "rate":
+    if topic in ("sdl", "paye") and frame.get("task") in SLOT_TASKS:
         missing = [k for k in ({"sdl": ["employee_count"], "paye": ["salary_one_employee"]}[topic]) if merged_slots.get(k) is None]
         if missing:
             if topic == "sdl":
                 return {"action": "clarify", "reply": C.applicability_clarification("sdl"), "route": "engine:sdl:ask", "pending": ("employee_count", "sdl"), "why": "sdl_missing_count"}
             return {"action": "clarify", "reply": C.PAYE_SALARY_ASK, "route": "clarification", "pending": ("salary_one_employee", "paye"), "why": "paye_missing_salary"}
 
-    # 4. not understood: never an unrelated answer to a fragment
+    # 4. not understood: a LOW-confidence fragment is never answered (never an unrelated answer to "6"); a complete question the frame could not classify is handed to the existing path
     if topic == "other":
-        if supported:
-            return {"action": "answer", "reply": None, "route": None, "pending": None, "why": "other_topic_with_supported_term"}   # the existing engines/facts decide; they refuse by themselves
-        return {"action": "not_understood", "reply": C.V2_NOT_UNDERSTOOD, "route": C.V2_ROUTE_NOT_UNDERSTOOD, "pending": None, "why": "topic_other"}
+        if supported or conf != "low":
+            return {"action": "answer", "reply": None, "route": None, "pending": None, "why": "other_topic_handed_to_v1"}
+        return {"action": "not_understood", "reply": C.V2_NOT_UNDERSTOOD, "route": C.V2_ROUTE_NOT_UNDERSTOOD, "pending": None, "why": "topic_other_low_confidence"}
     if conf == "low" and topic not in COMPUTE_TOPICS and not supported:
         return {"action": "not_understood", "reply": C.V2_NOT_UNDERSTOOD, "route": C.V2_ROUTE_NOT_UNDERSTOOD, "pending": None, "why": "low_confidence"}
 

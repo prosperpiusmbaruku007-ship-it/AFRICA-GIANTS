@@ -28,21 +28,34 @@ def _fmt(n):
     return f"{int(n):,}"
 
 
-def canonical_question(frame, slots, text):
-    """The question the EXISTING engines understand, built from validated slots only (never from model prose). Non-compute topics pass the user's own words."""
+def context_needed(frame, slots, text, pending_used=False):
+    """True when the message is NOT self-contained: it answers a pending question, follows up, or relies on a slot value that is not in THIS message. A self-contained message is passed to the engines
+    UNCHANGED: they read the user's own words (their base / party / premise guards depend on it), and a rewrite launders meaning (measured 2026-12-03: 'bei ya soko TZS 25,000,000, WCF?' became
+    'WCF ya mshahara wa TZS 25,000,000' and computed a figure)."""
+    if pending_used or frame.get("is_followup"):
+        return True
+    need = {"sdl": ("employee_count",), "paye": ("salary_one_employee",)}.get(frame.get("topic"), ())
+    for k in need:
+        v = slots.get(k)
+        if v is not None and not V.grounded(v, [text]):
+            return True
+    return False
+
+
+def canonical_question(frame, slots, text, context=True):
+    """The question the EXISTING engines understand. Self-contained message -> the user's own text, unchanged. Contextual turn -> built from validated WAGE-labelled slots only."""
+    if not context:
+        return text
     topic, task = frame.get("topic"), frame.get("task")
     topics = [topic] + [t for t in (frame.get("multi_topics") or []) if t != topic]
-    parts = []
-    for t in topics:
-        parts.append(_one(t, task, slots, text, solo=(len(topics) == 1)))
+    parts = [_one(t, task, slots, text, solo=(len(topics) == 1)) for t in topics]
     if any(p is None for p in parts):
         return text
     return " na pia ".join(parts)
 
 
 def _one(topic, task, slots, text, solo):
-    emp, sal, tot, amt = (slots.get(k) for k in ("employee_count", "salary_one_employee", "payroll_total", "amount"))
-    pay = tot if tot is not None else amt
+    emp, sal, tot = (slots.get(k) for k in ("employee_count", "salary_one_employee", "payroll_total"))   # NOT `amount`: a generic figure is never relabelled as a wage
     if topic == "sdl":
         if task == "rate":
             return "SDL ni asilimia ngapi?"
@@ -51,8 +64,8 @@ def _one(topic, task, slots, text, solo):
         if emp == 0:
             return "Sina wafanyakazi, SDL inanihusu?"      # a stated zero: the engine reads it deterministically (orchestrator, 2026-12-03)
         base = f"Nina wafanyakazi {emp}"
-        if pay is not None and emp >= 10:
-            base += f", mshahara jumla ni TZS {_fmt(pay)}"
+        if tot is not None and emp >= 10:
+            base += f", mshahara jumla ni TZS {_fmt(tot)}"
         return base + ", SDL inanihusu?"
     if topic == "paye":
         if task == "rate":
@@ -60,9 +73,7 @@ def _one(topic, task, slots, text, solo):
         return f"PAYE ya mshahara wa TZS {_fmt(sal)} kwa mwezi ni kiasi gani?" if sal is not None else None
     if topic in ("nssf", "wcf"):
         label = topic.upper()
-        if task == "rate" and not solo:
-            return f"Kiwango cha {label} ni asilimia ngapi?"
-        base = sal if sal is not None else pay
+        base = sal if sal is not None else tot
         if task in ("compute", "applicability") and base is not None and solo:
             return f"{label} ya mshahara wa TZS {_fmt(base)}?"
         return None if solo else f"Kiwango cha {label} ni asilimia ngapi?"
@@ -138,7 +149,7 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
             topic = pend["topic"]
             sess["topic"] = topic
             fr = {"topic": topic, "task": "applicability" if topic == "sdl" else "compute", "multi_topics": []}
-            q = canonical_question(fr, sess["slots"], text)
+            q = canonical_question(fr, sess["slots"], text, context=True)       # the pending answer is context by definition
             out = _run_answer(answerer, q)
             out["frame"] = {**fr, "slots": dict(sess["slots"]), "source": "pending_question"}
             out["clarify"] = bool(out.get("path", "").endswith(":ask"))
@@ -180,8 +191,10 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
         return finish(res, assistant_text=pol["reply"])
 
     # 6. ANSWER through the existing engines / fixed statements / fact retrieval
-    q = canonical_question(frame, merged, text)
+    ctx = context_needed(frame, merged, text)
+    q = canonical_question(frame, merged, text, context=ctx)
     diag["canonical"] = q
+    diag["rewritten"] = q != text
     if phrase_enabled and q == text and answerer.is_fact(q):
         facts = list(answerer.retrieve(q))
         if facts:

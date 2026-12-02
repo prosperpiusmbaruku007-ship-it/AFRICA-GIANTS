@@ -40,7 +40,8 @@ SYSTEM = (
     "- Mtumiaji akirekebisha (kwa mfano \"si hivyo, ni 8\"), is_correction = true na slot mpya inachukua nafasi.\n"
     "- missing = slots zinazohitajika kujibu lakini hazijatajwa (SDL inahitaji employee_count; PAYE inahitaji salary_one_employee). Kama ujumbe hauhusu kodi au kazi, missing = [].\n"
     "- Salamu, shukrani, \"sawa\", \"ok\", \"wewe ni nani\": is_smalltalk = true, topic = other.\n"
-    "- Mambo nje ya kodi na kazi ya Tanzania (bei ya dola, hali ya hewa, n.k.): is_out_of_scope = true.\n"
+    "- is_out_of_scope = true TU kwa mambo yasiyohusu kodi, biashara, usajili, leseni, ajira, wageni na biashara, NSSF, WCF, OSHA au EFD kabisa (kwa mfano mpira, dawa, hali ya hewa, mapishi). "
+    "Swali lolote la kodi, usajili, leseni, TIN, rufaa za kodi, ajira, mshahara au biashara ya wageni LINAHUSU: is_out_of_scope = false hata kama topic = other.\n"
     "- Nambari pekee bila mazungumzo ya awali: topic = other, confidence = low, missing = [].\n"
     "- Maswali mawili katika ujumbe mmoja: topic = la kwanza, multi_topics = yote mawili.\n"
     "- Maneno yenye makosa ya tahajia (\"wafanyakayi\") yaelewe kama maneno sahihi."
@@ -76,6 +77,13 @@ FEWSHOT = [
     ([], "bei ya petroli leo ni shilingi ngapi?", _f("other", "other", _slots(), oos=True)),
     ([], "kiwango cha NSSF na WCF ni kiasi gani?", _f("nssf", "rate", _slots(), multi=["nssf", "wcf"])),
     ([], "14", _f("other", "other", _slots(), conf="low")),
+    # added 2026-12-03 after the CP4 gate differential: in-scope questions with no dedicated topic are NOT out of scope; only unrelated subjects are
+    ([], "Naomba kujua hatua za kupata TIN mpya ya biashara", _f("business_registration", "registration", _slots())),
+    ([], "Raia wa Uganda anaweza kuendesha duka la jumla hapa Tanzania?", _f("other", "other", _slots())),
+    ([], "Mfanyakazi akiumwa kwa wiki mbili namlipa mshahara kamili?", _f("employment_terms", "other", _slots())),
+    ([], "Nawezaje kusajili mashine mpya ya EFD?", _f("efd", "registration", _slots())),
+    ([], "Timu gani itashinda kombe la dunia?", _f("other", "other", _slots(), oos=True)),
+    ([], "Nipe ushauri wa dawa ya homa", _f("other", "other", _slots(), oos=True)),
 ]
 
 

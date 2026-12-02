@@ -682,7 +682,6 @@ PAYE_PER_EMPLOYEE = (
 # CHIKE v2 fixed copy (CORE_V2): MUST equal chike.clarification.V2_* (tests/test_instant_clarification.py parity). Closed-table pairs on v2 routes only.
 V2_NOT_UNDERSTOOD = "Samahani, sijakuelewa vizuri. Tafadhali niulize tena kwa maneno machache, kwa mfano: \"Nina wafanyakazi 6, SDL inanihusu?\" au \"PAYE ya mshahara wa TZS 800,000 ni kiasi gani?\""
 V2_TOPIC_CLARIFY = "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
-V2_OOS = "Samahani, swali hili liko nje ya mada yangu. Ninasaidia maswali ya kodi na kazi Tanzania Bara tu (PAYE, NSSF, SDL, WCF, VAT, EFD, leseni, mshahara wa chini). Kwa swali hili, wasiliana na mtaalamu husika."
 V2_SMALLTALK = {
     "thanks": "Karibu! Ukiwa na swali jingine la kodi au kazi, niulize tu.",
     "ack": "Sawa. Niulize ukiwa na swali jingine la kodi au kazi.",
@@ -693,7 +692,6 @@ V2_SMALLTALK = {
 }
 V2_ROUTE_NOT_UNDERSTOOD = "v2:not_understood"
 V2_ROUTE_TOPIC_CLARIFY = "v2:topic_clarify"
-V2_ROUTE_OOS = "v2:oos"
 V2_ROUTE_SMALLTALK = "v2:smalltalk"
 
 INSTANT_CLARIFICATION_PAIRS = frozenset({
@@ -703,7 +701,6 @@ INSTANT_CLARIFICATION_PAIRS = frozenset({
     (PAYE_PER_EMPLOYEE, "engine:paye:ask"),
     (V2_NOT_UNDERSTOOD, V2_ROUTE_NOT_UNDERSTOOD),
     (V2_TOPIC_CLARIFY, V2_ROUTE_TOPIC_CLARIFY),
-    (V2_OOS, V2_ROUTE_OOS),
     *[(t, V2_ROUTE_SMALLTALK) for t in V2_SMALLTALK.values()],
 })
 INSTANT_CLARIFICATION_TEXTS = frozenset(t for t, _ in INSTANT_CLARIFICATION_PAIRS)
