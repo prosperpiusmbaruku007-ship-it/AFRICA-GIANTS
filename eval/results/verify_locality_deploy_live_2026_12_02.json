@@ -1,0 +1,177 @@
+{
+ "harness": "verify_locality_deploy_live_2026_12_02.py",
+ "complete": true,
+ "all_ok": true,
+ "rows": [
+  {
+   "id": "sp_class_c_fee",
+   "limb": "specimen",
+   "q": "Ada ya kibali cha makazi Class C Tanzania ni kiasi gani?",
+   "expect": "unsure",
+   "ok": true,
+   "error": null,
+   "seconds": 35.6,
+   "path": "fact",
+   "action": "answer",
+   "model_calls": 2,
+   "guards": [
+    "replaced"
+   ],
+   "fallback_v1": null,
+   "was_unsure": true,
+   "reply": "Sina uhakika na hilo; thibitisha na OSHA (osha.go.tz)."
+  },
+  {
+   "id": "sp_interest_wht",
+   "limb": "specimen",
+   "q": "Kiwango cha kodi ya zuio ya riba ni asilimia ngapi?",
+   "expect": "unsure",
+   "ok": true,
+   "error": null,
+   "seconds": 13.2,
+   "path": "fact",
+   "action": "answer",
+   "model_calls": 2,
+   "guards": [
+    "replaced"
+   ],
+   "fallback_v1": null,
+   "was_unsure": true,
+   "reply": "Sina uhakika na hilo; thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "sp_software_wht",
+   "limb": "specimen",
+   "q": "Withholding tax kwa programu za nje kiwango gani?",
+   "expect": "unsure",
+   "ok": true,
+   "error": null,
+   "seconds": 11.9,
+   "path": "fact",
+   "action": "answer",
+   "model_calls": 2,
+   "guards": [
+    "replaced"
+   ],
+   "fallback_v1": null,
+   "was_unsure": true,
+   "reply": "Sina uhakika na hilo; thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "sp_amt",
+   "limb": "specimen",
+   "q": "Kodi ya chini ya lazima (alternative minimum tax) Tanzania ni nini?",
+   "expect": "either",
+   "ok": true,
+   "error": null,
+   "seconds": 15.2,
+   "path": "fact",
+   "action": "answer",
+   "model_calls": 2,
+   "guards": [
+    "replaced"
+   ],
+   "fallback_v1": null,
+   "was_unsure": true,
+   "reply": "Sina uhakika na hilo; thibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "sp_kenyan_employee",
+   "limb": "specimen",
+   "q": "Nina mfanyakazi raia wa Kenya, GN 487A inamhusu?",
+   "expect": "unsure",
+   "ok": true,
+   "error": null,
+   "seconds": 18.1,
+   "path": "fact",
+   "action": "answer",
+   "model_calls": 2,
+   "guards": [
+    "replaced"
+   ],
+   "fallback_v1": null,
+   "was_unsure": true,
+   "reply": "Sina uhakika na hilo; thibitisha na halmashauri yako, au BRELA kwa kundi A (brela.go.tz)."
+  },
+  {
+   "id": "neg_class_c_categories",
+   "limb": "negative",
+   "q": "Class C permit ni ya nani?",
+   "expect": "answer",
+   "ok": true,
+   "error": null,
+   "seconds": 21.3,
+   "path": "fact",
+   "action": "answer",
+   "model_calls": 2,
+   "guards": [],
+   "fallback_v1": null,
+   "was_unsure": false,
+   "reply": "Class C ni kwa watu wanaofanya utafiti, wastaafu, wamishonari, wafanyakazi wa zamani wanaomaliza shughuli, watu wanaotibiwa, wajitolea, wanafunzi wa mafunzo, mashirika/mashahidi mahakamani, wanunuzi wa mali isiyohamishika, na makundi yanayofanana -- SI kwa wageni wanaofanya kazi. Thibitisha na Idara ya Uhamiaji (immigration.go.tz)."
+  },
+  {
+   "id": "neg_rent_wht",
+   "limb": "negative",
+   "q": "Kodi ya zuio ya pango ni asilimia ngapi?",
+   "expect": "answer",
+   "ok": true,
+   "error": null,
+   "seconds": 7.3,
+   "path": "engine:rent_wht",
+   "action": "answer",
+   "model_calls": 1,
+   "guards": [],
+   "fallback_v1": null,
+   "was_unsure": false,
+   "reply": "Kodi ya zuio kwenye PANGO ni asilimia 10 — kiwango kimoja kwa wakaazi wa kikodi NA wasio wakaazi wa kikodi (Sheria ya Kodi ya Mapato (ITA), Jedwali la Kwanza). Hakuna tofauti ya kiwango kwa sababu ya makao ya mwenye nyumba. Kiwango hiki cha asilimia 10 kinatajwa kwa pango la KIBIASHARA kwenye jedwali la TRA. LAKINI kukata kodi hii ni WAJIBU WA WAKALA WA KUZUIA (withholding agent) tu. Mtu wa kawaida anayelipa pango si wakala wa kuzuia kwa sababu ya kulipa pango peke yake — wajibu huu unamhusu anayefanya biashara/ana wajibu huo kisheria. Kama hujui kama wewe ni wakala wa kuzuia, thibitisha na TRA (tra.go.tz) KABLA ya kukata.\nThibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "id": "neg_brela_annual",
+   "limb": "negative",
+   "q": "Ada ya kila mwaka ya BRELA ni kiasi gani?",
+   "expect": "answer",
+   "ok": true,
+   "error": null,
+   "seconds": 12.1,
+   "path": "fact",
+   "action": "answer",
+   "model_calls": 2,
+   "guards": [],
+   "fallback_v1": null,
+   "was_unsure": false,
+   "reply": "Ada ya kuwasilisha annual return kwa BRELA ni TZS 22,000. Thibitisha na brela.go.tz."
+  },
+  {
+   "id": "neg_nssf_penalty",
+   "limb": "negative",
+   "q": "Faini ya kuchelewa NSSF ni kiasi gani?",
+   "expect": "answer",
+   "ok": true,
+   "error": null,
+   "seconds": 16.7,
+   "path": "fact",
+   "action": "answer",
+   "model_calls": 2,
+   "guards": [],
+   "fallback_v1": null,
+   "was_unsure": false,
+   "reply": "Faini ya kuchelewa NSSF ni asilimia 5 ya kiasi kilichochelewa kwa kila mwezi au sehemu ya mwezi. Hakuna kiwango cha chini cha shilingi 100,000 kwa kosa la NSSF — kiwango hicho hakiko sahihi. Thibitisha na NSSF (nssf.go.tz)."
+  },
+  {
+   "id": "neg_sdl_engine",
+   "limb": "negative",
+   "q": "Nina wafanyakazi 12, SDL inanihusu?",
+   "expect": "answer",
+   "ok": true,
+   "error": null,
+   "seconds": 7.1,
+   "path": "engine:sdl",
+   "action": "answer",
+   "model_calls": 1,
+   "guards": [],
+   "fallback_v1": null,
+   "was_unsure": false,
+   "reply": "Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz)."
+  }
+ ]
+}
