@@ -707,6 +707,18 @@ INSTANT_CLARIFICATION_TEXTS = frozenset(t for t, _ in INSTANT_CLARIFICATION_PAIR
 INSTANT_CLARIFICATION_PATHS = frozenset(p for _, p in INSTANT_CLARIFICATION_PAIRS)
 
 
+def core_ops_events(items):
+    """[(event_key, detail)] for every chike-core snapshot-FALLBACK event in the core ops store (key `fallback:<ts>:<task>`, value {ts, reason, build}). PURE. The detail is the failure reason and
+    the build only: no message text and no number ever goes in the ops store. Anything that is not a well-formed fallback entry is ignored."""
+    out = []
+    for k, v in items or ():
+        if not str(k).startswith("fallback:") or not isinstance(v, dict):
+            continue
+        reason = str(v.get("reason") or "unknown")[:160]
+        out.append((str(k), f"snapshot restore fell back to a normal load (build {str(v.get('build') or '?')[:12]}): {reason}"))
+    return out
+
+
 def parse_core_v2_senders(v):
     """CORE_V2_SENDERS: comma/space separated sender HASHES. Anything that is not a well-formed hash is DROPPED (a typo can only shrink the set, never widen it); unset/blank = empty = v1 for everyone."""
     if v is None:

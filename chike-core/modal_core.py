@@ -24,6 +24,8 @@ VLLM_VERSION = "0.10.1.1"
 
 app = modal.App(APP_NAME)
 weights = modal.Volume.from_name("chike-core-weights", create_if_missing=True)
+# Operational events (a snapshot restore that fell back). chike-whatsapp's one-minute sweep reads this and raises the existing healthchecks alert; no message text ever goes in it.
+ops = modal.Dict.from_name("chike-core-ops-kv", create_if_missing=True)
 WEIGHTS_DIR = "/weights"
 
 # Official vLLM image: vLLM and transformers ship as a tested pair (founder, 2026-12-02: no hand-pinned transformers).
@@ -33,7 +35,8 @@ image = (
     modal.Image.from_registry(VLLM_IMAGE)
     .run_commands("ln -sf $(which python3) /usr/local/bin/python && python --version")
     .entrypoint([])
-    .env({"HF_HOME": f"{WEIGHTS_DIR}/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1", "CHIKE_BUILD": BUILD})
+    .env({"HF_HOME": f"{WEIGHTS_DIR}/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1", "CHIKE_BUILD": BUILD,
+          "CHIKE_CORE_FORCE_RESTORE_FAIL": os.environ.get("CHIKE_CORE_FORCE_RESTORE_FAIL", "0")})      # test hook for the fallback proof; "0" in every real deploy
 )
 secrets = [modal.Secret.from_name("huggingface-secret")]
 
@@ -115,7 +118,8 @@ class _Core:
     def health(self):
         import vllm, transformers
         return {"transformers": transformers.__version__, "image": VLLM_IMAGE, "app": APP_NAME, "build": os.environ.get("CHIKE_BUILD"), "model": self.MODEL_ID, "quant": self.QUANT or "none",
-                "vllm": vllm.__version__, "gpu": self.gpu, "vram_total_gb": self.vram_gb, "load_s": self.load_s, "wake_s": getattr(self, "wake_s", None), "eager": self.EAGER, "compile_cache": self.COMPILE_CACHE}
+                "vllm": vllm.__version__, "gpu": self.gpu, "vram_total_gb": self.vram_gb, "load_s": self.load_s, "wake_s": getattr(self, "wake_s", None), "eager": self.EAGER, "compile_cache": self.COMPILE_CACHE,
+                "restore": getattr(self, "restore", "cold_load"), "fallback_reason": getattr(self, "fallback_reason", None)}
 
     @modal.method()
     def vram(self):
@@ -124,13 +128,58 @@ class _Core:
         return {"used_gb": round((total - free) / 2**30, 2), "total_gb": round(total / 2**30, 2), "gpu": self.gpu}
 
 
-@app.cls(image=image, gpu="L4", volumes={WEIGHTS_DIR: weights}, secrets=secrets, scaledown_window=600, timeout=1800, enable_memory_snapshot=False)
-class CoreQwen(_Core):
-    MODEL_ID = QWEN_ID
-    QUANT = "awq_marlin"
+_PING = [{"role": "user", "content": "ping"}]
+_PING_SCHEMA = {"type": "object", "properties": {"a": {"type": "integer"}}, "required": ["a"], "additionalProperties": False}
 
-    @modal.enter()
+
+@app.cls(image=image, gpu="L4", volumes={WEIGHTS_DIR: weights}, secrets=secrets, scaledown_window=600, timeout=1800,
+         enable_memory_snapshot=True, experimental_options={"enable_gpu_snapshot": True})
+class CoreQwen(_Core):
+    """PRODUCTION. Founder's decision 2026-12-03: GPU snapshot + vLLM sleep mode, scale to zero, NO keep-warm. Measured cold start 205 s -> 18 s (eval/results/core_cold_start_options.json).
+    The snapshot phase loads, warms one guided request and puts vLLM to sleep; the restore phase wakes it and VERIFIES it with a real guided request. If the restore fails for ANY reason the
+    class logs `[ALERT]`, records an event in the ops Dict (chike-whatsapp's sweep raises the healthchecks alert), and falls back to a normal load from the compile cache on the Volume
+    (about 128 s). `health()` says which path this container took."""
+    MODEL_ID, QUANT, SLEEP, COMPILE_CACHE = QWEN_ID, "awq_marlin", True, True
+
+    @modal.enter(snap=True)
     def load(self):
+        self._load()
+        self._gen(_PING, _PING_SCHEMA, 16)
+        self.llm.sleep(level=1)
+
+    @modal.enter(snap=False)
+    def wake(self):
+        t0 = time.time()
+        try:
+            if os.environ.get("CHIKE_CORE_FORCE_RESTORE_FAIL") == "1":          # a test hook: proves the fallback fires (R26); never set in production
+                raise RuntimeError("forced restore failure (test hook)")
+            self.llm.wake_up()
+            out = self._gen(_PING, _PING_SCHEMA, 16)
+            import json as _json
+            _json.loads(out["text"])                                            # the restored engine must produce valid guided JSON
+            self.wake_s = round(time.time() - t0, 2)
+            self.restore = "snapshot"
+        except Exception as e:                                                  # noqa: BLE001
+            self._fallback(e)
+
+    def _fallback(self, e):
+        reason = f"{type(e).__name__}: {str(e)[:160]}"
+        self.restore, self.fallback_reason = "fallback", reason
+        print(f"[ALERT] chike-core snapshot restore FAILED ({reason}); falling back to a normal load from the compile cache", flush=True)
+        try:
+            ops.put(f"fallback:{int(time.time())}:{os.environ.get('MODAL_TASK_ID', 'task')[-8:]}",
+                    {"ts": time.time(), "reason": reason, "build": os.environ.get("CHIKE_BUILD")})
+        except Exception as ex:                                                 # noqa: BLE001
+            print(f"[core] could not record the fallback event ({type(ex).__name__})", flush=True)
+        try:
+            del self.llm
+            import gc
+            import torch
+            gc.collect()
+            torch.cuda.empty_cache()
+        except Exception:                                                       # noqa: BLE001
+            pass
+        self.SLEEP = False                                                      # the fallback engine is a plain one
         self._load()
 
 
@@ -143,47 +192,6 @@ class CoreGemma(_Core):
     @modal.enter()
     def load(self):
         self._load()
-
-
-# ---- cold-start experiment variants (2026-12-03, founder item 3). Same model; short scaledown so each call is a REAL cold start. Not used in production. ----
-_EXP_SCALEDOWN = int(os.environ.get("CHIKE_CORE_EXP_SCALEDOWN", "5"))
-_EXP = dict(image=image, gpu="L4", volumes={WEIGHTS_DIR: weights}, secrets=secrets, scaledown_window=_EXP_SCALEDOWN, timeout=1800)
-
-
-@app.cls(**_EXP)
-class ExpCompileCache(_Core):
-    MODEL_ID, QUANT, COMPILE_CACHE = QWEN_ID, "awq_marlin", True
-
-    @modal.enter()
-    def load(self):
-        self._load()
-
-
-@app.cls(**_EXP)
-class ExpEager(_Core):
-    MODEL_ID, QUANT, EAGER = QWEN_ID, "awq_marlin", True
-
-    @modal.enter()
-    def load(self):
-        self._load()
-
-
-@app.cls(**_EXP, enable_memory_snapshot=True, experimental_options={"enable_gpu_snapshot": True})
-class ExpGpuSnapshot(_Core):
-    """Snapshot phase: load, run one guided request (warm), put vLLM to sleep (level 1). After restore: wake it. The snapshot is taken ONCE per image version."""
-    MODEL_ID, QUANT, SLEEP, COMPILE_CACHE = QWEN_ID, "awq_marlin", True, True
-
-    @modal.enter(snap=True)
-    def load(self):
-        self._load()
-        self._gen([{"role": "user", "content": "ping"}], {"type": "object", "properties": {"a": {"type": "integer"}}, "required": ["a"]}, 16)
-        self.llm.sleep(level=1)
-
-    @modal.enter(snap=False)
-    def wake(self):
-        t0 = time.time()
-        self.llm.wake_up()
-        self.wake_s = round(time.time() - t0, 2)
 
 
 @app.function(image=image, volumes={WEIGHTS_DIR: weights}, secrets=secrets, timeout=3600)

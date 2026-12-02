@@ -253,6 +253,8 @@ REVIEW_PUSHES = modal.Dict.from_name("chike-review-pushes-kv", create_if_missing
 CLARIFY_SLOTS = modal.Dict.from_name("chike-clarify-slots-kv", create_if_missing=True)
 # CHIKE v2 conversation memory per sender hash (last 6 turns + stated figures, 30 min). FUTA deletes it (futa_purge "core_sessions").
 CORE_SESSIONS = modal.Dict.from_name("chike-core-sessions-kv", create_if_missing=True)
+# chike-core's operational events (a GPU-snapshot restore that fell back to a normal load). Read by the one-minute sweep below; contains reasons and builds only.
+CORE_OPS = modal.Dict.from_name("chike-core-ops-kv", create_if_missing=True)
 # OUTBOX (founder, 2026-12-02): an answer that could not be SENT for a transient reason (send ceiling, bridge down) is queued here and retried by the one-minute sweep. Key = the idempotency key (the review id,
 # or a hash for an instant send); put(skip_if_exists) makes a second enqueue a no-op. Values hold the participant's number and the answer text, so FUTA deletes them (futa_purge `outbox`).
 OUTBOX = modal.Dict.from_name("chike-outbox-kv", create_if_missing=True)
@@ -3110,8 +3112,21 @@ async def _do_holding_notice(it, settings):
     return True
 
 
+async def _core_ops_alert():
+    """Raise the existing healthchecks /fail alert ONCE per chike-core snapshot-fallback event (the event stays in the store; a put(skip_if_exists) marker makes the alert exactly-once). Never raises."""
+    import time as _t
+    try:
+        core = _core()
+        for key, detail in core.core_ops_events(list(CORE_OPS.items())):
+            if SEND_CEILING.put(f"coreops:{key}", _t.time(), skip_if_exists=True):
+                await _ceiling_alert(f"core_fallback_{key[-12:]}", detail, label="CHIKE-CORE")
+    except Exception as e:                                           # noqa: BLE001
+        print(f"[core-ops] alert check failed ({type(e).__name__})", flush=True)
+
+
 @app.function(image=image, secrets=SECRETS, timeout=300, schedule=_sched(modal.Period(minutes=1)))
 async def review_timeout_sweep():
+    await _core_ops_alert()
     await _outbox_sweep()
     return await _review_timeout_sweep_inner()
 
