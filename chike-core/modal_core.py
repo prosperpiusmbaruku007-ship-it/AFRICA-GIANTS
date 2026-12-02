@@ -26,10 +26,14 @@ app = modal.App(APP_NAME)
 weights = modal.Volume.from_name("chike-core-weights", create_if_missing=True)
 WEIGHTS_DIR = "/weights"
 
+# Official vLLM image: vLLM and transformers ship as a tested pair (founder, 2026-12-02: no hand-pinned transformers).
+# Tag v0.33.0 published 2026-11-02 (Docker Hub vllm/vllm-openai); the image entrypoint is the API server, so it is cleared.
+VLLM_IMAGE = os.environ.get("CHIKE_VLLM_IMAGE", "vllm/vllm-openai:v0.33.0")
 image = (
-    modal.Image.debian_slim(python_version="3.11")
-    .pip_install(f"vllm=={VLLM_VERSION}", "transformers==4.55.4", "huggingface_hub[hf_transfer]", "fastapi[standard]")
-    .env({"HF_HOME": f"{WEIGHTS_DIR}/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1", "CHIKE_BUILD": BUILD, "VLLM_USE_V1": "1"})
+    modal.Image.from_registry(VLLM_IMAGE)
+    .run_commands("ln -sf $(which python3) /usr/local/bin/python && python --version")
+    .entrypoint([])
+    .env({"HF_HOME": f"{WEIGHTS_DIR}/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1", "CHIKE_BUILD": BUILD})
 )
 secrets = [modal.Secret.from_name("huggingface-secret")]
 
@@ -58,9 +62,15 @@ class _Core:
 
     def _gen(self, messages, json_schema=None, max_tokens=512, temperature=0.0):
         from vllm import SamplingParams
-        from vllm.sampling_params import GuidedDecodingParams
-        sp = SamplingParams(temperature=temperature, max_tokens=max_tokens,
-                            guided_decoding=GuidedDecodingParams(json=json_schema) if json_schema else None)
+        kw = {}
+        if json_schema:
+            try:                                    # newer vLLM
+                from vllm.sampling_params import StructuredOutputsParams
+                kw["structured_outputs"] = StructuredOutputsParams(json=json_schema)
+            except ImportError:                     # older vLLM
+                from vllm.sampling_params import GuidedDecodingParams
+                kw["guided_decoding"] = GuidedDecodingParams(json=json_schema)
+        sp = SamplingParams(temperature=temperature, max_tokens=max_tokens, **kw)
         t0 = time.time()
         out = self.llm.chat(messages, sp, use_tqdm=False, chat_template_kwargs={"enable_thinking": False})[0]
         dt = time.time() - t0
@@ -79,8 +89,8 @@ class _Core:
 
     @modal.method()
     def health(self):
-        import vllm
-        return {"app": APP_NAME, "build": os.environ.get("CHIKE_BUILD"), "model": self.MODEL_ID, "quant": self.QUANT or "none",
+        import vllm, transformers
+        return {"transformers": transformers.__version__, "image": VLLM_IMAGE, "app": APP_NAME, "build": os.environ.get("CHIKE_BUILD"), "model": self.MODEL_ID, "quant": self.QUANT or "none",
                 "vllm": vllm.__version__, "gpu": self.gpu, "vram_total_gb": self.vram_gb, "load_s": self.load_s}
 
     @modal.method()
@@ -113,7 +123,7 @@ def download(model_id: str):
     return {"model": model_id, "path": p, "seconds": round(time.time() - t0, 1)}
 
 
-web_image = modal.Image.debian_slim(python_version="3.11").pip_install("fastapi[standard]")
+web_image = modal.Image.debian_slim(python_version="3.11").pip_install("fastapi[standard]")  # web tier only; no model here
 
 
 @app.function(image=web_image)

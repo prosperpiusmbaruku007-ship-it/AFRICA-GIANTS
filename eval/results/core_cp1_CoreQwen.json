@@ -1,0 +1,83 @@
+{
+ "app": "chike-core-dev",
+ "cls": "CoreQwen",
+ "t": "2026-12-02T04:52:13Z",
+ "health": {
+  "transformers": "5.20.2",
+  "image": "vllm/vllm-openai:v0.33.0",
+  "app": "chike-core",
+  "build": "dev",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "quant": "awq_marlin",
+  "vllm": "0.33.0",
+  "gpu": "NVIDIA L4",
+  "vram_total_gb": 22.1,
+  "load_s": 155.7
+ },
+ "cold_start_s": 205.3,
+ "vram": {
+  "used_gb": 19.27,
+  "total_gb": 22.08,
+  "gpu": "NVIDIA L4"
+ },
+ "warm_calls": [
+  {
+   "text": "{\n  \"topic\": \"nssf\",\n  \"employee_count\": 6,\n  \"is_smalltalk\": true\n}",
+   "finish": "stop",
+   "latency_s": 2.049,
+   "usage": {
+    "prompt": 47,
+    "completion": 28
+   },
+   "model": "Qwen/Qwen3-14B-AWQ"
+  },
+  {
+   "text": "{\n  \"topic\": \"nssf\",\n  \"employee_count\": 6,\n  \"is_smalltalk\": true\n}",
+   "finish": "stop",
+   "latency_s": 0.98,
+   "usage": {
+    "prompt": 47,
+    "completion": 28
+   },
+   "model": "Qwen/Qwen3-14B-AWQ"
+  },
+  {
+   "text": "{\n  \"topic\": \"nssf\",\n  \"employee_count\": 6,\n  \"is_smalltalk\": true\n}",
+   "finish": "stop",
+   "latency_s": 0.979,
+   "usage": {
+    "prompt": 47,
+    "completion": 28
+   },
+   "model": "Qwen/Qwen3-14B-AWQ"
+  },
+  {
+   "text": "{\n  \"topic\": \"nssf\",\n  \"employee_count\": 6,\n  \"is_smalltalk\": true\n}",
+   "finish": "stop",
+   "latency_s": 0.978,
+   "usage": {
+    "prompt": 47,
+    "completion": 28
+   },
+   "model": "Qwen/Qwen3-14B-AWQ"
+  },
+  {
+   "text": "{\n  \"topic\": \"nssf\",\n  \"employee_count\": 6,\n  \"is_smalltalk\": true\n}",
+   "finish": "stop",
+   "latency_s": 0.98,
+   "usage": {
+    "prompt": 47,
+    "completion": 28
+   },
+   "model": "Qwen/Qwen3-14B-AWQ"
+  }
+ ],
+ "warm_latency_s": [
+  0.978,
+  0.979,
+  0.98,
+  0.98,
+  2.049
+ ],
+ "sample_output": "{\n  \"topic\": \"nssf\",\n  \"employee_count\": 6,\n  \"is_smalltalk\": true\n}"
+}
