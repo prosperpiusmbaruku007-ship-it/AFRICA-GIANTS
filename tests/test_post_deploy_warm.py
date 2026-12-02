@@ -1,246 +1,163 @@
-"""The post-deploy warm step (founder, 2026-12-03): run after every chike-inference / chike-core deploy so the first user never pays the snapshot creation. The verdict function is pure; the live call was
-exercised against the dev core app. Planted in scratch/plants_post_deploy_warm.py."""
+# -*- coding: utf-8 -*-
+"""The post-deploy warm / natural cold-start check (rewritten 2026-12-03, founder decision 6). ONE natural start per iteration, NO forced stop, the verdict from the LOGS ("restored" vs "failed to restore").
+The history that makes each test necessary: on 2026-12-02 the old stop-then-restart loop triggered 8 failed restores (exit 137, 'Will retry with no snapshots') while natural starts restored; the container's own
+health() said 'snapshot' either way and only the log line told them apart; and a run that did not settle looked like 'exit 0' only because it was piped through `tail`.
+Planted in scratch/plants_post_deploy_warm.py."""
 import importlib.util
+import json
 import os
+import re
+import sys
+import types
+
+import pytest
 
 _p = os.path.join(os.path.dirname(__file__), "..", "scripts", "post_deploy_warm.py")
 _s = importlib.util.spec_from_file_location("pdw", _p)
 pdw = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(pdw)
 
-
-def test_a_fast_snapshot_start_is_ok_and_called_a_restore():
-    ok, v = pdw.interpret({"restore": "snapshot"}, 18.3)
-    assert ok and "restored from a snapshot" in v
-
-
-def test_a_slow_snapshot_start_is_ok_but_says_it_was_a_build():
-    ok, v = pdw.interpret({"restore": "snapshot"}, 140.7)
-    assert ok and "BUILD" in v
+RESTORED_LOG = "Restoring Function from memory snapshot.\n(EngineCore pid=33) INFO ... It took 0.86 seconds to wake up tags {'kv_cache', 'weights'}."
+FAILED_LOG = "Restoring Function from memory snapshot.\nTransient snapshot error: failed to restore container from snapshot with exit code 137. Will retry with no snapshots.\nCreating GPU memory snapshot for Function."
+BUILT_LOG = "Creating GPU memory snapshot for Function.\nSnapshot ready."
 
 
-def test_a_fallback_is_not_ok_and_carries_the_reason():
-    ok, v = pdw.interpret({"restore": "fallback", "fallback_reason": "RuntimeError: boom"}, 90)
-    assert not ok and "FELL BACK" in v and "RuntimeError: boom" in v
+# ---- the log verdict ----
+@pytest.mark.parametrize("text,verdict,counts", [
+    (RESTORED_LOG, "restored", (1, 0, 0)),
+    (FAILED_LOG, "failed_to_restore", (1, 1, 1)),
+    (BUILT_LOG, "snapshot_built", (0, 0, 1)),
+    ("", "unknown", (0, 0, 0)),
+    ("some unrelated line", "unknown", (0, 0, 0)),
+    (None, "unknown", (0, 0, 0)),
+])
+def test_the_log_verdict(text, verdict, counts):
+    c = pdw.classify_logs(text)
+    assert c["verdict"] == verdict and (c["restore_attempts"], c["restore_failures"], c["snapshot_creations"]) == counts
 
 
-def test_anything_unexpected_is_not_ok():
-    assert pdw.interpret(None, 1)[0] is False
-    assert pdw.interpret({}, 1)[0] is False
-    assert pdw.interpret({"restore": "cold_load"}, 1)[0] is False, "a non-snapshot class means the deploy is not the production class"
+def test_a_failed_restore_wins_over_the_working_container_that_follows_it():
+    """Modal retries WITHOUT a snapshot, so the call succeeds and the container looks healthy; the failure is only in the log, and it must win"""
+    assert pdw.classify_logs(FAILED_LOG + "\n" + RESTORED_LOG)["verdict"] == "failed_to_restore"
 
 
-def test_the_exit_code_is_nonzero_when_the_core_warm_fails(monkeypatch):
-    import sys
-    import types
-    fake = types.ModuleType("modal")
+# ---- the health verdict (unchanged contract) ----
+def test_a_snapshot_class_start_is_ok_and_the_duration_is_reported_not_interpreted():
+    ok, v = pdw.interpret({"restore": "snapshot"}, 130.0)
+    assert ok and "130" in v and "BUILD" not in v and "restored" not in v, "the duration alone must not claim a build or a restore"
 
-    class _Cls:
+
+def test_a_fallback_inside_the_container_is_not_ok_and_carries_the_reason():
+    ok, v = pdw.interpret({"restore": "fallback", "fallback_reason": "RuntimeError: x"}, 100.0)
+    assert not ok and "RuntimeError" in v
+
+
+@pytest.mark.parametrize("h", [None, {}, {"restore": None}, {"restore": "weird"}, "x"])
+def test_anything_unexpected_is_not_ok(h):
+    assert pdw.interpret(h, 5.0)[0] is False
+
+
+# ---- main(), with the Modal client and the log reader faked ----
+class _Health:
+    def __init__(self, h, boom=False):
+        self.h, self.boom = h, boom
+
+    def remote(self):
+        if self.boom:
+            raise RuntimeError("core down")
+        return self.h
+
+
+def _fake_modal(monkeypatch, healths):
+    seq = iter(healths)
+
+    class Cls:
         @staticmethod
-        def from_name(*a, **k):
-            raise RuntimeError("no such app")
-    fake.Cls = _Cls
-    monkeypatch.setitem(sys.modules, "modal", fake)
-    monkeypatch.setattr(pdw, "_stop_containers", lambda app: 0)
-    monkeypatch.setattr(pdw, "_wait_gone", lambda app, timeout_s=150, poll_s=5: True)
-    assert pdw.main(["--core-app", "nope", "--no-inference"]) == 1
+        def from_name(app, name):
+            def make():
+                nxt = next(seq)
+                return types.SimpleNamespace(health=_Health(nxt) if not isinstance(nxt, Exception) else _Health(None, boom=True),
+                                             served_index_identity=types.SimpleNamespace(remote=lambda: {"build": "abc1234", "rag_rows_loaded": 224}))
+            return make
+    monkeypatch.setitem(sys.modules, "modal", types.SimpleNamespace(Cls=Cls))
 
 
-def test_settled_needs_two_consecutive_restore_speed_starts():
-    assert pdw.settled([140.0, 18.0, 17.0]) is True
-    assert pdw.settled([18.0, 120.0]) is False, "the LAST two, not any two"
-    assert pdw.settled([18.0, 120.0, 17.0]) is False, "two fast starts that are not consecutive are not settled"
-    assert pdw.settled([18.0]) is False and pdw.settled([]) is False
-    assert pdw.settled([120.0, 118.0, 140.0]) is False
+def _wire(monkeypatch, healths, logs, scaled_down=True):
+    _fake_modal(monkeypatch, healths)
+    it = iter(logs)
+    monkeypatch.setattr(pdw, "_fetch_logs", lambda app, minutes: next(it))
+    monkeypatch.setattr(pdw, "wait_scaled_down", lambda app, **k: scaled_down)
+    calls = []
+    monkeypatch.setattr(pdw.subprocess, "run", lambda *a, **k: calls.append(a) or types.SimpleNamespace(stdout="[]", stderr="", returncode=0))
+    return calls
+
+
+OK_H = {"restore": "snapshot", "wake_s": 1.2, "load_s": 61.0}
+
+
+def test_a_restored_start_exits_zero(monkeypatch):
+    _wire(monkeypatch, [OK_H], [RESTORED_LOG])
+    assert pdw.main(["--no-inference"]) == 0
+
+
+def test_a_failed_restore_exits_nonzero_even_though_the_call_succeeded_and_health_says_snapshot(monkeypatch):
+    """THE 2026-12-02 CASE: the container is healthy and says 'snapshot'; only the log knows the restore failed"""
+    _wire(monkeypatch, [OK_H], [FAILED_LOG])
+    assert pdw.main(["--no-inference"]) == 1
+
+
+def test_unreadable_logs_cannot_pass(monkeypatch):
+    _wire(monkeypatch, [OK_H], [""])
+    assert pdw.main(["--no-inference"]) == 1, "cannot verify is not verified"
+
+
+def test_a_first_build_is_ok_right_after_a_core_deploy_but_a_repeated_build_is_not(monkeypatch):
+    _wire(monkeypatch, [OK_H], [BUILT_LOG])
+    assert pdw.main(["--no-inference"]) == 0
+    _wire(monkeypatch, [OK_H, OK_H], [BUILT_LOG, BUILT_LOG])
+    assert pdw.main(["--no-inference", "--repeat", "2"]) == 1
+
+
+def test_repeat_measures_each_start_and_stops_the_run_non_zero_on_any_failed_one(monkeypatch, tmp_path):
+    out = tmp_path / "w.json"
+    _wire(monkeypatch, [OK_H, OK_H, OK_H], [RESTORED_LOG, FAILED_LOG, RESTORED_LOG])
+    assert pdw.main(["--no-inference", "--repeat", "3", "--out", str(out)]) == 1
+    rows = json.load(open(out, encoding="utf-8"))["starts"]
+    assert [r["ok"] for r in rows] == [True, False, True], "every start is recorded, a failed one does not hide the rest"
+    assert [r["logs"]["verdict"] for r in rows] == ["restored", "failed_to_restore", "restored"]
+
+
+def test_three_restored_starts_exit_zero(monkeypatch):
+    _wire(monkeypatch, [OK_H] * 3, [RESTORED_LOG] * 3)
+    assert pdw.main(["--no-inference", "--repeat", "3"]) == 0
+
+
+def test_a_core_call_that_raises_is_a_failure_not_a_crash(monkeypatch):
+    _wire(monkeypatch, [RuntimeError("x")], [RESTORED_LOG])
+    assert pdw.main(["--no-inference"]) == 1
+
+
+def test_if_the_app_never_scales_down_the_run_aborts_rather_than_measuring_a_warm_call(monkeypatch):
+    _wire(monkeypatch, [OK_H, OK_H], [RESTORED_LOG, RESTORED_LOG], scaled_down=False)
+    assert pdw.main(["--no-inference", "--repeat", "2"]) == 1
+
+
+def test_a_fallback_reported_by_the_container_fails(monkeypatch):
+    _wire(monkeypatch, [{"restore": "fallback", "fallback_reason": "boom"}], [RESTORED_LOG])
+    assert pdw.main(["--no-inference"]) == 1
+
+
+# ---- structure: the forced stop is GONE and cannot come back unnoticed ----
+def test_the_script_never_stops_a_container():
+    """the old loop's `modal container stop` is what induced the failed restores; assert it from the source, by code lines only (a comment explaining its removal must not satisfy or break this)"""
+    code = "\n".join(l for l in open(_p, encoding="utf-8").read().split("\n") if not l.strip().startswith("#"))
+    import ast
+    tree = ast.parse(open(_p, encoding="utf-8").read())
+    strings = [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+    assert "stop" not in strings, "a literal 'stop' argument means a container is being stopped"
+    assert not re.search(r"def _?stop_containers", code)
 
 
 def test_core_container_ids_selects_only_the_named_app_and_skips_junk():
-    listing = [{"app_name": "chike-core", "container_id": "ta-1"}, {"app_name": "chike-whatsapp", "container_id": "ta-2"}, {"app_name": "chike-core", "container_id": 5},
-               {"app_name": "chike-core"}, "junk", None, {"app_name": "chike-core", "container_id": "ta-3"}]
-    assert pdw.core_container_ids(listing, "chike-core") == ["ta-1", "ta-3"]
-    assert pdw.core_container_ids(None, "chike-core") == []
-
-
-def test_main_fails_when_it_cannot_settle_and_succeeds_when_it_can(monkeypatch):
-    import sys
-    import types
-    fake = types.ModuleType("modal")
-
-    class _Health:
-        def remote(self):
-            return {"restore": "snapshot"}
-
-    class _Inst:
-        health = _Health()
-
-    class _Cls:
-        @staticmethod
-        def from_name(*a, **k):
-            return lambda: _Inst()
-    fake.Cls = _Cls
-    monkeypatch.setitem(sys.modules, "modal", fake)
-    monkeypatch.setattr(pdw, "_stop_containers", lambda app: 1)
-    monkeypatch.setattr(pdw, "_wait_gone", lambda app, timeout_s=150, poll_s=5: True)
-    # time() is called twice per cycle (before and after): script pairs so that the difference is the cold start
-    seq = iter([0.0, 120.0, 0.0, 118.0, 0.0, 18.0, 0.0, 17.0])
-    monkeypatch.setattr(pdw.time, "time", lambda: next(seq))
-    assert pdw.main(["--no-inference", "--cycles", "4"]) == 0
-    seq2 = iter([0.0, 120.0, 0.0, 118.0])
-    monkeypatch.setattr(pdw.time, "time", lambda: next(seq2))
-    assert pdw.main(["--no-inference", "--cycles", "2"]) == 1, "two builds in a row within the budget: not settled, not ok"
-
-
-def test_a_start_that_cannot_be_made_cold_aborts_and_never_calls_the_core(monkeypatch):
-    """If a container is still running after the wait, the next call would be WARM and any 'restore' time would be a lie: the script must abort WITHOUT calling the core (recorded, because main swallows
-    exceptions and the exit code alone cannot tell 'aborted' from 'called anyway')."""
-    import sys
-    import types
-    calls = {"health": 0}
-    fake = types.ModuleType("modal")
-
-    class _Health:
-        def remote(self):
-            calls["health"] += 1
-            return {"restore": "snapshot"}
-
-    class _Inst:
-        health = _Health()
-
-    class _Cls:
-        @staticmethod
-        def from_name(*a, **k):
-            return lambda: _Inst()
-    fake.Cls = _Cls
-    monkeypatch.setitem(sys.modules, "modal", fake)
-    monkeypatch.setattr(pdw, "_stop_containers", lambda app: 1)
-    monkeypatch.setattr(pdw, "_wait_gone", lambda app, timeout_s=150, poll_s=5: False)
-    assert pdw.main(["--no-inference", "--cycles", "3"]) == 1
-    assert calls["health"] == 0, "a core that could not be made cold must not be called"
-
-
-def test_every_counted_start_is_preceded_by_a_stop_and_a_wait(monkeypatch):
-    import sys
-    import types
-    order = []
-    fake = types.ModuleType("modal")
-
-    class _Health:
-        def remote(self):
-            order.append("call")
-            return {"restore": "snapshot"}
-
-    class _Inst:
-        health = _Health()
-
-    class _Cls:
-        @staticmethod
-        def from_name(*a, **k):
-            return lambda: _Inst()
-    fake.Cls = _Cls
-    monkeypatch.setitem(sys.modules, "modal", fake)
-    monkeypatch.setattr(pdw, "_stop_containers", lambda app: order.append("stop") or 1)
-    monkeypatch.setattr(pdw, "_wait_gone", lambda app, timeout_s=150, poll_s=5: order.append("wait") or True)
-    seq = iter([0.0, 120.0, 0.0, 18.0, 0.0, 17.0])
-    monkeypatch.setattr(pdw.time, "time", lambda: next(seq))
-    assert pdw.main(["--no-inference", "--cycles", "5"]) == 0
-    assert order == ["stop", "wait", "call", "stop", "wait", "call", "stop", "wait", "call"], order
-
-
-def test_wait_gone_polls_until_the_container_is_really_gone(monkeypatch):
-    import json
-    import subprocess
-    outs = iter([json.dumps([{"app_name": "chike-core", "container_id": "ta-1"}]), json.dumps([{"app_name": "chike-core", "container_id": "ta-1"}]), json.dumps([{"app_name": "chike-whatsapp", "container_id": "ta-9"}])])
-    polls = {"n": 0}
-
-    class _R:
-        def __init__(self, stdout):
-            self.stdout = stdout
-
-    def fake_run(*a, **k):
-        polls["n"] += 1
-        return _R(next(outs))
-    monkeypatch.setattr(subprocess, "run", fake_run)
-    monkeypatch.setattr(pdw.time, "sleep", lambda s: None)
-    assert pdw._wait_gone("chike-core", timeout_s=30, poll_s=1) is True
-    assert polls["n"] == 3, "it must keep polling while the container is listed, and stop only when it is gone"
-
-
-def test_wait_gone_gives_up_with_false_when_the_container_never_goes(monkeypatch):
-    import json
-    import subprocess
-
-    class _R:
-        stdout = json.dumps([{"app_name": "chike-core", "container_id": "ta-1"}])
-    monkeypatch.setattr(subprocess, "run", lambda *a, **k: _R())
-    now = {"t": 0.0}
-    monkeypatch.setattr(pdw.time, "time", lambda: now.__setitem__("t", now["t"] + 10.0) or now["t"])
-    monkeypatch.setattr(pdw.time, "sleep", lambda s: None)
-    assert pdw._wait_gone("chike-core", timeout_s=30, poll_s=1) is False
-
-
-# ---------------- the stop command itself (R16: `modal container stop` aborts silently without --yes) ----------------
-
-def _fake_run_factory(listing, stop_result):
-    import json
-    seen = []
-
-    class _R:
-        def __init__(self, rc=0, out="", err=""):
-            self.returncode, self.stdout, self.stderr = rc, out, err
-
-    def fake_run(cmd, **k):
-        seen.append(list(cmd))
-        if "list" in cmd:
-            return _R(0, json.dumps(listing))
-        return stop_result
-    return fake_run, seen, _R
-
-
-def test_the_stop_command_carries_yes_and_targets_only_the_named_app(monkeypatch):
-    import subprocess
-    listing = [{"app_name": "chike-core", "container_id": "ta-AAAAAA"}, {"app_name": "chike-whatsapp", "container_id": "ta-BBBBBB"}]
-    fake_run, seen, R = _fake_run_factory(listing, None)
-    stop_ok = R(0, "")
-    monkeypatch.setattr(subprocess, "run", lambda cmd, **k: (fake_run(cmd, **k) if "list" in cmd else (seen.append(list(cmd)) or stop_ok)))
-    assert pdw._stop_containers("chike-core") == 1
-    stops = [c for c in seen if "stop" in c]
-    assert len(stops) == 1 and stops[0][-1] == "--yes" and "ta-AAAAAA" in stops[0] and not any("ta-BBBBBB" in c for c in stops), stops
-
-
-def test_a_stop_that_aborts_or_fails_is_an_error_not_a_count(monkeypatch):
-    import subprocess
-    import pytest
-    listing = [{"app_name": "chike-core", "container_id": "ta-AAAAAA"}]
-    _f, _seen, R = _fake_run_factory(listing, None)
-    import json
-    for bad in (R(0, "Are you sure you want to stop container? [y/N]: Aborted!"), R(1, "", "boom")):
-        monkeypatch.setattr(subprocess, "run", lambda cmd, bad=bad, **k: R(0, json.dumps(listing)) if "list" in cmd else bad)
-        with pytest.raises(RuntimeError):
-            pdw._stop_containers("chike-core")
-
-
-def test_main_aborts_and_fails_when_the_stop_itself_fails(monkeypatch):
-    import sys
-    import types
-    calls = {"health": 0}
-    fake = types.ModuleType("modal")
-
-    class _Health:
-        def remote(self):
-            calls["health"] += 1
-            return {"restore": "snapshot"}
-
-    class _Inst:
-        health = _Health()
-
-    class _Cls:
-        @staticmethod
-        def from_name(*a, **k):
-            return lambda: _Inst()
-    fake.Cls = _Cls
-    monkeypatch.setitem(sys.modules, "modal", fake)
-
-    def boom(app):
-        raise RuntimeError("container stop did NOT stop")
-    monkeypatch.setattr(pdw, "_stop_containers", boom)
-    assert pdw.main(["--no-inference", "--cycles", "3"]) == 1 and calls["health"] == 0
+    listing = [{"app_name": "chike-core", "container_id": "ta-1"}, {"app_name": "other", "container_id": "ta-2"}, {"app_name": "chike-core"}, "junk", None, {"app_name": "chike-core", "container_id": 5}]
+    assert pdw.core_container_ids(listing, "chike-core") == ["ta-1"]

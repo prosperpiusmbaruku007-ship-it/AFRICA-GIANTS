@@ -1,38 +1,48 @@
 # -*- coding: utf-8 -*-
-"""POST-DEPLOY WARM (founder, 2026-12-03): run this after EVERY chike-inference (and chike-core) deploy so the first user never pays a GPU-snapshot build.
+"""POST-DEPLOY WARM and NATURAL COLD-START CHECK (rewritten 2026-12-03, founder decision 6).
 
-WHY IT CYCLES. Modal documents that Memory Snapshots are specific to the underlying worker type and that "GPU Functions need 2-3 snapshots per GPU type" (modal.com/docs/guide/memory-snapshots, "When are
-Memory Snapshots updated?"): the first few cold starts after a deploy can each BUILD a snapshot (measured here: 117-243 s) before restores settle at about 18 s. One warm call is therefore not enough. This
-calls chike-core, stops its (idle, pre-user) container, and calls again, until TWO CONSECUTIVE starts are restore-speed or the cycle budget is spent; it then warms chike-inference once. It exits non-zero on
-a failure, on a restore that fell back, or when it could not reach two fast restores, so a deploy step that depends on it cannot silently pass.
-  python scripts/post_deploy_warm.py [--core-app chike-core] [--cycles 4] [--no-stop] [--no-inference]
-Run it BEFORE users: stopping a container cancels and reschedules whatever it is running. Never sends a participant message and uses no participant text."""
+WHAT CHANGED AND WHY. The first version cycled: call chike-core, STOP its container, call again, up to four times, to push Modal through the "2-3 snapshots per GPU type" it documents
+(modal.com/docs/guide/memory-snapshots). Reading the container logs on 2026-12-02 showed that loop was itself the problem: all 8 restores it triggered FAILED ("failed to restore container from snapshot
+with exit code 137 ... Will retry with no snapshots", 106-318 s per start) while a start after a NATURAL idle scale-down took 46 s with a clean restore, and three concurrent restores from ordinary traffic
+also succeeded (eval/results/natural_cold_start_2026_12_02.json). A forced stop-then-restart is not what a participant causes, so it is not what a check should do.
+
+NOW: ONE natural start per iteration. No container is ever stopped. The verdict comes from the LOGS, not from how long the call took (duration cannot tell a restore from a failed restore that fell back to a
+full load, and the container's own `health().restore` reports "snapshot" in both cases): "Restoring Function from memory snapshot" with no "failed to restore container" = restored.
+  python scripts/post_deploy_warm.py                       one start (right after a chike-core deploy it may legitimately BUILD the snapshot: reported, not failed)
+  python scripts/post_deploy_warm.py --repeat 4            wait for a NATURAL scale-down (the app has no running container) between starts, then measure again; a second build is a failure
+Exit 1 on any failure, any failed restore, any start whose logs cannot be read, or a repeated build. NEVER pipe it: the shell reports the last command's exit code (the 2026-12-02 'exit 0' was `tail`'s).
+It uses no participant text and sends no participant message."""
 import argparse
 import json
+import math
 import subprocess
 import sys
 import time
 
-CREATION_THRESHOLD_S = 60.0       # a cold start slower than this BUILT a snapshot (or fell back); measured restore: 18 s
-RESTORE_FAST_S = 40.0             # a start faster than this was a restore
+CREATION_THRESHOLD_S = 60.0       # a cold start slower than this loaded or built something (the log verdict, not this number, decides what)
+RESTORING = "Restoring Function from memory snapshot"
+RESTORE_FAILED = "failed to restore container from snapshot"
+CREATING = "Creating GPU memory snapshot"
 
 
 def interpret(health, cold_start_s):
-    """-> (ok: bool, verdict: str). PURE. A restore that FELL BACK is not ok (it needs a look); a slow snapshot start is ok but says it was a build."""
+    """-> (ok: bool, verdict: str). PURE. A restore that FELL BACK inside the container is not ok; the duration is reported, never used to guess the cause."""
     if not isinstance(health, dict):
         return False, "no health answer"
     if health.get("restore") == "fallback":
         return False, f"snapshot restore FELL BACK to a normal load: {health.get('fallback_reason')}"
     if health.get("restore") != "snapshot":
         return False, f"unexpected restore path {health.get('restore')!r} (expected the snapshot class)"
-    if cold_start_s > CREATION_THRESHOLD_S:
-        return True, f"started in {cold_start_s:.0f} s: a snapshot BUILD for this deploy / worker type"
-    return True, f"started in {cold_start_s:.0f} s: restored from a snapshot"
+    return True, f"started in {cold_start_s:.0f} s"
 
 
-def settled(history, fast_s=RESTORE_FAST_S):
-    """True when the last TWO cold starts were both restore-speed. PURE."""
-    return len(history) >= 2 and all(h < fast_s for h in history[-2:])
+def classify_logs(text):
+    """-> {"restore_attempts", "restore_failures", "snapshot_creations", "verdict"}. PURE. verdict: failed_to_restore | restored | snapshot_built | unknown.
+    failed_to_restore wins: Modal retries without a snapshot, so a failed restore is followed by a working (slow) container and the call still succeeds."""
+    t = text or ""
+    n_try, n_fail, n_make = t.count(RESTORING), t.count(RESTORE_FAILED), t.count(CREATING)
+    verdict = "failed_to_restore" if n_fail else "restored" if n_try else "snapshot_built" if n_make else "unknown"
+    return {"restore_attempts": n_try, "restore_failures": n_fail, "snapshot_creations": n_make, "verdict": verdict}
 
 
 def core_container_ids(listing, app_name):
@@ -44,76 +54,86 @@ def core_container_ids(listing, app_name):
     return out
 
 
-def _stop_containers(app_name):
+def _running(app_name):
     r = subprocess.run([sys.executable, "-m", "modal", "container", "list", "--json"], capture_output=True, text=True, timeout=60)
-    ids = core_container_ids(json.loads(r.stdout or "[]"), app_name)
-    stopped = 0
-    for cid in ids:
-        # `--yes` is REQUIRED: `modal container stop` prompts and ABORTS SILENTLY in a non-interactive shell (the R16 trap, hit here on 2026-12-03). The OUTCOME is checked, never assumed.
-        r = subprocess.run([sys.executable, "-m", "modal", "container", "stop", cid, "--yes"], capture_output=True, text=True, timeout=60)
-        if r.returncode != 0 or "Aborted" in ((r.stdout or "") + (r.stderr or "")):
-            raise RuntimeError(f"container stop did NOT stop ...{cid[-6:]}: {((r.stdout or '') + (r.stderr or ''))[:120]}")
-        stopped += 1
-    return stopped
+    return core_container_ids(json.loads(r.stdout or "[]"), app_name)
 
 
-def _wait_gone(app_name, timeout_s=150, poll_s=5):
-    """Block until `app_name` has NO running container (a graceful stop takes a moment). True when gone, False on timeout. A start measured while a container was still alive is a WARM call, not a cold start."""
+def wait_scaled_down(app_name, timeout_s=1500, poll_s=15):
+    """Block until `app_name` has NO running container, WITHOUT stopping anything (the app's own scaledown_window does it). True when gone, False on timeout. A start measured while a container was alive is a WARM call."""
     end = time.time() + timeout_s
     while time.time() < end:
-        r = subprocess.run([sys.executable, "-m", "modal", "container", "list", "--json"], capture_output=True, text=True, timeout=60)
-        if not core_container_ids(json.loads(r.stdout or "[]"), app_name):
+        if not _running(app_name):
             return True
         time.sleep(poll_s)
     return False
 
 
+def _fetch_logs(app_name, minutes):
+    """The app's recent logs as text ('' when they cannot be read: the caller reports 'unknown', never assumes)."""
+    try:
+        r = subprocess.run([sys.executable, "-m", "modal", "app", "logs", app_name, "--since", f"{max(1, int(minutes))}m"], capture_output=True, text=True, timeout=120, encoding="utf-8", errors="replace")
+        return (r.stdout or "") + (r.stderr or "")
+    except Exception:                                                # noqa: BLE001
+        return ""
+
+
+def one_start(core_app, index, first):
+    """One natural start, timed, with its log verdict. -> dict (never raises)."""
+    import modal
+    rec = {"start": index}
+    t0 = time.time()
+    try:
+        h = modal.Cls.from_name(core_app, "CoreQwen")().health.remote()
+        rec["seconds"] = round(time.time() - t0, 1)
+        rec["health"] = {k: h.get(k) for k in ("restore", "fallback_reason", "wake_s", "load_s")} if isinstance(h, dict) else None
+        ok, verdict = interpret(h, rec["seconds"])
+    except Exception as e:                                           # noqa: BLE001
+        rec["seconds"] = round(time.time() - t0, 1)
+        return {**rec, "ok": False, "verdict": f"FAILED ({type(e).__name__}: {str(e)[:120]})"}
+    logs = classify_logs(_fetch_logs(core_app, math.ceil(rec["seconds"] / 60) + 2))
+    rec["logs"] = logs
+    lv = logs["verdict"]
+    if lv == "failed_to_restore":
+        ok, verdict = False, f"{verdict}: the logs show a FAILED RESTORE ({logs['restore_failures']}x); Modal fell back to a full load"
+    elif lv == "unknown":
+        ok, verdict = False, f"{verdict}: the logs show neither a restore nor a snapshot build: cannot verify"
+    elif lv == "snapshot_built":
+        if first:
+            verdict += ": BUILT a snapshot (expected right after a chike-core deploy)"
+        else:
+            ok, verdict = False, f"{verdict}: BUILT a snapshot again on a later start (the snapshot is not being kept)"
+    else:
+        verdict += ": restored from a snapshot (verified in the logs)"
+    return {**rec, "ok": ok, "verdict": verdict}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--core-app", default="chike-core")
-    ap.add_argument("--cycles", type=int, default=4)
-    ap.add_argument("--no-stop", action="store_true")
+    ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--no-inference", action="store_true")
+    ap.add_argument("--out", default=None, help="write the result artifact here after EVERY start")
     a = ap.parse_args(argv)
-    import modal
-    ok_all, history = True, []
-    for i in range(1, max(1, a.cycles) + 1):
-        if not a.no_stop:
-            try:
-                n = _stop_containers(a.core_app)       # EVERY counted start must be COLD: stop what is running and wait until it is really gone
-            except Exception as e:                     # noqa: BLE001
-                print(f"[warm] {a.core_app}: FAILED to stop ({type(e).__name__}: {str(e)[:140]}); aborting")
+    ok_all, starts = True, []
+    for i in range(1, max(1, a.repeat) + 1):
+        if i > 1:
+            print(f"[warm] waiting for a natural scale-down of {a.core_app} (nothing is stopped)", flush=True)
+            if not wait_scaled_down(a.core_app):
+                print(f"[warm] {a.core_app} did not scale down in time: the next start would be WARM, not cold; aborting")
                 ok_all = False
                 break
-            if n:
-                print(f"[warm] stopped {n} running container(s) before start {i}")
-            if not _wait_gone(a.core_app):
-                print(f"[warm] {a.core_app}: a container was still running after the wait: this start would be WARM, not cold; aborting")
-                ok_all = False
-                break
-        try:
-            t0 = time.time()
-            h = modal.Cls.from_name(a.core_app, "CoreQwen")().health.remote()
-            cold = time.time() - t0
-            ok, verdict = interpret(h, cold)
-            history.append(cold)
-            print(f"[warm] {a.core_app} start {i}: {verdict}")
-            if not ok:
-                ok_all = False
-                break
-        except Exception as e:                                       # noqa: BLE001
-            print(f"[warm] {a.core_app}: FAILED ({type(e).__name__}: {str(e)[:120]})")
+        rec = one_start(a.core_app, i, first=(i == 1))
+        starts.append(rec)
+        print(f"[warm] {a.core_app} start {i}: {'ok' if rec['ok'] else 'FAIL'} - {rec['verdict']}", flush=True)
+        if a.out:
+            with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+                json.dump({"core_app": a.core_app, "starts": starts}, f, ensure_ascii=False, indent=1)
+        if not rec["ok"]:
             ok_all = False
-            break
-        if settled(history) or a.no_stop or i == a.cycles:
-            break
-    if ok_all and not a.no_stop and not settled(history):
-        print(f"[warm] {a.core_app}: did NOT reach two consecutive restore-speed starts in {len(history)} cycle(s): {[round(x) for x in history]}")
-        ok_all = False
-    elif ok_all and settled(history):
-        print(f"[warm] {a.core_app}: settled, last two starts {[round(x) for x in history[-2:]]} s")
     if not a.no_inference:
         try:
+            import modal
             t0 = time.time()
             ident = modal.Cls.from_name("chike-inference", "ChikeModel")().served_index_identity.remote()
             print(f"[warm] chike-inference: warm after {time.time() - t0:.0f} s, build {ident.get('build')}, {ident.get('rag_rows_loaded')} index rows")
