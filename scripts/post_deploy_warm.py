@@ -52,6 +52,17 @@ def _stop_containers(app_name):
     return len(ids)
 
 
+def _wait_gone(app_name, timeout_s=150, poll_s=5):
+    """Block until `app_name` has NO running container (a graceful stop takes a moment). True when gone, False on timeout. A start measured while a container was still alive is a WARM call, not a cold start."""
+    end = time.time() + timeout_s
+    while time.time() < end:
+        r = subprocess.run([sys.executable, "-m", "modal", "container", "list", "--json"], capture_output=True, text=True, timeout=60)
+        if not core_container_ids(json.loads(r.stdout or "[]"), app_name):
+            return True
+        time.sleep(poll_s)
+    return False
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--core-app", default="chike-core")
@@ -62,6 +73,14 @@ def main(argv=None):
     import modal
     ok_all, history = True, []
     for i in range(1, max(1, a.cycles) + 1):
+        if not a.no_stop:
+            n = _stop_containers(a.core_app)           # EVERY counted start must be COLD: stop what is running and wait until it is really gone
+            if n:
+                print(f"[warm] stopped {n} running container(s) before start {i}")
+            if not _wait_gone(a.core_app):
+                print(f"[warm] {a.core_app}: a container was still running after the wait: this start would be WARM, not cold; aborting")
+                ok_all = False
+                break
         try:
             t0 = time.time()
             h = modal.Cls.from_name(a.core_app, "CoreQwen")().health.remote()
@@ -78,7 +97,6 @@ def main(argv=None):
             break
         if settled(history) or a.no_stop or i == a.cycles:
             break
-        print(f"[warm] stopped {_stop_containers(a.core_app)} container(s) to force the next start")
     if ok_all and not a.no_stop and not settled(history):
         print(f"[warm] {a.core_app}: did NOT reach two consecutive restore-speed starts in {len(history)} cycle(s): {[round(x) for x in history]}")
         ok_all = False

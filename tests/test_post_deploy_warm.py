@@ -41,6 +41,8 @@ def test_the_exit_code_is_nonzero_when_the_core_warm_fails(monkeypatch):
             raise RuntimeError("no such app")
     fake.Cls = _Cls
     monkeypatch.setitem(sys.modules, "modal", fake)
+    monkeypatch.setattr(pdw, "_stop_containers", lambda app: 0)
+    monkeypatch.setattr(pdw, "_wait_gone", lambda app, timeout_s=150, poll_s=5: True)
     assert pdw.main(["--core-app", "nope", "--no-inference"]) == 1
 
 
@@ -78,6 +80,7 @@ def test_main_fails_when_it_cannot_settle_and_succeeds_when_it_can(monkeypatch):
     fake.Cls = _Cls
     monkeypatch.setitem(sys.modules, "modal", fake)
     monkeypatch.setattr(pdw, "_stop_containers", lambda app: 1)
+    monkeypatch.setattr(pdw, "_wait_gone", lambda app, timeout_s=150, poll_s=5: True)
     # time() is called twice per cycle (before and after): script pairs so that the difference is the cold start
     seq = iter([0.0, 120.0, 0.0, 118.0, 0.0, 18.0, 0.0, 17.0])
     monkeypatch.setattr(pdw.time, "time", lambda: next(seq))
@@ -85,3 +88,91 @@ def test_main_fails_when_it_cannot_settle_and_succeeds_when_it_can(monkeypatch):
     seq2 = iter([0.0, 120.0, 0.0, 118.0])
     monkeypatch.setattr(pdw.time, "time", lambda: next(seq2))
     assert pdw.main(["--no-inference", "--cycles", "2"]) == 1, "two builds in a row within the budget: not settled, not ok"
+
+
+def test_a_start_that_cannot_be_made_cold_aborts_and_never_calls_the_core(monkeypatch):
+    """If a container is still running after the wait, the next call would be WARM and any 'restore' time would be a lie: the script must abort WITHOUT calling the core (recorded, because main swallows
+    exceptions and the exit code alone cannot tell 'aborted' from 'called anyway')."""
+    import sys
+    import types
+    calls = {"health": 0}
+    fake = types.ModuleType("modal")
+
+    class _Health:
+        def remote(self):
+            calls["health"] += 1
+            return {"restore": "snapshot"}
+
+    class _Inst:
+        health = _Health()
+
+    class _Cls:
+        @staticmethod
+        def from_name(*a, **k):
+            return lambda: _Inst()
+    fake.Cls = _Cls
+    monkeypatch.setitem(sys.modules, "modal", fake)
+    monkeypatch.setattr(pdw, "_stop_containers", lambda app: 1)
+    monkeypatch.setattr(pdw, "_wait_gone", lambda app, timeout_s=150, poll_s=5: False)
+    assert pdw.main(["--no-inference", "--cycles", "3"]) == 1
+    assert calls["health"] == 0, "a core that could not be made cold must not be called"
+
+
+def test_every_counted_start_is_preceded_by_a_stop_and_a_wait(monkeypatch):
+    import sys
+    import types
+    order = []
+    fake = types.ModuleType("modal")
+
+    class _Health:
+        def remote(self):
+            order.append("call")
+            return {"restore": "snapshot"}
+
+    class _Inst:
+        health = _Health()
+
+    class _Cls:
+        @staticmethod
+        def from_name(*a, **k):
+            return lambda: _Inst()
+    fake.Cls = _Cls
+    monkeypatch.setitem(sys.modules, "modal", fake)
+    monkeypatch.setattr(pdw, "_stop_containers", lambda app: order.append("stop") or 1)
+    monkeypatch.setattr(pdw, "_wait_gone", lambda app, timeout_s=150, poll_s=5: order.append("wait") or True)
+    seq = iter([0.0, 120.0, 0.0, 18.0, 0.0, 17.0])
+    monkeypatch.setattr(pdw.time, "time", lambda: next(seq))
+    assert pdw.main(["--no-inference", "--cycles", "5"]) == 0
+    assert order == ["stop", "wait", "call", "stop", "wait", "call", "stop", "wait", "call"], order
+
+
+def test_wait_gone_polls_until_the_container_is_really_gone(monkeypatch):
+    import json
+    import subprocess
+    outs = iter([json.dumps([{"app_name": "chike-core", "container_id": "ta-1"}]), json.dumps([{"app_name": "chike-core", "container_id": "ta-1"}]), json.dumps([{"app_name": "chike-whatsapp", "container_id": "ta-9"}])])
+    polls = {"n": 0}
+
+    class _R:
+        def __init__(self, stdout):
+            self.stdout = stdout
+
+    def fake_run(*a, **k):
+        polls["n"] += 1
+        return _R(next(outs))
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr(pdw.time, "sleep", lambda s: None)
+    assert pdw._wait_gone("chike-core", timeout_s=30, poll_s=1) is True
+    assert polls["n"] == 3, "it must keep polling while the container is listed, and stop only when it is gone"
+
+
+def test_wait_gone_gives_up_with_false_when_the_container_never_goes(monkeypatch):
+    import json
+    import subprocess
+
+    class _R:
+        stdout = json.dumps([{"app_name": "chike-core", "container_id": "ta-1"}])
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: _R())
+    now = {"t": 0.0}
+    monkeypatch.setattr(pdw.time, "time", lambda: now.__setitem__("t", now["t"] + 10.0) or now["t"])
+    monkeypatch.setattr(pdw.time, "sleep", lambda s: None)
+    assert pdw._wait_gone("chike-core", timeout_s=30, poll_s=1) is False
