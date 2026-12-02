@@ -40,7 +40,7 @@ EXCHANGES = [
     ("privacy_meta", "v2", [("ulipata wapi namba yangu ya simu?", E(reply=C.V2_PRIVACY, path=C.V2_ROUTE_PRIVACY, model_calls=0))]),
     ("repair_meta", "v2", [("sikuelewi, rudia kwa urahisi", E(reply=C.V2_REPAIR, path=C.V2_ROUTE_REPAIR, model_calls=0))]),
     # ---- NEGATIVE CONTROLS: must behave as before ----
-    ("NEG_self_contained_question_still_answered", "v2", [("leseni ya biashara inaisha lini?", E(not_path=C.V2_ROUTE_NOT_UNDERSTOOD, not_path2=C.V2_ROUTE_TOPIC_MENU, not_contains=["30 Juni"], reads=True))]),
+    ("NEG_self_contained_question_still_answered", "v2", [("leseni ya biashara inaisha lini?", E(not_path=C.V2_ROUTE_NOT_UNDERSTOOD, not_path2=C.V2_ROUTE_TOPIC_MENU, contains=["miezi 12"], reads=True))]),   # POSITIVE limb: the correct reply names '30 Juni' to REJECT it ("si 30 Juni"), so a not_contains on the old value fails the better answer (R20 mention-vs-assertion; run 1 of this harness failed on exactly that)
     ("NEG_opener_with_context_is_a_followup_not_a_menu", "v2", [("PAYE ya mshahara wa 800000 ni ngapi?", E(contains=["78,000"])), ("vipi kuhusu NSSF?", E(not_path=C.V2_ROUTE_TOPIC_MENU, reads=True))]),
     ("NEG_v1_unchanged_for_real_participants", "v1", [("Natakiwa kulipa SDL?", E(contains=["niambie una wafanyakazi wangapi"], not_path=C.V2_ROUTE_TOPIC_MENU)),
                                                       ("na NSSF je?", E(not_path=C.V2_ROUTE_TOPIC_MENU, not_path2=C.V2_ROUTE_NOT_UNDERSTOOD, reads=True))]),
