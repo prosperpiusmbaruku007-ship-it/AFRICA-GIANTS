@@ -85,6 +85,7 @@ image = (
     # "force fresh containers"; it is "force fresh containers AND be certain the replacing
     # deploy builds", because the stop is instant and irreversible while the deploy is not.
     .env({'CHIKE_BUILD': BUILD})
+    .env({'CHIKE_CORE_APP': os.environ.get('CHIKE_CORE_APP', 'chike-core'), 'CORE_V2_PHRASE': os.environ.get('CORE_V2_PHRASE', '0')})   # v2: which core app to call, phrase step on/off (both before every add_local_*)
     .add_local_file(os.path.join(_HERE, 'rag_embeddings.npy'),   '/root/assets/rag_embeddings.npy')
     .add_local_file(os.path.join(_HERE, 'rag_facts_text.json'),  '/root/assets/rag_facts_text.json')
     .add_local_file(os.path.join(_HERE, '..', 'kaggle', 'chike_config.json'), '/root/assets/chike_config.json')
@@ -627,6 +628,44 @@ class ChikeModel:
             config=CONFIG,
             log=print,
         )
+
+    @modal.method()
+    def run_v2(self, message: str, session: dict = None) -> dict:
+        """CHIKE v2 entry point (CORE_V2, test senders only; the handler decides who). Same return contract as `run` plus `session`, `frame`, `v2`.
+        The model (chike-core) understands; THIS container's engines, fixed statements and fact retrieval answer; the checker has the last word. On any core failure the result is
+        {'fallback_v1': True, ...} and the handler answers with `run` instead (never silence)."""
+        import sys
+        import time as _t
+        if '/root' not in sys.path:
+            sys.path.insert(0, '/root')
+        if not message or not message.strip():
+            return {'error': 'No message provided'}
+        from chike.core_v2 import pipeline as v2pipe
+        from chike.core_v2.client import ModalCore
+        from chike.answer_trace import trace
+        orch = self._orchestrator()
+        retrieve = self.retrieve_facts
+
+        class _Answerer:
+            def answer(self_, q):
+                reply = orch.answer(q)
+                out = {'reply': reply.text}
+                out.update(trace(reply))
+                return out
+
+            def is_fact(self_, q):
+                try:
+                    return bool(orch.classify(q)) and all(sq.kind == 'fact' for sq in (orch.route(p) for p in orch.decompose(q)))
+                except Exception:
+                    return False
+
+            def retrieve(self_, q):
+                return [str(f) for f in retrieve(q)]
+
+        out = v2pipe.handle(message, session, core=ModalCore(), answerer=_Answerer(), now=_t.time(),
+                            phrase_enabled=os.environ.get('CORE_V2_PHRASE', '0') == '1')
+        print(f"[chike/v2] path={out.get('path')} action={out.get('action')} fallback={out.get('fallback_v1', False)} policy={(out.get('v2') or {}).get('policy')}")
+        return out
 
     # FORCED-FACT instrument (ChikeModel.run_forced_facts) is removed between measurements and
     # restored from history when one is needed -- never rewritten from memory. Committed and run

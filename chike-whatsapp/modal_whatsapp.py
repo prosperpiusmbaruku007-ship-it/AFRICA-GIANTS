@@ -251,6 +251,8 @@ REVIEW_PUSHES = modal.Dict.from_name("chike-review-pushes-kv", create_if_missing
 # CLARIFICATION MEMORY (founder-approved 2026-12-01): one key per sender hash -> {kind, question, drafted_at, delivered_at}. Holds the person's own question text, so FUTA deletes it (futa_purge `clarify_slots`).
 # Never appended to: a single put/pop per sender, no read-modify-write across an await.
 CLARIFY_SLOTS = modal.Dict.from_name("chike-clarify-slots-kv", create_if_missing=True)
+# CHIKE v2 conversation memory per sender hash (last 6 turns + stated figures, 30 min). FUTA deletes it (futa_purge "core_sessions").
+CORE_SESSIONS = modal.Dict.from_name("chike-core-sessions-kv", create_if_missing=True)
 # OUTBOX (founder, 2026-12-02): an answer that could not be SENT for a transient reason (send ceiling, bridge down) is queued here and retried by the one-minute sweep. Key = the idempotency key (the review id,
 # or a hash for an instant send); put(skip_if_exists) makes a second enqueue a no-op. Values hold the participant's number and the answer text, so FUTA deletes them (futa_purge `outbox`).
 OUTBOX = modal.Dict.from_name("chike-outbox-kv", create_if_missing=True)
@@ -275,6 +277,7 @@ def _settings():
         digest_min_wait_s=_core().parse_digest_min_wait(os.environ.get("DIGEST_MIN_WAIT_S")),
         slow_ack_after_s=float(os.environ.get("SLOW_ACK_AFTER_S", "60")),
         instant_clarify=_core().parse_instant_clarify(os.environ.get("INSTANT_CLARIFY")),
+        core_v2_senders=_core().parse_core_v2_senders(os.environ.get("CORE_V2_SENDERS")),
         cold_start_suspected_s=float(os.environ.get("COLD_START_SUSPECTED_S", "30")),
         send_attempts=int(os.environ.get("SEND_ATTEMPTS", "2")),
         sender_salt=os.environ.get("SENDER_SALT", ""),
@@ -420,7 +423,12 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     import time as _time
     _sh = core.sender_ids(sender, settings.sender_salt)[0]
     _completed = {"text": None, "kind": None, "cleared": False}
-    if not retry_of:
+    # CHIKE v2 (CORE_V2): only a sender whose HASH is in CORE_V2_SENDERS, and never a reviewer-requested retry. v2 keeps its own conversation memory, so the v1 clarification slot is bypassed for it.
+    try:
+        _v2_on = bool((not retry_of) and core.core_v2_enabled_for(_sh, settings.core_v2_senders))
+    except Exception:                                                    # noqa: BLE001
+        _v2_on = False                                                   # fail closed: v1
+    if not retry_of and not _v2_on:
         try:
             _slot = CLARIFY_SLOTS.get(_sh)
             if _slot is not None and core.slot_undelivered(_slot):
@@ -437,6 +445,22 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
             print(f"[slot] read failed ({type(e).__name__}); answering the message as a new question")
 
     async def ask(message):
+        if _v2_on:
+            try:
+                _raw_session = CORE_SESSIONS.get(_sh)
+            except Exception:                                            # noqa: BLE001
+                _raw_session = None                                      # an unreadable memory is a fresh conversation
+            out = await ChikeModel().run_v2.remote.aio(message, _raw_session)
+            if isinstance(out, dict) and isinstance(out.get("session"), dict):
+                try:
+                    CORE_SESSIONS.put(_sh, out["session"])
+                except Exception as e:                                   # noqa: BLE001
+                    print(f"[core_v2] session write failed ({type(e).__name__})")
+            if isinstance(out, dict) and out.get("fallback_v1"):         # the core was unreachable: answer with v1, never silence
+                captured["v2_fallback"] = str(out.get("error") or "core error")[:120]
+                out = await ChikeModel().run.remote.aio(message)
+            _note_model_touch()
+            return out
         out = await ChikeModel().run.remote.aio(message)
         _note_model_touch()                      # the container was just used: a greeting in the next 5 minutes needs no warm-up
         return out
@@ -460,6 +484,8 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
             facts = (result.get("facts") or result.get("retrieved_facts") or ())
             captured["facts"] = list(facts) if isinstance(facts, (list, tuple)) else []
             captured["path"] = result.get("path")
+            captured["frame"] = result.get("frame")                    # v2: what Chike understood (shown on the reviewer card); None on v1
+            captured["v2"] = result.get("v2")
             captured["model_calls"] = result.get("model_calls")      # None when absent: NOT eligible for auto-send
             g = result.get("guards")
             captured["guards"] = list(g) if isinstance(g, (list, tuple)) else None
@@ -498,6 +524,9 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
         captured["rid"] = item.get("review_id")
         item["disclosure_state"] = disclosure.get("disclosure_state")     # the card warns if it failed
         item["answer_path"] = captured.get("path")                         # engine vs model, on the card
+        if captured.get("frame") is not None:
+            item["frame"] = captured.get("frame")                          # v2: the interpreted frame, beside the original message and the reply (founder's plan, step 8)
+            item["v2"] = captured.get("v2")
         item["answer_trace"] = core.answer_trace_record(captured.get("path"), captured.get("model_calls"), captured.get("guards"), row.get("fallback"), row.get("error_class"))
         core.stamp_route(item)                                             # an explicit `route` on EVERY item, so per-route outcomes survive archiving (founder, 2026-11-28)
         try:    # ANOTHER pending draft from this sender with the same / near-identical question (in the PUSH)
@@ -565,7 +594,9 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
             print(f"[outbox] instant enqueue failed ({type(e).__name__})")
     row["slot_completed"] = _completed["kind"]                          # 'count' | 'amount' | None: the kind only, never the text
     row["slot_cleared"] = _completed["cleared"]
-    if not retry_of and not row.get("fallback") and row.get("error_class") is None:
+    row["core_v2"] = {"on": _v2_on, "fallback_to_v1": captured.get("v2_fallback"), "policy": (captured.get("v2") or {}).get("policy"),
+                      "pending_used": (captured.get("v2") or {}).get("pending_used"), "violations": (captured.get("v2") or {}).get("violations")}    # no text, no figures: what v2 DID
+    if not retry_of and not _v2_on and not row.get("fallback") and row.get("error_class") is None:
         try:                                                              # a clarification we just asked may be answered by the next message (30 min)
             # delivered NOW only for an instant send that went out; a held draft is stored UNDELIVERED and the clock starts when its approval is sent (_slot_after_review_send)
             _new_slot = core.make_slot(_completed["text"] or text, row.get("reply"), _time.time(),
@@ -2580,7 +2611,7 @@ def _futa_stores():
     """Every hot store that can hold a participant's records, by the names handler_core.futa_purge expects."""
     return {"transcripts": TRANSCRIPTS, "review": REVIEW_QUEUE, "pending_rows": PENDING_ROWS, "disclosures": DISCLOSURES, "daily": DAILY_LIMIT,
             "inflight": INFLIGHT, "autosend": AUTOSEND, "bridge_ledger": BRIDGE_LEDGER, "futa_pending": FUTA_PENDING, "aliases": IDENTITY_ALIASES, "ledger_index": LEDGER_INDEX,
-            "clarify_slots": CLARIFY_SLOTS, "outbox": OUTBOX, "ack_sessions": ACK_SESSIONS}
+            "clarify_slots": CLARIFY_SLOTS, "outbox": OUTBOX, "ack_sessions": ACK_SESSIONS, "core_sessions": CORE_SESSIONS}
 
 
 def _record_alias(sender, sender_lid):
