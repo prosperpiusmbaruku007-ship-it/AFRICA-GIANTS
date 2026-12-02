@@ -23,6 +23,11 @@ _SUPPORTED_TERMS = (
     r"mshahara", r"mishahara", r"mshahra", r"mfanyakazi", r"wafanyakazi", r"wafanyakayi", r"wafanyikazi", r"mwajiri", r"ajira", r"mkataba", r"likizo", r"notisi", r"fidia", r"faini", r"ada", r"risiti",
     # 2026-12-02 (founder): WITHHOLDING is in scope (rent, services, dividends, professional fees have locked facts). Specific terms, with spelling variants; never added to GENERIC_TAX_WORDS.
     r"zuio", r"with\s?-?holding", r"with?hold(?:ing)?", r"wht",
+    # 2026-12-02 (founder): multi-word SPECIFIC terms, each owned by a CONFIRMED locked fact; never a bare generic word ("kibali", "kupinga", "rufaa" alone stay out).
+    #   commissioner_objection_deadline: pingamizi | trab_appeal_two_steps: rufaa, TRAB | permit_class_c_categories: Class C permit (daraja/class, ukaazi/makazi spellings) | minimum_turnover_tax: AMT
+    r"pingamizi\s+la\s+kodi", r"pingamizi\s+kwa\s+kamishna", r"rufaa\s+ya\s+kodi", r"trab", r"bodi\s+ya\s+rufaa\s+za\s+kodi",
+    r"kibali\s+cha\s+(?:ukaazi|makazi)\s+(?:daraja|class)\s+c", r"class\s+c\s+(?:residence\s+)?permit",
+    r"alternative\s+minimum\s+tax", r"amt",
     r"mauzo", r"faida", r"return", r"employees?", r"payroll", r"salary", r"wages?", r"tax", r"levy", r"registration", r"invoice", r"turnover", r"gn\s*487a", r"gn\s*605a", r"kima\s+cha\s+chini",
 )
 _SUPPORTED = re.compile(r"\b(?:" + "|".join(_SUPPORTED_TERMS) + r")\b", re.IGNORECASE)

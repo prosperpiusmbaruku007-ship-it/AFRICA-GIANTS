@@ -187,10 +187,10 @@ def test_the_refusal_is_held_for_review_never_instant_sent():
 
 def test_the_full_and_narrow_term_sets_share_one_list_and_cannot_drift():
     allt, gen = set(policy._SUPPORTED_TERMS), set(policy.GENERIC_TAX_WORDS)
-    assert len(policy._SUPPORTED_TERMS) == 61 and len(allt) == 61  # 57 + 4 withholding terms (2026-12-02)
+    assert len(policy._SUPPORTED_TERMS) == 70 and len(allt) == 70  # 57 + 4 withholding + 9 confirmed-fact terms (2026-12-02)
     assert gen == {"kodi", "ushuru", "ada", "faini", "faida", "mauzo", "return", "risiti", "tax", "levy", "invoice", "turnover"} and gen <= allt
     narrow = [t for t in policy._SUPPORTED_TERMS if t not in gen]
-    assert len(narrow) == 49 and set(narrow) | gen == allt
+    assert len(narrow) == 58 and set(narrow) | gen == allt
 
 
 @pytest.mark.parametrize("text", [
@@ -301,3 +301,27 @@ def test_withholding_terms_are_specific_never_generic():
     assert not ({"zuio", "wht"} & policy.GENERIC_TAX_WORDS)
     for rx in ("zuio", "wht"):
         assert any(rx in t for t in policy._SUPPORTED_TERMS)
+
+
+# ---- founder 2026-12-02: specific terms for questions owned by a CONFIRMED locked fact (objection, appeal, Class C, AMT) ----
+OWNED = [
+    ("Mtu anawezaje kuwasilisha pingamizi la kodi kwa Kamishna?", "pingamizi la kodi"), ("Nataka kuweka pingamizi kwa Kamishna, ni siku ngapi?", "pingamizi kwa kamishna"),
+    ("Rufaa ya kodi inapelekwa wapi baada ya Kamishna kukataa?", "rufaa ya kodi"), ("TRAB ni nini na ninakata rufaa lini?", "trab"), ("Bodi ya rufaa za kodi ina hatua ngapi?", "bodi ya rufaa"),
+    ("Ada ya kibali cha makazi Class C Tanzania ni kiasi gani?", "kibali cha makazi class c"), ("Je, kibali cha ukaazi daraja C ni cha nani?", "daraja c"), ("Class C permit inamfaa mstaafu?", "class c permit"),
+    ("Kodi ya chini ya lazima (alternative minimum tax) Tanzania ni nini?", "alternative minimum tax"), ("AMT inamhusu nani?", "amt"),
+]
+
+
+@pytest.mark.parametrize("text,why", OWNED)
+def test_a_flagged_question_owned_by_a_confirmed_fact_proceeds(text, why):
+    assert policy.mentions_specific_term(text), why
+    d = _decide(text, is_out_of_scope=True, conf="high")
+    assert d["action"] == "answer" and d["why"] == "oos_flag_advisory:supported_term"
+
+
+@pytest.mark.parametrize("text", [
+    "Kibali cha kuchimba mchanga ni kiasi gani?", "Naweza kupinga faini ya trafiki?", "Rufaa ya mahakamani kwa kesi ya ardhi inaendaje?", "Kodi ya madini kwa mchimbaji mdogo ni kiasi gani?",
+    "Nataka kuhamia daraja la juu shuleni, ada ni ngapi?", "Ninahitaji kibali cha kujenga nyumba"])
+def test_the_new_terms_do_not_excuse_neighbouring_generic_wording(text):
+    assert not policy.mentions_specific_term(text)
+    assert _decide(text, is_out_of_scope=True, conf="high")["action"] == "oos"
