@@ -4,9 +4,9 @@
 The model here does CONVERSATION (understand a message into a JSON frame; phrase a reply from supplied facts). It is never a source of facts or numbers.
 Self-hosted only: weights come from Hugging Face ONCE into a Volume; no message text leaves Modal.
 
-Classes (one image, one L4 each, scale-to-zero, 10-minute idle):
+Classes (one image, one L4, scale-to-zero, 10-minute idle):
   CoreQwen   Qwen/Qwen3-14B-AWQ (Apache-2.0), vLLM, guided JSON
-  CoreGemma  google/gemma-3-12b-it (Gemma licence, gated), vLLM online fp8  -- comparison only (CP2)
+(CoreGemma, google/gemma-3-12b-it, was the CP2 comparison challenger. Removed 2026-12-02: nothing in production used it. History: 39216ab / the CP2 artifacts keep what it measured.)
 
 Callable: generate(messages, json_schema=None, max_tokens=512) -> {text, usage, latency_s, model}; health(); warm().
 NOTE: `.env()` must come before every add_local_* (R16).
@@ -19,7 +19,6 @@ import modal
 APP_NAME = os.environ.get("CHIKE_CORE_APP_NAME", "chike-core")
 BUILD = os.environ.get("CHIKE_BUILD", "dev")
 QWEN_ID = "Qwen/Qwen3-14B-AWQ"
-GEMMA_ID = "google/gemma-3-12b-it"
 VLLM_VERSION = "0.10.1.1"
 
 app = modal.App(APP_NAME)
@@ -180,17 +179,6 @@ class CoreQwen(_Core):
         except Exception:                                                       # noqa: BLE001
             pass
         self.SLEEP = False                                                      # the fallback engine is a plain one
-        self._load()
-
-
-@app.cls(image=image, gpu="L4", volumes={WEIGHTS_DIR: weights}, secrets=secrets, scaledown_window=600, timeout=1800)
-class CoreGemma(_Core):
-    MODEL_ID = GEMMA_ID
-    QUANT = "fp8"
-    MAX_LEN = 6144
-
-    @modal.enter()
-    def load(self):
         self._load()
 
 

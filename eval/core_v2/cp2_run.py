@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """CP2: UNDERSTAND-only head-to-head on a stratified 60-conversation subset of the conversation suite (synthetic; no participant text).
-usage: python eval/core_v2/cp2_run.py <app> [CoreQwen CoreGemma ...]
+usage: python eval/core_v2/cp2_run.py <app> [CoreQwen ...]   (CoreGemma was removed from chike-core on 2026-12-02; the CP2 artifact keeps its measurement)
 Artifact eval/results/core_cp2.json is written after every model; a model already measured is resumed (measurements only; scores re-derived every run, R16 resume rule)."""
 import json, os, random, re, sys, time
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
