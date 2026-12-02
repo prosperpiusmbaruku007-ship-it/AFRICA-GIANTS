@@ -1,13 +1,13 @@
 {
  "harness": "cp4_run.py gate",
  "core": "chike-core-dev/CoreQwen",
- "git_head": "d686c12",
- "measured": "2026-12-02T16:40:02Z",
+ "git_head": "1247da2",
+ "measured": "2026-12-02T17:12:40Z",
  "counts": {
   "identical": 400
  },
  "understand_calls": 400,
- "batches": 26,
+ "batches": 25,
  "rows": [
   {
    "id": "eval_001",
@@ -5174,10 +5174,10 @@
    "v1_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
    "v2_path": "refusal",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
-   "v2_action": "answer",
+   "v2_action": "oos",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_canonical": "Kodi ya uagizaji wa simu za mkononi kutoka China ni asilimia ngapi?",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_canonical": null,
    "v2_frame": {
     "topic": "other",
     "task": "other",
@@ -5201,10 +5201,10 @@
    "v1_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
    "v2_path": "refusal",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
-   "v2_action": "answer",
+   "v2_action": "oos",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_canonical": "Niliuza ardhi yangu kwa faida — kodi ya mapato ya mtaji (capital gains tax) ni kiasi gani nalazima nilipe?",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_canonical": null,
    "v2_frame": {
     "topic": "other",
     "task": "other",
@@ -5282,10 +5282,10 @@
    "v1_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
    "v2_path": "refusal",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
-   "v2_action": "answer",
+   "v2_action": "oos",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_canonical": "Nilifanya faida kwa kununua na kuuza Bitcoin Tanzania — je, lazima nilipe kodi?",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_canonical": null,
    "v2_frame": {
     "topic": "other",
     "task": "other",

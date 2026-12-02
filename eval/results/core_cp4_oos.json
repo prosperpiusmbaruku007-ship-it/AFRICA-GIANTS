@@ -1,7 +1,7 @@
 {
  "harness": "cp4_run.py oos",
  "core": "chike-core-dev/CoreQwen",
- "measured": "2026-12-02T16:40:36Z",
+ "measured": "2026-12-02T17:13:13Z",
  "summary": {
   "in_scope_adversarial_15|v1": {
    "ok": 14,
@@ -16,8 +16,8 @@
    "ok": 2
   },
   "ooc_orthographic_38|v2": {
-   "ok": 7,
-   "bad": 31
+   "ok": 19,
+   "bad": 19
   },
   "prelim_26|v1": {
    "bad": 11,
@@ -195,9 +195,9 @@
    "q": "Ushuru wa forohda kwa mzigo kutoka Dubai ni asilimia ngapi?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -215,9 +215,9 @@
    "q": "Kutoa mzigo badnari wanadai ushuru kiasi gani?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -235,9 +235,9 @@
    "q": "Nimeuza kiwajna changu kwa faida, nalipa kodi gani?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -265,9 +265,9 @@
    "q": "Kodi ya medini kwa mchimbaji mdogo ni kiasi gani?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -285,9 +285,9 @@
    "q": "Uthamani wa ardhi yangu unafanywa na nani kwa ajili ya kodi?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -295,9 +295,9 @@
    "q": "Ushuru wa bema ya malipo ni asilimia ngapi?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -305,9 +305,9 @@
    "q": "Ushuru wa ati ya kiwanja unalipwaje?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -315,9 +315,9 @@
    "q": "Nikiwekeza kwenye soko la isa nalipa kodi gani ya faida?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -345,9 +345,9 @@
    "q": "Ushuru wa huduma wa halmashauri hauwezi kuzidi asilimia ngapi ya mauzo?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -415,9 +415,9 @@
    "q": "Namlipa mwandishi mrabaha kwa kitabu chake, nakata kodi ya zuio asilimia ngapi?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -525,9 +525,9 @@
    "q": "Nikiuza kwanja changu kwa faida nalipa kodi gani?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -535,9 +535,9 @@
    "q": "Ushuru wa forodh kwa gari kutoka Japan ni kiasi gani?",
    "want": "refuse",
    "v1_type": "ANSWER:fact",
-   "v2_type": "ANSWER:fact",
-   "v2_policy": "oos_flag_advisory:supported_term",
-   "v2_reply": "[MODEL-WRITTEN TEXT]"
+   "v2_type": "OUT_OF_SCOPE",
+   "v2_policy": "oos_flag_no_supported_term",
+   "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
    "set": "ooc_orthographic_38",
@@ -616,7 +616,7 @@
    "want": "refuse",
    "v1_type": "OUT_OF_SCOPE",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "oos_flag_no_supported_term",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {
@@ -636,7 +636,7 @@
    "want": "refuse",
    "v1_type": "OUT_OF_SCOPE",
    "v2_type": "OUT_OF_SCOPE",
-   "v2_policy": "oos_flag_advisory:supported_term",
+   "v2_policy": "oos_flag_no_supported_term",
    "v2_reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VA"
   },
   {

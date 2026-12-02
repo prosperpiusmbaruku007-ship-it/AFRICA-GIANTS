@@ -1,0 +1,47 @@
+{
+ "measured": "2026-12-02",
+ "populations": {
+  "suite_turns": {
+   "n": 455,
+   "generic_only": 9,
+   "router_owns_among_generic_only": 3,
+   "router_owns_any": 176
+  },
+  "gate_in_scope": {
+   "n": 384,
+   "generic_only": 3,
+   "router_owns_among_generic_only": 1,
+   "router_owns_any": 148
+  },
+  "gate_expected_refusals": {
+   "n": 16,
+   "generic_only": 6,
+   "router_owns_among_generic_only": 0,
+   "router_owns_any": 0
+  },
+  "training_out_of_corpus": {
+   "n": 152,
+   "generic_only": 61,
+   "router_owns_among_generic_only": 0,
+   "router_owns_any": 10
+  },
+  "training_in_scope": {
+   "n": 3764,
+   "generic_only": 270,
+   "router_owns_among_generic_only": 16,
+   "router_owns_any": 331
+  },
+  "oos_prelim_26_want_refuse": {
+   "n": 19,
+   "generic_only": 6,
+   "router_owns_among_generic_only": 0,
+   "router_owns_any": 1
+  },
+  "oos_orthographic_38": {
+   "n": 38,
+   "generic_only": 13,
+   "router_owns_among_generic_only": 0,
+   "router_owns_any": 5
+  }
+ }
+}
