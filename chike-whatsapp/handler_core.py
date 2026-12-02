@@ -122,6 +122,9 @@ class Settings:
 
     # CHIKE v2 (CORE_V2): the sender HASHES (never numbers) that are answered by the v2 conversational core. EMPTY = nobody (v1 for everyone). Fail closed: see parse_core_v2_senders.
     core_v2_senders: frozenset = frozenset()
+    # The sender HASHES whose fact-path answers are written by the v2 PHRASE step (Qwen, from retrieved facts only; chike/core_v2/phrase.py). A SEPARATE list from core_v2_senders on purpose (founder,
+    # 2026-12-02: "for my TEST SENDER only"): broadening v2 must never broaden the phrase step. Same fail-closed parse; empty = nobody. A sender here but not in core_v2_senders gets NO phrase (v2 gates it).
+    core_v2_phrase_senders: frozenset = frozenset()
 
     # A PROXY, not a measurement — neither Modal's response nor its Python API tells the
     # handler whether the container was cold. Warm p90 was 9.8s over 48 questions

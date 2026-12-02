@@ -285,6 +285,7 @@ def _settings():
         slow_ack_after_s=float(os.environ.get("SLOW_ACK_AFTER_S", "60")),
         instant_clarify=_core().parse_instant_clarify(os.environ.get("INSTANT_CLARIFY")),
         core_v2_senders=_core().parse_core_v2_senders(os.environ.get("CORE_V2_SENDERS")),
+        core_v2_phrase_senders=_core().parse_core_v2_senders(os.environ.get("CORE_V2_PHRASE_SENDERS")),      # a SEPARATE list: the phrase step never rides on v2 broadening
         cold_start_suspected_s=float(os.environ.get("COLD_START_SUSPECTED_S", "30")),
         send_attempts=int(os.environ.get("SEND_ATTEMPTS", "2")),
         sender_salt=os.environ.get("SENDER_SALT", ""),
@@ -435,6 +436,10 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
         _v2_on = bool((not retry_of) and core.core_v2_enabled_for(_sh, settings.core_v2_senders))
     except Exception:                                                    # noqa: BLE001
         _v2_on = False                                                   # fail closed: v1
+    try:
+        _phrase_on = bool(_v2_on and core.core_v2_enabled_for(_sh, settings.core_v2_phrase_senders))      # the PHRASE step: v2 AND on its own list
+    except Exception:                                                    # noqa: BLE001
+        _phrase_on = False                                               # fail closed: the existing v1-written answer
     if not retry_of and not _v2_on:
         try:
             _slot = CLARIFY_SLOTS.get(_sh)
@@ -457,7 +462,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
                 _raw_session = CORE_SESSIONS.get(_sh)
             except Exception:                                            # noqa: BLE001
                 _raw_session = None                                      # an unreadable memory is a fresh conversation
-            out = await ChikeModel().run_v2.remote.aio(message, _raw_session)
+            out = await ChikeModel().run_v2.remote.aio(message, _raw_session, _phrase_on)
             if isinstance(out, dict) and isinstance(out.get("session"), dict):
                 try:
                     CORE_SESSIONS.put(_sh, out["session"])
@@ -632,9 +637,11 @@ _PREWARM_TOUCH_KEY = "prewarm:last_touch"
 def _health_core_v2():
     """COUNTS of the v2 allowlist, PARSED by the handler's own rule (no hash, no number is ever reported); `listed: None` when it cannot be determined, which is different from 0 (= nobody on v2)."""
     try:
-        return _core().core_v2_allowlist_summary(os.environ.get("CORE_V2_SENDERS"))
+        out = dict(_core().core_v2_allowlist_summary(os.environ.get("CORE_V2_SENDERS")))
+        out["phrase"] = _core().core_v2_allowlist_summary(os.environ.get("CORE_V2_PHRASE_SENDERS"))        # the PHRASE step's own list, counts only
+        return out
     except Exception as e:                                           # noqa: BLE001
-        return {"listed": None, "rejected_entries": None, "env_present": bool(os.environ.get("CORE_V2_SENDERS", "").strip()), "error": f"{type(e).__name__}: {e}"}
+        return {"listed": None, "rejected_entries": None, "env_present": bool(os.environ.get("CORE_V2_SENDERS", "").strip()), "phrase": {"listed": None, "rejected_entries": None, "env_present": bool(os.environ.get("CORE_V2_PHRASE_SENDERS", "").strip())}, "error": f"{type(e).__name__}: {e}"}
 
 
 def _health_instant_clarify():

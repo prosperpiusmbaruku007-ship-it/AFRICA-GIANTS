@@ -405,6 +405,11 @@ class ChikeModel:
         print('[coldstart] ' + json.dumps(self._coldstart))
 
     def retrieve_facts(self, question: str, top_k: int = 3) -> list:
+        """The fact TEXTS, exactly as before (v1 and the engines use this). Delegates to retrieve_scored, so the ranking and the fail-loud behaviour are ONE implementation."""
+        return [t for t, _s in self.retrieve_scored(question, top_k)]
+
+    def retrieve_scored(self, question: str, top_k: int = 3) -> list:
+        """[(fact text, cosine score)] best first. Added 2026-12-02 for the v2 PHRASE step's similarity floor: the scores were computed and only PRINTED before."""
         import numpy as np
         # The startup contract above guarantees a validated, non-empty index, so this can only
         # be reached if something mutated it after boot. Raise rather than return [] — the
@@ -437,7 +442,7 @@ class ChikeModel:
             top_indices = np.argsort(scores)[-top_k:][::-1]
             for i, idx in enumerate(top_indices):
                 print(f'[RAG] rank {i+1} score={scores[idx]:.3f}: {self.fact_texts[idx][:80]}')
-            return [self.fact_texts[i] for i in top_indices]
+            return [(self.fact_texts[i], float(scores[i])) for i in top_indices]
         except Exception as e:
             # ⛔ THE SECOND SILENT-[] PATH, closed in the same pass (2026-08-24). This used to
             # `print(...); return []`, so ANY runtime fault — a failed embedder download, an
@@ -630,7 +635,12 @@ class ChikeModel:
         )
 
     @modal.method()
-    def run_v2(self, message: str, session: dict = None) -> dict:
+    def scored_facts(self, question: str, top_k: int = 4) -> list:
+        """CALIBRATION/measurement only: [(fact text, cosine score)] for a question, from the SERVED index. Sends nothing, writes nothing."""
+        return self.retrieve_scored(question, top_k)
+
+    @modal.method()
+    def run_v2(self, message: str, session: dict = None, phrase: bool = False, phrase_min_score: float = None) -> dict:
         """CHIKE v2 entry point (CORE_V2, test senders only; the handler decides who). Same return contract as `run` plus `session`, `frame`, `v2`.
         The model (chike-core) understands; THIS container's engines, fixed statements and fact retrieval answer; the checker has the last word. On any core failure the result is
         {'fallback_v1': True, ...} and the handler answers with `run` instead (never silence)."""
@@ -662,8 +672,12 @@ class ChikeModel:
             def retrieve(self_, q):
                 return [str(f) for f in retrieve(q)]
 
+            def retrieve_scored(self_, q):
+                return [(str(t), float(s)) for t, s in self.retrieve_scored(q, 4)]
+
+        # THE PHRASE STEP (founder, 2026-12-02) runs ONLY when the CALLER asks (`phrase=True`: the handler passes it for senders on CORE_V2_PHRASE_SENDERS and nobody else) or the legacy env flag is on.
         out = v2pipe.handle(message, session, core=ModalCore(), answerer=_Answerer(), now=_t.time(),
-                            phrase_enabled=os.environ.get('CORE_V2_PHRASE', '0') == '1')
+                            phrase_enabled=bool(phrase) or os.environ.get('CORE_V2_PHRASE', '0') == '1', phrase_min_score=phrase_min_score)
         print(f"[chike/v2] path={out.get('path')} action={out.get('action')} fallback={out.get('fallback_v1', False)} policy={(out.get('v2') or {}).get('policy')}")
         return out
 
