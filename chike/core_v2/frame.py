@@ -97,6 +97,7 @@ FEWSHOT = [
     ([("user", "PAYE ya mshahara wa 950000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "kwa nini iko hivyo?", _f("paye", "compute", _slots(salary_one_employee=950000), fu=True)),
     ([("user", "PAYE ya mshahara wa 950000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "na ya NSSF je?", _f("nssf", "compute", _slots(salary_one_employee=950000), fu=True)),
     ([("user", "PAYE ya mshahara wa 950000 ni ngapi?"), ("assistant", ANSWER_PLACEHOLDER)], "vipi hiyo nyingine?", _f("paye", "compute", _slots(salary_one_employee=950000), fu=True)),
+    ([("user", "Nina wafanyakazi 12, SDL inanihusu?"), ("assistant", ANSWER_PLACEHOLDER)], "na ile ya NSSF je?", _f("nssf", "rate", _slots(), fu=True)),   # no salary stated anywhere: a RATE question, not a computation
     ([], "safi sana, nimeelewa", _f("other", "other", _slots(), st=True)),
 ]
 
