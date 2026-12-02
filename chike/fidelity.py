@@ -630,6 +630,45 @@ def body_states_wrong_levy_rate(body: str) -> bool:
     return False
 
 
+# ---- D-FIDELITY-6, FACT-PATH FORM (2026-12-03, founder decision 3: run the constant guards on ALL answer paths) -------------------------------------------------------------------------------------------------
+# The compute-path guard above was deliberately NOT applied to the fact path ("a fact body cannot simply be blanked ... needs replacement copy"). Priced on 2026-12-03 over 8,000+ stored texts
+# (eval/results/price_all_paths_guards_2026_12_03.json) the UNNARROWED rule flags 67 of 3,928 training outputs and 4 of 400 gate replies, and most are CORRECT: a denial with the negation AFTER the figure
+# ("Hapana. Kiwango cha WCF ni asilimia 0.5 ... Asilimia 3.5 ingekuwa tofauti"), a PENALTY percentage attributed to a levy ("faini ya asilimia 2.5" on PAYE), a WCF disability percentage ("ulemavu wa kudumu wa asilimia 100").
+# R25. (1) Defect: a rate stated for the levy the user ASKED the rate of that is not one the statute gives it (v2 eval_337: "Kiwango cha mchango wa NSSF ni asilimia 3.5 kwa mfanyakazi"). (2) What correct output could it damage:
+# a denial or a hypothetical ("si", "hapana", "ingekuwa", "tofauti"), a penalty / interest / compensation sentence, a levy the question did not name or ask the rate of: all excluded BEFORE a rate is judged. It acts only on
+# the levies the CALLER passes (the question's explicit levies, and only when the question asks a rate), so a body discussing five levies is judged on the one asked about.
+_FACT_RATE_EXCLUDE = re.compile(r"(?<![a-z])(?:si|siyo|sio|not|hapana|hakuna|wala|ingekuwa|tofauti|isipokuwa|badala)(?![a-z])|adhabu|faini|riba|penalt|interest|fidia|compensation|mafao|ulemavu|bendi|kosa\s+la"
+                                r"|kutoka|ilikuwa|kilikuwa|ilibadil|kilibadil|kilishush|kilipunguz|kilirekebish|zamani|awali|changed|previous|formerly|(?<![a-z])ikiwa(?![a-z])|(?<![a-z])kama(?![a-z])|(?<![a-z])if(?![a-z])|endapo", re.IGNORECASE)
+
+
+_FACT_RATE_LEVY_Q = re.compile(r"(?<![a-z])(sdl|nssf|wcf)(?![a-z]|\.go\.tz)", re.IGNORECASE)
+_FACT_RATE_CUE_Q = re.compile(r"kiwango|asilimia|%|\brate\b|percent|ngapi|kiasi\s+gani", re.IGNORECASE)
+
+
+def asked_rate_levies(question: str):
+    """The levies (sdl / nssf / wcf) the QUESTION names, when it also carries a rate cue (kiwango / asilimia / % / ngapi ...). [] otherwise. Looser than routing.asks_rate on purpose: that predicate missed "Kiwango cha mchango wa
+    NSSF ni asilimia 3.5, au ni 0.5?" (the v2 eval_337 specimen) and a guard whose gate never opens is an inert control (R26). Pure."""
+    if not question or not _FACT_RATE_CUE_Q.search(question):
+        return []
+    return list(dict.fromkeys(m.group(1).lower() for m in _FACT_RATE_LEVY_Q.finditer(question)))
+
+
+def fact_path_wrong_levy_rate(body: str, asked_levies):
+    """[(levy, Decimal rate)] -- a rate the body attaches to a levy the question ASKED the rate of, that the statute does not give it, in a clause with no denial / penalty / compensation vocabulary. Pure."""
+    out = []
+    asked = set(asked_levies or ())
+    if not body or not asked:
+        return out
+    for s in _D29_SENT.split(body):
+        if not s or not s.strip() or _FACT_RATE_EXCLUDE.search(s):
+            continue
+        for levy, rate in attributed_levy_rates(s):
+            allowed = _LEVY_RATES.get(levy)
+            if levy in asked and allowed is not None and rate not in allowed:
+                out.append((levy, rate))
+    return out
+
+
 # ---------------------------------------------------------------------------
 # GUARD A — the answer contradicts a headcount the USER STATED (2026-08-14)
 # ---------------------------------------------------------------------------
@@ -2199,6 +2238,10 @@ def nssf_contributions_tied_to_age_60(question: str, body: str):
 _D29_NSSF = re.compile(r"(?<![a-z])nssf(?![a-z]|\.go\.tz)", re.IGNORECASE)
 _D29_LEVY = re.compile(r"(?<![a-z])(?:nssf|sdl|paye|wcf|vat|wht|osha|nhif)(?![a-z]|\.go\.tz)|tozo\s+la\s+mafunzo", re.IGNORECASE)
 _D29_SEVEN = re.compile(r"(?:siku|tarehe)\s+(?:ya\s+)?(?:7|saba)(?![0-9])|(?<![0-9])7(?:th)?\s+days?(?![a-z])|seven\s+days|(?:by|on)\s+the\s+7th|(?:ndani\s+ya|kufikia|ifikapo|kabla\s+ya)\s+(?:siku\s+)?(?:ya\s+)?7(?![0-9])", re.IGNORECASE)
+# 2026-12-03 (founder, decision 3): the SUPERSEDED day. "NSSF inalipwa ifikapo tarehe 10" was the stale value that `nssf_payment_deadline` was corrected away from (its wrong_patterns, and index row 63 served it for five weeks); a fact-path reply
+# stating it must be caught like the 7th. Same shape, same exclusions (a clause that also states the one-month deadline, or denies the tie, is left alone; the deadline attaches to the levy LIST before it). Not the 20th: the 20th is the NSSF
+# contribution RETURN date (eval_102's gold) and is correct in that role, so a day-20 rule would flag correct answers.
+_D29_TEN = re.compile(r"(?:siku|tarehe)\s+(?:ya\s+)?(?:10|kumi)(?![0-9])|(?<![0-9])10(?:th)?\s+days?(?![a-z])|ten\s+days|(?:by|on)\s+the\s+10th|(?:ndani\s+ya|kufikia|ifikapo|kabla\s+ya)\s+(?:siku\s+)?(?:ya\s+)?10(?![0-9])", re.IGNORECASE)
 _D29_MONTH = re.compile(r"mwezi\s+mmoja|one\s+month|calendar\s+month|siku\s+30(?![0-9])|30\s+days", re.IGNORECASE)
 _D29_NEG = re.compile(r"(?<![a-z])(?:si|siyo|sio|not|wala|tofauti)(?![a-z])", re.IGNORECASE)
 _D29_ANAPHOR = re.compile(r"zote\s+mbili|(?<![a-z])zote(?![a-z])|hizi\s+zote|(?<![a-z])both(?![a-z])|all\s+(?:three|of\s+them)", re.IGNORECASE)
@@ -2220,7 +2263,12 @@ def _d29_list_for_deadline(clause, m7):
     return after.group(0) if after else ""
 
 
-def nssf_deadline_misstated(question: str, body: str):
+# the FACT-PATH form needs the clause to be about a DEADLINE or a PAYMENT, not merely to contain "siku 7": priced 2026-12-03, a pension reply ("mshahara wa msingi wa siku 7 kwa kila mwaka") was the one false positive. The
+# compute-path caller keeps the original behaviour (require_cue=False), so every compute-path test is unchanged.
+_D29_CUE = re.compile(r"lipa|lipw|lipi|wasilish|pelek|tuma|deadline|tarehe\s+ya\s+mwisho|muda\s+wa|due|remit|pay|submit|file|ifikapo|kufikia|kabla\s+ya|ndani\s+ya|(?:by|on)\s+the", re.IGNORECASE)
+
+
+def nssf_deadline_misstated(question: str, body: str, require_cue: bool = False):
     """[clause] stating that NSSF is due by the 7th / within 7 days: NSSF is in the levy list the 7th attaches to, or the sentence says 'zote mbili' / 'both' (no levy named) directly after a sentence naming NSSF. A clause that also states a one-month
     deadline, or denies the tie, is left alone. Pure."""
     if not body or not _D29_NSSF.search(body):
@@ -2230,8 +2278,8 @@ def nssf_deadline_misstated(question: str, body: str):
         if not s or not s.strip():
             continue
         for clause in _D29_CLAUSE.split(s):
-            m7 = _D29_SEVEN.search(clause) if clause else None
-            if not m7 or _D29_NEG.search(clause) or _D29_MONTH.search(clause):
+            m7 = (_D29_SEVEN.search(clause) or _D29_TEN.search(clause)) if clause else None      # m7 = the wrong day found (7th, or since 2026-12-03 the 10th)
+            if not m7 or _D29_NEG.search(clause) or _D29_MONTH.search(clause) or (require_cue and not _D29_CUE.search(clause)):
                 continue
             lst = _d29_list_for_deadline(clause, m7)
             if lst and _D29_NSSF.search(lst):
@@ -2438,7 +2486,7 @@ def body_contradicts_d16(question: str, body: str):
     out += [("sdl_applies_at_threshold", s) for s in sdl_denied_above_threshold(question, body)]   # D-FIDELITY-25
     out += [("sdl_scope_by_premises", s) for s in sdl_scope_by_premises(question, body)]   # D-FIDELITY-27
     out += [("nssf_contributions_age_60", s) for s in nssf_contributions_tied_to_age_60(question, body)]   # D-FIDELITY-28
-    out += [("nssf_payment_deadline", s) for s in nssf_deadline_misstated(question, body)]   # D-FIDELITY-29
+    out += [("nssf_payment_deadline", s) for s in nssf_deadline_misstated(question, body, require_cue=True)]   # D-FIDELITY-29 (the fact path; the 10th added and the deadline-cue requirement added 2026-12-03: a pension reply "siku 7 kwa kila mwaka" was a false positive here)
     out += [("medicines_zero_rated", s) for s in medicines_called_zero_rated(question, body)]   # D-FIDELITY-32 (WIRED 2026-11-24 after pricing: 0 gold flags, 0 index flags)
     out += [("medicines_taxed", s) for s in medicines_taxed_at_standard_rate(question, body)]   # D-FIDELITY-33 (2026-11-25): medicines at 18% / a VAT amount on a medicines amount
     out += [("foreign_15pct", s) for s in foreign_status_tied_to_15pct(question, body)]   # D-FIDELITY-34 (2026-11-25, interim): a foreign / expatriate status tied to the 15% rate

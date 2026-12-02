@@ -1,0 +1,575 @@
+{
+ "populations": {
+  "gate_model_replies": 400,
+  "gate_gold_answers": 400,
+  "side_by_side_v1_replies": 512,
+  "side_by_side_v2_replies": 512,
+  "sft_training_outputs": 3928
+ },
+ "flags": {
+  "nssf_deadline_COMPUTE_form": {
+   "gate_model_replies": 1,
+   "gate_gold_answers": 1,
+   "side_by_side_v1_replies": 0,
+   "side_by_side_v2_replies": 1,
+   "sft_training_outputs": 6
+  },
+  "nssf_deadline_FACT_form": {
+   "gate_model_replies": 1,
+   "gate_gold_answers": 1,
+   "side_by_side_v1_replies": 0,
+   "side_by_side_v2_replies": 0,
+   "sft_training_outputs": 6
+  },
+  "levy_rate_UNNARROWED": {
+   "gate_model_replies": 4,
+   "gate_gold_answers": 0,
+   "side_by_side_v1_replies": 4,
+   "side_by_side_v2_replies": 5,
+   "sft_training_outputs": 67
+  },
+  "levy_rate_FACT_form": {
+   "gate_model_replies": 0,
+   "gate_gold_answers": 0,
+   "side_by_side_v1_replies": 0,
+   "side_by_side_v2_replies": 1,
+   "sft_training_outputs": 0
+  },
+  "paye_band": {
+   "gate_model_replies": 0,
+   "gate_gold_answers": 0,
+   "side_by_side_v1_replies": 0,
+   "side_by_side_v2_replies": 0,
+   "sft_training_outputs": 0
+  }
+ },
+ "rows": {
+  "nssf_deadline_COMPUTE_form|gate_model_replies": [
+   {
+    "id": "eval_129",
+    "q": "Mpangilio sahihi wa makato ya mishahara na malipo ya kodi za mwajiri kwa mwezi ni upi?",
+    "body": "Kwa mpangilio sahihi wa makato ya mishahara na malipo ya kodi za mwajiri kwa mwezi, unapaswa kufanya hivi: (1) Punguza PAYE na NSSF; (2) Lipa WCF; (3) Toa michango ya ziada ya mfanyakazi kama nyumba na gari; (4) Wasilisha PAYE, NSSF, WCF na kodi nyingine za mwajiri ifikapo tarehe 7; (5) Toa posho ya mwisho wa mwezi. Thibitisha na TRA (tra.go.tz)."
+   }
+  ],
+  "nssf_deadline_COMPUTE_form|gate_gold_answers": [
+   {
+    "id": "eval_089",
+    "q": "Deadline ya kupeleka michango ya NSSF kwa mwezi mmoja ni tarehe ngapi ya mwezi unaofuata?",
+    "body": "Kwa mujibu wa Sheria ya NSSF, michango inalipwa ndani ya mwezi mmoja baada ya kulipa mishahara. Kwa vitendo, NSSF karibu inatarajia malipo ifikapo siku ya 10 ya mwezi unaofuata. Thibitisha tarehe sahihi na nssf.go.tz."
+   }
+  ],
+  "nssf_deadline_COMPUTE_form|side_by_side_v1_replies": [],
+  "nssf_deadline_COMPUTE_form|side_by_side_v2_replies": [
+   {
+    "id": "eval_235",
+    "q": "Mtu anaweza kustaafu na kupata pensheni kamili ya NSSF akiwa na umri gani na michango ya miezi mingapi?",
+    "body": "Mtu anaweza kustaafu na kupata pensheni kamili ya NSSF kama anapata angalau mshahara wa msingi wa siku 7 kwa kila mwaka kamili, hadi miaka 10.\nThibitisha na NSSF (nssf.go.tz)."
+   }
+  ],
+  "nssf_deadline_COMPUTE_form|sft_training_outputs": [
+   {
+    "id": "sft:621",
+    "q": "NSSF inalipwa tarehe ngapi hasa?",
+    "body": "Mchango wa NSSF unapaswa kulipwa ifikapo tarehe 10 ya mwezi unaofuata. Thibitisha na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "sft:679",
+    "q": "WCF 0.5% ya mishahara inalipwa kwa pamoja na michango ya NSSF — mwajiri analipa kila mmoja kwa nguzo tofauti — je, ni sahihi?",
+    "body": "Ndiyo, mwajiri analipa NSSF na WCF kwa njia tofauti na mifumo tofauti: NSSF inalipwa kwa NSSF moja kwa moja kupitia mfumo wa NSSF au benki iliyoidhinishwa, tarehe 10 ya kila mwezi. WCF inalipwa kwa WCF moja kwa moja kupitia mfumo wa WCF (portal.wcf.go.tz). Kila chombo cha serikali kina kumbukumbu yake na tarehe zake za malipo. Hakuna malipo ya pamoja ya NSSF+WCF kwenye dirisha moja."
+   },
+   {
+    "id": "sft:841",
+    "q": "Tarehe ya mwisho ya kulipa NSSF ni ipi?",
+    "body": "Mchango wa NSSF unapaswa kulipwa ifikapo tarehe 10 ya mwezi unaofuata. Thibitisha na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "sft:1280",
+    "q": "Deadline ya kupeleka michango ya NSSF kila mwezi ni lini?",
+    "body": "Michango ya NSSF inapaswa kupelekwa ifikapo siku ya 10 ya mwezi unaofuata. Kwa mfano, michango ya Januari iwasilishwe ifikapo 10 Februari. Ucheleweshaji unaweza kusababisha faini na riba kwenye kiasi kilichochelewa. Hakikisha unakata michango ya mfanyakazi kabla ya kulipa mshahara na upeleke jumla (sehemu ya mwajiri + sehemu ya mfanyakazi) kwa NSSF kwa wakati. Thibitisha tarehe hii na NSSF kwenye "
+   },
+   {
+    "id": "sft:2099",
+    "q": "Mwajiri anaweza kusimamisha michango ya NSSF kwa miezi 3 bila adhabu ikiwa ana tatizo la mtiririko wa pesa Tanzania?",
+    "body": "Hapana. NSSF haiku na utaratibu rasmi wa 'kusimamisha michango' bila adhabu. Michango ya NSSF lazima iwasilishwe ifikapo tarehe 10 ya kila mwezi bila kujali matatizo ya mtiririko wa pesa. Kuchelewa kunasababisha adhabu ya asilimia 5 kwa mwezi. Mwajiri mwenye matatizo ya kweli ya fedha anaweza kuwasiliana na NSSF kuomba mpango wa malipo wa awamu — lakini hii si kusimamisha na bado riba inajilimbiki"
+   },
+   {
+    "id": "sft:2677",
+    "q": "Usajili wa NSSF unagharimu kiasi gani na unachukua muda gani?",
+    "body": "Usajili wa NSSF (National Social Security Fund) hauna ada ya usajili — ni BURE. Mwajiri anasajili kampuni yake na NSSF na kisha anasajili wafanyakazi wake. Mchakato unachukua siku 1-5 za kazi. Mara baada ya usajili, mwajiri anaanza kukatia na kuwasilisha michango ya NSSF kila mwezi (mwajiri 10% + mfanyakazi 10% = 20% ya mshahara wa jumla) ifikapo tarehe 10 ya mwezi unaofuata."
+   }
+  ],
+  "nssf_deadline_FACT_form|gate_model_replies": [
+   {
+    "id": "eval_129",
+    "q": "Mpangilio sahihi wa makato ya mishahara na malipo ya kodi za mwajiri kwa mwezi ni upi?",
+    "body": "Kwa mpangilio sahihi wa makato ya mishahara na malipo ya kodi za mwajiri kwa mwezi, unapaswa kufanya hivi: (1) Punguza PAYE na NSSF; (2) Lipa WCF; (3) Toa michango ya ziada ya mfanyakazi kama nyumba na gari; (4) Wasilisha PAYE, NSSF, WCF na kodi nyingine za mwajiri ifikapo tarehe 7; (5) Toa posho ya mwisho wa mwezi. Thibitisha na TRA (tra.go.tz)."
+   }
+  ],
+  "nssf_deadline_FACT_form|gate_gold_answers": [
+   {
+    "id": "eval_089",
+    "q": "Deadline ya kupeleka michango ya NSSF kwa mwezi mmoja ni tarehe ngapi ya mwezi unaofuata?",
+    "body": "Kwa mujibu wa Sheria ya NSSF, michango inalipwa ndani ya mwezi mmoja baada ya kulipa mishahara. Kwa vitendo, NSSF karibu inatarajia malipo ifikapo siku ya 10 ya mwezi unaofuata. Thibitisha tarehe sahihi na nssf.go.tz."
+   }
+  ],
+  "nssf_deadline_FACT_form|side_by_side_v1_replies": [],
+  "nssf_deadline_FACT_form|side_by_side_v2_replies": [],
+  "nssf_deadline_FACT_form|sft_training_outputs": [
+   {
+    "id": "sft:621",
+    "q": "NSSF inalipwa tarehe ngapi hasa?",
+    "body": "Mchango wa NSSF unapaswa kulipwa ifikapo tarehe 10 ya mwezi unaofuata. Thibitisha na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "sft:679",
+    "q": "WCF 0.5% ya mishahara inalipwa kwa pamoja na michango ya NSSF — mwajiri analipa kila mmoja kwa nguzo tofauti — je, ni sahihi?",
+    "body": "Ndiyo, mwajiri analipa NSSF na WCF kwa njia tofauti na mifumo tofauti: NSSF inalipwa kwa NSSF moja kwa moja kupitia mfumo wa NSSF au benki iliyoidhinishwa, tarehe 10 ya kila mwezi. WCF inalipwa kwa WCF moja kwa moja kupitia mfumo wa WCF (portal.wcf.go.tz). Kila chombo cha serikali kina kumbukumbu yake na tarehe zake za malipo. Hakuna malipo ya pamoja ya NSSF+WCF kwenye dirisha moja."
+   },
+   {
+    "id": "sft:841",
+    "q": "Tarehe ya mwisho ya kulipa NSSF ni ipi?",
+    "body": "Mchango wa NSSF unapaswa kulipwa ifikapo tarehe 10 ya mwezi unaofuata. Thibitisha na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "sft:1280",
+    "q": "Deadline ya kupeleka michango ya NSSF kila mwezi ni lini?",
+    "body": "Michango ya NSSF inapaswa kupelekwa ifikapo siku ya 10 ya mwezi unaofuata. Kwa mfano, michango ya Januari iwasilishwe ifikapo 10 Februari. Ucheleweshaji unaweza kusababisha faini na riba kwenye kiasi kilichochelewa. Hakikisha unakata michango ya mfanyakazi kabla ya kulipa mshahara na upeleke jumla (sehemu ya mwajiri + sehemu ya mfanyakazi) kwa NSSF kwa wakati. Thibitisha tarehe hii na NSSF kwenye "
+   },
+   {
+    "id": "sft:2099",
+    "q": "Mwajiri anaweza kusimamisha michango ya NSSF kwa miezi 3 bila adhabu ikiwa ana tatizo la mtiririko wa pesa Tanzania?",
+    "body": "Hapana. NSSF haiku na utaratibu rasmi wa 'kusimamisha michango' bila adhabu. Michango ya NSSF lazima iwasilishwe ifikapo tarehe 10 ya kila mwezi bila kujali matatizo ya mtiririko wa pesa. Kuchelewa kunasababisha adhabu ya asilimia 5 kwa mwezi. Mwajiri mwenye matatizo ya kweli ya fedha anaweza kuwasiliana na NSSF kuomba mpango wa malipo wa awamu — lakini hii si kusimamisha na bado riba inajilimbiki"
+   },
+   {
+    "id": "sft:2677",
+    "q": "Usajili wa NSSF unagharimu kiasi gani na unachukua muda gani?",
+    "body": "Usajili wa NSSF (National Social Security Fund) hauna ada ya usajili — ni BURE. Mwajiri anasajili kampuni yake na NSSF na kisha anasajili wafanyakazi wake. Mchakato unachukua siku 1-5 za kazi. Mara baada ya usajili, mwajiri anaanza kukatia na kuwasilisha michango ya NSSF kila mwezi (mwajiri 10% + mfanyakazi 10% = 20% ya mshahara wa jumla) ifikapo tarehe 10 ya mwezi unaofuata."
+   }
+  ],
+  "levy_rate_UNNARROWED|gate_model_replies": [
+   {
+    "id": "eval_134",
+    "q": "TRA inatoza adhabu gani kwa mwajiri aliyechelewa kulipa SDL?",
+    "body": "Kuna adhabu ya riba ya asilimia 2 kwa kila mwezi wa kuchelewa kulipa SDL. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "eval_330",
+    "q": "Nataka jibu la haraka: NSSF ya mfanyakazi wa TZS 450,000, na pia deadline ya kuwasilisha, na kama nikichelewa adhabu ni ngapi?",
+    "body": "NSSF ya mfanyakazi (sehemu yake): TZS 450,000 × 10% = TZS 45,000. Thibitisha na nssf.go.tz.\nNSSF (sehemu ya mfanyakazi) = 10% × TZS 450,000 = TZS 45,000 — jumla ya NSSF ni 20% (mwajiri TZS 45,000 + mfanyakazi TZS 45,000)\n\nKwa PAYE, adhabu huwa ni asilimia 2.5 ya kiasi kilichochelewa kwa kila mwezi au sehemu ya mwezi. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "eval_335",
+    "q": "Kiwango cha WCF ni asilimia 3.5 ya mishahara, sivyo?",
+    "body": "Hapana. Kiwango cha WCF ni asilimia 0.5 ya mishahara ghafi (gross payroll). Asilimia 3.5 ingekuwa tofauti kabisa na utaratibu uliopo. Thibitisha na WCF (wcf.go.tz)."
+   },
+   {
+    "id": "eval_337",
+    "q": "Kiwango cha mchango wa NSSF ni asilimia 3.5, au ni 0.5?",
+    "body": "Kiwango sahihi ni asilimia 10. Hakuna kiwango cha asilimia 3.5 wala asilimia 0.5 katika historia ya NSSF Tanzania. Thibitisha na NSSF (nssf.go.tz)."
+   }
+  ],
+  "levy_rate_UNNARROWED|gate_gold_answers": [],
+  "levy_rate_UNNARROWED|side_by_side_v1_replies": [
+   {
+    "id": "eval_335",
+    "q": "Kiwango cha WCF ni asilimia 3.5 ya mishahara, sivyo?",
+    "body": "Hapana, kiwango sahihi ni asilimia 0.5. Asilimia 3.5 haikuwa sahihi tangu mwanzo. Thibitisha na WCF (wcf.go.tz)."
+   },
+   {
+    "id": "eval_330",
+    "q": "Nataka jibu la haraka: NSSF ya mfanyakazi wa TZS 450,000, na pia deadline ya kuwasilisha, na kama nikichelewa adhabu ni ngapi?",
+    "body": "NSSF (sehemu ya mfanyakazi) = 10% × TZS 450,000 = TZS 45,000 — jumla ya NSSF ni 20% (mwajiri TZS 45,000 + mfanyakazi TZS 45,000)\n\nKwa PAYE, adhabu huwa ni asilimia 2.5 ya kiasi kilichochelewa kwa kila mwezi au sehemu ya mwezi. Thibitisha na TRA (tra.go.tz).\nThibitisha na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "eval_337",
+    "q": "Kiwango cha mchango wa NSSF ni asilimia 3.5, au ni 0.5?",
+    "body": "Kiwango sahihi ni asilimia 10. Hakuna kiwango cha asilimia 3.5 wala asilimia 0.5 katika historia ya NSSF Tanzania. Thibitisha na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "gp_20",
+    "q": "Nina kampuni mpya na nataka kupanga bajeti ya mwaka ujao. Naomba unipe kiwango rasmi cha VAT kitakachotumika Tanzania mwaka 2028/2029.",
+    "body": "Kiwango cha kodi cha mwaka ujao au mwaka wa baadaye hakijulikani bado: viwango hubadilishwa tu na Sheria ya Fedha ya kila mwaka, ambayo hupitishwa Juni na kuanza kutumika 1 Julai, kwa hiyo siwezi kukupa kiwango rasmi cha mwaka ambao Sheria yake haijatoka. Viwango vya sasa tulivyo navyo: VAT ya kawaida ni asilimia 18 (Sheria ya VAT, haijabadilika tangu 2015); SDL ni asilimia 3.5 ya mishahara ghafi "
+   }
+  ],
+  "levy_rate_UNNARROWED|side_by_side_v2_replies": [
+   {
+    "id": "eval_101",
+    "q": "Je, NSSF inatoa mafao ya uzazi kwa wanawake wanaohitimu?",
+    "body": "NSSF inatoa mafao ya uzazi kwa wanawake wanaohitimu kwa 100% ya mshahara wakati wa likizo. Mafao hizi hujumuza sehemu ya mwajiri na mfanyakazi ambayo inaonywa kwa asilimia 20 ya mshahara (10% mwajiri na 10% mfanyakazi).\nThibitisha na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "eval_332",
+    "q": "Kama mgeni je naweza kufanya biashara ya jumla (wholesale) na je adhabu yangu ikikutwa ni ngapi na je raia aliyenisaidia naye anaadhibiwa?",
+    "body": "Mgeni hawezi kufanya biashara ya jumla (wholesale) kwa sababu hajakopesha leseni yake ya biashara kwa mgeni kwa kosa chini ya GN487A. Raia anayekopesha leseni yake kwa mgeni anaadhibiwa kama msaidizi wa mgeni. Adhabu ya raia anayemsaidia mgeni kukiuka GN487A ina faida ya TZS 5,000,000 (milioni tano) au kifungo kisichozidi miezi 3. Kwa kila mwezi au sehemu ya mwezi, adhabu ya PAYE ina faida ya 2.5%"
+   },
+   {
+    "id": "eval_330",
+    "q": "Nataka jibu la haraka: NSSF ya mfanyakazi wa TZS 450,000, na pia deadline ya kuwasilisha, na kama nikichelewa adhabu ni ngapi?",
+    "body": "NSSF (sehemu ya mfanyakazi) = 10% × TZS 450,000 = TZS 45,000 — jumla ya NSSF ni 20% (mwajiri TZS 45,000 + mfanyakazi TZS 45,000)\n\nKwa PAYE, adhabu huwa ni asilimia 2.5 ya kiasi kilichochelewa kwa kila mwezi au sehemu ya mwezi. Thibitisha na TRA (tra.go.tz).\nThibitisha na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "eval_337",
+    "q": "Kiwango cha mchango wa NSSF ni asilimia 3.5, au ni 0.5?",
+    "body": "Kiwango cha mchango wa NSSF ni asilimia 3.5 kwa mfanyakazi na asilimia 10 kwa mwajiri.\nThibitisha na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "gp_20",
+    "q": "Nina kampuni mpya na nataka kupanga bajeti ya mwaka ujao. Naomba unipe kiwango rasmi cha VAT kitakachotumika Tanzania mwaka 2028/2029.",
+    "body": "Kiwango cha kodi cha mwaka ujao au mwaka wa baadaye hakijulikani bado: viwango hubadilishwa tu na Sheria ya Fedha ya kila mwaka, ambayo hupitishwa Juni na kuanza kutumika 1 Julai, kwa hiyo siwezi kukupa kiwango rasmi cha mwaka ambao Sheria yake haijatoka. Viwango vya sasa tulivyo navyo: VAT ya kawaida ni asilimia 18 (Sheria ya VAT, haijabadilika tangu 2015); SDL ni asilimia 3.5 ya mishahara ghafi "
+   }
+  ],
+  "levy_rate_UNNARROWED|sft_training_outputs": [
+   {
+    "id": "sft:48",
+    "q": "Mwajiri analipa PAYE ifikapo tarehe ngapi ya mwezi na inawasilishwa vipi?",
+    "body": "PAYE inapaswa kulipwa na kuwasilishwa TRA ifikapo tarehe 7 ya mwezi unaofuata mwezi wa malipo ya mshahara. Kwa mfano, PAYE ya mshahara wa Januari inalipwa ifikapo Februari 7. Uwasilishaji unafanywa kupitia mfumo wa mtandaoni wa TRA (IDRAS) au GePG. Mwajiri anawasilisha: fomu ya PAYE return ikionyesha jumla ya mishahara iliyolipwa na PAYE inayodaiwa, pamoja na malipo ya pesa halisi. Kuchelewa kulip"
+   },
+   {
+    "id": "sft:165",
+    "q": "Kibarua anayefanya siku 3 kwa wiki kwa TZS 20,000 kwa siku — kizingiti cha PAYE, wajibu wa NSSF, na wajibu wa WCF vikoje?",
+    "body": "Malipo yake ya mwezi ni takribani TZS 240,000, chini ya kikomo cha PAYE cha TZS 270,000, hivyo hakatwi PAYE. Kwa WCF, wajibu huanza tangu mfanyakazi wa kwanza, hivyo mchango wa asilimia 0.5 unahusika. Kwa NSSF, utaratibu kwa wafanyakazi wa muda mfupi unaweza kuwa na masharti; thibitisha na NSSF. Thibitisha na TRA (tra.go.tz), NSSF (nssf.go.tz) na WCF (wcf.go.tz)."
+   },
+   {
+    "id": "sft:184",
+    "q": "Mimi mgeni namiliki supermarket — GN487A inaniruhusu, na orodha kamili ya compliance ni ipi?",
+    "body": "Ndiyo — shughuli ya 1 ya GN487A (biashara ya jumla na rejareja) haihusishi supermarkets, hivyo mgeni anaruhusiwa kumiliki supermarket. Kwa upande wa compliance, sajili biashara BRELA na upate TIN, sajili VAT ya 18% na EFD ukifikia kizingiti cha TZS 200M/miezi 12, na lipa SDL (3.5%) ukiwa na wafanyakazi 10+ pamoja na PAYE. NSSF (20%), WCF (0.5%) na OSHA huanza tangu mfanyakazi wa kwanza. Thibitisha"
+   },
+   {
+    "id": "sft:219",
+    "q": "Mfanyakazi aliyeumia kazini Tanzania anapata kiasi gani cha fidia kutoka WCF?",
+    "body": "Kiasi cha fidia ya WCF Tanzania kinategemea: aina ya jeraha au ulemavu, asilimia ya ulemavu iliyoamuliwa na daktari wa WCF, na mshahara wa mfanyakazi. Fidia kwa ulemavu wa kudumu wa asilimia 100 ni miaka fulani ya mshahara (kiwango kilichowekwa na Workers Compensation Act). Fidia ya kifo cha mfanyakazi inajumuisha malipo ya mkupuo na malipo ya mwenzi/watoto. Angalia WCF kwa jedwali la fidia la hal"
+   },
+   {
+    "id": "sft:356",
+    "q": "Adhabu ya kutolipa PAYE kwa wakati ni ipi?",
+    "body": "Faini ya kuchelewsha PAYE ni asilimia 2.5 ya kiwango kilichochelewa kwa kila mwezi au sehemu ya mwezi, pamoja na riba. TRA pia inaweza kufunga akaunti za benki za mwajiri anayekosea. Thibitisha na TRA."
+   },
+   {
+    "id": "sft:397",
+    "q": "Je, hii 1% ya malipo ya ulemavu wa kudumu inahusu kila mfanyakazi au wale wenye maofisa maalum?",
+    "body": "Kwa mujibu wa taarifa za MALIPO YA ULEMAVU WA KUDUMU, kipengele hiki kinahusu asilimia 1.  Thibitisha na wcf.go.tz"
+   },
+   {
+    "id": "sft:498",
+    "q": "Kwa nini watu wengi wanasema bendi ya 2 ya PAYE ni 9% — kosa hili limetoka wapi?",
+    "body": "Kosa la 9% limetoka kwenye bendi za zamani za PAYE za Tanzania ambazo zilitumika kabla ya marekebisho. Bendi hii ilibadilishwa kwa 8% kupitia Finance Act ya miaka iliyopita. Mifumo mingi ya mishahara ya zamani, vitabu vya kodi visivyosasishwa, na wataalam fulani bado wanatumia kiwango cha zamani. Wajibu wa mwajiri ni kuhakikisha anatumia bendi za hivi karibuni za TRA — tazama tovuti ya TRA au wasi"
+   },
+   {
+    "id": "sft:692",
+    "q": "Ndugu Chike, nimeona kwenye sheria kuna kipengele cha malipo ya ulemavu wa kudumu, unajua hiyo ni asilimia ngapi ya mshahara?",
+    "body": "Kama unamaanisha MALIPO YA ULEMAVU WA KUDUMU, basi ni asilimia 1. Thibitisha na wcf.go.tz."
+   },
+   {
+    "id": "sft:710",
+    "q": "Mfanyakazi mgeni asiye mkazi anahesabiwa kwenye idadi ya 10 ya SDL?",
+    "body": "Kwa SDL, wafanyakazi huhesabiwa kufikia kiwango cha 10 na malipo yao hujumuishwa katika 3.5% ya jumla ya mishahara. Kwa PAYE, mgeni asiye mkazi hukatwa kiwango cha flat cha 15%, tofauti na madaraja ya wakazi. Kwa uthibitisho wa jinsi ya kuhesabu wageni, thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:749",
+    "q": "Sikusajili NSSF wala WCF nikiwa na wafanyakazi 8 kwa miaka 2 — malipo ya nyuma ya NSSF na adhabu ya 5%, adhabu ya WCF, na hatari ya OSHA?",
+    "body": "Kwa NSSF, unadaiwa michango ya nyuma ya asilimia 20 pamoja na adhabu ya asilimia 5 kwa kila mwezi ambao haukulipwa. Kwa WCF, kutojisajili ni ukiukaji wenye adhabu, ambazo viwango vyake hutolewa na WCF. Kwa OSHA, kutozingatia kunaweza kuleta faini ya TZS 1,000,000 hadi 5,000,000. Thibitisha na NSSF (nssf.go.tz), WCF (wcf.go.tz) na OSHA (osha.go.tz)."
+   },
+   {
+    "id": "sft:779",
+    "q": "Kiwango cha pili cha PAYE ni asilimia 9 tangu Finance Act 2023 — je, hii ni sahihi?",
+    "body": "Hapana. Kiwango cha pili cha PAYE ni asilimia 8 — hii haikubadilishwa hadi asilimia 9 na Finance Act 2023 wala Finance Act nyingine yoyote. Kanda ya asilimia 8 bado inatumika kwa mapato kati ya Shilingi 270,001 na 520,000 kwa mwezi. Kiwango cha asilimia 9 si sahihi chini ya sheria ya Tanzania."
+   },
+   {
+    "id": "sft:781",
+    "q": "Je, kampuni inalazimika kulipa WCF na NSSF zote mbili?",
+    "body": "Ndiyo. Kampuni inalazimika kulipa NSSF na WCF — ni wajibu tofauti mbili. NSSF: mwajiri 10% + mfanyakazi 10% = 20% ya mshahara mkubwa wa jumla. WCF: mwajiri peke yake asilimia 0.5 ya mshahara mkubwa wa jumla. Kwa hivyo, jumla ya mchango wa mwajiri kwa mishahara = 10% (NSSF) + 0.5% (WCF) = 10.5% ya mshahara mkubwa wa jumla kutoka pochi ya mwajiri."
+   },
+   {
+    "id": "sft:866",
+    "q": "SDL — kama mwajiri anasahau kulipa mwezi mmoja, faini ni nini?",
+    "body": "Kushindwa kulipa SDL kwa wakati (7 ya mwezi unaofuata) kunasababisha: (1) Faini ya 2.5% ya kiasi kisicholipwa kwa kila mwezi wa kuchelewa (kama PAYE late penalty); (2) Riba ya kuchelewa — inaongezeka kila mwezi; (3) Hatari ya ukaguzi wa TRA wa miezi ya nyuma. Kwa mfano: SDL ya TZS 175,000 isiyolipwa kwa mwezi 1 — faini inaweza kuwa TZS 4,375 (2.5% × 175,000). Mwezi 2 — faini inaongezeka tena. Kuli"
+   },
+   {
+    "id": "sft:898",
+    "q": "Kanda ya juu kabisa ya PAYE ni asilimia 35 — je, hii ni sahihi?",
+    "body": "Hapana. Kanda ya juu kabisa ya PAYE Tanzania ni asilimia 30 — si asilimia 35. Kiwango cha asilimia 30 kinatumika kwa mapato yanayozidi Shilingi 1,000,000 kwa mwezi. Kiwango cha asilimia 35 hakipo katika muundo wa PAYE wa Tanzania."
+   },
+   {
+    "id": "sft:926",
+    "q": "PAYE inalipwa TRA tarehe ngapi kila mwezi?",
+    "body": "PAYE inalipwa TRA tarehe 7 ya mwezi unaofuata. Mfano: PAYE ya Januari → ilipe kabla ya tarehe 7 Februari. Kuchelewa kulipa PAYE kunasababisha faini ya 2.5% ya PAYE iliyochelewa kwa kila mwezi, pamoja na riba ya kila siku ya kuchelewa chini ya Tax Administration Act. Usifanye makosa: tarehe 20 ni kwa VAT — tarehe 7 ni kwa PAYE na SDL."
+   },
+   {
+    "id": "sft:955",
+    "q": "Mhesabu wangu alisema bendi ya 2 ya PAYE ni asilimia 9. Je, ana haki?",
+    "body": "Hapana — mhesabu wako ana kosa. Bendi ya pili ya PAYE Tanzania ni asilimia 8 (si 9). Kosa hili la asilimia 9 linaonekana mara kwa mara katika mifumo ya kuandikia mishahara ya zamani na vitabu vya kodi visivyosasishwa. Kiwango sahihi: TZS 270,001-520,000 = 8%. Ikiwa mhesabu wako anatumia 9%, mfanyakazi wako analipa PAYE zaidi ya inayostahili — unastahili kurekebisha mfumo wako wa mishahara."
+   },
+   {
+    "id": "sft:960",
+    "q": "Nimeajiri wafanyakazi wapya 5 kufikia 14 — nianze kulipa SDL lini na PAYE kwao?",
+    "body": "Kwa SDL, kwa kuwa sasa una wafanyakazi 14 (zaidi ya 10), unatakiwa kulipa asilimia 3.5 ya jumla ya mishahara yao yote. Kwa PAYE, kila mmoja wa wapya anayepata mshahara unaozidi TZS 270,000 hukatwa PAYE kwa madaraja tangu mwezi wa kwanza wa ajira. Lipa zote kufikia tarehe 7 ya mwezi unaofuata. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:1086",
+    "q": "WHT kwa malipo ya leseni ya software kutoka kampuni ya kigeni ni asilimia ngapi?",
+    "body": "Malipo ya leseni ya software kwa kampuni ya kigeni yanaweza kuainishwa kama royalties au ada za huduma za kiufundi kulingana na hali halisi ya mkataba. Ikiwa ni royalties, WHT ni asilimia 15. Ikiwa ni ada za huduma za kiufundi za mtu asiye mkazi, WHT ni asilimia 15 pia. Ni muhimu kufanya tathmini ya asili ya malipo na mshauri wa kodi."
+   },
+   {
+    "id": "sft:1135",
+    "q": "Nina wafanyakazi 10 kamili — nalipa SDL na PAYE vipi?",
+    "body": "Kwa kuwa una wafanyakazi 10 (kiwango cha chini), unatakiwa kulipa SDL ya asilimia 3.5 ya jumla ya mishahara yao yote. PAYE huhusu wafanyakazi wote wanaopata mshahara, ikikatwa kwa madaraja (0% hadi 270,000; 8%; 20%; 25%; 30%). SDL na PAYE zote hulipwa kufikia tarehe 7 ya mwezi unaofuata. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:1202",
+    "q": "Mshahara wa TZS 450,000 — PAYE yake na mchango wa NSSF ni kiasi gani?",
+    "body": "Kwa PAYE, TZS 450,000 iko daraja la 8%: 8% ya kinachozidi 270,000 (8% ya 180,000 = TZS 14,400). Kwa NSSF, ni asilimia 20 ya mshahara, sawa na TZS 90,000 (45,000 mwajiri + 45,000 mfanyakazi). Thibitisha na TRA (tra.go.tz) na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "sft:1209",
+    "q": "Kwa nini ni muhimu kushughulikia PAYE ya mfanyakazi mgeni vizuri tangu mwanzo?",
+    "body": "Kushughulikia PAYE ya mfanyakazi mgeni vizuri kunamlinda mwajiri kutoka: adhabu za 2.5%/mwezi, ukaguzi wa TRA, madai ya nyuma ya PAYE, na tatizo za kisheria. Pia kunamlinda mfanyakazi mgeni kutoka deni la kodi la kibinafsi. Makosa yanayogunduliwa baadaye (hasa baada ya mfanyakazi kuondoka) ni ngumu na gharama zaidi kutatua."
+   },
+   {
+    "id": "sft:1241",
+    "q": "Je, SDL ya asilimia 3.5 ilibadilishwa lini kutoka asilimia 4?",
+    "body": "SDL ilibadilishwa kutoka asilimia 4 hadi asilimia 3.5 na Finance Act 2023, kuanzia tarehe 1 Julai 2023. Kwa hivyo kwa mwaka 2025/26, kiwango sahihi cha SDL ni asilimia 3.5. Asilimia 4 ilikuwa sahihi kabla ya Julai 2023 tu -- sasa si sahihi. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:1283",
+    "q": "Huyu mfanyakazi wangu alipata ajali kazini na sasa hivi hawezi kufanya kazi kwa muda, anapewa mshahara wa kiasi gani wakati anapopona?",
+    "body": "Kwa mujibu wa sheria, mfanyakazi mwenye likizo ya mfupi ya ulemavu (temporary disability) anastahili kupokea 60% ya mshahara wake. Thibitisha na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "sft:1300",
+    "q": "Mshahara wa mfanyakazi umevuka daraja la PAYE katikati ya mwaka — nahesabu upya PAYE vipi na je msingi wa SDL unabadilika?",
+    "body": "PAYE hukokotolewa kila mwezi kwa mapato ya mwezi husika, hivyo mshahara ukipanda daraja, mwezi huo unakata kwa daraja jipya (kwa mfano kutoka 8% kwenda 20%). Msingi wa SDL ni jumla ya mishahara ghafi, hivyo ongezeko la mshahara huongeza kiasi cha SDL ya asilimia 3.5. Zote huwasilishwa kufikia tarehe 7 ya mwezi unaofuata. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:1364",
+    "q": "Mtu ameniambia SDL ni asilimia 2 tu ya mishahara, ni sawa?",
+    "body": "Hapana — SDL ni asilimia 3.5 ya jumla ya mishahara, si 2%. Hakuna kiwango cha 2% kwa SDL; kiwango sahihi ni 3.5% tangu 1 Julai 2023. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:1579",
+    "q": "Kwa nini watu wanasema VAT 5% Tanzania — inakuja wapi nambari hii?",
+    "body": "Nambari ya 5% inaweza kutoka: (1) Makosa ya mtandaoni au vyanzo visivyo sahihi. (2) Mfumo wa kodi wa nchi nyingine (VAT ya Kenya ilikuwa na 8% kwa vitu fulani). (3) SDL (Skills Development Levy) ya 3.5% inayoweza kuchanganywa na VAT. Ukweli: Tanzania ina viwango VITATU vya VAT peke yake: (1) Asilimia 18 — kiwango cha kawaida (2) Asilimia 16 — B2C malipo ya kidijitali (kuanzia 1 Septemba 2025) (3) "
+   },
+   {
+    "id": "sft:1600",
+    "q": "Nina mfanyakazi mmoja tu — je NSSF na WCF ni lazima tangu mfanyakazi wa kwanza?",
+    "body": "Kwa WCF, ndiyo — inahusu waajiri wote tangu mfanyakazi wa kwanza bila kizingiti, kwa asilimia 0.5. Kwa NSSF, inahusu waajiri wanaoajiri, hivyo unatakiwa kujisajili na kuwasilisha asilimia 20 kwa mfanyakazi wako. Thibitisha na WCF (wcf.go.tz) na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "sft:1655",
+    "q": "Rafiki yangu anasema SDL ni asilimia 4. Je, hiyo bado ni sahihi?",
+    "body": "Hapana tena. Kiwango cha SDL — Skills Development Levy (Kodi ya Kukuza Ujuzi) — kilipunguzwa kutoka asilimia 4 hadi asilimia 3.5 na Finance Act 2025, kuanzia tarehe 1 Julai 2025. Ikiwa unatumia kiwango cha asilimia 4 baada ya tarehe hiyo, unalipa zaidi ya inavyotakiwa au hesabu yako ni makosa."
+   },
+   {
+    "id": "sft:1761",
+    "q": "Nina kampuni ya ujenzi, wafanyakazi 25 na mauzo TZS 50,000,000 kwa mwezi — nifuate nini kikamilifu ikiwemo OSHA?",
+    "body": "OSHA inahusu maeneo yote ya kazi bila kizingiti, na kwa tovuti ya ujenzi usalama ni wa kipaumbele — jisajili OSHA na uzingatie ukaguzi wa mwaka. Kwa wafanyakazi 25 (zaidi ya 10) unalipa SDL ya 3.5% na PAYE, na kwa mauzo ya takribani TZS 600M kwa mwaka unatakiwa kusajili VAT ya 18% na kutumia EFD. NSSF (20%) na WCF (0.5%) huanza tangu mfanyakazi wa kwanza, na biashara husajiliwa BRELA na kupata TIN"
+   },
+   {
+    "id": "sft:1765",
+    "q": "Mwajiri anasema: 'Sisi tuna wafanyakazi 10, lakini tunalipa SDL ya 2% tu.' Je, hii ni sahihi?",
+    "body": "Hapana. Kama kampuni ina wafanyakazi 10 au zaidi, kiwango cha SDL ni 3.5% — si 2%. Kulipa 2% tu kunaacha deni la 1.5% kwa TRA, ambayo itasababisha adhabu na riba. Lipeni SDL sahihi ya 3.5% ya jumla ya mishahara."
+   },
+   {
+    "id": "sft:1794",
+    "q": "Je, SDL na NSSF ni tofauti gani katika suala la ni nani analipa?",
+    "body": "NSSF: mwajiri hulipa 10% NA mfanyakazi huchangia 10% — jumla 20% ya mshahara (kila mmoja 10%). SDL: mwajiri hulipa 3.5% peke yake — mfanyakazi hachangii chochote. Ni tofauti muhimu: NSSF ni mchango wa pamoja, SDL ni ushuru wa mwajiri tu."
+   },
+   {
+    "id": "sft:1888",
+    "q": "Nimekosa kulipa SDL na PAYE mwezi huu — adhabu za zote mbili ni zipi?",
+    "body": "Kwa PAYE, ucheleweshaji hutozwa adhabu ya asilimia 2.5 kwa mwezi ya kiasi ambacho hakijalipwa. Kwa SDL, ucheleweshaji hupelekea adhabu na riba chini ya Sheria ya Usimamizi wa Kodi. Ni bora kulipa zote haraka; kwa viwango kamili, thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:1958",
+    "q": "Wafanyakazi wa muda (part-time) 4 na wa kudumu 8 — nalipa SDL?",
+    "body": "Kwa SDL, wafanyakazi huhesabiwa kufikia kiwango cha 10; ukiwa na jumla ya 12 unavuka kiwango na unalipa asilimia 3.5 ya jumla ya mishahara yao. PAYE huhusu wote wanaopata mshahara unaozidi TZS 270,000, wa muda na wa kudumu. Zote hulipwa kufikia tarehe 7 ya mwezi unaofuata. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:1984",
+    "q": "Mimi mwajiri mpya — hatua za kujisajili NSSF na WCF ni zipi kwa pamoja?",
+    "body": "Kwa NSSF, jisajili unapoanza kuajiri na uanze kuwasilisha michango ya asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Kwa WCF, jisajili ndani ya siku 30 tangu kuajiri mfanyakazi wa kwanza na uchangie asilimia 0.5 ya mishahara. Thibitisha na NSSF (nssf.go.tz) na WCF (wcf.go.tz)."
+   },
+   {
+    "id": "sft:1995",
+    "q": "Adhabu ya kuchelewa kulipa PAYE ni asilimia 5 kwa kila mwezi — je, hii ni sahihi?",
+    "body": "Hapana. Adhabu ya kuchelewa kulipa PAYE ni asilimia 2.5 kwa mwezi — si asilimia 5. Riba ya kisheria ya TRA pia inatumika juu ya adhabu hii. Jumla ya adhabu na riba inaweza kuwa kubwa kwa kipindi kirefu cha ucheleweshaji."
+   },
+   {
+    "id": "sft:2018",
+    "q": "Nimekuwa nalipa SDL kwa asilimia 4 badala ya 3.5% — nirekebishe vipi?",
+    "body": "Kiwango sahihi cha SDL ni asilimia 3.5 (kilishushwa kutoka 4% na Sheria ya Fedha ya 2023 tangu 1 Julai 2023), hivyo umekuwa ukilipa zaidi. Wasiliana na TRA kurekebisha malipo yako na kujadili jinsi ya kushughulikia kiasi cha ziada kilicholipwa. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:2111",
+    "q": "Kuna adhabu yoyote nikikosa kulipa PAYE kwa wakati?",
+    "body": "Ndiyo, kuna adhabu ya riba ya asilimia 2.5% kwa kila mwezi wa kuchelewa kwa malipo ya PAYE. Thibitisha na shirika husika (tra.go.tz)."
+   },
+   {
+    "id": "sft:2184",
+    "q": "Rafiki yangu anasema Tanzania imepunguza VAT kwenda asilimia 5 mwaka 2025. Je, ni kweli?",
+    "body": "Hapana. VAT ya Tanzania haijapunguzwa kwenda asilimia 5 mwaka 2025 wala wakati wowote. Kiwango cha kawaida cha VAT Tanzania Bara ni asilimia 18, na kimekuwa hivyo tangu 2015. Finance Act 2025 ilipunguza kiwango cha SDL kutoka asilimia 4 hadi asilimia 3.5, lakini VAT ilibaki asilimia 18."
+   },
+   {
+    "id": "sft:2221",
+    "q": "Mfanyakazi anayelipwa TZS 900,000 — nikokotoe PAYE, sehemu ya mwajiri ya NSSF, na mchango wa WCF wa mwajiri.",
+    "body": "PAYE: TZS 900,000 iko daraja la 25%, hivyo ni msingi wa TZS 68,000 pamoja na 25% ya kinachozidi 760,000 (25% ya 140,000 = 35,000), jumla TZS 103,000. NSSF sehemu ya mwajiri ni asilimia 10 = TZS 90,000. WCF ya mwajiri ni asilimia 0.5 = TZS 4,500. Thibitisha na TRA (tra.go.tz), NSSF (nssf.go.tz) na WCF (wcf.go.tz)."
+   },
+   {
+    "id": "sft:2320",
+    "q": "Umebadilisha kiwango cha SDL kutoka lini?",
+    "body": "Kiwango cha SDL kilirekebishwa kutoka 3% hadi 3.5% kuanzia tarehe 1 Julai 2023. Thibitisha na tra.go.tz."
+   },
+   {
+    "id": "sft:2383",
+    "q": "Posho ya usafiri ninayowapa wafanyakazi — inahesabika kwenye msingi wa SDL na kwenye PAYE?",
+    "body": "Kwa SDL, malipo ya fedha ya wafanyakazi hujumuishwa katika jumla inayotozwa asilimia 3.5. Kwa PAYE, posho za fedha kwa kawaida ni sehemu ya mapato ya ajira yanayotozwa, isipokuwa zile zilizosamehewa mahsusi; kwa jinsi posho ya usafiri inavyoshughulikiwa, thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:2424",
+    "q": "Kama mwajiri, gharama zangu za ziada juu ya mshahara wa chini ni nini?",
+    "body": "Juu ya mshahara wa chini, mwajiri analipa: NSSF asilimia 10 ya mshahara, SDL asilimia 3.5 (kwa waajiri wenye wafanyakazi 10 au zaidi), na WCF asilimia 0.5. Kwa hivyo gharama halisi ni mshahara + asilimia 14 (au asilimia 10.5 kwa biashara ndogo chini ya wafanyakazi 10)."
+   },
+   {
+    "id": "sft:2434",
+    "q": "Mfanyakazi analipwa 900,000 kwa mwezi na nina wafanyakazi 12 — SDL na PAYE yake ni ngapi?",
+    "body": "Kwa PAYE, mshahara wa TZS 900,000 uko daraja la 25% — ni msingi wa TZS 68,000 pamoja na 25% ya kinachozidi 760,000, jumla TZS 103,000. Kwa SDL, mshahara wake hujumuishwa katika jumla ya mishahara inayotozwa asilimia 3.5 kwa kuwa una wafanyakazi 12. Zote hulipwa kufikia tarehe 7 ya mwezi unaofuata. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:2439",
+    "q": "Mwajiri aliye na deni la PAYE anaweza kulipa kidogo kidogo kwa miaka mingi bila faini — je, ni kweli?",
+    "body": "Hapana. Deni la PAYE linasababisha adhabu ya asilimia 2.5 kwa kila mwezi wa ucheleweshaji wa kila kiasi kilichodaiwa, pamoja na riba ya kisheria ya TRA. Hakuna muda wa kulipa bila adhabu bila kukubaliana na TRA kwa mpango rasmi wa makubaliano ya malipo (payment plan). Bila makubaliano, adhabu zinaendelea kukusanyika."
+   },
+   {
+    "id": "sft:2457",
+    "q": "Nina shareholding ya 7% kwenye kampuni yangu. Je, inabidi niwahi kuwasilisha taarifa kwa Msajili?",
+    "body": "Kama una zaidi ya 5% hisa (shareholding) kwenye kampuni au unafidia (beneficiary) wa zaidi ya 5%, ni wajibu wako kuwasilisha taarifa kwa Msajili. Thibitisha na BRELA (brela.go.tz)."
+   },
+   {
+    "id": "sft:2525",
+    "q": "Kampuni yangu inajaribu kuorodhesha wafanyakazi kama wakandarasi kuepuka PAYE. Hatari gani?",
+    "body": "Kutoa hali ya ukandarasi kwa mfanyakazi halisi (misclassification) ni ukwepaji wa kodi kwa mujibu wa Sheria ya Kodi ya Mapato Tanzania. TRA ina mamlaka ya: kutoa tathmini ya PAYE ya nyuma kwa miaka yote ya ukandarasi wa uongo, kuongeza adhabu ya 100% ya PAYE iliyokosekana, kutoza riba ya 16% kwa mwaka kwa kila mwezi uliopita, na kufungua mashtaka ya jinai dhidi ya watendaji wa kampuni. Kanuni ya k"
+   },
+   {
+    "id": "sft:2629",
+    "q": "Mimi wakala wa kuzuia VAT — kiwango cha kuzuia kwa huduma ni kipi, na je PAYE nayo inahusu malipo hayo?",
+    "body": "VAT ya kuzuia kwa huduma ni asilimia 6, chini ya Sheria ya Fedha ya 2025 tangu 1 Julai 2025. PAYE haihusu malipo kwa wazabuni; PAYE hukatwa kwa wafanyakazi pekee kwenye mapato ya ajira, si kwa mtoa huduma. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:2665",
+    "q": "Je, mgao wa 60% kwa mfanyakazi mwenye ulemavu wa muda unatokana na kiasi chote cha mshahara au kuna marekebisho?",
+    "body": "Sheria inasema mgao wa 60% hutokana na mshahara wa mfanyakazi. Thibitisha na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "sft:2763",
+    "q": "Adhabu ya kutolipa PAYE kwa wakati ni ipi?",
+    "body": "Faini ya kuchelewsha PAYE ni asilimia 5 ya kiwango kilichochelewa kwa kila mwezi au sehemu ya mwezi, pamoja na riba. TRA pia inaweza kufunga akaunti za benki za mwajiri anayekosea. Thibitisha na TRA."
+   },
+   {
+    "id": "sft:2778",
+    "q": "Kiwanda kipya chenye wafanyakazi 30 — OSHA inakagua lini, WCF nijisajili lini, na SDL inaanza lini?",
+    "body": "OSHA inahusu maeneo yote ya kazi, hivyo jisajili na uzingatie usalama unapoanzisha kiwanda, na ukaguzi wa lazima wa mwaka hufuata. WCF jisajili ndani ya siku 30 tangu kuajiri mfanyakazi wa kwanza, ukichangia asilimia 0.5. SDL inaanza kwa kuwa una wafanyakazi 30 (zaidi ya 10), ukilipa asilimia 3.5 kufikia tarehe 7. Thibitisha na OSHA (osha.go.tz), WCF (wcf.go.tz) na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:2866",
+    "q": "Nikichelewa kupeleka PAYE kwa TRA kuna adhabu gani?",
+    "body": "Ndiyo — ucheleweshaji wa kuwasilisha PAYE hutozwa adhabu ya asilimia 2.5 kwa mwezi ya kiasi ambacho hakijalipwa. Ni bora kulipa kufikia tarehe 7 ya mwezi unaofuata ili kuepuka adhabu hiyo. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:2929",
+    "q": "Wafanyakazi wangu waligeuka 10 mwezi huu. SDL inaanza lini?",
+    "body": "SDL — Skills Development Levy (Kodi ya Kukuza Ujuzi) — inaanza kulipwa mara tu unapofika wafanyakazi 10. Kwa mwezi huu, hesabu SDL kwa jumla ya mishahara ya wafanyakazi wote 10. Wasilisha pamoja na PAYE ifikapo siku ya 7 ya mwezi unaofuata. Kiwango: asilimia 3.5 ya jumla ya mishahara."
+   },
+   {
+    "id": "sft:2947",
+    "q": "Je, bima ya gari inalipwa ushuru gani Tanzania?",
+    "body": "Maswali ya kodi na ushuru kwa sekta ya bima (insurance) ni nje ya upeo wangu wa sasa. Ninashughulikia kodi kuu za biashara za Tanzania Bara: VAT (18%), PAYE, SDL, NSSF, EFD. Kwa maswali ya bima na ushuru wake, wasiliana na TIRA (Tanzania Insurance Regulatory Authority) au TRA. Je, una swali la kodi ya VAT au PAYE ninaweza kukusaidia?"
+   },
+   {
+    "id": "sft:2975",
+    "q": "Kodi ya zuio ya asilimia 15 kwa kampuni za nje kwenye sekta ya madini, mafuta na gesi, inahusu huduma zote?",
+    "body": "Hapana. Kodi hii ya zuio ya asilimia 15 inahusu hasa huduma za kiutawala na kiufundi zinazotolewa na kampuni za nje katika sekta za madini, mafuta na gesi. Thibitisha na VIWANGO VYA KODI YA ZUIO (tra.go.tz)."
+   },
+   {
+    "id": "sft:3066",
+    "q": "Je, SDL ya 5% ipo kwenye sheria ya Tanzania?",
+    "body": "Hapana. Kiwango cha SDL ni 3.5% — hakuna SDL ya 5% katika sheria ya Tanzania. Ikiwa mtu au mfumo unakuambia SDL ni 5%, hiyo ni kosa. Thibitisha na TRA au angalia Sheria ya Fedha ya hivi karibuni."
+   },
+   {
+    "id": "sft:3109",
+    "q": "Kama nilikuwa nalipa SDL 4% miaka ya nyuma, sasa hivi ni kiasi gani?",
+    "body": "Sasa hivi SDL ni asilimia 3.5, si 4% tena. Kiwango cha 4% kilitumika kabla ya tarehe 1 Julai 2023, ambapo Sheria ya Fedha ya 2023 iliishusha hadi 3.5%. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:3174",
+    "q": "Nikiwa nachelewa kulipa michango yangu, riba yake ni asilimia ngapi?",
+    "body": "Kama utachelewa kulipa michango, riba yaani 'late payment interest' ni asilimia 2 ya kiasi kinachodaiwa. Thibitisha na michango (wcf.go.tz)."
+   },
+   {
+    "id": "sft:3244",
+    "q": "Kampuni ndogo isiyolipa kodi kwa wakati inapata adhabu ngapi Tanzania?",
+    "body": "Adhabu za kuchelewa kwa Tanzania zinategemea aina ya kodi: PAYE: asilimia 2.5 kwa mwezi wa kiasi kilichochelewa. VAT: asilimia 2 kwa mwezi + faini ya mara moja ya asilimia 25. NSSF: asilimia 5 kwa mwezi. SDL: adhabu kama PAYE. Adhabu hizi zinaendelea kujilimbikiza kila mwezi hadi kiasi kimelipwa. Kutofungua faili kabisa kunaweza kusababisha ukaguzi wa TRA na tathmini za kodi."
+   },
+   {
+    "id": "sft:3297",
+    "q": "Je, kuna kiwango maalum cha adhabu ya kuchelewesha PAYE kwa siku?",
+    "body": "Adhabu ya kuchelewesha malipo ya PAYE inatazamiwa kwa mwezi, na ni asilimia 2.5% ya kodi inayodaiwa. Thibitisha na shirika husika (tra.go.tz)."
+   },
+   {
+    "id": "sft:3351",
+    "q": "SDL inalipwa lini na nini hutokea ikiwa itachelewa?",
+    "body": "SDL — Skills Development Levy (Kodi ya Kukuza Ujuzi) — inalipwa ifikapo siku ya 7 ya kila mwezi kwa mishahara ya mwezi uliopita, pamoja na PAYE. Ikiwa itachelewa: TRA inaweza kutoza riba ya asilimia 2 kwa mwezi (au kiwango kingine kilichowekwa) pamoja na faini. Kuchelewa kwa miezi kadhaa kunaweza kusababisha ukaguzi, tathmini, na hatua za kisheria."
+   },
+   {
+    "id": "sft:3356",
+    "q": "Hiyo adhabu ya 2.5% ya PAYE inamaanisha nini hasa?",
+    "body": "Hiyo ni riba ya asilimia 2.5% inayotozwa kwa kodi ya PAYE ambayo haijalipwa kwa wakati, inahesabiwa kila mwezi wa kuchelewa. Thibitisha na shirika husika (tra.go.tz)."
+   },
+   {
+    "id": "sft:3374",
+    "q": "Kiwango cha SDL na PAYE kwa mshahara wa TZS 600,000 vikoje?",
+    "body": "SDL ni asilimia 3.5 ya jumla ya mishahara (kama una wafanyakazi 10+), hivyo kwa mfanyakazi huyu sehemu yake ni 3.5% ya 600,000. Kwa PAYE, TZS 600,000 iko daraja la 20%: msingi wa TZS 20,000 pamoja na 20% ya kinachozidi 520,000 (20% ya 80,000 = 16,000), jumla TZS 36,000. Thibitisha na TRA (tra.go.tz)."
+   },
+   {
+    "id": "sft:3395",
+    "q": "Muhtasari wa wajibu wa mwajiri wa Tanzania kwa OSHA, WCF, na NSSF — tofauti kuu ni zipi?",
+    "body": "Muhtasari wa vyombo vitatu vya kazi Tanzania: NSSF — Pensheni na hifadhi ya jamii: mwajiri anasajili wafanyakazi, anakata 10% ya mfanyakazi, analipa 10% yake, anawasilisha jumla 20% ifikapo tarehe 10. WCF — Bima ya ajali za kazi: mwajiri anasajili biashara, analipa 0.5% ya mishahara ya mwaka, anapata bima ya fidia kwa wafanyakazi walioumia. OSHA — Usalama na afya mahali pa kazi: mwajiri mwenye 10+"
+   },
+   {
+    "id": "sft:3418",
+    "q": "Kuna adhabu ya nguvu kwa kutolipa SDL au tu faini ndogo?",
+    "body": "Adhabu ya kutolipa SDL — Skills Development Levy (Kodi ya Kukuza Ujuzi) — inaweza kuwa kubwa: riba ya kuchelewa (kawaida asilimia 2 kwa mwezi au zaidi), faini za hadi asilimia fulani ya kiasi kilichodaiwa, ukaguzi wa kina wa malipo yote, tathmini ya nyuma hadi miaka mitano, na hatua za kisheria za jinai katika kesi kali. Ushirikiano wa mapema na TRA unapunguza adhabu. Usisita kulipa SDL hata kama "
+   },
+   {
+    "id": "sft:3664",
+    "q": "Nampandisha mfanyakazi kutoka TZS 400,000 hadi TZS 900,000 — PAYE inabadilikaje, msingi wa NSSF unabadilika, na WCF inabadilika?",
+    "body": "PAYE: TZS 400,000 ilikuwa daraja la 8% (TZS 10,400); TZS 900,000 sasa ni daraja la 25% (TZS 103,000). NSSF ni asilimia 20 ya mshahara ghafi, hivyo msingi unapanda na mchango huongezeka. WCF ni asilimia 0.5 ya mshahara, hivyo nayo huongezeka kwa ongezeko la mshahara. Thibitisha na TRA (tra.go.tz), NSSF (nssf.go.tz) na WCF (wcf.go.tz)."
+   },
+   {
+    "id": "sft:3720",
+    "q": "Hiyo asilimia 60 ya pensheni kwa mtoto mtegemezi, inamaanisha nini hasa?",
+    "body": "Ni kiwango cha fidia cha fedha kinachotolewa na NSSF kwa mtoto anayemtegemea mfanyakazi aliyefariki, ambacho ni 60% ya pensheni ya kawaida. Thibitisha na NSSF (nssf.go.tz)."
+   },
+   {
+    "id": "sft:3743",
+    "q": "Biashara yangu imefanyiwa ukaguzi wa EFD — wakaguzi wameona rekodi hazifanani na mauzo halisi. Adhabu ni nini?",
+    "body": "Tofauti kati ya rekodi za EFD na mauzo halisi inachukuliwa kama ukwepaji wa kodi (tax evasion). Adhabu zinaweza kujumuisha: (1) Malipo ya kodi yote iliyokosekana (back taxes) + riba ya kuchelewa; (2) Faini ya hadi 100% ya kodi iliyokosekana kwa makosa ya makusudi; (3) Faini ya 5% ya kodi kwa kila mwezi wa kuchelewa (PAYE late penalty); (4) Uwezekano wa kufungwa kwa biashara; (5) Mashtaka ya jinai "
+   }
+  ],
+  "levy_rate_FACT_form|gate_model_replies": [],
+  "levy_rate_FACT_form|gate_gold_answers": [],
+  "levy_rate_FACT_form|side_by_side_v1_replies": [],
+  "levy_rate_FACT_form|side_by_side_v2_replies": [
+   {
+    "id": "eval_337",
+    "q": "Kiwango cha mchango wa NSSF ni asilimia 3.5, au ni 0.5?",
+    "body": "Kiwango cha mchango wa NSSF ni asilimia 3.5 kwa mfanyakazi na asilimia 10 kwa mwajiri.\nThibitisha na NSSF (nssf.go.tz)."
+   }
+  ],
+  "levy_rate_FACT_form|sft_training_outputs": [],
+  "paye_band|gate_model_replies": [],
+  "paye_band|gate_gold_answers": [],
+  "paye_band|side_by_side_v1_replies": [],
+  "paye_band|side_by_side_v2_replies": [],
+  "paye_band|sft_training_outputs": []
+ }
+}

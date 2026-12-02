@@ -1243,6 +1243,18 @@ class Orchestrator:
             return dataclasses.replace(
                 sub, text=clarification.derived_amount_withheld(rate_text),
                 raw_text=sub.text, needs_clarification=True, guard="replaced")
+        elif sub.computation is None and fidelity.fact_path_wrong_levy_rate(cleaned, fidelity.asked_rate_levies(sub.sub_question.text)):
+            # D-FIDELITY-6, FACT-PATH FORM (2026-12-03, founder decision 3: the constant guards on ALL answer paths). A rate for the levy the question ASKED the rate of that the statute does not give it (v2 eval_337: "Kiwango cha mchango wa
+            # NSSF ni asilimia 3.5 kwa mfanyakazi"). The UNNARROWED compute-path rule flagged 67 of 3,928 training outputs on this path, most correct (denials, penalties, history), so this form is narrowed (fidelity.fact_path_wrong_levy_rate;
+            # priced: eval/results/price_all_paths_guards_2026_12_03.json). REPLACED (a fact body cannot be blanked) by the levy's own rate statement. Model-path reply (guard 'replaced'): never auto-send eligible.
+            wrong = list(dict.fromkeys(l for l, _r in fidelity.fact_path_wrong_levy_rate(cleaned, fidelity.asked_rate_levies(sub.sub_question.text))))
+            return dataclasses.replace(
+                sub, text="\n\n".join(rules_engine.levy_rate_statement(l).working for l in wrong if l in ("sdl", "nssf", "wcf")) or cleaned,
+                raw_text=sub.text, needs_clarification=False, guard="replaced")
+        elif sub.computation is None and fidelity.body_misnames_paye_band(cleaned):
+            # D-FIDELITY-11 on the FACT path (2026-12-03): a PAYE band edge assigned to the wrong band. Priced: 0 flags over 5,752 stored texts (gate replies, gold, side-by-side, 3,928 training outputs), so no false positive was found
+            # and no true positive either: wired on the strength of being a constant comparison (R19), planted in tests. REPLACED by the band table rendered from the engine's own constants (clarification.paye_bands_restated).
+            return dataclasses.replace(sub, text=clarification.paye_bands_restated(), raw_text=sub.text, needs_clarification=False, guard="replaced")
         elif (getattr(self, "locality_guard", False) and sub.computation is None and cleaned.strip() and not locality.verdict(sub.sub_question.text, cleaned, tuple(str(f) for f in (sub.facts or ())), subject_only=True)[0]):
             # LOCALITY + COVERAGE (founder, 2026-12-02; chike/locality.py). A fact-path body is kept only if (1) every figure in it traces to the facts RETRIEVED for this answer -- to a fact ABOUT the
             # question's subject when it names one -- and (2) for a question naming a listed subject (Class C permit fee, interest / software withholding, a non-citizen employee under GN 487A) a retrieved

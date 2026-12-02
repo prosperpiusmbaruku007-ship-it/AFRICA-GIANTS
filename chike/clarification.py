@@ -832,7 +832,7 @@ CONSTANT_RESTATEMENTS["sdl_applies_at_threshold"] = (
 
 # D-FIDELITY-29 (2026-11-23): replacement copy for NSSF stated as due by the 7th. Lifted from locked fact nssf_payment_deadline (NSSF Act Cap.50 R.E.2023, direct read) and sdl_payment_deadline / paye_remittance_deadline; R44: Acts named, no section number.
 CONSTANT_RESTATEMENTS["nssf_payment_deadline"] = (
-    "Michango ya NSSF inatakiwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 7 (Sheria ya NSSF); ukichelewa, adhabu ni asilimia 5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi. "
+    "Michango ya NSSF inatakiwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 7 wala tarehe 10 (Sheria ya NSSF); ukichelewa, adhabu ni asilimia 5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi. "
     "Tarehe 7 ni ya SDL na ya PAYE. Thibitisha na NSSF (nssf.go.tz).")
 
 
@@ -881,6 +881,30 @@ def constants_restated_for(question: str, topics) -> str:
             # 2026-11-25 (founder): the registration limb uses the SOURCED threshold statement (VAT Act s.28(5)-(6) and the definition of taxable supply, quoted in fixed_statements.VAT_EXEMPT_SALES_THRESHOLD_SOURCE), no longer the bare hedge.
             text = text + "\n\n" + _fs.VAT_EXEMPT_SALES_THRESHOLD_TEXT
     return text
+
+
+def paye_bands_restated() -> str:
+    """D-FIDELITY-11 on the FACT path (2026-12-03): the monthly PAYE band table, RENDERED from the engine's own constants (rates.PAYE_BANDS), so no figure is authored here and a band change cannot leave this text stale.
+    A fact-path body cannot be blanked (nothing would render), so a body that assigned a band edge to the wrong band is replaced by the whole table. Pure."""
+    from .rules_engine import rates as _rates
+    bands = _rates.PAYE_BANDS
+
+    def n(x):
+        return f"{int(x):,}"
+
+    def pct(r):
+        v = r * 100
+        return f"{int(v)}%" if v == int(v) else f"{v}%"
+    parts = []
+    for i, (lo, rate, base) in enumerate(bands):
+        hi = bands[i + 1][0] if i + 1 < len(bands) else None
+        if i == 0:
+            parts.append(f"hadi TZS {n(hi)}: {pct(rate)}")
+        elif hi is not None:
+            parts.append(f"TZS {n(lo + 1)} hadi TZS {n(hi)}: {pct(rate)} ya kinachozidi TZS {n(lo)}" + (f" (msingi TZS {n(base)})" if base else ""))
+        else:
+            parts.append(f"zaidi ya TZS {n(lo)}: msingi TZS {n(base)} + {pct(rate)} ya kinachozidi TZS {n(lo)}")
+    return ("Viwango vya PAYE vya kila mwezi (mkaazi wa kikodi): " + "; ".join(parts) + ". Hakuna msamaha wa ziada wa kodi: kiwango cha 0% cha kwanza ndicho kiasi kisichotozwa kodi. Thibitisha na TRA (tra.go.tz).")
 
 
 def constants_restated(topics) -> str:
