@@ -242,6 +242,8 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False):
 def _engine_missed(out):
     """The existing path produced NO engine answer: it fell to the fact path or it asked."""
     p = out.get("path") or ""
+    if "+" in p:
+        return False                      # a MULTI-PART reply has at least one answered part: never a whole-reply miss (measured: eval_318 lost its NSSF and VAT parts to a recovery)
     return p == "fact" or p.endswith(":ask") or p == "clarification"
 
 
@@ -252,6 +254,8 @@ def _recover(out, frame, merged, text, answerer, diag):
     topic, task = frame.get("topic"), frame.get("task")
     if not _engine_missed(out) or task not in ("compute", "applicability"):
         return out
+    if frame.get("multi_topics") or text.count("?") > 1 or re.search(r"na pia", text.lower()):
+        return out                        # the message asks several things: a single-question rewrite would silently drop the others
     if topic == "sdl":
         cnt = merged.get("employee_count")
         if (cnt is not None and V.sdl_named(text) and V.first_person(text) and V.grounded(cnt, [text]) and V.count_near_people_noun(cnt, text)):

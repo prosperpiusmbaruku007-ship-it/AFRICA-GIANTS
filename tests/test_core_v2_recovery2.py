@@ -121,3 +121,25 @@ def test_a_figure_with_no_wage_word_at_all_is_not_recovered_as_a_wage(text):
     core = FakeCore({text: fr("paye", "compute", slots={"salary_one_employee": 900000})})
     r, ans = run(core, text)
     assert not r["v2"].get("recovered_wage") and ans.questions == [text]
+
+
+# ---------------- a recovery never drops part of a multi-part message (found by the final gate differential: eval_318) ----------------
+
+EVAL_318 = "Nina wafanyakazi 11 na mishahara TZS 5,500,000 na nataka kujua SDL na NSSF na pia je nasajili VAT kama mapato ni TZS 205,000,000?"
+
+
+def test_a_three_part_question_keeps_all_its_parts_no_recovery_replaces_it():
+    v1 = Ans().answer(EVAL_318)
+    assert v1["path"] == "engine:sdl+engine:nssf+engine:vat_registration:ask", "specimen check: the existing path answers two parts and asks the third"
+    core = FakeCore({EVAL_318: fr("sdl", "applicability", slots={"employee_count": 11, "payroll_total": 5500000, "amount": 205000000})})
+    r, ans = run(core, EVAL_318)
+    assert ans.questions == [EVAL_318] and not r["v2"].get("recovered_headcount")
+    assert r["reply"] == v1["reply"] and "NSSF = 20%" in r["reply"] and "kizingiti cha VAT" in r["reply"], "NSSF and the VAT question were not dropped"
+
+
+def test_a_message_the_frame_says_has_several_topics_is_never_recovered_as_one():
+    text = "nina wafanyakazi 6, SDL inanihhusu na NSSF je?"
+    assert Ans().answer(text)["path"] == "fact"
+    core = FakeCore({text: fr("sdl", "applicability", slots={"employee_count": 6}, multi_topics=["sdl", "nssf"])})
+    r, ans = run(core, text)
+    assert ans.questions == [text] and not r["v2"].get("recovered_headcount")
