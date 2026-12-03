@@ -440,6 +440,9 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
         _phrase_on = bool(_v2_on and core.core_v2_enabled_for(_sh, settings.core_v2_phrase_senders))      # the PHRASE step: v2 AND on its own list
     except Exception:                                                    # noqa: BLE001
         _phrase_on = False                                               # fail closed: the existing v1-written answer
+    # THE COVERS GATE (founder, 2026-12-03, decision 1): in front of the v1 fact path, for a v2 sender ONLY (never a v1 sender). ON unless CORE_V2_COVERS is explicitly 0/false/no/off: a rollback needs
+    # no code change. A failed gate falls to v1 inside the pipeline; it never blocks a question.
+    _covers_on = bool(_v2_on and os.environ.get("CORE_V2_COVERS", "1").strip().lower() not in ("0", "false", "no", "off"))
     if not retry_of and not _v2_on:
         try:
             _slot = CLARIFY_SLOTS.get(_sh)
@@ -462,7 +465,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
                 _raw_session = CORE_SESSIONS.get(_sh)
             except Exception:                                            # noqa: BLE001
                 _raw_session = None                                      # an unreadable memory is a fresh conversation
-            out = await ChikeModel().run_v2.remote.aio(message, _raw_session, _phrase_on)
+            out = await ChikeModel().run_v2.remote.aio(message, _raw_session, _phrase_on, None, False, _covers_on)
             if isinstance(out, dict) and isinstance(out.get("session"), dict):
                 try:
                     CORE_SESSIONS.put(_sh, out["session"])
@@ -606,7 +609,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
             print(f"[outbox] instant enqueue failed ({type(e).__name__})")
     row["slot_completed"] = _completed["kind"]                          # 'count' | 'amount' | None: the kind only, never the text
     row["slot_cleared"] = _completed["cleared"]
-    row["core_v2"] = {"on": _v2_on, "fallback_to_v1": captured.get("v2_fallback"), "policy": (captured.get("v2") or {}).get("policy"),
+    row["core_v2"] = {"on": _v2_on, "covers_gate": _covers_on, "fallback_to_v1": captured.get("v2_fallback"), "policy": (captured.get("v2") or {}).get("policy"),
                       "pending_used": (captured.get("v2") or {}).get("pending_used"), "violations": (captured.get("v2") or {}).get("violations")}    # no text, no figures: what v2 DID
     if not retry_of and not _v2_on and not row.get("fallback") and row.get("error_class") is None:
         try:                                                              # a clarification we just asked may be answered by the next message (30 min)
