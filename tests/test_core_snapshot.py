@@ -18,51 +18,36 @@ def _cls(name):
     return next(n for n in ast.walk(ast.parse(CORE)) if isinstance(n, ast.ClassDef) and n.name == name)
 
 
-def test_production_coreqwen_is_the_snapshot_class_scale_to_zero_with_no_keep_warm():
+def test_production_coreqwen_is_the_plain_compile_cache_class_scale_to_zero_with_no_keep_warm():
     seg = ast.get_source_segment(CORE, _cls("CoreQwen"))
     deco = ast.get_source_segment(CORE, _cls("CoreQwen").decorator_list[0])
-    assert "enable_memory_snapshot=True" in deco and '"enable_gpu_snapshot": True' in deco
-    assert "scaledown_window=600" in deco and "min_containers" not in deco and "keep_warm" not in deco, "scale to zero, no keep-warm (founder, 2026-12-03)"
-    assert "SLEEP, COMPILE_CACHE = QWEN_ID, \"awq_marlin\", True, True" in seg, "sleep mode for the snapshot, compile cache for the fallback"
+    assert "scaledown_window=600" in deco and "min_containers" not in deco and "keep_warm" not in deco, "scale to zero, no keep-warm"
+    assert "enable_memory_snapshot" not in deco and "enable_gpu_snapshot" not in deco, "no snapshot attempt (founder, 2026-12-03, decision 4)"
+    assert 'SLEEP, COMPILE_CACHE = QWEN_ID, "awq_marlin", False, True' in seg, "no sleep mode (it exists only for snapshots); the compile cache is the start path"
 
 
-def test_the_core_has_an_explicit_memory_REQUEST_sized_for_sleep_modes_cpu_backup_and_no_hard_limit():
-    """2026-12-03 (founder, decision 2): 13 of 16 restores failed with exit 137 while NO memory was set (Modal's default request is 128 MiB). vLLM sleep mode backs up ~9.6 GiB of weights in CPU RAM; the request is ~2.5x that.
-    A REQUEST only: the tuple (request, limit) form sets the hard limit that OOM-kills, which would turn the symptom into a cause."""
+def test_the_core_keeps_an_explicit_memory_REQUEST_with_no_hard_limit():
+    """Kept by decision (the experiment's request). A REQUEST only: the tuple (request, limit) form sets the hard limit that OOM-kills."""
     deco = ast.get_source_segment(CORE, _cls("CoreQwen").decorator_list[0])
     assert "memory=CORE_MEMORY_MIB" in deco and "memory=(" not in deco, "a plain request, never the (request, limit) tuple"
     mib = next(n.value.value for n in ast.parse(CORE).body if isinstance(n, ast.Assign) and any(getattr(t, "id", "") == "CORE_MEMORY_MIB" for t in n.targets))
-    assert isinstance(mib, int) and mib >= int(9.61 * 1024 * 2), "must exceed twice sleep mode's 9.61 GiB CPU backup"
-    assert mib <= 64 * 1024, "a request above Modal's per-container maximum is rejected at creation"
+    assert isinstance(mib, int) and mib <= 64 * 1024, "a request above Modal's per-container maximum is rejected at creation"
 
 
-def test_the_snapshot_phase_loads_warms_and_sleeps_and_the_restore_phase_wakes_and_verifies():
+def test_the_start_is_one_plain_enter_that_loads_and_warms_and_has_no_restore_phase():
     seg = ast.get_source_segment(CORE, _cls("CoreQwen"))
-    assert "@modal.enter(snap=True)" in seg and "@modal.enter(snap=False)" in seg
-    assert "self.llm.sleep(level=1)" in seg and "self.llm.wake_up()" in seg
-    assert "_json.loads(out[\"text\"])" in seg, "the restored engine is verified with a real guided request, not assumed"
+    assert seg.count("@modal.enter(") == 1 and "@modal.enter()" in seg and "snap=" not in seg
+    assert "self._load()" in seg and "self._gen(_PING, _PING_SCHEMA, 16)" in seg
+    for gone in ("sleep(level", "wake_up", "_fallback"):
+        assert gone not in CORE, f"{gone} belongs to the retired snapshot class"
 
 
-def test_a_failed_restore_logs_an_alert_records_an_event_and_reloads_from_the_compile_cache():
-    seg = ast.get_source_segment(CORE, _cls("CoreQwen"))
-    assert "except Exception as e:" in seg and "self._fallback(e)" in seg
-    fb = seg[seg.index("def _fallback"):]
-    assert "[ALERT] chike-core snapshot restore FAILED" in fb
-    assert 'ops.put(f"fallback:' in fb and "self._load()" in fb and 'self.restore, self.fallback_reason = "fallback", reason' in fb
-    assert "self.SLEEP = False" in fb, "the fallback engine is a plain one"
-    assert "COMPILE_CACHE" in seg
-
-
-def test_health_reports_which_restore_path_the_container_took():
+def test_health_reports_the_plain_start_as_cold_load():
     assert '"restore": getattr(self, "restore", "cold_load")' in CORE and '"fallback_reason"' in CORE
 
 
 def test_the_experiment_classes_are_not_part_of_the_production_app():
     assert "class Exp" not in CORE, "deploying them would build extra snapshots"
-
-
-def test_the_force_failure_hook_exists_only_as_an_env_test_hook():
-    assert 'os.environ.get("CHIKE_CORE_FORCE_RESTORE_FAIL") == "1"' in CORE
 
 
 # ---- the alert (handler side) ----

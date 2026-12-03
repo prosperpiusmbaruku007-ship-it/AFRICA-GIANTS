@@ -97,31 +97,31 @@ OK_H = {"restore": "snapshot", "wake_s": 1.2, "load_s": 61.0}
 
 def test_a_restored_start_exits_zero(monkeypatch):
     _wire(monkeypatch, [OK_H], [RESTORED_LOG])
-    assert pdw.main(["--no-inference"]) == 0
+    assert pdw.main(["--mode", "snapshot", "--no-inference"]) == 0
 
 
 def test_a_failed_restore_exits_nonzero_even_though_the_call_succeeded_and_health_says_snapshot(monkeypatch):
     """THE 2026-12-02 CASE: the container is healthy and says 'snapshot'; only the log knows the restore failed"""
     _wire(monkeypatch, [OK_H], [FAILED_LOG])
-    assert pdw.main(["--no-inference"]) == 1
+    assert pdw.main(["--mode", "snapshot", "--no-inference"]) == 1
 
 
 def test_unreadable_logs_cannot_pass(monkeypatch):
     _wire(monkeypatch, [OK_H], [""])
-    assert pdw.main(["--no-inference"]) == 1, "cannot verify is not verified"
+    assert pdw.main(["--mode", "snapshot", "--no-inference"]) == 1, "cannot verify is not verified"
 
 
 def test_a_first_build_is_ok_right_after_a_core_deploy_but_a_repeated_build_is_not(monkeypatch):
     _wire(monkeypatch, [OK_H], [BUILT_LOG])
-    assert pdw.main(["--no-inference"]) == 0
+    assert pdw.main(["--mode", "snapshot", "--no-inference"]) == 0
     _wire(monkeypatch, [OK_H, OK_H], [BUILT_LOG, BUILT_LOG])
-    assert pdw.main(["--no-inference", "--repeat", "2"]) == 1
+    assert pdw.main(["--mode", "snapshot", "--no-inference", "--repeat", "2"]) == 1
 
 
 def test_repeat_measures_each_start_and_stops_the_run_non_zero_on_any_failed_one(monkeypatch, tmp_path):
     out = tmp_path / "w.json"
     _wire(monkeypatch, [OK_H, OK_H, OK_H], [RESTORED_LOG, FAILED_LOG, RESTORED_LOG])
-    assert pdw.main(["--no-inference", "--repeat", "3", "--out", str(out)]) == 1
+    assert pdw.main(["--mode", "snapshot", "--no-inference", "--repeat", "3", "--out", str(out)]) == 1
     rows = json.load(open(out, encoding="utf-8"))["starts"]
     assert [r["ok"] for r in rows] == [True, False, True], "every start is recorded, a failed one does not hide the rest"
     assert [r["logs"]["verdict"] for r in rows] == ["restored", "failed_to_restore", "restored"]
@@ -129,22 +129,22 @@ def test_repeat_measures_each_start_and_stops_the_run_non_zero_on_any_failed_one
 
 def test_three_restored_starts_exit_zero(monkeypatch):
     _wire(monkeypatch, [OK_H] * 3, [RESTORED_LOG] * 3)
-    assert pdw.main(["--no-inference", "--repeat", "3"]) == 0
+    assert pdw.main(["--mode", "snapshot", "--no-inference", "--repeat", "3"]) == 0
 
 
 def test_a_core_call_that_raises_is_a_failure_not_a_crash(monkeypatch):
     _wire(monkeypatch, [RuntimeError("x")], [RESTORED_LOG])
-    assert pdw.main(["--no-inference"]) == 1
+    assert pdw.main(["--mode", "snapshot", "--no-inference"]) == 1
 
 
 def test_if_the_app_never_scales_down_the_run_aborts_rather_than_measuring_a_warm_call(monkeypatch):
     _wire(monkeypatch, [OK_H, OK_H], [RESTORED_LOG, RESTORED_LOG], scaled_down=False)
-    assert pdw.main(["--no-inference", "--repeat", "2"]) == 1
+    assert pdw.main(["--mode", "snapshot", "--no-inference", "--repeat", "2"]) == 1
 
 
 def test_a_fallback_reported_by_the_container_fails(monkeypatch):
     _wire(monkeypatch, [{"restore": "fallback", "fallback_reason": "boom"}], [RESTORED_LOG])
-    assert pdw.main(["--no-inference"]) == 1
+    assert pdw.main(["--mode", "snapshot", "--no-inference"]) == 1
 
 
 # ---- structure: the forced stop is GONE and cannot come back unnoticed ----
@@ -161,3 +161,12 @@ def test_the_script_never_stops_a_container():
 def test_core_container_ids_selects_only_the_named_app_and_skips_junk():
     listing = [{"app_name": "chike-core", "container_id": "ta-1"}, {"app_name": "other", "container_id": "ta-2"}, {"app_name": "chike-core"}, "junk", None, {"app_name": "chike-core", "container_id": 5}]
     assert pdw.core_container_ids(listing, "chike-core") == ["ta-1"]
+
+
+def test_plain_mode_accepts_cold_load_and_rejects_any_snapshot_path():
+    """Production since 2026-12-03 makes no snapshot attempt: the start must report the plain compile-cache load."""
+    ok, v = pdw.interpret({"restore": "cold_load"}, 128.0, mode="plain")
+    assert ok and "plain compile-cache start" in v
+    for h in ({"restore": "snapshot"}, {"restore": "fallback", "fallback_reason": "x"}, {"restore": None}, None):
+        assert pdw.interpret(h, 128.0, mode="plain")[0] is False
+    assert pdw.interpret({"restore": "cold_load"}, 128.0)[0] is False, "the default snapshot mode still demands the snapshot path"

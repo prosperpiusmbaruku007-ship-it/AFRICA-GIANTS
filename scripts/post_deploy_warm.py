@@ -25,10 +25,15 @@ RESTORE_FAILED = "failed to restore container from snapshot"
 CREATING = "Creating GPU memory snapshot"
 
 
-def interpret(health, cold_start_s):
-    """-> (ok: bool, verdict: str). PURE. A restore that FELL BACK inside the container is not ok; the duration is reported, never used to guess the cause."""
+def interpret(health, cold_start_s, mode="snapshot"):
+    """-> (ok: bool, verdict: str). PURE. A restore that FELL BACK inside the container is not ok; the duration is reported, never used to guess the cause.
+    mode "plain" (production since 2026-12-03, founder decision 4: no snapshot attempt): the container must report the plain compile-cache load ("cold_load")."""
     if not isinstance(health, dict):
         return False, "no health answer"
+    if mode == "plain":
+        if health.get("restore") != "cold_load":
+            return False, f"unexpected restore path {health.get('restore')!r} (expected the plain compile-cache start)"
+        return True, f"started in {cold_start_s:.0f} s (plain compile-cache start)"
     if health.get("restore") == "fallback":
         return False, f"snapshot restore FELL BACK to a normal load: {health.get('fallback_reason')}"
     if health.get("restore") != "snapshot":
@@ -78,7 +83,7 @@ def _fetch_logs(app_name, minutes):
         return ""
 
 
-def one_start(core_app, index, first):
+def one_start(core_app, index, first, mode="snapshot"):
     """One natural start, timed, with its log verdict. -> dict (never raises)."""
     import modal
     rec = {"start": index}
@@ -87,14 +92,19 @@ def one_start(core_app, index, first):
         h = modal.Cls.from_name(core_app, "CoreQwen")().health.remote()
         rec["seconds"] = round(time.time() - t0, 1)
         rec["health"] = {k: h.get(k) for k in ("restore", "fallback_reason", "wake_s", "load_s")} if isinstance(h, dict) else None
-        ok, verdict = interpret(h, rec["seconds"])
+        ok, verdict = interpret(h, rec["seconds"], mode)
     except Exception as e:                                           # noqa: BLE001
         rec["seconds"] = round(time.time() - t0, 1)
         return {**rec, "ok": False, "verdict": f"FAILED ({type(e).__name__}: {str(e)[:120]})"}
     logs = classify_logs(_fetch_logs(core_app, math.ceil(rec["seconds"] / 60) + 2))
     rec["logs"] = logs
     lv = logs["verdict"]
-    if lv == "failed_to_restore":
+    if mode == "plain":
+        if lv == "unknown":
+            verdict += ": the logs show no restore attempt and no snapshot build (as expected for the plain class)"
+        else:
+            ok, verdict = False, f"{verdict}: the logs show snapshot activity ({lv}) on a class that must make no snapshot attempt"
+    elif lv == "failed_to_restore":
         ok, verdict = False, f"{verdict}: the logs show a FAILED RESTORE ({logs['restore_failures']}x); Modal fell back to a full load"
     elif lv == "unknown":
         ok, verdict = False, f"{verdict}: the logs show neither a restore nor a snapshot build: cannot verify"
@@ -113,6 +123,7 @@ def main(argv=None):
     ap.add_argument("--core-app", default="chike-core")
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--no-inference", action="store_true")
+    ap.add_argument("--mode", choices=["plain", "snapshot"], default="plain", help="plain: production since 2026-12-03 (no snapshot attempt); snapshot: the retired snapshot class")
     ap.add_argument("--out", default=None, help="write the result artifact here after EVERY start")
     a = ap.parse_args(argv)
     ok_all, starts = True, []
@@ -123,7 +134,7 @@ def main(argv=None):
                 print(f"[warm] {a.core_app} did not scale down in time: the next start would be WARM, not cold; aborting")
                 ok_all = False
                 break
-        rec = one_start(a.core_app, i, first=(i == 1))
+        rec = one_start(a.core_app, i, first=(i == 1), mode=a.mode)
         starts.append(rec)
         print(f"[warm] {a.core_app} start {i}: {'ok' if rec['ok'] else 'FAIL'} - {rec['verdict']}", flush=True)
         if a.out:
