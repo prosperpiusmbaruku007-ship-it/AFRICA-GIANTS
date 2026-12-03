@@ -1,5 +1,31 @@
 # Africa Giants — Project Progress
 
+## 📋 2026-12-03 (evening) — **THE COVERS GATE IS BUILT AND MEASURED BY DERIVATION (NOT DEPLOYED, NOT A LIVE RUN); SELECT DOES NOT REPLACE v1; ANSWER-CARDS PLAN WRITTEN.**
+
+> **State:** local commits only after `f11c7fb` (see below); nothing deployed; v1 keeps writing every fact-path answer. Founder's decisions 1-6 of this turn are recorded here.
+
+### 1. Covers gate (decision 2) — `chike/core_v2/selection.py` `run(..., covers_only=True)`, `pipeline.handle(covers_enabled=)`, `run_v2(covers=)`
+- Qwen's covers judgement in front of the v1 fact path. No cover, or best score below the floor, gives "Sina uhakika na hilo; thibitisha na <authority>"; a cover (or **any** gate failure) lets v1 answer **byte-identically** (tested against plain v1), with all its guards. The gate never sends fact text. Off unless asked; **not wired in the handler**. 10 tests; 7 plants: 5 caught, **2 equivalent mutants** (one only changed behaviour when no step was enabled, one changed a value the empty-body check already neutralises), and the first also exposed a missing test, now added and caught.
+- **Measured by DERIVATION, not live** (`eval/controls/covers_gate_from_recorded_select_2026_12_03.py` -> `eval/results/covers_gate_derived_2026_12_03.json`): the gate is SELECT's own front half, so each recorded SELECT row maps to the gate mechanically (mapping in the script). **A gate-pass row's reply is v1's reply, so "equal" there is by construction.** The live gate on a deployed build has not run; it matches only if the model call is deterministic for an identical prompt, which the live run would check.
+- **Result on the 142 rows vs plain v1: 3 better / 1 worse / 138 equal.** Abstains on **8 (5.6%)** ("Sina uhakika" rate: v1 0%). Fact path reached on 101 rows; gate abstains 8, passes 93. Better: `adv_11` (v1 invented a dual-citizenship requirement), `eval_220`, `gp_16` (v1 invented a TZS 50,000 permit fee). Worse: **`core_111`** (GN487A, v1 correct, gate abstained).
+- **Covered questions wrongly abstained: 2** (`core_111` model said none; `eval_220` below the 0.80 floor on a question that has a gold answer); **1 not established** (`adv_11`). Of ~71 in-scope-intended rows that is ~3%.
+- **What it does NOT do, and this is the finding:** Qwen says "covers" too readily. On the want-refuse sets, **20 rows reach the fact path and v1 answers all but 5** (0 of 15 orthographic; 5 of 10 prelim). The invented stamp-duty, transfer-pricing and similar answers on the `too_long` rows (`oh_05`, `oh_07`, `oh_33`, `adv_14`) pass through because Qwen judged them covered. Wrong-topic v1 answers like `adv_12` (30%) are untouched. So this gate removes a few fabrications and costs ~3% of covered questions; it is not a Bar B solution.
+- The 15 "better" out-of-scope rows seen earlier are the **out-of-scope gate**, not this gate and not SELECT.
+
+### 2. bad_shape logging (decision 3)
+`diag.raw` (first 120 chars of the guided output) and `n_cands` on a bad shape; `raw` on a `select_error`. The output is schema-constrained (a boolean and two digit strings), so the question and facts are not logged. Tests include one that no question/fact text appears in the diagnostic. The cause of the 20 `bad_shape` rows is **still unknown** until a live run shows the raw values.
+
+### 3. Queued for the next regen (decision 4)
+Remove internal notes from served index rows (the "(si nssf.go.tz)" text and similar: the `nssf.or.tz` containment rewrite reached index text; the rewrite is R25 containment); `eval_089` gold R28 pass (stale "10th"); the NSSF base and "ukaazi wa kikodi" items already queued.
+
+### 4. Plan, not built (decision 5): `docs/decisions/2026-12-03_answer_cards_plan.md`
+Cards as standalone, question-independent, hash-pinned Swahili answers; **232** of 296 locked facts carry a CONFIRMED-family status (strict count TBD), est. **150-200 cards**, batches of **20**, ~8-10 batches for the founder's approval; SELECT would send cards, LoRA would use them as targets (~1,000-1,600 pairs). The retrain DECIDED stays.
+
+### 5. Which v2 replies wait on chike-core when it is cold (decision 6; plain start ~116-131 s; the client timeout is 300 s, a failure falls to v1)
+- **WAIT** (each calls `core.understand` first): every NEW question or statement that is not one of the below: all topic questions, compute questions, follow-ups, corrections, small talk, out-of-scope questions (the out-of-scope gate also runs after understanding).
+- **DO NOT WAIT** (decided before the model call): the reply to a pending slot question (a bare headcount or salary after Chike asked), the reply `1`/`2`/`3` to a topic menu, a bare fragment with no context (fixed clarification), a continuation opener with no context (the numbered menu), and the SDL / PAYE slot asks.
+- So in practice the first fresh question after an idle period (>10 min, `scaledown_window` 600 s) waits ~2 minutes; under supervision the reviewer wait absorbs it, but a real unsupervised-latency participant would see it. Keep-warm is decided at the switch of real participants to v2.
+
 ## 📋 2026-12-03 (later) — **SELECT MEASURED WORSE THAN v1 WHERE IT PICKS; THE SNAPSHOT IS PARKED AND chike-core NOW STARTS PLAIN IN ~116-131 s; THE LAST ENTRY'S "NOT PUSHED / NOT MEASURED" LINES ARE SUPERSEDED.**
 
 > **Provenance.** Every figure cites its artifact. The hand read is **one reader (Claude, in-session)**, not the R7 sign-off; every row's verdict is in the artifact so a second reader can overrule it.
