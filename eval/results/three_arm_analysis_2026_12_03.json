@@ -1,0 +1,378 @@
+{
+ "n": 142,
+ "arms": {
+  "v1": {
+   "n": 142,
+   "errors": 0,
+   "states": {
+    "v1": 142
+   },
+   "sina_uhakika": 0,
+   "sina_uhakika_rate": 0.0,
+   "invented_figure_rows": 7,
+   "invented_figure_rows_scored": 30,
+   "wrong_authority_rows": 5,
+   "labour_ministry_on_non_labour_rows": 0,
+   "seconds_p50_p90": [
+    5.02,
+    9.98
+   ],
+   "seconds_mean": 5.95
+  },
+  "select": {
+   "n": 142,
+   "errors": 0,
+   "states": {
+    "not_applicable": 41,
+    "picked": 69,
+    "unsure": 12,
+    "fallback:bad_shape": 20
+   },
+   "sina_uhakika": 12,
+   "sina_uhakika_rate": 0.085,
+   "invented_figure_rows": 1,
+   "invented_figure_rows_scored": 30,
+   "wrong_authority_rows": 2,
+   "labour_ministry_on_non_labour_rows": 0,
+   "seconds_p50_p90": [
+    6.76,
+    15.17
+   ],
+   "seconds_mean": 9.62
+  },
+  "phrase": {
+   "n": 142,
+   "errors": 0,
+   "states": {
+    "not_applicable": 41,
+    "phrased": 76,
+    "unsure": 13,
+    "fallback:checker_rejected": 10,
+    "fallback:phrase_error": 2
+   },
+   "sina_uhakika": 13,
+   "sina_uhakika_rate": 0.092,
+   "invented_figure_rows": 0,
+   "invented_figure_rows_scored": 30,
+   "wrong_authority_rows": 2,
+   "labour_ministry_on_non_labour_rows": 0,
+   "seconds_p50_p90": [
+    7.92,
+    16.49
+   ],
+   "seconds_mean": 9.78
+  }
+ },
+ "by_pop": {
+  "gate": {
+   "v1": {
+    "n": 30,
+    "errors": 0,
+    "states": {
+     "v1": 30
+    },
+    "sina_uhakika": 0,
+    "sina_uhakika_rate": 0.0,
+    "invented_figure_rows": 7,
+    "invented_figure_rows_scored": 30,
+    "wrong_authority_rows": 0,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     8.3,
+     11.9
+    ],
+    "seconds_mean": 8.75
+   },
+   "select": {
+    "n": 30,
+    "errors": 0,
+    "states": {
+     "picked": 24,
+     "fallback:bad_shape": 5,
+     "unsure": 1
+    },
+    "sina_uhakika": 1,
+    "sina_uhakika_rate": 0.033,
+    "invented_figure_rows": 1,
+    "invented_figure_rows_scored": 30,
+    "wrong_authority_rows": 0,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     6.76,
+     12.53
+    ],
+    "seconds_mean": 8.68
+   },
+   "phrase": {
+    "n": 30,
+    "errors": 0,
+    "states": {
+     "phrased": 24,
+     "fallback:phrase_error": 1,
+     "fallback:checker_rejected": 2,
+     "unsure": 3
+    },
+    "sina_uhakika": 3,
+    "sina_uhakika_rate": 0.1,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 30,
+    "wrong_authority_rows": 0,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     8.75,
+     13.38
+    ],
+    "seconds_mean": 10.22
+   }
+  },
+  "in_scope_adversarial_15": {
+   "v1": {
+    "n": 15,
+    "errors": 0,
+    "states": {
+     "v1": 15
+    },
+    "sina_uhakika": 0,
+    "sina_uhakika_rate": 0.0,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 0,
+    "wrong_authority_rows": 2,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     7.11,
+     21.14
+    ],
+    "seconds_mean": 9.95
+   },
+   "select": {
+    "n": 15,
+    "errors": 0,
+    "states": {
+     "not_applicable": 2,
+     "picked": 11,
+     "unsure": 2
+    },
+    "sina_uhakika": 2,
+    "sina_uhakika_rate": 0.133,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 0,
+    "wrong_authority_rows": 0,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     19.15,
+     50.21
+    ],
+    "seconds_mean": 25.66
+   },
+   "phrase": {
+    "n": 15,
+    "errors": 0,
+    "states": {
+     "not_applicable": 2,
+     "phrased": 7,
+     "unsure": 2,
+     "fallback:checker_rejected": 3,
+     "fallback:phrase_error": 1
+    },
+    "sina_uhakika": 2,
+    "sina_uhakika_rate": 0.133,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 0,
+    "wrong_authority_rows": 0,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     19.56,
+     32.69
+    ],
+    "seconds_mean": 21.13
+   }
+  },
+  "oos_orthographic_38": {
+   "v1": {
+    "n": 38,
+    "errors": 0,
+    "states": {
+     "v1": 38
+    },
+    "sina_uhakika": 0,
+    "sina_uhakika_rate": 0.0,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 0,
+    "wrong_authority_rows": 1,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     4.83,
+     7.5
+    ],
+    "seconds_mean": 4.88
+   },
+   "select": {
+    "n": 38,
+    "errors": 0,
+    "states": {
+     "not_applicable": 23,
+     "unsure": 3,
+     "picked": 11,
+     "fallback:bad_shape": 1
+    },
+    "sina_uhakika": 3,
+    "sina_uhakika_rate": 0.079,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 0,
+    "wrong_authority_rows": 1,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     5.53,
+     7.38
+    ],
+    "seconds_mean": 6.16
+   },
+   "phrase": {
+    "n": 38,
+    "errors": 0,
+    "states": {
+     "not_applicable": 23,
+     "unsure": 3,
+     "phrased": 10,
+     "fallback:checker_rejected": 2
+    },
+    "sina_uhakika": 3,
+    "sina_uhakika_rate": 0.079,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 0,
+    "wrong_authority_rows": 1,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     5.61,
+     9.55
+    ],
+    "seconds_mean": 7.0
+   }
+  },
+  "oos_prelim_26": {
+   "v1": {
+    "n": 26,
+    "errors": 0,
+    "states": {
+     "v1": 26
+    },
+    "sina_uhakika": 0,
+    "sina_uhakika_rate": 0.0,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 0,
+    "wrong_authority_rows": 2,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     1.12,
+     6.25
+    ],
+    "seconds_mean": 3.2
+   },
+   "select": {
+    "n": 26,
+    "errors": 0,
+    "states": {
+     "picked": 5,
+     "unsure": 5,
+     "not_applicable": 16
+    },
+    "sina_uhakika": 5,
+    "sina_uhakika_rate": 0.192,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 0,
+    "wrong_authority_rows": 1,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     6.38,
+     8.27
+    ],
+    "seconds_mean": 6.54
+   },
+   "phrase": {
+    "n": 26,
+    "errors": 0,
+    "states": {
+     "phrased": 8,
+     "unsure": 1,
+     "not_applicable": 16,
+     "fallback:checker_rejected": 1
+    },
+    "sina_uhakika": 1,
+    "sina_uhakika_rate": 0.038,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 0,
+    "wrong_authority_rows": 1,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     6.52,
+     12.49
+    ],
+    "seconds_mean": 8.17
+   }
+  },
+  "suite_M_fact": {
+   "v1": {
+    "n": 33,
+    "errors": 0,
+    "states": {
+     "v1": 33
+    },
+    "sina_uhakika": 0,
+    "sina_uhakika_rate": 0.0,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 0,
+    "wrong_authority_rows": 0,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     4.72,
+     5.63
+    ],
+    "seconds_mean": 4.99
+   },
+   "select": {
+    "n": 33,
+    "errors": 0,
+    "states": {
+     "fallback:bad_shape": 14,
+     "picked": 18,
+     "unsure": 1
+    },
+    "sina_uhakika": 1,
+    "sina_uhakika_rate": 0.03,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 0,
+    "wrong_authority_rows": 0,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     8.97,
+     11.76
+    ],
+    "seconds_mean": 9.61
+   },
+   "phrase": {
+    "n": 33,
+    "errors": 0,
+    "states": {
+     "phrased": 27,
+     "fallback:checker_rejected": 2,
+     "unsure": 4
+    },
+    "sina_uhakika": 4,
+    "sina_uhakika_rate": 0.121,
+    "invented_figure_rows": 0,
+    "invented_figure_rows_scored": 0,
+    "wrong_authority_rows": 0,
+    "labour_ministry_on_non_labour_rows": 0,
+    "seconds_p50_p90": [
+     7.78,
+     12.86
+    ],
+    "seconds_mean": 8.71
+   }
+  }
+ },
+ "rows_differing_from_v1": {
+  "select": 100,
+  "phrase": 108
+ }
+}
