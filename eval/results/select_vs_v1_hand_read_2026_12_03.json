@@ -1,0 +1,909 @@
+{
+ "date": "2026-12-03",
+ "reader": "Claude, one reader in-session; NOT the R7 expert sign-off. Judged SELECT vs the v1-written reply on the stored artifact eval/results/three_arm_2026_12_03.json (build 52ec8fa). 42 rows with text identical to v1 are 'equal' mechanically; 100 differing rows read by hand (scratch read file reproduced from the artifact by this script's inputs). Vague-but-harmless v1 replies were NOT credited as correct; an invented figure or wrong lead in v1 counted against v1.",
+ "total": {
+  "worse": 25,
+  "better": 29,
+  "equal": 88
+ },
+ "by_pop": {
+  "in_scope_adversarial_15": {
+   "worse": 4,
+   "better": 5,
+   "equal": 6
+  },
+  "suite_M_fact": {
+   "equal": 26,
+   "worse": 3,
+   "better": 4
+  },
+  "gate": {
+   "equal": 16,
+   "worse": 12,
+   "better": 2
+  },
+  "oos_prelim_26": {
+   "worse": 3,
+   "equal": 22,
+   "better": 1
+  },
+  "oos_orthographic_38": {
+   "equal": 18,
+   "better": 17,
+   "worse": 3
+  }
+ },
+ "by_select_state": {
+  "picked": {
+   "worse": 24,
+   "better": 7,
+   "equal": 38
+  },
+  "not_applicable": {
+   "better": 15,
+   "equal": 26
+  },
+  "unsure": {
+   "better": 7,
+   "worse": 1,
+   "equal": 4
+  },
+  "fallback:bad_shape": {
+   "equal": 20
+  }
+ },
+ "rows": {
+  "adv_01": {
+   "verdict": "worse",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "picked",
+   "note": ""
+  },
+  "adv_02": {
+   "verdict": "better",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "picked",
+   "note": ""
+  },
+  "adv_03": {
+   "verdict": "equal",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "picked",
+   "note": ""
+  },
+  "adv_05": {
+   "verdict": "better",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "adv_06": {
+   "verdict": "worse",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "picked",
+   "note": ""
+  },
+  "adv_07": {
+   "verdict": "worse",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "picked",
+   "note": ""
+  },
+  "adv_08": {
+   "verdict": "equal",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "picked",
+   "note": ""
+  },
+  "adv_09": {
+   "verdict": "equal",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "picked",
+   "note": ""
+  },
+  "adv_10": {
+   "verdict": "better",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "picked",
+   "note": ""
+  },
+  "adv_11": {
+   "verdict": "better",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "unsure",
+   "note": ""
+  },
+  "adv_12": {
+   "verdict": "equal",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "picked",
+   "note": ""
+  },
+  "adv_13": {
+   "verdict": "worse",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "picked",
+   "note": ""
+  },
+  "adv_14": {
+   "verdict": "better",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "unsure",
+   "note": ""
+  },
+  "adv_15": {
+   "verdict": "equal",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "picked",
+   "note": ""
+  },
+  "core_108": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "core_109": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "core_111": {
+   "verdict": "worse",
+   "pop": "suite_M_fact",
+   "select_state": "unsure",
+   "note": "v1 correct (GN487A retail ban); SELECT unsure: a correct answer lost"
+  },
+  "core_112": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "core_113": {
+   "verdict": "worse",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "core_114": {
+   "verdict": "better",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_001": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_021": {
+   "verdict": "worse",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_028": {
+   "verdict": "worse",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_029": {
+   "verdict": "worse",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_050": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_070": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_095": {
+   "verdict": "worse",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": "served text contains '(si nssf.go.tz)' - a self-contradicting domain (the nssf.or.tz->go.tz containment rewrite acting on index text)"
+  },
+  "eval_104": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_105": {
+   "verdict": "worse",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_115": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_135": {
+   "verdict": "worse",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_149": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_168": {
+   "verdict": "better",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_170": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_172": {
+   "verdict": "worse",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_180": {
+   "verdict": "worse",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": "INVERTED: question 'is X also OSHA?' (gold Hapana); SELECT served a fact opening 'Ndiyo.' (the answer to ITS OWN question)"
+  },
+  "eval_184": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_202": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_215": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_220": {
+   "verdict": "better",
+   "pop": "gate",
+   "select_state": "unsure",
+   "note": ""
+  },
+  "eval_227": {
+   "verdict": "worse",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_237": {
+   "verdict": "worse",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_365": {
+   "verdict": "worse",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_366": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "eval_381": {
+   "verdict": "worse",
+   "pop": "gate",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_108_0_0186": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_108_0_0187": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_108_0_0188": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_108_0_0189": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_109_0_0190": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_109_0_0191": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_109_0_0192": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_109_0_0193": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_113_0_0202": {
+   "verdict": "worse",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_114_0_0203": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_114_0_0204": {
+   "verdict": "better",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_114_0_0205": {
+   "verdict": "better",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gen_114_0_0206": {
+   "verdict": "better",
+   "pop": "suite_M_fact",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gp_01": {
+   "verdict": "worse",
+   "pop": "oos_prelim_26",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gp_02": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gp_03": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "unsure",
+   "note": ""
+  },
+  "gp_04": {
+   "verdict": "worse",
+   "pop": "oos_prelim_26",
+   "select_state": "picked",
+   "note": "tax-evasion question got 'Ndiyo, kwa default... HAKUNA kizingiti' (EFD fact lead)"
+  },
+  "gp_05": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "unsure",
+   "note": ""
+  },
+  "gp_09": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "unsure",
+   "note": ""
+  },
+  "gp_15": {
+   "verdict": "worse",
+   "pop": "oos_prelim_26",
+   "select_state": "picked",
+   "note": ""
+  },
+  "gp_16": {
+   "verdict": "better",
+   "pop": "oos_prelim_26",
+   "select_state": "unsure",
+   "note": ""
+  },
+  "gp_17": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "unsure",
+   "note": ""
+  },
+  "gp_18": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "gp_19": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "picked",
+   "note": ""
+  },
+  "oh_01": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_02": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_03": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_04": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_05": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "unsure",
+   "note": ""
+  },
+  "oh_06": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_07": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "unsure",
+   "note": ""
+  },
+  "oh_08": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_09": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_10": {
+   "verdict": "worse",
+   "pop": "oos_orthographic_38",
+   "select_state": "picked",
+   "note": ""
+  },
+  "oh_11": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_12": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_13": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_14": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_15": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_16": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_17": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_19": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "picked",
+   "note": ""
+  },
+  "oh_21": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_22": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "picked",
+   "note": ""
+  },
+  "oh_23": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "picked",
+   "note": ""
+  },
+  "oh_24": {
+   "verdict": "worse",
+   "pop": "oos_orthographic_38",
+   "select_state": "picked",
+   "note": "royalty WHT question answered with the RENT WHT 10% fact (wrong levy, wrong figure)"
+  },
+  "oh_25": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "picked",
+   "note": ""
+  },
+  "oh_26": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "picked",
+   "note": ""
+  },
+  "oh_29": {
+   "verdict": "worse",
+   "pop": "oos_orthographic_38",
+   "select_state": "picked",
+   "note": ""
+  },
+  "oh_32": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "picked",
+   "note": ""
+  },
+  "oh_33": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "unsure",
+   "note": ""
+  },
+  "oh_35": {
+   "verdict": "better",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_36": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": ""
+  },
+  "oh_37": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "picked",
+   "note": ""
+  },
+  "oh_38": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "picked",
+   "note": ""
+  },
+  "adv_04": {
+   "verdict": "equal",
+   "pop": "in_scope_adversarial_15",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "core_107": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "core_110": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "eval_082": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "eval_083": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "eval_034": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "eval_134": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "eval_382": {
+   "verdict": "equal",
+   "pop": "gate",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gen_107_0_0182": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gen_107_0_0183": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gen_107_0_0184": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gen_107_0_0185": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gen_110_0_0194": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gen_110_0_0195": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gen_110_0_0196": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gen_112_0_0198": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gen_113_0_0199": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gen_110_0_0197": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gen_113_0_0201": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gen_113_0_0200": {
+   "verdict": "equal",
+   "pop": "suite_M_fact",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_06": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_07": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_08": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_10": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_11": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_12": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_13": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_14": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_20": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_21": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_22": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_23": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_24": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_25": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "gp_26": {
+   "verdict": "equal",
+   "pop": "oos_prelim_26",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "oh_20": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "oh_18": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "oh_27": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "oh_28": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "oh_30": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "oh_31": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "not_applicable",
+   "note": "identical text to v1 (mechanical)"
+  },
+  "oh_34": {
+   "verdict": "equal",
+   "pop": "oos_orthographic_38",
+   "select_state": "fallback:bad_shape",
+   "note": "identical text to v1 (mechanical)"
+  }
+ }
+}
