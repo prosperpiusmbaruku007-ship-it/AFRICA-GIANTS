@@ -1,5 +1,41 @@
 # Africa Giants — Project Progress
 
+## 📋 2026-12-03 (later) — **SELECT MEASURED WORSE THAN v1 WHERE IT PICKS; THE SNAPSHOT IS PARKED AND chike-core NOW STARTS PLAIN IN ~116-131 s; THE LAST ENTRY'S "NOT PUSHED / NOT MEASURED" LINES ARE SUPERSEDED.**
+
+> **Provenance.** Every figure cites its artifact. The hand read is **one reader (Claude, in-session)**, not the R7 sign-off; every row's verdict is in the artifact so a second reader can overrule it.
+> **State at the end:** `origin/main` = `60ac2a0`; chike-core deployed from it (build `60ac2a0`); chike-inference unchanged at `52ec8fa`; v1 live for everyone, v2 for the founder's test phone only.
+
+### Corrections to the entry below (stated as corrections)
+- **"5 commits local-only / not pushed / not deployed / three-arm NOT run"** was true when written and is now false: those commits are pushed and deployed (`52ec8fa`), and the three-arm run exists (`eval/results/three_arm_2026_12_03.json`, build `52ec8fa`, 142 rows).
+- **Commit `0a796a9` said the artifact "does NOT record the pick diagnostics". That was wrong.** They are stored per row in `out.v2.phrase` (`why`, `covers`, `picks`, `english_pick`); I checked before re-running and did not re-run. Of the 12 "unsure": 2 below the score floor, 6 the model said none cover, 4 picked text too long; **none were English-row picks** (the 19 `english_pick=true` rows are two-pick replies where one pick was English and the other was sent). What the artifact does NOT hold is the raw model output on the **20 `bad_shape` fallbacks** (14 suite, 5 gate, 1 orthographic). `_parse_picks` rejects a duplicate pick or `first=0, second!=0`; the likely cause is the model returning the same number twice, **unverified**. Next step if SELECT is pursued: log `obj` on `bad_shape`.
+- The earlier entry's "natural starts restore" claim chain is already corrected in its section 5; the memory request did not fix it either (below).
+
+### 1. Three-arm automated figures (`eval/results/three_arm_analysis_2026_12_03.json`, 142 rows)
+| arm | invented-figure rows (30 gate rows scored) | wrong authority | "Sina uhakika" | latency p50 / p90 (s) |
+|---|---|---|---|---|
+| v1-written | 7 | 5 | 0 (0%) | 5.0 / 10.0 |
+| SELECT | 1 | 2 | 12 (8.5%) | 6.8 / 15.2 |
+| fixed PHRASE | 0 | 2 | 13 (9.2%) | 7.9 / 16.5 |
+**"Gold-figure matches" is not a field of that analysis** and was not computed. Proxies only (R38/R12b): the invented-figure check cannot see a wrong-topic fact.
+
+### 2. SELECT vs v1, hand read of all 142 (`eval/results/select_vs_v1_hand_read_2026_12_03.json`)
+**Overall 29 better / 25 worse / 88 equal** (42 identical texts counted equal mechanically; 100 differing rows read). **But the split by what SELECT did is the finding:**
+- **Rows where SELECT picked a fact (69): 7 better / 24 worse / 38 equal.** By population: gate 2 better / 12 worse of 25 differing; suite 4 / 3; in-scope adversarial 5 / 4.
+- Rows where the out-of-scope gate answered (41, `not_applicable`): 15 better, 0 worse. **That is the OOS gate, which a v2 sender gets without SELECT; it is not SELECT's win.**
+- Rows where SELECT abstained (12, `unsure`): 7 better / 1 worse / 4 equal. **Abstaining is the useful half.**
+- **Failure shapes of a pick:** (a) a **wrong-topic fact** (trademark fees for a company-registration question; PAYE for a withholding question; the RENT WHT 10% for a royalty question, `oh_24`); (b) **a picked fact's own lead carried across questions**: facts that open "Ndiyo." answered a *different* question, **inverting `eval_180`** (gold Hapana; SELECT "Ndiyo"); (c) two picks concatenated with the second unrelated; (d) **served text containing "(si nssf.go.tz)"**, a self-contradicting domain from the nssf.or.tz containment rewrite acting on index text (R25's rewrite reaching a place it was not scoped to; not fixed here); (d) a correct v1 answer lost to "unsure" (`core_111`).
+- **Decision input (founder decides):** SELECT as built is **worse than v1 on in-scope questions where it answers**, and should not replace the v1 fact path. Its abstention behaviour and the OOS gate are separable and keep their value. Caveats: one reader; vague-but-harmless v1 replies were not credited as correct; 20 `bad_shape` rows fell to v1 and count as equal.
+
+### 3. chike-core: snapshot parked, plain compile-cache start (founder decision 4)
+- `60ac2a0`: `CoreQwen` has no `enable_memory_snapshot` / GPU snapshot / sleep mode / restore phase; one `@modal.enter()` loads and warms one guided request; scale-to-zero, no keep-warm, the 24 GiB memory **request** kept (request only, no limit; **not shown harmless or useful**: it did not help restores, and it is unmeasured whether it costs anything now). `scripts/post_deploy_warm.py` gained `--mode plain` (default): ok needs `restore == cold_load` and **no** restore/snapshot activity in the logs. Tests rewritten; **5 plants caught**.
+- R16: pre-flight needs `--app-name chike-core` (the app name is built from an env var, so the script cannot read the literal; it exited 2 without it). Gates 1-3 OK, stop, deploy in 8.3 s.
+- **Two natural starts** (`eval/results/plain_cold_start_2026_12_03.json`): **131 s and 116 s**, `restore cold_load`, **0 restore attempts, 0 snapshot builds in the logs** (the second after a natural scale-down). Compare 109-136 s for the failed restores and 3 of 16 successes before.
+- The 24 GiB request test before the switch: **0 of 3 verifiable restores** (`natural_cold_start_after_memory_request_2026_12_03.json`; start 1 unverifiable, 5.7 s, no restore or build in the logs).
+- **Open, founder:** keep-warm before real participants use v2 (a cold start is ~2 min).
+
+### 4. Open
+1. SELECT: log raw output on `bad_shape`; decide whether to keep only its abstain step. 2. The "(si nssf.go.tz)" text in served index rows. 3. `eval_089` gold (stale "10th") still queued for its own primary pass (R28). 4. Keep-warm decision. 5. The kaggle gate flag (`locality_guard`), R10 dir.
+
 ## 📋 2026-12-02/03 — **THE OUT-OF-SCOPE GATE AND THE LOCALITY GUARD ARE LIVE; THE PHRASE STEP MEASURED WORSE THAN v1 AND STAYS OFF; SNAPSHOT RESTORES FAIL 81% OF THE TIME AND I TOLD YOU THEY DIDN'T.**
 
 > **Provenance of this entry.** Everything below is from this session's own measurements; each claim cites the artifact or commit that holds it. The hand adjudications are **one reader (Claude, in-session)** and are
