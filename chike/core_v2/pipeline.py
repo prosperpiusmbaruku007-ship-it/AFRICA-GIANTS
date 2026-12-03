@@ -14,7 +14,7 @@ import json
 import re
 
 from chike import clarification as clar, swahili_numbers as swn
-from chike.core_v2 import checker, frame as F, phrase as PH, policy, selection as SEL, session as S, validate as V
+from chike.core_v2 import checker, frame as F, phrase as PH, policy, relative as R, selection as SEL, session as S, validate as V
 
 def _fmt(n):
     return f"{int(n):,}"
@@ -168,6 +168,24 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
             out["clarify"] = bool(out.get("path", "").endswith(":ask"))
             diag["canonical"] = q
             return finish(out)
+
+    # 2a'. A RELATIVE FOLLOW-UP on a stored slot ("nikiajiri mmoja zaidi je", "nusu yake"): apply the stated change to the stored value, deterministically, then answer through the existing engines (no model call).
+    # Only when no question is pending and the whole message is the relative phrase (chike/core_v2/relative.py); anything else goes the normal way.
+    rel = None if pend else R.update(text, sess.get("slots") or {}, sess.get("topic"))
+    if rel:
+        S.set_slot(sess, rel["slot"], rel["new"])
+        topic = sess["topic"]
+        fr = {"topic": topic, "task": "applicability" if topic == "sdl" else "compute", "multi_topics": []}
+        q = canonical_question(fr, sess["slots"], text, context=True)
+        out = _run_answer(answerer, q)
+        out["frame"] = {**fr, "slots": dict(sess["slots"]), "source": "relative_update"}
+        out["clarify"] = bool(out.get("path", "").endswith(":ask"))
+        out["action"] = "answer"
+        diag.update({"relative_update": {k: rel[k] for k in ("slot", "old", "new", "op")}, "canonical": q, "policy": "relative_update"})
+        ask = _is_slot_ask(out)
+        if ask:
+            S.set_pending(sess, *ask)
+        return finish(out)
 
     # 2b. BARE FRAGMENT WITH NO PENDING QUESTION AND NO SESSION CONTEXT: one fixed clarification, BEFORE the model (independent of it); never the fact path or an engine
     bf = policy.bare_fragment_decision(text, has_context=bool(pend) or bool(hist))
