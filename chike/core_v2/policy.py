@@ -102,6 +102,37 @@ def foreign_jurisdiction(text):
     return None
 
 
+# EXPLICIT OUT-OF-SCOPE TOPICS (founder, 2026-12-03, decision 2; scope decisions + R11): a message whose TOPIC is one of these gets the polite refusal and never reaches the v1 fact path, where an answer is
+# invented (measured: stamp duty, transfer pricing, imports). Deterministic: independent of the model's flag. Zanzibar-own-rules (ZRA) and another country's tax are `foreign_jurisdiction` above.
+# Word-bounded forms only (R17); each topic lists the Swahili term, the English term and the spellings the out-of-scope sets actually contain.
+_OOS_TOPICS = (
+    ("stamp_duty", r"stamp\s+duty|(?:ushuru|kodi)\s+(?:wa|ya)\s+(?:stempu|stampu|stepmu|stamp)"),
+    ("transfer_pricing", r"transfer\s+pricing|bei\s+ya\s+u(?:ha|a)misho"),
+    ("digital_services_tax", r"digital\s+services?\s+tax|huduma\s+za\s+kidijitali"),
+    ("depreciation", r"depreciation|uchakavu"),
+    ("customs", r"customs\s+(?:duty|duties|tariffs?)|import\s+duty|ushuru\s+wa\s+(?:forodha|foradha|forodh\w*)|watu\s+wa\s+(?:forodha|foradha)"),
+    ("excise", r"excise|ushuru\s+wa\s+bidhaa"),
+    ("capital_gains", r"capital\s+gains?|cgt|faida\s+ya\s+mtaji"),
+    ("property_tax", r"property\s+tax|kodi\s+ya\s+majengo"),
+    ("crypto", r"crypto(?:currency|currencies)?|bitcoin|sarafu\s+za\s+kidijitali|sarafu\s+mtandao"),
+)
+_OOS_TOPIC_RX = tuple((name, re.compile(r"\b(?:" + pat + r")\b", re.I)) for name, pat in _OOS_TOPICS)
+# A supported subject in the same message still proceeds ("PAYE ya mfanyakazi wa forodha"). The escape is the NAMED LEVIES / BODIES / ACTS only: NOT a person or company noun (kampuni, mfanyakazi, mgeni...) and
+# not a generic tax word, because the out-of-scope questions themselves say "kampuni" ("ushuru wa stempu kwa mkataba wa kampuni") and an escape on that word would let exactly those through.
+_OOS_ESCAPE = re.compile(r"\b(?:paye|nssf|sdl|wcf|vat|efd|nhif|brela|osha|zuio|with\s?-?holding|with?hold(?:ing)?|wht|gn\s*487a|gn\s*605a|kima\s+cha\s+chini|amt|alternative\s+minimum\s+tax|simplified\s+(?:customs|certificate)|eac|comesa|str|common\s+list)\b", re.I)
+
+
+def out_of_scope_topic(text):
+    """The first explicit out-of-scope topic the message is ABOUT, else None. PURE. None when a supported levy/body/act is named in the same message."""
+    t = text or ""
+    if _OOS_ESCAPE.search(t):
+        return None
+    for name, rx in _OOS_TOPIC_RX:
+        if rx.search(t):
+            return name
+    return None
+
+
 _SMALL = [
     ("thanks", re.compile(r"\b(?:asante|shukran|ahsante|thanks?|thank\s+you|barikiwa|hongera)\b", re.I)),
     ("who", re.compile(r"\b(?:wewe\s+ni\s+nani|ni\s+nani\s+wewe|jina\s+lako|who\s+are\s+you|unaitwa\s+nani)\b", re.I)),
@@ -207,6 +238,12 @@ def decide(frame, merged_slots, text, violations, session, context=True, current
     #     refusal, never instant-sent). Deterministic, so it does not depend on the model's flag. Currency and a person's nationality are not a foreign jurisdiction (see foreign_jurisdiction).
     if foreign_jurisdiction(text):
         return {"action": "oos", "reply": K.REFUSAL_TEXT, "route": "refusal", "pending": None, "why": "foreign_jurisdiction"}
+
+    # 0c. AN EXPLICIT OUT-OF-SCOPE TOPIC (founder, 2026-12-03): stamp duty, transfer pricing, digital services tax, depreciation, customs, excise, capital gains, property tax, crypto. The polite refusal,
+    #     never the fact path; a named supported levy/body in the same message still proceeds (see out_of_scope_topic).
+    oos_topic = out_of_scope_topic(text)
+    if oos_topic:
+        return {"action": "oos", "reply": K.REFUSAL_TEXT, "route": "refusal", "pending": None, "why": "oos_topic:" + oos_topic}
 
     # 1. small talk (only when the message names no supported topic: "asante, na SDL je?" is a question)
     if frame.get("is_smalltalk") and not supported:

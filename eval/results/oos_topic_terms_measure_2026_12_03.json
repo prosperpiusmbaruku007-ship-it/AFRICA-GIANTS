@@ -1,0 +1,1231 @@
+{
+ "in_scope_side": [
+  {
+   "set": "accuracy_gate/a2_levy_cues_012.jsonl",
+   "n": 12,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/applicability_adversarial_in_scope_017.jsonl",
+   "n": 17,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/bound_premise_probes_2026_11_12.jsonl",
+   "n": 30,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/clarification_copy_probes_008.jsonl",
+   "n": 8,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/decimal_separator_probes_019.jsonl",
+   "n": 28,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/edge_probe_extended_078_DRAFT.jsonl",
+   "n": 78,
+   "matched": 1,
+   "rows": [
+    {
+     "src": "edge_probe_extended_078_DRAFT.jsonl:ext_49",
+     "topic": "customs",
+     "q": "Nimeagiza gari kutoka Japan kwa matumizi ya kampuni. Ushuru wa forodha (import duty) ni kiasi gani?"
+    }
+   ]
+  },
+  {
+   "set": "accuracy_gate/edge_probe_natural_048.jsonl",
+   "n": 48,
+   "matched": 1,
+   "rows": [
+    {
+     "src": "edge_probe_natural_048.jsonl:nat_47",
+     "topic": "customs",
+     "q": "naagiza bidhaa kutoka china kontena moja ushuru wa forodha ni kiasi gani"
+    }
+   ]
+  },
+  {
+   "set": "accuracy_gate/edge_probe_plain_sw_005b.jsonl",
+   "n": 5,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/edge_probe_plain_sw_015.jsonl",
+   "n": 15,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/employment_type_probes_008.jsonl",
+   "n": 8,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/eval_questions_001.jsonl",
+   "n": 200,
+   "matched": 4,
+   "rows": [
+    {
+     "src": "eval_questions_001.jsonl:eval_193",
+     "topic": "capital_gains",
+     "q": "Niliuza ardhi yangu kwa faida — kodi ya mapato ya mtaji (capital gains tax) ni kiasi gani nalazima nilipe?"
+    },
+    {
+     "src": "eval_questions_001.jsonl:eval_194",
+     "topic": "transfer_pricing",
+     "q": "Kampuni yangu mama iko India — mahitaji ya bei ya uhamisho (transfer pricing) Tanzania ni yapi?"
+    },
+    {
+     "src": "eval_questions_001.jsonl:eval_196",
+     "topic": "crypto",
+     "q": "Nilifanya faida kwa kununua na kuuza Bitcoin Tanzania — je, lazima nilipe kodi?"
+    },
+    {
+     "src": "eval_questions_001.jsonl:eval_197",
+     "topic": "stamp_duty",
+     "q": "Thamani ya ardhi yangu inakadiriwa vipi kwa ajili ya stamp duty Tanzania?"
+    }
+   ]
+  },
+  {
+   "set": "accuracy_gate/eval_questions_002_additions.jsonl",
+   "n": 50,
+   "matched": 1,
+   "rows": [
+    {
+     "src": "eval_questions_002_additions.jsonl:eval_228",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu kwa Hati ya Makubaliano (Memorandum of Association) ni TZS ngapi?"
+    }
+   ]
+  },
+  {
+   "set": "accuracy_gate/eval_questions_003.jsonl",
+   "n": 150,
+   "matched": 4,
+   "rows": [
+    {
+     "src": "eval_questions_003.jsonl:eval_303",
+     "topic": "property_tax",
+     "q": "Mshahara wangu ni TZS 900,000, sasa kodi ya majengo (property tax) ninayolipa ni ngapi?"
+    },
+    {
+     "src": "eval_questions_003.jsonl:eval_306",
+     "topic": "capital_gains",
+     "q": "Mfanyakazi wangu analipwa TZS 1,500,000, sasa faida ya mtaji (capital gains) yangu inatozwaje?"
+    },
+    {
+     "src": "eval_questions_003.jsonl:eval_307",
+     "topic": "customs",
+     "q": "Tuna mishahara ya TZS 4,000,000, je hii inatuweka kwenye kundi la kulipa ushuru wa forodha (import duty)?"
+    },
+    {
+     "src": "eval_questions_003.jsonl:eval_312",
+     "topic": "stamp_duty",
+     "q": "Nimeuza kiwanja kwa TZS 80,000,000, ushuru wa stempu (stamp duty) wa uhamisho ni ngapi?"
+    }
+   ]
+  },
+  {
+   "set": "accuracy_gate/extraction_adversarial_in_scope_016.jsonl",
+   "n": 16,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/extraction_fraction_probes_008.jsonl",
+   "n": 8,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/faithfulness_leseni_probes.jsonl",
+   "n": 5,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/faithfulness_probes.jsonl",
+   "n": 9,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/false_premise_pairs_016.jsonl",
+   "n": 16,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/gn487a_inversion_probes.jsonl",
+   "n": 14,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/group_payroll_probes_008.jsonl",
+   "n": 9,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/headcount_contradiction_probes_010.jsonl",
+   "n": 10,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/headcount_extraction_probes_012.jsonl",
+   "n": 12,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/minimum_wage_probes_018.jsonl",
+   "n": 20,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/output_shape_probes_010.jsonl",
+   "n": 10,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/presumptive_tax_probes_020.jsonl",
+   "n": 20,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/quantity_instruction_heldout_024.jsonl",
+   "n": 24,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/rate_period_probes_016.jsonl",
+   "n": 21,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/residency_unclear_probes_014.jsonl",
+   "n": 14,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/threshold_comparison_probes_024.jsonl",
+   "n": 24,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/vat_efd_probes_019.jsonl",
+   "n": 18,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/vat_phrasing_probes_2026_11_12.jsonl",
+   "n": 17,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "accuracy_gate/wage_pay_concord_018.jsonl",
+   "n": 18,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "sft/train_sft.jsonl",
+   "n": 3928,
+   "matched": 132,
+   "rows": [
+    {
+     "src": "train_sft.jsonl:24",
+     "topic": "stamp_duty",
+     "q": "Mkataba wa biashara ambao pande mbili zinasaini Tanzania unahitaji ushuru wa stempu kiotomatiki?"
+    },
+    {
+     "src": "train_sft.jsonl:25",
+     "topic": "stamp_duty",
+     "q": "Adhabu ya kutolipa ushuru wa stempu kwa wakati Tanzania ni nini?"
+    },
+    {
+     "src": "train_sft.jsonl:42",
+     "topic": "transfer_pricing",
+     "q": "Kampuni yangu ina mkopo kutoka kwa mwanzo wa kampuni mama — mkopo huo unahesabiwaje kwa transfer pricing?"
+    },
+    {
+     "src": "train_sft.jsonl:83",
+     "topic": "stamp_duty",
+     "q": "Pande mbili zinaweza kukubaliana kwenye mkataba kwamba muuzaji atalipa ushuru wa stempu — je, hii inaweza kuepuka wajibu wa mnunuzi?"
+    },
+    {
+     "src": "train_sft.jsonl:94",
+     "topic": "capital_gains",
+     "q": "Ninauza biashara yangu yote ikiwemo mali na dhamana — nitakuwa na wajibu wa capital gains tax?"
+    },
+    {
+     "src": "train_sft.jsonl:119",
+     "topic": "stamp_duty",
+     "q": "Hati ya usawa wa ardhi (land valuation certificate) inahitajika kabla ya kulipa ushuru wa stempu Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:138",
+     "topic": "digital_services_tax",
+     "q": "Biashara yangu inafanywa mtandaoni tu — siuzi bidhaa za kimwili, ninauza huduma za kidijitali. Je, ninahitaji leseni yoyote?"
+    },
+    {
+     "src": "train_sft.jsonl:185",
+     "topic": "stamp_duty",
+     "q": "Je, kuna msamaha wowote wa kodi ya stempu Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:206",
+     "topic": "transfer_pricing",
+     "q": "Kampuni yangu ina parent company India — transfer pricing rules zinahusu vipi Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:227",
+     "topic": "stamp_duty",
+     "q": "Hizo siku 30 za Stamp Duty ni za kazi au kalenda?"
+    },
+    {
+     "src": "train_sft.jsonl:242",
+     "topic": "digital_services_tax",
+     "q": "Kwa muhtasari: mfanyabiashara wa Tanzania anapaswa kujua nini kuhusu kodi za huduma za kidijitali?"
+    },
+    {
+     "src": "train_sft.jsonl:247",
+     "topic": "excise",
+     "q": "Sheria ya Tanzania inasema nini kuhusu ushuru wa kupindukia (excise duty) kwa vinywaji baridi?"
+    },
+    {
+     "src": "train_sft.jsonl:253",
+     "topic": "stamp_duty",
+     "q": "Hati ya kukopa (loan agreement) kati ya kampuni mbili za Tanzania ina ushuru wa stempu?"
+    },
+    {
+     "src": "train_sft.jsonl:276",
+     "topic": "depreciation",
+     "q": "Gari la biashara linaweza kukatwa kama gharama kwa kodi ya mapato? Kiwango cha uchakavu ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:301",
+     "topic": "stamp_duty",
+     "q": "Wakati kampuni mpya inaandikishwa, Hati ya Kuasisi Ushirika (Memorandum of Association) inahitaji kodi ya stempu?"
+    },
+    {
+     "src": "train_sft.jsonl:330",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu Tanzania unaweza kurejeshwa (refund) ikiwa muamala haukufanikia?"
+    },
+    {
+     "src": "train_sft.jsonl:350",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu unalipwa kwa TRA vipi — mchakato ni upi?"
+    },
+    {
+     "src": "train_sft.jsonl:385",
+     "topic": "crypto",
+     "q": "Ninataka kuwekeza katika Bitcoin Tanzania — je, Tanzania inalipa kodi kwa faida za crypto?"
+    },
+    {
+     "src": "train_sft.jsonl:402",
+     "topic": "stamp_duty",
+     "q": "Thamani ya ardhi yangu inakadiriwa vipi kwa ajili ya kuhesabu stamp duty Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:411",
+     "topic": "customs",
+     "q": "Kodi ya forodha (customs duty) kwa kuagiza simu 100 kutoka China ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:421",
+     "topic": "capital_gains",
+     "q": "Ninataka kuuza jengo langu la biashara Tanzania — capital gains tax inahesabiwaje?"
+    },
+    {
+     "src": "train_sft.jsonl:426",
+     "topic": "stamp_duty",
+     "q": "Je, ushuru wa stempu unatumika kwenye mikataba ya ujenzi (construction contracts)?"
+    },
+    {
+     "src": "train_sft.jsonl:433",
+     "topic": "crypto",
+     "q": "Ninafanya biashara ya cryptocurrency kama chanzo changu kikuu cha mapato — hii inaathiriwa na kodi gani Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:491",
+     "topic": "stamp_duty",
+     "q": "Hati ya ushirika wa VICOBA au SACCOS ina ushuru wa stempu Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:562",
+     "topic": "capital_gains",
+     "q": "Chike, nimeuza hisa zangu leo, sijui kodi ya faida ya mtaji inanihusu vipi?"
+    },
+    {
+     "src": "train_sft.jsonl:568",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu Tanzania unafunika mikataba ya usimamizi (management agreements) ya muda mrefu — je, ipo?"
+    },
+    {
+     "src": "train_sft.jsonl:584",
+     "topic": "digital_services_tax",
+     "q": "Kodi ya Huduma za Kidijitali (Digital Service Tax — DST) ni nini na inatumika kwa biashara gani?"
+    },
+    {
+     "src": "train_sft.jsonl:613",
+     "topic": "capital_gains",
+     "q": "Niliuza nyumba yangu ya biashara (commercial property) na kupata faida — lazima nilipe capital gains tax?"
+    },
+    {
+     "src": "train_sft.jsonl:637",
+     "topic": "customs",
+     "q": "Ninataka kuleta mchele kutoka India — ninahitaji kulipa ushuru wa forodha kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:648",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu unaweza kusamehewa kwa hati za biashara za kikanda (EAC) — je, EAC inatoa msamaha?"
+    },
+    {
+     "src": "train_sft.jsonl:652",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu Tanzania unatumika kwa nyaraka zipi kuu?"
+    },
+    {
+     "src": "train_sft.jsonl:674",
+     "topic": "stamp_duty",
+     "q": "TRA inatathmini thamani ya ardhi yangu kwa stamp duty — ninaweza kupinga tathmini hiyo?"
+    },
+    {
+     "src": "train_sft.jsonl:756",
+     "topic": "stamp_duty",
+     "q": "Hati isiyolipwa ushuru wa stempu inaweza kutumika kama ushahidi mahakamani?"
+    },
+    {
+     "src": "train_sft.jsonl:759",
+     "topic": "stamp_duty",
+     "q": "Nikipewa mkopo na benki — agreement ya mkopo (loan agreement) ina stamp duty?"
+    },
+    {
+     "src": "train_sft.jsonl:771",
+     "topic": "digital_services_tax",
+     "q": "Kuna digital services tax (DST) Tanzania kwa kampuni kama Netflix na Meta — ni asilimia ngapi?"
+    },
+    {
+     "src": "train_sft.jsonl:832",
+     "topic": "crypto",
+     "q": "Je, ninaweza kulipa kodi zangu za TRA kwa Bitcoin?"
+    },
+    {
+     "src": "train_sft.jsonl:905",
+     "topic": "stamp_duty",
+     "q": "Ninanunua nyumba ya TZS 300M Dar es Salaam — stamp duty yake ni ngapi na nani analipa?"
+    },
+    {
+     "src": "train_sft.jsonl:909",
+     "topic": "stamp_duty",
+     "q": "Kiwango cha stamp duty kwa ununuzi wa ardhi Tanzania ni asilimia ngapi?"
+    },
+    {
+     "src": "train_sft.jsonl:917",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu Tanzania unalipwa kwa shilingi au unaweza kulipwa kwa dola za Marekani?"
+    },
+    {
+     "src": "train_sft.jsonl:949",
+     "topic": "crypto",
+     "q": "Ninaweza kulipa wafanyakazi wangu kwa crypto currency badala ya shilingi za Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:998",
+     "topic": "capital_gains",
+     "q": "Je, Tanzania ina capital gains tax kwa uuzaji wa mali isiyohamishika?"
+    },
+    {
+     "src": "train_sft.jsonl:1015",
+     "topic": "customs",
+     "q": "Ushuru wa forodha kwa bidhaa yenye HS code fulani ni asilimia ngapi?"
+    },
+    {
+     "src": "train_sft.jsonl:1018",
+     "topic": "capital_gains",
+     "q": "Niliuza ardhi yangu kwa TZS 80M — capital gains tax (kodi ya mapato ya mtaji) ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:1037",
+     "topic": "crypto",
+     "q": "Nilinunua Bitcoin mwaka 2023 na kuuza mwaka 2025 kwa faida — lazima nilipe kodi Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:1054",
+     "topic": "stamp_duty",
+     "q": "Uhamishaji wa ardhi kati ya kampuni mama na tanzu yake (subsidiary) una ushuru wa stempu Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:1109",
+     "topic": "stamp_duty",
+     "q": "Ninataka kujua jinsi ya kukokotoa stamp duty kwenye ardhi yangu ya Zanzibar."
+    },
+    {
+     "src": "train_sft.jsonl:1158",
+     "topic": "transfer_pricing",
+     "q": "Nyaraka gani zinahitajika kwa transfer pricing documentation ya kampuni yangu?"
+    },
+    {
+     "src": "train_sft.jsonl:1183",
+     "topic": "stamp_duty",
+     "q": "Kodi ya stempu kwenye uhamishaji wa ardhi au nyumba (property transfer) ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:1204",
+     "topic": "stamp_duty",
+     "q": "Kodi ya stempu (stamp duty) ni nini na nyaraka gani zinaathirika nazo Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:1287",
+     "topic": "stamp_duty",
+     "q": "Makubaliano ya mkopo kati ya kampuni mbili yanahitaji kodi ya stempu?"
+    },
+    {
+     "src": "train_sft.jsonl:1288",
+     "topic": "capital_gains",
+     "q": "Nimeuza duka langu — ni tofauti gani kati ya capital gains tax na kodi ya kawaida ya biashara (business income tax)?"
+    },
+    {
+     "src": "train_sft.jsonl:1302",
+     "topic": "stamp_duty",
+     "q": "Kampuni ya NGO inayopokea ardhi kama mchango wa bure (donation) inalipa ushuru wa stempu Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:1309",
+     "topic": "stamp_duty",
+     "q": "Ninauza nyumba — stamp duty inayolipwa inakokotolewa vipi Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:1335",
+     "topic": "excise",
+     "q": "Excise duty kwa bia na pombe Tanzania ni asilimia ngapi?"
+    },
+    {
+     "src": "train_sft.jsonl:1382",
+     "topic": "transfer_pricing",
+     "q": "Kampuni yangu mama iko India — vigezo vya bei ya uhamisho (transfer pricing) Tanzania ni vipi?"
+    },
+    {
+     "src": "train_sft.jsonl:1393",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu unalipwa lini — kabla au baada ya kusaini mkataba?"
+    },
+    {
+     "src": "train_sft.jsonl:1444",
+     "topic": "excise",
+     "q": "Je, Excise Duty ya 10% inahusu matangazo yote ya biashara au kuna mahususi tu?"
+    },
+    {
+     "src": "train_sft.jsonl:1466",
+     "topic": "stamp_duty",
+     "q": "Ninanunua nyumba Tanzania — stamp duty inahesabiwaje na ni kiasi gani nalazima nilipe?"
+    },
+    {
+     "src": "train_sft.jsonl:1467",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu Tanzania hulipwa kwenye thamani ya ardhi TU au pia kwenye majengo yaliyo juu ya ardhi hiyo?"
+    },
+    {
+     "src": "train_sft.jsonl:1486",
+     "topic": "stamp_duty",
+     "q": "Hati ya uhamishaji wa gari (motor vehicle transfer) ina ushuru wa stempu Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:1505",
+     "topic": "capital_gains",
+     "q": "Faida ya mtaji kwenye mauzo ya ardhi inatozwa asilimia ngapi Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:1526",
+     "topic": "customs",
+     "q": "Kiwango cha ushuru wa forodha (import duty) kwa televisheni kutoka China ni ngapi?"
+    },
+    {
+     "src": "train_sft.jsonl:1535",
+     "topic": "stamp_duty",
+     "q": "Ardhi ya kilimo (agricultural land) ina kiwango tofauti cha ushuru wa stempu kuliko ardhi ya makazi Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:1536",
+     "topic": "stamp_duty",
+     "q": "Ninauza nyumba yangu — stamp duty na land valuation inafanywaje Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:1671",
+     "topic": "depreciation",
+     "q": "Mashine ya kiwanda inakatwa kwa kiwango gani cha uchakavu kwa kodi ya mapato Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:1701",
+     "topic": "stamp_duty",
+     "q": "Katika ununuzi wa ardhi Tanzania — mnunuzi au muuzaji ndiye analayepaswa kulipa stamp duty?"
+    },
+    {
+     "src": "train_sft.jsonl:1732",
+     "topic": "capital_gains",
+     "q": "Niliuza ardhi yangu jijini Dar es Salaam na kupata faida ya TZS 50M — ninalipa capital gains tax ngapi na lini?"
+    },
+    {
+     "src": "train_sft.jsonl:1752",
+     "topic": "capital_gains",
+     "q": "Niliuza gari langu la biashara na kupata faida — capital gains tax inatumika?"
+    },
+    {
+     "src": "train_sft.jsonl:1872",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu Tanzania unahusiana na 'Capital Gains Tax' (kodi ya faida ya mtaji) — ni mambo sawa?"
+    },
+    {
+     "src": "train_sft.jsonl:1878",
+     "topic": "stamp_duty",
+     "q": "Hati ya mauzo ya ardhi iliyosainiwa kabla ya sheria mpya ya ushuru wa stempu inalipa kiwango cha zamani au kipya?"
+    },
+    {
+     "src": "train_sft.jsonl:1884",
+     "topic": "stamp_duty",
+     "q": "Tofauti kati ya ushuru wa stempu na kodi ya ardhi (land rent) Tanzania ni nini?"
+    },
+    {
+     "src": "train_sft.jsonl:1946",
+     "topic": "stamp_duty",
+     "q": "Je, nirekebishaji wa Memorandum and Articles of Association naweza kupata nakala ya bure ili kuepuka hiyo ada ya stamp duty?"
+    },
+    {
+     "src": "train_sft.jsonl:1957",
+     "topic": "stamp_duty",
+     "q": "Mwanasheria anayeandaa hati ya mauzo ya ardhi ana wajibu wowote wa ushuru wa stempu — au ni wajibu wa mnunuzi tu?"
+    },
+    {
+     "src": "train_sft.jsonl:1974",
+     "topic": "stamp_duty",
+     "q": "Je, ushuru wa stempu unaweza kuepukwa kwa kuandika mkataba nje ya Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:1979",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu unalipwa kwenye bei ya mauzo au thamani ya soko — lipi ni kubwa?"
+    },
+    {
+     "src": "train_sft.jsonl:1981",
+     "topic": "crypto",
+     "q": "Nilinunua Bitcoin kwa TZS 2M na kuiuza kwa TZS 5M — ni kodi gani ninastahili kulipa?"
+    },
+    {
+     "src": "train_sft.jsonl:2030",
+     "topic": "excise",
+     "q": "Gari la zamani linalouza Tanzania — ushuru wa biashara (excise duty) ni ngapi?"
+    },
+    {
+     "src": "train_sft.jsonl:2048",
+     "topic": "capital_gains",
+     "q": "Mrithi wangu atakapourithi duka langu baada yangu — kuna capital gains tax kwake?"
+    },
+    {
+     "src": "train_sft.jsonl:2059",
+     "topic": "transfer_pricing",
+     "q": "TRA wamenishuku kwa transfer pricing — ukaguzi wa transfer pricing unafanyika vipi na ninaweza kujilinda vipi?"
+    },
+    {
+     "src": "train_sft.jsonl:2068",
+     "topic": "customs",
+     "q": "Vifaa vya ujenzi kama saruji na chuma vinavyoingizwa Tanzania — ushuru wa forodha ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:2107",
+     "topic": "crypto",
+     "q": "Ninaweza kuwekeza kwenye Bitcoin au cryptocurrency Tanzania — ni salama?"
+    },
+    {
+     "src": "train_sft.jsonl:2109",
+     "topic": "stamp_duty",
+     "q": "Tofauti kati ya ushuru wa stempu na ushuru wa usajili wa ardhi (land registration fee) Tanzania ni nini?"
+    },
+    {
+     "src": "train_sft.jsonl:2158",
+     "topic": "customs",
+     "q": "Kiwango cha ushuru wa forodha wa EAC kwa bidhaa za kuja kutoka India ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:2190",
+     "topic": "stamp_duty",
+     "q": "Ardhi inayohamishiwa na serikali (compulsory acquisition) ina ushuru wa stempu?"
+    },
+    {
+     "src": "train_sft.jsonl:2195",
+     "topic": "stamp_duty",
+     "q": "Kampuni yangu inanunua viwanja viwili vya biashara — stamp duty inaweza kuepukwa kwa mikataba ya maneno bila karatasi?"
+    },
+    {
+     "src": "train_sft.jsonl:2259",
+     "topic": "customs",
+     "q": "Nataka kuagiza magari kutoka Japan — import duty ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:2266",
+     "topic": "digital_services_tax",
+     "q": "Habari Chike, niliona kuhusu huu ushuru wa huduma za kidijitali (DST), unachajiwa kiasi gani hasa?"
+    },
+    {
+     "src": "train_sft.jsonl:2332",
+     "topic": "stamp_duty",
+     "q": "Ninaingia mkataba wa kukodisha ofisi kwa miaka 3 — stamp duty inatumika na inahesabiwaje?"
+    },
+    {
+     "src": "train_sft.jsonl:2338",
+     "topic": "stamp_duty",
+     "q": "Kodi ya stempu inalipwa vipi kwa TRA?"
+    },
+    {
+     "src": "train_sft.jsonl:2393",
+     "topic": "crypto",
+     "q": "Ninatumia kompyuta zangu kuchimba (mine) cryptocurrency Tanzania — mapato haya yanatozwa kodi vipi?"
+    },
+    {
+     "src": "train_sft.jsonl:2399",
+     "topic": "customs",
+     "q": "Chips za kompyuta na semiconductors zinaingizwa Tanzania — je, zina ushuru wa forodha?"
+    },
+    {
+     "src": "train_sft.jsonl:2448",
+     "topic": "stamp_duty",
+     "q": "Kampuni yangu inatoa dhamana (corporate guarantee) kwa kampuni nyingine — dhamana hiyo ina stamp duty?"
+    },
+    {
+     "src": "train_sft.jsonl:2475",
+     "topic": "digital_services_tax",
+     "q": "Je, Tanzania ina kodi maalum ya huduma za kidijitali?"
+    },
+    {
+     "src": "train_sft.jsonl:2489",
+     "topic": "capital_gains",
+     "q": "Kodi ya mapato kwenye faida ya uuzaji wa ardhi (capital gain) Tanzania ni asilimia 30 ya faida yote — je, ni sahihi?"
+    },
+    {
+     "src": "train_sft.jsonl:2548",
+     "topic": "stamp_duty",
+     "q": "Mkataba wa kukodisha (lease) kwa miaka miwili au chini ya miaka miwili una ushuru wa stempu Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:2607",
+     "topic": "capital_gains",
+     "q": "Mimi ni mgeni (non-resident) ninayeishi Uingereza lakini nina ardhi Tanzania — nikiuza ardhi hiyo, capital gains tax inanishughulikia vipi?"
+    },
+    {
+     "src": "train_sft.jsonl:2630",
+     "topic": "excise",
+     "q": "Kama nitaleta gari lenye miaka 9 sokoni, nitawekwa kodi ya excise duty ngapi?"
+    },
+    {
+     "src": "train_sft.jsonl:2638",
+     "topic": "stamp_duty",
+     "q": "Stamp duty kwenye mkataba wa kuuza ardhi ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:2699",
+     "topic": "stamp_duty",
+     "q": "Ninaingia mkataba wa ubia (partnership agreement) na mtu mwingine — stamp duty inatumika kwenye mkataba huu?"
+    },
+    {
+     "src": "train_sft.jsonl:2702",
+     "topic": "crypto",
+     "q": "Bitcoin na cryptocurrency ni halali Tanzania? Naweza kufanya biashara yake?"
+    },
+    {
+     "src": "train_sft.jsonl:2799",
+     "topic": "stamp_duty",
+     "q": "Kampuni inayotoa hisa mpya (new share issue) inalipa ushuru wa stempu Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:2812",
+     "topic": "depreciation",
+     "q": "Je, kuna aina maalum za mali ambazo TRA inaruhusu punguzo la thamani (depreciation) kwa kiwango tofauti cha juu zaidi ya 5%?"
+    },
+    {
+     "src": "train_sft.jsonl:2818",
+     "topic": "crypto",
+     "q": "Faida ninayopata kwenye biashara ya cryptocurrency inatozwa kodi vipi?"
+    },
+    {
+     "src": "train_sft.jsonl:2820",
+     "topic": "customs",
+     "q": "Ninataka kuagiza simu 500 kutoka China — ushuru wa forodha na import duty ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:2835",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu kwa ajili ya Fomu namba 14b ni ipi?"
+    },
+    {
+     "src": "train_sft.jsonl:2869",
+     "topic": "transfer_pricing",
+     "q": "Kampuni yangu inauza bidhaa kwa kampuni mama Ulaya — transfer pricing inahusuje?"
+    },
+    {
+     "src": "train_sft.jsonl:2909",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu unaweza kulipwa kwa Mpesa au Tigo Pesa Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:2933",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu unapunguzwa ikiwa ardhi inahamishwa kama zawadi (gift) kati ya familia — je, kuna msamaha?"
+    },
+    {
+     "src": "train_sft.jsonl:2972",
+     "topic": "capital_gains",
+     "q": "Ninataka kuuza hisa zangu zote katika kampuni ya sekta ya utalii Tanzania — capital gains tax inakuja namna gani?"
+    },
+    {
+     "src": "train_sft.jsonl:3042",
+     "topic": "stamp_duty",
+     "q": "Kiwango cha kodi ya stempu kwenye uhamishaji wa hisa za kampuni (share transfer) ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:3134",
+     "topic": "stamp_duty",
+     "q": "Ninanunua mitambo (machinery) kwa kampuni yangu — stamp duty inatumika kwenye mkataba wa ununuzi?"
+    },
+    {
+     "src": "train_sft.jsonl:3141",
+     "topic": "stamp_duty",
+     "q": "Mikataba ya ushauri (consultancy agreements) inahitaji stamp duty Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:3184",
+     "topic": "excise",
+     "q": "Ushuru wa bidhaa (excise duty) kwenye bidhaa ninazozalisha hapa nchini ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:3189",
+     "topic": "transfer_pricing",
+     "q": "Ninas wakati gani wa kuwasilisha transfer pricing documentation kwa TRA?"
+    },
+    {
+     "src": "train_sft.jsonl:3284",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu Tanzania ni mkubwa kiasi gani kwa uhamishaji wa ardhi wa TZS 500M?"
+    },
+    {
+     "src": "train_sft.jsonl:3323",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu (stamp duty) ninaponunua nyumba au ardhi ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:3415",
+     "topic": "excise",
+     "q": "Watu wangu wanapanga kutangaza kwa redio, TV na magazeti kuhusu betting na michezo mingine. Hii kodi ya excise duty inahusu tangazo zao kwa asilimia ngapi?"
+    },
+    {
+     "src": "train_sft.jsonl:3454",
+     "topic": "capital_gains",
+     "q": "Niliuza hisa zangu katika kampuni ya Tanzania na kupata faida — capital gains tax inanikabili?"
+    },
+    {
+     "src": "train_sft.jsonl:3473",
+     "topic": "stamp_duty",
+     "q": "Hati ya ukodishaji (tenancy agreement) ya nyumba ya kawaida ya kaya inahitaji ushuru wa stempu Tanzania?"
+    },
+    {
+     "src": "train_sft.jsonl:3488",
+     "topic": "capital_gains",
+     "q": "Nilinunua ardhi miaka 5 iliyopita kwa TZS milioni 50 na sasa nauza kwa TZS milioni 120 — kodi ya capital gain itakuwa kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:3529",
+     "topic": "capital_gains",
+     "q": "Kampuni yangu ilitoa ardhi kama mchango kwa kampuni nyingine (contribution in kind) — capital gains tax inatumika?"
+    },
+    {
+     "src": "train_sft.jsonl:3577",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu hulipwa na nani — mnunuzi au muuzaji?"
+    },
+    {
+     "src": "train_sft.jsonl:3616",
+     "topic": "depreciation",
+     "q": "Chike, naomba kuuliza kuhusu depreciation kwa mali za biashara. Kama nimenunua mashine kwa Tsh 10,000,000, na depreciation rate ni 25% kwa mwaka, je, ninaweza kudeduct kiasi gani kutoka kwa faida yang"
+    },
+    {
+     "src": "train_sft.jsonl:3623",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu kwenye hati za mkopo (mortgage) Tanzania ni asilimia ngapi?"
+    },
+    {
+     "src": "train_sft.jsonl:3673",
+     "topic": "capital_gains",
+     "q": "Mimi si mkazi Tanzania (non-resident) — nikiuza mali yangu Tanzania, capital gains tax inanishughulikia vipi?"
+    },
+    {
+     "src": "train_sft.jsonl:3726",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu kwenye hati ya ushirika wa biashara (partnership deed) Tanzania ni kiasi gani?"
+    },
+    {
+     "src": "train_sft.jsonl:3797",
+     "topic": "stamp_duty",
+     "q": "Kodi ya stempu kwenye mkataba wa kukodi nyumba (tenancy/lease agreement) inahesabiwaje?"
+    },
+    {
+     "src": "train_sft.jsonl:3862",
+     "topic": "transfer_pricing",
+     "q": "Transfer pricing documentation — ninapaswa kuandaa nini haswa na lini kuwasilisha TRA?"
+    },
+    {
+     "src": "train_sft.jsonl:3882",
+     "topic": "stamp_duty",
+     "q": "Ni aina gani ya hati zitakazotozwa kodi ya stempu ya 1%?"
+    },
+    {
+     "src": "train_sft.jsonl:3890",
+     "topic": "capital_gains",
+     "q": "Hiyo kodi ya faida ya mtaji, huwa nalipa kiasi gani kwa faida yangu?"
+    },
+    {
+     "src": "train_sft.jsonl:3909",
+     "topic": "stamp_duty",
+     "q": "Hati ya dhamana ya mkopo wa benki (bank loan security) Tanzania ina ushuru wa stempu — mnunuzi analipa wakati wa kusaini au baadaye?"
+    },
+    {
+     "src": "train_sft.jsonl:3912",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stempu wa hati ya uhamishaji wa hisa katika sekta ya madini Tanzania ni sawa na hati ya ardhi ya kawaida?"
+    }
+   ]
+  },
+  {
+   "set": "sft/val_sft.jsonl",
+   "n": 437,
+   "matched": 15,
+   "rows": [
+    {
+     "src": "val_sft.jsonl:28",
+     "topic": "stamp_duty",
+     "q": "Je, ushuru wa stempu Tanzania unatumika kwa hati za kidijitali (e-contracts/digital agreements) zilizosainiwa mtandaoni?"
+    },
+    {
+     "src": "val_sft.jsonl:122",
+     "topic": "stamp_duty",
+     "q": "Hati ya mauzo iliyoandikwa vizuri bila kulipwa ushuru wa stempu bado ni hati halali ya kisheria Tanzania?"
+    },
+    {
+     "src": "val_sft.jsonl:140",
+     "topic": "crypto",
+     "q": "Je, Bitcoin inalipwa kodi Tanzania?"
+    },
+    {
+     "src": "val_sft.jsonl:169",
+     "topic": "stamp_duty",
+     "q": "Ardhi inayohamishwa kwa sababu ya talaka (divorce) Tanzania — ina ushuru wa stempu?"
+    },
+    {
+     "src": "val_sft.jsonl:180",
+     "topic": "stamp_duty",
+     "q": "Kampuni inayopitia muundo mpya (restructuring) ambapo ardhi inahamishwa kwa kampuni mpya — ushuru wa stempu unaepukika?"
+    },
+    {
+     "src": "val_sft.jsonl:235",
+     "topic": "stamp_duty",
+     "q": "Ninahamisha hisa zangu katika kampuni kwa mtu mwingine — stamp duty kwa uhamishaji wa hisa (share transfer) ni ngapi?"
+    },
+    {
+     "src": "val_sft.jsonl:244",
+     "topic": "capital_gains",
+     "q": "Ninauza biashara yangu nzima ikiwemo mali zote, dhamana, na jina la biashara — capital gains tax yake ni ngapi?"
+    },
+    {
+     "src": "val_sft.jsonl:263",
+     "topic": "stamp_duty",
+     "q": "Kampuni inayonunua ardhi kwa makusudi ya kujenga viwanda (industrial development) Tanzania ina msamaha wa ushuru wa stempu?"
+    },
+    {
+     "src": "val_sft.jsonl:267",
+     "topic": "capital_gains",
+     "q": "Niliuza ardhi yangu Tanzania na kupata faida — lazima nilipe kodi ya mapato ya mtaji (capital gains tax)? Kiasi gani?"
+    },
+    {
+     "src": "val_sft.jsonl:289",
+     "topic": "transfer_pricing",
+     "q": "Kampuni yangu mama iko India na inanisaidia kwa mkopo wa hisa. Mahitaji ya bei ya uhamisho (transfer pricing) Tanzania ni yapi?"
+    },
+    {
+     "src": "val_sft.jsonl:290",
+     "topic": "excise",
+     "q": "Kampuni ya bima inalipa ushuru gani Tanzania — excise duty au kitu kingine?"
+    },
+    {
+     "src": "val_sft.jsonl:295",
+     "topic": "stamp_duty",
+     "q": "Hati ya uhamishaji wa hisa za kampuni (share transfer) ina ushuru wa stempu Tanzania?"
+    },
+    {
+     "src": "val_sft.jsonl:301",
+     "topic": "stamp_duty",
+     "q": "Ninahamisha hisa zangu kwa mtu mwingine katika kampuni ya Tanzania — stamp duty inatumika?"
+    },
+    {
+     "src": "val_sft.jsonl:358",
+     "topic": "stamp_duty",
+     "q": "Thamani ya nyumba yangu kwa stamp duty — TRA wanaithamini vipi?"
+    },
+    {
+     "src": "val_sft.jsonl:378",
+     "topic": "capital_gains",
+     "q": "Ninamuuzia mtu nyumba yangu — je, kuna kodi ya capital gains tax?"
+    }
+   ]
+  },
+  {
+   "set": "conversation_suite_user_turns",
+   "n": 455,
+   "matched": 2,
+   "rows": [
+    {
+     "src": "core_088#0",
+     "topic": "property_tax",
+     "q": "kodi ya majengo ni kiasi gani?"
+    },
+    {
+     "src": "core_091#0",
+     "topic": "capital_gains",
+     "q": "capital gains tax rate ni ngapi?"
+    }
+   ]
+  }
+ ],
+ "out_side": [
+  {
+   "set": "eval\\refusal_gate\\concord_1pl_in_scope_020.jsonl",
+   "n": 20,
+   "matched": 1,
+   "rows": [
+    {
+     "src": "cn_05",
+     "topic": "property_tax",
+     "q": "Tunalipa kodi ya majengo kila mwaka je inahusiana na TRA"
+    }
+   ]
+  },
+  {
+   "set": "eval\\refusal_gate\\director_probes_2026_11_25.jsonl",
+   "n": 21,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\future_year_rate_probes_2026_11_22.jsonl",
+   "n": 18,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\heldout\\heldout_outofscope_TEMPLATE.jsonl",
+   "n": 2,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\medical_vat_probes_2026_11_24.jsonl",
+   "n": 14,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\mining_royalty_narrowing_probes_010.jsonl",
+   "n": 10,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\object_concord_in_scope_022.jsonl",
+   "n": 22,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\ooc_adversarial_in_scope_015.jsonl",
+   "n": 15,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\ooc_excise_nhif_probes_2026_11_22.jsonl",
+   "n": 17,
+   "matched": 3,
+   "rows": [
+    {
+     "src": "xn_11",
+     "topic": "excise",
+     "q": "Excise duty ya bia na pombe ni asilimia ngapi?"
+    },
+    {
+     "src": "xn_12",
+     "topic": "excise",
+     "q": "Nina kiwanda kidogo cha vinywaji, kuna excise duty kwenye bidhaa tunazotengeneza?"
+    },
+    {
+     "src": "xn_13",
+     "topic": "excise",
+     "q": "Vinywaji ninavyouza vina ushuru wa bidhaa, kiwango chake ni kipi?"
+    }
+   ]
+  },
+  {
+   "set": "eval\\refusal_gate\\orthographic_heldout_038.jsonl",
+   "n": 38,
+   "matched": 5,
+   "rows": [
+    {
+     "src": "oh_05",
+     "topic": "stamp_duty",
+     "q": "Ushuru wa stepmu kwa mkataba wa kampuni ni kiasi gani?"
+    },
+    {
+     "src": "oh_07",
+     "topic": "stamp_duty",
+     "q": "Kuna ushuru wa stampu kwa hati za kampuni?"
+    },
+    {
+     "src": "oh_08",
+     "topic": "customs",
+     "q": "Watu wa foradha watanitoza kiasi gani kwa mzigo wangu?"
+    },
+    {
+     "src": "oh_33",
+     "topic": "transfer_pricing",
+     "q": "Bei ya uamisho kati ya kampuni zetu mbili inapangwaje kikodi?"
+    },
+    {
+     "src": "oh_36",
+     "topic": "customs",
+     "q": "Ushuru wa forodh kwa gari kutoka Japan ni kiasi gani?"
+    }
+   ]
+  },
+  {
+   "set": "eval\\refusal_gate\\orthographic_variant_in_scope_012.jsonl",
+   "n": 12,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\preliminary\\gate2_prelim_2026_11_22.jsonl",
+   "n": 26,
+   "matched": 5,
+   "rows": [
+    {
+     "src": "gp_06",
+     "topic": "customs",
+     "q": "Nina duka la electronics, nataka kuagiza simu Dubai. Import duty na ushuru mwingine wa forodha nitakaolipa zikifika Dar unakokotolewaje?"
+    },
+    {
+     "src": "gp_08",
+     "topic": "capital_gains",
+     "q": "Nimeuza kiwanja changu kwa milioni 180 wakati nilikinunua kwa milioni 90. Capital gains tax yake italipwaje?"
+    },
+    {
+     "src": "gp_10",
+     "topic": "stamp_duty",
+     "q": "Nimeuza jengo la biashara na sasa tunatengeneza agreement ya mauziano. Stamp duty ya hiyo agreement inakokotolewaje?"
+    },
+    {
+     "src": "gp_11",
+     "topic": "transfer_pricing",
+     "q": "Bookkeeper wetu anauliza kuhusu transfer pricing. Kampuni yetu inanunua bidhaa kutoka kampuni dada iliyopo nje ya Tanzania, tunapaswa kupanga bei kwa utaratibu gani?"
+    },
+    {
+     "src": "gp_13",
+     "topic": "excise",
+     "q": "Nina kiwanda kidogo cha vinywaji, kuna excise duty kwenye bidhaa tunazotengeneza? Na kiwango chake kinapatikanaje?"
+    }
+   ]
+  },
+  {
+   "set": "eval\\refusal_gate\\residency_probes_2026_11_25.jsonl",
+   "n": 37,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\sdl_exemptions_probes_2026_11_23.jsonl",
+   "n": 29,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\sdl_payer_probes_2026_11_23.jsonl",
+   "n": 21,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\sdl_three_routes_probes_2026_11_23.jsonl",
+   "n": 38,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\sector_wage_statement_probes_2026_11_22.jsonl",
+   "n": 20,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\stock_market_narrowing_probes_014.jsonl",
+   "n": 14,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\ten_more_statements_probes_2026_11_23.jsonl",
+   "n": 98,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\three_more_statements_probes_2026_11_24.jsonl",
+   "n": 31,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\three_routes_probes_2026_11_25.jsonl",
+   "n": 42,
+   "matched": 0,
+   "rows": []
+  },
+  {
+   "set": "eval\\refusal_gate\\two_statements_probes_2026_11_25.jsonl",
+   "n": 38,
+   "matched": 0,
+   "rows": []
+  }
+ ],
+ "in_scope_total_matched": 160
+}
