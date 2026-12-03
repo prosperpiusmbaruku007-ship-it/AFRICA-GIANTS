@@ -126,7 +126,7 @@ def _run_answer(answerer, question):
     return out
 
 
-def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phrase_min_score=None, select_enabled=False):
+def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phrase_min_score=None, select_enabled=False, covers_enabled=False):
     """One message -> result dict (the v1 `run` contract plus session/frame/v2 diagnostics)."""
     sess = S.load(session_raw, now)
     diag = {"pending_used": False, "violations": [], "understood_by_model": False, "phrase": None}
@@ -231,14 +231,18 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
     q = canonical_question(frame, merged, text, context=ctx)
     diag["canonical"] = q
     diag["rewritten"] = q != text
-    if (phrase_enabled or select_enabled) and q == text and answerer.is_fact(q):
+    if (phrase_enabled or select_enabled or covers_enabled) and q == text and answerer.is_fact(q):
         # THE PHRASE STEP (founder, 2026-12-02; chike/core_v2/phrase.py) or the SELECT step (founder, 2026-12-03; chike/core_v2/selection.py: the model only PICKS a retrieved fact, the reply is that fact's
         # own text). SELECT wins when both are asked for. "No covering fact" is "Sina uhakika na hilo; thibitisha na <authority>", never a guess. ANY failure falls through to the EXISTING v1 answer below.
-        step = SEL if select_enabled else PH
-        ph = step.run(core, answerer, text, texts, min_score=phrase_min_score)
+        covers_gate = bool(covers_enabled) and not select_enabled and not phrase_enabled
+        step = SEL if (select_enabled or covers_gate) else PH
+        ph = step.run(core, answerer, text, texts, min_score=phrase_min_score, covers_only=True) if covers_gate else step.run(core, answerer, text, texts, min_score=phrase_min_score)
         diag["phrase"] = ph["diag"]
         kind_ok = "picked" if select_enabled else "phrased"
         tag = "fact:v2:select" if select_enabled else "fact:v2"
+        if covers_gate:
+            # THE COVERS GATE (founder, 2026-12-03, decision 2): only "no covering fact" produces a reply here; a covered question, or any failure of the gate, goes to the v1 answer below UNCHANGED.
+            kind_ok, tag = "covers_never_sent", "fact:v2:covers"
         if ph["kind"] in (kind_ok, "unsure"):
             body, guard = ph["text"], ""
             if ph["kind"] == kind_ok:

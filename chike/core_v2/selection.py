@@ -55,6 +55,11 @@ _THIBITISHA = re.compile(r"\bthibitisha\s+na\b", re.I)
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!])\s+")
 
 
+def _raw_for_log(raw):
+    """The raw guided-JSON output for a diagnostic, capped. PURE. Never the question or the facts."""
+    return None if raw is None else str(raw)[:120]
+
+
 def is_user_facing(fact):
     """False for an English "key: value" row (written for the model). PURE."""
     return not _KEY_ROW.match(fact or "")
@@ -106,8 +111,10 @@ def _parse_picks(obj, n_cands):
     return [i for i in raw if i != 0]
 
 
-def run(core, answerer, question, user_texts, min_score=None):
-    """The whole step. -> {"kind": "picked" | "unsure" | "fallback", "text", "model_calls", "facts", "diag"}. Never raises. `facts` is ALWAYS what retrieval served (R41)."""
+def run(core, answerer, question, user_texts, min_score=None, covers_only=False):
+    """The whole step. -> {"kind": "picked" | "unsure" | "fallback" | "pass", "text", "model_calls", "facts", "diag"}. Never raises.
+    covers_only (founder, 2026-12-03, decision 2): the COVERS GATE in front of the v1 fact path. Same candidates, same deterministic coverage, same model judgement; but a covering verdict returns kind "pass"
+    (the caller lets v1 answer, with all its guards) and NO fact text is ever picked or sent from here. Only "unsure" produces a reply: the approved "Sina uhakika" line. `facts` is ALWAYS what retrieval served (R41)."""
     floor = DEFAULT_MIN_SCORE if min_score is None else float(min_score)
     diag = {"min_score": floor, "mode": "select"}
     evidence = []
@@ -133,16 +140,22 @@ def run(core, answerer, question, user_texts, min_score=None):
     covered, why_not = locality.coverage(question, cands)
     if not covered:
         return out("unsure", unsure, 0, "uncovered:" + ",".join(why_not)[:120])
+    raw = None
     try:
-        obj = json.loads(core.phrase_json(build_messages(question, cands), SELECT_SCHEMA, 40))
+        raw = core.phrase_json(build_messages(question, cands), SELECT_SCHEMA, 40)
+        obj = json.loads(raw)
     except Exception as e:                                           # noqa: BLE001
-        return out("fallback", "", 1, "select_error:" + type(e).__name__)
+        return out("fallback", "", 1, "select_error:" + type(e).__name__, raw=_raw_for_log(raw))
     picks = _parse_picks(obj, len(cands))
     if picks is None or not isinstance(obj.get("covers"), bool):
-        return out("fallback", "", 1, "bad_shape")
+        # founder 2026-12-03, decision 3: record WHY the shape was bad. The model's output is schema-constrained (a boolean and two digit strings), so it holds no participant text; the question and
+        # the candidates are NOT logged here.
+        return out("fallback", "", 1, "bad_shape", raw=_raw_for_log(raw), n_cands=len(cands))
     diag["covers"], diag["picks"] = obj["covers"], list(picks)
     if not obj["covers"] or not picks:
         return out("unsure", unsure, 1, "model_says_none")
+    if covers_only:
+        return out("pass", "", 1, "covered")
     chosen = [cands[i - 1] for i in picks]
     facing = [f for f in chosen if is_user_facing(f)]
     diag["english_pick"] = len(facing) < len(chosen)
