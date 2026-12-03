@@ -252,6 +252,19 @@ def ambiguous_scale_figures(text):
     return out
 
 
+_FRACTION_TAIL = re.compile(r"\s+na\s+(nusu|robo)\b(?!\s+ya\b)")
+
+
+def _digit_fraction_tail(text_l, m, scale, digits):
+    """"laki 4 na nusu" = 450,000 and "milioni 1 na nusu" = 1,500,000: a whole-number scale-first digit figure followed DIRECTLY by "na nusu|robo" adds that fraction of the scale unit (the spelled path
+    already did: "laki nne na nusu" = 450,000). Measured 2026-12-04 on the founder's hold-out v2 (H2_B05 turn 2): the tail was ignored and the engine computed PAYE on 400,000. "na nusu ya ..." is a
+    proportion of something else ("nusu ya mshahara"), not part of the figure, so it adds nothing."""
+    if digits != digits.to_integral_value():
+        return Decimal(0)
+    t = _FRACTION_TAIL.match(text_l, m.end())
+    return Decimal(scale) * FRACTION[t.group(1)] if t else Decimal(0)
+
+
 def parse_amounts(text):
     """All monetary amounts found in `text`, as a list of Decimal (best-effort).
 
@@ -284,7 +297,7 @@ def parse_amounts_located(text):
         digits = _resolve_figure(m.group(2), after_scale_word=True)
         if digits is None:                               # 'milioni 1,500' — DECLINE, do not
             continue                                     # guess; ambiguous_scale_figures()
-        found.append((m.start(), Decimal(scale) * digits))
+        found.append((m.start(), Decimal(scale) * digits + _digit_fraction_tail(text_l, m, scale, digits)))
 
     # NUMBER-FIRST ("11 milioni"). Scale words that scale-first matches already own are not reused: a
     # collision keeps the scale-first reading (see the block above _DIGIT_SCALE).

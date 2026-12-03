@@ -146,3 +146,35 @@ def test_period_divisors():
     assert detect_period("payroll yote kwa mwezi")[0] == 1
     # week/day need extra info -> None divisor (clarify, don't silently convert)
     assert detect_period("elfu kumi kwa siku")[0] is None
+
+
+# --- "na nusu" after a DIGIT scale figure (2026-12-04; founder hold-out v2, H2_B05 turn 2: "hapana ni laki 4 na nusu" was read as 400,000) ---
+def test_digit_scale_figure_with_na_nusu_adds_half_a_unit():
+    assert parse_amounts("laki 4 na nusu") == [Decimal("450000")]
+    assert parse_amounts("hapana ni laki 4 na nusu") == [Decimal("450000")]
+    assert parse_amounts("milioni 1 na nusu") == [Decimal("1500000")]
+    assert parse_amounts("elfu 50 na nusu") == [Decimal("50500")]
+
+
+def test_digit_scale_figure_with_na_robo_adds_a_quarter_unit():
+    assert parse_amounts("laki 4 na robo") == [Decimal("425000")]
+
+
+def test_na_nusu_ya_is_a_proportion_not_part_of_the_figure():
+    assert parse_amounts("laki 4 na nusu ya mshahara") == [Decimal("400000")]
+
+
+def test_digit_scale_figure_without_a_tail_is_unchanged():
+    assert parse_amounts("laki 4") == [Decimal("400000")]
+    assert parse_amounts("milioni 1") == [Decimal("1000000")]
+    assert parse_amounts("laki 4 na nusuni") == [Decimal("400000")]      # a longer word, not "nusu"
+
+
+def test_spelled_form_still_agrees_with_the_digit_form():
+    assert parse_amounts("laki nne na nusu") == parse_amounts("laki 4 na nusu")
+
+
+def test_fraction_tail_pattern_has_no_control_characters():
+    """R39: a non-raw patch once compiled every \b to a backspace and the pattern matched nothing."""
+    from chike import swahili_numbers as s
+    assert not any(ord(c) < 32 for c in s._FRACTION_TAIL.pattern)
