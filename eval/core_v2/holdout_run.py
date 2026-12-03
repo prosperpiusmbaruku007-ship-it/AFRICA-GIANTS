@@ -22,7 +22,10 @@ import atomic_artifact  # noqa: E402
 import run_baseline as RB  # noqa: E402
 import cp4_run as C4  # noqa: E402
 
-HO = os.path.join(REPO, "eval", "conversation", "holdout_founder", "holdout_v1.jsonl")
+HO_DIR = os.path.join(REPO, "eval", "conversation", "holdout_founder")
+HO_SET = "v1"                                                          # main() sets "v2" when argv[3] == "set2" (the founder's second hold-out); default unchanged
+COVERS = False                                                         # run_v2 passes the covers gate only when argv[4] == "covers" (the handler turns it on for v2 senders)
+HO = os.path.join(HO_DIR, "holdout_v1.jsonl")
 _spec = importlib.util.spec_from_file_location("hc_holdout", os.path.join(REPO, "chike-whatsapp", "handler_core.py"))
 hc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(hc)
@@ -65,7 +68,7 @@ def run_v1(conv, model):
 def run_v2(conv, model):
     sess, turns = None, []
     for t in conv["turns"]:
-        out = model.run_v2.remote(t["u"], sess)
+        out = model.run_v2.remote(t["u"], sess, covers=COVERS)
         if out.get("fallback_v1"):
             turns.append({"u": t["u"], "expect": t["expect"], "got": "CORE_ERROR", "path": None, "reply": str(out.get("error"))})
             continue
@@ -86,15 +89,23 @@ def grade(turn, spec):
 
 
 def main():
+    global HO, HO_SET, COVERS
     system, label = sys.argv[1], sys.argv[2]
-    out_path = os.path.join(REPO, "eval", "results", f"holdout_v1_{system}_{label}.json")
+    if len(sys.argv) > 3 and sys.argv[3] == "set2":
+        HO_SET = "v2"
+        HO = os.path.join(HO_DIR, "holdout_v2.jsonl")
+    COVERS = len(sys.argv) > 4 and sys.argv[4] == "covers"
+    out_path = os.path.join(REPO, "eval", "results", f"holdout_{HO_SET}_{system}_{label}.json")
     if os.path.exists(out_path):
         raise SystemExit(f"REFUSED: {out_path} exists. The hold-out is scored ONCE per system label; a second run is tuning. Use a new label only for a new system version.")
+    import hashlib
+    _pin = open(os.path.join(HO_DIR, f"holdout_{HO_SET}.SHA256")).read().split()[0]
+    assert hashlib.sha256(open(HO, "rb").read()).hexdigest() == _pin, "the hold-out file differs from its sha256 pin: refusing to score a changed set"
     convs = [json.loads(l) for l in open(HO, encoding="utf-8") if l.strip()]
     import modal
     model = modal.Cls.from_name("chike-inference", "ChikeModel")()
-    art = {"harness": "holdout_run.py", "system": system, "label": label, "git_head": os.popen("git rev-parse --short HEAD").read().strip(), "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "holdout_sha256_pin": open(os.path.join(REPO, "eval", "conversation", "holdout_founder", "holdout_v1.SHA256")).read().strip(), "results": []}
+    art = {"harness": "holdout_run.py", "system": system, "label": label, "holdout_set": HO_SET, "covers": COVERS, "git_head": os.popen("git rev-parse --short HEAD").read().strip(), "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "holdout_sha256_pin": open(os.path.join(REPO, "eval", "conversation", "holdout_founder", f"holdout_{HO_SET}.SHA256")).read().strip(), "results": []}
     atomic_artifact.write_json(out_path, art, ensure_ascii=False, indent=1)
     for conv in convs:
         try:
