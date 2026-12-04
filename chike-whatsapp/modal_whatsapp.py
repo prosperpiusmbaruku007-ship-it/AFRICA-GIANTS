@@ -688,12 +688,21 @@ def post_deploy_check(head: str) -> dict:
     core = _core()
     settings = _settings()
     token = os.environ.get("WEBHOOK_TOKEN", "")
-    jid = W.sender_jid(os.environ.get("CHECK_TEST_SENDER", ""))
+    jid = core.normalize_reviewer_number(os.environ.get("CHECK_TEST_SENDER", ""))      # the SAME normalizer TEST_SENDERS uses
     if not token or not jid:
         return {"verdict": "NOT RUN", "reason": "the Secret needs WEBHOOK_TOKEN and CHECK_TEST_SENDER (the test phone). This is NOT a pass."}
     sh = core.sender_ids(jid, settings.sender_salt)[0]
     if sh not in (settings.test_sender_hashes or ()):
-        return {"verdict": "NOT RUN", "reason": "CHECK_TEST_SENDER is not a declared TEST sender (TEST_SENDERS): a check-only message is honoured only for one. This is NOT a pass."}
+        tails = set()
+        try:
+            for k_ in sorted(TRANSCRIPTS.keys(), reverse=True)[:300]:
+                r_ = TRANSCRIPTS[k_]
+                if r_.get("test_sender") and r_.get("sender_tail"):
+                    tails.add(r_["sender_tail"])
+        except Exception:                                # noqa: BLE001
+            pass
+        return {"verdict": "NOT RUN", "diag": dict(W.number_diag(jid, tails), test_senders_declared=len(settings.test_sender_hashes or ())),
+                "reason": "CHECK_TEST_SENDER is not a declared TEST sender (TEST_SENDERS): a check-only message is honoured only for one. This is NOT a pass."}
     try:
         CORE_SESSIONS.pop(sh + "|check")                  # a fresh check conversation
     except Exception:                                    # noqa: BLE001

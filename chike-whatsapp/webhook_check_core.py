@@ -11,9 +11,15 @@ Q1, Q2 = "nna wafanyakazi 9 sdl", "nikiajiri wawili zaidi"
 APPS = ("whatsapp", "inference", "core")
 
 
-def sender_jid(raw):
-    d = "".join(c for c in str(raw or "").split("@")[0] if c.isdigit())
-    return d + "@s.whatsapp.net" if 7 <= len(d) <= 15 else None
+# THE ONE NUMBER NORMALIZER is handler_core.normalize_reviewer_number: TEST_SENDERS, the reviewer roster AND this check all use it (founder, 2026-12-04), so a number can never be "a test sender" under one reading
+# and not under another. This module deliberately has no second one.
+
+
+def number_diag(jid, known_tails):
+    """WHY a check number is not a declared test sender, WITHOUT revealing it: only the digit count and whether its last four digits equal the last four of any sender already seen as a test sender (those four
+    digits are already in every stored row). Pure."""
+    digits = "".join(c for c in str(jid or "").split("@")[0] if c.isdigit())
+    return {"digits": len(digits), "starts_255": digits.startswith("255"), "last4_matches_a_test_sender_row": bool(digits[-4:]) and digits[-4:] in set(known_tails or ())}
 
 
 def payload(jid, text, msg_id):

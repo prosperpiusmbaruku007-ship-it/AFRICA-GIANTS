@@ -93,9 +93,29 @@ def test_the_payload_is_what_the_handler_parses_and_carries_the_message_id():
     assert p and p["kind"] == "question" and p["text"] == W.Q1 and p["message_id"] == "CHECKONLY-1"
 
 
-def test_sender_normalisation():
-    assert W.sender_jid("") is None and W.sender_jid("12") is None and W.sender_jid(None) is None
-    assert W.sender_jid("+255 700 000 000") == "255700000000@s.whatsapp.net"
+def test_there_is_exactly_one_number_normalizer_and_the_check_and_test_senders_agree_on_every_format():
+    assert not hasattr(W, "sender_jid"), "the check has no normalizer of its own"
+    salt = "s"
+    for written in ("255700000001", "+255 700 000 001", "0700000001", "255700000001@s.whatsapp.net", "255700000001@lid", "0700 000 001:Prosper"):
+        hashes, rejected = handler_core.parse_test_senders(written, salt)
+        jid = handler_core.normalize_reviewer_number(written.partition(":")[0])
+        assert rejected == 0 and jid == "255700000001@s.whatsapp.net", written
+        assert handler_core.sender_ids(jid, salt)[0] in hashes, "the check's hash is the TEST_SENDERS hash for the same number written any way"
+    assert handler_core.normalize_reviewer_number("") is None and handler_core.normalize_reviewer_number("12") is None and handler_core.normalize_reviewer_number(None) is None
+
+
+def test_the_diagnostic_never_contains_the_number():
+    d = W.number_diag("255700000001@s.whatsapp.net", {"0001", "5913"})
+    assert d == {"digits": 12, "starts_255": True, "last4_matches_a_test_sender_row": True}
+    assert W.number_diag("255700000001@s.whatsapp.net", {"5913"})["last4_matches_a_test_sender_row"] is False
+    assert W.number_diag("0700", set()) == {"digits": 4, "starts_255": False, "last4_matches_a_test_sender_row": False}
+    assert "255700000001" not in repr(d) and "00000001" not in repr(d)
+    assert W.number_diag(None, None)["digits"] == 0
+
+
+def test_the_check_function_uses_the_shared_normalizer_not_its_own():
+    src = WA
+    assert "core.normalize_reviewer_number(os.environ.get(\"CHECK_TEST_SENDER\", \"\"))" in src and "W.sender_jid" not in src
 
 
 def test_no_number_in_the_code_and_the_artifact_rows_carry_no_sender_field():

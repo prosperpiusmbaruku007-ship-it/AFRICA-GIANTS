@@ -28,6 +28,8 @@ def render(res):
     lines.append(v if v != "FAIL" else "FAIL: " + "; ".join(res.get("failures") or []))
     if v == "NOT RUN":
         lines.append(res.get("reason", ""))
+        if res.get("diag"):
+            lines.append(f"diagnostic (no number shown): {res['diag']}")
     return "\n".join(lines)
 
 
