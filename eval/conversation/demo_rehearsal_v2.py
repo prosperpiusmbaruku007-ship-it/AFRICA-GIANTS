@@ -17,6 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, REPO)
 from chike import clarification as C  # noqa: E402
+sys.path.insert(0, HERE)
+from live_entry import run_like_handler  # noqa: E402
 
 OUT = os.path.join(REPO, "eval", "results", "core_cp5_rehearsal_v2.json")
 
@@ -85,7 +87,7 @@ def main():
         for msg, exp in turns:
             t0 = time.time()
             try:
-                out = model.run_v2.remote(msg, session) if kind == "v2" else model.run.remote(msg)
+                out = run_like_handler(model, msg, session) if kind == "v2" else model.run.remote(msg)
             except Exception as e:                                   # noqa: BLE001
                 out = {"error": f"{type(e).__name__}: {str(e)[:120]}"}
             dt = time.time() - t0

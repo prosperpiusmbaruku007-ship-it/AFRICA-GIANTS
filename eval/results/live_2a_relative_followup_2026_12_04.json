@@ -1,0 +1,44 @@
+{
+ "positive": [
+  {
+   "q": "nna wafanyakazi 9 sdl",
+   "path": "engine:sdl",
+   "model_calls": 1,
+   "reply": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "q": "nikiajiri mmoja zaidi je",
+   "path": "engine:sdl",
+   "model_calls": 0,
+   "reply": "Ndiyo. Una wafanyakazi 10 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz)."
+  }
+ ],
+ "negative_unrelated_followup": [
+  {
+   "q": "nna wafanyakazi 9 sdl",
+   "path": "engine:sdl",
+   "model_calls": 1,
+   "reply": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "q": "na NSSF je?",
+   "path": "engine:nssf",
+   "model_calls": 1,
+   "reply": "Kiwango cha NSSF ni asilimia 20 ya mshahara ghafi wa mfanyakazi — hakibadiliki kwa ukubwa wa mshahara. (asilimia 10 mwajiri + asilimia 10 mfanyakazi). Sehemu ya mwajiri (asilimia 10) hulipwa na mwajiri kutoka pesa zake mwenyewe — HAIKATWI kwenye mshahara wa mfanyakazi. Sehemu ya mfanyakazi (asilimia 10) ndiyo hukatwa kwenye mshahara wake.\nThibitisha na NSSF (nssf.go.tz)."
+  }
+ ],
+ "negative_selfcontained": [
+  {
+   "q": "nna wafanyakazi 9 sdl",
+   "path": "engine:sdl",
+   "model_calls": 1,
+   "reply": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "q": "nna wafanyakazi 12, SDL inanihusu?",
+   "path": "engine:sdl",
+   "model_calls": 1,
+   "reply": "Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz)."
+  }
+ ]
+}

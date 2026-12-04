@@ -249,18 +249,14 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
     q = canonical_question(frame, merged, text, context=ctx)
     diag["canonical"] = q
     diag["rewritten"] = q != text
-    if (phrase_enabled or select_enabled or covers_enabled) and q == text and answerer.is_fact(q):
+    if (phrase_enabled or select_enabled) and q == text and answerer.is_fact(q):
         # THE PHRASE STEP (founder, 2026-12-02; chike/core_v2/phrase.py) or the SELECT step (founder, 2026-12-03; chike/core_v2/selection.py: the model only PICKS a retrieved fact, the reply is that fact's
         # own text). SELECT wins when both are asked for. "No covering fact" is "Sina uhakika na hilo; thibitisha na <authority>", never a guess. ANY failure falls through to the EXISTING v1 answer below.
-        covers_gate = bool(covers_enabled) and not select_enabled and not phrase_enabled
-        step = SEL if (select_enabled or covers_gate) else PH
-        ph = step.run(core, answerer, text, texts, min_score=phrase_min_score, covers_only=True) if covers_gate else step.run(core, answerer, text, texts, min_score=phrase_min_score)
+        step = SEL if select_enabled else PH
+        ph = step.run(core, answerer, text, texts, min_score=phrase_min_score)
         diag["phrase"] = ph["diag"]
         kind_ok = "picked" if select_enabled else "phrased"
         tag = "fact:v2:select" if select_enabled else "fact:v2"
-        if covers_gate:
-            # THE COVERS GATE (founder, 2026-12-03, decision 2): only "no covering fact" produces a reply here; a covered question, or any failure of the gate, goes to the v1 answer below UNCHANGED.
-            kind_ok, tag = "covers_never_sent", "fact:v2:covers"
         if ph["kind"] in (kind_ok, "unsure"):
             body, guard = ph["text"], ""
             if ph["kind"] == kind_ok:
@@ -279,6 +275,18 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
     out = _run_answer(answerer, q)
     if not ctx:
         out = _recover(out, frame, merged, text, answerer, diag)
+    # THE COVERS GATE (founder, 2026-12-03, decision 2), MOVED AFTER THE ANSWER PATH (founder, 2026-12-04, from the 10:42 phone failure): it applies ONLY to a question whose final answer is still the plain
+    # v1 FACT path, never to an engine / applicability / fixed-statement / clarification result. Deciding by PREDICTION ("the router sees no figure, so it is a fact question") was the defect: "nna wafanyakazi
+    # 9 sdl" has no figure the router reads, reaches an engine only through the recovery above, and the gate (which ran first) refused it. Deciding by OUTCOME cannot disagree with the path that answers.
+    # Only "no covering fact" produces a reply here; a covered question, or any failure of the gate, keeps the v1 answer UNCHANGED.
+    if covers_enabled and not (phrase_enabled or select_enabled) and q == text and out.get("path") == "fact" and answerer.is_fact(q):
+        ph = SEL.run(core, answerer, text, texts, min_score=phrase_min_score, covers_only=True)
+        diag["phrase"] = ph["diag"]
+        if ph["kind"] == "unsure" and (ph["text"] or "").strip():
+            v1_mc = out.get("model_calls")
+            res = {"reply": ph["text"], "path": "fact:v2:covers:unsure", "working": None, "facts": ph["facts"],
+                   "model_calls": None if v1_mc is None else v1_mc + 1 + ph["model_calls"], "guards": [], "frame": frame, "action": "answer", "clarify": False}
+            return finish(res)
     out["frame"] = frame
     out["action"] = "answer"
     # the understanding call chose the slots the engine used: count it, so a model-understood engine answer is never mistaken for a model-free one

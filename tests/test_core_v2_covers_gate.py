@@ -31,10 +31,11 @@ def test_a_covering_verdict_lets_v1_answer_unchanged_and_sends_no_fact_text():
     assert r["reply"] == base["reply"], "the gated reply is byte-identical to plain v1"
 
 
-def test_no_cover_gives_the_approved_sina_uhakika_line_and_v1_never_answers():
+def test_no_cover_gives_the_approved_sina_uhakika_line_and_v1_text_is_never_sent():
+    # 2026-12-04: the gate now runs AFTER the existing path, so v1 answers once and its text is DISCARDED when the gate abstains (it decides by outcome, not by prediction)
     ans = ScoredAns([(SW, 0.93)])
     r = run(core_for(flat((), covers=False)), ans)
-    assert ans.questions == []
+    assert len(ans.questions) == 1 and "MODEL SENTENCE" not in r["reply"]
     assert r["path"] == "fact:v2:covers:unsure" and r["reply"].startswith("Sina uhakika na hilo; thibitisha na ")
     assert r["v2"]["phrase"]["why"] == "model_says_none"
 
@@ -43,7 +44,7 @@ def test_below_the_floor_is_unsure_with_no_model_call():
     core = core_for(flat((1,)))
     ans = ScoredAns([(SW, 0.40)])
     r = run(core, ans)
-    assert r["path"] == "fact:v2:covers:unsure" and core.phrase_json_calls == 0 and ans.questions == []
+    assert r["path"] == "fact:v2:covers:unsure" and core.phrase_json_calls == 0 and len(ans.questions) == 1 and "MODEL SENTENCE" not in r["reply"]
 
 
 def test_any_gate_failure_falls_to_v1_not_to_silence():
@@ -96,3 +97,49 @@ def test_the_phrase_step_is_not_hijacked_by_the_gate_when_only_phrase_is_enabled
     core = PhraseCore({Q: fr("business_registration", "rate")}, reply=GOOD)
     r = P.handle(Q, None, core=core, answerer=ScoredAns([(SW, 0.93)]), now=NOW, phrase_enabled=True, phrase_min_score=0.8)
     assert r["path"] == "fact:v2", "covers off + phrase on is the phrase step, not the covers gate"
+
+
+# ---- 2026-12-04 (the 10:42 phone failure, R45): the gate applies ONLY to a result that is still the plain v1 FACT path ----
+
+def _no_cover_core(text, frame):
+    return SelectCore({text: frame}, reply=flat((), covers=False))
+
+
+def _gate_ran(r):
+    return (r.get("v2") or {}).get("phrase") is not None
+
+
+def test_R45_nna_wafanyakazi_9_sdl_reaches_the_engine_even_when_the_judge_says_not_covered():
+    text = "nna wafanyakazi 9 sdl"
+    core = _no_cover_core(text, fr("sdl", "applicability", slots={"employee_count": 9}))
+    ans = ScoredAns([(SW, 0.93)])
+    r = P.handle(text, None, core=core, answerer=ans, now=NOW, covers_enabled=True, phrase_min_score=0.8)
+    assert r["path"] == "engine:sdl" and r["reply"].startswith("Hapana") and "wafanyakazi 9" in r["reply"], r["reply"]
+    assert r["path"] != "fact:v2:covers:unsure" and "Sina uhakika" not in r["reply"]
+
+
+def test_an_engine_answer_reached_by_recovery_is_never_gated():
+    text = "tuna wafanyakzi 6 natakiwa kulipa sdl"
+    core = _no_cover_core(text, fr("sdl", "applicability", slots={"employee_count": 6}))
+    r = P.handle(text, None, core=core, answerer=ScoredAns([(SW, 0.93)]), now=NOW, covers_enabled=True, phrase_min_score=0.8)
+    assert r["v2"].get("recovered_headcount") is True and r["path"].startswith("engine:sdl") and not _gate_ran(r)
+
+
+def test_an_engine_compute_answer_is_never_gated():
+    text = "Nilipe PAYE kiasi gani? mshahara wangu ni 800000"
+    core = _no_cover_core(text, fr("paye", "compute", slots={"salary_one_employee": 800000}))
+    r = P.handle(text, None, core=core, answerer=ScoredAns([(SW, 0.93)]), now=NOW, covers_enabled=True, phrase_min_score=0.8)
+    assert r["path"].startswith("engine:paye") and not _gate_ran(r) and "Sina uhakika" not in r["reply"]
+
+
+def test_a_clarification_is_never_gated():
+    text = "Je, SDL inanihusu?"
+    core = _no_cover_core(text, fr("sdl", "applicability"))
+    r = P.handle(text, None, core=core, answerer=ScoredAns([(SW, 0.93)]), now=NOW, covers_enabled=True, phrase_min_score=0.8)
+    assert r["path"].endswith(":ask") and not _gate_ran(r)
+
+
+def test_a_plain_fact_answer_is_still_gated_positive_control():
+    # without this the tests above would pass if the gate were simply deleted
+    r = run(core_for(flat((), covers=False)), ScoredAns([(SW, 0.93)]))
+    assert _gate_ran(r) and r["path"] == "fact:v2:covers:unsure"
