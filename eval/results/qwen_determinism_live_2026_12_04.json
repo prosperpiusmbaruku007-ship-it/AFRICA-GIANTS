@@ -1,0 +1,51 @@
+{
+ "understand|nna wafanyakazi 9 sdl": [
+  "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 9, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}"
+ ],
+ "understand|nikiajiri mmoja zaidi je": [
+  "{\"topic\": \"employment_terms\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"employment_terms\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"employment_terms\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"employment_terms\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"employment_terms\", \"task\": \"other\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}"
+ ],
+ "understand|cheti cha tin kimepotea nfanyeje": [
+  "{\"topic\": \"business_registration\", \"task\": \"registration\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"business_registration\", \"task\": \"registration\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"business_registration\", \"task\": \"registration\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"business_registration\", \"task\": \"registration\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"business_registration\", \"task\": \"registration\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}"
+ ],
+ "understand|Natakiwa kulipa SDL? nina wafanyakazi 12": [
+  "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}",
+  "{\"topic\": \"sdl\", \"task\": \"applicability\", \"slots\": {\"employee_count\": 12, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\"}"
+ ],
+ "covers|nna wafanyakazi 9 sdl": [
+  "{\n  \"covers\": false,\n  \"first\":  \"1\",\n  \"second\": \"2\"\n}",
+  "{\n  \"covers\": false,\n  \"first\":  \"1\",\n  \"second\": \"2\"\n}",
+  "{\n  \"covers\": false,\n  \"first\":  \"1\",\n  \"second\": \"2\"\n}",
+  "{\n  \"covers\": false,\n  \"first\":  \"1\",\n  \"second\": \"2\"\n}",
+  "{\n  \"covers\": false,\n  \"first\":  \"1\",\n  \"second\": \"2\"\n}"
+ ],
+ "covers|cheti cha tin kimepotea nfanyeje": [
+  "{\n  \"covers\": true,\n  \"first\":  \"2\",\n  \"second\": \"3\"\n}",
+  "{\n  \"covers\": true,\n  \"first\":  \"2\",\n  \"second\": \"3\"\n}",
+  "{\n  \"covers\": true,\n  \"first\":  \"2\",\n  \"second\": \"3\"\n}",
+  "{\n  \"covers\": true,\n  \"first\":  \"2\",\n  \"second\": \"3\"\n}",
+  "{\n  \"covers\": true,\n  \"first\":  \"2\",\n  \"second\": \"3\"\n}"
+ ],
+ "covers|ada ya brela ni ngapi kila mwaka?": [
+  "{\n  \"covers\": true,\n  \"first\":  \"3\",\n  \"second\": \"4\"\n}",
+  "{\n  \"covers\": true,\n  \"first\":  \"3\",\n  \"second\": \"4\"\n}",
+  "{\n  \"covers\": true,\n  \"first\":  \"3\",\n  \"second\": \"4\"\n}",
+  "{\n  \"covers\": true,\n  \"first\":  \"3\",\n  \"second\": \"4\"\n}",
+  "{\n  \"covers\": true,\n  \"first\":  \"3\",\n  \"second\": \"4\"\n}"
+ ]
+}

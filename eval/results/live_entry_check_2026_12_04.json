@@ -1,0 +1,43 @@
+{
+ "sdl9_then_plus1": [
+  {
+   "q": "nna wafanyakazi 9 sdl",
+   "path": "engine:sdl",
+   "mc": 1,
+   "gate": null,
+   "reply": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz)."
+  },
+  {
+   "q": "nikiajiri mmoja zaidi je",
+   "path": "engine:sdl",
+   "mc": 0,
+   "gate": null,
+   "reply": "Ndiyo. Una wafanyakazi 10 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz)."
+  }
+ ],
+ "neg_tin_fact_still_gated": [
+  {
+   "q": "cheti cha tin kimepotea nfanyeje",
+   "path": "fact:v2:covers:unsure",
+   "mc": 3,
+   "gate": {
+    "min_score": 0.8,
+    "mode": "select",
+    "best_score": 0.824,
+    "covers": false,
+    "picks": [],
+    "why": "model_says_none"
+   },
+   "reply": "Sina uhakika na hilo; thibitisha na TRA (tra.go.tz)."
+  }
+ ],
+ "neg_nssf": [
+  {
+   "q": "na NSSF je?",
+   "path": "v2:topic_menu",
+   "mc": 0,
+   "gate": null,
+   "reply": "Ungependa kujua nini kuhusu NSSF?\n1) Kiwango cha mchango\n2) Tarehe ya mwisho ya kulipa\n3) Adhabu ya kuchelewa kulipa\nJibu kwa namba (1, 2 au 3)."
+  }
+ ]
+}
