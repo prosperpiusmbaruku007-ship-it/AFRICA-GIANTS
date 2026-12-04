@@ -26,7 +26,7 @@ def test_run_v2_receives_covers_in_its_sixth_positional_slot_and_the_v1_run_neve
                and isinstance(n.func.value, ast.Attribute) and n.func.value.attr == "remote" and isinstance(n.func.value.value, ast.Attribute) and n.func.value.value.attr == "run_v2"]
     assert len(v2calls) == 1
     args = v2calls[0].args
-    assert [ast.unparse(a) for a in args] == ["message", "_raw_session", "_phrase_on", "None", "False", "_covers_on"]
+    assert [ast.unparse(a) for a in args] == ["message", "_raw_session", "_phrase_on", "None", "False", "_covers_on", "_cards_on"]   # the covers gate stays in the SIXTH slot; the card flag rides in the seventh (founder, 2026-12-04)
     for n in ast.walk(tree):
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "aio" and isinstance(n.func.value, ast.Attribute) and n.func.value.attr == "remote" \
                 and isinstance(n.func.value.value, ast.Attribute) and n.func.value.value.attr == "run":
@@ -34,7 +34,7 @@ def test_run_v2_receives_covers_in_its_sixth_positional_slot_and_the_v1_run_neve
 
 
 def test_run_v2_defaults_the_gate_off_and_passes_it_to_the_pipeline():
-    sig = re.search(r"def run_v2\(self, message: str, session: dict = None, phrase: bool = False, phrase_min_score: float = None, select: bool = False, covers: bool = False\)", INF)
+    sig = re.search(r"def run_v2\(self, message: str, session: dict = None, phrase: bool = False, phrase_min_score: float = None, select: bool = False, covers: bool = False, cards: bool = False\)", INF)
     assert sig, "covers must default to False so any other caller of run_v2 is unchanged"
     assert "covers_enabled=bool(covers)" in INF
 
