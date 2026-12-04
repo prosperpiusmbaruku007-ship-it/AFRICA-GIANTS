@@ -38,7 +38,7 @@ def new_conversations():
          [T("nna wafanyakazi 9 sdl", "ANSWER:sdl", contains=["Hapana", "wafanyakazi 9"]),
           T("mmoja zaidi je", "ANSWER:sdl", contains=["wafanyakazi 10"], not_contains=["Sina uhakika"])]),
         ("2026-12-04 phone (the short follow-up with NOTHING to follow)",
-         [T("mmoja zaidi je", "NOT_UNDERSTOOD|CONFIRM", not_contains=["wafanyakazi"])]),
+         [T("mmoja zaidi je", "NOT_UNDERSTOOD|CONFIRM", not_contains=["SDL haihusiki", "SDL inatozwa"])]),      # corrected 2026-12-04 (see HISTORY): it first said not_contains "wafanyakazi", which the fixed sijakuelewa copy itself contains
         ("2026-12-04 live probe, path tags only: sick leave has no locked fact and v1 answered it (docs/r28_queue.md item 1)",
          [T("Likizo ya ugonjwa ni siku ngapi?", "OUT_OF_SCOPE", not_contains=["siku 28", "siku 84"])]),
         ("2026-12-04 live probe, path tags only: probation has no locked fact and v1 answered it (docs/r28_queue.md item 2)",
@@ -66,12 +66,17 @@ def build_text():
     return "\n".join(lines + [json.dumps(r, ensure_ascii=False) for r in new]) + "\n", len(lines), new
 
 
+# THE RE-PIN RECORD. Suite v2 was built once (local only, never pushed) with a probe of MINE that was wrong (R38): live2_02 required the reply NOT to contain "wafanyakazi", but the system's fixed "sijakuelewa" copy
+# carries the example "Nina wafanyakazi 12..." in its own text, so a CORRECT reply failed. The scoring run found it. Corrected to "no SDL verdict in the reply" and re-pinned DELIBERATELY; the old hash is kept here.
+HISTORY = [{"sha256_lf": "670785e485814459", "rows": 326, "reason": "first build of suite v2: live2_02 had not_contains ['wafanyakazi'], which the fixed sijakuelewa reply itself contains (a probe of mine that was wrong, R38). Superseded before any push."}]
+
+
 def pin_record(text, n_base, new):
     v1 = suite_pin.read_pin(V1_PIN)
     rows = [json.loads(l) for l in text.split("\n") if l.strip()]
     return {"suite": os.path.basename(V2), "sha256_lf": suite_pin.sha256_text(text), "rows": len(rows), "turns": sum(len(r["turns"]) for r in rows),
             "base": {"suite": os.path.basename(V1), "sha256_lf": v1["sha256_lf"], "rows": n_base},
-            "added": [r["id"] for r in new], "generated_by": "eval/conversation/build_suite_v2.py",
+            "added": [r["id"] for r in new], "history": HISTORY, "generated_by": "eval/conversation/build_suite_v2.py",
             "reason": "Suite v2 (founder, 2026-12-04): v1 unchanged + the live exchanges since (the SDL pair and its short follow-up, the bare follow-up, sick leave and probation). Append-only."}
 
 
@@ -83,8 +88,8 @@ def main(argv):
         ok = os.path.exists(V2) and suite_pin.sha256_lf(V2) == rec["sha256_lf"] and os.path.exists(V2_PIN) and json.load(open(V2_PIN, encoding="utf-8")) == rec      # the WHOLE record, not only its hash
         print("suite v2", "MATCHES the build and its pin" if ok else "DIFFERS from the build or its pin", f"({rec['rows']} conversations, {rec['turns']} turns, sha256 {rec['sha256_lf'][:16]}...)")
         return 0 if ok else 1
-    if os.path.exists(V2) and suite_pin.sha256_lf(V2) != rec["sha256_lf"]:
-        print("REFUSED: suite v2 exists and differs from this build; it is pinned and never overwritten. Add to NEW_CONVERSATIONS in a NEW suite file instead.")
+    if os.path.exists(V2) and suite_pin.sha256_lf(V2) != rec["sha256_lf"] and "--repin" not in argv:
+        print("REFUSED: suite v2 exists and differs from this build; it is pinned and never overwritten without --repin (and a HISTORY entry saying why).")
         return 1
     with open(V2, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)

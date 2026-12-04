@@ -1,6 +1,6 @@
 {
  "suite": "suite_2026_12_04.jsonl",
- "sha256_lf": "670785e485814459329fdb3f79d3cc1e6ade084dc0a8df8b8df6137d0bfffaca",
+ "sha256_lf": "9808a3cb7827632607e674b3ccbf2b2db47d1eaaa6effc80b6a9878a2a4eca2b",
  "rows": 326,
  "turns": 462,
  "base": {
@@ -14,6 +14,13 @@
   "live2_02",
   "live2_03",
   "live2_04"
+ ],
+ "history": [
+  {
+   "sha256_lf": "670785e485814459",
+   "rows": 326,
+   "reason": "first build of suite v2: live2_02 had not_contains ['wafanyakazi'], which the fixed sijakuelewa reply itself contains (a probe of mine that was wrong, R38). Superseded before any push."
+  }
  ],
  "generated_by": "eval/conversation/build_suite_v2.py",
  "reason": "Suite v2 (founder, 2026-12-04): v1 unchanged + the live exchanges since (the SDL pair and its short follow-up, the bare follow-up, sick leave and probation). Append-only."

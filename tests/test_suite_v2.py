@@ -99,3 +99,14 @@ def test_a_new_id_that_collides_with_a_v1_id_is_refused(monkeypatch):
         assert "collides" in str(e)
     else:
         raise AssertionError("an id collision was accepted")
+
+
+def test_the_repin_is_on_the_record_and_the_corrected_probe_no_longer_matches_the_fixed_copy_it_was_scoring():
+    pin = S.read_pin(B.V2_PIN)
+    assert pin["history"] and pin["history"][0]["sha256_lf"] == "670785e485814459" and "R38" in pin["history"][0]["reason"] and pin["sha256_lf"] != pin["history"][0]["sha256_lf"]
+    row = next(r for r in _rows(B.V2) if r["id"] == "live2_02")
+    nc = row["turns"][0]["not_contains"]
+    assert "wafanyakazi" not in nc, "the first draft's check matched the fixed sijakuelewa reply's own example text"
+    from chike import clarification as C
+    for bad in nc:
+        assert bad not in C.V2_NOT_UNDERSTOOD, f"{bad!r} appears in the fixed not-understood copy: a correct reply would fail this check"
