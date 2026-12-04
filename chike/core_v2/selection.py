@@ -96,7 +96,9 @@ def trim(fact):
 
 
 def _parse_picks(obj, n_cands):
-    """-> list of 1-based picks (0, 1 or 2 of them) or None when the shape is bad. PURE. "0" is no pick; a second pick with no first, a duplicate, a non-digit or an out-of-range index is a bad shape."""
+    """-> list of DISTINCT 1-based picks (0, 1 or 2 of them) or None when the shape is bad. PURE. "0" is no pick; a second pick with no first, a non-digit or an out-of-range index is a bad shape.
+    A REPEATED index is ONE pick, not a bad shape (2026-12-04, measured live): when the model has a single pick it often fills `second` with a copy of `first` (`{"first": "1", "second": "1"}`). Treating that as
+    a bad shape made the covers gate return a fallback, and a fallback means v1's answer ships UNCHANGED: the gate failed OPEN on 18 of 62 fact turns."""
     if not isinstance(obj, dict):
         return None
     raw = []
@@ -106,9 +108,13 @@ def _parse_picks(obj, n_cands):
             return None
         raw.append(int(v))
     first, second = raw
-    if any(i > n_cands for i in raw) or (first == 0 and second != 0) or (first != 0 and first == second):
+    if any(i > n_cands for i in raw) or (first == 0 and second != 0):
         return None
-    return [i for i in raw if i != 0]
+    picks = []
+    for i in raw:
+        if i != 0 and i not in picks:
+            picks.append(i)
+    return picks
 
 
 def run(core, answerer, question, user_texts, min_score=None, covers_only=False):

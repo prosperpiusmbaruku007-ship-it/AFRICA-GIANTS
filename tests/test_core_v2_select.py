@@ -107,7 +107,7 @@ def test_none_is_the_unsure_reply_never_a_guess(name, core_kw, scored, why, call
 
 
 @pytest.mark.parametrize("reply,why", [
-    ({"covers": True, "first": "5", "second": "0"}, "bad_shape"), ({"covers": True, "first": "0", "second": "1"}, "bad_shape"), ({"covers": True, "first": "1", "second": "1"}, "bad_shape"),
+    ({"covers": True, "first": "5", "second": "0"}, "bad_shape"), ({"covers": True, "first": "0", "second": "1"}, "bad_shape"),
     ({"covers": True, "first": "x", "second": "0"}, "bad_shape"), ({"covers": True, "first": 1, "second": "0"}, "bad_shape"), ({"covers": True, "first": True, "second": "0"}, "bad_shape"),
     ({"covers": "yes", "first": "1", "second": "0"}, "bad_shape"), ({"covers": True, "first": "1"}, "bad_shape"), ({"covers": True, "picks": [1]}, "bad_shape"), ("not json", "select_error:JSONDecodeError"),
 ])
@@ -230,3 +230,5 @@ def test_two_distinct_picks_are_the_most_and_the_schema_has_no_array():
     r = go(core_for(picks=(1, 2)), ScoredAns(rows))
     assert r["path"] == "fact:v2:select" and r["v2"]["phrase"]["picks"] == [1, 2], "positive control: two picks are fine"
     assert SEL._parse_picks({"covers": True, "first": "3", "second": "0"}, 3) == [3] and SEL._parse_picks({"covers": True, "first": "3", "second": "0"}, 2) is None
+    assert SEL._parse_picks({"covers": True, "first": "1", "second": "1"}, 3) == [1], "a repeated index is ONE pick (2026-12-04)"
+    assert SEL._parse_picks({"covers": True, "first": "2", "second": "2"}, 1) is None, "...but still range-checked"

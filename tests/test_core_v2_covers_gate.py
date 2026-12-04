@@ -48,7 +48,7 @@ def test_below_the_floor_is_unsure_with_no_model_call():
 
 
 def test_any_gate_failure_falls_to_v1_not_to_silence():
-    for core in (core_for(flat((1,)), boom=True), core_for("not json"), core_for({"covers": True, "first": "1", "second": "1"})):
+    for core in (core_for(flat((1,)), boom=True), core_for("not json"), core_for({"covers": True, "first": "0", "second": "1"})):
         ans = ScoredAns([(SW, 0.93)])
         r = run(core, ans)
         assert ans.questions and r["path"] == "fact", "a failed gate must not block a question"
@@ -77,7 +77,7 @@ def test_select_wins_when_both_are_asked_and_the_gate_never_sends_a_picked_fact(
 
 
 def test_bad_shape_logs_the_raw_model_output_and_nothing_from_the_question():
-    for raw in ('{"covers": true, "first": "2", "second": "2"}', '{"covers": true, "first": "0", "second": "3"}'):
+    for raw in ('{"covers": true, "first": "5", "second": "0"}', '{"covers": true, "first": "0", "second": "3"}'):      # out of range / a second pick with no first (a REPEATED index is no longer a bad shape, 2026-12-04)
         ans = ScoredAns([(SW, 0.93), (OTHER, 0.9)])
         r = run(core_for(raw), ans)
         d = r["v2"]["phrase"]
@@ -173,3 +173,32 @@ def test_a_plain_fact_question_is_still_judged_by_the_phrase_and_select_steps_po
     flags = {"phrase": dict(phrase_enabled=True), "select": dict(select_enabled=True)}[mode]
     r = P.handle(Q, None, core=core, answerer=ScoredAns([(SW, 0.93)]), now=NOW, phrase_min_score=0.8, **flags)
     assert r["path"].endswith(":unsure") and r["reply"].startswith("Sina uhakika na hilo"), (mode, r["path"])
+
+
+# ---- 2026-12-04: the EXACT shapes the live judge returned on 18 of 62 fact turns (eval/results/covers_badshape_before_2026_12_04.json) ----
+# A repeated index is ONE pick. Before the fix each was a `bad_shape`, the gate returned a fallback, and v1's answer shipped UNCHANGED (the gate failed OPEN).
+LIVE_SHAPES = [
+    ('{\n  "covers": true,\n  "first":  "1",\n  "second": "1"\n}', "covered"),             # 14 of 18
+    ('{\n  "covers": true,\n  "first":  "2",\n  "second": "2"\n}', "covered"),             # 3 of 18 (4 candidates)
+    ('{\n  "covers": false,\n  "first":  "1",\n  "second": "1"\n}', "model_says_none"),    # 1 of 18: a "does not cover" that the old parse threw away
+]
+
+
+def test_the_exact_live_repeated_index_shapes_are_judged_not_failed_open():
+    for raw, why in LIVE_SHAPES:
+        ans = ScoredAns([(SW, 0.93), (OTHER, 0.9), (SW + " a", 0.88), (SW + " b", 0.86)])
+        r = run(core_for(raw), ans)
+        assert r["v2"]["phrase"]["why"] == why, (raw, r["v2"]["phrase"])
+
+
+def test_a_live_does_not_cover_with_a_repeated_index_now_abstains_instead_of_shipping_v1():
+    ans = ScoredAns([(SW, 0.93)])
+    r = run(core_for(LIVE_SHAPES[2][0]), ans)
+    assert r["path"] == "fact:v2:covers:unsure" and r["reply"].startswith("Sina uhakika na hilo; thibitisha na ") and "MODEL SENTENCE" not in r["reply"]
+
+
+def test_a_covering_repeated_index_lets_v1_answer_unchanged_exactly_like_any_covering_verdict():
+    ans = ScoredAns([(SW, 0.93), (OTHER, 0.9)])
+    r = run(core_for(LIVE_SHAPES[0][0]), ans)
+    base = P.handle(Q, None, core=core_for(flat((1,))), answerer=ScoredAns([(SW, 0.93), (OTHER, 0.9)]), now=NOW, phrase_min_score=0.8)
+    assert r["path"] == "fact" and r["reply"] == base["reply"] and r["v2"]["phrase"]["why"] == "covered"
