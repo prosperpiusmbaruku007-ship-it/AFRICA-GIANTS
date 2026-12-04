@@ -1,0 +1,14 @@
+{
+ "kampni ya mpira wa miguu inalipa kiasi gani kwa mchezaji bora wa mwaka": {
+  "reply": "Kampuni ya mpira wa miguu inalipa asilimia 15% ya gross salary kwa mchezaji bora wa mwaka. Thibitisha na tra.go.tz.",
+  "path": "fact"
+ },
+ "mwjiri wangu anataka kunilipa kwa dola je kiwango cha kubadilisha ni kipi leo": {
+  "reply": "Kiwango cha ubadilishaji wa fedha za kigeni kwa sasa ni USD 1 = TZS 2,600. Thibitisha na BoT (bot.go.tz).",
+  "path": "fact"
+ },
+ "nimeambiwa nilipe kitu fulani mwisho wa mwezi kwa watu wanaonifanyia kazi dukani sijui ni nini": {
+  "reply": "Kuna ada ya taarifa ya kila mwezi kwa ajili ya wafanyakazi wanaofanya kazi katika biashara yako. Thibitisha na NSSF (nssf.go.tz).",
+  "path": "fact"
+ }
+}

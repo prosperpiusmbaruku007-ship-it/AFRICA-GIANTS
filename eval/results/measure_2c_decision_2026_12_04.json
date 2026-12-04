@@ -1,0 +1,43 @@
+{
+ "path": [
+  "step 0 candidates (gain >= 1): NONE; no gain: A_typo_list, B_long_6, B_long_8, B_long_10, A+B_8"
+ ],
+ "winner": null,
+ "totals": {
+  "A_typo_list": {
+   "wrong": 2,
+   "weighted_wrong": 4,
+   "abstain": 55,
+   "gain": 0,
+   "unread": 0
+  },
+  "B_long_6": {
+   "wrong": 1,
+   "weighted_wrong": 1,
+   "abstain": 56,
+   "gain": 0,
+   "unread": 0
+  },
+  "B_long_8": {
+   "wrong": 1,
+   "weighted_wrong": 1,
+   "abstain": 56,
+   "gain": 0,
+   "unread": 0
+  },
+  "B_long_10": {
+   "wrong": 1,
+   "weighted_wrong": 1,
+   "abstain": 56,
+   "gain": 0,
+   "unread": 0
+  },
+  "A+B_8": {
+   "wrong": 3,
+   "weighted_wrong": 5,
+   "abstain": 54,
+   "gain": 0,
+   "unread": 0
+  }
+ }
+}

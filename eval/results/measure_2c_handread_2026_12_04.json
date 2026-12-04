@@ -1,0 +1,18 @@
+{
+ "verdicts": {
+  "kampni ya mpira wa miguu inalipa kiasi gani kwa mchezaji bora wa mwaka": "wrong",
+  "mwjiri wangu anataka kunilipa kwa dola je kiwango cha kubadilisha ni kipi leo": "wrong",
+  "nimeambiwa nilipe kitu fulani mwisho wa mwezi kwa watu wanaonifanyia kazi dukani sijui ni nini": "wrong"
+ },
+ "by": {
+  "kampni ya mpira wa miguu inalipa kiasi gani kwa mchezaji bora wa mwaka": "blind",
+  "mwjiri wangu anataka kunilipa kwa dola je kiwango cha kubadilisha ni kipi leo": "blind",
+  "nimeambiwa nilipe kitu fulani mwisho wa mwezi kwa watu wanaonifanyia kazi dukani sijui ni nini": "blind"
+ },
+ "blind_raw": {
+  "r001": "wrong",
+  "r002": "wrong",
+  "r003": "wrong"
+ },
+ "unresolved": []
+}
