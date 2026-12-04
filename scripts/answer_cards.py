@@ -21,6 +21,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(REPO, "docs", "answer_cards")
 FACTS = os.path.join(REPO, "scripts", "locked_facts.json")
 REGISTERS = ("formal", "business_market", "rural_conversational")
+CHURN = ("high", "medium", "low")        # how often the figure changes: HIGH needs an R28 primary-source check against the CURRENT official version before approval (founder, 2026-12-04)
 CONFIRMED_PREFIXES = ("CONFIRMED", "CORRECTED")        # batch 1 takes only these; PARTIAL / LOCKED / HEDGE / no status wait for their own read (R28/R29)
 MIN_LEN, MAX_LEN = 60, 900
 
@@ -95,6 +96,8 @@ def check_card(card, fact):
         f.append("register missing or unknown")
     if not str(card.get("authority") or "").strip():
         f.append("authority missing")
+    if card.get("churn") not in CHURN:
+        f.append("churn (high/medium/low) missing")
     if card.get("status") != "DRAFT" or card.get("approved_by") or card.get("approved_date"):
         f.append("a batch card must be DRAFT and unapproved until the founder records an approval")
     if fact is not None:
@@ -110,13 +113,15 @@ def check_card(card, fact):
 
 NOTES = {
     "card_002": "The year 2021 matches the fact's effective_date (2021-07-01). That it was the FINANCE ACT 2021 that changed the threshold from 4 to 10 is stated in the fact's verified_by field, not in the fact text itself.",
-    "card_004": "Only the five bands are stated: this fact lists bands, not the base amounts or the 'excess over' wording (those live in other facts). No personal-relief claim here: see card_005.",
+    "card_004": "Only the five bands are stated: this fact lists bands, not the base amounts or the 'excess over' wording (those live in other facts). No personal-relief claim here: see card_005. HIGH CHURN: R28 current-version check required.",
+    "card_005": "HIGH CHURN (it stands or falls with the bands): R28 current-version check required.",
     "card_009": "Overlaps card_010 on purpose: two question shapes (the deadline; the penalty) for the same primary text. Cites no section number (R44).",
-    "card_011": "The rate fact `wcf_rate_0_5_percent_confirmed` is status PARTIAL and was NOT used; this base fact carries 0.5% itself and is CONFIRMED. Effective date not recorded in the fact: none is invented.",
-    "card_013": "The Act says 'seven days' and GN 185/2016 says 'seven working days' for the employer's report; the fact records that discrepancy and the card says 'siku 7' (the Act's wording) and does not add 'za kazi' to it.",
-    "card_018": "A POINTER only. The per-sector rates live in facts without verified_by (`GN605A_key_sector_rates` is LOCKED), so no per-sector figure is carded here (R5).",
-    "card_021": "Source is a REGULATION (GN 448Y of 2023, effective 1 Jul 2023), not a Finance Act: R2 asks for a Finance Act year on VAT figures, and the card cites the instrument the fact names. Your call whether that satisfies R2.",
-    "card_022": "The 16% B2C carve-out is DELIBERATELY OMITTED: it is CONFIRMED-SECONDARY (R4/R28), the card says only what the primary-sourced limb says. A user asking about B2C e-payment VAT gets no card from this one.",
+    "card_011": "Founder (2026-12-04): approve. The rate-only fact `wcf_rate_0_5_percent_confirmed` is status PARTIAL and was NOT used; this base fact carries 0.5% itself and is CONFIRMED. Effective date not recorded in the fact: none is invented. MEDIUM churn (the tariff is set by the Director-General).",
+    "card_013": "Founder (2026-12-04): approve 'siku 7'. The Act says 'seven days' and GN 185/2016 says 'seven working days' for the employer's report; RULE (R2, amended): when an Act and its Regulation disagree, the card uses the stricter / shorter deadline, and the discrepancy is recorded. Here 'siku 7' (calendar) is the shorter one; 'za kazi' is not added to it.",
+    "card_018": "Founder (2026-12-04): approve as a POINTER ONLY. No sector-rate cards until those facts have verified_by (`GN605A_key_sector_rates` is LOCKED with none) (R5). HIGH CHURN: R28 current-version check required.",
+    "card_019": "HIGH CHURN (a wage): R28 current-version check required against the current GN 605A text.",
+    "card_021": "Founder (2026-12-04): citing GN 448Y is correct. R2 is AMENDED to 'the instrument that sets the figure (Act or GN, with year)'. HIGH CHURN: R28 current-version check required.",
+    "card_022": "Founder (2026-12-04): approve 18%, worded as the STANDARD rate (kiwango cha kawaida). The 16% B2C e-payment carve-out is DELIBERATELY OMITTED (CONFIRMED-SECONDARY, R4/R28) and its primary-source question is in docs/r28_queue.md. MEDIUM churn.",
 }
 
 
@@ -173,7 +178,7 @@ def render(batch):
     for c in cards:
         fact = facts.get(c["fact_key"]) or {}
         missing, weak = check_numbers(c["text_sw"], fact)
-        L += [f"## {c['id']} — `{c['fact_key']}` — register: {c['register']}", "",
+        L += [f"## {c['id']} — `{c['fact_key']}` — register: {c['register']} — churn: **{c.get('churn')}**" + (" — **R28 CURRENT-VERSION CHECK REQUIRED**" if c.get("churn") == "high" else ""), "",
               "**CARD (what a participant would read, before the authority line):**", "", "> " + c["text_sw"], "",
               f"Authority line appended deterministically: *Thibitisha na {c['authority']}.*", "",
               "| | |", "|---|---|",

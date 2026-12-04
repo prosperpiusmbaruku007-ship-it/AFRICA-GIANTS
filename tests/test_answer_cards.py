@@ -47,6 +47,8 @@ def test_every_check_fires_on_a_planted_bad_card():
         "an approver recorded": bad(approved_by="someone"),
         "no register": bad(register=None),
         "an unknown register": bad(register="slang"),
+        "no churn marking": bad(churn=None),
+        "an unknown churn value": bad(churn="sometimes"),
         "no authority": bad(authority=""),
     }
     inert = [k for k, v in cases.items() if not v]
@@ -110,3 +112,17 @@ def test_NOTHING_in_product_code_reads_the_answer_cards():
                     if "answer_cards" in s or re.search(r"batch_01(?:\.json|\.md|_texts)", s):
                         hits.append((base, f))
     assert not hits, f"product code references the answer cards before any approval: {hits}"
+
+
+def test_the_volatile_cards_are_marked_high_churn_so_they_get_an_R28_current_version_check():
+    high = {c["id"] for c in BATCH if c["churn"] == "high"}
+    assert high == {"card_004", "card_005", "card_018", "card_019", "card_021"}, high
+    by_key = {c["fact_key"]: c["churn"] for c in BATCH}
+    assert by_key["paye_bands_monthly_2025_26"] == "high" and by_key["domestic_worker_minimum_wage"] == "high" and by_key["vat_registration_threshold"] == "high"
+    md = open(os.path.join(ROOT, "docs", "answer_cards", "batch_01.md"), encoding="utf-8").read()
+    assert md.count("R28 CURRENT-VERSION CHECK REQUIRED") == 5
+
+
+def test_card_022_says_it_is_the_standard_rate_and_omits_the_secondary_sourced_16_percent():
+    c = next(c for c in BATCH if c["id"] == "card_022")
+    assert "kiwango cha kawaida (standard rate)" in c["text_sw"].lower() and "asilimia 18" in c["text_sw"] and "16" not in c["text_sw"]

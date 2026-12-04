@@ -36,9 +36,13 @@ Strategy and all architectural decisions: **docs/reference_narrative.md** — re
 The live national procurement system is NeST (mandatory from 1 Jul 2023, PPRA.go.tz).
 TANePS was decommissioned 31 Dec 2023. Citing it destroys credibility in any government meeting.
 
-**R2 — Never encode a VAT rate, threshold, or withholding % without citing the Finance Act year.**
+**R2 — Never encode a VAT rate, threshold, or withholding % without citing the instrument that sets the figure (the Act or the Government Notice, with its year).**
 Finance Act 2025 changed multiple rates effective 1 Jul 2025 and 1 Sep 2025.
 Any pre-Jul-2025 VAT data is wrong for current obligation calculations.
+*(Amended 2026-12-04 on the founder's instruction. It read "the Finance Act year". The VAT registration threshold is set by GN 448Y of 2023, a regulation, not a Finance Act, so "Finance Act year" could not be satisfied
+truthfully for it; the rule is the instrument that actually sets the figure.)*
+**Deadline discrepancies (added 2026-12-04, founder):** when an Act and its Regulation give DIFFERENT deadlines for the same duty, an answer card uses the **stricter (shorter)** deadline and records the discrepancy
+(worked example: the WCF employer's accident report, Act s.34 "seven days" vs GN 185/2016 "seven working days": the card says "siku 7").
 
 **R3 — Never move a pair to cleaned_pairs/ without all 18 schema fields populated.**
 See schema/pair_schema.json. Incomplete pairs corrupt the training set silently.

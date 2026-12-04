@@ -1,49 +1,181 @@
 {
   "_note": "ANSWER CARDS, BATCH 1 -- DRAFT texts only (founder's decision 5, 2026-12-03; batch order 2026-12-04). Authored by Claude FROM THE LOCKED FACT TEXT ALONE (never from a model-written answer). Nothing here is served, wired or approved. `python scripts/answer_cards.py pin` adds the fact-side data and the hashes; `check` runs the mechanical checks; `render` writes the review file. A card is question-independent: it opens with the claim, carries its own qualifier and date, has no internal note, no key row, no consolidated-Act section number (R44) and no 'Thibitisha' sentence (the authority line is appended deterministically from `authority`).",
   "cards": [
-    {"id": "card_001", "fact_key": "sdl_rate", "register": "business_market", "authority": "TRA (tra.go.tz)",
-     "text_sw": "SDL (Ushuru wa Kuendeleza Ujuzi) ni asilimia 3.5 ya jumla ghafi ya mapato ya kila mwezi ya wafanyakazi: mshahara, malipo ya likizo, malipo ya ugonjwa, bonasi, kamisheni, gratuity na posho. Kiwango hiki kimeanza tarehe 1 Julai 2023 (Sheria ya Fedha 2023 ilishusha kutoka asilimia 4). Kinahusu waajiri wenye wafanyakazi 10 au zaidi."},
-    {"id": "card_002", "fact_key": "sdl_threshold", "register": "business_market", "authority": "TRA (tra.go.tz)",
-     "text_sw": "SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi Tanzania Bara. Kizingiti cha wafanyakazi 4 hakitumiki tena; kilibadilishwa kuwa 10 na Sheria ya Fedha 2021."},
-    {"id": "card_003", "fact_key": "sdl_payer", "register": "business_market", "authority": "TRA (tra.go.tz)",
-     "text_sw": "SDL inalipwa na mwajiri peke yake. Haikatwi kwenye mshahara wa mfanyakazi."},
-    {"id": "card_004", "fact_key": "paye_bands_monthly_2025_26", "register": "formal", "authority": "TRA (tra.go.tz)",
-     "text_sw": "Viwango vya PAYE kwa mwezi, mwaka 2025/26, ni vitano: TZS 0 hadi 270,000 ni asilimia 0; TZS 270,001 hadi 520,000 ni asilimia 8; TZS 520,001 hadi 760,000 ni asilimia 20; TZS 760,001 hadi 1,000,000 ni asilimia 25; zaidi ya TZS 1,000,000 ni asilimia 30."},
-    {"id": "card_005", "fact_key": "paye_personal_relief", "register": "business_market", "authority": "TRA (tra.go.tz)",
-     "text_sw": "Tanzania haina punguzo tofauti la kibinafsi (personal relief) kwenye PAYE. Bendi ya kwanza ya asilimia 0, yaani TZS 270,000 za kwanza kwa mwezi, ndiyo kiasi kisicholipiwa kodi. Namba za TZS 26,000 au TZS 27,000 za personal relief si sahihi."},
-    {"id": "card_006", "fact_key": "paye_remittance_deadline", "register": "formal", "authority": "TRA (tra.go.tz)",
-     "text_sw": "Mwajiri analipa TRA PAYE aliyokata ndani ya siku 7 baada ya mwisho wa kila mwezi, yaani ifikapo tarehe 7 ya mwezi unaofuata (Sheria ya Kodi ya Mapato)."},
-    {"id": "card_007", "fact_key": "nssf_total_rate", "register": "business_market", "authority": "NSSF (nssf.go.tz)",
-     "text_sw": "Mchango wa NSSF ni asilimia 20 ya mshahara ghafi: asilimia 10 ni sehemu ya mwajiri na asilimia 10 ni sehemu ya mfanyakazi."},
-    {"id": "card_008", "fact_key": "nssf_employer_rate", "register": "business_market", "authority": "NSSF (nssf.go.tz)",
-     "text_sw": "Sehemu ya mwajiri ya NSSF ni asilimia 10 ya mshahara ghafi, si asilimia 6."},
-    {"id": "card_009", "fact_key": "nssf_payment_deadline", "register": "formal", "authority": "NSSF (nssf.go.tz)",
-     "text_sw": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi ambao michango hiyo inahusu. Mchango usiolipwa ndani ya muda huo unatozwa adhabu ya asilimia 5 kwa kila mwezi au sehemu ya mwezi (Sheria ya NSSF)."},
-    {"id": "card_010", "fact_key": "nssf_penalty", "register": "business_market", "authority": "NSSF (nssf.go.tz)",
-     "text_sw": "Adhabu ya kuchelewa kulipa NSSF ni asilimia 5 kwa mwezi ya michango ambayo haijalipwa (Sheria ya NSSF)."},
-    {"id": "card_011", "fact_key": "wcf_contribution_base", "register": "formal", "authority": "WCF (wcf.go.tz)",
-     "text_sw": "Michango ya WCF hukokotolewa kwa mapato ya kila mwaka ya wafanyakazi: mshahara wa msingi pamoja na posho nyingine zisizobadilika zinazolipwa kila mwezi pamoja na mshahara, si fedha taslimu pekee. Kiwango cha sasa ni asilimia 0.5 kwa mujibu wa WCF. Michango hii haikatwi kwenye mshahara wa mfanyakazi."},
-    {"id": "card_012", "fact_key": "wcf_new_employer_registration", "register": "business_market", "authority": "WCF (wcf.go.tz)",
-     "text_sw": "Mwajiri mpya anatakiwa kujisajili WCF ndani ya siku 30 tangu amwajiri mfanyakazi wake wa kwanza."},
-    {"id": "card_013", "fact_key": "wcf_accident_reporting_deadline", "register": "formal", "authority": "WCF (wcf.go.tz)",
-     "text_sw": "Mfanyakazi akiumia kazini, anamjulisha mwajiri wake ndani ya siku 2 za kazi. Mwajiri anaijulisha WCF ndani ya siku 7 tangu apokee taarifa ya ajali au ajue kuwa ajali imetokea, si tangu tarehe ya ajali."},
-    {"id": "card_014", "fact_key": "annual_leave_days", "register": "formal", "authority": "Wizara ya Kazi (kazi.go.tz)",
-     "text_sw": "Likizo ya mwaka ni angalau siku 28 mfululizo kwa kila mzunguko wa likizo, sikukuu zilizo ndani zikihesabiwa, na mfanyakazi analipwa mshahara wake. Mwajiri anapanga ichukuliwe ndani ya miezi 6 baada ya mzunguko, au miezi 12 kwa ridhaa ya mfanyakazi na sababu ya kiutendaji (Sheria ya Ajira na Mahusiano Kazini, ELRA)."},
-    {"id": "card_015", "fact_key": "maternity_leave_days", "register": "formal", "authority": "Wizara ya Kazi (kazi.go.tz)",
-     "text_sw": "Likizo ya uzazi ni siku 84 zenye malipo. Ni siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja, na siku 84 za ziada mtoto akifa ndani ya mwaka. Mfanyakazi atoe notisi miezi 3 kabla ya tarehe ya kujifungua pamoja na cheti cha daktari, na asifanye kazi wiki 6 baada ya kujifungua isipokuwa daktari athibitishe (ELRA)."},
-    {"id": "card_016", "fact_key": "maternity_leave_premature_birth", "register": "formal", "authority": "Wizara ya Kazi (kazi.go.tz)",
-     "text_sw": "Mtoto akizaliwa kabla ya wakati, mfanyakazi ana likizo yenye malipo kuanzia tarehe ya kujifungua hadi wiki 40 za ujauzito zikamilike, pamoja na siku 84 za kawaida ndani ya mzunguko wa likizo (ELRA, kama ilivyorekebishwa na Sheria ya Marekebisho ya Sheria za Kazi, 2025)."},
-    {"id": "card_017", "fact_key": "paternity_leave_days", "register": "business_market", "authority": "Wizara ya Kazi (kazi.go.tz)",
-     "text_sw": "Likizo ya baba ni siku 3 zenye malipo ukichukua ndani ya siku 7 tangu mtoto azaliwe, na siku 7 ikiwa mtoto amezaliwa kabla ya wakati. Pia kuna siku 4 zenye malipo kwa ugonjwa au kifo cha mtoto, au kifo cha mke au mume, mzazi, babu au bibi, mjukuu au ndugu (ELRA, kama ilivyorekebishwa mwaka 2025)."},
-    {"id": "card_018", "fact_key": "gn605a_effective_date", "register": "business_market", "authority": "Wizara ya Kazi (kazi.go.tz)",
-     "text_sw": "Kima cha chini cha mshahara kwa sekta binafsi kinatolewa na Amri ya GN 605A, iliyoanza kutumika tarehe 1 Januari 2026. Ili kujua kiwango cha sekta yako, tazama Amri hiyo."},
-    {"id": "card_019", "fact_key": "domestic_worker_minimum_wage", "register": "rural_conversational", "authority": "Wizara ya Kazi (kazi.go.tz)",
-     "text_sw": "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani kwa mwezi, kwa GN 605A kuanzia tarehe 1 Januari 2026, ni: anayeajiriwa na mwanadiplomasia au mfanyabiashara mkubwa TZS 328,000; maafisa wenye stahili TZS 265,000; asiyeishi nyumbani kwa mwajiri TZS 160,000; wengine wote TZS 80,000."},
-    {"id": "card_020", "fact_key": "tin_apply_deadline", "register": "business_market", "authority": "TRA (tra.go.tz)",
-     "text_sw": "Anayeanza biashara anaomba Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze biashara, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote, na raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi)."},
-    {"id": "card_021", "fact_key": "vat_registration_threshold", "register": "business_market", "authority": "TRA (tra.go.tz)",
-     "text_sw": "Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka AU TZS 100,000,000 kwa miezi 6 (Kanuni za VAT, GN 448Y ya 2023)."},
-    {"id": "card_022", "fact_key": "vat_standard_rate", "register": "business_market", "authority": "TRA (tra.go.tz)",
-     "text_sw": "Kiwango cha kawaida (general) cha VAT Tanzania ni asilimia 18. Hakijabadilika tangu 2015 na hakijawahi kuwa asilimia 14 (Sheria ya VAT)."}
+    {
+      "id": "card_001",
+      "fact_key": "sdl_rate",
+      "register": "business_market",
+      "authority": "TRA (tra.go.tz)",
+      "text_sw": "SDL (Ushuru wa Kuendeleza Ujuzi) ni asilimia 3.5 ya jumla ghafi ya mapato ya kila mwezi ya wafanyakazi: mshahara, malipo ya likizo, malipo ya ugonjwa, bonasi, kamisheni, gratuity na posho. Kiwango hiki kimeanza tarehe 1 Julai 2023 (Sheria ya Fedha 2023 ilishusha kutoka asilimia 4). Kinahusu waajiri wenye wafanyakazi 10 au zaidi.",
+      "churn": "medium"
+    },
+    {
+      "id": "card_002",
+      "fact_key": "sdl_threshold",
+      "register": "business_market",
+      "authority": "TRA (tra.go.tz)",
+      "text_sw": "SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi Tanzania Bara. Kizingiti cha wafanyakazi 4 hakitumiki tena; kilibadilishwa kuwa 10 na Sheria ya Fedha 2021.",
+      "churn": "low"
+    },
+    {
+      "id": "card_003",
+      "fact_key": "sdl_payer",
+      "register": "business_market",
+      "authority": "TRA (tra.go.tz)",
+      "text_sw": "SDL inalipwa na mwajiri peke yake. Haikatwi kwenye mshahara wa mfanyakazi.",
+      "churn": "low"
+    },
+    {
+      "id": "card_004",
+      "fact_key": "paye_bands_monthly_2025_26",
+      "register": "formal",
+      "authority": "TRA (tra.go.tz)",
+      "text_sw": "Viwango vya PAYE kwa mwezi, mwaka 2025/26, ni vitano: TZS 0 hadi 270,000 ni asilimia 0; TZS 270,001 hadi 520,000 ni asilimia 8; TZS 520,001 hadi 760,000 ni asilimia 20; TZS 760,001 hadi 1,000,000 ni asilimia 25; zaidi ya TZS 1,000,000 ni asilimia 30.",
+      "churn": "high"
+    },
+    {
+      "id": "card_005",
+      "fact_key": "paye_personal_relief",
+      "register": "business_market",
+      "authority": "TRA (tra.go.tz)",
+      "text_sw": "Tanzania haina punguzo tofauti la kibinafsi (personal relief) kwenye PAYE. Bendi ya kwanza ya asilimia 0, yaani TZS 270,000 za kwanza kwa mwezi, ndiyo kiasi kisicholipiwa kodi. Namba za TZS 26,000 au TZS 27,000 za personal relief si sahihi.",
+      "churn": "high"
+    },
+    {
+      "id": "card_006",
+      "fact_key": "paye_remittance_deadline",
+      "register": "formal",
+      "authority": "TRA (tra.go.tz)",
+      "text_sw": "Mwajiri analipa TRA PAYE aliyokata ndani ya siku 7 baada ya mwisho wa kila mwezi, yaani ifikapo tarehe 7 ya mwezi unaofuata (Sheria ya Kodi ya Mapato).",
+      "churn": "low"
+    },
+    {
+      "id": "card_007",
+      "fact_key": "nssf_total_rate",
+      "register": "business_market",
+      "authority": "NSSF (nssf.go.tz)",
+      "text_sw": "Mchango wa NSSF ni asilimia 20 ya mshahara ghafi: asilimia 10 ni sehemu ya mwajiri na asilimia 10 ni sehemu ya mfanyakazi.",
+      "churn": "medium"
+    },
+    {
+      "id": "card_008",
+      "fact_key": "nssf_employer_rate",
+      "register": "business_market",
+      "authority": "NSSF (nssf.go.tz)",
+      "text_sw": "Sehemu ya mwajiri ya NSSF ni asilimia 10 ya mshahara ghafi, si asilimia 6.",
+      "churn": "medium"
+    },
+    {
+      "id": "card_009",
+      "fact_key": "nssf_payment_deadline",
+      "register": "formal",
+      "authority": "NSSF (nssf.go.tz)",
+      "text_sw": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi ambao michango hiyo inahusu. Mchango usiolipwa ndani ya muda huo unatozwa adhabu ya asilimia 5 kwa kila mwezi au sehemu ya mwezi (Sheria ya NSSF).",
+      "churn": "low"
+    },
+    {
+      "id": "card_010",
+      "fact_key": "nssf_penalty",
+      "register": "business_market",
+      "authority": "NSSF (nssf.go.tz)",
+      "text_sw": "Adhabu ya kuchelewa kulipa NSSF ni asilimia 5 kwa mwezi ya michango ambayo haijalipwa (Sheria ya NSSF).",
+      "churn": "low"
+    },
+    {
+      "id": "card_011",
+      "fact_key": "wcf_contribution_base",
+      "register": "formal",
+      "authority": "WCF (wcf.go.tz)",
+      "text_sw": "Michango ya WCF hukokotolewa kwa mapato ya kila mwaka ya wafanyakazi: mshahara wa msingi pamoja na posho nyingine zisizobadilika zinazolipwa kila mwezi pamoja na mshahara, si fedha taslimu pekee. Kiwango cha sasa ni asilimia 0.5 kwa mujibu wa WCF. Michango hii haikatwi kwenye mshahara wa mfanyakazi.",
+      "churn": "medium"
+    },
+    {
+      "id": "card_012",
+      "fact_key": "wcf_new_employer_registration",
+      "register": "business_market",
+      "authority": "WCF (wcf.go.tz)",
+      "text_sw": "Mwajiri mpya anatakiwa kujisajili WCF ndani ya siku 30 tangu amwajiri mfanyakazi wake wa kwanza.",
+      "churn": "low"
+    },
+    {
+      "id": "card_013",
+      "fact_key": "wcf_accident_reporting_deadline",
+      "register": "formal",
+      "authority": "WCF (wcf.go.tz)",
+      "text_sw": "Mfanyakazi akiumia kazini, anamjulisha mwajiri wake ndani ya siku 2 za kazi. Mwajiri anaijulisha WCF ndani ya siku 7 tangu apokee taarifa ya ajali au ajue kuwa ajali imetokea, si tangu tarehe ya ajali.",
+      "churn": "low"
+    },
+    {
+      "id": "card_014",
+      "fact_key": "annual_leave_days",
+      "register": "formal",
+      "authority": "Wizara ya Kazi (kazi.go.tz)",
+      "text_sw": "Likizo ya mwaka ni angalau siku 28 mfululizo kwa kila mzunguko wa likizo, sikukuu zilizo ndani zikihesabiwa, na mfanyakazi analipwa mshahara wake. Mwajiri anapanga ichukuliwe ndani ya miezi 6 baada ya mzunguko, au miezi 12 kwa ridhaa ya mfanyakazi na sababu ya kiutendaji (Sheria ya Ajira na Mahusiano Kazini, ELRA).",
+      "churn": "low"
+    },
+    {
+      "id": "card_015",
+      "fact_key": "maternity_leave_days",
+      "register": "formal",
+      "authority": "Wizara ya Kazi (kazi.go.tz)",
+      "text_sw": "Likizo ya uzazi ni siku 84 zenye malipo. Ni siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja, na siku 84 za ziada mtoto akifa ndani ya mwaka. Mfanyakazi atoe notisi miezi 3 kabla ya tarehe ya kujifungua pamoja na cheti cha daktari, na asifanye kazi wiki 6 baada ya kujifungua isipokuwa daktari athibitishe (ELRA).",
+      "churn": "low"
+    },
+    {
+      "id": "card_016",
+      "fact_key": "maternity_leave_premature_birth",
+      "register": "formal",
+      "authority": "Wizara ya Kazi (kazi.go.tz)",
+      "text_sw": "Mtoto akizaliwa kabla ya wakati, mfanyakazi ana likizo yenye malipo kuanzia tarehe ya kujifungua hadi wiki 40 za ujauzito zikamilike, pamoja na siku 84 za kawaida ndani ya mzunguko wa likizo (ELRA, kama ilivyorekebishwa na Sheria ya Marekebisho ya Sheria za Kazi, 2025).",
+      "churn": "low"
+    },
+    {
+      "id": "card_017",
+      "fact_key": "paternity_leave_days",
+      "register": "business_market",
+      "authority": "Wizara ya Kazi (kazi.go.tz)",
+      "text_sw": "Likizo ya baba ni siku 3 zenye malipo ukichukua ndani ya siku 7 tangu mtoto azaliwe, na siku 7 ikiwa mtoto amezaliwa kabla ya wakati. Pia kuna siku 4 zenye malipo kwa ugonjwa au kifo cha mtoto, au kifo cha mke au mume, mzazi, babu au bibi, mjukuu au ndugu (ELRA, kama ilivyorekebishwa mwaka 2025).",
+      "churn": "low"
+    },
+    {
+      "id": "card_018",
+      "fact_key": "gn605a_effective_date",
+      "register": "business_market",
+      "authority": "Wizara ya Kazi (kazi.go.tz)",
+      "text_sw": "Kima cha chini cha mshahara kwa sekta binafsi kinatolewa na Amri ya GN 605A, iliyoanza kutumika tarehe 1 Januari 2026. Ili kujua kiwango cha sekta yako, tazama Amri hiyo.",
+      "churn": "high"
+    },
+    {
+      "id": "card_019",
+      "fact_key": "domestic_worker_minimum_wage",
+      "register": "rural_conversational",
+      "authority": "Wizara ya Kazi (kazi.go.tz)",
+      "text_sw": "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani kwa mwezi, kwa GN 605A kuanzia tarehe 1 Januari 2026, ni: anayeajiriwa na mwanadiplomasia au mfanyabiashara mkubwa TZS 328,000; maafisa wenye stahili TZS 265,000; asiyeishi nyumbani kwa mwajiri TZS 160,000; wengine wote TZS 80,000.",
+      "churn": "high"
+    },
+    {
+      "id": "card_020",
+      "fact_key": "tin_apply_deadline",
+      "register": "business_market",
+      "authority": "TRA (tra.go.tz)",
+      "text_sw": "Anayeanza biashara anaomba Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze biashara, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote, na raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
+      "churn": "low"
+    },
+    {
+      "id": "card_021",
+      "fact_key": "vat_registration_threshold",
+      "register": "business_market",
+      "authority": "TRA (tra.go.tz)",
+      "text_sw": "Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka AU TZS 100,000,000 kwa miezi 6 (Kanuni za VAT, GN 448Y ya 2023).",
+      "churn": "high"
+    },
+    {
+      "id": "card_022",
+      "fact_key": "vat_standard_rate",
+      "register": "business_market",
+      "authority": "TRA (tra.go.tz)",
+      "text_sw": "Kiwango cha kawaida (standard rate) cha VAT Tanzania ni asilimia 18. Hakijabadilika tangu 2015 na hakijawahi kuwa asilimia 14 (Sheria ya VAT).",
+      "churn": "medium"
+    }
   ]
 }

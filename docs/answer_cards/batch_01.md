@@ -5,7 +5,7 @@ Each card is shown with the fact it is pinned to (`fact_sha256` = sha256 of the 
 
 **How to approve:** edit this file, set `APPROVED: <your name>, <date>` under a card (or `CHANGES:` / `REJECT:` with the reason); the approval is then pinned into `batch_01.json` by a separate step. Nothing is approved by silence.
 
-## card_001 — `sdl_rate` — register: business_market
+## card_001 — `sdl_rate` — register: business_market — churn: **medium**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -34,7 +34,7 @@ REJECT:
 
 ---
 
-## card_002 — `sdl_threshold` — register: business_market
+## card_002 — `sdl_threshold` — register: business_market — churn: **low**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -65,7 +65,7 @@ REJECT:
 
 ---
 
-## card_003 — `sdl_payer` — register: business_market
+## card_003 — `sdl_payer` — register: business_market — churn: **low**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -94,7 +94,7 @@ REJECT:
 
 ---
 
-## card_004 — `paye_bands_monthly_2025_26` — register: formal
+## card_004 — `paye_bands_monthly_2025_26` — register: formal — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -117,7 +117,7 @@ Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 
 correct_value: `0%/8%/20%/25%/30% — confirmed PWC Jan 2026`
 
-**Note for the reviewer:** Only the five bands are stated: this fact lists bands, not the base amounts or the 'excess over' wording (those live in other facts). No personal-relief claim here: see card_005.
+**Note for the reviewer:** Only the five bands are stated: this fact lists bands, not the base amounts or the 'excess over' wording (those live in other facts). No personal-relief claim here: see card_005. HIGH CHURN: R28 current-version check required.
 
 APPROVED: 
 CHANGES: 
@@ -125,7 +125,7 @@ REJECT:
 
 ---
 
-## card_005 — `paye_personal_relief` — register: business_market
+## card_005 — `paye_personal_relief` — register: business_market — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -148,13 +148,15 @@ Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 
 correct_value: `No personal relief — 0% band on first TZS 270,000/month`
 
+**Note for the reviewer:** HIGH CHURN (it stands or falls with the bands): R28 current-version check required.
+
 APPROVED: 
 CHANGES: 
 REJECT: 
 
 ---
 
-## card_006 — `paye_remittance_deadline` — register: formal
+## card_006 — `paye_remittance_deadline` — register: formal — churn: **low**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -183,7 +185,7 @@ REJECT:
 
 ---
 
-## card_007 — `nssf_total_rate` — register: business_market
+## card_007 — `nssf_total_rate` — register: business_market — churn: **medium**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -212,7 +214,7 @@ REJECT:
 
 ---
 
-## card_008 — `nssf_employer_rate` — register: business_market
+## card_008 — `nssf_employer_rate` — register: business_market — churn: **medium**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -241,7 +243,7 @@ REJECT:
 
 ---
 
-## card_009 — `nssf_payment_deadline` — register: formal
+## card_009 — `nssf_payment_deadline` — register: formal — churn: **low**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -272,7 +274,7 @@ REJECT:
 
 ---
 
-## card_010 — `nssf_penalty` — register: business_market
+## card_010 — `nssf_penalty` — register: business_market — churn: **low**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -301,7 +303,7 @@ REJECT:
 
 ---
 
-## card_011 — `wcf_contribution_base` — register: formal
+## card_011 — `wcf_contribution_base` — register: formal — churn: **medium**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -324,7 +326,7 @@ Authority line appended deterministically: *Thibitisha na WCF (wcf.go.tz).*
 
 correct_value: `WCF base = earnings (basic salary + fixed monthly allowances), not cash only; 0.5% per WCF; monthly; no deduction from the employee`
 
-**Note for the reviewer:** The rate fact `wcf_rate_0_5_percent_confirmed` is status PARTIAL and was NOT used; this base fact carries 0.5% itself and is CONFIRMED. Effective date not recorded in the fact: none is invented.
+**Note for the reviewer:** Founder (2026-12-04): approve. The rate-only fact `wcf_rate_0_5_percent_confirmed` is status PARTIAL and was NOT used; this base fact carries 0.5% itself and is CONFIRMED. Effective date not recorded in the fact: none is invented. MEDIUM churn (the tariff is set by the Director-General).
 
 APPROVED: 
 CHANGES: 
@@ -332,7 +334,7 @@ REJECT:
 
 ---
 
-## card_012 — `wcf_new_employer_registration` — register: business_market
+## card_012 — `wcf_new_employer_registration` — register: business_market — churn: **low**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -361,7 +363,7 @@ REJECT:
 
 ---
 
-## card_013 — `wcf_accident_reporting_deadline` — register: formal
+## card_013 — `wcf_accident_reporting_deadline` — register: formal — churn: **low**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -384,7 +386,7 @@ Authority line appended deterministically: *Thibitisha na WCF (wcf.go.tz).*
 
 correct_value: `None`
 
-**Note for the reviewer:** The Act says 'seven days' and GN 185/2016 says 'seven working days' for the employer's report; the fact records that discrepancy and the card says 'siku 7' (the Act's wording) and does not add 'za kazi' to it.
+**Note for the reviewer:** Founder (2026-12-04): approve 'siku 7'. The Act says 'seven days' and GN 185/2016 says 'seven working days' for the employer's report; RULE (R2, amended): when an Act and its Regulation disagree, the card uses the stricter / shorter deadline, and the discrepancy is recorded. Here 'siku 7' (calendar) is the shorter one; 'za kazi' is not added to it.
 
 APPROVED: 
 CHANGES: 
@@ -392,7 +394,7 @@ REJECT:
 
 ---
 
-## card_014 — `annual_leave_days` — register: formal
+## card_014 — `annual_leave_days` — register: formal — churn: **low**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -421,7 +423,7 @@ REJECT:
 
 ---
 
-## card_015 — `maternity_leave_days` — register: formal
+## card_015 — `maternity_leave_days` — register: formal — churn: **low**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -450,7 +452,7 @@ REJECT:
 
 ---
 
-## card_016 — `maternity_leave_premature_birth` — register: formal
+## card_016 — `maternity_leave_premature_birth` — register: formal — churn: **low**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -479,7 +481,7 @@ REJECT:
 
 ---
 
-## card_017 — `paternity_leave_days` — register: business_market
+## card_017 — `paternity_leave_days` — register: business_market — churn: **low**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -508,7 +510,7 @@ REJECT:
 
 ---
 
-## card_018 — `gn605a_effective_date` — register: business_market
+## card_018 — `gn605a_effective_date` — register: business_market — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -531,7 +533,7 @@ Authority line appended deterministically: *Thibitisha na Wizara ya Kazi (kazi.g
 
 correct_value: `1 January 2026`
 
-**Note for the reviewer:** A POINTER only. The per-sector rates live in facts without verified_by (`GN605A_key_sector_rates` is LOCKED), so no per-sector figure is carded here (R5).
+**Note for the reviewer:** Founder (2026-12-04): approve as a POINTER ONLY. No sector-rate cards until those facts have verified_by (`GN605A_key_sector_rates` is LOCKED with none) (R5). HIGH CHURN: R28 current-version check required.
 
 APPROVED: 
 CHANGES: 
@@ -539,7 +541,7 @@ REJECT:
 
 ---
 
-## card_019 — `domestic_worker_minimum_wage` — register: rural_conversational
+## card_019 — `domestic_worker_minimum_wage` — register: rural_conversational — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -562,13 +564,15 @@ Authority line appended deterministically: *Thibitisha na Wizara ya Kazi (kazi.g
 
 correct_value: `TZS 328,000 / 265,000 / 160,000 / 80,000 per month by category`
 
+**Note for the reviewer:** HIGH CHURN (a wage): R28 current-version check required against the current GN 605A text.
+
 APPROVED: 
 CHANGES: 
 REJECT: 
 
 ---
 
-## card_020 — `tin_apply_deadline` — register: business_market
+## card_020 — `tin_apply_deadline` — register: business_market — churn: **low**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -597,7 +601,7 @@ REJECT:
 
 ---
 
-## card_021 — `vat_registration_threshold` — register: business_market
+## card_021 — `vat_registration_threshold` — register: business_market — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -620,7 +624,7 @@ Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 
 correct_value: `TZS 200M/year or TZS 100M/6 months`
 
-**Note for the reviewer:** Source is a REGULATION (GN 448Y of 2023, effective 1 Jul 2023), not a Finance Act: R2 asks for a Finance Act year on VAT figures, and the card cites the instrument the fact names. Your call whether that satisfies R2.
+**Note for the reviewer:** Founder (2026-12-04): citing GN 448Y is correct. R2 is AMENDED to 'the instrument that sets the figure (Act or GN, with year)'. HIGH CHURN: R28 current-version check required.
 
 APPROVED: 
 CHANGES: 
@@ -628,11 +632,11 @@ REJECT:
 
 ---
 
-## card_022 — `vat_standard_rate` — register: business_market
+## card_022 — `vat_standard_rate` — register: business_market — churn: **medium**
 
 **CARD (what a participant would read, before the authority line):**
 
-> Kiwango cha kawaida (general) cha VAT Tanzania ni asilimia 18. Hakijabadilika tangu 2015 na hakijawahi kuwa asilimia 14 (Sheria ya VAT).
+> Kiwango cha kawaida (standard rate) cha VAT Tanzania ni asilimia 18. Hakijabadilika tangu 2015 na hakijawahi kuwa asilimia 14 (Sheria ya VAT).
 
 Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 
@@ -643,7 +647,7 @@ Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 | primary source | VAT Act, Cap. 148, s.5(1) (18% general rate — read directly); Finance Act 2025 B2C e-payment VAT provision effective 1 Sep 2025 per EY/KPMG/Global VAT Compliance Finance Act 2025 summaries — the Finance Act 2025 provision's own text could not be rendered this pass, so the 16% carve-out itself remains one hop removed even though the 18% general rate is now primary-confirmed |
 | verified_by | VAT Act Cap.148 s.5(1), direct read, 2026-08-29 (18% general rate — primary); 16% carve-out per CLAUDE.md §11 / EY Tanzania Finance Act 2025 analysis / KPMG Tax News Flash Oct 2025 (secondary — not yet independently confirmed against Finance Act 2025's own text) |
 | fact_sha256 | `285b3dd2fb1677c135e5508b84ab3f6a238a836cf1f169df6b09d3d4c999ef09` |
-| card_sha256 | `2aa2548b6a9d9d94d75d756b07449b1595a2bb62be03d705b5d1155b5a156158` |
+| card_sha256 | `b739ca93571a43b7bdc50914868d0f034819de9c7d38c936154690b48fb144f0` |
 
 **The fact it is drawn from (side by side):**
 
@@ -651,7 +655,7 @@ Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 
 correct_value: `18% general standard rate (s.5(1), unchanged since 2015); 16% narrow carve-out for B2C sales to unregistered customers paid via approved e-payment channel, effective 1 Sep 2025`
 
-**Note for the reviewer:** The 16% B2C carve-out is DELIBERATELY OMITTED: it is CONFIRMED-SECONDARY (R4/R28), the card says only what the primary-sourced limb says. A user asking about B2C e-payment VAT gets no card from this one.
+**Note for the reviewer:** Founder (2026-12-04): approve 18%, worded as the STANDARD rate (kiwango cha kawaida). The 16% B2C e-payment carve-out is DELIBERATELY OMITTED (CONFIRMED-SECONDARY, R4/R28) and its primary-source question is in docs/r28_queue.md. MEDIUM churn.
 
 APPROVED: 
 CHANGES: 

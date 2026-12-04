@@ -605,3 +605,13 @@ dying. One non-connected reading sends nothing (not green, not red). A recipient
   healthy poll (≤ 2 min) turns the check green again by itself.
 - Pre-flight gate 3b refuses (after the hold) when the key is absent, and WARNS when it is set but the last ping failed.
 - The hold row is `bridge alerting gate (pre-flight 3b: HEALTHCHECK_PING_URL)` in `eval/controls/audit_control_fires.py` (expires 2026-11-25).
+
+## Before a demo, and after any deploy: pre-warm, then the end-to-end check (founder, 2026-12-04)
+
+**Pre-warm everything (one line):**
+`python scripts/post_deploy_warm.py > warm.txt 2>&1` then `type warm.txt` (PowerShell: `Get-Content warm.txt`).
+**Never pipe it** (`| tail` etc.): the shell reports the LAST command's exit code, so a run that did not settle once read as success. It wakes chike-core and chike-inference and prints, per app, the build and how long the start took (a plain core start has measured 98-152 s).
+
+**What the webhook does on its own (since build `a69d0b2`):** when a question arrives it wakes chike-inference AND chike-core together, so the two cold starts overlap instead of adding up (observed before: ~195 s = inference ~35 s, then core ~109 s, because core is only called by inference; expected now: ~130 s, **not yet measured**). Pre-warming before a demo is still the way to avoid any wait.
+
+**The end-to-end check (R45), after any deploy that touches the answer path:** `python scripts/post_deploy_webhook_check.py`. It runs inside Modal with the Secret attached (the token and the test phone never leave Modal): it posts "nna wafanyakazi 9 sdl" and a relative follow-up through the REAL webhook, marked check-only (the handler runs the whole pipeline with the sender's real flags, then DISCARDS the draft: nothing queued, pushed, acked or sent), and reads the stored rows. The sender is the number in the Secret key `CHECK_TEST_SENDER` if it is a declared test sender, else the most recent stored draft from one (only the source label is printed). `NOT RUN` (exit 2) is never a pass.
