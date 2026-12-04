@@ -2016,6 +2016,24 @@ def inbound_branch(parsed, reviewer_class, futa_pending):
     return "answer"
 
 
+CHECK_ONLY_PREFIX = "CHECKONLY-"
+
+
+def is_check_only(parsed, sender_hash, test_hashes):
+    """A CHECK-ONLY delivery (founder, 2026-12-04): the post-deploy end-to-end check. True ONLY when the WhatsApp message id carries CHECK_ONLY_PREFIX AND the sender is a declared TEST sender. Anything else
+    (no id, another prefix, a participant, no test list, an unreadable hash) is an ordinary message: fail closed, because a check-only message is DISCARDED and a real question must never be."""
+    mid = (parsed or {}).get("message_id")
+    if not isinstance(mid, str) or not mid.startswith(CHECK_ONLY_PREFIX):
+        return False
+    return bool(sender_hash) and sender_hash in (test_hashes or ())
+
+
+def phrase_switch_on(raw):
+    """THE PHRASE STEP IS OFF BY DECISION (founder, 2026-12-04: measured worse than v1). It runs only when CORE_V2_PHRASE_ENABLED is EXPLICITLY on, whatever CORE_V2_PHRASE_SENDERS lists: a list entry in a
+    founder-only Secret cannot silently switch it on. Unset, blank or unparseable = OFF."""
+    return str(raw or "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def inbound_seen_key(parsed):
     """The de-duplication key for a re-delivered message, or None when the delivery carried no id (then nothing can be de-duplicated and the message is processed once as before)."""
     mid = (parsed or {}).get("message_id")

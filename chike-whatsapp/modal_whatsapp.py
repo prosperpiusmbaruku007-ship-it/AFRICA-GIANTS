@@ -407,7 +407,7 @@ def _write_row(row):
 
 @app.function(image=image, secrets=SECRETS,
               timeout=2400, retries=0)
-async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_lid: str = None):
+async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_lid: str = None, check_only: bool = False):
     """One question, end to end. timeout=2400 leaves headroom over the 1800s supervised model
     wait (240s unsupervised) plus the acks and two send attempts.
 
@@ -424,12 +424,13 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     if retry_of:
         import dataclasses
         settings = dataclasses.replace(settings, slow_ack_after_s=0)    # 0 = the ack kill switch
-    elif await _daily_limit_gate(sender, settings):                     # item C: a reviewer-requested retry never counts against the participant
+    elif not check_only and await _daily_limit_gate(sender, settings):                     # item C: a reviewer-requested retry never counts against the participant
         return {"fallback": False, "error_class": None, "supervision": None, "daily_limit": True}
 
     # CLARIFICATION MEMORY: a reply that fills the pending slot is answered AS the original question plus the filled value. The stored row keeps what the person actually typed.
     import time as _time
     _sh = core.sender_ids(sender, settings.sender_salt)[0]
+    _sess_key = _sh + ("|check" if check_only else "")      # a CHECK-ONLY run never touches the sender's real conversation memory
     _completed = {"text": None, "kind": None, "cleared": False}
     # CHIKE v2 (CORE_V2): only a sender whose HASH is in CORE_V2_SENDERS, and never a reviewer-requested retry. v2 keeps its own conversation memory, so the v1 clarification slot is bypassed for it.
     try:
@@ -437,7 +438,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     except Exception:                                                    # noqa: BLE001
         _v2_on = False                                                   # fail closed: v1
     try:
-        _phrase_on = bool(_v2_on and core.core_v2_enabled_for(_sh, settings.core_v2_phrase_senders))      # the PHRASE step: v2 AND on its own list
+        _phrase_on = bool(_v2_on and core.phrase_switch_on(os.environ.get("CORE_V2_PHRASE_ENABLED")) and core.core_v2_enabled_for(_sh, settings.core_v2_phrase_senders))      # the PHRASE step: OFF unless its switch is explicitly on (founder, 2026-12-04), AND v2, AND on its own list
     except Exception:                                                    # noqa: BLE001
         _phrase_on = False                                               # fail closed: the existing v1-written answer
     # THE COVERS GATE (founder, 2026-12-03, decision 1): in front of the v1 fact path, for a v2 sender ONLY (never a v1 sender). ON unless CORE_V2_COVERS is explicitly 0/false/no/off: a rollback needs
@@ -462,13 +463,13 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     async def ask(message):
         if _v2_on:
             try:
-                _raw_session = CORE_SESSIONS.get(_sh)
+                _raw_session = CORE_SESSIONS.get(_sess_key)
             except Exception:                                            # noqa: BLE001
                 _raw_session = None                                      # an unreadable memory is a fresh conversation
             out = await ChikeModel().run_v2.remote.aio(message, _raw_session, _phrase_on, None, False, _covers_on)
             if isinstance(out, dict) and isinstance(out.get("session"), dict):
                 try:
-                    CORE_SESSIONS.put(_sh, out["session"])
+                    CORE_SESSIONS.put(_sess_key, out["session"])
                 except Exception as e:                                   # noqa: BLE001
                     print(f"[core_v2] session write failed ({type(e).__name__})")
             if isinstance(out, dict) and out.get("fallback_v1"):         # the core was unreachable: answer with v1, never silence
@@ -586,14 +587,23 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
 
     # ⛔ THE DISCLOSURE GOES FIRST -- before core.deliver, which is what sends the acks. Skipped for a
     # reviewer-requested RETRY (the participant is long past their first message).
-    _mark_inflight(sender, settings)
+    # CHECK-ONLY (founder, 2026-12-04): nothing is sent, queued, pushed or acked. The sink stands in for the transport (acks and any send "succeed" into nothing) and the hold discards the draft.
+    async def _check_sink(to, text_):
+        return True, None
+
+    async def _discard_check_draft(to, reply_text, row):
+        captured["rid"] = None
+        return True, None
+
+    if not check_only:
+        _mark_inflight(sender, settings)
     disclosure = {}
-    if settings.disclosure_enabled and not retry_of:
+    if settings.disclosure_enabled and not retry_of and not check_only:
         disclosure = await _ensure_disclosure(sender, settings, alias=sender_lid)
     row = await core.deliver(
         sender, (_completed["text"] or text), ask_capturing,      # the COMPLETED question when a slot was filled, so the reviewer card shows the context, not a bare "6"      # ALWAYS capturing (2026-11-25): the answer-path log needs path / model_calls / guards in every mode
-        _send_once, settings, BUILD,
-        hold_reply=_hold_for_review if settings.supervised else None,
+        (_check_sink if check_only else _send_once), settings, BUILD,
+        hold_reply=(_discard_check_draft if check_only else (_hold_for_review if settings.supervised else None)),
         ack_claim=None if retry_of else _ack_claim, reply_reached=_reply_reached)
     if retry_of:
         row["retry_of"] = retry_of
@@ -612,7 +622,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     row["slot_cleared"] = _completed["cleared"]
     row["core_v2"] = {"on": _v2_on, "covers_gate": _covers_on, "phrase_on": _phrase_on, "served_by": {**(captured.get("served_by") or {}), "whatsapp": BUILD}, "fallback_to_v1": captured.get("v2_fallback"), "policy": (captured.get("v2") or {}).get("policy"),
                       "pending_used": (captured.get("v2") or {}).get("pending_used"), "violations": (captured.get("v2") or {}).get("violations")}    # no text, no figures: what v2 DID
-    if not retry_of and not _v2_on and not row.get("fallback") and row.get("error_class") is None:
+    if not retry_of and not check_only and not _v2_on and not row.get("fallback") and row.get("error_class") is None:
         try:                                                              # a clarification we just asked may be answered by the next message (30 min)
             # delivered NOW only for an instant send that went out; a held draft is stored UNDELIVERED and the clock starts when its approval is sent (_slot_after_review_send)
             _new_slot = core.make_slot(_completed["text"] or text, row.get("reply"), _time.time(),
@@ -624,11 +634,66 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
             print(f"[slot] write failed ({type(e).__name__})")
     row["answer_path"] = captured.get("path")
     row["answer_trace"] = core.answer_trace_record(captured.get("path"), captured.get("model_calls"), captured.get("guards"), row.get("fallback"), row.get("error_class"))
+    if check_only:
+        row["check_only"] = True                                         # marked on the stored row so no analysis counts it as a participant exchange
+        row["supervision"] = "check_only_discarded"
+        row["rid"] = None
+        _write_row(row)
+        return {"fallback": row["fallback"], "error_class": row["error_class"], "supervision": "check_only_discarded"}
     _record_model_outcome(row)
     _write_row(row)
     _clear_inflight(sender, settings)
     return {"fallback": row["fallback"], "error_class": row["error_class"],
             "supervision": row.get("supervision")}
+
+
+# ── POST-DEPLOY END-TO-END WEBHOOK CHECK (founder, 2026-12-04; R45) ─────────────────────────────────────────────────────────────────────────────
+# Runs INSIDE Modal with the Secret attached, so WEBHOOK_TOKEN and the test sender (CHECK_TEST_SENDER, a Secret key) never leave Modal and are never printed. It posts the permanent pair through the REAL
+# webhook URL, as the bridge does, with a CHECK-ONLY message id (handler_core.is_check_only: honoured only for a declared TEST sender): the handler runs the whole pipeline with that sender's real flags and
+# DISCARDS the draft (no queue, no push, no ack, no send), on a separate check session. Returns verdicts and scrubbed stored-row fields only. Call it on the DEPLOYED app:
+#     python scripts/post_deploy_webhook_check.py
+@app.function(image=image, secrets=SECRETS, timeout=900)
+def webhook_check(head: str) -> dict:
+    import json as _json
+    import sys as _sys
+    import time as _t
+    import urllib.parse as _up
+    import urllib.request as _ur
+    _sys.path.insert(0, "/root")
+    from chike_whatsapp import webhook_check_core as W
+    core = _core()
+    settings = _settings()
+    token = os.environ.get("WEBHOOK_TOKEN", "")
+    jid = W.sender_jid(os.environ.get("CHECK_TEST_SENDER", ""))
+    if not token or not jid:
+        return {"verdict": "NOT RUN", "reason": "the Secret needs WEBHOOK_TOKEN and CHECK_TEST_SENDER (the test phone). This is NOT a pass."}
+    sh = core.sender_ids(jid, settings.sender_salt)[0]
+    if sh not in (settings.test_sender_hashes or ()):
+        return {"verdict": "NOT RUN", "reason": "CHECK_TEST_SENDER is not a declared TEST sender (TEST_SENDERS): a check-only message is honoured only for one. This is NOT a pass."}
+    try:
+        CORE_SESSIONS.pop(sh + "|check")                  # a fresh check conversation
+    except Exception:                                    # noqa: BLE001
+        pass
+    url = "https://prosperpiusmbaruku007--chike-whatsapp-webhook.modal.run"
+    steps, rows = [], []
+    for q in (W.Q1, W.Q2):
+        since = _t.strftime("%Y-%m-%dT%H:%M:%S", _t.gmtime())
+        body = _json.dumps(W.payload(jid, q, core.CHECK_ONLY_PREFIX + str(int(_t.time() * 1000)))).encode()
+        req = _ur.Request(url + "?" + _up.urlencode({"token": token}), data=body, headers={"Content-Type": "application/json"}, method="POST")
+        with _ur.urlopen(req, timeout=120) as r:
+            status = _json.loads(r.read().decode("utf-8", "replace")).get("status")
+        row, t0 = None, _t.time()
+        while row is None and _t.time() - t0 < 600:
+            _t.sleep(5)
+            for k in sorted(TRANSCRIPTS.keys(), reverse=True)[:60]:
+                r_ = TRANSCRIPTS[k]
+                if r_.get("check_only") is True and r_.get("question") == q and (r_.get("ts") or "") >= since:
+                    row = r_
+                    break
+        rows.append(row)
+        steps.append({"q": q, "webhook_status": status, "waited_s": round(_t.time() - t0), "row": W.scrub(row) if row else None})
+    fails = W.verdict(rows[0], rows[1], head)
+    return {"verdict": "PASS" if not fails else "FAIL", "failures": fails, "head": head, "steps": steps}
 
 
 # ── PRE-WARM ON GREETING (founder, 2026-11-28) ──────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -642,7 +707,7 @@ def _health_core_v2():
     """COUNTS of the v2 allowlist, PARSED by the handler's own rule (no hash, no number is ever reported); `listed: None` when it cannot be determined, which is different from 0 (= nobody on v2)."""
     try:
         out = dict(_core().core_v2_allowlist_summary(os.environ.get("CORE_V2_SENDERS")))
-        out["phrase"] = _core().core_v2_allowlist_summary(os.environ.get("CORE_V2_PHRASE_SENDERS"))        # the PHRASE step's own list, counts only
+        out["phrase"] = dict(_core().core_v2_allowlist_summary(os.environ.get("CORE_V2_PHRASE_SENDERS")), switch_on=_core().phrase_switch_on(os.environ.get("CORE_V2_PHRASE_ENABLED")))        # the PHRASE step's own list, counts only, plus its explicit switch (OFF unless set)
         return out
     except Exception as e:                                           # noqa: BLE001
         return {"listed": None, "rejected_entries": None, "env_present": bool(os.environ.get("CORE_V2_SENDERS", "").strip()), "phrase": {"listed": None, "rejected_entries": None, "env_present": bool(os.environ.get("CORE_V2_PHRASE_SENDERS", "").strip())}, "error": f"{type(e).__name__}: {e}"}
@@ -1520,8 +1585,14 @@ def webhook(item: dict, token: str = None):
         elif branch == "futa_confirm":
             futa_confirm.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"), text=parsed["text"])
         else:
+            _chk = False
+            try:
+                _st = _settings()
+                _chk = core.is_check_only(parsed, core.sender_ids(parsed["sender"], _st.sender_salt)[0], _st.test_sender_hashes)
+            except Exception:                                        # noqa: BLE001
+                _chk = False                                         # fail closed: an ordinary message
             answer_and_send.spawn(parsed["sender"], parsed["text"],
-                                  sender_lid=parsed.get("sender_lid"))
+                                  sender_lid=parsed.get("sender_lid"), check_only=_chk)
         return {"status": "ok"}
 
     except Exception as e:                                           # noqa: BLE001

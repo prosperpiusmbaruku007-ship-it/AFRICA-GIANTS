@@ -1,0 +1,57 @@
+# -*- coding: utf-8 -*-
+"""PURE parts of the post-deploy end-to-end webhook check (founder, 2026-12-04; R45). No network, no modal import: tests/test_post_deploy_webhook_check.py plants each limb.
+
+The check runs INSIDE Modal (the `webhook_check` function in modal_whatsapp.py, Secret attached), so the webhook token and the test sender never leave Modal and are never printed. It posts the permanent pair
+through the REAL webhook as the test sender, marked CHECK-ONLY (a message id with CHECK_ONLY_PREFIX from a TEST sender: handler_core.is_check_only), so the handler runs the whole pipeline with the sender's real
+flags but DISCARDS the draft: nothing is queued, pushed, acked or sent.
+"""
+Q1, Q2 = "nna wafanyakazi 9 sdl", "nikiajiri mmoja zaidi je"
+APPS = ("whatsapp", "inference", "core")
+
+
+def sender_jid(raw):
+    d = "".join(c for c in str(raw or "").split("@")[0] if c.isdigit())
+    return d + "@s.whatsapp.net" if 7 <= len(d) <= 15 else None
+
+
+def payload(jid, text, msg_id):
+    """The Wappfly/bridge delivery shape `handler_core.parse_webhook` reads."""
+    return {"event": "messages.received", "data": {"messages": {"key": {"remoteJid": jid, "id": msg_id}, "conversation": text}}}
+
+
+def verdict(row1, row2, head):
+    """-> list of failures (empty = pass). `head` is the short SHA every app must report. The sender must run the FIRST-COHORT config: v2 on, covers ON, phrase OFF."""
+    f = []
+    for name, row, q, want_text in (("q1", row1, Q1, "wafanyakazi 9"), ("q2", row2, Q2, "wafanyakazi 10")):
+        if not isinstance(row, dict):
+            f.append(f"{name}: no stored row")
+            continue
+        if row.get("question") != q:
+            f.append(f"{name}: wrong question stored")
+        if row.get("answer_path") != "engine:sdl":
+            f.append(f"{name}: answer_path {row.get('answer_path')!r}, wanted 'engine:sdl'")
+        rep = row.get("reply") or ""
+        if "Sina uhakika" in rep or want_text not in rep:
+            f.append(f"{name}: reply does not carry {want_text!r} or is a refusal")
+        if row.get("check_only") is not True or row.get("supervision") != "check_only_discarded" or row.get("rid"):
+            f.append(f"{name}: the row is not a discarded check-only draft (it could have been queued or sent)")
+        cv = row.get("core_v2") or {}
+        if not cv.get("on"):
+            f.append(f"{name}: the sender was not on v2 (core_v2.on false): this check cannot see the v2 path")
+        if "phrase_on" not in cv or "covers_gate" not in cv:
+            f.append(f"{name}: flags not recorded on the row (phrase_on / covers_gate)")
+        elif cv.get("phrase_on") is not False or cv.get("covers_gate") is not True:
+            f.append(f"{name}: sender flags are phrase_on={cv.get('phrase_on')!r} covers_gate={cv.get('covers_gate')!r}; the first cohort is phrase OFF, covers ON")
+        sb = cv.get("served_by") or {}
+        for app in APPS:
+            if app == "core" and name == "q2":
+                continue                          # the relative follow-up is model-free: no core call, so no core stamp
+            if sb.get(app) != head:
+                f.append(f"{name}: served_by.{app} = {sb.get(app)!r}, HEAD is {head!r}")
+    return f
+
+
+def scrub(row):
+    """Only what the founder asked to see: no sender field of any kind."""
+    keep = ("ts", "build", "kind", "question", "reply", "answer_path", "answer_trace", "core_v2", "supervision", "check_only")
+    return {k: row.get(k) for k in keep if k in row}

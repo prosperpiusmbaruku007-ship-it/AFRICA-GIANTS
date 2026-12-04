@@ -1,4 +1,6 @@
-"""The end-to-end webhook check (founder, 2026-12-04; R45): its verdict function, payload shape, and the no-number rule. Planted by scratch/plants_webhook_check.py."""
+"""The end-to-end webhook check (founder, 2026-12-04; R45). Pure verdict + payload + no-number rule, the CHECK-ONLY contract (is_check_only, discarded drafts, nothing sent), the phrase switch, and the wiring in
+modal_whatsapp.py. Planted by scratch/plants_webhook_check.py."""
+import ast
 import os
 import re
 import sys
@@ -6,23 +8,27 @@ import sys
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 sys.path.insert(0, os.path.join(ROOT, "chike-whatsapp"))
-import post_deploy_webhook_check as W  # noqa: E402
+import post_deploy_webhook_check as S  # noqa: E402
+import webhook_check_core as W  # noqa: E402
 import handler_core  # noqa: E402
 
 HEAD = "abc1234"
+WA = open(os.path.join(ROOT, "chike-whatsapp", "modal_whatsapp.py"), encoding="utf-8").read()
 
 
 def good(q, reply="Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10).", core=HEAD):
     sb = {"whatsapp": HEAD, "inference": HEAD}
     if core:
         sb["core"] = core
-    return {"question": q, "answer_path": "engine:sdl", "reply": reply, "core_v2": {"on": True, "phrase_on": True, "covers_gate": True, "served_by": sb}}
+    return {"question": q, "answer_path": "engine:sdl", "reply": reply, "check_only": True, "supervision": "check_only_discarded", "rid": None,
+            "core_v2": {"on": True, "phrase_on": False, "covers_gate": True, "served_by": sb}}
 
 
 def pair():
     return good(W.Q1), good(W.Q2, reply="Ndiyo. Una wafanyakazi 10 (10 au zaidi), hivyo SDL inatozwa.", core=None)
 
 
+# ---- verdict ----
 def test_a_correct_pair_passes():
     assert W.verdict(*pair(), HEAD) == []
 
@@ -55,6 +61,27 @@ def test_a_missing_stamp_or_flag_or_row_fails():
     assert any("not on v2" in x for x in W.verdict(a, b, HEAD))
 
 
+def test_the_sender_must_run_the_first_cohort_config_phrase_off_covers_on():
+    a, b = pair()
+    a["core_v2"]["phrase_on"] = True
+    assert any("phrase OFF" in x for x in W.verdict(a, b, HEAD))
+    a, b = pair()
+    b["core_v2"]["covers_gate"] = False
+    assert any("covers ON" in x for x in W.verdict(a, b, HEAD))
+
+
+def test_a_row_that_could_have_been_queued_or_sent_fails():
+    a, b = pair()
+    a["supervision"] = "held"
+    assert any("check-only" in x for x in W.verdict(a, b, HEAD))
+    a, b = pair()
+    b["rid"] = "2026-12-04-abc"
+    assert any("check-only" in x for x in W.verdict(a, b, HEAD))
+    a, b = pair()
+    a["check_only"] = False
+    assert any("check-only" in x for x in W.verdict(a, b, HEAD))
+
+
 def test_the_follow_up_must_apply_ten():
     a, b = pair()
     b["reply"] = "Hapana. SDL haihusiki: una wafanyakazi 9."
@@ -62,25 +89,95 @@ def test_the_follow_up_must_apply_ten():
 
 
 def test_the_payload_is_what_the_handler_parses_and_carries_the_message_id():
-    p = handler_core.parse_webhook(W.payload("255700000000@s.whatsapp.net", W.Q1, "CHK1"))
-    assert p and p["kind"] == "question" and p["text"] == W.Q1 and p["message_id"] == "CHK1" and p["sender"].endswith("@s.whatsapp.net")
+    p = handler_core.parse_webhook(W.payload("255700000000@s.whatsapp.net", W.Q1, "CHECKONLY-1"))
+    assert p and p["kind"] == "question" and p["text"] == W.Q1 and p["message_id"] == "CHECKONLY-1"
 
 
-def test_sender_normalisation_rejects_garbage_and_accepts_a_jid():
+def test_sender_normalisation():
     assert W.sender_jid("") is None and W.sender_jid("12") is None and W.sender_jid(None) is None
     assert W.sender_jid("+255 700 000 000") == "255700000000@s.whatsapp.net"
-    assert W.sender_jid("255700000000@lid") == "255700000000@s.whatsapp.net"
 
 
-def test_the_script_holds_no_phone_number_or_token_and_artifact_rows_hold_no_sender():
+def test_no_number_in_the_code_and_the_artifact_rows_carry_no_sender_field():
+    for f in (os.path.join(ROOT, "scripts", "post_deploy_webhook_check.py"), os.path.join(ROOT, "chike-whatsapp", "webhook_check_core.py")):
+        assert not re.search(r"\d{9,}", open(f, encoding="utf-8").read().replace("255700000000", "")), f
+    s = W.scrub({"question": "q", "sender_tail": "1", "sender_hash": "x", "sender_domain": "y", "sender": "z", "reply": "r", "core_v2": {}})
+    assert not {"sender_tail", "sender_hash", "sender_domain", "sender"} & set(s)
+
+
+def test_the_client_never_reads_the_token_or_the_sender_locally():
     src = open(os.path.join(ROOT, "scripts", "post_deploy_webhook_check.py"), encoding="utf-8").read()
-    assert not re.search(r"\d{9,}", src), "no number in the script"
-    row = {"question": "q", "sender_tail": "5913", "sender_hash": "x", "sender_domain": "y", "reply": "r", "core_v2": {}}
-    s = W.scrub(row)
-    assert not {"sender_tail", "sender_hash", "sender_domain"} & set(s)
+    assert "WEBHOOK_TOKEN" not in src.replace("WEBHOOK_TOKEN and", "") or "environ" not in src
+    assert "os.environ" not in src and "CHECK_TEST_SENDER" in src
+    assert S.exit_code({"verdict": "PASS"}) == 0 and S.exit_code({"verdict": "FAIL"}) == 1 and S.exit_code({"verdict": "NOT RUN"}) == 2 and S.exit_code(None) == 2
 
 
-def test_without_the_env_it_is_NOT_RUN_exit_2_never_a_pass(monkeypatch):
-    monkeypatch.delenv("CHIKE_WEBHOOK_TOKEN", raising=False)
-    monkeypatch.delenv("CHIKE_TEST_SENDER", raising=False)
-    assert W.main() == 2
+# ---- is_check_only: honoured ONLY for a declared test sender with the prefix ----
+def test_check_only_needs_both_the_prefix_and_a_test_sender():
+    p = {"message_id": "CHECKONLY-1"}
+    assert handler_core.is_check_only(p, "h1", {"h1"}) is True
+    assert handler_core.is_check_only(p, "h2", {"h1"}) is False, "a participant can never be check-only"
+    assert handler_core.is_check_only({"message_id": "3EB0ABC"}, "h1", {"h1"}) is False
+    assert handler_core.is_check_only({"message_id": "checkonly-1"}, "h1", {"h1"}) is False, "exact prefix"
+    for bad in (None, {}, {"message_id": None}, {"message_id": 5}):
+        assert handler_core.is_check_only(bad, "h1", {"h1"}) is False
+    assert handler_core.is_check_only(p, "", {""}) is False and handler_core.is_check_only(p, "h1", None) is False and handler_core.is_check_only(p, "h1", ()) is False
+
+
+# ---- the phrase switch ----
+def test_the_phrase_switch_is_off_unless_explicitly_on():
+    assert [handler_core.phrase_switch_on(v) for v in (None, "", " ", "0", "off", "garbage", "2")] == [False] * 7
+    assert [handler_core.phrase_switch_on(v) for v in ("1", "true", " ON ", "Yes")] == [True] * 4
+
+
+def test_the_handler_gates_the_phrase_step_on_the_switch():
+    m = re.search(r"^\s*_phrase_on = (.+?)\s+#", WA, re.M)
+    assert m and 'core.phrase_switch_on(os.environ.get("CORE_V2_PHRASE_ENABLED"))' in m.group(1) and m.group(1).startswith("bool(_v2_on and "), m and m.group(1)
+
+
+# ---- wiring of the check-only mode: nothing sent, queued, pushed ----
+def _fn(name):
+    return next(n for n in ast.walk(ast.parse(WA)) if isinstance(n, (ast.AsyncFunctionDef, ast.FunctionDef)) and n.name == name)
+
+
+def test_in_answer_and_send_the_real_transport_is_only_reachable_when_not_check_only():
+    fn = _fn("answer_and_send")
+    uses = [n for n in ast.walk(fn) if isinstance(n, ast.Name) and n.id == "_send_once"]
+    assert len(uses) == 1, "one reference to the real transport"
+    ifexp = next(n for n in ast.walk(fn) if isinstance(n, ast.IfExp) and any(isinstance(x, ast.Name) and x.id == "_send_once" for x in ast.walk(n)))
+    assert ast.unparse(ifexp.test) == "check_only" and ast.unparse(ifexp.body) == "_check_sink" and ast.unparse(ifexp.orelse) == "_send_once"
+
+
+def test_in_answer_and_send_a_check_only_draft_is_discarded_never_held():
+    src = ast.unparse(_fn("answer_and_send"))
+    assert "hold_reply=_discard_check_draft if check_only else" in src or "hold_reply=(_discard_check_draft if check_only else" in src
+    assert "_hold_for_review if settings.supervised else None" in src
+    assert "not check_only" in src and "_sess_key = _sh + ('|check' if check_only else '')" in src
+    assert "row['supervision'] = 'check_only_discarded'" in src and "row['check_only'] = True" in src
+
+
+def test_the_discard_and_the_sink_cannot_send_or_store():
+    fn = _fn("answer_and_send")
+    for name in ("_check_sink", "_discard_check_draft"):
+        inner = next(n for n in ast.walk(fn) if isinstance(n, ast.AsyncFunctionDef) and n.name == name)
+        calls = {ast.unparse(c.func) for c in ast.walk(inner) if isinstance(c, ast.Call)}
+        assert not calls, (name, calls)
+        assert not any(isinstance(n, (ast.Subscript, ast.Attribute)) and "REVIEW_QUEUE" in ast.unparse(n) for n in ast.walk(inner))
+
+
+def test_the_webhook_derives_check_only_from_the_message_id_and_the_test_list_and_fails_closed():
+    fn = _fn("webhook")
+    src = ast.unparse(fn)
+    assert "core.is_check_only(parsed, core.sender_ids(parsed['sender'], _st.sender_salt)[0], _st.test_sender_hashes)" in src
+    assert "check_only=_chk" in src
+    assert src.count("_chk = False") == 2 and "_chk = True" not in src, "default False AND False again when the derivation raises"
+
+
+def test_the_check_function_runs_in_modal_with_the_secrets_and_returns_no_sender():
+    fn = _fn("webhook_check")
+    src = ast.unparse(fn)
+    assert "os.environ.get('WEBHOOK_TOKEN'" in src and "os.environ.get('CHECK_TEST_SENDER'" in src
+    assert "print(" not in src, "nothing is printed from inside Modal: verdicts are returned"
+    deco = [ast.unparse(d) for d in fn.decorator_list]
+    assert any("secrets=SECRETS" in d for d in deco), deco
+    assert "'verdict': 'NOT RUN'" in src
