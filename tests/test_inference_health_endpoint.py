@@ -70,8 +70,10 @@ APP = os.path.join(REPO, "chike-inference", "modal_app.py")
 # BUMPED 2026-11-24b: FOUR rows appended (medicines_vat_exempt 220, paye_base_employment_income 221, sdl_deemed_month_of_payment 222, wcf_contribution_base 223) and row 66 revised in place; 220 -> 224 rows. Previous value, kept for rollback:
 # bd4a15a16662003703a3839287ca8d3abddfe34d072855829530b1524d96e8b8 -- the 220-row index of Kaggle run 3b8cf2f. Computed from the fetched HF file (Kaggle run of fd451db, 224 facts, 95 guards PASS), verified IDENTICAL (rows and order) to build_fact_texts(), differing from the served index at row 66 ONLY
 # (219 unchanged embeddings identical within 2e-7), BEFORE it was committed (eval/results/regen_landing_verification_2026_11_24b.json).
+# e97ed6019e2a90d96800204acc141f4e44408a46c5fa82ffe996db0b37928f6b -- the 224-row index of the 2026-11-24b regen (row 66 WCF base), kept for rollback.
+# e24da7be76fbacc0b33ca02e50a6e1a6a32ea4753167acb12e75e57f3beb6bfd -- the 224-row index of the 2026-12-04 TIN regen (Kaggle run of e32ba4e, HF dataset commit 7c0d4629): fetched, verified identical (rows and order) to build_fact_texts() and differing from the previously served index in EXACTLY row 197, BEFORE it was committed (eval/results/regen_landing_verification_tin_2026_12_04.json).
 EXPECTED_SERVED_SHA256 = (
-    "e97ed6019e2a90d96800204acc141f4e44408a46c5fa82ffe996db0b37928f6b")
+    "e24da7be76fbacc0b33ca02e50a6e1a6a32ea4753167acb12e75e57f3beb6bfd")
 EXPECTED_ROWS = 224
 
 

@@ -1,0 +1,58 @@
+{
+ "rows": {
+  "fetched": 224,
+  "built": 224,
+  "committed": 224
+ },
+ "texts_identical_to_builder": true,
+ "rows_differing_from_committed": [
+  197
+ ],
+ "emb_shape": [
+  224,
+  768
+ ],
+ "emb_unit_norm_max_dev": 1.1920928955078125e-07,
+ "unchanged_rows_max_abs_dev_vs_committed": 5.438923835754395e-07,
+ "row_digest_sha256": "e24da7be76fbacc0b33ca02e50a6e1a6a32ea4753167acb12e75e57f3beb6bfd",
+ "row_197_text": "Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
+ "payload_gates_run": 12,
+ "self_retrieval_misses_with_fetched_embeddings": [
+  {
+   "row": 188,
+   "key": "severance_pay",
+   "retrieved_instead": 154
+  }
+ ],
+ "row_197_rank": {
+  "Nitapataje TIN?": {
+   "fetched": 1,
+   "fetched_top3": [
+    197,
+    48,
+    169
+   ],
+   "committed_old": 1,
+   "committed_old_top3": [
+    197,
+    48,
+    169
+   ]
+  },
+  "nimeajiriwa, nahitaji TIN lini?": {
+   "fetched": 1,
+   "fetched_top3": [
+    197,
+    156,
+    123
+   ],
+   "committed_old": 1,
+   "committed_old_top3": [
+    197,
+    156,
+    123
+   ]
+  }
+ },
+ "verdict": "VERIFIED"
+}
