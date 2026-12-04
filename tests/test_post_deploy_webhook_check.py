@@ -25,7 +25,7 @@ def good(q, reply="Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10).", cor
 
 
 def pair():
-    return good(W.Q1), good(W.Q2, reply="Ndiyo. Una wafanyakazi 10 (10 au zaidi), hivyo SDL inatozwa.", core=None)
+    return good(W.Q1), good(W.Q2, reply="Ndiyo. Una wafanyakazi 11 (10 au zaidi), hivyo SDL inatozwa.", core=None)
 
 
 # ---- verdict ----
@@ -82,10 +82,10 @@ def test_a_row_that_could_have_been_queued_or_sent_fails():
     assert any("check-only" in x for x in W.verdict(a, b, HEAD))
 
 
-def test_the_follow_up_must_apply_ten():
+def test_the_follow_up_must_apply_eleven():
     a, b = pair()
     b["reply"] = "Hapana. SDL haihusiki: una wafanyakazi 9."
-    assert any("wafanyakazi 10" in x for x in W.verdict(a, b, HEAD))
+    assert any("wafanyakazi 11" in x for x in W.verdict(a, b, HEAD))
 
 
 def test_the_payload_is_what_the_handler_parses_and_carries_the_message_id():
@@ -131,8 +131,8 @@ def test_the_phrase_switch_is_off_unless_explicitly_on():
 
 
 def test_the_handler_gates_the_phrase_step_on_the_switch():
-    m = re.search(r"^\s*_phrase_on = (.+?)\s+#", WA, re.M)
-    assert m and 'core.phrase_switch_on(os.environ.get("CORE_V2_PHRASE_ENABLED"))' in m.group(1) and m.group(1).startswith("bool(_v2_on and "), m and m.group(1)
+    ms = [m for m in re.findall(r"^\s*_phrase_on = (.+?)\s+#", WA, re.M) if m != "False"]      # (the fail-closed `_phrase_on = False` in the except is not a gate)
+    assert len(ms) == 2 and ms[0].startswith("bool(_v2_on and ") and ms[1] == 'bool(_phrase_on and core.phrase_switch_on(os.environ.get("CORE_V2_PHRASE_ENABLED")))', ms
 
 
 # ---- wiring of the check-only mode: nothing sent, queued, pushed ----
@@ -173,11 +173,18 @@ def test_the_webhook_derives_check_only_from_the_message_id_and_the_test_list_an
     assert src.count("_chk = False") == 2 and "_chk = True" not in src, "default False AND False again when the derivation raises"
 
 
-def test_the_check_function_runs_in_modal_with_the_secrets_and_returns_no_sender():
-    fn = _fn("webhook_check")
+def test_the_check_function_runs_in_modal_with_the_secrets_and_returns_no_sender():  # noqa: E501
+    fn = _fn("post_deploy_check")
     src = ast.unparse(fn)
     assert "os.environ.get('WEBHOOK_TOKEN'" in src and "os.environ.get('CHECK_TEST_SENDER'" in src
     assert "print(" not in src, "nothing is printed from inside Modal: verdicts are returned"
     deco = [ast.unparse(d) for d in fn.decorator_list]
     assert any("secrets=SECRETS" in d for d in deco), deco
     assert "'verdict': 'NOT RUN'" in src
+
+
+def test_a_check_only_run_never_writes_a_clarification_slot_for_the_sender():
+    src = ast.unparse(_fn("answer_and_send"))
+    assert "if _new_slot is not None and (not check_only):" in src or "if _new_slot is not None and not check_only:" in src
+    puts = [n for n in ast.walk(_fn("answer_and_send")) if isinstance(n, ast.Call) and ast.unparse(n.func) == "CLARIFY_SLOTS.put"]
+    assert len(puts) == 1

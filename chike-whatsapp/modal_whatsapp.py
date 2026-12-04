@@ -187,7 +187,8 @@ SECRET = modal.Secret.from_name("chike-whatsapp")
 # sense that matters: the roster decides WHO may approve a compliance answer, and the signing
 # key is what makes an approval link unforgeable. Neither belongs in code.
 EXPECTED_KEYS = ("WAPPFLY_TOKEN", "WEBHOOK_TOKEN", "ADMIN_TOKEN", "SENDER_SALT",
-                 "REVIEWER_ROSTER", "REVIEW_SIGNING_KEY", "BRIDGE_SEND_TOKEN")
+                 "REVIEWER_ROSTER", "REVIEW_SIGNING_KEY", "BRIDGE_SEND_TOKEN",
+                 "CHECK_TEST_SENDER")      # the test phone for the post-deploy check (2026-12-04): a Secret key so it never sits in the repo; its absence makes the check say NOT RUN, nothing else
 
 # THE THREE REVIEW URLS. Modal serves every web endpoint on its OWN hostname
 # (`<ws>--chike-whatsapp-<function>.modal.run`), so there is no single "base" a `/d` path
@@ -438,7 +439,8 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     except Exception:                                                    # noqa: BLE001
         _v2_on = False                                                   # fail closed: v1
     try:
-        _phrase_on = bool(_v2_on and core.phrase_switch_on(os.environ.get("CORE_V2_PHRASE_ENABLED")) and core.core_v2_enabled_for(_sh, settings.core_v2_phrase_senders))      # the PHRASE step: OFF unless its switch is explicitly on (founder, 2026-12-04), AND v2, AND on its own list
+        _phrase_on = bool(_v2_on and core.core_v2_enabled_for(_sh, settings.core_v2_phrase_senders))      # the PHRASE step: v2 AND on its own list
+        _phrase_on = bool(_phrase_on and core.phrase_switch_on(os.environ.get("CORE_V2_PHRASE_ENABLED")))      # ...AND its switch explicitly on: OFF by decision (founder, 2026-12-04), whatever the list holds
     except Exception:                                                    # noqa: BLE001
         _phrase_on = False                                               # fail closed: the existing v1-written answer
     # THE COVERS GATE (founder, 2026-12-03, decision 1): in front of the v1 fact path, for a v2 sender ONLY (never a v1 sender). ON unless CORE_V2_COVERS is explicitly 0/false/no/off: a rollback needs
@@ -622,12 +624,12 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     row["slot_cleared"] = _completed["cleared"]
     row["core_v2"] = {"on": _v2_on, "covers_gate": _covers_on, "phrase_on": _phrase_on, "served_by": {**(captured.get("served_by") or {}), "whatsapp": BUILD}, "fallback_to_v1": captured.get("v2_fallback"), "policy": (captured.get("v2") or {}).get("policy"),
                       "pending_used": (captured.get("v2") or {}).get("pending_used"), "violations": (captured.get("v2") or {}).get("violations")}    # no text, no figures: what v2 DID
-    if not retry_of and not check_only and not _v2_on and not row.get("fallback") and row.get("error_class") is None:
+    if not retry_of and not _v2_on and not row.get("fallback") and row.get("error_class") is None:
         try:                                                              # a clarification we just asked may be answered by the next message (30 min)
             # delivered NOW only for an instant send that went out; a held draft is stored UNDELIVERED and the clock starts when its approval is sent (_slot_after_review_send)
             _new_slot = core.make_slot(_completed["text"] or text, row.get("reply"), _time.time(),
                                        delivered=(row.get("supervision") == "instant_clarification" and row.get("send_ok") is True))
-            if _new_slot is not None:
+            if _new_slot is not None and not check_only:
                 CLARIFY_SLOTS.put(_sh, _new_slot)
                 row["slot_set"] = _new_slot["kind"]
         except Exception as e:                                           # noqa: BLE001
@@ -653,7 +655,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
 # DISCARDS the draft (no queue, no push, no ack, no send), on a separate check session. Returns verdicts and scrubbed stored-row fields only. Call it on the DEPLOYED app:
 #     python scripts/post_deploy_webhook_check.py
 @app.function(image=image, secrets=SECRETS, timeout=900)
-def webhook_check(head: str) -> dict:
+def post_deploy_check(head: str) -> dict:
     import json as _json
     import sys as _sys
     import time as _t
@@ -679,7 +681,7 @@ def webhook_check(head: str) -> dict:
     for q in (W.Q1, W.Q2):
         since = _t.strftime("%Y-%m-%dT%H:%M:%S", _t.gmtime())
         body = _json.dumps(W.payload(jid, q, core.CHECK_ONLY_PREFIX + str(int(_t.time() * 1000)))).encode()
-        req = _ur.Request(url + "?" + _up.urlencode({"token": token}), data=body, headers={"Content-Type": "application/json"}, method="POST")
+        req = _ur.Request(url + "?token=" + _up.quote(token, safe=""), data=body, headers={"Content-Type": "application/json"}, method="POST")
         with _ur.urlopen(req, timeout=120) as r:
             status = _json.loads(r.read().decode("utf-8", "replace")).get("status")
         row, t0 = None, _t.time()
@@ -703,11 +705,19 @@ def webhook_check(head: str) -> dict:
 _PREWARM_TOUCH_KEY = "prewarm:last_touch"
 
 
+def _phrase_switch_for_health():
+    """The parsed phrase switch, or None when it cannot be determined (the same rule as the supervised flag: False and 'could not tell' are different values)."""
+    try:
+        return bool(_core().phrase_switch_on(os.environ.get("CORE_V2_PHRASE_ENABLED")))
+    except Exception:                                                # noqa: BLE001
+        return None
+
+
 def _health_core_v2():
     """COUNTS of the v2 allowlist, PARSED by the handler's own rule (no hash, no number is ever reported); `listed: None` when it cannot be determined, which is different from 0 (= nobody on v2)."""
     try:
         out = dict(_core().core_v2_allowlist_summary(os.environ.get("CORE_V2_SENDERS")))
-        out["phrase"] = dict(_core().core_v2_allowlist_summary(os.environ.get("CORE_V2_PHRASE_SENDERS")), switch_on=_core().phrase_switch_on(os.environ.get("CORE_V2_PHRASE_ENABLED")))        # the PHRASE step's own list, counts only, plus its explicit switch (OFF unless set)
+        out["phrase"] = _core().core_v2_allowlist_summary(os.environ.get("CORE_V2_PHRASE_SENDERS"))        # the PHRASE step's own list, counts only
         return out
     except Exception as e:                                           # noqa: BLE001
         return {"listed": None, "rejected_entries": None, "env_present": bool(os.environ.get("CORE_V2_SENDERS", "").strip()), "phrase": {"listed": None, "rejected_entries": None, "env_present": bool(os.environ.get("CORE_V2_PHRASE_SENDERS", "").strip())}, "error": f"{type(e).__name__}: {e}"}
@@ -3678,6 +3688,7 @@ def health():
         "prewarm": _health_prewarm(),
         "instant_clarify": _health_instant_clarify(),
         "core_v2": _health_core_v2(),
+        "core_v2_phrase_switch_on": _phrase_switch_for_health(),      # the phrase step runs only when this is True: OFF by decision (founder, 2026-12-04), whatever the sender list holds
         # Reported so the live check can prove WHICH ack timing is serving. R16: a
         # config-only change has no code diff to remind you a deploy happened, and a
         # warm container will happily keep the old value.

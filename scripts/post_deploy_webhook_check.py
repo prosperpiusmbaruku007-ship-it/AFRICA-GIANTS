@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """POST-DEPLOY END-TO-END WEBHOOK CHECK (founder, 2026-12-04; R45) - a permanent step after any deploy that touches the answer path.
 
-It calls the DEPLOYED `webhook_check` function of the chike-whatsapp app (the code being verified), which runs INSIDE Modal with the app's Secret attached: the webhook token and the test sender are read there
-and never reach this machine, this shell or any output. Inside Modal it posts "nna wafanyakazi 9 sdl" then "nikiajiri mmoja zaidi je" through the REAL webhook as the test sender, marked CHECK-ONLY (the handler
+It calls the DEPLOYED `post_deploy_check` function of the chike-whatsapp app (the code being verified), which runs INSIDE Modal with the app's Secret attached: the webhook token and the test sender are read there
+and never reach this machine, this shell or any output. Inside Modal it posts "nna wafanyakazi 9 sdl" then "nikiajiri wawili zaidi" (9 + 2 = 11) through the REAL webhook as the test sender, marked CHECK-ONLY (the handler
 runs the whole pipeline with the sender's real flags, then DISCARDS the draft: nothing queued, pushed, acked or sent), and reads the stored rows. Only the verdict and scrubbed stored-row fields come back.
 
 Needs the Secret key CHECK_TEST_SENDER (the test phone; it must also be a declared TEST sender). Missing -> "NOT RUN", exit 2: cannot evaluate is not passed.
@@ -38,7 +38,7 @@ def exit_code(res):
 def main():
     import modal
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
-    res = modal.Function.from_name("chike-whatsapp", "webhook_check").remote(head)
+    res = modal.Function.from_name("chike-whatsapp", "post_deploy_check").remote(head)
     out = os.path.join(REPO, "eval", "results", f"post_deploy_webhook_check_{datetime.date.today().isoformat()}.json")
     json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(render(res))

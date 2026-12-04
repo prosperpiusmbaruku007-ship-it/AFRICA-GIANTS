@@ -123,7 +123,9 @@ def test_no_handler_path_branches_on_test_sender_except_the_counts():
     allowed = {"_blank_row", "review_item", "is_test_sender_hash", "_is_test_item", "review_summary", "parse_test_senders",
                "_participants_split", "_cohort_health",
                "_do_auto_send", "seed_timeout_probe", "review_act",
-                   "_decide_and_send"}   # these only STAMP/COPY the flag onto a row; no verdict reads it
+                   "_decide_and_send",   # these only STAMP/COPY the flag onto a row; no verdict reads it
+                   "post_deploy_check",
+                   "webhook"}   # 2026-12-04, A DELIBERATE EXEMPTION: it reads the test list to decide CHECK-ONLY (a CHECKONLY- id from a declared TEST sender): such a draft is DISCARDED instead of held for review. Only a founder-owned test sender can take it, the reply never leaves, and tests/test_post_deploy_webhook_check.py pins every limb  # 2026-12-04: reads the list ONLY to REFUSE to post a check-only message for a sender that is not a declared test sender (a CHECKONLY- id from anyone else would be an ordinary message)
     for path in ("handler_core.py", "modal_whatsapp.py"):
         tree = ast.parse(open(os.path.join(_ROOT, "chike-whatsapp", path), encoding="utf-8").read())
         for fn in ast.walk(tree):

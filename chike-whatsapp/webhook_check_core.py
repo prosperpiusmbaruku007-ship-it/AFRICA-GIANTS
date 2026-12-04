@@ -5,7 +5,9 @@ The check runs INSIDE Modal (the `webhook_check` function in modal_whatsapp.py, 
 through the REAL webhook as the test sender, marked CHECK-ONLY (a message id with CHECK_ONLY_PREFIX from a TEST sender: handler_core.is_check_only), so the handler runs the whole pipeline with the sender's real
 flags but DISCARDS the draft: nothing is queued, pushed, acked or sent.
 """
-Q1, Q2 = "nna wafanyakazi 9 sdl", "nikiajiri mmoja zaidi je"
+# Q2 is deliberately NOT the founder's phone wording "... mmoja zaidi je": that sentence is a held-out v2 message and must not live in product code (tests/test_holdout_v2_frozen.py).
+# Same behaviour, different words: a relative follow-up on the stored headcount, 9 + 2 = 11, so SDL applies.
+Q1, Q2 = "nna wafanyakazi 9 sdl", "nikiajiri wawili zaidi"
 APPS = ("whatsapp", "inference", "core")
 
 
@@ -22,7 +24,7 @@ def payload(jid, text, msg_id):
 def verdict(row1, row2, head):
     """-> list of failures (empty = pass). `head` is the short SHA every app must report. The sender must run the FIRST-COHORT config: v2 on, covers ON, phrase OFF."""
     f = []
-    for name, row, q, want_text in (("q1", row1, Q1, "wafanyakazi 9"), ("q2", row2, Q2, "wafanyakazi 10")):
+    for name, row, q, want_text in (("q1", row1, Q1, "wafanyakazi 9"), ("q2", row2, Q2, "wafanyakazi 11")):
         if not isinstance(row, dict):
             f.append(f"{name}: no stored row")
             continue
