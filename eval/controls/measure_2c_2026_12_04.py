@@ -180,6 +180,10 @@ def make_answerer():
 
 
 def run_arm(pop, frames, cfg):
+    if not hasattr(policy, "TYPO_VARIANTS_ON") or not hasattr(policy, "LONG_LOW_CONF_WORDS"):
+        # RECORD ONLY (founder, 2026-12-04): both switches and their product code were REMOVED after this measurement (neither option shipped). Setting the attributes on a policy module that no longer reads
+        # them would silently run every arm as the baseline: an inert control (R26). To re-run, restore chike/core_v2/policy.py from commit 369ebc8 and the typo module from eval/records/2c_2026_12_04/.
+        raise RuntimeError("measure_2c arms cannot run: the 2c switches were removed from policy.py (record only; see docs/decisions/2026-12-04_2c_neither_ships.md)")
     policy.TYPO_VARIANTS_ON, policy.LONG_LOW_CONF_WORDS = cfg["A"], cfg["B"]
     core = CachedCore(frames).index(pop)
     rows = {}
