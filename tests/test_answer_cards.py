@@ -16,7 +16,7 @@ BY_ID = {c["id"]: c for c in BATCH}
 CARD = BY_ID["card_001"]                                  # APPROVED (as written, founder 2026-12-04)
 DRAFT = {k: v for k, v in BY_ID["card_004"].items() if not k.startswith("approv")}; DRAFT["status"] = "DRAFT"   # card_004 text WITHOUT its approval data: text defects are tested without the approval pins interfering
 FACT = FACTS[CARD["fact_key"]]
-APPROVED = {"card_001", "card_002", "card_003", "card_004", "card_005", "card_006", "card_007", "card_008", "card_009", "card_010", "card_013", "card_014", "card_015", "card_018", "card_020", "card_021", "card_022"}
+APPROVED = {"card_001", "card_002", "card_003", "card_004", "card_005", "card_006", "card_007", "card_008", "card_009", "card_010", "card_013", "card_014", "card_015", "card_018", "card_020", "card_021", "card_022", "card_012", "card_016", "card_017", "card_019"}
 
 
 def bad(card=CARD, **kw):
@@ -145,8 +145,9 @@ def test_card_004_is_in_marginal_form_with_the_three_fixed_amounts_and_the_date_
 
 def test_card_011_follows_the_WCF_page_monthly_gross_earnings_not_the_annual_wording():
     t = BY_ID["card_011"]["text_sw"]
-    assert "asilimia 0.5" in t and "kila mwezi" in t and "mapato ghafi" in t and "kila mwaka" not in t and "haukatwi" in t and "mwezi husika au mwezi unaofuata" in t
-    assert "wcf.go.tz/pages/contribution" in BY_ID["card_011"]["primary_source"]
+    assert "asilimia 0.5" in t and "kila mwezi" in t and "mapato ghafi" in t and "kila mwaka" not in t and "haukatwi" in t
+    assert "ndani ya mwezi mmoja baada ya mwisho wa mwezi husika" in t and "mwezi husika au mwezi unaofuata" not in t, "the exact rule of GN 185/2016 reg 13(3), not the page's vague wording (founder, 2026-12-04)"
+    assert "wcf.go.tz/pages/contribution" in BY_ID["card_011"]["primary_source"] and "reg 13(3)" in BY_ID["card_011"]["primary_source"] and "within a period of one month after the end of the month" in BY_ID["card_011"]["primary_source"]
 
 
 def test_card_012_cites_regulation_9_1_and_says_calendar_days_not_stated_elsewhere():

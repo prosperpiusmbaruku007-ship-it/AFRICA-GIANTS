@@ -117,5 +117,33 @@
   "card_sha256": "f40b26b11c94444d18dcfac8afe9c59f49a4d1deb532035d6cd984e959497331",
   "fact_sha256": "6b0b03497eed4f2294217330f1608794404c98630d967a0a0432a42e5b903393",
   "note": "approved by the founder 2026-12-04 on the NEW text after Finance Act 2026 s.72 (employment, business or investment); prior approval voided"
+ },
+ "card_012": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "3d3837e1151ad1d81f603baf0a696d45f42422052b8bb23315102015080411e1",
+  "fact_sha256": "85371f183098776868b3b2c62a780419b7fd16dd0ac5640f540c2a7cb432c688",
+  "note": "approved by the founder 2026-12-04"
+ },
+ "card_016": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "15c8d60985f71b764cd56f86911dbf48a92235ac01581153de957fbf8f5bacfe",
+  "fact_sha256": "57b5aff7c7898d235a0825f4e8cadc2d4481839d4e472159f0195d1999302012",
+  "note": "approved by the founder 2026-12-04"
+ },
+ "card_017": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "00138e108752ed7c80ff555b767a94fdb825e52115e1cf02e28e7d55bb53bd1e",
+  "fact_sha256": "78a3c8bc4ac08d8a443217e37c627cccf012a4072d5fdec137ed3999633ddc21",
+  "note": "approved by the founder 2026-12-04"
+ },
+ "card_019": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "4fba29aa6f9d2fb4859bc465c87059dc6f9131cf42737a23165b569ced8d91a5",
+  "fact_sha256": "eec7544bc45f5618d59636b2e32ad4d2714518db837226fc59020135cc69f4e4",
+  "note": "approved by the founder 2026-12-04"
  }
 }

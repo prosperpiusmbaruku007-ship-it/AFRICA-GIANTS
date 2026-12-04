@@ -1,4 +1,4 @@
-# ANSWER CARDS: BATCH 01 (17 approved by the founder, 5 draft)
+# ANSWER CARDS: BATCH 01 (21 approved by the founder, 1 draft)
 
 **Nothing here is served.** A card is served only after the founder's approval is recorded, and then only model-free, and nothing reads this folder yet. Each card was drafted from its fact's text alone and passed the mechanical checks (`python scripts/answer_cards.py check 01`).
 Each card is shown with the fact it is pinned to (`fact_sha256` = sha256 of the fact text + correct_value + primary_source): if the fact changes, the card is STALE and is never served until re-approved. An approval is pinned to the card text AND the fact.
@@ -269,7 +269,7 @@ correct_value: `5% per month`
 
 **CARD (what a participant would read, before the authority line):**
 
-> Mwajiri anachangia WCF asilimia 0.5 ya mapato ghafi ya wafanyakazi kila mwezi. Mapato ghafi ni mshahara wa msingi pamoja na posho nyingine zisizobadilika zinazolipwa kila mwezi pamoja na mshahara. Mwajiri analipa mwenyewe, na mchango huu haukatwi kwenye mshahara wa mfanyakazi. Michango ya mwezi hulipwa ndani ya mwezi husika au mwezi unaofuata.
+> Mwajiri anachangia WCF asilimia 0.5 ya mapato ghafi ya wafanyakazi kila mwezi. Mapato ghafi ni mshahara wa msingi pamoja na posho nyingine zisizobadilika zinazolipwa kila mwezi pamoja na mshahara. Mwajiri analipa mwenyewe, na mchango huu haukatwi kwenye mshahara wa mfanyakazi. Mchango wa kila mwezi hulipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi husika.
 
 Authority line appended deterministically: *Thibitisha na WCF (wcf.go.tz).*
 
@@ -277,18 +277,18 @@ Authority line appended deterministically: *Thibitisha na WCF (wcf.go.tz).*
 |---|---|
 | fact status | CONFIRMED |
 | effective date | not recorded in the fact (none invented) |
-| primary source | WCF contribution page (https://www.wcf.go.tz/pages/contribution, captured 2026-11-24 and re-read 2026-12-04): 'asilimia 0.5% ... ya mapato ya mfanyakazi kila mwezi'; 'Mapato ghafi ya mfanyakazi yanajumuisha mshahara (basic salary) na posho anazolipwa sambamba na mshahara wa kila mwezi na zisizobadilika'; 'Michango hiyo hulipwa na mwajiri na haitakiwi kukatwa kwenye mishahara'; 'inapaswa kulipwa ndani ya mwezi husika au mwezi unaofuata'. Workers Compensation Act, Cap.263 R.E.2023, ss.60(1), 73(1)(a), 74(1),(7); Workers Compensation Regulations 2016 (GN 185/2016) regs 3, 11, 13 (the annual-retur |
-| verified_by | R28 pass 2026-12-04: the WCF contribution page read directly. It states the contribution as 0.5% of the employee's MONTHLY gross earnings; the earlier wording of this fact ('MAPATO YA KILA MWAKA') came from the Act's annual-return provisions and was the wrong basis to tell a trader. Act and Regulations read earlier (assert_edition R.E.2023). |
-| fact_sha256 | `5c69abffec424eb93ba82d34ceb794fded56d7608372f7a9787a309e631adb03` |
-| card_sha256 | `6f45cc0f54e845927d42598b9c008a03a19171e134e4170edfc3cbb7dccdcc78` |
+| primary source | WCF contribution page (https://www.wcf.go.tz/pages/contribution, captured 2026-11-24 and re-read 2026-12-04): 'asilimia 0.5% ... ya mapato ya mfanyakazi kila mwezi'; 'Mapato ghafi ya mfanyakazi yanajumuisha mshahara (basic salary) na posho anazolipwa sambamba na mshahara wa kila mwezi na zisizobadilika'; 'Michango hiyo hulipwa na mwajiri na haitakiwi kukatwa kwenye mishahara'; 'inapaswa kulipwa ndani ya mwezi husika au mwezi unaofuata' (the page's wording gives no usable deadline; the Regulation does: reg 13(3), below). Workers Compensation Act, Cap.263 R.E.2023, ss.60(1), 73(1)(a), 74(1),(7); |
+| verified_by | R28 pass 2026-12-04: the WCF contribution page read directly. It states the contribution as 0.5% of the employee's MONTHLY gross earnings; the earlier wording of this fact ('MAPATO YA KILA MWAKA') came from the Act's annual-return provisions and was the wrong basis to tell a trader. Act and Regulations read earlier (assert_edition R.E.2023). | R28 2026-12-04 (founder, queue item 6): GN 185/2016 reg 13 read directly.  |
+| fact_sha256 | `c715eccfcf4146a31bc96093e2dd4fc1f05dd731e70f2aad397346c4e626a9fb` |
+| card_sha256 | `ba73d42444aeb5eb5fc86bc308a13861fb57fd39b9ba9be6c1ad7bcb8bfd989e` |
 
 **The fact it is drawn from (side by side):**
 
-> Msingi wa michango ya WCF ni MAPATO YA KILA MWAKA (annual earnings) ya wafanyakazi: kiasi anacholipa mwajiri kwa wafanyakazi wake, kinachojumuisha mshahara wa msingi NA posho nyingine ZISIZOBADILIKA zinazolipwa kila mwezi pamoja na mshahara (Kanuni za Fidia kwa Wafanyakazi, 2016); si 'fedha taslimu' tu. Ritani ya mwaka inaonyesha mapato hadi kiwango cha juu ambacho Waziri anaweza kukitangaza kwenye Gazeti (Sheria ya Fidia kwa Wafanyakazi). Kiwango (tariff) cha asilimia kinatolewa na Mkurugenzi Mkuu kwa kuzingatia mapato na kiwango cha hatari; kiwango cha sasa ni asilimia 0.5 kwa mujibu wa WCF. Michango ya mwezi hulipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi huo. Mwajiri haruhusiwi kukata mchango huu kutoka kwenye mshahara wa mfanyakazi (Sheria ya Fidia kwa Wafanyakazi). Thibitisha na WCF. (English: the base is annual earnings = basic salary plus fixed monthly allowances paid with it, not cash only; the rate is 0.5% per WCF; paid monthly; the employer may not deduct it from the employee's earnings.)
+> Michango ya WCF inakokotolewa kwenye MAPATO GHAFI ya kila mwezi ya wafanyakazi (si mapato ya mwaka): kiasi anacholipa mwajiri kwa wafanyakazi wake, kinachojumuisha mshahara wa msingi NA posho nyingine ZISIZOBADILIKA zinazolipwa kila mwezi pamoja na mshahara (Kanuni za Fidia kwa Wafanyakazi, 2016; ukurasa wa michango wa WCF); si 'fedha taslimu' tu. Ritani ya mwaka inaonyesha mapato hadi kiwango cha juu ambacho Waziri anaweza kukitangaza kwenye Gazeti (Sheria ya Fidia kwa Wafanyakazi). Kiwango (tariff) cha asilimia kinatolewa na Mkurugenzi Mkuu kwa kuzingatia mapato na kiwango cha hatari; kiwango cha sasa ni asilimia 0.5 kwa mujibu wa WCF. Michango ya mwezi hulipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi huo. Mwajiri haruhusiwi kukata mchango huu kutoka kwenye mshahara wa mfanyakazi (Sheria ya Fidia kwa Wafanyakazi). Thibitisha na WCF. (English: the contribution is on MONTHLY gross earnings = basic salary plus fixed monthly allowances paid with it, not cash only; the rate is 0.5% per WCF; paid monthly; the employer may not deduct it from the employee's earnings.)
 
-correct_value: `WCF = 0.5% of monthly gross earnings (basic salary + fixed monthly allowances), not cash only; paid by the employer, no deduction from the employee; within the month or the next month`
+correct_value: `WCF = 0.5% of monthly gross earnings (basic salary + fixed monthly allowances), not cash only; paid by the employer, no deduction from the employee; each month's contribution within one month after the end of that month (GN 185/2016 reg 13(1),(3))`
 
-**Note for the reviewer:** REWRITTEN 2026-12-04 after the R28 check against the WCF contribution page: the page says 0.5% of the employee's MONTHLY gross earnings (basic salary + fixed allowances paid with the monthly salary), paid by the employer, within the month or the next. The earlier 'mapato ya kila mwaka' came from the Act's annual-return provisions. NOTE FOR THE FOUNDER: the served fixed statement (founder-approved 2026-11-25) and the index still say 'annual earnings'; see docs/r28_queue.md item 6. MEDIUM churn.
+**Note for the reviewer:** REWRITTEN 2026-12-04 after the R28 check against the WCF contribution page: the page says 0.5% of the employee's MONTHLY gross earnings (basic salary + fixed allowances paid with the monthly salary), paid by the employer, within the month or the next. The earlier 'mapato ya kila mwaka' came from the Act's annual-return provisions. NOTE FOR THE FOUNDER: the served fixed statement (founder-approved 2026-11-25) and the index still say 'annual earnings'; see docs/r28_queue.md item 6. MEDIUM churn. 2026-12-04: the page's 'ndani ya mwezi husika au mwezi unaofuata' gave no usable deadline (founder), so the card now states the Regulation's rule: each month's contribution is due within one month after the end of that month (GN 185/2016 reg 13(3), read directly; GN 668/2021 touches only reg 13(7)). Same wording as card_009's NSSF deadline.
 
 APPROVED: 
 CHANGES: 
@@ -296,7 +296,7 @@ REJECT:
 
 ---
 
-## card_012 — `wcf_new_employer_registration` — register: business_market — churn: **low** — DRAFT: awaiting approval
+## card_012 — `wcf_new_employer_registration` — register: business_market — churn: **low** — **APPROVED by founder, 2026-12-04**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -320,10 +320,6 @@ Authority line appended deterministically: *Thibitisha na WCF (wcf.go.tz).*
 correct_value: `30 calendar days from recruitment of the first employee (Form WCR-1)`
 
 **Note for the reviewer:** R28 DONE 2026-12-04: the provision is GN 185/2016 regulation 9(1), 'within thirty calendar days from the date of recruitment of the first employee ... Form WCR-1'; GN 668/2021 amends regulation 13 only. The card now says 'siku 30 za kalenda'. The fact's source string no longer says 'stated elsewhere'.
-
-APPROVED: 
-CHANGES: 
-REJECT: 
 
 ---
 
@@ -404,7 +400,7 @@ correct_value: `84 paid days; 100 for multiple births; +84 if the child dies wit
 
 ---
 
-## card_016 — `maternity_leave_premature_birth` — register: formal — churn: **low** — DRAFT: awaiting approval
+## card_016 — `maternity_leave_premature_birth` — register: formal — churn: **low** — **APPROVED by founder, 2026-12-04**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -429,13 +425,9 @@ correct_value: `premature birth: paid leave from birth until completion of 40 we
 
 **Note for the reviewer:** R28 DONE 2026-12-04: Act No. 4 of 2025 s.8 adding s.33(8) read from the Act's own text: paid leave from the date of birth up to completion of the 40 weeks of pregnancy AND the s.33(6) period within the leave cycle. The card matches it.
 
-APPROVED: 
-CHANGES: 
-REJECT: 
-
 ---
 
-## card_017 — `paternity_leave_days` — register: business_market — churn: **low** — DRAFT: awaiting approval
+## card_017 — `paternity_leave_days` — register: business_market — churn: **low** — **APPROVED by founder, 2026-12-04**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -459,10 +451,6 @@ Authority line appended deterministically: *Thibitisha na Wizara ya Kazi (kazi.g
 correct_value: `3 paid days within 7 days of birth (7 days if premature); 4 paid days for a child's sickness/death or a close relative's death`
 
 **Note for the reviewer:** R28 DONE 2026-12-04: Act No. 4 of 2025 s.9 inserts ONLY 'or in case of premature birth 7 days,' into ELRA s.34(1)(a). The 3 days and the 4 days are the ELRA's own s.34 text, which the 2025 Act does not restate, so the source is ELRA s.34 AS AMENDED BY the 2025 Act (the fact now says so), not the 2025 Act alone. FOUNDER: your instruction said the Amendments Act alone; the Act itself does not carry the base days.
-
-APPROVED: 
-CHANGES: 
-REJECT: 
 
 ---
 
@@ -493,7 +481,7 @@ correct_value: `1 January 2026`
 
 ---
 
-## card_019 — `domestic_worker_minimum_wage` — register: rural_conversational — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED** — DRAFT: awaiting approval
+## card_019 — `domestic_worker_minimum_wage` — register: rural_conversational — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED** — **APPROVED by founder, 2026-12-04**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -517,10 +505,6 @@ Authority line appended deterministically: *Thibitisha na Wizara ya Kazi (kazi.g
 correct_value: `TZS 328,000 / 265,000 / 160,000 / 80,000 per month by category`
 
 **Note for the reviewer:** R28 DONE 2026-12-04 against the official GN 605A PDF, Second Schedule item 4: (a) diplomats and major businessmen 328,000; (b) entitled officers 265,000; (c) not resident in the household 160,000; (d) others 80,000 (monthly). All four match. HIGH CHURN.
-
-APPROVED: 
-CHANGES: 
-REJECT: 
 
 ---
 
@@ -574,7 +558,7 @@ Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 
 correct_value: `TZS 200M/year or TZS 100M/6 months`
 
-**Note for the reviewer:** Approved (founder 2026-12-04): citing GN 448Y is correct. R2 is AMENDED to 'the instrument that sets the figure (Act or GN, with year)'. HIGH CHURN.
+**Note for the reviewer:** Approved (founder 2026-12-04): citing GN 448Y is correct. R2 is AMENDED to 'the instrument that sets the figure (Act or GN, with year)'. HIGH CHURN. TRA public notices checked 2026-12-04 by the founder (web search, list current to 2 December 2026): no notice activating the 16% rate (the latest is still the 2 September 2025 notice that it 'awaits further notice') and no notice changing the VAT registration threshold (TZS 200M / 12 months or TZS 100M / 6 months confirmed by 2026/27 sources). The only 2026 VAT notice (6 August 2026) concerns international transport zero-rating and affects neither card_021 nor card_022. Both cards stand.
 
 ---
 
@@ -601,6 +585,6 @@ Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 
 correct_value: `18% general standard rate (s.5(1)); 16% for a standard-rated supply to an unregistered person paying through a bank or a Commissioner General-approved electronic payment system (s.5(6), operation date 1 Sep 2025), its APPLICATION dependent on the Commissioner General's implementing public notice (TRA notice 2 Sep 2025: not yet issued)`
 
-**Note for the reviewer:** Founder's wording, 2026-12-04: the advisor's 'in force' premise was wrong (TRA notice 2 Sep 2025: application depends on a further Commissioner General notice; none found since); approved with HIGH churn. His text ended 'Thibitisha na TRA.'; the tool forbids that sentence inside a card because the authority line is appended deterministically, so it is dropped from the stored text and still reaches the reader. Finance Act 2026 s.91 leaves s.5(6) unchanged. RE-CHECK TRA's public notices page before every card batch (a web search on 2026-12-04 found no implementing notice; the notices page itself was not browsed).
+**Note for the reviewer:** Founder's wording, 2026-12-04: the advisor's 'in force' premise was wrong (TRA notice 2 Sep 2025: application depends on a further Commissioner General notice; none found since); approved with HIGH churn. His text ended 'Thibitisha na TRA.'; the tool forbids that sentence inside a card because the authority line is appended deterministically, so it is dropped from the stored text and still reaches the reader. Finance Act 2026 s.91 leaves s.5(6) unchanged. RE-CHECK TRA's public notices page before every card batch (a web search on 2026-12-04 found no implementing notice; the notices page itself was not browsed). TRA public notices checked 2026-12-04 by the founder (web search, list current to 2 December 2026): no notice activating the 16% rate (the latest is still the 2 September 2025 notice that it 'awaits further notice') and no notice changing the VAT registration threshold (TZS 200M / 12 months or TZS 100M / 6 months confirmed by 2026/27 sources). The only 2026 VAT notice (6 August 2026) concerns international transport zero-rating and affects neither card_021 nor card_022. Both cards stand.
 
 ---
