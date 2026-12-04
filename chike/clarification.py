@@ -799,7 +799,7 @@ CONSTANT_RESTATEMENTS = {
     "vat_withholding_start_date": ("VAT ya zuio (3% kwa bidhaa, 6% kwa huduma) ilianza kutumika tarehe 1 Julai 2025 pamoja na Sheria ya Fedha 2025; sheria haina kuahirishwa kwa kifungu hicho. "
                                    "Tarehe 1 Septemba 2025 ni ya kifungu kingine cha sheria hiyo hiyo (VAT ya 16% kwa malipo kupitia benki au mfumo wa kielektroniki), si ya VAT ya zuio. "
                                    "Anayezuia VAT ni wakala wa zuio: wizara ya fedha, taasisi ya Serikali inayobakiza mapato yake, au mtu aliyesajiliwa anayeteuliwa na Kamishna Mkuu kwa taarifa. Thibitisha na TRA (tra.go.tz)."),
-    "tin_apply_deadline": ("Anayeanza biashara aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze biashara, akiwa na ushahidi wa utambulisho. "
+    "tin_apply_deadline": ("Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. "
                            "TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi). Thibitisha na TRA (tra.go.tz)."),
     # D-FIDELITY-23 (2026-11-18): "46" stated as the sub-sector count of the MINING sector alone. GN 605A (kazi.go.tz official copy, edition asserted in the manifest): the First Schedule lists sixteen sectors; item 10, Mining Sector, has FOUR rows
     # ((a) mining and prospecting minerals, (b) primary mining licence, (c) dealer licence, (d) brokers licences). The 46 is PKF's figure for the sub-sectors across ALL sectors, and the Order does not settle it mechanically.

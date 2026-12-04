@@ -3372,14 +3372,13 @@
     "coverage_batch": "2026-11-13 three-profile coverage (employer / trader / bookkeeper)"
   },
   "tin_apply_deadline": {
-    "fact": "Nitapataje TIN? Anayeanza biashara aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze biashara, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
+    "fact": "Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
     "correct_value": "apply within 15 days of commencing the activity that makes you potentially liable to tax (employment, business or investment); one TIN per person; may be issued within 7 days",
     "primary_source": "Tax Administration Act Cap.438 R.E.2023 (tra.go.tz/images/uploads/acts/Tax_Administration_Act.pdf), s.22(1) AS SUBSTITUTED BY the Finance Act 2026 (No. 2 of 2026; s.2: in operation on 1 July 2026; tra.go.tz/images/uploads/acts/THE_FINANCE_ACT,_2026.pdf, cached), section 72: 'A person who becomes potentially liable to pay tax by reason of employment or carrying on a business or investment shall apply for Tax Identification Number within fifteen days from the date of commencing such activity'; s.22(2),(3),(4) and s.24(1),(3) of R.E.2023 are not amended by it.",
     "verified_by": "Direct read of the primary text on 2026-11-13 (see primary_source); amending instruments checked: Finance Acts 2024 (No.6), 2025 (No.11) and 2026 (No.2) read in full for amendments to the cited sections: none changes them | R28 2026-12-04 (founder): CHANGED by Finance Act 2026 s.72. Read from the Act's own text: the 15 days are unchanged but the duty now covers a person liable by reason of EMPLOYMENT or INVESTMENT, not only one who starts a business. The `fact` text (and the served index row) still say business only until the R15 regen applies `_pending_fact_text_r15`.",
     "status": "CONFIRMED",
     "verified_as_at": "2026-12-04",
     "coverage_batch": "2026-11-13 three-profile coverage (employer / trader / bookkeeper)",
-    "_pending_fact_text_r15": "Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
     "effective_date": "2026-07-01 (s.22(1) as substituted by Finance Act 2026 s.72; the 15 days were already in the earlier wording)"
   },
   "individual_income_tax_return": {

@@ -14,9 +14,9 @@ FACTS = A.load_facts()
 BATCH = json.load(open(os.path.join(ROOT, "docs", "answer_cards", "batch_01.json"), encoding="utf-8"))["cards"]
 BY_ID = {c["id"]: c for c in BATCH}
 CARD = BY_ID["card_001"]                                  # APPROVED (as written, founder 2026-12-04)
-DRAFT = BY_ID["card_004"]                                 # DRAFT (rewritten, awaiting the founder)
+DRAFT = {k: v for k, v in BY_ID["card_004"].items() if not k.startswith("approv")}; DRAFT["status"] = "DRAFT"   # card_004 text WITHOUT its approval data: text defects are tested without the approval pins interfering
 FACT = FACTS[CARD["fact_key"]]
-APPROVED = {"card_001", "card_002", "card_003", "card_005", "card_006", "card_007", "card_008", "card_009", "card_010", "card_013", "card_014", "card_015", "card_018", "card_021", "card_022"}
+APPROVED = {"card_001", "card_002", "card_003", "card_004", "card_005", "card_006", "card_007", "card_008", "card_009", "card_010", "card_013", "card_014", "card_015", "card_018", "card_020", "card_021", "card_022"}
 
 
 def bad(card=CARD, **kw):
@@ -140,7 +140,7 @@ def test_card_004_is_in_marginal_form_with_the_three_fixed_amounts_and_the_date_
         assert needle in t, needle
     assert "2025/26" not in t and "2026/27" not in t, "the label is the EFFECTIVE DATE the sources support, never an assumed fiscal year"
     assert "tra.go.tz" in c["primary_source"] and "First Schedule para 1(1)" in c["primary_source"] and "2021-07-01" in str(c["effective_date"]) and "Finance Act 2026" in c["primary_source"]
-    assert c["status"] == "DRAFT" and c["churn"] == "high"
+    assert c["status"] == "APPROVED" and c["approved_by"] == "founder" and c["churn"] == "high"
 
 
 def test_card_011_follows_the_WCF_page_monthly_gross_earnings_not_the_annual_wording():
@@ -171,14 +171,18 @@ def test_card_022_is_the_founders_wording_states_18_and_the_16_rule_and_that_TRA
     assert "PENDING" in str(c["fact_status"]).upper() and "2 September 2025" in c["primary_source"]
 
 
-def test_card_020_changed_with_Finance_Act_2026_so_its_approval_is_voided_and_it_is_a_draft_on_the_new_text():
+def test_card_020_changed_with_Finance_Act_2026_its_old_approval_is_voided_and_the_NEW_text_is_approved_separately():
     c = BY_ID["card_020"]
     t = c["text_sw"]
-    assert c["status"] == "DRAFT" and not c.get("approved_by")
-    assert "ajira" in t and "uwekezaji" in t and "siku 15" in t and "siku 7" in t
+    assert c["status"] == "APPROVED" and c["approved_by"] == "founder" and c["approved_date"] == "2026-12-04"
+    assert "ajira" in t and "uwekezaji" in t and "siku 15" in t and "siku 7" in t and "Anayeanza biashara" not in t
     v = json.load(open(os.path.join(ROOT, "docs", "answer_cards", "batch_01_voided.json"), encoding="utf-8"))
     assert set(v) == {"card_020"} and "s.72" in v["card_020"]["reason"] and v["card_020"]["voided"] == "2026-12-04"
-    assert "card_020" not in json.load(open(os.path.join(ROOT, "docs", "answer_cards", "batch_01_approvals.json"), encoding="utf-8"))
+    ap = json.load(open(os.path.join(ROOT, "docs", "answer_cards", "batch_01_approvals.json"), encoding="utf-8"))
+    assert "card_020" in ap, "the new text is approved"
+    old = {x for k, x in v["card_020"].items() if "sha256" in k}
+    new_ = {x for k, x in ap["card_020"].items() if "sha256" in k}
+    assert old and new_ and not (old & new_), "the NEW approval is pinned to the NEW text and fact, not the voided ones"
     assert "section 72" in c["primary_source"] and "employment" in c["primary_source"]
 
 

@@ -359,4 +359,18 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         _gates_run += 1
         print(f'[OK] payload gate: {_k} states the current value and contradicts the superseded '
               f'one (polarity-checked, not presence-checked)')
+    # ── PAYLOAD GATE (2026-12-04): the TIN duty covers EMPLOYMENT and INVESTMENT, not only a business start ──
+    # Finance Act 2026 s.72 substituted Tax Administration Act s.22(1). The served row said "Anayeanza biashara" (a
+    # business start only) after the law changed, a live wrong answer. A presence check is correct here: the row must
+    # STATE the new scope, and nothing legitimate quotes the old business-only phrase (it is not a superseded FIGURE
+    # that a correction names in order to reject it, so the mention-vs-assertion hazard of the gates above does not apply).
+    _k = 'tin_apply_deadline'
+    assert _k in fact_keys, f'[FATAL] payload gate: {_k} is not in the built fact keys'
+    _row = fact_texts_to_embed[fact_keys.index(_k)]
+    assert 'ajira' in _row and 'uwekezaji' in _row and 'siku 15' in _row, (
+        f'[FATAL] {_k} does not state that the 15-day TIN duty covers employment and investment (Finance Act 2026 s.72):\n  {_row}')
+    assert 'Anayeanza biashara aombe' not in _row, (
+        f'[FATAL] {_k} still carries the superseded business-only wording:\n  {_row}')
+    _gates_run += 1
+    print(f'[OK] payload gate: {_k} states employment, business or investment (Finance Act 2026 s.72)')
     return _gates_run

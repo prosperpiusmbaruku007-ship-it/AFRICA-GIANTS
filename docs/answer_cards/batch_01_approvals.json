@@ -103,5 +103,19 @@
   "card_sha256": "6f38aa003298f5abfdd3338e22d7e5803e49342f33e1633ebc45c7ff995b1af1",
   "fact_sha256": "e1f0d01660d399044ba419c5ea9041fefd3d6ac6e68e7da49ee2bc55f070857f",
   "note": "approved by the founder 2026-12-04 in his own wording (advisor's in-force premise withdrawn); the Thibitisha na TRA sentence is the deterministic authority line"
+ },
+ "card_004": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "a34c3e66cdd3903be3d47e6d8d54c7a67c2ca76bb8c453a47efa59e4ab794e68",
+  "fact_sha256": "0d72d7960a03684700097f235b4ad76cf61ea1bbe8fabaf7c8160d5aaa7e84cf",
+  "note": "approved by the founder 2026-12-04 (marginal-form text, label 'tangu 1 Julai 2021'; R28 against Finance Act 2026: unchanged)"
+ },
+ "card_020": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "f40b26b11c94444d18dcfac8afe9c59f49a4d1deb532035d6cd984e959497331",
+  "fact_sha256": "6b0b03497eed4f2294217330f1608794404c98630d967a0a0432a42e5b903393",
+  "note": "approved by the founder 2026-12-04 on the NEW text after Finance Act 2026 s.72 (employment, business or investment); prior approval voided"
  }
 }

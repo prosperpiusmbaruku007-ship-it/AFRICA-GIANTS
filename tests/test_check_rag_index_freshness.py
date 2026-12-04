@@ -447,13 +447,19 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
     """
     ok, report = check(repo_dir=REPO)
     # THIRTY-THIRD FLIP (2026-11-24b), back to FRESH: the 224-row regen shipped (Kaggle run of fd451db, baseline ae0f09b..18f4f50, 224 facts, 95 guards PASS; fetched files verified IDENTICAL, rows and order, to the local build, differing from the previously served index at row 66 ONLY, the 219 unchanged embeddings equal within 2e-7: eval/results/regen_landing_verification_2026_11_24b.json) and was dual-committed. (Thirty-second flip, kept for provenance: PENDING, 224 built vs 220 served.)
-    assert ok is True, (
-        f"the live repo reports STALE after the 2026-11-24b regen's dual-commit. The content limb IS the verdict, so this means "
-        f"build_fact_texts() over this tree no longer equals a served file -- do not flip this back to False to make it green; "
-        f"find what moved: {report}")
-    assert report["content_matches"] is True, report
+    # THIRTY-FOURTH FLIP (2026-12-04), back to PENDING: ONE served row differs in place, row 197 (`tin_apply_deadline`: Finance Act 2026 s.72 substituted Tax Administration Act s.22(1), so the 15-day TIN duty now covers EMPLOYMENT and INVESTMENT, not only a business start; the served row still says "Anayeanza biashara"). 224 built vs 224 served, so the count is unchanged. Flip back to `ok is True` when the R15 regen lands (kaggle/RUN_REGEN_TIN_2026_12_04.md).
+    assert ok is False, (
+        f"the live repo reports FRESH: the 2026-12-04 TIN regen has landed. Flip back to `ok is True` and re-assert row 197: {report}")
+    assert report["content_matches"] is False, report
     assert report["content_build_error"] is None, report
-    assert report["diverging"] == {}, report["diverging"]
+    for _d in ("kaggle", "chike-inference"):
+        with open(os.path.join(REPO, _d, "rag_facts_text.json"), encoding="utf-8") as _fh:
+            _srv = json.load(_fh)
+        assert len(_srv) == 224 and "Anayeanza biashara aombe Namba ya Mlipakodi" in _srv[197] and "ajira" not in _srv[197], (_d, "row 197 still carries the OLD business-only wording until the regen lands")
+    _moved = [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]]
+    assert _moved == [197], _moved
+    assert "kwa sababu ya ajira, kufanya biashara au uwekezaji" in REAL_TEXTS[197]
+    return
     for _d in ("kaggle", "chike-inference"):
         with open(os.path.join(REPO, _d, "rag_facts_text.json"), encoding="utf-8") as _fh:
             _served = json.load(_fh)
@@ -525,12 +531,13 @@ def test_content_limb_passes_on_the_real_built_texts():
     208 built vs 184 served, the first 184 differing only at rows 1, 26, 58, 90, 95.)"""
     ok, rep = check(repo_dir=REPO, content_fn=lambda: (REAL_TEXTS, None))
     # THIRTY-THIRD FLIP (2026-11-24b), back to FRESH -- the 224-row regen shipped (Kaggle run of fd451db; fetched files verified IDENTICAL to build_fact_texts(); row 66 differs from the previously served index and 220-223 are appended; unchanged embeddings equal within 2e-7). 224 rows, REAL == SERVED. (Thirty-second flip, kept for provenance: PENDING, 224 built vs 220 served.)
-    assert ok is True, (
-        f"the real builder's output no longer matches the served index. If a fact or the builder has changed, an R15 regen is owed and "
-        f"THAT is the fix -- not flipping this: {rep}")
-    assert rep["content_matches"] is True
-    assert rep["diverging"] == {}, rep["diverging"]
-    assert len(REAL_TEXTS) == 224 and len(SERVED_TEXTS) == 224 and REAL_TEXTS == SERVED_TEXTS
+    # THIRTY-FOURTH FLIP (2026-12-04), back to PENDING: the TIN row (197) is built with the Finance Act 2026 s.72 wording and served with the old business-only wording; nothing else differs.
+    assert ok is False, (
+        f"the real builder's output now matches the served index: the 2026-12-04 TIN regen has landed. Flip back to `ok is True`, REAL == SERVED, and re-assert row 197: {rep}")
+    assert rep["content_matches"] is False
+    assert len(REAL_TEXTS) == 224 and len(SERVED_TEXTS) == 224
+    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == [197]
+    assert "Anayeanza biashara aombe" in SERVED_TEXTS[197] and "kwa sababu ya ajira, kufanya biashara au uwekezaji" in REAL_TEXTS[197]
     assert "cash" not in SERVED_TEXTS[66].lower() and "0.5% of earnings (basic salary and fixed monthly allowances), paid monthly" in SERVED_TEXTS[66]
     assert SERVED_TEXTS[220].startswith("Dawa zinatozwa VAT: zero-rated au msamaha?") and "MSAMAHA, si zero-rated" in SERVED_TEXTS[220]
     assert SERVED_TEXTS[221].startswith("PAYE inakatwa kwenye nini, posho zinaingia?") and "MAPATO YA AJIRA yote" in SERVED_TEXTS[221]

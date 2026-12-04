@@ -1,4 +1,4 @@
-# ANSWER CARDS: BATCH 01 (15 approved by the founder, 7 draft)
+# ANSWER CARDS: BATCH 01 (17 approved by the founder, 5 draft)
 
 **Nothing here is served.** A card is served only after the founder's approval is recorded, and then only model-free, and nothing reads this folder yet. Each card was drafted from its fact's text alone and passed the mechanical checks (`python scripts/answer_cards.py check 01`).
 Each card is shown with the fact it is pinned to (`fact_sha256` = sha256 of the fact text + correct_value + primary_source): if the fact changes, the card is STALE and is never served until re-approved. An approval is pinned to the card text AND the fact.
@@ -80,7 +80,7 @@ correct_value: `Employer only — not from employee`
 
 ---
 
-## card_004 — `paye_bands_monthly_2025_26` — register: formal — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED** — DRAFT: awaiting approval
+## card_004 — `paye_bands_monthly_2025_26` — register: formal — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED** — **APPROVED by founder, 2026-12-04**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -104,10 +104,6 @@ Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 correct_value: `NIL / 8% / TZS 20,000 + 20% / TZS 68,000 + 25% / TZS 128,000 + 30% of the excess over the band floor (monthly; TRA 2025/26 guide s.4.0)`
 
 **Note for the reviewer:** REWRITTEN 2026-12-04 (founder) in marginal form. R28 against Finance Act 2026 DONE (founder: the Act is in operation from 1 July 2026): para 1(1) of the First Schedule is not among the paragraphs it amends (2 and 4), and TRA's LIVE individual income tax page (captured 2026-12-04) prints the same monthly table with no year label. No 2026/27 'Taxes and Duties at a Glance' was found. So the label the sources support is 'in effect since 1 July 2021' (TRA's 2025/26 guide), not a fiscal year, and the card says that. HIGH CHURN: re-read TRA's page before every batch.
-
-APPROVED: 
-CHANGES: 
-REJECT: 
 
 ---
 
@@ -528,7 +524,7 @@ REJECT:
 
 ---
 
-## card_020 — `tin_apply_deadline` — register: business_market — churn: **medium** — DRAFT: awaiting approval
+## card_020 — `tin_apply_deadline` — register: business_market — churn: **medium** — **APPROVED by founder, 2026-12-04**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -542,20 +538,16 @@ Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 | effective date | 2026-07-01 (s.22(1) as substituted by Finance Act 2026 s.72; the 15 days were already in the earlier wording) |
 | primary source | Tax Administration Act Cap.438 R.E.2023 (tra.go.tz/images/uploads/acts/Tax_Administration_Act.pdf), s.22(1) AS SUBSTITUTED BY the Finance Act 2026 (No. 2 of 2026; s.2: in operation on 1 July 2026; tra.go.tz/images/uploads/acts/THE_FINANCE_ACT,_2026.pdf, cached), section 72: 'A person who becomes potentially liable to pay tax by reason of employment or carrying on a business or investment shall apply for Tax Identification Number within fifteen days from the date of commencing such activity'; s.22(2),(3),(4) and s.24(1),(3) of R.E.2023 are not amended by it. |
 | verified_by | Direct read of the primary text on 2026-11-13 (see primary_source); amending instruments checked: Finance Acts 2024 (No.6), 2025 (No.11) and 2026 (No.2) read in full for amendments to the cited sections: none changes them | R28 2026-12-04 (founder): CHANGED by Finance Act 2026 s.72. Read from the Act's own text: the 15 days are unchanged but the duty now covers a person liable by reason of EMPLOYMENT or INVESTMENT, n |
-| fact_sha256 | `7a49d0eda80669485f13dc8a1fa955262df03c5f3565f4b9da7a4b42c9c34b7a` |
+| fact_sha256 | `6b0b03497eed4f2294217330f1608794404c98630d967a0a0432a42e5b903393` |
 | card_sha256 | `f40b26b11c94444d18dcfac8afe9c59f49a4d1deb532035d6cd984e959497331` |
 
 **The fact it is drawn from (side by side):**
 
-> Nitapataje TIN? Anayeanza biashara aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze biashara, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).
+> Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).
 
 correct_value: `apply within 15 days of commencing the activity that makes you potentially liable to tax (employment, business or investment); one TIN per person; may be issued within 7 days`
 
 **Note for the reviewer:** R28 against Finance Act 2026: CHANGED. FA2026 s.72 substitutes Tax Administration Act s.22(1): the 15-day TIN duty now covers a person potentially liable to tax by reason of EMPLOYMENT or carrying on a business or INVESTMENT, not only one who starts a business. The approved text said business only, so the founder's approval is VOIDED (docs/answer_cards/batch_01_voided.json) and the card is a DRAFT on the new text. The fact's `fact` field (served in the index) still says business only until the R15 regen. MEDIUM churn.
-
-APPROVED: 
-CHANGES: 
-REJECT: 
 
 ---
 
