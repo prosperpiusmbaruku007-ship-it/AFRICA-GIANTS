@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """RELATIVE FOLLOW-UPS ON STORED SLOTS (founder 2026-12-04; specimen: hold-out v2 H2_B01 turn 2).
 
-"nna wafanyakazi 9, SDL inanihusu?" -> "Hapana ... 9". Then "nikiajiri mmoja zaidi je": the answer must use 9 + 1 = 10 (SDL applies). v2 answered on 9 again, confidently, because the follow-up states a CHANGE
+"nna wafanyakazi 9, SDL inanihusu?" -> "Hapana ... 9". Then a relative follow-up ("... mmoja zaidi"): the answer must use 9 + 1 = 10 (SDL applies). v2 answered on 9 again, confidently, because the follow-up states a CHANGE
 to a stored value and nothing applied it. This module reads that change deterministically (no model): "mmoja zaidi", "wawili zaidi", "nikiongeza 3", "nikipunguza mmoja", "nusu yake".
 
 Pure and conservative. It returns an update only when ALL hold, and None otherwise (the message then goes through the normal v2 path, unchanged):

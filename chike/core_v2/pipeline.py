@@ -169,7 +169,7 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
             diag["canonical"] = q
             return finish(out)
 
-    # 2a'. A RELATIVE FOLLOW-UP on a stored slot ("nikiajiri mmoja zaidi je", "nusu yake"): apply the stated change to the stored value, deterministically, then answer through the existing engines (no model call).
+    # 2a'. A RELATIVE FOLLOW-UP on a stored slot ("nikiajiri wawili zaidi", "nusu yake"): apply the stated change to the stored value, deterministically, then answer through the existing engines (no model call).
     # Only when no question is pending and the whole message is the relative phrase (chike/core_v2/relative.py); anything else goes the normal way.
     rel = None if pend else R.update(text, sess.get("slots") or {}, sess.get("topic"))
     if rel:
