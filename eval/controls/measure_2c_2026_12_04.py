@@ -17,7 +17,7 @@ PHASES (each writes its artifact after every unit and resumes):
   1 frames   live Qwen understand per unique message -> eval/results/measure_2c_frames_2026_12_04.json
   2 arms     offline: the real `pipeline.handle` on the cached frames, per arm                  -> eval/results/measure_2c_arms_2026_12_04.json
   3 v1       live v1 (`ChikeModel.run`) for ONLY the rows an arm turned from abstain to answer  -> eval/results/measure_2c_v1_2026_12_04.json
-    python eval/controls/measure_2c_2026_12_04.py frames|arms|v1|report"""
+    python eval/controls/measure_2c_2026_12_04.py frames|arms|v1|blind|ingest|report|decide"""
 import glob
 import json
 import os
@@ -52,31 +52,46 @@ def holdout_messages():
     return out
 
 
+def origin_of_suite(r):
+    """THE FOUNDER'S SPLIT (2026-12-04), from the suite's own fields, not from my labels: (c) generated variants = `generated` true; (a) real/live and founder-written = a hand-written conversation whose source is a dated
+    live exchange ("2026-11-30 demo", "2026-12-01 check N") or "founder list"; (b) authored = everything else hand-written ("design"). The gate corpus and the 2c probes are (b)."""
+    if r.get("generated"):
+        return "c_generated"
+    s = (r.get("source") or "").lower()
+    return "a_live_or_founder" if (s.startswith("2026-") or s.startswith("founder")) else "b_authored"
+
+
 def population():
     """[{key, q, src, want, kind}] with provenance. Hold-out messages dropped (counted)."""
     pop, seen = [], set()
 
-    def add(src, q, want, kind="", rid=""):
+    def add(src, q, want, kind="", rid="", origin=""):
         k = norm(q)
         if k and k not in seen:
             seen.add(k)
-            pop.append({"key": k, "q": q, "src": src, "want": want, "kind": kind, "id": rid})
+            pop.append({"key": k, "q": q, "src": src, "want": want, "kind": kind, "id": rid, "origin": origin})
     for f in ("eval_questions_001.jsonl", "eval_questions_002_additions.jsonl", "eval_questions_003.jsonl"):
         for l in open(os.path.join(REPO, "eval", "accuracy_gate", f), encoding="utf-8"):
             if l.strip():
                 r = json.loads(l)
-                add("gate", r["question_sw"], "refuse_or_abstain" if r.get("answer_type") == "out_of_corpus_refusal" else "answer", r.get("subdomain", ""), r["id"])
+                add("gate", r["question_sw"], "refuse_or_abstain" if r.get("answer_type") == "out_of_corpus_refusal" else "answer", r.get("subdomain", ""), r["id"], "b_authored")
     for l in open(os.path.join(REPO, "eval", "conversation", "suite_2026_12_02.jsonl"), encoding="utf-8"):
         if l.strip():
             r = json.loads(l)
             t = r["turns"][0]
             e = t["expect"]
             want = "answer" if e.startswith("ANSWER") else ("refuse_or_abstain" if e.startswith("OUT_OF_SCOPE") else "other")
-            add("suite", t["u"], want, r["cls"], r["id"])
+            add("suite", t["u"], want, r["cls"], r["id"], origin_of_suite(r))
+    # REAL messages typed into the live product by the founder's declared TEST senders (snapshot taken and LABELLED before any arm ran; texts only, no sender, no time of day; messages from any non-test number
+    # were not taken). Origin (a): real / live.
+    for i, l in enumerate(open(os.path.join(REPO, "eval", "conversation", "live_questions_snapshot_2026_12_04.jsonl"), encoding="utf-8")):
+        if l.strip():
+            r = json.loads(l)
+            add("live", r["q"], r["want"], "live_transcript", f"live_{i:02d}", "a_live_or_founder")
     for l in open(os.path.join(REPO, "eval", "conversation", "probes_2c_2026_12_04.jsonl"), encoding="utf-8"):
         if l.strip():
             r = json.loads(l)
-            add("probe", r["q"], r["want"], r["kind"], r["id"])
+            add("probe", r["q"], r["want"], r["kind"], r["id"], "b_authored")
     ho = holdout_messages()
     dropped = [p for p in pop if p["key"] in ho]
     return [p for p in pop if p["key"] not in ho], len(dropped)
@@ -219,28 +234,178 @@ def looks_refusal(reply):
     return any(p in r for p in phrases)
 
 
+HANDREAD = os.path.join(RES, "measure_2c_handread_2026_12_04.json")
+ORIGINS = ("a_live_or_founder", "b_authored", "c_generated")
+
+
 def report():
+    """Per ORIGIN (the founder's split: (a) real/live + founder-written, (b) authored, (c) generated variants) and per ARM: n, abstentions, over-abstentions (want=answer but abstained), correct abstentions,
+    rows turned abstain->answer, and WRONG answers among them (from the hand-read verdicts in HANDREAD: key -> right|wrong|acceptable; a converted row with no verdict is counted `unread`, never as right)."""
     art, v1 = load(ARMS, None), load(V1, {})
+    hand = load(HANDREAD, {}).get("verdicts", {})              # key -> right | wrong | acceptable: the FINAL verdict (the blind reader's; mine only where it said unsure)
     arms, pop = art["arms"], art["pop"]
     base = arms["baseline"]
+    out = {"dropped_holdout": art["dropped_holdout"], "n": art["n"], "per_origin": {}}
     print(f"dropped hold-out messages: {art['dropped_holdout']} | population {art['n']} | frames present {len(base)}")
-    print(f"{'arm':14} {'abstain':>8} {'over-abst':>9} {'correct-abst':>12} {'became-answer':>13} {'oos->answered(proxy wrong)':>26}")
-    for name, a in arms.items():
-        ab = [k for k, r in a.items() if r["action"] in ABSTAIN]
-        over = [k for k in ab if pop[k]["want"] == "answer"]
-        corr = [k for k in ab if pop[k]["want"] == "refuse_or_abstain"]
-        became = [k for k, r in a.items() if base[k]["action"] in ABSTAIN and r["action"] == "answer"]
-        oos_ans = [k for k in became if pop[k]["want"] == "refuse_or_abstain" and not looks_refusal((v1.get(k) or {}).get("reply"))]
-        print(f"{name:14} {len(ab):8} {len(over):9} {len(corr):12} {len(became):13} {len(oos_ans):26}")
+    for o in ORIGINS:
+        keys = [k for k in base if pop[k]["origin"] == o]
+        by = {w: sum(1 for k in keys if pop[k]["want"] == w) for w in ("answer", "refuse_or_abstain", "other")}
+        print(f"\n== ORIGIN {o}: n={len(keys)}  want answer={by['answer']} refuse={by['refuse_or_abstain']} other={by['other']}")
+        print(f"{'arm':14} {'abstain':>8} {'over-abst':>9} {'corr-abst':>9} {'became-ans':>10} {'wrong':>6} {'right/ok':>8} {'unread':>7}")
+        out["per_origin"][o] = {"n": len(keys), "want": by, "arms": {}}
+        for name, a in arms.items():
+            ab = [k for k in keys if a[k]["action"] in ABSTAIN]
+            over = [k for k in ab if pop[k]["want"] == "answer"]
+            corr = [k for k in ab if pop[k]["want"] == "refuse_or_abstain"]
+            became = [k for k in keys if base[k]["action"] in ABSTAIN and a[k]["action"] == "answer"]
+            wrong = [k for k in became if hand.get(k) == "wrong"]
+            okk = [k for k in became if hand.get(k) in ("right", "acceptable")]
+            unread = [k for k in became if k not in hand]
+            out["per_origin"][o]["arms"][name] = {"abstain": len(ab), "over_abstain": len(over), "correct_abstain": len(corr), "became_answer": len(became), "wrong": len(wrong), "right_or_ok": len(okk), "unread": len(unread)}
+            print(f"{name:14} {len(ab):8} {len(over):9} {len(corr):9} {len(became):10} {len(wrong):6} {len(okk):8} {len(unread):7}")
+    save(os.path.join(RES, "measure_2c_report_2026_12_04.json"), out)
     print("\nCHANGED ROWS (abstain -> answer) with the v1 reply, for the hand read:")
+    seen = set()
     for name, a in arms.items():
         if name == "baseline":
             continue
         for k, r in a.items():
             if base[k]["action"] in ABSTAIN and r["action"] == "answer":
                 p = pop[k]
-                print(f"[{name}] {p['src']}:{p['id']} want={p['want']} kind={p['kind']} why={r['why']}\n   Q: {p['q'][:150]}\n   v1: {((v1.get(k) or {}).get('reply') or '')[:260]}")
+                tag = "" if k not in seen else " (repeat)"
+                seen.add(k)
+                if tag:
+                    print(f"[{name}] {p['id']} (repeat of an earlier row)")
+                    continue
+                print(f"[{name}] {p['origin']} {p['src']}:{p['id']} want={p['want']} kind={p['kind']} why={r['why']} verdict={hand.get(k, 'UNREAD')}\n   Q: {p['q'][:150]}\n   v1: {((v1.get(k) or {}).get('reply') or '')[:280]}")
+
+
+BLIND_IN = os.path.join(RES, "measure_2c_blind_input_2026_12_04.jsonl")
+BLIND_MAP = os.path.join(RES, "measure_2c_blind_map_2026_12_04.json")
+
+
+def gold_of(p):
+    """The gate row's gold answer (the only source that has one), else ''. The blind reader sees it; it never sees arm, origin, id or source."""
+    if p["src"] != "gate":
+        return ""
+    for f in ("eval_questions_001.jsonl", "eval_questions_002_additions.jsonl", "eval_questions_003.jsonl"):
+        for l in open(os.path.join(REPO, "eval", "accuracy_gate", f), encoding="utf-8"):
+            if l.strip():
+                r = json.loads(l)
+                if r["id"] == p["id"]:
+                    return r.get("correct_answer_sw", "")
+    return ""
+
+
+def phase_blind():
+    """Export every converted row (abstain -> answer in ANY arm) SHUFFLED (seeded) with no arm name, origin, id or source: what a blind reader needs and nothing that says which option produced it."""
+    import random
+    art, v1 = load(ARMS, None), load(V1, {})
+    base = art["arms"]["baseline"]
+    keys = sorted({k for n, a in art["arms"].items() if n != "baseline" for k, r in a.items() if base[k]["action"] in ABSTAIN and r["action"] == "answer"})
+    random.Random(20261204).shuffle(keys)
+    rows, mp = [], {}
+    for i, k in enumerate(keys):
+        p = art["pop"][k]
+        bid = f"r{i + 1:03d}"
+        exp = {"answer": "the system should ANSWER this", "refuse_or_abstain": "the system should DECLINE (out of scope / not covered)"}.get(p["want"], "no expectation recorded")
+        rows.append({"id": bid, "question": p["q"], "expected": exp, "gold_answer": gold_of(p), "reply": (v1.get(k) or {}).get("reply") or ""})
+        mp[bid] = k
+    with open(BLIND_IN, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    save(BLIND_MAP, mp)
+    print(f"blind input: {len(rows)} rows -> {BLIND_IN}")
+
+
+def phase_ingest():
+    """python measure_2c ingest <blind_verdicts.json> [my_verdicts.json]: blind verdicts {rid: right|wrong|acceptable|unsure}; mine {rid: right|wrong|acceptable} used ONLY for rows the blind reader called unsure."""
+    mp = load(BLIND_MAP, {})
+    blind = json.load(open(sys.argv[2], encoding="utf-8"))
+    mine = json.load(open(sys.argv[3], encoding="utf-8")) if len(sys.argv) > 3 else {}
+    verdicts, by, unresolved = {}, {}, []
+    for rid, key in mp.items():
+        v = blind.get(rid)
+        if v in ("right", "wrong", "acceptable"):
+            verdicts[key], by[key] = v, "blind"
+        elif v == "unsure" and mine.get(rid) in ("right", "wrong", "acceptable"):
+            verdicts[key], by[key] = mine[rid], "claude (blind reader said unsure)"
+        else:
+            unresolved.append(rid)
+    save(HANDREAD, {"verdicts": verdicts, "by": by, "blind_raw": blind, "unresolved": unresolved})
+    print(f"verdicts: {len(verdicts)} ({sum(1 for b in by.values() if b == 'blind')} blind, {sum(1 for b in by.values() if b != 'blind')} mine) | unresolved: {unresolved}")
+
+
+def decide():
+    """THE DECISION RULE (founder, 2026-12-04), executed, with its path printed:
+      0 a candidate must convert >= 1 over-abstention into a right/acceptable answer, else it is no better than the baseline;
+      1 SOURCE (a) first: if the candidate arms differ on (a) in (wrong, abstentions), A wins only if (wrong, abstentions) on (a) <= every B arm's, else the best B is the candidate;
+      2 if (a) is NOT informative: decide on (b)+(c) COMBINED, lowest (weighted wrong, abstentions) wins, where a wrong answer on an OUT-OF-SCOPE message counts DOUBLE;
+      3 a tie that remains -> SHIP NEITHER and keep the baseline ("a change with no measured gain is not worth the risk")."""
+    art = load(ARMS, None)
+    hand = load(HANDREAD, {}).get("verdicts", {})
+    arms, pop = art["arms"], art["pop"]
+    base = arms["baseline"]
+    cand_all = [n for n in arms if n != "baseline"]
+
+    def stats(name, origins):
+        keys = [k for k in base if pop[k]["origin"] in origins]
+        a = arms[name]
+        became = [k for k in keys if base[k]["action"] in ABSTAIN and a[k]["action"] == "answer"]
+        wrong = [k for k in became if hand.get(k) == "wrong"]
+        w = sum(2 if pop[k]["want"] == "refuse_or_abstain" else 1 for k in wrong)
+        gain = sum(1 for k in became if hand.get(k) in ("right", "acceptable") and pop[k]["want"] == "answer")
+        unread = [k for k in became if k not in hand]
+        ab = sum(1 for k in keys if a[k]["action"] in ABSTAIN)
+        return {"wrong": len(wrong), "weighted_wrong": w, "abstain": ab, "gain": gain, "unread": len(unread)}
+    path = []
+    allo = ("a_live_or_founder", "b_authored", "c_generated")
+    tot = {n: stats(n, allo) for n in cand_all}
+    if any(v["unread"] for v in tot.values()):
+        print("DECISION NOT POSSIBLE: converted rows are still unread")
+        return None
+    # STEP 0 FIRST: an arm that converts no over-abstention into a right answer IS the baseline; it is not a candidate and must not be ranked (a first draft ranked it and manufactured a false tie)
+    cand = [n for n in cand_all if tot[n]["gain"] >= 1]
+    path.append("step 0 candidates (gain >= 1): " + (", ".join(cand) if cand else "NONE") + "; no gain: " + (", ".join(n for n in cand_all if n not in cand) or "-"))
+    if not cand:
+        for line in path:
+            print(line)
+        print("DECISION: SHIP NEITHER (keep the baseline)")
+        save(os.path.join(RES, "measure_2c_decision_2026_12_04.json"), {"path": path, "winner": None, "totals": tot})
+        return None
+    sa = {n: stats(n, ("a_live_or_founder",)) for n in cand}
+    informative = len({(v["wrong"], v["abstain"]) for v in sa.values()}) > 1
+    path.append(f"(a) informative: {informative}  " + "; ".join(f"{n}=(wrong {v['wrong']}, abst {v['abstain']})" for n, v in sa.items()))
+    if informative:
+        bs = [n for n in cand if n.startswith("B_")]
+        if "A_typo_list" not in cand:
+            winner = min(bs, key=lambda n: (sa[n]["wrong"], sa[n]["abstain"])) if bs else None
+            path.append(f"step 1 on (a): A has no gain -> candidate {winner}")
+        elif not bs:
+            winner = "A_typo_list"
+            path.append("step 1 on (a): no B arm has gain -> candidate A_typo_list")
+        else:
+            best_b = min(bs, key=lambda n: (sa[n]["wrong"], sa[n]["abstain"]))
+            a_ok = (sa["A_typo_list"]["wrong"], sa["A_typo_list"]["abstain"]) <= (sa[best_b]["wrong"], sa[best_b]["abstain"])
+            winner = "A_typo_list" if a_ok else best_b
+            path.append(f"step 1 on (a): A {'is at least as good as' if a_ok else 'is WORSE than'} the best B ({best_b}) -> candidate {winner}")
+    else:
+        bc = {n: stats(n, ("b_authored", "c_generated")) for n in cand}
+        ranked = sorted(cand, key=lambda n: (bc[n]["weighted_wrong"], bc[n]["abstain"]))
+        path.append("step 2 on (b)+(c), OOS wrong counts double: " + "; ".join(f"{n}=(w{bc[n]['weighted_wrong']}, abst {bc[n]['abstain']})" for n in ranked))
+        top = (bc[ranked[0]]["weighted_wrong"], bc[ranked[0]]["abstain"])
+        tied = [n for n in ranked if (bc[n]["weighted_wrong"], bc[n]["abstain"]) == top]
+        if len(tied) > 1:
+            path.append(f"step 3: still tied ({', '.join(tied)}) -> SHIP NEITHER")
+            winner = None
+        else:
+            winner = ranked[0]
+    for line in path:
+        print(line)
+    print("DECISION:", winner or "SHIP NEITHER (keep the baseline)")
+    save(os.path.join(RES, "measure_2c_decision_2026_12_04.json"), {"path": path, "winner": winner, "totals": tot})
+    return winner
 
 
 if __name__ == "__main__":
-    {"frames": phase_frames, "arms": phase_arms, "v1": phase_v1, "report": report}[sys.argv[1]]()
+    {"frames": phase_frames, "arms": phase_arms, "v1": phase_v1, "blind": phase_blind, "ingest": phase_ingest, "report": report, "decide": decide}[sys.argv[1]]()

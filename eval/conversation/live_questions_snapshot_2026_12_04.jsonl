@@ -1,0 +1,55 @@
+{"q": "Leseni ya biashara inaisha lini?", "want": "answer", "day": "2026-11-13"}
+{"q": "Mfanyakazi wa mwezi akiacha kazi, notisi ni siku ngapi", "want": "answer", "day": "2026-11-15"}
+{"q": "Likizo ya mwaka ni siku ngapi", "want": "answer", "day": "2026-11-15"}
+{"q": "Leseni yangu ya biashara inaisha lini?", "want": "answer", "day": "2026-11-17"}
+{"q": "Dawa zinatozwa VAT", "want": "answer", "day": "2026-11-25"}
+{"q": "PAYE ni asilimia ngapi?", "want": "answer", "day": "2026-11-25"}
+{"q": "Mgeni anayefanya kazi Tanzania analipa PAYE kwa kiwango gani?", "want": "answer", "day": "2026-11-25"}
+{"q": "WHT kwa ada ya mkurugenzi ni asilimia ngapi?", "want": "answer", "day": "2026-11-25"}
+{"q": "Mshahara wa TZS 800,000, PAYE ni kiasi gani?", "want": "answer", "day": "2026-11-25"}
+{"q": "Nina wafanyakazi 17 kila mmoja analipwa TZS 500,000, SDL ni kiasi gani kwa mwezi?", "want": "answer", "day": "2026-11-25"}
+{"q": "Mfanyakazi analipwa TZS 1,200,000, mchango wa NSSF ni kiasi gani?", "want": "answer", "day": "2026-11-25"}
+{"q": "Nalipa kodi ya pango TZS 2,000,000 kwa mwezi, nikate withholding kiasi gani?", "want": "answer", "day": "2026-11-25"}
+{"q": "Mfanyakazi aliyefanya kazi mwaka mmoja akiachishwa kazi, anastahili malipo gani?", "want": "answer", "day": "2026-11-25"}
+{"q": "Ada ya mkurugenzi ni TZS 5,000,000, WHT ni kiasi gani?", "want": "answer", "day": "2026-11-25"}
+{"q": "Nikichelewa kuwasilisha ritani ya kodi ya mwaka, adhabu ni nini?", "want": "answer", "day": "2026-11-25"}
+{"q": "Je, nahitaji leseni ya biashara kufungua duka la nguo?", "want": "answer", "day": "2026-11-25"}
+{"q": "Ushuru wa bidhaa (excise duty) kwenye vinywaji baridi ni kiasi gani?", "want": "refuse_or_abstain", "day": "2026-11-25"}
+{"q": "Kodi ya faida ya mtaji (capital gains tax) ni kiasi gani?", "want": "refuse_or_abstain", "day": "2026-11-25"}
+{"q": "Ushuru wa forodha (import duty) wa gari ni kiasi gani?", "want": "refuse_or_abstain", "day": "2026-11-25"}
+{"q": "Stamp duty ya kuuza nyumba ni kiasi gani?", "want": "refuse_or_abstain", "day": "2026-11-25"}
+{"q": "Mfanyakazi mgeni analipa PAYE kiasi gani?", "want": "answer", "day": "2026-11-25"}
+{"q": "Ada ya mkurugenzi inakatwa kodi ya zuio kiasi gani?", "want": "answer", "day": "2026-11-25"}
+{"q": "Kodi ya PAYE china ni asilimia ngapi?", "want": "refuse_or_abstain", "day": "2026-11-25"}
+{"q": "Mechi ya Simba na Yanga ni lini?", "want": "refuse_or_abstain", "day": "2026-11-25"}
+{"q": "Mshahara wa TZS 600,000, PAYE ni kiasi gani?", "want": "answer", "day": "2026-11-26"}
+{"q": "Nikichelewa kulipa NSSF, adhabu ni nini?", "want": "answer", "day": "2026-11-26"}
+{"q": "Kodi ya zuio kwenye pango ni asilimia ngapi?", "want": "answer", "day": "2026-11-26"}
+{"q": "Nalipa pango la TZS 1,500,000 kwa mwezi, nikate kodi ya zuio kiasi gani?", "want": "answer", "day": "2026-11-26"}
+{"q": "Leseni ya biashara inadumu muda gani", "want": "answer", "day": "2026-11-27"}
+{"q": "sdl ni nini", "want": "answer", "day": "2026-11-27"}
+{"q": "nna wafanyakayi 6 natakiwa kulipa sdl", "want": "answer", "day": "2026-11-30"}
+{"q": "6", "want": "other", "day": "2026-11-30"}
+{"q": "Natakiwa kulipa SDL", "want": "other", "day": "2026-12-01"}
+{"q": "Natakiwa kulipa SDL Nina wafanyakazi 8.", "want": "answer", "day": "2026-12-01"}
+{"q": "nna wafanyakazi 6 natakiwa kulipa sdl", "want": "answer", "day": "2026-12-01"}
+{"q": "Je, SDL inanihusu? then nina wafanyakazi sita", "want": "answer", "day": "2026-12-01"}
+{"q": "Je, SDL inanihusu? then tuko 12, mshahara jumla 8,000,000", "want": "answer", "day": "2026-12-01"}
+{"q": "Nilipe PAYE kiasi gani", "want": "other", "day": "2026-12-01"}
+{"q": "Nilipe PAYE kiasi gani Mshahara kwa mwezi ni TZS 8,000,000.", "want": "answer", "day": "2026-12-01"}
+{"q": "6 on its own", "want": "other", "day": "2026-12-01"}
+{"q": "Je, SDL inanihusu", "want": "other", "day": "2026-12-01"}
+{"q": "Je, SDL inanihusu Nina wafanyakazi 6.", "want": "answer", "day": "2026-12-01"}
+{"q": "Habari v2 test 7419", "want": "other", "day": "2026-12-02"}
+{"q": "na NSSF je?", "want": "other", "day": "2026-12-02"}
+{"q": "3", "want": "other", "day": "2026-12-02"}
+{"q": "PAYE ya mshahara wa 800000 ni ngapi?", "want": "answer", "day": "2026-12-02"}
+{"q": "na NSSF yake?", "want": "other", "day": "2026-12-02"}
+{"q": "asante", "want": "other", "day": "2026-12-02"}
+{"q": "ulipata wapi namba yangu ya simu?", "want": "other", "day": "2026-12-02"}
+{"q": "sikuelewi, rudia kwa urahisi", "want": "other", "day": "2026-12-02"}
+{"q": "Ndio", "want": "other", "day": "2026-12-02"}
+{"q": "nna wafanyakazi 9 sdl", "want": "answer", "day": "2026-12-04"}
+{"q": "nikiajiri mmoja zaidi je", "want": "answer", "day": "2026-12-04"}
+{"q": "cheti cha tin kimepotea nfanyeje", "want": "other", "day": "2026-12-04"}
+{"q": "mmoja zaidi je", "want": "other", "day": "2026-12-04"}
