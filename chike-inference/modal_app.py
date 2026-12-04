@@ -681,9 +681,12 @@ class ChikeModel:
                 return orch.guard_text(q, text, facts)
 
         # THE PHRASE STEP (founder, 2026-12-02) runs ONLY when the CALLER asks (`phrase=True`: the handler passes it for senders on CORE_V2_PHRASE_SENDERS and nobody else) or the legacy env flag is on.
-        out = v2pipe.handle(message, session, core=ModalCore(), answerer=_Answerer(), now=_t.time(),
+        core_client = ModalCore()
+        out = v2pipe.handle(message, session, core=core_client, answerer=_Answerer(), now=_t.time(),
                             phrase_enabled=bool(phrase) or os.environ.get('CORE_V2_PHRASE', '0') == '1', phrase_min_score=phrase_min_score,
                             select_enabled=bool(select), covers_enabled=bool(covers))
+        # WHICH CODE ANSWERED (founder, 2026-12-04): the builds of the two apps that ran this turn (the handler adds its own on the row). core is None when no core call was made.
+        out["served_by"] = {"inference": os.environ.get("CHIKE_BUILD", "dev"), "core": core_client.last_build}
         print(f"[chike/v2] path={out.get('path')} action={out.get('action')} fallback={out.get('fallback_v1', False)} policy={(out.get('v2') or {}).get('policy')}")
         return out
 

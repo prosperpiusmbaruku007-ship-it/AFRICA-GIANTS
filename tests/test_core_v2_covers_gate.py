@@ -143,3 +143,33 @@ def test_a_plain_fact_answer_is_still_gated_positive_control():
     # without this the tests above would pass if the gate were simply deleted
     r = run(core_for(flat((), covers=False)), ScoredAns([(SW, 0.93)]))
     assert _gate_ran(r) and r["path"] == "fact:v2:covers:unsure"
+
+
+# ---- 2026-12-04, second phone failure (11:22): the founder's phone is ALSO on the PHRASE list, and the PHRASE step had the same defect. Every step must be outcome-gated, each with a REFUSING judge ----
+
+def _refusing_core(mode, text, frame):
+    from test_core_v2_phrase import PhraseCore
+    if mode == "phrase":
+        return PhraseCore({text: frame}, reply={"covers": False, "answer": "", "authority": "tra"})
+    return SelectCore({text: frame}, reply=flat((), covers=False))
+
+
+import pytest  # noqa: E402
+
+
+@pytest.mark.parametrize("mode", ["phrase", "select", "covers"])
+def test_R45_phone_message_reaches_the_engine_under_every_step_with_a_refusing_judge(mode):
+    text = "nna wafanyakazi 9 sdl"
+    core = _refusing_core(mode, text, fr("sdl", "applicability", slots={"employee_count": 9}))
+    flags = {"phrase": dict(phrase_enabled=True), "select": dict(select_enabled=True), "covers": dict(covers_enabled=True)}[mode]
+    r = P.handle(text, None, core=core, answerer=ScoredAns([(SW, 0.93)]), now=NOW, phrase_min_score=0.8, **flags)
+    assert r["path"] == "engine:sdl" and r["reply"].startswith("Hapana") and "wafanyakazi 9" in r["reply"], (mode, r["path"], r["reply"])
+    assert (r.get("v2") or {}).get("phrase") is None, "the step never ran: the final answer was an engine's"
+
+
+@pytest.mark.parametrize("mode", ["phrase", "select"])
+def test_a_plain_fact_question_is_still_judged_by_the_phrase_and_select_steps_positive_control(mode):
+    core = _refusing_core(mode, Q, fr("business_registration", "rate"))
+    flags = {"phrase": dict(phrase_enabled=True), "select": dict(select_enabled=True)}[mode]
+    r = P.handle(Q, None, core=core, answerer=ScoredAns([(SW, 0.93)]), now=NOW, phrase_min_score=0.8, **flags)
+    assert r["path"].endswith(":unsure") and r["reply"].startswith("Sina uhakika na hilo"), (mode, r["path"])

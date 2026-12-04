@@ -17,6 +17,7 @@ class ModalCore:
         self.timeout_s = DEFAULT_TIMEOUT_S if timeout_s is None else timeout_s
         self._inst = None
         self.last_latency_s = None
+        self.last_build = None                   # the chike-core build that produced the last result (None when the core predates the stamp)
 
     def _instance(self):
         if self._inst is None:
@@ -29,6 +30,7 @@ class ModalCore:
         fc = self._instance().generate.spawn(messages, schema, max_tokens)
         out = fc.get(timeout=self.timeout_s)
         self.last_latency_s = round(time.time() - t0, 3)
+        self.last_build = out.get("build") if isinstance(out, dict) else None
         return out["text"]
 
     def understand(self, messages, schema):

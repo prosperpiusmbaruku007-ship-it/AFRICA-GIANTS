@@ -52,9 +52,9 @@ def test_the_reply_is_the_selected_facts_own_text_plus_the_deterministic_authori
     ans = ScoredAns([(SW, 0.93), (OTHER, 0.55)])
     core = core_for()
     r = go(core, ans)
-    assert r["path"] == "fact:v2:select" and ans.questions == [], "v1 never sees it"
+    assert r["path"] == "fact:v2:select" and len(ans.questions) == 1 and "MODEL SENTENCE" not in r["reply"], "2026-12-04: v1 answers once first (outcome-based gating); its text is discarded"
     assert r["reply"] == SW_BODY + "\nThibitisha na BRELA (brela.go.tz)."
-    assert r["model_calls"] == 2 and r["v2"]["phrase"]["why"] == "picked" and r["v2"]["phrase"]["picks"] == [1]
+    assert r["model_calls"] == 3 and r["v2"]["phrase"]["why"] == "picked" and r["v2"]["phrase"]["picks"] == [1]
     assert r["facts"] == [SW, OTHER], "the reviewer sees what retrieval SERVED"
 
 
@@ -85,7 +85,7 @@ def test_an_english_key_row_is_not_sent_and_the_cost_is_counted():
     r = go(core_for(), ScoredAns([(ENG, 0.93)]))
     assert r["reply"].startswith("Sina uhakika na hilo; thibitisha na ") and r["path"] == "fact:v2:select:unsure"
     d = r["v2"]["phrase"]
-    assert d["why"] == "picked_english_row" and d["english_pick"] is True and r["model_calls"] == 2, "counted, so the case for Swahili renderings can be priced"
+    assert d["why"] == "picked_english_row" and d["english_pick"] is True and r["model_calls"] == 3, "(understanding + the discarded v1 answer + the pick) counted, so the case for Swahili renderings can be priced"
 
 
 def test_a_mixed_pick_sends_only_the_user_facing_row():
@@ -103,7 +103,7 @@ def test_none_is_the_unsure_reply_never_a_guess(name, core_kw, scored, why, call
     core = core_for(**core_kw)
     r = go(core, ScoredAns(scored))
     assert r["reply"].startswith("Sina uhakika na hilo; thibitisha na BRELA (brela.go.tz).") and r["path"] == "fact:v2:select:unsure" and r["v2"]["phrase"]["why"] == why, name
-    assert r["model_calls"] == calls and core.phrase_json_calls == (0 if why == "below_floor" else 1)
+    assert r["model_calls"] == calls + 1 and core.phrase_json_calls == (0 if why == "below_floor" else 1)
 
 
 @pytest.mark.parametrize("reply,why", [

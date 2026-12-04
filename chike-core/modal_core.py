@@ -92,7 +92,8 @@ class _Core:
         dt = time.time() - t0
         o = out.outputs[0]
         return {"text": o.text, "finish": o.finish_reason, "latency_s": round(dt, 3),
-                "usage": {"prompt": len(out.prompt_token_ids), "completion": len(o.token_ids)}, "model": self.MODEL_ID}
+                "usage": {"prompt": len(out.prompt_token_ids), "completion": len(o.token_ids)}, "model": self.MODEL_ID,
+                "build": os.environ.get("CHIKE_BUILD")}      # which code answered (founder, 2026-12-04): stamped on every result, kept on the stored row
 
     @modal.method()
     def generate_batch(self, jobs):

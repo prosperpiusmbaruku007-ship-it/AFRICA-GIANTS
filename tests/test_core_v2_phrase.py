@@ -67,8 +67,8 @@ def test_a_covered_question_is_phrased_from_the_facts_and_v1_never_sees_it():
     ans = ScoredAns([(FACT, 0.91), (OTHER, 0.55)])
     r = go(core_for(), ans)
     assert r["reply"] == "Ada ya kila mwaka ni TZS 22,000.\nThibitisha na BRELA (brela.go.tz)." and r["path"] == "fact:v2"
-    assert ans.questions == [], "the v1 8B answer must not have been generated"
-    assert r["model_calls"] == 2 and r["guards"] == [] and r["v2"]["phrase"]["why"] == "phrased"
+    assert len(ans.questions) == 1 and "MODEL SENTENCE" not in r["reply"], "2026-12-04: v1 answers once BEFORE the step (outcome-based gating) and its text is discarded, never sent"
+    assert r["model_calls"] == 3 and r["guards"] == [] and r["v2"]["phrase"]["why"] == "phrased"   # understanding + the discarded v1 answer + the phrase call
     assert r["facts"] == [FACT, OTHER], "the reviewer card shows what retrieval SERVED"
 
 
@@ -113,15 +113,15 @@ def test_below_the_floor_it_says_sina_uhakika_with_NO_model_call_and_no_v1_answe
     core, ans = core_for(), ScoredAns([(FACT, 0.55), (OTHER, 0.50)])
     r = go(core, ans)
     assert r["reply"] == "Sina uhakika na hilo; thibitisha na BRELA (brela.go.tz)." and r["path"] == "fact:v2:unsure"
-    assert core.phrase_json_calls == 0 and ans.questions == [], "no phrase call and no v1 answer"
-    assert r["model_calls"] == 1 and r["v2"]["phrase"]["why"] == "below_floor" and r["facts"] == [FACT, OTHER]
+    assert core.phrase_json_calls == 0 and len(ans.questions) == 1 and "MODEL SENTENCE" not in r["reply"], "no phrase call; v1's text is discarded"
+    assert r["model_calls"] == 2 and r["v2"]["phrase"]["why"] == "below_floor" and r["facts"] == [FACT, OTHER]
 
 
 def test_when_the_model_says_the_facts_do_not_cover_it_the_answer_it_wrote_is_discarded():
     core, ans = core_for({"covers": False, "answer": "Ada ni TZS 99,999 (nadhani).", "authority": "tra"}), ScoredAns([(FACT, 0.91)])
     r = go(core, ans)
-    assert r["reply"] == "Sina uhakika na hilo; thibitisha na BRELA (brela.go.tz)." and "99,999" not in r["reply"] and ans.questions == []
-    assert r["v2"]["phrase"]["why"] == "model_says_not_covered" and r["model_calls"] == 2
+    assert r["reply"] == "Sina uhakika na hilo; thibitisha na BRELA (brela.go.tz)." and "99,999" not in r["reply"] and len(ans.questions) == 1 and "MODEL SENTENCE" not in r["reply"]
+    assert r["v2"]["phrase"]["why"] == "model_says_not_covered" and r["model_calls"] == 3
 
 
 def test_the_unsure_authority_is_chosen_by_code_not_by_the_model():

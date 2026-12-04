@@ -501,6 +501,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
             captured["path"] = result.get("path")
             captured["frame"] = result.get("frame")                    # v2: what Chike understood (shown on the reviewer card); None on v1
             captured["v2"] = result.get("v2")
+            captured["served_by"] = result.get("served_by")
             captured["model_calls"] = result.get("model_calls")      # None when absent: NOT eligible for auto-send
             g = result.get("guards")
             captured["guards"] = list(g) if isinstance(g, (list, tuple)) else None
@@ -609,7 +610,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
             print(f"[outbox] instant enqueue failed ({type(e).__name__})")
     row["slot_completed"] = _completed["kind"]                          # 'count' | 'amount' | None: the kind only, never the text
     row["slot_cleared"] = _completed["cleared"]
-    row["core_v2"] = {"on": _v2_on, "covers_gate": _covers_on, "fallback_to_v1": captured.get("v2_fallback"), "policy": (captured.get("v2") or {}).get("policy"),
+    row["core_v2"] = {"on": _v2_on, "covers_gate": _covers_on, "phrase_on": _phrase_on, "served_by": {**(captured.get("served_by") or {}), "whatsapp": BUILD}, "fallback_to_v1": captured.get("v2_fallback"), "policy": (captured.get("v2") or {}).get("policy"),
                       "pending_used": (captured.get("v2") or {}).get("pending_used"), "violations": (captured.get("v2") or {}).get("violations")}    # no text, no figures: what v2 DID
     if not retry_of and not _v2_on and not row.get("fallback") and row.get("error_class") is None:
         try:                                                              # a clarification we just asked may be answered by the next message (30 min)
