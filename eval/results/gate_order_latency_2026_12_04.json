@@ -1,0 +1,273 @@
+{
+ "understand|cheti cha tin kimepotea nfanyeje": [
+  {
+   "s": 6.33,
+   "out": ""
+  },
+  {
+   "s": 6.165,
+   "out": ""
+  },
+  {
+   "s": 5.88,
+   "out": ""
+  }
+ ],
+ "gate|cheti cha tin kimepotea nfanyeje": [
+  {
+   "s": 2.103,
+   "out": ""
+  },
+  {
+   "s": 1.818,
+   "out": ""
+  },
+  {
+   "s": 1.732,
+   "out": ""
+  }
+ ],
+ "v1|cheti cha tin kimepotea nfanyeje": [
+  {
+   "s": 3.922,
+   "out": "fact"
+  },
+  {
+   "s": 5.163,
+   "out": "fact"
+  },
+  {
+   "s": 4.27,
+   "out": "fact"
+  }
+ ],
+ "new_end_to_end|cheti cha tin kimepotea nfanyeje": [
+  {
+   "s": 11.315,
+   "out": "fact:v2:covers:unsure"
+  },
+  {
+   "s": 13.029,
+   "out": "fact:v2:covers:unsure"
+  },
+  {
+   "s": 12.489,
+   "out": "fact:v2:covers:unsure"
+  }
+ ],
+ "understand|nimepoteza risiti ya EFD nifanyeje": [
+  {
+   "s": 19.877,
+   "out": ""
+  },
+  {
+   "s": 5.342,
+   "out": ""
+  },
+  {
+   "s": 5.918,
+   "out": ""
+  }
+ ],
+ "gate|nimepoteza risiti ya EFD nifanyeje": [
+  {
+   "s": 1.711,
+   "out": ""
+  },
+  {
+   "s": 1.74,
+   "out": ""
+  },
+  {
+   "s": 2.125,
+   "out": ""
+  }
+ ],
+ "v1|nimepoteza risiti ya EFD nifanyeje": [
+  {
+   "s": 5.864,
+   "out": "fact"
+  },
+  {
+   "s": 5.41,
+   "out": "fact"
+  },
+  {
+   "s": 5.43,
+   "out": "fact"
+  }
+ ],
+ "new_end_to_end|nimepoteza risiti ya EFD nifanyeje": [
+  {
+   "s": 11.056,
+   "out": "fact"
+  },
+  {
+   "s": 10.75,
+   "out": "fact"
+  },
+  {
+   "s": 10.854,
+   "out": "fact"
+  }
+ ],
+ "understand|mashine yangu ya EFD imeharibika nifanyeje": [
+  {
+   "s": 8.871,
+   "out": ""
+  },
+  {
+   "s": 6.183,
+   "out": ""
+  },
+  {
+   "s": 8.168,
+   "out": ""
+  }
+ ],
+ "gate|mashine yangu ya EFD imeharibika nifanyeje": [
+  {
+   "s": 2.95,
+   "out": ""
+  },
+  {
+   "s": 3.93,
+   "out": ""
+  },
+  {
+   "s": 2.25,
+   "out": ""
+  }
+ ],
+ "v1|mashine yangu ya EFD imeharibika nifanyeje": [
+  {
+   "s": 10.729,
+   "out": "fact"
+  },
+  {
+   "s": 12.675,
+   "out": "fact"
+  },
+  {
+   "s": 10.449,
+   "out": "fact"
+  }
+ ],
+ "new_end_to_end|mashine yangu ya EFD imeharibika nifanyeje": [
+  {
+   "s": 14.623,
+   "out": "fact"
+  },
+  {
+   "s": 14.545,
+   "out": "fact"
+  },
+  {
+   "s": 16.104,
+   "out": "fact"
+  }
+ ],
+ "understand|nimepoteza cheti cha usajili wa biashara nifanyeje": [
+  {
+   "s": 9.717,
+   "out": ""
+  },
+  {
+   "s": 6.879,
+   "out": ""
+  },
+  {
+   "s": 7.159,
+   "out": ""
+  }
+ ],
+ "gate|nimepoteza cheti cha usajili wa biashara nifanyeje": [
+  {
+   "s": 1.979,
+   "out": ""
+  },
+  {
+   "s": 1.596,
+   "out": ""
+  },
+  {
+   "s": 2.046,
+   "out": ""
+  }
+ ],
+ "v1|nimepoteza cheti cha usajili wa biashara nifanyeje": [
+  {
+   "s": 5.43,
+   "out": "fact"
+  },
+  {
+   "s": 5.624,
+   "out": "fact"
+  },
+  {
+   "s": 6.035,
+   "out": "fact"
+  }
+ ],
+ "new_end_to_end|nimepoteza cheti cha usajili wa biashara nifanyeje": [
+  {
+   "s": 14.721,
+   "out": "fact"
+  },
+  {
+   "s": 14.039,
+   "out": "fact"
+  },
+  {
+   "s": 10.54,
+   "out": "fact"
+  }
+ ],
+ "_summary": {
+  "N_per_arm": 3,
+  "p50_understand": 6.6,
+  "p50_gate": 2.01,
+  "p50_v1": 5.53,
+  "p50_new_end_to_end": 12.76,
+  "p50_before_derived": 8.56,
+  "p50_after_derived": 13.93,
+  "new_paths_seen": [
+   "fact",
+   "fact:v2:covers:unsure"
+  ],
+  "per_question": {
+   "cheti cha tin kimepotea nfanyeje": {
+    "understand": 6.17,
+    "gate": 1.82,
+    "v1": 4.27,
+    "before_derived": 7.98,
+    "after_derived": 12.25,
+    "after_measured": 12.49
+   },
+   "nimepoteza risiti ya EFD nifanyeje": {
+    "understand": 5.92,
+    "gate": 1.74,
+    "v1": 5.43,
+    "before_derived": 7.66,
+    "after_derived": 13.09,
+    "after_measured": 10.85
+   },
+   "mashine yangu ya EFD imeharibika nifanyeje": {
+    "understand": 8.17,
+    "gate": 2.95,
+    "v1": 10.73,
+    "before_derived": 11.12,
+    "after_derived": 21.85,
+    "after_measured": 14.62
+   },
+   "nimepoteza cheti cha usajili wa biashara nifanyeje": {
+    "understand": 7.16,
+    "gate": 1.98,
+    "v1": 5.62,
+    "before_derived": 9.14,
+    "after_derived": 14.76,
+    "after_measured": 14.04
+   }
+  }
+ }
+}

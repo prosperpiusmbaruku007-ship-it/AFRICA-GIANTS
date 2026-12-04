@@ -1,5 +1,16 @@
 # Africa Giants — Project Progress
 
+## 📋 2026-12-04 (afternoon) — **TWO PHONE FAILURES TRACED TO THE PHRASE STEP, NOT THE COVERS GATE; ALL THREE APPS ON `468cf55`; THE END-TO-END CHECK IS DEPLOYED BUT NOT RUN (needs one Secret key).**
+
+> **Provenance.** Every figure cites its artifact. My 10:42 diagnosis named the covers gate from the `covers_gate: true` flag and was WRONG: the stored path `fact:v2:unsure` is the PHRASE step's tag (the covers tag is `fact:v2:covers:unsure`). The founder's phone was on `CORE_V2_PHRASE_SENDERS`, and my harness passed `phrase=False`. **Lesson (R34/R41): read the stored path tag, not a flag that sounds related.**
+- **Fix (`b3d4cc5`).** Phrase, select and covers run only AFTER the answer path and only on a final plain `fact` result (outcome, not prediction). "nna wafanyakazi 9 sdl" reaches `engine:sdl` under every step with a refusing judge (tests, 3 plants).
+- **Phrase step OFF by decision**: runs only if `CORE_V2_PHRASE_ENABLED` is explicitly on (`/health` `core_v2_phrase_switch_on`, False now). The founder-only Secret still lists the phone; the entry is inert and can be removed.
+- **Which code answered**: every v2 row records `served_by {whatsapp, inference, core}` + `phrase_on` + `covers_gate`. All three apps report `468cf55`.
+- **Qwen decoding** is greedy (temperature 0.0, pinned by test); 7 inputs x 5 repeats live, 0 differences (`eval/results/qwen_determinism_live_2026_12_04.json`).
+- **End-to-end check** = Modal function `post_deploy_check` (Secret attached; token and test sender never leave Modal), run by `python scripts/post_deploy_webhook_check.py`. CHECK-ONLY mode (CHECKONLY- id from a declared TEST sender): full pipeline with the sender's real flags, draft DISCARDED (sink for the transport, discard for the hold, separate check session). **A deliberate review exemption, recorded in `tests/test_test_senders.py`.** Its follow-up is "nikiajiri wawili zaidi" (9+2=11), NOT the founder's "mmoja zaidi je", because that is a held-out v2 message. **Not yet run: the Secret needs the key `CHECK_TEST_SENDER`** (verdict `NOT RUN`, exit 2).
+- **Latency of the extra v1 generation** (`eval/results/gate_order_latency_2026_12_04.json`, N=3 per arm, 4 authored uncovered-style questions, warm stack): only a gated fact row that ABSTAINS pays it. p50 derived before (understand + gate) **8.56 s**, after (understand + v1 + gate) **13.93 s**, measured end to end after **12.76 s**. The question mix included covered rows (path `fact`), which cost nothing extra, so the abstain-only figure is the upper bound. The old order is not deployed: "before" is reconstructed from components.
+- **Not done, held by the founder**: answer cards batch 1, suite v2, the 2c typo/over-abstention measurement.
+
 ## 📋 2026-12-03 (evening) — **THE COVERS GATE IS BUILT AND MEASURED BY DERIVATION (NOT DEPLOYED, NOT A LIVE RUN); SELECT DOES NOT REPLACE v1; ANSWER-CARDS PLAN WRITTEN.**
 
 > **State:** local commits only after `f11c7fb` (see below); nothing deployed; v1 keeps writing every fact-path answer. Founder's decisions 1-6 of this turn are recorded here.
