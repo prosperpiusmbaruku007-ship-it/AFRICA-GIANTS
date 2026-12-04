@@ -1,8 +1,8 @@
 {
  "harness": "run_baseline.py",
  "suite_conversations": 321,
- "git_head": "0c42eb1",
- "measured": "2026-12-01T10:17:39Z",
+ "git_head": "74d0e8e",
+ "measured": "2026-12-04T14:08:55Z",
  "what_it_measures": " AND WHAT IT CANNOT. It measures the UNDERSTANDING layers: did the turn reach the intended reply TYPE and, where deterministic, the intended content. It cannot measure the model's own wording,\nso a turn that lands on the fact path is \"ANSWER:fact (model decides)\": it passes an expectation of ANSWER:fact and FAILS an expectation of NOT_UNDERSTOOD / SMALL_TALK / CLARIFY / a specific engine, because the\nmodel is then free to answer anything (the live GN487A answer to a bare \"6\" is exactly that). A reviewer or a live run would be needed to grade WHAT it said.\nThe reply TYPES today's system can produce: ANSWER:<engine>, ANSWER:fixed, ANSWER:fact, CLARIFY, OUT_OF_SCOPE. It has no NOT_UNDERSTOOD, SMALL_TALK or CONFIRM at all.\nWritten after EVERY conversation (R16); resumes from the artifact. Run: python eval/conversation/run_baseline.py -> eval/results/conversation_baseline_2026_12_02.json",
  "summary": {
   "conversations": 321,

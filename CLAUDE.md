@@ -43,6 +43,8 @@ Any pre-Jul-2025 VAT data is wrong for current obligation calculations.
 truthfully for it; the rule is the instrument that actually sets the figure.)*
 **Deadline discrepancies (added 2026-12-04, founder):** when an Act and its Regulation give DIFFERENT deadlines for the same duty, an answer card uses the **stricter (shorter)** deadline and records the discrepancy
 (worked example: the WCF employer's accident report, Act s.34 "seven days" vs GN 185/2016 "seven working days": the card says "siku 7").
+**No rebuttals and no history in cards (added 2026-12-04, founder):** an answer card states the fact only. It never says what a figure is NOT ("si asilimia 6", "TZS 26,000 si sahihi") and never what the old rule was
+("ilishusha kutoka asilimia 4", "hakijabadilika tangu 2015"). Enforced by `scripts/answer_cards.py` (`_REBUTTAL`); the one waiver is card_001, approved as written before the rule existed (founder's call to trim it).
 
 **R3 — Never move a pair to cleaned_pairs/ without all 18 schema fields populated.**
 See schema/pair_schema.json. Incomplete pairs corrupt the training set silently.
@@ -2736,6 +2738,11 @@ confirms the incumbent instead, the correct action is recording that the fact su
 — upgrading its citation/`verified_by` from absent to primary-sourced — not editing its value. A
 pass that only ever edits never earns the confidence to also NOT edit when the evidence says not to.
 
+
+**EVERY ANSWER-CARD BATCH CHECKS THE LATEST FINANCE ACT FIRST (added 2026-12-04, founder).** Before any card batch is drafted or approved, read the most recent Finance Act in full against every Finance-Act-driven card
+(rates, thresholds, deadlines, the TIN duty, withholding) and record "unchanged by Finance Act <year>" WITH the source, or amend the fact and void the card's approval. Proven the same day: Finance Act 2026 (in operation 1 July 2026)
+left PAYE bands, SDL, the PAYE remittance and the VAT threshold alone and CHANGED the TIN duty (s.72 substitutes TAA s.22(1): employment and investment now count), after the card had been approved. Also re-check TRA's public
+notices page before every batch for any implementing notice (the 16% VAT rate waits on one). The year label on a card is the year the SOURCE supports (an effective date), never an assumed fiscal year.
 ### R29 — A CITATION CAN BE REAL AND STILL BE WRONG, IF THE INSTRUMENT IT NAMES HAS SINCE BEEN AMENDED. THREE DISTINCT FAILURE MODES SHARE ONE SYMPTOM AND NEED THREE DIFFERENT CHECKS.
 
 **Every provenance check this project has built — R4's citation-laundering list, R28's

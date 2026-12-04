@@ -1,15 +1,18 @@
 # -*- coding: utf-8 -*-
 """ANSWER CARDS: the batch tool (founder's decision 5, 2026-12-03; plan docs/decisions/2026-12-03_answer_cards_plan.md). A card is a standalone, question-independent Swahili answer for ONE confirmed fact, hash-pinned
-to that fact. NOTHING IS SERVED FROM THIS FILE SET: batch cards are DRAFTS until the founder records an approval, and no product code reads docs/answer_cards (a test pins that).
+to that fact. NOTHING IS SERVED FROM THIS FILE SET: a batch card is a DRAFT until the founder records an approval, an approval is pinned to the card's exact text AND its fact (an edit to either voids it), and no product code
+reads docs/answer_cards (a test pins that).
 
-    python scripts/answer_cards.py pin 01      adds fact-side data + hashes to docs/answer_cards/batch_01.json from batch_01_texts.json and scripts/locked_facts.json
-    python scripts/answer_cards.py check 01    the mechanical checks (exit 1 on any failure); a card that fails is never shown to the founder
-    python scripts/answer_cards.py render 01   writes docs/answer_cards/batch_01.md (card, fact side by side, hashes, flags, approval block)
+    python scripts/answer_cards.py pin 01                         adds fact-side data + hashes from batch_01_texts.json, scripts/locked_facts.json and the recorded approvals
+    python scripts/answer_cards.py approve 01 card_001,card_003   records the founder's approval of exactly these cards at their CURRENT hashes (refuses a card that fails the checks)
+    python scripts/answer_cards.py check 01                       the mechanical checks (exit 1 on any failure); a card that fails is never shown to the founder
+    python scripts/answer_cards.py render 01                      writes docs/answer_cards/batch_01.md (card, fact side by side, hashes, flags, approval state)
 
 MECHANICAL CHECKS (each is a pure function below, planted in tests/test_answer_cards.py):
   every figure/date in the card appears in the fact's own data (fact, correct_value, primary_source, effective_date); one found ONLY in `verified_by` is WEAK and is flagged for the founder;
   no 'Ndiyo.' / 'Hapana.' lead and not a question; no key-row syntax / internal note / key name; no section number of an Act (R44); no 'Thibitisha' sentence (the authority line is appended deterministically);
-  length bound; register and authority present; the fact is CONFIRMED-family with a `verified_by` (R29: status is not evidence, verified_by is); hashes consistent; status DRAFT and unapproved."""
+  NO REBUTTAL AND NO HISTORY (R2, added 2026-12-04, founder): a card states the fact only, never 'si X' or what the old rule was; length bound; register, authority and churn present;
+  the fact is CONFIRMED-family with a `verified_by` (R29: status is not evidence, verified_by is); hashes consistent; an APPROVED card has a recorded approver, date and pins that still match its text and its fact."""
 import hashlib
 import json
 import os
@@ -23,13 +26,17 @@ FACTS = os.path.join(REPO, "scripts", "locked_facts.json")
 REGISTERS = ("formal", "business_market", "rural_conversational")
 CHURN = ("high", "medium", "low")        # how often the figure changes: HIGH needs an R28 primary-source check against the CURRENT official version before approval (founder, 2026-12-04)
 CONFIRMED_PREFIXES = ("CONFIRMED", "CORRECTED")        # batch 1 takes only these; PARTIAL / LOCKED / HEDGE / no status wait for their own read (R28/R29)
-MIN_LEN, MAX_LEN = 60, 900
+MIN_LEN, MAX_LEN = 45, 900
 
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _LEAD = re.compile(r"^\W*(?:ndiyo|hapana|ndio|la)\b", re.IGNORECASE)
 _KEYROW = re.compile(r"(?:^|\s)[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b|^[A-Za-z_ ]{2,40}:\s|\(si\s|\bkey:|\bfact_key\b")
 _SECTION = re.compile(r"\b(?:kifungu|vifungu|section|sec\.|s\.)\s*\d", re.IGNORECASE)
 _THIBITISHA = re.compile(r"thibitisha|confirm with", re.IGNORECASE)
+# R2 (amended 2026-12-04): NO REBUTTAL AND NO HISTORY. A rebuttal says what a figure is NOT ("si asilimia 6", "si sahihi"); history says what the old rule was ("ilishusha kutoka asilimia 4", "hakijabadilika tangu").
+_REBUTTAL = re.compile(r"\bsi\s+(?:TZS\s+|asilimia\s+)?\d|\bsi\s+sahihi\b|hakijawahi|hakitumiki\s+tena|ilishusha|ilipandisha|ilibadilishwa|kilibadilishwa|ilikuwa\b|zamani\b|badala\s+ya\s+\d|kutoka\s+asilimia|hakijabadilika", re.IGNORECASE)
+# A card the founder approved AS WRITTEN before the rule existed, with the phrase the rule would strip. Each entry names who decided and why; nothing else may use it.
+WAIVED_REBUTTAL = {"card_001": (("ilishusha", "kutoka asilimia"), "founder 2026-12-04: approved as written (the parenthetical cites the Finance Act 2023 that set the rate); the new rule would strip the history. Founder's call to trim it.")}
 
 
 def sha(s):
@@ -57,7 +64,7 @@ def check_numbers(card_text, fact):
     return missing, weak
 
 
-def check_text(text):
+def check_text(text, card_id=None):
     """-> list of failures for the text alone."""
     f = []
     t = (text or "").strip()
@@ -73,6 +80,10 @@ def check_text(text):
         f.append("a section number of an Act (R44: Act name only)")
     if _THIBITISHA.search(t):
         f.append("a 'Thibitisha' sentence (the authority line is appended deterministically)")
+    waived = {w.lower() for w in WAIVED_REBUTTAL.get(card_id, ((), ""))[0]}
+    hits = [m.group(0) for m in _REBUTTAL.finditer(t) if m.group(0).lower() not in waived]       # EVERY match must be covered by the waiver, or it fails
+    if hits:
+        f.append(f"a rebuttal or history ({hits[0]!r}): a card states the fact only (R2)")
     return f
 
 
@@ -88,18 +99,35 @@ def check_fact(fact):
     return f
 
 
+def check_approval(card, fact):
+    """An APPROVED card needs a recorded approver and date, and pins equal to its CURRENT text and fact. A DRAFT card has none of these."""
+    f = []
+    if card.get("status") == "APPROVED":
+        if not str(card.get("approved_by") or "").strip() or not str(card.get("approved_date") or "").strip():
+            f.append("APPROVED without a recorded approver and date")
+        if card.get("approved_card_sha256") != sha(card.get("text_sw") or ""):
+            f.append("the approval was recorded for different card text (the card changed after approval)")
+        if fact is not None and card.get("approved_fact_sha256") != fact_hash(fact):
+            f.append("the approval was recorded for a different fact (the fact changed after approval)")
+    elif card.get("status") == "DRAFT":
+        if card.get("approved_by") or card.get("approved_date") or card.get("approved_card_sha256"):
+            f.append("a DRAFT card carries approval data")
+    else:
+        f.append(f"status {card.get('status')!r} is neither DRAFT nor APPROVED")
+    return f
+
+
 def check_card(card, fact):
     f = []
     f += check_fact(fact)
-    f += check_text(card.get("text_sw"))
+    f += check_text(card.get("text_sw"), card.get("id"))
     if card.get("register") not in REGISTERS:
         f.append("register missing or unknown")
     if not str(card.get("authority") or "").strip():
         f.append("authority missing")
     if card.get("churn") not in CHURN:
         f.append("churn (high/medium/low) missing")
-    if card.get("status") != "DRAFT" or card.get("approved_by") or card.get("approved_date"):
-        f.append("a batch card must be DRAFT and unapproved until the founder records an approval")
+    f += check_approval(card, fact)
     if fact is not None:
         missing, _weak = check_numbers(card.get("text_sw"), fact)
         if missing:
@@ -112,16 +140,22 @@ def check_card(card, fact):
 
 
 NOTES = {
-    "card_002": "The year 2021 matches the fact's effective_date (2021-07-01). That it was the FINANCE ACT 2021 that changed the threshold from 4 to 10 is stated in the fact's verified_by field, not in the fact text itself.",
-    "card_004": "Only the five bands are stated: this fact lists bands, not the base amounts or the 'excess over' wording (those live in other facts). No personal-relief claim here: see card_005. HIGH CHURN: R28 current-version check required.",
-    "card_005": "HIGH CHURN (it stands or falls with the bands): R28 current-version check required.",
+    "card_002": "Trimmed 2026-12-04 (founder): the 'threshold 4 / Finance Act 2021' sentence is gone: a card states the fact only (R2 amended).",
+    "card_004": "REWRITTEN 2026-12-04 (founder) in marginal form. R28 against Finance Act 2026 DONE (founder: the Act is in operation from 1 July 2026): para 1(1) of the First Schedule is not among the paragraphs it amends (2 and 4), and TRA's LIVE individual income tax page (captured 2026-12-04) prints the same monthly table with no year label. No 2026/27 'Taxes and Duties at a Glance' was found. So the label the sources support is 'in effect since 1 July 2021' (TRA's 2025/26 guide), not a fiscal year, and the card says that. HIGH CHURN: re-read TRA's page before every batch.",
+    "card_005": "Trimmed 2026-12-04 (founder): the 'TZS 26,000 / 27,000' rebuttal is gone. HIGH CHURN (it stands or falls with the bands; same R28 pass as card_004).",
+    "card_007": "Founder: 'drop si asilimia 6' applies to card_008; this card never carried it.",
+    "card_008": "Trimmed 2026-12-04 (founder): 'si asilimia 6' is gone.",
     "card_009": "Overlaps card_010 on purpose: two question shapes (the deadline; the penalty) for the same primary text. Cites no section number (R44).",
-    "card_011": "Founder (2026-12-04): approve. The rate-only fact `wcf_rate_0_5_percent_confirmed` is status PARTIAL and was NOT used; this base fact carries 0.5% itself and is CONFIRMED. Effective date not recorded in the fact: none is invented. MEDIUM churn (the tariff is set by the Director-General).",
-    "card_013": "Founder (2026-12-04): approve 'siku 7'. The Act says 'seven days' and GN 185/2016 says 'seven working days' for the employer's report; RULE (R2, amended): when an Act and its Regulation disagree, the card uses the stricter / shorter deadline, and the discrepancy is recorded. Here 'siku 7' (calendar) is the shorter one; 'za kazi' is not added to it.",
-    "card_018": "Founder (2026-12-04): approve as a POINTER ONLY. No sector-rate cards until those facts have verified_by (`GN605A_key_sector_rates` is LOCKED with none) (R5). HIGH CHURN: R28 current-version check required.",
-    "card_019": "HIGH CHURN (a wage): R28 current-version check required against the current GN 605A text.",
-    "card_021": "Founder (2026-12-04): citing GN 448Y is correct. R2 is AMENDED to 'the instrument that sets the figure (Act or GN, with year)'. HIGH CHURN: R28 current-version check required.",
-    "card_022": "Founder (2026-12-04): approve 18%, worded as the STANDARD rate (kiwango cha kawaida). The 16% B2C e-payment carve-out is DELIBERATELY OMITTED (CONFIRMED-SECONDARY, R4/R28) and its primary-source question is in docs/r28_queue.md. MEDIUM churn.",
+    "card_011": "REWRITTEN 2026-12-04 after the R28 check against the WCF contribution page: the page says 0.5% of the employee's MONTHLY gross earnings (basic salary + fixed allowances paid with the monthly salary), paid by the employer, within the month or the next. The earlier 'mapato ya kila mwaka' came from the Act's annual-return provisions. NOTE FOR THE FOUNDER: the served fixed statement (founder-approved 2026-11-25) and the index still say 'annual earnings'; see docs/r28_queue.md item 6. MEDIUM churn.",
+    "card_012": "R28 DONE 2026-12-04: the provision is GN 185/2016 regulation 9(1), 'within thirty calendar days from the date of recruitment of the first employee ... Form WCR-1'; GN 668/2021 amends regulation 13 only. The card now says 'siku 30 za kalenda'. The fact's source string no longer says 'stated elsewhere'.",
+    "card_013": "Approved as written. It keeps 'si tangu tarehe ya ajali' (a contrast that fixes the clock's start, also in the fact itself); the rebuttal check looks for figures and history words and does not catch it. RULE (R2, amended): when an Act and its Regulation disagree on a deadline the card uses the stricter / shorter one and records the discrepancy: here 'siku 7' (calendar) beats 'seven working days'.",
+    "card_016": "R28 DONE 2026-12-04: Act No. 4 of 2025 s.8 adding s.33(8) read from the Act's own text: paid leave from the date of birth up to completion of the 40 weeks of pregnancy AND the s.33(6) period within the leave cycle. The card matches it.",
+    "card_017": "R28 DONE 2026-12-04: Act No. 4 of 2025 s.9 inserts ONLY 'or in case of premature birth 7 days,' into ELRA s.34(1)(a). The 3 days and the 4 days are the ELRA's own s.34 text, which the 2025 Act does not restate, so the source is ELRA s.34 AS AMENDED BY the 2025 Act (the fact now says so), not the 2025 Act alone. FOUNDER: your instruction said the Amendments Act alone; the Act itself does not carry the base days.",
+    "card_018": "Approved as a POINTER ONLY (founder 2026-12-04). No sector-rate cards until those facts have verified_by (`GN605A_key_sector_rates` is LOCKED with none) (R5). R28 DONE: the Order comes into force on 1 January 2026 (para 1) and revokes GN 687 of 2022 (para 7). HIGH CHURN.",
+    "card_019": "R28 DONE 2026-12-04 against the official GN 605A PDF, Second Schedule item 4: (a) diplomats and major businessmen 328,000; (b) entitled officers 265,000; (c) not resident in the household 160,000; (d) others 80,000 (monthly). All four match. HIGH CHURN.",
+    "card_020": "R28 against Finance Act 2026: CHANGED. FA2026 s.72 substitutes Tax Administration Act s.22(1): the 15-day TIN duty now covers a person potentially liable to tax by reason of EMPLOYMENT or carrying on a business or INVESTMENT, not only one who starts a business. The approved text said business only, so the founder's approval is VOIDED (docs/answer_cards/batch_01_voided.json) and the card is a DRAFT on the new text. The fact's `fact` field (served in the index) still says business only until the R15 regen. MEDIUM churn.",
+    "card_021": "Approved (founder 2026-12-04): citing GN 448Y is correct. R2 is AMENDED to 'the instrument that sets the figure (Act or GN, with year)'. HIGH CHURN.",
+    "card_022": "Founder's wording, 2026-12-04: the advisor's 'in force' premise was wrong (TRA notice 2 Sep 2025: application depends on a further Commissioner General notice; none found since); approved with HIGH churn. His text ended 'Thibitisha na TRA.'; the tool forbids that sentence inside a card because the authority line is appended deterministically, so it is dropped from the stored text and still reaches the reader. Finance Act 2026 s.91 leaves s.5(6) unchanged. RE-CHECK TRA's public notices page before every card batch (a web search on 2026-12-04 found no implementing notice; the notices page itself was not browsed).",
 }
 
 
@@ -131,12 +165,18 @@ def load_facts():
 
 
 def paths(batch):
-    return os.path.join(DIR, f"batch_{batch}_texts.json"), os.path.join(DIR, f"batch_{batch}.json"), os.path.join(DIR, f"batch_{batch}.md")
+    return (os.path.join(DIR, f"batch_{batch}_texts.json"), os.path.join(DIR, f"batch_{batch}.json"), os.path.join(DIR, f"batch_{batch}.md"), os.path.join(DIR, f"batch_{batch}_approvals.json"))
+
+
+def load_approvals(batch):
+    p = paths(batch)[3]
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
 
 
 def pin(batch):
-    texts, out, _ = paths(batch)
+    texts, out, _, _ = paths(batch)
     facts = load_facts()
+    approvals = load_approvals(batch)
     cards = []
     for c in json.load(open(texts, encoding="utf-8"))["cards"]:
         fact = facts.get(c["fact_key"])
@@ -144,13 +184,35 @@ def pin(batch):
         card.update(status="DRAFT", approved_by=None, approved_date=None,
                     effective_date=(fact or {}).get("effective_date"), primary_source=(fact or {}).get("primary_source"), verified_by=(fact or {}).get("verified_by"),
                     fact_status=(fact or {}).get("status"), fact_sha256=fact_hash(fact) if fact else None, card_sha256=sha(c["text_sw"]))
+        a = approvals.get(c["id"])
+        if a:
+            # the approval is KEPT on the card either way; check_card then fails it loudly if the text or the fact moved since, so a stale approval is never silently dropped
+            card.update(status="APPROVED", approved_by=a["by"], approved_date=a["date"], approved_card_sha256=a["card_sha256"], approved_fact_sha256=a["fact_sha256"], approval_note=a.get("note"))
         cards.append(card)
-    json.dump({"batch": batch, "status": "DRAFT -- nothing is served from this file", "cards": cards}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"pinned {len(cards)} cards -> {out}")
+    json.dump({"batch": batch, "status": "NOTHING IS SERVED FROM THIS FILE: DRAFT cards await approval; APPROVED cards are approved but not wired", "cards": cards}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"pinned {len(cards)} cards ({sum(1 for c in cards if c['status'] == 'APPROVED')} approved) -> {out}")
+
+
+def approve(batch, ids, by="founder", date="2026-12-04", note=""):
+    """Records the approval of exactly `ids` at their CURRENT card and fact hashes. Refuses a card that fails the checks. The reviewer is recorded as given (the founder, per his instruction)."""
+    texts, out, _, ap = paths(batch)
+    facts = load_facts()
+    approvals = load_approvals(batch)
+    by_id = {c["id"]: c for c in json.load(open(texts, encoding="utf-8"))["cards"]}
+    for cid in ids:
+        c = by_id[cid]
+        fact = facts[c["fact_key"]]
+        probe = dict(c, status="DRAFT", approved_by=None, approved_date=None, fact_sha256=fact_hash(fact), card_sha256=sha(c["text_sw"]))
+        fails = check_card(probe, fact)
+        if fails:
+            raise SystemExit(f"REFUSED to approve {cid}: " + "; ".join(fails))
+        approvals[cid] = {"by": by, "date": date, "card_sha256": sha(c["text_sw"]), "fact_sha256": fact_hash(fact), "note": note}
+    json.dump(approvals, open(ap, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"recorded {len(ids)} approvals by {by} ({date}) -> {ap}")
 
 
 def check(batch):
-    _, out, _ = paths(batch)
+    _, out, _, _ = paths(batch)
     facts = load_facts()
     cards = json.load(open(out, encoding="utf-8"))["cards"]
     bad = 0
@@ -168,22 +230,23 @@ def check(batch):
 
 
 def render(batch):
-    _, out, md = paths(batch)
+    _, out, md, _ = paths(batch)
     facts = load_facts()
     cards = json.load(open(out, encoding="utf-8"))["cards"]
-    L = [f"# ANSWER CARDS: BATCH {batch} (DRAFT, for the founder's approval)", "",
-         "**Nothing here is served.** A card is served only after the founder records an approval below, and then only model-free. Each card was drafted from its fact's text alone, and passed the mechanical checks before being shown (`python scripts/answer_cards.py check " + batch + "`).",
-         "Each card is shown with the fact it is pinned to (`fact_sha256` = sha256 of the fact text + correct_value + primary_source): if the fact changes, the card is STALE and is never served until re-approved.", "",
-         "**How to approve:** edit this file, set `APPROVED: <your name>, <date>` under a card (or `CHANGES:` / `REJECT:` with the reason); the approval is then pinned into `batch_" + batch + ".json` by a separate step. Nothing is approved by silence.", ""]
+    n_app = sum(1 for c in cards if c["status"] == "APPROVED")
+    L = [f"# ANSWER CARDS: BATCH {batch} ({n_app} approved by the founder, {len(cards) - n_app} draft)", "",
+         "**Nothing here is served.** A card is served only after the founder's approval is recorded, and then only model-free, and nothing reads this folder yet. Each card was drafted from its fact's text alone and passed the mechanical checks (`python scripts/answer_cards.py check " + batch + "`).",
+         "Each card is shown with the fact it is pinned to (`fact_sha256` = sha256 of the fact text + correct_value + primary_source): if the fact changes, the card is STALE and is never served until re-approved. An approval is pinned to the card text AND the fact.", ""]
     for c in cards:
         fact = facts.get(c["fact_key"]) or {}
         missing, weak = check_numbers(c["text_sw"], fact)
-        L += [f"## {c['id']} — `{c['fact_key']}` — register: {c['register']} — churn: **{c.get('churn')}**" + (" — **R28 CURRENT-VERSION CHECK REQUIRED**" if c.get("churn") == "high" else ""), "",
+        state = f"**APPROVED by {c['approved_by']}, {c['approved_date']}**" if c["status"] == "APPROVED" else "DRAFT: awaiting approval"
+        L += [f"## {c['id']} — `{c['fact_key']}` — register: {c['register']} — churn: **{c.get('churn')}**" + (" — **R28 CURRENT-VERSION CHECK REQUIRED**" if c.get("churn") == "high" else "") + f" — {state}", "",
               "**CARD (what a participant would read, before the authority line):**", "", "> " + c["text_sw"], "",
               f"Authority line appended deterministically: *Thibitisha na {c['authority']}.*", "",
               "| | |", "|---|---|",
               f"| fact status | {c.get('fact_status')} |", f"| effective date | {c.get('effective_date') or 'not recorded in the fact (none invented)'} |",
-              f"| primary source | {str(c.get('primary_source'))[:400]} |", f"| verified_by | {str(c.get('verified_by'))[:300]} |",
+              f"| primary source | {str(c.get('primary_source'))[:600]} |", f"| verified_by | {str(c.get('verified_by'))[:420]} |",
               f"| fact_sha256 | `{c.get('fact_sha256')}` |", f"| card_sha256 | `{c.get('card_sha256')}` |", "",
               "**The fact it is drawn from (side by side):**", "", "> " + str(fact.get("fact")).replace("\n", " "), "",
               f"correct_value: `{fact.get('correct_value')}`", ""]
@@ -191,12 +254,17 @@ def render(batch):
             L += [f"⚠️ **WEAK support:** the figure(s) {weak} appear only in `verified_by`, not in the fact's own data.", ""]
         if c["id"] in NOTES:
             L += ["**Note for the reviewer:** " + NOTES[c["id"]], ""]
-        L += ["APPROVED: ", "CHANGES: ", "REJECT: ", "", "---", ""]
+        if c["status"] != "APPROVED":
+            L += ["APPROVED: ", "CHANGES: ", "REJECT: ", ""]
+        L += ["---", ""]
     open(md, "w", encoding="utf-8").write("\n".join(L))
     print(f"rendered -> {md}")
 
 
 if __name__ == "__main__":
     cmd, batch = sys.argv[1], sys.argv[2]
-    rc = {"pin": pin, "check": check, "render": render}[cmd](batch)
+    if cmd == "approve":
+        rc = approve(batch, sys.argv[3].split(","), note=sys.argv[4] if len(sys.argv) > 4 else "")
+    else:
+        rc = {"pin": pin, "check": check, "render": render}[cmd](batch)
     sys.exit(rc or 0)

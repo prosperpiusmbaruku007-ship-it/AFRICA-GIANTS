@@ -118,6 +118,8 @@ def mutated_suite(tmp_path, monkeypatch):
     s = tmp_path / "mutated.jsonl"
     s.write_text(text, encoding="utf-8")
     monkeypatch.setattr(SP, "SUITE", str(s))
+    for mod in ("cp4_run", "run_baseline"):       # each runner passes ITS OWN suite path to the pin check (so --suite v2 can select suite v2): patch it there too
+        monkeypatch.setattr(__import__(mod), "SUITE", str(s))
     return str(s)
 
 

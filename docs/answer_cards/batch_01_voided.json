@@ -1,0 +1,11 @@
+{
+ "card_020": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "7d7060497ba83980ebbbe3daebd7e605d8c36d71cbf70e69effcdfd31aeebe11",
+  "fact_sha256": "d76766bf30869ac7b5b975a3bdf25b5d71cd6da28d147be4f5d7c9e9d91506b8",
+  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)",
+  "voided": "2026-12-04",
+  "reason": "Finance Act 2026 s.72 substituted Tax Administration Act s.22(1): the 15-day TIN duty now covers a person liable by reason of employment or investment, not only one who starts a business. The approved text said business only. Re-approval needed on the new text."
+ }
+}

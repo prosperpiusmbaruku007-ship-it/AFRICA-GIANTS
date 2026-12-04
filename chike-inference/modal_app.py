@@ -248,6 +248,7 @@ def classify_question(message: str) -> bool:
     image=image,
     gpu=_GPU,
     volumes={'/persistent-storage': volume},
+    max_containers=1,       # founder, 2026-12-04, for the PILOT: the webhook warm-up + the real request started TWO containers (measured 16:04-16:06, both loaded the 8B); one container, they queue. Revisit when the cohort outgrows one GPU.
     scaledown_window=600,   # 300 -> 600 (founder, 2026-11-26, docs/decisions/2026-11-26_proposal_scaledown_window_5_to_10_min.md). NO min_containers: always-warm stays ruled out.
     timeout=600,
     secrets=[modal.Secret.from_name('huggingface-secret')],

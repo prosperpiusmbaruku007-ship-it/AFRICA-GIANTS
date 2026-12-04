@@ -1,0 +1,107 @@
+{
+ "card_001": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "043700f20313552e5c374e038d134604b296b9edaf6353eb246b5bd4a903fd5e",
+  "fact_sha256": "d0f3b2a646c083a4c3fce2744a36af86df8641e8d5ea51dabb65d089d33f2b72",
+  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)"
+ },
+ "card_003": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "6886d5402fbba4dbb1eec22e426fe57ad028d57fe4ca8cb145233f0272555d1c",
+  "fact_sha256": "f343389d17035d71d191a23cddde8014a62d7fcca942184ced371590b08750c7",
+  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)"
+ },
+ "card_006": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "a930dddae4d5c100a08b2a2292705898cb18f96d4d399ca85ba413f7dd5293a1",
+  "fact_sha256": "3b8dcdb692292c4a293888c0b59366eb17b403aef41b0d977fb55c7646c4e6f9",
+  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)"
+ },
+ "card_009": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "940959b88b5cdcf2ff096f196d206307c361c702efbd215fe5e9e80eeeeee1c4",
+  "fact_sha256": "6d61c8f34f0856b50669237c28b8b233ed924796c1e0356e022f5b5283b2c2b4",
+  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)"
+ },
+ "card_010": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "7f8d359d3a5a59307b5bb0c5b8fb7383073123f0710d75d42b6355e282b80a2f",
+  "fact_sha256": "fb698b0f592c3923525c74e0e8d80f2dad912208925ebd664ee88677f7cb221a",
+  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)"
+ },
+ "card_013": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "40670ca8a60c4775aa2eef025a71ac1ccdc08cb25a299825d3766aeebe691195",
+  "fact_sha256": "7a7690ef08f6ce872c66aeaa98751a093cf87eca4192af857871078fac4baff0",
+  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)"
+ },
+ "card_014": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "14c73968c1060c7668e9bb335e8b6d4effac6b28bf8347104901fccbd90de411",
+  "fact_sha256": "729523bf0b8587a27aa0580ff829b75847699ae65c7dfa68fab4a963802c2d96",
+  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)"
+ },
+ "card_015": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "368dd29ce937520578184112204ea57b183a03ed2b83fe52b17f4645768ce956",
+  "fact_sha256": "3fcd919e2375f0d63f0f0d1467d46b16cc4cb07350c4575f803602984baed269",
+  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)"
+ },
+ "card_018": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "79ce3ac85be989d86b25e8f72ad869da02382ff9155e7c260575189bc1deb150",
+  "fact_sha256": "6736e83bd9409a2fdb8847ad5699a5efa17e63af4d8090f458ca9835c2a140b6",
+  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)"
+ },
+ "card_021": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "0a560ca34de8f5a6d218b6f5c9bbe0a37e2731e86bf0725796a7cb34e2d0b150",
+  "fact_sha256": "9175eb78189d3cf278f73446c4c31c538d938db2a84f896fe35dce93da316b95",
+  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)"
+ },
+ "card_002": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "6c1d452399c879e612862d84593a195201631feef76b882515438f6c0731a209",
+  "fact_sha256": "37f9aa33b00771a320bcf9ce1200d8eb82cc718e6874cf6c48624c7605ba0445",
+  "note": "approved AFTER TRIMMING by the founder, 2026-12-04: the approval is pinned to the trimmed text (no rebuttal, no history)"
+ },
+ "card_005": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "46ba7f501317d9cbeb85e228cb9931c01aed6342823dfabde04c6abb7e8d0334",
+  "fact_sha256": "2463be525fdf0769a81a8dde97d7bbb5cc73b6e1cea9fb2d4b7311e50af909b9",
+  "note": "approved AFTER TRIMMING by the founder, 2026-12-04: the approval is pinned to the trimmed text (no rebuttal, no history)"
+ },
+ "card_007": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "860bdc3110be7a27d3c8785dea7c5ba0b8a73877be36d810b1d7fd1ac019ef43",
+  "fact_sha256": "292f24884f8943908ca01653e9488c15bc90d375931783b4d343efd3c08e1c51",
+  "note": "approved AFTER TRIMMING by the founder, 2026-12-04: the approval is pinned to the trimmed text (no rebuttal, no history)"
+ },
+ "card_008": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "efe590b26624cf5c4a28acb01ee8551936137de05d072d62228bacdfa8ac8232",
+  "fact_sha256": "b2602d0f4f10a2c25e5cd24244909b317e7f2db381b750f4587ae39800ab3cc7",
+  "note": "approved AFTER TRIMMING by the founder, 2026-12-04: the approval is pinned to the trimmed text (no rebuttal, no history)"
+ },
+ "card_022": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "6f38aa003298f5abfdd3338e22d7e5803e49342f33e1633ebc45c7ff995b1af1",
+  "fact_sha256": "e1f0d01660d399044ba419c5ea9041fefd3d6ac6e68e7da49ee2bc55f070857f",
+  "note": "approved by the founder 2026-12-04 in his own wording (advisor's in-force premise withdrawn); the Thibitisha na TRA sentence is the deterministic authority line"
+ }
+}

@@ -351,6 +351,36 @@ DECLARED = {
         'edition_evidence': "TanzLII/Laws.Africa reproduction of 'Labour Institutions (Minimum Wage for Private Sector) Order, 2025 (Government Notice 605A of 2025)', 'Published in Special Supplement 9 on 13 October 2025. Assented to on 23 September 2025. Commenced on 1 January 2026', '[Made under section 39(1)]' of the Labour Institutions Act. Names no consultancy; contains no average-increase figure. Fetched from the media.tanzlii.org mirror recorded in locked fact gn605a_average_increase (reachable by plain curl; the HTML front end is the CAPTCHA'd one).",
         'superseded': False,
     },
+    'wcf/wcf_contribution_2026_11_24.html': {
+        'kind': 'portal',
+        'edition': 'captured 2026-11-24T08:31:54Z (live page https://www.wcf.go.tz/pages/contribution; the site gives no edition or date)',
+        'edition_evidence': "Fetched by curl, HTTP 200, 98,436 bytes. wcf.go.tz is the Workers Compensation Fund's own portal (whitelisted; ownership verified 2026-10-05). Reads: 'michango katika sekta binafsi ni asilimia 0.5% na sekta ya umma asilimia 0.5% ya mapato ya mfanyakazi kila mwezi'. DATED, UNLIKE wcf/wcf_michango.html (capture date unrecorded, edition UNDECLARED), which carries the same text.",
+        'superseded': False,
+    },
+    'tra/tra_income_tax_for_individuals_2026_12_04.html': {
+        'kind': 'portal',
+        'edition': 'capture of tra.go.tz/page/income-tax-for-individuals on 2026-12-04 (the page carries no year label)',
+        'edition_evidence': "fetched with curl -L on 2026-12-04, HTTP 200; the page prints 'For Tanzania Mainland Monthly Taxable Income' with the table NIL to 270,000; 8% over 270,000; 20,000 + 20% over 520,000; 68,000 + 25% over 760,000; 128,000 + 30% over 1,000,000, and the note 'Annual Income of Tshs 3,240,000/= is not taxable'. A LIVE page: this is the capture, dated; the current version must be re-read (R28 current-version check for card_004, founder 2026-12-04).",
+        'superseded': False,
+    },
+    'tra/tra_public_notice_vat_reduced_rate_16_2025_09_02.pdf': {
+        'kind': 'notice',
+        'edition': "TRA Public Notice 'Effective application of VAT reduced rate of 16%', Dar es Salaam, 2nd September 2025 (Commissioner General)",
+        'edition_evidence': "the page's own text: 'EFFECTIVE APPLICATION OF VAT REDUCED RATE OF 16% ... Dar es Salaam, 2nd September, 2025 ... PUBLIC NOTICE ... Issued by; Yusuph Juma Mwenda THE COMMISSIONER GENERAL'. States that effective application of s.5(6) depends on a further Public notice specifying the persons eligible and the manner, which the Commissioner General 'is currently working on'. Fetched with curl from tra.go.tz/images/uploads/public_notice/english/ 2026-12-04 (R28 pass for answer card_022).",
+        'superseded': False,
+    },
+    'tra/tra_taxes_and_duties_at_a_glance_2025_26.pdf': {
+        'kind': 'guide',
+        'edition': "TRA 'Taxes and Duties at a Glance 2025/26', July 2025",
+        'edition_evidence': "page 1: 'TAXES FOR OUR DEVELOPMENT JULY, 2025'; section 4.0 'Resident Individual Income Tax (Tanzania Mainland and Zanzibar) With effect from 1st July 2021', Monthly Income Tax Rate table (270,000 NIL; 8%; 20,000 + 20%; 68,000 + 25%; 128,000 + 30%). Fetched with curl from tra.go.tz/images/uploads/pages/ 2026-12-04 (R28 pass for answer card_004).",
+        'superseded': False,
+    },
+    'labour/labour_laws_amendments_act_4_2025_fbattorneys.pdf': {
+        'kind': 'statute',
+        'edition': 'The Labour Laws (Amendments) Act, 2025 (Act No. 4 of 2025), Gazette Supplement 14 March 2025; copy hosted by FB Attorneys',
+        'edition_evidence': "page 1: 'No. 4 The Labour Laws (Amendments) Act, 2025 ... ARRANGEMENT OF SECTIONS'; s.8 adds s.33(8) (premature birth: paid maternity leave from birth up to the completion of 40 weeks of pregnancy and the s.33(6) period within the leave cycle); s.9 inserts 'or in case of premature birth 7 days,' into s.34(1)(a) ONLY (the 3 days and the 4 days are the ELRA's own text, not this Act's). Fetched with curl from fbattorneys.co.tz 2026-12-04 (R28 pass for answer cards 016 and 017).",
+        'superseded': False,
+    },
     'labour/gn605a_2025_kazi_go_tz_official.pdf': {
         'kind': 'gazette',
         'edition': 'GN No. 605A, published 13/10/2025 (Special Gazette No. 6 Vol. 106, official copy on kazi.go.tz)',

@@ -14,7 +14,7 @@
       "fact_key": "sdl_threshold",
       "register": "business_market",
       "authority": "TRA (tra.go.tz)",
-      "text_sw": "SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi Tanzania Bara. Kizingiti cha wafanyakazi 4 hakitumiki tena; kilibadilishwa kuwa 10 na Sheria ya Fedha 2021.",
+      "text_sw": "SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi Tanzania Bara.",
       "churn": "low"
     },
     {
@@ -30,7 +30,7 @@
       "fact_key": "paye_bands_monthly_2025_26",
       "register": "formal",
       "authority": "TRA (tra.go.tz)",
-      "text_sw": "Viwango vya PAYE kwa mwezi, mwaka 2025/26, ni vitano: TZS 0 hadi 270,000 ni asilimia 0; TZS 270,001 hadi 520,000 ni asilimia 8; TZS 520,001 hadi 760,000 ni asilimia 20; TZS 760,001 hadi 1,000,000 ni asilimia 25; zaidi ya TZS 1,000,000 ni asilimia 30.",
+      "text_sw": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 hadi 760,000: TZS 20,000 na asilimia 20 ya kiasi kinachozidi TZS 520,000; TZS 760,001 hadi 1,000,000: TZS 68,000 na asilimia 25 ya kiasi kinachozidi TZS 760,000; zaidi ya TZS 1,000,000: TZS 128,000 na asilimia 30 ya kiasi kinachozidi TZS 1,000,000.",
       "churn": "high"
     },
     {
@@ -38,7 +38,7 @@
       "fact_key": "paye_personal_relief",
       "register": "business_market",
       "authority": "TRA (tra.go.tz)",
-      "text_sw": "Tanzania haina punguzo tofauti la kibinafsi (personal relief) kwenye PAYE. Bendi ya kwanza ya asilimia 0, yaani TZS 270,000 za kwanza kwa mwezi, ndiyo kiasi kisicholipiwa kodi. Namba za TZS 26,000 au TZS 27,000 za personal relief si sahihi.",
+      "text_sw": "Tanzania haina punguzo tofauti la kibinafsi (personal relief) kwenye PAYE. Bendi ya kwanza ya asilimia 0, yaani TZS 270,000 za kwanza kwa mwezi, ndiyo kiasi kisicholipiwa kodi.",
       "churn": "high"
     },
     {
@@ -62,7 +62,7 @@
       "fact_key": "nssf_employer_rate",
       "register": "business_market",
       "authority": "NSSF (nssf.go.tz)",
-      "text_sw": "Sehemu ya mwajiri ya NSSF ni asilimia 10 ya mshahara ghafi, si asilimia 6.",
+      "text_sw": "Sehemu ya mwajiri ya NSSF ni asilimia 10 ya mshahara ghafi.",
       "churn": "medium"
     },
     {
@@ -86,7 +86,7 @@
       "fact_key": "wcf_contribution_base",
       "register": "formal",
       "authority": "WCF (wcf.go.tz)",
-      "text_sw": "Michango ya WCF hukokotolewa kwa mapato ya kila mwaka ya wafanyakazi: mshahara wa msingi pamoja na posho nyingine zisizobadilika zinazolipwa kila mwezi pamoja na mshahara, si fedha taslimu pekee. Kiwango cha sasa ni asilimia 0.5 kwa mujibu wa WCF. Michango hii haikatwi kwenye mshahara wa mfanyakazi.",
+      "text_sw": "Mwajiri anachangia WCF asilimia 0.5 ya mapato ghafi ya wafanyakazi kila mwezi. Mapato ghafi ni mshahara wa msingi pamoja na posho nyingine zisizobadilika zinazolipwa kila mwezi pamoja na mshahara. Mwajiri analipa mwenyewe, na mchango huu haukatwi kwenye mshahara wa mfanyakazi. Michango ya mwezi hulipwa ndani ya mwezi husika au mwezi unaofuata.",
       "churn": "medium"
     },
     {
@@ -94,7 +94,7 @@
       "fact_key": "wcf_new_employer_registration",
       "register": "business_market",
       "authority": "WCF (wcf.go.tz)",
-      "text_sw": "Mwajiri mpya anatakiwa kujisajili WCF ndani ya siku 30 tangu amwajiri mfanyakazi wake wa kwanza.",
+      "text_sw": "Mwajiri mpya anatakiwa kujisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa Fomu WCR-1.",
       "churn": "low"
     },
     {
@@ -158,8 +158,8 @@
       "fact_key": "tin_apply_deadline",
       "register": "business_market",
       "authority": "TRA (tra.go.tz)",
-      "text_sw": "Anayeanza biashara anaomba Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze biashara, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote, na raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
-      "churn": "low"
+      "text_sw": "Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji anaomba Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote, na raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
+      "churn": "medium"
     },
     {
       "id": "card_021",
@@ -174,8 +174,8 @@
       "fact_key": "vat_standard_rate",
       "register": "business_market",
       "authority": "TRA (tra.go.tz)",
-      "text_sw": "Kiwango cha kawaida (standard rate) cha VAT Tanzania ni asilimia 18. Hakijabadilika tangu 2015 na hakijawahi kuwa asilimia 14 (Sheria ya VAT).",
-      "churn": "medium"
+      "text_sw": "Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.",
+      "churn": "high"
     }
   ]
 }

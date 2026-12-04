@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 93,
-    "declared": 41,
+    "files": 97,
+    "declared": 45,
     "undeclared": 52,
     "superseded": 3
   },
@@ -248,6 +248,15 @@
       "kind": "statute",
       "edition": "Cap. 300 as at 30 November 2019 (Act 3 of 2020 not applied)",
       "edition_evidence": "cover: 'Tanzania Labour Institutions Act Chapter 300 Legislation as at 30 November 2019. Note: There are outstanding amendments that have not yet been applied: Act 3 of 2020'. s.39(1) 'After considering the report and recommendations of the wage board and the Council, the Minister shall make a wage order determining the minimum wage and other conditions of employment ...'; 'Minister' means the Minister for the time being responsible for labour matters. A 2019 consolidation: s.39 has NOT been checked against Act 3 of 2020 or later amendments.",
+      "superseded": false
+    },
+    "labour/labour_laws_amendments_act_4_2025_fbattorneys.pdf": {
+      "sha256": "29dcd35d1b20432438818e1777be4fbbf5426cad1e60389ae0dced191b5fdddf",
+      "bytes": 158656,
+      "captured_local_mtime_utc": "2026-12-04T13:45:35Z",
+      "kind": "statute",
+      "edition": "The Labour Laws (Amendments) Act, 2025 (Act No. 4 of 2025), Gazette Supplement 14 March 2025; copy hosted by FB Attorneys",
+      "edition_evidence": "page 1: 'No. 4 The Labour Laws (Amendments) Act, 2025 ... ARRANGEMENT OF SECTIONS'; s.8 adds s.33(8) (premature birth: paid maternity leave from birth up to the completion of 40 weeks of pregnancy and the s.33(6) period within the leave cycle); s.9 inserts 'or in case of premature birth 7 days,' into s.34(1)(a) ONLY (the 3 days and the 4 days are the ELRA's own text, not this Act's). Fetched with curl from fbattorneys.co.tz 2026-12-04 (R28 pass for answer cards 016 and 017).",
       "superseded": false
     },
     "nssf/nssf_act_cap50.pdf": {
@@ -561,6 +570,15 @@
       "edition_evidence": "fetched 2026-11-16 (this session; a regulator FAQ has no edition, so the capture date is the honest answer). States: 'Voluntary registration is also allowed for certain specific economic activities' and names none.",
       "superseded": false
     },
+    "tra/tra_income_tax_for_individuals_2026_12_04.html": {
+      "sha256": "82901ee4791cf91c9445c487f8255502176e56284b3d77ad306262d94434ad5a",
+      "bytes": 83228,
+      "captured_local_mtime_utc": "2026-12-04T14:03:15Z",
+      "kind": "portal",
+      "edition": "capture of tra.go.tz/page/income-tax-for-individuals on 2026-12-04 (the page carries no year label)",
+      "edition_evidence": "fetched with curl -L on 2026-12-04, HTTP 200; the page prints 'For Tanzania Mainland Monthly Taxable Income' with the table NIL to 270,000; 8% over 270,000; 20,000 + 20% over 520,000; 68,000 + 25% over 760,000; 128,000 + 30% over 1,000,000, and the note 'Annual Income of Tshs 3,240,000/= is not taxable'. A LIVE page: this is the capture, dated; the current version must be re-read (R28 current-version check for card_004, founder 2026-12-04).",
+      "superseded": false
+    },
     "tra/tra_kalenda_sw.html": {
       "sha256": "0c54ebc0359bd5d3da75f3b4a15af997d345b9a0a68f6ac8521d9510450a4f19",
       "bytes": 21131,
@@ -615,6 +633,15 @@
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
       "superseded": false
     },
+    "tra/tra_public_notice_vat_reduced_rate_16_2025_09_02.pdf": {
+      "sha256": "62e67fb50dbd21c41a7ea1ea843b0d7e7f0747df4f49bf344b5f4cb38093c141",
+      "bytes": 1969470,
+      "captured_local_mtime_utc": "2026-12-04T13:45:34Z",
+      "kind": "notice",
+      "edition": "TRA Public Notice 'Effective application of VAT reduced rate of 16%', Dar es Salaam, 2nd September 2025 (Commissioner General)",
+      "edition_evidence": "the page's own text: 'EFFECTIVE APPLICATION OF VAT REDUCED RATE OF 16% ... Dar es Salaam, 2nd September, 2025 ... PUBLIC NOTICE ... Issued by; Yusuph Juma Mwenda THE COMMISSIONER GENERAL'. States that effective application of s.5(6) depends on a further Public notice specifying the persons eligible and the manner, which the Commissioner General 'is currently working on'. Fetched with curl from tra.go.tz/images/uploads/public_notice/english/ 2026-12-04 (R28 pass for answer card_022).",
+      "superseded": false
+    },
     "tra/tra_sdl_page_en_2026_11_23.html": {
       "sha256": "c1d613e36baaec8f4f4c7660286c3b32f146b07f3dfbf35347b5c7f53525f327",
       "bytes": 58399,
@@ -640,6 +667,15 @@
       "kind": "portal",
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
+      "superseded": false
+    },
+    "tra/tra_taxes_and_duties_at_a_glance_2025_26.pdf": {
+      "sha256": "3f2b62caa11a8c32ddf89292e9d8ee6f87aee9306eaee30b11e615da6f7481db",
+      "bytes": 2204282,
+      "captured_local_mtime_utc": "2026-12-04T13:45:34Z",
+      "kind": "guide",
+      "edition": "TRA 'Taxes and Duties at a Glance 2025/26', July 2025",
+      "edition_evidence": "page 1: 'TAXES FOR OUR DEVELOPMENT JULY, 2025'; section 4.0 'Resident Individual Income Tax (Tanzania Mainland and Zanzibar) With effect from 1st July 2021', Monthly Income Tax Rate table (270,000 NIL; 8%; 20,000 + 20%; 68,000 + 25%; 128,000 + 30%). Fetched with curl from tra.go.tz/images/uploads/pages/ 2026-12-04 (R28 pass for answer card_004).",
       "superseded": false
     },
     "tra/tra_taxes_duties_2025_2026.pdf": {
@@ -806,6 +842,15 @@
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
       "superseded": false
     },
+    "wcf/wcf_contribution_2026_11_24.html": {
+      "sha256": "d8d51e1ec7b3301b5b6f674964bb236e0721c27ec4ce5b30ee96ec1ffaee1c76",
+      "bytes": 98436,
+      "captured_local_mtime_utc": "2026-11-24T08:35:17Z",
+      "kind": "portal",
+      "edition": "captured 2026-11-24T08:31:54Z (live page https://www.wcf.go.tz/pages/contribution; the site gives no edition or date)",
+      "edition_evidence": "Fetched by curl, HTTP 200, 98,436 bytes. wcf.go.tz is the Workers Compensation Fund's own portal (whitelisted; ownership verified 2026-10-05). Reads: 'michango katika sekta binafsi ni asilimia 0.5% na sekta ya umma asilimia 0.5% ya mapato ya mfanyakazi kila mwezi'. DATED, UNLIKE wcf/wcf_michango.html (capture date unrecorded, edition UNDECLARED), which carries the same text.",
+      "superseded": false
+    },
     "wcf/wcf_huduma.html": {
       "sha256": "db1556ce3cbb46aea7e9bab2a5bfe2704dc1ca7cb2a198dc6a77fc2e949d5a52",
       "bytes": 106851,
@@ -849,15 +894,6 @@
       "kind": "portal",
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
-      "superseded": false
-    },
-    "wcf/wcf_contribution_2026_11_24.html": {
-      "sha256": "d8d51e1ec7b3301b5b6f674964bb236e0721c27ec4ce5b30ee96ec1ffaee1c76",
-      "bytes": 98436,
-      "captured_local_mtime_utc": "2026-11-24T08:31:54Z",
-      "kind": "portal",
-      "edition": "captured 2026-11-24T08:31:54Z (live page https://www.wcf.go.tz/pages/contribution; the site gives no edition or date)",
-      "edition_evidence": "Fetched by curl, HTTP 200, 98,436 bytes. wcf.go.tz is the Workers Compensation Fund's own portal (whitelisted; ownership verified 2026-10-05). Reads: 'michango katika sekta binafsi ni asilimia 0.5% na sekta ya umma asilimia 0.5% ya mapato ya mfanyakazi kila mwezi'. DATED, UNLIKE wcf/wcf_michango.html (capture date unrecorded, edition UNDECLARED), which carries the same text.",
       "superseded": false
     }
   }

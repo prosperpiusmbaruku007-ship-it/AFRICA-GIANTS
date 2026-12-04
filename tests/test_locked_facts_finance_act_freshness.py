@@ -36,12 +36,9 @@ CURRENT_FINANCE_ACT_YEAR = 2026
 # key -> known_gap reason, ONLY for facts currently verified_as_at == "unknown". A fact NOT
 # in this dict is expected to pass outright; if it doesn't, that's a real, new regression.
 KNOWN_GAPS = {
-    'sdl_rate': 'verified_by cites "Finance Act 2023" + PWC Tax Summaries but has no direct-'
-               'read date attached -- SDL rate itself was separately confirmed unchanged by '
-               'FA2026 during this session\'s freshness audit (rates.py FINANCE_ACT_VERIFIED_'
-               'THROUGH[\'SDL\']), so the VALUE is not suspected wrong, only this fact\'s own '
-               'citation is undated.',
-    'sdl_threshold': 'verified_by cites "Finance Act 2021" with no direct-read date.',
+    # 'sdl_rate' and 'sdl_threshold' REMOVED 2026-12-04 (founder: R28 every Finance-Act-driven card against Finance Act 2026): Finance Act 2026 was READ DIRECTLY and its only amendment to the
+    # Vocational Education and Training Act is s.98 (s.19(1), the funding wording), so the levy rate and threshold are re-grounded as at 2026-12-04 (verified_as_at now carries that date; verified_by quotes it).
+    # The 'Finance Act 2023 reduced it' and 'Finance Act 2021 changed it' attribution sentences stay secondary and are not claimed.
     'vat_reduced_rates': 'verified_by is a TRA portal + CLAUDE.md cross-reference, no direct-'
                         'read date.',
     'vat_withholding_goods': 'verified_by cites Finance Act 2025 s.124 + a GN, no direct-read '
