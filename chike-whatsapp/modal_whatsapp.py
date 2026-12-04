@@ -825,7 +825,7 @@ def _note_core_touch(now=None):
         pass
 
 
-def _inbound_warm(sender, settings):
+def _inbound_warm(sender, settings, text=None, branch="answer", duplicate=False):
     """PARALLEL WARM-UP ON INBOUND (founder, 2026-12-04). Called from the webhook BEFORE the question is handed to answer_and_send. Issues both `.spawn()` calls back to back, so chike-inference and chike-core
     start TOGETHER instead of one after the other. Synchronous on purpose: two quick RPCs, and a detached thread could be frozen with the container once the webhook returns (see the .spawn() note at the top).
     No user content is sent, no output is read, every failure is swallowed: a warm-up can never cost a participant their answer. Returns {component: None-if-warmed | reason}."""
@@ -846,7 +846,17 @@ def _inbound_warm(sender, settings):
             v2 = bool(core.core_v2_enabled_for(core.sender_ids(sender, settings.sender_salt)[0], settings.core_v2_senders))
         except Exception:                                            # noqa: BLE001
             v2 = False
-        plan = core.inbound_warm_plan(enabled, now, last_i, last_c, v2)
+        plan = core.inbound_warm_plan(enabled, now, last_i, last_c, v2, text=text, branch=branch, duplicate=duplicate)
+        if plan["inference"] is None or plan["core"] is None:
+            # THE HOURLY CAP (founder, 2026-12-04: 4/hour, a hard ceiling in parse_prewarm_per_hour). One slot per warm-up EVENT, claimed atomically (put skip_if_exists) so a burst cannot overshoot; a store
+            # that cannot be read fails CLOSED here (no warm-up): the cap exists to save money, and a missed warm-up costs one slow first answer.
+            try:
+                _slots = core.inbound_warm_slots(now, _per_hour)
+                _got = any(BRIDGE_WATCH.put(k, now, skip_if_exists=True) for k in _slots)
+            except Exception:                                        # noqa: BLE001
+                _got = False
+            if not _got:
+                plan = {"inference": "hourly_cap" if plan["inference"] is None else plan["inference"], "core": "hourly_cap" if plan["core"] is None else plan["core"]}
         if plan["inference"] is None:
             _note_model_touch(now)                                   # BEFORE the spawn: a second message seconds later must see a warm-up already in flight
             ChikeModel().served_index_identity.spawn()
@@ -906,7 +916,9 @@ async def greet_and_send(sender: str, sender_lid: str = None):
     core = _core()
     settings = _settings()
     # Started BEFORE the first-contact send and run in a thread, so it neither waits for nor delays the greeting (see the pre-warm block above).
-    prewarm = asyncio.ensure_future(asyncio.to_thread(_prewarm_sync, sender, settings))
+    # NO PRE-WARM ON A GREETING (founder, 2026-12-04, Modal credits $30 -> $6; reverses the 2026-11-28 rule): a greeting never reaches a model, and each warm-up starts two GPU apps. The participant's QUESTION
+    # warms them (`_inbound_warm`, capped 4/hour). `_prewarm_sync` is kept only so its tests can show it is no longer called from here.
+    prewarm = asyncio.ensure_future(asyncio.sleep(0))
     try:
         disclosure = ((await _ensure_disclosure(sender, settings, alias=sender_lid))
                       if settings.disclosure_enabled else {})
@@ -1694,7 +1706,7 @@ def webhook(item: dict, token: str = None):
             futa_confirm.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"), text=parsed["text"])
         else:
             try:
-                _inbound_warm(parsed["sender"], _settings())          # wake chike-inference AND chike-core together, before anything else
+                _inbound_warm(parsed["sender"], _settings(), text=parsed["text"])          # wake chike-inference AND chike-core together, only for a message that will reach a model
             except Exception:                                        # noqa: BLE001
                 pass
             _chk = False
@@ -3112,9 +3124,37 @@ def _maybe_spawn_canary(now):
     day = core.canary_date(now)
     if not BRIDGE_WATCH.put(f"canary_claim_{day}", now, skip_if_exists=True):
         return None                                                  # another tick already claimed today's canary
-    run_model_canary.spawn()
+    run_cpu_canary.spawn()                                           # 2026-12-04 (cost): the daily check is CPU-only. The GPU canary `run_model_canary` stays, UNSCHEDULED, for when the founder asks.
     print(f"[canary] spawned for {day}", flush=True)
     return day
+
+
+@app.function(image=image, secrets=SECRETS, timeout=300)
+def run_cpu_canary():
+    """THE DAILY CANARY, CPU ONLY (founder, 2026-12-04: no timer ever wakes a GPU). One plain GET of chike-inference's /health (CPU web tier; `deep` is never sent) and one ping. It records its state under the same
+    key as the GPU canary, with path 'cpu_health' and model_calls None so a reader cannot mistake it for a model check."""
+    import json as _json
+    import time
+    import urllib.request
+    core = _core()
+    t0 = time.time()
+    url = "https://prosperpiusmbaruku007--chike-inference-health.modal.run"        # the PLAIN health (no ?deep): CPU web tier only; a constant, not an env key (the secret-keys test pins the set)
+    try:
+        with urllib.request.urlopen(url, timeout=90) as r:
+            out = _json.loads(r.read().decode("utf-8", "replace"))
+    except Exception as e:                                           # noqa: BLE001
+        out = {"error": type(e).__name__}
+    kind, reason = core.cpu_canary_verdict(out)
+    latency = round(time.time() - t0, 1)
+    configured = bool(os.environ.get("HEALTHCHECK_CANARY_URL", "").strip())
+    ping_ok, ping_err = (_ping_healthcheck(kind, ("CPU canary (the web tier only, NOT the model): " + (reason or ""))[:1000], url_env="HEALTHCHECK_CANARY_URL") if configured else (False, "not configured"))
+    state = {"last_run_ts": time.time(), "verdict": kind, "reason": reason, "latency_s": latency, "ping_ok": ping_ok, "ping_error": ping_err, "path": "cpu_health", "model_calls": None}
+    try:
+        BRIDGE_WATCH["model_canary"] = state
+    except Exception as e:                                           # noqa: BLE001
+        print(f"[canary] state not stored: {type(e).__name__}", flush=True)
+    print(f"[canary] cpu {kind} latency={latency}s ping_ok={ping_ok} {reason}", flush=True)
+    return {"verdict": kind, "reason": reason, "latency_s": latency}
 
 
 @app.function(image=image, secrets=SECRETS, timeout=1800)

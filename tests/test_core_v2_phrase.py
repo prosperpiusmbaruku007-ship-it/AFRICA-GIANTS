@@ -137,6 +137,26 @@ def test_the_authority_mapping(q, key):
     assert PH.authority_for(q) == key
 
 
+@pytest.mark.parametrize("q,key", [
+    ("W.C.F inalipwa na nani?", "wcf"), ("w.c.f inalipwa na nani", "wcf"), ("N.S.S.F inalipwa lini?", "nssf"), ("P.A.Y.E ni kiasi gani?", "tra"), ("S.D.L inalipwa lini?", "tra"),
+    ("O.S.H.A inahitaji nini", "osha"), ("T.R.A wanasema nini", "tra")])
+def test_dotted_acronyms_map_to_their_authority(q, key):
+    """R45 specimen, 2026-12-04 live: 'W.C.F inalipwa na nani?' got 'thibitisha na mamlaka husika' because \bwcf\b cannot match 'W.C.F'. A WCF question must name WCF (wcf.go.tz)."""
+    assert PH.authority_for(q) == key
+
+
+def test_undot_only_touches_single_letter_runs_so_domains_and_prose_are_unchanged():
+    for t in ("wcf.go.tz ni tovuti ya WCF", "tra.go.tz", "Mwajiri analipa. Kisha anaenda.", "a.b.c.d ni mfano? hapana, e.g. no"):
+        out = PH.undot_acronyms(t)
+        assert ("go.tz" in out) == ("go.tz" in t) and out.count(".") >= t.count(".") - 4
+    assert PH.undot_acronyms("wcf.go.tz ni tovuti ya W.C.F") == "wcf.go.tz ni tovuti ya WCF"
+
+
+def test_the_unsure_reply_for_a_dotted_wcf_question_names_wcf():
+    r = PH.unsure_reply(PH.authority_for("W.C.F inalipwa na nani?"))
+    assert r == "Sina uhakika na hilo; thibitisha na WCF (wcf.go.tz)." and "mamlaka husika" not in r
+
+
 def test_every_authority_is_a_government_portal_or_the_generic_phrase_and_the_model_names_none():
     """2026-12-03: the model no longer chooses the authority (the hand read: the Labour Ministry named on 42 of 264 phrased replies, 0 in the v1 arm). The schema has no authority field."""
     assert "authority" not in PH.PHRASE_SCHEMA["properties"] and "authority" not in PH.PHRASE_SCHEMA["required"]

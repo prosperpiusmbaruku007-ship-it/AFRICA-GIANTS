@@ -14,9 +14,9 @@ def _cls_kwargs():
     raise AssertionError("ChikeModel's @app.cls decorator not found")
 
 
-def test_the_gpu_class_scales_down_after_600_seconds():
+def test_the_gpu_class_scales_down_after_150_seconds():
     kw = _cls_kwargs()
-    assert isinstance(kw["scaledown_window"], ast.Constant) and kw["scaledown_window"].value == 600
+    assert isinstance(kw["scaledown_window"], ast.Constant) and kw["scaledown_window"].value == 150  # 600 -> 150 (founder, 2026-12-04, cost)
 
 
 def test_no_always_warm_is_ever_configured_on_the_gpu_class():

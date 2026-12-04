@@ -117,7 +117,7 @@ def _fn(name):
 def test_the_webhook_warms_both_BEFORE_it_hands_the_question_over_and_swallows_failures():
     fn = _fn("webhook")
     src = ast.unparse(fn)
-    assert "_inbound_warm(parsed['sender'], _settings())" in src
+    assert "_inbound_warm(parsed['sender'], _settings(), text=parsed['text'])" in src
     assert src.index("_inbound_warm(") < src.index("answer_and_send.spawn("), "warm first, then spawn the answer"
     call = next(n for n in ast.walk(fn) if isinstance(n, ast.Call) and ast.unparse(n.func) == "_inbound_warm")
     holder = next(t for t in ast.walk(fn) if isinstance(t, ast.Try) and any(c is call for c in ast.walk(t)))

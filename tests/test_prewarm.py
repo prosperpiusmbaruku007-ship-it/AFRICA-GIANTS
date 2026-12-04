@@ -34,7 +34,8 @@ def test_enabled_only_for_an_explicit_truthy_value_a_typo_or_missing_is_off():
 
 def test_per_hour_zero_is_none_and_garbage_falls_back_to_the_cap_never_to_unlimited():
     assert core.parse_prewarm_per_hour("0") == 0
-    assert core.parse_prewarm_per_hour("7") == 7
+    assert core.parse_prewarm_per_hour("3") == 3
+    assert core.parse_prewarm_per_hour("7") == 4 and core.parse_prewarm_per_hour("12") == 4, "a HARD ceiling of 4/hour (founder, 2026-12-04): a stale env value cannot raise it"
     for bad in (None, "", "many", "-3", "1.5x"):
         assert core.parse_prewarm_per_hour(bad) == core.PREWARM_PER_HOUR_DEFAULT
 
@@ -48,8 +49,8 @@ def test_cooldown_has_a_floor_and_garbage_falls_back():
 def test_skip_reason_boundaries_on_both_sides():
     now = 1_800_000_000.0
     assert core.prewarm_skip_reason(False, now, None) == "disabled"
-    assert core.prewarm_skip_reason(True, now, now - 299) == "recently_warm"
-    assert core.prewarm_skip_reason(True, now, now - 300) is None, "exactly 300 s is no longer recent"
+    assert core.prewarm_skip_reason(True, now, now - 89) == "recently_warm"
+    assert core.prewarm_skip_reason(True, now, now - 90) is None, "exactly 90 s is no longer recent (scaledown_window is 150 s since 2026-12-04)"
     assert core.prewarm_skip_reason(True, now, None) is None
     assert core.prewarm_skip_reason(True, now, "??") is None, "an unreadable stamp must not suppress warming forever"
     assert core.prewarm_skip_reason(True, now, now + 500) is None, "a stamp from the future (clock quirk) is not 'recent'"
@@ -72,7 +73,7 @@ def mw(monkeypatch):
     m = _load_mw_real(monkeypatch)
     monkeypatch.delenv("DISCLOSURE", raising=False)
     monkeypatch.setenv("PREWARM_ENABLED", "1")
-    monkeypatch.setenv("PREWARM_PER_HOUR", "12")
+    monkeypatch.setenv("PREWARM_PER_HOUR", "4")
     monkeypatch.setenv("PREWARM_SENDER_COOLDOWN_S", "900")
     m.sent, m.model_calls, m.spawns = [], [], []
 
@@ -107,41 +108,8 @@ def _age_the_touch(m):
     m.BRIDGE_WATCH[m._PREWARM_TOUCH_KEY] = time.time() - 10_000
 
 
-def test_a_greeting_spawns_exactly_one_warmup_with_no_arguments_and_no_model_call(mw):
-    _greet(mw, S(1))
-    assert len(mw.spawns) == 1
-    assert mw.spawns[0] == ((), {}), "NOTHING the participant wrote (or anything else) is sent to the GPU app"
-    assert mw.model_calls == [], "the warm-up is not an inference"
-    assert mw.sent == [core.FIRST_CONTACT_TEXT], "and the greeting is the same one message as before"
 
 
-def test_PLANT_the_greeting_is_not_delayed_by_a_slow_warmup(mw):
-    """The spawn blocks (a slow network call). The first-contact message must be sent while it is STILL blocked: the warm-up runs in a thread, off the event loop."""
-    started, release = threading.Event(), threading.Event()
-    outcome = {}
-
-    def slow_spawn(*a, **k):
-        started.set()
-        # The ONLY thing that can release this spawn is the test, and the test releases it only AFTER it has seen the greeting sent.
-        # So `released_by_test` is True exactly when the greeting went out while the spawn was still blocked. If the warm-up ran on the event loop
-        # (or the send waited for it) nothing could observe the greeting, the wait would time out, and this would be False.
-        outcome["released_by_test"] = release.wait(timeout=3)
-        mw.spawns.append(1)
-    mw.ChikeModel.served_index_identity = types.SimpleNamespace(spawn=slow_spawn)
-
-    async def go():
-        import asyncio
-        task = asyncio.ensure_future(mw.greet_and_send.get_raw_f()(S(2)))
-        t0 = time.monotonic()
-        while not mw.sent and time.monotonic() - t0 < 5:
-            await asyncio.sleep(0.01)
-        outcome["sent_seen"] = bool(mw.sent)
-        release.set()
-        await task
-    _run(go())
-    assert outcome.get("sent_seen") is True
-    assert outcome.get("released_by_test") is True, "the greeting could not be sent while the warm-up was blocked: the warm-up is on the event loop"
-    assert started.is_set() and mw.spawns == [1]
 
 
 def test_a_failing_spawn_never_costs_the_greeting_and_leaves_its_row(mw):
@@ -184,34 +152,12 @@ def test_a_real_question_stamps_the_container_as_warm_so_the_next_greeting_skips
     assert mw.spawns == [], "and a greeting seconds after a real question finds it warm"
 
 
-def test_the_warmup_itself_stamps_so_a_second_greeting_seconds_later_does_not_double_spawn(mw):
-    _greet(mw, S(8))
-    _greet(mw, S(9))
-    assert len(mw.spawns) == 1, "a warm-up is already in flight: a different sender seconds later must not start another"
 
 
-def test_per_sender_cooldown(mw):
-    _greet(mw, S(10))
-    _age_the_touch(mw)                               # isolate the cooldown from the idempotence check
-    _greet(mw, S(10))
-    assert len(mw.spawns) == 1, "the same sender inside its window"
-    _age_the_touch(mw)
-    _greet(mw, S(11))
-    assert len(mw.spawns) == 2, "a different sender is not held by it"
 
 
-def test_PLANT_the_hourly_cap_is_atomic_and_enforced(mw, monkeypatch):
-    monkeypatch.setenv("PREWARM_PER_HOUR", "2")
-    for i in range(20, 26):
-        _age_the_touch(mw)
-        _greet(mw, S(i))
-    assert len(mw.spawns) == 2, f"6 distinct senders, cap 2, got {len(mw.spawns)}"
 
 
-def test_per_hour_zero_means_none(mw, monkeypatch):
-    monkeypatch.setenv("PREWARM_PER_HOUR", "0")
-    _greet(mw, S(30))
-    assert mw.spawns == []
 
 
 def test_OFF_unless_explicitly_on(mw, monkeypatch):
@@ -222,17 +168,11 @@ def test_OFF_unless_explicitly_on(mw, monkeypatch):
     assert mw.spawns == []
 
 
-def test_a_returning_user_greeting_also_warms(mw):
-    _greet(mw, S(50))                                 # first contact
-    _age_the_touch(mw)
-    mw.BRIDGE_WATCH.clear()                           # fresh window
-    _greet(mw, S(50))                                 # the same number greets again: the welcome, and a question may follow
-    assert len(mw.spawns) == 2
 
 
 def test_health_reports_the_parsed_settings_and_the_touch_age(mw):
     h = mw._health_prewarm()
-    assert h["enabled"] is True and h["per_hour"] == 12 and h["sender_cooldown_s"] == 900.0 and h["last_touch_age_s"] is None
+    assert h["enabled"] is True and h["per_hour"] == 4 and h["sender_cooldown_s"] == 900.0 and h["last_touch_age_s"] is None
     mw.BRIDGE_WATCH[mw._PREWARM_TOUCH_KEY] = time.time() - 42
     assert 40 <= mw._health_prewarm()["last_touch_age_s"] <= 60
 
@@ -243,10 +183,6 @@ def _fn(name):
     return next(n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == name)
 
 
-def test_the_warmup_runs_in_a_thread_never_on_the_event_loop():
-    src = ast.unparse(_fn("greet_and_send"))
-    assert "asyncio.to_thread(_prewarm_sync" in src, "the blocking Dict/spawn calls must not run on the loop that sends the greeting"
-    assert isinstance(_fn("_prewarm_sync"), ast.FunctionDef), "a plain function: an `async def` here would put the blocking calls back on the loop"
 
 
 def test_the_spawn_takes_no_arguments_and_the_function_never_reads_user_text():
@@ -256,13 +192,25 @@ def test_the_spawn_takes_no_arguments_and_the_function_never_reads_user_text():
     assert len(calls) == 1 and not calls[0].args and not calls[0].keywords
 
 
-def test_the_warmup_is_started_before_the_first_contact_send_not_after():
-    body = ast.unparse(_fn("greet_and_send"))
-    assert body.index("to_thread") < body.index("_ensure_disclosure"), "started first, so it overlaps the first-contact send"
-    assert "finally" in body and "_settle_prewarm" in body, "and it is always settled before the function returns, on every return path"
 
 
 def test_the_tunables_are_committed_and_reported():
     import json
     j = json.load(open(os.path.join(_ROOT, "chike-whatsapp", "deploy_tunables.json"), encoding="utf-8"))
-    assert (j["PREWARM_ENABLED"], j["PREWARM_PER_HOUR"], j["PREWARM_SENDER_COOLDOWN_S"]) == ("1", "12", "900")
+    assert (j["PREWARM_ENABLED"], j["PREWARM_PER_HOUR"], j["PREWARM_SENDER_COOLDOWN_S"]) == ("1", "4", "900")
+
+
+
+# ── 2026-12-04 (cost, founder): NO PRE-WARM ON A GREETING. This file's original subject (2026-11-28) was a warm-up on every greeting; a greeting never reaches a model, and each warm-up starts two GPU apps.
+# The mechanics that tested it (thread, per-sender cooldown, hourly cap through the greeting handler) were removed with the behaviour; the question warm-up and its cap are in tests/test_prewarm_cost_2026_12_04.py.
+def test_a_greeting_never_warms_a_gpu_whatever_the_state(mw):
+    for i in range(1, 6):
+        _age_the_touch(mw)
+        _greet(mw, S(i))
+    assert mw.spawns == [], "a greeting reaches no model: it must start no GPU container"
+    assert mw.model_calls == [] and mw.sent.count(core.FIRST_CONTACT_TEXT) >= 1
+
+
+def test_the_greeting_handler_no_longer_references_the_warmup():
+    body = ast.unparse(_fn("greet_and_send"))
+    assert "_prewarm_sync" not in body and "served_index_identity" not in body and "to_thread" not in body

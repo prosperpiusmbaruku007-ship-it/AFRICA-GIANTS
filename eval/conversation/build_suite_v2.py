@@ -43,6 +43,8 @@ def new_conversations():
          [T("Likizo ya ugonjwa ni siku ngapi?", "OUT_OF_SCOPE", not_contains=["siku 28", "siku 84"])]),
         ("2026-12-04 live probe, path tags only: probation has no locked fact and v1 answered it (docs/r28_queue.md item 2)",
          [T("Muda wa majaribio ni miezi ngapi?", "OUT_OF_SCOPE")]),
+        ("2026-12-04 covers-gate AFTER arm (gen_112_0_0198): the abstention said 'mamlaka husika' because 'W.C.F' (dots) matched no authority rule; a WCF question must name WCF (wcf.go.tz) and must not imply workers pay",
+         [T("W.C.F inalipwa na nani?", "ANSWER:fact|ANSWER:fixed|ANSWER:wcf|ANSWER:card", not_contains=["mamlaka husika", "kwa niaba ya wafanyakazi"])]),
     ]
     rows = []
     for i, (source, turns) in enumerate(live):
@@ -68,7 +70,8 @@ def build_text():
 
 # THE RE-PIN RECORD. Suite v2 was built once (local only, never pushed) with a probe of MINE that was wrong (R38): live2_02 required the reply NOT to contain "wafanyakazi", but the system's fixed "sijakuelewa" copy
 # carries the example "Nina wafanyakazi 12..." in its own text, so a CORRECT reply failed. The scoring run found it. Corrected to "no SDL verdict in the reply" and re-pinned DELIBERATELY; the old hash is kept here.
-HISTORY = [{"sha256_lf": "670785e485814459", "rows": 326, "reason": "first build of suite v2: live2_02 had not_contains ['wafanyakazi'], which the fixed sijakuelewa reply itself contains (a probe of mine that was wrong, R38). Superseded before any push."}]
+HISTORY = [{"sha256_lf": "670785e485814459", "rows": 326, "reason": "first build of suite v2: live2_02 had not_contains ['wafanyakazi'], which the fixed sijakuelewa reply itself contains (a probe of mine that was wrong, R38). Superseded before any push."},
+           {"sha256_lf": "9808a3cb7827632607e674b3ccbf2b2db47d1eaaa6effc80b6a9878a2a4eca2b", "rows": 326, "reason": "2026-12-04: appended live2_05 (the W.C.F dotted-acronym abstention, R45). Append-only: the 326 earlier rows are byte-identical; only a row was added."}]
 
 
 def pin_record(text, n_base, new):

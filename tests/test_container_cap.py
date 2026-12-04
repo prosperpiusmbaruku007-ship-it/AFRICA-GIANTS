@@ -25,11 +25,11 @@ def test_every_gpu_class_is_capped_at_one_container():
         assert kw.get("max_containers") == "1", (path, kw)
 
 
-def test_no_keep_warm_sneaks_in_with_the_cap_and_the_scaledown_window_is_unchanged():
+def test_no_keep_warm_sneaks_in_with_the_cap_and_the_scaledown_window_is_150():
     for path in ("chike-core/modal_core.py", "chike-inference/modal_app.py"):
         (_, kw), = _cls_decorators(path)
         assert "min_containers" not in kw and "buffer_containers" not in kw, "keep-warm is a separate, undecided founder decision"
-        assert kw.get("scaledown_window") == "600"
+        assert kw.get("scaledown_window") == "150"  # 600 -> 150, founder 2026-12-04 (cost)
 
 
 def test_the_gpu_and_timeout_settings_are_untouched():

@@ -139,7 +139,7 @@ CORE_MEMORY_MIB = 24576
 
 # max_containers=1 (founder, 2026-12-04, for the PILOT): the parallel warm-up (webhook) and the real request each looked like a pending input while the first container was still starting, and Modal started a SECOND
 # container (measured 16:04-16:06: two EngineCore inits, the second never used, ~10 idle L4 minutes per cold start). One container: the warm-up and the request queue on it. Revisit when the cohort outgrows one GPU.
-@app.cls(image=image, gpu="L4", volumes={WEIGHTS_DIR: weights}, secrets=secrets, scaledown_window=600, timeout=1800, memory=CORE_MEMORY_MIB, max_containers=1)
+@app.cls(image=image, gpu="L4", volumes={WEIGHTS_DIR: weights}, secrets=secrets, scaledown_window=150, timeout=1800, memory=CORE_MEMORY_MIB, max_containers=1)
 class CoreQwen(_Core):
     """PRODUCTION. Founder's decision 2026-12-03 (decision 4): the snapshot investigation is PARKED and this is the plain compile-cache start, NO snapshot attempt, scale to zero, NO keep-warm.
     Evidence: 16 restore attempts over 5 hours, 13 failed (each ~130 s, the same as this path's measured ~128 s); 0 of 3 verifiable restores after the memory request; a failed restore costs the same as none.

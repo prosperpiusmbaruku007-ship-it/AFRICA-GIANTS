@@ -3019,9 +3019,10 @@ def review_summary(items, signing_key=None, test_hashes=()):
 # A cold GPU start is 45-72 s of a participant's first answer (measured: 8 of 15 answered questions were cold, p50 58 s to draft vs 10 s warm). A greeting is a strong signal a question is
 # coming, so the webhook asks the GPU app to START A CONTAINER (a cheap existing method, no generation, no user content, output unused) while the first-contact message is being sent.
 # The policy is pure and fail-closed: anything unparseable means NO warm-up, because the cost of a wrong yes is GPU money and the cost of a wrong no is the old behaviour.
-PREWARM_PER_HOUR_DEFAULT = 12
+PREWARM_PER_HOUR_DEFAULT = 4      # 12 -> 4 (founder, 2026-12-04, Modal credits $30 -> $6): each warm-up starts TWO GPU apps, each idling a scaledown window afterwards
+PREWARM_PER_HOUR_MAX = 4          # a HARD ceiling: an env value above it is clamped, so a stale or mistyped PREWARM_PER_HOUR cannot raise the cost
 PREWARM_SENDER_COOLDOWN_DEFAULT_S = 900.0
-PREWARM_RECENT_TOUCH_S = 300.0    # a model call (or a warm-up) this recent means the container is up: scaledown_window is 600 s, so 300 s leaves margin
+PREWARM_RECENT_TOUCH_S = 90.0     # a model call (or a warm-up) this recent means the container is up: scaledown_window is 150 s (2026-12-04; was 600 s with 300 here), so 90 s leaves margin. A larger value would call a container that already scaled down 'warm' and skip the warm-up
 
 
 def parse_prewarm_enabled(v):
@@ -3035,7 +3036,7 @@ def parse_prewarm_per_hour(v):
         n = int(str(v).strip())
     except Exception:                                                # noqa: BLE001
         return PREWARM_PER_HOUR_DEFAULT
-    return n if n >= 0 else PREWARM_PER_HOUR_DEFAULT
+    return min(n, PREWARM_PER_HOUR_MAX) if n >= 0 else PREWARM_PER_HOUR_DEFAULT
 
 
 def parse_prewarm_cooldown_s(v):
@@ -3059,13 +3060,57 @@ def prewarm_skip_reason(enabled, now_ts, last_touch_ts, recent_s=PREWARM_RECENT_
     return None
 
 
-def inbound_warm_plan(enabled, now_ts, last_inference_ts, last_core_ts, v2_sender):
+_SMALLTALK_WORDS = frozenset((
+    "asante", "shukran", "ahsante", "thanks", "thank", "you", "barikiwa", "hongera", "sawa", "ok", "okay", "poa", "vizuri", "nimeelewa", "nimeona", "safi", "haya", "ndiyo", "ndio", "hapana", "la",
+    "hujambo", "hamjambo", "habari", "mambo", "vipi", "salaam", "salam", "shikamoo", "hello", "hi", "hey", "za", "asubuhi", "mchana", "jioni", "yako", "yenu", "njema", "nzuri", "kwaheri", "baadaye",
+    "tutaonana", "usiku", "mwema", "karibu", "chike", "start", "help", "msaada", "sana", "tena", "na", "wewe"))
+_MENU_REPLY = re.compile(r"^\W*[1-9]\W*$")
+_PLAIN_TOKEN = re.compile(r"[^\W_]+", re.UNICODE)
+
+
+def inbound_warm_skip_reason(text=None, branch="answer", duplicate=False):
+    """WHY AN INBOUND MESSAGE MUST NOT WAKE A GPU (founder, 2026-12-04, Modal credits $30 -> $6). None = it may. A warm-up is for a message that WILL REACH A MODEL; each of these will not:
+      duplicate      a redelivery of a message already handled
+      branch:<x>     anything the webhook routes away from the answer path (reviewer reply, non-roster drop, greeting, FUTA, ACHA/opt-out, FUTA confirmation)
+      reviewer_command  the exact word TUMA (a reviewer's approval; with no quote it is refused and never answered by a model)
+      menu_reply     a bare 1-9 (the answer to a numbered menu, served model-free)
+      small_talk     a message made ONLY of greeting / thanks / acknowledgement / farewell words ('asante, na SDL je?' has other words and is a question)
+    PURE. Fails toward WARMING when `text` is missing or odd: the cost of a wrong skip is ~2 min on a real question, the cost of a wrong warm is GPU money, and the two are bounded by the 4/hour cap."""
+    if duplicate:
+        return "duplicate"
+    if branch != "answer":
+        return f"branch:{branch}"
+    if not isinstance(text, str):
+        return None
+    t = text.strip().lower()
+    if t.strip(" .!?*_~").strip() == "tuma":
+        return "reviewer_command"
+    if _MENU_REPLY.match(t):
+        return "menu_reply"
+    toks = _PLAIN_TOKEN.findall(t)
+    if toks and len(toks) <= 6 and all(k in _SMALLTALK_WORDS for k in toks):
+        return "small_talk"
+    if _plain_word(t) in ("acha", "stop", "futa"):
+        return "branch:opt_out_or_futa"
+    return None
+
+
+def inbound_warm_plan(enabled, now_ts, last_inference_ts, last_core_ts, v2_sender, text=None, branch="answer", duplicate=False):
     """WHAT TO WARM WHEN A QUESTION ARRIVES (founder, 2026-12-04). The two GPU apps cold-started ONE AFTER THE OTHER on the first answer of the day (inference ~35 s, then core ~109 s, because core is only
     called by inference): ~195 s. Waking BOTH at the webhook, in parallel, makes the starts overlap (expected ~130 s). -> {"inference": None | reason, "core": None | reason}; None means WARM IT.
     Inference is warmed for every sender; core only for a v2 sender (nobody else calls it). Each component is idempotent on its OWN last-use stamp (a warm container is left alone), and the switch is the existing
-    PREWARM_ENABLED. PURE."""
+    PREWARM_ENABLED. 2026-12-04 (cost): a message that will not reach a model (`inbound_warm_skip_reason`) warms NEITHER. PURE."""
+    skip = inbound_warm_skip_reason(text, branch, duplicate)
+    if skip:
+        return {"inference": skip, "core": skip}
     return {"inference": prewarm_skip_reason(enabled, now_ts, last_inference_ts),
             "core": ("not_v2_sender" if not v2_sender else prewarm_skip_reason(enabled, now_ts, last_core_ts))}
+
+
+def inbound_warm_slots(now_ts, per_hour):
+    """The global hourly slot keys for INBOUND warm-ups (claimed with put(skip_if_exists), so a burst cannot overshoot). Its own namespace: a warm-up for a question must not be starved by greetings, and there are none now."""
+    hour = int(float(now_ts) // 3600)
+    return [f"prewarm:i:{hour}:{i}" for i in range(max(0, int(per_hour)))]
 
 
 def prewarm_keys(sender_hash, now_ts, cooldown_s, per_hour):
@@ -3313,6 +3358,25 @@ def canary_verdict(out, expect=CANARY_EXPECT):
     missing = [e for e in expect if e not in reply]
     if missing:
         return "fail", f"the reply lacks the expected figure {missing}: {reply[:120]!r}"
+    return "ok", ""
+
+
+def cpu_canary_verdict(health):
+    """('ok' | 'fail', reason) for the DAILY CPU CANARY (founder, 2026-12-04, Modal credits $30 -> $6: NO TIMER WAKES A GPU). It reads chike-inference's PLAIN /health, which is served by the CPU web tier and never touches the GPU
+    class (only `?deep=1`, which needs a token, does). It therefore proves the web tier is up and serving a build; it does NOT prove the model answers, and says so in the dashboard label. FAIL CLOSED on anything else."""
+    if not isinstance(health, dict):
+        return "fail", "no health object"
+    if health.get("error"):
+        return "fail", f"the health call errored ({str(health.get('error'))[:80]})"
+    if health.get("status") != "ok":
+        return "fail", f"status is {health.get('status')!r}, not 'ok'"
+    if health.get("app") != "chike-inference":
+        return "fail", f"app is {health.get('app')!r}, not 'chike-inference'"
+    b = health.get("build")
+    if not isinstance(b, str) or not b.strip():
+        return "fail", "no build reported"
+    if health.get("deep") is not False:
+        return "fail", "the reply was not the plain (CPU) health: a deep check would have touched the GPU"
     return "ok", ""
 
 

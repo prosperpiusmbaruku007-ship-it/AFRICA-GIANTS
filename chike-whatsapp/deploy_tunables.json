@@ -23,7 +23,8 @@
   "_ack_2026_12_02": "SLOW_ACK_AFTER_S is now 60 and means: the participant has heard NOTHING for ~60 s (founder, 2026-12-02). At most ONE ack per 30-minute conversation (ACK_SESSION_S); none if a reply already reached them. The ack text is one sentence.",
   "_ack_2026_11_27": "SECOND_ACK_AFTER_S was REMOVED: there is exactly one acknowledgement per question now (founder, 2026-11-27); SLOW_ACK_AFTER_S is its threshold and 0 disables it.",
   "PREWARM_ENABLED": "1",
-  "PREWARM_PER_HOUR": "12",
+  "PREWARM_PER_HOUR": "4",
   "PREWARM_SENDER_COOLDOWN_S": "900",
-  "_prewarm_2026_11_28": "Pre-warm on greeting (founder, 2026-11-28). A greeting spawns a cheap GPU-app method so a container is starting while the first-contact message is sent; no user content, no output used. PREWARM_PER_HOUR caps ALL senders together (0 = none); PREWARM_SENDER_COOLDOWN_S is the per-sender window; a model call or warm-up in the last 300 s suppresses it (code constant). Anything other than 1/true/yes/on in PREWARM_ENABLED is OFF."
+  "_prewarm_2026_12_04": "COST (founder, 2026-12-04, Modal credits $30 -> $6): PREWARM_PER_HOUR is 4 and is a HARD ceiling in code (a larger env value is clamped). The pre-warm now fires ONLY for an inbound message that will reach a model (never a greeting, TUMA, a bare menu digit, small talk, ACHA/FUTA, a reviewer reply, or a duplicate), and a recent touch means 90 s (scaledown_window is 150 s).",
+  "_prewarm_2026_11_28": "SUPERSEDED for greetings (see _prewarm_2026_12_04). Pre-warm on greeting (founder, 2026-11-28). A greeting spawns a cheap GPU-app method so a container is starting while the first-contact message is sent; no user content, no output used. PREWARM_PER_HOUR caps ALL senders together (0 = none); PREWARM_SENDER_COOLDOWN_S is the per-sender window; a model call or warm-up in the last 300 s suppresses it (code constant). Anything other than 1/true/yes/on in PREWARM_ENABLED is OFF."
 }

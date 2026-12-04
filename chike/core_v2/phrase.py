@@ -80,10 +80,20 @@ _AUTH_RULES = [
 ]
 
 
+_DOTTED_ACRONYM = re.compile(r"(?<![A-Za-z])(?:[A-Za-z]\.)+[A-Za-z](?![A-Za-z])")
+
+
+def undot_acronyms(text):
+    """'W.C.F' -> 'WCF', 'P.A.Y.E.' -> 'PAYE' (2026-12-04 live: 'W.C.F inalipwa na nani?' matched no rule because every rule is word-bounded on the undotted name, so the unsure reply said 'mamlaka husika').
+    Only runs of SINGLE letters joined by dots: 'wcf.go.tz' and 'go.tz' are untouched (each dot there follows a multi-letter word)."""
+    return _DOTTED_ACRONYM.sub(lambda m: m.group(0).replace(".", ""), text or "")
+
+
 def authority_for(question, facts=()):
-    blob = (question or "") + " " + " ".join(facts or ())
+    question = undot_acronyms(question)
+    blob = question + " " + " ".join(facts or ())
     for key, rx in _AUTH_RULES:
-        if rx.search(question or ""):          # the QUESTION decides first: facts are noisy
+        if rx.search(question):                # the QUESTION decides first: facts are noisy
             return key
     for key, rx in _AUTH_RULES:
         if rx.search(blob):

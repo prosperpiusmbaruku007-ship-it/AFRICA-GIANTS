@@ -1,5 +1,13 @@
 # Africa Giants — Project Progress
 
+## 2026-12-04 (night) -- GPU COST CONTROLS SHIPPED; COVERS-GATE bad_shape WAS FAILING OPEN; W.C.F AUTHORITY FIX; SUITE v2 live2_05.
+
+- **Covers gate (founder's note, recorded as the finding):** `bad_shape` was failing **OPEN**: on 18 of 62 fact turns the judge's repeated-index reply was rejected, `selection.run` returned a fallback, the pipeline ignored it, and v1's answer shipped
+  **unchecked** (17 of them are now checked and pass; 1 now abstains). **The fix closes a safety hole; it is not an abstention cause.** My over-abstention hypothesis was wrong (before/after: bad_shape 18 -> 0, covered 42 -> 59, abstentions 2 -> 3; 1 reply changed).
+  Artifacts: `eval/results/covers_badshape_{before,after}_2026_12_04.json`, harness `eval/core_v2/covers_badshape_2026_12_04.py`.
+- **W.C.F (R45):** the one changed turn abstained with "mamlaka husika" because every authority rule is word-bounded on the undotted name and `W.C.F` matched none. `phrase.undot_acronyms` strips dots from single-letter runs before matching; the unsure reply now names WCF (wcf.go.tz). Tests + a plant (8 fail with the fix disabled); suite v2 `live2_05` appended (old pin hash and reason kept in its history).
+- **Cost controls (docs/decisions/2026-12-04_gpu_cost_controls.md):** CPU-only daily canary; pre-warm only for messages that reach a model, 4/hour hard cap, never on a greeting (reverses 2026-11-28); scaledown_window 150 s on core and inference; `chike-core-dev` undeployed; R46 added. **Not found: the cause of the $24.** Bottom-up from artifacts explains a fraction; the Modal Usage page is the authority.
+
 ## 2026-12-04 (latest) -- CARD-SERVING PATH: BUILT AND DEPLOYED OFF; THE JUDGE CANNOT BE THE THIRD CONDITION. NOTHING IS SERVED. DECISION NEEDED.
 
 - Deployed `99950c7` (inference, whatsapp, core; webhook check PASS). `CORE_V2_CARD_SENDERS` is empty. The deployed judge parses badly on every call (`judge_bad_shape`: with one candidate the model repeats `first` in `second`), so it serves NOTHING: 100 live calibration probes, 0 served (`eval/results/cards_live_calibration_2026_12_04.json`).

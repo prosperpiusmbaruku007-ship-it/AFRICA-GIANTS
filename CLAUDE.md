@@ -1579,6 +1579,14 @@ introduced it.
    locked. **So the trigger to re-check refusals is ADDING A DOMAIN, not editing a phrase** —
    and adding a domain does not look like touching refusals, which is exactly why it is missed.
 
+### ⛔⛔ R46 — EVERY LIVE / GPU RUN STATES ITS ESTIMATED GPU COST FIRST. OVER ~$1 NEEDS THE FOUNDER'S OK. RUNS ARE BATCHED INTO ONE WINDOW PER DAY. (founder's rule, 2026-12-04)
+
+**Origin.** Modal credits fell from $30 to about $6 before Chike has any participant. The measurement runs of 2026-12-03/04 (hold-out arms, frames, calibration, the covers BEFORE/AFTER arms, determinism) each ran on both GPU apps and then idled a 10-minute scaledown window, and none stated what it would cost.
+1. **Before any live run or deploy-warm: state the estimate** (calls x seconds x the GPU apps it touches, plus the scaledown tail, at the dashboard's rate) in the message that proposes it. A v2 turn touches BOTH chike-inference and chike-core.
+2. **Over about $1: wait for the founder's OK.** Offline arms, derivations from stored artifacts and CPU-only checks need none.
+3. **Batch live runs into one window per day** so the scaledown tail is paid once. A harness that writes after every row (R16) is still the rule.
+4. **No timer ever wakes a GPU** (enforced by `tests/test_prewarm_cost_2026_12_04.py`). The pre-warm fires only for a message that will reach a model, capped 4/hour. Record: `docs/decisions/2026-12-04_gpu_cost_controls.md`.
+
 ### ⛔⛔ R45 — EVERY LIVE MISUNDERSTANDING BECOMES A PERMANENT CONVERSATION TEST THE SAME DAY, AND A DEMO IS REHEARSED BEFORE IT IS GIVEN. (founder's rule, 2026-12-02)
 
 **Origin.** The 2026-11-30 demo and the 2026-12-01 live checks exposed, in two days, a typo that hid a stated headcount ("nna wafanyakayi 6"), a bare "6" answered with an unrelated GN487A paragraph, PAYE computed on a TOTAL payroll as one salary,

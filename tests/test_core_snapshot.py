@@ -21,7 +21,7 @@ def _cls(name):
 def test_production_coreqwen_is_the_plain_compile_cache_class_scale_to_zero_with_no_keep_warm():
     seg = ast.get_source_segment(CORE, _cls("CoreQwen"))
     deco = ast.get_source_segment(CORE, _cls("CoreQwen").decorator_list[0])
-    assert "scaledown_window=600" in deco and "min_containers" not in deco and "keep_warm" not in deco, "scale to zero, no keep-warm"
+    assert "scaledown_window=150" in deco and "min_containers" not in deco and "keep_warm" not in deco, "scale to zero, no keep-warm"
     assert "enable_memory_snapshot" not in deco and "enable_gpu_snapshot" not in deco, "no snapshot attempt (founder, 2026-12-03, decision 4)"
     assert 'SLEEP, COMPILE_CACHE = QWEN_ID, "awq_marlin", False, True' in seg, "no sleep mode (it exists only for snapshots); the compile cache is the start path"
 

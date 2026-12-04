@@ -166,3 +166,14 @@ Section 1). `MODAL_API_TOKEN` can stay or be removed — Cerebrium ignores it.
 | Cerebrium endpoint | `https://api.aws.us-east-1.cerebrium.ai/v4/p-e3f41403/chike-inference/run` |
 | Handler timeout | 180s (Modal) / 120s (Cerebrium) |
 | Warm latency | ~8–15s · Cold start ~86–216s |
+
+
+---
+
+## GPU cost controls (2026-12-04) -- read before a demo
+
+- `scaledown_window` is **150 s** on chike-core and chike-inference (was 600). While nobody is using Chike the GPUs are off, so **the first question after a quiet spell is cold (~130 s)**.
+- **Before a demo, run the pre-warm command 5 minutes ahead:** `python scripts/post_deploy_warm.py > warm.txt 2>&1` (never piped), then ask the first question inside the window.
+- The inbound pre-warm fires only for a message that will reach a model, **4 per hour at most** (a hard ceiling in code). It does NOT fire on a greeting, TUMA, a bare menu digit, small talk, ACHA/FUTA, a reviewer reply or a duplicate.
+- The daily canary is **CPU-only** (it checks the web tier, not the model). To check the model, run the GPU canary on request; state its cost first (R46).
+- Revisit the 150 s window at the cohort switch (a window that is too short costs a cold start per question once participants are asking every few minutes).
