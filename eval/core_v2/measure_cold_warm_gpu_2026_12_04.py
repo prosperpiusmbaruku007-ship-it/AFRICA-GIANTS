@@ -46,6 +46,36 @@ def save(art):
     os.replace(tmp, OUT)
 
 
+def summarise(art):
+    """PURE, re-runnable on the stored artifact (`--resummarise`). A container's lifetime is bounded by OBSERVATIONS only: lower = last_seen - first_seen, upper = the first poll after it (gone_by) - first_seen.
+    NOT by the list's `start_time`: it reads 'Pending' at first sight and later changes (the first version of this summary used it and reported 0.0 GPU-seconds: wrong, found by reading the raw observations).
+    chike-inference containers include short CPU web-tier ones; a lifetime under ~2.5 min is classed `short_cpu_like`, the long one `gpu_like`. This is an inference from lifetimes, stated as such."""
+    obs = art["observations"]
+    seen = {}
+    for o in obs:
+        for c in o.get("containers") or []:
+            d = seen.setdefault(c["id"], {"app": c["app"], "first": o["t"], "last": o["t"]})
+            d["last"] = o["t"]
+    out = {}
+    for cid, d in seen.items():
+        gone = next((o["t"] for o in obs if o["t"] > d["last"] and o.get("containers") is not None), None)
+        lo, hi = d["last"] - d["first"], (gone if gone is not None else d["last"]) - d["first"]
+        kind = "gpu_like" if (d["app"] == "chike-core" or hi > 150) else "short_cpu_like"
+        out[cid] = {"app": d["app"], "first_seen_t": d["first"], "last_seen_t": d["last"], "gone_by_t": gone, "lifetime_s_lower": round(lo, 1), "lifetime_s_upper": round(hi, 1), "class": kind}
+    by = {}
+    for v in out.values():
+        if v["class"] == "gpu_like":
+            lo, hi = by.get(v["app"], (0.0, 0.0))
+            by[v["app"]] = (lo + v["lifetime_s_lower"], hi + v["lifetime_s_upper"])
+    last_ask_end = max((t["start_t"] + t["secs"]) for t in art["turns"]) if art.get("turns") else None
+    tails = {}
+    for cid, v in out.items():
+        if v["class"] == "gpu_like" and last_ask_end is not None:
+            tails[v["app"]] = {"idle_tail_s_lower": round(v["last_seen_t"] - last_ask_end, 1), "idle_tail_s_upper": round((v["gone_by_t"] or v["last_seen_t"]) - last_ask_end, 1)}
+    return {"containers": out, "gpu_minutes_by_app": {k: [round(lo / 60, 1), round(hi / 60, 1)] for k, (lo, hi) in by.items()},
+            "gpu_minutes_total": [round(sum(lo for lo, _ in by.values()) / 60, 1), round(sum(hi for _, hi in by.values()) / 60, 1)], "idle_tail_after_last_question": tails, "last_question_answered_t": last_ask_end}
+
+
 def main():
     art = {"harness": "eval/core_v2/measure_cold_warm_gpu_2026_12_04.py", "poll_s": POLL_S, "estimated_gpu_cost_usd": 0.10, "t0_epoch": time.time(), "observations": [], "turns": []}
     stop, state = threading.Event(), {"asks_done": False}
@@ -93,34 +123,19 @@ def main():
     th.join(timeout=CAP_S + 60)
     stop.set()
     with lock:
-        # GPU-seconds per container: (last observation containing it) - (its start_time); start_time is the container's own, observations are ours.
-        from datetime import datetime
-        seen = {}
-        for ob in art["observations"]:
-            for c in ob.get("containers") or []:
-                seen.setdefault(c["id"], {"app": c["app"], "start": c["start"], "last_t": ob["t"]})["last_t"] = ob["t"]
-        t0 = art["t0_epoch"]
-        first = next((ob for ob in art["observations"] if ob.get("containers") is not None), None)
-        pre = {c["id"] for c in (first or {}).get("containers") or []}      # already running BEFORE the first question (e.g. a CPU web container started by a health check): counted only from our first observation
-        out = {}
-        for cid, v in seen.items():
-            try:
-                start_epoch = datetime.fromisoformat(v["start"]).timestamp()
-            except Exception:                                        # noqa: BLE001
-                continue
-            if cid in pre:
-                start_epoch = max(start_epoch, t0 + first["t"])
-            out[cid] = {"app": v["app"], "pre_existing": cid in pre, "gpu_seconds_upper_bound": round((t0 + v["last_t"]) - start_epoch, 1)}
-        art["containers"] = out
-        by_app = {}
-        for v in out.values():
-            by_app[v["app"]] = round(by_app.get(v["app"], 0) + v["gpu_seconds_upper_bound"], 1)
-        art["gpu_seconds_by_app"] = by_app
-        art["gpu_minutes_total_upper_bound"] = round(sum(by_app.values()) / 60, 1)
+        art.update(summarise(art))
         save(art)
-    print("GPU seconds by app (upper bound, resolution %s s):" % POLL_S, by_app, "| total minutes:", art["gpu_minutes_total_upper_bound"])
+    print("GPU minutes by app (first-seen..gone-by bounds, resolution %s s):" % POLL_S, art["gpu_minutes_by_app"], "| total:", art["gpu_minutes_total"])
     return 0
 
 
 if __name__ == "__main__":
+    if "--resummarise" in sys.argv:                                  # offline, no GPU: recompute the summary from the stored raw observations
+        _a = json.load(open(OUT, encoding="utf-8"))
+        for k in ("gpu_seconds_by_app", "gpu_minutes_total_upper_bound"):
+            _a.pop(k, None)
+        _a.update(summarise(_a))
+        save(_a)
+        print(json.dumps({k: _a[k] for k in ("gpu_minutes_by_app", "gpu_minutes_total", "idle_tail_after_last_question", "last_question_answered_t")}, indent=1))
+        sys.exit(0)
     sys.exit(main())

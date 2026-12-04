@@ -1,0 +1,1039 @@
+{
+ "harness": "eval/core_v2/measure_cold_warm_gpu_2026_12_04.py",
+ "poll_s": 5,
+ "estimated_gpu_cost_usd": 0.1,
+ "t0_epoch": 1796414651.6896095,
+ "observations": [
+  {
+   "t": 0.0,
+   "containers": [
+    {
+     "id": "ta-01M91ADREEFACE5ZB21GSJ5Q5R",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:02:45+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 9.2,
+   "containers": [
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "Pending"
+    },
+    {
+     "id": "ta-01M91AGW67GS0V656VECCMBFVR",
+     "app": "chike-inference",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 18.4,
+   "containers": [
+    {
+     "id": "ta-01M91AGW67GS0V656VECCMBFVR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:04:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 27.3,
+   "containers": [
+    {
+     "id": "ta-01M91AGW67GS0V656VECCMBFVR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:04:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 36.7,
+   "containers": [
+    {
+     "id": "ta-01M91AGW67GS0V656VECCMBFVR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:04:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 45.6,
+   "containers": [
+    {
+     "id": "ta-01M91AGW67GS0V656VECCMBFVR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:04:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 55.6,
+   "containers": [
+    {
+     "id": "ta-01M91AGW67GS0V656VECCMBFVR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:04:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 64.6,
+   "containers": [
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AGW67GS0V656VECCMBFVR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:04:27+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 74.2,
+   "containers": [
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AGW67GS0V656VECCMBFVR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:04:27+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 83.5,
+   "containers": [
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AGW67GS0V656VECCMBFVR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:04:27+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 92.6,
+   "containers": [
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AGW67GS0V656VECCMBFVR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:04:27+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 101.5,
+   "containers": [
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AGW67GS0V656VECCMBFVR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:04:27+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 113.3,
+   "containers": [
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 122.3,
+   "containers": [
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 131.4,
+   "containers": [
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    },
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 140.5,
+   "containers": [
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:06:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 149.6,
+   "containers": [
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:06:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 158.5,
+   "containers": [
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:06:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 167.6,
+   "containers": [
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:06:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 176.7,
+   "containers": [
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:06:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 185.9,
+   "containers": [
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:06:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 194.9,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:06:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 204.0,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:06:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 213.0,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:06:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 221.8,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:06:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 230.7,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:06:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 239.9,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AMHXZAVY8NPSR1XV1SZJR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:06:27+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 249.3,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 258.5,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 267.3,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 276.4,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 285.6,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 295.0,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 304.1,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 313.0,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 322.2,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 331.5,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 340.5,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 349.6,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 358.7,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 367.6,
+   "containers": [
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    },
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "Pending"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 376.7,
+   "containers": [
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:10:23+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 385.6,
+   "containers": [
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:10:23+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 394.7,
+   "containers": [
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:10:23+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    },
+    {
+     "id": "ta-01M91AGVF1DVV2820QHQSE3WSR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:05:18+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 403.9,
+   "containers": [
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:10:23+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 414.3,
+   "containers": [
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:10:23+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 423.5,
+   "containers": [
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:10:23+03:00"
+    },
+    {
+     "id": "ta-01M91AJKHCX71HSAK6545FVT3R",
+     "app": "chike-core",
+     "start": "2026-12-04 23:07:24+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 432.5,
+   "containers": [
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:10:23+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 441.9,
+   "containers": [
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:10:23+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 451.2,
+   "containers": [
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:10:23+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 460.4,
+   "containers": [
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:10:23+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 469.4,
+   "containers": [
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:10:23+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 478.9,
+   "containers": [
+    {
+     "id": "ta-01M91AVQMDCPEPVCPQJJ8JG4QR",
+     "app": "chike-inference",
+     "start": "2026-12-04 23:10:23+03:00"
+    }
+   ],
+   "error": null
+  },
+  {
+   "t": 488.8,
+   "containers": [],
+   "error": null
+  },
+  {
+   "t": 500.5,
+   "containers": [],
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "tag": "cold",
+   "u": "W.C.F inalipwa na nani?",
+   "secs": 211.9,
+   "start_t": 6.9,
+   "path": "fact:v2:covers:unsure",
+   "reply": "Sina uhakika na hilo; thibitisha na WCF (wcf.go.tz).",
+   "model_calls": 3,
+   "error": null
+  },
+  {
+   "tag": "warm",
+   "u": "SDL inalipwa tarehe ngapi?",
+   "secs": 12.9,
+   "start_t": 218.8,
+   "path": "fact",
+   "reply": "SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "error": null
+  }
+ ],
+ "containers": {
+  "ta-01M91ADREEFACE5ZB21GSJ5Q5R": {
+   "app": "chike-inference",
+   "first_seen_t": 0.0,
+   "last_seen_t": 0.0,
+   "gone_by_t": 9.2,
+   "lifetime_s_lower": 0.0,
+   "lifetime_s_upper": 9.2,
+   "class": "short_cpu_like"
+  },
+  "ta-01M91AGVF1DVV2820QHQSE3WSR": {
+   "app": "chike-inference",
+   "first_seen_t": 9.2,
+   "last_seen_t": 394.7,
+   "gone_by_t": 403.9,
+   "lifetime_s_lower": 385.5,
+   "lifetime_s_upper": 394.7,
+   "class": "gpu_like"
+  },
+  "ta-01M91AGW67GS0V656VECCMBFVR": {
+   "app": "chike-inference",
+   "first_seen_t": 9.2,
+   "last_seen_t": 101.5,
+   "gone_by_t": 113.3,
+   "lifetime_s_lower": 92.3,
+   "lifetime_s_upper": 104.1,
+   "class": "short_cpu_like"
+  },
+  "ta-01M91AJKHCX71HSAK6545FVT3R": {
+   "app": "chike-core",
+   "first_seen_t": 74.2,
+   "last_seen_t": 423.5,
+   "gone_by_t": 432.5,
+   "lifetime_s_lower": 349.3,
+   "lifetime_s_upper": 358.3,
+   "class": "gpu_like"
+  },
+  "ta-01M91AMHXZAVY8NPSR1XV1SZJR": {
+   "app": "chike-inference",
+   "first_seen_t": 131.4,
+   "last_seen_t": 239.9,
+   "gone_by_t": 249.3,
+   "lifetime_s_lower": 108.5,
+   "lifetime_s_upper": 117.9,
+   "class": "short_cpu_like"
+  },
+  "ta-01M91AVQMDCPEPVCPQJJ8JG4QR": {
+   "app": "chike-inference",
+   "first_seen_t": 367.6,
+   "last_seen_t": 478.9,
+   "gone_by_t": 488.8,
+   "lifetime_s_lower": 111.3,
+   "lifetime_s_upper": 121.2,
+   "class": "short_cpu_like"
+  }
+ },
+ "gpu_minutes_by_app": {
+  "chike-inference": [
+   6.4,
+   6.6
+  ],
+  "chike-core": [
+   5.8,
+   6.0
+  ]
+ },
+ "gpu_minutes_total": [
+  12.2,
+  12.6
+ ],
+ "idle_tail_after_last_question": {
+  "chike-inference": {
+   "idle_tail_s_lower": 163.0,
+   "idle_tail_s_upper": 172.2
+  },
+  "chike-core": {
+   "idle_tail_s_lower": 191.8,
+   "idle_tail_s_upper": 200.8
+  }
+ },
+ "last_question_answered_t": 231.70000000000002
+}
