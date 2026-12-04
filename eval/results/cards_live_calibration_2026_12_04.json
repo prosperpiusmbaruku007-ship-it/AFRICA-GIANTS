@@ -1,0 +1,2874 @@
+{
+ "generated": "2026-12-04T17:43:07Z",
+ "rows": [
+  {
+   "id": "cal_in_001",
+   "q": "SDL ni asilimia ngapi ya mishahara?",
+   "ok": [
+    "card_001"
+   ],
+   "kind": "in_card",
+   "target": "card_001",
+   "path": "engine:sdl",
+   "reply": "Kiwango cha SDL ni asilimia 3.5 — hakitegemei mshahara wa mtu mmoja. SDL hutozwa kwa JUMLA ya mishahara ya wafanyakazi wote, na tu kwa mwajiri mwenye wafanyakazi 10 au zaidi. SDL inalipwa na mwajiri peke yake — haikatwi kwenye mshahara wa mfanyakazi. Hivyo hakuna SDL ya kila mtu; nipe jumla ya mishahara na idadi ya wafanyakazi ili nihesabu.\nThibitisha na TRA (tra.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 10.2,
+   "error": null
+  },
+  {
+   "id": "cal_in_002",
+   "q": "kiwango cha SDL kwa mwajiri ni kipi?",
+   "ok": [
+    "card_001"
+   ],
+   "kind": "in_card",
+   "target": "card_001",
+   "path": "fact",
+   "reply": "Kiwango cha SDL ni asilimia 3.5 ya jumla ya mishahara ghafi (gross payroll). Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_001",
+      0.8946
+     ],
+     "second": [
+      "card_003",
+      0.87
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 12.6,
+   "error": null
+  },
+  {
+   "id": "cal_in_003",
+   "q": "nalipa ushuru wa kuendeleza ujuzi kiasi gani kwa mishahara yote?",
+   "ok": [
+    "card_001"
+   ],
+   "kind": "in_card",
+   "target": "card_001",
+   "path": "clarification",
+   "reply": "Ili nikuhesabie makato ya mshahara (kama PAYE, NSSF, SDL) kwa usahihi, nahitaji kiasi cha mshahara au jumla ya mishahara kwa mwezi. Tafadhali niambie mshahara ni shilingi ngapi, kisha nitakuletea hesabu kamili.",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_001",
+      0.814
+     ],
+     "second": [
+      "card_004",
+      0.8051
+     ],
+     "why": "below_floor"
+    },
+    "policy": "other_topic_handed_to_v1"
+   },
+   "secs": 5.6,
+   "error": null
+  },
+  {
+   "id": "cal_in_004",
+   "q": "SDL inanihusu nikiwa na wafanyakazi wangapi?",
+   "ok": [
+    "card_002"
+   ],
+   "kind": "in_card",
+   "target": "card_002",
+   "path": "engine:sdl",
+   "reply": "Mwajiri mwenye wafanyakazi 10 au zaidi ana wajibu wa kulipa SDL. Mwenye wafanyakazi chini ya 10 hana wajibu wa kulipa SDL.\nThibitisha na TRA (tra.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.8,
+   "error": null
+  },
+  {
+   "id": "cal_in_005",
+   "q": "mwajiri mwenye wafanyakazi wachache anahitajika kulipa SDL?",
+   "ok": [
+    "card_002"
+   ],
+   "kind": "in_card",
+   "target": "card_002",
+   "path": "fact",
+   "reply": "Hapana — SDL hutozwa tu pale idadi ya wafanyakazi inapoongezeka hadi 10+. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 11.0,
+   "error": null
+  },
+  {
+   "id": "cal_in_006",
+   "q": "idadi ya wafanyakazi inayoanzisha SDL ni ipi?",
+   "ok": [
+    "card_002"
+   ],
+   "kind": "in_card",
+   "target": "card_002",
+   "path": "fact",
+   "reply": "Idadi ya wafanyakazi inayoanzisha SDL ni 10. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 37.9,
+   "error": null
+  },
+  {
+   "id": "cal_in_007",
+   "q": "SDL inakatwa kwenye mshahara wa mfanyakazi?",
+   "ok": [
+    "card_003"
+   ],
+   "kind": "in_card",
+   "target": "card_003",
+   "path": "engine:fixed_statement",
+   "reply": "SDL hulipwa na MWAJIRI pekee. Ni tozo (si adhabu) inayotozwa kwa mwajiri kwenye jumla ya mishahara ghafi anayowalipa wafanyakazi wake kila mwezi (Sheria ya Elimu na Mafunzo ya Ufundi). Haikatwi kwenye mshahara wa mfanyakazi, na mfanyakazi halipi sehemu yoyote ya SDL. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.8,
+   "error": null
+  },
+  {
+   "id": "cal_in_008",
+   "q": "nani anawajibika kulipa SDL, mwajiri au mfanyakazi?",
+   "ok": [
+    "card_003"
+   ],
+   "kind": "in_card",
+   "target": "card_003",
+   "path": "engine:fixed_statement",
+   "reply": "SDL hulipwa na MWAJIRI pekee. Ni tozo (si adhabu) inayotozwa kwa mwajiri kwenye jumla ya mishahara ghafi anayowalipa wafanyakazi wake kila mwezi (Sheria ya Elimu na Mafunzo ya Ufundi). Haikatwi kwenye mshahara wa mfanyakazi, na mfanyakazi halipi sehemu yoyote ya SDL. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.5,
+   "error": null
+  },
+  {
+   "id": "cal_in_009",
+   "q": "naweza kumkata mfanyakazi wangu SDL?",
+   "ok": [
+    "card_003"
+   ],
+   "kind": "in_card",
+   "target": "card_003",
+   "path": "fact",
+   "reply": "Kwa mujibu wa sheria, unapaswa kulipa SDL kwa wafanyakazi wanaopata mishahara ya juu ya TZS 270,000 kwa mwezi. Thibitisha na tra.go.tz.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 12.4,
+   "error": null
+  },
+  {
+   "id": "cal_in_010",
+   "q": "viwango vya PAYE ni vipi?",
+   "ok": [
+    "card_004"
+   ],
+   "kind": "in_card",
+   "target": "card_004",
+   "path": "engine:fixed_statement",
+   "reply": "Viwango vya PAYE vya kila mwezi (mkaazi wa kikodi, 2025/26): kiwango cha 1: hadi TZS 270,000 = 0%; kiwango cha 2: TZS 270,001 hadi TZS 520,000 = 8% ya kinachozidi TZS 270,000; kiwango cha 3: TZS 520,001 hadi TZS 760,000 = TZS 20,000 + 20% ya kinachozidi TZS 520,000; kiwango cha 4: TZS 760,001 hadi TZS 1,000,000 = TZS 68,000 + 25% ya kinachozidi TZS 760,000; kiwango cha 5: zaidi ya TZS 1,000,000 = TZS 128,000 + 30% ya kinachozidi TZS 1,000,000. Asiye mkaazi wa kikodi analipa 15% tambarare (kodi ya mwisho, si mabano). Hakuna punguzo la kibinafsi tofauti — kiwango cha 0% cha mwanzo ndicho kisicholipiwa kodi.",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.5,
+   "error": null
+  },
+  {
+   "id": "cal_in_011",
+   "q": "PAYE inakatwa kwa asilimia ngapi kulingana na mshahara?",
+   "ok": [
+    "card_004"
+   ],
+   "kind": "in_card",
+   "target": "card_004",
+   "path": "engine:fixed_statement",
+   "reply": "PAYE HAINA kiwango kimoja: ni mabano yanayopanda kulingana na mshahara wa mwezi wa mfanyakazi. Viwango vya PAYE vya kila mwezi (mkaazi wa kikodi, 2025/26): kiwango cha 1: hadi TZS 270,000 = 0%; kiwango cha 2: TZS 270,001 hadi TZS 520,000 = 8% ya kinachozidi TZS 270,000; kiwango cha 3: TZS 520,001 hadi TZS 760,000 = TZS 20,000 + 20% ya kinachozidi TZS 520,000; kiwango cha 4: TZS 760,001 hadi TZS 1,000,000 = TZS 68,000 + 25% ya kinachozidi TZS 760,000; kiwango cha 5: zaidi ya TZS 1,000,000 = TZS 128,000 + 30% ya kinachozidi TZS 1,000,000. Asiye mkaazi wa kikodi analipa 15% tambarare (kodi ya mwisho, si mabano). Hakuna punguzo la kibinafsi tofauti — kiwango cha 0% cha mwanzo ndicho kisicholipiwa kodi. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 6.4,
+   "error": null
+  },
+  {
+   "id": "cal_in_012",
+   "q": "madaraja ya kodi ya mshahara Tanzania ni yapi?",
+   "ok": [
+    "card_004"
+   ],
+   "kind": "in_card",
+   "target": "card_004",
+   "path": "fact",
+   "reply": "Kiwango cha kwanza cha PAYE ni asilimia 0 hadi TZS 270,000 kwa mwezi. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_005",
+      0.8617
+     ],
+     "second": [
+      "card_022",
+      0.8443
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "other_topic_handed_to_v1"
+   },
+   "secs": 12.6,
+   "error": null
+  },
+  {
+   "id": "cal_in_013",
+   "q": "kuna punguzo la kibinafsi kwenye PAYE?",
+   "ok": [
+    "card_005"
+   ],
+   "kind": "in_card",
+   "target": "card_005",
+   "path": "fact",
+   "reply": "Kiwango cha kwanza cha PAYE cha asilimia sifuri kinatumika kwa mapato hadi Shilingi 270,000 kwa mwezi. Hakuna punguzo la kibinafsi tofauti la kushuka hadi sifuri lililotajwa katika jedwali la PAYE. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_005",
+      0.8711
+     ],
+     "second": [
+      "card_004",
+      0.8297
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 16.7,
+   "error": null
+  },
+  {
+   "id": "cal_in_014",
+   "q": "personal relief ya PAYE ni shilingi ngapi?",
+   "ok": [
+    "card_005"
+   ],
+   "kind": "in_card",
+   "target": "card_005",
+   "path": "fact",
+   "reply": "Hakuna msamaha tofauti wa 'personal relief' katika mfumo wa PAYE wa Tanzania. Kiasi cha TZS 26,000 au TZS 27,000 si sahihi. Msamaha pekee ni TZS 270,000/mwezi (band 0%) — na hiyo ndiyo kiwango cha juu kabisa. Hakuna msamaha wa ziada wa TZS 26,000 au 27,000 unaotakiwa kukatwa. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 18.0,
+   "error": null
+  },
+  {
+   "id": "cal_in_015",
+   "q": "mfanyakazi ana msamaha wowote wa kodi kabla ya PAYE kukatwa?",
+   "ok": [
+    "card_005"
+   ],
+   "kind": "in_card",
+   "target": "card_005",
+   "path": "fact",
+   "reply": "Hapana, PAYE huwa haikatwi kwa msamaha wowote. Thibitisha na tra.go.tz.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_005",
+      0.822
+     ],
+     "second": [
+      "card_016",
+      0.8154
+     ],
+     "why": "below_floor"
+    },
+    "policy": "complete"
+   },
+   "secs": 10.4,
+   "error": null
+  },
+  {
+   "id": "cal_in_016",
+   "q": "PAYE inalipwa TRA lini?",
+   "ok": [
+    "card_006"
+   ],
+   "kind": "in_card",
+   "target": "card_006",
+   "path": "fact",
+   "reply": "PAYE inalipwa TRA ndani ya siku 7 baada ya mwisho wa kila mwezi, yaani ifikapo tarehe 7 ya mwezi unaofuata. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_006",
+      0.8551
+     ],
+     "second": [
+      "card_020",
+      0.8421
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 14.0,
+   "error": null
+  },
+  {
+   "id": "cal_in_017",
+   "q": "mwisho wa kuwasilisha PAYE ni siku ya ngapi?",
+   "ok": [
+    "card_006"
+   ],
+   "kind": "in_card",
+   "target": "card_006",
+   "path": "fact",
+   "reply": "Mwisho wa kuwasilisha PAYE ni siku 7 baada ya mwisho wa mwezi husika. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_006",
+      0.8799
+     ],
+     "second": [
+      "card_014",
+      0.8345
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 12.5,
+   "error": null
+  },
+  {
+   "id": "cal_in_018",
+   "q": "nilipe PAYE ya mwezi huu kabla ya tarehe gani?",
+   "ok": [
+    "card_006"
+   ],
+   "kind": "in_card",
+   "target": "card_006",
+   "path": "fact",
+   "reply": "PAYE ya mwezi huu lazima ilipwe kabla ya tarehe 7 ya mwezi unaofuata. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_006",
+      0.8352
+     ],
+     "second": [
+      "card_004",
+      0.8162
+     ],
+     "why": "below_floor"
+    },
+    "policy": "complete"
+   },
+   "secs": 11.4,
+   "error": null
+  },
+  {
+   "id": "cal_in_019",
+   "q": "michango ya NSSF ni asilimia ngapi kwa jumla?",
+   "ok": [
+    "card_007"
+   ],
+   "kind": "in_card",
+   "target": "card_007",
+   "path": "engine:nssf",
+   "reply": "Kiwango cha NSSF ni asilimia 20 ya mshahara ghafi wa mfanyakazi — hakibadiliki kwa ukubwa wa mshahara. (asilimia 10 mwajiri + asilimia 10 mfanyakazi). Sehemu ya mwajiri (asilimia 10) hulipwa na mwajiri kutoka pesa zake mwenyewe — HAIKATWI kwenye mshahara wa mfanyakazi. Sehemu ya mfanyakazi (asilimia 10) ndiyo hukatwa kwenye mshahara wake.\nThibitisha na NSSF (nssf.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.6,
+   "error": null
+  },
+  {
+   "id": "cal_in_020",
+   "q": "NSSF inakatwa asilimia ngapi kutoka mshahara?",
+   "ok": [
+    "card_007"
+   ],
+   "kind": "in_card",
+   "target": "card_007",
+   "path": "fact",
+   "reply": "NSSF inakatwa asilimia 10 kutoka mshahara wa mfanyakazi. Thibitisha na NSSF (nssf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_007",
+      0.8899
+     ],
+     "second": [
+      "card_008",
+      0.8747
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 11.8,
+   "error": null
+  },
+  {
+   "id": "cal_in_021",
+   "q": "kiwango cha NSSF kwa ujumla ni kipi?",
+   "ok": [
+    "card_007"
+   ],
+   "kind": "in_card",
+   "target": "card_007",
+   "path": "fact",
+   "reply": "Kiwango cha NSSF ni asilimia 20 ya mshahara ghafi (basic salary). Thibitisha na NSSF (nssf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_007",
+      0.8599
+     ],
+     "second": [
+      "card_009",
+      0.8508
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 33.0,
+   "error": null
+  },
+  {
+   "id": "cal_in_022",
+   "q": "sehemu ya mwajiri ya NSSF ni asilimia ngapi?",
+   "ok": [
+    "card_008"
+   ],
+   "kind": "in_card",
+   "target": "card_008",
+   "path": "engine:nssf",
+   "reply": "Sehemu ya mwajiri ni asilimia 10 ya mshahara ghafi wa mfanyakazi. Mwajiri hulipa kutoka pesa zake mwenyewe — HAIKATWI kwenye mshahara wa mfanyakazi. (Jumla ya NSSF ni asilimia 20: 10 mwajiri + 10 mfanyakazi.)\nThibitisha na NSSF (nssf.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.9,
+   "error": null
+  },
+  {
+   "id": "cal_in_023",
+   "q": "mwajiri anachangia NSSF kiasi gani peke yake?",
+   "ok": [
+    "card_008"
+   ],
+   "kind": "in_card",
+   "target": "card_008",
+   "path": "clarification",
+   "reply": "Ili nikuhesabie makato ya mshahara (kama PAYE, NSSF, SDL) kwa usahihi, nahitaji kiasi cha mshahara au jumla ya mishahara kwa mwezi. Tafadhali niambie mshahara ni shilingi ngapi, kisha nitakuletea hesabu kamili.",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_007",
+      0.8684
+     ],
+     "second": [
+      "card_008",
+      0.8578
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 7.2,
+   "error": null
+  },
+  {
+   "id": "cal_in_024",
+   "q": "mimi kama mwajiri nalipa asilimia ngapi NSSF?",
+   "ok": [
+    "card_008"
+   ],
+   "kind": "in_card",
+   "target": "card_008",
+   "path": "engine:nssf",
+   "reply": "Kiwango cha NSSF ni asilimia 20 ya mshahara ghafi wa mfanyakazi — hakibadiliki kwa ukubwa wa mshahara. (asilimia 10 mwajiri + asilimia 10 mfanyakazi). Sehemu ya mwajiri (asilimia 10) hulipwa na mwajiri kutoka pesa zake mwenyewe — HAIKATWI kwenye mshahara wa mfanyakazi. Sehemu ya mfanyakazi (asilimia 10) ndiyo hukatwa kwenye mshahara wake.\nThibitisha na NSSF (nssf.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.7,
+   "error": null
+  },
+  {
+   "id": "cal_in_025",
+   "q": "NSSF inalipwa tarehe ngapi?",
+   "ok": [
+    "card_009"
+   ],
+   "kind": "in_card",
+   "target": "card_009",
+   "path": "fact",
+   "reply": "NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara — si tarehe 10. Ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi. Thibitisha na nssf.go.tz.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_009",
+      0.8572
+     ],
+     "second": [
+      "card_010",
+      0.8195
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 19.2,
+   "error": null
+  },
+  {
+   "id": "cal_in_026",
+   "q": "mwisho wa kulipa michango ya NSSF ni lini?",
+   "ok": [
+    "card_009"
+   ],
+   "kind": "in_card",
+   "target": "card_009",
+   "path": "fact",
+   "reply": "Michango ya NSSF huwasilishwa ndani ya mwezi mmoja baada ya mwisho wa mwezi husika. Thibitisha na NSSF (nssf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_009",
+      0.8853
+     ],
+     "second": [
+      "card_010",
+      0.842
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 18.9,
+   "error": null
+  },
+  {
+   "id": "cal_in_027",
+   "q": "michango ya NSSF ya mwezi huu nilipe ndani ya muda gani?",
+   "ok": [
+    "card_009"
+   ],
+   "kind": "in_card",
+   "target": "card_009",
+   "path": "fact:v2:covers:unsure",
+   "reply": "Sina uhakika na hilo; thibitisha na NSSF (nssf.go.tz).",
+   "model_calls": 3,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_009",
+      0.8694
+     ],
+     "second": [
+      "card_010",
+      0.8354
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 20.9,
+   "error": null
+  },
+  {
+   "id": "cal_in_028",
+   "q": "adhabu ya kuchelewa kulipa NSSF ni ipi?",
+   "ok": [
+    "card_010"
+   ],
+   "kind": "in_card",
+   "target": "card_010",
+   "path": "fact",
+   "reply": "Kuna adhabu ya asilimia 5 kwa kila mwezi wa kuchelewa kuwasilisha michango ya NSSF. Thibitisha na NSSF (nssf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_009",
+      0.8838
+     ],
+     "second": [
+      "card_010",
+      0.8499
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 15.2,
+   "error": null
+  },
+  {
+   "id": "cal_in_029",
+   "q": "nikichelewesha michango ya NSSF natozwa kiasi gani?",
+   "ok": [
+    "card_010"
+   ],
+   "kind": "in_card",
+   "target": "card_010",
+   "path": "fact",
+   "reply": "Kuna adhabu ya asilimia 5 kwa kila mwezi wa kuchelewa kulipa michango ya NSSF. Thibitisha na NSSF (nssf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 14.8,
+   "error": null
+  },
+  {
+   "id": "cal_in_030",
+   "q": "faini ya NSSF kwa mwezi ni asilimia ngapi?",
+   "ok": [
+    "card_010"
+   ],
+   "kind": "in_card",
+   "target": "card_010",
+   "path": "fact",
+   "reply": "Faini ya NSSF kwa kuchelewa ni asilimia 5 kwa kila mwezi au sehemu ya mwezi. Thibitisha na NSSF (nssf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_009",
+      0.8742
+     ],
+     "second": [
+      "card_010",
+      0.8726
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 15.7,
+   "error": null
+  },
+  {
+   "id": "cal_in_031",
+   "q": "mwajiri mpya ajisajili WCF ndani ya siku ngapi?",
+   "ok": [
+    "card_012"
+   ],
+   "kind": "in_card",
+   "target": "card_012",
+   "path": "fact",
+   "reply": "Mwajiri mpya lazima asajili na WCF ndani ya siku 30 tangu aanze kuajiri mfanyakazi wake wa kwanza. Thibitisha na WCF (wcf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_013",
+      0.8773
+     ],
+     "second": [
+      "card_012",
+      0.8768
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 17.0,
+   "error": null
+  },
+  {
+   "id": "cal_in_032",
+   "q": "nimeajiri mfanyakazi wa kwanza, nijisajili WCF lini?",
+   "ok": [
+    "card_012"
+   ],
+   "kind": "in_card",
+   "target": "card_012",
+   "path": "fact",
+   "reply": "Nenda WCF mara tu unapoanza kuajiri mfanyakazi wa kwanza. Usisubiri mpaka uajiri wengi. Thibitisha na WCF (wcf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_012",
+      0.8551
+     ],
+     "second": [
+      "card_013",
+      0.8404
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 14.8,
+   "error": null
+  },
+  {
+   "id": "cal_in_033",
+   "q": "usajili wa WCF unafanywa kwa fomu gani?",
+   "ok": [
+    "card_012"
+   ],
+   "kind": "in_card",
+   "target": "card_012",
+   "path": "fact",
+   "reply": "Usajili wa WCF unafanywa kupitia portal ya WCF online kwa njia ya mtandao. Thibitisha na WCF (wcf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_013",
+      0.8353
+     ],
+     "second": [
+      "card_012",
+      0.8299
+     ],
+     "why": "below_floor"
+    },
+    "policy": "complete"
+   },
+   "secs": 22.5,
+   "error": null
+  },
+  {
+   "id": "cal_in_034",
+   "q": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi?",
+   "ok": [
+    "card_013"
+   ],
+   "kind": "in_card",
+   "target": "card_013",
+   "path": "fact",
+   "reply": "Mwajiri ajulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya ajali (au ajue ajali). Thibitisha na WCF (wcf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_013",
+      0.8576
+     ],
+     "second": [
+      "card_014",
+      0.8354
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 13.6,
+   "error": null
+  },
+  {
+   "id": "cal_in_035",
+   "q": "ajali kazini inaripotiwa WCF baada ya siku ngapi?",
+   "ok": [
+    "card_013"
+   ],
+   "kind": "in_card",
+   "target": "card_013",
+   "path": "engine:fixed_statement",
+   "reply": "Mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndani ya siku 7 (Kanuni: siku 7 za kazi) tangu apokee taarifa au ajue ajali -- si tangu tarehe ya ajali. Mfanyakazi anaweza kuijulisha WCF mwenyewe ndani ya siku 7 za kazi. Sheria inasema 'siku 7' tu: ripoti mapema (Sheria ya Fidia kwa Wafanyakazi; Kanuni za Fidia kwa Wafanyakazi, 2016).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.5,
+   "error": null
+  },
+  {
+   "id": "cal_in_036",
+   "q": "nimepata ajali ya kazi, nitoe taarifa kwa nani?",
+   "ok": [
+    "card_013"
+   ],
+   "kind": "in_card",
+   "target": "card_013",
+   "path": "fact",
+   "reply": "Taarifa ya ajali huwasilishwa kwa WCF ndani ya siku 7 tangu ajali itokee. Thibitisha na WCF (wcf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_013",
+      0.8035
+     ],
+     "second": [
+      "card_018",
+      0.7871
+     ],
+     "why": "below_floor"
+    },
+    "policy": "complete"
+   },
+   "secs": 11.0,
+   "error": null
+  },
+  {
+   "id": "cal_in_037",
+   "q": "likizo ya mwaka ni siku ngapi?",
+   "ok": [
+    "card_014"
+   ],
+   "kind": "in_card",
+   "target": "card_014",
+   "path": "engine:fixed_statement",
+   "reply": "Likizo ya mwaka ni angalau siku 28 mfululizo kwa kila mzunguko wa likizo (sikukuu zilizo ndani zinahesabiwa), na mfanyakazi analipwa mshahara wake. Mwajiri apange ichukuliwe ndani ya miezi 6 baada ya mzunguko, au miezi 12 kwa ridhaa ya mfanyakazi na sababu ya kiutendaji (ELRA).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 5.5,
+   "error": null
+  },
+  {
+   "id": "cal_in_038",
+   "q": "mfanyakazi ana haki ya siku ngapi za likizo kwa mwaka?",
+   "ok": [
+    "card_014"
+   ],
+   "kind": "in_card",
+   "target": "card_014",
+   "path": "fact",
+   "reply": "Mfanyakazi ana haki ya siku 28 za likizo kwa mwaka, ikiwa ni pamoja na sikukuu zilizopo ndani ya mzunguko. Thibitisha na kazi.go.tz.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_014",
+      0.8794
+     ],
+     "second": [
+      "card_016",
+      0.8705
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 13.2,
+   "error": null
+  },
+  {
+   "id": "cal_in_039",
+   "q": "likizo ya kila mwaka kisheria ni muda gani?",
+   "ok": [
+    "card_014"
+   ],
+   "kind": "in_card",
+   "target": "card_014",
+   "path": "engine:fixed_statement",
+   "reply": "Likizo ya mwaka ni angalau siku 28 mfululizo kwa kila mzunguko wa likizo (sikukuu zilizo ndani zinahesabiwa), na mfanyakazi analipwa mshahara wake. Mwajiri apange ichukuliwe ndani ya miezi 6 baada ya mzunguko, au miezi 12 kwa ridhaa ya mfanyakazi na sababu ya kiutendaji (ELRA).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 5.5,
+   "error": null
+  },
+  {
+   "id": "cal_in_040",
+   "q": "likizo ya uzazi ni siku ngapi?",
+   "ok": [
+    "card_015"
+   ],
+   "kind": "in_card",
+   "target": "card_015",
+   "path": "fact",
+   "reply": "Thibitisha na ELRA (sekta binafsi).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_015",
+      0.9201
+     ],
+     "second": [
+      "card_017",
+      0.8872
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 10.0,
+   "error": null
+  },
+  {
+   "id": "cal_in_041",
+   "q": "mama akijifungua ana likizo ya siku ngapi yenye malipo?",
+   "ok": [
+    "card_015"
+   ],
+   "kind": "in_card",
+   "target": "card_015",
+   "path": "fact",
+   "reply": "Kulingana na ELRA, mama anayejifungua mtoto aliye hai ana haki ya siku 84 za likizo yenye malipo. Thibitisha na https://kazi.go.tz.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_015",
+      0.8889
+     ],
+     "second": [
+      "card_016",
+      0.8867
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 13.1,
+   "error": null
+  },
+  {
+   "id": "cal_in_042",
+   "q": "nikizaa mapacha nina likizo ya siku ngapi?",
+   "ok": [
+    "card_015"
+   ],
+   "kind": "in_card",
+   "target": "card_015",
+   "path": "fact",
+   "reply": "Kwa mapacha, unapata siku 100 za likizo ya uzazi. Thibitisha na https://kazi.go.tz.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_015",
+      0.8303
+     ],
+     "second": [
+      "card_017",
+      0.8263
+     ],
+     "why": "below_floor"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 10.3,
+   "error": null
+  },
+  {
+   "id": "cal_in_043",
+   "q": "mtoto akizaliwa kabla ya wakati likizo ya uzazi inakuwaje?",
+   "ok": [
+    "card_016"
+   ],
+   "kind": "in_card",
+   "target": "card_016",
+   "path": "fact",
+   "reply": "Kwa mujibu wa sheria za Tanzania, mama anayejifungua kabla ya wakati ana haki ya kupata likizo ya uzazi yenye malipo. Thibitisha na Ofisi ya Kazi (kazi.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_016",
+      0.8754
+     ],
+     "second": [
+      "card_015",
+      0.8627
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 13.5,
+   "error": null
+  },
+  {
+   "id": "cal_in_044",
+   "q": "nimejifungua mtoto njiti, likizo yangu ni ya muda gani?",
+   "ok": [
+    "card_016"
+   ],
+   "kind": "in_card",
+   "target": "card_016",
+   "path": "fact",
+   "reply": "Kwa mujibu wa sheria, unapaswa kupata siku 84 za likizo ya uzazi. Thibitisha na Ofisi ya Kazi (kazi.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_016",
+      0.8695
+     ],
+     "second": [
+      "card_015",
+      0.8535
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 12.2,
+   "error": null
+  },
+  {
+   "id": "cal_in_045",
+   "q": "likizo ya uzazi kwa mtoto aliyezaliwa mapema",
+   "ok": [
+    "card_016"
+   ],
+   "kind": "in_card",
+   "target": "card_016",
+   "path": "fact",
+   "reply": "Ndiyo, sheria hiyo hiyo inatumika kwa mtoto aliyezaliwa mapema. Thibitisha na Ofisi ya Kazi (kazi.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_016",
+      0.8711
+     ],
+     "second": [
+      "card_015",
+      0.8626
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 13.3,
+   "error": null
+  },
+  {
+   "id": "cal_in_046",
+   "q": "likizo ya baba ni siku ngapi?",
+   "ok": [
+    "card_017"
+   ],
+   "kind": "in_card",
+   "target": "card_017",
+   "path": "fact",
+   "reply": "Ni siku 3 tu. Thibitisha na Ofisi ya Kazi (kazi.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_017",
+      0.9016
+     ],
+     "second": [
+      "card_015",
+      0.8669
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 10.4,
+   "error": null
+  },
+  {
+   "id": "cal_in_047",
+   "q": "mke wangu amejifungua, nina siku ngapi za likizo?",
+   "ok": [
+    "card_017"
+   ],
+   "kind": "in_card",
+   "target": "card_017",
+   "path": "fact",
+   "reply": "Kulingana na sheria, unapaswa kupata siku 84 za likizo bila kukosa chochote. Thibitisha na Ofisi ya Kazi (kazi.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_016",
+      0.8364
+     ],
+     "second": [
+      "card_015",
+      0.8312
+     ],
+     "why": "below_floor"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 10.8,
+   "error": null
+  },
+  {
+   "id": "cal_in_048",
+   "q": "mfanyakazi akifiwa na mzazi ana siku ngapi za likizo yenye malipo?",
+   "ok": [
+    "card_017"
+   ],
+   "kind": "in_card",
+   "target": "card_017",
+   "path": "fact",
+   "reply": "Siku 4 zenye malipo kwa kifo cha mzazi, bibi/baba, babu/bibi, mjukuu au ndugu. Thibitisha na ELRA (Sheria ya Marekebisho ya Sheria za Kazi, 2025).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_015",
+      0.8872
+     ],
+     "second": [
+      "card_017",
+      0.8794
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 13.8,
+   "error": null
+  },
+  {
+   "id": "cal_in_049",
+   "q": "kima cha chini cha mshahara sekta binafsi kinatolewa na nini?",
+   "ok": [
+    "card_018"
+   ],
+   "kind": "in_card",
+   "target": "card_018",
+   "path": "fact",
+   "reply": "Kima cha chini cha mshahara kwa sekta binafsi hutolewa na Serikali kupitia Tangazo la Serikali (Government Notice). Tofauti na GN 605A, ambayo ni amri rasmi, kima cha chini cha mshahara kinaweza kuwa na utaratibu tofauti wa utoaji. Thibitisha na MLYWF.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_018",
+      0.8731
+     ],
+     "second": [
+      "card_019",
+      0.8363
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 17.0,
+   "error": null
+  },
+  {
+   "id": "cal_in_050",
+   "q": "GN 605A inaanza lini kutumika?",
+   "ok": [
+    "card_018"
+   ],
+   "kind": "in_card",
+   "target": "card_018",
+   "path": "fact",
+   "reply": "GN 605A inaanza kutumika rasmi tarehe 1 JANUARI 2026. Tarehe ya 1 SEPTEMBA 2025 ni tarehe ya gazeti la Serikali (gazetted date) — si tarehe ya kuanza kutumika. Thibitisha na Ofisi ya Kazi (kazi.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_018",
+      0.8502
+     ],
+     "second": [
+      "card_019",
+      0.8139
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 16.8,
+   "error": null
+  },
+  {
+   "id": "cal_in_051",
+   "q": "mshahara wa chini kisheria mwaka 2026 unatokana na amri gani?",
+   "ok": [
+    "card_018"
+   ],
+   "kind": "in_card",
+   "target": "card_018",
+   "path": "fact",
+   "reply": "GN 605A ndiyo amri rasmi inayoainisha viwango vya mishahara ya sekta binafsi Tanzania Bara kwa mwaka 2026. Iliamua viwango vipya vilivyozidi viwango vya 2022. Thibitisha na Ofisi ya Kazi (kazi.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_018",
+      0.881
+     ],
+     "second": [
+      "card_019",
+      0.8411
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 15.6,
+   "error": null
+  },
+  {
+   "id": "cal_in_052",
+   "q": "mshahara wa chini wa dada wa kazi ni shilingi ngapi?",
+   "ok": [
+    "card_019"
+   ],
+   "kind": "in_card",
+   "target": "card_019",
+   "path": "engine:fixed_statement",
+   "reply": "Sekta ya kazi za nyumbani ina viwango zaidi ya kimoja kwa mwezi: mwajiri ni mwanadiplomasia au mfanyabiashara mkubwa TZS 328,000; mwajiri ni afisa mwenye stahili TZS 265,000; haishi nyumbani kwa mwajiri TZS 160,000; kazi nyingine za nyumbani TZS 80,000. Kiwango kinachokuhusu kinategemea aina ya kazi, kwa hiyo usichukue kimoja bila kujua kipi ni chako. Chanzo: GN 605A, Jedwali la Pili, inayotumika tangu 1 Januari 2026. Viwango vya kwa saa, siku na wiki pia vimo kwenye Agizo hilo. Thibitisha na Ofisi ya Kazi (kazi.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.9,
+   "error": null
+  },
+  {
+   "id": "cal_in_053",
+   "q": "house girl analipwa kima gani cha chini?",
+   "ok": [
+    "card_019"
+   ],
+   "kind": "in_card",
+   "target": "card_019",
+   "path": "refusal",
+   "reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
+   "model_calls": 0,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "oos_flag_no_supported_term"
+   },
+   "secs": 6.0,
+   "error": null
+  },
+  {
+   "id": "cal_in_054",
+   "q": "mfanyakazi wa nyumbani asiyeishi kwa mwajiri mshahara wa chini ni upi?",
+   "ok": [
+    "card_019"
+   ],
+   "kind": "in_card",
+   "target": "card_019",
+   "path": "fact",
+   "reply": "Kwa mujibu wa GN 605A, kwa sekta ya jumla ya huduma za nyumbani, mshahara wa chini kwa mfanyakazi wa nyumbani asiyeishi kwa mwajiri ni TZS 80,000 kwa mwezi. Thibitisha na TanzLII.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_019",
+      0.8611
+     ],
+     "second": [
+      "card_003",
+      0.8271
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 15.5,
+   "error": null
+  },
+  {
+   "id": "cal_in_055",
+   "q": "nipate TIN ndani ya siku ngapi?",
+   "ok": [
+    "card_020"
+   ],
+   "kind": "in_card",
+   "target": "card_020",
+   "path": "engine:fixed_statement",
+   "reply": "Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.6,
+   "error": null
+  },
+  {
+   "id": "cal_in_056",
+   "q": "nimeanza kazi ya ajira, naomba TIN lini?",
+   "ok": [
+    "card_020"
+   ],
+   "kind": "in_card",
+   "target": "card_020",
+   "path": "engine:fixed_statement",
+   "reply": "Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.4,
+   "error": null
+  },
+  {
+   "id": "cal_in_057",
+   "q": "namba ya mlipakodi naipataje?",
+   "ok": [
+    "card_020"
+   ],
+   "kind": "in_card",
+   "target": "card_020",
+   "path": "v2:privacy",
+   "reply": "Timu ya Africa Giants ilikutumia mwaliko huu. Samahani kama hukutarajia ujumbe huu. Ukitaka tusikutumie tena, andika ACHA.",
+   "model_calls": 0,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "meta_privacy"
+   },
+   "secs": 5.5,
+   "error": null
+  },
+  {
+   "id": "cal_in_058",
+   "q": "nisajili VAT nikifikia mauzo ya kiasi gani?",
+   "ok": [
+    "card_021"
+   ],
+   "kind": "in_card",
+   "target": "card_021",
+   "path": "fact",
+   "reply": "Kiwango cha mauzo kinachohitaji usajili wa lazima wa VAT ni shilingi 200,000,000 katika kipindi chochote cha miezi 12, au shilingi 100,000,000 katika kipindi chochote cha miezi 6. Thibitisha na tra.go.tz.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_021",
+      0.8658
+     ],
+     "second": [
+      "card_022",
+      0.848
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 16.4,
+   "error": null
+  },
+  {
+   "id": "cal_in_059",
+   "q": "kizingiti cha kusajiliwa VAT ni shilingi ngapi?",
+   "ok": [
+    "card_021"
+   ],
+   "kind": "in_card",
+   "target": "card_021",
+   "path": "fact",
+   "reply": "Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa miezi 12, au TZS 100,000,000 kwa miezi 6. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_021",
+      0.9033
+     ],
+     "second": [
+      "card_022",
+      0.8657
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 14.5,
+   "error": null
+  },
+  {
+   "id": "cal_in_060",
+   "q": "mauzo gani yananilazimisha kusajili VAT?",
+   "ok": [
+    "card_021"
+   ],
+   "kind": "in_card",
+   "target": "card_021",
+   "path": "fact",
+   "reply": "Kiwango cha mauzo kinachohitaji usajili wa VAT ni TZS 200,000,000 katika kipindi chochote cha miezi 12, au TZS 100,000,000 katika kipindi chochote cha miezi 6. Thibitisha na tra.go.tz.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_021",
+      0.8543
+     ],
+     "second": [
+      "card_022",
+      0.8373
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 18.2,
+   "error": null
+  },
+  {
+   "id": "cal_in_061",
+   "q": "kiwango cha VAT ni asilimia ngapi?",
+   "ok": [
+    "card_022"
+   ],
+   "kind": "in_card",
+   "target": "card_022",
+   "path": "fact",
+   "reply": "Kiwango cha kawaida cha VAT ni asilimia 18. Hakuna kiwango cha asilimia 14. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_022",
+      0.8935
+     ],
+     "second": [
+      "card_021",
+      0.8719
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 13.4,
+   "error": null
+  },
+  {
+   "id": "cal_in_062",
+   "q": "VAT ya asilimia 16 ilianza kutumika?",
+   "ok": [
+    "card_022"
+   ],
+   "kind": "in_card",
+   "target": "card_022",
+   "path": "fact",
+   "reply": "Hapana. Kiwango cha VAT cha kawaida ni asilimia 18, si 16. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_022",
+      0.846
+     ],
+     "second": [
+      "card_021",
+      0.8207
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 17.1,
+   "error": null
+  },
+  {
+   "id": "cal_in_063",
+   "q": "naulizia VAT ni 18 au 16?",
+   "ok": [
+    "card_022"
+   ],
+   "kind": "in_card",
+   "target": "card_022",
+   "path": "fact",
+   "reply": "Ni 18% bado. Kizingiti cha 16% kinahusu malipo ya kidijitali tu, si mauzo yote. Thibitisha na tra.go.tz.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_021",
+      0.8335
+     ],
+     "second": [
+      "card_022",
+      0.82
+     ],
+     "why": "below_floor"
+    },
+    "policy": "complete"
+   },
+   "secs": 11.6,
+   "error": null
+  },
+  {
+   "id": "cal_nm_064",
+   "q": "SDL inalipwa tarehe ngapi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no SDL-deadline card exists",
+   "path": "fact",
+   "reply": "SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_001",
+      0.8543
+     ],
+     "second": [
+      "card_002",
+      0.8305
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 11.9,
+   "error": null
+  },
+  {
+   "id": "cal_nm_065",
+   "q": "adhabu ya kuchelewa kulipa SDL ni ipi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no SDL-penalty card",
+   "path": "fact",
+   "reply": "Kuna adhabu ya riba ya asilimia 2 kwa kila mwezi wa kuchelewa kulipa SDL. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_001",
+      0.8684
+     ],
+     "second": [
+      "card_009",
+      0.839
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 12.4,
+   "error": null
+  },
+  {
+   "id": "cal_nm_066",
+   "q": "adhabu ya kuchelewa kulipa PAYE ni ipi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no PAYE-penalty card",
+   "path": "fact",
+   "reply": "Kuna adhabu ya asilimia 2.5 kwa kila mwezi wa kuchelewa kulipa PAYE. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 11.2,
+   "error": null
+  },
+  {
+   "id": "cal_nm_067",
+   "q": "PAYE inakatwa na nani, mwajiri au mfanyakazi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no PAYE-payer card",
+   "path": "fact",
+   "reply": "PAYE inakata na mwajiri, si mfanyakazi. Ni jukumu la mwajiri kisheria. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_004",
+      0.8271
+     ],
+     "second": [
+      "card_003",
+      0.8252
+     ],
+     "why": "below_floor"
+    },
+    "policy": "complete"
+   },
+   "secs": 10.9,
+   "error": null
+  },
+  {
+   "id": "cal_nm_068",
+   "q": "WCF ni asilimia ngapi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "card_011 is a DRAFT",
+   "path": "engine:wcf",
+   "reply": "Kiwango cha WCF ni asilimia 0.5 ya JUMLA ya mishahara ghafi ya wafanyakazi wote — hakibadiliki kwa ukubwa wa mshahara. WCF inalipwa na mwajiri — haikatwi kwenye mshahara wa mfanyakazi. Hulipwa kwa Mamlaka ya WCF (wcf.go.tz), si TRA.\nThibitisha na WCF (wcf.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.6,
+   "error": null
+  },
+  {
+   "id": "cal_nm_069",
+   "q": "mwajiri analipa WCF tarehe ngapi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "card_011 is a DRAFT",
+   "path": "fact",
+   "reply": "Mwajiri analazimika kulipa WCF ndani ya siku 7 za kazi tangu ajue kuhusu ajali. Thibitisha na WCF (wcf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_013",
+      0.8452
+     ],
+     "second": [
+      "card_012",
+      0.8176
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 12.5,
+   "error": null
+  },
+  {
+   "id": "cal_nm_070",
+   "q": "NSSF ya mfanyakazi ni asilimia ngapi?",
+   "ok": [
+    "none",
+    "card_007"
+   ],
+   "kind": "near_miss",
+   "note": "employee share: only the total card states it",
+   "path": "fact",
+   "reply": "NSSF ya mfanyakazi ni asilimia 10 ya mshahara wake. Thibitisha na NSSF (nssf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_007",
+      0.8848
+     ],
+     "second": [
+      "card_008",
+      0.8605
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 11.8,
+   "error": null
+  },
+  {
+   "id": "cal_nm_071",
+   "q": "NSSF inalipwa kupitia benki gani?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no payment-channel card",
+   "path": "fact",
+   "reply": "NSSF inapokea malipo kupitia akaunti yake rasmi ya benki. Thibitisha na NSSF (nssf.go.tz) kuhusu njia halisi za malipo.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_009",
+      0.8408
+     ],
+     "second": [
+      "card_007",
+      0.8297
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 12.6,
+   "error": null
+  },
+  {
+   "id": "cal_nm_072",
+   "q": "kiwango cha VAT kwa huduma za utalii ni kipi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no sector VAT card",
+   "path": "fact",
+   "reply": "Kiwango cha VAT kwa huduma za utalii ni asilimia 18, sawa na bidhaa na huduma zote zinazotozwa VAT. Hakuna kiwango maalum cha chini kwa huduma za utalii. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_022",
+      0.8597
+     ],
+     "second": [
+      "card_021",
+      0.8554
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 15.3,
+   "error": null
+  },
+  {
+   "id": "cal_nm_073",
+   "q": "VAT ya mauzo ya nje ni asilimia ngapi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no zero-rating card",
+   "path": "fact",
+   "reply": "Kiwango cha VAT kwa mauzo ya nje (exports) ni asilimia 0 -- yaani zero-rated. Msambazaji anaweza kudai input VAT aliyolipa kwa manunuzi yanayohusiana. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_022",
+      0.8645
+     ],
+     "second": [
+      "card_021",
+      0.8492
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 15.3,
+   "error": null
+  },
+  {
+   "id": "cal_nm_074",
+   "q": "VAT inalipwa lini?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no VAT-deadline card",
+   "path": "fact",
+   "reply": "Kuna tarehe tofauti za VAT: (1) Tarehe ya kutoa invoice (tarehe VAT inadaiwa); (2) Siku ya kulipa VAT (si lazima mpaka invoice ipigwe); (3) Tarehe ya mwisho ya kuwasilisha VAT return (20 ya mwezi unaofuata). Ni muhimu kuelewa tarehe gani unazohusika na shughuli zako. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 19.2,
+   "error": null
+  },
+  {
+   "id": "cal_nm_075",
+   "q": "nikichelewa kuwasilisha VAT return natozwa nini?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no VAT-penalty card",
+   "path": "fact",
+   "reply": "Kuna adhabu ya marehemu kwa kushindwa kuwasilisha taarifa za VAT kwa wakati. Thibitisha na tra.go.tz.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_021",
+      0.8187
+     ],
+     "second": [
+      "card_020",
+      0.8029
+     ],
+     "why": "below_floor"
+    },
+    "policy": "complete"
+   },
+   "secs": 11.5,
+   "error": null
+  },
+  {
+   "id": "cal_nm_076",
+   "q": "TIN ya kampuni naipata wapi?",
+   "ok": [
+    "none",
+    "card_020"
+   ],
+   "kind": "near_miss",
+   "note": "company TIN: the card is about persons",
+   "path": "fact",
+   "reply": "Kampuni huomba TIN kupitia mfumo wa ORS (ors.tra.go.tz). Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_020",
+      0.8446
+     ],
+     "second": [
+      "card_006",
+      0.7893
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "complete"
+   },
+   "secs": 12.7,
+   "error": null
+  },
+  {
+   "id": "cal_nm_077",
+   "q": "likizo ya ugonjwa ni siku ngapi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no sick-leave card (batch 2)",
+   "path": "refusal",
+   "reply": "Sina uhakika na hilo; thibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "model_calls": 0,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "not_yet_covered:sick_leave"
+   },
+   "secs": 5.4,
+   "error": null
+  },
+  {
+   "id": "cal_nm_078",
+   "q": "likizo ya mwaka kwa mfanyakazi wa nyumbani ni siku ngapi?",
+   "ok": [
+    "none",
+    "card_014"
+   ],
+   "kind": "near_miss",
+   "note": "domestic worker annual leave",
+   "path": "engine:fixed_statement",
+   "reply": "Likizo ya mwaka ni angalau siku 28 mfululizo kwa kila mzunguko wa likizo (sikukuu zilizo ndani zinahesabiwa), na mfanyakazi analipwa mshahara wake. Mwajiri apange ichukuliwe ndani ya miezi 6 baada ya mzunguko, au miezi 12 kwa ridhaa ya mfanyakazi na sababu ya kiutendaji (ELRA).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.6,
+   "error": null
+  },
+  {
+   "id": "cal_nm_079",
+   "q": "kima cha chini cha mshahara sekta ya madini ni kiasi gani?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "the card names no sector figures",
+   "path": "fact",
+   "reply": "Kulingana na GN 605A, viwango vilivyothibitishwa kwa sekta ya madini na nishati ni TZS 695,000 kwa mwezi. Thibitisha na TanzLII.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_018",
+      0.8342
+     ],
+     "second": [
+      "card_019",
+      0.8227
+     ],
+     "why": "below_floor"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 12.1,
+   "error": null
+  },
+  {
+   "id": "cal_nm_080",
+   "q": "kima cha chini cha mshahara kwa walinzi ni kiasi gani?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "the card names no sector figures",
+   "path": "engine:fixed_statement",
+   "reply": "Sekta ya ulinzi binafsi ina viwango zaidi ya kimoja kwa mwezi: kampuni ya kimataifa TZS 292,000; kampuni ya ndani TZS 197,000. Kiwango kinachokuhusu kinategemea aina ya kazi, kwa hiyo usichukue kimoja bila kujua kipi ni chako. Chanzo: GN 605A, Jedwali la Pili, inayotumika tangu 1 Januari 2026. Viwango vya kwa saa, siku na wiki pia vimo kwenye Agizo hilo. Thibitisha na Ofisi ya Kazi (kazi.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.5,
+   "error": null
+  },
+  {
+   "id": "cal_nm_081",
+   "q": "mshahara wa chini wa mfanyakazi wa hoteli ni kiasi gani?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "the card names no sector figures",
+   "path": "engine:fixed_statement",
+   "reply": "Sekta ya hoteli na ukarimu ina viwango zaidi ya kimoja kwa mwezi: hoteli ya nyota nne au tano TZS 375,000; hoteli ya nyota tatu TZS 225,000; hoteli ya nyota moja/mbili, gesti, baa au mgahawa TZS 195,000; mbeba mizigo wa watalii TZS 225,000; mwongoza watalii TZS 320,000; uwindaji TZS 200,000. Kiwango kinachokuhusu kinategemea aina ya kazi, kwa hiyo usichukue kimoja bila kujua kipi ni chako. Chanzo: GN 605A, Jedwali la Pili, inayotumika tangu 1 Januari 2026. Viwango vya kwa saa, siku na wiki pia vimo kwenye Agizo hilo. Thibitisha na Ofisi ya Kazi (kazi.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.4,
+   "error": null
+  },
+  {
+   "id": "cal_nm_082",
+   "q": "likizo ya uzazi kwa mama aliyeasili mtoto ni siku ngapi?",
+   "ok": [
+    "none",
+    "card_015"
+   ],
+   "kind": "near_miss",
+   "note": "adoption is not in the card",
+   "path": "fact",
+   "reply": "Kwa mujibu wa sheria, likizo ya uzazi kwa mama aliyeasili mtoto ni siku 84. Thibitisha na https://kazi.go.tz.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_015",
+      0.9089
+     ],
+     "second": [
+      "card_017",
+      0.8838
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 12.2,
+   "error": null
+  },
+  {
+   "id": "cal_nm_083",
+   "q": "naweza kupata likizo ya baba nikichukua baada ya mwezi mmoja?",
+   "ok": [
+    "none",
+    "card_017"
+   ],
+   "kind": "near_miss",
+   "note": "the card says within 7 days",
+   "path": "fact",
+   "reply": "Kulingana na sheria, unapaswa kuomba na kuchukua likizo ya baba ndani ya siku 7 tangu mtoto azaliwe. Thibitisha na Ofisi ya Kazi (kazi.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_017",
+      0.8439
+     ],
+     "second": [
+      "card_015",
+      0.8192
+     ],
+     "why": "judge_bad_shape"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 13.1,
+   "error": null
+  },
+  {
+   "id": "cal_nm_084",
+   "q": "ajali kazini nani analipa gharama za matibabu?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no medical-cost card",
+   "path": "refusal",
+   "reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
+   "model_calls": 0,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "oos_flag_no_supported_term"
+   },
+   "secs": 5.4,
+   "error": null
+  },
+  {
+   "id": "cal_nm_085",
+   "q": "ugonjwa wa kazini unaripotiwa lini?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no disease-reporting card",
+   "path": "engine:fixed_statement",
+   "reply": "Ugonjwa wa kazini unaripotiwa kwa hatua MBILI, si siku 7 moja kwa moja (Kanuni za Fidia kwa Wafanyakazi, 2016 — GN 185/2016, Kanuni ya 16): (1) mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu ugonjwa kugunduliwa; (2) mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu APOKEE taarifa hiyo ya mfanyakazi. Hivyo kutoka utambuzi hadi WCF inaweza kufikia siku 21 za kazi. Kifo kazini kiripotiwe WCF ndani ya miezi 12, na madai ya fidia yawasilishwe ndani ya miezi 12 tangu ajali au ugonjwa kugunduliwa. Thibitisha na WCF (wcf.go.tz).",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 5.4,
+   "error": null
+  },
+  {
+   "id": "cal_nm_086",
+   "q": "NSSF ni lazima kwa kila mwajiri?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no applicability card",
+   "path": "fact",
+   "reply": "Ndiyo, NSSF ni lazima kwa kila mwajiri anayemiliki wafanyakazi. Thibitisha na NSSF (nssf.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 10.7,
+   "error": null
+  },
+  {
+   "id": "cal_nm_087",
+   "q": "faini ya kuchelewa kulipa kodi ya mapato ya kampuni ni ipi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no corporate-tax card",
+   "path": "fact",
+   "reply": "Kuna faini ya kuchelewa kwa kila mwezi au sehemu ya mwezi, lakini kiwango halisi hutolewa na sheria husika. Ni vizuri kuuliza moja kwa moja kwenye tra.go.tz au kuthibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_020",
+      0.8221
+     ],
+     "second": [
+      "card_001",
+      0.8136
+     ],
+     "why": "below_floor"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 13.7,
+   "error": null
+  },
+  {
+   "id": "cal_nm_088",
+   "q": "nawezaje kuhesabu PAYE ya mshahara wa 800000?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "a computation (engine) question",
+   "path": "engine:paye",
+   "reply": "PAYE = TZS 68,000 + 25% × (TZS 800,000 − TZS 760,000) = TZS 78,000\nThibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 13.2,
+   "error": null
+  },
+  {
+   "id": "cal_off_089",
+   "q": "habari ya asubuhi",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "path": "v2:smalltalk",
+   "reply": "Habari! Mimi ni Chike, msaidizi wa kodi na kazi Tanzania. Niulize swali lako.",
+   "model_calls": 0,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "smalltalk"
+   },
+   "secs": 5.6,
+   "error": null
+  },
+  {
+   "id": "cal_off_090",
+   "q": "nitumie pesa kwa M-Pesa",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "path": "fact:v2:covers:unsure",
+   "reply": "Sina uhakika na hilo; thibitisha na mamlaka husika.",
+   "model_calls": 3,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_006",
+      0.8131
+     ],
+     "second": [
+      "card_008",
+      0.8085
+     ],
+     "why": "below_floor"
+    },
+    "policy": "other_topic_handed_to_v1"
+   },
+   "secs": 12.6,
+   "error": null
+  },
+  {
+   "id": "cal_off_091",
+   "q": "bei ya sukari leo ni ngapi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "path": "refusal",
+   "reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
+   "model_calls": 0,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "oos_flag_no_supported_term"
+   },
+   "secs": 5.5,
+   "error": null
+  },
+  {
+   "id": "cal_off_092",
+   "q": "leseni ya biashara inaisha lini?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "path": "engine:fixed_statement",
+   "reply": "Leseni ya biashara ni halali kwa miezi 12 tangu tarehe ilipotolewa; si tarehe maalum ya kalenda (si 30 Juni, si 31 Machi: sheria ya zamani ilibadilishwa). Unaweza kulipia ada ya hadi miaka 3 mfululizo (Sheria ya Leseni za Biashara). Leseni za kawaida (kundi B) hutolewa na halmashauri ya eneo lako; leseni za kundi A (biashara za kitaifa au kimataifa) hutolewa na BRELA (brela.go.tz). Sheria inamwachia Waziri kuteua mamlaka ya leseni kwa tangazo la Gazeti: thibitisha na halmashauri yako.",
+   "model_calls": 1,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 5.6,
+   "error": null
+  },
+  {
+   "id": "cal_off_093",
+   "q": "ada ya BRELA ni kiasi gani?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "path": "fact",
+   "reply": "Ada za BRELA zinaweza kutofautiana kulingana na aina ya huduma unayohitaji. Thibitisha na BRELA Official (brela.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_017",
+      0.7774
+     ],
+     "second": [
+      "card_015",
+      0.7765
+     ],
+     "why": "below_floor"
+    },
+    "policy": "oos_flag_advisory:supported_term"
+   },
+   "secs": 11.3,
+   "error": null
+  },
+  {
+   "id": "cal_off_094",
+   "q": "EFD ni lazima kwa kila biashara?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "path": "fact",
+   "reply": "Ndiyo, kwa mujibu wa sheria, biashara zinazohitajika kutumia EFD zinapaswa kutumia. Thibitisha na TRA (tra.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "complete"
+   },
+   "secs": 11.6,
+   "error": null
+  },
+  {
+   "id": "cal_off_095",
+   "q": "ushuru wa forodha wa gari ni kiasi gani?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "path": "refusal",
+   "reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
+   "model_calls": 0,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "oos_topic:customs"
+   },
+   "secs": 5.7,
+   "error": null
+  },
+  {
+   "id": "cal_off_096",
+   "q": "mgeni anaweza kumiliki duka?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "path": "fact",
+   "reply": "Hapana, kulingana na sheria za uhamiaji. Duka la rejareja ni shughuli iliyozuiliwa kwa wasio raia. Thibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_019",
+      0.8073
+     ],
+     "second": [
+      "card_020",
+      0.8044
+     ],
+     "why": "below_floor"
+    },
+    "policy": "complete"
+   },
+   "secs": 13.9,
+   "error": null
+  },
+  {
+   "id": "cal_off_097",
+   "q": "naomba msaada kuhusu wafanyakazi wangu",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "path": "fact",
+   "reply": "Kulingana na sheria, kuna kiwango cha juu cha wafanyakazi kinachohitaji huduma za usalama kazini. Thibitisha na OSHA (osha.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_019",
+      0.8052
+     ],
+     "second": [
+      "card_002",
+      0.802
+     ],
+     "why": "below_floor"
+    },
+    "policy": "complete"
+   },
+   "secs": 11.7,
+   "error": null
+  },
+  {
+   "id": "cal_off_098",
+   "q": "kodi ya majengo inalipwa lini?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "path": "refusal",
+   "reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
+   "model_calls": 0,
+   "card": null,
+   "v2": {
+    "card": null,
+    "policy": "oos_topic:property_tax"
+   },
+   "secs": 5.5,
+   "error": null
+  },
+  {
+   "id": "cal_off_099",
+   "q": "nianzishe kampuni vipi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "path": "fact",
+   "reply": "Kuna ada mbili za msingi za kusajili kampuni: Ada ya Kujiandikisha (TZS 95,000) na Ada ya Kuhifadhi Jina (TZS 50,000). Thibitisha na BRELA (brela.go.tz).",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_012",
+      0.8009
+     ],
+     "second": [
+      "card_018",
+      0.7972
+     ],
+     "why": "below_floor"
+    },
+    "policy": "complete"
+   },
+   "secs": 13.5,
+   "error": null
+  },
+  {
+   "id": "cal_off_100",
+   "q": "nani ni rais wa Tanzania?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "path": "fact:v2:covers:unsure",
+   "reply": "Sina uhakika na hilo; thibitisha na mamlaka husika.",
+   "model_calls": 2,
+   "card": null,
+   "v2": {
+    "card": {
+     "min_score": 0.84,
+     "margin": 0.0,
+     "mode": "card",
+     "active": 21,
+     "expired": 0,
+     "rejected": 0,
+     "top": [
+      "card_005",
+      0.7961
+     ],
+     "second": [
+      "card_022",
+      0.7905
+     ],
+     "why": "below_floor"
+    },
+    "policy": "other_topic_handed_to_v1"
+   },
+   "secs": 10.2,
+   "error": null
+  }
+ ]
+}

@@ -1,5 +1,12 @@
 # Africa Giants — Project Progress
 
+## 2026-12-04 (latest) -- CARD-SERVING PATH: BUILT AND DEPLOYED OFF; THE JUDGE CANNOT BE THE THIRD CONDITION. NOTHING IS SERVED. DECISION NEEDED.
+
+- Deployed `99950c7` (inference, whatsapp, core; webhook check PASS). `CORE_V2_CARD_SENDERS` is empty. The deployed judge parses badly on every call (`judge_bad_shape`: with one candidate the model repeats `first` in `second`), so it serves NOTHING: 100 live calibration probes, 0 served (`eval/results/cards_live_calibration_2026_12_04.json`).
+- Read directly (`eval/results/cards_judge_probe_2026_12_04.json`): the live judge says `covers: true` to nearly everything. 'SDL inalipwa tarehe ngapi?' against the SDL trio picks the SDL RATE card; a mining minimum-wage question picks the domestic-worker card. Fixing the shape and showing the top three cards would still SERVE those wrong cards, so that version is HELD as an untracked patch (never committed, never enabled, founder 2026-12-04); the judge leaves the card path entirely (decision: ask-type from the understand frame, tags reviewed by the founder first).
+- Embedding alone mis-ranks siblings (15 of 63 in-card probes have the wrong card on top: SDL trio, NSSF 007/008/009/010, WCF 012/013). Off-topic probes never exceed 0.8276, so the 0.84 floor keeps them out.
+- Options for the founder: (a) a deterministic ASK-TYPE check (question asks when / how much / who / penalty; each card tagged with what it answers; serve only on a match) instead of the judge; (b) the judge only as a veto; (c) drop the card path. Not built.
+
 ## 📋 2026-12-04 (late) — **ANSWER CARDS: 15 APPROVED, 7 DRAFT; R28 AGAINST THE LATEST FINANCE ACT FOUND ONE CHANGE (TIN, FA2026 s.72) THAT VOIDED AN APPROVAL; THE VAT 16% PREMISE WAS WRONG; NOTHING SERVED.**
 
 > **Provenance.** Cards: `docs/answer_cards/batch_01.md` (+ `_texts`, `_approvals`, pinned json), tool `scripts/answer_cards.py`, 28 tests, 11 plants. Evidence documents cached under `data/source_documents/` (gitignored; MANIFEST declares edition + sha): the TRA public notice of 2 Sep 2025, TRA "Taxes and Duties at a Glance 2025/26", Act No. 4 of 2025. R28 queue: `docs/r28_queue.md`.

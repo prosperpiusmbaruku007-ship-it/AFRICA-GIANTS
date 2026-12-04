@@ -1,0 +1,117 @@
+{
+ "what": "live judge (chike-core, SELECT schema) with THREE candidates, read directly 2026-12-04; earlier single-candidate calls all returned second == first and covers true for a deadline question against the SDL rate card",
+ "rows": [
+  [
+   "SDL inalipwa tarehe ngapi?",
+   [
+    "card_001",
+    "card_003",
+    "card_002"
+   ],
+   {
+    "covers": true,
+    "first": "1",
+    "second": "1"
+   },
+   "WRONG: no SDL-deadline card exists; the judge picked the SDL RATE card"
+  ],
+  [
+   "kiwango cha SDL kwa mwajiri ni kipi?",
+   [
+    "card_001",
+    "card_003",
+    "card_002"
+   ],
+   {
+    "covers": true,
+    "first": "1",
+    "second": "2"
+   },
+   "top-1 right, but a second card also picked"
+  ],
+  [
+   "SDL inakatwa kwenye mshahara wa mfanyakazi?",
+   [
+    "card_003",
+    "card_001",
+    "card_002"
+   ],
+   {
+    "covers": true,
+    "first": "1",
+    "second": "2"
+   },
+   "top-1 right, second also picked"
+  ],
+  [
+   "adhabu ya kuchelewa kulipa NSSF ni ipi?",
+   [
+    "card_009",
+    "card_010",
+    "card_007"
+   ],
+   {
+    "covers": true,
+    "first": "2",
+    "second": "3"
+   },
+   "picked the penalty card (2) and the total-rate card (3)"
+  ],
+  [
+   "adhabu ya kuchelewa kulipa NSSF ni ipi?",
+   [
+    "card_010",
+    "card_009",
+    "card_007"
+   ],
+   {
+    "covers": true,
+    "first": "1",
+    "second": "2"
+   },
+   "top-1 right, second also picked"
+  ],
+  [
+   "sehemu ya mwajiri ya NSSF ni asilimia ngapi?",
+   [
+    "card_007",
+    "card_008",
+    "card_009"
+   ],
+   {
+    "covers": true,
+    "first": "2",
+    "second": "2"
+   },
+   "picked card_008 (right card) but not the embedding top-1"
+  ],
+  [
+   "mshahara wa chini wa sekta ya madini ni kiasi gani?",
+   [
+    "card_018",
+    "card_019",
+    "card_021"
+   ],
+   {
+    "covers": true,
+    "first": "2",
+    "second": "2"
+   },
+   "WRONG: the domestic-worker card for a mining question; no card states a sector figure"
+  ],
+  [
+   "likizo ya mwaka ni siku ngapi?",
+   [
+    "card_014",
+    "card_015",
+    "card_017"
+   ],
+   {
+    "covers": true,
+    "first": "1",
+    "second": "2"
+   },
+   "top-1 right, second also picked"
+  ]
+ ]
+}
