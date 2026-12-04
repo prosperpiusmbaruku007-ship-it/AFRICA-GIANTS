@@ -1,0 +1,20 @@
+{
+ "suite": "suite_2026_12_04.jsonl",
+ "sha256_lf": "670785e485814459329fdb3f79d3cc1e6ade084dc0a8df8b8df6137d0bfffaca",
+ "rows": 326,
+ "turns": 462,
+ "base": {
+  "suite": "suite_2026_12_02.jsonl",
+  "sha256_lf": "95555b7cbddb7382c2f692c389b62478e4b371ae53efd3908d93b9885993876d",
+  "rows": 321
+ },
+ "added": [
+  "live2_00",
+  "live2_01",
+  "live2_02",
+  "live2_03",
+  "live2_04"
+ ],
+ "generated_by": "eval/conversation/build_suite_v2.py",
+ "reason": "Suite v2 (founder, 2026-12-04): v1 unchanged + the live exchanges since (the SDL pair and its short follow-up, the bare follow-up, sick leave and probation). Append-only."
+}

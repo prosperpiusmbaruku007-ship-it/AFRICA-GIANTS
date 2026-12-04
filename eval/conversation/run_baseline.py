@@ -24,8 +24,11 @@ import atomic_artifact  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import suite_pin  # noqa: E402
 
-SUITE = os.path.join(HERE, "suite_2026_12_02.jsonl")
-OUT = os.path.join(REPO, "eval", "results", "conversation_baseline_2026_12_02.json")
+# `--suite v2` selects suite v2 (2026-12-04: v1 + the live exchanges since, its OWN pin); the DEFAULT is unchanged: suite v1, its pin, its artifact.
+_V2 = "--suite" in sys.argv and sys.argv[sys.argv.index("--suite") + 1:][:1] == ["v2"]
+SUITE = os.path.join(HERE, "suite_2026_12_04.jsonl" if _V2 else "suite_2026_12_02.jsonl")
+SUITE_PIN = os.path.join(HERE, "suite_2026_12_04.pin.json" if _V2 else "suite_2026_12_02.pin.json")
+OUT = os.path.join(REPO, "eval", "results", "conversation_baseline_2026_12_04.json" if _V2 else "conversation_baseline_2026_12_02.json")
 
 _spec = importlib.util.spec_from_file_location("hc_conv", os.path.join(REPO, "chike-whatsapp", "handler_core.py"))
 hc = importlib.util.module_from_spec(_spec)
@@ -115,7 +118,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:                                              # noqa: BLE001
         pass
-    suite_pin.assert_suite_pinned()      # refuse a suite that is not the pinned one (founder, 2026-12-02)
+    suite_pin.assert_suite_pinned(SUITE, SUITE_PIN)      # refuse a suite that is not the pinned one (founder, 2026-12-02); the pair follows --suite
     convs = [json.loads(l) for l in io.open(SUITE, encoding="utf-8") if l.strip()]
     results = []
     if os.path.exists(OUT):                                        # RESUME: measurements only; the summary and every verdict are re-derived

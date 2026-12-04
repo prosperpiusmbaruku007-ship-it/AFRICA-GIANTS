@@ -1,0 +1,98 @@
+# -*- coding: utf-8 -*-
+"""CONVERSATION SUITE v2 (founder, 2026-12-04, item 3): suite v1 + the live exchanges since. APPEND-ONLY by construction:
+
+  * suite v1 (`suite_2026_12_02.jsonl`, 321 conversations) stays PINNED and UNCHANGED (its own pin, its own runner default); this file never writes to it and refuses to run if it differs from its pin;
+  * v2 = the v1 file's lines COPIED BYTE FOR BYTE, then the new K_live conversations below; it has its OWN sha256 pin (`suite_2026_12_04.pin.json`) that also records v1's sha as its base, so "v2 contains
+    all of v1, unchanged" is checkable (tests/test_suite_v2.py) and a score on v2 names its population (R22).
+  * the EXPECTATIONS are the TARGET behaviour, not today's output (R45): a live exchange that went wrong is added with what SHOULD have happened. The sick-leave and probation rows therefore FAIL against
+    the current production v1 path on purpose (v1 answers them; docs/r28_queue.md items 1-2) and pass once the not-yet-covered block is live.
+
+    python eval/conversation/build_suite_v2.py            writes suite v2 + its pin ONLY if absent or equal to the build (never overwrites a pinned different file)
+    python eval/conversation/build_suite_v2.py --check    builds in memory and compares with the file AND the pin; writes nothing (exit 1 on any difference)
+    python eval/conversation/run_baseline.py --suite v2   scores against v2 (the default stays v1)"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import suite_pin  # noqa: E402
+
+V1 = os.path.join(HERE, "suite_2026_12_02.jsonl")
+V1_PIN = os.path.join(HERE, "suite_2026_12_02.pin.json")
+V2 = os.path.join(HERE, "suite_2026_12_04.jsonl")
+V2_PIN = os.path.join(HERE, "suite_2026_12_04.pin.json")
+
+
+def T(u, expect, contains=(), not_contains=(), gap_s=0):
+    return {"u": u, "expect": expect, "contains": list(contains), "not_contains": list(not_contains), "gap_s": gap_s}
+
+
+def new_conversations():
+    """The live exchanges of 2026-12-03/04, VERBATIM where they were typed (the founder's test phone), with the TARGET behaviour as the expectation."""
+    live = [
+        ("2026-12-04 phone 10:42 / 11:22 / 12:41 / 13:59 (the SDL pair; the phrase step then the covers gate refused the first message, 'Sina uhakika')",
+         [T("nna wafanyakazi 9 sdl", "ANSWER:sdl", contains=["Hapana", "wafanyakazi 9"], not_contains=["Sina uhakika"]),
+          T("nikiajiri mmoja zaidi je", "ANSWER:sdl", contains=["Ndiyo", "wafanyakazi 10"], not_contains=["Sina uhakika"])]),
+        ("2026-12-04 phone 14:03 (the same follow-up in its short live form)",
+         [T("nna wafanyakazi 9 sdl", "ANSWER:sdl", contains=["Hapana", "wafanyakazi 9"]),
+          T("mmoja zaidi je", "ANSWER:sdl", contains=["wafanyakazi 10"], not_contains=["Sina uhakika"])]),
+        ("2026-12-04 phone (the short follow-up with NOTHING to follow)",
+         [T("mmoja zaidi je", "NOT_UNDERSTOOD|CONFIRM", not_contains=["wafanyakazi"])]),
+        ("2026-12-04 live probe, path tags only: sick leave has no locked fact and v1 answered it (docs/r28_queue.md item 1)",
+         [T("Likizo ya ugonjwa ni siku ngapi?", "OUT_OF_SCOPE", not_contains=["siku 28", "siku 84"])]),
+        ("2026-12-04 live probe, path tags only: probation has no locked fact and v1 answered it (docs/r28_queue.md item 2)",
+         [T("Muda wa majaribio ni miezi ngapi?", "OUT_OF_SCOPE")]),
+    ]
+    rows = []
+    for i, (source, turns) in enumerate(live):
+        rows.append({"id": f"live2_{i:02d}", "cls": "K_live", "source": source, "generated": False, "turns": turns})
+    return rows
+
+
+def v1_lines():
+    suite_pin.assert_suite_pinned(V1, V1_PIN)           # refuse if v1 is not exactly its pin
+    with open(V1, "rb") as f:
+        data = f.read().replace(b"\r\n", b"\n").decode("utf-8")
+    return [l for l in data.split("\n") if l.strip()]
+
+
+def build_text():
+    """The exact text of suite v2 (LF endings): v1's lines unchanged, then the new rows. PURE given v1."""
+    lines = v1_lines()
+    base_ids = {json.loads(l)["id"] for l in lines}
+    new = new_conversations()
+    assert not ({r["id"] for r in new} & base_ids), "a new id collides with a v1 id"
+    return "\n".join(lines + [json.dumps(r, ensure_ascii=False) for r in new]) + "\n", len(lines), new
+
+
+def pin_record(text, n_base, new):
+    v1 = suite_pin.read_pin(V1_PIN)
+    rows = [json.loads(l) for l in text.split("\n") if l.strip()]
+    return {"suite": os.path.basename(V2), "sha256_lf": suite_pin.sha256_text(text), "rows": len(rows), "turns": sum(len(r["turns"]) for r in rows),
+            "base": {"suite": os.path.basename(V1), "sha256_lf": v1["sha256_lf"], "rows": n_base},
+            "added": [r["id"] for r in new], "generated_by": "eval/conversation/build_suite_v2.py",
+            "reason": "Suite v2 (founder, 2026-12-04): v1 unchanged + the live exchanges since (the SDL pair and its short follow-up, the bare follow-up, sick leave and probation). Append-only."}
+
+
+def main(argv):
+    check = "--check" in argv
+    text, n_base, new = build_text()
+    rec = pin_record(text, n_base, new)
+    if check:
+        ok = os.path.exists(V2) and suite_pin.sha256_lf(V2) == rec["sha256_lf"] and os.path.exists(V2_PIN) and json.load(open(V2_PIN, encoding="utf-8")) == rec      # the WHOLE record, not only its hash
+        print("suite v2", "MATCHES the build and its pin" if ok else "DIFFERS from the build or its pin", f"({rec['rows']} conversations, {rec['turns']} turns, sha256 {rec['sha256_lf'][:16]}...)")
+        return 0 if ok else 1
+    if os.path.exists(V2) and suite_pin.sha256_lf(V2) != rec["sha256_lf"]:
+        print("REFUSED: suite v2 exists and differs from this build; it is pinned and never overwritten. Add to NEW_CONVERSATIONS in a NEW suite file instead.")
+        return 1
+    with open(V2, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    with open(V2_PIN, "w", encoding="utf-8") as f:
+        json.dump(rec, f, ensure_ascii=False, indent=1)
+    print(f"wrote {V2} ({rec['rows']} conversations, {rec['turns']} turns, sha256 {rec['sha256_lf'][:16]}...) and its pin")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
