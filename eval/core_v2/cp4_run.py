@@ -34,7 +34,15 @@ from chike.model_abstraction import FakeBackend  # noqa: E402
 from chike.orchestrator import Orchestrator  # noqa: E402
 
 MODEL = "[MODEL-WRITTEN TEXT]"
-SUITE = os.path.join(REPO, "eval", "conversation", "suite_2026_12_02.jsonl")
+# `--suite v2` (2026-12-04): suite v2 = v1 + the live exchanges since, its OWN pin and its own artifact name. The DEFAULT is unchanged (suite v1, its pin, `core_cp4_suite.json`).
+_V2 = "--suite" in sys.argv and sys.argv[sys.argv.index("--suite") + 1:][:1] == ["v2"]
+SUITE = os.path.join(REPO, "eval", "conversation", "suite_2026_12_04.jsonl" if _V2 else "suite_2026_12_02.jsonl")
+SUITE_PIN = os.path.join(REPO, "eval", "conversation", "suite_2026_12_04.pin.json" if _V2 else "suite_2026_12_02.pin.json")
+SUITE_TAG = "_v2suite" if _V2 else ""
+# `--tag X` (2026-12-04) names the artifact core_cp4_suite[_v2suite]_X.json. WHY: the runner RESUMES from its artifact (measurements carried forward), so re-running against today's code under the DEFAULT name would reuse
+# the 2026-12-02 measurements and overwrite the committed record. A re-measurement therefore needs its own file.
+if "--tag" in sys.argv:
+    SUITE_TAG += "_" + sys.argv[sys.argv.index("--tag") + 1]
 
 
 class BatchingCore:
@@ -151,7 +159,7 @@ def run_suite(inst, args, label):
         sp = SPLIT.split()
         ids = set(sp["holdout"])
     convs = load_convs(SUITE, ids)
-    out_path = os.path.join(REPO, "eval", "results", f"core_cp4_suite{'_holdout' if holdout else ''}.json")
+    out_path = os.path.join(REPO, "eval", "results", f"core_cp4_suite{SUITE_TAG}{'_holdout' if holdout else ''}.json")
     prev = {}
     if os.path.exists(out_path):
         try:
@@ -296,7 +304,7 @@ def run_oos(inst, args, label):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    suite_pin.assert_suite_pinned()      # EVERY mode, before any model call: a run against a suite that is not the pinned one is refused (founder, 2026-12-02)
+    suite_pin.assert_suite_pinned(SUITE, SUITE_PIN)      # EVERY mode, before any model call: a run against a suite that is not the pinned one is refused (founder, 2026-12-02); the pair follows --suite
     app, mode = sys.argv[1], sys.argv[2]
     args = sys.argv[3:]
     cls = "CoreQwen"
