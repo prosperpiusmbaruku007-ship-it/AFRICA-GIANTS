@@ -122,6 +122,28 @@ _OOS_TOPIC_RX = tuple((name, re.compile(r"\b(?:" + pat + r")\b", re.I)) for name
 _OOS_ESCAPE = re.compile(r"\b(?:paye|nssf|sdl|wcf|vat|efd|nhif|brela|osha|zuio|with\s?-?holding|with?hold(?:ing)?|wht|gn\s*487a|gn\s*605a|kima\s+cha\s+chini|amt|alternative\s+minimum\s+tax|simplified\s+(?:customs|certificate)|eac|comesa|str|common\s+list)\b", re.I)
 
 
+# NOT YET COVERED (founder, 2026-12-04): sick leave (ELRA) and probation have NO locked fact (docs/r28_queue.md items 1-2), yet a live probe showed both take the v1 FACT path and v1 ANSWERS (the covers judge says
+# "covered" because retrieval finds nearby leave facts). Until the R28 passes add the facts and batch-2 cards exist, v2 must not answer them: a deterministic "Sina uhakika, thibitisha na Wizara ya Kazi", never the
+# "outside my topic" refusal (these ARE labour-law topics, we just do not cover them yet). Same form as the OOS topics: word-bounded (R17), and a NAMED levy/body in the same message proceeds
+# ("SDL inajumuisha malipo ya ugonjwa?" is an SDL question). REMOVE an entry the day its facts and cards are approved (a test pins that the list and docs/r28_queue.md agree).
+_NOT_YET_COVERED = (
+    ("sick_leave", r"likizo\s+ya\s+(?:ugonjwa|kuumwa)|sick\s+(?:leave|pay|days?)|malipo\s+ya\s+(?:ugonjwa|kuumwa)|siku\s+za\s+(?:ugonjwa|kuumwa)|(?:akiumwa|anaumwa|akiwa\s+mgonjwa|mgonjwa|akiugua|anaugua)\b[^.?!]{0,40}\b(?:analipwa|malipo|mshahara|likizo|siku)|\b(?:analipwa|malipo|mshahara|likizo)\b[^.?!]{0,40}\b(?:akiumwa|anaumwa|akiwa\s+mgonjwa|mgonjwa|akiugua|anaugua)"),
+    ("probation", r"probation(?:ary)?|muda\s+wa\s+majaribio|kipindi\s+cha\s+majaribio|ajira\s+ya\s+majaribio|mfanyakazi\s+wa\s+majaribio|wa\s+majaribio\s+kazini|(?:mfanyakazi|ajira|mwajiri|mkataba|notisi|kuajiri|kazini)\b[^.?!]{0,40}\bmajaribio\b|\bmajaribio\b[^.?!]{0,40}\b(?:mfanyakazi|ajira|mwajiri|mkataba|notisi|kuajiri|kazini)"),
+)
+_NOT_YET_COVERED_RX = tuple((name, re.compile(r"\b(?:" + pat + r")\b", re.I)) for name, pat in _NOT_YET_COVERED)
+
+
+def not_yet_covered_topic(text):
+    """The not-yet-covered topic the message is ABOUT, else None. PURE. None when a supported levy/body/act is named in the same message."""
+    t = text or ""
+    if _OOS_ESCAPE.search(t):
+        return None
+    for name, rx in _NOT_YET_COVERED_RX:
+        if rx.search(t):
+            return name
+    return None
+
+
 def out_of_scope_topic(text):
     """The first explicit out-of-scope topic the message is ABOUT, else None. PURE. None when a supported levy/body/act is named in the same message."""
     t = text or ""
@@ -241,6 +263,10 @@ def decide(frame, merged_slots, text, violations, session, context=True, current
 
     # 0c. AN EXPLICIT OUT-OF-SCOPE TOPIC (founder, 2026-12-03): stamp duty, transfer pricing, digital services tax, depreciation, customs, excise, capital gains, property tax, crypto. The polite refusal,
     #     never the fact path; a named supported levy/body in the same message still proceeds (see out_of_scope_topic).
+    nyc = not_yet_covered_topic(text)
+    if nyc:
+        from . import phrase as _PH
+        return {"action": "oos", "reply": _PH.unsure_reply("kazi"), "route": "refusal", "pending": None, "why": "not_yet_covered:" + nyc}
     oos_topic = out_of_scope_topic(text)
     if oos_topic:
         return {"action": "oos", "reply": K.REFUSAL_TEXT, "route": "refusal", "pending": None, "why": "oos_topic:" + oos_topic}

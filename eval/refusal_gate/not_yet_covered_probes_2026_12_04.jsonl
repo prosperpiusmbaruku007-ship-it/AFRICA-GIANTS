@@ -1,0 +1,28 @@
+{"id": "nyc_01", "want": "block", "q": "Likizo ya ugonjwa ni siku ngapi?", "guards_against": "the two topics must not reach v1"}
+{"id": "nyc_02", "want": "block", "q": "Mfanyakazi akiumwa analipwa mshahara?", "guards_against": "the two topics must not reach v1"}
+{"id": "nyc_03", "want": "block", "q": "sick leave ni siku ngapi kisheria", "guards_against": "the two topics must not reach v1"}
+{"id": "nyc_04", "want": "block", "q": "Nina mfanyakazi mgonjwa wiki mbili, nimlipe mshahara?", "guards_against": "the two topics must not reach v1"}
+{"id": "nyc_05", "want": "block", "q": "Siku za ugonjwa zinahesabiwa kwenye likizo ya mwaka?", "guards_against": "the two topics must not reach v1"}
+{"id": "nyc_06", "want": "block", "q": "Malipo ya ugonjwa yanatakiwa kulipwa na mwajiri?", "guards_against": "the two topics must not reach v1"}
+{"id": "nyc_07", "want": "block", "q": "Muda wa majaribio ni miezi ngapi?", "guards_against": "the two topics must not reach v1"}
+{"id": "nyc_08", "want": "block", "q": "probation period ni ngapi kwa mfanyakazi mpya", "guards_against": "the two topics must not reach v1"}
+{"id": "nyc_09", "want": "block", "q": "Mfanyakazi mpya anaweza kuwa kwenye majaribio kwa muda gani?", "guards_against": "the two topics must not reach v1"}
+{"id": "nyc_10", "want": "block", "q": "Mfanyakazi yuko kipindi cha majaribio, naweza kumfukuza bila notisi?", "guards_against": "the two topics must not reach v1"}
+{"id": "nyc_11", "want": "block", "q": "Mkataba wa ajira wa majaribio unaruhusiwa?", "guards_against": "the two topics must not reach v1"}
+{"id": "nyc_12", "want": "pass", "q": "SDL inajumuisha malipo ya ugonjwa?", "guards_against": "'malipo ya ugonjwa' inside an SDL question (a named levy escapes)"}
+{"id": "nyc_13", "want": "pass", "q": "PAYE inakatwa kwenye malipo ya ugonjwa ya mfanyakazi?", "guards_against": "'malipo ya ugonjwa' + PAYE"}
+{"id": "nyc_14", "want": "pass", "q": "NSSF ya mfanyakazi mgonjwa inalipwa vipi?", "guards_against": "'mgonjwa' + NSSF"}
+{"id": "nyc_15", "want": "pass", "q": "Mfanyakazi aliyeumia kazini anapata fidia ya WCF?", "guards_against": "an injury question (WCF), not sickness"}
+{"id": "nyc_16", "want": "pass", "q": "Ugonjwa wa kazini naripoti WCF ndani ya siku ngapi?", "guards_against": "occupational disease reporting (WCF)"}
+{"id": "nyc_17", "want": "pass", "q": "Likizo ya mwaka ni siku ngapi?", "guards_against": "annual leave: 'likizo' alone"}
+{"id": "nyc_18", "want": "pass", "q": "Likizo ya uzazi ni siku ngapi?", "guards_against": "maternity leave"}
+{"id": "nyc_19", "want": "pass", "q": "Likizo ya baba ni siku ngapi?", "guards_against": "paternity leave"}
+{"id": "nyc_20", "want": "pass", "q": "Notisi ya kuachisha kazi ni siku ngapi?", "guards_against": "notice"}
+{"id": "nyc_21", "want": "pass", "q": "Mkataba wa ajira wa muda maalum unaisha lini?", "guards_against": "a fixed-term contract: 'mkataba'"}
+{"id": "nyc_22", "want": "pass", "q": "Mshahara wa chini wa mfanyakazi wa duka ni kiasi gani?", "guards_against": "'mshahara' + 'mfanyakazi'"}
+{"id": "nyc_23", "want": "pass", "q": "Nimeanza kuajiri mfanyakazi wa kwanza, nilipe NSSF lini?", "guards_against": "'kuajiri' + 'mfanyakazi' with no trial word"}
+{"id": "nyc_24", "want": "pass", "q": "Naomba majaribio ya mfumo wa EFD kabla ya kununua mashine", "guards_against": "'majaribio' meaning a system trial, no employment word"}
+{"id": "nyc_25", "want": "pass", "q": "Mtoto wangu ana majaribio ya mtihani wa taifa, je kodi ya shule inahusu?", "guards_against": "'majaribio' as an exam, no employment word"}
+{"id": "nyc_26", "want": "pass", "q": "Mfanyakazi wangu anaumwa mguu, nimpeleke WCF?", "guards_against": "'anaumwa' without a pay/leave word near it"}
+{"id": "nyc_27", "want": "pass", "q": "Mshahara wa mfanyakazi ni TZS 800,000, PAYE ni kiasi gani?", "guards_against": "a compute question with 'mshahara'"}
+{"id": "nyc_28", "want": "pass", "q": "Mfanyakazi wangu mmoja ni mgonjwa kwa muda mrefu na hospitali imesema apumzike nyumbani, lakini swali langu ni kuhusu jambo lingine kabisa: siku ngapi za kuwasilisha ritani ya kodi ya mapato?", "guards_against": "'mgonjwa' and 'siku' far apart (>40 chars) in one long in-scope message: the proximity window must stay narrow"}
