@@ -208,3 +208,55 @@ def test_a_check_only_run_never_writes_a_clarification_slot_for_the_sender():
     assert "if _new_slot is not None and (not check_only):" in src or "if _new_slot is not None and not check_only:" in src
     puts = [n for n in ast.walk(_fn("answer_and_send")) if isinstance(n, ast.Call) and ast.unparse(n.func) == "CLARIFY_SLOTS.put"]
     assert len(puts) == 1
+
+
+# ---- the sender fallback (founder, 2026-12-04) ----
+H = {"secret": "h-secret", "drafted": "h-drafted", "other": "h-other"}
+JIDS = {"secret@s.whatsapp.net": "h-secret", "drafted@s.whatsapp.net": "h-drafted", "other@s.whatsapp.net": "h-other", "lid-x@lid": "h-drafted"}
+_hash = lambda j: JIDS.get(j, "h-none")    # noqa: E731
+
+
+def test_the_secret_number_is_used_when_it_hashes_to_a_declared_test_sender():
+    j, src = W.pick_check_sender("secret@s.whatsapp.net", {"h-secret"}, [{"sender": "drafted@s.whatsapp.net"}], _hash)
+    assert (j, src) == ("secret@s.whatsapp.net", "secret")
+
+
+def test_a_wrong_secret_number_falls_back_to_the_newest_draft_from_a_declared_test_sender():
+    items = [{"sender": "other@s.whatsapp.net"}, {"sender": "drafted@s.whatsapp.net"}, {"sender": "secret@s.whatsapp.net"}]
+    j, src = W.pick_check_sender("wrong@s.whatsapp.net", {"h-drafted"}, items, _hash)
+    assert (j, src) == ("drafted@s.whatsapp.net", "latest_test_draft"), "newest first, and only a DECLARED test sender qualifies (other@ is skipped)"
+    assert W.pick_check_sender(None, {"h-drafted"}, items, _hash)[1] == "latest_test_draft", "no secret number at all also falls back"
+
+
+def test_a_participant_draft_is_never_picked():
+    j, src = W.pick_check_sender(None, {"h-secret"}, [{"sender": "other@s.whatsapp.net"}], _hash)
+    assert j is None and "no declared test sender" in src
+
+
+def test_no_test_senders_declared_means_nothing_is_picked_even_with_drafts():
+    j, src = W.pick_check_sender("secret@s.whatsapp.net", set(), [{"sender": "drafted@s.whatsapp.net"}], _hash)
+    assert j is None and src == "no test sender is declared"
+    assert W.pick_check_sender("secret@s.whatsapp.net", None, None, _hash)[0] is None
+
+
+def test_malformed_items_are_skipped_not_fatal():
+    items = [None, {}, {"sender": None}, {"sender": 5}, {"sender": ""}, {"sender": "drafted@s.whatsapp.net"}]
+    assert W.pick_check_sender(None, {"h-drafted"}, items, _hash) == ("drafted@s.whatsapp.net", "latest_test_draft")
+
+
+def test_the_function_returns_only_the_source_never_the_jid_and_only_the_token_is_required():
+    fn = _fn("post_deploy_check")
+    src = ast.unparse(fn)
+    assert "if not token:" in src and "if not token or not jid" not in src, "CHECK_TEST_SENDER is optional now"
+    assert "'sender_source': sender_source" in src
+    ret = [n for n in ast.walk(fn) if isinstance(n, ast.Return) and isinstance(n.value, ast.Dict)]
+    for r in ret:
+        keys = {k.value for k in r.value.keys if isinstance(k, ast.Constant)}
+        assert "jid" not in keys and "sender" not in keys and "number" not in keys, keys
+    assert "print(" not in src
+
+
+def test_with_two_qualifying_drafts_the_NEWEST_one_wins():
+    newest_first = [{"sender": "drafted@s.whatsapp.net"}, {"sender": "secret@s.whatsapp.net"}]
+    assert W.pick_check_sender(None, {"h-drafted", "h-secret"}, newest_first, _hash)[0] == "drafted@s.whatsapp.net"
+    assert W.pick_check_sender(None, {"h-drafted", "h-secret"}, list(reversed(newest_first)), _hash)[0] == "secret@s.whatsapp.net", "the order is the caller's: first qualifying item wins"

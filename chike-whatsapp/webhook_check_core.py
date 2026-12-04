@@ -15,6 +15,20 @@ APPS = ("whatsapp", "inference", "core")
 # and not under another. This module deliberately has no second one.
 
 
+def pick_check_sender(secret_jid, test_hashes, recent_items, hash_of):
+    """WHICH SENDER THE CHECK POSTS AS (founder, 2026-12-04). First choice: the number in the Secret, if it hashes to a declared TEST sender. FALLBACK: the sender JID of the MOST RECENT stored draft whose sender IS a
+    declared test sender (`recent_items` newest first, each {"sender": jid}); a hash match is then guaranteed because that JID is the very string the handler hashed. The JID never leaves Modal and is never printed:
+    this returns it to the caller inside Modal and only the SOURCE label ever goes out. -> (jid, "secret" | "latest_test_draft") or (None, reason)."""
+    hashes = set(test_hashes or ())
+    if secret_jid and hash_of(secret_jid) in hashes:
+        return secret_jid, "secret"
+    for it in recent_items or ():
+        s = (it or {}).get("sender")
+        if isinstance(s, str) and s and hash_of(s) in hashes:
+            return s, "latest_test_draft"
+    return None, ("no declared test sender and no stored draft from one" if hashes else "no test sender is declared")
+
+
 def number_diag(jid, known_tails):
     """WHY a check number is not a declared test sender, WITHOUT revealing it: only the digit count and whether its last four digits equal the last four of any sender already seen as a test sender (those four
     digits are already in every stored row). Pure."""

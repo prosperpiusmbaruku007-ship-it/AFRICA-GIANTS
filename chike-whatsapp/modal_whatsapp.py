@@ -691,10 +691,22 @@ def post_deploy_check(head: str) -> dict:
     settings = _settings()
     token = os.environ.get("WEBHOOK_TOKEN", "")
     jid = core.normalize_reviewer_number(os.environ.get("CHECK_TEST_SENDER", ""))      # the SAME normalizer TEST_SENDERS uses
-    if not token or not jid:
-        return {"verdict": "NOT RUN", "reason": "the Secret needs WEBHOOK_TOKEN and CHECK_TEST_SENDER (the test phone). This is NOT a pass."}
-    sh = core.sender_ids(jid, settings.sender_salt)[0]
-    if sh not in (settings.test_sender_hashes or ()):
+    if not token:
+        return {"verdict": "NOT RUN", "reason": "the Secret needs WEBHOOK_TOKEN. This is NOT a pass."}      # CHECK_TEST_SENDER is now OPTIONAL: a missing one falls back to the latest stored test-sender draft
+    _hash_of = lambda j: core.sender_ids(j, settings.sender_salt)[0]      # noqa: E731
+    recent = []
+    try:                                                  # newest stored drafts first; only the `sender` field is read, and it never leaves this function
+        for k_ in sorted(REVIEW_QUEUE.keys(), reverse=True)[:200]:
+            it_ = REVIEW_QUEUE[k_]
+            if isinstance(it_, dict) and it_.get("sender"):
+                recent.append({"sender": it_["sender"]})
+    except Exception:                                    # noqa: BLE001
+        recent = []
+    picked, sender_source = W.pick_check_sender(jid, settings.test_sender_hashes, recent, _hash_of)
+    if picked is not None:
+        jid = picked
+    sh = _hash_of(jid) if jid else None
+    if picked is None:
         tails = set()
         try:
             for k_ in sorted(TRANSCRIPTS.keys(), reverse=True)[:300]:
@@ -728,7 +740,7 @@ def post_deploy_check(head: str) -> dict:
         rows.append(row)
         steps.append({"q": q, "webhook_status": status, "waited_s": round(_t.time() - t0), "row": W.scrub(row) if row else None})
     fails = W.verdict(rows[0], rows[1], head)
-    return {"verdict": "PASS" if not fails else "FAIL", "failures": fails, "head": head, "steps": steps}
+    return {"verdict": "PASS" if not fails else "FAIL", "failures": fails, "head": head, "sender_source": sender_source, "steps": steps}
 
 
 # ── PRE-WARM ON GREETING (founder, 2026-11-28) ──────────────────────────────────────────────────────────────────────────────────────────────────────
