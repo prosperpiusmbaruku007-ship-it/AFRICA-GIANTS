@@ -41,13 +41,36 @@ GENERIC_TAX_WORDS = frozenset({"kodi", "ushuru", "ada", "faini", "faida", "mauzo
 _SUPPORTED_SPECIFIC = re.compile(r"\b(?:" + "|".join(t for t in _SUPPORTED_TERMS if t not in GENERIC_TAX_WORDS) + r")\b", re.IGNORECASE)
 
 
+# THE TWO 2c OPTIONS (founder, 2026-12-04), both OFF by default; scripts/measure_2c (eval/controls/measure_2c_2026_12_04.py) toggles them and the numbers decide which ships.
+#   A  TYPO_VARIANTS_ON       the frozen, collision-checked misspelling list of chike/core_v2/typo_terms.py counts as a supported term (so a typo no longer hides the topic).
+#   B  LONG_LOW_CONF_WORDS    a LOW-confidence message of at least this many words is handed to the existing v1 path instead of "sijakuelewa" (0 = off).
+TYPO_VARIANTS_ON = False
+LONG_LOW_CONF_WORDS = 0
+_TYPO_RE = None
+
+
+def _typo_regex():
+    global _TYPO_RE
+    if _TYPO_RE is None:
+        from . import typo_terms
+        words = typo_terms.load_frozen()
+        _TYPO_RE = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in words) + r")\b", re.IGNORECASE) if words else re.compile(r"(?!x)x")
+    return _TYPO_RE
+
+
 def mentions_supported_term(text):
-    return bool(_SUPPORTED.search(text or ""))
+    return bool(_SUPPORTED.search(text or "")) or (TYPO_VARIANTS_ON and bool(_typo_regex().search(text or "")))
 
 
 def mentions_specific_term(text):
-    """A supported term that is NOT one of the generic tax words. Used ONLY by the out-of-scope frame rule's escape."""
-    return bool(_SUPPORTED_SPECIFIC.search(text or ""))
+    """A supported term that is NOT one of the generic tax words. Used ONLY by the out-of-scope frame rule's escape. (Typo variants are all variants of SPECIFIC terms.)"""
+    return bool(_SUPPORTED_SPECIFIC.search(text or "")) or (TYPO_VARIANTS_ON and bool(_typo_regex().search(text or "")))
+
+
+def _long_low_confidence(text):
+    """Option B: a message of >= LONG_LOW_CONF_WORDS words (0 = off) that the frame is only low-confident about goes to v1."""
+    n = LONG_LOW_CONF_WORDS
+    return bool(n) and len(re.findall(r"\S+", text or "")) >= n
 
 
 def router_owns(text):
@@ -282,8 +305,12 @@ def decide(frame, merged_slots, text, violations, session, context=True, current
     if topic == "other":
         if supported or conf != "low":
             return {"action": "answer", "reply": None, "route": None, "pending": None, "why": "other_topic_handed_to_v1"}
+        if _long_low_confidence(text):
+            return {"action": "answer", "reply": None, "route": None, "pending": None, "why": "long_low_confidence_to_v1"}
         return {"action": "not_understood", "reply": C.V2_NOT_UNDERSTOOD, "route": C.V2_ROUTE_NOT_UNDERSTOOD, "pending": None, "why": "topic_other_low_confidence"}
     if conf == "low" and topic not in COMPUTE_TOPICS and not supported:
+        if _long_low_confidence(text):
+            return {"action": "answer", "reply": None, "route": None, "pending": None, "why": "long_low_confidence_to_v1"}
         return {"action": "not_understood", "reply": C.V2_NOT_UNDERSTOOD, "route": C.V2_ROUTE_NOT_UNDERSTOOD, "pending": None, "why": "low_confidence"}
 
     return {"action": "answer", "reply": None, "route": None, "pending": None, "why": "complete"}

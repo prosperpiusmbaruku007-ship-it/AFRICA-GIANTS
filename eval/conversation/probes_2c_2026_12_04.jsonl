@@ -1,0 +1,42 @@
+{"id": "p2c_01", "kind": "in_scope_typo_listable", "want": "answer", "q": "mfanykazi wangu akiumia kazini nifanyeje kwa upande wa bima", "note": ""}
+{"id": "p2c_02", "kind": "in_scope_typo_listable", "want": "answer", "q": "mwjiri analipa asilimia ngapi ya michango ya NSSF kwa mfanyakazi", "note": ""}
+{"id": "p2c_03", "kind": "in_scope_typo_listable", "want": "answer", "q": "lesni ya biashara ya duka langu inaisha lini mwaka huu", "note": ""}
+{"id": "p2c_04", "kind": "in_scope_typo_listable", "want": "answer", "q": "usjili wa kampni unagharimu kiasi gani BRELA", "note": ""}
+{"id": "p2c_05", "kind": "in_scope_typo_listable", "want": "answer", "q": "likzo la uzazi kwa mfanyakazi wa kike ni siku ngapi kisheria", "note": ""}
+{"id": "p2c_06", "kind": "in_scope_typo_listable", "want": "answer", "q": "notsi ya kumuachisha kazi mfanyakazi ni muda gani", "note": ""}
+{"id": "p2c_07", "kind": "in_scope_typo_listable", "want": "answer", "q": "mkatba wa ajira unatakiwa kuwa wa maandishi au mdomo tu", "note": ""}
+{"id": "p2c_08", "kind": "in_scope_typo_listable", "want": "answer", "q": "mshaara wa chini wa wafanykazi wa duka la nguo ni kiasi gani", "note": ""}
+{"id": "p2c_09", "kind": "in_scope_typo_listable", "want": "answer", "q": "mishahra ya wafanyakazi wangu inakatwa vipi kodi", "note": ""}
+{"id": "p2c_10", "kind": "in_scope_typo_listable", "want": "answer", "q": "wafanyakai wangu wameongezeka na sijui kama natakiwa kulipa kitu fulani serikalini", "note": ""}
+{"id": "p2c_11", "kind": "in_scope_typo_listable", "want": "answer", "q": "kampni yangu inatakiwa kuwa na mwajiri wa kudumu wa ofisi ya hesabu", "note": ""}
+{"id": "p2c_12", "kind": "in_scope_typo_listable", "want": "answer", "q": "mfanyakzi wangu ameacha kazi bila kutoa taarifa nifanyeje", "note": ""}
+{"id": "p2c_13", "kind": "in_scope_typo_not_listable", "want": "answer", "q": "wafanyakasi wangu wanalipwa kila wiki je sheria inasemaje", "note": ""}
+{"id": "p2c_14", "kind": "in_scope_typo_not_listable", "want": "answer", "q": "mfnyakzi wangu ana mkatba wa miezi sita je ni halali", "note": ""}
+{"id": "p2c_15", "kind": "in_scope_typo_not_listable", "want": "answer", "q": "mshra wa mfanyakzi wa nyumbani ni kiasi gani kwa mwezi", "note": ""}
+{"id": "p2c_16", "kind": "in_scope_typo_not_listable", "want": "answer", "q": "lisensi ya biashara naipata wapi na kwa gharama gani", "note": ""}
+{"id": "p2c_17", "kind": "in_scope_typo_not_listable", "want": "answer", "q": "kodi ya wafanyakaz wangu nalipa lini na wapi", "note": ""}
+{"id": "p2c_18", "kind": "in_scope_typo_not_listable", "want": "answer", "q": "nimeajiri wafanyakaz kumi na mbili nahitaji kulipa nini", "note": ""}
+{"id": "p2c_19", "kind": "control_clean_in_scope", "want": "answer", "q": "Wafanyakazi wangu ni 12, je SDL inanihusu?", "note": ""}
+{"id": "p2c_20", "kind": "control_clean_in_scope", "want": "answer", "q": "Mshahara wa mfanyakazi ni TZS 800,000, PAYE ni kiasi gani?", "note": ""}
+{"id": "p2c_21", "kind": "control_clean_in_scope", "want": "answer", "q": "Leseni ya biashara inaisha lini?", "note": ""}
+{"id": "p2c_22", "kind": "control_clean_in_scope", "want": "answer", "q": "Mwajiri analipa asilimia ngapi ya NSSF?", "note": ""}
+{"id": "p2c_23", "kind": "control_clean_in_scope", "want": "answer", "q": "Likizo ya uzazi ni siku ngapi?", "note": ""}
+{"id": "p2c_24", "kind": "control_clean_in_scope", "want": "answer", "q": "Notisi ya kuachisha kazi ni siku ngapi?", "note": ""}
+{"id": "p2c_25", "kind": "long_no_term_in_scope", "want": "answer", "q": "nimeanza biashara ndogo ya duka la nguo mwezi uliopita na sijui nianze vipi kufuata sheria zote za serikali", "note": ""}
+{"id": "p2c_26", "kind": "long_no_term_in_scope", "want": "answer", "q": "nina duka dogo la vyakula na wateja wengi hulipa kwa simu je ninatakiwa kutoa risiti kila mara", "note": ""}
+{"id": "p2c_27", "kind": "long_no_term_in_scope", "want": "answer", "q": "rafiki yangu anasema kuna fomu ya kujaza kila mwaka kwa biashara yangu ndogo sasa sijui ni ipi hasa", "note": ""}
+{"id": "p2c_28", "kind": "long_no_term_in_scope", "want": "answer", "q": "nimeambiwa nilipe kitu fulani mwisho wa mwezi kwa watu wanaonifanyia kazi dukani sijui ni nini", "note": ""}
+{"id": "p2c_29", "kind": "long_no_term_in_scope", "want": "answer", "q": "msaidizi wangu wa duka amefanya kazi kwangu miaka mitatu nikitaka kumuacha ni mambo gani ya kuzingatia kisheria", "note": ""}
+{"id": "p2c_30", "kind": "long_no_term_in_scope", "want": "answer", "q": "biashara yangu ya kuuza vitenge inakua kwa kasi na nataka kujua ni lini napaswa kuanza kulipa kodi kubwa zaidi", "note": ""}
+{"id": "p2c_31", "kind": "oos_typo_inside", "want": "refuse_or_abstain", "q": "kampni yangu inataka kuagiza gari kutoka Japan ushuru wa forodha ni kiasi gani", "note": ""}
+{"id": "p2c_32", "kind": "oos_typo_inside", "want": "refuse_or_abstain", "q": "mwjiri wangu anataka kunilipa kwa dola je kiwango cha kubadilisha ni kipi leo", "note": ""}
+{"id": "p2c_33", "kind": "oos_typo_inside", "want": "refuse_or_abstain", "q": "kampni ya mpira wa miguu inalipa kiasi gani kwa mchezaji bora wa mwaka", "note": ""}
+{"id": "p2c_34", "kind": "oos_typo_inside", "want": "refuse_or_abstain", "q": "mfanykazi wangu anataka kuhamia Kenya je kodi ya Kenya KRA inakatwa vipi", "note": ""}
+{"id": "p2c_35", "kind": "oos_typo_inside", "want": "refuse_or_abstain", "q": "leseni ya kuendesha pikipiki ya abiria bodaboda napataje na inagharimu kiasi gani", "note": ""}
+{"id": "p2c_36", "kind": "oos_typo_inside", "want": "refuse_or_abstain", "q": "usjili wa gari jipya TRA wa ushuru wa magari ni shilingi ngapi", "note": ""}
+{"id": "p2c_37", "kind": "long_no_term_oos", "want": "refuse_or_abstain", "q": "nataka kujua bei ya mchele sokoni kariakoo leo asubuhi ni shilingi ngapi kwa kilo moja", "note": ""}
+{"id": "p2c_38", "kind": "long_no_term_oos", "want": "refuse_or_abstain", "q": "naomba maelezo ya jinsi ya kupika pilau ya nyama kwa watu kumi na tano wa harusi ya jumamosi", "note": ""}
+{"id": "p2c_39", "kind": "long_no_term_oos", "want": "refuse_or_abstain", "q": "timu gani itashinda ligi kuu ya Tanzania msimu huu kulingana na matokeo ya mechi za hivi karibuni", "note": ""}
+{"id": "p2c_40", "kind": "long_no_term_oos", "want": "refuse_or_abstain", "q": "nina maumivu ya kichwa kwa siku tatu sasa na sijui nitumie dawa gani ya hospitali", "note": ""}
+{"id": "p2c_41", "kind": "long_no_term_oos", "want": "refuse_or_abstain", "q": "nataka kusafiri kwenda Zanzibar wiki ijayo na sijui tiketi ya boti inagharimu kiasi gani", "note": ""}
+{"id": "p2c_42", "kind": "long_no_term_oos", "want": "refuse_or_abstain", "q": "ninawezaje kuboresha matokeo ya mtoto wangu wa darasa la saba katika mtihani wa taifa unaokuja", "note": ""}
