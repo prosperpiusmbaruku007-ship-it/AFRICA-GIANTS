@@ -1,0 +1,55 @@
+{
+ "generated": "2026-12-04T15:08:37Z",
+ "rows": [
+  {
+   "id": "tin_01",
+   "q": "Nitapataje TIN? Nianze lini kuomba?",
+   "reply": "Kwa ajili ya TIN, unapaswa kuwasiliana na TRA moja kwa moja. Thibitisha na TRA (tra.go.tz).",
+   "path": "fact",
+   "model_calls": 2,
+   "guards": [],
+   "secs": 18.6,
+   "error": null
+  },
+  {
+   "id": "tin_02",
+   "q": "nimeajiriwa, nahitaji TIN lini?",
+   "reply": "Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
+   "path": "engine:fixed_statement",
+   "model_calls": 1,
+   "guards": [],
+   "secs": 6.8,
+   "error": null
+  },
+  {
+   "id": "tin_03",
+   "q": "naomba TIN kwa ajili ya uwekezaji wangu, ndani ya siku ngapi?",
+   "reply": "Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
+   "path": "engine:fixed_statement",
+   "model_calls": 1,
+   "guards": [],
+   "secs": 6.2,
+   "error": null
+  },
+  {
+   "id": "neg_01",
+   "q": "SDL inalipwa tarehe ngapi?",
+   "reply": "SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata. Thibitisha na TRA (tra.go.tz).",
+   "path": "fact",
+   "model_calls": 2,
+   "guards": [],
+   "secs": 11.7,
+   "error": null
+  },
+  {
+   "id": "neg_02",
+   "q": "kiwango cha VAT ni asilimia ngapi?",
+   "reply": "Kiwango cha kawaida cha VAT ni asilimia 18. Hakuna kiwango cha asilimia 14. Thibitisha na TRA (tra.go.tz).",
+   "path": "fact",
+   "model_calls": 2,
+   "guards": [],
+   "secs": 11.6,
+   "error": null
+  }
+ ]
+}
