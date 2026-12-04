@@ -3056,6 +3056,15 @@ def prewarm_skip_reason(enabled, now_ts, last_touch_ts, recent_s=PREWARM_RECENT_
     return None
 
 
+def inbound_warm_plan(enabled, now_ts, last_inference_ts, last_core_ts, v2_sender):
+    """WHAT TO WARM WHEN A QUESTION ARRIVES (founder, 2026-12-04). The two GPU apps cold-started ONE AFTER THE OTHER on the first answer of the day (inference ~35 s, then core ~109 s, because core is only
+    called by inference): ~195 s. Waking BOTH at the webhook, in parallel, makes the starts overlap (expected ~130 s). -> {"inference": None | reason, "core": None | reason}; None means WARM IT.
+    Inference is warmed for every sender; core only for a v2 sender (nobody else calls it). Each component is idempotent on its OWN last-use stamp (a warm container is left alone), and the switch is the existing
+    PREWARM_ENABLED. PURE."""
+    return {"inference": prewarm_skip_reason(enabled, now_ts, last_inference_ts),
+            "core": ("not_v2_sender" if not v2_sender else prewarm_skip_reason(enabled, now_ts, last_core_ts))}
+
+
 def prewarm_keys(sender_hash, now_ts, cooldown_s, per_hour):
     """(the per-sender window claim key, the list of global slot keys for this hour). Claims are put(skip_if_exists=True), so each is atomic and a burst cannot overshoot either limit."""
     window = int(float(now_ts) // float(cooldown_s))

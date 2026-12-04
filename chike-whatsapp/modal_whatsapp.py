@@ -481,6 +481,8 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
                 captured["v2_fallback"] = str(out.get("error") or "core error")[:120]
                 out = await ChikeModel().run.remote.aio(message)
             _note_model_touch()
+            if isinstance(out, dict) and (out.get("served_by") or {}).get("core"):
+                _note_core_touch()                                   # a v2 turn that really called core: it is warm now
             return out
         out = await ChikeModel().run.remote.aio(message)
         _note_model_touch()                      # the container was just used: a greeting in the next 5 minutes needs no warm-up
@@ -734,6 +736,8 @@ def post_deploy_check(head: str) -> dict:
 # precede) that asks the GPU app to start a container by SPAWNING a cheap existing method. No user content is sent, no output is used, and every failure is swallowed: a warm-up can never
 # cost a participant their greeting. The model-touch stamp (written after every real model call and at every warm-up) is what makes it idempotent: a container used in the last 5 minutes is warm.
 _PREWARM_TOUCH_KEY = "prewarm:last_touch"
+_PREWARM_CORE_KEY = "prewarm:last_touch_core"      # the chike-core container's own last-use stamp (a v2 call or a warm-up)
+CORE_QWEN = modal.Cls.from_name("chike-core", "CoreQwen")      # lazy lookup, like ChikeModel: not a shared lifecycle
 
 
 def _phrase_switch_for_health():
@@ -791,6 +795,49 @@ def _note_model_touch(now=None):
         BRIDGE_WATCH[_PREWARM_TOUCH_KEY] = float(now if now is not None else _t.time())
     except Exception:                                                # noqa: BLE001
         pass                                                         # a missing stamp only means one extra (capped) warm-up
+
+
+def _note_core_touch(now=None):
+    try:
+        import time as _t
+        BRIDGE_WATCH[_PREWARM_CORE_KEY] = float(now if now is not None else _t.time())
+    except Exception:                                                # noqa: BLE001
+        pass
+
+
+def _inbound_warm(sender, settings):
+    """PARALLEL WARM-UP ON INBOUND (founder, 2026-12-04). Called from the webhook BEFORE the question is handed to answer_and_send. Issues both `.spawn()` calls back to back, so chike-inference and chike-core
+    start TOGETHER instead of one after the other. Synchronous on purpose: two quick RPCs, and a detached thread could be frozen with the container once the webhook returns (see the .spawn() note at the top).
+    No user content is sent, no output is read, every failure is swallowed: a warm-up can never cost a participant their answer. Returns {component: None-if-warmed | reason}."""
+    import time as _t
+    core = _core()
+    try:
+        enabled, _per_hour, _cooldown = _prewarm_config()
+        now = _t.time()
+        try:
+            last_i = BRIDGE_WATCH.get(_PREWARM_TOUCH_KEY)
+        except Exception:                                            # noqa: BLE001
+            last_i = None
+        try:
+            last_c = BRIDGE_WATCH.get(_PREWARM_CORE_KEY)
+        except Exception:                                            # noqa: BLE001
+            last_c = None
+        try:
+            v2 = bool(core.core_v2_enabled_for(core.sender_ids(sender, settings.sender_salt)[0], settings.core_v2_senders))
+        except Exception:                                            # noqa: BLE001
+            v2 = False
+        plan = core.inbound_warm_plan(enabled, now, last_i, last_c, v2)
+        if plan["inference"] is None:
+            _note_model_touch(now)                                   # BEFORE the spawn: a second message seconds later must see a warm-up already in flight
+            ChikeModel().served_index_identity.spawn()
+        if plan["core"] is None:
+            _note_core_touch(now)
+            CORE_QWEN().health.spawn()
+        print(f"[prewarm] inbound plan={plan}", flush=True)
+        return plan
+    except Exception as e:                                           # noqa: BLE001
+        print(f"[prewarm] inbound failed ({type(e).__name__}) -- the question is unaffected", flush=True)
+        return {"inference": f"error:{type(e).__name__}", "core": f"error:{type(e).__name__}"}
 
 
 def _prewarm_sync(sender, settings):
@@ -1626,6 +1673,10 @@ def webhook(item: dict, token: str = None):
         elif branch == "futa_confirm":
             futa_confirm.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"), text=parsed["text"])
         else:
+            try:
+                _inbound_warm(parsed["sender"], _settings())          # wake chike-inference AND chike-core together, before anything else
+            except Exception:                                        # noqa: BLE001
+                pass
             _chk = False
             try:
                 _st = _settings()
