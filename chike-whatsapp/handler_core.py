@@ -977,7 +977,7 @@ def complete_slot(slot, text):
 
 
 async def deliver(sender, text, ask, send_once, settings, build="dev",
-                  hold_reply=None, ack_claim=None, reply_reached=None):
+                  hold_reply=None, ack_claim=None, reply_reached=None, ack_gate=None, ack_done=None):
     """Answer one question. MUST NOT RAISE.
 
     `ask` is an async callable taking the message and returning the model's dict.
@@ -1132,14 +1132,31 @@ async def deliver(sender, text, ask, send_once, settings, build="dev",
                         reached = bool(await reply_reached(row))
                     except Exception:                                # noqa: BLE001
                         reached = False
-                if not reached and (ack_claim is None or ack_claim(sender)):
-                    state["acks_sent"] += 1
+                # THE ACK/REPLY RACE (founder, 2026-12-04, live 12:43): `reply_reached` only sees a reply whose send has RETURNED, so an ack that woke while the reviewer's answer was IN FLIGHT went out after it.
+                # `ack_gate` is the ATOMIC arbiter shared with the reply send (a put-if-absent on the review id): whichever of "ack" and "reply" claims first wins. If the reply claimed first the ack is
+                # never sent; if the ack won, the reply side waits for `ack_done` so the order is always ack, then answer. Fails CLOSED: an unreadable arbiter suppresses the ack (the answer is coming).
+                gate_ok = not reached
+                if gate_ok and ack_gate is not None:
                     try:
-                        await send_with_retry(send_once, sender, ACK_TEXT, settings)
-                    except Exception as e:                           # noqa: BLE001
-                        print(f"[ack] held-ack failed - {scrub(e, settings.secrets)}")
-                    row["acks_sent"] = state["acks_sent"]
-                    row["ack_sent"] = True
+                        gate_ok = bool(await ack_gate(row))
+                    except Exception:                                # noqa: BLE001
+                        gate_ok = False
+                if gate_ok:
+                    try:
+                        if ack_claim is None or ack_claim(sender):
+                            state["acks_sent"] += 1
+                            try:
+                                await send_with_retry(send_once, sender, ACK_TEXT, settings)
+                            except Exception as e:                   # noqa: BLE001
+                                print(f"[ack] held-ack failed - {scrub(e, settings.secrets)}")
+                            row["acks_sent"] = state["acks_sent"]
+                            row["ack_sent"] = True
+                    finally:
+                        if ack_gate is not None and ack_done is not None:       # release the reply side whether or not an ack was actually sent
+                            try:
+                                await ack_done(row)
+                            except Exception:                        # noqa: BLE001
+                                pass
             # `reply` here is the DRAFT, not what the user received. Renaming the field
             # would break every existing transcript reader, so the distinction is carried
             # by `supervision` — and a reader that ignores it will over-count deliveries,

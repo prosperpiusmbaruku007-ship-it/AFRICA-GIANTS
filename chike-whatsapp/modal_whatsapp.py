@@ -266,6 +266,9 @@ CORE_OPS = modal.Dict.from_name("chike-core-ops-kv", create_if_missing=True)
 OUTBOX = modal.Dict.from_name("chike-outbox-kv", create_if_missing=True)
 # ACK SESSIONS (founder, 2026-12-02): sender hash -> time of the last "Nimepata swali lako" ack. At most ONE ack per 30-minute conversation. Hash and a timestamp only.
 ACK_SESSIONS = modal.Dict.from_name("chike-ack-sessions-kv", create_if_missing=True)
+# THE ACK/REPLY ARBITER (founder, 2026-12-04): one key per review id, claimed with put(skip_if_exists=True) by whichever of the 60 s ack and the reviewer's answer send gets there first. Values: "ack" (an ack
+# holds the slot), "ack_done" (it finished), "reply" (the answer claimed first, so no ack may follow). No participant data in it (a review id and a word).
+ACK_RACE = modal.Dict.from_name("chike-ack-race-kv", create_if_missing=True)
 # BRIDGE_SEND_TOKEN is the only key used from it; attached here so no one has to copy a token
 # between secrets by hand.
 BRIDGE_SECRET = modal.Secret.from_name("chike-bridge")
@@ -534,6 +537,24 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
         except Exception:                                            # noqa: BLE001
             return False
 
+    async def _ack_gate(_row):
+        """Claim the ack slot for this held draft, atomically against the reply send. False when the reply already claimed it (or the arbiter cannot be read: fail closed)."""
+        rid = captured.get("rid")
+        if not rid:
+            return True                                              # nothing held, so no reply can race it
+        try:
+            return bool(ACK_RACE.put(rid, "ack", skip_if_exists=True))
+        except Exception:                                            # noqa: BLE001
+            return False
+
+    async def _ack_done(_row):
+        rid = captured.get("rid")
+        if rid:
+            try:
+                ACK_RACE[rid] = "ack_done"
+            except Exception:                                        # noqa: BLE001
+                pass
+
     async def _hold_for_review(to, reply_text, row):
         item = core.review_item(row=row, sender=to, draft=reply_text,
                                 engine_working=captured.get("working"),
@@ -606,7 +627,8 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
         sender, (_completed["text"] or text), ask_capturing,      # the COMPLETED question when a slot was filled, so the reviewer card shows the context, not a bare "6"      # ALWAYS capturing (2026-11-25): the answer-path log needs path / model_calls / guards in every mode
         (_check_sink if check_only else _send_once), settings, BUILD,
         hold_reply=(_discard_check_draft if check_only else (_hold_for_review if settings.supervised else None)),
-        ack_claim=None if retry_of else _ack_claim, reply_reached=_reply_reached)
+        ack_claim=None if retry_of else _ack_claim, reply_reached=_reply_reached,
+        ack_gate=None if (retry_of or check_only) else _ack_gate, ack_done=None if (retry_of or check_only) else _ack_done)
     if retry_of:
         row["retry_of"] = retry_of
     row.update(disclosure)
@@ -2405,6 +2427,26 @@ def _slot_after_review_send(updated, existing, sent_text):
         print(f"[slot] delivery stamp failed ({type(e).__name__})")
 
 
+async def _claim_reply_slot(rid):
+    """THE REPLY SIDE OF THE ACK/REPLY ARBITER (founder, 2026-12-04). Called BEFORE an answer is sent for a held draft. Claims "reply" (put-if-absent): if it wins, a pending ack can never be sent. If an ack already
+    holds the slot, wait (bounded, 10 s) for it to finish so the ack is delivered BEFORE the answer, never after. Never raises and never blocks the answer for longer than the bound. Returns the outcome."""
+    import asyncio as _a
+    import time as _tm
+    try:
+        if ACK_RACE.put(rid, "reply", skip_if_exists=True):
+            return "reply_first"
+        if ACK_RACE.get(rid) != "ack":
+            return "reply_already"                                   # a later send of the same answer (a retry): nothing to wait for
+        t0 = _tm.monotonic()
+        while _tm.monotonic() - t0 < 10:
+            if ACK_RACE.get(rid) == "ack_done":
+                return "ack_first_done"
+            await _a.sleep(0.25)
+        return "ack_first_timeout"
+    except Exception:                                                # noqa: BLE001
+        return "arbiter_error"
+
+
 async def _decide_and_send(rid, existing, number, name, action, edited, reason, via="page"):
     """THE ONE PLACE A DECISION IS STORED, SENT AND RECORDED (shared by the review page and a WhatsApp reply, 2026-11-28). Returns (payload, http status). Everything that makes a decision safe lives
     in core.apply_decision (claim held by THIS reviewer, reason for a departure, the draft kept verbatim) and in the order below (store the decision BEFORE sending); a reply-to-approve gets all of it
@@ -2447,6 +2489,7 @@ async def _decide_and_send(rid, existing, number, name, action, edited, reason, 
     if to_send:
         import time as _t
         from datetime import datetime as _dt, timezone as _tz
+        updated["ack_race"] = await _claim_reply_slot(rid)           # the ack can never follow this answer (see _claim_reply_slot)
         _t0 = _t.monotonic()
         send_ok, send_error = await _send_once(existing["sender"], to_send)
         if send_ok:
@@ -3214,6 +3257,7 @@ async def _do_auto_send(it, settings):
         print(f"[autosend] store failed for {rid}: {type(e).__name__} -- NOT sent", flush=True)
         return False
     import time as _t
+    upd["ack_race"] = await _claim_reply_slot(rid)                   # an auto-sent answer obeys the same arbiter
     _t0 = _t.monotonic()
     send_ok, send_error = await _send_once(cur["sender"], text)
     _stamp = {"send_returned_ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "send_ms": int((_t.monotonic() - _t0) * 1000)}
