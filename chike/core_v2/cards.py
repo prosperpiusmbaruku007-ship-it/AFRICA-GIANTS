@@ -157,6 +157,11 @@ def run(core, answerer, question, now, min_score=None, margin=None, path=None):
         except Exception as e:                                       # noqa: BLE001
             return out("pass", "", 1, "judge_error:" + type(e).__name__, card=card)
         picks = SEL._parse_picks(obj, 1)
+        # STRICT READING KEPT ON PURPOSE (2026-12-04): the covers gate now treats a repeated index as one pick, but THIS judge answers covers=true to nearly everything (measured: it picks the SDL RATE card for a
+        # deadline question) and always repeats its index, so parsing that shape here would start SERVING wrong cards. The judge is being removed from the card path entirely (founder's decision); until then a
+        # repeated index stays a bad shape HERE, which keeps the card path serving nothing.
+        if isinstance(obj, dict) and obj.get("first") == obj.get("second") and obj.get("first") not in (None, "0"):
+            picks = None
         if picks is None or not isinstance(obj.get("covers"), bool):
             return out("pass", "", 1, "judge_bad_shape", card=card)
         diag["judge"] = {"covers": obj["covers"], "picks": list(picks)}
