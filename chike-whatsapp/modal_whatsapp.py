@@ -290,6 +290,7 @@ def _settings():
         instant_clarify=_core().parse_instant_clarify(os.environ.get("INSTANT_CLARIFY")),
         core_v2_senders=_core().parse_core_v2_senders(os.environ.get("CORE_V2_SENDERS")),
         core_v2_phrase_senders=_core().parse_core_v2_senders(os.environ.get("CORE_V2_PHRASE_SENDERS")),      # a SEPARATE list: the phrase step never rides on v2 broadening
+        core_v2_card_senders=_core().parse_core_v2_senders(os.environ.get("CORE_V2_CARD_SENDERS")),          # a SEPARATE list: answer cards never ride on v2 broadening (founder, 2026-12-04); empty = nobody
         cold_start_suspected_s=float(os.environ.get("COLD_START_SUSPECTED_S", "30")),
         send_attempts=int(os.environ.get("SEND_ATTEMPTS", "2")),
         sender_salt=os.environ.get("SENDER_SALT", ""),
@@ -449,6 +450,11 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     # THE COVERS GATE (founder, 2026-12-03, decision 1): in front of the v1 fact path, for a v2 sender ONLY (never a v1 sender). ON unless CORE_V2_COVERS is explicitly 0/false/no/off: a rollback needs
     # no code change. A failed gate falls to v1 inside the pipeline; it never blocks a question.
     _covers_on = bool(_v2_on and os.environ.get("CORE_V2_COVERS", "1").strip().lower() not in ("0", "false", "no", "off"))
+    # THE CARD STEP (founder, 2026-12-04): a v2 sender AND on its OWN list. Fails closed to NO cards on any doubt; the list is EMPTY by default.
+    try:
+        _cards_on = bool(_v2_on and core.core_v2_enabled_for(_sh, settings.core_v2_card_senders))
+    except Exception:                                                # noqa: BLE001
+        _cards_on = False
     if not retry_of and not _v2_on:
         try:
             _slot = CLARIFY_SLOTS.get(_sh)
@@ -471,7 +477,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
                 _raw_session = CORE_SESSIONS.get(_sess_key)
             except Exception:                                            # noqa: BLE001
                 _raw_session = None                                      # an unreadable memory is a fresh conversation
-            out = await ChikeModel().run_v2.remote.aio(message, _raw_session, _phrase_on, None, False, _covers_on)
+            out = await ChikeModel().run_v2.remote.aio(message, _raw_session, _phrase_on, None, False, _covers_on, _cards_on)
             if isinstance(out, dict) and isinstance(out.get("session"), dict):
                 try:
                     CORE_SESSIONS.put(_sess_key, out["session"])
@@ -510,6 +516,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
             captured["frame"] = result.get("frame")                    # v2: what Chike understood (shown on the reviewer card); None on v1
             captured["v2"] = result.get("v2")
             captured["served_by"] = result.get("served_by")
+            captured["card"] = result.get("card")                       # v2 card step: the card id that answered, else None
             captured["model_calls"] = result.get("model_calls")      # None when absent: NOT eligible for auto-send
             g = result.get("guards")
             captured["guards"] = list(g) if isinstance(g, (list, tuple)) else None
@@ -646,7 +653,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
             print(f"[outbox] instant enqueue failed ({type(e).__name__})")
     row["slot_completed"] = _completed["kind"]                          # 'count' | 'amount' | None: the kind only, never the text
     row["slot_cleared"] = _completed["cleared"]
-    row["core_v2"] = {"on": _v2_on, "covers_gate": _covers_on, "phrase_on": _phrase_on, "served_by": {**(captured.get("served_by") or {}), "whatsapp": BUILD}, "fallback_to_v1": captured.get("v2_fallback"), "policy": (captured.get("v2") or {}).get("policy"),
+    row["core_v2"] = {"on": _v2_on, "covers_gate": _covers_on, "phrase_on": _phrase_on, "cards_on": _cards_on, "card": captured.get("card"), "served_by": {**(captured.get("served_by") or {}), "whatsapp": BUILD}, "fallback_to_v1": captured.get("v2_fallback"), "policy": (captured.get("v2") or {}).get("policy"),
                       "pending_used": (captured.get("v2") or {}).get("pending_used"), "violations": (captured.get("v2") or {}).get("violations")}    # no text, no figures: what v2 DID
     if not retry_of and not _v2_on and not row.get("fallback") and row.get("error_class") is None:
         try:                                                              # a clarification we just asked may be answered by the next message (30 min)
@@ -765,6 +772,7 @@ def _health_core_v2():
     try:
         out = dict(_core().core_v2_allowlist_summary(os.environ.get("CORE_V2_SENDERS")))
         out["phrase"] = _core().core_v2_allowlist_summary(os.environ.get("CORE_V2_PHRASE_SENDERS"))        # the PHRASE step's own list, counts only
+        out["cards"] = _core().core_v2_allowlist_summary(os.environ.get("CORE_V2_CARD_SENDERS"))            # the CARD step's own list, counts only (the card inventory and expiry are in the inference deep /health)
         return out
     except Exception as e:                                           # noqa: BLE001
         return {"listed": None, "rejected_entries": None, "env_present": bool(os.environ.get("CORE_V2_SENDERS", "").strip()), "phrase": {"listed": None, "rejected_entries": None, "env_present": bool(os.environ.get("CORE_V2_PHRASE_SENDERS", "").strip())}, "error": f"{type(e).__name__}: {e}"}

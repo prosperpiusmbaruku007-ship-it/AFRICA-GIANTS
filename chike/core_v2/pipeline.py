@@ -14,7 +14,7 @@ import json
 import re
 
 from chike import clarification as clar, swahili_numbers as swn
-from chike.core_v2 import checker, frame as F, phrase as PH, policy, relative as R, selection as SEL, session as S, validate as V
+from chike.core_v2 import cards as CARDS, checker, frame as F, phrase as PH, policy, relative as R, selection as SEL, session as S, validate as V
 
 def _fmt(n):
     return f"{int(n):,}"
@@ -126,7 +126,7 @@ def _run_answer(answerer, question):
     return out
 
 
-def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phrase_min_score=None, select_enabled=False, covers_enabled=False):
+def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phrase_min_score=None, select_enabled=False, covers_enabled=False, cards_enabled=False):
     """One message -> result dict (the v1 `run` contract plus session/frame/v2 diagnostics)."""
     sess = S.load(session_raw, now)
     diag = {"pending_used": False, "violations": [], "understood_by_model": False, "phrase": None}
@@ -249,6 +249,22 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
     q = canonical_question(frame, merged, text, context=ctx)
     diag["canonical"] = q
     diag["rewritten"] = q != text
+    # THE CARD STEP (founder, 2026-12-04): BEFORE the v1 generation so a card hit makes NO v1 call. Only for a plain, single-part, unrewritten fact-path question, only for a sender on the card list (the
+    # caller decides). A "pass" (anything short of ALL the conditions in chike/core_v2/cards.py) falls through to the CURRENT path below, unchanged; the step never refuses and never blocks a question.
+    # NEVER for a task the engines own: "nna wafanyakazi 9 sdl" has no figure the router reads, so it looks like a fact question and reaches its engine only through the recovery below (`_recover`, gated on
+    # task compute / applicability). A card must not answer it with the SDL threshold text instead of the engine's verdict, so the card step uses the SAME gate.
+    if cards_enabled and q == text and frame.get("task") not in ("compute", "applicability"):
+        try:
+            _plain = bool(answerer.is_fact(q)) and int(getattr(answerer, "n_parts", lambda _q: 1)(q)) == 1
+        except Exception:                                            # noqa: BLE001
+            _plain = False
+        if _plain:
+            cr = CARDS.run(core, answerer, q, now)
+            diag["card"] = cr["diag"]
+            if cr["kind"] == "card":
+                res = {"reply": cr["text"], "path": "fact:v2:card:" + cr["card_id"], "working": None, "facts": cr["facts"], "model_calls": 1 + cr["model_calls"],      # the understanding call + the judge; NO v1 call
+                       "guards": [], "frame": frame, "action": "answer", "clarify": False, "card": cr["card_id"]}
+                return finish(res)
     out = _run_answer(answerer, q)
     if not ctx:
         out = _recover(out, frame, merged, text, answerer, diag)

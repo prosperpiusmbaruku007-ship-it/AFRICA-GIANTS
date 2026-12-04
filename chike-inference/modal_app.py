@@ -457,6 +457,31 @@ class ChikeModel:
             print(f'[rag] FATAL retrieve_facts error: {e}')
             raise
 
+    def card_scores(self, question: str, items: list) -> list:
+        """[(card id, cosine)] best first, for the v2 CARD step (founder, 2026-12-04): the question against each approved card's OWN text, with the same e5 model, 'query: ' / 'passage: ' prefixes and
+        normalised cosine as `retrieve_scored`. Card embeddings are cached per container by text. Raises on any fault (the card step treats a raise as a fall-through to the current path)."""
+        import hashlib
+        import numpy as np
+        if self.embed_model is None:
+            from sentence_transformers import SentenceTransformer
+            self.embed_model = SentenceTransformer(
+                'intfloat/multilingual-e5-base',
+                cache_folder='/persistent-storage/.cache/sentence_transformers',
+            )
+        cache = getattr(self, '_card_emb', None)
+        if cache is None:
+            cache = self._card_emb = {}
+        q = self.embed_model.encode([f'query: {question}'])[0]
+        q = q / (np.linalg.norm(q) + 1e-10)
+        scored = []
+        for cid, text in items:
+            key = hashlib.sha256(text.encode('utf-8')).hexdigest()
+            if key not in cache:
+                e = self.embed_model.encode([f'passage: {text}'])[0]
+                cache[key] = e / (np.linalg.norm(e) + 1e-10)
+            scored.append((str(cid), float(np.dot(cache[key], q))))
+        return sorted(scored, key=lambda x: -x[1])
+
     def _generate(self, prompt: str) -> str:
         """The ONE environment-specific stage: tokenize -> generate -> decode.
 
@@ -642,7 +667,7 @@ class ChikeModel:
         return self.retrieve_scored(question, top_k)
 
     @modal.method()
-    def run_v2(self, message: str, session: dict = None, phrase: bool = False, phrase_min_score: float = None, select: bool = False, covers: bool = False) -> dict:
+    def run_v2(self, message: str, session: dict = None, phrase: bool = False, phrase_min_score: float = None, select: bool = False, covers: bool = False, cards: bool = False) -> dict:
         """CHIKE v2 entry point (CORE_V2, test senders only; the handler decides who). Same return contract as `run` plus `session`, `frame`, `v2`.
         The model (chike-core) understands; THIS container's engines, fixed statements and fact retrieval answer; the checker has the last word. On any core failure the result is
         {'fallback_v1': True, ...} and the handler answers with `run` instead (never silence)."""
@@ -671,6 +696,12 @@ class ChikeModel:
                 except Exception:
                     return False
 
+            def n_parts(self_, q):
+                return len(orch.decompose(q))
+
+            def card_scores(self_, q, items):
+                return self.card_scores(q, items)
+
             def retrieve(self_, q):
                 return [str(f) for f in retrieve(q)]
 
@@ -685,7 +716,7 @@ class ChikeModel:
         core_client = ModalCore()
         out = v2pipe.handle(message, session, core=core_client, answerer=_Answerer(), now=_t.time(),
                             phrase_enabled=bool(phrase) or os.environ.get('CORE_V2_PHRASE', '0') == '1', phrase_min_score=phrase_min_score,
-                            select_enabled=bool(select), covers_enabled=bool(covers))
+                            select_enabled=bool(select), covers_enabled=bool(covers), cards_enabled=bool(cards))
         # WHICH CODE ANSWERED (founder, 2026-12-04): the builds of the two apps that ran this turn (the handler adds its own on the row). core is None when no core call was made.
         out["served_by"] = {"inference": os.environ.get("CHIKE_BUILD", "dev"), "core": core_client.last_build}
         print(f"[chike/v2] path={out.get('path')} action={out.get('action')} fallback={out.get('fallback_v1', False)} policy={(out.get('v2') or {}).get('policy')}")
@@ -728,7 +759,20 @@ class ChikeModel:
             'config_rag_fact_count': CONFIG.get('rag_fact_count'),
             'adapter_repo': ADAPTER_REPO,
             'coldstart': getattr(self, '_coldstart', None),
+            'cards': self._cards_status(),
         }
+
+    def _cards_status(self) -> dict:
+        """The v2 answer-card inventory THIS container would serve today: counts and ids only, never card text. `expired` cards fail closed (founder, 2026-12-04) and are reported here."""
+        try:
+            import sys
+            import time as _t
+            if '/root' not in sys.path:
+                sys.path.insert(0, '/root')
+            from chike.core_v2 import cards as _cards
+            return _cards.status(_t.time())
+        except Exception as e:  # noqa: BLE001
+            return {'error': type(e).__name__}
 
     @modal.method()
     def generate_raw(self, prompt: str, params: dict = None) -> dict:

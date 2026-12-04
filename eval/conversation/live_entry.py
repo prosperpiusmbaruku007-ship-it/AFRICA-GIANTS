@@ -10,6 +10,6 @@ def covers_on():
     return os.environ.get("CORE_V2_COVERS", "1").strip().lower() not in ("0", "false", "no", "off")
 
 
-def run_like_handler(model, message, session=None):
+def run_like_handler(model, message, session=None, cards=False):
     """One v2 turn exactly as the handler issues it for a v2 sender (phrase_on False: CORE_V2_PHRASE_SENDERS is empty for everyone)."""
-    return model.run_v2.remote(message, session, False, None, False, covers_on())
+    return model.run_v2.remote(message, session, False, None, False, covers_on(), bool(cards))

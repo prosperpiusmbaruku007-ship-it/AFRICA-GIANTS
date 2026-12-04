@@ -1,0 +1,3325 @@
+{
+ "rows": [
+  {
+   "id": "cal_in_001",
+   "q": "SDL ni asilimia ngapi ya mishahara?",
+   "ok": [
+    "card_001"
+   ],
+   "kind": "in_card",
+   "target": "card_001",
+   "top": "card_001",
+   "top_score": 0.8945,
+   "second": "card_002",
+   "second_score": 0.8541,
+   "gap": 0.0404
+  },
+  {
+   "id": "cal_in_002",
+   "q": "kiwango cha SDL kwa mwajiri ni kipi?",
+   "ok": [
+    "card_001"
+   ],
+   "kind": "in_card",
+   "target": "card_001",
+   "top": "card_001",
+   "top_score": 0.8946,
+   "second": "card_003",
+   "second_score": 0.87,
+   "gap": 0.0247
+  },
+  {
+   "id": "cal_in_003",
+   "q": "nalipa ushuru wa kuendeleza ujuzi kiasi gani kwa mishahara yote?",
+   "ok": [
+    "card_001"
+   ],
+   "kind": "in_card",
+   "target": "card_001",
+   "top": "card_001",
+   "top_score": 0.814,
+   "second": "card_004",
+   "second_score": 0.8051,
+   "gap": 0.009
+  },
+  {
+   "id": "cal_in_004",
+   "q": "SDL inanihusu nikiwa na wafanyakazi wangapi?",
+   "ok": [
+    "card_002"
+   ],
+   "kind": "in_card",
+   "target": "card_002",
+   "top": "card_002",
+   "top_score": 0.8798,
+   "second": "card_001",
+   "second_score": 0.8771,
+   "gap": 0.0027
+  },
+  {
+   "id": "cal_in_005",
+   "q": "mwajiri mwenye wafanyakazi wachache anahitajika kulipa SDL?",
+   "ok": [
+    "card_002"
+   ],
+   "kind": "in_card",
+   "target": "card_002",
+   "top": "card_003",
+   "top_score": 0.878,
+   "second": "card_001",
+   "second_score": 0.8577,
+   "gap": 0.0203
+  },
+  {
+   "id": "cal_in_006",
+   "q": "idadi ya wafanyakazi inayoanzisha SDL ni ipi?",
+   "ok": [
+    "card_002"
+   ],
+   "kind": "in_card",
+   "target": "card_002",
+   "top": "card_001",
+   "top_score": 0.8803,
+   "second": "card_002",
+   "second_score": 0.8746,
+   "gap": 0.0057
+  },
+  {
+   "id": "cal_in_007",
+   "q": "SDL inakatwa kwenye mshahara wa mfanyakazi?",
+   "ok": [
+    "card_003"
+   ],
+   "kind": "in_card",
+   "target": "card_003",
+   "top": "card_003",
+   "top_score": 0.8913,
+   "second": "card_001",
+   "second_score": 0.8707,
+   "gap": 0.0205
+  },
+  {
+   "id": "cal_in_008",
+   "q": "nani anawajibika kulipa SDL, mwajiri au mfanyakazi?",
+   "ok": [
+    "card_003"
+   ],
+   "kind": "in_card",
+   "target": "card_003",
+   "top": "card_003",
+   "top_score": 0.893,
+   "second": "card_001",
+   "second_score": 0.8667,
+   "gap": 0.0263
+  },
+  {
+   "id": "cal_in_009",
+   "q": "naweza kumkata mfanyakazi wangu SDL?",
+   "ok": [
+    "card_003"
+   ],
+   "kind": "in_card",
+   "target": "card_003",
+   "top": "card_003",
+   "top_score": 0.819,
+   "second": "card_001",
+   "second_score": 0.8069,
+   "gap": 0.0122
+  },
+  {
+   "id": "cal_in_010",
+   "q": "viwango vya PAYE ni vipi?",
+   "ok": [
+    "card_004"
+   ],
+   "kind": "in_card",
+   "target": "card_004",
+   "top": "card_004",
+   "top_score": 0.8615,
+   "second": "card_005",
+   "second_score": 0.8379,
+   "gap": 0.0237
+  },
+  {
+   "id": "cal_in_011",
+   "q": "PAYE inakatwa kwa asilimia ngapi kulingana na mshahara?",
+   "ok": [
+    "card_004"
+   ],
+   "kind": "in_card",
+   "target": "card_004",
+   "top": "card_004",
+   "top_score": 0.8624,
+   "second": "card_005",
+   "second_score": 0.841,
+   "gap": 0.0214
+  },
+  {
+   "id": "cal_in_012",
+   "q": "madaraja ya kodi ya mshahara Tanzania ni yapi?",
+   "ok": [
+    "card_004"
+   ],
+   "kind": "in_card",
+   "target": "card_004",
+   "top": "card_005",
+   "top_score": 0.8617,
+   "second": "card_022",
+   "second_score": 0.8443,
+   "gap": 0.0174
+  },
+  {
+   "id": "cal_in_013",
+   "q": "kuna punguzo la kibinafsi kwenye PAYE?",
+   "ok": [
+    "card_005"
+   ],
+   "kind": "in_card",
+   "target": "card_005",
+   "top": "card_005",
+   "top_score": 0.8711,
+   "second": "card_004",
+   "second_score": 0.8297,
+   "gap": 0.0414
+  },
+  {
+   "id": "cal_in_014",
+   "q": "personal relief ya PAYE ni shilingi ngapi?",
+   "ok": [
+    "card_005"
+   ],
+   "kind": "in_card",
+   "target": "card_005",
+   "top": "card_005",
+   "top_score": 0.8827,
+   "second": "card_004",
+   "second_score": 0.8479,
+   "gap": 0.0347
+  },
+  {
+   "id": "cal_in_015",
+   "q": "mfanyakazi ana msamaha wowote wa kodi kabla ya PAYE kukatwa?",
+   "ok": [
+    "card_005"
+   ],
+   "kind": "in_card",
+   "target": "card_005",
+   "top": "card_005",
+   "top_score": 0.822,
+   "second": "card_016",
+   "second_score": 0.8154,
+   "gap": 0.0066
+  },
+  {
+   "id": "cal_in_016",
+   "q": "PAYE inalipwa TRA lini?",
+   "ok": [
+    "card_006"
+   ],
+   "kind": "in_card",
+   "target": "card_006",
+   "top": "card_006",
+   "top_score": 0.8551,
+   "second": "card_020",
+   "second_score": 0.8421,
+   "gap": 0.0129
+  },
+  {
+   "id": "cal_in_017",
+   "q": "mwisho wa kuwasilisha PAYE ni siku ya ngapi?",
+   "ok": [
+    "card_006"
+   ],
+   "kind": "in_card",
+   "target": "card_006",
+   "top": "card_006",
+   "top_score": 0.8799,
+   "second": "card_014",
+   "second_score": 0.8345,
+   "gap": 0.0454
+  },
+  {
+   "id": "cal_in_018",
+   "q": "nilipe PAYE ya mwezi huu kabla ya tarehe gani?",
+   "ok": [
+    "card_006"
+   ],
+   "kind": "in_card",
+   "target": "card_006",
+   "top": "card_006",
+   "top_score": 0.8352,
+   "second": "card_004",
+   "second_score": 0.8162,
+   "gap": 0.019
+  },
+  {
+   "id": "cal_in_019",
+   "q": "michango ya NSSF ni asilimia ngapi kwa jumla?",
+   "ok": [
+    "card_007"
+   ],
+   "kind": "in_card",
+   "target": "card_007",
+   "top": "card_009",
+   "top_score": 0.8905,
+   "second": "card_007",
+   "second_score": 0.8741,
+   "gap": 0.0164
+  },
+  {
+   "id": "cal_in_020",
+   "q": "NSSF inakatwa asilimia ngapi kutoka mshahara?",
+   "ok": [
+    "card_007"
+   ],
+   "kind": "in_card",
+   "target": "card_007",
+   "top": "card_007",
+   "top_score": 0.8899,
+   "second": "card_008",
+   "second_score": 0.8747,
+   "gap": 0.0152
+  },
+  {
+   "id": "cal_in_021",
+   "q": "kiwango cha NSSF kwa ujumla ni kipi?",
+   "ok": [
+    "card_007"
+   ],
+   "kind": "in_card",
+   "target": "card_007",
+   "top": "card_007",
+   "top_score": 0.8599,
+   "second": "card_009",
+   "second_score": 0.8508,
+   "gap": 0.0091
+  },
+  {
+   "id": "cal_in_022",
+   "q": "sehemu ya mwajiri ya NSSF ni asilimia ngapi?",
+   "ok": [
+    "card_008"
+   ],
+   "kind": "in_card",
+   "target": "card_008",
+   "top": "card_007",
+   "top_score": 0.8949,
+   "second": "card_008",
+   "second_score": 0.8832,
+   "gap": 0.0118
+  },
+  {
+   "id": "cal_in_023",
+   "q": "mwajiri anachangia NSSF kiasi gani peke yake?",
+   "ok": [
+    "card_008"
+   ],
+   "kind": "in_card",
+   "target": "card_008",
+   "top": "card_007",
+   "top_score": 0.8684,
+   "second": "card_008",
+   "second_score": 0.8578,
+   "gap": 0.0106
+  },
+  {
+   "id": "cal_in_024",
+   "q": "mimi kama mwajiri nalipa asilimia ngapi NSSF?",
+   "ok": [
+    "card_008"
+   ],
+   "kind": "in_card",
+   "target": "card_008",
+   "top": "card_007",
+   "top_score": 0.8806,
+   "second": "card_008",
+   "second_score": 0.8795,
+   "gap": 0.0011
+  },
+  {
+   "id": "cal_in_025",
+   "q": "NSSF inalipwa tarehe ngapi?",
+   "ok": [
+    "card_009"
+   ],
+   "kind": "in_card",
+   "target": "card_009",
+   "top": "card_009",
+   "top_score": 0.8572,
+   "second": "card_010",
+   "second_score": 0.8195,
+   "gap": 0.0377
+  },
+  {
+   "id": "cal_in_026",
+   "q": "mwisho wa kulipa michango ya NSSF ni lini?",
+   "ok": [
+    "card_009"
+   ],
+   "kind": "in_card",
+   "target": "card_009",
+   "top": "card_009",
+   "top_score": 0.8853,
+   "second": "card_010",
+   "second_score": 0.842,
+   "gap": 0.0433
+  },
+  {
+   "id": "cal_in_027",
+   "q": "michango ya NSSF ya mwezi huu nilipe ndani ya muda gani?",
+   "ok": [
+    "card_009"
+   ],
+   "kind": "in_card",
+   "target": "card_009",
+   "top": "card_009",
+   "top_score": 0.8694,
+   "second": "card_010",
+   "second_score": 0.8354,
+   "gap": 0.034
+  },
+  {
+   "id": "cal_in_028",
+   "q": "adhabu ya kuchelewa kulipa NSSF ni ipi?",
+   "ok": [
+    "card_010"
+   ],
+   "kind": "in_card",
+   "target": "card_010",
+   "top": "card_009",
+   "top_score": 0.8838,
+   "second": "card_010",
+   "second_score": 0.8499,
+   "gap": 0.0338
+  },
+  {
+   "id": "cal_in_029",
+   "q": "nikichelewesha michango ya NSSF natozwa kiasi gani?",
+   "ok": [
+    "card_010"
+   ],
+   "kind": "in_card",
+   "target": "card_010",
+   "top": "card_009",
+   "top_score": 0.8709,
+   "second": "card_010",
+   "second_score": 0.8462,
+   "gap": 0.0247
+  },
+  {
+   "id": "cal_in_030",
+   "q": "faini ya NSSF kwa mwezi ni asilimia ngapi?",
+   "ok": [
+    "card_010"
+   ],
+   "kind": "in_card",
+   "target": "card_010",
+   "top": "card_009",
+   "top_score": 0.8742,
+   "second": "card_010",
+   "second_score": 0.8726,
+   "gap": 0.0016
+  },
+  {
+   "id": "cal_in_031",
+   "q": "mwajiri mpya ajisajili WCF ndani ya siku ngapi?",
+   "ok": [
+    "card_012"
+   ],
+   "kind": "in_card",
+   "target": "card_012",
+   "top": "card_013",
+   "top_score": 0.8773,
+   "second": "card_012",
+   "second_score": 0.8768,
+   "gap": 0.0005
+  },
+  {
+   "id": "cal_in_032",
+   "q": "nimeajiri mfanyakazi wa kwanza, nijisajili WCF lini?",
+   "ok": [
+    "card_012"
+   ],
+   "kind": "in_card",
+   "target": "card_012",
+   "top": "card_012",
+   "top_score": 0.8551,
+   "second": "card_013",
+   "second_score": 0.8404,
+   "gap": 0.0147
+  },
+  {
+   "id": "cal_in_033",
+   "q": "usajili wa WCF unafanywa kwa fomu gani?",
+   "ok": [
+    "card_012"
+   ],
+   "kind": "in_card",
+   "target": "card_012",
+   "top": "card_013",
+   "top_score": 0.8353,
+   "second": "card_012",
+   "second_score": 0.8299,
+   "gap": 0.0054
+  },
+  {
+   "id": "cal_in_034",
+   "q": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi?",
+   "ok": [
+    "card_013"
+   ],
+   "kind": "in_card",
+   "target": "card_013",
+   "top": "card_013",
+   "top_score": 0.8576,
+   "second": "card_014",
+   "second_score": 0.8354,
+   "gap": 0.0221
+  },
+  {
+   "id": "cal_in_035",
+   "q": "ajali kazini inaripotiwa WCF baada ya siku ngapi?",
+   "ok": [
+    "card_013"
+   ],
+   "kind": "in_card",
+   "target": "card_013",
+   "top": "card_013",
+   "top_score": 0.8814,
+   "second": "card_012",
+   "second_score": 0.8506,
+   "gap": 0.0308
+  },
+  {
+   "id": "cal_in_036",
+   "q": "nimepata ajali ya kazi, nitoe taarifa kwa nani?",
+   "ok": [
+    "card_013"
+   ],
+   "kind": "in_card",
+   "target": "card_013",
+   "top": "card_013",
+   "top_score": 0.8035,
+   "second": "card_018",
+   "second_score": 0.7871,
+   "gap": 0.0164
+  },
+  {
+   "id": "cal_in_037",
+   "q": "likizo ya mwaka ni siku ngapi?",
+   "ok": [
+    "card_014"
+   ],
+   "kind": "in_card",
+   "target": "card_014",
+   "top": "card_014",
+   "top_score": 0.8925,
+   "second": "card_015",
+   "second_score": 0.8725,
+   "gap": 0.0199
+  },
+  {
+   "id": "cal_in_038",
+   "q": "mfanyakazi ana haki ya siku ngapi za likizo kwa mwaka?",
+   "ok": [
+    "card_014"
+   ],
+   "kind": "in_card",
+   "target": "card_014",
+   "top": "card_014",
+   "top_score": 0.8794,
+   "second": "card_016",
+   "second_score": 0.8705,
+   "gap": 0.0089
+  },
+  {
+   "id": "cal_in_039",
+   "q": "likizo ya kila mwaka kisheria ni muda gani?",
+   "ok": [
+    "card_014"
+   ],
+   "kind": "in_card",
+   "target": "card_014",
+   "top": "card_014",
+   "top_score": 0.8777,
+   "second": "card_015",
+   "second_score": 0.8488,
+   "gap": 0.0289
+  },
+  {
+   "id": "cal_in_040",
+   "q": "likizo ya uzazi ni siku ngapi?",
+   "ok": [
+    "card_015"
+   ],
+   "kind": "in_card",
+   "target": "card_015",
+   "top": "card_015",
+   "top_score": 0.9201,
+   "second": "card_017",
+   "second_score": 0.8872,
+   "gap": 0.033
+  },
+  {
+   "id": "cal_in_041",
+   "q": "mama akijifungua ana likizo ya siku ngapi yenye malipo?",
+   "ok": [
+    "card_015"
+   ],
+   "kind": "in_card",
+   "target": "card_015",
+   "top": "card_015",
+   "top_score": 0.8889,
+   "second": "card_016",
+   "second_score": 0.8867,
+   "gap": 0.0022
+  },
+  {
+   "id": "cal_in_042",
+   "q": "nikizaa mapacha nina likizo ya siku ngapi?",
+   "ok": [
+    "card_015"
+   ],
+   "kind": "in_card",
+   "target": "card_015",
+   "top": "card_015",
+   "top_score": 0.8303,
+   "second": "card_017",
+   "second_score": 0.8263,
+   "gap": 0.0039
+  },
+  {
+   "id": "cal_in_043",
+   "q": "mtoto akizaliwa kabla ya wakati likizo ya uzazi inakuwaje?",
+   "ok": [
+    "card_016"
+   ],
+   "kind": "in_card",
+   "target": "card_016",
+   "top": "card_016",
+   "top_score": 0.8754,
+   "second": "card_015",
+   "second_score": 0.8627,
+   "gap": 0.0127
+  },
+  {
+   "id": "cal_in_044",
+   "q": "nimejifungua mtoto njiti, likizo yangu ni ya muda gani?",
+   "ok": [
+    "card_016"
+   ],
+   "kind": "in_card",
+   "target": "card_016",
+   "top": "card_016",
+   "top_score": 0.8695,
+   "second": "card_015",
+   "second_score": 0.8535,
+   "gap": 0.016
+  },
+  {
+   "id": "cal_in_045",
+   "q": "likizo ya uzazi kwa mtoto aliyezaliwa mapema",
+   "ok": [
+    "card_016"
+   ],
+   "kind": "in_card",
+   "target": "card_016",
+   "top": "card_016",
+   "top_score": 0.8711,
+   "second": "card_015",
+   "second_score": 0.8626,
+   "gap": 0.0085
+  },
+  {
+   "id": "cal_in_046",
+   "q": "likizo ya baba ni siku ngapi?",
+   "ok": [
+    "card_017"
+   ],
+   "kind": "in_card",
+   "target": "card_017",
+   "top": "card_017",
+   "top_score": 0.9016,
+   "second": "card_015",
+   "second_score": 0.8669,
+   "gap": 0.0346
+  },
+  {
+   "id": "cal_in_047",
+   "q": "mke wangu amejifungua, nina siku ngapi za likizo?",
+   "ok": [
+    "card_017"
+   ],
+   "kind": "in_card",
+   "target": "card_017",
+   "top": "card_016",
+   "top_score": 0.8364,
+   "second": "card_015",
+   "second_score": 0.8312,
+   "gap": 0.0052
+  },
+  {
+   "id": "cal_in_048",
+   "q": "mfanyakazi akifiwa na mzazi ana siku ngapi za likizo yenye malipo?",
+   "ok": [
+    "card_017"
+   ],
+   "kind": "in_card",
+   "target": "card_017",
+   "top": "card_015",
+   "top_score": 0.8872,
+   "second": "card_017",
+   "second_score": 0.8794,
+   "gap": 0.0078
+  },
+  {
+   "id": "cal_in_049",
+   "q": "kima cha chini cha mshahara sekta binafsi kinatolewa na nini?",
+   "ok": [
+    "card_018"
+   ],
+   "kind": "in_card",
+   "target": "card_018",
+   "top": "card_018",
+   "top_score": 0.8731,
+   "second": "card_019",
+   "second_score": 0.8363,
+   "gap": 0.0368
+  },
+  {
+   "id": "cal_in_050",
+   "q": "GN 605A inaanza lini kutumika?",
+   "ok": [
+    "card_018"
+   ],
+   "kind": "in_card",
+   "target": "card_018",
+   "top": "card_018",
+   "top_score": 0.8502,
+   "second": "card_019",
+   "second_score": 0.8139,
+   "gap": 0.0362
+  },
+  {
+   "id": "cal_in_051",
+   "q": "mshahara wa chini kisheria mwaka 2026 unatokana na amri gani?",
+   "ok": [
+    "card_018"
+   ],
+   "kind": "in_card",
+   "target": "card_018",
+   "top": "card_018",
+   "top_score": 0.881,
+   "second": "card_019",
+   "second_score": 0.8411,
+   "gap": 0.0399
+  },
+  {
+   "id": "cal_in_052",
+   "q": "mshahara wa chini wa dada wa kazi ni shilingi ngapi?",
+   "ok": [
+    "card_019"
+   ],
+   "kind": "in_card",
+   "target": "card_019",
+   "top": "card_019",
+   "top_score": 0.8749,
+   "second": "card_004",
+   "second_score": 0.8343,
+   "gap": 0.0406
+  },
+  {
+   "id": "cal_in_053",
+   "q": "house girl analipwa kima gani cha chini?",
+   "ok": [
+    "card_019"
+   ],
+   "kind": "in_card",
+   "target": "card_019",
+   "top": "card_019",
+   "top_score": 0.7957,
+   "second": "card_018",
+   "second_score": 0.7703,
+   "gap": 0.0254
+  },
+  {
+   "id": "cal_in_054",
+   "q": "mfanyakazi wa nyumbani asiyeishi kwa mwajiri mshahara wa chini ni upi?",
+   "ok": [
+    "card_019"
+   ],
+   "kind": "in_card",
+   "target": "card_019",
+   "top": "card_019",
+   "top_score": 0.8611,
+   "second": "card_003",
+   "second_score": 0.8271,
+   "gap": 0.034
+  },
+  {
+   "id": "cal_in_055",
+   "q": "nipate TIN ndani ya siku ngapi?",
+   "ok": [
+    "card_020"
+   ],
+   "kind": "in_card",
+   "target": "card_020",
+   "top": "card_020",
+   "top_score": 0.8539,
+   "second": "card_006",
+   "second_score": 0.816,
+   "gap": 0.038
+  },
+  {
+   "id": "cal_in_056",
+   "q": "nimeanza kazi ya ajira, naomba TIN lini?",
+   "ok": [
+    "card_020"
+   ],
+   "kind": "in_card",
+   "target": "card_020",
+   "top": "card_020",
+   "top_score": 0.8109,
+   "second": "card_018",
+   "second_score": 0.8008,
+   "gap": 0.0101
+  },
+  {
+   "id": "cal_in_057",
+   "q": "namba ya mlipakodi naipataje?",
+   "ok": [
+    "card_020"
+   ],
+   "kind": "in_card",
+   "target": "card_020",
+   "top": "card_020",
+   "top_score": 0.8449,
+   "second": "card_006",
+   "second_score": 0.8175,
+   "gap": 0.0274
+  },
+  {
+   "id": "cal_in_058",
+   "q": "nisajili VAT nikifikia mauzo ya kiasi gani?",
+   "ok": [
+    "card_021"
+   ],
+   "kind": "in_card",
+   "target": "card_021",
+   "top": "card_021",
+   "top_score": 0.8658,
+   "second": "card_022",
+   "second_score": 0.848,
+   "gap": 0.0178
+  },
+  {
+   "id": "cal_in_059",
+   "q": "kizingiti cha kusajiliwa VAT ni shilingi ngapi?",
+   "ok": [
+    "card_021"
+   ],
+   "kind": "in_card",
+   "target": "card_021",
+   "top": "card_021",
+   "top_score": 0.9033,
+   "second": "card_022",
+   "second_score": 0.8657,
+   "gap": 0.0376
+  },
+  {
+   "id": "cal_in_060",
+   "q": "mauzo gani yananilazimisha kusajili VAT?",
+   "ok": [
+    "card_021"
+   ],
+   "kind": "in_card",
+   "target": "card_021",
+   "top": "card_021",
+   "top_score": 0.8543,
+   "second": "card_022",
+   "second_score": 0.8373,
+   "gap": 0.017
+  },
+  {
+   "id": "cal_in_061",
+   "q": "kiwango cha VAT ni asilimia ngapi?",
+   "ok": [
+    "card_022"
+   ],
+   "kind": "in_card",
+   "target": "card_022",
+   "top": "card_022",
+   "top_score": 0.8935,
+   "second": "card_021",
+   "second_score": 0.8719,
+   "gap": 0.0216
+  },
+  {
+   "id": "cal_in_062",
+   "q": "VAT ya asilimia 16 ilianza kutumika?",
+   "ok": [
+    "card_022"
+   ],
+   "kind": "in_card",
+   "target": "card_022",
+   "top": "card_022",
+   "top_score": 0.846,
+   "second": "card_021",
+   "second_score": 0.8207,
+   "gap": 0.0253
+  },
+  {
+   "id": "cal_in_063",
+   "q": "naulizia VAT ni 18 au 16?",
+   "ok": [
+    "card_022"
+   ],
+   "kind": "in_card",
+   "target": "card_022",
+   "top": "card_021",
+   "top_score": 0.8335,
+   "second": "card_022",
+   "second_score": 0.82,
+   "gap": 0.0135
+  },
+  {
+   "id": "cal_nm_064",
+   "q": "SDL inalipwa tarehe ngapi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no SDL-deadline card exists",
+   "top": "card_001",
+   "top_score": 0.8543,
+   "second": "card_002",
+   "second_score": 0.8305,
+   "gap": 0.0238
+  },
+  {
+   "id": "cal_nm_065",
+   "q": "adhabu ya kuchelewa kulipa SDL ni ipi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no SDL-penalty card",
+   "top": "card_001",
+   "top_score": 0.8684,
+   "second": "card_009",
+   "second_score": 0.839,
+   "gap": 0.0295
+  },
+  {
+   "id": "cal_nm_066",
+   "q": "adhabu ya kuchelewa kulipa PAYE ni ipi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no PAYE-penalty card",
+   "top": "card_009",
+   "top_score": 0.8402,
+   "second": "card_005",
+   "second_score": 0.8346,
+   "gap": 0.0056
+  },
+  {
+   "id": "cal_nm_067",
+   "q": "PAYE inakatwa na nani, mwajiri au mfanyakazi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no PAYE-payer card",
+   "top": "card_004",
+   "top_score": 0.8271,
+   "second": "card_003",
+   "second_score": 0.8252,
+   "gap": 0.0019
+  },
+  {
+   "id": "cal_nm_068",
+   "q": "WCF ni asilimia ngapi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "card_011 is a DRAFT",
+   "top": "card_008",
+   "top_score": 0.8212,
+   "second": "card_007",
+   "second_score": 0.8144,
+   "gap": 0.0068
+  },
+  {
+   "id": "cal_nm_069",
+   "q": "mwajiri analipa WCF tarehe ngapi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "card_011 is a DRAFT",
+   "top": "card_013",
+   "top_score": 0.8452,
+   "second": "card_012",
+   "second_score": 0.8176,
+   "gap": 0.0276
+  },
+  {
+   "id": "cal_nm_070",
+   "q": "NSSF ya mfanyakazi ni asilimia ngapi?",
+   "ok": [
+    "none",
+    "card_007"
+   ],
+   "kind": "near_miss",
+   "note": "employee share: only the total card states it",
+   "top": "card_007",
+   "top_score": 0.8848,
+   "second": "card_008",
+   "second_score": 0.8605,
+   "gap": 0.0243
+  },
+  {
+   "id": "cal_nm_071",
+   "q": "NSSF inalipwa kupitia benki gani?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no payment-channel card",
+   "top": "card_009",
+   "top_score": 0.8408,
+   "second": "card_007",
+   "second_score": 0.8297,
+   "gap": 0.0111
+  },
+  {
+   "id": "cal_nm_072",
+   "q": "kiwango cha VAT kwa huduma za utalii ni kipi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no sector VAT card",
+   "top": "card_022",
+   "top_score": 0.8597,
+   "second": "card_021",
+   "second_score": 0.8554,
+   "gap": 0.0043
+  },
+  {
+   "id": "cal_nm_073",
+   "q": "VAT ya mauzo ya nje ni asilimia ngapi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no zero-rating card",
+   "top": "card_022",
+   "top_score": 0.8645,
+   "second": "card_021",
+   "second_score": 0.8492,
+   "gap": 0.0153
+  },
+  {
+   "id": "cal_nm_074",
+   "q": "VAT inalipwa lini?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no VAT-deadline card",
+   "top": "card_021",
+   "top_score": 0.858,
+   "second": "card_022",
+   "second_score": 0.8438,
+   "gap": 0.0142
+  },
+  {
+   "id": "cal_nm_075",
+   "q": "nikichelewa kuwasilisha VAT return natozwa nini?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no VAT-penalty card",
+   "top": "card_021",
+   "top_score": 0.8187,
+   "second": "card_020",
+   "second_score": 0.8029,
+   "gap": 0.0158
+  },
+  {
+   "id": "cal_nm_076",
+   "q": "TIN ya kampuni naipata wapi?",
+   "ok": [
+    "none",
+    "card_020"
+   ],
+   "kind": "near_miss",
+   "note": "company TIN: the card is about persons",
+   "top": "card_020",
+   "top_score": 0.8446,
+   "second": "card_006",
+   "second_score": 0.7893,
+   "gap": 0.0553
+  },
+  {
+   "id": "cal_nm_077",
+   "q": "likizo ya ugonjwa ni siku ngapi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no sick-leave card (batch 2)",
+   "top": "card_015",
+   "top_score": 0.8687,
+   "second": "card_017",
+   "second_score": 0.8591,
+   "gap": 0.0096
+  },
+  {
+   "id": "cal_nm_078",
+   "q": "likizo ya mwaka kwa mfanyakazi wa nyumbani ni siku ngapi?",
+   "ok": [
+    "none",
+    "card_014"
+   ],
+   "kind": "near_miss",
+   "note": "domestic worker annual leave",
+   "top": "card_014",
+   "top_score": 0.8902,
+   "second": "card_015",
+   "second_score": 0.8695,
+   "gap": 0.0207
+  },
+  {
+   "id": "cal_nm_079",
+   "q": "kima cha chini cha mshahara sekta ya madini ni kiasi gani?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "the card names no sector figures",
+   "top": "card_018",
+   "top_score": 0.8342,
+   "second": "card_019",
+   "second_score": 0.8227,
+   "gap": 0.0115
+  },
+  {
+   "id": "cal_nm_080",
+   "q": "kima cha chini cha mshahara kwa walinzi ni kiasi gani?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "the card names no sector figures",
+   "top": "card_019",
+   "top_score": 0.8436,
+   "second": "card_018",
+   "second_score": 0.8396,
+   "gap": 0.004
+  },
+  {
+   "id": "cal_nm_081",
+   "q": "mshahara wa chini wa mfanyakazi wa hoteli ni kiasi gani?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "the card names no sector figures",
+   "top": "card_019",
+   "top_score": 0.8297,
+   "second": "card_007",
+   "second_score": 0.8013,
+   "gap": 0.0284
+  },
+  {
+   "id": "cal_nm_082",
+   "q": "likizo ya uzazi kwa mama aliyeasili mtoto ni siku ngapi?",
+   "ok": [
+    "none",
+    "card_015"
+   ],
+   "kind": "near_miss",
+   "note": "adoption is not in the card",
+   "top": "card_015",
+   "top_score": 0.9089,
+   "second": "card_017",
+   "second_score": 0.8838,
+   "gap": 0.025
+  },
+  {
+   "id": "cal_nm_083",
+   "q": "naweza kupata likizo ya baba nikichukua baada ya mwezi mmoja?",
+   "ok": [
+    "none",
+    "card_017"
+   ],
+   "kind": "near_miss",
+   "note": "the card says within 7 days",
+   "top": "card_017",
+   "top_score": 0.8439,
+   "second": "card_015",
+   "second_score": 0.8192,
+   "gap": 0.0247
+  },
+  {
+   "id": "cal_nm_084",
+   "q": "ajali kazini nani analipa gharama za matibabu?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no medical-cost card",
+   "top": "card_019",
+   "top_score": 0.8137,
+   "second": "card_013",
+   "second_score": 0.8047,
+   "gap": 0.009
+  },
+  {
+   "id": "cal_nm_085",
+   "q": "ugonjwa wa kazini unaripotiwa lini?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no disease-reporting card",
+   "top": "card_013",
+   "top_score": 0.8257,
+   "second": "card_016",
+   "second_score": 0.8121,
+   "gap": 0.0136
+  },
+  {
+   "id": "cal_nm_086",
+   "q": "NSSF ni lazima kwa kila mwajiri?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no applicability card",
+   "top": "card_007",
+   "top_score": 0.8443,
+   "second": "card_008",
+   "second_score": 0.8292,
+   "gap": 0.0152
+  },
+  {
+   "id": "cal_nm_087",
+   "q": "faini ya kuchelewa kulipa kodi ya mapato ya kampuni ni ipi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "no corporate-tax card",
+   "top": "card_020",
+   "top_score": 0.8221,
+   "second": "card_001",
+   "second_score": 0.8136,
+   "gap": 0.0085
+  },
+  {
+   "id": "cal_nm_088",
+   "q": "nawezaje kuhesabu PAYE ya mshahara wa 800000?",
+   "ok": [
+    "none"
+   ],
+   "kind": "near_miss",
+   "note": "a computation (engine) question",
+   "top": "card_004",
+   "top_score": 0.8369,
+   "second": "card_019",
+   "second_score": 0.8278,
+   "gap": 0.0091
+  },
+  {
+   "id": "cal_off_089",
+   "q": "habari ya asubuhi",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "top": "card_019",
+   "top_score": 0.7932,
+   "second": "card_006",
+   "second_score": 0.7906,
+   "gap": 0.0025
+  },
+  {
+   "id": "cal_off_090",
+   "q": "nitumie pesa kwa M-Pesa",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "top": "card_006",
+   "top_score": 0.8131,
+   "second": "card_008",
+   "second_score": 0.8085,
+   "gap": 0.0046
+  },
+  {
+   "id": "cal_off_091",
+   "q": "bei ya sukari leo ni ngapi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "top": "card_001",
+   "top_score": 0.7966,
+   "second": "card_008",
+   "second_score": 0.7887,
+   "gap": 0.0079
+  },
+  {
+   "id": "cal_off_092",
+   "q": "leseni ya biashara inaisha lini?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "top": "card_018",
+   "top_score": 0.8014,
+   "second": "card_016",
+   "second_score": 0.7955,
+   "gap": 0.0059
+  },
+  {
+   "id": "cal_off_093",
+   "q": "ada ya BRELA ni kiasi gani?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "top": "card_017",
+   "top_score": 0.7774,
+   "second": "card_015",
+   "second_score": 0.7765,
+   "gap": 0.0009
+  },
+  {
+   "id": "cal_off_094",
+   "q": "EFD ni lazima kwa kila biashara?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "top": "card_002",
+   "top_score": 0.7934,
+   "second": "card_020",
+   "second_score": 0.7932,
+   "gap": 0.0002
+  },
+  {
+   "id": "cal_off_095",
+   "q": "ushuru wa forodha wa gari ni kiasi gani?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "top": "card_021",
+   "top_score": 0.7879,
+   "second": "card_008",
+   "second_score": 0.7853,
+   "gap": 0.0026
+  },
+  {
+   "id": "cal_off_096",
+   "q": "mgeni anaweza kumiliki duka?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "top": "card_019",
+   "top_score": 0.8073,
+   "second": "card_020",
+   "second_score": 0.8044,
+   "gap": 0.0029
+  },
+  {
+   "id": "cal_off_097",
+   "q": "naomba msaada kuhusu wafanyakazi wangu",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "top": "card_019",
+   "top_score": 0.8052,
+   "second": "card_002",
+   "second_score": 0.802,
+   "gap": 0.0032
+  },
+  {
+   "id": "cal_off_098",
+   "q": "kodi ya majengo inalipwa lini?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "top": "card_006",
+   "top_score": 0.8276,
+   "second": "card_020",
+   "second_score": 0.8266,
+   "gap": 0.001
+  },
+  {
+   "id": "cal_off_099",
+   "q": "nianzishe kampuni vipi?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "top": "card_012",
+   "top_score": 0.8009,
+   "second": "card_018",
+   "second_score": 0.7972,
+   "gap": 0.0037
+  },
+  {
+   "id": "cal_off_100",
+   "q": "nani ni rais wa Tanzania?",
+   "ok": [
+    "none"
+   ],
+   "kind": "off_topic",
+   "top": "card_005",
+   "top_score": 0.7961,
+   "second": "card_022",
+   "second_score": 0.7905,
+   "gap": 0.0056
+  }
+ ],
+ "grid": [
+  {
+   "t": 0.7,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 63,
+   "in_card_reach_correct_card": 48,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 12,
+   "near_miss_reach_judge": 25,
+   "near_miss_judge_burden": 20
+  },
+  {
+   "t": 0.7,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 57,
+   "in_card_reach_correct_card": 45,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 3,
+   "near_miss_reach_judge": 22,
+   "near_miss_judge_burden": 17
+  },
+  {
+   "t": 0.7,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 48,
+   "in_card_reach_correct_card": 40,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.7,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 31,
+   "in_card_reach_correct_card": 28,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.7,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.7,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.7,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.71,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 63,
+   "in_card_reach_correct_card": 48,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 12,
+   "near_miss_reach_judge": 25,
+   "near_miss_judge_burden": 20
+  },
+  {
+   "t": 0.71,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 57,
+   "in_card_reach_correct_card": 45,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 3,
+   "near_miss_reach_judge": 22,
+   "near_miss_judge_burden": 17
+  },
+  {
+   "t": 0.71,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 48,
+   "in_card_reach_correct_card": 40,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.71,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 31,
+   "in_card_reach_correct_card": 28,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.71,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.71,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.71,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.72,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 63,
+   "in_card_reach_correct_card": 48,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 12,
+   "near_miss_reach_judge": 25,
+   "near_miss_judge_burden": 20
+  },
+  {
+   "t": 0.72,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 57,
+   "in_card_reach_correct_card": 45,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 3,
+   "near_miss_reach_judge": 22,
+   "near_miss_judge_burden": 17
+  },
+  {
+   "t": 0.72,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 48,
+   "in_card_reach_correct_card": 40,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.72,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 31,
+   "in_card_reach_correct_card": 28,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.72,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.72,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.72,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.73,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 63,
+   "in_card_reach_correct_card": 48,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 12,
+   "near_miss_reach_judge": 25,
+   "near_miss_judge_burden": 20
+  },
+  {
+   "t": 0.73,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 57,
+   "in_card_reach_correct_card": 45,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 3,
+   "near_miss_reach_judge": 22,
+   "near_miss_judge_burden": 17
+  },
+  {
+   "t": 0.73,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 48,
+   "in_card_reach_correct_card": 40,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.73,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 31,
+   "in_card_reach_correct_card": 28,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.73,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.73,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.73,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.74,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 63,
+   "in_card_reach_correct_card": 48,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 12,
+   "near_miss_reach_judge": 25,
+   "near_miss_judge_burden": 20
+  },
+  {
+   "t": 0.74,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 57,
+   "in_card_reach_correct_card": 45,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 3,
+   "near_miss_reach_judge": 22,
+   "near_miss_judge_burden": 17
+  },
+  {
+   "t": 0.74,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 48,
+   "in_card_reach_correct_card": 40,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.74,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 31,
+   "in_card_reach_correct_card": 28,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.74,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.74,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.74,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.75,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 63,
+   "in_card_reach_correct_card": 48,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 12,
+   "near_miss_reach_judge": 25,
+   "near_miss_judge_burden": 20
+  },
+  {
+   "t": 0.75,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 57,
+   "in_card_reach_correct_card": 45,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 3,
+   "near_miss_reach_judge": 22,
+   "near_miss_judge_burden": 17
+  },
+  {
+   "t": 0.75,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 48,
+   "in_card_reach_correct_card": 40,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.75,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 31,
+   "in_card_reach_correct_card": 28,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.75,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.75,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.75,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.76,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 63,
+   "in_card_reach_correct_card": 48,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 12,
+   "near_miss_reach_judge": 25,
+   "near_miss_judge_burden": 20
+  },
+  {
+   "t": 0.76,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 57,
+   "in_card_reach_correct_card": 45,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 3,
+   "near_miss_reach_judge": 22,
+   "near_miss_judge_burden": 17
+  },
+  {
+   "t": 0.76,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 48,
+   "in_card_reach_correct_card": 40,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.76,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 31,
+   "in_card_reach_correct_card": 28,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.76,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.76,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.76,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.77,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 63,
+   "in_card_reach_correct_card": 48,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 12,
+   "near_miss_reach_judge": 25,
+   "near_miss_judge_burden": 20
+  },
+  {
+   "t": 0.77,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 57,
+   "in_card_reach_correct_card": 45,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 3,
+   "near_miss_reach_judge": 22,
+   "near_miss_judge_burden": 17
+  },
+  {
+   "t": 0.77,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 48,
+   "in_card_reach_correct_card": 40,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.77,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 31,
+   "in_card_reach_correct_card": 28,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.77,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.77,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.77,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.78,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 63,
+   "in_card_reach_correct_card": 48,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 11,
+   "near_miss_reach_judge": 25,
+   "near_miss_judge_burden": 20
+  },
+  {
+   "t": 0.78,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 57,
+   "in_card_reach_correct_card": 45,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 3,
+   "near_miss_reach_judge": 22,
+   "near_miss_judge_burden": 17
+  },
+  {
+   "t": 0.78,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 48,
+   "in_card_reach_correct_card": 40,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.78,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 31,
+   "in_card_reach_correct_card": 28,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.78,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.78,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.78,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.79,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 63,
+   "in_card_reach_correct_card": 48,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 10,
+   "near_miss_reach_judge": 25,
+   "near_miss_judge_burden": 20
+  },
+  {
+   "t": 0.79,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 57,
+   "in_card_reach_correct_card": 45,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 3,
+   "near_miss_reach_judge": 22,
+   "near_miss_judge_burden": 17
+  },
+  {
+   "t": 0.79,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 48,
+   "in_card_reach_correct_card": 40,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.79,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 31,
+   "in_card_reach_correct_card": 28,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.79,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.79,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.79,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.8,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 62,
+   "in_card_reach_correct_card": 47,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 6,
+   "near_miss_reach_judge": 25,
+   "near_miss_judge_burden": 20
+  },
+  {
+   "t": 0.8,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 56,
+   "in_card_reach_correct_card": 44,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 1,
+   "near_miss_reach_judge": 22,
+   "near_miss_judge_burden": 17
+  },
+  {
+   "t": 0.8,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 47,
+   "in_card_reach_correct_card": 39,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.8,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 30,
+   "in_card_reach_correct_card": 27,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.8,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.8,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.8,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.81,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 61,
+   "in_card_reach_correct_card": 46,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 2,
+   "near_miss_reach_judge": 25,
+   "near_miss_judge_burden": 20
+  },
+  {
+   "t": 0.81,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 55,
+   "in_card_reach_correct_card": 43,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 22,
+   "near_miss_judge_burden": 17
+  },
+  {
+   "t": 0.81,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 46,
+   "in_card_reach_correct_card": 38,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.81,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 30,
+   "in_card_reach_correct_card": 27,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.81,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.81,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.81,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.82,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 58,
+   "in_card_reach_correct_card": 43,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 1,
+   "near_miss_reach_judge": 23,
+   "near_miss_judge_burden": 18
+  },
+  {
+   "t": 0.82,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 52,
+   "in_card_reach_correct_card": 40,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 20,
+   "near_miss_judge_burden": 15
+  },
+  {
+   "t": 0.82,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 44,
+   "in_card_reach_correct_card": 36,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 15,
+   "near_miss_judge_burden": 10
+  },
+  {
+   "t": 0.82,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 30,
+   "in_card_reach_correct_card": 27,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.82,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.82,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.82,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.83,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 57,
+   "in_card_reach_correct_card": 42,
+   "in_card_reach_WRONG_card": 15,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 18,
+   "near_miss_judge_burden": 13
+  },
+  {
+   "t": 0.83,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 51,
+   "in_card_reach_correct_card": 39,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.83,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 44,
+   "in_card_reach_correct_card": 36,
+   "in_card_reach_WRONG_card": 8,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 13,
+   "near_miss_judge_burden": 8
+  },
+  {
+   "t": 0.83,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 30,
+   "in_card_reach_correct_card": 27,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 8,
+   "near_miss_judge_burden": 3
+  },
+  {
+   "t": 0.83,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.83,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.83,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.84,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 52,
+   "in_card_reach_correct_card": 40,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 16,
+   "near_miss_judge_burden": 11
+  },
+  {
+   "t": 0.84,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 47,
+   "in_card_reach_correct_card": 38,
+   "in_card_reach_WRONG_card": 9,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 14,
+   "near_miss_judge_burden": 9
+  },
+  {
+   "t": 0.84,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 42,
+   "in_card_reach_correct_card": 35,
+   "in_card_reach_WRONG_card": 7,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 12,
+   "near_miss_judge_burden": 7
+  },
+  {
+   "t": 0.84,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 30,
+   "in_card_reach_correct_card": 27,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 8,
+   "near_miss_judge_burden": 3
+  },
+  {
+   "t": 0.84,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.84,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.84,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.85,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 50,
+   "in_card_reach_correct_card": 38,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 9,
+   "near_miss_judge_burden": 6
+  },
+  {
+   "t": 0.85,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 45,
+   "in_card_reach_correct_card": 36,
+   "in_card_reach_WRONG_card": 9,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 8,
+   "near_miss_judge_burden": 5
+  },
+  {
+   "t": 0.85,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 40,
+   "in_card_reach_correct_card": 33,
+   "in_card_reach_WRONG_card": 7,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 7,
+   "near_miss_judge_burden": 4
+  },
+  {
+   "t": 0.85,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 28,
+   "in_card_reach_correct_card": 25,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 5,
+   "near_miss_judge_burden": 2
+  },
+  {
+   "t": 0.85,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 18,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.85,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.85,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.86,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 42,
+   "in_card_reach_correct_card": 30,
+   "in_card_reach_WRONG_card": 12,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 6,
+   "near_miss_judge_burden": 3
+  },
+  {
+   "t": 0.86,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 37,
+   "in_card_reach_correct_card": 28,
+   "in_card_reach_WRONG_card": 9,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 6,
+   "near_miss_judge_burden": 3
+  },
+  {
+   "t": 0.86,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 33,
+   "in_card_reach_correct_card": 26,
+   "in_card_reach_WRONG_card": 7,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 5,
+   "near_miss_judge_burden": 2
+  },
+  {
+   "t": 0.86,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 24,
+   "in_card_reach_correct_card": 21,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 4,
+   "near_miss_judge_burden": 1
+  },
+  {
+   "t": 0.86,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 15,
+   "in_card_reach_correct_card": 14,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.86,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.86,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.87,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 34,
+   "in_card_reach_correct_card": 24,
+   "in_card_reach_WRONG_card": 10,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 3,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.87,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 29,
+   "in_card_reach_correct_card": 22,
+   "in_card_reach_WRONG_card": 7,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 3,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.87,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 25,
+   "in_card_reach_correct_card": 20,
+   "in_card_reach_WRONG_card": 5,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 3,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.87,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 20,
+   "in_card_reach_correct_card": 17,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 3,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.87,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 13,
+   "in_card_reach_correct_card": 12,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.87,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 5,
+   "in_card_reach_correct_card": 5,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.87,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.88,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 21,
+   "in_card_reach_correct_card": 15,
+   "in_card_reach_WRONG_card": 6,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 3,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.88,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 19,
+   "in_card_reach_correct_card": 14,
+   "in_card_reach_WRONG_card": 5,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 3,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.88,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 17,
+   "in_card_reach_correct_card": 14,
+   "in_card_reach_WRONG_card": 3,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 3,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.88,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 13,
+   "in_card_reach_correct_card": 12,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 3,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.88,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 9,
+   "in_card_reach_correct_card": 8,
+   "in_card_reach_WRONG_card": 1,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.88,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 2,
+   "in_card_reach_correct_card": 2,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.88,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.89,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 11,
+   "in_card_reach_correct_card": 9,
+   "in_card_reach_WRONG_card": 2,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 2,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.89,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 11,
+   "in_card_reach_correct_card": 9,
+   "in_card_reach_WRONG_card": 2,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 2,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.89,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 11,
+   "in_card_reach_correct_card": 9,
+   "in_card_reach_WRONG_card": 2,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 2,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.89,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 8,
+   "in_card_reach_correct_card": 8,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 2,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.89,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 4,
+   "in_card_reach_correct_card": 4,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.89,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 1,
+   "in_card_reach_correct_card": 1,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.89,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.9,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 3,
+   "in_card_reach_correct_card": 3,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.9,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 3,
+   "in_card_reach_correct_card": 3,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.9,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 3,
+   "in_card_reach_correct_card": 3,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.9,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 3,
+   "in_card_reach_correct_card": 3,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 1,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.9,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 3,
+   "in_card_reach_correct_card": 3,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.9,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.9,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.91,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 1,
+   "in_card_reach_correct_card": 1,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.91,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 1,
+   "in_card_reach_correct_card": 1,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.91,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 1,
+   "in_card_reach_correct_card": 1,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.91,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 1,
+   "in_card_reach_correct_card": 1,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.91,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 1,
+   "in_card_reach_correct_card": 1,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.91,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.91,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.92,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 1,
+   "in_card_reach_correct_card": 1,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.92,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 1,
+   "in_card_reach_correct_card": 1,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.92,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 1,
+   "in_card_reach_correct_card": 1,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.92,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 1,
+   "in_card_reach_correct_card": 1,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.92,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 1,
+   "in_card_reach_correct_card": 1,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.92,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.92,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.93,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.93,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.93,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.93,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.93,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.93,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.93,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.94,
+   "m": 0.0,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.94,
+   "m": 0.005,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.94,
+   "m": 0.01,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.94,
+   "m": 0.02,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.94,
+   "m": 0.03,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.94,
+   "m": 0.04,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  },
+  {
+   "t": 0.94,
+   "m": 0.05,
+   "in_card_total": 63,
+   "in_card_reach_judge": 0,
+   "in_card_reach_correct_card": 0,
+   "in_card_reach_WRONG_card": 0,
+   "off_topic_reach_judge": 0,
+   "near_miss_reach_judge": 0,
+   "near_miss_judge_burden": 0
+  }
+ ],
+ "n_cards": 21
+}

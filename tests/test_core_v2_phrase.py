@@ -316,7 +316,7 @@ def test_the_handler_passes_phrase_only_for_a_sender_on_the_phrase_list():
     import ast
     src = open(os.path.join(os.path.dirname(__file__), "..", "chike-whatsapp", "modal_whatsapp.py"), encoding="utf-8").read()
     assert "_phrase_on = bool(_v2_on and core.core_v2_enabled_for(_sh, settings.core_v2_phrase_senders))" in src, "v2 AND the sender's own list"
-    assert "run_v2.remote.aio(message, _raw_session, _phrase_on, None, False, _covers_on)" in src, "the phrase flag stays the third argument; the covers gate rides in the sixth (tests/test_covers_gate_wiring.py)"
+    assert "run_v2.remote.aio(message, _raw_session, _phrase_on, None, False, _covers_on, _cards_on)" in src, "the phrase flag stays the third argument; the covers gate rides in the sixth (tests/test_covers_gate_wiring.py); the card flag in the seventh (founder, 2026-12-04)"
     assert 'core_v2_phrase_senders=_core().parse_core_v2_senders(os.environ.get("CORE_V2_PHRASE_SENDERS"))' in src
     ast.parse(src)
     # the decision, as the handler computes it: on a list and in v2 -> True; in v2 only -> False; on the phrase list only (not v2) -> False

@@ -15,15 +15,16 @@ def _run_v2_calls(path):
             and "run_v2" in ast.unparse(n.func) and n.args]
 
 
-def test_the_harness_passes_the_same_six_positional_arguments_as_the_handler():
+def test_the_harness_passes_the_same_seven_positional_arguments_as_the_handler():
     h = _run_v2_calls(os.path.join(ROOT, "chike-whatsapp", "modal_whatsapp.py"))
     e = _run_v2_calls(os.path.join(ROOT, "eval", "conversation", "live_entry.py"))
     assert len(h) == 1 and len(e) == 1
     ha, ea = [ast.unparse(a) for a in h[0].args], [ast.unparse(a) for a in e[0].args]
-    assert len(ha) == len(ea) == 6
+    assert len(ha) == len(ea) == 7
     assert ha[:2] == ["message", "_raw_session"] and ea[:2] == ["message", "session"]
     assert ha[2:5] == ["_phrase_on", "None", "False"] and ea[2:5] == ["False", "None", "False"], "phrase off, no min score, select off"
     assert ha[5] == "_covers_on" and ea[5] == "covers_on()", "the covers gate must be passed, never left to the default"
+    assert ha[6] == "_cards_on" and ea[6] == "bool(cards)", "the card flag must be passed explicitly (founder, 2026-12-04); the harness default is OFF"
 
 
 def test_covers_is_on_by_default_and_off_only_for_an_explicit_off_value(monkeypatch):

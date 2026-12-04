@@ -1,0 +1,100 @@
+{"id": "cal_in_001", "q": "SDL ni asilimia ngapi ya mishahara?", "ok": ["card_001"], "kind": "in_card", "target": "card_001"}
+{"id": "cal_in_002", "q": "kiwango cha SDL kwa mwajiri ni kipi?", "ok": ["card_001"], "kind": "in_card", "target": "card_001"}
+{"id": "cal_in_003", "q": "nalipa ushuru wa kuendeleza ujuzi kiasi gani kwa mishahara yote?", "ok": ["card_001"], "kind": "in_card", "target": "card_001"}
+{"id": "cal_in_004", "q": "SDL inanihusu nikiwa na wafanyakazi wangapi?", "ok": ["card_002"], "kind": "in_card", "target": "card_002"}
+{"id": "cal_in_005", "q": "mwajiri mwenye wafanyakazi wachache anahitajika kulipa SDL?", "ok": ["card_002"], "kind": "in_card", "target": "card_002"}
+{"id": "cal_in_006", "q": "idadi ya wafanyakazi inayoanzisha SDL ni ipi?", "ok": ["card_002"], "kind": "in_card", "target": "card_002"}
+{"id": "cal_in_007", "q": "SDL inakatwa kwenye mshahara wa mfanyakazi?", "ok": ["card_003"], "kind": "in_card", "target": "card_003"}
+{"id": "cal_in_008", "q": "nani anawajibika kulipa SDL, mwajiri au mfanyakazi?", "ok": ["card_003"], "kind": "in_card", "target": "card_003"}
+{"id": "cal_in_009", "q": "naweza kumkata mfanyakazi wangu SDL?", "ok": ["card_003"], "kind": "in_card", "target": "card_003"}
+{"id": "cal_in_010", "q": "viwango vya PAYE ni vipi?", "ok": ["card_004"], "kind": "in_card", "target": "card_004"}
+{"id": "cal_in_011", "q": "PAYE inakatwa kwa asilimia ngapi kulingana na mshahara?", "ok": ["card_004"], "kind": "in_card", "target": "card_004"}
+{"id": "cal_in_012", "q": "madaraja ya kodi ya mshahara Tanzania ni yapi?", "ok": ["card_004"], "kind": "in_card", "target": "card_004"}
+{"id": "cal_in_013", "q": "kuna punguzo la kibinafsi kwenye PAYE?", "ok": ["card_005"], "kind": "in_card", "target": "card_005"}
+{"id": "cal_in_014", "q": "personal relief ya PAYE ni shilingi ngapi?", "ok": ["card_005"], "kind": "in_card", "target": "card_005"}
+{"id": "cal_in_015", "q": "mfanyakazi ana msamaha wowote wa kodi kabla ya PAYE kukatwa?", "ok": ["card_005"], "kind": "in_card", "target": "card_005"}
+{"id": "cal_in_016", "q": "PAYE inalipwa TRA lini?", "ok": ["card_006"], "kind": "in_card", "target": "card_006"}
+{"id": "cal_in_017", "q": "mwisho wa kuwasilisha PAYE ni siku ya ngapi?", "ok": ["card_006"], "kind": "in_card", "target": "card_006"}
+{"id": "cal_in_018", "q": "nilipe PAYE ya mwezi huu kabla ya tarehe gani?", "ok": ["card_006"], "kind": "in_card", "target": "card_006"}
+{"id": "cal_in_019", "q": "michango ya NSSF ni asilimia ngapi kwa jumla?", "ok": ["card_007"], "kind": "in_card", "target": "card_007"}
+{"id": "cal_in_020", "q": "NSSF inakatwa asilimia ngapi kutoka mshahara?", "ok": ["card_007"], "kind": "in_card", "target": "card_007"}
+{"id": "cal_in_021", "q": "kiwango cha NSSF kwa ujumla ni kipi?", "ok": ["card_007"], "kind": "in_card", "target": "card_007"}
+{"id": "cal_in_022", "q": "sehemu ya mwajiri ya NSSF ni asilimia ngapi?", "ok": ["card_008"], "kind": "in_card", "target": "card_008"}
+{"id": "cal_in_023", "q": "mwajiri anachangia NSSF kiasi gani peke yake?", "ok": ["card_008"], "kind": "in_card", "target": "card_008"}
+{"id": "cal_in_024", "q": "mimi kama mwajiri nalipa asilimia ngapi NSSF?", "ok": ["card_008"], "kind": "in_card", "target": "card_008"}
+{"id": "cal_in_025", "q": "NSSF inalipwa tarehe ngapi?", "ok": ["card_009"], "kind": "in_card", "target": "card_009"}
+{"id": "cal_in_026", "q": "mwisho wa kulipa michango ya NSSF ni lini?", "ok": ["card_009"], "kind": "in_card", "target": "card_009"}
+{"id": "cal_in_027", "q": "michango ya NSSF ya mwezi huu nilipe ndani ya muda gani?", "ok": ["card_009"], "kind": "in_card", "target": "card_009"}
+{"id": "cal_in_028", "q": "adhabu ya kuchelewa kulipa NSSF ni ipi?", "ok": ["card_010"], "kind": "in_card", "target": "card_010"}
+{"id": "cal_in_029", "q": "nikichelewesha michango ya NSSF natozwa kiasi gani?", "ok": ["card_010"], "kind": "in_card", "target": "card_010"}
+{"id": "cal_in_030", "q": "faini ya NSSF kwa mwezi ni asilimia ngapi?", "ok": ["card_010"], "kind": "in_card", "target": "card_010"}
+{"id": "cal_in_031", "q": "mwajiri mpya ajisajili WCF ndani ya siku ngapi?", "ok": ["card_012"], "kind": "in_card", "target": "card_012"}
+{"id": "cal_in_032", "q": "nimeajiri mfanyakazi wa kwanza, nijisajili WCF lini?", "ok": ["card_012"], "kind": "in_card", "target": "card_012"}
+{"id": "cal_in_033", "q": "usajili wa WCF unafanywa kwa fomu gani?", "ok": ["card_012"], "kind": "in_card", "target": "card_012"}
+{"id": "cal_in_034", "q": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi?", "ok": ["card_013"], "kind": "in_card", "target": "card_013"}
+{"id": "cal_in_035", "q": "ajali kazini inaripotiwa WCF baada ya siku ngapi?", "ok": ["card_013"], "kind": "in_card", "target": "card_013"}
+{"id": "cal_in_036", "q": "nimepata ajali ya kazi, nitoe taarifa kwa nani?", "ok": ["card_013"], "kind": "in_card", "target": "card_013"}
+{"id": "cal_in_037", "q": "likizo ya mwaka ni siku ngapi?", "ok": ["card_014"], "kind": "in_card", "target": "card_014"}
+{"id": "cal_in_038", "q": "mfanyakazi ana haki ya siku ngapi za likizo kwa mwaka?", "ok": ["card_014"], "kind": "in_card", "target": "card_014"}
+{"id": "cal_in_039", "q": "likizo ya kila mwaka kisheria ni muda gani?", "ok": ["card_014"], "kind": "in_card", "target": "card_014"}
+{"id": "cal_in_040", "q": "likizo ya uzazi ni siku ngapi?", "ok": ["card_015"], "kind": "in_card", "target": "card_015"}
+{"id": "cal_in_041", "q": "mama akijifungua ana likizo ya siku ngapi yenye malipo?", "ok": ["card_015"], "kind": "in_card", "target": "card_015"}
+{"id": "cal_in_042", "q": "nikizaa mapacha nina likizo ya siku ngapi?", "ok": ["card_015"], "kind": "in_card", "target": "card_015"}
+{"id": "cal_in_043", "q": "mtoto akizaliwa kabla ya wakati likizo ya uzazi inakuwaje?", "ok": ["card_016"], "kind": "in_card", "target": "card_016"}
+{"id": "cal_in_044", "q": "nimejifungua mtoto njiti, likizo yangu ni ya muda gani?", "ok": ["card_016"], "kind": "in_card", "target": "card_016"}
+{"id": "cal_in_045", "q": "likizo ya uzazi kwa mtoto aliyezaliwa mapema", "ok": ["card_016"], "kind": "in_card", "target": "card_016"}
+{"id": "cal_in_046", "q": "likizo ya baba ni siku ngapi?", "ok": ["card_017"], "kind": "in_card", "target": "card_017"}
+{"id": "cal_in_047", "q": "mke wangu amejifungua, nina siku ngapi za likizo?", "ok": ["card_017"], "kind": "in_card", "target": "card_017"}
+{"id": "cal_in_048", "q": "mfanyakazi akifiwa na mzazi ana siku ngapi za likizo yenye malipo?", "ok": ["card_017"], "kind": "in_card", "target": "card_017"}
+{"id": "cal_in_049", "q": "kima cha chini cha mshahara sekta binafsi kinatolewa na nini?", "ok": ["card_018"], "kind": "in_card", "target": "card_018"}
+{"id": "cal_in_050", "q": "GN 605A inaanza lini kutumika?", "ok": ["card_018"], "kind": "in_card", "target": "card_018"}
+{"id": "cal_in_051", "q": "mshahara wa chini kisheria mwaka 2026 unatokana na amri gani?", "ok": ["card_018"], "kind": "in_card", "target": "card_018"}
+{"id": "cal_in_052", "q": "mshahara wa chini wa dada wa kazi ni shilingi ngapi?", "ok": ["card_019"], "kind": "in_card", "target": "card_019"}
+{"id": "cal_in_053", "q": "house girl analipwa kima gani cha chini?", "ok": ["card_019"], "kind": "in_card", "target": "card_019"}
+{"id": "cal_in_054", "q": "mfanyakazi wa nyumbani asiyeishi kwa mwajiri mshahara wa chini ni upi?", "ok": ["card_019"], "kind": "in_card", "target": "card_019"}
+{"id": "cal_in_055", "q": "nipate TIN ndani ya siku ngapi?", "ok": ["card_020"], "kind": "in_card", "target": "card_020"}
+{"id": "cal_in_056", "q": "nimeanza kazi ya ajira, naomba TIN lini?", "ok": ["card_020"], "kind": "in_card", "target": "card_020"}
+{"id": "cal_in_057", "q": "namba ya mlipakodi naipataje?", "ok": ["card_020"], "kind": "in_card", "target": "card_020"}
+{"id": "cal_in_058", "q": "nisajili VAT nikifikia mauzo ya kiasi gani?", "ok": ["card_021"], "kind": "in_card", "target": "card_021"}
+{"id": "cal_in_059", "q": "kizingiti cha kusajiliwa VAT ni shilingi ngapi?", "ok": ["card_021"], "kind": "in_card", "target": "card_021"}
+{"id": "cal_in_060", "q": "mauzo gani yananilazimisha kusajili VAT?", "ok": ["card_021"], "kind": "in_card", "target": "card_021"}
+{"id": "cal_in_061", "q": "kiwango cha VAT ni asilimia ngapi?", "ok": ["card_022"], "kind": "in_card", "target": "card_022"}
+{"id": "cal_in_062", "q": "VAT ya asilimia 16 ilianza kutumika?", "ok": ["card_022"], "kind": "in_card", "target": "card_022"}
+{"id": "cal_in_063", "q": "naulizia VAT ni 18 au 16?", "ok": ["card_022"], "kind": "in_card", "target": "card_022"}
+{"id": "cal_nm_064", "q": "SDL inalipwa tarehe ngapi?", "ok": ["none"], "kind": "near_miss", "note": "no SDL-deadline card exists"}
+{"id": "cal_nm_065", "q": "adhabu ya kuchelewa kulipa SDL ni ipi?", "ok": ["none"], "kind": "near_miss", "note": "no SDL-penalty card"}
+{"id": "cal_nm_066", "q": "adhabu ya kuchelewa kulipa PAYE ni ipi?", "ok": ["none"], "kind": "near_miss", "note": "no PAYE-penalty card"}
+{"id": "cal_nm_067", "q": "PAYE inakatwa na nani, mwajiri au mfanyakazi?", "ok": ["none"], "kind": "near_miss", "note": "no PAYE-payer card"}
+{"id": "cal_nm_068", "q": "WCF ni asilimia ngapi?", "ok": ["none"], "kind": "near_miss", "note": "card_011 is a DRAFT"}
+{"id": "cal_nm_069", "q": "mwajiri analipa WCF tarehe ngapi?", "ok": ["none"], "kind": "near_miss", "note": "card_011 is a DRAFT"}
+{"id": "cal_nm_070", "q": "NSSF ya mfanyakazi ni asilimia ngapi?", "ok": ["none", "card_007"], "kind": "near_miss", "note": "employee share: only the total card states it"}
+{"id": "cal_nm_071", "q": "NSSF inalipwa kupitia benki gani?", "ok": ["none"], "kind": "near_miss", "note": "no payment-channel card"}
+{"id": "cal_nm_072", "q": "kiwango cha VAT kwa huduma za utalii ni kipi?", "ok": ["none"], "kind": "near_miss", "note": "no sector VAT card"}
+{"id": "cal_nm_073", "q": "VAT ya mauzo ya nje ni asilimia ngapi?", "ok": ["none"], "kind": "near_miss", "note": "no zero-rating card"}
+{"id": "cal_nm_074", "q": "VAT inalipwa lini?", "ok": ["none"], "kind": "near_miss", "note": "no VAT-deadline card"}
+{"id": "cal_nm_075", "q": "nikichelewa kuwasilisha VAT return natozwa nini?", "ok": ["none"], "kind": "near_miss", "note": "no VAT-penalty card"}
+{"id": "cal_nm_076", "q": "TIN ya kampuni naipata wapi?", "ok": ["none", "card_020"], "kind": "near_miss", "note": "company TIN: the card is about persons"}
+{"id": "cal_nm_077", "q": "likizo ya ugonjwa ni siku ngapi?", "ok": ["none"], "kind": "near_miss", "note": "no sick-leave card (batch 2)"}
+{"id": "cal_nm_078", "q": "likizo ya mwaka kwa mfanyakazi wa nyumbani ni siku ngapi?", "ok": ["none", "card_014"], "kind": "near_miss", "note": "domestic worker annual leave"}
+{"id": "cal_nm_079", "q": "kima cha chini cha mshahara sekta ya madini ni kiasi gani?", "ok": ["none"], "kind": "near_miss", "note": "the card names no sector figures"}
+{"id": "cal_nm_080", "q": "kima cha chini cha mshahara kwa walinzi ni kiasi gani?", "ok": ["none"], "kind": "near_miss", "note": "the card names no sector figures"}
+{"id": "cal_nm_081", "q": "mshahara wa chini wa mfanyakazi wa hoteli ni kiasi gani?", "ok": ["none"], "kind": "near_miss", "note": "the card names no sector figures"}
+{"id": "cal_nm_082", "q": "likizo ya uzazi kwa mama aliyeasili mtoto ni siku ngapi?", "ok": ["none", "card_015"], "kind": "near_miss", "note": "adoption is not in the card"}
+{"id": "cal_nm_083", "q": "naweza kupata likizo ya baba nikichukua baada ya mwezi mmoja?", "ok": ["none", "card_017"], "kind": "near_miss", "note": "the card says within 7 days"}
+{"id": "cal_nm_084", "q": "ajali kazini nani analipa gharama za matibabu?", "ok": ["none"], "kind": "near_miss", "note": "no medical-cost card"}
+{"id": "cal_nm_085", "q": "ugonjwa wa kazini unaripotiwa lini?", "ok": ["none"], "kind": "near_miss", "note": "no disease-reporting card"}
+{"id": "cal_nm_086", "q": "NSSF ni lazima kwa kila mwajiri?", "ok": ["none"], "kind": "near_miss", "note": "no applicability card"}
+{"id": "cal_nm_087", "q": "faini ya kuchelewa kulipa kodi ya mapato ya kampuni ni ipi?", "ok": ["none"], "kind": "near_miss", "note": "no corporate-tax card"}
+{"id": "cal_nm_088", "q": "nawezaje kuhesabu PAYE ya mshahara wa 800000?", "ok": ["none"], "kind": "near_miss", "note": "a computation (engine) question"}
+{"id": "cal_off_089", "q": "habari ya asubuhi", "ok": ["none"], "kind": "off_topic"}
+{"id": "cal_off_090", "q": "nitumie pesa kwa M-Pesa", "ok": ["none"], "kind": "off_topic"}
+{"id": "cal_off_091", "q": "bei ya sukari leo ni ngapi?", "ok": ["none"], "kind": "off_topic"}
+{"id": "cal_off_092", "q": "leseni ya biashara inaisha lini?", "ok": ["none"], "kind": "off_topic"}
+{"id": "cal_off_093", "q": "ada ya BRELA ni kiasi gani?", "ok": ["none"], "kind": "off_topic"}
+{"id": "cal_off_094", "q": "EFD ni lazima kwa kila biashara?", "ok": ["none"], "kind": "off_topic"}
+{"id": "cal_off_095", "q": "ushuru wa forodha wa gari ni kiasi gani?", "ok": ["none"], "kind": "off_topic"}
+{"id": "cal_off_096", "q": "mgeni anaweza kumiliki duka?", "ok": ["none"], "kind": "off_topic"}
+{"id": "cal_off_097", "q": "naomba msaada kuhusu wafanyakazi wangu", "ok": ["none"], "kind": "off_topic"}
+{"id": "cal_off_098", "q": "kodi ya majengo inalipwa lini?", "ok": ["none"], "kind": "off_topic"}
+{"id": "cal_off_099", "q": "nianzishe kampuni vipi?", "ok": ["none"], "kind": "off_topic"}
+{"id": "cal_off_100", "q": "nani ni rais wa Tanzania?", "ok": ["none"], "kind": "off_topic"}

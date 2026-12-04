@@ -261,7 +261,14 @@ def test_NOTHING_in_product_code_reads_the_answer_cards():
                     s = open(os.path.join(dp, f), encoding="utf-8", errors="ignore").read()
                     if "answer_cards" in s or re.search(r"batch_01(?:\.json|\.md|_texts|_approvals)", s):
                         hits.append((base, f))
-    assert not hits, f"product code references the answer cards before any approval is wired: {hits}"
+    # WIRED 2026-12-04 (founder approved the card-serving path; OFF unless CORE_V2_CARD_SENDERS lists a sender). Product code may carry exactly TWO references: the card module (its docstring names the
+    # exporter) and the GENERATED file it serves. It must NEVER read the SOURCE batch files (docs/answer_cards/...): the served file is what carries the approvals and pins, and a second reader of the
+    # drafts could serve an unapproved card.
+    allowed = {("chike", "cards.py"), ("chike", "cards_served.json")}
+    assert sorted(hits) == sorted(allowed) or set(hits) <= allowed, f"product code references the answer cards outside the card module and its generated file: {hits}"
+    for base, f in hits:
+        s = open(next(os.path.join(dp, f) for dp, _dn, fs in os.walk(os.path.join(ROOT, base)) if f in fs and "__pycache__" not in dp), encoding="utf-8", errors="ignore").read()
+        assert not re.search(r"batch_01(?:\.json|\.md|_texts|_approvals)", s), f"{f} reads the SOURCE batch files"
 
 
 def test_the_volatile_cards_are_marked_high_churn_so_they_get_an_R28_current_version_check():

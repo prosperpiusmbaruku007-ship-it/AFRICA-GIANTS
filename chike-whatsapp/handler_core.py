@@ -125,6 +125,9 @@ class Settings:
     # The sender HASHES whose fact-path answers are written by the v2 PHRASE step (Qwen, from retrieved facts only; chike/core_v2/phrase.py). A SEPARATE list from core_v2_senders on purpose (founder,
     # 2026-12-02: "for my TEST SENDER only"): broadening v2 must never broaden the phrase step. Same fail-closed parse; empty = nobody. A sender here but not in core_v2_senders gets NO phrase (v2 gates it).
     core_v2_phrase_senders: frozenset = frozenset()
+    # The sender HASHES whose fact-path answers may be served from an APPROVED ANSWER CARD (chike/core_v2/cards.py; founder, 2026-12-04). A SEPARATE list again: broadening v2 never broadens cards. Same fail-closed
+    # parse; EMPTY = nobody (the default). A sender here but not in core_v2_senders gets NO card (v2 gate first). Removing a sender from the list is the rollback (a Secret change, no code).
+    core_v2_card_senders: frozenset = frozenset()
 
     # A PROXY, not a measurement — neither Modal's response nor its Python API tells the
     # handler whether the container was cold. Warm p90 was 9.8s over 48 questions
