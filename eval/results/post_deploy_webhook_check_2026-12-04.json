@@ -1,16 +1,16 @@
 {
  "verdict": "PASS",
  "failures": [],
- "head": "e32ba4e",
+ "head": "99950c7",
  "sender_source": "latest_test_draft",
  "steps": [
   {
    "q": "nna wafanyakazi 9 sdl",
    "webhook_status": "ok",
-   "waited_s": 74,
+   "waited_s": 75,
    "row": {
-    "ts": "2026-12-04T15:04:54+00:00",
-    "build": "e32ba4e",
+    "ts": "2026-12-04T17:20:54+00:00",
+    "build": "99950c7",
     "kind": "question",
     "question": "nna wafanyakazi 9 sdl",
     "reply": "Hapana. SDL haihusiki: una wafanyakazi 9 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz).",
@@ -30,10 +30,12 @@
      "on": true,
      "covers_gate": true,
      "phrase_on": false,
+     "cards_on": false,
+     "card": null,
      "served_by": {
-      "inference": "e32ba4e",
-      "core": "e32ba4e",
-      "whatsapp": "e32ba4e"
+      "inference": "99950c7",
+      "core": "99950c7",
+      "whatsapp": "99950c7"
      },
      "fallback_to_v1": null,
      "policy": "complete",
@@ -47,10 +49,10 @@
   {
    "q": "nikiajiri wawili zaidi",
    "webhook_status": "ok",
-   "waited_s": 64,
+   "waited_s": 75,
    "row": {
-    "ts": "2026-12-04T15:06:04+00:00",
-    "build": "e32ba4e",
+    "ts": "2026-12-04T17:22:06+00:00",
+    "build": "99950c7",
     "kind": "question",
     "question": "nikiajiri wawili zaidi",
     "reply": "Ndiyo. Una wafanyakazi 11 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz).",
@@ -70,10 +72,12 @@
      "on": true,
      "covers_gate": true,
      "phrase_on": false,
+     "cards_on": false,
+     "card": null,
      "served_by": {
-      "inference": "e32ba4e",
+      "inference": "99950c7",
       "core": null,
-      "whatsapp": "e32ba4e"
+      "whatsapp": "99950c7"
      },
      "fallback_to_v1": null,
      "policy": "relative_update",
