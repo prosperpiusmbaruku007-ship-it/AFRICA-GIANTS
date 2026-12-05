@@ -707,8 +707,7 @@
     "effective_date": "2020-07-01",
     "status": "CONFIRMED",
     "verified_as_at": "2026-09-02",
-    "correction_note": "2026-12-06 R37 (advisor review, item 20): the served index row still states 'Apply within 7 days before expiry'. Row text change deferred to the next R15 regen (`_pending_fact_text_r15`).",
-    "_pending_fact_text_r15": "Kuongezewa muda wa siku 30 za pingamizi la kodi ni haki ya kisheria, si jambo la nadra: mwenye sababu za msingi anaweza kuomba, na Kamishna Mkuu akiridhika hutoa nyongeza (Sheria ya Usimamizi wa Kodi)."
+    "correction_note": "2026-12-06 R37 (advisor review, item 20): the served index row still states 'Apply within 7 days before expiry'. Row text applied by the 2026-12-05 R15 regen (row 31; Kaggle run of 458b2c9)."
   },
   "stamp_duty_property_transfer": {
     "fact": "Stamp duty on transfer/conveyance of land or buildings is TIERED: 0.5% on the first TZS 100,000 of consideration/market value, then 1% on the value in excess of TZS 100,000 (Stamp Duty Act, Cap.189, Schedule, Article 22(b) 'CONVEYANCE') -- NOT a flat 1%.",
@@ -851,8 +850,7 @@
     "effective_date": "2025-01-01",
     "status": "CORRECTED 2026-12-06 (R28): the 'may lack legal effect' claim had no primary source",
     "verified_as_at": "unknown",
-    "correction_note": "2026-12-06 R37 (advisor review of answer-statement batch 1, item 27): the served index row repeats the unsupported claim. The row text change is deferred to the next R15 regen (`_pending_fact_text_r15`) so check_rag_index_freshness stays FRESH.",
-    "_pending_fact_text_r15": "Kampuni iliyohamisha au kuhamishiwa hisa inapaswa kumjulisha Msajili wa BRELA ndani ya siku 28 tangu tarehe ya uhamisho, ikiambatanisha nakala ya cheti cha kibali cha kodi (Sheria ya Makampuni)."
+    "correction_note": "2026-12-06 R37 (advisor review of answer-statement batch 1, item 27): the served index row repeats the unsupported claim. The row text was applied by the 2026-12-05 R15 regen (row 39; Kaggle run of 458b2c9)."
   },
   "tmda_replaces_tfda": {
     "fact": "TMDA (Tanzania Medicines and Medical Devices Authority) is the current name — TFDA no longer exists",
@@ -948,8 +946,7 @@
     "verified_by": "R28 pass 2026-12-04: regulation 9(1) of GN 185/2016 read in the cached official PDF (assert_edition: GN No. 185 published 27/5/2016); the previous source string said the 30-day figure was 'stated elsewhere', which is not a source.",
     "effective_date": "2015-07-01",
     "status": "CONFIRMED",
-    "verified_as_at": "2026-12-04",
-    "_pending_fact_text_r15": "A new employer must register with WCF within 30 calendar days of recruiting their first employee, by submitting the particulars in Form WCR-1 to the Director General (Workers Compensation Regulations 2016, GN 185/2016, regulation 9(1))"
+    "verified_as_at": "2026-12-04"
   },
   "wcf_disease_reporting_deadline": {
     "fact": "Occupational disease reporting to WCF is a TWO-STAGE chain, not a flat 7-day deadline. Per the Workers Compensation Regulations, 2016 (GN 185/2016), Reg.16: the EMPLOYEE must notify the EMPLOYER within 14 working days of diagnosis (Reg.16(1)); the EMPLOYER must then notify WCF within 7 working days of RECEIVING that employee notice (Reg.16(2)) -- so the true worst-case window from diagnosis to WCF notification is up to 21 working days, NOT 7. Workplace death must be reported to WCF within 12 months (Reg.17(2)). Compensation claim must be filed within 12 months of accident or disease discovery (Reg.19(1)).",
@@ -1299,7 +1296,7 @@
   },
   "paye_bands_monthly_2025_26": {
     "fact": "PAYE monthly bands 2025/26: Band 1: 0-270,000=0%; Band 2: 270,001-520,000=8%; Band 3: 520,001-760,000=20%; Band 4: 760,001-1,000,000=25%; Band 5: above 1,000,000=30%. No personal relief of TZS 26,000 exists.",
-    "correct_value": "NIL / 8% / TZS 20,000 + 20% / TZS 68,000 + 25% / TZS 128,000 + 30% of the excess over the band floor (monthly; TRA 2025/26 guide s.4.0)",
+    "correct_value": "NIL / 8% / TZS 20,000 + 20% / TZS 68,000 + 25% / TZS 128,000 + 30% of the excess over the band floor (monthly; TRA 2025/26 guide s.4.0; rates in effect since 1 July 2021)",
     "wrong_patterns": [
       "band 2.*9%(?! ni kosa| is wrong)",
       "paye.*band 3.*22%",
@@ -1311,8 +1308,7 @@
     "verified_date": "2026-12-04",
     "status": "CONFIRMED",
     "verified_as_at": "2026-12-04",
-    "effective_date": "2021-07-01 (rates in effect since 1 July 2021 per TRA's 2025/26 guide; unchanged by Finance Act 2026, in operation 1 July 2026; TRA live page 2026-12-04)",
-    "_pending_fact_text_r15": "PAYE monthly bands for a RESIDENT individual (TRA 'Taxes and Duties at a Glance 2025/26', section 4.0, rates in effect since 1 July 2021): income up to TZS 270,000 = NIL; TZS 270,001 to 520,000 = 8% of the amount over TZS 270,000; TZS 520,001 to 760,000 = TZS 20,000 plus 20% of the amount over TZS 520,000; TZS 760,001 to 1,000,000 = TZS 68,000 plus 25% of the amount over TZS 760,000; above TZS 1,000,000 = TZS 128,000 plus 30% of the amount over TZS 1,000,000. No personal relief of TZS 26,000 exists."
+    "effective_date": "2021-07-01 (rates in effect since 1 July 2021 per TRA's 2025/26 guide; unchanged by Finance Act 2026, in operation 1 July 2026; TRA live page 2026-12-04)"
   },
   "vat_withholding_formula_correct": {
     "fact": "VAT withholding rate applies to the CONSIDERATION (invoice value exclusive of VAT), NOT the VAT amount. The standard 18% VAT is split between TRA and the supplier. Goods: 3% x consideration withheld, supplier receives 15% x consideration (3 + 15 = 18). Services: 6% x consideration withheld, supplier receives 12% x consideration (6 + 12 = 18). Example goods: TZS 5M invoice, VAT = TZS 900,000; withholding = 3% x 5,000,000 = TZS 150,000; supplier receives TZS 750,000 of the VAT. Example services: TZS 3M invoice, VAT = TZS 540,000; withholding = 6% x 3,000,000 = TZS 180,000; supplier receives TZS 360,000 of the VAT.",
@@ -3382,7 +3378,7 @@
     "fact": "Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
     "correct_value": "apply within 15 days of commencing the activity that makes you potentially liable to tax (employment, business or investment); one TIN per person; may be issued within 7 days",
     "primary_source": "Tax Administration Act Cap.438 R.E.2023 (tra.go.tz/images/uploads/acts/Tax_Administration_Act.pdf), s.22(1) AS SUBSTITUTED BY the Finance Act 2026 (No. 2 of 2026; s.2: in operation on 1 July 2026; tra.go.tz/images/uploads/acts/THE_FINANCE_ACT,_2026.pdf, cached), section 72: 'A person who becomes potentially liable to pay tax by reason of employment or carrying on a business or investment shall apply for Tax Identification Number within fifteen days from the date of commencing such activity'; s.22(2),(3),(4) and s.24(1),(3) of R.E.2023 are not amended by it.",
-    "verified_by": "Direct read of the primary text on 2026-11-13 (see primary_source); amending instruments checked: Finance Acts 2024 (No.6), 2025 (No.11) and 2026 (No.2) read in full for amendments to the cited sections: none changes them | R28 2026-12-04 (founder): CHANGED by Finance Act 2026 s.72. Read from the Act's own text: the 15 days are unchanged but the duty now covers a person liable by reason of EMPLOYMENT or INVESTMENT, not only one who starts a business. The `fact` text (and the served index row) still say business only until the R15 regen applies `_pending_fact_text_r15`.",
+    "verified_by": "Direct read of the primary text on 2026-11-13 (see primary_source); amending instruments checked: Finance Acts 2024 (No.6), 2025 (No.11) and 2026 (No.2) read in full for amendments to the cited sections: none changes them | R28 2026-12-04 (founder): CHANGED by Finance Act 2026 s.72. Read from the Act's own text: the 15 days are unchanged but the duty now covers a person liable by reason of EMPLOYMENT or INVESTMENT, not only one who starts a business. The `fact` text and the served index row (row 197) carry the employment/business/investment wording since the 2026-12-04 regen.",
     "status": "CONFIRMED",
     "verified_as_at": "2026-12-04",
     "coverage_batch": "2026-11-13 three-profile coverage (employer / trader / bookkeeper)",

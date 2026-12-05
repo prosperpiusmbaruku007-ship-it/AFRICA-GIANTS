@@ -168,7 +168,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 20. `objection_extension_statutory_right` (tax_administration) — **not approved**
 
-- **Fact (served index row):** objection extension statutory right: Extension of the 30-day objection period is a STATUTORY RIGHT — NOT very rare. Apply within 7 days before expiry.
+- **Fact (served index row):** Naweza kuomba kuongezewa muda wa pingamizi la kodi la siku 30? NDIYO, ni haki ya kisheria, si jambo la nadra: mwenye sababu za msingi anaomba, na Kamishna Mkuu akiridhika hutoa nyongeza (Sheria ya Usimamizi wa Kodi). Thibitisha na TRA.
 - **Swahili statement:** Mwenye sababu za msingi anaweza kuomba kuongezewa muda wa kuwasilisha pingamizi la siku 30; Kamishna Mkuu akiridhika na sababu hizo, hutoa nyongeza.
 - **Source:** Tax Administration Act Cap.438 R.E.2023, s.62(2)-(3): 'A person who has reasonable ground to warrant extension of time to file an objection... may apply for an extension of time. Where the Commissioner General is satisfied by the  | status: CONFIRMED | verified_by: yes
 - **Note:** R28 2026-12-06: the Act says a person with reasonable ground may apply and the Commissioner General, once satisfied, SHALL grant the extension. The '7 days before expiry' rule is NOT in the Act text (the locked fact's own verified_by already said so), so it is dropped. **The served index row still says 'Apply within 7 days before expiry': R37, queued in docs/r28_queue.md for the next R15 regen**
@@ -228,11 +228,11 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 27. `brela_share_transfer_legal_effect` (company_registration) — **not approved**
 
-- **Fact (served index row):** brela share transfer legal effect: Share transfer without BRELA notification MAY LACK LEGAL EFFECT AGAINST THIRD PARTIES — it is not absolutely void
+- **Fact (served index row):** Nikihamisha hisa za kampuni, nimjulishe BRELA lini? Kampuni iliyohamisha au kuhamishiwa hisa humjulisha Msajili wa BRELA ndani ya siku 28 tangu tarehe ya uhamisho, ikiambatanisha nakala ya cheti cha kibali cha kodi (tax clearance) (Sheria ya Makampuni). Thibitisha na BRELA.
 - **Swahili statement:** Kampuni iliyohamisha au kuhamishiwa hisa inapaswa kumjulisha Msajili wa BRELA ndani ya siku 28 tangu tarehe ya uhamisho, ikiambatanisha nakala ya cheti cha kibali cha kodi (tax clearance).
 - **Source:** Companies Act Cap.212 R.E.2023 s.86(1)-(2) (section inserted by Act No. 5 of 2021 s.32): 'A company which has transferred or transmitted its shares shall, within twenty-eight days from the date of transfer or transmission, notify  | status: CORRECTED 2026-12-06 (R28): the 'may lac | verified_by: yes
 - **Note:** R28 2026-12-06: Companies Act Cap.212 R.E.2023 (cached PDF, header read): a company which has transferred or transmitted its shares shall, within twenty-eight days, notify the Registrar; the notification is attached with a copy of a tax clearance certificate. **The earlier claim 'may lack legal effect against third parties' is NOT in this section and has no primary source: the locked fact's source was the BRELA homepage. R37: the served index row is queued in docs/r28_queue.md**
-- **Checks:** UNTRACED FIGURES 28
+- **Checks:** OK
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
@@ -354,4 +354,4 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** the fact's earlier 20th-of-month rule is NOT carried (history)
 - **Checks:** OK
 
-*Mechanical checks failing: 7 of 41. Approved: 29 of 41.*
+*Mechanical checks failing: 6 of 41. Approved: 29 of 41.*

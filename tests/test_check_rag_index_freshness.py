@@ -449,12 +449,10 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
     # THIRTY-THIRD FLIP (2026-11-24b), back to FRESH: the 224-row regen shipped (Kaggle run of fd451db, baseline ae0f09b..18f4f50, 224 facts, 95 guards PASS; fetched files verified IDENTICAL, rows and order, to the local build, differing from the previously served index at row 66 ONLY, the 219 unchanged embeddings equal within 2e-7: eval/results/regen_landing_verification_2026_11_24b.json) and was dual-committed. (Thirty-second flip, kept for provenance: PENDING, 224 built vs 220 served.)
     # THIRTY-FIFTH FLIP (2026-12-04), back to FRESH: the TIN regen shipped (Kaggle run of e32ba4e, 224 facts, 12 payload gates, 223/224 self-retrieve with the one known miss [188]; fetched files verified IDENTICAL, rows and order, to the local build, differing from the previously served index at row 197 ONLY, the 223 unchanged embeddings equal within 6e-7: eval/results/regen_landing_verification_tin_2026_12_04.json) and was dual-committed. (Thirty-fourth flip, kept for provenance: PENDING, row 197 only.)
     # THIRTY-SIXTH FLIP (2026-12-05), back to PENDING: FOUR served rows differ in place, 31 / 39 / 45 / 64 (objection_extension_statutory_right, brela_share_transfer_legal_effect, wcf_new_employer_registration, paye_bands_monthly_2025_26: served text carried a claim the primary text does not support, or stated the bands in a form that reads as flat rates); nothing else differs and no row is added (224 -> 224). Flip back to FRESH when the regen lands.
-    assert ok is False, (
-        f"the live repo reports FRESH: the 2026-12-05 four-row regen has landed. Flip back to `ok is True` and re-assert rows 31, 39, 45, 64: {report}")
-    assert report["content_matches"] is False, report
+    # THIRTY-SEVENTH FLIP (2026-12-05), back to FRESH: the four-row regen shipped (Kaggle run of 458b2c9, 224 facts, 16 payload gates, 99 guards PASS, 223/224 self-retrieve with the one known miss [188]; fetched files verified IDENTICAL, rows and order, to the local build, differing from the previously served index at rows 31, 39, 45, 64 ONLY, the 220 unchanged embeddings equal within 1e-6: eval/results/regen_landing_verification_2026_12_05.json) and was dual-committed. (Thirty-sixth flip, kept for provenance: PENDING, rows 31 / 39 / 45 / 64.)
+    assert ok is True, f"the live repo no longer reports FRESH after the 2026-12-05 four-row regen: {report}"
+    assert report["content_matches"] is True, report
     assert report["content_build_error"] is None, report
-    for _d in ("kaggle/rag_facts_text.json", "chike-inference/rag_facts_text.json"):
-        assert [r["index"] for r in report["diverging"][_d]["rows"]] == [31, 39, 45, 64], (_d, report["diverging"][_d]["reason"])
     for _d in ("kaggle", "chike-inference"):
         with open(os.path.join(REPO, _d, "rag_facts_text.json"), encoding="utf-8") as _fh:
             _srv = json.load(_fh)
@@ -531,15 +529,13 @@ def test_content_limb_passes_on_the_real_built_texts():
     ok, rep = check(repo_dir=REPO, content_fn=lambda: (REAL_TEXTS, None))
     # THIRTY-THIRD FLIP (2026-11-24b), back to FRESH -- the 224-row regen shipped (Kaggle run of fd451db; fetched files verified IDENTICAL to build_fact_texts(); row 66 differs from the previously served index and 220-223 are appended; unchanged embeddings equal within 2e-7). 224 rows, REAL == SERVED. (Thirty-second flip, kept for provenance: PENDING, 224 built vs 220 served.)
     # THIRTY-FIFTH FLIP (2026-12-04), back to FRESH -- the TIN regen shipped (Kaggle run of e32ba4e; fetched files verified IDENTICAL to build_fact_texts(); row 197 differs from the previously served index, nothing else). REAL == SERVED. (Thirty-fourth flip, kept for provenance: PENDING, row 197 only.)
-    # THIRTY-SIXTH FLIP (2026-12-05), back to PENDING: rows 31, 39, 45, 64 are built with the primary-source wording and served with the old; nothing else differs.
-    assert ok is False, (
-        f"the real builder's output now matches the served index: the 2026-12-05 four-row regen has landed. Flip back to `ok is True`, REAL == SERVED, and re-assert rows 31, 39, 45, 64: {rep}")
-    assert rep["content_matches"] is False
+    # THIRTY-SEVENTH FLIP (2026-12-05), back to FRESH -- the four-row regen shipped (Kaggle run of 458b2c9; fetched files verified IDENTICAL to build_fact_texts(); rows 31, 39, 45, 64 differ from the previously served index, nothing else). REAL == SERVED. (Thirty-sixth flip, kept for provenance: PENDING, rows 31 / 39 / 45 / 64.)
+    assert ok is True, f"the real builder's output no longer matches the served index: {rep}"
+    assert rep["content_matches"] is True
     assert len(REAL_TEXTS) == 224 and len(SERVED_TEXTS) == 224
-    _moved = [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]]
-    assert _moved == [31, 39, 45, 64], _moved
-    assert "haki ya kisheria" in REAL_TEXTS[31] and "siku 28" in REAL_TEXTS[39] and "WCR-1" in REAL_TEXTS[45] and "KIASI KINACHOZIDI" in REAL_TEXTS[64]
-    assert "Apply within 7 days before expiry" in SERVED_TEXTS[31] and "MAY LACK LEGAL EFFECT" in SERVED_TEXTS[39] and "Band 2:" in SERVED_TEXTS[64]
+    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == []
+    assert "haki ya kisheria" in SERVED_TEXTS[31] and "siku 28" in SERVED_TEXTS[39] and "WCR-1" in SERVED_TEXTS[45] and "KIASI KINACHOZIDI" in SERVED_TEXTS[64]
+    assert "Apply within 7 days before expiry" not in SERVED_TEXTS[31] and "MAY LACK LEGAL EFFECT" not in SERVED_TEXTS[39] and "Band 2:" not in SERVED_TEXTS[64]
     assert "Anayeanza biashara aombe" not in SERVED_TEXTS[197] and "kwa sababu ya ajira, kufanya biashara au uwekezaji" in SERVED_TEXTS[197]
     assert "cash" not in SERVED_TEXTS[66].lower() and "0.5% of earnings (basic salary and fixed monthly allowances), paid monthly" in SERVED_TEXTS[66]
     assert SERVED_TEXTS[220].startswith("Dawa zinatozwa VAT: zero-rated au msamaha?") and "MSAMAHA, si zero-rated" in SERVED_TEXTS[220]

@@ -1,0 +1,15 @@
+{
+  "landed": "2026-12-05",
+  "kaggle_run_of": "458b2c9 (EXPECTED_HEAD ancestor check)",
+  "hf_repo": "prospAprospA007/africa-giants-dataset",
+  "rows": 224,
+  "embedding_shape": [224, 768],
+  "text_equals_build_fact_texts": true,
+  "rows_differing_from_previously_served_index_text": [31, 39, 45, 64],
+  "rows_differing_from_previously_served_index_embeddings": [31, 39, 45, 64],
+  "kaggle_log": {"self_retrieve": "223/224 (known miss [188])", "payload_gates": 16, "guards_pass": 99, "correction_sync": "CLEAN", "exit_code": 0},
+  "dual_commit": ["chike-inference/rag_embeddings.npy", "chike-inference/rag_facts_text.json", "kaggle/rag_embeddings.npy", "kaggle/rag_facts_text.json"],
+  "freshness_test_flip": "thirty-seventh, back to FRESH",
+  "pending_fields_removed": ["objection_extension_statutory_right", "brela_share_transfer_legal_effect", "wcf_new_employer_registration", "paye_bands_monthly_2025_26"],
+  "not_deployed": "production chike-inference still serves the previous index until the R16 window"
+}
