@@ -73,7 +73,7 @@ if [ $SCAN -ne 0 ]; then
     exit 1
 fi
 
-echo "[pre-push] offline suite (this takes ~90s (78-86s measured 2026-11-11, once truly offline)) ..."
+echo "[pre-push] offline suite (this takes ~8 minutes (472 s measured 2026-12-05, 6993 tests; peak memory ~950 MB; was 78-86 s on 2026-11-11 when the suite was smaller) - close Chrome first) ..."
 # NO PIPE. The exit status of pytest is read directly; nothing consumes it.
 # UNBUFFERED: a run killed by a caller timeout used to leave a 0-byte log (block-buffered), hiding which test was running.
 PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8 PYTHONUTF8=1 python -m pytest "$REPO/tests" -q > "$LOG_DIR/pytest.txt" 2>&1

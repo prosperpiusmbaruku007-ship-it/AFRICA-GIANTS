@@ -1,0 +1,1397 @@
+{
+ "tests/test_2c_switches_removed.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 2.6
+ },
+ "tests/test_a2_levy_cues.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.1
+ },
+ "tests/test_ack_reply_race.py": {
+  "rc": 0,
+  "peak_mb": 120,
+  "seconds": 17.7
+ },
+ "tests/test_ack_session_and_blank.py": {
+  "rc": 0,
+  "peak_mb": 55,
+  "seconds": 2.7
+ },
+ "tests/test_act_section_xii_patterns.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.9
+ },
+ "tests/test_all_paths_guards_2026_12_03.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 2.7
+ },
+ "tests/test_anchor_provenance.py": {
+  "rc": 0,
+  "peak_mb": 47,
+  "seconds": 3.1
+ },
+ "tests/test_answer_cards.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 3.1
+ },
+ "tests/test_answer_path_log_2026_11_25.py": {
+  "rc": 0,
+  "peak_mb": 64,
+  "seconds": 2.5
+ },
+ "tests/test_applicability_routing.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.7
+ },
+ "tests/test_applied_proposed_repairs.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 3.6
+ },
+ "tests/test_archive_core.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.8
+ },
+ "tests/test_archiver_wiring.py": {
+  "rc": 0,
+  "peak_mb": 87,
+  "seconds": 4.3
+ },
+ "tests/test_atomic_artifacts.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 9.3
+ },
+ "tests/test_authority_repair.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.8
+ },
+ "tests/test_autosend_wrong_topic.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 2.0
+ },
+ "tests/test_backup_dicts_local.py": {
+  "rc": 0,
+  "peak_mb": 47,
+  "seconds": 1.9
+ },
+ "tests/test_batch3_2026_11_17.py": {
+  "rc": 0,
+  "peak_mb": 53,
+  "seconds": 14.0
+ },
+ "tests/test_batch3_2026_11_25.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.5
+ },
+ "tests/test_bootstrap_verified_as_at_classify.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.6
+ },
+ "tests/test_bound_premise.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.6
+ },
+ "tests/test_bridge_forward.py": {
+  "rc": 0,
+  "peak_mb": 123,
+  "seconds": 9.0
+ },
+ "tests/test_bridge_inbound.py": {
+  "rc": 0,
+  "peak_mb": 116,
+  "seconds": 3.7
+ },
+ "tests/test_bridge_lease.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.6
+ },
+ "tests/test_bridge_pacing.py": {
+  "rc": 0,
+  "peak_mb": 115,
+  "seconds": 3.2
+ },
+ "tests/test_bridge_watch.py": {
+  "rc": 0,
+  "peak_mb": 81,
+  "seconds": 6.7
+ },
+ "tests/test_bridge_waversion.py": {
+  "rc": 0,
+  "peak_mb": 118,
+  "seconds": 13.4
+ },
+ "tests/test_card_evidence.py": {
+  "rc": 0,
+  "peak_mb": 81,
+  "seconds": 4.2
+ },
+ "tests/test_chat_safe_links.py": {
+  "rc": 0,
+  "peak_mb": 93,
+  "seconds": 3.7
+ },
+ "tests/test_check_correction_sync.py": {
+  "rc": 0,
+  "peak_mb": 46,
+  "seconds": 2.1
+ },
+ "tests/test_check_rag_index_freshness.py": {
+  "rc": 0,
+  "peak_mb": 54,
+  "seconds": 8.1
+ },
+ "tests/test_clarification.py": {
+  "rc": 0,
+  "peak_mb": 48,
+  "seconds": 2.9
+ },
+ "tests/test_clarification_copy.py": {
+  "rc": 0,
+  "peak_mb": 48,
+  "seconds": 2.5
+ },
+ "tests/test_clarification_slot.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 3.2
+ },
+ "tests/test_classification.py": {
+  "rc": 0,
+  "peak_mb": 63,
+  "seconds": 3.2
+ },
+ "tests/test_cleaning.py": {
+  "rc": 0,
+  "peak_mb": 44,
+  "seconds": 2.1
+ },
+ "tests/test_collection_floor_and_empty_files.py": {
+  "rc": 0,
+  "peak_mb": 233,
+  "seconds": 12.1
+ },
+ "tests/test_concord_closure.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.2
+ },
+ "tests/test_constant_guards.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 2.8
+ },
+ "tests/test_container_cap.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 2.1
+ },
+ "tests/test_container_path_guards.py": {
+  "rc": 0,
+  "peak_mb": 54,
+  "seconds": 3.0
+ },
+ "tests/test_control_hold_expiry.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.8
+ },
+ "tests/test_core_app_classes.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.6
+ },
+ "tests/test_core_decoding_is_greedy.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.6
+ },
+ "tests/test_core_snapshot.py": {
+  "rc": 0,
+  "peak_mb": 47,
+  "seconds": 2.0
+ },
+ "tests/test_core_v2.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 2.7
+ },
+ "tests/test_core_v2_ask_type.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_core_v2_bare_fragment.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 3.0
+ },
+ "tests/test_core_v2_cards.py": {
+  "rc": 0,
+  "peak_mb": 61,
+  "seconds": 4.6
+ },
+ "tests/test_core_v2_covers_gate.py": {
+  "rc": 0,
+  "peak_mb": 52,
+  "seconds": 4.8
+ },
+ "tests/test_core_v2_frame_v2.py": {
+  "rc": 0,
+  "peak_mb": 52,
+  "seconds": 3.2
+ },
+ "tests/test_core_v2_health.py": {
+  "rc": 0,
+  "peak_mb": 53,
+  "seconds": 2.3
+ },
+ "tests/test_core_v2_memory_answer.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 2.6
+ },
+ "tests/test_core_v2_menu.py": {
+  "rc": 0,
+  "peak_mb": 53,
+  "seconds": 4.2
+ },
+ "tests/test_core_v2_meta.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 2.4
+ },
+ "tests/test_core_v2_oos_gate.py": {
+  "rc": 0,
+  "peak_mb": 52,
+  "seconds": 3.5
+ },
+ "tests/test_core_v2_oos_topics.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.0
+ },
+ "tests/test_core_v2_phrase.py": {
+  "rc": 0,
+  "peak_mb": 65,
+  "seconds": 2.8
+ },
+ "tests/test_core_v2_recovery.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 3.1
+ },
+ "tests/test_core_v2_recovery2.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 3.2
+ },
+ "tests/test_core_v2_relative.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 4.1
+ },
+ "tests/test_core_v2_rewrite.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 3.1
+ },
+ "tests/test_core_v2_select.py": {
+  "rc": 0,
+  "peak_mb": 52,
+  "seconds": 2.6
+ },
+ "tests/test_core_v2_wiring.py": {
+  "rc": 0,
+  "peak_mb": 55,
+  "seconds": 2.6
+ },
+ "tests/test_corporate_gate_widening.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.3
+ },
+ "tests/test_corporate_sector_extraction.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.9
+ },
+ "tests/test_corporate_tax_routing.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.0
+ },
+ "tests/test_corpus_gates_wired.py": {
+  "rc": 0,
+  "peak_mb": 69,
+  "seconds": 14.7
+ },
+ "tests/test_coverage_gate.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_covers_gate_wiring.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 2.7
+ },
+ "tests/test_d15_constant_guards.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_d16_followup_guards.py": {
+  "rc": 0,
+  "peak_mb": 52,
+  "seconds": 3.2
+ },
+ "tests/test_d17_batch.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 2.7
+ },
+ "tests/test_d18_batch.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 2.6
+ },
+ "tests/test_d19_batch.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.5
+ },
+ "tests/test_d20_brela_annual_return.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 2.4
+ },
+ "tests/test_d20_vat_pair.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.5
+ },
+ "tests/test_d22_vat_withholding_start.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 3.1
+ },
+ "tests/test_d23_batch.py": {
+  "rc": 0,
+  "peak_mb": 52,
+  "seconds": 2.6
+ },
+ "tests/test_d24_batch.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.5
+ },
+ "tests/test_d25_batch.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.7
+ },
+ "tests/test_d25b_sdl_compute.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.7
+ },
+ "tests/test_d27_d28_scope_claims.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_d32_detector_2026_11_24.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_daily_limit.py": {
+  "rc": 0,
+  "peak_mb": 83,
+  "seconds": 6.2
+ },
+ "tests/test_decimal_separators.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 3.0
+ },
+ "tests/test_decomposition.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.6
+ },
+ "tests/test_decomposition_na_je.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.7
+ },
+ "tests/test_deploy_tunables.py": {
+  "rc": 0,
+  "peak_mb": 94,
+  "seconds": 11.4
+ },
+ "tests/test_digest_after_60_min.py": {
+  "rc": 0,
+  "peak_mb": 74,
+  "seconds": 6.0
+ },
+ "tests/test_director_fees_2026_11_25.py": {
+  "rc": 0,
+  "peak_mb": 73,
+  "seconds": 9.3
+ },
+ "tests/test_disclosure.py": {
+  "rc": 0,
+  "peak_mb": 77,
+  "seconds": 5.5
+ },
+ "tests/test_dryrun_guard_parse_2026_11_24.py": {
+  "rc": 0,
+  "peak_mb": 46,
+  "seconds": 1.9
+ },
+ "tests/test_dse_public_float.py": {
+  "rc": 0,
+  "peak_mb": 57,
+  "seconds": 7.2
+ },
+ "tests/test_employment_type_markers.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.3
+ },
+ "tests/test_empty_reply_specimens.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_engine_only_answers.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 2.6
+ },
+ "tests/test_eval_gate.py": {
+  "rc": 0,
+  "peak_mb": 403,
+  "seconds": 19.4
+ },
+ "tests/test_evidence_guard.py": {
+  "rc": 0,
+  "peak_mb": 87,
+  "seconds": 4.5
+ },
+ "tests/test_extraction.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.6
+ },
+ "tests/test_extraction_tiers12.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 2.0
+ },
+ "tests/test_fact_group_consolidation.py": {
+  "rc": 0,
+  "peak_mb": 48,
+  "seconds": 2.3
+ },
+ "tests/test_facts_index_sync.py": {
+  "rc": 0,
+  "peak_mb": 46,
+  "seconds": 2.2
+ },
+ "tests/test_fee_band_copy.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.7
+ },
+ "tests/test_fee_band_guard.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 2.8
+ },
+ "tests/test_fidelity.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.5
+ },
+ "tests/test_fidelity_assertion_widening.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.0
+ },
+ "tests/test_fidelity_conclusion.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.9
+ },
+ "tests/test_fidelity_cross_levy.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.7
+ },
+ "tests/test_fidelity_denial.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.9
+ },
+ "tests/test_fidelity_party_total.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.9
+ },
+ "tests/test_finance_act_freshness.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.8
+ },
+ "tests/test_find_revisitable_hedges.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.6
+ },
+ "tests/test_first_contact.py": {
+  "rc": 0,
+  "peak_mb": 86,
+  "seconds": 6.6
+ },
+ "tests/test_fix_a_first_person_deduction_2026_11_26.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_fixed_statements.py": {
+  "rc": 0,
+  "peak_mb": 52,
+  "seconds": 3.2
+ },
+ "tests/test_fixed_statements_coverage_batch.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 2.6
+ },
+ "tests/test_fixed_statements_followup.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 2.9
+ },
+ "tests/test_followup_2026_11_24.py": {
+  "rc": 0,
+  "peak_mb": 56,
+  "seconds": 3.2
+ },
+ "tests/test_fractions.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_fragment_merge_2026_11_24.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_futa.py": {
+  "rc": 0,
+  "peak_mb": 90,
+  "seconds": 5.0
+ },
+ "tests/test_futa_check.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.7
+ },
+ "tests/test_futa_identity_forms.py": {
+  "rc": 0,
+  "peak_mb": 89,
+  "seconds": 5.8
+ },
+ "tests/test_futa_scale.py": {
+  "rc": 0,
+  "peak_mb": 90,
+  "seconds": 7.1
+ },
+ "tests/test_future_year_rate.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 2.4
+ },
+ "tests/test_gate2_prelim.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.1
+ },
+ "tests/test_gate_production_package.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 2.2
+ },
+ "tests/test_generation_cleanup.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_group_payroll.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_headcount_contradiction.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.9
+ },
+ "tests/test_headcount_extraction.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.5
+ },
+ "tests/test_healthcheck_ping.py": {
+  "rc": 0,
+  "peak_mb": 85,
+  "seconds": 3.7
+ },
+ "tests/test_held_ack.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_heldout_set_template.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.1
+ },
+ "tests/test_holding_authority.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_holdout_frozen.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.0
+ },
+ "tests/test_holdout_v2_frozen.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.2
+ },
+ "tests/test_inbound_invariant.py": {
+  "rc": 0,
+  "peak_mb": 52,
+  "seconds": 2.3
+ },
+ "tests/test_inbound_warm.py": {
+  "rc": 0,
+  "peak_mb": 82,
+  "seconds": 3.6
+ },
+ "tests/test_inference_health_endpoint.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_instant_clarification.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 2.5
+ },
+ "tests/test_instruction_dataset.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.9
+ },
+ "tests/test_judge.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.7
+ },
+ "tests/test_kaggle_import_safety.py": {
+  "rc": 0,
+  "peak_mb": 48,
+  "seconds": 5.8
+ },
+ "tests/test_latency_report.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.9
+ },
+ "tests/test_ledger_prune.py": {
+  "rc": 0,
+  "peak_mb": 80,
+  "seconds": 4.1
+ },
+ "tests/test_levy_renderer_split.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_levy_threshold_statement.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 3.6
+ },
+ "tests/test_link_failures.py": {
+  "rc": 0,
+  "peak_mb": 72,
+  "seconds": 3.4
+ },
+ "tests/test_link_token.py": {
+  "rc": 0,
+  "peak_mb": 80,
+  "seconds": 5.3
+ },
+ "tests/test_live_entry_matches_handler.py": {
+  "rc": 0,
+  "peak_mb": 45,
+  "seconds": 1.7
+ },
+ "tests/test_local_levy_guard.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.9
+ },
+ "tests/test_locality_2026_12_02.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.5
+ },
+ "tests/test_locked_facts_finance_act_freshness.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 2.0
+ },
+ "tests/test_locked_facts_polarity.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 3.7
+ },
+ "tests/test_measure_2c_decision.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 2.2
+ },
+ "tests/test_measure_fact_reach.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.8
+ },
+ "tests/test_medicines_guards_2026_11_25.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_minimum_wage.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 2.2
+ },
+ "tests/test_mirror_premise_sweep.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_modal_index_contract.py": {
+  "rc": 0,
+  "peak_mb": 48,
+  "seconds": 2.1
+ },
+ "tests/test_model_abstraction.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.6
+ },
+ "tests/test_model_canary.py": {
+  "rc": 0,
+  "peak_mb": 72,
+  "seconds": 3.5
+ },
+ "tests/test_negated_premise_template.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.0
+ },
+ "tests/test_nhif_figure_guard.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_no_control_characters_in_source.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 3.2
+ },
+ "tests/test_no_real_phone_numbers.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.5
+ },
+ "tests/test_no_section_numbers_in_answer_text.py": {
+  "rc": 0,
+  "peak_mb": 48,
+  "seconds": 2.5
+ },
+ "tests/test_no_token_prefix_in_run_logs.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.8
+ },
+ "tests/test_not_yet_covered.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 3.0
+ },
+ "tests/test_offline_guard.py": {
+  "rc": 0,
+  "peak_mb": 122,
+  "seconds": 15.1
+ },
+ "tests/test_onboarding_link.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.8
+ },
+ "tests/test_ooc_excise_nhif.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 2.1
+ },
+ "tests/test_ooc_phrase_narrowing.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_opt_out.py": {
+  "rc": 0,
+  "peak_mb": 57,
+  "seconds": 2.5
+ },
+ "tests/test_optionality_premise.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.9
+ },
+ "tests/test_orchestrator.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.5
+ },
+ "tests/test_orthographic_variants.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.9
+ },
+ "tests/test_outbox.py": {
+  "rc": 0,
+  "peak_mb": 77,
+  "seconds": 4.0
+ },
+ "tests/test_output_shape.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.6
+ },
+ "tests/test_parser_number_first.py": {
+  "rc": 0,
+  "peak_mb": 48,
+  "seconds": 2.5
+ },
+ "tests/test_payload_gates_2026_12_05.py": {
+  "rc": 0,
+  "peak_mb": 46,
+  "seconds": 2.1
+ },
+ "tests/test_payload_gates_shared.py": {
+  "rc": 0,
+  "peak_mb": 46,
+  "seconds": 2.5
+ },
+ "tests/test_phrase_measure_harness.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 3.9
+ },
+ "tests/test_ping_label.py": {
+  "rc": 0,
+  "peak_mb": 79,
+  "seconds": 4.5
+ },
+ "tests/test_pipeline_v15.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 3.0
+ },
+ "tests/test_post_deploy_warm.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_post_deploy_webhook_check.py": {
+  "rc": 0,
+  "peak_mb": 55,
+  "seconds": 2.3
+ },
+ "tests/test_preflight_deploy.py": {
+  "rc": 0,
+  "peak_mb": 71,
+  "seconds": 6.4
+ },
+ "tests/test_preflight_ram.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.6
+ },
+ "tests/test_premise_resolution.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.5
+ },
+ "tests/test_presumptive.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 2.7
+ },
+ "tests/test_presumptive_income_cue.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.9
+ },
+ "tests/test_prewarm.py": {
+  "rc": 0,
+  "peak_mb": 92,
+  "seconds": 4.6
+ },
+ "tests/test_prewarm_cost_2026_12_04.py": {
+  "rc": 0,
+  "peak_mb": 98,
+  "seconds": 4.7
+ },
+ "tests/test_probe_provenance_required.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.7
+ },
+ "tests/test_profile_routing.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.9
+ },
+ "tests/test_prohibition_flag.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.0
+ },
+ "tests/test_prompting.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 2.1
+ },
+ "tests/test_provenance_audit_v2_guards.py": {
+  "rc": 0,
+  "peak_mb": 45,
+  "seconds": 2.0
+ },
+ "tests/test_push_gate.py": {
+  "rc": 0,
+  "peak_mb": 53,
+  "seconds": 2.3
+ },
+ "tests/test_push_parallel.py": {
+  "rc": 0,
+  "peak_mb": 84,
+  "seconds": 5.5
+ },
+ "tests/test_quarantine_reach.py": {
+  "rc": 0,
+  "peak_mb": 56,
+  "seconds": 2.4
+ },
+ "tests/test_qwen17_builder.py": {
+  "rc": 0,
+  "peak_mb": 63,
+  "seconds": 5.1
+ },
+ "tests/test_qwen17_teacher.py": {
+  "rc": 0,
+  "peak_mb": 78,
+  "seconds": 3.7
+ },
+ "tests/test_qwen17_topics.py": {
+  "rc": 0,
+  "peak_mb": 46,
+  "seconds": 2.1
+ },
+ "tests/test_r1_r2_route_recall_2026_11_26.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_rag.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.8
+ },
+ "tests/test_rate_guard.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 3.3
+ },
+ "tests/test_rate_period_patterns.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.5
+ },
+ "tests/test_regen_blocker_wording_2026_11_25.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.7
+ },
+ "tests/test_regen_known_failing_type.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.9
+ },
+ "tests/test_registration_thresholds.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.5
+ },
+ "tests/test_registry.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.6
+ },
+ "tests/test_reminder_storm.py": {
+  "rc": 0,
+  "peak_mb": 77,
+  "seconds": 14.0
+ },
+ "tests/test_rent_wht.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.4
+ },
+ "tests/test_rent_wht_amount_line.py": {
+  "rc": 0,
+  "peak_mb": 76,
+  "seconds": 6.0
+ },
+ "tests/test_reply_approve.py": {
+  "rc": 0,
+  "peak_mb": 111,
+  "seconds": 6.4
+ },
+ "tests/test_residency_2026_11_25.py": {
+  "rc": 0,
+  "peak_mb": 74,
+  "seconds": 16.3
+ },
+ "tests/test_residency_clarification.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.5
+ },
+ "tests/test_retrain_precondition_and_overremoval.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 2.5
+ },
+ "tests/test_retrieval.py": {
+  "rc": 0,
+  "peak_mb": 45,
+  "seconds": 2.6
+ },
+ "tests/test_review_resilience.py": {
+  "rc": 0,
+  "peak_mb": 66,
+  "seconds": 4.9
+ },
+ "tests/test_review_roster.py": {
+  "rc": 0,
+  "peak_mb": 86,
+  "seconds": 4.6
+ },
+ "tests/test_review_timeout.py": {
+  "rc": 0,
+  "peak_mb": 125,
+  "seconds": 7.6
+ },
+ "tests/test_route_and_delivery.py": {
+  "rc": 0,
+  "peak_mb": 81,
+  "seconds": 4.8
+ },
+ "tests/test_route_report_cli.py": {
+  "rc": 0,
+  "peak_mb": 45,
+  "seconds": 2.1
+ },
+ "tests/test_routing.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.1
+ },
+ "tests/test_routing_bare_applicability.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 3.2
+ },
+ "tests/test_routing_gap_ab.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.1
+ },
+ "tests/test_routing_ngapi.py": {
+  "rc": 0,
+  "peak_mb": 48,
+  "seconds": 2.8
+ },
+ "tests/test_rules_engine_applicability.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_rules_engine_nssf_party.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_rules_engine_paye_resident.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_scale_ceilings.py": {
+  "rc": 0,
+  "peak_mb": 93,
+  "seconds": 7.8
+ },
+ "tests/test_scaledown_window_2026_11_26.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.6
+ },
+ "tests/test_schemas.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 2.7
+ },
+ "tests/test_scoring_number_idiom.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.7
+ },
+ "tests/test_sdl_below_threshold_rate.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 1.8
+ },
+ "tests/test_sdl_exemptions_route.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 3.0
+ },
+ "tests/test_sdl_payer_route.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 3.0
+ },
+ "tests/test_sdl_three_routes.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 2.7
+ },
+ "tests/test_sector_wage_statement.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 2.7
+ },
+ "tests/test_send_ceilings.py": {
+  "rc": 0,
+  "peak_mb": 83,
+  "seconds": 3.7
+ },
+ "tests/test_served_by_stamp.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.7
+ },
+ "tests/test_slot_wiring.py": {
+  "rc": 0,
+  "peak_mb": 73,
+  "seconds": 3.9
+ },
+ "tests/test_source_editions.py": {
+  "rc": 0,
+  "peak_mb": 44,
+  "seconds": 3.0
+ },
+ "tests/test_suite_reproducible.py": {
+  "rc": 0,
+  "peak_mb": 55,
+  "seconds": 3.7
+ },
+ "tests/test_suite_v2.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.1
+ },
+ "tests/test_superseded_values_not_served.py": {
+  "rc": 0,
+  "peak_mb": 46,
+  "seconds": 2.1
+ },
+ "tests/test_supervised_review.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.1
+ },
+ "tests/test_swahili_numbers.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.2
+ },
+ "tests/test_swahili_numbers_located.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 2.2
+ },
+ "tests/test_swahili_numbers_u05_forms.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.9
+ },
+ "tests/test_tail_pair_repairs.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.9
+ },
+ "tests/test_ten_more_statements.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 3.8
+ },
+ "tests/test_terminology_2026_11_25.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.8
+ },
+ "tests/test_test_senders.py": {
+  "rc": 0,
+  "peak_mb": 71,
+  "seconds": 4.2
+ },
+ "tests/test_three_arm_harness.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 3.1
+ },
+ "tests/test_three_more_statements.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 2.7
+ },
+ "tests/test_three_routes_2026_11_25.py": {
+  "rc": 0,
+  "peak_mb": 51,
+  "seconds": 3.2
+ },
+ "tests/test_threshold_guard.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.0
+ },
+ "tests/test_threshold_guard_wiring.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_threshold_subject_fallback.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.9
+ },
+ "tests/test_tin_payload_gate.py": {
+  "rc": 0,
+  "peak_mb": 46,
+  "seconds": 2.5
+ },
+ "tests/test_two_statements_2026_11_25.py": {
+  "rc": 0,
+  "peak_mb": 50,
+  "seconds": 2.6
+ },
+ "tests/test_unsupported_figure_flag.py": {
+  "rc": 0,
+  "peak_mb": 67,
+  "seconds": 3.8
+ },
+ "tests/test_unsupported_figure_guard.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.4
+ },
+ "tests/test_validate_dataset_gate.py": {
+  "rc": 0,
+  "peak_mb": 54,
+  "seconds": 4.3
+ },
+ "tests/test_vat_denial_guard.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.9
+ },
+ "tests/test_vat_phrasing.py": {
+  "rc": 0,
+  "peak_mb": 49,
+  "seconds": 2.6
+ },
+ "tests/test_verified_as_at_bootstrap.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 1.8
+ },
+ "tests/test_wage_pay_concord.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 2.1
+ },
+ "tests/test_wappfly_poll.py": {
+  "rc": 0,
+  "peak_mb": 42,
+  "seconds": 1.6
+ },
+ "tests/test_wcf_base_monthly.py": {
+  "rc": 0,
+  "peak_mb": 43,
+  "seconds": 1.8
+ },
+ "tests/test_welcome.py": {
+  "rc": 0,
+  "peak_mb": 77,
+  "seconds": 4.3
+ },
+ "tests/test_whatsapp_handler.py": {
+  "rc": 0,
+  "peak_mb": 81,
+  "seconds": 15.4
+ },
+ "tests/test_wrong_pattern_narrowing_2026_11_17.py": {
+  "rc": 0,
+  "peak_mb": 41,
+  "seconds": 1.7
+ }
+}

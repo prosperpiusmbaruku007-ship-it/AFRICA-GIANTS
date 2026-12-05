@@ -33,7 +33,8 @@ C: 238 GB with **11.7 GB free**, system-managed pagefile (8 GB allocated), batte
 - Consider a new battery (73 % health) and run `chkdsk`/the HP Support Assistant hardware diagnostics (memory test) once; WHEA corrected errors can mean failing RAM.
 **I can do it in the repo**
 - DONE: `scripts/preflight_ram.py`, called first by `.githooks/pre-push`; warns (never blocks) below 2.5 GB free RAM or 3 GB commit headroom.
-- Next (not done): measure the suite's peak working set per file and split the heaviest files (e5/embedding loads) out of the default run; free cached models between files.
+- DONE 2026-12-05 (measured, `eval/controls/measure_test_memory_2026_12_05.py`, `measure_suite_peak_2026_12_05.py`, results in `eval/results/`): **no test file in the default pre-push selection is heavy.** Per-file peak (each file in its own process): max 403 MB (`test_eval_gate.py`), median 49 MB, 279 files, none failing. **Whole suite in one process: peak 950 MB, rising steadily over the 472 s run (accumulation, not any one file).** The e5/embedding tests are the `integration` and `network` markers, which `pyproject.toml` addopts already DEselects; they run only deliberately: `python -m pytest -m integration` (run it before regens and deploys, on a machine with RAM to spare). So the requested split already exists and moves nothing; the hook's ~1 GB is not what exhausts an 8 GB machine, Chrome (1.9 GB) and the rest are. If the peak ever matters, the lever is running the suite in 3-4 sequential chunks (peak about 0.5 GB, costs a few minutes of import overhead): not done, say so if you want it.
+- Hook message fixed: it said ~90 s, it is ~8 minutes.
 
 ## Re-check
 After any crash, append: date/time, `Get-WinEvent` ids 41/1001/2004/WHEA for that hour, free RAM at the time if known, what was open.

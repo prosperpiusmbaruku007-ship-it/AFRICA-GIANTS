@@ -1,4 +1,4 @@
-# Answer statements, batch 02 (42 facts; 26 approved by the founder)
+# Answer statements, batch 02 (42 facts; 27 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -109,12 +109,12 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Fact (served index row):** Kima cha chini cha mshahara (GN 605A): hakina kiwango kimoja kwa nchi nzima — kila sekta ina chake, sekta 16 na sekta ndogo 46. Mkulima / sekta ya kilimo ina kiwango chake tofauti na sekta nyingine.
 - **Swahili statement:** Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16 na sekta ndogo 46.
 - **Source:** PKF Eastern Africa GN 605A PDF Oct 2025 | status: LOCKED | verified_by: NO
-- **Note:** from the Swahili index row
+- **Note:** from the Swahili index row. R28 READ 2026-12-05 (First and Second Schedule of the GN 605A PDF): 16 sectors in the First Schedule; the Second Schedule has 50 rates, 46 of them lettered sub-items under 12 sectors (the other 4 sectors have one rate each), so 46 is a count of sub-items, not a figure the Order states; no flat national rate (item 16 covers any other sector)
 - **Checks:** OK
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 14. `GN605A_rate_range` (minimum_wage) — **not approved**
+### 14. `GN605A_rate_range` (minimum_wage) — **APPROVED**
 
 - **Fact (served index row):** GN605A rate range: GN 605A monthly rates range from TZS 80,000 (other domestic workers) to TZS 765,900 (energy sector international companies). Agricultural/general floor is TZS 175,000. Any sector not explicitly specified in the Order defaults to TZS 175,000 per month.
 - **Swahili statement:** Viwango vya kima cha chini chini ya GN 605A ni kati ya TZS 80,000 (wafanyakazi wengine wa nyumbani) na TZS 765,900 (sekta ya nishati, kampuni za kimataifa); sekta isiyotajwa ni TZS 175,000 kwa mwezi.
@@ -122,14 +122,12 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** -
 - **Checks:** OK
 
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
-
 ### 15. `GN605A_key_sector_rates` (minimum_wage) — **not approved**
 
 - **Fact (served index row):** GN605A key sector rates: Selected confirmed GN 605A monthly minimum rates: Agricultural (crop/animal): TZS 175,000. Hotel 5-star/4-star: TZS 375,000. Hotel bars/restaurants: TZS 195,000. Mining (prospecting): TZS 695,000. Energy international: TZS 765,900. Commercial banks: TZS 733,000. Construction Class I: TZS 515,000. Telecommunication: TZS 644,000. Industrial: TZS 200,000.
-- **Swahili statement:** Baadhi ya viwango vya kima cha chini kwa mwezi chini ya GN 605A: kilimo TZS 175,000; hoteli za nyota 5 na 4 TZS 375,000; baa na migahawa ya hoteli TZS 195,000; uchimbaji madini (utafutaji) TZS 695,000; benki za biashara TZS 733,000; ujenzi Daraja la I TZS 515,000; mawasiliano ya simu TZS 644,000; viwanda TZS 200,000; nishati ya kimataifa TZS 765,900.
+- **Swahili statement:** Baadhi ya viwango vya kima cha chini kwa mwezi chini ya GN 605A: kilimo TZS 175,000; hoteli za nyota 5 na 4 TZS 375,000; baa, migahawa na hoteli za nyota moja na mbili TZS 195,000; uchimbaji na utafutaji wa madini TZS 695,000; benki za biashara TZS 733,000; ujenzi Daraja la I TZS 515,000; mawasiliano ya simu TZS 644,000; nishati ya kimataifa TZS 765,900.
 - **Source:** PKF Eastern Africa GN 605A PDF Oct 2025 | status: LOCKED | verified_by: NO
-- **Note:** DO NOT APPROVE until the fact is verified: CLAUDE.md records GN605A_key_sector_rates as LOCKED with no verified_by (R5/R29); every figure here traces to the fact, but the fact itself is unverified
+- **Note:** R28 READ 2026-12-05 from the GN 605A PDF itself (data/source_documents/labour/gn605a_2025_kazi_go_tz_official.pdf, Second Schedule): all NINE figures of the first draft matched the Order (the industrial-sector 200,000 = item 13 was then dropped for length, so the text carries eight) (175,000 = 1(a); 375,000 = 5(a); 195,000 = 5(c), which groups bars and restaurants with one- and two-star hotels and lodgings, so the wording was widened from 'hotel bars'; 695,000 = 10(a); 733,000 = 12(b)(i); 515,000 = 9(a); 644,000 = 3(b); 200,000 = 13; 765,900 = 7(a)). The locked FACT still has no verified_by and cites a PKF page; it is pinned by a card, so a provenance edit would void that card: founder decides
 - **Checks:** OK
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
@@ -370,4 +368,4 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** Part and section numbers are not carried (R44); the fact exists to disambiguate the Part number
 - **Checks:** OK
 
-*Mechanical checks failing: 3 of 42. Approved: 26 of 42.*
+*Mechanical checks failing: 3 of 42. Approved: 27 of 42.*
