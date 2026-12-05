@@ -329,9 +329,9 @@ _gspec = importlib.util.spec_from_file_location('rag_payload_gates', _gates_path
 _gmod = importlib.util.module_from_spec(_gspec)
 _gspec.loader.exec_module(_gmod)
 _n_gates = _gmod.run_payload_gates(fact_keys, fact_texts_to_embed)
-assert _n_gates >= 11, (
-    f'[FATAL] only {_n_gates} payload gate(s) ran. There are eleven (five bespoke + six table '
-    f'rows). A gate count that falls silently is how a check stops applying without anyone '
+assert _n_gates >= 16, (
+    f'[FATAL] only {_n_gates} payload gate(s) ran. There are sixteen (five bespoke + six table '
+    f'rows + the TIN gate + four 2026-12-05 rows). A gate count that falls silently is how a check stops applying without anyone '
     f'seeing it -- R20.')
 print(f'[OK] {_n_gates} payload gates exercised from {_gates_path}')
 
@@ -731,6 +731,11 @@ critical_queries = [
     ('Unfair termination compensation', 'query: Nimemfukuza mfanyakazi bila utaratibu, fidia ya kuachishwa kazi isivyo haki ni kiasi gani?', ['miezi 12 hadi 24']),
     ('Domestic worker minimum wage (GN 605A item 4)', 'query: Kima cha chini cha mshahara kwa mfanyakazi wa nyumbani ni kiasi gani?', ['TZS 328,000']),
     ('TIN application', 'query: Nitapataje TIN?', ['Namba ya Mlipakodi (TIN) kwa TRA']),
+    # 2026-12-05 package: the four rows revised in place. Each anchor is a phrase in exactly one row, carrying the claim the old row got wrong or stated imprecisely.
+    ('Objection extension is a statutory right (no "7 days before expiry")', 'query: Naweza kuomba kuongezewa muda wa kuwasilisha pingamizi la kodi?', ['kuongezewa muda wa pingamizi la kodi']),
+    ('Share transfer: notify BRELA within 28 days with tax clearance', 'query: Nikihamisha hisa za kampuni nimjulishe BRELA ndani ya siku ngapi?', ['ndani ya siku 28 tangu tarehe ya uhamisho']),
+    ('WCF new employer registration: 30 calendar days, Form WCR-1', 'query: Mwajiri mpya anasajili WCF ndani ya siku ngapi?', ['Fomu WCR-1']),
+    ('PAYE monthly bands are marginal, with base amounts', 'query: PAYE ya mshahara wa mwezi inakokotolewaje kwa ngazi?', ['KIASI KINACHOZIDI mwanzo wake']),
     ('Individual income tax return', 'query: Mwisho wa kuwasilisha return ya kodi ya mapato kwa mtu binafsi ni lini?', ['hivyo mwisho ni 30 Juni ya mwaka unaofuata']),
     ('Dividend withholding', 'query: Kodi ya zuio kwenye gawio (dividend) ni asilimia ngapi?', ['kampuni nyingine: 10%']),
     ('Professional service fee withholding', 'query: Nikimlipa mshauri wa kodi au mhasibu, nakata kodi ya zuio asilimia ngapi?', ['mkazi 5%, asiye mkazi 15%']),

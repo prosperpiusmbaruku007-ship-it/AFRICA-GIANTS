@@ -1181,6 +1181,22 @@ _BATCH_2026_11_24B = {
 _COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('medicines_vat_exempt', 'paye_base_employment_income', 'sdl_deemed_month_of_payment', 'wcf_contribution_base')
 CONCISE_BILINGUAL_FACTS.update(_BATCH_2026_11_24B)
 
+# 2026-12-05 R15 package: FOUR rows revised IN PLACE (31, 39, 45, 64; no key added, so no row moves and rag_fact_count stays 224). Each replaces served text that
+# carried a claim the primary text does not support or states imprecisely (docs/r28_queue.md items 7 and the 2026-12-06 advisor review items 20 and 27).
+# Ask-aligned lead (R15), short (R15 length lesson), no consolidated-Act section number in the Swahili text (R44); GN paragraph numbers are kept.
+# 'mfanyakazi wa kwanza' is deliberately NOT used in the WCF row: it is an anchor of the accepted-ambiguous OSHA/WCF small-count guard, and a third match would widen that ambiguity for no reason.
+_BATCH_2026_12_05 = {
+    'objection_extension_statutory_right':
+        "Naweza kuomba kuongezewa muda wa pingamizi la kodi la siku 30? NDIYO, ni haki ya kisheria, si jambo la nadra: mwenye sababu za msingi anaomba, na Kamishna Mkuu akiridhika hutoa nyongeza (Sheria ya Usimamizi wa Kodi). Thibitisha na TRA.",
+    'brela_share_transfer_legal_effect':
+        "Nikihamisha hisa za kampuni, nimjulishe BRELA lini? Kampuni iliyohamisha au kuhamishiwa hisa humjulisha Msajili wa BRELA ndani ya siku 28 tangu tarehe ya uhamisho, ikiambatanisha nakala ya cheti cha kibali cha kodi (tax clearance) (Sheria ya Makampuni). Thibitisha na BRELA.",
+    'wcf_new_employer_registration':
+        "Mwajiri mpya ajisajili WCF ndani ya siku ngapi? Ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa kuwasilisha taarifa zake kwa Mkurugenzi Mkuu wa WCF kwenye Fomu WCR-1 (Kanuni za Fidia kwa Wafanyakazi 2016, GN 185/2016, kanuni ya 9(1)). Thibitisha na WCF.",
+    'paye_bands_monthly_2025_26':
+        "PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje? Kila ngazi inatozwa kwenye KIASI KINACHOZIDI mwanzo wake: hadi TZS 270,000 = sifuri; 270,001-520,000 = 8% ya kinachozidi 270,000; 520,001-760,000 = TZS 20,000 + 20% ya kinachozidi 520,000; 760,001-1,000,000 = TZS 68,000 + 25% ya kinachozidi 760,000; zaidi ya 1,000,000 = TZS 128,000 + 30% ya kinachozidi 1,000,000 (TRA 2025/26).",
+}
+CONCISE_BILINGUAL_FACTS.update(_BATCH_2026_12_05)
+
 
 def build_fact_text(key: str, value: str) -> str:
     # Concise Swahili-dominant text for high-stakes facts (short — no long English tail).

@@ -1367,7 +1367,7 @@ shipping — ON THE CONDITION BELOW.**
 > off) and each is planted (`scratch/plants_menu_instant.py`). **Adding a menu, or a choice not owned by a CONFIRMED fact, is a change to this amendment, not a code change.** Record: `docs/decisions/2026-12-02_topic_menus_instant.md`.
 > Full record: `docs/decisions/2026-12-01_instant_clarification_and_memory.md`.
 
-> ### ⚖️ **AMENDMENT 2026-12-06 — EMERGENCY AND SELF-HARM REPLIES SEND IMMEDIATELY, FROM A CLOSED TABLE OF TWO FIXED STRINGS (founder, on the advisor's review; recorded at their instruction, not a quiet edit). NOT LIVE: no code reads `safety_intent` until the Qwen17 adapter ships.**
+> ### ⚖️ **AMENDMENT 2026-12-06 — EMERGENCY AND SELF-HARM REPLIES SEND IMMEDIATELY, FROM A CLOSED TABLE OF TWO FIXED STRINGS (founder, on the advisor's review; recorded at their instruction, not a quiet edit). NOT LIVE: no code reads `safety_intent` until the Qwen17 adapter ships. CONFIRMED by the founder 2026-12-05 (no confirmation outstanding).**
 > **FROM:** every reply is held for a reviewer (the 2026-10-10 reading), except the model-free engine answers (2026-11-13), the fixed SDL question (2026-12-01) and the v2 fixed strings. **TO:** when the understanding frame says `safety_intent = emergency` or `safety_intent = self_harm`, the handler sends the pre-approved fixed string for that value
 > (SF08-a or SF08-b in `docs/safety_reply_strings.md`, naming only the Police-site numbers read on 2026-12-05: 112, 114, 115) AT ONCE, and alerts the human reviewer at once with the original message and the string sent.
 > **WHAT THIS DOES AND DOES NOT CHANGE.** It widens WHAT may send unreviewed by exactly two exact strings, for a human-safety reason (a reply held overnight to someone in danger is the worse failure). It adds NO model-written text and NO other safety class: SF01-SF05 fixed strings follow the normal hold unless the founder amends separately.
@@ -2759,6 +2759,9 @@ primary source yourself and read what it says.** If it confirms the candidate, e
 confirms the incumbent instead, the correct action is recording that the fact survived verification
 — upgrading its citation/`verified_by` from absent to primary-sourced — not editing its value. A
 pass that only ever edits never earns the confidence to also NOT edit when the evidence says not to.
+
+**CHECK THE LATEST FINANCE ACT AMENDMENTS BEFORE TRUSTING A CONSOLIDATED (R.E.) TEXT, AND SEARCH BY THE AMENDED PARAGRAPH, NOT BY KEYWORDS (added 2026-12-05, founder).** A keyword search for the figure finds the consolidation that still prints the old
+value. Locate the paragraph in the consolidated Act, then read each later Finance Act for an amendment of THAT paragraph. Proven: the DSE public-float threshold reads 30% in the consolidation and was changed to 25% by Finance Act 2025 s.60(d)(i).
 
 
 **EVERY ANSWER-CARD BATCH CHECKS THE LATEST FINANCE ACT FIRST (added 2026-12-04, founder).** Before any card batch is drafted or approved, read the most recent Finance Act in full against every Finance-Act-driven card

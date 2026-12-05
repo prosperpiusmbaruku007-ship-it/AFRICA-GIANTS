@@ -373,4 +373,25 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         f'[FATAL] {_k} still carries the superseded business-only wording:\n  {_row}')
     _gates_run += 1
     print(f'[OK] payload gate: {_k} states employment, business or investment (Finance Act 2026 s.72)')
+    # ── PAYLOAD GATES (2026-12-05): four rows revised in place; each must STATE the primary-source claim and must not carry the superseded wording ──
+    # Presence checks are correct for the same reason as the TIN gate: none of the superseded phrases below is a figure that a correction names in order to reject it
+    # (the new rows contain none of them at all), so the mention-vs-assertion hazard of the gates above does not apply.
+    for _k, _needles, _banned, _why in (
+        ('objection_extension_statutory_right', ('haki ya kisheria', 'siku 30', 'Kamishna Mkuu'), ('before expiry', 'siku 7 kabla'),
+         'TAA s.62(2)-(3): a reasonable ground may apply and the Commissioner General, once satisfied, shall grant; the Act has NO "apply within 7 days before expiry"'),
+        ('brela_share_transfer_legal_effect', ('siku 28', 'Msajili', 'cheti cha kibali cha kodi'), ('lack legal effect', 'hana nguvu', 'batili'),
+         'Companies Act s.86: notify the Registrar within 28 days, attaching a tax clearance certificate; the "may lack legal effect against third parties" claim has no primary source'),
+        ('wcf_new_employer_registration', ('siku 30 za kalenda', 'WCR-1', 'GN 185/2016'), ('hiring their first employee',),
+         'GN 185/2016 reg.9(1): thirty CALENDAR days from recruitment of the first employee, Form WCR-1'),
+        ('paye_bands_monthly_2025_26', ('KIASI KINACHOZIDI', 'TZS 20,000 + 20%', 'TZS 68,000 + 25%', 'TZS 128,000 + 30%'), ('Band 2:', '=8%'),
+         'the bands are MARGINAL with base amounts (TRA 2025/26 s.4.0; ITA First Schedule para 1(1)); the old "Band 2: ...=8%" form reads as a flat rate'),
+    ):
+        assert _k in fact_keys, f'[FATAL] payload gate: {_k} is not in the built fact keys'
+        _row = fact_texts_to_embed[fact_keys.index(_k)]
+        _missing = [n for n in _needles if n not in _row]
+        assert not _missing, f'[FATAL] {_k} does not state {_missing!r}:\n  {_row}\n{_why}'
+        _present = [b for b in _banned if b.lower() in _row.lower()]
+        assert not _present, f'[FATAL] {_k} still carries the superseded wording {_present!r}:\n  {_row}\n{_why}'
+        _gates_run += 1
+        print(f'[OK] payload gate: {_k} states the primary-source claim and carries no superseded wording')
     return _gates_run
