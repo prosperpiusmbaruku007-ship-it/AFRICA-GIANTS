@@ -181,7 +181,7 @@ def frame(topic, ask="other", **kw):
 
 def add_understand(rule, rules, cat, history, text, fr, **attrs):
     m = _HEADCOUNT_RX.search(text)
-    if m and fr["slots"].get("employee_count") is None and not fr["is_out_of_scope"] and not fr["is_smalltalk"] and not re.search(r"(?:kati ya|hadi|mpaka|au)\s+\d", text):        # a stated headcount is a slot (advisor 3)
+    if m and fr["slots"].get("employee_count") is None and not fr["is_out_of_scope"] and not fr["is_smalltalk"] and not re.search(r"(?:kati ya|hadi|mpaka|\bau)\s+\d", text):        # a stated headcount is a slot (advisor 3)
         fr = dict(fr)
         fr["slots"] = dict(fr["slots"], employee_count=int(m.group(1) or m.group(2)))
         fr["numbers_raw"] = list(fr["numbers_raw"]) + [m.group(1) or m.group(2)]
