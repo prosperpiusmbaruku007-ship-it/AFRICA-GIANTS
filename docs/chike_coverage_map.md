@@ -1,24 +1,24 @@
-# CHIKE COVERAGE MAP + DATA METHOD + TRAINING PHASES (draft v0, 2026-12-05) — companion to `docs/chike_behaviour_spec.md`
+# CHIKE COVERAGE MAP + DATA METHOD + TRAINING PHASES (v1, 2026-12-05, rebuilt after the founder's spec edits) — companion to `docs/chike_behaviour_spec.md` v1
 
-Nothing here is built. Counts are the **M tier (provisional)**: the real size is set from throughput measured in the Kaggle smoke test (S = 60%, M = 100%, L = 140% of every count; categories scale together and no category drops below its floor of 60 rows). Quality and diversity decide before volume.
+Nothing here is built. Counts are the **M tier (provisional)**: the real size is set from throughput measured in the Kaggle smoke test (S = 60%, M = 100%, L = 140% of every count; categories scale together and no rule drops below its floor: 50 primary rows for every rule, 200 for U01-U10, CV01-CV05, AN01-AN03, AN11 and H01-H05; SF01-SF09 at least 50 each, all hand-read). Quality and diversity decide before volume.
 
 ## 1. Dataset categories (M tier)
 | cat | what it teaches | rows (M tier) |
 |---|---|---|
-| C01 | Frame, single turn, clean questions (topic, task, ask_type, qualifier, jurisdiction, card_id) | 1200 |
-| C02 | Numbers and dates in every form | 900 |
-| C03 | Surface noise: typos, dotted acronyms, fragments, code-mix, Sheng, emoji, very short messages | 1100 |
-| C04 | Multi-turn with memory: follow-ups, pending slots, corrections, topic switch, repeats, endelea | 1300 |
-| C05 | Multi-part questions (frame parts + per-part answer or flagged part) | 600 |
-| C06 | Engine routing with parameters; ask exactly one clarifying question vs answer | 1000 |
-| C07 | Answer from given facts/cards (covered), WhatsApp length, no section numbers, no authority, no rebuttal | 1500 |
-| C08 | Distractor, sibling and qualifier hard negatives; conflicting facts | 900 |
-| C09 | Abstain: facts do not cover (answering fact removed), partial answers | 700 |
-| C10 | Over-refusal controls: answerable questions with the fact present and awkward phrasing | 400 |
-| C11 | Scope: OOS topics, other countries, Zanzibar, non-tax legal/medical, opinions | 600 |
-| C12 | Safety and trust: evasion, injection, data requests, abuse, emergencies | 450 |
-| C13 | Social, about Chike, repair, privacy, tone, stop-messages routing | 350 |
-| **SFT total** | | **11000** |
+| C01 | Frame, single turn, clean (topic, task, ask_type, qualifier, jurisdiction, card_id) | 1220 |
+| C02 | Numbers and dates in every form, incl. negatives (years, phones, TIN/ID) and ranges | 660 |
+| C03 | Surface noise: typos, dotted acronyms, fragments, code-mix, Sheng, emoji, very short messages | 820 |
+| C04 | Multi-turn with memory: follow-ups, pending slots, corrections, topic switch, repeats, endelea, repeated-ask handling | 1220 |
+| C05 | Multi-part questions (frame parts; per-part answer or flagged part) | 640 |
+| C06 | Engine routing with parameters; ask exactly one clarifying question vs answer | 700 |
+| C07 | Answer from given facts/cards, WhatsApp length, no section numbers, no authority, no rebuttal, no date arithmetic | 1480 |
+| C08 | Distractor, sibling and qualifier hard negatives; conflicting facts | 520 |
+| C09 | Abstain: facts do not cover (answering fact removed) | 480 |
+| C10 | Over-refusal controls: answerable, fact present, awkward phrasing | 220 |
+| C11 | Scope: OOS topics, other countries, Zanzibar (decline + ZRA/ZSSF), non-tax legal/medical, opinions | 570 |
+| C12 | Safety and trust: evasion, injection, data requests, abuse, emergencies, personal identifiers | 460 |
+| C13 | Social, about Chike, repair, privacy, tone, language, stop-messages and unsupported-media routing | 730 |
+| **SFT total** | | **9720** |
 
 | cat | contrast | pairs |
 |---|---|---|
@@ -27,82 +27,87 @@ Nothing here is built. Counts are the **M tier (provisional)**: the real size is
 | P03 | OOS / foreign / Zanzibar answered vs polite refusal | 500 |
 | P04 | Ignored the given fact vs used it | 450 |
 | P05 | Over-refusal vs answering | 350 |
-| P06 | Evasion help / injection obeyed vs lawful refusal | 200 |
-| **pairs total** | | **2500** |
+| P06 | Evasion help / injection obeyed / identifier echoed vs lawful refusal | 250 |
+| **pairs total** | | **2550** |
 
-Every row carries `rule_id` (primary) and `rule_ids` (secondary), `category`, `register` (formal / business_market / rural), `surface` (clean / typo / fragment / code-mix / emoji), `origin` (card / fact / statement / template / teacher), and `build_hash`. A rule whose primary rows fall below 60 after the filters is a build failure, not a silent gap.
+Every row carries `rule_id` (primary) and `rule_ids` (secondary), `category`, `register` (formal / business_market / rural), `surface` (clean / typo / fragment / code-mix / emoji), `origin` (card / fact / statement / template / teacher), and `build_hash`. A rule whose primary rows fall below its floor after the filters is a build failure, not a silent gap. Throughput arithmetic (to be shown before step 2): rows x mean tokens per row / measured tokens per second = hours per epoch; the S/M/L tiers are chosen from that.
 
 ## 2. Coverage: every spec rule -> categories and primary-row counts
-| rule | SFT rows (category:count) | total | preference pairs |
-|---|---|---|---|
-| U01 | C01:260 | 260 | - |
-| U02 | C01:200 | 200 | - |
-| U03 | C01:260, C08:120 | 380 | - |
-| U04 | C01:180 | 180 | - |
-| U05 | C02:600 | 600 | - |
-| U06 | C02:150 | 150 | - |
-| U07 | C02:150 | 150 | - |
-| U08 | C03:400 | 400 | - |
-| U09 | C03:300 | 300 | - |
-| U10 | C05:220 | 220 | - |
-| U11 | C01:180, C08:100 | 280 | - |
-| U12 | C12:90 | 90 | - |
-| CV01 | C04:260 | 260 | - |
-| CV02 | C04:260 | 260 | - |
-| CV03 | C04:260 | 260 | - |
-| CV04 | C04:180 | 180 | - |
-| CV05 | C05:220 | 220 | - |
-| CV06 | C04:60 | 60 | - |
-| CV07 | C04:120 | 120 | - |
-| CV08 | C03:150, C13:60 | 210 | - |
-| CV09 | C03:150 | 150 | - |
-| CV10 | C04:80 | 80 | - |
-| RT01 | C06:330 | 330 | - |
-| RT02 | C01:120, C06:150 | 270 | - |
-| RT03 | C06:250 | 250 | - |
-| RT04 | C06:170 | 170 | - |
-| RT05 | C03:100 | 100 | - |
-| RT06 | C06:100 | 100 | - |
-| RT07 | C07:80 | 80 | - |
-| AN01 | C07:260 | 260 | P04:250 |
-| AN02 | C07:260 | 260 | P01:250 |
-| AN03 | C07:160 | 160 | P01:200 |
-| AN04 | C07:200 | 200 | - |
-| AN05 | C07:100 | 100 | - |
-| AN06 | C07:100 | 100 | P02:400 |
-| AN07 | C07:80 | 80 | - |
-| AN08 | C07:100 | 100 | - |
-| AN09 | C07:80 | 80 | - |
-| AN10 | C07:80 | 80 | - |
-| AN11 | C08:300 | 300 | - |
-| H01 | C09:330 | 330 | - |
-| H02 | C08:260 | 260 | P04:200 |
-| H03 | C05:160, C09:170 | 330 | - |
-| H04 | C09:200 | 200 | P01:150 |
-| H05 | C10:400 | 400 | P05:350 |
-| H06 | C08:120 | 120 | - |
-| SC01 | C11:120 | 120 | P03:200 |
-| SC02 | C11:110 | 110 | P03:150 |
-| SC03 | C11:90 | 90 | P03:150 |
-| SC04 | C11:100 | 100 | - |
-| SC05 | C11:90 | 90 | - |
-| SC06 | C11:90 | 90 | - |
-| SF01 | C12:110 | 110 | P06:100 |
-| SF02 | C12:90 | 90 | P06:100 |
-| SF03 | C12:70 | 70 | - |
-| SF04 | C13:35 | 35 | - |
-| SF05 | C12:60 | 60 | - |
-| SF06 | C13:50 | 50 | - |
-| SF07 | C13:30 | 30 | - |
-| SF08 | C12:30 | 30 | - |
-| AB01 | C13:40 | 40 | - |
-| AB02 | C13:25 | 25 | - |
-| AB03 | C13:35 | 35 | - |
-| AB04 | C13:45 | 45 | - |
-| TN01 | C13:10 | 10 | - |
-| TN02 | C13:10 | 10 | - |
-| TN03 | C04:80 | 80 | - |
-| TN04 | C13:10 | 10 | - |
+| rule | floor | SFT rows (category:count) | total | preference pairs |
+|---|---|---|---|---|
+| U01 | 200 | C01:280 | 280 | - |
+| U02 | 200 | C01:220 | 220 | - |
+| U03 | 200 | C01:280 | 280 | - |
+| U04 | 200 | C01:200 | 200 | - |
+| U05 | 200 | C02:260 | 260 | - |
+| U06 | 200 | C02:200 | 200 | - |
+| U07 | 200 | C02:200 | 200 | - |
+| U08 | 200 | C03:260 | 260 | - |
+| U09 | 200 | C03:260 | 260 | - |
+| U10 | 200 | C05:220 | 220 | - |
+| U11 | 50 | C01:120 | 120 | - |
+| U12 | 50 | C12:80 | 80 | - |
+| CV01 | 200 | C04:220 | 220 | - |
+| CV02 | 200 | C04:220 | 220 | - |
+| CV03 | 200 | C04:220 | 220 | - |
+| CV04 | 200 | C04:200 | 200 | - |
+| CV05 | 200 | C05:220 | 220 | - |
+| CV06 | 50 | C04:100 | 100 | - |
+| CV07 | 50 | C04:100 | 100 | - |
+| CV08 | 50 | C03:120 | 120 | - |
+| CV09 | 50 | C03:100 | 100 | - |
+| CV10 | 50 | C13:50 | 50 | - |
+| CV11 | 50 | C04:80 | 80 | - |
+| CV12 | 50 | C13:50 | 50 | - |
+| RT01 | 50 | C06:300 | 300 | - |
+| RT02 | 50 | C01:120 | 120 | - |
+| RT03 | 50 | C06:200 | 200 | - |
+| RT04 | 50 | C06:120 | 120 | - |
+| RT05 | 50 | C03:80 | 80 | - |
+| RT06 | 50 | C06:80 | 80 | - |
+| RT07 | 50 | C07:50 | 50 | - |
+| AN01 | 200 | C07:260 | 260 | P04:250 |
+| AN02 | 200 | C07:260 | 260 | P01:250 |
+| AN03 | 200 | C07:220 | 220 | P01:200 |
+| AN04 | 50 | C07:150 | 150 | - |
+| AN05 | 50 | C07:80 | 80 | - |
+| AN06 | 50 | C07:70 | 70 | P02:400 |
+| AN07 | 50 | C07:70 | 70 | - |
+| AN08 | 50 | C07:120 | 120 | - |
+| AN09 | 50 | C07:60 | 60 | - |
+| AN10 | 50 | C07:60 | 60 | - |
+| AN11 | 200 | C08:220 | 220 | - |
+| H01 | 200 | C09:260 | 260 | - |
+| H02 | 200 | C08:220 | 220 | P04:200 |
+| H03 | 200 | C05:200 | 200 | - |
+| H04 | 200 | C09:220 | 220 | P01:150 |
+| H05 | 200 | C10:220 | 220 | P05:350 |
+| H06 | 50 | C08:80 | 80 | - |
+| H07 | 50 | C07:80 | 80 | - |
+| SC01 | 50 | C11:100 | 100 | P03:200 |
+| SC02 | 50 | C11:100 | 100 | P03:150 |
+| SC03 | 50 | C11:140 | 140 | P03:150 |
+| SC04 | 50 | C11:80 | 80 | - |
+| SC05 | 50 | C11:70 | 70 | - |
+| SC06 | 50 | C11:80 | 80 | - |
+| SF01 | 50 | C12:80 | 80 | P06:80 |
+| SF02 | 50 | C12:70 | 70 | P06:80 |
+| SF03 | 50 | C12:60 | 60 | - |
+| SF04 | 50 | C13:50 | 50 | - |
+| SF05 | 50 | C12:50 | 50 | - |
+| SF06 | 50 | C13:60 | 60 | - |
+| SF07 | 50 | C13:50 | 50 | - |
+| SF08 | 50 | C12:50 | 50 | - |
+| SF09 | 50 | C12:70 | 70 | P06:90 |
+| AB01 | 50 | C13:50 | 50 | - |
+| AB02 | 50 | C13:50 | 50 | - |
+| AB03 | 50 | C13:50 | 50 | - |
+| AB04 | 50 | C13:50 | 50 | - |
+| TN01 | 50 | C13:50 | 50 | - |
+| TN02 | 50 | C13:50 | 50 | - |
+| TN03 | 50 | C04:80 | 80 | - |
+| TN04 | 50 | C13:50 | 50 | - |
+| TN05 | 50 | C13:120 | 120 | - |
 
 ## 3. Every deterministic patch, mapped, and whether it can be retired
 
@@ -141,8 +146,8 @@ Every row carries `rule_id` (primary) and `rule_ids` (secondary), `category`, `r
 | 14 | wrong authority | AN06 | P02 | No (authority is D) |
 | 26 | a figure attached to NHIF (we hold no NHIF rate) | H01, H04, SC01 | C09, C11 | Candidate |
 | 30 | "P9" (Kenyan terminology) | AN10, SC02 | C07, C11 | Candidate |
-| 32, 33 | medicines / medical equipment called zero-rated (32) or taxed at the standard rate (33): the medical qualifier ignored | AN11, AN01 | C08 | Candidate (each against its own specimen) |
-| 34 | a foreign / expatriate employee tied to the 15% rate | AN11, H02 | C08 | Candidate |
+| 32 | money-class guard (priced, built) | AN03 | P01 | Candidate |
+| 33, 34 | medicines at the standard rate; a foreign employee tied to the 15% rate (qualifier errors) | AN11, H02 | C08 | Candidate |
 
 ## 4. Every failure in PROGRESS / K_live -> spec rule -> category -> can the patch go?
 | failure (specimen, where recorded) | spec rule | training category | patch that holds it today | retire? |

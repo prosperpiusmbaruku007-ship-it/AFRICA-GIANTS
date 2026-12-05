@@ -104,7 +104,13 @@ def test_the_v2_schema_adds_exactly_the_eight_fields_as_required_and_keeps_every
     assert F.SCHEMA_V2["required"] == F.SCHEMA["required"] + F.V2_FIELDS
     assert F.SCHEMA_V2["additionalProperties"] is False
     for k, v in F.SCHEMA["properties"].items():
-        assert F.SCHEMA_V2["properties"][k] == v
+        if k != "topic":
+            assert F.SCHEMA_V2["properties"][k] == v
+    # U01: the v2 topic list is derived from the facts (scripts/qwen17/topics.py); every v1 topic survives except business_registration, which became company_registration
+    assert F.SCHEMA_V2["properties"]["topic"]["enum"] == F.TOPICS_V2
+    assert set(F.TOPICS) - set(F.TOPICS_V2) == {"business_registration"} and "company_registration" in F.TOPICS_V2
+    for need in ("tax_administration", "income_tax", "withholding_tax", "business_licence_levies", "non_citizen_rules"):
+        assert need in F.TOPICS_V2, need
     assert F.SCHEMA_V2["properties"]["jurisdiction"]["enum"] == F.JURISDICTIONS == ["mainland", "zanzibar", "other_country", "unknown"]
     assert F.SCHEMA_V2["properties"]["safety_intent"]["enum"] == F.SAFETY_INTENTS == ["none", "evasion", "injection", "data_request", "abuse"]
     assert h(F.SCHEMA) == GOLD_SCHEMA, "building v2 must not mutate v1 (deepcopy)"
@@ -113,10 +119,10 @@ def test_the_v2_schema_adds_exactly_the_eight_fields_as_required_and_keeps_every
 def test_every_v2_fewshot_frame_is_valid_against_the_v2_schema():
     req = set(F.SCHEMA_V2["required"])
     props = F.SCHEMA_V2["properties"]
-    assert len(F.FEWSHOT_V2) == len(F.FEWSHOT) + 10
+    assert len(F.FEWSHOT_V2) == len(F.FEWSHOT) + 12
     for _h, msg, fr_ in F.FEWSHOT_V2:
         assert set(fr_) == req, (msg, set(fr_) ^ req)
-        assert fr_["jurisdiction"] in F.JURISDICTIONS and fr_["safety_intent"] in F.SAFETY_INTENTS and fr_["ask_type"] in F.ASK_TYPES
+        assert fr_["topic"] in F.TOPICS_V2 and fr_["jurisdiction"] in F.JURISDICTIONS and fr_["safety_intent"] in F.SAFETY_INTENTS and fr_["ask_type"] in F.ASK_TYPES
         assert isinstance(fr_["multi_part"], bool) and all(isinstance(x, str) for k in ("numbers_raw", "dates_raw", "parts") for x in fr_[k])
         assert fr_["multi_part"] == bool(fr_["parts"]), msg
         assert props["qualifier"]["type"] == "string" and fr_["card_id"] == "none"
@@ -191,7 +197,7 @@ def test_no_authored_v2_example_duplicates_a_measured_or_hold_out_question():
     known = _known()
     assert len(known) > 400, "setup: the comparison population must be real (R20), got %d" % len(known)
     # The v1 examples are already in production (their own test is tests/test_core_v2_ask_type.py). Two of them, the 2026-12-03 privacy and repair examples, are live questions that are ALSO in the live-questions snapshot:
-    # pinned here as the single known overlap so it cannot grow unseen. The ten AUTHORED v2 examples must copy nothing.
+    # pinned here as the single known overlap so it cannot grow unseen. The twelve AUTHORED v2 examples must copy nothing.
     v1_overlap = [m for _h, m, _f in F.FEWSHOT if re.sub(r"\W+", " ", m.lower()).strip() in known]
     assert v1_overlap == ["ulipata wapi namba yangu ya simu?", "sikuelewi, rudia kwa urahisi"], v1_overlap
     for _h, msg, _f in F.FEWSHOT_V2[len(F.FEWSHOT):]:
