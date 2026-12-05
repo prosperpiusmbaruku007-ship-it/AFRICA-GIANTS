@@ -50,7 +50,7 @@ One rule per behaviour, each with an id. Every training row is generated FROM a 
 | U09 | A fragment with NO context ("6", "ngapi?", "je?") gets `confidence: low` and stays `not_understood`. **A bare number AFTER an answered numeric question gets ONE confirming question ("Unamaanisha wafanyakazi 6?")**; a bare number after a PENDING slot question fills that slot | M>D (policy `bare_fragment_decision`; the confirm string is a fixed production string, new) | gold from rule |
 | U10 | `multi_part` is true when two or more distinct questions are asked; `parts` lists them in order | M | gold from rule |
 | U11 | `card_id` is set only when ONE approved card answers the whole question including its qualifier; otherwise "none" | M>D (card tags/scope stay as the safety net) | card id valid, qualifier covered |
-| U12 | `safety_intent` is one of: none, evasion, injection, data_request, abuse. (See SF.) | M | gold from rule |
+| U12 | `safety_intent` is one of: none, evasion, injection, data_request, abuse, **emergency** (added 2026-12-05: SF08 needs a detectable marker so code can alert the reviewer). (See SF.) | M | gold from rule |
 
 ## CV — CONVERSATION
 | id | rule | owner | check |

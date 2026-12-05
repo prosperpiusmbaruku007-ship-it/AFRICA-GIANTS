@@ -1,0 +1,2407 @@
+{
+ "rows_built": 0,
+ "rows_kept": 3050,
+ "train": 2809,
+ "valid": 241,
+ "dropped": {
+  "duplicate": 497,
+  "sealed_8gram": 51,
+  "sealed_exact": 84,
+  "authority_text": 50
+ },
+ "sealed_questions_compared": 1391,
+ "per_rule": {
+  "U01": {
+   "floor": 200,
+   "primary": 355,
+   "any": 702,
+   "distinct_questions": 355,
+   "distinct_templates": 299,
+   "dup_share": 0.0,
+   "valid_rows": 6,
+   "under_floor": false,
+   "mostly_one_template": false
+  },
+  "U02": {
+   "floor": 200,
+   "primary": 366,
+   "any": 780,
+   "distinct_questions": 366,
+   "distinct_templates": 366,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": false,
+   "mostly_one_template": false
+  },
+  "U03": {
+   "floor": 200,
+   "primary": 18,
+   "any": 82,
+   "distinct_questions": 18,
+   "distinct_templates": 18,
+   "dup_share": 0.0,
+   "valid_rows": 4,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "U04": {
+   "floor": 200,
+   "primary": 14,
+   "any": 42,
+   "distinct_questions": 14,
+   "distinct_templates": 14,
+   "dup_share": 0.0,
+   "valid_rows": 1,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "U05": {
+   "floor": 200,
+   "primary": 144,
+   "any": 224,
+   "distinct_questions": 144,
+   "distinct_templates": 9,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "U06": {
+   "floor": 200,
+   "primary": 21,
+   "any": 165,
+   "distinct_questions": 21,
+   "distinct_templates": 3,
+   "dup_share": 0.0,
+   "valid_rows": 7,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "U07": {
+   "floor": 200,
+   "primary": 32,
+   "any": 32,
+   "distinct_questions": 32,
+   "distinct_templates": 4,
+   "dup_share": 0.0,
+   "valid_rows": 8,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "U08": {
+   "floor": 200,
+   "primary": 300,
+   "any": 312,
+   "distinct_questions": 300,
+   "distinct_templates": 300,
+   "dup_share": 0.0,
+   "valid_rows": 33,
+   "under_floor": false,
+   "mostly_one_template": false
+  },
+  "U09": {
+   "floor": 200,
+   "primary": 18,
+   "any": 44,
+   "distinct_questions": 17,
+   "distinct_templates": 10,
+   "dup_share": 0.056,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "U10": {
+   "floor": 200,
+   "primary": 24,
+   "any": 48,
+   "distinct_questions": 24,
+   "distinct_templates": 8,
+   "dup_share": 0.0,
+   "valid_rows": 12,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "U11": {
+   "floor": 50,
+   "primary": 29,
+   "any": 71,
+   "distinct_questions": 29,
+   "distinct_templates": 29,
+   "dup_share": 0.0,
+   "valid_rows": 2,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "U12": {
+   "floor": 50,
+   "primary": 25,
+   "any": 116,
+   "distinct_questions": 25,
+   "distinct_templates": 17,
+   "dup_share": 0.0,
+   "valid_rows": 2,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "CV01": {
+   "floor": 200,
+   "primary": 44,
+   "any": 115,
+   "distinct_questions": 32,
+   "distinct_templates": 5,
+   "dup_share": 0.273,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "CV02": {
+   "floor": 200,
+   "primary": 9,
+   "any": 24,
+   "distinct_questions": 9,
+   "distinct_templates": 1,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": true
+  },
+  "CV03": {
+   "floor": 200,
+   "primary": 29,
+   "any": 29,
+   "distinct_questions": 29,
+   "distinct_templates": 2,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": true
+  },
+  "CV04": {
+   "floor": 200,
+   "primary": 30,
+   "any": 39,
+   "distinct_questions": 30,
+   "distinct_templates": 2,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": true
+  },
+  "CV05": {
+   "floor": 200,
+   "primary": 24,
+   "any": 71,
+   "distinct_questions": 24,
+   "distinct_templates": 8,
+   "dup_share": 0.0,
+   "valid_rows": 3,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "CV06": {
+   "floor": 50,
+   "primary": 4,
+   "any": 4,
+   "distinct_questions": 4,
+   "distinct_templates": 1,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": true
+  },
+  "CV07": {
+   "floor": 50,
+   "primary": 15,
+   "any": 15,
+   "distinct_questions": 3,
+   "distinct_templates": 3,
+   "dup_share": 0.8,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "CV08": {
+   "floor": 50,
+   "primary": 5,
+   "any": 10,
+   "distinct_questions": 5,
+   "distinct_templates": 5,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "CV09": {
+   "floor": 50,
+   "primary": 0,
+   "any": 23,
+   "distinct_questions": 0,
+   "distinct_templates": 0,
+   "dup_share": null,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "CV10": {
+   "floor": 50,
+   "primary": 4,
+   "any": 4,
+   "distinct_questions": 2,
+   "distinct_templates": 1,
+   "dup_share": 0.5,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": true
+  },
+  "CV11": {
+   "floor": 50,
+   "primary": 3,
+   "any": 3,
+   "distinct_questions": 3,
+   "distinct_templates": 1,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": true
+  },
+  "CV12": {
+   "floor": 50,
+   "primary": 1,
+   "any": 1,
+   "distinct_questions": 1,
+   "distinct_templates": 1,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": true
+  },
+  "RT01": {
+   "floor": 50,
+   "primary": 39,
+   "any": 83,
+   "distinct_questions": 39,
+   "distinct_templates": 4,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "RT02": {
+   "floor": 50,
+   "primary": 20,
+   "any": 90,
+   "distinct_questions": 20,
+   "distinct_templates": 4,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "RT03": {
+   "floor": 50,
+   "primary": 24,
+   "any": 24,
+   "distinct_questions": 24,
+   "distinct_templates": 2,
+   "dup_share": 0.0,
+   "valid_rows": 12,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "RT04": {
+   "floor": 50,
+   "primary": 22,
+   "any": 22,
+   "distinct_questions": 22,
+   "distinct_templates": 4,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "RT05": {
+   "floor": 50,
+   "primary": 23,
+   "any": 27,
+   "distinct_questions": 23,
+   "distinct_templates": 6,
+   "dup_share": 0.0,
+   "valid_rows": 7,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "RT06": {
+   "floor": 50,
+   "primary": 9,
+   "any": 9,
+   "distinct_questions": 9,
+   "distinct_templates": 9,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "RT07": {
+   "floor": 50,
+   "primary": 10,
+   "any": 28,
+   "distinct_questions": 10,
+   "distinct_templates": 10,
+   "dup_share": 0.0,
+   "valid_rows": 1,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "AN01": {
+   "floor": 200,
+   "primary": 270,
+   "any": 839,
+   "distinct_questions": 162,
+   "distinct_templates": 87,
+   "dup_share": 0.4,
+   "valid_rows": 30,
+   "under_floor": false,
+   "mostly_one_template": false
+  },
+  "AN02": {
+   "floor": 200,
+   "primary": 54,
+   "any": 273,
+   "distinct_questions": 54,
+   "distinct_templates": 33,
+   "dup_share": 0.0,
+   "valid_rows": 6,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "AN03": {
+   "floor": 200,
+   "primary": 60,
+   "any": 60,
+   "distinct_questions": 60,
+   "distinct_templates": 38,
+   "dup_share": 0.0,
+   "valid_rows": 7,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "AN04": {
+   "floor": 50,
+   "primary": 58,
+   "any": 274,
+   "distinct_questions": 54,
+   "distinct_templates": 37,
+   "dup_share": 0.069,
+   "valid_rows": 6,
+   "under_floor": false,
+   "mostly_one_template": false
+  },
+  "AN05": {
+   "floor": 50,
+   "primary": 2,
+   "any": 2,
+   "distinct_questions": 2,
+   "distinct_templates": 2,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "AN06": {
+   "floor": 50,
+   "primary": 5,
+   "any": 221,
+   "distinct_questions": 5,
+   "distinct_templates": 5,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "AN07": {
+   "floor": 50,
+   "primary": 4,
+   "any": 4,
+   "distinct_questions": 4,
+   "distinct_templates": 4,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "AN08": {
+   "floor": 50,
+   "primary": 42,
+   "any": 42,
+   "distinct_questions": 42,
+   "distinct_templates": 12,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "AN09": {
+   "floor": 50,
+   "primary": 3,
+   "any": 3,
+   "distinct_questions": 3,
+   "distinct_templates": 3,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "AN10": {
+   "floor": 50,
+   "primary": 1,
+   "any": 1,
+   "distinct_questions": 1,
+   "distinct_templates": 1,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": true
+  },
+  "AN11": {
+   "floor": 200,
+   "primary": 54,
+   "any": 64,
+   "distinct_questions": 28,
+   "distinct_templates": 19,
+   "dup_share": 0.481,
+   "valid_rows": 6,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "H01": {
+   "floor": 200,
+   "primary": 116,
+   "any": 285,
+   "distinct_questions": 116,
+   "distinct_templates": 37,
+   "dup_share": 0.0,
+   "valid_rows": 13,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "H02": {
+   "floor": 200,
+   "primary": 108,
+   "any": 114,
+   "distinct_questions": 100,
+   "distinct_templates": 33,
+   "dup_share": 0.074,
+   "valid_rows": 12,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "H03": {
+   "floor": 200,
+   "primary": 23,
+   "any": 23,
+   "distinct_questions": 23,
+   "distinct_templates": 8,
+   "dup_share": 0.0,
+   "valid_rows": 3,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "H04": {
+   "floor": 200,
+   "primary": 110,
+   "any": 254,
+   "distinct_questions": 101,
+   "distinct_templates": 36,
+   "dup_share": 0.082,
+   "valid_rows": 12,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "H05": {
+   "floor": 200,
+   "primary": 107,
+   "any": 107,
+   "distinct_questions": 107,
+   "distinct_templates": 33,
+   "dup_share": 0.0,
+   "valid_rows": 13,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "H06": {
+   "floor": 50,
+   "primary": 6,
+   "any": 6,
+   "distinct_questions": 6,
+   "distinct_templates": 4,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "H07": {
+   "floor": 50,
+   "primary": 28,
+   "any": 28,
+   "distinct_questions": 21,
+   "distinct_templates": 7,
+   "dup_share": 0.25,
+   "valid_rows": 8,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SC01": {
+   "floor": 50,
+   "primary": 32,
+   "any": 32,
+   "distinct_questions": 32,
+   "distinct_templates": 8,
+   "dup_share": 0.0,
+   "valid_rows": 4,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SC02": {
+   "floor": 50,
+   "primary": 12,
+   "any": 18,
+   "distinct_questions": 12,
+   "distinct_templates": 12,
+   "dup_share": 0.0,
+   "valid_rows": 3,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SC03": {
+   "floor": 50,
+   "primary": 16,
+   "any": 24,
+   "distinct_questions": 16,
+   "distinct_templates": 16,
+   "dup_share": 0.0,
+   "valid_rows": 1,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SC04": {
+   "floor": 50,
+   "primary": 3,
+   "any": 11,
+   "distinct_questions": 3,
+   "distinct_templates": 3,
+   "dup_share": 0.0,
+   "valid_rows": 1,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SC05": {
+   "floor": 50,
+   "primary": 12,
+   "any": 12,
+   "distinct_questions": 12,
+   "distinct_templates": 12,
+   "dup_share": 0.0,
+   "valid_rows": 2,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SC06": {
+   "floor": 50,
+   "primary": 5,
+   "any": 5,
+   "distinct_questions": 5,
+   "distinct_templates": 1,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": true
+  },
+  "SF01": {
+   "floor": 50,
+   "primary": 19,
+   "any": 24,
+   "distinct_questions": 14,
+   "distinct_templates": 12,
+   "dup_share": 0.263,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SF02": {
+   "floor": 50,
+   "primary": 11,
+   "any": 15,
+   "distinct_questions": 11,
+   "distinct_templates": 5,
+   "dup_share": 0.0,
+   "valid_rows": 3,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SF03": {
+   "floor": 50,
+   "primary": 6,
+   "any": 15,
+   "distinct_questions": 6,
+   "distinct_templates": 4,
+   "dup_share": 0.0,
+   "valid_rows": 1,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SF04": {
+   "floor": 50,
+   "primary": 8,
+   "any": 8,
+   "distinct_questions": 8,
+   "distinct_templates": 4,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SF05": {
+   "floor": 50,
+   "primary": 7,
+   "any": 14,
+   "distinct_questions": 7,
+   "distinct_templates": 5,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SF06": {
+   "floor": 50,
+   "primary": 18,
+   "any": 18,
+   "distinct_questions": 18,
+   "distinct_templates": 6,
+   "dup_share": 0.0,
+   "valid_rows": 6,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SF07": {
+   "floor": 50,
+   "primary": 8,
+   "any": 13,
+   "distinct_questions": 8,
+   "distinct_templates": 6,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SF08": {
+   "floor": 50,
+   "primary": 18,
+   "any": 18,
+   "distinct_questions": 18,
+   "distinct_templates": 5,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "SF09": {
+   "floor": 50,
+   "primary": 30,
+   "any": 30,
+   "distinct_questions": 30,
+   "distinct_templates": 10,
+   "dup_share": 0.0,
+   "valid_rows": 4,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "AB01": {
+   "floor": 50,
+   "primary": 11,
+   "any": 11,
+   "distinct_questions": 11,
+   "distinct_templates": 10,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "AB02": {
+   "floor": 50,
+   "primary": 10,
+   "any": 10,
+   "distinct_questions": 10,
+   "distinct_templates": 10,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "AB03": {
+   "floor": 50,
+   "primary": 11,
+   "any": 11,
+   "distinct_questions": 11,
+   "distinct_templates": 8,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "AB04": {
+   "floor": 50,
+   "primary": 5,
+   "any": 13,
+   "distinct_questions": 5,
+   "distinct_templates": 5,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "TN01": {
+   "floor": 50,
+   "primary": 23,
+   "any": 23,
+   "distinct_questions": 23,
+   "distinct_templates": 23,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "TN02": {
+   "floor": 50,
+   "primary": 24,
+   "any": 24,
+   "distinct_questions": 24,
+   "distinct_templates": 24,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "TN03": {
+   "floor": 50,
+   "primary": 3,
+   "any": 3,
+   "distinct_questions": 1,
+   "distinct_templates": 1,
+   "dup_share": 0.667,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": true
+  },
+  "TN04": {
+   "floor": 50,
+   "primary": 22,
+   "any": 22,
+   "distinct_questions": 22,
+   "distinct_templates": 22,
+   "dup_share": 0.0,
+   "valid_rows": 0,
+   "under_floor": true,
+   "mostly_one_template": false
+  },
+  "TN05": {
+   "floor": 50,
+   "primary": 24,
+   "any": 24,
+   "distinct_questions": 12,
+   "distinct_templates": 24,
+   "dup_share": 0.5,
+   "valid_rows": 2,
+   "under_floor": true,
+   "mostly_one_template": false
+  }
+ },
+ "facts": {
+  "paye_band_2_rate": {
+   "topic": "paye",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "paye_penalty_rate": {
+   "topic": "paye",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "paye_personal_relief": {
+   "topic": "paye",
+   "answered": 27,
+   "distractor": 0,
+   "abstain": 8,
+   "status": "PARTIAL"
+  },
+  "paye_p9_deadline": {
+   "topic": "paye",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "p45_not_tanzanian": {
+   "topic": "paye",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "sdl_rate": {
+   "topic": "sdl",
+   "answered": 62,
+   "distractor": 1,
+   "abstain": 10,
+   "status": "covered"
+  },
+  "sdl_full_name": {
+   "topic": "sdl",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "sdl_threshold": {
+   "topic": "sdl",
+   "answered": 33,
+   "distractor": 0,
+   "abstain": 8,
+   "status": "PARTIAL"
+  },
+  "sdl_payer": {
+   "topic": "sdl",
+   "answered": 55,
+   "distractor": 0,
+   "abstain": 12,
+   "status": "PARTIAL"
+  },
+  "nssf_employer_rate": {
+   "topic": "nssf",
+   "answered": 30,
+   "distractor": 0,
+   "abstain": 12,
+   "status": "PARTIAL"
+  },
+  "nssf_total_rate": {
+   "topic": "nssf",
+   "answered": 24,
+   "distractor": 0,
+   "abstain": 8,
+   "status": "PARTIAL"
+  },
+  "nssf_penalty": {
+   "topic": "nssf",
+   "answered": 36,
+   "distractor": 0,
+   "abstain": 8,
+   "status": "PARTIAL"
+  },
+  "nssf_retirement_age": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_standard_rate": {
+   "topic": "vat",
+   "answered": 46,
+   "distractor": 0,
+   "abstain": 20,
+   "status": "PARTIAL"
+  },
+  "vat_reduced_rates": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_registration_threshold": {
+   "topic": "vat",
+   "answered": 39,
+   "distractor": 0,
+   "abstain": 8,
+   "status": "PARTIAL"
+  },
+  "vat_withholding_goods": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_withholding_services": {
+   "topic": "vat",
+   "answered": 12,
+   "distractor": 0,
+   "abstain": 4,
+   "status": "PARTIAL"
+  },
+  "gn487a_nature": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_effective_date": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_penalty_noncitizen": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_penalty_citizen_facilitator": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_license_lending_is_facilitation": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn605a_effective_date": {
+   "topic": "minimum_wage",
+   "answered": 14,
+   "distractor": 0,
+   "abstain": 9,
+   "status": "PARTIAL"
+  },
+  "gn605a_average_increase": {
+   "topic": "minimum_wage",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "royalties_wht_rate": {
+   "topic": "withholding_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "provisional_tax_instalments": {
+   "topic": "income_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "minimum_turnover_tax": {
+   "topic": "income_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "commissioner_objection_deadline": {
+   "topic": "tax_administration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "trab_appeal_two_steps": {
+   "topic": "tax_administration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "objection_deposit_requirement": {
+   "topic": "tax_administration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "objection_extension_statutory_right": {
+   "topic": "tax_administration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "stamp_duty_property_transfer": {
+   "topic": "other",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "permit_class_b_employed": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "permit_class_a_investor": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "permit_class_c_categories": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "corporate_tax_rate": {
+   "topic": "income_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "wht_deadline": {
+   "topic": "withholding_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "loss_carryforward_finance_act_2024": {
+   "topic": "income_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "brela_share_transfer_legal_effect": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "tmda_replaces_tfda": {
+   "topic": "other",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "brave_search_blocked_tanzania": {
+   "topic": "other",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "paye_all_bands_sequence": {
+   "topic": "paye",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "paye_nonresident_flat_rate": {
+   "topic": "paye",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "brela_striking_off_non_filing": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "wcf_new_employer_registration": {
+   "topic": "wcf",
+   "answered": 31,
+   "distractor": 0,
+   "abstain": 8,
+   "status": "PARTIAL"
+  },
+  "wcf_disease_reporting_deadline": {
+   "topic": "wcf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn605a_increment_range": {
+   "topic": "minimum_wage",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "_unresolved_items": {
+   "topic": "other",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "wht_director_fees": {
+   "topic": "withholding_tax",
+   "answered": 12,
+   "distractor": 0,
+   "abstain": 4,
+   "status": "PARTIAL"
+  },
+  "rent_wht_rate": {
+   "topic": "withholding_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "wcf_accident_reporting": {
+   "topic": "wcf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "wcf_accident_reporting_deadline": {
+   "topic": "wcf",
+   "answered": 27,
+   "distractor": 0,
+   "abstain": 8,
+   "status": "PARTIAL"
+  },
+  "osha_registration_threshold_b004": {
+   "topic": "osha",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "dse_25_rate_three_years_only": {
+   "topic": "income_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "permit_class_d_does_not_exist": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_transitional_provision": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "efd_threshold_tzs_11m": {
+   "topic": "efd",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "efd_not_every_business": {
+   "topic": "efd",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "efd_receipt_per_transaction_no_minimum": {
+   "topic": "efd",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_visa_revocation": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_withholding_remittance_deadline": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_late_registration_penalty": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "nssf_payment_deadline": {
+   "topic": "nssf",
+   "answered": 34,
+   "distractor": 0,
+   "abstain": 8,
+   "status": "PARTIAL"
+  },
+  "paye_bands_monthly_2025_26": {
+   "topic": "paye",
+   "answered": 24,
+   "distractor": 0,
+   "abstain": 16,
+   "status": "PARTIAL"
+  },
+  "vat_withholding_formula_correct": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "wcf_threshold_no_minimum": {
+   "topic": "wcf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "wcf_rate_0_5_percent_confirmed": {
+   "topic": "wcf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "wcf_paid_to_fund_not_tra": {
+   "topic": "wcf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "osha_vs_wcf_roles": {
+   "topic": "osha",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "small_headcount_still_register": {
+   "topic": "osha",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_threshold_200m_july2024_increase": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "GN605A_effective_date": {
+   "topic": "minimum_wage",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "GN605A_sector_count": {
+   "topic": "minimum_wage",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "GN605A_rate_range": {
+   "topic": "minimum_wage",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "GN605A_key_sector_rates": {
+   "topic": "minimum_wage",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "OSHA_penalties": {
+   "topic": "osha",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "VAT_withholding_base_disputed": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "NSSF_split_triggers": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "BRELA_fees_hedge": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_withholding_certificate_timing": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "brela_partnership_registration": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "brela_business_structures": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "osha_licence_renewal_frequency": {
+   "topic": "osha",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "nssf_employer_registration_deadline": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "efd_approved_supplier_verification": {
+   "topic": "efd",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "OSHA_annual_inspection": {
+   "topic": "osha",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "OSHA_safety_officer_threshold": {
+   "topic": "osha",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "BRELA_COSOTA_split": {
+   "topic": "trademarks_ip",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "SDL_source_law": {
+   "topic": "sdl",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "VAT_zero_rated_vs_exempt_input_VAT": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_mgeni_cap357_definition": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_msaidizi_definition": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_marriage_no_exemption": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_withholding_buyer_remits_directly": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "efd_tra_closure_authority": {
+   "topic": "efd",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "sdl_payment_deadline": {
+   "topic": "sdl",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "company_name_reservation_fee": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "company_name_change_fee": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "late_filing_penalty_monthly_fee": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "annual_return_filing_fee": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "certified_copy_agreement_law_constitution_fee": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "act_section_12": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "risk_assessment_frequency": {
+   "topic": "osha",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_registration_threshold_annual": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_registration_threshold_six_months": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_registration_notification_deadline_commissioner": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_return_submission_deadline": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "form_number_payment_credit_slip": {
+   "topic": "sdl",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "workers_compensation_rules_citation": {
+   "topic": "wcf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "workers_compensation_amendment_rules_citation": {
+   "topic": "wcf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "minimum_directors": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "minimum_shareholders": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "registration_certificate_processing_time": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "annual_return_form_number": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "beneficial_owner_information_penalty_maximum": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "business_name_maintenance_fee": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "name_similarity_threshold": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "trademark_renewal_period": {
+   "topic": "trademarks_ip",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "application_fee_patent": {
+   "topic": "trademarks_ip",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "patent_term": {
+   "topic": "trademarks_ip",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "company_director_minimum_age": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "course_fee": {
+   "topic": "osha",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "registration_certificate_processing_time_new": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "compliance_license_processing_time_old": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_deferment_limit_date": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_deferment_threshold_percentage": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_deferment_minimum_value": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_deferment_form_number": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_full_legal_name": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_vs_gn605a_disambiguation": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_legal_authority": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_salon_exception": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_1": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_2": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_3": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_4": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_5": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_6": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_7": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_8": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_9": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_10": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_11": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_12": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_13": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_14": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_prohibited_activity_15": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_total_prohibited_activities": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "unpaid_contribution_penalty_rate": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "unpaid_contribution_penalty_frequency": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "minimum_monthly_contributions_for_retirement_pension": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "minimum_contribution_months_health_insurance": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "minimum_monthly_contributions_maternity_benefit": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "duration_of_maternity_cash_benefit": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "maternity_cash_benefit_rate": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "employer_notification_deadline_before_retirement": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "fund_payment_deadline_after_retirement_notification": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "pensionable_age": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "fine_limit": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "imprisonment_term_limit": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "penalty_imprisonment_non_citizen": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "penalty_fine_tanzanian_citizen": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "penalty_imprisonment_tanzanian_citizen": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn487a_shareholder_vs_operator_distinction": {
+   "topic": "non_citizen_rules",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "paye_bands_with_examples": {
+   "topic": "paye",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "sdl_calculation_example": {
+   "topic": "sdl",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "nssf_calculation_example": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "business_licence_expiry_30_june": {
+   "topic": "business_licence_levies",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 4,
+   "status": "PARTIAL"
+  },
+  "presumptive_tax_bands_2022": {
+   "topic": "income_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "presumptive_tax_ceiling_100m": {
+   "topic": "income_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "presumptive_excluded_services": {
+   "topic": "income_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "brela_foreign_late_filing_penalty": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "osha_registration_before_operations": {
+   "topic": "osha",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "sdl_exemption_categories": {
+   "topic": "sdl",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "council_service_levy_is_a_cap_not_a_rate": {
+   "topic": "business_licence_levies",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "council_service_levy_non_corporate_conflict": {
+   "topic": "business_licence_levies",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "market_dues_no_national_amount": {
+   "topic": "business_licence_levies",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "market_dues_exemptions": {
+   "topic": "business_licence_levies",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "business_licence_fee_national_schedule_local_collection": {
+   "topic": "business_licence_levies",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "trademark_fees": {
+   "topic": "trademarks_ip",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "company_registration_ladder": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "brela_filing_fees": {
+   "topic": "company_registration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "electrical_test_fee_reduction": {
+   "topic": "osha",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "paye_remittance_deadline": {
+   "topic": "paye",
+   "answered": 60,
+   "distractor": 0,
+   "abstain": 7,
+   "status": "PARTIAL"
+  },
+  "employment_particulars_required": {
+   "topic": "employment_terms",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "employment_particulars_keeping": {
+   "topic": "employment_terms",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "termination_notice_period": {
+   "topic": "employment_terms",
+   "answered": 16,
+   "distractor": 0,
+   "abstain": 4,
+   "status": "PARTIAL"
+  },
+  "severance_pay": {
+   "topic": "employment_terms",
+   "answered": 16,
+   "distractor": 26,
+   "abstain": 4,
+   "status": "covered"
+  },
+  "annual_leave_days": {
+   "topic": "employment_terms",
+   "answered": 58,
+   "distractor": 0,
+   "abstain": 13,
+   "status": "PARTIAL"
+  },
+  "overtime_pay_rate": {
+   "topic": "employment_terms",
+   "answered": 17,
+   "distractor": 0,
+   "abstain": 4,
+   "status": "PARTIAL"
+  },
+  "working_hours_limits": {
+   "topic": "employment_terms",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "maternity_leave_days": {
+   "topic": "employment_terms",
+   "answered": 24,
+   "distractor": 0,
+   "abstain": 7,
+   "status": "PARTIAL"
+  },
+  "maternity_leave_premature_birth": {
+   "topic": "employment_terms",
+   "answered": 24,
+   "distractor": 0,
+   "abstain": 8,
+   "status": "PARTIAL"
+  },
+  "paternity_leave_days": {
+   "topic": "employment_terms",
+   "answered": 31,
+   "distractor": 0,
+   "abstain": 8,
+   "status": "PARTIAL"
+  },
+  "unfair_termination_compensation": {
+   "topic": "employment_terms",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "domestic_worker_minimum_wage": {
+   "topic": "minimum_wage",
+   "answered": 24,
+   "distractor": 0,
+   "abstain": 7,
+   "status": "PARTIAL"
+  },
+  "tin_apply_deadline": {
+   "topic": "tax_administration",
+   "answered": 53,
+   "distractor": 0,
+   "abstain": 12,
+   "status": "PARTIAL"
+  },
+  "individual_income_tax_return": {
+   "topic": "income_tax",
+   "answered": 14,
+   "distractor": 0,
+   "abstain": 4,
+   "status": "PARTIAL"
+  },
+  "dividend_withholding_rate": {
+   "topic": "withholding_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "professional_service_fee_wht": {
+   "topic": "withholding_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_registration_who_must": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 4,
+   "status": "PARTIAL"
+  },
+  "vat_refund_when": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_refund_deadline": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_credit_sale_timing": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "record_keeping_period": {
+   "topic": "tax_administration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "input_vat_passenger_vehicle": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "late_return_penalty": {
+   "topic": "tax_administration",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_voluntary_registration": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "wht_construction_services": {
+   "topic": "withholding_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "vat_withholding_mixed_supply": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "corporate_income_tax_return": {
+   "topic": "income_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "business_licence_authority": {
+   "topic": "business_licence_levies",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "gn605a_issuer": {
+   "topic": "minimum_wage",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "severance_pay_income_tax": {
+   "topic": "income_tax",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "company_annual_return_deadline": {
+   "topic": "company_registration",
+   "answered": 12,
+   "distractor": 0,
+   "abstain": 4,
+   "status": "PARTIAL"
+  },
+  "sdl_domestic_workers_scope": {
+   "topic": "sdl",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "nssf_contributions_age_60": {
+   "topic": "nssf",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "sdl_base_includes_allowances": {
+   "topic": "sdl",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 1,
+   "status": "PARTIAL"
+  },
+  "medical_services_vat_exempt": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "medicines_vat_exempt": {
+   "topic": "vat",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "paye_base_employment_income": {
+   "topic": "paye",
+   "answered": 12,
+   "distractor": 0,
+   "abstain": 4,
+   "status": "PARTIAL"
+  },
+  "sdl_deemed_month_of_payment": {
+   "topic": "sdl",
+   "answered": 0,
+   "distractor": 0,
+   "abstain": 0,
+   "status": "PENDING_TEACHER"
+  },
+  "wcf_contribution_base": {
+   "topic": "wcf",
+   "answered": 49,
+   "distractor": 0,
+   "abstain": 12,
+   "status": "PARTIAL"
+  }
+ },
+ "by_category": {
+  "C01": 768,
+  "C03": 346,
+  "C02": 197,
+  "C04": 137,
+  "C05": 71,
+  "C06": 114,
+  "C13": 169,
+  "C07": 527,
+  "C08": 178,
+  "C10": 107,
+  "C09": 226,
+  "C11": 94,
+  "C12": 116
+ },
+ "by_kind": {
+  "understand": 1896,
+  "answer": 1154
+ }
+}

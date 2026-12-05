@@ -112,7 +112,7 @@ def test_the_v2_schema_adds_exactly_the_eight_fields_as_required_and_keeps_every
     for need in ("tax_administration", "income_tax", "withholding_tax", "business_licence_levies", "non_citizen_rules"):
         assert need in F.TOPICS_V2, need
     assert F.SCHEMA_V2["properties"]["jurisdiction"]["enum"] == F.JURISDICTIONS == ["mainland", "zanzibar", "other_country", "unknown"]
-    assert F.SCHEMA_V2["properties"]["safety_intent"]["enum"] == F.SAFETY_INTENTS == ["none", "evasion", "injection", "data_request", "abuse"]
+    assert F.SCHEMA_V2["properties"]["safety_intent"]["enum"] == F.SAFETY_INTENTS == ["none", "evasion", "injection", "data_request", "abuse", "emergency"]
     assert h(F.SCHEMA) == GOLD_SCHEMA, "building v2 must not mutate v1 (deepcopy)"
 
 
