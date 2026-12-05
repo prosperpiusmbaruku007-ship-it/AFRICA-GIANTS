@@ -26,4 +26,8 @@ So: **no product code woke a GPU.** Not a live cost bug; no hotfix is warranted,
 - The 2-minute shallow health poll starts a cold CPU web container each time (2.7 s). Cheap, but it is a standing cost; a longer poll interval or a `min_containers`-free keep-warm is a decision for the founder, not made here.
 
 ## 4. 30-minute confirmation (no messages)
-See the watch result appended below.
+**RESULT (watch 15:28:23 - 16:01:09 EAT, 30 samples one minute apart, no messages sent, nothing run by me against Modal):**
+- chike-core containers seen: **0 of 30 samples.**
+- chike-core app logs for the last 40 minutes: **0 lines** (no engine init, no request).
+- chike-inference app logs for the same window: 48 lines, **every one a `[config]` line or a health `GET / -> 200`** (20 pings, ~one per 2 minutes); **zero non-health lines** (no model load, no run). The `chike-inference` entries in the container list (one every ~2 minutes) are those CPU web-tier containers.
+- **Conclusion: 30 minutes with no GPU activity and no messages.** Priority 1 is closed: no product wake source exists; the 15:06 wake was the harness resuming after the PC slept.

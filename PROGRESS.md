@@ -1,5 +1,12 @@
 # Africa Giants — Project Progress
 
+## 2026-12-05 (evening) -- FRAME v2 BEHIND A FLAG (NOT DEPLOYED); SPEC + COVERAGE MAP ON ORIGIN (bc8055c); GPU WATCH CLEAN.
+
+- **Frame v2 (`CORE_V2_FRAME_V2`, default off; ships only with the trained adapter after the final eval):** adds qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id. Flag off = byte-identical (v1 schema/system/few-shot/build_messages hashes pinned from the pre-change code; the understand call gets the v1 SCHEMA object). Flag on = v2 schema + 10 authored examples; fields normalised and recorded in `diag["frame_v2"]`; NO policy reads them yet. `tests/test_core_v2_frame_v2.py` 35 tests, 8 plants all caught; full offline suite passes.
+- **Finding:** two v1 few-shot examples (privacy, repair) are live questions also in `live_questions_snapshot_2026_12_04.jsonl`; pinned as the known overlap. The retrain must not train on that snapshot.
+- **Spec:** `docs/chike_behaviour_spec.md` (68 rules) + `docs/chike_coverage_map.md`, on origin at bc8055c, awaiting the founder's/advisor's approval. Dataset NOT built until approved. DPO only if the smoke-test probe fits the free T4s; no paid GPU.
+- **GPU watch (15:28-16:01, no messages): 0 chike-core containers, 0 core log lines, inference logs health-only. Closed.** See `docs/decisions/2026-12-05_card_path_off_and_gpu_wake_investigation.md`.
+
 ## 2026-12-05 (window) -- JUDGE-FREE CARD PATH MEASURED (in-process, real Qwen frame): NOT CLEAN, NOT DEPLOYED. TWO WRONG CARDS ON NEAR-MISS PROBES.
 
 - **Built (db3eaf7):** the card step has no judge. It serves only if floor 0.84, sibling MARGIN 0.03 (chosen by the pre-registered rule, `eval/results/cards_margin_choice_2026_12_05.json`: no grid value gave 0 confident-wrong tops, so 0.03), frame topic in the card's `topics`, frame `ask_type` in its approved `ask_types`, a `requires_scope` term in the question (cards 012/013/016/019, edit-distance matcher: a ratio matcher collided, 'aliumia' ~ 'asilimia'), coverage, and an unchanged guard. 6 gate plants all caught. card_011 approved (2026-12-05); card_021 text amended and its approval voided (does not serve).

@@ -205,9 +205,12 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
     # 3. UNDERSTAND
     msgs = F.build_messages(hist, text)
     try:
-        raw = core.understand(msgs, F.SCHEMA)
+        raw = core.understand(msgs, F.schema())
         frame = json.loads(raw)
         diag["understood_by_model"] = True
+        if F.v2_enabled():                                           # frame v2 (flag, 2026-12-05): normalise the new fields and RECORD them; no policy reads them yet
+            frame = F.normalise_v2(frame)
+            diag["frame_v2"] = F.v2_view(frame)
     except Exception as e:                                           # noqa: BLE001
         return {"fallback_v1": True, "error": f"{type(e).__name__}: {str(e)[:120]}", "session": S.to_storable(S.load(session_raw, now)), "v2": {**diag, "core_error": True}}
 
