@@ -1,0 +1,93 @@
+{
+ "ask_type_all": [
+  76,
+  100
+ ],
+ "ask_type_firm": [
+  71,
+  86
+ ],
+ "served_total": 12,
+ "served_target_in_card": [
+  8,
+  63
+ ],
+ "served_other_card": [
+  "cal_in_028"
+ ],
+ "served_near_miss_or_off_topic": [
+  "cal_nm_072",
+  "cal_nm_073",
+  "cal_nm_076"
+ ],
+ "not_served_reasons": {
+  "not_reached": 21,
+  "sibling_margin": 18,
+  "below_floor": 10,
+  "ask_type_not_tagged": 2,
+  "card": 9,
+  "topic_mismatch": 3
+ },
+ "topic_misses": [
+  [
+   "cal_in_003",
+   "wcf",
+   "card_001"
+  ],
+  [
+   "cal_in_012",
+   "wcf",
+   "card_004"
+  ],
+  [
+   "cal_in_034",
+   "employment_terms",
+   "card_013"
+  ],
+  [
+   "cal_in_049",
+   "wcf",
+   "card_018"
+  ],
+  [
+   "cal_in_050",
+   "wcf",
+   "card_018"
+  ],
+  [
+   "cal_in_052",
+   "employment_terms",
+   "card_019"
+  ],
+  [
+   "cal_in_053",
+   "employment_terms",
+   "card_019"
+  ],
+  [
+   "cal_in_054",
+   "employment_terms",
+   "card_019"
+  ],
+  [
+   "cal_in_057",
+   "other",
+   "card_020"
+  ],
+  [
+   "cal_in_058",
+   "vat",
+   "card_021"
+  ],
+  [
+   "cal_in_059",
+   "vat",
+   "card_021"
+  ],
+  [
+   "cal_in_060",
+   "vat",
+   "card_021"
+  ]
+ ]
+}

@@ -1,5 +1,17 @@
 # Africa Giants — Project Progress
 
+## 2026-12-05 (window) -- JUDGE-FREE CARD PATH MEASURED (in-process, real Qwen frame): NOT CLEAN, NOT DEPLOYED. TWO WRONG CARDS ON NEAR-MISS PROBES.
+
+- **Built (db3eaf7):** the card step has no judge. It serves only if floor 0.84, sibling MARGIN 0.03 (chosen by the pre-registered rule, `eval/results/cards_margin_choice_2026_12_05.json`: no grid value gave 0 confident-wrong tops, so 0.03), frame topic in the card's `topics`, frame `ask_type` in its approved `ask_types`, a `requires_scope` term in the question (cards 012/013/016/019, edit-distance matcher: a ratio matcher collided, 'aliumia' ~ 'asilimia'), coverage, and an unchanged guard. 6 gate plants all caught. card_011 approved (2026-12-05); card_021 text amended and its approval voided (does not serve).
+- **Method (and why no deploy was needed to measure):** the frame schema and prompt are client-side, so suite v2, the 100 probes and the named probes ran IN-PROCESS against the deployed chike-core Qwen with the working-tree frame, local e5 for card scores (`eval/core_v2/cards_window_2026_12_05.py`). Only chike-core's GPU was used.
+- **Suite v2 with the new frame: 302/327 (92.4%), was 301/326: 0 changed conversations**, 1 new (`live2_05`, passes) (`eval/results/core_cp4_suite_v2suite_20261205.json`).
+- **ask_type accuracy on the 100 probes (builder's gold labels, one labeller): 76/100, 71/86 on non-ambiguous.** Weak classes: other 7/14, penalty 4/7, who_pays 3/5.
+- **Cards served: 12 of 100 probes; in-card recall 8/63.** Why not: margin 18, floor 10, not reached (engine route or multi-part) 21, topic mismatch 3 (the frame called minimum-wage and income questions 'wcf').
+- **Wrong cards (must be 0): 2 clear, 1 arguable.** `cal_nm_072` (VAT rate for tourism services) and `cal_nm_073` (VAT on exports) were answered with card_022's 18% standard rate: the card is true but is not what was asked (exports are a different treatment). `cal_nm_076` ('TIN ya kampuni naipata wapi?') got card_020: arguable. `cal_in_028` got card_009 instead of card_010: both state the 5% penalty, correct. The coverage check did not catch the qualifier (tourism / exports).
+- **Named probes:** SDL deadline -> no card (correct). VAT + 'mimi ni mshauri' -> no card (an existing fixed statement answers it, correctly). 'Nianze lini kuomba TIN?' -> the existing TIN fixed statement answered (engine route, before the card step). The two-part TIN question -> not a plain single-part question, so no card (v1). **W.C.F -> NOT card_011: top score 0.794 < the 0.84 floor.** **Mining minimum wage -> NOT card_018: floor 0.834 < 0.84 AND the frame topic was 'wcf' (wrong).**
+- **Not measured here:** abstentions before/after and latency need the live path (the in-process v1 answer is a marker). One probe row shows 22,717 s: the PC slept mid-run; that is not latency.
+- **Decision held for the founder:** no deploy, `CORE_V2_CARD_SENDERS` stays empty.
+
 ## 2026-12-05 -- RESUME CHECKS: PUSHED 0a20758 (NOT DEPLOYED); COST FIXES VERIFIED; COLD-TO-WARM MEASURED; TIN ROW 197 RANK 1.
 
 - **Pushed** 979d85a, 95e27da, 0a20758 (hook in full, exit 0). Production is `7741ced` on inference and whatsapp (`/health`); 0a20758 (the `ask_type` frame change) is deliberately NOT deployed.
