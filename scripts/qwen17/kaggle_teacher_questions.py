@@ -19,7 +19,7 @@ SMOKE TEST EXPECTED OUTPUT (shape; numbers vary):
     [step 6/6] DONE (SMOKE): accepted <a> questions covering <k> facts (plan was 3 items for 3 facts) -> /kaggle/working/teacher_questions_smoke.jsonl
   A smoke run plans 3 items and sends 2 candidates each (6 candidates), and keeps at most ONE question per item, so <a> is at most 3.
   PASS if: the model loads, the plan line says 3 items for 3 facts, <a> is 2 or 3 (0 or 1 means look at the printed rejection reasons before the full run), the smoke file exists, and every rejection reason is one of
-  length, not_swahili, id_or_url, section_number, realism, acronym_casing, duplicate, sealed_exact, sealed_8gram, copies_fact, sealed_paraphrase, unparseable, not_answerable_or_wrong_ask.
+  length, not_swahili, unknown_word, copies_answer, id_or_url, section_number, realism, acronym_casing, duplicate, sealed_exact, sealed_8gram, copies_fact, sealed_paraphrase, unparseable, not_answerable_or_wrong_ask.
 FULL RUN: TEACHER_SMOKE=0. Plan = 205 facts x up to 3 asks = 581 items (19 of the 224 are hand-authored: the 15 listed GN487A activities and 4 skipped keys) x 4 candidates, batched 16, written to teacher_questions.jsonl (a different file from the smoke output, so the two never mix). The log prints a running count; the artifact is written after every batch and the script RESUMES if you re-run it.
 Secrets: optional Kaggle secret AFRICA_GIANTS (a HuggingFace token) to upload the result to the private dataset repo; without it the file stays in /kaggle/working."""
 import json
@@ -64,14 +64,32 @@ def enter_repo(repo):
         sys.path.insert(0, os.path.join(repo, *sub))
 
 
+LOCK = os.path.join(WORK, "teacher.lock")
+
+
+def take_lock_or_exit():
+    """A second copy of this script exits at once with a clear message (it ran 2-3 times concurrently on 2026-12-05, each loading the model and writing the same file). The lock holds the PID."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, here)
+    import sw_quality as SQ
+    ok, pid = SQ.acquire_lock(LOCK)
+    if not ok:
+        print(f"[lock] ANOTHER teacher run is already active (PID {pid}, lock {LOCK}). This copy exits; stop the other first or delete the lock if that PID is gone.", flush=True)
+        sys.exit(3)
+    import atexit
+    atexit.register(SQ.release_lock, LOCK)
+    return pid
+
+
 def main():
     t0 = time.time()
+    me = take_lock_or_exit()
     if SMOKE:
-        print(f"[mode] SMOKE (TEACHER_SMOKE={os.environ.get('TEACHER_SMOKE', '1')!r}): 3 facts, 1 ask each, {N_CANDIDATES} candidates per item, nothing uploaded", flush=True)
+        print(f"[mode] SMOKE pid={me} (TEACHER_SMOKE={os.environ.get('TEACHER_SMOKE', '1')!r}): 3 facts, 1 ask each, {N_CANDIDATES} candidates per item, nothing uploaded", flush=True)
         if os.path.exists(OUT):
             os.remove(OUT)                                  # a smoke run never resumes: it must measure THIS run
     else:
-        print(f"[mode] FULL (TEACHER_SMOKE={os.environ.get('TEACHER_SMOKE')!r}): 205 facts x up to 3 asks (581 items), {N_CANDIDATES} candidates per item", flush=True)
+        print(f"[mode] FULL pid={me} (TEACHER_SMOKE={os.environ.get('TEACHER_SMOKE')!r}): 205 facts x up to 3 asks (581 items), {N_CANDIDATES} candidates per item", flush=True)
     sh([sys.executable, "-m", "pip", "install", "-q", "transformers>=4.51", "accelerate", "bitsandbytes", "sentence-transformers", "numpy"])
     step(1, "deps ok")
     repo = os.path.join(WORK, "AFRICA-GIANTS")

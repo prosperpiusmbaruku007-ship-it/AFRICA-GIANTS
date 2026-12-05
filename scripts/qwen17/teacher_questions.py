@@ -15,6 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_dataset as B  # noqa: E402
+import sw_quality as SQ  # noqa: E402
 
 F = B.F
 ASK_TYPES = [a for a in F.ASK_TYPES if a != "other"]
@@ -131,6 +132,10 @@ class Guards:
             f.append("sealed_8gram")
         if B.ngrams(q, 6) & B.ngrams(fact_text, 6) and n >= 6:
             f.append("copies_fact")
+        if SQ.unknown_words(q):
+            f.append("unknown_word")             # not Swahili the corpus or the core list knows (2026-12-05 smoke: 'kiwanza', 'kipenye', 'kusogosha')
+        if SQ.copies_answer(q, fact_text):
+            f.append("copies_answer")            # a figure/date/3-word run from the answer (2026-12-05 smoke: '30 Januari')
         return f
 
     def paraphrase_bad(self, qs):

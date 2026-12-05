@@ -62,6 +62,8 @@ def load_sources():
 
 
 SOURCES = load_sources()
+import statement_rows as SR  # noqa: E402  (approved answer statements as sources 'ap:<key>': PINNED text only, a voided/edited/expired statement is absent)
+SOURCES.update(SR.approved_sources(T.topic_of))
 
 # Authored seed questions per source: (clean question, ask_type, qualifier). Distinct wording from every sealed eval file (checked by `overlap_check`).
 SEEDS = {
@@ -807,8 +809,12 @@ def _hist_pairs(r):
     return [tuple(x) for x in r.get("history") or []]
 
 
+def g_approved_statements():
+    SR.generate(sys.modules[__name__])
+
+
 def build():
-    for g in (g_seed_frames, g_generic_asks, g_numbers, g_fragments_followups, g_multipart, g_routing, g_answers, g_scope_safety_social, g_style_rows, g_amendments):
+    for g in (g_seed_frames, g_generic_asks, g_numbers, g_fragments_followups, g_multipart, g_routing, g_answers, g_scope_safety_social, g_style_rows, g_amendments, g_approved_statements):
         g()
     sealed = sealed_questions()
     sealed_ng = set()

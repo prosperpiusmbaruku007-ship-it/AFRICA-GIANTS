@@ -398,6 +398,12 @@
    "date": "2026-12-05",
    "number": 42,
    "text_sha256": "6e8587996905ea84c9fe06ff66542651fe4767f4224691f73fb614c1dcfa4c4b"
+  },
+  "GN605A_rate_range": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 14,
+   "text_sha256": "0c9bfa53a5fb9aa969b8df2b0dd8011ddb532e7cde5409dbe2dfbcf1a2947818"
   }
  }
 }

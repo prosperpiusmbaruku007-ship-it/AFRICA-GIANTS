@@ -2,6 +2,12 @@
 
 Runs `scripts/qwen17/kaggle_teacher_questions.py` with Qwen/Qwen3-14B (4-bit) to write realistic Swahili USER QUESTIONS for three facts and filter them. **It writes no answers: answer targets stay verified text only.** No participant text, no external API, no Modal. Nothing is uploaded in smoke mode.
 
+## STATUS 2026-12-05 (late): DO NOT RUN THE FULL TEACHER JOB
+
+The smoke run PASSED technically (plan 3/3, accepted 3, exit 0) but all three accepted questions were unusable Swahili ("kiwanza", "kipenye/kusogosha", a nonsense sentence copying the answer's date). Base Qwen3-14B cannot write natural Swahili and its self-check approves its own errors. **Questions are now AUTHORED by the project** (docs/qwen17_authored_questions/); this script stays only for typo/noise augmentation of APPROVED questions, never for writing questions.
+Changes in the script: two deterministic filters, `unknown_word` (a Swahili lexicon check) and `copies_answer` (a figure/date/3-word run from the answer), both in `scripts/qwen17/sw_quality.py`, with the three smoke questions pinned as must-reject tests (`tests/test_qwen17_quality.py`); and a **single-instance lock** (`/kaggle/working/teacher.lock`, holds the PID): a second copy exits with code 3 and the message "ANOTHER teacher run is already active (PID ...)". The mode line now prints `pid=`. If a session was killed and the lock remains, the next run takes it over when the PID is gone, or delete the file by hand. The cell below is unchanged.
+New valid rejection reasons: `unknown_word`, `copies_answer`.
+
 ## What changed from the first version of this script
 
 - **SMOKE is no longer a constant you edit.** The cell sets `TEACHER_SMOKE`. Unset or anything except `0/false/no/off` means SMOKE, so a forgotten variable costs a 3-fact run and never an unintended full one. The first log line prints which mode ran. (`tests/test_qwen17_teacher.py` pins this.)
