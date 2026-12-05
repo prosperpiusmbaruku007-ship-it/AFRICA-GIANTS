@@ -173,7 +173,7 @@ def checks(key, stmt, extra=()):
         pool |= nums(ROW.get(ek, "")) | nums(" ".join(str(FACTS.get(ek, {}).get(k) or "") for k in ("fact", "correct_value")))
     # A YEAR (not a figure) may also trace to the fact's own verified_by, which records the effective-from label the sources support (e.g. 'in effect since 1 July 2021'); editing the fact's value to carry it would void its card pin.
     for ek in (key, *extra):
-        pool |= set(re.findall(r"(?:19|20)\d\d", str(FACTS.get(ek, {}).get("verified_by") or "")))
+        pool |= set(re.findall(r"\b(?:19|20)\d\d\b", str(FACTS.get(ek, {}).get("verified_by") or "")))
     untraced = sorted(nums(re.sub(r"\(jedwali la ada la BRELA, [^)]*\)", "", stmt)) - pool)   # the capture date of a BRELA fee statement is a citation, not a figure
     if untraced:
         flags.append("UNTRACED FIGURES " + ",".join(untraced))
