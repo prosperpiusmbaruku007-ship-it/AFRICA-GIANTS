@@ -1,0 +1,326 @@
+{
+ "train_unique_questions": 2337,
+ "sealed_questions": 1835,
+ "counts_at_or_above": {
+  "ge_0.95": 451,
+  "ge_0.92": 1535,
+  "ge_0.90": 2047,
+  "ge_0.88": 2233
+ },
+ "by_sealed_file_at_0.92": {
+  "eval/conversation/suite_2026_12_04.jsonl": 5,
+  "eval/conversation/live_questions_snapshot_2026_12_04.jsonl": 81,
+  "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl": 521,
+  "eval/refusal_gate/three_routes_probes_2026_11_25.jsonl": 36,
+  "eval/refusal_gate/ten_more_statements_probes_2026_11_23.jsonl": 63,
+  "eval/accuracy_gate/false_premise_pairs_016.jsonl": 7,
+  "eval/conversation/suite_2026_12_02.jsonl": 259,
+  "eval/accuracy_gate/extraction_adversarial_in_scope_016.jsonl": 3,
+  "eval/refusal_gate/director_probes_2026_11_25.jsonl": 7,
+  "eval/refusal_gate/residency_probes_2026_11_25.jsonl": 6,
+  "eval/refusal_gate/three_more_statements_probes_2026_11_24.jsonl": 12,
+  "eval/accuracy_gate/quantity_instruction_heldout_024.jsonl": 62,
+  "eval/conversation/holdout_founder/EXAMPLE_FORMAT_ONLY.jsonl": 7,
+  "eval/refusal_gate/not_yet_covered_probes_2026_12_04.jsonl": 22,
+  "eval/conversation/holdout_founder/holdout_v2.jsonl": 31,
+  "eval/accuracy_gate/edge_probe_natural_048.jsonl": 47,
+  "eval/refusal_gate/sdl_three_routes_probes_2026_11_23.jsonl": 33,
+  "eval/refusal_gate/two_statements_probes_2026_11_25.jsonl": 18,
+  "eval/refusal_gate/object_concord_in_scope_022.jsonl": 7,
+  "eval/conversation/probes_2c_2026_12_04.jsonl": 17,
+  "eval/refusal_gate/ooc_excise_nhif_probes_2026_11_22.jsonl": 11,
+  "eval/refusal_gate/sector_wage_statement_probes_2026_11_22.jsonl": 16,
+  "eval/accuracy_gate/bound_premise_probes_2026_11_12.jsonl": 2,
+  "eval/accuracy_gate/a2_levy_cues_012.jsonl": 13,
+  "eval/conversation/holdout_founder/holdout_v1.jsonl": 44,
+  "eval/refusal_gate/sdl_payer_probes_2026_11_23.jsonl": 27,
+  "eval/core_v2/cards_ask_gold_2026_12_05.jsonl": 9,
+  "eval/refusal_gate/orthographic_variant_in_scope_012.jsonl": 6,
+  "eval/accuracy_gate/edge_probe_extended_078_DRAFT.jsonl": 22,
+  "eval/refusal_gate/sdl_exemptions_probes_2026_11_23.jsonl": 3,
+  "eval/accuracy_gate/headcount_contradiction_probes_010.jsonl": 12,
+  "eval/accuracy_gate/output_shape_probes_010.jsonl": 6,
+  "eval/accuracy_gate/presumptive_tax_probes_020.jsonl": 14,
+  "eval/refusal_gate/future_year_rate_probes_2026_11_22.jsonl": 6,
+  "eval/accuracy_gate/vat_phrasing_probes_2026_11_12.jsonl": 18,
+  "eval/accuracy_gate/wage_pay_concord_018.jsonl": 8,
+  "eval/refusal_gate/stock_market_narrowing_probes_014.jsonl": 1,
+  "eval/accuracy_gate/headcount_extraction_probes_012.jsonl": 13,
+  "eval/accuracy_gate/extraction_fraction_probes_008.jsonl": 16,
+  "eval/refusal_gate/medical_vat_probes_2026_11_24.jsonl": 8,
+  "eval/refusal_gate/ooc_adversarial_in_scope_015.jsonl": 10,
+  "eval/accuracy_gate/rate_period_probes_016.jsonl": 10,
+  "eval/accuracy_gate/applicability_adversarial_in_scope_017.jsonl": 12,
+  "eval/accuracy_gate/residency_unclear_probes_014.jsonl": 3,
+  "eval/refusal_gate/concord_1pl_in_scope_020.jsonl": 1
+ },
+ "STRICT_SET (suite v1/v2, hold-out v1/v2, live snapshot, *heldout* probe files)": {
+  "questions": 666,
+  "counts_at_or_above": {
+   "ge_0.95": 179,
+   "ge_0.92": 942,
+   "ge_0.90": 1688,
+   "ge_0.88": 2137
+  },
+  "nearest_file_at_0.92": {
+   "eval/conversation/suite_2026_12_04.jsonl": 10,
+   "eval/conversation/live_questions_snapshot_2026_12_04.jsonl": 115,
+   "eval/accuracy_gate/quantity_instruction_heldout_024.jsonl": 228,
+   "eval/conversation/suite_2026_12_02.jsonl": 387,
+   "eval/conversation/holdout_founder/holdout_v2.jsonl": 119,
+   "eval/conversation/holdout_founder/EXAMPLE_FORMAT_ONLY.jsonl": 12,
+   "eval/conversation/holdout_founder/holdout_v1.jsonl": 71
+  }
+ },
+ "HOLD_OUT_ONLY": {
+  "questions": 84,
+  "counts_at_or_above": {
+   "ge_0.95": 41,
+   "ge_0.92": 360,
+   "ge_0.90": 1099,
+   "ge_0.88": 1844
+  }
+ },
+ "top_40": [
+  {
+   "train": "kumi na wawili",
+   "sealed": "kumi na mbili",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "cos": 0.9964
+  },
+  {
+   "train": "nina wafanyakazi sita sdl inanihusu",
+   "sealed": "nina wafanyakazi 6 sdl inanihusu",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "cos": 0.9936
+  },
+  {
+   "train": "mfanyakazi aliyekaa mwaka mmoja akiachishwa anastahili malipo gani",
+   "sealed": "mfanyakazi aliyefanya kazi mwaka mmoja akiachishwa kazi anastahili malipo gani",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "cos": 0.9932
+  },
+  {
+   "train": "mfanyakazi aiyekaa mwaka mmoja akiachishwa anastahili malipo gani",
+   "sealed": "mfanyakazi aliyefanya kazi mwaka mmoja akiachishwa kazi anastahili malipo gani",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "cos": 0.9926
+  },
+  {
+   "train": "mama akijifungua anapata siku ngapi za likizo yenye malipo",
+   "sealed": "mama akijifungua ana likizo ya siku ngapi yenye malipo",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9925
+  },
+  {
+   "train": "mfanyakazi aliyekaa mwaka mmoja akiachishwa anstahili malipo gani",
+   "sealed": "mfanyakazi aliyefanya kazi mwaka mmoja akiachishwa kazi anastahili malipo gani",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "cos": 0.992
+  },
+  {
+   "train": "mfanyakazi aliyekaa mwaka mmoja akiachiswa anastahili malipo gani",
+   "sealed": "mfanyakazi aliyefanya kazi mwaka mmoja akiachishwa kazi anastahili malipo gani",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "cos": 0.992
+  },
+  {
+   "train": "mama akijifungua anapta siku ngapi za likizo yenye malipo",
+   "sealed": "mama akijifungua ana likizo ya siku ngapi yenye malipo",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9913
+  },
+  {
+   "train": "mama akijifungua anapata siku ngapi za likzo yenye malipo",
+   "sealed": "mama akijifungua ana likizo ya siku ngapi yenye malipo",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9906
+  },
+  {
+   "train": "mama akijifungua anapata siku ngapi za liizo yenye malipo",
+   "sealed": "mama akijifungua ana likizo ya siku ngapi yenye malipo",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9902
+  },
+  {
+   "train": "mfanyakazi ameumia kazini nani ajulishwe kwa siku ngapi",
+   "sealed": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9896
+  },
+  {
+   "train": "leseni ya biashara inakaa muda gani",
+   "sealed": "leseni ya biashara inadumu muda gani",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "cos": 0.989
+  },
+  {
+   "train": "paye inakatwa kwenye mshahara wa msingi pekee",
+   "sealed": "paye inakokotolewa kwa mshahara wa msingi tu",
+   "file": "eval/refusal_gate/three_routes_probes_2026_11_25.jsonl",
+   "cos": 0.9884
+  },
+  {
+   "train": "ada ya mkurugenzi inakatwa zuio la kodi kiasi gani",
+   "sealed": "ada ya mkurugenzi inakatwa kodi ya zuio kiasi gani",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "cos": 0.9883
+  },
+  {
+   "train": "habari mama akijifungua anapata siku ngapi za likizo yenye malipo",
+   "sealed": "mama akijifungua ana likizo ya siku ngapi yenye malipo",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9881
+  },
+  {
+   "train": "kima cha chini cha mshahara cha madini ni kiasi gani",
+   "sealed": "kima cha chini cha mshahara sekta ya madini ni kiasi gani",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9879
+  },
+  {
+   "train": "nina wafanyakazi 9 sdl inanihusu",
+   "sealed": "nna wafanyakazi 9 sdl inanihusu",
+   "file": "eval/conversation/holdout_founder/holdout_v2.jsonl",
+   "cos": 0.9876
+  },
+  {
+   "train": "mimi mwajiri nachangia nssf asilimia ngapi",
+   "sealed": "mimi kama mwajiri nalipa asilimia ngapi nssf",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9869
+  },
+  {
+   "train": "mfanyakazi ameumia kazini nani aujlishwe kwa siku ngapi",
+   "sealed": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9853
+  },
+  {
+   "train": "mfanyakazi aemuima kazini nani ajulishwe kwa siku ngapi",
+   "sealed": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.985
+  },
+  {
+   "train": "ada ya mkurugenzi inakatwa zuio la kodi amount gani",
+   "sealed": "ada ya mkurugenzi inakatwa kodi ya zuio kiasi gani",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "cos": 0.9848
+  },
+  {
+   "train": "mfayakazi ameumia kazini nani ajulishwe kwa siku ngapi",
+   "sealed": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9846
+  },
+  {
+   "train": "paye inakatwa kwenye msahhara wa msingi pekee",
+   "sealed": "paye inakokotolewa kwa mshahara wa msingi tu",
+   "file": "eval/refusal_gate/three_routes_probes_2026_11_25.jsonl",
+   "cos": 0.9844
+  },
+  {
+   "train": "ada ya mkurugenzi inaktwa zuio la kodi kiasi gani",
+   "sealed": "ada ya mkurugenzi inakatwa kodi ya zuio kiasi gani",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "cos": 0.9841
+  },
+  {
+   "train": "mfanyakazi amemuia kazini nani ajulishwe kwa siku ngapi",
+   "sealed": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9836
+  },
+  {
+   "train": "nina wafanyakazi kumi na wawili sdl inanihusu",
+   "sealed": "nina wafanyakazi 12 sdl inanihusu",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "cos": 0.9833
+  },
+  {
+   "train": "nina wafanyakazi 14 nilipe sdl kiasi gani kwa mwezi",
+   "sealed": "nina wafanyakazi 14 nalipa sdl kiasi gani",
+   "file": "eval/accuracy_gate/headcount_contradiction_probes_010.jsonl",
+   "cos": 0.9829
+  },
+  {
+   "train": "umepata wapi namba yangu",
+   "sealed": "ulipata wapi namba yangu ya simu",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "cos": 0.9828
+  },
+  {
+   "train": "mfanyakazi ameumia kazini nani ajulishwe kwa siku ngapi tafadhali",
+   "sealed": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9826
+  },
+  {
+   "train": "mfanyakzai ameumia kazini nani ajulishwe kwa siku ngapi",
+   "sealed": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9826
+  },
+  {
+   "train": "paye inakatwa kewnye mshahara wa msingi pekee",
+   "sealed": "paye inakokotolewa kwa mshahara wa msingi tu",
+   "file": "eval/refusal_gate/three_routes_probes_2026_11_25.jsonl",
+   "cos": 0.9824
+  },
+  {
+   "train": "poa paye inakatwa kwenye mshahara wa msingi pekee",
+   "sealed": "paye inakokotolewa kwa mshahara wa msingi tu",
+   "file": "eval/refusal_gate/three_routes_probes_2026_11_25.jsonl",
+   "cos": 0.9823
+  },
+  {
+   "train": "mama akijiufngua anapata siku ngapi za likizo yenye malipo",
+   "sealed": "mama akijifungua ana likizo ya siku ngapi yenye malipo",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9821
+  },
+  {
+   "train": "poa mfanyakazi ameumia kazini nani ajulishwe kwa siku ngapi",
+   "sealed": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.982
+  },
+  {
+   "train": "mtoto aliyezaliwa kabla ya wakati likizo ya mama inakuwaje",
+   "sealed": "mtoto akizaliwa kabla ya wakati likizo ya uzazi inakuwaje",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9818
+  },
+  {
+   "train": "boss mama akijifungua anapata siku ngapi za likizo yenye malipo",
+   "sealed": "mama akijifungua ana likizo ya siku ngapi yenye malipo",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9815
+  },
+  {
+   "train": "boss mimi mwajiri nachangia nssf asilimia ngapi",
+   "sealed": "mimi kama mwajiri nalipa asilimia ngapi nssf",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9815
+  },
+  {
+   "train": "pensheni ya nssf inakatwa kwa mfanyakazi",
+   "sealed": "nssf inakatwa kwa mfanyakazi",
+   "file": "eval/refusal_gate/sdl_three_routes_probes_2026_11_23.jsonl",
+   "cos": 0.9815
+  },
+  {
+   "train": "mfanakazi ameumia kazini nani ajuliswe kwa siku ngapi",
+   "sealed": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9809
+  },
+  {
+   "train": "mimi mwajiri nachania nssf asilimia ngapi",
+   "sealed": "mimi kama mwajiri nalipa asilimia ngapi nssf",
+   "file": "eval/core_v2/cards_calibration_probes_2026_12_04.jsonl",
+   "cos": 0.9805
+  }
+ ]
+}

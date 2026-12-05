@@ -616,7 +616,11 @@ def build():
 
 if __name__ == "__main__":
     import outputs
+    import paraphrase_guard as PG
     kept, dropped, nsealed = build()
+    kept, ndrop, pg_rep = PG.filter_rows(kept)                       # paraphrase-level guard (cosine >= 0.95 to the STRICT sealed set); only here, it is slow
+    dropped["sealed_paraphrase"] = ndrop
+    print("paraphrase guard:", pg_rep)
     rep = outputs.write_outputs(kept, dropped, nsealed)
     under = [r for r, v in rep["per_rule"].items() if v["under_floor"]]
     print("rows built", len(ROWS), "kept", len(kept), "train", rep["train"], "valid", rep["valid"], "dropped", dropped)

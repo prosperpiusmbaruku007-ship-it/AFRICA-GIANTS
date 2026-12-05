@@ -52,3 +52,22 @@ Rows the guard dropped for overlap: 135 (exact 84, 8-gram only 51); sealed quest
 
 `eval/conversation/build_suite.py` mentions any builder module / seed table: NO (no import or reference to lexicon, qwen17, build_dataset or SEEDS).
 The builder never reads a suite file except in the overlap guard. The overlap is therefore SHARED AUTHORSHIP (the same author wrote both sets of Swahili templates in the same register and for the same facts), not shared code or a copied template table. See the conclusion in the founder report.
+
+## Paraphrase level (e5 cosine, `scripts/qwen17/paraphrase_overlap.py`, `eval/results/qwen17_paraphrase_overlap_2026_12_05.json`)
+
+Exact and 8-gram matching miss a near-paraphrase, so every unique kept training question (2,337) was compared with the sealed questions (1,835). **Caveat on the scale:** e5 on short Swahili tax questions has a HIGH FLOOR (0.88-0.92 is common between different questions on the same topic), so only >= 0.95 means "the same sentence, reworded or mistyped".
+
+| against | questions | training questions at cosine >= 0.95 | >= 0.92 | >= 0.90 |
+|---|---|---|---|---|
+| all sealed + probe files | 1,835 | 451 | 1,535 | 2,047 |
+| STRICT set (suite v1/v2, hold-out v1/v2, live snapshot, `*heldout*` probe files) | 666 | **179** | 942 | 1,688 |
+| founder hold-out only (v1 + v2) | 84 | **41** | 360 | 1,099 |
+
+Nearest strict file at >= 0.92: suite 2026-12-02 (387), `quantity_instruction_heldout_024` (228), hold-out v2 (119), live snapshot (115), hold-out v1 (71).
+
+**Action taken:** the builder now drops every kept question with cosine >= 0.95 to the strict set (179 unique questions, 266 rows). The hold-out was compared read-only by the program; no hold-out sentence was displayed, copied or used as an example.
+
+## Conclusion for the founder's question 5
+1. **Where the 135 exact/8-gram overlaps came from:** the suites (66 rows, v1 and v2 share them), the refusal-gate statement probes (about 75 rows, built around the same 43 fixed statements), the card-calibration probes and gold labels (12 + 12), and the live snapshot (7: the bare "6" fragments). Template families: seeds for card_018 and the statements, the pending-slot answers ("Nina wafanyakazi 6, SDL inanihusu?"), the follow-ups, the repeats.
+2. **Was suite v2 built from the same templates?** NOT by shared code or a shared table: `eval/conversation/build_suite.py` references nothing from the builder, and the builder reads a suite file only inside the overlap guard. It is **shared authorship and shared sources**: the same author wrote both sets of Swahili questions, in the same register, about the same 22 cards and 43 statements, so the natural canonical question for a fact appears in both ("SDL inakokotolewa kwenye mshahara wa msingi tu au pamoja na posho?").
+3. **Could eval scores be inflated?** Yes, in two ways, and the exact/8-gram guard only closed the first: (a) exact copies (closed); (b) near-paraphrases of the same canonical question (179 unique training questions at >= 0.95, 41 of them to the hold-out; now dropped). The residual risk is the topic-level kind: training and evaluation both ask about the same facts. That is the intended design for an open-book model (the facts are in the prompt, the model learns to route and phrase), but it means **suite v2 measures phrasing generalisation on KNOWN facts, not knowledge of unseen facts**; the red-team set and the founder's fresh messages are the cleaner measures. Recommendation: the final evaluation reports the suite score twice, with and without the rows that have a >= 0.92 training neighbour.
