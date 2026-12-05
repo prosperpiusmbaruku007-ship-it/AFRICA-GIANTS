@@ -166,7 +166,7 @@
       "fact_key": "vat_registration_threshold",
       "register": "business_market",
       "authority": "TRA (tra.go.tz)",
-      "text_sw": "Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka AU TZS 100,000,000 kwa miezi 6 (Kanuni za VAT, GN 448Y ya 2023).",
+      "text_sw": "Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka AU TZS 100,000,000 kwa miezi 6 (Kanuni za VAT, GN 448Y ya 2023). Mtoa huduma za kitaalamu mwenye leseni au chama cha taaluma anajisajili VAT bila kujali kiasi cha mauzo (Sheria ya VAT).",
       "churn": "high"
     },
     {

@@ -62,13 +62,6 @@
   "fact_sha256": "6736e83bd9409a2fdb8847ad5699a5efa17e63af4d8090f458ca9835c2a140b6",
   "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)"
  },
- "card_021": {
-  "by": "founder",
-  "date": "2026-12-04",
-  "card_sha256": "0a560ca34de8f5a6d218b6f5c9bbe0a37e2731e86bf0725796a7cb34e2d0b150",
-  "fact_sha256": "9175eb78189d3cf278f73446c4c31c538d938db2a84f896fe35dce93da316b95",
-  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)"
- },
  "card_002": {
   "by": "founder",
   "date": "2026-12-04",
@@ -145,5 +138,12 @@
   "card_sha256": "4fba29aa6f9d2fb4859bc465c87059dc6f9131cf42737a23165b569ced8d91a5",
   "fact_sha256": "eec7544bc45f5618d59636b2e32ad4d2714518db837226fc59020135cc69f4e4",
   "note": "approved by the founder 2026-12-04"
+ },
+ "card_011": {
+  "by": "founder",
+  "date": "2026-12-05",
+  "card_sha256": "ba73d42444aeb5eb5fc86bc308a13861fb57fd39b9ba9be6c1ad7bcb8bfd989e",
+  "fact_sha256": "c715eccfcf4146a31bc96093e2dd4fc1f05dd731e70f2aad397346c4e626a9fb",
+  "note": "approved by the founder 2026-12-05 (deadline from GN 185/2016 reg 13(3); tags rate_amount, who_pays, deadline_when)"
  }
 }

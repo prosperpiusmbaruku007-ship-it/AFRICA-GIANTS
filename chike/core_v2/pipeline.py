@@ -259,10 +259,10 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
         except Exception:                                            # noqa: BLE001
             _plain = False
         if _plain:
-            cr = CARDS.run(core, answerer, q, now)
+            cr = CARDS.run(core, answerer, q, now, frame=frame)
             diag["card"] = cr["diag"]
             if cr["kind"] == "card":
-                res = {"reply": cr["text"], "path": "fact:v2:card:" + cr["card_id"], "working": None, "facts": cr["facts"], "model_calls": 1 + cr["model_calls"],      # the understanding call + the judge; NO v1 call
+                res = {"reply": cr["text"], "path": "fact:v2:card:" + cr["card_id"], "working": None, "facts": cr["facts"], "model_calls": 1 + cr["model_calls"],      # the understanding call only (the judge is gone); NO v1 call
                        "guards": [], "frame": frame, "action": "answer", "clarify": False, "card": cr["card_id"]}
                 return finish(res)
     out = _run_answer(answerer, q)

@@ -265,7 +265,7 @@ correct_value: `5% per month`
 
 ---
 
-## card_011 — `wcf_contribution_base` — register: formal — churn: **medium** — DRAFT: awaiting approval
+## card_011 — `wcf_contribution_base` — register: formal — churn: **medium** — **APPROVED by founder, 2026-12-05**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -289,10 +289,6 @@ Authority line appended deterministically: *Thibitisha na WCF (wcf.go.tz).*
 correct_value: `WCF = 0.5% of monthly gross earnings (basic salary + fixed monthly allowances), not cash only; paid by the employer, no deduction from the employee; each month's contribution within one month after the end of that month (GN 185/2016 reg 13(1),(3))`
 
 **Note for the reviewer:** REWRITTEN 2026-12-04 after the R28 check against the WCF contribution page: the page says 0.5% of the employee's MONTHLY gross earnings (basic salary + fixed allowances paid with the monthly salary), paid by the employer, within the month or the next. The earlier 'mapato ya kila mwaka' came from the Act's annual-return provisions. NOTE FOR THE FOUNDER: the served fixed statement (founder-approved 2026-11-25) and the index still say 'annual earnings'; see docs/r28_queue.md item 6. MEDIUM churn. 2026-12-04: the page's 'ndani ya mwezi husika au mwezi unaofuata' gave no usable deadline (founder), so the card now states the Regulation's rule: each month's contribution is due within one month after the end of that month (GN 185/2016 reg 13(3), read directly; GN 668/2021 touches only reg 13(7)). Same wording as card_009's NSSF deadline.
-
-APPROVED: 
-CHANGES: 
-REJECT: 
 
 ---
 
@@ -535,11 +531,11 @@ correct_value: `apply within 15 days of commencing the activity that makes you p
 
 ---
 
-## card_021 — `vat_registration_threshold` — register: business_market — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED** — **APPROVED by founder, 2026-12-04**
+## card_021 — `vat_registration_threshold` — register: business_market — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED** — DRAFT: awaiting approval
 
 **CARD (what a participant would read, before the authority line):**
 
-> Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka AU TZS 100,000,000 kwa miezi 6 (Kanuni za VAT, GN 448Y ya 2023).
+> Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka AU TZS 100,000,000 kwa miezi 6 (Kanuni za VAT, GN 448Y ya 2023). Mtoa huduma za kitaalamu mwenye leseni au chama cha taaluma anajisajili VAT bila kujali kiasi cha mauzo (Sheria ya VAT).
 
 Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 
@@ -550,7 +546,7 @@ Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 | primary source | Government Notice No. 448Y of 2023 (The Value Added Tax (General) (Amendment) Regulations, 2023), s.4, amending Regulation 14 of the VAT (General) Regulations 2015 (GN 225/2015), made under VAT Act Cap.148 s.94/s.28(4) |
 | verified_by | Direct read of GN 448Y/2023 (tra.go.tz) and the original GN 225/2015 Reg.14 (tanzlii.org), 2026-08-31. GN 448Y s.4: "deleting the phrase 'one hundred million shillings' and substituting for it the phrase 'two hundred million shillings'" -- confirmed against Reg.14's original 2015 text (100M). Commencement clause: "deemed to have come into operation on the 1st day of July, 2023." Two other candidate amending GNs from  |
 | fact_sha256 | `9175eb78189d3cf278f73446c4c31c538d938db2a84f896fe35dce93da316b95` |
-| card_sha256 | `0a560ca34de8f5a6d218b6f5c9bbe0a37e2731e86bf0725796a7cb34e2d0b150` |
+| card_sha256 | `abe5338b8e3990b284b165311d71db60d2791c3a0ad729ec621d5a80de9ffd3e` |
 
 **The fact it is drawn from (side by side):**
 
@@ -558,7 +554,11 @@ Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 
 correct_value: `TZS 200M/year or TZS 100M/6 months`
 
-**Note for the reviewer:** Approved (founder 2026-12-04): citing GN 448Y is correct. R2 is AMENDED to 'the instrument that sets the figure (Act or GN, with year)'. HIGH CHURN. TRA public notices checked 2026-12-04 by the founder (web search, list current to 2 December 2026): no notice activating the 16% rate (the latest is still the 2 September 2025 notice that it 'awaits further notice') and no notice changing the VAT registration threshold (TZS 200M / 12 months or TZS 100M / 6 months confirmed by 2026/27 sources). The only 2026 VAT notice (6 August 2026) concerns international transport zero-rating and affects neither card_021 nor card_022. Both cards stand.
+**Note for the reviewer:** AMENDED 2026-12-05 (founder: incomplete for professional service providers): one sentence added from locked fact vat_registration_who_must (CONFIRMED, direct read of the VAT Act Cap.148 R.E.2023 s.29(1) on 2026-11-13; FA2025 s.126 amends s.29 only by adding extension subsections): a licensed professional service provider registers regardless of turnover. The card stays pinned to vat_registration_threshold (its figures); the added sentence has no figure and its source is the other fact. The approval is VOIDED (batch_01_voided.json): RE-APPROVAL NEEDED, and it does not serve until then. Earlier note: Approved (founder 2026-12-04): citing GN 448Y is correct. R2 is AMENDED to 'the instrument that sets the figure (Act or GN, with year)'. HIGH CHURN. TRA public notices checked 2026-12-04 by the founder (web search, list current to 2 December 2026): no notice activating the 16% rate (the latest is still the 2 September 2025 notice that it 'awaits further notice') and no notice changing the VAT registration threshold (TZS 200M / 12 months or TZS 100M / 6 months confirmed by 2026/27 sources). The only 2026 VAT notice (6 August 2026) concerns international transport zero-rating and affects neither card_021 nor card_022. Both cards stand.
+
+APPROVED: 
+CHANGES: 
+REJECT: 
 
 ---
 

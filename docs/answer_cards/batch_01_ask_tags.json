@@ -1,5 +1,5 @@
 {
- "_status": "PROPOSED BY CLAUDE 2026-12-04 FOR FOUNDER REVIEW. NOT APPROVED. NOTHING READS THIS FILE: no card is gated on it and none can be served from it until the founder approves the list and a loader + test are added.",
+ "_status": "APPROVED BY THE FOUNDER 2026-12-05 with changes (card_018 = other, rate_amount; requires_scope added for 012/013/016/019; card_011 approved, tags unchanged; card_021 text amended and NOT re-approved, so it does not serve). `topics` = the frame topics a card may serve under (claude's mapping, listed for review). requires_scope term lists are CLAUDE's drafts of the founder's examples: the card serves only if the question contains one (typo-tolerant, chike/core_v2/cards.scope_hit); they are reported with the measurement for the founder's review.",
  "_ask_types": [
   "rate_amount",
   "deadline_when",
@@ -9,71 +9,111 @@
   "how_process",
   "other"
  ],
- "_rule": "A tag means the card's own text ANSWERS that kind of question. A card that only points elsewhere (card_018) is NOT tagged rate_amount: it states no amount.",
+ "_rule": "A tag means the card's own text ANSWERS that kind of question. A card that only points elsewhere (card_018) is NOT tagged rate_amount: it states no amount. A card is served only if: floor + sibling margin + frame topic in `topics` + frame ask_type in `ask_types` + (if non-empty) a `requires_scope` term in the question + deterministic coverage + the guard leaves the text unchanged. NO judge.",
  "tags": {
   "card_001": {
    "summary": "SDL rate: 3.5% of gross monthly pay, what counts as pay, in force since 1 Jul 2023",
    "ask_types": [
     "rate_amount"
-   ]
+   ],
+   "topics": [
+    "sdl"
+   ],
+   "requires_scope": []
   },
   "card_002": {
    "summary": "SDL applies to employers with 10 or more employees (mainland)",
    "ask_types": [
     "threshold_count"
-   ]
+   ],
+   "topics": [
+    "sdl"
+   ],
+   "requires_scope": []
   },
   "card_003": {
    "summary": "SDL is paid by the employer alone; not deducted from the employee",
    "ask_types": [
     "who_pays"
-   ]
+   ],
+   "topics": [
+    "sdl"
+   ],
+   "requires_scope": []
   },
   "card_004": {
    "summary": "PAYE monthly resident bands (0% to 270,000 ... 30% above 1,000,000)",
    "ask_types": [
     "rate_amount",
     "threshold_count"
-   ]
+   ],
+   "topics": [
+    "paye"
+   ],
+   "requires_scope": []
   },
   "card_005": {
    "summary": "No separate PAYE personal relief; the first TZS 270,000/month at 0% is the tax-free amount",
    "ask_types": [
     "threshold_count",
     "other"
-   ]
+   ],
+   "topics": [
+    "paye"
+   ],
+   "requires_scope": []
   },
   "card_006": {
    "summary": "Employer pays PAYE to TRA by the 7th of the following month",
    "ask_types": [
     "deadline_when"
-   ]
+   ],
+   "topics": [
+    "paye"
+   ],
+   "requires_scope": []
   },
   "card_007": {
    "summary": "NSSF total 20% of gross: 10% employer + 10% employee",
    "ask_types": [
     "rate_amount",
     "who_pays"
-   ]
+   ],
+   "topics": [
+    "nssf"
+   ],
+   "requires_scope": []
   },
   "card_008": {
    "summary": "NSSF employer share is 10% of gross pay",
    "ask_types": [
     "rate_amount"
-   ]
+   ],
+   "topics": [
+    "nssf"
+   ],
+   "requires_scope": []
   },
   "card_009": {
    "summary": "NSSF paid within one month after month-end; late = 5% per month penalty",
    "ask_types": [
     "deadline_when",
     "penalty"
-   ]
+   ],
+   "topics": [
+    "nssf"
+   ],
+   "requires_scope": []
   },
   "card_010": {
    "summary": "NSSF late-payment penalty: 5% per month of unpaid contributions",
    "ask_types": [
     "penalty"
-   ]
+   ],
+   "topics": [
+    "nssf"
+   ],
+   "requires_scope": []
   },
   "card_011": {
    "summary": "WCF: employer pays 0.5% of gross earnings, not deducted from the worker, paid within a month after month-end  [DRAFT, NO APPROVAL RECORD: cannot serve]",
@@ -81,13 +121,33 @@
     "rate_amount",
     "who_pays",
     "deadline_when"
-   ]
+   ],
+   "topics": [
+    "wcf"
+   ],
+   "requires_scope": []
   },
   "card_012": {
    "summary": "New employer registers with WCF within 30 calendar days of the first hire, Form WCR-1",
    "ask_types": [
     "deadline_when",
     "how_process"
+   ],
+   "topics": [
+    "wcf"
+   ],
+   "requires_scope": [
+    "kujisajili",
+    "kusajili",
+    "kusajiliwa",
+    "ajisajili",
+    "nijisajili",
+    "usajili",
+    "kujiandikisha",
+    "mwajiri mpya",
+    "mfanyakazi wa kwanza",
+    "register",
+    "registration"
    ]
   },
   "card_013": {
@@ -95,44 +155,119 @@
    "ask_types": [
     "deadline_when",
     "how_process"
+   ],
+   "topics": [
+    "wcf"
+   ],
+   "requires_scope": [
+    "ajali",
+    "ameumia",
+    "akiumia",
+    "nimeumia",
+    "wameumia",
+    "aliumia",
+    "kuumia",
+    "jeraha",
+    "majeraha",
+    "kujeruhiwa",
+    "amejeruhiwa",
+    "accident",
+    "injury",
+    "injured"
    ]
   },
   "card_014": {
    "summary": "Annual leave at least 28 consecutive days per cycle; when it must be taken",
    "ask_types": [
     "threshold_count"
-   ]
+   ],
+   "topics": [
+    "employment_terms"
+   ],
+   "requires_scope": []
   },
   "card_015": {
    "summary": "Maternity leave 84 paid days (100 for multiple births); notice 3 months + doctor's certificate",
    "ask_types": [
     "threshold_count",
     "how_process"
-   ]
+   ],
+   "topics": [
+    "employment_terms"
+   ],
+   "requires_scope": []
   },
   "card_016": {
    "summary": "Premature birth: paid leave from birth until 40 weeks, plus the 84 days",
    "ask_types": [
     "threshold_count"
+   ],
+   "topics": [
+    "employment_terms"
+   ],
+   "requires_scope": [
+    "njiti",
+    "mtoto njiti",
+    "kabla ya wakati",
+    "kabla ya muda",
+    "kuzaliwa mapema",
+    "azaliwa mapema",
+    "amezaliwa mapema",
+    "aliyezaliwa mapema",
+    "zaliwa mapema",
+    "premature",
+    "preterm",
+    "pre term"
    ]
   },
   "card_017": {
    "summary": "Paternity leave 3 paid days within 7 days of birth (7 if premature) + 4 days for family illness/death",
    "ask_types": [
     "threshold_count"
-   ]
+   ],
+   "topics": [
+    "employment_terms"
+   ],
+   "requires_scope": []
   },
   "card_018": {
    "summary": "Minimum wage set by GN 605A, effective 1 Jan 2026; look up your sector in the Order (NO amount stated)",
    "ask_types": [
-    "deadline_when",
-    "other"
-   ]
+    "other",
+    "rate_amount"
+   ],
+   "topics": [
+    "minimum_wage"
+   ],
+   "requires_scope": [],
+   "_note": "Founder 2026-12-05: the fallback pointer for any non-domestic sector wage question; deadline_when dropped."
   },
   "card_019": {
    "summary": "Domestic-worker minimum wages by category under GN 605A from 1 Jan 2026",
    "ask_types": [
     "rate_amount"
+   ],
+   "topics": [
+    "minimum_wage"
+   ],
+   "requires_scope": [
+    "dada wa kazi",
+    "mfanyakazi wa nyumbani",
+    "wafanyakazi wa nyumbani",
+    "mfanyakazi wa ndani",
+    "wafanyakazi wa ndani",
+    "msaidizi wa ndani",
+    "msaidizi wa nyumbani",
+    "house girl",
+    "housegirl",
+    "house help",
+    "househelp",
+    "house boy",
+    "houseboy",
+    "domestic worker",
+    "domestic workers",
+    "kijakazi",
+    "yaya"
    ]
   },
   "card_020": {
@@ -140,19 +275,32 @@
    "ask_types": [
     "deadline_when",
     "how_process"
-   ]
+   ],
+   "topics": [
+    "business_registration"
+   ],
+   "requires_scope": []
   },
   "card_021": {
    "summary": "VAT registration threshold: TZS 200M a year OR TZS 100M in 6 months (GN 448Y of 2023)",
    "ask_types": [
     "threshold_count"
-   ]
+   ],
+   "topics": [
+    "vat"
+   ],
+   "requires_scope": [],
+   "_note": "Text amended 2026-12-05 (professional service providers); approval voided; serves only after re-approval."
   },
   "card_022": {
    "summary": "VAT standard rate 18% on the mainland; the 16% e-payment rate is not yet operative",
    "ask_types": [
     "rate_amount"
-   ]
+   ],
+   "topics": [
+    "vat"
+   ],
+   "requires_scope": []
   }
  }
 }

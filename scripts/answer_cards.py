@@ -159,7 +159,7 @@ NOTES = {
     "card_018": "Approved as a POINTER ONLY (founder 2026-12-04). No sector-rate cards until those facts have verified_by (`GN605A_key_sector_rates` is LOCKED with none) (R5). R28 DONE: the Order comes into force on 1 January 2026 (para 1) and revokes GN 687 of 2022 (para 7). HIGH CHURN.",
     "card_019": "R28 DONE 2026-12-04 against the official GN 605A PDF, Second Schedule item 4: (a) diplomats and major businessmen 328,000; (b) entitled officers 265,000; (c) not resident in the household 160,000; (d) others 80,000 (monthly). All four match. HIGH CHURN.",
     "card_020": "R28 against Finance Act 2026: CHANGED. FA2026 s.72 substitutes Tax Administration Act s.22(1): the 15-day TIN duty now covers a person potentially liable to tax by reason of EMPLOYMENT or carrying on a business or INVESTMENT, not only one who starts a business. The approved text said business only, so the founder's approval is VOIDED (docs/answer_cards/batch_01_voided.json) and the card is a DRAFT on the new text. The fact's `fact` field (served in the index) still says business only until the R15 regen. MEDIUM churn.",
-    "card_021": "Approved (founder 2026-12-04): citing GN 448Y is correct. R2 is AMENDED to 'the instrument that sets the figure (Act or GN, with year)'. HIGH CHURN. TRA public notices checked 2026-12-04 by the founder (web search, list current to 2 December 2026): no notice activating the 16% rate (the latest is still the 2 September 2025 notice that it 'awaits further notice') and no notice changing the VAT registration threshold (TZS 200M / 12 months or TZS 100M / 6 months confirmed by 2026/27 sources). The only 2026 VAT notice (6 August 2026) concerns international transport zero-rating and affects neither card_021 nor card_022. Both cards stand.",
+    "card_021": "AMENDED 2026-12-05 (founder: incomplete for professional service providers): one sentence added from locked fact vat_registration_who_must (CONFIRMED, direct read of the VAT Act Cap.148 R.E.2023 s.29(1) on 2026-11-13; FA2025 s.126 amends s.29 only by adding extension subsections): a licensed professional service provider registers regardless of turnover. The card stays pinned to vat_registration_threshold (its figures); the added sentence has no figure and its source is the other fact. The approval is VOIDED (batch_01_voided.json): RE-APPROVAL NEEDED, and it does not serve until then. Earlier note: Approved (founder 2026-12-04): citing GN 448Y is correct. R2 is AMENDED to 'the instrument that sets the figure (Act or GN, with year)'. HIGH CHURN. TRA public notices checked 2026-12-04 by the founder (web search, list current to 2 December 2026): no notice activating the 16% rate (the latest is still the 2 September 2025 notice that it 'awaits further notice') and no notice changing the VAT registration threshold (TZS 200M / 12 months or TZS 100M / 6 months confirmed by 2026/27 sources). The only 2026 VAT notice (6 August 2026) concerns international transport zero-rating and affects neither card_021 nor card_022. Both cards stand.",
     "card_022": "Founder's wording, 2026-12-04: the advisor's 'in force' premise was wrong (TRA notice 2 Sep 2025: application depends on a further Commissioner General notice; none found since); approved with HIGH churn. His text ended 'Thibitisha na TRA.'; the tool forbids that sentence inside a card because the authority line is appended deterministically, so it is dropped from the stored text and still reaches the reader. Finance Act 2026 s.91 leaves s.5(6) unchanged. RE-CHECK TRA's public notices page before every card batch (a web search on 2026-12-04 found no implementing notice; the notices page itself was not browsed). TRA public notices checked 2026-12-04 by the founder (web search, list current to 2 December 2026): no notice activating the 16% rate (the latest is still the 2 September 2025 notice that it 'awaits further notice') and no notice changing the VAT registration threshold (TZS 200M / 12 months or TZS 100M / 6 months confirmed by 2026/27 sources). The only 2026 VAT notice (6 August 2026) concerns international transport zero-rating and affects neither card_021 nor card_022. Both cards stand.",
 }
 
@@ -266,21 +266,52 @@ def render(batch):
     print(f"rendered -> {md}")
 
 
+TAGS_NAME = "batch_{}_ask_tags.json"
+
+
+def load_tags(batch):
+    """The founder-approved ask tags for a batch: {card_id: {topics, ask_types, requires_scope}}. A card with no entry is NOT exported (fails closed)."""
+    p = os.path.join(DIR, TAGS_NAME.format(batch))
+    return json.load(open(p, encoding="utf-8"))["tags"] if os.path.exists(p) else {}
+
+
+def check_tags(tags, ask_types, topics):
+    """-> failures for one card's tag entry. PURE."""
+    f = []
+    if not isinstance(tags, dict):
+        return ["no tag entry"]
+    if not tags.get("topics") or not set(tags["topics"]) <= set(topics):
+        f.append(f"topics missing or not frame topics: {tags.get('topics')}")
+    if not tags.get("ask_types") or not set(tags["ask_types"]) <= set(ask_types):
+        f.append(f"ask_types missing or not in the closed enum: {tags.get('ask_types')}")
+    rs = tags.get("requires_scope")
+    if not isinstance(rs, list) or not all(isinstance(x, str) and x.strip() for x in rs):
+        f.append("requires_scope must be a list of non-empty strings (empty = no scope needed)")
+    return f
+
+
 def build_served(batch):
     """The document the inference container loads: ONLY cards that are APPROVED and pass every check (text AND fact pins). Deterministic, so a test can regenerate and compare it."""
     _texts, out, _, _ = paths(batch)
     facts = load_facts()
+    tags = load_tags(batch)
+    sys.path.insert(0, REPO)
+    from chike.core_v2 import frame as _F
     served = []
     for c in json.load(open(out, encoding="utf-8"))["cards"]:
         if c.get("status") != "APPROVED":
             continue
+        tag_problems = check_tags(tags.get(c["id"]), _F.ASK_TYPES, _F.TOPICS)
+        if tag_problems:
+            raise SystemExit(f"{c['id']} is APPROVED but has no valid ask tags, so it cannot be exported: {tag_problems}")
         fact = facts.get(c["fact_key"])
         problems = check_card(c, fact) + check_approval(c, fact)
         if problems:
             raise SystemExit(f"{c['id']} is APPROVED but fails its checks, so it cannot be exported: {problems}")
         served.append({"id": c["id"], "fact_key": c["fact_key"], "text_sw": c["text_sw"], "authority": c["authority"], "churn": c["churn"], "status": "APPROVED",
                        "approved_by": c["approved_by"], "approved_date": c["approved_date"], "card_sha256": c["card_sha256"], "approved_card_sha256": c["approved_card_sha256"],
-                       "fact_sha256": c["fact_sha256"], "finance_act_driven": c["id"] in FINANCE_ACT_DRIVEN})
+                       "fact_sha256": c["fact_sha256"], "finance_act_driven": c["id"] in FINANCE_ACT_DRIVEN,
+                       "topics": tags[c["id"]]["topics"], "ask_types": tags[c["id"]]["ask_types"], "requires_scope": tags[c["id"]]["requires_scope"]})
     return {"_what": "GENERATED by `python scripts/answer_cards.py export %s`; do not edit. Approved, hash-pinned answer cards served by chike/core_v2/cards.py (off unless CORE_V2_CARD_SENDERS lists a sender)." % batch,
             "batch": batch, "cards": served}
 

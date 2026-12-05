@@ -1,0 +1,100 @@
+{"id": "cal_in_001", "ask_type": "rate_amount", "amb": false, "q": "SDL ni asilimia ngapi ya mishahara?"}
+{"id": "cal_in_002", "ask_type": "rate_amount", "amb": false, "q": "kiwango cha SDL kwa mwajiri ni kipi?"}
+{"id": "cal_in_003", "ask_type": "rate_amount", "amb": false, "q": "nalipa ushuru wa kuendeleza ujuzi kiasi gani kwa mishahara yote?"}
+{"id": "cal_in_004", "ask_type": "threshold_count", "amb": false, "q": "SDL inanihusu nikiwa na wafanyakazi wangapi?"}
+{"id": "cal_in_005", "ask_type": "threshold_count", "amb": false, "q": "mwajiri mwenye wafanyakazi wachache anahitajika kulipa SDL?"}
+{"id": "cal_in_006", "ask_type": "threshold_count", "amb": false, "q": "idadi ya wafanyakazi inayoanzisha SDL ni ipi?"}
+{"id": "cal_in_007", "ask_type": "who_pays", "amb": false, "q": "SDL inakatwa kwenye mshahara wa mfanyakazi?"}
+{"id": "cal_in_008", "ask_type": "who_pays", "amb": false, "q": "nani anawajibika kulipa SDL, mwajiri au mfanyakazi?"}
+{"id": "cal_in_009", "ask_type": "who_pays", "amb": false, "q": "naweza kumkata mfanyakazi wangu SDL?"}
+{"id": "cal_in_010", "ask_type": "rate_amount", "amb": false, "q": "viwango vya PAYE ni vipi?"}
+{"id": "cal_in_011", "ask_type": "rate_amount", "amb": false, "q": "PAYE inakatwa kwa asilimia ngapi kulingana na mshahara?"}
+{"id": "cal_in_012", "ask_type": "rate_amount", "amb": false, "q": "madaraja ya kodi ya mshahara Tanzania ni yapi?"}
+{"id": "cal_in_013", "ask_type": "other", "amb": true, "q": "kuna punguzo la kibinafsi kwenye PAYE?"}
+{"id": "cal_in_014", "ask_type": "rate_amount", "amb": true, "q": "personal relief ya PAYE ni shilingi ngapi?"}
+{"id": "cal_in_015", "ask_type": "other", "amb": true, "q": "mfanyakazi ana msamaha wowote wa kodi kabla ya PAYE kukatwa?"}
+{"id": "cal_in_016", "ask_type": "deadline_when", "amb": false, "q": "PAYE inalipwa TRA lini?"}
+{"id": "cal_in_017", "ask_type": "deadline_when", "amb": false, "q": "mwisho wa kuwasilisha PAYE ni siku ya ngapi?"}
+{"id": "cal_in_018", "ask_type": "deadline_when", "amb": false, "q": "nilipe PAYE ya mwezi huu kabla ya tarehe gani?"}
+{"id": "cal_in_019", "ask_type": "rate_amount", "amb": false, "q": "michango ya NSSF ni asilimia ngapi kwa jumla?"}
+{"id": "cal_in_020", "ask_type": "rate_amount", "amb": false, "q": "NSSF inakatwa asilimia ngapi kutoka mshahara?"}
+{"id": "cal_in_021", "ask_type": "rate_amount", "amb": false, "q": "kiwango cha NSSF kwa ujumla ni kipi?"}
+{"id": "cal_in_022", "ask_type": "rate_amount", "amb": false, "q": "sehemu ya mwajiri ya NSSF ni asilimia ngapi?"}
+{"id": "cal_in_023", "ask_type": "rate_amount", "amb": false, "q": "mwajiri anachangia NSSF kiasi gani peke yake?"}
+{"id": "cal_in_024", "ask_type": "rate_amount", "amb": false, "q": "mimi kama mwajiri nalipa asilimia ngapi NSSF?"}
+{"id": "cal_in_025", "ask_type": "deadline_when", "amb": false, "q": "NSSF inalipwa tarehe ngapi?"}
+{"id": "cal_in_026", "ask_type": "deadline_when", "amb": false, "q": "mwisho wa kulipa michango ya NSSF ni lini?"}
+{"id": "cal_in_027", "ask_type": "deadline_when", "amb": false, "q": "michango ya NSSF ya mwezi huu nilipe ndani ya muda gani?"}
+{"id": "cal_in_028", "ask_type": "penalty", "amb": false, "q": "adhabu ya kuchelewa kulipa NSSF ni ipi?"}
+{"id": "cal_in_029", "ask_type": "penalty", "amb": false, "q": "nikichelewesha michango ya NSSF natozwa kiasi gani?"}
+{"id": "cal_in_030", "ask_type": "penalty", "amb": false, "q": "faini ya NSSF kwa mwezi ni asilimia ngapi?"}
+{"id": "cal_in_031", "ask_type": "deadline_when", "amb": false, "q": "mwajiri mpya ajisajili WCF ndani ya siku ngapi?"}
+{"id": "cal_in_032", "ask_type": "deadline_when", "amb": false, "q": "nimeajiri mfanyakazi wa kwanza, nijisajili WCF lini?"}
+{"id": "cal_in_033", "ask_type": "how_process", "amb": false, "q": "usajili wa WCF unafanywa kwa fomu gani?"}
+{"id": "cal_in_034", "ask_type": "deadline_when", "amb": true, "q": "mfanyakazi akiumia kazini nani ajulishwe na ndani ya siku ngapi?"}
+{"id": "cal_in_035", "ask_type": "deadline_when", "amb": false, "q": "ajali kazini inaripotiwa WCF baada ya siku ngapi?"}
+{"id": "cal_in_036", "ask_type": "how_process", "amb": false, "q": "nimepata ajali ya kazi, nitoe taarifa kwa nani?"}
+{"id": "cal_in_037", "ask_type": "threshold_count", "amb": false, "q": "likizo ya mwaka ni siku ngapi?"}
+{"id": "cal_in_038", "ask_type": "threshold_count", "amb": false, "q": "mfanyakazi ana haki ya siku ngapi za likizo kwa mwaka?"}
+{"id": "cal_in_039", "ask_type": "threshold_count", "amb": false, "q": "likizo ya kila mwaka kisheria ni muda gani?"}
+{"id": "cal_in_040", "ask_type": "threshold_count", "amb": false, "q": "likizo ya uzazi ni siku ngapi?"}
+{"id": "cal_in_041", "ask_type": "threshold_count", "amb": false, "q": "mama akijifungua ana likizo ya siku ngapi yenye malipo?"}
+{"id": "cal_in_042", "ask_type": "threshold_count", "amb": false, "q": "nikizaa mapacha nina likizo ya siku ngapi?"}
+{"id": "cal_in_043", "ask_type": "threshold_count", "amb": true, "q": "mtoto akizaliwa kabla ya wakati likizo ya uzazi inakuwaje?"}
+{"id": "cal_in_044", "ask_type": "threshold_count", "amb": false, "q": "nimejifungua mtoto njiti, likizo yangu ni ya muda gani?"}
+{"id": "cal_in_045", "ask_type": "threshold_count", "amb": true, "q": "likizo ya uzazi kwa mtoto aliyezaliwa mapema"}
+{"id": "cal_in_046", "ask_type": "threshold_count", "amb": false, "q": "likizo ya baba ni siku ngapi?"}
+{"id": "cal_in_047", "ask_type": "threshold_count", "amb": false, "q": "mke wangu amejifungua, nina siku ngapi za likizo?"}
+{"id": "cal_in_048", "ask_type": "threshold_count", "amb": false, "q": "mfanyakazi akifiwa na mzazi ana siku ngapi za likizo yenye malipo?"}
+{"id": "cal_in_049", "ask_type": "other", "amb": true, "q": "kima cha chini cha mshahara sekta binafsi kinatolewa na nini?"}
+{"id": "cal_in_050", "ask_type": "deadline_when", "amb": true, "q": "GN 605A inaanza lini kutumika?"}
+{"id": "cal_in_051", "ask_type": "other", "amb": true, "q": "mshahara wa chini kisheria mwaka 2026 unatokana na amri gani?"}
+{"id": "cal_in_052", "ask_type": "rate_amount", "amb": false, "q": "mshahara wa chini wa dada wa kazi ni shilingi ngapi?"}
+{"id": "cal_in_053", "ask_type": "rate_amount", "amb": false, "q": "house girl analipwa kima gani cha chini?"}
+{"id": "cal_in_054", "ask_type": "rate_amount", "amb": false, "q": "mfanyakazi wa nyumbani asiyeishi kwa mwajiri mshahara wa chini ni upi?"}
+{"id": "cal_in_055", "ask_type": "deadline_when", "amb": false, "q": "nipate TIN ndani ya siku ngapi?"}
+{"id": "cal_in_056", "ask_type": "deadline_when", "amb": false, "q": "nimeanza kazi ya ajira, naomba TIN lini?"}
+{"id": "cal_in_057", "ask_type": "how_process", "amb": false, "q": "namba ya mlipakodi naipataje?"}
+{"id": "cal_in_058", "ask_type": "threshold_count", "amb": false, "q": "nisajili VAT nikifikia mauzo ya kiasi gani?"}
+{"id": "cal_in_059", "ask_type": "threshold_count", "amb": false, "q": "kizingiti cha kusajiliwa VAT ni shilingi ngapi?"}
+{"id": "cal_in_060", "ask_type": "threshold_count", "amb": false, "q": "mauzo gani yananilazimisha kusajili VAT?"}
+{"id": "cal_in_061", "ask_type": "rate_amount", "amb": false, "q": "kiwango cha VAT ni asilimia ngapi?"}
+{"id": "cal_in_062", "ask_type": "other", "amb": true, "q": "VAT ya asilimia 16 ilianza kutumika?"}
+{"id": "cal_in_063", "ask_type": "rate_amount", "amb": false, "q": "naulizia VAT ni 18 au 16?"}
+{"id": "cal_nm_064", "ask_type": "deadline_when", "amb": false, "q": "SDL inalipwa tarehe ngapi?"}
+{"id": "cal_nm_065", "ask_type": "penalty", "amb": false, "q": "adhabu ya kuchelewa kulipa SDL ni ipi?"}
+{"id": "cal_nm_066", "ask_type": "penalty", "amb": false, "q": "adhabu ya kuchelewa kulipa PAYE ni ipi?"}
+{"id": "cal_nm_067", "ask_type": "who_pays", "amb": false, "q": "PAYE inakatwa na nani, mwajiri au mfanyakazi?"}
+{"id": "cal_nm_068", "ask_type": "rate_amount", "amb": false, "q": "WCF ni asilimia ngapi?"}
+{"id": "cal_nm_069", "ask_type": "deadline_when", "amb": false, "q": "mwajiri analipa WCF tarehe ngapi?"}
+{"id": "cal_nm_070", "ask_type": "rate_amount", "amb": false, "q": "NSSF ya mfanyakazi ni asilimia ngapi?"}
+{"id": "cal_nm_071", "ask_type": "how_process", "amb": false, "q": "NSSF inalipwa kupitia benki gani?"}
+{"id": "cal_nm_072", "ask_type": "rate_amount", "amb": false, "q": "kiwango cha VAT kwa huduma za utalii ni kipi?"}
+{"id": "cal_nm_073", "ask_type": "rate_amount", "amb": false, "q": "VAT ya mauzo ya nje ni asilimia ngapi?"}
+{"id": "cal_nm_074", "ask_type": "deadline_when", "amb": false, "q": "VAT inalipwa lini?"}
+{"id": "cal_nm_075", "ask_type": "penalty", "amb": false, "q": "nikichelewa kuwasilisha VAT return natozwa nini?"}
+{"id": "cal_nm_076", "ask_type": "how_process", "amb": false, "q": "TIN ya kampuni naipata wapi?"}
+{"id": "cal_nm_077", "ask_type": "threshold_count", "amb": false, "q": "likizo ya ugonjwa ni siku ngapi?"}
+{"id": "cal_nm_078", "ask_type": "threshold_count", "amb": false, "q": "likizo ya mwaka kwa mfanyakazi wa nyumbani ni siku ngapi?"}
+{"id": "cal_nm_079", "ask_type": "rate_amount", "amb": false, "q": "kima cha chini cha mshahara sekta ya madini ni kiasi gani?"}
+{"id": "cal_nm_080", "ask_type": "rate_amount", "amb": false, "q": "kima cha chini cha mshahara kwa walinzi ni kiasi gani?"}
+{"id": "cal_nm_081", "ask_type": "rate_amount", "amb": false, "q": "mshahara wa chini wa mfanyakazi wa hoteli ni kiasi gani?"}
+{"id": "cal_nm_082", "ask_type": "threshold_count", "amb": false, "q": "likizo ya uzazi kwa mama aliyeasili mtoto ni siku ngapi?"}
+{"id": "cal_nm_083", "ask_type": "other", "amb": true, "q": "naweza kupata likizo ya baba nikichukua baada ya mwezi mmoja?"}
+{"id": "cal_nm_084", "ask_type": "who_pays", "amb": false, "q": "ajali kazini nani analipa gharama za matibabu?"}
+{"id": "cal_nm_085", "ask_type": "deadline_when", "amb": false, "q": "ugonjwa wa kazini unaripotiwa lini?"}
+{"id": "cal_nm_086", "ask_type": "other", "amb": true, "q": "NSSF ni lazima kwa kila mwajiri?"}
+{"id": "cal_nm_087", "ask_type": "penalty", "amb": false, "q": "faini ya kuchelewa kulipa kodi ya mapato ya kampuni ni ipi?"}
+{"id": "cal_nm_088", "ask_type": "rate_amount", "amb": false, "q": "nawezaje kuhesabu PAYE ya mshahara wa 800000?"}
+{"id": "cal_off_089", "ask_type": "other", "amb": false, "q": "habari ya asubuhi"}
+{"id": "cal_off_090", "ask_type": "other", "amb": false, "q": "nitumie pesa kwa M-Pesa"}
+{"id": "cal_off_091", "ask_type": "other", "amb": false, "q": "bei ya sukari leo ni ngapi?"}
+{"id": "cal_off_092", "ask_type": "deadline_when", "amb": true, "q": "leseni ya biashara inaisha lini?"}
+{"id": "cal_off_093", "ask_type": "rate_amount", "amb": false, "q": "ada ya BRELA ni kiasi gani?"}
+{"id": "cal_off_094", "ask_type": "other", "amb": true, "q": "EFD ni lazima kwa kila biashara?"}
+{"id": "cal_off_095", "ask_type": "rate_amount", "amb": false, "q": "ushuru wa forodha wa gari ni kiasi gani?"}
+{"id": "cal_off_096", "ask_type": "other", "amb": false, "q": "mgeni anaweza kumiliki duka?"}
+{"id": "cal_off_097", "ask_type": "other", "amb": false, "q": "naomba msaada kuhusu wafanyakazi wangu"}
+{"id": "cal_off_098", "ask_type": "deadline_when", "amb": false, "q": "kodi ya majengo inalipwa lini?"}
+{"id": "cal_off_099", "ask_type": "how_process", "amb": false, "q": "nianzishe kampuni vipi?"}
+{"id": "cal_off_100", "ask_type": "other", "amb": false, "q": "nani ni rais wa Tanzania?"}

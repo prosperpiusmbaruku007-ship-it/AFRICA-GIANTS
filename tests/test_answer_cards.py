@@ -16,7 +16,7 @@ BY_ID = {c["id"]: c for c in BATCH}
 CARD = BY_ID["card_001"]                                  # APPROVED (as written, founder 2026-12-04)
 DRAFT = {k: v for k, v in BY_ID["card_004"].items() if not k.startswith("approv")}; DRAFT["status"] = "DRAFT"   # card_004 text WITHOUT its approval data: text defects are tested without the approval pins interfering
 FACT = FACTS[CARD["fact_key"]]
-APPROVED = {"card_001", "card_002", "card_003", "card_004", "card_005", "card_006", "card_007", "card_008", "card_009", "card_010", "card_013", "card_014", "card_015", "card_018", "card_020", "card_021", "card_022", "card_012", "card_016", "card_017", "card_019"}
+APPROVED = {"card_001", "card_002", "card_003", "card_004", "card_005", "card_006", "card_007", "card_008", "card_009", "card_010", "card_013", "card_014", "card_015", "card_018", "card_020", "card_011", "card_022", "card_012", "card_016", "card_017", "card_019"}
 
 
 def bad(card=CARD, **kw):
@@ -109,7 +109,7 @@ def test_the_founder_is_recorded_as_the_approver_of_exactly_the_cards_he_approve
     assert {c["id"] for c in BATCH if c["status"] == "APPROVED"} == APPROVED
     for c in BATCH:
         if c["status"] == "APPROVED":
-            assert c["approved_by"] == "founder" and c["approved_date"] == "2026-12-04"
+            assert c["approved_by"] == "founder" and c["approved_date"] == ("2026-12-05" if c["id"] == "card_011" else "2026-12-04")
         else:
             assert not c.get("approved_by") and not c.get("approved_card_sha256")
     ap = json.load(open(os.path.join(ROOT, "docs", "answer_cards", "batch_01_approvals.json"), encoding="utf-8"))
@@ -178,7 +178,7 @@ def test_card_020_changed_with_Finance_Act_2026_its_old_approval_is_voided_and_t
     assert c["status"] == "APPROVED" and c["approved_by"] == "founder" and c["approved_date"] == "2026-12-04"
     assert "ajira" in t and "uwekezaji" in t and "siku 15" in t and "siku 7" in t and "Anayeanza biashara" not in t
     v = json.load(open(os.path.join(ROOT, "docs", "answer_cards", "batch_01_voided.json"), encoding="utf-8"))
-    assert set(v) == {"card_020"} and "s.72" in v["card_020"]["reason"] and v["card_020"]["voided"] == "2026-12-04"
+    assert set(v) == {"card_020", "card_021"} and "s.72" in v["card_020"]["reason"] and v["card_020"]["voided"] == "2026-12-04" and v["card_021"]["voided"] == "2026-12-05"
     ap = json.load(open(os.path.join(ROOT, "docs", "answer_cards", "batch_01_approvals.json"), encoding="utf-8"))
     assert "card_020" in ap, "the new text is approved"
     old = {x for k, x in v["card_020"].items() if "sha256" in k}

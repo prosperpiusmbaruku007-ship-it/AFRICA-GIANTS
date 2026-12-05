@@ -7,5 +7,14 @@
   "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)",
   "voided": "2026-12-04",
   "reason": "Finance Act 2026 s.72 substituted Tax Administration Act s.22(1): the 15-day TIN duty now covers a person liable by reason of employment or investment, not only one who starts a business. The approved text said business only. Re-approval needed on the new text."
+ },
+ "card_021": {
+  "by": "founder",
+  "date": "2026-12-04",
+  "card_sha256": "0a560ca34de8f5a6d218b6f5c9bbe0a37e2731e86bf0725796a7cb34e2d0b150",
+  "fact_sha256": "9175eb78189d3cf278f73446c4c31c538d938db2a84f896fe35dce93da316b95",
+  "note": "approved as written by the founder, 2026-12-04 (advisor checked the HIGH-churn cards against current sources)",
+  "voided": "2026-12-05",
+  "reason": "Founder 2026-12-05: card_021 is incomplete for professional service providers (they register regardless of turnover). One sentence added from locked fact vat_registration_who_must (CONFIRMED, VAT Act Cap.148 R.E.2023 s.29(1), no section number in the card per R44). Re-approval needed on the new text."
  }
 }

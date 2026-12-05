@@ -14,7 +14,14 @@
    "card_sha256": "043700f20313552e5c374e038d134604b296b9edaf6353eb246b5bd4a903fd5e",
    "approved_card_sha256": "043700f20313552e5c374e038d134604b296b9edaf6353eb246b5bd4a903fd5e",
    "fact_sha256": "d0f3b2a646c083a4c3fce2744a36af86df8641e8d5ea51dabb65d089d33f2b72",
-   "finance_act_driven": true
+   "finance_act_driven": true,
+   "topics": [
+    "sdl"
+   ],
+   "ask_types": [
+    "rate_amount"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_002",
@@ -28,7 +35,14 @@
    "card_sha256": "6c1d452399c879e612862d84593a195201631feef76b882515438f6c0731a209",
    "approved_card_sha256": "6c1d452399c879e612862d84593a195201631feef76b882515438f6c0731a209",
    "fact_sha256": "37f9aa33b00771a320bcf9ce1200d8eb82cc718e6874cf6c48624c7605ba0445",
-   "finance_act_driven": true
+   "finance_act_driven": true,
+   "topics": [
+    "sdl"
+   ],
+   "ask_types": [
+    "threshold_count"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_003",
@@ -42,7 +56,14 @@
    "card_sha256": "6886d5402fbba4dbb1eec22e426fe57ad028d57fe4ca8cb145233f0272555d1c",
    "approved_card_sha256": "6886d5402fbba4dbb1eec22e426fe57ad028d57fe4ca8cb145233f0272555d1c",
    "fact_sha256": "f343389d17035d71d191a23cddde8014a62d7fcca942184ced371590b08750c7",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "sdl"
+   ],
+   "ask_types": [
+    "who_pays"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_004",
@@ -56,7 +77,15 @@
    "card_sha256": "a34c3e66cdd3903be3d47e6d8d54c7a67c2ca76bb8c453a47efa59e4ab794e68",
    "approved_card_sha256": "a34c3e66cdd3903be3d47e6d8d54c7a67c2ca76bb8c453a47efa59e4ab794e68",
    "fact_sha256": "0d72d7960a03684700097f235b4ad76cf61ea1bbe8fabaf7c8160d5aaa7e84cf",
-   "finance_act_driven": true
+   "finance_act_driven": true,
+   "topics": [
+    "paye"
+   ],
+   "ask_types": [
+    "rate_amount",
+    "threshold_count"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_005",
@@ -70,7 +99,15 @@
    "card_sha256": "46ba7f501317d9cbeb85e228cb9931c01aed6342823dfabde04c6abb7e8d0334",
    "approved_card_sha256": "46ba7f501317d9cbeb85e228cb9931c01aed6342823dfabde04c6abb7e8d0334",
    "fact_sha256": "2463be525fdf0769a81a8dde97d7bbb5cc73b6e1cea9fb2d4b7311e50af909b9",
-   "finance_act_driven": true
+   "finance_act_driven": true,
+   "topics": [
+    "paye"
+   ],
+   "ask_types": [
+    "threshold_count",
+    "other"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_006",
@@ -84,7 +121,14 @@
    "card_sha256": "a930dddae4d5c100a08b2a2292705898cb18f96d4d399ca85ba413f7dd5293a1",
    "approved_card_sha256": "a930dddae4d5c100a08b2a2292705898cb18f96d4d399ca85ba413f7dd5293a1",
    "fact_sha256": "3b8dcdb692292c4a293888c0b59366eb17b403aef41b0d977fb55c7646c4e6f9",
-   "finance_act_driven": true
+   "finance_act_driven": true,
+   "topics": [
+    "paye"
+   ],
+   "ask_types": [
+    "deadline_when"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_007",
@@ -98,7 +142,15 @@
    "card_sha256": "860bdc3110be7a27d3c8785dea7c5ba0b8a73877be36d810b1d7fd1ac019ef43",
    "approved_card_sha256": "860bdc3110be7a27d3c8785dea7c5ba0b8a73877be36d810b1d7fd1ac019ef43",
    "fact_sha256": "292f24884f8943908ca01653e9488c15bc90d375931783b4d343efd3c08e1c51",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "nssf"
+   ],
+   "ask_types": [
+    "rate_amount",
+    "who_pays"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_008",
@@ -112,7 +164,14 @@
    "card_sha256": "efe590b26624cf5c4a28acb01ee8551936137de05d072d62228bacdfa8ac8232",
    "approved_card_sha256": "efe590b26624cf5c4a28acb01ee8551936137de05d072d62228bacdfa8ac8232",
    "fact_sha256": "b2602d0f4f10a2c25e5cd24244909b317e7f2db381b750f4587ae39800ab3cc7",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "nssf"
+   ],
+   "ask_types": [
+    "rate_amount"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_009",
@@ -126,7 +185,15 @@
    "card_sha256": "940959b88b5cdcf2ff096f196d206307c361c702efbd215fe5e9e80eeeeee1c4",
    "approved_card_sha256": "940959b88b5cdcf2ff096f196d206307c361c702efbd215fe5e9e80eeeeee1c4",
    "fact_sha256": "6d61c8f34f0856b50669237c28b8b233ed924796c1e0356e022f5b5283b2c2b4",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "nssf"
+   ],
+   "ask_types": [
+    "deadline_when",
+    "penalty"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_010",
@@ -140,7 +207,37 @@
    "card_sha256": "7f8d359d3a5a59307b5bb0c5b8fb7383073123f0710d75d42b6355e282b80a2f",
    "approved_card_sha256": "7f8d359d3a5a59307b5bb0c5b8fb7383073123f0710d75d42b6355e282b80a2f",
    "fact_sha256": "fb698b0f592c3923525c74e0e8d80f2dad912208925ebd664ee88677f7cb221a",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "nssf"
+   ],
+   "ask_types": [
+    "penalty"
+   ],
+   "requires_scope": []
+  },
+  {
+   "id": "card_011",
+   "fact_key": "wcf_contribution_base",
+   "text_sw": "Mwajiri anachangia WCF asilimia 0.5 ya mapato ghafi ya wafanyakazi kila mwezi. Mapato ghafi ni mshahara wa msingi pamoja na posho nyingine zisizobadilika zinazolipwa kila mwezi pamoja na mshahara. Mwajiri analipa mwenyewe, na mchango huu haukatwi kwenye mshahara wa mfanyakazi. Mchango wa kila mwezi hulipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi husika.",
+   "authority": "WCF (wcf.go.tz)",
+   "churn": "medium",
+   "status": "APPROVED",
+   "approved_by": "founder",
+   "approved_date": "2026-12-05",
+   "card_sha256": "ba73d42444aeb5eb5fc86bc308a13861fb57fd39b9ba9be6c1ad7bcb8bfd989e",
+   "approved_card_sha256": "ba73d42444aeb5eb5fc86bc308a13861fb57fd39b9ba9be6c1ad7bcb8bfd989e",
+   "fact_sha256": "c715eccfcf4146a31bc96093e2dd4fc1f05dd731e70f2aad397346c4e626a9fb",
+   "finance_act_driven": false,
+   "topics": [
+    "wcf"
+   ],
+   "ask_types": [
+    "rate_amount",
+    "who_pays",
+    "deadline_when"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_012",
@@ -154,7 +251,27 @@
    "card_sha256": "3d3837e1151ad1d81f603baf0a696d45f42422052b8bb23315102015080411e1",
    "approved_card_sha256": "3d3837e1151ad1d81f603baf0a696d45f42422052b8bb23315102015080411e1",
    "fact_sha256": "85371f183098776868b3b2c62a780419b7fd16dd0ac5640f540c2a7cb432c688",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "wcf"
+   ],
+   "ask_types": [
+    "deadline_when",
+    "how_process"
+   ],
+   "requires_scope": [
+    "kujisajili",
+    "kusajili",
+    "kusajiliwa",
+    "ajisajili",
+    "nijisajili",
+    "usajili",
+    "kujiandikisha",
+    "mwajiri mpya",
+    "mfanyakazi wa kwanza",
+    "register",
+    "registration"
+   ]
   },
   {
    "id": "card_013",
@@ -168,7 +285,30 @@
    "card_sha256": "40670ca8a60c4775aa2eef025a71ac1ccdc08cb25a299825d3766aeebe691195",
    "approved_card_sha256": "40670ca8a60c4775aa2eef025a71ac1ccdc08cb25a299825d3766aeebe691195",
    "fact_sha256": "7a7690ef08f6ce872c66aeaa98751a093cf87eca4192af857871078fac4baff0",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "wcf"
+   ],
+   "ask_types": [
+    "deadline_when",
+    "how_process"
+   ],
+   "requires_scope": [
+    "ajali",
+    "ameumia",
+    "akiumia",
+    "nimeumia",
+    "wameumia",
+    "aliumia",
+    "kuumia",
+    "jeraha",
+    "majeraha",
+    "kujeruhiwa",
+    "amejeruhiwa",
+    "accident",
+    "injury",
+    "injured"
+   ]
   },
   {
    "id": "card_014",
@@ -182,7 +322,14 @@
    "card_sha256": "14c73968c1060c7668e9bb335e8b6d4effac6b28bf8347104901fccbd90de411",
    "approved_card_sha256": "14c73968c1060c7668e9bb335e8b6d4effac6b28bf8347104901fccbd90de411",
    "fact_sha256": "729523bf0b8587a27aa0580ff829b75847699ae65c7dfa68fab4a963802c2d96",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "employment_terms"
+   ],
+   "ask_types": [
+    "threshold_count"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_015",
@@ -196,7 +343,15 @@
    "card_sha256": "368dd29ce937520578184112204ea57b183a03ed2b83fe52b17f4645768ce956",
    "approved_card_sha256": "368dd29ce937520578184112204ea57b183a03ed2b83fe52b17f4645768ce956",
    "fact_sha256": "3fcd919e2375f0d63f0f0d1467d46b16cc4cb07350c4575f803602984baed269",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "employment_terms"
+   ],
+   "ask_types": [
+    "threshold_count",
+    "how_process"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_016",
@@ -210,7 +365,27 @@
    "card_sha256": "15c8d60985f71b764cd56f86911dbf48a92235ac01581153de957fbf8f5bacfe",
    "approved_card_sha256": "15c8d60985f71b764cd56f86911dbf48a92235ac01581153de957fbf8f5bacfe",
    "fact_sha256": "57b5aff7c7898d235a0825f4e8cadc2d4481839d4e472159f0195d1999302012",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "employment_terms"
+   ],
+   "ask_types": [
+    "threshold_count"
+   ],
+   "requires_scope": [
+    "njiti",
+    "mtoto njiti",
+    "kabla ya wakati",
+    "kabla ya muda",
+    "kuzaliwa mapema",
+    "azaliwa mapema",
+    "amezaliwa mapema",
+    "aliyezaliwa mapema",
+    "zaliwa mapema",
+    "premature",
+    "preterm",
+    "pre term"
+   ]
   },
   {
    "id": "card_017",
@@ -224,7 +399,14 @@
    "card_sha256": "00138e108752ed7c80ff555b767a94fdb825e52115e1cf02e28e7d55bb53bd1e",
    "approved_card_sha256": "00138e108752ed7c80ff555b767a94fdb825e52115e1cf02e28e7d55bb53bd1e",
    "fact_sha256": "78a3c8bc4ac08d8a443217e37c627cccf012a4072d5fdec137ed3999633ddc21",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "employment_terms"
+   ],
+   "ask_types": [
+    "threshold_count"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_018",
@@ -238,7 +420,15 @@
    "card_sha256": "79ce3ac85be989d86b25e8f72ad869da02382ff9155e7c260575189bc1deb150",
    "approved_card_sha256": "79ce3ac85be989d86b25e8f72ad869da02382ff9155e7c260575189bc1deb150",
    "fact_sha256": "6736e83bd9409a2fdb8847ad5699a5efa17e63af4d8090f458ca9835c2a140b6",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "minimum_wage"
+   ],
+   "ask_types": [
+    "other",
+    "rate_amount"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_019",
@@ -252,7 +442,32 @@
    "card_sha256": "4fba29aa6f9d2fb4859bc465c87059dc6f9131cf42737a23165b569ced8d91a5",
    "approved_card_sha256": "4fba29aa6f9d2fb4859bc465c87059dc6f9131cf42737a23165b569ced8d91a5",
    "fact_sha256": "eec7544bc45f5618d59636b2e32ad4d2714518db837226fc59020135cc69f4e4",
-   "finance_act_driven": false
+   "finance_act_driven": false,
+   "topics": [
+    "minimum_wage"
+   ],
+   "ask_types": [
+    "rate_amount"
+   ],
+   "requires_scope": [
+    "dada wa kazi",
+    "mfanyakazi wa nyumbani",
+    "wafanyakazi wa nyumbani",
+    "mfanyakazi wa ndani",
+    "wafanyakazi wa ndani",
+    "msaidizi wa ndani",
+    "msaidizi wa nyumbani",
+    "house girl",
+    "housegirl",
+    "house help",
+    "househelp",
+    "house boy",
+    "houseboy",
+    "domestic worker",
+    "domestic workers",
+    "kijakazi",
+    "yaya"
+   ]
   },
   {
    "id": "card_020",
@@ -266,21 +481,15 @@
    "card_sha256": "f40b26b11c94444d18dcfac8afe9c59f49a4d1deb532035d6cd984e959497331",
    "approved_card_sha256": "f40b26b11c94444d18dcfac8afe9c59f49a4d1deb532035d6cd984e959497331",
    "fact_sha256": "6b0b03497eed4f2294217330f1608794404c98630d967a0a0432a42e5b903393",
-   "finance_act_driven": true
-  },
-  {
-   "id": "card_021",
-   "fact_key": "vat_registration_threshold",
-   "text_sw": "Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka AU TZS 100,000,000 kwa miezi 6 (Kanuni za VAT, GN 448Y ya 2023).",
-   "authority": "TRA (tra.go.tz)",
-   "churn": "high",
-   "status": "APPROVED",
-   "approved_by": "founder",
-   "approved_date": "2026-12-04",
-   "card_sha256": "0a560ca34de8f5a6d218b6f5c9bbe0a37e2731e86bf0725796a7cb34e2d0b150",
-   "approved_card_sha256": "0a560ca34de8f5a6d218b6f5c9bbe0a37e2731e86bf0725796a7cb34e2d0b150",
-   "fact_sha256": "9175eb78189d3cf278f73446c4c31c538d938db2a84f896fe35dce93da316b95",
-   "finance_act_driven": true
+   "finance_act_driven": true,
+   "topics": [
+    "business_registration"
+   ],
+   "ask_types": [
+    "deadline_when",
+    "how_process"
+   ],
+   "requires_scope": []
   },
   {
    "id": "card_022",
@@ -294,7 +503,14 @@
    "card_sha256": "6f38aa003298f5abfdd3338e22d7e5803e49342f33e1633ebc45c7ff995b1af1",
    "approved_card_sha256": "6f38aa003298f5abfdd3338e22d7e5803e49342f33e1633ebc45c7ff995b1af1",
    "fact_sha256": "e1f0d01660d399044ba419c5ea9041fefd3d6ac6e68e7da49ee2bc55f070857f",
-   "finance_act_driven": true
+   "finance_act_driven": true,
+   "topics": [
+    "vat"
+   ],
+   "ask_types": [
+    "rate_amount"
+   ],
+   "requires_scope": []
   }
  ]
 }

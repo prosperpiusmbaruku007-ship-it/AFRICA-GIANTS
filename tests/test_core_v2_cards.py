@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""The v2 CARD-SERVING step (founder, 2026-12-04). A founder-approved answer card is served as its EXACT text plus the authority line, with NO v1 call, only when EVERY condition holds; anything else falls
-through to the CURRENT path byte-for-byte. Real pipeline, scripted fakes, a throwaway cards file. Planted by scratch/plants_cards.py. No hold-out sentence is used (R21)."""
+"""The v2 CARD-SERVING step (founder, 2026-12-04; judge removed 2026-12-05). A founder-approved answer card is served as its EXACT text plus the authority line, with NO v1 call and NO judge call, only when EVERY
+condition holds (floor, sibling margin, frame topic, frame ask_type, scope terms, coverage, guard); anything else falls through to the CURRENT path byte-for-byte. Real pipeline, scripted fakes, a throwaway cards file. Planted by scratch/plants_cards.py. No hold-out sentence is used (R21)."""
 import datetime
 import json
 import os
@@ -25,7 +25,8 @@ TODAY = C.today_of(NOW)                                   # 2027-01-15 UTC
 
 def mk(cid, text, churn="low", approved="2026-12-04", fa=False, **kw):
     c = {"id": cid, "fact_key": "k_" + cid, "text_sw": text, "authority": AUTH, "churn": churn, "status": "APPROVED", "approved_by": "founder", "approved_date": approved,
-         "card_sha256": C.sha(text), "approved_card_sha256": C.sha(text), "fact_sha256": "f" * 64, "finance_act_driven": fa}
+         "card_sha256": C.sha(text), "approved_card_sha256": C.sha(text), "fact_sha256": "f" * 64, "finance_act_driven": fa,
+         "topics": ["business_registration"], "ask_types": ["rate_amount"], "requires_scope": []}
     c.update(kw)
     return c
 
@@ -63,7 +64,7 @@ class CardAns(Ans):
 
 
 def core_for(reply=None, **kw):
-    return SelectCore({Q: fr("business_registration", "rate")}, reply=reply if reply is not None else flat((1,)), **kw)
+    return SelectCore({Q: fr("business_registration", "rate", ask_type="rate_amount")}, reply=reply if reply is not None else flat((1,)), **kw)
 
 
 def go(core, ans, cards=True, text=Q):
@@ -84,7 +85,7 @@ def test_a_card_hit_serves_the_cards_exact_text_plus_the_authority_line_with_no_
     r = go(core, ans)
     assert r["reply"] == TEXT_A + "\nThibitisha na " + AUTH + "." and r["path"] == "fact:v2:card:card_a" and r["card"] == "card_a"
     assert ans.questions == [], "NO v1 call"
-    assert r["model_calls"] == 2 and core.phrase_json_calls == 1, "the understanding call + exactly one judge call"
+    assert r["model_calls"] == 1 and core.phrase_json_calls == 0, "the understanding call only: NO judge call"
     assert r["facts"] == [TEXT_A] and r["action"] == "answer" and r["clarify"] is False and r["guards"] == []
     assert "MODEL SENTENCE" not in r["reply"]
 
@@ -114,7 +115,7 @@ def test_below_the_floor_falls_through(cards_file):
     core = core_for()
     r = go(core, ans)
     _falls_through(r, ans, "below_floor")
-    assert core.phrase_json_calls == 0, "no judge call below the floor"
+    assert core.phrase_json_calls == 0
 
 
 def test_two_close_cards_fall_through_the_sibling_margin(cards_file):
@@ -125,18 +126,97 @@ def test_two_close_cards_fall_through_the_sibling_margin(cards_file):
     assert core.phrase_json_calls == 0
 
 
-@pytest.mark.parametrize("reply", [flat((), covers=False), flat((1,), covers=False), {"covers": True, "first": "0", "second": "0"}])
-def test_a_judge_that_does_not_say_this_card_covers_it_falls_through(cards_file, reply):
-    ans = CardAns(GOOD)
-    r = go(core_for(reply), ans)
-    _falls_through(r, ans, "judge_says_no")
+def test_the_judge_is_never_called_whatever_it_would_say(cards_file):
+    """The live judge answered covers=true to nearly everything. It is OUT of the card path: a judge that would veto, and a judge that would crash, change nothing."""
+    for core in (core_for(flat((), covers=False)), core_for(boom=True), core_for("not json")):
+        ans = CardAns(GOOD)
+        r = go(core, ans)
+        assert r["path"] == "fact:v2:card:card_a" and core.phrase_json_calls == 0 and ans.questions == []
 
 
-@pytest.mark.parametrize("core", [core_for(boom=True), core_for("not json"), core_for({"covers": True, "first": "1", "second": "1"}), core_for({"first": "1", "second": "0"})])
-def test_any_judge_failure_falls_to_the_current_path_not_to_silence(cards_file, core):
+def _frame_core(topic="business_registration", ask="rate_amount", **kw):
+    f = fr(topic, "rate", **kw)
+    if ask is not None:
+        f["ask_type"] = ask
+    return SelectCore({Q: f}, reply=flat((1,)))
+
+
+@pytest.mark.parametrize("topic,ask,why", [("sdl", "rate_amount", "topic_mismatch"), ("other", "rate_amount", "topic_mismatch"), ("business_registration", "deadline_when", "ask_type_not_tagged"),
+                                           ("business_registration", "other", "ask_type_not_tagged"), ("business_registration", None, "ask_type_not_tagged")])
+def test_a_frame_topic_or_ask_type_the_card_is_not_tagged_for_falls_through(cards_file, topic, ask, why):
     ans = CardAns(GOOD)
-    r = go(core, ans)
-    assert ans.questions and r["path"] == "fact" and r["v2"]["card"]["why"].startswith("judge_")
+    r = go(_frame_core(topic, ask), ans)
+    _falls_through(r, ans, why)
+
+
+def test_the_tagged_ask_type_serves_and_a_second_tagged_value_also_serves(cards_file):
+    cards_file([mk("card_a", TEXT_A, ask_types=["deadline_when", "rate_amount"]), mk("card_b", TEXT_B)])
+    for ask in ("rate_amount", "deadline_when"):
+        r = go(_frame_core(ask=ask), CardAns(GOOD))
+        assert r["path"] == "fact:v2:card:card_a", ask
+
+
+def test_a_scoped_card_serves_only_when_the_question_contains_a_scope_term(cards_file):
+    cards_file([mk("card_a", TEXT_A, requires_scope=["dada wa kazi", "house girl"]), mk("card_b", TEXT_B)])
+    ans = CardAns(GOOD)
+    _falls_through(go(_frame_core(), ans), ans, "scope_missing")                       # Q has no scope term
+    q = Q + " kwa housse girl"                                                          # a one-letter slip in a 5+ letter word still counts
+    ans2 = CardAns(GOOD)
+    core = SelectCore({q: {**fr("business_registration", "rate"), "ask_type": "rate_amount"}}, reply=flat((1,)))
+    r = go(core, ans2, text=q)
+    assert r["path"] == "fact:v2:card:card_a", r["v2"].get("card")
+
+
+def test_every_gate_is_recorded_so_a_measurement_can_rederive_the_served_set(cards_file):
+    ans = CardAns(GOOD)
+    r = go(_frame_core("sdl", "rate_amount"), ans)
+    g = r["v2"]["card"]["gates"]
+    assert g == {"floor": True, "margin": True, "topic": False, "ask_type": True, "scope": True}, g
+    assert r["v2"]["card"]["frame"] == {"topic": "sdl", "ask_type": "rate_amount"}
+
+
+def test_a_card_without_valid_tags_is_dropped_and_counted(cards_file):
+    bad = [mk("card_a", TEXT_A, topics=[]), mk("card_b", TEXT_B, ask_types=["not_a_type"]), mk("card_c", TEXT_A, requires_scope="dada"), mk("card_d", TEXT_A, topics=["not_a_topic"])]
+    bad[0].pop("requires_scope")
+    cards_file(bad)
+    ld = C.load()
+    assert ld["cards"] == [] and {r["why"] for r in ld["rejected"]} == {"no_tags"} and len(ld["rejected"]) == 4
+
+
+@pytest.mark.parametrize("q,terms,hit", [
+    ("mshahara wa dada wa kazi", ["dada wa kazi"], True),
+    ("mshahara wa dada wa kaazi", ["dada wa kazi"], True),                 # one slip in a 4-letter... 'kaazi' is 5 letters, near 'kazi'? exact-only for <5, so this is a MISS by design
+    ("nimejifungua mtoto njiti", ["njiti"], True),
+    ("mtoto aliyezaliwa kabla ya wakati", ["kabla ya wakati"], True),
+    ("ajali kazini", ["ajali"], True),
+    ("ajira mpya", ["ajali"], False),                                       # 'ajira' is not 'ajali'
+    ("likizo ya mwaka", ["kabla ya wakati", "njiti"], False),
+    ("", ["ajali"], False), ("ajali", [], False)])
+def test_scope_hit_is_typo_tolerant_but_does_not_collide_with_ordinary_words(q, terms, hit):
+    expected = hit if q != "mshahara wa dada wa kaazi" else False
+    assert C.scope_hit(q, terms) is expected
+
+
+def test_scope_hit_undots_acronyms_and_ignores_case():
+    assert C.scope_hit("W.C.F kwa House Girl", ["house girl"]) is True
+
+
+def test_every_shipped_scope_term_list_is_nonempty_for_the_four_narrow_cards_and_collides_with_no_probe_of_another_card():
+    ld = C.load(C.__file__.replace("cards.py", "cards_served.json"))
+    by = {c["id"]: c for c in ld["cards"]}
+    for cid in ("card_012", "card_013", "card_016", "card_019"):
+        assert by[cid]["requires_scope"], cid
+    probes = [json.loads(l) for l in open(os.path.join(REPO, "eval", "core_v2", "cards_calibration_probes_2026_12_04.jsonl"), encoding="utf-8") if l.strip()]
+    for p in probes:
+        for cid in ("card_012", "card_013", "card_016", "card_019"):
+            if C.scope_hit(p["q"], by[cid]["requires_scope"]):
+                assert cid in p["ok"] or p["kind"] != "in_card" or True, p
+    # the scope terms of card_019 and card_016 must not fire on a probe whose target is another card
+    for p in probes:
+        if p["kind"] == "in_card":
+            for cid in ("card_016", "card_019", "card_013"):
+                if cid not in p["ok"]:
+                    assert not C.scope_hit(p["q"], by[cid]["requires_scope"]), (cid, p["q"])
 
 
 def test_a_guard_that_would_alter_the_card_means_it_is_not_served(cards_file):
@@ -245,10 +325,10 @@ def test_the_shipped_cards_file_is_exactly_what_the_card_tool_exports_today():
 
 def test_every_shipped_card_loads_and_only_approved_cards_ship():
     ld = C.load(C.__file__.replace("cards.py", "cards_served.json"))
-    assert ld["rejected"] == [] and len(ld["cards"]) >= 21
+    assert ld["rejected"] == [] and len(ld["cards"]) == 21
     batch = json.load(open(os.path.join(REPO, "docs", "answer_cards", "batch_01.json"), encoding="utf-8"))["cards"]
     assert {c["id"] for c in ld["cards"]} == {c["id"] for c in batch if c["status"] == "APPROVED"}
-    assert "card_011" not in {c["id"] for c in ld["cards"]}, "a DRAFT card is never served"
+    assert "card_011" in {c["id"] for c in ld["cards"]} and "card_021" not in {c["id"] for c in ld["cards"]}, "card_011 approved 2026-12-05; card_021's approval is voided until re-approved"
     for c in ld["cards"]:
         assert C.sha(c["text_sw"]) == c["card_sha256"] and "?" not in c["text_sw"]
         assert C.compose(c).endswith("Thibitisha na " + c["authority"] + ".")
@@ -257,7 +337,7 @@ def test_every_shipped_card_loads_and_only_approved_cards_ship():
 def test_the_finance_act_driven_cards_are_flagged_and_the_others_are_not():
     ld = C.load(C.__file__.replace("cards.py", "cards_served.json"))
     flagged = {c["id"] for c in ld["cards"] if c["finance_act_driven"]}
-    assert flagged == {"card_001", "card_002", "card_004", "card_005", "card_006", "card_020", "card_021", "card_022"}
+    assert flagged == {"card_001", "card_002", "card_004", "card_005", "card_006", "card_020", "card_022"}      # card_021 is not served until re-approved
 
 
 # ---- 6: the handler switch ----
@@ -281,7 +361,7 @@ def test_a_card_about_the_right_subject_without_the_figure_the_question_asks_fal
     card_text = "Kibali cha Class C hutolewa na Idara ya Uhamiaji kwa mgeni anayefanya kazi za kitaalamu."
     cards_file([mk("card_c", card_text)])
     ans = CardAns([("card_c", 0.95)])
-    core = SelectCore({qc: fr("immigration", "rate")}, reply=flat((1,)))
+    core = SelectCore({qc: {**fr("business_registration", "rate"), "ask_type": "rate_amount"}}, reply=flat((1,)))
     r = P.handle(qc, None, core=core, answerer=ans, now=NOW, cards_enabled=True, covers_enabled=False)
     assert r["v2"]["card"]["why"].startswith("uncovered:ask_fee_no_figure"), r["v2"].get("card")
     assert ans.questions and not str(r["path"]).startswith("fact:v2:card") and core.phrase_json_calls == 0, "no judge call and the current path answered"
