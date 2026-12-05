@@ -3,6 +3,7 @@
 
 Stored by the handler in a modal.Dict keyed by the SENDER HASH (never a phone number) and DELETED by FUTA. The stored turns are the participant's own words, which the first-contact
 disclosure covers (messages are kept to improve Chike) -- but they are personal data, so they expire and FUTA removes them.
+WITH THE FRAME-V2 FLAG ON an answered turn also stores a compact (<= 300 chars) copy of CHIKE's own answer (`frame.memory_answer`); it is the same kind of record, expires with the session and is removed by FUTA.
 """
 import copy
 

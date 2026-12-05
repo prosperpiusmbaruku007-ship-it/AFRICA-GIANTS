@@ -649,11 +649,11 @@
       "pingamizi.{0,20}ni siku 90(?! ya rufaa)",
       "muda wa pingamizi ni siku 90"
     ],
-    "primary_source": "https://taxsummaries.pwc.com/tanzania/corporate/tax-administration",
-    "verified_by": "Finance Act 2020 amendment to Tax Administration Act confirmed by PWC",
+    "primary_source": "Tax Administration Act Cap.438 R.E.2023 s.62(10)-(11): 'The Commissioner General shall determine an objection to a tax decision within six months from the date of admission of the notice of objection'; if he does not, the tax assessment or tax decision is treated as confirmed and the objector may appeal to the Board.",
+    "verified_by": "R28 2026-12-06: direct read of the Tax Administration Act Cap.438 R.E.2023 (TRA-hosted PDF, 'THE TAX ADMINISTRATION ACT [CAP. 438 R.E. 2023]'). Value unchanged (6 months from admission); the citation moves from a PwC summary page to the Act.",
     "effective_date": "2020-07-01",
     "status": "CONFIRMED",
-    "verified_as_at": "unknown"
+    "verified_as_at": "2026-12-06"
   },
   "trab_appeal_two_steps": {
     "fact": "TRAB appeal requires TWO steps: (1) Notice of Intention within 30 days AND (2) Statement of Appeal within 45 days",
@@ -694,7 +694,7 @@
   },
   "objection_extension_statutory_right": {
     "fact": "Extension of the 30-day objection period is a STATUTORY RIGHT — NOT very rare. Apply within 7 days before expiry.",
-    "correct_value": "Statutory right — apply 7 days before expiry, max 30 more days",
+    "correct_value": "Statutory right: a person with a reasonable ground may apply for an extension of the 30-day objection period, and the Commissioner General shall grant it once satisfied by the reason stated (Tax Administration Act Cap.438 R.E.2023 s.62(2)-(3)). The Act states no day-count for applying and no maximum extension.",
     "wrong_patterns": [
       "nadra sana",
       "very rare",
@@ -703,10 +703,12 @@
       "rarely granted"
     ],
     "primary_source": "Tax Administration Act Cap.438 R.E.2023, s.62(2)-(3): 'A person who has reasonable ground to warrant extension of time to file an objection... may apply for an extension of time. Where the Commissioner General is satisfied by the reason stated... he shall grant the extension of time' -- the mandatory 'shall grant' (once satisfied) is the statute-tier confirmation that this is a right, not a rare discretionary favour",
-    "verified_by": "Direct read (2026-09-02) of Tax Administration Act Cap.438 R.E.2023 PDF, s.62(2)-(3) -- confirms the core CORE claim (extension is statutory, not rare) at statute-tier, same section already used for the neighbouring objection_deposit_requirement fact (s.62(7)-(9)). The specific operational figures in this fact's own text -- 'apply within 7 days before expiry' and 'max 30 more days' -- were NOT found in s.62 itself and are not yet cross-checked against Regulations (GN 101/2016, cited elsewhere in this project for adjacent objection-procedure detail); those two numbers remain at TRA-portal tier only, not statute-tier, pending a Regulations read this pass did not reach.",
+    "verified_by": "R28 2026-12-06: direct read of the Tax Administration Act Cap.438 R.E.2023 (TRA-hosted PDF) s.62(1)-(3): objection within thirty days; a person with reasonable ground 'may apply for an extension of time'; the Commissioner General, once satisfied, 'shall grant'. The operational figures in the old fact text ('apply within 7 days before expiry', 'max 30 more days') are NOT in the Act (the 2026-09-02 verified_by already said they were not found at statute tier). The only 7-day rule in s.62 is a different one: extension of time to submit evidence (s.62(8)).",
     "effective_date": "2020-07-01",
     "status": "CONFIRMED",
-    "verified_as_at": "2026-09-02"
+    "verified_as_at": "2026-09-02",
+    "correction_note": "2026-12-06 R37 (advisor review, item 20): the served index row still states 'Apply within 7 days before expiry'. Row text change deferred to the next R15 regen (`_pending_fact_text_r15`).",
+    "_pending_fact_text_r15": "Kuongezewa muda wa siku 30 za pingamizi la kodi ni haki ya kisheria, si jambo la nadra: mwenye sababu za msingi anaweza kuomba, na Kamishna Mkuu akiridhika hutoa nyongeza (Sheria ya Usimamizi wa Kodi)."
   },
   "stamp_duty_property_transfer": {
     "fact": "Stamp duty on transfer/conveyance of land or buildings is TIERED: 0.5% on the first TZS 100,000 of consideration/market value, then 1% on the value in excess of TZS 100,000 (Stamp Duty Act, Cap.189, Schedule, Article 22(b) 'CONVEYANCE') -- NOT a flat 1%.",
@@ -836,7 +838,7 @@
   },
   "brela_share_transfer_legal_effect": {
     "fact": "Share transfer without BRELA notification MAY LACK LEGAL EFFECT AGAINST THIRD PARTIES — it is not absolutely void",
-    "correct_value": "May lack legal effect against third parties",
+    "correct_value": "A company which has transferred or transmitted its shares must notify the Registrar within twenty-eight days from the date of transfer or transmission, attaching a copy of a tax clearance certificate (Companies Act Cap.212 R.E.2023 s.86). The section does not state a consequence for the transfer's effect against third parties.",
     "wrong_patterns": [
       "hana nguvu ya kisheria kabisa",
       "has absolutely no legal force",
@@ -844,11 +846,13 @@
       "uhamishaji ni batili",
       "completely invalid without BRELA"
     ],
-    "primary_source": "https://www.brela.go.tz",
-    "verified_by": "Companies Act 2002",
+    "primary_source": "Companies Act Cap.212 R.E.2023 s.86(1)-(2) (section inserted by Act No. 5 of 2021 s.32): 'A company which has transferred or transmitted its shares shall, within twenty-eight days from the date of transfer or transmission, notify the Registrar in such a manner as may be prescribed in the regulations. The notification ... shall be attached with a copy of tax clearance certificate.'",
+    "verified_by": "R28 2026-12-06: direct read of the cached Companies Act Cap.212 R.E.2023 PDF (data/source_documents/brela/companies_act_cap212_re2023.pdf, running header '[CAP. 212 R.E. 2023]'). The earlier verified_by 'Companies Act 2002' and the BRELA homepage source gave no section; the claim 'may lack legal effect against third parties' is NOT in s.86 and no other section read states it.",
     "effective_date": "2025-01-01",
-    "status": "CONFIRMED",
-    "verified_as_at": "unknown"
+    "status": "CORRECTED 2026-12-06 (R28): the 'may lack legal effect' claim had no primary source",
+    "verified_as_at": "unknown",
+    "correction_note": "2026-12-06 R37 (advisor review of answer-statement batch 1, item 27): the served index row repeats the unsupported claim. The row text change is deferred to the next R15 regen (`_pending_fact_text_r15`) so check_rag_index_freshness stays FRESH.",
+    "_pending_fact_text_r15": "Kampuni iliyohamisha au kuhamishiwa hisa inapaswa kumjulisha Msajili wa BRELA ndani ya siku 28 tangu tarehe ya uhamisho, ikiambatanisha nakala ya cheti cha kibali cha kodi (Sheria ya Makampuni)."
   },
   "tmda_replaces_tfda": {
     "fact": "TMDA (Tanzania Medicines and Medical Devices Authority) is the current name — TFDA no longer exists",
@@ -1142,10 +1146,13 @@
       "indefinitely.*25.*listed",
       "dse.*25.*permanently"
     ],
-    "primary_source": "Income Tax Act Cap.332 R.E.2023, First Schedule para 3(2)(a): 'a newly listed company with the Dar es Salaam Stock Exchange with at least thirty percent of its equity ownership issued to the public shall be taxed at a reduced corporate rate of twenty five percent for three consecutive years from the date of listing'",
-    "verified_by": "Direct read (2026-09-02) of Income Tax Act Cap.332 R.E.2023 PDF, First Schedule para 3(2)(a) -- also confirms the additional condition (>=30% equity issued to the public) not present in the bare fact text. R29 check: searched FA2024/FA2025/FA2026 directly for 'Dar es Salaam Stock Exchange' and 'newly listed' -- no hits in the Income Tax Act parts of any of the three (one incidental DSE mention in FA2026 belongs to a different Act, Cap.342); para 3 unamended.",
+    "primary_source": "Income Tax Act Cap.332, First Schedule para 3(2)(a), AS AMENDED by Finance Act 2025 (No. 11) s.60(d)(i), in force 1 July 2025: a newly listed company with the Dar es Salaam Stock Exchange with at least TWENTY FIVE percent of its equity ownership issued to the public is taxed at a reduced corporate rate of twenty five percent for three consecutive years from the date of listing. The R.E.2023 consolidation still prints 'thirty percent' in this sub-paragraph and is SUPERSEDED on that one figure (a consolidated Act is a snapshot; the amending Act governs).",
+    "verified_by": "CORRECTED 2026-12-06 (R37, founder-instructed pass after the advisor's review): direct read of the Finance Act 2025 text (data/source_documents/tra/finance_act_2025_no11.pdf, edition asserted 'Finance Act 2025 (No. 11), 30th June 2025'): '(d) in paragraph 3, by- (i) deleting the words \"thirty percent\" appearing in subparagraph (2)(a) and substituting for them the words \"twenty five percent\"; (ii) deleting the figure \"0.5\" appearing in subparagraph (3) and substituting for it figure \"1\"'. The 2026-09-02 entry here said para 3 was unamended: it searched FA2025 for 'Dar es Salaam Stock Exchange' / 'newly listed', and the amendment names neither, so that was a KEYWORD FALSE NEGATIVE (the same trap as the consolidated-Act warning in CLAUDE.md Section 4). The served rows already state 25% (index row 36, corporate_tax_rate); only this fact's source quote was stale. FA2026 s.27(a) touches paras 2 and 4 only (rates.py CORPORATE_DSE_PUBLIC_FLOAT_*).",
     "verified_date": "2026-06-12",
-    "verified_as_at": "2026-09-02"
+    "verified_as_at": "2026-12-06",
+    "status": "CONFIRMED -- corrected 2026-12-06",
+    "correct_value": "25% for three consecutive years from listing, for a newly listed DSE company with at least 25% of its equity issued to the public (from 1 July 2025)",
+    "correction_note": "2026-12-06 R37: the primary_source quote and verified_by named the pre-1-July-2025 figure (30% public float); Finance Act 2025 s.60(d)(i) made it 25%. Served text was already 25%; no re-embedding needed."
   },
   "permit_class_d_does_not_exist": {
     "fact": "Tanzania has NO Class D permit — only Class A (investor), Class B (employed expatriate), Class C (researcher/voluntary)",

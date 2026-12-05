@@ -134,9 +134,9 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
     hist = S.history(sess)
 
     def finish(res, assistant_text=None):
-        """Record the turn. A clarification / fixed reply is remembered VERBATIM (the next message may answer it); an answer is remembered as a placeholder (its text is not needed as context)."""
+        """Record the turn. A clarification / fixed reply is remembered VERBATIM (the next message may answer it); an answer is remembered as a placeholder (FLAG OFF) or as a compact copy of the real answer (CORE_V2_FRAME_V2 on: `frame.memory_answer`)."""
         S.add_turn(sess, "user", text, now)
-        S.add_turn(sess, "assistant", assistant_text if assistant_text is not None else (res.get("reply") if res.get("clarify") else F.ANSWER_PLACEHOLDER), now)
+        S.add_turn(sess, "assistant", assistant_text if assistant_text is not None else (res.get("reply") if res.get("clarify") else F.memory_answer(res.get("reply"))), now)
         res["session"] = S.to_storable(sess)
         res["v2"] = diag
         return res

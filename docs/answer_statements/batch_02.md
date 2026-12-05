@@ -1,18 +1,18 @@
-# Answer statements, batch 02 (42 facts) — DRAFT, NOT APPROVED, NOT USED
+# Answer statements, batch 02 (42 facts; 0 approved by the founder)
 
-One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **Nothing here is used by the dataset or by production until the founder approves a batch; the advisor reviews first.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
+One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
-### 1. `p45_not_tanzanian` (paye)
+### 1. `p45_not_tanzanian` (paye) — **not approved**
 
 - **Fact (served index row):** p45 not tanzanian: Form P45 does not exist in Tanzania -- it is a UK payroll form. Tanzania's actual equivalent, on employment termination, is the annual employment-income withholding certificate (Income Tax Act) -- there is no 'P9' form name in Tanzanian law either; 'P9' is Kenyan (KRA) terminology, the same defect already found and corrected in this project's paye_p9_deadline fact.
-- **Swahili statement:** Cheti kinachotolewa mwajiri mfanyakazi anapoacha kazi ni cheti cha mwaka cha mapato ya ajira yaliyozuiwa kodi (Sheria ya Kodi ya Mapato).
+- **Swahili statement:** Mfanyakazi anapoacha kazi, mwajiri humpa cheti cha zuio (withholding certificate) ndani ya siku 30 tangu ajira iishe (Sheria ya Kodi ya Mapato).
 - **Source:** https://www.tra.go.tz/page/pay-as-you-earn-paye; Income Tax Act Cap.332 R.E.2023 s.110(3)(b) (the same provision was s.85(3)(b) in the R.E.2015 numbering: renumbering trap, see paye_p9_deadline whose direct read of the R.E.2023 te | status: CORRECTED 2026-09-01 (Tier 3) | verified_by: yes
-- **Note:** the fact's 'P45 is a UK form / P9 is Kenyan' remarks are rebuttals and are not carried
-- **Checks:** OK
+- **Note:** R28 2026-12-06: the same provision as paye_p9_deadline (thirty days from the end of employment); the fact's 'P45 is a UK form / P9 is Kenyan' remarks are rebuttals and are not carried
+- **Checks:** UNTRACED FIGURES 30
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 2. `permit_class_d_does_not_exist` (non_citizen_rules)
+### 2. `permit_class_d_does_not_exist` (non_citizen_rules) — **not approved**
 
 - **Fact (served index row):** permit class d does not exist: Tanzania has NO Class D permit — only Class A (investor), Class B (employed expatriate), Class C (researcher/voluntary)
 - **Swahili statement:** Aina za vibali vya ukazi ni tatu: Class A (mwekezaji), Class B (mgeni aliyeajiriwa) na Class C (watafiti, wajitolea na makundi mengine yanayofanana).
@@ -22,7 +22,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 3. `gn487a_visa_revocation` (non_citizen_rules)
+### 3. `gn487a_visa_revocation` (non_citizen_rules) — **not approved**
 
 - **Fact (served index row):** gn487a visa revocation: Visa and resident-permit revocation is a MANDATORY consequence upon conviction under GN487A s.3(3)(a) -- the Order's own text says a convicted non-citizen 'shall be liable to' a fine or imprisonment 'AND revocation of visa and resident permit.' It only attaches on CONVICTION, not on mere accusation, investigation, or GN487A's existence.
 - **Swahili statement:** Mgeni anayepatikana na hatia chini ya GN 487A hufutiwa visa na kibali cha ukazi, pamoja na faini au kifungo; kufutwa huanza baada ya kupatikana na hatia.
@@ -32,7 +32,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 4. `vat_late_registration_penalty` (vat)
+### 4. `vat_late_registration_penalty` (vat) — **not approved**
 
 - **Fact (served index row):** vat late registration penalty: Penalty for failure to register VAT: fine up to TZS 200,000 AND/OR imprisonment 2-12 months PLUS interest on unpaid VAT. NO 2.5% monthly rate exists in the VAT Act.
 - **Swahili statement:** Kushindwa kusajili VAT: faini hadi TZS 200,000 na/au kifungo cha miezi 2 hadi 12, pamoja na riba kwenye VAT isiyolipwa.
@@ -42,7 +42,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 5. `vat_withholding_formula_correct` (vat)
+### 5. `vat_withholding_formula_correct` (vat) — **not approved**
 
 - **Fact (served index row):** vat withholding formula correct: VAT withholding rate applies to the CONSIDERATION (invoice value exclusive of VAT), NOT the VAT amount. The standard 18% VAT is split between TRA and the supplier. Goods: 3% x consideration withheld, supplier receives 15% x consideration (3 + 15 = 18). Services: 6% x consideration withheld, supplier receives 12% x consideration (6 + 12 = 18). Example goods: TZS 5M invoice, VAT = TZS 900,000; withholding = 3% x 5,000,000 = TZS 150,000; supplier receives TZS 750,000 of the VAT. Exampl
 - **Swahili statement:** VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12). Mfano wa bidhaa za TZS 5,000,000: zuio ni TZS 150,000.
@@ -52,7 +52,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 6. `wcf_threshold_no_minimum` (wcf)
+### 6. `wcf_threshold_no_minimum` (wcf) — **not approved**
 
 - **Fact (served index row):** wcf threshold no minimum: WCF (Workers Compensation Fund) applies to ALL employers in Mainland Tanzania from the first employee. There is NO minimum employee count threshold. Contrast with SDL which requires 10+ employees. WCF: 0.5% of earnings (basic salary and fixed monthly allowances), paid monthly, from employee 1. SDL: 3.5% of total gross monthly emoluments (allowances included), from employee 10.
 - **Swahili statement:** WCF inawahusu waajiri wote Tanzania Bara tangu mfanyakazi wa kwanza; hakuna idadi ya chini ya wafanyakazi. Kiwango ni asilimia 0.5 ya mapato kila mwezi.
@@ -62,7 +62,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 7. `wcf_rate_0_5_percent_confirmed` (wcf)
+### 7. `wcf_rate_0_5_percent_confirmed` (wcf) — **not approved**
 
 - **Fact (served index row):** WCF (Workers Compensation Fund): mwajiri analipa asilimia 0.5 ya jumla ya mishahara yote kila mwezi. Si kiasi kisichobadilika — inategemea mishahara.
 - **Swahili statement:** Mwajiri analipa WCF asilimia 0.5 ya jumla ya mishahara yote kila mwezi; kiasi kinategemea mishahara.
@@ -72,7 +72,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 8. `wcf_paid_to_fund_not_tra` (wcf)
+### 8. `wcf_paid_to_fund_not_tra` (wcf) — **not approved**
 
 - **Fact (served index row):** wcf paid to fund not tra: WCF (Workers Compensation Fund) contributions are paid by the employer DIRECTLY to the Fund via its portal (portal.wcf.go.tz), NOT to TRA. WCF and SDL are different levies collected by different institutions: WCF = 0.5% of gross emoluments, paid to the WCF Fund, funds workplace-injury compensation; SDL = 3.5% of gross emoluments (employers with 10+ employees), paid to TRA, funds skills development. The employee does NOT contribute to WCF — it is a criminal offence for an employer to deduct
 - **Swahili statement:** Mwajiri analipa michango ya WCF moja kwa moja kwa Mfuko wa WCF kupitia mfumo wake wa mtandaoni. Mfanyakazi hachangii WCF.
@@ -82,7 +82,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 9. `osha_vs_wcf_roles` (osha)
+### 9. `osha_vs_wcf_roles` (osha) — **not approved**
 
 - **Fact (served index row):** OSHA na WCF ni taasisi mbili tofauti. OSHA husajili mahali pa kazi (Sheria ya OSHA Na.5 ya 2003), hukagua, na hutoa leseni ya utii kila mwaka — OSHA HAILIPI fidia ya ajali. Fidia ya ajali na magonjwa ya kazini hulipwa na WCF (mwajiri huchangia 0.5% ya mishahara). Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika. WCF huanza tangu mfanyakazi wa kwanza — HAKUNA kizingiti cha wafanyakazi wawili.
 - **Swahili statement:** OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.
@@ -92,7 +92,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 10. `small_headcount_still_register` (osha)
+### 10. `small_headcount_still_register` (osha) — **not approved**
 
 - **Fact (served index row):** Nina wafanyakazi wawili tu (au mmoja) dukani — je bado najisajili mahali fulani? Ndiyo. OSHA husajili maeneo YOTE ya kazi bila kikomo cha idadi ya wafanyakazi, na WCF huanza tangu mfanyakazi wa kwanza. Idadi ndogo ya wafanyakazi HAIONDOI wajibu wa kujisajili OSHA na WCF (mfuko wa fidia).
 - **Swahili statement:** Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.
@@ -102,7 +102,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 11. `vat_threshold_200m_july2024_increase` (vat)
+### 11. `vat_threshold_200m_july2024_increase` (vat) — **not approved**
 
 - **Fact (served index row):** vat threshold 200m july2024 increase: VAT registration threshold was increased from TZS 100M to TZS 200M effective 1 JULY 2023 (NOT July 2024) by Government Notice No. 448Y of 2023, amending Regulation 14 of the VAT (General) Regulations 2015. Current thresholds: TZS 200M per 12 months OR TZS 100M per any 6-month rolling period (the 6-month figure is structurally half of the 12-month figure, per VAT Act s.28(2)(b)). Zanzibar has its own, separately-administered VAT threshold, reported by the Zanzibar Revenue Author
 - **Swahili statement:** Kizingiti cha kusajili VAT ni TZS 200M kwa miezi 12 au TZS 100M kwa kipindi chochote cha miezi 6, tangu 1 Julai 2023 (GN 448Y ya 2023).
@@ -112,7 +112,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 12. `GN605A_effective_date` (minimum_wage)
+### 12. `GN605A_effective_date` (minimum_wage) — **not approved**
 
 - **Fact (served index row):** GN605A effective date: GN 605A (Government Notice No. 605A) gazetted 13 October 2025, effective 1 January 2026. Revokes and replaces the Minimum Wage Order 2022 in its entirety. The 2022 order has NO force after 31 December 2025.
 - **Swahili statement:** GN 605A ilitangazwa tarehe 13 Oktoba 2025 na ilianza kutumika tarehe 1 Januari 2026.
@@ -122,7 +122,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 13. `GN605A_sector_count` (minimum_wage)
+### 13. `GN605A_sector_count` (minimum_wage) — **not approved**
 
 - **Fact (served index row):** Kima cha chini cha mshahara (GN 605A): hakina kiwango kimoja kwa nchi nzima — kila sekta ina chake, sekta 16 na sekta ndogo 46. Mkulima / sekta ya kilimo ina kiwango chake tofauti na sekta nyingine.
 - **Swahili statement:** Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16 na sekta ndogo 46.
@@ -132,7 +132,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 14. `GN605A_rate_range` (minimum_wage)
+### 14. `GN605A_rate_range` (minimum_wage) — **not approved**
 
 - **Fact (served index row):** GN605A rate range: GN 605A monthly rates range from TZS 80,000 (other domestic workers) to TZS 765,900 (energy sector international companies). Agricultural/general floor is TZS 175,000. Any sector not explicitly specified in the Order defaults to TZS 175,000 per month.
 - **Swahili statement:** Viwango vya kima cha chini chini ya GN 605A ni kati ya TZS 80,000 (wafanyakazi wengine wa nyumbani) na TZS 765,900 (sekta ya nishati, kampuni za kimataifa); sekta isiyotajwa ni TZS 175,000 kwa mwezi.
@@ -142,7 +142,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 15. `GN605A_key_sector_rates` (minimum_wage)
+### 15. `GN605A_key_sector_rates` (minimum_wage) — **not approved**
 
 - **Fact (served index row):** GN605A key sector rates: Selected confirmed GN 605A monthly minimum rates: Agricultural (crop/animal): TZS 175,000. Hotel 5-star/4-star: TZS 375,000. Hotel bars/restaurants: TZS 195,000. Mining (prospecting): TZS 695,000. Energy international: TZS 765,900. Commercial banks: TZS 733,000. Construction Class I: TZS 515,000. Telecommunication: TZS 644,000. Industrial: TZS 200,000.
 - **Swahili statement:** Baadhi ya viwango vya kima cha chini kwa mwezi chini ya GN 605A: kilimo TZS 175,000; hoteli za nyota 5 na 4 TZS 375,000; baa na migahawa ya hoteli TZS 195,000; uchimbaji madini (utafutaji) TZS 695,000; benki za biashara TZS 733,000; ujenzi Daraja la I TZS 515,000; mawasiliano ya simu TZS 644,000; viwanda TZS 200,000; nishati ya kimataifa TZS 765,900.
@@ -152,7 +152,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 16. `OSHA_penalties` (osha)
+### 16. `OSHA_penalties` (osha) — **not approved**
 
 - **Fact (served index row):** OSHA penalties: Failure to register or obtain OSHA compliance licence: fine TZS 1,000,000 to TZS 5,000,000 OR imprisonment up to 12 months OR both. Continuing offence: additional TZS 100,000 per day. Source: OHS Act No. 5 of 2003.
 - **Swahili statement:** Kutosajili mahali pa kazi au kutopata leseni ya utii ya OSHA: faini ya TZS 1,000,000 hadi TZS 5,000,000 AU kifungo hadi miezi 12 AU vyote viwili; kosa linaloendelea ni TZS 100,000 kwa siku.
@@ -162,7 +162,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 17. `VAT_withholding_base_disputed` (vat)
+### 17. `VAT_withholding_base_disputed` (vat) — **not approved**
 
 - **Fact (served index row):** VAT withholding base disputed: RESOLVED (2026-07-25) by primary legislation: the base is the CONSIDERATION (invoice value exclusive of VAT), not the VAT amount. Finance Act 2025 s.124 (VAT Act s.5(5)) splits the 18% standard rate — the withholding agent withholds 3% (goods) / 6% (services) of the supply and the supplier receives 15% / 12% respectively (3+15 = 6+12 = 18). The earlier 'dispute' arose from practitioner summaries loosely phrasing the split as '3% of the VAT'; the VAT-amount reading is inconsistent with
 - **Swahili statement:** Msingi wa VAT ya zuio ni thamani ya mauzo isiyojumuisha VAT: wakala hukata asilimia 3 (bidhaa) au asilimia 6 (huduma), na muuzaji hupokea asilimia 15 au 12 ya VAT ya asilimia 18.
@@ -172,7 +172,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 18. `NSSF_split_triggers` (nssf)
+### 18. `NSSF_split_triggers` (nssf) — **not approved**
 
 - **Fact (served index row):** NSSF split triggers: NSSF's statutory total is 20% of gross wage, of which the employer's share deductible from wages is 10% (First Schedule). THE RULE, from s.12(2)-(3): the employer MAY OPT to contribute at a greater rate than the First Schedule amount, up to the whole contribution rate. So an employer paying 15% with the employee paying 5%, or an employer paying the full 20% with the employee paying nothing, is acting lawfully. s.12(3) limits the option: it does not apply to a member whose contribution rate at a
 - **Swahili statement:** Jumla ya NSSF ni asilimia 20 ya mshahara ghafi; mgao wa kawaida ni asilimia 10 mwajiri na asilimia 10 mwajiriwa. Mwajiri anaweza kuchagua kuchangia zaidi, mfano asilimia 15 na mwajiriwa asilimia 5, au asilimia 20 yote; jumla haibadiliki.
@@ -182,7 +182,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 19. `BRELA_fees_hedge` (company_registration)
+### 19. `BRELA_fees_hedge` (company_registration) — **not approved**
 
 - **Fact (served index row):** BRELA fees hedge: BRELA registration and filing fees change periodically via ministerial order. Training pairs must direct users to brela.go.tz or the ORS portal for current fees rather than stating specific TZS amounts. The annual return filing fee has been approximately TZS 22,000 but this must be verified before quoting in any business context.
 - **Swahili statement:** Ada za BRELA hubadilika mara kwa mara kwa amri ya waziri, kwa hiyo kiasi cha sasa kinapaswa kuangaliwa kwenye tovuti ya BRELA kabla ya kulipa.
@@ -192,7 +192,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 20. `vat_withholding_certificate_timing` (vat)
+### 20. `vat_withholding_certificate_timing` (vat) — **not approved**
 
 - **Fact (served index row):** vat withholding certificate timing: VAT withholding certificate must be issued NOT LATER THAN the date on which VAT becomes payable under section 15 of the VAT Act — NOT on the 20th of the following month. The 20th deadline applies to filing the VAT return and remitting the withheld amount, which are separate obligations. A withholding agent must issue the certificate in an approved system format containing: TIN, registration number, supply description, consideration amount, withholding rate and withholding amount.
 - **Swahili statement:** Cheti cha VAT ya zuio kinatolewa kabla ya, au siku ambayo, VAT inakuwa inalipwa; kinaonyesha TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango cha zuio na kiasi kilichozuiwa. Tarehe 20 ni ya kuwasilisha ritani ya VAT na kuwasilisha kiasi kilichozuiwa, ambayo ni majukumu tofauti.
@@ -202,7 +202,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 21. `brela_partnership_registration` (company_registration)
+### 21. `brela_partnership_registration` (company_registration) — **not approved**
 
 - **Fact (served index row):** brela partnership registration: A general partnership (ushirikiano wa kibiashara) in Tanzania can be registered with BRELA under the Business Names Registration Act or incorporated as a Limited Partnership. Required documents typically include: partnership deed, names and addresses of all partners, business name, nature of business, TIN for each partner. Exact current procedure and fees must be verified at brela.go.tz or via the ORS portal (ors.brela.go.tz) as requirements change by ministerial order.
 - **Swahili statement:** Ushirikiano wa kibiashara husajiliwa BRELA kama jina la biashara au kama ushirikiano wenye ukomo; nyaraka kwa kawaida ni mkataba wa ushirikiano, majina na anwani za washirika, jina la biashara, aina ya biashara na TIN ya kila mshirika.
@@ -212,7 +212,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 22. `brela_business_structures` (company_registration)
+### 22. `brela_business_structures` (company_registration) — **not approved**
 
 - **Fact (served index row):** brela business structures: BRELA registers businesses in THREE main legal forms: (1) sole proprietorship / individual — registered as a business name under the Business Names (Registration) Act Cap.213; (2) partnership (firm) — also registered as a business name under Cap.213 (a firm is two or more persons in partnership); (3) limited liability company — incorporated under the Companies Act Cap.212. The choice between a business name and a company depends on the desired legal structure and liability, NOT on the num
 - **Swahili statement:** BRELA husajili biashara katika aina tatu za kisheria: mmiliki mmoja na ushirikiano (kama jina la biashara), na kampuni yenye dhima ndogo (chini ya Sheria ya Makampuni). Uchaguzi hutegemea muundo wa kisheria na dhima unayotaka.
@@ -222,7 +222,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 23. `osha_licence_renewal_frequency` (osha)
+### 23. `osha_licence_renewal_frequency` (osha) — **not approved**
 
 - **Fact (served index row):** osha licence renewal frequency: OSHA workplace compliance certificate (cheti cha usajilishaji) renewal frequency is not explicitly stated on osha.go.tz. The OHS Act 2003 requires employers to maintain workplace registration. In practice OSHA conducts annual risk assessments and inspections. Training pairs must direct employers to osha.go.tz to confirm current renewal period rather than stating a specific interval.
 - **Swahili statement:** Mara ya kuhuisha cheti cha usajili wa mahali pa kazi cha OSHA haijatajwa wazi; OSHA hufanya tathmini ya hatari na ukaguzi kila mwaka.
@@ -232,7 +232,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 24. `nssf_employer_registration_deadline` (nssf)
+### 24. `nssf_employer_registration_deadline` (nssf) — **not approved**
 
 - **Fact (served index row):** nssf employer registration deadline: Every contributing employer must register with NSSF WITHIN ONE MONTH of becoming a contributing employer. NSSF Act Cap.50 R.E.2023 s.11(1): "every contributing employer shall, unless such employer has been registered under the existing Fund, within one month, register under this section in the prescribed manner." s.11(2) fixes when that month starts: "The period of one month mentioned in subsection (1) shall, in every case, begin upon the commencement of this Act or the date whe
 - **Swahili statement:** Kila mwajiri anayechangia NSSF anasajiliwa ndani ya mwezi mmoja baada ya kuwa mwajiri mchangiaji.
@@ -242,7 +242,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 25. `efd_approved_supplier_verification` (efd)
+### 25. `efd_approved_supplier_verification` (efd) — **not approved**
 
 - **Fact (served index row):** efd approved supplier verification: To verify that an EFD supplier/distributor (msambazaji) is TRA-approved, businesses should check tra.go.tz/page/efd-vfd-suppliers, which publishes a "List of Approved EFD/VFD Suppliers" PDF. TRA defines an approved supplier as a certified entity "by commissioner General for import, distribute and sell EFD/VFD, install, configure, integrate, train users" and provide related support. Businesses should only purchase EFD machines from TRA-approved dealers -- purchasing from unapprove
 - **Swahili statement:** Ili kujua kama msambazaji wa EFD ameidhinishwa, angalia orodha ya wasambazaji walioidhinishwa kwenye tovuti ya TRA. Nunua mashine kutoka kwa wauzaji walioidhinishwa tu; ukinunua kwa asiyeidhinishwa, TRA inaweza kutoiwasha mashine.
@@ -252,7 +252,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 26. `OSHA_annual_inspection` (osha)
+### 26. `OSHA_annual_inspection` (osha) — **not approved**
 
 - **Fact (served index row):** OSHA hufanya ukaguzi wa lazima kila mwaka (mara moja kwa mwaka) katika maeneo yote ya kazi Tanzania.
 - **Swahili statement:** OSHA hufanya ukaguzi wa lazima mara moja kwa mwaka katika maeneo yote ya kazi Tanzania.
@@ -262,7 +262,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 27. `OSHA_safety_officer_threshold` (osha)
+### 27. `OSHA_safety_officer_threshold` (osha) — **not approved**
 
 - **Fact (served index row):** Afisa wa usalama kazini: HAPANA, mwajiri halazimiki kumwajiri afisa maalum. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao -- ni kuteua, si kuajiri mtu mpya. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi. (NOT a professionally hired/dedicated 'safety officer'.)
 - **Swahili statement:** Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao; kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi.
@@ -272,7 +272,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 28. `BRELA_COSOTA_split` (trademarks_ip)
+### 28. `BRELA_COSOTA_split` (trademarks_ip) — **not approved**
 
 - **Fact (served index row):** BRELA COSOTA split: Intellectual property in Tanzania is split between two bodies. BRELA (Business Registrations and Licensing Agency) administers: trademarks (alama za biashara), patents (hati miliki), and industrial designs (miundo ya viwanda). COSOTA (Copyright Society of Tanzania) administers: copyright and neighbouring rights (haki za ubunifu na haki jirani). There is NO body called ORT — ort.go.tz does not exist as a Tanzanian IP registry.
 - **Swahili statement:** BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia hakimiliki na haki jirani.
@@ -282,7 +282,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 29. `SDL_source_law` (sdl)
+### 29. `SDL_source_law` (sdl) — **not approved**
 
 - **Fact (served index row):** SDL source law: SDL (Skills Development Levy) is imposed under Section 14 of the Vocational Education Training Act, Cap. 82. It is collected by TRA. Rate: 3.5% of total gross monthly emoluments, allowances included (reduced from 4% by Finance Act 2023, effective 1 July 2023). Applies to employers with 10 or more employees on Mainland Tanzania.
 - **Swahili statement:** SDL ni asilimia 3.5 ya jumla ya mishahara ghafi ya mwezi ikijumuisha posho, kwa waajiri wenye wafanyakazi 10 au zaidi Tanzania Bara; hukusanywa na TRA.
@@ -292,7 +292,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 30. `VAT_zero_rated_vs_exempt_input_VAT` (vat)
+### 30. `VAT_zero_rated_vs_exempt_input_VAT` (vat) — **not approved**
 
 - **Fact (served index row):** Naweza kudai VAT ya manunuzi (input VAT)? Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT ya manunuzi yake; anayeuza bidhaa za msamaha (exempt) HAWEZI kudai input VAT. Ni makundi mawili tofauti.
 - **Swahili statement:** Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.
@@ -302,7 +302,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 31. `gn487a_mgeni_cap357_definition` (non_citizen_rules)
+### 31. `gn487a_mgeni_cap357_definition` (non_citizen_rules) — **not approved**
 
 - **Fact (served index row):** gn487a mgeni cap357 definition: GN487A defines 'non-citizen' by reference to the Tanzania Citizenship Act Cap.357 R.E.2023. Cap.357 recognises three citizen categories: citizen by birth, citizen by descent, and citizen by naturalisation. A person holding Tanzanian citizenship under any of these three categories is NOT a non-citizen for GN487A purposes. Whether dual nationals holding a Tanzanian passport qualify as citizens depends on Cap.357 — this is a legal interpretation that must be verified with an immigration
 - **Swahili statement:** GN 487A hufafanua asiye raia kwa kutumia Sheria ya Uraia wa Tanzania: raia kwa kuzaliwa, kwa ukoo au kwa kujiandikisha hahesabiwi kuwa asiye raia. Hali ya mwenye uraia pacha inahitaji kuthibitishwa na wakili wa uhamiaji.
@@ -312,7 +312,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 32. `gn487a_msaidizi_definition` (non_citizen_rules)
+### 32. `gn487a_msaidizi_definition` (non_citizen_rules) — **not approved**
 
 - **Fact (served index row):** gn487a msaidizi definition: Under GN487A, a 'msaidizi' (facilitator) is a Tanzanian citizen who assists or aids a non-citizen to carry out any of the 15 prohibited business activities. This includes but may not be limited to lending their name, business licence, or identity to allow a non-citizen to operate a prohibited business. Penalty for msaidizi: TZS 5,000,000 fine OR imprisonment not exceeding 3 months. The facilitator and the non-citizen are BOTH penalised.
 - **Swahili statement:** Msaidizi chini ya GN 487A ni raia wa Tanzania anayemsaidia mgeni kufanya shughuli yoyote kati ya 15 zilizokatazwa, kwa mfano kwa kukopesha jina, leseni au utambulisho wake; adhabu ni faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3, na msaidizi na mgeni wote wanaadhibiwa.
@@ -322,7 +322,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 33. `gn487a_marriage_no_exemption` (non_citizen_rules)
+### 33. `gn487a_marriage_no_exemption` (non_citizen_rules) — **not approved**
 
 - **Fact (served index row):** Kuoa au kuolewa na raia wa Tanzania HAKUKUPI msamaha wa GN487A wala uraia. Mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa. Tafuta ushauri wa wakili wa uhamiaji.
 - **Swahili statement:** Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa. Tafuta ushauri wa wakili wa uhamiaji.
@@ -332,7 +332,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 34. `vat_withholding_buyer_remits_directly` (vat)
+### 34. `vat_withholding_buyer_remits_directly` (vat) — **not approved**
 
 - **Fact (served index row):** vat withholding buyer remits directly: The withholding agent (qualifying buyer / mnunuzi anayehitimu) remits VAT withholding DIRECTLY to TRA — not through the supplier's VAT return. TRA states: 'the withholding agent shall withhold 3%/6% and remit it to the Commissioner General.' The supplier receives a VAT Withholding Certificate as proof that the withheld amount has been remitted, which it then subtracts as output tax withheld in its VAT return (Finance Act 2025 s.71 amendment). The formula base is the considerat
 - **Swahili statement:** Wakala wa kuzuia VAT (mnunuzi anayehitimu) huwasilisha VAT ya zuio moja kwa moja kwa Kamishna Mkuu wa TRA, si kupitia ritani ya VAT ya muuzaji; muuzaji hupokea cheti cha zuio na kukitumia kama kodi ya mauzo iliyozuiwa kwenye ritani yake.
@@ -342,7 +342,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 35. `efd_tra_closure_authority` (efd)
+### 35. `efd_tra_closure_authority` (efd) — **not approved**
 
 - **Fact (served index row):** Nikikosa kutoa risiti ya EFD adhabu ni nini? TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara kutoa risiti za EFD (Sheria ya Usimamizi wa Kodi).
 - **Swahili statement:** Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.
@@ -352,7 +352,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 36. `sdl_payment_deadline` (sdl)
+### 36. `sdl_payment_deadline` (sdl) — **not approved**
 
 - **Fact (served index row):** SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata.
 - **Swahili statement:** SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata.
@@ -362,7 +362,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 37. `company_name_reservation_fee` (company_registration)
+### 37. `company_name_reservation_fee` (company_registration) — **not approved**
 
 - **Fact (served index row):** company name reservation fee: company name reservation fee: 50,000 TZS
 - **Swahili statement:** Ada ya kuhifadhi jina la kampuni ni TZS 50,000.
@@ -372,7 +372,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 38. `company_name_change_fee` (company_registration)
+### 38. `company_name_change_fee` (company_registration) — **not approved**
 
 - **Fact (served index row):** company name change fee: company name change fee: 22,000 TZS
 - **Swahili statement:** Ada ya kubadilisha jina la kampuni ni TZS 22,000.
@@ -382,7 +382,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 39. `late_filing_penalty_monthly_fee` (company_registration)
+### 39. `late_filing_penalty_monthly_fee` (company_registration) — **not approved**
 
 - **Fact (served index row):** BRELA: ukichelewa kuwasilisha ritani (annual return) ya kampuni, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa.
 - **Swahili statement:** Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa.
@@ -392,7 +392,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 40. `annual_return_filing_fee` (company_registration)
+### 40. `annual_return_filing_fee` (company_registration) — **not approved**
 
 - **Fact (served index row):** BRELA: ada ya kuwasilisha ritani (annual return) ya kampuni kila mwaka ni TZS 22,000.
 - **Swahili statement:** Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000.
@@ -402,7 +402,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 41. `certified_copy_agreement_law_constitution_fee` (company_registration)
+### 41. `certified_copy_agreement_law_constitution_fee` (company_registration) — **not approved**
 
 - **Fact (served index row):** certified copy agreement law constitution fee: Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (BRELA fee schedule item 15(i), as at 2026-10-06; Companies Act Cap.212 R.E.2023, Part XII). SUPERSEDES USD 750 (published as at 2026-06-30).
 - **Swahili statement:** Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000.
@@ -412,7 +412,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 42. `act_section_12` (company_registration)
+### 42. `act_section_12` (company_registration) — **not approved**
 
 - **Fact (served index row):** act section 12: Foreign/external companies carrying on business in Tanzania are governed by PART XII (ss.437-447) of the Companies Act, Cap.212 R.E. 2023 -- 'Companies Incorporated Outside Tanzania'. This includes the obligation to deliver documents/balance sheets to the Registrar and the late-filing penalty regime. Part XIII is 'General Provisions as to Registration'; winding up of unregistered companies is Part XI.
 - **Swahili statement:** Kampuni za nje zinazofanya biashara Tanzania zinasimamiwa na sehemu ya Sheria ya Makampuni inayohusu kampuni zilizosajiliwa nje ya Tanzania; hii inajumuisha wajibu wa kuwasilisha nyaraka na mizania kwa Msajili na faini za kuchelewa kuwasilisha.
@@ -422,4 +422,4 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-*Mechanical checks failing: 3 of 42.*
+*Mechanical checks failing: 4 of 42. Approved: 0 of 42.*

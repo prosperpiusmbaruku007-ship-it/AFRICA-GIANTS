@@ -46,8 +46,6 @@ KNOWN_GAPS = {
                              'FA2026 this session (see vat_withholding_remittance_deadline\'s '
                              'correction_note), only this fact\'s own citation is undated.',
     'vat_withholding_services': 'same reason as vat_withholding_goods -- no direct-read date.',
-    'commissioner_objection_deadline': 'verified_by cites "Finance Act 2020" + PWC, no direct-'
-                                       'read date.',
     'loss_carryforward_finance_act_2024': 'verified_by is a bare "Finance Act 2024 amendment", '
                                           'no direct-read date at all.',
     'vat_withholding_formula_correct': 'verified_by cites Finance Act 2025 s.124, no direct-'

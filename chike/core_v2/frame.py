@@ -266,3 +266,30 @@ def build_messages_adapter(history, new):
     """THE ADAPTER PROMPT (2026-12-05, proposed with the Qwen17 adapter; NOT used by production while the flag is off): the v2 system prompt and the user turn, WITHOUT the 41 few-shot examples. The adapter is trained
     on exactly this and must be served with exactly this: training and serving share THIS function (the prompt freeze). ~6x fewer tokens per call than `build_messages` with the flag on."""
     return [{"role": "system", "content": SYSTEM_V2}, {"role": "user", "content": render_user(history, new)}]
+
+
+MEMORY_ANSWER_MAX = 300
+
+
+def memory_answer(reply):
+    """WHAT SESSION MEMORY STORES FOR AN ANSWERED TURN (founder, 2026-12-06, "fix 2"). FLAG OFF (the default): the placeholder, EXACTLY as before (byte-identical). FLAG ON: a compact copy of the REAL answer, so a
+    follow-up ("kwa nini?", "eleza zaidi", "hiyo asilimia ni ya nini?", a repeat) has something to refer to. At most MEMORY_ANSWER_MAX characters, cut at a SENTENCE boundary (a single longer sentence is cut at the last space
+    before the limit), so no figure is ever split; the "Thibitisha na ..." authority sentence is dropped (code appends it, it carries no content). An empty reply stays the placeholder. PURE apart from the flag read."""
+    if not v2_enabled():
+        return ANSWER_PLACEHOLDER
+    sents = [x for x in re.split(r"(?<=[.!?])\s+", " ".join(str(reply or "").split())) if x and not re.match(r"(?i)\s*thibitisha", x)]
+    text = " ".join(sents).strip()
+    if not text:
+        return ANSWER_PLACEHOLDER
+    if len(text) <= MEMORY_ANSWER_MAX:
+        return text
+    out = ""
+    for x in sents:
+        nxt = (out + " " + x).strip()
+        if len(nxt) > MEMORY_ANSWER_MAX:
+            break
+        out = nxt
+    if out:
+        return out
+    cut = text[:MEMORY_ANSWER_MAX]
+    return cut[:cut.rfind(" ")] if " " in cut else cut

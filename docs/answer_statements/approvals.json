@@ -1,0 +1,179 @@
+{
+ "_what": "Founder approvals of answer statements, pinned to the EXACT text (sha256). An edit voids the approval. Nothing may use a statement without a matching record (scripts/qwen17/answer_statements.py).",
+ "01": {
+  "sdl_full_name": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 4,
+   "text_sha256": "138e8007dcc2140307148aace1be2f5385f96aa3586ac52e56fb9e821dd55902"
+  },
+  "nssf_retirement_age": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 5,
+   "text_sha256": "d689e72a827ba5d9773360d22910fcf63666b18865a3f3597d9674a04937fc05"
+  },
+  "gn487a_nature": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 8,
+   "text_sha256": "c369855b93f1c856ba1263a0f1ef079d1b1ccf90631e5c62177e8484c5e4138c"
+  },
+  "gn487a_effective_date": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 9,
+   "text_sha256": "88f3abd8a13c9a861479a76498258712ea8351ab04f5798c560eb9e9aff5a14f"
+  },
+  "gn487a_penalty_noncitizen": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 10,
+   "text_sha256": "e20eb48195f4d279a16fb4289de8edadd93501c10f02869d92b9aef6dbfe899f"
+  },
+  "gn487a_penalty_citizen_facilitator": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 11,
+   "text_sha256": "a0f90fae3f48bcbf838fc3099044cd7426ce7272701cd7725929b770dd5293ae"
+  },
+  "gn487a_license_lending_is_facilitation": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 12,
+   "text_sha256": "aeec7a56e661b458bbe47b26983e75d8c348ea742dfe4dd1f25ae4790bcc918e"
+  },
+  "gn605a_average_increase": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 13,
+   "text_sha256": "c2b7931281d4377ce076f929f843acd7abc5ddb0f404b0ebab9941f456d3dea8"
+  },
+  "royalties_wht_rate": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 14,
+   "text_sha256": "ea6d4f3bb1184793b620fa9856ad675a36ebf6fb50d4bb8ea69d066533cc5ee1"
+  },
+  "provisional_tax_instalments": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 15,
+   "text_sha256": "987415da496601f3ea296e90c8775b7d5f176f5d1d17a901cc4ed1710e5a0a8f"
+  },
+  "minimum_turnover_tax": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 16,
+   "text_sha256": "76bf24bacdeec9136661b11fad3c2ffcd8b688f49767ddf1261ae1ec02f7ce8a"
+  },
+  "trab_appeal_two_steps": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 18,
+   "text_sha256": "78ba4bd5cf7018cc77b02dceab399c6c41cf1893f67de4e7080446505d4ed223"
+  },
+  "objection_deposit_requirement": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 19,
+   "text_sha256": "8de3abf6250ff5cb8cd39fd28e0404d38ea9868c2a43e5195d2888666937cf07"
+  },
+  "permit_class_b_employed": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 21,
+   "text_sha256": "c8129f38d5bf148190f19151c838ba388d04573727e6c6de9b433b50a47df7b2"
+  },
+  "permit_class_a_investor": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 22,
+   "text_sha256": "60c93062f39dccb59e7eee8a5e78054bf73f72941cfd67892400a63c0c4198db"
+  },
+  "permit_class_c_categories": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 23,
+   "text_sha256": "e4b492b06bfbacd7b19bfa92d69fea9ce6a0704f0b780583dd4b0b384483d29d"
+  },
+  "wht_deadline": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 25,
+   "text_sha256": "dce99ca23a22cc04966f3e4183143e91425f41313fe008f5073256d29b8acfce"
+  },
+  "loss_carryforward_finance_act_2024": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 26,
+   "text_sha256": "f61ec368484da7a89d44dd08a2c865e9afb993c478ab1eba44f28a0e3571fcd1"
+  },
+  "paye_nonresident_flat_rate": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 29,
+   "text_sha256": "95d549c01e82f463b534d75f95e52036a683373eea1bb762e69ab87bfb794b01"
+  },
+  "brela_striking_off_non_filing": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 30,
+   "text_sha256": "21d040554f29ab2f62bc76a4b5ee8e265e9ce6a6c8f96e0f43de9df8cb9738dc"
+  },
+  "gn605a_increment_range": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 32,
+   "text_sha256": "747f341a4dd5c4caf3d0fc7d20c13da8fae7f80f9d8f04e0bfdb292c6a03935b"
+  },
+  "rent_wht_rate": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 33,
+   "text_sha256": "5f8f07f06f59401a57192dcbca95c0b5017531b8b07c000b27316be95bcf75fb"
+  },
+  "wcf_accident_reporting": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 34,
+   "text_sha256": "d68a1fb18023b1a83b7aa8201f2e1e73daa75ec316246fa4cfd16b620b99f966"
+  },
+  "dse_25_rate_three_years_only": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 36,
+   "text_sha256": "5f2f47fcc11097ccc8aaff6be096e813702ac74c33101ec3c7ba6af09fc8aa33"
+  },
+  "gn487a_transitional_provision": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 37,
+   "text_sha256": "647154aa66ec4819c101e222df819a44e547c511e17958be6320416d71032359"
+  },
+  "efd_threshold_tzs_11m": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 38,
+   "text_sha256": "f626c81494f01db6c5cbbc95c338873533375bd23ea4c2670cc2caeef81e5202"
+  },
+  "efd_not_every_business": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 39,
+   "text_sha256": "73d8cf26153ea7c28a7c720db2360713d6735d5eb95858146c0af0468a15d5d7"
+  },
+  "efd_receipt_per_transaction_no_minimum": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 40,
+   "text_sha256": "6a2f57dca8006aa8597edc837092bd04f13826affa96cabf01dcbdc9a357aed8"
+  },
+  "vat_withholding_remittance_deadline": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 41,
+   "text_sha256": "4c923c82ea0b5508a4e9ae3f9e9a2c1432e74874ca692cb1b3e49b9645c2ad24"
+  }
+ }
+}

@@ -2,6 +2,7 @@
 """ANSWER STATEMENTS for the 191 PENDING_TEACHER facts (founder, 2026-12-05): ONE short Swahili statement per fact, WhatsApp length, figure first, no history, no section numbers, no authority line, every figure
 traceable to the fact. DRAFTS: NOT USED by the dataset or by production until the founder approves a batch (advisor reviews each batch from GitHub first). Rendered to docs/answer_statements/batch_NN.md.
     python scripts/qwen17/answer_statements.py 01"""
+import hashlib
 import io
 import json
 import os
@@ -22,13 +23,13 @@ FACTS = FACTS.get("facts", FACTS)
 
 # key -> (swahili statement, note or "")
 BATCH_01 = {
-    "paye_band_2_rate": ("Kiwango cha PAYE cha mabano ya pili ni asilimia 8 ya mapato kuanzia TZS 270,001 hadi TZS 520,000 kwa mwezi.", ""),
-    "paye_penalty_rate": ("Ukichelewa kulipa PAYE, adhabu ni asilimia 2.5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi, au alama 5 kwa mtu binafsi au alama 15 kwa kampuni, kinachozidi.", "from the Swahili index row"),
-    "paye_p9_deadline": ("Cheti cha mwaka cha mapato ya ajira yaliyozuiwa kodi kinatolewa ifikapo tarehe 30 Januari ya mwaka unaofuata.", "the fact's 'P9 is Kenyan' remark is a rebuttal and is not carried"),
+    "paye_band_2_rate": ("Kiwango cha PAYE cha mabano ya pili ni asilimia 8, kwa sehemu ya mshahara iliyo kati ya TZS 270,001 na 520,000 kwa mwezi.", "founder's wording (review 2026-12-06)"),
+    "paye_penalty_rate": ("Ukichelewa kulipa PAYE, adhabu ni asilimia 2.5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi, au currency points 5 kwa mtu binafsi au currency points 15 kwa kampuni, kinachozidi.", "from the Swahili index row; 'alama' replaced by 'currency points' (no fact gives the value of a currency point)"),
+    "paye_p9_deadline": ("Mwajiri anamkabidhi mfanyakazi cheti cha zuio (withholding certificate) kinachoonyesha malipo aliyopewa na kodi iliyozuiwa; kinatolewa ifikapo tarehe 30 Januari baada ya mwisho wa mwaka, au ndani ya siku 30 tangu ajira iishe ikiwa mfanyakazi ameacha kazi.", "R28 2026-12-06: Income Tax Act Cap.332 R.E.2023 (header read from the cached PDF), the withholding-certificate provisions: the agent serves the withholdee; for employment income the certificate is served by 30th January after the year, or within thirty days of the employment ending. The fact's 'P9 is Kenyan' remark is a rebuttal and is not carried"),
     "sdl_full_name": ("SDL ni Skills Development Levy, yaani Ushuru wa Kuendeleza Ujuzi.", "the Swahili name is the one approved in card_001"),
     "nssf_retirement_age": ("Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa aliyebakiza miaka 5 kufikia umri huo na aliyechangia angalau miezi 180. Pensheni ya kustaafu inahitaji angalau miezi 180 (miaka 15) ya michango.", ""),
-    "vat_reduced_rates": ("Viwango vya VAT ni asilimia 18 (kawaida) na asilimia 0 (zero-rated); bidhaa na huduma zilizosamehewa hazina VAT.", "the fact's 16% carve-out is OMITTED on purpose: card_022 / R28 record that its application awaits a Commissioner General notice"),
-    "vat_withholding_goods": ("VAT ya zuio kwa bidhaa ni asilimia 3 ya thamani ya mauzo isiyojumuisha VAT, tangu 1 Julai 2025; muuzaji hupokea asilimia 15 iliyobaki ya VAT ya asilimia 18.", ""),
+    "vat_reduced_rates": ("Viwango vya VAT ni asilimia 18 (kawaida) na asilimia 0 (zero-rated); bidhaa na huduma zilizosamehewa hazina VAT. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.", "aligned with approved card_022 (its second sentence verbatim): the 16% rate exists in the Finance Act 2025 but is not yet in use"),
+    "vat_withholding_goods": ("VAT ya zuio inazuiwa tu na wakala wa kuzuia: Wizara ya fedha, taasisi ya Serikali inayobakiza mapato yake, au mtu aliyesajiliwa aliyeteuliwa na Kamishna Mkuu kwa notisi. Kwa bidhaa ni asilimia 3 ya thamani ya mauzo isiyojumuisha VAT, tangu 1 Julai 2025; muuzaji hupokea asilimia 15 iliyobaki ya VAT ya asilimia 18.", "R28 2026-12-06: the definition of 'withholding agent' read from the Finance Act 2025 (cached PDF, edition asserted): the Ministry responsible for finance; a Government entity which retains whole or part of its collected revenue; a registered person appointed by the Commissioner General by notice"),
     "gn487a_nature": ("GN 487A ni Amri inayoorodhesha shughuli 15 za biashara ambazo wasio raia hawaruhusiwi kuzifanya.", "the fact's 'NOT about immigration' remark is a rebuttal and is not carried"),
     "gn487a_effective_date": ("GN 487A ilianza kutumika tarehe 28 Julai 2025.", ""),
     "gn487a_penalty_noncitizen": ("Mgeni anayevunja GN 487A anakabiliwa na faini isiyopungua TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi. Kiwango cha juu cha faini hakijatajwa.", "from the Swahili index row (the Order: fine OR imprisonment, with revocation added)"),
@@ -38,25 +39,25 @@ BATCH_01 = {
     "royalties_wht_rate": ("Zuio la kodi la mirabaha ni asilimia 15 kwa wakazi na wasio wakazi. Mirabaha ya filamu, kanda za video na kurekodi sauti ni asilimia 10; mirabaha inayolipwa kwa klabu ya michezo ya mkazi au Shirikisho la Mpira wa Miguu Tanzania ni asilimia 5.", ""),
     "provisional_tax_instalments": ("Kodi ya mapato kwa awamu (provisional tax) hulipwa kwa awamu 4: mwishoni mwa mwezi wa 3, 6, 9 na 12 wa mwaka wa mapato.", "from the Swahili index row"),
     "minimum_turnover_tax": ("Kampuni yenye hasara kwa miaka mitatu mfululizo hulipa AMT ya asilimia 1 ya mauzo ya mwaka wa tatu, tangu Julai 2025. Haitumiki kwa kampuni za kilimo, afya na elimu, wala kampuni za usindikaji chai hadi Juni 2027.", "the earlier 0.5% is NOT carried (history)"),
-    "commissioner_objection_deadline": ("Kamishna wa TRA anapaswa kuamua pingamizi ndani ya miezi 6 tangu tarehe pingamizi lilipokubaliwa.", ""),
+    "commissioner_objection_deadline": ("Kamishna wa TRA anapaswa kuamua pingamizi ndani ya miezi 6 tangu tarehe pingamizi lilipokubaliwa.", "R28 2026-12-06 DONE: Tax Administration Act Cap.438 R.E.2023 (read from the TRA-hosted PDF): 'The Commissioner General shall determine an objection to a tax decision within six months from the date of admission of the notice of objection'; if he does not, the decision is treated as confirmed and the objector may appeal to the Board. The locked fact's source was a PwC page: its citation should be upgraded to the Act"),
     "trab_appeal_two_steps": ("Rufaa kwa TRAB ina hatua mbili: notisi ya nia ndani ya siku 30, kisha taarifa ya rufaa ndani ya siku 45.", ""),
     "objection_deposit_requirement": ("Kabla pingamizi la kodi halijakubaliwa, mlipakodi hulipa kiasi kikubwa zaidi kati ya kodi isiyopingwa au theluthi moja ya kodi iliyokadiriwa, ndani ya siku 30 zilezile za kuwasilisha pingamizi.", "section numbers of the Act are not carried (R44)"),
-    "objection_extension_statutory_right": ("Kuongezewa muda wa siku 30 za pingamizi ni haki ya kisheria; omba ndani ya siku 7 kabla muda haujaisha.", ""),
+    "objection_extension_statutory_right": ("Mwenye sababu za msingi anaweza kuomba kuongezewa muda wa kuwasilisha pingamizi la siku 30; Kamishna Mkuu akiridhika na sababu hizo, hutoa nyongeza.", "R28 2026-12-06: the Act says a person with reasonable ground may apply and the Commissioner General, once satisfied, SHALL grant the extension. The '7 days before expiry' rule is NOT in the Act text (the locked fact's own verified_by already said so), so it is dropped. **The served index row still says 'Apply within 7 days before expiry': R37, queued in docs/r28_queue.md for the next R15 regen**"),
     "permit_class_b_employed": ("Kibali cha ukazi Class B ni cha wageni walioajiriwa na kampuni.", ""),
     "permit_class_a_investor": ("Kibali cha ukazi Class A ni cha wawekezaji wageni wanaojiajiri.", ""),
     "permit_class_c_categories": ("Kibali cha ukazi Class C ni cha watafiti, wastaafu, wamisionari, waliokuwa waajiriwa wanaomaliza mambo yao, wanaopata matibabu, wajitolea, wanafunzi wa mafunzo kwa vitendo, wanaohusika mahakamani, wanunuzi wa mali isiyohamishika na makundi mengine yanayofanana.", ""),
-    "corporate_tax_rate": ("Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni zilizoorodheshwa DSE zenye angalau asilimia 25 ya hisa kwa umma hulipa asilimia 25 kwa miaka mitatu tangu kuorodheshwa.", "from the Swahili index row"),
+    "corporate_tax_rate": ("Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuorodheshwa (sharti la asilimia 25 la hisa kwa umma ni la tangu 1 Julai 2025).", "R37 2026-12-06: the served 25% float is CORRECT (Finance Act 2025 s.60(d)(i), read from the Act); it was the locked fact dse_25_rate_three_years_only whose source quote was stale (30%, R.E.2023). Figures also trace to that fact's corrected text", ["dse_25_rate_three_years_only"]),
     "wht_deadline": ("Kodi ya zuio inapaswa kuwasilishwa ndani ya siku 7 baada ya mwisho wa mwezi wa kalenda.", ""),
     "loss_carryforward_finance_act_2024": ("Baada ya miaka 4 mfululizo ya hasara ya kodi, ni asilimia 60 tu ya mapato ya mwaka wa 5 inayoweza kupunguzwa kwa hasara (Sheria ya Fedha 2024).", ""),
-    "brela_share_transfer_legal_effect": ("Uhamisho wa hisa usiojulishwa BRELA unaweza kukosa nguvu ya kisheria dhidi ya wahusika wengine.", ""),
-    "paye_all_bands_sequence": ("Mabano ya PAYE kwa mwezi: asilimia 0 hadi TZS 270K; asilimia 8 kwa TZS 270K-520K; asilimia 20 kwa TZS 520K-760K; asilimia 25 kwa TZS 760K-1M; asilimia 30 juu ya TZS 1M.", "uses the fact's own K/M notation so every figure traces"),
+    "brela_share_transfer_legal_effect": ("Kampuni iliyohamisha au kuhamishiwa hisa inapaswa kumjulisha Msajili wa BRELA ndani ya siku 28 tangu tarehe ya uhamisho, ikiambatanisha nakala ya cheti cha kibali cha kodi (tax clearance).", "R28 2026-12-06: Companies Act Cap.212 R.E.2023 (cached PDF, header read): a company which has transferred or transmitted its shares shall, within twenty-eight days, notify the Registrar; the notification is attached with a copy of a tax clearance certificate. **The earlier claim 'may lack legal effect against third parties' is NOT in this section and has no primary source: the locked fact's source was the BRELA homepage. R37: the served index row is queued in docs/r28_queue.md**"),
+    "paye_all_bands_sequence": ("Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 hadi 760,000: TZS 20,000 na asilimia 20 ya kiasi kinachozidi TZS 520,000; TZS 760,001 hadi 1,000,000: TZS 68,000 na asilimia 25 ya kiasi kinachozidi TZS 760,000; zaidi ya TZS 1,000,000: TZS 128,000 na asilimia 30 ya kiasi kinachozidi TZS 1,000,000.", "approved card_004 text VERBATIM (founder, 2026-12-06)", ["paye_bands_monthly_2025_26", "paye_bands_with_examples"]),
     "paye_nonresident_flat_rate": ("Mfanyakazi asiye mkazi hulipa PAYE kwa kiwango kimoja cha asilimia 15, ambacho ni zuio la mwisho.", "the fact's paragraph numbers are not carried"),
     "brela_striking_off_non_filing": ("Kampuni isiyowasilisha ritani za mwaka inaweza kuhesabiwa haifanyi kazi na kufutwa kwenye Daftari la Makampuni: Msajili hutoa notisi ya siku 30, kisha jina hufutwa. Kurejesha kampuni iliyofutwa kunahitaji Mahakama Kuu.", "from the Swahili index row; the chapter number is not carried (R44)"),
-    "wcf_disease_reporting_deadline": ("Ugonjwa wa kazini huripotiwa kwa hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu agunduliwe, kisha mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa. Kifo kazini kiripotiwe WCF ndani ya miezi 12, na madai ya fidia yawasilishwe ndani ya miezi 12.", "regulation numbers are not carried"),
+    "wcf_disease_reporting_deadline": ("Ugonjwa wa kazini huripotiwa kwa hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi baada ya ugonjwa kutokea, kisha mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa. Kifo kinachotokana na ajali au ugonjwa wa kazini kinajulishwa kwa mwajiri au kwa WCF ndani ya miezi 12 tangu kifo, na madai ya fidia yawasilishwe ndani ya miezi 12 tangu ajali, ugonjwa au kifo.", "R28 2026-12-06 DONE, GN 185/2016 read from the cached PDF: reg 16(1) employee to employer within fourteen working days; reg 16(2) employer to the Director General within seven working days after receipt; reg 17(2) notification of death to the employer or the Director General within twelve months from the date of death; reg 19(1) claim within twelve months. The 12 months is for NOTIFYING a death, so the earlier wording 'Kifo kiripotiwe WCF' was imprecise and is replaced"),
     "gn605a_increment_range": ("Ongezeko la kila sekta chini ya GN 605A ni kati ya TZS 20,000 (sekta ya chini zaidi) na TZS 195,000 (sekta ya juu zaidi) kwa mwezi.", ""),
     "rent_wht_rate": ("Mlipaji wa pango la ofisi, duka au jengo la biashara ambaye ni wakala wa kuzuia hukata asilimia 10 ya pango kabla ya kumlipa mwenye nyumba, kwa mkazi na kwa asiye mkazi.", "from the Swahili index row; the fact has no status field (R29): read `verified_by`"),
     "wcf_accident_reporting": ("Mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndani ya siku 7 tangu apokee taarifa au ajue ajali. Mfanyakazi anaweza kuijulisha WCF mwenyewe ndani ya siku 7 za kazi.", "R2 stricter-deadline rule: 'siku 7' (Act) over 'siku 7 za kazi' (Regulation) for the employer's report; the fact has no status field (R29)"),
-    "osha_registration_threshold_b004": ("Kila mwajiri anasajili mahali pa kazi na OSHA; sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.", "from the Swahili index row"),
+    "osha_registration_threshold_b004": ("Kila mwajiri anasajili mahali pa kazi na OSHA; sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.", "R28 2026-12-06 (PORTAL tier): osha.go.tz FAQ Q10 (cached page) answers a three-worker workplace: 'Sheria inasema kila eneo la kazi linatakiwa kusajiliwa na OSHA'. The OSHA Act text itself was not read (the Act PDF could not be fetched: an error page of 7.6 KB), so the locked fact's verified_by stays empty until it is"),
     "dse_25_rate_three_years_only": ("Kiwango cha asilimia 25 cha kodi ya kampuni kwa kampuni zilizoorodheshwa DSE kinatumika kwa miaka mitatu tu tangu tarehe ya kuorodheshwa.", ""),
     "gn487a_transitional_provision": ("Wasio raia wenye leseni halali tarehe 28 Julai 2025 wanaruhusiwa kuendelea hadi leseni itakapoisha; hakuna kuhuisha, na hakuna leseni mpya kwa shughuli zilizokatazwa.", ""),
     "efd_threshold_tzs_11m": ("Mashine ya EFD haina kizingiti cha mauzo kwa mwaka.", "the fact's rebuttals of TZS 200,000,000 and TZS 11,000,000 are not carried (R2)"),
@@ -67,7 +68,7 @@ BATCH_01 = {
 
 
 BATCH_02 = {
-    "p45_not_tanzanian": ("Cheti kinachotolewa mwajiri mfanyakazi anapoacha kazi ni cheti cha mwaka cha mapato ya ajira yaliyozuiwa kodi (Sheria ya Kodi ya Mapato).", "the fact's 'P45 is a UK form / P9 is Kenyan' remarks are rebuttals and are not carried"),
+    "p45_not_tanzanian": ("Mfanyakazi anapoacha kazi, mwajiri humpa cheti cha zuio (withholding certificate) ndani ya siku 30 tangu ajira iishe (Sheria ya Kodi ya Mapato).", "R28 2026-12-06: the same provision as paye_p9_deadline (thirty days from the end of employment); the fact's 'P45 is a UK form / P9 is Kenyan' remarks are rebuttals and are not carried"),
     "permit_class_d_does_not_exist": ("Aina za vibali vya ukazi ni tatu: Class A (mwekezaji), Class B (mgeni aliyeajiriwa) na Class C (watafiti, wajitolea na makundi mengine yanayofanana).", "stated positively; the fact's 'no Class D' is a negation"),
     "gn487a_visa_revocation": ("Mgeni anayepatikana na hatia chini ya GN 487A hufutiwa visa na kibali cha ukazi, pamoja na faini au kifungo; kufutwa huanza baada ya kupatikana na hatia.", "section number not carried (R44)"),
     "vat_late_registration_penalty": ("Kushindwa kusajili VAT: faini hadi TZS 200,000 na/au kifungo cha miezi 2 hadi 12, pamoja na riba kwenye VAT isiyolipwa.", "the fact's 'no 2.5% monthly rate' rebuttal is not carried"),
@@ -121,9 +122,43 @@ def nums(s):
     return {n.replace(",", "").rstrip(".") for n in _NUM.findall(s or "")}
 
 
-def checks(key, stmt):
+def parts(item):
+    """An item is (statement, note) or (statement, note, [extra fact keys whose text the figures may also trace to])."""
+    return item[0], item[1], (item[2] if len(item) > 2 else [])
+
+
+def sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def approvals():
+    path = os.path.join(REPO, "docs", "answer_statements", "approvals.json")
+    return json.load(io.open(path, encoding="utf-8")) if os.path.exists(path) else {}
+
+
+def approval_state(batch, key, stmt):
+    """'APPROVED' only when a founder record exists for this key AND its sha256 equals the CURRENT text; 'VOID' when the text moved after approval; else 'not approved'."""
+    rec = approvals().get(batch, {}).get(key)
+    if not rec:
+        return "not approved"
+    return "APPROVED" if rec.get("text_sha256") == sha(stmt) else "VOID (text changed after approval)"
+
+
+def approved_keys(batches=None):
+    """The keys with a CURRENT approval across batches: the number the hard gate counts (N/224)."""
+    out = set()
+    for b, items in (batches or {"01": BATCH_01, "02": BATCH_02}).items():
+        for k, it in items.items():
+            if approval_state(b, k, parts(it)[0]) == "APPROVED":
+                out.add(k)
+    return out
+
+
+def checks(key, stmt, extra=()):
     flags = []
     pool = nums(ROW.get(key, "")) | nums(" ".join(str(FACTS.get(key, {}).get(k) or "") for k in ("fact", "correct_value")))
+    for ek in extra:
+        pool |= nums(ROW.get(ek, "")) | nums(" ".join(str(FACTS.get(ek, {}).get(k) or "") for k in ("fact", "correct_value")))
     untraced = sorted(nums(stmt) - pool)
     if untraced:
         flags.append("UNTRACED FIGURES " + ",".join(untraced))
@@ -142,22 +177,27 @@ def checks(key, stmt):
 
 
 def render(batch, items):
-    out = [f"# Answer statements, batch {batch} ({len(items)} facts) — DRAFT, NOT APPROVED, NOT USED", "",
+    states = {k: approval_state(batch, k, parts(it)[0]) for k, it in items.items()}
+    n_app = sum(1 for v in states.values() if v == "APPROVED")
+    out = [f"# Answer statements, batch {batch} ({len(items)} facts; {n_app} approved by the founder)", "",
            "One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text "
-           "(`scripts/qwen17/answer_statements.py`). **Nothing here is used by the dataset or by production until the founder approves a batch; the advisor reviews first.** "
+           "(`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** "
            "Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.", ""]
     bad = 0
-    for n, (key, (stmt, note)) in enumerate(items.items(), 1):
+    for n, (key, it) in enumerate(items.items(), 1):
+        stmt, note, extra = parts(it)
         fx = FACTS.get(key, {})
-        fl = checks(key, stmt)
+        fl = checks(key, stmt, extra)
         bad += bool(fl)
-        out += [f"### {n}. `{key}` ({T.topic_of(key)})", "",
+        out += [f"### {n}. `{key}` ({T.topic_of(key)}) — **{states[key]}**", "",
                 f"- **Fact (served index row):** {ROW[key][:520].replace(chr(10), ' ')}",
                 f"- **Swahili statement:** {stmt}",
                 f"- **Source:** {str(fx.get('primary_source'))[:230]} | status: {str(fx.get('status'))[:40]} | verified_by: {'yes' if str(fx.get('verified_by') or '').strip() else 'NO'}",
                 f"- **Note:** {note or '-'}",
-                f"- **Checks:** {'OK' if not fl else '; '.join(fl)}", "", "APPROVED: &nbsp; CHANGES: &nbsp; REJECT:", ""]
-    out.append(f"*Mechanical checks failing: {bad} of {len(items)}.*")
+                f"- **Checks:** {'OK' if not fl else '; '.join(fl)}", ""]
+        if states[key] != "APPROVED":
+            out += ["APPROVED: &nbsp; CHANGES: &nbsp; REJECT:", ""]
+    out.append(f"*Mechanical checks failing: {bad} of {len(items)}. Approved: {n_app} of {len(items)}.*")
     os.makedirs(os.path.join(REPO, "docs", "answer_statements"), exist_ok=True)
     io.open(os.path.join(REPO, "docs", "answer_statements", f"batch_{batch}.md"), "w", encoding="utf-8", newline="\n").write("\n".join(out))
     return bad
@@ -169,4 +209,4 @@ if __name__ == "__main__":
     missing = [k for k in items if k not in ROW]
     assert not missing, missing
     bad = render(b, items)
-    print(len(items), "statements,", bad, "failing mechanical checks")
+    print(len(items), "statements,", bad, "failing mechanical checks,", len(approved_keys({b: items})), "approved")

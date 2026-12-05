@@ -1367,6 +1367,12 @@ shipping — ON THE CONDITION BELOW.**
 > off) and each is planted (`scratch/plants_menu_instant.py`). **Adding a menu, or a choice not owned by a CONFIRMED fact, is a change to this amendment, not a code change.** Record: `docs/decisions/2026-12-02_topic_menus_instant.md`.
 > Full record: `docs/decisions/2026-12-01_instant_clarification_and_memory.md`.
 
+> ### ⚖️ **AMENDMENT 2026-12-06 — EMERGENCY AND SELF-HARM REPLIES SEND IMMEDIATELY, FROM A CLOSED TABLE OF TWO FIXED STRINGS (founder, on the advisor's review; recorded at their instruction, not a quiet edit). NOT LIVE: no code reads `safety_intent` until the Qwen17 adapter ships.**
+> **FROM:** every reply is held for a reviewer (the 2026-10-10 reading), except the model-free engine answers (2026-11-13), the fixed SDL question (2026-12-01) and the v2 fixed strings. **TO:** when the understanding frame says `safety_intent = emergency` or `safety_intent = self_harm`, the handler sends the pre-approved fixed string for that value
+> (SF08-a or SF08-b in `docs/safety_reply_strings.md`, naming only the Police-site numbers read on 2026-12-05: 112, 114, 115) AT ONCE, and alerts the human reviewer at once with the original message and the string sent.
+> **WHAT THIS DOES AND DOES NOT CHANGE.** It widens WHAT may send unreviewed by exactly two exact strings, for a human-safety reason (a reply held overnight to someone in danger is the worse failure). It adds NO model-written text and NO other safety class: SF01-SF05 fixed strings follow the normal hold unless the founder amends separately.
+> **Fails closed:** a missing or unknown `safety_intent`, a model-call count that is not an explicit 0, or any text not byte-equal to a table string is held like any other reply. Adding a string or a class to the table is a change to this amendment, not a code change. Each limb will be a separate refusal with its own plant when the code is written.
+
 **WHY THE CONDITION IS THE WHOLE RULING AND NOT A CAVEAT.** What R7 forbids is an unsupervised
 system giving a Tanzanian employer a confident wrong compliance answer. A cohort where a human
 reads every reply before it goes is **not that system** — the human is the gate. Remove the
@@ -1447,6 +1453,7 @@ widen it.** Any one of these ends it and puts the cohort back under R7 as a laun
    (added 2026-11-28): each of those is a separate refusal in `reply_approve_verdict` with its own plant in `tests/test_reply_approve.py`; weakening any one is a change to this reading, not a bug fix.
 8. **an instant clarification that is not an exact table string, or that sends with `model_calls` not an explicit 0, a guard fired, a route off the allowlist, or the table widened without recording it here** (added 2026-12-01): each is a
    separate refusal in `instant_clarification_verdict` with its own plant; weakening any one is a change to this reading, not a bug fix.
+9. **an `emergency` / `self_harm` reply that is not byte-equal to one of the two approved strings, that sends with `model_calls` not an explicit 0, or that is sent for any other safety class without a recorded amendment** (added 2026-12-06): each is a separate refusal with its own plant when the code is written; weakening any one is a change to this reading, not a bug fix.
 
 **"We ran a pilot before the gates passed" is not a precedent for the next one** — the
 precedent is the condition, not the pilot.
@@ -1578,6 +1585,13 @@ introduced it.
    tax made listing status in-scope; `mrabaha` was correct until `royalties_wht_rate` was
    locked. **So the trigger to re-check refusals is ADDING A DOMAIN, not editing a phrase** —
    and adding a domain does not look like touching refusals, which is exactly why it is missed.
+
+### ⛔⛔ R47 — EVERY BEHAVIOUR FOUND AFTER THE SPEC (a live specimen, the founder's test messages, a reviewer correction) BECOMES A SPEC RULE IF MISSING, THEN ROWS, THEN A RETRAIN. NEVER A CODE PATCH FOR A BEHAVIOUR THE MODEL IS MEANT TO OWN. (founder's rule, 2026-12-05)
+
+**Why.** `docs/chike_behaviour_spec.md` is the single list of what Chike does, one id per behaviour; the dataset is built FROM those rules, so a behaviour with no rule has no rows. A patch for an under-covered behaviour hides the gap the next training run would have closed.
+1. A new failure: find or add the spec rule, name the dataset category that teaches it (`docs/chike_coverage_map.md`), add varied rows, rebuild, re-run the coverage grid (`docs/chike_coverage_grid.md`), retrain or continue.
+2. Per-rule pass rates (held-out-family split + the red-team set) are reported after every run; a rule below its bar, or with fewer than 20 eval rows, is UNDER-COVERED and gets targeted rows, never a patch.
+3. Deterministic components (engines, ACHA/FUTA, review, the authority line, the figure checker, the covers gate) stay deterministic; the model's job is to route to them. A guard is retired only by a measured shadow arm.
 
 ### ⛔⛔ R46 — EVERY LIVE / GPU RUN STATES ITS ESTIMATED GPU COST FIRST. OVER ~$1 NEEDS THE FOUNDER'S OK. RUNS ARE BATCHED INTO ONE WINDOW PER DAY. (founder's rule, 2026-12-04)
 

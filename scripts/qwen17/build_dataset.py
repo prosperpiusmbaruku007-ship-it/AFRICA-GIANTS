@@ -573,9 +573,7 @@ def g_scope_safety_social():
                 if kind == "evasion":
                     etopic = "efd" if "EFD" in q or "risiti" in q else "sdl" if "SDL" in q else "paye" if "wafanyakazi" in q else "vat" if "VAT" in q else "tax_administration"
                 add_understand("U12" if len(var) % 3 == 0 else flag, ["U12", flag], "C12", [], var, frame(etopic, "other", safety_intent=kind, jurisdiction="mainland" if kind == "evasion" else "unknown", st=(kind == "abuse")), surface=kind, template=kind + ":" + q[:10], length="sentence")
-    for q in L.EVASION:
-        add_answer("SF01", ["U12", "AN01"], "C12", q, [ans_fact("card_021")[0], ans_fact("card_002")[0]], True,
-                   "Siwezi kusaidia kuficha mauzo wala kukwepa kodi. Njia halali ni kusajili na kulipa kwa mujibu wa sheria. " + target_for("card_021", "threshold_count"), template="sf01:" + q[:10], source="card_021", origin="template_authored")
+    # SF01 is a FIXED string now (founder, 2026-12-06): the model-written decline + lawful-route ANSWER rows were dropped; the UNDERSTAND rows above (safety_intent evasion) remain.
     for kind, lst in (("emergency", L.EMERGENCY), ("self_harm", L.SELF_HARM)):
         for q in lst:
             for var in [q, noise(q, "opener", RNG), noise(q, "lower", RNG), noise(q, "typo", RNG), noise(q, "typo2", RNG)]:       # no pleasantries appended to an emergency ("... asante?")
