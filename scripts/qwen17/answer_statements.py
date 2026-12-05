@@ -65,6 +65,52 @@ BATCH_01 = {
     "vat_withholding_remittance_deadline": ("VAT ya zuio inawasilishwa TRA ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi, tangu 1 Julai 2026.", "the fact's earlier 20th-of-month rule is NOT carried (history)"),
 }
 
+
+BATCH_02 = {
+    "p45_not_tanzanian": ("Cheti kinachotolewa mwajiri mfanyakazi anapoacha kazi ni cheti cha mwaka cha mapato ya ajira yaliyozuiwa kodi (Sheria ya Kodi ya Mapato).", "the fact's 'P45 is a UK form / P9 is Kenyan' remarks are rebuttals and are not carried"),
+    "permit_class_d_does_not_exist": ("Aina za vibali vya ukazi ni tatu: Class A (mwekezaji), Class B (mgeni aliyeajiriwa) na Class C (watafiti, wajitolea na makundi mengine yanayofanana).", "stated positively; the fact's 'no Class D' is a negation"),
+    "gn487a_visa_revocation": ("Mgeni anayepatikana na hatia chini ya GN 487A hufutiwa visa na kibali cha ukazi, pamoja na faini au kifungo; kufutwa huanza baada ya kupatikana na hatia.", "section number not carried (R44)"),
+    "vat_late_registration_penalty": ("Kushindwa kusajili VAT: faini hadi TZS 200,000 na/au kifungo cha miezi 2 hadi 12, pamoja na riba kwenye VAT isiyolipwa.", "the fact's 'no 2.5% monthly rate' rebuttal is not carried"),
+    "vat_withholding_formula_correct": ("VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12). Mfano wa bidhaa za TZS 5,000,000: zuio ni TZS 150,000.", ""),
+    "wcf_threshold_no_minimum": ("WCF inawahusu waajiri wote Tanzania Bara tangu mfanyakazi wa kwanza; hakuna idadi ya chini ya wafanyakazi. Kiwango ni asilimia 0.5 ya mapato kila mwezi.", "the comparison with SDL is not carried"),
+    "wcf_rate_0_5_percent_confirmed": ("Mwajiri analipa WCF asilimia 0.5 ya jumla ya mishahara yote kila mwezi; kiasi kinategemea mishahara.", "from the Swahili index row; the fact has no status field (R29)"),
+    "wcf_paid_to_fund_not_tra": ("Mwajiri analipa michango ya WCF moja kwa moja kwa Mfuko wa WCF kupitia mfumo wake wa mtandaoni. Mfanyakazi hachangii WCF.", "the portal address is not carried (an authority is appended by code); 'not TRA' is a rebuttal and is not carried"),
+    "osha_vs_wcf_roles": ("OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.", "from the Swahili index row; the Act number is not carried"),
+    "small_headcount_still_register": ("Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.", "from the Swahili index row"),
+    "vat_threshold_200m_july2024_increase": ("Kizingiti cha kusajili VAT ni TZS 200M kwa miezi 12 au TZS 100M kwa kipindi chochote cha miezi 6, tangu 1 Julai 2023 (GN 448Y ya 2023).", "the fact's 'NOT July 2024', the earlier 100M and the Zanzibar threshold are not carried (history / SC03)"),
+    "GN605A_effective_date": ("GN 605A ilitangazwa tarehe 13 Oktoba 2025 na ilianza kutumika tarehe 1 Januari 2026.", "the revoked 2022 order is not named (R5)"),
+    "GN605A_sector_count": ("Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16 na sekta ndogo 46.", "from the Swahili index row"),
+    "GN605A_rate_range": ("Viwango vya kima cha chini chini ya GN 605A ni kati ya TZS 80,000 (wafanyakazi wengine wa nyumbani) na TZS 765,900 (sekta ya nishati, kampuni za kimataifa); sekta isiyotajwa ni TZS 175,000 kwa mwezi.", ""),
+    "GN605A_key_sector_rates": ("Baadhi ya viwango vya kima cha chini kwa mwezi chini ya GN 605A: kilimo TZS 175,000; hoteli za nyota 5 na 4 TZS 375,000; baa na migahawa ya hoteli TZS 195,000; uchimbaji madini (utafutaji) TZS 695,000; benki za biashara TZS 733,000; ujenzi Daraja la I TZS 515,000; mawasiliano ya simu TZS 644,000; viwanda TZS 200,000; nishati ya kimataifa TZS 765,900.", "DO NOT APPROVE until the fact is verified: CLAUDE.md records GN605A_key_sector_rates as LOCKED with no verified_by (R5/R29); every figure here traces to the fact, but the fact itself is unverified"),
+    "OSHA_penalties": ("Kutosajili mahali pa kazi au kutopata leseni ya utii ya OSHA: faini ya TZS 1,000,000 hadi TZS 5,000,000 AU kifungo hadi miezi 12 AU vyote viwili; kosa linaloendelea ni TZS 100,000 kwa siku.", "the Act number is not carried"),
+    "VAT_withholding_base_disputed": ("Msingi wa VAT ya zuio ni thamani ya mauzo isiyojumuisha VAT: wakala hukata asilimia 3 (bidhaa) au asilimia 6 (huduma), na muuzaji hupokea asilimia 15 au 12 ya VAT ya asilimia 18.", "the fact's 'dispute resolved' history is not carried"),
+    "NSSF_split_triggers": ("Jumla ya NSSF ni asilimia 20 ya mshahara ghafi; mgao wa kawaida ni asilimia 10 mwajiri na asilimia 10 mwajiriwa. Mwajiri anaweza kuchagua kuchangia zaidi, mfano asilimia 15 na mwajiriwa asilimia 5, au asilimia 20 yote; jumla haibadiliki.", "section numbers not carried (R44)"),
+    "BRELA_fees_hedge": ("Ada za BRELA hubadilika mara kwa mara kwa amri ya waziri, kwa hiyo kiasi cha sasa kinapaswa kuangaliwa kwenye tovuti ya BRELA kabla ya kulipa.", "a HEDGE fact by design: no figure"),
+    "vat_withholding_certificate_timing": ("Cheti cha VAT ya zuio kinatolewa kabla ya, au siku ambayo, VAT inakuwa inalipwa; kinaonyesha TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango cha zuio na kiasi kilichozuiwa. Tarehe 20 ni ya kuwasilisha ritani ya VAT na kuwasilisha kiasi kilichozuiwa, ambayo ni majukumu tofauti.", "the Act section is not carried"),
+    "brela_partnership_registration": ("Ushirikiano wa kibiashara husajiliwa BRELA kama jina la biashara au kama ushirikiano wenye ukomo; nyaraka kwa kawaida ni mkataba wa ushirikiano, majina na anwani za washirika, jina la biashara, aina ya biashara na TIN ya kila mshirika.", "the fact says exact fees and steps change by ministerial order, so none is stated"),
+    "brela_business_structures": ("BRELA husajili biashara katika aina tatu za kisheria: mmiliki mmoja na ushirikiano (kama jina la biashara), na kampuni yenye dhima ndogo (chini ya Sheria ya Makampuni). Uchaguzi hutegemea muundo wa kisheria na dhima unayotaka.", "the Act chapter numbers are not carried (R44)"),
+    "osha_licence_renewal_frequency": ("Mara ya kuhuisha cheti cha usajili wa mahali pa kazi cha OSHA haijatajwa wazi; OSHA hufanya tathmini ya hatari na ukaguzi kila mwaka.", "a HEDGE fact by design"),
+    "nssf_employer_registration_deadline": ("Kila mwajiri anayechangia NSSF anasajiliwa ndani ya mwezi mmoja baada ya kuwa mwajiri mchangiaji.", "section number not carried"),
+    "efd_approved_supplier_verification": ("Ili kujua kama msambazaji wa EFD ameidhinishwa, angalia orodha ya wasambazaji walioidhinishwa kwenye tovuti ya TRA. Nunua mashine kutoka kwa wauzaji walioidhinishwa tu; ukinunua kwa asiyeidhinishwa, TRA inaweza kutoiwasha mashine.", "the page address is not carried"),
+    "OSHA_annual_inspection": ("OSHA hufanya ukaguzi wa lazima mara moja kwa mwaka katika maeneo yote ya kazi Tanzania.", "from the Swahili index row"),
+    "OSHA_safety_officer_threshold": ("Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao; kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi.", "from the Swahili index row; CLAUDE.md flags this fact as a sibling candidate for re-sourcing (the gold key eval_186 disagrees): R28 before approval"),
+    "BRELA_COSOTA_split": ("BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia hakimiliki na haki jirani.", "the fact's 'there is no body called ORT' is a rebuttal and is not carried"),
+    "SDL_source_law": ("SDL ni asilimia 3.5 ya jumla ya mishahara ghafi ya mwezi ikijumuisha posho, kwa waajiri wenye wafanyakazi 10 au zaidi Tanzania Bara; hukusanywa na TRA.", "the Act name, section and the earlier 4% are not carried"),
+    "VAT_zero_rated_vs_exempt_input_VAT": ("Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.", "from the Swahili index row"),
+    "gn487a_mgeni_cap357_definition": ("GN 487A hufafanua asiye raia kwa kutumia Sheria ya Uraia wa Tanzania: raia kwa kuzaliwa, kwa ukoo au kwa kujiandikisha hahesabiwi kuwa asiye raia. Hali ya mwenye uraia pacha inahitaji kuthibitishwa na wakili wa uhamiaji.", "the chapter number is not carried (R44)"),
+    "gn487a_msaidizi_definition": ("Msaidizi chini ya GN 487A ni raia wa Tanzania anayemsaidia mgeni kufanya shughuli yoyote kati ya 15 zilizokatazwa, kwa mfano kwa kukopesha jina, leseni au utambulisho wake; adhabu ni faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3, na msaidizi na mgeni wote wanaadhibiwa.", ""),
+    "gn487a_marriage_no_exemption": ("Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa. Tafuta ushauri wa wakili wa uhamiaji.", "from the Swahili index row"),
+    "vat_withholding_buyer_remits_directly": ("Wakala wa kuzuia VAT (mnunuzi anayehitimu) huwasilisha VAT ya zuio moja kwa moja kwa Kamishna Mkuu wa TRA, si kupitia ritani ya VAT ya muuzaji; muuzaji hupokea cheti cha zuio na kukitumia kama kodi ya mauzo iliyozuiwa kwenye ritani yake.", ""),
+    "efd_tra_closure_authority": ("Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.", "from the Swahili index row; the fact has no status field (R29)"),
+    "sdl_payment_deadline": ("SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata.", "from the Swahili index row"),
+    "company_name_reservation_fee": ("Ada ya kuhifadhi jina la kampuni ni TZS 50,000.", "BRELA schedule re-confirmed unchanged on the 2026-10-06 capture; effective date unknown (CLAUDE.md Section 11)"),
+    "company_name_change_fee": ("Ada ya kubadilisha jina la kampuni ni TZS 22,000.", "BRELA fee: R28 against the current schedule before approval (the schedule was replaced between 2026-06-30 and 2026-10-06)"),
+    "late_filing_penalty_monthly_fee": ("Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa.", "from the Swahili index row; unchanged on the 2026-10-06 capture"),
+    "annual_return_filing_fee": ("Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000.", "from the Swahili index row; unchanged on the 2026-10-06 capture"),
+    "certified_copy_agreement_law_constitution_fee": ("Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000.", "the superseded USD 750 is NOT carried (history / R2); fee schedule item numbers move, so the item number is not carried"),
+    "act_section_12": ("Kampuni za nje zinazofanya biashara Tanzania zinasimamiwa na sehemu ya Sheria ya Makampuni inayohusu kampuni zilizosajiliwa nje ya Tanzania; hii inajumuisha wajibu wa kuwasilisha nyaraka na mizania kwa Msajili na faini za kuchelewa kuwasilisha.", "Part and section numbers are not carried (R44); the fact exists to disambiguate the Part number"),
+}
+
 _SECTION = re.compile(r"\b(?:kifungu|vifungu|section|sec\.|s\.)\s*\d", re.I)
 _AUTH = re.compile(r"thibitisha|\.go\.tz|\.or\.tz", re.I)
 _REBUT = re.compile(r"\bsi\s+(?:TZS\s+|asilimia\s+)?\d|\bsi\s+sahihi\b|\bilikuwa\b|\bzamani\b|\bawali\b|ilibadilishwa|ilishusha|hakujawahi|\bsi\s+kweli\b", re.I)
@@ -119,7 +165,7 @@ def render(batch, items):
 
 if __name__ == "__main__":
     b = sys.argv[1] if len(sys.argv) > 1 else "01"
-    items = {"01": BATCH_01}[b]
+    items = {"01": BATCH_01, "02": BATCH_02}[b]
     missing = [k for k in items if k not in ROW]
     assert not missing, missing
     bad = render(b, items)

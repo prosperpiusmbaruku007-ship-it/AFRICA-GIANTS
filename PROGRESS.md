@@ -1,5 +1,16 @@
 # Africa Giants — Project Progress
 
+## 2026-12-06 -- ADVISOR REVIEW FIXES (14) IN THE QWEN17 BUILDER; PARAPHRASE GUARD; TEACHER STAGE (KAGGLE, QUESTIONS ONLY); STATEMENT BATCHES 1-2 DRAFTED. FACT GATE: 0/224 APPROVED. NOT TRAINED.
+
+- **Fixes (docs/qwen17_review_responses_2026_12_05.md):** tailored targets (verbatim sentences answering the ask), memory built through production's own session + render (**production stores the placeholder for answered turns, `pipeline.finish`**), slot/number check, vague messages, English labels, acronym casing, polar leads, H07 line, `meta_intent: stop` (v2 only), `safety_intent` split into emergency / self_harm, realism filter (210 of 640 generic combos suppressed, 1 row dropped by regex), no-op corrections, engine-accurate `missing`, nationality-vs-jurisdiction pairs. One test per fix, plants where meaningful. Dataset 2,611 rows (3,566 built).
+- **Overlap:** paraphrase guard at cosine >= 0.95 against the strict sealed set (178 unique questions / 264 rows dropped; 41 questions had been that close to the hold-out). `docs/qwen17_overlap_report.md`.
+- **Parser fix (U05) shipped to the repo, deploys with the next window:** `laki tatu na elfu hamsini` 350,000, `nusu milioni` 500,000, compound scales, slang decimals.
+- **Teacher stage:** `scripts/qwen17/teacher_questions.py` (pure, tested with fakes) + `kaggle_teacher_questions.py` (plain Python, smoke mode, resume). Questions only; answers stay verified text.
+- **Answer statements:** batch 1 (41) and batch 2 (42) drafted, none approved: 83/224 facts drafted (19 facts are skipped: the 15 listed GN487A activities need hand-authored questions, 4 are internal/out-of-scope rows).
+- **Fact gate (N/224):** approved statement 0; verified answered rows 31; served index row as distractor 192; abstain 30; all four 0.
+
+
+
 ## 2026-12-05 (night) -- SPEC v1 APPROVED; QWEN17 DATASET BUILDER v0: 3,050 ROWS, 68 OF 73 RULES UNDER FLOOR, 191 OF 224 FACTS PENDING THE KAGGLE TEACHER. NOT TRAINED.
 
 - **Spec v1 (`docs/chike_behaviour_spec.md`, 73 rules):** the founder's nine edits applied (derived topic list with fact counts: `scripts/qwen17/topics.py`, 17 topics; Zanzibar = decline + ZRA/ZSSF; AN08 yes/no lead; U09 confirm after an answered number; U05 ranges/negatives; H07; SF09, CV11, CV12; SF08 numbers; TN05). **R28 (2026-12-05):** ZRA = `zanrevenue.org` (toll-free 0800 712 533), ZSSF = `zssf.or.tz` (0800 710 140), both read directly; my guessed `zra.go.tz` / `zssf.go.tz` were wrong (R34). Emergency numbers read from the Police site bundle (`polisi.go.tz`): Polisi 112, Zimamoto 114, Gari ya wagonjwa 115. `safety_intent` gained `emergency` so code can alert the reviewer.
