@@ -1,0 +1,21 @@
+{
+"_what": "Authored question batch 1, part f (2026-12-06): the two facts approved after parts a-e were written (batch 2 #13 GN605A_sector_count, #20 vat_withholding_certificate_timing). Same conventions; reg 'mtaani' is Tanzanian street Swahili, 'mix' is Swahili-English code-mixing.",
+"GN605A_sector_count": [
+ {"q": "Je, mshahara wa chini ni namba moja tu kwa wafanyakazi wote wa Tanzania?", "reg": "formal", "ask": "T", "lead": "Hapana."},
+ {"q": "mshahara wa chini ni sawa kwa kila kazi au unatofautiana?", "reg": "everyday", "ask": "O"},
+ {"q": "nina duka na wafanyakazi wawili, mshahara wa chini wao ni mmoja kwa Tanzania yote?", "reg": "business", "ask": "T", "lead": "Hapana."},
+ {"q": "mshahara wa chini wa shambani na wa hotelini ni uleule?", "reg": "rural", "ask": "T", "lead": "Hapana."},
+ {"q": "oya braza, mshahara wa chini ni mmoja kwa kila sekta?", "reg": "mtaani", "ask": "T", "lead": "Hapana."},
+ {"q": "minimum wage ni flat rate kwa sectors zote?", "reg": "mix", "ask": "T", "lead": "Hapana."},
+ {"q": "mshahra wa chini unatofautiana kila sekta?", "reg": "typo", "ask": "T", "lead": "Ndiyo."},
+ {"q": "mshahara wa chini sekta ngapi", "reg": "fragment", "ask": "O"}],
+"vat_withholding_certificate_timing": [
+ {"q": "Cheti cha zuio la VAT kinapaswa kutolewa lini, na kiasi kilichozuiwa kinalipwa TRA ndani ya muda gani?", "reg": "formal", "ask": "D"},
+ {"q": "nimekata VAT ya zuio, nampa muuzaji cheti lini na nalipa TRA lini?", "reg": "everyday", "ask": "D"},
+ {"q": "tuna wakala wa kuzuia VAT, cheti anachotoa kinaonyesha taarifa gani?", "reg": "business", "ask": "O"},
+ {"q": "mnunuzi akinikata kodi ya zuio ya VAT, cheti ananipa siku gani?", "reg": "rural", "ask": "D"},
+ {"q": "oya mkuu, ile cheti ya zuio la VAT mnunuzi anatoa lini?", "reg": "mtaani", "ask": "D"},
+ {"q": "VAT withholding certificate ina-issue lini, na amount iliyozuiwa ina-remit TRA lini?", "reg": "mix", "ask": "D"},
+ {"q": "chetu cha zuio la vat anatoa lini mnunuzi", "reg": "typo", "ask": "D"},
+ {"q": "cheti cha VAT ya zuio kinaonyesha nini", "reg": "fragment", "ask": "O"}]
+}

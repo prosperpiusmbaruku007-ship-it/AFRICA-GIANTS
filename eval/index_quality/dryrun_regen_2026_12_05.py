@@ -103,7 +103,7 @@ def main():
     # the regen asserts it: a gate list that silently shrinks is R20's check-that-cannot-fail.
     _gates = _load_module("scripts/rag_payload_gates.py", "rag_payload_gates")
     n_gates = _gates.run_payload_gates(keys, texts)
-    assert n_gates >= 17, (
+    assert n_gates >= 20, (
         f"only {n_gates} payload gate(s) ran; the regen enforces sixteen. A dry run with fewer "
         f"gates than the run it models is the defect this block was rewritten to close.")
     print(f"payload gates executed from scripts/rag_payload_gates.py: {n_gates}")

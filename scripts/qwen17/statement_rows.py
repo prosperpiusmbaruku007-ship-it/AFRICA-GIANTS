@@ -24,6 +24,7 @@ import sw_quality as SQ  # noqa: E402
 
 ASK_CODE = {"R": "rate_amount", "D": "deadline_when", "W": "who_pays", "P": "penalty", "T": "threshold_count", "H": "how_process", "O": "other"}
 DATASET_REGISTER = {"formal": "formal", "rural": "rural_conversational"}     # everything else (everyday, business, sheng, mix, typo, fragment) is the business_market register
+REGISTERS = {"formal", "everyday", "business", "rural", "mtaani", "mix", "typo", "fragment"}
 AUTHORED_DIR = os.path.join(REPO, "docs", "qwen17_authored_questions")
 
 
@@ -54,6 +55,15 @@ def authored():
     return out
 
 
+def target(B, sid, ask, lead, pick):
+    """The answer. With a lead (Ndiyo./Hapana.) the lead is followed by ONE sentence of the approved statement: the first by default, or sentence `pick` when the first does not answer the yes/no
+    (the agricultural-company AMT question: 'Hapana.' + the exemption sentence, never 'Hapana.' + the sentence saying the tax applies)."""
+    if lead and pick is not None:
+        sents = B.sentences(B.SOURCES[sid]["text"])
+        return lead + " " + sents[pick]
+    return B.target_for(sid, ask, lead)
+
+
 def usable(key, q, statement):
     """'' if the authored question may be used with this statement, else the reason."""
     why = SQ.copies_answer(q["q"], statement)
@@ -61,6 +71,15 @@ def usable(key, q, statement):
         return "copies_answer: " + why
     if q.get("ask", "O") not in ASK_CODE:
         return "unknown ask code"
+    if q.get("reg") not in REGISTERS:
+        return "unknown register tag " + repr(q.get("reg"))
+    if q.get("reg") == "mtaani" and SQ.kenyan_markers(q["q"]):
+        return "Kenyan Sheng marker: " + ",".join(SQ.kenyan_markers(q["q"]))
+    if q.get("lead") and q.get("pick") is not None:
+        import re
+        n = len([x for x in re.split(r"(?<=[.!?])\s+", statement.strip()) if x])
+        if not (0 <= q["pick"] < n):
+            return "pick outside the statement"
     return ""
 
 
@@ -91,7 +110,7 @@ def generate(B):
                 continue
             ask = ASK_CODE[q.get("ask", "O")]
             lead = q.get("lead")
-            ans = B.target_for(sid, ask, lead)
+            ans = target(B, sid, ask, lead, q.get("pick"))
             reg = DATASET_REGISTER.get(q.get("reg", "everyday"), "business_market")
             facts = [fct] if i % 3 == 0 else [fct, B.pick(B.distractors(sid, 1))] if i % 3 == 1 else [B.pick(B.distractors(sid, 1)), fct]
             B.add_answer("AN01", ["AN02", "AN04", "AN06"], "C07", q["q"], facts, True, ans, template="apst:%s:%d" % (key, i), source=sid, surface="authored_" + q.get("reg", "everyday"), register=reg,
@@ -101,7 +120,7 @@ def generate(B):
             dis = B.distractors(sid, 2)
             q0 = qs[0]
             ask0 = ASK_CODE[q0.get("ask", "O")]
-            B.add_answer("H02", ["AN01"], "C08", q0["q"], dis[:1] + [fct] + dis[1:], True, B.target_for(sid, ask0, q0.get("lead")), template="apdis:" + key, source=sid, topic=s["topic"], ask_type=ask0,
+            B.add_answer("H02", ["AN01"], "C08", q0["q"], dis[:1] + [fct] + dis[1:], True, target(B, sid, ask0, q0.get("lead"), q0.get("pick")), template="apdis:" + key, source=sid, topic=s["topic"], ask_type=ask0,
                          fact_format=ffmt, polar_lead=q0.get("lead"), origin="approved_statement", register=DATASET_REGISTER.get(q0.get("reg", "everyday"), "business_market"))
             q1 = qs[-1]
             ask1 = ASK_CODE[q1.get("ask", "O")]

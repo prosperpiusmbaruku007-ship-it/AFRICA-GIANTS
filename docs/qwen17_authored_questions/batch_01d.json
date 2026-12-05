@@ -1,156 +1,576 @@
 {
-"_what": "Authored question batch 1, part d (facts 51-67 of the 67 approved on 2026-12-05). Same conventions as part a.",
-"VAT_withholding_base_disputed": [
- {"q": "VAT ya zuio inakokotolewa kwenye thamani gani ya mauzo, ikiwa na VAT au bila VAT?", "reg": "formal", "ask": "R"},
- {"q": "wakala wa kuzuia VAT anakata asilimia ngapi, na muuzaji anabaki na kiasi gani?", "reg": "everyday", "ask": "R"},
- {"q": "nimeuza huduma kwa kampuni kubwa, zuio la VAT linahesabiwa kwenye bei ya jumla au bei bila VAT?", "reg": "business", "ask": "R"},
- {"q": "mnunuzi akizuia VAT, mimi muuzaji napokea sehemu gani ya ile kodi niliyotoza?", "reg": "rural", "ask": "R"},
- {"q": "boss VAT withholding inakatwa kwenye bei na VAT au bila?", "reg": "sheng", "ask": "R"},
- {"q": "is VAT withholding calculated on the price including VAT or excluding it?", "reg": "mix", "ask": "R"},
- {"q": "msingi wa vat ya zuio ni upi", "reg": "typo", "ask": "R"},
- {"q": "msingi wa VAT ya zuio", "reg": "fragment", "ask": "R"}],
-"NSSF_split_triggers": [
- {"q": "Mchango wa NSSF unagawanywaje kati ya mwajiri na mfanyakazi, na je mwajiri anaweza kubadilisha mgawanyo huo?", "reg": "formal", "ask": "W"},
- {"q": "NSSF inakatwa kiasi gani kwa jumla na mimi mwajiri nalipa kiasi gani?", "reg": "everyday", "ask": "W"},
- {"q": "nataka kuchangia zaidi ya sehemu yangu ya NSSF kwa wafanyakazi, jumla inabadilika?", "reg": "business", "ask": "W"},
- {"q": "mwajiri akichangia sehemu kubwa zaidi ya NSSF, mfanyakazi anakatwa kidogo?", "reg": "rural", "ask": "W"},
- {"q": "bro NSSF ni ngapi kwa jumla na split yake ni vipi?", "reg": "sheng", "ask": "W"},
- {"q": "how is NSSF split between employer and employee, and can the split change?", "reg": "mix", "ask": "W"},
- {"q": "mgawanyo wa nssf mwajiri na mfanyakaz", "reg": "typo", "ask": "W"},
- {"q": "NSSF mgawanyo", "reg": "fragment", "ask": "W"}],
-"BRELA_fees_hedge": [
- {"q": "Ada za BRELA zinabadilika mara kwa mara, nitajuaje kiasi cha sasa kabla ya kulipa?", "reg": "formal", "ask": "R"},
- {"q": "ada za kusajili kampuni ni kiasi gani na zinabadilika?", "reg": "everyday", "ask": "R"},
- {"q": "nataka kusajili biashara mwezi ujao, ada za sasa nikazihakikishie wapi?", "reg": "business", "ask": "H"},
- {"q": "gharama za kusajili kampuni zinabadilika, naweza kuzipata wapi za sasa?", "reg": "rural", "ask": "H"},
- {"q": "msee fee za BRELA zinabadilika sana, nacheki wapi za sasa?", "reg": "sheng", "ask": "H"},
- {"q": "where can I check the current BRELA fees before paying?", "reg": "mix", "ask": "H"},
- {"q": "ada za usajili wa kampuni zinabadilika, nijue za sasa wapi", "reg": "typo", "ask": "R"},
- {"q": "ada za BRELA sasa", "reg": "fragment", "ask": "R"}],
-"brela_business_structures": [
- {"q": "BRELA inasajili biashara katika aina gani za kisheria?", "reg": "formal", "ask": "O"},
- {"q": "naweza kusajili biashara yangu kama jina la biashara au kampuni, tofauti ni nini?", "reg": "everyday", "ask": "O"},
- {"q": "nafungua biashara na mwenzangu, tunasajili kama ushirikiano au kampuni ndogo?", "reg": "business", "ask": "O"},
- {"q": "nataka kuanzisha biashara peke yangu, nisajili kwa aina ipi ya kisheria?", "reg": "rural", "ask": "O"},
- {"q": "kaka kuna miundo mingapi ya kusajili biashara BRELA?", "reg": "sheng", "ask": "O"},
- {"q": "what legal structures can I register a business under at BRELA?", "reg": "mix", "ask": "O"},
- {"q": "aina za kusajil biashara brela ni zipi", "reg": "typo", "ask": "O"},
- {"q": "BRELA muundo wa biashara", "reg": "fragment", "ask": "O"}],
-"nssf_employer_registration_deadline": [
- {"q": "Mwajiri anapaswa kujisajili NSSF ndani ya muda gani baada ya kuanza kuajiri?", "reg": "formal", "ask": "D"},
- {"q": "nimeajiri mfanyakazi wa kwanza, nijisajili NSSF kabla ya lini?", "reg": "everyday", "ask": "D"},
- {"q": "biashara yangu imeanza kuajiri, usajili wa NSSF kama mwajiri ni ndani ya muda gani?", "reg": "business", "ask": "D"},
- {"q": "nikianza kuwa na wafanyakazi, NSSF nijiandikishe baada ya muda gani?", "reg": "rural", "ask": "D"},
- {"q": "msee nimeajiri staff wa kwanza, NSSF nasajili lini?", "reg": "sheng", "ask": "D"},
- {"q": "how soon must a new employer register with NSSF?", "reg": "mix", "ask": "D"},
- {"q": "usajili wa mwajiri nssf ni ndan ya mda gan", "reg": "typo", "ask": "D"},
- {"q": "mwajiri mpya NSSF usajili", "reg": "fragment", "ask": "D"}],
-"efd_approved_supplier_verification": [
- {"q": "Nawezaje kuthibitisha kama muuzaji wa mashine za EFD ameidhinishwa na mamlaka?", "reg": "formal", "ask": "H"},
- {"q": "nataka kununua mashine ya EFD, nitajuaje muuzaji ni halali?", "reg": "everyday", "ask": "H"},
- {"q": "nikinunua mashine ya risiti kwa mtu asiyeidhinishwa, kuna hatari gani?", "reg": "business", "ask": "P"},
- {"q": "mtu ameniuzia mashine ya risiti, nitajuaje kama ameruhusiwa kuuza?", "reg": "rural", "ask": "H"},
- {"q": "bro EFD machine nikinunua kwa mtu mtaani TRA wanaizima?", "reg": "sheng", "ask": "P"},
- {"q": "how do I know if an EFD supplier is approved by TRA?", "reg": "mix", "ask": "H"},
- {"q": "msambazji wa efd aliyeidhinishwa nawezaje kumjua", "reg": "typo", "ask": "H"},
- {"q": "muuzaji wa EFD halali", "reg": "fragment", "ask": "H"}],
-"OSHA_annual_inspection": [
- {"q": "OSHA hufanya ukaguzi wa maeneo ya kazi mara ngapi?", "reg": "formal", "ask": "D"},
- {"q": "ukaguzi wa OSHA kwenye biashara yangu ni wa lazima?", "reg": "everyday", "ask": "T", "lead": "Ndiyo."},
- {"q": "maafisa wa OSHA watakuja kukagua ofisi yetu mara ngapi kwa mwaka?", "reg": "business", "ask": "D"},
- {"q": "OSHA wanakagua sehemu za kazi kila baada ya muda gani?", "reg": "rural", "ask": "D"},
- {"q": "msee OSHA wanakuja kukagua mara ngapi?", "reg": "sheng", "ask": "D"},
- {"q": "how often does OSHA inspect workplaces?", "reg": "mix", "ask": "D"},
- {"q": "osha wanakagua mara ngap kwa mwaka", "reg": "typo", "ask": "D"},
- {"q": "ukaguzi wa OSHA", "reg": "fragment", "ask": "D"}],
-"BRELA_COSOTA_split": [
- {"q": "Ni taasisi ipi inasimamia alama za biashara na ipi inasimamia hakimiliki?", "reg": "formal", "ask": "O"},
- {"q": "nikitaka kusajili alama ya biashara naenda BRELA au COSOTA?", "reg": "everyday", "ask": "H"},
- {"q": "nina nembo ya bidhaa yangu na pia nimeandika kitabu, kila kimoja nakipeleka wapi?", "reg": "business", "ask": "H"},
- {"q": "hakimiliki ya nyimbo zangu inasimamiwa na taasisi gani?", "reg": "rural", "ask": "O"},
- {"q": "kaka BRELA na COSOTA tofauti yao ni nini?", "reg": "sheng", "ask": "O"},
- {"q": "which body handles trademarks and which handles copyright?", "reg": "mix", "ask": "O"},
- {"q": "brela na cosota nani anasimamia nini", "reg": "typo", "ask": "O"},
- {"q": "alama ya biashara BRELA COSOTA", "reg": "fragment", "ask": "O"}],
-"SDL_source_law": [
- {"q": "SDL inakokotolewaje, na ni waajiri gani wanalazimika kuilipa?", "reg": "formal", "ask": "R"},
- {"q": "SDL ni asilimia ngapi ya mishahara na inanihusu nikiwa na wafanyakazi wangapi?", "reg": "everyday", "ask": "R"},
- {"q": "nina kampuni yenye wafanyakazi kumi na mmoja, SDL ninalipa kiasi gani na nani anaikusanya?", "reg": "business", "ask": "R"},
- {"q": "ushuru wa kuendeleza ujuzi unahesabiwa kwenye mshahara wote pamoja na posho?", "reg": "rural", "ask": "R"},
- {"q": "boss SDL ni ngapi percent na inahusu waajiri wa ukubwa gani?", "reg": "sheng", "ask": "R"},
- {"q": "how is SDL calculated and who must pay it?", "reg": "mix", "ask": "R"},
- {"q": "sdl ni asilimia ngap ya mishahara", "reg": "typo", "ask": "R"},
- {"q": "SDL kiwango na nani", "reg": "fragment", "ask": "R"}],
-"VAT_zero_rated_vs_exempt_input_VAT": [
- {"q": "Mfanyabiashara wa bidhaa za kiwango sifuri na wa bidhaa zilizosamehewa wanatofautianaje kuhusu kudai VAT ya manunuzi?", "reg": "formal", "ask": "O"},
- {"q": "naweza kudai VAT niliyolipa kwenye manunuzi nikiuza bidhaa zilizosamehewa VAT?", "reg": "everyday", "ask": "O", "lead": "Hapana."},
- {"q": "ninasafirisha bidhaa nje, naruhusiwa kurudishiwa VAT ya vitu nilivyonunua?", "reg": "business", "ask": "O"},
- {"q": "nikiuza bidhaa ambazo hazina VAT kabisa, VAT niliyolipa kununua naweza kuirudisha?", "reg": "rural", "ask": "O"},
- {"q": "msee zero-rated na exempt, nani anaweza kudai input VAT?", "reg": "sheng", "ask": "O"},
- {"q": "can I claim input VAT if my sales are zero-rated, and what if they are exempt?", "reg": "mix", "ask": "O"},
- {"q": "vat ya manunuzi kwa zero rated na exempt", "reg": "typo", "ask": "O"},
- {"q": "input VAT zero-rated exempt", "reg": "fragment", "ask": "O"}],
-"gn487a_mgeni_cap357_definition": [
- {"q": "GN 487A inamchukulia nani kuwa asiye raia, na raia aliyeandikishwa anahesabiwaje?", "reg": "formal", "ask": "O"},
- {"q": "nilipata uraia kwa kujiandikisha, bado nahesabika mgeni kwenye biashara?", "reg": "everyday", "ask": "O", "lead": "Hapana."},
- {"q": "mwenzangu wa biashara alizaliwa nje lakini ana uraia wa Tanzania, amri hiyo inamhusu?", "reg": "business", "ask": "O"},
- {"q": "mtu mwenye uraia wa nchi mbili anaonekana mgeni kwenye amri ya wageni?", "reg": "rural", "ask": "O"},
- {"q": "bro nani hasa ni mgeni kwenye GN 487A?", "reg": "sheng", "ask": "O"},
- {"q": "who counts as a non-citizen under GN 487A?", "reg": "mix", "ask": "O"},
- {"q": "mgeni kwa gn 487a ni nan hasa", "reg": "typo", "ask": "O"},
- {"q": "ufafanuzi wa mgeni GN 487A", "reg": "fragment", "ask": "O"}],
-"gn487a_msaidizi_definition": [
- {"q": "Nani anahesabiwa msaidizi wa mgeni chini ya GN 487A, na adhabu yake ni ipi?", "reg": "formal", "ask": "P"},
- {"q": "nikimpa mgeni jina langu atumie kwenye biashara, nahesabiwa msaidizi?", "reg": "everyday", "ask": "O", "lead": "Ndiyo."},
- {"q": "mgeni anaendesha duka kwa kutumia kitambulisho changu, mimi na yeye tunaadhibiwa wote?", "reg": "business", "ask": "P"},
- {"q": "mtanzania anayemsaidia mgeni kuuza anaitwaje kisheria na anapata nini?", "reg": "rural", "ask": "P"},
- {"q": "msee msaidizi wa mgeni kwenye amri hiyo ni mtu gani?", "reg": "sheng", "ask": "O"},
- {"q": "what does it mean to be a facilitator of a foreigner under GN 487A?", "reg": "mix", "ask": "O"},
- {"q": "msaidiz wa mgeni gn 487a ni nan", "reg": "typo", "ask": "O"},
- {"q": "msaidizi wa mgeni adhabu", "reg": "fragment", "ask": "P"}],
-"gn487a_marriage_no_exemption": [
- {"q": "Mgeni aliyeoa raia wa Tanzania anapata msamaha wa GN 487A au uraia?", "reg": "formal", "ask": "O", "lead": "Hapana."},
- {"q": "nimeolewa na Mtanzania, naweza kuendesha biashara ya rejareja kama mgeni?", "reg": "everyday", "ask": "O"},
- {"q": "mke wangu ni raia wa Tanzania na mimi ni mgeni, naweza kufungua duka?", "reg": "business", "ask": "O"},
- {"q": "mgeni akiolewa hapa Tanzania anakuwa raia na kuruhusiwa kuuza dukani?", "reg": "rural", "ask": "O"},
- {"q": "bro nimemuoa mtanzania, GN 487A bado inanihusu?", "reg": "sheng", "ask": "O", "lead": "Ndiyo."},
- {"q": "does marrying a Tanzanian exempt a foreigner from GN 487A?", "reg": "mix", "ask": "O", "lead": "Hapana."},
- {"q": "kuoa mtanzania kunaondoa gn 487a", "reg": "typo", "ask": "O"},
- {"q": "ndoa na raia GN 487A", "reg": "fragment", "ask": "O"}],
-"vat_withholding_buyer_remits_directly": [
- {"q": "Mnunuzi aliyezuia VAT analipaje kodi hiyo kwa TRA, na muuzaji anapata nini?", "reg": "formal", "ask": "W"},
- {"q": "nikikata VAT ya zuio kwa muuzaji, naiweka kwenye ritani yangu ya VAT au napeleka moja kwa moja?", "reg": "everyday", "ask": "W"},
- {"q": "tuliuzia taasisi, wamekata VAT ya zuio, tunatumia nini kudai kwenye ritani yetu?", "reg": "business", "ask": "H"},
- {"q": "mnunuzi akinikata kodi ya zuio ya VAT, anailipa wapi na mimi nabaki na karatasi gani?", "reg": "rural", "ask": "W"},
- {"q": "msee wakala akikata VAT ananipa cheti, nakitumia wapi?", "reg": "sheng", "ask": "H"},
- {"q": "who pays the withheld VAT to TRA, the buyer or the seller?", "reg": "mix", "ask": "W"},
- {"q": "vat ya zuio inapelekwa tra na nani", "reg": "typo", "ask": "W"},
- {"q": "cheti cha zuio cha VAT matumizi", "reg": "fragment", "ask": "H"}],
-"efd_tra_closure_authority": [
- {"q": "Biashara isiyotoa risiti za EFD inakabiliwa na hatua gani kutoka TRA?", "reg": "formal", "ask": "P"},
- {"q": "nikikosa kutoa risiti ya mashine, TRA wanaweza kunifanya nini?", "reg": "everyday", "ask": "P"},
- {"q": "duka langu halitoi risiti kila mara, TRA wanaweza kulifunga?", "reg": "business", "ask": "P", "lead": "Ndiyo."},
- {"q": "mteja hakupewa risiti na mimi, nitaadhibiwa vipi na TRA?", "reg": "rural", "ask": "P"},
- {"q": "boss nikikosa kutoa EFD receipt TRA wanachukua hatua gani?", "reg": "sheng", "ask": "P"},
- {"q": "what can TRA do to a shop that does not issue EFD receipts?", "reg": "mix", "ask": "P"},
- {"q": "adhabu ya kutotoa risiti ya efd ni ipi", "reg": "typo", "ask": "P"},
- {"q": "TRA kufunga duka kisa EFD", "reg": "fragment", "ask": "P"}],
-"sdl_payment_deadline": [
- {"q": "SDL inapaswa kulipwa kabla ya siku gani ya mwezi?", "reg": "formal", "ask": "D"},
- {"q": "SDL ya mwezi uliopita nailipa lini?", "reg": "everyday", "ask": "D"},
- {"q": "kampuni yangu inalipa SDL kila mwezi, mwisho wa kulipa ni siku gani?", "reg": "business", "ask": "D"},
- {"q": "ushuru wa kuendeleza ujuzi unalipwa siku gani ya mwezi unaofuata?", "reg": "rural", "ask": "D"},
- {"q": "msee SDL deadline ni siku gani ya mwezi?", "reg": "sheng", "ask": "D"},
- {"q": "when is SDL due each month?", "reg": "mix", "ask": "D"},
- {"q": "sdl inalipwa tarehe ngap ya mwez", "reg": "typo", "ask": "D"},
- {"q": "SDL mwisho wa kulipa", "reg": "fragment", "ask": "D"}],
-"act_section_12": [
- {"q": "Kampuni ya kigeni inayofanya biashara Tanzania inasimamiwa na sheria gani, na ina wajibu gani kwa Msajili?", "reg": "formal", "ask": "O"},
- {"q": "kampuni ya nje ikifanya biashara hapa, inatakiwa kupeleka nyaraka gani BRELA?", "reg": "everyday", "ask": "O"},
- {"q": "tuna tawi la kampuni ya nje hapa nchini, wajibu wetu wa kila mwaka kwa msajili ni upi?", "reg": "business", "ask": "O"},
- {"q": "kampuni kutoka nje ikichelewa kuwasilisha mizania kuna faini?", "reg": "rural", "ask": "P"},
- {"q": "bro kampuni ya nje inayofanya biz Tanzania inapelekaje mizania BRELA?", "reg": "sheng", "ask": "O"},
- {"q": "what rules apply to a foreign company doing business in Tanzania?", "reg": "mix", "ask": "O"},
- {"q": "kampun ya nje inawajibika nini kwa msajili", "reg": "typo", "ask": "O"},
- {"q": "kampuni ya nje BRELA wajibu", "reg": "fragment", "ask": "O"}]
+ "_what": "Authored question batch 1, part d (facts 51-67 of the 67 approved on 2026-12-05). Same conventions as part a.",
+ "VAT_withholding_base_disputed": [
+  {
+   "q": "VAT ya zuio inakokotolewa kwenye thamani gani ya mauzo, ikiwa na VAT au bila VAT?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "wakala wa kuzuia VAT anakata asilimia ngapi, na muuzaji anabaki na kiasi gani?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "nimeuza huduma kwa kampuni kubwa, zuio la VAT linahesabiwa kwenye bei ya jumla au bei bila VAT?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "mnunuzi akizuia VAT, mimi muuzaji napokea sehemu gani ya ile kodi niliyotoza?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "msingi wa vat ya zuio ni upi",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "msingi wa VAT ya zuio",
+   "reg": "fragment",
+   "ask": "R"
+  }
+ ],
+ "NSSF_split_triggers": [
+  {
+   "q": "Mchango wa NSSF unagawanywaje kati ya mwajiri na mfanyakazi, na je mwajiri anaweza kubadilisha mgawanyo huo?",
+   "reg": "formal",
+   "ask": "W"
+  },
+  {
+   "q": "NSSF inakatwa kiasi gani kwa jumla na mimi mwajiri nalipa kiasi gani?",
+   "reg": "everyday",
+   "ask": "W"
+  },
+  {
+   "q": "nataka kuchangia zaidi ya sehemu yangu ya NSSF kwa wafanyakazi, jumla inabadilika?",
+   "reg": "business",
+   "ask": "W",
+   "lead": "Hapana.",
+   "pick": 1
+  },
+  {
+   "q": "mwajiri akichangia sehemu kubwa zaidi ya NSSF, mfanyakazi anakatwa kidogo?",
+   "reg": "rural",
+   "ask": "W",
+   "lead": "Ndiyo.",
+   "pick": 1
+  },
+  {
+   "q": "mgawanyo wa nssf mwajiri na mfanyakaz",
+   "reg": "typo",
+   "ask": "W"
+  },
+  {
+   "q": "NSSF mgawanyo",
+   "reg": "fragment",
+   "ask": "W"
+  }
+ ],
+ "BRELA_fees_hedge": [
+  {
+   "q": "Ada za BRELA zinabadilika mara kwa mara, nitajuaje kiasi cha sasa kabla ya kulipa?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "ada za kusajili kampuni ni kiasi gani na zinabadilika?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "nataka kusajili biashara mwezi ujao, ada za sasa nikazihakikishie wapi?",
+   "reg": "business",
+   "ask": "H"
+  },
+  {
+   "q": "gharama za kusajili kampuni zinabadilika, naweza kuzipata wapi za sasa?",
+   "reg": "rural",
+   "ask": "H"
+  },
+  {
+   "q": "ada za usajili wa kampuni zinabadilika, nijue za sasa wapi",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "ada za BRELA sasa",
+   "reg": "fragment",
+   "ask": "R"
+  }
+ ],
+ "brela_business_structures": [
+  {
+   "q": "BRELA inasajili biashara katika aina gani za kisheria?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "naweza kusajili biashara yangu kama jina la biashara au kampuni, tofauti ni nini?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "nafungua biashara na mwenzangu, tunasajili kama ushirikiano au kampuni ndogo?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "nataka kuanzisha biashara peke yangu, nisajili kwa aina ipi ya kisheria?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "aina za kusajil biashara brela ni zipi",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "BRELA muundo wa biashara",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "nssf_employer_registration_deadline": [
+  {
+   "q": "Mwajiri anapaswa kujisajili NSSF ndani ya muda gani baada ya kuanza kuajiri?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "nimeajiri mfanyakazi wa kwanza, nijisajili NSSF kabla ya lini?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "biashara yangu imeanza kuajiri, usajili wa NSSF kama mwajiri ni ndani ya muda gani?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "nikianza kuwa na wafanyakazi, NSSF nijiandikishe baada ya muda gani?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "usajili wa mwajiri nssf ni ndan ya mda gan",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "mwajiri mpya NSSF usajili",
+   "reg": "fragment",
+   "ask": "D"
+  }
+ ],
+ "efd_approved_supplier_verification": [
+  {
+   "q": "Nawezaje kuthibitisha kama muuzaji wa mashine za EFD ameidhinishwa na mamlaka?",
+   "reg": "formal",
+   "ask": "H"
+  },
+  {
+   "q": "nataka kununua mashine ya EFD, nitajuaje muuzaji ni halali?",
+   "reg": "everyday",
+   "ask": "H"
+  },
+  {
+   "q": "nikinunua mashine ya risiti kwa mtu asiyeidhinishwa, kuna hatari gani?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "mtu ameniuzia mashine ya risiti, nitajuaje kama ameruhusiwa kuuza?",
+   "reg": "rural",
+   "ask": "H"
+  },
+  {
+   "q": "msambazji wa efd aliyeidhinishwa nawezaje kumjua",
+   "reg": "typo",
+   "ask": "H"
+  },
+  {
+   "q": "muuzaji wa EFD halali",
+   "reg": "fragment",
+   "ask": "H"
+  }
+ ],
+ "OSHA_annual_inspection": [
+  {
+   "q": "OSHA hufanya ukaguzi wa maeneo ya kazi mara ngapi?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "ukaguzi wa OSHA kwenye biashara yangu ni wa lazima?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "maafisa wa OSHA watakuja kukagua ofisi yetu mara ngapi kwa mwaka?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "OSHA wanakagua sehemu za kazi kila baada ya muda gani?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "how often does OSHA inspect workplaces?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "osha wanakagua mara ngap kwa mwaka",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "ukaguzi wa OSHA",
+   "reg": "fragment",
+   "ask": "D"
+  }
+ ],
+ "BRELA_COSOTA_split": [
+  {
+   "q": "Ni taasisi ipi inasimamia alama za biashara na ipi inasimamia hakimiliki?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "nikitaka kusajili alama ya biashara naenda BRELA au COSOTA?",
+   "reg": "everyday",
+   "ask": "H"
+  },
+  {
+   "q": "nina nembo ya bidhaa yangu na pia nimeandika kitabu, kila kimoja nakipeleka wapi?",
+   "reg": "business",
+   "ask": "H"
+  },
+  {
+   "q": "hakimiliki ya nyimbo zangu inasimamiwa na taasisi gani?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "brela na cosota nani anasimamia nini",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "alama ya biashara BRELA COSOTA",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "SDL_source_law": [
+  {
+   "q": "SDL inakokotolewaje, na ni waajiri gani wanalazimika kuilipa?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "SDL ni asilimia ngapi ya mishahara na inanihusu nikiwa na wafanyakazi wangapi?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "nina kampuni yenye wafanyakazi kumi na mmoja, SDL ninalipa kiasi gani na nani anaikusanya?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "ushuru wa kuendeleza ujuzi unahesabiwa kwenye mshahara wote pamoja na posho?",
+   "reg": "rural",
+   "ask": "R",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "sdl ni asilimia ngap ya mishahara",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "SDL kiwango na nani",
+   "reg": "fragment",
+   "ask": "R"
+  }
+ ],
+ "VAT_zero_rated_vs_exempt_input_VAT": [
+  {
+   "q": "Mfanyabiashara wa bidhaa za kiwango sifuri na wa bidhaa zilizosamehewa wanatofautianaje kuhusu kudai VAT ya manunuzi?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "naweza kudai VAT niliyolipa kwenye manunuzi nikiuza bidhaa zilizosamehewa VAT?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "nauza bidhaa za kiwango sifuri, naweza kudai VAT ya manunuzi?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "nikiuza bidhaa zilizosamehewa VAT, naweza kudai VAT niliyolipa kwenye manunuzi?",
+   "reg": "rural",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "vat ya manunuzi kwa zero rated na exempt",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "input VAT zero-rated exempt",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_mgeni_cap357_definition": [
+  {
+   "q": "GN 487A inamchukulia nani kuwa asiye raia, na raia aliyeandikishwa anahesabiwaje?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "nilipata uraia kwa kujiandikisha, bado nahesabika mgeni kwenye biashara?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mwenzangu wa biashara alizaliwa nje lakini ana uraia wa Tanzania, amri hiyo inamhusu?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mtu mwenye uraia wa nchi mbili anachukuliwaje kwenye amri ya wageni?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "mgeni kwa gn 487a ni nan hasa",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "ufafanuzi wa mgeni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_msaidizi_definition": [
+  {
+   "q": "Nani anahesabiwa msaidizi wa mgeni chini ya GN 487A, na adhabu yake ni ipi?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nikimpa mgeni jina langu atumie kwenye biashara, nahesabiwa msaidizi?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "mgeni anaendesha duka kwa kutumia kitambulisho changu, mimi na yeye tunaadhibiwa wote?",
+   "reg": "business",
+   "ask": "P",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "mtanzania anayemsaidia mgeni kuuza anaitwaje kisheria na anapata nini?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "msaidiz wa mgeni gn 487a ni nan",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "msaidizi wa mgeni adhabu",
+   "reg": "fragment",
+   "ask": "P"
+  }
+ ],
+ "gn487a_marriage_no_exemption": [
+  {
+   "q": "Mgeni aliyeoa raia wa Tanzania anapata msamaha wa GN 487A au uraia?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "nimeolewa na Mtanzania, naweza kuendesha biashara ya rejareja kama mgeni?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mke wangu ni raia wa Tanzania na mimi ni mgeni, naweza kufungua duka?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni akiolewa hapa Tanzania anakuwa raia na kuruhusiwa kuuza dukani?",
+   "reg": "rural",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kuoa mtanzania kunaondoa gn 487a",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "ndoa na raia GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "vat_withholding_buyer_remits_directly": [
+  {
+   "q": "Mnunuzi aliyezuia VAT analipaje kodi hiyo kwa TRA, na muuzaji anapata nini?",
+   "reg": "formal",
+   "ask": "W"
+  },
+  {
+   "q": "nikikata VAT ya zuio kwa muuzaji, naiweka kwenye ritani yangu ya VAT au napeleka moja kwa moja?",
+   "reg": "everyday",
+   "ask": "W"
+  },
+  {
+   "q": "tuliuzia taasisi, wamekata VAT ya zuio, tunatumia nini kudai kwenye ritani yetu?",
+   "reg": "business",
+   "ask": "H"
+  },
+  {
+   "q": "mnunuzi akinikata kodi ya zuio ya VAT, anailipa wapi na mimi nabaki na karatasi gani?",
+   "reg": "rural",
+   "ask": "W"
+  },
+  {
+   "q": "vat ya zuio inapelekwa tra na nani",
+   "reg": "typo",
+   "ask": "W"
+  },
+  {
+   "q": "cheti cha zuio cha VAT matumizi",
+   "reg": "fragment",
+   "ask": "H"
+  }
+ ],
+ "efd_tra_closure_authority": [
+  {
+   "q": "Biashara isiyotoa risiti za EFD inakabiliwa na hatua gani kutoka TRA?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nikikosa kutoa risiti ya mashine, TRA wanaweza kunifanya nini?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "duka langu halitoi risiti kila mara, TRA wanaweza kulifunga?",
+   "reg": "business",
+   "ask": "P",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "mteja hakupewa risiti na mimi, nitaadhibiwa vipi na TRA?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "adhabu ya kutotoa risiti ya efd ni ipi",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "TRA kufunga duka kisa EFD",
+   "reg": "fragment",
+   "ask": "P"
+  }
+ ],
+ "sdl_payment_deadline": [
+  {
+   "q": "SDL inapaswa kulipwa kabla ya siku gani ya mwezi?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "SDL ya mwezi uliopita nailipa lini?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "kampuni yangu inalipa SDL kila mwezi, mwisho wa kulipa ni siku gani?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "ushuru wa kuendeleza ujuzi unalipwa siku gani ya mwezi unaofuata?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "when is SDL due each month?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "sdl inalipwa tarehe ngap ya mwez",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "SDL mwisho wa kulipa",
+   "reg": "fragment",
+   "ask": "D"
+  }
+ ],
+ "act_section_12": [
+  {
+   "q": "Kampuni ya kigeni inayofanya biashara Tanzania inasimamiwa na sheria gani, na ina wajibu gani kwa Msajili?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "kampuni ya nje ikifanya biashara hapa, inatakiwa kupeleka nyaraka gani BRELA?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "tuna tawi la kampuni ya nje hapa nchini, wajibu wetu wa kila mwaka kwa msajili ni upi?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "kampuni kutoka nje ikichelewa kuwasilisha mizania kuna faini?",
+   "reg": "rural",
+   "ask": "P",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "kampun ya nje inawajibika nini kwa msajili",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "kampuni ya nje BRELA wajibu",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ]
 }

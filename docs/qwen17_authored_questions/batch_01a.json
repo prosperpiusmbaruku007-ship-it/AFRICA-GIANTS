@@ -1,165 +1,606 @@
 {
-"_what": "Authored question batch 1, part a (facts 1-17 of the 67 approved on 2026-12-05). Written by the project in Tanzanian Swahili; no model wrote them; no answer figure is copied (scripts/qwen17/sw_quality.copies_answer enforces it). reg: formal|everyday|business|rural|sheng|mix|typo|fragment. ask: R rate, D deadline, W who pays, P penalty, T threshold, H how, O other.",
-"paye_band_2_rate": [
- {"q": "Naomba kujua kiwango cha PAYE kinachotumika kwa kipande cha pili cha mshahara wa mwezi.", "reg": "formal", "ask": "R"},
- {"q": "mshahara ukivuka kipande cha kwanza, PAYE inaanza kukata asilimia ngapi?", "reg": "everyday", "ask": "R"},
- {"q": "boss mfanyakazi wangu analipwa laki nne, PAYE yake inaanzia wapi?", "reg": "business", "ask": "R"},
- {"q": "kodi ya mshahara inaanza kukatwa kiasi gani baada ya ile pesa ya mwanzo isiyokatwa?", "reg": "rural", "ask": "R"},
- {"q": "msee PAYE ya kwanza inakata ngapi hapo juu ya doh ya mwanzo?", "reg": "sheng", "ask": "R"},
- {"q": "what percent does PAYE take on the second band of monthly salary?", "reg": "mix", "ask": "R"},
- {"q": "kiwango cha PYAE cha mabnao ya pili ni kipi", "reg": "typo", "ask": "R"},
- {"q": "PAYE band ya pili ngapi?", "reg": "fragment", "ask": "R"}],
-"paye_penalty_rate": [
- {"q": "Mwajiri akichelewa kuwasilisha PAYE kwa TRA, adhabu inakokotolewaje?", "reg": "formal", "ask": "P"},
- {"q": "nimechelewa kulipa PAYE mwezi huu, nitatozwa kiasi gani?", "reg": "everyday", "ask": "P"},
- {"q": "duka langu limechelewa kupeleka PAYE, penalty yake inakuaje kila mwezi?", "reg": "business", "ask": "P"},
- {"q": "nisipolipa kodi ya mishahara kwa wakati TRA wananifanya nini?", "reg": "rural", "ask": "P"},
- {"q": "boss PAYE ikilala TRA wanachaji ngapi hapo?", "reg": "sheng", "ask": "P"},
- {"q": "what is the penalty if my PAYE is paid late?", "reg": "mix", "ask": "P"},
- {"q": "adabu ya kuchelewa PAYE ni ipi", "reg": "typo", "ask": "P"},
- {"q": "faini PAYE kuchelewa", "reg": "fragment", "ask": "P"}],
-"paye_p9_deadline": [
- {"q": "Mwajiri anapaswa kumpa mfanyakazi cheti cha mapato na kodi iliyokatwa kwa mwaka mzima lini?", "reg": "formal", "ask": "D"},
- {"q": "cheti cha PAYE cha mwisho wa mwaka kinatolewa lini kwa wafanyakazi?", "reg": "everyday", "ask": "D"},
- {"q": "wafanyakazi wangu wanadai cheti cha kodi ya mwaka, nikitoe kabla ya lini?", "reg": "business", "ask": "D"},
- {"q": "mfanyakazi akiacha kazi, nimpe karatasi ya kodi aliyokatwa ndani ya siku ngapi?", "reg": "rural", "ask": "D"},
- {"q": "msee staff anataka ile cheti ya kodi, nampa lini?", "reg": "sheng", "ask": "D"},
- {"q": "when must I give employees their annual tax certificate?", "reg": "mix", "ask": "D"},
- {"q": "chetu cha zuio kwa mfanyakzi kinatolewa lini", "reg": "typo", "ask": "D"},
- {"q": "cheti cha mshahara na kodi lini?", "reg": "fragment", "ask": "D"}],
-"sdl_full_name": [
- {"q": "SDL ni kifupi cha maneno gani kwa Kiswahili na Kiingereza?", "reg": "formal", "ask": "O"},
- {"q": "hii SDL inayokatwa ni kitu gani hasa?", "reg": "everyday", "ask": "O"},
- {"q": "mhasibu wangu anasema SDL, jina lake kamili ni nini?", "reg": "business", "ask": "O"},
- {"q": "SDL maana yake nini, naona kwenye karatasi za mshahara", "reg": "rural", "ask": "O"},
- {"q": "bro SDL ni nini yaani, ni ya nini?", "reg": "sheng", "ask": "O"},
- {"q": "what does SDL stand for?", "reg": "mix", "ask": "O"},
- {"q": "sdl ni ushuru wa nini", "reg": "typo", "ask": "O"},
- {"q": "SDL maana yake", "reg": "fragment", "ask": "O"}],
-"nssf_retirement_age": [
- {"q": "Mwanachama wa NSSF anastaafu akiwa na umri gani, na je kuna kustaafu mapema kunakoruhusiwa?", "reg": "formal", "ask": "T"},
- {"q": "NSSF ninaweza kupata pensheni nikiwa na miaka mingapi?", "reg": "everyday", "ask": "T"},
- {"q": "nimechangia NSSF kwa muda mrefu, naweza kustaafu kabla ya umri rasmi?", "reg": "business", "ask": "T"},
- {"q": "mzee wangu amekaribia umri wa kustaafu, pensheni ya NSSF anaipata lini?", "reg": "rural", "ask": "T"},
- {"q": "kaka nikitaka kuchukua pension mapema NSSF inaruhusu?", "reg": "sheng", "ask": "T"},
- {"q": "what is the retirement age for NSSF pension and can I retire early?", "reg": "mix", "ask": "T"},
- {"q": "umri wa kustaafu nssf ni mingapi", "reg": "typo", "ask": "T"},
- {"q": "pensheni NSSF umri?", "reg": "fragment", "ask": "T"}],
-"vat_reduced_rates": [
- {"q": "Ni viwango gani vya VAT vinavyotumika Tanzania kwa sasa?", "reg": "formal", "ask": "R"},
- {"q": "VAT ni asilimia ngapi, na kuna bidhaa ambazo hazilipi kabisa?", "reg": "everyday", "ask": "R"},
- {"q": "naendesha duka, napaswa kuweka VAT ya kiasi gani kwenye bei?", "reg": "business", "ask": "R"},
- {"q": "kodi ya ongezeko la thamani ni kiasi gani, na mchele au unga hulipiwa?", "reg": "rural", "ask": "R"},
- {"q": "msee VAT ni ngapi percent siku hizi?", "reg": "sheng", "ask": "R"},
- {"q": "is there a lower VAT rate when the customer pays by bank or mobile?", "reg": "mix", "ask": "R"},
- {"q": "kiwago cha VAT ni kipi sasa", "reg": "typo", "ask": "R"},
- {"q": "VAT rate Tanzania", "reg": "fragment", "ask": "R"}],
-"vat_withholding_goods": [
- {"q": "Nani anaruhusiwa kuzuia VAT wakati wa kulipia bidhaa, na kiwango chake ni kipi?", "reg": "formal", "ask": "W"},
- {"q": "mteja wangu ameniambia atakata VAT kwenye malipo yangu, ni sawa?", "reg": "everyday", "ask": "W"},
- {"q": "nauzia taasisi ya serikali bidhaa, wanakata VAT ya zuio kiasi gani?", "reg": "business", "ask": "R"},
- {"q": "kampuni kubwa imenilipa pungufu ikisema ni kodi ya zuio, kweli inaruhusiwa?", "reg": "rural", "ask": "W"},
- {"q": "boss si kila mtu anaweza kunikata VAT ya zuio eh?", "reg": "sheng", "ask": "W"},
- {"q": "who can withhold VAT from my invoice when I sell goods?", "reg": "mix", "ask": "W"},
- {"q": "vat ya zuio kwa bidhaa ni ngapi", "reg": "typo", "ask": "R"},
- {"q": "wakala wa kuzuia VAT ni nani", "reg": "fragment", "ask": "W"}],
-"gn487a_nature": [
- {"q": "GN 487A ni nini, na inahusu masuala gani ya biashara?", "reg": "formal", "ask": "O"},
- {"q": "hii GN 487A iliyotolewa mwaka huu inasema nini kwa ufupi?", "reg": "everyday", "ask": "O"},
- {"q": "mimi nina duka na mgeni mmoja ananisaidia, hii amri mpya inanihusu?", "reg": "business", "ask": "O"},
- {"q": "wageni wamezuiliwa kufanya biashara gani kwa sheria mpya?", "reg": "rural", "ask": "O"},
- {"q": "poa hii amri ya wageni kwenye biashara ni ya nini?", "reg": "sheng", "ask": "O"},
- {"q": "what is GN 487A about?", "reg": "mix", "ask": "O"},
- {"q": "GN 487A inahusu nin", "reg": "typo", "ask": "O"},
- {"q": "GN 487A ni nini", "reg": "fragment", "ask": "O"}],
-"gn487a_effective_date": [
- {"q": "Amri ya GN 487A ilianza kutumika siku gani?", "reg": "formal", "ask": "D"},
- {"q": "GN 487A ilianza kufanya kazi lini?", "reg": "everyday", "ask": "D"},
- {"q": "wageni wanaofanya biashara, hii marufuku ilianza kuwahusu lini?", "reg": "business", "ask": "D"},
- {"q": "sheria ya wageni kwenye biashara ilianza kutumika siku gani hasa?", "reg": "rural", "ask": "D"},
- {"q": "kaka hii GN 487A ilianza lini?", "reg": "sheng", "ask": "D"},
- {"q": "when did GN 487A come into force?", "reg": "mix", "ask": "D"},
- {"q": "gn 487a ilianza tarehe gan", "reg": "typo", "ask": "D"},
- {"q": "GN 487A ilianza lini", "reg": "fragment", "ask": "D"}],
-"gn487a_penalty_noncitizen": [
- {"q": "Mgeni akikutwa anafanya shughuli iliyokatazwa na GN 487A, adhabu yake ni ipi?", "reg": "formal", "ask": "P"},
- {"q": "mgeni akikamatwa anafanya biashara iliyopigwa marufuku, anaadhibiwa vipi?", "reg": "everyday", "ask": "P"},
- {"q": "rafiki yangu raia wa nje ana duka la rejareja, akigunduliwa atalipa faini ya kiasi gani?", "reg": "business", "ask": "P"},
- {"q": "mgeni akiuza dukani kinyume na sheria, anafungwa au analipa?", "reg": "rural", "ask": "P"},
- {"q": "msee mgeni akibambwa anafanya biz iliyokatazwa ni noma gani?", "reg": "sheng", "ask": "P"},
- {"q": "what happens to a foreigner who breaks GN 487A?", "reg": "mix", "ask": "P"},
- {"q": "adhabu ya mgeni anaevunja gn 487a", "reg": "typo", "ask": "P"},
- {"q": "faini mgeni biashara iliyokatazwa", "reg": "fragment", "ask": "P"}],
-"gn487a_penalty_citizen_facilitator": [
- {"q": "Mtanzania akimsaidia mgeni afanye biashara iliyokatazwa na GN 487A, sheria inamfanyaje?", "reg": "formal", "ask": "P"},
- {"q": "nikimsaidia mgeni kuendesha biashara iliyokatazwa nitapata adhabu gani?", "reg": "everyday", "ask": "P"},
- {"q": "mgeni ananilipa nimsimamie duka lake, hiyo ni kosa kwangu?", "reg": "business", "ask": "P"},
- {"q": "mtanzania akimsaidia mgeni kufanya biashara ya kuuza anakumbwa na nini?", "reg": "rural", "ask": "P"},
- {"q": "bro nikimshikia mgeni biz yake nitakula faini ngapi?", "reg": "sheng", "ask": "P"},
- {"q": "what penalty does a Tanzanian face for helping a foreigner run a restricted business?", "reg": "mix", "ask": "P"},
- {"q": "mtanzania anaemsaidia mgeni adhabu yake ni ipi", "reg": "typo", "ask": "P"},
- {"q": "adhabu raia anayemsaidia mgeni", "reg": "fragment", "ask": "P"}],
-"gn487a_license_lending_is_facilitation": [
- {"q": "Je ni halali kumpa mgeni leseni yangu ya biashara aitumie?", "reg": "formal", "ask": "O", "lead": "Hapana."},
- {"q": "naweza kumkodisha mgeni leseni yangu ya biashara?", "reg": "everyday", "ask": "O", "lead": "Hapana."},
- {"q": "mgeni anataka kutumia leseni ya duka langu na ananilipa kila mwezi, nifanyeje?", "reg": "business", "ask": "O"},
- {"q": "nikimkopesha mgeni leseni yangu ya kuuza, ni kosa gani nakuwa nimefanya?", "reg": "rural", "ask": "O"},
- {"q": "mzee nikimpa mgeni leseni yangu atumie, nakuwa nimekosea nini?", "reg": "sheng", "ask": "O"},
- {"q": "can I lend my business licence to a foreigner?", "reg": "mix", "ask": "O", "lead": "Hapana."},
- {"q": "kukopesha mgeni lesini ni kosa", "reg": "typo", "ask": "O"},
- {"q": "leseni yangu kwa mgeni", "reg": "fragment", "ask": "O"}],
-"gn605a_average_increase": [
- {"q": "Mishahara ya chini imepanda kwa asilimia ngapi kwa wastani, kwa mujibu wa GN 605A?", "reg": "formal", "ask": "R"},
- {"q": "mshahara wa chini mpya umepanda kwa kiasi gani kwa wastani?", "reg": "everyday", "ask": "R"},
- {"q": "naajiri wafanyakazi wa duka, wastani wa mshahara wa chini sasa ni kiasi gani?", "reg": "business", "ask": "R"},
- {"q": "mshahara wa chini umeongezwa kiasi gani tangu sheria mpya itoke?", "reg": "rural", "ask": "R"},
- {"q": "msee kima cha chini kimepanda ngapi percent mwaka huu?", "reg": "sheng", "ask": "R"},
- {"q": "what is the average new minimum wage under GN 605A?", "reg": "mix", "ask": "R"},
- {"q": "wastani wa mshahara wa chini mpya ni kias gani", "reg": "typo", "ask": "R"},
- {"q": "mshahara wa chini wastani mpya", "reg": "fragment", "ask": "R"}],
-"royalties_wht_rate": [
- {"q": "Zuio la kodi kwenye mirabaha linatozwa kwa kiwango gani?", "reg": "formal", "ask": "R"},
- {"q": "nikilipwa mirabaha ya wimbo wangu, kodi inakatwa asilimia ngapi?", "reg": "everyday", "ask": "R"},
- {"q": "kampuni inayonilipa mirabaha ya kazi yangu ya sanaa inakata kodi kiasi gani?", "reg": "business", "ask": "R"},
- {"q": "nimekodisha jina la bidhaa yangu, mrabaha ninaolipwa unakatwa kodi ya ngapi?", "reg": "rural", "ask": "R"},
- {"q": "msee royalties za muziki zinakatwa ngapi?", "reg": "sheng", "ask": "R"},
- {"q": "what withholding tax applies to royalties paid to a club?", "reg": "mix", "ask": "R"},
- {"q": "zuio la mirabha ni asilimia ngap", "reg": "typo", "ask": "R"},
- {"q": "WHT ya mirabaha", "reg": "fragment", "ask": "R"}],
-"provisional_tax_instalments": [
- {"q": "Kodi ya mapato inayolipwa kwa awamu hulipwa lini katika mwaka?", "reg": "formal", "ask": "D"},
- {"q": "provisional tax nilipe mara ngapi kwa mwaka na miezi gani?", "reg": "everyday", "ask": "D"},
- {"q": "kampuni yangu inalipa kodi ya mapato kwa vipande, vipande hivyo ni lini?", "reg": "business", "ask": "D"},
- {"q": "kodi ya mapato kwa mafungu hulipwa mara ngapi mwakani?", "reg": "rural", "ask": "D"},
- {"q": "boss hii provisional tax ni mara ngapi kwa mwaka?", "reg": "sheng", "ask": "D"},
- {"q": "how many instalments of provisional tax are there in a year?", "reg": "mix", "ask": "D"},
- {"q": "provisinal tax inalipwa lini", "reg": "typo", "ask": "D"},
- {"q": "provisional tax awamu", "reg": "fragment", "ask": "D"}],
-"minimum_turnover_tax": [
- {"q": "Kampuni inayopata hasara miaka mingi mfululizo inatozwa kodi gani ya chini kabisa?", "reg": "formal", "ask": "R"},
- {"q": "kampuni yangu inapata hasara kila mwaka, bado nalipa kodi?", "reg": "everyday", "ask": "O"},
- {"q": "biashara yangu imepata hasara miaka mitatu, TRA wananitoza kitu gani sasa?", "reg": "business", "ask": "O"},
- {"q": "kampuni yetu ya kilimo haijapata faida tangu zamani, tunalipa kodi hiyo ya mauzo?", "reg": "rural", "ask": "O"},
- {"q": "jamaa kampuni ikiwa kwenye loss mwaka baada ya mwaka kuna kodi ya minimum ya mauzo?", "reg": "sheng", "ask": "O"},
- {"q": "what is the minimum tax for a company that keeps making losses?", "reg": "mix", "ask": "R"},
- {"q": "AMT ni asilimia ngpi kwa kampuni yenye hasra", "reg": "typo", "ask": "R"},
- {"q": "kodi ya chini kampuni hasara", "reg": "fragment", "ask": "O"}],
-"commissioner_objection_deadline": [
- {"q": "Kamishna wa TRA ana muda gani wa kuamua pingamizi la kodi lililowasilishwa?", "reg": "formal", "ask": "D"},
- {"q": "nimekata rufaa kwa TRA kupinga makadirio, wananijibu baada ya muda gani?", "reg": "everyday", "ask": "D"},
- {"q": "nimewasilisha pingamizi la kodi TRA, wanapaswa kuamua ndani ya muda gani?", "reg": "business", "ask": "D"},
- {"q": "TRA wakichelewa kujibu pingamizi langu, ni muda gani wa mwisho kwao?", "reg": "rural", "ask": "D"},
- {"q": "msee nimepinga assessment ya TRA, wanatakiwa kujibu lini?", "reg": "sheng", "ask": "D"},
- {"q": "how long does the Commissioner have to decide my tax objection?", "reg": "mix", "ask": "D"},
- {"q": "kamishna ana muda gan kuamua pingamizi", "reg": "typo", "ask": "D"},
- {"q": "muda TRA kujibu pingamizi", "reg": "fragment", "ask": "D"}],
-"trab_appeal_two_steps": [
- {"q": "Rufaa kwa Bodi ya Rufaa za Kodi inafuata hatua zipi?", "reg": "formal", "ask": "H"},
- {"q": "nikikata rufaa TRAB naanza vipi na ni siku ngapi kila hatua?", "reg": "everyday", "ask": "H"},
- {"q": "TRA wameamua kinyume nami, nafikishaje kesi kwenye bodi ya rufaa za kodi?", "reg": "business", "ask": "H"},
- {"q": "sikubaliani na uamuzi wa TRA, nipeleke wapi na kwa muda gani?", "reg": "rural", "ask": "H"},
- {"q": "bro TRAB appeal inaanza na nini kwanza?", "reg": "sheng", "ask": "H"},
- {"q": "what are the steps to appeal to the Tax Revenue Appeals Board?", "reg": "mix", "ask": "H"},
- {"q": "hatua za rufaa trab ni zipi", "reg": "typo", "ask": "H"},
- {"q": "rufaa TRAB hatua", "reg": "fragment", "ask": "H"}]
+ "_what": "Authored question batch 1, part a (facts 1-17 of the 67 approved on 2026-12-05). Written by the project in Tanzanian Swahili; no model wrote them; no answer figure is copied (scripts/qwen17/sw_quality.copies_answer enforces it). reg: formal|everyday|business|rural|sheng|mix|typo|fragment. ask: R rate, D deadline, W who pays, P penalty, T threshold, H how, O other.",
+ "paye_band_2_rate": [
+  {
+   "q": "Naomba kujua kiwango cha PAYE kinachotumika kwa kipande cha pili cha mshahara wa mwezi.",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "mshahara ukivuka kipande cha kwanza, PAYE inaanza kukata asilimia ngapi?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "boss mfanyakazi wangu analipwa laki nne, PAYE yake inaanzia wapi?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "kodi ya mshahara inaanza kukatwa kiasi gani baada ya ile pesa ya mwanzo isiyokatwa?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "kiwango cha PYAE cha mabnao ya pili ni kipi",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "PAYE band ya pili ngapi?",
+   "reg": "fragment",
+   "ask": "R"
+  }
+ ],
+ "paye_penalty_rate": [
+  {
+   "q": "Mwajiri akichelewa kuwasilisha PAYE kwa TRA, adhabu inakokotolewaje?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nimechelewa kulipa PAYE mwezi huu, nitatozwa kiasi gani?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "duka langu limechelewa kupeleka PAYE, penalty yake inakuaje kila mwezi?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "nisipolipa kodi ya mishahara kwa wakati TRA wananifanya nini?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "what is the penalty if my PAYE is paid late?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "adabu ya kuchelewa PAYE ni ipi",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "faini PAYE kuchelewa",
+   "reg": "fragment",
+   "ask": "P"
+  }
+ ],
+ "paye_p9_deadline": [
+  {
+   "q": "Mwajiri anapaswa kumpa mfanyakazi cheti cha mapato na kodi iliyokatwa kwa mwaka mzima lini?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "cheti cha PAYE cha mwisho wa mwaka kinatolewa lini kwa wafanyakazi?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "wafanyakazi wangu wanadai cheti cha kodi ya mwaka, nikitoe kabla ya lini?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "mfanyakazi akiacha kazi, nimpe karatasi ya kodi aliyokatwa ndani ya siku ngapi?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "chetu cha zuio kwa mfanyakzi kinatolewa lini",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "cheti cha mshahara na kodi lini?",
+   "reg": "fragment",
+   "ask": "D"
+  }
+ ],
+ "sdl_full_name": [
+  {
+   "q": "SDL ni kifupi cha maneno gani kwa Kiswahili na Kiingereza?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "hii SDL inayokatwa ni kitu gani hasa?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "mhasibu wangu anasema SDL, jina lake kamili ni nini?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "SDL maana yake nini, naona kwenye karatasi za mshahara",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "what does SDL stand for?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "sdl ni ushuru wa nini",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "SDL maana yake",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "nssf_retirement_age": [
+  {
+   "q": "Mwanachama wa NSSF anastaafu akiwa na umri gani, na je kuna kustaafu mapema kunakoruhusiwa?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "NSSF ninaweza kupata pensheni nikiwa na miaka mingapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "nimechangia NSSF kwa muda mrefu, naweza kustaafu kabla ya umri rasmi?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 1
+  },
+  {
+   "q": "mzee wangu amekaribia umri wa kustaafu, pensheni ya NSSF anaipata lini?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "umri wa kustaafu nssf ni mingapi",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "pensheni NSSF umri?",
+   "reg": "fragment",
+   "ask": "T"
+  }
+ ],
+ "vat_reduced_rates": [
+  {
+   "q": "Ni viwango gani vya VAT vinavyotumika Tanzania kwa sasa?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "VAT ni asilimia ngapi, na kuna bidhaa ambazo hazilipi kabisa?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "naendesha duka, napaswa kuweka VAT ya kiasi gani kwenye bei?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "kodi ya ongezeko la thamani ni kiasi gani, na mchele au unga hulipiwa?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "kiwago cha VAT ni kipi sasa",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "VAT rate Tanzania",
+   "reg": "fragment",
+   "ask": "R"
+  }
+ ],
+ "vat_withholding_goods": [
+  {
+   "q": "Nani anaruhusiwa kuzuia VAT wakati wa kulipia bidhaa, na kiwango chake ni kipi?",
+   "reg": "formal",
+   "ask": "W"
+  },
+  {
+   "q": "mteja wangu anasema atanikata VAT kwenye malipo, ni nani anaruhusiwa kukata VAT ya zuio?",
+   "reg": "everyday",
+   "ask": "W"
+  },
+  {
+   "q": "nauzia taasisi ya serikali bidhaa, wanakata VAT ya zuio kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni kubwa imenilipa pungufu ikisema ni kodi ya zuio, ni nani anayeruhusiwa kukata?",
+   "reg": "rural",
+   "ask": "W"
+  },
+  {
+   "q": "vat ya zuio kwa bidhaa ni ngapi",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "wakala wa kuzuia VAT ni nani",
+   "reg": "fragment",
+   "ask": "W"
+  }
+ ],
+ "gn487a_nature": [
+  {
+   "q": "GN 487A ni nini, na inahusu masuala gani ya biashara?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "hii GN 487A iliyotolewa mwaka huu inasema nini kwa ufupi?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "nina duka na mgeni mmoja ananisaidia, amri hii mpya inakataza shughuli zipi?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "wageni wamezuiliwa kufanya biashara gani kwa sheria mpya?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "GN 487A inahusu nin",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "GN 487A ni nini",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_effective_date": [
+  {
+   "q": "Amri ya GN 487A ilianza kutumika siku gani?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "GN 487A ilianza kufanya kazi lini?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "wageni wanaofanya biashara, hii marufuku ilianza kuwahusu lini?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "sheria ya wageni kwenye biashara ilianza kutumika siku gani hasa?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "when did GN 487A come into force?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "gn 487a ilianza tarehe gan",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "GN 487A ilianza lini",
+   "reg": "fragment",
+   "ask": "D"
+  }
+ ],
+ "gn487a_penalty_noncitizen": [
+  {
+   "q": "Mgeni akikutwa anafanya shughuli iliyokatazwa na GN 487A, adhabu yake ni ipi?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "mgeni akikamatwa anafanya biashara iliyopigwa marufuku, anaadhibiwa vipi?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "rafiki yangu raia wa nje ana duka la rejareja, akigunduliwa atalipa faini ya kiasi gani?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "mgeni akiuza dukani kinyume na sheria, anafungwa au analipa?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "adhabu ya mgeni anaevunja gn 487a",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "faini mgeni biashara iliyokatazwa",
+   "reg": "fragment",
+   "ask": "P"
+  }
+ ],
+ "gn487a_penalty_citizen_facilitator": [
+  {
+   "q": "Mtanzania akimsaidia mgeni afanye biashara iliyokatazwa na GN 487A, sheria inamfanyaje?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nikimsaidia mgeni kuendesha biashara iliyokatazwa nitapata adhabu gani?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "mgeni ananilipa nimsimamie duka lake, hiyo ni kosa kwangu?",
+   "reg": "business",
+   "ask": "P",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "mtanzania akimsaidia mgeni kufanya biashara ya kuuza anakumbwa na nini?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "mtanzania anaemsaidia mgeni adhabu yake ni ipi",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "adhabu raia anayemsaidia mgeni",
+   "reg": "fragment",
+   "ask": "P"
+  }
+ ],
+ "gn487a_license_lending_is_facilitation": [
+  {
+   "q": "Je ni halali kumpa mgeni leseni yangu ya biashara aitumie?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "naweza kumkodisha mgeni leseni yangu ya biashara?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anataka kutumia leseni ya duka langu na ananilipa kila mwezi, nifanyeje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "nikimkopesha mgeni leseni yangu ya kuuza, ni kosa gani nakuwa nimefanya?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "kukopesha mgeni lesini ni kosa",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "leseni yangu kwa mgeni",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn605a_average_increase": [
+  {
+   "q": "Mishahara ya chini imepanda kwa asilimia ngapi kwa wastani, kwa mujibu wa GN 605A?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "mshahara wa chini mpya umepanda kwa kiasi gani kwa wastani?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "naajiri wafanyakazi wa duka, wastani wa mshahara wa chini sasa ni kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "mshahara wa chini umeongezwa kiasi gani tangu sheria mpya itoke?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "what is the average new minimum wage under GN 605A?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "wastani wa mshahara wa chini mpya ni kias gani",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "mshahara wa chini wastani mpya",
+   "reg": "fragment",
+   "ask": "R"
+  }
+ ],
+ "royalties_wht_rate": [
+  {
+   "q": "Zuio la kodi kwenye mirabaha linatozwa kwa kiwango gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nikilipwa mirabaha ya wimbo wangu, kodi inakatwa asilimia ngapi?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni inayonilipa mirabaha ya kazi yangu ya sanaa inakata kodi kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "nimekodisha jina la bidhaa yangu, mrabaha ninaolipwa unakatwa kodi ya ngapi?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "zuio la mirabha ni asilimia ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "WHT ya mirabaha",
+   "reg": "fragment",
+   "ask": "R"
+  }
+ ],
+ "provisional_tax_instalments": [
+  {
+   "q": "Kodi ya mapato inayolipwa kwa awamu hulipwa lini katika mwaka?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "provisional tax nilipe mara ngapi kwa mwaka na miezi gani?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "kampuni yangu inalipa kodi ya mapato kwa vipande, vipande hivyo ni lini?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "kodi ya mapato kwa mafungu hulipwa mara ngapi mwakani?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "provisinal tax inalipwa lini",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "provisional tax awamu",
+   "reg": "fragment",
+   "ask": "D"
+  }
+ ],
+ "minimum_turnover_tax": [
+  {
+   "q": "Kampuni inayopata hasara miaka mingi mfululizo inatozwa kodi gani ya chini kabisa?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni yangu inapata hasara kila mwaka, hiyo kodi ya chini inakokotolewaje?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "biashara yangu imepata hasara miaka mitatu, TRA wananitoza kitu gani sasa?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "kampuni yetu ya kilimo haijapata faida tangu zamani, tunalipa kodi hiyo ya mauzo?",
+   "reg": "rural",
+   "ask": "O",
+   "lead": "Hapana.",
+   "pick": 1
+  },
+  {
+   "q": "AMT ni asilimia ngpi kwa kampuni yenye hasra",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "kodi ya chini kampuni hasara",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "commissioner_objection_deadline": [
+  {
+   "q": "Kamishna wa TRA ana muda gani wa kuamua pingamizi la kodi lililowasilishwa?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "nimekata rufaa kwa TRA kupinga makadirio, wananijibu baada ya muda gani?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "nimewasilisha pingamizi la kodi TRA, wanapaswa kuamua ndani ya muda gani?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "TRA wakichelewa kujibu pingamizi langu, ni muda gani wa mwisho kwao?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "kamishna ana muda gan kuamua pingamizi",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "muda TRA kujibu pingamizi",
+   "reg": "fragment",
+   "ask": "D"
+  }
+ ],
+ "trab_appeal_two_steps": [
+  {
+   "q": "Rufaa kwa Bodi ya Rufaa za Kodi inafuata hatua zipi?",
+   "reg": "formal",
+   "ask": "H"
+  },
+  {
+   "q": "nikikata rufaa TRAB naanza vipi na ni siku ngapi kila hatua?",
+   "reg": "everyday",
+   "ask": "H"
+  },
+  {
+   "q": "TRA wameamua kinyume nami, nafikishaje kesi kwenye bodi ya rufaa za kodi?",
+   "reg": "business",
+   "ask": "H"
+  },
+  {
+   "q": "sikubaliani na uamuzi wa TRA, nipeleke wapi na kwa muda gani?",
+   "reg": "rural",
+   "ask": "H"
+  },
+  {
+   "q": "hatua za rufaa trab ni zipi",
+   "reg": "typo",
+   "ask": "H"
+  },
+  {
+   "q": "rufaa TRAB hatua",
+   "reg": "fragment",
+   "ask": "H"
+  }
+ ]
 }

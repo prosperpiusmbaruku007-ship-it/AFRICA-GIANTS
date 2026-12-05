@@ -46,8 +46,8 @@ def test_an_expired_high_churn_approval_produces_no_rows(monkeypatch):
 
 def test_a_question_that_copies_the_answer_is_not_used():
     st = AS.parts(AS.BATCH_01["paye_band_2_rate"])[0]
-    assert SR.usable("k", {"q": "PAYE ya mshahara wa laki nne ni ngapi?", "ask": "R"}, st) == ""            # control: the user's own figure is fine
-    assert SR.usable("k", {"q": "Mabano ya pili ya PAYE ni kati ya 270,001 na 520,000?", "ask": "R"}, st).startswith("copies_answer")
+    assert SR.usable("k", {"q": "PAYE ya mshahara wa laki nne ni ngapi?", "ask": "R", "reg": "everyday"}, st) == ""            # control: the user's own figure is fine
+    assert SR.usable("k", {"q": "Mabano ya pili ya PAYE ni kati ya 270,001 na 520,000?", "ask": "R", "reg": "everyday"}, st).startswith("copies_answer")
 
 
 def test_authored_file_is_wellformed_and_every_question_is_usable_or_listed():
@@ -78,3 +78,54 @@ def test_the_builder_adds_approved_statement_rows_of_all_three_types():
     keys_with_rows = {r["source"] for r in rows}
     assert keys_with_rows == {"ap:" + k for k in SR.approved_statements() if SR.authored().get(k)}
     B.ROWS.clear()
+
+
+import re as _re
+_WH = _re.compile(r"\b(?:nini|lini|gani|\w*ngapi|vipi|wapi|nani|kiasi|ipi|zipi|yapi|upi|lipi|kipi|when|what|how|which|who|where|much|many|why|kwanini|mangapi|ngap|gan|nan|wap|\w+je|\bau\b|list|orodha|ngazi|tofauti)\b", _re.I)
+_POLAR_EN = _re.compile(r"^(can|do|does|is|are|will|should|must)\b", _re.I)
+POLAR_ALLOWED_WITHOUT_LEAD = {("nssf_retirement_age", "fragment")}      # 'pensheni NSSF umri?' is a fragment about an age, not a yes/no
+
+
+def test_every_yes_no_question_carries_a_lead():
+    """Advisor 2026-12-06: every yes/no question carries the Ndiyo./Hapana. lead. A question that ends in '?' and has no question word is treated as yes/no; the only exceptions are listed."""
+    bad = [(k, q["reg"], q["q"]) for k, qs in SR.authored().items() for q in qs
+           if not q.get("lead") and q["q"].rstrip().endswith("?") and (not _WH.search(q["q"]) or _POLAR_EN.match(q["q"])) and (k, q["reg"]) not in POLAR_ALLOWED_WITHOUT_LEAD]
+    assert not bad, bad[:5]
+
+
+def test_the_audit_is_not_inert():                               # planted: a yes/no with no lead must be caught by the same predicate
+    q = "nikipinga makadirio ya TRA, lazima nilipe kitu kwanza?"
+    assert q.rstrip().endswith("?") and not _WH.search(q)
+
+
+def test_every_led_answer_starts_with_its_lead_and_follows_with_a_sentence_of_the_statement():
+    import build_dataset as B
+    B.ROWS.clear()
+    SR.generate(B)
+    rows = [r for r in B.ROWS if r.get("origin") == "approved_statement" and r.get("polar_lead")]
+    assert len(rows) >= 60
+    for r in rows:
+        assert r["answer"].startswith(r["polar_lead"] + " "), r["question"]
+        sents = B.sentences(B.SOURCES[r["source"]]["text"])
+        assert any(r["answer"][len(r["polar_lead"]) + 1:] == s for s in sents), r["question"]
+    B.ROWS.clear()
+
+
+def test_the_agricultural_amt_question_leads_hapana_then_the_exemption_sentence():
+    import build_dataset as B
+    B.ROWS.clear()
+    SR.generate(B)
+    r = [x for x in B.ROWS if x.get("origin") == "approved_statement" and x["question"].startswith("kampuni yetu ya kilimo")]
+    assert r, "the agricultural AMT question is missing"
+    assert r[0]["answer"].startswith("Hapana. Haitumiki kwa kampuni za kilimo"), r[0]["answer"]
+    B.ROWS.clear()
+
+
+def test_mtaani_rows_carry_no_kenyan_marker_and_the_check_is_not_inert():
+    import sw_quality as SQ
+    assert SQ.kenyan_markers("msee PAYE ikilala eh?")                                    # planted: the advisor's own examples
+    assert not SQ.kenyan_markers("oya braza, PAYE nikichelewa TRA wananipiga faini ngapi?")
+    for k, qs in SR.authored().items():
+        for q in qs:
+            if q["reg"] == "mtaani":
+                assert not SQ.kenyan_markers(q["q"]), q["q"]

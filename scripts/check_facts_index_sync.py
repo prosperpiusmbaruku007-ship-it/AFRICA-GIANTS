@@ -399,7 +399,7 @@ PINNED = {
     # GN605A_sector_count re-adjudicated 2026-09-03: row 72 -> 71, needle narrowed --
     # bare 'sekta 16' risked ambiguity as the index grows, 'sekta 16 na sekta ndogo' is
     # unique to this row specifically.
-    "GN605A_sector_count": ("present_elsewhere", "sekta 16 na sekta ndogo"),
+    "GN605A_sector_count": ("present_elsewhere", "kila sekta ina chake, sekta 16"),   # 2026-12-06: needle valid in the served row (which still says "... sekta 16 na sekta ndogo 46") AND in the revised row
 
     # maternity_cash_benefit_rate / unpaid_contribution_penalty_rate: promoted from
     # "not pinned, still exact-matching the old bare form" (see b002b96) to

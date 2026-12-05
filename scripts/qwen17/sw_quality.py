@@ -211,3 +211,12 @@ def release_lock(path, pid=None):
             os.remove(path)
     except (OSError, ValueError):
         pass
+
+
+# Kenyan Sheng/slang that is NOT Tanzanian street Swahili (advisor, 2026-12-06: the first "sheng" register used 'msee', 'eh', 'PAYE ikilala'). A question tagged 'mtaani' may not carry these; Tanzanian
+# street markers are oya, braza, mwanangu, mshkaji, bana, mzee, mkuu, kaka.
+_KENYAN = re.compile(r"\b(?:msee|mse|wasee|manze|doh|buda|kwani|mbogi|nduthi|mathree|ikilala|chapaa)\b|\beh\s*\?\s*$", re.I)
+
+
+def kenyan_markers(q):
+    return [m.group(0).lower() for m in _KENYAN.finditer(q)]

@@ -1,4 +1,4 @@
-# Answer statements, batch 02 (42 facts; 27 approved by the founder)
+# Answer statements, batch 02 (42 facts; 29 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -28,10 +28,10 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 
 ### 4. `vat_late_registration_penalty` (vat) — **not approved**
 
-- **Fact (served index row):** vat late registration penalty: Penalty for failure to register VAT: fine up to TZS 200,000 AND/OR imprisonment 2-12 months PLUS interest on unpaid VAT. NO 2.5% monthly rate exists in the VAT Act.
-- **Swahili statement:** Kushindwa kusajili VAT: faini hadi TZS 200,000 na/au kifungo cha miezi 2 hadi 12, pamoja na riba kwenye VAT isiyolipwa.
-- **Source:** VAT Act Tanzania Cap 148 | status: CONFIRMED | verified_by: NO
-- **Note:** the fact's 'no 2.5% monthly rate' rebuttal is not carried
+- **Fact (served index row):** vat late registration penalty: Penalty for failure to apply for VAT registration (Tax Administration Act Cap.438 R.E.2023 s.103(1)(a),(2)): if the failure is knowing or reckless, a fine of 100 to 200 currency points or imprisonment of 1 to 2 years, or both; in any other case, a fine of 50 to 100 currency points or imprisonment of 1 to 3 months, or both. One currency point is TZS 20,000 (Second Schedule, raised from 15,000 by Finance Act 2024 s.97 from 1 July 2024; the Minister may adjust it by gazetted order, s.4(4
+- **Swahili statement:** Kushindwa kuomba usajili wa VAT ni kosa: faini ya alama (currency points) 50 hadi 100, yaani TZS 1,000,000 hadi 2,000,000, au kifungo cha mwezi 1 hadi 3, au vyote viwili; ukifanya kwa makusudi au kwa uzembe ni alama 100 hadi 200, yaani TZS 2,000,000 hadi 4,000,000, au kifungo cha mwaka 1 hadi 2, au vyote viwili.
+- **Source:** Tax Administration Act Cap.438 R.E.2023 s.103(1)(a),(2) (tra.go.tz/images/uploads/acts/Tax_Administration_Act.pdf; the offence is in the TAA, not the VAT Act Cap.148, whose R.E.2023 text has no penalty for failing to register); cu | status: CONFIRMED | verified_by: yes
+- **Note:** R28 READ 2026-12-06: the OLD text (fine up to TZS 200,000, 2-12 months, interest) matched no current text and resembled the repealed 1997 VAT Act; the offence is Tax Administration Act Cap.438 R.E.2023 s.103(1)(a),(2), with the currency point at TZS 20,000 (Second Schedule as amended by Finance Act 2024 s.97). Statement REWRITTEN, needs a fresh approval. The 'no 2.5% monthly rate' rebuttal and the unverified 'interest' limb are not carried
 - **Checks:** OK
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
@@ -104,15 +104,13 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** the revoked 2022 order is not named (R5)
 - **Checks:** OK
 
-### 13. `GN605A_sector_count` (minimum_wage) — **not approved**
+### 13. `GN605A_sector_count` (minimum_wage) — **APPROVED**
 
-- **Fact (served index row):** Kima cha chini cha mshahara (GN 605A): hakina kiwango kimoja kwa nchi nzima — kila sekta ina chake, sekta 16 na sekta ndogo 46. Mkulima / sekta ya kilimo ina kiwango chake tofauti na sekta nyingine.
-- **Swahili statement:** Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16 na sekta ndogo 46.
-- **Source:** PKF Eastern Africa GN 605A PDF Oct 2025 | status: LOCKED | verified_by: NO
-- **Note:** from the Swahili index row. R28 READ 2026-12-05 (First and Second Schedule of the GN 605A PDF): 16 sectors in the First Schedule; the Second Schedule has 50 rates, 46 of them lettered sub-items under 12 sectors (the other 4 sectors have one rate each), so 46 is a count of sub-items, not a figure the Order states; no flat national rate (item 16 covers any other sector)
+- **Fact (served index row):** Kima cha chini cha mshahara (GN 605A): hakina kiwango kimoja kwa nchi nzima — kila sekta ina chake, sekta 16. Mkulima / sekta ya kilimo ina kiwango chake tofauti na sekta nyingine.
+- **Swahili statement:** Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.
+- **Source:** Labour Institutions (Minimum Wage for Private Sector) Order, 2025, GN No. 605A (published 13/10/2025), First and Second Schedule | status: LOCKED | verified_by: yes
+- **Note:** from the Swahili index row. Founder 2026-12-06: 'sekta ndogo 46' DROPPED (the Order states no sub-sector count), the served row and the locked fact fixed. R28 READ 2026-12-05 (First and Second Schedule of the GN 605A PDF): 16 sectors in the First Schedule; the Second Schedule has 50 rates, 46 of them lettered sub-items under 12 sectors (the other 4 sectors have one rate each), so 46 is a count of sub-items, not a figure the Order states; no flat national rate (item 16 covers any other sector)
 - **Checks:** OK
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 14. `GN605A_rate_range` (minimum_wage) — **APPROVED**
 
@@ -124,10 +122,10 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 15. `GN605A_key_sector_rates` (minimum_wage) — **not approved**
 
-- **Fact (served index row):** GN605A key sector rates: Selected confirmed GN 605A monthly minimum rates: Agricultural (crop/animal): TZS 175,000. Hotel 5-star/4-star: TZS 375,000. Hotel bars/restaurants: TZS 195,000. Mining (prospecting): TZS 695,000. Energy international: TZS 765,900. Commercial banks: TZS 733,000. Construction Class I: TZS 515,000. Telecommunication: TZS 644,000. Industrial: TZS 200,000.
+- **Fact (served index row):** GN605A key sector rates: Selected confirmed GN 605A monthly minimum rates: Agricultural (crop/animal): TZS 175,000. Hotel 5-star/4-star: TZS 375,000. Bars, restaurants and one- and two-star hotels and lodgings (Second Schedule item 5(c)): TZS 195,000. Mining (prospecting): TZS 695,000. Energy international: TZS 765,900. Commercial banks: TZS 733,000. Construction Class I: TZS 515,000. Telecommunication: TZS 644,000. Industrial: TZS 200,000.
 - **Swahili statement:** Baadhi ya viwango vya kima cha chini kwa mwezi chini ya GN 605A: kilimo TZS 175,000; hoteli za nyota 5 na 4 TZS 375,000; baa, migahawa na hoteli za nyota moja na mbili TZS 195,000; uchimbaji na utafutaji wa madini TZS 695,000; benki za biashara TZS 733,000; ujenzi Daraja la I TZS 515,000; mawasiliano ya simu TZS 644,000; nishati ya kimataifa TZS 765,900.
-- **Source:** PKF Eastern Africa GN 605A PDF Oct 2025 | status: LOCKED | verified_by: NO
-- **Note:** R28 READ 2026-12-05 from the GN 605A PDF itself (data/source_documents/labour/gn605a_2025_kazi_go_tz_official.pdf, Second Schedule): all NINE figures of the first draft matched the Order (the industrial-sector 200,000 = item 13 was then dropped for length, so the text carries eight) (175,000 = 1(a); 375,000 = 5(a); 195,000 = 5(c), which groups bars and restaurants with one- and two-star hotels and lodgings, so the wording was widened from 'hotel bars'; 695,000 = 10(a); 733,000 = 12(b)(i); 515,000 = 9(a); 644,000 = 3(b); 200,000 = 13; 765,900 = 7(a)). The locked FACT still has no verified_by and cites a PKF page; it is pinned by a card, so a provenance edit would void that card: founder decides
+- **Source:** Labour Institutions (Minimum Wage for Private Sector) Order, 2025, GN No. 605A (published 13/10/2025), First and Second Schedule | status: LOCKED | verified_by: yes
+- **Note:** R28 READ 2026-12-05 from the GN 605A PDF itself (data/source_documents/labour/gn605a_2025_kazi_go_tz_official.pdf, Second Schedule): all NINE figures of the first draft matched the Order (the industrial-sector 200,000 = item 13 was then dropped for length, so the text carries eight) (175,000 = 1(a); 375,000 = 5(a); 195,000 = 5(c), which groups bars and restaurants with one- and two-star hotels and lodgings, so the wording was widened from 'hotel bars'; 695,000 = 10(a); 733,000 = 12(b)(i); 515,000 = 9(a); 644,000 = 3(b); 200,000 = 13; 765,900 = 7(a)). FOUNDER 2026-12-06: the locked fact now carries verified_by from this read, the Order as its source and the item 5(c) wording; NO card is pinned to this fact (cards 018/019 pin other facts; my earlier 'pinned by a card' was wrong), so no card needs re-approval; this statement still needs the founder's approval of its new text
 - **Checks:** OK
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
@@ -166,15 +164,13 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** a HEDGE fact by design: no figure
 - **Checks:** OK
 
-### 20. `vat_withholding_certificate_timing` (vat) — **not approved**
+### 20. `vat_withholding_certificate_timing` (vat) — **APPROVED**
 
 - **Fact (served index row):** vat withholding certificate timing: VAT withholding certificate must be issued NOT LATER THAN the date on which VAT becomes payable under section 15 of the VAT Act. The withheld VAT is a SEPARATE obligation: from 1 July 2026 it is remitted to TRA within 10 days after the end of each tax period (Finance Act 2026 s.95, replacing VAT Act s.71(5); see vat_withholding_remittance_deadline). A withholding agent must issue the certificate in an approved system format containing: TIN, registration number, supply description
 - **Swahili statement:** Cheti cha VAT ya zuio kinatolewa kabla ya, au siku ambayo, VAT inakuwa inalipwa; kinaonyesha TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango cha zuio na kiasi kilichozuiwa. Kiasi kilichozuiwa kinalipwa TRA ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi, tangu 1 Julai 2026.
 - **Source:** https://www.tra.go.tz/page/value-added-tax-vat | status: LOCKED | verified_by: yes
 - **Note:** R37 2026-12-05 (advisor, LIVE ERROR): the earlier text sent the withheld amount to the 20th; Finance Act 2026 s.95 made it within ten days after the end of each tax period from 1 July 2026 (same figure as approved batch-1 item 41); the 10 and the date trace to vat_withholding_remittance_deadline. The statement text CHANGED, so it needs a fresh approval; the served index row 80 carries the old text until the next R15 regen
 - **Checks:** figure not near the front
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 21. `brela_partnership_registration` (company_registration) — **not approved**
 
@@ -368,4 +364,4 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** Part and section numbers are not carried (R44); the fact exists to disambiguate the Part number
 - **Checks:** OK
 
-*Mechanical checks failing: 3 of 42. Approved: 27 of 42.*
+*Mechanical checks failing: 3 of 42. Approved: 29 of 42.*

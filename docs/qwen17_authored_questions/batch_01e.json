@@ -1,0 +1,786 @@
+{
+ "_what": "Authored question batch 1, part e (2026-12-06, after the advisor's review): the 'mtaani' register (Tanzanian street Swahili: oya, braza, mwanangu, mshkaji, bana, mzee, mkuu; replaces the Kenyan 'sheng' rows) and code-mixed Swahili-English rows for most facts (the minority of pure-English rows stay in parts a-d). Same conventions; 'pick' = which sentence of the approved statement follows the Ndiyo./Hapana. lead.",
+ "paye_band_2_rate": [
+  {
+   "q": "oya braza, PAYE ya kipande cha pili cha mshahara inakata asilimia ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "staff wangu ana salary ya laki nne, PAYE ya second band ni asilimia ngapi?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "paye_penalty_rate": [
+  {
+   "q": "oya mwanangu, PAYE nikichelewa kulipa TRA wananipiga faini ngapi?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "paye_p9_deadline": [
+  {
+   "q": "braza, wafanyakazi wanataka ile cheti ya kodi ya mwaka, nawapa lini?",
+   "reg": "mtaani",
+   "ask": "D"
+  },
+  {
+   "q": "employees wanadai tax certificate ya mwaka, nitoe lini?",
+   "reg": "mix",
+   "ask": "D"
+  }
+ ],
+ "sdl_full_name": [
+  {
+   "q": "mshkaji, hii SDL inayokatwa ni kitu gani hasa?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "nssf_retirement_age": [
+  {
+   "q": "oya mzee, nikitaka kuchukua pensheni ya NSSF mapema inawezekana?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 1
+  },
+  {
+   "q": "naweza ku-retire early na kupata NSSF pension?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 1
+  }
+ ],
+ "vat_reduced_rates": [
+  {
+   "q": "bana kodi ya VAT ni asilimia ngapi siku hizi?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "VAT rate ni ngapi percent, na kuna bidhaa zisizo na VAT?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "vat_withholding_goods": [
+  {
+   "q": "oya braza, hii VAT ya zuio inakatwa na nani?",
+   "reg": "mtaani",
+   "ask": "W"
+  },
+  {
+   "q": "nauza goods kwa taasisi ya serikali, VAT withholding ni how much?",
+   "reg": "mix",
+   "ask": "W"
+  }
+ ],
+ "gn487a_nature": [
+  {
+   "q": "mkuu, hii GN 487A mpya inahusu nini hasa?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "hii GN 487A ni kuhusu nini hasa, imetaja business gani?",
+   "reg": "mix",
+   "ask": "O"
+  }
+ ],
+ "gn487a_effective_date": [
+  {
+   "q": "mshkaji, hii amri ya wageni kwenye biashara ilianza lini?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "gn487a_penalty_noncitizen": [
+  {
+   "q": "oya mzee, mgeni akibambwa anafanya biashara iliyokatazwa anakula faini gani?",
+   "reg": "mtaani",
+   "ask": "P"
+  },
+  {
+   "q": "foreigner akikutwa anavunja GN 487A, penalty yake ni nini?",
+   "reg": "mix",
+   "ask": "P"
+  }
+ ],
+ "gn487a_penalty_citizen_facilitator": [
+  {
+   "q": "braza, nikimshikia mgeni biashara yake nitakula faini ngapi?",
+   "reg": "mtaani",
+   "ask": "P"
+  },
+  {
+   "q": "Mtanzania anayemsaidia foreigner kuvunja amri hiyo, penalty yake ni ipi?",
+   "reg": "mix",
+   "ask": "P"
+  }
+ ],
+ "gn487a_license_lending_is_facilitation": [
+  {
+   "q": "mwanangu, nikimkopesha mgeni leseni yangu ni kosa?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "naweza ku-lend business licence yangu kwa mgeni?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn605a_average_increase": [
+  {
+   "q": "oya, mshahara wa chini mpya umepanda asilimia ngapi kwa wastani?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "royalties_wht_rate": [
+  {
+   "q": "braza, mirabaha ya nyimbo zangu inakatwa kodi asilimia ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "royalties zinakatwa withholding tax ya asilimia ngapi?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "provisional_tax_instalments": [
+  {
+   "q": "mshkaji provisional tax inalipwa mara ngapi kwa mwaka?",
+   "reg": "mtaani",
+   "ask": "D"
+  },
+  {
+   "q": "provisional tax instalments zinalipwa miezi gani?",
+   "reg": "mix",
+   "ask": "D"
+  }
+ ],
+ "minimum_turnover_tax": [
+  {
+   "q": "oya mkuu, kampuni ikiwa kwenye hasara mwaka baada ya mwaka kuna kodi ya chini ya mauzo?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "company yangu iko na loss kila mwaka, minimum tax inakokotolewaje?",
+   "reg": "mix",
+   "ask": "O"
+  }
+ ],
+ "commissioner_objection_deadline": [
+  {
+   "q": "bana, nimepinga makadirio ya TRA, wanatakiwa kujibu ndani ya muda gani?",
+   "reg": "mtaani",
+   "ask": "D"
+  },
+  {
+   "q": "nimefile objection TRA, Commissioner anapaswa kuamua within muda gani?",
+   "reg": "mix",
+   "ask": "D"
+  }
+ ],
+ "trab_appeal_two_steps": [
+  {
+   "q": "oya braza, rufaa ya TRAB inaanzaje?",
+   "reg": "mtaani",
+   "ask": "H"
+  },
+  {
+   "q": "ku-appeal TRAB ni hatua gani na siku ngapi?",
+   "reg": "mix",
+   "ask": "H"
+  }
+ ],
+ "objection_deposit_requirement": [
+  {
+   "q": "mwanangu, nikipinga bill ya TRA lazima nilipe kitu kwanza?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "kabla objection yangu haijakubaliwa, nalipa deposit?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Ndiyo."
+  }
+ ],
+ "objection_extension_statutory_right": [
+  {
+   "q": "mshkaji, siku za kupinga zimeisha, naweza kuomba nyongeza?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "deadline ya objection imepita, naweza ku-request extension?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Ndiyo."
+  }
+ ],
+ "permit_class_b_employed": [
+  {
+   "q": "oya mzee, kibali cha Class B ni cha watu gani?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "Class B permit ni ya foreigner aliyeajiriwa?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Ndiyo."
+  }
+ ],
+ "permit_class_a_investor": [
+  {
+   "q": "braza, Class A ni kibali cha nani hasa?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "Class A residence permit ni ya investor anayejiajiri?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Ndiyo."
+  }
+ ],
+ "permit_class_c_categories": [
+  {
+   "q": "mkuu, kibali cha Class C kinawahusu watu gani?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "Class C permit ni ya researchers na makundi gani mengine?",
+   "reg": "mix",
+   "ask": "O"
+  }
+ ],
+ "corporate_tax_rate": [
+  {
+   "q": "oya braza, kodi ya kampuni ni asilimia ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "corporate tax rate ni asilimia ngapi kwa kampuni za kawaida?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "wht_deadline": [
+  {
+   "q": "mshkaji, zuio la kodi nililokata nalipeleka TRA lini?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "loss_carryforward_finance_act_2024": [
+  {
+   "q": "mwanangu, hasara za miaka iliyopita naweza kuzitoa kwenye faida kwa asilimia ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "tax losses za miaka minne, naweza ku-offset profit yote ya mwaka ujao?",
+   "reg": "mix",
+   "ask": "R",
+   "lead": "Hapana."
+  }
+ ],
+ "brela_share_transfer_legal_effect": [
+  {
+   "q": "bana, nimeuza hisa, BRELA wanataka taarifa baada ya siku ngapi?",
+   "reg": "mtaani",
+   "ask": "D"
+  },
+  {
+   "q": "nime-transfer shares, BRELA naripoti within siku ngapi?",
+   "reg": "mix",
+   "ask": "D"
+  }
+ ],
+ "paye_all_bands_sequence": [
+  {
+   "q": "oya mkuu, nipe ngazi zote za PAYE ya mwezi",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "naomba list ya PAYE bands zote za mwezi",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "paye_nonresident_flat_rate": [
+  {
+   "q": "braza, mgeni asiye mkazi analipa PAYE kiwango gani?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "non-resident employee PAYE ni flat au ina bands?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "brela_striking_off_non_filing": [
+  {
+   "q": "mwanangu, kampuni isiyopeleka ritani BRELA wanaifuta?",
+   "reg": "mtaani",
+   "ask": "P",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "BRELA wanaweza ku-strike off kampuni yangu kwa kutofile annual returns?",
+   "reg": "mix",
+   "ask": "P",
+   "lead": "Ndiyo."
+  }
+ ],
+ "wcf_disease_reporting_deadline": [
+  {
+   "q": "oya, mfanyakazi ameugua kazini, taarifa WCF ni baada ya siku ngapi?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "gn605a_increment_range": [
+  {
+   "q": "braza, ongezeko la mshahara wa chini linaanzia kiasi gani mpaka kiasi gani?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "increase ya minimum wage kwa sekta ni kati ya kiasi gani na kiasi gani?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "rent_wht_rate": [
+  {
+   "q": "mshkaji, rent ya ofisi nikilipa nakata kodi asilimia ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "nalipa rent ya duka, withholding tax ni asilimia ngapi?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "wcf_accident_reporting": [
+  {
+   "q": "oya mzee, staff amegongwa kazini, WCF nawaripotia lini?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "dse_25_rate_three_years_only": [
+  {
+   "q": "bana, tukiorodheshwa DSE hiyo kodi ndogo ni ya miaka mingapi?",
+   "reg": "mtaani",
+   "ask": "T"
+  },
+  {
+   "q": "listed DSE companies wana reduced rate kwa miaka mingapi?",
+   "reg": "mix",
+   "ask": "T"
+  }
+ ],
+ "gn487a_transitional_provision": [
+  {
+   "q": "oya braza, mgeni mwenye leseni ya zamani anaweza kuendelea mpaka lini?",
+   "reg": "mtaani",
+   "ask": "T"
+  },
+  {
+   "q": "foreigner mwenye valid licence anaweza ku-renew ikiisha?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Hapana."
+  }
+ ],
+ "efd_threshold_tzs_11m": [
+  {
+   "q": "mkuu, EFD inaanza kunihusu mauzo yakifika kiasi gani?",
+   "reg": "mtaani",
+   "ask": "T"
+  },
+  {
+   "q": "kuna minimum turnover ya kuanza kutumia EFD?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Hapana."
+  }
+ ],
+ "efd_not_every_business": [
+  {
+   "q": "oya mwanangu, hata kama sijasajiliwa VAT nahitaji EFD?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "sina VAT number, bado ni lazima kuwa na EFD machine?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Ndiyo."
+  }
+ ],
+ "efd_receipt_per_transaction_no_minimum": [
+  {
+   "q": "braza, mteja kachukua kitu cha mia tano, natoa risiti ya EFD?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "naweza kutoa handwritten receipt badala ya EFD?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Hapana.",
+   "pick": 1
+  }
+ ],
+ "vat_withholding_remittance_deadline": [
+  {
+   "q": "mshkaji VAT ya zuio nililokata nalipa TRA lini?",
+   "reg": "mtaani",
+   "ask": "D"
+  },
+  {
+   "q": "VAT withholding ni due TRA lini?",
+   "reg": "mix",
+   "ask": "D"
+  }
+ ],
+ "p45_not_tanzanian": [
+  {
+   "q": "bana, staff ameondoka, ile karatasi ya kodi nampa ndani ya siku ngapi?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "permit_class_d_does_not_exist": [
+  {
+   "q": "oya mzee, vibali vya kukaa nchini ni makundi mangapi?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "kuna Class D permit?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_visa_revocation": [
+  {
+   "q": "braza, mgeni akipatikana na hatia visa yake inafutwa?",
+   "reg": "mtaani",
+   "ask": "P",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "foreigner akihukumiwa chini ya GN 487A, visa inafutwa?",
+   "reg": "mix",
+   "ask": "P",
+   "lead": "Ndiyo."
+  }
+ ],
+ "vat_withholding_formula_correct": [
+  {
+   "q": "mshkaji, hesabu ya VAT ya zuio kwa huduma inakwendaje?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "VAT withholding ya services ina-calculate vipi?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "wcf_threshold_no_minimum": [
+  {
+   "q": "oya mkuu, WCF inaanza kwa wafanyakazi wangapi?",
+   "reg": "mtaani",
+   "ask": "T"
+  },
+  {
+   "q": "WCF inahusu employer mwenye staff mmoja tu?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Ndiyo."
+  }
+ ],
+ "wcf_rate_0_5_percent_confirmed": [
+  {
+   "q": "bana, WCF inakatwa asilimia ngapi ya payroll?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "wcf_paid_to_fund_not_tra": [
+  {
+   "q": "mwanangu, WCF nalipa wapi, TRA?",
+   "reg": "mtaani",
+   "ask": "W"
+  },
+  {
+   "q": "mfanyakazi anachangia WCF pia?",
+   "reg": "mix",
+   "ask": "W",
+   "lead": "Hapana.",
+   "pick": 1
+  }
+ ],
+ "vat_threshold_200m_july2024_increase": [
+  {
+   "q": "braza, nasajili VAT mauzo yakifika kiasi gani?",
+   "reg": "mtaani",
+   "ask": "T"
+  },
+  {
+   "q": "turnover ikiwa ngapi ndiyo nina-register VAT?",
+   "reg": "mix",
+   "ask": "T"
+  }
+ ],
+ "GN605A_effective_date": [
+  {
+   "q": "oya mzee, mshahara mpya wa chini unaanza kutumika lini?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "GN605A_rate_range": [
+  {
+   "q": "mshkaji, mshahara wa chini wa chini kabisa ni ngapi, na wa juu ni sekta gani?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "lowest minimum wage ni ngapi, na highest ni ya sekta gani?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "VAT_withholding_base_disputed": [
+  {
+   "q": "oya braza, VAT ya zuio inakatwa kwenye bei na VAT au bila VAT?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "VAT withholding ina-calculate kwenye price including VAT au excluding?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "NSSF_split_triggers": [
+  {
+   "q": "bana, NSSF ni asilimia ngapi kwa jumla na mimi mwajiri nalipa ngapi?",
+   "reg": "mtaani",
+   "ask": "W"
+  },
+  {
+   "q": "naweza kuchangia zaidi ya share yangu ya NSSF, jumla itabadilika?",
+   "reg": "mix",
+   "ask": "W",
+   "lead": "Hapana.",
+   "pick": 1
+  }
+ ],
+ "BRELA_fees_hedge": [
+  {
+   "q": "mkuu, ada za BRELA nacheki wapi za sasa?",
+   "reg": "mtaani",
+   "ask": "H"
+  },
+  {
+   "q": "BRELA fees zinabadilika, nathibitisha wapi za sasa?",
+   "reg": "mix",
+   "ask": "H"
+  }
+ ],
+ "brela_business_structures": [
+  {
+   "q": "oya mzee, biashara inasajiliwa BRELA kwa miundo ipi?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "business structures za BRELA ni zipi, kampuni au jina la biashara?",
+   "reg": "mix",
+   "ask": "O"
+  }
+ ],
+ "nssf_employer_registration_deadline": [
+  {
+   "q": "mshkaji, nimeajiri staff wa kwanza, NSSF nasajili lini?",
+   "reg": "mtaani",
+   "ask": "D"
+  },
+  {
+   "q": "nimeajiri mtu wa kwanza, NSSF registration ni lini?",
+   "reg": "mix",
+   "ask": "D"
+  }
+ ],
+ "efd_approved_supplier_verification": [
+  {
+   "q": "braza, nikinunua EFD kwa mtu wa mtaani TRA wanaizima?",
+   "reg": "mtaani",
+   "ask": "P",
+   "lead": "Ndiyo.",
+   "pick": 1
+  },
+  {
+   "q": "nawezaje ku-verify EFD supplier ni approved?",
+   "reg": "mix",
+   "ask": "P"
+  }
+ ],
+ "OSHA_annual_inspection": [
+  {
+   "q": "oya mwanangu, OSHA wanakuja kukagua mara ngapi?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "BRELA_COSOTA_split": [
+  {
+   "q": "bana, BRELA na COSOTA tofauti yao ni nini?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "trademark naipeleka BRELA au COSOTA?",
+   "reg": "mix",
+   "ask": "O"
+  }
+ ],
+ "SDL_source_law": [
+  {
+   "q": "mkuu, SDL ni asilimia ngapi na inahusu waajiri wa ukubwa gani?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "niko na staff 8, SDL ni how much?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "VAT_zero_rated_vs_exempt_input_VAT": [
+  {
+   "q": "oya braza, nikiuza bidhaa zilizosamehewa VAT naweza kudai VAT ya manunuzi?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "naweza kudai input VAT nikiuza zero-rated goods?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Ndiyo."
+  }
+ ],
+ "gn487a_mgeni_cap357_definition": [
+  {
+   "q": "mshkaji, nani hasa ni mgeni kwenye GN 487A?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "who counts kama non-citizen kwenye GN 487A?",
+   "reg": "mix",
+   "ask": "O"
+  }
+ ],
+ "gn487a_msaidizi_definition": [
+  {
+   "q": "bana, msaidizi wa mgeni kwenye amri hiyo ni mtu gani?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "facilitator wa foreigner ni nani, na adhabu yake?",
+   "reg": "mix",
+   "ask": "O"
+  }
+ ],
+ "gn487a_marriage_no_exemption": [
+  {
+   "q": "oya mkuu, nimemuoa Mtanzania, GN 487A bado inanihusu?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "kuoa Mtanzania kunanipa exemption ya GN 487A?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "vat_withholding_buyer_remits_directly": [
+  {
+   "q": "braza, nikikata VAT ya zuio napeleka TRA mimi mwenyewe?",
+   "reg": "mtaani",
+   "ask": "W",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "withheld VAT ina-remit buyer au seller?",
+   "reg": "mix",
+   "ask": "W"
+  }
+ ],
+ "efd_tra_closure_authority": [
+  {
+   "q": "mwanangu, nikikosa kutoa risiti TRA wanaweza kunifungia duka?",
+   "reg": "mtaani",
+   "ask": "P",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "kama sitoi EFD receipts, TRA wana-do nini?",
+   "reg": "mix",
+   "ask": "P"
+  }
+ ],
+ "sdl_payment_deadline": [
+  {
+   "q": "mshkaji, SDL inalipwa siku gani ya mwezi?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "act_section_12": [
+  {
+   "q": "oya mkuu, kampuni ya nje ikifanya biashara hapa inapeleka nini BRELA?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "foreign company inayofanya business Tanzania ina wajibu gani kwa Registrar?",
+   "reg": "mix",
+   "ask": "O"
+  }
+ ]
+}

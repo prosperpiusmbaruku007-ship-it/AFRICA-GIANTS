@@ -84,7 +84,7 @@ LOCKED (encode as fact with source):
 - Public sector minimum wage: TZS 500,000/month from Jul 2025
   (President Samia announcement 1 May 2025)
 - Private sector minimum wage: GN 605A, gazetted 13 Oct 2025, effective 1 Jan 2026
-  Average increase 33.4%: TZS 275,060 → TZS 358,322/month, 16 sectors 46 sub-sectors
+  Average increase 33.4%: TZS 275,060 → TZS 358,322/month, 16 sectors (the Order states no sub-sector count)
   Range: ~TZS 175,000 general to TZS 765,900 international mining/energy
   (PKF Eastern Africa; VELMA Law; The Citizen 17 Oct 2025; Bloomberg Tax 22 Oct 2025;
    Clyde & Co Feb 2026; TanzLII GN 605A full text)

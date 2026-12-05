@@ -330,8 +330,8 @@ _gspec = importlib.util.spec_from_file_location('rag_payload_gates', _gates_path
 _gmod = importlib.util.module_from_spec(_gspec)
 _gspec.loader.exec_module(_gmod)
 _n_gates = _gmod.run_payload_gates(fact_keys, fact_texts_to_embed)
-assert _n_gates >= 17, (
-    f'[FATAL] only {_n_gates} payload gate(s) ran. There are sixteen (five bespoke + six table '
+assert _n_gates >= 20, (
+    f'[FATAL] only {_n_gates} payload gate(s) ran. There are twenty (five bespoke + six table '
     f'rows + the TIN gate + four 2026-12-05 rows). A gate count that falls silently is how a check stops applying without anyone '
     f'seeing it -- R20.')
 print(f'[OK] {_n_gates} payload gates exercised from {_gates_path}')

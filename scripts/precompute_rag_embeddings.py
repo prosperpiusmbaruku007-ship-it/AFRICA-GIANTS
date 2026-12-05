@@ -609,7 +609,7 @@ CONCISE_BILINGUAL_FACTS = {
     # critical_queries guard in regenerate_rag_e5.py.
     'GN605A_sector_count':
         'Kima cha chini cha mshahara (GN 605A): hakina kiwango kimoja kwa nchi nzima — '
-        'kila sekta ina chake, sekta 16 na sekta ndogo 46. Mkulima / sekta ya kilimo ina '
+        'kila sekta ina chake, sekta 16. Mkulima / sekta ya kilimo ina '
         'kiwango chake tofauti na sekta nyingine.',
 
     'paye_bands_with_examples':

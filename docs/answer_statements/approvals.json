@@ -404,6 +404,18 @@
    "date": "2026-12-05",
    "number": 14,
    "text_sha256": "0c9bfa53a5fb9aa969b8df2b0dd8011ddb532e7cde5409dbe2dfbcf1a2947818"
+  },
+  "GN605A_sector_count": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 13,
+   "text_sha256": "b51302ebae59fc0b35b987fb523dcd183a1b9a4107c62cc5bfbda95e6131113a"
+  },
+  "vat_withholding_certificate_timing": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 20,
+   "text_sha256": "ae41e2c6edfa8685b9eb753adbe93c0a1e274271c158e43ab28934b88aa267ee"
   }
  }
 }

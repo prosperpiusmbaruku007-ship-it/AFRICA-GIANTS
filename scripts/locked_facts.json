@@ -1268,17 +1268,21 @@
     "verified_as_at": "2026-09-01"
   },
   "vat_late_registration_penalty": {
-    "fact": "Penalty for failure to register VAT: fine up to TZS 200,000 AND/OR imprisonment 2-12 months PLUS interest on unpaid VAT. NO 2.5% monthly rate exists in the VAT Act.",
-    "correct_value": "Fine up to TZS 200,000 and/or 2-12 months imprisonment + interest",
+    "fact": "Penalty for failure to apply for VAT registration (Tax Administration Act Cap.438 R.E.2023 s.103(1)(a),(2)): if the failure is knowing or reckless, a fine of 100 to 200 currency points or imprisonment of 1 to 2 years, or both; in any other case, a fine of 50 to 100 currency points or imprisonment of 1 to 3 months, or both. One currency point is TZS 20,000 (Second Schedule, raised from 15,000 by Finance Act 2024 s.97 from 1 July 2024; the Minister may adjust it by gazetted order, s.4(4)), so 50 to 100 points is TZS 1,000,000 to 2,000,000 and 100 to 200 points is TZS 2,000,000 to 4,000,000. No 2.5% monthly rate applies to late VAT registration.",
+    "correct_value": "Not knowing: fine 50-100 currency points or 1-3 months imprisonment, or both. Knowing or reckless: fine 100-200 currency points or 1-2 years imprisonment, or both. 1 currency point = TZS 20,000 (FA2024 s.97)",
     "wrong_patterns": [
+   "faini hadi TZS 200,000",
+   "fine up to TZS 200,000",
+   "2-12 months",
       "2\\.5%.*kwa kila mwezi.*vat.*kusajili",
       "faini ya 2\\.5%.*vat.*kuchelewa",
       "vat.*late.*registration.*2\\.5%"
     ],
-    "primary_source": "VAT Act Tanzania Cap 148",
-    "verified_date": "2026-06-16",
+    "primary_source": "Tax Administration Act Cap.438 R.E.2023 s.103(1)(a),(2) (tra.go.tz/images/uploads/acts/Tax_Administration_Act.pdf; the offence is in the TAA, not the VAT Act Cap.148, whose R.E.2023 text has no penalty for failing to register); currency point: TAA s.4 and Second Schedule as amended by Finance Act 2024 (No.6) s.97",
+    "verified_date": "2026-12-06",
+    "verified_by": "R28 read 2026-12-06 (founder: statement batch 2 #4 held because the figures resembled the repealed 1997 VAT Act). TAA Cap.438 R.E.2023 s.103(1)(a),(2) read directly (header 'CHAPTER 438 ... [CAP. 438 R.E. 2023]', bracket note [s. 90]); Second Schedule '1 currency point equals to 15,000/= Tanzania Shillings' read directly, then FA2024 s.97 (Part XXVI) read: 'amended in the Second Schedule by deleting figure 15,000 and substituting for it figure 20,000', Act in operation 1 July 2024 (s.2). Finance Acts 2024, 2025 and 2026 TAA parts read section by section: none amends s.103 or the Second Schedule again. The earlier TZS 200,000 and 2-12 months matched no current text and are not carried; the 'interest on unpaid VAT' limb was not verified in this read and is not carried.",
     "status": "CONFIRMED",
-    "verified_as_at": "unknown"
+    "verified_as_at": "2026-12-06"
   },
   "nssf_payment_deadline": {
     "fact": "NSSF contributions are due \"within one month after the end of the month in respect of which the contributions are due and payable\" (NSSF Act Cap.50 s.14(1)) -- i.e. employers must remit within one calendar month of the payroll month ending. A contribution unpaid within that period draws a 5% per-month-or-part-month penalty (s.14(3)).",
@@ -1447,8 +1451,9 @@
       "GN 605A ina kiwango kimoja tu",
       "GN 605A sets one flat rate"
     ],
-    "primary_source": "PKF Eastern Africa GN 605A PDF Oct 2025",
-    "verified_date": "2026-06-19",
+    "primary_source": "Labour Institutions (Minimum Wage for Private Sector) Order, 2025, GN No. 605A (published 13/10/2025), First and Second Schedule",
+    "verified_by": "R28 read 2026-12-05 from the GN 605A PDF itself (kazi.go.tz official copy, edition asserted): the First Schedule lists 16 sectors; the Second Schedule gives a separate monthly rate to each sector or sub-sector (item 16 covers any other sector), so there is no flat national rate. The Order does NOT state a number of sub-sectors; the figure '46' (PKF's) was our count of lettered sub-items and is not carried.",
+    "verified_date": "2026-12-05",
     "effective_date": "2026-01-01",
     "status": "LOCKED",
     "verified_as_at": "unknown"
@@ -1469,7 +1474,7 @@
     "verified_as_at": "unknown"
   },
   "GN605A_key_sector_rates": {
-    "fact": "Selected confirmed GN 605A monthly minimum rates: Agricultural (crop/animal): TZS 175,000. Hotel 5-star/4-star: TZS 375,000. Hotel bars/restaurants: TZS 195,000. Mining (prospecting): TZS 695,000. Energy international: TZS 765,900. Commercial banks: TZS 733,000. Construction Class I: TZS 515,000. Telecommunication: TZS 644,000. Industrial: TZS 200,000.",
+    "fact": "Selected confirmed GN 605A monthly minimum rates: Agricultural (crop/animal): TZS 175,000. Hotel 5-star/4-star: TZS 375,000. Bars, restaurants and one- and two-star hotels and lodgings (Second Schedule item 5(c)): TZS 195,000. Mining (prospecting): TZS 695,000. Energy international: TZS 765,900. Commercial banks: TZS 733,000. Construction Class I: TZS 515,000. Telecommunication: TZS 644,000. Industrial: TZS 200,000.",
     "correct_value": "See fact field for confirmed sector rates",
     "wrong_patterns": [
       "kilimo.*TZS 358,322",
@@ -1477,8 +1482,9 @@
       "hoteli.*TZS 275,060",
       "hotel.*minimum.*TZS 275,060"
     ],
-    "primary_source": "PKF Eastern Africa GN 605A PDF Oct 2025",
-    "verified_date": "2026-06-19",
+    "primary_source": "Labour Institutions (Minimum Wage for Private Sector) Order, 2025, GN No. 605A (published 13/10/2025), First and Second Schedule",
+    "verified_by": "R28 read 2026-12-05 from the GN 605A PDF itself (data/source_documents/labour/gn605a_2025_kazi_go_tz_official.pdf, kazi.go.tz official copy, edition asserted): Second Schedule items 1(a) 175,000; 5(a) 375,000; 5(c) 195,000 (groups one- and two-star hotels, lodgings, bars and restaurants); 10(a) 695,000; 7(a) 765,900; 12(b)(i) 733,000; 9(a) 515,000; 3(b) 644,000; 13 200,000; all nine match. Replaces the earlier PKF page source.",
+    "verified_date": "2026-12-05",
     "effective_date": "2026-01-01",
     "status": "LOCKED",
     "verified_as_at": "unknown"
@@ -3479,8 +3485,8 @@
   "late_return_penalty": {
     "fact": "Adhabu ya kuchelewa kuwasilisha return ya VAT au kodi ya mapato ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kodi inayotakiwa ukiondoa iliyolipwa, au alama 5 (mtu binafsi) au alama 15 (kampuni), kinachozidi. Thibitisha kiasi na TRA (Sheria ya Usimamizi wa Kodi).",
     "correct_value": "2.5% of tax due less tax paid, per month or part, or 5 (individual) / 15 (company) currency points, whichever is higher",
-    "primary_source": "Tax Administration Act Cap.438 R.E.2023 (tra.go.tz/images/uploads/acts/Tax_Administration_Act.pdf), s.89(1),(2); 'currency point' defined in s.2; initial value TZS 15,000 in the Second Schedule but s.4(4) lets the Minister adjust it, so no shilling figure is stated.",
-    "verified_by": "Direct read of the primary text on 2026-11-13 (see primary_source); amending instruments checked: Finance Acts 2024 (No.6), 2025 (No.11) and 2026 (No.2) read in full for amendments to the cited sections: none changes them",
+    "primary_source": "Tax Administration Act Cap.438 R.E.2023 (tra.go.tz/images/uploads/acts/Tax_Administration_Act.pdf), s.89(1),(2); 'currency point' defined in s.2; initial value TZS 15,000 in the Second Schedule, raised to TZS 20,000 by Finance Act 2024 s.97 (in operation 1 July 2024), and s.4(4) lets the Minister adjust it by gazetted order, so no shilling figure is stated.",
+    "verified_by": "Direct read of the primary text on 2026-11-13 (see primary_source); amending instruments checked: Finance Acts 2024 (No.6), 2025 (No.11) and 2026 (No.2) read in full for amendments to the cited sections: none changes them. CORRECTED 2026-12-06: Finance Act 2024 s.97 DOES amend the Second Schedule (the currency point value, 15,000 to 20,000), which this note cited; ss.89(1),(2) themselves are unchanged",
     "status": "CONFIRMED",
     "verified_as_at": "2026-11-13",
     "coverage_batch": "2026-11-13 three-profile coverage (employer / trader / bookkeeper)"

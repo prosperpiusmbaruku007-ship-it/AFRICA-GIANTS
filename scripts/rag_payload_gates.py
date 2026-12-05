@@ -385,6 +385,14 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
          'GN 185/2016 reg.9(1): thirty CALENDAR days from recruitment of the first employee, Form WCR-1'),
         ('paye_bands_monthly_2025_26', ('KIASI KINACHOZIDI', 'TZS 20,000 + 20%', 'TZS 68,000 + 25%', 'TZS 128,000 + 30%'), ('Band 2:', '=8%'),
          'the bands are MARGINAL with base amounts (TRA 2025/26 s.4.0; ITA First Schedule para 1(1)); the old "Band 2: ...=8%" form reads as a flat rate'),
+        # 2026-12-06 (founder, statement batch 2 #13 and #15): the Order states no sub-sector count, and item 5(c) groups bars and restaurants with one- and two-star hotels and lodgings.
+        # 2026-12-06 (founder, statement batch 2 #4, R28): the served row carried the penalty of the repealed 1997 VAT Act (fine up to TZS 200,000, 2-12 months); the current offence is Tax Administration Act s.103.
+        ('vat_late_registration_penalty', ('s.103(1)(a)', '50 to 100 currency points', '100 to 200 currency points', 'TZS 20,000'), ('TZS 200,000', '2-12 months'),
+         'the offence of failing to apply for VAT registration is TAA Cap.438 R.E.2023 s.103(1)(a),(2); one currency point is TZS 20,000 after Finance Act 2024 s.97'),
+        ('GN605A_sector_count', ('sekta 16', 'hakina kiwango kimoja'), ('ndogo 46', 'sekta ndogo'),
+         'GN 605A First Schedule lists 16 sectors; the Order does not state a sub-sector count (46 was our count of lettered sub-items, not a figure the Order states)'),
+        ('GN605A_key_sector_rates', ('one- and two-star hotels and lodgings', 'TZS 195,000'), ('Hotel bars/restaurants',),
+         'GN 605A Second Schedule item 5(c) groups bars and restaurants with one- and two-star hotels and lodgings; it is not a rate for bars inside hotels'),
         # 2026-12-05 (R37, advisor review of statement batch 2 item 20): the served row said the withheld amount is remitted on the 20th; Finance Act 2026 s.95 made it within 10 days after the end of the tax period.
         ('vat_withholding_certificate_timing', ('NOT LATER THAN', 'within 10 days after the end of each tax period', 'Finance Act 2026 s.95'), ('20th', 'remitting the withheld amount'),
          'Finance Act 2026 s.95 replaced VAT Act s.71(5): the withheld VAT is paid within ten days after the end of each tax period from 1 July 2026; the 20th is the return deadline and is not stated in this row'),

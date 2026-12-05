@@ -1,6 +1,6 @@
 # Authored questions, batch 1: stratified review sample
 
-536 authored questions for 67 of 67 approved facts (about 8 per fact: formal, everyday, business, rural, Sheng, English-mix, typo, fragment). Written by the project; no model wrote them; none copies a figure, date or 3-word run from its answer (`sw_quality.copies_answer`).
+536 authored questions for 67 of 67 approved facts (about 8 per fact: formal, everyday, business, rural, mtaani (Tanzanian street Swahili), Swahili-English mix, typo, fragment). Written by the project; no model wrote them; none copies a figure, date or 3-word run from its answer (`sw_quality.copies_answer`).
 
 This sample: 8 per register, distinct facts within a register, seeded (17). **Read every row. A bad row means the BATCH is rewritten, not filtered.** Please judge: (1) would a Tanzanian really type this; (2) is the Swahili natural for its register; (3) does the approved statement actually answer it; (4) is the typo/fragment realistic and not nonsense.
 
@@ -162,7 +162,7 @@ Approved statement: Mwajiri analipa michango ya WCF moja kwa moja kwa Mfuko wa W
 
 REVIEW: &nbsp;
 
-**27. [rural] ask=O** `minimum_turnover_tax`
+**27. [rural] ask=O lead=Hapana.** `minimum_turnover_tax`
 > kampuni yetu ya kilimo haijapata faida tangu zamani, tunalipa kodi hiyo ya mauzo?
 Approved statement: Kampuni yenye hasara kwa miaka mitatu mfululizo hulipa AMT ya asilimia 1 ya mauzo ya mwaka wa tatu, tangu Julai 2025. Haitumiki kwa kampuni za kilimo, afya na elimu, wala kampuni za usindikaji chai hadi Juni 2027.
 
@@ -198,98 +198,98 @@ Approved statement: Wakala wa kuzuia VAT (mnunuzi anayehitimu) huwasilisha VAT y
 
 REVIEW: &nbsp;
 
-**33. [sheng] ask=W** `vat_withholding_goods`
-> boss si kila mtu anaweza kunikata VAT ya zuio eh?
+**33. [mtaani] ask=W** `vat_withholding_goods`
+> oya braza, hii VAT ya zuio inakatwa na nani?
 Approved statement: VAT ya zuio inazuiwa tu na wakala wa kuzuia: Wizara ya fedha, taasisi ya Serikali inayobakiza mapato yake, au mtu aliyesajiliwa aliyeteuliwa na Kamishna Mkuu kwa notisi. Kwa bidhaa ni asilimia 3 ya thamani ya mauzo isiyojumuisha VAT, tangu 1 Julai 2025; muuzaji hupokea asilimia 15 iliyobaki ya VAT ya asilimia 18.
 
 REVIEW: &nbsp;
 
-**34. [sheng] ask=O** `permit_class_d_does_not_exist`
-> msee kuna permit ya class D au ni A, B na C tu?
+**34. [mtaani] ask=O** `permit_class_d_does_not_exist`
+> oya mzee, vibali vya kukaa nchini ni makundi mangapi?
 Approved statement: Aina za vibali vya ukazi ni tatu: Class A (mwekezaji), Class B (mgeni aliyeajiriwa) na Class C (watafiti, wajitolea na makundi mengine yanayofanana).
 
 REVIEW: &nbsp;
 
-**35. [sheng] ask=P** `efd_approved_supplier_verification`
-> bro EFD machine nikinunua kwa mtu mtaani TRA wanaizima?
+**35. [mtaani] ask=P lead=Ndiyo.** `efd_approved_supplier_verification`
+> braza, nikinunua EFD kwa mtu wa mtaani TRA wanaizima?
 Approved statement: Ili kujua kama msambazaji wa EFD ameidhinishwa, angalia orodha ya wasambazaji walioidhinishwa kwenye tovuti ya TRA. Nunua mashine kutoka kwa wauzaji walioidhinishwa tu; ukinunua kwa asiyeidhinishwa, TRA inaweza kutoiwasha mashine.
 
 REVIEW: &nbsp;
 
-**36. [sheng] ask=O** `gn487a_msaidizi_definition`
-> msee msaidizi wa mgeni kwenye amri hiyo ni mtu gani?
+**36. [mtaani] ask=O** `gn487a_msaidizi_definition`
+> bana, msaidizi wa mgeni kwenye amri hiyo ni mtu gani?
 Approved statement: Msaidizi chini ya GN 487A ni raia wa Tanzania anayemsaidia mgeni kufanya shughuli yoyote kati ya 15 zilizokatazwa, kwa mfano kwa kukopesha jina, leseni au utambulisho wake; adhabu ni faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3, na msaidizi na mgeni wote wanaadhibiwa.
 
 REVIEW: &nbsp;
 
-**37. [sheng] ask=O** `gn487a_license_lending_is_facilitation`
-> mzee nikimpa mgeni leseni yangu atumie, nakuwa nimekosea nini?
+**37. [mtaani] ask=O lead=Ndiyo.** `gn487a_license_lending_is_facilitation`
+> mwanangu, nikimkopesha mgeni leseni yangu ni kosa?
 Approved statement: Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni.
 
 REVIEW: &nbsp;
 
-**38. [sheng] ask=D** `p45_not_tanzanian`
-> msee staff ameondoka, ile cheti ya kodi nampa ndani ya siku ngapi?
+**38. [mtaani] ask=D** `p45_not_tanzanian`
+> bana, staff ameondoka, ile karatasi ya kodi nampa ndani ya siku ngapi?
 Approved statement: Mfanyakazi anapoacha kazi, mwajiri humpa cheti cha zuio (withholding certificate) ndani ya siku 30 tangu ajira iishe (Sheria ya Kodi ya Mapato).
 
 REVIEW: &nbsp;
 
-**39. [sheng] ask=D** `nssf_employer_registration_deadline`
-> msee nimeajiri staff wa kwanza, NSSF nasajili lini?
+**39. [mtaani] ask=D** `nssf_employer_registration_deadline`
+> mshkaji, nimeajiri staff wa kwanza, NSSF nasajili lini?
 Approved statement: Kila mwajiri anayechangia NSSF anasajiliwa ndani ya mwezi mmoja baada ya kuwa mwajiri mchangiaji.
 
 REVIEW: &nbsp;
 
-**40. [sheng] ask=P** `paye_penalty_rate`
-> boss PAYE ikilala TRA wanachaji ngapi hapo?
+**40. [mtaani] ask=P** `paye_penalty_rate`
+> oya mwanangu, PAYE nikichelewa kulipa TRA wananipiga faini ngapi?
 Approved statement: Ukichelewa kulipa PAYE, adhabu ni asilimia 2.5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi, au currency points 5 kwa mtu binafsi au currency points 15 kwa kampuni, kinachozidi.
 
 REVIEW: &nbsp;
 
-**41. [mix] ask=R** `loss_carryforward_finance_act_2024`
-> how much of my profit can be offset by tax losses after several loss years?
+**41. [mix] ask=R lead=Hapana.** `loss_carryforward_finance_act_2024`
+> tax losses za miaka minne, naweza ku-offset profit yote ya mwaka ujao?
 Approved statement: Baada ya miaka 4 mfululizo ya hasara ya kodi, ni asilimia 60 tu ya mapato ya mwaka wa 5 inayoweza kupunguzwa kwa hasara (Sheria ya Fedha 2024).
 
 REVIEW: &nbsp;
 
 **42. [mix] ask=P lead=Ndiyo.** `gn487a_visa_revocation`
-> is a foreigner's visa revoked if convicted under GN 487A?
+> foreigner akihukumiwa chini ya GN 487A, visa inafutwa?
 Approved statement: Mgeni anayepatikana na hatia chini ya GN 487A hufutiwa visa na kibali cha ukazi, pamoja na faini au kifungo; kufutwa huanza baada ya kupatikana na hatia.
 
 REVIEW: &nbsp;
 
 **43. [mix] ask=O** `brela_business_structures`
-> what legal structures can I register a business under at BRELA?
+> business structures za BRELA ni zipi, kampuni au jina la biashara?
 Approved statement: BRELA husajili biashara katika aina tatu za kisheria: mmiliki mmoja na ushirikiano (kama jina la biashara), na kampuni yenye dhima ndogo (chini ya Sheria ya Makampuni). Uchaguzi hutegemea muundo wa kisheria na dhima unayotaka.
 
 REVIEW: &nbsp;
 
 **44. [mix] ask=O lead=Hapana.** `gn487a_marriage_no_exemption`
-> does marrying a Tanzanian exempt a foreigner from GN 487A?
+> kuoa Mtanzania kunanipa exemption ya GN 487A?
 Approved statement: Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa. Tafuta ushauri wa wakili wa uhamiaji.
 
 REVIEW: &nbsp;
 
 **45. [mix] ask=O** `gn487a_mgeni_cap357_definition`
-> who counts as a non-citizen under GN 487A?
+> who counts kama non-citizen kwenye GN 487A?
 Approved statement: GN 487A hufafanua asiye raia kwa kutumia Sheria ya Uraia wa Tanzania: raia kwa kuzaliwa, kwa ukoo au kwa kujiandikisha hahesabiwi kuwa asiye raia. Hali ya mwenye uraia pacha inahitaji kuthibitishwa na wakili wa uhamiaji.
 
 REVIEW: &nbsp;
 
 **46. [mix] ask=R** `paye_nonresident_flat_rate`
-> what PAYE rate applies to a non-resident employee?
+> non-resident employee PAYE ni flat au ina bands?
 Approved statement: Mfanyakazi asiye mkazi hulipa PAYE kwa kiwango kimoja cha asilimia 15, ambacho ni zuio la mwisho.
 
 REVIEW: &nbsp;
 
 **47. [mix] ask=D** `provisional_tax_instalments`
-> how many instalments of provisional tax are there in a year?
+> provisional tax instalments zinalipwa miezi gani?
 Approved statement: Kodi ya mapato kwa awamu (provisional tax) hulipwa kwa awamu 4: mwishoni mwa mwezi wa 3, 6, 9 na 12 wa mwaka wa mapato.
 
 REVIEW: &nbsp;
 
 **48. [mix] ask=O** `act_section_12`
-> what rules apply to a foreign company doing business in Tanzania?
+> foreign company inayofanya business Tanzania ina wajibu gani kwa Registrar?
 Approved statement: Kampuni za nje zinazofanya biashara Tanzania zinasimamiwa na sehemu ya Sheria ya Makampuni inayohusu kampuni zilizosajiliwa nje ya Tanzania; hii inajumuisha wajibu wa kuwasilisha nyaraka na mizania kwa Msajili na faini za kuchelewa kuwasilisha.
 
 REVIEW: &nbsp;
