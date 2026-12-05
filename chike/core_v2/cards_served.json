@@ -492,6 +492,27 @@
    "requires_scope": []
   },
   {
+   "id": "card_021",
+   "fact_key": "vat_registration_threshold",
+   "text_sw": "Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka AU TZS 100,000,000 kwa miezi 6 (Kanuni za VAT, GN 448Y ya 2023). Mtoa huduma za kitaalamu mwenye leseni au chama cha taaluma anajisajili VAT bila kujali kiasi cha mauzo (Sheria ya VAT).",
+   "authority": "TRA (tra.go.tz)",
+   "churn": "high",
+   "status": "APPROVED",
+   "approved_by": "founder",
+   "approved_date": "2026-12-05",
+   "card_sha256": "abe5338b8e3990b284b165311d71db60d2791c3a0ad729ec621d5a80de9ffd3e",
+   "approved_card_sha256": "abe5338b8e3990b284b165311d71db60d2791c3a0ad729ec621d5a80de9ffd3e",
+   "fact_sha256": "9175eb78189d3cf278f73446c4c31c538d938db2a84f896fe35dce93da316b95",
+   "finance_act_driven": true,
+   "topics": [
+    "vat"
+   ],
+   "ask_types": [
+    "threshold_count"
+   ],
+   "requires_scope": []
+  },
+  {
    "id": "card_022",
    "fact_key": "vat_standard_rate",
    "text_sw": "Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.",

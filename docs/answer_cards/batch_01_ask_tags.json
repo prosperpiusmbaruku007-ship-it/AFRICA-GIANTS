@@ -1,5 +1,5 @@
 {
- "_status": "APPROVED BY THE FOUNDER 2026-12-05 with changes (card_018 = other, rate_amount; requires_scope added for 012/013/016/019; card_011 approved, tags unchanged; card_021 text amended and NOT re-approved, so it does not serve). `topics` = the frame topics a card may serve under (claude's mapping, listed for review). requires_scope term lists are CLAUDE's drafts of the founder's examples: the card serves only if the question contains one (typo-tolerant, chike/core_v2/cards.scope_hit); they are reported with the measurement for the founder's review.",
+ "_status": "APPROVED BY THE FOUNDER 2026-12-05 with changes (card_018 = other, rate_amount; requires_scope added for 012/013/016/019; card_011 approved, tags unchanged; card_021 text amended and re-approved on the new text). `topics` = the frame topics a card may serve under (claude's mapping, listed for review). requires_scope term lists are CLAUDE's drafts of the founder's examples: the card serves only if the question contains one (typo-tolerant, chike/core_v2/cards.scope_hit); they are reported with the measurement for the founder's review.",
  "_ask_types": [
   "rate_amount",
   "deadline_when",
@@ -290,7 +290,7 @@
     "vat"
    ],
    "requires_scope": [],
-   "_note": "Text amended 2026-12-05 (professional service providers); approval voided; serves only after re-approval."
+   "_note": "Text amended 2026-12-05 (professional service providers); the old approval was voided and the NEW text was approved by the founder the same day. The card path is OFF (docs/decisions/2026-12-05_card_path_off_and_gpu_wake_investigation.md), so nothing serves it."
   },
   "card_022": {
    "summary": "VAT standard rate 18% on the mainland; the 16% e-payment rate is not yet operative",

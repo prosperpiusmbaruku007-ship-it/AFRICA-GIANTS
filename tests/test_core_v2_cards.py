@@ -325,10 +325,10 @@ def test_the_shipped_cards_file_is_exactly_what_the_card_tool_exports_today():
 
 def test_every_shipped_card_loads_and_only_approved_cards_ship():
     ld = C.load(C.__file__.replace("cards.py", "cards_served.json"))
-    assert ld["rejected"] == [] and len(ld["cards"]) == 21
+    assert ld["rejected"] == [] and len(ld["cards"]) == 22
     batch = json.load(open(os.path.join(REPO, "docs", "answer_cards", "batch_01.json"), encoding="utf-8"))["cards"]
     assert {c["id"] for c in ld["cards"]} == {c["id"] for c in batch if c["status"] == "APPROVED"}
-    assert "card_011" in {c["id"] for c in ld["cards"]} and "card_021" not in {c["id"] for c in ld["cards"]}, "card_011 approved 2026-12-05; card_021's approval is voided until re-approved"
+    assert {"card_011", "card_021"} <= {c["id"] for c in ld["cards"]}, "card_011 and the amended card_021 were approved 2026-12-05"
     for c in ld["cards"]:
         assert C.sha(c["text_sw"]) == c["card_sha256"] and "?" not in c["text_sw"]
         assert C.compose(c).endswith("Thibitisha na " + c["authority"] + ".")
@@ -337,7 +337,7 @@ def test_every_shipped_card_loads_and_only_approved_cards_ship():
 def test_the_finance_act_driven_cards_are_flagged_and_the_others_are_not():
     ld = C.load(C.__file__.replace("cards.py", "cards_served.json"))
     flagged = {c["id"] for c in ld["cards"] if c["finance_act_driven"]}
-    assert flagged == {"card_001", "card_002", "card_004", "card_005", "card_006", "card_020", "card_022"}      # card_021 is not served until re-approved
+    assert flagged == {"card_001", "card_002", "card_004", "card_005", "card_006", "card_020", "card_021", "card_022"}
 
 
 # ---- 6: the handler switch ----

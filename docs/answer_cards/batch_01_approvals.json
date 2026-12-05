@@ -145,5 +145,12 @@
   "card_sha256": "ba73d42444aeb5eb5fc86bc308a13861fb57fd39b9ba9be6c1ad7bcb8bfd989e",
   "fact_sha256": "c715eccfcf4146a31bc96093e2dd4fc1f05dd731e70f2aad397346c4e626a9fb",
   "note": "approved by the founder 2026-12-05 (deadline from GN 185/2016 reg 13(3); tags rate_amount, who_pays, deadline_when)"
+ },
+ "card_021": {
+  "by": "founder",
+  "date": "2026-12-05",
+  "card_sha256": "abe5338b8e3990b284b165311d71db60d2791c3a0ad729ec621d5a80de9ffd3e",
+  "fact_sha256": "9175eb78189d3cf278f73446c4c31c538d938db2a84f896fe35dce93da316b95",
+  "note": "new text (professional service providers sentence added) approved by the founder 2026-12-05"
  }
 }

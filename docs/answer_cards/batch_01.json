@@ -409,15 +409,18 @@
    "authority": "TRA (tra.go.tz)",
    "text_sw": "Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka AU TZS 100,000,000 kwa miezi 6 (Kanuni za VAT, GN 448Y ya 2023). Mtoa huduma za kitaalamu mwenye leseni au chama cha taaluma anajisajili VAT bila kujali kiasi cha mauzo (Sheria ya VAT).",
    "churn": "high",
-   "status": "DRAFT",
-   "approved_by": null,
-   "approved_date": null,
+   "status": "APPROVED",
+   "approved_by": "founder",
+   "approved_date": "2026-12-05",
    "effective_date": "2023-07-01",
    "primary_source": "Government Notice No. 448Y of 2023 (The Value Added Tax (General) (Amendment) Regulations, 2023), s.4, amending Regulation 14 of the VAT (General) Regulations 2015 (GN 225/2015), made under VAT Act Cap.148 s.94/s.28(4)",
    "verified_by": "Direct read of GN 448Y/2023 (tra.go.tz) and the original GN 225/2015 Reg.14 (tanzlii.org), 2026-08-31. GN 448Y s.4: \"deleting the phrase 'one hundred million shillings' and substituting for it the phrase 'two hundred million shillings'\" -- confirmed against Reg.14's original 2015 text (100M). Commencement clause: \"deemed to have come into operation on the 1st day of July, 2023.\" Two other candidate amending GNs from the same period (GN 714/2021, GN 352K/2025) were read and ruled out -- neither touches Reg.14. | R28 2026-12-04 (founder, 'every Finance-Act-driven card against Finance Act 2026'): UNCHANGED by Finance Act 2026 as far as the Act goes: the threshold is prescribed under VAT Act s.28(4) by regulation, and Part XXVI amends only ss.5, 6, 11, 51 and 71, not s.28; Finance Act 2025 does not amend s.28 either. A 2026 Government Notice amending regulation 14 was NOT searched for. Source: Finance Act 2026 (No. 2 of 2026; s.2: in operation on 1 July 2026; tra.go.tz/images/uploads/acts/THE_FINANCE_ACT,_2026.pdf, cached), Part XXVI. | TRA public notices checked 2026-12-04 by the founder (web search, list current to 2 December 2026): no notice activating the 16% rate (the latest is still the 2 September 2025 notice that it 'awaits further notice') and no notice changing the VAT registration threshold (TZS 200M / 12 months or TZS 100M / 6 months confirmed by 2026/27 sources). The only 2026 VAT notice (6 August 2026) concerns international transport zero-rating and affects neither card_021 nor card_022. Both cards stand.",
    "fact_status": "CONFIRMED -- re-sourced 2026-08-31 (see correction_note on vat_threshold_200m_july2024_increase)",
    "fact_sha256": "9175eb78189d3cf278f73446c4c31c538d938db2a84f896fe35dce93da316b95",
-   "card_sha256": "abe5338b8e3990b284b165311d71db60d2791c3a0ad729ec621d5a80de9ffd3e"
+   "card_sha256": "abe5338b8e3990b284b165311d71db60d2791c3a0ad729ec621d5a80de9ffd3e",
+   "approved_card_sha256": "abe5338b8e3990b284b165311d71db60d2791c3a0ad729ec621d5a80de9ffd3e",
+   "approved_fact_sha256": "9175eb78189d3cf278f73446c4c31c538d938db2a84f896fe35dce93da316b95",
+   "approval_note": "new text (professional service providers sentence added) approved by the founder 2026-12-05"
   },
   {
    "id": "card_022",

@@ -1,4 +1,4 @@
-# ANSWER CARDS: BATCH 01 (21 approved by the founder, 1 draft)
+# ANSWER CARDS: BATCH 01 (22 approved by the founder, 0 draft)
 
 **Nothing here is served.** A card is served only after the founder's approval is recorded, and then only model-free, and nothing reads this folder yet. Each card was drafted from its fact's text alone and passed the mechanical checks (`python scripts/answer_cards.py check 01`).
 Each card is shown with the fact it is pinned to (`fact_sha256` = sha256 of the fact text + correct_value + primary_source): if the fact changes, the card is STALE and is never served until re-approved. An approval is pinned to the card text AND the fact.
@@ -531,7 +531,7 @@ correct_value: `apply within 15 days of commencing the activity that makes you p
 
 ---
 
-## card_021 — `vat_registration_threshold` — register: business_market — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED** — DRAFT: awaiting approval
+## card_021 — `vat_registration_threshold` — register: business_market — churn: **high** — **R28 CURRENT-VERSION CHECK REQUIRED** — **APPROVED by founder, 2026-12-05**
 
 **CARD (what a participant would read, before the authority line):**
 
@@ -555,10 +555,6 @@ Authority line appended deterministically: *Thibitisha na TRA (tra.go.tz).*
 correct_value: `TZS 200M/year or TZS 100M/6 months`
 
 **Note for the reviewer:** AMENDED 2026-12-05 (founder: incomplete for professional service providers): one sentence added from locked fact vat_registration_who_must (CONFIRMED, direct read of the VAT Act Cap.148 R.E.2023 s.29(1) on 2026-11-13; FA2025 s.126 amends s.29 only by adding extension subsections): a licensed professional service provider registers regardless of turnover. The card stays pinned to vat_registration_threshold (its figures); the added sentence has no figure and its source is the other fact. The approval is VOIDED (batch_01_voided.json): RE-APPROVAL NEEDED, and it does not serve until then. Earlier note: Approved (founder 2026-12-04): citing GN 448Y is correct. R2 is AMENDED to 'the instrument that sets the figure (Act or GN, with year)'. HIGH CHURN. TRA public notices checked 2026-12-04 by the founder (web search, list current to 2 December 2026): no notice activating the 16% rate (the latest is still the 2 September 2025 notice that it 'awaits further notice') and no notice changing the VAT registration threshold (TZS 200M / 12 months or TZS 100M / 6 months confirmed by 2026/27 sources). The only 2026 VAT notice (6 August 2026) concerns international transport zero-rating and affects neither card_021 nor card_022. Both cards stand.
-
-APPROVED: 
-CHANGES: 
-REJECT: 
 
 ---
 
