@@ -1,5 +1,13 @@
 # Africa Giants — Project Progress
 
+## 2026-12-05 -- RESUME CHECKS: PUSHED 0a20758 (NOT DEPLOYED); COST FIXES VERIFIED; COLD-TO-WARM MEASURED; TIN ROW 197 RANK 1.
+
+- **Pushed** 979d85a, 95e27da, 0a20758 (hook in full, exit 0). Production is `7741ced` on inference and whatsapp (`/health`); 0a20758 (the `ask_type` frame change) is deliberately NOT deployed.
+- **Cost fixes verified in code and live:** scaledown_window=150 on `CoreQwen` and `ChikeModel`; pre-warm cap 4/hour clamped at 4, skip rules (duplicate, non-answer branch, TUMA, menu reply, small talk, opt-out); live `/health` prewarm `{enabled, per_hour 4}`, daily canary `path: cpu_health`; no `chike-core-dev` app or directory; R46 in CLAUDE.md.
+- **Cold-to-warm (`eval/results/cold_warm_gpu_2026_12_04.json`):** cold question 211.9 s, warm 12.9 s; GPU-minutes 12.2-12.6 total (inference 6.4-6.6 as an upper bound, core 5.8-6.0). **Idle tail after the last answer: ~163-172 s inference, ~192-201 s core, i.e. ~3.2-3.3 min, not ~2.5** (window 150 s plus shutdown). Estimate was ~9 GPU-min; measured ~12.4.
+- **TIN row 197 (`eval/results/tin_row197_rank_2026_12_05.json`, CPU, local e5, served index):** "Nitapataje TIN?" rank 1 (0.847); "nimeajiriwa, nahitaji TIN lini?" rank 1 (0.833). Retrieval is not the lever for these.
+- **WCF base:** the served `wcf_base` statement and locked fact `wcf_contribution_base` already say monthly (1d761f7); no served index row carries the annual wording.
+
 ## 2026-12-04 (night) -- GPU COST CONTROLS SHIPPED; COVERS-GATE bad_shape WAS FAILING OPEN; W.C.F AUTHORITY FIX; SUITE v2 live2_05.
 
 - **Covers gate (founder's note, recorded as the finding):** `bad_shape` was failing **OPEN**: on 18 of 62 fact turns the judge's repeated-index reply was rejected, `selection.run` returned a fallback, the pipeline ignored it, and v1's answer shipped
