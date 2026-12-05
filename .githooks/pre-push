@@ -32,6 +32,9 @@ REPO="$(git rev-parse --show-toplevel)"
 LOG_DIR="$REPO/.git/prepush"
 mkdir -p "$LOG_DIR"
 
+# Memory pre-flight (PC_HEALTH.md): warns only, always exits 0.
+python "$REPO/scripts/preflight_ram.py" || true
+
 # --- what is actually being pushed --------------------------------------------------------
 # THE SCAN USED TO BE VACUOUS (found 2026-08-24, one day after this hook shipped). It called
 # scan_for_keys.py with no argument, which scans `git diff --cached` -- and at push time NOTHING

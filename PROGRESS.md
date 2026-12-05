@@ -1,5 +1,11 @@
 # Africa Giants — Project Progress
 
+## 2026-12-05 (resume after crash) -- STATE VERIFIED, PUSHED (4bfbeac); PC HEALTH DIAGNOSED. NOT TRAINED, NOT DEPLOYED.
+
+- **On resume:** items 1-2 and the teacher script fixes were already committed; three commits (b1d10b7, 21bf527, 60d90cd) were local-only. The first push was blocked by the hook: `scripts/qwen17/answer_statements.py:176` had two literal backspace characters in place of `` (R39), so its year pattern matched nothing. Fixed (real word boundary), full suite green (6988 passed, 7m39s), pushed at 4bfbeac.
+- **PC health:** see `PC_HEALTH.md`. Likely causes: 8 GB RAM exhausted (102 low-memory events, 68 today) and power instability (5 unexpected reboots with no bugcheck code, worn battery). Added `scripts/preflight_ram.py` (warn-only) to the pre-push hook.
+- **Not done this turn:** teacher lexicon/answer-copy filters and must-reject tests (item 3), authored question batch 1 (item 4), the deploy-window proposal (item 1; no GPU spend). Fact gate: approved statements 66/224, unchanged.
+
 ## 2026-12-05 (resume session, part 2) -- R15 FOUR-ROW REGEN LANDED (NOT DEPLOYED); 66/224 STATEMENTS APPROVED; ROW 80 (VAT WITHHOLDING CERTIFICATE) FIXED IN THE FACT, WAITING ON A REGEN. NOT TRAINED, NOT DEPLOYED.
 
 - **Regen landed (Kaggle run of 458b2c9, advisor-verified PASS):** fetched files equal `build_fact_texts()` row for row (224); only rows 31, 39, 45, 64 differ from the previously served index, in text AND embeddings. Dual-committed (`chike-inference/`, `kaggle/`), freshness test back to FRESH (37th flip), four `_pending_fact_text_r15` fields removed, `EXPECTED_SERVED_SHA256` bumped, four rows pinned in `check_facts_index_sync.PINNED`. `eval/results/regen_landing_verification_2026_12_05.json`. The Kaggle log has no head line in the uploaded files, so "verify the head line from the uploaded files" is not possible from the artifacts; the text equality against the local build is the check.
