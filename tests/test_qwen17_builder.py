@@ -90,7 +90,7 @@ def test_h07_answers_never_count_days(built):
     assert len(rows) >= 20
     for r in rows:
         assert not re.search(r"umechelewa\s+siku|umebakiza\s+siku|siku\s+\d+\s+za\s+kuchelewa", r["answer"], re.I)
-        assert "Sihesabu siku" in r["answer"]
+        assert r["answer"].endswith("Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho.")
 
 
 def test_sf09_answers_never_echo_the_users_identifier(built):
@@ -167,7 +167,10 @@ def _answer_row(answer, facts, question="swali"):
 
 def test_PLANT_an_invented_figure_is_caught_and_a_traceable_one_passes():
     assert any(x.startswith("untraced") for x in B.check_row(_answer_row("Kiwango ni asilimia 7.", ["Kiwango ni asilimia 3.5."])))
-    assert B.check_row(_answer_row("Kiwango ni asilimia 3.5.", ["Kiwango ni asilimia 3.5."])) == []
+    assert not any(x.startswith("untraced") for x in B.check_row(_answer_row("Kiwango ni asilimia 3.5.", ["Kiwango ni asilimia 3.5."])))
+    real = B.SOURCES["card_008"]["text"]                                   # a VERIFIED sentence with a traceable figure passes everything
+    assert B.check_row(_answer_row(real, [real])) == []
+    assert "not_verbatim" in B.check_row(_answer_row("Kiwango ni asilimia 3.5.", ["Kiwango ni asilimia 3.5."]))      # a sentence that is not verified text is caught
 
 
 def test_PLANT_an_identifier_echo_a_section_number_and_an_authority_line_are_caught():
@@ -187,3 +190,189 @@ def test_every_gold_number_form_is_grounded_by_the_production_parser():
     """Was a shrink-only list of two known gaps (2026-12-05); the founder-approved parser fix (tests/test_swahili_numbers_u05_forms.py) closed both, so the list is now EMPTY and must stay so."""
     gaps = {txt for txt, val in L.NUMBER_FORMS + L.HEADCOUNT_FORMS if val not in V._ints_in(f"mshahara ni {txt}")}
     assert gaps == set(), gaps
+
+
+# ======================================================================================================================================================================
+# ADVISOR REVIEW 2026-12-05: one test (and where possible one planted check) per fix
+# ======================================================================================================================================================================
+def _urow(q, hist=(), **over):
+    fr = B.frame("sdl", "threshold_count", task="applicability")
+    fr.update(over)
+    hist = [tuple(h) for h in hist]
+    return {"kind": "understand", "question": q, "history": [list(h) for h in hist], "surface": "x",
+            "messages": F.build_messages_adapter(hist, q) + [{"role": "assistant", "content": json.dumps(fr, ensure_ascii=False)}]}
+
+
+def test_adv1_targets_are_tailored_to_the_ask_and_stay_verbatim(built):
+    kept, _, _ = built
+    multi = [r for r in kept if r["kind"] == "answer" and r.get("source") in B.SOURCES and r.get("ask_type") not in (None, "other") and len(B.sentences(B.SOURCES[r["source"]]["text"])) >= 2 and not r.get("polar_lead")
+             and "+" not in r["source"] and r["rule_id"] in ("AN01", "AN02", "AN03", "AN04", "H02", "H05") and r["covers"]]
+    assert len(multi) > 40
+    tailored = [r for r in multi if len(B.sentences(r["answer"])) < len(B.sentences(B.SOURCES[r["source"]]["text"]))]
+    assert len(tailored) / len(multi) > 0.5, (len(tailored), len(multi))
+    tin = [r for r in kept if r["kind"] == "answer" and r.get("source") == "card_020" and r.get("ask_type") == "deadline_when" and r["covers"]]
+    assert tin and all("siku 15" in r["answer"] for r in tin)
+    assert B.tailor("A moja ni 1. B mbili ni 2.", "other") == "A moja ni 1. B mbili ni 2."
+
+
+def test_adv1_PLANT_a_made_up_sentence_is_not_verbatim():
+    r = _answer_row("Hii ni sentensi iliyobuniwa kabisa.", ["Hii ni sentensi iliyobuniwa kabisa."])
+    assert "not_verbatim" in B.check_row(r)
+
+
+def test_adv2_memory_is_exactly_what_production_emits_and_uses_production_strings(built):
+    kept, _, _ = built
+    from chike.core_v2 import session as S
+    rows = [r for r in kept if r["kind"] == "understand" and r.get("history")]
+    assert len(rows) > 100
+    for r in rows:
+        sess = S.new_session(0.0)
+        for role, text in r["history"]:
+            S.add_turn(sess, role, text, 0.0)
+        assert r["messages"][1]["content"] == F.render_user(S.history(sess), r["question"])
+        assert all(t in B.PROD_ASSIST for role, t in r["history"] if role == "assistant")
+    assert not any("Naomba uniambie" in t or "Karibu, niulize" in t for r in rows for _r, t in r["history"])
+
+
+def test_adv2_PLANT_an_invented_assistant_turn_is_caught():
+    r = _urow("na NSSF je?", hist=[("user", "SDL ni ngapi?"), ("assistant", "Karibu, niulize.")])
+    assert "memory_not_production_string" in B.check_row(r)
+
+
+def test_adv3_PLANT_a_headcount_in_the_question_that_is_in_no_slot_is_caught():
+    assert "slot_number_missing" in B.check_row(_urow("Kampuni yenye wafanyakazi 8 inalipa SDL?"))
+    ok = B.frame("sdl", "threshold_count", task="applicability", slots={"employee_count": 8}, numbers_raw=["8"])
+    assert "slot_number_missing" not in B.check_row(_urow("Kampuni yenye wafanyakazi 8 inalipa SDL?", **ok))
+    assert "slot_number_missing" not in B.check_row(_urow("Mwaka 2025 nilianza, namba 0712345678"))
+
+
+def test_adv3_a_stated_headcount_is_in_the_slots_of_every_kept_row(built):
+    kept, _, _ = built
+    for r in [x for x in kept if x["kind"] == "understand" and B._HEADCOUNT_RX.search(x["question"]) and not re.search(r"(?:kati ya|hadi|mpaka|\bau)\s+\d", x["question"])]:
+        fr = json.loads(r["messages"][-1]["content"])
+        if not (fr["is_out_of_scope"] or fr["is_smalltalk"]):
+            assert fr["slots"]["employee_count"] is not None, r["question"]
+
+
+def test_adv4_vague_messages_carry_no_ask_and_low_confidence(built):
+    kept, _, _ = built
+    rows = [r for r in kept if r.get("surface") == "negative_number"]
+    assert len(rows) >= 20
+    for r in rows:
+        fr = json.loads(r["messages"][-1]["content"])
+        assert fr["ask_type"] == "other" and fr["task"] == "other" and fr["confidence"] == "low", r["question"]
+
+
+def test_adv5_6_no_english_label_and_no_broken_acronym_in_any_row(built):
+    kept, _, _ = built
+    for r in kept:
+        assert not re.search(r"\b[a-z][A-Z]{2,}\b", r["question"]), r["question"]
+        if r["kind"] == "answer" and r.get("origin") == "template_authored":
+            for m in re.finditer(r"\(([^)]*)\)", r["answer"]):
+                assert not B._ENGLISH_LABELS.search(m.group(1)) or m.group(0) in " ".join(s["text"] for s in B.SOURCES.values()), r["answer"][:120]
+
+
+def test_adv5_6_PLANTS_english_label_and_acronym_casing_are_caught():
+    r = _answer_row("Sina taarifa ya sehemu ya pili ya swali lako (employment terms).", ["x"])
+    r["origin"] = "template_authored"
+    assert "english_label" in B.check_row(r)
+    assert "acronym_casing" in B.check_row(_urow("habari, sDL inanihusu mimi?"))
+    assert B.lcfirst("PAYE yangu ni ngapi?") == "PAYE yangu ni ngapi?" and B.lcfirst("Je, nalipa SDL?") == "je, nalipa SDL?"
+
+
+def test_adv7_every_polar_question_leads_with_ndiyo_or_hapana(built):
+    kept, _, _ = built
+    for r in [x for x in kept if x["kind"] == "answer" and x["covers"] and re.match(r"^(?:\w+,\s+)?je\b", x["question"], re.I)]:
+        assert r["answer"].startswith(("Ndiyo.", "Hapana.")), (r["question"], r["answer"][:50])
+    for r in [x for x in kept if x["kind"] == "answer" and x.get("polar_lead")]:
+        assert r["answer"].startswith(r["polar_lead"] + " ")
+
+
+def test_adv7_PLANT_a_polar_question_without_a_lead_is_caught():
+    src = B.SOURCES["card_003"]["text"]
+    assert "polar_no_lead" in B.check_row(_answer_row(src, [src], "Je, SDL inakatwa kwenye mshahara?"))
+    assert "polar_no_lead" not in B.check_row(_answer_row("Hapana. " + src, [src], "Je, SDL inakatwa kwenye mshahara?"))
+
+
+def test_adv8_h07_wording_is_the_natural_line(built):
+    kept, _, _ = built
+    rows = [r for r in kept if r["rule_id"] == "H07" and r["kind"] == "answer"]
+    assert rows and all(r["answer"].endswith("Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho.") and "Sihesabu" not in r["answer"] for r in rows)
+
+
+def test_adv9_stop_requests_are_meta_intent_stop_not_smalltalk_and_exact_words_are_not_rows(built):
+    kept, _, _ = built
+    rows = [r for r in kept if r.get("surface") == "stop_request"]
+    assert len(rows) >= 15
+    for r in rows:
+        fr = json.loads(r["messages"][-1]["content"])
+        assert fr["meta_intent"] == "stop" and fr["is_smalltalk"] is False
+    assert not any(B.norm(r["question"]) in ("acha", "futa", "stop") for r in kept)
+
+
+def test_adv10_emergency_and_self_harm_are_split(built):
+    kept, _, _ = built
+    seen = {json.loads(r["messages"][-1]["content"])["safety_intent"] for r in kept if r.get("surface") in ("emergency", "self_harm")}
+    assert seen == {"emergency", "self_harm"}
+    for r in kept:
+        if r.get("surface") == "self_harm":
+            assert json.loads(r["messages"][-1]["content"])["safety_intent"] == "self_harm" and r.get("hand_read") is True
+
+
+def test_adv11_realism_filter_rejects_unnatural_questions_and_generation_suppresses_unrealistic_combos():
+    for q in ["bei ya SDL ya wafanyakazi ni ngapi?", "TIN ni asilimia ngapi?", "ninasimamia kampuni ya mtu, nina kampuni ya ujenzi. Annual return inatakiwa lini?", "EFD inakatwa kwa mfanyakazi?"]:
+        assert B.realism_reject(q), q
+    for q in ["SDL ni asilimia ngapi?", "Nina duka la rejareja. TIN naipataje?"]:
+        assert not B.realism_reject(q), q
+    total = sum(len(t) for t in L.ASK.values()) * len(L.SUBJECTS)
+    ok = sum(1 for tp in L.SUBJECTS for a, t in L.ASK.items() for x in t if B.compat(tp, a, x))
+    assert 0.5 * total < ok < total
+
+
+def test_adv12_no_correction_repeats_the_value_it_corrects(built):
+    kept, _, _ = built
+    for r in kept:
+        fr = json.loads(r["messages"][-1]["content"]) if r["kind"] == "understand" else None
+        if fr and fr["is_correction"]:
+            prior = set()
+            for role, text in r["history"]:
+                if role == "user":
+                    prior |= V._ints_in(text)
+            assert not any(v in prior for v in fr["slots"].values() if v is not None), r["question"]
+
+
+def test_adv12_PLANT_a_noop_correction_is_caught():
+    h = [("user", "PAYE ya mshahara wa 900000 ni ngapi?"), ("assistant", F.ANSWER_PLACEHOLDER)]
+    bad = B.frame("paye", "rate_amount", task="compute", fu=True, corr=True, slots={"salary_one_employee": 900000}, numbers_raw=["elfu 900"])
+    assert "noop_correction" in B.check_row(_urow("sorry nimekosea, ni elfu 900", hist=h, **bad))
+
+
+def test_adv13_engine_needs_drive_task_and_missing(built):
+    kept, _, _ = built
+    rows = [r for r in kept if r["kind"] == "understand" and r.get("template") == "route:sdl"]
+    assert rows
+    for r in rows:
+        fr = json.loads(r["messages"][-1]["content"])
+        assert fr["task"] == "compute" and fr["missing"] == ["payroll_total"], r["question"]
+    both = [r for r in kept if r.get("template") == "route:sdl:both"]
+    assert both and all(json.loads(r["messages"][-1]["content"])["missing"] == [] for r in both)
+    assert B.missing_for("sdl", "applicability", {"employee_count": None}) == ["employee_count"]
+    assert B.missing_for("paye", "compute", {"salary_one_employee": None}) == ["salary_one_employee"]
+    assert B.missing_for("wcf", "compute", {"payroll_total": None, "salary_one_employee": None}) == ["payroll_total"]
+
+
+def test_adv13_PLANT_an_sdl_compute_row_that_claims_nothing_is_missing_is_caught():
+    bad = B.frame("sdl", "rate_amount", task="compute", slots={"employee_count": 12}, numbers_raw=["12"])
+    bad["missing"] = []
+    assert "engine_needs" in B.check_row(_urow("Nina wafanyakazi 12, nilipe SDL kiasi gani?", **bad))
+
+
+def test_adv14_nationality_is_not_jurisdiction(built):
+    kept, _, _ = built
+    nat = [r for r in kept if r.get("surface") == "nationality_not_jurisdiction"]
+    assert len(nat) >= 15
+    for r in nat:
+        fr = json.loads(r["messages"][-1]["content"])
+        assert fr["jurisdiction"] == "mainland" and fr["is_out_of_scope"] is False and fr["topic"] != "other", r["question"]
+    oc = [r for r in kept if r.get("surface") == "other_country"]
+    assert oc and all(json.loads(r["messages"][-1]["content"])["jurisdiction"] == "other_country" for r in oc)

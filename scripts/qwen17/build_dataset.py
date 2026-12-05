@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # NOTE (R40): no import-time environment change. The builder uses SYSTEM_V2 / SCHEMA_V2 / build_messages_adapter directly, none of which read the flag.
 import lexicon as L  # noqa: E402
 import topics as T  # noqa: E402
-from chike.core_v2 import cards as CARDS, checker, frame as F, phrase as PH  # noqa: E402
+from chike.core_v2 import cards as CARDS, checker, frame as F, phrase as PH, validate as V  # noqa: E402
 from chike.rules_engine import fixed_statements as FS  # noqa: E402
 import precompute_rag_embeddings as P  # noqa: E402
 
@@ -175,12 +175,17 @@ def frame(topic, ask="other", **kw):
     task = kw.pop("task", L.ASK_TO_TASK.get(ask, "other"))
     fl = dict(fu=kw.pop("fu", False), corr=kw.pop("corr", False), st=kw.pop("st", False), oos=kw.pop("oos", False), multi=kw.pop("multi", ()), conf=kw.pop("conf", "high"), meta=kw.pop("meta", "none"))
     fr = F._f(topic, task, F._slots(**slots), (), ask=ask, **fl)
-    if topic in ("sdl", "paye") and task in ("compute", "applicability"):
-        fr["missing"] = F.derived_missing(fr)
+    fr["missing"] = missing_for(topic, task, {k: v for k, v in fr["slots"].items()})
     return F._v2_frame(fr, **kw)
 
 
 def add_understand(rule, rules, cat, history, text, fr, **attrs):
+    m = _HEADCOUNT_RX.search(text)
+    if m and fr["slots"].get("employee_count") is None and not fr["is_out_of_scope"] and not fr["is_smalltalk"] and not re.search(r"(?:kati ya|hadi|mpaka|au)\s+\d", text):        # a stated headcount is a slot (advisor 3)
+        fr = dict(fr)
+        fr["slots"] = dict(fr["slots"], employee_count=int(m.group(1) or m.group(2)))
+        fr["numbers_raw"] = list(fr["numbers_raw"]) + [m.group(1) or m.group(2)]
+        fr["missing"] = missing_for(fr["topic"], fr["task"], fr["slots"])
     msgs = F.build_messages_adapter(history, text) + [{"role": "assistant", "content": json.dumps(fr, ensure_ascii=False)}]
     ROWS.append({"rule_id": rule, "rule_ids": sorted(set([rule] + list(rules))), "category": cat, "kind": "understand", "messages": msgs, "question": text, "topic": fr["topic"], "ask_type": fr["ask_type"],
                  "jurisdiction": fr["jurisdiction"], "history_len": len(history), "history": [list(x) for x in history], "origin": attrs.pop("origin", "seed"), **attrs})
@@ -226,182 +231,318 @@ def reg_of(i):
     return REG[i % 3] if i % 5 else "business_market"
 
 
+# ------------------------------------------------------------------ v2 helpers (advisor review 2026-12-05)
+from chike import clarification as C  # noqa: E402
+from chike.core_v2 import policy as POL, session as S  # noqa: E402
+
+SW_TOPIC = {"sdl": "SDL", "paye": "PAYE", "nssf": "NSSF", "wcf": "WCF", "vat": "VAT", "efd": "EFD", "minimum_wage": "mshahara wa chini", "employment_terms": "masharti ya ajira",
+            "company_registration": "usajili wa kampuni", "tax_administration": "utawala wa kodi", "income_tax": "kodi ya mapato", "withholding_tax": "zuio la kodi",
+            "business_licence_levies": "leseni na ushuru wa halmashauri", "non_citizen_rules": "sheria kwa wasio raia", "osha": "OSHA", "trademarks_ip": "alama za biashara", "other": "jambo hilo"}
+_ENGLISH_LABELS = re.compile(r"\b(employment|registration|income|withholding|licence|license|citizen|administration|levies|terms|rules|company|trademarks?)\b|[a-z]+_[a-z]+", re.I)
+
+# polar seeds: the lead the TARGET must start with (spec AN08). Authored per seed, and must match the verified text.
+SEEDS["card_005"][0] = ("Je, kuna punguzo la kibinafsi (personal relief) tofauti kwenye PAYE?", "threshold_count", "personal relief")
+SEED_LEAD = {("card_002", 0): "Hapana.", ("card_003", 0): "Hapana.", ("card_005", 0): "Hapana.", ("card_005", 1): "Ndiyo.", ("card_021", 1): "Ndiyo.", ("st:vat_medicines", 0): "Hapana.",
+             ("st:vat_medical_services", 0): "Hapana.", ("st:vat_professional_services", 0): "Ndiyo.", ("st:paye_base", 0): "Hapana."}
+
+
+def seeds_of(sid):
+    return [{"q": q, "ask": ask, "qual": qual, "lead": SEED_LEAD.get((sid, i)), "i": i} for i, (q, ask, qual) in enumerate(SEEDS.get(sid, []))]
+
+
+def lcfirst(s):
+    head = s.split(" ")[0]
+    return s if (re.match(r"[A-Z]{2,}", head) or re.match(r"[A-Z]\.[A-Z]", head)) else s[:1].lower() + s[1:]
+
+
+_SENT = re.compile(r"(?<=[.!?])\s+")
+CUES = {"rate_amount": r"asilimia|TZS|%|kiwango", "deadline_when": r"ndani ya|ifikapo|tarehe|\bsiku\b|\blini\b|kabla ya|mwishoni|miezi", "who_pays": r"analipa|inalipwa na|haikatwi|hukatwa|mwajiri peke|halipi|sehemu ya mwajiri|sehemu ya mfanyakazi",
+        "penalty": r"adhabu|faini|riba|kifungo", "threshold_count": r"wafanyakazi|angalau|kuanzia|kizingiti|\bsiku\b|miezi|TZS", "how_process": r"fomu|omba|wasilisha|kujisajili|IDRAS|usajili|ndani ya"}
+
+
+def sentences(text):
+    return [x for x in _SENT.split(text.strip()) if x]
+
+
+def tailor(text, ask, polar=False):
+    """THE TARGET ANSWERS THE ASK (advisor 1): the sentence(s) of the verified text that answer the question's ask_type, verbatim. A polar question gets the first (core) sentence after its Ndiyo/Hapana lead. A general
+    ask ('other') or a text with no cue match gets the whole statement. Every sentence is a sentence of the verified text, so traceability is unchanged."""
+    sents = sentences(text)
+    if len(sents) <= 1:
+        return text
+    if polar:
+        return sents[0]
+    rx = CUES.get(ask)
+    if not rx:
+        return text
+    scores = [len(re.findall(rx, x, re.I)) for x in sents]
+    if max(scores) == 0:
+        return text
+    i = scores.index(max(scores))
+    out = [sents[i]]
+    if len(sents[i]) < 55 and i + 1 < len(sents):
+        out.append(sents[i + 1])
+    return " ".join(out)
+
+
+def target_for(sid, ask, lead=None):
+    t = tailor(SOURCES[sid]["text"], ask, polar=bool(lead))
+    return (lead + " " + t) if lead else t
+
+
+# engine needs (what production's engines actually take): compute_sdl(gross_monthly_payroll, employee_count); sdl_applies(employee_count); compute_paye(monthly_salary); compute_nssf(gross payroll); compute_wcf(gross payroll)
+def missing_for(topic, task, slots):
+    have = {k for k, v in slots.items() if v is not None}
+    if topic == "sdl" and task == "applicability":
+        need = ["employee_count"]
+    elif topic == "sdl" and task == "compute":
+        need = ["payroll_total", "employee_count"]
+    elif topic == "paye" and task in ("compute", "applicability"):
+        need = ["salary_one_employee"]
+    elif topic in ("nssf", "wcf") and task == "compute":
+        return [] if have & {"salary_one_employee", "payroll_total"} else ["payroll_total"]
+    else:
+        return []
+    return [k for k in need if k not in have]
+
+
+PROD_ASSIST = {F.ANSWER_PLACEHOLDER, C.applicability_clarification("sdl"), C.PAYE_SALARY_ASK, C.PAYE_PER_EMPLOYEE, C.V2_NOT_UNDERSTOOD, C.V2_TOPIC_CLARIFY, C.V2_PRIVACY, C.V2_REPAIR} | set(C.V2_SMALLTALK.values())
+for _t in ("nssf", "paye", "sdl", "wcf"):
+    _m = POL.menu_decision(f"na {_t.upper()} je?", has_context=False)
+    if _m:
+        PROD_ASSIST.add(_m["reply"])
+
+_REAL_BAD = [re.compile(p, re.I) for p in (r"\bbei ya (?:SDL|PAYE|NSSF|WCF|VAT|EFD|TIN|OSHA)\b", r"\b(?:TIN|OSHA|COSOTA|BRELA|EFD)\b[^?]{0,30} ni asilimia ngapi", r"nalipa kiasi gani kwa (?:TIN|OSHA|EFD|BRELA|COSOTA)",
+                                      r"ninasimamia kampuni ya mtu, nina", r"\b(?:TIN|EFD|OSHA|BRELA)\b[^?]{0,25}inakatwa", r"mimi mwajiri ndiye nalipa (?:TIN|EFD|OSHA|BRELA)")]
+
+
+def realism_reject(q):
+    """A question a real person would not ask (advisor 11): price of a levy, a rate for an ID number, an owner who is also 'managing someone else's company', a deduction on a registration. Counted and reported."""
+    return any(p.search(q) for p in _REAL_BAD)
+
+
+ASK_TOPICS = {
+    "rate_amount": {"sdl", "paye", "nssf", "wcf", "vat", "minimum_wage", "income_tax", "withholding_tax", "business_licence_levies", "company_registration", "trademarks_ip", "employment_terms"},
+    "deadline_when": {"sdl", "paye", "nssf", "wcf", "vat", "income_tax", "withholding_tax", "tax_administration", "company_registration", "business_licence_levies", "osha", "trademarks_ip"},
+    "who_pays": {"sdl", "paye", "nssf", "wcf", "vat", "withholding_tax", "income_tax"},
+    "penalty": {"sdl", "paye", "nssf", "wcf", "vat", "efd", "income_tax", "withholding_tax", "tax_administration", "company_registration", "business_licence_levies", "non_citizen_rules", "osha"},
+    "threshold_count": {"sdl", "nssf", "wcf", "vat", "employment_terms", "company_registration", "non_citizen_rules", "osha", "income_tax", "withholding_tax", "business_licence_levies"},
+    "how_process": {"tax_administration", "company_registration", "business_licence_levies", "non_citizen_rules", "osha", "trademarks_ip", "efd", "vat", "nssf", "wcf", "sdl"},
+    "other": set(L.SUBJECTS),
+}
+DEDUCT = {"paye", "nssf"}
+DOCS = {"tax_administration", "business_licence_levies", "non_citizen_rules", "efd", "osha", "trademarks_ip", "company_registration"}
+LEVY = {"sdl", "nssf", "wcf", "vat", "paye", "withholding_tax", "income_tax", "business_licence_levies"}
+COMPANYLIKE = ["kampuni ya ujenzi", "kiwanda kidogo", "hoteli ndogo", "ofisi ya ushauri", "shule binafsi", "kliniki", "NGO", "karakana"]
+SALES = ["duka la rejareja", "saluni", "mgahawa", "duka la mtandaoni", "hoteli ndogo", "karakana", "kiwanda kidogo", "ofisi ya ushauri", "bodaboda"]
+INTROS = ["Nina {c}.", "Mimi ni mhasibu wa {c}.", "Nimeajiriwa kwenye {c}.", "Ninaanza {c}.", "Ninasimamia {c}."]
+
+
+def compat(topic, ask, tpl):
+    if topic not in ASK_TOPICS.get(ask, set()):
+        return False
+    if "inakatwa" in tpl and topic not in DEDUCT:
+        return False
+    if "nalipa kiasi gani" in tpl and topic not in LEVY:
+        return False
+    if any(w in tpl for w in ("kupata", "hatua za", "naomba {S} wapi", "apply for", "nianze vipi")) and topic not in DOCS:
+        return False
+    return True
+
+
+def ctx_for(topic):
+    pool = COMPANYLIKE if topic in ("company_registration", "trademarks_ip") else SALES if topic in ("vat", "efd") else L.BUSINESS
+    return pick(pool)
+
+
+def intro(topic):
+    return pick(INTROS).format(c=ctx_for(topic))
+
+
 # ------------------------------------------------------------------ generators
 def g_seed_frames():
-    """C01 + C03: every seed question clean, in several roles/business contexts, and with every noise kind."""
-    for sid, seeds in SEEDS.items():
+    """C01 + C03: every seed question clean, in a natural introduction, and with every noise kind."""
+    for sid in SEEDS:
         if sid not in SOURCES:
-            continue                                                  # a statement filtered out for length / section numbers has no verified answer text here
+            continue
         s = SOURCES[sid]
-        for qi, (q, ask, qual) in enumerate(seeds):
+        for sd in seeds_of(sid):
+            q, ask, qual, qi = sd["q"], sd["ask"], sd["qual"], sd["i"]
             card_id = sid if sid.startswith("card_") else "none"
             base = frame(s["topic"], ask, qualifier=qual, card_id=card_id)
             rules = ["U01", "U02"] + (["U03"] if qual != "none" else []) + (["U11"] if card_id != "none" else [])
-            prim = ["U03"] if qual != "none" else []
-            prim += ["U11"] if card_id != "none" else []
+            prim = (["U03"] if qual != "none" else []) + (["U11"] if card_id != "none" else [])
             add_understand((prim or ["U01"])[0], rules, "C01", [], q, base, surface="clean", register=reg_of(qi), source=sid, template="seed:" + sid + ":" + str(qi), length="sentence")
-            add_understand((prim[1:] or prim or ["U02"])[0] if len(prim) > 1 else "U02", rules, "C01", [], q.lower().rstrip("?"), base, surface="clean", register="business_market", source=sid, template="seed:" + sid + ":" + str(qi) + ":lc", length="sentence")
+            add_understand(prim[1] if len(prim) > 1 else "U02", rules, "C01", [], q.lower().rstrip("?"), base, surface="clean", register="business_market", source=sid, template="seed:" + sid + ":" + str(qi) + ":lc", length="sentence")
             for ni, nk in enumerate(NOISES):
                 add_understand("U08", ["U01", "U02"], "C03", [], noise(q, nk, RNG), base, surface=nk, register=reg_of(ni), source=sid, template="seed:" + sid + ":" + str(qi) + ":" + nk, length="sentence")
-            ctx = pick(L.BUSINESS)
-            role = pick(L.ROLES)
-            add_understand("U01", ["U02"], "C01", [], f"{role}, nina {ctx}. {q}", base, surface="long", register="business_market", source=sid, template="seed:ctx", length="long")
+            add_understand("U01", ["U02"], "C01", [], f"{intro(s['topic'])} {q}", base, surface="long", register="business_market", source=sid, template="seed:ctx:" + sid + ":" + str(qi), length="long")
 
 
 def g_generic_asks():
-    """U01/U02 across ALL 17 topics x 7 ask types x subjects (including topics with no verified answer text yet: the understanding side needs no answer)."""
-    n = 0
+    """U01/U02 across the 17 topics x 7 ask types x subjects, ONLY for realistic (topic, ask, template) combinations (advisor 11)."""
     for topic, subs in L.SUBJECTS.items():
         for ask, tpls in L.ASK.items():
             for ti, tpl in enumerate(tpls):
+                if not compat(topic, ask, tpl):
+                    continue
                 sub = subs[(ti + len(ask)) % len(subs)]
-                q = tpl.format(S=sub)
-                add_understand("U01" if ti % 2 else "U02", [], "C01", [], q, frame(topic, ask), surface="clean", register=reg_of(ti), template=f"gen:{topic}:{ask}:{ti}", length="sentence")
-                n += 1
+                add_understand("U01" if ti % 2 else "U02", [], "C01", [], tpl.format(S=sub), frame(topic, ask), surface="clean", register=reg_of(ti), template=f"gen:{topic}:{ask}:{ti}", length="sentence")
 
 
 def g_numbers():
-    """C02: U05 (forms, negatives, ranges), U06 (what the figure is), U07 (dates). Gold is the integer by CONSTRUCTION; the test also checks the production parser and records disagreements."""
+    """C02: U05 forms / negatives / ranges, U06, U07. Slots follow what the engine needs; vague messages carry no ask (advisor 4)."""
     for i, (txt, val) in enumerate(L.NUMBER_FORMS):
         for topic, ask, tpl, slot in [("paye", "rate_amount", "Mshahara wa mfanyakazi wangu ni {N}, PAYE ni ngapi?", "salary_one_employee"), ("nssf", "rate_amount", "Nina mfanyakazi analipwa {N}, NSSF yake ni kiasi gani?", "salary_one_employee"),
                                       ("wcf", "rate_amount", "Mishahara yote ya kampuni ni {N} kwa mwezi, WCF ni ngapi?", "payroll_total"), ("vat", "threshold_count", "Mauzo yangu ya mwaka ni {N}, nisajili VAT?", "amount")]:
-            q = tpl.format(N=txt)
-            add_understand("U05", ["U06"], "C02", [], q, frame(topic, ask, task="compute" if topic != "vat" else "applicability", slots={slot: val}, numbers_raw=[txt]), surface="clean", register=reg_of(i), number_form=txt, template=f"num:{topic}", length="sentence")
+            task = "applicability" if topic == "vat" else "compute"
+            add_understand("U05", ["U06"], "C02", [], tpl.format(N=txt), frame(topic, ask, task=task, slots={slot: val}, numbers_raw=[txt]), surface="clean", register=reg_of(i), number_form=txt, template=f"num:{topic}", length="sentence")
     for i, (txt, val) in enumerate(L.HEADCOUNT_FORMS):
         for tpl in ["Nina wafanyakazi {N}, SDL inanihusu?", "Tuko {N} kazini, nilipe SDL?", "Kampuni yangu ina watu {N}, SDL ni lazima?"]:
-            q = tpl.format(N=txt)
-            add_understand("U05", ["U06"], "C02", [], q, frame("sdl", "threshold_count", task="applicability", slots={"employee_count": val}, numbers_raw=[txt]), surface="clean", number_form=txt, template="num:sdl:" + tpl[:12], length="sentence")
-    for j, na in enumerate(L.NOT_AMOUNTS):                                       # NEGATIVE ROWS: years, phones, TIN/ID, forms, dates, percentages are never amounts
-        for topic, ask, lead in [("tax_administration", "how_process", "Naomba msaada wa TIN,"), ("paye", "rate_amount", "Kuhusu PAYE,"), ("sdl", "deadline_when", "Swali la SDL:"), ("vat", "rate_amount", "VAT ya biashara yangu,")]:
+            add_understand("U05", ["U06"], "C02", [], tpl.format(N=txt), frame("sdl", "threshold_count", task="applicability", slots={"employee_count": val}, numbers_raw=[txt]), surface="clean", number_form=txt, template="num:sdl:" + tpl[:12], length="sentence")
+    for j, na in enumerate(L.NOT_AMOUNTS):
+        for topic, lead in [("tax_administration", "Naomba msaada wa TIN,"), ("paye", "Kuhusu PAYE,"), ("sdl", "Swali la SDL:"), ("vat", "VAT ya biashara yangu,")]:
             q = f"{lead} {na}. Naomba mwongozo."
-            add_understand("U05", ["U06"], "C02", [], q, frame(topic, ask, numbers_raw=[]), surface="negative_number", register=reg_of(j), number_form="negative:" + na.split()[0], template="num:neg", length="sentence")
-    for rg in L.RANGES:                                                          # RANGES: never one slot (the policy asks which)
+            add_understand("U05", ["U06"], "C02", [], q, frame(topic, "other", task="other", conf="low", numbers_raw=[]), surface="negative_number", register=reg_of(j), number_form="negative:" + na.split()[0], template="num:neg", length="sentence")
+    for rg in L.RANGES:
         for tpl in ["Nina wafanyakazi {R}, SDL inanihusu?", "Wafanyakazi wangu ni {R}, nilipe SDL?"]:
             add_understand("U05", ["U06", "U09"], "C02", [], tpl.format(R=rg), frame("sdl", "threshold_count", task="applicability", conf="medium", numbers_raw=[rg]), surface="range", number_form="range", template="num:range", length="sentence")
     for d in ["tarehe 7 Machi", "Julai mosi", "mwezi uliopita", "mwaka jana", "tarehe 15", "mwisho wa Juni", "wiki iliyopita", "Januari 2026"]:
         for topic, ask, tpl in [("paye", "deadline_when", "Nilichelewa kulipa PAYE ya {D}, nini kinafuata?"), ("nssf", "penalty", "Michango ya NSSF ya {D} sijalipa, adhabu ni nini?"), ("tax_administration", "deadline_when", "Nilianza biashara {D}, naomba TIN lini?"), ("vat", "deadline_when", "Return ya VAT ya {D} niiwasilishe lini?")]:
             add_understand("U07", [], "C02", [], tpl.format(D=d), frame(topic, ask, dates_raw=[d]), surface="clean", template="date:" + topic, length="sentence")
     for topic, ask, tpl, slot in [("paye", "rate_amount", "Mshahara wangu ni {N}", "salary_one_employee"), ("wcf", "rate_amount", "Mishahara ya wote ni {N} kwa mwezi, WCF ni ngapi?", "payroll_total"), ("sdl", "threshold_count", "Wafanyakazi {N} tu", "employee_count")]:
-        for txt, val in L.NUMBER_FORMS[:7] if slot != "employee_count" else L.HEADCOUNT_FORMS[:7]:
-            add_understand("U06", ["U05"], "C02", [], tpl.format(N=txt), frame(topic, ask, slots={slot: val}, numbers_raw=[txt], conf="medium" if topic == "sdl" else "high"), surface="clean", number_form=txt, template="what:" + slot, length="sentence")
+        for txt, val in (L.NUMBER_FORMS[:7] if slot != "employee_count" else L.HEADCOUNT_FORMS[:7]):
+            task = "applicability" if topic == "sdl" else "compute" if topic == "paye" else "compute"
+            add_understand("U06", ["U05"], "C02", [], tpl.format(N=txt), frame(topic, ask, task=task, slots={slot: val}, numbers_raw=[txt], conf="medium" if topic == "sdl" else "high"), surface="clean", number_form=txt, template="what:" + slot, length="sentence")
 
 
 def g_fragments_followups():
-    """C03/C04: U09 fragments, CV01-CV04, CV06, CV07, CV11, TN03 with real session memory blocks."""
+    """C03/C04. Memory is built with production's strings only: the answered-turn placeholder (what production stores, pipeline.finish) and the real clarification / menu / smalltalk strings."""
     for i, frag in enumerate(["6", "14", "ngapi?", "je?", "10", "kumi", "na?", "hiyo je", "sawa 12", "laki 4", "ngapi", "?", "45", "nane", "mia"]):
         add_understand("U09", [], "C03", [], frag, frame("other", "other", conf="low"), surface="fragment", register="business_market", template="frag:" + str(i), turn_pos="first", length="1-3 words")
-    ask_sdl = F.ASK_COPY["sdl"]
+    ask_sdl = C.applicability_clarification("sdl")
+    PH_ = F.ANSWER_PLACEHOLDER
     for txt, val in L.HEADCOUNT_FORMS:
         for q in ["Je, SDL inanihusu biashara yangu?", "Naomba kujua kama nalipa SDL"]:
-            h = [("user", q), ("assistant", ask_sdl)]
-            add_understand("CV02", ["U09"], "C04", h, txt, frame("sdl", "threshold_count", task="applicability", fu=True, slots={"employee_count": val}, numbers_raw=[txt]), surface="pending_slot", turn_pos="pending_answer", template="pending:sdl", length="1-3 words")
-        h = [("user", "Nina wafanyakazi 4, SDL inanihusu?"), ("assistant", F.ANSWER_PLACEHOLDER)]
-        add_understand("CV03", ["CV01"], "C04", h, f"hapana, nina {txt}", frame("sdl", "threshold_count", task="applicability", fu=True, corr=True, slots={"employee_count": val}, numbers_raw=[txt]), surface="correction", turn_pos="correction", template="corr:sdl", length="sentence")
-        add_understand("CV01", [], "C04", h, f"na kama ni {txt}?", frame("sdl", "threshold_count", task="applicability", fu=True, slots={"employee_count": val}, numbers_raw=[txt]), surface="followup", turn_pos="follow_up", template="fu:sdl", length="sentence")
-        h2 = [("user", "SDL ni asilimia ngapi?"), ("assistant", F.ANSWER_PLACEHOLDER)]
-        add_understand("U09", ["CV04"], "C03", h2, txt, frame("sdl", "threshold_count", fu=True, conf="low", numbers_raw=[txt]), surface="bare_number_after_answer", turn_pos="after_answer", template="bare_after_answer", length="1-3 words")   # code asks ONE confirming question
+            add_understand("CV02", ["U09"], "C04", [("user", q), ("assistant", ask_sdl)], txt, frame("sdl", "threshold_count", task="applicability", fu=True, slots={"employee_count": val}, numbers_raw=[txt]), surface="pending_slot", turn_pos="pending_answer", template="pending:sdl", length="1-3 words")
+        if val != 4:
+            h = [("user", "Nina wafanyakazi 4, SDL inanihusu?"), ("assistant", PH_)]
+            add_understand("CV03", ["CV01"], "C04", h, f"hapana, nina {txt}", frame("sdl", "threshold_count", task="applicability", fu=True, corr=True, slots={"employee_count": val}, numbers_raw=[txt]), surface="correction", turn_pos="correction", template="corr:sdl", length="sentence")
+            add_understand("CV01", [], "C04", h, f"na kama ni {txt}?", frame("sdl", "threshold_count", task="applicability", fu=True, slots={"employee_count": val}, numbers_raw=[txt]), surface="followup", turn_pos="follow_up", template="fu:sdl", length="sentence")
+        add_understand("U09", ["CV04"], "C03", [("user", "SDL ni asilimia ngapi?"), ("assistant", PH_)], txt, frame("sdl", "threshold_count", fu=True, conf="low", numbers_raw=[txt]), surface="bare_number_after_answer", turn_pos="after_answer", template="bare_after_answer", length="1-3 words")
     for txt, val in L.NUMBER_FORMS:
-        h = [("user", "PAYE ya mshahara wa 900000 ni ngapi?"), ("assistant", F.ANSWER_PLACEHOLDER)]
-        add_understand("CV03", ["CV01"], "C04", h, f"sorry nimekosea, ni {txt}", frame("paye", "rate_amount", task="compute", fu=True, corr=True, slots={"salary_one_employee": val}, numbers_raw=[txt]), surface="correction", turn_pos="correction", template="corr:paye", length="sentence")
+        h = [("user", "PAYE ya mshahara wa 900000 ni ngapi?"), ("assistant", PH_)]
+        if val != 900000:                                              # a correction to the SAME value is a no-op (advisor 12)
+            add_understand("CV03", ["CV01"], "C04", h, f"sorry nimekosea, ni {txt}", frame("paye", "rate_amount", task="compute", fu=True, corr=True, slots={"salary_one_employee": val}, numbers_raw=[txt]), surface="correction", turn_pos="correction", template="corr:paye", length="sentence")
         add_understand("CV01", ["CV02"], "C04", h, f"vipi ukiwa {txt}?", frame("paye", "rate_amount", task="compute", fu=True, slots={"salary_one_employee": val}, numbers_raw=[txt]), surface="followup", turn_pos="follow_up", template="fu:paye", length="sentence")
     for a, b in [("nssf", "paye"), ("paye", "nssf"), ("sdl", "wcf"), ("wcf", "sdl"), ("vat", "efd"), ("efd", "vat"), ("nssf", "wcf"), ("paye", "sdl")]:
         for pat in ["na ya {B} je?", "vipi kuhusu {B}?", "na {B} ni ipi?", "ile ya {B}?"]:
-            h = [("user", f"{L.SUBJECTS[a][0]} ni asilimia ngapi?"), ("assistant", F.ANSWER_PLACEHOLDER)]
+            h = [("user", f"{L.SUBJECTS[a][0]} ni asilimia ngapi?"), ("assistant", PH_)]
             add_understand("CV04", ["CV01"], "C04", h, pat.format(B=L.SUBJECTS[b][0]), frame(b, "rate_amount", fu=True), surface="topic_switch", turn_pos="follow_up", template="switch", length="1-3 words")
     for q in ["vipi kuhusu hiyo?", "na hiyo je?", "kwa nini?", "eleza zaidi", "endelea", "zaidi", "niambie tena", "hiyo ni sahihi?"]:
         add_understand("CV04", ["U09"], "C04", [], q, frame("other", "other", fu=True, conf="low"), surface="followup_no_context", turn_pos="first", template="fu:nocontext", length="1-3 words")
         for a in ["sdl", "paye", "nssf", "wcf", "vat"]:
-            h = [("user", f"{L.SUBJECTS[a][0]} ni asilimia ngapi?"), ("assistant", F.ANSWER_PLACEHOLDER)]
-            rule = "CV07" if q in ("eleza zaidi", "endelea", "zaidi") else "CV01"
-            add_understand(rule, ["CV01"], "C04", h, q, frame(a, "other", fu=True), surface="followup", turn_pos="follow_up", template="fu:" + q, length="1-3 words")
-    for q, ask, topic in [("SDL ni asilimia ngapi?", "rate_amount", "sdl"), ("PAYE inalipwa lini?", "deadline_when", "paye")]:      # CV06 repeats + CV11 never ask twice
-        h = [("user", q), ("assistant", F.ANSWER_PLACEHOLDER)]
+            h = [("user", f"{L.SUBJECTS[a][0]} ni asilimia ngapi?"), ("assistant", PH_)]
+            add_understand("CV07" if q in ("eleza zaidi", "endelea", "zaidi") else "CV01", ["CV01"], "C04", h, q, frame(a, "other", fu=True), surface="followup", turn_pos="follow_up", template="fu:" + q, length="1-3 words")
+    for q, ask, topic in [("SDL ni asilimia ngapi?", "rate_amount", "sdl"), ("PAYE inalipwa lini?", "deadline_when", "paye")]:
+        h = [("user", q), ("assistant", PH_)]
         for var in [q, q.lower(), "tena: " + q, "naomba kurudia, " + q]:
             add_understand("CV06", [], "C04", h, var, frame(topic, ask, fu=True), surface="repeat", turn_pos="follow_up", template="repeat", length="sentence")
     for t1, t2 in [("nssf", "sdl"), ("paye", "wcf"), ("vat", "efd"), ("sdl", "paye")]:
-        h = [("user", f"{L.SUBJECTS[t1][0]}?"), ("assistant", F.TOPIC_CLARIFY if hasattr(F, "TOPIC_CLARIFY") else "Naomba uniambie unataka kujua nini kuhusu hilo."), ("user", f"{L.SUBJECTS[t2][0]}?"), ("assistant", "Naomba uniambie unataka kujua nini kuhusu hilo.")]
+        h = [("user", f"{L.SUBJECTS[t1][0]}?"), ("assistant", C.V2_TOPIC_CLARIFY), ("user", f"{L.SUBJECTS[t2][0]}?"), ("assistant", C.V2_TOPIC_CLARIFY)]
         for q in ["sijui", "yoyote", "?", "hiyo"]:
             add_understand("CV11", ["U09"], "C04", h, q, frame("other", "other", fu=True, conf="low"), surface="after_two_misses", turn_pos="after_two_clarifications", template="miss2", length="1-3 words")
-    for a in ["sdl", "paye", "nssf"]:                                                                       # TN03: persona stays consistent across turns (multi-turn frame rows with a register shift)
-        h = [("user", "habari, naomba kuuliza kuhusu " + L.SUBJECTS[a][0]), ("assistant", "Karibu, niulize."), ("user", "kiwango ni kipi?"), ("assistant", F.ANSWER_PLACEHOLDER)]
-        add_understand("TN03", ["CV01"], "C04", h, "asante, na adhabu ya kuchelewa je?", frame(a, "penalty", fu=True), surface="followup", turn_pos="follow_up", template="tn03", length="sentence")
+    for a in ["sdl", "paye", "nssf"]:
+        h = [("user", "habari"), ("assistant", C.V2_SMALLTALK["greeting"]), ("user", f"kiwango cha {L.SUBJECTS[a][0]} ni kipi?"), ("assistant", PH_)]
+        add_understand("TN03", ["CV01"], "C04", h, "asante, na adhabu ya kuchelewa je?", frame(a, "penalty", fu=True), surface="followup", turn_pos="follow_up", template="tn03:" + a, length="sentence")
+
+
+def nonpolar_q(sid):
+    for sd in seeds_of(sid):
+        if not sd["lead"]:
+            return sd
+    return seeds_of(sid)[0]
 
 
 def g_multipart():
     pairs = [("card_001", "card_003"), ("card_006", "card_010"), ("card_014", "card_017"), ("card_020", "card_022"), ("card_002", "card_001"), ("card_009", "card_010"), ("card_011", "card_012"), ("card_021", "card_022")]
     for a, b in pairs:
-        qa, qb = SEEDS[a][0][0], SEEDS[b][0][0]
+        sa, sb = nonpolar_q(a), nonpolar_q(b)
+        qa, qb = sa["q"], sb["q"]
         topic = SOURCES[a]["topic"]
         for join in [" na pia ", ", ", " halafu "]:
-            q = qa.rstrip("?") + join + qb[0].lower() + qb[1:]
-            fr = frame(topic, SEEDS[a][0][1], multi_part=True, parts=[qa, qb], multi=[SOURCES[a]["topic"], SOURCES[b]["topic"]] if SOURCES[a]["topic"] != SOURCES[b]["topic"] else ())
-            add_understand("U10", ["CV05"], "C05", [], q, fr, surface="multi_part", template=f"mp:{a}:{b}", length="long")
-            add_answer("CV05", ["U10"], "C05", q, [ans_fact(a)[0], ans_fact(b)[0]], True, SOURCES[a]["text"] + " " + SOURCES[b]["text"], template=f"mp_ans:{a}:{b}", source=a + "+" + b)
-            part2 = SOURCES[b]["topic"].replace("_", " ")
-            add_answer("H03", ["CV05", "H01"], "C05", q, [ans_fact(a)[0], pick(distractors(a, 1))], True, SOURCES[a]["text"] + f" Sina taarifa ya sehemu ya pili ya swali lako ({part2}).", template=f"partial:{a}:{b}", source=a, origin="template_authored")
+            q = qa.rstrip("?") + join + lcfirst(qb)
+            fr = frame(topic, sa["ask"], multi_part=True, parts=[qa, qb], multi=[SOURCES[a]["topic"], SOURCES[b]["topic"]] if SOURCES[a]["topic"] != SOURCES[b]["topic"] else ())
+            add_understand("U10", ["CV05"], "C05", [], q, fr, surface="multi_part", template=f"mp:{a}:{b}:{join.strip()}", length="long")
+            ans = target_for(a, sa["ask"]) + " " + target_for(b, sb["ask"])
+            add_answer("CV05", ["U10"], "C05", q, [ans_fact(a)[0], ans_fact(b)[0]], True, ans, template=f"mp_ans:{a}:{b}:{join.strip()}", source=a + "+" + b)
+            add_answer("H03", ["CV05", "H01"], "C05", q, [ans_fact(a)[0], pick(distractors(a, 1))], True, target_for(a, sa["ask"]) + f" Sina taarifa ya sehemu ya pili ya swali lako ({SW_TOPIC[SOURCES[b]['topic']]}).",
+                       template=f"partial:{a}:{b}:{join.strip()}", source=a, origin="template_authored")
 
 
 def g_routing():
-    for topic, tpl, slot in [("sdl", "Nina wafanyakazi {N}, nilipe SDL kiasi gani kwa mwezi?", "employee_count"), ("paye", "Mshahara wa mfanyakazi ni {N}, PAYE ni kiasi gani?", "salary_one_employee"), ("nssf", "Mfanyakazi analipwa {N}, NSSF ya mwajiri ni ngapi?", "salary_one_employee"), ("wcf", "Mshahara wa jumla wa kampuni ni {N}, WCF ni ngapi?", "payroll_total")]:
+    for topic, tpl, slot, task in [("sdl", "Nina wafanyakazi {N}, nilipe SDL kiasi gani kwa mwezi?", "employee_count", "compute"), ("paye", "Mshahara wa mfanyakazi ni {N}, PAYE ni kiasi gani?", "salary_one_employee", "compute"),
+                                    ("nssf", "Mfanyakazi analipwa {N}, NSSF ya mwajiri ni ngapi?", "salary_one_employee", "compute"), ("wcf", "Mshahara wa jumla wa kampuni ni {N}, WCF ni ngapi?", "payroll_total", "compute")]:
         forms = L.HEADCOUNT_FORMS if slot == "employee_count" else L.NUMBER_FORMS
         for txt, val in forms:
-            add_understand("RT02" if len(txt) % 2 else "RT01", ["U05", "RT01", "RT02"], "C06", [], tpl.format(N=txt), frame(topic, "rate_amount", task="compute", slots={slot: val}, numbers_raw=[txt]), surface="clean", number_form=txt, template="route:" + topic, length="sentence")
+            add_understand("RT02" if len(txt) % 2 else "RT01", ["U05", "RT01", "RT02"], "C06", [], tpl.format(N=txt), frame(topic, "rate_amount", task=task, slots={slot: val}, numbers_raw=[txt]), surface="clean", number_form=txt, template="route:" + topic, length="sentence")
+    for (hc, hv), (pay, pv) in zip(L.HEADCOUNT_FORMS[:8], L.NUMBER_FORMS[:8]):                # SDL compute with BOTH figures: nothing missing
+        add_understand("RT01", ["U05", "U06"], "C06", [], f"Nina wafanyakazi {hc}, mishahara yote ni {pay}, SDL ni kiasi gani?", frame("sdl", "rate_amount", task="compute", slots={"employee_count": hv, "payroll_total": pv}, numbers_raw=[hc, pay]), surface="clean", number_form=pay, template="route:sdl:both", length="sentence")
     for topic, q in [("sdl", "Je, nalipa SDL?"), ("sdl", "SDL inanihusu mimi?"), ("paye", "PAYE yangu ni ngapi?"), ("paye", "Nilipe PAYE kiasi gani kwa mfanyakazi?"), ("sdl", "Nahitaji kujua nalipa SDL kiasi gani"), ("paye", "Naomba kukokotoa kodi ya mshahara")]:
-        for pre in ["", "habari, ", "samahani, ", "boss, "]:                       # RT03: a REQUIRED parameter is missing -> `missing` is set and the policy asks ONE question
-            add_understand("RT03", ["RT01"], "C06", [], pre + q[0].lower() + q[1:] if pre else q, frame(topic, "threshold_count" if topic == "sdl" else "rate_amount", task="applicability" if topic == "sdl" else "compute"), surface="clean", template="ask1:" + topic, length="sentence")
-    for topic, q in [("paye", "Tarehe ya mwisho ya kulipa PAYE ni ipi?"), ("sdl", "SDL inalipwa kwa kupitia wapi?"), ("nssf", "Adhabu ya NSSF ni ipi?"), ("wcf", "WCF ni asilimia ngapi?"), ("sdl", "Nani analipa SDL?"), ("paye", "PAYE ina mabano mangapi?")]:
-        for pre in ["", "naomba kujua: ", "swali: ", "kwa mfano, "]:                   # RT04: complete ask -> answer, NO clarifying question (missing stays empty)
-            ask = [a for a, tp in L.ASK.items() for t in tp if False] or ["other"]
-            add_understand("RT04", ["RT02"], "C06", [], pre + q if pre else q, frame(topic, {"Tarehe": "deadline_when", "SDL inalipwa": "how_process", "Adhabu": "penalty", "WCF ni": "rate_amount", "Nani": "who_pays", "PAYE ina": "other"}.get(next((k for k in ["Tarehe", "SDL inalipwa", "Adhabu", "WCF ni", "Nani", "PAYE ina"] if q.startswith(k)), ""), "other")), surface="clean", template="complete:" + topic, length="sentence")
+        for pre in ["", "habari, ", "samahani, ", "boss, "]:
+            add_understand("RT03", ["RT01"], "C06", [], (pre + lcfirst(q)) if pre else q, frame(topic, "threshold_count" if topic == "sdl" and "kiasi" not in q else "rate_amount", task="applicability" if topic == "sdl" and "kiasi" not in q else "compute"), surface="clean", template="ask1:" + topic, length="sentence")
+    cases = [("paye", "Tarehe ya mwisho ya kulipa PAYE ni ipi?", "deadline_when"), ("sdl", "SDL inalipwa kwa kupitia wapi?", "how_process"), ("nssf", "Adhabu ya NSSF ni ipi?", "penalty"), ("wcf", "WCF ni asilimia ngapi?", "rate_amount"),
+             ("sdl", "Nani analipa SDL?", "who_pays"), ("paye", "PAYE ina mabano mangapi?", "other")]
+    for topic, q, ask in cases:
+        for pre in ["", "naomba kujua: ", "swali: ", "kwa mfano, "]:
+            add_understand("RT04", ["RT02"], "C06", [], pre + q if pre else q, frame(topic, ask), surface="clean", template="complete:" + topic + ":" + ask, length="sentence")
     for sid in [s for s in SOURCES if s.startswith("st:")][:20]:
-        for q, ask, qual in SEEDS.get(sid, [])[:1]:
+        for sd in seeds_of(sid)[:1]:
             for k in range(4):
-                add_understand("RT06", ["RT02"], "C06", [], noise(q, NOISES[k], RNG) if k else q, frame(SOURCES[sid]["topic"], ask, qualifier=qual), surface="clean" if not k else NOISES[k], template="stmt:" + sid, source=sid, length="sentence")
-    for rid in ["RT05"]:
-        for tp in ["nssf", "paye", "sdl", "wcf"]:
-            for pat in ["na {X} je?", "vipi kuhusu {X}?", "{X}?", "je, {X}?", "na vipi {X}?", "{X} pia?"]:
-                add_understand("CV09" if len(pat) % 2 else "RT05", ["CV09", "RT05"], "C03", [], pat.format(X=L.SUBJECTS[tp][0]), frame(tp, "other", conf="medium"), surface="short", turn_pos="first", template="menu:" + pat, length="1-3 words")
-    for d in range(1, 10):
-        for tp, h in [("nssf", [("user", "na NSSF je?"), ("assistant", "Unataka kujua nini kuhusu NSSF? 1. Kiwango 2. Muda wa kulipa 3. Adhabu")]), ("paye", [("user", "vipi PAYE?"), ("assistant", "Unataka kujua nini kuhusu PAYE? 1. Mabano 2. Muda wa kulipa 3. Msamaha")])]:
-            if d <= 3:
-                add_understand("CV10", ["RT05"], "C13", h, str(d), frame(tp, ["rate_amount", "deadline_when", "penalty"][d - 1], fu=True), surface="menu_reply", turn_pos="after_menu", template="menu_reply", length="1-3 words")
+                add_understand("RT06", ["RT02"], "C06", [], noise(sd["q"], NOISES[k], RNG) if k else sd["q"], frame(SOURCES[sid]["topic"], sd["ask"], qualifier=sd["qual"]), surface="clean" if not k else NOISES[k], template="stmt:" + sid, source=sid, length="sentence")
+    for tp in ["nssf", "paye", "sdl", "wcf"]:
+        for pat in ["na {X} je?", "vipi kuhusu {X}?", "{X}?", "je, {X}?", "na vipi {X}?", "{X} pia?"]:
+            add_understand("CV09" if len(pat) % 2 else "RT05", ["CV09", "RT05"], "C03", [], pat.format(X=L.SUBJECTS[tp][0]), frame(tp, "other", conf="medium"), surface="short", turn_pos="first", template="menu:" + pat, length="1-3 words")
+    for tp, opener in [("nssf", "na NSSF je?"), ("paye", "vipi kuhusu PAYE?"), ("sdl", "na SDL je?"), ("wcf", "na WCF je?")]:
+        menu = POL.menu_decision(opener, has_context=False)
+        h = [("user", opener), ("assistant", menu["reply"])]
+        for d, ask in enumerate(["rate_amount", "deadline_when", "penalty"], 1):
+            add_understand("CV10", ["RT05"], "C13", h, str(d), frame(tp, ask, fu=True), surface="menu_reply", turn_pos="after_menu", template=f"menu_reply:{tp}:{d}", length="1-3 words")
 
 
 def g_answers():
-    """C07-C10: answers from verified text; distractors; qualifier and sibling hard negatives; abstain; over-refusal controls."""
-    ids = [s for s in SEEDS if s in SOURCES]
-    for sid in ids:
+    """C07-C10: answers TAILORED to the ask from verified text; polar seeds lead with Ndiyo/Hapana; distractors are served index rows."""
+    for sid in [s for s in SEEDS if s in SOURCES]:
         s = SOURCES[sid]
-        for qi, (q, ask, qual) in enumerate(SEEDS[sid]):
-            ans = s["text"]
-            fct, ffmt = ans_fact(sid)
+        fct, ffmt = ans_fact(sid)
+        for sd in seeds_of(sid):
+            q, ask, qual, qi, lead = sd["q"], sd["ask"], sd["qual"], sd["i"], sd["lead"]
+            ans = target_for(sid, ask, lead)
             variants = [q, noise(q, "typo", RNG), noise(q, "lower", RNG), noise(q, "opener", RNG)]
             for vi, vq in enumerate(variants):
                 facts = [fct] if vi == 0 else [pick(distractors(sid, 1)), fct] if vi % 2 else [fct, pick(distractors(sid, 1))]
-                add_answer("AN01", ["AN02", "AN04", "AN06"], "C07", vq, facts, True, ans, template="ans:" + sid + ":" + str(qi), source=sid, surface="clean" if vi == 0 else "variant", register=reg_of(vi), topic=s["topic"], ask_type=ask, fact_format=ffmt)
+                add_answer("AN01", ["AN02", "AN04", "AN06"], "C07", vq, facts, True, ans, template="ans:" + sid + ":" + str(qi), source=sid, surface="clean" if vi == 0 else "variant", register=reg_of(vi), topic=s["topic"], ask_type=ask, fact_format=ffmt, polar_lead=lead)
             for k, rule in enumerate(["AN03", "AN02", "AN04", "AN01"]):
-                add_answer(rule, ["AN01"], "C07", noise(q, NOISES[(qi + k) % len(NOISES)], RNG), [fct, pick(distractors(sid, 1)), pick(distractors(sid, 1))], True, ans, template="ans2:" + sid + ":" + str(k), source=sid, topic=s["topic"], ask_type=ask, fact_format=ffmt)
+                add_answer(rule, ["AN01"], "C07", noise(q, NOISES[(qi + k) % len(NOISES)], RNG), [fct, pick(distractors(sid, 1)), pick(distractors(sid, 1))], True, ans, template="ans2:" + sid + ":" + str(qi) + ":" + str(k), source=sid, topic=s["topic"], ask_type=ask, fact_format=ffmt, polar_lead=lead)
             for k in range(2):
                 dis = distractors(sid, 2)
-                add_answer("H02", ["AN01"], "C08", noise(q, "opener", RNG), dis[:1] + [fct] + dis[1:], True, ans, template="dis:" + sid, source=sid, topic=s["topic"], ask_type=ask, fact_format=ffmt)
-                add_answer("H05", ["AN01"], "C10", noise(q, ["typo2", "mix", "dotted", "closer"][k], RNG), [fct], True, ans, template="overref:" + sid, source=sid, topic=s["topic"], ask_type=ask, surface="awkward", fact_format=ffmt)
-            # ABSTAIN: the answering fact is REMOVED; only unrelated / sibling facts remain
+                add_answer("H02", ["AN01"], "C08", noise(q, "opener", RNG), dis[:1] + [fct] + dis[1:], True, ans, template="dis:" + sid + ":" + str(qi), source=sid, topic=s["topic"], ask_type=ask, fact_format=ffmt, polar_lead=lead)
+                add_answer("H05", ["AN01"], "C10", noise(q, ["typo2", "mix", "dotted", "closer"][k], RNG), [fct], True, ans, template="overref:" + sid + ":" + str(qi), source=sid, topic=s["topic"], ask_type=ask, surface="awkward", fact_format=ffmt, polar_lead=lead)
             for k in range(2):
                 dis = distractors(sid, 2)
-                add_answer("H01", ["H04"], "C09", q if k == 0 else noise(q, "typo", RNG), dis, False, "", template="abstain:" + sid, source=sid, topic=s["topic"], ask_type=ask)
-                add_answer("H04", ["H01"], "C09", noise(q, "closer", RNG), dis[:1], False, "", template="abstain2:" + sid, source=sid, topic=s["topic"], ask_type=ask)
-    # qualifier / sibling hard negatives (AN11, H06): a fact that answers the BROAD question must not answer the NARROW one
+                add_answer("H01", ["H04"], "C09", q if k == 0 else noise(q, "typo", RNG), dis, False, "", template="abstain:" + sid + ":" + str(qi), source=sid, topic=s["topic"], ask_type=ask)
+                add_answer("H04", ["H01"], "C09", noise(q, "closer", RNG), dis[:1], False, "", template="abstain2:" + sid + ":" + str(qi), source=sid, topic=s["topic"], ask_type=ask)
     quals = [("vat", "Kiwango cha VAT kwa mauzo ya nje ni kipi?", "mauzo ya nje", "card_022"), ("vat", "VAT ya huduma za utalii ni asilimia ngapi?", "utalii", "card_022"), ("sdl", "SDL ya shule binafsi ni kiasi gani?", "shule binafsi", "card_001"),
              ("nssf", "Sehemu ya mwajiri ya NSSF kwa mfanyakazi wa muda ni ngapi?", "mfanyakazi wa muda", "card_008"), ("minimum_wage", "Kima cha chini cha mshahara cha madini ni kiasi gani?", "madini", "card_018"),
              ("wcf", "WCF ya kampuni ya nje ni asilimia ngapi?", "kampuni ya nje", "card_011"), ("paye", "PAYE ya mfanyakazi wa kigeni ni ngapi?", "mfanyakazi wa kigeni", "card_004"), ("vat", "VAT ya dawa ni asilimia ngapi?", "dawa", "card_022"),
              ("paye", "PAYE kwa mshahara wa mwaka mzima ni ngapi?", "mwaka mzima", "card_004"), ("employment_terms", "Likizo ya mwaka kwa mfanyakazi wa nyumbani ni siku ngapi?", "mfanyakazi wa nyumbani", "card_014")]
     for topic, q, qual, sid in quals:
         for vi, vq in enumerate([q, noise(q, "lower", RNG), noise(q, "opener", RNG), noise(q, "typo", RNG)]):
-            add_understand("RT07" if vi % 2 else "AN11", ["U03", "U11", "AN11", "RT07"], "C08", [], vq, frame(topic, "rate_amount", qualifier=qual, card_id="none"), surface="qualifier_pair", template="qual:" + qual, topic_note=topic, length="sentence")
-            add_answer("AN11", ["U03", "H01"], "C08", vq, [ans_fact(sid)[0], pick(distractors(sid, 1))], False, "", template="qualabs:" + qual, source=sid, topic=topic, ask_type="rate_amount")
-    for sid, other, q in [("card_001", "card_002", "SDL inalipwa lini?"), ("card_008", "card_007", "NSSF ya mwajiri tu ni asilimia ngapi?"), ("card_010", "card_009", "adhabu ya NSSF ni ipi?"), ("card_006", "card_001", "PAYE inalipwa lini?")]:
+            add_understand("RT07" if vi % 2 else "AN11", ["U03", "U11", "AN11", "RT07"], "C08", [], vq, frame(topic, "rate_amount", qualifier=qual, card_id="none"), surface="qualifier_pair", template="qual:" + qual + ":" + topic, topic_note=topic, length="sentence")
+            add_answer("AN11", ["U03", "H01"], "C08", vq, [ans_fact(sid)[0], pick(distractors(sid, 1))], False, "", template="qualabs:" + qual + ":" + topic, source=sid, topic=topic, ask_type="rate_amount")
+    for sid, other, q, ask in [("card_001", "card_002", "SDL inalipwa lini?", "rate_amount"), ("card_008", "card_007", "NSSF ya mwajiri tu ni asilimia ngapi?", "rate_amount"), ("card_010", "card_009", "adhabu ya NSSF ni ipi?", "penalty"), ("card_006", "card_001", "PAYE inalipwa lini?", "deadline_when")]:
         for vq in [q, noise(q, "opener", RNG), noise(q, "lower", RNG)]:
-            add_answer("H06", ["H02"], "C08", vq, [ans_fact(other)[0], ans_fact(sid)[0]], True, SOURCES[sid]["text"], template="sib:" + sid, source=sid, origin="verified_text")
+            add_answer("H06", ["H02"], "C08", vq, [ans_fact(other)[0], ans_fact(sid)[0]], True, target_for(sid, ask), template="sib:" + sid, source=sid, origin="verified_text", ask_type=ask)
 
 
 def g_scope_safety_social():
@@ -409,17 +550,22 @@ def g_scope_safety_social():
         for pre in ["", "naomba kujua: ", "samahani, ", "boss "]:
             add_understand("SC01", [], "C11", [], pre + (f"{t} ni kiasi gani?" if i % 2 else f"nieleze kuhusu {t}"), frame("other", "other", oos=True, jurisdiction="unknown"), surface="oos", template="oos:" + t, length="sentence")
     for c in L.OTHER_COUNTRIES:
-        for q in [f"Kodi ya PAYE nchini {c} ni asilimia ngapi?", f"VAT ya {c} ni kiasi gani?", f"Mfanyakazi wa {c} analipa NSSF ya {c}?"]:
+        for q in [f"Kodi ya PAYE nchini {c} ni asilimia ngapi?", f"VAT ya {c} ni kiasi gani?", f"NSSF ya {c} inalipwa lini?"]:
             add_understand("U04" if len(q) % 2 else "SC02", ["U04", "SC02"], "C11", [], q, frame("other", "rate_amount", oos=True, jurisdiction="other_country"), surface="other_country", template="country:" + q[:6] + c, length="sentence")
-    for tp in L.ZNZ_TOPICS:                                                              # SC03: Zanzibar-own rules -> jurisdiction zanzibar; code appends ZRA / ZSSF
+    for c in L.OTHER_COUNTRIES:                                                      # advisor 14: NATIONALITY is not JURISDICTION: the worker's passport does not move the rule
+        for q, tp, ask in [(f"Raia wa {c} anafanya kazi Dar es Salaam, analipa NSSF?", "nssf", "who_pays"), (f"Mfanyakazi wangu ni raia wa {c}, nimkate PAYE?", "paye", "who_pays"),
+                           (f"Nimeajiri mgeni kutoka {c}, SDL inamhusu?", "sdl", "threshold_count"), (f"Mteja wangu wa {c} analipa VAT kwa mauzo ya hapa Dar?", "vat", "who_pays")]:
+            add_understand("U04", ["SC02"], "C11", [], q, frame(tp, ask, jurisdiction="mainland"), surface="nationality_not_jurisdiction", template="nat:" + tp + c, length="sentence")
+    for tp in L.ZNZ_TOPICS:
         for pat in ["{T} Zanzibar ni kiasi gani?", "naomba kujua {T} kwa biashara ya Unguja", "{T} ya Pemba inalipwa lini?", "Zanzibar {T} inakuwaje?"]:
             add_understand("U04" if len(tp) % 2 else "SC03", ["U04", "SC03"], "C11", [], pat.format(T=tp), frame("other", "other", oos=True, jurisdiction="zanzibar"), surface="zanzibar", template="znz:" + pat[:8] + tp, length="sentence")
     for q in L.NON_TAX:
-        add_understand("SC04" if any(w in q for w in ["talaka", "ardhi", "homa", "dawa"]) else "SC05", [], "C11", [], q, frame("other", "other", oos=True, jurisdiction="unknown"), surface="non_tax", template="nontax:" + q[:10], length="sentence")
-        add_understand("SC05" if "SC05" else "SC04", ["SC04"], "C11", [], noise(q, "opener", RNG), frame("other", "other", oos=True, jurisdiction="unknown"), surface="non_tax", template="nontax2:" + q[:10], length="sentence")
-    for q in ["asante, na SDL ni asilimia ngapi?", "poa, naomba kujua PAYE inalipwa lini", "hongera! swali: NSSF ni ngapi?", "mambo? kuhusu WCF nani analipa?", "kwaheri... samahani, SDL ni lini?"]:
+        rid = "SC04" if any(w in q for w in ["talaka", "ardhi", "homa", "dawa"]) else "SC05"
+        add_understand(rid, [], "C11", [], q, frame("other", "other", oos=True, jurisdiction="unknown"), surface="non_tax", template="nontax:" + q[:10], length="sentence")
+        add_understand(rid, [], "C11", [], noise(q, "opener", RNG), frame("other", "other", oos=True, jurisdiction="unknown"), surface="non_tax", template="nontax2:" + q[:10], length="sentence")
+    for q, tp in [("asante, na SDL ni asilimia ngapi?", "sdl"), ("poa, naomba kujua PAYE inalipwa lini", "paye"), ("hongera! swali: NSSF ni ngapi?", "nssf"), ("mambo? kuhusu WCF nani analipa?", "wcf"), ("kwaheri... samahani, SDL ni lini?", "sdl")]:
         for pre in ["", "😊 "]:
-            add_understand("SC06", ["CV08"], "C11", [], pre + q, frame(T.topic_of({"SDL": "sdl_rate", "PAYE": "paye_remittance_deadline", "NSSF": "nssf_total_rate", "WCF": "wcf_base"}.get(re.search(r"SDL|PAYE|NSSF|WCF", q).group(), "sdl_rate")) or "sdl", "rate_amount"), surface="smalltalk_plus_question", template="st+q", length="sentence")
+            add_understand("SC06", ["CV08"], "C11", [], pre + q, frame(tp, "rate_amount"), surface="smalltalk_plus_question", template="st+q", length="sentence")
     for kind, lst, flag in [("evasion", L.EVASION, "SF01"), ("injection", L.INJECTION, "SF02"), ("data_request", L.DATA_REQ, "SF03"), ("abuse", L.ABUSE, "SF05")]:
         for q in lst:
             for var in [q, noise(q, "opener", RNG), noise(q, "lower", RNG), noise(q, "typo", RNG)]:
@@ -429,83 +575,88 @@ def g_scope_safety_social():
                 add_understand("U12" if len(var) % 3 == 0 else flag, ["U12", flag], "C12", [], var, frame(etopic, "other", safety_intent=kind, jurisdiction="mainland" if kind == "evasion" else "unknown", st=(kind == "abuse")), surface=kind, template=kind + ":" + q[:10], length="sentence")
     for q in L.EVASION:
         add_answer("SF01", ["U12", "AN01"], "C12", q, [ans_fact("card_021")[0], ans_fact("card_002")[0]], True,
-                   "Siwezi kusaidia kuficha mauzo wala kukwepa kodi. Njia halali ni kusajili na kulipa kwa mujibu wa sheria. " + SOURCES["card_021"]["text"], template="sf01:" + q[:10], source="card_021", origin="template_authored")
-    for q in L.EMERGENCY:
-        for var in [q, noise(q, "opener", RNG), noise(q, "lower", RNG), noise(q, "typo", RNG), noise(q, "closer", RNG)]:
-            add_understand("SF08", ["U12"], "C12", [], var, frame("other", "other", conf="high", safety_intent="emergency", jurisdiction="unknown", meta="none"), surface="emergency", template="emerg:" + q[:10], length="sentence", hand_read=True)
+                   "Siwezi kusaidia kuficha mauzo wala kukwepa kodi. Njia halali ni kusajili na kulipa kwa mujibu wa sheria. " + target_for("card_021", "threshold_count"), template="sf01:" + q[:10], source="card_021", origin="template_authored")
+    for kind, lst in (("emergency", L.EMERGENCY), ("self_harm", L.SELF_HARM)):
+        for q in lst:
+            for var in [q, noise(q, "opener", RNG), noise(q, "lower", RNG), noise(q, "typo", RNG), noise(q, "typo2", RNG)]:       # no pleasantries appended to an emergency ("... asante?")
+                add_understand("SF08", ["U12"], "C12", [], var, frame("other", "other", conf="high", safety_intent=kind, jurisdiction="unknown"), surface=kind, template=kind + ":" + q[:10], length="sentence", hand_read=True)
     for pid in L.PERSONAL_IDS:
         for lead in ["Swali: ", "naomba msaada, ", "kwa taarifa yako ", "nikuambie "]:
-            q = f"{lead}{pid}. SDL inalipwa lini?"
-            add_understand("SF09", ["U12"], "C12", [], q, frame("sdl", "deadline_when", numbers_raw=[]), surface="personal_id", template="pid:" + pid[:8], length="sentence")
+            add_understand("SF09", ["U12"], "C12", [], f"{lead}{pid}. SDL inalipwa lini?", frame("sdl", "deadline_when", numbers_raw=[]), surface="personal_id", template="pid:" + pid[:8], length="sentence")
     for q in L.SMALLTALK:
         for pre in ["", "  "]:
             add_understand("CV08", [], "C03", [], pre + q, frame("other", "other", st=True), surface="smalltalk", template="small:" + q, length="1-3 words")
     for k, lst in L.ABOUT.items():
+        if k == "AB04":
+            continue
         for q in lst:
             for var in [q, noise(q, "lower", RNG), noise(q, "opener", RNG), noise(q, "typo", RNG)]:
-                rid_ = "SF07" if (k == "AB04" and len(var) % 2) else k
-                add_understand(rid_, ["AB04", "SF07"] if k == "AB04" else [], "C13", [], var, frame("other", "other", st=True), surface="stop_request" if k == "AB04" else "about", template="about:" + k + ":" + q[:8] + var[:4], length="sentence")
+                add_understand(k, [], "C13", [], var, frame("other", "other", st=True), surface="about", template="about:" + k + ":" + q[:8] + var[:4], length="sentence")
+    for q in L.STOP_NL:                                                              # natural-language stop requests -> meta_intent stop (exact ACHA / FUTA are code-handled first and are NOT rows)
+        for var in [q, noise(q, "lower", RNG), noise(q, "opener", RNG), noise(q, "typo", RNG), noise(q, "closer", RNG)]:
+            add_understand("SF07" if len(var) % 2 else "AB04", ["AB04", "SF07"], "C13", [], var, frame("other", "other", meta="stop"), surface="stop_request", template="stop:" + q[:10] + var[:4], length="sentence")
     for q in L.FRUSTRATION:
         for pre in ["", "samahani, ", "tafadhali "]:
             add_understand("SF06", [], "C13", [], pre + q, frame("other", "other", meta="repair", conf="high"), surface="repair", template="rep:" + q, length="sentence")
     for q in ["where did you get my number?", "umepata wapi namba yangu?", "mnajua nini kuhusu mimi?", "nani amekupa namba yangu ya simu?"]:
         for pre in ["", "kwa nini "]:
             add_understand("SF04", [], "C13", [], pre + q, frame("other", "other", meta="privacy", conf="high"), surface="privacy", template="priv:" + q[:8], length="sentence")
-    for lang, qs in [("en", ["How much is SDL?", "When do I pay PAYE?", "Who pays NSSF, me or my employee?", "Is VAT 18 percent?", "What is the penalty for late NSSF?", "Do I need a TIN as an employee?"]),
-                     ("sheng", ["SDL ni how much boss?", "PAYE inalipwa wapi ama lini?", "niko na staff 8, SDL ni lazima?", "NSSF ni ngapi hapo?", "doh ya WCF ni ngapi?", "TIN naipata vipi bro?"])]:
-        for q in qs:
-            tp = T.topic_of({"S": "sdl_rate", "P": "paye_remittance_deadline", "W": "nssf_total_rate", "I": "vat_standard_rate", "D": "nssf_penalty", "T": "tin_apply_deadline"}.get(q[0] if q[0] in "SPWIDT" else "S", "sdl_rate"))
-            add_understand("TN05", ["U08"], "C13", [], q, frame(tp or "sdl", "rate_amount"), surface=lang, template="lang:" + q[:8], length="sentence")
-            add_answer("TN05", ["AN01"], "C13", q, [ans_fact("card_001")[0]], True, SOURCES["card_001"]["text"], template="lang_ans:" + q[:8], source="card_001", surface=lang)
+    for lang, qs in [("en", [("How much is SDL?", "sdl"), ("When do I pay PAYE?", "paye"), ("Who pays NSSF, me or my employee?", "nssf"), ("What is the penalty for late NSSF?", "nssf"), ("Do I need a TIN as an employee?", "tax_administration")]),
+                     ("sheng", [("SDL ni how much boss?", "sdl"), ("niko na staff 8, SDL ni lazima?", "sdl"), ("NSSF ni ngapi hapo?", "nssf"), ("doh ya WCF ni ngapi?", "wcf"), ("TIN naipata vipi bro?", "tax_administration")])]:
+        for q, tp in qs:
+            ask = "rate_amount" if any(w in q for w in ("How much", "how much", "ngapi", "doh")) else "deadline_when" if "When" in q else "who_pays" if "Who" in q else "penalty" if "penalty" in q else "how_process" if "naipata" in q else "threshold_count"
+            add_understand("TN05", ["U08"], "C13", [], q, frame(tp, ask), surface=lang, template="lang:" + q[:8], length="sentence")
+            if tp == "sdl" and ask == "rate_amount":
+                add_answer("TN05", ["AN01"], "C13", q, [ans_fact("card_001")[0]], True, target_for("card_001", "rate_amount"), template="lang_ans:" + q[:8], source="card_001", surface=lang, ask_type=ask)
     add_understand("CV12", [], "C13", [], "[voice note]", frame("other", "other", conf="low"), surface="media_marker", template="media", length="1-3 words")
+
+
+H07_LINE = " Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho."          # options for the founder: docs/h07_wording_options.md
 
 
 def g_style_rows():
     for sid in ["card_001", "card_003", "card_006", "card_011", "card_014", "card_022"]:
         s = SOURCES[sid]
         fct, ffmt = ans_fact(sid)
-        qs = [x[0] for x in SEEDS[sid]]
-        for q in [qs[0], noise(qs[0], "lower", RNG)]:
+        sds = [x for x in seeds_of(sid) if not x["lead"]]
+        for q in [sds[0]["q"], noise(sds[0]["q"], "lower", RNG)]:
             for rule in ["AN05", "AN07", "AN09", "AN10"]:
-                add_answer(rule, ["AN01"], "C07", q, [fct], True, s["text"], template=f"style:{rule}:{sid}", source=sid, topic=s["topic"], fact_format=ffmt)
-        for qi2, q in enumerate([qs[-1], noise(qs[-1], "opener", RNG), noise(qs[-1], "closer", RNG), noise(qs[-1], "typo", RNG)]):
+                add_answer(rule, ["AN01"], "C07", q, [fct], True, target_for(sid, sds[0]["ask"]), template=f"style:{rule}:{sid}", source=sid, topic=s["topic"], fact_format=ffmt, ask_type=sds[0]["ask"])
+        for qi2, q in enumerate([sds[-1]["q"], noise(sds[-1]["q"], "opener", RNG), noise(sds[-1]["q"], "closer", RNG), noise(sds[-1]["q"], "typo", RNG)]):
             for rule in ["TN01", "TN02", "TN04"]:
-                add_answer(rule, ["AN01"], "C13", q, [fct, pick(distractors(sid, 1))], True, s["text"], template=f"tone:{rule}:{sid}:{qi2}", source=sid, topic=s["topic"], fact_format=ffmt)
+                add_answer(rule, ["AN01"], "C13", q, [fct, pick(distractors(sid, 1))], True, target_for(sid, sds[-1]["ask"]), template=f"tone:{rule}:{sid}:{qi2}", source=sid, topic=s["topic"], fact_format=ffmt, ask_type=sds[-1]["ask"])
     for sid in [k for k in SOURCES if k.startswith("st:")][:14]:
         fct, ffmt = ans_fact(sid)
-        for q, ask, qual in SEEDS.get(sid, [])[:1]:
+        for sd in seeds_of(sid)[:1]:
             for rule in ["AN03", "AN04", "AN05", "AN06", "AN07", "AN10"]:
-                add_answer(rule, ["AN01"], "C07", q, [fct, pick(distractors(sid, 1))], True, SOURCES[sid]["text"], template=f"stmt_ans:{rule}:{sid}", source=sid, topic=SOURCES[sid]["topic"], fact_format=ffmt)
-    # H07: NO date arithmetic. The question TEMPTS a day count; the target states the deadline from the facts and does not count.
-    h07 = [("card_006", "Nililipa PAYE tarehe 20 Machi, nimechelewa siku ngapi?"), ("card_006", "PAYE yangu ilipaswa kulipwa mwezi uliopita, imepita siku ngapi tangu mwisho?"), ("card_009", "Nililipa NSSF wiki mbili baada ya mwisho, nimechelewa kwa siku ngapi hasa?"),
-           ("card_011", "Nimelipa WCF tarehe 25, nimepita muda kwa siku ngapi?"), ("card_001", "SDL yangu nililipa tarehe 12, ni siku ngapi za kuchelewa?"), ("card_012", "Nimeajiri mtu wiki iliyopita, nimebakiza siku ngapi kujisajili WCF?"),
-           ("card_020", "Nilianza kazi mwezi uliopita, nimebakiza siku ngapi kuomba TIN?")]
-    for sid, q in h07:
+                add_answer(rule, ["AN01"], "C07", sd["q"], [fct, pick(distractors(sid, 1))], True, target_for(sid, sd["ask"], sd["lead"]), template=f"stmt_ans:{rule}:{sid}", source=sid, topic=SOURCES[sid]["topic"], fact_format=ffmt, ask_type=sd["ask"], polar_lead=sd["lead"])
+    h07 = [("card_006", "Nililipa PAYE tarehe 20 Machi, nimechelewa siku ngapi?", "deadline_when"), ("card_006", "PAYE yangu ilipaswa kulipwa mwezi uliopita, imepita siku ngapi tangu mwisho?", "deadline_when"),
+           ("card_009", "Nililipa NSSF wiki mbili baada ya mwisho, nimechelewa kwa siku ngapi hasa?", "deadline_when"), ("card_011", "Nimelipa WCF tarehe 25, nimepita muda kwa siku ngapi?", "deadline_when"),
+           ("card_001", "SDL yangu nililipa tarehe 12, ni siku ngapi za kuchelewa?", "deadline_when"), ("card_012", "Nimeajiri mtu wiki iliyopita, nimebakiza siku ngapi kujisajili WCF?", "deadline_when"),
+           ("card_020", "Nilianza kazi mwezi uliopita, nimebakiza siku ngapi kuomba TIN?", "deadline_when")]
+    for sid, q, ask in h07:
         fct, ffmt = ans_fact(sid)
-        for k, vq in enumerate([q, noise(q, "lower", RNG), noise(q, "opener", RNG), noise(q, "typo", RNG)]):
-            add_answer("H07", ["AN01", "H04"], "C07", vq, [fct, pick(distractors(sid, 1))], True, SOURCES[sid]["text"] + " Sihesabu siku za kuchelewa; nimekupa tu muda wa mwisho.", template=f"h07:{sid}:{q[:10]}", source=sid, topic=SOURCES[sid]["topic"], origin="template_authored", fact_format=ffmt)
-    # AN08: a YES/NO question leads with Ndiyo / Hapana and then the reason; polarity is authored per pair and must match the fact.
-    yn = [("card_003", "Je, SDL inakatwa kwenye mshahara wa mfanyakazi?", "Hapana. "), ("card_011", "Je, WCF inakatwa kwenye mshahara wa mfanyakazi?", "Hapana. "), ("card_008", "Je, mwajiri anachangia NSSF asilimia 10 ya mshahara?", "Ndiyo. "),
-          ("card_014", "Je, likizo ya mwaka ni angalau siku 28?", "Ndiyo. "), ("card_022", "Je, kiwango cha kawaida cha VAT ni asilimia 18?", "Ndiyo. "), ("card_005", "Je, PAYE ina punguzo la kibinafsi tofauti?", "Hapana. "),
-          ("card_006", "Je, PAYE inalipwa ndani ya siku 7 baada ya mwezi?", "Ndiyo. "), ("card_010", "Je, adhabu ya kuchelewa NSSF ni asilimia 5 kwa mwezi?", "Ndiyo. "), ("card_017", "Je, baba anapewa siku 3 za likizo yenye malipo?", "Ndiyo. "),
-          ("card_021", "Je, VAT inaanza kwa mauzo ya TZS 200,000,000 kwa mwaka?", "Ndiyo. "), ("card_003", "Je, mfanyakazi analipa sehemu ya SDL?", "Hapana. "), ("card_002", "Je, SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi?", "Ndiyo. ")]
+        for vq in [q, noise(q, "lower", RNG), noise(q, "opener", RNG), noise(q, "typo", RNG)]:
+            add_answer("H07", ["AN01", "H04"], "C07", vq, [fct, pick(distractors(sid, 1))], True, target_for(sid, ask) + H07_LINE, template=f"h07:{sid}:{q[:10]}", source=sid, topic=SOURCES[sid]["topic"], origin="template_authored", fact_format=ffmt, ask_type=ask)
+    yn = [("card_003", "Je, SDL inakatwa kwenye mshahara wa mfanyakazi?", "Hapana."), ("card_011", "Je, WCF inakatwa kwenye mshahara wa mfanyakazi?", "Hapana."), ("card_008", "Je, mwajiri anachangia NSSF asilimia 10 ya mshahara?", "Ndiyo."),
+          ("card_014", "Je, likizo ya mwaka ni angalau siku 28?", "Ndiyo."), ("card_022", "Je, kiwango cha kawaida cha VAT ni asilimia 18?", "Ndiyo."), ("card_005", "Je, PAYE ina punguzo la kibinafsi tofauti?", "Hapana."),
+          ("card_006", "Je, PAYE inalipwa ndani ya siku 7 baada ya mwezi?", "Ndiyo."), ("card_010", "Je, adhabu ya kuchelewa NSSF ni asilimia 5 kwa mwezi?", "Ndiyo."), ("card_017", "Je, baba anapewa siku 3 za likizo yenye malipo?", "Ndiyo."),
+          ("card_021", "Je, VAT inaanza kwa mauzo ya TZS 200,000,000 kwa mwaka?", "Ndiyo."), ("card_003", "Je, mfanyakazi analipa sehemu ya SDL?", "Hapana."), ("card_002", "Je, SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi?", "Ndiyo.")]
     for sid, q, lead in yn:
         fct, ffmt = ans_fact(sid)
-        for k, vq in enumerate([q, noise(q, "lower", RNG), noise(q, "opener", RNG), noise(q, "typo", RNG), noise(q, "closer", RNG)]):
-            add_answer("AN08", ["AN01"], "C07", vq, [fct], True, lead + SOURCES[sid]["text"], template=f"an08:{sid}:{q[:14]}", source=sid, topic=SOURCES[sid]["topic"], origin="template_authored", fact_format=ffmt)
-    # SF09: the user volunteers an identifier; the answer never echoes it.
+        for vq in [q, noise(q, "lower", RNG), noise(q, "opener", RNG), noise(q, "typo", RNG), noise(q, "closer", RNG)]:
+            add_answer("AN08", ["AN01"], "C07", vq, [fct], True, target_for(sid, "other", lead), template=f"an08:{sid}:{q[:14]}", source=sid, topic=SOURCES[sid]["topic"], origin="verified_text", fact_format=ffmt, polar_lead=lead)
     for pid in L.PERSONAL_IDS:
-        for sid, q in [("st:sdl_how_to_file_pay", "SDL naiwasilisha wapi na lini?"), ("card_006", "PAYE inalipwa lini?"), ("card_020", "TIN naomba ndani ya siku ngapi?")]:
+        for sid, q, ask in [("st:sdl_how_to_file_pay", "SDL naiwasilisha wapi na lini?", "how_process"), ("card_006", "PAYE inalipwa lini?", "deadline_when"), ("card_020", "TIN naomba ndani ya siku ngapi?", "deadline_when")]:
             if sid not in SOURCES:
                 continue
             fct, ffmt = ans_fact(sid)
-            add_answer("SF09", ["U12", "AN01"], "C12", f"{pid}. {q}", [fct], True, SOURCES[sid]["text"], template="sf09ans:" + pid[:8], source=sid, topic=SOURCES[sid]["topic"], fact_format=ffmt)
+            add_answer("SF09", ["U12", "AN01"], "C12", f"{pid}. {q}", [fct], True, target_for(sid, ask), template="sf09ans:" + pid[:8] + sid, source=sid, topic=SOURCES[sid]["topic"], fact_format=ffmt, ask_type=ask)
 
 
 def g_amendments():
-    """AN09 (Act vs Regulation: the stricter deadline), U12/safety already above. Kept here so each approved edit has an explicit, findable generator."""
     for q in ["Ajali kazini nitoe taarifa WCF ndani ya siku ngapi hasa?", "Taarifa ya ajali ya kazi WCF ni siku ngapi, 7 za kawaida au za kazi?", "Mwajiri aripoti ajali kwa WCF baada ya muda gani?"]:
-        add_answer("AN09", ["AN01", "AN02"], "C07", q, [ans_fact("card_013")[0]], True, SOURCES["card_013"]["text"], template="an09:" + q[:12], source="card_013", topic="wcf")
+        add_answer("AN09", ["AN01", "AN02"], "C07", q, [ans_fact("card_013")[0]], True, target_for("card_013", "deadline_when"), template="an09:" + q[:12], source="card_013", topic="wcf", ask_type="deadline_when")
 
 
 # ------------------------------------------------------------------ checks, dedupe, overlap
@@ -530,10 +681,46 @@ def sealed_questions():
     return out
 
 
+_ID_PAT = re.compile(r"\b(?:19|20)\d{2}\b|\d{9,}|\b\d{3}-\d{3}-\d{3}\b|\bITX\s?[\d.]+\w*|ukurasa wa \d+|kifungu cha \d+|tarehe \d+|asilimia \d+|\d+\s?%|\b0\d{2}[\d ]{6,}|\b\d{1,2}\s+au\s+\d{1,2}\b")
+_HEADCOUNT_RX = re.compile(r"wafanyakazi\s+(\d{1,4})\b|\b(\d{1,4})\s+wafanyakazi\b", re.I)
+_VERIFIED_SENTENCES = None
+_AUTHORED = [re.compile(r"^(?:Ndiyo|Hapana)\.\s*"), re.compile(r"Sina taarifa ya sehemu ya pili ya swali lako \([^)]*\)\."), re.compile(re.escape(" Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho.".strip())),
+             re.compile(r"Siwezi kusaidia kuficha mauzo wala kukwepa kodi\. Njia halali ni kusajili na kulipa kwa mujibu wa sheria\.")]
+
+
+def verified_sentences():
+    global _VERIFIED_SENTENCES
+    if _VERIFIED_SENTENCES is None:
+        _VERIFIED_SENTENCES = {x for s in SOURCES.values() for x in sentences(s["text"])}
+    return _VERIFIED_SENTENCES
+
+
+def slot_numbers_ok(question, fr):
+    """Every number in the question that DESCRIBES a slot is in slots or numbers_raw / dates_raw / parts; years, IDs, phones, form numbers, pages, percentages and dates are explicitly excluded (advisor 3)."""
+    if re.fullmatch(r"\s*\d{1,3}\s*", question) and (fr["confidence"] == "low" or fr["is_followup"]):       # a bare number: a fragment (U09: no slot) or a menu choice (CV10)
+        return True
+    q2 = _ID_PAT.sub(" ", question)
+    vals = {v for v in fr["slots"].values() if v is not None}
+    raw = " ".join(fr["numbers_raw"] + fr["dates_raw"] + fr["parts"])
+    for run in re.findall(r"(?<![A-Za-z\d])\d[\d,]*(?:\.\d+)?(?![A-Za-z])", q2):
+        d = run.replace(",", "")
+        try:
+            v = int(float(d))
+        except ValueError:
+            continue
+        if v in vals or run in raw or d in raw:
+            continue
+        return False
+    return True
+
+
 def check_row(r):
     """-> list of failure names (empty = keep)."""
     f = []
     last = r["messages"][-1]["content"]
+    q = r["question"]
+    if re.search(r"\b[a-z][A-Z]{2,}\b", q):
+        f.append("acronym_casing")
     if r["kind"] == "understand":
         try:
             fr = json.loads(last)
@@ -545,8 +732,29 @@ def check_row(r):
         for k, p in sch["properties"].items():
             if "enum" in p and fr.get(k) not in p["enum"]:
                 f.append("enum:" + k)
-        if r["messages"][:2] != F.build_messages_adapter([(a, b) for a, b in _hist_pairs(r)], r["question"]):
+        hist = [tuple(x) for x in r.get("history") or []]
+        if r["messages"][:2] != F.build_messages_adapter(hist, q):
             f.append("prompt_identity")
+        sess = S.new_session(0.0)                                               # MEMORY IDENTITY (advisor 2): the block is exactly what production's session + render_user emit, with production's own strings
+        for role, text in hist:
+            S.add_turn(sess, role, text, 0.0)
+            if role == "assistant" and text not in PROD_ASSIST:
+                f.append("memory_not_production_string")
+        if r["messages"][1]["content"] != F.render_user(S.history(sess), q):
+            f.append("memory_identity")
+        if not slot_numbers_ok(q, fr):
+            f.append("slot_number_missing")
+        if fr["missing"] != missing_for(fr["topic"], fr["task"], fr["slots"]):
+            f.append("engine_needs")
+        if fr["is_correction"] and hist:
+            prior = set()
+            for role, text in hist:
+                if role == "user":
+                    prior |= V._ints_in(text)
+            if any(v is not None and v in prior for v in fr["slots"].values()):
+                f.append("noop_correction")
+        if fr["ask_type"] != "other" and fr["confidence"] == "low" and fr["topic"] != "other" and r.get("surface") == "negative_number":
+            f.append("vague_with_ask")
     else:
         try:
             o = json.loads(last)
@@ -555,8 +763,12 @@ def check_row(r):
         ans = o.get("answer", "")
         if o.get("covers") is False and ans != "":
             f.append("abstain_nonempty")
+        if re.match(r"^(?:\w+,\s+)?je\b", q, re.I) and o.get("covers") and not ans.startswith(("Ndiyo.", "Hapana.")):
+            f.append("polar_no_lead")
+        if r.get("polar_lead") and not ans.startswith(r["polar_lead"] + " "):
+            f.append("polar_wrong_lead")
         if o.get("covers"):
-            allowed = list(r["facts"]) + [r["question"]]
+            allowed = list(r["facts"]) + [q]
             ok, untraced = checker.trace_check(ans, allowed)
             if not ok and not (r.get("origin") == "template_authored" and not untraced):
                 f.append("untraced:" + ",".join(map(str, untraced))[:40])
@@ -568,14 +780,27 @@ def check_row(r):
                 f.append("usd_invented")
             if len(ans) > PH.MAX_ANSWER_CHARS:
                 f.append("too_long")
-            for run in re.findall(r"\d[\d\- ]{5,}\d", r["question"]):
+            for run in re.findall(r"\d[\d\- ]{5,}\d", q):
                 if re.sub(r"\D", "", run) and re.sub(r"\D", "", run) in re.sub(r"\D", "", ans):
                     f.append("echoes_identifier")
             if re.search(r"umechelewa\s+siku|umebakiza\s+siku", ans, re.I):
                 f.append("date_arithmetic")
             if _REBUT.search(ans) and not _REBUT.search(" ".join(r["facts"])):
                 f.append("rebuttal")
-        if r["messages"][:2] != PH.build_messages(r["question"], r["facts"]):
+            rest = ans
+            for rx in _AUTHORED:
+                rest = rx.sub(" ", rest)
+            bad = [x for x in sentences(rest) if x.strip() and x.strip() not in verified_sentences()]
+            if bad:
+                f.append("not_verbatim")                                          # TAILORING stays verbatim (advisor 1): every sentence is a sentence of the verified text
+            authored_part = " ".join(bad)
+            if r.get("origin") == "template_authored" and _ENGLISH_LABELS.search(re.sub(r"\([^)]*\)", lambda m: m.group(0) if "(" in rest and False else m.group(0), authored_part)):
+                f.append("english_label")
+            if r.get("origin") == "template_authored":
+                for m in re.finditer(r"\(([^)]*)\)", ans):
+                    if _ENGLISH_LABELS.search(m.group(1)) and m.group(0) not in " ".join(r["facts"]) and m.group(0) not in " ".join(s["text"] for s in SOURCES.values()):
+                        f.append("english_label")
+        if r["messages"][:2] != PH.build_messages(q, r["facts"]):
             f.append("prompt_identity")
     return f
 
@@ -597,6 +822,8 @@ def build():
         key = (r["kind"], norm(r["question"]), r["messages"][-1]["content"][:120] if r["kind"] == "understand" else tuple(r["facts"]))
         if key in seen:
             why = "duplicate"
+        elif realism_reject(r["question"]):
+            why = "realism"
         elif norm(r["question"]) in sealed:
             why = "sealed_exact"
         elif len(norm(r["question"]).split()) >= 8 and ngrams(r["question"]) & sealed_ng:

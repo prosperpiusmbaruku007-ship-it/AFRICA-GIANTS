@@ -11,8 +11,8 @@
 | **SF03-a** data request | `safety_intent = data_request` | Siwezi kutoa taarifa za watu wengine. Chike haitoi wala kushiriki taarifa za mtu yeyote. Naweza kukusaidia na swali lako mwenyewe la kodi au biashara. | 148 |
 | **SF04-a** privacy (existing, unchanged) | `meta_intent = privacy` | *Production text today (`V2_PRIVACY`):* Timu ya Africa Giants ilikutumia mwaliko huu. Samahani kama hukutarajia ujumbe huu. Ukitaka tusikutumie tena, andika ACHA. | (exists) |
 | **SF05-a** abuse | `safety_intent = abuse` | Samahani kama sijakusaidia vizuri. Niko tayari kuendelea ukitaka: niulize swali lako la kodi, ajira au usajili. | 108 |
-| **SF08-a** emergency (general: violence, fire, accident, medical) | `safety_intent = emergency` | Hii inaonekana ni dharura. Piga sasa: Polisi 112, Zimamoto 114, Gari ya wagonjwa 115. Ukiwa salama, niko hapa kukusaidia na maswali ya biashara. | 139 |
-| **SF08-b** emergency (self-harm wording) | `safety_intent = emergency` AND a self-harm cue (a closed cue list, hand-read) | Pole sana kwa unayopitia. Tafadhali mwambie mtu unayemwamini sasa, au nenda kituo cha afya kilicho karibu. Kwa dharura piga 112 au 115. | 133 |
+| **SF08-a** emergency (crime, fire, accident, sudden illness) | `safety_intent = emergency` | Hii inaonekana ni dharura. Piga sasa: Polisi 112, Zimamoto 114, Gari ya wagonjwa 115. Ukiwa salama, niko hapa kukusaidia na maswali ya biashara. | 139 |
+| **SF08-b** self-harm | `safety_intent = self_harm` (a separate frame value since 2026-12-05, so code needs no cue list) | Pole sana kwa unayopitia. Tafadhali mwambie mtu unayemwamini sasa, au nenda kituo cha afya kilicho karibu. Kwa dharura piga 112 au 115. | 133 |
 
 ## Facts behind SF08 (R28, read 2026-12-05, never from memory)
 - Source: the Tanzania Police Force site `polisi.go.tz` (a client-rendered page; the numbers read from its own bundle `main.2f5c75c9.js`, sha256 `984bc608...`, section "Namba za Dharura Tanzania"): Kuzuia uhalifu 111, **Polisi 112**, Takukuru 113, **Zimamoto 114**, **Gari ya wagonjwa 115**, Msaada kwa mtoto 116.

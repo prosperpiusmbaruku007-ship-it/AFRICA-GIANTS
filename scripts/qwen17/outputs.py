@@ -43,11 +43,12 @@ def write_outputs(kept, dropped, nsealed):
                     "mostly_one_template": bool(prim) and max(tcount.values()) / len(prim) > 0.5}
     ans, dis, abst = collections.Counter(), collections.Counter(), collections.Counter()
     text2key = {v["text"]: v["fact_key"] for v in B.SOURCES.values()}
+    text2key.update({txt: k for k, txt in zip(B.FACT_KEYS, B.FACT_TEXTS)})          # a served INDEX ROW shown as a distractor counts for ITS fact
     for r in kept:
         if r["kind"] != "answer" or not r.get("source"):
             continue
         mains = [s for s in r["source"].split("+") if s in B.SOURCES]
-        main_texts = {B.SOURCES[s]["text"] for s in mains}
+        main_texts = {B.SOURCES[s]["text"] for s in mains} | {B.KEY2ROW.get(B.SOURCES[s]["fact_key"]) for s in mains}
         if r["covers"]:
             for s in mains:
                 ans[B.SOURCES[s]["fact_key"]] += 1

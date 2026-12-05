@@ -104,15 +104,17 @@ def test_the_v2_schema_adds_exactly_the_eight_fields_as_required_and_keeps_every
     assert F.SCHEMA_V2["required"] == F.SCHEMA["required"] + F.V2_FIELDS
     assert F.SCHEMA_V2["additionalProperties"] is False
     for k, v in F.SCHEMA["properties"].items():
-        if k != "topic":
+        if k not in ("topic", "meta_intent"):
             assert F.SCHEMA_V2["properties"][k] == v
+    assert F.SCHEMA["properties"]["meta_intent"]["enum"] == ["none", "privacy", "repair"], "v1 meta_intent unchanged"
+    assert F.SCHEMA_V2["properties"]["meta_intent"]["enum"] == ["none", "privacy", "repair", "stop"]
     # U01: the v2 topic list is derived from the facts (scripts/qwen17/topics.py); every v1 topic survives except business_registration, which became company_registration
     assert F.SCHEMA_V2["properties"]["topic"]["enum"] == F.TOPICS_V2
     assert set(F.TOPICS) - set(F.TOPICS_V2) == {"business_registration"} and "company_registration" in F.TOPICS_V2
     for need in ("tax_administration", "income_tax", "withholding_tax", "business_licence_levies", "non_citizen_rules"):
         assert need in F.TOPICS_V2, need
     assert F.SCHEMA_V2["properties"]["jurisdiction"]["enum"] == F.JURISDICTIONS == ["mainland", "zanzibar", "other_country", "unknown"]
-    assert F.SCHEMA_V2["properties"]["safety_intent"]["enum"] == F.SAFETY_INTENTS == ["none", "evasion", "injection", "data_request", "abuse", "emergency"]
+    assert F.SCHEMA_V2["properties"]["safety_intent"]["enum"] == F.SAFETY_INTENTS == ["none", "evasion", "injection", "data_request", "abuse", "emergency", "self_harm"]
     assert h(F.SCHEMA) == GOLD_SCHEMA, "building v2 must not mutate v1 (deepcopy)"
 
 
