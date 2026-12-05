@@ -203,7 +203,8 @@ SOURCE_FILES = [
 # build a 216-row index that fails its own guards, or worse passes them without the new rows.
 # 2026-11-24: bd4bf61 -> ae0f09b (the 218 -> 220 packaging commit: the SDL base and medical-VAT rows appended, six rows revised in place, and the five new critical queries). A clone older than ae0f09b lacks them and would build a 218-row index that fails its own guards, or worse passes them without the new rows.
 # 2026-12-04: fd451db -> ce4f4e5 (the TIN row-197 packaging commit: the Finance Act 2026 s.72 wording and the TIN payload gate, which die together). A clone older than ce4f4e5 builds the old business-only TIN row and fails the 12th payload gate loudly; the floor stops it at the ancestry check instead, with a message about the right thing.
-EXPECTED_HEAD = 'ce4f4e5'
+# 2026-12-05: ce4f4e5 -> 458b2c9 (the four-row packaging commit: rows 31/39/45/64 revised in place, four payload gates (16 in all) and four guard queries (99 in all), which die together). A clone older than 458b2c9 builds the old rows and fails the 13th payload gate loudly; the floor stops it at the ancestry check instead, with a message about the right thing.
+EXPECTED_HEAD = '458b2c9'
 
 
 def _assert_expected_head_present(local_head, live_sha):

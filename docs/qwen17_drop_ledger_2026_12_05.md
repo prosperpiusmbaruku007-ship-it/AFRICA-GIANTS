@@ -31,10 +31,10 @@ Measured in the current 2,605 kept rows (`datasets/qwen17/train.jsonl` + `valid.
 | approved **cards** (`card_*`) | 1,153 | 860 / 293 | 22 approved cards; fixed until more cards are approved |
 | everything else (routing, scope, safety, social, style, numbers, fragments, amendments) | 1,192 | 0 / 1,192 | does not grow with statements |
 
-| scenario | statement rows | + cards + other (fixed, 2,345) | projected kept |
-|---|---|---|---|
-| low: 224 statements at today's 17 rows each, **no teacher uplift** | ~3,800 | 2,345 | **~6,150** |
-| central: the same plus the teacher stage (224 facts x 3 asks, about 650 items; assume 3 to 4 surviving rows per item, ~2,000-2,600) | ~6,000 | 2,345 | **~8,300** |
-| high: 27 rows per statement (the best current sources) plus teacher | ~8,600 | 2,345 | ~10,900 |
+| scenario | statement rows | teacher rows | + cards + other (fixed, 2,345) | projected kept |
+|---|---|---|---|---|
+| low: 224 statements at today's 17.3 rows each, **no teacher uplift** | ~3,800 | 0 | 2,345 | **~6,150** |
+| central: the same, plus the teacher stage (the full plan is **581 items for 205 facts**; 19 facts are hand-authored; assume half the items survive the answerability and sealed filters and each survivor feeds ~3.5 rows) | ~3,800 | ~1,000 | 2,345 | **~7,150** |
+| high: 27 rows per statement (the best current sources) and 80% of items surviving at ~4 rows each | ~6,050 | ~1,860 | 2,345 | ~10,250 |
 
-**What would move it:** how many of the ~650 teacher items survive the realism, answerability and sealed-overlap filters (sealed overlap is 11.3% of built rows today, duplicates 14.2%); and whether the 14 approved statements with no rows yet are a seed-frame gap in the builder or by design. **Only the teacher smoke test and a first full teacher run measure the survival rate; until then trust the low figure and treat the central one as a hope.** Today: **29/224 statements approved; 15 of them producing rows.**
+**What would move it:** how many of the 581 teacher items survive the realism, answerability and sealed-overlap filters (sealed overlap is 11.3% of built rows today, duplicates 14.2%); and whether the 14 approved statements with no rows yet are a seed-frame gap in the builder or by design. **Only the teacher smoke test and a first full teacher run measure the survival rate; until then trust the low figure and treat the central one as a hope (its 50% survival and 3.5 rows per survivor are assumptions, not measurements).** Today: **29/224 statements approved; 15 of them producing rows.**

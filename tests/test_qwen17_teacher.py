@@ -136,3 +136,23 @@ def test_the_kaggle_script_is_plain_python_with_no_notebook_syntax():
     for i, line in enumerate(src.splitlines(), 1):
         assert not line.lstrip().startswith(("!", "%")), f"line {i}: notebook syntax"
     assert "SMOKE = " in src and "AFRICA_GIANTS" in src and "import modal" not in src and "from modal" not in src
+
+
+def test_smoke_is_chosen_by_an_environment_variable_and_defaults_to_the_safe_mode():
+    """The founder must never hand-edit a constant (2026-12-05): the cell sets TEACHER_SMOKE. Unset or garbled must mean SMOKE, so a forgotten variable costs a 3-fact run and never an unintended full one."""
+    import importlib.util
+    path = os.path.join(_ROOT, "scripts", "qwen17", "kaggle_teacher_questions.py")
+    spec = importlib.util.spec_from_file_location("_kaggle_teacher_mod", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    f = mod.smoke_enabled
+    assert f({}) is True and f({"TEACHER_SMOKE": "1"}) is True and f({"TEACHER_SMOKE": "yes"}) is True and f({"TEACHER_SMOKE": "banana"}) is True and f({"TEACHER_SMOKE": ""}) is True
+    for off in ("0", "false", "False", " NO ", "off"):
+        assert f({"TEACHER_SMOKE": off}) is False, off
+    src = open(path, encoding="utf-8").read()
+    assert 'teacher_questions_smoke.jsonl' in src and 'teacher_report_smoke.json' in src, "smoke and full outputs must be different files so they never resume each other"
+    assert "TEACHER_SMOKE=0" in src and "3 items for 3 facts" in src and "9 items" not in src, "the expected output was corrected from 9 items to 3"
+    assert "reset" in src and "origin/main" in src, "a re-run must pull, not reuse a stale checkout"
+    assert mod.SMOKE_PICKS == (("sdl_rate", "rate_amount"), ("paye_p9_deadline", "deadline_when"), ("OSHA_penalties", "penalty")), "smoke facts whose ask fits the fact"
+    keys = {k for k in json.load(open(os.path.join(_ROOT, "scripts", "locked_facts.json"), encoding="utf-8"))}
+    assert all(k in keys for k, _ in mod.SMOKE_PICKS), "every smoke fact must exist"

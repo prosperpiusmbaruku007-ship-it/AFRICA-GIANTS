@@ -5,16 +5,22 @@ WHAT IT DOES: clones the repo, builds the fact plan from the 224 served index ro
 candidates that pass the builder's checkers + the realism filter + the sealed-overlap guards (exact, 8-gram, e5 paraphrase >= 0.95 to the strict sealed set) + an ANSWERABILITY re-check by the same model. It writes NO answers.
 Nothing is used by training until the founder approves the questions. No participant text, no external API, no Modal.
 
-SMOKE TEST:  set SMOKE = True below (3 facts, 1 ask each). EXPECTED OUTPUT (shape; numbers vary):
+MODE (no hand-editing): the environment variable TEACHER_SMOKE decides. UNSET or anything except 0/false/no/off = SMOKE (the safe default: 3 facts, 1 ask each, nothing uploaded). TEACHER_SMOKE=0 = FULL RUN. The first log line says which mode ran.
+
+SMOKE TEST EXPECTED OUTPUT (shape; numbers vary):
+    [mode] SMOKE (TEACHER_SMOKE='1'): 3 facts (sdl_rate / rate, paye_p9_deadline / deadline, OSHA_penalties / penalty), 2 candidates per item, nothing uploaded
     [step 1/6] deps ok
-    [step 2/6] repo cloned at <sha>
-    [step 3/6] plan: 9 items for 3 facts
+    [step 2/6] repo at <sha> (cloned fresh, or fetched and reset to origin/main)
+    [step 3/6] plan: 3 items for 3 facts
     [step 4/6] model loaded in <s>s on Tesla T4 (peak VRAM <x> GiB)
-    [teacher] 9/9 planned, accepted <n>, rejected <m>
-    [step 6/6] DONE: accepted <n> questions for <k> facts -> /kaggle/working/teacher_questions.jsonl
-  PASS if: the model loads, accepted >= 3, the file exists, and every printed rejection reason is one of
+    [step 5/6] guards ready: <n> sealed questions, <m> strict
+    [teacher] 3/3 planned, accepted <a>, rejected <r>
+    rejected by reason: {...}
+    [step 6/6] DONE (SMOKE): accepted <a> questions covering <k> facts (plan was 3 items for 3 facts) -> /kaggle/working/teacher_questions_smoke.jsonl
+  A smoke run plans 3 items and sends 2 candidates each (6 candidates), and keeps at most ONE question per item, so <a> is at most 3.
+  PASS if: the model loads, the plan line says 3 items for 3 facts, <a> is 2 or 3 (0 or 1 means look at the printed rejection reasons before the full run), the smoke file exists, and every rejection reason is one of
   length, not_swahili, id_or_url, section_number, realism, acronym_casing, duplicate, sealed_exact, sealed_8gram, copies_fact, sealed_paraphrase, unparseable, not_answerable_or_wrong_ask.
-FULL RUN: SMOKE = False. Plan = 224 facts x 3 asks (about 650 items) x 4 candidates, batched 16. The log prints a running count; the artifact is written after every batch and the script RESUMES if you re-run it.
+FULL RUN: TEACHER_SMOKE=0. Plan = 205 facts x up to 3 asks = 581 items (19 of the 224 are hand-authored: the 15 listed GN487A activities and 4 skipped keys) x 4 candidates, batched 16, written to teacher_questions.jsonl (a different file from the smoke output, so the two never mix). The log prints a running count; the artifact is written after every batch and the script RESUMES if you re-run it.
 Secrets: optional Kaggle secret AFRICA_GIANTS (a HuggingFace token) to upload the result to the private dataset repo; without it the file stays in /kaggle/working."""
 import json
 import os
@@ -22,11 +28,17 @@ import subprocess
 import sys
 import time
 
-SMOKE = False
+def smoke_enabled(env):
+    """SMOKE unless TEACHER_SMOKE is explicitly 0/false/no/off: forgetting the variable can only ever cost a 3-fact run, never an unintended full one."""
+    return str(env.get("TEACHER_SMOKE", "1")).strip().lower() not in ("0", "false", "no", "off")
+
+
+SMOKE = smoke_enabled(os.environ)
+SMOKE_PICKS = (("sdl_rate", "rate_amount"), ("paye_p9_deadline", "deadline_when"), ("OSHA_penalties", "penalty"))
 MODEL_ID = "Qwen/Qwen3-14B"
 REPO_URL = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
 WORK = "/kaggle/working"
-OUT = os.path.join(WORK, "teacher_questions.jsonl")
+OUT = os.path.join(WORK, "teacher_questions_smoke.jsonl" if SMOKE else "teacher_questions.jsonl")
 HF_REPO = "prospAprospA007/africa-giants-qwen17-data"
 N_CANDIDATES = 2 if SMOKE else 4
 BATCH = 9 if SMOKE else 16
@@ -46,13 +58,24 @@ def sh(cmd, **kw):
 
 def main():
     t0 = time.time()
+    if SMOKE:
+        print(f"[mode] SMOKE (TEACHER_SMOKE={os.environ.get('TEACHER_SMOKE', '1')!r}): 3 facts, 1 ask each, {N_CANDIDATES} candidates per item, nothing uploaded", flush=True)
+        if os.path.exists(OUT):
+            os.remove(OUT)                                  # a smoke run never resumes: it must measure THIS run
+    else:
+        print(f"[mode] FULL (TEACHER_SMOKE={os.environ.get('TEACHER_SMOKE')!r}): 205 facts x up to 3 asks (581 items), {N_CANDIDATES} candidates per item", flush=True)
     sh([sys.executable, "-m", "pip", "install", "-q", "transformers>=4.51", "accelerate", "bitsandbytes", "sentence-transformers", "numpy"])
     step(1, "deps ok")
     repo = os.path.join(WORK, "AFRICA-GIANTS")
     if not os.path.isdir(repo):
         sh(["git", "clone", "--depth", "1", REPO_URL, repo])
+        how = "cloned fresh"
+    else:                                                   # a re-run in the same session must not test a stale checkout
+        sh(["git", "-C", repo, "fetch", "--depth", "1", "origin", "main"])
+        sh(["git", "-C", repo, "reset", "--hard", "origin/main"])
+        how = "fetched and reset to origin/main"
     sha = sh(["git", "-C", repo, "rev-parse", "--short", "HEAD"])
-    step(2, f"repo cloned at {sha}")
+    step(2, f"repo at {sha} ({how})")
     sys.path.insert(0, repo)
     sys.path.insert(0, os.path.join(repo, "scripts"))
     sys.path.insert(0, os.path.join(repo, "scripts", "qwen17"))
@@ -60,7 +83,16 @@ def main():
     import precompute_rag_embeddings as P
     import teacher_questions as TQ
     texts, keys, _ = P.build_fact_texts()
-    plan = TQ.plan(keys, texts, per_fact_asks=1 if SMOKE else 3, max_facts=3 if SMOKE else None)
+    plan = TQ.plan(keys, texts, per_fact_asks=3)
+    if SMOKE:
+        # Three facts whose ask type FITS the fact (a rate, a deadline, a penalty). The plan's own first three items were three PAYE rate facts all asked for a DEADLINE: the answerability re-check would
+        # reject every one, and a healthy pipeline would look like a failed smoke test. Looked up by key; a missing key aborts rather than shrinking the smoke.
+        picked = []
+        for key, ask in SMOKE_PICKS:
+            base = next((p for p in plan if p["key"] == key), None)
+            assert base is not None, f"smoke fact {key} is not in the plan"
+            picked.append(dict(base, ask=ask))
+        plan = picked
     step(3, f"plan: {len(plan)} items for {len({p['key'] for p in plan})} facts")
 
     import torch
@@ -98,9 +130,13 @@ def main():
     step(5, f"guards ready: {len(guards.sealed)} sealed questions, {len(strict_q)} strict")
     stats = TQ.run(lambda msgs: generate(msgs), guards, plan, OUT, n_candidates=N_CANDIDATES, batch=BATCH)
     cov = TQ.coverage(keys, OUT)
-    json.dump({"stats": stats, "coverage": cov, "model": MODEL_ID, "repo_sha": sha, "smoke": SMOKE}, open(os.path.join(WORK, "teacher_report.json"), "w"), indent=1)
+    json.dump({"stats": stats, "coverage": cov, "model": MODEL_ID, "repo_sha": sha, "smoke": SMOKE}, open(os.path.join(WORK, "teacher_report_smoke.json" if SMOKE else "teacher_report.json"), "w"), indent=1)
     print("rejected by reason:", stats["rejected"], flush=True)
-    step(6, f"DONE: accepted {stats['accepted']} questions for {cov['facts'] - len(cov['below'])} facts (below 3 per fact: {len(cov['below'])}) -> {OUT} in {time.time() - t0:.0f}s")
+    covered = len({json.loads(l)["key"] for l in open(OUT, encoding="utf-8") if l.strip()}) if os.path.exists(OUT) else 0
+    if SMOKE:
+        step(6, f"DONE (SMOKE): accepted {stats['accepted']} questions covering {covered} facts (plan was {len(plan)} items for {len({p['key'] for p in plan})} facts) -> {OUT} in {time.time() - t0:.0f}s")
+    else:
+        step(6, f"DONE (FULL): accepted {stats['accepted']} questions covering {covered} of {cov['facts']} facts; {cov['facts'] - len(cov['below'])} facts have 3 or more, {len(cov['below'])} are below 3 -> {OUT} in {time.time() - t0:.0f}s")
     token = None
     try:
         from kaggle_secrets import UserSecretsClient
