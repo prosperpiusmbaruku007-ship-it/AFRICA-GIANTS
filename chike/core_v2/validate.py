@@ -15,6 +15,20 @@ _K_SLANG = re.compile(r"(\d[\d,.]*)\s?(k|m)\b", re.IGNORECASE)
 _SCALE = {"k": 1000, "m": 1000000}
 
 
+def _slang_amount(n, scale):
+    """"450k" -> 450,000; "1.5m" / "2,5m" -> 1,500,000 / 2,500,000 (a ONE-or-TWO-digit tail after a separator is a DECIMAL); "1,500k" -> 1,500,000 (a 3-digit tail is thousands grouping). Before 2026-12-05 the
+    separator was simply deleted, so "TZS 1.5m" grounded 15,000,000 (founder-approved U05 fix). None when it is not a number."""
+    n = n.strip()
+    if re.fullmatch(r"\d+", n):
+        return int(n) * scale
+    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", n):
+        return int(re.sub(r"[.,]", "", n)) * scale
+    if re.fullmatch(r"\d+[.,]\d{1,2}", n):
+        whole, frac = re.split(r"[.,]", n)
+        return int(whole) * scale + int(frac) * scale // (10 ** len(frac))
+    return None
+
+
 def _ints_in(text):
     low = text.lower()
     out = set()
@@ -23,9 +37,9 @@ def _ints_in(text):
         if d.isdigit():
             out.add(int(d))
     for n, u in _K_SLANG.findall(low):
-        d = re.sub(r"[,.]", "", n)
-        if d.isdigit():
-            out.add(int(d) * _SCALE[u])
+        v = _slang_amount(n, _SCALE[u])
+        if v is not None:
+            out.add(v)
     try:
         for v in swn.parse_amounts(text):
             out.add(int(v))

@@ -182,16 +182,8 @@ def test_PLANT_abstain_with_text_is_caught():
     assert "abstain_nonempty" in B.check_row(r)
 
 
-# ---- the production number parser, measured against the gold forms (SHRINK-ONLY) ----
-KNOWN_PARSER_GAPS = {"laki tatu na elfu hamsini", "nusu milioni"}
-
-
-def test_known_gaps_in_the_production_grounding_parser_are_pinned_and_can_only_shrink():
-    gaps = set()
-    for txt, val in L.NUMBER_FORMS + L.HEADCOUNT_FORMS:
-        if val not in V._ints_in(f"mshahara ni {txt}"):
-            gaps.add(txt)
-    assert gaps <= KNOWN_PARSER_GAPS, f"a NEW number form is not grounded: {gaps - KNOWN_PARSER_GAPS}"
-    # the two known gaps are real today: "laki tatu na elfu hamsini" reads as 5,300,000 (350,000 is never offered) and "nusu milioni" reads as nothing
-    assert V._ints_in("laki tatu na elfu hamsini") == {5300000} or 350000 not in V._ints_in("laki tatu na elfu hamsini")
-    assert 500000 not in V._ints_in("nusu milioni")
+# ---- the production number parser, measured against the gold forms ----
+def test_every_gold_number_form_is_grounded_by_the_production_parser():
+    """Was a shrink-only list of two known gaps (2026-12-05); the founder-approved parser fix (tests/test_swahili_numbers_u05_forms.py) closed both, so the list is now EMPTY and must stay so."""
+    gaps = {txt for txt, val in L.NUMBER_FORMS + L.HEADCOUNT_FORMS if val not in V._ints_in(f"mshahara ni {txt}")}
+    assert gaps == set(), gaps

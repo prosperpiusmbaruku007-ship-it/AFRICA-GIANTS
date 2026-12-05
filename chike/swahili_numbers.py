@@ -73,6 +73,13 @@ def _value(tokens):
     if not tokens:
         return Decimal(0)
     if tokens[0] in BIG_SCALE:                           # "milioni <sub-number>"
+        # COMPOUND (founder-approved 2026-12-05, U05): "laki tatu na elfu hamsini" = 300,000 + 50,000 and "milioni mbili na laki tano" = 2,000,000 + 500,000. A LATER scale word that follows "na" and is
+        # STRICTLY SMALLER than the leading one starts a new group, so the groups ADD. Before this the rest of the run was read as one small number: 100,000 x (3 + 50) = 5,300,000 (a wrong figure
+        # that grounded) and 1,000,000 x (2 + 5) = 7,000,000.
+        lead = BIG_SCALE[tokens[0]]
+        for i in range(2, len(tokens)):
+            if tokens[i] in BIG_SCALE and tokens[i - 1] == "na" and BIG_SCALE[tokens[i]] < lead:
+                return _value(tokens[:i - 1]) + _value(tokens[i:])
         rest = _value(tokens[1:])
         return Decimal(BIG_SCALE[tokens[0]]) * (rest if rest else Decimal(1))
     return _value_small(tokens)
@@ -354,7 +361,11 @@ def parse_amounts_located(text):
                 # regex wrongly suppresses nat_05 ("asilimia tatu na nusu YA nini" = 3.5%):
                 # it matches 'nusu ya' while the actual run starts at 'tatu'. Run-initial is
                 # the only formulation that separates the two constructions.
-                if run[0] not in FRACTION:
+                if run[0] in ("nusu", "robo") and len(run) >= 2 and run[1] in BIG_SCALE:
+                    # "nusu milioni" = 500,000, "robo milioni" = 250,000, "nusu laki" = 50,000 (founder-approved 2026-12-05, U05): a fraction word DIRECTLY before a scale word is an AMOUNT, not the
+                    # "<fraction> ya <N>" quantifier the suppression below exists for (that one has a number, then "ya").
+                    found.append((start, FRACTION[run[0]] * BIG_SCALE[run[1]]))
+                elif run[0] not in FRACTION:
                     val = _value(run)
                     if val > 0:
                         found.append((start, val))
