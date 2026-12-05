@@ -10,6 +10,10 @@ Runs `scripts/qwen17/kaggle_teacher_questions.py` with Qwen/Qwen3-14B (4-bit) to
 - **The smoke facts are chosen so the ask FITS the fact:** `sdl_rate` (rate), `paye_p9_deadline` (deadline), `OSHA_penalties` (penalty). The plan's own first three items were three PAYE rate facts all asked for a deadline, which the answerability re-check rejects: a healthy pipeline would have looked like a failed smoke test.
 - **Corrected expected output: 3 items for 3 facts** (the earlier text said 9). The full plan is **581 items for 205 facts** (19 of the 224 are hand-authored), not "about 650 for 224".
 
+## Fixed after the first Kaggle attempt (2026-12-05): FileNotFoundError 'scripts/locked_facts.json'
+
+`precompute_rag_embeddings.build_fact_texts` opens `scripts/locked_facts.json` relative to the working directory, and the cell ran the script from `/kaggle/working`. The script now calls `enter_repo(repo)` itself (chdir to the repo root, code on `sys.path`) before it builds anything, so it works from ANY directory and the cell below needs no `os.chdir` into the repo. `tests/test_qwen17_teacher.py::test_the_script_runs_its_setup_from_any_working_directory` runs the real setup from another directory (and a control arm that skips `enter_repo` must fail the same way, so the test cannot be inert). **Pull the commit I give you in the push message before re-running.**
+
 ## Kaggle settings
 
 - **Accelerator: GPU** (T4 x2 or P100; the 4-bit 14B model needs it).

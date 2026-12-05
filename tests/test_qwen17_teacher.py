@@ -156,3 +156,27 @@ def test_smoke_is_chosen_by_an_environment_variable_and_defaults_to_the_safe_mod
     assert mod.SMOKE_PICKS == (("sdl_rate", "rate_amount"), ("paye_p9_deadline", "deadline_when"), ("OSHA_penalties", "penalty")), "smoke facts whose ask fits the fact"
     keys = {k for k in json.load(open(os.path.join(_ROOT, "scripts", "locked_facts.json"), encoding="utf-8"))}
     assert all(k in keys for k, _ in mod.SMOKE_PICKS), "every smoke fact must exist"
+
+
+def test_the_script_runs_its_setup_from_any_working_directory(tmp_path):
+    """2026-12-05 Kaggle smoke died with FileNotFoundError 'scripts/locked_facts.json': the cell ran the script from /kaggle/working and precompute_rag_embeddings opens that path RELATIVE to the cwd.
+    Run the real setup (enter_repo, then the real build_fact_texts) in a fresh process whose cwd is NOT the repo; the control arm skips enter_repo and must fail the same way (R26)."""
+    import subprocess
+    path = os.path.join(_ROOT, "scripts", "qwen17", "kaggle_teacher_questions.py")
+    body = (
+        "import importlib.util, sys\n"
+        f"spec = importlib.util.spec_from_file_location('_t', {path!r}); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n"
+        "ENTER\n"
+        "sys.path.insert(0, %r); sys.path.insert(0, %r)\n"
+        "import precompute_rag_embeddings as P\n"
+        "texts, keys, _ = P.build_fact_texts()\n"
+        "print('OK', len(keys))\n"
+    ) % (os.path.join(_ROOT, "scripts"), _ROOT)
+    run = lambda enter: subprocess.run([sys.executable, "-I", "-c", body.replace("ENTER", enter)], cwd=str(tmp_path), capture_output=True, text=True, timeout=300)
+    good = run(f"m.enter_repo({_ROOT!r})")
+    assert good.returncode == 0 and "OK 224" in good.stdout, good.stdout + good.stderr
+    bad = run("pass")
+    assert bad.returncode != 0 and "locked_facts.json" in bad.stderr, "the control must fail from another directory, or the test proves nothing"
+    src = open(path, encoding="utf-8").read()
+    main_src = ast.get_source_segment(src, next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "main"))
+    assert main_src.index("enter_repo(repo)") < main_src.index("build_fact_texts"), "main must enter the repo before building the fact texts"

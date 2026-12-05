@@ -56,6 +56,14 @@ def sh(cmd, **kw):
     return r.stdout.strip()
 
 
+def enter_repo(repo):
+    """Make the repo the working directory and put its code on sys.path. precompute_rag_embeddings reads 'scripts/locked_facts.json' RELATIVE to the cwd, so a script started from anywhere else
+    (the Kaggle cell runs from /kaggle/working) raised FileNotFoundError in build_fact_texts on the 2026-12-05 smoke run. Called from main(), never at import (R40)."""
+    os.chdir(repo)
+    for sub in (("scripts", "qwen17"), ("scripts",), ()):
+        sys.path.insert(0, os.path.join(repo, *sub))
+
+
 def main():
     t0 = time.time()
     if SMOKE:
@@ -76,9 +84,7 @@ def main():
         how = "fetched and reset to origin/main"
     sha = sh(["git", "-C", repo, "rev-parse", "--short", "HEAD"])
     step(2, f"repo at {sha} ({how})")
-    sys.path.insert(0, repo)
-    sys.path.insert(0, os.path.join(repo, "scripts"))
-    sys.path.insert(0, os.path.join(repo, "scripts", "qwen17"))
+    enter_repo(repo)
     import numpy as np
     import precompute_rag_embeddings as P
     import teacher_questions as TQ
