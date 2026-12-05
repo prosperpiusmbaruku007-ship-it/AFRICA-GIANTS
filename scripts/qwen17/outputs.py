@@ -62,7 +62,7 @@ def write_outputs(kept, dropped, nsealed):
     for k in B.FACT_KEYS:
         a, d, b = ans[k], dis[k], abst[k]
         facts_cov[k] = {"topic": B.FACT_TOPIC[k], "answered": a, "distractor": d, "abstain": b, "status": "covered" if a and d and b else ("PARTIAL" if a or d or b else "PENDING_TEACHER")}
-    report = {"rows_built": len(B.ROWS), "rows_kept": len(kept), "train": len(train), "valid": len(valid), "dropped": dropped, "sealed_questions_compared": nsealed, "per_rule": rep, "facts": facts_cov,
+    report = {"rows_built": len(kept) + sum(dropped.values()),   # not len(B.ROWS): when build_dataset runs as __main__, this module imports a SECOND, empty copy of it (the report said 0 in every version); drop reasons are exclusive, so kept + dropped is the built count "rows_kept": len(kept), "train": len(train), "valid": len(valid), "dropped": dropped, "sealed_questions_compared": nsealed, "per_rule": rep, "facts": facts_cov,
               "by_category": dict(collections.Counter(r["category"] for r in kept)), "by_kind": dict(collections.Counter(r["kind"] for r in kept))}
     json.dump(report, io.open(os.path.join(B.OUTDIR, "build_report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     write_grid(kept, report)

@@ -385,6 +385,9 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
          'GN 185/2016 reg.9(1): thirty CALENDAR days from recruitment of the first employee, Form WCR-1'),
         ('paye_bands_monthly_2025_26', ('KIASI KINACHOZIDI', 'TZS 20,000 + 20%', 'TZS 68,000 + 25%', 'TZS 128,000 + 30%'), ('Band 2:', '=8%'),
          'the bands are MARGINAL with base amounts (TRA 2025/26 s.4.0; ITA First Schedule para 1(1)); the old "Band 2: ...=8%" form reads as a flat rate'),
+        # 2026-12-05 (R37, advisor review of statement batch 2 item 20): the served row said the withheld amount is remitted on the 20th; Finance Act 2026 s.95 made it within 10 days after the end of the tax period.
+        ('vat_withholding_certificate_timing', ('NOT LATER THAN', 'within 10 days after the end of each tax period', 'Finance Act 2026 s.95'), ('20th', 'remitting the withheld amount'),
+         'Finance Act 2026 s.95 replaced VAT Act s.71(5): the withheld VAT is paid within ten days after the end of each tax period from 1 July 2026; the 20th is the return deadline and is not stated in this row'),
     ):
         assert _k in fact_keys, f'[FATAL] payload gate: {_k} is not in the built fact keys'
         _row = fact_texts_to_embed[fact_keys.index(_k)]

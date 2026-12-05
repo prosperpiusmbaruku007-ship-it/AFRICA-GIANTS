@@ -11,6 +11,7 @@ import rag_payload_gates as G  # noqa: E402
 
 OLD = {   # the served text of each row before this package (the planted superseded wording)
     "objection_extension_statutory_right": "objection extension statutory right: Extension of the 30-day objection period is a STATUTORY RIGHT - NOT very rare. Apply within 7 days before expiry.",
+    "vat_withholding_certificate_timing": "vat withholding certificate timing: VAT withholding certificate must be issued NOT LATER THAN the date on which VAT becomes payable under section 15 of the VAT Act - NOT on the 20th of the following month. The 20th deadline applies to filing the VAT return and remitting the withheld amount, which are separate obligations.",
     "brela_share_transfer_legal_effect": "brela share transfer legal effect: Share transfer without BRELA notification MAY LACK LEGAL EFFECT AGAINST THIRD PARTIES - it is not absolutely void",
     "wcf_new_employer_registration": "wcf new employer registration: A new employer must register with WCF within 30 days of hiring their first employee",
     "paye_bands_monthly_2025_26": "paye bands monthly 2025 26: PAYE monthly bands 2025/26: Band 1: 0-270,000=0%; Band 2: 270,001-520,000=8%; Band 3: 520,001-760,000=20%; Band 4: 760,001-1,000,000=25%; Band 5: above 1,000,000=30%.",
@@ -25,7 +26,7 @@ def built():
 
 def test_the_gates_pass_on_the_text_this_tree_builds(built):
     keys, texts = built
-    assert G.run_payload_gates(keys, texts) >= 16, "the count must include the four 2026-12-05 gates (12 before them)"
+    assert G.run_payload_gates(keys, texts) >= 17, "the count must include the five 2026-12-05 gates (12 before them)"
 
 
 @pytest.mark.parametrize("key", sorted(OLD))
@@ -42,6 +43,7 @@ def test_each_gate_refuses_the_superseded_text(built, key):
     ("brela_share_transfer_legal_effect", "siku 28"),
     ("wcf_new_employer_registration", "WCR-1"),
     ("paye_bands_monthly_2025_26", "TZS 68,000 + 25%"),
+    ("vat_withholding_certificate_timing", "within 10 days after the end of each tax period"),
 ])
 def test_each_gate_refuses_a_row_that_drops_its_claim(built, key, drop):
     keys, texts = built

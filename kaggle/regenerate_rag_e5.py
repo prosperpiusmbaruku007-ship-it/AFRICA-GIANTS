@@ -204,7 +204,7 @@ SOURCE_FILES = [
 # 2026-11-24: bd4bf61 -> ae0f09b (the 218 -> 220 packaging commit: the SDL base and medical-VAT rows appended, six rows revised in place, and the five new critical queries). A clone older than ae0f09b lacks them and would build a 218-row index that fails its own guards, or worse passes them without the new rows.
 # 2026-12-04: fd451db -> ce4f4e5 (the TIN row-197 packaging commit: the Finance Act 2026 s.72 wording and the TIN payload gate, which die together). A clone older than ce4f4e5 builds the old business-only TIN row and fails the 12th payload gate loudly; the floor stops it at the ancestry check instead, with a message about the right thing.
 # 2026-12-05: ce4f4e5 -> 458b2c9 (the four-row packaging commit: rows 31/39/45/64 revised in place, four payload gates (16 in all) and four guard queries (99 in all), which die together). A clone older than 458b2c9 builds the old rows and fails the 13th payload gate loudly; the floor stops it at the ancestry check instead, with a message about the right thing.
-EXPECTED_HEAD = '458b2c9'
+EXPECTED_HEAD = '21bf527'
 
 
 def _assert_expected_head_present(local_head, live_sha):
@@ -330,7 +330,7 @@ _gspec = importlib.util.spec_from_file_location('rag_payload_gates', _gates_path
 _gmod = importlib.util.module_from_spec(_gspec)
 _gspec.loader.exec_module(_gmod)
 _n_gates = _gmod.run_payload_gates(fact_keys, fact_texts_to_embed)
-assert _n_gates >= 16, (
+assert _n_gates >= 17, (
     f'[FATAL] only {_n_gates} payload gate(s) ran. There are sixteen (five bespoke + six table '
     f'rows + the TIN gate + four 2026-12-05 rows). A gate count that falls silently is how a check stops applying without anyone '
     f'seeing it -- R20.')
@@ -737,6 +737,8 @@ critical_queries = [
     ('Share transfer: notify BRELA within 28 days with tax clearance', 'query: Nikihamisha hisa za kampuni nimjulishe BRELA ndani ya siku ngapi?', ['ndani ya siku 28 tangu tarehe ya uhamisho']),
     ('WCF new employer registration: 30 calendar days, Form WCR-1', 'query: Mwajiri mpya anasajili WCF ndani ya siku ngapi?', ['Fomu WCR-1']),
     ('PAYE monthly bands are marginal, with base amounts', 'query: PAYE ya mshahara wa mwezi inakokotolewaje kwa ngazi?', ['KIASI KINACHOZIDI mwanzo wake']),
+    # 2026-12-05 (R37, statement batch 2 item 20): the certificate row no longer says the withheld amount is remitted on the 20th; Finance Act 2026 s.95 made it within 10 days after the end of the tax period.
+    ('VAT withholding certificate timing; remittance within 10 days (not the 20th)', 'query: Cheti cha VAT ya zuio kinatolewa lini na kiasi kilichozuiwa kinalipwa lini?', ['NOT LATER THAN the date on which VAT becomes payable']),
     ('Individual income tax return', 'query: Mwisho wa kuwasilisha return ya kodi ya mapato kwa mtu binafsi ni lini?', ['hivyo mwisho ni 30 Juni ya mwaka unaofuata']),
     ('Dividend withholding', 'query: Kodi ya zuio kwenye gawio (dividend) ni asilimia ngapi?', ['kampuni nyingine: 10%']),
     ('Professional service fee withholding', 'query: Nikimlipa mshauri wa kodi au mhasibu, nakata kodi ya zuio asilimia ngapi?', ['mkazi 5%, asiye mkazi 15%']),

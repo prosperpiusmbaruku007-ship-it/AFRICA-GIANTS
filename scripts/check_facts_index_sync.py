@@ -98,6 +98,11 @@ INDEX_PATH = os.path.join(_REPO, "kaggle", "rag_facts_text.json")
 # difference immediately: search for their old citation text across all 183 rows and it is
 # nowhere, not just missing from one row.
 PINNED = {
+    # 2026-12-05 four-row regen (rows 31, 39, 45, 64): the served text is a Swahili-first rewrite, so the key-name exact/sibling match no longer holds; each is pinned to a needle unique to its row (checked against the landed index).
+    "objection_extension_statutory_right": ("present_elsewhere", "NDIYO, ni haki ya kisheria, si jambo la nadra"),
+    "brela_share_transfer_legal_effect": ("present_elsewhere", "ndani ya siku 28 tangu tarehe ya uhamisho"),
+    "wcf_new_employer_registration": ("present_elsewhere", "Fomu WCR-1"),
+    "paye_bands_monthly_2025_26": ("present_elsewhere", "KIASI KINACHOZIDI mwanzo wake"),
     "sdl_threshold": ("present_elsewhere", "wafanyakazi 10 au zaidi"),
     # sdl_employee_threshold pin removed 2026-08-17 -- the key itself was deleted
     # (merged into sdl_threshold, duplicate-key sweep; see PROGRESS "C4 applied").

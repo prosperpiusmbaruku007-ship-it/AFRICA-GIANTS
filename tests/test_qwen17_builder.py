@@ -376,3 +376,30 @@ def test_adv14_nationality_is_not_jurisdiction(built):
         assert fr["jurisdiction"] == "mainland" and fr["is_out_of_scope"] is False and fr["topic"] != "other", r["question"]
     oc = [r for r in kept if r.get("surface") == "other_country"]
     assert oc and all(json.loads(r["messages"][-1]["content"])["jurisdiction"] == "other_country" for r in oc)
+
+
+def test_rows_built_in_the_report_is_kept_plus_dropped_not_a_second_copy_of_ROWS():
+    """The report said rows_built = 0 in every version: outputs.py read len(B.ROWS) from its own import of build_dataset, an empty second copy when the builder runs as a script. Drop reasons are exclusive, so built = kept + dropped."""
+    import re
+    src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "qwen17", "outputs.py"), encoding="utf-8").read()
+    line = next(l for l in src.splitlines() if '"rows_built"' in l)
+    assert "len(kept) + sum(dropped.values())" in line and "len(B.ROWS)" not in line.split("#")[0], line
+    rep = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datasets", "qwen17", "build_report.json"), encoding="utf-8"))
+    assert rep["rows_kept"] > 0
+
+
+def test_high_churn_statement_approval_expires_after_30_days_and_a_text_edit_voids_it(monkeypatch):
+    """BRELA fee statements are HIGH churn: an approval older than 30 days is EXPIRED, not APPROVED (R35: a hold without an expiry lapses). The approval record is PLANTED (the real fee statements await re-approval); the positive control is the same record inside the window."""
+    import datetime
+    import answer_statements as A
+    key = "annual_return_filing_fee"
+    stmt = A.parts(A.BATCH_02[key])[0]
+    assert "(jedwali la ada la BRELA, 5 Desemba 2026)" in stmt and key in A.CHURN_HIGH
+    d0 = datetime.date(2026, 12, 5)
+    monkeypatch.setattr(A, "approvals", lambda: {"02": {key: {"by": "founder", "date": d0.isoformat(), "number": 40, "text_sha256": A.sha(stmt)}}})
+    assert A.approval_state("02", key, stmt, today=d0 + datetime.timedelta(days=30)) == "APPROVED"
+    assert A.approval_state("02", key, stmt, today=d0 + datetime.timedelta(days=31)).startswith("EXPIRED")
+    assert A.approval_state("02", key, stmt + " x", today=d0).startswith("VOID")
+    k2 = "paye_band_2_rate"
+    monkeypatch.setattr(A, "approvals", lambda: {"01": {k2: {"by": "founder", "date": d0.isoformat(), "number": 1, "text_sha256": A.sha(A.parts(A.BATCH_01[k2])[0])}}})
+    assert A.approval_state("01", k2, A.parts(A.BATCH_01[k2])[0], today=datetime.date(2030, 1, 1)) == "APPROVED"

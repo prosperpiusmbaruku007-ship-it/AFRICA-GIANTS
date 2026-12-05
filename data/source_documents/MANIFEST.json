@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 97,
-    "declared": 45,
+    "files": 98,
+    "declared": 46,
     "undeclared": 52,
     "superseded": 3
   },
@@ -29,6 +29,16 @@
       "superseded": true,
       "superseded_by": "data/source_documents/brela/brela_ada_kampuni_20261006T140442Z.html -- a live re-fetch on 2026-10-06 which is NOT byte-identical and on which several fees DIFFER. This capture is the OLDER evidence and R29 gives the newer reading.",
       "note": "⭐ THIS CAPTURE BEARS ON THREE DISPUTES OPEN IN CLAUDE.md Section 11, and is quoted here so the next reader does not have to re-derive it:\n  item 14 ('Ada zinazolipwa na kampuni ambapo KIFUNGU XII cha Sheria kinahusika'), fourth bullet: 'Ada ya kuchelewa kufungua jalada/usajili wa waraka wowote inalipwa kwa Msajili (kwa mwezi au sehemu ya siku za mwezi) ni Dola za Kimarekani 25 /=' -- USD 25, under PART XII. The string '70,000' appears NOWHERE in this capture.\n  item 2: 'Usajili wa kampuni ambayo haina mtaji wa hisa ... Tsh. 300,000 /=' -- and '500,000' appears NOWHERE in this capture.\n  item 10: 'Gharama za kujaza taarifa ya mwaka Tsh. 22,000 /=' and item 9: late filing 'TSHS 2,500 /=' per month -- both already locked, re-confirmed.\n⚠️ THIS DOES NOT DISPROVE THE 2026-10-04 READING of TZS 70,000. It establishes that NO CACHED ARTIFACT SUPPORTS IT and that the one capture we hold says USD 25. A live page can change; an unsaved live reading cannot be checked by anyone, which is the whole argument for capturing before citing.\n🔴 RESOLVED 2026-10-06 BY RE-FETCHING: the page DID change. See the timestamped capture below. Every figure quoted above is accurate FOR THIS CAPTURE and superseded as a statement about the current page."
+    },
+    "brela/brela_ada_kampuni_20261205T193934Z.html": {
+        "sha256": "5f2fc4118cdf57c4b29507c71e10698de3252c811b7bda64acbbc61d0f1c79af",
+        "bytes": 57796,
+        "captured_local_mtime_utc": "2026-12-05T19:39:34Z",
+        "kind": "portal",
+        "edition": "live capture of brela.go.tz/pages/tozo-za-kampuni at 2026-12-05T19:39:34Z",
+        "edition_evidence": "fetched with curl, HTTP 200, 57796 bytes, sha256 5f2fc4118cdf57c4b29507c71e10698de3252c811b7bda64acbbc61d0f1c79af. The capture timestamp is IN THE FILENAME. Embedded news item '01 Dec 2026' is consistent with it.",
+        "superseded": false,
+        "note": "Re-check for the answer-statement BRELA fee batch (statements 37-41, advisor 2026-12-05). The page TEXT is identical to the 2026-10-06 capture in every fee line (only the news sidebar changed), so every fee in brela_ada_kampuni_20261006T140442Z.html is CURRENT as at 2026-12-05T19:39:34Z. Still a regulator summary page, not the instrument; effective dates stay unknown."
     },
     "brela/brela_ada_kampuni_20261006T140442Z.html": {
       "sha256": "8d5543ac68eb4d3dc72fd1762dc7cc9c037870df65ac33f3654eb3c11c73b52c",

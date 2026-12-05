@@ -68,7 +68,7 @@ BATCH_01 = {
 
 
 BATCH_02 = {
-    "p45_not_tanzanian": ("Mfanyakazi anapoacha kazi, mwajiri humpa cheti cha zuio (withholding certificate) ndani ya siku 30 tangu ajira iishe (Sheria ya Kodi ya Mapato).", "R28 2026-12-06: the same provision as paye_p9_deadline (thirty days from the end of employment); the fact's 'P45 is a UK form / P9 is Kenyan' remarks are rebuttals and are not carried"),
+    "p45_not_tanzanian": ("Mfanyakazi anapoacha kazi, mwajiri humpa cheti cha zuio (withholding certificate) ndani ya siku 30 tangu ajira iishe (Sheria ya Kodi ya Mapato).", "R28 2026-12-06: the same provision as paye_p9_deadline (thirty days from the end of employment); the fact's 'P45 is a UK form / P9 is Kenyan' remarks are rebuttals and are not carried", ['paye_p9_deadline']),
     "permit_class_d_does_not_exist": ("Aina za vibali vya ukazi ni tatu: Class A (mwekezaji), Class B (mgeni aliyeajiriwa) na Class C (watafiti, wajitolea na makundi mengine yanayofanana).", "stated positively; the fact's 'no Class D' is a negation"),
     "gn487a_visa_revocation": ("Mgeni anayepatikana na hatia chini ya GN 487A hufutiwa visa na kibali cha ukazi, pamoja na faini au kifungo; kufutwa huanza baada ya kupatikana na hatia.", "section number not carried (R44)"),
     "vat_late_registration_penalty": ("Kushindwa kusajili VAT: faini hadi TZS 200,000 na/au kifungo cha miezi 2 hadi 12, pamoja na riba kwenye VAT isiyolipwa.", "the fact's 'no 2.5% monthly rate' rebuttal is not carried"),
@@ -87,7 +87,7 @@ BATCH_02 = {
     "VAT_withholding_base_disputed": ("Msingi wa VAT ya zuio ni thamani ya mauzo isiyojumuisha VAT: wakala hukata asilimia 3 (bidhaa) au asilimia 6 (huduma), na muuzaji hupokea asilimia 15 au 12 ya VAT ya asilimia 18.", "the fact's 'dispute resolved' history is not carried"),
     "NSSF_split_triggers": ("Jumla ya NSSF ni asilimia 20 ya mshahara ghafi; mgao wa kawaida ni asilimia 10 mwajiri na asilimia 10 mwajiriwa. Mwajiri anaweza kuchagua kuchangia zaidi, mfano asilimia 15 na mwajiriwa asilimia 5, au asilimia 20 yote; jumla haibadiliki.", "section numbers not carried (R44)"),
     "BRELA_fees_hedge": ("Ada za BRELA hubadilika mara kwa mara kwa amri ya waziri, kwa hiyo kiasi cha sasa kinapaswa kuangaliwa kwenye tovuti ya BRELA kabla ya kulipa.", "a HEDGE fact by design: no figure"),
-    "vat_withholding_certificate_timing": ("Cheti cha VAT ya zuio kinatolewa kabla ya, au siku ambayo, VAT inakuwa inalipwa; kinaonyesha TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango cha zuio na kiasi kilichozuiwa. Tarehe 20 ni ya kuwasilisha ritani ya VAT na kuwasilisha kiasi kilichozuiwa, ambayo ni majukumu tofauti.", "the Act section is not carried"),
+    "vat_withholding_certificate_timing": ("Cheti cha VAT ya zuio kinatolewa kabla ya, au siku ambayo, VAT inakuwa inalipwa; kinaonyesha TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango cha zuio na kiasi kilichozuiwa. Kiasi kilichozuiwa kinalipwa TRA ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi, tangu 1 Julai 2026.", "R37 2026-12-05 (advisor, LIVE ERROR): the earlier text sent the withheld amount to the 20th; Finance Act 2026 s.95 made it within ten days after the end of each tax period from 1 July 2026 (same figure as approved batch-1 item 41); the 10 and the date trace to vat_withholding_remittance_deadline. The statement text CHANGED, so it needs a fresh approval; the served index row 80 carries the old text until the next R15 regen", ['vat_withholding_remittance_deadline']),
     "brela_partnership_registration": ("Ushirikiano wa kibiashara husajiliwa BRELA kama jina la biashara au kama ushirikiano wenye ukomo; nyaraka kwa kawaida ni mkataba wa ushirikiano, majina na anwani za washirika, jina la biashara, aina ya biashara na TIN ya kila mshirika.", "the fact says exact fees and steps change by ministerial order, so none is stated"),
     "brela_business_structures": ("BRELA husajili biashara katika aina tatu za kisheria: mmiliki mmoja na ushirikiano (kama jina la biashara), na kampuni yenye dhima ndogo (chini ya Sheria ya Makampuni). Uchaguzi hutegemea muundo wa kisheria na dhima unayotaka.", "the Act chapter numbers are not carried (R44)"),
     "osha_licence_renewal_frequency": ("Mara ya kuhuisha cheti cha usajili wa mahali pa kazi cha OSHA haijatajwa wazi; OSHA hufanya tathmini ya hatari na ukaguzi kila mwaka.", "a HEDGE fact by design"),
@@ -104,11 +104,11 @@ BATCH_02 = {
     "vat_withholding_buyer_remits_directly": ("Wakala wa kuzuia VAT (mnunuzi anayehitimu) huwasilisha VAT ya zuio moja kwa moja kwa Kamishna Mkuu wa TRA, si kupitia ritani ya VAT ya muuzaji; muuzaji hupokea cheti cha zuio na kukitumia kama kodi ya mauzo iliyozuiwa kwenye ritani yake.", ""),
     "efd_tra_closure_authority": ("Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.", "from the Swahili index row; the fact has no status field (R29)"),
     "sdl_payment_deadline": ("SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata.", "from the Swahili index row"),
-    "company_name_reservation_fee": ("Ada ya kuhifadhi jina la kampuni ni TZS 50,000.", "BRELA schedule re-confirmed unchanged on the 2026-10-06 capture; effective date unknown (CLAUDE.md Section 11)"),
-    "company_name_change_fee": ("Ada ya kubadilisha jina la kampuni ni TZS 22,000.", "BRELA fee: R28 against the current schedule before approval (the schedule was replaced between 2026-06-30 and 2026-10-06)"),
-    "late_filing_penalty_monthly_fee": ("Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa.", "from the Swahili index row; unchanged on the 2026-10-06 capture"),
-    "annual_return_filing_fee": ("Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000.", "from the Swahili index row; unchanged on the 2026-10-06 capture"),
-    "certified_copy_agreement_law_constitution_fee": ("Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000.", "the superseded USD 750 is NOT carried (history / R2); fee schedule item numbers move, so the item number is not carried"),
+    "company_name_reservation_fee": ("Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026).", "RE-CHECKED 2026-12-05 against the LIVE BRELA fee page (capture brela_ada_kampuni_20261205T193934Z.html, item 3, label 'utunzaji' = maintenance, now used instead of 'kuhifadhi'); HIGH churn, approval expires after 30 days; effective date unknown (CLAUDE.md Section 11)"),
+    "company_name_change_fee": ("Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026).", "RE-CHECKED 2026-12-05 against the live BRELA fee page (item 4); HIGH churn, approval expires after 30 days"),
+    "late_filing_penalty_monthly_fee": ("Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026).", "RE-CHECKED 2026-12-05 against the live BRELA fee page (item 6, per month or part month); HIGH churn, approval expires after 30 days"),
+    "annual_return_filing_fee": ("Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026).", "RE-CHECKED 2026-12-05 against the live BRELA fee page (item 7); HIGH churn, approval expires after 30 days"),
+    "certified_copy_agreement_law_constitution_fee": ("Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026).", "RE-CHECKED 2026-12-05 against the live BRELA fee page (item 15(i)); the superseded USD 750 is NOT carried (history / R2); fee schedule item numbers move, so the item number is not carried; HIGH churn, approval expires after 30 days"),
     "act_section_12": ("Kampuni za nje zinazofanya biashara Tanzania zinasimamiwa na sehemu ya Sheria ya Makampuni inayohusu kampuni zilizosajiliwa nje ya Tanzania; hii inajumuisha wajibu wa kuwasilisha nyaraka na mizania kwa Msajili na faini za kuchelewa kuwasilisha.", "Part and section numbers are not carried (R44); the fact exists to disambiguate the Part number"),
 }
 
@@ -136,12 +136,24 @@ def approvals():
     return json.load(io.open(path, encoding="utf-8")) if os.path.exists(path) else {}
 
 
-def approval_state(batch, key, stmt):
+# HIGH-churn statements (a regulator's fee schedule that is replaced without notice): an approval EXPIRES after 30 days and the statement must be re-checked and re-approved (founder, 2026-12-05; R35: a hold with no expiry lapses).
+CHURN_HIGH = {"company_name_reservation_fee", "company_name_change_fee", "late_filing_penalty_monthly_fee", "annual_return_filing_fee", "certified_copy_agreement_law_constitution_fee"}
+CHURN_EXPIRY_DAYS = 30
+
+
+def approval_state(batch, key, stmt, today=None):
     """'APPROVED' only when a founder record exists for this key AND its sha256 equals the CURRENT text; 'VOID' when the text moved after approval; else 'not approved'."""
     rec = approvals().get(batch, {}).get(key)
     if not rec:
         return "not approved"
-    return "APPROVED" if rec.get("text_sha256") == sha(stmt) else "VOID (text changed after approval)"
+    if rec.get("text_sha256") != sha(stmt):
+        return "VOID (text changed after approval)"
+    if key in CHURN_HIGH:
+        import datetime
+        age = ((today or datetime.date.today()) - datetime.date.fromisoformat(rec["date"])).days
+        if age > CHURN_EXPIRY_DAYS:
+            return f"EXPIRED (high churn: approved {rec['date']}, re-check and re-approve)"
+    return "APPROVED"
 
 
 def approved_keys(batches=None):
@@ -159,7 +171,10 @@ def checks(key, stmt, extra=()):
     pool = nums(ROW.get(key, "")) | nums(" ".join(str(FACTS.get(key, {}).get(k) or "") for k in ("fact", "correct_value")))
     for ek in extra:
         pool |= nums(ROW.get(ek, "")) | nums(" ".join(str(FACTS.get(ek, {}).get(k) or "") for k in ("fact", "correct_value")))
-    untraced = sorted(nums(stmt) - pool)
+    # A YEAR (not a figure) may also trace to the fact's own verified_by, which records the effective-from label the sources support (e.g. 'in effect since 1 July 2021'); editing the fact's value to carry it would void its card pin.
+    for ek in (key, *extra):
+        pool |= set(re.findall(r"(?:19|20)\d\d", str(FACTS.get(ek, {}).get("verified_by") or "")))
+    untraced = sorted(nums(re.sub(r"\(jedwali la ada la BRELA, [^)]*\)", "", stmt)) - pool)   # the capture date of a BRELA fee statement is a citation, not a figure
     if untraced:
         flags.append("UNTRACED FIGURES " + ",".join(untraced))
     if _SECTION.search(stmt):

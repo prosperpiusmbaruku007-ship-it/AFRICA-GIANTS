@@ -1296,7 +1296,7 @@
   },
   "paye_bands_monthly_2025_26": {
     "fact": "PAYE monthly bands 2025/26: Band 1: 0-270,000=0%; Band 2: 270,001-520,000=8%; Band 3: 520,001-760,000=20%; Band 4: 760,001-1,000,000=25%; Band 5: above 1,000,000=30%. No personal relief of TZS 26,000 exists.",
-    "correct_value": "NIL / 8% / TZS 20,000 + 20% / TZS 68,000 + 25% / TZS 128,000 + 30% of the excess over the band floor (monthly; TRA 2025/26 guide s.4.0; rates in effect since 1 July 2021)",
+    "correct_value": "NIL / 8% / TZS 20,000 + 20% / TZS 68,000 + 25% / TZS 128,000 + 30% of the excess over the band floor (monthly; TRA 2025/26 guide s.4.0)",
     "wrong_patterns": [
       "band 2.*9%(?! ni kosa| is wrong)",
       "paye.*band 3.*22%",
@@ -1431,10 +1431,11 @@
       "GN 605A haikufuta amri ya 2022",
       "2022 order remains in force"
     ],
-    "primary_source": "PKF Eastern Africa Oct 2025; kazi.go.tz",
+    "primary_source": "Government Notice No. 605A, 'The Labour Institutions (Minimum Wage for Private Sector) Order, 2025', published 13/10/2025 (Special Supplement No. 9 to Special Gazette No. 6 Vol. 106), official copy on kazi.go.tz (data/source_documents/labour/gn605a_2025_kazi_go_tz_official.pdf): para 1 'shall come into force on the 1st day of January, 2026'; para 7 'The Labour Institutions Minimum Wage Order, 2022 is hereby revoked' (GN 687 of 2022)",
     "verified_date": "2026-06-19",
     "effective_date": "2026-01-01",
     "status": "LOCKED",
+    "verified_by": "R28 2026-12-05 (founder instruction, statement batch 2 item 12): read directly from the official GN 605A PDF (edition asserted by check_source_editions.assert_edition, sha256 1d4145ea...): published 13/10/2025; para 1 in force 1 January 2026; para 7 revokes GN 687 of 2022. Amended fields: primary_source, verified_by (R27).",
     "verified_as_at": "unknown"
   },
   "GN605A_sector_count": {
@@ -1545,8 +1546,8 @@
     "verified_as_at": "unknown"
   },
   "vat_withholding_certificate_timing": {
-    "fact": "VAT withholding certificate must be issued NOT LATER THAN the date on which VAT becomes payable under section 15 of the VAT Act — NOT on the 20th of the following month. The 20th deadline applies to filing the VAT return and remitting the withheld amount, which are separate obligations. A withholding agent must issue the certificate in an approved system format containing: TIN, registration number, supply description, consideration amount, withholding rate and withholding amount.",
-    "correct_value": "Issue certificate: date VAT becomes payable. Remit withheld VAT: 20th of following month. These are two separate deadlines.",
+    "fact": "VAT withholding certificate must be issued NOT LATER THAN the date on which VAT becomes payable under section 15 of the VAT Act. The withheld VAT is a SEPARATE obligation: from 1 July 2026 it is remitted to TRA within 10 days after the end of each tax period (Finance Act 2026 s.95, replacing VAT Act s.71(5); see vat_withholding_remittance_deadline). A withholding agent must issue the certificate in an approved system format containing: TIN, registration number, supply description, consideration amount, withholding rate and withholding amount.",
+    "correct_value": "Issue certificate: by the date VAT becomes payable. Remit withheld VAT: within 10 days after the end of the tax period (WEF 2026-07-01). These are two separate deadlines.",
     "wrong_patterns": [
       "cheti cha withholding kinatumwa tarehe 20",
       "certificate issued on 20th of following month",
@@ -1558,8 +1559,10 @@
     "verified_date": "2026-06-19",
     "effective_date": "2025-07-01",
     "status": "LOCKED",
-    "training_instruction": "Pairs about certificate timing must distinguish: certificate = same day VAT becomes payable; remittance to TRA = 20th of following month. Never conflate the two.",
-    "verified_as_at": "unknown"
+    "training_instruction": "Pairs about certificate timing must distinguish: certificate = by the date VAT becomes payable; remittance of the withheld VAT to TRA = within 10 days after the end of the tax period (from 1 July 2026, Finance Act 2026 s.95). Never conflate the two, and never say the withheld VAT is remitted by the 20th.",
+    "correction_note": "2026-12-05 R37 (advisor review of answer-statement batch 2, item 20): the fact said the withheld amount is remitted on the 20th of the following month. Finance Act 2026 s.95 (read verbatim 2026-09-01, see vat_withholding_remittance_deadline) replaced VAT Act s.71(5): within ten days after the end of each tax period, from 1 July 2026. The certificate-timing limb is unchanged. Amended fields: fact, correct_value, training_instruction (R27). The served index row 80 carries the old text until the next R15 regen.",
+    "verified_by": "R28 2026-12-05: Finance Act 2026 s.95 re-read from the cached official PDF (data/source_documents/tra/finance_act_2026_no2.pdf, edition asserted): 'by deleting subsection (5) and substituting for it the following: (5) A withholding agent shall, within ten days after the end of each tax period, pay to the Commissioner any value added tax that has been withheld'. The certificate-timing limb (by the date VAT becomes payable) is the earlier verification of 2026-06-19 and was not re-read from the VAT Act today.",
+    "verified_as_at": "2026-12-05"
   },
   "brela_partnership_registration": {
     "fact": "A general partnership (ushirikiano wa kibiashara) in Tanzania can be registered with BRELA under the Business Names Registration Act or incorporated as a Limited Partnership. Required documents typically include: partnership deed, names and addresses of all partners, business name, nature of business, TIN for each partner. Exact current procedure and fees must be verified at brela.go.tz or via the ORS portal (ors.brela.go.tz) as requirements change by ministerial order.",
@@ -3378,7 +3381,7 @@
     "fact": "Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).",
     "correct_value": "apply within 15 days of commencing the activity that makes you potentially liable to tax (employment, business or investment); one TIN per person; may be issued within 7 days",
     "primary_source": "Tax Administration Act Cap.438 R.E.2023 (tra.go.tz/images/uploads/acts/Tax_Administration_Act.pdf), s.22(1) AS SUBSTITUTED BY the Finance Act 2026 (No. 2 of 2026; s.2: in operation on 1 July 2026; tra.go.tz/images/uploads/acts/THE_FINANCE_ACT,_2026.pdf, cached), section 72: 'A person who becomes potentially liable to pay tax by reason of employment or carrying on a business or investment shall apply for Tax Identification Number within fifteen days from the date of commencing such activity'; s.22(2),(3),(4) and s.24(1),(3) of R.E.2023 are not amended by it.",
-    "verified_by": "Direct read of the primary text on 2026-11-13 (see primary_source); amending instruments checked: Finance Acts 2024 (No.6), 2025 (No.11) and 2026 (No.2) read in full for amendments to the cited sections: none changes them | R28 2026-12-04 (founder): CHANGED by Finance Act 2026 s.72. Read from the Act's own text: the 15 days are unchanged but the duty now covers a person liable by reason of EMPLOYMENT or INVESTMENT, not only one who starts a business. The `fact` text and the served index row (row 197) carry the employment/business/investment wording since the 2026-12-04 regen.",
+    "verified_by": "Direct read of the primary text on 2026-11-13 (see primary_source); amending instruments checked: Finance Acts 2024 (No.6), 2025 (No.11) and 2026 (No.2) read in full for amendments to the cited sections: none changes them | R28 2026-12-04 (founder): CHANGED by Finance Act 2026 s.72. Read from the Act's own text: the 15 days are unchanged but the duty now covers a person liable by reason of EMPLOYMENT or INVESTMENT, not only one who starts a business. The `fact` text (and the served index row) still say business only until the R15 regen applies `_pending_fact_text_r15`.",
     "status": "CONFIRMED",
     "verified_as_at": "2026-12-04",
     "coverage_batch": "2026-11-13 three-profile coverage (employer / trader / bookkeeper)",

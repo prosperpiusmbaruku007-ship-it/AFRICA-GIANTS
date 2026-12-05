@@ -174,6 +174,230 @@
    "date": "2026-12-06",
    "number": 41,
    "text_sha256": "4c923c82ea0b5508a4e9ae3f9e9a2c1432e74874ca692cb1b3e49b9645c2ad24"
+  },
+  "paye_band_2_rate": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 1,
+   "text_sha256": "6aa4ec315b8a979a6ae694adac63d52c5079b1ff713e8775264501b46087dd74"
+  },
+  "paye_penalty_rate": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 2,
+   "text_sha256": "8e1ad61d38381bbe5839c146c42cedd706602318a9e84062592237845a9ea92c"
+  },
+  "paye_p9_deadline": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 3,
+   "text_sha256": "2628beeb064580f670bd17c2875ad8c718c555c2f89c59798c56a9a57ada7970"
+  },
+  "vat_reduced_rates": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 6,
+   "text_sha256": "ee0071aeeacfe38220354312aace52f969a3e4917c00563103c77ca9d3b7b7f3"
+  },
+  "vat_withholding_goods": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 7,
+   "text_sha256": "e36a89d088a6818c4c0dd363ec5db368ccfd99ea46f0b2b6b1da0b0f80d60948"
+  },
+  "commissioner_objection_deadline": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 17,
+   "text_sha256": "f0040bc5b46a8a404ee3ad6031c35e2a0b17cec182167816b77ce44c8fb10e81"
+  },
+  "objection_extension_statutory_right": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 20,
+   "text_sha256": "56eb81f1d69036d75e3fb0772bd0a02d09009ab351eec196c54d332f3c8f66bf"
+  },
+  "corporate_tax_rate": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 24,
+   "text_sha256": "cb7bab3025c9bee1ae5fa36c332940de517ef8f9b0a8405337146f9bf8eb2f3f"
+  },
+  "brela_share_transfer_legal_effect": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 27,
+   "text_sha256": "d8d2dcd36b4a1cea2b375c5c55e903e0c8ffe5deb127eac4e7fc991b84fa2b79"
+  },
+  "paye_all_bands_sequence": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 28,
+   "text_sha256": "a34c3e66cdd3903be3d47e6d8d54c7a67c2ca76bb8c453a47efa59e4ab794e68"
+  },
+  "wcf_disease_reporting_deadline": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 31,
+   "text_sha256": "5981aae3a0f599966df9517cb17a795d040a7f6ec450ec6ccfdb2ae33d2d52ad"
+  }
+ },
+ "02": {
+  "p45_not_tanzanian": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 1,
+   "text_sha256": "b9dd39ca09096440df842742b0348de29418a6b881a5fce37f04b8c7fdda9639"
+  },
+  "permit_class_d_does_not_exist": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 2,
+   "text_sha256": "fe7eb129567c98f1965dbb32a394b48e9998f393d6b35cfa55f3aabe0573e0be"
+  },
+  "gn487a_visa_revocation": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 3,
+   "text_sha256": "7e7abba4ecc8d20f88f6cea5094d3c678171c778ac21b63fe01d15af2ff2c417"
+  },
+  "vat_withholding_formula_correct": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 5,
+   "text_sha256": "1a20e7173f93c418a61e6e0e8deacb933cee19568ec127c09db91366006f33ba"
+  },
+  "wcf_threshold_no_minimum": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 6,
+   "text_sha256": "d3f15854af59f949ce874df0cb97eadaba8b6fcb7e82deeb1f3627247232264e"
+  },
+  "wcf_rate_0_5_percent_confirmed": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 7,
+   "text_sha256": "2442206b7f29b0e595d765aa21e5da428712f6b2e44db8e4349e1ce34e4c6055"
+  },
+  "wcf_paid_to_fund_not_tra": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 8,
+   "text_sha256": "413a11268276ae5b5f84aa04dd3b4f56748f1f3eb0174149417e5455deeff472"
+  },
+  "vat_threshold_200m_july2024_increase": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 11,
+   "text_sha256": "47e151bdfc520f629563a53a7806fda2f6f56609cdf2984f863dde895dea8182"
+  },
+  "GN605A_effective_date": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 12,
+   "text_sha256": "8790101c114f9c11c61b915cadfcd0075bf9b7532c6b70d80bbc2069195ca05a"
+  },
+  "VAT_withholding_base_disputed": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 17,
+   "text_sha256": "98ceffabfdb433c176365b4e447695a286130c30eadcca101f7a631cec9b1c2c"
+  },
+  "NSSF_split_triggers": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 18,
+   "text_sha256": "d6a8f3d478f6d76de49e011ceb4110d1e9baee2ebf8104a711eb1334e7b990f8"
+  },
+  "BRELA_fees_hedge": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 19,
+   "text_sha256": "a4f1531f3c1b8bd788694e8173ba43e3b866cd5149551832de6480399debe338"
+  },
+  "brela_business_structures": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 22,
+   "text_sha256": "6111fe9c6794c27740b0e09f1b812e170c8fce3db31eceae750822145ad7003a"
+  },
+  "nssf_employer_registration_deadline": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 24,
+   "text_sha256": "837cafa7a5ac412d57ea4d057dc23dc0e478d4d51bc9cffeb9b48683410f9d58"
+  },
+  "efd_approved_supplier_verification": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 25,
+   "text_sha256": "946e2f647ca7ea6ed9d7bc25ee839f1db79cefa53ef7de4223b2345f3bfdca75"
+  },
+  "OSHA_annual_inspection": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 26,
+   "text_sha256": "30cd8ea9c472c43010e8d2c031a86ab473333f61792449af80ca560ad6ebbfee"
+  },
+  "BRELA_COSOTA_split": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 28,
+   "text_sha256": "dc5b2450010e21d7b04a5ab32a9f7eae0945165a52146ae94e157065ccdf48c5"
+  },
+  "SDL_source_law": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 29,
+   "text_sha256": "8a8751e376b63fd091ea0d09f06f013d44486bbe2e7b9d73d8e035ac199bff10"
+  },
+  "VAT_zero_rated_vs_exempt_input_VAT": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 30,
+   "text_sha256": "ecaf5ba812544f866a98e189dce6c5a53c1faf14cdf01ad63c255774e8d00cd5"
+  },
+  "gn487a_mgeni_cap357_definition": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 31,
+   "text_sha256": "9c359cdb68c256cb903a875ace8f033695e7e8a5d4832772abb8598b5595edd5"
+  },
+  "gn487a_msaidizi_definition": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 32,
+   "text_sha256": "98066ba81f6f72c09e45d8d3507189e161bd3bf12b102a9fb98e139473564f74"
+  },
+  "gn487a_marriage_no_exemption": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 33,
+   "text_sha256": "25a0de39f861bac94a6272702a733c2b8515ed8c7519b6d103063d955e4903ac"
+  },
+  "vat_withholding_buyer_remits_directly": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 34,
+   "text_sha256": "5963ca9176f0628e349b4f29eb79c7a09563713f42ecaa4541fb6eaa50be56f6"
+  },
+  "efd_tra_closure_authority": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 35,
+   "text_sha256": "510974fa72831838797b8e95deb8c631c0c9128d1f989bc7170eb1a1ed711592"
+  },
+  "sdl_payment_deadline": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 36,
+   "text_sha256": "d0631bd433e61f0017e2daad24d49a21a2be4177352a9e187d10ca707c953a79"
+  },
+  "act_section_12": {
+   "by": "founder",
+   "date": "2026-12-05",
+   "number": 42,
+   "text_sha256": "6e8587996905ea84c9fe06ff66542651fe4767f4224691f73fb614c1dcfa4c4b"
   }
  }
 }
