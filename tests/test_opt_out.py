@@ -77,7 +77,9 @@ def test_the_webhook_routes_an_opt_out_before_any_question_logic():
 def test_opt_out_request_records_confirms_and_never_calls_the_model():
     seg = ast.get_source_segment(MW, _fn("opt_out_request"))
     assert 'INVITE_BLOCKLIST.put(h, {"opt_out": True, "date": _t.strftime("%Y-%m-%d", _t.gmtime())}, skip_if_exists=True)' in seg
-    assert "core.OPT_OUT_TEXT" in seg and "ChikeModel" not in seg and "REVIEW_QUEUE" not in seg and "_write_row" not in seg
+    assert "core.OPT_OUT_TEXT" in seg and "ChikeModel" not in seg and "_write_row" not in seg
+    # 2026-12-06 (founder): ACHA now CANCELS the sender's pending answers, so opt_out_request may touch the review queue and outbox, but ONLY through cancel_pending_for_sender (never a decision, never a send)
+    assert seg.count("REVIEW_QUEUE") == 1 and "core.cancel_pending_for_sender(REVIEW_QUEUE, OUTBOX" in seg
     assert "sender_lid" in seg, "a linked-ID the person also writes from is recorded too"
 
 

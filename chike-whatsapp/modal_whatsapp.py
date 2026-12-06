@@ -259,6 +259,9 @@ CLARIFY_SLOTS = modal.Dict.from_name("chike-clarify-slots-kv", create_if_missing
 CORE_SESSIONS = modal.Dict.from_name("chike-core-sessions-kv", create_if_missing=True)
 # INVITE BLOCKLIST: senders who wrote ACHA / STOP. A salted hash, an opt-out flag and a date only. NOT in _futa_stores on purpose: a FUTA deletion must not re-allow contact (handler_core.OPT_OUT_TEXT).
 INVITE_BLOCKLIST = modal.Dict.from_name("chike-invite-blocklist-kv", create_if_missing=True)
+# The sender's LATEST ACHA time (hash -> iso, overwritten on every ACHA; founder, 2026-12-06). Read ONLY by the send-time guard and the hold, to cancel an answer whose question came BEFORE the ACHA.
+# The inbound webhook never reads it to decide whether to answer (a question that arrives after an ACHA is answered: the restart promise).
+ACHA_TS = modal.Dict.from_name("chike-acha-ts-kv", create_if_missing=True)
 # FUTA DELETION LIST (founder, 2026-12-06): every sender hash a FUTA deletion covered, with the date and NOTHING else (like the ACHA blocklist). It is NOT in _futa_stores on purpose: it must SURVIVE the deletion, because it is
 # what keeps a deleted participant out of local backups (scripts/futa_sync.py) and out of training data (scripts/futa_deletion.filter_rows).
 FUTA_DELETIONS = modal.Dict.from_name("chike-futa-deletions-kv", create_if_missing=True)
@@ -415,7 +418,7 @@ def _write_row(row):
 
 @app.function(image=image, secrets=SECRETS,
               timeout=2400, retries=0)
-async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_lid: str = None, check_only: bool = False):
+async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_lid: str = None, check_only: bool = False, arrived_at: str = None):
     """One question, end to end. timeout=2400 leaves headroom over the 1800s supervised model
     wait (240s unsupervised) plus the acks and two send attempts.
 
@@ -429,6 +432,8 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     """
     core = _core()
     settings = _settings()
+    from datetime import datetime as _dt0, timezone as _tz0
+    arrived_at = arrived_at or _dt0.now(_tz0.utc).isoformat(timespec="seconds")     # when the QUESTION arrived (the webhook passes it); a job that starts late must not look like a later question
     if retry_of:
         import dataclasses
         settings = dataclasses.replace(settings, slow_ack_after_s=0)    # 0 = the ack kill switch
@@ -573,6 +578,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
                                 facts=captured.get("facts", ()),
                                 model_calls=captured.get("model_calls"), guards=captured.get("guards"))
         item["retry_of"] = retry_of
+        item["question_arrived_at"] = arrived_at
         captured["rid"] = item.get("review_id")
         item["disclosure_state"] = disclosure.get("disclosure_state")     # the card warns if it failed
         item["answer_path"] = captured.get("path")                         # engine vs model, on the card
@@ -590,6 +596,13 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
             item["notify_mode"] = core.notify_mode(_pending_now + 1, _digest_only_above())
         except Exception:                                            # noqa: BLE001
             item["notify_mode"] = "card"                             # unreadable queue: the reviewer is told
+        if _acha_after(item):                                        # ACHA arrived while the model was answering: store the draft as CANCELLED, push nothing (founder, 2026-12-06)
+            try:
+                REVIEW_QUEUE[item["review_id"]] = core.cancel_item_for_acha(item, _dt0.now(_tz0.utc).isoformat(timespec="seconds"))
+            except Exception as e:                                   # noqa: BLE001
+                return False, f"review store failed ({type(e).__name__}: {e})"
+            print(f"[review] {item['review_id']} CANCELLED at hold: the sender wrote ACHA after this question", flush=True)
+            return True, None
         try:
             REVIEW_QUEUE[item["review_id"]] = item
         except Exception as e:                                       # noqa: BLE001
@@ -1718,8 +1731,10 @@ def webhook(item: dict, token: str = None):
                 _chk = core.is_check_only(parsed, core.sender_ids(parsed["sender"], _st.sender_salt)[0], _st.test_sender_hashes)
             except Exception:                                        # noqa: BLE001
                 _chk = False                                         # fail closed: an ordinary message
+            from datetime import datetime as _dta, timezone as _tza
             answer_and_send.spawn(parsed["sender"], parsed["text"],
-                                  sender_lid=parsed.get("sender_lid"), check_only=_chk)
+                                  sender_lid=parsed.get("sender_lid"), check_only=_chk,
+                                  arrived_at=_dta.now(_tza.utc).isoformat(timespec="seconds"))
         return {"status": "ok"}
 
     except Exception as e:                                           # noqa: BLE001
@@ -2571,7 +2586,7 @@ async def _decide_and_send(rid, existing, number, name, action, edited, reason, 
         # cannot be started the decision is put back, so the question is never left decided
         # and unanswered.
         try:
-            answer_and_send.spawn(existing["sender"], existing.get("question") or "", rid)
+            answer_and_send.spawn(existing["sender"], existing.get("question") or "", rid, arrived_at=existing.get("question_arrived_at"))
         except Exception as e:                                       # noqa: BLE001
             try:
                 REVIEW_QUEUE[rid] = existing
@@ -3024,7 +3039,10 @@ async def opt_out_request(sender: str, sender_lid: str = None):
     try:
         from datetime import datetime as _dt, timezone as _tz
         hashes = {_sender_key(sender, settings), *(([core.sender_ids(sender_lid, settings.sender_salt)[0]]) if sender_lid else [])}
-        cancelled = core.cancel_pending_for_sender(REVIEW_QUEUE, OUTBOX, hashes, sender, _dt.now(_tz.utc).isoformat(timespec="seconds"))
+        _now_iso = _dt.now(_tz.utc).isoformat(timespec="seconds")
+        for _h in hashes:
+            ACHA_TS[_h] = _now_iso                                   # the LATEST ACHA time, overwritten each time: read by the send-time guard and the hold
+        cancelled = core.cancel_pending_for_sender(REVIEW_QUEUE, OUTBOX, hashes, sender, _now_iso)
         print(f"[opt-out] cancelled {cancelled['review_cancelled']} review item(s) and {cancelled['outbox_cancelled']} outbox entr(ies)", flush=True)
     except Exception as e:                                           # noqa: BLE001
         print(f"[opt-out] CANCEL FAILED ({type(e).__name__}): pending answers were NOT cancelled", flush=True)
@@ -3362,13 +3380,42 @@ async def _sweep_review_queue_locked():
 # structural rule (tests/test_review_timeout.py): it sends ONLY `core.autosend_text(item)` and ONLY after
 # `core.autosend_verdict` returned `auto_send` for that very item, which requires `engine_only_verdict` -- an explicit
 # model_calls == 0, no guard, working + evidence present. Everything else gets ONE holding message and stays in review.
+def _acha_after(item):
+    """True when this sender's latest ACHA is LATER than the arrival of the question this item answers (a question that arrived after the ACHA is answered normally). An unreadable store or a
+    missing time is NOT a cancellation."""
+    core = _core()
+    if not isinstance(item, dict):
+        return False
+    arrived = item.get("question_arrived_at") or item.get("held_at") or item.get("ts_held")
+    try:
+        settings = _settings()
+        keys = {item.get("sender_hash"), _sender_key(item.get("sender") or "", settings) if item.get("sender") else None} - {None, ""}
+        return any(core.acha_after_question(arrived, ACHA_TS.get(k)) for k in keys)
+    except Exception:                                                # noqa: BLE001
+        return False
+
+
 def _cancelled_now(rid):
-    """Re-read the stored review item IMMEDIATELY before a send: True when ACHA cancelled it (a stale copy in hand must never send; R43). An unreadable store is NOT a cancellation."""
+    """Re-read the stored review item IMMEDIATELY before a send: True when ACHA cancelled it, OR when the sender's latest ACHA is later than the question's arrival (then the item is stored as cancelled,
+    reason acha_after_question, changing only its own fields: R43). A stale copy in hand must never send. An unreadable store is NOT a cancellation."""
     try:
         cur = REVIEW_QUEUE.get(rid)
     except Exception:                                                # noqa: BLE001
         return False
-    return isinstance(cur, dict) and cur.get("status") == "cancelled"
+    if not isinstance(cur, dict):
+        return False
+    if cur.get("status") == "cancelled":
+        return True
+    if _acha_after(cur):
+        try:
+            from datetime import datetime as _dtc, timezone as _tzc
+            fresh = REVIEW_QUEUE.get(rid)
+            if isinstance(fresh, dict) and fresh.get("status") != "cancelled":
+                REVIEW_QUEUE[rid] = _core().cancel_item_for_acha(fresh, _dtc.now(_tzc.utc).isoformat(timespec="seconds"))
+        except Exception:                                            # noqa: BLE001
+            pass
+        return True
+    return False
 
 
 async def _do_auto_send(it, settings):

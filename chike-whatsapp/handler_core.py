@@ -4000,6 +4000,32 @@ def ledger_ids_for(index_keys, ledger_hashes):
 ACHA_CANCEL_REASON = "sender_opt_out"
 
 
+ACHA_AFTER_QUESTION = "acha_after_question"
+
+
+def _parse_iso(x):
+    try:
+        d = datetime.fromisoformat(str(x))
+    except (TypeError, ValueError):
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def acha_after_question(arrived_iso, acha_iso):
+    """True when the sender's LATEST ACHA is STRICTLY LATER than the arrival of the question being answered (founder, 2026-12-06). PURE.
+    A question that arrived after the ACHA (or at the same second) is answered normally: the restart promise stays true. A missing or unparseable time on either side is
+    NOT a cancellation (an unknown is never read as ACHA); callers pass the arrival, falling back to the draft's own held time."""
+    a, b = _parse_iso(arrived_iso), _parse_iso(acha_iso)
+    return bool(a and b and b > a)
+
+
+def cancel_item_for_acha(item, now_iso, reason=ACHA_AFTER_QUESTION):
+    """A copy of a review item marked cancelled by an ACHA that came after its question (never sent)."""
+    upd = dict(item)
+    upd.update(status="cancelled", cancelled_from=item.get("status"), cancel_reason=reason, cancelled_ts=now_iso)
+    return upd
+
+
 def _owned_by(hs, digs, sender_hash, address):
     """True when a stored item belongs to this sender: by hash, or by the canonical digits of its address (never on a short digit string)."""
     if sender_hash and sender_hash in hs:
