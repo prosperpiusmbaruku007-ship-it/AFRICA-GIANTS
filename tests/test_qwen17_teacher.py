@@ -172,7 +172,7 @@ def test_the_script_runs_its_setup_from_any_working_directory(tmp_path):
         "texts, keys, _ = P.build_fact_texts()\n"
         "print('OK', len(keys))\n"
     ) % (os.path.join(_ROOT, "scripts"), _ROOT)
-    run = lambda enter: subprocess.run([sys.executable, "-I", "-c", body.replace("ENTER", enter)], cwd=str(tmp_path), capture_output=True, text=True, timeout=300)
+    run = lambda enter: subprocess.run([sys.executable, "-I", "-c", body.replace("ENTER", enter)], cwd=str(tmp_path), capture_output=True, text=True, timeout=300, env={**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"})   # 2026-12-06: a loaded machine made OpenBLAS fail to allocate its per-thread buffers (pre-push); one thread removes that class
     good = run(f"m.enter_repo({_ROOT!r})")
     assert good.returncode == 0 and "OK 224" in good.stdout, good.stdout + good.stderr
     bad = run("pass")

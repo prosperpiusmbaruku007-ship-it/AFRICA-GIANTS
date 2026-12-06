@@ -574,5 +574,84 @@
    "text_sha256": "bd07a821b273fdcb63e4d68000fefdeb35814e17701212970282566ba2ebe8a4",
    "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
   }
+ },
+ "04": {
+  "paye_remittance_deadline": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 1,
+   "text_sha256": "6eb10356266f6bc4e6109fcb9f4ad222d469b38212fbac0dda824623561928e8",
+   "source": "statement batch 4, founder approval 2026-12-06 (all 11)"
+  },
+  "paye_base_employment_income": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 2,
+   "text_sha256": "92cb10d01a2aaf1a29043600b39b5851b8a8c89a2f2fdf9fd9dfb9de09dcf505",
+   "source": "statement batch 4, founder approval 2026-12-06 (all 11)"
+  },
+  "sdl_base_includes_allowances": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 3,
+   "text_sha256": "a96ee4524e6e9f2fe4bb3d6a6d862f570805bc55d50d34a64fe39a7381b638cf",
+   "source": "statement batch 4, founder approval 2026-12-06 (all 11)"
+  },
+  "sdl_deemed_month_of_payment": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 4,
+   "text_sha256": "3b74704358b4472df3964383408049dcab88c95c59d825f9a1fb5387511433d1",
+   "source": "statement batch 4, founder approval 2026-12-06 (all 11)"
+  },
+  "tin_apply_deadline": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 5,
+   "text_sha256": "7969160a16450d99280a696f11ceb02373f65565b37f08dce0e369afe98e5665",
+   "source": "statement batch 4, founder approval 2026-12-06 (all 11)"
+  },
+  "record_keeping_period": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 6,
+   "text_sha256": "5029e6bb64b16c009326fbddeb3615cd66f2125f590f15607719bc50e18135bd",
+   "source": "statement batch 4, founder approval 2026-12-06 (all 11)"
+  },
+  "vat_refund_deadline": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 7,
+   "text_sha256": "8a9ec8dac85bcd0053af6c2f35d4d61e1c56708f6c2ba6dc405f3feaa12517bb",
+   "source": "statement batch 4, founder approval 2026-12-06 (all 11)"
+  },
+  "wcf_new_employer_registration": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 8,
+   "text_sha256": "5be9243768270e7164ebedba1af9c1ef37653d34fb0b595976df7d79ed62e22f",
+   "source": "statement batch 4, founder approval 2026-12-06 (all 11)"
+  },
+  "wcf_accident_reporting_deadline": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 9,
+   "text_sha256": "49162f10e03787a40537e98082da627fe503e7ccd205e85ce76a507428752526",
+   "source": "statement batch 4, founder approval 2026-12-06 (all 11)"
+  },
+  "wcf_contribution_base": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 10,
+   "text_sha256": "52b7e9d1796fc5b66993cd78cf2b2f9daff25aa2e1cb277ddaa46e0022b5c8fd",
+   "source": "statement batch 4, founder approval 2026-12-06 (all 11)"
+  },
+  "severance_pay_income_tax": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 11,
+   "text_sha256": "15306261783d4903e3f1b85103b25e892b9343516af030df7946ad83b1b5985f",
+   "source": "statement batch 4, founder approval 2026-12-06 (all 11)"
+  }
  }
 }

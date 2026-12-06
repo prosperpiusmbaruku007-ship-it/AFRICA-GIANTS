@@ -1385,7 +1385,7 @@
      "reg": "everyday",
      "topic": "vat",
      "ask": "threshold_count",
-     "qual": "mauzo ya nje"
+     "qual": "nikiuza nje"
     },
     {
      "t": "VAT kwenye huduma za utalii ni asilimia ngapi?",
@@ -1553,7 +1553,7 @@
      "reg": "rural",
      "topic": "sdl",
      "ask": "rate_amount",
-     "qual": "kilimo"
+     "qual": "shamba kubwa"
     },
     {
      "t": "WCF ya sekta binafsi ni asilimia ngapi?",
@@ -1623,7 +1623,7 @@
      "reg": "everyday",
      "topic": "minimum_wage",
      "ask": "rate_amount",
-     "qual": "ulinzi"
+     "qual": "walinzi"
     },
     {
      "t": "likizo ya uzazi mtoto njiti ni siku ngapi?",
@@ -1829,7 +1829,7 @@
      "reg": "formal",
      "topic": "vat",
      "ask": "rate_amount",
-     "qual": "huduma za usafiri wa anga"
+     "qual": "usafiri wa anga"
     },
     {
      "t": "vifaa vya matibabu vina VAT?",
@@ -1997,7 +1997,7 @@
      "reg": "rural",
      "topic": "minimum_wage",
      "ask": "rate_amount",
-     "qual": "uvuvi"
+     "qual": "mvuvi"
     },
     {
      "t": "likizo ya baba ni siku ngapi?",
@@ -2025,7 +2025,7 @@
      "reg": "formal",
      "topic": "employment_terms",
      "ask": "other",
-     "qual": "kuachishwa kazi kwa sababu ya kupunguza wafanyakazi"
+     "qual": "kupunguza wafanyakazi"
     }
    ]
   },

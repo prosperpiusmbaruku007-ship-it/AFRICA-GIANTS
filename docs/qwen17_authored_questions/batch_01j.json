@@ -1,0 +1,484 @@
+{
+ "_what": "Authored question batch 01j (2026-12-06): the 11 facts approved from statement batch 04 (founder, 2026-12-06). Eight registers each (formal, everyday, business, rural, mix, typo, fragment, mtaani); every yes/no carries its lead; no figure or 3-word run of the statement is copied; mtaani = Tanzanian street Swahili, mix = Swahili-English code-mixing.",
+ "paye_remittance_deadline": [
+  {
+   "q": "Je, ni lini mwajiri anapaswa kuwasilisha kodi ya mshahara aliyozuia kwa TRA?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "PAYE ya wafanyakazi nilipe TRA lini kila mwezi?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "Nikishakata PAYE ya staff, deadline ya kupeleka TRA ni lini?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "Kodi ninayowakata vibarua wangu nipeleke TRA mwisho wa muda lini?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "when do I remit PAYE kwa TRA kila mwezi?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "paye inalipwa tra lini mwishoni mwezi",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "PAYE mwisho wa kulipa",
+   "reg": "fragment",
+   "ask": "D"
+  },
+  {
+   "q": "oya braza PAYE ya mwezi huu napeleka TRA siku gani?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "paye_base_employment_income": [
+  {
+   "q": "Je, mapato yote ya ajira, pamoja na bonasi na kamisheni, hukatwa kodi ya mshahara?",
+   "reg": "formal",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "posho ya kusafiri nayo inakatwa PAYE?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "tukimpa staff bonasi mwisho wa mwaka, PAYE inaikata pia?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "nikimpa kibarua posho ya malazi, inaingia kwenye kodi?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "does PAYE include allowances na bonus?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "paye inakatwa kwenye bonasi pia",
+   "reg": "typo",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "PAYE posho zinaingia",
+   "reg": "fragment",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "braza PAYE inagusa na hela za bonasi?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Ndiyo."
+  }
+ ],
+ "sdl_base_includes_allowances": [
+  {
+   "q": "Je, posho na bonasi zinajumuishwa katika msingi wa kukokotoa SDL?",
+   "reg": "formal",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "SDL inahesabiwa kwenye mshahara tu au na posho?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "kwa SDL, bonasi na kamisheni za staff zinaingia kwenye jumla?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "nikihesabu SDL niweke na posho za vibarua?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "SDL base ni basic salary pekee au pamoja na allowances?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "sdl inahesabiwa na posho zote?",
+   "reg": "typo",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "msingi wa SDL",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "mkuu SDL wanahesabu na posho au mshahara mtupu?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "sdl_deemed_month_of_payment": [
+  {
+   "q": "SDL ya mwezi fulani inahusu malipo yaliyolipwa lini?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "nimelipa mshahara wa Desemba mwezi Januari, SDL ni ya mwezi gani?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "mshahara wa mwezi uliopita tumeulipa mwezi huu, SDL tuweke mwezi upi?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "nikilipa vibarua mwezi mwingine kwa kazi ya zamani, SDL naiweka wapi?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "SDL inategemea mwezi wa work au mwezi wa payment?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "sdl ya mwezi gani ukilipa mshahara wa nyuma",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "SDL mwezi wa malipo",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "bana nimelipa mshahara late, SDL inahesabiwa mwezi gani?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "tin_apply_deadline": [
+  {
+   "q": "Mtu aliyeanza biashara anapaswa kuomba namba ya mlipakodi ndani ya muda gani?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "nianze biashara leo, TIN naomba ndani ya siku ngapi?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "nimeanza kazi ya kuajiriwa, TIN naipata ndani ya muda gani?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "nikianza kuuza mazao sokoni, TIN naomba baada ya siku ngapi?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "how many days to apply for TIN nikianza business?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "tin naomba ndani ya siku ngapi baada kuanza kazi",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "TIN muda wa kuomba",
+   "reg": "fragment",
+   "ask": "D"
+  },
+  {
+   "q": "braza nikianza hustle TIN naipata kwa siku ngapi?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "record_keeping_period": [
+  {
+   "q": "Rekodi za kibiashara zinapaswa kuhifadhiwa kwa kipindi gani kisheria?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "risiti na vitabu vyangu nivihifadhi kwa muda gani?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "TRA wakitaka ukaguzi, rekodi za miaka mingapi nizitunze?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "daftari la mauzo nilitunze miaka mingapi?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "how long should I keep records kwa TRA?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "rekodi za bisahara zihifadhiwe miaka mingapi",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "kuhifadhi rekodi miaka",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "mkuu vitabu vya biashara navitunza mpaka lini?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "vat_refund_deadline": [
+  {
+   "q": "Ombi la kurudishiwa VAT linaweza kuwasilishwa kabla ya muda gani kupita?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "nikidai refund ya VAT nina muda gani wa kuomba?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "TRA wanachukua muda gani kujibu ombi la kurejeshewa VAT?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "VAT niliyolipa kupita kiasi naweza kuidai nikichelewa kuomba?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "deadline ya kudai VAT refund ni ipi?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "refund ya vat naomba ndani ya muda gani",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "VAT refund muda",
+   "reg": "fragment",
+   "ask": "D"
+  },
+  {
+   "q": "braza VAT niliyozidisha naidai ndani ya muda gani?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "wcf_new_employer_registration": [
+  {
+   "q": "Mwajiri mpya anapaswa kujisajili WCF ndani ya siku ngapi tangu amwajiri mfanyakazi wa kwanza?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "nimeajiri mtu wa kwanza, nijisajili WCF lini?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "kampuni mpya inasajili WCF kwa fomu gani na kwa muda gani?",
+   "reg": "business",
+   "ask": "H"
+  },
+  {
+   "q": "nikimwajiri kibarua wa kwanza nasajili WCF baada ya muda gani?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "how long do I have to register for WCF baada ya kuajiri?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "nasajili wcf ndani ya siku ngapi mfanyakazi wa kwanza",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "usajili WCF mwajiri mpya",
+   "reg": "fragment",
+   "ask": "H"
+  },
+  {
+   "q": "bana nimeajiri jamaa wa kwanza, WCF nasajili ndani ya siku ngapi?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "wcf_accident_reporting_deadline": [
+  {
+   "q": "Mwajiri anapaswa kuijulisha WCF kuhusu ajali ndani ya muda gani?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "mfanyakazi ameumia kazini, nipeleke taarifa WCF ndani ya siku ngapi?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "ajali imetokea kiwandani, tunaripoti WCF ndani ya muda gani?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "mimi mfanyakazi nimeumia, nimwambie bosi ndani ya muda gani?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "how many days kuripoti accident kwa WCF?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "ajali kazini taarifa wcf siku ngapi",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "taarifa ya ajali WCF",
+   "reg": "fragment",
+   "ask": "D"
+  },
+  {
+   "q": "oya jamaa ameumia site, WCF nawaambia ndani ya siku ngapi?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "wcf_contribution_base": [
+  {
+   "q": "Michango ya WCF inakokotolewa kwa msingi gani?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "WCF inakatwa kwenye mshahara wa msingi tu au na posho?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "kwenye payroll, WCF ni asilimia ngapi na ya nini?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "nikilipa WCF navikata kwa vibarua wangu?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "WCF contribution inahesabiwa on gross au basic?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "wcf inakatwa kwa mfanyakazi au mwajiri analipa",
+   "reg": "typo",
+   "ask": "W"
+  },
+  {
+   "q": "msingi wa WCF",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "mkuu WCF inakatwa kwa mfanyakazi au bosi analipa?",
+   "reg": "mtaani",
+   "ask": "W"
+  }
+ ],
+ "severance_pay_income_tax": [
+  {
+   "q": "Malipo ya kuachishwa kazi yanatozwa kodi ya mapato?",
+   "reg": "formal",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "nikipewa kiinua mgongo nakatwa kodi gani?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "severance ya mfanyakazi aliyepunguzwa inakatwa PAYE?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "nikiachishwa kazi na kupewa pesa, serikali inakata kodi?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "is severance pay taxed? PAYE inakatwa?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "malipo ya kuachishwa kazi yanakatwa paye?",
+   "reg": "typo",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "kodi ya malipo ya kuachishwa",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "mkuu kiinua mgongo cha kuachishwa kinakatwa PAYE?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Ndiyo."
+  }
+ ]
+}

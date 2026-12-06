@@ -1586,6 +1586,15 @@ introduced it.
    locked. **So the trigger to re-check refusals is ADDING A DOMAIN, not editing a phrase** —
    and adding a domain does not look like touching refusals, which is exactly why it is missed.
 
+### ⛔⛔ R48 — REGENS ARE BATCHED: ONE PENDING PACKAGE, ONE REGEN, ONE DEPLOY WINDOW, AT A MILESTONE. (founder's rule, 2026-12-06)
+
+**Origin.** Each served-row fix had been getting its own Kaggle regen and its own `chike-inference` window (GPU cost, R46; a pre-push cycle each time; a warm/cold start each time). Four fixes in one day (rows 1, 74, 207, 214 on top of the six-row regen) showed the cost of one-fix-one-regen with no participants yet to protect.
+1. **Served-row fixes accumulate in ONE pending package** (`docs/regen_pending.md`: row, key, reason, measured rank before/after, the guard or gate that holds it) and `kaggle/RUN_REGEN_*.md` + the dry run (`eval/index_quality/dryrun_regen_*.py`) are **kept current as rows are added**; the package is not run.
+2. **The regen and its single deploy window run only at a milestone:** before a demo, before the first cohort, or weekly if many fixes are pending.
+3. **Exception:** once real participants are live, a wrong answer on a common question ships at once (its own regen and window).
+4. **Every update shows the pending package's contents (rows + reason).** A held package is a decision, not a lapse: it is named in `docs/regen_pending.md` with its date, and R35 applies (a hold without a date lapses).
+5. **Current pending package: `2026-12-06b` (rows 1, 74, 207, 214), HELD, not run.** Row 74 (the minimum-wage lowest rate) is the one to watch: it is a common question and the first thing to ship at the next milestone or the first participant.
+
 ### ⛔⛔ R47 — EVERY BEHAVIOUR FOUND AFTER THE SPEC (a live specimen, the founder's test messages, a reviewer correction) BECOMES A SPEC RULE IF MISSING, THEN ROWS, THEN A RETRAIN. NEVER A CODE PATCH FOR A BEHAVIOUR THE MODEL IS MEANT TO OWN. (founder's rule, 2026-12-05)
 
 **Why.** `docs/chike_behaviour_spec.md` is the single list of what Chike does, one id per behaviour; the dataset is built FROM those rules, so a behaviour with no rule has no rows. A patch for an under-covered behaviour hides the gap the next training run would have closed.
