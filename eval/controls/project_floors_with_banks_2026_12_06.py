@@ -18,7 +18,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import phrase_banks as PB  # noqa: E402
 
-PB.approved_banks = lambda: [(f, json.load(io.open(os.path.join(PB.BANK_DIR, f), encoding="utf-8"))) for f in PB.bank_files()]
+PB.approved_banks = lambda: [(f, json.load(io.open(os.path.join(PB.BANK_DIR, f), encoding="utf-8")), []) for f in PB.bank_files()]
 import build_dataset as B  # noqa: E402
 import outputs as O  # noqa: E402
 import paraphrase_guard as PG  # noqa: E402

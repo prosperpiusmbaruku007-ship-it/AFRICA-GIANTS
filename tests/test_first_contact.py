@@ -31,10 +31,10 @@ FOUNDERS_FIRST_CONTACT = "\n".join([
     "• Mshahara wa TZS 800,000, PAYE ni kiasi gani?",
     "• Leseni ya biashara inadumu muda gani?", "",
     "*Kabla hujaanza:*",
-    "• Chike yuko katika hatua za mwanzo: majibu mengi husomwa na mtu kabla ya kukufikia, kwa hiyo jibu linaweza kuchukua muda, wakati mwingine saa kadhaa.",
+    "• Chike iko katika hatua za mwanzo: timu ya Africa Giants husoma ujumbe wako, na majibu mengi husomwa na mtu kabla ya kukufikia, kwa hiyo jibu linaweza kuchukua muda, wakati mwingine saa kadhaa.",
     "• Majibu ni mwongozo, si ushauri rasmi wa kisheria. Kwa maamuzi makubwa, thibitisha na TRA au mamlaka husika.",
     "• Usitume nywila, namba za benki wala taarifa binafsi zisizo za lazima.",
-    "• Maswali yako hutusaidia kuiboresha Chike. Kufuta taarifa zako, tuma FUTA.", "",
+    "• Ujumbe wako unahifadhiwa na unatumika kufundisha na kuboresha Chike. Kufuta taarifa zako, tuma FUTA: hazitatumika tena kwenye mafunzo ya baadaye. Kilichokwisha kutumika kufundisha hakiwezi kuondolewa.", "",
     "Uliza swali lako 👇"])
 
 # (limb, the phrase in the V1 disclosure, the phrase that carries it in the first-contact message)
@@ -48,13 +48,20 @@ LIMBS = [
     ("no unnecessary personal data", "taarifa binafsi zisizo za lazima", "taarifa binafsi zisizo za lazima"),
     ("no passwords", "nywila", "nywila"),
     ("no bank numbers", "namba za benki", "namba za benki"),
-    ("their messages help improve Chike", "kuiboresha Chike", "kuiboresha Chike"),
+    ("their messages help improve Chike", "kuiboresha Chike", "kuboresha Chike"),
 ]
 NEW_LIMB = ("how to delete their records", "tuma FUTA")
+# 2026-12-06 (founder: participant messages ARE a training source; the wording was approved by the founder): limbs that did not exist in the V1 disclosure, so they are not in the V1 table above.
+TRAINING_LIMBS = [
+    ("the Africa Giants team reads the messages", "timu ya Africa Giants husoma ujumbe wako"),
+    ("messages are used to TRAIN Chike", "kufundisha na kuboresha Chike"),
+    ("FUTA keeps them out of FUTURE training", "hazitatumika tena kwenye mafunzo ya baadaye"),
+    ("what was already trained on cannot be removed", "Kilichokwisha kutumika kufundisha hakiwezi kuondolewa."),
+]
 
 
 def missing_limbs(text):
-    return [name for name, _v1, new in LIMBS if new not in text] + ([NEW_LIMB[0]] if NEW_LIMB[1] not in text else [])
+    return [name for name, _v1, new in LIMBS if new not in text] + ([NEW_LIMB[0]] if NEW_LIMB[1] not in text else []) + [name for name, new in TRAINING_LIMBS if new not in text]
 
 
 # ── the text ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -74,6 +81,8 @@ def test_PLANT_removing_any_one_limb_is_reported_by_name():
         broken = hc.FIRST_CONTACT_TEXT.replace(new_phrase, "")
         assert name in missing_limbs(broken), f"the limb check cannot see the loss of: {name}"
     assert "how to delete their records" in missing_limbs(hc.FIRST_CONTACT_TEXT.replace("tuma FUTA", "")), "nor the FUTA instruction"
+    for name, new_phrase in TRAINING_LIMBS:
+        assert name in missing_limbs(hc.FIRST_CONTACT_TEXT.replace(new_phrase, "")), f"the limb check cannot see the loss of: {name}"
 
 
 def test_the_v1_text_is_pinned_as_never_sent_history():

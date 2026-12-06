@@ -379,6 +379,15 @@ V2_PRIVACY = "Timu ya Africa Giants ilikutumia mwaliko huu. Samahani kama hukuta
 V2_REPAIR = "Samahani kwa kutokueleweka 🙏 Niambie kwa maneno mengine unahitaji msaada gani, kwa mfano PAYE, NSSF, VAT au leseni."
 V2_ROUTE_PRIVACY = "v2:privacy"
 V2_ROUTE_REPAIR = "v2:repair"
+# 2026-12-06 (founder + advisor, R28): a Zanzibar-OWN rule is declined with the RIGHT Zanzibar body for its topic, never one body for everything. ZRA: Zanzibar taxes (VAT, levies, stamp duty, excise, hotel and tourism levy);
+# ZSSF: social security; BPRA: company and business registration and licences (NEVER ZRA for registration); Zanzibar labour law: no body is named (none verified). Contacts as read on the official sites: ZRA zanrevenue.org and
+# 0800 712 533 (read 2026-12-06, and 2026-12-05), ZSSF zssf.or.tz and 0800 710 140 (read 2026-12-05), BPRA bpra.go.tz (named by the WIPO country profile; the BPRA site itself answered a plain request with 403 on 2026-12-06 and was NOT bypassed).
+ZNZ_DECLINE = {
+    "ZRA": "Swali hili linahusu kodi ya Zanzibar, ambayo si ya TRA. Wasiliana na ZRA (Mamlaka ya Mapato Zanzibar): zanrevenue.org, simu ya bure 0800 712 533.",
+    "ZSSF": "Swali hili linahusu hifadhi ya jamii ya Zanzibar. Wasiliana na ZSSF (Mfuko wa Hifadhi ya Jamii Zanzibar): zssf.or.tz, simu ya bure 0800 710 140.",
+    "BPRA": "Swali hili linahusu usajili wa kampuni, jina la biashara au leseni za Zanzibar. Wasiliana na BPRA (Wakala wa Usajili wa Biashara na Mali Zanzibar): bpra.go.tz.",
+    "LABOUR": "Swali hili linahusu sheria ya kazi ya Zanzibar, ambayo siijibu. Sheria za kazi ninazozijua ni za Tanzania Bara tu.",
+}
 # 2026-12-06 (founder, stop safety): a message the MODEL labels as a stop request, or a how-do-I-stop question, gets this FIXED INFO reply and NOTHING ELSE HAPPENS: no opt-out, no deletion. Only the exact words
 # ACHA / STOP / FUTA act, and they are matched by CODE (handler_core.opt_out_word / futa_word), never by the model. NOT in INSTANT_CLARIFICATION_TEXTS: it is held for review like any other reply until the founder
 # amends the instant-send table.

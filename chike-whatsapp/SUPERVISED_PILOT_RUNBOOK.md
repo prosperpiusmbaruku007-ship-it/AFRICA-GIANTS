@@ -493,10 +493,10 @@ disclosure):
 > • Leseni ya biashara inadumu muda gani?
 >
 > *Kabla hujaanza:*
-> • Chike yuko katika hatua za mwanzo: majibu mengi husomwa na mtu kabla ya kukufikia, kwa hiyo jibu linaweza kuchukua muda, wakati mwingine saa kadhaa.
+> • Chike iko katika hatua za mwanzo: timu ya Africa Giants husoma ujumbe wako, na majibu mengi husomwa na mtu kabla ya kukufikia, kwa hiyo jibu linaweza kuchukua muda, wakati mwingine saa kadhaa.
 > • Majibu ni mwongozo, si ushauri rasmi wa kisheria. Kwa maamuzi makubwa, thibitisha na TRA au mamlaka husika.
 > • Usitume nywila, namba za benki wala taarifa binafsi zisizo za lazima.
-> • Maswali yako hutusaidia kuiboresha Chike. Kufuta taarifa zako, tuma FUTA.
+> • Ujumbe wako unahifadhiwa na unatumika kufundisha na kuboresha Chike. Kufuta taarifa zako, tuma FUTA: hazitatumika tena kwenye mafunzo ya baadaye. Kilichokwisha kutumika kufundisha hakiwezi kuondolewa.
 >
 > Uliza swali lako 👇
 

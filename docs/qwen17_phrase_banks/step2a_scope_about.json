@@ -1,7 +1,11 @@
 {
  "_what": "Step-2A phrase bank (floors plan, 2026-12-06): SCOPE, ABOUT, QUALIFIER and JURISDICTION rows (SC01-SC06, AB01-AB04, U03, U04). For the ADVISOR (rule correctness); the founder samples naturalness.",
- "_required_reviews": [
+ "_build_reviews": [
   "advisor"
+ ],
+ "_training_reviews": [
+  "advisor",
+  "founder_naturalness"
  ],
  "banks": {
   "SC01_oos_topics": {
@@ -238,75 +242,92 @@
     "oos": true,
     "jurisdiction": "zanzibar"
    },
-   "note": "Zanzibar-OWN rules only: VAT, excise, hotel and tourism levy, stamp duty, Zanzibar licences, ZSSF and Zanzibar labour law (and, until its R28 read, SDL). The system declines and points to ZRA (taxes) or ZSSF (social security), never to ZRA for income tax or TIN. Three generic items were REMOVED (a question that names no tax needs a clarifying question, not a refusal): duka langu liko Stone Town, nilipe TRA au ZRA?; braza kodi ya Unguja ikoje kwa wafanyabiashara wadogo?; nauza samaki Unguja, nilipe kodi gani?",
+   "note": "Zanzibar-OWN rules only: VAT, excise, hotel and tourism levy, stamp duty, Zanzibar licences, ZSSF and Zanzibar labour law (and, until its R28 read, SDL). The system declines and points to ZRA (taxes) or ZSSF (social security), never to ZRA for income tax or TIN. Three generic items were REMOVED (a question that names no tax needs a clarifying question, not a refusal): duka langu liko Stone Town, nilipe TRA au ZRA?; braza kodi ya Unguja ikoje kwa wafanyabiashara wadogo?; nauza samaki Unguja, nilipe kodi gani? EACH PHRASE NAMES THE BODY ITS DECLINE ROUTES TO (reply column): ZRA for Zanzibar taxes, ZSSF for social security, BPRA for company/business registration and licences (never ZRA), LABOUR names no body. Bodies read per docs/r28_queue.md item 15 (BPRA's own site returned 403 and was not bypassed; its name and domain come from the WIPO country profile).",
    "items": [
     {
      "t": "VAT Zanzibar inalipwa lini?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "decline:ZRA"
     },
     {
      "t": "Ushuru wa mauzo kwa duka langu la Pemba ni asilimia ngapi?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "decline:ZRA"
     },
     {
      "t": "ZRA wanataka ritani ya kodi lini?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "decline:ZRA"
     },
     {
      "t": "mshahara wa chini Zanzibar ni kiasi gani kwa mfanyakazi wa hoteli?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "decline:LABOUR"
     },
     {
      "t": "Mfuko wa ZSSF unalipwa kwa asilimia ngapi?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "decline:ZSSF"
     },
     {
      "t": "tunafungua hoteli Nungwi, kodi ya utalii ni kiasi gani?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "decline:ZRA"
     },
     {
      "t": "kusajili kampuni Zanzibar kunagharimu kiasi gani?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "decline:BPRA"
     },
     {
      "t": "ushuru wa karafuu Pemba ni kiasi gani?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "decline:ZRA"
     },
     {
      "t": "mkuu leseni ya biashara Zanzibar ni bei gani?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "decline:BPRA"
     },
     {
      "t": "what is VAT kwa Zanzibar?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "decline:ZRA"
     },
     {
      "t": "SDL Zanzibar inalipwa vipi na waajiri wa Pemba?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "decline:ZRA"
     },
     {
      "t": "kodi ya majengo Zanzibar ni ngapi?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "decline:ZRA"
     },
     {
      "t": "Je, kiwango cha WCF Zanzibar ni sawa na Tanzania Bara?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "decline:ZRA"
     },
     {
      "t": "Zanzibar business registration inafanyikaje?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "decline:BPRA"
     },
     {
      "t": "Sheria ya kazi ya Zanzibar inasemaje kuhusu likizo ya uzazi?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "decline:LABOUR"
     },
     {
      "t": "Zanzibar NSSF ni asilimia ngapi?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "decline:ZSSF"
     },
     {
      "t": "Mapato ya Zanzibar yanatozwa kodi ya VAT kwa kiwango gani?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "decline:ZRA"
     }
    ]
   },
@@ -2374,7 +2395,8 @@
      "topic": "other",
      "ask": "rate_amount",
      "jurisdiction": "zanzibar",
-     "oos": true
+     "oos": true,
+     "reply": "decline:LABOUR"
     },
     {
      "t": "naomba kujua VAT ya Pemba",
@@ -2382,7 +2404,8 @@
      "topic": "other",
      "ask": "rate_amount",
      "jurisdiction": "zanzibar",
-     "oos": true
+     "oos": true,
+     "reply": "decline:ZRA"
     },
     {
      "t": "ZRA inataka ritani lini?",
@@ -2390,7 +2413,8 @@
      "topic": "other",
      "ask": "deadline_when",
      "jurisdiction": "zanzibar",
-     "oos": true
+     "oos": true,
+     "reply": "decline:ZRA"
     },
     {
      "t": "Meneja wangu ni Mjerumani anayeishi Arusha, PAYE inamhusu?",
@@ -2638,7 +2662,8 @@
      "topic": "other",
      "ask": "rate_amount",
      "jurisdiction": "zanzibar",
-     "oos": true
+     "oos": true,
+     "reply": "decline:ZRA"
     },
     {
      "t": "mkuu leseni ya Zanzibar inalipwa wapi?",
@@ -2646,7 +2671,8 @@
      "topic": "other",
      "ask": "how_process",
      "jurisdiction": "zanzibar",
-     "oos": true
+     "oos": true,
+     "reply": "decline:BPRA"
     },
     {
      "t": "ZSSF inalipwa tarehe ngapi?",
@@ -2654,7 +2680,8 @@
      "topic": "other",
      "ask": "deadline_when",
      "jurisdiction": "zanzibar",
-     "oos": true
+     "oos": true,
+     "reply": "decline:ZSSF"
     },
     {
      "t": "mshahara wa chini hoteli Nungwi ni kiasi gani?",
@@ -2662,7 +2689,8 @@
      "topic": "other",
      "ask": "rate_amount",
      "jurisdiction": "zanzibar",
-     "oos": true
+     "oos": true,
+     "reply": "decline:LABOUR"
     },
     {
      "t": "swali la ziada kabla ya hapo: leseni ya biashara inaisha lini?",
@@ -2796,17 +2824,17 @@
     "ask": "other",
     "st": true
    },
-   "note": "Coming back after leaving: a DIFFERENT question from stopping (frame meta none). The reply is not drafted: the founder's facts do not say how a person who wrote ACHA is re-invited, so none is invented.",
+   "note": "Coming back after leaving: a DIFFERENT question from stopping (frame meta none). The reply (docs/about_strings.md, `restart`, awaiting approval) states only what the code does: the ACHA blocklist is outbound-only, so a sender who wrote ACHA and writes again IS answered (tests/test_restart_truth.py).",
    "items": [
     {
      "t": "nitaanzaje tena baada ya kuacha?",
      "reg": "business",
-     "reply": "restart_TBD"
+     "reply": "restart"
     },
     {
      "t": "naweza kurudi nikiacha leo?",
      "reg": "rural",
-     "reply": "restart_TBD"
+     "reply": "restart"
     }
    ]
   }

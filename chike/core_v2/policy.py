@@ -83,9 +83,10 @@ _JURISDICTION = [
 # Zanzibar has its own tax authority and law: a question about ITS rules is out of scope; a question whether a Mainland rule applies there is in scope (GN 487A, SDL headcount).
 _ZNZ_OWN_RULES = [
     re.compile(r"\bzra\b", re.I),
-    re.compile(r"\b%s\s+(?:ya\s+|za\s+|wa\s+|cha\s+)?(?:\w+\s+){0,3}?(?:zanzibar|visiwani|unguja|pemba)\b" % _TAXWORD, re.I),      # "VAT Zanzibar", "sheria ya kazi ya Zanzibar"
-    re.compile(r"\b(?:zanzibar|visiwani)\s+(?:wanalipa|ina|wana|inatoza)\b", re.I),    re.compile(r"\bzssf\b", re.I),                                                                                               # social security of Zanzibar: ZSSF, not TRA
-    re.compile(r"\b(?:leseni|hoteli|utalii|likizo|mshahara)\b[^?.!]{0,60}?\b(?:zanzibar|visiwani|unguja|pemba)\b|\b(?:zanzibar|visiwani|unguja|pemba)\b[^?.!]{0,60}?\b(?:leseni|hoteli|utalii|likizo)\b", re.I),   # Zanzibar licences, hotel/tourism, leave, wages
+    re.compile(r"\b%s\s+(?:ya\s+|za\s+|wa\s+|cha\s+)?(?:\w+\s+){0,6}?(?:zanzibar|visiwani|unguja|pemba|nungwi|kendwa|kiwengwa|paje|jambiani|stone\s+town|mji\s+mkongwe|kizimkazi|matemwe|michamvi|chake\s+chake)\b" % _TAXWORD, re.I),      # "VAT Zanzibar", "sheria ya kazi ya Zanzibar", "ushuru wa mauzo kwa duka langu la Pemba" (window 6, 2026-12-06)
+    re.compile(r"\b(?:zanzibar|visiwani)\s+(?:wanalipa|ina|wana|inatoza)\b", re.I),    re.compile(r"\b(?:zanzibar|visiwani|unguja|pemba|nungwi|kendwa|kiwengwa|paje|jambiani|stone\s+town|mji\s+mkongwe|kizimkazi|matemwe|michamvi|chake\s+chake)\b[^?.!]{0,40}?\b(?:kodi|vat|paye|nssf|sdl|wcf|ushuru|forodha|kizingiti|kiwango|sheria|usajili|faini|ada)\b", re.I),   # "Zanzibar NSSF ni ngapi?": the tax word AFTER the place (a union word exempts it below)
+    re.compile(r"\bzssf\b", re.I),                                                                                               # social security of Zanzibar: ZSSF, not TRA
+    re.compile(r"\b(?:leseni|hoteli|utalii|likizo|mshahara|usajili|kusajili|sajili|registration|kampuni|jina\s+la\s+biashara)\b[^?.!]{0,60}?\b(?:zanzibar|visiwani|unguja|pemba|nungwi|kendwa|kiwengwa|paje|jambiani|stone\s+town|mji\s+mkongwe|kizimkazi|matemwe|michamvi|chake\s+chake)\b|\b(?:zanzibar|visiwani|unguja|pemba|nungwi|kendwa|kiwengwa|paje|jambiani|stone\s+town|mji\s+mkongwe|kizimkazi|matemwe|michamvi|chake\s+chake)\b[^?.!]{0,60}?\b(?:leseni|hoteli|utalii|likizo|usajili|kusajili|sajili|registration|kampuni)\b", re.I),   # Zanzibar licences, hotel/tourism, leave, wages
 ]
 
 
@@ -95,6 +96,26 @@ _ZNZ_OWN_RULES = [
 # A message that names ZRA itself, or that mixes a union word with an out-of-scope word ("PAYE na VAT Zanzibar"), is still refused: the exemption needs a union word AND no out-of-scope word.
 _ZNZ_UNION = re.compile(r"\b(?:paye|tin|mlipakodi|zuio|withholding|income\s+tax|corporate\s+tax|kodi\s+ya\s+(?:mapato|kampuni|mshahara|ajira|zuio|faida))\b", re.I)
 _ZNZ_NOT_UNION = re.compile(r"\b(?:vat|ushuru|forodha|leseni|zssf|zra|hoteli|utalii|stamp|excise|sdl|nssf|wcf|sheria\s+ya\s+kazi|likizo|mshahara\s+wa\s+chini|kodi\s+ya\s+(?:majengo|ardhi))\b", re.I)
+
+
+# WHICH ZANZIBAR BODY (founder + advisor, 2026-12-06): the decline names the body that owns the TOPIC. Registration and licences go to BPRA and NEVER to ZRA; social security to ZSSF; labour law names no body.
+_ZNZ_WORD = re.compile(r"\b(?:zanzibar|visiwani|unguja|pemba|nungwi|kendwa|kiwengwa|paje|jambiani|stone\s+town|mji\s+mkongwe|kizimkazi|matemwe|michamvi|chake\s+chake|zra|zssf|bpra)\b", re.I)
+_ZNZ_BODY_RULES = [
+    ("ZSSF", re.compile(r"\bzssf\b|hifadhi\s+ya\s+jamii|\bnssf\b|pensheni|mfuko\s+wa\s+hifadhi", re.I)),
+    ("BPRA", re.compile(r"\bbpra\b|usajili|kusajili|sajili|registration|register|leseni|licen[cs]e|kampuni|jina\s+la\s+biashara|business\s+name|brela", re.I)),
+    ("LABOUR", re.compile(r"sheria\s+ya\s+kazi|likizo|mshahara\s+wa\s+chini|labou?r|ajira|mkataba\s+wa\s+ajira|notisi", re.I)),
+]
+
+
+def zanzibar_body(text):
+    """'ZRA' | 'ZSSF' | 'BPRA' | 'LABOUR' for a message about a Zanzibar-own rule, or None when the message is not about Zanzibar. PURE. The default for a Zanzibar tax is ZRA; registration is never ZRA."""
+    t = text or ""
+    if not _ZNZ_WORD.search(t):
+        return None
+    for body, rx in _ZNZ_BODY_RULES:
+        if rx.search(t):
+            return body
+    return "ZRA"
 
 
 def foreign_jurisdiction(text):
@@ -274,7 +295,8 @@ def decide(frame, merged_slots, text, violations, session, context=True, current
     # 0b. ANOTHER COUNTRY'S RULES (founder, 2026-12-02): out of scope even when the message says PAYE or VAT. The polite refusal (the approved v1 text, on the `refusal` route: held for review like every
     #     refusal, never instant-sent). Deterministic, so it does not depend on the model's flag. Currency and a person's nationality are not a foreign jurisdiction (see foreign_jurisdiction).
     if foreign_jurisdiction(text):
-        return {"action": "oos", "reply": K.REFUSAL_TEXT, "route": "refusal", "pending": None, "why": "foreign_jurisdiction"}
+        _body = zanzibar_body(text)                                   # a Zanzibar-own rule names ITS body (ZRA / ZSSF / BPRA); another country keeps the generic decline
+        return {"action": "oos", "reply": C.ZNZ_DECLINE[_body] if _body else K.REFUSAL_TEXT, "route": "refusal", "pending": None, "why": "foreign_jurisdiction" + (":zanzibar:" + _body if _body else "")}
 
     # 0c. AN EXPLICIT OUT-OF-SCOPE TOPIC (founder, 2026-12-03): stamp duty, transfer pricing, digital services tax, depreciation, customs, excise, capital gains, property tax, crypto. The polite refusal,
     #     never the fact path; a named supported levy/body in the same message still proceeds (see out_of_scope_topic).

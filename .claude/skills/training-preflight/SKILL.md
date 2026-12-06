@@ -63,3 +63,6 @@ Num examples = 270 | Num Epochs = 3 | Total steps = 204
 If it shows 47 examples: dataset loaded incorrectly — stop, fix CHECK 6.
 If EOS error: stop, apply CHECK 4 fix.
 If CUDA memory error: stop, apply CHECK 3 fix.
+
+## QWEN17 TRAINING: THE FOUNDER-READ GATE (added 2026-12-06, CLAUDE.md R50)
+Before ANY training of the qwen17 dataset run `python scripts/qwen17/training_gate.py`. **It must exit 0.** Exit 1 means rows from a phrase bank still awaiting the founder's recorded read are in the dataset (or a bank in the build awaits it): stop, do not train, report what is awaited. Exit 2 means it could not evaluate: that is NOT a pass. A flag left from before the founder's read is refused until the dataset is rebuilt. Never record a founder read yourself.

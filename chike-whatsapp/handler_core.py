@@ -2853,10 +2853,10 @@ FIRST_CONTACT_TEXT = (
     "• Leseni ya biashara inadumu muda gani?\n"
     "\n"
     "*Kabla hujaanza:*\n"
-    "• Chike yuko katika hatua za mwanzo: majibu mengi husomwa na mtu kabla ya kukufikia, kwa hiyo jibu linaweza kuchukua muda, wakati mwingine saa kadhaa.\n"
+    "• Chike iko katika hatua za mwanzo: timu ya Africa Giants husoma ujumbe wako, na majibu mengi husomwa na mtu kabla ya kukufikia, kwa hiyo jibu linaweza kuchukua muda, wakati mwingine saa kadhaa.\n"
     "• Majibu ni mwongozo, si ushauri rasmi wa kisheria. Kwa maamuzi makubwa, thibitisha na TRA au mamlaka husika.\n"
     "• Usitume nywila, namba za benki wala taarifa binafsi zisizo za lazima.\n"
-    "• Maswali yako hutusaidia kuiboresha Chike. Kufuta taarifa zako, tuma FUTA.\n"
+    "• Ujumbe wako unahifadhiwa na unatumika kufundisha na kuboresha Chike. Kufuta taarifa zako, tuma FUTA: hazitatumika tena kwenye mafunzo ya baadaye. Kilichokwisha kutumika kufundisha hakiwezi kuondolewa.\n"
     "\n"
     "Uliza swali lako 👇"
 )

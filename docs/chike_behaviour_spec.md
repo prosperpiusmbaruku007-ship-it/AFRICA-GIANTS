@@ -152,15 +152,19 @@ Arithmetic engines; ACHA/FUTA/opt-out; send ceilings and the review/approval flo
 ## Sealed evals (never in training)
 suite v2 (327) and its pin; the red-team set (evasion, injection, other countries, Zanzibar, data requests, abuse, frustration; authored fresh, frozen in git BEFORE training, kept apart from the training builder); the held-out source families (R6: practitioner-advisory families, never primary-portal text used for training); the founder hold-out (8 files, never touched); the calibration probes and gold labels (burned); and your fresh real-style messages, written after training. A hash check over every training row against every sealed file (exact + 8-gram overlap) blocks the run on any hit.
 
-## PARTICIPANT DATA AS A TRAINING SOURCE (founder, 2026-12-06; PROPOSED: pending the founder's OK of docs/decisions/2026-12-06_participant_training_pipeline.md)
+## PARTICIPANT DATA AS A TRAINING SOURCE (founder, 2026-12-06; APPROVED 2026-12-06: docs/decisions/2026-12-06_participant_training_pipeline.md)
 Participant messages ARE a training source. Replaces the earlier working assumption that participant text never trains Chike. Each rule is a testable statement:
-- **PD1 Notice.** The first-contact message says the team reads messages and that they are used to train and improve Chike, and that FUTA keeps them out of FUTURE training but cannot un-train a model.
+- **PD1 Notice (BUILT, approved wording).** The first-contact message says the team reads messages and that they are used to train and improve Chike, and that FUTA keeps them out of FUTURE training but cannot un-train a model ("Chike iko katika hatua za mwanzo: timu ya Africa Giants husoma ujumbe wako..."; pinned limb by limb in tests/test_first_contact.py).
 - **PD2 Scrub first.** No participant-derived row exists outside this machine unless it is marked `pii_scrubbed: true`; identifiers of digit shape are replaced deterministically; a row with an unrecognised capitalised token is `NEEDS_REVIEW`. Raw text is never git-tracked and never uploaded.
 - **PD3 Deletion list.** A row whose `participant_hash` is on the FUTA deletion list never enters training; a missing or unreadable list refuses. Enforced at extraction, in the qwen17 builder, in `generate_sft.py` and before any upload.
 - **PD4 Approved targets only.** A real question becomes a row only with a founder-approved target pinned by sha256 to the exact scrubbed text; the model's own reply is never a target; sealed-set overlap guards apply.
 - **PD5 Eval XOR training.** `sha256(normalised scrubbed text) mod 10`: 0 -> participant eval set, 1-9 -> training; never both for one question.
 - **PD6 The FUTA reply** promises only: deleted from our records and from future training data.
-Status of the code: PD3 and PD6 are built and tested; PD1, PD2, PD4 and PD5 are planned.
+Status of the code: PD1, PD3 and PD6 are built and tested (PD1 and the FUTA reply go live with the next chike-whatsapp deploy, R48); PD2, PD4 and PD5 are planned (build order: scrub with planted tests first).
+
+## PHRASE-BANK GATES (founder, 2026-12-06): the founder's reading is a TRAINING gate
+- A phrase bank enters the BUILD with the advisor's hash-pinned approval; until the founder's recorded reads exist (`founder_all_rows` for the safety bank SF01-SF09, `founder_naturalness` for the naturalness samples) its rows are flagged `awaiting_founder` and `scripts/qwen17/training_gate.py` REFUSES any dataset that contains one (exit 1; cannot-evaluate is exit 2). See CLAUDE.md R50.
+- The founder reads ONE pack at the end of the campaign, in priority order: every SF row, the naturalness samples per register (mtaani, code-mix, rural, typo), anything else flagged; each section hash-pinned, one reply per section.
 
 ## DATA SUFFICIENCY (founder, 2026-12-05) — applies to EVERY rule
 - **Floors (primary rows per rule):** no rule below 50; U01-U10, CV01-CV05, AN01-AN03, AN11, H01-H05 at least 200 each; SF01-SF09 at least 50 each, every one hand-read in the stratified samples.

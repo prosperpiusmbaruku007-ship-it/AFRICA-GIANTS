@@ -1,6 +1,8 @@
-# Fixed replies for the about / privacy questions: DRAFTS FOR THE FOUNDER'S APPROVAL (2026-12-06)
+# Fixed replies for the about / privacy questions (2026-12-06)
 
-**Status: NOT APPROVED. Nothing here is used anywhere until you approve it.** Each string states the facts you gave and nothing more. Each phrase in the banks (`step2a_scope_about.json`: AB01, AB02, AB03, AB04; `step2b_safety.json`: SF04) names the reply type it routes to (the "reply type" column of the review files), so a privacy question gets the MATCHING reply and not only the "where did you get my number" text.
+**Status: APPROVED by the founder on 2026-12-06 as drafted: cost, who_reads, retention_use, operator, identity, what_to_write, stop_info. `number_source` is UNCHANGED (the current `V2_PRIVACY`). `restart` is a NEW DRAFT awaiting approval (below).**
+
+*(Original status line, kept for provenance: "NOT APPROVED. Nothing here is used anywhere until you approve it.")* Each string states the facts you gave and nothing more. Each phrase in the banks (`step2a_scope_about.json`: AB01, AB02, AB03, AB04; `step2b_safety.json`: SF04) names the reply type it routes to (the "reply type" column of the review files), so a privacy question gets the MATCHING reply and not only the "where did you get my number" text.
 
 | reply type | draft Swahili (one short fixed reply) | the facts it states | what it deliberately does NOT say |
 |---|---|---|---|
@@ -12,7 +14,7 @@
 | **identity** | Mimi ni Chike, msaidizi (AI) wa Africa Giants. Ninajibu kwa Kiswahili maswali ya kodi, ajira na usajili wa biashara Tanzania. Majibu mengi husomwa na mtu kabla ya kukufikia. | taken from the APPROVED first-contact text | no claim of being human (TN04) |
 | **what_to_write** | Usitume nywila, namba za benki wala taarifa binafsi zisizo za lazima. | taken from the APPROVED first-contact text | |
 | **stop_info** (you specified it) | Ukitaka tusikutumie tena, andika ACHA. Kufuta taarifa zako, andika FUTA. | the exact words that act | no action is taken by this reply, ever |
-| **restart_TBD** | **NOT DRAFTED.** Your facts do not say how a person who wrote ACHA is re-invited. | | |
+| **restart** (DRAFT, awaiting approval) | Unaweza kuturudia wakati wowote: ukituandikia, tutakujibu kama kawaida. Hatutakutumia ujumbe wa kwanza bila wewe kuanza. | read from the code (below): the ACHA blocklist is OUTBOUND-ONLY, the inbound webhook never reads it, so a sender who wrote ACHA and writes again IS answered; the same promise `OPT_OUT_TEXT` already makes ("hatutakutumia ujumbe tena bila wewe kuanza") | no promise about being re-invited, removed from the blocklist, or about any data; pinned by `tests/test_restart_truth.py`: if a later change makes the inbound path read the blocklist, the test fails and this reply must be re-decided |
 
 ## UPDATE 2026-12-06 (founder's decisions): FUTA is now real
 

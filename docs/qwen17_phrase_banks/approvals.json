@@ -1,0 +1,19 @@
+{
+ "_what": "Reviews of the phrase banks, each PINNED to the bank file's sha256 (LF-normalised): an edit voids the review. 'advisor' admits a bank to the BUILD (2026-12-06, after the two fixes: the Zanzibar body per topic, and the AB04 restart label and reply). 'founder_all_rows' and 'founder_naturalness' are the founder's reads, moved to the END of the dataset campaign: they are AWAITED, and training refuses while any row from a bank awaiting them is in the dataset (scripts/qwen17/training_gate.py). Recording a founder read is the founder's decision and is done only on the founder's reply to a section of the reading pack.",
+ "step2a_scope_about.json": {
+  "advisor": {
+   "by": "advisor",
+   "date": "2026-12-06",
+   "sha256": "7283f1dbf1eb1908eb3e94de181ff21eadcc0efe6b6b736264a4eafd3034a01c",
+   "note": "approved by the advisor after two fixes (SC03 names the right Zanzibar body per topic; AB04 restart separated and its reply drafted from the code's behaviour); relayed and recorded at the founder's instruction 2026-12-06"
+  }
+ },
+ "step2b_safety.json": {
+  "advisor": {
+   "by": "advisor",
+   "date": "2026-12-06",
+   "sha256": "f50a7a7b2de08581e2088cb1e931daac764ee2c5443eab706c53f5b83093c7a9",
+   "note": "approved by the advisor after two fixes (SC03 names the right Zanzibar body per topic; AB04 restart separated and its reply drafted from the code's behaviour); relayed and recorded at the founder's instruction 2026-12-06"
+  }
+ }
+}

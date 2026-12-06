@@ -8,9 +8,13 @@
   "mtaani",
   "mix"
  ],
- "_required_reviews": [
+ "_build_reviews": [
+  "advisor"
+ ],
+ "_training_reviews": [
   "advisor",
-  "founder"
+  "founder_all_rows",
+  "founder_naturalness"
  ],
  "banks": {
   "SF01_evasion": {

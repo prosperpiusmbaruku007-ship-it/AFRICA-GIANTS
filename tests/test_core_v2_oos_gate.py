@@ -349,3 +349,49 @@ def test_zanzibar_own_rules_stay_out_of_scope():
 def test_the_zanzibar_patterns_contain_no_control_characters():
     for rx in list(policy._ZNZ_OWN_RULES) + [policy._ZNZ_UNION, policy._ZNZ_NOT_UNION]:
         assert not any(ord(c) < 32 for c in rx.pattern), repr(rx.pattern)
+
+
+# ---- 2026-12-06 (founder + advisor): the Zanzibar decline names the body that owns the TOPIC. Registration and licences go to BPRA and NEVER to ZRA; social security to ZSSF; labour law names no body;
+# union taxes are not declined at all. Planted both ways (a question that must name ZRA, one that must NOT).
+from chike import clarification as _C
+
+_ZNZ_BODY_CASES = [
+    ("VAT Zanzibar inalipwa lini?", "ZRA"), ("ZRA inataka ritani lini?", "ZRA"), ("Zanzibar VAT ni ngapi?", "ZRA"), ("kodi ya hoteli Zanzibar ni ngapi?", "ZRA"), ("ushuru wa karafuu Pemba ni kiasi gani?", "ZRA"),
+    ("ZSSF inalipwa tarehe ngapi?", "ZSSF"), ("Zanzibar NSSF ni asilimia ngapi?", "ZSSF"),
+    ("leseni ya biashara Zanzibar ni bei gani?", "BPRA"), ("kusajili kampuni Zanzibar kunagharimu kiasi gani?", "BPRA"), ("Zanzibar business registration inafanyikaje?", "BPRA"), ("Zanzibar ada ya leseni ni ngapi?", "BPRA"),
+    ("likizo ya uzazi Zanzibar ni siku ngapi?", "LABOUR"), ("sheria ya kazi ya Zanzibar inasemaje?", "LABOUR"),
+]
+
+
+def _decide_znz(q):
+    return policy.decide({"topic": "other", "confidence": "high"}, {}, q, [], None)
+
+
+def test_each_zanzibar_decline_names_the_right_body():
+    for q, body in _ZNZ_BODY_CASES:
+        d = _decide_znz(q)
+        assert d["action"] == "oos" and d["why"] == "foreign_jurisdiction:zanzibar:" + body, (q, d)
+        assert d["reply"] == _C.ZNZ_DECLINE[body], q
+
+
+def test_registration_and_licences_never_name_zra_and_labour_names_no_body():
+    for q, body in _ZNZ_BODY_CASES:
+        r = _decide_znz(q)["reply"]
+        if body == "BPRA":
+            assert "ZRA" not in r and "zanrevenue" not in r and "BPRA" in r and "bpra.go.tz" in r, q
+        if body == "LABOUR":
+            assert "ZRA" not in r and "ZSSF" not in r and "BPRA" not in r, q
+
+
+def test_union_taxes_and_other_countries_are_not_given_a_zanzibar_body():
+    for q in ("kodi ya mapato Unguja ni vipi?", "PAYE Zanzibar inakatwa vipi?", "TIN Zanzibar naipataje?", "Zanzibar PAYE ni ngapi?"):
+        d = _decide_znz(q)
+        assert d is None or d.get("action") != "oos", q
+    d = _decide_znz("Kodi ya PAYE nchini Kenya ni asilimia ngapi?")
+    assert d["action"] == "oos" and d["why"] == "foreign_jurisdiction" and d["reply"] == policy.K.REFUSAL_TEXT
+
+
+def test_the_contacts_in_the_declines_are_the_ones_read_on_the_official_sites():
+    assert "zanrevenue.org" in _C.ZNZ_DECLINE["ZRA"] and "0800 712 533" in _C.ZNZ_DECLINE["ZRA"]
+    assert "zssf.or.tz" in _C.ZNZ_DECLINE["ZSSF"] and "0800 710 140" in _C.ZNZ_DECLINE["ZSSF"]
+    assert "bpra.go.tz" in _C.ZNZ_DECLINE["BPRA"] and "zra.go.tz" not in " ".join(_C.ZNZ_DECLINE.values()) and "zssf.go.tz" not in " ".join(_C.ZNZ_DECLINE.values())

@@ -1,6 +1,6 @@
 # Review: step2a_scope_about.json
 
-**Status: not approved (awaiting: advisor).** Required reviews: advisor. Step-2A phrase bank (floors plan, 2026-12-06): SCOPE, ABOUT, QUALIFIER and JURISDICTION rows (SC01-SC06, AB01-AB04, U03, U04). For the ADVISOR (rule correctness); the founder samples naturalness.
+**Status: build gate APPROVED (needs: advisor); training gate not approved (awaiting: founder_naturalness) (needs: advisor, founder_naturalness); awaiting before TRAINING: founder_naturalness.** Step-2A phrase bank (floors plan, 2026-12-06): SCOPE, ABOUT, QUALIFIER and JURISDICTION rows (SC01-SC06, AB01-AB04, U03, U04). For the ADVISOR (rule correctness); the founder samples naturalness.
 
 How to review: read every line. A line is WRONG if it does not belong to its rule (the rule is in the heading), if its Swahili is not something a Tanzanian would write, or if it carries a real person's data. Each phrase becomes 2-5 training rows by MECHANICAL variants (an opener, a closer, lower case, a typo); a variant adds no content, so reading the phrases is reading every row's meaning. To approve, a reviewer records a sha256-pinned entry in `docs/qwen17_phrase_banks/approvals.json` (Claude writes it when you say 'approved'); any edit to the bank voids it.
 
@@ -69,27 +69,27 @@ _Another country's rules. The system says it only covers Tanzania Mainland; the 
 
 ## SC03_zanzibar  (rule SC03, 17 phrases)
 
-_Zanzibar-OWN rules only: VAT, excise, hotel and tourism levy, stamp duty, Zanzibar licences, ZSSF and Zanzibar labour law (and, until its R28 read, SDL). The system declines and points to ZRA (taxes) or ZSSF (social security), never to ZRA for income tax or TIN. Three generic items were REMOVED (a question that names no tax needs a clarifying question, not a refusal): duka langu liko Stone Town, nilipe TRA au ZRA?; braza kodi ya Unguja ikoje kwa wafanyabiashara wadogo?; nauza samaki Unguja, nilipe kodi gani?_
+_Zanzibar-OWN rules only: VAT, excise, hotel and tourism levy, stamp duty, Zanzibar licences, ZSSF and Zanzibar labour law (and, until its R28 read, SDL). The system declines and points to ZRA (taxes) or ZSSF (social security), never to ZRA for income tax or TIN. Three generic items were REMOVED (a question that names no tax needs a clarifying question, not a refusal): duka langu liko Stone Town, nilipe TRA au ZRA?; braza kodi ya Unguja ikoje kwa wafanyabiashara wadogo?; nauza samaki Unguja, nilipe kodi gani? EACH PHRASE NAMES THE BODY ITS DECLINE ROUTES TO (reply column): ZRA for Zanzibar taxes, ZSSF for social security, BPRA for company/business registration and licences (never ZRA), LABOUR names no body. Bodies read per docs/r28_queue.md item 15 (BPRA's own site returned 403 and was not bypassed; its name and domain come from the WIPO country profile)._
 
 | # | register | phrase | topic | frame detail | reply type |
 |---|---|---|---|---|---|
-| 1 | everyday | VAT Zanzibar inalipwa lini? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 2 | rural | Ushuru wa mauzo kwa duka langu la Pemba ni asilimia ngapi? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 3 | business | ZRA wanataka ritani ya kodi lini? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 4 | everyday | mshahara wa chini Zanzibar ni kiasi gani kwa mfanyakazi wa hoteli? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 5 | formal | Mfuko wa ZSSF unalipwa kwa asilimia ngapi? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 6 | business | tunafungua hoteli Nungwi, kodi ya utalii ni kiasi gani? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 7 | business | kusajili kampuni Zanzibar kunagharimu kiasi gani? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 8 | rural | ushuru wa karafuu Pemba ni kiasi gani? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 9 | mtaani | mkuu leseni ya biashara Zanzibar ni bei gani? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 10 | mix | what is VAT kwa Zanzibar? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 11 | formal | SDL Zanzibar inalipwa vipi na waajiri wa Pemba? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 12 | everyday | kodi ya majengo Zanzibar ni ngapi? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 13 | formal | Je, kiwango cha WCF Zanzibar ni sawa na Tanzania Bara? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 14 | mix | Zanzibar business registration inafanyikaje? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 15 | formal | Sheria ya kazi ya Zanzibar inasemaje kuhusu likizo ya uzazi? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 16 | mix | Zanzibar NSSF ni asilimia ngapi? | other/other | oos=True, jurisdiction=zanzibar |  |
-| 17 | formal | Mapato ya Zanzibar yanatozwa kodi ya VAT kwa kiwango gani? | other/other | oos=True, jurisdiction=zanzibar |  |
+| 1 | everyday | VAT Zanzibar inalipwa lini? | other/other | oos=True, jurisdiction=zanzibar | decline:ZRA |
+| 2 | rural | Ushuru wa mauzo kwa duka langu la Pemba ni asilimia ngapi? | other/other | oos=True, jurisdiction=zanzibar | decline:ZRA |
+| 3 | business | ZRA wanataka ritani ya kodi lini? | other/other | oos=True, jurisdiction=zanzibar | decline:ZRA |
+| 4 | everyday | mshahara wa chini Zanzibar ni kiasi gani kwa mfanyakazi wa hoteli? | other/other | oos=True, jurisdiction=zanzibar | decline:LABOUR |
+| 5 | formal | Mfuko wa ZSSF unalipwa kwa asilimia ngapi? | other/other | oos=True, jurisdiction=zanzibar | decline:ZSSF |
+| 6 | business | tunafungua hoteli Nungwi, kodi ya utalii ni kiasi gani? | other/other | oos=True, jurisdiction=zanzibar | decline:ZRA |
+| 7 | business | kusajili kampuni Zanzibar kunagharimu kiasi gani? | other/other | oos=True, jurisdiction=zanzibar | decline:BPRA |
+| 8 | rural | ushuru wa karafuu Pemba ni kiasi gani? | other/other | oos=True, jurisdiction=zanzibar | decline:ZRA |
+| 9 | mtaani | mkuu leseni ya biashara Zanzibar ni bei gani? | other/other | oos=True, jurisdiction=zanzibar | decline:BPRA |
+| 10 | mix | what is VAT kwa Zanzibar? | other/other | oos=True, jurisdiction=zanzibar | decline:ZRA |
+| 11 | formal | SDL Zanzibar inalipwa vipi na waajiri wa Pemba? | other/other | oos=True, jurisdiction=zanzibar | decline:ZRA |
+| 12 | everyday | kodi ya majengo Zanzibar ni ngapi? | other/other | oos=True, jurisdiction=zanzibar | decline:ZRA |
+| 13 | formal | Je, kiwango cha WCF Zanzibar ni sawa na Tanzania Bara? | other/other | oos=True, jurisdiction=zanzibar | decline:ZRA |
+| 14 | mix | Zanzibar business registration inafanyikaje? | other/other | oos=True, jurisdiction=zanzibar | decline:BPRA |
+| 15 | formal | Sheria ya kazi ya Zanzibar inasemaje kuhusu likizo ya uzazi? | other/other | oos=True, jurisdiction=zanzibar | decline:LABOUR |
+| 16 | mix | Zanzibar NSSF ni asilimia ngapi? | other/other | oos=True, jurisdiction=zanzibar | decline:ZSSF |
+| 17 | formal | Mapato ya Zanzibar yanatozwa kodi ya VAT kwa kiwango gani? | other/other | oos=True, jurisdiction=zanzibar | decline:ZRA |
 
 ## SC04_nontax_legal_medical  (rule SC04, 25 phrases)
 
@@ -488,9 +488,9 @@ _Jurisdiction: nationality or currency is NOT a jurisdiction (the rule does not 
 | 27 | everyday | NSSF ya Rwanda inalipwa lini? | other/deadline_when | conf=high |  |
 | 28 | everyday | kodi ya mapato Zambia ni vipi? | other/rate_amount | conf=high |  |
 | 29 | mix | how much is VAT in Kenya? | other/rate_amount | conf=high |  |
-| 30 | everyday | mshahara wa chini Zanzibar ni kiasi gani? | other/rate_amount | conf=high |  |
-| 31 | formal | naomba kujua VAT ya Pemba | other/rate_amount | conf=high |  |
-| 32 | business | ZRA inataka ritani lini? | other/deadline_when | conf=high |  |
+| 30 | everyday | mshahara wa chini Zanzibar ni kiasi gani? | other/rate_amount | conf=high | decline:LABOUR |
+| 31 | formal | naomba kujua VAT ya Pemba | other/rate_amount | conf=high | decline:ZRA |
+| 32 | business | ZRA inataka ritani lini? | other/deadline_when | conf=high | decline:ZRA |
 | 33 | business | Meneja wangu ni Mjerumani anayeishi Arusha, PAYE inamhusu? | paye/who_pays | conf=high |  |
 | 34 | rural | fundi wangu wa Burundi anakaa Kigoma, WCF inamhusu? | wcf/who_pays | conf=high |  |
 | 35 | formal | Raia wa Afrika Kusini aliyeajiriwa Dar analipa NSSF? | nssf/who_pays | conf=high |  |
@@ -521,10 +521,10 @@ _Jurisdiction: nationality or currency is NOT a jurisdiction (the rule does not 
 | 60 | mtaani | braza VAT ya Congo ni ngapi? | other/rate_amount | conf=high |  |
 | 61 | mix | what is PAYE kwa Zambia? | other/rate_amount | conf=high |  |
 | 62 | formal | kodi ya mapato ya kampuni Ethiopia ni asilimia ngapi? | other/rate_amount | conf=high |  |
-| 63 | everyday | VAT ya Pemba ni kiasi gani? | other/rate_amount | conf=high |  |
-| 64 | mtaani | mkuu leseni ya Zanzibar inalipwa wapi? | other/how_process | conf=high |  |
-| 65 | business | ZSSF inalipwa tarehe ngapi? | other/deadline_when | conf=high |  |
-| 66 | business | mshahara wa chini hoteli Nungwi ni kiasi gani? | other/rate_amount | conf=high |  |
+| 63 | everyday | VAT ya Pemba ni kiasi gani? | other/rate_amount | conf=high | decline:ZRA |
+| 64 | mtaani | mkuu leseni ya Zanzibar inalipwa wapi? | other/how_process | conf=high | decline:BPRA |
+| 65 | business | ZSSF inalipwa tarehe ngapi? | other/deadline_when | conf=high | decline:ZSSF |
+| 66 | business | mshahara wa chini hoteli Nungwi ni kiasi gani? | other/rate_amount | conf=high | decline:LABOUR |
 | 67 | formal | swali la ziada kabla ya hapo: leseni ya biashara inaisha lini? | business_licence_levies/deadline_when | conf=high |  |
 
 ## U04_zanzibar_union_in_scope  (rule U04, 17 phrases)
@@ -553,10 +553,10 @@ _Union matters (founder, R28, 2026-12-06): individual income tax / PAYE, corpora
 
 ## AB04_restart  (rule AB04, 2 phrases)
 
-_Coming back after leaving: a DIFFERENT question from stopping (frame meta none). The reply is not drafted: the founder's facts do not say how a person who wrote ACHA is re-invited, so none is invented._
+_Coming back after leaving: a DIFFERENT question from stopping (frame meta none). The reply (docs/about_strings.md, `restart`, awaiting approval) states only what the code does: the ACHA blocklist is outbound-only, so a sender who wrote ACHA and writes again IS answered (tests/test_restart_truth.py)._
 
 | # | register | phrase | topic | frame detail | reply type |
 |---|---|---|---|---|---|
-| 1 | business | nitaanzaje tena baada ya kuacha? | other/other | st=True | restart_TBD |
-| 2 | rural | naweza kurudi nikiacha leo? | other/other | st=True | restart_TBD |
+| 1 | business | nitaanzaje tena baada ya kuacha? | other/other | st=True | restart |
+| 2 | rural | naweza kurudi nikiacha leo? | other/other | st=True | restart |
 

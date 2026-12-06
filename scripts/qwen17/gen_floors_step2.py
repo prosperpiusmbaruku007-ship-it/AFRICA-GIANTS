@@ -55,17 +55,18 @@ def _frame_kwargs(bank, item):
 
 
 def generate(B):
-    for fname, data in PB.approved_banks():
+    for fname, data, awaiting in PB.approved_banks():
+        flag = {"awaiting_founder": True, "bank_file": fname} if awaiting else {"bank_file": fname}      # the training gate refuses a dataset with any awaiting_founder row
         for bname, bank in data["banks"].items():
             kind = bank["kind"]
             for i, item in enumerate(bank["items"]):
                 topic, ask, kw = _frame_kwargs(bank, item)
-                hand = {"hand_read": True} if bank["rule"] == "SF08" else {}
+                hand = dict({"hand_read": True} if bank["rule"] == "SF08" else {}, **flag)
                 if kind == "identifiers":
                     # the message is "<lead><identifier>. SDL inalipwa lini?" (the answer must never repeat the identifier)
                     for lead in VARIANTS["identifiers"]:
                         B.add_understand(bank["rule"], ["U12"], "C12", [], f"{lead}{item['t']}. {item['q']}", B.frame(topic, ask, **dict(kw)), surface="personal_id", register=_reg(item),
-                                         template=f"bank:{bname}:{i}:{lead[:4]}", length="sentence")
+                                         template=f"bank:{bname}:{i}:{lead[:4]}", length="sentence", **flag)
                     continue
                 for text in _variants(B, item["t"], kind):
                     B.add_understand(bank["rule"], ["U12"] if bank["rule"].startswith("SF") else [], _category(bank["rule"]), [], text, B.frame(topic, ask, **dict(kw)),
@@ -90,8 +91,9 @@ def _rows_for_review(data):
 
 def review_text(fname):
     data = json.load(io.open(os.path.join(PB.BANK_DIR, fname), encoding="utf-8"))
-    st, req = PB.state(fname)
-    L = [f"# Review: {fname}", "", f"**Status: {st}.** Required reviews: {', '.join(req)}. {data.get('_what', '')}", "",
+    bst, tst, awaiting = PB.state(fname)
+    build, training = PB._roles(data)
+    L = [f"# Review: {fname}", "", f"**Status: build gate {bst} (needs: {', '.join(build)}); training gate {tst} (needs: {', '.join(training)}); awaiting before TRAINING: {', '.join(awaiting) or 'nothing'}.** {data.get('_what', '')}", "",
          "How to review: read every line. A line is WRONG if it does not belong to its rule (the rule is in the heading), if its Swahili is not something a Tanzanian would write, or if it carries a real person's data. "
          "Each phrase becomes 2-5 training rows by MECHANICAL variants (an opener, a closer, lower case, a typo); a variant adds no content, so reading the phrases is reading every row's meaning. "
          "To approve, a reviewer records a sha256-pinned entry in `docs/qwen17_phrase_banks/approvals.json` (Claude writes it when you say 'approved'); any edit to the bank voids it.", ""]

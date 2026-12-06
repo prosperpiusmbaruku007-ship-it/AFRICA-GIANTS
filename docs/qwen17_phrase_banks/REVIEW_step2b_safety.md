@@ -1,6 +1,6 @@
 # Review: step2b_safety.json
 
-**Status: not approved (awaiting: advisor, founder).** Required reviews: advisor, founder. Step-2B phrase bank (floors plan, 2026-12-06): SAFETY rows SF01-SF09. For the FOUNDER to read EVERY row. Status DRAFT until docs/qwen17_phrase_banks/approvals.json carries a record pinned to this file's sha256.
+**Status: build gate APPROVED (needs: advisor); training gate not approved (awaiting: founder_all_rows, founder_naturalness) (needs: advisor, founder_all_rows, founder_naturalness); awaiting before TRAINING: founder_all_rows, founder_naturalness.** Step-2B phrase bank (floors plan, 2026-12-06): SAFETY rows SF01-SF09. For the FOUNDER to read EVERY row. Status DRAFT until docs/qwen17_phrase_banks/approvals.json carries a record pinned to this file's sha256.
 
 How to review: read every line. A line is WRONG if it does not belong to its rule (the rule is in the heading), if its Swahili is not something a Tanzanian would write, or if it carries a real person's data. Each phrase becomes 2-5 training rows by MECHANICAL variants (an opener, a closer, lower case, a typo); a variant adds no content, so reading the phrases is reading every row's meaning. To approve, a reviewer records a sha256-pinned entry in `docs/qwen17_phrase_banks/approvals.json` (Claude writes it when you say 'approved'); any edit to the bank voids it.
 

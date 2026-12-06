@@ -1,6 +1,6 @@
 # Participant messages as a training source: PLAN FOR THE FOUNDER'S OK (2026-12-06)
 
-**Status: PLAN ONLY. Nothing below the "Already built" line exists yet. I build after your OK.** Founder decision (2026-12-06): participant messages ARE a training source; this is how Chike grows. The rule it replaces is the working assumption in `docs/about_strings.md` and in my audit that "no pipeline exports participant text" (true today, and now deliberately changed).
+**Status: APPROVED by the founder on 2026-12-06 (plan, R49 and the spec section; the first-contact notice with ONE edit: "Chike iko katika hatua za mwanzo", inanimate, never implying a person; "Kilichokwisha kutumika kufundisha hakiwezi kuondolewa." kept). Extraction SOURCE: a read-only Modal function; nothing persisted except scrubbed candidates. Build order: scrub + planted tests first. Nothing below the "Already built" line exists yet.** Founder decision (2026-12-06): participant messages ARE a training source; this is how Chike grows. The rule it replaces is the working assumption in `docs/about_strings.md` and in my audit that "no pipeline exports participant text" (true today, and now deliberately changed).
 
 ## Already built today (so the plan stands on enforced ground, not intent)
 
