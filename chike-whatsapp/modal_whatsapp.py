@@ -2584,6 +2584,8 @@ async def _decide_and_send(rid, existing, number, name, action, edited, reason, 
     if to_send:
         import time as _t
         from datetime import datetime as _dt, timezone as _tz
+        if _cancelled_now(rid):                                      # ACHA arrived after the decision was stored: never send (founder, 2026-12-06)
+            return {"ok": False, "detail": "the sender opted out (ACHA): nothing was sent"}, 409
         updated["ack_race"] = await _claim_reply_slot(rid)           # the ack can never follow this answer (see _claim_reply_slot)
         _t0 = _t.monotonic()
         send_ok, send_error = await _send_once(existing["sender"], to_send)
@@ -3017,8 +3019,17 @@ async def opt_out_request(sender: str, sender_lid: str = None):
         print(f"[opt-out] recorded ({len(INVITE_BLOCKLIST)} on the blocklist)", flush=True)
     except Exception:                                                # noqa: BLE001
         print("[opt-out] recorded", flush=True)
+    # ACHA CANCELS THEIR PENDING ANSWERS (founder, 2026-12-06): every answer of this sender still in review or in the outbox is marked cancelled and never sent; only the confirmation goes.
+    cancelled = {"review_cancelled": 0, "outbox_cancelled": 0}
+    try:
+        from datetime import datetime as _dt, timezone as _tz
+        hashes = {_sender_key(sender, settings), *(([core.sender_ids(sender_lid, settings.sender_salt)[0]]) if sender_lid else [])}
+        cancelled = core.cancel_pending_for_sender(REVIEW_QUEUE, OUTBOX, hashes, sender, _dt.now(_tz.utc).isoformat(timespec="seconds"))
+        print(f"[opt-out] cancelled {cancelled['review_cancelled']} review item(s) and {cancelled['outbox_cancelled']} outbox entr(ies)", flush=True)
+    except Exception as e:                                           # noqa: BLE001
+        print(f"[opt-out] CANCEL FAILED ({type(e).__name__}): pending answers were NOT cancelled", flush=True)
     await core.send_with_retry(_send_once, sender, core.OPT_OUT_TEXT, settings)
-    return {"status": "opted_out"}
+    return {"status": "opted_out", **cancelled}
 
 
 @app.function(image=image, secrets=SECRETS)
@@ -3351,6 +3362,15 @@ async def _sweep_review_queue_locked():
 # structural rule (tests/test_review_timeout.py): it sends ONLY `core.autosend_text(item)` and ONLY after
 # `core.autosend_verdict` returned `auto_send` for that very item, which requires `engine_only_verdict` -- an explicit
 # model_calls == 0, no guard, working + evidence present. Everything else gets ONE holding message and stays in review.
+def _cancelled_now(rid):
+    """Re-read the stored review item IMMEDIATELY before a send: True when ACHA cancelled it (a stale copy in hand must never send; R43). An unreadable store is NOT a cancellation."""
+    try:
+        cur = REVIEW_QUEUE.get(rid)
+    except Exception:                                                # noqa: BLE001
+        return False
+    return isinstance(cur, dict) and cur.get("status") == "cancelled"
+
+
 async def _do_auto_send(it, settings):
     from datetime import datetime, timezone
     core = _core()
@@ -3386,6 +3406,8 @@ async def _do_auto_send(it, settings):
         print(f"[autosend] store failed for {rid}: {type(e).__name__} -- NOT sent", flush=True)
         return False
     import time as _t
+    if _cancelled_now(rid):                                          # ACHA arrived after the claim: never send (founder, 2026-12-06)
+        return False
     upd["ack_race"] = await _claim_reply_slot(rid)                   # an auto-sent answer obeys the same arbiter
     _t0 = _t.monotonic()
     send_ok, send_error = await _send_once(cur["sender"], text)
@@ -3440,6 +3462,8 @@ async def _do_holding_notice(it, settings):
             pass
         return False
     keys = core.holding_authorities(cur)
+    if _cancelled_now(rid):
+        return False
     ok, err = await _send_once(cur["sender"], core.holding_text(cur))
     cur = _fresh_item(cur)                     # the send took seconds: write onto what is stored NOW, not what we read before it
     if cur is None:
@@ -3538,6 +3562,9 @@ async def _outbox_sweep():
         st = core.outbox_state(entry, now_t)
         if st == "wait":
             continue
+        if st == "cancelled":                                        # ACHA: never sent; the entry is dropped (the review item records the reason)
+            OUTBOX.pop(key, None)
+            continue
         if st in ("expired", "exhausted", "ambiguous"):
             await _outbox_final(key, entry, st)
             out["final"] += 1
@@ -3549,6 +3576,9 @@ async def _outbox_sweep():
             entry = {**entry, "inflight_ts": now_t}
             OUTBOX[key] = entry
         except Exception:                                            # noqa: BLE001
+            continue
+        if (entry.get("review_id") and _cancelled_now(entry["review_id"])) or (OUTBOX.get(key) or {}).get("cancelled"):
+            OUTBOX.pop(key, None)                                    # ACHA arrived between the claim and the send
             continue
         ok, detail = await _send_once(entry["to"], entry["text"])
         if ok:

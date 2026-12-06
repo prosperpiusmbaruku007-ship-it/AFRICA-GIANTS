@@ -351,6 +351,25 @@ DECLARED = {
         'edition_evidence': "TanzLII/Laws.Africa reproduction of 'Labour Institutions (Minimum Wage for Private Sector) Order, 2025 (Government Notice 605A of 2025)', 'Published in Special Supplement 9 on 13 October 2025. Assented to on 23 September 2025. Commenced on 1 January 2026', '[Made under section 39(1)]' of the Labour Institutions Act. Names no consultancy; contains no average-increase figure. Fetched from the media.tanzlii.org mirror recorded in locked fact gn605a_average_increase (reachable by plain curl; the HTML front end is the CAPTCHA'd one).",
         'superseded': False,
     },
+    'brela/brela_ada_majina_20261206.html': {
+        'kind': 'portal',
+        'edition': 'capture of brela.go.tz/pages/tozo-za-majina-ya-biashara (Ada za Majina ya Biashara) on 2026-12-06 (the page carries no year label)',
+        'edition_evidence': "fetched with curl, HTTP 200, 32283 bytes, sha256 16066ebe7abbf2eb0ec794f1a13a561296b8222c6961fe3b5d3c71a9b722cecd. Reads: 'Ada ya maombi 15,000.00', 'Ada ya uendeshaji (inalipwa kila mwaka) 5,000.00', 'Maombi ya kusajili Notisi ya Usitishaji wa Biashara 10,000.00'. Re-check for answer-statement batch 06 (business_name_maintenance_fee); the page is the same URL the 2026-09-01 read used. Effective date of the fees is unknown.",
+        'superseded': False,
+    },
+    'brela/brela_ada_kampuni_20261205T193934Z.html': {
+        'kind': 'portal',
+        'edition': 'live capture of brela.go.tz/pages/tozo-za-kampuni at 2026-12-05T19:39:34Z',
+        'edition_evidence': "fetched with curl, HTTP 200, 57796 bytes, sha256 5f2fc4118cdf57c4b29507c71e10698de3252c811b7bda64acbbc61d0f1c79af. The capture timestamp is IN THE FILENAME. Embedded news item '01 Dec 2026' is consistent with it.",
+        'note': 'Re-check for the answer-statement BRELA fee batch (statements 37-41, advisor 2026-12-05). The page TEXT is identical to the 2026-10-06 capture in every fee line (only the news sidebar changed), so every fee in brela_ada_kampuni_20261006T140442Z.html is CURRENT as at 2026-12-05T19:39:34Z. Still a regulator summary page, not the instrument; effective dates stay unknown.',
+        'superseded': False,
+    },
+    'labour/finance_act_2017_trab.pdf': {
+        'kind': 'gazette',
+        'edition': 'Finance Act 2017 (No. 4), 30th June 2017',
+        'edition_evidence': "page 1: 'No. 4 The Finance Act 2017 ... ACT SUPPLEMENT No. 4 30th June, 2017 to the Gazette of the United Republic of Tanzania No. 26 Vol 98 dated 30th June, 2017'; 'The Act shall come into operation on the 1st day of July, 2017'. Part IX s.40 amends the OSH Act (Cap. 297) s.17: inserts (4) (compliance licence fees do not apply to private schools) and renames (4),(5) as (5),(6). Fetched from trab.go.tz, read 2026-12-06.",
+        'superseded': False,
+    },
     'wcf/wcf_contribution_2026_11_24.html': {
         'kind': 'portal',
         'edition': 'captured 2026-11-24T08:31:54Z (live page https://www.wcf.go.tz/pages/contribution; the site gives no edition or date)',

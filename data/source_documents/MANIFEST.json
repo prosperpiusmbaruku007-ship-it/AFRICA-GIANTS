@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 99,
-    "declared": 47,
+    "files": 100,
+    "declared": 48,
     "undeclared": 52,
     "superseded": 3
   },
@@ -30,16 +30,6 @@
       "superseded_by": "data/source_documents/brela/brela_ada_kampuni_20261006T140442Z.html -- a live re-fetch on 2026-10-06 which is NOT byte-identical and on which several fees DIFFER. This capture is the OLDER evidence and R29 gives the newer reading.",
       "note": "⭐ THIS CAPTURE BEARS ON THREE DISPUTES OPEN IN CLAUDE.md Section 11, and is quoted here so the next reader does not have to re-derive it:\n  item 14 ('Ada zinazolipwa na kampuni ambapo KIFUNGU XII cha Sheria kinahusika'), fourth bullet: 'Ada ya kuchelewa kufungua jalada/usajili wa waraka wowote inalipwa kwa Msajili (kwa mwezi au sehemu ya siku za mwezi) ni Dola za Kimarekani 25 /=' -- USD 25, under PART XII. The string '70,000' appears NOWHERE in this capture.\n  item 2: 'Usajili wa kampuni ambayo haina mtaji wa hisa ... Tsh. 300,000 /=' -- and '500,000' appears NOWHERE in this capture.\n  item 10: 'Gharama za kujaza taarifa ya mwaka Tsh. 22,000 /=' and item 9: late filing 'TSHS 2,500 /=' per month -- both already locked, re-confirmed.\n⚠️ THIS DOES NOT DISPROVE THE 2026-10-04 READING of TZS 70,000. It establishes that NO CACHED ARTIFACT SUPPORTS IT and that the one capture we hold says USD 25. A live page can change; an unsaved live reading cannot be checked by anyone, which is the whole argument for capturing before citing.\n🔴 RESOLVED 2026-10-06 BY RE-FETCHING: the page DID change. See the timestamped capture below. Every figure quoted above is accurate FOR THIS CAPTURE and superseded as a statement about the current page."
     },
-    "brela/brela_ada_kampuni_20261205T193934Z.html": {
-      "sha256": "5f2fc4118cdf57c4b29507c71e10698de3252c811b7bda64acbbc61d0f1c79af",
-      "bytes": 57796,
-      "captured_local_mtime_utc": "2026-12-05T19:39:34Z",
-      "kind": "portal",
-      "edition": "live capture of brela.go.tz/pages/tozo-za-kampuni at 2026-12-05T19:39:34Z",
-      "edition_evidence": "fetched with curl, HTTP 200, 57796 bytes, sha256 5f2fc4118cdf57c4b29507c71e10698de3252c811b7bda64acbbc61d0f1c79af. The capture timestamp is IN THE FILENAME. Embedded news item '01 Dec 2026' is consistent with it.",
-      "superseded": false,
-      "note": "Re-check for the answer-statement BRELA fee batch (statements 37-41, advisor 2026-12-05). The page TEXT is identical to the 2026-10-06 capture in every fee line (only the news sidebar changed), so every fee in brela_ada_kampuni_20261006T140442Z.html is CURRENT as at 2026-12-05T19:39:34Z. Still a regulator summary page, not the instrument; effective dates stay unknown."
-    },
     "brela/brela_ada_kampuni_20261006T140442Z.html": {
       "sha256": "8d5543ac68eb4d3dc72fd1762dc7cc9c037870df65ac33f3654eb3c11c73b52c",
       "bytes": 57804,
@@ -49,6 +39,16 @@
       "edition_evidence": "fetched with curl, HTTP 200, 57,804 bytes, sha256 8d5543ac68eb4d3dc72fd1762dc7cc9c037870df65ac33f3654eb3c11c73b52c. The capture timestamp is IN THE FILENAME, so the edition cannot be separated from the file. Embedded news item '28 Sep 2026' is consistent with it.",
       "superseded": false,
       "note": "⭐ THIS CAPTURE RESOLVES THE BRELA FEE DISPUTES, AND IT RESOLVES THEM AGAINST THE CACHED JUNE EVIDENCE.\nThe dispute was never two contradictory readings of one page -- IT WAS A REAL AMENDMENT BETWEEN TWO DATES. The June capture (mtime 2026-06-30 04:42, re-fetched 16:44 the same day to byte-identical bytes) and this one differ, so 'disputed' was the wrong frame: both readings were correct, at different times. That dissolves the conflict; what remains is a provenance question, not a contradiction.\n\nTHE WHOLE PART XII SCHEDULE IS NOW DENOMINATED IN TZS, not USD -- which is why this is a substantive amendment and not a rounding, exactly as CLAUDE.md Section 11 anticipated. Item 15, 'Ada chini ya Masharti ya SEHEMU YA XII ya Sheria (Makampuni ya Nje)':\n  (i)   certified copy of the constitution ............ TZS 2,000,000  (was USD 750)\n  (ii)  any Part XII document except the balance sheet . TZS 600,000  (was USD 220)\n  (iii) balance sheet .............................. TZS 600,000  (was USD 220)\n  (iv)  failure/delay to file, per month or part month . TZS 70,000   (was USD 25)\n⭐ So '15(iv)' is EXACTLY the right citation, and the June capture's 'item 14' was the OLD numbering -- the item numbers moved with the redenomination.\n\n  item 2  company without share capital .............. TZS 500,000  (was 300,000)\n\nUNCHANGED, and worth recording as unchanged so the next reader need not re-derive it:\n  item 1(a) incorporation, share capital up to 1,000,000 .. TZS 95,000\n  item 7    annual return ............................. TZS 22,000\n  item 6    late filing, per month or part month ....... TZS 2,500\n  item 3    company NAME fee .......................... TZS 50,000 (label is now 'utunzaji' = maintenance, where June read 'kulinda' = reservation; same figure, different word -- flagged because the locked fact says 'reservation')\n\n⚠️ WHAT THIS STILL DOES NOT SETTLE. This is a REGULATOR SUMMARY PAGE, not the instrument. Companies Act Cap.212 s.458 and s.489(3) delegate every fee amount to the Minister's regulations, so no fee is settleable from the Act and the Companies (Fees) Regulations remain unlocated. The page-level evidence is now consistent, dated, saved and hashed; the amending instrument is still the open question."
+    },
+    "brela/brela_ada_kampuni_20261205T193934Z.html": {
+      "sha256": "5f2fc4118cdf57c4b29507c71e10698de3252c811b7bda64acbbc61d0f1c79af",
+      "bytes": 57796,
+      "captured_local_mtime_utc": "2026-12-05T19:40:09Z",
+      "kind": "portal",
+      "edition": "live capture of brela.go.tz/pages/tozo-za-kampuni at 2026-12-05T19:39:34Z",
+      "edition_evidence": "fetched with curl, HTTP 200, 57796 bytes, sha256 5f2fc4118cdf57c4b29507c71e10698de3252c811b7bda64acbbc61d0f1c79af. The capture timestamp is IN THE FILENAME. Embedded news item '01 Dec 2026' is consistent with it.",
+      "superseded": false,
+      "note": "Re-check for the answer-statement BRELA fee batch (statements 37-41, advisor 2026-12-05). The page TEXT is identical to the 2026-10-06 capture in every fee line (only the news sidebar changed), so every fee in brela_ada_kampuni_20261006T140442Z.html is CURRENT as at 2026-12-05T19:39:34Z. Still a regulator summary page, not the instrument; effective dates stay unknown."
     },
     "brela/brela_ada_kampuni_v2.html": {
       "sha256": "cb1353fcce53b93c72247a8007430af51f8ec4e6b81b7acefaf2e100bacd810e",
@@ -67,6 +67,15 @@
       "kind": "portal",
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
+      "superseded": false
+    },
+    "brela/brela_ada_majina_20261206.html": {
+      "sha256": "16066ebe7abbf2eb0ec794f1a13a561296b8222c6961fe3b5d3c71a9b722cecd",
+      "bytes": 32283,
+      "captured_local_mtime_utc": "2026-12-06T20:51:42Z",
+      "kind": "portal",
+      "edition": "capture of brela.go.tz/pages/tozo-za-majina-ya-biashara (Ada za Majina ya Biashara) on 2026-12-06 (the page carries no year label)",
+      "edition_evidence": "fetched with curl, HTTP 200, 32283 bytes, sha256 16066ebe7abbf2eb0ec794f1a13a561296b8222c6961fe3b5d3c71a9b722cecd. Reads: 'Ada ya maombi 15,000.00', 'Ada ya uendeshaji (inalipwa kila mwaka) 5,000.00', 'Maombi ya kusajili Notisi ya Usitishaji wa Biashara 10,000.00'. Re-check for answer-statement batch 06 (business_name_maintenance_fee); the page is the same URL the 2026-09-01 read used. Effective date of the fees is unknown.",
       "superseded": false
     },
     "brela/brela_bn_company.pdf": {
@@ -222,6 +231,15 @@
       "kind": "portal",
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
+      "superseded": false
+    },
+    "labour/finance_act_2017_trab.pdf": {
+      "sha256": "faa4a96aa5aec51c12e22de3f61c3db660f76f0c8496bea24e615632c5dcce6d",
+      "bytes": 181334,
+      "captured_local_mtime_utc": "2026-12-06T08:04:27Z",
+      "kind": "gazette",
+      "edition": "Finance Act 2017 (No. 4), 30th June 2017",
+      "edition_evidence": "page 1: 'No. 4 The Finance Act 2017 ... ACT SUPPLEMENT No. 4 30th June, 2017 to the Gazette of the United Republic of Tanzania No. 26 Vol 98 dated 30th June, 2017'; 'The Act shall come into operation on the 1st day of July, 2017'. Part IX s.40 amends the OSH Act (Cap. 297) s.17: inserts (4) (compliance licence fees do not apply to private schools) and renames (4),(5) as (5),(6). Fetched from trab.go.tz, read 2026-12-06.",
       "superseded": false
     },
     "labour/gn47_2017_elr_general_regulations.pdf": {
@@ -904,15 +922,6 @@
       "kind": "portal",
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
-      "superseded": false
-    },
-    "labour/finance_act_2017_trab.pdf": {
-      "sha256": "faa4a96aa5aec51c12e22de3f61c3db660f76f0c8496bea24e615632c5dcce6d",
-      "bytes": 181334,
-      "captured_local_mtime_utc": "2026-12-06T00:00:00Z",
-      "kind": "gazette",
-      "edition": "Finance Act 2017 (No. 4), 30th June 2017",
-      "edition_evidence": "page 1: 'No. 4 The Finance Act 2017 ... ACT SUPPLEMENT No. 4 30th June, 2017 to the Gazette of the United Republic of Tanzania No. 26 Vol 98 dated 30th June, 2017'; 'The Act shall come into operation on the 1st day of July, 2017'. Part IX s.40 amends the OSH Act (Cap. 297) s.17: inserts (4) (compliance licence fees do not apply to private schools) and renames (4),(5) as (5),(6). Fetched from trab.go.tz, read 2026-12-06.",
       "superseded": false
     }
   }

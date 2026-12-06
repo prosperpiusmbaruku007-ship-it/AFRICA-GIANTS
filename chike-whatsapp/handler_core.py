@@ -589,9 +589,11 @@ def outbox_entry(key, kind, to, text, now_ts, detail, review_id=None, sender_has
 
 
 def outbox_state(entry, now_ts):
-    """'due' | 'wait' | 'expired' | 'exhausted' | 'ambiguous' (an attempt started and never reported: it may have been sent, so NEVER resend). PURE."""
+    """'cancelled' (the sender wrote ACHA: never send, 2026-12-06) | 'due' | 'wait' | 'expired' | 'exhausted' | 'ambiguous' (an attempt started and never reported: it may have been sent, so NEVER resend). PURE."""
     if not isinstance(entry, dict):
         return "expired"
+    if entry.get("cancelled"):
+        return "cancelled"
     if entry.get("inflight_ts") is not None:
         return "ambiguous" if now_ts - float(entry["inflight_ts"]) > OUTBOX_INFLIGHT_STALE_S else "wait"
     if int(entry.get("attempts") or 0) >= OUTBOX_MAX_ATTEMPTS:
@@ -3992,6 +3994,46 @@ def ledger_ids_for(index_keys, ledger_hashes):
         owner, _, mid = str(k).partition(":")
         if owner in lh and mid:
             out.append(mid)
+    return out
+
+
+ACHA_CANCEL_REASON = "sender_opt_out"
+
+
+def _owned_by(hs, digs, sender_hash, address):
+    """True when a stored item belongs to this sender: by hash, or by the canonical digits of its address (never on a short digit string)."""
+    if sender_hash and sender_hash in hs:
+        return True
+    return bool(digs and canonical_tz_digits(address) == digs)
+
+
+def cancel_pending_for_sender(review, outbox, hashes, digits, now_iso, reason=ACHA_CANCEL_REASON):
+    """ACHA CANCELS THEIR PENDING ANSWERS (founder, 2026-12-06). Every answer of THIS sender that has not been delivered is marked cancelled with a reason and is never sent:
+    a review draft still `pending`, a reviewer-decided answer whose send has not succeeded (queued for retry or failed), and every OUTBOX entry addressed to them. A different sender's
+    items are untouched. Returns NUMBERS ONLY (text-free, hash-free), safe to log. Idempotent. The ACHA confirmation itself is sent by the caller and is not an answer."""
+    hs = {h for h in (hashes or ()) if _SENDER_HASH_RE.match(str(h or ""))}
+    canon = canonical_tz_digits(digits)
+    digs = canon if len(canon) >= 9 else None
+    out = {"review_cancelled": 0, "outbox_cancelled": 0}
+    if not hs and not digs:
+        return out
+    for k, it in _safe_items(review):
+        if not isinstance(it, dict) or not _owned_by(hs, digs, it.get("sender_hash"), it.get("sender")):
+            continue
+        st = it.get("status")
+        undelivered = st == "pending" or (st in ("sent", "edited", "auto_sent") and it.get("send_ok") is not True)
+        if not undelivered:
+            continue
+        upd = dict(it)
+        upd.update(status="cancelled", cancelled_from=st, cancel_reason=reason, cancelled_ts=now_iso)
+        review[k] = upd
+        out["review_cancelled"] += 1
+    for k, e in _safe_items(outbox):
+        if str(k).startswith("claim:") or not isinstance(e, dict) or e.get("cancelled"):
+            continue
+        if _owned_by(hs, digs, e.get("sender_hash"), e.get("to")):
+            outbox[k] = {**e, "cancelled": reason, "cancelled_ts": now_iso}
+            out["outbox_cancelled"] += 1
     return out
 
 

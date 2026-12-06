@@ -172,6 +172,16 @@ _REBUT = re.compile(r"\bsi\s+(?:TZS\s+|asilimia\s+)?\d|\bsi\s+sahihi\b|\bilikuwa
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 
+BATCH_06 = {
+    "vat_withholding_services": ("VAT ya zuio inazuiwa tu na wakala wa kuzuia. Kwa huduma ni asilimia 6 ya thamani ya mauzo isiyojumuisha VAT, tangu 1 Julai 2025; muuzaji hupokea asilimia 12 iliyobaki ya VAT ya asilimia 18.", "R28 2026-12-06: Finance Act 2026 s.91(a) (VAT Act s.5(5): goods 15% / services 12% to the supplier) restates the 12% and leaves the 6% withholding unchanged; s.91(b) adds the 3:2 mixed-supply rule (its own statement); s.95 moves the remittance to 10 days (its own statement). Same wording frame as the approved vat_withholding_goods."),
+    "business_name_maintenance_fee": ("Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026).", "RE-READ 2026-12-06 from the live BRELA business-name fee page (capture brela_ada_majina_20261206.html, sha256 16066ebe...): 'Ada ya maombi 15,000.00', 'Ada ya uendeshaji (inalipwa kila mwaka) 5,000.00'. Same regulator as the company-fee schedule that was replaced wholesale in 2026, so it is marked HIGH churn (approval expires after 30 days). Effective date unknown."),
+    "company_director_minimum_age": ("Mkurugenzi wa kampuni lazima awe na umri wa miaka 18 au zaidi wakati wa kuteuliwa (Sheria ya Kampuni).", "R28 2026-12-06: Companies Act Cap.212 R.E.2023 text read (cached PDF, edition asserted): the minimum-age section reads 'a person shall not be capable of being appointed as a director ... if at the time of his appointment he had not attained the age of eighteen years' (amended by Act 5 of 2021); it has no further subsection narrowing the companies it covers. Neither Finance Act 2025 nor 2026 amends the Companies Act."),
+    "risk_assessment_frequency": ("Tathmini ya hatari inahitajika kwa mahali pa kazi penye michakato, vifaa au kemikali hatari tu: angalau mara moja kwa mwaka, au mara nyingi zaidi inapohitajika, ikifanywa na mamlaka ya ukaguzi iliyoidhinishwa.", "OSH Act Cap.297 R.E.2023 s.60 (read 2026-09-01); not amended by Finance Act 2025 or 2026."),
+    "paye_bands_monthly_2025_26": ("PAYE ya mwezi kwa mkazi: hadi TZS 270,000 ni asilimia 0; kisha asilimia 8 hadi TZS 520,000, asilimia 20 hadi TZS 760,000, asilimia 25 hadi TZS 1,000,000, na asilimia 30 juu ya hapo. Kila kiwango kinatozwa kwenye sehemu ya mshahara iliyo ndani ya ngazi hiyo.", "R28 2026-12-04: TRA 2025/26 guide + Income Tax Act First Schedule agree; Finance Act 2026 left the PAYE bands alone (recorded 2026-12-04). The marginal-band sentence follows the locked bases (20,000 / 68,000 / 128,000)."),
+    "wht_director_fees": ("Kodi ya zuio kwa ada za mkurugenzi asiye mfanyakazi wa muda wote ni asilimia 15, kiwango kimoja kwa mkazi na asiye mkazi.", "Income Tax Act Cap.332 R.E.2023 First Schedule para 4(a)(iii), read 2026-09-02; Finance Act 2025 amends para 4(c) only and Finance Act 2026 amends para 4(b) only (grep of both Acts 2026-12-06), so para 4(a) is unchanged."),
+}
+
+
 def nums(s):
     return {n.replace(",", "").rstrip(".") for n in _NUM.findall(s or "")}
 
@@ -191,7 +201,7 @@ def approvals():
 
 
 # HIGH-churn statements (a regulator's fee schedule that is replaced without notice): an approval EXPIRES after 30 days and the statement must be re-checked and re-approved (founder, 2026-12-05; R35: a hold with no expiry lapses).
-CHURN_HIGH = {"company_name_reservation_fee", "company_name_change_fee", "late_filing_penalty_monthly_fee", "annual_return_filing_fee", "certified_copy_agreement_law_constitution_fee"}
+CHURN_HIGH = {"business_name_maintenance_fee", "company_name_reservation_fee", "company_name_change_fee", "late_filing_penalty_monthly_fee", "annual_return_filing_fee", "certified_copy_agreement_law_constitution_fee"}
 CHURN_EXPIRY_DAYS = 30
 
 
@@ -213,7 +223,7 @@ def approval_state(batch, key, stmt, today=None):
 def approved_keys(batches=None):
     """The keys with a CURRENT approval across batches: the number the hard gate counts (N/224)."""
     out = set()
-    for b, items in (batches or {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04, "05": BATCH_05}).items():
+    for b, items in (batches or {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04, "05": BATCH_05, "06": BATCH_06}).items():
         for k, it in items.items():
             if approval_state(b, k, parts(it)[0]) == "APPROVED":
                 out.add(k)
@@ -274,7 +284,7 @@ def render(batch, items):
 
 if __name__ == "__main__":
     b = sys.argv[1] if len(sys.argv) > 1 else "01"
-    items = {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04, "05": BATCH_05}[b]
+    items = {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04, "05": BATCH_05, "06": BATCH_06}[b]
     missing = [k for k in items if k not in ROW]
     assert not missing, missing
     bad = render(b, items)

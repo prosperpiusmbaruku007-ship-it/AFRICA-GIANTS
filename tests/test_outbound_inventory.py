@@ -9,7 +9,7 @@ about what the system can do needs an enforcement point; here the enforcement is
   IN_FLIGHT_REPLY    a reply to a question the person ASKED that is delivered later: the reviewer-approved answer, the 15-minute engine auto-send, the holding notice, the outbox retry. None starts a conversation.
   PROBE              the operator's own send probe (a check sender).
 There is NO class for "follow-up", "reminder to a participant" or "proactive message": no such function exists. The blocklist is outbound-only for the INVITE process; the in-flight replies are the one place an ACHA
-written while a reply is pending does not stop that reply today (reported to the founder; a decision, not a defect of this test)."""
+written while a reply is pending NOW cancels that reply (founder, 2026-12-06; tests/test_acha_cancel.py). NOT covered: a question still being answered by the model at the instant ACHA arrives, whose draft is stored afterwards."""
 import ast
 import os
 
