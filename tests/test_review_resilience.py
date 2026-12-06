@@ -215,7 +215,7 @@ def _src(name):
 
 def test_review_act_retry_spawns_the_question_again_with_retry_of_and_never_sends():
     src = _src("modal_whatsapp.py")
-    assert "answer_and_send.spawn(existing[\"sender\"], existing.get(\"question\") or \"\", rid)" in src
+    assert "answer_and_send.spawn(existing[\"sender\"], existing.get(\"question\") or \"\", rid, arrived_at=existing.get(\"question_arrived_at\"))" in src   # 2026-12-07: a retry keeps the ORIGINAL arrival time (ACHA race)
     assert "retry_of: str = None" in src and "slow_ack_after_s=0" in src, "a retry must not re-ack"
 
 
