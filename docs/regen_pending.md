@@ -15,3 +15,5 @@
 **Not in the package, by decision:** row 62 (`vat_late_registration_penalty`, ranks 27/14/3, English-key row): the retrain addresses it (founder, 2026-12-06); its three phrasings are re-asked live in the window.
 
 **Add here, in the same commit, every new served-row fix** (and extend the dry run's guards and the RUN doc): the row, why, the measured rank before and after, and what holds it.
+
+**Before this package is released:** bump `EXPECTED_HEAD` in `kaggle/regenerate_rag_e5.py` to the final packaging commit (it is `591aaf9` today, which predates the Zanzibar row, the new guards and gates), re-run the dry run, and re-read the RUN doc against the dry-run JSON. A held package is edited, not re-created.
