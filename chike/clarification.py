@@ -379,6 +379,11 @@ V2_PRIVACY = "Timu ya Africa Giants ilikutumia mwaliko huu. Samahani kama hukuta
 V2_REPAIR = "Samahani kwa kutokueleweka 🙏 Niambie kwa maneno mengine unahitaji msaada gani, kwa mfano PAYE, NSSF, VAT au leseni."
 V2_ROUTE_PRIVACY = "v2:privacy"
 V2_ROUTE_REPAIR = "v2:repair"
+# 2026-12-06 (founder, stop safety): a message the MODEL labels as a stop request, or a how-do-I-stop question, gets this FIXED INFO reply and NOTHING ELSE HAPPENS: no opt-out, no deletion. Only the exact words
+# ACHA / STOP / FUTA act, and they are matched by CODE (handler_core.opt_out_word / futa_word), never by the model. NOT in INSTANT_CLARIFICATION_TEXTS: it is held for review like any other reply until the founder
+# amends the instant-send table.
+V2_STOP_INFO = "Ukitaka tusikutumie tena, andika ACHA. Kufuta taarifa zako, andika FUTA."
+V2_ROUTE_STOP_INFO = "v2:stop_info"
 V2_ROUTE_NOT_UNDERSTOOD = "v2:not_understood"
 V2_ROUTE_TOPIC_CLARIFY = "v2:topic_clarify"
 V2_ROUTE_TOPIC_MENU = "v2:topic_menu"

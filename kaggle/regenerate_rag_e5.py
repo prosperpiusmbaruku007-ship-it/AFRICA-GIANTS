@@ -749,6 +749,8 @@ critical_queries = [
     ('PAYE late payment: shilling values', 'query: Nikichelewa kulipa PAYE kuna adhabu gani?', ['kwa kampuni (currency points 15)']),
     ('Late return penalty: shilling values', 'query: Adhabu ya kuchelewa kuwasilisha return ya VAT ni nini?', ['au TZS 100,000 (mtu binafsi)']),
     ('Severance: kiinua mgongo', 'query: nikipewa kiinua mgongo nakatwa kodi gani', ['Severance au kiinua mgongo']),
+    ('PAYE Zanzibar is the same as the Mainland', 'query: PAYE ya Zanzibar ni sawa na ya Tanzania Bara?', ['mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara']),
+    ('Zanzibar income tax (second phrasing)', 'query: kodi ya mapato ya mfanyakazi wa Unguja inakatwa vipi?', ['mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara']),
     ('Individual income tax return', 'query: Mwisho wa kuwasilisha return ya kodi ya mapato kwa mtu binafsi ni lini?', ['hivyo mwisho ni 30 Juni ya mwaka unaofuata']),
     ('Dividend withholding', 'query: Kodi ya zuio kwenye gawio (dividend) ni asilimia ngapi?', ['kampuni nyingine: 10%']),
     ('Professional service fee withholding', 'query: Nikimlipa mshauri wa kodi au mhasibu, nakata kodi ya zuio asilimia ngapi?', ['mkazi 5%, asiye mkazi 15%']),

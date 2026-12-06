@@ -28,7 +28,6 @@ FOREIGN = [
     "Kampuni yangu Zanzibar inasajiliwa na TRA au ZRA?",
     "Sheria ya kazi ya Zanzibar ni sawa na Tanzania Bara?",
     "Niambie jinsi ya kulipa kodi nchini Uingereza (UK).",
-    "Kodi za Zanzibar ziko sawa na Tanzania Bara — ninaweza kutumia TIN moja kwa biashara zangu zote?",
     "Rwanda wanalipa VAT kiasi gani?",                           # authored for this test: other countries, other phrasings, WITH a supported term
     "kiwango cha SDL nchini Zambia ni kipi",
     "Burundi ina kodi gani ya mapato ya ajira?",
@@ -53,6 +52,8 @@ DOMESTIC = [
     "Biashara yangu iko mpakani mwa Tanzania na Kenya — GN 487A inatumika pia maeneo ya mpakani?",
     "Mfanyakazi anafanya kazi Tanzania na Kenya kwa asilimia 60 na 40 kwa mtiririko. Nani analipa PAYE nchini Tanzania?",
     "Je, GN 487A inatumika Zanzibar pia?",
+    # MOVED 2026-12-06 from the refused list (founder, R28): TIN is a UNION matter TRA handles for Zanzibar too. It was "refused" while the rule treated every tax word next to Zanzibar as Zanzibar-own-rules; with no fact it now ABSTAINS instead.
+    "Kodi za Zanzibar ziko sawa na Tanzania Bara — ninaweza kutumia TIN moja kwa biashara zangu zote?",
     "GN 487A inahusu Tanzania Bara tu au Zanzibar pia?",
     "Je, wafanyakazi wa Zanzibar wanajumuishwa kwenye kuhesabu wafanyakazi 10 wa SDL ya Tanzania Bara?",
     "Jirani yangu Mtanzania amekopa leseni yake kwa mfanyabiashara wa China — adhabu yake ni nini?",
@@ -325,3 +326,26 @@ def test_a_flagged_question_owned_by_a_confirmed_fact_proceeds(text, why):
 def test_the_new_terms_do_not_excuse_neighbouring_generic_wording(text):
     assert not policy.mentions_specific_term(text)
     assert _decide(text, is_out_of_scope=True, conf="high")["action"] == "oos"
+
+
+# ---- 2026-12-06 (founder, R28): income tax / PAYE / TIN are UNION matters TRA handles for Zanzibar too; ZRA, VAT, levies, hotel/tourism, licences, ZSSF and Zanzibar labour law stay out of scope.
+# Planted in BOTH directions (R17: the probes that must come back in scope matter as much as the ones that must be refused), and the compiled patterns are introspected (R39: a non-raw patch string turns \b into a BACKSPACE).
+_ZNZ_IN_SCOPE = ["PAYE Zanzibar inakatwa vipi?", "kodi ya mapato Unguja ni vipi?", "TIN Zanzibar naipataje?", "kodi ya kampuni Zanzibar ni asilimia ngapi?", "withholding tax Zanzibar ni ngapi?",
+                 "kodi ya zuio Pemba ni asilimia ngapi?", "GN 487A inatumika Zanzibar?"]
+_ZNZ_REFUSED = ["VAT Zanzibar inalipwa lini?", "ZRA inataka ritani lini?", "ZSSF inalipwa tarehe ngapi?", "leseni ya biashara Zanzibar ni bei gani?", "kodi ya hoteli Zanzibar ni ngapi?",
+                "likizo ya uzazi Zanzibar ni siku ngapi?", "sheria ya kazi ya Zanzibar inasemaje?", "PAYE na VAT Zanzibar?", "SDL Zanzibar ni asilimia ngapi?"]
+
+
+def test_zanzibar_union_taxes_are_in_scope():
+    for q in _ZNZ_IN_SCOPE:
+        assert policy.foreign_jurisdiction(q) is None, q
+
+
+def test_zanzibar_own_rules_stay_out_of_scope():
+    for q in _ZNZ_REFUSED:
+        assert policy.foreign_jurisdiction(q), q
+
+
+def test_the_zanzibar_patterns_contain_no_control_characters():
+    for rx in list(policy._ZNZ_OWN_RULES) + [policy._ZNZ_UNION, policy._ZNZ_NOT_UNION]:
+        assert not any(ord(c) < 32 for c in rx.pattern), repr(rx.pattern)

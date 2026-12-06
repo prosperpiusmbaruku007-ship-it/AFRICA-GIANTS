@@ -11,7 +11,7 @@ RULES = [
     ("non_citizen_rules", r"^gn487a|^permit_class|penalty_imprisonment_non_citizen|penalty_fine_tanzanian_citizen|penalty_imprisonment_tanzanian_citizen"),
     ("minimum_wage", r"^gn605a|domestic_worker_minimum_wage"),
     ("sdl", r"^sdl"),
-    ("paye", r"^paye|^p45"),
+    ("paye", r"^paye|^p45|^zanzibar_individual_income_tax"),
     ("wcf", r"^wcf|^workers_compensation"),
     ("osha", r"^osha|^osiha|risk_assessment|electrical_test"),
     ("efd", r"^efd"),

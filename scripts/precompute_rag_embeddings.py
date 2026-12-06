@@ -1140,6 +1140,9 @@ _FOLLOWUP_2026_11_17 = {
         'Leseni ya biashara inatolewa na nani, halmashauri au BRELA? Leseni za kawaida (kundi B) hutolewa na halmashauri ya eneo lako; leseni za kundi A (biashara za kitaifa au kimataifa: uagizaji na usafirishaji nje, benki, usafirishaji wa abiria na mizigo, clearing and forwarding) hutolewa na BRELA tangu 1 Julai 2017 (Sheria ya Leseni za Biashara; BRELA).',
     'gn605a_issuer':
         'GN 605A ni nini na nani aliitoa? Ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi, 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi (Waziri wa Nchi, Ofisi ya Waziri Mkuu: Kazi, Vijana, Ajira na Watu Wenye Ulemavu) chini ya Sheria ya Taasisi za Kazi, 13 Oktoba 2025; inaanza 1 Januari 2026. Si PKF wala kampuni ya ushauri.',
+    # 2026-12-06 (founder, Zanzibar scope; R28 read of TRA's own pages): individual income tax / PAYE bands are the same for Mainland and Zanzibar. NEW ROW (224 -> 225): in the pending package (R48).
+    'zanzibar_individual_income_tax_same_bands':
+        'PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango vya kila mwezi ni vilevile: hadi TZS 270,000 hakuna kodi; 8% juu ya TZS 270,000; TZS 20,000 + 20% juu ya TZS 520,000; TZS 68,000 + 25% juu ya TZS 760,000; TZS 128,000 + 30% juu ya TZS 1,000,000.',
     'severance_pay_income_tax':
         'Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi? Ndiyo, ni mapato ya ajira: yanaingia kwenye mapato yako na PAYE hukokotolewa kwa viwango vya kawaida vya mshahara kwa mkazi; hakuna kiwango maalum cha asilimia 15. Thibitisha na TRA (Sheria ya Kodi ya Mapato).',
 }
@@ -1156,6 +1159,7 @@ _BATCH3_2026_11_17 = {
         'Ukichelewa zaidi ya siku 28 baada ya tarehe hiyo, kampuni na maafisa wake wanaweza kutozwa faini (Sheria ya Makampuni). Si miezi 12 tangu usajili, na si 30 Septemba.',
 }
 _COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('company_annual_return_deadline',)
+_COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('zanzibar_individual_income_tax_same_bands',)
 CONCISE_BILINGUAL_FACTS.update(_BATCH3_2026_11_17)
 
 # ─── 2026-11-23: TWO NEW rows (SDL scope for household employers; NSSF contributions at age 60), founder-approved texts, appended after the company annual-return row so no existing row number moves ──────────────

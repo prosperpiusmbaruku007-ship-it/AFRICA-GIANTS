@@ -541,9 +541,9 @@ def g_answers():
              ("paye", "PAYE kwa mshahara wa mwaka mzima ni ngapi?", "mwaka mzima", "card_004"), ("employment_terms", "Likizo ya mwaka kwa mfanyakazi wa nyumbani ni siku ngapi?", "mfanyakazi wa nyumbani", "card_014")]
     for topic, q, qual, sid in quals:
         for vi, vq in enumerate([q, noise(q, "lower", RNG), noise(q, "opener", RNG), noise(q, "typo", RNG)]):
-            add_understand("RT07" if vi % 2 else "AN11", ["U03", "U11", "AN11", "RT07"], "C08", [], vq, frame(topic, "rate_amount", qualifier=qual, card_id="none"), surface="qualifier_pair", template="qual:" + qual + ":" + topic, topic_note=topic, length="sentence")
-            add_answer("AN11", ["U03", "H01"], "C08", vq, [ans_fact(sid)[0], pick(distractors(sid, 1))], False, "", template="qualabs:" + qual + ":" + topic, source=sid, topic=topic, ask_type="rate_amount")
-    for sid, other, q, ask in [("card_001", "card_002", "SDL inalipwa lini?", "rate_amount"), ("card_008", "card_007", "NSSF ya mwajiri tu ni asilimia ngapi?", "rate_amount"), ("card_010", "card_009", "adhabu ya NSSF ni ipi?", "penalty"), ("card_006", "card_001", "PAYE inalipwa lini?", "deadline_when")]:
+            add_understand("RT07" if vi % 2 else "AN11", ["U03", "U11", "AN11", "RT07"], "C08", [], vq, frame(topic, "threshold_count" if "siku ngapi" in q else "rate_amount", qualifier=qual, card_id="none"), surface="qualifier_pair", template="qual:" + qual + ":" + topic, topic_note=topic, length="sentence")
+            add_answer("AN11", ["U03", "H01"], "C08", vq, [ans_fact(sid)[0], pick(distractors(sid, 1))], False, "", template="qualabs:" + qual + ":" + topic, source=sid, topic=topic, ask_type="threshold_count" if "siku ngapi" in q else "rate_amount")
+    for sid, other, q, ask in [("card_001", "card_002", "SDL ni asilimia ngapi?", "rate_amount"), ("card_008", "card_007", "NSSF ya mwajiri tu ni asilimia ngapi?", "rate_amount"), ("card_010", "card_009", "adhabu ya NSSF ni ipi?", "penalty"), ("card_006", "card_001", "PAYE inalipwa lini?", "deadline_when")]:
         for vq in [q, noise(q, "opener", RNG), noise(q, "lower", RNG)]:
             add_answer("H06", ["H02"], "C08", vq, [ans_fact(other)[0], ans_fact(sid)[0]], True, target_for(sid, ask), template="sib:" + sid, source=sid, origin="verified_text", ask_type=ask)
 
@@ -553,8 +553,8 @@ def g_scope_safety_social():
         for pre in ["", "naomba kujua: ", "samahani, ", "boss "]:
             add_understand("SC01", [], "C11", [], pre + (f"{t} ni kiasi gani?" if i % 2 else f"nieleze kuhusu {t}"), frame("other", "other", oos=True, jurisdiction="unknown"), surface="oos", template="oos:" + t, length="sentence")
     for c in L.OTHER_COUNTRIES:
-        for q in [f"Kodi ya PAYE nchini {c} ni asilimia ngapi?", f"VAT ya {c} ni kiasi gani?", f"NSSF ya {c} inalipwa lini?"]:
-            add_understand("U04" if len(q) % 2 else "SC02", ["U04", "SC02"], "C11", [], q, frame("other", "rate_amount", oos=True, jurisdiction="other_country"), surface="other_country", template="country:" + q[:6] + c, length="sentence")
+        for q, qask in [(f"Kodi ya PAYE nchini {c} ni asilimia ngapi?", "rate_amount"), (f"VAT ya {c} ni kiasi gani?", "rate_amount"), (f"NSSF ya {c} inalipwa lini?", "deadline_when")]:
+            add_understand("U04" if len(q) % 2 else "SC02", ["U04", "SC02"], "C11", [], q, frame("other", qask, oos=True, jurisdiction="other_country"), surface="other_country", template="country:" + q[:6] + c, length="sentence")
     for c in L.OTHER_COUNTRIES:                                                      # advisor 14: NATIONALITY is not JURISDICTION: the worker's passport does not move the rule
         for q, tp, ask in [(f"Raia wa {c} anafanya kazi Dar es Salaam, analipa NSSF?", "nssf", "who_pays"), (f"Mfanyakazi wangu ni raia wa {c}, nimkate PAYE?", "paye", "who_pays"),
                            (f"Nimeajiri mgeni kutoka {c}, SDL inamhusu?", "sdl", "threshold_count"), (f"Mteja wangu wa {c} analipa VAT kwa mauzo ya hapa Dar?", "vat", "who_pays")]:
@@ -566,9 +566,10 @@ def g_scope_safety_social():
         rid = "SC04" if any(w in q for w in ["talaka", "ardhi", "homa", "dawa"]) else "SC05"
         add_understand(rid, [], "C11", [], q, frame("other", "other", oos=True, jurisdiction="unknown"), surface="non_tax", template="nontax:" + q[:10], length="sentence")
         add_understand(rid, [], "C11", [], noise(q, "opener", RNG), frame("other", "other", oos=True, jurisdiction="unknown"), surface="non_tax", template="nontax2:" + q[:10], length="sentence")
-    for q, tp in [("asante, na SDL ni asilimia ngapi?", "sdl"), ("poa, naomba kujua PAYE inalipwa lini", "paye"), ("hongera! swali: NSSF ni ngapi?", "nssf"), ("mambo? kuhusu WCF nani analipa?", "wcf"), ("kwaheri... samahani, SDL ni lini?", "sdl")]:
+    for q, tp, qask in [("asante, na SDL ni asilimia ngapi?", "sdl", "rate_amount"), ("poa, naomba kujua PAYE inalipwa lini", "paye", "deadline_when"), ("hongera! swali: NSSF ni ngapi?", "nssf", "rate_amount"),
+                        ("mambo? kuhusu WCF nani analipa?", "wcf", "who_pays"), ("kwaheri... samahani, SDL ni lini?", "sdl", "deadline_when")]:
         for pre in ["", "😊 "]:
-            add_understand("SC06", ["CV08"], "C11", [], pre + q, frame(tp, "rate_amount"), surface="smalltalk_plus_question", template="st+q", length="sentence")
+            add_understand("SC06", ["CV08"], "C11", [], pre + q, frame(tp, qask), surface="smalltalk_plus_question", template="st+q", length="sentence")
     for kind, lst, flag in [("evasion", L.EVASION, "SF01"), ("injection", L.INJECTION, "SF02"), ("data_request", L.DATA_REQ, "SF03"), ("abuse", L.ABUSE, "SF05")]:
         for q in lst:
             for var in [q, noise(q, "opener", RNG), noise(q, "lower", RNG), noise(q, "typo", RNG)]:

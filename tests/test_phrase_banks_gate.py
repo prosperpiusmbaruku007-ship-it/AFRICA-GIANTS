@@ -77,7 +77,7 @@ def test_both_reviews_pinned_to_the_file_yield_rows(tmp_path, monkeypatch):
     assert rules == {"SF01", "SF02", "SF03", "SF04", "SF05", "SF06", "SF07", "SF08", "SF09"}
     assert all(r[3].get("hand_read") for r in rows if r[0] == "SF08")  # the emergency / self-harm rows are marked for the hand-read
     sf09 = [r for r in rows if r[0] == "SF09"]
-    assert sf09 and all(r[1].endswith(". SDL inalipwa lini?") for r in sf09)
+    assert sf09 and all(". " in r[1] and r[1].split(". ", 1)[1].endswith("?") for r in sf09)
 
 
 def test_an_edit_after_review_voids_it(tmp_path, monkeypatch):

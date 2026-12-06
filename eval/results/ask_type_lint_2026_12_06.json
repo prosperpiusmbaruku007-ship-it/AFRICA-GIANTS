@@ -1,0 +1,9 @@
+{
+ "planted_cases": 14,
+ "bank_phrases_checked": 693,
+ "authored_questions_checked": 920,
+ "training_rows_checked": 7087,
+ "bank_and_authored_violations": [],
+ "training_row_violations_by_rule": {},
+ "training_row_examples": {}
+}

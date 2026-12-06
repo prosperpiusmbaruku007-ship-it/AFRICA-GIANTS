@@ -1,0 +1,552 @@
+{
+ "_what": "Authored question batch 01k (2026-12-06): the 13 facts approved from statement batch 05 (founder, 2026-12-06). Eight registers each; every yes/no carries its lead; no figure or 3-word run of the statement is copied; ask codes follow docs/ask_type_guide.md.",
+ "annual_leave_days": [
+  {
+   "q": "Mfanyakazi ana haki ya kupumzika kwa siku ngapi kila mwaka, akilipwa?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "likizo yangu ya kila mwaka ni siku ngapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "wafanyakazi wetu wanastahili likizo ya siku ngapi kwa mzunguko mmoja?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "kibarua akifanya kazi mwaka mzima apewe likizo ya siku ngapi?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "how many days za annual leave mfanyakazi anapata?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "likizo ya kila mwaka siku ngapi na analipwa?",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "likizo siku ngapi",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "braza nina haki ya off ya siku ngapi kwa mwaka?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "termination_notice_period": [
+  {
+   "q": "Mwajiri anapaswa kutoa taarifa ya kusitisha ajira kabla ya muda gani?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "nikiacha kazi natakiwa kutoa notisi ya siku ngapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "tukimfukuza mfanyakazi wa mshahara wa mwezi, notisi ni siku ngapi?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "kibarua wa kila siku nikimwachisha nimpe notisi ya siku ngapi?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "what is the notice period kwa monthly employee?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "notisi ya kuacha kazi ni siku ngapi mwezi wa kwanza",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "notisi ya kuacha kazi",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "mkuu nikitaka kuhama kazi, bosi nampa notisi ya siku ngapi?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "severance_pay": [
+  {
+   "q": "Mfanyakazi aliyeachishwa kazi anastahili malipo gani ya kumaliza ajira?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "nikiachishwa kazi nitalipwa nini kama severance?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "malipo ya kuachishwa yanahesabiwaje kwa mfanyakazi wa miaka kadhaa?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "kibarua nikimwachisha baada ya mwaka mzima, ana haki ya malipo?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "is severance pay due kwa mfanyakazi anayestaafu?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "malipo ya kuachishwa kazi hayalipwi kwa nani",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "severance pay",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "bana nikifukuzwa kwa utovu wa nidhamu nalipwa severance?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Hapana."
+  }
+ ],
+ "overtime_pay_rate": [
+  {
+   "q": "Kiwango cha malipo ya saa za ziada ni kipi ukilinganisha na mshahara wa msingi?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "overtime nalipwa mara ngapi ya mshahara wangu?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "tunalipa overtime kwa rate gani na kikomo cha saa ni ngapi?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "nikifanya kazi zaidi ya muda, nalipwa ngapi kwa saa hizo?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "overtime rate ni how much compared to basic?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "overtime inalipwa kiasi gani ya mshahara wa msingi",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "malipo ya overtime",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "oya boss overtime inalipwa mara ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "working_hours_limits": [
+  {
+   "q": "Saa zinazoruhusiwa kisheria kufanya kazi ni ngapi kwa siku na kwa wiki?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "ni saa ngapi za kazi kwa wiki kisheria?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "mwajiri anaruhusiwa kumfanyisha mfanyakazi kazi hadi saa ngapi kwa siku?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "kibarua anaruhusiwa kufanya kazi saa ngapi kwa siku shambani?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "what are the legal working hours kwa wiki?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "saa za kazi kwa siku na wiki kisheria",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "kikomo cha saa za kazi",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "mkuu bosi anaweza kunifanyisha kazi hadi saa ngapi?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "employment_particulars_required": [
+  {
+   "q": "Mwajiri anatakiwa kumpa mfanyakazi taarifa gani kwa maandishi anapoanza kazi?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "mkataba wa ajira lazima uwe na vitu gani?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "tukimwajiri mtu mpya, tunamwandikia nini kwenye barua ya ajira?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "nikimwajiri kijana nimwandikie nini ili iwe halali?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "what must be in the written particulars of employment?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "mkataba wa ajira unatakiwa kuwa na nini",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "barua ya ajira ya maandishi",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "braza barua ya kuajiri inatakiwa kuwa na vitu gani?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "employment_particulars_keeping": [
+  {
+   "q": "Mwajiri anapaswa kuhifadhi nyaraka za ajira kwa kipindi gani baada ya mfanyakazi kuondoka?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "mkataba wa mfanyakazi aliyeacha nautunze miaka mingapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "faili za wafanyakazi waliondoka tunazitunza kwa muda gani?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "kibarua akiondoka, karatasi zake nizitunze kwa miaka mingapi?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "how long do I keep employment records baada ya mtu kuacha kazi?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "nitunze mkataba wa aliyeacha kazi muda gani",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "kutunza mkataba wa ajira",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "mkuu mkataba wa jamaa aliyehama nautunza mpaka lini?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "maternity_leave_days": [
+  {
+   "q": "Mfanyakazi wa kike anayejifungua ana haki ya likizo ya uzazi yenye malipo ya muda gani?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "likizo ya uzazi ni siku ngapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "mfanyakazi wetu anajifungua, tunampa likizo ya uzazi ya siku ngapi?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "nikijifungua nitapumzika kazini kwa siku ngapi nikilipwa?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "how many days za maternity leave kwa mapacha?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "likizo ya uzazi inalipwa siku ngapi",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "siku za likizo ya uzazi",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "dada yangu anazaa, bosi anampa off ya siku ngapi?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "maternity_leave_premature_birth": [
+  {
+   "q": "Mfanyakazi akijifungua mtoto kabla ya wakati, likizo yake yenye malipo huchukua muda gani?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "nikizaa mtoto njiti likizo yangu ni hadi lini?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "mfanyakazi amezaa kabla ya wakati, likizo ya uzazi inahesabiwaje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "mtoto amezaliwa mapema, nitaendelea na likizo hadi lini?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "premature birth maternity leave ni mpaka lini?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "likizo ya uzazi mtoto njiti ni mpaka lini",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "likizo mtoto njiti",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "mkuu mke wangu amezaa mapema, likizo yake ni mpaka lini?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "paternity_leave_days": [
+  {
+   "q": "Baba wa mtoto mchanga ana haki ya likizo yenye malipo ya siku ngapi?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "likizo ya baba ni siku ngapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "mfanyakazi mwanaume amepata mtoto, tunampa siku ngapi za likizo?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "nikipata mtoto nitaruhusiwa kukaa nyumbani siku ngapi?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "how many days za paternity leave?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "likizo ya baba mtoto akizaliwa siku ngapi",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "siku za likizo ya baba",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "bana nimepata mtoto, boss ananipa off ya siku ngapi?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "unfair_termination_compensation": [
+  {
+   "q": "Bosi akimfukuza mfanyakazi bila haki, mfanyakazi analipwa fidia ya kiasi gani?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nikifukuzwa bila sababu nastahili fidia gani?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "tukikosea utaratibu wa kumwachisha mtu, tutalipa fidia ya miezi mingapi?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "bosi alinifukuza kwa sababu ya ubaguzi, fidia ni kiasi gani?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "compensation ya unfair termination ni how many months?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "fidia ya kuachishwa kazi bila haki miezi mingapi",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "fidia ya kufukuzwa",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "mkuu nimefukuzwa kinyume cha sheria, nalipwa fidia ya miezi mingapi?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "domestic_worker_minimum_wage": [
+  {
+   "q": "Mshahara mdogo kabisa unaoruhusiwa kwa mfanyakazi wa nyumbani ni upi kwa mwezi?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "dada wa kazi analipwa chini kabisa shilingi ngapi?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "balozi ameajiri mfanyakazi wa nyumbani, mshahara wa chini ni kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "msichana wa kazi asiyelala kwangu nimlipe angalau shilingi ngapi?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "minimum wage ya house help ni how much?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "mshahara wa chini wa dada wa kazi kwa mwezi",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "mshahara wa dada wa kazi",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "braza house girl nimlipe at least shilingi ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "gn605a_issuer": [
+  {
+   "q": "Agizo la serikali kuhusu mshahara mdogo wa sekta binafsi lilitolewa na nani?",
+   "reg": "formal",
+   "ask": "W"
+  },
+  {
+   "q": "GN 605A ni nini na nani aliitoa?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "agizo la mshahara wa chini tunalolifuata limetolewa na mamlaka gani?",
+   "reg": "business",
+   "ask": "W"
+  },
+  {
+   "q": "sheria mpya ya mshahara wa chini ilitolewa na nani na lini?",
+   "reg": "rural",
+   "ask": "W"
+  },
+  {
+   "q": "who issued GN 605A na lini ilianza?",
+   "reg": "mix",
+   "ask": "W"
+  },
+  {
+   "q": "gn 605a ilitolewa na waziri gani",
+   "reg": "typo",
+   "ask": "W"
+  },
+  {
+   "q": "GN 605A ni nini",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "mkuu hii GN 605A ni ya nani vile?",
+   "reg": "mtaani",
+   "ask": "W"
+  }
+ ]
+}

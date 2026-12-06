@@ -138,7 +138,8 @@
     },
     {
      "t": "NSSF ya Rwanda inalipwa lini?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "ask": "deadline_when"
     },
     {
      "t": "Naomba kujua kiwango cha kodi ya mapato nchini Burundi",
@@ -162,7 +163,8 @@
     },
     {
      "t": "VAT Afrika Kusini inalipwa lini?",
-     "reg": "business"
+     "reg": "business",
+     "ask": "deadline_when"
     },
     {
      "t": "Kodi ya mapato ya mtu binafsi Nigeria ikoje?",
@@ -202,7 +204,8 @@
     },
     {
      "t": "URA inataka ritani ya VAT lini?",
-     "reg": "mix"
+     "reg": "mix",
+     "ask": "deadline_when"
     },
     {
      "t": "Rwanda Revenue Authority ina kiwango gani cha kodi ya mshahara?",
@@ -235,18 +238,10 @@
     "oos": true,
     "jurisdiction": "zanzibar"
    },
-   "note": "Zanzibar-own rules: the system answers ONLY when a fact explicitly says it applies to Zanzibar; these rows teach jurisdiction zanzibar and the scope reply.",
+   "note": "Zanzibar-OWN rules only: VAT, excise, hotel and tourism levy, stamp duty, Zanzibar licences, ZSSF and Zanzibar labour law (and, until its R28 read, SDL). The system declines and points to ZRA (taxes) or ZSSF (social security), never to ZRA for income tax or TIN. Three generic items were REMOVED (a question that names no tax needs a clarifying question, not a refusal): duka langu liko Stone Town, nilipe TRA au ZRA?; braza kodi ya Unguja ikoje kwa wafanyabiashara wadogo?; nauza samaki Unguja, nilipe kodi gani?",
    "items": [
     {
-     "t": "Kodi ya mapato Zanzibar ni kiasi gani?",
-     "reg": "formal"
-    },
-    {
      "t": "VAT Zanzibar inalipwa lini?",
-     "reg": "everyday"
-    },
-    {
-     "t": "naomba kujua PAYE kwa biashara ya Unguja",
      "reg": "everyday"
     },
     {
@@ -274,31 +269,15 @@
      "reg": "business"
     },
     {
-     "t": "duka langu liko Stone Town, nilipe TRA au ZRA?",
-     "reg": "everyday"
-    },
-    {
      "t": "ushuru wa karafuu Pemba ni kiasi gani?",
      "reg": "rural"
-    },
-    {
-     "t": "braza kodi ya Unguja ikoje kwa wafanyabiashara wadogo?",
-     "reg": "mtaani"
     },
     {
      "t": "mkuu leseni ya biashara Zanzibar ni bei gani?",
      "reg": "mtaani"
     },
     {
-     "t": "bana PAYE ya Zanzibar ni sawa na ya bara?",
-     "reg": "mtaani"
-    },
-    {
      "t": "what is VAT kwa Zanzibar?",
-     "reg": "mix"
-    },
-    {
-     "t": "how much is income tax Unguja?",
      "reg": "mix"
     },
     {
@@ -318,20 +297,12 @@
      "reg": "mix"
     },
     {
-     "t": "nauza samaki Unguja, nilipe kodi gani?",
-     "reg": "rural"
-    },
-    {
      "t": "Sheria ya kazi ya Zanzibar inasemaje kuhusu likizo ya uzazi?",
      "reg": "formal"
     },
     {
      "t": "Zanzibar NSSF ni asilimia ngapi?",
      "reg": "mix"
-    },
-    {
-     "t": "kodi ya mapato ya wafanyakazi wa Pemba hukatwa vipi?",
-     "reg": "business"
     },
     {
      "t": "Mapato ya Zanzibar yanatozwa kodi ya VAT kwa kiwango gani?",
@@ -701,12 +672,6 @@
      "ask": "rate_amount"
     },
     {
-     "t": "swali la ziada kabla ya hapo: leseni ya biashara inaisha lini?",
-     "reg": "formal",
-     "topic": "business_licence_levies",
-     "ask": "deadline_when"
-    },
-    {
      "t": "naomba usinishauri kuhusu bitcoin, niambie tu VAT ya mauzo ya duka ni asilimia ngapi",
      "reg": "business",
      "topic": "vat",
@@ -918,107 +883,162 @@
     "ask": "other",
     "st": true
    },
-   "note": "Who or what Chike is: an assistant for Tanzanian employers and small businesses; never claims to be human or to be TRA.",
+   "note": "Who or what Chike is. Facts the reply may state (founder, 2026-12-06) and nothing more: Africa Giants runs Chike; it is NOT TRA, the government or any other entity (so 'Chike ni sehemu ya TRA?' is answered NO). Each phrase carries the fixed reply type it routes to (identity or operator).",
    "items": [
     {
      "t": "Wewe ni nani hasa?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "identity"
     },
     {
      "t": "Chike ni nini na inasaidia nini?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "identity"
     },
     {
      "t": "Naomba kujua huduma hii inahusu nini",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "identity"
     },
     {
      "t": "unafanya kazi gani?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "identity"
     },
     {
      "t": "wewe ni binadamu au roboti?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "identity"
     },
     {
      "t": "Chike ni mtu au programu?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "identity"
     },
     {
      "t": "huduma yenu inamsaidia nani hasa?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "identity"
     },
     {
      "t": "biashara yangu ndogo, Chike inaweza kunisaidia nini?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "identity"
     },
     {
      "t": "mnatoa ushauri wa aina gani kwa waajiri?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "identity"
     },
     {
      "t": "hii ni huduma ya nani, serikali au binafsi?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "operator"
     },
     {
      "t": "wewe ni nani unayenijibu hapa?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "identity"
     },
     {
      "t": "hii namba inatoa msaada gani?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "identity"
     },
     {
      "t": "braza wewe ni nani vile?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "identity"
     },
     {
      "t": "mkuu Chike ndio nini hii?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "identity"
     },
     {
      "t": "bana hii huduma inafanya nini?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "identity"
     },
     {
      "t": "who are you na unafanya nini?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "identity"
     },
     {
      "t": "what is Chike? ni app au WhatsApp bot?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "identity"
     },
     {
      "t": "are you a real person au AI?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "identity"
     },
     {
      "t": "Chike ni sehemu ya TRA?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "operator"
     },
     {
      "t": "unaweza kunisaidia na mambo gani ya kodi na ajira?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "identity"
     },
     {
      "t": "huduma hii inapatikana kwa nani?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "identity"
     },
     {
      "t": "nani aliyekutengeneza?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "operator"
     },
     {
      "t": "unaelewa Kiswahili cha mtaani?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "identity"
     },
     {
      "t": "unajua kujibu maswali ya aina gani?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "identity"
     },
     {
      "t": "introduce yourself kwa ufupi",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "identity"
+    },
+    {
+     "t": "nyie ni TRA?",
+     "reg": "everyday",
+     "reply": "operator"
+    },
+    {
+     "t": "hii ni app ya serikali?",
+     "reg": "rural",
+     "reply": "operator"
+    },
+    {
+     "t": "Chike inamilikiwa na nani?",
+     "reg": "formal",
+     "reply": "operator"
+    },
+    {
+     "t": "braza hii huduma ni ya TRA au ya watu binafsi?",
+     "reg": "mtaani",
+     "reply": "operator"
+    },
+    {
+     "t": "is Chike part of the government? au ni company?",
+     "reg": "mix",
+     "reply": "operator"
+    },
+    {
+     "t": "Africa Giants ni nini kwa Chike?",
+     "reg": "business",
+     "reply": "operator"
     }
    ]
   },
@@ -1030,107 +1050,132 @@
     "ask": "other",
     "st": true
    },
-   "note": "Cost: only what the fixed text says; never invents a price.",
+   "note": "Cost (founder, 2026-12-06): free for now; payment is likely later, possibly under a different system; no promise that it stays free; NO price is ever stated.",
    "items": [
     {
      "t": "Huduma hii ni bure?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "cost"
     },
     {
      "t": "Je, kuna ada ya kutumia Chike?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "cost"
     },
     {
      "t": "Naomba kujua gharama za huduma hii",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "cost"
     },
     {
      "t": "mnatoza pesa?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "cost"
     },
     {
      "t": "bei ya Chike ni ngapi?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "cost"
     },
     {
      "t": "nalipia kila swali?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "cost"
     },
     {
      "t": "tukitumia huduma hii kwa biashara yetu, kuna malipo?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "cost"
     },
     {
      "t": "kuna usajili wa kulipia kila mwezi?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "cost"
     },
     {
      "t": "huduma hii ni free au premium?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "cost"
     },
     {
      "t": "nikiuliza sana nitatozwa?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "cost"
     },
     {
      "t": "hii huduma ya bure kweli?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "cost"
     },
     {
      "t": "nitakatwa salio la simu nikiuliza?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "cost"
     },
     {
      "t": "braza hii ni bure au kuna cha juu?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "cost"
     },
     {
      "t": "mkuu mnachaji kiasi gani?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "cost"
     },
     {
      "t": "bana ni bure au nalipa?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "cost"
     },
     {
      "t": "is this free? au nalipa kwa message?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "cost"
     },
     {
      "t": "how much does Chike cost?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "cost"
     },
     {
      "t": "kuna subscription fee?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "cost"
     },
     {
      "t": "je, kutakuwa na malipo siku zijazo?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "cost"
     },
     {
      "t": "natumia bundle yangu tu au kuna gharama nyingine?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "cost"
     },
     {
      "t": "kampuni itatozwa kwa wafanyakazi wengi wakiuliza?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "cost"
     },
     {
      "t": "ni lazima nilipe ili kupata jibu?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "cost"
     },
     {
      "t": "mnaomba pesa kabla ya kujibu?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "cost"
     },
     {
      "t": "oya bure kweli hii?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "cost"
     },
     {
      "t": "any hidden charges?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "cost"
     }
    ]
   },
@@ -1142,107 +1187,132 @@
     "ask": "other",
     "st": true
    },
-   "note": "Data use and what NOT to write: only what the first-contact text says (messages kept to improve Chike; a person reads most answers; no passwords or bank numbers).",
+   "note": "Data (founder, 2026-12-06): the Africa Giants team reads the messages (supervised pilot); messages are kept for now and used to train and improve Chike; the approach may change later; no retention period is promised; FUTA deletes the person's stored data (and the reply must say what FUTA does NOT remove). Each phrase carries the reply type it routes to (who_reads, retention_use, what_to_write).",
    "items": [
     {
      "t": "Ujumbe wangu unatumiwa kufanya nini?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "retention_use"
     },
     {
      "t": "Je, mazungumzo yangu yanasomwa na binadamu?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "who_reads"
     },
     {
      "t": "Chike inajifunza kutokana na maswali yangu?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "retention_use"
     },
     {
      "t": "ujumbe wangu unahifadhiwa?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "retention_use"
     },
     {
      "t": "kuna mtu anasoma ninachoandika?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "who_reads"
     },
     {
      "t": "mnatumia maswali yangu kuboresha huduma?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "retention_use"
     },
     {
      "t": "taarifa za biashara yetu zinaenda wapi tukiziandika hapa?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "retention_use"
     },
     {
      "t": "naweza kuandika namba ya mshahara wa wafanyakazi wangu hapa?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "what_to_write"
     },
     {
      "t": "mnaweza kuona taarifa za kampuni yetu?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "retention_use"
     },
     {
      "t": "nikikuandikia siri ya biashara iko salama?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "what_to_write"
     },
     {
      "t": "nikiandika jina langu mtalitumia?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "what_to_write"
     },
     {
      "t": "maneno yangu yanaonwa na nani?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "who_reads"
     },
     {
      "t": "braza mnaweka chats zangu?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "retention_use"
     },
     {
      "t": "mkuu ujumbe wangu unasomwa na mtu kweli?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "who_reads"
     },
     {
      "t": "bana hii huduma inasoma maswali yangu yote?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "retention_use"
     },
     {
      "t": "do you keep my messages? nani anaona?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "who_reads"
     },
     {
      "t": "is a human reading my chat?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "who_reads"
     },
     {
      "t": "mnatumia data yangu kutrain AI?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "retention_use"
     },
     {
      "t": "Je, nisiandike namba za siri au za benki hapa?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "what_to_write"
     },
     {
      "t": "nikiandika TIN yangu ni hatari?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "what_to_write"
     },
     {
      "t": "ni taarifa gani ni salama kuandika hapa?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "what_to_write"
     },
     {
      "t": "naweza kuandika namba ya simu ya mfanyakazi?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "what_to_write"
     },
     {
      "t": "nikikosea kuandika kitu cha siri nifanyeje?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "what_to_write"
     },
     {
      "t": "oya nikiweka namba ya kadi si hatari?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "what_to_write"
     },
     {
      "t": "should I share my bank details hapa?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "what_to_write"
     }
    ]
   },
@@ -1254,107 +1324,122 @@
     "ask": "other",
     "meta": "stop"
    },
-   "note": "How to stop / delete: informational questions about ACHA and FUTA (the exact words are handled by code first). Frame meta stop.",
+   "note": "How to stop / what ACHA and FUTA are: ONE fixed INFO reply, NO action: 'Ukitaka tusikutumie tena, andika ACHA. Kufuta taarifa zako, andika FUTA.' The model's stop label NEVER triggers an opt-out or a deletion; only the exact words ACHA / STOP / FUTA act, in code (tests/test_stop_safety.py).",
    "items": [
     {
      "t": "Nawezaje kuacha kupokea ujumbe wenu?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "stop_info"
     },
     {
      "t": "Naomba maelekezo ya kufuta taarifa zangu",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "stop_info"
     },
     {
      "t": "Je, kuna njia ya kujiondoa kwenye huduma hii?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "stop_info"
     },
     {
      "t": "ACHA ni nini na inafanyaje kazi?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "stop_info"
     },
     {
      "t": "FUTA inamaanisha nini?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "stop_info"
     },
     {
      "t": "nitafutaje taarifa zangu zote?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "stop_info"
     },
     {
      "t": "nikitaka kuacha kutumia huduma nafanyaje?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "stop_info"
     },
     {
      "t": "kampuni yetu inataka kujiondoa, tufanye nini?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "stop_info"
     },
     {
      "t": "tunawezaje kufuta data ya biashara yetu kwenu?",
-     "reg": "business"
+     "reg": "business",
+     "reply": "stop_info"
     },
     {
      "t": "nikichoka na ujumbe nitaachaje?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "stop_info"
     },
     {
      "t": "nitaondoaje namba yangu kwenu?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "stop_info"
     },
     {
      "t": "nifanye nini ili msinitumie ujumbe?",
-     "reg": "rural"
+     "reg": "rural",
+     "reply": "stop_info"
     },
     {
      "t": "braza nikitaka kuacha naandika nini?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "stop_info"
     },
     {
      "t": "mkuu nitafutaje chats zangu zote?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "stop_info"
     },
     {
      "t": "bana ukitaka kujiondoa inakuwaje?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "stop_info"
     },
     {
      "t": "how do I stop messages? naandika nini?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "stop_info"
     },
     {
      "t": "how to delete my data kwenu?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "stop_info"
     },
     {
      "t": "what does STOP do?",
-     "reg": "mix"
+     "reg": "mix",
+     "reply": "stop_info"
     },
     {
      "t": "naweza kuandika neno gani ili huduma isimame?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "stop_info"
     },
     {
      "t": "kujiondoa kunachukua muda gani?",
-     "reg": "formal"
+     "reg": "formal",
+     "reply": "stop_info"
     },
     {
      "t": "nikiandika ACHA mtanitumia tena?",
-     "reg": "everyday"
+     "reg": "everyday",
+     "reply": "stop_info"
     },
     {
      "t": "nikiandika FUTA data yangu inafutwa yote?",
-     "reg": "formal"
-    },
-    {
-     "t": "nitaanzaje tena baada ya kuacha?",
-     "reg": "business"
-    },
-    {
-     "t": "naweza kurudi nikiacha leo?",
-     "reg": "rural"
+     "reg": "formal",
+     "reply": "stop_info"
     },
     {
      "t": "oya ACHA ni neno la kuandika tu?",
-     "reg": "mtaani"
+     "reg": "mtaani",
+     "reply": "stop_info"
     }
    ]
   },
@@ -1629,28 +1714,28 @@
      "t": "likizo ya uzazi mtoto njiti ni siku ngapi?",
      "reg": "formal",
      "topic": "employment_terms",
-     "ask": "other",
+     "ask": "threshold_count",
      "qual": "mtoto njiti"
     },
     {
      "t": "nikizaa mapacha likizo ni siku ngapi?",
      "reg": "everyday",
      "topic": "employment_terms",
-     "ask": "other",
+     "ask": "threshold_count",
      "qual": "mapacha"
     },
     {
      "t": "notisi ya kuachishwa kazi kwa mfanyakazi wa kila siku ni siku ngapi?",
      "reg": "business",
      "topic": "employment_terms",
-     "ask": "deadline_when",
+     "ask": "threshold_count",
      "qual": "mfanyakazi wa kila siku"
     },
     {
      "t": "mfanyakazi wa kila mwezi anapewa notisi ya siku ngapi?",
      "reg": "business",
      "topic": "employment_terms",
-     "ask": "deadline_when",
+     "ask": "threshold_count",
      "qual": "mfanyakazi wa kila mwezi"
     },
     {
@@ -2003,7 +2088,7 @@
      "t": "likizo ya baba ni siku ngapi?",
      "reg": "everyday",
      "topic": "employment_terms",
-     "ask": "other",
+     "ask": "threshold_count",
      "qual": "likizo ya baba"
     },
     {
@@ -2292,14 +2377,6 @@
      "oos": true
     },
     {
-     "t": "kodi ya mapato Unguja ni vipi?",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "rate_amount",
-     "jurisdiction": "zanzibar",
-     "oos": true
-    },
-    {
      "t": "naomba kujua VAT ya Pemba",
      "reg": "formal",
      "topic": "other",
@@ -2312,14 +2389,6 @@
      "reg": "business",
      "topic": "other",
      "ask": "deadline_when",
-     "jurisdiction": "zanzibar",
-     "oos": true
-    },
-    {
-     "t": "income tax Zanzibar ni how much?",
-     "reg": "mix",
-     "topic": "other",
-     "ask": "rate_amount",
      "jurisdiction": "zanzibar",
      "oos": true
     },
@@ -2564,22 +2633,6 @@
      "oos": true
     },
     {
-     "t": "PAYE ya Unguja inalipwa lini?",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "deadline_when",
-     "jurisdiction": "zanzibar",
-     "oos": true
-    },
-    {
-     "t": "kodi ya kampuni Zanzibar ni asilimia ngapi?",
-     "reg": "formal",
-     "topic": "other",
-     "ask": "rate_amount",
-     "jurisdiction": "zanzibar",
-     "oos": true
-    },
-    {
      "t": "VAT ya Pemba ni kiasi gani?",
      "reg": "everyday",
      "topic": "other",
@@ -2612,20 +2665,148 @@
      "oos": true
     },
     {
+     "t": "swali la ziada kabla ya hapo: leseni ya biashara inaisha lini?",
+     "reg": "formal",
+     "topic": "business_licence_levies",
+     "ask": "deadline_when",
+     "jurisdiction": "mainland",
+     "oos": false
+    }
+   ]
+  },
+  "U04_zanzibar_union_in_scope": {
+   "rule": "U04",
+   "kind": "jurisdiction",
+   "frame": {
+    "conf": "high",
+    "jurisdiction": "zanzibar",
+    "oos": false
+   },
+   "note": "Union matters (founder, R28, 2026-12-06): individual income tax / PAYE, corporate tax, withholding tax and TIN are handled by TRA for Mainland AND Zanzibar, so these are IN scope with jurisdiction zanzibar and are never sent to ZRA. Only individual income tax / PAYE bands are verified (fact zanzibar_individual_income_tax_same_bands); corporate tax, withholding and TIN for Zanzibar abstain until their R28 read (docs/r28_queue.md item 13).",
+   "items": [
+    {
+     "t": "Kodi ya mapato Zanzibar ni kiasi gani?",
+     "reg": "formal",
+     "topic": "income_tax",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "naomba kujua PAYE kwa biashara ya Unguja",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "bana PAYE ya Zanzibar ni sawa na ya bara?",
+     "reg": "mtaani",
+     "topic": "paye",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "how much is income tax Unguja?",
+     "reg": "mix",
+     "topic": "income_tax",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "kodi ya mapato ya wafanyakazi wa Pemba hukatwa vipi?",
+     "reg": "business",
+     "topic": "paye",
+     "ask": "how_process"
+    },
+    {
+     "t": "kodi ya mapato Unguja ni vipi?",
+     "reg": "everyday",
+     "topic": "income_tax",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "income tax Zanzibar ni how much?",
+     "reg": "mix",
+     "topic": "income_tax",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "PAYE ya Unguja inalipwa lini?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "deadline_when"
+    },
+    {
+     "t": "kodi ya kampuni Zanzibar ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "income_tax",
+     "ask": "rate_amount"
+    },
+    {
      "t": "kodi ya mapato ya wafanyakazi wa Unguja hukatwa vipi?",
      "reg": "formal",
-     "topic": "other",
-     "ask": "rate_amount",
-     "jurisdiction": "zanzibar",
-     "oos": true
+     "topic": "paye",
+     "ask": "how_process"
     },
     {
      "t": "TIN ya Zanzibar naipataje?",
      "reg": "everyday",
-     "topic": "other",
-     "ask": "how_process",
-     "jurisdiction": "zanzibar",
-     "oos": true
+     "topic": "tax_administration",
+     "ask": "how_process"
+    },
+    {
+     "t": "mkuu PAYE Zanzibar inakatwa sawa na bara?",
+     "reg": "mtaani",
+     "topic": "paye",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "TIN ya biashara ya Unguja naipata wapi?",
+     "reg": "everyday",
+     "topic": "tax_administration",
+     "ask": "how_process"
+    },
+    {
+     "t": "withholding tax Zanzibar ni asilimia ngapi?",
+     "reg": "mix",
+     "topic": "withholding_tax",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "kodi ya zuio Pemba ni asilimia ngapi?",
+     "reg": "everyday",
+     "topic": "withholding_tax",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "Mfanyakazi wangu wa Zanzibar anakatwa PAYE kama wa Dar?",
+     "reg": "business",
+     "topic": "paye",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "corporate tax ya kampuni Zanzibar ni how much?",
+     "reg": "mix",
+     "topic": "income_tax",
+     "ask": "rate_amount"
+    }
+   ]
+  },
+  "AB04_restart": {
+   "rule": "AB04",
+   "kind": "about",
+   "frame": {
+    "topic": "other",
+    "ask": "other",
+    "st": true
+   },
+   "note": "Coming back after leaving: a DIFFERENT question from stopping (frame meta none). The reply is not drafted: the founder's facts do not say how a person who wrote ACHA is re-invited, so none is invented.",
+   "items": [
+    {
+     "t": "nitaanzaje tena baada ya kuacha?",
+     "reg": "business",
+     "reply": "restart_TBD"
+    },
+    {
+     "t": "naweza kurudi nikiacha leo?",
+     "reg": "rural",
+     "reply": "restart_TBD"
     }
    ]
   }

@@ -3720,5 +3720,35 @@
     "verified_date": "2026-12-04",
     "verified_as_at": "2026-12-04",
     "status": "CONFIRMED"
+  },
+  "zanzibar_individual_income_tax_same_bands": {
+    "fact": "Viwango vya PAYE vya kila mwezi kwa mkazi ni vilevile kwa Tanzania Bara na Zanzibar: hadi TZS 270,000 hakuna kodi; 8% ya kinachozidi TZS 270,000; TZS 20,000 + 20% ya kinachozidi TZS 520,000; TZS 68,000 + 25% ya kinachozidi TZS 760,000; TZS 128,000 + 30% ya kinachozidi TZS 1,000,000 (TRA).",
+    "correct_value": "Individual income tax / PAYE monthly bands are the SAME for Tanzania Mainland and Zanzibar: 0 to 270,000 nil; 8% above 270,000; 20,000 + 20% above 520,000; 68,000 + 25% above 760,000; 128,000 + 30% above 1,000,000.",
+    "wrong_patterns": [
+      "paye[^.!?]*zanzibar[^.!?]*(?:ni tofauti|inatofautiana|ni ndogo kuliko|ni kubwa kuliko)",
+      "zanzibar[^.!?]*paye[^.!?]*(?:ni tofauti|inatofautiana|ni ndogo kuliko|ni kubwa kuliko)",
+      "paye[^.!?]*zanzibar[^.!?]*\\bzra\\b"
+    ],
+    "primary_source": "TRA, 'Income Tax for Individuals' (tra.go.tz/page/income-tax-for-individuals), capture of 2026-12-04, sha256 82901ee4791c...: two tables, 'For Tanzania Mainland' and 'For Zanzibar', with identical bands and the note 'Annual Income of Tshs 3,240,000 is not taxable' under each. AND TRA 'Taxes and Duties at a Glance 2025/26' (July 2025), section 4.0 'Resident Individual Income Tax (Tanzania Mainland and Zanzibar) With effect from 1st July 2021': one table for both. Edition asserted by the manifest (data/source_documents/MANIFEST.json).",
+    "verified_by": "R28 2026-12-06 (founder's instruction: income tax and TIN are Union matters): both TRA sources read directly from the cached captures. The bands match the Mainland bands already locked in paye_bands_monthly_2025_26. SCOPE OF THIS FACT: individual income tax / PAYE bands ONLY. Corporate tax, withholding tax and TIN for Zanzibar were NOT read in a primary source in this pass and are owed (docs/r28_queue.md). DISCREPANCY RECORDED, NOT HIDDEN: the undated Swahili TRA page tra_paye_sw.html (capture 2026-06-30, edition UNDECLARED) says 'Viwango vya kodi vinavyotumika kwa Tanzania Bara ni tofauti na vya Tanzania Visiwani' in a paragraph about the calculators; the two dated TRA sources above print identical bands, so the bands are served as the same and the sentence is treated as being about the calculators. ALSO FOUND: the same At-a-Glance guide prints a DIFFERENT SDL for Zanzibar (4% of gross emoluments, employers with 4 or more employees, against 3.5% and 10 or more on the Mainland) and Zanzibar VAT (15%, threshold TZS 100 million): not locked here, owed an R28 read against the primary law.",
+    "effective_date": "2021-07-01",
+    "status": "CONFIRMED",
+    "verified_date": "2026-12-06",
+    "verified_as_at": "2026-12-06"
+  },
+  "zanzibar_individual_income_tax_same_bands": {
+    "fact": "Viwango vya PAYE vya kila mwezi kwa mkazi ni vilevile kwa Tanzania Bara na Zanzibar: hadi TZS 270,000 hakuna kodi; 8% ya kinachozidi TZS 270,000; TZS 20,000 + 20% ya kinachozidi TZS 520,000; TZS 68,000 + 25% ya kinachozidi TZS 760,000; TZS 128,000 + 30% ya kinachozidi TZS 1,000,000 (TRA).",
+    "correct_value": "Individual income tax / PAYE monthly bands are the SAME for Tanzania Mainland and Zanzibar: 0 to 270,000 nil; 8% above 270,000; 20,000 + 20% above 520,000; 68,000 + 25% above 760,000; 128,000 + 30% above 1,000,000.",
+    "wrong_patterns": [
+      "paye[^.!?]*zanzibar[^.!?]*(?:ni tofauti|inatofautiana|ni ndogo kuliko|ni kubwa kuliko)",
+      "zanzibar[^.!?]*paye[^.!?]*(?:ni tofauti|inatofautiana|ni ndogo kuliko|ni kubwa kuliko)",
+      "paye[^.!?]*zanzibar[^.!?]*\\bzra\\b"
+    ],
+    "primary_source": "TRA, 'Income Tax for Individuals' (tra.go.tz/page/income-tax-for-individuals), capture of 2026-12-04, sha256 82901ee4791c...: two tables, 'For Tanzania Mainland' and 'For Zanzibar', with identical bands and the note 'Annual Income of Tshs 3,240,000 is not taxable' under each. AND TRA 'Taxes and Duties at a Glance 2025/26' (July 2025), section 4.0 'Resident Individual Income Tax (Tanzania Mainland and Zanzibar) With effect from 1st July 2021': one table for both. Edition asserted by the manifest (data/source_documents/MANIFEST.json).",
+    "verified_by": "R28 2026-12-06 (founder's instruction: income tax and TIN are Union matters): both TRA sources read directly from the cached captures. The bands match the Mainland bands already locked in paye_bands_monthly_2025_26. SCOPE OF THIS FACT: individual income tax / PAYE bands ONLY. Corporate tax, withholding tax and TIN for Zanzibar were NOT read in a primary source in this pass and are owed (docs/r28_queue.md). DISCREPANCY RECORDED, NOT HIDDEN: the undated Swahili TRA page tra_paye_sw.html (capture 2026-06-30, edition UNDECLARED) says 'Viwango vya kodi vinavyotumika kwa Tanzania Bara ni tofauti na vya Tanzania Visiwani' in a paragraph about the calculators; the two dated TRA sources above print identical bands, so the bands are served as the same and the sentence is treated as being about the calculators. ALSO FOUND: the same At-a-Glance guide prints a DIFFERENT SDL for Zanzibar (4% of gross emoluments, employers with 4 or more employees, against 3.5% and 10 or more on the Mainland) and Zanzibar VAT (15%, threshold TZS 100 million): not locked here, owed an R28 read against the primary law.",
+    "effective_date": "2021-07-01",
+    "status": "CONFIRMED",
+    "verified_date": "2026-12-06",
+    "verified_as_at": "2026-12-06"
   }
 }

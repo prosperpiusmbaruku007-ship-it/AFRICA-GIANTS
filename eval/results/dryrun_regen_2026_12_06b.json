@@ -2,11 +2,11 @@
   "_what": "Local offline dry-run of the 2026-12-06 R15 regen package (224 -> 224: four rows revised in place on top of the landed six-row index), before Kaggle.",
   "_model": "intfloat/multilingual-e5-base",
   "_offline": "HF_HUB_OFFLINE=1; weights already cached locally. The regen header's 'weights do not download locally' is true of DOWNLOADING, not of loading.",
-  "prospective_row_count": 224,
+  "prospective_row_count": 225,
   "deployed_row_count": 224,
   "⚠️_rag_fact_count_must_be_bumped": {
     "from": 224,
-    "to": 224,
+    "to": 225,
     "where": "kaggle/chike_config.json rag_fact_count",
     "⛔_WHEN": "IN THE SAME COMMIT AS THE FETCHED .npy/.json ARTIFACTS, NEVER BEFORE. modal_app.py asserts this count against the loaded index and REFUSES TO SERVE on a mismatch (verified live 2026-08-24: HTTP 500). The config is fetched from GitHub at runtime, so bumping it while production still holds the old index takes production DOWN."
   },
@@ -41,6 +41,22 @@
       "matches": 1,
       "rows": [
         207
+      ]
+    },
+    {
+      "guard": "PAYE Zanzibar is the same as the Mainland",
+      "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+      "matches": 1,
+      "rows": [
+        224
+      ]
+    },
+    {
+      "guard": "Zanzibar income tax (second phrasing)",
+      "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+      "matches": 1,
+      "rows": [
+        224
       ]
     },
     {
@@ -126,8 +142,8 @@
       "rank": 1,
       "top3": [
         "Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026",
-        "PAYE kwa mshahara wa TZS 800,000 ni TZS 78,000 kamili. Hii ni jibu la mwisho, si mahesabu ya ziada.",
-        "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari "
+        "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango v",
+        "PAYE kwa mshahara wa TZS 800,000 ni TZS 78,000 kamili. Hii ni jibu la mwisho, si mahesabu ya ziada."
       ]
     },
     {
@@ -154,6 +170,32 @@
         "Adhabu ya kuchelewa kuwasilisha return ya VAT au kodi ya mapato ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.",
         "Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malip",
         "Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pes"
+      ]
+    },
+    {
+      "name": "PAYE Zanzibar is the same as the Mainland",
+      "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the NEW row (224 -> 225): the only row that says PAYE is the same for Zanzibar",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango v",
+        "PAYE kwa mshahara wa TZS 800,000 ni TZS 78,000 kamili. Hii ni jibu la mwisho, si mahesabu ya ziada.",
+        "PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje? Kila ngazi inatozwa kwenye KIASI KINACHOZIDI mwanzo wake:"
+      ]
+    },
+    {
+      "name": "Zanzibar income tax (second phrasing)",
+      "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row, a different phrasing",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango v",
+        "Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi? Ndiyo, ni mapato ya ajira: yanaingia kwe",
+        "Return ya kodi ya mapato ya mtu binafsi: kila mtu awasilishe return ndani ya miezi 6 baada ya mwisho wa mwaka "
       ]
     },
     {
@@ -191,6 +233,11 @@
     {
       "key": "severance_pay_income_tax",
       "row": 214,
+      "self_retrieves": true
+    },
+    {
+      "key": "zanzibar_individual_income_tax_same_bands",
+      "row": 224,
       "self_retrieves": true
     }
   ],

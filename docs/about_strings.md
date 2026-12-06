@@ -1,0 +1,31 @@
+# Fixed replies for the about / privacy questions: DRAFTS FOR THE FOUNDER'S APPROVAL (2026-12-06)
+
+**Status: NOT APPROVED. Nothing here is used anywhere until you approve it.** Each string states the facts you gave and nothing more. Each phrase in the banks (`step2a_scope_about.json`: AB01, AB02, AB03, AB04; `step2b_safety.json`: SF04) names the reply type it routes to (the "reply type" column of the review files), so a privacy question gets the MATCHING reply and not only the "where did you get my number" text.
+
+| reply type | draft Swahili (one short fixed reply) | the facts it states | what it deliberately does NOT say |
+|---|---|---|---|
+| **cost** | Chike ni bure kwa sasa. Baadaye kunaweza kuwa na malipo, huenda kupitia mfumo mwingine. Hatuahidi kwamba itaendelea kuwa bure. | free for now; payment likely later, possibly under a different system | no price; no promise that it stays free |
+| **who_reads** | Ndiyo, timu ya Africa Giants husoma ujumbe unaotuma. Huduma hii iko katika majaribio yanayosimamiwa na watu. | the team reads the messages (supervised pilot) | no claim that nobody reads, no claim about who within the team |
+| **retention_use** | Ujumbe wako unahifadhiwa kwa sasa na unatumika kufundisha na kuboresha Chike. Utaratibu huu unaweza kubadilika baadaye. Kufuta taarifa zako zilizohifadhiwa, andika FUTA. | kept for now; used to train and improve Chike; may change; FUTA deletes stored data | no retention period; **no "we do not share your data"** (not a fact you gave); see the FUTA caveat below |
+| **operator** | Chike inaendeshwa na Africa Giants. Si TRA, si serikali wala taasisi nyingine. | Africa Giants runs Chike; it is not TRA, the government or any other entity | nothing else about the company |
+| **number_source** | **NEEDS YOUR FACT.** The audit cannot say how a participant's number reached us. A safe draft if it is true: "Namba yako tumeipata kutoka kwako: uliwasiliana nasi au ulikubali kushiriki majaribio haya. Ukitaka tusikutumie tena, andika ACHA." | (to be confirmed by you) | the current `V2_PRIVACY` says "Timu ya Africa Giants ilikutumia mwaliko huu": that asserts an invitation; confirm it is true for every participant before it is reused |
+| **identity** | Mimi ni Chike, msaidizi (AI) wa Africa Giants. Ninajibu kwa Kiswahili maswali ya kodi, ajira na usajili wa biashara Tanzania. Majibu mengi husomwa na mtu kabla ya kukufikia. | taken from the APPROVED first-contact text | no claim of being human (TN04) |
+| **what_to_write** | Usitume nywila, namba za benki wala taarifa binafsi zisizo za lazima. | taken from the APPROVED first-contact text | |
+| **stop_info** (you specified it) | Ukitaka tusikutumie tena, andika ACHA. Kufuta taarifa zako, andika FUTA. | the exact words that act | no action is taken by this reply, ever |
+| **restart_TBD** | **NOT DRAFTED.** Your facts do not say how a person who wrote ACHA is re-invited. | | |
+
+## Your question: does FUTA delete the user's messages from the TRAINING data too?
+
+**What FUTA does (read from `chike-whatsapp/handler_core.py` and `modal_whatsapp.py`):** after the person confirms with NDIO within 10 minutes it deletes their questions, answers and review records from the hot stores (the Modal Dicts) AND their files from the archive Volume, keeps only text-free aggregate counts, and logs the deletion without content. A person who wrote ACHA keeps a salted-hash blocklist entry (so they are not contacted again); FUTA deliberately does not remove that.
+
+**What it does NOT reach, so a reply must not promise it:**
+1. **Local backups on the founder's machine.** `scripts/backup_dicts_local.py` writes a copy of the hot Dicts (including question text) to `scratch/backups/<timestamp>/` (git-ignored, never uploaded). FUTA does not delete those copies. **They are a gap today:** a person who FUTAs is still in any backup taken before. Either delete those folders after each archiver run, or make the backup step apply the same deletions. This needs your decision; I have not changed it.
+2. **A model that has already been trained on the text.** Nothing can remove a person's text from trained weights. Today **no pipeline exports participant text into the training datasets** (I searched the scripts for any transcript-to-dataset step: none exists; the only live text in the repo is the founder's own test messages, recorded as specimens). So today the training data holds none of it. But your retention fact says messages are used to train Chike: once that starts, a FUTA deletion cannot reach a model that already learned from the text, and the training copy must be keyed so a FUTA removes it from the dataset BEFORE the next training run.
+3. **WhatsApp's own copies** (on the person's phone and with WhatsApp): `FUTA_DONE_TEXT` already says the conversation on their phone is unchanged.
+
+**So the honest FUTA wording** (proposal; replaces the unqualified "zimefutwa" only where a reply talks about training): "FUTA inafuta maswali, majibu na rekodi zako zilizohifadhiwa kwetu. Haiwezi kuondoa kilichokwisha kutumika kufundisha Chike." I have NOT changed `FUTA_DONE_TEXT`; it is already accurate for the live store, and a change to a handler string needs your approval.
+
+## Also found while checking
+
+- The approved first-contact text says "majibu mengi husomwa na mtu" (most answers are read by a person). Your new fact is stronger and simpler: the team reads the messages. If you approve `who_reads`, the first-contact line is still true, but the two should agree in the end.
+- `retention_use` says messages are used to TRAIN. The first-contact text says only "Maswali yako hutusaidia kuiboresha Chike". If training on participant messages is the plan, the first-contact disclosure should say so before the first participant (this is the one place a participant is told); that is your call and I have not edited it.

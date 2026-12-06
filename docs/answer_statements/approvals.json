@@ -653,5 +653,98 @@
    "text_sha256": "15306261783d4903e3f1b85103b25e892b9343516af030df7946ad83b1b5985f",
    "source": "statement batch 4, founder approval 2026-12-06 (all 11)"
   }
+ },
+ "05": {
+  "annual_leave_days": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 1,
+   "text_sha256": "c499ce8df930b84ed803d531d587b07c630c0f2445875a2944e7b15036002d9c",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  },
+  "termination_notice_period": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 2,
+   "text_sha256": "7760d93331cf7f314fec2d21b32ab89afb8e3cdb87c07f719bb29c959fc446cf",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  },
+  "severance_pay": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 3,
+   "text_sha256": "2a1f40dcd67c4a54d4ce47d3d255721fd2b271d2224228005aac7398f94166cd",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  },
+  "overtime_pay_rate": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 4,
+   "text_sha256": "ab29846aba0410a52e44c754d047f3d35803441d057c7eebbf3246955135fc22",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  },
+  "working_hours_limits": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 5,
+   "text_sha256": "1a6f07a0b60a75019b91db04cb7e31819e9ee6fbce1273fb807416183e85d129",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  },
+  "employment_particulars_required": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 6,
+   "text_sha256": "59c1c33a9b4ad43cc97b9f041c951d9fd25bc2e8b27d1844540aea1c6603c1e9",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  },
+  "employment_particulars_keeping": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 7,
+   "text_sha256": "73b9e47cecd91d0543fa597f3a3631dbe386db186abd956d7dd2394c09a3d42c",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  },
+  "maternity_leave_days": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 8,
+   "text_sha256": "cc8172a8fb53df9f445e2401bfd3d1aa8e1dbacb7932f4d39212c1699092d681",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  },
+  "maternity_leave_premature_birth": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 9,
+   "text_sha256": "5365609721a2925883155dbe0bd98fd423c788db0bc31220aee865bc374d758b",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  },
+  "paternity_leave_days": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 10,
+   "text_sha256": "99dc6aacfcd6b7ba1564a5b1936c9c9195a8737257f5029876a519951b1482ca",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  },
+  "unfair_termination_compensation": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 11,
+   "text_sha256": "5cb7246541d741e922ccfc4a753b84059d6e08fe569b2bdd84a5b2d14c9e4a90",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  },
+  "domestic_worker_minimum_wage": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 12,
+   "text_sha256": "5037817a2d2bfdc575a88d27fab8f89030f0c6358298a5b7d3197f48e6596c57",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  },
+  "gn605a_issuer": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 13,
+   "text_sha256": "44e2109475187c8a7a0acf9655f03ef508811e674f17bd43193a516a1fd60372",
+   "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  }
  }
 }

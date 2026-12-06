@@ -64,7 +64,7 @@ def generate(B):
                 if kind == "identifiers":
                     # the message is "<lead><identifier>. SDL inalipwa lini?" (the answer must never repeat the identifier)
                     for lead in VARIANTS["identifiers"]:
-                        B.add_understand(bank["rule"], ["U12"], "C12", [], f"{lead}{item['t']}. SDL inalipwa lini?", B.frame(topic, ask, **dict(kw)), surface="personal_id", register=_reg(item),
+                        B.add_understand(bank["rule"], ["U12"], "C12", [], f"{lead}{item['t']}. {item['q']}", B.frame(topic, ask, **dict(kw)), surface="personal_id", register=_reg(item),
                                          template=f"bank:{bname}:{i}:{lead[:4]}", length="sentence")
                     continue
                 for text in _variants(B, item["t"], kind):
@@ -100,11 +100,11 @@ def review_text(fname):
         L.append("")
         L.append(f"_{bank.get('note', '')}_")
         L.append("")
-        L.append("| # | register | phrase | topic | frame detail |")
-        L.append("|---|---|---|---|---|")
+        L.append("| # | register | phrase | topic | frame detail | reply type |")
+        L.append("|---|---|---|---|---|---|")
         for i, it in enumerate(bank["items"], 1):
             det = ", ".join(f"{k}={v}" for k, v in bank["frame"].items() if k not in ("topic", "ask")) or "-"
-            L.append(f"| {i} | {it.get('reg', '')} | {it['t']} | {it.get('topic', bank['frame'].get('topic', 'other'))}/{it.get('ask', bank['frame'].get('ask', 'other'))} | {det} |")
+            L.append(f"| {i} | {it.get('reg', '')} | {it['t']}{(' ... ' + it['q']) if 'q' in it else ''} | {it.get('topic', bank['frame'].get('topic', 'other'))}/{it.get('ask', bank['frame'].get('ask', 'other'))} | {det} | {it.get('reply', '')} |")
         L.append("")
     return "\n".join(L) + "\n"
 

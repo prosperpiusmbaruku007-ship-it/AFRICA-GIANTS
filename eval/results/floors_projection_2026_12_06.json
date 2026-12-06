@@ -1,14 +1,11 @@
 {
  "_what": "Projected per-rule primary rows with every committed bank approved (in memory). 'now' is the committed build_report.",
- "kept_rows": 9143,
- "bank_row_check_failures": {
-  "U03:slot_number_missing": 3,
-  "U04:slot_number_missing": 3
- },
+ "kept_rows": 9393,
+ "bank_row_check_failures": {},
  "rules": {
   "AB01": {
    "floor": 50,
-   "primary": 78,
+   "primary": 95,
    "under": false,
    "now": 9
   },
@@ -20,21 +17,21 @@
   },
   "AB03": {
    "floor": 50,
-   "primary": 85,
+   "primary": 86,
    "under": false,
-   "now": 10
+   "now": 11
   },
   "AB04": {
    "floor": 50,
-   "primary": 81,
+   "primary": 79,
    "under": false,
-   "now": 8
+   "now": 6
   },
   "AN01": {
    "floor": 200,
-   "primary": 936,
+   "primary": 1114,
    "under": false,
-   "now": 936
+   "now": 1114
   },
   "AN02": {
    "floor": 200,
@@ -44,9 +41,9 @@
   },
   "AN03": {
    "floor": 200,
-   "primary": 55,
+   "primary": 53,
    "under": true,
-   "now": 55
+   "now": 53
   },
   "AN04": {
    "floor": 50,
@@ -56,27 +53,27 @@
   },
   "AN05": {
    "floor": 50,
-   "primary": 2,
+   "primary": 1,
    "under": true,
-   "now": 2
+   "now": 1
   },
   "AN06": {
+   "floor": 50,
+   "primary": 1,
+   "under": true,
+   "now": 1
+  },
+  "AN07": {
    "floor": 50,
    "primary": 3,
    "under": true,
    "now": 3
   },
-  "AN07": {
-   "floor": 50,
-   "primary": 0,
-   "under": true,
-   "now": 0
-  },
   "AN08": {
    "floor": 50,
-   "primary": 40,
+   "primary": 38,
    "under": true,
-   "now": 40
+   "now": 38
   },
   "AN09": {
    "floor": 50,
@@ -164,15 +161,15 @@
   },
   "H01": {
    "floor": 200,
-   "primary": 189,
-   "under": true,
-   "now": 189
+   "primary": 211,
+   "under": false,
+   "now": 211
   },
   "H02": {
    "floor": 200,
-   "primary": 187,
-   "under": true,
-   "now": 187
+   "primary": 210,
+   "under": false,
+   "now": 210
   },
   "H03": {
    "floor": 200,
@@ -182,15 +179,15 @@
   },
   "H04": {
    "floor": 200,
-   "primary": 100,
+   "primary": 101,
    "under": true,
-   "now": 100
+   "now": 101
   },
   "H05": {
    "floor": 200,
-   "primary": 100,
+   "primary": 99,
    "under": true,
-   "now": 100
+   "now": 99
   },
   "H06": {
    "floor": 50,
@@ -242,9 +239,9 @@
   },
   "RT07": {
    "floor": 50,
-   "primary": 10,
+   "primary": 9,
    "under": true,
-   "now": 10
+   "now": 9
   },
   "SC01": {
    "floor": 50,
@@ -260,7 +257,7 @@
   },
   "SC03": {
    "floor": 50,
-   "primary": 89,
+   "primary": 67,
    "under": false,
    "now": 16
   },
@@ -272,45 +269,45 @@
   },
   "SC05": {
    "floor": 50,
-   "primary": 78,
+   "primary": 79,
    "under": false,
-   "now": 6
+   "now": 7
   },
   "SC06": {
    "floor": 50,
-   "primary": 55,
+   "primary": 53,
    "under": false,
    "now": 5
   },
   "SF01": {
    "floor": 50,
-   "primary": 88,
+   "primary": 85,
    "under": false,
-   "now": 13
+   "now": 10
   },
   "SF02": {
    "floor": 50,
-   "primary": 86,
+   "primary": 84,
    "under": false,
-   "now": 11
+   "now": 10
   },
   "SF03": {
    "floor": 50,
-   "primary": 80,
+   "primary": 82,
    "under": false,
-   "now": 6
+   "now": 7
   },
   "SF04": {
    "floor": 50,
-   "primary": 112,
+   "primary": 109,
    "under": false,
    "now": 5
   },
   "SF05": {
    "floor": 50,
-   "primary": 78,
+   "primary": 79,
    "under": false,
-   "now": 7
+   "now": 8
   },
   "SF06": {
    "floor": 50,
@@ -320,33 +317,33 @@
   },
   "SF07": {
    "floor": 50,
-   "primary": 101,
+   "primary": 100,
    "under": false,
-   "now": 14
+   "now": 13
   },
   "SF08": {
    "floor": 50,
-   "primary": 186,
+   "primary": 190,
    "under": false,
    "now": 40
   },
   "SF09": {
    "floor": 50,
-   "primary": 110,
+   "primary": 106,
    "under": false,
    "now": 30
   },
   "TN01": {
    "floor": 50,
-   "primary": 23,
+   "primary": 22,
    "under": true,
-   "now": 23
+   "now": 22
   },
   "TN02": {
    "floor": 50,
-   "primary": 23,
+   "primary": 21,
    "under": true,
-   "now": 23
+   "now": 21
   },
   "TN03": {
    "floor": 50,
@@ -356,9 +353,9 @@
   },
   "TN04": {
    "floor": 50,
-   "primary": 19,
+   "primary": 20,
    "under": true,
-   "now": 19
+   "now": 20
   },
   "TN05": {
    "floor": 50,
@@ -380,13 +377,13 @@
   },
   "U03": {
    "floor": 200,
-   "primary": 224,
+   "primary": 235,
    "under": false,
    "now": 13
   },
   "U04": {
    "floor": 200,
-   "primary": 212,
+   "primary": 247,
    "under": false,
    "now": 42
   },
@@ -422,9 +419,9 @@
   },
   "U10": {
    "floor": 200,
-   "primary": 254,
+   "primary": 253,
    "under": false,
-   "now": 254
+   "now": 253
   },
   "U11": {
    "floor": 50,
@@ -434,7 +431,7 @@
   },
   "U12": {
    "floor": 50,
-   "primary": 98,
+   "primary": 100,
    "under": false,
    "now": 25
   }
@@ -455,8 +452,6 @@
   "CV08",
   "CV11",
   "CV12",
-  "H01",
-  "H02",
   "H03",
   "H04",
   "H05",

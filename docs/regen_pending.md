@@ -1,6 +1,6 @@
 # Pending served-row package (R48): HELD, not run
 
-**Package: `2026-12-06b`** (cell and expected output: `kaggle/RUN_REGEN_2026_12_06b.md`; dry run: `eval/results/dryrun_regen_2026_12_06b.json`, SAFE TO RUN, 26 payload gates, 107 guards). Held by the founder's decision of 2026-12-06 (R48). Runs at the next milestone (a demo, the first cohort, or weekly if many fixes are pending), or at once if a participant is live and the row is a common question.
+**Package: `2026-12-06b`** (cell and expected output: `kaggle/RUN_REGEN_2026_12_06b.md`; dry run: `eval/results/dryrun_regen_2026_12_06b.json`, SAFE TO RUN, 27 payload gates, 109 guards, 224 -> **225** rows). Held by the founder's decision of 2026-12-06 (R48). Runs at the next milestone (a demo, the first cohort, or weekly if many fixes are pending), or at once if a participant is live and the row is a common question.
 
 | row | key | served now | will say | measured reach | held by |
 |---|---|---|---|---|---|
@@ -8,6 +8,9 @@
 | **1** | `paye_penalty_rate` | "alama 5 / alama 15" | TZS 100,000 (currency points 5) / TZS 300,000 (currency points 15); one currency point TZS 20,000 (FA2024 s.97) | rank 1 before and after | payload gate, guard `PAYE late payment: shilling values` |
 | **207** | `late_return_penalty` | same "alama 5 / 15" for the VAT / income-tax return penalty | TZS 100,000 / 300,000, point TZS 20,000 | consistency | payload gate, guard `Late return penalty: shilling values` |
 | **214** | `severance_pay_income_tax` | the colloquial word was absent | leads with "Severance au kiinua mgongo (malipo ya kuachishwa kazi)" | worst phrasing rank **7 -> 1-2** | payload gate, guard `Severance: kiinua mgongo` |
+| **224 (NEW)** | `zanzibar_individual_income_tax_same_bands` | no row: a Zanzibar PAYE question was refused or answered from the Mainland row | "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango vya kila mwezi ni vilevile ..." (founder + R28: TRA prints identical bands; individual income tax / PAYE ONLY) | first draft ranked 13 for one phrasing; final wording **1/1/1/1/1** over five | payload gate, 2 guards |
+
+**Code in the same deploy window (not index rows):** `chike/core_v2/policy.py` (Zanzibar income tax / PAYE / TIN no longer refused; ZRA, VAT, levies, ZSSF, Zanzibar licences and labour law still refused) and the new `stop_info` route (`V2_STOP_INFO`; the model's stop label never acts). Both are behind the CORE_V2 flag (not live for anyone).
 
 **Not in the package, by decision:** row 62 (`vat_late_registration_penalty`, ranks 27/14/3, English-key row): the retrain addresses it (founder, 2026-12-06); its three phrasings are re-asked live in the window.
 

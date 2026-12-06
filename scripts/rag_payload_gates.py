@@ -400,6 +400,9 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         # severance row 214 ranked 7 for 'nikipewa kiinua mgongo nakatwa kodi gani': the colloquial word was absent (eval 2026-12-06, candidate B: ranks 1/1/2/1/1).
         ('severance_pay_income_tax', ('kiinua mgongo', 'asilimia 15', 'PAYE'), ('alama',),
          'Income Tax Act s.7(2)(e): a termination payment is employment income; the colloquial word kiinua mgongo leads the row so the vocabulary of the asker matches'),
+        # 2026-12-06 (founder, Zanzibar scope; R28 read of TRA's own pages): individual income tax / PAYE bands are the SAME for Mainland and Zanzibar. A NEW row (224 -> 225) in the pending package (R48).
+        ('zanzibar_individual_income_tax_same_bands', ('mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara', 'vilevile', 'TZS 270,000', 'TZS 128,000 + 30%'), ('ZRA', 'tofauti'),
+         'TRA Income Tax for Individuals (capture 2026-12-04) prints identical Mainland and Zanzibar PAYE tables; At-a-Glance 2025/26 section 4.0 is one table for both; the row must never send a PAYE question to ZRA'),
         ('GN605A_sector_count', ('sekta 16', 'hakina kiwango kimoja'), ('ndogo 46', 'sekta ndogo'),
          'GN 605A First Schedule lists 16 sectors; the Order does not state a sub-sector count (46 was our count of lettered sub-items, not a figure the Order states)'),
         ('GN605A_key_sector_rates', ('one- and two-star hotels and lodgings', 'TZS 195,000'), ('Hotel bars/restaurants',),

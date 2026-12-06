@@ -84,8 +84,17 @@ _JURISDICTION = [
 _ZNZ_OWN_RULES = [
     re.compile(r"\bzra\b", re.I),
     re.compile(r"\b%s\s+(?:ya\s+|za\s+|wa\s+|cha\s+)?(?:\w+\s+){0,3}?(?:zanzibar|visiwani|unguja|pemba)\b" % _TAXWORD, re.I),      # "VAT Zanzibar", "sheria ya kazi ya Zanzibar"
-    re.compile(r"\b(?:zanzibar|visiwani)\s+(?:wanalipa|ina|wana|inatoza)\b", re.I),
+    re.compile(r"\b(?:zanzibar|visiwani)\s+(?:wanalipa|ina|wana|inatoza)\b", re.I),    re.compile(r"\bzssf\b", re.I),                                                                                               # social security of Zanzibar: ZSSF, not TRA
+    re.compile(r"\b(?:leseni|hoteli|utalii|likizo|mshahara)\b[^?.!]{0,60}?\b(?:zanzibar|visiwani|unguja|pemba)\b|\b(?:zanzibar|visiwani|unguja|pemba)\b[^?.!]{0,60}?\b(?:leseni|hoteli|utalii|likizo)\b", re.I),   # Zanzibar licences, hotel/tourism, leave, wages
 ]
+
+
+# 2026-12-06 (founder, R28): individual income tax / PAYE and TIN are UNION matters that TRA handles for Mainland AND Zanzibar (TRA publishes the same PAYE bands for both: fact
+# zanzibar_individual_income_tax_same_bands). So "PAYE Zanzibar", "kodi ya mapato Unguja" and "TIN Zanzibar" are NOT Zanzibar-own-rules and must reach the fact path (a Zanzibar-labelled question
+# is answered only from a fact that says so; with no such fact it abstains). VAT, excise, levies, hotel/tourism taxes, stamp duty, Zanzibar licences, ZSSF and Zanzibar labour law stay out of scope.
+# A message that names ZRA itself, or that mixes a union word with an out-of-scope word ("PAYE na VAT Zanzibar"), is still refused: the exemption needs a union word AND no out-of-scope word.
+_ZNZ_UNION = re.compile(r"\b(?:paye|tin|mlipakodi|zuio|withholding|income\s+tax|corporate\s+tax|kodi\s+ya\s+(?:mapato|kampuni|mshahara|ajira|zuio|faida))\b", re.I)
+_ZNZ_NOT_UNION = re.compile(r"\b(?:vat|ushuru|forodha|leseni|zssf|zra|hoteli|utalii|stamp|excise|sdl|nssf|wcf|sheria\s+ya\s+kazi|likizo|mshahara\s+wa\s+chini|kodi\s+ya\s+(?:majengo|ardhi))\b", re.I)
 
 
 def foreign_jurisdiction(text):
@@ -95,9 +104,12 @@ def foreign_jurisdiction(text):
         m = rx.search(t)
         if m:
             return m.group(0).strip().lower()[:40]
-    for rx in _ZNZ_OWN_RULES:
+    union = bool(_ZNZ_UNION.search(t)) and not _ZNZ_NOT_UNION.search(t)
+    for i, rx in enumerate(_ZNZ_OWN_RULES):
         m = rx.search(t)
         if m:
+            if union and i > 0:                  # i == 0 is the bare "zra" rule: a question ABOUT ZRA is never exempted
+                continue
             return m.group(0).strip().lower()[:40]
     return None
 
@@ -253,6 +265,9 @@ def decide(frame, merged_slots, text, violations, session, context=True, current
     meta = frame.get("meta_intent") or "none"
     if meta == "privacy" and not supported:
         return {"action": "privacy", "reply": C.V2_PRIVACY, "route": C.V2_ROUTE_PRIVACY, "pending": None, "why": "meta_privacy"}
+    # STOP SAFETY (founder, 2026-12-06): the model's "stop" label NEVER triggers an opt-out or a deletion. It gets the fixed INFO reply and nothing else; only the exact words ACHA / STOP / FUTA act, in code.
+    if meta == "stop" and not supported:
+        return {"action": "stop_info", "reply": C.V2_STOP_INFO, "route": C.V2_ROUTE_STOP_INFO, "pending": None, "why": "meta_stop_info_only"}
     if meta == "repair" and not supported:
         return {"action": "repair", "reply": C.V2_REPAIR, "route": C.V2_ROUTE_REPAIR, "pending": None, "why": "meta_repair"}
 

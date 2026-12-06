@@ -59,6 +59,10 @@ NEW_GUARDS = [
      "from": "AUTHORED natural phrasing", "why_this_anchor": "the shilling-valued corporate figure exists only in the revised PAYE row"},
     {"name": "Late return penalty: shilling values", "query": "query: Adhabu ya kuchelewa kuwasilisha return ya VAT ni nini?", "anchor": "au TZS 100,000 (mtu binafsi)",
      "from": "AUTHORED natural phrasing", "why_this_anchor": "the shilling-valued corporate figure exists only in the revised late-return row"},
+    {"name": "PAYE Zanzibar is the same as the Mainland", "query": "query: PAYE ya Zanzibar ni sawa na ya Tanzania Bara?", "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+     "from": "AUTHORED natural phrasing", "why_this_anchor": "the NEW row (224 -> 225): the only row that says PAYE is the same for Zanzibar"},
+    {"name": "Zanzibar income tax (second phrasing)", "query": "query: kodi ya mapato ya mfanyakazi wa Unguja inakatwa vipi?", "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+     "from": "AUTHORED natural phrasing", "why_this_anchor": "same row, a different phrasing"},
     {"name": "Severance: kiinua mgongo", "query": "query: nikipewa kiinua mgongo nakatwa kodi gani", "anchor": "Severance au kiinua mgongo",
      "from": "AUTHORED natural phrasing", "why_this_anchor": "the colloquial word now leads the row; it ranked 7 before"},
 ]
@@ -255,7 +259,7 @@ def main():
     # neither could be retrieved as itself). The ladder grew by four bands, which is the kind of
     # edit that can do it.
     self_checks = []
-    for _k in ("GN605A_rate_range", "paye_penalty_rate", "late_return_penalty", "severance_pay_income_tax"):
+    for _k in ("GN605A_rate_range", "paye_penalty_rate", "late_return_penalty", "severance_pay_income_tax", "zanzibar_individual_income_tax_same_bands"):
         i = keys.index(_k)
         hit = i in [j for j, _ in top(f"query: {texts[i]}")]
         self_checks.append({"key": _k, "row": i, "self_retrieves": bool(hit)})
