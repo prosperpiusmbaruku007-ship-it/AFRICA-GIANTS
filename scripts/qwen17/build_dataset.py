@@ -818,12 +818,18 @@ def g_floors_step1():
     GF.generate(sys.modules[__name__])
 
 
+def g_floors_step2():
+    """Floors plan step 2 (2026-12-06): rows from REVIEWED phrase banks only (docs/qwen17_phrase_banks; a draft or voided bank yields nothing)."""
+    import gen_floors_step2 as G2
+    G2.generate(sys.modules[__name__])
+
+
 def g_approved_statements():
     SR.generate(sys.modules[__name__])
 
 
 def build():
-    for g in (g_seed_frames, g_generic_asks, g_numbers, g_fragments_followups, g_multipart, g_routing, g_answers, g_scope_safety_social, g_style_rows, g_amendments, g_approved_statements, g_floors_step1):
+    for g in (g_seed_frames, g_generic_asks, g_numbers, g_fragments_followups, g_multipart, g_routing, g_answers, g_scope_safety_social, g_style_rows, g_amendments, g_approved_statements, g_floors_step1, g_floors_step2):
         g()
     sealed = sealed_questions()
     sealed_ng = set()

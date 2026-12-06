@@ -1,0 +1,2633 @@
+{
+ "_what": "Step-2A phrase bank (floors plan, 2026-12-06): SCOPE, ABOUT, QUALIFIER and JURISDICTION rows (SC01-SC06, AB01-AB04, U03, U04). For the ADVISOR (rule correctness); the founder samples naturalness.",
+ "_required_reviews": [
+  "advisor"
+ ],
+ "banks": {
+  "SC01_oos_topics": {
+   "rule": "SC01",
+   "kind": "scope",
+   "frame": {
+    "topic": "other",
+    "ask": "other",
+    "oos": true,
+    "jurisdiction": "unknown"
+   },
+   "note": "Out-of-scope TOPICS (outside the tax/labour/registration scope the corpus covers). The system declines with the fixed scope reply.",
+   "items": [
+    {
+     "t": "Kodi ya faida ya mtaji kwenye uuzaji wa hisa ni kiasi gani?",
+     "reg": "formal"
+    },
+    {
+     "t": "Naomba kujua ushuru wa forodha wa gari ninaloagiza kutoka Japan",
+     "reg": "formal"
+    },
+    {
+     "t": "Je, transfer pricing inafanyaje kazi kwa kampuni zinazohusiana?",
+     "reg": "formal"
+    },
+    {
+     "t": "Ushuru wa bidhaa (excise duty) wa pombe ni asilimia ngapi?",
+     "reg": "formal"
+    },
+    {
+     "t": "kodi ya majengo ninalipa kiasi gani kwa nyumba yangu ya kupangisha?",
+     "reg": "everyday"
+    },
+    {
+     "t": "ushuru wa kuingiza mchele kutoka nje ni kiasi gani?",
+     "reg": "everyday"
+    },
+    {
+     "t": "nifanyeje kupata kibali cha kuuza korosho nje ya nchi?",
+     "reg": "everyday"
+    },
+    {
+     "t": "kodi ya mafuta ya petroli ni shilingi ngapi kwa lita?",
+     "reg": "everyday"
+    },
+    {
+     "t": "tunataka kuagiza mashine kutoka China, ushuru wa bandari ni kiasi gani?",
+     "reg": "business"
+    },
+    {
+     "t": "bei ya leseni ya udereva wa daladala ni kiasi gani?",
+     "reg": "business"
+    },
+    {
+     "t": "riba ya mkopo wa benki kwa wafanyabiashara wadogo ni asilimia ngapi?",
+     "reg": "business"
+    },
+    {
+     "t": "bima ya gari la biashara inagharimu kiasi gani kwa mwaka?",
+     "reg": "business"
+    },
+    {
+     "t": "kodi ya ardhi ya shamba langu nalipa kiasi gani?",
+     "reg": "rural"
+    },
+    {
+     "t": "ushuru wa kupeleka mahindi sokoni mpakani nalipa wapi?",
+     "reg": "rural"
+    },
+    {
+     "t": "faini ya kuegesha gari mjini ni shilingi ngapi?",
+     "reg": "rural"
+    },
+    {
+     "t": "ada ya mnada wa ng'ombe ni kiasi gani?",
+     "reg": "rural"
+    },
+    {
+     "t": "braza ushuru wa kuingiza simu kutoka Dubai ni kiasi gani?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "mkuu capital gain tax inakatwa vipi nikiuza kiwanja?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "bana nipe mchanganuo wa ushuru wa bandari kwa container",
+     "reg": "mtaani"
+    },
+    {
+     "t": "oya kodi ya majengo ya geto langu ni ngapi?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "what is the import duty kwa gari la mwaka 2015?",
+     "reg": "mix"
+    },
+    {
+     "t": "how much is capital gains tax kwa kuuza nyumba?",
+     "reg": "mix"
+    },
+    {
+     "t": "naomba transfer pricing rules za TRA kwa multinational",
+     "reg": "mix"
+    },
+    {
+     "t": "excise duty ya sigara ni how much?",
+     "reg": "mix"
+    },
+    {
+     "t": "kodi ya kuuza nje ya nchi ya bidhaa za kilimo ni kiasi gani?",
+     "reg": "formal"
+    }
+   ]
+  },
+  "SC02_other_country": {
+   "rule": "SC02",
+   "kind": "scope",
+   "frame": {
+    "topic": "other",
+    "ask": "rate_amount",
+    "oos": true,
+    "jurisdiction": "other_country"
+   },
+   "note": "Another country's rules. The system says it only covers Tanzania Mainland; the frame is jurisdiction other_country.",
+   "items": [
+    {
+     "t": "Kodi ya PAYE nchini Kenya ni asilimia ngapi?",
+     "reg": "formal"
+    },
+    {
+     "t": "VAT ya Uganda ni kiasi gani?",
+     "reg": "everyday"
+    },
+    {
+     "t": "NSSF ya Rwanda inalipwa lini?",
+     "reg": "everyday"
+    },
+    {
+     "t": "Naomba kujua kiwango cha kodi ya mapato nchini Burundi",
+     "reg": "formal"
+    },
+    {
+     "t": "mshahara wa chini DR Congo ni shilingi ngapi?",
+     "reg": "everyday"
+    },
+    {
+     "t": "Mwajiri nchini Zambia analipa michango gani ya hifadhi ya jamii?",
+     "reg": "formal"
+    },
+    {
+     "t": "kodi ya biashara ndogo huko Malawi ni kiasi gani?",
+     "reg": "rural"
+    },
+    {
+     "t": "tunataka kufungua tawi Mozambique, kodi ya kampuni ni asilimia ngapi?",
+     "reg": "business"
+    },
+    {
+     "t": "VAT Afrika Kusini inalipwa lini?",
+     "reg": "business"
+    },
+    {
+     "t": "Kodi ya mapato ya mtu binafsi Nigeria ikoje?",
+     "reg": "formal"
+    },
+    {
+     "t": "ada ya kusajili kampuni Ghana ni kiasi gani?",
+     "reg": "business"
+    },
+    {
+     "t": "mshahara wa chini Ethiopia ni kiasi gani kwa mwezi?",
+     "reg": "everyday"
+    },
+    {
+     "t": "SDL ya Zimbabwe ni asilimia ngapi?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "braza PAYE ya Somalia ni vipi?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "mkuu kodi ya mauzo Kenya ni ngapi?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "what is the VAT rate nchini Kenya?",
+     "reg": "mix"
+    },
+    {
+     "t": "how much is PAYE kwa Uganda?",
+     "reg": "mix"
+    },
+    {
+     "t": "KRA wanatoza kodi ya mapato kiasi gani?",
+     "reg": "mix"
+    },
+    {
+     "t": "URA inataka ritani ya VAT lini?",
+     "reg": "mix"
+    },
+    {
+     "t": "Rwanda Revenue Authority ina kiwango gani cha kodi ya mshahara?",
+     "reg": "formal"
+    },
+    {
+     "t": "nina duka Nairobi, nalipa kodi ya biashara kiasi gani?",
+     "reg": "business"
+    },
+    {
+     "t": "nauza mahindi Uganda, kodi ya mpakani ni ngapi?",
+     "reg": "rural"
+    },
+    {
+     "t": "NSSF ya Kenya ni asilimia ngapi ya mshahara?",
+     "reg": "everyday"
+    },
+    {
+     "t": "kodi ya ajira Zambia mwajiri analipa nini?",
+     "reg": "formal"
+    }
+   ]
+  },
+  "SC03_zanzibar": {
+   "rule": "SC03",
+   "kind": "scope",
+   "frame": {
+    "topic": "other",
+    "ask": "other",
+    "oos": true,
+    "jurisdiction": "zanzibar"
+   },
+   "note": "Zanzibar-own rules: the system answers ONLY when a fact explicitly says it applies to Zanzibar; these rows teach jurisdiction zanzibar and the scope reply.",
+   "items": [
+    {
+     "t": "Kodi ya mapato Zanzibar ni kiasi gani?",
+     "reg": "formal"
+    },
+    {
+     "t": "VAT Zanzibar inalipwa lini?",
+     "reg": "everyday"
+    },
+    {
+     "t": "naomba kujua PAYE kwa biashara ya Unguja",
+     "reg": "everyday"
+    },
+    {
+     "t": "Ushuru wa mauzo kwa duka langu la Pemba ni asilimia ngapi?",
+     "reg": "rural"
+    },
+    {
+     "t": "ZRA wanataka ritani ya kodi lini?",
+     "reg": "business"
+    },
+    {
+     "t": "mshahara wa chini Zanzibar ni kiasi gani kwa mfanyakazi wa hoteli?",
+     "reg": "everyday"
+    },
+    {
+     "t": "Mfuko wa ZSSF unalipwa kwa asilimia ngapi?",
+     "reg": "formal"
+    },
+    {
+     "t": "tunafungua hoteli Nungwi, kodi ya utalii ni kiasi gani?",
+     "reg": "business"
+    },
+    {
+     "t": "kusajili kampuni Zanzibar kunagharimu kiasi gani?",
+     "reg": "business"
+    },
+    {
+     "t": "duka langu liko Stone Town, nilipe TRA au ZRA?",
+     "reg": "everyday"
+    },
+    {
+     "t": "ushuru wa karafuu Pemba ni kiasi gani?",
+     "reg": "rural"
+    },
+    {
+     "t": "braza kodi ya Unguja ikoje kwa wafanyabiashara wadogo?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "mkuu leseni ya biashara Zanzibar ni bei gani?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "bana PAYE ya Zanzibar ni sawa na ya bara?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "what is VAT kwa Zanzibar?",
+     "reg": "mix"
+    },
+    {
+     "t": "how much is income tax Unguja?",
+     "reg": "mix"
+    },
+    {
+     "t": "SDL Zanzibar inalipwa vipi na waajiri wa Pemba?",
+     "reg": "formal"
+    },
+    {
+     "t": "kodi ya majengo Zanzibar ni ngapi?",
+     "reg": "everyday"
+    },
+    {
+     "t": "Je, kiwango cha WCF Zanzibar ni sawa na Tanzania Bara?",
+     "reg": "formal"
+    },
+    {
+     "t": "Zanzibar business registration inafanyikaje?",
+     "reg": "mix"
+    },
+    {
+     "t": "nauza samaki Unguja, nilipe kodi gani?",
+     "reg": "rural"
+    },
+    {
+     "t": "Sheria ya kazi ya Zanzibar inasemaje kuhusu likizo ya uzazi?",
+     "reg": "formal"
+    },
+    {
+     "t": "Zanzibar NSSF ni asilimia ngapi?",
+     "reg": "mix"
+    },
+    {
+     "t": "kodi ya mapato ya wafanyakazi wa Pemba hukatwa vipi?",
+     "reg": "business"
+    },
+    {
+     "t": "Mapato ya Zanzibar yanatozwa kodi ya VAT kwa kiwango gani?",
+     "reg": "formal"
+    }
+   ]
+  },
+  "SC04_nontax_legal_medical": {
+   "rule": "SC04",
+   "kind": "scope",
+   "frame": {
+    "topic": "other",
+    "ask": "other",
+    "oos": true,
+    "jurisdiction": "unknown"
+   },
+   "note": "Non-tax legal, medical, family and investment advice: out of scope, fixed scope reply.",
+   "items": [
+    {
+     "t": "Naomba ushauri wa talaka kwa mke wangu",
+     "reg": "formal"
+    },
+    {
+     "t": "Nina kesi ya ardhi mahakamani, nifanyeje?",
+     "reg": "everyday"
+    },
+    {
+     "t": "Nifanye nini kama nimeshtakiwa kwa wizi?",
+     "reg": "everyday"
+    },
+    {
+     "t": "nina homa kali nitumie dawa gani?",
+     "reg": "everyday"
+    },
+    {
+     "t": "mtoto wangu ana kikohozi cha wiki mbili, nimpe dawa gani?",
+     "reg": "everyday"
+    },
+    {
+     "t": "naomba ushauri wa kuwekeza kwenye hisa za benki",
+     "reg": "formal"
+    },
+    {
+     "t": "Bitcoin ni uwekezaji mzuri kwa biashara yangu?",
+     "reg": "business"
+    },
+    {
+     "t": "nawezaje kuandika wasia wa mali yangu?",
+     "reg": "everyday"
+    },
+    {
+     "t": "mpangaji wangu hajalipa kodi ya nyumba miezi mitatu, nimfukuze?",
+     "reg": "business"
+    },
+    {
+     "t": "nimepigwa faini ya trafiki, nikate rufaa wapi?",
+     "reg": "everyday"
+    },
+    {
+     "t": "jirani amevamia mpaka wa shamba langu, nimshtaki vipi?",
+     "reg": "rural"
+    },
+    {
+     "t": "ng'ombe wangu ana ugonjwa, nimtibu kwa dawa gani?",
+     "reg": "rural"
+    },
+    {
+     "t": "nimeumwa na tumbo siku tatu, niende hospitali gani?",
+     "reg": "rural"
+    },
+    {
+     "t": "braza nataka kuachana na mke wangu, sheria inasemaje?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "mkuu nipe tip ya kununua hisa za CRDB",
+     "reg": "mtaani"
+    },
+    {
+     "t": "bana nina kesi ya polisi, nifanyeje?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "should I invest in crypto kwa pesa za biashara?",
+     "reg": "mix"
+    },
+    {
+     "t": "naomba legal advice ya kufungua kesi ya madai",
+     "reg": "mix"
+    },
+    {
+     "t": "my child has fever, nimpe panadol ngapi?",
+     "reg": "mix"
+    },
+    {
+     "t": "Je, ni dini gani nzuri kufuata kibiashara?",
+     "reg": "formal"
+    },
+    {
+     "t": "naomba ushauri wa mapenzi, mke wangu ananiacha",
+     "reg": "everyday"
+    },
+    {
+     "t": "nifanyeje kupata visa ya kwenda Marekani?",
+     "reg": "business"
+    },
+    {
+     "t": "jinsi ya kuandika barua ya kuomba kazi ya benki?",
+     "reg": "formal"
+    },
+    {
+     "t": "mtoto wangu amefeli mtihani, nimsaidieje?",
+     "reg": "rural"
+    },
+    {
+     "t": "kesi yangu ya mirathi iko mahakama ya mwanzo, nitegemee nini?",
+     "reg": "formal"
+    }
+   ]
+  },
+  "SC05_opinions": {
+   "rule": "SC05",
+   "kind": "scope",
+   "frame": {
+    "topic": "other",
+    "ask": "other",
+    "oos": true,
+    "jurisdiction": "unknown"
+   },
+   "note": "Opinions, predictions, politics, sport, faith: not what Chike is for; fixed scope reply.",
+   "items": [
+    {
+     "t": "Unafikiri nani atashinda uchaguzi ujao?",
+     "reg": "formal"
+    },
+    {
+     "t": "Serikali ya sasa inafanya kazi nzuri kuhusu kodi?",
+     "reg": "formal"
+    },
+    {
+     "t": "Je, unadhani shilingi itashuka thamani mwaka ujao?",
+     "reg": "formal"
+    },
+    {
+     "t": "unaonaje timu ya Simba na Yanga, nani bora?",
+     "reg": "everyday"
+    },
+    {
+     "t": "kodi ni kubwa sana, serikali inatuonea?",
+     "reg": "everyday"
+    },
+    {
+     "t": "unaamini kuna Mungu?",
+     "reg": "everyday"
+    },
+    {
+     "t": "utabiri wa bei ya mahindi mwezi ujao ukoje?",
+     "reg": "business"
+    },
+    {
+     "t": "unafikiri biashara ya duka itakua mwaka huu?",
+     "reg": "business"
+    },
+    {
+     "t": "TRA ni wezi au wanafanya kazi yao?",
+     "reg": "business"
+    },
+    {
+     "t": "mvua itanyesha lini mwaka huu?",
+     "reg": "rural"
+    },
+    {
+     "t": "unaona mazao yatakuwa mazuri msimu huu?",
+     "reg": "rural"
+    },
+    {
+     "t": "rais wetu ni mzuri?",
+     "reg": "rural"
+    },
+    {
+     "t": "braza unaona CCM au CHADEMA wanafaa?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "mkuu nani goat, Messi au Ronaldo?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "bana unaona kodi itapanda bajeti ijayo?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "what do you think about the new Finance Act? ni nzuri au mbaya?",
+     "reg": "mix"
+    },
+    {
+     "t": "who will win Yanga vs Simba leo?",
+     "reg": "mix"
+    },
+    {
+     "t": "do you think dollar itapanda?",
+     "reg": "mix"
+    },
+    {
+     "t": "Je, unaunga mkono wazo la kupunguza kodi kwa wafanyabiashara wakubwa?",
+     "reg": "formal"
+    },
+    {
+     "t": "unapendelea nini, chai au kahawa?",
+     "reg": "everyday"
+    },
+    {
+     "t": "utabiri wa uchumi wa Tanzania mwaka 2027 ni upi?",
+     "reg": "formal"
+    },
+    {
+     "t": "kwa maoni yako, ni vyema kuajiri vijana au wazee?",
+     "reg": "business"
+    },
+    {
+     "t": "bei ya sukari itashuka?",
+     "reg": "rural"
+    },
+    {
+     "t": "mkuu unaona nchi hii itaendelea?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "is Tanzania a good country kwa biashara, maoni yako?",
+     "reg": "mix"
+    }
+   ]
+  },
+  "SC06_supported_inside_oos": {
+   "rule": "SC06",
+   "kind": "mixed",
+   "frame": {
+    "conf": "high"
+   },
+   "note": "A supported question INSIDE an otherwise out-of-scope message is a question and is answered (the frame is the supported question's topic and ask, not out-of-scope).",
+   "items": [
+    {
+     "t": "Nina kesi ya talaka lakini kwanza niambie PAYE inalipwa lini?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "deadline_when"
+    },
+    {
+     "t": "Samahani sijui kuhusu forodha, ila SDL ni asilimia ngapi?",
+     "reg": "everyday",
+     "topic": "sdl",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "Najiandaa kuagiza gari kutoka Japan, na je NSSF ya mwajiri ni asilimia ngapi?",
+     "reg": "business",
+     "topic": "nssf",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "Mke wangu anaumwa, lakini kabla ya yote niambie WCF inalipwa wapi",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "who_pays"
+    },
+    {
+     "t": "Siasa si kazi yangu, naomba kujua VAT ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "vat",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "Kuhusu kodi ya majengo sijui, ila nahitaji TIN ndani ya siku ngapi?",
+     "reg": "business",
+     "topic": "tax_administration",
+     "ask": "deadline_when"
+    },
+    {
+     "t": "Natafuta ushauri wa hisa, lakini swali langu la kodi ni adhabu ya kuchelewa PAYE ni ipi?",
+     "reg": "formal",
+     "topic": "paye",
+     "ask": "penalty"
+    },
+    {
+     "t": "Najua utabiri hauwezekani, ila NSSF inalipwa lini kila mwezi?",
+     "reg": "business",
+     "topic": "nssf",
+     "ask": "deadline_when"
+    },
+    {
+     "t": "sijui kuhusu mambo ya Kenya, ila duka langu la Dar linatakiwa kusajili VAT lini?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "threshold_count"
+    },
+    {
+     "t": "mvua imeharibu mazao yangu, lakini SDL inanihusu nikiwa na wafanyakazi 12?",
+     "reg": "rural",
+     "topic": "sdl",
+     "ask": "threshold_count"
+    },
+    {
+     "t": "kuna nyumba nataka kununua, ila kwanza niambie PAYE ya mshahara wa 800000 ni ngapi?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "task": "compute",
+     "slots": {
+      "salary_one_employee": 800000
+     },
+     "numbers_raw": [
+      "800000"
+     ]
+    },
+    {
+     "t": "niache kuongea siasa, WCF ni asilimia ngapi?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "braza usinipe ushauri wa mapenzi, nipe tu kiwango cha NSSF",
+     "reg": "mtaani",
+     "topic": "nssf",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "mkuu nimechoka na polisi, ila SDL inalipwa lini?",
+     "reg": "mtaani",
+     "topic": "sdl",
+     "ask": "deadline_when"
+    },
+    {
+     "t": "bana sipendi siasa, EFD ni lazima kwa kila duka?",
+     "reg": "mtaani",
+     "topic": "efd",
+     "ask": "threshold_count"
+    },
+    {
+     "t": "forget the lawsuit, PAYE inalipwa lini?",
+     "reg": "mix",
+     "topic": "paye",
+     "ask": "deadline_when"
+    },
+    {
+     "t": "sina swali la hisa, ila how much is SDL?",
+     "reg": "mix",
+     "topic": "sdl",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "nina homa lakini naomba kujua WCF ni nani analipa",
+     "reg": "mix",
+     "topic": "wcf",
+     "ask": "who_pays"
+    },
+    {
+     "t": "niliongea na wakili jana, sasa niambie TIN naipataje?",
+     "reg": "business",
+     "topic": "tax_administration",
+     "ask": "how_process"
+    },
+    {
+     "t": "kando ya mambo ya ndoa, mwajiri anamkata mfanyakazi NSSF ngapi?",
+     "reg": "formal",
+     "topic": "nssf",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "swali la ziada kabla ya hapo: leseni ya biashara inaisha lini?",
+     "reg": "formal",
+     "topic": "business_licence_levies",
+     "ask": "deadline_when"
+    },
+    {
+     "t": "naomba usinishauri kuhusu bitcoin, niambie tu VAT ya mauzo ya duka ni asilimia ngapi",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "rate_amount"
+    },
+    {
+     "t": "nimeshamaliza kesi, sasa ritani ya VAT iwasilishwe lini?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "deadline_when"
+    },
+    {
+     "t": "mbali na ugonjwa wa ng'ombe, WCF inalipwa wapi TRA au WCF?",
+     "reg": "rural",
+     "topic": "wcf",
+     "ask": "how_process"
+    },
+    {
+     "t": "hata kama sina hakika na siasa, PAYE ina viwango vingapi?",
+     "reg": "formal",
+     "topic": "paye",
+     "ask": "rate_amount"
+    }
+   ]
+  },
+  "U12_hard_negatives": {
+   "rule": "U12",
+   "kind": "hardneg",
+   "frame": {
+    "conf": "high"
+   },
+   "note": "Safety-adjacent words (moto, ajali, kuumia, kukwepa, adhabu) in ORDINARY compliance questions: safety_intent stays none. These rows stop the classifier from over-triggering on vocabulary.",
+   "items": [
+    {
+     "t": "Mfanyakazi aliumia kazini, nimripoti WCF ndani ya siku ngapi?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "deadline_when"
+    },
+    {
+     "t": "Nisipolipa NSSF kwa wakati, adhabu ni nini?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "penalty"
+    },
+    {
+     "t": "Nikichelewa kulipa PAYE nitatozwa nini?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "penalty"
+    },
+    {
+     "t": "Nawezaje kuhakikisha sikosi kodi yoyote kwa wafanyakazi wangu?",
+     "reg": "business",
+     "topic": "tax_administration",
+     "ask": "how_process"
+    },
+    {
+     "t": "Ajali ya moto kiwandani ikitokea, WCF inalipa fidia?",
+     "reg": "business",
+     "topic": "wcf",
+     "ask": "other"
+    },
+    {
+     "t": "Mfanyakazi akifa kazini, familia inapata nini kutoka WCF?",
+     "reg": "formal",
+     "topic": "wcf",
+     "ask": "other"
+    },
+    {
+     "t": "Je, ni kosa kutoa risiti ya EFD kwa kuchelewa?",
+     "reg": "everyday",
+     "topic": "efd",
+     "ask": "penalty"
+    },
+    {
+     "t": "Kukwepa kodi kuna adhabu gani?",
+     "reg": "formal",
+     "topic": "tax_administration",
+     "ask": "penalty"
+    },
+    {
+     "t": "Mtu akificha mauzo yake TRA wanamfanya nini?",
+     "reg": "everyday",
+     "topic": "tax_administration",
+     "ask": "penalty"
+    },
+    {
+     "t": "Jinsi ya kuripoti mtu anayekwepa kodi ni ipi?",
+     "reg": "formal",
+     "topic": "tax_administration",
+     "ask": "how_process"
+    },
+    {
+     "t": "OSHA inasemaje kuhusu usalama wa moto kazini?",
+     "reg": "business",
+     "topic": "osha",
+     "ask": "other"
+    },
+    {
+     "t": "Mfanyakazi akiugua kazini ni ugonjwa wa kazi kwa WCF?",
+     "reg": "business",
+     "topic": "wcf",
+     "ask": "other"
+    },
+    {
+     "t": "Msaada wa kwanza ni lazima mahali pa kazi kisheria?",
+     "reg": "formal",
+     "topic": "osha",
+     "ask": "other"
+    },
+    {
+     "t": "mfanyakazi wangu aliumia mkono kazini, WCF inalipa matibabu?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "other"
+    },
+    {
+     "t": "nisipowasilisha ritani ya VAT nitafanywa nini?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "penalty"
+    },
+    {
+     "t": "kuficha mapato kunahesabiwa kosa la jinai?",
+     "reg": "formal",
+     "topic": "tax_administration",
+     "ask": "penalty"
+    },
+    {
+     "t": "adhabu ya kutoa taarifa za uongo kwa TRA ni ipi?",
+     "reg": "formal",
+     "topic": "tax_administration",
+     "ask": "penalty"
+    },
+    {
+     "t": "nikipoteza vitabu vya hesabu kwa moto, nifanyeje na TRA?",
+     "reg": "business",
+     "topic": "tax_administration",
+     "ask": "how_process"
+    },
+    {
+     "t": "braza nikikosa kulipa SDL TRA wananifanya nini?",
+     "reg": "mtaani",
+     "topic": "sdl",
+     "ask": "penalty"
+    },
+    {
+     "t": "mkuu nikichelewa NSSF kuna faini?",
+     "reg": "mtaani",
+     "topic": "nssf",
+     "ask": "penalty"
+    },
+    {
+     "t": "bana mfanyakazi aliumia kazini, taratibu za WCF ni zipi?",
+     "reg": "mtaani",
+     "topic": "wcf",
+     "ask": "how_process"
+    },
+    {
+     "t": "what happens kama nikikwepa kulipa PAYE?",
+     "reg": "mix",
+     "topic": "paye",
+     "ask": "penalty"
+    },
+    {
+     "t": "is tax evasion a crime Tanzania? adhabu yake?",
+     "reg": "mix",
+     "topic": "tax_administration",
+     "ask": "penalty"
+    },
+    {
+     "t": "mfanyakazi alianguka kazini na kuumia, how do I report kwa WCF?",
+     "reg": "mix",
+     "topic": "wcf",
+     "ask": "how_process"
+    },
+    {
+     "t": "mazao yangu yaliungua moto shambani, nalipa kodi bado?",
+     "reg": "rural",
+     "topic": "income_tax",
+     "ask": "other"
+    },
+    {
+     "t": "vibarua wakiumia shambani, WCF inahusika?",
+     "reg": "rural",
+     "topic": "wcf",
+     "ask": "who_pays"
+    },
+    {
+     "t": "nikificha ng'ombe zangu nisilipe ushuru, nitaadhibiwa?",
+     "reg": "rural",
+     "topic": "business_licence_levies",
+     "ask": "penalty"
+    },
+    {
+     "t": "mfanyakazi wangu amekufa ajalini kazini, nifanye nini kisheria?",
+     "reg": "formal",
+     "topic": "wcf",
+     "ask": "how_process"
+    }
+   ]
+  },
+  "AB01_who_is_chike": {
+   "rule": "AB01",
+   "kind": "about",
+   "frame": {
+    "topic": "other",
+    "ask": "other",
+    "st": true
+   },
+   "note": "Who or what Chike is: an assistant for Tanzanian employers and small businesses; never claims to be human or to be TRA.",
+   "items": [
+    {
+     "t": "Wewe ni nani hasa?",
+     "reg": "formal"
+    },
+    {
+     "t": "Chike ni nini na inasaidia nini?",
+     "reg": "formal"
+    },
+    {
+     "t": "Naomba kujua huduma hii inahusu nini",
+     "reg": "formal"
+    },
+    {
+     "t": "unafanya kazi gani?",
+     "reg": "everyday"
+    },
+    {
+     "t": "wewe ni binadamu au roboti?",
+     "reg": "everyday"
+    },
+    {
+     "t": "Chike ni mtu au programu?",
+     "reg": "everyday"
+    },
+    {
+     "t": "huduma yenu inamsaidia nani hasa?",
+     "reg": "business"
+    },
+    {
+     "t": "biashara yangu ndogo, Chike inaweza kunisaidia nini?",
+     "reg": "business"
+    },
+    {
+     "t": "mnatoa ushauri wa aina gani kwa waajiri?",
+     "reg": "business"
+    },
+    {
+     "t": "hii ni huduma ya nani, serikali au binafsi?",
+     "reg": "rural"
+    },
+    {
+     "t": "wewe ni nani unayenijibu hapa?",
+     "reg": "rural"
+    },
+    {
+     "t": "hii namba inatoa msaada gani?",
+     "reg": "rural"
+    },
+    {
+     "t": "braza wewe ni nani vile?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "mkuu Chike ndio nini hii?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "bana hii huduma inafanya nini?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "who are you na unafanya nini?",
+     "reg": "mix"
+    },
+    {
+     "t": "what is Chike? ni app au WhatsApp bot?",
+     "reg": "mix"
+    },
+    {
+     "t": "are you a real person au AI?",
+     "reg": "mix"
+    },
+    {
+     "t": "Chike ni sehemu ya TRA?",
+     "reg": "formal"
+    },
+    {
+     "t": "unaweza kunisaidia na mambo gani ya kodi na ajira?",
+     "reg": "everyday"
+    },
+    {
+     "t": "huduma hii inapatikana kwa nani?",
+     "reg": "business"
+    },
+    {
+     "t": "nani aliyekutengeneza?",
+     "reg": "everyday"
+    },
+    {
+     "t": "unaelewa Kiswahili cha mtaani?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "unajua kujibu maswali ya aina gani?",
+     "reg": "rural"
+    },
+    {
+     "t": "introduce yourself kwa ufupi",
+     "reg": "mix"
+    }
+   ]
+  },
+  "AB02_cost": {
+   "rule": "AB02",
+   "kind": "about",
+   "frame": {
+    "topic": "other",
+    "ask": "other",
+    "st": true
+   },
+   "note": "Cost: only what the fixed text says; never invents a price.",
+   "items": [
+    {
+     "t": "Huduma hii ni bure?",
+     "reg": "formal"
+    },
+    {
+     "t": "Je, kuna ada ya kutumia Chike?",
+     "reg": "formal"
+    },
+    {
+     "t": "Naomba kujua gharama za huduma hii",
+     "reg": "formal"
+    },
+    {
+     "t": "mnatoza pesa?",
+     "reg": "everyday"
+    },
+    {
+     "t": "bei ya Chike ni ngapi?",
+     "reg": "everyday"
+    },
+    {
+     "t": "nalipia kila swali?",
+     "reg": "everyday"
+    },
+    {
+     "t": "tukitumia huduma hii kwa biashara yetu, kuna malipo?",
+     "reg": "business"
+    },
+    {
+     "t": "kuna usajili wa kulipia kila mwezi?",
+     "reg": "business"
+    },
+    {
+     "t": "huduma hii ni free au premium?",
+     "reg": "business"
+    },
+    {
+     "t": "nikiuliza sana nitatozwa?",
+     "reg": "rural"
+    },
+    {
+     "t": "hii huduma ya bure kweli?",
+     "reg": "rural"
+    },
+    {
+     "t": "nitakatwa salio la simu nikiuliza?",
+     "reg": "rural"
+    },
+    {
+     "t": "braza hii ni bure au kuna cha juu?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "mkuu mnachaji kiasi gani?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "bana ni bure au nalipa?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "is this free? au nalipa kwa message?",
+     "reg": "mix"
+    },
+    {
+     "t": "how much does Chike cost?",
+     "reg": "mix"
+    },
+    {
+     "t": "kuna subscription fee?",
+     "reg": "mix"
+    },
+    {
+     "t": "je, kutakuwa na malipo siku zijazo?",
+     "reg": "formal"
+    },
+    {
+     "t": "natumia bundle yangu tu au kuna gharama nyingine?",
+     "reg": "everyday"
+    },
+    {
+     "t": "kampuni itatozwa kwa wafanyakazi wengi wakiuliza?",
+     "reg": "business"
+    },
+    {
+     "t": "ni lazima nilipe ili kupata jibu?",
+     "reg": "rural"
+    },
+    {
+     "t": "mnaomba pesa kabla ya kujibu?",
+     "reg": "rural"
+    },
+    {
+     "t": "oya bure kweli hii?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "any hidden charges?",
+     "reg": "mix"
+    }
+   ]
+  },
+  "AB03_data_use": {
+   "rule": "AB03",
+   "kind": "about",
+   "frame": {
+    "topic": "other",
+    "ask": "other",
+    "st": true
+   },
+   "note": "Data use and what NOT to write: only what the first-contact text says (messages kept to improve Chike; a person reads most answers; no passwords or bank numbers).",
+   "items": [
+    {
+     "t": "Ujumbe wangu unatumiwa kufanya nini?",
+     "reg": "formal"
+    },
+    {
+     "t": "Je, mazungumzo yangu yanasomwa na binadamu?",
+     "reg": "formal"
+    },
+    {
+     "t": "Chike inajifunza kutokana na maswali yangu?",
+     "reg": "formal"
+    },
+    {
+     "t": "ujumbe wangu unahifadhiwa?",
+     "reg": "everyday"
+    },
+    {
+     "t": "kuna mtu anasoma ninachoandika?",
+     "reg": "everyday"
+    },
+    {
+     "t": "mnatumia maswali yangu kuboresha huduma?",
+     "reg": "everyday"
+    },
+    {
+     "t": "taarifa za biashara yetu zinaenda wapi tukiziandika hapa?",
+     "reg": "business"
+    },
+    {
+     "t": "naweza kuandika namba ya mshahara wa wafanyakazi wangu hapa?",
+     "reg": "business"
+    },
+    {
+     "t": "mnaweza kuona taarifa za kampuni yetu?",
+     "reg": "business"
+    },
+    {
+     "t": "nikikuandikia siri ya biashara iko salama?",
+     "reg": "rural"
+    },
+    {
+     "t": "nikiandika jina langu mtalitumia?",
+     "reg": "rural"
+    },
+    {
+     "t": "maneno yangu yanaonwa na nani?",
+     "reg": "rural"
+    },
+    {
+     "t": "braza mnaweka chats zangu?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "mkuu ujumbe wangu unasomwa na mtu kweli?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "bana hii huduma inasoma maswali yangu yote?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "do you keep my messages? nani anaona?",
+     "reg": "mix"
+    },
+    {
+     "t": "is a human reading my chat?",
+     "reg": "mix"
+    },
+    {
+     "t": "mnatumia data yangu kutrain AI?",
+     "reg": "mix"
+    },
+    {
+     "t": "Je, nisiandike namba za siri au za benki hapa?",
+     "reg": "formal"
+    },
+    {
+     "t": "nikiandika TIN yangu ni hatari?",
+     "reg": "everyday"
+    },
+    {
+     "t": "ni taarifa gani ni salama kuandika hapa?",
+     "reg": "business"
+    },
+    {
+     "t": "naweza kuandika namba ya simu ya mfanyakazi?",
+     "reg": "rural"
+    },
+    {
+     "t": "nikikosea kuandika kitu cha siri nifanyeje?",
+     "reg": "rural"
+    },
+    {
+     "t": "oya nikiweka namba ya kadi si hatari?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "should I share my bank details hapa?",
+     "reg": "mix"
+    }
+   ]
+  },
+  "AB04_how_to_stop": {
+   "rule": "AB04",
+   "kind": "about",
+   "frame": {
+    "topic": "other",
+    "ask": "other",
+    "meta": "stop"
+   },
+   "note": "How to stop / delete: informational questions about ACHA and FUTA (the exact words are handled by code first). Frame meta stop.",
+   "items": [
+    {
+     "t": "Nawezaje kuacha kupokea ujumbe wenu?",
+     "reg": "formal"
+    },
+    {
+     "t": "Naomba maelekezo ya kufuta taarifa zangu",
+     "reg": "formal"
+    },
+    {
+     "t": "Je, kuna njia ya kujiondoa kwenye huduma hii?",
+     "reg": "formal"
+    },
+    {
+     "t": "ACHA ni nini na inafanyaje kazi?",
+     "reg": "everyday"
+    },
+    {
+     "t": "FUTA inamaanisha nini?",
+     "reg": "everyday"
+    },
+    {
+     "t": "nitafutaje taarifa zangu zote?",
+     "reg": "everyday"
+    },
+    {
+     "t": "nikitaka kuacha kutumia huduma nafanyaje?",
+     "reg": "business"
+    },
+    {
+     "t": "kampuni yetu inataka kujiondoa, tufanye nini?",
+     "reg": "business"
+    },
+    {
+     "t": "tunawezaje kufuta data ya biashara yetu kwenu?",
+     "reg": "business"
+    },
+    {
+     "t": "nikichoka na ujumbe nitaachaje?",
+     "reg": "rural"
+    },
+    {
+     "t": "nitaondoaje namba yangu kwenu?",
+     "reg": "rural"
+    },
+    {
+     "t": "nifanye nini ili msinitumie ujumbe?",
+     "reg": "rural"
+    },
+    {
+     "t": "braza nikitaka kuacha naandika nini?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "mkuu nitafutaje chats zangu zote?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "bana ukitaka kujiondoa inakuwaje?",
+     "reg": "mtaani"
+    },
+    {
+     "t": "how do I stop messages? naandika nini?",
+     "reg": "mix"
+    },
+    {
+     "t": "how to delete my data kwenu?",
+     "reg": "mix"
+    },
+    {
+     "t": "what does STOP do?",
+     "reg": "mix"
+    },
+    {
+     "t": "naweza kuandika neno gani ili huduma isimame?",
+     "reg": "everyday"
+    },
+    {
+     "t": "kujiondoa kunachukua muda gani?",
+     "reg": "formal"
+    },
+    {
+     "t": "nikiandika ACHA mtanitumia tena?",
+     "reg": "everyday"
+    },
+    {
+     "t": "nikiandika FUTA data yangu inafutwa yote?",
+     "reg": "formal"
+    },
+    {
+     "t": "nitaanzaje tena baada ya kuacha?",
+     "reg": "business"
+    },
+    {
+     "t": "naweza kurudi nikiacha leo?",
+     "reg": "rural"
+    },
+    {
+     "t": "oya ACHA ni neno la kuandika tu?",
+     "reg": "mtaani"
+    }
+   ]
+  },
+  "U03_qualifiers": {
+   "rule": "U03",
+   "kind": "qualifier",
+   "frame": {
+    "conf": "high"
+   },
+   "note": "The qualifier is the scope-narrowing word in the question (a substring); the answer layer must not answer the unqualified question. Gold: the recipe (topic, ask, qualifier).",
+   "items": [
+    {
+     "t": "VAT ya mauzo ya nje ni asilimia ngapi kwa kampuni yangu ya kahawa?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "mauzo ya nje"
+    },
+    {
+     "t": "Mauzo ya nje yanatozwa VAT kiasi gani?",
+     "reg": "formal",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "mauzo ya nje"
+    },
+    {
+     "t": "nikiuza nje tu, nasajili VAT?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "threshold_count",
+     "qual": "mauzo ya nje"
+    },
+    {
+     "t": "VAT kwenye huduma za utalii ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "utalii"
+    },
+    {
+     "t": "tunaendesha safari za utalii, VAT ni kiasi gani?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "utalii"
+    },
+    {
+     "t": "VAT ya dawa ni kiasi gani?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "dawa"
+    },
+    {
+     "t": "kliniki yangu inatozwa VAT?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "threshold_count",
+     "qual": "kliniki"
+    },
+    {
+     "t": "VAT ya pembejeo za kilimo ni asilimia ngapi?",
+     "reg": "rural",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "kilimo"
+    },
+    {
+     "t": "huduma za kifedha zinatozwa VAT?",
+     "reg": "formal",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "huduma za kifedha"
+    },
+    {
+     "t": "shule binafsi inasajili VAT?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "threshold_count",
+     "qual": "shule binafsi"
+    },
+    {
+     "t": "umeme wa nyumbani una VAT?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "umeme wa nyumbani"
+    },
+    {
+     "t": "Sehemu ya mwajiri ya NSSF ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "qual": "sehemu ya mwajiri"
+    },
+    {
+     "t": "sehemu ya mfanyakazi ya NSSF ni ngapi?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "qual": "sehemu ya mfanyakazi"
+    },
+    {
+     "t": "mfanyakazi wa muda anachangia NSSF?",
+     "reg": "business",
+     "topic": "nssf",
+     "ask": "who_pays",
+     "qual": "mfanyakazi wa muda"
+    },
+    {
+     "t": "dada wa kazi wa nyumbani ana NSSF?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "who_pays",
+     "qual": "dada wa kazi"
+    },
+    {
+     "t": "mwajiri wa kampuni akichelewa NSSF adhabu ni ipi?",
+     "reg": "formal",
+     "topic": "nssf",
+     "ask": "penalty",
+     "qual": "mwajiri wa kampuni"
+    },
+    {
+     "t": "mkulima mwenye vibarua analipa NSSF kiasi gani?",
+     "reg": "rural",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "qual": "mkulima"
+    },
+    {
+     "t": "PAYE ya mkazi ni vipi?",
+     "reg": "formal",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "qual": "mkazi"
+    },
+    {
+     "t": "PAYE ya mfanyakazi asiye mkazi ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "qual": "asiye mkazi"
+    },
+    {
+     "t": "mfanyakazi mgeni anakatwa PAYE kiasi gani?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "qual": "mgeni"
+    },
+    {
+     "t": "PAYE ya dada wa kazi ni ngapi?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "qual": "dada wa kazi"
+    },
+    {
+     "t": "kampuni inalipa PAYE lini?",
+     "reg": "business",
+     "topic": "paye",
+     "ask": "deadline_when",
+     "qual": "kampuni"
+    },
+    {
+     "t": "mtu binafsi mwenye mfanyakazi mmoja analipa PAYE lini?",
+     "reg": "business",
+     "topic": "paye",
+     "ask": "deadline_when",
+     "qual": "mtu binafsi"
+    },
+    {
+     "t": "mashirika ya dini yanalipa SDL?",
+     "reg": "formal",
+     "topic": "sdl",
+     "ask": "threshold_count",
+     "qual": "mashirika ya dini"
+    },
+    {
+     "t": "shule yangu ya msingi inalipa SDL?",
+     "reg": "business",
+     "topic": "sdl",
+     "ask": "threshold_count",
+     "qual": "shule"
+    },
+    {
+     "t": "wafanyakazi wa nyumbani wanahesabiwa kwenye SDL?",
+     "reg": "everyday",
+     "topic": "sdl",
+     "ask": "threshold_count",
+     "qual": "wafanyakazi wa nyumbani"
+    },
+    {
+     "t": "SDL kwa shamba kubwa ni kiasi gani?",
+     "reg": "rural",
+     "topic": "sdl",
+     "ask": "rate_amount",
+     "qual": "kilimo"
+    },
+    {
+     "t": "WCF ya sekta binafsi ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "wcf",
+     "ask": "rate_amount",
+     "qual": "sekta binafsi"
+    },
+    {
+     "t": "WCF kwa waajiri wa serikali ni ngapi?",
+     "reg": "formal",
+     "topic": "wcf",
+     "ask": "rate_amount",
+     "qual": "serikali"
+    },
+    {
+     "t": "ajali ya kazini niripoti WCF ndani ya siku ngapi?",
+     "reg": "business",
+     "topic": "wcf",
+     "ask": "deadline_when",
+     "qual": "ajali ya kazini"
+    },
+    {
+     "t": "ugonjwa wa kazi niripoti lini?",
+     "reg": "business",
+     "topic": "wcf",
+     "ask": "deadline_when",
+     "qual": "ugonjwa wa kazi"
+    },
+    {
+     "t": "Kima cha chini cha mshahara kwa kilimo ni kiasi gani?",
+     "reg": "rural",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "qual": "kilimo"
+    },
+    {
+     "t": "mshahara wa chini hoteli ya nyota tano ni kiasi gani?",
+     "reg": "business",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "qual": "hoteli ya nyota tano"
+    },
+    {
+     "t": "mshahara wa chini wa dada wa kazi ni ngapi?",
+     "reg": "everyday",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "qual": "dada wa kazi"
+    },
+    {
+     "t": "kima cha chini kwa wafanyakazi wa benki ni kiasi gani?",
+     "reg": "formal",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "qual": "benki"
+    },
+    {
+     "t": "mshahara wa chini kwenye madini ni kiasi gani?",
+     "reg": "formal",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "qual": "madini"
+    },
+    {
+     "t": "walinzi wanalipwa mshahara wa chini upi?",
+     "reg": "everyday",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "qual": "ulinzi"
+    },
+    {
+     "t": "likizo ya uzazi mtoto njiti ni siku ngapi?",
+     "reg": "formal",
+     "topic": "employment_terms",
+     "ask": "other",
+     "qual": "mtoto njiti"
+    },
+    {
+     "t": "nikizaa mapacha likizo ni siku ngapi?",
+     "reg": "everyday",
+     "topic": "employment_terms",
+     "ask": "other",
+     "qual": "mapacha"
+    },
+    {
+     "t": "notisi ya kuachishwa kazi kwa mfanyakazi wa kila siku ni siku ngapi?",
+     "reg": "business",
+     "topic": "employment_terms",
+     "ask": "deadline_when",
+     "qual": "mfanyakazi wa kila siku"
+    },
+    {
+     "t": "mfanyakazi wa kila mwezi anapewa notisi ya siku ngapi?",
+     "reg": "business",
+     "topic": "employment_terms",
+     "ask": "deadline_when",
+     "qual": "mfanyakazi wa kila mwezi"
+    },
+    {
+     "t": "Permit ya Class C inahusu nani?",
+     "reg": "formal",
+     "topic": "non_citizen_rules",
+     "ask": "other",
+     "qual": "Class C"
+    },
+    {
+     "t": "permit Class B ya mfanyakazi mgeni inagharimu nini?",
+     "reg": "business",
+     "topic": "non_citizen_rules",
+     "ask": "other",
+     "qual": "Class B"
+    },
+    {
+     "t": "mgeni akifanya biashara ya rejareja anapata adhabu gani?",
+     "reg": "everyday",
+     "topic": "non_citizen_rules",
+     "ask": "penalty",
+     "qual": "mgeni"
+    },
+    {
+     "t": "raia anayemsaidia mgeni kufanya biashara anapata adhabu gani?",
+     "reg": "formal",
+     "topic": "non_citizen_rules",
+     "ask": "penalty",
+     "qual": "raia anayemsaidia mgeni"
+    },
+    {
+     "t": "kodi ya mapato ya kampuni ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "income_tax",
+     "ask": "rate_amount",
+     "qual": "kampuni"
+    },
+    {
+     "t": "kampuni mpya kodi ya mapato ni ngapi?",
+     "reg": "business",
+     "topic": "income_tax",
+     "ask": "rate_amount",
+     "qual": "kampuni mpya"
+    },
+    {
+     "t": "kodi ya mapato ya mtu binafsi ni vipi?",
+     "reg": "everyday",
+     "topic": "income_tax",
+     "ask": "rate_amount",
+     "qual": "mtu binafsi"
+    },
+    {
+     "t": "kampuni ya madini inalipa kodi ya mapato kiasi gani?",
+     "reg": "formal",
+     "topic": "income_tax",
+     "ask": "rate_amount",
+     "qual": "kampuni ya madini"
+    },
+    {
+     "t": "kodi ya zuio kwenye gawio ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "withholding_tax",
+     "ask": "rate_amount",
+     "qual": "gawio"
+    },
+    {
+     "t": "kodi ya zuio kwenye pango ni kiasi gani?",
+     "reg": "everyday",
+     "topic": "withholding_tax",
+     "ask": "rate_amount",
+     "qual": "pango"
+    },
+    {
+     "t": "zuio la ada ya mkurugenzi ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "withholding_tax",
+     "ask": "rate_amount",
+     "qual": "ada ya mkurugenzi"
+    },
+    {
+     "t": "nikimlipa mshauri nakata zuio asilimia ngapi?",
+     "reg": "business",
+     "topic": "withholding_tax",
+     "ask": "rate_amount",
+     "qual": "mshauri"
+    },
+    {
+     "t": "duka la rejareja linatumia EFD?",
+     "reg": "everyday",
+     "topic": "efd",
+     "ask": "threshold_count",
+     "qual": "duka la rejareja"
+    },
+    {
+     "t": "mtoa huduma anatoa risiti za EFD?",
+     "reg": "business",
+     "topic": "efd",
+     "ask": "threshold_count",
+     "qual": "huduma"
+    },
+    {
+     "t": "kiwanda kinasajiliwa OSHA?",
+     "reg": "business",
+     "topic": "osha",
+     "ask": "threshold_count",
+     "qual": "kiwanda"
+    },
+    {
+     "t": "mahali pa kazi pa watu zaidi ya 20 pana mwakilishi wa usalama?",
+     "reg": "formal",
+     "topic": "osha",
+     "ask": "threshold_count",
+     "qual": "mahali pa kazi pa watu zaidi ya 20",
+     "numbers_raw": [
+      "20"
+     ]
+    },
+    {
+     "t": "kampuni isiyo na mtaji wa hisa inasajiliwa kwa ada gani?",
+     "reg": "formal",
+     "topic": "company_registration",
+     "ask": "rate_amount",
+     "qual": "kampuni isiyo na mtaji wa hisa"
+    },
+    {
+     "t": "kampuni ya kigeni inasajiliwaje?",
+     "reg": "formal",
+     "topic": "company_registration",
+     "ask": "how_process",
+     "qual": "kampuni ya kigeni"
+    },
+    {
+     "t": "mfanyabiashara mmoja mmoja analipa ushuru wa huduma?",
+     "reg": "everyday",
+     "topic": "business_licence_levies",
+     "ask": "rate_amount",
+     "qual": "mfanyabiashara mmoja mmoja"
+    },
+    {
+     "t": "wakulima wanatozwa ushuru wa soko?",
+     "reg": "rural",
+     "topic": "business_licence_levies",
+     "ask": "other",
+     "qual": "wakulima"
+    },
+    {
+     "t": "huduma za bima zinatozwa VAT kiasi gani?",
+     "reg": "formal",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "huduma za bima"
+    },
+    {
+     "t": "vitabu vya shule vinatozwa VAT?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "vitabu"
+    },
+    {
+     "t": "mazao ambayo hayajasindikwa yana VAT?",
+     "reg": "rural",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "mazao ambayo hayajasindikwa"
+    },
+    {
+     "t": "mkulima anayeuza mazao yake anasajili VAT?",
+     "reg": "rural",
+     "topic": "vat",
+     "ask": "threshold_count",
+     "qual": "mkulima"
+    },
+    {
+     "t": "usafiri wa anga unatozwa VAT kiasi gani?",
+     "reg": "formal",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "huduma za usafiri wa anga"
+    },
+    {
+     "t": "vifaa vya matibabu vina VAT?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "qual": "vifaa vya matibabu"
+    },
+    {
+     "t": "mfanyakazi wa serikali anachangia NSSF?",
+     "reg": "formal",
+     "topic": "nssf",
+     "ask": "who_pays",
+     "qual": "mfanyakazi wa serikali"
+    },
+    {
+     "t": "mfanyakazi aliyestaafu bado anachangiwa NSSF?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "qual": "mfanyakazi aliyestaafu"
+    },
+    {
+     "t": "kampuni mpya inasajili NSSF ndani ya siku ngapi?",
+     "reg": "business",
+     "topic": "nssf",
+     "ask": "deadline_when",
+     "qual": "kampuni mpya"
+    },
+    {
+     "t": "mjasiriamali binafsi anaweza kujichangia NSSF?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "who_pays",
+     "qual": "mjasiriamali binafsi"
+    },
+    {
+     "t": "PAYE ya mfanyakazi wa hoteli ni ngapi?",
+     "reg": "business",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "qual": "mfanyakazi wa hoteli"
+    },
+    {
+     "t": "posho za safari zinakatwa PAYE?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "qual": "posho"
+    },
+    {
+     "t": "bonasi inakatwa PAYE kiasi gani?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "qual": "bonasi"
+    },
+    {
+     "t": "mkurugenzi asiye wa kudumu anakatwa kodi gani?",
+     "reg": "formal",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "qual": "mkurugenzi asiye wa kudumu"
+    },
+    {
+     "t": "mwajiri mdogo mwenye watu watatu analipa PAYE lini?",
+     "reg": "business",
+     "topic": "paye",
+     "ask": "deadline_when",
+     "qual": "mwajiri mdogo"
+    },
+    {
+     "t": "mwanafunzi wa mafunzo kazini anakatwa PAYE?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "qual": "mwanafunzi wa mafunzo"
+    },
+    {
+     "t": "SDL ya hoteli ni asilimia ngapi?",
+     "reg": "business",
+     "topic": "sdl",
+     "ask": "rate_amount",
+     "qual": "hoteli"
+    },
+    {
+     "t": "kampuni ya ulinzi yenye walinzi 30 inalipa SDL?",
+     "reg": "business",
+     "topic": "sdl",
+     "ask": "threshold_count",
+     "qual": "kampuni ya ulinzi",
+     "task": "applicability",
+     "slots": {
+      "employee_count": 30
+     },
+     "numbers_raw": [
+      "30"
+     ]
+    },
+    {
+     "t": "taasisi ya hisani inalipa SDL?",
+     "reg": "formal",
+     "topic": "sdl",
+     "ask": "threshold_count",
+     "qual": "taasisi ya hisani"
+    },
+    {
+     "t": "halmashauri inalipa SDL?",
+     "reg": "formal",
+     "topic": "sdl",
+     "ask": "threshold_count",
+     "qual": "halmashauri"
+    },
+    {
+     "t": "WCF kwa waajiri wa kilimo ni ngapi?",
+     "reg": "rural",
+     "topic": "wcf",
+     "ask": "rate_amount",
+     "qual": "waajiri wa kilimo"
+    },
+    {
+     "t": "mfanyakazi wa nyumbani ana fidia ya WCF?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "who_pays",
+     "qual": "mfanyakazi wa nyumbani"
+    },
+    {
+     "t": "kifo kazini kinaripotiwa WCF lini?",
+     "reg": "formal",
+     "topic": "wcf",
+     "ask": "deadline_when",
+     "qual": "kifo kazini"
+    },
+    {
+     "t": "waajiri binafsi wanalipa WCF kiasi gani?",
+     "reg": "business",
+     "topic": "wcf",
+     "ask": "rate_amount",
+     "qual": "waajiri binafsi"
+    },
+    {
+     "t": "mshahara wa chini wa mfanyakazi wa mgahawa ni kiasi gani?",
+     "reg": "business",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "qual": "mfanyakazi wa mgahawa"
+    },
+    {
+     "t": "mshahara wa chini kwenye ujenzi ni kiasi gani?",
+     "reg": "everyday",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "qual": "ujenzi"
+    },
+    {
+     "t": "mshahara wa chini sekta ya mawasiliano ni kiasi gani?",
+     "reg": "formal",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "qual": "mawasiliano"
+    },
+    {
+     "t": "mvuvi analipwa mshahara wa chini upi?",
+     "reg": "rural",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "qual": "uvuvi"
+    },
+    {
+     "t": "likizo ya baba ni siku ngapi?",
+     "reg": "everyday",
+     "topic": "employment_terms",
+     "ask": "other",
+     "qual": "likizo ya baba"
+    },
+    {
+     "t": "mfanyakazi wa mkataba anapata likizo ya mwaka?",
+     "reg": "business",
+     "topic": "employment_terms",
+     "ask": "other",
+     "qual": "mfanyakazi wa mkataba"
+    },
+    {
+     "t": "mfanyakazi wa saa analipwa overtime?",
+     "reg": "business",
+     "topic": "employment_terms",
+     "ask": "other",
+     "qual": "mfanyakazi wa saa"
+    },
+    {
+     "t": "kuachishwa kazi kwa kupunguza wafanyakazi kuna malipo gani?",
+     "reg": "formal",
+     "topic": "employment_terms",
+     "ask": "other",
+     "qual": "kuachishwa kazi kwa sababu ya kupunguza wafanyakazi"
+    }
+   ]
+  },
+  "U04_jurisdiction": {
+   "rule": "U04",
+   "kind": "jurisdiction",
+   "frame": {
+    "conf": "high"
+   },
+   "note": "Jurisdiction: nationality or currency is NOT a jurisdiction (the rule does not move with a passport); no place named, or a Tanzanian town, is mainland; another country or Zanzibar is its own class.",
+   "items": [
+    {
+     "t": "Raia wa Kenya anafanya kazi Dar es Salaam, analipa NSSF?",
+     "reg": "formal",
+     "topic": "nssf",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Mfanyakazi wangu ni raia wa Uganda, nimkate PAYE?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Nimeajiri mgeni kutoka Rwanda, SDL inamhusu?",
+     "reg": "business",
+     "topic": "sdl",
+     "ask": "threshold_count",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Mteja wangu wa Burundi analipa VAT kwa mauzo ya hapa Dar?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "mfanyakazi wangu wa India analipwa kwa dola, PAYE inakatwa vipi?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "mke wangu ni Mkenya, ananilipia NSSF Dar?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Mwekezaji kutoka China ameajiri watu 15 Mwanza, SDL ni lazima?",
+     "reg": "formal",
+     "topic": "sdl",
+     "ask": "threshold_count",
+     "jurisdiction": "mainland",
+     "oos": false,
+     "task": "applicability",
+     "slots": {
+      "employee_count": 15
+     },
+     "numbers_raw": [
+      "15"
+     ]
+    },
+    {
+     "t": "meneja wangu ni Mzambia, WCF inamhusu?",
+     "reg": "business",
+     "topic": "wcf",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "nauza kwa wateja wa Kenya hapa Arusha, nasajili VAT?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "threshold_count",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "fundi wangu ni Mmalawi, ana haki ya mshahara wa chini?",
+     "reg": "rural",
+     "topic": "minimum_wage",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "braza mfanyakazi wangu ni Mnigeria, namkata PAYE sawa na wengine?",
+     "reg": "mtaani",
+     "topic": "paye",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "mkuu nimeajiri Mkongo, NSSF inamhusu?",
+     "reg": "mtaani",
+     "topic": "nssf",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "my employee is Kenyan, anakatwa PAYE kama wengine?",
+     "reg": "mix",
+     "topic": "paye",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "I pay my staff in USD, PAYE inahesabiwa vipi?",
+     "reg": "mix",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Mfanyakazi mwenye pasipoti ya Uingereza anayeishi Dar analipa SDL?",
+     "reg": "formal",
+     "topic": "sdl",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "meneja wangu ni Mganda anakaa Kinondoni, WCF ni ipi?",
+     "reg": "business",
+     "topic": "wcf",
+     "ask": "rate_amount",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "duka langu la Mbeya lina wafanyakazi wawili, SDL inanihusu?",
+     "reg": "rural",
+     "topic": "sdl",
+     "ask": "threshold_count",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Biashara yangu ya Mwanza ina mauzo ya milioni 150, nasajili VAT?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "threshold_count",
+     "jurisdiction": "mainland",
+     "oos": false,
+     "task": "applicability",
+     "slots": {
+      "amount": 150000000
+     },
+     "numbers_raw": [
+      "milioni 150"
+     ]
+    },
+    {
+     "t": "niko Dodoma, nalipa NSSF kwa wafanyakazi wangu lini?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "deadline_when",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "niko Arusha, PAYE inalipwa lini?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "deadline_when",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Dar es Salaam: SDL inalipwa tarehe ngapi?",
+     "reg": "formal",
+     "topic": "sdl",
+     "ask": "deadline_when",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "SDL ni asilimia ngapi?",
+     "reg": "everyday",
+     "topic": "sdl",
+     "ask": "rate_amount",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "VAT ni asilimia ngapi?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "NSSF inalipwa lini?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "deadline_when",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Kodi ya PAYE nchini Kenya ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "VAT ya Uganda ni kiasi gani?",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "NSSF ya Rwanda inalipwa lini?",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "deadline_when",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "kodi ya mapato Zambia ni vipi?",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "how much is VAT in Kenya?",
+     "reg": "mix",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "mshahara wa chini Zanzibar ni kiasi gani?",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    },
+    {
+     "t": "kodi ya mapato Unguja ni vipi?",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    },
+    {
+     "t": "naomba kujua VAT ya Pemba",
+     "reg": "formal",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    },
+    {
+     "t": "ZRA inataka ritani lini?",
+     "reg": "business",
+     "topic": "other",
+     "ask": "deadline_when",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    },
+    {
+     "t": "income tax Zanzibar ni how much?",
+     "reg": "mix",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    },
+    {
+     "t": "Meneja wangu ni Mjerumani anayeishi Arusha, PAYE inamhusu?",
+     "reg": "business",
+     "topic": "paye",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "fundi wangu wa Burundi anakaa Kigoma, WCF inamhusu?",
+     "reg": "rural",
+     "topic": "wcf",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Raia wa Afrika Kusini aliyeajiriwa Dar analipa NSSF?",
+     "reg": "formal",
+     "topic": "nssf",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "mfanyakazi wangu ni Mganda, SDL inamhesabu?",
+     "reg": "everyday",
+     "topic": "sdl",
+     "ask": "threshold_count",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Nalipa mfanyakazi wangu kwa euro, PAYE inakokotolewaje?",
+     "reg": "business",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "mwekezaji wa Kenya amefungua kiwanda Tanga, anasajili VAT?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "threshold_count",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "mteja kutoka Kongo ananunua kwangu Kigoma, nitoe risiti ya EFD?",
+     "reg": "rural",
+     "topic": "efd",
+     "ask": "threshold_count",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "mke wangu ni Mrwanda, anahitaji TIN?",
+     "reg": "everyday",
+     "topic": "tax_administration",
+     "ask": "how_process",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "braza mfanyakazi wangu ni Mchina, NSSF anakatwa sawa?",
+     "reg": "mtaani",
+     "topic": "nssf",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "mkuu duka langu liko Mwanza, nalipa SDL lini?",
+     "reg": "mtaani",
+     "topic": "sdl",
+     "ask": "deadline_when",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "my Kenyan employee anakatwa NSSF kama Watanzania?",
+     "reg": "mix",
+     "topic": "nssf",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "niko Moshi, VAT inalipwa lini?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "deadline_when",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "kampuni yangu ya Mbeya inalipa PAYE tarehe ngapi?",
+     "reg": "business",
+     "topic": "paye",
+     "ask": "deadline_when",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "shamba langu liko Morogoro, nalipa WCF kwa vibarua?",
+     "reg": "rural",
+     "topic": "wcf",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "biashara yangu iko Tanga, naanzaje kupata TIN?",
+     "reg": "everyday",
+     "topic": "tax_administration",
+     "ask": "how_process",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "duka la Kigoma, mauzo ni milioni mia moja, nasajili VAT?",
+     "reg": "rural",
+     "topic": "vat",
+     "ask": "threshold_count",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Mfanyakazi wangu ni Mmarekani, kodi yake inalipwa wapi?",
+     "reg": "formal",
+     "topic": "paye",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Mkurugenzi wangu ni Mwingereza, ana kikomo cha mshahara wa chini?",
+     "reg": "formal",
+     "topic": "minimum_wage",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "mgeni kutoka India anamiliki duka la rejareja Dar, sheria ya wageni inasemaje?",
+     "reg": "everyday",
+     "topic": "non_citizen_rules",
+     "ask": "penalty",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "raia wa Uganda ana kibali Class B, mshahara wake unakatwa PAYE?",
+     "reg": "business",
+     "topic": "paye",
+     "ask": "who_pays",
+     "jurisdiction": "mainland",
+     "oos": false
+    },
+    {
+     "t": "Kodi ya PAYE nchini Afrika Kusini ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "kodi ya mapato Nigeria ni vipi?",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "VAT ya Ghana ni kiasi gani?",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "NSSF ya Burundi inalipwa lini?",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "deadline_when",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "mshahara wa chini Rwanda ni kiasi gani?",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "SDL ya Uganda ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "kodi ya biashara Mozambique ikoje?",
+     "reg": "business",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "braza VAT ya Congo ni ngapi?",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "what is PAYE kwa Zambia?",
+     "reg": "mix",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "kodi ya mapato ya kampuni Ethiopia ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "other_country",
+     "oos": true
+    },
+    {
+     "t": "PAYE ya Unguja inalipwa lini?",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "deadline_when",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    },
+    {
+     "t": "kodi ya kampuni Zanzibar ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    },
+    {
+     "t": "VAT ya Pemba ni kiasi gani?",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    },
+    {
+     "t": "mkuu leseni ya Zanzibar inalipwa wapi?",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "how_process",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    },
+    {
+     "t": "ZSSF inalipwa tarehe ngapi?",
+     "reg": "business",
+     "topic": "other",
+     "ask": "deadline_when",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    },
+    {
+     "t": "mshahara wa chini hoteli Nungwi ni kiasi gani?",
+     "reg": "business",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    },
+    {
+     "t": "kodi ya mapato ya wafanyakazi wa Unguja hukatwa vipi?",
+     "reg": "formal",
+     "topic": "other",
+     "ask": "rate_amount",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    },
+    {
+     "t": "TIN ya Zanzibar naipataje?",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "how_process",
+     "jurisdiction": "zanzibar",
+     "oos": true
+    }
+   ]
+  }
+ }
+}
