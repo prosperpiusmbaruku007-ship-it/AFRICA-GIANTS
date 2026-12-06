@@ -37,7 +37,7 @@ def check(dataset_dir=None, files=("train.jsonl", "valid.jsonl")):
                 if r.get("awaiting_founder"):
                     flagged += 1
                     by_bank[r.get("bank_file", "?")] = by_bank.get(r.get("bank_file", "?"), 0) + 1
-    awaiting_banks = [(f, aw) for f, data, aw in PB.approved_banks() if aw]
+    awaiting_banks = [(f, aw) for f, data, aw in PB.approved_banks() + PB.approved_answer_banks() if aw]
     ok = flagged == 0 and not awaiting_banks
     return ok, {"rows_checked": total, "rows_awaiting_founder": flagged, "rows_by_bank": by_bank, "banks_awaiting": awaiting_banks}
 

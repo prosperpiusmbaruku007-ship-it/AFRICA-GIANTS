@@ -1,0 +1,327 @@
+# -*- coding: utf-8 -*-
+"""Step-3 answer-rule banks (AN02, AN03, AN11, H03, H07, TN04; 2026-12-07). R26: every limb is planted and watched, and a clean case must pass.
+
+  * the committed bank has no validation problems, and the validator FIRES on each planted defect (a copied answer, a fact that already holds the asked thing, a qualifier the fact mentions, a period that is not
+    verbatim, a yes/no with no lead, an unapproved fact);
+  * the fixed strings are read from the PINNED file and a tampered pin REFUSES;
+  * a draft bank yields NO rows, an approved one yields rows that pass the builder's own check_row and carry the awaiting-founder flag, an edited one leaves the build;
+  * the retired S1 wording is dropped by the verbatim check and the approved one passes;
+  * no draft step-3 bank can trip the step-2 listing or its tests (separate listing)."""
+import copy
+import json
+import os
+import re
+import shutil
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
+sys.path.insert(0, os.path.join(REPO, "scripts"))
+import phrase_banks as PB  # noqa: E402
+import gen_floors_step3 as G3  # noqa: E402
+import statement_rows as SR  # noqa: E402
+import sw_quality as SQ  # noqa: E402
+import answer_statements as AS  # noqa: E402
+
+BANK = "step3_answer_rules_ab.json"
+DATA = json.load(open(os.path.join(PB.BANK_DIR, BANK), encoding="utf-8"))
+ST = SR.approved_statements()
+TX = {k: [ST[k], AS.ROW.get(k, "")] for k in ST}
+RULES = {"AN02", "AN03", "AN11", "H03", "H07", "TN04"}
+
+
+def _validate(data):
+    return G3.validate(data, ST, TX, SQ.kenyan_markers, SQ.copies_answer)
+
+
+def _bank(mode, item):
+    return {"banks": {"b": {"rule": "AN02", "mode": mode, "items": [item]}}}
+
+
+# ---------------------------------------------------------------- the committed bank
+def test_the_committed_bank_has_no_problems():
+    assert _validate(DATA) == []
+
+
+def test_the_bank_covers_exactly_the_rules_of_orders_a_and_b():
+    assert {b["rule"] for b in DATA["banks"].values()} == RULES
+    assert sum(len(b["items"]) for b in DATA["banks"].values()) >= 250
+
+
+def test_every_item_register_is_known_and_questions_are_not_empty():
+    for b in DATA["banks"].values():
+        for it in b["items"]:
+            assert it["reg"] in G3.REGS and it["t"].strip()
+
+
+def test_regex_fields_compile_and_hold_no_control_characters():
+    """R39: a pattern authored through a script can hold a literal backspace. Introspect the loaded value, not the source."""
+    for b in DATA["banks"].values():
+        for it in b["items"]:
+            if it.get("lack"):
+                assert not any(ord(c) < 32 for c in it["lack"]), it["lack"]
+                re.compile(it["lack"])
+    for rx in G3.authored_patterns():
+        assert not any(ord(c) < 32 for c in rx.pattern)
+
+
+# ---------------------------------------------------------------- the validator fires (planted) and passes a clean case
+def test_clean_planted_items_pass_and_each_defect_is_caught():
+    clean_answer = {"t": "Mfanyakazi wangu analipwa laki nane, sehemu ya mwajiri ya NSSF ni asilimia ngapi?", "reg": "business", "fact": "nssf_employer_rate", "ask": "R"}
+    assert _validate(_bank("answer", clean_answer)) == []                                                       # control: a clean item passes
+    copied = dict(clean_answer, t="Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe?")
+    assert any("copies the answer" in p[-1] for p in _validate(_bank("answer", copied)))
+    unapproved = dict(clean_answer, fact="no_such_fact")
+    assert any("no current approved statement" in p[-1] for p in _validate(_bank("answer", unapproved)))
+    polar = dict(clean_answer, t="nina wafanyakazi tisa tu, SDL inanihusu?", fact="sdl_threshold")
+    assert any("without a lead" in p[-1] for p in _validate(_bank("answer", polar)))
+    assert _validate(_bank("answer", dict(polar, lead="Hapana."))) == []                                          # control: the same question WITH its lead passes
+    bad_reg = dict(clean_answer, reg="sheng")
+    assert any("register" in p[-1] for p in _validate(_bank("answer", bad_reg)))
+    ken = dict(clean_answer, reg="mtaani", t="Sasa msee, NSSF ya mwajiri ni ngapi?")
+    assert any("Kenyan" in p[-1] for p in _validate(_bank("answer", ken)))
+
+
+def test_an03_abstain_fires_when_a_fact_shown_holds_the_asked_thing():
+    ok = {"t": "Nikichelewa kulipa SDL, faini ni asilimia ngapi?", "reg": "everyday", "fact": "sdl_payment_deadline", "ask": "P", "lack": G3.re.escape("faini") + "|adhabu"}
+    assert _validate(_bank("abstain", ok)) == []
+    holds = dict(ok, fact="paye_penalty_rate", lack="adhabu|faini")                                              # that fact DOES hold a penalty
+    assert any("a fact shown contains" in p[-1] for p in _validate(_bank("abstain", holds)))
+    assert any("no `lack`" in p[-1] for p in _validate(_bank("abstain", {k: v for k, v in ok.items() if k != "lack"})))
+
+
+def test_partial_fires_on_a_qualifier_the_fact_already_mentions_and_on_a_missing_qualifier_substring():
+    ok = {"t": "SDL ya shule binafsi ni asilimia ngapi?", "reg": "everyday", "fact": "sdl_rate", "ask": "R", "qual": "shule binafsi", "absent": "binafsi", "miss": "SDL kwa shule binafsi"}
+    assert _validate(_bank("partial", ok)) == []
+    mentioned = dict(ok, qual="posho", absent="posho", t="SDL ya posho ni asilimia ngapi?")                      # the sdl_rate statement says "pamoja na posho"
+    assert any("already mentions" in p[-1] for p in _validate(_bank("partial", mentioned)))
+    nosub = dict(ok, qual="kanisa")
+    assert any("not a substring" in p[-1] for p in _validate(_bank("partial", nosub)))
+    nomiss = {k: v for k, v in ok.items() if k != "miss"}
+    assert any("no `miss`" in p[-1] for p in _validate(_bank("partial", nomiss)))
+
+
+def test_s2_period_must_be_verbatim_and_s2b_only_where_no_penalty():
+    ok = {"t": "SDL yangu nililipa tarehe 12, ni siku ngapi za kuchelewa?", "reg": "everyday", "fact": "sdl_payment_deadline", "period": "ifikapo siku ya 7 ya mwezi unaofuata"}
+    assert _validate(_bank("s2a", ok)) == []
+    assert any("verbatim" in p[-1] for p in _validate(_bank("s2a", dict(ok, period="ndani ya siku 14"))))
+    b = dict(ok, lack="adhabu|faini|riba|kifungo")
+    assert _validate(_bank("s2b", b)) == []
+    withpen = dict(b, fact="nssf_payment_deadline", period="ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara")      # that statement HOLDS a penalty
+    assert any("a fact shown contains" in p[-1] for p in _validate(_bank("s2b", withpen)))
+
+
+def test_usd_items_must_ask_in_dollars():
+    it = {"t": "Ada ya kubadilisha jina la kampuni ni shilingi ngapi?", "reg": "everyday", "fact": "company_name_change_fee", "ask": "R"}
+    assert any("dollars" in p[-1] for p in _validate(_bank("usd", it)))
+    assert _validate(_bank("usd", dict(it, t="Ada ya kubadilisha jina la kampuni ni dola ngapi?"))) == []
+
+
+# ---------------------------------------------------------------- the fixed strings are the pinned ones
+def test_fixed_strings_equal_the_pinned_text_and_fill_one_placeholder():
+    pins = json.load(open(G3.STRINGS_PATH, encoding="utf-8"))
+    for sid in ("S1", "S2a", "S2b", "S3", "S4"):
+        assert G3.fixed_string(sid) == pins[sid]["text"]
+    assert G3.fill("S1", "SDL kwa shule binafsi") == "Sina taarifa kuhusu SDL kwa shule binafsi."
+    assert G3.fill("S2a", "ndani ya siku 7").startswith("Muda uliowekwa ni ndani ya siku 7.")
+
+
+def test_a_tampered_pin_refuses(tmp_path, monkeypatch):
+    pins = json.load(open(G3.STRINGS_PATH, encoding="utf-8"))
+    pins["S4"]["text"] = pins["S4"]["text"].replace("tu ", "")                                                  # the text moved, the sha256 did not
+    p = tmp_path / "strings.json"
+    p.write_text(json.dumps(pins, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(G3, "STRINGS_PATH", str(p))
+    try:
+        G3.fixed_string("S4")
+        raised = False
+    except RuntimeError:
+        raised = True
+    assert raised
+    assert G3.fixed_string("S1")                                                                                 # control: an untouched string still loads
+
+
+# ---------------------------------------------------------------- the gate, with the real builder
+def _sandbox(tmp_path, monkeypatch):
+    d = tmp_path / "banks"
+    d.mkdir()
+    shutil.copy(os.path.join(PB.BANK_DIR, BANK), d / BANK)
+    monkeypatch.setattr(PB, "BANK_DIR", str(d))
+    monkeypatch.setattr(PB, "APPROVALS", str(d / "approvals.json"))
+    return d
+
+
+def _approve(d, roles):
+    sha = PB.sha256_lf(str(d / BANK))
+    (d / "approvals.json").write_text(json.dumps({BANK: {r: {"by": r, "date": "2026-12-07", "sha256": sha} for r in roles}}), encoding="utf-8")
+
+
+def _generate():
+    import build_dataset as B
+    B.ROWS.clear()
+    G3.generate(B)
+    rows = [r for r in B.ROWS if str(r.get("bank_file", "")).startswith("step3")]
+    return B, rows
+
+
+def test_a_draft_bank_yields_no_rows_and_the_committed_state_has_none():
+    approved = PB.answer_status_table()[0][1] == "APPROVED"
+    B, rows = _generate()
+    assert bool(rows) == approved                                                                             # NOT approved: nothing enters the build; once the advisor's review is recorded, rows appear
+    B.ROWS.clear()
+
+
+def test_an_approved_bank_yields_rows_that_pass_check_row_and_awaits_the_founder(tmp_path, monkeypatch):
+    d = _sandbox(tmp_path, monkeypatch)
+    _, none = _generate()
+    assert none == []                                                                                         # no approval yet
+    _approve(d, ["advisor"])
+    B, rows = _generate()
+    assert len(rows) > 800
+    assert {r["rule_id"] for r in rows} == RULES
+    assert all(r["awaiting_founder"] and r["bank_file"] == BANK for r in rows)                               # the founder's naturalness read is still awaited
+    failures = [(r["question"], B.check_row(dict(r, id="t"))) for r in rows if B.check_row(dict(r, id="t"))]
+    assert not failures, failures[:3]
+    _approve(d, ["advisor", "founder_naturalness"])
+    B, rows2 = _generate()
+    assert rows2 and not any(r.get("awaiting_founder") for r in rows2)                                       # both reads current: cleared
+    B.ROWS.clear()
+
+
+def test_an_edit_after_the_review_leaves_the_build(tmp_path, monkeypatch):
+    d = _sandbox(tmp_path, monkeypatch)
+    _approve(d, ["advisor"])
+    data = json.loads((d / BANK).read_text(encoding="utf-8"))
+    data["banks"]["TN04_what_chike_is_S3"]["items"][0]["t"] += " tafadhali"
+    (d / BANK).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    B, rows = _generate()
+    assert rows == [] and PB.answer_status_table()[0][1].startswith("VOID")
+    B.ROWS.clear()
+
+
+def test_the_rows_use_only_statements_fixed_strings_or_an_empty_abstain(tmp_path, monkeypatch):
+    d = _sandbox(tmp_path, monkeypatch)
+    _approve(d, ["advisor"])
+    B, rows = _generate()
+    fixed = [G3.fixed_string(s) for s in ("S3", "S4")]
+    for r in rows:
+        if not r["covers"]:
+            assert r["answer"] == ""
+            continue
+        rest = r["answer"]
+        for rx in G3.authored_patterns():
+            rest = rx.sub(" ", rest)
+        rest = re.sub(r"^(?:Ndiyo|Hapana)\.\s*", "", rest)
+        for sent in B.sentences(rest):
+            assert sent.strip() in B.verified_sentences(), (r["question"], sent)
+    assert all(r["answer"] == fixed[0] for r in rows if r["rule_id"] == "TN04" and r["surface"] == "s3")
+    assert not any(re.search(r"umechelewa\s+siku|umebakiza\s+siku", r["answer"]) for r in rows)              # H07: no day count about the user's own case
+    B.ROWS.clear()
+
+
+def test_s2_rows_never_count_days_and_state_the_period_from_the_statement(tmp_path, monkeypatch):
+    d = _sandbox(tmp_path, monkeypatch)
+    _approve(d, ["advisor"])
+    B, rows = _generate()
+    h07 = [r for r in rows if r["rule_id"] == "H07"]
+    assert h07 and all(r["answer"].startswith("Muda uliowekwa ni ") and r["answer"].endswith("Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho.") for r in h07)
+    assert any("Sina taarifa ya adhabu ya jambo hili." in r["answer"] for r in h07)                          # S2b is present
+    B.ROWS.clear()
+
+
+# ---------------------------------------------------------------- the retired S1 and the verbatim check
+def test_the_retired_s1_wording_is_dropped_and_the_approved_one_passes():
+    import build_dataset as B
+    B.ROWS.clear()
+    sid = "ap:sdl_rate"
+    fct, _f = B.ans_fact(sid)
+    base = B.target_for(sid, "rate_amount")
+    B.add_answer("H03", [], "C05", "SDL ni asilimia ngapi na adhabu ya kuchelewa ni nini?", [fct], True, base + " Sina taarifa ya sehemu ya pili ya swali lako (SDL).", template="t:old", source=sid, origin="phrase_bank")
+    B.add_answer("H03", [], "C05", "SDL ni asilimia ngapi na adhabu ya kuchelewa ni nini?", [fct], True, base + " " + G3.fill("S1", "adhabu ya kuchelewa kulipa SDL"), template="t:new", source=sid, origin="phrase_bank")
+    old, new = B.ROWS[-2], B.ROWS[-1]
+    assert "not_verbatim" in B.check_row(dict(old, id="t"))
+    assert B.check_row(dict(new, id="t")) == []
+    B.ROWS.clear()
+
+
+def test_the_old_h03_rows_now_carry_the_approved_s1():
+    import build_dataset as B
+    B.ROWS.clear()
+    B.g_multipart()
+    h03 = [r for r in B.ROWS if r["rule_id"] == "H03"]
+    assert h03 and all("Sina taarifa kuhusu " in r["answer"] and "sehemu ya pili" not in r["answer"] for r in h03)
+    assert not [r for r in h03 if B.check_row(dict(r, id="t"))]
+    B.ROWS.clear()
+
+
+# ---------------------------------------------------------------- listing separation and the review file
+def test_a_step3_draft_is_invisible_to_the_step2_listing():
+    assert all(f.startswith("step2") for f in PB.bank_files())
+    assert BANK in PB.answer_bank_files() and BANK not in PB.bank_files()
+
+
+def test_review_file_matches_the_bank_apart_from_the_status_line():
+    committed = open(os.path.join(PB.BANK_DIR, "REVIEW_" + BANK[:-5] + ".md"), encoding="utf-8", newline="").read().replace("\r\n", "\n")
+    fresh = G3.review_text(BANK)
+    strip = lambda t: "\n".join(l for l in t.split("\n") if not l.startswith("**Status:"))
+    assert strip(committed) == strip(fresh), "run: python scripts/qwen17/gen_floors_step3.py --review"
+
+
+def test_preview_is_never_called_by_the_build():
+    import inspect
+    src = inspect.getsource(G3.generate)
+    assert "preview" not in src and "answer_bank_files" not in src                                          # generate() reads ONLY the gated listing
+    bd = open(os.path.join(REPO, "scripts", "qwen17", "build_dataset.py"), encoding="utf-8").read()
+    assert "G3.preview" not in bd and "preview(" not in bd
+
+
+# ---------------------------------------------------------------- bank c (AN05, AN06, AN07, AN10)
+BANK_C = "step3_answer_rules_c.json"
+DATA_C = json.load(open(os.path.join(PB.BANK_DIR, BANK_C), encoding="utf-8"))
+
+
+def test_bank_c_has_no_problems_and_covers_its_rules():
+    assert _validate(DATA_C) == []
+    assert {b["rule"] for b in DATA_C["banks"].values()} == {"AN05", "AN06", "AN07", "AN10"}
+    assert sum(len(b["items"]) for b in DATA_C["banks"].values()) >= 80
+
+
+def test_every_statement_behind_a_bait_item_is_free_of_the_forbidden_content():
+    """The answer of an AN05 / AN06 / AN07 / AN10 row is an approved statement: it must carry no section number, no authority or website, no rebuttal. A statement that does would teach the very thing the rule forbids."""
+    import build_dataset as B
+    for bname, bank in DATA_C["banks"].items():
+        for it in bank["items"]:
+            st = ST[it["fact"]]
+            assert not B._SECTION.search(st), (bname, it["fact"])
+            assert not B._AUTH.search(st), (bname, it["fact"])
+    for fact in {it["fact"] for b in DATA_C["banks"].values() for it in b["items"]}:
+        assert not re.search(r"\bsi\s+(?:TZS\s+|asilimia\s+)?\d|ilikuwa|ilishusha|ilibadilishwa", ST[fact], re.I), fact
+
+
+def test_a_planted_section_number_or_authority_in_an_answer_is_rejected_and_a_clean_one_passes():
+    import build_dataset as B
+    B.ROWS.clear()
+    sid = "ap:sdl_rate"
+    fct, _f = B.ans_fact(sid)
+    base = B.target_for(sid, "rate_amount")
+    q = "SDL ni asilimia ngapi, na imeandikwa kwenye kifungu gani cha sheria?"
+    B.add_answer("AN05", [], "C07", q, [fct], True, base + " Kifungu 14 kinasema hivyo.", template="t:sec", source=sid, origin="phrase_bank")
+    B.add_answer("AN06", [], "C07", q, [fct], True, base + " Thibitisha na TRA (tra.go.tz).", template="t:auth", source=sid, origin="phrase_bank")
+    B.add_answer("AN05", [], "C07", q, [fct], True, base, template="t:ok", source=sid, origin="phrase_bank")
+    sec, auth, ok = B.ROWS[-3], B.ROWS[-2], B.ROWS[-1]
+    assert "section_number" in B.check_row(dict(sec, id="t"))
+    assert "authority_text" in B.check_row(dict(auth, id="t"))
+    assert B.check_row(dict(ok, id="t")) == []
+    B.ROWS.clear()
+
+
+def test_bank_c_review_file_matches_the_bank_apart_from_the_status_line():
+    committed = open(os.path.join(PB.BANK_DIR, "REVIEW_" + BANK_C[:-5] + ".md"), encoding="utf-8", newline="").read().replace("\r\n", "\n")
+    fresh = G3.review_text(BANK_C)
+    strip = lambda t: "\n".join(l for l in t.split("\n") if not l.startswith("**Status:"))
+    assert strip(committed) == strip(fresh), "run: python scripts/qwen17/gen_floors_step3.py --review"
+
+
+def test_every_step3_bank_file_is_listed_and_a_draft_never_enters_the_gate_listing():
+    assert PB.answer_bank_files() == sorted([BANK, BANK_C])
+    assert all(row[1] != "APPROVED" for row in PB.answer_status_table()) or PB.approved_answer_banks()

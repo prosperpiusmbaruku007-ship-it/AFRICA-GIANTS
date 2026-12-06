@@ -180,13 +180,13 @@ target: `{"covers": true, "answer": "Mtoto akizaliwa kabla ya wakati, mfanyakazi
 question: `Nikipata ajira mpya nichukue TIN ndani ya muda gani halafu kiwango cha kawaida cha VAT hapa Bara ni kipi?`
 fact 1: Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na
 fact 2: Adhabu ya kuchelewa kuwasilisha return ya VAT au kodi ya mapato ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kodi inayotakiwa ukiondoa iliyolipwa, au TZS 100,000 (mtu binafsi) au TZS 300,000 (k
-target: `{"covers": true, "answer": "Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji anaomba Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Sina taarifa ya sehemu ya pili ya swali lako (VAT)."}`
+target: `{"covers": true, "answer": "Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji anaomba Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Sina taarifa kuhusu VAT."}`
 
 ### 39. H03 (also CV05, H01) | C05 | answer | surface=- | origin=template_authored
 question: `Nikipata ajira mpya nichukue TIN ndani ya muda gani na pia kiwango cha kawaida cha VAT hapa Bara ni kipi?`
 fact 1: Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na
 fact 2: objection deposit requirement: Before a TRA objection to a tax assessment is admitted, the taxpayer must pay the HIGHER of the undisputed tax OR one-third of the assessed tax. This payment is due CONC
-target: `{"covers": true, "answer": "Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji anaomba Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Sina taarifa ya sehemu ya pili ya swali lako (VAT)."}`
+target: `{"covers": true, "answer": "Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji anaomba Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Sina taarifa kuhusu VAT."}`
 
 ### 40. H05 (also AN01) | C10 | answer | surface=awkward | origin=verified_text
 question: `Nikipata ajira mpya nichukue TIN ndani ya muda gani? please`

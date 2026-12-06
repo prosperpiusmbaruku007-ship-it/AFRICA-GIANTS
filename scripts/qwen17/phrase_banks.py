@@ -83,3 +83,25 @@ def approved_banks():
 def status_table():
     ap = load_approvals()
     return [(f,) + state(f, ap) for f in bank_files()]
+
+
+# ---- STEP 3 (2026-12-07): ANSWER-RULE banks (AN / H / TN). Same two gates and the same hash-pinned reviews as step 2, but a SEPARATE listing: `bank_files()` stays step-2 only so the step-2 tests and the step-2 generator
+# never see a step-3 file, and a step-3 DRAFT cannot trip the "every bank is APPROVED" test or enter the build.
+def answer_bank_files():
+    return sorted(f for f in os.listdir(BANK_DIR) if f.startswith("step3") and f.endswith(".json")) if os.path.isdir(BANK_DIR) else []
+
+
+def approved_answer_banks():
+    """[(file name, data, awaiting)] for every STEP-3 bank whose BUILD reviews are current (the same rule as `approved_banks`). A draft or a voided bank is ABSENT."""
+    out = []
+    ap = load_approvals()
+    for fname in answer_bank_files():
+        b, _t, awaiting = state(fname, ap)
+        if b == "APPROVED":
+            out.append((fname, json.load(io.open(os.path.join(BANK_DIR, fname), encoding="utf-8")), awaiting))
+    return out
+
+
+def answer_status_table():
+    ap = load_approvals()
+    return [(f,) + state(f, ap) for f in answer_bank_files()]

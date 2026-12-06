@@ -1,0 +1,99 @@
+{
+ "projected_rules_under_floor": {
+  "count": 18,
+  "rules": [
+   "U11",
+   "CV05",
+   "CV06",
+   "CV08",
+   "CV09",
+   "CV11",
+   "CV12",
+   "RT06",
+   "RT07",
+   "AN08",
+   "AN09",
+   "H04",
+   "H05",
+   "H06",
+   "TN01",
+   "TN02",
+   "TN03",
+   "TN05"
+  ]
+ },
+ "_what": "Projection with the step-3 drafts admitted in-process; no paraphrase guard (upper bound). Nothing written to datasets/.",
+ "rows_generated_step3": 1381,
+ "rows_kept_step3": 1310,
+ "check_row_failures_step3": {},
+ "dropped_all": {
+  "duplicate": 1269,
+  "sealed_8gram": 80,
+  "sealed_exact": 156,
+  "slot_number_missing": 10,
+  "realism": 1,
+  "authority_text": 38
+ },
+ "rules": {
+  "AN02": {
+   "floor": 200,
+   "primary_after": 276,
+   "from_step3": 221,
+   "under_floor": false
+  },
+  "AN03": {
+   "floor": 200,
+   "primary_after": 259,
+   "from_step3": 198,
+   "under_floor": false
+  },
+  "AN05": {
+   "floor": 50,
+   "primary_after": 86,
+   "from_step3": 83,
+   "under_floor": false
+  },
+  "AN06": {
+   "floor": 50,
+   "primary_after": 81,
+   "from_step3": 78,
+   "under_floor": false
+  },
+  "AN07": {
+   "floor": 50,
+   "primary_after": 88,
+   "from_step3": 85,
+   "under_floor": false
+  },
+  "AN10": {
+   "floor": 50,
+   "primary_after": 82,
+   "from_step3": 79,
+   "under_floor": false
+  },
+  "AN11": {
+   "floor": 200,
+   "primary_after": 241,
+   "from_step3": 187,
+   "under_floor": false
+  },
+  "H03": {
+   "floor": 200,
+   "primary_after": 233,
+   "from_step3": 212,
+   "under_floor": false
+  },
+  "H07": {
+   "floor": 50,
+   "primary_after": 127,
+   "from_step3": 100,
+   "under_floor": false
+  },
+  "TN04": {
+   "floor": 50,
+   "primary_after": 88,
+   "from_step3": 67,
+   "under_floor": false
+  }
+ }
+}

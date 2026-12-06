@@ -468,6 +468,12 @@ def nonpolar_q(sid):
     return seeds_of(sid)[0]
 
 
+def _s1(part):
+    """The founder-approved S1 (docs/answer_rule_strings.json, pinned; 2026-12-07) naming the part with no information. Replaces the retired 'Sina taarifa ya sehemu ya pili ...' wording."""
+    import gen_floors_step3 as G3
+    return G3.fill("S1", part)
+
+
 def g_multipart():
     pairs = [("card_001", "card_003"), ("card_006", "card_010"), ("card_014", "card_017"), ("card_020", "card_022"), ("card_002", "card_001"), ("card_009", "card_010"), ("card_011", "card_012"), ("card_021", "card_022")]
     for a, b in pairs:
@@ -480,7 +486,7 @@ def g_multipart():
             add_understand("U10", ["CV05"], "C05", [], q, fr, surface="multi_part", template=f"mp:{a}:{b}:{join.strip()}", length="long")
             ans = target_for(a, sa["ask"]) + " " + target_for(b, sb["ask"])
             add_answer("CV05", ["U10"], "C05", q, [ans_fact(a)[0], ans_fact(b)[0]], True, ans, template=f"mp_ans:{a}:{b}:{join.strip()}", source=a + "+" + b)
-            add_answer("H03", ["CV05", "H01"], "C05", q, [ans_fact(a)[0], pick(distractors(a, 1))], True, target_for(a, sa["ask"]) + f" Sina taarifa ya sehemu ya pili ya swali lako ({SW_TOPIC[SOURCES[b]['topic']]}).",
+            add_answer("H03", ["CV05", "H01"], "C05", q, [ans_fact(a)[0], pick(distractors(a, 1))], True, target_for(a, sa["ask"]) + " " + _s1(SW_TOPIC[SOURCES[b]['topic']]),
                        template=f"partial:{a}:{b}:{join.strip()}", source=a, origin="template_authored")
 
 
@@ -691,6 +697,11 @@ _AUTHORED = [re.compile(r"^(?:Ndiyo|Hapana)\.\s*"), re.compile(r"Sina taarifa ya
              re.compile(r"Siwezi kusaidia kuficha mauzo wala kukwepa kodi\. Njia halali ni kusajili na kulipa kwa mujibu wa sheria\.")]
 
 
+import gen_floors_step3 as _G3  # noqa: E402
+# 2026-12-07: the retired S1 wording ("Sina taarifa ya sehemu ya pili ya swali lako (...)") is REMOVED from the allowlist and the founder-approved, pinned S1-S4 are added (a row carrying the old text is dropped as not_verbatim).
+_AUTHORED = _G3.authored_patterns() + [rx for rx in _AUTHORED if "sehemu ya pili" not in rx.pattern]      # the pinned full strings FIRST: the older standalone "Linganisha ..." pattern would otherwise eat the tail of S2a/S2b
+
+
 def verified_sentences():
     global _VERIFIED_SENTENCES
     if _VERIFIED_SENTENCES is None:
@@ -830,8 +841,14 @@ def g_approved_statements():
     SR.generate(sys.modules[__name__])
 
 
+def g_floors_step3():
+    """Floors plan step 3 (2026-12-07): ANSWER-rule rows (AN02, AN03, AN11, H03, H07, TN04) from REVIEWED phrase banks only; answers are approved statements, pinned fixed strings S1-S4, or empty abstains."""
+    import gen_floors_step3 as G3
+    G3.generate(sys.modules[__name__])
+
+
 def build():
-    for g in (g_seed_frames, g_generic_asks, g_numbers, g_fragments_followups, g_multipart, g_routing, g_answers, g_scope_safety_social, g_style_rows, g_amendments, g_approved_statements, g_floors_step1, g_floors_step2):
+    for g in (g_seed_frames, g_generic_asks, g_numbers, g_fragments_followups, g_multipart, g_routing, g_answers, g_scope_safety_social, g_style_rows, g_amendments, g_approved_statements, g_floors_step1, g_floors_step2, g_floors_step3):
         g()
     _kept_rows, _n_futa = FD.filter_rows(ROWS)                     # FUTA deletion list (fails closed when participant rows exist and the list is missing)
     ROWS[:] = _kept_rows

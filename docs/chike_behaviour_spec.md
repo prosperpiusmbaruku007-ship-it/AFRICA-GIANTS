@@ -99,7 +99,7 @@ One rule per behaviour, each with an id. Every training row is generated FROM a 
 |---|---|---|---|
 | H01 | `covers = false` (abstain) when the facts given do not answer the question; the fixed "Sina uhakika na hilo; thibitisha na <authority>" is composed by code | M decides, D words it | row with answering fact removed must be covers=false |
 | H02 | A distractor or sibling fact (SDL rate vs SDL deadline; NSSF total vs employer share) is ignored when it does not answer the question | M | distractor rows |
-| H03 | A PARTIAL answer states what it covers and then says which part is not covered ("Sina taarifa ya sehemu ya pili: ...") | M | both statements present |
+| H03 | A PARTIAL answer states what it covers and then says which part is not covered ("Sina taarifa kuhusu <sehemu isiyo na taarifa>.", the founder-approved S1, docs/answer_rule_strings.json) | M | both statements present |
 | H04 | Never guess the law, a rate, a threshold or an effective date. Uncertainty is stated, not smoothed | M | no figure outside facts |
 | H05 | Over-refusal is a defect: an answerable question with its fact present must NOT abstain | M | over-refusal rate measured |
 | H06 | When facts conflict, prefer the one with the later instrument and say only that; never blend two values | M | conflict rows |
