@@ -1,0 +1,190 @@
+{
+ "_what": "Authored questions, batch 01g (2026-12-06): the four OSHA statements approved by the founder on the 2003 Act text. Eight registers each (formal, everyday, business, rural, mix, typo, fragment, mtaani); every yes/no carries its lead; no figure or 3-word run of the statement is copied. mtaani = Tanzanian street Swahili (oya, mwanangu, mshkaji, bana, mzee); no Kenyan markers.",
+ "osha_registration_threshold_b004": [
+  {
+   "q": "Je, kila mwajiri analazimika kusajili eneo lake la kazi OSHA?",
+   "reg": "formal",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "duka langu dogo lina watu wawili tu, bado nasajili OSHA?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "Saluni ndogo inatakiwa kujisajili OSHA au ni kwa viwanda tu?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "mimi nina shamba na vibarua watatu, nahitaji kujisajili OSHA?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "do I need to register my small workshop with OSHA even with 3 staff?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "nina watu 3 tu kazini nisajili osha au mpaka niwe na wengi",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "usajili wa OSHA kwa biashara ndogo",
+   "reg": "fragment",
+   "ask": "H"
+  },
+  {
+   "q": "oya mwanangu, OSHA wanataka nisajili hata kama nina vijana wawili tu?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Ndiyo."
+  }
+ ],
+ "osha_vs_wcf_roles": [
+  {
+   "q": "OSHA na WCF zinatofautianaje katika majukumu yake?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "mfanyakazi akiumia kazini, nani analipa fidia, OSHA au WCF?",
+   "reg": "everyday",
+   "ask": "W"
+  },
+  {
+   "q": "Nikisajili OSHA tayari, bado nahitaji kusajili WCF pia?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Ndiyo.",
+   "pick": 1
+  },
+  {
+   "q": "OSHA wanalipa fidia mtu akijeruhiwa kazini?",
+   "reg": "rural",
+   "ask": "W",
+   "lead": "Hapana."
+  },
+  {
+   "q": "who pays compensation for a workplace injury, OSHA or WCF?",
+   "reg": "mix",
+   "ask": "W"
+  },
+  {
+   "q": "osha na wcf ni kitu kimoja au tofauti",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "OSHA au WCF",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "mshkaji, OSHA na WCF si ni sawa tu?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana.",
+   "pick": 1
+  }
+ ],
+ "small_headcount_still_register": [
+  {
+   "q": "Je, mwajiri mwenye idadi ndogo ya wafanyakazi bado anapaswa kujisajili OSHA na WCF?",
+   "reg": "formal",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "kama nina msaidizi mmoja tu, bado nasajili OSHA?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "Saluni yangu ina vibarua wawili. WCF inaanza lini kunihusu?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "mimi nimeajiri mtu mmoja tu shambani, bado nahitaji kujisajili OSHA?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "I have only 2 staff, do I still need to register with OSHA and WCF?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "nina watu 2 tu kazini nisajili osha au sio lazima",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "wafanyakazi wachache usajili OSHA WCF",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "bana, nina vijana wawili tu, bado ni lazima kusajili OSHA?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Ndiyo."
+  }
+ ],
+ "OSHA_safety_officer_threshold": [
+  {
+   "q": "Je, mwajiri analazimika kuajiri afisa wa usalama kazini?",
+   "reg": "formal",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "ni lazima nimwajiri mtu wa usalama kwa kuwa nina wafanyakazi wengi?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Wafanyakazi wakifika idadi gani ndipo naanza kuteua mtu wa usalama?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "Ni wakati gani naanza kuunda kamati kuhusu usalama kazini?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "do I have to hire a safety officer if I have 25 employees?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mwakilishi wa usalam ni lazima kwa kila kiwanda au duka",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "afisa usalama kazini",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "mzee, nikiwa na vijana kama 30, lazima niajiri afisa wa usalama?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Hapana."
+  }
+ ]
+}

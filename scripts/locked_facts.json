@@ -1130,9 +1130,10 @@
       "osha.*wafanyakazi 10 au zaidi",
       "biashara zenye wafanyakazi chini ya 10.*osha"
     ],
-    "primary_source": "osha.go.tz",
-    "verified_date": "2026-06-12",
-    "verified_as_at": "unknown"
+    "primary_source": "Occupational Safety and Health Act No.5 of 2003 s.2(1), s.16, s.18 (advisor read 2026-12-06); osha.go.tz FAQ Q10",
+    "verified_date": "2026-12-06",
+    "verified_as_at": "unknown",
+    "verified_by": "R28 2026-12-06 (founder's instruction on the advisor's read): Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.2(1) the Act applies to factories and all other workplaces unless the Minister exempts them; s.16 owners/occupiers must register, anyone starting to use premises as a factory or workplace shall apply for registration; s.18 existing occupiers had six months at commencement. No employee-count threshold appears. CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown')."
   },
   "dse_25_rate_three_years_only": {
     "fact": "DSE 25% CIT rate applies for THREE YEARS ONLY from listing date",
@@ -1390,7 +1391,7 @@
       "wcf[^.?!]{0,30}(2|wawili) employees"
     ],
     "primary_source": "osha.go.tz FAQ (OSHA does not compensate; refer to WCF) item 17; osha.go.tz services (s.16 OSH Act 2003); wcf.go.tz",
-    "verified_by": "osha.go.tz/frequent-asked-questions (eng) item 17 directs injured workers to WCF; OSH Act No.5/2003 s.16; Workers Compensation Act Cap 263; cross-ref wcf_threshold_no_minimum + wcf_paid_to_fund_not_tra",
+    "verified_by": "osha.go.tz/frequent-asked-questions (eng) item 17 directs injured workers to WCF; OSH Act No.5/2003 s.16; Workers Compensation Act Cap 263; cross-ref wcf_threshold_no_minimum + wcf_paid_to_fund_not_tra; R28 2026-12-06 advisor read of Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.16 registration, s.17(3) compliance licence every twelve months. CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown').",
     "verified_date": "2026-07-27",
     "status": "CONFIRMED",
     "verified_as_at": "unknown"
@@ -1403,7 +1404,7 @@
       "unatakiwa kuwa na wafanyakazi wawili ili kusajiliwa"
     ],
     "primary_source": "osha.go.tz (all workplaces, s.16 OSH Act 2003); wcf.go.tz (from first employee); cross-ref osha_vs_wcf_roles + wcf_threshold_no_minimum",
-    "verified_by": "retrieval-targeted companion for the small-headcount registration phrasing; does NOT restate company-incorporation minimums (minimum_shareholders — different topic) nor the WCF levy threshold (wcf_threshold_no_minimum)",
+    "verified_by": "R28 2026-12-06 (founder's instruction on the advisor's read): Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.2(1) all workplaces, s.16 registration, no employee-count threshold; WCF from the first employee per wcf_threshold_no_minimum. Does NOT restate company-incorporation minimums (minimum_shareholders, a different topic). CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown').",
     "verified_date": "2026-07-27",
     "status": "CONFIRMED",
     "verified_as_at": "unknown"
@@ -1601,20 +1602,25 @@
     "verified_as_at": "unknown"
   },
   "osha_licence_renewal_frequency": {
-    "fact": "OSHA workplace compliance certificate (cheti cha usajilishaji) renewal frequency is not explicitly stated on osha.go.tz. The OHS Act 2003 requires employers to maintain workplace registration. In practice OSHA conducts annual risk assessments and inspections. Training pairs must direct employers to osha.go.tz to confirm current renewal period rather than stating a specific interval.",
-    "correct_value": "Renewal period — verify at osha.go.tz or contact +255-22-2760548",
+    "fact": "OSHA compliance licence is issued every twelve months (Occupational Safety and Health Act No.5 of 2003 s.17(3)): an employer renews it every year. Operating without a registration certificate or a compliance licence is an offence (s.17(5)).",
+    "correct_value": "Compliance licence issued every 12 months (OSH Act 2003 s.17(3)); renew every year",
     "wrong_patterns": [
       "cheti cha osha kinaisha baada ya miaka 5",
       "osha certificate valid for 5 years",
       "osha certificate never needs renewal",
       "cheti cha osha hakihitaji kuhuishwa",
-      "osha licence renew every 3 years"
+      "osha licence renew every 3 years",
+      "muda wa uhuishaji haujatajwa",
+      "renewal frequency is not (explicitly )?stated",
+      "leseni ya osha.{0,30}miaka (2|3|5)",
+      "osha licence.{0,30}(2|3|5) years"
     ],
-    "primary_source": "https://www.osha.go.tz",
-    "verified_date": "2026-06-19",
-    "status": "HEDGE — renewal period not confirmed from primary source; direct to osha.go.tz",
-    "training_instruction": "Do not state a specific renewal interval. Use: 'thibitisha muda wa uhuishaji na OSHA (osha.go.tz)' or direct to osha.go.tz.",
-    "verified_as_at": "unknown"
+    "primary_source": "Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf) s.17(3)",
+    "verified_date": "2026-12-06",
+    "status": "CONFIRMED against the 2003 Act text (advisor read 2026-12-06); 2017 amendment NOT yet checked",
+    "verified_as_at": "unknown",
+    "verified_by": "R37 2026-12-06 (founder's instruction on the advisor's read): Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.17(3) the compliance licence is issued every twelve months. CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown').",
+    "correction_note": "2026-12-06: the previous fact was a HEDGE ('renewal frequency is not explicitly stated, direct to osha.go.tz') written when the Act could not be read; the Act text states it (s.17(3), every twelve months). The hedge answered 'unknown' to a question the law answers; ext_71's gold ('GENUINE HEDGE') is stale and is recorded in a sidecar, not edited."
   },
   "nssf_employer_registration_deadline": {
     "fact": "Every contributing employer must register with NSSF WITHIN ONE MONTH of becoming a contributing employer. NSSF Act Cap.50 R.E.2023 s.11(1): \"every contributing employer shall, unless such employer has been registered under the existing Fund, within one month, register under this section in the prescribed manner.\" s.11(2) fixes when that month starts: \"The period of one month mentioned in subsection (1) shall, in every case, begin upon the commencement of this Act or the date when the person concerned becomes a contributing employer.\" So the clock runs from the date the employer becomes a contributing employer, not from registration of the business.",
@@ -1670,7 +1676,7 @@
     "fact": "Occupational Health and Safety Act Cap.297 s.11(1) requires an employer with MORE THAN 20 EMPLOYEES to designate a 'health and safety representative' -- an existing employee given this role, NOT a professionally hired/dedicated 'safety officer'. Ratios for how many representatives: 1 per 100 employees in shops/offices, 1 per 50 in a factory/other workplace (s.11(4)). An OSHA inspector may also COMPEL designation even at 4 or fewer employees (s.11(5)). A safety committee (s.13) is required once 2+ representatives exist. Do NOT phrase this as 'must hire a safety officer above N employees' -- it is a representative/committee scheme built from existing staff, triggered at >20 employees as the general rule, with inspector discretion below that.",
     "correct_value": ">20 employees triggers mandatory designation of a health-and-safety REPRESENTATIVE (not a hired officer) -- Cap.297 s.11(1); inspector may compel designation even below that (s.11(5))",
     "primary_source": "Occupational Health and Safety Act, Cap.297 R.E.2023, s.11",
-    "verified_by": "Direct read of Cap.297 s.11 primary text, 2026-09-01.",
+    "verified_by": "Direct read of Cap.297 s.11 primary text, 2026-09-01. R28 2026-12-06 advisor read of Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.11(1) an employer with more than 20 employees designates health and safety representatives; s.11(4) shops/offices at least 1 per 100, factories at least 1 per 50 (or part thereof); s.13(4) a committee where 2 or more representatives are designated. The s.11(5) inspector power was not re-read. CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown').",
     "verified_date": "2026-09-01",
     "status": "CORRECTED 2026-09-01 (Tier 3) -- un-hedged, with mechanism stated explicitly, not a bare number",
     "correction_note": "Prior fact was a blanket hedge ('not confirmed, do not state a specific number, direct to osha.go.tz') because earlier passes could not find a threshold. Tier 3 re-verification read Cap.297 s.11 directly and found a real, specific threshold. Per explicit instruction: replacing a hedge with a bare number is itself the direction that ships a wrong answer if the mechanism differs from what a bare number implies -- so this correction states the MECHANISM (designated existing-employee representative, ratio-based, inspector-compellable below the general threshold) rather than only the number 20, to avoid the fact being read as 'must hire a dedicated safety officer above 20 staff', which it does not say.",

@@ -57,6 +57,11 @@ def test_repairs_reach_the_stage_they_were_made_in_and_the_quarantined_row_is_go
     rec = _record()
     shas = sorted({e["new_sha256"] for e in rec["edited"] if _stage_of(e["file"]) == stage})
     assert shas, stage
+    # 2026-12-06: two repaired rows later asserted "46 sub-sectors" (the Order states no such count) and were quarantined with their claim (datasets/tier1a/rejected/stale_figures_quarantine_2026_12_06.jsonl);
+    # a repair that was later quarantined for ANOTHER defect is not a reach failure, so its answer sha is subtracted (and only those: the set is read from the record, not listed here).
+    qf = os.path.join(REPO, "datasets", "tier1a", "rejected", "stale_figures_quarantine_2026_12_06.jsonl")
+    later = {_sha(o["row"].get("answer_sw") or o["row"].get("output") or "") for o in (json.loads(l) for l in io.open(qf, encoding="utf-8") if l.strip())} if os.path.exists(qf) else set()
+    shas = [x for x in shas if x not in later]
     quarantined = [json.loads(l)["row"].get("question_sw") or json.loads(l)["row"].get("instruction") for l in io.open(QUAR, encoding="utf-8") if l.strip()]
     missing, still = reach(_answers(stage), shas, quarantined)
     assert missing == [] and still == [], (stage, missing, still)

@@ -1,0 +1,30 @@
+{
+  "measured": "2026-12-06",
+  "rows_removed": 51,
+  "per_claim_rows": {
+    "GN487A_NO_TRANSITION": 2,
+    "GN605A_46_SUBSECTORS": 24,
+    "WORK_PERMIT_CLASS_D_EXISTS": 4,
+    "WCF_THRESHOLD_DEPENDS_ON_SECTOR": 2,
+    "VAT_LATE_REGISTRATION_PENALTY_OLD": 17,
+    "VAT_WITHHOLDING_REMITTANCE_ON_THE_20TH": 2
+  },
+  "per_file": {
+    "datasets/qwen17/train.jsonl": 7,
+    "datasets/qwen17/valid.jsonl": 2,
+    "datasets/tier1a/cleaned_pairs/batch_001_cleaned.jsonl": 1,
+    "datasets/tier1a/cleaned_pairs/batch_002_cleaned.jsonl": 2,
+    "datasets/tier1a/cleaned_pairs/batch_002a_cleaned.jsonl": 2,
+    "datasets/tier1a/cleaned_pairs/batch_004_cleaned.jsonl": 2,
+    "datasets/tier1a/cleaned_pairs/batch_005_cleaned.jsonl": 2,
+    "datasets/tier1a/cleaned_pairs/batch_006_cleaned.jsonl": 1,
+    "datasets/tier1a/sft/train_sft.jsonl": 18,
+    "datasets/tier1a/sft/val_sft.jsonl": 3,
+    "datasets/tier1a/sft_shaped_pairs/cleaned_pairs_batch_009.jsonl": 2,
+    "datasets/tier1a/sft_shaped_pairs/cleaned_pairs_batch_010.jsonl": 3,
+    "datasets/tier1a/sft_shaped_pairs/cleaned_pairs_batch_012.jsonl": 1,
+    "datasets/tier1a/sft_shaped_pairs/cleaned_pairs_batch_014.jsonl": 3,
+    "datasets/tier1a/sft_shaped_pairs/cleaned_pairs_batch_015.jsonl": 2
+  },
+  "quarantine_file": "datasets/tier1a/rejected/stale_figures_quarantine_2026_12_06.jsonl"
+}

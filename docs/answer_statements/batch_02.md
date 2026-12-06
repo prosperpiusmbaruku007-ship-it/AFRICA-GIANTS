@@ -1,4 +1,4 @@
-# Answer statements, batch 02 (42 facts; 29 approved by the founder)
+# Answer statements, batch 02 (42 facts; 32 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -68,25 +68,21 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** the portal address is not carried (an authority is appended by code); 'not TRA' is a rebuttal and is not carried
 - **Checks:** OK
 
-### 9. `osha_vs_wcf_roles` (osha) — **not approved**
+### 9. `osha_vs_wcf_roles` (osha) — **APPROVED**
 
 - **Fact (served index row):** OSHA na WCF ni taasisi mbili tofauti. OSHA husajili mahali pa kazi (Sheria ya OSHA Na.5 ya 2003), hukagua, na hutoa leseni ya utii kila mwaka — OSHA HAILIPI fidia ya ajali. Fidia ya ajali na magonjwa ya kazini hulipwa na WCF (mwajiri huchangia 0.5% ya mishahara). Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika. WCF huanza tangu mfanyakazi wa kwanza — HAKUNA kizingiti cha wafanyakazi wawili.
 - **Swahili statement:** OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.
 - **Source:** osha.go.tz FAQ (OSHA does not compensate; refer to WCF) item 17; osha.go.tz services (s.16 OSH Act 2003); wcf.go.tz | status: CONFIRMED | verified_by: yes
-- **Note:** from the Swahili index row; the Act number is not carried
+- **Note:** APPROVED by the founder 2026-12-06 on the Act text. Source: OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) is NOT yet checked. s.2(1), s.16, s.17(3), s.11(1),(4), s.13(4) as stated in the fact.
 - **Checks:** figure not near the front
 
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
-
-### 10. `small_headcount_still_register` (osha) — **not approved**
+### 10. `small_headcount_still_register` (osha) — **APPROVED**
 
 - **Fact (served index row):** Nina wafanyakazi wawili tu (au mmoja) dukani — je bado najisajili mahali fulani? Ndiyo. OSHA husajili maeneo YOTE ya kazi bila kikomo cha idadi ya wafanyakazi, na WCF huanza tangu mfanyakazi wa kwanza. Idadi ndogo ya wafanyakazi HAIONDOI wajibu wa kujisajili OSHA na WCF (mfuko wa fidia).
 - **Swahili statement:** Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.
 - **Source:** osha.go.tz (all workplaces, s.16 OSH Act 2003); wcf.go.tz (from first employee); cross-ref osha_vs_wcf_roles + wcf_threshold_no_minimum | status: CONFIRMED | verified_by: yes
-- **Note:** from the Swahili index row
+- **Note:** APPROVED by the founder 2026-12-06 on the Act text. Source: OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) is NOT yet checked. s.2(1), s.16, s.17(3), s.11(1),(4), s.13(4) as stated in the fact.
 - **Checks:** OK
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 11. `vat_threshold_200m_july2024_increase` (vat) — **APPROVED**
 
@@ -135,7 +131,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Fact (served index row):** OSHA penalties: Failure to register or obtain OSHA compliance licence: fine TZS 1,000,000 to TZS 5,000,000 OR imprisonment up to 12 months OR both. Continuing offence: additional TZS 100,000 per day. Source: OHS Act No. 5 of 2003.
 - **Swahili statement:** Kutosajili mahali pa kazi au kutopata leseni ya utii ya OSHA: faini ya TZS 1,000,000 hadi TZS 5,000,000 AU kifungo hadi miezi 12 AU vyote viwili; kosa linaloendelea ni TZS 100,000 kwa siku.
 - **Source:** OHS Act No. 5 of 2003, TanzLII (tanzlii.org) | status: LOCKED | verified_by: NO
-- **Note:** the Act number is not carried
+- **Note:** HELD (founder 2026-12-06): the figures are the 2003 s.17(5) text (advisor read); do NOT approve until the 2017 amendment is checked for s.17(5) and s.11. OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) is NOT yet checked
 - **Checks:** OK
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
@@ -192,10 +188,10 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 23. `osha_licence_renewal_frequency` (osha) — **not approved**
 
-- **Fact (served index row):** osha licence renewal frequency: OSHA workplace compliance certificate (cheti cha usajilishaji) renewal frequency is not explicitly stated on osha.go.tz. The OHS Act 2003 requires employers to maintain workplace registration. In practice OSHA conducts annual risk assessments and inspections. Training pairs must direct employers to osha.go.tz to confirm current renewal period rather than stating a specific interval.
-- **Swahili statement:** Mara ya kuhuisha cheti cha usajili wa mahali pa kazi cha OSHA haijatajwa wazi; OSHA hufanya tathmini ya hatari na ukaguzi kila mwaka.
-- **Source:** https://www.osha.go.tz | status: HEDGE — renewal period not confirmed fro | verified_by: NO
-- **Note:** a HEDGE fact by design
+- **Fact (served index row):** Leseni ya OSHA inahuishwa baada ya muda gani? Leseni ya utii ya OSHA hutolewa kila baada ya miezi 12, kwa hiyo mwajiri anaihuisha kila mwaka (Sheria ya Afya na Usalama Mahali pa Kazi). Kuendesha mahali pa kazi bila cheti cha usajili au leseni ya utii ni kosa.
+- **Swahili statement:** Leseni ya utii ya OSHA hutolewa kila baada ya miezi 12, kwa hiyo mwajiri anaihuisha kila mwaka.
+- **Source:** Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf) s.17(3) | status: CONFIRMED against the 2003 Act text (adv | verified_by: yes
+- **Note:** REWRITTEN 2026-12-06 (founder: #23 was wrong as drafted, 'renewal not stated'): Act s.17(3), the compliance licence is issued every twelve months. Fact fixed (R37). Resent for approval. OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) is NOT yet checked
 - **Checks:** OK
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
@@ -224,15 +220,13 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** from the Swahili index row
 - **Checks:** OK
 
-### 27. `OSHA_safety_officer_threshold` (osha) — **not approved**
+### 27. `OSHA_safety_officer_threshold` (osha) — **APPROVED**
 
 - **Fact (served index row):** Afisa wa usalama kazini: HAPANA, mwajiri halazimiki kumwajiri afisa maalum. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao -- ni kuteua, si kuajiri mtu mpya. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi. (NOT a professionally hired/dedicated 'safety officer'.)
 - **Swahili statement:** Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao; kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi.
 - **Source:** Occupational Health and Safety Act, Cap.297 R.E.2023, s.11 | status: CORRECTED 2026-09-01 (Tier 3) -- un-hedg | verified_by: yes
-- **Note:** from the Swahili index row; CLAUDE.md flags this fact as a sibling candidate for re-sourcing (the gold key eval_186 disagrees): R28 before approval
+- **Note:** APPROVED by the founder 2026-12-06 on the Act text. Source: OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) is NOT yet checked. s.2(1), s.16, s.17(3), s.11(1),(4), s.13(4) as stated in the fact.
 - **Checks:** OK
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 28. `BRELA_COSOTA_split` (trademarks_ip) — **APPROVED**
 
@@ -364,4 +358,4 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** Part and section numbers are not carried (R44); the fact exists to disambiguate the Part number
 - **Checks:** OK
 
-*Mechanical checks failing: 3 of 42. Approved: 29 of 42.*
+*Mechanical checks failing: 3 of 42. Approved: 32 of 42.*

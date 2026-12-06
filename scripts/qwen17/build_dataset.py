@@ -21,6 +21,7 @@ sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # NOTE (R40): no import-time environment change. The builder uses SYSTEM_V2 / SCHEMA_V2 / build_messages_adapter directly, none of which read the flag.
+import stale_figure_claims as SFC  # noqa: E402  (scripts/ is on sys.path above)
 import lexicon as L  # noqa: E402
 import topics as T  # noqa: E402
 from chike.core_v2 import cards as CARDS, checker, frame as F, phrase as PH, validate as V  # noqa: E402
@@ -717,6 +718,8 @@ def slot_numbers_ok(question, fr):
 def check_row(r):
     """-> list of failure names (empty = keep)."""
     f = []
+    if SFC.claims_in(json.dumps(r["messages"], ensure_ascii=False)):
+        f.append("quarantined_claim")                                         # a claim moved to datasets/tier1a/rejected/stale_figures_quarantine_2026_12_06.jsonl may never be rebuilt (stale served index, old text)
     last = r["messages"][-1]["content"]
     q = r["question"]
     if re.search(r"\b[a-z][A-Z]{2,}\b", q):

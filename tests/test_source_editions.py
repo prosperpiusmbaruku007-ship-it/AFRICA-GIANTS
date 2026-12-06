@@ -274,7 +274,8 @@ def test_undeclared_sources_are_COUNTED_so_the_gap_cannot_go_quiet():
     # 90 -> 92 on 2026-11-24: the two cached TRA SDL captures (tra_sdl_page_{en,sw}_2026_11_23.html), declared, so the UNDECLARED count did not move
     # 92 -> 93 on 2026-11-24b: the DATED wcf.go.tz contribution-page capture (wcf_contribution_2026_11_24.html), declared, so the UNDECLARED count did not move
     # 97 -> 98 on 2026-12-05: the DATED live BRELA fee-page capture (brela_ada_kampuni_20261205T193934Z.html), declared, so the UNDECLARED count did not move
-    assert man["counts"]["files"] == 98, (
+    # 98 -> 99 on 2026-12-06: Finance Act 2017 (labour/finance_act_2017_trab.pdf), cached WITH its edition read from the cover page (OSH Act s.17 amendment), declared, so `undeclared` did not grow
+    assert man["counts"]["files"] == 99, (
         f"the source tree changed size ({man['counts']['files']} files) -- rebuild the manifest "
         f"and re-derive this number rather than editing it")
     assert undeclared <= 52, (

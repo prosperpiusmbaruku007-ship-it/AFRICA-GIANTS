@@ -457,7 +457,7 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
     assert report["content_matches"] is False, report
     assert report["content_build_error"] is None, report
     for _d in ("kaggle/rag_facts_text.json", "chike-inference/rag_facts_text.json"):
-        assert [r["index"] for r in report["diverging"][_d]["rows"]] == [62, 73, 75, 80], (_d, report["diverging"][_d]["reason"])
+        assert [r["index"] for r in report["diverging"][_d]["rows"]] == [62, 73, 75, 80, 83], (_d, report["diverging"][_d]["reason"])
     for _d in ("kaggle", "chike-inference"):
         with open(os.path.join(REPO, _d, "rag_facts_text.json"), encoding="utf-8") as _fh:
             _srv = json.load(_fh)
@@ -539,7 +539,7 @@ def test_content_limb_passes_on_the_real_built_texts():
     assert ok is False, f"the real builder's output now matches the served index: the row-80 regen has landed. Flip back to `ok is True`: {rep}"
     assert rep["content_matches"] is False
     assert len(REAL_TEXTS) == 224 and len(SERVED_TEXTS) == 224
-    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == [62, 73, 75, 80]
+    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == [62, 73, 75, 80, 83]
     assert "TZS 200,000" in SERVED_TEXTS[62] and "s.103(1)(a)" in REAL_TEXTS[62] and "TZS 200,000" not in REAL_TEXTS[62]
     assert "sekta ndogo 46" in SERVED_TEXTS[73] and "sekta ndogo" not in REAL_TEXTS[73] and "Hotel bars/restaurants" in SERVED_TEXTS[75] and "one- and two-star hotels and lodgings" in REAL_TEXTS[75]
     assert "within 10 days after the end of each tax period" in REAL_TEXTS[80] and "remitting the withheld amount" in SERVED_TEXTS[80]

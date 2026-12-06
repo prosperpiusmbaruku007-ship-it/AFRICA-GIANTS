@@ -547,6 +547,11 @@ CONCISE_BILINGUAL_FACTS = {
         'kuwasilisha ritani ya mwaka: faini ni TZS 70,000 kwa kila mwezi au sehemu ya '
         'mwezi (kampuni za ndani hulipa TZS 2,500 kwa mwezi).',
 
+    # 2026-12-06 (R37): the HEDGE ('renewal frequency not stated') was wrong -- the Act (OSH Act No.5 of 2003 s.17(3), read by the advisor) says the compliance licence is issued every twelve months.
+    # Swahili-first, asker's words first (R15), no section number in the served text (R44). The 2017 amendment is not yet checked; see the fact's verified_by.
+    'osha_licence_renewal_frequency':
+        'Leseni ya OSHA inahuishwa baada ya muda gani? Leseni ya utii ya OSHA hutolewa kila baada ya miezi 12, kwa hiyo mwajiri anaihuisha kila mwaka (Sheria ya Afya na Usalama Mahali pa Kazi). Kuendesha mahali pa kazi bila cheti cha usajili au leseni ya utii ni kosa.',
+
     'osha_registration_threshold_b004':
         'OSHA Tanzania: kila mwajiri lazima asajili mahali pa kazi na OSHA. Sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.',
 

@@ -1,4 +1,4 @@
-# Answer statements, batch 01 (41 facts; 40 approved by the founder)
+# Answer statements, batch 01 (41 facts; 41 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -224,7 +224,7 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Swahili statement:** Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 hadi 760,000: TZS 20,000 na asilimia 20 ya kiasi kinachozidi TZS 520,000; TZS 760,001 hadi 1,000,000: TZS 68,000 na asilimia 25 ya kiasi kinachozidi TZS 760,000; zaidi ya TZS 1,000,000: TZS 128,000 na asilimia 30 ya kiasi kinachozidi TZS 1,000,000.
 - **Source:** Income Tax Act Cap.332 R.E.2023, First Schedule (made under s.4(6)), paragraph 1(1) -- resident individual tax rates, stated in the Act as ANNUAL bands (last amended by Finance Act 2023 s.31) | status: CONFIRMED | verified_by: yes
 - **Note:** approved card_004 text VERBATIM (founder, 2026-12-06)
-- **Checks:** UNTRACED FIGURES 2021; long (446 chars)
+- **Checks:** long (446 chars)
 
 ### 29. `paye_nonresident_flat_rate` (paye) — **APPROVED**
 
@@ -274,15 +274,13 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** R2 stricter-deadline rule: 'siku 7' (Act) over 'siku 7 za kazi' (Regulation) for the employer's report; the fact has no status field (R29)
 - **Checks:** OK
 
-### 35. `osha_registration_threshold_b004` (osha) — **not approved**
+### 35. `osha_registration_threshold_b004` (osha) — **APPROVED**
 
 - **Fact (served index row):** OSHA Tanzania: kila mwajiri lazima asajili mahali pa kazi na OSHA. Sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.
 - **Swahili statement:** Kila mwajiri anasajili mahali pa kazi na OSHA; sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.
-- **Source:** osha.go.tz | status: None | verified_by: NO
-- **Note:** R28 2026-12-06 (PORTAL tier): osha.go.tz FAQ Q10 (cached page) answers a three-worker workplace: 'Sheria inasema kila eneo la kazi linatakiwa kusajiliwa na OSHA'. The OSHA Act text itself was not read (the Act PDF could not be fetched: an error page of 7.6 KB), so the locked fact's verified_by stays empty until it is
+- **Source:** Occupational Safety and Health Act No.5 of 2003 s.2(1), s.16, s.18 (advisor read 2026-12-06); osha.go.tz FAQ Q10 | status: None | verified_by: yes
+- **Note:** APPROVED by the founder 2026-12-06 on the Act text. Source: OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) is NOT yet checked. s.2(1), s.16, s.17(3), s.11(1),(4), s.13(4) as stated in the fact.
 - **Checks:** OK
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 36. `dse_25_rate_three_years_only` (income_tax) — **APPROVED**
 
@@ -332,4 +330,4 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** the fact's earlier 20th-of-month rule is NOT carried (history)
 - **Checks:** OK
 
-*Mechanical checks failing: 6 of 41. Approved: 40 of 41.*
+*Mechanical checks failing: 6 of 41. Approved: 41 of 41.*

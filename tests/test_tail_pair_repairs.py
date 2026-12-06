@@ -67,6 +67,11 @@ def _quarantined_questions():
 def test_repairs_reach_every_stage_and_the_quarantined_pair_is_gone(stage):
     shas = _final_shas()
     assert len(shas) == 13, len(shas)
+    # 2026-12-06: a repaired answer later quarantined for ANOTHER defect (it asserted "46 sub-sectors"; record stale_figures_quarantine_2026_12_06.jsonl) is not a reach failure; read from the record, not listed.
+    qf = os.path.join(REPO, "datasets", "tier1a", "rejected", "stale_figures_quarantine_2026_12_06.jsonl")
+    import hashlib as _h
+    later = {_h.sha256(((o["row"].get("answer_sw") or o["row"].get("output") or "")).encode("utf-8")).hexdigest()[:16] for o in (json.loads(l) for l in io.open(qf, encoding="utf-8") if l.strip())} if os.path.exists(qf) else set()
+    shas = [x for x in shas if x not in later]
     missing, still = reach(_answers(STAGES[stage]), shas, _quarantined_questions())
     assert missing == [], f"{stage}: repaired answers not found: {missing}"
     assert still == [], f"{stage}: quarantined question still present: {still}"

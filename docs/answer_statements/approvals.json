@@ -240,6 +240,13 @@
    "date": "2026-12-05",
    "number": 31,
    "text_sha256": "5981aae3a0f599966df9517cb17a795d040a7f6ec450ec6ccfdb2ae33d2d52ad"
+  },
+  "osha_registration_threshold_b004": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 35,
+   "text_sha256": "98271afe6a39486c9de29abc669a2436db029e034382f54cd1111d10796d49bd",
+   "source": "OSH Act No.5 of 2003 text (advisor read 2026-12-06); 2017 amendment (Cap.297) not yet checked"
   }
  },
  "02": {
@@ -416,6 +423,27 @@
    "date": "2026-12-06",
    "number": 20,
    "text_sha256": "ae41e2c6edfa8685b9eb753adbe93c0a1e274271c158e43ab28934b88aa267ee"
+  },
+  "osha_vs_wcf_roles": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 9,
+   "text_sha256": "902014a347e3a4650ea7427f907304ba917a58e94bc313d11d9ddea4991d0e74",
+   "source": "OSH Act No.5 of 2003 text (advisor read 2026-12-06); 2017 amendment (Cap.297) not yet checked"
+  },
+  "small_headcount_still_register": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 10,
+   "text_sha256": "38ee77876aa952c026f65c8e12b975b05e00a01474dc813e18052e0b1ac3bba2",
+   "source": "OSH Act No.5 of 2003 text (advisor read 2026-12-06); 2017 amendment (Cap.297) not yet checked"
+  },
+  "OSHA_safety_officer_threshold": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 27,
+   "text_sha256": "7c97ff91ba94baad179ed219bf0cf4f5cdab9c6c503622449744e388df8dc42b",
+   "source": "OSH Act No.5 of 2003 text (advisor read 2026-12-06); 2017 amendment (Cap.297) not yet checked"
   }
  }
 }
