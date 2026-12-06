@@ -129,6 +129,22 @@ BATCH_03 = {
     "gn605a_effective_date": ("Amri ya GN 605A ya kima cha chini cha mshahara kwa sekta binafsi ilianza kutumika tarehe 1 Januari 2026.", "APPROVED by the founder 2026-12-06 (batch 3)."),
 }
 
+# BATCH 04 (drafted 2026-12-06, NOT approved, for the advisor). Eleven facts chosen because their sources were verified recently AND the sections they rest on are not amended by Finance Act 2025 or 2026 (R28, read from the cached official PDFs, editions asserted): ITA ss.7, 104, 109; TAA ss.22 (FA2026 s.72 applied), 43; VAT Act ss.87-88; VETA s.14; the WCF items rest on GN 185/2016 and the WCF contribution page (no Finance Act touches them). Left out on purpose: VAT credit-sale timing (VAT s.70 amended by FA2025) and passenger-vehicle input VAT (s.72 amended by FA2025), individual return (ITA s.117 amended by FA2025, s.118 by FA2026), director-fee WHT (ITA First Schedule: read incomplete), ELRA items (not yet read against the Labour Laws (Amendments) Act 4 of 2025).
+BATCH_04 = {
+    "paye_remittance_deadline": ("Mwajiri analipa PAYE aliyokata kwa TRA ndani ya siku 7 baada ya mwisho wa kila mwezi, yaani ifikapo tarehe 7 ya mwezi unaofuata.", "ITA s.109(1) read with s.104; FA2025/FA2026 do not amend either."),
+    "paye_base_employment_income": ("PAYE inakatwa kwenye mapato yote ya ajira: mshahara, bonasi, kamisheni, posho za safari, malazi na burudani, na faida zisizo za fedha zilizokokotolewa kisheria, si mshahara wa msingi pekee. Posho inayorudisha gharama tu haihesabiwi.", "ITA s.7(2)-(3), s.104(1); not amended by FA2025/FA2026."),
+    "sdl_base_includes_allowances": ("Msingi wa SDL ni jumla ya mishahara ghafi ya mwezi ya wafanyakazi wote, ikijumuisha posho zote (safari, malazi, burudani), bonasi na kamisheni.", "VETA Act s.14(2)-(3); FA2026 amends VETA s.19 only."),
+    "sdl_deemed_month_of_payment": ("SDL inahesabiwa kwa mwezi ambao malipo yamelipwa, hata kama ni ya kazi ya mwezi mwingine; SDL ya Januari ni ya malipo yaliyolipwa Januari.", "VETA Act s.14(2)-(3); as above."),
+    "tin_apply_deadline": ("TIN inaombwa kwa TRA ndani ya siku 15 tangu mtu aanze ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi, akiwa na ushahidi wa utambulisho.", "TAA s.22(1) as substituted by Finance Act 2026 s.72, in operation 1 July 2026 (already read 2026-12-04)."),
+    "record_keeping_period": ("Rekodi za biashara zihifadhiwe kwa miaka 5 tangu tarehe husika, ndani ya Tanzania: kodi ya mapato ni mwisho wa mwaka wa mapato, VAT ni mwisho wa kipindi cha kodi. Muda ni mrefu zaidi ikiwa kuna pingamizi, ukaguzi au ombi la marejesho.", "TAA s.43(1),(3),(4),(6); FA2025 amends TAA ss.11,23,42,54,62,63,75,90 and FA2026 ss.22,54,62,67,73,90,95: not s.43."),
+    "vat_refund_deadline": ("Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi, au baada ya malipo ya ziada kufanywa. Kamishna ana siku 90 kutoa uamuzi kwa maandishi.", "VAT Act s.87(1), s.88; FA2025 amends VAT ss.2,5,29,46,51,56,57,70,71,72 and FA2026 ss.5,6,11,51,71: not ss.87-88."),
+    "wcf_new_employer_registration": ("Mwajiri mpya anajisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa Fomu WCR-1.", "GN 185/2016 reg.9(1); a Regulation, no Finance Act amends it."),
+    "wcf_accident_reporting_deadline": ("Mwajiri anaijulisha WCF kuhusu ajali ndani ya siku 7 tangu apokee taarifa ya ajali au ajue kuwa imetokea; mfanyakazi anamjulisha mwajiri ndani ya siku 2 za kazi.", "Stricter deadline rule: Act s.34(1) says seven days, GN 185/2016 reg.15 says seven working days; the statement uses siku 7 (CLAUDE.md R2 amendment 2026-12-04)."),
+    "wcf_contribution_base": ("WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi, yanayojumuisha mshahara wa msingi na posho zisizobadilika zinazolipwa kila mwezi pamoja nao. Mwajiri analipa, hamkati mfanyakazi.", "WCF contribution page (captured 2026-11-24, re-read 2026-12-04); rate 0.5% is a locked fact. Check: the rate and base come from one fact (wcf_contribution_base) and wcf_rate_0_5_percent_confirmed."),
+    "severance_pay_income_tax": ("Malipo ya kuachishwa kazi ni mapato ya ajira: yanaingia kwenye mapato yako na PAYE hukokotolewa kwa viwango vya kawaida vya mshahara kwa mkazi.", "ITA s.7(2)(e), s.7(4); not amended by FA2025/FA2026."),
+}
+
+
 
 _SECTION = re.compile(r"\b(?:kifungu|vifungu|section|sec\.|s\.)\s*\d", re.I)
 _AUTH = re.compile(r"thibitisha|\.go\.tz|\.or\.tz", re.I)
@@ -177,7 +193,7 @@ def approval_state(batch, key, stmt, today=None):
 def approved_keys(batches=None):
     """The keys with a CURRENT approval across batches: the number the hard gate counts (N/224)."""
     out = set()
-    for b, items in (batches or {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03}).items():
+    for b, items in (batches or {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04}).items():
         for k, it in items.items():
             if approval_state(b, k, parts(it)[0]) == "APPROVED":
                 out.add(k)
@@ -238,7 +254,7 @@ def render(batch, items):
 
 if __name__ == "__main__":
     b = sys.argv[1] if len(sys.argv) > 1 else "01"
-    items = {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03}[b]
+    items = {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04}[b]
     missing = [k for k in items if k not in ROW]
     assert not missing, missing
     bad = render(b, items)
