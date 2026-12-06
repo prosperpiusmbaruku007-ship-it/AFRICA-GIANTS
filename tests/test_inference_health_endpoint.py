@@ -74,8 +74,10 @@ APP = os.path.join(REPO, "chike-inference", "modal_app.py")
 # e24da7be76fbacc0b33ca02e50a6e1a6a32ea4753167acb12e75e57f3beb6bfd -- the 224-row index of the 2026-12-04 TIN regen (Kaggle run of e32ba4e, HF dataset commit 7c0d4629): fetched, verified identical (rows and order) to build_fact_texts() and differing from the previously served index in EXACTLY row 197, BEFORE it was committed (eval/results/regen_landing_verification_tin_2026_12_04.json).
 # BUMPED 2026-12-05: four rows revised in place (31, 39, 45, 64); 224 rows. Computed from the fetched HF file (Kaggle run of 458b2c9), verified IDENTICAL to build_fact_texts() before commit (eval/results/regen_landing_verification_2026_12_05.json). Previous value, kept for rollback:
 # e24da7be76fbacc0b33ca02e50a6e1a6a32ea4753167acb12e75e57f3beb6bfd -- the 2026-12-04 TIN regen index.
+# eace449cb3e07b891f2cc7fddbbc2bab86a90acdc41ccfbd60d4358467d095a9 -- the 2026-12-05 four-row index, kept for rollback.
+# BUMPED 2026-12-06: six rows revised in place (62, 73, 75, 76, 80, 83); 224 rows. Computed from the fetched HF file (Kaggle run of 211db20), verified IDENTICAL to build_fact_texts() and differing from the previous index at those six rows only.
 EXPECTED_SERVED_SHA256 = (
-    "eace449cb3e07b891f2cc7fddbbc2bab86a90acdc41ccfbd60d4358467d095a9")
+    "90f6536f035027be0016bc91caa28e728301ac7285e55bb40b59d8ac59374abf")
 EXPECTED_ROWS = 224
 
 

@@ -1,4 +1,4 @@
-# Answer statements, batch 02 (42 facts; 35 approved by the founder)
+# Answer statements, batch 02 (42 facts; 36 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -126,7 +126,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 16. `OSHA_penalties` (osha) — **APPROVED**
 
-- **Fact (served index row):** OSHA penalties: Failure to obtain a certificate of registration or a compliance licence for occupying or using premises as a factory or workplace (OSH Act Cap. 297 s.17(6)): fine of not less than TZS 1,000,000 and not more than TZS 5,000,000, OR imprisonment for up to 12 months, OR both. Continuing offence: a fine of up to TZS 100,000 for each day.
+- **Fact (served index row):** Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii ni ipi? Faini ya TZS 1,000,000 hadi TZS 5,000,000, AU kifungo hadi miezi 12, AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku (Sheria ya Afya na Usalama Mahali pa Kazi).
 - **Swahili statement:** Kutosajili mahali pa kazi au kutopata leseni ya utii ya OSHA: faini ya TZS 1,000,000 hadi TZS 5,000,000 AU kifungo hadi miezi 12 AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa siku.
 - **Source:** TanzLII CURRENT consolidation of the Occupational Health and Safety Act, Cap. 297 (Act No. 5 of 2003), eng@2023-12-31, ss.11 and 17 copied by the founder 2026-12-06 (amendment notes: Act No. 4 of 2017 s.40 [the Finance Act 2017] a | status: CONFIRMED against the TanzLII consolidat | verified_by: yes
 - **Note:** APPROVED by the founder 2026-12-06 on s.17(6) of the TanzLII consolidation eng@2023-12-31 of Cap. 297 (founder copy 2026-12-06; includes Act No. 4 of 2017 s.40 and Act No. 5 of 2022 s.91). Wording: 'hadi TZS 100,000 kwa siku' (the text says up to; the draft said a flat amount). The Act number is not carried.
@@ -158,21 +158,19 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 20. `vat_withholding_certificate_timing` (vat) — **APPROVED**
 
-- **Fact (served index row):** vat withholding certificate timing: VAT withholding certificate must be issued NOT LATER THAN the date on which VAT becomes payable under section 15 of the VAT Act. The withheld VAT is a SEPARATE obligation: from 1 July 2026 it is remitted to TRA within 10 days after the end of each tax period (Finance Act 2026 s.95, replacing VAT Act s.71(5); see vat_withholding_remittance_deadline). A withholding agent must issue the certificate in an approved system format containing: TIN, registration number, supply description
+- **Fact (served index row):** Cheti cha VAT ya zuio kinatolewa lini na kiasi kilichozuiwa kinalipwa lini? Cheti: NOT LATER THAN the date on which VAT becomes payable. Kiasi kilichozuiwa kinalipwa TRA within 10 days after the end of each tax period, tangu 1 Julai 2026 (Finance Act 2026 s.95). Cheti kina TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango na kiasi kilichozuiwa.
 - **Swahili statement:** Cheti cha VAT ya zuio kinatolewa kabla ya, au siku ambayo, VAT inakuwa inalipwa; kinaonyesha TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango cha zuio na kiasi kilichozuiwa. Kiasi kilichozuiwa kinalipwa TRA ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi, tangu 1 Julai 2026.
 - **Source:** https://www.tra.go.tz/page/value-added-tax-vat | status: LOCKED | verified_by: yes
 - **Note:** R37 2026-12-05 (advisor, LIVE ERROR): the earlier text sent the withheld amount to the 20th; Finance Act 2026 s.95 made it within ten days after the end of each tax period from 1 July 2026 (same figure as approved batch-1 item 41); the 10 and the date trace to vat_withholding_remittance_deadline. The statement text CHANGED, so it needs a fresh approval; the served index row 80 carries the old text until the next R15 regen
 - **Checks:** figure not near the front
 
-### 21. `brela_partnership_registration` (company_registration) — **not approved**
+### 21. `brela_partnership_registration` (company_registration) — **APPROVED**
 
 - **Fact (served index row):** brela partnership registration: A general partnership (ushirikiano wa kibiashara) in Tanzania can be registered with BRELA under the Business Names Registration Act or incorporated as a Limited Partnership. Required documents typically include: partnership deed, names and addresses of all partners, business name, nature of business, TIN for each partner. Exact current procedure and fees must be verified at brela.go.tz or via the ORS portal (ors.brela.go.tz) as requirements change by ministerial order.
 - **Swahili statement:** Ushirikiano wa kibiashara husajiliwa BRELA kama jina la biashara au kama ushirikiano wenye ukomo; nyaraka na ada zinategemea utaratibu wa sasa wa BRELA.
 - **Source:** brela.go.tz — ORS portal | status: HEDGE — specific steps unverifiable from | verified_by: NO
 - **Note:** REWRITTEN 2026-12-06 (founder): the document list is dropped (unverifiable, BRELA practice); a pointer only. Resent for approval.
 - **Checks:** OK
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 22. `brela_business_structures` (company_registration) — **APPROVED**
 
@@ -352,4 +350,4 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** Part and section numbers are not carried (R44); the fact exists to disambiguate the Part number
 - **Checks:** OK
 
-*Mechanical checks failing: 3 of 42. Approved: 35 of 42.*
+*Mechanical checks failing: 3 of 42. Approved: 36 of 42.*

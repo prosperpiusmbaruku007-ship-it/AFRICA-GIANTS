@@ -114,6 +114,10 @@ PINNED = {
     # redesign exists to surface.
     "efd_threshold_tzs_11m": ("present_elsewhere", "Kizingiti cha kuanza kutumia mashine ya EFD"),
     "osha_registration_threshold_b004": ("present_elsewhere", "kila mwajiri lazima asajili"),
+    # 2026-12-06 regen: three rows are now Swahili-first (no `key:` prefix), so the key-sibling match no longer finds them; each is adjudicated by reading the served row for its CONTENT.
+    "OSHA_penalties": ("present_elsewhere", "hadi TZS 100,000 kwa kila siku"),
+    "vat_withholding_certificate_timing": ("present_elsewhere", "NOT LATER THAN the date on which VAT becomes payable"),
+    "osha_licence_renewal_frequency": ("present_elsewhere", "hutolewa kila baada ya miezi 12"),
 
     # --- Cap.50 R.E.2023 pass, 2026-10-05 ---------------------------------------------------
     # Both keys acquired a CONCISE_BILINGUAL_FACTS entry in this cycle, so their rows no longer

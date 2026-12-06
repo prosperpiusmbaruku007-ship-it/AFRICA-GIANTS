@@ -113,20 +113,20 @@ BATCH_02 = {
 }
 
 BATCH_03 = {
-    "paye_personal_relief": ("Tanzania haina punguzo la kibinafsi la PAYE; kiasi cha kwanza cha mshahara cha TZS 270,000 kwa mwezi kiko kwenye kiwango cha sifuri, yaani hakitozwi kodi.", "DRAFT 2026-12-06, not approved. the fact's TZS 26,000 / 27,000 rebuttal is not carried (R2)"),
-    "sdl_rate": ("SDL ni asilimia 3.5 ya mishahara ya wafanyakazi.", "DRAFT 2026-12-06, not approved. the fact's 'si asilimia 4, si asilimia 2' is not carried (R2)"),
-    "sdl_threshold": ("SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa.", "DRAFT 2026-12-06, not approved. the fact's 'si 11, si 4' is not carried"),
-    "sdl_payer": ("SDL inalipwa na mwajiri peke yake; haikatwi kwenye mshahara wa mfanyakazi.", "DRAFT 2026-12-06, not approved."),
-    "nssf_employer_rate": ("Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi. Mfanyakazi huchangia asilimia 10 yake tofauti.", "DRAFT 2026-12-06, not approved. the website remark is not carried"),
-    "nssf_total_rate": ("Michango ya NSSF kwa jumla ni asilimia 20 ya mshahara: asilimia 10 ya mwajiri na asilimia 10 ya mfanyakazi.", "DRAFT 2026-12-06, not approved."),
-    "nssf_penalty": ("Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi.", "DRAFT 2026-12-06, not approved. fact: 5% per month of unpaid contributions; nssf_payment_deadline adds 'or part of a month'"),
-    "nssf_payment_deadline": ("Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.", "DRAFT 2026-12-06, not approved. the fact's 'si tarehe 10' rebuttal is not carried"),
-    "vat_standard_rate": ("Kiwango cha kawaida cha VAT Tanzania Bara ni asilimia 18.", "DRAFT 2026-12-06, not approved. the 16% e-payment exception is in vat_reduced_rates (batch 1)"),
-    "vat_registration_threshold": ("Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa mwaka au TZS 100,000,000 kwa miezi 6.", "DRAFT 2026-12-06, not approved."),
-    "vat_registration_threshold_annual": ("Mauzo ya TZS 200,000,000 kwa miezi 12 yanakulazimisha kusajili VAT.", "DRAFT 2026-12-06, not approved."),
-    "vat_registration_threshold_six_months": ("Mauzo ya TZS 100,000,000 kwa miezi 6 yanakulazimisha kusajili VAT.", "DRAFT 2026-12-06, not approved."),
-    "vat_return_submission_deadline": ("Ritani ya VAT ya mauzo ya ndani inawasilishwa ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, siku ile ile VAT inapolipwa.", "DRAFT 2026-12-06, not approved. fact status field absent: R29, its verified_by is the evidence"),
-    "gn605a_effective_date": ("Amri ya GN 605A ya kima cha chini cha mshahara kwa sekta binafsi ilianza kutumika tarehe 1 Januari 2026.", "DRAFT 2026-12-06, not approved."),
+    "paye_personal_relief": ("Tanzania haina punguzo la kibinafsi la PAYE; kiasi cha kwanza cha mshahara cha TZS 270,000 kwa mwezi kiko kwenye kiwango cha sifuri, yaani hakitozwi kodi.", "APPROVED by the founder 2026-12-06 (batch 3). the fact's TZS 26,000 / 27,000 rebuttal is not carried (R2)"),
+    "sdl_rate": ("SDL ni asilimia 3.5 ya jumla ya mishahara ghafi ya wafanyakazi kwa mwezi, pamoja na posho.", "APPROVED by the founder 2026-12-06 (batch 3). the fact's 'si asilimia 4, si asilimia 2' is not carried (R2)"),
+    "sdl_threshold": ("SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa.", "APPROVED by the founder 2026-12-06 (batch 3). the fact's 'si 11, si 4' is not carried"),
+    "sdl_payer": ("SDL inalipwa na mwajiri peke yake; haikatwi kwenye mshahara wa mfanyakazi.", "APPROVED by the founder 2026-12-06 (batch 3)."),
+    "nssf_employer_rate": ("Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi. Mfanyakazi huchangia asilimia 10 yake tofauti.", "APPROVED by the founder 2026-12-06 (batch 3). the website remark is not carried"),
+    "nssf_total_rate": ("Michango ya NSSF kwa jumla ni asilimia 20 ya mshahara: asilimia 10 ya mwajiri na asilimia 10 ya mfanyakazi.", "APPROVED by the founder 2026-12-06 (batch 3)."),
+    "nssf_penalty": ("Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi.", "APPROVED by the founder 2026-12-06 (batch 3). fact: 5% per month of unpaid contributions; nssf_payment_deadline adds 'or part of a month'"),
+    "nssf_payment_deadline": ("Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.", "APPROVED by the founder 2026-12-06 (batch 3). the fact's 'si tarehe 10' rebuttal is not carried"),
+    "vat_standard_rate": ("Kiwango cha kawaida cha VAT Tanzania Bara ni asilimia 18.", "APPROVED by the founder 2026-12-06 (batch 3). the 16% e-payment exception is in vat_reduced_rates (batch 1)"),
+    "vat_registration_threshold": ("Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12 au TZS 100,000,000 kwa miezi 6.", "APPROVED by the founder 2026-12-06 (batch 3)."),
+    "vat_registration_threshold_annual": ("Mauzo ya TZS 200,000,000 kwa miezi 12 yanakulazimisha kusajili VAT.", "APPROVED by the founder 2026-12-06 (batch 3)."),
+    "vat_registration_threshold_six_months": ("Mauzo ya TZS 100,000,000 kwa miezi 6 yanakulazimisha kusajili VAT.", "APPROVED by the founder 2026-12-06 (batch 3)."),
+    "vat_return_submission_deadline": ("Ritani ya VAT ya mauzo ya ndani inawasilishwa ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, siku ile ile VAT inapolipwa.", "APPROVED by the founder 2026-12-06 (batch 3). fact status field absent: R29, its verified_by is the evidence"),
+    "gn605a_effective_date": ("Amri ya GN 605A ya kima cha chini cha mshahara kwa sekta binafsi ilianza kutumika tarehe 1 Januari 2026.", "APPROVED by the founder 2026-12-06 (batch 3)."),
 }
 
 

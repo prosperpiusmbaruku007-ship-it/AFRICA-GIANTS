@@ -465,6 +465,113 @@
    "number": 15,
    "text_sha256": "765deffcfde308e12d0eec43370acc344c005b5be9201484ae6220e6608b6b22",
    "source": "GN 605A Second Schedule (R28 read 2026-12-05); item 5(c) wording"
+  },
+  "brela_partnership_registration": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 21,
+   "text_sha256": "d8d156885c1daa89b0c41c5baf069b237525849f6511aff53fccd48bb80f24d8",
+   "source": "pointer statement, founder approval 2026-12-06"
+  }
+ },
+ "03": {
+  "paye_personal_relief": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 1,
+   "text_sha256": "4a5f7ca8385e935e338ffc3081b54b419210de2b226bc4d3c162b3ee99789476",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "sdl_rate": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 2,
+   "text_sha256": "b707fc5d3fff9c2d58738fe856a4975c74161e58a47ad89ccc4a6c496e829faf",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "sdl_threshold": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 3,
+   "text_sha256": "326c1388ba5c6454664318b30fd1d5a4e61f7fdd0cdbccd2e0e58f90c3af0cd2",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "sdl_payer": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 4,
+   "text_sha256": "df7d87c56e839282b56ba0a760512cbfc09b610507554a97871df36f9afc1e2b",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "nssf_employer_rate": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 5,
+   "text_sha256": "1676ef37a972e44b0ce0fb5692ae60ac769de1cd88acb8b153a2a093a8c581dc",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "nssf_total_rate": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 6,
+   "text_sha256": "7e1d3c4368c810190beb5d972b9c0b93495c2a2b75e338632d7053e57724a99d",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "nssf_penalty": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 7,
+   "text_sha256": "5b9c3806cfcc4cd87215e7177bbcd90817ef7231598304d0ee5b160a7af7f5de",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "nssf_payment_deadline": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 8,
+   "text_sha256": "ae70fa4f902f957906167fb67386caa579c799c1e9168711790d62fc23ad1ce5",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "vat_standard_rate": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 9,
+   "text_sha256": "cf3e6f4aa7ac8032949639c438e40ec3257386f3bd1210dd45e4fb1cf38fc20b",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "vat_registration_threshold": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 10,
+   "text_sha256": "ee7b346dc87e2538d5b54202e0b6d1ea8828562aa4f1f0d2d74c18b4c8be53cc",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "vat_registration_threshold_annual": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 11,
+   "text_sha256": "ab28a3187148d72191fd297963000faeb624367af2dd2469fbf67e65c239c1b7",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "vat_registration_threshold_six_months": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 12,
+   "text_sha256": "a75adafc0d0d57db473fec57abf21cc77cfae4888f71a996e1473a8ac4893ab0",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "vat_return_submission_deadline": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 13,
+   "text_sha256": "0c2cf574f6f1d77d06b76a542e07a2f37856238ce2436518e08e00f42f981b7d",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
+  },
+  "gn605a_effective_date": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 14,
+   "text_sha256": "bd07a821b273fdcb63e4d68000fefdeb35814e17701212970282566ba2ebe8a4",
+   "source": "statement batch 3, founder approval 2026-12-06 (#2 sdl_rate and #10 vat_registration_threshold approved after the founder's wording edits)"
   }
  }
 }
