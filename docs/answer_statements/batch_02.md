@@ -1,4 +1,4 @@
-# Answer statements, batch 02 (42 facts; 36 approved by the founder)
+# Answer statements, batch 02 (42 facts; 41 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -26,15 +26,13 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** section number not carried (R44)
 - **Checks:** OK
 
-### 4. `vat_late_registration_penalty` (vat) — **not approved**
+### 4. `vat_late_registration_penalty` (vat) — **APPROVED**
 
 - **Fact (served index row):** vat late registration penalty: Penalty for failure to apply for VAT registration (Tax Administration Act Cap.438 R.E.2023 s.103(1)(a),(2)): if the failure is knowing or reckless, a fine of 100 to 200 currency points or imprisonment of 1 to 2 years, or both; in any other case, a fine of 50 to 100 currency points or imprisonment of 1 to 3 months, or both. One currency point is TZS 20,000 (Second Schedule, raised from 15,000 by Finance Act 2024 s.97 from 1 July 2024; the Minister may adjust it by gazetted order, s.4(4
 - **Swahili statement:** Kushindwa kuomba usajili wa VAT ni kosa: faini ya alama (currency points) 50 hadi 100, yaani TZS 1,000,000 hadi 2,000,000, au kifungo cha mwezi 1 hadi 3, au vyote viwili; ukifanya kwa makusudi au kwa uzembe ni alama 100 hadi 200, yaani TZS 2,000,000 hadi 4,000,000, au kifungo cha mwaka 1 hadi 2, au vyote viwili.
 - **Source:** Tax Administration Act Cap.438 R.E.2023 s.103(1)(a),(2) (tra.go.tz/images/uploads/acts/Tax_Administration_Act.pdf; the offence is in the TAA, not the VAT Act Cap.148, whose R.E.2023 text has no penalty for failing to register); cu | status: CONFIRMED | verified_by: yes
 - **Note:** R28 READ 2026-12-06: the OLD text (fine up to TZS 200,000, 2-12 months, interest) matched no current text and resembled the repealed 1997 VAT Act; the offence is Tax Administration Act Cap.438 R.E.2023 s.103(1)(a),(2), with the currency point at TZS 20,000 (Second Schedule as amended by Finance Act 2024 s.97). Statement REWRITTEN, needs a fresh approval. The 'no 2.5% monthly rate' rebuttal and the unverified 'interest' limb are not carried
 - **Checks:** OK
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 5. `vat_withholding_formula_correct` (vat) — **APPROVED**
 
@@ -110,7 +108,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 14. `GN605A_rate_range` (minimum_wage) — **APPROVED**
 
-- **Fact (served index row):** GN605A rate range: GN 605A monthly rates range from TZS 80,000 (other domestic workers) to TZS 765,900 (energy sector international companies). Agricultural/general floor is TZS 175,000. Any sector not explicitly specified in the Order defaults to TZS 175,000 per month.
+- **Fact (served index row):** Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026): cha chini kabisa ni TZS 80,000 (wafanyakazi wengine wa nyumbani); cha juu ni TZS 765,900 (sekta ya nishati, kampuni za kimataifa). TZS 175,000 ni kiwango cha kilimo na cha sekta yoyote isiyotajwa kwenye Agizo, si cha chini kabisa.
 - **Swahili statement:** Viwango vya kima cha chini chini ya GN 605A ni kati ya TZS 80,000 (wafanyakazi wengine wa nyumbani) na TZS 765,900 (sekta ya nishati, kampuni za kimataifa); sekta isiyotajwa ni TZS 175,000 kwa mwezi.
 - **Source:** PKF Eastern Africa GN 605A PDF Oct 2025 | status: LOCKED | verified_by: NO
 - **Note:** -
@@ -297,12 +295,12 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Fact (served index row):** company name reservation fee: company name reservation fee: 50,000 TZS
 - **Swahili statement:** Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026).
 - **Source:** https://www.brela.go.tz/pages/tozo-za-kampuni | status: CONFIRMED (2026-09-02) -- value unchange | verified_by: yes
-- **Note:** RE-CHECKED 2026-12-05 against the LIVE BRELA fee page (capture brela_ada_kampuni_20261205T193934Z.html, item 3, label 'utunzaji' = maintenance, now used instead of 'kuhifadhi'); HIGH churn, approval expires after 30 days; effective date unknown (CLAUDE.md Section 11)
+- **Note:** RE-CHECKED 2026-12-05 against the LIVE BRELA fee page (capture brela_ada_kampuni_20261205T193934Z.html, item 3, label 'utunzaji' = maintenance, now used instead of 'kuhifadhi'); HIGH churn, approval expires after 30 days; effective date unknown (CLAUDE.md Section 11). HELD 2026-12-07 (advisor): statement says 'utunzaji' (maintenance) but the FACT says 'reservation'. RE-READ 2026-12-07T22:03Z (live page, sha256 5f2fc411..., byte-identical to the 2026-12-05 capture): item 3 reads 'Ada ya utunzaji wa Jina la Kampuni 50,000/=' and nothing on the page says reservation (kuhifadhi) or whether it recurs. The statement uses the page's own label and is NOT changed; the FACT's meaning ('reservation', also the key and the served row 224-index text) is unsupported and is queued for correction (docs/regen_pending.md, docs/r28_queue.md). NOT approved; resent
 - **Checks:** OK
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 38. `company_name_change_fee` (company_registration) — **not approved**
+### 38. `company_name_change_fee` (company_registration) — **APPROVED**
 
 - **Fact (served index row):** company name change fee: company name change fee: 22,000 TZS
 - **Swahili statement:** Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026).
@@ -310,9 +308,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** RE-CHECKED 2026-12-05 against the live BRELA fee page (item 4); HIGH churn, approval expires after 30 days
 - **Checks:** OK
 
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
-
-### 39. `late_filing_penalty_monthly_fee` (company_registration) — **not approved**
+### 39. `late_filing_penalty_monthly_fee` (company_registration) — **APPROVED**
 
 - **Fact (served index row):** BRELA: ukichelewa kuwasilisha ritani (annual return) ya kampuni, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa.
 - **Swahili statement:** Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026).
@@ -320,9 +316,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** RE-CHECKED 2026-12-05 against the live BRELA fee page (item 6, per month or part month); HIGH churn, approval expires after 30 days
 - **Checks:** OK
 
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
-
-### 40. `annual_return_filing_fee` (company_registration) — **not approved**
+### 40. `annual_return_filing_fee` (company_registration) — **APPROVED**
 
 - **Fact (served index row):** BRELA: ada ya kuwasilisha ritani (annual return) ya kampuni kila mwaka ni TZS 22,000.
 - **Swahili statement:** Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026).
@@ -330,17 +324,13 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** RE-CHECKED 2026-12-05 against the live BRELA fee page (item 7); HIGH churn, approval expires after 30 days
 - **Checks:** OK
 
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
-
-### 41. `certified_copy_agreement_law_constitution_fee` (company_registration) — **not approved**
+### 41. `certified_copy_agreement_law_constitution_fee` (company_registration) — **APPROVED**
 
 - **Fact (served index row):** certified copy agreement law constitution fee: Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (BRELA fee schedule item 15(i), as at 2026-10-06; Companies Act Cap.212 R.E.2023, Part XII). SUPERSEDES USD 750 (published as at 2026-06-30).
 - **Swahili statement:** Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026).
 - **Source:** https://www.brela.go.tz/pages/tozo-za-kampuni | status: UPDATED 2026-10-06 -- portal tier, dated | verified_by: yes
 - **Note:** RE-CHECKED 2026-12-05 against the live BRELA fee page (item 15(i)); the superseded USD 750 is NOT carried (history / R2); fee schedule item numbers move, so the item number is not carried; HIGH churn, approval expires after 30 days
 - **Checks:** OK
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 42. `act_section_12` (company_registration) — **APPROVED**
 
@@ -350,4 +340,4 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** Part and section numbers are not carried (R44); the fact exists to disambiguate the Part number
 - **Checks:** OK
 
-*Mechanical checks failing: 3 of 42. Approved: 36 of 42.*
+*Mechanical checks failing: 3 of 42. Approved: 41 of 42.*

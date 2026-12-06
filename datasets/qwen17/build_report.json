@@ -1,19 +1,19 @@
 {
- "rows_built": 11578,
- "rows_kept": 9393,
- "train": 8494,
- "valid": 899,
+ "rows_built": 11686,
+ "rows_kept": 9472,
+ "train": 8564,
+ "valid": 908,
  "dropped": {
-  "duplicate": 1183,
+  "duplicate": 1215,
   "sealed_8gram": 67,
   "sealed_exact": 152,
   "slot_number_missing": 10,
-  "realism": 2,
+  "realism": 1,
   "authority_text": 38,
-  "sealed_paraphrase": 733
+  "sealed_paraphrase": 731
  },
  "sealed_questions_compared": 1392,
- "awaiting_founder_rows": 1970,
+ "awaiting_founder_rows": 1938,
  "per_rule": {
   "U01": {
    "floor": 200,
@@ -39,10 +39,10 @@
   },
   "U03": {
    "floor": 200,
-   "primary": 235,
-   "any": 295,
-   "distinct_questions": 235,
-   "distinct_templates": 98,
+   "primary": 216,
+   "any": 276,
+   "distinct_questions": 216,
+   "distinct_templates": 99,
    "dup_share": 0.0,
    "valid_rows": 3,
    "under_floor": false,
@@ -50,10 +50,10 @@
   },
   "U04": {
    "floor": 200,
-   "primary": 247,
-   "any": 271,
-   "distinct_questions": 247,
-   "distinct_templates": 122,
+   "primary": 244,
+   "any": 268,
+   "distinct_questions": 244,
+   "distinct_templates": 125,
    "dup_share": 0.0,
    "valid_rows": 3,
    "under_floor": false,
@@ -116,9 +116,9 @@
   },
   "U10": {
    "floor": 200,
-   "primary": 253,
-   "any": 277,
-   "distinct_questions": 253,
+   "primary": 254,
+   "any": 278,
+   "distinct_questions": 254,
    "distinct_templates": 35,
    "dup_share": 0.0,
    "valid_rows": 54,
@@ -138,9 +138,9 @@
   },
   "U12": {
    "floor": 50,
-   "primary": 100,
-   "any": 984,
-   "distinct_questions": 100,
+   "primary": 98,
+   "any": 974,
+   "distinct_questions": 98,
    "distinct_templates": 44,
    "dup_share": 0.0,
    "valid_rows": 1,
@@ -194,7 +194,7 @@
   "CV05": {
    "floor": 200,
    "primary": 24,
-   "any": 298,
+   "any": 299,
    "distinct_questions": 24,
    "distinct_templates": 24,
    "dup_share": 0.0,
@@ -358,19 +358,19 @@
   },
   "AN01": {
    "floor": 200,
-   "primary": 1114,
-   "any": 1723,
-   "distinct_questions": 1023,
-   "distinct_templates": 975,
-   "dup_share": 0.082,
-   "valid_rows": 114,
+   "primary": 1202,
+   "any": 1822,
+   "distinct_questions": 1111,
+   "distinct_templates": 1063,
+   "dup_share": 0.076,
+   "valid_rows": 122,
    "under_floor": false,
    "mostly_one_template": false
   },
   "AN02": {
    "floor": 200,
    "primary": 52,
-   "any": 1122,
+   "any": 1210,
    "distinct_questions": 52,
    "distinct_templates": 52,
    "dup_share": 0.0,
@@ -392,7 +392,7 @@
   "AN04": {
    "floor": 50,
    "primary": 48,
-   "any": 1117,
+   "any": 1205,
    "distinct_questions": 47,
    "distinct_templates": 48,
    "dup_share": 0.021,
@@ -414,7 +414,7 @@
   "AN06": {
    "floor": 50,
    "primary": 1,
-   "any": 1070,
+   "any": 1158,
    "distinct_questions": 1,
    "distinct_templates": 1,
    "dup_share": 0.0,
@@ -445,7 +445,7 @@
    "mostly_one_template": false
   },
   "AN09": {
-   "floor": 50,
+   "floor": 15,
    "primary": 1,
    "any": 1,
    "distinct_questions": 1,
@@ -479,23 +479,23 @@
   },
   "H01": {
    "floor": 200,
-   "primary": 211,
-   "any": 367,
-   "distinct_questions": 211,
-   "distinct_templates": 165,
+   "primary": 222,
+   "any": 378,
+   "distinct_questions": 222,
+   "distinct_templates": 176,
    "dup_share": 0.0,
-   "valid_rows": 23,
+   "valid_rows": 24,
    "under_floor": false,
    "mostly_one_template": false
   },
   "H02": {
    "floor": 200,
-   "primary": 210,
-   "any": 216,
-   "distinct_questions": 201,
-   "distinct_templates": 160,
-   "dup_share": 0.043,
-   "valid_rows": 21,
+   "primary": 221,
+   "any": 227,
+   "distinct_questions": 212,
+   "distinct_templates": 171,
+   "dup_share": 0.041,
+   "valid_rows": 22,
    "under_floor": false,
    "mostly_one_template": false
   },
@@ -513,7 +513,7 @@
   "H04": {
    "floor": 200,
    "primary": 101,
-   "any": 339,
+   "any": 350,
    "distinct_questions": 92,
    "distinct_templates": 53,
    "dup_share": 0.089,
@@ -533,7 +533,7 @@
    "mostly_one_template": false
   },
   "H06": {
-   "floor": 50,
+   "floor": 30,
    "primary": 6,
    "any": 6,
    "distinct_questions": 6,
@@ -600,9 +600,9 @@
   },
   "SC05": {
    "floor": 50,
-   "primary": 79,
-   "any": 79,
-   "distinct_questions": 79,
+   "primary": 78,
+   "any": 78,
+   "distinct_questions": 78,
    "distinct_templates": 32,
    "dup_share": 0.0,
    "valid_rows": 1,
@@ -655,9 +655,9 @@
   },
   "SF04": {
    "floor": 50,
-   "primary": 109,
-   "any": 109,
-   "distinct_questions": 109,
+   "primary": 107,
+   "any": 107,
+   "distinct_questions": 107,
    "distinct_templates": 34,
    "dup_share": 0.0,
    "valid_rows": 0,
@@ -688,9 +688,9 @@
   },
   "SF07": {
    "floor": 50,
-   "primary": 100,
-   "any": 106,
-   "distinct_questions": 100,
+   "primary": 95,
+   "any": 101,
+   "distinct_questions": 95,
    "distinct_templates": 36,
    "dup_share": 0.0,
    "valid_rows": 1,
@@ -699,12 +699,12 @@
   },
   "SF08": {
    "floor": 50,
-   "primary": 190,
-   "any": 190,
-   "distinct_questions": 190,
+   "primary": 189,
+   "any": 189,
+   "distinct_questions": 189,
    "distinct_templates": 49,
    "dup_share": 0.0,
-   "valid_rows": 92,
+   "valid_rows": 91,
    "under_floor": false,
    "mostly_one_template": false
   },
@@ -735,7 +735,7 @@
    "primary": 77,
    "any": 77,
    "distinct_questions": 77,
-   "distinct_templates": 33,
+   "distinct_templates": 34,
    "dup_share": 0.0,
    "valid_rows": 0,
    "under_floor": false,
@@ -754,9 +754,9 @@
   },
   "AB04": {
    "floor": 50,
-   "primary": 79,
-   "any": 92,
-   "distinct_questions": 79,
+   "primary": 80,
+   "any": 93,
+   "distinct_questions": 80,
    "distinct_templates": 29,
    "dup_share": 0.0,
    "valid_rows": 0,
@@ -823,35 +823,35 @@
   "paye_band_2_rate": {
    "topic": "paye",
    "answered": 9,
-   "distractor": 24,
+   "distractor": 26,
    "abstain": 1,
    "status": "covered"
   },
   "paye_penalty_rate": {
    "topic": "paye",
    "answered": 9,
-   "distractor": 19,
+   "distractor": 15,
    "abstain": 1,
    "status": "covered"
   },
   "paye_personal_relief": {
    "topic": "paye",
    "answered": 37,
-   "distractor": 23,
+   "distractor": 26,
    "abstain": 9,
    "status": "covered"
   },
   "paye_p9_deadline": {
    "topic": "paye",
    "answered": 9,
-   "distractor": 19,
+   "distractor": 21,
    "abstain": 1,
    "status": "covered"
   },
   "p45_not_tanzanian": {
    "topic": "paye",
    "answered": 9,
-   "distractor": 21,
+   "distractor": 22,
    "abstain": 1,
    "status": "covered"
   },
@@ -872,49 +872,49 @@
   "sdl_threshold": {
    "topic": "sdl",
    "answered": 29,
-   "distractor": 21,
+   "distractor": 18,
    "abstain": 5,
    "status": "covered"
   },
   "sdl_payer": {
    "topic": "sdl",
    "answered": 63,
-   "distractor": 11,
+   "distractor": 12,
    "abstain": 13,
    "status": "covered"
   },
   "nssf_employer_rate": {
    "topic": "nssf",
    "answered": 19,
-   "distractor": 6,
+   "distractor": 9,
    "abstain": 7,
    "status": "covered"
   },
   "nssf_total_rate": {
    "topic": "nssf",
    "answered": 24,
-   "distractor": 12,
+   "distractor": 15,
    "abstain": 8,
    "status": "covered"
   },
   "nssf_penalty": {
    "topic": "nssf",
    "answered": 44,
-   "distractor": 9,
+   "distractor": 8,
    "abstain": 9,
    "status": "covered"
   },
   "nssf_retirement_age": {
    "topic": "nssf",
    "answered": 9,
-   "distractor": 9,
+   "distractor": 7,
    "abstain": 1,
    "status": "covered"
   },
   "vat_standard_rate": {
    "topic": "vat",
    "answered": 52,
-   "distractor": 5,
+   "distractor": 6,
    "abstain": 19,
    "status": "covered"
   },
@@ -928,7 +928,7 @@
   "vat_registration_threshold": {
    "topic": "vat",
    "answered": 41,
-   "distractor": 11,
+   "distractor": 7,
    "abstain": 9,
    "status": "covered"
   },
@@ -941,9 +941,9 @@
   },
   "vat_withholding_services": {
    "topic": "vat",
-   "answered": 12,
-   "distractor": 7,
-   "abstain": 4,
+   "answered": 21,
+   "distractor": 8,
+   "abstain": 5,
    "status": "covered"
   },
   "gn487a_nature": {
@@ -956,16 +956,16 @@
   "gn487a_effective_date": {
    "topic": "non_citizen_rules",
    "answered": 7,
-   "distractor": 2,
+   "distractor": 3,
    "abstain": 1,
    "status": "covered"
   },
   "gn487a_penalty_noncitizen": {
    "topic": "non_citizen_rules",
    "answered": 9,
-   "distractor": 0,
+   "distractor": 1,
    "abstain": 1,
-   "status": "PARTIAL"
+   "status": "covered"
   },
   "gn487a_penalty_citizen_facilitator": {
    "topic": "non_citizen_rules",
@@ -977,14 +977,14 @@
   "gn487a_license_lending_is_facilitation": {
    "topic": "non_citizen_rules",
    "answered": 9,
-   "distractor": 6,
+   "distractor": 5,
    "abstain": 1,
    "status": "covered"
   },
   "gn605a_effective_date": {
    "topic": "minimum_wage",
    "answered": 20,
-   "distractor": 11,
+   "distractor": 14,
    "abstain": 10,
    "status": "covered"
   },
@@ -998,21 +998,21 @@
   "royalties_wht_rate": {
    "topic": "withholding_tax",
    "answered": 9,
-   "distractor": 8,
+   "distractor": 10,
    "abstain": 1,
    "status": "covered"
   },
   "provisional_tax_instalments": {
    "topic": "income_tax",
    "answered": 9,
-   "distractor": 9,
+   "distractor": 11,
    "abstain": 1,
    "status": "covered"
   },
   "minimum_turnover_tax": {
    "topic": "income_tax",
    "answered": 9,
-   "distractor": 2,
+   "distractor": 3,
    "abstain": 1,
    "status": "covered"
   },
@@ -1026,7 +1026,7 @@
   "trab_appeal_two_steps": {
    "topic": "tax_administration",
    "answered": 9,
-   "distractor": 17,
+   "distractor": 19,
    "abstain": 1,
    "status": "covered"
   },
@@ -1040,16 +1040,16 @@
   "objection_extension_statutory_right": {
    "topic": "tax_administration",
    "answered": 9,
-   "distractor": 18,
+   "distractor": 17,
    "abstain": 1,
    "status": "covered"
   },
   "stamp_duty_property_transfer": {
    "topic": "other",
    "answered": 0,
-   "distractor": 1,
+   "distractor": 0,
    "abstain": 0,
-   "status": "PARTIAL"
+   "status": "PENDING_TEACHER"
   },
   "permit_class_b_employed": {
    "topic": "non_citizen_rules",
@@ -1061,7 +1061,7 @@
   "permit_class_a_investor": {
    "topic": "non_citizen_rules",
    "answered": 9,
-   "distractor": 5,
+   "distractor": 7,
    "abstain": 1,
    "status": "covered"
   },
@@ -1075,21 +1075,21 @@
   "corporate_tax_rate": {
    "topic": "income_tax",
    "answered": 9,
-   "distractor": 8,
+   "distractor": 9,
    "abstain": 1,
    "status": "covered"
   },
   "wht_deadline": {
    "topic": "withholding_tax",
    "answered": 9,
-   "distractor": 4,
+   "distractor": 7,
    "abstain": 1,
    "status": "covered"
   },
   "loss_carryforward_finance_act_2024": {
    "topic": "income_tax",
    "answered": 9,
-   "distractor": 10,
+   "distractor": 8,
    "abstain": 1,
    "status": "covered"
   },
@@ -1103,7 +1103,7 @@
   "tmda_replaces_tfda": {
    "topic": "other",
    "answered": 0,
-   "distractor": 3,
+   "distractor": 1,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1131,28 +1131,28 @@
   "brela_striking_off_non_filing": {
    "topic": "company_registration",
    "answered": 9,
-   "distractor": 2,
+   "distractor": 5,
    "abstain": 1,
    "status": "covered"
   },
   "wcf_new_employer_registration": {
    "topic": "wcf",
    "answered": 40,
-   "distractor": 12,
+   "distractor": 10,
    "abstain": 9,
    "status": "covered"
   },
   "wcf_disease_reporting_deadline": {
    "topic": "wcf",
    "answered": 8,
-   "distractor": 17,
+   "distractor": 20,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "gn605a_increment_range": {
    "topic": "minimum_wage",
    "answered": 9,
-   "distractor": 13,
+   "distractor": 14,
    "abstain": 1,
    "status": "covered"
   },
@@ -1165,9 +1165,9 @@
   },
   "wht_director_fees": {
    "topic": "withholding_tax",
-   "answered": 2,
-   "distractor": 6,
-   "abstain": 2,
+   "answered": 11,
+   "distractor": 8,
+   "abstain": 3,
    "status": "covered"
   },
   "rent_wht_rate": {
@@ -1180,14 +1180,14 @@
   "wcf_accident_reporting": {
    "topic": "wcf",
    "answered": 8,
-   "distractor": 28,
+   "distractor": 29,
    "abstain": 1,
    "status": "covered"
   },
   "wcf_accident_reporting_deadline": {
    "topic": "wcf",
    "answered": 21,
-   "distractor": 17,
+   "distractor": 18,
    "abstain": 5,
    "status": "covered"
   },
@@ -1208,7 +1208,7 @@
   "permit_class_d_does_not_exist": {
    "topic": "non_citizen_rules",
    "answered": 9,
-   "distractor": 1,
+   "distractor": 3,
    "abstain": 1,
    "status": "covered"
   },
@@ -1222,7 +1222,7 @@
   "efd_threshold_tzs_11m": {
    "topic": "efd",
    "answered": 9,
-   "distractor": 6,
+   "distractor": 7,
    "abstain": 1,
    "status": "covered"
   },
@@ -1236,7 +1236,7 @@
   "efd_receipt_per_transaction_no_minimum": {
    "topic": "efd",
    "answered": 9,
-   "distractor": 13,
+   "distractor": 9,
    "abstain": 1,
    "status": "covered"
   },
@@ -1250,29 +1250,29 @@
   "vat_withholding_remittance_deadline": {
    "topic": "vat",
    "answered": 9,
-   "distractor": 3,
+   "distractor": 7,
    "abstain": 1,
    "status": "covered"
   },
   "vat_late_registration_penalty": {
    "topic": "vat",
-   "answered": 0,
-   "distractor": 5,
-   "abstain": 0,
-   "status": "PARTIAL"
+   "answered": 9,
+   "distractor": 12,
+   "abstain": 1,
+   "status": "covered"
   },
   "nssf_payment_deadline": {
    "topic": "nssf",
    "answered": 39,
-   "distractor": 7,
+   "distractor": 8,
    "abstain": 9,
    "status": "covered"
   },
   "paye_bands_monthly_2025_26": {
    "topic": "paye",
-   "answered": 24,
-   "distractor": 11,
-   "abstain": 16,
+   "answered": 33,
+   "distractor": 10,
+   "abstain": 17,
    "status": "covered"
   },
   "vat_withholding_formula_correct": {
@@ -1285,28 +1285,28 @@
   "wcf_threshold_no_minimum": {
    "topic": "wcf",
    "answered": 9,
-   "distractor": 23,
+   "distractor": 18,
    "abstain": 1,
    "status": "covered"
   },
   "wcf_rate_0_5_percent_confirmed": {
    "topic": "wcf",
    "answered": 9,
-   "distractor": 12,
+   "distractor": 13,
    "abstain": 1,
    "status": "covered"
   },
   "wcf_paid_to_fund_not_tra": {
    "topic": "wcf",
    "answered": 9,
-   "distractor": 11,
+   "distractor": 13,
    "abstain": 1,
    "status": "covered"
   },
   "osha_vs_wcf_roles": {
    "topic": "osha",
    "answered": 9,
-   "distractor": 6,
+   "distractor": 9,
    "abstain": 1,
    "status": "covered"
   },
@@ -1327,28 +1327,28 @@
   "GN605A_effective_date": {
    "topic": "minimum_wage",
    "answered": 6,
-   "distractor": 22,
+   "distractor": 20,
    "abstain": 1,
    "status": "covered"
   },
   "GN605A_sector_count": {
    "topic": "minimum_wage",
    "answered": 9,
-   "distractor": 16,
+   "distractor": 11,
    "abstain": 1,
    "status": "covered"
   },
   "GN605A_rate_range": {
    "topic": "minimum_wage",
    "answered": 9,
-   "distractor": 13,
+   "distractor": 16,
    "abstain": 1,
    "status": "covered"
   },
   "GN605A_key_sector_rates": {
    "topic": "minimum_wage",
    "answered": 9,
-   "distractor": 16,
+   "distractor": 15,
    "abstain": 1,
    "status": "covered"
   },
@@ -1362,7 +1362,7 @@
   "VAT_withholding_base_disputed": {
    "topic": "vat",
    "answered": 9,
-   "distractor": 5,
+   "distractor": 8,
    "abstain": 1,
    "status": "covered"
   },
@@ -1376,14 +1376,14 @@
   "BRELA_fees_hedge": {
    "topic": "company_registration",
    "answered": 9,
-   "distractor": 4,
+   "distractor": 5,
    "abstain": 1,
    "status": "covered"
   },
   "vat_withholding_certificate_timing": {
    "topic": "vat",
    "answered": 9,
-   "distractor": 12,
+   "distractor": 17,
    "abstain": 1,
    "status": "covered"
   },
@@ -1404,35 +1404,35 @@
   "osha_licence_renewal_frequency": {
    "topic": "osha",
    "answered": 9,
-   "distractor": 8,
+   "distractor": 5,
    "abstain": 1,
    "status": "covered"
   },
   "nssf_employer_registration_deadline": {
    "topic": "nssf",
    "answered": 9,
-   "distractor": 8,
+   "distractor": 9,
    "abstain": 1,
    "status": "covered"
   },
   "efd_approved_supplier_verification": {
    "topic": "efd",
    "answered": 9,
-   "distractor": 12,
+   "distractor": 10,
    "abstain": 1,
    "status": "covered"
   },
   "OSHA_annual_inspection": {
    "topic": "osha",
    "answered": 8,
-   "distractor": 8,
+   "distractor": 10,
    "abstain": 1,
    "status": "covered"
   },
   "OSHA_safety_officer_threshold": {
    "topic": "osha",
    "answered": 9,
-   "distractor": 3,
+   "distractor": 8,
    "abstain": 1,
    "status": "covered"
   },
@@ -1453,7 +1453,7 @@
   "VAT_zero_rated_vs_exempt_input_VAT": {
    "topic": "vat",
    "answered": 9,
-   "distractor": 5,
+   "distractor": 10,
    "abstain": 1,
    "status": "covered"
   },
@@ -1467,7 +1467,7 @@
   "gn487a_msaidizi_definition": {
    "topic": "non_citizen_rules",
    "answered": 9,
-   "distractor": 1,
+   "distractor": 2,
    "abstain": 1,
    "status": "covered"
   },
@@ -1488,168 +1488,168 @@
   "efd_tra_closure_authority": {
    "topic": "efd",
    "answered": 9,
-   "distractor": 7,
+   "distractor": 6,
    "abstain": 1,
    "status": "covered"
   },
   "sdl_payment_deadline": {
    "topic": "sdl",
    "answered": 8,
-   "distractor": 25,
+   "distractor": 24,
    "abstain": 1,
    "status": "covered"
   },
   "company_name_reservation_fee": {
    "topic": "company_registration",
    "answered": 0,
-   "distractor": 3,
+   "distractor": 6,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "company_name_change_fee": {
    "topic": "company_registration",
-   "answered": 0,
-   "distractor": 4,
-   "abstain": 0,
-   "status": "PARTIAL"
+   "answered": 9,
+   "distractor": 8,
+   "abstain": 1,
+   "status": "covered"
   },
   "late_filing_penalty_monthly_fee": {
    "topic": "company_registration",
-   "answered": 0,
-   "distractor": 4,
-   "abstain": 0,
-   "status": "PARTIAL"
+   "answered": 9,
+   "distractor": 7,
+   "abstain": 1,
+   "status": "covered"
   },
   "annual_return_filing_fee": {
    "topic": "company_registration",
-   "answered": 0,
-   "distractor": 4,
-   "abstain": 0,
-   "status": "PARTIAL"
+   "answered": 9,
+   "distractor": 7,
+   "abstain": 1,
+   "status": "covered"
   },
   "certified_copy_agreement_law_constitution_fee": {
    "topic": "company_registration",
-   "answered": 0,
-   "distractor": 8,
-   "abstain": 0,
-   "status": "PARTIAL"
+   "answered": 9,
+   "distractor": 7,
+   "abstain": 1,
+   "status": "covered"
   },
   "act_section_12": {
    "topic": "company_registration",
    "answered": 9,
-   "distractor": 3,
+   "distractor": 7,
    "abstain": 1,
    "status": "covered"
   },
   "risk_assessment_frequency": {
    "topic": "osha",
-   "answered": 0,
-   "distractor": 4,
-   "abstain": 0,
-   "status": "PARTIAL"
-  },
-  "vat_registration_threshold_annual": {
-   "topic": "vat",
    "answered": 9,
-   "distractor": 13,
+   "distractor": 2,
    "abstain": 1,
    "status": "covered"
   },
-  "vat_registration_threshold_six_months": {
+  "vat_registration_threshold_annual": {
    "topic": "vat",
    "answered": 9,
    "distractor": 15,
    "abstain": 1,
    "status": "covered"
   },
+  "vat_registration_threshold_six_months": {
+   "topic": "vat",
+   "answered": 9,
+   "distractor": 13,
+   "abstain": 1,
+   "status": "covered"
+  },
   "vat_registration_notification_deadline_commissioner": {
    "topic": "vat",
    "answered": 0,
-   "distractor": 13,
+   "distractor": 12,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "vat_return_submission_deadline": {
    "topic": "vat",
    "answered": 9,
-   "distractor": 7,
+   "distractor": 6,
    "abstain": 1,
    "status": "covered"
   },
   "form_number_payment_credit_slip": {
    "topic": "sdl",
    "answered": 0,
-   "distractor": 20,
+   "distractor": 19,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "workers_compensation_rules_citation": {
    "topic": "wcf",
    "answered": 0,
-   "distractor": 29,
+   "distractor": 28,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "workers_compensation_amendment_rules_citation": {
    "topic": "wcf",
    "answered": 0,
-   "distractor": 21,
+   "distractor": 22,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "minimum_directors": {
    "topic": "company_registration",
    "answered": 0,
-   "distractor": 1,
+   "distractor": 5,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "minimum_shareholders": {
    "topic": "company_registration",
    "answered": 0,
-   "distractor": 3,
+   "distractor": 4,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "registration_certificate_processing_time": {
    "topic": "company_registration",
    "answered": 0,
-   "distractor": 4,
+   "distractor": 8,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "annual_return_form_number": {
    "topic": "company_registration",
    "answered": 0,
-   "distractor": 7,
+   "distractor": 12,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "beneficial_owner_information_penalty_maximum": {
    "topic": "company_registration",
    "answered": 0,
-   "distractor": 6,
+   "distractor": 8,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "business_name_maintenance_fee": {
    "topic": "company_registration",
-   "answered": 0,
-   "distractor": 4,
-   "abstain": 0,
-   "status": "PARTIAL"
+   "answered": 9,
+   "distractor": 2,
+   "abstain": 1,
+   "status": "covered"
   },
   "name_similarity_threshold": {
    "topic": "company_registration",
    "answered": 0,
-   "distractor": 7,
+   "distractor": 8,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "trademark_renewal_period": {
    "topic": "trademarks_ip",
    "answered": 0,
-   "distractor": 5,
+   "distractor": 7,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1663,35 +1663,35 @@
   "patent_term": {
    "topic": "trademarks_ip",
    "answered": 0,
-   "distractor": 5,
+   "distractor": 3,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "company_director_minimum_age": {
    "topic": "company_registration",
-   "answered": 0,
-   "distractor": 6,
-   "abstain": 0,
-   "status": "PARTIAL"
+   "answered": 9,
+   "distractor": 5,
+   "abstain": 1,
+   "status": "covered"
   },
   "course_fee": {
    "topic": "osha",
    "answered": 0,
-   "distractor": 7,
+   "distractor": 12,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "registration_certificate_processing_time_new": {
    "topic": "company_registration",
    "answered": 0,
-   "distractor": 3,
+   "distractor": 7,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "compliance_license_processing_time_old": {
    "topic": "company_registration",
    "answered": 0,
-   "distractor": 6,
+   "distractor": 11,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1705,21 +1705,21 @@
   "vat_deferment_threshold_percentage": {
    "topic": "vat",
    "answered": 0,
-   "distractor": 12,
+   "distractor": 9,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "vat_deferment_minimum_value": {
    "topic": "vat",
    "answered": 0,
-   "distractor": 16,
+   "distractor": 14,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "vat_deferment_form_number": {
    "topic": "vat",
    "answered": 0,
-   "distractor": 8,
+   "distractor": 10,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1733,21 +1733,21 @@
   "gn487a_vs_gn605a_disambiguation": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 5,
+   "distractor": 9,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "gn487a_legal_authority": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 7,
+   "distractor": 6,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "gn487a_salon_exception": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 8,
+   "distractor": 5,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1768,14 +1768,14 @@
   "gn487a_prohibited_activity_3": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 2,
+   "distractor": 3,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "gn487a_prohibited_activity_4": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 9,
+   "distractor": 8,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1796,7 +1796,7 @@
   "gn487a_prohibited_activity_7": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 2,
+   "distractor": 3,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1810,14 +1810,14 @@
   "gn487a_prohibited_activity_9": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 2,
+   "distractor": 4,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "gn487a_prohibited_activity_10": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 5,
+   "distractor": 6,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1831,14 +1831,14 @@
   "gn487a_prohibited_activity_12": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 6,
+   "distractor": 5,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "gn487a_prohibited_activity_13": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 6,
+   "distractor": 5,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1852,35 +1852,35 @@
   "gn487a_prohibited_activity_15": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 5,
+   "distractor": 3,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "gn487a_total_prohibited_activities": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 4,
+   "distractor": 5,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "unpaid_contribution_penalty_rate": {
    "topic": "nssf",
    "answered": 0,
-   "distractor": 12,
+   "distractor": 10,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "unpaid_contribution_penalty_frequency": {
    "topic": "nssf",
    "answered": 0,
-   "distractor": 8,
+   "distractor": 9,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "minimum_monthly_contributions_for_retirement_pension": {
    "topic": "nssf",
    "answered": 0,
-   "distractor": 14,
+   "distractor": 13,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1894,35 +1894,35 @@
   "minimum_monthly_contributions_maternity_benefit": {
    "topic": "nssf",
    "answered": 0,
-   "distractor": 7,
+   "distractor": 8,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "duration_of_maternity_cash_benefit": {
    "topic": "nssf",
    "answered": 0,
-   "distractor": 11,
+   "distractor": 12,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "maternity_cash_benefit_rate": {
    "topic": "nssf",
    "answered": 0,
-   "distractor": 8,
+   "distractor": 6,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "employer_notification_deadline_before_retirement": {
    "topic": "nssf",
    "answered": 0,
-   "distractor": 10,
+   "distractor": 9,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "fund_payment_deadline_after_retirement_notification": {
    "topic": "nssf",
    "answered": 0,
-   "distractor": 15,
+   "distractor": 20,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1936,14 +1936,14 @@
   "fine_limit": {
    "topic": "nssf",
    "answered": 0,
-   "distractor": 8,
+   "distractor": 6,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "imprisonment_term_limit": {
    "topic": "nssf",
    "answered": 0,
-   "distractor": 12,
+   "distractor": 11,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1957,21 +1957,21 @@
   "penalty_fine_tanzanian_citizen": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 7,
+   "distractor": 5,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "penalty_imprisonment_tanzanian_citizen": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 4,
+   "distractor": 5,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "gn487a_shareholder_vs_operator_distinction": {
    "topic": "non_citizen_rules",
    "answered": 0,
-   "distractor": 5,
+   "distractor": 6,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1992,14 +1992,14 @@
   "nssf_calculation_example": {
    "topic": "nssf",
    "answered": 0,
-   "distractor": 15,
+   "distractor": 16,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "business_licence_expiry_30_june": {
    "topic": "business_licence_levies",
    "answered": 0,
-   "distractor": 6,
+   "distractor": 4,
    "abstain": 1,
    "status": "PARTIAL"
   },
@@ -2020,28 +2020,28 @@
   "presumptive_excluded_services": {
    "topic": "income_tax",
    "answered": 0,
-   "distractor": 10,
+   "distractor": 12,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "brela_foreign_late_filing_penalty": {
    "topic": "company_registration",
    "answered": 0,
-   "distractor": 8,
+   "distractor": 7,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "osha_registration_before_operations": {
    "topic": "osha",
    "answered": 0,
-   "distractor": 6,
+   "distractor": 7,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "sdl_exemption_categories": {
    "topic": "sdl",
    "answered": 0,
-   "distractor": 23,
+   "distractor": 28,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -2055,21 +2055,21 @@
   "council_service_levy_non_corporate_conflict": {
    "topic": "business_licence_levies",
    "answered": 0,
-   "distractor": 3,
+   "distractor": 4,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "market_dues_no_national_amount": {
    "topic": "business_licence_levies",
    "answered": 0,
-   "distractor": 1,
+   "distractor": 2,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "market_dues_exemptions": {
    "topic": "business_licence_levies",
    "answered": 0,
-   "distractor": 4,
+   "distractor": 5,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -2097,56 +2097,56 @@
   "brela_filing_fees": {
    "topic": "company_registration",
    "answered": 0,
-   "distractor": 3,
+   "distractor": 5,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "electrical_test_fee_reduction": {
    "topic": "osha",
    "answered": 0,
-   "distractor": 11,
+   "distractor": 8,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "paye_remittance_deadline": {
    "topic": "paye",
    "answered": 65,
-   "distractor": 17,
+   "distractor": 18,
    "abstain": 9,
    "status": "covered"
   },
   "employment_particulars_required": {
    "topic": "employment_terms",
    "answered": 9,
-   "distractor": 34,
+   "distractor": 25,
    "abstain": 1,
    "status": "covered"
   },
   "employment_particulars_keeping": {
    "topic": "employment_terms",
    "answered": 9,
-   "distractor": 22,
+   "distractor": 26,
    "abstain": 1,
    "status": "covered"
   },
   "termination_notice_period": {
    "topic": "employment_terms",
    "answered": 14,
-   "distractor": 30,
+   "distractor": 27,
    "abstain": 1,
    "status": "covered"
   },
   "severance_pay": {
    "topic": "employment_terms",
    "answered": 9,
-   "distractor": 26,
+   "distractor": 31,
    "abstain": 1,
    "status": "covered"
   },
   "annual_leave_days": {
    "topic": "employment_terms",
    "answered": 58,
-   "distractor": 25,
+   "distractor": 22,
    "abstain": 12,
    "status": "covered"
   },
@@ -2160,35 +2160,35 @@
   "working_hours_limits": {
    "topic": "employment_terms",
    "answered": 9,
-   "distractor": 21,
+   "distractor": 23,
    "abstain": 1,
    "status": "covered"
   },
   "maternity_leave_days": {
    "topic": "employment_terms",
    "answered": 32,
-   "distractor": 26,
+   "distractor": 27,
    "abstain": 8,
    "status": "covered"
   },
   "maternity_leave_premature_birth": {
    "topic": "employment_terms",
    "answered": 33,
-   "distractor": 18,
+   "distractor": 20,
    "abstain": 9,
    "status": "covered"
   },
   "paternity_leave_days": {
    "topic": "employment_terms",
    "answered": 38,
-   "distractor": 28,
+   "distractor": 27,
    "abstain": 9,
    "status": "covered"
   },
   "unfair_termination_compensation": {
    "topic": "employment_terms",
    "answered": 9,
-   "distractor": 26,
+   "distractor": 27,
    "abstain": 1,
    "status": "covered"
   },
@@ -2202,70 +2202,70 @@
   "tin_apply_deadline": {
    "topic": "tax_administration",
    "answered": 61,
-   "distractor": 5,
+   "distractor": 7,
    "abstain": 13,
    "status": "covered"
   },
   "individual_income_tax_return": {
    "topic": "income_tax",
    "answered": 16,
-   "distractor": 4,
+   "distractor": 6,
    "abstain": 4,
    "status": "covered"
   },
   "dividend_withholding_rate": {
    "topic": "withholding_tax",
    "answered": 0,
-   "distractor": 9,
+   "distractor": 8,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "professional_service_fee_wht": {
    "topic": "withholding_tax",
    "answered": 0,
-   "distractor": 1,
+   "distractor": 2,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "vat_registration_who_must": {
    "topic": "vat",
    "answered": 12,
-   "distractor": 18,
+   "distractor": 13,
    "abstain": 4,
    "status": "covered"
   },
   "vat_refund_when": {
    "topic": "vat",
    "answered": 0,
-   "distractor": 8,
+   "distractor": 10,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "vat_refund_deadline": {
    "topic": "vat",
    "answered": 9,
-   "distractor": 9,
+   "distractor": 7,
    "abstain": 1,
    "status": "covered"
   },
   "vat_credit_sale_timing": {
    "topic": "vat",
    "answered": 0,
-   "distractor": 6,
+   "distractor": 11,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "record_keeping_period": {
    "topic": "tax_administration",
    "answered": 9,
-   "distractor": 17,
+   "distractor": 15,
    "abstain": 1,
    "status": "covered"
   },
   "input_vat_passenger_vehicle": {
    "topic": "vat",
    "answered": 0,
-   "distractor": 11,
+   "distractor": 10,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -2279,7 +2279,7 @@
   "vat_voluntary_registration": {
    "topic": "vat",
    "answered": 0,
-   "distractor": 5,
+   "distractor": 8,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -2293,28 +2293,28 @@
   "vat_withholding_mixed_supply": {
    "topic": "vat",
    "answered": 0,
-   "distractor": 4,
+   "distractor": 5,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "corporate_income_tax_return": {
    "topic": "income_tax",
    "answered": 0,
-   "distractor": 13,
+   "distractor": 12,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "business_licence_authority": {
    "topic": "business_licence_levies",
    "answered": 0,
-   "distractor": 3,
+   "distractor": 1,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "gn605a_issuer": {
    "topic": "minimum_wage",
    "answered": 9,
-   "distractor": 15,
+   "distractor": 19,
    "abstain": 1,
    "status": "covered"
   },
@@ -2328,7 +2328,7 @@
   "company_annual_return_deadline": {
    "topic": "company_registration",
    "answered": 12,
-   "distractor": 6,
+   "distractor": 8,
    "abstain": 4,
    "status": "covered"
   },
@@ -2342,14 +2342,14 @@
   "nssf_contributions_age_60": {
    "topic": "nssf",
    "answered": 0,
-   "distractor": 5,
+   "distractor": 8,
    "abstain": 0,
    "status": "PARTIAL"
   },
   "sdl_base_includes_allowances": {
    "topic": "sdl",
    "answered": 8,
-   "distractor": 14,
+   "distractor": 10,
    "abstain": 1,
    "status": "covered"
   },
@@ -2363,7 +2363,7 @@
   "medicines_vat_exempt": {
    "topic": "vat",
    "answered": 0,
-   "distractor": 11,
+   "distractor": 12,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -2384,35 +2384,35 @@
   "wcf_contribution_base": {
    "topic": "wcf",
    "answered": 54,
-   "distractor": 11,
+   "distractor": 10,
    "abstain": 13,
    "status": "covered"
   },
   "zanzibar_individual_income_tax_same_bands": {
    "topic": "paye",
    "answered": 0,
-   "distractor": 20,
+   "distractor": 23,
    "abstain": 0,
    "status": "PARTIAL"
   }
  },
  "by_category": {
-  "C01": 734,
+  "C01": 715,
   "C03": 563,
   "C02": 848,
   "C04": 1961,
-  "C05": 298,
+  "C05": 299,
   "C06": 732,
-  "C13": 538,
-  "C07": 1339,
-  "C08": 276,
+  "C13": 539,
+  "C07": 1427,
+  "C08": 287,
   "C10": 99,
-  "C09": 312,
-  "C11": 784,
-  "C12": 909
+  "C09": 323,
+  "C11": 778,
+  "C12": 901
  },
  "by_kind": {
-  "understand": 7273,
-  "answer": 2120
+  "understand": 7242,
+  "answer": 2230
  }
 }

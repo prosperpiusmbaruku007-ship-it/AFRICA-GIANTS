@@ -1,0 +1,469 @@
+{
+ "_what": "Authored question batch 01l (2026-12-07): the 11 facts approved on 2026-12-07 (statement batch 06 x6, carried batch 02 x5). Eight registers each; every yes/no carries its lead; no figure or 3-word run of the statement is copied; ask codes follow docs/ask_type_guide.md.",
+ "vat_withholding_services": [
+  {
+   "q": "Ni kiwango gani cha VAT ya zuio kinachozuiwa wakati wa kulipia huduma?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nikimlipa mtu kwa huduma aliyonifanyia, VAT ya zuio ni asilimia ngapi?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "kwenye invoice ya huduma, wakala anazuia VAT ya zuio kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "nimefanya kazi ya huduma nikalipwa, nani ananikata VAT ya zuio?",
+   "reg": "rural",
+   "ask": "W"
+  },
+  {
+   "q": "what percent ni VAT withholding kwenye services hapa Tanzania?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "vat ya zuio kwa hudum ni asilimia ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "VAT zuio huduma kiwango",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "oya braza, VAT ya zuio kwenye huduma inakata kiasi gani?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "business_name_maintenance_fee": [
+  {
+   "q": "Mmiliki wa jina la biashara hulipa kiasi gani kila mwaka BRELA ili aendelee kulitumia?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nalipa shilingi ngapi kila mwaka kwa jina la biashara yangu BRELA?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "kuhuisha jina langu la biashara kila mwaka gharama yake ni ngapi?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "duka langu nililisajili BRELA, kila mwaka natakiwa kulipia kiasi gani?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "annual fee ya business name BRELA ni kiasi gani?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "jina la biashara kila mwak nalipia ngap brela",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "BRELA gharama ya mwaka ya duka",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "mkuu, kila mwaka BRELA wanachaji ngapi kwa biashara niliyosajili?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "company_director_minimum_age": [
+  {
+   "q": "Mtu anatakiwa kuwa na umri gani ili ateuliwe kuwa mkurugenzi?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "kijana ana miaka 17, anaweza kuwekwa director kwenye kampuni?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "tunataka kumteua binti yangu kwenye bodi ya kampuni, umri wa chini ni upi?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "mtoto wangu bado mdogo, ni umri gani anaruhusiwa kuwa mkurugenzi wa kampuni yetu?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "what is the minimum age ya kuwa director wa kampuni Tanzania?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "umri wa chin wa kuwa mkurugenzi ni upi",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "umri mkurugenzi kampuni",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "oya mzee, mtu wa miaka kumi na sita anaweza kuwa mkurugenzi?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Hapana."
+  }
+ ],
+ "risk_assessment_frequency": [
+  {
+   "q": "Tathmini ya hatari mahali pa kazi inapaswa kufanyika mara ngapi?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "ofisi yangu ndogo ya biashara inahitaji risk assessment?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kiwanda chetu kinatumia kemikali, tunatakiwa kufanya tathmini ya hatari lini na nani anaifanya?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "nina karakana ya kuchomelea, ukaguzi wa hatari unafanywa kila baada ya muda gani?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "risk assessment ni kila baada ya muda gani kwa workplace yenye hazardous equipment?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "tathmin ya hatari kazini ni mara ngap kwa mwaka",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "tathmini hatari mahali pa kazi mara ngapi",
+   "reg": "fragment",
+   "ask": "D"
+  },
+  {
+   "q": "braza, duka la nguo nalo linahitaji tathmini ya hatari?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Hapana."
+  }
+ ],
+ "paye_bands_monthly_2025_26": [
+  {
+   "q": "Viwango vya kodi ya mapato ya mshahara wa kila mwezi kwa mkazi vimegawanywa vipi?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "PAYE ya mshahara wa mwezi inakatwaje, ngazi zikoje?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "naomba nifahamu ngazi zote za PAYE ya mwezi ili nihesabu payroll ya wafanyakazi wangu",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "mshahara wangu wa mwezi ukipanda, kodi inakatwa vipi kwa kila ngazi?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "how is PAYE calculated kila mwezi kwa resident employee, bands zake ni zipi?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "paye ya mwezi ngazi zake ni zipi na asilimia ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "PAYE ngazi mwezi mkazi",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "oya mkuu, PAYE ya mwezi ngazi zake zikoje?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "wht_director_fees": [
+  {
+   "q": "Kodi ya zuio kwa malipo ya mkurugenzi asiyefanya kazi muda wote ni kiasi gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni ikimlipa director ada ya vikao, inazuia kodi asilimia ngapi?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "tunalipa posho ya bodi kwa wakurugenzi wasio wafanyakazi, WHT ni kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "mjumbe wa bodi ya kampuni yetu analipwa ada ya vikao, kodi inayozuiwa ni kiasi gani?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "director fees WHT ni asilimia ngapi kwa non-executive director?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "wht ya ada ya mkurugenz ni asilimia ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "WHT ada mkurugenzi bodi",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "braza, kodi ya zuio ya ada ya director ni ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "vat_late_registration_penalty": [
+  {
+   "q": "Adhabu ya kuchelewa kuomba usajili wa VAT ni nini?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nimepita kikomo cha mauzo lakini sijajisajili VAT, nitaadhibiwa vipi?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "biashara yangu imevuka kiwango cha kusajiliwa VAT miezi mitatu iliyopita bila kusajili, faini yake ni kiasi gani?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "sikujua kama natakiwa kujisajili VAT, kosa hilo linaadhibiwa vipi?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "what is the penalty ya kutosajili VAT kwa wakati?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "adhabu ya kuchelewa kujisajil vat ni ngap",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "VAT usajili kuchelewa adhabu",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "oya mzee, nikichelewa kujisajili VAT napigwa faini gani?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "company_name_change_fee": [
+  {
+   "q": "Kampuni inayobadilisha jina lake inalipa BRELA kiasi gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nataka kubadilisha jina la kampuni yangu, gharama ya kulibadilisha ni kiasi gani?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "tumeamua kampuni ipewe jina jipya, ada ya BRELA ya mabadiliko hayo ni ngapi?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni yetu ya mashine za kusaga inataka jina jipya, tunalipa shilingi ngapi BRELA?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "how much ni fee ya kubadilisha company name BRELA?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "ada ya kubadili jina la kampun ni ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "BRELA badilisha jina kampuni ada",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "braza, kubadili jina la kampuni BRELA ni bei gani?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "late_filing_penalty_monthly_fee": [
+  {
+   "q": "Kampuni inayochelewa kuwasilisha ritani ya mwaka BRELA inatozwa adhabu kiasi gani?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nimechelewa kupeleka annual return ya kampuni, faini kwa kila mwezi ni ngapi?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "ritani ya mwaka ya kampuni yetu imechelewa miezi minne, tutalipa faini ya kiasi gani kwa mwezi?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "tulisahau kupeleka taarifa ya mwaka ya kampuni BRELA, adhabu inahesabiwaje?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "what is the late filing penalty kwa annual return ya kampuni, per month?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "faini ya kuchelewa ritani ya kampun ni ngap kwa mwez",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "annual return kuchelewa BRELA faini",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "oya mkuu, nikichelewesha ritani ya kampuni BRELA wananitoza ngapi?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "annual_return_filing_fee": [
+  {
+   "q": "Kampuni hulipa BRELA kiasi gani kuwasilisha ritani ya mwaka?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "kupeleka annual return ya kampuni kila mwaka inagharimu shilingi ngapi?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "kwa mwaka tunatakiwa kupeleka ritani ya kampuni, ada ya BRELA ni kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni yangu ndogo ya biashara, kila mwaka nalipa kiasi gani kupeleka taarifa ya mwaka?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "ada ya filing annual return ya company BRELA ni how much?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "ada ya kuwasilisha ritani ya mwak ni ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "ritani ya mwaka kampuni ada BRELA",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "mkuu, ritani ya mwaka ya kampuni BRELA ni bei gani?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "certified_copy_agreement_law_constitution_fee": [
+  {
+   "q": "Kampuni ya kigeni inapowasilisha kwa Msajili nakala ya katiba yake iliyothibitishwa hulipa kiasi gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni yetu kutoka nje inaleta nakala ya katiba iliyothibitishwa BRELA, ada ni ngapi?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "tawi la kampuni ya kigeni linawasilisha hati ya msingi ya kampuni mama, ada ya Msajili ni kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "mwekezaji kutoka nje anataka kusajili tawi, nakala ya katiba ya kampuni yake inalipiwa shilingi ngapi?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "fee ya certified copy ya constitution ya foreign company BRELA ni kiasi gani?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "ada ya nakala ya katiba ya kampun ya nje ni ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni ya nje nakala katiba ada Msajili",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "oya braza, kampuni ya kigeni ikileta katiba yake BRELA inalipa ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ]
+}

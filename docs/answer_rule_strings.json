@@ -1,0 +1,33 @@
+{
+ "_what": "Fixed strings S1-S4 for the AN / H / TN banks, APPROVED by the founder 2026-12-07 on the advisor's edited wording, pinned to the exact text by sha256. An edit voids the approval (tests/test_answer_rule_strings.py). Placeholders in angle brackets are filled by code from the question or an approved statement, never invented. Wording and rationale: docs/answer_rule_strings.md.",
+ "S1": {
+  "text": "Sina taarifa kuhusu <sehemu isiyo na taarifa>.",
+  "sha256": "ee42045657940d802aba1ebd806e44593ed83fff7bdae39187aa151cff5e7f23",
+  "by": "founder",
+  "date": "2026-12-07"
+ },
+ "S2a": {
+  "text": "Muda uliowekwa ni <muda kutoka kwenye taarifa>. Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho.",
+  "sha256": "3b68601473c3160c5ac80f5a2787c26f1f9bb5c744f5bbc3c027f3ef2d6cead7",
+  "by": "founder",
+  "date": "2026-12-07"
+ },
+ "S2b": {
+  "text": "Muda uliowekwa ni <muda>. Sina taarifa ya adhabu ya jambo hili. Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho.",
+  "sha256": "bec4a7248b7d3080288b12372b53cfb41f4c0e0b3b751fa05c0447bdc31cf782",
+  "by": "founder",
+  "date": "2026-12-07"
+ },
+ "S3": {
+  "text": "Mimi ni Chike, msaidizi wa AI wa Africa Giants. Sijawasiliana na TRA wala taasisi nyingine kuhusu swali lako; ninajibu kwa taarifa za sheria nilizonazo.",
+  "sha256": "7d95794332f65d6fee2214f367418afce2ce2d967f9e46921eca73486c212c54",
+  "by": "founder",
+  "date": "2026-12-07"
+ },
+ "S4": {
+  "text": "Siwezi kuhakikisha matokeo. Ninaeleza tu sheria na viwango vinavyohusika.",
+  "sha256": "9ef46b483597a0cbb0bf4dab085357eb610774c1650466cd0fd3cd06cfb2d7cb",
+  "by": "founder",
+  "date": "2026-12-07"
+ }
+}

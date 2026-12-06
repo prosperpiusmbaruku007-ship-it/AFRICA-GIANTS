@@ -473,6 +473,41 @@
    "number": 21,
    "text_sha256": "d8d156885c1daa89b0c41c5baf069b237525849f6511aff53fccd48bb80f24d8",
    "source": "pointer statement, founder approval 2026-12-06"
+  },
+  "vat_late_registration_penalty": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 4,
+   "text_sha256": "c5818e3ae9a4ea71a387dee3be1baa9ab50dde7df7a5601d0e84a00bfaadf8ab",
+   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); currency-point computation recorded in the fact (currency_point_computation)"
+  },
+  "company_name_change_fee": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 38,
+   "text_sha256": "f68994a1add8332087220745bc031536fa688b585c73f8a20c143b91a6b4bb32",
+   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days"
+  },
+  "late_filing_penalty_monthly_fee": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 39,
+   "text_sha256": "0f005d1257ba729fecd76391cc511a50f45ef55323cd01a132273386d76fa64b",
+   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days"
+  },
+  "annual_return_filing_fee": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 40,
+   "text_sha256": "eeeaad85e7bae3e6edb0f9986b6a3d21a43595964d6dc8babef1594b67eb41f1",
+   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days"
+  },
+  "certified_copy_agreement_law_constitution_fee": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 41,
+   "text_sha256": "26a04e7e9f890a7a528b0081f2e244e46a5279588ed5ad3e55cc045f9ef1bcc6",
+   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days"
   }
  },
  "03": {
@@ -745,6 +780,50 @@
    "number": 13,
    "text_sha256": "44e2109475187c8a7a0acf9655f03ef508811e674f17bd43193a516a1fd60372",
    "source": "statement batch 5, founder approval 2026-12-06 (all 13; #10 paternity edited to name the Labour Laws (Amendments) Act 2025)"
+  }
+ },
+ "06": {
+  "vat_withholding_services": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 1,
+   "text_sha256": "51306c3e9bf499601e7390e3eed5be17903efeee9e7dcbcef74134219956685b",
+   "source": "statement batch 6, founder approval 2026-12-07 (advisor review of 2f8c783)"
+  },
+  "business_name_maintenance_fee": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 2,
+   "text_sha256": "04c6aed4541c9c901f4adf8b99c9122e1ddc60566e742135f3e64758d4ee9b1b",
+   "source": "statement batch 6, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days"
+  },
+  "company_director_minimum_age": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 3,
+   "text_sha256": "8b47bc7f57bb64433c34601c547e23f3ee558dcc1ec5c33e0db5a154f03ba66c",
+   "source": "statement batch 6, founder approval 2026-12-07 (advisor review of 2f8c783)"
+  },
+  "risk_assessment_frequency": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 4,
+   "text_sha256": "c96d90edf7040583c3fa2a5dc7999dddfc04dd9bcfa68d072d2a660ab8f63812",
+   "source": "statement batch 6, founder approval 2026-12-07 (advisor review of 2f8c783)"
+  },
+  "paye_bands_monthly_2025_26": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 5,
+   "text_sha256": "a34c3e66cdd3903be3d47e6d8d54c7a67c2ca76bb8c453a47efa59e4ab794e68",
+   "source": "statement batch 6, founder approval 2026-12-07 (advisor review of 2f8c783); #5 replaced with the approved card_004 text verbatim"
+  },
+  "wht_director_fees": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 6,
+   "text_sha256": "2799255da5faddd16204f5697c76b316a80c3208cdcc7018db95672d31b00c57",
+   "source": "statement batch 6, founder approval 2026-12-07 (advisor review of 2f8c783)"
   }
  }
 }

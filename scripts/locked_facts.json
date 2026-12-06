@@ -1284,7 +1284,8 @@
     "verified_date": "2026-12-06",
     "verified_by": "R28 read 2026-12-06 (founder: statement batch 2 #4 held because the figures resembled the repealed 1997 VAT Act). TAA Cap.438 R.E.2023 s.103(1)(a),(2) read directly (header 'CHAPTER 438 ... [CAP. 438 R.E. 2023]', bracket note [s. 90]); Second Schedule '1 currency point equals to 15,000/= Tanzania Shillings' read directly, then FA2024 s.97 (Part XXVI) read: 'amended in the Second Schedule by deleting figure 15,000 and substituting for it figure 20,000', Act in operation 1 July 2024 (s.2). Finance Acts 2024, 2025 and 2026 TAA parts read section by section: none amends s.103 or the Second Schedule again. The earlier TZS 200,000 and 2-12 months matched no current text and are not carried; the 'interest on unpaid VAT' limb was not verified in this read and is not carried.",
     "status": "CONFIRMED",
-    "verified_as_at": "2026-12-06"
+    "verified_as_at": "2026-12-06",
+    "currency_point_computation": "Not knowing: 50 x TZS 20,000 = TZS 1,000,000 to 100 x TZS 20,000 = TZS 2,000,000. Knowing or reckless: 100 x TZS 20,000 = TZS 2,000,000 to 200 x TZS 20,000 = TZS 4,000,000. Currency point TZS 20,000: Finance Act 2024 s.97 (Part XXVI, Tax Administration Act Cap.438) deletes 15,000 and substitutes 20,000 in the Second Schedule; read 2026-12-06 from the cached official PDF (edition asserted); Finance Acts 2025 and 2026 do not change it. Same currency point as paye_penalty_rate. Recorded 2026-12-07 on the advisor's instruction (founder approval of the statement)."
   },
   "nssf_payment_deadline": {
     "fact": "NSSF contributions are due \"within one month after the end of the month in respect of which the contributions are due and payable\" (NSSF Act Cap.50 s.14(1)) -- i.e. employers must remit within one calendar month of the payroll month ending. A contribution unpaid within that period draws a 5% per-month-or-part-month penalty (s.14(3)).",
@@ -2131,7 +2132,8 @@
     "primary_source": "https://www.brela.go.tz/pages/tozo-za-kampuni",
     "verified_by": "Direct read (2026-09-02) of BRELA's official \"Ada za Kampuni\" (Company Fees) page, cached locally at data/source_documents/brela/brela_ada_kampuni_v2.html AND re-fetched live at https://www.brela.go.tz/pages/tozo-za-kampuni via curl (scripts/fetch_primary_source.py) -- byte-identical wording confirms the local cache is not stale (R29). Found via scripts/find_revisitable_hedges.py-style source-first draining, per instruction: this one already-cached page independently confirms the values of at least 14 bare-string facts that had never been individually verified. Verbatim: Item 6: \"Kulinda jina la kampuni ni Tsh. 50,000/=\"",
     "status": "CONFIRMED (2026-09-02) -- value unchanged, upgraded from an unverified bare string",
-    "verified_as_at": "2026-09-02"
+    "verified_as_at": "2026-09-02",
+    "correction_note": "R28 2026-12-07 (advisor hold on statement batch 2): the live BRELA company-fee page (captured 2026-12-07T22:03Z, sha256 5f2fc4118cdf..., byte-identical to the 2026-12-05 capture) labels this line item 3 'Ada ya utunzaji wa Jina la Kampuni 50,000/=' (maintenance/upkeep of the company name). Nothing on the page says 'reservation' (kuhifadhi) or whether the fee recurs; the older item was worded 'Kulinda jina la kampuni'. So the figure (TZS 50,000) is right and the MEANING 'reservation' in this fact's key and served row is not supported by the page. The approved-statement draft uses the page's own word and is not approved until the fact is reworded. Served-row correction queued in docs/regen_pending.md (R48); key kept as an id."
   },
   "company_name_change_fee": {
     "fact": "company name change fee: 22,000 TZS",

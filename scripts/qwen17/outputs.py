@@ -13,7 +13,9 @@ import build_dataset as B
 
 # 2026-12-06 (founder): ONLY CV12 is lowered, 50 -> 25. Reason: it is a fixed handler reply to non-text media (voice note, image, sticker, document, video; the model is never called), so there are five genuinely
 # different inputs; padding it to 50 would look varied and teach nothing. CV06, CV08, CV11 and AB02-AB04 keep 50 and are met by varying topic, register, context and noise.
-FLOOR_OVERRIDES = {"CV12": 25}
+# 2026-12-07 (founder, recorded in PROGRESS part 16): AN09 50 -> 15 and H06 50 -> 30. AN09 (an Act and its Regulation disagree on a deadline; the stricter wins) has ONE confirmed genuine case (the WCF accident report), and H06 about 20 genuine
+# supersession pairs; padding either to 50 with invented conflicts would teach a rule that is not true. Counts are re-confirmed after the AN/H/TN banks are built (docs/decisions/2026-12-06_fa2026_vat_withholding_screen_and_floors.md).
+FLOOR_OVERRIDES = {"CV12": 25, "AN09": 15, "H06": 30}
 
 def fam(r):
     if r.get("source"):

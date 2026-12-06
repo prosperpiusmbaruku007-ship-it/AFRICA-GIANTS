@@ -1,3 +1,12 @@
+## 2026-12-07 (resume, part 2) -- ADVISOR ROUND APPLIED: S1-S4 PINNED, BATCH 06 (6) + FIVE CARRIED BATCH-02 STATEMENTS APPROVED, QUESTION BATCH 01l, REBUILD. NOT TRAINED, NOT DEPLOYED, NO GPU. UNCOMMITTED.
+
+- **Push landed first:** 383e851..2f8c783 on origin/main (full hook: 7124 passed, 5 skipped, 11 xfailed, 526 s).
+- **Fact coverage: approved statements 126/225** (was 115: +6 batch 06, +5 carried batch 02). Coverage grid after the rebuild: 123 facts covered, 97 PARTIAL, 5 PENDING_TEACHER. **Rules under floor: 29** (U11, CV05, CV06, CV08, CV09, CV11, CV12, RT06, RT07, AN02-AN11, H03-H07, TN01-TN05); built 11,686, kept 9,472 (train 8,564, valid 908), awaiting-founder rows 1,938. AN09 (1/15) and H06 (6/30) are still under their approved floors: the answer-rule banks are not built yet.
+- **S1-S4 pinned** (`docs/answer_rule_strings.json`, sha256 per string, `tests/test_answer_rule_strings.py`). Floors AN09=15, H06=30 added to `FLOOR_OVERRIDES` (they were recorded as approved but not in code).
+- **`company_name_reservation_fee` HELD, resent:** live BRELA page (2026-12-07, identical to 2026-12-05) item 3 says utunzaji; nothing says reservation. Fact `correction_note` added; served-row fix queued in `docs/regen_pending.md` and `docs/r28_queue.md` item 16.
+- **Question batch 01l:** 88 questions for the 11 newly approved facts (a test requires authored questions for every approved fact).
+- **Not done:** the AN/H/TN banks (counts above are the baseline), statement batches of 40-50, full-suite run, commit.
+
 # Africa Giants — Project Progress
 
 ## 2026-12-06 (resume, part 3) -- SIX-ROW REGEN LANDED (VERIFIED FROM THE UPLOADED FILES); STATEMENTS 91/224; QUESTION BATCH 01i. NOT TRAINED, DEPLOY WINDOW FOLLOWS.
