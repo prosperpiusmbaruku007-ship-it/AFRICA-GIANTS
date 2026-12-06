@@ -555,6 +555,9 @@ CONCISE_BILINGUAL_FACTS = {
     # 2026-12-06 (R37): the HEDGE ('renewal frequency not stated') was wrong -- the Act (OSH Act No.5 of 2003 s.17(3), read by the advisor) says the compliance licence is issued every twelve months.
     # Swahili-first, asker's words first (R15), no section number in the served text (R44). The 2017 amendment is not yet checked; see the fact's verified_by.
     # 2026-12-06 (founder, statement batch 2 #16): the penalty is s.17(6) of the current consolidation (eng@2023-12-31); the continuing-offence figure is UP TO TZS 100,000 a day. Swahili-first, asker's words first (R15), no section number (R44).
+    # 2026-12-06 (founder, item 3, R37): the served `key: value` row said "Agricultural/general floor is TZS 175,000" and a live reply read it as the START of the range ("kutoka TZS 175,000 hadi TZS 765,900"); the lowest monthly rate in GN 605A is TZS 80,000 (Domestic Work 4(d)). Swahili-first, asker's words first (R15), no section number (R44).
+    'GN605A_rate_range':
+        'Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026): cha chini kabisa ni TZS 80,000 (wafanyakazi wengine wa nyumbani); cha juu ni TZS 765,900 (sekta ya nishati, kampuni za kimataifa). TZS 175,000 ni kiwango cha kilimo na cha sekta yoyote isiyotajwa kwenye Agizo, si cha chini kabisa.',
     'OSHA_penalties':
         'Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii ni ipi? Faini ya TZS 1,000,000 hadi TZS 5,000,000, AU kifungo hadi miezi 12, AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku (Sheria ya Afya na Usalama Mahali pa Kazi).',
 

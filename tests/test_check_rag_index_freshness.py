@@ -454,9 +454,13 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
     # THIRTY-NINTH FLIP (2026-12-06), still PENDING, THREE rows now: 73 (GN605A_sector_count: "sekta ndogo 46" dropped, the Order states no sub-sector count) and 75 (GN605A_key_sector_rates: item 5(c) groups bars and restaurants with one- and two-star hotels and lodgings) join row 80. Flip back to FRESH when the bundled regen lands.
     # THIRTY-EIGHTH FLIP (2026-12-05b), back to PENDING: ONE served row differs, 80 (vat_withholding_certificate_timing: the served text says the withheld VAT is remitted on the 20th; Finance Act 2026 s.95 made it within 10 days after the end of the tax period). Flip back to FRESH when that regen lands.
     # FORTY-FIRST FLIP (2026-12-06c), back to FRESH: the six-row regen shipped (Kaggle run of 211db20, 224 facts, 22 payload gates, 102 guards PASS, 223/224 self-retrieve with the one known miss [188]; fetched files verified IDENTICAL, rows and order, to build_fact_texts(); rows 62, 73, 75, 76, 80, 83 differ from the previously served index, nothing else).
-    assert ok is True, f"the six-row regen is landed: the served index must equal the build: {report}"
-    assert report["content_matches"] is True, report
+    # FORTY-SECOND FLIP (2026-12-06d), back to PENDING: ONE served row differs, 74 (GN605A_rate_range: the served `key: value` row called TZS 175,000 the "floor" and a live reply read it as the START of the range; the lowest GN 605A rate is TZS 80,000, Domestic Work 4(d), R37). Built with the Swahili-first text, served with the old; nothing else differs.
+    assert ok is False, (
+        f"the live repo reports FRESH: the row-74 regen has landed. Flip back to `ok is True` and re-assert row 74: {report}")
+    assert report["content_matches"] is False, report
     assert report["content_build_error"] is None, report
+    for _d in ("kaggle/rag_facts_text.json", "chike-inference/rag_facts_text.json"):
+        assert [r["index"] for r in report["diverging"][_d]["rows"]] == [74], (_d, report["diverging"][_d]["reason"])
     for _d in ("kaggle", "chike-inference"):
         with open(os.path.join(REPO, _d, "rag_facts_text.json"), encoding="utf-8") as _fh:
             _srv = json.load(_fh)
@@ -536,10 +540,12 @@ def test_content_limb_passes_on_the_real_built_texts():
     # THIRTY-SEVENTH FLIP (2026-12-05), back to FRESH -- the four-row regen shipped (Kaggle run of 458b2c9; fetched files verified IDENTICAL to build_fact_texts(); rows 31, 39, 45, 64 differ from the previously served index, nothing else). REAL == SERVED. (Thirty-sixth flip, kept for provenance: PENDING, rows 31 / 39 / 45 / 64.)
     # THIRTY-EIGHTH FLIP (2026-12-05b), back to PENDING: row 80 is built with the Finance Act 2026 s.95 wording and served with the old 20th-of-month wording; nothing else differs.
     # FORTY-FIRST FLIP (2026-12-06c), back to FRESH -- the six-row regen shipped (Kaggle run of 211db20; fetched files verified IDENTICAL to build_fact_texts(); rows 62, 73, 75, 76, 80, 83 differ from the previously served index, nothing else). REAL == SERVED.
-    assert ok is True, f"the served index must equal the real builder after the six-row regen: {rep}"
-    assert rep["content_matches"] is True
+    # FORTY-SECOND FLIP (2026-12-06d), back to PENDING: row 74 is built with the Swahili-first GN 605A range text (lowest rate TZS 80,000) and served with the old "floor" wording; nothing else differs.
+    assert ok is False, f"the real builder's output now matches the served index: the row-74 regen has landed. Flip back to `ok is True`, REAL == SERVED, and re-assert row 74: {rep}"
+    assert rep["content_matches"] is False
     assert len(REAL_TEXTS) == 224 and len(SERVED_TEXTS) == 224
-    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == []
+    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == [74]
+    assert "cha chini kabisa ni TZS 80,000" in REAL_TEXTS[74] and "floor" in SERVED_TEXTS[74] and "floor" not in REAL_TEXTS[74]
     assert "s.103(1)(a)" in SERVED_TEXTS[62] and "TZS 200,000" not in SERVED_TEXTS[62]
     assert "sekta ndogo" not in SERVED_TEXTS[73] and "one- and two-star hotels and lodgings" in SERVED_TEXTS[75] and "Hotel bars/restaurants" not in SERVED_TEXTS[75]
     assert "within 10 days after the end of each tax period" in SERVED_TEXTS[80] and "remitting the withheld amount" not in SERVED_TEXTS[80] and "hutolewa kila baada ya miezi 12" in SERVED_TEXTS[83] and "hadi TZS 100,000 kwa kila siku" in SERVED_TEXTS[76]

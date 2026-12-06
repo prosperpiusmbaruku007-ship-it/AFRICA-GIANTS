@@ -31,8 +31,9 @@
     "correction_note": "2026-09-02: citation upgrade, no value change -- superseded the secondary \"AfroTools\" source with the primary Act text this session already read. Removed the stale unresolved_note (\"Confirm via TRA IDRAS calculator before batch_004\") since that confirmation has now happened, against a stronger source than the one the note asked for. Closes membership in \"the eleven\" (PROGRESS.md)."
   },
   "paye_penalty_rate": {
-    "fact": "Late PAYE remittance penalty is 2.5% per month of unpaid amount",
-    "correct_value": "2.5% per month",
+    "fact": "Late PAYE remittance penalty, for each month or part of a month: 2.5% of the unpaid amount, or 5 currency points (individual) / 15 currency points (body corporate), whichever is higher. One currency point is TZS 20,000 (Tax Administration Act Second Schedule, raised from 15,000 by Finance Act 2024 s.97), so 5 points = TZS 100,000 (5 x 20,000) and 15 points = TZS 300,000 (15 x 20,000).",
+    "correct_value": "2.5% per month, or 5 currency points (TZS 100,000 = 5 x 20,000) for an individual / 15 currency points (TZS 300,000 = 15 x 20,000) for a body corporate, whichever is higher; 1 currency point = TZS 20,000 (FA2024 s.97)",
+    "currency_point_computation": "5 x TZS 20,000 = TZS 100,000; 15 x TZS 20,000 = TZS 300,000. Currency point TZS 20,000: Finance Act 2024 s.97 (Part XXVI, Tax Administration Act Cap.438) deletes 15,000 and substitutes 20,000 in the Second Schedule; read 2026-12-06 from the cached official PDF (edition asserted); Finance Acts 2025 and 2026 do not change it. Same figure as vat_late_registration_penalty.",
     "wrong_patterns": [
       "paye penalty is 5% per month",
       "adhabu ya paye ni asilimia 5 kwa mwezi",
@@ -1460,13 +1461,14 @@
     "verified_as_at": "unknown"
   },
   "GN605A_rate_range": {
-    "fact": "GN 605A monthly rates range from TZS 80,000 (other domestic workers) to TZS 765,900 (energy sector international companies). Agricultural/general floor is TZS 175,000. Any sector not explicitly specified in the Order defaults to TZS 175,000 per month.",
+    "fact": "GN 605A monthly rates range from TZS 80,000 (other domestic workers) to TZS 765,900 (energy sector international companies). TZS 80,000 is the LOWEST monthly rate in the Order (Domestic Work item 4(d)); TZS 175,000 is the rate for agriculture (item 1(a)) and for any sector not specified in the Order (item 16), and is NOT the lowest rate.",
     "correct_value": "TZS 80,000 (domestic) to TZS 765,900 (energy international); default TZS 175,000",
     "wrong_patterns": [
       "kiwango cha chini kabisa.*TZS 175,000 kwa wote",
       "minimum wage floor.*175,000 for all",
       "GN 605A.*chini.*TZS 100,000(?! domestic| nyumbani)",
-      "GN 605A.*chini kabisa.*TZS 200,000"
+      "GN 605A.*chini kabisa.*TZS 200,000",
+      "(?:kutoka|kuanzia|huanzia|ranges? from|starts? (?:at|from))\\s+(?:TZS\\s+)?175,000[^.!?]{0,40}(?:hadi|to)\\s+(?:TZS\\s+)?765,900"
     ],
     "primary_source": "PKF Eastern Africa GN 605A PDF Oct 2025",
     "verified_date": "2026-06-19",

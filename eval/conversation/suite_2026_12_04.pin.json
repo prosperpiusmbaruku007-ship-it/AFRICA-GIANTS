@@ -1,8 +1,8 @@
 {
  "suite": "suite_2026_12_04.jsonl",
- "sha256_lf": "2fe503659317b2369c46e1d304f20ad0f585722ae4b1754a8af72a443f17b0a7",
- "rows": 327,
- "turns": 463,
+ "sha256_lf": "af7e0aa46ecc54fa264d68ca3795537c5a4936764c18fa094b6ea01f61639b75",
+ "rows": 328,
+ "turns": 464,
  "base": {
   "suite": "suite_2026_12_02.jsonl",
   "sha256_lf": "95555b7cbddb7382c2f692c389b62478e4b371ae53efd3908d93b9885993876d",
@@ -14,7 +14,8 @@
   "live2_02",
   "live2_03",
   "live2_04",
-  "live2_05"
+  "live2_05",
+  "live2_06"
  ],
  "history": [
   {
@@ -26,6 +27,11 @@
    "sha256_lf": "9808a3cb7827632607e674b3ccbf2b2db47d1eaaa6effc80b6a9878a2a4eca2b",
    "rows": 326,
    "reason": "2026-12-04: appended live2_05 (the W.C.F dotted-acronym abstention, R45). Append-only: the 326 earlier rows are byte-identical; only a row was added."
+  },
+  {
+   "sha256_lf": "2fe503659317b2369c46e1d304f20ad0f585722ae4b1754a8af72a443f17b0a7",
+   "rows": 327,
+   "reason": "2026-12-06: appended live2_06 (the GN 605A range read as starting at 175,000, R45). Append-only: the 327 earlier rows are byte-identical."
   }
  ],
  "generated_by": "eval/conversation/build_suite_v2.py",

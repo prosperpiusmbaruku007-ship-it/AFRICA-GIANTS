@@ -389,6 +389,9 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         # 2026-12-06 (founder, statement batch 2 #4, R28): the served row carried the penalty of the repealed 1997 VAT Act (fine up to TZS 200,000, 2-12 months); the current offence is Tax Administration Act s.103.
         ('vat_late_registration_penalty', ('s.103(1)(a)', '50 to 100 currency points', '100 to 200 currency points', 'TZS 20,000'), ('TZS 200,000', '2-12 months'),
          'the offence of failing to apply for VAT registration is TAA Cap.438 R.E.2023 s.103(1)(a),(2); one currency point is TZS 20,000 after Finance Act 2024 s.97'),
+        # 2026-12-06 (founder item 3, R37): the served row called TZS 175,000 the "floor"; a live reply said the range STARTS at 175,000. The lowest rate is 80,000 (Domestic Work 4(d)).
+        ('GN605A_rate_range', ('cha chini kabisa ni TZS 80,000', 'TZS 765,900', 'TZS 175,000 ni kiwango cha kilimo'), ('floor', 'kuanzia TZS 175,000', 'kutoka TZS 175,000'),
+         'GN 605A: the lowest monthly rate is TZS 80,000 (Domestic Work item 4(d)); TZS 175,000 is agriculture and the unspecified-sector rate, not the start of the range'),
         ('GN605A_sector_count', ('sekta 16', 'hakina kiwango kimoja'), ('ndogo 46', 'sekta ndogo'),
          'GN 605A First Schedule lists 16 sectors; the Order does not state a sub-sector count (46 was our count of lettered sub-items, not a figure the Order states)'),
         ('GN605A_key_sector_rates', ('one- and two-star hotels and lodgings', 'TZS 195,000'), ('Hotel bars/restaurants',),

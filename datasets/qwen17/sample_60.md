@@ -106,13 +106,13 @@ target frame: `{"topic": "paye", "task": "other", "ask_type": "other", "slots": 
 ### 25. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=authored_everyday | origin=approved_statement
 question: `mshahara wa chini ni sawa kwa kila kazi au unatofautiana?`
 fact 1: Kima cha chini cha mshahara (GN 605A): hakina kiwango kimoja kwa nchi nzima — kila sekta ina chake, sekta 16. Mkulima / sekta ya kilimo ina kiwango chake tofauti na sekta nyingine.
-fact 2: GN605A rate range: GN 605A monthly rates range from TZS 80,000 (other domestic workers) to TZS 765,900 (energy sector international companies). Agricultural/general floor is TZS 175,000. Any sector no
+fact 2: Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026): cha chini kabisa ni TZS 80,000 (wafanyakazi wengine wa nyumbani); cha juu ni TZS 765,90
 target: `{"covers": true, "answer": "Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16."}`
 
 ### 26. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=authored_mtaani | origin=approved_statement
-question: `mwanangu, nikikosa kutoa risiti TRA wanaweza kunifungia duka?`
-fact 1: Nikikosa kutoa risiti ya EFD adhabu ni nini? TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara kutoa ris
-target: `{"covers": true, "answer": "Ndiyo. Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara."}`
+question: `braza, nikikata VAT ya zuio napeleka TRA mimi mwenyewe?`
+fact 1: vat withholding buyer remits directly: The withholding agent (qualifying buyer / mnunuzi anayehitimu) remits VAT withholding DIRECTLY to TRA — not through the supplier's VAT return. TRA states: 'the w
+target: `{"covers": true, "answer": "Ndiyo. Wakala wa kuzuia VAT (mnunuzi anayehitimu) huwasilisha VAT ya zuio moja kwa moja kwa Kamishna Mkuu wa TRA, si kupitia ritani ya VAT ya muuzaji; muuzaji hupokea cheti cha zuio na kukitumia kama kodi ya mauzo iliyozuiwa kwenye ritani yake."}`
 
 ### 27. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=authored_business | origin=approved_statement
 question: `nataka kusajili biashara mwezi ujao, ada za sasa nikazihakikishie wapi?`

@@ -183,9 +183,10 @@
   },
   "paye_penalty_rate": {
    "by": "founder",
-   "date": "2026-12-05",
+   "date": "2026-12-06",
    "number": 2,
-   "text_sha256": "8e1ad61d38381bbe5839c146c42cedd706602318a9e84062592237845a9ea92c"
+   "text_sha256": "e2ad204eb4801e1aeeaa87dad268568388ef2883c6300f8f6c8ad26994bd762a",
+   "source": "founder approval 2026-12-06 with edits (currency points kept, TZS 100,000/300,000 and point value added); R28 read FA2024 s.97"
   },
   "paye_p9_deadline": {
    "by": "founder",
