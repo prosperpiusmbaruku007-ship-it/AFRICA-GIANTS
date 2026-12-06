@@ -1,0 +1,131 @@
+{
+ "_what": "Authored questions, batch 01h (2026-12-06): OSHA_penalties, osha_licence_renewal_frequency and GN605A_key_sector_rates, approved 2026-12-06. Eight registers each; yes/no questions carry their lead; no figure or 3-word run of the statement is copied; mtaani = Tanzanian street Swahili, mix = Swahili-English code-mixing.",
+ "OSHA_penalties": [
+  {
+   "q": "Adhabu ya kuendesha eneo la kazi bila usajili wa OSHA ni ipi?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nikikosa usajili wa OSHA dukani nitalipa faini kiasi gani?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "Je, kukosa leseni ya OSHA kunaweza kuniletea kifungo jela?",
+   "reg": "business",
+   "ask": "P",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "nikiendelea kufanya kazi bila cheti cha OSHA kila siku ninatozwa nini?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "what is the penalty if my workplace has no OSHA registration or licence?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "faini ya osha kwa kukosa usajili ni ngap",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "adhabu OSHA kutosajili",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "oya braza, nikikamatwa sina OSHA kabisa faini ni shingapi?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "osha_licence_renewal_frequency": [
+  {
+   "q": "Cheti cha utii cha OSHA kinahuishwa baada ya muda gani?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "leseni ya OSHA inatolewa upya mara ngapi kwa mwaka?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "Ni lazima kulipia leseni ya OSHA kila mwaka?",
+   "reg": "business",
+   "ask": "D",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "cheti cha OSHA nikichukua leo kitaisha lini?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "how often do I have to renew my OSHA compliance licence?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "leseni ya osha inaisha baada ya muda gan",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "OSHA kuhuisha leseni",
+   "reg": "fragment",
+   "ask": "D"
+  },
+  {
+   "q": "mkuu, hii leseni ya OSHA inarudiwa kila mwaka au mara moja tu?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "GN605A_key_sector_rates": [
+  {
+   "q": "Mshahara wa chini kwa mwezi katika sekta ya benki za biashara ni kiasi gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "mfanyakazi wa shambani analipwa mshahara wa chini kiasi gani kwa mwezi?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "Nina baa na mgahawa mdogo, mshahara wa chini wa wahudumu wangu ni upi?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "wachimbaji wa madini wanatakiwa kulipwa angalau shilingi ngapi kwa mwezi?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "what is the minimum monthly pay for construction workers under GN 605A?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "mshahara wa chini wa mfanyakazi wa simu kwa mwezi ni kias gani",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "mshahara wa chini hoteli nyota tano",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "oya mkuu, mshahara wa chini kwa wafanyakazi wa kampuni za nishati ni ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ]
+}

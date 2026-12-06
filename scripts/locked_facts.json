@@ -1132,8 +1132,8 @@
     ],
     "primary_source": "Occupational Safety and Health Act No.5 of 2003 s.2(1), s.16, s.18 (advisor read 2026-12-06); osha.go.tz FAQ Q10",
     "verified_date": "2026-12-06",
-    "verified_as_at": "unknown",
-    "verified_by": "R28 2026-12-06 (founder's instruction on the advisor's read): Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.2(1) the Act applies to factories and all other workplaces unless the Minister exempts them; s.16 owners/occupiers must register, anyone starting to use premises as a factory or workplace shall apply for registration; s.18 existing occupiers had six months at commencement. No employee-count threshold appears. CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown')."
+    "verified_as_at": "2026-12-06",
+    "verified_by": "R28 2026-12-06 (founder's instruction on the advisor's read): Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.2(1) the Act applies to factories and all other workplaces unless the Minister exempts them; s.16 owners/occupiers must register, anyone starting to use premises as a factory or workplace shall apply for registration; s.18 existing occupiers had six months at commencement. No employee-count threshold appears. CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown'). RESOLVED 2026-12-06: the 2017 caveat is closed by TanzLII CURRENT consolidation of the Occupational Health and Safety Act, Cap. 297 (Act No. 5 of 2003), eng@2023-12-31, ss.11 and 17 copied by the founder 2026-12-06 (amendment notes: Act No. 4 of 2017 s.40 [the Finance Act 2017] and Act No. 5 of 2022 s.91); Finance Acts 2024, 2025 and 2026 (cached from tra.go.tz) contain no amendment of the OSH Act."
   },
   "dse_25_rate_three_years_only": {
     "fact": "DSE 25% CIT rate applies for THREE YEARS ONLY from listing date",
@@ -1391,10 +1391,10 @@
       "wcf[^.?!]{0,30}(2|wawili) employees"
     ],
     "primary_source": "osha.go.tz FAQ (OSHA does not compensate; refer to WCF) item 17; osha.go.tz services (s.16 OSH Act 2003); wcf.go.tz",
-    "verified_by": "osha.go.tz/frequent-asked-questions (eng) item 17 directs injured workers to WCF; OSH Act No.5/2003 s.16; Workers Compensation Act Cap 263; cross-ref wcf_threshold_no_minimum + wcf_paid_to_fund_not_tra; R28 2026-12-06 advisor read of Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.16 registration, s.17(3) compliance licence every twelve months. CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown').",
+    "verified_by": "osha.go.tz/frequent-asked-questions (eng) item 17 directs injured workers to WCF; OSH Act No.5/2003 s.16; Workers Compensation Act Cap 263; cross-ref wcf_threshold_no_minimum + wcf_paid_to_fund_not_tra; R28 2026-12-06 advisor read of Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.16 registration, s.17(3) compliance licence every twelve months. CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown'). RESOLVED 2026-12-06: the 2017 caveat is closed by TanzLII CURRENT consolidation of the Occupational Health and Safety Act, Cap. 297 (Act No. 5 of 2003), eng@2023-12-31, ss.11 and 17 copied by the founder 2026-12-06 (amendment notes: Act No. 4 of 2017 s.40 [the Finance Act 2017] and Act No. 5 of 2022 s.91); Finance Acts 2024, 2025 and 2026 (cached from tra.go.tz) contain no amendment of the OSH Act.",
     "verified_date": "2026-07-27",
     "status": "CONFIRMED",
-    "verified_as_at": "unknown"
+    "verified_as_at": "2026-12-06"
   },
   "small_headcount_still_register": {
     "fact": "A very small employer (one or two employees) is still required to register: OSHA registers ALL workplaces with no minimum employee count, and WCF applies from the first employee. A small number of employees does NOT remove the obligation to register with OSHA and WCF. This is distinct from company incorporation, which requires a minimum of 2 shareholders/directors — a separate matter, not a WCF/OSHA registration threshold.",
@@ -1404,10 +1404,10 @@
       "unatakiwa kuwa na wafanyakazi wawili ili kusajiliwa"
     ],
     "primary_source": "osha.go.tz (all workplaces, s.16 OSH Act 2003); wcf.go.tz (from first employee); cross-ref osha_vs_wcf_roles + wcf_threshold_no_minimum",
-    "verified_by": "R28 2026-12-06 (founder's instruction on the advisor's read): Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.2(1) all workplaces, s.16 registration, no employee-count threshold; WCF from the first employee per wcf_threshold_no_minimum. Does NOT restate company-incorporation minimums (minimum_shareholders, a different topic). CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown').",
+    "verified_by": "R28 2026-12-06 (founder's instruction on the advisor's read): Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.2(1) all workplaces, s.16 registration, no employee-count threshold; WCF from the first employee per wcf_threshold_no_minimum. Does NOT restate company-incorporation minimums (minimum_shareholders, a different topic). CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown'). RESOLVED 2026-12-06: the 2017 caveat is closed by TanzLII CURRENT consolidation of the Occupational Health and Safety Act, Cap. 297 (Act No. 5 of 2003), eng@2023-12-31, ss.11 and 17 copied by the founder 2026-12-06 (amendment notes: Act No. 4 of 2017 s.40 [the Finance Act 2017] and Act No. 5 of 2022 s.91); Finance Acts 2024, 2025 and 2026 (cached from tra.go.tz) contain no amendment of the OSH Act.",
     "verified_date": "2026-07-27",
     "status": "CONFIRMED",
-    "verified_as_at": "unknown"
+    "verified_as_at": "2026-12-06"
   },
   "vat_threshold_200m_july2024_increase": {
     "fact": "VAT registration threshold was increased from TZS 100M to TZS 200M effective 1 JULY 2023 (NOT July 2024) by Government Notice No. 448Y of 2023, amending Regulation 14 of the VAT (General) Regulations 2015. Current thresholds: TZS 200M per 12 months OR TZS 100M per any 6-month rolling period (the 6-month figure is structurally half of the 12-month figure, per VAT Act s.28(2)(b)). Zanzibar has its own, separately-administered VAT threshold, reported by the Zanzibar Revenue Authority's own site as TZS 100,000,000 under the Zanzibar VAT Act No. 4 of 1998 -- sourced to ZRA directly, but not yet pinned to a specific section/GN. Any pair showing TZS 100M/year or TZS 50M/6mo mainland is citing pre-July-2023 rules.",
@@ -1491,8 +1491,8 @@
     "verified_as_at": "unknown"
   },
   "OSHA_penalties": {
-    "fact": "Failure to register or obtain OSHA compliance licence: fine TZS 1,000,000 to TZS 5,000,000 OR imprisonment up to 12 months OR both. Continuing offence: additional TZS 100,000 per day. Source: OHS Act No. 5 of 2003.",
-    "correct_value": "TZS 1M–5M fine OR up to 12 months OR both; TZS 100,000/day continuing offence",
+    "fact": "Failure to obtain a certificate of registration or a compliance licence for occupying or using premises as a factory or workplace (OSH Act Cap. 297 s.17(6)): fine of not less than TZS 1,000,000 and not more than TZS 5,000,000, OR imprisonment for up to 12 months, OR both. Continuing offence: a fine of up to TZS 100,000 for each day.",
+    "correct_value": "TZS 1M-5M fine OR up to 12 months OR both; up to TZS 100,000 per day for a continuing offence (Cap. 297 s.17(6))",
     "wrong_patterns": [
       "osha.*faini.*TZS 500,000(?! na)",
       "osha.*penalty.*500,000(?! plus)",
@@ -1501,11 +1501,13 @@
       "osha.*miezi 6.*kifungo(?! au zaidi)",
       "osha.*6 months imprisonment(?! or more)"
     ],
-    "primary_source": "OHS Act No. 5 of 2003, TanzLII (tanzlii.org)",
-    "verified_date": "2026-06-19",
+    "primary_source": "TanzLII CURRENT consolidation of the Occupational Health and Safety Act, Cap. 297 (Act No. 5 of 2003), eng@2023-12-31, ss.11 and 17 copied by the founder 2026-12-06 (amendment notes: Act No. 4 of 2017 s.40 [the Finance Act 2017] and Act No. 5 of 2022 s.91), s.17(6)",
+    "verified_date": "2026-12-06",
     "effective_date": "2003-01-01",
-    "status": "LOCKED",
-    "verified_as_at": "unknown"
+    "status": "CONFIRMED against the TanzLII consolidation eng@2023-12-31 (founder copy 2026-12-06)",
+    "verified_as_at": "2026-12-06",
+    "verified_by": "R28 2026-12-06 (founder, from the current consolidation): TanzLII CURRENT consolidation of the Occupational Health and Safety Act, Cap. 297 (Act No. 5 of 2003), eng@2023-12-31, ss.11 and 17 copied by the founder 2026-12-06 (amendment notes: Act No. 4 of 2017 s.40 [the Finance Act 2017] and Act No. 5 of 2022 s.91). s.17(6) states the offence and the penalty (renumbered from s.17(5) by Act No. 4 of 2017 s.40, which inserted s.17(4)). The 2003 text read by the advisor agrees on the figures. Finance Acts 2024-2026: no OSH Act amendment.",
+    "source_note": "2026-12-06: the earlier source named only the 2003 Act (s.17(5) in its numbering). The current consolidation numbers it s.17(6); the continuing-offence figure is 'up to' TZS 100,000 a day, not a flat additional amount."
   },
   "VAT_withholding_base_disputed": {
     "fact": "RESOLVED (2026-07-25) by primary legislation: the base is the CONSIDERATION (invoice value exclusive of VAT), not the VAT amount. Finance Act 2025 s.124 (VAT Act s.5(5)) splits the 18% standard rate — the withholding agent withholds 3% (goods) / 6% (services) of the supply and the supplier receives 15% / 12% respectively (3+15 = 6+12 = 18). The earlier 'dispute' arose from practitioner summaries loosely phrasing the split as '3% of the VAT'; the VAT-amount reading is inconsistent with the statute's express 12% supplier share for services. Training pairs SHOULD now use the consideration formula. See vat_withholding_formula_correct.",
@@ -1602,8 +1604,8 @@
     "verified_as_at": "unknown"
   },
   "osha_licence_renewal_frequency": {
-    "fact": "OSHA compliance licence is issued every twelve months (Occupational Safety and Health Act No.5 of 2003 s.17(3)): an employer renews it every year. Operating without a registration certificate or a compliance licence is an offence (s.17(5)).",
-    "correct_value": "Compliance licence issued every 12 months (OSH Act 2003 s.17(3)); renew every year",
+    "fact": "OSHA compliance licence is issued to the occupier every twelve months, within seven days of the occupier fulfilling the occupational health and safety requirements and paying the prescribed fee (OSH Act Cap. 297 s.17(3)): an employer renews it every year. Operating without a certificate of registration or a compliance licence is an offence (s.17(6)). The compliance licence fee does not apply to private schools (s.17(4)).",
+    "correct_value": "Compliance licence issued every 12 months (Cap. 297 s.17(3)); renew every year",
     "wrong_patterns": [
       "cheti cha osha kinaisha baada ya miaka 5",
       "osha certificate valid for 5 years",
@@ -1615,11 +1617,11 @@
       "leseni ya osha.{0,30}miaka (2|3|5)",
       "osha licence.{0,30}(2|3|5) years"
     ],
-    "primary_source": "Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf) s.17(3)",
+    "primary_source": "TanzLII CURRENT consolidation of the Occupational Health and Safety Act, Cap. 297 (Act No. 5 of 2003), eng@2023-12-31, ss.11 and 17 copied by the founder 2026-12-06 (amendment notes: Act No. 4 of 2017 s.40 [the Finance Act 2017] and Act No. 5 of 2022 s.91)",
     "verified_date": "2026-12-06",
     "status": "CONFIRMED against the 2003 Act text (advisor read 2026-12-06); 2017 amendment NOT yet checked",
-    "verified_as_at": "unknown",
-    "verified_by": "R37 2026-12-06 (founder's instruction on the advisor's read): Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.17(3) the compliance licence is issued every twelve months. CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown').",
+    "verified_as_at": "2026-12-06",
+    "verified_by": "R37 2026-12-06 (founder's instruction on the advisor's read): Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.17(3) the compliance licence is issued every twelve months. CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown'). RESOLVED 2026-12-06: the 2017 caveat is closed by TanzLII CURRENT consolidation of the Occupational Health and Safety Act, Cap. 297 (Act No. 5 of 2003), eng@2023-12-31, ss.11 and 17 copied by the founder 2026-12-06 (amendment notes: Act No. 4 of 2017 s.40 [the Finance Act 2017] and Act No. 5 of 2022 s.91); Finance Acts 2024, 2025 and 2026 (cached from tra.go.tz) contain no amendment of the OSH Act.",
     "correction_note": "2026-12-06: the previous fact was a HEDGE ('renewal frequency is not explicitly stated, direct to osha.go.tz') written when the Act could not be read; the Act text states it (s.17(3), every twelve months). The hedge answered 'unknown' to a question the law answers; ext_71's gold ('GENUINE HEDGE') is stale and is recorded in a sidecar, not edited."
   },
   "nssf_employer_registration_deadline": {
@@ -1676,7 +1678,7 @@
     "fact": "Occupational Health and Safety Act Cap.297 s.11(1) requires an employer with MORE THAN 20 EMPLOYEES to designate a 'health and safety representative' -- an existing employee given this role, NOT a professionally hired/dedicated 'safety officer'. Ratios for how many representatives: 1 per 100 employees in shops/offices, 1 per 50 in a factory/other workplace (s.11(4)). An OSHA inspector may also COMPEL designation even at 4 or fewer employees (s.11(5)). A safety committee (s.13) is required once 2+ representatives exist. Do NOT phrase this as 'must hire a safety officer above N employees' -- it is a representative/committee scheme built from existing staff, triggered at >20 employees as the general rule, with inspector discretion below that.",
     "correct_value": ">20 employees triggers mandatory designation of a health-and-safety REPRESENTATIVE (not a hired officer) -- Cap.297 s.11(1); inspector may compel designation even below that (s.11(5))",
     "primary_source": "Occupational Health and Safety Act, Cap.297 R.E.2023, s.11",
-    "verified_by": "Direct read of Cap.297 s.11 primary text, 2026-09-01. R28 2026-12-06 advisor read of Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.11(1) an employer with more than 20 employees designates health and safety representatives; s.11(4) shops/offices at least 1 per 100, factories at least 1 per 50 (or part thereof); s.13(4) a committee where 2 or more representatives are designated. The s.11(5) inspector power was not re-read. CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown').",
+    "verified_by": "Direct read of Cap.297 s.11 primary text, 2026-09-01. R28 2026-12-06 advisor read of Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf): s.11(1) an employer with more than 20 employees designates health and safety representatives; s.11(4) shops/offices at least 1 per 100, factories at least 1 per 50 (or part thereof); s.13(4) a committee where 2 or more representatives are designated. The s.11(5) inspector power was not re-read. CAVEAT: TanzLII shows this text as the version in force 11 April 2003 to 30 June 2017; the Act was amended on or after 1 July 2017 (Cap.297, 'outstanding amendments not yet applied') and that amendment has NOT yet been checked, so currency is unknown (verified_as_at stays 'unknown'). RESOLVED 2026-12-06: the 2017 caveat is closed by TanzLII CURRENT consolidation of the Occupational Health and Safety Act, Cap. 297 (Act No. 5 of 2003), eng@2023-12-31, ss.11 and 17 copied by the founder 2026-12-06 (amendment notes: Act No. 4 of 2017 s.40 [the Finance Act 2017] and Act No. 5 of 2022 s.91); Finance Acts 2024, 2025 and 2026 (cached from tra.go.tz) contain no amendment of the OSH Act. The s.11(5) inspector power (direct designation at a workplace with four or fewer employees) and s.11(4) ('or part thereof' for shops/offices; 1 per 50 for factories/workplaces) are in the 2023-12-31 text.",
     "verified_date": "2026-09-01",
     "status": "CORRECTED 2026-09-01 (Tier 3) -- un-hedged, with mechanism stated explicitly, not a bare number",
     "correction_note": "Prior fact was a blanket hedge ('not confirmed, do not state a specific number, direct to osha.go.tz') because earlier passes could not find a threshold. Tier 3 re-verification read Cap.297 s.11 directly and found a real, specific threshold. Per explicit instruction: replacing a hedge with a bare number is itself the direction that ships a wrong answer if the mechanism differs from what a bare number implies -- so this correction states the MECHANISM (designated existing-employee representative, ratio-based, inspector-compellable below the general threshold) rather than only the number 20, to avoid the fact being read as 'must hire a dedicated safety officer above 20 staff', which it does not say.",

@@ -103,22 +103,22 @@ target frame: `{"topic": "paye", "task": "compute", "ask_type": "rate_amount", "
 user: `kwa mfano, PAYE ina mabano mangapi?`
 target frame: `{"topic": "paye", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
-### 25. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=variant | origin=verified_text
-question: `dada, mshahara wa chini wa msaidizi wa nyumbani asiyeishi hapo ni upi?`
-fact 1: gn605a average increase: GN 605A average increase is 33.4% from TZS 275,060 to TZS 358,322 per month
-fact 2: Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari 2026): anayeajiriwa na mwanadiplomasia au mfanyabiashara mkubwa TZS 328,000; na maafisa we
-target: `{"covers": true, "answer": "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani kwa mwezi, kwa GN 605A kuanzia tarehe 1 Januari 2026, ni: anayeajiriwa na mwanadiplomasia au mfanyabiashara mkubwa TZS 328,000; maafisa wenye stahili TZS 265,000; asiyeishi nyumbani kwa mwajiri TZS 160,000; wengine wote TZS 80,000."}`
+### 25. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=authored_everyday | origin=approved_statement
+question: `mshahara wa chini ni sawa kwa kila kazi au unatofautiana?`
+fact 1: Kima cha chini cha mshahara (GN 605A): hakina kiwango kimoja kwa nchi nzima — kila sekta ina chake, sekta 16. Mkulima / sekta ya kilimo ina kiwango chake tofauti na sekta nyingine.
+fact 2: GN605A rate range: GN 605A monthly rates range from TZS 80,000 (other domestic workers) to TZS 765,900 (energy sector international companies). Agricultural/general floor is TZS 175,000. Any sector no
+target: `{"covers": true, "answer": "Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16."}`
 
-### 26. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=variant | origin=verified_text
-question: `ni nani anayelazimika kulipa sdl kisheria`
-fact 1: sdl payer: SDL is paid by the employer only — NOT deducted from employee wages
-fact 2: Msingi wa SDL ni nini, posho zinaingia? Ndiyo: ni jumla ya mishahara ghafi ya mwezi, ikijumuisha posho zote (safari, malazi, burudani), bonasi na kamisheni. Faida zisizo za fedha hazijatajwa: thibitis
-target: `{"covers": true, "answer": "Haikatwi kwenye mshahara wa mfanyakazi, na mfanyakazi halipi sehemu yoyote ya SDL."}`
+### 26. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=authored_mtaani | origin=approved_statement
+question: `mwanangu, nikikosa kutoa risiti TRA wanaweza kunifungia duka?`
+fact 1: Nikikosa kutoa risiti ya EFD adhabu ni nini? TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara kutoa ris
+target: `{"covers": true, "answer": "Ndiyo. Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara."}`
 
-### 27. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=clean | origin=verified_text
-question: `Mauzo ya kiasi gani yananilazimisha kuwa mlipaji wa VAT?`
-fact 1: Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka AU TZS 100,000,000 kwa miezi 6 (Kanuni za VAT, GN 448Y ya 2023). Mtoa huduma za kitaalamu mwenye leseni au chama cha taaluma anajisajili VAT b
-target: `{"covers": true, "answer": "Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka AU TZS 100,000,000 kwa miezi 6 (Kanuni za VAT, GN 448Y ya 2023)."}`
+### 27. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=authored_business | origin=approved_statement
+question: `nataka kusajili biashara mwezi ujao, ada za sasa nikazihakikishie wapi?`
+fact 1: company director minimum age: A person shall not be capable of being appointed as a director of a company if, at the time of appointment, they have not attained the age of eighteen years
+fact 2: BRELA fees hedge: BRELA registration and filing fees change periodically via ministerial order. Training pairs must direct users to brela.go.tz or the ORS portal for current fees rather than stating s
+target: `{"covers": true, "answer": "Ada za BRELA hubadilika mara kwa mara kwa amri ya waziri, kwa hiyo kiasi cha sasa kinapaswa kuangaliwa kwenye tovuti ya BRELA kabla ya kulipa."}`
 
 ### 28. AN08 (also AN01) | C07 | answer | surface=- | origin=verified_text
 question: `Je, mwairi anachangia NSSF asilimia 10 ya mshahara?`
@@ -145,36 +145,36 @@ fact 2: Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwez
 target: `{"covers": false, "answer": ""}`
 
 ### 33. H01 (also H04) | C09 | answer | surface=- | origin=verified_text
-question: `Mfanyakazi akatwe SDL kwenye mshahara wake?`
-fact 1: Mfano wa hesabu ya SDL: mfanyakazi mmoja mwenye mshahara TZS 600,000, SDL ni asilimia 3.5 = TZS 21,000. Kwa wafanyakazi 12 wenye mshahara huo huo, SDL jumla ni TZS 252,000 (12 × 21,000).
-fact 2: Nina wafanyakazi wawili tu (au mmoja) dukani — je bado najisajili mahali fulani? Ndiyo. OSHA husajili maeneo YOTE ya kazi bila kikomo cha idadi ya wafanyakazi, na WCF huanza tangu mfanyakazi wa kwanza
+question: `Mshahara ukipanda kodi ya PAYE inapanda vipi?`
+fact 1: PAYE inalipwa lini? Mwajiri analipa PAYE aliyokata kwa TRA ndani ya siku 7 baada ya mwisho wa kila mwezi, yaani ifikapo tarehe 7 ya mwezi unaofuata (Sheria ya Kodi ya Mapato). Utaratibu wa kuwasilisha
+fact 2: Kizingiti cha kusajili VAT: mauzo ya TZS 100,000,000 kwa miezi 6.
 target: `{"covers": false, "answer": ""}`
 
-### 34. H01 (also H04) | C09 | answer | surface=- | origin=verified_text
-question: `VAT ni 18 au 16 kwa mauzo ya kawaida?`
-fact 1: vat deferment form number: The VAT capital-goods deferment application form is ITX 247.02.E, filed online via TanESW
-fact 2: patent term: A Tanzanian patent's BASE term is 10 years from the filing date (Patents (Registration) Act, Cap.217, s.39(1)). The owner/licensee may apply for up to TWO separate 5-year extensions (appl
+### 34. H01 (also H04) | C09 | answer | surface=- | origin=approved_statement
+question: `oya braza, nikikamatwa sina OSHA kabisa faini ni shingapi?`
+fact 1: Umefungua karakana au sehemu mpya ya kazi? Usajili wa OSHA lazima ufanyike KABLA ya kuanza biashara — hakuna muda wa siku baada ya kufungua. (Sheria ya Afya na Usalama Mahali pa Kazi Na.5 ya 2003.)
+fact 2: brela partnership registration: A general partnership (ushirikiano wa kibiashara) in Tanzania can be registered with BRELA under the Business Names Registration Act or incorporated as a Limited Partne
 target: `{"covers": false, "answer": ""}`
 
-### 35. H01 (also H04) | C09 | answer | surface=- | origin=verified_text
-question: `Mimi mshauri mwenye leseni, lazima nijisajili VAT hata mauzo yakiwa madogo?`
-fact 1: vat withholding formula correct: VAT withholding rate applies to the CONSIDERATION (invoice value exclusive of VAT), NOT the VAT amount. The standard 18% VAT is split between TRA and the supplier. Goo
-fact 2: beneficial owner information penalty maximum: 10,000,000 TZS -- maximum penalty for beneficial-owner non-disclosure
+### 35. H01 (also H04) | C09 | answer | surface=- | origin=approved_statement
+question: `bana, WCF inakatwa asilimia ngapi ya payroll?`
+fact 1: wcf accident reporting deadline: Mfanyakazi ameumia, nina siku ngapi za kupeleka taarifa ya ajali? Mwajiri aijulishe WCF ndani ya siku 7 tangu apokee taarifa ya ajali (au ajue ajali) -- SI tangu tareh
+fact 2: vat return submission deadline: VAT return for domestic (non-import) supplies is due on or before the 20th day of the month following the tax period -- same date VAT itself becomes payable
 target: `{"covers": false, "answer": ""}`
 
 ### 36. H02 (also AN01) | C08 | answer | surface=- | origin=verified_text
-question: `samahani, mshahara ukipanda kodi ya PAYE inapanda vipi?`
-fact 1: paye all bands sequence: PAYE bands (monthly): 0% up to TZS 270K | 8% TZS 270K-520K | 20% TZS 520K-760K | 25% TZS 760K-1M | 30% above TZS 1M
-fact 2: Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha
-fact 3: Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN487A. Raia anayekopesha leseni yake kwa mgeni anaadhibiwa kama msaidizi wa mgeni.
-target: `{"covers": true, "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 hadi 760,000: TZS 20,000 na asilimia 20 ya kiasi kinachozidi TZS 520,000; TZS 760,001 hadi 1,000,000: TZS 68,000 na asilimia 25 ya kiasi kinachozidi TZS 760,000; zaidi ya TZS 1,000,000: TZS 128,`
+question: `boss, michango ya NSSF ya Machi nilipe ndani ya muda gani?`
+fact 1: minimum monthly contributions maternity benefit: 36 monthly_contributions
+fact 2: NSSF inalipwa ndani ya MWEZI MMOJA baada ya mwisho wa mwezi wa mishahara — si tarehe 10. Ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.
+fact 3: Malipo ya kuachishwa kazi (severance pay): mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata angalau mshahara wa msingi wa siku 7 kwa kila mwaka kamili, hadi miaka 10. Hayalipwi kwa kua
+target: `{"covers": true, "answer": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi ambao michango hiyo inahusu."}`
 
 ### 37. H02 (also AN01) | C08 | answer | surface=- | origin=verified_text
-question: `boss, nimeajiri mtu wa kwanza, nijisajili WCF ndani ya muda gani?`
-fact 1: workers compensation amendment rules citation: Workers Compensation (Amendment) Regulations, 2021 (Government Notice No. 668, published 10 September 2021) -- Kanuni za Sheria ya Fidia kwa Wafanyakazi 
-fact 2: Mwajiri mpya anatakiwa kujisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa Fomu WCR-1.
-fact 3: wht director fees: WHT on director fees (non-full-time directors) is 15% — a single rate for both residents and non-residents. Source: TRA.go.tz withholding tax page.
-target: `{"covers": true, "answer": "Mwajiri mpya anatakiwa kujisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa Fomu WCR-1."}`
+question: `poa, kiwango cha kawaida cha VAT hapa Bara ni kipi?`
+fact 1: vat withholding buyer remits directly: The withholding agent (qualifying buyer / mnunuzi anayehitimu) remits VAT withholding DIRECTLY to TRA — not through the supplier's VAT return. TRA states: 'the w
+fact 2: Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18 -- kiwango cha kawaida cha Tanzania Bara, tangu 2015 (VAT Act Cap.148 s.5(1)). SIYO 14%. Kuna ubaguzi finyu wa asilimia 16
+fact 3: application fee patent: 12,000 TZS -- patent application fee
+target: `{"covers": true, "answer": "Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia."}`
 
 ### 38. H03 (also CV05, H01) | C05 | answer | surface=- | origin=template_authored
 question: `Nipeleke PAYE TRA siku gani ya mwezi unaofuata halafu nikilipa NSSF kwa kuchelewa faini ni kiasi gani kwa mwezi?`

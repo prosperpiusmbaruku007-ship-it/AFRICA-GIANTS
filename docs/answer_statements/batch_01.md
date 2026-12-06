@@ -279,7 +279,7 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Fact (served index row):** OSHA Tanzania: kila mwajiri lazima asajili mahali pa kazi na OSHA. Sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.
 - **Swahili statement:** Kila mwajiri anasajili mahali pa kazi na OSHA; sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.
 - **Source:** Occupational Safety and Health Act No.5 of 2003 s.2(1), s.16, s.18 (advisor read 2026-12-06); osha.go.tz FAQ Q10 | status: None | verified_by: yes
-- **Note:** APPROVED by the founder 2026-12-06 on the Act text. Source: OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) is NOT yet checked. s.2(1), s.16, s.17(3), s.11(1),(4), s.13(4) as stated in the fact.
+- **Note:** APPROVED by the founder 2026-12-06 on the Act text. Source: OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) was checked against the current consolidation eng@2023-12-31 (founder copy 2026-12-06): RESOLVED. s.2(1), s.16, s.17(3), s.11(1),(4), s.13(4) as stated in the fact.
 - **Checks:** OK
 
 ### 36. `dse_25_rate_three_years_only` (income_tax) — **APPROVED**

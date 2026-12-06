@@ -739,6 +739,9 @@ critical_queries = [
     ('PAYE monthly bands are marginal, with base amounts', 'query: PAYE ya mshahara wa mwezi inakokotolewaje kwa ngazi?', ['KIASI KINACHOZIDI mwanzo wake']),
     # 2026-12-05 (R37, statement batch 2 item 20): the certificate row no longer says the withheld amount is remitted on the 20th; Finance Act 2026 s.95 made it within 10 days after the end of the tax period.
     ('VAT withholding certificate timing; remittance within 10 days (not the 20th)', 'query: Cheti cha VAT ya zuio kinatolewa lini na kiasi kilichozuiwa kinalipwa lini?', ['NOT LATER THAN the date on which VAT becomes payable']),
+    # 2026-12-06 package (founder, statement batch 2 #16 and #23, from the TanzLII consolidation eng@2023-12-31): the OSHA penalty row and the licence-renewal row.
+    ('OSHA penalty: fine, up to 12 months, up to TZS 100,000 a day', 'query: Adhabu ya kuendesha eneo la kazi bila usajili wa OSHA ni ipi?', ['hadi TZS 100,000 kwa kila siku']),
+    ('OSHA licence renewal: every twelve months', 'query: Leseni ya OSHA inahuishwa baada ya muda gani?', ['hutolewa kila baada ya miezi 12']),
     ('Individual income tax return', 'query: Mwisho wa kuwasilisha return ya kodi ya mapato kwa mtu binafsi ni lini?', ['hivyo mwisho ni 30 Juni ya mwaka unaofuata']),
     ('Dividend withholding', 'query: Kodi ya zuio kwenye gawio (dividend) ni asilimia ngapi?', ['kampuni nyingine: 10%']),
     ('Professional service fee withholding', 'query: Nikimlipa mshauri wa kodi au mhasibu, nakata kodi ya zuio asilimia ngapi?', ['mkazi 5%, asiye mkazi 15%']),

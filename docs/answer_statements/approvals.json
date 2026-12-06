@@ -444,6 +444,27 @@
    "number": 27,
    "text_sha256": "7c97ff91ba94baad179ed219bf0cf4f5cdab9c6c503622449744e388df8dc42b",
    "source": "OSH Act No.5 of 2003 text (advisor read 2026-12-06); 2017 amendment (Cap.297) not yet checked"
+  },
+  "OSHA_penalties": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 16,
+   "text_sha256": "07ee10fec558215f2262d423552c7c117f82494f3a86aa1e483df2e97d9fd6bf",
+   "source": "OSH Act Cap. 297 s.17(6), TanzLII eng@2023-12-31 (founder copy)"
+  },
+  "osha_licence_renewal_frequency": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 23,
+   "text_sha256": "5392614fe2b6945c169c931d9d43d5f94d633a19fdfd953c6d6e745a5c48878d",
+   "source": "OSH Act Cap. 297 s.17(3), TanzLII eng@2023-12-31 (founder copy)"
+  },
+  "GN605A_key_sector_rates": {
+   "by": "founder",
+   "date": "2026-12-06",
+   "number": 15,
+   "text_sha256": "765deffcfde308e12d0eec43370acc344c005b5be9201484ae6220e6608b6b22",
+   "source": "GN 605A Second Schedule (R28 read 2026-12-05); item 5(c) wording"
   }
  }
 }

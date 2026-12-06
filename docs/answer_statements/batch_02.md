@@ -1,4 +1,4 @@
-# Answer statements, batch 02 (42 facts; 32 approved by the founder)
+# Answer statements, batch 02 (42 facts; 35 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -73,7 +73,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Fact (served index row):** OSHA na WCF ni taasisi mbili tofauti. OSHA husajili mahali pa kazi (Sheria ya OSHA Na.5 ya 2003), hukagua, na hutoa leseni ya utii kila mwaka — OSHA HAILIPI fidia ya ajali. Fidia ya ajali na magonjwa ya kazini hulipwa na WCF (mwajiri huchangia 0.5% ya mishahara). Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika. WCF huanza tangu mfanyakazi wa kwanza — HAKUNA kizingiti cha wafanyakazi wawili.
 - **Swahili statement:** OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.
 - **Source:** osha.go.tz FAQ (OSHA does not compensate; refer to WCF) item 17; osha.go.tz services (s.16 OSH Act 2003); wcf.go.tz | status: CONFIRMED | verified_by: yes
-- **Note:** APPROVED by the founder 2026-12-06 on the Act text. Source: OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) is NOT yet checked. s.2(1), s.16, s.17(3), s.11(1),(4), s.13(4) as stated in the fact.
+- **Note:** APPROVED by the founder 2026-12-06 on the Act text. Source: OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) was checked against the current consolidation eng@2023-12-31 (founder copy 2026-12-06): RESOLVED. s.2(1), s.16, s.17(3), s.11(1),(4), s.13(4) as stated in the fact.
 - **Checks:** figure not near the front
 
 ### 10. `small_headcount_still_register` (osha) — **APPROVED**
@@ -81,7 +81,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Fact (served index row):** Nina wafanyakazi wawili tu (au mmoja) dukani — je bado najisajili mahali fulani? Ndiyo. OSHA husajili maeneo YOTE ya kazi bila kikomo cha idadi ya wafanyakazi, na WCF huanza tangu mfanyakazi wa kwanza. Idadi ndogo ya wafanyakazi HAIONDOI wajibu wa kujisajili OSHA na WCF (mfuko wa fidia).
 - **Swahili statement:** Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.
 - **Source:** osha.go.tz (all workplaces, s.16 OSH Act 2003); wcf.go.tz (from first employee); cross-ref osha_vs_wcf_roles + wcf_threshold_no_minimum | status: CONFIRMED | verified_by: yes
-- **Note:** APPROVED by the founder 2026-12-06 on the Act text. Source: OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) is NOT yet checked. s.2(1), s.16, s.17(3), s.11(1),(4), s.13(4) as stated in the fact.
+- **Note:** APPROVED by the founder 2026-12-06 on the Act text. Source: OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) was checked against the current consolidation eng@2023-12-31 (founder copy 2026-12-06): RESOLVED. s.2(1), s.16, s.17(3), s.11(1),(4), s.13(4) as stated in the fact.
 - **Checks:** OK
 
 ### 11. `vat_threshold_200m_july2024_increase` (vat) — **APPROVED**
@@ -116,7 +116,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** -
 - **Checks:** OK
 
-### 15. `GN605A_key_sector_rates` (minimum_wage) — **not approved**
+### 15. `GN605A_key_sector_rates` (minimum_wage) — **APPROVED**
 
 - **Fact (served index row):** GN605A key sector rates: Selected confirmed GN 605A monthly minimum rates: Agricultural (crop/animal): TZS 175,000. Hotel 5-star/4-star: TZS 375,000. Bars, restaurants and one- and two-star hotels and lodgings (Second Schedule item 5(c)): TZS 195,000. Mining (prospecting): TZS 695,000. Energy international: TZS 765,900. Commercial banks: TZS 733,000. Construction Class I: TZS 515,000. Telecommunication: TZS 644,000. Industrial: TZS 200,000.
 - **Swahili statement:** Baadhi ya viwango vya kima cha chini kwa mwezi chini ya GN 605A: kilimo TZS 175,000; hoteli za nyota 5 na 4 TZS 375,000; baa, migahawa na hoteli za nyota moja na mbili TZS 195,000; uchimbaji na utafutaji wa madini TZS 695,000; benki za biashara TZS 733,000; ujenzi Daraja la I TZS 515,000; mawasiliano ya simu TZS 644,000; nishati ya kimataifa TZS 765,900.
@@ -124,17 +124,13 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** R28 READ 2026-12-05 from the GN 605A PDF itself (data/source_documents/labour/gn605a_2025_kazi_go_tz_official.pdf, Second Schedule): all NINE figures of the first draft matched the Order (the industrial-sector 200,000 = item 13 was then dropped for length, so the text carries eight) (175,000 = 1(a); 375,000 = 5(a); 195,000 = 5(c), which groups bars and restaurants with one- and two-star hotels and lodgings, so the wording was widened from 'hotel bars'; 695,000 = 10(a); 733,000 = 12(b)(i); 515,000 = 9(a); 644,000 = 3(b); 200,000 = 13; 765,900 = 7(a)). FOUNDER 2026-12-06: the locked fact now carries verified_by from this read, the Order as its source and the item 5(c) wording; NO card is pinned to this fact (cards 018/019 pin other facts; my earlier 'pinned by a card' was wrong), so no card needs re-approval; this statement still needs the founder's approval of its new text
 - **Checks:** OK
 
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
+### 16. `OSHA_penalties` (osha) — **APPROVED**
 
-### 16. `OSHA_penalties` (osha) — **not approved**
-
-- **Fact (served index row):** OSHA penalties: Failure to register or obtain OSHA compliance licence: fine TZS 1,000,000 to TZS 5,000,000 OR imprisonment up to 12 months OR both. Continuing offence: additional TZS 100,000 per day. Source: OHS Act No. 5 of 2003.
-- **Swahili statement:** Kutosajili mahali pa kazi au kutopata leseni ya utii ya OSHA: faini ya TZS 1,000,000 hadi TZS 5,000,000 AU kifungo hadi miezi 12 AU vyote viwili; kosa linaloendelea ni TZS 100,000 kwa siku.
-- **Source:** OHS Act No. 5 of 2003, TanzLII (tanzlii.org) | status: LOCKED | verified_by: NO
-- **Note:** HELD (founder 2026-12-06): the figures are the 2003 s.17(5) text (advisor read); do NOT approve until the 2017 amendment is checked for s.17(5) and s.11. OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) is NOT yet checked
+- **Fact (served index row):** OSHA penalties: Failure to obtain a certificate of registration or a compliance licence for occupying or using premises as a factory or workplace (OSH Act Cap. 297 s.17(6)): fine of not less than TZS 1,000,000 and not more than TZS 5,000,000, OR imprisonment for up to 12 months, OR both. Continuing offence: a fine of up to TZS 100,000 for each day.
+- **Swahili statement:** Kutosajili mahali pa kazi au kutopata leseni ya utii ya OSHA: faini ya TZS 1,000,000 hadi TZS 5,000,000 AU kifungo hadi miezi 12 AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa siku.
+- **Source:** TanzLII CURRENT consolidation of the Occupational Health and Safety Act, Cap. 297 (Act No. 5 of 2003), eng@2023-12-31, ss.11 and 17 copied by the founder 2026-12-06 (amendment notes: Act No. 4 of 2017 s.40 [the Finance Act 2017] a | status: CONFIRMED against the TanzLII consolidat | verified_by: yes
+- **Note:** APPROVED by the founder 2026-12-06 on s.17(6) of the TanzLII consolidation eng@2023-12-31 of Cap. 297 (founder copy 2026-12-06; includes Act No. 4 of 2017 s.40 and Act No. 5 of 2022 s.91). Wording: 'hadi TZS 100,000 kwa siku' (the text says up to; the draft said a flat amount). The Act number is not carried.
 - **Checks:** OK
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 17. `VAT_withholding_base_disputed` (vat) — **APPROVED**
 
@@ -171,9 +167,9 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 ### 21. `brela_partnership_registration` (company_registration) — **not approved**
 
 - **Fact (served index row):** brela partnership registration: A general partnership (ushirikiano wa kibiashara) in Tanzania can be registered with BRELA under the Business Names Registration Act or incorporated as a Limited Partnership. Required documents typically include: partnership deed, names and addresses of all partners, business name, nature of business, TIN for each partner. Exact current procedure and fees must be verified at brela.go.tz or via the ORS portal (ors.brela.go.tz) as requirements change by ministerial order.
-- **Swahili statement:** Ushirikiano wa kibiashara husajiliwa BRELA kama jina la biashara au kama ushirikiano wenye ukomo; nyaraka kwa kawaida ni mkataba wa ushirikiano, majina na anwani za washirika, jina la biashara, aina ya biashara na TIN ya kila mshirika.
+- **Swahili statement:** Ushirikiano wa kibiashara husajiliwa BRELA kama jina la biashara au kama ushirikiano wenye ukomo; nyaraka na ada zinategemea utaratibu wa sasa wa BRELA.
 - **Source:** brela.go.tz — ORS portal | status: HEDGE — specific steps unverifiable from | verified_by: NO
-- **Note:** the fact says exact fees and steps change by ministerial order, so none is stated
+- **Note:** REWRITTEN 2026-12-06 (founder): the document list is dropped (unverifiable, BRELA practice); a pointer only. Resent for approval.
 - **Checks:** OK
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
@@ -186,15 +182,13 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** the Act chapter numbers are not carried (R44)
 - **Checks:** OK
 
-### 23. `osha_licence_renewal_frequency` (osha) — **not approved**
+### 23. `osha_licence_renewal_frequency` (osha) — **APPROVED**
 
 - **Fact (served index row):** Leseni ya OSHA inahuishwa baada ya muda gani? Leseni ya utii ya OSHA hutolewa kila baada ya miezi 12, kwa hiyo mwajiri anaihuisha kila mwaka (Sheria ya Afya na Usalama Mahali pa Kazi). Kuendesha mahali pa kazi bila cheti cha usajili au leseni ya utii ni kosa.
 - **Swahili statement:** Leseni ya utii ya OSHA hutolewa kila baada ya miezi 12, kwa hiyo mwajiri anaihuisha kila mwaka.
-- **Source:** Occupational Safety and Health Act No.5 of 2003 (text read in full by the advisor 2026-12-06 from policyvault.africa/wp-content/uploads/policy/TZA692.pdf) s.17(3) | status: CONFIRMED against the 2003 Act text (adv | verified_by: yes
-- **Note:** REWRITTEN 2026-12-06 (founder: #23 was wrong as drafted, 'renewal not stated'): Act s.17(3), the compliance licence is issued every twelve months. Fact fixed (R37). Resent for approval. OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) is NOT yet checked
+- **Source:** TanzLII CURRENT consolidation of the Occupational Health and Safety Act, Cap. 297 (Act No. 5 of 2003), eng@2023-12-31, ss.11 and 17 copied by the founder 2026-12-06 (amendment notes: Act No. 4 of 2017 s.40 [the Finance Act 2017] a | status: CONFIRMED against the 2003 Act text (adv | verified_by: yes
+- **Note:** APPROVED by the founder 2026-12-06 on s.17(3) of the TanzLII consolidation eng@2023-12-31 of Cap. 297 (founder copy 2026-12-06; includes Act No. 4 of 2017 s.40 and Act No. 5 of 2022 s.91): the compliance licence is issued every twelve months.
 - **Checks:** OK
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 24. `nssf_employer_registration_deadline` (nssf) — **APPROVED**
 
@@ -225,7 +219,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Fact (served index row):** Afisa wa usalama kazini: HAPANA, mwajiri halazimiki kumwajiri afisa maalum. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao -- ni kuteua, si kuajiri mtu mpya. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi. (NOT a professionally hired/dedicated 'safety officer'.)
 - **Swahili statement:** Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao; kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi.
 - **Source:** Occupational Health and Safety Act, Cap.297 R.E.2023, s.11 | status: CORRECTED 2026-09-01 (Tier 3) -- un-hedg | verified_by: yes
-- **Note:** APPROVED by the founder 2026-12-06 on the Act text. Source: OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) is NOT yet checked. s.2(1), s.16, s.17(3), s.11(1),(4), s.13(4) as stated in the fact.
+- **Note:** APPROVED by the founder 2026-12-06 on the Act text. Source: OSH Act No.5 of 2003 text read in full by the advisor 2026-12-06 (policyvault.africa TZA692.pdf); TanzLII shows it as the 11 Apr 2003 to 30 Jun 2017 version, so the 2017 amendment (Cap.297) was checked against the current consolidation eng@2023-12-31 (founder copy 2026-12-06): RESOLVED. s.2(1), s.16, s.17(3), s.11(1),(4), s.13(4) as stated in the fact.
 - **Checks:** OK
 
 ### 28. `BRELA_COSOTA_split` (trademarks_ip) — **APPROVED**
@@ -358,4 +352,4 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** Part and section numbers are not carried (R44); the fact exists to disambiguate the Part number
 - **Checks:** OK
 
-*Mechanical checks failing: 3 of 42. Approved: 32 of 42.*
+*Mechanical checks failing: 3 of 42. Approved: 35 of 42.*

@@ -393,6 +393,11 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
          'GN 605A First Schedule lists 16 sectors; the Order does not state a sub-sector count (46 was our count of lettered sub-items, not a figure the Order states)'),
         ('GN605A_key_sector_rates', ('one- and two-star hotels and lodgings', 'TZS 195,000'), ('Hotel bars/restaurants',),
          'GN 605A Second Schedule item 5(c) groups bars and restaurants with one- and two-star hotels and lodgings; it is not a rate for bars inside hotels'),
+        # 2026-12-06 (founder, statement batch 2 #16 and #23, R28 from the TanzLII consolidation eng@2023-12-31): the penalty is s.17(6) with a continuing-offence figure of UP TO TZS 100,000 a day, and the compliance licence is issued every twelve months (the served row said the renewal period is not stated).
+        ('OSHA_penalties', ('TZS 1,000,000', 'TZS 5,000,000', 'miezi 12', 'hadi TZS 100,000'), ('additional TZS 100,000', 'Failure to register or obtain'),
+         'Cap. 297 s.17(6): fine 1M-5M or up to 12 months or both; a continuing offence is UP TO TZS 100,000 a day, not a flat additional amount'),
+        ('osha_licence_renewal_frequency', ('miezi 12', 'kila mwaka'), ('not explicitly stated', 'haijatajwa'),
+         'Cap. 297 s.17(3): the compliance licence is issued to the occupier every twelve months; the old HEDGE said the renewal period is not stated'),
         # 2026-12-05 (R37, advisor review of statement batch 2 item 20): the served row said the withheld amount is remitted on the 20th; Finance Act 2026 s.95 made it within 10 days after the end of the tax period.
         ('vat_withholding_certificate_timing', ('NOT LATER THAN', 'within 10 days after the end of each tax period', 'Finance Act 2026 s.95'), ('20th', 'remitting the withheld amount'),
          'Finance Act 2026 s.95 replaced VAT Act s.71(5): the withheld VAT is paid within ten days after the end of each tax period from 1 July 2026; the 20th is the return deadline and is not stated in this row'),

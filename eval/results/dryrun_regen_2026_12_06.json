@@ -1,0 +1,145 @@
+{
+  "_what": "Local offline dry-run of the 2026-12-06 R15 regen package (224 -> 224: six rows revised in place), before Kaggle.",
+  "_model": "intfloat/multilingual-e5-base",
+  "_offline": "HF_HUB_OFFLINE=1; weights already cached locally. The regen header's 'weights do not download locally' is true of DOWNLOADING, not of loading.",
+  "prospective_row_count": 224,
+  "deployed_row_count": 224,
+  "⚠️_rag_fact_count_must_be_bumped": {
+    "from": 224,
+    "to": 224,
+    "where": "kaggle/chike_config.json rag_fact_count",
+    "⛔_WHEN": "IN THE SAME COMMIT AS THE FETCHED .npy/.json ARTIFACTS, NEVER BEFORE. modal_app.py asserts this count against the loaded index and REFUSES TO SERVE on a mismatch (verified live 2026-08-24: HTTP 500). The config is fetched from GitHub at runtime, so bumping it while production still holds the old index takes production DOWN."
+  },
+  "anchor_uniqueness_new_guards": [
+    {
+      "guard": "OSHA penalty: fine, up to 12 months, up to TZS 100,000 a day",
+      "anchor": "hadi TZS 100,000 kwa kila siku",
+      "matches": 1,
+      "rows": [
+        76
+      ]
+    },
+    {
+      "guard": "OSHA licence renewal: every twelve months",
+      "anchor": "hutolewa kila baada ya miezi 12",
+      "matches": 1,
+      "rows": [
+        83
+      ]
+    }
+  ],
+  "anchor_faults_ALL_committed_guards": [
+    {
+      "guard": "OSHA/WCF small-count (Q14 verbatim)",
+      "anchor": "osha husajili",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 69,
+          "key": "osha_vs_wcf_roles"
+        },
+        {
+          "row": 70,
+          "key": "small_headcount_still_register"
+        }
+      ],
+      "accepted_benign": true
+    },
+    {
+      "guard": "OSHA/WCF small-count (Q14 verbatim)",
+      "anchor": "wcf huanza",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 69,
+          "key": "osha_vs_wcf_roles"
+        },
+        {
+          "row": 70,
+          "key": "small_headcount_still_register"
+        }
+      ],
+      "accepted_benign": true
+    },
+    {
+      "guard": "OSHA/WCF small-count (Q14 verbatim)",
+      "anchor": "mfanyakazi wa kwanza",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 69,
+          "key": "osha_vs_wcf_roles"
+        },
+        {
+          "row": 70,
+          "key": "small_headcount_still_register"
+        }
+      ],
+      "accepted_benign": true
+    }
+  ],
+  "anchor_faults_blocking": [],
+  "new_guards": [
+    {
+      "name": "OSHA penalty: fine, up to 12 months, up to TZS 100,000 a day",
+      "anchor": "hadi TZS 100,000 kwa kila siku",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the 'up to' continuing-offence clause exists only in the revised row (the old row said a flat additional amount)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii ni ipi? Faini ya TZS 1,000,000 ",
+        "Nina wafanyakazi wawili tu (au mmoja) dukani — je bado najisajili mahali fulani? Ndiyo. OSHA husajili maeneo Y",
+        "OSHA Tanzania: kila mwajiri lazima asajili mahali pa kazi na OSHA. Sheria inahusu maeneo yote ya kazi bila kik"
+      ]
+    },
+    {
+      "name": "OSHA licence renewal: every twelve months",
+      "anchor": "hutolewa kila baada ya miezi 12",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the twelve-month clause exists only in the revised row (the old row was a HEDGE saying the period is not stated)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Leseni ya OSHA inahuishwa baada ya muda gani? Leseni ya utii ya OSHA hutolewa kila baada ya miezi 12, kwa hiyo",
+        "OSHA na WCF ni taasisi mbili tofauti. OSHA husajili mahali pa kazi (Sheria ya OSHA Na.5 ya 2003), hukagua, na ",
+        "Umefungua karakana au sehemu mpya ya kazi? Usajili wa OSHA lazima ufanyike KABLA ya kuanza biashara — hakuna m"
+      ]
+    }
+  ],
+  "displacement_regressions_caused_by_this_package": [],
+  "pre_existing_failures_not_caused_by_this_package": [],
+  "changed_rows_self_retrieve": [
+    {
+      "key": "vat_late_registration_penalty",
+      "row": 62,
+      "self_retrieves": true
+    },
+    {
+      "key": "GN605A_sector_count",
+      "row": 73,
+      "self_retrieves": true
+    },
+    {
+      "key": "GN605A_key_sector_rates",
+      "row": 75,
+      "self_retrieves": true
+    },
+    {
+      "key": "OSHA_penalties",
+      "row": 76,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_withholding_certificate_timing",
+      "row": 80,
+      "self_retrieves": true
+    },
+    {
+      "key": "osha_licence_renewal_frequency",
+      "row": 83,
+      "self_retrieves": true
+    }
+  ],
+  "verdict": "SAFE TO RUN"
+}
