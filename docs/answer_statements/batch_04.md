@@ -104,7 +104,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 11. `severance_pay_income_tax` (income_tax) — **not approved**
 
-- **Fact (served index row):** Severance (malipo ya kuachishwa kazi) inakatwa kodi kiasi gani? Ni mapato ya ajira: yanaingia kwenye mapato yako na PAYE hukokotolewa kwa viwango vya kawaida vya mshahara kwa mkazi; hakuna kiwango maalum cha asilimia 15. Kuna kanuni za kugawa malipo ya miaka ya nyuma: thibitisha kiasi chako na TRA (Sheria ya Kodi ya Mapato).
+- **Fact (served index row):** Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi? Ndiyo, ni mapato ya ajira: yanaingia kwenye mapato yako na PAYE hukokotolewa kwa viwango vya kawaida vya mshahara kwa mkazi; hakuna kiwango maalum cha asilimia 15. Thibitisha na TRA (Sheria ya Kodi ya Mapato).
 - **Swahili statement:** Malipo ya kuachishwa kazi ni mapato ya ajira: yanaingia kwenye mapato yako na PAYE hukokotolewa kwa viwango vya kawaida vya mshahara kwa mkazi.
 - **Source:** Income Tax Act Cap.332 R.E.2023 (tra.go.tz, sha256 a128d329), s.7(2)(e) 'payment for redundancy or loss or termination of employment' is included in an individual's gains or profits from employment; s.7(4) allocation of such a pay | status: CONFIRMED | verified_by: yes
 - **Note:** ITA s.7(2)(e), s.7(4); not amended by FA2025/FA2026.

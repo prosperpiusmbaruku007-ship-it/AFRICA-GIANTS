@@ -392,6 +392,14 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         # 2026-12-06 (founder item 3, R37): the served row called TZS 175,000 the "floor"; a live reply said the range STARTS at 175,000. The lowest rate is 80,000 (Domestic Work 4(d)).
         ('GN605A_rate_range', ('cha chini kabisa ni TZS 80,000', 'TZS 765,900', 'TZS 175,000 ni kiwango cha kilimo'), ('floor', 'kuanzia TZS 175,000', 'kutoka TZS 175,000'),
          'GN 605A: the lowest monthly rate is TZS 80,000 (Domestic Work item 4(d)); TZS 175,000 is agriculture and the unspecified-sector rate, not the start of the range'),
+        # 2026-12-06 (founder: PAYE penalty approved with shilling values; batch-04 rank measurement): the currency point is TZS 20,000 (FA2024 s.97), so 5 points = TZS 100,000 and 15 points = TZS 300,000.
+        ('paye_penalty_rate', ('TZS 100,000 kwa mtu binafsi', 'TZS 300,000 kwa kampuni', 'Currency point moja ni TZS 20,000'), ('alama 5', 'alama 15'),
+         'Tax Administration Act s.89(2) with the Second Schedule currency point TZS 20,000 (FA2024 s.97): 5 x 20,000 = 100,000 and 15 x 20,000 = 300,000'),
+        ('late_return_penalty', ('TZS 100,000 (mtu binafsi)', 'TZS 300,000 (kampuni)', 'currency point moja ni TZS 20,000'), ('alama 5', 'alama 15'),
+         'same s.89(2) penalty and the same currency point as paye_penalty_rate'),
+        # severance row 214 ranked 7 for 'nikipewa kiinua mgongo nakatwa kodi gani': the colloquial word was absent (eval 2026-12-06, candidate B: ranks 1/1/2/1/1).
+        ('severance_pay_income_tax', ('kiinua mgongo', 'asilimia 15', 'PAYE'), ('alama',),
+         'Income Tax Act s.7(2)(e): a termination payment is employment income; the colloquial word kiinua mgongo leads the row so the vocabulary of the asker matches'),
         ('GN605A_sector_count', ('sekta 16', 'hakina kiwango kimoja'), ('ndogo 46', 'sekta ndogo'),
          'GN 605A First Schedule lists 16 sectors; the Order does not state a sub-sector count (46 was our count of lettered sub-items, not a figure the Order states)'),
         ('GN605A_key_sector_rates', ('one- and two-star hotels and lodgings', 'TZS 195,000'), ('Hotel bars/restaurants',),

@@ -1,0 +1,198 @@
+{
+  "_what": "Local offline dry-run of the 2026-12-06 R15 regen package (224 -> 224: four rows revised in place on top of the landed six-row index), before Kaggle.",
+  "_model": "intfloat/multilingual-e5-base",
+  "_offline": "HF_HUB_OFFLINE=1; weights already cached locally. The regen header's 'weights do not download locally' is true of DOWNLOADING, not of loading.",
+  "prospective_row_count": 224,
+  "deployed_row_count": 224,
+  "⚠️_rag_fact_count_must_be_bumped": {
+    "from": 224,
+    "to": 224,
+    "where": "kaggle/chike_config.json rag_fact_count",
+    "⛔_WHEN": "IN THE SAME COMMIT AS THE FETCHED .npy/.json ARTIFACTS, NEVER BEFORE. modal_app.py asserts this count against the loaded index and REFUSES TO SERVE on a mismatch (verified live 2026-08-24: HTTP 500). The config is fetched from GitHub at runtime, so bumping it while production still holds the old index takes production DOWN."
+  },
+  "anchor_uniqueness_new_guards": [
+    {
+      "guard": "GN 605A lowest rate is TZS 80,000 (not 175,000)",
+      "anchor": "cha chini kabisa ni TZS 80,000",
+      "matches": 1,
+      "rows": [
+        74
+      ]
+    },
+    {
+      "guard": "GN 605A lowest rate, second phrasing",
+      "anchor": "cha chini kabisa ni TZS 80,000",
+      "matches": 1,
+      "rows": [
+        74
+      ]
+    },
+    {
+      "guard": "PAYE late payment: shilling values",
+      "anchor": "kwa kampuni (currency points 15)",
+      "matches": 1,
+      "rows": [
+        1
+      ]
+    },
+    {
+      "guard": "Late return penalty: shilling values",
+      "anchor": "TZS 300,000 (kampuni)",
+      "matches": 1,
+      "rows": [
+        207
+      ]
+    },
+    {
+      "guard": "Severance: kiinua mgongo",
+      "anchor": "Severance au kiinua mgongo",
+      "matches": 1,
+      "rows": [
+        214
+      ]
+    }
+  ],
+  "anchor_faults_ALL_committed_guards": [
+    {
+      "guard": "OSHA/WCF small-count (Q14 verbatim)",
+      "anchor": "osha husajili",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 69,
+          "key": "osha_vs_wcf_roles"
+        },
+        {
+          "row": 70,
+          "key": "small_headcount_still_register"
+        }
+      ],
+      "accepted_benign": true
+    },
+    {
+      "guard": "OSHA/WCF small-count (Q14 verbatim)",
+      "anchor": "wcf huanza",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 69,
+          "key": "osha_vs_wcf_roles"
+        },
+        {
+          "row": 70,
+          "key": "small_headcount_still_register"
+        }
+      ],
+      "accepted_benign": true
+    },
+    {
+      "guard": "OSHA/WCF small-count (Q14 verbatim)",
+      "anchor": "mfanyakazi wa kwanza",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 69,
+          "key": "osha_vs_wcf_roles"
+        },
+        {
+          "row": 70,
+          "key": "small_headcount_still_register"
+        }
+      ],
+      "accepted_benign": true
+    }
+  ],
+  "anchor_faults_blocking": [],
+  "new_guards": [
+    {
+      "name": "GN 605A lowest rate is TZS 80,000 (not 175,000)",
+      "anchor": "cha chini kabisa ni TZS 80,000",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the lowest-rate clause exists only in the rewritten row 74 (the old English row called 175,000 the floor); served ranks were 101/80/93",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026",
+        "Kima cha chini cha mshahara (GN 605A): hakina kiwango kimoja kwa nchi nzima — kila sekta ina chake, sekta 16. ",
+        "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari "
+      ]
+    },
+    {
+      "name": "GN 605A lowest rate, second phrasing",
+      "anchor": "cha chini kabisa ni TZS 80,000",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same clause, a different phrasing",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026",
+        "PAYE kwa mshahara wa TZS 800,000 ni TZS 78,000 kamili. Hii ni jibu la mwisho, si mahesabu ya ziada.",
+        "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari "
+      ]
+    },
+    {
+      "name": "PAYE late payment: shilling values",
+      "anchor": "kwa kampuni (currency points 15)",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the shilling-valued corporate figure exists only in the revised PAYE row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, ",
+        "PAYE inalipwa lini? Mwajiri analipa PAYE aliyokata kwa TRA ndani ya siku 7 baada ya mwisho wa kila mwezi, yaan",
+        "Ukichelewesha kulipa mchango wa NSSF, adhabu (penalty) ni ASILIMIA 5 ya kiasi kisicholipwa."
+      ]
+    },
+    {
+      "name": "Late return penalty: shilling values",
+      "anchor": "TZS 300,000 (kampuni)",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the shilling-valued corporate figure exists only in the revised late-return row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Adhabu ya kuchelewa kuwasilisha return ya VAT au kodi ya mapato ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.",
+        "Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malip",
+        "Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pes"
+      ]
+    },
+    {
+      "name": "Severance: kiinua mgongo",
+      "anchor": "Severance au kiinua mgongo",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the colloquial word now leads the row; it ranked 7 before",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi? Ndiyo, ni mapato ya ajira: yanaingia kwe",
+        "Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, ",
+        "duration of maternity cash benefit: 12 weeks"
+      ]
+    }
+  ],
+  "displacement_regressions_caused_by_this_package": [],
+  "pre_existing_failures_not_caused_by_this_package": [],
+  "changed_rows_self_retrieve": [
+    {
+      "key": "GN605A_rate_range",
+      "row": 74,
+      "self_retrieves": true
+    },
+    {
+      "key": "paye_penalty_rate",
+      "row": 1,
+      "self_retrieves": true
+    },
+    {
+      "key": "late_return_penalty",
+      "row": 207,
+      "self_retrieves": true
+    },
+    {
+      "key": "severance_pay_income_tax",
+      "row": 214,
+      "self_retrieves": true
+    }
+  ],
+  "verdict": "SAFE TO RUN"
+}

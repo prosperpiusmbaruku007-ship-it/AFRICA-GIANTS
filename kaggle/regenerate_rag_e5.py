@@ -743,6 +743,12 @@ critical_queries = [
     # 2026-12-06 package (founder, statement batch 2 #16 and #23, from the TanzLII consolidation eng@2023-12-31): the OSHA penalty row and the licence-renewal row.
     ('OSHA penalty: fine, up to 12 months, up to TZS 100,000 a day', 'query: Adhabu ya kuendesha eneo la kazi bila usajili wa OSHA ni ipi?', ['hadi TZS 100,000 kwa kila siku']),
     ('OSHA licence renewal: every twelve months', 'query: Leseni ya OSHA inahuishwa baada ya muda gani?', ['hutolewa kila baada ya miezi 12']),
+    # 2026-12-06 second package (founder: row 74 minimum wage, PAYE penalty shilling values, severance vocabulary).
+    ('GN 605A lowest rate is TZS 80,000 (not 175,000)', 'query: kima cha chini cha mshahara kiko chini kabisa ni kiasi gani?', ['cha chini kabisa ni TZS 80,000']),
+    ('GN 605A lowest rate, second phrasing', 'query: mshahara wa chini kabisa Tanzania ni shilingi ngapi', ['cha chini kabisa ni TZS 80,000']),
+    ('PAYE late payment: shilling values', 'query: Nikichelewa kulipa PAYE kuna adhabu gani?', ['kwa kampuni (currency points 15)']),
+    ('Late return penalty: shilling values', 'query: Adhabu ya kuchelewa kuwasilisha return ya VAT ni nini?', ['TZS 300,000 (kampuni)']),
+    ('Severance: kiinua mgongo', 'query: nikipewa kiinua mgongo nakatwa kodi gani', ['Severance au kiinua mgongo']),
     ('Individual income tax return', 'query: Mwisho wa kuwasilisha return ya kodi ya mapato kwa mtu binafsi ni lini?', ['hivyo mwisho ni 30 Juni ya mwaka unaofuata']),
     ('Dividend withholding', 'query: Kodi ya zuio kwenye gawio (dividend) ni asilimia ngapi?', ['kampuni nyingine: 10%']),
     ('Professional service fee withholding', 'query: Nikimlipa mshauri wa kodi au mhasibu, nakata kodi ya zuio asilimia ngapi?', ['mkazi 5%, asiye mkazi 15%']),

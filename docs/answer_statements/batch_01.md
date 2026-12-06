@@ -12,7 +12,7 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 
 ### 2. `paye_penalty_rate` (paye) — **APPROVED**
 
-- **Fact (served index row):** Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, au alama 5 (mtu binafsi) au alama 15 (kampuni), kinachozidi. Thibitisha kiasi na TRA (Sheria ya Usimamizi wa Kodi).
+- **Fact (served index row):** Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, au TZS 100,000 kwa mtu binafsi (currency points 5) au TZS 300,000 kwa kampuni (currency points 15), kinachozidi. Currency point moja ni TZS 20,000. Thibitisha kiasi na TRA (Sheria ya Usimamizi wa Kodi).
 - **Swahili statement:** Ukichelewa kulipa PAYE, adhabu ni asilimia 2.5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi, au TZS 100,000 kwa mtu binafsi (currency points 5) au TZS 300,000 kwa kampuni (currency points 15), kinachozidi. Currency point moja ni TZS 20,000.
 - **Source:** Tax Administration Act Cap.438 R.E.2023, s.89(2)(a) -- the general penalty for failing to file a tax return or pay tax by the due date, applicable to PAYE as a tax law under this Act | status: CONFIRMED | verified_by: yes
 - **Note:** founder-edited and APPROVED 2026-12-06: shilling values added; 5 x 20,000 and 15 x 20,000 recorded in the locked fact (currency_point_computation), FA2024 s.97

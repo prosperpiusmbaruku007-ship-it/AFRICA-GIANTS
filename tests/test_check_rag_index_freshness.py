@@ -454,13 +454,13 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
     # THIRTY-NINTH FLIP (2026-12-06), still PENDING, THREE rows now: 73 (GN605A_sector_count: "sekta ndogo 46" dropped, the Order states no sub-sector count) and 75 (GN605A_key_sector_rates: item 5(c) groups bars and restaurants with one- and two-star hotels and lodgings) join row 80. Flip back to FRESH when the bundled regen lands.
     # THIRTY-EIGHTH FLIP (2026-12-05b), back to PENDING: ONE served row differs, 80 (vat_withholding_certificate_timing: the served text says the withheld VAT is remitted on the 20th; Finance Act 2026 s.95 made it within 10 days after the end of the tax period). Flip back to FRESH when that regen lands.
     # FORTY-FIRST FLIP (2026-12-06c), back to FRESH: the six-row regen shipped (Kaggle run of 211db20, 224 facts, 22 payload gates, 102 guards PASS, 223/224 self-retrieve with the one known miss [188]; fetched files verified IDENTICAL, rows and order, to build_fact_texts(); rows 62, 73, 75, 76, 80, 83 differ from the previously served index, nothing else).
-    # FORTY-SECOND FLIP (2026-12-06d), back to PENDING: ONE served row differs, 74 (GN605A_rate_range: the served `key: value` row called TZS 175,000 the "floor" and a live reply read it as the START of the range; the lowest GN 605A rate is TZS 80,000, Domestic Work 4(d), R37). Built with the Swahili-first text, served with the old; nothing else differs.
+    # FORTY-SECOND FLIP (2026-12-06d), back to PENDING: FOUR served rows differ, 1 (paye_penalty_rate: currency points in shillings), 74 (GN605A_rate_range: the served `key: value` row called TZS 175,000 the "floor" and a live reply read it as the START of the range; the lowest GN 605A rate is TZS 80,000, Domestic Work 4(d), R37). Built with the Swahili-first text, served with the old; 207 (late_return_penalty, same currency point) and 214 (severance_pay_income_tax: kiinua mgongo, rank 7 -> 1-2) also differ; nothing else.
     assert ok is False, (
         f"the live repo reports FRESH: the row-74 regen has landed. Flip back to `ok is True` and re-assert row 74: {report}")
     assert report["content_matches"] is False, report
     assert report["content_build_error"] is None, report
     for _d in ("kaggle/rag_facts_text.json", "chike-inference/rag_facts_text.json"):
-        assert [r["index"] for r in report["diverging"][_d]["rows"]] == [74], (_d, report["diverging"][_d]["reason"])
+        assert [r["index"] for r in report["diverging"][_d]["rows"]] == [1, 74, 207, 214], (_d, report["diverging"][_d]["reason"])
     for _d in ("kaggle", "chike-inference"):
         with open(os.path.join(REPO, _d, "rag_facts_text.json"), encoding="utf-8") as _fh:
             _srv = json.load(_fh)
@@ -544,7 +544,8 @@ def test_content_limb_passes_on_the_real_built_texts():
     assert ok is False, f"the real builder's output now matches the served index: the row-74 regen has landed. Flip back to `ok is True`, REAL == SERVED, and re-assert row 74: {rep}"
     assert rep["content_matches"] is False
     assert len(REAL_TEXTS) == 224 and len(SERVED_TEXTS) == 224
-    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == [74]
+    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == [1, 74, 207, 214]
+    assert "TZS 300,000 kwa kampuni" in REAL_TEXTS[1] and "alama 5" in SERVED_TEXTS[1] and "kiinua mgongo" in REAL_TEXTS[214] and "TZS 300,000 (kampuni)" in REAL_TEXTS[207]
     assert "cha chini kabisa ni TZS 80,000" in REAL_TEXTS[74] and "floor" in SERVED_TEXTS[74] and "floor" not in REAL_TEXTS[74]
     assert "s.103(1)(a)" in SERVED_TEXTS[62] and "TZS 200,000" not in SERVED_TEXTS[62]
     assert "sekta ndogo" not in SERVED_TEXTS[73] and "one- and two-star hotels and lodgings" in SERVED_TEXTS[75] and "Hotel bars/restaurants" not in SERVED_TEXTS[75]
