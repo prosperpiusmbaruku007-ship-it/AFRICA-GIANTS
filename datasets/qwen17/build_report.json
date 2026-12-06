@@ -1,7 +1,7 @@
 {
  "rows_built": 8992,
- "rows_kept": 7312,
- "train": 6669,
+ "rows_kept": 7314,
+ "train": 6671,
  "valid": 643,
  "dropped": {
   "duplicate": 749,
@@ -10,7 +10,6 @@
   "slot_number_missing": 10,
   "realism": 1,
   "authority_text": 38,
-  "polar_no_lead": 2,
   "sealed_paraphrase": 685
  },
  "sealed_questions_compared": 1392,
@@ -358,10 +357,10 @@
   },
   "AN01": {
    "floor": 200,
-   "primary": 1017,
-   "any": 1619,
-   "distinct_questions": 926,
-   "distinct_templates": 878,
+   "primary": 1018,
+   "any": 1621,
+   "distinct_questions": 927,
+   "distinct_templates": 879,
    "dup_share": 0.089,
    "valid_rows": 100,
    "under_floor": false,
@@ -370,7 +369,7 @@
   "AN02": {
    "floor": 200,
    "primary": 52,
-   "any": 1025,
+   "any": 1026,
    "distinct_questions": 52,
    "distinct_templates": 52,
    "dup_share": 0.0,
@@ -392,7 +391,7 @@
   "AN04": {
    "floor": 50,
    "primary": 48,
-   "any": 1020,
+   "any": 1021,
    "distinct_questions": 46,
    "distinct_templates": 48,
    "dup_share": 0.042,
@@ -414,7 +413,7 @@
   "AN06": {
    "floor": 50,
    "primary": 3,
-   "any": 975,
+   "any": 976,
    "distinct_questions": 3,
    "distinct_templates": 3,
    "dup_share": 0.0,
@@ -490,10 +489,10 @@
   },
   "H02": {
    "floor": 200,
-   "primary": 196,
-   "any": 202,
-   "distinct_questions": 186,
-   "distinct_templates": 146,
+   "primary": 197,
+   "any": 203,
+   "distinct_questions": 187,
+   "distinct_templates": 147,
    "dup_share": 0.051,
    "valid_rows": 18,
    "under_floor": true,
@@ -823,7 +822,7 @@
   "paye_band_2_rate": {
    "topic": "paye",
    "answered": 9,
-   "distractor": 20,
+   "distractor": 21,
    "abstain": 1,
    "status": "covered"
   },
@@ -2110,7 +2109,7 @@
   },
   "paye_remittance_deadline": {
    "topic": "paye",
-   "answered": 65,
+   "answered": 67,
    "distractor": 17,
    "abstain": 9,
    "status": "covered"
@@ -2384,7 +2383,7 @@
   "wcf_contribution_base": {
    "topic": "wcf",
    "answered": 56,
-   "distractor": 13,
+   "distractor": 14,
    "abstain": 13,
    "status": "covered"
   }
@@ -2397,8 +2396,8 @@
   "C05": 299,
   "C06": 732,
   "C13": 241,
-  "C07": 1246,
-  "C08": 263,
+  "C07": 1247,
+  "C08": 264,
   "C10": 100,
   "C09": 300,
   "C11": 115,
@@ -2406,6 +2405,6 @@
  },
  "by_kind": {
   "understand": 5308,
-  "answer": 2004
+  "answer": 2006
  }
 }

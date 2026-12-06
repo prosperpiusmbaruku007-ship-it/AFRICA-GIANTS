@@ -2,7 +2,7 @@
  "_what": "Authored question batch 01j (2026-12-06): the 11 facts approved from statement batch 04 (founder, 2026-12-06). Eight registers each (formal, everyday, business, rural, mix, typo, fragment, mtaani); every yes/no carries its lead; no figure or 3-word run of the statement is copied; mtaani = Tanzanian street Swahili, mix = Swahili-English code-mixing.",
  "paye_remittance_deadline": [
   {
-   "q": "Je, ni lini mwajiri anapaswa kuwasilisha kodi ya mshahara aliyozuia kwa TRA?",
+   "q": "Ni lini mwajiri anapaswa kuwasilisha kodi ya mshahara aliyozuia kwa TRA?",
    "reg": "formal",
    "ask": "D"
   },
