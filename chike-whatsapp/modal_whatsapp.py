@@ -259,6 +259,9 @@ CLARIFY_SLOTS = modal.Dict.from_name("chike-clarify-slots-kv", create_if_missing
 CORE_SESSIONS = modal.Dict.from_name("chike-core-sessions-kv", create_if_missing=True)
 # INVITE BLOCKLIST: senders who wrote ACHA / STOP. A salted hash, an opt-out flag and a date only. NOT in _futa_stores on purpose: a FUTA deletion must not re-allow contact (handler_core.OPT_OUT_TEXT).
 INVITE_BLOCKLIST = modal.Dict.from_name("chike-invite-blocklist-kv", create_if_missing=True)
+# FUTA DELETION LIST (founder, 2026-12-06): every sender hash a FUTA deletion covered, with the date and NOTHING else (like the ACHA blocklist). It is NOT in _futa_stores on purpose: it must SURVIVE the deletion, because it is
+# what keeps a deleted participant out of local backups (scripts/futa_sync.py) and out of training data (scripts/futa_deletion.filter_rows).
+FUTA_DELETIONS = modal.Dict.from_name("chike-futa-deletions-kv", create_if_missing=True)
 # chike-core's operational events (a GPU-snapshot restore that fell back to a normal load). Read by the one-minute sweep below; contains reasons and builds only.
 CORE_OPS = modal.Dict.from_name("chike-core-ops-kv", create_if_missing=True)
 # OUTBOX (founder, 2026-12-02): an answer that could not be SENT for a transient reason (send ceiling, bridge down) is queued here and retried by the one-minute sweep. Key = the idempotency key (the review id,
@@ -3067,6 +3070,12 @@ async def futa_confirm(sender: str, sender_lid: str = None, text: str = "NDIO"):
         lhashes = _futa_ledger_hashes(sender, sender_lid, settings)
         stores = _futa_stores()
         ledger_ids = core.ledger_ids_for(list(LEDGER_INDEX.keys()), lhashes)      # KEYS ONLY: no ledger row is read
+        try:                                                     # BEFORE the purge: a crash mid-deletion must still leave the person on the list
+            _day = _t.strftime("%Y-%m-%d", _t.gmtime())
+            for _h in hashes:
+                FUTA_DELETIONS.put(_h, {"date": _day}, skip_if_exists=True)
+        except Exception as e:                                   # noqa: BLE001
+            print(f"[futa] deletion-list write failed ({type(e).__name__}): the purge continues, the list must be completed by hand", flush=True)
         counts = core.futa_purge(stores, hashes, digits, lhashes)
         try:
             vol = await _futa_volume_delete(hashes)

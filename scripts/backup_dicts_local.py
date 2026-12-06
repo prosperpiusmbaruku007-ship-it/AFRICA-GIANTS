@@ -114,12 +114,27 @@ def main(argv):
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out_dir = os.path.join(_ROOT, "scratch", "backups", stamp)
     stores = {label: (name, _read_dict(name)) for label, name in DICTS.items()}
+    # FUTA (founder, 2026-12-06): a participant who sent FUTA is deleted from our records, and that includes this machine. Apply the LOCAL deletion list to what is about to be written;
+    # after the write, refresh the list from Modal and purge every existing backup (scripts/futa_sync.py).
+    sys.path.insert(0, os.path.join(_ROOT, "scripts"))
+    import futa_deletion as FD
+    _local = FD.load_list()
+    if _local:
+        for _label, (_name, _items) in list(stores.items()):
+            if _items is not None and isinstance(_items, list) and _items and isinstance(_items[0], tuple):
+                _kept, _n = FD.purge_mapping({k: v for k, v in _items}, set(_local))
+                stores[_label] = (_name, list(_kept.items()))
     stores["archive_aggregates"] = ("volume:chike-archive/archive/aggregates", _read_aggregates())
     manifest = write_backup(stores, out_dir)
     print(f"backup written and verified (read back): {os.path.relpath(out_dir, _ROOT)}")
     for label, e in manifest["stores"].items():
         print(f"  {label:<20}{e['count']:>6} entries" + ("" if e["exists"] else "   (store does not exist yet)"))
     print("NOT backed up by design: the bridge auth store (WhatsApp login). Nothing was uploaded or committed.")
+    try:
+        import futa_sync
+        futa_sync.sync(quiet=False)
+    except Exception as e:                                           # noqa: BLE001
+        print(f"WARNING: the FUTA deletion list could NOT be refreshed ({type(e).__name__}); run scripts/futa_sync.py before trusting any backup")
     return 0
 
 

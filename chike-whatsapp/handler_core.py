@@ -3878,7 +3878,7 @@ FUTA_PROMPT_TEXT = (
     "Kuthibitisha, jibu *NDIO* ndani ya dakika 10. Usipojibu, hakuna kitakachofutwa."
 )
 FUTA_DONE_TEXT = (
-    "Imekamilika. Maswali yako, majibu na rekodi za ukaguzi zimefutwa. Tumebaki na hesabu tu zisizo na maandishi yako wala namba yako. "
+    "Imekamilika. Maswali yako, majibu na rekodi za ukaguzi zimefutwa kwenye rekodi zetu, na hayatatumika kwenye mafunzo ya baadaye. Tumebaki na hesabu tu zisizo na maandishi yako wala namba yako. "
     "(Mazungumzo yaliyo kwenye simu yako au WhatsApp hayabadiliki.) Ukiuliza tena, utaanza upya."
     " Ukiwa umewahi kuandika ACHA, tunabaki na alama hiyo tu: kitambulisho chako kilichofichwa (si namba yako), alama ya ACHA na tarehe, ili tusikutumie ujumbe tena. Ukitaka hiyo pia ifutwe, tuambie."
 )

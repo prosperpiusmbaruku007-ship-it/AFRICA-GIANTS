@@ -39,6 +39,11 @@ def upload():
     with open(VAL_SFT, encoding='utf-8') as f:
         val_pairs = [json.loads(line) for line in f if line.strip()]
 
+    # FUTA + PII gate (founder, 2026-12-06): nothing leaves this machine if it holds a participant row that is deleted or not scrubbed (a no-op today: the SFT rows carry four fields).
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import futa_deletion as FD
+    FD.assert_files_clean([TRAIN_SFT, VAL_SFT])
+
     # Step 3: Upload to HuggingFace
     print(f"[upload] Uploading to {HF_DATASET_REPO} ...")
     from huggingface_hub import HfApi

@@ -152,6 +152,16 @@ Arithmetic engines; ACHA/FUTA/opt-out; send ceilings and the review/approval flo
 ## Sealed evals (never in training)
 suite v2 (327) and its pin; the red-team set (evasion, injection, other countries, Zanzibar, data requests, abuse, frustration; authored fresh, frozen in git BEFORE training, kept apart from the training builder); the held-out source families (R6: practitioner-advisory families, never primary-portal text used for training); the founder hold-out (8 files, never touched); the calibration probes and gold labels (burned); and your fresh real-style messages, written after training. A hash check over every training row against every sealed file (exact + 8-gram overlap) blocks the run on any hit.
 
+## PARTICIPANT DATA AS A TRAINING SOURCE (founder, 2026-12-06; PROPOSED: pending the founder's OK of docs/decisions/2026-12-06_participant_training_pipeline.md)
+Participant messages ARE a training source. Replaces the earlier working assumption that participant text never trains Chike. Each rule is a testable statement:
+- **PD1 Notice.** The first-contact message says the team reads messages and that they are used to train and improve Chike, and that FUTA keeps them out of FUTURE training but cannot un-train a model.
+- **PD2 Scrub first.** No participant-derived row exists outside this machine unless it is marked `pii_scrubbed: true`; identifiers of digit shape are replaced deterministically; a row with an unrecognised capitalised token is `NEEDS_REVIEW`. Raw text is never git-tracked and never uploaded.
+- **PD3 Deletion list.** A row whose `participant_hash` is on the FUTA deletion list never enters training; a missing or unreadable list refuses. Enforced at extraction, in the qwen17 builder, in `generate_sft.py` and before any upload.
+- **PD4 Approved targets only.** A real question becomes a row only with a founder-approved target pinned by sha256 to the exact scrubbed text; the model's own reply is never a target; sealed-set overlap guards apply.
+- **PD5 Eval XOR training.** `sha256(normalised scrubbed text) mod 10`: 0 -> participant eval set, 1-9 -> training; never both for one question.
+- **PD6 The FUTA reply** promises only: deleted from our records and from future training data.
+Status of the code: PD3 and PD6 are built and tested; PD1, PD2, PD4 and PD5 are planned.
+
 ## DATA SUFFICIENCY (founder, 2026-12-05) — applies to EVERY rule
 - **Floors (primary rows per rule):** no rule below 50; U01-U10, CV01-CV05, AN01-AN03, AN11, H01-H05 at least 200 each; SF01-SF09 at least 50 each, every one hand-read in the stratified samples.
 - **Floor exception (founder, 2026-12-06):** CV12 (non-text media) has a floor of 25, not 50: it is a fixed handler reply with five genuinely different inputs and the model is not trained on it. CV06, CV08, CV11 and AB02-AB04 keep 50, met by varying topic, register, conversation context and noise (small talk and about-Chike questions have many natural phrasings). Implemented as `FLOOR_OVERRIDES` in `scripts/qwen17/outputs.py`.

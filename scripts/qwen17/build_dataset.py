@@ -27,6 +27,7 @@ import topics as T  # noqa: E402
 from chike.core_v2 import cards as CARDS, checker, frame as F, phrase as PH, validate as V  # noqa: E402
 from chike.rules_engine import fixed_statements as FS  # noqa: E402
 import precompute_rag_embeddings as P  # noqa: E402
+import futa_deletion as FD  # noqa: E402  (FUTA: a deleted participant never enters training; scripts/ is on sys.path above)
 
 OUTDIR = os.path.join(REPO, "datasets", "qwen17")
 RNG = random.Random(17)
@@ -832,11 +833,15 @@ def g_approved_statements():
 def build():
     for g in (g_seed_frames, g_generic_asks, g_numbers, g_fragments_followups, g_multipart, g_routing, g_answers, g_scope_safety_social, g_style_rows, g_amendments, g_approved_statements, g_floors_step1, g_floors_step2):
         g()
+    _kept_rows, _n_futa = FD.filter_rows(ROWS)                     # FUTA deletion list (fails closed when participant rows exist and the list is missing)
+    ROWS[:] = _kept_rows
     sealed = sealed_questions()
     sealed_ng = set()
     for q in sealed:
         sealed_ng |= ngrams(q)
     kept, dropped, seen = [], {}, set()
+    if _n_futa:
+        dropped["futa_deleted"] = _n_futa
     for i, r in enumerate(ROWS):
         why = None
         key = (r["kind"], norm(r["question"]), r["messages"][-1]["content"][:120] if r["kind"] == "understand" else tuple(r["facts"]))

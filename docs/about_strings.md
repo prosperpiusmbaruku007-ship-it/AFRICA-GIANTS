@@ -6,13 +6,19 @@
 |---|---|---|---|
 | **cost** | Chike ni bure kwa sasa. Baadaye kunaweza kuwa na malipo, huenda kupitia mfumo mwingine. Hatuahidi kwamba itaendelea kuwa bure. | free for now; payment likely later, possibly under a different system | no price; no promise that it stays free |
 | **who_reads** | Ndiyo, timu ya Africa Giants husoma ujumbe unaotuma. Huduma hii iko katika majaribio yanayosimamiwa na watu. | the team reads the messages (supervised pilot) | no claim that nobody reads, no claim about who within the team |
-| **retention_use** | Ujumbe wako unahifadhiwa kwa sasa na unatumika kufundisha na kuboresha Chike. Utaratibu huu unaweza kubadilika baadaye. Kufuta taarifa zako zilizohifadhiwa, andika FUTA. | kept for now; used to train and improve Chike; may change; FUTA deletes stored data | no retention period; **no "we do not share your data"** (not a fact you gave); see the FUTA caveat below |
+| **retention_use** | Ujumbe wako unahifadhiwa kwa sasa na unatumika kufundisha na kuboresha Chike. Utaratibu huu unaweza kubadilika baadaye. Kufuta taarifa zako, andika FUTA: zitafutwa kwenye rekodi zetu na hazitatumika kwenye mafunzo ya baadaye. Kilichokwisha kutumika kufundisha hakiwezi kuondolewa. | kept for now; used to train and improve Chike; may change; FUTA deletes stored data | no retention period; **no "we do not share your data"** (not a fact you gave); see the FUTA caveat below |
 | **operator** | Chike inaendeshwa na Africa Giants. Si TRA, si serikali wala taasisi nyingine. | Africa Giants runs Chike; it is not TRA, the government or any other entity | nothing else about the company |
-| **number_source** | **NEEDS YOUR FACT.** The audit cannot say how a participant's number reached us. A safe draft if it is true: "Namba yako tumeipata kutoka kwako: uliwasiliana nasi au ulikubali kushiriki majaribio haya. Ukitaka tusikutumie tena, andika ACHA." | (to be confirmed by you) | the current `V2_PRIVACY` says "Timu ya Africa Giants ilikutumia mwaliko huu": that asserts an invitation; confirm it is true for every participant before it is reused |
+| **number_source** | **KEEP THE CURRENT TEXT, UNCHANGED (founder, 2026-12-06):** `V2_PRIVACY` = "Timu ya Africa Giants ilikutumia mwaliko huu. Samahani kama hukutarajia ujumbe huu. Ukitaka tusikutumie tena, andika ACHA." | the Africa Giants team sent the invitation | nothing else about how the number was obtained |
 | **identity** | Mimi ni Chike, msaidizi (AI) wa Africa Giants. Ninajibu kwa Kiswahili maswali ya kodi, ajira na usajili wa biashara Tanzania. Majibu mengi husomwa na mtu kabla ya kukufikia. | taken from the APPROVED first-contact text | no claim of being human (TN04) |
 | **what_to_write** | Usitume nywila, namba za benki wala taarifa binafsi zisizo za lazima. | taken from the APPROVED first-contact text | |
 | **stop_info** (you specified it) | Ukitaka tusikutumie tena, andika ACHA. Kufuta taarifa zako, andika FUTA. | the exact words that act | no action is taken by this reply, ever |
 | **restart_TBD** | **NOT DRAFTED.** Your facts do not say how a person who wrote ACHA is re-invited. | | |
+
+## UPDATE 2026-12-06 (founder's decisions): FUTA is now real
+
+- **Built and tested, not yet deployed:** FUTA writes a permanent hash-only deletion list BEFORE it purges; `scripts/futa_sync.py` purges that participant from EVERY local backup (and new backups are written already filtered), logged by counts only; the qwen17 builder, `generate_sft.py` and every upload call the deletion-list check, and a missing list refuses (`docs/decisions/2026-12-06_participant_training_pipeline.md`). The FUTA reply (`FUTA_DONE_TEXT`) now promises only: deleted from our records and from future training data.
+- **Still true, so the notice must say it:** nothing can remove text from a model that already trained on it; WhatsApp's own copies are unaffected. The retention reply and the proposed first-contact bullet both say so.
+- The audit below is kept as the record of what was found BEFORE this fix.
 
 ## Your question: does FUTA delete the user's messages from the TRAINING data too?
 

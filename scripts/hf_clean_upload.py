@@ -39,6 +39,11 @@ def delete_old_files(api, token):
         print("No old files to delete")
 
 def upload_sft_files(api, token):
+    # FUTA + PII gate (founder, 2026-12-06): see scripts/futa_deletion.assert_files_clean
+    import sys as _sys
+    _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import futa_deletion as FD
+    FD.assert_files_clean([os.path.join(SFT_DIR, f) for f in ("train_sft.jsonl", "val_sft.jsonl") if os.path.exists(os.path.join(SFT_DIR, f))])
     for fname in ["train_sft.jsonl", "val_sft.jsonl"]:
         local = os.path.join(SFT_DIR, fname)
         if not os.path.exists(local):

@@ -37,6 +37,13 @@ def load_all_pairs():
                     # Skip eval-set pairs from training
                     if not p.get("eval_set", False):
                         all_pairs.append(p)
+    # FUTA (founder, 2026-12-06): a deleted participant never enters training. fmt_pair strips provenance, so the check happens HERE, on the pairs.
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import futa_deletion as FD
+    all_pairs, _n_futa = FD.filter_rows(all_pairs)
+    if _n_futa:
+        print(f"FUTA deletion list: {_n_futa} pair(s) of deleted participants excluded")
     return all_pairs
 
 def fmt_pair(p):
