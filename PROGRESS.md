@@ -25335,3 +25335,10 @@ Total: 200 questions | Pass: 160 | Fail: 40 | **Overall: 80.0%** — Gate FAILED
 - GitHub: main branch
 - HuggingFace token: Kaggle secret `AFRICA_GIANTS`
 - Local pipeline: Ollama (qwen2.5:7b generation, nomic-embed-text dedup/embeddings)
+
+## 2026-12-06 (resume, part 4) -- DEPLOY WINDOW DONE (39c44b5 LIVE); TARGETED LIVE CHECK READ; PAYE PENALTY STATEMENT DRAFTED
+- Pushed 39c44b5 with the full hook (7046 passed). Preflight exit 0, `app stop` then deploy 15.8 s, `/health` build 39c44b5, post_deploy_warm exit 0 (chike-core start 123 s plain, chike-inference warm 47 s, 224 index rows). Live check `eval/controls/verify_six_row_regen_deploy_live_2026_12_06.py` -> `eval/results/verify_six_row_regen_deploy_live_2026_12_06.json`, replies READ: rows 75, 76, 80, 83 correct; negatives (SDL 7th, VAT 18%) unchanged.
+- **Row 62 (VAT late-registration penalty): NOT a fix.** Three phrasings all return a vague fact-path reply with no figure ("adhabu au faini. Thibitisha na TRA"). Not wrong, but the new currency-point text is not reaching the answer; the row is an English-key row. Rank not measured (e5 blocked locally); step zero of R15 applies before any wording work.
+- **Row 73 neighbour defect:** the reply says the range runs "kutoka TZS 175,000 hadi TZS 765,900"; the Order's lowest rate is TZS 80,000 (Domestic Work 4(d)). Sourced from another index row, not 73; queued, not fixed.
+- R28 row 12 drafted (see docs/r28_queue.md); founder approval needed before batch_01.md #2 is edited.
+- NOT done this session: question batch 2 for the newly approved facts and the qwen17 rebuild.

@@ -1,0 +1,85 @@
+{
+ "generated": "2026-12-06T14:27:05Z",
+ "rows": [
+  {
+   "id": "r62",
+   "q": "Nisipojisajili VAT kwa wakati, faini ni shilingi ngapi?",
+   "reply": "Kukosa kusajili VAT kwa wakati kunaweza kusababisha adhabu ya riba au faini. Thibitisha na TRA (tra.go.tz).",
+   "path": "fact",
+   "model_calls": 2,
+   "guards": [],
+   "secs": 28.4,
+   "error": null
+  },
+  {
+   "id": "r73",
+   "q": "Kima cha chini cha mshahara ni sawa kwa kila sekta?",
+   "reply": "Hapana. Kima cha chini cha mshahara kinatofautiana sana kulingana na sekta — kutoka TZS 175,000 hadi TZS 765,900 kwa mwezi. Hakuna kiwango kimoja kwa nchi nzima. Thibitisha kiwango halisi cha sekta yako na PKF Eastern Africa au VELMA Law.",
+   "path": "fact",
+   "model_calls": 2,
+   "guards": [],
+   "secs": 14.3,
+   "error": null
+  },
+  {
+   "id": "r75",
+   "q": "Mshahara wa chini kwa mfanyakazi wa shamba ni kiasi gani?",
+   "reply": "Kwa kazi uliyotaja (mazao au mifugo) kiwango ni TZS 175,000 kwa mwezi. Sekta ya kilimo ina viwango zaidi ya kimoja kwa mwezi: mazao au mifugo TZS 175,000; misitu TZS 185,000; uvuvi TZS 300,000. Chanzo: GN 605A, Jedwali la Pili, inayotumika tangu 1 Januari 2026. Viwango vya kwa saa, siku na wiki pia vimo kwenye Agizo hilo. Thibitisha na Ofisi ya Kazi (kazi.go.tz).",
+   "path": "engine:fixed_statement",
+   "model_calls": 1,
+   "guards": [],
+   "secs": 5.4,
+   "error": null
+  },
+  {
+   "id": "r76",
+   "q": "Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA ni ipi?",
+   "reply": "Faini ya TZS 1,000,000 hadi TZS 5,000,000, AU kifungo hadi miezi 12, AU vyote viwili. Kosa linaloendelea linasababisha adhabu ya ziada ya hadi TZS 100,000 kwa kila siku. Thibitisha na osha.go.tz.",
+   "path": "fact",
+   "model_calls": 2,
+   "guards": [],
+   "secs": 14.3,
+   "error": null
+  },
+  {
+   "id": "r80",
+   "q": "Cheti cha VAT ya zuio kinatolewa lini na kinalipwa TRA lini?",
+   "reply": "Cheti cha VAT ya zuio kinatolewa SIKU AMBAYO VAT INAWEZA KULIPWA — si tarehe 20. Thibitisha na tra.go.tz. Kiasi kilichozuiwa kinalipwa TRA ndani ya siku 10 baada ya mwisho wa kipindi cha kodi, tangu 1 Julai 2026 (Finance Act 2026 s.95).",
+   "path": "fact",
+   "model_calls": 2,
+   "guards": [],
+   "secs": 15.6,
+   "error": null
+  },
+  {
+   "id": "r83",
+   "q": "Leseni ya OSHA inahuishwa kila baada ya muda gani?",
+   "reply": "Leseni ya utii ya OSHA hutolewa kila baada ya miezi 12, kwa hiyo mwajiri anaihuisha kila mwaka (Sheria ya Afya na Usalama Mahali pa Kazi). Kuendesha mahali pa kazi bila cheti cha usajili au leseni ya utii ni kosa. Thibitisha na osha.go.tz.",
+   "path": "fact",
+   "model_calls": 2,
+   "guards": [],
+   "secs": 14.2,
+   "error": null
+  },
+  {
+   "id": "neg_01",
+   "q": "SDL inalipwa tarehe ngapi?",
+   "reply": "SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata. Thibitisha na TRA (tra.go.tz).",
+   "path": "fact",
+   "model_calls": 2,
+   "guards": [],
+   "secs": 9.8,
+   "error": null
+  },
+  {
+   "id": "neg_02",
+   "q": "kiwango cha VAT ni asilimia ngapi?",
+   "reply": "Kiwango cha kawaida cha VAT ni asilimia 18. Hakuna kiwango cha asilimia 14. Thibitisha na TRA (tra.go.tz).",
+   "path": "fact",
+   "model_calls": 2,
+   "guards": [],
+   "secs": 10.7,
+   "error": null
+  }
+ ]
+}
