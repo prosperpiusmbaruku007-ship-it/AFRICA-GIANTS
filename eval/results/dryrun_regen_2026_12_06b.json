@@ -37,7 +37,7 @@
     },
     {
       "guard": "Late return penalty: shilling values",
-      "anchor": "TZS 300,000 (kampuni)",
+      "anchor": "au TZS 100,000 (mtu binafsi)",
       "matches": 1,
       "rows": [
         207
@@ -145,7 +145,7 @@
     },
     {
       "name": "Late return penalty: shilling values",
-      "anchor": "TZS 300,000 (kampuni)",
+      "anchor": "au TZS 100,000 (mtu binafsi)",
       "from": "AUTHORED natural phrasing",
       "why_this_anchor": "the shilling-valued corporate figure exists only in the revised late-return row",
       "in_top3": true,

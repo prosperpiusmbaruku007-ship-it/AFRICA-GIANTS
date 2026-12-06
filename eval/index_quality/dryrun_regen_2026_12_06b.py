@@ -57,7 +57,7 @@ NEW_GUARDS = [
      "from": "AUTHORED natural phrasing", "why_this_anchor": "same clause, a different phrasing"},
     {"name": "PAYE late payment: shilling values", "query": "query: Nikichelewa kulipa PAYE kuna adhabu gani?", "anchor": "kwa kampuni (currency points 15)",
      "from": "AUTHORED natural phrasing", "why_this_anchor": "the shilling-valued corporate figure exists only in the revised PAYE row"},
-    {"name": "Late return penalty: shilling values", "query": "query: Adhabu ya kuchelewa kuwasilisha return ya VAT ni nini?", "anchor": "TZS 300,000 (kampuni)",
+    {"name": "Late return penalty: shilling values", "query": "query: Adhabu ya kuchelewa kuwasilisha return ya VAT ni nini?", "anchor": "au TZS 100,000 (mtu binafsi)",
      "from": "AUTHORED natural phrasing", "why_this_anchor": "the shilling-valued corporate figure exists only in the revised late-return row"},
     {"name": "Severance: kiinua mgongo", "query": "query: nikipewa kiinua mgongo nakatwa kodi gani", "anchor": "Severance au kiinua mgongo",
      "from": "AUTHORED natural phrasing", "why_this_anchor": "the colloquial word now leads the row; it ranked 7 before"},

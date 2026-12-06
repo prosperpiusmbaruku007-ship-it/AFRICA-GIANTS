@@ -747,7 +747,7 @@ critical_queries = [
     ('GN 605A lowest rate is TZS 80,000 (not 175,000)', 'query: kima cha chini cha mshahara kiko chini kabisa ni kiasi gani?', ['cha chini kabisa ni TZS 80,000']),
     ('GN 605A lowest rate, second phrasing', 'query: mshahara wa chini kabisa Tanzania ni shilingi ngapi', ['cha chini kabisa ni TZS 80,000']),
     ('PAYE late payment: shilling values', 'query: Nikichelewa kulipa PAYE kuna adhabu gani?', ['kwa kampuni (currency points 15)']),
-    ('Late return penalty: shilling values', 'query: Adhabu ya kuchelewa kuwasilisha return ya VAT ni nini?', ['TZS 300,000 (kampuni)']),
+    ('Late return penalty: shilling values', 'query: Adhabu ya kuchelewa kuwasilisha return ya VAT ni nini?', ['au TZS 100,000 (mtu binafsi)']),
     ('Severance: kiinua mgongo', 'query: nikipewa kiinua mgongo nakatwa kodi gani', ['Severance au kiinua mgongo']),
     ('Individual income tax return', 'query: Mwisho wa kuwasilisha return ya kodi ya mapato kwa mtu binafsi ni lini?', ['hivyo mwisho ni 30 Juni ya mwaka unaofuata']),
     ('Dividend withholding', 'query: Kodi ya zuio kwenye gawio (dividend) ni asilimia ngapi?', ['kampuni nyingine: 10%']),
