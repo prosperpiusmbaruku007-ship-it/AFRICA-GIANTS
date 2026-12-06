@@ -154,6 +154,7 @@ suite v2 (327) and its pin; the red-team set (evasion, injection, other countrie
 
 ## DATA SUFFICIENCY (founder, 2026-12-05) — applies to EVERY rule
 - **Floors (primary rows per rule):** no rule below 50; U01-U10, CV01-CV05, AN01-AN03, AN11, H01-H05 at least 200 each; SF01-SF09 at least 50 each, every one hand-read in the stratified samples.
+- **Floor exception (founder, 2026-12-06):** CV12 (non-text media) has a floor of 25, not 50: it is a fixed handler reply with five genuinely different inputs and the model is not trained on it. CV06, CV08, CV11 and AB02-AB04 keep 50, met by varying topic, register, conversation context and noise (small talk and about-Chike questions have many natural phrasings). Implemented as `FLOOR_OVERRIDES` in `scripts/qwen17/outputs.py`.
 - **Variety per rule:** the builder reports, per rule, the number of distinct templates and phrasings and the near-duplicate share; a rule whose rows are mostly one template counts as UNDER-COVERED.
 - **After the smoke test and after each training run:** pass rate PER RULE on the held-out-family split and on the red-team set; a rule below its bar, or with fewer than 20 eval rows, is UNDER-COVERED: add targeted, varied rows, log why, retrain or continue. **An under-covered behaviour is never fixed with a code patch.**
 - **Standing process (new R-rule, proposed R47):** every new behaviour found later (a live specimen, the founder's test messages, a reviewer correction) -> a spec rule if none exists -> rows -> retrain.

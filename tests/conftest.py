@@ -30,6 +30,17 @@ import os as _os_art
 import tempfile as _tmp_art
 _os_art.environ.setdefault("CHIKE_ARTIFACT_DIR", _tmp_art.mkdtemp(prefix="chike_artifacts_"))
 
+
+import pytest as _pytest_art
+
+
+@_pytest_art.fixture(autouse=True)
+def _artifact_dir_exists():
+    """2026-12-06 flake fix: the per-session artifact temp dir was seen MISSING mid-suite (a sweep's write raised FileNotFoundError once, in the pre-push hook; it passed alone). Whatever removed it,
+    every test re-creates it first, so a missing directory can never be the reason a test fails. Proved by tests/test_artifact_dir_flake.py (the writer survives the directory being deleted)."""
+    _os_art.makedirs(_os_art.environ["CHIKE_ARTIFACT_DIR"], exist_ok=True)
+    yield
+
 # 2026-11-16: importing chike-whatsapp/modal_whatsapp.py now REFUSES a shell whose deploy tunables differ from chike-whatsapp/deploy_tunables.json
 # (that is the gate). Many tests deliberately set their own fixture values (fake REVIEW_*_URL hosts, a small COHORT_SIZE) before importing it, so
 # the suite carries the explicit override. The refusal itself, the override and the committed values are tested in tests/test_deploy_tunables.py,

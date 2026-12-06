@@ -137,6 +137,7 @@ def prove():
     res = {"violations": bad, "n_rows": len(texts), "population_D_english_key_citations": english_d}
     # 2026-11-22: CHIKE_ARTIFACT_DIR redirects the write (tests/conftest.py sets it to a temp dir) so a test run never rewrites this tracked file.
     path = os.path.join(os.environ.get("CHIKE_ARTIFACT_DIR") or os.path.join(REPO, "eval", "results"), "sweep_section_citations_proof_2026_11_16.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)      # 2026-12-06: the per-session temp dir was seen missing mid-suite (FileNotFoundError in the pre-push hook); a writer creates its own directory
     json.dump(res, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("violations:", len(bad), "| rows:", len(texts), "| D citations kept:", len(english_d))
     for v in bad:
@@ -157,6 +158,7 @@ def main():
     # engine files: only string-literal citations matter, but comments/notes are listed too and marked by file
     res += census("engine_source", "engine", eng)
     path = os.path.join(REPO, "eval", "results", "sweep_section_citations_2026_11_16.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)      # 2026-12-06: the per-session temp dir was seen missing mid-suite (FileNotFoundError in the pre-push hook); a writer creates its own directory
     json.dump(res, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     from collections import Counter
     print(Counter((r["population"], r["cap"], r["known_renumbering"]) for r in res))

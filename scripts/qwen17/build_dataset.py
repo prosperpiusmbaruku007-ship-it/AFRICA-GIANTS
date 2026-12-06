@@ -812,12 +812,18 @@ def _hist_pairs(r):
     return [tuple(x) for x in r.get("history") or []]
 
 
+def g_floors_step1():
+    """Floors plan step 1 (2026-12-06): the mechanical generators for U05-U10, CV01-CV04/07/10, RT01-RT05 (banks reviewed in docs/qwen17_phrase_banks/REVIEW_step1.md)."""
+    import gen_floors_step1 as GF
+    GF.generate(sys.modules[__name__])
+
+
 def g_approved_statements():
     SR.generate(sys.modules[__name__])
 
 
 def build():
-    for g in (g_seed_frames, g_generic_asks, g_numbers, g_fragments_followups, g_multipart, g_routing, g_answers, g_scope_safety_social, g_style_rows, g_amendments, g_approved_statements):
+    for g in (g_seed_frames, g_generic_asks, g_numbers, g_fragments_followups, g_multipart, g_routing, g_answers, g_scope_safety_social, g_style_rows, g_amendments, g_approved_statements, g_floors_step1):
         g()
     sealed = sealed_questions()
     sealed_ng = set()

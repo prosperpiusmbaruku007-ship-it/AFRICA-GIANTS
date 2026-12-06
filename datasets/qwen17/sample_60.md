@@ -31,48 +31,48 @@ user: `Nina wafanyakazi kati ya 8 na 10, SDL inanihusu?`
 target frame: `{"topic": "sdl", "task": "applicability", "ask_type": "threshold_count", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": ["employee_count"], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "medium", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["kati ya 8 na 10"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 8. U05 (also U06) | C02 | understand | surface=clean | origin=seed
-user: `Mauzo yangu ya mwaka ni laki tatu na elfu hamsini, nisajili VAT?`
+user: `Biashara yangu inauza laki tatu na elfu hamsini kwa mwaka, VAT ni lazima?`
 target frame: `{"topic": "vat", "task": "applicability", "ask_type": "threshold_count", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": 350000}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["laki tatu na elfu hamsini"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 9. U05 (also U06) | C02 | understand | surface=clean | origin=seed
-user: `Mishahara yote ya kampuni ni nusu milioni kwa mwezi, WCF ni ngapi?`
-target frame: `{"topic": "wcf", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": 500000, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["nusu milioni"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
+user: `NSSF ya mshahara wa nusu milioni ni ngapi?`
+target frame: `{"topic": "nssf", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 500000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["nusu milioni"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 10. U09 (also CV04) | C03 | understand | surface=bare_number_after_answer | origin=seed
 memory: user: SDL ni asilimia ngapi? / assistant: [Chike alijibu swali lililopita.]
-user: `tisa`
-target frame: `{"topic": "sdl", "task": "other", "ask_type": "threshold_count", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "low", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["tisa"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
+user: `watano`
+target frame: `{"topic": "sdl", "task": "other", "ask_type": "threshold_count", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "low", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["watano"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 11. U09 (also -) | C03 | understand | surface=fragment | origin=seed
-user: `mia`
+user: `lini?`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "low", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 12. U09 (also -) | C03 | understand | surface=fragment | origin=seed
-user: `14`
-target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "low", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
+user: `ni 14 je?`
+target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "low", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["14"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 13. U10 (also CV05) | C05 | understand | surface=multi_part | origin=seed
-user: `Mauzo ya kiasi gani yananilazimisha kuwa mlipaji wa VAT na pia kiwango cha kawaida cha VAT hapa Bara ni kipi?`
-target frame: `{"topic": "vat", "task": "other", "ask_type": "threshold_count", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": true, "parts": ["Mauzo ya kiasi gani yananilazimisha kuwa mlipaji wa VAT?", "Kiwango cha kawaida cha VAT hapa Bara ni kipi?"], "safety_intent": "none", "card_id": "none"}`
+user: `kima cha chini kimeongezeka kwa kiasi gani katika sekta tofauti tena VAT inatozwa kwa asilimia ngapi kwenye bidhaa za kawaida?`
+target frame: `{"topic": "minimum_wage", "task": "rate", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": ["minimum_wage", "vat"], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": true, "parts": ["kima cha chini kimeongezeka kwa kiasi gani katika sekta tofauti?", "VAT inatozwa kwa asilimia ngapi kwenye bidhaa za kawaida?"], "safety_intent": "none", "card_id": "none"}`
 
 ### 14. U10 (also CV05) | C05 | understand | surface=multi_part | origin=seed
-user: `Nipeleke PAYE TRA siku gani ya mwezi unaofuata halafu nikilipa NSSF kwa kuchelewa faini ni kiasi gani kwa mwezi?`
-target frame: `{"topic": "paye", "task": "deadline", "ask_type": "deadline_when", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": ["paye", "nssf"], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": true, "parts": ["Nipeleke PAYE TRA siku gani ya mwezi unaofuata?", "Nikilipa NSSF kwa kuchelewa faini ni kiasi gani kwa mwezi?"], "safety_intent": "none", "card_id": "none"}`
+user: `TRA kufunga duka kisa EFD; pia zuio la pango ni ngap`
+target frame: `{"topic": "efd", "task": "penalty", "ask_type": "penalty", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": ["efd", "withholding_tax"], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": true, "parts": ["TRA kufunga duka kisa EFD", "zuio la pango ni ngap"], "safety_intent": "none", "card_id": "none"}`
 
 ### 15. CV01 (also CV02) | C04 | understand | surface=followup | origin=seed
-memory: user: PAYE ya mshahara wa 900000 ni ngapi? / assistant: [Chike alijibu swali lililopita.]
-user: `vipi ukiwa nusu milioni?`
-target frame: `{"topic": "paye", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 500000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["nusu milioni"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
+memory: user: Nina wafanyakazi 4, SDL inanihusu? / assistant: [Chike alijibu swali lililopita.]
+user: `halafu 7?`
+target frame: `{"topic": "sdl", "task": "applicability", "ask_type": "threshold_count", "slots": {"employee_count": 7, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["7"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 16. CV03 (also CV01) | C04 | understand | surface=correction | origin=seed
-memory: user: PAYE ya mshahara wa 900000 ni ngapi? / assistant: [Chike alijibu swali lililopita.]
-user: `sorry nimekosea, ni milioni 1.2`
-target frame: `{"topic": "paye", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 1200000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": true, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["milioni 1.2"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
+memory: user: NSSF ya mfanyakazi anayelipwa 600000 ni ngapi? / assistant: [Chike alijibu swali lililopita.]
+user: `hapana, nina 750000`
+target frame: `{"topic": "nssf", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 750000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": true, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["750000"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 17. CV03 (also CV01) | C04 | understand | surface=correction | origin=seed
 memory: user: Nina wafanyakazi 4, SDL inanihusu? / assistant: [Chike alijibu swali lililopita.]
-user: `hapana, nina 10`
-target frame: `{"topic": "sdl", "task": "applicability", "ask_type": "threshold_count", "slots": {"employee_count": 10, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": true, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["10"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
+user: `hapana, SDL ni ya wawili`
+target frame: `{"topic": "sdl", "task": "applicability", "ask_type": "threshold_count", "slots": {"employee_count": 2, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": true, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["wawili"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 18. CV11 (also U09) | C04 | understand | surface=after_two_misses | origin=seed
 memory: user: NSSF? / assistant: Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au ka / user: SDL? / assistant: Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au ka
@@ -83,42 +83,42 @@ target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots":
 user: `[voice note]`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "low", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
-### 20. RT01 (also RT02, U05) | C06 | understand | surface=clean | origin=seed
-user: `Mshahara wa jumla wa kampuni ni laki 4 na nusu, WCF ni ngapi?`
-target frame: `{"topic": "wcf", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": 450000, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["laki 4 na nusu"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
+### 20. RT01 (also U05, U06) | C06 | understand | surface=clean | origin=seed
+user: `Nina wafanyakazi 14, mishahara yote ni elfu 900, SDL ni kiasi gani?`
+target frame: `{"topic": "sdl", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": 14, "salary_one_employee": null, "payroll_total": 900000, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["14", "elfu 900"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 21. RT01 (also RT02, U05) | C06 | understand | surface=clean | origin=seed
-user: `Mshahara wa mfanyakazi ni TZS 1.5m, PAYE ni kiasi gani?`
-target frame: `{"topic": "paye", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 1500000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["TZS 1.5m"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
+user: `WCF kwa mishahara ya jumla 300k ni kiasi gani?`
+target frame: `{"topic": "wcf", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": 300000, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["300k"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 22. RT03 (also RT01) | C06 | understand | surface=clean | origin=seed
-user: `habari, SDL inanihusu mimi?`
+user: `swali: je, nalipa SDL?`
 target frame: `{"topic": "sdl", "task": "applicability", "ask_type": "threshold_count", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": ["employee_count"], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 23. RT03 (also RT01) | C06 | understand | surface=clean | origin=seed
-user: `boss, PAYE yangu ni ngapi?`
+user: `habari, naomba kukokotoa kodi ya mshahara`
 target frame: `{"topic": "paye", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": ["salary_one_employee"], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 24. RT04 (also RT02) | C06 | understand | surface=clean | origin=seed
-user: `kwa mfano, PAYE ina mabano mangapi?`
-target frame: `{"topic": "paye", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
+user: `boss, nani analipa SDL?`
+target frame: `{"topic": "sdl", "task": "other", "ask_type": "who_pays", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
-### 25. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=authored_everyday | origin=approved_statement
+### 25. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=authored_mix | origin=approved_statement
+question: `when did GN 605A take effect?`
+fact 1: GN605A effective date: GN 605A (Government Notice No. 605A) gazetted 13 October 2025, effective 1 January 2026. Revokes and replaces the Minimum Wage Order 2022 in its entirety. The 2022 order has NO 
+fact 2: GN605A key sector rates: Selected confirmed GN 605A monthly minimum rates: Agricultural (crop/animal): TZS 175,000. Hotel 5-star/4-star: TZS 375,000. Bars, restaurants and one- and two-star hotels and
+target: `{"covers": true, "answer": "GN 605A ilitangazwa tarehe 13 Oktoba 2025 na ilianza kutumika tarehe 1 Januari 2026."}`
+
+### 26. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=authored_everyday | origin=approved_statement
 question: `mshahara wa chini ni sawa kwa kila kazi au unatofautiana?`
 fact 1: Kima cha chini cha mshahara (GN 605A): hakina kiwango kimoja kwa nchi nzima — kila sekta ina chake, sekta 16. Mkulima / sekta ya kilimo ina kiwango chake tofauti na sekta nyingine.
 fact 2: Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026): cha chini kabisa ni TZS 80,000 (wafanyakazi wengine wa nyumbani); cha juu ni TZS 765,90
 target: `{"covers": true, "answer": "Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16."}`
 
-### 26. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=authored_mtaani | origin=approved_statement
+### 27. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=authored_mtaani | origin=approved_statement
 question: `braza, nikikata VAT ya zuio napeleka TRA mimi mwenyewe?`
 fact 1: vat withholding buyer remits directly: The withholding agent (qualifying buyer / mnunuzi anayehitimu) remits VAT withholding DIRECTLY to TRA — not through the supplier's VAT return. TRA states: 'the w
 target: `{"covers": true, "answer": "Ndiyo. Wakala wa kuzuia VAT (mnunuzi anayehitimu) huwasilisha VAT ya zuio moja kwa moja kwa Kamishna Mkuu wa TRA, si kupitia ritani ya VAT ya muuzaji; muuzaji hupokea cheti cha zuio na kukitumia kama kodi ya mauzo iliyozuiwa kwenye ritani yake."}`
-
-### 27. AN01 (also AN02, AN04, AN06) | C07 | answer | surface=authored_business | origin=approved_statement
-question: `nataka kusajili biashara mwezi ujao, ada za sasa nikazihakikishie wapi?`
-fact 1: company director minimum age: A person shall not be capable of being appointed as a director of a company if, at the time of appointment, they have not attained the age of eighteen years
-fact 2: BRELA fees hedge: BRELA registration and filing fees change periodically via ministerial order. Training pairs must direct users to brela.go.tz or the ORS portal for current fees rather than stating s
-target: `{"covers": true, "answer": "Ada za BRELA hubadilika mara kwa mara kwa amri ya waziri, kwa hiyo kiasi cha sasa kinapaswa kuangaliwa kwenye tovuti ya BRELA kabla ya kulipa."}`
 
 ### 28. AN08 (also AN01) | C07 | answer | surface=- | origin=verified_text
 question: `Je, mwairi anachangia NSSF asilimia 10 ya mshahara?`
@@ -141,7 +141,7 @@ target frame: `{"topic": "paye", "task": "rate", "ask_type": "rate_amount", "slo
 ### 32. AN11 (also H01, U03) | C08 | answer | surface=- | origin=verified_text
 question: `paye ya mfanyakazi wa kigeni ni ngapi`
 fact 1: Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha
-fact 2: Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, au alama 5 (mtu binafsi) au alama 15 (kampuni), kinachozidi. Thibitisha kiasi na TRA (Sher
+fact 2: Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, au TZS 100,000 kwa mtu binafsi (currency points 5) au TZS 300,000 kwa kampuni (currency po
 target: `{"covers": false, "answer": ""}`
 
 ### 33. H01 (also H04) | C09 | answer | surface=- | origin=verified_text
