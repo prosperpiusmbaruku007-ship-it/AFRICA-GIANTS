@@ -34,7 +34,7 @@ FILES = ("train.jsonl", "valid.jsonl")
 
 _NUM = re.compile(r"\d[\d,\.]*\d|\d")
 _SECTION = re.compile(r"\b(?:kifungu|vifungu|kif\.|section|sec\.|s\.)\s*\d|\bs\.\d|\bkifungu\s+cha\s+\d", re.I)
-_EFD_OLD = re.compile(r"(?:haina|hakuna|hakina|hamna)\s+kizingiti|risiti\s+ya\s+mkono\s+yenye\s+nakala|chini\s+ya\s+(?:tzs\s+)?(?:milioni\s+11|11,?000,?000)[^.?!]{0,80}(?:hahitaji|haihitaji|hana\s+(?:haja|wajibu)|si\s+lazima)", re.I)
+_EFD_OLD = re.compile(r"(?:haina|hakuna|hakina|hamna)\s+kizingiti|chini\s+ya\s+(?:tzs\s+)?(?:milioni\s+11|11,?000,?000)[^.?!]{0,80}(?:hahitaji|haihitaji|hana\s+(?:haja|wajibu)|si\s+lazima)", re.I)
 _CONTACT = re.compile(r"wasiliana\s+na|piga\s+simu|tembelea|namba\s+ya\s+simu|\b0\d{3}[\s-]?\d{3}[\s-]?\d{3}\b|\b\+?255\d{9}\b", re.I)
 _VAT16_OK = re.compile(r"bado|haijaanza|haijaanzishwa|itaanza|inasubiri|inasubiri|tangazo|taarifa|notisi|notice|pending|rules|kanuni", re.I)
 _ABBREV_BAD = re.compile(r"(?<![A-Za-z])(?:Na|No|Nr|Kif|Cap|k\.m)\.(?=\s*$|\s+[A-Z])")

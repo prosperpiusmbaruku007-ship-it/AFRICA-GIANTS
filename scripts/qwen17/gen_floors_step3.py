@@ -56,7 +56,7 @@ _CHARGE_QUESTION = re.compile(r"\b(?:natoza|nitoze|nitozwe|ninatoza|toza|kutoza|
 _ACRONYM_CASING = re.compile(r"\b[a-z][A-Z]{2,}\b")      # "sDL", "wCF": the builder drops such a row (check_row); catch it at authoring (2026-12-07: 40 rows came from a bad authoring helper, not from a noise variant)
 # A fact whose approved statement was REWRITTEN and awaits the founder's re-approval. An item that depends on it (as its fact or its twin's) is DORMANT: it builds no rows (a base row without its twin would teach "Sina taarifa" with no
 # counter-example) and is not a validation error; it revives by itself when the approval is recorded. R35: a hold without an expiry lapses, so each entry carries one and tests/test_step3_banks.py FAILS once it has passed.
-REAPPROVAL_PENDING = {"efd_not_every_business": "2026-12-21", "efd_threshold_tzs_11m": "2026-12-21"}      # 2026-12-07 later (advisor): SETTLED from TRA's own page (11M); the 12-14 hold is lifted. Dormancy stays ONLY until the founder approves the rewritten statements in batch 10 (review date 2026-12-21, R35); the s.44(2) list is a separate blocked item. EARLIER: TRA guidance says 11M, the Act and GN 101 of 2016 say no figure, the exclusion notice is unlocated: both approvals voided until settled. Add {key: iso expiry} only while a statement awaits (re-)approval.
+REAPPROVAL_PENDING = {"efd_receipt_per_transaction_no_minimum": "2026-12-15"}      # 2026-12-08: its redrafted statement awaits the founder (batch 10, #6; R35 expiry). WAS EMPTY EXCEPT THIS: 2026-12-08: EMPTY. efd_threshold_tzs_11m and efd_not_every_business were APPROVED by the founder (batch 10, hash-pinned; the not-every statement with "Wengine wanatoa risiti ya mkono yenye nakala." added); their dormant bank items are live again. Add {key: iso expiry} only while a statement awaits (re-)approval (R35).
 FRAME_ROUTE = {"topic": "other", "ask": "other", "st": True}      # the same frame the AB banks use (docs/qwen17_phrase_banks/step2a_scope_about.json)
 
 
@@ -142,9 +142,18 @@ RETIRED_QUALIFIERS = {
 }
 
 
+# 2026-12-08 (founder approved the EFD statements, batch 10): two bank items were authored against the PREVIOUS wording of an EFD statement and are no longer sound with the approved one: the AN03 "price of an EFD machine"
+# abstain (the shown statement now carries TZS 11,000,000, so the lack-of-a-figure premise is false) and the AN11 VICOBA/TIN abstain whose twin asks "Sina namba ya VAT" (the statement says "Asiyesajiliwa VAT"). Each builds NO rows
+# (a retirement; the bank files and their pinned advisor reviews are unchanged) until the next bank review re-authors them. Keyed by the item's own question text, with the reason.
+RETIRED_ITEMS = {
+    "Mashine ya EFD inauzwa shilingi ngapi?": "the shown EFD statement now carries a TZS figure: the missing-figure premise is false; re-author at the next bank review",
+    "TIN kwa kikundi cha VICOBA naomba ndani ya siku ngapi?": "its twin asks about a VAT number; the approved EFD statement words the group 'Asiyesajiliwa VAT'; re-author at the next bank review",
+}
+
+
 def dormant(item, statements):
     """True when the item depends on a fact in REAPPROVAL_PENDING that has no CURRENT approved statement (as its fact, or in its twin), or is an abstain whose qualifier is in RETIRED_QUALIFIERS."""
-    if item.get("qual") in RETIRED_QUALIFIERS:
+    if item.get("qual") in RETIRED_QUALIFIERS or item.get("t") in RETIRED_ITEMS:
         return True
     keys = [item.get("fact"), item.get("ctx")] + list((item.get("twin") or {}).get("facts") or [])
     return any(k in REAPPROVAL_PENDING and k not in statements for k in keys if k)

@@ -18,10 +18,10 @@ def test_every_check_fires_on_a_planted_violation_and_stays_quiet_on_a_clean_row
 
 def test_banned_patterns_each_fire():
     mk = lambda a: {"kind": "answer", "covers": True, "answer": a, "facts": [], "question": "q", "id": "p"}    # noqa: E731
-    for text in ["Kifungu 12 kinasema hivyo.", "EFD haina kizingiti cha mauzo.", "Chini ya TZS 11,000,000 anatoa risiti ya mkono yenye nakala.", "Kizingiti cha EFD ni TZS 14,000,000.",
+    for text in ["Kifungu 12 kinasema hivyo.", "EFD haina kizingiti cha mauzo.", "Chini ya TZS 11,000,000 hahitaji mashine ya EFD.", "Kizingiti cha EFD ni TZS 14,000,000.",
                  "VAT ni asilimia 16 sasa.", "Wasiliana na TRA ofisi ya karibu.", "Piga simu 0800 780 078."]:
         assert AD.a3(mk(text)), text
-    for text in ["VAT ni asilimia 18.", "Kiwango cha asilimia 16 bado hakijaanza kutumika, subiri taarifa ya TRA.", "Thibitisha na TRA."]:
+    for text in ["VAT ni asilimia 18.", "Wengine wanatoa risiti ya mkono yenye nakala.", "Kiwango cha asilimia 16 bado hakijaanza kutumika, subiri taarifa ya TRA.", "Thibitisha na TRA."]:
         assert not AD.a3(mk(text)), text
 
 

@@ -1,4 +1,4 @@
-# Answer statements, batch 10 (6 facts; 0 approved by the founder)
+# Answer statements, batch 10 (6 facts; 2 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -32,25 +32,21 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-### 4. `efd_threshold_tzs_11m` (efd) — **not approved**
+### 4. `efd_threshold_tzs_11m` (efd) — **APPROVED**
 
-- **Fact (served index row):** Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi. Aliyesajiliwa VAT anatumia EFD bila kujali kiasi. TRA pia imeorodhesha kutumia EFD: wafanyabiashara wa maeneo ya kati (prime areas) kulingana na kodi ya pango, na sekta teule: vipuri, vifaa vya ujenzi, maduka makubwa madogo (mini supermarkets), vituo vya mafuta, maduka ya simu, maduka ya jumla ndogo, baa na migahawa, maduka ya dawa, maduka ya elektroniki, n.k. Mwongozo wa TRA.
+- **Fact (served index row):** Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi. Aliyesajiliwa VAT anatumia EFD bila kujali kiasi. TRA pia imeorodhesha kutumia EFD: wafanyabiashara wa maeneo ya kati (prime areas) kulingana na kodi ya pango, na sekta teule: vipuri, vifaa vya ujenzi, maduka makubwa madogo (mini supermarkets), vituo vya mafuta, maduka ya simu, maduka ya jumla ndogo, baa na migahawa, maduka ya dawa, maduka ya elektroniki, n.k. Wengine (si VAT, si sekta wal
 - **Swahili statement:** Asiyesajiliwa VAT anatakiwa kutumia mashine ya EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi. Aliyesajiliwa VAT anatumia EFD bila kujali kiasi cha mauzo. TRA pia imeorodhesha baadhi ya biashara kutumia EFD, kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa.
 - **Source:** Tax Administration Act Cap.438 R.E.2023 (data/source_documents/tra/tax_administration_act_cap438_re2023.pdf, PDF page 32): s.44(1) 'A person who supplies goods, renders services or receives payment in respect of goods supplied or  | status: CORRECTED 2026-12-07 (reverses the 2026- | verified_by: yes
 - **Note:** REDRAFTED 2026-12-07 (batch 10, founder): the 'chini ya hapo anatoa risiti ya mkono yenye nakala' sentence is REMOVED (TRA's EFD page does not say it) and TRA's second-phase groups are added (prime areas by rent payable; selected sectors; the list ends 'etc.', so the statement says 'baadhi ya biashara ... kama'). Needs re-approval. | REWRITTEN 2026-12-07 (R28 reversal, founder): TRA's own current guidance (EFD/VFD page capture 2026-12-07 sha256 b8c63ba2..., Taxes and Duties at a Glance 2025/26) sets the line at TZS 11,000,000 of annual turnover for a person not registered for VAT; the Act and GN 101/2016 / GN 352J/2025 carry no figure and the Commissioner General s.44(2) exclusion list is UNLOCATED, so the figure rests on the regulator's published guidance. The boundary is worded 'or above' twice and 'exceeds' once in TRA's own documents: the stricter inclusive reading is used (R2). TZS 14,000,000 is in older sources only. The VAT-registered limb rests on TRA's EFD page (non-VAT traders were the second phase). Replaces the voided 'no threshold' statement; needs the founder's re-approval.
 - **Checks:** OK
 
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
+### 5. `efd_not_every_business` (efd) — **APPROVED**
 
-### 5. `efd_not_every_business` (efd) — **not approved**
-
-- **Fact (served index row):** Je, kila biashara inahitaji mashine ya risiti (EFD)? Si kila biashara. Mwenye namba ya VAT: ndiyo, kila mara. Asiye na namba ya VAT: ndiyo ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, au ikiwa biashara yake ni miongoni mwa zilizoorodheshwa na TRA (vipuri, vifaa vya ujenzi, maduka makubwa madogo (mini supermarkets), vituo vya mafuta, maduka ya simu, maduka ya jumla ndogo, baa na migahawa, maduka ya dawa, maduka ya elektroniki, n.k; pia wa maeneo ya kati kulingana na kodi ya pango). Mwongozo wa TRA.
-- **Swahili statement:** Si kila biashara. Aliyesajiliwa VAT anatumia EFD kila mara. Asiyesajiliwa VAT anatumia EFD ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, au ikiwa biashara yake ni miongoni mwa zilizoorodheshwa na TRA (kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa).
+- **Fact (served index row):** Je, kila biashara inahitaji mashine ya risiti (EFD)? Si kila biashara. Mwenye namba ya VAT: ndiyo, kila mara. Asiye na namba ya VAT: ndiyo ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, au ikiwa biashara yake ni miongoni mwa zilizoorodheshwa na TRA (vipuri, vifaa vya ujenzi, maduka makubwa madogo (mini supermarkets), vituo vya mafuta, maduka ya simu, maduka ya jumla ndogo, baa na migahawa, maduka ya dawa, maduka ya elektroniki, n.k; pia wa maeneo ya kati kulingana na kodi ya pango). Wengine (si VAT, si sekta wala
+- **Swahili statement:** Si kila biashara. Aliyesajiliwa VAT anatumia EFD kila mara. Asiyesajiliwa VAT anatumia EFD ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, au ikiwa biashara yake ni miongoni mwa zilizoorodheshwa na TRA (kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa). Wengine wanatoa risiti ya mkono yenye nakala.
 - **Source:** Tax Administration Act Cap.438 R.E.2023 (data/source_documents/tra/tax_administration_act_cap438_re2023.pdf, PDF page 32): s.44(1) 'A person who supplies goods, renders services or receives payment in respect of goods supplied or  | status: CORRECTED 2026-12-07 (reverses the 2026- | verified_by: yes
-- **Note:** REDRAFTED 2026-12-07 (batch 10, founder): manual-receipt sentence removed; 'Si kila biashara' lead added; TRA-listed groups added. Needs re-approval. | REWRITTEN 2026-12-07 (R28 reversal, founder): same sources and basis as efd_threshold_tzs_11m (read above); the question this answers is who is excused (not every business), the sibling states the line. Replaces the voided 'kila biashara bila kujali mauzo' statement; needs the founder's re-approval.
-- **Checks:** figure not near the front
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
+- **Note:** RESTORED 2026-12-08 (founder, approved with this sentence added at the end; waiver of the figure-first check, a yes/no question; sources TRA EFD page and At a Glance 2025/26) | REDRAFTED 2026-12-07 (batch 10, founder): manual-receipt sentence removed; 'Si kila biashara' lead added; TRA-listed groups added. Needs re-approval. | REWRITTEN 2026-12-07 (R28 reversal, founder): same sources and basis as efd_threshold_tzs_11m (read above); the question this answers is who is excused (not every business), the sibling states the line. Replaces the voided 'kila biashara bila kujali mauzo' statement; needs the founder's re-approval.
+- **Checks:** OK
 
 ### 6. `efd_receipt_per_transaction_no_minimum` (efd) — **not approved**
 
@@ -62,4 +58,4 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-*Mechanical checks failing: 1 of 6. Approved: 0 of 6.*
+*Mechanical checks failing: 0 of 6. Approved: 2 of 6.*

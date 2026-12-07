@@ -543,11 +543,9 @@ def test_an_acronym_with_a_lower_case_first_letter_is_refused_at_authoring():
     assert _validate(_bank("answer", dict(bad, t="oya mkuu, WCF ni asilimia ngapi?"), "AN08")) == []
 
 
-def test_the_efd_statements_are_held_with_an_expiry_and_no_bank_row_teaches_them():
-    import datetime
+def test_the_efd_statements_are_approved_and_the_hold_is_lifted():
+    """2026-12-08: both EFD statements are approved (batch 10, hash-pinned), so neither key is held and no bank item depending on them is dormant. The hold MECHANISM stays tested above (a synthetic hold)."""
     for key in ("efd_not_every_business", "efd_threshold_tzs_11m"):
-        assert key in G3.REAPPROVAL_PENDING and key not in ST, key                                              # voided approval AND a dated hold (R35)
-        assert datetime.date.fromisoformat(G3.REAPPROVAL_PENDING[key]) >= datetime.date.today(), "the EFD hold on %s has EXPIRED: settle it (R28) or decide" % key
-    held = [(f, bn, it["t"]) for f in (BANK, BANK_C, BANK_D, BANK_E) for bn, b in json.load(open(os.path.join(PB.BANK_DIR, f), encoding="utf-8"))["banks"].items() for it in b["items"]
-            if G3.dormant(it, ST)]
-    assert held, "the hold must actually hold something (a hold that matches no item is R20's check that cannot fail)"
+        assert key not in G3.REAPPROVAL_PENDING and key in ST, key
+    assert "Wengine wanatoa risiti ya mkono yenye nakala." in ST["efd_not_every_business"]
+    assert "risiti ya mkono" not in ST["efd_threshold_tzs_11m"]                                                # approved as drafted (founder 2026-12-08)

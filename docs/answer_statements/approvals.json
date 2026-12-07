@@ -1318,5 +1318,21 @@
    "text_sha256": "e66f9f22deedec4338a9aa99899cf90b8fb599dc5361a988e79444e4623cdd0d",
    "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review. Approved on their text; the BRELA capture brela_ada_kampuni_20261205T193934Z.html (sha256 5f2fc411...) and the items read are recorded in the member locked facts (verified_by_2026_12_05); 30-day expiry applies (high churn)."
   }
+ },
+ "10": {
+  "efd_threshold_tzs_11m": {
+   "by": "founder",
+   "date": "2026-12-08",
+   "number": 4,
+   "text_sha256": "ece0678f830f00a538b3c588409be9748c1baa386d14bce5ed69a624b1dc7080",
+   "source": "statement batch 10, founder approval 2026-12-08: efd_threshold_tzs_11m approved as drafted; efd_not_every_business approved with the sentence 'Wengine wanatoa risiti ya mkono yenye nakala.' added at the end (waiver of the figure-first check, a yes/no question). Sources: TRA EFD page and At a Glance 2025/26."
+  },
+  "efd_not_every_business": {
+   "by": "founder",
+   "date": "2026-12-08",
+   "number": 5,
+   "text_sha256": "f01ea9a7284f35a0b1cfe2d4a87fcbad148f8ce85275633a66c2cae4529a8b96",
+   "source": "statement batch 10, founder approval 2026-12-08: efd_threshold_tzs_11m approved as drafted; efd_not_every_business approved with the sentence 'Wengine wanatoa risiti ya mkono yenye nakala.' added at the end (waiver of the figure-first check, a yes/no question). Sources: TRA EFD page and At a Glance 2025/26."
+  }
  }
 }

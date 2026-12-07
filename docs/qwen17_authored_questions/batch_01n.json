@@ -548,5 +548,106 @@
    "reg": "mtaani",
    "ask": "W"
   }
+ ],
+ "efd_threshold_tzs_11m": [
+  {
+   "q": "nina duka la dawa, mauzo yangu ni milioni 8 kwa mwaka na sijasajiliwa VAT, nahitaji mashine ya EFD?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "baa yangu inauza karibu milioni 6 kwa mwaka, EFD inanihusu?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "nina kituo kidogo cha mafuta kijijini, lazima niwe na EFD hata mauzo yakiwa chini ya milioni 11?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "duka la vipuri vya pikipiki, mauzo hayajafika milioni 11 kwa mwaka, EFD ni lazima?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "TRA wameorodhesha biashara gani kutumia EFD?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "duka langu liko katikati ya mji, kodi ya pango ni kubwa, EFD inanihusu?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "Is a small pharmacy with turnover under 11 million required to use an EFD?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "dukla la dawa mauzo madogo efd inanihusu",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "maduka ya simu yanatakiwa kuwa na EFD?",
+   "reg": "fragment",
+   "ask": "T"
+  }
+ ],
+ "efd_not_every_business": [
+  {
+   "q": "mgahawa wangu mdogo, sina VAT, mauzo milioni 9 kwa mwaka, naweza kukosa EFD?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "ni biashara zipi TRA imeziorodhesha kutumia EFD?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "duka la hardware la kijijini, sina VAT, EFD ni lazima kwangu?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "nauza spare parts bila VAT, mauzo chini ya milioni 11, naweza kukwepa EFD?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "oya, duka la dawa langu ni dogo, linahusika na EFD ya TRA?",
+   "reg": "mtaani",
+   "ask": "T"
+  },
+  {
+   "q": "kama mauzo yangu ni milioni 12 na sijasajiliwa VAT, EFD ni lazima?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "biashara gan ziko kwenye orodha ya efd ya tra",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "duka langu la nguo sina VAT, halimo kwenye orodha ya TRA, mauzo milioni 7 kwa mwaka, naweza kuandika risiti kwa mkono?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 3
+  },
+  {
+   "q": "Mfanyabiashara asiyesajiliwa VAT, asiye kwenye sekta wala eneo lililoorodheshwa na TRA, mwenye mauzo chini ya TZS milioni 11, hutoa risiti ya aina gani?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "nauza mahindi kijijini, sina VAT, mauzo yangu ni madogo, natumia mashine au karatasi?",
+   "reg": "rural",
+   "ask": "O"
+  }
  ]
 }

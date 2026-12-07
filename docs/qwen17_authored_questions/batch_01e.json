@@ -716,5 +716,30 @@
    "reg": "mix",
    "ask": "O"
   }
+ ],
+ "efd_threshold_tzs_11m": [
+  {
+   "q": "mkuu, EFD inaanza kunihusu mauzo yakifika kiasi gani?",
+   "reg": "mtaani",
+   "ask": "T"
+  },
+  {
+   "q": "kuna minimum turnover ya kuanza kutumia EFD?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Ndiyo."
+  }
+ ],
+ "efd_not_every_business": [
+  {
+   "q": "oya mwanangu, hata kama sijasajiliwa VAT nahitaji EFD?",
+   "reg": "mtaani",
+   "ask": "T"
+  },
+  {
+   "q": "sina VAT number, bado ni lazima kuwa na EFD machine?",
+   "reg": "mix",
+   "ask": "T"
+  }
  ]
 }

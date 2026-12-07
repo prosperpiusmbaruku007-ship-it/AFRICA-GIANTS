@@ -56,3 +56,5 @@
 **Row 153 joins the held package (2026-12-07, R28):** `minimum_monthly_contributions_maternity_benefit` has an auto-generated `key: value` served row; its value now reads 'at least 36 monthly contributions, of which 12 must be made in the 36 months before the date of confinement (s.46(a))'. Rank UNMEASURED; the served row still says only 36 until the regen.
 
 **Row 59 joins the held package (2026-12-08, founder):** `efd_receipt_per_transaction_no_minimum` is scoped to EFD users ('Anayetakiwa kutumia EFD anatoa risiti ya mashine KWA KILA muamala ... hakuna kiwango cha chini cha muamala') and the manual-receipt sentence is dropped; rank UNMEASURED.
+
+**EFD rows 57/58 re-reworded again (2026-12-08, founder; item 1):** both now end with the leftover-group sentence "Wengine (si VAT, si sekta wala eneo lililoorodheshwa, mauzo chini ya TZS 11,000,000): risiti ya mkono yenye nakala." (TRA At a Glance 2025/26 p.17; scoped to that group only). Ranks UNMEASURED until the dry-run extension (item 8). Statements approved in batch 10 (#4 as drafted, #5 with the same sentence added); the engine (`efd_required`) is item 3 and ships after training.

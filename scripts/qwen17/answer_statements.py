@@ -61,7 +61,7 @@ BATCH_01 = {
     "dse_25_rate_three_years_only": ("Kiwango cha asilimia 25 cha kodi ya kampuni kwa kampuni zilizoorodheshwa DSE kinatumika kwa miaka mitatu tu tangu tarehe ya kuorodheshwa.", ""),
     "gn487a_transitional_provision": ("Wasio raia wenye leseni halali tarehe 28 Julai 2025 wanaruhusiwa kuendelea hadi leseni itakapoisha; hakuna kuhuisha, na hakuna leseni mpya kwa shughuli zilizokatazwa.", ""),
     "efd_threshold_tzs_11m": ("Asiyesajiliwa VAT anatakiwa kutumia mashine ya EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi. Aliyesajiliwa VAT anatumia EFD bila kujali kiasi cha mauzo. TRA pia imeorodhesha baadhi ya biashara kutumia EFD, kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa.", "REDRAFTED 2026-12-07 (batch 10, founder): the 'chini ya hapo anatoa risiti ya mkono yenye nakala' sentence is REMOVED (TRA's EFD page does not say it) and TRA's second-phase groups are added (prime areas by rent payable; selected sectors; the list ends 'etc.', so the statement says 'baadhi ya biashara ... kama'). Needs re-approval. | REWRITTEN 2026-12-07 (R28 reversal, founder): TRA's own current guidance (EFD/VFD page capture 2026-12-07 sha256 b8c63ba2..., Taxes and Duties at a Glance 2025/26) sets the line at TZS 11,000,000 of annual turnover for a person not registered for VAT; the Act and GN 101/2016 / GN 352J/2025 carry no figure and the Commissioner General s.44(2) exclusion list is UNLOCATED, so the figure rests on the regulator's published guidance. The boundary is worded 'or above' twice and 'exceeds' once in TRA's own documents: the stricter inclusive reading is used (R2). TZS 14,000,000 is in older sources only. The VAT-registered limb rests on TRA's EFD page (non-VAT traders were the second phase). Replaces the voided 'no threshold' statement; needs the founder's re-approval."),
-    "efd_not_every_business": ("Si kila biashara. Aliyesajiliwa VAT anatumia EFD kila mara. Asiyesajiliwa VAT anatumia EFD ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, au ikiwa biashara yake ni miongoni mwa zilizoorodheshwa na TRA (kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa).", "REDRAFTED 2026-12-07 (batch 10, founder): manual-receipt sentence removed; 'Si kila biashara' lead added; TRA-listed groups added. Needs re-approval. | REWRITTEN 2026-12-07 (R28 reversal, founder): same sources and basis as efd_threshold_tzs_11m (read above); the question this answers is who is excused (not every business), the sibling states the line. Replaces the voided 'kila biashara bila kujali mauzo' statement; needs the founder's re-approval."),
+    "efd_not_every_business": ("Si kila biashara. Aliyesajiliwa VAT anatumia EFD kila mara. Asiyesajiliwa VAT anatumia EFD ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, au ikiwa biashara yake ni miongoni mwa zilizoorodheshwa na TRA (kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa). Wengine wanatoa risiti ya mkono yenye nakala.", "RESTORED 2026-12-08 (founder, approved with this sentence added at the end; waiver of the figure-first check, a yes/no question; sources TRA EFD page and At a Glance 2025/26) | REDRAFTED 2026-12-07 (batch 10, founder): manual-receipt sentence removed; 'Si kila biashara' lead added; TRA-listed groups added. Needs re-approval. | REWRITTEN 2026-12-07 (R28 reversal, founder): same sources and basis as efd_threshold_tzs_11m (read above); the question this answers is who is excused (not every business), the sibling states the line. Replaces the voided 'kila biashara bila kujali mauzo' statement; needs the founder's re-approval."),
     "efd_receipt_per_transaction_no_minimum": ("Anayetakiwa kutumia EFD anatoa risiti ya EFD kwa kila muamala, bila kujali kiasi; hakuna kiwango cha chini cha muamala.", "REDRAFTED 2026-12-08 (founder, advisor audit of e2a5244): scoped to a person who must use EFD (VAT-registered; or not VAT-registered at TZS 11,000,000 or more, or TRA-listed: see efd_threshold_tzs_11m) and the 'kwa mkono ... taarifa rasmi' sentence is DROPPED: it implied a manual receipt is the alternative for anyone outside the rule, which TRA's EFD page does not say. The per-transaction rule itself (no minimum value) rests on the Tax Administration Act s.44(1) (R.E.2023). Needs re-approval; the old approval is void by its pinned hash."),
     "vat_withholding_remittance_deadline": ("VAT ya zuio inawasilishwa TRA ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi, tangu 1 Julai 2026.", "the fact's earlier 20th-of-month rule is NOT carried (history)"),
 }
@@ -319,6 +319,10 @@ def approved_keys(batches=None):
     return out
 
 
+# Founder waiver (2026-12-08) of the figure-first check for a YES/NO question whose answer leads with the verdict ("Si kila biashara.") and states the figure after the group split.
+FIGURE_FIRST_WAIVER = {"efd_not_every_business"}
+
+
 def checks(key, stmt, extra=()):
     flags = []
     pool = nums(ROW.get(key, "")) | nums(" ".join(str(FACTS.get(key, {}).get(k) or "") for k in ("fact", "correct_value")))
@@ -339,7 +343,7 @@ def checks(key, stmt, extra=()):
     if len(stmt) > 360:
         flags.append(f"long ({len(stmt)} chars)")
     m = _NUM.search(stmt)
-    if m and m.start() > 110:
+    if m and m.start() > 110 and key not in FIGURE_FIRST_WAIVER:
         flags.append("figure not near the front")
     return flags
 
