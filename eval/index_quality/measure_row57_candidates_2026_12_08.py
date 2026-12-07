@@ -16,6 +16,9 @@ CANDS = {
     "A_current": None,
     "B_short_lists": "Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi. Aliyesajiliwa VAT anatumia EFD bila kujali kiasi. TRA pia imeorodhesha sekta teule (vipuri, vituo vya mafuta, maduka ya dawa, baa na migahawa, n.k.) na maeneo ya kati. " + W + "Mwongozo wa TRA.",
     "C_shortest": "Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi; aliyesajiliwa VAT bila kujali kiasi; TRA pia imeorodhesha maduka ya dawa, baa na migahawa, vituo vya mafuta na vipuri. Wengine: risiti ya mkono yenye nakala.",
+    "E_no_sector_list": "Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi; aliyesajiliwa VAT bila kujali kiasi; TRA pia imeorodhesha sekta teule na maeneo ya kati. Wengine: risiti ya mkono yenye nakala.",
+    "F_two_sectors": "Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi; aliyesajiliwa VAT bila kujali kiasi; TRA pia imeorodhesha maduka ya dawa, baa na migahawa. Wengine: risiti ya mkono yenye nakala.",
+    "G_ask_led": "Kizingiti cha EFD ni kiasi gani? Asiyesajiliwa VAT: mauzo ya mwaka TZS 11,000,000 au zaidi; aliyesajiliwa VAT: bila kujali kiasi; TRA pia imeorodhesha maduka ya dawa, baa na migahawa. Wengine: risiti ya mkono yenye nakala.",
     "D_no_leftover": "Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi. Aliyesajiliwa VAT anatumia EFD bila kujali kiasi. TRA pia imeorodhesha sekta teule (vipuri, vituo vya mafuta, maduka ya dawa, baa na migahawa, n.k.) na maeneo ya kati. Mwongozo wa TRA.",
 }
 QUERIES = {
