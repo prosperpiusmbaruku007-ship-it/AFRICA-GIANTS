@@ -142,18 +142,6 @@
    "ask": "R"
   }
  ],
- "royalties_wht_rate": [
-  {
-   "q": "braza, mirabaha ya nyimbo zangu inakatwa kodi asilimia ngapi?",
-   "reg": "mtaani",
-   "ask": "R"
-  },
-  {
-   "q": "royalties zinakatwa withholding tax ya asilimia ngapi?",
-   "reg": "mix",
-   "ask": "R"
-  }
- ],
  "provisional_tax_instalments": [
   {
    "q": "mshkaji provisional tax inalipwa mara ngapi kwa mwaka?",

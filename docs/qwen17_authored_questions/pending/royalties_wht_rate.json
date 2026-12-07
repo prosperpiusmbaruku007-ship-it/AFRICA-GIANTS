@@ -1,0 +1,49 @@
+{
+ "_what": "PARKED 2026-12-07: the authored questions for royalties_wht_rate, moved out of the live batch files because the approved statement lost its 5% sports-entity / TFF limb (Finance Act 2026 s.27(c)(i)(aa), in operation 1 July 2026) and its approval is VOID until the founder re-approves. The loader rejects authored questions for a fact with no current approval. Before restoring: re-read each against the new text, and DROP any question that asks about the sports club or Football Federation rate (it now has no separate rate).",
+ "from_files": {
+  "batch_01a.json": [
+   {
+    "q": "Zuio la kodi kwenye mirabaha linatozwa kwa kiwango gani?",
+    "reg": "formal",
+    "ask": "R"
+   },
+   {
+    "q": "nikilipwa mirabaha ya wimbo wangu, kodi inakatwa asilimia ngapi?",
+    "reg": "everyday",
+    "ask": "R"
+   },
+   {
+    "q": "kampuni inayonilipa mirabaha ya kazi yangu ya sanaa inakata kodi kiasi gani?",
+    "reg": "business",
+    "ask": "R"
+   },
+   {
+    "q": "nimekodisha jina la bidhaa yangu, mrabaha ninaolipwa unakatwa kodi ya ngapi?",
+    "reg": "rural",
+    "ask": "R"
+   },
+   {
+    "q": "zuio la mirabha ni asilimia ngap",
+    "reg": "typo",
+    "ask": "R"
+   },
+   {
+    "q": "WHT ya mirabaha",
+    "reg": "fragment",
+    "ask": "R"
+   }
+  ],
+  "batch_01e.json": [
+   {
+    "q": "braza, mirabaha ya nyimbo zangu inakatwa kodi asilimia ngapi?",
+    "reg": "mtaani",
+    "ask": "R"
+   },
+   {
+    "q": "royalties zinakatwa withholding tax ya asilimia ngapi?",
+    "reg": "mix",
+    "ask": "R"
+   }
+  ]
+ }
+}

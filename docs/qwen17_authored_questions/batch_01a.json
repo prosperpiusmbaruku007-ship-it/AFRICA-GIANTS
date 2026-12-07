@@ -441,38 +441,6 @@
    "ask": "R"
   }
  ],
- "royalties_wht_rate": [
-  {
-   "q": "Zuio la kodi kwenye mirabaha linatozwa kwa kiwango gani?",
-   "reg": "formal",
-   "ask": "R"
-  },
-  {
-   "q": "nikilipwa mirabaha ya wimbo wangu, kodi inakatwa asilimia ngapi?",
-   "reg": "everyday",
-   "ask": "R"
-  },
-  {
-   "q": "kampuni inayonilipa mirabaha ya kazi yangu ya sanaa inakata kodi kiasi gani?",
-   "reg": "business",
-   "ask": "R"
-  },
-  {
-   "q": "nimekodisha jina la bidhaa yangu, mrabaha ninaolipwa unakatwa kodi ya ngapi?",
-   "reg": "rural",
-   "ask": "R"
-  },
-  {
-   "q": "zuio la mirabha ni asilimia ngap",
-   "reg": "typo",
-   "ask": "R"
-  },
-  {
-   "q": "WHT ya mirabaha",
-   "reg": "fragment",
-   "ask": "R"
-  }
- ],
  "provisional_tax_instalments": [
   {
    "q": "Kodi ya mapato inayolipwa kwa awamu hulipwa lini katika mwaka?",

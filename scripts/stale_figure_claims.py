@@ -21,6 +21,9 @@ CLAIMS = {
     "GN487A_NO_TRANSITION": re.compile(r"hakukuwa\s+na\s+kipindi\s+cha\s+mpito", re.I),
     # Finance Act 2026 s.95: VAT withholding is remitted within 10 days after the end of the tax period, WEF 1 Jul 2026 (fact vat_withholding_remittance_deadline).
     "VAT_WITHHOLDING_REMITTANCE_ON_THE_20TH": re.compile(r"withholding\s+inalipwa\s+TRA\s+tarehe\s+20", re.I),
+    # Finance Act 2026 s.27(c)(i)(aa) DELETED the 5% royalty WHT limb for a resident sports entity / the Tanzania Football Federation (inserted by Finance Act 2024 s.46(b)(i)), in operation 1 July 2026: such royalties are "other payments" at 15% (fact royalties_wht_rate, R28 2026-12-07).
+    # The signature is the ASSERTION of 5% for those payers; a sentence that says the carve-out was DELETED, or that they pay 15%, does not match.
+    "ROYALTY_SPORTS_ENTITY_5_PERCENT": re.compile(r"(?:klabu\s+ya\s+michezo|sports\s+entit|shirikisho\s+la\s+mpira|football\s+federation)[^.!?]{0,90}(?:asilimia\s+5\b|\b5%|five\s+percent)", re.I),
     # WCF applies to every employer from the first employee; there is no sector-dependent threshold (fact wcf_threshold_no_minimum).
     "WCF_THRESHOLD_DEPENDS_ON_SECTOR": re.compile(r"WCF[^.]{0,120}kizingiti\s+kinategemea\s+sekta", re.I),
 }

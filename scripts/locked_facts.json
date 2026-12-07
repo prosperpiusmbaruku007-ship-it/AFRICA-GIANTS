@@ -565,8 +565,8 @@
     "_source_tier_note": "2026-11-17: the 33.4% average and the TZS 275,060 -> 358,322 figures are NOT in GN 605A (read in full, sha256 3a139908); they rest on press/advisory sources named in verified_by. Also: the media.tanzlii.org PDF mirror IS reachable by plain curl (HTTP 200, 381,668 bytes) -- the 'PERMANENT hedge' in verified_by concerned the HTML front end only (R30)."
   },
   "royalties_wht_rate": {
-    "fact": "The DEFAULT withholding tax rate on royalty payments is 15% for BOTH residents and non-residents (Income Tax Act Cap.332 First Schedule para 4(b), via s.82). TWO CARVE-OUTS exist: royalties for cinematographic films/video tapes/sound recordings are 10% (added by Finance Act 2022 s.72(b)(i)); royalties paid to a resident sports entity or the Tanzania Football Federation are 5% (added by Finance Act 2024 s.46(b)(i)).",
-    "correct_value": "15% default (both residents and non-residents); 10% for film/video/sound recording royalties; 5% for resident sports entities/TFF",
+    "fact": "The DEFAULT withholding tax rate on royalty payments is 15% for BOTH residents and non-residents (Income Tax Act Cap.332 First Schedule para 4(b), via s.82). ONE CARVE-OUT remains: royalties for cinematographic films, video tapes and sound recordings are 10% (added by Finance Act 2022 s.72(b)(i)). The former carve-out for royalties paid to a resident sports entity or the Tanzania Football Federation (added by Finance Act 2024 s.46(b)(i)) was DELETED by Finance Act 2026 s.27(c)(i)(aa), in operation from 1 July 2026: those royalties are now 'other payments', at the default 15%.",
+    "correct_value": "15% default (both residents and non-residents); 10% for film/video/sound recording royalties; no separate rate for resident sports entities/TFF since 1 July 2026 (Finance Act 2026 s.27(c)(i)(aa))",
     "wrong_patterns": [
       "asilimia 10 kwa wasio wakazi.*mrabaha",
       "10% non-resident.*royalt",
@@ -575,14 +575,15 @@
       "royalties.{0,15}wasio wakazi.{0,15}asilimia 10(?! si| – si)",
       "royalties.*wht is 10%",
       "mrabaha.*wasio wakazi.*10",
-      "mrabaha yote.*asilimia 15.*bila ubaguzi"
+      "mrabaha yote.*asilimia 15.*bila ubaguzi",
+      "(?:klabu ya michezo|sports entit|shirikisho la mpira|football federation)[^.!?]{0,90}(?:asilimia 5\\b|\\b5%|five percent)"
     ],
     "primary_source": "Income Tax Act, Cap.332, First Schedule para 4(b), as amended by Finance Act 2022 s.72(b) and Finance Act 2024 s.46(b)",
-    "verified_by": "Direct read of First Schedule para 4(b) and the amending Finance Act 2022/2024 clauses, 2026-08-31. Supersedes Auditax International (practitioner, only confirmed the default 15%/15%, did not surface the carve-outs).",
-    "effective_date": "2025-07-01",
+    "verified_by": "Direct read of First Schedule para 4(b) and the amending Finance Act 2022/2024 clauses, 2026-08-31. Supersedes Auditax International (practitioner, only confirmed the default 15%/15%, did not surface the carve-outs). RE-READ 2026-12-07 against Finance Act 2026 s.27(c)(i) (edition asserted): the sports entity / TFF limb is deleted from 1 July 2026.",
+    "effective_date": "2026-07-01",
     "status": "CONFIRMED -- corrected 2026-08-31 (carve-outs added, see correction_note)",
-    "correction_note": "The default 15%/15% figure was already correct. It was INCOMPLETE: two statutory carve-outs (10% film/video/sound; 5% resident sports entities/TFF) were missing, which would produce a wrong answer for those specific fact patterns even though the general-case answer was right.",
-    "verified_as_at": "2026-08-31"
+    "correction_note": "The default 15%/15% figure was already correct. It was INCOMPLETE: two statutory carve-outs (10% film/video/sound; 5% resident sports entities/TFF) were missing, which would produce a wrong answer for those specific fact patterns even though the general-case answer was right. || R28 2026-12-07 (found while reading the First Schedule for the dividend and professional-fee statements): Finance Act 2026 s.27(c)(i) amends para 4(b) by '(aa) deleting subsubparagraph (iii); and (bb) renaming subsubparagraph (iv) and (v) as (iii) and (iv)'. After Finance Act 2024 s.46(b)(i) inserted '(iii) in the case of royalty payment to resident sports entity or Tanzania Football Federation - five percent' (so para 4(b) ran (i) dividends, (ii) interest/rent/commuted pension, (iii) sports entity or TFF, (iv) film/video/sound recording at ten percent, (v) other payments at fifteen percent), the deleted (iii) is the SPORTS ENTITY / TFF limb; (iv) and (v) become (iii) and (iv). The ITA R.E.2023 (printed before FA2024) shows only four limbs, with the film limb at (iii). So the 5% rate stated here and in the approved statement from 2026-08-31 / 2026-12-06 was CORRECT until 30 June 2026 and is STALE from 1 July 2026. THE SAME PATTERN AS Part XII AND THE CONSOLIDATED-ACT TRAP: a correct fact, not re-checked against a later Finance Act. The approved statement is rewritten (approval void, re-approval needed); the served row is queued in docs/regen_pending.md (R48); the 5% claim also sat in rows of datasets/qwen17/train.jsonl (regenerated by the rebuild, the statement being void).",
+    "verified_as_at": "2026-12-07"
   },
   "provisional_tax_instalments": {
     "fact": "Provisional tax is paid in FOUR equal instalments at end of months 3, 6, 9, and 12 from start of financial year",

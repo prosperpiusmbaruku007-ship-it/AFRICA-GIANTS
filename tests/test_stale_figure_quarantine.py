@@ -32,6 +32,7 @@ def test_PLANT_each_signature_fires_on_its_claim_and_not_on_a_rejection():
         "GN487A_NO_TRANSITION": "Hakukuwa na kipindi cha mpito kwa biashara zilizokuwepo.",
         "VAT_WITHHOLDING_REMITTANCE_ON_THE_20TH": "VAT withholding inalipwa TRA tarehe 20 ya mwezi unaofuata.",
         "WCF_THRESHOLD_DEPENDS_ON_SECTOR": "WCF inalipwa kwa wafanyakazi wote (kizingiti kinategemea sekta).",
+        "ROYALTY_SPORTS_ENTITY_5_PERCENT": "Mirabaha inayolipwa kwa klabu ya michezo ya mkazi au Shirikisho la Mpira wa Miguu Tanzania ni asilimia 5.",
     }
     assert set(fire) == set(C.CLAIMS)
     for k, text in fire.items():
@@ -41,7 +42,9 @@ def test_PLANT_each_signature_fires_on_its_claim_and_not_on_a_rejection():
              "Kwa OSHA, kutojisajili huadhibiwa faini ya TZS 1,000,000 hadi 5,000,000 au kifungo cha hadi miezi 12.",
              "GN 605A inashughulikia sekta 16; kila sekta ina viwango vyake.",
              "Tanzania ina vibali vya Darasa A, B na C tu. Hakuna Darasa D.",
-             "VAT return inawasilishwa tarehe 20 ya mwezi unaofuata."]
+             "VAT return inawasilishwa tarehe 20 ya mwezi unaofuata.",
+             "Mirabaha ya filamu ni asilimia 10; mirabaha inayolipwa kwa klabu ya michezo ni asilimia 15 kama mingine.",
+             "The former carve-out for a resident sports entity was deleted by Finance Act 2026; those royalties are at the default 15%."]
     for t in clean:
         assert C.claims_in(t) == [], t
 

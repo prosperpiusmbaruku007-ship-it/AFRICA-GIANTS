@@ -106,13 +106,15 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** the fact's earlier (revoked 2022) average is NOT quoted (R5)
 - **Checks:** OK
 
-### 14. `royalties_wht_rate` (withholding_tax) — **APPROVED**
+### 14. `royalties_wht_rate` (withholding_tax) — **VOID (text changed after approval)**
 
-- **Fact (served index row):** royalties wht rate: The DEFAULT withholding tax rate on royalty payments is 15% for BOTH residents and non-residents (Income Tax Act Cap.332 First Schedule para 4(b), via s.82). TWO CARVE-OUTS exist: royalties for cinematographic films/video tapes/sound recordings are 10% (added by Finance Act 2022 s.72(b)(i)); royalties paid to a resident sports entity or the Tanzania Football Federation are 5% (added by Finance Act 2024 s.46(b)(i)).
-- **Swahili statement:** Zuio la kodi la mirabaha ni asilimia 15 kwa wakazi na wasio wakazi. Mirabaha ya filamu, kanda za video na kurekodi sauti ni asilimia 10; mirabaha inayolipwa kwa klabu ya michezo ya mkazi au Shirikisho la Mpira wa Miguu Tanzania ni asilimia 5.
+- **Fact (served index row):** royalties wht rate: The DEFAULT withholding tax rate on royalty payments is 15% for BOTH residents and non-residents (Income Tax Act Cap.332 First Schedule para 4(b), via s.82). ONE CARVE-OUT remains: royalties for cinematographic films, video tapes and sound recordings are 10% (added by Finance Act 2022 s.72(b)(i)). The former carve-out for royalties paid to a resident sports entity or the Tanzania Football Federation (added by Finance Act 2024 s.46(b)(i)) was DELETED by Finance Act 2026 s.27(c)(i)(aa), in operati
+- **Swahili statement:** Zuio la kodi la mirabaha ni asilimia 15 kwa wakazi na wasio wakazi. Mirabaha ya filamu, kanda za video na kurekodi sauti ni asilimia 10.
 - **Source:** Income Tax Act, Cap.332, First Schedule para 4(b), as amended by Finance Act 2022 s.72(b) and Finance Act 2024 s.46(b) | status: CONFIRMED -- corrected 2026-08-31 (carve | verified_by: yes
 - **Note:** -
 - **Checks:** OK
+
+APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 15. `provisional_tax_instalments` (income_tax) — **APPROVED**
 
@@ -138,15 +140,13 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** R28 2026-12-06 DONE: Tax Administration Act Cap.438 R.E.2023 (read from the TRA-hosted PDF): 'The Commissioner General shall determine an objection to a tax decision within six months from the date of admission of the notice of objection'; if he does not, the decision is treated as confirmed and the objector may appeal to the Board. The locked fact's source was a PwC page: its citation should be upgraded to the Act
 - **Checks:** OK
 
-### 18. `trab_appeal_two_steps` (tax_administration) — **VOID (text changed after approval)**
+### 18. `trab_appeal_two_steps` (tax_administration) — **APPROVED**
 
 - **Fact (served index row):** trab appeal two steps: TRAB appeal requires TWO steps: (1) Notice of Intention within 30 days AND (2) Statement of Appeal within 45 days
 - **Swahili statement:** Rufaa kwa TRAB: notisi ya rufaa ipelekwe kwa Kamishna Mkuu ndani ya siku 30, na rufaa iwasilishwe kwa Bodi ndani ya siku 45; vipindi vyote viwili vinahesabiwa tangu tarehe ulipopokea taarifa ya uamuzi wa Kamishna Mkuu.
 - **Source:** Tax Revenue Appeals Act Cap.408 R.E.2023, s.17(2): '(a) a notice of appeal is served upon the Commissioner General within thirty days...; and (b) the appeal is lodged with the Board within forty-five days...' -- cross-checked agai | status: CONFIRMED | verified_by: yes
 - **Note:** REWRITTEN 2026-12-07 on the advisor's review (the approved wording "hatua mbili ... kisha" read as sequential, 30 then 45 = 75 days). R28 against the Tax Revenue Appeals Act Cap.408 R.E.2023 s.17(2), read from the cached official PDF (edition asserted, data/source_documents/tra/the_tax_revenue_appeals_act_cap408_re2023.pdf, sha256 a4945f29...): BOTH periods run from the date the notice of final determination / decision of the Commissioner General is served on the appellant. Also corrected: s.17(2)(a) calls the 30-day step a notice of APPEAL; 'notice of intention to appeal' is s.17(3), the 15-day step for an appeal from the Board to the Tribunal. Finance Act 2026 ss.84-85 amend ss.8 and 23 only. Needs a fresh approval.
 - **Checks:** OK
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 19. `objection_deposit_requirement` (tax_administration) — **APPROVED**
 
