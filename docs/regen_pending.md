@@ -43,3 +43,4 @@
 **The first three dry runs failed and why (kept: a package that was fixed by its own dry run is the dry run working):** (1) the new EFD threshold row mentioned the VAT threshold and displaced the VAT row; (2) the shortened `brela_filing_fees` row fell out of the top 3 for the ext_15 guard; (3) the second EFD row ('Mwenye namba ya VAT ...') still displaced the VAT row. Fixed by dropping the VAT mention from the EFD threshold row, leading the fees row with the foreign-company limb, and re-leading the VAT row itself.
 
 **Still not fixed anywhere (R37): the three BRELA line items' locked facts stay (marked `absent_from_capture_2026_12_05`); the quarantined training rows whose reason was "asserts an 11M EFD threshold" need re-reading against the new rule (decision record, open list).**
+- presumptive_excluded_services: write verified_by (batch 10 read, 2026-12-07) into the locked fact in the next regen window.

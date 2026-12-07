@@ -33,7 +33,7 @@ def main():
     keys = list(dict.fromkeys(keys))
     appr = set(SR.approved_statements())
     batches = {}
-    for b in ("BATCH_01", "BATCH_02", "BATCH_03", "BATCH_04", "BATCH_05", "BATCH_06", "BATCH_07", "BATCH_08", "BATCH_09"):
+    for b in ("BATCH_01", "BATCH_02", "BATCH_03", "BATCH_04", "BATCH_05", "BATCH_06", "BATCH_07", "BATCH_08", "BATCH_09", "BATCH_10"):
         for k in getattr(AS, b, {}):
             batches.setdefault(k, b)
     g = groups()
