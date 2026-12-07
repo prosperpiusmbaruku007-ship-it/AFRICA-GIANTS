@@ -126,3 +126,85 @@ def generate(B):
             ask1 = ASK_CODE[q1.get("ask", "O")]
             B.add_answer("H01", ["H04"], "C09", q1["q"], B.distractors(sid, 2), False, "", template="apabs:" + key, source=sid, topic=s["topic"], ask_type=ask1, origin="approved_statement",
                          register=DATASET_REGISTER.get(q1.get("reg", "everyday"), "business_market"))
+            # GROWTH PASS (2026-12-07): contrastive twins. The SAME authored question that has an ANSWER row above also gets an ABSTAIN row whose context holds only other facts (covers=false), for up to two
+            # more questions per fact, so the model sees the identical question answered when the right fact is present and declined when it is not.
+            for tq in {id(x): x for x in (qs[len(qs) // 2], qs[min(2, len(qs) - 1)]) if x is not q1}.values():
+                B.add_answer("H01", ["H04"], "C09", tq["q"], B.distractors(sid, 2), False, "", template="apabs_twin:%s:%d" % (key, qs.index(tq)), source=sid, topic=s["topic"],
+                             ask_type=ASK_CODE[tq.get("ask", "O")], origin="approved_statement", surface="contrastive_twin", register=DATASET_REGISTER.get(tq.get("reg", "everyday"), "business_market"))
+    generate_growth(B)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# GROWTH PASS (founder, 2026-12-07): more multi-turn rows from the APPROVED facts, no new answer text and no invented figure.
+#   (1) FOLLOW-UP WITH CARRIED CONTEXT (an UNDERSTAND row, rule CV01): the history is an authored question about the fact plus the production answered-turn placeholder; the follow-up ("na adhabu yake je?")
+#       asks a DIFFERENT thing about the same topic, and the frame the model must write carries that topic, that ask and `fu=True`. The model learns to resolve "yake" from the conversation; no answer is written.
+#   (2) TWO-PART QUESTION (an ANSWER row, rule CV05): two authored questions about two approved facts of the SAME topic and DIFFERENT asks, joined in one message; the answer is the two approved statements,
+#       each part answered from its own fact (CV05: never merged into one number). Pairs are fixed by sorted key order, so a rebuild reproduces them.
+FOLLOWUPS = {
+    "penalty": ["na adhabu yake je?", "ukichelewa adhabu ni nini?", "na penalti yake?", "adhabu ya kuchelewa je"],
+    "deadline_when": ["na inalipwa lini?", "mwisho wa kulipa ni lini?", "na tarehe yake?", "deadline yake ni lini boss?"],
+    "who_pays": ["na nani analipa?", "hiyo inamhusu nani?", "mwajiri au mfanyakazi?", "nani anabeba huo mzigo"],
+    "rate_amount": ["na kiwango chake?", "ni kiasi gani hasa?", "na rate yake ni ngapi?", "kiwango cha hiyo je"],
+    "threshold_count": ["na mimi inanihusu?", "inaanza kunihusu lini?", "na biashara ndogo je?", "hiyo ni kwa wote?"],
+    "how_process": ["na nafanyaje kuipata?", "hatua zake ni zipi?", "naanzia wapi?", "how do I do it kwa simu?"],
+}
+_FU_REGS = {"formal", "everyday", "business", "rural", "mtaani", "mix"}
+
+
+def _grow_topic(B, sid):
+    t = B.SOURCES[sid]["topic"]
+    return t if t and t != "other" else None
+
+
+def generate_growth(B):
+    """The two growth generators. Called by `generate`; split out so tests can run it on its own."""
+    import re
+    auth = authored()
+    appr = approved_statements()
+    PH_ = B.F.ANSWER_PLACEHOLDER
+    usable_q = {}
+    for key, st in appr.items():
+        sid = "ap:" + key
+        if sid not in B.SOURCES:
+            continue
+        usable_q[key] = [q for q in auth.get(key, []) if not usable(key, q, st) and q.get("reg") in _FU_REGS and not q.get("lead") and len(q["q"].split()) >= 4]
+    # (1) follow-ups: up to three per fact, each with a different asked-thing than the history question
+    for key in sorted(usable_q):
+        sid = "ap:" + key
+        topic = _grow_topic(B, sid)
+        qs = usable_q[key]
+        if not topic or not qs:
+            continue
+        asks = [a for a in FOLLOWUPS]
+        for j in range(3):
+            aq = qs[(j * 3 + 1) % len(qs)]
+            cand = [a for a in asks if a != ASK_CODE.get(aq.get("ask", "O"))]
+            ask = cand[(sum(map(ord, key)) + j) % len(cand)]
+            text = FOLLOWUPS[ask][(sum(map(ord, key)) // 7 + j) % len(FOLLOWUPS[ask])]
+            B.add_understand("CV01", ["CV02"], "C04", [("user", aq["q"]), ("assistant", PH_)], text, B.frame(topic, ask, fu=True), surface="followup_ctx", turn_pos="follow_up",
+                             template="fuctx:%s:%d" % (ask, j), length="sentence", origin="approved_statement", register="business_market")
+    # (2) two-part questions
+    by_topic = {}
+    for key in sorted(usable_q):
+        sid = "ap:" + key
+        topic = _grow_topic(B, sid)
+        if topic and usable_q[key] and len(appr[key]) <= 200:
+            by_topic.setdefault(topic, []).append(key)
+    for topic, keys in sorted(by_topic.items()):
+        for n, ka in enumerate(keys):
+            kb = keys[(n + 1) % len(keys)]
+            if ka == kb:
+                continue
+            qa = usable_q[ka][n % len(usable_q[ka])]
+            qb = usable_q[kb][(n + 2) % len(usable_q[kb])]
+            if ASK_CODE.get(qa.get("ask", "O")) == ASK_CODE.get(qb.get("ask", "O")) or qa["reg"] in ("fragment", "typo") or qb["reg"] in ("fragment", "typo"):
+                continue
+            if qa["q"] == qb["q"]:
+                continue
+            sa, sb = "ap:" + ka, "ap:" + kb
+            joined = qa["q"].rstrip("?. ") + (", na pia " if n % 2 else " na ") + B.lcfirst(qb["q"])
+            fa, _ = B.ans_fact(sa)
+            fb, _ = B.ans_fact(sb)
+            ans = B.target_for(sa, ASK_CODE[qa.get("ask", "O")]) + " " + B.target_for(sb, ASK_CODE[qb.get("ask", "O")])
+            B.add_answer("CV05", ["U10"], "C05", joined, [fa, fb], True, ans, template="apmp:%s:%s" % (ka, kb), source=sa + "+" + sb, topic=topic, origin="approved_statement",
+                         surface="authored_pair", register="business_market")
