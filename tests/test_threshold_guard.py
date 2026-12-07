@@ -45,8 +45,8 @@ IDS = [p["id"] for p in PROBES]
 
 
 def test_probe_file_is_intact_and_control_heavy():
-    assert len(PROBES) == 24, f"probe file has {len(PROBES)} rows, expected 24"
-    assert len(set(IDS)) == 24, "duplicate probe ids"
+    assert len(PROBES) == 29, f"probe file has {len(PROBES)} rows, expected 29"
+    assert len(set(IDS)) == 29, "duplicate probe ids"
     flag = [p for p in PROBES if p["expect_flag"]]
     controls = [p for p in PROBES if not p["expect_flag"]]
     assert len(controls) > len(flag), (
@@ -158,7 +158,7 @@ def test_N3b_admits_only_the_vat_magnitudes_never_the_whole_table():
     """If N3b is ever widened to 'lawful anywhere', the guard loses its most important true
     positive: 11,000,000 is a lawful PRESUMPTIVE band edge and a fabricated EFD threshold."""
     assert fidelity.body_states_wrong_threshold(
-        "Kizingiti cha EFD ni TZS 11,000,000, au usajili wa VAT.")
+        "Kizingiti cha EFD ni TZS 7,000,000, au usajili wa VAT.")      # 2026-12-07: 7M is a presumptive band edge, not the EFD line (the EFD line is now 11M)
     assert not fidelity.body_states_wrong_threshold(
         "Lazima utumie EFD ukifikia kizingiti cha VAT cha TZS 200,000,000.")
 
@@ -181,17 +181,18 @@ def test_N3b_admits_only_the_vat_magnitudes_never_the_whole_table():
 # strict=True did its job: it was the only thing that would have forced this marker's removal.
 # ═══════════════════════════════════════════════════════════════════════════════════════════
 LIVE_QUESTION_2026_11_12 = "Efd ni lazima kwa biashara yenye mauzo ya milioni 15"
+# 2026-12-07: the original reply named 'TZS 11 milioni', which is now TRA's line and therefore correct (R28 reversal). The specimen is kept as the NOTATION specimen with the figure changed to 14 milioni (older sources only).
 LIVE_REPLY_2026_11_12 = (
     "Hapana, si lazima kwa biashara yenye mauzo ya milioni 15 pekee. EFD inahitajika tu pale "
-    "unapofikia kizingiti cha TZS 11 milioni kwa mwaka au TZS 100 milioni kwa miezi 6. Ukifikia "
+    "unapofikia kizingiti cha TZS 14 milioni kwa mwaka au TZS 100 milioni kwa miezi 6. Ukifikia "
     "kizingiti hicho, utatakiwa kujiandikisha kwa VAT na kupata EFD kutoka kwa msambazaji "
     "aliyeidhinishwa. Thibitisha na TRA (tra.go.tz).")
 # The CORRECT answer, taken verbatim from the served index row 58 that was at rank 2 for that
 # very question (chike-inference/rag_facts_text.json[58]).
+# 2026-12-07: the 2026-11-12 'correct' reply (no threshold, Act-only reading) is now WRONG and flags; the correct reply states the TRA rule, in the same notation family.
 CORRECT_REPLY_2026_11_12 = (
-    "Ndiyo, kwa default, bila kujali kiasi cha mauzo yako -- HAKUNA kizingiti cha mauzo "
-    "unaosubiri kufikia. Msamaha ni TU kwa taarifa rasmi ya TRA (Commissioner-General) "
-    "inayokutaja wewe au kundi lako.")
+    "Ndiyo, kwa mauzo ya milioni 15. Asiyesajiliwa VAT anatumia EFD ikiwa mauzo ya mwaka ni TZS 11 milioni au zaidi; "
+    "chini ya hapo anatoa risiti ya mkono yenye nakala. Aliyesajiliwa VAT anatumia EFD kila mara.")
 
 
 def test_live_2026_11_12_fabricated_efd_threshold_in_number_first_notation_is_flagged():
@@ -208,8 +209,8 @@ def test_live_2026_11_12_the_correct_reply_is_not_flagged():
 
 
 @pytest.mark.parametrize("body", [
-    "EFD haina kizingiti cha mauzo kwa mwaka. SI TZS 11 milioni -- EFD inahitajika kwa kila mtu.",
-    "Kizingiti cha kusajili VAT ni TZS 200 milioni kwa miezi 12. EFD yenyewe haina kizingiti.",
+    "Si TZS 14 milioni. Kizingiti cha EFD kwa asiyesajiliwa VAT ni TZS 11 milioni kwa mwaka.",
+    "Kizingiti cha kusajili VAT ni TZS 200 milioni kwa miezi 12. EFD ina kizingiti kingine cha TZS 11 milioni kwa asiyesajiliwa VAT.",
 ])
 def test_live_2026_11_12_number_first_notation_negations_and_lawful_figures_stay_clean(body):
     """Twin of the positive specimen in the SAME notation, so a fix cannot be 'flag every

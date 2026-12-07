@@ -545,10 +545,15 @@ def g_answers():
     quals = [("vat", "Kiwango cha VAT kwa mauzo ya nje ni kipi?", "mauzo ya nje", "card_022"), ("vat", "VAT ya huduma za utalii ni asilimia ngapi?", "utalii", "card_022"), ("sdl", "SDL ya shule binafsi ni kiasi gani?", "shule binafsi", "card_001"),
              ("nssf", "Sehemu ya mwajiri ya NSSF kwa mfanyakazi wa muda ni ngapi?", "mfanyakazi wa muda", "card_008"), ("minimum_wage", "Kima cha chini cha mshahara cha madini ni kiasi gani?", "madini", "card_018"),
              ("wcf", "WCF ya kampuni ya nje ni asilimia ngapi?", "kampuni ya nje", "card_011"), ("paye", "PAYE ya mfanyakazi wa kigeni ni ngapi?", "mfanyakazi wa kigeni", "card_004"), ("vat", "VAT ya dawa ni asilimia ngapi?", "dawa", "card_022"),
-             ("paye", "PAYE kwa mshahara wa mwaka mzima ni ngapi?", "mwaka mzima", "card_004"), ("employment_terms", "Likizo ya mwaka kwa mfanyakazi wa nyumbani ni siku ngapi?", "mfanyakazi wa nyumbani", "card_014")]
+             ("paye", "PAYE kwa mshahara wa mwaka mzima ni ngapi?", "mwaka mzima", "card_004"), ("employment_terms", "Likizo ya mwaka kwa mfanyakazi wa nyumbani ni siku ngapi?", "mfanyakazi wa nyumbani", "card_014"),
+             # 2026-12-07 (advisor: RT07 to at least 50 in this batch): four more qualifier questions, each qualifier checked ABSENT from all 240 served rows (msanii, usafiri wa anga, hospitali binafsi, mashambani).
+             ("nssf", "NSSF ya msanii ni asilimia ngapi?", "msanii", "card_008"), ("vat", "VAT ya huduma za usafiri wa anga ni asilimia ngapi?", "huduma za usafiri wa anga", "card_022"),
+             ("sdl", "SDL ya hospitali binafsi ni kiasi gani?", "hospitali binafsi", "card_001"), ("paye", "PAYE ya mfanyakazi wa mashambani ni ngapi?", "mfanyakazi wa mashambani", "card_004")]
     for topic, q, qual, sid in quals:
         for vi, vq in enumerate([q, noise(q, "lower", RNG), noise(q, "opener", RNG), noise(q, "typo", RNG)]):
             add_understand("RT07" if vi % 2 else "AN11", ["U03", "U11", "AN11", "RT07"], "C08", [], vq, frame(topic, "threshold_count" if "siku ngapi" in q else "rate_amount", qualifier=qual, card_id="none"), surface="qualifier_pair", template="qual:" + qual + ":" + topic, topic_note=topic, length="sentence")
+            if qual == "mfanyakazi wa nyumbani":      # 2026-12-07 (founder): the UNDERSTAND row (frame with a qualifier) stays; the ABSTAIN is retired: ELRA scope covers house help and annual_leave_days answers (batch_01r)
+                continue
             add_answer("AN11", ["U03", "H01"], "C08", vq, [ans_fact(sid)[0], pick(distractors(sid, 1))], False, "", template="qualabs:" + qual + ":" + topic, source=sid, topic=topic, ask_type="threshold_count" if "siku ngapi" in q else "rate_amount")
     H06_SIBLINGS = [("card_001", "card_002", "SDL ni asilimia ngapi?", "rate_amount"), ("card_008", "card_007", "NSSF ya mwajiri tu ni asilimia ngapi?", "rate_amount"), ("card_010", "card_009", "adhabu ya NSSF ni ipi?", "penalty"), ("card_006", "card_001", "PAYE inalipwa lini?", "deadline_when"),
                     # 2026-12-07 (floors plan): more sibling-card cases, same recipe (a neighbouring card is shown beside the one that answers; the answer is the answering card's own text). No new factual text.

@@ -1,0 +1,171 @@
+{
+ "_what": "Authored question batch 01r (2026-12-07): the AN11 abstains that the approved ELRA scope fact (elra_application_scope: the Act covers all workers of Tanzania Bara except the listed uniformed services) now answers. The same occupations the retired abstains named (restaurant worker, shop assistant, private-school teacher, house help) are asked about the facts that answer them (annual leave, notice, severance) and about night overtime (elra_night_work). Each question is answered from the approved statement of its own fact. No figure or 3-word run of the statement is copied; ask codes follow docs/ask_type_guide.md. Retired abstain items: see RETIRED_QUALIFIERS in scripts/qwen17/gen_floors_step3.py.",
+ "annual_leave_days": [
+  {
+   "q": "Mfanyakazi wa mgahawa anastahili likizo ya mwaka ya siku ngapi?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "mimi nauza dukani kwa mtu, nina haki ya likizo ya mwaka ya siku ngapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "walimu wa shule binafsi wanapewa likizo ya mwaka ya siku ngapi kisheria?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "dada wa kazi wa nyumbani naye ana likizo ya mwaka? ni siku ngapi?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "restaurant worker anapata annual leave ya siku ngapi?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "muuzaji wa duka likizo ya mwaka siku ngap",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "likizo ya mwalimu wa shule binafsi",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "braza mimi ni house girl, nipo kwenye likizo ya mwaka ya siku ngapi?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "termination_notice_period": [
+  {
+   "q": "Mhudumu wa mgahawa akiachishwa kazi anapewa notisi ya siku ngapi?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "nikiachishwa kazi dukani nilikokuwa nauza, napewa notisi ya siku ngapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "shule yetu binafsi ikitaka kumwachisha mwalimu, ni notisi ya muda gani?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "mfanyakazi wa nyumbani akifukuzwa, anapaswa kuonywa mapema kwa siku ngapi?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "notice period ya waiter ni days ngapi?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "notisi ya muuzaji wa duka siku ngap",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "notisi mwalimu shule binafsi",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "braza house girl akifukuzwa anapewa notisi ya siku ngapi?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "severance_pay": [
+  {
+   "q": "Mhudumu wa mgahawa aliyeachishwa kazi anastahili malipo gani ya kuachishwa?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nimeuza dukani miaka mitano, nikiachishwa napata kiinua mgongo cha kiasi gani?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "mwalimu wa shule binafsi akiachishwa kazi, severance yake inahesabiwa vipi?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "mfanyakazi wa nyumbani aliyekaa kwa miaka mingi akiachishwa, anapata kitu gani?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "severance ya shop attendant ni kiasi gani akiachishwa?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "kiinua mgongo cha mhudumu wa mgahawa ni kiasi gan",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "kiinua mgongo cha mwalimu",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "braza nikifukuzwa kazi ya ndani nalipwa nini cha kuachishwa?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "elra_night_work": [
+  {
+   "q": "Mfanyakazi akifanya saa za ziada usiku, malipo ya usiku yanahesabiwaje juu ya kiwango cha overtime?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nikifanya overtime usiku napata nyongeza ya usiku pia?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "walinzi wetu wanafanya saa za ziada usiku, tunawalipa nyongeza ya usiku kwa msingi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "nikipiga kazi ya ziada mpaka usiku wa manane, malipo yangu yanaongezeka vipi?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "night overtime inalipwa vipi kwa mujibu wa sheria?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "overtime ya usiku malipo yake yakoje",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "overtime usiku malipo",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "braza nikifanya over time ya usiku nalipwa ziada kwa kiwango gani?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ]
+}

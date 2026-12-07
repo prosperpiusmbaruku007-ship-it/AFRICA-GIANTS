@@ -1,0 +1,180 @@
+{
+ "_what": "Step-3 phrase bank f (2026-12-07): MORE RT07 items (a qualifier no approved card covers, card_id none) as margin above the RT07 floor (the floor itself is met by four hardcoded qualifier questions added to build_dataset on 2026-12-07). NOT YET REVIEWED: a bank enters the build only with the advisor's recorded review of this exact file (hash-pinned), so until then it builds nothing. For the ADVISOR: each qualifier is one no approved card covers; each gold frame is right.",
+ "_build_reviews": [
+  "advisor"
+ ],
+ "_training_reviews": [
+  "advisor",
+  "founder_naturalness"
+ ],
+ "banks": {
+  "RT07_qualifier_not_a_card_more": {
+   "rule": "RT07",
+   "mode": "understand",
+   "note": "A question with a qualifier no approved card covers: card_id none (the card path is OFF until the measured wrong-card count is 0). Second set of items (bank f).",
+   "also": [
+    "U03",
+    "U11",
+    "AN11"
+   ],
+   "items": [
+    {
+     "t": "PAYE ya mfanyakazi wa hoteli ni ngapi?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "mfanyakazi wa hoteli",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "NSSF ya mwalimu wa muda ni asilimia ngapi?",
+     "reg": "rural",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "mwalimu wa muda",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "WCF ya kampuni ya ujenzi ni asilimia ngapi?",
+     "reg": "mix",
+     "topic": "wcf",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "kampuni ya ujenzi",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "SDL ya kanisa ni kiasi gani?",
+     "reg": "mtaani",
+     "topic": "sdl",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "kanisa",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "VAT ya mauzo ya mazao ya biashara ni asilimia ngapi?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "mazao ya biashara",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "Kima cha chini cha mshahara wa mlinzi wa usiku ni kiasi gani?",
+     "reg": "everyday",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "mlinzi wa usiku",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "Notisi ya kuachishwa mfanyakazi wa mkataba wa mradi ni siku ngapi?",
+     "reg": "rural",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "fr": {
+      "qualifier": "mkataba wa mradi",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "Zuio la kodi kwa ada ya mhandisi ni asilimia ngapi?",
+     "reg": "mix",
+     "topic": "withholding_tax",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "ada ya mhandisi",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "NSSF ya mfanyakazi wa mashambani ni asilimia ngapi?",
+     "reg": "mtaani",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "mfanyakazi wa mashambani",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "WCF ya kiwanda cha chai ni asilimia ngapi?",
+     "reg": "business",
+     "topic": "wcf",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "kiwanda cha chai",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "VAT ya huduma za benki ni asilimia ngapi?",
+     "reg": "rural",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "huduma za benki",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "PAYE ya dereva wa lori ni ngapi?",
+     "reg": "mix",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "dereva wa lori",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "Likizo ya mfanyakazi wa mkataba wa miezi mitatu ni siku ngapi?",
+     "reg": "mtaani",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "fr": {
+      "qualifier": "mkataba wa miezi mitatu",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    }
+   ]
+  }
+ }
+}

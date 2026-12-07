@@ -246,8 +246,11 @@ CONCISE_BILINGUAL_FACTS = {
         'Ukichelewesha kulipa mchango wa NSSF, adhabu (penalty) ni ASILIMIA 5 ya kiasi '
         'kisicholipwa.',
 
+    # 2026-12-07 (founder, EFD reversal): re-led with the asker's own words ('ni mauzo ya kiasi gani kwa mwaka?'). The two rewritten EFD rows now sit beside this one for a VAT-threshold question and pushed it from
+    # rank 3 to 4 (dry run: guard 'VAT registration threshold (displacement guard)'); leading with the question restores rank 1 (measured locally on all four EFD/VAT phrasings, scratch/rank_efd_variants.py).
+    # The figure and period are unchanged and the old phrase 'mauzo ya TZS 200,000,000 kwa miezi 12' is still in the row.
     'vat_registration_threshold_annual':
-        'Kizingiti cha kusajili VAT: mauzo ya TZS 200,000,000 kwa miezi 12.',
+        'Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka? Mauzo ya TZS 200,000,000 kwa miezi 12.',
 
     # NEW 2026-10-05. rent_wht_rate was locked (b5bb445) and HAS NEVER REACHED THE INDEX --
     # measured, not assumed: zero rows in the deployed 183-row index mention pango/rent at all.
@@ -365,8 +368,10 @@ CONCISE_BILINGUAL_FACTS = {
     # efd_not_every_business. 'haina kizingiti cha mauzo' is a different word and does not
     # collide -- verified unique against the prospective index, not by eye.
     'efd_threshold_tzs_11m':
-        'Kizingiti cha kuanza kutumia mashine ya EFD: EFD haina kizingiti cha mauzo kwa mwaka. '
-        'SI TZS 200,000,000 — hiyo ni kizingiti cha kusajili VAT, si EFD. Na SI TZS 11,000,000.',
+        # REWRITTEN 2026-12-07 (founder; R28 reversal, R37 live error): TRA's own current guidance sets the EFD line at TZS 11,000,000 of annual turnover for a person NOT registered for VAT
+        # (VAT-registered: always); the 2026-08-29 'no turnover figure' text read the Act alone. The CG's s.44(2) list is unlocated, so the row says 'mwongozo wa TRA'. Short on purpose (row-57 length lesson).
+        'Kizingiti cha kuanza kutumia mashine ya EFD: mauzo ya mwaka ya TZS 11,000,000 au zaidi (kwa asiyesajiliwa VAT). '
+        'Chini ya hapo unatoa risiti ya mkono yenye nakala. Aliyesajiliwa VAT anatumia EFD bila kujali kiasi. Mwongozo wa TRA.',
 
     # REWRITTEN 2026-09-03 -- the text below this comment (Q16 fix, pre-2026-08-29) was
     # STALE, not just under-ranked: it stated a TZS 11,000,000 turnover threshold as the
@@ -405,11 +410,9 @@ CONCISE_BILINGUAL_FACTS = {
     # obligation vs a VAT-registration threshold). Reworded to "sina namba ya VAT" (no
     # VAT number), same meaning, no shared root -- re-verified row 103 back at rank 3.
     'efd_not_every_business':
-        'Mauzo yangu ya mwaka ni milioni 15 (au kiasi kingine chochote), sina namba ya '
-        'VAT -- je nahitaji mashine ya risiti (EFD)? Ndiyo, kwa default, bila kujali '
-        'kiasi cha mauzo yako -- HAKUNA kizingiti cha mauzo unaosubiri kufikia. Msamaha '
-        'ni TU kwa taarifa rasmi ya TRA (Commissioner-General) inayokutaja wewe au '
-        'kundi lako.',
+        'Je, kila biashara inahitaji mashine ya risiti (EFD)? Mwenye namba ya VAT: ndiyo, kila mara. '
+        'Asiye na namba ya VAT: ndiyo ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi; chini ya hapo '
+        'anatoa risiti ya mkono yenye nakala. Mwongozo wa TRA.',
 
     # NEW FACT 2026-09-03, closing a genuine coverage gap exposed by nat_37's live
     # regression (readjudicate_changed_48_r15_2026_09_03.py): no locked fact anywhere
@@ -849,6 +852,16 @@ FACT_GROUPS = {
             'balance_sheet_filing_fee_section_12_act',
             'late_filing_penalty_monthly_fee_section_12_act',
         ],
+        # 2026-12-07 (founder, R37): the three June line items are NO LONGER in the served text. They are absent from the
+        # 2026-12-05 capture of BRELA's own page (brela_ada_kampuni_20261205T193934Z.html, sha256 5f2fc411...), and a trader
+        # told 'TZS 66,000' for a line the regulator no longer prints is being served a figure nobody can source. The text
+        # asserts nothing about WHY they are gone (abolished, folded or relocated stay unresolved). These members stay in
+        # 'keys' so they are not re-emitted as standalone rows; their figures are exempted from the survival check below.
+        'figure_absent_ok': [
+            'memorandum_articles_of_association_filing_fee',
+            'stamp_duty_per_copy_memorandum_articles_copy',
+            'stamp_duty_form_14b_fee',
+        ],
         # ⛔ UPDATED 2026-10-06. THE FOREIGN-COMPANY LIMB WAS THE LIVE WRONG ANSWER: this row is
         # what served "USD 220 / USD 220 / USD 25" after BRELA's own page moved the whole block
         # into shillings (item 15: 600,000 / 600,000 / 70,000). Dated, hashed capture:
@@ -870,13 +883,11 @@ FACT_GROUPS = {
         # search report 22,000 -> 30,000, certified copy of the registration certificate
         # 4,000 -> 10,000.
         'text': (
-            'Ada nyingine za kuwasilisha nyaraka BRELA: kuwasilisha memorandum na articles ni TZS '
-            '66,000; stempu kwa kila nakala ya memorandum TZS 10,000; fomu 14B TZS 1,200; '
+            'Kampuni ya kigeni (Sehemu ya XII) ikichelewa kuwasilisha nyaraka BRELA: faini ya kuchelewa TZS 70,000 kwa mwezi; '
+            'kuwasilisha nyaraka TZS 600,000; mizania TZS 600,000. Ada nyingine za BRELA: '
             'kupokea/kusajili nyaraka TZS 22,000; kuthibitisha nyaraka kwa ukurasa TZS 3,000; '
             'kutafuta jalada TZS 5,000 na ripoti maalum ya taarifa za kampuni TZS 30,000; '
-            'nakala iliyothibitishwa ya cheti cha usajili TZS 10,000. Kampuni ya kigeni (Sehemu '
-            'ya XII): kuwasilisha nyaraka TZS 600,000, mizania TZS 600,000, na faini ya kuchelewa '
-            'TZS 70,000 kwa mwezi. SI USD 220 na SI USD 25 — hizo ni ada za zamani.'),
+            'nakala iliyothibitishwa ya cheti cha usajili TZS 10,000. SI USD 220 na SI USD 25 — hizo ni ada za zamani.'),
         # ⚠️ "SI USD 220 NA SI USD 25", NOT "SI USD 220 WALA USD 25", and the reason is mechanical
         # rather than stylistic. The polarity gate in kaggle/regenerate_rag_e5.py looks back a
         # FIXED 14 characters for a negation. In "SI USD 220 wala USD 25" the second figure has
@@ -1100,7 +1111,7 @@ _COVERAGE_2026_11_13 = {
     'VAT_zero_rated_vs_exempt_input_VAT':
         'Naweza kudai VAT ya manunuzi (input VAT)? Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT ya manunuzi yake; anayeuza bidhaa za msamaha (exempt) HAWEZI kudai input VAT. Ni makundi mawili tofauti.',
     'efd_not_every_business':
-        'Je nahitaji mashine ya risiti (EFD)? Ndiyo, kwa default, bila kujali kiasi cha mauzo yako (hata ukiuza milioni 15) na hata kama huna namba ya VAT -- HAKUNA kizingiti cha mauzo unaosubiri kufikia. Msamaha ni TU kwa taarifa rasmi ya TRA (Commissioner-General) inayokutaja wewe au kundi lako.',
+        'Je, kila biashara inahitaji mashine ya risiti (EFD)? Mwenye namba ya VAT: ndiyo, kila mara. Asiye na namba ya VAT: ndiyo ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi; chini ya hapo anatoa risiti ya mkono yenye nakala. Mwongozo wa TRA.',
 }
 _COVERAGE_NEW_KEYS = ('paye_remittance_deadline', 'employment_particulars_required', 'employment_particulars_keeping', 'termination_notice_period', 'severance_pay', 'annual_leave_days', 'overtime_pay_rate', 'working_hours_limits', 'maternity_leave_days', 'maternity_leave_premature_birth', 'paternity_leave_days', 'unfair_termination_compensation', 'domestic_worker_minimum_wage', 'tin_apply_deadline', 'individual_income_tax_return', 'dividend_withholding_rate', 'professional_service_fee_wht', 'vat_registration_who_must', 'vat_refund_when', 'vat_refund_deadline', 'vat_credit_sale_timing', 'record_keeping_period', 'input_vat_passenger_vehicle', 'late_return_penalty')
 CONCISE_BILINGUAL_FACTS.update(_COVERAGE_2026_11_13)
@@ -1305,7 +1316,8 @@ def build_fact_texts():
 
     for gname, spec in FACT_GROUPS.items():
         lost = [k for k in spec['keys']
-                if (fig := _figure_of(fact_value(facts[k]))) and fig not in spec['text']]
+                if k not in spec.get('figure_absent_ok', ())
+                and (fig := _figure_of(fact_value(facts[k]))) and fig not in spec['text']]
         assert not lost, (
             f"group '{gname}' drops the figure asserted by {lost} — consolidation must carry "
             f'every absorbed value into the passage, or the index has lost a fee.')

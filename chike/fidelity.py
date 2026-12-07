@@ -784,18 +784,21 @@ _STATUTORY_THRESHOLDS = {
     # 2023, not July 2024. See locked_facts.json's vat_threshold_200m_july2024_increase
     # correction_note for the full sweep.
     "vat_registration": frozenset({100_000_000, 200_000_000}),
-    # EFD: EMPTY, not a typo (2026-08-29). This used to be frozenset({11_000_000}) -- the same
-    # fabrication as locked_facts.json's efd_threshold_tzs_11m and rules_engine's now-removed
-    # EFD_ANNUAL constant. Re-verified against TAA Cap.438 s.44 directly: NO turnover figure is
-    # lawful for EFD, at any level -- fiscal-receipt issuance is the default for everyone, and
-    # the only exemption is a Commissioner-General public notice naming a class, not a number.
-    # An empty lawful set means ANY amount asserted as "the EFD threshold" is now correctly
-    # flagged as wrong (see narrowing decision 2 above: `body_amounts & lawful` can never be
-    # non-empty against an empty set, so the escape never fires for this subject) -- tg_08,
-    # this project's own former example of a "correct" EFD-threshold statement, is the specimen
-    # that proves it (see tests/test_threshold_guard.py).
-    "efd": frozenset(),
+    # EFD: {11,000,000} (REVERSED 2026-12-07, founder + advisor; R28 reversal, R37). History, kept because the reversal is the lesson: on 2026-08-29 this was emptied after a read of the Act
+    # and the General Regulations alone, which carry NO figure; the 11,000,000 was called a fabrication copied from a presumptive-tax band edge. TRA, which publishes the Commissioner
+    # General's s.44(2) exclusion and administers the Act, states the line in its own current guidance (EFD/VFD page capture 2026-12-07, Taxes and Duties at a Glance 2025/26): a person NOT
+    # registered for VAT uses a fiscal device at annual turnover of TZS 11,000,000 or more and issues a manual receipt in duplicate below it; a VAT-registered person uses one always.
+    # The s.44(2) list itself is unlocated. TZS 14,000,000 is in older sources only and stays flagged (it is not in this set), as does TZS 200,000,000 asserted as the EFD line.
+    # The two WRONG-SCOPE claims the old empty set caught by accident, 'EFD has no threshold' and 'every business uses EFD regardless of turnover', are now caught by name below
+    # (`_EFD_NO_THRESHOLD`, `_EFD_EVERYONE`), because an amount table cannot see a claim with no amount in it.
+    "efd": frozenset({11_000_000}),
 }
+# D-FIDELITY-7, EFD SCOPE CLAIMS (2026-12-07). A sentence naming EFD that denies any threshold, or says every business must use EFD whatever its turnover, is the superseded 2026-08-29 position and is
+# now WRONG for a person not registered for VAT. A sentence that names VAT is left alone: 'aliyesajiliwa VAT anatumia EFD bila kujali kiasi cha mauzo' is the TRUE VAT-registered limb. That errs
+# toward silence (a wrong claim that also names VAT escapes), the only direction a guard that replaces text may err in. 'Si kila biashara ...' is a denial, not the claim.
+_EFD_NO_THRESHOLD = re.compile(r"(?:haina|hakuna|hakina|hamna)\s+kizingiti|(?:no|without)\s+(?:turnover\s+)?threshold", re.IGNORECASE)
+_EFD_EVERYONE = re.compile(r"bila\s+kujali\s+(?:kiasi\s+cha\s+)?(?:mauzo|mapato)|regardless\s+of\s+(?:sales|turnover)|kila\s+(?:biashara|duka|mtu)[^.?!]{0,60}efd|every\s+(?:business|shop)[^.?!]{0,60}efd", re.IGNORECASE)
+_EFD_SCOPE_NEGATED = re.compile(r"(?:si|sio|siyo|not)[\s,]*$", re.IGNORECASE)
 _THRESHOLD_SUBJECT = {
     "makadirio": "presumptive", "makisio": "presumptive", "presumptive": "presumptive",
     "kusajili vat": "vat_registration", "kujisajili vat": "vat_registration",
@@ -958,6 +961,16 @@ def stated_wrong_thresholds(body: str, question: str = ""):
                 if not _frame_reaches(sentence, pos, positions):
                     continue                  # N2
                 out.append((subject, a))
+    for sentence in _SENTENCE_SPLIT.split(body):
+        if "efd" not in {_THRESHOLD_SUBJECT[m.group(0).lower()] for m in _THRESHOLD_SUBJECT_RE.finditer(sentence)} | q_subjects:
+            continue
+        if _VAT_TOKEN.search(sentence):
+            continue                                      # the VAT-registered limb is TRUE; see _EFD_NO_THRESHOLD
+        for rx in (_EFD_NO_THRESHOLD, _EFD_EVERYONE):
+            m = rx.search(sentence)
+            if m and not _EFD_SCOPE_NEGATED.search(sentence[max(0, m.start() - 14):m.start()]):
+                out.append(("efd", 0))                    # amount 0 = a scope claim with no amount in it
+                break
     return out
 
 

@@ -133,8 +133,19 @@ def _twin_problems(tag, bank, it, statements, copies):
     return bad
 
 
+# 2026-12-07 (founder, batch 09): the approved ELRA scope fact (elra_application_scope) says the Act covers ALL workers of Tanzania Bara except the listed uniformed services, so an abstain on 'annual leave for a restaurant worker /
+# a teacher' is no longer true: the leave fact answers it. Such an item builds NO rows (a retirement, not a new unreviewed row: the bank file and its pinned advisor review are unchanged); the converted questions are authored
+# under the answering facts (docs/qwen17_authored_questions/batch_01r.json). Keyed by the item's own `qual`, with the reason.
+RETIRED_QUALIFIERS = {
+    "mfanyakazi wa mgahawa": "ELRA scope (all workers): restaurant workers are covered; annual_leave_days answers (batch_01r)",
+    "walimu": "ELRA scope (all workers): private-school teachers are covered; annual_leave_days answers (batch_01r)",
+}
+
+
 def dormant(item, statements):
-    """True when the item depends on a fact in REAPPROVAL_PENDING that has no CURRENT approved statement (as its fact, or in its twin)."""
+    """True when the item depends on a fact in REAPPROVAL_PENDING that has no CURRENT approved statement (as its fact, or in its twin), or is an abstain whose qualifier is in RETIRED_QUALIFIERS."""
+    if item.get("qual") in RETIRED_QUALIFIERS:
+        return True
     keys = [item.get("fact"), item.get("ctx")] + list((item.get("twin") or {}).get("facts") or [])
     return any(k in REAPPROVAL_PENDING and k not in statements for k in keys if k)
 

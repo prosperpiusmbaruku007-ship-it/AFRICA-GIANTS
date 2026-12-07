@@ -1225,5 +1225,98 @@
    "text_sha256": "47a72a79435aab54cecbb3859c44fb6fb080a941744c918699760c95e095563a",
    "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
   }
+ },
+ "09": {
+  "elra_application_scope": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 1,
+   "text_sha256": "3979e90cb8c27c8c2dbeea12e2da653137fd0ee199fcd9deac48cbbff6708e2e",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review."
+  },
+  "elra_night_work": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 2,
+   "text_sha256": "d8902e6085e58cd8a039a86d9e67f62908181761495353fee9448ae096782f98",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review. The founder's edit adding the medical-certificate exception for the mother's two-month bar ('isipokuwa kwa cheti cha daktari') is in the approved text."
+  },
+  "elra_sick_leave": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 3,
+   "text_sha256": "477be8a0452ce3a4ecbc062ad2d2e68901d909e074fd524666e50ad394e458af",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review."
+  },
+  "elra_other_paid_leave": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 4,
+   "text_sha256": "6c3c07838586e36f637d4039f6bd86a38aa6dadb2b415a33d3fcc266b146c2f0",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review."
+  },
+  "elra_unpaid_leave": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 5,
+   "text_sha256": "bcdedd477ccabe31cd9e2c6903de072a07ba47291d8cd8ff9b55880178bd9229",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review."
+  },
+  "elra_paid_leave_six_months": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 6,
+   "text_sha256": "c918741fcf66678238c2e24f7bef905efcde2f573f62c3524a42d0be6288d8e8",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review."
+  },
+  "elra_unfair_termination_six_months": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 7,
+   "text_sha256": "75eaaab0199778d2fdc2324e1dc3fde77e200b2994a555425d91ccc2d1aa4d38",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review."
+  },
+  "registration_certificate_processing_time": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 8,
+   "text_sha256": "f476592f1ccf2f59884e9a2638ca673d6458f5dbdabda98574fdbdb7be96bd13",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review. Undated FAQ source; 30-day expiry applies (high churn)."
+  },
+  "annual_return_form_number": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 9,
+   "text_sha256": "80128132b0fd78d3add59b4ca0153183c207da89f4e8ee6dbf8a8c924741478f",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review."
+  },
+  "minimum_directors": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 10,
+   "text_sha256": "282e8782b8b32ba141dc54cb3da0be9e7eee269e10188d87d3013105228187d2",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review. The locked fact and served row corrected the same day (R37)."
+  },
+  "company_registration_ladder": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 11,
+   "text_sha256": "1cc5a8023537a25be92be851ea7c21a16ccce5168cadf36dd61e907c254a190a",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review. Approved on their text; the BRELA capture brela_ada_kampuni_20261205T193934Z.html (sha256 5f2fc411...) and the items read are recorded in the member locked facts (verified_by_2026_12_05); 30-day expiry applies (high churn)."
+  },
+  "brela_foreign_late_filing_penalty": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 12,
+   "text_sha256": "d184507ed7ec2484ccf19ef2d4f16e8610f0d0d18917323c44e1d3a0c4fd5fc5",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review."
+  },
+  "brela_filing_fees": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 13,
+   "text_sha256": "e66f9f22deedec4338a9aa99899cf90b8fb599dc5361a988e79444e4623cdd0d",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review. Approved on their text; the BRELA capture brela_ada_kampuni_20261205T193934Z.html (sha256 5f2fc411...) and the items read are recorded in the member locked facts (verified_by_2026_12_05); 30-day expiry applies (high churn)."
+  }
  }
 }

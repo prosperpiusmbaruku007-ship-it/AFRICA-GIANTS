@@ -287,15 +287,19 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         # five and a half weeks after the 2026-08-29 re-verification found it invented -- while the
         # critical query above DEMANDED that figure be retrievable, and the comment above the row
         # told maintainers not to change it. Three things defending one fabrication.
+        # REVERSED 2026-12-07 (founder; R28 reversal, R37): TRA's own current guidance (three documents, capture 2026-12-07) sets the EFD line at TZS 11,000,000 of annual turnover for a person not registered for VAT; VAT-registered use EFD always.
+        # The gate that banned 11,000,000 and demanded 'haina kizingiti' (2026-10-06) read the Act alone; it now demands the 11,000,000 line and bans the superseded 'no threshold' wording and the older TZS 14,000,000.
         ('efd_threshold_tzs_11m',
-         r'11[,.]?000[,.]?000|milioni\s+kumi\s+na\s+moja|14[,.]?000[,.]?000',
-         r'haina\s+kizingiti|hakitumiki',
-         True,
-         'TAA Cap.438 R.E.2023 s.44(1) makes fiscal-receipt issuance the DEFAULT for every person '
-         'supplying goods or rendering services; s.44(2) allows exemption ONLY by a '
-         'Commissioner-General public notice naming a person or class. NO turnover figure appears '
-         'in the section or anywhere in the Act. TZS 11M and TZS 14M are adjacent PRESUMPTIVE '
-         'INCOME TAX band edges (Income Tax Act First Schedule para.2(3)) -- a different provision.'),
+         r'haina\s+kizingiti|hakuna\s+kizingiti|14[,.]?000[,.]?000',
+         r'11,000,000',
+         False,
+         'TRA EFD/VFD page (capture 2026-12-07, sha256 b8c63ba2...) and Taxes and Duties at a Glance 2025/26: turnover of TZS 11,000,000 or above issues a fiscal receipt; below that, a manual receipt in duplicate. '
+         'The Act (s.44) and GN 101/2016 carry no figure; the Commissioner General s.44(2) list is unlocated. TZS 14,000,000 is in older sources only.'),
+        ('efd_not_every_business',
+         r'bila\s+kujali\s+kiasi|hakuna\s+kizingiti',
+         r'11,000,000',
+         False,
+         'Same sources: a person registered for VAT uses EFD always; one not registered uses it at TZS 11,000,000 or more of annual turnover and otherwise issues a manual receipt.'),
         # ── BRELA REPLACED ITS PUBLISHED FEE SCHEDULE, 2026-10-06 ──────────────────────
         # Not a correction of a misreading: BRELA's own 'Ada za Kampuni' page changed between two
         # dated, hashed captures (brela_ada_kampuni_v2.html sha256 cb1353fc..., 2026-06-30 ->
@@ -423,6 +427,11 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         ('elra_unpaid_leave', ('siku 30', 'ombi la maandishi', 'makubaliano ya pande mbili'), ('siku 60', 'siku 90'), 'ELRA Cap.366, TanzLII 14 March 2025: s.35A Unpaid leave (added by s.10 of Act 4 of 2025)'),
         ('elra_paid_leave_six_months', ('chini ya miezi 6', 'mfanyakazi wa msimu'), ('miezi 3',), 'ELRA Cap.366, TanzLII 14 March 2025: s.30 Application of this Sub-Part (read in full)'),
         ('elra_unfair_termination_six_months', ('chini ya miezi 6', 'isivyo haki'), ('chini ya miezi 12',), 'ELRA Cap.366, TanzLII 14 March 2025: s.36 Application of this Sub-Part (read in full)'),
+        # 2026-12-07 (founder, batch 09; R37, the served rows are stale): minimum_directors omitted the single-shareholder exception the Act states in the same sentence; brela_filing_fees still carried three line items that BRELA's own page (capture 2026-12-05) no longer prints. Both ship in the held package.
+        ('minimum_directors', ('at least 2 directors', 'limited single shareholder company', 'one director'), ('not been confirmed', 'minimum of 2 directors'),
+         'Companies Act Cap.212 R.E.2023, the directors section (read directly 2026-12-07): at least two directors, save for a limited single shareholder company, which has one'),
+        ('brela_filing_fees', ('TZS 22,000', 'TZS 5,000', 'TZS 30,000', 'TZS 600,000', 'TZS 70,000'), ('66,000', '1,200', 'memorandum', 'stempu', '14B'),
+         'BRELA Ada za Kampuni, capture 2026-12-05T19:39:34Z: the memorandum/articles TZS 66,000, stamp TZS 10,000 and Form 14B TZS 1,200 lines are absent; absence is not a value, so the served row asserts none of them'),
         ('GN605A_sector_count', ('sekta 16', 'hakina kiwango kimoja'), ('ndogo 46', 'sekta ndogo'),
          'GN 605A First Schedule lists 16 sectors; the Order does not state a sub-sector count (46 was our count of lettered sub-items, not a figure the Order states)'),
         ('GN605A_key_sector_rates', ('one- and two-star hotels and lodgings', 'TZS 195,000'), ('Hotel bars/restaurants',),

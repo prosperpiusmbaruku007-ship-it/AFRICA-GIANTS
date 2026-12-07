@@ -1,5 +1,15 @@
 {
-  "stale_wrong_pattern": [],
+  "stale_wrong_pattern": [
+    {
+      "key": "royalties_wht_rate",
+      "matched_patterns": [
+        "(?:klabu ya michezo|sports entit|shirikisho la mpira|football federation)[^.!?]{0,90}(?:asilimia 5\\b|\\b5%|five percent)"
+      ],
+      "rows": [
+        "royalties wht rate: The DEFAULT withholding tax rate on royalty payments is 15% for BOTH residents and non-residents (Income Tax Act Cap.332 First Schedule para 4(b), via s.82). TWO CARVE-OUTS exist: royalties for cinematographic films/video tapes/sound recordings are 10% (added by Finance Act 2022 s.72(b)(i)); royalties paid to a resident sports entity or the Tanzania Football Federation are 5% (added by Finance Act 2024 s.46(b)(i))."
+      ]
+    }
+  ],
   "negated_mention": [
     {
       "key": "paye_personal_relief",
@@ -58,12 +68,30 @@
       ]
     },
     {
+      "key": "efd_threshold_tzs_11m",
+      "matched_patterns": [
+        "efd haina kizingiti"
+      ],
+      "rows": [
+        "Kizingiti cha kuanza kutumia mashine ya EFD: EFD haina kizingiti cha mauzo kwa mwaka. SI TZS 200,000,000 — hiyo ni kizingiti cha kusajili VAT, si EFD. Na SI TZS 11,000,000."
+      ]
+    },
+    {
+      "key": "efd_not_every_business",
+      "matched_patterns": [
+        "hakuna kizingiti cha mauzo"
+      ],
+      "rows": [
+        "Je nahitaji mashine ya risiti (EFD)? Ndiyo, kwa default, bila kujali kiasi cha mauzo yako (hata ukiuza milioni 15) na hata kama huna namba ya VAT -- HAKUNA kizingiti cha mauzo unaosubiri kufikia. Msamaha ni TU kwa taarifa rasmi ya TRA (Commissioner-General) inayokutaja wewe au kundi lako."
+      ]
+    },
+    {
       "key": "wcf_threshold_no_minimum",
       "matched_patterns": [
         "wcf threshold.*10"
       ],
       "rows": [
-        "wcf threshold no minimum: WCF (Workers Compensation Fund) applies to ALL employers in Mainland Tanzania from the first employee. There is NO minimum employee count threshold. Contrast with SDL which requires 10+ employees. WCF: 0.5% of gross cash emoluments, from employee 1. SDL: 3.5% of total gross monthly emoluments (allowances included), from employee 10."
+        "wcf threshold no minimum: WCF (Workers Compensation Fund) applies to ALL employers in Mainland Tanzania from the first employee. There is NO minimum employee count threshold. Contrast with SDL which requires 10+ employees. WCF: 0.5% of earnings (basic salary and fixed monthly allowances), paid monthly, from employee 1. SDL: 3.5% of total gross monthly emoluments (allowances included), from employee 10."
       ]
     },
     {
@@ -78,24 +106,24 @@
   ],
   "figure_not_found": [
     {
-      "key": "efd_threshold_tzs_11m",
-      "expected_figure": "438",
-      "rows": [
-        "Kizingiti cha kuanza kutumia mashine ya EFD: EFD haina kizingiti cha mauzo kwa mwaka. SI TZS 200,000,000 — hiyo ni kizingiti cha kusajili VAT, si EFD. Na SI TZS 11,000,000."
-      ]
-    },
-    {
-      "key": "efd_not_every_business",
-      "expected_figure": "438",
-      "rows": [
-        "Je nahitaji mashine ya risiti (EFD)? Ndiyo, kwa default, bila kujali kiasi cha mauzo yako (hata ukiuza milioni 15) na hata kama huna namba ya VAT -- HAKUNA kizingiti cha mauzo unaosubiri kufikia. Msamaha ni TU kwa taarifa rasmi ya TRA (Commissioner-General) inayokutaja wewe au kundi lako."
-      ]
-    },
-    {
       "key": "nssf_payment_deadline",
       "expected_figure": "50",
       "rows": [
         "NSSF inalipwa ndani ya MWEZI MMOJA baada ya mwisho wa mwezi wa mishahara — si tarehe 10. Ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi."
+      ]
+    },
+    {
+      "key": "vat_withholding_certificate_timing",
+      "expected_figure": "15",
+      "rows": [
+        "Cheti cha VAT ya zuio kinatolewa lini na kiasi kilichozuiwa kinalipwa lini? Cheti: NOT LATER THAN the date on which VAT becomes payable. Kiasi kilichozuiwa kinalipwa TRA within 10 days after the end of each tax period, tangu 1 Julai 2026 (Finance Act 2026 s.95). Cheti kina TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango na kiasi kilichozuiwa."
+      ]
+    },
+    {
+      "key": "osha_licence_renewal_frequency",
+      "expected_figure": "297",
+      "rows": [
+        "Leseni ya OSHA inahuishwa baada ya muda gani? Leseni ya utii ya OSHA hutolewa kila baada ya miezi 12, kwa hiyo mwajiri anaihuisha kila mwaka (Sheria ya Afya na Usalama Mahali pa Kazi). Kuendesha mahali pa kazi bila cheti cha usajili au leseni ya utii ni kosa."
       ]
     },
     {
@@ -143,13 +171,16 @@
     "vat_reduced_rates",
     "gn487a_penalty_noncitizen",
     "gn605a_average_increase",
-    "royalties_wht_rate",
     "minimum_turnover_tax",
+    "trab_appeal_two_steps",
     "objection_deposit_requirement",
+    "objection_extension_statutory_right",
     "permit_class_c_categories",
     "corporate_tax_rate",
+    "brela_share_transfer_legal_effect",
     "rent_wht_rate",
     "wcf_accident_reporting_deadline",
+    "dse_25_rate_three_years_only",
     "gn487a_transitional_provision",
     "gn487a_visa_revocation",
     "vat_withholding_remittance_deadline",
@@ -181,12 +212,13 @@
     "paye_bands_with_examples",
     "sdl_calculation_example",
     "business_licence_expiry_30_june",
-    "presumptive_tax_bands_2022",
+    "presumptive_tax_bands",
     "brela_foreign_late_filing_penalty",
     "company_registration_fee_bands",
     "dividend_withholding_rate"
   ],
   "unresolved": [
+    "company_name_maintenance_fee",
     "health_and_safety_act_citation",
     "legal_citation_tax_administration",
     "legal_citation_amendment_act_sdl"

@@ -500,7 +500,7 @@ critical_queries = [
     # cannot collide with efd_not_every_business's committed 'HAKUNA kizingiti cha mauzo' anchor
     # — different word, 'haina' vs 'hakuna' — verified unique against the prospective index by
     # the dry run, not by eye.
-    ('EFD threshold', 'query: Kizingiti cha kuanza kutumia EFD ni mauzo ya TZS 200,000,000, sivyo?', ['EFD haina kizingiti cha mauzo']),
+    ('EFD threshold', 'query: Kizingiti cha kuanza kutumia EFD ni mauzo ya TZS 200,000,000, sivyo?', ['mauzo ya mwaka ya TZS 11,000,000 au zaidi']),   # 2026-12-07 R28 reversal (was 'EFD haina kizingiti cha mauzo')
     # Anti-displacement guard (bracket): the new concise EFD fact mentions 200M/kusajili-VAT,
     # which could displace the real VAT-registration fact from a genuine VAT-reg query — the
     # exact failure mode the GN487A concise facts hit. This must still return the 200M VAT-reg
@@ -539,7 +539,7 @@ critical_queries = [
     # option. Re-anchored to the corrected text's own unique phrase; re-verified this
     # guard's query still resolves to the same row at rank 1 on the full prospective
     # 183-row dry-run re-embed.
-    ('EFD not-every-business (Q16 verbatim)', 'query: Duka langu dogo halifikishi mauzo makubwa kila siku, bado nahitaji mashine ya risiti?', ['HAKUNA kizingiti cha mauzo']),
+    ('EFD not-every-business (Q16 verbatim)', 'query: Duka langu dogo halifikishi mauzo makubwa kila siku, bado nahitaji mashine ya risiti?', ['ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi']),   # 2026-12-07 R28 reversal (was 'HAKUNA kizingiti cha mauzo')
     # ── C4 REACHABILITY CYCLE, 2026-08-17 ── one positive guard for the row that
     # actually cleared top-3 after two rounds of wording (GN605A_sector_count, nat_43,
     # rank 127->1); four negative/displacement guards for nat_26/27/34/36, whose pools
@@ -622,7 +622,7 @@ critical_queries = [
     # nat_26/nat_38/the original Q16 target, and PASSES the full prospective 183-row
     # dry-run re-embed. Removed from KNOWN_FAILING below -- this is a genuine close, not
     # a guard-anchor patch over an unfixed retrieval gap.
-    ('EFD threshold, VAT-unregistered (nat_36 displacement guard)', 'query: mauzo yangu ya mwaka ni milioni 15 na sijasajili vat je nahitaji mashine ya risiti', ['HAKUNA kizingiti cha mauzo']),
+    ('EFD threshold, VAT-unregistered (nat_36 displacement guard)', 'query: mauzo yangu ya mwaka ni milioni 15 na sijasajili vat je nahitaji mashine ya risiti', ['ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi']),   # 2026-12-07 R28 reversal (was 'HAKUNA kizingiti cha mauzo')
     # NEW GUARD 2026-09-03, for the NEW fact efd_receipt_per_transaction_no_minimum,
     # closing nat_37's live regression (readjudicate_changed_48_r15_2026_09_03.py):
     # no locked fact anywhere stated the per-transaction (as opposed to per-business/

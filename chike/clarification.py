@@ -610,10 +610,11 @@ _THRESHOLD_TOPIC = {
 # statutory thresholds, so "there is no threshold" would be false for them — they keep the
 # withhold-only copy. A generic rule sentence here would have been a worse defect than the
 # apology it replaced.
+# REVERSED 2026-12-07 (founder + advisor; R28 reversal, R37): the EFD line is TRA's own current guidance, TZS 11,000,000 of annual turnover for a person not registered for VAT, VAT-registered always.
+# The 2026-10-09 copy said 'haina kizingiti ... bila kujali' (the Act-only reading) and promised no figure; both are now wrong. The copy states the rule from the served rows and names TRA's guidance.
 _THRESHOLD_RULE = {
-    "efd": ("Mashine ya risiti (EFD) haina kizingiti cha mauzo — inahitajika bila kujali "
-            "kiwango cha mauzo ya mwaka. Msamaha hutolewa tu kwa tangazo la Kamishna Mkuu "
-            "wa TRA."),
+    "efd": ("Aliyesajiliwa VAT anatumia mashine ya risiti (EFD) kila mara; asiyesajiliwa VAT anatumia ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, "
+            "na chini ya hapo anatoa risiti ya mkono yenye nakala (mwongozo wa TRA)."),
 }
 
 
@@ -659,7 +660,7 @@ def wrong_threshold_withheld(subject: str) -> str:
     topic = _THRESHOLD_TOPIC.get(subject, "kiwango hiki")
     rule = _THRESHOLD_RULE.get(subject)
     if rule:
-        return f"{rule} Sitatoa kiwango chochote cha mauzo hapa. Thibitisha na TRA (tra.go.tz)."
+        return f"{rule} Thibitisha na TRA (tra.go.tz)."
     return (
         f"Siwezi kuthibitisha kiwango cha mauzo kwa {topic}, hivyo sitakitaja na sitakisii "
         f"kingine. Thibitisha na TRA (tra.go.tz) — au niulize utaratibu bila kiasi, "

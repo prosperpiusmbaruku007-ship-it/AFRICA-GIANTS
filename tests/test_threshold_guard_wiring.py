@@ -41,6 +41,9 @@ LIVE_WRONG_FACT_REPLY = (
     "Si TZS 200,000,000. Thibitisha na TRA (tra.go.tz)."
 )
 LIVE_ARTIFACT = "eval/results/row57_deploy_verification_2026_10_06.json"
+# 2026-12-07 (R28 reversal): the live reply above states TZS 11,000,000, which is now TRA's line and is NOT flagged. It stays as the provenance specimen (test below); the replacement/blank tests use the same
+# reply with the superseded 14,000,000, which is.
+WRONG_FACT_REPLY_14M = LIVE_WRONG_FACT_REPLY.replace("11,000,000", "14,000,000")
 
 
 def _sub(text, computation=None):
@@ -75,12 +78,12 @@ def test_the_planted_reply_is_the_one_production_actually_served():
 # --- 1. IT MUST BLOCK, on both paths ---------------------------------------------------------
 
 def test_the_fact_path_REPLACES_the_wrong_threshold_body():
-    out = _clean(_sub(LIVE_WRONG_FACT_REPLY))
+    out = _clean(_sub(WRONG_FACT_REPLY_14M))
     assert out.needs_clarification, "the fact path did not intervene at all"
     assert out.text, "a fact answer was BLANKED — _render would emit nothing and silence ships"
-    assert "11,000,000" not in out.text and "11M" not in out.text, (
+    assert "14,000,000" not in out.text and "14M" not in out.text, (       # 2026-12-07: the fabricated figure is now 14M; the copy legitimately states TRA's 11,000,000
         f"the replacement copy still carries the fabricated figure: {out.text!r}")
-    assert out.raw_text == LIVE_WRONG_FACT_REPLY, "raw_text must preserve the generation"
+    assert out.raw_text == WRONG_FACT_REPLY_14M, "raw_text must preserve the generation"
 
 
 def test_the_replacement_copy_states_no_figure_at_all():
@@ -94,8 +97,12 @@ def test_the_replacement_copy_states_no_figure_at_all():
     import re
     for subject in ("efd", "vat_registration", "presumptive", "unknown_subject"):
         copy = clarification.wrong_threshold_withheld(subject)
-        assert not re.search(r"\d{1,3}(?:,\d{3})+|\bmilioni\b|\bTZS\s*\d", copy), (
-            f"{subject}: replacement copy contains a figure: {copy!r}")
+        # 2026-12-07: for EFD the ONLY figure allowed is TRA's own line, TZS 11,000,000 (the rule is stated, not guessed); every other subject still states no figure.
+        figures = re.findall(r"\d{1,3}(?:,\d{3})+|\bmilioni\b|\bTZS\s*\d", copy)
+        if subject == "efd":
+            assert "11,000,000" in copy and not re.search(r"(?:14|200),000,000", copy), copy
+        else:
+            assert not figures, f"{subject}: replacement copy contains a figure: {copy!r}"
         assert "tra.go.tz" in copy, f"{subject}: copy does not point at the authority"
 
 
@@ -132,10 +139,9 @@ def test_efd_STATES_THE_RULE_while_a_real_threshold_subject_only_withholds():
     no threshold" sentence would be a worse defect than the apology it replaced. The rule table
     is therefore per-subject, and this test is what stops it being generalised."""
     efd = clarification.wrong_threshold_withheld("efd")
-    assert "haina kizingiti" in efd, (
-        "the EFD copy no longer states that no threshold exists — it is back to withholding "
-        "only, which leaves eval_347's answer owed")
-    assert "Kamishna Mkuu" in efd, "the only route to an exemption is no longer named"
+    assert "haina kizingiti" not in efd, "the EFD copy is back to the superseded 'no threshold' position (reversed 2026-12-07)"
+    assert "11,000,000" in efd and "VAT" in efd and "risiti ya mkono" in efd, (
+        "the EFD copy no longer states TRA's rule (VAT-registered always; otherwise TZS 11,000,000 or more; manual receipt below)")
     for subject in ("vat_registration", "presumptive"):
         copy = clarification.wrong_threshold_withheld(subject)
         assert "haina kizingiti" not in copy, (
@@ -152,7 +158,7 @@ def test_the_compute_path_BLANKS_rather_than_replaces():
 
     from chike.rules_engine.sdl import compute_sdl
     result = compute_sdl(Decimal("15000000"), 25)
-    out = _clean(_sub("Kizingiti cha kuanza kutumia EFD ni mauzo ya TZS 11,000,000 kwa mwaka.",
+    out = _clean(_sub("Kizingiti cha kuanza kutumia EFD ni mauzo ya TZS 14,000,000 kwa mwaka.",
                       computation=result))
     assert out.text == "", "the compute path should blank a flagged body"
     assert not out.needs_clarification, "the compute path must not route to clarification copy"

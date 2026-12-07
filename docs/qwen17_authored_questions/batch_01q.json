@@ -1,0 +1,549 @@
+{
+ "_what": "Authored question batch 01q (2026-12-07): the 13 facts of statement batch 09, approved by the founder 2026-12-07. Eight registers each; every yes/no carries its lead; no figure or 3-word run of the statement is copied; ask codes follow docs/ask_type_guide.md.",
+ "elra_application_scope": [
+  {
+   "q": "Sheria ya Ajira na Mahusiano Kazini inawahusu makundi gani ya waajiriwa Tanzania Bara?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "mimi ni askari polisi, sheria ya ajira ya kawaida inanihusu?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "kwenye kampuni yetu tuna watumishi wa serikali pia, sheria ya kazi inawahusu wao?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "mwanajeshi akiajiriwa na jeshi, sheria ya ajira inamlinda kama kibarua wa kawaida?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "does the employment law apply kwa watumishi wa umma na wa uhamiaji?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "sheria ya ajira inamuhusu mfanyakzi wa zimamoto?",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "sheria ya ajira inahusu nani",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "braza sheria ya kazi inahusu hadi wa magereza au hapana?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "elra_night_work": [
+  {
+   "q": "Mwajiri anapaswa kumlipa mfanyakazi kiasi gani cha ziada kwa saa anazofanya kazi usiku?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nikifanya zamu ya usiku napata malipo ya ziada kiasi gani?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "wafanyakazi wetu wa zamu ya usiku wanastahili nyongeza ya mshahara ya kiwango gani kwa saa?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "kibarua akilinda lindo la usiku analipwa zaidi kwa kiasi gani?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "night shift allowance ya kisheria ni percent ngapi ya basic?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "malipo ya kazi ya usiku ni asilimia ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "malipo ya zamu ya usiku",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "braza nikipiga kazi usiku nalipwa ziada kiasi gani kwa saa?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "elra_sick_leave": [
+  {
+   "q": "Sheria inampa mfanyakazi muda gani wa kukaa nyumbani akiwa mgonjwa?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "nikiugua, naruhusiwa kukaa nyumbani siku ngapi nikilipwa?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "mfanyakazi wetu ni mgonjwa, tunalazimika kumlipa kwa siku ngapi akiwa likizo ya ugonjwa?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "kibarua akiumwa kwa muda mrefu, analipwa mshahara kwa siku ngapi?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "sick leave ya mfanyakazi ni siku ngapi na inalipwa vipi?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "likizo ya ugonjwa siku ngapi na analipwa kiasi gan",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "likizo ya ugonjwa siku ngapi",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "braza nikiumwa napewa off ya siku ngapi na pesa inaendelea?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "elra_other_paid_leave": [
+  {
+   "q": "Mfanyakazi anapewa likizo ya malipo kwa siku ngapi anapofiwa na ndugu wa karibu?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "mzazi wangu amefariki, naruhusiwa siku ngapi za likizo nikilipwa?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "mfanyakazi akifiwa au mtoto wake akiugua, kampuni inapaswa kumpa siku ngapi za malipo?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "nikipata msiba nyumbani kijijini, mwajiri ananiruhusu siku ngapi bila kukatwa mshahara?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "compassionate leave kwa msiba wa ndugu ni days ngapi?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "likizo ya msiba ni siku ngapi analipwa",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "likizo ya msiba siku ngapi",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "braza mama kafariki, napewa off ya siku ngapi na mshahara upo?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "elra_unpaid_leave": [
+  {
+   "q": "Mwajiri anaweza kutoa likizo bila malipo kwa mfanyakazi kwa muda gani?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "naweza kuomba likizo bila malipo, na ni mpaka muda gani?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "mfanyakazi ameomba kupumzika bila mshahara, tunaweza kumruhusu kwa muda gani kisheria?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "nataka kwenda shambani kwa muda bila mshahara, mwajiri anaweza kunikubalia kwa muda gani?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "unpaid leave inaruhusiwa mpaka muda gani bila kuvunja sheria?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "likizo bila malipo ni muda gan",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "likizo bila malipo muda",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "braza naweza kuchukua off bila mshahara kwa muda gani?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "elra_paid_leave_six_months": [
+  {
+   "q": "Mfanyakazi aliyeajiriwa kwa muda mfupi anastahili likizo yenye malipo kuanzia lini?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "nimeanza kazi mwezi uliopita, nina haki ya kupewa likizo ya malipo?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "mfanyakazi mpya wa miezi michache, je tunalazimika kumpa likizo ya kulipwa?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "kibarua wa msimu wa mavuno ana haki ya likizo ya kulipwa au hapana?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "employee wa muda mfupi anapata paid leave kuanzia kipindi gani?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "mfanyakazi mpya ana haki ya likizo ya malipo?",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "likizo ya malipo mfanyakazi mpya",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "braza nimeanza kazi juzi, nipo kwenye list ya kupata off ya malipo?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "elra_unfair_termination_six_months": [
+  {
+   "q": "Mfanyakazi aliyefanya kazi kwa kipindi kifupi analindwa dhidi ya kuachishwa kazi bila sababu?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "nimefanya kazi miezi mitatu tu, mwajiri akinifukuza bila sababu nina haki ya kulalamika?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "tulimwachisha kazi mtu aliyekaa nasi kwa muda mdogo, anaweza kutushtaki?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "nikifukuzwa kazi wiki chache baada ya kuanza, naweza kushtaki?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "unfair termination protection inaanza baada ya muda gani wa ajira?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "nimefukuzwa kazi mapema naweza kudai haki?",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "kufukuzwa kazi mfanyakazi mpya",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "braza nimefukuzwa baada ya wiki mbili, nina ulinzi wa sheria?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "registration_certificate_processing_time": [
+  {
+   "q": "Cheti cha usajili wa kampuni kinatolewa kwa muda gani baada ya kuwasilisha maombi kupitia mfumo wa ORS?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "nimeomba kusajili kampuni, cheti kitatoka baada ya siku ngapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "tumewasilisha taarifa za kampuni yetu, tunatarajia kupata cheti baada ya muda gani?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "nimeomba cheti cha kampuni ofisini, nisubiri siku ngapi nikipate?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "company certificate inatoka baada ya days ngapi kupitia ORS?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "cheti cha kampuni kinatoka baada ya siku ngap",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "muda wa cheti cha kampuni",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "braza cheti cha kampuni kinachukua siku ngapi kutoka?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "annual_return_form_number": [
+  {
+   "q": "Ritani ya mwaka ya kampuni inawasilishwa BRELA kwa kutumia fomu ipi?",
+   "reg": "formal",
+   "ask": "H"
+  },
+  {
+   "q": "nitajazaje ritani ya mwaka ya kampuni, ni fomu gani?",
+   "reg": "everyday",
+   "ask": "H"
+  },
+  {
+   "q": "ofisi yetu inatakiwa kuwasilisha taarifa ya mwaka ya kampuni, tunatumia fomu namba ngapi?",
+   "reg": "business",
+   "ask": "H"
+  },
+  {
+   "q": "kampuni yangu ya shamba inajaza taarifa ya kila mwaka BRELA, fomu yake inaitwaje?",
+   "reg": "rural",
+   "ask": "H"
+  },
+  {
+   "q": "annual return ya company inafanywa kwa form gani ndani ya ORS?",
+   "reg": "mix",
+   "ask": "H"
+  },
+  {
+   "q": "fomu ya ritani ya mwaka brela ni ipi",
+   "reg": "typo",
+   "ask": "H"
+  },
+  {
+   "q": "fomu ya annual return BRELA",
+   "reg": "fragment",
+   "ask": "H"
+  },
+  {
+   "q": "braza fomu ya kujaza return ya mwaka ya kampuni ni namba ngapi?",
+   "reg": "mtaani",
+   "ask": "H"
+  }
+ ],
+ "minimum_directors": [
+  {
+   "q": "Kampuni inatakiwa kuwa na wakurugenzi wangapi angalau?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "nataka kusajili kampuni peke yangu, ni lazima niwe na wakurugenzi wawili?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "kampuni yetu ina mwanahisa mmoja tu, tunahitaji wakurugenzi wangapi?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "tukitaka kuanzisha kampuni ya mtu mmoja, mkurugenzi anatakiwa kuwa mmoja au zaidi?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "minimum number ya directors kwenye company ni ngapi?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "kampuni inahitaji wakurugenz wangapi",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "wakurugenzi wangapi kampuni",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "braza nikisajili kampuni peke yangu nahitaji directors wangapi?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "company_registration_ladder": [
+  {
+   "q": "Gharama ya kusajili kampuni yenye hisa hupanda au kushuka kutegemea nini?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nikisajili kampuni yenye mtaji wa milioni kumi, ada ya BRELA ni kiasi gani?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "tunataka kusajili kampuni ya mtaji mkubwa, BRELA inatoza ada ya kiasi gani kwa ngazi hiyo?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "kusajili kampuni yangu ndogo ya biashara ya mazao inagharimu kiasi gani BRELA?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "company registration fee BRELA inategemea share capital ya kiasi gani?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "ada ya kusajili kampuni BRELA ni kiasi gan",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "ada ya kusajili kampuni",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "braza kusajili kampuni inakata pesa ngapi BRELA?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "brela_foreign_late_filing_penalty": [
+  {
+   "q": "Kampuni ya kigeni inayochelewa kuwasilisha hati kwa Msajili inatozwa faini ya kiasi gani?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "kampuni yetu ya nje imechelewa kuwasilisha nyaraka BRELA, tutalipa faini ngapi?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "tawi la kampuni ya nje likichelewa kupeleka nyaraka kwa Msajili, adhabu ni kiasi gani kila mwezi?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "mwekezaji wa nje amechelewa kupeleka karatasi zake ofisi ya usajili, atatozwa nini?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "foreign company late filing penalty BRELA ni kiasi gani per month?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "faini ya kampuni ya nje kuchelewa nyaraka ni kiasi gan",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "faini kampuni ya nje kuchelewa",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "braza kampuni ya kigeni ikichelewa na nyaraka BRELA inatozwa nini?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "brela_filing_fees": [
+  {
+   "q": "Ada za BRELA za kutafuta jalada la kampuni na kupata nakala ya cheti ni kiasi gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nikitaka kutafuta jalada la kampuni BRELA nalipa kiasi gani?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni yetu inahitaji nakala iliyothibitishwa ya cheti, BRELA inatoza ada ya ngapi?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "nataka kuthibitisha waraka wa kampuni BRELA, gharama ni ngapi kwa ukurasa?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "BRELA fee ya search report ya company ni kiasi gani?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "ada ya kutafuta jalada la kampuni BRELA ni ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "ada za BRELA kuthibitisha nyaraka",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "braza kupata ripoti maalum ya kampuni BRELA ni pesa ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ]
+}
