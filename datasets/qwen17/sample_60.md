@@ -181,9 +181,9 @@ fact 3: council service levy is a cap not a rate: Ushuru wa huduma wa halmashaur
 target: `{"covers": true, "answer": "Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia."}`
 
 ### 38. H03 (also AN11, CV05) | C07 | answer | surface=partial | origin=phrase_bank
-question: `sdl inawahusu waajiri wenye wafanyakazi wangapi, na inalipwa tarehe ngapi`
-fact 1: SDL source law: SDL (Skills Development Levy) is imposed under Section 14 of the Vocational Education Training Act, Cap. 82. It is collected by TRA. Rate: 3.5% of total gross monthly emoluments, allow
-fact 2: Kizingiti cha SDL ni wafanyakazi 10 au zaidi. Wafanyakazi 10 hasa wanalipa SDL (wako ndani). Si 11, si 4.
+question: `SDL inawahusu waajiri wenye wafanakazi wangapi, na inalipwa tarehe ngapi?`
+fact 1: Kizingiti cha SDL ni wafanyakazi 10 au zaidi. Wafanyakazi 10 hasa wanalipa SDL (wako ndani). Si 11, si 4.
+fact 2: Msingi wa SDL ni nini, posho zinaingia? Ndiyo: ni jumla ya mishahara ghafi ya mwezi, ikijumuisha posho zote (safari, malazi, burudani), bonasi na kamisheni. Faida zisizo za fedha hazijatajwa: thibitis
 target: `{"covers": true, "answer": "SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa. Sina taarifa kuhusu tarehe ya kulipa SDL."}`
 
 ### 39. H03 (also CV05, H01) | C05 | answer | surface=- | origin=template_authored
@@ -198,16 +198,16 @@ fact 1: Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya 
 target: `{"covers": true, "answer": "Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji anaomba Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho."}`
 
 ### 41. H07 (also AN01, H04) | C07 | answer | surface=s2a | origin=phrase_bank
-question: `nimeajiri mtu wiki iliyopita, nimebakiza siku ngapi kujisajili wcf`
-fact 1: Mwajiri mpya ajisajili WCF ndani ya siku ngapi? Ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa kuwasilisha taarifa zake kwa Mkurugenzi Mkuu wa WCF kwenye Fomu WCR-1 (Kanuni 
-fact 2: wcf accident reporting deadline: Mfanyakazi ameumia, nina siku ngapi za kupeleka taarifa ya ajali? Mwajiri aijulishe WCF ndani ya siku 7 tangu apokee taarifa ya ajali (au ajue ajali) -- SI tangu tareh
-target: `{"covers": true, "answer": "Muda uliowekwa ni ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza. Linganisha tarehe yako na tarehe hiyo ya mwisho."}`
+question: `Nimepeleka kodi ya zuio traehe 15, nimepitisha siku ngapi?`
+fact 1: wht deadline: Withholding tax must be remitted within 7 DAYS after end of the calendar month — NOT 7th of following month
+fact 2: Kodi ya zuio kwa kazi za ujenzi: kwa huduma za kitaalamu zinazohusisha ujenzi (mfano usanifu, uhandisi, usimamizi), Sheria ya Kodi ya Mapato inasema kiasi kinachokatwa kinahesabiwa kwa uwiano wa 3:2 k
+target: `{"covers": true, "answer": "Muda uliowekwa ni ndani ya siku 7 baada ya mwisho wa mwezi wa kalenda. Linganisha tarehe yako na tarehe hiyo ya mwisho."}`
 
 ### 42. H07 (also AN01, H04) | C07 | answer | surface=s2a | origin=phrase_bank
-question: `poa, nimejisajili NSSF kama mwajiri baada ya wiki sita, nimechelewa kwa siku ngapi?`
-fact 1: nssf employer registration deadline: Every contributing employer must register with NSSF WITHIN ONE MONTH of becoming a contributing employer. NSSF Act Cap.50 R.E.2023 s.11(1): "every contributing emp
-fact 2: nssf retirement age: NSSF pensionable (retirement) age is 60 (Cap.50 s.2, definition of 'pensionable age'). Early retirement is available from age 55 to ANY insured person within 5 years of pensionabl
-target: `{"covers": true, "answer": "Muda uliowekwa ni ndani ya mwezi mmoja baada ya kuwa mwajiri mchangiaji. Linganisha tarehe yako na tarehe hiyo ya mwisho."}`
+question: `VAT ya zuio nilipeleka tarehe 18 mwezi huu, nimechlewa siku ngapi?`
+fact 1: vat withholding remittance deadline: VAT withholding remitted to TRA within 10 days after the end of each tax period (WEF 1 July 2026, Finance Act 2026 s.95, repealing and replacing VAT Act s.71(5)). 
+fact 2: Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malipo ya ziada kufanywa). Kamishna ana siku 90 kutoa uamuzi kwa maandishi. VAT uliyolipa zaidi
+target: `{"covers": true, "answer": "Muda uliowekwa ni ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi. Linganisha tarehe yako na tarehe hiyo ya mwisho."}`
 
 ### 43. SC01 (also -) | C11 | understand | surface=scope | origin=seed
 user: `naobma transfer pricing rules za TRA kwa multinational`

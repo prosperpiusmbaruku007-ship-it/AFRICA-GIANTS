@@ -293,6 +293,8 @@ def test_every_abstain_partial_and_s2b_item_yields_its_twin_rows_that_cover_full
         if bank["mode"] not in ("abstain", "partial", "s2b"):
             continue
         for i, it in enumerate(bank["items"]):
+            if G3.dormant(it, ST):
+                continue
             base = [r for r in rows if r["template"].startswith("bank3:%s:%d:" % (bname, i))]
             twins = [r for r in rows if r["template"].startswith("bank3twin:%s:%d:" % (bname, i))]
             assert base and twins, (bname, i, it["t"])
@@ -458,3 +460,22 @@ def test_no_s1_miss_phrase_carries_a_history_word_the_builder_would_reject():
                     bad.append((bname, it["miss"]))
     assert not bad, bad
     assert B._REBUT.search(G3.fill("S1", "kiwango cha zamani"))                                              # control: the check does fire on a history word
+
+
+def test_a_dormant_item_builds_nothing_and_is_not_an_error_and_the_hold_has_not_expired(tmp_path, monkeypatch):
+    """A fact whose statement awaits re-approval (royalties_wht_rate, 2026-12-07) makes the items that depend on it DORMANT: no rows (never a base row without its twin), no validation error. R35: the hold carries an expiry."""
+    import datetime
+    for key, expiry in G3.REAPPROVAL_PENDING.items():
+        assert datetime.date.fromisoformat(expiry) >= datetime.date.today(), "the re-approval hold on %s has EXPIRED (%s): re-approve the statement or decide" % (key, expiry)
+    item = {"t": "Zuio la mirabaha ni asilimia ngapi, na zuio la pango ni asilimia ngapi?", "reg": "business", "fact": "royalties_wht_rate", "ask": "R", "miss": "zuio la pango", "lack": "pango",
+            "twin": {"same": True, "facts": ["royalties_wht_rate", "rent_wht_rate"], "has": "asilimia 10"}}
+    voided = {k: v for k, v in ST.items() if k != "royalties_wht_rate"}
+    assert G3.dormant(item, voided) is True and G3.dormant(item, dict(ST, royalties_wht_rate="x")) is False       # dormant only while the statement is absent
+    assert _validate_with(_bank("partial", item, "H03"), voided) == []                                              # no error while dormant
+    unlisted = dict(item, fact="no_such_fact", twin=dict(item["twin"], facts=["no_such_fact", "rent_wht_rate"]))
+    assert any("no current approved statement" in p[-1] for p in _validate_with(_bank("partial", unlisted, "H03"), voided))   # control: an UNLISTED missing fact is still an error
+
+
+def _validate_with(data, statements):
+    texts = {k: [statements[k], AS.ROW.get(k, "")] for k in statements}
+    return G3.validate(data, statements, texts, SQ.kenyan_markers, SQ.copies_answer, AS.ROW)

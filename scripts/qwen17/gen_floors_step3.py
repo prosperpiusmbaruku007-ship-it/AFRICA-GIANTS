@@ -45,6 +45,9 @@ REPLIES = {"s3", "who_reads"}
 _WH = re.compile(r"\b(?:nini|lini|gani|\w*ngapi|vipi|wapi|nani|kiasi|ipi|zipi|yapi|upi|lipi|kipi|when|what|how|which|who|where|much|many|why|kwanini|mangapi|\w+je|\bau\b|orodha|ngazi|tofauti)\b", re.I)
 _POLAR_EN = re.compile(r"^(can|do|does|is|are|will|should|must)\b", re.I)
 _PLACEHOLDER = re.compile(r"<[^>]+>")
+# A fact whose approved statement was REWRITTEN and awaits the founder's re-approval. An item that depends on it (as its fact or its twin's) is DORMANT: it builds no rows (a base row without its twin would teach "Sina taarifa" with no
+# counter-example) and is not a validation error; it revives by itself when the approval is recorded. R35: a hold without an expiry lapses, so each entry carries one and tests/test_step3_banks.py FAILS once it has passed.
+REAPPROVAL_PENDING = {"royalties_wht_rate": "2026-12-14"}      # FA2026 s.27(c)(i)(aa) deleted the 5% sports-entity limb; statement rewritten 2026-12-07
 FRAME_ROUTE = {"topic": "other", "ask": "other", "st": True}      # the same frame the AB banks use (docs/qwen17_phrase_banks/step2a_scope_about.json)
 
 
@@ -121,6 +124,12 @@ def _twin_problems(tag, bank, it, statements, copies):
     return bad
 
 
+def dormant(item, statements):
+    """True when the item depends on a fact in REAPPROVAL_PENDING that has no CURRENT approved statement (as its fact, or in its twin)."""
+    keys = [item.get("fact"), item.get("ctx")] + list((item.get("twin") or {}).get("facts") or [])
+    return any(k in REAPPROVAL_PENDING and k not in statements for k in keys if k)
+
+
 def validate(data, statements, texts, kenyan=None, copies=None, allrows=None):
     """Problems in one bank file (an empty list = sound). statements: {fact key: approved statement}; texts: {fact key: [every text of that fact the model may be shown]}; allrows: every served index row (to prove an
     abstain qualifier is genuinely absent from the corpus). kenyan(q) and copies(q, statement) are the quality checks (sw_quality), injected so the tests can run them without importing the builder."""
@@ -133,6 +142,8 @@ def validate(data, statements, texts, kenyan=None, copies=None, allrows=None):
         for i, it in enumerate(bank["items"], 1):
             t = it.get("t", "")
             tag = (bname, i, t[:60])
+            if dormant(it, statements):
+                continue
             if it.get("reg") not in REGS:
                 bad.append(tag + ("register " + repr(it.get("reg")),))
             if kenyan and it.get("reg") == "mtaani" and kenyan(t):
@@ -269,6 +280,8 @@ def _gen(B, fname, data, awaiting, only_rules=None):
             key = it.get("fact")
             sid = ("ap:" + key) if key else None
             if sid and sid not in B.SOURCES:
+                continue
+            if dormant(it, SR.approved_statements()):
                 continue
             seen = set()
             for vi, text in enumerate(_variant_texts(B, it["t"])):
