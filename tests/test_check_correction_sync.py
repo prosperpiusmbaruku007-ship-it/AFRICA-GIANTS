@@ -1,3 +1,4 @@
+import pytest
 """Wires scripts/check_correction_sync.py into the normal test-suite gate, and proves it
 FIRES on the exact defect it exists to catch and does NOT fire on a clean case -- R26.
 
@@ -37,6 +38,9 @@ def test_no_negation_cue_is_the_clean_negative_control():
     assert not _has_nearby_negation(text, m)
 
 
+# 2026-12-08 (R48, HELD package 2026-12-06b/240-row regen): the EFD reversal rewrote efd_not_every_business; the SERVED index still carries the superseded 'HAKUNA kizingiti' row until the regen ships, so this
+# fact cannot resolve clean against the served index yet. strict=True: the day the regen lands this XPASSes and FAILS the suite, forcing the xfail to be deleted (R35: a hold without an expiry lapses).
+@pytest.mark.xfail(strict=True, reason='held regen package (docs/regen_pending.md): served row 57 is the pre-reversal text until the regen ships')
 def test_the_former_live_defect_is_now_clean_not_just_absent():
     """THIRD FORM of this test, and the flip IS the signal, exactly as its own prior
     docstring predicted. efd_not_every_business's stale CONCISE rendering (five weeks

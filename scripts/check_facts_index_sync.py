@@ -403,7 +403,7 @@ PINNED = {
     # directly against the shipped kaggle/rag_facts_text.json, not assumed from the log.
     # 2026-12-07 (R28 reversal, R37; HELD package): the served row still says 'HAKUNA kizingiti cha mauzo' (the 2026-08-29 reading); the rewritten row (VAT-registered always, otherwise TZS 11,000,000 or more) is in the BUILT index. Return this pin to
     # ("present_elsewhere", "TZS 11,000,000 au zaidi") when the regen lands; a redundant pending_r15 entry is stale weight.
-    "efd_not_every_business": ("pending_r15", None),
+    "efd_not_every_business": ("present_elsewhere", "TZS 11,000,000 au zaidi"),
     # needle narrowed: bare 'asilimia 0.5' is no longer unique (row 67, osha_vs_wcf_roles,
     # also now states the WCF rate inline as part of its own explanation).
     "wcf_rate_0_5_percent_confirmed": ("present_elsewhere", "asilimia 0.5 ya jumla"),

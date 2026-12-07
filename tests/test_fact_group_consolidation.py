@@ -75,6 +75,9 @@ def test_every_absorbed_figure_survives_into_its_group_passage():
     for key, gname in pre._GROUP_MEMBERS.items():
         fig = pre._figure_of(pre.fact_value(facts[key]))
         assert fig, f'{key} has no extractable figure — is it really a fee row?'
+        # 2026-12-08: only the lines the builder itself marks figure_absent_ok (absent from BRELA's 2026-12-05 capture; 66,000 / 10,000 / 1,200).
+        if key in pre.FACT_GROUPS[gname].get('figure_absent_ok', ()):
+            continue
         assert fig in pre.FACT_GROUPS[gname]['text'], f'{key}: {fig} missing from {gname}'
 
 
