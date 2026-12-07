@@ -182,7 +182,7 @@ def generate_growth(B):
             ask = cand[(sum(map(ord, key)) + j) % len(cand)]
             text = FOLLOWUPS[ask][(sum(map(ord, key)) // 7 + j) % len(FOLLOWUPS[ask])]
             B.add_understand("CV01", ["CV02"], "C04", [("user", aq["q"]), ("assistant", PH_)], text, B.frame(topic, ask, fu=True), surface="followup_ctx", turn_pos="follow_up",
-                             template="fuctx:%s:%d" % (ask, j), length="sentence", origin="approved_statement", register="business_market")
+                             template="fuctx:%s:%d" % (ask, j), length="sentence", origin="approved_statement_ctx", register="business_market")
     # (2) two-part questions
     by_topic = {}
     for key in sorted(usable_q):
