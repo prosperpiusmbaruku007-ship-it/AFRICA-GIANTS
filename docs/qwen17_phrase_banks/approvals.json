@@ -15,5 +15,13 @@
    "sha256": "f50a7a7b2de08581e2088cb1e931daac764ee2c5443eab706c53f5b83093c7a9",
    "note": "approved by the advisor after two fixes (SC03 names the right Zanzibar body per topic; AB04 restart separated and its reply drafted from the code's behaviour); relayed and recorded at the founder's instruction 2026-12-06"
   }
+ },
+ "step3_answer_rules_ab.json": {
+  "advisor": {
+   "by": "advisor",
+   "date": "2026-12-07",
+   "sha256": "44795fab91a4a4a02608b1bd7546b86d842309188c90d3a602e46b0b08a66ba1",
+   "note": "banks a+b (AN02, AN03, AN11, H03, H07, TN04) approved by the advisor after the revision of ea67186 (AN11 abstain-or-specific, S2 closing line, contrastive twins, TN04 route rows). The founder's naturalness read is AWAITED (R50), at the end of the campaign."
+  }
  }
 }

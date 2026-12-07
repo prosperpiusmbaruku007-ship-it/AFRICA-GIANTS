@@ -1,0 +1,55 @@
+{
+ "_what": "Authored question batch 01m (2026-12-07): the parked questions of trab_appeal_two_steps, RE-READ against the rewritten and founder-approved statement (Cap.408 R.E.2023 s.17(2): notice of APPEAL to the Commissioner General within 30 days and the appeal to the Board within 45 days, both from receipt of the decision). 'hatua zipi' / 'kila hatua' / 'hatua' (steps) were reworded because they presuppose the sequence the old statement wrongly implied; two questions on the trigger were added.",
+ "trab_appeal_two_steps": [
+  {
+   "q": "Rufaa kwa Bodi ya Rufaa za Kodi inahitaji nini na ndani ya muda gani?",
+   "reg": "formal",
+   "ask": "H"
+  },
+  {
+   "q": "nikikata rufaa TRAB naanza vipi na muda wake ni siku ngapi?",
+   "reg": "everyday",
+   "ask": "H"
+  },
+  {
+   "q": "TRA wameamua kinyume nami, nafikishaje kesi kwenye bodi ya rufaa za kodi?",
+   "reg": "business",
+   "ask": "H"
+  },
+  {
+   "q": "sikubaliani na uamuzi wa TRA, nipeleke wapi na kwa muda gani?",
+   "reg": "rural",
+   "ask": "H"
+  },
+  {
+   "q": "rufaa ya trab inahitaji nin na ni siku ngap",
+   "reg": "typo",
+   "ask": "H"
+  },
+  {
+   "q": "rufaa TRAB muda siku",
+   "reg": "fragment",
+   "ask": "H"
+  },
+  {
+   "q": "oya braza, rufaa ya TRAB inaanzaje?",
+   "reg": "mtaani",
+   "ask": "H"
+  },
+  {
+   "q": "ku-appeal TRAB nafanya nini na ni siku ngapi?",
+   "reg": "mix",
+   "ask": "H"
+  },
+  {
+   "q": "Notisi ya kukata rufaa TRAB naipeleka kwa nani, na muda unaanza kuhesabiwa lini?",
+   "reg": "business",
+   "ask": "H"
+  },
+  {
+   "q": "Muda wa kukata rufaa ya kodi unaanza kuhesabiwa tangu lini?",
+   "reg": "formal",
+   "ask": "D"
+  }
+ ]
+}
