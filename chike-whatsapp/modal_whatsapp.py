@@ -958,6 +958,22 @@ async def greet_and_send(sender: str, sender_lid: str = None):
         await _settle_prewarm(prewarm)
 
 
+@app.function(image=image, secrets=SECRETS,
+              timeout=300, retries=0)
+async def media_prompt_and_send(sender: str, sender_lid: str = None):
+    """An UNCAPTIONED voice note / sticker / image / document / video (founder, 2026-12-07; the bridge used to drop them in silence). A NEW number first gets the single first-contact message (as for
+    any first message), then, always, the one approved string `handler_core.MEDIA_PROMPT_TEXT`. Never a model call, never a held item: a fixed string that asserts nothing, on the greeting's path.
+    NOT DEPLOYED: on the pre-participant deploy list with FUTA and ACHA (docs/regen_pending.md, R48)."""
+    core = _core()
+    settings = _settings()
+    disclosure = ((await _ensure_disclosure(sender, settings, alias=sender_lid))
+                  if settings.disclosure_enabled else {})
+    row = await core.deliver_media_prompt(sender, _send_once, settings, BUILD)
+    row.update(disclosure)
+    _write_row(row)
+    return {"send_ok": row["send_ok"]}
+
+
 async def _ensure_disclosure(sender, settings, alias=None):
     """Wires handler_core.ensure_disclosure to the Modal Dict. put(skip_if_exists=True) is the ATOMIC
     claim that makes "never twice" hold when two messages arrive together."""
@@ -1714,6 +1730,8 @@ def webhook(item: dict, token: str = None):
         _record_alias(parsed["sender"], parsed.get("sender_lid"))
         if branch == "greeting":
             greet_and_send.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"))
+        elif branch == "media_prompt":
+            media_prompt_and_send.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"))
         elif branch == "futa":
             futa_request.spawn(parsed["sender"], sender_lid=parsed.get("sender_lid"))
         elif branch == "opt_out":

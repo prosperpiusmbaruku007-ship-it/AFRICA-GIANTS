@@ -614,7 +614,7 @@ _THRESHOLD_TOPIC = {
 # The 2026-10-09 copy said 'haina kizingiti ... bila kujali' (the Act-only reading) and promised no figure; both are now wrong. The copy states the rule from the served rows and names TRA's guidance.
 _THRESHOLD_RULE = {
     "efd": ("Aliyesajiliwa VAT anatumia mashine ya risiti (EFD) kila mara; asiyesajiliwa VAT anatumia ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, "
-            "na chini ya hapo anatoa risiti ya mkono yenye nakala (mwongozo wa TRA)."),
+            "au ikiwa biashara yake ni miongoni mwa zilizoorodheshwa na TRA, kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa (mwongozo wa TRA)."),
 }
 
 

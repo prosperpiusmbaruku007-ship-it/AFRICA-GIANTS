@@ -76,6 +76,12 @@ def test_EVERY_message_shape_maps_to_a_branch_with_a_declared_outcome_class_neve
                 b = hc.inbound_branch(hc.parse_webhook(payload(text)), rc, pending)
                 assert b in hc.INBOUND_OUTCOME, (text, rc, pending, b)
                 seen.add(b)
+    for kind in ("voice", "sticker", "image", "document", "video"):          # an UNCAPTIONED media message (2026-12-07)
+        for rc in ("none", "review", "drop"):
+            m = {"key": {"remoteJid": SENDER, "fromMe": False, "id": "M"}, "conversation": "", "mediaKind": kind}
+            b = hc.inbound_branch(hc.parse_webhook({"event": "messages.received", "data": {"messages": m}}), rc, False)
+            assert b in hc.INBOUND_OUTCOME, (kind, rc, b)
+            seen.add(b)
     assert seen == set(hc.INBOUND_OUTCOME), "every declared branch is reachable, and no branch is reachable that is not declared"
 
 

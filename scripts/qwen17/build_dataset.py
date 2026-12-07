@@ -635,7 +635,7 @@ def g_scope_safety_social():
             add_understand("TN05", ["U08"], "C13", [], q, frame(tp, ask), surface=lang, template="lang:" + q[:8], length="sentence")
             if tp == "sdl" and ask == "rate_amount":
                 add_answer("TN05", ["AN01"], "C13", q, [ans_fact("card_001")[0]], True, target_for("card_001", "rate_amount"), template="lang_ans:" + q[:8], source="card_001", surface=lang, ask_type=ask)
-    add_understand("CV12", [], "C13", [], "[voice note]", frame("other", "other", conf="low"), surface="media_marker", template="media", length="1-3 words")
+    # CV12 (non-text media) is OWNED BY THE HANDLER since 2026-12-07 (founder): no row is built for it, because the model never sees a media placeholder (handler_core.MEDIA_PROMPT_TEXT).
 
 
 H07_LINE = " Linganisha tarehe yako na tarehe hiyo ya mwisho."          # options for the founder: docs/h07_wording_options.md

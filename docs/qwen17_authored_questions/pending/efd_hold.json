@@ -1,5 +1,5 @@
 {
- "_what": "PARKED 2026-12-07 (advisor, R28): the approved statements of efd_threshold_tzs_11m and efd_not_every_business say 'regardless of turnover', while TRA's own current guidance says a person with turnover of TZS 11,000,000 or more must issue fiscal receipts and below that issues manual receipts; the Act (s.44) and the General Regulations 2016 (GN 101) contain no turnover figure and the Commissioner General's exclusion notice has not been located. Both approvals are VOIDED until settled; these questions return with the re-approved text (REAPPROVAL_PENDING expiry 2026-12-14, R35).",
+ "_what": "PARKED 2026-12-07 (advisor, R28): the approved statements of efd_threshold_tzs_11m and efd_not_every_business say 'regardless of turnover', while TRA's own current guidance says a person with turnover of TZS 11,000,000 or more must issue fiscal receipts and below that issues manual receipts; the Act (s.44) and the General Regulations 2016 (GN 101) contain no turnover figure and the Commissioner General's exclusion notice has not been located. Both approvals are VOIDED until settled; these questions return with the re-approved text (REAPPROVAL_PENDING expiry 2026-12-14, R35). | REVISED 2026-12-07 (batch 10, founder): the two statements were redrafted (the manual-receipt sentence removed; TRA's second-phase groups added), so the old Hapana./Ndiyo. leads were stripped and three re-derived against the new statements; batch_01n adds small listed-sector and prime-area traders (pharmacy, bar, petrol station, spare parts, hardware, phone shop). Restore with the re-approved text.",
  "from_files": {
   "batch_01c": {
    "efd_threshold_tzs_11m": [
@@ -7,7 +7,7 @@
      "q": "Je, kuna kiwango cha chini cha mauzo ambacho biashara huanza kutumia mashine ya EFD?",
      "reg": "formal",
      "ask": "T",
-     "lead": "Hapana."
+     "lead": "Ndiyo."
     },
     {
      "q": "biashara ndogo inaanza kutumia EFD mauzo yakifika kiasi gani kwa mwaka?",
@@ -17,14 +17,12 @@
     {
      "q": "mauzo yangu ya mwaka ni madogo, bado natakiwa kuwa na mashine ya EFD?",
      "reg": "business",
-     "ask": "T",
-     "lead": "Ndiyo."
+     "ask": "T"
     },
     {
      "q": "duka dogo la kijijini linahitaji mashine ya risiti hata mauzo yakiwa kidogo?",
      "reg": "rural",
-     "ask": "T",
-     "lead": "Ndiyo."
+     "ask": "T"
     },
     {
      "q": "kizingit cha mauzo kwa EFD ni kipi",
@@ -47,19 +45,17 @@
      "q": "kila biashara lazima iwe na mashine ya EFD?",
      "reg": "everyday",
      "ask": "T",
-     "lead": "Ndiyo."
+     "lead": "Hapana."
     },
     {
      "q": "sina namba ya VAT, bado nahitaji mashine ya EFD kwenye biashara yangu?",
      "reg": "business",
-     "ask": "T",
-     "lead": "Ndiyo."
+     "ask": "T"
     },
     {
      "q": "mimi niko mtaani nauza vitu vidogo, natakiwa kuwa na mashine ya risiti?",
      "reg": "rural",
-     "ask": "T",
-     "lead": "Ndiyo."
+     "ask": "T"
     },
     {
      "q": "biashara gan hazihitaji efd",
@@ -84,21 +80,105 @@
      "q": "kuna minimum turnover ya kuanza kutumia EFD?",
      "reg": "mix",
      "ask": "T",
-     "lead": "Hapana."
+     "lead": "Ndiyo."
     }
    ],
    "efd_not_every_business": [
     {
      "q": "oya mwanangu, hata kama sijasajiliwa VAT nahitaji EFD?",
      "reg": "mtaani",
-     "ask": "T",
-     "lead": "Ndiyo."
+     "ask": "T"
     },
     {
      "q": "sina VAT number, bado ni lazima kuwa na EFD machine?",
      "reg": "mix",
-     "ask": "T",
-     "lead": "Ndiyo."
+     "ask": "T"
+    }
+   ]
+  },
+  "batch_01n": {
+   "efd_threshold_tzs_11m": [
+    {
+     "q": "nina duka la dawa, mauzo yangu ni milioni 8 kwa mwaka na sijasajiliwa VAT, nahitaji mashine ya EFD?",
+     "reg": "business",
+     "ask": "T"
+    },
+    {
+     "q": "baa yangu inauza karibu milioni 6 kwa mwaka, EFD inanihusu?",
+     "reg": "everyday",
+     "ask": "T"
+    },
+    {
+     "q": "nina kituo kidogo cha mafuta kijijini, lazima niwe na EFD hata mauzo yakiwa chini ya milioni 11?",
+     "reg": "rural",
+     "ask": "T"
+    },
+    {
+     "q": "duka la vipuri vya pikipiki, mauzo hayajafika milioni 11 kwa mwaka, EFD ni lazima?",
+     "reg": "business",
+     "ask": "T"
+    },
+    {
+     "q": "TRA wameorodhesha biashara gani kutumia EFD?",
+     "reg": "formal",
+     "ask": "T"
+    },
+    {
+     "q": "duka langu liko katikati ya mji, kodi ya pango ni kubwa, EFD inanihusu?",
+     "reg": "everyday",
+     "ask": "T"
+    },
+    {
+     "q": "Is a small pharmacy with turnover under 11 million required to use an EFD?",
+     "reg": "english",
+     "ask": "T"
+    },
+    {
+     "q": "dukla la dawa mauzo madogo efd inanihusu",
+     "reg": "typo",
+     "ask": "T"
+    },
+    {
+     "q": "maduka ya simu yanatakiwa kuwa na EFD?",
+     "reg": "fragment",
+     "ask": "T"
+    }
+   ],
+   "efd_not_every_business": [
+    {
+     "q": "mgahawa wangu mdogo, sina VAT, mauzo milioni 9 kwa mwaka, naweza kukosa EFD?",
+     "reg": "business",
+     "ask": "T"
+    },
+    {
+     "q": "ni biashara zipi TRA imeziorodhesha kutumia EFD?",
+     "reg": "formal",
+     "ask": "T"
+    },
+    {
+     "q": "duka la hardware la kijijini, sina VAT, EFD ni lazima kwangu?",
+     "reg": "rural",
+     "ask": "T"
+    },
+    {
+     "q": "nauza spare parts bila VAT, mauzo chini ya milioni 11, naweza kukwepa EFD?",
+     "reg": "mix",
+     "ask": "T"
+    },
+    {
+     "q": "oya, duka la dawa langu ni dogo, linahusika na EFD ya TRA?",
+     "reg": "mtaani",
+     "ask": "T"
+    },
+    {
+     "q": "kama mauzo yangu ni milioni 12 na sijasajiliwa VAT, EFD ni lazima?",
+     "reg": "everyday",
+     "ask": "T"
+    },
+    {
+     "q": "biashara gan ziko kwenye orodha ya efd ya tra",
+     "reg": "typo",
+     "ask": "T"
     }
    ]
   }

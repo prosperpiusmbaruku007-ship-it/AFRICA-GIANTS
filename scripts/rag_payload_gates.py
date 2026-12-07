@@ -291,15 +291,15 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         # The gate that banned 11,000,000 and demanded 'haina kizingiti' (2026-10-06) read the Act alone; it now demands the 11,000,000 line and bans the superseded 'no threshold' wording and the older TZS 14,000,000.
         ('efd_threshold_tzs_11m',
          r'haina\s+kizingiti|hakuna\s+kizingiti|14[,.]?000[,.]?000',
-         r'11,000,000',
+         r'11,000,000.*maduka ya dawa',
          False,
-         'TRA EFD/VFD page (capture 2026-12-07, sha256 b8c63ba2...) and Taxes and Duties at a Glance 2025/26: turnover of TZS 11,000,000 or above issues a fiscal receipt; below that, a manual receipt in duplicate. '
+         'TRA EFD/VFD page (capture 2026-12-07, sha256 b8c63ba2...): turnover of TZS 11,000,000 or above issues a fiscal receipt; TRA E-Fiscal Devices page (sha256 820dfdaf...): second phase also lists prime-area traders (rent payable) and selected sectors (pharmacies, bars, petrol stations, ...). NO manual-receipt statement (founder 2026-12-07). '
          'The Act (s.44) and GN 101/2016 carry no figure; the Commissioner General s.44(2) list is unlocated. TZS 14,000,000 is in older sources only.'),
         ('efd_not_every_business',
          r'bila\s+kujali\s+kiasi|hakuna\s+kizingiti',
-         r'11,000,000',
+         r'11,000,000.*maduka ya dawa',
          False,
-         'Same sources: a person registered for VAT uses EFD always; one not registered uses it at TZS 11,000,000 or more of annual turnover and otherwise issues a manual receipt.'),
+         'Same sources: a person registered for VAT uses EFD always; one not registered uses it at TZS 11,000,000 or more of annual turnover or when listed by TRA (prime areas, selected sectors). NO manual-receipt statement (founder 2026-12-07).'),
         # ── BRELA REPLACED ITS PUBLISHED FEE SCHEDULE, 2026-10-06 ──────────────────────
         # Not a correction of a misreading: BRELA's own 'Ada za Kampuni' page changed between two
         # dated, hashed captures (brela_ada_kampuni_v2.html sha256 cb1353fc..., 2026-06-30 ->

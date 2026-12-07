@@ -485,6 +485,13 @@ def sender_domain(sender) -> str:
     return s.split("@", 1)[1] if "@" in s else ""
 
 
+# MEDIA WITH NO CAPTION (founder, 2026-12-07): the bridge used to drop voice notes, stickers, images, documents and videos, and their captions. A caption now arrives as ordinary text. An UNCAPTIONED
+# media message arrives with `mediaKind` and an empty text, becomes kind "media", takes the `media_prompt` branch and receives MEDIA_PROMPT_TEXT, the one approved string, through the same fixed-reply
+# path as the welcome. It never reaches a model and asserts nothing. A `mediaKind` that is not in this closed set is ignored (fail closed to the old behaviour: no text, no message).
+MEDIA_KINDS = frozenset({"voice", "sticker", "image", "document", "video"})
+MEDIA_PROMPT_TEXT = "Tafadhali andika swali lako."
+
+
 def parse_webhook(body):
     """Wappfly delivery -> {kind, sender, text} or None to ignore. Pure; no I/O."""
     if not isinstance(body, dict):
@@ -499,10 +506,14 @@ def parse_webhook(body):
             or messages.get("text") or "").strip()
     sender = (messages.get("remoteJid")
               or (messages.get("key") or {}).get("remoteJid") or "")
-    if not text or not sender:
+    media_kind = messages.get("mediaKind")
+    media_kind = media_kind if isinstance(media_kind, str) and media_kind in MEDIA_KINDS else ""
+    if not sender or (not text and not media_kind):
         return None
-    kind = "futa" if futa_word(text) else ("opt_out" if opt_out_word(text) else ("greeting" if text.lower() in GREETINGS else "question"))
+    kind = "media" if (not text and media_kind) else "futa" if futa_word(text) else ("opt_out" if opt_out_word(text) else ("greeting" if text.lower() in GREETINGS else "question"))
     out = {"kind": kind, "sender": sender, "text": text}
+    if kind == "media":
+        out["media_kind"] = media_kind
     quoted = messages.get("quotedId") or (messages.get("key") or {}).get("quotedId")      # the bridge forwards the quoted message id (2026-11-28, reply-to-approve)
     if isinstance(quoted, str) and quoted.strip():
         out["quoted_id"] = quoted.strip()
@@ -2011,6 +2022,7 @@ INBOUND_OUTCOME = {
     "review_reply": "consumed_by_review",     # a roster reviewer's TUMA / quoted reply: a review interaction, answered by the review path (never a participant question)
     "dropped_not_roster": "logged_no_reply",  # a NON-roster sender quoting one of our cards: nothing is sent or approved; a ROW records it
     "greeting": "reply",
+    "media_prompt": "reply",                  # an uncaptioned voice note / sticker / image / document / video: the one approved string (2026-12-07)
     "futa": "reply",                          # the confirmation prompt
     "opt_out": "reply",                       # the opt-out confirmation
     "futa_confirm": "reply",                  # the deletion acknowledgement (or a deliberate, logged swallow while a deletion already runs)
@@ -2029,6 +2041,8 @@ def inbound_branch(parsed, reviewer_class, futa_pending):
     kind = (parsed or {}).get("kind")
     if kind == "greeting":
         return "greeting"
+    if kind == "media":
+        return "media_prompt"
     if kind == "futa":
         return "futa"
     if kind == "opt_out":
@@ -3210,6 +3224,25 @@ async def deliver_greeting(sender, send_once, settings, build="dev"):
     row["reply_chars"] = len(WELCOME)
     try:
         ok, send_error = await send_with_retry(send_once, sender, WELCOME, settings)
+        row["send_ok"], row["send_error"] = ok, send_error
+        row["send_state"] = send_state(ok, send_error)
+    except Exception as e:                                           # noqa: BLE001
+        row["send_ok"] = False
+        row["error_class"] = "handler_bug"
+        row["error_detail"] = scrub(f"{type(e).__name__}: {e}", settings.secrets)
+    finally:
+        row["total_latency_ms"] = int((time.monotonic() - t0) * 1000)
+    return row
+
+
+async def deliver_media_prompt(sender, send_once, settings, build="dev"):
+    """Same guarantee as deliver_greeting(), for an uncaptioned media message: send MEDIA_PROMPT_TEXT, record a row. Never a model call."""
+    t0 = time.monotonic()
+    row = _blank_row("media_prompt", sender, settings, build)
+    row["reply"] = MEDIA_PROMPT_TEXT
+    row["reply_chars"] = len(MEDIA_PROMPT_TEXT)
+    try:
+        ok, send_error = await send_with_retry(send_once, sender, MEDIA_PROMPT_TEXT, settings)
         row["send_ok"], row["send_error"] = ok, send_error
         row["send_state"] = send_state(ok, send_error)
     except Exception as e:                                           # noqa: BLE001

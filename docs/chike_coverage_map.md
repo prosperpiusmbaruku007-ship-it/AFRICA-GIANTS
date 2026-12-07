@@ -58,7 +58,7 @@ Every row carries `rule_id` (primary) and `rule_ids` (secondary), `category`, `r
 | CV09 | 50 | C03:100 | 100 | - |
 | CV10 | 50 | C13:50 | 50 | - |
 | CV11 | 50 | C04:80 | 80 | - |
-| CV12 | 50 | C13:50 | 50 | - |
+| CV12 | 0 (handler-owned, no floor) | - | 0 | - |
 | RT01 | 50 | C06:300 | 300 | - |
 | RT02 | 50 | C01:120 | 120 | - |
 | RT03 | 50 | C06:200 | 200 | - |

@@ -9,7 +9,7 @@ import QRCode from "qrcode";
 import { makeKv, useKvAuthState } from "./authstate.mjs";
 import { resolveWaVersion, backoffSeconds } from "./waversion.mjs";
 import { createPacer, pacerConfig } from "./pacer.mjs";
-import { extractInbound, wantsReceiptWait } from "./inbound.mjs";
+import { extractInbound, mediaKindOf, wantsReceiptWait } from "./inbound.mjs";
 import { handleInbound, retryTick, recoverOrphans, newCounters, inboundSummary, RETRY_TICK_S } from "./forward.mjs";
 import pino from "pino";
 import makeWASocket, {
@@ -150,7 +150,8 @@ async function start() {
       if (!m.message || m.key.fromMe) continue;
       const { text, quotedId } = extractInbound(m.message);     // text rule unchanged; ADDS the id of a quoted message (reply-to-approve, 2026-11-28)
       S.last_inbound_ts = now();
-      if (!text || !WEBHOOK_URL) continue;
+      const mediaKind = text ? "" : mediaKindOf(m.message);       // an uncaptioned voice note / sticker / image / document / video is forwarded, not dropped (2026-12-07)
+      if ((!text && !mediaKind) || !WEBHOOK_URL) continue;
       // Baileys v7 puts the phone JID in remoteJidAlt when remoteJid is a linked-ID; hand it
       // over in the field parse_webhook already reads, so replies go to the phone.
       const key = { remoteJid: m.key.remoteJid, fromMe: false, id: m.key.id };
@@ -158,7 +159,7 @@ async function start() {
       if (alt) key.senderPn = alt;
       const body = { event: "messages.received",
         data: { messages: { key, conversation: text, messageTimestamp: m.messageTimestamp,
-                            pushName: m.pushName, ...(quotedId ? { quotedId } : {}) } } };
+                            pushName: m.pushName, ...(quotedId ? { quotedId } : {}), ...(mediaKind ? { mediaKind } : {}) } } };
       // 2026-12-02: a SINGLE fetch with no retry lost a participant's "ndiyo" to one connect timeout (forward.mjs has the whole story). Every message now ends in exactly one outcome:
       // delivered, held pending and retried, or a deliberate drop that is logged and counted. Messages from ONE sender are forwarded in order (a retrying "SDL?" must not be overtaken by "6").
       const mid = m.key.id || ("noid-" + now() + "-" + Math.random().toString(36).slice(2, 8));

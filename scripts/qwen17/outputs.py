@@ -15,7 +15,12 @@ import build_dataset as B
 # different inputs; padding it to 50 would look varied and teach nothing. CV06, CV08, CV11 and AB02-AB04 keep 50 and are met by varying topic, register, context and noise.
 # 2026-12-07 (founder, recorded in PROGRESS part 16): AN09 50 -> 15 and H06 50 -> 30. AN09 (an Act and its Regulation disagree on a deadline; the stricter wins) has ONE confirmed genuine case (the WCF accident report), and H06 about 20 genuine
 # supersession pairs; padding either to 50 with invented conflicts would teach a rule that is not true. Counts are re-confirmed after the AN/H/TN banks are built (docs/decisions/2026-12-06_fa2026_vat_withholding_screen_and_floors.md).
-FLOOR_OVERRIDES = {"CV12": 25, "AN09": 15, "H06": 30}
+FLOOR_OVERRIDES = {"AN09": 15, "H06": 30}
+# 2026-12-07 (founder): CV12 (non-text media) is OWNED BY THE HANDLER (D), not the model, so it has NO FLOOR. The bridge forwards an uncaptioned voice note / sticker / image / document / video and the handler sends the
+# fixed string "Tafadhali andika swali lako." without calling the model (handler_core.MEDIA_PROMPT_TEXT, tests/test_media_inbound.py); a caption arrives as ordinary text. The model never sees a media placeholder, so
+# no CV12 row is built or trained, and the rule is reported as handler-owned, never as under floor. (It was 25 on 2026-12-06 and the one rule under floor for being narrow; a floor on a rule the model does not
+# own would have counted padding as coverage.)
+HANDLER_OWNED = {"CV12"}
 
 def fam(r):
     if r.get("source"):
@@ -42,7 +47,7 @@ def write_outputs(kept, dropped, nsealed):
         prim = [r for r in kept if r["rule_id"] == rid]
         allr = [r for r in kept if rid in r["rule_ids"]]
         qs = [B.norm(r["question"]) for r in prim]
-        floor = FLOOR_OVERRIDES.get(rid, 200 if rid in heavy else 50)
+        floor = 0 if rid in HANDLER_OWNED else FLOOR_OVERRIDES.get(rid, 200 if rid in heavy else 50)
         tcount = collections.Counter(r.get("template") for r in prim)
         rep[rid] = {"floor": floor, "primary": len(prim), "any": len(allr), "distinct_questions": len(set(qs)), "distinct_templates": len(tcount),
                     "dup_share": round(1 - len(set(qs)) / len(qs), 3) if qs else None, "valid_rows": sum(1 for r in prim if r["id"] in valid_ids), "under_floor": len(prim) < floor,

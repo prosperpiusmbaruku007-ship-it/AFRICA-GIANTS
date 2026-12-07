@@ -45,8 +45,8 @@ IDS = [p["id"] for p in PROBES]
 
 
 def test_probe_file_is_intact_and_control_heavy():
-    assert len(PROBES) == 29, f"probe file has {len(PROBES)} rows, expected 29"
-    assert len(set(IDS)) == 29, "duplicate probe ids"
+    assert len(PROBES) == 30, f"probe file has {len(PROBES)} rows, expected 30"
+    assert len(set(IDS)) == 30, "duplicate probe ids"
     flag = [p for p in PROBES if p["expect_flag"]]
     controls = [p for p in PROBES if not p["expect_flag"]]
     assert len(controls) > len(flag), (

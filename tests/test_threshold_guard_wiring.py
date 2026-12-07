@@ -140,8 +140,9 @@ def test_efd_STATES_THE_RULE_while_a_real_threshold_subject_only_withholds():
     is therefore per-subject, and this test is what stops it being generalised."""
     efd = clarification.wrong_threshold_withheld("efd")
     assert "haina kizingiti" not in efd, "the EFD copy is back to the superseded 'no threshold' position (reversed 2026-12-07)"
-    assert "11,000,000" in efd and "VAT" in efd and "risiti ya mkono" in efd, (
-        "the EFD copy no longer states TRA's rule (VAT-registered always; otherwise TZS 11,000,000 or more; manual receipt below)")
+    assert "11,000,000" in efd and "VAT" in efd and "maduka ya dawa" in efd, (
+        "the EFD copy no longer states TRA's rule (VAT-registered always; otherwise TZS 11,000,000 or more, or a TRA-listed group)")
+    assert "risiti ya mkono" not in efd, "the EFD copy states what is issued below the line; TRA's EFD page does not say it (founder 2026-12-07)"
     for subject in ("vat_registration", "presumptive"):
         copy = clarification.wrong_threshold_withheld(subject)
         assert "haina kizingiti" not in copy, (

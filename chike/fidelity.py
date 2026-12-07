@@ -787,7 +787,7 @@ _STATUTORY_THRESHOLDS = {
     # EFD: {11,000,000} (REVERSED 2026-12-07, founder + advisor; R28 reversal, R37). History, kept because the reversal is the lesson: on 2026-08-29 this was emptied after a read of the Act
     # and the General Regulations alone, which carry NO figure; the 11,000,000 was called a fabrication copied from a presumptive-tax band edge. TRA, which publishes the Commissioner
     # General's s.44(2) exclusion and administers the Act, states the line in its own current guidance (EFD/VFD page capture 2026-12-07, Taxes and Duties at a Glance 2025/26): a person NOT
-    # registered for VAT uses a fiscal device at annual turnover of TZS 11,000,000 or more and issues a manual receipt in duplicate below it; a VAT-registered person uses one always.
+    # registered for VAT uses a fiscal device at annual turnover of TZS 11,000,000 or more, or when TRA lists the business (prime areas by rent payable; selected sectors: spare parts, hardware, petrol stations, pharmacies, bars and restaurants, ...); a VAT-registered person uses one always. NO statement of what a trader below the line issues (founder 2026-12-07, batch 10).
     # The s.44(2) list itself is unlocated. TZS 14,000,000 is in older sources only and stays flagged (it is not in this set), as does TZS 200,000,000 asserted as the EFD line.
     # The two WRONG-SCOPE claims the old empty set caught by accident, 'EFD has no threshold' and 'every business uses EFD regardless of turnover', are now caught by name below
     # (`_EFD_NO_THRESHOLD`, `_EFD_EVERYONE`), because an amount table cannot see a claim with no amount in it.
