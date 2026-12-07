@@ -500,7 +500,7 @@ critical_queries = [
     # cannot collide with efd_not_every_business's committed 'HAKUNA kizingiti cha mauzo' anchor
     # — different word, 'haina' vs 'hakuna' — verified unique against the prospective index by
     # the dry run, not by eye.
-    ('EFD threshold', 'query: Kizingiti cha kuanza kutumia EFD ni mauzo ya TZS 200,000,000, sivyo?', ['mauzo ya mwaka ya TZS 11,000,000 au zaidi']),   # 2026-12-07 R28 reversal (was 'EFD haina kizingiti cha mauzo')
+    ('EFD threshold', 'query: Kizingiti cha kuanza kutumia EFD ni mauzo ya TZS 200,000,000, sivyo?', ['mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi']),   # 2026-12-08: anchor re-aimed at row 57's reworded text (the batch-10 reword of 2026-12-07 killed the old one: DEAD in the dry run) # 2026-12-07 R28 reversal (was 'EFD haina kizingiti cha mauzo')
     # Anti-displacement guard (bracket): the new concise EFD fact mentions 200M/kusajili-VAT,
     # which could displace the real VAT-registration fact from a genuine VAT-reg query — the
     # exact failure mode the GN487A concise facts hit. This must still return the 200M VAT-reg

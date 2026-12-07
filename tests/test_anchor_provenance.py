@@ -90,7 +90,7 @@ def test_each_historical_stale_anchor_IS_CAUGHT(fact_key, stale_anchor, why):
 # --- and the corrected replacements must NOT be caught -------------------------------------
 
 @pytest.mark.parametrize("fact_key,good_anchor", [
-    ("efd_threshold_tzs_11m", "mauzo ya mwaka ya TZS 11,000,000 au zaidi"),  # 2026-12-08: the EFD reversal; "EFD haina kizingiti" is now the SUPERSEDED claim
+    ("efd_threshold_tzs_11m", "mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi"),  # 2026-12-08: the EFD reversal; "EFD haina kizingiti" is now the SUPERSEDED claim
     ("nssf_payment_deadline", "ndani ya MWEZI MMOJA baada ya mwisho wa mwezi"),
     ("act_section_12", "Part XII, ss.437-447"),
     ("fine_limit", "Faini ya juu kabisa kwa kosa la NSSF"),

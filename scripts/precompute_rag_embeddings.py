@@ -242,6 +242,12 @@ CONCISE_BILINGUAL_FACTS = {
         'NSSF likizo ya uzazi (maternity benefit): mfanyakazi analipwa 100% ya mshahara '
         'wakati wa likizo ya uzazi.',
 
+    # 2026-12-08 (item 8, founder): the maternity row (153 before the two unsourced BRELA bare strings were dropped; 151 now) was an auto-generated 'key: value' English fragment and ranked 21 / 55 for the two natural
+    # questions in the dry run. Swahili-first, ask-led (R15), the value unchanged from the fact (36 monthly contributions, 12 of them in the 36 months before confinement, R28 2026-12-07); the Act is named, the
+    # section number stays in the metadata (R44); no 'asilimia 10' substring (the NSSF-employer guard's anchor).
+    'minimum_monthly_contributions_maternity_benefit':
+        'NSSF mafao ya uzazi: nahitaji kuchangia miezi mingapi? Angalau michango 36 ya kila mwezi, ambayo 12 lazima iwe ndani ya miezi 36 kabla ya tarehe ya kujifungua (Sheria ya NSSF).',
+
     'unpaid_contribution_penalty_rate':
         'Ukichelewesha kulipa mchango wa NSSF, adhabu (penalty) ni ASILIMIA 5 ya kiasi '
         'kisicholipwa.',
@@ -370,7 +376,10 @@ CONCISE_BILINGUAL_FACTS = {
     'efd_threshold_tzs_11m':
         # REWRITTEN 2026-12-07 (founder; R28 reversal, R37 live error): TRA's own current guidance sets the EFD line at TZS 11,000,000 of annual turnover for a person NOT registered for VAT
         # (VAT-registered: always); the 2026-08-29 'no turnover figure' text read the Act alone. The CG's s.44(2) list is unlocated, so the row says 'mwongozo wa TRA'. Short on purpose (row-57 length lesson).
-        'Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi. Aliyesajiliwa VAT anatumia EFD bila kujali kiasi. TRA pia imeorodhesha kutumia EFD: wafanyabiashara wa maeneo ya kati (prime areas) kulingana na kodi ya pango, na sekta teule: vipuri, vifaa vya ujenzi, maduka makubwa madogo (mini supermarkets), vituo vya mafuta, maduka ya simu, maduka ya jumla ndogo, baa na migahawa, maduka ya dawa, maduka ya elektroniki, n.k. Wengine (si VAT, si sekta wala eneo lililoorodheshwa, mauzo chini ya TZS 11,000,000): risiti ya mkono yenye nakala. Mwongozo wa TRA.',
+        # 2026-12-08 (item 8): SHORTENED after MEASURING (eval/index_quality/measure_row57_candidates_2026_12_08.py, harness committed before the result). With the leftover-group sentence the 623-char draft ranked 7 for the committed
+        # eval_347 guard ('EFD ni mauzo ya TZS 200,000,000, sivyo?'; it was rank 1 as a 172-char row): the row-57 LENGTH lesson again. 257 chars (candidate F) = rank 3 there, rank 1 for the threshold phrasing, and the sibling row 58
+        # (full sector list, rank 1 for the leftover-group questions) carries the long list. Content unchanged: VAT always; 11,000,000 or more; TRA-listed groups; the leftover group's manual receipt.
+        'Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi; aliyesajiliwa VAT bila kujali kiasi; TRA pia imeorodhesha maduka ya dawa, baa na migahawa. Wengine: risiti ya mkono yenye nakala.',
 
     # REWRITTEN 2026-09-03 -- the text below this comment (Q16 fix, pre-2026-08-29) was
     # STALE, not just under-ranked: it stated a TZS 11,000,000 turnover threshold as the

@@ -1,0 +1,184 @@
+{
+ "A_current": {
+  "chars": 623,
+  "ranks": {
+   "eval_347 guard (200M, sivyo)": {
+    "rank_57": 7,
+    "rank_58": 6
+   },
+   "15M non-VAT": {
+    "rank_57": 4,
+    "rank_58": 1
+   },
+   "threshold phrasing": {
+    "rank_57": 1,
+    "rank_58": 2
+   },
+   "leftover 1": {
+    "rank_57": 15,
+    "rank_58": 1
+   },
+   "leftover 2": {
+    "rank_57": 4,
+    "rank_58": 1
+   }
+  },
+  "contains_maduka_ya_dawa": true
+ },
+ "B_short_lists": {
+  "chars": 428,
+  "ranks": {
+   "eval_347 guard (200M, sivyo)": {
+    "rank_57": 7,
+    "rank_58": 6
+   },
+   "15M non-VAT": {
+    "rank_57": 4,
+    "rank_58": 1
+   },
+   "threshold phrasing": {
+    "rank_57": 1,
+    "rank_58": 2
+   },
+   "leftover 1": {
+    "rank_57": 7,
+    "rank_58": 1
+   },
+   "leftover 2": {
+    "rank_57": 3,
+    "rank_58": 1
+   }
+  },
+  "contains_maduka_ya_dawa": true
+ },
+ "C_shortest": {
+  "chars": 285,
+  "ranks": {
+   "eval_347 guard (200M, sivyo)": {
+    "rank_57": 3,
+    "rank_58": 7
+   },
+   "15M non-VAT": {
+    "rank_57": 2,
+    "rank_58": 1
+   },
+   "threshold phrasing": {
+    "rank_57": 1,
+    "rank_58": 2
+   },
+   "leftover 1": {
+    "rank_57": 6,
+    "rank_58": 1
+   },
+   "leftover 2": {
+    "rank_57": 3,
+    "rank_58": 1
+   }
+  },
+  "contains_maduka_ya_dawa": true
+ },
+ "E_no_sector_list": {
+  "chars": 255,
+  "ranks": {
+   "eval_347 guard (200M, sivyo)": {
+    "rank_57": 4,
+    "rank_58": 7
+   },
+   "15M non-VAT": {
+    "rank_57": 2,
+    "rank_58": 1
+   },
+   "threshold phrasing": {
+    "rank_57": 1,
+    "rank_58": 2
+   },
+   "leftover 1": {
+    "rank_57": 4,
+    "rank_58": 1
+   },
+   "leftover 2": {
+    "rank_57": 3,
+    "rank_58": 1
+   }
+  },
+  "contains_maduka_ya_dawa": false
+ },
+ "F_two_sectors": {
+  "chars": 257,
+  "ranks": {
+   "eval_347 guard (200M, sivyo)": {
+    "rank_57": 3,
+    "rank_58": 7
+   },
+   "15M non-VAT": {
+    "rank_57": 2,
+    "rank_58": 1
+   },
+   "threshold phrasing": {
+    "rank_57": 1,
+    "rank_58": 2
+   },
+   "leftover 1": {
+    "rank_57": 5,
+    "rank_58": 1
+   },
+   "leftover 2": {
+    "rank_57": 2,
+    "rank_58": 1
+   }
+  },
+  "contains_maduka_ya_dawa": true
+ },
+ "G_ask_led": {
+  "chars": 222,
+  "ranks": {
+   "eval_347 guard (200M, sivyo)": {
+    "rank_57": 8,
+    "rank_58": 6
+   },
+   "15M non-VAT": {
+    "rank_57": 4,
+    "rank_58": 1
+   },
+   "threshold phrasing": {
+    "rank_57": 1,
+    "rank_58": 2
+   },
+   "leftover 1": {
+    "rank_57": 3,
+    "rank_58": 1
+   },
+   "leftover 2": {
+    "rank_57": 3,
+    "rank_58": 1
+   }
+  },
+  "contains_maduka_ya_dawa": true
+ },
+ "D_no_leftover": {
+  "chars": 312,
+  "ranks": {
+   "eval_347 guard (200M, sivyo)": {
+    "rank_57": 4,
+    "rank_58": 7
+   },
+   "15M non-VAT": {
+    "rank_57": 3,
+    "rank_58": 1
+   },
+   "threshold phrasing": {
+    "rank_57": 1,
+    "rank_58": 2
+   },
+   "leftover 1": {
+    "rank_57": 14,
+    "rank_58": 1
+   },
+   "leftover 2": {
+    "rank_57": 4,
+    "rank_58": 1
+   }
+  },
+  "contains_maduka_ya_dawa": true
+ }
+}
