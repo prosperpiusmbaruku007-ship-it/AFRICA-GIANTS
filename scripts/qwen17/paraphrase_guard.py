@@ -30,6 +30,14 @@ def strict_sealed():
     return qs
 
 
+def best_similarity(et, es, chunk=1024):
+    """max over sealed of the cosine, per row of `et`, computed in row chunks so the full (rows x sealed) matrix is never held (2026-12-07: the full matrix hit MemoryError in a rebuild). Same maxima as (et @ es.T).max(axis=1)."""
+    best = np.empty(len(et), dtype=np.float32)
+    for i in range(0, len(et), chunk):
+        best[i:i + chunk] = (et[i:i + chunk] @ es.T).max(axis=1)
+    return best
+
+
 def filter_rows(kept, threshold=THRESHOLD):
     """-> (rows_kept, dropped_count, report). Never raises on a cache problem: recomputes."""
     sealed = strict_sealed()
@@ -43,8 +51,7 @@ def filter_rows(kept, threshold=THRESHOLD):
         np.save(cache, es)
     uq = sorted({B.norm(r["question"]) for r in kept if len(B.norm(r["question"])) >= 4})
     et = _enc(uq)
-    sim = et @ es.T
-    best = sim.max(axis=1)
+    best = best_similarity(et, es)
     bad = {uq[i] for i in range(len(uq)) if best[i] >= threshold}
     out = [r for r in kept if B.norm(r["question"]) not in bad]
-    return out, len(kept) - len(out), {"threshold": threshold, "sealed_strict_questions": len(sealed), "unique_questions_dropped": len(bad)}
+    return out, len(kept) - len(out), {"threshold": threshold, "sealed_strict_questions": len(sealed), "unique_questions_dropped": len(bad), "within_1e-5_of_threshold": int((abs(best - threshold) < 1e-5).sum())}
