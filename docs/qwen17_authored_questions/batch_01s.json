@@ -680,18 +680,6 @@
    "ask": "H"
   }
  ],
- "efd_receipt_per_transaction_no_minimum": [
-  {
-   "q": "mteja anasema hahitaji risit nimpe tu hata kama ni kidogo",
-   "reg": "typo",
-   "ask": "T"
-  },
-  {
-   "q": "Naomba kufahamu kama kuna muamala wowote unaoweza kuachwa bila risiti ya kielektroniki kwa sababu ya thamani yake ndogo.",
-   "reg": "formal",
-   "ask": "T"
-  }
- ],
  "elra_application_scope": [
   {
    "q": "Naomba kufahamu makundi yaliyotengwa nje ya wigo wa sheria ya ajira na mahusiano kazini na ulinzi wanaoendelea kuupata.",

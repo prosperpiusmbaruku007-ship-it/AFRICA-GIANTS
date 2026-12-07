@@ -1,0 +1,75 @@
+{
+ "_what": "PARKED 2026-12-08 (founder, advisor audit of e2a5244): the statement for efd_receipt_per_transaction_no_minimum was REDRAFTED (scoped to EFD users, the manual-receipt sentence dropped), so its approval is void and its authored questions leave the build until the re-approval (batch 10). Restore them with the re-approved text; re-read each against it first (questions that presuppose a manual-receipt alternative must be reworded).",
+ "from_files": {
+  "batch_01c": {
+   "efd_receipt_per_transaction_no_minimum": [
+    {
+     "q": "Ni lazima kutoa risiti ya EFD kwa kila mauzo hata yakiwa madogo?",
+     "reg": "formal",
+     "ask": "T",
+     "lead": "Ndiyo."
+    },
+    {
+     "q": "mteja amenunua kitu kidogo sana, bado natoa risiti ya mashine?",
+     "reg": "everyday",
+     "ask": "T",
+     "lead": "Ndiyo."
+    },
+    {
+     "q": "naweza kuandika risiti kwa mkono badala ya kutumia mashine ya EFD?",
+     "reg": "business",
+     "ask": "T",
+     "lead": "Hapana.",
+     "pick": 1
+    },
+    {
+     "q": "kuna kiwango cha chini cha mauzo ambacho sihitaji kutoa risiti ya mashine?",
+     "reg": "rural",
+     "ask": "T",
+     "lead": "Hapana."
+    },
+    {
+     "q": "risiti ya efd kila mauzo hata madogo",
+     "reg": "typo",
+     "ask": "T"
+    },
+    {
+     "q": "risiti ya mkono EFD",
+     "reg": "fragment",
+     "ask": "T"
+    }
+   ]
+  },
+  "batch_01e": {
+   "efd_receipt_per_transaction_no_minimum": [
+    {
+     "q": "braza, mteja kachukua kitu cha mia tano, natoa risiti ya EFD?",
+     "reg": "mtaani",
+     "ask": "T",
+     "lead": "Ndiyo."
+    },
+    {
+     "q": "naweza kutoa handwritten receipt badala ya EFD?",
+     "reg": "mix",
+     "ask": "T",
+     "lead": "Hapana.",
+     "pick": 1
+    }
+   ]
+  },
+  "batch_01s": {
+   "efd_receipt_per_transaction_no_minimum": [
+    {
+     "q": "mteja anasema hahitaji risit nimpe tu hata kama ni kidogo",
+     "reg": "typo",
+     "ask": "T"
+    },
+    {
+     "q": "Naomba kufahamu kama kuna muamala wowote unaoweza kuachwa bila risiti ya kielektroniki kwa sababu ya thamani yake ndogo.",
+     "reg": "formal",
+     "ask": "T"
+    }
+   ]
+  }
+ }
+}

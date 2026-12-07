@@ -390,21 +390,6 @@
    "lead": "Hapana."
   }
  ],
- "efd_receipt_per_transaction_no_minimum": [
-  {
-   "q": "braza, mteja kachukua kitu cha mia tano, natoa risiti ya EFD?",
-   "reg": "mtaani",
-   "ask": "T",
-   "lead": "Ndiyo."
-  },
-  {
-   "q": "naweza kutoa handwritten receipt badala ya EFD?",
-   "reg": "mix",
-   "ask": "T",
-   "lead": "Hapana.",
-   "pick": 1
-  }
- ],
  "vat_withholding_remittance_deadline": [
   {
    "q": "mshkaji VAT ya zuio nililokata nalipa TRA lini?",

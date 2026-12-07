@@ -1,4 +1,4 @@
-# Answer statements, batch 10 (5 facts; 0 approved by the founder)
+# Answer statements, batch 10 (6 facts; 0 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -52,4 +52,14 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-*Mechanical checks failing: 1 of 5. Approved: 0 of 5.*
+### 6. `efd_receipt_per_transaction_no_minimum` (efd) — **not approved**
+
+- **Fact (served index row):** Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumia EFD anatoa risiti ya mashine KWA KILA muamala, bila kujali kiasi kidogo kiasi gani -- hakuna kiwango cha chini cha muamala.
+- **Swahili statement:** Anayetakiwa kutumia EFD anatoa risiti ya EFD kwa kila muamala, bila kujali kiasi; hakuna kiwango cha chini cha muamala.
+- **Source:** Tax Administration Act, Cap.438 R.E.2019, s.36(1) and s.36(2) (renumbered s.44(1)/s.44(2) in R.E.2023, Finance Act 2023 s.54) | status: None | verified_by: yes
+- **Note:** REDRAFTED 2026-12-08 (founder, advisor audit of e2a5244): scoped to a person who must use EFD (VAT-registered; or not VAT-registered at TZS 11,000,000 or more, or TRA-listed: see efd_threshold_tzs_11m) and the 'kwa mkono ... taarifa rasmi' sentence is DROPPED: it implied a manual receipt is the alternative for anyone outside the rule, which TRA's EFD page does not say. The per-transaction rule itself (no minimum value) rests on the Tax Administration Act s.44(1) (R.E.2023). Needs re-approval; the old approval is void by its pinned hash.
+- **Checks:** OK
+
+APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
+
+*Mechanical checks failing: 1 of 6. Approved: 0 of 6.*

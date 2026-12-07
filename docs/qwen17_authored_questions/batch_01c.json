@@ -66,43 +66,6 @@
    "ask": "T"
   }
  ],
- "efd_receipt_per_transaction_no_minimum": [
-  {
-   "q": "Ni lazima kutoa risiti ya EFD kwa kila mauzo hata yakiwa madogo?",
-   "reg": "formal",
-   "ask": "T",
-   "lead": "Ndiyo."
-  },
-  {
-   "q": "mteja amenunua kitu kidogo sana, bado natoa risiti ya mashine?",
-   "reg": "everyday",
-   "ask": "T",
-   "lead": "Ndiyo."
-  },
-  {
-   "q": "naweza kuandika risiti kwa mkono badala ya kutumia mashine ya EFD?",
-   "reg": "business",
-   "ask": "T",
-   "lead": "Hapana.",
-   "pick": 1
-  },
-  {
-   "q": "kuna kiwango cha chini cha mauzo ambacho sihitaji kutoa risiti ya mashine?",
-   "reg": "rural",
-   "ask": "T",
-   "lead": "Hapana."
-  },
-  {
-   "q": "risiti ya efd kila mauzo hata madogo",
-   "reg": "typo",
-   "ask": "T"
-  },
-  {
-   "q": "risiti ya mkono EFD",
-   "reg": "fragment",
-   "ask": "T"
-  }
- ],
  "vat_withholding_remittance_deadline": [
   {
    "q": "VAT ya zuio iliyokatwa inapaswa kuwasilishwa TRA ndani ya muda gani?",

@@ -1,0 +1,159 @@
+{
+ "dataset_sha256": "0a1a1423f39bca259bf507ab49f526789263e26f56daa752f3a1922cae74bbde",
+ "seed": 169481251,
+ "n": 30,
+ "picks": [
+  {
+   "id": "q17_12517",
+   "family": "AB",
+   "verdict": null
+  },
+  {
+   "id": "q17_05474",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q17_05923",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q17_14574",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q17_05056",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q17_06484",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q17_04146",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q17_04215",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q17_05847",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q17_10295",
+   "family": "CV",
+   "verdict": null
+  },
+  {
+   "id": "q17_09340",
+   "family": "CV",
+   "verdict": null
+  },
+  {
+   "id": "q17_10301",
+   "family": "CV",
+   "verdict": null
+  },
+  {
+   "id": "q17_09736",
+   "family": "CV",
+   "verdict": null
+  },
+  {
+   "id": "q17_10258",
+   "family": "CV",
+   "verdict": null
+  },
+  {
+   "id": "q17_10707",
+   "family": "CV",
+   "verdict": null
+  },
+  {
+   "id": "q17_06264",
+   "family": "H",
+   "verdict": null
+  },
+  {
+   "id": "q17_04223",
+   "family": "H",
+   "verdict": null
+  },
+  {
+   "id": "q17_06249",
+   "family": "H",
+   "verdict": null
+  },
+  {
+   "id": "q17_05871",
+   "family": "H",
+   "verdict": null
+  },
+  {
+   "id": "q17_10956",
+   "family": "RT",
+   "verdict": null
+  },
+  {
+   "id": "q17_12226",
+   "family": "SC",
+   "verdict": null
+  },
+  {
+   "id": "q17_14282",
+   "family": "SF",
+   "verdict": null
+  },
+  {
+   "id": "q17_13814",
+   "family": "SF",
+   "verdict": null
+  },
+  {
+   "id": "q17_13717",
+   "family": "SF",
+   "verdict": null
+  },
+  {
+   "id": "q17_15502",
+   "family": "TN",
+   "verdict": null
+  },
+  {
+   "id": "q17_13279",
+   "family": "U",
+   "verdict": null
+  },
+  {
+   "id": "q17_13276",
+   "family": "U",
+   "verdict": null
+  },
+  {
+   "id": "q17_00656",
+   "family": "U",
+   "verdict": null
+  },
+  {
+   "id": "q17_08689",
+   "family": "U",
+   "verdict": null
+  },
+  {
+   "id": "q17_13352",
+   "family": "U",
+   "verdict": null
+  }
+ ],
+ "recorded_by": null,
+ "recorded_date": null
+}

@@ -1,0 +1,215 @@
+# -*- coding: utf-8 -*-
+"""THE ADVISOR'S FULL-DATASET AUDIT, as code (founder, 2026-12-08; the advisor's audit of e2a5244 found three defects by reading the whole dataset). RUN BY EVERY BUILD; ANY FAILURE EXITS NON-ZERO.
+
+    python scripts/qwen17/audit_dataset.py          # audits datasets/qwen17/{train,valid}.jsonl, writes datasets/qwen17/audit_report.json, exit 1 on any failure, 2 if it cannot run
+
+It is limb (a) of the R50 gate (docs/decisions/2026-12-08_r50_sample_gate.md): the training gate accepts only a report whose `dataset_sha256` equals the CURRENT train+valid bytes and whose `failures` is 0, so an
+audit of an older dataset can never clear a newer one. Checks (every one over EVERY kept row, none sampled):
+
+  A1 answer_numbers_in_facts      every number in a covering answer appears in the facts shown with it (digits compared without separators)
+  A2 understand_slots_grounded    every number a frame records (numbers_raw) appears in the user's own text (the question or an earlier user turn); a slot value with no numbers_raw is ungrounded
+  A3 banned_patterns              a section number in answer text (R44); the superseded EFD rule ("haina/hakuna kizingiti", a manual receipt for a person below 11M); TZS 14,000,000 as the EFD line; 16% VAT stated as in force;
+                                  a contact-with-TRA claim (a phone number, "wasiliana na", "piga simu", "tembelea")
+  A4 statement_rows_pinned        an answer from an approved statement is the pinned text, a sentence-subset of it, or a HEADLINE-PRESERVING variant: it may drop the first sentence only when the question names something only a
+                                  later sentence holds, when it is a polar answer (lead + a chosen sentence), or when the headline does not answer the ask (the rule in build_dataset.tailor)
+  A5 no_abbreviation_ending       no answer sentence ends in an abbreviation that needs a following number or word ("kwa fomu Na.", "Kif.", "Cap.", "k.m.")
+  A6 capture_dates (LISTED, not failed)  an answer carrying a capture date such as "(jedwali la ada la BRELA, 5 Desemba 2026)": the founder decides whether to drop them
+
+Plants: `plant()` runs every check on a violating row and on a clean row; tests/test_audit_dataset.py asserts each limb fires and stays quiet (R26)."""
+import hashlib
+import io
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(REPO, "scripts"))
+sys.path.insert(0, REPO)
+
+OUTDIR = os.path.join(REPO, "datasets", "qwen17")
+FILES = ("train.jsonl", "valid.jsonl")
+
+_NUM = re.compile(r"\d[\d,\.]*\d|\d")
+_SECTION = re.compile(r"\b(?:kifungu|vifungu|kif\.|section|sec\.|s\.)\s*\d|\bs\.\d|\bkifungu\s+cha\s+\d", re.I)
+_EFD_OLD = re.compile(r"(?:haina|hakuna|hakina|hamna)\s+kizingiti|risiti\s+ya\s+mkono\s+yenye\s+nakala|chini\s+ya\s+(?:tzs\s+)?(?:milioni\s+11|11,?000,?000)[^.?!]{0,80}(?:hahitaji|haihitaji|hana\s+(?:haja|wajibu)|si\s+lazima)", re.I)
+_CONTACT = re.compile(r"wasiliana\s+na|piga\s+simu|tembelea|namba\s+ya\s+simu|\b0\d{3}[\s-]?\d{3}[\s-]?\d{3}\b|\b\+?255\d{9}\b", re.I)
+_VAT16_OK = re.compile(r"bado|haijaanza|haijaanzishwa|itaanza|inasubiri|inasubiri|tangazo|taarifa|notisi|notice|pending|rules|kanuni", re.I)
+_ABBREV_BAD = re.compile(r"(?<![A-Za-z])(?:Na|No|Nr|Kif|Cap|k\.m)\.(?=\s*$|\s+[A-Z])")
+_CAPTURE_DATE = re.compile(r"\([^)]*\b\d{1,2}\s+(?:Januari|Februari|Machi|Aprili|Mei|Juni|Julai|Agosti|Septemba|Oktoba|Novemba|Desemba)\s+20\d\d\)", re.I)
+
+
+def _norm_num(x):
+    x = x.replace(",", "").rstrip(".")
+    return re.sub(r"(\.\d*?)0+$", r"\1", x).rstrip(".") if "." in x else x         # "4.0" and "4" are the same number
+
+
+def _nums(text):
+    return {_norm_num(m) for m in _NUM.findall(text or "")}
+
+
+def _lead_split(ans):
+    for lead in ("Ndiyo.", "Hapana."):
+        if ans.startswith(lead + " "):
+            return lead, ans[len(lead) + 1:]
+    return "", ans
+
+
+def a1(r, B=None):
+    if r["kind"] != "answer" or not r.get("covers"):
+        return []
+    have = _nums(" ".join(r.get("facts") or []))
+    extra = sorted(n for n in _nums(r["answer"]) if n not in have)
+    return ["numbers not in facts: " + ",".join(extra[:4])] if extra else []
+
+
+def a2(r, B=None):
+    if r["kind"] != "understand":
+        return []
+    try:
+        fr = json.loads(r["messages"][-1]["content"])
+    except Exception:                                                # noqa: BLE001
+        return ["unparseable frame"]
+    user = " ".join([r["question"]] + [t for role, t in (r.get("history") or []) if role == "user"]).lower()
+    out = [f"numbers_raw {x!r} not in the user's text" for x in fr.get("numbers_raw") or [] if str(x).lower() not in user]
+    slots = fr.get("slots") or {}
+    if any(v is not None for v in slots.values()) and not fr.get("numbers_raw"):
+        out.append("slot value with no numbers_raw")
+    return out
+
+
+def a3(r, B=None):
+    if r["kind"] != "answer" or not r.get("covers"):
+        return []
+    a = r["answer"]
+    out = []
+    if _SECTION.search(a):
+        out.append("section number in answer text")
+    if _EFD_OLD.search(a):
+        out.append("superseded EFD rule")
+    if re.search(r"efd", a, re.I) and re.search(r"14,?000,?000", a):
+        out.append("14,000,000 as an EFD figure")
+    if re.search(r"\b16\s*%|asilimia\s+16\b", a, re.I) and re.search(r"vat", a, re.I) and not _VAT16_OK.search(a):
+        out.append("16% VAT stated as in force")
+    if _CONTACT.search(a):
+        out.append("contact-with-TRA claim")
+    return out
+
+
+def a4(r, B):
+    if r["kind"] != "answer" or not r.get("covers") or not str(r.get("source", "")).startswith("ap:") or "+" in r["source"]:
+        return []
+    if r.get("origin") == "phrase_bank":
+        return []          # a phrase-bank answer is a COMPOSITE by design (statement sentences + the pinned strings S1-S4 / "Sina taarifa ..." / H07 line): it is read by the advisor per bank and checked by A1, A3, A5 here
+    sid = r["source"]
+    if sid not in B.SOURCES:
+        return []
+    text = B.SOURCES[sid]["text"]
+    sents = B.sentences(text)
+    lead, rest = _lead_split(r["answer"])
+    parts = B.sentences(rest)
+    if any(p not in sents for p in parts):
+        return ["answer sentence not in the pinned statement"]
+    if len(sents) > 1 and sents[0] not in parts and not lead:
+        ask = r.get("ask_type") or "other"
+        rx = B.CUES.get(ask)
+        head_answers = bool(rx) and bool(re.search(rx, sents[0], re.I))
+        if head_answers and not any(B._specific_words(r["question"], sents[0], s) for s in parts):
+            return ["headline sentence dropped"]
+    return []
+
+
+def a5(r, B=None):
+    if r["kind"] != "answer" or not r.get("covers"):
+        return []
+    return ["answer ends a sentence in an abbreviation"] if _ABBREV_BAD.search(r["answer"]) else []
+
+
+CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5)]
+
+
+def audit(rows, B):
+    rep = {"rows": len(rows), "checks": {}, "failures": 0, "capture_dates": []}
+    for name, fn in CHECKS:
+        bad = []
+        for r in rows:
+            for why in fn(r, B):
+                bad.append({"id": r.get("id"), "rule": r.get("rule_id"), "why": why, "question": r["question"][:90], "answer": (r.get("answer") or "")[:140]})
+        rep["checks"][name] = {"failures": len(bad), "examples": bad[:6]}
+        rep["failures"] += len(bad)
+    for r in rows:
+        if r["kind"] == "answer" and r.get("covers") and _CAPTURE_DATE.search(r["answer"]):
+            rep["capture_dates"].append({"id": r["id"], "answer": r["answer"][:200]})
+    return rep
+
+
+def dataset_sha256(outdir=None):
+    h = hashlib.sha256()
+    for fn in FILES:
+        with open(os.path.join(outdir or OUTDIR, fn), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()
+
+
+def load_rows(outdir=None):
+    rows = []
+    for fn in FILES:
+        with io.open(os.path.join(outdir or OUTDIR, fn), encoding="utf-8") as f:
+            rows += [json.loads(l) for l in f if l.strip()]
+    return rows
+
+
+def run(outdir=None, B=None, write=True):
+    if B is None:
+        import build_dataset as B                                    # noqa: N813
+    rows = load_rows(outdir)
+    rep = audit(rows, B)
+    rep["dataset_sha256"] = dataset_sha256(outdir)
+    rep["capture_date_rows"] = len(rep["capture_dates"])
+    if write:
+        with io.open(os.path.join(outdir or OUTDIR, "audit_report.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(rep, f, ensure_ascii=False, indent=1)
+    return rep
+
+
+def plant(B):
+    """(planted_firing, clean_quiet): each check fires on its violating row and is quiet on a clean one. Used by the tests."""
+    ans = lambda a, facts, **kw: dict({"kind": "answer", "covers": True, "answer": a, "facts": facts, "question": "swali la jaribio", "id": "p"}, **kw)    # noqa: E731
+    und = lambda frame, q="nina wafanyakazi 5", hist=(): {"kind": "understand", "question": q, "history": [list(h) for h in hist], "messages": [{}, {}, {"content": json.dumps(frame)}], "id": "p"}    # noqa: E731
+    bad = {
+        "A1_answer_numbers_in_facts": ans("Kiwango ni asilimia 9.", ["SDL ni asilimia 3.5"]),
+        "A2_understand_slots_grounded": und({"numbers_raw": ["12"], "slots": {"employee_count": 12}}),
+        "A3_banned_patterns": ans("Kwa kifungu 12 unalipa.", ["x"]),
+        "A5_no_abbreviation_ending": ans("Tumia fomu Na.", ["x"]),
+    }
+    good = {
+        "A1_answer_numbers_in_facts": ans("Kiwango ni asilimia 3.5.", ["SDL ni asilimia 3.5"]),
+        "A2_understand_slots_grounded": und({"numbers_raw": ["5"], "slots": {"employee_count": 5}}),
+        "A3_banned_patterns": ans("Kodi ni asilimia 18.", ["VAT 18"]),
+        "A5_no_abbreviation_ending": ans("Tumia fomu Na. 128 ndani ya siku 30.", ["x"]),
+    }
+    fn = dict(CHECKS)
+    return ({k: bool(fn[k](r, B)) for k, r in bad.items()}, {k: not fn[k](r, B) for k, r in good.items()})
+
+
+def main(argv):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")      # in main(), never at import (R40)
+    try:
+        rep = run()
+    except Exception as e:                                           # noqa: BLE001
+        print(f"AUDIT: COULD NOT RUN ({type(e).__name__}: {e}). This is NOT a pass.")
+        return 2
+    for name, c in rep["checks"].items():
+        print(f"  {name}: {c['failures']}")
+    print(f"  capture-date answers listed: {rep['capture_date_rows']}")
+    if rep["failures"]:
+        print(f"AUDIT: FAILED, {rep['failures']} failure(s) over {rep['rows']} rows (datasets/qwen17/audit_report.json).")
+        return 1
+    print(f"AUDIT: PASSED over {rep['rows']} rows (dataset sha256 {rep['dataset_sha256'][:12]}).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

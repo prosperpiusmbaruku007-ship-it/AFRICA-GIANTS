@@ -55,13 +55,13 @@ def authored():
     return out
 
 
-def target(B, sid, ask, lead, pick):
+def target(B, sid, ask, lead, pick, question=None):
     """The answer. With a lead (Ndiyo./Hapana.) the lead is followed by ONE sentence of the approved statement: the first by default, or sentence `pick` when the first does not answer the yes/no
     (the agricultural-company AMT question: 'Hapana.' + the exemption sentence, never 'Hapana.' + the sentence saying the tax applies)."""
     if lead and pick is not None:
         sents = B.sentences(B.SOURCES[sid]["text"])
         return lead + " " + sents[pick]
-    return B.target_for(sid, ask, lead)
+    return B.target_for(sid, ask, lead, question)
 
 
 def usable(key, q, statement):
@@ -110,7 +110,7 @@ def generate(B):
                 continue
             ask = ASK_CODE[q.get("ask", "O")]
             lead = q.get("lead")
-            ans = target(B, sid, ask, lead, q.get("pick"))
+            ans = target(B, sid, ask, lead, q.get("pick"), q["q"])
             reg = DATASET_REGISTER.get(q.get("reg", "everyday"), "business_market")
             facts = [fct] if i % 3 == 0 else [fct, B.pick(B.distractors(sid, 1))] if i % 3 == 1 else [B.pick(B.distractors(sid, 1)), fct]
             B.add_answer("AN01", ["AN02", "AN04", "AN06"], "C07", q["q"], facts, True, ans, template="apst:%s:%d" % (key, i), source=sid, surface="authored_" + q.get("reg", "everyday"), register=reg,
@@ -120,7 +120,7 @@ def generate(B):
             dis = B.distractors(sid, 2)
             q0 = qs[0]
             ask0 = ASK_CODE[q0.get("ask", "O")]
-            B.add_answer("H02", ["AN01"], "C08", q0["q"], dis[:1] + [fct] + dis[1:], True, target(B, sid, ask0, q0.get("lead"), q0.get("pick")), template="apdis:" + key, source=sid, topic=s["topic"], ask_type=ask0,
+            B.add_answer("H02", ["AN01"], "C08", q0["q"], dis[:1] + [fct] + dis[1:], True, target(B, sid, ask0, q0.get("lead"), q0.get("pick"), q0["q"]), template="apdis:" + key, source=sid, topic=s["topic"], ask_type=ask0,
                          fact_format=ffmt, polar_lead=q0.get("lead"), origin="approved_statement", register=DATASET_REGISTER.get(q0.get("reg", "everyday"), "business_market"))
             q1 = qs[-1]
             ask1 = ASK_CODE[q1.get("ask", "O")]
@@ -205,6 +205,6 @@ def generate_growth(B):
             joined = qa["q"].rstrip("?. ") + (", na pia " if n % 2 else " na ") + B.lcfirst(qb["q"])
             fa, _ = B.ans_fact(sa)
             fb, _ = B.ans_fact(sb)
-            ans = B.target_for(sa, ASK_CODE[qa.get("ask", "O")]) + " " + B.target_for(sb, ASK_CODE[qb.get("ask", "O")])
+            ans = B.target_for(sa, ASK_CODE[qa.get("ask", "O")], None, qa["q"]) + " " + B.target_for(sb, ASK_CODE[qb.get("ask", "O")], None, qb["q"])
             B.add_answer("CV05", ["U10"], "C05", joined, [fa, fb], True, ans, template="apmp:%s:%s" % (ka, kb), source=sa + "+" + sb, topic=topic, origin="approved_statement",
                          surface="authored_pair", register="business_market")

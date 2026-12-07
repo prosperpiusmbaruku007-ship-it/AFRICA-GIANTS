@@ -264,13 +264,38 @@ CUES = {"rate_amount": r"asilimia|TZS|%|kiwango", "deadline_when": r"ndani ya|if
         "penalty": r"adhabu|faini|riba|kifungo", "threshold_count": r"wafanyakazi|angalau|kuanzia|kizingiti|\bsiku\b|miezi|TZS", "how_process": r"fomu|omba|wasilisha|kujisajili|IDRAS|usajili|ndani ya"}
 
 
+# ABBREVIATIONS THAT END IN A FULL STOP (advisor 2026-12-08): "fomu Na. 128" was split at "Na.", so 15 rows taught "kwa fomu Na." with no number. A piece that ends in one of these is re-joined to the next piece
+# when the next piece starts with a digit or a lowercase letter (a number or a continuation), never when a capital follows (then the abbreviation really did end the sentence, as in "..., n.k. Kodi ...").
+_ABBREV_END = re.compile(r"(?:(?<![A-Za-z])(?:Na|No|Nr|Kif|Cap|Bw|Bi|Dkt|Prof|Mb|Sh|Tsh|Kifungu|Vifungu|Fungu)|(?<![A-Za-z])k\.m|(?<![A-Za-z])n\.k|(?<![A-Za-z])k\.v)\.$", re.I)
+
+
 def sentences(text):
-    return [x for x in _SENT.split(text.strip()) if x]
+    out = []
+    for x in _SENT.split(text.strip()):
+        if not x:
+            continue
+        if out and _ABBREV_END.search(out[-1]) and (x[0].isdigit() or x[0].islower()):
+            out[-1] = out[-1] + " " + x
+        else:
+            out.append(x)
+    return out
 
 
-def tailor(text, ask, polar=False):
-    """THE TARGET ANSWERS THE ASK (advisor 1): the sentence(s) of the verified text that answer the question's ask_type, verbatim. A polar question gets the first (core) sentence after its Ndiyo/Hapana lead. A general
-    ask ('other') or a text with no cue match gets the whole statement. Every sentence is a sentence of the verified text, so traceability is unchanged."""
+def _specific_words(question, headline, sent):
+    """Words of the QUESTION that appear in `sent` but not in the headline: the question is asking about that later part specifically (the listed-company 25%, the penalty clause, ...)."""
+    stop = {"kiasi", "ngapi", "nini", "lini", "kwa", "ya", "na", "ni", "je", "kuhusu", "naomba", "kujua", "nina", "yangu", "wangu", "hapa", "hiyo", "huo", "kila", "pia", "tena", "ipi", "gani"}
+    qw = {w for w in re.findall(r"[a-zA-Z0-9]{3,}", question.lower()) if w not in stop}
+    hw = set(re.findall(r"[a-zA-Z0-9]{3,}", headline.lower()))
+    sw = set(re.findall(r"[a-zA-Z0-9]{3,}", sent.lower()))
+    return {w for w in qw if w in sw and w not in hw}
+
+
+def tailor(text, ask, polar=False, question=None):
+    """THE TARGET ANSWERS THE ASK (advisor 1): the sentence(s) of the verified text that answer the question's ask_type, verbatim. A polar question gets the first (core) sentence after its Ndiyo/Hapana lead
+    ask ('other') or a text with no cue match gets the whole statement. Every sentence is a sentence of the verified text, so traceability is unchanged.
+
+    HEADLINE RULE (advisor 2026-12-08, corporate_tax_rate: 89 rows answered a general "kodi ya kampuni ni asilimia ngapi" with ONLY the listed-company 25% sentence): a variant NEVER drops the headline
+    (first) sentence when the headline itself answers the ask, unless the QUESTION names something only the later sentence holds (`_specific_words`, e.g. DSE, orodheshwa)."""
     sents = sentences(text)
     if len(sents) <= 1:
         return text
@@ -283,14 +308,17 @@ def tailor(text, ask, polar=False):
     if max(scores) == 0:
         return text
     i = scores.index(max(scores))
+    if i > 0 and scores[0] > 0 and not (question and _specific_words(question, sents[0], sents[i])):
+        out = [sents[0], sents[i]]
+        return " ".join(out)
     out = [sents[i]]
     if len(sents[i]) < 55 and i + 1 < len(sents):
         out.append(sents[i + 1])
     return " ".join(out)
 
 
-def target_for(sid, ask, lead=None):
-    t = tailor(SOURCES[sid]["text"], ask, polar=bool(lead))
+def target_for(sid, ask, lead=None, question=None):
+    t = tailor(SOURCES[sid]["text"], ask, polar=bool(lead), question=question)
     return (lead + " " + t) if lead else t
 
 
@@ -912,3 +940,12 @@ if __name__ == "__main__":
     under = [r for r, v in rep["per_rule"].items() if v["under_floor"]]
     print("rows built", len(ROWS), "kept", len(kept), "train", rep["train"], "valid", rep["valid"], "dropped", dropped)
     print("rules under floor:", len(under), under)
+    import audit_dataset as AD                                       # THE ADVISOR'S FULL-DATASET AUDIT RUNS IN EVERY BUILD (founder, 2026-12-08); any failure exits non-zero
+    arep = AD.run(B=sys.modules[__name__])
+    for _n, _c in arep["checks"].items():
+        print("audit", _n, _c["failures"])
+    print("audit capture-date answers listed:", arep["capture_date_rows"])
+    if arep["failures"]:
+        print("AUDIT FAILED:", arep["failures"], "failure(s); see datasets/qwen17/audit_report.json")
+        sys.exit(1)
+    print("AUDIT PASSED over", arep["rows"], "rows")

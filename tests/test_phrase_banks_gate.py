@@ -3,7 +3,7 @@
 
   BUILD gate: a bank with its build reviews (the advisor) current ENTERS THE BUILD; a draft or a voided bank yields NO rows.
   TRAINING gate: a bank whose training reviews (adds the founder's reads) are not all current is "AWAITING FOUNDER": its rows are built, flagged `awaiting_founder: true`, and
-  `scripts/qwen17/training_gate.py` REFUSES any dataset that contains one (exit 1) and says "cannot evaluate" with exit 2, never a pass.
+  (SUPERSEDED 2026-12-08: the flag is still written as information, but `training_gate.py` no longer reads it: it requires the audit and the founder's 30-row sample instead.)
 Runs against throwaway copies of the bank directory and a fake builder (no model, no e5 import)."""
 import json
 import os
@@ -15,7 +15,6 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
 import phrase_banks as PB  # noqa: E402
 import gen_floors_step2 as G2  # noqa: E402
-import training_gate as TG  # noqa: E402
 
 SF = "step2b_safety.json"
 SCOPE = "step2a_scope_about.json"
@@ -123,64 +122,9 @@ def test_a_founder_read_goes_stale_when_the_bank_is_edited(tmp_path, monkeypatch
     assert PB.status_table()[0][1].startswith("VOID")
 
 
-# ---------------------------------------------------------------- the training gate
-def _write_dataset(dir_, rows):
-    dir_.mkdir(exist_ok=True)
-    (dir_ / "train.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
-    (dir_ / "valid.jsonl").write_text(json.dumps({"question": "q"}), encoding="utf-8")
+# The training gate itself moved to tests/test_training_gate_r50.py (R50 changed 2026-12-08: audit + a 30-row founder sample, no per-bank reads).
 
 
-def test_training_refuses_a_dataset_with_an_awaiting_founder_row(tmp_path, monkeypatch):
-    _sandbox(tmp_path, monkeypatch)                                  # no approvals at all: no bank enters the build
-    ds = tmp_path / "ds"
-    _write_dataset(ds, [{"question": "ok"}, {"question": "x", "awaiting_founder": True, "bank_file": SF}])
-    ok, rep = TG.check(str(ds))
-    assert ok is False and rep["rows_awaiting_founder"] == 1 and rep["rows_by_bank"] == {SF: 1}
-
-
-def test_training_passes_a_clean_dataset_when_no_bank_is_awaiting(tmp_path, monkeypatch):
-    d = _sandbox(tmp_path, monkeypatch)
-    _approve(d, ALL_SF_ROLES)
-    ds = tmp_path / "ds"
-    _write_dataset(ds, [{"question": "ok"}, {"question": "x", "bank_file": SF}])
-    ok, rep = TG.check(str(ds))
-    assert ok is True and rep["banks_awaiting"] == []
-
-
-def test_training_refuses_a_clean_dataset_while_a_bank_in_the_build_still_awaits_the_founder(tmp_path, monkeypatch):
-    d = _sandbox(tmp_path, monkeypatch)
-    _approve(d, ["advisor"])
-    ds = tmp_path / "ds"
-    _write_dataset(ds, [{"question": "no flags in the file"}])      # built before the bank was approved: the flag is absent, the live state is not
-    ok, rep = TG.check(str(ds))
-    assert ok is False and rep["rows_awaiting_founder"] == 0 and rep["banks_awaiting"][0][0] == SF
-
-
-def test_a_stale_flag_after_the_founders_read_is_still_refused_until_the_dataset_is_rebuilt(tmp_path, monkeypatch):
-    d = _sandbox(tmp_path, monkeypatch)
-    _approve(d, ALL_SF_ROLES)                                        # the read is now recorded...
-    ds = tmp_path / "ds"
-    _write_dataset(ds, [{"question": "x", "awaiting_founder": True, "bank_file": SF}])   # ...but the rows were built before it
-    ok, rep = TG.check(str(ds))
-    assert ok is False and rep["rows_awaiting_founder"] == 1
-
-
-def test_cannot_evaluate_is_exit_2_never_a_pass(tmp_path, monkeypatch, capsys):
-    _sandbox(tmp_path, monkeypatch)
-    monkeypatch.setattr(TG, "check", lambda *a, **k: (_ for _ in ()).throw(FileNotFoundError("datasets/qwen17/train.jsonl")))
-    assert TG.main([]) == 2
-    assert "COULD NOT EVALUATE" in capsys.readouterr().out
-
-
-def test_the_cli_exit_codes(tmp_path, monkeypatch, capsys):
-    _sandbox(tmp_path, monkeypatch)
-    monkeypatch.setattr(TG, "check", lambda *a, **k: (False, {"rows_checked": 5, "rows_awaiting_founder": 3, "rows_by_bank": {SF: 3}, "banks_awaiting": [(SF, ["founder_all_rows"])]}))
-    assert TG.main([]) == 1 and "REFUSED" in capsys.readouterr().out
-    monkeypatch.setattr(TG, "check", lambda *a, **k: (True, {"rows_checked": 5, "rows_awaiting_founder": 0, "rows_by_bank": {}, "banks_awaiting": []}))
-    assert TG.main([]) == 0
-
-
-# ---------------------------------------------------------------- the committed banks
 def test_the_committed_banks_declare_their_gates():
     sf = json.load(open(os.path.join(PB.BANK_DIR, SF), encoding="utf-8"))
     sc = json.load(open(os.path.join(PB.BANK_DIR, SCOPE), encoding="utf-8"))

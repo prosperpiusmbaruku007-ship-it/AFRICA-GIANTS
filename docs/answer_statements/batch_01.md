@@ -1,4 +1,4 @@
-# Answer statements, batch 01 (39 facts; 39 approved by the founder)
+# Answer statements, batch 01 (38 facts; 38 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -298,15 +298,7 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** -
 - **Checks:** OK
 
-### 38. `efd_receipt_per_transaction_no_minimum` (efd) — **APPROVED**
-
-- **Fact (served index row):** Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD) au inaruhusiwa kuandika kwa mkono? Lazima risiti ya mashine ya EFD KWA KILA muamala, bila kujali kiasi kidogo kiasi gani -- hakuna kiwango cha chini. Kuandika kwa mkono kunaruhusiwa TU kwa aliyeondolewa na taarifa rasmi ya TRA.
-- **Swahili statement:** Kila muamala unahitaji risiti ya mashine ya EFD, bila kujali kiasi; hakuna kiwango cha chini. Kuandika kwa mkono kunaruhusiwa tu kwa aliyeondolewa na taarifa rasmi ya TRA.
-- **Source:** Tax Administration Act, Cap.438 R.E.2019, s.36(1) and s.36(2) (renumbered s.44(1)/s.44(2) in R.E.2023, Finance Act 2023 s.54) | status: None | verified_by: yes
-- **Note:** from the Swahili index row; the fact has no status field (R29)
-- **Checks:** OK
-
-### 39. `vat_withholding_remittance_deadline` (vat) — **APPROVED**
+### 38. `vat_withholding_remittance_deadline` (vat) — **APPROVED**
 
 - **Fact (served index row):** vat withholding remittance deadline: VAT withholding remitted to TRA within 10 days after the end of each tax period (WEF 1 July 2026, Finance Act 2026 s.95, repealing and replacing VAT Act s.71(5)). Before 1 July 2026 the deadline was the 20th of the following month, same as the VAT return (Finance Act 2025's original s.71(5): remit 'at the time when the value added tax return is due to be filed') -- that was correct THEN, it is not correct NOW. A withholding VAT statement (a new, separate filing obligation, s.71(
 - **Swahili statement:** VAT ya zuio inawasilishwa TRA ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi, tangu 1 Julai 2026.
@@ -314,4 +306,4 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** the fact's earlier 20th-of-month rule is NOT carried (history)
 - **Checks:** OK
 
-*Mechanical checks failing: 6 of 39. Approved: 39 of 39.*
+*Mechanical checks failing: 6 of 38. Approved: 38 of 38.*

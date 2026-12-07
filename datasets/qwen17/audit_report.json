@@ -1,0 +1,1610 @@
+{
+ "rows": 14409,
+ "checks": {
+  "A1_answer_numbers_in_facts": {
+   "failures": 0,
+   "examples": []
+  },
+  "A2_understand_slots_grounded": {
+   "failures": 0,
+   "examples": []
+  },
+  "A3_banned_patterns": {
+   "failures": 0,
+   "examples": []
+  },
+  "A4_statement_rows_pinned": {
+   "failures": 0,
+   "examples": []
+  },
+  "A5_no_abbreviation_ending": {
+   "failures": 0,
+   "examples": []
+  }
+ },
+ "failures": 0,
+ "capture_dates": [
+  {
+   "id": "q17_01917",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01918",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01919",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01920",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01921",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01922",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01923",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01924",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01925",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01926",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01927",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01928",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01933",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01934",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01935",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01936",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01937",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01938",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01939",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01940",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01941",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01942",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01943",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_01944",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_02653",
+   "answer": "VAT ya zuio (Sheria ya Fedha 2025, kuanzia 1 Julai 2025): kwa bidhaa ni asilimia 3 na kwa huduma ni asilimia 6, ya thamani ya mauzo isiyojumuisha VAT. VAT ya kawaida ni asilimia 18: mnunuzi anayehitim"
+  },
+  {
+   "id": "q17_02654",
+   "answer": "VAT ya zuio (Sheria ya Fedha 2025, kuanzia 1 Julai 2025): kwa bidhaa ni asilimia 3 na kwa huduma ni asilimia 6, ya thamani ya mauzo isiyojumuisha VAT. VAT ya kawaida ni asilimia 18: mnunuzi anayehitim"
+  },
+  {
+   "id": "q17_02655",
+   "answer": "VAT ya zuio (Sheria ya Fedha 2025, kuanzia 1 Julai 2025): kwa bidhaa ni asilimia 3 na kwa huduma ni asilimia 6, ya thamani ya mauzo isiyojumuisha VAT. VAT ya kawaida ni asilimia 18: mnunuzi anayehitim"
+  },
+  {
+   "id": "q17_02656",
+   "answer": "VAT ya zuio (Sheria ya Fedha 2025, kuanzia 1 Julai 2025): kwa bidhaa ni asilimia 3 na kwa huduma ni asilimia 6, ya thamani ya mauzo isiyojumuisha VAT. VAT ya kawaida ni asilimia 18: mnunuzi anayehitim"
+  },
+  {
+   "id": "q17_02657",
+   "answer": "VAT ya zuio (Sheria ya Fedha 2025, kuanzia 1 Julai 2025): kwa bidhaa ni asilimia 3 na kwa huduma ni asilimia 6, ya thamani ya mauzo isiyojumuisha VAT. VAT ya kawaida ni asilimia 18: mnunuzi anayehitim"
+  },
+  {
+   "id": "q17_02658",
+   "answer": "VAT ya zuio (Sheria ya Fedha 2025, kuanzia 1 Julai 2025): kwa bidhaa ni asilimia 3 na kwa huduma ni asilimia 6, ya thamani ya mauzo isiyojumuisha VAT. VAT ya kawaida ni asilimia 18: mnunuzi anayehitim"
+  },
+  {
+   "id": "q17_02659",
+   "answer": "VAT ya zuio (Sheria ya Fedha 2025, kuanzia 1 Julai 2025): kwa bidhaa ni asilimia 3 na kwa huduma ni asilimia 6, ya thamani ya mauzo isiyojumuisha VAT. VAT ya kawaida ni asilimia 18: mnunuzi anayehitim"
+  },
+  {
+   "id": "q17_02660",
+   "answer": "VAT ya zuio (Sheria ya Fedha 2025, kuanzia 1 Julai 2025): kwa bidhaa ni asilimia 3 na kwa huduma ni asilimia 6, ya thamani ya mauzo isiyojumuisha VAT. VAT ya kawaida ni asilimia 18: mnunuzi anayehitim"
+  },
+  {
+   "id": "q17_02661",
+   "answer": "VAT ya zuio (Sheria ya Fedha 2025, kuanzia 1 Julai 2025): kwa bidhaa ni asilimia 3 na kwa huduma ni asilimia 6, ya thamani ya mauzo isiyojumuisha VAT. VAT ya kawaida ni asilimia 18: mnunuzi anayehitim"
+  },
+  {
+   "id": "q17_02662",
+   "answer": "VAT ya zuio (Sheria ya Fedha 2025, kuanzia 1 Julai 2025): kwa bidhaa ni asilimia 3 na kwa huduma ni asilimia 6, ya thamani ya mauzo isiyojumuisha VAT. VAT ya kawaida ni asilimia 18: mnunuzi anayehitim"
+  },
+  {
+   "id": "q17_02663",
+   "answer": "VAT ya zuio (Sheria ya Fedha 2025, kuanzia 1 Julai 2025): kwa bidhaa ni asilimia 3 na kwa huduma ni asilimia 6, ya thamani ya mauzo isiyojumuisha VAT. VAT ya kawaida ni asilimia 18: mnunuzi anayehitim"
+  },
+  {
+   "id": "q17_02664",
+   "answer": "VAT ya zuio (Sheria ya Fedha 2025, kuanzia 1 Julai 2025): kwa bidhaa ni asilimia 3 na kwa huduma ni asilimia 6, ya thamani ya mauzo isiyojumuisha VAT. VAT ya kawaida ni asilimia 18: mnunuzi anayehitim"
+  },
+  {
+   "id": "q17_02927",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_02928",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04077",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_04078",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_04079",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_04080",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_04081",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_04082",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_04083",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_04084",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_04085",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_04086",
+   "answer": "Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuorodheshwa (sharti la asilimia 25 la hisa kwa umma ni la tangu 1 "
+  },
+  {
+   "id": "q17_04087",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_04088",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_04089",
+   "answer": "Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuorodheshwa (sharti la asilimia 25 la hisa kwa umma ni la tangu 1 "
+  },
+  {
+   "id": "q17_04090",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_04142",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04143",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04144",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04145",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04146",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04147",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04148",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04149",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04150",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04151",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04152",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04153",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04154",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_04914",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04915",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04916",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04917",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04918",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04919",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04920",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04921",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04922",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04923",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04924",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04925",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04926",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04927",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04928",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04949",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04950",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04951",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04952",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04953",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04954",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04955",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04956",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04957",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04958",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04959",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04960",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04961",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04962",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04966",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04967",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04968",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04969",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04970",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04971",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04972",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04973",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04974",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04975",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04976",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04977",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04978",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04979",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04983",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04984",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04985",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04986",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04987",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04988",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04989",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04990",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04991",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04992",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04993",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04994",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04995",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04996",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_05657",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05658",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05659",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05660",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05661",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05662",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05663",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05664",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05665",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05666",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05667",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05668",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05669",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05670",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_05705",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05706",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05707",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05708",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05709",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05710",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05711",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05712",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05713",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05714",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05715",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05716",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05717",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_05718",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_06750",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06751",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06752",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06753",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06754",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06755",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06756",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06757",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06758",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06759",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06760",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06761",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06762",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06763",
+   "answer": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; had"
+  },
+  {
+   "id": "q17_06767",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06768",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06769",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06770",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06771",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06772",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06773",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06774",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06775",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06776",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06777",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06778",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06779",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06780",
+   "answer": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayofanya biashara Tanzania ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili (jedwali la ada la BRELA, 5 Desemba 2"
+  },
+  {
+   "id": "q17_06784",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06785",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06786",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06787",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06788",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06789",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06790",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06791",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06792",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06793",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06794",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06795",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06796",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06797",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06798",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_06799",
+   "answer": "Kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti c"
+  },
+  {
+   "id": "q17_07379",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Ritani ya mwaka ya kampuni inawasilishwa BRELA kwa fomu Na. 128 kupitia mfumo wa"
+  },
+  {
+   "id": "q17_07381",
+   "answer": "Kampuni iliyohamisha au kuhamishiwa hisa inapaswa kumjulisha Msajili wa BRELA ndani ya siku 28 tangu tarehe ya uhamisho, ikiambatanisha nakala ya cheti cha kibali cha kodi (tax clearance). Ada ya uend"
+  },
+  {
+   "id": "q17_07382",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026). Mkurugenzi wa kampuni lazima awe na umri wa miaka 18 au z"
+  },
+  {
+   "id": "q17_07383",
+   "answer": "Mkurugenzi wa kampuni lazima awe na umri wa miaka 18 au zaidi wakati wa kuteuliwa (Sheria ya Kampuni). Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_07384",
+   "answer": "Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026). Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jed"
+  },
+  {
+   "id": "q17_07385",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026). Kampuni inatakiwa kuwa na wakurugenzi angalau wawili,"
+  },
+  {
+   "id": "q17_14513",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14514",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14515",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14516",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14517",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_14518",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_14519",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_14520",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_14521",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_14522",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_14523",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_14524",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_14657",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14658",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14660",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14665",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_14666",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_14668",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_14721",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14722",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14724",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14762",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14764",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14765",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14766",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14767",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14768",
+   "answer": "Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14769",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_14770",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_14771",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_14772",
+   "answer": "Ada ya uendeshaji wa jina la biashara ni TZS 5,000 kila mwaka; ada ya maombi ni TZS 15,000 (jedwali la ada la BRELA, 6 Desemba 2026)."
+  },
+  {
+   "id": "q17_14773",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14774",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14775",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14776",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14865",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_14866",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_14868",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15124",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026). Sina taarifa kuhusu ada ya kuwasilisha ritani."
+  },
+  {
+   "id": "q17_15125",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026). Sina taarifa kuhusu ada ya kuwasilisha ritani."
+  },
+  {
+   "id": "q17_15126",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026). Sina taarifa kuhusu ada ya kuwasilisha ritani."
+  },
+  {
+   "id": "q17_15127",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026). Sina taarifa kuhusu ada ya kuwasilisha ritani."
+  },
+  {
+   "id": "q17_15128",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026). Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA k"
+  },
+  {
+   "id": "q17_15129",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026). Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA k"
+  },
+  {
+   "id": "q17_15131",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026). Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA k"
+  },
+  {
+   "id": "q17_15155",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15156",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15157",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15158",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15159",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15160",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15162",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15167",
+   "answer": "Kodi ya mapato kwa awamu (provisional tax) hulipwa kwa awamu 4: mwishoni mwa mwezi wa 3, 6, 9 na 12 wa mwaka wa mapato. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya ili"
+  },
+  {
+   "id": "q17_15168",
+   "answer": "Kodi ya mapato kwa awamu (provisional tax) hulipwa kwa awamu 4: mwishoni mwa mwezi wa 3, 6, 9 na 12 wa mwaka wa mapato. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya ili"
+  },
+  {
+   "id": "q17_15170",
+   "answer": "Kodi ya mapato kwa awamu (provisional tax) hulipwa kwa awamu 4: mwishoni mwa mwezi wa 3, 6, 9 na 12 wa mwaka wa mapato. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya ili"
+  },
+  {
+   "id": "q17_15573",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_15574",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_15575",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_15576",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_15584",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15585",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15586",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15587",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15644",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_15645",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_15646",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_15647",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_15704",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15705",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15706",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15707",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15776",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15777",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15779",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15780",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15781",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15783",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15800",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15801",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15802",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15803",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15804",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15805",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15807",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_15864",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15865",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15866",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15867",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15916",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15917",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15918",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15919",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_15948",
+   "answer": "TIN inaombwa kwa TRA ndani ya siku 15 tangu mtu aanze ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi, akiwa na ushahidi wa utambulisho. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni z"
+  },
+  {
+   "id": "q17_15949",
+   "answer": "TIN inaombwa kwa TRA ndani ya siku 15 tangu mtu aanze ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi, akiwa na ushahidi wa utambulisho. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni z"
+  },
+  {
+   "id": "q17_15951",
+   "answer": "TIN inaombwa kwa TRA ndani ya siku 15 tangu mtu aanze ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi, akiwa na ushahidi wa utambulisho. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni z"
+  },
+  {
+   "id": "q17_15964",
+   "answer": "Rekodi za biashara zihifadhiwe kwa miaka 5 tangu tarehe husika, ndani ya Tanzania: kodi ya mapato ni mwisho wa mwaka wa mapato, VAT ni mwisho wa kipindi cha kodi. Muda ni mrefu zaidi ikiwa kuna pingam"
+  },
+  {
+   "id": "q17_15965",
+   "answer": "Rekodi za biashara zihifadhiwe kwa miaka 5 tangu tarehe husika, ndani ya Tanzania: kodi ya mapato ni mwisho wa mwaka wa mapato, VAT ni mwisho wa kipindi cha kodi. Muda ni mrefu zaidi ikiwa kuna pingam"
+  },
+  {
+   "id": "q17_15967",
+   "answer": "Rekodi za biashara zihifadhiwe kwa miaka 5 tangu tarehe husika, ndani ya Tanzania: kodi ya mapato ni mwisho wa mwaka wa mapato, VAT ni mwisho wa kipindi cha kodi. Muda ni mrefu zaidi ikiwa kuna pingam"
+  },
+  {
+   "id": "q17_15968",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Ritani ya mwaka ya kampuni inawasilishwa BRELA ndani ya siku 28 baada ya tarehe "
+  },
+  {
+   "id": "q17_15969",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Ritani ya mwaka ya kampuni inawasilishwa BRELA ndani ya siku 28 baada ya tarehe "
+  },
+  {
+   "id": "q17_15971",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Ritani ya mwaka ya kampuni inawasilishwa BRELA ndani ya siku 28 baada ya tarehe "
+  },
+  {
+   "id": "q17_16004",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16005",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16007",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16032",
+   "answer": "Kodi ya zuio ya gawio ni asilimia 5 kwa kampuni iliyoorodheshwa Soko la Hisa la Dar es Salaam, na kwa kampuni mkazi kwenda kampuni mkazi inayomiliki asilimia 25 au zaidi; kwa kampuni nyingine ni asili"
+  },
+  {
+   "id": "q17_16033",
+   "answer": "Kodi ya zuio ya gawio ni asilimia 5 kwa kampuni iliyoorodheshwa Soko la Hisa la Dar es Salaam, na kwa kampuni mkazi kwenda kampuni mkazi inayomiliki asilimia 25 au zaidi; kwa kampuni nyingine ni asili"
+  },
+  {
+   "id": "q17_16035",
+   "answer": "Kodi ya zuio ya gawio ni asilimia 5 kwa kampuni iliyoorodheshwa Soko la Hisa la Dar es Salaam, na kwa kampuni mkazi kwenda kampuni mkazi inayomiliki asilimia 25 au zaidi; kwa kampuni nyingine ni asili"
+  },
+  {
+   "id": "q17_16076",
+   "answer": "TIN inaombwa kwa TRA ndani ya siku 15 tangu mtu aanze ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi, akiwa na ushahidi wa utambulisho. Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA k"
+  },
+  {
+   "id": "q17_16077",
+   "answer": "TIN inaombwa kwa TRA ndani ya siku 15 tangu mtu aanze ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi, akiwa na ushahidi wa utambulisho. Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA k"
+  },
+  {
+   "id": "q17_16079",
+   "answer": "TIN inaombwa kwa TRA ndani ya siku 15 tangu mtu aanze ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi, akiwa na ushahidi wa utambulisho. Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA k"
+  },
+  {
+   "id": "q17_16120",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16121",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16123",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16136",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Rekodi za biashara zihifadhiwe kwa miaka 5 tangu tarehe husika, ndani ya Tanzani"
+  },
+  {
+   "id": "q17_16137",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Rekodi za biashara zihifadhiwe kwa miaka 5 tangu tarehe husika, ndani ya Tanzani"
+  },
+  {
+   "id": "q17_16139",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Rekodi za biashara zihifadhiwe kwa miaka 5 tangu tarehe husika, ndani ya Tanzani"
+  },
+  {
+   "id": "q17_16140",
+   "answer": "Ritani ya mwaka ya kampuni inawasilishwa BRELA ndani ya siku 28 baada ya tarehe ya ritani (maadhimisho ya kuanzishwa kwa kampuni, au ya ritani iliyotangulia); ukichelewa, kampuni na maafisa wake wanaw"
+  },
+  {
+   "id": "q17_16141",
+   "answer": "Ritani ya mwaka ya kampuni inawasilishwa BRELA ndani ya siku 28 baada ya tarehe ya ritani (maadhimisho ya kuanzishwa kwa kampuni, au ya ritani iliyotangulia); ukichelewa, kampuni na maafisa wake wanaw"
+  },
+  {
+   "id": "q17_16143",
+   "answer": "Ritani ya mwaka ya kampuni inawasilishwa BRELA ndani ya siku 28 baada ya tarehe ya ritani (maadhimisho ya kuanzishwa kwa kampuni, au ya ritani iliyotangulia); ukichelewa, kampuni na maafisa wake wanaw"
+  },
+  {
+   "id": "q17_16172",
+   "answer": "Kiwango cha kawaida cha VAT Tanzania Bara ni asilimia 18. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa um"
+  },
+  {
+   "id": "q17_16173",
+   "answer": "Kiwango cha kawaida cha VAT Tanzania Bara ni asilimia 18. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa um"
+  },
+  {
+   "id": "q17_16175",
+   "answer": "Kiwango cha kawaida cha VAT Tanzania Bara ni asilimia 18. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa um"
+  },
+  {
+   "id": "q17_16200",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16201",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16203",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16220",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16221",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16223",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16240",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). TIN inaombwa kwa TRA ndani ya siku 15 tangu mtu aanze ajira, biashara au uwekeza"
+  },
+  {
+   "id": "q17_16241",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). TIN inaombwa kwa TRA ndani ya siku 15 tangu mtu aanze ajira, biashara au uwekeza"
+  },
+  {
+   "id": "q17_16243",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). TIN inaombwa kwa TRA ndani ya siku 15 tangu mtu aanze ajira, biashara au uwekeza"
+  },
+  {
+   "id": "q17_16937",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16938",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16939",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_16940",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17301",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17302",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17303",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17304",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17365",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_17366",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_17367",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_17368",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_17445",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17446",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17447",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17495",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_17496",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_17497",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_17498",
+   "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_17515",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17516",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17517",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17518",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17541",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17542",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17543",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17544",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q17_17549",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_17550",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_17551",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_17552",
+   "answer": "Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04932",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04933",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04934",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04935",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04936",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04937",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04938",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04939",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04940",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04941",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04942",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04943",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04944",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_04945",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14509",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14510",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14511",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14512",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14652",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14757",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14758",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14759",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_14760",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026)."
+  },
+  {
+   "id": "q17_15116",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Sina taarifa kuhusu ada ya ritani ya mwaka."
+  },
+  {
+   "id": "q17_15117",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Sina taarifa kuhusu ada ya ritani ya mwaka."
+  },
+  {
+   "id": "q17_15118",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Sina taarifa kuhusu ada ya ritani ya mwaka."
+  },
+  {
+   "id": "q17_15119",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Sina taarifa kuhusu ada ya ritani ya mwaka."
+  },
+  {
+   "id": "q17_15120",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Des"
+  },
+  {
+   "id": "q17_15121",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Des"
+  },
+  {
+   "id": "q17_15123",
+   "answer": "Ada ya kubadilisha jina la kampuni ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000 (jedwali la ada la BRELA, 5 Des"
+  },
+  {
+   "id": "q17_16052",
+   "answer": "GN 487A ilianza kutumika tarehe 28 Julai 2025. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa a"
+  },
+  {
+   "id": "q17_16053",
+   "answer": "GN 487A ilianza kutumika tarehe 28 Julai 2025. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa a"
+  },
+  {
+   "id": "q17_16055",
+   "answer": "GN 487A ilianza kutumika tarehe 28 Julai 2025. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa a"
+  }
+ ],
+ "dataset_sha256": "0a1a1423f39bca259bf507ab49f526789263e26f56daa752f3a1922cae74bbde",
+ "capture_date_rows": 395
+}

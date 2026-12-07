@@ -1,13 +1,17 @@
 # -*- coding: utf-8 -*-
-"""THE TRAINING GATE (founder, 2026-12-06): TRAINING REFUSES while any row from a bank marked "awaiting founder" is in the dataset.
+"""THE TRAINING GATE, R50 AS CHANGED BY THE FOUNDER ON 2026-12-08 (docs/decisions/2026-12-08_r50_sample_gate.md). TRAINING REFUSES UNLESS BOTH LIMBS HOLD:
 
-    python scripts/qwen17/training_gate.py            # exit 0 = cleared, exit 1 = REFUSED (names what is awaited), exit 2 = could not evaluate
+    python scripts/qwen17/training_gate.py            # exit 0 = cleared, exit 1 = REFUSED (names what is missing), exit 2 = could not evaluate
 
-The founder's reading of the phrase banks moved to the END of the dataset campaign (one pack, in priority order: every SF row, then the naturalness samples per register, then anything else flagged for the founder). Banks
-with the advisor's approval enter the BUILD now, their rows carrying `awaiting_founder: true`; this gate is the hard stop BEFORE TRAINING, not before building. Two limbs, both must hold:
-  1. no row of datasets/qwen17/{train,valid}.jsonl carries `awaiting_founder: true`   (a row built before the founder's read must be REBUILT after it: a stale flag is refused, never ignored);
-  2. no bank that currently enters the build is awaiting a training review in approvals.json (so a dataset built without the flag cannot slip through).
-"Cannot evaluate" is exit 2, never a pass (R26: cannot evaluate is not passed). Run it from the training pre-flight (.claude/skills/training-preflight)."""
+  (a) THE ADVISOR'S AUTOMATED AUDIT PASSES OVER ALL ROWS OF THIS DATASET: datasets/qwen17/audit_report.json exists, its `dataset_sha256` equals the sha256 of the CURRENT train+valid bytes, and its
+      `failures` is 0. (An audit of an older dataset cannot clear a newer one; the audit runs in every build: scripts/qwen17/audit_dataset.py.)
+  (b) THE FOUNDER APPROVED A RANDOM 30-ROW SAMPLE DRAWN AFTER THE FINAL REBUILD: docs/founder_sample_30.json records the seed, the 30 row ids and the founder's verdict per row, and
+        - its `dataset_sha256` equals the current dataset's (a rebuild voids the sample),
+        - its ids are EXACTLY the draw recomputed here from that hash (`founder_sample.draw`): a hand-picked or stale list is refused,
+        - every verdict is "approve", recorded by "founder" with a date (a pending verdict, a reject, or anyone else's record is refused).
+
+This REPLACES the 2026-12-06 rule (no row flagged `awaiting_founder`, every awaiting bank read in full, 4,623 reads). The `awaiting_founder` flag is still written by the build as information; the gate no longer
+reads it. "Cannot evaluate" is exit 2, never a pass (R26). Run it from the training pre-flight (.claude/skills/training-preflight)."""
 import io
 import json
 import os
@@ -15,31 +19,55 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import phrase_banks as PB  # noqa: E402
+import audit_dataset as AD  # noqa: E402
+import founder_sample as FS  # noqa: E402
 
-REPO = PB.REPO
+REPO = AD.REPO
 
 
-def check(dataset_dir=None, files=("train.jsonl", "valid.jsonl")):
+def check(dataset_dir=None, sample_path=None):
     """-> (ok, report). Raises FileNotFoundError when a dataset file is missing (the caller turns that into exit 2)."""
-    d = dataset_dir or os.path.join(REPO, "datasets", "qwen17")
-    flagged, total, by_bank = 0, 0, {}
-    for fn in files:
-        p = os.path.join(d, fn)
-        if not os.path.exists(p):
-            raise FileNotFoundError(p)
-        with io.open(p, encoding="utf-8") as f:
-            for line in f:
-                if not line.strip():
-                    continue
-                total += 1
-                r = json.loads(line)
-                if r.get("awaiting_founder"):
-                    flagged += 1
-                    by_bank[r.get("bank_file", "?")] = by_bank.get(r.get("bank_file", "?"), 0) + 1
-    awaiting_banks = [(f, aw) for f, data, aw in PB.approved_banks() + PB.approved_answer_banks() if aw]
-    ok = flagged == 0 and not awaiting_banks
-    return ok, {"rows_checked": total, "rows_awaiting_founder": flagged, "rows_by_bank": by_bank, "banks_awaiting": awaiting_banks}
+    d = dataset_dir or AD.OUTDIR
+    sample_path = sample_path or FS.JSON_PATH
+    sha = AD.dataset_sha256(d)
+    problems = []
+    rep = {"dataset_sha256": sha}
+    # (a) the audit
+    ap = os.path.join(d, "audit_report.json")
+    if not os.path.exists(ap):
+        problems.append("audit: no audit_report.json (run scripts/qwen17/audit_dataset.py)")
+    else:
+        a = json.load(io.open(ap, encoding="utf-8"))
+        rep["audit_failures"] = a.get("failures")
+        if a.get("dataset_sha256") != sha:
+            problems.append("audit: the report is for a different dataset (rebuild or re-run the audit)")
+        elif a.get("failures") != 0:
+            problems.append(f"audit: {a.get('failures')} failure(s)")
+    # (b) the founder's sample
+    if not os.path.exists(sample_path):
+        problems.append("sample: no founder sample drawn (python scripts/qwen17/founder_sample.py draw)")
+    else:
+        s = json.load(io.open(sample_path, encoding="utf-8"))
+        picks = s.get("picks") or []
+        rep["sample_rows"] = len(picks)
+        if s.get("dataset_sha256") != sha:
+            problems.append("sample: drawn from a different dataset (a rebuild voids it: draw again)")
+        else:
+            rows = AD.load_rows(d)
+            want = [i for i, _ in FS.draw(rows, sha, s.get("n", FS.N))]
+            if [p.get("id") for p in picks] != want or len(want) != FS.N:
+                problems.append("sample: the ids are not the reproducible draw for this dataset's hash")
+            verdicts = [p.get("verdict") for p in picks]
+            pending = sum(1 for v in verdicts if v is None)
+            rejected = [p["id"] for p in picks if p.get("verdict") not in (None, "approve")]
+            if pending:
+                problems.append(f"sample: {pending} of {len(picks)} verdicts still awaiting the founder")
+            if rejected:
+                problems.append("sample: rejected by the founder: " + ", ".join(rejected))
+            if not pending and not rejected and (s.get("recorded_by") != "founder" or not s.get("recorded_date")):
+                problems.append("sample: the verdicts are not recorded as the founder's, with a date")
+    rep["problems"] = problems
+    return (not problems), rep
 
 
 def main(argv):
@@ -50,12 +78,11 @@ def main(argv):
         print(f"TRAINING GATE: COULD NOT EVALUATE ({type(e).__name__}: {e}). This is NOT a pass.")
         return 2
     if ok:
-        print(f"TRAINING GATE: CLEARED ({rep['rows_checked']} rows, none awaiting the founder).")
+        print(f"TRAINING GATE: CLEARED (audit clean over this dataset, founder sample of {rep['sample_rows']} approved; sha256 {rep['dataset_sha256'][:12]}).")
         return 0
-    print(f"TRAINING GATE: REFUSED. {rep['rows_awaiting_founder']} row(s) await the founder's recorded read: {rep['rows_by_bank']}")
-    for f, aw in rep["banks_awaiting"]:
-        print(f"  bank {f} is awaiting: {', '.join(aw)}")
-    print("Record the founder's read (docs/qwen17_phrase_banks/approvals.json, pinned to the bank's sha256), then REBUILD the dataset so the rows are no longer flagged.")
+    print("TRAINING GATE: REFUSED.")
+    for p in rep["problems"]:
+        print("  - " + p)
     return 1
 
 

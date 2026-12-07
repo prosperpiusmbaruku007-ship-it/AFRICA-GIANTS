@@ -434,10 +434,8 @@ CONCISE_BILINGUAL_FACTS = {
     # in the 183-row index (checked).
     'efd_receipt_per_transaction_no_minimum':
         'Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya '
-        'mashine (EFD) au inaruhusiwa kuandika kwa mkono? Lazima risiti ya mashine ya '
-        'EFD KWA KILA muamala, bila kujali kiasi kidogo kiasi gani -- hakuna kiwango '
-        'cha chini. Kuandika kwa mkono kunaruhusiwa TU kwa aliyeondolewa na taarifa '
-        'rasmi ya TRA.',
+        'mashine (EFD)? Anayetakiwa kutumia EFD anatoa risiti ya mashine KWA KILA muamala, '
+        'bila kujali kiasi kidogo kiasi gani -- hakuna kiwango cha chini cha muamala.',
 
     # NEW ask-aligned rendering 2026-09-03, closing the last unaddressed row of the
     # original nine displacement cases. vat_standard_rate had no CONCISE entry -- it fell
