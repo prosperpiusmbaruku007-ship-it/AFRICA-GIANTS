@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 100,
-    "declared": 48,
+    "files": 101,
+    "declared": 49,
     "undeclared": 52,
     "superseded": 3
   },
@@ -551,6 +551,15 @@
       "kind": "portal",
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
+      "superseded": false
+    },
+    "tra/the_tax_revenue_appeals_act_cap408_re2023.pdf": {
+      "sha256": "a4945f29a523a6690e5d96cdf1f873b7b5e1cbc925ab2bd3ee2839f714f6c39e",
+      "bytes": 595583,
+      "captured_local_mtime_utc": "2026-12-06T23:41:50Z",
+      "kind": "statute",
+      "edition": "R.E. 2023",
+      "edition_evidence": "page header on the text pages: 'THE TAX REVENUE APPEALS ACT [CAP. 408 R.E. 2023]'; cover 'CHAPTER 408 THE TAX REVENUE APPEALS ACT [PRINCIPAL LEGISLATION]'; every page carries the OAG copyright watermark '2025 Government of Tanzania'. Fetched from tra.go.tz (images/uploads/acts/The_Tax_Revenue_Appeals_Act.pdf) with curl on 2026-12-07 (HTTP 200, 595,583 bytes). The text layer is partly garbled by the watermark; pypdf extraction reads s.17 cleanly: s.17(2)(a) 'a notice of appeal is served upon the Commissioner General within thirty days following the date on which a notice of final determination ... is served on the appellant' and (b) 'the appeal is lodged with the Board within forty-five days following the date on which [the same notice] is served on the appellant'; s.17(3) the 15-day 'notice of intention to appeal' is for an appeal from the Board to the Tribunal. Finance Act 2026 ss.84-85 amend ss.8 and 23 only.",
       "superseded": false
     },
     "tra/tra_digital_service_tax_sw.html": {

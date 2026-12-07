@@ -7,16 +7,18 @@
   "date": "2026-12-07"
  },
  "S2a": {
-  "text": "Muda uliowekwa ni <muda kutoka kwenye taarifa>. Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho.",
-  "sha256": "3b68601473c3160c5ac80f5a2787c26f1f9bb5c744f5bbc3c027f3ef2d6cead7",
+  "text": "Muda uliowekwa ni <muda kutoka kwenye taarifa>. Linganisha tarehe yako na tarehe hiyo ya mwisho.",
+  "sha256": "317837a9fab20de033df42c993a965bbf0f65b5d2150e473f0af4f2b09ae4b69",
   "by": "founder",
-  "date": "2026-12-07"
+  "date": "2026-12-07",
+  "note": "closing line changed 2026-12-07 on the advisor's review (it is used for registration, reporting, TIN and notices, not only payments); founder re-approved the new wording; re-pinned"
  },
  "S2b": {
-  "text": "Muda uliowekwa ni <muda>. Sina taarifa ya adhabu ya jambo hili. Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho.",
-  "sha256": "bec4a7248b7d3080288b12372b53cfb41f4c0e0b3b751fa05c0447bdc31cf782",
+  "text": "Muda uliowekwa ni <muda>. Sina taarifa ya adhabu ya jambo hili. Linganisha tarehe yako na tarehe hiyo ya mwisho.",
+  "sha256": "7395fc159e8f196ac7e98f21ccdcde0de7b4e4c9e3026d9a32cb5d53fc6a0880",
   "by": "founder",
-  "date": "2026-12-07"
+  "date": "2026-12-07",
+  "note": "closing line changed 2026-12-07 on the advisor's review (it is used for registration, reporting, TIN and notices, not only payments); founder re-approved the new wording; re-pinned"
  },
  "S3": {
   "text": "Mimi ni Chike, msaidizi wa AI wa Africa Giants. Sijawasiliana na TRA wala taasisi nyingine kuhusu swali lako; ninajibu kwa taarifa za sheria nilizonazo.",

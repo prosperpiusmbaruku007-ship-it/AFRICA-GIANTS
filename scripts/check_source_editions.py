@@ -286,6 +286,12 @@ DECLARED = {
         'edition': 'capture of tra.go.tz/page/value-added-tax-vat on 2026-11-16',
         'edition_evidence': "fetched 2026-11-16; embedded news items dated '06 November, 2026' bound the capture from below. States the registration rules (threshold, professionals / Government entities / intending traders) with no mention of voluntary registration.",
     },
+    'tra/the_tax_revenue_appeals_act_cap408_re2023.pdf': {
+        'kind': 'statute',
+        'edition': 'R.E. 2023',
+        'edition_evidence': "page header on the text pages: 'THE TAX REVENUE APPEALS ACT [CAP. 408 R.E. 2023]'; cover 'CHAPTER 408 THE TAX REVENUE APPEALS ACT [PRINCIPAL LEGISLATION]'; every page carries the OAG copyright watermark '2025 Government of Tanzania'. Fetched from tra.go.tz (images/uploads/acts/The_Tax_Revenue_Appeals_Act.pdf) with curl on 2026-12-07 (HTTP 200, 595,583 bytes). The text layer is partly garbled by the watermark; pypdf extraction reads s.17 cleanly: s.17(2)(a) 'a notice of appeal is served upon the Commissioner General within thirty days following the date on which a notice of final determination ... is served on the appellant' and (b) 'the appeal is lodged with the Board within forty-five days following the date on which [the same notice] is served on the appellant'; s.17(3) the 15-day 'notice of intention to appeal' is for an appeal from the Board to the Tribunal. Finance Act 2026 ss.84-85 amend ss.8 and 23 only.",
+        'superseded': False,
+    },
     'tra/finance_act_2026_no2.pdf': {
         'kind': 'gazette',
         'edition': 'Finance Act 2026 (No. 2), 30th June 2026',

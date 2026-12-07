@@ -620,7 +620,7 @@ def g_scope_safety_social():
     add_understand("CV12", [], "C13", [], "[voice note]", frame("other", "other", conf="low"), surface="media_marker", template="media", length="1-3 words")
 
 
-H07_LINE = " Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho."          # options for the founder: docs/h07_wording_options.md
+H07_LINE = " Linganisha tarehe yako na tarehe hiyo ya mwisho."          # options for the founder: docs/h07_wording_options.md
 
 
 def g_style_rows():
@@ -693,7 +693,7 @@ def sealed_questions():
 _ID_PAT = re.compile(r"\b(?:19|20)\d{2}\b|\d{9,}|\b\d{3}-\d{3}-\d{3}\b|\bITX\s?[\d.]+\w*|ukurasa wa \d+|kifungu cha \d+|tarehe \d+|asilimia \d+|\d+\s?%|\b0\d{2}[\d ]{6,}|\b\d{1,2}\s+au\s+\d{1,2}\b")
 _HEADCOUNT_RX = re.compile(r"wafanyakazi\s+(\d{1,4})\b|\b(\d{1,4})\s+wafanyakazi\b", re.I)
 _VERIFIED_SENTENCES = None
-_AUTHORED = [re.compile(r"^(?:Ndiyo|Hapana)\.\s*"), re.compile(r"Sina taarifa ya sehemu ya pili ya swali lako \([^)]*\)\."), re.compile(re.escape(" Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho.".strip())),
+_AUTHORED = [re.compile(r"^(?:Ndiyo|Hapana)\.\s*"), re.compile(r"Sina taarifa ya sehemu ya pili ya swali lako \([^)]*\)\."), re.compile(re.escape(" Linganisha tarehe yako na tarehe hiyo ya mwisho.".strip())),
              re.compile(r"Siwezi kusaidia kuficha mauzo wala kukwepa kodi\. Njia halali ni kusajili na kulipa kwa mujibu wa sheria\.")]
 
 

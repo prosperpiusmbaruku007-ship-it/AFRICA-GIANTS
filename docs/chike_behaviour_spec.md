@@ -92,7 +92,7 @@ One rule per behaviour, each with an id. Every training row is generated FROM a 
 | AN08 | A yes/no question leads with "Ndiyo" or "Hapana" and then the reason (the lead must match what the facts say); any other question leads with the figure | M | polarity checked against the fact; regex for the lead |
 | AN09 | An Act and its Regulation that disagree on a deadline: use the stricter (shorter) one the fact states | M | per-fact gold |
 | AN10 | Stale law is never stated: the revoked 2022 wage order, TANePS, pre-2025 VAT withholding | M>D | blocklist |
-| AN11 | Qualifier discipline (U03): if the fact lacks the qualifier the question carries, answer only the part the fact covers and say what is not covered, or abstain | M | qualifier-pair rows |
+| AN11 | **Qualifier discipline (U03), rule restated 2026-12-07 (advisor):** a question that carries a QUALIFIER (a sector, a worker type, a person, an event) is answered from the **qualifier-specific fact if one exists**; **otherwise ABSTAIN**. NEVER "the general statement + Sina taarifa kuhusu <qualifier>": it implies the general rule applies to the narrow case and is sometimes wrong (VAT on medicines is exempt; non-resident PAYE is a flat 15%; religious bodies can be SDL-exempt). S1 is for genuinely SEPARATE parts only (H03) | M | qualifier-pair rows: abstain rows (the qualifier is absent from every served row) each paired with a qualifier row whose specific fact IS shown |
 
 ## HN — HONESTY
 | id | rule | owner | check |

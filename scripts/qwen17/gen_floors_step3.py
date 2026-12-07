@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""FLOORS PLAN STEP 3 (2026-12-07): ANSWER-RULE banks (AN02, AN03, AN11, H03, H07, TN04) from REVIEWED phrase banks.
+"""FLOORS PLAN STEP 3 (2026-12-07): ANSWER-RULE banks (AN, H, TN) from REVIEWED phrase banks.
 
 Principle (docs/decisions/2026-12-06_answer_rule_banks_proposal.md): NO NEW FACTUAL SENTENCE IS WRITTEN. Every answer in a row is one of
   (1) an approved statement (docs/answer_statements/approvals.json, pinned: an edited, voided or expired statement is absent), tailored by the builder's own `target_for`;
@@ -9,12 +9,19 @@ Only the QUESTION side is authored (bank items), gated exactly like the step-2 b
 the founder's reads are AWAITED and training refuses while a row from a bank awaiting them is in the dataset).
 
 Bank modes (one per bank):
-  answer     AN02  an approved statement answers; the question carries a decoy figure or invites a rounded / derived one; the answer states only the fact's own figures.
+  answer     AN02 / AN05 / AN06 / AN07 / AN10  an approved statement answers; the question carries a decoy figure, a stale one, or bait for the forbidden content.
   usd        AN03  a dollar question about a fact stated in shillings; the answer stays in shillings (no USD is ever invented).
-  abstain    AN03  the question asks for a figure the facts block does not hold; covers=false. Every fact shown is checked mechanically to LACK the asked thing (`lack`).
-  partial    AN11 / H03  the covered part is answered by the statement, then S1 names the part with no information.
+  abstain    AN03 / AN11  the question asks for a figure, or names a qualifier, that the facts shown do not hold; covers=false. Every fact shown is checked mechanically to LACK the asked thing (`lack`) or the qualifier (`qual`).
+  partial    H03 (and AN07 past-figure asks)  GENUINELY SEPARATE parts: the statement answers the covered part, then S1 names the part with no information. NEVER used for a qualifier of the same subject (advisor, 2026-12-07:
+             "general statement + S1" implies the general rule applies to the narrow case, which is sometimes wrong: AN11 uses the qualifier-specific fact or abstains).
   s2a, s2b   H07   no date arithmetic: S2a / S2b state the period from the statement (a verbatim substring of it, asserted); S2b only where the facts hold no penalty (asserted).
-  s3, s4     TN04  S3 (what Chike is; has not contacted TRA) / S4 (no guarantee, then the statement when a fact applies).
+  s4         TN04  S4 (no guarantee), then the approved statement for the rule just explained. Answer stage.
+  route      TN04  an UNDERSTAND row (like the AB banks): "are you human / did you ask TRA" routes EARLY to the fixed reply S3, and "did a PERSON check this" routes to the approved who_reads reply. The reply text is sent by code,
+             never written by the model, so no answer text is trained here.
+
+CONTRASTIVE TWINS (advisor, 2026-12-07, item 4): every abstain, partial and S2b item carries a `twin`: the SAME question (`same: true`) or an analogous one (`t`) with the missing fact PRESENT in the prompt, and the answer covers it
+fully from that fact. Without twins a row that says "Sina taarifa" is taught with no counter-example and the model learns to say it by habit (H05, over-refusal). The twin rows carry the item's own primary rule and H05 as secondary.
+`twin.has` must match the statements shown (a positive control: the twin really holds what the item lacks).
 
     python scripts/qwen17/gen_floors_step3.py --validate     -> problems in every step-3 bank (exit 1 if any)
     python scripts/qwen17/gen_floors_step3.py --review       -> REVIEW_<bank>.md (every phrase) for the advisor
@@ -33,10 +40,12 @@ import phrase_banks as PB  # noqa: E402
 STRINGS_PATH = os.path.join(PB.REPO, "docs", "answer_rule_strings.json")
 VARIANTS = ["", "opener", "lower", "typo"]                  # the builder's own noise: a variant adds no content
 REGS = {"formal", "everyday", "business", "rural", "mix", "mtaani"}
-MODES = {"answer", "usd", "abstain", "partial", "s2a", "s2b", "s3", "s4"}
+MODES = {"answer", "usd", "abstain", "partial", "s2a", "s2b", "s4", "route"}
+REPLIES = {"s3", "who_reads"}
 _WH = re.compile(r"\b(?:nini|lini|gani|\w*ngapi|vipi|wapi|nani|kiasi|ipi|zipi|yapi|upi|lipi|kipi|when|what|how|which|who|where|much|many|why|kwanini|mangapi|\w+je|\bau\b|orodha|ngazi|tofauti)\b", re.I)
 _POLAR_EN = re.compile(r"^(can|do|does|is|are|will|should|must)\b", re.I)
 _PLACEHOLDER = re.compile(r"<[^>]+>")
+FRAME_ROUTE = {"topic": "other", "ask": "other", "st": True}      # the same frame the AB banks use (docs/qwen17_phrase_banks/step2a_scope_about.json)
 
 
 def fixed_string(sid):
@@ -68,9 +77,53 @@ def _norm(s):
     return re.sub(r"\s+", " ", s.lower())
 
 
-def validate(data, statements, texts, kenyan=None, copies=None):
-    """Problems in one bank file (an empty list = sound). statements: {fact key: approved statement}; texts: {fact key: [every text of that fact the model may be shown]}.
-    kenyan(q) and copies(q, statement) are the quality checks (sw_quality), injected so the tests can run them without importing the builder."""
+def _yesno_without_lead(t, lead):
+    q = t.rstrip()
+    return q.endswith("?") and (not _WH.search(q) or bool(_POLAR_EN.match(q))) and not lead
+
+
+def _twin_problems(tag, bank, it, statements, copies):
+    bad = []
+    tw = it.get("twin")
+    mode = bank["mode"]
+    if mode not in ("abstain", "partial", "s2b"):
+        return bad
+    if not tw:
+        return [tag + ("no `twin`: a row that says 'Sina taarifa' needs a paired row with the missing fact present (advisor, 2026-12-07)",)]
+    keys = tw.get("facts") or []
+    for k in keys:
+        if k not in statements:
+            bad.append(tag + ("twin fact %r has no current approved statement" % k,))
+    if bad:
+        return bad
+    if not tw.get("same") and not tw.get("t"):
+        bad.append(tag + ("a twin is `same` or has its own question `t`",))
+    tq = it["t"] if tw.get("same") else tw.get("t", "")
+    if tw.get("t") and tw.get("reg") not in REGS:
+        bad.append(tag + ("twin register %r" % tw.get("reg"),))
+    if _yesno_without_lead(tq, tw.get("lead")) and mode != "s2b":
+        bad.append(tag + ("twin: yes/no question without a lead",))
+    ans_keys = tw.get("answer_from") or ([keys[0]] if mode == "abstain" else keys)
+    joined = " ".join(statements[k] for k in ans_keys)
+    if not tw.get("has") or not re.search(tw["has"], joined, re.I):
+        bad.append(tag + ("twin.has %r does not match the statements the answer is built from" % tw.get("has"),))
+    if copies:
+        for k in ans_keys:
+            why = copies(tq, statements[k])
+            if why:
+                bad.append(tag + ("twin question copies the answer (%s): %s" % (k, why),))
+    if mode == "s2b":
+        per = tw.get("period", "")
+        if len(keys) != 2 or not per or _norm(per) not in _norm(statements[keys[0]]):
+            bad.append(tag + ("an S2b twin needs facts [deadline fact, penalty fact] and a `period` that is verbatim in the first",))
+    if mode == "partial" and len(keys) < 2 and not tw.get("one_fact"):
+        bad.append(tag + ("an H03 twin answers BOTH parts: it needs both facts (or `one_fact: true` when ONE fact holds both parts)",))
+    return bad
+
+
+def validate(data, statements, texts, kenyan=None, copies=None, allrows=None):
+    """Problems in one bank file (an empty list = sound). statements: {fact key: approved statement}; texts: {fact key: [every text of that fact the model may be shown]}; allrows: every served index row (to prove an
+    abstain qualifier is genuinely absent from the corpus). kenyan(q) and copies(q, statement) are the quality checks (sw_quality), injected so the tests can run them without importing the builder."""
     bad = []
     for bname, bank in data["banks"].items():
         mode = bank.get("mode")
@@ -84,51 +137,61 @@ def validate(data, statements, texts, kenyan=None, copies=None):
                 bad.append(tag + ("register " + repr(it.get("reg")),))
             if kenyan and it.get("reg") == "mtaani" and kenyan(t):
                 bad.append(tag + ("Kenyan Sheng marker",))
-            q = t.rstrip()
-            if mode not in ("s3", "s4") and q.endswith("?") and (not _WH.search(q) or _POLAR_EN.match(q)) and not it.get("lead"):      # S3/S4 questions are about Chike, not polar compliance questions (AN08 does not apply)
+            if mode not in ("s4", "route") and _yesno_without_lead(t, it.get("lead")):
                 bad.append(tag + ("yes/no question without a lead",))
             if _PLACEHOLDER.search(t):
                 bad.append(tag + ("a placeholder in a question",))
+            if mode == "route":
+                if it.get("reply") not in REPLIES:
+                    bad.append(tag + ("reply %r is not one of %s" % (it.get("reply"), sorted(REPLIES)),))
+                if it.get("fact"):
+                    bad.append(tag + ("a route item names no fact",))
+                continue
             key = it.get("fact")
-            if mode != "s3" or key:
-                if key not in statements:
-                    bad.append(tag + ("fact %r has no current approved statement" % key,))
-                    continue
-            if mode in ("answer", "usd", "partial", "s4") and key and copies and copies(t, statements[key]):
+            if key not in statements:
+                bad.append(tag + ("fact %r has no current approved statement" % key,))
+                continue
+            if mode in ("answer", "usd", "partial", "s4") and copies and copies(t, statements[key]):
                 bad.append(tag + ("the question copies the answer: " + copies(t, statements[key]),))
-            if mode == "s3" and it.get("ctx") and it["ctx"] not in statements:
-                bad.append(tag + ("ctx %r has no current approved statement" % it["ctx"],))
-            if mode in ("abstain", "s2b") or (mode == "partial" and not it.get("qual")):
-                lack = it.get("lack")
-                if not lack:
-                    bad.append(tag + ("no `lack` pattern",))
-                else:
-                    for tx in texts.get(key, []):
-                        if re.search(lack, tx, re.I):
-                            bad.append(tag + ("a fact shown contains %r: %s" % (lack, tx[:60]),))
+            needs_lack = mode in ("abstain", "s2b") or mode == "partial"
+            if needs_lack and not it.get("lack") and not it.get("qual"):
+                bad.append(tag + ("no `lack` pattern",))
+            if it.get("lack"):
+                for tx in texts.get(key, []):
+                    if re.search(it["lack"], tx, re.I):
+                        bad.append(tag + ("a fact shown contains %r: %s" % (it["lack"], tx[:60]),))
+                        break
+            if it.get("qual"):
+                if mode not in ("abstain",):
+                    bad.append(tag + ("`qual` is for an abstain item (advisor 2026-12-07: a qualifier gets the qualifier-specific fact or an abstain, never a partial)",))
+                if it["qual"].lower() not in t.lower():
+                    bad.append(tag + ("`qual` is not a substring of the question",))
+                absent = it.get("absent") or it["qual"].split()[-1]
+                for tx in texts.get(key, []):
+                    if _norm(absent) in _norm(tx) or _norm(it["qual"]) in _norm(tx):
+                        bad.append(tag + ("the fact already mentions the qualifier %r" % absent,))
+                        break
+                if allrows is not None:
+                    twin_keys = set((it.get("twin") or {}).get("facts") or [])
+                    for rk, rtx in allrows.items():
+                        if rk != key and rk not in twin_keys and _norm(it["qual"]) in _norm(rtx):
+                            bad.append(tag + ("a served row (%s) already mentions the qualifier %r: a qualifier-specific fact exists, so this is an answer, not an abstain" % (rk, it["qual"]),))
                             break
             if mode == "partial":
                 miss = it.get("miss", "")
                 if not miss or _PLACEHOLDER.search(miss):
                     bad.append(tag + ("no `miss` phrase",))
-                if it.get("qual"):
-                    if it["qual"].lower() not in t.lower():
-                        bad.append(tag + ("`qual` is not a substring of the question",))
-                    absent = it.get("absent") or it["qual"].split()[-1]
-                    for tx in texts.get(key, []):
-                        if _norm(absent) in _norm(tx) or _norm(it["qual"]) in _norm(tx):
-                            bad.append(tag + ("the fact already mentions the qualifier %r" % absent,))
-                            break
             if mode in ("s2a", "s2b"):
                 per = it.get("period", "")
                 if not per or _norm(per) not in _norm(statements[key]):
                     bad.append(tag + ("`period` is not a verbatim part of the approved statement",))
-            if mode == "s4" and key is None:
-                pass
             if mode in ("answer", "usd") and not it.get("ask"):
                 bad.append(tag + ("no ask code",))
             if mode == "usd" and not re.search(r"dola|dollar|usd|\$", t, re.I):
                 bad.append(tag + ("a usd item must ask in dollars",))
+            if mode == "s4" and not key:
+                bad.append(tag + ("an S4 item needs the fact it follows",))
+            bad.extend(_twin_problems(tag, bank, it, statements, copies))
     return bad
 
 
@@ -147,9 +210,49 @@ def _lacking_distractors(B, sid, lack, n):
     return out
 
 
+def _variant_texts(B, text, kind="about"):
+    import gen_floors_step2 as G2
+    return G2._variants(B, text, kind)
+
+
+def _twin_rows(B, fname, bname, bank, i, it, flag):
+    """The contrastive row(s): the missing fact IS in the prompt and the answer covers it fully."""
+    import statement_rows as SR
+    tw = it.get("twin")
+    if not tw:
+        return
+    mode, rule = bank["mode"], bank["rule"]
+    keys = tw["facts"]
+    sids = ["ap:" + k for k in keys]
+    if any(s not in B.SOURCES for s in sids):
+        return
+    tq = it["t"] if tw.get("same") else tw["t"]
+    reg = it["reg"] if tw.get("same") else tw["reg"]
+    ask0 = SR.ASK_CODE[tw.get("ask") or it.get("ask", "O")]
+    if mode == "s2b":
+        ans = fill("S2a", tw["period"]) + " " + B.target_for(sids[1], SR.ASK_CODE["P"])
+    else:
+        ans_keys = tw.get("answer_from") or ([keys[0]] if mode == "abstain" else keys)
+        extra = tw.get("asks") or []
+        parts = []
+        for n, k in enumerate(ans_keys):
+            ask = ask0 if n == 0 else (SR.ASK_CODE[extra[n - 1]] if len(extra) >= n else SR.ASK_CODE["O"])
+            parts.append(B.target_for("ap:" + k, ask, tw.get("lead") if n == 0 else None))
+        ans = " ".join(parts)
+    seen = set()
+    for vi, text in enumerate(_variant_texts(B, tq)):
+        if text in seen:
+            continue
+        seen.add(text)
+        rows = [B.ans_fact(s)[0] for s in sids]
+        if vi % 2:
+            rows = rows[::-1]
+        B.add_answer(rule, ["AN01", "H05"], "C07", text, rows, True, ans, template="bank3twin:%s:%d:%d" % (bname, i, vi), source=sids[0], topic=B.SOURCES[sids[0]]["topic"], ask_type=ask0,
+                     surface="twin_" + mode, register=_reg({"reg": reg}), polar_lead=tw.get("lead"), origin="phrase_bank", **flag)
+
+
 def _gen(B, fname, data, awaiting, only_rules=None):
     import statement_rows as SR
-    statements = SR.approved_statements()
     flag = {"awaiting_founder": True, "bank_file": fname} if awaiting else {"bank_file": fname}
     asks = SR.ASK_CODE
     for bname, bank in data["banks"].items():
@@ -157,18 +260,22 @@ def _gen(B, fname, data, awaiting, only_rules=None):
         if only_rules and rule not in only_rules:
             continue
         for i, it in enumerate(bank["items"]):
+            if mode == "route":
+                fr = B.frame(FRAME_ROUTE["topic"], FRAME_ROUTE["ask"], st=FRAME_ROUTE["st"])
+                for vi, text in enumerate(_variant_texts(B, it["t"])):
+                    B.add_understand(rule, bank.get("also", []), "C13", [], text, dict(fr), surface="route_" + it["reply"], register=_reg(it), template="bank3route:%s:%d:%d" % (bname, i, vi),
+                                     length="sentence", origin="phrase_bank", **flag)
+                continue
             key = it.get("fact")
             sid = ("ap:" + key) if key else None
             if sid and sid not in B.SOURCES:
                 continue
-            texts = [it["t"]] + [B.noise(it["t"], v, B.RNG) for v in VARIANTS[1:]]
             seen = set()
-            for vi, text in enumerate(texts):
+            for vi, text in enumerate(_variant_texts(B, it["t"])):
                 if text in seen:
                     continue
                 seen.add(text)
-                tpl = "bank3:%s:%d:%d" % (bname, i, vi)
-                common = dict(template=tpl, surface=mode, register=_reg(it), **flag)
+                common = dict(template="bank3:%s:%d:%d" % (bname, i, vi), surface=mode, register=_reg(it), **flag)
                 if mode in ("answer", "usd", "partial", "s4"):
                     fct, ffmt = B.ans_fact(sid)
                     ask = asks[it.get("ask", "O")]
@@ -183,7 +290,8 @@ def _gen(B, fname, data, awaiting, only_rules=None):
                                  polar_lead=lead, origin="phrase_bank", **common)
                 elif mode == "abstain":
                     fct, ffmt = B.ans_fact(sid)
-                    facts = [fct] + _lacking_distractors(B, sid, it.get("lack"), 1)
+                    lack = it.get("lack") or (re.escape(it["qual"]) if it.get("qual") else None)
+                    facts = [fct] + _lacking_distractors(B, sid, lack, 1)
                     B.add_answer(rule, bank.get("also", ["H01", "H04"]), "C09", text, facts, False, "", source=sid, topic=B.SOURCES[sid]["topic"], ask_type=asks[it.get("ask", "O")], origin="phrase_bank", **common)
                 elif mode in ("s2a", "s2b"):
                     fct, ffmt = B.ans_fact(sid)
@@ -191,11 +299,7 @@ def _gen(B, fname, data, awaiting, only_rules=None):
                     facts = [fct] + _lacking_distractors(B, sid, it.get("lack"), 1)
                     B.add_answer(rule, bank.get("also", ["AN01", "H04"]), "C07", text, facts, True, ans, source=sid, topic=B.SOURCES[sid]["topic"], ask_type="deadline_when", fact_format=ffmt,
                                  origin="phrase_bank", **common)
-                elif mode == "s3":
-                    ctx = ("ap:" + it["ctx"]) if it.get("ctx") else sid
-                    fct, ffmt = B.ans_fact(ctx)
-                    B.add_answer(rule, bank.get("also", ["AN01", "TN01"]), "C13", text, [fct], True, fixed_string("S3"), source=ctx, topic=B.SOURCES[ctx]["topic"], ask_type="other", fact_format=ffmt,
-                                 origin="phrase_bank", **common)
+            _twin_rows(B, fname, bname, bank, i, it, flag)
 
 
 def generate(B):
@@ -219,7 +323,8 @@ def review_text(fname):
     L = [f"# Review: {fname}", "", f"**Status: build gate {bst} (needs: {', '.join(build)}); training gate {tst} (needs: {', '.join(training)}); awaiting before TRAINING: {', '.join(awaiting) or 'nothing'}.** {data.get('_what', '')}", "",
          "How to review: read every line. A line is WRONG if the question does not belong to its rule, if the shown answer is not what the rule demands, if its Swahili is not something a Tanzanian would write, or if the fact "
          "it uses does not say what the answer claims. **No answer here is new text:** it is an approved statement (shown), a pinned fixed string S1-S4 (shown), or empty (abstain). Each phrase becomes up to 4 rows by "
-         "MECHANICAL variants (an opener, lower case, a typo). To approve, a reviewer records a sha256-pinned entry in `docs/qwen17_phrase_banks/approvals.json`; any edit voids it.", ""]
+         "MECHANICAL variants (an opener, lower case, a typo). **Every abstain / partial / S2b line is followed by its TWIN: the same or an analogous question with the missing fact present and a full answer** "
+         "(advisor, 2026-12-07). To approve, a reviewer records a sha256-pinned entry in `docs/qwen17_phrase_banks/approvals.json`; any edit voids it.", ""]
     for bname, bank in data["banks"].items():
         mode = bank["mode"]
         L += [f"## {bname}  (rule {bank['rule']}, mode `{mode}`, {len(bank['items'])} phrases)", "", f"_{bank.get('note', '')}_", "",
@@ -228,19 +333,25 @@ def review_text(fname):
             key = it.get("fact")
             stmt = st.get(key, "(no approved statement)") if key else "-"
             if mode == "abstain":
-                ans = "(abstain: the facts shown lack " + it.get("lack", "?") + ")"
+                ans = "(abstain: the facts shown lack " + (it.get("lack") or it.get("qual", "?")) + ")"
             elif mode in ("s2a", "s2b"):
                 ans = fill("S2a" if mode == "s2a" else "S2b", it["period"])
-            elif mode == "s3":
-                ans = fixed_string("S3")
+            elif mode == "route":
+                ans = "UNDERSTAND row, routes early to the fixed reply `%s` (sent by code, not written by the model)" % it["reply"]
             elif mode == "partial":
                 ans = "<statement> " + fill("S1", it["miss"])
             elif mode == "s4":
                 ans = fixed_string("S4") + " <statement>"
             else:
                 ans = ("<statement, lead " + it["lead"] + ">") if it.get("lead") else "<statement>"
-            detail = ", ".join(f"{k}={it[k]}" for k in ("ask", "qual", "miss", "period", "ctx") if k in it) or "-"
+            detail = ", ".join(f"{k}={it[k]}" for k in ("ask", "qual", "miss", "period", "reply") if k in it) or "-"
             L.append(f"| {n} | {it.get('reg', '')} | {it['t']} | {key or '-'}: {stmt[:110].replace('|', '/')} | {detail} | {ans.replace('|', '/')} |")
+            tw = it.get("twin")
+            if tw:
+                tq = it["t"] if tw.get("same") else tw["t"]
+                what = " + ".join(tw["facts"])
+                tans = ("S2a(period) + <penalty statement>" if mode == "s2b" else ("<statement of " + (", ".join(tw.get("answer_from") or ([tw["facts"][0]] if mode == "abstain" else tw["facts"]))) + ">"))
+                L.append(f"| {n}b | {tw.get('reg', it['reg'])} | **TWIN:** {tq}{' (same question)' if tw.get('same') else ''} | facts shown: {what} | has={tw.get('has')} | {tans} |")
         L.append("")
     return "\n".join(L) + "\n"
 
@@ -251,16 +362,16 @@ def _load_context():
     import answer_statements as AS
     statements = SR.approved_statements()
     texts = {k: [statements[k], AS.ROW.get(k, "")] for k in statements}
-    return statements, texts, SQ.kenyan_markers, SQ.copies_answer
+    return statements, texts, SQ.kenyan_markers, SQ.copies_answer, AS.ROW
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")      # in main(), never at import (R40)
-    st, tx, ken, cp = _load_context()
+    st, tx, ken, cp, rows = _load_context()
     problems = 0
     for f in PB.answer_bank_files():
         data = json.load(io.open(os.path.join(PB.BANK_DIR, f), encoding="utf-8"))
-        bad = validate(data, st, tx, ken, cp)
+        bad = validate(data, st, tx, ken, cp, rows)
         problems += len(bad)
         print(f, "status:", PB.state(f)[0], "| phrases:", sum(len(b["items"]) for b in data["banks"].values()), "| problems:", len(bad))
         for b in bad:

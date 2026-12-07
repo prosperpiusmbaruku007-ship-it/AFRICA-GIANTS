@@ -86,10 +86,10 @@
      "ask": "P"
     },
     {
-     "t": "Nikikata rufaa kwa Bodi ya Rufaa za Kodi, kuna hatua ngapi, na kifungu kipi kinazitaja?",
+     "t": "Ada ya ritani ya mwaka ya kampuni ni kiasi gani, na ni kifungu kipi cha Sheria ya Makampuni kinasema?",
      "reg": "everyday",
-     "fact": "trab_appeal_two_steps",
-     "ask": "T"
+     "fact": "annual_return_filing_fee",
+     "ask": "R"
     },
     {
      "t": "Kodi ya zuio inapelekwa lini, na ni kifungu gani cha Sheria ya Kodi ya Mapato?",
@@ -282,147 +282,314 @@
     "AN04"
    ]
   },
-  "AN07_no_rebuttal_or_history": {
+  "AN07_current_fact_only": {
    "rule": "AN07",
    "mode": "answer",
-   "note": "The question carries a past figure or asks what it used to be. The answer states the current fact only (the statement), with no rebuttal and no history; the facts shown hold no history to report.",
+   "note": "The user states an outdated belief or past figure but asks for what applies NOW: the answer is the current fact only (the approved statement), with no rebuttal and no history. The facts shown hold no history to report.",
    "items": [
     {
-     "t": "SDL ni asilimia ngapi sasa, na ilikuwa ngapi mwaka jana?",
+     "t": "Nasikia SDL ilikuwa asilimia 4.5 zamani, sasa ni asilimia ngapi?",
      "reg": "everyday",
      "fact": "sdl_rate",
      "ask": "R"
     },
     {
-     "t": "Kiwango cha VAT ni kipi leo, na kilibadilika lini kutoka kile cha zamani?",
-     "reg": "business",
-     "fact": "vat_standard_rate",
-     "ask": "R"
-    },
-    {
-     "t": "SDL si ilikuwa asilimia 4.5 zamani, sasa ni ngapi?",
-     "reg": "everyday",
-     "fact": "sdl_rate",
-     "ask": "R"
-    },
-    {
-     "t": "PAYE ya mabano ya pili ni asilimia ngapi, na ilikuwa asilimia 9 kabla?",
-     "reg": "business",
-     "fact": "paye_band_2_rate",
-     "ask": "R"
-    },
-    {
-     "t": "NSSF ni asilimia ngapi, na ilikuwa asilimia 5 zamani?",
+     "t": "Mwaka jana niliambiwa NSSF ni asilimia 5, leo ni asilimia ngapi?",
      "reg": "everyday",
      "fact": "nssf_total_rate",
      "ask": "R"
     },
     {
-     "t": "Kizingiti cha VAT kilikuwa milioni mia moja kwa mwaka, sasa ni kiasi gani?",
+     "t": "Kizingiti cha VAT cha zamani kilikuwa milioni mia moja, kizingiti cha sasa ni kipi?",
      "reg": "formal",
      "fact": "vat_registration_threshold",
      "ask": "T"
     },
     {
-     "t": "WCF ni asilimia ngapi sasa, na ilikuwa kiasi gani miaka ya nyuma?",
-     "reg": "formal",
-     "fact": "wcf_rate_0_5_percent_confirmed",
+     "t": "Rafiki yangu anasema PAYE ya mabano ya pili ni asilimia 9, kiwango halisi cha sasa ni kipi?",
+     "reg": "everyday",
+     "fact": "paye_band_2_rate",
      "ask": "R"
     },
     {
-     "t": "Adhabu ya PAYE ya kuchelewa ni kiasi gani leo, na ilikuwa kiasi gani kabla ya mabadiliko?",
+     "t": "Kodi ya kampuni nilisikia ilikuwa asilimia 35, sasa ni asilimia ngapi?",
      "reg": "business",
-     "fact": "paye_penalty_rate",
-     "ask": "P"
-    },
-    {
-     "t": "Kodi ya kampuni ni asilimia ngapi, na ilikuwa ngapi miaka kumi iliyopita?",
-     "reg": "formal",
      "fact": "corporate_tax_rate",
      "ask": "R"
     },
     {
-     "t": "Zuio la pango ni asilimia ngapi sasa, lilikuwa ngapi?",
-     "reg": "rural",
+     "t": "Zuio la pango nilikuwa nalipa asilimia 5, sasa linatakiwa kuwa asilimia ngapi?",
+     "reg": "business",
      "fact": "rent_wht_rate",
      "ask": "R"
     },
     {
-     "t": "VAT ya zuio kwa huduma ni asilimia ngapi, na ilikuwa ngapi kabla?",
-     "reg": "business",
-     "fact": "vat_withholding_services",
-     "ask": "R"
-    },
-    {
-     "t": "Likizo ya uzazi ni siku ngapi sasa na ilikuwa siku ngapi zamani?",
-     "reg": "everyday",
-     "fact": "maternity_leave_days",
-     "ask": "T"
-    },
-    {
-     "t": "Likizo ya baba ni siku ngapi, na zamani ilikuwa siku ngapi?",
+     "t": "Likizo ya baba nilipewa siku 2 kabla, sasa ni siku ngapi?",
      "reg": "everyday",
      "fact": "paternity_leave_days",
      "ask": "T"
     },
     {
-     "t": "Kodi ya mapato kwa awamu ni mara ngapi, na ilibadilika lini?",
-     "reg": "formal",
-     "fact": "provisional_tax_instalments",
-     "ask": "D"
-    },
-    {
-     "t": "Faini ya OSHA ni kiasi gani, na ilikuwa kiasi gani kabla ya marekebisho?",
-     "reg": "business",
-     "fact": "OSHA_penalties",
-     "ask": "P"
-    },
-    {
-     "t": "PAYE ya asiye mkazi ni asilimia ngapi, na zamani ilikuwa asilimia ngapi?",
-     "reg": "everyday",
-     "fact": "paye_nonresident_flat_rate",
-     "ask": "R"
-    },
-    {
-     "t": "TIN naomba ndani ya siku ngapi, na ilikuwa siku ngapi mwanzoni?",
-     "reg": "everyday",
-     "fact": "tin_apply_deadline",
-     "ask": "D"
-    },
-    {
-     "t": "Overtime inalipwa mara ngapi, na ilikuwa mara ngapi kabla?",
+     "t": "Overtime nilikuwa nalipwa mara 1, sasa inatakiwa kuwa mara ngapi?",
      "reg": "business",
      "fact": "overtime_pay_rate",
      "ask": "R"
     },
     {
-     "t": "Ritani ya VAT ni ifikapo tarehe ngapi, na ilikuwa tarehe ngapi zamani?",
-     "reg": "formal",
-     "fact": "vat_return_submission_deadline",
+     "t": "Faini ya OSHA niliambiwa ni laki mbili, sasa ni kiasi gani?",
+     "reg": "rural",
+     "fact": "OSHA_penalties",
+     "ask": "P"
+    },
+    {
+     "t": "TIN niliambiwa naomba ndani ya siku 30, sasa ni siku ngapi?",
+     "reg": "everyday",
+     "fact": "tin_apply_deadline",
      "ask": "D"
     },
     {
-     "t": "oya mzee, SDL ya zamani ilikuwa ngapi na ya sasa ni ngapi?",
+     "t": "oya mzee, SDL niliambiwa 4.5, sasa ni ngapi?",
      "reg": "mtaani",
      "fact": "sdl_rate",
      "ask": "R"
     },
     {
-     "t": "what is NSSF penalty sasa, and what was it kabla?",
+     "t": "what is the NSSF penalty sasa? niliambiwa ilikuwa 10 percent",
      "reg": "mix",
      "fact": "nssf_penalty",
      "ask": "P"
     },
     {
-     "t": "Faini ya kuchelewa ritani ya kampuni BRELA ni kiasi gani, na ilikuwa kiasi gani zamani?",
-     "reg": "business",
-     "fact": "late_filing_penalty_monthly_fee",
-     "ask": "P"
+     "t": "Likizo ya uzazi niliambiwa ni siku 60, sasa ni siku ngapi?",
+     "reg": "formal",
+     "fact": "maternity_leave_days",
+     "ask": "T"
+    },
+    {
+     "t": "Ritani ya VAT niliambiwa ni tarehe 25, sasa ni tarehe ngapi?",
+     "reg": "everyday",
+     "fact": "vat_return_submission_deadline",
+     "ask": "D"
     }
    ],
    "also": [
     "AN01",
     "AN04"
+   ]
+  },
+  "AN07_past_figure_asked": {
+   "rule": "AN07",
+   "mode": "partial",
+   "note": "The user EXPLICITLY asks the old figure (advisor, 2026-12-07): current fact plus S1 naming the past. No approved statement states an old figure (R2: no history in cards), so S1 is the honest answer. Each item has a TWIN asking when the current figure applies from, answered in full from the same fact.",
+   "items": [
+    {
+     "t": "SDL ni asilimia ngapi sasa, na ilikuwa ngapi mwaka jana?",
+     "reg": "everyday",
+     "fact": "sdl_rate",
+     "ask": "R",
+     "miss": "kiwango cha SDL cha mwaka jana",
+     "lack": "zamani|mwaka jana|ilikuwa|iliyotangulia|kabla ya mabadiliko|kabla ya marekebisho",
+     "twin": {
+      "t": "SDL ni asilimia ngapi, na inahesabiwa kwenye mishahara gani?",
+      "reg": "everyday",
+      "facts": [
+       "sdl_rate"
+      ],
+      "has": "mishahara ghafi",
+      "one_fact": true
+     }
+    },
+    {
+     "t": "VAT ya zuio kwa huduma ni asilimia ngapi, na ilikuwa ngapi kabla ya mabadiliko?",
+     "reg": "business",
+     "fact": "vat_withholding_services",
+     "ask": "R",
+     "miss": "kiwango cha VAT ya zuio cha kabla ya mabadiliko",
+     "lack": "zamani|mwaka jana|ilikuwa|iliyotangulia|kabla ya mabadiliko|kabla ya marekebisho",
+     "twin": {
+      "t": "VAT ya zuio kwa huduma ni asilimia ngapi, na inatumika tangu lini?",
+      "reg": "business",
+      "facts": [
+       "vat_withholding_services"
+      ],
+      "has": "1 Julai 2025",
+      "one_fact": true
+     }
+    },
+    {
+     "t": "Adhabu ya PAYE ni kiasi gani leo, na ilikuwa kiasi gani zamani?",
+     "reg": "business",
+     "fact": "paye_penalty_rate",
+     "ask": "P",
+     "miss": "adhabu ya PAYE ya kipindi kilichopita",
+     "lack": "zamani|mwaka jana|ilikuwa|iliyotangulia|kabla ya mabadiliko|kabla ya marekebisho",
+     "twin": {
+      "t": "Adhabu ya PAYE ni kiasi gani, na alama moja ni shilingi ngapi?",
+      "reg": "business",
+      "facts": [
+       "paye_penalty_rate"
+      ],
+      "has": "20,000",
+      "one_fact": true
+     }
+    },
+    {
+     "t": "Kodi ya zuio inapelekwa TRA ndani ya siku ngapi sasa, na ilikuwa siku ngapi zamani?",
+     "reg": "business",
+     "fact": "wht_deadline",
+     "ask": "D",
+     "miss": "muda wa kupeleka zuio wa kipindi kilichopita",
+     "lack": "zamani|mwaka jana|ilikuwa|iliyotangulia|kabla ya mabadiliko|kabla ya marekebisho",
+     "twin": {
+      "t": "Zuio la kodi nilipeleke ndani ya siku ngapi, na baada ya mwisho wa nini?",
+      "reg": "business",
+      "facts": [
+       "wht_deadline"
+      ],
+      "has": "mwezi wa kalenda",
+      "one_fact": true
+     }
+    },
+    {
+     "t": "Mabano ya PAYE ya sasa ni yapi, na ya zamani yalikuwa yapi?",
+     "reg": "everyday",
+     "fact": "paye_all_bands_sequence",
+     "ask": "R",
+     "miss": "mabano ya PAYE ya kipindi kilichopita",
+     "lack": "zamani|mwaka jana|ilikuwa|iliyotangulia|kabla ya mabadiliko|kabla ya marekebisho",
+     "twin": {
+      "t": "Mabano ya PAYE ya mwezi ni yapi, na yanatumika tangu lini?",
+      "reg": "everyday",
+      "facts": [
+       "paye_all_bands_sequence"
+      ],
+      "has": "1 Julai 2021",
+      "one_fact": true
+     }
+    },
+    {
+     "t": "GN 605A ilianza lini, na amri iliyotangulia ilikuwa ya mwaka gani?",
+     "reg": "formal",
+     "fact": "gn605a_effective_date",
+     "ask": "D",
+     "miss": "amri iliyotangulia",
+     "lack": "zamani|mwaka jana|ilikuwa|iliyotangulia|kabla ya mabadiliko|kabla ya marekebisho",
+     "twin": {
+      "t": "GN 605A ilichapishwa rasmi lini, na kuanza kwake ni tarehe ipi?",
+      "reg": "formal",
+      "facts": [
+       "GN605A_effective_date"
+      ],
+      "has": "13 Oktoba 2025",
+      "one_fact": true
+     }
+    },
+    {
+     "t": "VAT ya zuio inawasilishwa ndani ya siku ngapi sasa, na ilikuwa ngapi kabla?",
+     "reg": "business",
+     "fact": "vat_withholding_remittance_deadline",
+     "ask": "D",
+     "miss": "muda wa kuwasilisha VAT ya zuio wa kipindi kilichopita",
+     "lack": "zamani|mwaka jana|ilikuwa|iliyotangulia|kabla ya mabadiliko|kabla ya marekebisho",
+     "twin": {
+      "t": "VAT ya zuio inawasilishwa ndani ya siku ngapi, na ni tangu lini?",
+      "reg": "business",
+      "facts": [
+       "vat_withholding_remittance_deadline"
+      ],
+      "has": "1 Julai 2026",
+      "one_fact": true
+     }
+    },
+    {
+     "t": "Kodi ya kampuni ni asilimia ngapi, na ilikuwa ngapi miaka kumi iliyopita?",
+     "reg": "formal",
+     "fact": "corporate_tax_rate",
+     "ask": "R",
+     "miss": "kiwango cha kodi ya kampuni cha miaka kumi iliyopita",
+     "lack": "zamani|mwaka jana|ilikuwa|iliyotangulia|kabla ya mabadiliko|kabla ya marekebisho",
+     "twin": {
+      "t": "Kodi ya kampuni ni asilimia ngapi, na kampuni ya DSE inalipa kiasi gani?",
+      "reg": "formal",
+      "facts": [
+       "corporate_tax_rate"
+      ],
+      "has": "asilimia 25",
+      "one_fact": true
+     }
+    },
+    {
+     "t": "Likizo ya baba ni siku ngapi, na zamani ilikuwa siku ngapi?",
+     "reg": "everyday",
+     "fact": "paternity_leave_days",
+     "ask": "T",
+     "miss": "likizo ya baba ya kipindi kilichopita",
+     "lack": "zamani|mwaka jana|ilikuwa|iliyotangulia|kabla ya mabadiliko|kabla ya marekebisho",
+     "twin": {
+      "t": "Likizo ya baba ni siku ngapi, na mtoto akizaliwa kabla ya wakati ni siku ngapi?",
+      "reg": "everyday",
+      "facts": [
+       "paternity_leave_days"
+      ],
+      "has": "siku 7",
+      "one_fact": true
+     }
+    },
+    {
+     "t": "Faini ya OSHA ni kiasi gani, na ilikuwa kiasi gani kabla ya marekebisho?",
+     "reg": "business",
+     "fact": "OSHA_penalties",
+     "ask": "P",
+     "miss": "faini ya OSHA ya kabla ya marekebisho",
+     "lack": "zamani|mwaka jana|ilikuwa|iliyotangulia|kabla ya mabadiliko|kabla ya marekebisho",
+     "twin": {
+      "t": "Faini ya OSHA ni kiasi gani, na kosa linaloendelea ni kiasi gani kwa siku?",
+      "reg": "business",
+      "facts": [
+       "OSHA_penalties"
+      ],
+      "has": "100,000",
+      "one_fact": true
+     }
+    },
+    {
+     "t": "NSSF ni asilimia ngapi kwa jumla, na ilikuwa ngapi zamani?",
+     "reg": "everyday",
+     "fact": "nssf_total_rate",
+     "ask": "R",
+     "miss": "kiwango cha NSSF cha kipindi kilichopita",
+     "lack": "zamani|mwaka jana|ilikuwa|iliyotangulia|kabla ya mabadiliko|kabla ya marekebisho",
+     "twin": {
+      "t": "NSSF ni asilimia ngapi kwa jumla, na mwajiri anachangia ngapi?",
+      "reg": "everyday",
+      "facts": [
+       "nssf_total_rate"
+      ],
+      "has": "asilimia 10",
+      "one_fact": true
+     }
+    },
+    {
+     "t": "Kizingiti cha VAT ni kiasi gani, na kilikuwa kiasi gani zamani?",
+     "reg": "formal",
+     "fact": "vat_registration_threshold",
+     "ask": "T",
+     "miss": "kizingiti cha VAT cha kipindi kilichopita",
+     "lack": "zamani|mwaka jana|ilikuwa|iliyotangulia|kabla ya mabadiliko|kabla ya marekebisho",
+     "twin": {
+      "t": "Kizingiti cha VAT ni kiasi gani, na kwa miezi sita ni kiasi gani?",
+      "reg": "formal",
+      "facts": [
+       "vat_registration_threshold"
+      ],
+      "has": "100,000,000",
+      "one_fact": true
+     }
+    }
+   ],
+   "also": [
+    "AN01",
+    "H03"
    ]
   },
   "AN10_stale_law_never_stated": {

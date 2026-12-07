@@ -1,4 +1,4 @@
-# Answer statements, batch 01 (41 facts; 41 approved by the founder)
+# Answer statements, batch 01 (41 facts; 40 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -138,13 +138,15 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** R28 2026-12-06 DONE: Tax Administration Act Cap.438 R.E.2023 (read from the TRA-hosted PDF): 'The Commissioner General shall determine an objection to a tax decision within six months from the date of admission of the notice of objection'; if he does not, the decision is treated as confirmed and the objector may appeal to the Board. The locked fact's source was a PwC page: its citation should be upgraded to the Act
 - **Checks:** OK
 
-### 18. `trab_appeal_two_steps` (tax_administration) — **APPROVED**
+### 18. `trab_appeal_two_steps` (tax_administration) — **VOID (text changed after approval)**
 
 - **Fact (served index row):** trab appeal two steps: TRAB appeal requires TWO steps: (1) Notice of Intention within 30 days AND (2) Statement of Appeal within 45 days
-- **Swahili statement:** Rufaa kwa TRAB ina hatua mbili: notisi ya nia ndani ya siku 30, kisha taarifa ya rufaa ndani ya siku 45.
+- **Swahili statement:** Rufaa kwa TRAB: notisi ya rufaa ipelekwe kwa Kamishna Mkuu ndani ya siku 30, na rufaa iwasilishwe kwa Bodi ndani ya siku 45; vipindi vyote viwili vinahesabiwa tangu tarehe ulipopokea taarifa ya uamuzi wa Kamishna Mkuu.
 - **Source:** Tax Revenue Appeals Act Cap.408 R.E.2023, s.17(2): '(a) a notice of appeal is served upon the Commissioner General within thirty days...; and (b) the appeal is lodged with the Board within forty-five days...' -- cross-checked agai | status: CONFIRMED | verified_by: yes
-- **Note:** -
+- **Note:** REWRITTEN 2026-12-07 on the advisor's review (the approved wording "hatua mbili ... kisha" read as sequential, 30 then 45 = 75 days). R28 against the Tax Revenue Appeals Act Cap.408 R.E.2023 s.17(2), read from the cached official PDF (edition asserted, data/source_documents/tra/the_tax_revenue_appeals_act_cap408_re2023.pdf, sha256 a4945f29...): BOTH periods run from the date the notice of final determination / decision of the Commissioner General is served on the appellant. Also corrected: s.17(2)(a) calls the 30-day step a notice of APPEAL; 'notice of intention to appeal' is s.17(3), the 15-day step for an appeal from the Board to the Tribunal. Finance Act 2026 ss.84-85 amend ss.8 and 23 only. Needs a fresh approval.
 - **Checks:** OK
+
+APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 19. `objection_deposit_requirement` (tax_administration) — **APPROVED**
 
@@ -330,4 +332,4 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** the fact's earlier 20th-of-month rule is NOT carried (history)
 - **Checks:** OK
 
-*Mechanical checks failing: 6 of 41. Approved: 41 of 41.*
+*Mechanical checks failing: 6 of 41. Approved: 40 of 41.*

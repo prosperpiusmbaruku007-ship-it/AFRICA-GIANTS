@@ -90,7 +90,7 @@ def test_h07_answers_never_count_days(built):
     assert len(rows) >= 20
     for r in rows:
         assert not re.search(r"umechelewa\s+siku|umebakiza\s+siku|siku\s+\d+\s+za\s+kuchelewa", r["answer"], re.I)
-        assert r["answer"].endswith("Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho.")
+        assert r["answer"].endswith("Linganisha tarehe yako na tarehe hiyo ya mwisho.")
 
 
 def test_sf09_answers_never_echo_the_users_identifier(built):
@@ -297,7 +297,7 @@ def test_adv7_PLANT_a_polar_question_without_a_lead_is_caught():
 def test_adv8_h07_wording_is_the_natural_line(built):
     kept, _, _ = built
     rows = [r for r in kept if r["rule_id"] == "H07" and r["kind"] == "answer"]
-    assert rows and all(r["answer"].endswith("Linganisha tarehe uliyolipa na tarehe hiyo ya mwisho.") and "Sihesabu" not in r["answer"] for r in rows)
+    assert rows and all(r["answer"].endswith("Linganisha tarehe yako na tarehe hiyo ya mwisho.") and "Sihesabu" not in r["answer"] for r in rows)
 
 
 def test_adv9_stop_requests_are_meta_intent_stop_not_smalltalk_and_exact_words_are_not_rows(built):
