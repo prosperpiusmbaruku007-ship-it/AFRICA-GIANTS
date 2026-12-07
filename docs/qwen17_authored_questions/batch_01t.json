@@ -1,0 +1,1906 @@
+{
+ "_what": "GROWTH PASS 2 (founder, 2026-12-08): new authored questions for the 73 approved facts that had fewer than 12 usable questions, written by two helper sessions (authoring only) and FILTERED here by the project checks (usable: copies_answer/register/ask, ask-type lint, yes/no needs a lead, duplicate check against every existing authored question); every led yes/no question was read by hand against the statement sentence it is paired with (3 dropped, 1 re-pointed to sentence 1). No answer text.",
+ "GN605A_sector_count": [
+  {
+   "q": "Amri mpya ya mshahara wa chini iligawa kazi katika makundi mangapi ya sekta?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Mshahara wa chini wa mlinzi na wa fundi mgodini unapangwa kwa mfumo gani?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "viwango vya sekta GN 605A idadi",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "Nina kampuni ya usafirishaji, kima changu cha chini kinatokana na sekta yangu au kinafanana na cha taifa zima?",
+   "reg": "business",
+   "ask": "O"
+  }
+ ],
+ "NSSF_split_triggers": [
+  {
+   "q": "Nikitaka kumbebea mfanyakazi mchango wote wa pensheni, jumla ya makato itakuwaje?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Mshahara ghafi wa mfanyakazi ni milioni moja, NSSF ya jumla inakuwa shilingi ngapi?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "Mimi na kibarua wangu tunagawana vipi mchango wa pensheni ya NSSF?",
+   "reg": "rural",
+   "ask": "W"
+  },
+  {
+   "q": "nssf jumla asilimia ngap kwa mshahara ghafi",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "Kwenye payroll, mwajiri na employee huchangia NSSF kwa uwiano gani wa kawaida?",
+   "reg": "mix",
+   "ask": "W"
+  }
+ ],
+ "OSHA_annual_inspection": [
+  {
+   "q": "Ukaguzi wa OSHA hufanyika kwa maeneo gani ya kazi nchini?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Ofisi ndogo ya mawakala itakaguliwa na OSHA baada ya miezi mingapi?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "Ukaguzi wa mahali pa kazi unaofanywa na OSHA ni hiari au umewekwa lazima?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Gereji yangu ndogo haijakaguliwa na OSHA bado, nijiandae kwa ukaguzi kila baada ya muda gani?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "company_director_minimum_age": [
+  {
+   "q": "Mwanangu ana miaka 16, atafikia umri gani ndipo aweze kuwa director wa kampuni?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "Naomba kufahamu sifa ya umri inayopimwa wakati wa kumteua mkurugenzi mpya.",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "umri wa kuteuliwa kuwa mkurugenz kampuni ni upi",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "Tunaongeza board member kwenye kampuni, umri wake wa chini unatakiwa uwe upi?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "Binamu yangu ana miaka 17 na anataka kuwa mkurugenzi, atasubiri mpaka lini?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "dividend_withholding_rate": [
+  {
+   "q": "Kampuni yangu A inamiliki asilimia 30 ya kampuni B, B ikitulipa gawio zuio ni kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "Gawio la mwanahisa wa kampuni binafsi isiyo sokoni linazuiwa kwa kiwango gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "Nimepewa fedha za faida ya hisa kutoka kampuni ya sokoni, zinakatwa kiasi gani?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "WHT ya dividend kwa listed company ni % ngapi?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "zuio la gawio kampuni mama",
+   "reg": "fragment",
+   "ask": "R"
+  }
+ ],
+ "domestic_worker_minimum_wage": [
+  {
+   "q": "Mfanyabiashara mkubwa ameajiri dada wa kazi, mshahara wake wa chini kwa mwezi ni upi?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "Dada wa kazi wa familia ya kawaida anayeishi kwangu nimlipe angalau shilingi ngapi?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "Kuna viwango vingapi tofauti vya mshahara wa chini kwa wafanyakazi wa nyumbani tangu mwaka huu?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "mfanyakazi wa ndani anaeajiriwa na mwanadiplomasia analipwa shilingi ngap",
+   "reg": "typo",
+   "ask": "R"
+  }
+ ],
+ "dse_25_rate_three_years_only": [
+  {
+   "q": "Tuliorodheshwa DSE miaka minne iliyopita, ile kodi ndogo ya makampuni ya sokoni bado ni yetu?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Miaka ya kodi nafuu ya kampuni ya sokoni inaanza kuhesabiwa kutoka siku gani?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "Mkurugenzi wetu anauliza punguzo la kodi la DSE linadumu mwaka mmoja, miwili au mingapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "Kampuni ya shamba letu itaorodheshwa sokoni, kodi ndogo itadumu miaka mingapi?",
+   "reg": "rural",
+   "ask": "T"
+  }
+ ],
+ "efd_tra_closure_authority": [
+  {
+   "q": "Mgahawa wangu hautoi risiti mara kwa mara, hatua kali kuliko zote ya TRA ni ipi?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "Kifaa changu cha EFD kinaweza kusimamishwa na TRA kwa sababu ya kutotoa risiti?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "Adhabu za TRA kwa risiti zisizotolewa zinajumuisha nini zaidi ya faini?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "tra wanaweza kufunga biashara yangu nikiendelea kukosa kutoa resiti?",
+   "reg": "typo",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "hatua za TRA risiti kukosekana",
+   "reg": "fragment",
+   "ask": "P"
+  }
+ ],
+ "elra_application_scope": [
+  {
+   "q": "Askari wa Zimamoto na Uokoaji wanahusiwa vipi na sheria ya kazi?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Mwalimu wa shule ya serikali ni mtumishi wa umma, sheria ya ajira inamgusa?",
+   "reg": "formal",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "Kwa wafanyakazi walioondolewa kwenye wigo wa ELRA, ni makatazo gani bado yanawalinda?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Ubaguzi kazini ukimkuta mtu wa Uhamiaji, sheria inasema nini?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "ELRA inatumika eneo gani la nchi?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "wafanyakazi wasiohusika ELRA",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "elra_paid_leave_six_months": [
+  {
+   "q": "Wafanyakazi wa msimu wanapata vipi kuhusu likizo ya malipo hata kama muda wao ni mfupi?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "Nimeajiriwa na bosi mmoja mara tatu kwa mwaka kwa vipindi vifupi, jumla ni miezi saba, hali yangu ya likizo ni ipi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "Mfanyakazi mpya wa kudumu mwenye miezi mitano ana haki ya likizo ya malipo?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "likizo yenye malipo kibarua wa msimu",
+   "reg": "fragment",
+   "ask": "T"
+  }
+ ],
+ "elra_sick_leave": [
+  {
+   "q": "Mfanyakazi wangu ana cheti cha daktari, nimlipe mshahara kamili kwa siku ngapi za mwanzo?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "Mwajiri halazimiki kulipa mshahara wa ugonjwa katika hali zipi?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Nikiugua bila kupata cheti hospitalini, mwajiri bado anapaswa kunilipa?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana.",
+   "pick": 1
+  }
+ ],
+ "elra_unfair_termination_six_months": [
+  {
+   "q": "Nimeajiriwa kwa mikataba miwili mifupi ya mwajiri mmoja, jumla miezi mitano, nalindwa dhidi ya kufukuzwa kiholela?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Bosi wangu amenifukuza nimefanya naye miezi minne, naweza kumshtaki kwa kuachishwa kazi bila haki?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "ulinzi wa kufukuzwa miezi sita",
+   "reg": "fragment",
+   "ask": "T"
+  }
+ ],
+ "employment_particulars_keeping": [
+  {
+   "q": "Ni mfanyakazi wa aina gani hahitaji kuandikiwa maelezo ya ajira?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "Muda wa kutunza maelezo ya ajira ya aliyestaafu huanza kuhesabiwa kutoka siku gani?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "Kibarua wangu anakuja siku nne tu kwa mwezi, hali yake ya maelezo ya ajira ikoje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "Kwenye HR file, staff records za ex-employees zinakaa muda gani?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "hifadhi maelezo ya ajira miaka",
+   "reg": "fragment",
+   "ask": "T"
+  }
+ ],
+ "gn487a_license_lending_is_facilitation": [
+  {
+   "q": "Raia anayekodisha leseni yake ya biashara kwa mgeni anachukuliwa kama nani kwenye adhabu?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Nikimkabidhi mgeni leseni ya kampuni yangu ili aendeshe biashara hiyo, naweza kushtakiwa?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "Rafiki mgeni ananiomba nimkodishe leseni ya biashara yangu kwa pesa, ni sawa?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Mgeni analipa kodi ya mwezi akitumia leseni yangu kuendesha biashara, nimefanya kosa gani nikikubali?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "kukodisha leseni mgeni adhabu",
+   "reg": "fragment",
+   "ask": "P"
+  }
+ ],
+ "gn487a_marriage_no_exemption": [
+  {
+   "q": "Ndoa yangu na Mtanzania inanisaidiaje kuhusu zuio la wageni kwenye biashara ya kuuza bidhaa dukani?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Nimekaa kwenye ndoa na Mtanzania miaka kumi, nimekuwa raia wa nchi hii kwa hilo?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Mke wangu ni Mtanzania, mimi ni Mhindi, naweza kufungua duka la kuuza bidhaa kwa jina langu?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Nani wa kushauriana naye kama mgeni aliyeoa Mtanzania ana swali kuhusu hali yake?",
+   "reg": "rural",
+   "ask": "H"
+  },
+  {
+   "q": "mgeni akioa mtanzania hadhi yake inakuwaje kisheria",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "Nilifunga ndoa na mzawa ili nipate uhuru wa kufanya biashara, mambo yatakuwa safi?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_msaidizi_definition": [
+  {
+   "q": "Adhabu kwa raia anayemkopesha mgeni kitambulisho chake ni kiasi gani?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "Biashara zilizokatazwa kwa wageni ni ngapi, na msaidizi anahusika na zipi?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Mgeni akikamatwa pamoja na Mtanzania aliyemsaidia, ni nani anaadhibiwa?",
+   "reg": "business",
+   "ask": "W"
+  },
+  {
+   "q": "Mtanzania anayekopesha jina lake kwa mgeni ana wajibu gani wa kisheria?",
+   "reg": "rural",
+   "ask": "O"
+  }
+ ],
+ "gn487a_penalty_citizen_facilitator": [
+  {
+   "q": "Nikimsaidia mgeni na kukamatwa, mahakama inaweza kunifunga kwa muda gani mrefu zaidi?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "Faini kubwa kiasi gani kwa Mtanzania aliyemsaidia mgeni kuvunja amri ya wageni?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "Mtanzania aliyemsaidia mgeni anapewa faini na kifungo vyote kwa pamoja?",
+   "reg": "rural",
+   "ask": "P",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Nimeajiriwa kumsimamia mgeni duka lake la rejareja, mimi kama Mtanzania natozwa nini?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "msaidizi wa mgeni faini kifungo",
+   "reg": "fragment",
+   "ask": "P"
+  }
+ ],
+ "gn487a_prohibited_activity_1": [
+  {
+   "q": "Duka la rejareja la mgeni mtaani linaruhusiwa, au ni marufuku?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Ni aina gani za maduka ambazo mgeni anaruhusiwa kuendesha?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Mgeni anayetaka kuuza bidhaa kwa wingi anaruhusiwa kupitia njia gani?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Jamaa wa nje anataka kufungua kioski cha kuuza vocha na soda, sheria ya wageni inasemaje?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_10": [
+  {
+   "q": "Duka la zawadi za kitamaduni la mgeni kwenye kituo cha utalii linaruhusiwa?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Mgeni anayeuza vinyago vya Kimakonde na shanga anavunja amri gani?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "Nimemwajiri mgeni kuendesha duka langu la vinyago, kuna tatizo gani kisheria?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Mzungu anataka kujenga nyumba ya kuonyesha vitu vya zamani vya kabila letu, anaruhusiwa?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Naomba kufahamu hali ya kisheria ya raia wa kigeni anayetaka kumiliki jumba la maonyesho ya mambo ya kale.",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "curio shop mgeni",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_11": [
+  {
+   "q": "Mgeni anayetafutia wateja nyumba za kupanga kwa kamisheni anaruhusiwa?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Idara ya uwakala wa viwanja ndani ya kampuni ya wageni inaruhusiwa vipi kisheria?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Mzungu amekuwa dalali wa mashamba kijijini kwetu, hilo linaruhusiwa?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Real estate agent asiye raia, sheria ya wageni inamwekaje?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "udalali wa nyumba kwa mgeni haruhusiw?",
+   "reg": "typo",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "wakala wa ardhi mgeni",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_12": [
+  {
+   "q": "Mgeni anayetaka kuwa wakala wa forodha Dar es Salaam, sheria ya wageni inasemaje?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Mgeni anaweza kuendesha ofisi ya kuondoa na kusafirisha mizigo Tunduma?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Ninataka kuanzisha kampuni ya C&F na mwenzangu ni mgeni, kuna kikwazo gani?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "Mgeni anasafirisha na kuondoa mizigo ya wafanyabiashara mpakani, ni halali?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "claring and forwading kwa wageni sheria",
+   "reg": "typo",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_13": [
+  {
+   "q": "Mnunuzi wa korosho kutoka nje anayekwenda moja kwa moja kwa wakulima anaruhusiwa?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Mgeni kununua mpunga kwa wakulima kijijini, sheria inasema nini?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "Naomba kufahamu hali ya mgeni anayehusika kununua mazao kutoka kwa wakulima wadogo.",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Kampuni ya export yenye mmiliki mgeni inanunua mazao farm-gate, inaruhusiwa?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Jamaa wa nje anapita mashambani kuchukua nafaka kwa wakulima, sheria inasema nini?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "mgeni mazao shambani",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_14": [
+  {
+   "q": "Mgeni anaweza kuweka mashine za slot kwenye baa yake?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Mgeni anaruhusiwa kumiliki mashine za kamari mahali gani?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Mgeni mwenye kasino halali ana masharti gani kuhusu mashine za kamari ndani ya jengo hilo?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Mzungu anataka kuweka mashine za kubahatisha kwenye kijiwe, anaruhusiwa?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Naomba ufafanuzi juu ya vizuizi kwa raia wa kigeni kuhusu vifaa vya michezo ya kubahatisha.",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "mashine za kamari mgeni kasino",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_15": [
+  {
+   "q": "Mgeni anaweza kuanzisha kiwanda cha kusindika unga chenye mtaji mdogo?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Mwekezaji wa nje anataka kutengeneza sabuni kwa kiwango kidogo, sheria ya wageni inasema nini?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Mgeni ameanza kinu cha kusaga nafaka kijijini, hilo ni halali?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Micro industry ya mgeni, kama workshop ya kutengeneza samani, inaruhusiwa?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Naomba kufahamu msimamo wa sheria kuhusu raia wa kigeni na umiliki wa viwanda vya ukubwa mdogo.",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "mgeni kiwanda kidogo sana",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_2": [
+  {
+   "q": "Mgeni anaweza kuwa wakala wa kupokea na kutuma pesa kwa simu kwenye kibanda?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Huduma ya M-Pesa au Tigo Pesa ya duka la mgeni, sheria ya wageni inasema nini?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Mzungu anataka kuweka kibanda cha huduma za pesa za simu, atapata ruhusa?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgen na huduma za pesa kwa simu sheria inasemaje",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "wakala wa pesa za simu mgeni",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_3": [
+  {
+   "q": "Fundi wa kigeni anaweza kufungua kibanda cha kurekebisha simu?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Mgeni akifungua duka la kuboresha laptop na kompyuta ana kikwazo gani?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Kuna Mchina anarekebisha simu sokoni kwetu, hilo linaruhusiwa?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Phone repair shop ya foreigner ina issue gani ya kisheria?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "fundi simu mgeni",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_4": [
+  {
+   "q": "Mgeni anaruhusiwa kumiliki saluni ya kawaida ya mtaani?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Mwanamke wa nje anataka kusuka watu kijijini kwa pesa, ni ruhusa?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Ningependa kufahamu mazingira ambayo huduma za saluni zinaruhusiwa kwa raia wa kigeni.",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Salon ya foreigner inayohudumia tourists tu inachukuliwa vipi?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "saluni mgeni kitalii",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_5": [
+  {
+   "q": "Mgeni anaweza kuanzisha kampuni ya kufagia na kupiga deki ofisi za watu?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Raia wa nje akifungua huduma ya kusafisha mazingira ya mitaa, sheria ya wageni inasemaje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Mgeni anasafisha nyumba za matajiri mjini kwa malipo, hilo linaruhusiwa?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Cleaning company inayomilikiwa na foreigner inaruhusiwa Tanzania?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Naomba kufahamu msimamo wa sheria kuhusu raia wa kigeni na kampuni za usafi wa majengo.",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "kampuni ya usafi mgeni",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_6": [
+  {
+   "q": "Mgeni anaweza kuwa na leseni ndogo ya kuchimba dhahabu?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Mgeni akitaka kuchimba madini ya vito kwa kiwango kidogo, anakutana na kikwazo gani?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Kuna mgeni analeta wachimbaji wake kwenye machimbo yetu madogo, hilo ni ruhusa?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Small-scale mining ya foreign investor inaruhusiwa?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Nahitaji ufafanuzi kuhusu hadhi ya raia wa kigeni katika uchimbaji wa kiwango cha chini wa madini.",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Jamaa wa nje anataka kuchimba dhahabu mdogomdogo kijijini, sheria inasema nini kuhusu hilo?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "mgeni machimbo madogo",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_7": [
+  {
+   "q": "Mgeni anaweza kufungua ofisi ya kusafirisha vifurushi kati ya mikoa?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Kampuni ya courier ya kigeni inaruhusiwa kupeleka mizigo midogo Dar hadi Mwanza?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Mzungu ameanzisha basi la kuleta vifurushi vijijini, sheria ya wageni inasema nini?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "Delivery business ya foreigner ya parcels ndani ya Tanzania ina hali gani kisheria?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "huduma ya posta mgeni",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_8": [
+  {
+   "q": "Mgeni anaweza kuwa tour guide wa safari za Serengeti?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Raia wa nje anayeongoza watalii kupanda Kilimanjaro anaruhusiwa?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Tour operator mwenye guides wa kigeni ana tatizo gani kisheria?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "Mzungu anawatembeza wageni msituni kwa ada, sheria inasema nini?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "Naomba kufahamu hali ya kisheria ya raia wa kigeni anayetoa huduma ya mwongozo wa watalii.",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Jamaa wa kigeni anajifanya guide mjini kwa watalii wenzake, ni sawa?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "guide wa kigeni Tanzania",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_prohibited_activity_9": [
+  {
+   "q": "Mgeni anaweza kuanzisha kituo cha redio ya jamii?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Mfanyabiashara wa nje anataka kuanzisha channel ya runinga, sheria ya wageni inasemaje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Mgeni anataka kujenga mnara wa kurusha matangazo ya redio kijijini, anaruhusiwa?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Naomba kufahamu hadhi ya raia wa kigeni anayetaka kumiliki kituo cha matangazo ya sauti au picha.",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Foreigner kuendesha radio station kisheria ikoje?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "mgeni kituo cha matangazo",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "gn487a_salon_exception": [
+  {
+   "q": "Saluni ya mgeni hotelini iko kwenye hali gani kisheria?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Mgeni analeta wateja wa kitalii kwenye saluni yake, kuna hali gani ya kisheria?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Mgeni akifungua saluni nje ya hoteli isiyohusu utalii, atakuwa amefanya nini?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "saluni mgen hotelin utalii masharti",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "Ni hali gani mbili ambazo saluni ya mgeni hairuhusiwi kuzuiwa?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "gn487a_visa_revocation": [
+  {
+   "q": "Mgeni anayeshtakiwa bado kesi inaendelea, kibali chake kinafutwa lini?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "Adhabu zote anazopata mgeni mwenye hatia ni zipi, mbali na pesa?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "Mgeni akifungwa au kutozwa faini ya GN 487A, anapoteza nini kingine?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "gn487a_vs_gn605a_disambiguation": [
+  {
+   "q": "Mhasibu wangu anasema amri ya mshahara ni 605A, na ya wageni kwenye biashara ni ipi?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "GN 605A inahusu mada gani ya kazi na malipo?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "gn605a na gn487a zinahusu nin kila moja",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "Nimeambiwa kuna amri mbili, moja ya wageni kufanya biashara na moja ya kima cha mshahara, ni namba gani ipi?",
+   "reg": "rural",
+   "ask": "O"
+  }
+ ],
+ "imprisonment_term_limit": [
+  {
+   "q": "Faini ya juu kabisa kwa kosa la NSSF ni kiasi gani?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "Mahakama ikinikuta na hatia ya kutolipa NSSF inaweza kunipa vyote, faini na kifungo?",
+   "reg": "everyday",
+   "ask": "P",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "Kama director nimekwepa kupeleka NSSF, jela ni mpaka miaka mingapi?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "Nikikataa kulipa michango ya pensheni ya wafanyakazi wangu nitafungwa miaka mingapi na nitalipa faini kiasi gani?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "faini ya juu NSSF",
+   "reg": "fragment",
+   "ask": "P"
+  }
+ ],
+ "input_vat_passenger_vehicle": [
+  {
+   "q": "Nina kampuni ya kusafirisha abiria, gari nililonunua kwa kazi hiyo kodi ya manunuzi yake inakuwaje?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "Meneja wangu anataka tulipie matengenezo ya gari lake la kutembelea, kodi iliyomo kwenye bili ya fundi inadaiwa vipi?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Tulifanya sherehe ya kuwakaribisha wateja, kodi ya gharama za burudani hiyo inahesabiwaje kwenye return?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Biashara yetu ni kukodisha magari ya wageni, tukinunua vipuri vya magari hayo kodi yake inaenda wapi?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "kodi ya matengenezo ya gari",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "Nimenunua gari dogo la kubebea watu kijijini, ile kodi niliyolipa dukani inarudishwa kwa namna gani?",
+   "reg": "rural",
+   "ask": "O"
+  }
+ ],
+ "late_return_penalty": [
+  {
+   "q": "Return yangu ya VAT ina miezi mitatu ya kuchelewa, TRA wanahesabu vipi malipo ya ziada kila mwezi?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "Nimechelewa kupeleka karatasi ya kodi ya biashara yangu, nitatozwa pesa ngapi kwa mwezi?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "Naomba kujua ni kipimo gani kinatumika kuamua faini ya kuchelewesha ritani ya income tax kwa mtu binafsi.",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "kampuni nikichelewa return faini yake ni shilingi ngapi",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "Boss, nikilala kwenye kupeleka return ya VAT, nakula faini ya kiasi gani?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "loss_carryforward_finance_act_2024": [
+  {
+   "q": "Nimepata hasara miaka minne mfululizo, mwaka wa tano nikipata faida nitaweza kuipunguza kwa hasara kwa kiwango gani?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "Kampuni yetu ya mkaa imepata hasara kila mwaka kwa miaka minne, sasa inaanza kupata faida, faida hiyo itakatwa na hasara ya zamani kwa kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "hasara miaka minne faida mwaka tano",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "Duka langu limepata hasara miaka minne mfululizo, ukifika mwaka wa faida naruhusiwa kukata hasara kiasi gani?",
+   "reg": "rural",
+   "ask": "R"
+  }
+ ],
+ "maternity_leave_days": [
+  {
+   "q": "Mwajiri anapaswa kumpa mama aliyejifungua watoto wawili kwa mpigo kipindi gani cha mapumziko cha kulipwa?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "Mtoto wa mfanyakazi wangu amefariki miezi mitatu baada ya kuzaliwa, anaongezewa mapumziko ya ziada ya muda gani?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "mama akizaa pacha anapewa siku ngap",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "Mdada akizaa kwenye kampuni yetu anapigwa off ya siku ngapi za malipo?",
+   "reg": "mtaani",
+   "ask": "T"
+  },
+  {
+   "q": "Mtoto wangu alifariki baada ya miezi minne tangu kuzaliwa, sheria inasemaje kuhusu mapumziko zaidi kwa mama?",
+   "reg": "everyday",
+   "ask": "T"
+  }
+ ],
+ "medical_services_vat_exempt": [
+  {
+   "q": "Ni masharti gani lazima kliniki izingatie ili bili za wagonjwa zisiwe na VAT?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "Nesi anayehudumia wagonjwa chini ya daktari aliyesajiliwa, matibabu yake yanahesabiwaje kwa VAT?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Kituo changu cha afya cha kijijini kina kibali cha Serikali, kodi ya VAT kwa wagonjwa wangu inakuwaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "Tukimtumia kampuni invoice ya matibabu ya wafanyakazi wake, VAT inaandikwa vipi?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "matibabu vat sharti gan",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "msamaha wa VAT wa zahanati",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "medicines_vat_exempt": [
+  {
+   "q": "Dawa muhimu zilizoidhinishwa na Waziri kwenye duka la dawa zinahesabiwaje kwenye VAT?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Dawa za kuogesha ng'ombe kodi ya VAT ikoje kwa mfugaji?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "Hospitali yetu inanunua vifaa tiba pamoja na vifungashio vya dawa, VAT kwenye ankara za wasambazaji inahusikaje?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "vifungashio vya dawa kodi",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "Mzee, dawa za mifugo zinazoidhinishwa tukiziuza dukani tunadai VAT kiasi gani?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "minimum_directors": [
+  {
+   "q": "Tukiwa na wanahisa watatu, idadi ya chini ya wakurugenzi inayohitajika ni ngapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "Nimesajili LTD ambayo mimi pekee ndiye mmiliki, nahitaji bodi ya watu wangapi?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "Tunataka kuanzisha kampuni ya familia, watu wa kuwekwa kama wakurugenzi ni wangapi chini kabisa?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "kampuni ya watu wawili nahitaji director wangap",
+   "reg": "typo",
+   "ask": "T"
+  }
+ ],
+ "nssf_coverage_scope": [
+  {
+   "q": "Je, mfanyakazi wa kampuni ya sekta binafsi yupo kwenye wigo wa NSSF?",
+   "reg": "formal",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "Je, NSSF inahusu pia Zanzibar?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Mimi ni Mkenya nimeajiriwa na kampuni ya hapa Dar, mfumo wa NSSF unanihusu kwa namna gani?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "Nani anaweza kuongeza makundi mengine yanayoingia kwenye NSSF?",
+   "reg": "business",
+   "ask": "W"
+  }
+ ],
+ "nssf_employer_rate": [
+  {
+   "q": "Mchango wa NSSF wa mwajiri unatoka mfukoni wa nani?",
+   "reg": "everyday",
+   "ask": "W"
+  },
+  {
+   "q": "Mfanyakazi mwenyewe anachangia NSSF kiwango gani, tofauti na cha boss?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "Nikimwajiri kijana mpya, gharama yangu ya NSSF juu ya mshahara wake ghafi ni sehemu gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "Naomba kufahamu ni nani anayebeba mchango wa mwajiri kwenye NSSF na kiwango chake.",
+   "reg": "formal",
+   "ask": "R"
+  }
+ ],
+ "nssf_payment_deadline": [
+  {
+   "q": "Mwezi huu nimelipa mishahara tarehe 28, michango ya NSSF naipeleka kabla ya lini?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "Nikichelewa kupeleka mchango wa NSSF kwa miezi miwili, faini inakuwa asilimia ngapi?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "Naomba ufafanuzi wa kipindi cha mwisho cha kuwasilisha michango ya hifadhi ya jamii kwa mwajiri baada ya kumalizika mwezi wa malipo ya mishahara.",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "Payroll ya June tumeifunga, deadline ya remittance ya NSSF ni lini?",
+   "reg": "business",
+   "ask": "D"
+  }
+ ],
+ "objection_extension_statutory_right": [
+  {
+   "q": "Nikiwa na sababu nzuri za kuchelewa kupinga, naombaje siku za nyongeza?",
+   "reg": "business",
+   "ask": "H"
+  },
+  {
+   "q": "Je, mdogo wangu alikosa kupeleka pingamizi la kodi kwa wakati kwa sababu ya ugonjwa, anaweza kuongezewa muda?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "pingamizi la kodi nimechelewa nitaombaje muda zaid",
+   "reg": "typo",
+   "ask": "H"
+  }
+ ],
+ "osha_registration_threshold_b004": [
+  {
+   "q": "Duka la kijijini lenye msaidizi mmoja linatakiwa kufanya nini kuhusu OSHA?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "Naomba kufahamu wigo wa Sheria ya OSHA kwa waajiri wa biashara ndogo ndogo.",
+   "reg": "formal",
+   "ask": "O"
+  }
+ ],
+ "paternity_leave_days": [
+  {
+   "q": "Mke wangu amejifungua mtoto njiti, naomba mapumziko ya malipo ya siku ngapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "Nikichukua mapumziko ya baba ndani ya muda gani tangu mtoto azaliwe ndipo yanalipwa?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "Mzazi wangu amefariki, boss ananipa siku ngapi za malipo?",
+   "reg": "mtaani",
+   "ask": "T"
+  },
+  {
+   "q": "Mjukuu wangu amefariki, naruhusiwa siku ngapi kwa malipo kazini?",
+   "reg": "rural",
+   "ask": "T"
+  }
+ ],
+ "paye_base_employment_income": [
+  {
+   "q": "Kamisheni za wauzaji wangu zinahesabiwaje kwenye kodi ya mshahara?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Pesa za malazi ninazompa mfanyakazi, ukaguzi wa TRA unazihesabu vipi kwenye PAYE?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Je, mfanyakazi alirudishiwa gharama za tiketi ya basi alizotumia safari ya kikazi, hela hiyo inatozwa PAYE?",
+   "reg": "formal",
+   "ask": "T",
+   "lead": "Hapana.",
+   "pick": 1
+  },
+  {
+   "q": "PAYE inaangalia mshahara wa kawaida tu au vipengele gani vingine vya malipo?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "Pesa za safari na malazi ninazopewa pamoja na mshahara zinaingiaje kwenye makato ya kodi ya mshahara?",
+   "reg": "rural",
+   "ask": "O"
+  }
+ ],
+ "paye_personal_relief": [
+  {
+   "q": "Sehemu ya mwanzo ya mshahara wangu haikatwi kodi kabisa, ni kwa sababu gani?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Wafanyakazi wangu wanaomba nafuu binafsi ya kodi kwenye PAYE, Tanzania ipoje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Ni kiasi gani cha mshahara kwa mwezi ambacho PAYE haikigusi kabisa?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "Je, mhasibu wangu anaondoa kiasi fulani kwa kila mfanyakazi kama relief kabla ya kukokotoa PAYE, mfumo wa Tanzania unaruhusu hilo?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Hapana.",
+   "pick": 0
+  },
+  {
+   "q": "PAYE shilingi ngapi kwanza haikatwi",
+   "reg": "fragment",
+   "ask": "R"
+  }
+ ],
+ "penalty_fine_tanzanian_citizen": [
+  {
+   "q": "Rafiki yangu ni mgeni na nimemsaidia kuendesha biashara iliyopigwa marufuku, mimi mwenyeji nalipa adhabu ya pesa kiasi gani?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "Kwa mujibu wa ile amri mpya ya kuzuia wageni biashara fulani, Mtanzania anayeungana nao ana faini ya kiasi gani?",
+   "reg": "mtaani",
+   "ask": "P"
+  },
+  {
+   "q": "Mtu wa kwetu amemsaidia raia wa nje kuuza bidhaa zilizozuiwa kwa wageni, faini inayomkuta ni ipi?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "mtanzania akimsaidia mgeni faini yake ni mlioni ngapi",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "Naomba kujua kiwango cha faini kwa raia wa Tanzania atakayethibitika kumsaidia asiye raia katika shughuli iliyopigwa marufuku.",
+   "reg": "formal",
+   "ask": "P"
+  }
+ ],
+ "permit_class_c_categories": [
+  {
+   "q": "Je, mimi ni mjitolea kutoka Uingereza nataka kukaa Tanzania, kibali cha Class C kinanifaa?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "Intern wa kigeni anaingia kundi gani la kibali cha ukazi?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Nimestaafu nje ya nchi na ninataka kununua nyumba Tanzania, ni daraja gani la kibali cha kuishi linanihusu?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Mgeni anayekuja kupata matibabu ya muda mrefu hapa analazimika kuchukua kibali cha aina gani?",
+   "reg": "formal",
+   "ask": "O"
+  }
+ ],
+ "royalties_wht_rate": [
+  {
+   "q": "Mtayarishaji wa filamu anayepokea malipo ya haki za kuonyesha kazi yake, kodi ya zuio inakuwa kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "Msanii anayerekodi sauti kwenye studio, mirabaha yake inakatwa kodi kiasi gani ikilinganishwa na ya wengine?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "Mmiliki wa haki za kanda za video akilipwa mirabaha, zuio la kodi ni lipi?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "Mimi ni mwandishi wa vitabu nalipwa na kampuni, kodi inayokatwa kwenye malipo yangu ni ya kiwango gani?",
+   "reg": "rural",
+   "ask": "R"
+  }
+ ],
+ "sdl_base_includes_allowances": [
+  {
+   "q": "Kamisheni za mwisho wa mwezi nazigusaje kwenye hesabu ya SDL?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Nahesabu SDL ya mwezi, napaswa kuongeza vipengele gani vya malipo ya kila mfanyakazi?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Hesabu ya SDL inatumia mshahara wa mfanyakazi mmoja au wa wote kwa pamoja?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Pesa za malazi ninazowapa vijana wangu zinahusikaje kwenye hesabu ya SDL?",
+   "reg": "rural",
+   "ask": "O"
+  }
+ ],
+ "sdl_exemption_categories": [
+  {
+   "q": "Nina shamba kubwa lenye meneja na wafanyakazi wa kuvuna, SDL ya wote ikoje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "Mashirika ya hisani yenye wafanyakazi yanahesabiwaje kwenye SDL?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Je, balozi za nje zinatozwa SDL kwa wafanyakazi wao Watanzania?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Msikiti una wafanyakazi wa kusimamia ibada na mhasibu wa ofisi, SDL inaangaliwa vipi kwa kila mmoja?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Nani ana mamlaka ya kuongeza makundi mengine yasiyolipa SDL?",
+   "reg": "formal",
+   "ask": "W"
+  },
+  {
+   "q": "Shamba langu lina kiwanda kidogo cha kusindika mazao, SDL kwa wafanyakazi wa kiwanda hicho ikoje?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "sdl_payer": [
+  {
+   "q": "Je, mhasibu amekata SDL kwenye mshahara wa mfanyakazi, ni utaratibu sahihi?",
+   "reg": "formal",
+   "ask": "W",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Bosi, SDL ikilipwa inatoka mfukoni mwako au kwetu wafanyakazi?",
+   "reg": "mtaani",
+   "ask": "W"
+  },
+  {
+   "q": "Je, kwenye payroll ya kampuni yetu SDL inaingia kama gharama ya employer pekee?",
+   "reg": "business",
+   "ask": "W",
+   "lead": "Ndiyo."
+  }
+ ],
+ "sdl_threshold": [
+  {
+   "q": "Je, nikiongeza mfanyakazi wa kumi kwenye mgahawa wangu, SDL inaanza kunigusa mwezi huo?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "Mwajiri mwenye wafanyakazi kumi na wawili anabeba wajibu gani wa SDL?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "Tuko wanne kwenye ofisi yetu ya uwakili, tutaanza kulipa SDL tukifikia idadi gani?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "sdl inaanza tukifika watu wangap kwenye kampuni",
+   "reg": "typo",
+   "ask": "T"
+  }
+ ],
+ "severance_pay_income_tax": [
+  {
+   "q": "Nimepunguzwa kazi na kampuni imenilipa mkupuo, hesabu ya kodi yake ni ya kiwango maalum au cha kawaida?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Je, malipo ninayopata nikiachishwa kazi yanaongezwa kwenye mshahara wa mwezi huo kabla ya kukokotoa PAYE?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "Mwajiri aliyeniachisha kazi anakata kodi ya mshahara kwenye malipo yangu ya mwisho kwa viwango vipi?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "Nimeachishwa kazi nimepewa pesa ya kuniaga, kodi inakatwa kwa kiwango gani?",
+   "reg": "rural",
+   "ask": "R"
+  }
+ ],
+ "small_headcount_still_register": [
+  {
+   "q": "Mpaka niajiri watu wangapi ndipo nianze kujihusisha na WCF?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "Je, kampuni ndogo ya watu wawili kwenye ofisi moja ni sahihi kuacha usajili wa OSHA mpaka tukue?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "Startup yetu imeajiri mtu wa kwanza, requirements za OSHA na WCF zinaanza lini?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "Nina mama wa kunisaidia dukani, nikajisajili wapi kwa usalama kazini na fidia ya wafanyakazi?",
+   "reg": "rural",
+   "ask": "H"
+  }
+ ],
+ "tin_apply_duty_scope": [
+  {
+   "q": "Nimeanza kazi ya kuajiriwa mwezi huu, nina muda gani kuomba namba ya mlipakodi?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "Mwekezaji wa nje akinunua mali Tanzania anapaswa kuomba TIN lini?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "Nimeanza biashara ndogo ya vitumbua mtaani leo, siku ngapi nilizonazo kupata TIN?",
+   "reg": "rural",
+   "ask": "D"
+  }
+ ],
+ "unpaid_contribution_penalty_frequency": [
+  {
+   "q": "Je, nikichelewa siku chache tu kwenye mwezi, adhabu ya NSSF inahesabiwa kama mwezi mzima?",
+   "reg": "everyday",
+   "ask": "P",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "Mwajiri ana deni la NSSF la miezi minne, adhabu inahesabiwa vipi kwa mwezi usiolipwa?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "Nikilipa NSSF wiki mbili tu baada ya muda, adhabu ya kuchelewa inapimwa kwa kipimo gani cha muda?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "Mwezi mpya unapoanza bila kulipa, adhabu ya NSSF inabadilikaje?",
+   "reg": "rural",
+   "ask": "P"
+  }
+ ],
+ "vat_credit_sale_timing": [
+  {
+   "q": "Mteja amelipa sehemu tu ya deni, VAT ya mauzo hayo inaanza kudaiwa lini?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "Nikimpelekea mteja mzigo bila kutoa invoice na bila kulipwa, VAT inaanza lini kunidai?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "Nimetoa ankara kwa mteja lakini ameahidi kulipa mwezi ujao, TRA wanataka VAT mwezi huu au ujao?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "Naomba kuelewa ni tukio gani kati ya kutoa ankara, kupokea malipo au kusambaza bidhaa linaamua wakati wa kodi ya VAT.",
+   "reg": "formal",
+   "ask": "O"
+  }
+ ],
+ "vat_education_services_exempt": [
+  {
+   "q": "Nina kituo cha kufundisha ufundi wa magari kwa vijana, VAT kwa ada ninazotoza inahusika vipi?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Taasisi ya kufundisha watu wenye ulemavu ina masharti gani ili ada zake zisitozwe VAT?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "Kituo cha mafunzo ya wachezaji wa mpira kinatoza ada, VAT inakuwaje?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Darasa la kusomesha wazee kusoma na kuandika, ada zinahitaji kuongezwa kodi gani?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "Nani anaamua taasisi ya elimu ipate msamaha wa VAT kwenye mafunzo yake?",
+   "reg": "mix",
+   "ask": "W"
+  },
+  {
+   "q": "chekechea ada VAT",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "vat_exempt_education_materials": [
+  {
+   "q": "Mchapishaji wa magazeti mwenye leseni anauza nakala, VAT kwenye mauzo ikoje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Ofisi ya mitihani inachapisha karatasi za maswali kwa shule, VAT ikoje?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Msambazaji wa ramani za kuta za madarasa, anahesabu VAT vipi?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Kamusi za Kiswahili na vitabu vya marejeo vinavyouzwa dukani vinatozwa kodi gani?",
+   "reg": "rural",
+   "ask": "O"
+  }
+ ],
+ "vat_exempt_unprocessed_agricultural_produce": [
+  {
+   "q": "Mkulima wa kahawa na chai anayeuza mavuno yake bila kuyasindika, VAT inamwathiri vipi?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "Nikinunua pamba na katani kutoka kwa wakulima kabla ya kuchakata, bei ya mauzo yake inakuwaje kwa VAT?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Unga wa ngano ninaouza dukani unahesabiwaje kwenye VAT?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Mbegu za mafuta kama alizeti na soya, mfanyabiashara wa jumla anatakiwa kufanya nini kuhusu VAT?",
+   "reg": "mix",
+   "ask": "O"
+  }
+ ],
+ "vat_insurance_exempt_kinds": [
+  {
+   "q": "Tukilipia bima ya kufidia wafanyakazi wetu, ankara ya bima inaonyesha VAT kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "Kampuni ya bima ikinunua bima kutoka kampuni kubwa ya kimataifa kuhamisha hatari, VAT inahusikaje?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Kampuni ya usafiri wa anga inalipia bima ya vyombo vyake vya kuruka, VAT inakuwaje?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Mpango wa bima ya matibabu wa kampuni yetu, kodi yake ikoje?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "Tangu lini bima mtawanyo imesamehewa VAT?",
+   "reg": "mtaani",
+   "ask": "O"
+  },
+  {
+   "q": "bima mtawanyo VAT",
+   "reg": "fragment",
+   "ask": "O"
+  }
+ ],
+ "vat_late_registration_penalty": [
+  {
+   "q": "Nilichelewa kusajili VAT kwa makusudi, adhabu kubwa zaidi ni kiasi gani cha pesa?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "Kosa la kutosajili VAT linaweza kunipeleka jela kwa muda gani?",
+   "reg": "mtaani",
+   "ask": "P"
+  },
+  {
+   "q": "Naomba ufafanuzi wa kiwango cha chini cha malipo ya adhabu kwa mlipakodi asiyejisajili VAT kwa wakati.",
+   "reg": "formal",
+   "ask": "P"
+  }
+ ],
+ "vat_refund_when": [
+  {
+   "q": "VAT iliyozidi ikiendelea kubebwa mbele, inasafirishwa hadi vipindi vingapi kwa kawaida?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "Ni sehemu gani ya mauzo yangu ya zero-rated inapaswa kufikiwa ili nirejeshewe pesa?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "Nani huamua kunirejeshea fedha ikiwa VAT iliyozidi hujirudia mara kwa mara kwenye biashara yangu?",
+   "reg": "formal",
+   "ask": "W"
+  },
+  {
+   "q": "Siwezi kusubiri kupunguziwa VAT miezi mingi, napataje pesa zangu moja kwa moja?",
+   "reg": "rural",
+   "ask": "H"
+  }
+ ],
+ "vat_registration_threshold_six_months": [
+  {
+   "q": "Nimefikisha mauzo ya milioni 100 ndani ya miezi sita, hii inamaanisha nini kwa VAT?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Biashara yangu ya vifaa vya ujenzi imeuza kiasi kikubwa tangu Januari hadi Juni, kikomo cha VAT cha kipindi hicho ni kipi?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "Kampuni yangu haikuwa na mauzo mengi mwaka jana lakini miezi sita hii mauzo yamepanda sana, VAT inanihusu lini?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "Threshold ya VAT kwa six months ni shilingi ngapi?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ],
+ "vat_registration_who_must": [
+  {
+   "q": "Chama cha kitaaluma kinachotoza ada kwa huduma kinasajiliwa VAT kwa msingi gani?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "Nani ana mamlaka ya kunisajili VAT mapema kama ninatarajia kuanza biashara na nina ushahidi wa mipango yangu?",
+   "reg": "business",
+   "ask": "W"
+  },
+  {
+   "q": "Mhandisi mshauri mwenye leseni ya kitaaluma bado hajafikisha mauzo makubwa, VAT inamgusaje?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Je, mbunifu majengo mwenye leseni anatakiwa kujisajili VAT hata mauzo yakiwa madogo?",
+   "reg": "mix",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "Je, mpimaji ardhi mwenye leseni anasubiri mauzo yafike kiwango fulani ndipo ajisajili VAT?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Hapana."
+  }
+ ],
+ "vat_residential_property_exempt": [
+  {
+   "q": "Nimejenga nyumba za kuuza kama msanidi, nikiuza moja kwa shilingi milioni 40 kodi ya VAT inahesabiwaje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "Msanidi anayeuza nyumba ya shilingi milioni 80 mara ya kwanza, VAT inamhusuje?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Nikiuza nyumba niliyoishi miaka mitano, VAT inakuwa vipi?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "Real estate developer akiuza apartment ya bei ya chini ya milioni hamsini, VAT inakuwa na hali gani?",
+   "reg": "mix",
+   "ask": "O"
+  }
+ ],
+ "wcf_threshold_no_minimum": [
+  {
+   "q": "Mfuko wa fidia wa wafanyakazi unachukua sehemu gani ya mapato ya waajiriwa kila mwezi?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "WCF inatumika eneo gani la nchi?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "Nimeajiri fundi umeme leo, ni lini wajibu wangu wa kulipa WCF unaanza?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "Bro, nimeajiri kijana mmoja tu kwenye bar yangu, nalipa WCF kwa kiwango gani?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ]
+}
