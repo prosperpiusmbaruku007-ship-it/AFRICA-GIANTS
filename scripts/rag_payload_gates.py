@@ -412,6 +412,9 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         ('vat_exempt_education_materials', ('vitabu vilivyochapishwa', 'kamusi', 'ramani', 'mtu mwenye leseni'), ('asilimia 18',), 'VAT Act Schedule Part I, the education material item; Finance Act 2025 narrows newspapers'),
         ('nssf_coverage_scope', ('Sheria inahusu Tanzania Bara', 'waliojiajiri', 'wageni walioajiriwa Tanzania Bara'), ('ya lazima', 'ya hiari'), 'NSSF Act Part III: the Act applies to ...; it says neither compulsory nor voluntary'),
         ('tin_apply_duty_scope', ('Mtu yeyote', 'siku 15', 'Sheria ya Fedha 2026'), ('raia pekee', 'wageni'), 'Tax Administration Act TIN section as substituted by Finance Act 2026 s.72: a person, no citizenship limb; the row states nothing about non-citizens'),
+        # 2026-12-07 (founder: the royalties row is a LIVE wrong answer and ships first): Swahili-first row, FA2026 s.27(c)(i)(aa) deleted the sports-entity limb. It must say 15% and 10%, and name NO separate sports-club rate.
+        ('royalties_wht_rate', ('Asilimia 15 kwa wakazi na wasio wakazi', 'filamu, kanda za video na kurekodi sauti ni asilimia 10', 'haina kiwango tofauti tangu 1 Julai 2026'), ('5%', 'five percent', 'asilimia 5 kwa klabu'), 'First Schedule para 4(b) after Finance Act 2026 s.27(c)(i)(aa)'),
+        ('company_name_maintenance_fee', ('TZS 50,000', 'utunzaji wa jina la kampuni'), ('kuhifadhi', 'reservation', 'kuhifadhi jina'), 'BRELA item Ada ya utunzaji wa Jina la Kampuni: maintenance, not reservation'),
         ('GN605A_sector_count', ('sekta 16', 'hakina kiwango kimoja'), ('ndogo 46', 'sekta ndogo'),
          'GN 605A First Schedule lists 16 sectors; the Order does not state a sub-sector count (46 was our count of lettered sub-items, not a figure the Order states)'),
         ('GN605A_key_sector_rates', ('one- and two-star hotels and lodgings', 'TZS 195,000'), ('Hotel bars/restaurants',),

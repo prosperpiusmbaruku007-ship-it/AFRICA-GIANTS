@@ -32,7 +32,7 @@ A pattern in the wrong language is indistinguishable from a working pattern by e
 that only asks whether a guard FIRES -- because it never fires, on anything, and neither does
 a guard with nothing to catch. Only planting a specimen in the served language separates them.
 
-THE SECOND INSTANCE, found by the sweep rather than by accident: presumptive_tax_ceiling_100m.
+THE SECOND INSTANCE, found by the sweep rather than by accident: presumptive_tax_ceiling.
 Its guards against the stale TZS 100,000,000 ceiling covered two orderings and missed the two
 most natural Swahili ones -- including the construction the fact's own text uses. See
 eval/controls/scan_wrong_pattern_language_assumption.py and its artifact.
@@ -154,7 +154,7 @@ def test_patterns_do_not_fire_on_the_correct_part_xii_citation(text):
     assert not _fires("act_section_12", text)
 
 
-# --- presumptive_tax_ceiling_100m -------------------------------------------
+# --- presumptive_tax_ceiling -------------------------------------------
 
 _CEIL_MUST_FIRE = [
     pytest.param("Kikomo cha makadirio ni TZS 100,000,000.",
@@ -182,14 +182,14 @@ _CEIL_MUST_NOT_FIRE = [
 
 @pytest.mark.parametrize("text", _CEIL_MUST_FIRE)
 def test_presumptive_ceiling_patterns_fire_on_the_stale_100m(text):
-    assert _fires("presumptive_tax_ceiling_100m", text), (
+    assert _fires("presumptive_tax_ceiling", text), (
         "The stale TZS 100,000,000 ceiling went uncaught. It was doubled to 200,000,000 by "
         "Finance Act 2026 s.27(a)(i), verified verbatim 2026-09-01.")
 
 
 @pytest.mark.parametrize("text", _CEIL_MUST_NOT_FIRE)
 def test_presumptive_ceiling_patterns_spare_correct_and_historical_text(text):
-    assert not _fires("presumptive_tax_ceiling_100m", text), (
+    assert not _fires("presumptive_tax_ceiling", text), (
         "The guard flagged correct or correctly-historical text. Stating what the ceiling "
         "USED to be is not an error, and a guard that forbids saying so makes the model "
         "unable to explain a change it is right about.")

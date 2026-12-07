@@ -51,9 +51,10 @@
   },
   "royalties_wht_rate": {
    "by": "founder",
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "number": 14,
-   "text_sha256": "ea6d4f3bb1184793b620fa9856ad675a36ebf6fb50d4bb8ea69d066533cc5ee1"
+   "text_sha256": "802ce0ca22fa71111bf814350464ab7cf90298d5f61ca5b2d5946fd8ed25785c",
+   "source": "rewritten text (15% default; 10% film / video / sound recordings; the 5% sports-entity limb deleted by Finance Act 2026 s.27(c)(i)(aa)), founder approval 2026-12-07; the approval of 2026-12-06 is superseded"
   },
   "provisional_tax_instalments": {
    "by": "founder",
@@ -509,6 +510,13 @@
    "number": 41,
    "text_sha256": "26a04e7e9f890a7a528b0081f2e244e46a5279588ed5ad3e55cc045f9ef1bcc6",
    "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days"
+  },
+  "company_name_maintenance_fee": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 37,
+   "text_sha256": "0703e46eff86938989933a112c7f69d599085db732c057665c7d6e47257b9e01",
+   "source": "renamed from company_name_reservation_fee (BRELA item 'Ada ya utunzaji wa Jina la Kampuni'), founder approval 2026-12-07; HIGH churn, expires after 30 days"
   }
  },
  "03": {
@@ -918,6 +926,316 @@
    "number": 13,
    "text_sha256": "b27bc18dc49a7ff91b2a55f4c0935d108a8d65e62f0b6abe6aae044e1c8ea4c5",
    "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  }
+ },
+ "08": {
+  "gn487a_full_legal_name": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 1,
+   "text_sha256": "cebef7ef8331ce9ca1114b8a6da182efa08880b737467559a07f9d11effc311e",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_vs_gn605a_disambiguation": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 2,
+   "text_sha256": "6639953460635f07a94210c39c256f78b60a39e1615028c56982888471f27e94",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_legal_authority": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 3,
+   "text_sha256": "32635b73179f5d78d53c837698d056df3691905c8c3b7841cb3302a5d132bcd8",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_salon_exception": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 4,
+   "text_sha256": "eebdb429b1fc62182db9ba8344b5aaf8e915c398c6d9178ff77378406a75fd91",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_1": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 5,
+   "text_sha256": "b57ea56f51072a2e02b42e938e590f46c2a4160eb72e0227c56443930ee0f7fe",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_2": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 6,
+   "text_sha256": "65865d82170a3b4a67dc3bf955f9054b9cf75f9be442e0d46952e74e123577cc",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_3": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 7,
+   "text_sha256": "cabaaeaa8e78a2bda51ce5468635665d675bd66ec58cb38cb9a2a3e413979272",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_4": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 8,
+   "text_sha256": "eebdb429b1fc62182db9ba8344b5aaf8e915c398c6d9178ff77378406a75fd91",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_5": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 9,
+   "text_sha256": "e14acd6d88e84dbbf19093160fe7c05a21cd61372a962e690e3922c0e46a6c72",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_6": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 10,
+   "text_sha256": "89f3e3f8db385397cd11a227f7a2803c079cc1eeecb12a43fdf74342555dd988",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_7": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 11,
+   "text_sha256": "0a7da9e9db6b5c86b10753e52b6f1350c20a5f70b48d6ba753802b871f24fdd3",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_8": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 12,
+   "text_sha256": "8c2275474fe2ccc1c780e00b2ac6cc418813493dc51b080208624b7697ca037d",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_9": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 13,
+   "text_sha256": "707715ea7d3e2ebecc7b0d1d73c56671fc8b6d325b027a2d2f4ea70353c24a78",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_10": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 14,
+   "text_sha256": "7c156486a661987233192292b920253c2c7b4b7b7a2bda4234031ddfff599586",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_11": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 15,
+   "text_sha256": "924cd6831dbfef79c37f04690425b728bdc24a094f9c0f9494b1a68d621cab93",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_12": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 16,
+   "text_sha256": "523e8e2bbc6b577f146be658230be6dd4539078c0f123e875482aeeb7c7e22b8",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_13": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 17,
+   "text_sha256": "441dd4d46e53bdb57f144b864fc1fdf4f8c0a3d8447b11d18b371fbe0e32259f",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_14": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 18,
+   "text_sha256": "c84b36ea763b11da7537dbfe8dcd00dd3e893aa36c571e56447a1c2272fe6fb8",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_prohibited_activity_15": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 19,
+   "text_sha256": "76c8cd39e98caba27629795e87479730f0848f5f4995d4426634d04b6e4ca29f",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "gn487a_total_prohibited_activities": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 20,
+   "text_sha256": "4963d531a5480309ae53210f62207212d5e2fcc9566fcefebac31de5bd227f2f",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "penalty_imprisonment_non_citizen": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 21,
+   "text_sha256": "97a1a7c4a64b0c306248c21dc9879c539be77d87ed41b8494ddd405443d2fc5b",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "penalty_fine_tanzanian_citizen": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 22,
+   "text_sha256": "84fb64fcecde7092fe47b2e2e02d1de2f1211cce204d56a88f9277d5264e2e78",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "penalty_imprisonment_tanzanian_citizen": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 23,
+   "text_sha256": "4e3cf7d821ac39a65966ea1fff658fb5284fe70a20e114c2f9c8be724fb1261e",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review; GN 487A provenance (primary_source + verified_by) recorded in the locked fact the same day, text unchanged"
+  },
+  "vat_refund_when": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 24,
+   "text_sha256": "4721c4774dc128d58c28319afcea2976703a2cb14ddaab6b0a74fc2cadce25c1",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "vat_credit_sale_timing": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 25,
+   "text_sha256": "d96b2686cd92e74c496fd1ecee59b33a3f0f13eec35d95c359d4eeb02b7a8d67",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review (EDITED then approved: #25 first sentence dropped, 'return' -> 'ritani' in #29/#30, 'currency point moja' in #31)"
+  },
+  "input_vat_passenger_vehicle": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 26,
+   "text_sha256": "038de08ef4f73b2b4db66a1a5664b6c4a0663b3790f6cb3704d6820c01d9c018",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "vat_registration_who_must": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 27,
+   "text_sha256": "d1cda232519c69af61f1a2b0de92112b1fe1d729e3c898298fa02ea8ea84cc46",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "vat_withholding_mixed_supply": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 28,
+   "text_sha256": "f9275eee1cfec1dfdf015ca32450952e5ec834dbc8d06e8009a472aecd44a65b",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "individual_income_tax_return": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 29,
+   "text_sha256": "112bc87e0b03f900557cfa4e6c1be96b68dc408d19ebdfaff55f9849ff21935d",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review (EDITED then approved: #25 first sentence dropped, 'return' -> 'ritani' in #29/#30, 'currency point moja' in #31)"
+  },
+  "corporate_income_tax_return": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 30,
+   "text_sha256": "70692eeb65ab643e1b665ed78807fd4a941547753f5e7c0c5c2ad3ae2e53b2d2",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review (EDITED then approved: #25 first sentence dropped, 'return' -> 'ritani' in #29/#30, 'currency point moja' in #31)"
+  },
+  "late_return_penalty": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 31,
+   "text_sha256": "835690357d19cd49888abc97d3c080dd18955b3d4ddad9321b0c386d13fb3da2",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review (EDITED then approved: #25 first sentence dropped, 'return' -> 'ritani' in #29/#30, 'currency point moja' in #31)"
+  },
+  "presumptive_tax_ceiling": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 32,
+   "text_sha256": "8a9913cef59ef0c48679a39f3bc5478d4bb9c0e01412daf5dde98b842e13c84c",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "presumptive_tax_bands": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 33,
+   "text_sha256": "ba77260039e3a5da514dbb951c6ae1930f81ba82ef4a395e34ea17feb0a45d60",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "dividend_withholding_rate": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 34,
+   "text_sha256": "46acd9aff87ac4676d4a85d015178c8934ddaecd0eccefc48fba89f5f9fd3dd3",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "professional_service_fee_wht": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 35,
+   "text_sha256": "a743855ac82c4f4e2bef814772e4e8575f86b7045cfa5276a27108188fd11d7f",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "company_annual_return_deadline": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 36,
+   "text_sha256": "ab19138230b9f0a2978c770d33de8240321bc7070e92a89e5b7cf279b7f68cc0",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "vat_exempt_unprocessed_agricultural_produce": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 37,
+   "text_sha256": "2b5dd5a062a94bfdacebb5b97a7ac67fbae51924ebff828f533e7350be02d3e0",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "vat_exports_zero_rated": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 38,
+   "text_sha256": "15327e6d0774b4712ecffd17221ebf8cf081a3157bfae6ceb276af39bf5d69d2",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "vat_education_services_exempt": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 39,
+   "text_sha256": "ca1c218df20f0bf9b8e7261b2b8c046bfac8ae331ef3b36c7f85a26bd9e0f9ec",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "vat_residential_property_exempt": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 40,
+   "text_sha256": "7b9c92cf4b7fda91e975395952299660e5f3477be6fcbb6416049eb413a81f4c",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "vat_insurance_exempt_kinds": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 41,
+   "text_sha256": "1bf99f52d49c3dc47f467aca1efe0d63221a310ef76570fea61761e498d7900b",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "vat_exempt_education_materials": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 42,
+   "text_sha256": "7b2babd20bb17b58b65d10a4f06d498d0488d9cc47f2d280299fbed1b6874363",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "nssf_coverage_scope": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 43,
+   "text_sha256": "47a11eaf5a85fe77782f96a8162bc8f4b913ed93dd60c60ab9ddcd49d14cfd4d",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
+  },
+  "tin_apply_duty_scope": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 44,
+   "text_sha256": "47a72a79435aab54cecbb3859c44fb6fb080a941744c918699760c95e095563a",
+   "source": "statement batch 8, founder approval 2026-12-07 after the advisor's review"
   }
  }
 }

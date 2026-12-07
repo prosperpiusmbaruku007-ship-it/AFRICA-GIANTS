@@ -1,0 +1,725 @@
+{
+  "_what": "Local offline dry-run of the HELD R15 regen package refreshed 2026-12-07 (224 -> 233): in-place revisions, the Zanzibar row, eight scope-fact rows, two renames and the royalties correction, before Kaggle.",
+  "_model": "intfloat/multilingual-e5-base",
+  "_offline": "HF_HUB_OFFLINE=1; weights already cached locally. The regen header's 'weights do not download locally' is true of DOWNLOADING, not of loading.",
+  "prospective_row_count": 233,
+  "deployed_row_count": 224,
+  "⚠️_rag_fact_count_must_be_bumped": {
+    "from": 224,
+    "to": 233,
+    "where": "kaggle/chike_config.json rag_fact_count",
+    "⛔_WHEN": "IN THE SAME COMMIT AS THE FETCHED .npy/.json ARTIFACTS, NEVER BEFORE. modal_app.py asserts this count against the loaded index and REFUSES TO SERVE on a mismatch (verified live 2026-08-24: HTTP 500). The config is fetched from GitHub at runtime, so bumping it while production still holds the old index takes production DOWN."
+  },
+  "anchor_uniqueness_new_guards": [
+    {
+      "guard": "GN 605A lowest rate is TZS 80,000 (not 175,000)",
+      "anchor": "cha chini kabisa ni TZS 80,000",
+      "matches": 1,
+      "rows": [
+        74
+      ]
+    },
+    {
+      "guard": "GN 605A lowest rate, second phrasing",
+      "anchor": "cha chini kabisa ni TZS 80,000",
+      "matches": 1,
+      "rows": [
+        74
+      ]
+    },
+    {
+      "guard": "PAYE late payment: shilling values",
+      "anchor": "kwa kampuni (currency points 15)",
+      "matches": 1,
+      "rows": [
+        1
+      ]
+    },
+    {
+      "guard": "Late return penalty: shilling values",
+      "anchor": "au TZS 100,000 (mtu binafsi)",
+      "matches": 1,
+      "rows": [
+        207
+      ]
+    },
+    {
+      "guard": "PAYE Zanzibar is the same as the Mainland",
+      "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+      "matches": 1,
+      "rows": [
+        224
+      ]
+    },
+    {
+      "guard": "Zanzibar income tax (second phrasing)",
+      "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+      "matches": 1,
+      "rows": [
+        224
+      ]
+    },
+    {
+      "guard": "Severance: kiinua mgongo",
+      "anchor": "Severance au kiinua mgongo",
+      "matches": 1,
+      "rows": [
+        214
+      ]
+    },
+    {
+      "guard": "VAT: unprocessed produce exempt",
+      "anchor": "ambazo hazijasindikwa",
+      "matches": 1,
+      "rows": [
+        225
+      ]
+    },
+    {
+      "guard": "VAT: farm produce (second phrasing)",
+      "anchor": "ambazo hazijasindikwa",
+      "matches": 1,
+      "rows": [
+        225
+      ]
+    },
+    {
+      "guard": "VAT: exports zero-rated",
+      "anchor": "nje ya Jamhuri ya Muungano",
+      "matches": 1,
+      "rows": [
+        226
+      ]
+    },
+    {
+      "guard": "VAT: exports (second phrasing)",
+      "anchor": "nje ya Jamhuri ya Muungano",
+      "matches": 1,
+      "rows": [
+        226
+      ]
+    },
+    {
+      "guard": "VAT: school fees",
+      "anchor": "iliyoidhinishwa na Waziri wa elimu",
+      "matches": 1,
+      "rows": [
+        227
+      ]
+    },
+    {
+      "guard": "VAT: university fees (second phrasing)",
+      "anchor": "iliyoidhinishwa na Waziri wa elimu",
+      "matches": 1,
+      "rows": [
+        227
+      ]
+    },
+    {
+      "guard": "VAT: residential rent",
+      "anchor": "upangishaji wa nyumba ya kuishi",
+      "matches": 1,
+      "rows": [
+        228
+      ]
+    },
+    {
+      "guard": "VAT: selling a plot",
+      "anchor": "upangishaji wa nyumba ya kuishi",
+      "matches": 1,
+      "rows": [
+        228
+      ]
+    },
+    {
+      "guard": "VAT: insurance",
+      "anchor": "bima mtawanyo",
+      "matches": 1,
+      "rows": [
+        229
+      ]
+    },
+    {
+      "guard": "VAT: life insurance (second phrasing)",
+      "anchor": "bima mtawanyo",
+      "matches": 1,
+      "rows": [
+        229
+      ]
+    },
+    {
+      "guard": "VAT: school books",
+      "anchor": "ensaiklopidia",
+      "matches": 1,
+      "rows": [
+        230
+      ]
+    },
+    {
+      "guard": "VAT: newspapers (second phrasing)",
+      "anchor": "ensaiklopidia",
+      "matches": 1,
+      "rows": [
+        230
+      ]
+    },
+    {
+      "guard": "NSSF: who is covered",
+      "anchor": "Sheria inahusu Tanzania Bara",
+      "matches": 1,
+      "rows": [
+        231
+      ]
+    },
+    {
+      "guard": "NSSF: self-employed (second phrasing)",
+      "anchor": "Sheria inahusu Tanzania Bara",
+      "matches": 1,
+      "rows": [
+        231
+      ]
+    },
+    {
+      "guard": "TIN: who must apply",
+      "anchor": "Mtu yeyote anayeanza ajira",
+      "matches": 1,
+      "rows": [
+        232
+      ]
+    },
+    {
+      "guard": "TIN: a foreigner (second phrasing)",
+      "anchor": "Mtu yeyote anayeanza ajira",
+      "matches": 1,
+      "rows": [
+        232
+      ]
+    },
+    {
+      "guard": "Royalties: rate",
+      "anchor": "haina kiwango tofauti tangu 1 Julai 2026",
+      "matches": 1,
+      "rows": [
+        25
+      ]
+    },
+    {
+      "guard": "Royalties: sports club",
+      "anchor": "haina kiwango tofauti tangu 1 Julai 2026",
+      "matches": 1,
+      "rows": [
+        25
+      ]
+    },
+    {
+      "guard": "BRELA: company name maintenance fee",
+      "anchor": "ada ya kutunza jina la kampuni",
+      "matches": 1,
+      "rows": [
+        97
+      ]
+    },
+    {
+      "guard": "BRELA: keeping the company name (second phrasing)",
+      "anchor": "ada ya kutunza jina la kampuni",
+      "matches": 1,
+      "rows": [
+        97
+      ]
+    }
+  ],
+  "anchor_faults_ALL_committed_guards": [
+    {
+      "guard": "OSHA/WCF small-count (Q14 verbatim)",
+      "anchor": "osha husajili",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 69,
+          "key": "osha_vs_wcf_roles"
+        },
+        {
+          "row": 70,
+          "key": "small_headcount_still_register"
+        }
+      ],
+      "accepted_benign": true
+    },
+    {
+      "guard": "OSHA/WCF small-count (Q14 verbatim)",
+      "anchor": "wcf huanza",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 69,
+          "key": "osha_vs_wcf_roles"
+        },
+        {
+          "row": 70,
+          "key": "small_headcount_still_register"
+        }
+      ],
+      "accepted_benign": true
+    },
+    {
+      "guard": "OSHA/WCF small-count (Q14 verbatim)",
+      "anchor": "mfanyakazi wa kwanza",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 69,
+          "key": "osha_vs_wcf_roles"
+        },
+        {
+          "row": 70,
+          "key": "small_headcount_still_register"
+        }
+      ],
+      "accepted_benign": true
+    }
+  ],
+  "anchor_faults_blocking": [],
+  "new_guards": [
+    {
+      "name": "GN 605A lowest rate is TZS 80,000 (not 175,000)",
+      "anchor": "cha chini kabisa ni TZS 80,000",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the lowest-rate clause exists only in the rewritten row 74 (the old English row called 175,000 the floor); served ranks were 101/80/93",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026",
+        "Kima cha chini cha mshahara (GN 605A): hakina kiwango kimoja kwa nchi nzima — kila sekta ina chake, sekta 16. ",
+        "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari "
+      ]
+    },
+    {
+      "name": "GN 605A lowest rate, second phrasing",
+      "anchor": "cha chini kabisa ni TZS 80,000",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same clause, a different phrasing",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026",
+        "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango v",
+        "PAYE kwa mshahara wa TZS 800,000 ni TZS 78,000 kamili. Hii ni jibu la mwisho, si mahesabu ya ziada."
+      ]
+    },
+    {
+      "name": "PAYE late payment: shilling values",
+      "anchor": "kwa kampuni (currency points 15)",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the shilling-valued corporate figure exists only in the revised PAYE row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, ",
+        "PAYE inalipwa lini? Mwajiri analipa PAYE aliyokata kwa TRA ndani ya siku 7 baada ya mwisho wa kila mwezi, yaan",
+        "Ukichelewesha kulipa mchango wa NSSF, adhabu (penalty) ni ASILIMIA 5 ya kiasi kisicholipwa."
+      ]
+    },
+    {
+      "name": "Late return penalty: shilling values",
+      "anchor": "au TZS 100,000 (mtu binafsi)",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the shilling-valued corporate figure exists only in the revised late-return row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Adhabu ya kuchelewa kuwasilisha return ya VAT au kodi ya mapato ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.",
+        "Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malip",
+        "Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pes"
+      ]
+    },
+    {
+      "name": "PAYE Zanzibar is the same as the Mainland",
+      "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the NEW row (224 -> 225): the only row that says PAYE is the same for Zanzibar",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango v",
+        "PAYE kwa mshahara wa TZS 800,000 ni TZS 78,000 kamili. Hii ni jibu la mwisho, si mahesabu ya ziada.",
+        "PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje? Kila ngazi inatozwa kwenye KIASI KINACHOZIDI mwanzo wake:"
+      ]
+    },
+    {
+      "name": "Zanzibar income tax (second phrasing)",
+      "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row, a different phrasing",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango v",
+        "Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi? Ndiyo, ni mapato ya ajira: yanaingia kwe",
+        "Return ya kodi ya mapato ya mtu binafsi: kila mtu awasilishe return ndani ya miezi 6 baada ya mwisho wa mwaka "
+      ]
+    },
+    {
+      "name": "Severance: kiinua mgongo",
+      "anchor": "Severance au kiinua mgongo",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the colloquial word now leads the row; it ranked 7 before",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi? Ndiyo, ni mapato ya ajira: yanaingia kwe",
+        "Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, ",
+        "duration of maternity cash benefit: 12 weeks"
+      ]
+    },
+    {
+      "name": "VAT: unprocessed produce exempt",
+      "anchor": "ambazo hazijasindikwa",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the produce list exists only in the new row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa y",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz",
+        "VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji w"
+      ]
+    },
+    {
+      "name": "VAT: farm produce (second phrasing)",
+      "anchor": "ambazo hazijasindikwa",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa y",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz",
+        "VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji w"
+      ]
+    },
+    {
+      "name": "VAT: exports zero-rated",
+      "anchor": "nje ya Jamhuri ya Muungano",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the export definition exists only in the new row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Mauzo ya nje yanatozwa VAT kiasi gani? Asilimia 0 (zero-rated): bidhaa zinazoondolewa Tanzania Bara kwenda mah",
+        "Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18 -- kiwango cha kawaida cha Tanza",
+        "Naweza kudai VAT ya manunuzi (input VAT)? Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT y"
+      ]
+    },
+    {
+      "name": "VAT: exports (second phrasing)",
+      "anchor": "nje ya Jamhuri ya Muungano",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Mauzo ya nje yanatozwa VAT kiasi gani? Asilimia 0 (zero-rated): bidhaa zinazoondolewa Tanzania Bara kwenda mah",
+        "Naweza kudai VAT ya manunuzi (input VAT)? Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT y",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz"
+      ]
+    },
+    {
+      "name": "VAT: school fees",
+      "anchor": "iliyoidhinishwa na Waziri wa elimu",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the educational services row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Ada za shule na huduma za elimu zinatozwa VAT? Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na ",
+        "Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, m",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz"
+      ]
+    },
+    {
+      "name": "VAT: university fees (second phrasing)",
+      "anchor": "iliyoidhinishwa na Waziri wa elimu",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Ada za shule na huduma za elimu zinatozwa VAT? Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na ",
+        "Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, m",
+        "Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pes"
+      ]
+    },
+    {
+      "name": "VAT: residential rent",
+      "anchor": "upangishaji wa nyumba ya kuishi",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the residential property row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji w",
+        "Adhabu ya kuchelewa kuwasilisha return ya VAT au kodi ya mapato ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz"
+      ]
+    },
+    {
+      "name": "VAT: selling a plot",
+      "anchor": "upangishaji wa nyumba ya kuishi",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 2,
+      "top3": [
+        "Naweza kudai VAT ya manunuzi (input VAT)? Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT y",
+        "VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji w",
+        "Je nahitaji mashine ya risiti (EFD)? Ndiyo, kwa default, bila kujali kiasi cha mauzo yako (hata ukiuza milioni"
+      ]
+    },
+    {
+      "name": "VAT: insurance",
+      "anchor": "bima mtawanyo",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the insurance kinds row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz",
+        "Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa y",
+        "Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, m"
+      ]
+    },
+    {
+      "name": "VAT: life insurance (second phrasing)",
+      "anchor": "bima mtawanyo",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz",
+        "Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa y",
+        "VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji w"
+      ]
+    },
+    {
+      "name": "VAT: school books",
+      "anchor": "ensaiklopidia",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the education materials row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, m",
+        "Ada za shule na huduma za elimu zinatozwa VAT? Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na ",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz"
+      ]
+    },
+    {
+      "name": "VAT: newspapers (second phrasing)",
+      "anchor": "ensaiklopidia",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, m",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz",
+        "Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pes"
+      ]
+    },
+    {
+      "name": "NSSF: who is covered",
+      "anchor": "Sheria inahusu Tanzania Bara",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the coverage row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri, wageni wali",
+        "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul",
+        "NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz"
+      ]
+    },
+    {
+      "name": "NSSF: self-employed (second phrasing)",
+      "anchor": "Sheria inahusu Tanzania Bara",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 2,
+      "top3": [
+        "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul",
+        "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri, wageni wali",
+        "NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz"
+      ]
+    },
+    {
+      "name": "TIN: who must apply",
+      "anchor": "Mtu yeyote anayeanza ajira",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the TIN scope row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Nani anatakiwa kuomba TIN? Mtu yeyote anayeanza ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi anao",
+        "Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji a",
+        "presumptive tax bands: Kodi ya makadirio (presumptive income tax) kwa mtu binafsi, kwa MAUZO ya mwaka: hadi TZ"
+      ]
+    },
+    {
+      "name": "TIN: a foreigner (second phrasing)",
+      "anchor": "Mtu yeyote anayeanza ajira",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Nani anatakiwa kuomba TIN? Mtu yeyote anayeanza ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi anao",
+        "Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji a",
+        "presumptive tax bands: Kodi ya makadirio (presumptive income tax) kwa mtu binafsi, kwa MAUZO ya mwaka: hadi TZ"
+      ]
+    },
+    {
+      "name": "Royalties: rate",
+      "anchor": "haina kiwango tofauti tangu 1 Julai 2026",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the revised royalties row (a live wrong answer until it ships)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Zuio la kodi la mirabaha ni asilimia ngapi? Asilimia 15 kwa wakazi na wasio wakazi; mirabaha ya filamu, kanda ",
+        "Gawio (dividend) linakatwa kodi ya zuio asilimia ngapi? Kampuni iliyoorodheshwa Soko la Hisa la Dar es Salaam:",
+        "Kodi ya zuio kwa mshauri, wakili, mhasibu, mkaguzi, mhandisi au huduma nyingine za kitaalamu: mkazi 5%, asiye "
+      ]
+    },
+    {
+      "name": "Royalties: sports club",
+      "anchor": "haina kiwango tofauti tangu 1 Julai 2026",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the sports-club question the deleted limb used to answer",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Zuio la kodi la mirabaha ni asilimia ngapi? Asilimia 15 kwa wakazi na wasio wakazi; mirabaha ya filamu, kanda ",
+        "WCF (Workers Compensation Fund): mwajiri analipa asilimia 0.5 ya jumla ya mishahara yote kila mwezi. Si kiasi ",
+        "council service levy is a cap not a rate: Ushuru wa huduma wa halmashauri (service levy): sheria inaweka KIKOM"
+      ]
+    },
+    {
+      "name": "BRELA: company name maintenance fee",
+      "anchor": "ada ya kutunza jina la kampuni",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the renamed maintenance-fee row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Ada ya utunzaji wa jina la kampuni BRELA ni shilingi ngapi? TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 202",
+        "Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhuisha (renewal) TZS 30,000; mfu",
+        "Ada nyingine za kuwasilisha nyaraka BRELA: kuwasilisha memorandum na articles ni TZS 66,000; stempu kwa kila n"
+      ]
+    },
+    {
+      "name": "BRELA: keeping the company name (second phrasing)",
+      "anchor": "ada ya kutunza jina la kampuni",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Ada ya utunzaji wa jina la kampuni BRELA ni shilingi ngapi? TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 202",
+        "business name maintenance fee: The BRELA annual business-name maintenance/operating fee ('ada ya uendeshaji', ",
+        "Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhuisha (renewal) TZS 30,000; mfu"
+      ]
+    }
+  ],
+  "displacement_regressions_caused_by_this_package": [],
+  "pre_existing_failures_not_caused_by_this_package": [],
+  "changed_rows_self_retrieve": [
+    {
+      "key": "GN605A_rate_range",
+      "row": 74,
+      "self_retrieves": true
+    },
+    {
+      "key": "paye_penalty_rate",
+      "row": 1,
+      "self_retrieves": true
+    },
+    {
+      "key": "late_return_penalty",
+      "row": 207,
+      "self_retrieves": true
+    },
+    {
+      "key": "severance_pay_income_tax",
+      "row": 214,
+      "self_retrieves": true
+    },
+    {
+      "key": "zanzibar_individual_income_tax_same_bands",
+      "row": 224,
+      "self_retrieves": true
+    },
+    {
+      "key": "royalties_wht_rate",
+      "row": 25,
+      "self_retrieves": true
+    },
+    {
+      "key": "company_name_maintenance_fee",
+      "row": 97,
+      "self_retrieves": true
+    },
+    {
+      "key": "presumptive_tax_bands",
+      "row": 169,
+      "self_retrieves": true
+    },
+    {
+      "key": "presumptive_tax_ceiling",
+      "row": 170,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_exempt_unprocessed_agricultural_produce",
+      "row": 225,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_exports_zero_rated",
+      "row": 226,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_education_services_exempt",
+      "row": 227,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_residential_property_exempt",
+      "row": 228,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_insurance_exempt_kinds",
+      "row": 229,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_exempt_education_materials",
+      "row": 230,
+      "self_retrieves": true
+    },
+    {
+      "key": "nssf_coverage_scope",
+      "row": 231,
+      "self_retrieves": true
+    },
+    {
+      "key": "tin_apply_duty_scope",
+      "row": 232,
+      "self_retrieves": true
+    }
+  ],
+  "verdict": "SAFE TO RUN"
+}

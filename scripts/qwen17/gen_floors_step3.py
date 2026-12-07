@@ -47,7 +47,7 @@ _POLAR_EN = re.compile(r"^(can|do|does|is|are|will|should|must)\b", re.I)
 _PLACEHOLDER = re.compile(r"<[^>]+>")
 # A fact whose approved statement was REWRITTEN and awaits the founder's re-approval. An item that depends on it (as its fact or its twin's) is DORMANT: it builds no rows (a base row without its twin would teach "Sina taarifa" with no
 # counter-example) and is not a validation error; it revives by itself when the approval is recorded. R35: a hold without an expiry lapses, so each entry carries one and tests/test_step3_banks.py FAILS once it has passed.
-REAPPROVAL_PENDING = {"royalties_wht_rate": "2026-12-14"}      # FA2026 s.27(c)(i)(aa) deleted the 5% sports-entity limb; statement rewritten 2026-12-07
+REAPPROVAL_PENDING = {}      # EMPTY since 2026-12-07: royalties_wht_rate was re-approved the same day (FA2026 s.27(c)(i)(aa)); its dormant bank items revived with no edit to the approved bank file. Add {key: iso expiry} here only while a statement awaits re-approval.
 FRAME_ROUTE = {"topic": "other", "ask": "other", "st": True}      # the same frame the AB banks use (docs/qwen17_phrase_banks/step2a_scope_about.json)
 
 

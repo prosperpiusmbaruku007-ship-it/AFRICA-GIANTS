@@ -27,3 +27,6 @@
 **Add here, in the same commit, every new served-row fix** (and extend the dry run's guards and the RUN doc): the row, why, the measured rank before and after, and what holds it.
 
 **Before this package is released:** bump `EXPECTED_HEAD` in `kaggle/regenerate_rag_e5.py` to the final packaging commit (it is `591aaf9` today, which predates the Zanzibar row, the new guards and gates), re-run the dry run, and re-read the RUN doc against the dry-run JSON. A held package is edited, not re-created.
+
+**Refreshed 2026-12-07 (founder):** dry run now `eval/index_quality/dryrun_regen_2026_12_07.py` -> `eval/results/dryrun_regen_2026_12_07.json`: 224 -> 233 rows, SAFE TO RUN, 37 payload gates, 27 new guards all top-3 (royalties row 25 at rank 1 on both phrasings, **first to ship: live wrong answer**). Rows 169/170 differ from served (keys renamed). Still HELD under R48.
+

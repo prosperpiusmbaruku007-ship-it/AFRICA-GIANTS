@@ -34,7 +34,7 @@ def test_required_topics_match_the_founders_list():
 
 def test_known_keys_map_where_the_founder_expects():
     expect = {"tin_apply_deadline": "tax_administration", "record_keeping_period": "tax_administration", "late_return_penalty": "tax_administration", "rent_wht_rate": "withholding_tax",
-              "dividend_withholding_rate": "withholding_tax", "professional_service_fee_wht": "withholding_tax", "minimum_turnover_tax": "income_tax", "presumptive_tax_bands_2022": "income_tax",
+              "dividend_withholding_rate": "withholding_tax", "professional_service_fee_wht": "withholding_tax", "minimum_turnover_tax": "income_tax", "presumptive_tax_bands": "income_tax",
               "corporate_tax_rate": "income_tax", "council_service_levy_is_a_cap_not_a_rate": "business_licence_levies", "market_dues_no_national_amount": "business_licence_levies",
               "gn487a_nature": "non_citizen_rules", "permit_class_c_categories": "non_citizen_rules", "sdl_rate": "sdl", "wcf_contribution_base": "wcf", "domestic_worker_minimum_wage": "minimum_wage",
               "efd_not_every_business": "efd", "annual_leave_days": "employment_terms", "form_number_payment_credit_slip": "sdl", "small_headcount_still_register": "osha"}

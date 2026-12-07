@@ -1,4 +1,4 @@
-# Answer statements, batch 01 (41 facts; 40 approved by the founder)
+# Answer statements, batch 01 (41 facts; 41 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -106,15 +106,13 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** the fact's earlier (revoked 2022) average is NOT quoted (R5)
 - **Checks:** OK
 
-### 14. `royalties_wht_rate` (withholding_tax) — **VOID (text changed after approval)**
+### 14. `royalties_wht_rate` (withholding_tax) — **APPROVED**
 
 - **Fact (served index row):** royalties wht rate: The DEFAULT withholding tax rate on royalty payments is 15% for BOTH residents and non-residents (Income Tax Act Cap.332 First Schedule para 4(b), via s.82). ONE CARVE-OUT remains: royalties for cinematographic films, video tapes and sound recordings are 10% (added by Finance Act 2022 s.72(b)(i)). The former carve-out for royalties paid to a resident sports entity or the Tanzania Football Federation (added by Finance Act 2024 s.46(b)(i)) was DELETED by Finance Act 2026 s.27(c)(i)(aa), in operati
 - **Swahili statement:** Zuio la kodi la mirabaha ni asilimia 15 kwa wakazi na wasio wakazi. Mirabaha ya filamu, kanda za video na kurekodi sauti ni asilimia 10.
 - **Source:** Income Tax Act, Cap.332, First Schedule para 4(b), as amended by Finance Act 2022 s.72(b) and Finance Act 2024 s.46(b) | status: CONFIRMED -- corrected 2026-08-31 (carve | verified_by: yes
 - **Note:** -
 - **Checks:** OK
-
-APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 ### 15. `provisional_tax_instalments` (income_tax) — **APPROVED**
 
@@ -332,4 +330,4 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** the fact's earlier 20th-of-month rule is NOT carried (history)
 - **Checks:** OK
 
-*Mechanical checks failing: 6 of 41. Approved: 40 of 41.*
+*Mechanical checks failing: 6 of 41. Approved: 41 of 41.*

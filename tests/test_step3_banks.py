@@ -465,6 +465,7 @@ def test_no_s1_miss_phrase_carries_a_history_word_the_builder_would_reject():
 def test_a_dormant_item_builds_nothing_and_is_not_an_error_and_the_hold_has_not_expired(tmp_path, monkeypatch):
     """A fact whose statement awaits re-approval (royalties_wht_rate, 2026-12-07) makes the items that depend on it DORMANT: no rows (never a base row without its twin), no validation error. R35: the hold carries an expiry."""
     import datetime
+    monkeypatch.setitem(G3.REAPPROVAL_PENDING, "royalties_wht_rate", "2999-01-01")      # the real table is EMPTY (resolved 2026-12-07): the mechanism is exercised with a synthetic hold
     for key, expiry in G3.REAPPROVAL_PENDING.items():
         assert datetime.date.fromisoformat(expiry) >= datetime.date.today(), "the re-approval hold on %s has EXPIRED (%s): re-approve the statement or decide" % (key, expiry)
     item = {"t": "Zuio la mirabaha ni asilimia ngapi, na zuio la pango ni asilimia ngapi?", "reg": "business", "fact": "royalties_wht_rate", "ask": "R", "miss": "zuio la pango", "lack": "pango",

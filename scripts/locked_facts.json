@@ -2678,7 +2678,9 @@
       "487a.{0,30}business licensing order(?!.*prohibition)"
     ],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): paragraph 1 (citation).",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: paragraph 1: 'This Order may be cited as the Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025.'"
   },
   "gn487a_vs_gn605a_disambiguation": {
     "fact": "GN 487A and GN 605A are two DIFFERENT Government Notices and must never be conflated. GN 487A = Government Notice No. 487A = The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025 (effective 28 July 2025; bars non-citizens from 15 business activities). GN 605A = Government Notice No. 605A = the Private Sector Minimum Wage Order (gazetted 13 October 2025, effective 1 January 2026; sets minimum wages, revokes the 2022 wage order). Different numbers, different subjects, different Ministries. Asking for GN 487A's name must NOT return 605A, and asking about minimum wage must NOT return 487A.",
@@ -2688,140 +2690,180 @@
       "605a.{0,20}(ni sawa na|is the same as|same as).{0,20}487a"
     ],
     "source": "GN487A Official Gazette (Govt Notice No.487A, 28/7/2025); GN605A (PKF Eastern Africa, Oct 2025) -- both verified from primary sources",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): cover page and paragraph 1.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: the cover page and paragraph 1 name the Order; GN 605A is a different instrument (the minimum wage Order, read from data/source_documents/labour/gn605a_2025_kazi_go_tz_official.pdf)"
   },
   "gn487a_legal_authority": {
     "fact": "GN487A is made under the Business Licensing Act (Cap. 101), section 14A(2)",
     "correct_value": "Business Licensing Act Cap. 101, section 14A(2)",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): the heading 'Made under section 14A(2)'.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: the heading: 'THE BUSINESS LICENSING ACT, (CAP. 101) ORDER (Made under section 14A(2))'"
   },
   "gn487a_salon_exception": {
     "fact": "Salon business is prohibited for non-citizens UNLESS conducted in a hotel or for tourism purposes",
     "correct_value": "Salon prohibited unless in a hotel or for tourism purposes",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 4.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 4: 'Salon business unless the business is conducted in a hotel or for tourism purposes.'"
   },
   "gn487a_prohibited_activity_1": {
     "fact": "Prohibited activity 1: Sale of goods on a wholesale and retail basis, excluding supermarkets, specialised product outlets, and wholesale centers for local producers",
     "correct_value": "wholesale and retail sale of goods (excl. supermarkets, specialised outlets, wholesale centers for local producers)",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 1.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 1: 'The business of sale of goods on a wholesale and retail basis, excluding supermarkets, specialised product outlets, and wholesale centers for local producers.'"
   },
   "gn487a_prohibited_activity_2": {
     "fact": "Prohibited activity 2: Mobile money transfers",
     "correct_value": "Mobile money transfers",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 2.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 2: 'Mobile money transfers.'"
   },
   "gn487a_prohibited_activity_3": {
     "fact": "Prohibited activity 3: Repair of mobile phones and electronic devices",
     "correct_value": "Repair of mobile phones and electronic devices",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 3.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 3: 'Repair of mobile phones and electronic devices.'"
   },
   "gn487a_prohibited_activity_4": {
     "fact": "Prohibited activity 4: Salon business unless conducted in a hotel or for tourism purposes",
     "correct_value": "Salon business (unless hotel/tourism)",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 4.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 4: 'Salon business unless the business is conducted in a hotel or for tourism purposes.'"
   },
   "gn487a_prohibited_activity_5": {
     "fact": "Prohibited activity 5: Home, office and environmental cleanliness",
     "correct_value": "Home, office and environmental cleanliness",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 5.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 5: 'Home, office and environmental cleanliness.'"
   },
   "gn487a_prohibited_activity_6": {
     "fact": "Prohibited activity 6: Small-scale mining",
     "correct_value": "Small-scale mining",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 6.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 6: 'Small-scale mining.'"
   },
   "gn487a_prohibited_activity_7": {
     "fact": "Prohibited activity 7: Postal activities and parcel delivery within the country",
     "correct_value": "Postal activities and parcel delivery within the country",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 7.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 7: 'Postal activities and parcel delivery within the country.'"
   },
   "gn487a_prohibited_activity_8": {
     "fact": "Prohibited activity 8: Tour guiding within the country",
     "correct_value": "Tour guiding within the country",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 8.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 8: 'Tour guiding within the country.'"
   },
   "gn487a_prohibited_activity_9": {
     "fact": "Prohibited activity 9: Establishment and operation of radio and television",
     "correct_value": "Establishment and operation of radio and television",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 9.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 9: 'Establishment and operation of radio and television.'"
   },
   "gn487a_prohibited_activity_10": {
     "fact": "Prohibited activity 10: Operation of museums or curio shops",
     "correct_value": "Operation of museums or curio shops",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 10.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 10: 'Operation of museums or curio shops.'"
   },
   "gn487a_prohibited_activity_11": {
     "fact": "Prohibited activity 11: Brokerage or agency in businesses and real estate",
     "correct_value": "Brokerage or agency in businesses and real estate",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 11.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 11: 'Brokerage or agency in businesses and real estate.'"
   },
   "gn487a_prohibited_activity_12": {
     "fact": "Prohibited activity 12: Clearing and forwarding services",
     "correct_value": "Clearing and forwarding services",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 12.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 12: 'Clearing and forwarding services.'"
   },
   "gn487a_prohibited_activity_13": {
     "fact": "Prohibited activity 13: On-farm crop purchasing operations",
     "correct_value": "On-farm crop purchasing operations",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 13.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 13: 'On-farm crop purchasing operations.'"
   },
   "gn487a_prohibited_activity_14": {
     "fact": "Prohibited activity 14: Ownership or operation of gambling machines or devices, except within casino premises",
     "correct_value": "Gambling machines/devices ownership or operation (except within casino premises)",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 14.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 14: 'Ownership or operation of gambling machines or devices, except within casino premises.'"
   },
   "gn487a_prohibited_activity_15": {
     "fact": "Prohibited activity 15: Ownership and operation of micro and small industries",
     "correct_value": "Ownership and operation of micro and small industries",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): Schedule item 15.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: Schedule item 15: 'Ownership and operation of micro and small industries.'"
   },
   "gn487a_total_prohibited_activities": {
     "fact": "GN487A Schedule lists exactly 15 prohibited business activities for non-citizens",
     "correct_value": "15 prohibited activities",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): the Schedule (fifteen numbered items).",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: the Schedule, items 1 to 15 (counted: fifteen)"
   },
   "gn487a_signatory": {
     "fact": "GN487A was signed by Selemani Saidi Jafo, Minister for Industry and Trade, at Dodoma on 25 July 2025",
     "correct_value": "Selemani Saidi Jafo, Minister for Industry and Trade, 25 July 2025",
     "wrong_patterns": [],
     "source": "GN487A Official Gazette -- Govt Notice No. 487A, Special Gazette No.5 Vol.106, published 28/7/2025; verified from primary PDF",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): the signature block.",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: the signature block: 'Dodoma, 25th July, 2025, SELEMANI SAIDI JAFO, Minister for Industry and Trade'"
   },
   "unpaid_contribution_penalty_rate": {
     "correct_value": "five %",
@@ -3009,7 +3051,9 @@
     "source": "data/source_documents\\immigration\\gn487a_official_gazette.pdf",
     "section": "Business Licensing (Prohibition of Business Activities for Non-Citizens GN. NO.4",
     "approved": "manual_review — Tier 1 employer-facing compliance facts",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): paragraph 3(3)(a).",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: paragraph 3(3)(a): 'a fine of not less than ten million shillings or imprisonment for a term not exceeding six months and revocation of visa and resident permit'"
   },
   "penalty_imprisonment_non_citizen": {
     "correct_value": "six months null",
@@ -3017,7 +3061,9 @@
     "source": "data/source_documents\\immigration\\gn487a_official_gazette.pdf",
     "section": "Business Licensing (Prohibition of Business Activities for Non-Citizens GN. NO.4",
     "approved": "manual_review — Tier 1 employer-facing compliance facts",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): paragraph 3(3)(a).",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: paragraph 3(3)(a): 'a fine of not less than ten million shillings or imprisonment for a term not exceeding six months and revocation of visa and resident permit'"
   },
   "penalty_fine_tanzanian_citizen": {
     "correct_value": "five million TZS",
@@ -3025,7 +3071,9 @@
     "source": "data/source_documents\\immigration\\gn487a_official_gazette.pdf",
     "section": "Business Licensing (Prohibition of Business Activities for Non-Citizens GN. NO.4",
     "approved": "manual_review — Tier 1 employer-facing compliance facts",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): paragraph 3(3)(b).",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: paragraph 3(3)(b): 'a fine of five million shillings or imprisonment for a term not exceeding three months'"
   },
   "penalty_imprisonment_tanzanian_citizen": {
     "correct_value": "three months null",
@@ -3033,7 +3081,9 @@
     "source": "data/source_documents\\immigration\\gn487a_official_gazette.pdf",
     "section": "Business Licensing (Prohibition of Business Activities for Non-Citizens GN. NO.4",
     "approved": "manual_review — Tier 1 employer-facing compliance facts",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "primary_source": "The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025, Government Notice No. 487A published 28 July 2025 (Special Supplement No. 7 to the Special Gazette No. 5 Vol. 106), made under the Business Licensing Act Cap.101 s.14A(2): paragraph 3(3)(b).",
+    "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: paragraph 3(3)(b): 'a fine of five million shillings or imprisonment for a term not exceeding three months'"
   },
   "contribution_rate_emplyees": {
     "correct_value": "10 %",
@@ -3108,7 +3158,7 @@
     "correction_note": "2026-11-17: this fact read CONFIRMED for three months and stated the pre-2014 rule. R29 mode 2 (an out-of-date edition); the amending instrument governs. The KEY still says 30_june and is kept: renaming it would orphan the index anchors, the sync check and the tests (R27). Frozen test sets np_13 / s2_07 recorded the same error in their answer text and label: see their sidecar files.",
     "_key_note": "the key embeds a SUPERSEDED value (30 June); read the fact, not the key"
   },
-  "presumptive_tax_bands_2022": {
+  "presumptive_tax_bands": {
     "fact": "Kodi ya makadirio (presumptive income tax) kwa mtu binafsi, kwa MAUZO ya mwaka: hadi TZS 4,000,000 = TZS 0; zaidi ya 4,000,000 hadi 7,000,000 = TZS 100,000 (asiyetunza kumbukumbu) au 3% ya mauzo yanayozidi 4,000,000 (anayetunza); zaidi ya 7,000,000 hadi 11,000,000 = TZS 250,000 (asiyetunza) au TZS 90,000 pamoja na 3% ya yanayozidi 7,000,000 (anayetunza); kuanzia 11,000,001 hadi 200,000,000 = 4.0% ya mauzo yote (ilikuwa asilimia 3.5, ilipanda WEF 1 Julai 2026). Pia: mfanyabiashara mpya mwenye TIN aliyoipata kwa ajili ya kuanzisha biashara hii ndani ya miezi 12 anaweza kustahili msamaha wa TZS 0 (hadi TZS 200,000,000 za mauzo) -- LAKINI si wa moja kwa moja, lazima aombe kwa Kamishna na aidhinishwe.",
     "correct_value": "0 / 100,000 / 250,000 or 3% marginal / 4.0% of turnover above 11M (WEF 2026-07-01, was 3.5%); new-business first-12-months exemption available on application+grant, para 2(3)-(4)",
     "wrong_patterns": [
@@ -3123,10 +3173,10 @@
     "verified_date": "2026-08-16",
     "verified_by": "Direct verbatim read of Finance Act 2026 s.27(a), 2026-09-01, fetched in full (not summarized) specifically because a ceiling change + rate change + new exemption in one amendment is where a further change could hide -- confirmed no other change to this paragraph beyond the three named. Quoted: 'deleting the figure \"100,000,000\" and substituting for it the figure \"200,000,000\"' (ceiling); new top-band row reads '4.0% of turnover'; new row 2 states the exemption 'NIL - for the first twelve months from the date of obtaining the Taxpayer Identification Number', new para 2(4) requires application and Commissioner grant, not automatic.",
     "status": "CONFIRMED -- corrected 2026-09-01 (rate/ceiling/new exemption, see correction_note)",
-    "correction_note": "STALE-CONSTANT INCIDENT, found 2026-09-01 while verifying an unrelated PAYE fact, not by any scheduled recheck. This fact (and its sibling presumptive_tax_ceiling_100m) were verified 2026-08-16 against 'Finance Act 2020 to 2025' -- a comment that was true when written but became a silent trap the moment Finance Act 2026 (enacted 30 June 2026, IN FORCE 1 July 2026 -- before this fact's own 2026-08-16 verification date) touched the same paragraph and was never re-checked. The verification checked a fixed historical year range instead of every Finance Act gazetted as of the actual verification date. Root cause and the general lesson for every other locked fact and rates.py constant citing a Finance Act range: PROGRESS.md, 'PRESUMPTIVE ENGINE STALE-CONSTANT INCIDENT', 2026-09-01. The shipped compute engine (chike/rules_engine/presumptive.py) carried the same stale 3.5%/100,000,000 values and has been corrected in the same pass -- see rates.py's module comment for the full verbatim amendment text.",
+    "correction_note": "STALE-CONSTANT INCIDENT, found 2026-09-01 while verifying an unrelated PAYE fact, not by any scheduled recheck. This fact (and its sibling presumptive_tax_ceiling) were verified 2026-08-16 against 'Finance Act 2020 to 2025' -- a comment that was true when written but became a silent trap the moment Finance Act 2026 (enacted 30 June 2026, IN FORCE 1 July 2026 -- before this fact's own 2026-08-16 verification date) touched the same paragraph and was never re-checked. The verification checked a fixed historical year range instead of every Finance Act gazetted as of the actual verification date. Root cause and the general lesson for every other locked fact and rates.py constant citing a Finance Act range: PROGRESS.md, 'PRESUMPTIVE ENGINE STALE-CONSTANT INCIDENT', 2026-09-01. The shipped compute engine (chike/rules_engine/presumptive.py) carried the same stale 3.5%/100,000,000 values and has been corrected in the same pass -- see rates.py's module comment for the full verbatim amendment text.",
     "verified_as_at": "2026-09-01"
   },
-  "presumptive_tax_ceiling_100m": {
+  "presumptive_tax_ceiling": {
     "fact": "Kodi ya makadirio hutumika tu kwa mtu binafsi mwenye mauzo yasiyozidi TZS 200,000,000 kwa mwaka (ilikuwa TZS 100,000,000, iliongezwa WEF 1 Julai 2026). Zaidi ya hapo hutozwa kodi ya mapato kwa viwango vya kawaida vya mtu binafsi.",
     "correct_value": "TZS 200,000,000 annual turnover ceiling (WEF 2026-07-01, was TZS 100,000,000)",
     "wrong_patterns": [
@@ -3141,7 +3191,7 @@
     "primary_source": "Income Tax Act Cap 332 First Schedule para 2(2), as amended by the Finance Act 2026 s.27(a)(i), in force 1 July 2026; TRA Taxes and Duties at a Glance 2025/26 for the pre-2026 figure.",
     "verified_date": "2026-08-16",
     "verified_by": "Direct verbatim read of Finance Act 2026 s.27(a)(i), 2026-09-01: 'deleting the figure \"100,000,000\" and substituting for it the figure \"200,000,000\"'.",
-    "status": "CONFIRMED -- corrected 2026-09-01 (ceiling doubled, see presumptive_tax_bands_2022's correction_note for the full stale-constant incident)",
+    "status": "CONFIRMED -- corrected 2026-09-01 (ceiling doubled, see presumptive_tax_bands's correction_note for the full stale-constant incident)",
     "verified_as_at": "2026-09-01"
   },
   "presumptive_excluded_services": {

@@ -1,0 +1,45 @@
+{
+ "_what": "Authored question batch 01o (2026-12-07): the 8 questions of royalties_wht_rate that were PARKED when its approved statement lost the 5% sports-entity / TFF limb (Finance Act 2026 s.27(c)(i)(aa)); RE-READ against the founder-approved rewritten text and RESTORED. None asks about the sports club or Football Federation rate.",
+ "royalties_wht_rate": [
+  {
+   "q": "Zuio la kodi kwenye mirabaha linatozwa kwa kiwango gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nikilipwa mirabaha ya wimbo wangu, kodi inakatwa asilimia ngapi?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni inayonilipa mirabaha ya kazi yangu ya sanaa inakata kodi kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "nimekodisha jina la bidhaa yangu, mrabaha ninaolipwa unakatwa kodi ya ngapi?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "zuio la mirabha ni asilimia ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "WHT ya mirabaha",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "braza, mirabaha ya nyimbo zangu inakatwa kodi asilimia ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  },
+  {
+   "q": "royalties zinakatwa withholding tax ya asilimia ngapi?",
+   "reg": "mix",
+   "ask": "R"
+  }
+ ]
+}

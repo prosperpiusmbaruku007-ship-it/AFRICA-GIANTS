@@ -1,0 +1,1990 @@
+{
+ "_what": "Authored question batch 01p (2026-12-07): the 44 facts of statement batch 08 approved by the founder 2026-12-07, written in two parts (the 15 GN 487A activities from one natural template with a per-activity phrase, then 29 hand-written sets). Eight registers each; every yes/no carries its lead; no figure or 3-word run of the statement is copied.",
+ "gn487a_prohibited_activity_1": [
+  {
+   "q": "Je, mgeni anaruhusiwa kufanya biashara ya duka la jumla au la rejareja Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kufanya biashara ya duka la jumla au la rejareja?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kufanya biashara ya duka la jumla au la rejareja, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kufanya biashara ya duka la jumla au la rejareja hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do wholesale and retail trade? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kufanya biashar ya duka la jumla au la rejareja",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "biashara ya jumla na rejareja wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kufanya biashara ya duka la jumla au la rejareja?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_2": [
+  {
+   "q": "Je, mgeni anaruhusiwa kuendesha huduma ya mobile money Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kuendesha huduma ya mobile money?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kuendesha huduma ya mobile money, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kuendesha huduma ya mobile money hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do mobile money transfers? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kuendesh huduma ya mobile money",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "mobile money wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kuendesha huduma ya mobile money?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_3": [
+  {
+   "q": "Je, mgeni anaruhusiwa kutengeneza simu na vifaa vya umeme vidogo Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kutengeneza simu na vifaa vya umeme vidogo?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kutengeneza simu na vifaa vya umeme vidogo, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kutengeneza simu na vifaa vya umeme vidogo hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do phone repair? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kutengenez simu na vifaa vya umeme vidogo",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "kutengeneza simu wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kutengeneza simu na vifaa vya umeme vidogo?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_5": [
+  {
+   "q": "Je, mgeni anaruhusiwa kufanya usafi wa ofisi na nyumba za watu Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kufanya usafi wa ofisi na nyumba za watu?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kufanya usafi wa ofisi na nyumba za watu, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kufanya usafi wa ofisi na nyumba za watu hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do cleaning services? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kufany usafi wa ofisi na nyumba za watu",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "huduma za usafi wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kufanya usafi wa ofisi na nyumba za watu?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_6": [
+  {
+   "q": "Je, mgeni anaruhusiwa kuchimba madini kwa kiwango kidogo Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kuchimba madini kwa kiwango kidogo?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kuchimba madini kwa kiwango kidogo, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kuchimba madini kwa kiwango kidogo hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do small-scale mining? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kuchimb madini kwa kiwango kidogo",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "uchimbaji mdogo wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kuchimba madini kwa kiwango kidogo?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_7": [
+  {
+   "q": "Je, mgeni anaruhusiwa kusafirisha vifurushi na barua ndani ya Tanzania Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kusafirisha vifurushi na barua ndani ya Tanzania?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kusafirisha vifurushi na barua ndani ya Tanzania, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kusafirisha vifurushi na barua ndani ya Tanzania hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do parcel delivery? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kusafirish vifurushi na barua ndani ya tanzania",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "usafirishaji wa vifurushi wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kusafirisha vifurushi na barua ndani ya Tanzania?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_8": [
+  {
+   "q": "Je, mgeni anaruhusiwa kuwaongoza watalii ndani ya Tanzania Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kuwaongoza watalii ndani ya Tanzania?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kuwaongoza watalii ndani ya Tanzania, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kuwaongoza watalii ndani ya Tanzania hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do tour guiding? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kuwaongoz watalii ndani ya tanzania",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "kuongoza watalii wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kuwaongoza watalii ndani ya Tanzania?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_9": [
+  {
+   "q": "Je, mgeni anaruhusiwa kuanzisha kituo cha redio au runinga Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kuanzisha kituo cha redio au runinga?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kuanzisha kituo cha redio au runinga, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kuanzisha kituo cha redio au runinga hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do running a radio or TV station? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kuanzish kituo cha redio au runinga",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "redio na runinga wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kuanzisha kituo cha redio au runinga?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_10": [
+  {
+   "q": "Je, mgeni anaruhusiwa kufungua jumba la makumbusho au duka la zawadi Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kufungua jumba la makumbusho au duka la zawadi?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kufungua jumba la makumbusho au duka la zawadi, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kufungua jumba la makumbusho au duka la zawadi hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do running a museum or curio shop? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kufungua jumba la makumbush au duka la zawadi",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "makumbusho na curio wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kufungua jumba la makumbusho au duka la zawadi?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_11": [
+  {
+   "q": "Je, mgeni anaruhusiwa kuwa dalali wa nyumba na viwanja Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kuwa dalali wa nyumba na viwanja?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kuwa dalali wa nyumba na viwanja, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kuwa dalali wa nyumba na viwanja hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do real estate brokerage? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kuwa dalali wa nyumba na viwanj",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "udalali wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kuwa dalali wa nyumba na viwanja?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_12": [
+  {
+   "q": "Je, mgeni anaruhusiwa kufanya kazi ya kuondoa mizigo bandarini Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kufanya kazi ya kuondoa mizigo bandarini?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kufanya kazi ya kuondoa mizigo bandarini, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kufanya kazi ya kuondoa mizigo bandarini hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do clearing and forwarding? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kufanya kazi ya kuondoa mizigo bandarin",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "clearing na forwarding wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kufanya kazi ya kuondoa mizigo bandarini?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_13": [
+  {
+   "q": "Je, mgeni anaruhusiwa kununua mazao moja kwa moja mashambani Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kununua mazao moja kwa moja mashambani?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kununua mazao moja kwa moja mashambani, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kununua mazao moja kwa moja mashambani hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do buying crops on the farm? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kununua mazao moja kwa moja mashamban",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "ununuzi wa mazao shambani wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kununua mazao moja kwa moja mashambani?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_14": [
+  {
+   "q": "Je, mgeni anaruhusiwa kuweka mashine za kamari Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kuweka mashine za kamari?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kuweka mashine za kamari, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kuweka mashine za kamari hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do owning gambling machines? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kuweka mashin za kamari",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "mashine za kamari wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kuweka mashine za kamari?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_15": [
+  {
+   "q": "Je, mgeni anaruhusiwa kumiliki kiwanda kidogo Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kumiliki kiwanda kidogo?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kumiliki kiwanda kidogo, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kumiliki kiwanda kidogo hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do owning a small industry? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kumilik kiwanda kidogo",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "viwanda vidogo wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kumiliki kiwanda kidogo?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_prohibited_activity_4": [
+  {
+   "q": "Je, mgeni anaruhusiwa kufungua saluni Tanzania?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mimi si raia wa Tanzania, naweza kufungua saluni?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya wageni inataka kufungua saluni, tunaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "rafiki yangu mgeni anataka kufungua saluni hapa kwetu, sheria inasemaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "can a foreigner do opening a salon? GN 487A inasemaje?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni anaruhusiwa kufungu saluni",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "saluni wageni GN 487A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, mgeni anaweza kufungua saluni?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "gn487a_full_legal_name": [
+  {
+   "q": "Amri ya GN 487A inaitwa nini kwa jina lake kamili?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "GN 487A ni sheria gani hasa, jina lake kamili ni lipi?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "tunahitaji kuandika jina rasmi la GN 487A kwenye barua yetu, linaandikwaje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "nasikia kuna amri ya GN 487A, inaitwaje rasmi?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "full name ya GN 487A ni gani?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "jina kamili la gn 487a ni lipi",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "GN 487A jina rasmi",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya mkuu, GN 487A ni amri gani na jina lake rasmi?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "gn487a_vs_gn605a_disambiguation": [
+  {
+   "q": "Kuna tofauti gani kati ya GN 487A na GN 605A?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "GN 487A na GN 605A ni kitu kimoja?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mhasibu wangu amechanganya GN 487A na GN 605A, zinahusu nini kila moja?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "nimesikia GN 487A na GN 605A, zote ni za mishahara?",
+   "reg": "rural",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "difference ya GN 487A na GN 605A ni nini?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "gn 487a na gn 605a zinatofautianaje",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "GN 487A vs GN 605A",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "braza, GN 487A na GN 605A zinahusu nini?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "gn487a_legal_authority": [
+  {
+   "q": "GN 487A imetolewa chini ya sheria gani?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "GN 487A inatokana na sheria ipi?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "tunahitaji kujua mamlaka ya kisheria ya GN 487A, ni sheria gani?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "amri ya wageni kuzuiwa biashara imetolewa chini ya sheria ipi?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "legal basis ya GN 487A ni sheria gani?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "gn 487a imetolewa chini ya sheria gan",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "GN 487A sheria mama",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "mkuu, GN 487A ina msingi wa sheria gani?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "gn487a_salon_exception": [
+  {
+   "q": "Mgeni anaruhusiwa kuendesha saluni chini ya GN 487A?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "saluni inaruhusiwa kwa wageni katika hali gani?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "saluni ya mgeni inaruhusiwa chini ya masharti gani?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "mgeni anayetaka kufungua saluni mtaani anaruhusiwa?",
+   "reg": "rural",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "can a foreigner open a salon? masharti ni yapi?",
+   "reg": "mix",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "mgeni saluni ruhusa gani",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "saluni wageni isipokuwa",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, saluni kwa mgeni ina masharti gani?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "gn487a_total_prohibited_activities": [
+  {
+   "q": "Amri ya GN 487A inazuia wageni kufanya shughuli ngapi?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "ni biashara ngapi zimezuiwa kwa wageni?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "tunataka kuhesabu zilizokatazwa kwa wageni kwenye jedwali, ziko ngapi?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "wageni wamekatazwa biashara ngapi kwa jumla?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "how many activities zimebanwa kwa non-citizens?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "biashara ngap zimezuiwa kwa wageni",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "GN 487A idadi ya shughuli",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "mkuu, wageni wamezuiwa biashara ngapi?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "penalty_imprisonment_non_citizen": [
+  {
+   "q": "Mgeni anayekiuka amri ya marufuku ya biashara anaweza kufungwa kwa muda gani?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "mgeni akikamatwa anafanya biashara iliyokatazwa, kifungo ni cha muda gani?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "mfanyakazi wetu wa kigeni akivunja marufuku ya biashara, atafungwa kwa muda gani?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "mgeni akiendelea na biashara iliyozuiwa, anaweza kwenda jela kwa muda gani?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "foreigner akivunja marufuku ya biashara, jail term ni ya muda gani?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "kifungo cha mgeni anayevunja marufuku ni muda gan",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "mgeni kifungo marufuku ya biashara",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "oya mzee, mgeni akikiuka marufuku ya biashara anafungwa muda gani?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "penalty_fine_tanzanian_citizen": [
+  {
+   "q": "Raia anayemsaidia mgeni kuendesha biashara iliyokatazwa analipa faini ya kiasi gani?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nikimsaidia mgeni aendeshe biashara iliyozuiwa, faini yangu ni shilingi ngapi?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "mwenzetu Mtanzania amemuajiri mgeni kwenye biashara iliyokatazwa, atatozwa faini ya kiasi gani?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "nimemkopesha mgeni jina langu la biashara, nitalipa faini ya kiasi gani?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "Mtanzania anayemsaidia mgeni kufanya biashara iliyobanwa anatozwa fine ya ngapi?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "faini ya raia anayemsaidia mgeni ni ngap",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "raia kumsaidia mgeni faini",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "braza, nikimsaidia mgeni afanye biashara iliyozuiwa napigwa faini ya ngapi?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "penalty_imprisonment_tanzanian_citizen": [
+  {
+   "q": "Raia anayemsaidia mgeni kuendesha biashara iliyokatazwa anaweza kufungwa kwa muda gani?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nikimsaidia mgeni aendeshe biashara iliyozuiwa, naweza kufungwa kwa muda gani?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "mshirika wetu Mtanzania amemsaidia mgeni kwenye biashara iliyokatazwa, kifungo chake ni cha muda gani?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "nilimpa mgeni leseni yangu, naweza kwenda jela kwa muda gani?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "Mtanzania akimsaidia mgeni kwenye biashara iliyobanwa, jail term ni ya muda gani?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "kifungo cha raia anayemsaidia mgeni ni muda gan",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "raia kumsaidia mgeni kifungo",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "oya mkuu, nikimsaidia mgeni biashara iliyozuiwa nafungwa muda gani?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "vat_refund_when": [
+  {
+   "q": "VAT ya ziada hurejeshwaje, na ni kwa nani?",
+   "reg": "formal",
+   "ask": "H"
+  },
+  {
+   "q": "nimelipa VAT nyingi kuliko niliyokusanya, nawezaje kurudishiwa?",
+   "reg": "everyday",
+   "ask": "H"
+  },
+  {
+   "q": "biashara yetu inauza nje na ina VAT ya ziada kila mwezi, tunarudishiwa pesa?",
+   "reg": "business",
+   "ask": "H",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "nimelipia vifaa vingi vya biashara na VAT imezidi, pesa zangu napataje?",
+   "reg": "rural",
+   "ask": "H"
+  },
+  {
+   "q": "VAT refund inapatikana lini na kwa masharti gani?",
+   "reg": "mix",
+   "ask": "H"
+  },
+  {
+   "q": "vat ya ziada inarudishwaje",
+   "reg": "typo",
+   "ask": "H"
+  },
+  {
+   "q": "VAT marejesho masharti",
+   "reg": "fragment",
+   "ask": "H"
+  },
+  {
+   "q": "braza, VAT ikizidi nirudishiwe vipi pesa?",
+   "reg": "mtaani",
+   "ask": "H"
+  }
+ ],
+ "vat_credit_sale_timing": [
+  {
+   "q": "VAT inadaiwa lini kwa mauzo ya mkopo?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "nimeuza kwa mkopo bila kulipwa bado, nilipe VAT lini?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "tumetoa invoice leo na mteja atalipa mwezi ujao, VAT inadaiwa wakati gani?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "nimempa mteja mzigo na ataleta pesa baadaye, VAT nailipia lini?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "credit sale ina VAT inadaiwa lini?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "vat ya mauzo ya mkopo ni lini",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "VAT mkopo invoice muda",
+   "reg": "fragment",
+   "ask": "D"
+  },
+  {
+   "q": "oya mzee, mteja hajalipa bado, VAT yake inadaiwa lini?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "input_vat_passenger_vehicle": [
+  {
+   "q": "VAT ya pembejeo ya gari la abiria inaweza kudaiwa?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "naweza kudai VAT ya gari la ofisi tulilolinunua?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya kukodisha magari imenunua gari la abiria, tunadai VAT yake?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "nimenunua gari la kutumia kazini na kulifanyia matengenezo, VAT yake inarudishwaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "input VAT ya passenger car inadaiwa kwa masharti gani?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "vat ya gari la abiria inadaiwa",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "VAT gari la abiria pembejeo",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "braza, VAT ya burudani na gari la kazini inadaiwaje?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "vat_registration_who_must": [
+  {
+   "q": "Ni watu gani lazima wajisajili VAT hata mauzo yao yakiwa madogo?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "mimi ni wakili, lazima nijisajili VAT hata mauzo yakiwa madogo?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "tunataka kuanza biashara mwakani, tunasajiliwaje VAT mapema?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "nina ofisi ya uhasibu yenye leseni, nijisajili VAT sasa?",
+   "reg": "rural",
+   "ask": "O",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "professional anayetoa huduma za kitaalamu anajisajili VAT lini?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "nani anasajiliwa vat bila kujali mauzo",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "VAT usajili wataalamu intending trader",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya mkuu, mwenye leseni ya taaluma anajisajili VAT lini?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "vat_withholding_mixed_supply": [
+  {
+   "q": "Mauzo ya vifaa na kazi kwa pamoja yanazuiwa VAT kwa mgawanyo gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "mkandarasi anatoa vifaa na kazi kwa pamoja, VAT ya zuio inagawanywaje?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "mkataba wetu una vifaa na huduma, wakala anazuia VAT ya zuio kwa uwiano gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "nimewauzia kazi ya ujenzi pamoja na vifaa, VAT ya zuio inakatwa vipi?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "mixed supply ina withholding VAT ya uwiano gani?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "vat ya zuio bidhaa na huduma pamoja inakatwaje",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "VAT zuio mauzo mchanganyiko uwiano",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "braza, bidhaa na huduma pamoja zuio la VAT linagawanywaje?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "individual_income_tax_return": [
+  {
+   "q": "Mtu binafsi anawasilisha ritani ya kodi ya mapato lini?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "nimejiajiri, ritani yangu ya kodi ya mapato naipeleka TRA lini?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "nina biashara ya mtu mmoja, ritani ya mwaka niiwasilishe kufikia tarehe ipi?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "mimi ni mwajiriwa tu na PAYE inakatwa, ritani ni ya lazima kwangu au la?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "individual return ya income tax ni ndani ya muda gani?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "ritani ya kodi ya mapato ya mtu binafsi ni lini",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "ritani mtu binafsi kodi ya mapato muda",
+   "reg": "fragment",
+   "ask": "D"
+  },
+  {
+   "q": "oya braza, ritani yangu ya mapato nipeleke lini TRA?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "corporate_income_tax_return": [
+  {
+   "q": "Kampuni inawasilisha ritani ya kodi ya mapato ndani ya muda gani?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "kampuni yetu inaisha mwaka Desemba, ritani ya kodi ya mapato tunaipeleka lini?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "mkaguzi wetu anasema ritani ya kampuni ina tarehe ya mwisho, ni siku ipi?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "kampuni yetu ndogo inatakiwa kuwasilisha ritani ya mapato kabla ya lini?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "company income tax return deadline ni lini?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "ritani ya kodi ya kampun ni lini",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "ritani kampuni kodi ya mapato tarehe",
+   "reg": "fragment",
+   "ask": "D"
+  },
+  {
+   "q": "mkuu, kampuni inapeleka ritani ya mapato TRA lini?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "late_return_penalty": [
+  {
+   "q": "Adhabu ya kuchelewa kuwasilisha ritani ya VAT ni nini?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nimechelewa kupeleka ritani ya kodi ya mapato, nitatozwa adhabu gani?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "ritani ya VAT ya kampuni yetu imechelewa miezi miwili, adhabu yake inahesabiwaje?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "sikupeleka ritani ya mwaka kwa muda, TRA wanatoza kiasi gani cha faini?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "late filing penalty ya VAT na income tax ni kiasi gani?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "adhabu ya kuchelewa ritani ya vat ni ngap",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "ritani kuchelewa adhabu VAT kodi ya mapato",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "oya mzee, nikichelewesha ritani ya VAT napigwa adhabu gani?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "presumptive_tax_ceiling": [
+  {
+   "q": "Mfanyabiashara mdogo anaweza kutumia kodi ya makadirio hadi mauzo ya kiasi gani?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "kodi ya makadirio ni kwa mauzo ya hadi kiasi gani kwa mwaka?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "mauzo yangu ya mwaka yamezidi kiwango cha makadirio, nahamia kodi ya kawaida?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "duka langu ni kubwa kidogo, bado kodi ya makadirio inanihusu au la?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "presumptive tax ceiling ya turnover ni kiasi gani?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "kodi ya makadirio mauzo ya juu ni kiasi gan",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "kodi ya makadirio kikomo cha mauzo",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "mkuu, makadirio yanaishia mauzo ya shilingi ngapi?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "presumptive_tax_bands": [
+  {
+   "q": "Viwango vya kodi ya makadirio kwa mtu binafsi vikoje kulingana na mauzo?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "kodi ya makadirio inahesabiwaje kwa mauzo ya mwaka?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "naomba jedwali la kodi ya makadirio kwa wafanyabiashara wadogo wanaotunza kumbukumbu",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "sina kumbukumbu za mauzo, kodi ya makadirio ni kiasi gani?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "presumptive tax bands za turnover ni zipi?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "viwango vya kodi ya makadirio ni vipi",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "kodi ya makadirio jedwali",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "oya braza, makadirio ya mauzo yanatozwa kiasi gani?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "dividend_withholding_rate": [
+  {
+   "q": "Gawio linakatwa kodi ya zuio kwa kiwango gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nimelipwa gawio la kampuni, kodi ya zuio ni asilimia ngapi?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni yetu inalipa gawio kwa wanahisa, tunazuia kodi kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "nimepata gawio kutoka kampuni iliyoorodheshwa sokoni, linakatwa kiasi gani?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "dividend withholding tax rate ni ngapi?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "kodi ya zuio ya gawio ni asilimia ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "gawio kodi ya zuio kiwango",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "mkuu, gawio linakatwa kodi ya zuio asilimia ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "professional_service_fee_wht": [
+  {
+   "q": "Kodi ya zuio kwa huduma za kitaalamu ni kiasi gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nimemlipa wakili ada, nizuie kodi kiasi gani?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni yetu inalipa mshauri na mhasibu, kodi ya zuio ya huduma zao ni asilimia ngapi?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "nimemlipa mhandisi kazi ya ushauri, nimkate kodi ya ngapi?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "professional fees zina withholding tax ya asilimia ngapi?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "kodi ya zuio ya huduma za kitaalamu ni ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "zuio huduma za kitaalamu kiwango",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "braza, nikimlipa mkaguzi wa hesabu nazuia kodi ya ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "company_annual_return_deadline": [
+  {
+   "q": "Ritani ya mwaka ya kampuni inawasilishwa BRELA ndani ya muda gani?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "kampuni yangu ilianzishwa Machi, ritani ya mwaka naipeleka BRELA lini?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "tumechelewa kidogo kuwasilisha ritani ya mwaka ya kampuni, tunaweza kutozwa faini?",
+   "reg": "business",
+   "ask": "P",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "kampuni yetu ndogo inatakiwa kupeleka taarifa ya mwaka BRELA kabla ya lini?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "annual return ya BRELA deadline ni lini?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "ritani ya mwaka ya kampun brela ni lini",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "BRELA ritani ya mwaka muda wa mwisho",
+   "reg": "fragment",
+   "ask": "D"
+  },
+  {
+   "q": "mzee, ritani ya mwaka ya kampuni BRELA ni lini?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "vat_exempt_unprocessed_agricultural_produce": [
+  {
+   "q": "Ni mazao gani ya kilimo yamesamehewa VAT?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "mboga na matunda ninayouza VAT yake ikoje?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "biashara yetu inauza maziwa na mayai kwa jumla, VAT tunatoza vipi?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "nauza mahindi na unga wa mahindi sokoni, VAT inahusikaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "agricultural produce ipi ina VAT exemption?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "mazao ambayo hayatozwi vat ni yapi",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "VAT mazao ya kilimo msamaha",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, kuuza samaki na mifugo VAT ikoje?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "vat_exports_zero_rated": [
+  {
+   "q": "Mauzo ya nje yanatozwa VAT kwa kiwango gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nauza bidhaa nje ya nchi, VAT yake ni kiasi gani?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "kampuni yetu inasafirisha mizigo kwenda Kenya, VAT ya mauzo hayo ikoje?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "nimemuuzia mtalii bidhaa dukani, VAT yake ikoje?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "export sales zina VAT ya asilimia ngapi?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "vat ya mauzo ya nje ni ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "VAT mauzo ya nje zero-rated",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "mkuu, bidhaa ya kwenda nje ina VAT kiasi gani?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "vat_education_services_exempt": [
+  {
+   "q": "Ada za shule zinatozwa VAT?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "shule yetu inatoza ada, tunatakiwa kuongeza VAT?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "chuo chetu cha ufundi kimeidhinishwa na Waziri, VAT kwenye huduma za kufundisha ikoje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "nimefungua shule ya chekechea ya binafsi, VAT kwenye ada zake ikoje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "education services zimesamehewa VAT kwa taasisi zipi?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "ada za shule zina vat",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "VAT huduma za elimu msamaha",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "braza, VAT kwenye ada ya chuo kikuu ikoje?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "vat_residential_property_exempt": [
+  {
+   "q": "Kupangisha nyumba ya makazi kuna VAT?",
+   "reg": "formal",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "nina nyumba ya kupangisha familia, nitoze VAT kwa kodi ya pango?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu ya ujenzi inauza nyumba mpya iliyokamilika, VAT inatozwaje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "nauza kiwanja kisicho na jengo, VAT yake ikoje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "sale ya residential house ina VAT lini?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "kodi ya nyumba ya kuishi ina vat",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "VAT nyumba za kuishi ardhi wazi",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya mkuu, kuuza nyumba ya makazi VAT ikoje?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "vat_insurance_exempt_kinds": [
+  {
+   "q": "Ni aina gani za bima zimesamehewa VAT?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "bima ya maisha ninayolipa ina VAT?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "kampuni yetu inalipia bima ya fidia ya wafanyakazi, kuna VAT?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "nimekata bima ya mazao na mifugo yangu, VAT inahusikaje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "reinsurance ina VAT exemption gani?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "bima zipi hazina vat",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "VAT bima msamaha aina",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "braza, bima ya afya inatozwa VAT?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Hapana."
+  }
+ ],
+ "vat_exempt_education_materials": [
+  {
+   "q": "Vitabu na vifaa vya elimu vinatozwa VAT kwa kiwango gani?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "duka langu linauza vitabu vya shule, VAT natoza vipi?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "tunachapisha magazeti na vitabu, VAT kwenye mauzo ikoje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "ninauza daftari na ramani za shule, VAT yake ikoje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "books na newspapers VAT treatment ni ipi?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "vitabu vya shule vina vat",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "VAT vitabu magazeti ramani",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "mkuu, karatasi za mtihani na kamusi VAT yake ikoje?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "nssf_coverage_scope": [
+  {
+   "q": "Sheria ya NSSF inawahusu nani?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "mimi nimejiajiri, NSSF inanihusuje?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "tuna wafanyakazi wageni kwenye kampuni, NSSF inawahusuje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "nafanya kazi kwenye shirika la kimataifa Tanzania, NSSF inanihusuje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "NSSF coverage ni ya makundi gani ya wafanyakazi?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "nssf inahusu watu gani",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "NSSF nani anahusika waliojiajiri wageni",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, NSSF inawahusu wafanyakazi wa makundi gani?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "tin_apply_duty_scope": [
+  {
+   "q": "Nani anatakiwa kuomba TIN?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "mimi ni mgeni naanza biashara Tanzania, naomba TIN ndani ya siku ngapi?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "tumeajiri mtu wa kigeni, anatakiwa kuomba TIN?",
+   "reg": "business",
+   "ask": "O",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "nimeanza kazi mpya ya ajira, TIN naomba lini?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "foreigner anayeanza business anaomba TIN ndani ya muda gani?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "nani anaomba tin",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "TIN mtu yeyote ajira biashara uwekezaji",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "mkuu, mgeni mwenye uwekezaji anahitaji TIN?",
+   "reg": "mtaani",
+   "ask": "O",
+   "lead": "Ndiyo."
+  }
+ ],
+ "company_name_maintenance_fee": [
+  {
+   "q": "BRELA hutoza kiasi gani kwa kutunza jina la kampuni?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nalipa shilingi ngapi BRELA ili jina la kampuni yangu libaki kwenye daftari?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "tunataka kujua gharama ya kutunza jina la kampuni yetu BRELA, ni kiasi gani?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "jina la kampuni yangu ndogo nililipia BRELA, ada ya kulitunza ni shilingi ngapi?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "company name maintenance fee ya BRELA ni kiasi gani?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "ada ya kutunza jina la kampun brela ni ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "BRELA ada ya jina la kampuni kutunza",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "mkuu, BRELA wanachaji kiasi gani kutunza jina la kampuni?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ]
+}

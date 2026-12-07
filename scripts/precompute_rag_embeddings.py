@@ -1221,6 +1221,10 @@ CONCISE_BILINGUAL_FACTS.update(_BATCH_2026_12_05)
 # ─── 2026-12-07 (founder: write the scope facts NOW and ship them in the ONE held regen, R48): EIGHT NEW rows (225 -> 233), appended so no existing row number moves ──────────────────────────────
 # Ask-aligned lead (the asker's words first, R15), the value, then the qualifier; NO section number (R44). R28 reads: docs/decisions/2026-12-07_scope_facts_r28.md. Rank UNMEASURED until the dry run (owed: docs/regen_pending.md).
 _SCOPE_2026_12_07 = {
+    'royalties_wht_rate':
+        'Zuio la kodi la mirabaha ni asilimia ngapi? Asilimia 15 kwa wakazi na wasio wakazi; mirabaha ya filamu, kanda za video na kurekodi sauti ni asilimia 10. Mirabaha inayolipwa kwa klabu ya michezo ya mkazi au Shirikisho la Mpira wa Miguu Tanzania haina kiwango tofauti tangu 1 Julai 2026: ni asilimia 15 kama mirabaha mingine (Sheria ya Fedha 2026; Sheria ya Kodi ya Mapato).',
+    'company_name_maintenance_fee':
+        'Ada ya utunzaji wa jina la kampuni BRELA ni shilingi ngapi? TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026): ada ya kutunza jina la kampuni, tofauti na ada ya kusajili kampuni na ada ya kubadilisha jina la kampuni.',
     'vat_exempt_unprocessed_agricultural_produce':
         "Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu (nuts) na nafaka ambazo hazijasindikwa, unga wa mahindi na wa ngano, korosho, kahawa, chai, pamba, katani na miwa isiyosindikwa, soya, karanga, alizeti na mbegu za mafuta (Sheria ya VAT, jedwali la misamaha).",
     'vat_exports_zero_rated':

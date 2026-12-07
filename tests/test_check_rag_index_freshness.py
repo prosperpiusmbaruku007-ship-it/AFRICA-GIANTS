@@ -547,7 +547,7 @@ def test_content_limb_passes_on_the_real_built_texts():
     assert rep["content_matches"] is False
     assert len(REAL_TEXTS) == 233 and len(SERVED_TEXTS) == 224        # the pending package adds NINE rows (R48): zanzibar + the eight scope facts of 2026-12-07
     assert "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara" in REAL_TEXTS[224]
-    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == [1, 25, 74, 97, 207, 214]      # 97 = company_name_maintenance_fee (renamed in place 2026-12-07), 25 = royalties_wht_rate (the 5% sports-entity limb deleted by Finance Act 2026 s.27(c)(i)(aa), 2026-12-07)
+    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == [1, 25, 74, 97, 169, 170, 207, 214]      # 97 = company_name_maintenance_fee (renamed in place 2026-12-07), 25 = royalties_wht_rate, 169/170 = presumptive_tax_bands / _ceiling (keys renamed 2026-12-07, row text lost the '2022'/'100m' words) (the 5% sports-entity limb deleted by Finance Act 2026 s.27(c)(i)(aa), 2026-12-07)
     assert "TZS 300,000 kwa kampuni" in REAL_TEXTS[1] and "alama 5" in SERVED_TEXTS[1] and "kiinua mgongo" in REAL_TEXTS[214] and "TZS 300,000 (kampuni)" in REAL_TEXTS[207]
     assert "cha chini kabisa ni TZS 80,000" in REAL_TEXTS[74] and "floor" in SERVED_TEXTS[74] and "floor" not in REAL_TEXTS[74]
     assert "s.103(1)(a)" in SERVED_TEXTS[62] and "TZS 200,000" not in SERVED_TEXTS[62]
