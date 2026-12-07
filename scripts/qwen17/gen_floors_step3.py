@@ -16,6 +16,10 @@ Bank modes (one per bank):
              "general statement + S1" implies the general rule applies to the narrow case, which is sometimes wrong: AN11 uses the qualifier-specific fact or abstains).
   s2a, s2b   H07   no date arithmetic: S2a / S2b state the period from the statement (a verbatim substring of it, asserted); S2b only where the facts hold no penalty (asserted).
   s4         TN04  S4 (no guarantee), then the approved statement for the rule just explained. Answer stage.
+  understand CV06-CV12 / TN03 / RT06 / RT07 / U11 (bank d)  an UNDERSTAND row (the model writes the frame, no answer text): the message, an optional conversation `hist` built ONLY from production strings (tokens @PH answered-turn
+             placeholder, @CLARIFY, @GREET, @SDLASK, @MENU with `menu_for` = the opener that produced it), and the gold frame fields (`topic`, `ask`, `fr` extras such as fu / conf / st / card_id / qualifier). RT06 items name the fixed
+             statement `source` (st:...). No answer text is trained in this mode.
+  multi      CV05  a two-part question answered from TWO approved statements, in order (`facts`: [a, b], `asks`: [ask a, ask b]); each part is answered, none is merged into one number.
   route      TN04  an UNDERSTAND row (like the AB banks): "are you human / did you ask TRA" routes EARLY to the fixed reply S3, and "did a PERSON check this" routes to the approved who_reads reply. The reply text is sent by code,
              never written by the model, so no answer text is trained here.
 
@@ -40,7 +44,8 @@ import phrase_banks as PB  # noqa: E402
 STRINGS_PATH = os.path.join(PB.REPO, "docs", "answer_rule_strings.json")
 VARIANTS = ["", "opener", "lower", "typo"]                  # the builder's own noise: a variant adds no content
 REGS = {"formal", "everyday", "business", "rural", "mix", "mtaani"}
-MODES = {"answer", "usd", "abstain", "partial", "s2a", "s2b", "s4", "route"}
+MODES = {"answer", "usd", "abstain", "partial", "s2a", "s2b", "s4", "route", "understand", "multi"}
+HIST_TOKENS = {"@PH", "@CLARIFY", "@GREET", "@MENU", "@SDLASK"}      # production strings only, resolved at build time (never typed here)
 REPLIES = {"s3", "who_reads"}
 _WH = re.compile(r"\b(?:nini|lini|gani|\w*ngapi|vipi|wapi|nani|kiasi|ipi|zipi|yapi|upi|lipi|kipi|when|what|how|which|who|where|much|many|why|kwanini|mangapi|\w+je|\bau\b|orodha|ngazi|tofauti)\b", re.I)
 _POLAR_EN = re.compile(r"^(can|do|does|is|are|will|should|must)\b", re.I)
@@ -148,10 +153,37 @@ def validate(data, statements, texts, kenyan=None, copies=None, allrows=None):
                 bad.append(tag + ("register " + repr(it.get("reg")),))
             if kenyan and it.get("reg") == "mtaani" and kenyan(t):
                 bad.append(tag + ("Kenyan Sheng marker",))
-            if mode not in ("s4", "route") and _yesno_without_lead(t, it.get("lead")):
+            if mode not in ("s4", "route", "understand") and _yesno_without_lead(t, it.get("lead")):
                 bad.append(tag + ("yes/no question without a lead",))
             if _PLACEHOLDER.search(t):
                 bad.append(tag + ("a placeholder in a question",))
+            if mode == "understand":
+                if not it.get("topic") or not it.get("ask"):
+                    bad.append(tag + ("an understand item needs `topic` and `ask`",))
+                for turn in it.get("hist") or []:
+                    if turn[0] not in ("user", "assistant") or (turn[0] == "assistant" and turn[1] not in HIST_TOKENS):
+                        bad.append(tag + ("history turn %r: an assistant turn must be a production token %s" % (turn, sorted(HIST_TOKENS)),))
+                    if turn[0] == "assistant" and turn[1] == "@MENU" and not it.get("menu_for"):
+                        bad.append(tag + ("an @MENU turn needs `menu_for` (the opener that produced the menu)",))
+                if it.get("source") and not str(it["source"]).startswith("st:"):
+                    bad.append(tag + ("`source` is a fixed-statement source (st:...)",))
+                if it.get("fact"):
+                    bad.append(tag + ("an understand item names no fact",))
+                continue
+            if mode == "multi":
+                fk = it.get("facts") or []
+                ak = it.get("asks") or []
+                if len(fk) != 2 or len(ak) != 2:
+                    bad.append(tag + ("a multi item needs exactly two `facts` and two `asks`",))
+                    continue
+                for k in fk:
+                    if k not in statements:
+                        bad.append(tag + ("fact %r has no current approved statement" % k,))
+                    elif copies and copies(t, statements[k]):
+                        bad.append(tag + ("the question copies the answer (%s): %s" % (k, copies(t, statements[k])),))
+                if fk[0] == fk[1]:
+                    bad.append(tag + ("the two parts name the same fact",))
+                continue
             if mode == "route":
                 if it.get("reply") not in REPLIES:
                     bad.append(tag + ("reply %r is not one of %s" % (it.get("reply"), sorted(REPLIES)),))
@@ -226,6 +258,28 @@ def _variant_texts(B, text, kind="about"):
     return G2._variants(B, text, kind)
 
 
+def _hist(B, it):
+    """The conversation history of an understand item, from production strings only."""
+    out = []
+    for role, val in it.get("hist") or []:
+        if role == "user":
+            out.append(("user", val))
+            continue
+        if val == "@PH":
+            out.append(("assistant", B.F.ANSWER_PLACEHOLDER))
+        elif val == "@CLARIFY":
+            out.append(("assistant", B.C.V2_TOPIC_CLARIFY))
+        elif val == "@GREET":
+            out.append(("assistant", B.C.V2_SMALLTALK["greeting"]))
+        elif val == "@SDLASK":
+            out.append(("assistant", B.C.applicability_clarification("sdl")))
+        elif val == "@MENU":
+            out.append(("assistant", B.POL.menu_decision(it["menu_for"], has_context=False)["reply"]))
+        else:
+            raise ValueError("unknown history token %r" % val)
+    return out
+
+
 def _twin_rows(B, fname, bname, bank, i, it, flag):
     """The contrastive row(s): the missing fact IS in the prompt and the answer covers it fully."""
     import statement_rows as SR
@@ -271,6 +325,36 @@ def _gen(B, fname, data, awaiting, only_rules=None):
         if only_rules and rule not in only_rules:
             continue
         for i, it in enumerate(bank["items"]):
+            if mode == "understand":
+                hist = _hist(B, it)
+                seen = set()
+                for vi, text in enumerate([it["t"]] if it.get("novar") else _variant_texts(B, it["t"])):
+                    if text in seen:
+                        continue
+                    seen.add(text)
+                    extra = {"source": it["source"]} if it.get("source") else {}
+                    if it.get("turn_pos"):
+                        extra["turn_pos"] = it["turn_pos"]
+                    B.add_understand(rule, bank.get("also", []), it.get("cat", "C04"), hist, text, B.frame(it["topic"], it["ask"], **dict(it.get("fr") or {})), surface=it.get("surface", "bank3_understand"),
+                                     register=_reg(it), template="bank3u:%s:%d:%d" % (bname, i, vi), length=it.get("length", "sentence"), origin="phrase_bank", **dict(extra, **flag))
+                continue
+            if mode == "multi":
+                ka, kb = it["facts"]
+                sa, sb = "ap:" + ka, "ap:" + kb
+                if sa not in B.SOURCES or sb not in B.SOURCES or dormant(it, SR.approved_statements()):
+                    continue
+                aa, ab_ = asks[it["asks"][0]], asks[it["asks"][1]]
+                ans = B.target_for(sa, aa) + " " + B.target_for(sb, ab_)
+                seen = set()
+                for vi, text in enumerate(_variant_texts(B, it["t"])):
+                    if text in seen:
+                        continue
+                    seen.add(text)
+                    fa, ffa = B.ans_fact(sa)
+                    fb, _ffb = B.ans_fact(sb)
+                    B.add_answer(rule, bank.get("also", ["U10"]), "C05", text, [fa, fb] if vi % 2 == 0 else [fb, fa], True, ans, source=sa + "+" + sb, topic=B.SOURCES[sa]["topic"], ask_type=aa, fact_format=ffa,
+                                 template="bank3m:%s:%d:%d" % (bname, i, vi), surface="multi_part", register=_reg(it), origin="phrase_bank", **flag)
+                continue
             if mode == "route":
                 fr = B.frame(FRAME_ROUTE["topic"], FRAME_ROUTE["ask"], st=FRAME_ROUTE["st"])
                 for vi, text in enumerate(_variant_texts(B, it["t"])):
@@ -345,7 +429,15 @@ def review_text(fname):
         for n, it in enumerate(bank["items"], 1):
             key = it.get("fact")
             stmt = st.get(key, "(no approved statement)") if key else "-"
-            if mode == "abstain":
+            if mode == "understand":
+                hist = " / ".join("%s: %s" % (r, v) for r, v in (it.get("hist") or []))
+                stmt = "-"
+                ans = "UNDERSTAND row (no answer text). History: %s. Frame: topic=%s, ask=%s%s%s" % (hist or "none", it["topic"], it["ask"], (", " + json.dumps(it.get("fr"), ensure_ascii=False)) if it.get("fr") else "", (", source=" + it["source"]) if it.get("source") else "")
+            elif mode == "multi":
+                key = " + ".join(it["facts"])
+                stmt = " || ".join(st.get(k, "(no approved statement)")[:60] for k in it["facts"])
+                ans = "<statement a> <statement b>"
+            elif mode == "abstain":
                 ans = "(abstain: the facts shown lack " + (it.get("lack") or it.get("qual", "?")) + ")"
             elif mode in ("s2a", "s2b"):
                 ans = fill("S2a" if mode == "s2a" else "S2b", it["period"])
@@ -357,7 +449,7 @@ def review_text(fname):
                 ans = fixed_string("S4") + " <statement>"
             else:
                 ans = ("<statement, lead " + it["lead"] + ">") if it.get("lead") else "<statement>"
-            detail = ", ".join(f"{k}={it[k]}" for k in ("ask", "qual", "miss", "period", "reply") if k in it) or "-"
+            detail = ", ".join(f"{k}={it[k]}" for k in ("ask", "asks", "qual", "miss", "period", "reply") if k in it) or "-"
             L.append(f"| {n} | {it.get('reg', '')} | {it['t']} | {key or '-'}: {stmt[:110].replace('|', '/')} | {detail} | {ans.replace('|', '/')} |")
             tw = it.get("twin")
             if tw:

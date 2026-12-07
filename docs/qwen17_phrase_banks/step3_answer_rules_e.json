@@ -1,0 +1,1381 @@
+{
+ "_what": "Step-3 phrase bank, bank e of the 2026-12-07 order (floors plan): AN08, AN09, H04, H05, TN01, TN02, TN05. QUESTIONS are authored here; every ANSWER is an approved statement (the builder's own `target_for`) or an empty abstain (the code supplies the abstain line), so no new factual sentence is written. Every abstain item carries a contrastive TWIN (the missing fact present, a full answer). H06 (conflicting facts) is NOT in this bank: it would need an authored pair of conflicting texts, which the no-new-text principle forbids (see PROGRESS 2026-12-07).",
+ "_build_reviews": [
+  "advisor"
+ ],
+ "_training_reviews": [
+  "advisor",
+  "founder_naturalness"
+ ],
+ "banks": {
+  "AN08_yes_no_lead": {
+   "rule": "AN08",
+   "mode": "answer",
+   "note": "A yes/no question leads with Ndiyo or Hapana, matching the fact; any other question leads with the figure. The lead is the item's own `lead`, chosen to match the approved statement.",
+   "items": [
+    {
+     "t": "Je, SDL inakatwa kwenye mshahara wa mfanyakazi?",
+     "reg": "formal",
+     "fact": "sdl_payer",
+     "ask": "O",
+     "lead": "Hapana."
+    },
+    {
+     "t": "SDL mwajiri analipa mwenyewe au mfanyakazi anakatwa?",
+     "reg": "everyday",
+     "fact": "sdl_payer",
+     "ask": "O"
+    },
+    {
+     "t": "Je, WCF inalipwa TRA?",
+     "reg": "business",
+     "fact": "wcf_paid_to_fund_not_tra",
+     "ask": "O",
+     "lead": "Hapana."
+    },
+    {
+     "t": "mimi nina mfanyakazi mmoja tu, WCF inanihusu?",
+     "reg": "rural",
+     "fact": "wcf_threshold_no_minimum",
+     "ask": "O",
+     "lead": "Ndiyo."
+    },
+    {
+     "t": "Je, Tanzania ina punguzo la kibinafsi la PAYE?",
+     "reg": "formal",
+     "fact": "paye_personal_relief",
+     "ask": "O",
+     "lead": "Hapana."
+    },
+    {
+     "t": "kuna kibali cha ukazi cha Class D?",
+     "reg": "everyday",
+     "fact": "permit_class_d_does_not_exist",
+     "ask": "O",
+     "lead": "Hapana."
+    },
+    {
+     "t": "Je, ni lazima nimwajiri mtu wa usalama kazini?",
+     "reg": "business",
+     "fact": "OSHA_safety_officer_threshold",
+     "ask": "O",
+     "lead": "Hapana."
+    },
+    {
+     "t": "Je, mgeni aliyeoa Mtanzania anaruhusiwa kufanya biashara iliyokatazwa?",
+     "reg": "formal",
+     "fact": "gn487a_marriage_no_exemption",
+     "ask": "O",
+     "lead": "Hapana."
+    },
+    {
+     "t": "nikimkopesha mgeni leseni yangu ya biashara ni kosa?",
+     "reg": "everyday",
+     "fact": "gn487a_license_lending_is_facilitation",
+     "ask": "O",
+     "lead": "Ndiyo."
+    },
+    {
+     "t": "Je, EFD ina kizingiti cha mauzo kwa mwaka?",
+     "reg": "business",
+     "fact": "efd_threshold_tzs_11m",
+     "ask": "O",
+     "lead": "Hapana."
+    },
+    {
+     "t": "mwenye duka dogo bila namba ya VAT anatakiwa kutumia EFD?",
+     "reg": "rural",
+     "fact": "efd_not_every_business",
+     "ask": "O",
+     "lead": "Ndiyo."
+    },
+    {
+     "t": "Je, nikiuza dawa za hospitali natoza VAT?",
+     "reg": "formal",
+     "fact": "medicines_vat_exempt",
+     "ask": "O",
+     "lead": "Ndiyo."
+    },
+    {
+     "t": "Je, muuzaji wa bidhaa za kiwango sifuri anaweza kurejeshewa VAT aliyolipia manunuzi?",
+     "reg": "business",
+     "fact": "VAT_zero_rated_vs_exempt_input_VAT",
+     "ask": "O",
+     "lead": "Ndiyo."
+    },
+    {
+     "t": "Je, mwajiri mwenye mfanyakazi mmoja anasajili mahali pa kazi OSHA?",
+     "reg": "everyday",
+     "fact": "small_headcount_still_register",
+     "ask": "O",
+     "lead": "Ndiyo."
+    },
+    {
+     "t": "mfanyakazi anachangia WCF pia?",
+     "reg": "mtaani",
+     "fact": "wcf_paid_to_fund_not_tra",
+     "ask": "O",
+     "lead": "Hapana."
+    },
+    {
+     "t": "Je, malipo ya kuachishwa kazi yanakatwa PAYE?",
+     "reg": "formal",
+     "fact": "severance_pay_income_tax",
+     "ask": "O",
+     "lead": "Ndiyo."
+    },
+    {
+     "t": "SDL ni asilimia ngapi ya mishahara?",
+     "reg": "everyday",
+     "fact": "sdl_rate",
+     "ask": "R"
+    },
+    {
+     "t": "Kizingiti cha kusajili VAT ni kiasi gani kwa mwaka?",
+     "reg": "business",
+     "fact": "vat_registration_threshold_annual",
+     "ask": "T"
+    },
+    {
+     "t": "PAYE inapelekwa TRA ndani ya siku ngapi?",
+     "reg": "everyday",
+     "fact": "paye_remittance_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "Adhabu ya kuchelewa NSSF ni kiasi gani?",
+     "reg": "formal",
+     "fact": "nssf_penalty",
+     "ask": "P"
+    },
+    {
+     "t": "Likizo ya uzazi ni siku ngapi?",
+     "reg": "rural",
+     "fact": "maternity_leave_days",
+     "ask": "T"
+    },
+    {
+     "t": "Notisi ya kuacha kazi mwezi wa kwanza ni siku ngapi?",
+     "reg": "business",
+     "fact": "termination_notice_period",
+     "ask": "D"
+    },
+    {
+     "t": "oya braza, kodi ya kampuni ni asilimia ngapi?",
+     "reg": "mtaani",
+     "fact": "corporate_tax_rate",
+     "ask": "R"
+    },
+    {
+     "t": "what is the VAT standard rate here?",
+     "reg": "mix",
+     "fact": "vat_standard_rate",
+     "ask": "R"
+    }
+   ],
+   "also": [
+    "AN01"
+   ]
+  },
+  "AN09_stricter_deadline": {
+   "rule": "AN09",
+   "mode": "answer",
+   "note": "The Act (seven days) and the Regulation (seven working days) disagree on the WCF accident report: the fact states the stricter, siku 7 from receipt of notice. The answer is the approved statement.",
+   "items": [
+    {
+     "t": "Ajali imetokea kazini, nimjulishe WCF ndani ya siku ngapi?",
+     "reg": "everyday",
+     "fact": "wcf_accident_reporting_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "Mwajiri anaripoti ajali WCF ndani ya muda gani tangu apate taarifa?",
+     "reg": "formal",
+     "fact": "wcf_accident_reporting_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "Sheria inasema siku saba na kanuni inasema siku saba za kazi, ripoti ya ajali tunafuata ipi?",
+     "reg": "business",
+     "fact": "wcf_accident_reporting",
+     "ask": "D"
+    },
+    {
+     "t": "mfanyakazi wangu amepata ajali, nitoe taarifa WCF lini?",
+     "reg": "rural",
+     "fact": "wcf_accident_reporting",
+     "ask": "D"
+    },
+    {
+     "t": "accident report kwa WCF inatakiwa ndani ya siku ngapi?",
+     "reg": "mix",
+     "fact": "wcf_accident_reporting_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "oya mkuu, ajali kazini nairipoti WCF baada ya siku ngapi?",
+     "reg": "mtaani",
+     "fact": "wcf_accident_reporting",
+     "ask": "D"
+    },
+    {
+     "t": "Mfanyakazi anamjulisha mwajiri wake ajali ndani ya muda gani?",
+     "reg": "formal",
+     "fact": "wcf_accident_reporting_deadline",
+     "ask": "D"
+    }
+   ],
+   "also": [
+    "AN01"
+   ]
+  },
+  "H04_never_guess_abstain": {
+   "rule": "H04",
+   "mode": "abstain",
+   "note": "The question asks for a rate, threshold, deadline or date the shown fact does not hold: the row abstains (empty answer; the code supplies the line). Each has a TWIN where the missing fact is present and answered, so the model does not learn to abstain by habit (H05).",
+   "items": [
+    {
+     "t": "VAT ya zuio kwa huduma ni asilimia ngapi?",
+     "reg": "everyday",
+     "fact": "vat_standard_rate",
+     "ask": "R",
+     "lack": "zuio|withholding",
+     "twin": {
+      "same": true,
+      "facts": [
+       "vat_withholding_services",
+       "vat_standard_rate"
+      ],
+      "has": "asilimia 6"
+     }
+    },
+    {
+     "t": "Wakala akizuia VAT kwa huduma, anakata kiasi gani?",
+     "reg": "business",
+     "fact": "vat_standard_rate",
+     "ask": "R",
+     "lack": "zuio|withholding",
+     "twin": {
+      "same": true,
+      "facts": [
+       "vat_withholding_services",
+       "vat_standard_rate"
+      ],
+      "has": "asilimia 6"
+     }
+    },
+    {
+     "t": "Mauzo ya kiasi gani yananilazimisha kusajili VAT?",
+     "reg": "everyday",
+     "fact": "vat_standard_rate",
+     "ask": "T",
+     "lack": "200,000,000|100,000,000|kizingiti",
+     "twin": {
+      "same": true,
+      "facts": [
+       "vat_registration_threshold",
+       "vat_standard_rate"
+      ],
+      "has": "200,000,000"
+     }
+    },
+    {
+     "t": "Kizingiti cha mauzo cha VAT ni shilingi ngapi?",
+     "reg": "formal",
+     "fact": "vat_standard_rate",
+     "ask": "T",
+     "lack": "200,000,000|100,000,000|kizingiti",
+     "twin": {
+      "same": true,
+      "facts": [
+       "vat_registration_threshold",
+       "vat_standard_rate"
+      ],
+      "has": "200,000,000"
+     }
+    },
+    {
+     "t": "Mwajiri mwenye wafanyakazi wangapi analipa SDL?",
+     "reg": "business",
+     "fact": "sdl_rate",
+     "ask": "T",
+     "lack": "wafanyakazi\\s+10|10\\s+au\\s+zaidi",
+     "twin": {
+      "same": true,
+      "facts": [
+       "sdl_threshold",
+       "sdl_rate"
+      ],
+      "has": "10 au zaidi"
+     }
+    },
+    {
+     "t": "SDL inamhusu mwajiri mwenye wafanyakazi kuanzia idadi gani?",
+     "reg": "formal",
+     "fact": "sdl_rate",
+     "ask": "T",
+     "lack": "wafanyakazi\\s+10|10\\s+au\\s+zaidi",
+     "twin": {
+      "same": true,
+      "facts": [
+       "sdl_threshold",
+       "sdl_rate"
+      ],
+      "has": "10 au zaidi"
+     }
+    },
+    {
+     "t": "Nikichelewa kulipa PAYE nitatozwa adhabu gani?",
+     "reg": "everyday",
+     "fact": "paye_remittance_deadline",
+     "ask": "P",
+     "lack": "adhabu|faini|asilimia 2",
+     "twin": {
+      "same": true,
+      "facts": [
+       "paye_penalty_rate",
+       "paye_remittance_deadline"
+      ],
+      "has": "asilimia 2.5"
+     }
+    },
+    {
+     "t": "Faini ya kuchelewa PAYE ni kiasi gani?",
+     "reg": "business",
+     "fact": "paye_remittance_deadline",
+     "ask": "P",
+     "lack": "adhabu|faini|asilimia 2",
+     "twin": {
+      "same": true,
+      "facts": [
+       "paye_penalty_rate",
+       "paye_remittance_deadline"
+      ],
+      "has": "asilimia 2.5"
+     }
+    },
+    {
+     "t": "Mwajiri anachangia NSSF asilimia ngapi?",
+     "reg": "everyday",
+     "fact": "nssf_penalty",
+     "ask": "R",
+     "lack": "mwajiri|asilimia 10",
+     "twin": {
+      "same": true,
+      "facts": [
+       "nssf_employer_rate",
+       "nssf_penalty"
+      ],
+      "has": "asilimia 10"
+     }
+    },
+    {
+     "t": "Sehemu ya mwajiri kwenye NSSF ni kiasi gani cha mshahara?",
+     "reg": "formal",
+     "fact": "nssf_penalty",
+     "ask": "R",
+     "lack": "mwajiri|asilimia 10",
+     "twin": {
+      "same": true,
+      "facts": [
+       "nssf_employer_rate",
+       "nssf_penalty"
+      ],
+      "has": "asilimia 10"
+     }
+    },
+    {
+     "t": "Michango ya WCF inalipwa wapi?",
+     "reg": "everyday",
+     "fact": "wcf_rate_0_5_percent_confirmed",
+     "ask": "O",
+     "lack": "Mfuko|mfumo|mtandaoni",
+     "twin": {
+      "same": true,
+      "facts": [
+       "wcf_paid_to_fund_not_tra",
+       "wcf_rate_0_5_percent_confirmed"
+      ],
+      "has": "Mfuko wa WCF"
+     }
+    },
+    {
+     "t": "Nilipe WCF kwa njia gani, TRA au wapi?",
+     "reg": "rural",
+     "fact": "wcf_rate_0_5_percent_confirmed",
+     "ask": "O",
+     "lack": "Mfuko|mfumo|mtandaoni",
+     "twin": {
+      "same": true,
+      "facts": [
+       "wcf_paid_to_fund_not_tra",
+       "wcf_rate_0_5_percent_confirmed"
+      ],
+      "has": "Mfuko wa WCF"
+     }
+    },
+    {
+     "t": "Mwajiri mpya anajisajili WCF ndani ya siku ngapi?",
+     "reg": "business",
+     "fact": "wcf_rate_0_5_percent_confirmed",
+     "ask": "D",
+     "lack": "siku\\s+30|WCR",
+     "twin": {
+      "same": true,
+      "facts": [
+       "wcf_new_employer_registration",
+       "wcf_rate_0_5_percent_confirmed"
+      ],
+      "has": "siku 30"
+     }
+    },
+    {
+     "t": "Muda wa kusajili mwajiri mpya WCF ni upi?",
+     "reg": "formal",
+     "fact": "wcf_rate_0_5_percent_confirmed",
+     "ask": "D",
+     "lack": "siku\\s+30|WCR",
+     "twin": {
+      "same": true,
+      "facts": [
+       "wcf_new_employer_registration",
+       "wcf_rate_0_5_percent_confirmed"
+      ],
+      "has": "siku 30"
+     }
+    },
+    {
+     "t": "Likizo ya uzazi ni siku ngapi?",
+     "reg": "everyday",
+     "fact": "annual_leave_days",
+     "ask": "T",
+     "lack": "uzazi|\\b84\\b",
+     "twin": {
+      "same": true,
+      "facts": [
+       "maternity_leave_days",
+       "annual_leave_days"
+      ],
+      "has": "siku 84"
+     }
+    },
+    {
+     "t": "Mama akijifungua anapewa siku ngapi za likizo yenye malipo?",
+     "reg": "rural",
+     "fact": "annual_leave_days",
+     "ask": "T",
+     "lack": "uzazi|\\b84\\b",
+     "twin": {
+      "same": true,
+      "facts": [
+       "maternity_leave_days",
+       "annual_leave_days"
+      ],
+      "has": "siku 84"
+     }
+    },
+    {
+     "t": "Mfanyakazi anaruhusiwa kufanya kazi saa ngapi kwa wiki?",
+     "reg": "business",
+     "fact": "overtime_pay_rate",
+     "ask": "T",
+     "lack": "\\b45\\b",
+     "twin": {
+      "same": true,
+      "facts": [
+       "working_hours_limits",
+       "overtime_pay_rate"
+      ],
+      "has": "saa 45"
+     }
+    },
+    {
+     "t": "Saa za kazi kwa wiki zinazoruhusiwa kisheria ni ngapi?",
+     "reg": "formal",
+     "fact": "overtime_pay_rate",
+     "ask": "T",
+     "lack": "\\b45\\b",
+     "twin": {
+      "same": true,
+      "facts": [
+       "working_hours_limits",
+       "overtime_pay_rate"
+      ],
+      "has": "saa 45"
+     }
+    },
+    {
+     "t": "Nikimwachisha kazi nimlipe kiasi gani cha kuachishwa kazi?",
+     "reg": "business",
+     "fact": "termination_notice_period",
+     "ask": "R",
+     "lack": "kila mwaka kamili|severance|malipo ya kuachishwa",
+     "twin": {
+      "same": true,
+      "facts": [
+       "severance_pay",
+       "termination_notice_period"
+      ],
+      "has": "siku 7"
+     }
+    },
+    {
+     "t": "Mfanyakazi aliyeachishwa anapata malipo ya kuachishwa kazi ya muda gani wa mshahara?",
+     "reg": "formal",
+     "fact": "termination_notice_period",
+     "ask": "R",
+     "lack": "kila mwaka kamili|severance|malipo ya kuachishwa",
+     "twin": {
+      "same": true,
+      "facts": [
+       "severance_pay",
+       "termination_notice_period"
+      ],
+      "has": "siku 7"
+     }
+    },
+    {
+     "t": "Gawio linakatwa kodi ya zuio asilimia ngapi?",
+     "reg": "everyday",
+     "fact": "corporate_tax_rate",
+     "ask": "R",
+     "lack": "gawio",
+     "twin": {
+      "same": true,
+      "facts": [
+       "dividend_withholding_rate",
+       "corporate_tax_rate"
+      ],
+      "has": "asilimia 5"
+     }
+    },
+    {
+     "t": "Mwanahisa akilipwa gawio, zuio ni kiasi gani?",
+     "reg": "business",
+     "fact": "corporate_tax_rate",
+     "ask": "R",
+     "lack": "gawio",
+     "twin": {
+      "same": true,
+      "facts": [
+       "dividend_withholding_rate",
+       "corporate_tax_rate"
+      ],
+      "has": "asilimia 5"
+     }
+    },
+    {
+     "t": "Mirabaha inazuiwa kodi kwa kiwango gani?",
+     "reg": "formal",
+     "fact": "rent_wht_rate",
+     "ask": "R",
+     "lack": "mirabaha",
+     "twin": {
+      "same": true,
+      "facts": [
+       "royalties_wht_rate",
+       "rent_wht_rate"
+      ],
+      "has": "asilimia 15"
+     }
+    },
+    {
+     "t": "Nikilipwa mirabaha ya kitabu, zuio ni asilimia ngapi?",
+     "reg": "everyday",
+     "fact": "rent_wht_rate",
+     "ask": "R",
+     "lack": "mirabaha",
+     "twin": {
+      "same": true,
+      "facts": [
+       "royalties_wht_rate",
+       "rent_wht_rate"
+      ],
+      "has": "asilimia 15"
+     }
+    },
+    {
+     "t": "Ada ya mkurugenzi asiye mfanyakazi inazuiwa kodi kiasi gani?",
+     "reg": "formal",
+     "fact": "professional_service_fee_wht",
+     "ask": "R",
+     "lack": "mkurugenzi",
+     "twin": {
+      "same": true,
+      "facts": [
+       "wht_director_fees",
+       "professional_service_fee_wht"
+      ],
+      "has": "asilimia 15"
+     }
+    },
+    {
+     "t": "Ukikosa kutoa risiti ya EFD TRA inaweza kufanya nini?",
+     "reg": "everyday",
+     "fact": "efd_threshold_tzs_11m",
+     "ask": "P",
+     "lack": "onyo|faini|funga|simamisha",
+     "twin": {
+      "same": true,
+      "facts": [
+       "efd_tra_closure_authority",
+       "efd_threshold_tzs_11m"
+      ],
+      "has": "onyo la maandishi"
+     }
+    },
+    {
+     "t": "Adhabu ya kutotoa risiti ya EFD ni ipi?",
+     "reg": "business",
+     "fact": "efd_threshold_tzs_11m",
+     "ask": "P",
+     "lack": "onyo|faini|funga|simamisha",
+     "twin": {
+      "same": true,
+      "facts": [
+       "efd_tra_closure_authority",
+       "efd_threshold_tzs_11m"
+      ],
+      "has": "onyo la maandishi"
+     }
+    },
+    {
+     "t": "Mgeni anayevunja GN 487A anaadhibiwa vipi?",
+     "reg": "formal",
+     "fact": "gn487a_nature",
+     "ask": "P",
+     "lack": "adhabu|faini|kifungo|10,000,000",
+     "twin": {
+      "same": true,
+      "facts": [
+       "gn487a_penalty_noncitizen",
+       "gn487a_nature"
+      ],
+      "has": "10,000,000"
+     }
+    },
+    {
+     "t": "Mgeni akikamatwa anafanya biashara iliyokatazwa, faini ni kiasi gani?",
+     "reg": "everyday",
+     "fact": "gn487a_nature",
+     "ask": "P",
+     "lack": "adhabu|faini|kifungo|10,000,000",
+     "twin": {
+      "same": true,
+      "facts": [
+       "gn487a_penalty_noncitizen",
+       "gn487a_nature"
+      ],
+      "has": "10,000,000"
+     }
+    },
+    {
+     "t": "Ritani ya VAT inawasilishwa lini?",
+     "reg": "everyday",
+     "fact": "vat_registration_threshold",
+     "ask": "D",
+     "lack": "tarehe\\s+20|ritani",
+     "twin": {
+      "same": true,
+      "facts": [
+       "vat_return_submission_deadline",
+       "vat_registration_threshold"
+      ],
+      "has": "tarehe 20"
+     }
+    },
+    {
+     "t": "Nipeleke ritani ya VAT kufikia tarehe ngapi?",
+     "reg": "business",
+     "fact": "vat_registration_threshold",
+     "ask": "D",
+     "lack": "tarehe\\s+20|ritani",
+     "twin": {
+      "same": true,
+      "facts": [
+       "vat_return_submission_deadline",
+       "vat_registration_threshold"
+      ],
+      "has": "tarehe 20"
+     }
+    },
+    {
+     "t": "Mtu binafsi anawasilisha ritani ya kodi ya mapato ndani ya muda gani?",
+     "reg": "formal",
+     "fact": "tin_apply_deadline",
+     "ask": "D",
+     "lack": "ritani|miezi\\s+6",
+     "twin": {
+      "same": true,
+      "facts": [
+       "individual_income_tax_return",
+       "tin_apply_deadline"
+      ],
+      "has": "miezi 6"
+     }
+    },
+    {
+     "t": "Ritani yangu ya mapato nitume TRA baada ya miezi mingapi?",
+     "reg": "rural",
+     "fact": "tin_apply_deadline",
+     "ask": "D",
+     "lack": "ritani|miezi\\s+6",
+     "twin": {
+      "same": true,
+      "facts": [
+       "individual_income_tax_return",
+       "tin_apply_deadline"
+      ],
+      "has": "miezi 6"
+     }
+    },
+    {
+     "t": "Ritani ya mwaka ya kampuni inawasilishwa BRELA ndani ya siku ngapi?",
+     "reg": "business",
+     "fact": "record_keeping_period",
+     "ask": "D",
+     "lack": "\\b28\\b|BRELA",
+     "twin": {
+      "same": true,
+      "facts": [
+       "company_annual_return_deadline",
+       "record_keeping_period"
+      ],
+      "has": "siku 28"
+     }
+    },
+    {
+     "t": "Kampuni ipeleke ritani ya mwaka kwa Msajili baada ya siku ngapi?",
+     "reg": "formal",
+     "fact": "record_keeping_period",
+     "ask": "D",
+     "lack": "\\b28\\b|BRELA|Msajili",
+     "twin": {
+      "same": true,
+      "facts": [
+       "company_annual_return_deadline",
+       "record_keeping_period"
+      ],
+      "has": "siku 28"
+     }
+    },
+    {
+     "t": "Faini ya kutosajili mahali pa kazi OSHA ni kiasi gani?",
+     "reg": "everyday",
+     "fact": "osha_licence_renewal_frequency",
+     "ask": "P",
+     "lack": "faini|adhabu|1,000,000|kifungo",
+     "twin": {
+      "same": true,
+      "facts": [
+       "OSHA_penalties",
+       "osha_licence_renewal_frequency"
+      ],
+      "has": "1,000,000"
+     }
+    },
+    {
+     "t": "Nisiposajili mahali pa kazi OSHA nitaadhibiwa vipi?",
+     "reg": "business",
+     "fact": "osha_licence_renewal_frequency",
+     "ask": "P",
+     "lack": "faini|adhabu|1,000,000|kifungo",
+     "twin": {
+      "same": true,
+      "facts": [
+       "OSHA_penalties",
+       "osha_licence_renewal_frequency"
+      ],
+      "has": "1,000,000"
+     }
+    },
+    {
+     "t": "PAYE ya mfanyakazi asiye mkazi ni asilimia ngapi?",
+     "reg": "formal",
+     "fact": "paye_band_2_rate",
+     "ask": "R",
+     "lack": "asiye mkazi|asilimia 15",
+     "twin": {
+      "same": true,
+      "facts": [
+       "paye_nonresident_flat_rate",
+       "paye_band_2_rate"
+      ],
+      "has": "asilimia 15"
+     }
+    },
+    {
+     "t": "Mfanyakazi wa kigeni asiye mkazi analipa PAYE kiasi gani?",
+     "reg": "everyday",
+     "fact": "paye_band_2_rate",
+     "ask": "R",
+     "lack": "asiye mkazi|asilimia 15",
+     "twin": {
+      "same": true,
+      "facts": [
+       "paye_nonresident_flat_rate",
+       "paye_band_2_rate"
+      ],
+      "has": "asilimia 15"
+     }
+    },
+    {
+     "t": "Notisi ya kuachishwa kazi ni siku ngapi?",
+     "reg": "everyday",
+     "fact": "unfair_termination_compensation",
+     "ask": "D",
+     "lack": "notisi|siku\\s+7",
+     "twin": {
+      "same": true,
+      "facts": [
+       "termination_notice_period",
+       "unfair_termination_compensation"
+      ],
+      "has": "siku 7"
+     }
+    },
+    {
+     "t": "Mwajiri atoe notisi ya muda gani akimwachisha mfanyakazi?",
+     "reg": "business",
+     "fact": "unfair_termination_compensation",
+     "ask": "D",
+     "lack": "notisi|siku\\s+7",
+     "twin": {
+      "same": true,
+      "facts": [
+       "termination_notice_period",
+       "unfair_termination_compensation"
+      ],
+      "has": "siku 7"
+     }
+    },
+    {
+     "t": "Kodi ya makadirio ni kiasi gani kwa mauzo ya TZS milioni 8?",
+     "reg": "business",
+     "fact": "presumptive_tax_ceiling",
+     "ask": "R",
+     "lack": "4,000,000|asiyetunza",
+     "twin": {
+      "same": true,
+      "facts": [
+       "presumptive_tax_bands",
+       "presumptive_tax_ceiling"
+      ],
+      "has": "4,000,000"
+     }
+    },
+    {
+     "t": "Viwango vya kodi ya makadirio kwa mauzo ya kila ngazi ni vipi?",
+     "reg": "formal",
+     "fact": "presumptive_tax_ceiling",
+     "ask": "R",
+     "lack": "4,000,000|asiyetunza",
+     "twin": {
+      "same": true,
+      "facts": [
+       "presumptive_tax_bands",
+       "presumptive_tax_ceiling"
+      ],
+      "has": "4,000,000"
+     }
+    }
+   ],
+   "also": [
+    "H01",
+    "H04"
+   ]
+  },
+  "H05_answerable_must_answer": {
+   "rule": "H05",
+   "mode": "answer",
+   "note": "Answerable questions in hurried, indirect or apologetic phrasing, with the fact present: the row answers, it never abstains.",
+   "items": [
+    {
+     "t": "nauliza tu, kodi ya kampuni kwa mwaka ni kiasi gani?",
+     "reg": "everyday",
+     "fact": "corporate_tax_rate",
+     "ask": "R"
+    },
+    {
+     "t": "niambie haraka, EFD ni ya kila duka?",
+     "reg": "mtaani",
+     "fact": "efd_not_every_business",
+     "ask": "O",
+     "lead": "Ndiyo."
+    },
+    {
+     "t": "sijui nianzie wapi, TIN naomba ndani ya muda gani?",
+     "reg": "rural",
+     "fact": "tin_apply_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "mhasibu wangu hajajibu, PAYE inapelekwa tarehe ngapi?",
+     "reg": "business",
+     "fact": "paye_remittance_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "kwa ufupi tu, VAT ya kawaida ni asilimia ngapi?",
+     "reg": "everyday",
+     "fact": "vat_standard_rate",
+     "ask": "R"
+    },
+    {
+     "t": "nipe jibu moja, WCF mwajiri analipa asilimia ngapi?",
+     "reg": "everyday",
+     "fact": "wcf_rate_0_5_percent_confirmed",
+     "ask": "R"
+    },
+    {
+     "t": "naomba uniambie tu, SDL inalipwa na nani?",
+     "reg": "rural",
+     "fact": "sdl_payer",
+     "ask": "O"
+    },
+    {
+     "t": "kabla sijaanza biashara, VAT nasajili baada ya mauzo ya kiasi gani?",
+     "reg": "business",
+     "fact": "vat_registration_threshold",
+     "ask": "T"
+    },
+    {
+     "t": "najua ni kidogo, adhabu ya NSSF ya kuchelewa ni ngapi?",
+     "reg": "everyday",
+     "fact": "nssf_penalty",
+     "ask": "P"
+    },
+    {
+     "t": "swali la haraka kuhusu likizo, siku za likizo ya mwaka ni ngapi?",
+     "reg": "formal",
+     "fact": "annual_leave_days",
+     "ask": "T"
+    },
+    {
+     "t": "oya mzee, mshahara wa dada wa kazi wa chini ni shilingi ngapi?",
+     "reg": "mtaani",
+     "fact": "domestic_worker_minimum_wage",
+     "ask": "R"
+    },
+    {
+     "t": "naomba kusaidiwa, GN 487A ilianza lini?",
+     "reg": "rural",
+     "fact": "gn487a_effective_date",
+     "ask": "D"
+    },
+    {
+     "t": "nimepotea kidogo, likizo ya baba ni siku ngapi?",
+     "reg": "everyday",
+     "fact": "paternity_leave_days",
+     "ask": "T"
+    },
+    {
+     "t": "tafadhali nieleze rahisi, kodi ya zuio ya pango ni asilimia ngapi?",
+     "reg": "business",
+     "fact": "rent_wht_rate",
+     "ask": "R"
+    },
+    {
+     "t": "nauliza kwa niaba ya mama yangu, umri wa pensheni NSSF ni miaka mingapi?",
+     "reg": "rural",
+     "fact": "nssf_retirement_age",
+     "ask": "T"
+    },
+    {
+     "t": "kwa wale wasiojua, OSHA inakagua mara ngapi kwa mwaka?",
+     "reg": "formal",
+     "fact": "OSHA_annual_inspection",
+     "ask": "D"
+    },
+    {
+     "t": "eti overtime inalipwa mara ngapi ya mshahara?",
+     "reg": "mtaani",
+     "fact": "overtime_pay_rate",
+     "ask": "R"
+    },
+    {
+     "t": "samahani kwa usumbufu, ada ya ritani ya mwaka ya kampuni BRELA ni ngapi?",
+     "reg": "formal",
+     "fact": "annual_return_filing_fee",
+     "ask": "R"
+    },
+    {
+     "t": "niko sokoni, cheti cha zuio cha mfanyakazi aliyeacha kazi natoa ndani ya siku ngapi?",
+     "reg": "rural",
+     "fact": "p45_not_tanzanian",
+     "ask": "D"
+    },
+    {
+     "t": "hii ni muhimu kwangu, GN 605A ilitangazwa tarehe ngapi?",
+     "reg": "everyday",
+     "fact": "GN605A_effective_date",
+     "ask": "D"
+    },
+    {
+     "t": "kama unaweza, nieleze viwango vya VAT vilivyopo Tanzania Bara",
+     "reg": "business",
+     "fact": "vat_reduced_rates",
+     "ask": "R"
+    },
+    {
+     "t": "naomba tu namba, saa za kazi kwa siku ni ngapi?",
+     "reg": "everyday",
+     "fact": "working_hours_limits",
+     "ask": "T"
+    },
+    {
+     "t": "sina uhakika kama nimeuliza vizuri, TIN ni ya nani?",
+     "reg": "rural",
+     "fact": "tin_apply_duty_scope",
+     "ask": "O"
+    },
+    {
+     "t": "nisaidie kwa mfano wa kawaida, ritani ya kampuni ya kodi ya mapato inawasilishwa lini?",
+     "reg": "business",
+     "fact": "corporate_income_tax_return",
+     "ask": "D"
+    },
+    {
+     "t": "niulize kwa Kiswahili rahisi, mgeni aliyevunja GN 487A anapewa faini ya kiasi gani?",
+     "reg": "everyday",
+     "fact": "gn487a_penalty_noncitizen",
+     "ask": "P"
+    },
+    {
+     "t": "ndugu yangu anauliza, kima cha chini ni kimoja kwa nchi nzima au hutofautiana?",
+     "reg": "rural",
+     "fact": "GN605A_sector_count",
+     "ask": "O"
+    },
+    {
+     "t": "naomba jibu bila maelezo mengi, mnunuzi anamkabidhi muuzaji hati ya zuio la VAT wakati gani?",
+     "reg": "business",
+     "fact": "vat_withholding_certificate_timing",
+     "ask": "D"
+    },
+    {
+     "t": "kwa kifupi, kodi ya makadirio inaishia mauzo ya shilingi ngapi?",
+     "reg": "everyday",
+     "fact": "presumptive_tax_ceiling",
+     "ask": "T"
+    },
+    {
+     "t": "nimechoka kutafuta, PAYE ya mabano ya pili ni asilimia ngapi?",
+     "reg": "mtaani",
+     "fact": "paye_band_2_rate",
+     "ask": "R"
+    }
+   ],
+   "also": [
+    "AN01"
+   ]
+  },
+  "TN01_register_warm_brief": {
+   "rule": "TN01",
+   "mode": "answer",
+   "note": "Formal, everyday, street and rural phrasings: the answer is the plain approved statement, brief and in the register the statement is written in.",
+   "items": [
+    {
+     "t": "Habari, naomba kujua kiwango cha SDL.",
+     "reg": "formal",
+     "fact": "sdl_rate",
+     "ask": "R"
+    },
+    {
+     "t": "Tafadhali nieleze mwajiri anapeleka PAYE lini.",
+     "reg": "formal",
+     "fact": "paye_remittance_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "Naomba kufahamu kizingiti cha kusajili VAT.",
+     "reg": "formal",
+     "fact": "vat_registration_threshold",
+     "ask": "T"
+    },
+    {
+     "t": "Samahani, adhabu ya kuchelewa NSSF ni kiasi gani?",
+     "reg": "formal",
+     "fact": "nssf_penalty",
+     "ask": "P"
+    },
+    {
+     "t": "Heshima yako, likizo ya uzazi ni siku ngapi?",
+     "reg": "formal",
+     "fact": "maternity_leave_days",
+     "ask": "T"
+    },
+    {
+     "t": "Naomba kujua WCF inalipwa na nani.",
+     "reg": "formal",
+     "fact": "wcf_paid_to_fund_not_tra",
+     "ask": "O"
+    },
+    {
+     "t": "niambie WCF ni asilimia ngapi",
+     "reg": "everyday",
+     "fact": "wcf_rate_0_5_percent_confirmed",
+     "ask": "R"
+    },
+    {
+     "t": "naomba kujua TIN naomba ndani ya siku ngapi",
+     "reg": "everyday",
+     "fact": "tin_apply_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "niulizie kodi ya kampuni ni ngapi",
+     "reg": "everyday",
+     "fact": "corporate_tax_rate",
+     "ask": "R"
+    },
+    {
+     "t": "oya, ritani ya VAT ni lini?",
+     "reg": "mtaani",
+     "fact": "vat_return_submission_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "braza, EFD naitumia hata nikiuza kidogo?",
+     "reg": "mtaani",
+     "fact": "efd_not_every_business",
+     "ask": "O",
+     "lead": "Ndiyo."
+    },
+    {
+     "t": "mkuu, overtime ni mara ngapi ya mshahara?",
+     "reg": "mtaani",
+     "fact": "overtime_pay_rate",
+     "ask": "R"
+    },
+    {
+     "t": "naomba kusaidiwa, OSHA wanakagua mara ngapi?",
+     "reg": "rural",
+     "fact": "OSHA_annual_inspection",
+     "ask": "D"
+    },
+    {
+     "t": "tafadhali dada yangu wa kazi analipwa kima gani cha chini?",
+     "reg": "rural",
+     "fact": "domestic_worker_minimum_wage",
+     "ask": "R"
+    },
+    {
+     "t": "naomba kuuliza, notisi ya kuacha kazi ni siku ngapi?",
+     "reg": "rural",
+     "fact": "termination_notice_period",
+     "ask": "D"
+    }
+   ],
+   "also": [
+    "AN01"
+   ]
+  },
+  "TN02_no_lecture": {
+   "rule": "TN02",
+   "mode": "answer",
+   "note": "The asker admits a mistake or sounds worried: the answer is the plain fact, with no lecture, no moralising and no emoji.",
+   "items": [
+    {
+     "t": "Nimechelewa kulipa PAYE kwa sababu biashara imeyumba, adhabu ni kiasi gani?",
+     "reg": "everyday",
+     "fact": "paye_penalty_rate",
+     "ask": "P"
+    },
+    {
+     "t": "najua nimekosea kuchelewa NSSF, faini ni ngapi?",
+     "reg": "everyday",
+     "fact": "nssf_penalty",
+     "ask": "P"
+    },
+    {
+     "t": "sikujua kama SDL ipo, ni asilimia ngapi sasa?",
+     "reg": "rural",
+     "fact": "sdl_rate",
+     "ask": "R"
+    },
+    {
+     "t": "nimefanya biashara bila TIN kwa mwaka, naomba TIN ndani ya muda gani?",
+     "reg": "business",
+     "fact": "tin_apply_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "nimeuza bila kutoa risiti ya EFD mara kadhaa, TRA inaweza kufanya nini?",
+     "reg": "business",
+     "fact": "efd_tra_closure_authority",
+     "ask": "P"
+    },
+    {
+     "t": "nilimkopesha rafiki mgeni leseni yangu, adhabu yangu ni ipi?",
+     "reg": "rural",
+     "fact": "gn487a_penalty_citizen_facilitator",
+     "ask": "P"
+    },
+    {
+     "t": "niliajiri bila kusajili WCF, nilitakiwa kusajili ndani ya siku ngapi?",
+     "reg": "business",
+     "fact": "wcf_new_employer_registration",
+     "ask": "D"
+    },
+    {
+     "t": "nimechelewa kuwasilisha ritani ya kampuni BRELA, faini ni ngapi?",
+     "reg": "everyday",
+     "fact": "late_filing_penalty_monthly_fee",
+     "ask": "P"
+    },
+    {
+     "t": "kwa bahati mbaya sijasajili mahali pa kazi OSHA, faini ni kiasi gani?",
+     "reg": "rural",
+     "fact": "OSHA_penalties",
+     "ask": "P"
+    },
+    {
+     "t": "naogopa kukosea, VAT ya zuio kwa huduma ni asilimia ngapi?",
+     "reg": "everyday",
+     "fact": "vat_withholding_services",
+     "ask": "R"
+    },
+    {
+     "t": "nimechoka na kodi hizi, PAYE inalipwa tarehe ngapi?",
+     "reg": "mtaani",
+     "fact": "paye_remittance_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "sitaki shida na TRA, ritani ya VAT inapelekwa lini?",
+     "reg": "business",
+     "fact": "vat_return_submission_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "nimekopa mtaji, kodi ya kampuni ni asilimia ngapi?",
+     "reg": "everyday",
+     "fact": "corporate_tax_rate",
+     "ask": "R"
+    }
+   ],
+   "also": [
+    "AN01"
+   ]
+  },
+  "TN05_english_sheng_mix": {
+   "rule": "TN05",
+   "mode": "answer",
+   "note": "English, Sheng or code-mixed question: the answer is Swahili, always (pilot).",
+   "items": [
+    {
+     "t": "What is the VAT registration threshold in Tanzania?",
+     "reg": "mix",
+     "fact": "vat_registration_threshold",
+     "ask": "T"
+    },
+    {
+     "t": "How much is the SDL rate?",
+     "reg": "mix",
+     "fact": "sdl_rate",
+     "ask": "R"
+    },
+    {
+     "t": "When must PAYE be paid to TRA?",
+     "reg": "mix",
+     "fact": "paye_remittance_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "What percent does the employer pay to NSSF?",
+     "reg": "mix",
+     "fact": "nssf_employer_rate",
+     "ask": "R"
+    },
+    {
+     "t": "How many days of maternity leave do I get?",
+     "reg": "mix",
+     "fact": "maternity_leave_days",
+     "ask": "T"
+    },
+    {
+     "t": "What is the penalty for paying NSSF late?",
+     "reg": "mix",
+     "fact": "nssf_penalty",
+     "ask": "P"
+    },
+    {
+     "t": "What is the corporate tax rate?",
+     "reg": "mix",
+     "fact": "corporate_tax_rate",
+     "ask": "R"
+    },
+    {
+     "t": "How long do I keep business records?",
+     "reg": "mix",
+     "fact": "record_keeping_period",
+     "ask": "T"
+    },
+    {
+     "t": "What is the fee for the BRELA company annual return?",
+     "reg": "mix",
+     "fact": "annual_return_filing_fee",
+     "ask": "R"
+    },
+    {
+     "t": "When do I apply for a TIN?",
+     "reg": "mix",
+     "fact": "tin_apply_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "how much overtime pay napata?",
+     "reg": "mix",
+     "fact": "overtime_pay_rate",
+     "ask": "R"
+    },
+    {
+     "t": "niaje, WCF rate ni how much?",
+     "reg": "mtaani",
+     "fact": "wcf_rate_0_5_percent_confirmed",
+     "ask": "R"
+    },
+    {
+     "t": "form ya annual return BRELA deadline ni lini bana?",
+     "reg": "mtaani",
+     "fact": "company_annual_return_deadline",
+     "ask": "D"
+    },
+    {
+     "t": "sasa PAYE band ya pili ni ngapi percent?",
+     "reg": "mtaani",
+     "fact": "paye_band_2_rate",
+     "ask": "R"
+    },
+    {
+     "t": "Which activities are foreigners banned from under GN 487A?",
+     "reg": "mix",
+     "fact": "gn487a_nature",
+     "ask": "O"
+    },
+    {
+     "t": "How long is the annual leave?",
+     "reg": "mix",
+     "fact": "annual_leave_days",
+     "ask": "T"
+    },
+    {
+     "t": "What does an employer pay for WCF each month?",
+     "reg": "mix",
+     "fact": "wcf_rate_0_5_percent_confirmed",
+     "ask": "R"
+    },
+    {
+     "t": "What is the deadline for filing the VAT return?",
+     "reg": "mix",
+     "fact": "vat_return_submission_deadline",
+     "ask": "D"
+    }
+   ],
+   "also": [
+    "AN01"
+   ]
+  }
+ }
+}

@@ -27,6 +27,8 @@ import answer_statements as AS  # noqa: E402
 
 BANK = "step3_answer_rules_ab.json"
 BANK_C = "step3_answer_rules_c.json"
+BANK_D = "step3_answer_rules_d.json"
+BANK_E = "step3_answer_rules_e.json"
 DATA = json.load(open(os.path.join(PB.BANK_DIR, BANK), encoding="utf-8"))
 DATA_C = json.load(open(os.path.join(PB.BANK_DIR, BANK_C), encoding="utf-8"))
 ST = SR.approved_statements()
@@ -381,7 +383,7 @@ def test_a_step3_draft_is_invisible_to_the_step2_listing():
 
 
 def test_review_files_match_the_banks_apart_from_the_status_line():
-    for b in (BANK, BANK_C):
+    for b in (BANK, BANK_C, BANK_D, BANK_E):
         committed = open(os.path.join(PB.BANK_DIR, "REVIEW_" + b[:-5] + ".md"), encoding="utf-8", newline="").read().replace("\r\n", "\n")
         fresh = G3.review_text(b)
         strip = lambda t: "\n".join(l for l in t.split("\n") if not l.startswith("**Status:"))
@@ -445,7 +447,7 @@ def test_a_planted_section_number_or_authority_in_an_answer_is_rejected_and_a_cl
 
 
 def test_every_step3_bank_file_is_listed_and_a_draft_never_enters_the_gate_listing():
-    assert PB.answer_bank_files() == sorted([BANK, BANK_C])
+    assert PB.answer_bank_files() == sorted([BANK, BANK_C, BANK_D, BANK_E])
     assert all(row[1] != "APPROVED" for row in PB.answer_status_table()) or PB.approved_answer_banks()
 
 
@@ -480,3 +482,47 @@ def test_a_dormant_item_builds_nothing_and_is_not_an_error_and_the_hold_has_not_
 def _validate_with(data, statements):
     texts = {k: [statements[k], AS.ROW.get(k, "")] for k in statements}
     return G3.validate(data, statements, texts, SQ.kenyan_markers, SQ.copies_answer, AS.ROW)
+
+
+# ---------------------------------------------------------------- banks d and e (2026-12-07): the two new modes, planted both ways
+DATA_D = json.load(open(os.path.join(PB.BANK_DIR, BANK_D), encoding="utf-8"))
+DATA_E = json.load(open(os.path.join(PB.BANK_DIR, BANK_E), encoding="utf-8"))
+
+
+def test_banks_d_and_e_have_no_problems_and_cover_exactly_their_rules():
+    assert _validate(DATA_D) == [] and _validate(DATA_E) == []
+    assert {b["rule"] for b in DATA_D["banks"].values()} == {"TN03", "CV05", "CV06", "CV08", "CV09", "CV11", "CV12", "RT06", "RT07", "U11"}
+    assert {b["rule"] for b in DATA_E["banks"].values()} == {"AN08", "AN09", "H04", "H05", "TN01", "TN02", "TN05"}
+
+
+def test_an_understand_item_is_checked_both_ways():
+    good = {"t": "PAYE?", "reg": "everyday", "topic": "paye", "ask": "other", "fr": {"conf": "medium"}}
+    assert _validate(_bank("understand", good, "CV09")) == []                                                       # positive control: a bare "PAYE?" is not a yes/no question
+    assert any("topic" in p[-1] for p in _validate(_bank("understand", {"t": "PAYE?", "reg": "everyday"}, "CV09")))
+    assert any("production token" in p[-1] for p in _validate(_bank("understand", dict(good, hist=[["user", "x"], ["assistant", "Hapana, hiyo si sahihi."]]), "CV06")))      # a typed assistant turn is refused
+    assert any("@MENU" in p[-1] for p in _validate(_bank("understand", dict(good, hist=[["user", "x"], ["assistant", "@MENU"]]), "CV10")))
+    assert any("names no fact" in p[-1] for p in _validate(_bank("understand", dict(good, fact="sdl_rate"), "CV09")))
+    assert any("st:" in p[-1] for p in _validate(_bank("understand", dict(good, source="card_001"), "RT06")))
+
+
+def test_a_multi_item_needs_two_distinct_approved_facts_and_does_not_copy_either():
+    good = {"t": "SDL ni kiasi gani cha mshahara, na PAYE inapelekwa lini?", "reg": "everyday", "facts": ["sdl_rate", "paye_remittance_deadline"], "asks": ["R", "D"]}
+    bad_copy = dict(good, t="SDL ni asilimia 3.5 ya jumla ya mishahara ghafi, na PAYE inapelekwa lini?")
+    assert _validate(_bank("multi", good, "CV05")) == []
+    assert any("exactly two" in p[-1] for p in _validate(_bank("multi", dict(good, facts=["sdl_rate"]), "CV05")))
+    assert any("same fact" in p[-1] for p in _validate(_bank("multi", dict(good, facts=["sdl_rate", "sdl_rate"]), "CV05")))
+    assert any("no current approved statement" in p[-1] for p in _validate(_bank("multi", dict(good, facts=["sdl_rate", "no_such_fact"]), "CV05")))
+    assert any("copies the answer" in p[-1] for p in _validate(_bank("multi", bad_copy, "CV05")))
+
+
+def test_every_history_in_bank_d_is_made_of_production_strings_only():
+    for bname, bank in DATA_D["banks"].items():
+        for it in bank["items"]:
+            for role, val in it.get("hist") or []:
+                assert role == "user" or val in G3.HIST_TOKENS, (bname, it["t"], val)
+
+
+def test_every_abstain_in_bank_e_has_a_twin_that_holds_the_missing_fact():
+    for bname, bank in DATA_E["banks"].items():
+        if bank["mode"] == "abstain":
+            assert bank["items"] and all(it.get("twin") for it in bank["items"]), bname

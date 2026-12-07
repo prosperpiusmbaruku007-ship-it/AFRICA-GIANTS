@@ -1,14 +1,25 @@
-# Statement status of the 233 served facts (2026-12-07, after batch 08)
+# Statement status of the 233 served facts (2026-12-07, after batch 08; RECOUNTED from approvals.json)
 
 Derived by `statement_rows.approved_statements()` against `answer_statements.ROW` plus the BATCH tables; the classification of the 49 remaining facts is a reading of each fact's own provenance and is recorded so that nothing is silently left out.
 
 | | n | what it means |
 |---|---|---|
-| **APPROVED (current)** | **138 / 233** | a founder approval pinned to the exact text; `royalties_wht_rate` dropped out of this number today (its approval is VOID, see below) |
-| **DRAFTED, awaiting the review** | **46** | **44 in batch 08**, plus `royalties_wht_rate` (batch 1, rewritten, resend) and `company_name_maintenance_fee` (batch 2 #37, renamed, resend) |
-| **Remaining, not drafted** | **49** | in the seven groups below |
+| **APPROVED (current)** | **184 / 233** (184 / 229 excluding the 4 never-statements) | a founder approval pinned to the exact text, counted by `statement_rows.approved_statements()` over the 233 served keys, recounted 2026-12-07 after batch 08 |
+| **DRAFTED, awaiting review** | **0** | every draft in the BATCH tables is approved (counted: BATCH_01-08 keys that are served and not approved = 0) |
+| **Not drafted** | **49** | by reason below; each key is in exactly one group (checked: no key uncovered, none in two) |
 
-If all 46 drafts are approved: **184 / 233**.
+(Correction: my 2026-12-07 push summary said "46 drafted, 3 not drafted" by subtraction. That was wrong: the 46 drafts were approved this round, and the 49 not-drafted were never part of that sum. 184 + 0 + 49 = 233.)
+
+| reason | n | group |
+|---|---|---|
+| never a statement (meta / out of scope) | 4 | A |
+| hedge or engine: a statement would mislead | 9 | B |
+| citation facts, not participant answers | 3 | C |
+| blocked on a source we do not have | 13 | D (OSH Act 3, Local Government Finance Act 6, IP sources 4) |
+| blocked on a fact fix or unresolved discrepancy | 6 | E |
+| BRELA re-read (live fee page / Companies Act) | 11 | F |
+| doable now (next batch) | 3 | G |
+| **total** | **49** | |
 
 ## The 49 not drafted
 **A. Never a statement: meta or out of scope (4).** `stamp_duty_property_transfer` (an out-of-scope topic, SC01: the right row is the decline), `tmda_replaces_tfda`, `brave_search_blocked_tanzania` (project notes, not compliance facts), `_unresolved_items` (a metadata bucket, not a fact). **Recommendation: remove them from the fact denominator**, which would make the total 229.

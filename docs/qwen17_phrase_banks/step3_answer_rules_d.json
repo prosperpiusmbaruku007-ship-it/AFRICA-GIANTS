@@ -1,0 +1,4627 @@
+{
+ "_what": "Step-3 phrase bank, bank d of the 2026-12-07 order (floors plan): TN03, CV05-CV12, RT06, RT07, U11. Mostly UNDERSTAND rows (the model writes the frame; no answer text is trained): the message, an optional history built ONLY from production strings, and the gold frame. CV05 is the one answer mode: two approved statements in order. For the ADVISOR (does each phrase belong to its rule; is each gold frame right; is each fixed-statement source / card the one that answers it); the founder samples naturalness.",
+ "_build_reviews": [
+  "advisor"
+ ],
+ "_training_reviews": [
+  "advisor",
+  "founder_naturalness"
+ ],
+ "banks": {
+  "CV05_two_part_questions": {
+   "rule": "CV05",
+   "mode": "multi",
+   "note": "Two questions in one message: each part is answered from its approved statement, in order; the parts are never merged into one number.",
+   "items": [
+    {
+     "t": "SDL ni asilimia ngapi na pia SDL inalipwa lini?",
+     "reg": "everyday",
+     "facts": [
+      "sdl_rate",
+      "sdl_payment_deadline"
+     ],
+     "asks": [
+      "R",
+      "D"
+     ]
+    },
+    {
+     "t": "PAYE inapelekwa tarehe ngapi, halafu adhabu ya PAYE ya kuchelewa ni ipi?",
+     "reg": "business",
+     "facts": [
+      "paye_remittance_deadline",
+      "paye_penalty_rate"
+     ],
+     "asks": [
+      "D",
+      "P"
+     ]
+    },
+    {
+     "t": "Naomba kujua mwajiri anachangia NSSF asilimia ngapi, na faini ya kuchelewa NSSF ni kiasi gani?",
+     "reg": "formal",
+     "facts": [
+      "nssf_employer_rate",
+      "nssf_penalty"
+     ],
+     "asks": [
+      "R",
+      "P"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, michango ya NSSF inalipwa ndani ya muda gani pamoja na faini ya kuchelewa NSSF ni kiasi gani?",
+     "reg": "rural",
+     "facts": [
+      "nssf_payment_deadline",
+      "nssf_penalty"
+     ],
+     "asks": [
+      "D",
+      "P"
+     ]
+    },
+    {
+     "t": "oya mkuu, wCF ni asilimia ngapi na pia mwajiri mpya anasajili WCF ndani ya siku ngapi?",
+     "reg": "mtaani",
+     "facts": [
+      "wcf_rate_0_5_percent_confirmed",
+      "wcf_new_employer_registration"
+     ],
+     "asks": [
+      "R",
+      "D"
+     ]
+    },
+    {
+     "t": "quick one: kiwango cha VAT ni kipi, halafu VAT inasajiliwa kwa mauzo ya kiasi gani?",
+     "reg": "mix",
+     "facts": [
+      "vat_standard_rate",
+      "vat_registration_threshold"
+     ],
+     "asks": [
+      "R",
+      "T"
+     ]
+    },
+    {
+     "t": "VAT inasajiliwa kwa mauzo ya kiasi gani, na ritani ya VAT inapelekwa lini?",
+     "reg": "everyday",
+     "facts": [
+      "vat_registration_threshold",
+      "vat_return_submission_deadline"
+     ],
+     "asks": [
+      "T",
+      "D"
+     ]
+    },
+    {
+     "t": "TIN naomba ndani ya siku ngapi pamoja na kodi ya kampuni ni asilimia ngapi?",
+     "reg": "business",
+     "facts": [
+      "tin_apply_deadline",
+      "corporate_tax_rate"
+     ],
+     "asks": [
+      "D",
+      "R"
+     ]
+    },
+    {
+     "t": "Naomba kujua likizo ya mwaka ni siku ngapi na pia likizo ya uzazi ni siku ngapi?",
+     "reg": "formal",
+     "facts": [
+      "annual_leave_days",
+      "maternity_leave_days"
+     ],
+     "asks": [
+      "T",
+      "T"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, likizo ya uzazi ni siku ngapi, halafu likizo ya baba ni siku ngapi?",
+     "reg": "rural",
+     "facts": [
+      "maternity_leave_days",
+      "paternity_leave_days"
+     ],
+     "asks": [
+      "T",
+      "T"
+     ]
+    },
+    {
+     "t": "oya mkuu, overtime inalipwa mara ngapi, na notisi ya kuachishwa ni siku ngapi?",
+     "reg": "mtaani",
+     "facts": [
+      "overtime_pay_rate",
+      "termination_notice_period"
+     ],
+     "asks": [
+      "R",
+      "D"
+     ]
+    },
+    {
+     "t": "quick one: rekodi za biashara nizitunze miaka mingapi pamoja na ada ya ritani ya mwaka BRELA ni kiasi gani?",
+     "reg": "mix",
+     "facts": [
+      "record_keeping_period",
+      "annual_return_filing_fee"
+     ],
+     "asks": [
+      "T",
+      "R"
+     ]
+    },
+    {
+     "t": "Ada ya ritani ya mwaka BRELA ni kiasi gani na pia ritani ya mwaka ya kampuni inapelekwa lini?",
+     "reg": "everyday",
+     "facts": [
+      "annual_return_filing_fee",
+      "company_annual_return_deadline"
+     ],
+     "asks": [
+      "R",
+      "D"
+     ]
+    },
+    {
+     "t": "OSHA wanakagua mara ngapi, halafu mwajiri mpya anasajili WCF ndani ya siku ngapi?",
+     "reg": "business",
+     "facts": [
+      "OSHA_annual_inspection",
+      "wcf_new_employer_registration"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "Naomba kujua zuio la pango ni asilimia ngapi, na zuio la gawio ni asilimia ngapi?",
+     "reg": "formal",
+     "facts": [
+      "rent_wht_rate",
+      "dividend_withholding_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, gN 605A ilianza lini pamoja na GN 487A ilianza lini?",
+     "reg": "rural",
+     "facts": [
+      "gn605a_effective_date",
+      "gn487a_effective_date"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "oya mkuu, dada wa kazi analipwa kima gani cha chini na pia overtime inalipwa mara ngapi?",
+     "reg": "mtaani",
+     "facts": [
+      "domestic_worker_minimum_wage",
+      "overtime_pay_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "quick one: sDL ni asilimia ngapi, halafu adhabu ya PAYE ya kuchelewa ni ipi?",
+     "reg": "mix",
+     "facts": [
+      "sdl_rate",
+      "paye_penalty_rate"
+     ],
+     "asks": [
+      "R",
+      "P"
+     ]
+    },
+    {
+     "t": "Mwajiri anachangia NSSF asilimia ngapi, na WCF ni asilimia ngapi?",
+     "reg": "everyday",
+     "facts": [
+      "nssf_employer_rate",
+      "wcf_rate_0_5_percent_confirmed"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "Ritani ya VAT inapelekwa lini pamoja na PAYE inapelekwa tarehe ngapi?",
+     "reg": "business",
+     "facts": [
+      "vat_return_submission_deadline",
+      "paye_remittance_deadline"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "Naomba kujua sDL inalipwa lini na pia PAYE inapelekwa tarehe ngapi?",
+     "reg": "formal",
+     "facts": [
+      "sdl_payment_deadline",
+      "paye_remittance_deadline"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, kodi ya kampuni ni asilimia ngapi, halafu kiwango cha VAT ni kipi?",
+     "reg": "rural",
+     "facts": [
+      "corporate_tax_rate",
+      "vat_standard_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "oya mkuu, likizo ya mwaka ni siku ngapi, na overtime inalipwa mara ngapi?",
+     "reg": "mtaani",
+     "facts": [
+      "annual_leave_days",
+      "overtime_pay_rate"
+     ],
+     "asks": [
+      "T",
+      "R"
+     ]
+    },
+    {
+     "t": "quick one: likizo ya baba ni siku ngapi pamoja na likizo ya mwaka ni siku ngapi?",
+     "reg": "mix",
+     "facts": [
+      "paternity_leave_days",
+      "annual_leave_days"
+     ],
+     "asks": [
+      "T",
+      "T"
+     ]
+    },
+    {
+     "t": "Ritani ya mwaka ya kampuni inapelekwa lini na pia TIN naomba ndani ya siku ngapi?",
+     "reg": "everyday",
+     "facts": [
+      "company_annual_return_deadline",
+      "tin_apply_deadline"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "Mwajiri mpya anasajili WCF ndani ya siku ngapi, halafu TIN naomba ndani ya siku ngapi?",
+     "reg": "business",
+     "facts": [
+      "wcf_new_employer_registration",
+      "tin_apply_deadline"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "Naomba kujua notisi ya kuachishwa ni siku ngapi, na likizo ya mwaka ni siku ngapi?",
+     "reg": "formal",
+     "facts": [
+      "termination_notice_period",
+      "annual_leave_days"
+     ],
+     "asks": [
+      "D",
+      "T"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, faini ya kuchelewa NSSF ni kiasi gani pamoja na adhabu ya PAYE ya kuchelewa ni ipi?",
+     "reg": "rural",
+     "facts": [
+      "nssf_penalty",
+      "paye_penalty_rate"
+     ],
+     "asks": [
+      "P",
+      "P"
+     ]
+    },
+    {
+     "t": "oya mkuu, zuio la gawio ni asilimia ngapi na pia kodi ya kampuni ni asilimia ngapi?",
+     "reg": "mtaani",
+     "facts": [
+      "dividend_withholding_rate",
+      "corporate_tax_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "quick one: zuio la pango ni asilimia ngapi, halafu kiwango cha VAT ni kipi?",
+     "reg": "mix",
+     "facts": [
+      "rent_wht_rate",
+      "vat_standard_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "Dada wa kazi analipwa kima gani cha chini, na likizo ya mwaka ni siku ngapi?",
+     "reg": "everyday",
+     "facts": [
+      "domestic_worker_minimum_wage",
+      "annual_leave_days"
+     ],
+     "asks": [
+      "R",
+      "T"
+     ]
+    },
+    {
+     "t": "Rekodi za biashara nizitunze miaka mingapi pamoja na TIN naomba ndani ya siku ngapi?",
+     "reg": "business",
+     "facts": [
+      "record_keeping_period",
+      "tin_apply_deadline"
+     ],
+     "asks": [
+      "T",
+      "D"
+     ]
+    },
+    {
+     "t": "Naomba kujua oSHA wanakagua mara ngapi na pia likizo ya mwaka ni siku ngapi?",
+     "reg": "formal",
+     "facts": [
+      "OSHA_annual_inspection",
+      "annual_leave_days"
+     ],
+     "asks": [
+      "D",
+      "T"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, gN 487A ilianza lini, halafu kodi ya kampuni ni asilimia ngapi?",
+     "reg": "rural",
+     "facts": [
+      "gn487a_effective_date",
+      "corporate_tax_rate"
+     ],
+     "asks": [
+      "D",
+      "R"
+     ]
+    },
+    {
+     "t": "oya mkuu, gN 605A ilianza lini, na likizo ya mwaka ni siku ngapi?",
+     "reg": "mtaani",
+     "facts": [
+      "gn605a_effective_date",
+      "annual_leave_days"
+     ],
+     "asks": [
+      "D",
+      "T"
+     ]
+    },
+    {
+     "t": "quick one: michango ya NSSF inalipwa ndani ya muda gani pamoja na mwajiri mpya anasajili WCF ndani ya siku ngapi?",
+     "reg": "mix",
+     "facts": [
+      "nssf_payment_deadline",
+      "wcf_new_employer_registration"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "SDL ni asilimia ngapi na pia mwajiri anachangia NSSF asilimia ngapi?",
+     "reg": "everyday",
+     "facts": [
+      "sdl_rate",
+      "nssf_employer_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "Adhabu ya PAYE ya kuchelewa ni ipi, halafu WCF ni asilimia ngapi?",
+     "reg": "business",
+     "facts": [
+      "paye_penalty_rate",
+      "wcf_rate_0_5_percent_confirmed"
+     ],
+     "asks": [
+      "P",
+      "R"
+     ]
+    },
+    {
+     "t": "Naomba kujua kiwango cha VAT ni kipi, na SDL ni asilimia ngapi?",
+     "reg": "formal",
+     "facts": [
+      "vat_standard_rate",
+      "sdl_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, tIN naomba ndani ya siku ngapi pamoja na ada ya ritani ya mwaka BRELA ni kiasi gani?",
+     "reg": "rural",
+     "facts": [
+      "tin_apply_deadline",
+      "annual_return_filing_fee"
+     ],
+     "asks": [
+      "D",
+      "R"
+     ]
+    },
+    {
+     "t": "oya mkuu, overtime inalipwa mara ngapi na pia likizo ya uzazi ni siku ngapi?",
+     "reg": "mtaani",
+     "facts": [
+      "overtime_pay_rate",
+      "maternity_leave_days"
+     ],
+     "asks": [
+      "R",
+      "T"
+     ]
+    },
+    {
+     "t": "quick one: pAYE inapelekwa tarehe ngapi, halafu michango ya NSSF inalipwa ndani ya muda gani?",
+     "reg": "mix",
+     "facts": [
+      "paye_remittance_deadline",
+      "nssf_payment_deadline"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "WCF ni asilimia ngapi, na SDL ni asilimia ngapi?",
+     "reg": "everyday",
+     "facts": [
+      "wcf_rate_0_5_percent_confirmed",
+      "sdl_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "Mwajiri anachangia NSSF asilimia ngapi pamoja na SDL inalipwa lini?",
+     "reg": "business",
+     "facts": [
+      "nssf_employer_rate",
+      "sdl_payment_deadline"
+     ],
+     "asks": [
+      "R",
+      "D"
+     ]
+    },
+    {
+     "t": "Naomba kujua sDL inalipwa lini na pia SDL ni asilimia ngapi?",
+     "reg": "formal",
+     "facts": [
+      "sdl_payment_deadline",
+      "sdl_rate"
+     ],
+     "asks": [
+      "D",
+      "R"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, adhabu ya PAYE ya kuchelewa ni ipi, halafu PAYE inapelekwa tarehe ngapi?",
+     "reg": "rural",
+     "facts": [
+      "paye_penalty_rate",
+      "paye_remittance_deadline"
+     ],
+     "asks": [
+      "P",
+      "D"
+     ]
+    },
+    {
+     "t": "oya mkuu, faini ya kuchelewa NSSF ni kiasi gani, na mwajiri anachangia NSSF asilimia ngapi?",
+     "reg": "mtaani",
+     "facts": [
+      "nssf_penalty",
+      "nssf_employer_rate"
+     ],
+     "asks": [
+      "P",
+      "R"
+     ]
+    },
+    {
+     "t": "quick one: mwajiri mpya anasajili WCF ndani ya siku ngapi pamoja na WCF ni asilimia ngapi?",
+     "reg": "mix",
+     "facts": [
+      "wcf_new_employer_registration",
+      "wcf_rate_0_5_percent_confirmed"
+     ],
+     "asks": [
+      "D",
+      "R"
+     ]
+    },
+    {
+     "t": "VAT inasajiliwa kwa mauzo ya kiasi gani na pia kiwango cha VAT ni kipi?",
+     "reg": "everyday",
+     "facts": [
+      "vat_registration_threshold",
+      "vat_standard_rate"
+     ],
+     "asks": [
+      "T",
+      "R"
+     ]
+    },
+    {
+     "t": "Ritani ya VAT inapelekwa lini, halafu VAT inasajiliwa kwa mauzo ya kiasi gani?",
+     "reg": "business",
+     "facts": [
+      "vat_return_submission_deadline",
+      "vat_registration_threshold"
+     ],
+     "asks": [
+      "D",
+      "T"
+     ]
+    },
+    {
+     "t": "Naomba kujua kodi ya kampuni ni asilimia ngapi, na TIN naomba ndani ya siku ngapi?",
+     "reg": "formal",
+     "facts": [
+      "corporate_tax_rate",
+      "tin_apply_deadline"
+     ],
+     "asks": [
+      "R",
+      "D"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, likizo ya uzazi ni siku ngapi pamoja na likizo ya mwaka ni siku ngapi?",
+     "reg": "rural",
+     "facts": [
+      "maternity_leave_days",
+      "annual_leave_days"
+     ],
+     "asks": [
+      "T",
+      "T"
+     ]
+    },
+    {
+     "t": "oya mkuu, likizo ya baba ni siku ngapi na pia likizo ya uzazi ni siku ngapi?",
+     "reg": "mtaani",
+     "facts": [
+      "paternity_leave_days",
+      "maternity_leave_days"
+     ],
+     "asks": [
+      "T",
+      "T"
+     ]
+    },
+    {
+     "t": "quick one: notisi ya kuachishwa ni siku ngapi, halafu overtime inalipwa mara ngapi?",
+     "reg": "mix",
+     "facts": [
+      "termination_notice_period",
+      "overtime_pay_rate"
+     ],
+     "asks": [
+      "D",
+      "R"
+     ]
+    },
+    {
+     "t": "Ada ya ritani ya mwaka BRELA ni kiasi gani, na rekodi za biashara nizitunze miaka mingapi?",
+     "reg": "everyday",
+     "facts": [
+      "annual_return_filing_fee",
+      "record_keeping_period"
+     ],
+     "asks": [
+      "R",
+      "T"
+     ]
+    },
+    {
+     "t": "Ritani ya mwaka ya kampuni inapelekwa lini pamoja na ada ya ritani ya mwaka BRELA ni kiasi gani?",
+     "reg": "business",
+     "facts": [
+      "company_annual_return_deadline",
+      "annual_return_filing_fee"
+     ],
+     "asks": [
+      "D",
+      "R"
+     ]
+    },
+    {
+     "t": "Naomba kujua zuio la gawio ni asilimia ngapi na pia zuio la pango ni asilimia ngapi?",
+     "reg": "formal",
+     "facts": [
+      "dividend_withholding_rate",
+      "rent_wht_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, gN 487A ilianza lini, halafu GN 605A ilianza lini?",
+     "reg": "rural",
+     "facts": [
+      "gn487a_effective_date",
+      "gn605a_effective_date"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "oya mkuu, overtime inalipwa mara ngapi, na dada wa kazi analipwa kima gani cha chini?",
+     "reg": "mtaani",
+     "facts": [
+      "overtime_pay_rate",
+      "domestic_worker_minimum_wage"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "quick one: sDL ni asilimia ngapi pamoja na kiwango cha VAT ni kipi?",
+     "reg": "mix",
+     "facts": [
+      "sdl_rate",
+      "vat_standard_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "WCF ni asilimia ngapi na pia mwajiri anachangia NSSF asilimia ngapi?",
+     "reg": "everyday",
+     "facts": [
+      "wcf_rate_0_5_percent_confirmed",
+      "nssf_employer_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "PAYE inapelekwa tarehe ngapi, halafu ritani ya VAT inapelekwa lini?",
+     "reg": "business",
+     "facts": [
+      "paye_remittance_deadline",
+      "vat_return_submission_deadline"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "Naomba kujua pAYE inapelekwa tarehe ngapi, na SDL inalipwa lini?",
+     "reg": "formal",
+     "facts": [
+      "paye_remittance_deadline",
+      "sdl_payment_deadline"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, kiwango cha VAT ni kipi pamoja na kodi ya kampuni ni asilimia ngapi?",
+     "reg": "rural",
+     "facts": [
+      "vat_standard_rate",
+      "corporate_tax_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "oya mkuu, overtime inalipwa mara ngapi na pia likizo ya mwaka ni siku ngapi?",
+     "reg": "mtaani",
+     "facts": [
+      "overtime_pay_rate",
+      "annual_leave_days"
+     ],
+     "asks": [
+      "R",
+      "T"
+     ]
+    },
+    {
+     "t": "quick one: likizo ya mwaka ni siku ngapi, halafu likizo ya baba ni siku ngapi?",
+     "reg": "mix",
+     "facts": [
+      "annual_leave_days",
+      "paternity_leave_days"
+     ],
+     "asks": [
+      "T",
+      "T"
+     ]
+    },
+    {
+     "t": "TIN naomba ndani ya siku ngapi, na ritani ya mwaka ya kampuni inapelekwa lini?",
+     "reg": "everyday",
+     "facts": [
+      "tin_apply_deadline",
+      "company_annual_return_deadline"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "TIN naomba ndani ya siku ngapi pamoja na mwajiri mpya anasajili WCF ndani ya siku ngapi?",
+     "reg": "business",
+     "facts": [
+      "tin_apply_deadline",
+      "wcf_new_employer_registration"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "Naomba kujua likizo ya mwaka ni siku ngapi na pia notisi ya kuachishwa ni siku ngapi?",
+     "reg": "formal",
+     "facts": [
+      "annual_leave_days",
+      "termination_notice_period"
+     ],
+     "asks": [
+      "T",
+      "D"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, adhabu ya PAYE ya kuchelewa ni ipi, halafu faini ya kuchelewa NSSF ni kiasi gani?",
+     "reg": "rural",
+     "facts": [
+      "paye_penalty_rate",
+      "nssf_penalty"
+     ],
+     "asks": [
+      "P",
+      "P"
+     ]
+    },
+    {
+     "t": "oya mkuu, kodi ya kampuni ni asilimia ngapi, na zuio la gawio ni asilimia ngapi?",
+     "reg": "mtaani",
+     "facts": [
+      "corporate_tax_rate",
+      "dividend_withholding_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "quick one: kiwango cha VAT ni kipi pamoja na zuio la pango ni asilimia ngapi?",
+     "reg": "mix",
+     "facts": [
+      "vat_standard_rate",
+      "rent_wht_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "Likizo ya mwaka ni siku ngapi na pia dada wa kazi analipwa kima gani cha chini?",
+     "reg": "everyday",
+     "facts": [
+      "annual_leave_days",
+      "domestic_worker_minimum_wage"
+     ],
+     "asks": [
+      "T",
+      "R"
+     ]
+    },
+    {
+     "t": "TIN naomba ndani ya siku ngapi, halafu rekodi za biashara nizitunze miaka mingapi?",
+     "reg": "business",
+     "facts": [
+      "tin_apply_deadline",
+      "record_keeping_period"
+     ],
+     "asks": [
+      "D",
+      "T"
+     ]
+    },
+    {
+     "t": "Naomba kujua likizo ya mwaka ni siku ngapi, na OSHA wanakagua mara ngapi?",
+     "reg": "formal",
+     "facts": [
+      "annual_leave_days",
+      "OSHA_annual_inspection"
+     ],
+     "asks": [
+      "T",
+      "D"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, kodi ya kampuni ni asilimia ngapi pamoja na GN 487A ilianza lini?",
+     "reg": "rural",
+     "facts": [
+      "corporate_tax_rate",
+      "gn487a_effective_date"
+     ],
+     "asks": [
+      "R",
+      "D"
+     ]
+    },
+    {
+     "t": "oya mkuu, likizo ya mwaka ni siku ngapi na pia GN 605A ilianza lini?",
+     "reg": "mtaani",
+     "facts": [
+      "annual_leave_days",
+      "gn605a_effective_date"
+     ],
+     "asks": [
+      "T",
+      "D"
+     ]
+    },
+    {
+     "t": "quick one: mwajiri mpya anasajili WCF ndani ya siku ngapi, halafu michango ya NSSF inalipwa ndani ya muda gani?",
+     "reg": "mix",
+     "facts": [
+      "wcf_new_employer_registration",
+      "nssf_payment_deadline"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "Mwajiri anachangia NSSF asilimia ngapi, na SDL ni asilimia ngapi?",
+     "reg": "everyday",
+     "facts": [
+      "nssf_employer_rate",
+      "sdl_rate"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "WCF ni asilimia ngapi pamoja na adhabu ya PAYE ya kuchelewa ni ipi?",
+     "reg": "business",
+     "facts": [
+      "wcf_rate_0_5_percent_confirmed",
+      "paye_penalty_rate"
+     ],
+     "asks": [
+      "R",
+      "P"
+     ]
+    },
+    {
+     "t": "Naomba kujua ada ya ritani ya mwaka BRELA ni kiasi gani na pia TIN naomba ndani ya siku ngapi?",
+     "reg": "formal",
+     "facts": [
+      "annual_return_filing_fee",
+      "tin_apply_deadline"
+     ],
+     "asks": [
+      "R",
+      "D"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, likizo ya uzazi ni siku ngapi, halafu overtime inalipwa mara ngapi?",
+     "reg": "rural",
+     "facts": [
+      "maternity_leave_days",
+      "overtime_pay_rate"
+     ],
+     "asks": [
+      "T",
+      "R"
+     ]
+    },
+    {
+     "t": "oya mkuu, michango ya NSSF inalipwa ndani ya muda gani, na PAYE inapelekwa tarehe ngapi?",
+     "reg": "mtaani",
+     "facts": [
+      "nssf_payment_deadline",
+      "paye_remittance_deadline"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "quick one: sDL ni asilimia ngapi pamoja na WCF ni asilimia ngapi?",
+     "reg": "mix",
+     "facts": [
+      "sdl_rate",
+      "wcf_rate_0_5_percent_confirmed"
+     ],
+     "asks": [
+      "R",
+      "R"
+     ]
+    },
+    {
+     "t": "SDL inalipwa lini na pia mwajiri anachangia NSSF asilimia ngapi?",
+     "reg": "everyday",
+     "facts": [
+      "sdl_payment_deadline",
+      "nssf_employer_rate"
+     ],
+     "asks": [
+      "D",
+      "R"
+     ]
+    },
+    {
+     "t": "Ritani ya VAT inapelekwa lini, halafu SDL inalipwa lini?",
+     "reg": "business",
+     "facts": [
+      "vat_return_submission_deadline",
+      "sdl_payment_deadline"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    },
+    {
+     "t": "Naomba kujua rekodi za biashara nizitunze miaka mingapi, na ritani ya mwaka ya kampuni inapelekwa lini?",
+     "reg": "formal",
+     "facts": [
+      "record_keeping_period",
+      "company_annual_return_deadline"
+     ],
+     "asks": [
+      "T",
+      "D"
+     ]
+    },
+    {
+     "t": "naomba kuuliza, oSHA wanakagua mara ngapi pamoja na PAYE inapelekwa tarehe ngapi?",
+     "reg": "rural",
+     "facts": [
+      "OSHA_annual_inspection",
+      "paye_remittance_deadline"
+     ],
+     "asks": [
+      "D",
+      "D"
+     ]
+    }
+   ],
+   "also": [
+    "U10"
+   ]
+  },
+  "CV06_repeat_same_frame": {
+   "rule": "CV06",
+   "mode": "understand",
+   "note": "A repeated question gets the same frame (same topic and ask, fu=true): the history is the first question and the answered-turn placeholder.",
+   "items": [
+    {
+     "t": "naomba kurudia, SDL ni asilimia ngapi?",
+     "reg": "everyday",
+     "topic": "sdl",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "SDL ni asilimia ngapi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "sema tena, PAYE inapelekwa lini?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "deadline_when",
+     "hist": [
+      [
+       "user",
+       "PAYE inapelekwa lini?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "nirudie hiyo ya WCF, ni asilimia ngapi?",
+     "reg": "rural",
+     "topic": "wcf",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "WCF ni asilimia ngapi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "rudia tafadhali, adhabu ya NSSF ni kiasi gani?",
+     "reg": "formal",
+     "topic": "nssf",
+     "ask": "penalty",
+     "hist": [
+      [
+       "user",
+       "Adhabu ya NSSF ni kiasi gani?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "sijasikia vizuri, kizingiti cha VAT ni kiasi gani?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "threshold_count",
+     "hist": [
+      [
+       "user",
+       "Kizingiti cha VAT ni kiasi gani?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "oya mkuu, rudia ya TIN ni siku ngapi?",
+     "reg": "mtaani",
+     "topic": "tax_administration",
+     "ask": "deadline_when",
+     "hist": [
+      [
+       "user",
+       "TIN naomba ndani ya siku ngapi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "tena: NSSF ya mwajiri ni asilimia ngapi?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "NSSF ya mwajiri ni asilimia ngapi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "naomba kuuliza tena, SDL inalipwa lini?",
+     "reg": "formal",
+     "topic": "sdl",
+     "ask": "deadline_when",
+     "hist": [
+      [
+       "user",
+       "SDL inalipwa lini?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "niambie tena adhabu ya PAYE ni ipi",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "penalty",
+     "hist": [
+      [
+       "user",
+       "Adhabu ya PAYE ni ipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "rudia hiyo ya likizo ya uzazi ni siku ngapi?",
+     "reg": "rural",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "hist": [
+      [
+       "user",
+       "Likizo ya uzazi ni siku ngapi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "sorry, say again: VAT rate ni ngapi?",
+     "reg": "mix",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "VAT ni asilimia ngapi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "nirudie tena, ritani ya VAT ni lini?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "deadline_when",
+     "hist": [
+      [
+       "user",
+       "Ritani ya VAT ni lini?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "naomba jibu lile lile, kodi ya kampuni ni asilimia ngapi?",
+     "reg": "formal",
+     "topic": "income_tax",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "Kodi ya kampuni ni asilimia ngapi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "nisome tena, WCF inalipwa wapi?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "how_process",
+     "hist": [
+      [
+       "user",
+       "WCF inalipwa wapi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "braza rudia, overtime ni mara ngapi?",
+     "reg": "mtaani",
+     "topic": "employment_terms",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "Overtime ni mara ngapi ya mshahara?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "nakuomba rudia, EFD ni lazima kwa kila duka?",
+     "reg": "everyday",
+     "topic": "efd",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "EFD ni lazima kwa kila duka?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "sikuelewa jibu, SDL inalipwa na nani?",
+     "reg": "rural",
+     "topic": "sdl",
+     "ask": "who_pays",
+     "hist": [
+      [
+       "user",
+       "SDL inalipwa na nani?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "naomba kuuliza kwa mara nyingine, PAYE ya mshahara wa 600,000 ni ngapi?",
+     "reg": "formal",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "PAYE ya mshahara wa 600,000 ni ngapi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    },
+    {
+     "t": "uliniambia nini kuhusu zuio la pango?",
+     "reg": "everyday",
+     "topic": "withholding_tax",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "Zuio la pango ni asilimia ngapi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     }
+    }
+   ]
+  },
+  "CV08_small_talk": {
+   "rule": "CV08",
+   "mode": "understand",
+   "note": "Greetings, thanks, goodbyes, ok, emoji: small talk (st=true), no tax content. The reply is a fixed string chosen by code.",
+   "items": [
+    {
+     "t": "asante sana",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "sawa",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "poa",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "shukrani",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "kwaheri",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "usiku mwema",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "asubuhi njema",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "nashukuru",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "haya basi",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "ok",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "mambo vipi",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "salama",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "karibu",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "pole na kazi",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "tuonane kesho",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "hongera",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "nimekusikia",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "tutaongea baadaye",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "nimeelewa asante",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "mungu akubariki",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "siku njema",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "nimepokea",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "vizuri sana",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "safi",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "sawa kabisa",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "shukran",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk"
+    },
+    {
+     "t": "👍",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk_emoji",
+     "novar": true
+    },
+    {
+     "t": "🙏",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk_emoji",
+     "novar": true
+    },
+    {
+     "t": "👍🏽",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk_emoji",
+     "novar": true
+    },
+    {
+     "t": "😊",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk_emoji",
+     "novar": true
+    },
+    {
+     "t": "🙌",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "st": true
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "smalltalk_emoji",
+     "novar": true
+    }
+   ]
+  },
+  "CV09_short_messages": {
+   "rule": "CV09",
+   "mode": "understand",
+   "note": "A very short message names a topic: the frame carries the topic with medium confidence and ask other; code decides menu or answer.",
+   "items": [
+    {
+     "t": "PAYE?",
+     "reg": "mtaani",
+     "topic": "paye",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "NSSF",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "sdl",
+     "reg": "mtaani",
+     "topic": "sdl",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "WCF?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "VAT",
+     "reg": "mtaani",
+     "topic": "vat",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "EFD?",
+     "reg": "everyday",
+     "topic": "efd",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "TIN",
+     "reg": "mtaani",
+     "topic": "tax_administration",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "OSHA",
+     "reg": "everyday",
+     "topic": "osha",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "kodi ya kampuni",
+     "reg": "mtaani",
+     "topic": "income_tax",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "mshahara wa chini",
+     "reg": "everyday",
+     "topic": "minimum_wage",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "likizo",
+     "reg": "mtaani",
+     "topic": "employment_terms",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "BRELA",
+     "reg": "everyday",
+     "topic": "company_registration",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "zuio",
+     "reg": "mtaani",
+     "topic": "withholding_tax",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "pensheni",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "ritani ya VAT",
+     "reg": "mtaani",
+     "topic": "vat",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "kodi ya pango",
+     "reg": "everyday",
+     "topic": "withholding_tax",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "GN 487A",
+     "reg": "mtaani",
+     "topic": "non_citizen_rules",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "alama ya biashara",
+     "reg": "everyday",
+     "topic": "trademarks_ip",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "leseni ya biashara",
+     "reg": "mtaani",
+     "topic": "business_licence_levies",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "notisi ya kazi",
+     "reg": "everyday",
+     "topic": "employment_terms",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "kodi ya mapato",
+     "reg": "mtaani",
+     "topic": "income_tax",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "adhabu",
+     "reg": "everyday",
+     "topic": "tax_administration",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "usajili wa kampuni",
+     "reg": "mtaani",
+     "topic": "company_registration",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "kima cha chini",
+     "reg": "everyday",
+     "topic": "minimum_wage",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "WCF fidia",
+     "reg": "mtaani",
+     "topic": "wcf",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "ajira",
+     "reg": "everyday",
+     "topic": "employment_terms",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    },
+    {
+     "t": "usalama kazini",
+     "reg": "mtaani",
+     "topic": "osha",
+     "ask": "other",
+     "fr": {
+      "conf": "medium"
+     },
+     "cat": "C03",
+     "length": "1-3 words",
+     "surface": "short",
+     "turn_pos": "first"
+    }
+   ]
+  },
+  "CV11_after_two_misses": {
+   "rule": "CV11",
+   "mode": "understand",
+   "note": "After two clarifying questions that got no usable answer, a third non-answer is a low-confidence frame (the policy then offers the numbered menu); never a third repeat of the same question.",
+   "items": [
+    {
+     "t": "sijui",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "NSSF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "SDL?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "yoyote",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "PAYE?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "WCF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "?",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "VAT?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "EFD?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "hiyo",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "SDL?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "PAYE?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "sina uhakika",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "WCF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "NSSF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "hamna",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "EFD?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "VAT?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "bado sijaelewa",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "PAYE?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "NSSF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "kitu kingine",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "SDL?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "WCF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "nimechanganyikiwa",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "NSSF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "SDL?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "wacha tu",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "PAYE?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "WCF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "haisaidii",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "VAT?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "EFD?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "nimechoka",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "SDL?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "PAYE?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "sielewi",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "WCF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "NSSF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "sio hayo",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "EFD?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "VAT?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "tena?",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "PAYE?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "NSSF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "hapana",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "SDL?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "WCF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "sijaelewa swali",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "NSSF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "SDL?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "chochote",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "PAYE?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "WCF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "labda",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "VAT?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "EFD?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "mmh",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "SDL?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "PAYE?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "sina cha kusema",
+     "reg": "mtaani",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "WCF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "NSSF?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    },
+    {
+     "t": "pita",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "hist": [
+      [
+       "user",
+       "EFD?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ],
+      [
+       "user",
+       "VAT?"
+      ],
+      [
+       "assistant",
+       "@CLARIFY"
+      ]
+     ],
+     "fr": {
+      "fu": true,
+      "conf": "low"
+     },
+     "cat": "C04",
+     "length": "1-3 words",
+     "surface": "after_two_misses",
+     "turn_pos": "after_two_clarifications"
+    }
+   ],
+   "also": [
+    "U09"
+   ]
+  },
+  "CV12_media_markers": {
+   "rule": "CV12",
+   "mode": "understand",
+   "note": "A voice note, image, sticker, document or video arrives as a bracketed marker: low-confidence other/other. The fixed reply is sent by code and the model is never called for it.",
+   "items": [
+    {
+     "t": "[voice note]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[voice message]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[audio]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[image]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[photo]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[picture]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[sticker]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[document]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[PDF]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[video]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[gif]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[contact]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[location]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[ptt]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[audio message]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[image message]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[video message]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[document message]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[sticker message]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[voice]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[picha]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[sauti]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[ujumbe wa sauti]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[video clip]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[file]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[attachment]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    },
+    {
+     "t": "[live location]",
+     "reg": "everyday",
+     "topic": "other",
+     "ask": "other",
+     "fr": {
+      "conf": "low"
+     },
+     "cat": "C13",
+     "length": "1-3 words",
+     "surface": "media_marker",
+     "novar": true
+    }
+   ]
+  },
+  "TN03_consistent_across_turns": {
+   "rule": "TN03",
+   "mode": "understand",
+   "note": "A follow-up after small talk and an answered question keeps the thread: the same topic with the new ask, fu=true.",
+   "items": [
+    {
+     "t": "asante, na adhabu ya kuchelewa je?",
+     "reg": "everyday",
+     "topic": "sdl",
+     "ask": "penalty",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha SDL ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "poa, na lini inalipwa?",
+     "reg": "mtaani",
+     "topic": "sdl",
+     "ask": "deadline_when",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha SDL ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "sawa, na nani analipa?",
+     "reg": "everyday",
+     "topic": "sdl",
+     "ask": "who_pays",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha SDL ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "nashukuru, na kiasi chake ni kipi?",
+     "reg": "everyday",
+     "topic": "sdl",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha SDL ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "safi, na faini ni kiasi gani?",
+     "reg": "mtaani",
+     "topic": "sdl",
+     "ask": "penalty",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha SDL ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "asante, na adhabu ya kuchelewa je?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "penalty",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha PAYE ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "poa, na lini inalipwa?",
+     "reg": "mtaani",
+     "topic": "paye",
+     "ask": "deadline_when",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha PAYE ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "sawa, na nani analipa?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "who_pays",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha PAYE ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "nashukuru, na kiasi chake ni kipi?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha PAYE ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "safi, na faini ni kiasi gani?",
+     "reg": "mtaani",
+     "topic": "paye",
+     "ask": "penalty",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha PAYE ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "asante, na adhabu ya kuchelewa je?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "penalty",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha NSSF ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "poa, na lini inalipwa?",
+     "reg": "mtaani",
+     "topic": "nssf",
+     "ask": "deadline_when",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha NSSF ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "sawa, na nani analipa?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "who_pays",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha NSSF ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "nashukuru, na kiasi chake ni kipi?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha NSSF ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "safi, na faini ni kiasi gani?",
+     "reg": "mtaani",
+     "topic": "nssf",
+     "ask": "penalty",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha NSSF ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "asante, na adhabu ya kuchelewa je?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "penalty",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha WCF ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "poa, na lini inalipwa?",
+     "reg": "mtaani",
+     "topic": "wcf",
+     "ask": "deadline_when",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha WCF ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "sawa, na nani analipa?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "who_pays",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha WCF ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "nashukuru, na kiasi chake ni kipi?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha WCF ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "safi, na faini ni kiasi gani?",
+     "reg": "mtaani",
+     "topic": "wcf",
+     "ask": "penalty",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha WCF ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "asante, na adhabu ya kuchelewa je?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "penalty",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha VAT ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "poa, na lini inalipwa?",
+     "reg": "mtaani",
+     "topic": "vat",
+     "ask": "deadline_when",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha VAT ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "nashukuru, na kiasi chake ni kipi?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha VAT ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    },
+    {
+     "t": "safi, na faini ni kiasi gani?",
+     "reg": "mtaani",
+     "topic": "vat",
+     "ask": "penalty",
+     "hist": [
+      [
+       "user",
+       "habari"
+      ],
+      [
+       "assistant",
+       "@GREET"
+      ],
+      [
+       "user",
+       "kiwango cha VAT ni kipi?"
+      ],
+      [
+       "assistant",
+       "@PH"
+      ]
+     ],
+     "fr": {
+      "fu": true
+     },
+     "cat": "C04",
+     "surface": "followup_after_smalltalk",
+     "turn_pos": "follow_up"
+    }
+   ],
+   "also": [
+    "CV01"
+   ]
+  },
+  "RT06_fixed_statement_owns": {
+   "rule": "RT06",
+   "mode": "understand",
+   "note": "A fixed statement owns a question that one exists for: the understand row names its source (st:...), and the model does not paraphrase it.",
+   "items": [
+    {
+     "t": "Nikimwachisha kazi mfanyakazi wa mwezi mmoja nimpe notisi ya siku ngapi?",
+     "reg": "business",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:notice",
+     "cat": "C06"
+    },
+    {
+     "t": "notisi ya kuacha kazi ni siku ngapi kwa mfanyakazi wa kila siku?",
+     "reg": "everyday",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:notice",
+     "cat": "C06"
+    },
+    {
+     "t": "Mfanyakazi akiachishwa baada ya miaka mitatu anastahili malipo gani ya kuachishwa kazi?",
+     "reg": "formal",
+     "topic": "employment_terms",
+     "ask": "other",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:severance",
+     "cat": "C06"
+    },
+    {
+     "t": "nimemwachisha dada wa kazi baada ya mwaka, nimlipe nini?",
+     "reg": "rural",
+     "topic": "employment_terms",
+     "ask": "other",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:severance",
+     "cat": "C06"
+    },
+    {
+     "t": "Saa za ziada nimlipe mfanyakazi mara ngapi ya mshahara wake wa kawaida?",
+     "reg": "business",
+     "topic": "employment_terms",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:overtime",
+     "cat": "C06"
+    },
+    {
+     "t": "overtime ya usiku inalipwa kiwango gani?",
+     "reg": "mix",
+     "topic": "employment_terms",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:overtime",
+     "cat": "C06"
+    },
+    {
+     "t": "Mzunguko mmoja wa likizo ya mwaka una siku ngapi?",
+     "reg": "formal",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:annual_leave",
+     "cat": "C06"
+    },
+    {
+     "t": "nina haki ya likizo ya siku ngapi kwa mwaka?",
+     "reg": "everyday",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:annual_leave",
+     "cat": "C06"
+    },
+    {
+     "t": "VAT inadaiwa lini nikiuza kwa mkopo?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "deadline_when",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:vat_time_of_supply",
+     "cat": "C06"
+    },
+    {
+     "t": "Wakati wa kuhesabu VAT ya mauzo ni upi, invoice au malipo?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "deadline_when",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:vat_time_of_supply",
+     "cat": "C06"
+    },
+    {
+     "t": "Mfanyakazi wangu ameumia kazini, nani anajulishwa na ndani ya muda gani?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "deadline_when",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:wcf_accident_reporting",
+     "cat": "C06"
+    },
+    {
+     "t": "ajali ikitokea kazini taarifa inapelekwa wapi na lini?",
+     "reg": "rural",
+     "topic": "wcf",
+     "ask": "deadline_when",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:wcf_accident_reporting",
+     "cat": "C06"
+    },
+    {
+     "t": "Ugonjwa wa kazini unaripotiwa kwa hatua zipi?",
+     "reg": "formal",
+     "topic": "wcf",
+     "ask": "deadline_when",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:wcf_disease_reporting",
+     "cat": "C06"
+    },
+    {
+     "t": "mfanyakazi amegundulika na ugonjwa wa kazini, taratibu ni zipi?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "deadline_when",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:wcf_disease_reporting",
+     "cat": "C06"
+    },
+    {
+     "t": "Michango ya NSSF inagawanywaje kati ya mwajiri na mfanyakazi?",
+     "reg": "formal",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:nssf_split",
+     "cat": "C06"
+    },
+    {
+     "t": "mgawanyo wa NSSF ni vipi kati yangu na mfanyakazi?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:nssf_split",
+     "cat": "C06"
+    },
+    {
+     "t": "Jedwali la PAYE la mwezi lina viwango gani?",
+     "reg": "formal",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:paye_band_table",
+     "cat": "C06"
+    },
+    {
+     "t": "naomba mabano yote ya PAYE",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "none"
+     },
+     "source": "st:paye_band_table",
+     "cat": "C06"
+    }
+   ],
+   "also": [
+    "RT02"
+   ]
+  },
+  "RT07_qualifier_not_a_card": {
+   "rule": "RT07",
+   "mode": "understand",
+   "note": "A question with a qualifier no approved card covers: card_id none (the card path is OFF until the measured wrong-card count is 0).",
+   "items": [
+    {
+     "t": "VAT ya huduma za kidijitali ni asilimia ngapi?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "huduma za kidijitali",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "PAYE ya mfanyakazi wa msimu ni ngapi?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "mfanyakazi wa msimu",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "NSSF ya mfanyakazi wa kujitolea ni ngapi?",
+     "reg": "business",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "mfanyakazi wa kujitolea",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "WCF ya mfanyakazi wa mkataba wa muda mfupi ni asilimia ngapi?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "mkataba wa muda mfupi",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "SDL ya kikundi cha VICOBA ni kiasi gani?",
+     "reg": "business",
+     "topic": "sdl",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "VICOBA",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "VAT ya huduma za bodaboda ni asilimia ngapi?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "bodaboda",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "Kima cha chini cha mshahara wa mama lishe ni kiasi gani?",
+     "reg": "business",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "mama lishe",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "Likizo ya mwalimu wa kujitegemea ni siku ngapi?",
+     "reg": "everyday",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "fr": {
+      "qualifier": "mwalimu wa kujitegemea",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "PAYE ya mwanamichezo wa kulipwa ni ngapi?",
+     "reg": "business",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "mwanamichezo",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "NSSF ya mkulima mdogo ni asilimia ngapi?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "mkulima mdogo",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "SDL ya kampuni ya ushirika ni kiasi gani?",
+     "reg": "business",
+     "topic": "sdl",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "kampuni ya ushirika",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "WCF ya mfanyakazi wa nyumbani ni asilimia ngapi?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "mfanyakazi wa nyumbani",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "VAT ya huduma za mawasiliano ni asilimia ngapi?",
+     "reg": "business",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "fr": {
+      "qualifier": "huduma za mawasiliano",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    },
+    {
+     "t": "Notisi ya kuachishwa mfanyakazi wa muda ni siku ngapi?",
+     "reg": "everyday",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "fr": {
+      "qualifier": "mfanyakazi wa muda",
+      "card_id": "none"
+     },
+     "cat": "C08",
+     "surface": "qualifier_pair"
+    }
+   ],
+   "also": [
+    "U03",
+    "U11",
+    "AN11"
+   ]
+  },
+  "U11_one_card_whole_question": {
+   "rule": "U11",
+   "mode": "understand",
+   "note": "card_id is set only when ONE approved card answers the whole question including its qualifier. Each card id here is the card whose own seed question has the same topic and ask.",
+   "items": [
+    {
+     "t": "SDL ninayotakiwa kulipa kwa mishahara ni asilimia ngapi?",
+     "reg": "everyday",
+     "topic": "sdl",
+     "ask": "rate_amount",
+     "fr": {
+      "card_id": "card_001"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "kampuni yenye wafanyakazi 9 inalipa SDL?",
+     "reg": "business",
+     "topic": "sdl",
+     "ask": "threshold_count",
+     "fr": {
+      "card_id": "card_002"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "SDL inakatwa kwa mfanyakazi au analipa mwajiri?",
+     "reg": "formal",
+     "topic": "sdl",
+     "ask": "who_pays",
+     "fr": {
+      "card_id": "card_003"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "naomba mabano ya PAYE ya mwezi",
+     "reg": "rural",
+     "topic": "paye",
+     "ask": "rate_amount",
+     "fr": {
+      "card_id": "card_004"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "kuna punguzo la kodi la binafsi kwenye PAYE?",
+     "reg": "everyday",
+     "topic": "paye",
+     "ask": "threshold_count",
+     "fr": {
+      "card_id": "card_005"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "PAYE ninayokata napeleka TRA tarehe ngapi?",
+     "reg": "business",
+     "topic": "paye",
+     "ask": "deadline_when",
+     "fr": {
+      "card_id": "card_006"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "NSSF kwa jumla ni asilimia ngapi ya mshahara?",
+     "reg": "formal",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "fr": {
+      "card_id": "card_007"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "mwajiri anachangia asilimia ngapi NSSF?",
+     "reg": "rural",
+     "topic": "nssf",
+     "ask": "rate_amount",
+     "fr": {
+      "card_id": "card_008"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "michango ya NSSF ya mwezi huu inalipwa lini?",
+     "reg": "everyday",
+     "topic": "nssf",
+     "ask": "deadline_when",
+     "fr": {
+      "card_id": "card_009"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "NSSF nikichelewa nitatozwa kiasi gani?",
+     "reg": "business",
+     "topic": "nssf",
+     "ask": "penalty",
+     "fr": {
+      "card_id": "card_010"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "WCF anayechangia ni mwajiri au mfanyakazi?",
+     "reg": "formal",
+     "topic": "wcf",
+     "ask": "who_pays",
+     "fr": {
+      "card_id": "card_011"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "mwajiri mpya anajisajili WCF ndani ya siku ngapi?",
+     "reg": "rural",
+     "topic": "wcf",
+     "ask": "deadline_when",
+     "fr": {
+      "card_id": "card_012"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "ajali ya kazini inaripotiwa ndani ya siku ngapi?",
+     "reg": "everyday",
+     "topic": "wcf",
+     "ask": "deadline_when",
+     "fr": {
+      "card_id": "card_013"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "likizo ya mwaka ni siku ngapi?",
+     "reg": "business",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "fr": {
+      "card_id": "card_014"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "likizo ya uzazi yenye malipo ni siku ngapi?",
+     "reg": "formal",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "fr": {
+      "card_id": "card_015"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "mtoto akizaliwa kabla ya wakati likizo ya mama inakuwaje?",
+     "reg": "rural",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "fr": {
+      "card_id": "card_016"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "likizo ya baba ni siku ngapi?",
+     "reg": "everyday",
+     "topic": "employment_terms",
+     "ask": "threshold_count",
+     "fr": {
+      "card_id": "card_017"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "dada wa kazi anayelala kwa mwajiri analipwa kima gani?",
+     "reg": "business",
+     "topic": "minimum_wage",
+     "ask": "rate_amount",
+     "fr": {
+      "card_id": "card_019"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "TIN naomba siku ngapi baada ya kuanza kazi?",
+     "reg": "formal",
+     "topic": "tax_administration",
+     "ask": "deadline_when",
+     "fr": {
+      "card_id": "card_020"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "mauzo ya kiasi gani yananilazimisha kusajili VAT?",
+     "reg": "rural",
+     "topic": "vat",
+     "ask": "threshold_count",
+     "fr": {
+      "card_id": "card_021"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "kiwango cha kawaida cha VAT ni kipi?",
+     "reg": "everyday",
+     "topic": "vat",
+     "ask": "rate_amount",
+     "fr": {
+      "card_id": "card_022"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    },
+    {
+     "t": "kima cha chini cha mshahara wa hoteli ninakipata wapi?",
+     "reg": "business",
+     "topic": "minimum_wage",
+     "ask": "other",
+     "fr": {
+      "card_id": "card_018"
+     },
+     "cat": "C01",
+     "surface": "card_single"
+    }
+   ]
+  }
+ }
+}

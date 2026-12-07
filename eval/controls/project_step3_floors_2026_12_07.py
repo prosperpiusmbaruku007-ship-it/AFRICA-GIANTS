@@ -39,7 +39,8 @@ def main():
     new_per_rule = collections.Counter(r["rule_id"] for r in step3_kept)
     floors = {}
     heavy = set(json.load(io.open(os.path.join(REPO, "scripts", "qwen17", "allocation.json"), encoding="utf-8"))["HEAVY"])
-    for rid in ("AN02", "AN03", "AN05", "AN06", "AN07", "AN10", "AN11", "H03", "H07", "TN04"):
+    bank_rules = sorted({b["rule"] for _f, _d, _a in drafts for b in _d["banks"].values()})      # every rule any step-3 bank (a-e) touches
+    for rid in bank_rules:
         floor = O.FLOOR_OVERRIDES.get(rid, 200 if rid in heavy else 50)
         floors[rid] = {"floor": floor, "primary_after": per_rule.get(rid, 0), "from_step3": new_per_rule.get(rid, 0), "under_floor": per_rule.get(rid, 0) < floor}
     import re

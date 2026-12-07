@@ -1,83 +1,113 @@
 {
  "projected_rules_under_floor": {
-  "count": 18,
-  "rules": [
-   "U11",
-   "CV05",
-   "CV06",
-   "CV08",
-   "CV09",
-   "CV11",
-   "CV12",
-   "RT06",
-   "RT07",
-   "AN08",
-   "AN09",
-   "H04",
-   "H05",
-   "H06",
-   "TN01",
-   "TN02",
-   "TN03",
-   "TN05"
-  ]
+  "count": 0,
+  "rules": []
  },
  "_what": "Projection with the step-3 drafts admitted in-process; no paraphrase guard (upper bound). Nothing written to datasets/.",
- "rows_generated_step3": 1643,
- "rows_kept_step3": 1443,
+ "rows_generated_step3": 3372,
+ "rows_kept_step3": 2861,
  "check_row_failures_step3": {
-  "rebuttal": 28
+  "acronym_casing": 33,
+  "slot_number_missing": 7
  },
  "dropped_all": {
-  "duplicate": 1370,
-  "sealed_8gram": 83,
-  "sealed_exact": 155,
-  "slot_number_missing": 10,
-  "realism": 2,
+  "duplicate": 1628,
+  "sealed_8gram": 89,
+  "sealed_exact": 201,
+  "slot_number_missing": 17,
+  "realism": 1,
   "authority_text": 38,
-  "rebuttal": 28
+  "acronym_casing": 33
  },
  "rules": {
   "AN02": {
    "floor": 200,
-   "primary_after": 279,
-   "from_step3": 224,
+   "primary_after": 278,
+   "from_step3": 223,
    "under_floor": false
   },
   "AN03": {
    "floor": 200,
-   "primary_after": 282,
-   "from_step3": 221,
+   "primary_after": 275,
+   "from_step3": 215,
    "under_floor": false
   },
   "AN05": {
    "floor": 50,
-   "primary_after": 86,
-   "from_step3": 83,
+   "primary_after": 88,
+   "from_step3": 85,
    "under_floor": false
   },
   "AN06": {
    "floor": 50,
    "primary_after": 82,
-   "from_step3": 79,
+   "from_step3": 78,
    "under_floor": false
   },
   "AN07": {
    "floor": 50,
-   "primary_after": 114,
-   "from_step3": 111,
+   "primary_after": 142,
+   "from_step3": 138,
+   "under_floor": false
+  },
+  "AN08": {
+   "floor": 50,
+   "primary_after": 133,
+   "from_step3": 91,
+   "under_floor": false
+  },
+  "AN09": {
+   "floor": 15,
+   "primary_after": 30,
+   "from_step3": 27,
    "under_floor": false
   },
   "AN10": {
    "floor": 50,
-   "primary_after": 81,
-   "from_step3": 78,
+   "primary_after": 82,
+   "from_step3": 80,
    "under_floor": false
   },
   "AN11": {
    "floor": 200,
-   "primary_after": 248,
-   "from_step3": 194,
+   "primary_after": 243,
+   "from_step3": 189,
+   "under_floor": false
+  },
+  "CV05": {
+   "floor": 200,
+   "primary_after": 266,
+   "from_step3": 242,
+   "under_floor": false
+  },
+  "CV06": {
+   "floor": 50,
+   "primary_after": 55,
+   "from_step3": 51,
+   "under_floor": false
+  },
+  "CV08": {
+   "floor": 50,
+   "primary_after": 66,
+   "from_step3": 61,
+   "under_floor": false
+  },
+  "CV09": {
+   "floor": 50,
+   "primary_after": 60,
+   "from_step3": 60,
+   "under_floor": false
+  },
+  "CV11": {
+   "floor": 50,
+   "primary_after": 53,
+   "from_step3": 50,
+   "under_floor": false
+  },
+  "CV12": {
+   "floor": 25,
+   "primary_after": 27,
+   "from_step3": 26,
    "under_floor": false
   },
   "H03": {
@@ -86,16 +116,70 @@
    "from_step3": 227,
    "under_floor": false
   },
+  "H04": {
+   "floor": 200,
+   "primary_after": 399,
+   "from_step3": 288,
+   "under_floor": false
+  },
+  "H05": {
+   "floor": 200,
+   "primary_after": 221,
+   "from_step3": 111,
+   "under_floor": false
+  },
   "H07": {
    "floor": 50,
-   "primary_after": 153,
+   "primary_after": 152,
    "from_step3": 126,
+   "under_floor": false
+  },
+  "RT06": {
+   "floor": 50,
+   "primary_after": 62,
+   "from_step3": 53,
+   "under_floor": false
+  },
+  "RT07": {
+   "floor": 50,
+   "primary_after": 52,
+   "from_step3": 42,
+   "under_floor": false
+  },
+  "TN01": {
+   "floor": 50,
+   "primary_after": 80,
+   "from_step3": 59,
+   "under_floor": false
+  },
+  "TN02": {
+   "floor": 50,
+   "primary_after": 69,
+   "from_step3": 49,
+   "under_floor": false
+  },
+  "TN03": {
+   "floor": 50,
+   "primary_after": 67,
+   "from_step3": 64,
    "under_floor": false
   },
   "TN04": {
    "floor": 50,
-   "primary_after": 121,
-   "from_step3": 100,
+   "primary_after": 120,
+   "from_step3": 99,
+   "under_floor": false
+  },
+  "TN05": {
+   "floor": 50,
+   "primary_after": 79,
+   "from_step3": 68,
+   "under_floor": false
+  },
+  "U11": {
+   "floor": 50,
+   "primary_after": 88,
+   "from_step3": 59,
    "under_floor": false
   }
  }
