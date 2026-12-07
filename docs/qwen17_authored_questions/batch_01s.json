@@ -1051,13 +1051,7 @@
    "ask": "T"
   }
  ],
- "gn487a_prohibited_activity_15": [
-  {
-   "q": "Je, mtu wa nje anaweza kuwa mmiliki wa karakana ndogo ya uzalishaji bidhaa nchini?",
-   "reg": "formal",
-   "ask": "T"
-  }
- ],
+ "gn487a_prohibited_activity_15": [],
  "gn487a_prohibited_activity_2": [
   {
    "q": "Naomba ufafanuzi kama asiye mzawa anaruhusiwa kutoa huduma za fedha za kidijitali kupitia simu.",
@@ -1088,11 +1082,6 @@
   {
    "q": "Nimesikia kuna mgeni anayetaka kuanzisha channel ya TV ya biashara hapa, sijui kama sheria inamruhusu.",
    "reg": "everyday",
-   "ask": "T"
-  },
-  {
-   "q": "Je, mtu asiye mzawa ana ruhusa ya kuendesha kituo cha matangazo ya sauti au picha?",
-   "reg": "formal",
    "ask": "T"
   }
  ],
@@ -1582,11 +1571,6 @@
    "q": "after I submit on ORS, how long until I get my certificate? na kama kuna info missing?",
    "reg": "mix",
    "ask": "D"
-  },
-  {
-   "q": "Je, kama maombi yangu yana upungufu, BRELA wananijulisha lini ili nirekebishe?",
-   "reg": "formal",
-   "ask": "D"
   }
  ],
  "risk_assessment_frequency": [
@@ -1701,11 +1685,6 @@
   {
    "q": "ntoe invoce leo ila mteja atalipa ijumaa,vat ntaipeleka lini",
    "reg": "typo",
-   "ask": "D"
-  },
-  {
-   "q": "Je, wajibu wa kulipa VAT unaanza wakati wa kutoa ankara au wakati wa kupokea fedha?",
-   "reg": "formal",
    "ask": "D"
   }
  ],
@@ -2055,11 +2034,6 @@
    "q": "Sector nisiyoijua inalipa minimum wage ya kiasi gani per month?",
    "reg": "mix",
    "ask": "R"
-  },
-  {
-   "q": "Je, tofauti kati ya kiwango cha chini kabisa na cha juu kabisa cha mshahara wa chini ni kubwa kiasi gani?",
-   "reg": "formal",
-   "ask": "R"
   }
  ],
  "GN605A_sector_count": [
@@ -2332,11 +2306,6 @@
    "q": "kiwango cha vat kwa mauzo ya kawaida ni ngapi sasa hv",
    "reg": "typo",
    "ask": "R"
-  },
-  {
-   "q": "Je, tofauti ya bidhaa zenye kiwango sifuri na zilizosamehewa ni ipi kwa mtazamo wa VAT?",
-   "reg": "formal",
-   "ask": "O"
   }
  ],
  "vat_refund_deadline": [
@@ -2359,11 +2328,6 @@
    "q": "How long do I have to apply for a VAT refund, na TRA wanajibu in writing lini?",
    "reg": "mix",
    "ask": "D"
-  },
-  {
-   "q": "Je, uamuzi wa Kamishna kuhusu ombi la marejesho ya VAT hutolewa kwa njia gani?",
-   "reg": "formal",
-   "ask": "H"
   }
  ],
  "vat_registration_threshold_annual": [
@@ -2445,11 +2409,6 @@
    "q": "Kwa bidhaa tu, how much inakatwa kama VAT withholding na muuzaji anabaki na kiasi gani?",
    "reg": "mix",
    "ask": "R"
-  },
-  {
-   "q": "Je, mnunuzi yeyote aliyesajiliwa anaweza kuzuia VAT kwa muuzaji, au ni mawakala maalum tu?",
-   "reg": "formal",
-   "ask": "W"
   }
  ],
  "presumptive_tax_bands": [
@@ -2606,11 +2565,6 @@
    "q": "Kama sijaregister VAT ingawa niko above threshold, what penalty ninaweza kupata na ni fine au jail?",
    "reg": "mix",
    "ask": "P"
-  },
-  {
-   "q": "Je, kuacha kuomba usajili wa VAT wakati wa wajibu ni kosa la jinai, na adhabu yake inatofautiana kulingana na nia au uzembe?",
-   "reg": "formal",
-   "ask": "P"
   }
  ],
  "wcf_threshold_no_minimum": [
@@ -2726,11 +2680,6 @@
    "q": "For a non-resident staff member, how's PAYE calculated, kwa bands au flat percentage?",
    "reg": "mix",
    "ask": "H"
-  },
-  {
-   "q": "Je, kodi ya mshahara ya mfanyakazi asiye mkazi inahesabiwa kwa ngazi za mapato au kwa kiwango kimoja?",
-   "reg": "formal",
-   "ask": "H"
   }
  ],
  "gn487a_penalty_citizen_facilitator": [
@@ -2747,11 +2696,6 @@
   {
    "q": "If I help a foreigner run a restricted business, ni jela au faini, na ni kiasi gani kikubwa zaidi?",
    "reg": "mix",
-   "ask": "P"
-  },
-  {
-   "q": "Je, raia anayeshiriki kumsaidia mgeni kukiuka marufuku ya biashara huadhibiwa kwa faini, kifungo, au vyote viwili?",
-   "reg": "formal",
    "ask": "P"
   }
  ],
@@ -2791,11 +2735,6 @@
   {
    "q": "nikikosa kutoa rissiti mara nyingi leseni ya mashine inaweza kufutwa",
    "reg": "typo",
-   "ask": "P"
-  },
-  {
-   "q": "Je, Mamlaka ya Mapato ina uwezo gani kisheria kwa mfanyabiashara anayeshindwa kutoa risiti za kielektroniki?",
-   "reg": "formal",
    "ask": "P"
   }
  ],
@@ -2858,11 +2797,6 @@
    "q": "On the withholding certificate, nini kinaandikwa na TIN yangu lazima iwemo?",
    "reg": "mix",
    "ask": "O"
-  },
-  {
-   "q": "Je, hati inayothibitisha kuzuiwa kwa VAT hutolewa wakati gani, na ina taarifa zipi za muuzaji na muamala?",
-   "reg": "formal",
-   "ask": "D"
   }
  ],
  "brela_share_transfer_legal_effect": [
@@ -2934,11 +2868,6 @@
    "q": "What's the minimum number ya months za contributions ili nipate NSSF retirement pension?",
    "reg": "mix",
    "ask": "T"
-  },
-  {
-   "q": "Je, mwanachama wa NSSF anayekaribia umri wa kustaafu anaweza kupewa pensheni mapema, na ni masharti gani anayopaswa kutimiza?",
-   "reg": "formal",
-   "ask": "T"
   }
  ],
  "vat_registration_who_must": [
@@ -2946,11 +2875,6 @@
    "q": "taasisi ya serikali inayofanya biashara inajisajili vat bila kuangalia mauzo",
    "reg": "typo",
    "ask": "T"
-  },
-  {
-   "q": "Je, Kamishna ana mamlaka ya kumsajili mtu VAT kabla hajaanza biashara, na ni ushahidi gani unahitajika?",
-   "reg": "formal",
-   "ask": "W"
   }
  ],
  "severance_pay": [
@@ -3017,11 +2941,6 @@
    "q": "Employee amejeruhiwa kazini, how many days ana-notify employer na employer ana-report WCF lini?",
    "reg": "mix",
    "ask": "D"
-  },
-  {
-   "q": "Je, mwajiri anapaswa kuijulisha WCF kuhusu ajali ndani ya muda gani, na muda huo unaanza kuhesabiwa kutoka lini?",
-   "reg": "formal",
-   "ask": "D"
   }
  ],
  "minimum_turnover_tax": [
@@ -3049,11 +2968,6 @@
    "q": "Which companies ndio wamesamehewa AMT, na kampuni ya chai inapata exemption kwa muda gani?",
    "reg": "mix",
    "ask": "T"
-  },
-  {
-   "q": "Je, kodi ya chini ya mauzo kwa kampuni zenye hasara ya miaka mfululizo inakokotolewa kwa mauzo ya mwaka gani?",
-   "reg": "formal",
-   "ask": "H"
   }
  ],
  "paye_base_employment_income": [
@@ -3257,11 +3171,6 @@
    "q": "michango ya wcf inapita TRA kwanza au inakwenda direct kwa mfuko",
    "reg": "typo",
    "ask": "H"
-  },
-  {
-   "q": "Je, mwajiri anawasilisha michango ya Mfuko wa Fidia kwa Wafanyakazi kwa njia gani, na mfanyakazi ana wajibu wowote wa kuchangia?",
-   "reg": "formal",
-   "ask": "W"
   }
  ],
  "wht_director_fees": [
@@ -3455,11 +3364,6 @@
    "ask": "R"
   },
   {
-   "q": "Je, kiwango cha pili cha kodi ya mshahara ni cha juu kuliko cha kwanza ambacho ni sifuri, na ni kipi hasa?",
-   "reg": "formal",
-   "ask": "R"
-  },
-  {
    "q": "paye second bracket ni percent ngapi, mshahara wa mfanyakzi wangu uko katikati ya laki tatu na tano",
    "reg": "typo",
    "ask": "R"
@@ -3502,11 +3406,6 @@
    "q": "mwenzangu ananiambia kuna nafuu ya kodi ambayo kila mtu anapewa kabla ya PAYE, sijui kama ni kweli",
    "reg": "everyday",
    "ask": "T"
-  },
-  {
-   "q": "Je, sheria ya kodi ya mapato ya ajira inatoa kiasi chochote cha msamaha wa kibinafsi kwa mkazi?",
-   "reg": "formal",
-   "ask": "T"
   }
  ],
  "company_annual_return_deadline": [
@@ -3523,11 +3422,6 @@
   {
    "q": "annual return kampuni muda",
    "reg": "fragment",
-   "ask": "D"
-  },
-  {
-   "q": "Je, hesabu ya muda wa kuwasilisha ritani ya mwaka ya kampuni inaanzia wapi, kwenye usajili au ritani ya mwaka uliopita?",
-   "reg": "formal",
    "ask": "D"
   },
   {
@@ -3551,11 +3445,6 @@
    "q": "rekodi za VAT muda wa kuhifadhi",
    "reg": "fragment",
    "ask": "D"
-  },
-  {
-   "q": "Je, TRA ikinipa pingamizi au ukaguzi, muda wa kutunza rekodi unabaki vilevile?",
-   "reg": "formal",
-   "ask": "T"
   },
   {
    "q": "vitabu vya biashara nivitunze mda gani, na je zitunzwe Tanzania au naweza kuvipeleka nje?",
@@ -3673,11 +3562,6 @@
    "ask": "R"
   },
   {
-   "q": "Je, mwajiri anachangia NSSF kutoka kwenye mshahara ghafi au mshahara baada ya makato?",
-   "reg": "formal",
-   "ask": "O"
-  },
-  {
    "q": "boss wangu analipa nssf yake kutoka pesa zake au inatoka kwenye mshahara wangu? nimechanganyikiwa kidogo",
    "reg": "mtaani",
    "ask": "W"
@@ -3722,11 +3606,6 @@
    "ask": "R"
   },
   {
-   "q": "Je, ni kila mteja anayeruhusiwa kuzuia VAT kwenye malipo ya huduma, au ni wakala maalum tu?",
-   "reg": "formal",
-   "ask": "W"
-  },
-  {
    "q": "withholding VAT on services ni percent ngapi ya value bila VAT, na lini ilianza?",
    "reg": "mix",
    "ask": "R"
@@ -3741,11 +3620,6 @@
   {
    "q": "SDL tarehe ya kulipa",
    "reg": "fragment",
-   "ask": "D"
-  },
-  {
-   "q": "Je, tarehe ya mwisho ya kulipa SDL ni siku ya kwanza ya mwezi unaofuata au ni siku nyingine?",
-   "reg": "formal",
    "ask": "D"
   },
   {
@@ -3776,11 +3650,6 @@
    "ask": "R"
   },
   {
-   "q": "Je, kiwango cha jumla cha michango ya NSSF kinagawanywa vipi kati ya mwajiri na mfanyakazi?",
-   "reg": "formal",
-   "ask": "W"
-  },
-  {
    "q": "nssf ikiwa pande zote mbili inakua percent ngapi ya mshahara, nataka kuweka kwenye excel",
    "reg": "typo",
    "ask": "R"
@@ -3805,11 +3674,6 @@
   {
    "q": "zuio la kodi muda wa kupeleka",
    "reg": "fragment",
-   "ask": "D"
-  },
-  {
-   "q": "Je, muda wa kuwasilisha kodi ya zuio unahesabiwa kuanzia siku ya kukata au baada ya mwezi kuisha?",
-   "reg": "formal",
    "ask": "D"
   },
   {
@@ -3901,11 +3765,6 @@
    "ask": "R"
   },
   {
-   "q": "Je, kiasi cha mchango wa WCF kinategemea mishahara ya wafanyakazi wote au kinatozwa kiwango kimoja kisichobadilika?",
-   "reg": "formal",
-   "ask": "T"
-  },
-  {
    "q": "wcf ni asilimia ngapi ya mishahara yote ya wafanyakazi wangu mkuu, nataka kuweka kwenye bajeti",
    "reg": "typo",
    "ask": "R"
@@ -3920,11 +3779,6 @@
   {
    "q": "SDL ni gharama ya nani",
    "reg": "fragment",
-   "ask": "W"
-  },
-  {
-   "q": "Je, Ushuru wa Kuendeleza Ujuzi unachukuliwa kutoka kwenye mshahara wa mfanyakazi au unalipwa na mwajiri pekee?",
-   "reg": "formal",
    "ask": "W"
   },
   {
@@ -3999,11 +3853,6 @@
    "ask": "D"
   },
   {
-   "q": "Je, muda wa kulipa michango ya NSSF unahesabiwa kuanzia mwisho wa mwezi wa mishahara au siku ya malipo ya mshahara?",
-   "reg": "formal",
-   "ask": "D"
-  },
-  {
    "q": "nssf nikilipa baada ya muda kuisha nitalipa faini kiasi gani kwa mwezi mkuu",
    "reg": "typo",
    "ask": "P"
@@ -4026,11 +3875,6 @@
    "ask": "D"
   },
   {
-   "q": "Je, VAT inayodaiwa inapaswa kulipwa siku ileile ya kuwasilisha ritani au kuna muda wa ziada?",
-   "reg": "formal",
-   "ask": "D"
-  },
-  {
    "q": "ritani ya vat ya mauzo ya ndani nailetaje TRA mwishoni mwa mwezi au mwanzoni mwa mwezi ujao",
    "reg": "typo",
    "ask": "D"
@@ -4046,11 +3890,6 @@
    "q": "maternity leave siku",
    "reg": "fragment",
    "ask": "D"
-  },
-  {
-   "q": "Je, mfanyakazi anayejifungua watoto wawili au zaidi kwa wakati mmoja ana haki ya likizo ndefu zaidi ya kawaida?",
-   "reg": "formal",
-   "ask": "T"
   },
   {
    "q": "mkewangu ni mwalimu anatarajia kujifungua, likizo ya uzazi anayopewa ni ya malipo kamili au la mkuu",
@@ -4070,11 +3909,6 @@
    "ask": "H"
   },
   {
-   "q": "Je, mwajiri mpya anatakiwa kujisajili WCF ndani ya siku za kalenda au siku za kazi tu?",
-   "reg": "formal",
-   "ask": "D"
-  },
-  {
    "q": "nimeanza kampuni na nimeajiri mtu mmoja mwezi huu, fomu ya kusajili wcf naipataje na ni ndani ya muda gani",
    "reg": "typo",
    "ask": "H"
@@ -4090,11 +3924,6 @@
    "q": "paternity leave Tanzania",
    "reg": "fragment",
    "ask": "D"
-  },
-  {
-   "q": "Je, mfanyakazi anapata likizo yenye malipo pindi anapofiwa na mzazi au ndugu wa karibu?",
-   "reg": "formal",
-   "ask": "T"
   },
   {
    "q": "mtoto wangu ni mgonjwa sana hospitali, bosi ananiruhusu siku ngapi kukaa naye nikilipwa mshahara mkuu",
@@ -4143,11 +3972,6 @@
   {
    "q": "NSSF late penalty",
    "reg": "fragment",
-   "ask": "P"
-  },
-  {
-   "q": "Je, adhabu ya kuchelewa kulipa NSSF inahesabiwa kwa kila mwezi au sehemu ya mwezi?",
-   "reg": "formal",
    "ask": "P"
   },
   {
@@ -4200,11 +4024,6 @@
    "ask": "R"
   },
   {
-   "q": "Je, ushuru wa SDL unakokotolewa kwenye mshahara ghafi wa wafanyakazi wote au kwa kila mfanyakazi mmoja mmoja?",
-   "reg": "formal",
-   "ask": "O"
-  },
-  {
    "q": "sdl nahesabu vipi kwa mwezi, rate yake ni ngapi kwenye mishahara ya vijana wangu mkuu",
    "reg": "typo",
    "ask": "R"
@@ -4225,11 +4044,6 @@
    "q": "TIN naomba lini",
    "reg": "fragment",
    "ask": "D"
-  },
-  {
-   "q": "Je, ni nyaraka gani za utambulisho zinahitajika wakati wa kuomba TIN kwa TRA?",
-   "reg": "formal",
-   "ask": "H"
   },
   {
    "q": "nimewekeza kwenye kiwanja cha kupangisha, nahitaji tin lini na nikiichelewa itakuwaje mkuu",
@@ -4254,11 +4068,6 @@
    "ask": "D"
   },
   {
-   "q": "Je, likizo ya mwaka inatolewa kwa siku zinazofuatana mfululizo au inaweza kugawanywa vipande vipande?",
-   "reg": "formal",
-   "ask": "T"
-  },
-  {
    "q": "mfanyakazi wa bodaboda akifanya kazi kwa mwaka mzima anastahili likizo ya mwaka na analipwa mshahara mkuu",
    "reg": "typo",
    "ask": "T"
@@ -4278,11 +4087,6 @@
   {
    "q": "PAYE tarehe ya kulipa",
    "reg": "fragment",
-   "ask": "D"
-  },
-  {
-   "q": "Je, mwajiri anapaswa kulipa PAYE aliyokata kwa TRA ndani ya muda gani baada ya mwezi kuisha?",
-   "reg": "formal",
    "ask": "D"
   },
   {
