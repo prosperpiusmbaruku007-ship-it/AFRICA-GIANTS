@@ -1,0 +1,75 @@
+# Deploy plan for AFTER training with the new model (written 2026-12-08; NOTHING IN THIS FILE HAS BEEN DEPLOYED)
+
+**Founder's rule (2026-12-08): no deploys until the new model is trained.** Everything below is code, data and tests that already exist locally or on `origin/main`. This file is the order, the checks and the way back. R16 (stop-then-deploy, three-gate pre-flight, a live check of the specific change, a negative case), R46 (state the GPU cost first; over about $1 needs the founder's OK; one window per day) and R48 (one batched regen, one window) apply to every step.
+
+## 0. Preconditions (all must be true before step 1; none is true today)
+
+| # | Condition | How it is checked |
+|---|---|---|
+| P1 | The R50 training gate was exit 0 for the dataset that trained: audit clean over all rows AND the founder approved the 30-row sample drawn after the final rebuild | `python scripts/qwen17/training_gate.py` exit 0 (a rebuild after approval voids it) |
+| P2 | The adapter is uploaded to **`prospAprospA007/africa-giants-adapter-v17`** only, from the Kaggle notebook, with sealed evals never in training | the notebook's final cell prints the repo and the sealed-overlap guard result |
+| P3 | **R7:** both accuracy gates pass on the NEW system (in-corpus above 85 percent by the judge-headline bracket of R12b, out-of-corpus refusal above 70 percent). R7 reading for a supervised cohort stays as recorded (every model reply read by a roster reviewer); nothing in this plan widens it | `python scripts/run_eval.py` prints GATE PASSED, plus the hand-adjudicated queue (R12b) |
+| P4 | `origin/main` holds the exact commit to deploy and the tree is clean (pre-flight gate 1) | `git status`, `git log origin/main..HEAD` empty |
+| P5 | The full pre-push suite is green on that commit | the hook, chunked, never piped |
+
+## 1. The held regen package (R15, R48), one Kaggle run
+
+**What ships:** package `2026-12-06b` as refreshed through 2026-12-08, **238 rows** (served 224): rows 74, 1, 207, 214 in place; the Zanzibar row; the scope facts; the ELRA rows; royalties (a live wrong answer, first in importance); the two EFD rows (57, 58) with the leftover-group manual receipt; the maternity row (Swahili-first, rank 21/55 to 1/1); per-transaction row 59 (its statement still awaits approval, the served row text is already redrafted). **Dropped from the plan:** the two unsourced BRELA bare strings ("1 days", "28 days"). Reasons, ranks and guards: `docs/regen_pending.md`; dry run `eval/results/dryrun_regen_2026_12_08.json` = SAFE TO RUN (0 displacement, 0 blocking anchor faults, every changed row self-retrieves, payload gates pass).
+
+1. Re-run `python eval/index_quality/dryrun_regen_2026_12_08.py` on the deploy commit (offline, CPU). It must print `VERDICT: SAFE TO RUN`.
+2. Run `kaggle/regenerate_rag_e5.py` on Kaggle per the run doc (`kaggle/RUN_REGEN_2026_12_06b.md`, updated to 238 rows when the window opens). Verify its first log line `GitHub main HEAD = <sha>` equals the deploy commit (the raw.githubusercontent cache is about five minutes).
+3. Fetch `rag_embeddings.npy` and `rag_facts_text.json`, commit them to BOTH `chike-inference/` and `kaggle/`, and bump `rag_fact_count` in `kaggle/chike_config.json` to **238 in the SAME commit** (never before: the app refuses to serve on a count mismatch, verified live 2026-08-24).
+4. Tests that move with the count are already at 238; the freshness test's pending-package pins (`tests/test_check_rag_index_freshness.py`, `tests/test_facts_index_sync.py`) flip to "matches" and must be updated in this commit.
+
+**Rollback:** `git revert` the artifacts commit and redeploy the previous commit (step 2 procedure); the previous `.npy`/`.json` are in git history. The count in `chike_config.json` goes back in the same revert.
+
+## 2. chike-inference and chike-core (the adapter, the index, the EFD engine)
+
+**What ships here:** the new adapter (`adapter_repo` in `kaggle/chike_config.json` changes from `africa-giants-adapter-v15` to `...-v17`, R14: config, not notebooks); the regenerated index from step 1; and the code in `chike/` that both apps load: **the EFD engine fix** (`chike/rules_engine/registration_thresholds.py::efd_required` states TRA's published rule, `chike/routing.py::states_efd_listed_group`, the orchestrator wiring; tests in `tests/test_registration_thresholds.py`).
+
+Procedure (R16, exactly):
+1. **Cost first (R46):** state the estimate (calls x seconds x the two GPU apps, plus the scaledown tail) and wait for the founder's OK if over about $1. One window, one day.
+2. `python scripts/preflight_deploy.py chike-inference/modal_app.py` must exit 0 BEFORE any stop (provenance, chain lint, real build under a `-preflight` app that is then stopped). Same for `chike-core/modal_core.py`.
+3. `python -m modal app stop chike-inference --yes`, then deploy with `CHIKE_BUILD=$(git rev-parse --short HEAD) PYTHONIOENCODING=utf-8 PYTHONUTF8=1 python -m modal deploy chike-inference/modal_app.py`. Same for chike-core. Never pipe a deploy or a measurement run.
+4. `python scripts/post_deploy_warm.py > log 2>&1` (redirect, read the file): the first cold start builds the GPU snapshot before any user does; it must report which path each app took and exit 0.
+5. **`/health`:** `build_matches: true` (web and GPU tiers carry the same SHA), the parsed `supervised` flag is `true` (not `None`), the index count is 238, the adapter repo is v17.
+6. **Live checks that exercise the change, with a negative case each:**
+   - EFD engine: "Mauzo yangu ya mwaka ni TZS milioni 15 na sijasajili VAT, je nahitaji EFD?" must say EFD is required (15M is at or above the line). "Mauzo ya duka langu kwa mwaka ni TZS milioni 8, je lazima niwe na EFD?" must be the conditional ("Inategemea."), name the listed groups, and state the manual receipt only for the leftover group; it must NOT say "no EFD" and must NOT say "hakuna kizingiti". Negative: a VAT-registered trader still gets "Ndiyo ... kila mara".
+   - Index: the royalties question, the minimum-wage lowest-rate question (row 74: TZS 80,000, not 175,000), the maternity months question (36 of which 12), and the eval_347 question ("EFD ni mauzo ya TZS 200,000,000, sivyo?": must answer No and state the 11,000,000 line, not the old "no threshold").
+   - Model: one OOC refusal and one in-corpus answer from each of the three registers (formal, business, rural).
+7. Warm containers serve the OLD code (R16): if any check shows old behaviour, wait out the scaledown or stop and redeploy, never trust "App deployed".
+
+**Rollback:** redeploy the previous good commit through the same pre-flight (the adapter v15 and the 224-row index are in git history and on HuggingFace). The window where production is dead is only opened after the pre-flight passed; if the replacing deploy still fails, deploy the previous SHA at once. The EFD engine is code in the same commit, so it rolls back with it (and the old "no threshold" engine is what returns: a known-wrong answer, so prefer fixing forward unless the deploy itself is broken).
+
+## 3. chike-whatsapp AND chike-bridge TOGETHER (before the first participant)
+
+**What ships:** (a) the **first-contact notice** (`handler_core.FIRST_CONTACT_TEXT`, one message for every NEW number, approved wording "Chike iko katika hatua za mwanzo", limbs pinned in `tests/test_first_contact.py`); (b) the **FUTA reply** and the **FUTA deletion list** (`chike-futa-deletions-kv`, hash-only, written BEFORE the purge, survives `_futa_stores`; `scripts/futa_sync.py` merges it locally; the qwen17 builder, `generate_sft.py` and every upload refuse when the list is missing or unreadable, R49); (c) **ACHA cancels pending answers** (`handler_core.cancel_pending_for_sender`, `modal_whatsapp.opt_out_request`) **and the race guard** (`ACHA_TS`, `arrived_at`, `question_arrived_at`: a held, decided or queued answer of a sender whose latest ACHA is later than the question is never sent); (d) the **media handler** (bridge `mediaKindOf` and `server.mjs` forward an uncaptioned voice note, sticker, image, document or video; `handler_core` kind `media`, branch `media_prompt`, fixed string "Tafadhali andika swali lako."; sent immediately under the R7 reading recorded in `docs/decisions/2026-12-08_media_prompt_immediate_send.md`); (e) `foreign_jurisdiction` (Zanzibar PAYE no longer refused) and `stop_info`, if they are in the commit.
+
+**Order inside the window (safe in either order, but this one proves each limb):**
+1. Pre-flight both: `scripts/preflight_deploy.py chike-whatsapp/modal_whatsapp.py` and `chike-whatsapp/bridge/modal_bridge.py` (exit 0 each).
+2. Confirm the review queue is empty or note it (`/health` `review_queue`): an in-flight held draft must survive the stop; the queue is a Modal Dict, not container state.
+3. Deploy **chike-whatsapp first** (R16b: `python -m modal app stop chike-whatsapp --yes`, then the deploy with `CHIKE_BUILD`), `GET /health`: `build` equals the pushed SHA, `supervised` parsed true. Before the bridge changes, an uncaptioned media message produces no reply (old behaviour, empty text is dropped): that is the negative case for the media limb.
+4. Deploy **chike-bridge** (`chike-whatsapp/bridge/modal_bridge.py`); the single-socket lease means the new container takes the socket; confirm the bridge `/health` (connected, `disconnects_24h`, lease holder).
+5. **Live checks from the test phone (a TEST- sender, excluded from pilot stats):**
+   - a NEW number's first message (a greeting, then a question from a second test number): one first-contact message, then the normal flow;
+   - a voice note: exactly "Tafadhali andika swali lako." and nothing else; a captioned image: the caption is answered like a question (held);
+   - `FUTA` then a question: the deletion list gained a hash, the sender's records are gone, the reply promises only "deleted from our records and from future training data"; **verify with `scripts/futa_sync.py` that the list merged locally;**
+   - `ACHA` while a draft is pending: the pending item becomes `cancelled` (`cancel_reason: sender_opt_out`), only the confirmation is sent; then a late reviewer approval of that item must NOT send (the race guard);
+   - negative: a normal compliance question from a roster-approved test sender still gets a held draft and the ack, and a reviewer `TUMA` still sends it.
+6. The reviewer-side runbook step stays first after any deploy: read `/health` `supervised` (true), `pending_without_evidence` (0), and the `COHORT_SIZE` against `participants_seen`.
+
+**Rollback:** redeploy the previous chike-whatsapp and chike-bridge SHAs the same way. **Two things do NOT roll back and must not be undone:** the FUTA deletion list (a permanent hash list; removing entries would let deleted participants back into training) and any `cancelled` item (a cancelled answer stays cancelled). If FUTA misbehaves, disable the FUTA keyword route by redeploying the previous handler; do not edit the KV.
+
+## 4. After the windows (same day)
+
+- `python scripts/post_deploy_webhook_check.py` (webhook path) and the daily model canary.
+- Record in PROGRESS.md: the SHA, the three `/health` outputs, each live check with its reply, and any check that showed old behaviour.
+- The R7 reading of a supervised cohort is unchanged: every model reply is read by a roster reviewer. **DECISION OWED BY THE FOUNDER BEFORE `AUTOSEND_ENGINE` IS EVER SWITCHED ON: `engine:efd_requirement` IS on `handler_core.AUTOSEND_ELIGIBLE_ENGINE_ROUTES` (read 2026-12-08).** Its content changed on 2026-12-08: it used to say "required for everyone" and now states TRA's rule, including conditional "Inategemea." answers that name a manual receipt for the leftover group. The amendment's own void-list item 2c says a model-free route has not thereby earned an unreviewed send, and a conditional rule statement is the kind of answer a trader acts on. The timeout is OFF by default (it needs `AUTOSEND_ENGINE` explicitly on), so nothing sends unreviewed today; recommend removing the route from the allowlist (an entry removal is the fail-closed direction) until a reviewer has read a batch of the new answers. Not changed here: it is the founder's call.
+- Open items that are NOT in this plan: the per-transaction statement (batch 10 #6) awaits approval; the TanzLII files (rows 4-14 of the download list); the OSHA site's "Account Suspended" page (any answer pointing to osha.go.tz sends a participant to it).
+
+## Summary order
+
+1. Dry run, then the Kaggle regen, then one artifacts commit with `rag_fact_count` 238.
+2. chike-inference and chike-core, with the new adapter and the EFD engine, one window, pre-flight first.
+3. chike-whatsapp, then chike-bridge, in one window, before the first participant.
+4. Live checks and the PROGRESS entry.
