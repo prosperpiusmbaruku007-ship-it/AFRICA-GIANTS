@@ -1,4 +1,4 @@
-# Answer statements, batch 01 (41 facts; 41 approved by the founder)
+# Answer statements, batch 01 (39 facts; 39 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -108,7 +108,7 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 
 ### 14. `royalties_wht_rate` (withholding_tax) — **APPROVED**
 
-- **Fact (served index row):** royalties wht rate: The DEFAULT withholding tax rate on royalty payments is 15% for BOTH residents and non-residents (Income Tax Act Cap.332 First Schedule para 4(b), via s.82). ONE CARVE-OUT remains: royalties for cinematographic films, video tapes and sound recordings are 10% (added by Finance Act 2022 s.72(b)(i)). The former carve-out for royalties paid to a resident sports entity or the Tanzania Football Federation (added by Finance Act 2024 s.46(b)(i)) was DELETED by Finance Act 2026 s.27(c)(i)(aa), in operati
+- **Fact (served index row):** Zuio la kodi la mirabaha ni asilimia ngapi? Asilimia 15 kwa wakazi na wasio wakazi; mirabaha ya filamu, kanda za video na kurekodi sauti ni asilimia 10. Mirabaha inayolipwa kwa klabu ya michezo ya mkazi au Shirikisho la Mpira wa Miguu Tanzania haina kiwango tofauti tangu 1 Julai 2026: ni asilimia 15 kama mirabaha mingine (Sheria ya Fedha 2026; Sheria ya Kodi ya Mapato).
 - **Swahili statement:** Zuio la kodi la mirabaha ni asilimia 15 kwa wakazi na wasio wakazi. Mirabaha ya filamu, kanda za video na kurekodi sauti ni asilimia 10.
 - **Source:** Income Tax Act, Cap.332, First Schedule para 4(b), as amended by Finance Act 2022 s.72(b) and Finance Act 2024 s.46(b) | status: CONFIRMED -- corrected 2026-08-31 (carve | verified_by: yes
 - **Note:** -
@@ -298,23 +298,7 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** -
 - **Checks:** OK
 
-### 38. `efd_threshold_tzs_11m` (efd) — **APPROVED**
-
-- **Fact (served index row):** Kizingiti cha kuanza kutumia mashine ya EFD: EFD haina kizingiti cha mauzo kwa mwaka. SI TZS 200,000,000 — hiyo ni kizingiti cha kusajili VAT, si EFD. Na SI TZS 11,000,000.
-- **Swahili statement:** Mashine ya EFD haina kizingiti cha mauzo kwa mwaka.
-- **Source:** Tax Administration Act, Cap.438 R.E.2023, s.44 'Issuance of Fiscal Receipt' (OSG e-library, elibrary.osg.go.tz -- read directly; renumbered from s.36 in R.E.2019 by Finance Act 2023 s.54); Income Tax Act Cap.332, First Schedule pa | status: CORRECTED 2026-08-29 -- prior fact asser | verified_by: yes
-- **Note:** the fact's rebuttals of TZS 200,000,000 and TZS 11,000,000 are not carried (R2)
-- **Checks:** OK
-
-### 39. `efd_not_every_business` (efd) — **APPROVED**
-
-- **Fact (served index row):** Je nahitaji mashine ya risiti (EFD)? Ndiyo, kwa default, bila kujali kiasi cha mauzo yako (hata ukiuza milioni 15) na hata kama huna namba ya VAT -- HAKUNA kizingiti cha mauzo unaosubiri kufikia. Msamaha ni TU kwa taarifa rasmi ya TRA (Commissioner-General) inayokutaja wewe au kundi lako.
-- **Swahili statement:** Kila biashara inatakiwa kutumia mashine ya EFD kwa kawaida, bila kujali kiasi cha mauzo na hata bila namba ya VAT; msamaha ni kwa taarifa rasmi ya TRA inayokutaja wewe au kundi lako tu.
-- **Source:** Tax Administration Act, Cap.438 R.E.2023, s.44(2) -- read directly, 2026-08-29 | status: CORRECTED 2026-08-29 -- was calibrated f | verified_by: yes
-- **Note:** from the Swahili index row; the fact has no status field (R29)
-- **Checks:** OK
-
-### 40. `efd_receipt_per_transaction_no_minimum` (efd) — **APPROVED**
+### 38. `efd_receipt_per_transaction_no_minimum` (efd) — **APPROVED**
 
 - **Fact (served index row):** Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD) au inaruhusiwa kuandika kwa mkono? Lazima risiti ya mashine ya EFD KWA KILA muamala, bila kujali kiasi kidogo kiasi gani -- hakuna kiwango cha chini. Kuandika kwa mkono kunaruhusiwa TU kwa aliyeondolewa na taarifa rasmi ya TRA.
 - **Swahili statement:** Kila muamala unahitaji risiti ya mashine ya EFD, bila kujali kiasi; hakuna kiwango cha chini. Kuandika kwa mkono kunaruhusiwa tu kwa aliyeondolewa na taarifa rasmi ya TRA.
@@ -322,7 +306,7 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** from the Swahili index row; the fact has no status field (R29)
 - **Checks:** OK
 
-### 41. `vat_withholding_remittance_deadline` (vat) — **APPROVED**
+### 39. `vat_withholding_remittance_deadline` (vat) — **APPROVED**
 
 - **Fact (served index row):** vat withholding remittance deadline: VAT withholding remitted to TRA within 10 days after the end of each tax period (WEF 1 July 2026, Finance Act 2026 s.95, repealing and replacing VAT Act s.71(5)). Before 1 July 2026 the deadline was the 20th of the following month, same as the VAT return (Finance Act 2025's original s.71(5): remit 'at the time when the value added tax return is due to be filed') -- that was correct THEN, it is not correct NOW. A withholding VAT statement (a new, separate filing obligation, s.71(
 - **Swahili statement:** VAT ya zuio inawasilishwa TRA ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi, tangu 1 Julai 2026.
@@ -330,4 +314,4 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** the fact's earlier 20th-of-month rule is NOT carried (history)
 - **Checks:** OK
 
-*Mechanical checks failing: 6 of 41. Approved: 41 of 41.*
+*Mechanical checks failing: 6 of 39. Approved: 39 of 39.*

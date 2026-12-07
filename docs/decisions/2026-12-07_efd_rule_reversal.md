@@ -39,3 +39,7 @@ It was right that the Act and the Regulations carry no figure, and right that TZ
 - Quarantined training rows whose stated reason was "asserts an 11M EFD threshold" (R37: the quarantine records name 11M as the wrong value) must be re-read against the new rule; some may have been correct. Not touched here.
 - The 2026-10-06 verification artifacts and the `eval_347` gate adjudications that record the old key stay as history.
 - The batched regen has not run: nothing above is live.
+
+
+## Update 2026-12-07 (later, advisor)
+The 11M threshold is settled from TRA's own page. The 2026-12-14 hold is removed; the two rewritten statements are in `docs/answer_statements/batch_10.md` for the founder's review. Dependent bank items stay dormant only until those statements are approved (review date 2026-12-21, R35). The Commissioner General's s.44(2) exclusion list is a SEPARATE blocked item.

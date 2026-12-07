@@ -1,4 +1,4 @@
-# Answer statements, batch 10 (3 facts; 0 approved by the founder)
+# Answer statements, batch 10 (5 facts; 0 approved by the founder)
 
 One short Swahili statement per fact (WhatsApp length, figure first, no history, no section numbers, no authority line). Every figure is checked against the fact's served index row and its locked-fact text (`scripts/qwen17/answer_statements.py`). **A statement is used only when its approval record (docs/answer_statements/approvals.json, pinned to the exact text) is current.** Where a locked fact has no `status`, R29 applies: its `verified_by` is the evidence, shown below.
 
@@ -32,4 +32,24 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 
-*Mechanical checks failing: 0 of 3. Approved: 0 of 3.*
+### 4. `efd_threshold_tzs_11m` (efd) — **not approved**
+
+- **Fact (served index row):** Kizingiti cha kuanza kutumia mashine ya EFD: mauzo ya mwaka ya TZS 11,000,000 au zaidi (kwa asiyesajiliwa VAT). Chini ya hapo unatoa risiti ya mkono yenye nakala. Aliyesajiliwa VAT anatumia EFD bila kujali kiasi. Mwongozo wa TRA.
+- **Swahili statement:** Mauzo ya mwaka ya TZS 11,000,000 au zaidi yanamlazimu asiyesajiliwa VAT kutumia mashine ya EFD; chini ya hapo anatoa risiti ya mkono yenye nakala. Aliyesajiliwa VAT anatumia EFD bila kujali kiasi cha mauzo.
+- **Source:** Tax Administration Act Cap.438 R.E.2023 (data/source_documents/tra/tax_administration_act_cap438_re2023.pdf, PDF page 32): s.44(1) 'A person who supplies goods, renders services or receives payment in respect of goods supplied or  | status: CORRECTED 2026-12-07 (reverses the 2026- | verified_by: yes
+- **Note:** REWRITTEN 2026-12-07 (R28 reversal, founder): TRA's own current guidance (EFD/VFD page capture 2026-12-07 sha256 b8c63ba2..., Taxes and Duties at a Glance 2025/26) sets the line at TZS 11,000,000 of annual turnover for a person not registered for VAT; the Act and GN 101/2016 / GN 352J/2025 carry no figure and the Commissioner General s.44(2) exclusion list is UNLOCATED, so the figure rests on the regulator's published guidance. The boundary is worded 'or above' twice and 'exceeds' once in TRA's own documents: the stricter inclusive reading is used (R2). TZS 14,000,000 is in older sources only. The VAT-registered limb rests on TRA's EFD page (non-VAT traders were the second phase). Replaces the voided 'no threshold' statement; needs the founder's re-approval.
+- **Checks:** OK
+
+APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
+
+### 5. `efd_not_every_business` (efd) — **not approved**
+
+- **Fact (served index row):** Je, kila biashara inahitaji mashine ya risiti (EFD)? Mwenye namba ya VAT: ndiyo, kila mara. Asiye na namba ya VAT: ndiyo ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi; chini ya hapo anatoa risiti ya mkono yenye nakala. Mwongozo wa TRA.
+- **Swahili statement:** Aliyesajiliwa VAT anatumia mashine ya EFD kila mara; asiyesajiliwa VAT anatumia ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, na chini ya hapo anatoa risiti ya mkono yenye nakala.
+- **Source:** Tax Administration Act Cap.438 R.E.2023 (data/source_documents/tra/tax_administration_act_cap438_re2023.pdf, PDF page 32): s.44(1) 'A person who supplies goods, renders services or receives payment in respect of goods supplied or  | status: CORRECTED 2026-12-07 (reverses the 2026- | verified_by: yes
+- **Note:** REWRITTEN 2026-12-07 (R28 reversal, founder): same sources and basis as efd_threshold_tzs_11m (read above); the question this answers is who is excused (not every business), the sibling states the line. Replaces the voided 'kila biashara bila kujali mauzo' statement; needs the founder's re-approval.
+- **Checks:** OK
+
+APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
+
+*Mechanical checks failing: 0 of 5. Approved: 0 of 5.*
