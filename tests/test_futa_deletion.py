@@ -205,7 +205,7 @@ def test_a_file_with_a_deleted_or_unscrubbed_participant_row_cannot_be_uploaded(
 
 # ---------------------------------------------------------------- every training-data path goes through the check
 TRAINING_PATHS = ["scripts/qwen17/build_dataset.py", "scripts/generate_sft.py"]
-UPLOAD_PATHS = ["scripts/upload_dataset.py", "scripts/hf_clean_upload.py"]
+UPLOAD_PATHS = ["scripts/upload_dataset.py", "scripts/hf_clean_upload.py", "scripts/qwen17/make_kaggle_bundle.py"]
 
 
 def _uses_the_check(source, names):
@@ -236,7 +236,7 @@ def test_a_new_script_that_writes_a_training_jsonl_must_be_registered():
             src = open(os.path.join(root, f), encoding="utf-8").read()
             if ('"train_sft.jsonl"' in src or "'train_sft.jsonl'" in src or '"train.jsonl"' in src) and ("write(" in src or "json.dump" in src) and "open(" in src:
                 writers.append(rel)
-    assert set(writers) <= set(TRAINING_PATHS) | {"scripts/upload_dataset.py", "scripts/hf_clean_upload.py", "scripts/qwen17/outputs.py", "scripts/qwen17/audit_dataset.py"} | _AUTHORED_ONLY_REPAIRS, sorted(set(writers) - set(TRAINING_PATHS))
+    assert set(writers) <= set(TRAINING_PATHS) | {"scripts/upload_dataset.py", "scripts/hf_clean_upload.py", "scripts/qwen17/outputs.py", "scripts/qwen17/audit_dataset.py", "scripts/qwen17/make_kaggle_bundle.py", "scripts/qwen17/make_kaggle_notebook.py"} | _AUTHORED_ONLY_REPAIRS, sorted(set(writers) - set(TRAINING_PATHS))
 
 
 _AUTHORED_ONLY_REPAIRS = {p for p in (
