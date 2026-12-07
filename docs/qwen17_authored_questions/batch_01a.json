@@ -570,37 +570,5 @@
    "reg": "fragment",
    "ask": "D"
   }
- ],
- "trab_appeal_two_steps": [
-  {
-   "q": "Rufaa kwa Bodi ya Rufaa za Kodi inafuata hatua zipi?",
-   "reg": "formal",
-   "ask": "H"
-  },
-  {
-   "q": "nikikata rufaa TRAB naanza vipi na ni siku ngapi kila hatua?",
-   "reg": "everyday",
-   "ask": "H"
-  },
-  {
-   "q": "TRA wameamua kinyume nami, nafikishaje kesi kwenye bodi ya rufaa za kodi?",
-   "reg": "business",
-   "ask": "H"
-  },
-  {
-   "q": "sikubaliani na uamuzi wa TRA, nipeleke wapi na kwa muda gani?",
-   "reg": "rural",
-   "ask": "H"
-  },
-  {
-   "q": "hatua za rufaa trab ni zipi",
-   "reg": "typo",
-   "ask": "H"
-  },
-  {
-   "q": "rufaa TRAB hatua",
-   "reg": "fragment",
-   "ask": "H"
-  }
  ]
 }

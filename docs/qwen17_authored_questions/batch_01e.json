@@ -191,18 +191,6 @@
    "ask": "D"
   }
  ],
- "trab_appeal_two_steps": [
-  {
-   "q": "oya braza, rufaa ya TRAB inaanzaje?",
-   "reg": "mtaani",
-   "ask": "H"
-  },
-  {
-   "q": "ku-appeal TRAB ni hatua gani na siku ngapi?",
-   "reg": "mix",
-   "ask": "H"
-  }
- ],
  "objection_deposit_requirement": [
   {
    "q": "mwanangu, nikipinga bill ya TRA lazima nilipe kitu kwanza?",

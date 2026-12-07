@@ -1,0 +1,49 @@
+{
+ "_what": "PARKED 2026-12-07: the authored questions for trab_appeal_two_steps, moved out of the live batch files because the approved statement was rewritten (R28 against Cap.408 R.E.2023 s.17(2)) and is awaiting re-approval; the loader rejects authored questions for a fact with no current approval. These were written for the OLD wording ('hatua mbili', 'notisi ya nia', 'kisha'): when the new statement is approved, re-read each against it (the 30-day step is a notice of APPEAL; both periods run from service of the decision), reword any that carry the old labels, and move the file back into a numbered batch.",
+ "from_files": {
+  "batch_01a.json": [
+   {
+    "q": "Rufaa kwa Bodi ya Rufaa za Kodi inafuata hatua zipi?",
+    "reg": "formal",
+    "ask": "H"
+   },
+   {
+    "q": "nikikata rufaa TRAB naanza vipi na ni siku ngapi kila hatua?",
+    "reg": "everyday",
+    "ask": "H"
+   },
+   {
+    "q": "TRA wameamua kinyume nami, nafikishaje kesi kwenye bodi ya rufaa za kodi?",
+    "reg": "business",
+    "ask": "H"
+   },
+   {
+    "q": "sikubaliani na uamuzi wa TRA, nipeleke wapi na kwa muda gani?",
+    "reg": "rural",
+    "ask": "H"
+   },
+   {
+    "q": "hatua za rufaa trab ni zipi",
+    "reg": "typo",
+    "ask": "H"
+   },
+   {
+    "q": "rufaa TRAB hatua",
+    "reg": "fragment",
+    "ask": "H"
+   }
+  ],
+  "batch_01e.json": [
+   {
+    "q": "oya braza, rufaa ya TRAB inaanzaje?",
+    "reg": "mtaani",
+    "ask": "H"
+   },
+   {
+    "q": "ku-appeal TRAB ni hatua gani na siku ngapi?",
+    "reg": "mix",
+    "ask": "H"
+   }
+  ]
+ }
+}
