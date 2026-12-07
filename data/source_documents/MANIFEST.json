@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 110,
-    "declared": 58,
+    "files": 113,
+    "declared": 61,
     "undeclared": 52,
     "superseded": 3
   },
@@ -17,6 +17,24 @@
       "kind": "portal",
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
+      "superseded": false
+    },
+    "brela/brela_ada_alama_20261207T234115Z.html": {
+      "sha256": "5b9c1bde01c09fab70f7959a637278cf42d4388c6328587e103b3bf6021d9f05",
+      "bytes": 53263,
+      "captured_local_mtime_utc": "2026-12-07T23:41:20Z",
+      "kind": "portal",
+      "edition": "live capture of brela.go.tz/pages/trade-and-service-marks-fees at 2026-12-07T23:41:15Z",
+      "edition_evidence": "fetched with curl, HTTP 200, 53,263 bytes (download list row 12, 2026-12-08). The capture timestamp is IN THE FILENAME. Regulator's own fee page for trade and service marks (items 1-23+: single registration TZS 60,000, renewal TZS 30,000, notice of opposition TZS 60,000 ...). It cites the Rules by rule number, NOT by Government Notice, so it is the portal tier for the figures and not the instrument; effective dates are unknown.",
+      "superseded": false
+    },
+    "brela/brela_ada_hataza_20261207T234129Z.html": {
+      "sha256": "9fea466ae7e2637d0c398c358cf9bbd0ed70715622e983c6b247a825214829d3",
+      "bytes": 58058,
+      "captured_local_mtime_utc": "2026-12-07T23:41:48Z",
+      "kind": "portal",
+      "edition": "live capture of brela.go.tz/pages/patent-fees at 2026-12-07T23:41:29Z",
+      "edition_evidence": "fetched with curl, HTTP 200, 58,058 bytes after two dropped connections (download list row 12, 2026-12-08). The capture timestamp is IN THE FILENAME. Regulator's own fee page for patents (item 2: application for a patent TZS 12,000; item 3: utility certificate TZS 10,000; item 19: annual fees TZS 4,000 rising by 1,000 a year). It cites the Rules by rule number, NOT by Government Notice, so it is the portal tier for the figures and not the instrument; effective dates are unknown.",
       "superseded": false
     },
     "brela/brela_ada_kampuni.html": {
@@ -132,6 +150,36 @@
       "edition_evidence": "article 'THE ROLE OF BUSINESS LICENSING SYSTEMS IN SIMPLIFYING THE ISSUANCE OF BUSINESS LICENCES IN TANZANIA': 'Business licences category A are issued ... by BRELA'; 'Since 1st July 2017, the responsibility for issuing business licences Category A ... was transferred' to BRELA; category B by Local Government Authorities. The Act itself (s.6) delegates the appointment of licensing authorities to a Gazette order that was not located.",
       "superseded": false
     },
+    "brela/brela_services_business-licence_20261207T182818Z.html": {
+      "sha256": "d4dfaccad634129266e317101ecfb04adf7b0acb51c8b5990b5c0f036a7a971e",
+      "bytes": 34551,
+      "captured_local_mtime_utc": "2026-12-07T18:28:32Z",
+      "kind": "portal",
+      "edition": "live capture of brela.go.tz /services/business-licence page at 2026-12-07T18:28:18Z",
+      "edition_evidence": "fetched with curl, 34551 bytes, sha256 d4dfaccad6341292... (prefix). The capture timestamp is IN THE FILENAME. The page states no processing time (read for the BRELA re-reads, docs/r28_reads_2026_12_07_batch11.md).",
+      "superseded": false,
+      "note": "Regulator service page, not the instrument; no year label, effective date unknown."
+    },
+    "brela/brela_services_licences_20261207T182818Z.html": {
+      "sha256": "b4696f5e084f987a64220c3be7c5596cf8beae0822202ada2238ee0129ab57bd",
+      "bytes": 40305,
+      "captured_local_mtime_utc": "2026-12-07T18:28:33Z",
+      "kind": "portal",
+      "edition": "live capture of brela.go.tz /services/licences page at 2026-12-07T18:28:18Z",
+      "edition_evidence": "fetched with curl, 40305 bytes, sha256 b4696f5e084f987a... (prefix). The capture timestamp is IN THE FILENAME. The page states no processing time (read for the BRELA re-reads, docs/r28_reads_2026_12_07_batch11.md).",
+      "superseded": false,
+      "note": "Regulator service page, not the instrument; no year label, effective date unknown."
+    },
+    "brela/brela_services_registration-of-companies_20261207T182818Z.html": {
+      "sha256": "746933122d58af47b9975fa577a89e9f748e6ee003e66d2ed9c05c705bbdd85c",
+      "bytes": 34646,
+      "captured_local_mtime_utc": "2026-12-07T18:28:20Z",
+      "kind": "portal",
+      "edition": "live capture of brela.go.tz /services/registration-of-companies page at 2026-12-07T18:28:18Z",
+      "edition_evidence": "fetched with curl, 34646 bytes, sha256 746933122d58af47... (prefix). The capture timestamp is IN THE FILENAME. The page states no processing time (read for the BRELA re-reads, docs/r28_reads_2026_12_07_batch11.md).",
+      "superseded": false,
+      "note": "Regulator service page, not the instrument; no year label, effective date unknown."
+    },
     "brela/business_licensing_act_cap101_re2023.pdf": {
       "sha256": "650aa1c794384100c164faa2da574d217c35e982cb898acb5f7520e8b95a5e87",
       "bytes": 791176,
@@ -196,6 +244,16 @@
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
       "superseded": false
+    },
+    "general/local_government_finance_act_cap290_mof_1676544247.pdf": {
+      "sha256": "df3790e5ea82be5b50e1955d7ed3270b036410e0e5bb9dbdc4b3f58a096ecfeb",
+      "bytes": 216491,
+      "captured_local_mtime_utc": "2026-12-07T23:41:21Z",
+      "kind": "statute",
+      "edition": "R.E. 2019 (revised up to and including 30 November 2019)",
+      "edition_evidence": "cover: 'CHAPTER 290 THE LOCAL GOVERNMENT FINANCE ACT [PRINCIPAL LEGISLATION] REVISED EDITION 2019. This Edition ... has been revised up to and including 30th November, 2019' (Attorney General Kilangi, Dodoma, 30th November, 2019); running header '[CAP. 290 R.E.2019]'. Fetched from mof.go.tz (uploads/documents/en-1676544247-CHAPTER_290-...-01.pdf; the number is a Feb 2023 upload stamp) with curl on 2026-12-08, HTTP 200, 216,491 bytes. Read: the service-levy source clause (all monies from the service levy payable by corporate entities or any person conducting business with a business licence 'at the rate not exceeding 0.3 percent of the turnover net of the value added tax and excise duty') and the Schedule row 4(a) (service levy: exemptions 'in excess of cap of 0.3% of turnover' and 'non-corporate entities').",
+      "superseded": false,
+      "note": "NOT A CURRENT TEXT ON ITS OWN (R29 mode 2): a 2019 consolidation, and BOTH Finance Act 2025 and Finance Act 2026 amend this Act (download list row 5). A figure read here needs the amending Acts' text before it is encoded; the TanzLII latest consolidation (row 4, awaited from the founder) supersedes it as the base text."
     },
     "general/sido_urasimishaji.html": {
       "sha256": "6891cb8d7eb53c2364e2a8b82869810dcbf7dd51314d48dccd18a248131c9941",
@@ -988,36 +1046,6 @@
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
       "superseded": false
-    },
-    "brela/brela_services_registration-of-companies_20261207T182818Z.html": {
-      "sha256": "746933122d58af47b9975fa577a89e9f748e6ee003e66d2ed9c05c705bbdd85c",
-      "bytes": 34646,
-      "captured_local_mtime_utc": "2026-12-07T18:28:18Z",
-      "kind": "portal",
-      "edition": "live capture of brela.go.tz /services/registration-of-companies page at 2026-12-07T18:28:18Z",
-      "edition_evidence": "fetched with curl, 34646 bytes, sha256 746933122d58af47... (prefix). The capture timestamp is IN THE FILENAME. The page states no processing time (read for the BRELA re-reads, docs/r28_reads_2026_12_07_batch11.md).",
-      "superseded": false,
-      "note": "Regulator service page, not the instrument; no year label, effective date unknown."
-    },
-    "brela/brela_services_business-licence_20261207T182818Z.html": {
-      "sha256": "d4dfaccad634129266e317101ecfb04adf7b0acb51c8b5990b5c0f036a7a971e",
-      "bytes": 34551,
-      "captured_local_mtime_utc": "2026-12-07T18:28:18Z",
-      "kind": "portal",
-      "edition": "live capture of brela.go.tz /services/business-licence page at 2026-12-07T18:28:18Z",
-      "edition_evidence": "fetched with curl, 34551 bytes, sha256 d4dfaccad6341292... (prefix). The capture timestamp is IN THE FILENAME. The page states no processing time (read for the BRELA re-reads, docs/r28_reads_2026_12_07_batch11.md).",
-      "superseded": false,
-      "note": "Regulator service page, not the instrument; no year label, effective date unknown."
-    },
-    "brela/brela_services_licences_20261207T182818Z.html": {
-      "sha256": "b4696f5e084f987a64220c3be7c5596cf8beae0822202ada2238ee0129ab57bd",
-      "bytes": 40305,
-      "captured_local_mtime_utc": "2026-12-07T18:28:18Z",
-      "kind": "portal",
-      "edition": "live capture of brela.go.tz /services/licences page at 2026-12-07T18:28:18Z",
-      "edition_evidence": "fetched with curl, 40305 bytes, sha256 b4696f5e084f987a... (prefix). The capture timestamp is IN THE FILENAME. The page states no processing time (read for the BRELA re-reads, docs/r28_reads_2026_12_07_batch11.md).",
-      "superseded": false,
-      "note": "Regulator service page, not the instrument; no year label, effective date unknown."
     }
   }
 }
