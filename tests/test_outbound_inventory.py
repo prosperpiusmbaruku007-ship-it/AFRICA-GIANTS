@@ -16,7 +16,7 @@ import os
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 REVIEWER_ONLY = {"_push_card", "tell", "_send_digest", "_outbox_notify"}
-REPLY_TO_INBOUND = {"answer_and_send", "greet_and_send", "_ensure_disclosure", "_daily_limit_gate", "futa_request", "opt_out_request", "futa_confirm", "_decide_and_send"}
+REPLY_TO_INBOUND = {"answer_and_send", "greet_and_send", "media_prompt_and_send", "_ensure_disclosure", "_daily_limit_gate", "futa_request", "opt_out_request", "futa_confirm", "_decide_and_send"}
 IN_FLIGHT_REPLY = {"_do_auto_send", "_do_holding_notice", "_outbox_sweep"}
 PROBE = {"send_probe"}
 ALL = REVIEWER_ONLY | REPLY_TO_INBOUND | IN_FLIGHT_REPLY | PROBE
