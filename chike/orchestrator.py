@@ -770,18 +770,17 @@ class Orchestrator:
             sq, rules_engine.vat_registration(turnover, period))
 
     def _answer_efd_requirement(self, sq: SubQuestion) -> SubAnswer:
-        """EFD — no turnover figure is ever consulted (corrected 2026-08-29).
+        """EFD: TRA's published rule (2026-12-08; reverses the 2026-08-29 "no turnover figure" engine).
 
-        TAA Cap.438 s.44 makes fiscal-receipt issuance the default for every supplier of goods
-        or services; there is no turnover threshold in the Act, so there is nothing a stated
-        turnover figure could change the answer to. Asking for one, or declining on a non-annual
-        period, would be asking for input that cannot move the verdict — exactly the defect this
-        route removed for the VAT-registered case, now removed for the turnover case too. The
-        only thing that varies is whether the trader mentioned VAT registration, which changes
-        the WORDING (a real, common-enough rule to state explicitly) but never the verdict."""
+        VAT-registered: always. Not VAT-registered: TZS 11,000,000 or more of ANNUAL turnover, or a TRA-listed sector or prime area; anyone else issues a manual receipt in duplicate. NEVER GUESS: only an ANNUAL figure the
+        trader states is used (a monthly rate is never annualised and is not echoed), the sector comes only from a named business (routing.states_efd_listed_group), and when the inputs do not settle the verdict
+        the engine states the whole rule as a conditional instead of choosing."""
         vat_registered = routing.states_vat_registered(sq.text)
+        turnover = swn.sole_plausible_amount(sq.text)
+        if turnover is not None and routing.turnover_period(sq.text) != rules_engine.registration_thresholds.ANNUAL:
+            turnover = None
         return self._deterministic_answer(
-            sq, rules_engine.efd_required(vat_registered=vat_registered))
+            sq, rules_engine.efd_required(vat_registered=vat_registered, turnover=turnover, listed_group=routing.states_efd_listed_group(sq.text)))
 
     def _answer_presumptive(self, sq: SubQuestion) -> SubAnswer:
         """Presumptive income tax — deterministic, with FOUR exits and one of them narrowed.

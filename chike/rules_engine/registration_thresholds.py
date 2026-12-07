@@ -45,7 +45,8 @@ rule C4 established: the decline is a code path, not a sentence the model is ask
 annualised by vat_registration_monthly_average, working shown and the assumption stated; a BARE monthly figure and
 monthly/annual cues that compete keep the exit above. The paragraph above stands for everything else.]
 
-EFD HAS NO THRESHOLD AT ALL, AND THIS IS A CORRECTION, NOT THE ORIGINAL DESIGN (2026-08-29).
+[SUPERSEDED 2026-12-08, read the next paragraph first: the "no threshold" reading below was reversed on 2026-12-07 and this engine rewritten on 2026-12-08 to TRA's published rule. History kept so the reversal is not repeated.]
+EFD HAD "NO THRESHOLD AT ALL" (2026-08-29 correction, SUPERSEDED).
 `EFD_ANNUAL = Decimal(11_000_000)` used to sit here, tested the same way as the VAT limbs above,
 and it was fabricated: re-verifying the locked fact behind it against Tax Administration Act
 Cap.438 s.44 ("Issuance of Fiscal Receipt", renumbered from s.36 by Finance Act 2023 s.54) found
@@ -86,8 +87,7 @@ COMPUTATION_EFD = "efd_requirement"
 # constant was duplicated.
 VAT_ANNUAL = Decimal(200_000_000)
 VAT_SIX_MONTH = Decimal(100_000_000)
-# NO EFD constant here. efd_threshold_tzs_11m was corrected 2026-08-29: TAA Cap.438 s.44 sets no
-# turnover figure at all, so there is nothing to lock. See efd_required()'s docstring.
+# EFD_ANNUAL is defined beside efd_required() (2026-12-08): it is TRA's PUBLISHED line, not a statutory one (TAA Cap.438 s.44 sets no figure; the 2026-08-29 "no threshold" reading was reversed 2026-12-07).
 
 ANNUAL, SIX_MONTH, MONTHLY = "annual", "six_month", "monthly"
 
@@ -237,43 +237,46 @@ def vat_registration_monthly_average(monthly) -> ComputationResult:
     )
 
 
-def efd_required(vat_registered: bool = False) -> ComputationResult:
-    """Does this business need an EFD machine?
+EFD_ANNUAL = Decimal(11_000_000)
+# 2026-12-08 (founder; R28 reversal of 2026-12-07, item 3): TRA's own current guidance (EFD/VFD page, E-Fiscal Devices page, Taxes and Duties at a Glance 2025/26) sets the line, so the constant is back, and it is
+# the REGULATOR'S PUBLISHED figure, not a statutory one: the Act (s.44) and GN 101/2016 carry no figure and the Commissioner General's s.44(2) list is unlocated. See locked fact efd_threshold_tzs_11m.
+_EFD_GROUPS = ("vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa")
 
-    NO TURNOVER FIGURE IS ACCEPTED OR CONSULTED. TAA Cap.438 s.44 makes fiscal-receipt issuance
-    the DEFAULT for every person who supplies goods or renders services -- there is no turnover
-    threshold in the Act to compare against, at any level. The only exemption is a Commissioner-
-    General public notice naming a specific person or class (s.44(2)); this engine has no
-    digitized list of such notices, so it can never evaluate a trader's exemption status and
-    must never return "no" from a number. The correct verdict is therefore the SAME for a trader
-    at TZS 5,000,000 and one at TZS 50,000,000: required by default, exemption only by named CG
-    notice, confirm with TRA.
 
-    `vat_registered` is kept because it is a real rule and the single most common way this
-    question is asked -- but it no longer changes the OUTCOME (`applicable` is always True),
-    only the WORDING. There is exactly one ground now, not two: the default requirement.
-    """
+def efd_required(vat_registered: bool = False, turnover=None, listed_group: bool = False) -> ComputationResult:
+    """Does this business need an EFD machine? The rule is TRA's published one (locked facts efd_threshold_tzs_11m / efd_not_every_business):
+
+      VAT-registered .......................... EFD, always
+      not VAT-registered, annual turnover >= TZS 11,000,000 (INCLUSIVE, the stricter reading, R2) .. EFD
+      not VAT-registered, in a TRA-listed sector or prime area ............ EFD, whatever the turnover
+      anyone else (not VAT, not listed, below 11,000,000) ................. a manual receipt in duplicate copy
+
+    `turnover` is an ANNUAL figure the trader STATED (the caller never passes a monthly rate or an inferred one); `listed_group` is True when the question names a listed sector. NEVER GUESS: when the inputs
+    do not settle the verdict (a figure below the line with the sector unknown, or nothing stated) the result is a CONDITIONAL statement of the whole rule, `applicable` False, no lead claim, and it never
+    says "no EFD" or "manual receipt" for a trader who might be in a listed group."""
     if vat_registered:
-        working = (
-            "Ndiyo, unatakiwa kuwa na mashine ya EFD. Biashara iliyosajiliwa VAT inatakiwa "
-            "kutumia EFD -- na hii ni sehemu ya wajibu mpana zaidi: EFD inahitajika kwa kila "
-            "mfanyabiashara anayeuza bidhaa au huduma, bila kujali mauzo. Msamaha unatolewa TU "
-            "na TRA kupitia taarifa rasmi (kwa jina lako au kundi lako maalum). " + _CONFIRM)
-        ground = "vat_registered_and_default"
+        working = ("Ndiyo, unatakiwa kutumia mashine ya EFD. Aliyesajiliwa VAT anatumia EFD kila mara, bila kujali kiasi cha mauzo. " + _CONFIRM)
+        ground, applicable = "vat_registered", True
+    elif listed_group:
+        working = ("Ndiyo, unatakiwa kutumia mashine ya EFD. TRA imeorodhesha biashara za aina yako kutumia EFD (" + _EFD_GROUPS + "), hata kama mauzo ni chini ya "
+                   + tzs(EFD_ANNUAL) + ". " + _CONFIRM)
+        ground, applicable = "listed_group", True
+    elif turnover is not None and Decimal(turnover) >= EFD_ANNUAL:
+        working = (f"Ndiyo, unatakiwa kutumia mashine ya EFD. Asiyesajiliwa VAT anatumia EFD mauzo ya mwaka yakiwa {tzs(EFD_ANNUAL)} au zaidi; mauzo yako ya {tzs(turnover)} yamefikia kiwango hicho. " + _CONFIRM)
+        ground, applicable = "turnover_at_or_above_line", True
+    elif turnover is not None:
+        working = (f"Inategemea. Mauzo yako ya {tzs(turnover)} kwa mwaka yako chini ya {tzs(EFD_ANNUAL)}, lakini aliyesajiliwa VAT anatumia EFD kila mara, na TRA pia imeorodhesha kutumia EFD biashara za sekta teule ("
+                   + _EFD_GROUPS + ") na za maeneo ya kati kulingana na kodi ya pango. Kama hupo kwenye kundi lolote kati ya hayo, unatoa risiti ya mkono yenye nakala. " + _CONFIRM)
+        ground, applicable = "below_line_group_unknown", False
     else:
-        working = (
-            "Ndiyo, unatakiwa kuwa na mashine ya EFD kwa default, bila kujali kiasi cha mauzo "
-            "yako -- hakuna kizingiti cha mauzo kwa EFD. Msamaha unatolewa TU na TRA kupitia "
-            "taarifa rasmi (Commissioner-General public notice) inayotaja jina lako au kundi "
-            "lako maalum. Thibitisha na TRA kama taarifa kama hiyo inakuhusu. " + _CONFIRM)
-        ground = "default_requirement"
+        working = ("Inategemea. Aliyesajiliwa VAT anatumia EFD kila mara. Asiyesajiliwa VAT anatumia EFD ikiwa mauzo ya mwaka ni " + tzs(EFD_ANNUAL) + " au zaidi, au ikiwa biashara yake ni miongoni mwa zilizoorodheshwa na TRA ("
+                   + _EFD_GROUPS + "). Wengine wanatoa risiti ya mkono yenye nakala. Niambie mauzo yako ya mwaka na aina ya biashara nami nitathibitisha. " + _CONFIRM)
+        ground, applicable = "rule_statement", False
 
     return ComputationResult(
-        computation=COMPUTATION_EFD, applicable=True, amount=None, working=working,
-        inputs={"vat_registered": vat_registered, "ground": ground},
-        lead_claim=(premise.OBLIGATION_APPLIES, True),
-        note="EFD required by default for everyone; turnover is never consulted because no "
-             "turnover threshold exists in the Act (TAA Cap.438 s.44). Exemption is only by "
-             "Commissioner-General public notice naming a class, which this engine cannot "
-             "evaluate from a turnover figure.",
+        computation=COMPUTATION_EFD, applicable=applicable, amount=None, working=working,
+        inputs={"vat_registered": vat_registered, "turnover": None if turnover is None else Decimal(turnover), "listed_group": listed_group, "ground": ground},
+        lead_claim=(premise.OBLIGATION_APPLIES, True) if applicable else None,
+        note=("EFD required (TRA's published rule: VAT-registered always; otherwise TZS 11,000,000 or more of annual turnover, or a TRA-listed sector or prime area). Not settled by the inputs -> a conditional statement of the whole rule; "
+              "a manual receipt in duplicate is stated only for the leftover group (not VAT, not listed, below the line)."),
     )

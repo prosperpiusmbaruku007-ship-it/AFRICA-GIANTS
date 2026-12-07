@@ -948,6 +948,27 @@ def lower_bound_amount(text: str):
     return _bound_amount(text, _LOWER_VERB_RE, _LOWER_PREP_RE)
 
 
+# 2026-12-08 (item 3, founder): the sectors TRA's E-Fiscal Devices page lists for the second phase of the EFD rollout (locked fact efd_threshold_tzs_11m). NARROW BY CONSTRUCTION (R17): only unambiguous
+# business phrases, never a bare "bar"/"simu"/"dawa". The "prime area (rent payable)" group has no extractor on purpose: nothing in a question reliably states it, so it stays a conditional in the answer.
+_EFD_LISTED_GROUP_CUES = (
+    "duka la dawa", "maduka ya dawa", "duka la madawa", "maduka ya madawa", "pharmacy", "famasia",
+    "kituo cha mafuta", "vituo vya mafuta", "petrol station", "gas station", "kituo kidogo cha mafuta",
+    "duka la vipuri", "maduka ya vipuri", "vipuri vya", "spare parts", "spare part",
+    "duka la hardware", "maduka ya hardware", "vifaa vya ujenzi", "hardware shop", "duka la vifaa vya ujenzi",
+    "duka la simu", "maduka ya simu", "phone shop", "mobile phone shop",
+    "mini supermarket", "supermarket ndogo", "maduka makubwa madogo",
+    "duka la jumla ndogo", "sub wholesale", "sub-wholesale",
+    "duka la elektroniki", "maduka ya elektroniki", "duka la vifaa vya elektroniki", "electronic shop",
+    "baa yangu", "baa ndogo", "nina baa", "naendesha baa", "mgahawa", "migahawa", "restaurant", "hoteli ya chakula",
+)
+
+
+def states_efd_listed_group(text: str) -> bool:
+    """True when the question names a business of a TRA-listed EFD sector (pharmacy, bar, restaurant, petrol station, spare parts, hardware, phone shop, mini supermarket, sub-wholesale, electronics)."""
+    ql = text.lower()
+    return any(c in ql for c in _EFD_LISTED_GROUP_CUES)
+
+
 def states_vat_registered(text: str) -> bool:
     """True when the trader says they are ALREADY VAT-registered."""
     ql = text.lower()

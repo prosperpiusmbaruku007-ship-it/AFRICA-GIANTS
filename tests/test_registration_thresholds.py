@@ -81,39 +81,54 @@ def test_a_monthly_rate_is_refused_not_annualised():
 
 
 # --- EFD -----------------------------------------------------------------------
-# Corrected 2026-08-29: TAA Cap.438 s.44 (renumbered from s.36 by Finance Act 2023 s.54) sets no
-# turnover threshold at all -- fiscal-receipt issuance is the default for everyone, exemption is
-# only by a Commissioner-General public notice this engine cannot evaluate. The old tests below
-# asserted the fabricated TZS 11,000,000 threshold as ground truth; replaced with tests for the
-# one-ground contract: `efd_required()` always returns `applicable is True`, whatever a trader's
-# turnover is or isn't, and `vat_registered` changes only the wording, never the outcome.
+# Rewritten 2026-12-08 (item 3, founder): the engine states TRA's published rule (locked facts efd_threshold_tzs_11m / efd_not_every_business). VAT-registered: always. Not VAT-registered: TZS 11,000,000 or more of
+# ANNUAL turnover (inclusive), or a TRA-listed sector. Anyone else: a manual receipt in duplicate. When the inputs do not settle it the engine states the whole rule conditionally and never guesses.
+# The 2026-08-29 tests asserted "always required, no figure" and are replaced; their history is the decision record docs/decisions/2026-12-07_efd_rule_reversal.md.
 
-def test_efd_is_always_required_regardless_of_vat_registration():
-    r_vat = rules_engine.efd_required(vat_registered=True)
-    r_no_vat = rules_engine.efd_required(vat_registered=False)
-    assert r_vat.applicable is True
-    assert r_no_vat.applicable is True
-    assert r_vat.inputs["ground"] == "vat_registered_and_default"
-    assert r_no_vat.inputs["ground"] == "default_requirement"
+def test_efd_vat_registered_is_always_required():
+    r = rules_engine.efd_required(vat_registered=True)
+    assert r.applicable is True and r.inputs["ground"] == "vat_registered"
+    assert r.working.startswith("Ndiyo")
+    r_small = rules_engine.efd_required(vat_registered=True, turnover=1_000_000)
+    assert r_small.applicable is True                                   # a VAT-registered trader is never excused by a small turnover
 
 
-def test_efd_takes_no_turnover_argument():
-    """The fabricated threshold is gone; so is the parameter that fed it. A caller cannot pass
-    a turnover figure back in by accident -- there is no comparison left for it to feed."""
-    import inspect
-    params = inspect.signature(rules_engine.efd_required).parameters
-    assert "turnover" not in params
-    assert "period" not in params
+def test_efd_not_vat_registered_follows_the_line_inclusively():
+    over = rules_engine.efd_required(turnover=15_000_000)
+    assert over.applicable is True and over.inputs["ground"] == "turnover_at_or_above_line" and "11,000,000" in over.working
+    edge = rules_engine.efd_required(turnover=11_000_000)
+    assert edge.applicable is True                                      # INCLUSIVE: the stricter reading (R2)
+    just_under = rules_engine.efd_required(turnover=10_999_000)
+    assert just_under.applicable is False and just_under.inputs["ground"] == "below_line_group_unknown"
 
 
-def test_efd_never_states_a_turnover_threshold():
-    """Neither branch may reintroduce a TZS figure as if it were the EFD threshold -- that is
-    exactly the defect this correction removed. (TZS figures from an unrelated presumptive-tax
-    example elsewhere are not this function's concern; this checks EFD's own working text.)"""
-    for r in (rules_engine.efd_required(vat_registered=True),
-              rules_engine.efd_required(vat_registered=False)):
-        assert "11,000,000" not in r.working and "14,000,000" not in r.working
-        assert "kizingiti cha mauzo" not in r.working or "hakuna kizingiti" in r.working
+def test_efd_a_listed_sector_is_required_whatever_the_turnover():
+    r = rules_engine.efd_required(turnover=3_000_000, listed_group=True)
+    assert r.applicable is True and r.inputs["ground"] == "listed_group"
+    assert "mkono" not in r.working                                      # the manual receipt is never said of a listed-sector trader
+
+
+def test_efd_below_the_line_never_guesses_the_group_and_states_the_manual_receipt_conditionally():
+    """Below the line with the sector unknown the answer is a conditional: it never says 'no EFD' and it states the manual receipt ONLY as the leftover group's."""
+    for r in (rules_engine.efd_required(turnover=8_000_000), rules_engine.efd_required()):
+        assert r.applicable is False and r.lead_claim is None
+        assert r.working.startswith("Inategemea.")
+        assert "risiti ya mkono yenye nakala" in r.working
+        assert "Kama hupo kwenye kundi lolote" in r.working or "Wengine wanatoa" in r.working
+        assert "hakuna kizingiti" not in r.working and "bila kujali kiasi cha mauzo yako" not in r.working
+        assert routing.reads_as_unconditional(r.working) is False, r.working[:80]
+
+
+def test_efd_the_old_no_threshold_wording_is_gone_from_every_branch():
+    for r in (rules_engine.efd_required(True), rules_engine.efd_required(), rules_engine.efd_required(turnover=20_000_000),
+              rules_engine.efd_required(turnover=5_000_000), rules_engine.efd_required(listed_group=True)):
+        assert "hakuna kizingiti" not in r.working and "14,000,000" not in r.working
+
+
+def test_efd_listed_group_extractor_is_narrow():
+    assert routing.states_efd_listed_group("nina duka la dawa dogo") and routing.states_efd_listed_group("naendesha baa na mgahawa")
+    for q in ("nauza nguo mtaani", "nina bar ya maneno", "duka la nguo la kawaida", "dawa ya kikohozi nimenunua"):
+        assert not routing.states_efd_listed_group(q), q
 
 
 # --- routing -----------------------------------------------------------------
@@ -182,7 +197,7 @@ def test_a_conditional_answer_must_not_read_as_a_flat_verdict():
     # …and the positive control: a settled verdict must still READ as settled, otherwise this
     # test would pass on a build that had hedged every answer into mush.
     for r in (rules_engine.vat_registration(250_000_000, rt.ANNUAL),
-              rules_engine.efd_required(vat_registered=False),
+              rules_engine.efd_required(turnover=15_000_000),
               rules_engine.efd_required(vat_registered=True)):
         assert r.applicable is True
         assert routing.reads_as_unconditional(r.working) is True, r.working[:80]
