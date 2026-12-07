@@ -280,7 +280,8 @@ def test_undeclared_sources_are_COUNTED_so_the_gap_cannot_go_quiet():
     # 102 -> 105 on 2026-12-07: TAA Cap.438 R.E.2023, GN 352J of 2025 and GN 101 of 2016 (the EFD sources, edition read from each), declared
     # 101 -> 102 on 2026-12-07: the ELRA Cap.366, TanzLII version of 14 March 2025 (elra/), cached WITH its edition read from the page, declared
     # 105 -> 107 on 2026-12-07: the two DATED TRA EFD page captures (tra_page_efd-vfd-suppliers_*, tra_page_know-about-e-fiscal-devices-efd_*), declared, so `undeclared` did not grow
-    assert man["counts"]["files"] == 107, (
+    # 107 -> 110 on 2026-12-07: three DATED BRELA service-page captures (brela_services_*_20261207T182818Z.html), declared, so `undeclared` did not grow
+    assert man["counts"]["files"] == 110, (
         f"the source tree changed size ({man['counts']['files']} files) -- rebuild the manifest "
         f"and re-derive this number rather than editing it")
     assert undeclared <= 52, (

@@ -5,7 +5,7 @@
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
     "files": 110,
-    "declared": 55,
+    "declared": 58,
     "undeclared": 52,
     "superseded": 3
   },
