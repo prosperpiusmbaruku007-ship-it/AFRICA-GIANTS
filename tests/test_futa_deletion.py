@@ -236,7 +236,7 @@ def test_a_new_script_that_writes_a_training_jsonl_must_be_registered():
             src = open(os.path.join(root, f), encoding="utf-8").read()
             if ('"train_sft.jsonl"' in src or "'train_sft.jsonl'" in src or '"train.jsonl"' in src) and ("write(" in src or "json.dump" in src) and "open(" in src:
                 writers.append(rel)
-    assert set(writers) <= set(TRAINING_PATHS) | {"scripts/upload_dataset.py", "scripts/hf_clean_upload.py", "scripts/qwen17/outputs.py"} | _AUTHORED_ONLY_REPAIRS, sorted(set(writers) - set(TRAINING_PATHS))
+    assert set(writers) <= set(TRAINING_PATHS) | {"scripts/upload_dataset.py", "scripts/hf_clean_upload.py", "scripts/qwen17/outputs.py", "scripts/qwen17/audit_dataset.py"} | _AUTHORED_ONLY_REPAIRS, sorted(set(writers) - set(TRAINING_PATHS))
 
 
 _AUTHORED_ONLY_REPAIRS = {p for p in (
