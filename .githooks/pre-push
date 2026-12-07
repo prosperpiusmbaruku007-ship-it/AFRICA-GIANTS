@@ -73,12 +73,42 @@ if [ $SCAN -ne 0 ]; then
     exit 1
 fi
 
-echo "[pre-push] offline suite (this takes ~8 minutes (472 s measured 2026-12-05, 6993 tests; peak memory ~950 MB; was 78-86 s on 2026-11-11 when the suite was smaller) - close Chrome first) ..."
+echo "[pre-push] offline suite in 4 sequential chunks, one process each (peak RAM ~0.5 GB instead of ~950 MB; the single run was killed by low memory on 2026-12-07). Same tests, same pass criteria: every chunk must exit 0."
+# CHUNKED, NOT SKIPPED. Test files are split by position into N groups, each a separate pytest
+# process. Two guards stop a chunk from silently dropping tests (R20): the group sizes must sum
+# to the number of test files, and a chunk that collects nothing (exit 5) is a failure, not a pass.
 # NO PIPE. The exit status of pytest is read directly; nothing consumes it.
 # UNBUFFERED: a run killed by a caller timeout used to leave a 0-byte log (block-buffered), hiding which test was running.
-PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8 PYTHONUTF8=1 python -m pytest "$REPO/tests" -q > "$LOG_DIR/pytest.txt" 2>&1
-STATUS=$?
-tail -n 3 "$LOG_DIR/pytest.txt"
+CHUNKS=4
+ALL_FILES="$(ls "$REPO"/tests/test_*.py | sort)"
+TOTAL=$(printf '%s
+' "$ALL_FILES" | wc -l)
+SEEN=0
+STATUS=0
+: > "$LOG_DIR/pytest.txt"
+i=1
+while [ $i -le $CHUNKS ]; do
+    FILES="$(printf '%s
+' "$ALL_FILES" | awk -v n=$CHUNKS -v k=$i '(NR-1)%n==k-1')"
+    COUNT=$(printf '%s
+' "$FILES" | grep -c .)
+    SEEN=$((SEEN + COUNT))
+    echo "[pre-push]   chunk $i/$CHUNKS: $COUNT files"
+    # shellcheck disable=SC2086
+    PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8 PYTHONUTF8=1 python -m pytest $FILES -q > "$LOG_DIR/pytest_chunk$i.txt" 2>&1
+    CHUNK_STATUS=$?
+    cat "$LOG_DIR/pytest_chunk$i.txt" >> "$LOG_DIR/pytest.txt"
+    tail -n 2 "$LOG_DIR/pytest_chunk$i.txt"
+    if [ $CHUNK_STATUS -ne 0 ]; then
+        STATUS=$CHUNK_STATUS
+        break
+    fi
+    i=$((i + 1))
+done
+if [ $STATUS -eq 0 ] && [ $SEEN -ne $TOTAL ]; then
+    echo "[pre-push] chunk split covered $SEEN of $TOTAL test files"
+    STATUS=1
+fi
 
 if [ $STATUS -ne 0 ]; then
     echo ""
