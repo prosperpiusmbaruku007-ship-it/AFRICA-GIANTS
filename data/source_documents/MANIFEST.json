@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 101,
-    "declared": 49,
+    "files": 105,
+    "declared": 53,
     "undeclared": 52,
     "superseded": 3
   },
@@ -159,6 +159,15 @@
       "kind": "statute",
       "edition": "R.E. 2023",
       "edition_evidence": "page header on every page: 'THE COMPANIES ACT [CAP. 212 R.E. 2023]'; cover 'CHAPTER 212 THE COMPANIES ACT [PRINCIPAL LEGISLATION]'. Read 2026-11-17 for the annual-return deadline: Part 'ANNUAL RETURN', s.131(1) 'A company shall deliver to the Registrar, successive annual returns each of which is made up to a date not later than the \"return date\", that is- (a) the anniversary of the company's incorporation; or (b) if the company's last return ... was made up to a different date, the anniversary of that date'; s.131(3) 'fails to deliver an annual return in accordance with this Chapter within twenty eight days of the return date, the company and every officer of the company who is in default shall be liable to a fine'. The file's own page furniture carries a 2025 OAG copyright watermark, so the text extraction is scrambled in layout mode: read in raw mode.",
+      "superseded": false
+    },
+    "elra/ELRA_Cap366_2025-03-14.pdf": {
+      "sha256": "893c398cc0ceb46021bd83bf536d3090df152728bffce4cc9e0bed33e28854ed",
+      "bytes": 3725782,
+      "captured_local_mtime_utc": "2026-12-07T09:39:08Z",
+      "kind": "statute",
+      "edition": "TanzLII version of 14 March 2025 (includes the Labour Laws (Amendments) Act 2025, Act 4 of 2025)",
+      "edition_evidence": "web print (74 pages) of https://tanzlii.org/en/akn/tz/act/2004/6/eng@2025-03-14, saved by the founder 2026-12-07 12:07; the page states 'This is the latest version of this Act. 14 March 2025' and '[This is the version of this document from 14 March 2025.]', and lists '[Amended by Labour Laws (Amendments) Act, 2025 (Act 4 of 2025) on 14 March 2025]'. Full Act: sections 1 to 105 present in the text layer. The Act is revised and consolidated as at 30 November 2019 by the AG's Office with later amendments applied by Laws.Africa for TanzLII, so section numbers are the TanzLII consolidation's (R44: never quote them in answer text).",
       "superseded": false
     },
     "general/jamiiforums_kufungua_kampuni.html": {
@@ -462,6 +471,15 @@
       "edition_evidence": "page 1: 'No. 2 The Finance Act, 2026 ... THE UNITED REPUBLIC OF TANZANIA No. 2 30th June, 2026 ACT SUPPLEMENT To The Special Gazette of the United Republic of Tanzania No. 8 Vol. 107 Dated 30th June, 2026'; s.2 'This Act shall come into operation on the 1st day of July, 2026'. s.91(b) adds VAT Act s.5(7) (3:2 goods:services apportionment of the value subject to withholding); s.27(a)(iii) adds First Schedule para 2(4) of the Income Tax Act. Fetched from tra.go.tz.",
       "superseded": false
     },
+    "tra/gn101_2016_tax_administration_general_regulations.doc": {
+      "sha256": "d5f667e53309a42bfb480310f273f18b5bad1f7337d313c59cc155f20585f762",
+      "bytes": 1929216,
+      "captured_local_mtime_utc": "2026-12-07T09:45:54Z",
+      "kind": "gazette",
+      "edition": "GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)",
+      "edition_evidence": "Word document (98 pages, saved 25 May 2016) of the Tax Administration (General) Regulations, 2016, fetched from tra.go.tz (images/uploads/regulations/TAX_ADMINISTRATION_(GENERAL)_REGULATION,_2016_2.doc) with curl on 2026-12-07 (HTTP 200, 1,929,216 bytes); the amending GN 352J of 2025 cites it as 'GN. No. 101 of 2016'. The EFD regulations (use, inspection, temporary manual receipt in reg. 42) contain no turnover threshold in the text read; this is the ORIGINAL text, so a later amendment other than GN 352J is not excluded.",
+      "superseded": false
+    },
     "tra/gn225_2015_vat_general_regulations.pdf": {
       "sha256": "f2e858e65d325f7560fa96f4b5c5519ae971e694e9ab3dfb7a520b2900cee752",
       "bytes": 10713660,
@@ -478,6 +496,15 @@
       "kind": "portal",
       "edition": "machine OCR (rapidocr-onnxruntime) of gn225_2015_vat_general_regulations.pdf, 2026-11-16",
       "edition_evidence": "A DERIVED artifact, not a source: per-page OCR text of the sibling PDF (40 pages). Spacing is degraded ('Applicationbyintending trader'); quote the PDF, never this file. Kept so the claim 'no voluntary route in the 2015 Regulations' can be re-checked without re-running OCR.",
+      "superseded": false
+    },
+    "tra/gn352j_2025_tax_administration_general_amendment_regulations.pdf": {
+      "sha256": "edb12b46b36af756c09751cb4428ac175bec01fd0a7874606c170715055e60a1",
+      "bytes": 226843,
+      "captured_local_mtime_utc": "2026-12-07T09:45:54Z",
+      "kind": "gazette",
+      "edition": "GN No. 352J published 30/6/2025",
+      "edition_evidence": "first page: 'GOVERNMENT NOTICE No. 352J published on. 30/6/2025 THE TAX ADMINISTRATION ACT, (CAP. 438) REGULATIONS (Made under section 113) THE TAX ADMINISTRATION (GENERAL) (AMENDMENT) REGULATIONS, 2025'. Fetched from tra.go.tz with curl on 2026-12-07 (HTTP 200, 226,843 bytes). It replaces 'electronic fiscal device' with 'fiscal device' and amends regs 31-36 (supplier capital, device connection, failure reporting); it adds no turnover threshold.",
       "superseded": false
     },
     "tra/gn352k_2025_vat_general_amendment_regulations.pdf": {
@@ -551,6 +578,15 @@
       "kind": "portal",
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
+      "superseded": false
+    },
+    "tra/tax_administration_act_cap438_re2023.pdf": {
+      "sha256": "bfb628da392e0862a5b3f4ed2aa12d5b0eff18a336133c9754fd9617af49ca12",
+      "bytes": 945982,
+      "captured_local_mtime_utc": "2026-12-07T09:45:54Z",
+      "kind": "statute",
+      "edition": "R.E. 2023",
+      "edition_evidence": "running header on every text page: 'THE TAX ADMINISTRATION ACT [CAP . 438 R.E. 2023]'; cover 'CHAPTER 438 THE TAX ADMINISTRATION ACT [PRINCIPAL LEGISLATION]'; OAG watermark '2025 Government of Tanzania'. Fetched from tra.go.tz (images/uploads/acts/Tax_Administration_Act.pdf) with curl on 2026-12-07 (HTTP 200, 945,982 bytes, 88 pages). s.44 'Issuance of fiscal receipt' read from this file: (1) 'A person who supplies goods, renders services or receives payment in respect of goods supplied or services rendered shall issue fiscal receipt.' (2) the Commissioner General may publish a list of persons or class of persons excluded; (3) an excluded person issues a manual receipt. No turnover figure appears in the section.",
       "superseded": false
     },
     "tra/the_tax_revenue_appeals_act_cap408_re2023.pdf": {

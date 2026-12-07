@@ -654,8 +654,8 @@
     {
      "t": "Kodi ya makadirio ya mwaka 2021 ilikuwa vipi, na sasa mnatumia kiwango gani cha mauzo?",
      "reg": "business",
-     "fact": "minimum_turnover_tax",
-     "ask": "R"
+     "fact": "presumptive_tax_ceiling",
+     "ask": "T"
     },
     {
      "t": "Mshahara wa chini wa sekta binafsi wa 2022 ulitangazwa na nani, na wa sasa umetangazwa na nani?",

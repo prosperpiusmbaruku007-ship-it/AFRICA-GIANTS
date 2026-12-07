@@ -462,7 +462,7 @@ critical_queries = [
     ('GN487A effective date', 'query: GN487A ilianza kutekelezwa tarehe gani?', ['came into effect on 28 July']),
     ('GN487A full name', 'query: Jina kamili la GN487A ni nini?', ['gn487a full legal name']),
     ('Facilitator penalty', 'query: Adhabu ya raia wa Tanzania anayemsaidia mgeni ni nini?', ['milioni tano']),
-    ('Phone repair activity', 'query: Mgeni anaweza kutengeneza simu?', ['phone', 'simu', 'activity 3']),
+    ('Phone repair activity', 'query: Mgeni anaweza kutengeneza simu?', ['phone', 'ukarabati wa simu', 'activity 3']),      # 2026-12-07: the bare anchor 'simu' became AMBIGUOUS when the ELRA row for 'mfanyakazi wa msimu' (seasonal) arrived: a correct new row made an old guard ambiguous with no edit to any guard (the 2026-10-05 lesson)
     # lv_01/fp_01 narrow faithfulness fix: the license-lending fact must WIN for the
     # kukopesha+leseni trigger (its distinctive tokens), while NOT displacing
     # 'Phone repair activity' above — the two guards together bracket the over-match fix.

@@ -286,6 +286,30 @@ DECLARED = {
         'edition': 'capture of tra.go.tz/page/value-added-tax-vat on 2026-11-16',
         'edition_evidence': "fetched 2026-11-16; embedded news items dated '06 November, 2026' bound the capture from below. States the registration rules (threshold, professionals / Government entities / intending traders) with no mention of voluntary registration.",
     },
+    'elra/ELRA_Cap366_2025-03-14.pdf': {
+        'kind': 'statute',
+        'edition': 'TanzLII version of 14 March 2025 (includes the Labour Laws (Amendments) Act 2025, Act 4 of 2025)',
+        'edition_evidence': "web print (74 pages) of https://tanzlii.org/en/akn/tz/act/2004/6/eng@2025-03-14, saved by the founder 2026-12-07 12:07; the page states 'This is the latest version of this Act. 14 March 2025' and '[This is the version of this document from 14 March 2025.]', and lists '[Amended by Labour Laws (Amendments) Act, 2025 (Act 4 of 2025) on 14 March 2025]'. Full Act: sections 1 to 105 present in the text layer. The Act is revised and consolidated as at 30 November 2019 by the AG's Office with later amendments applied by Laws.Africa for TanzLII, so section numbers are the TanzLII consolidation's (R44: never quote them in answer text).",
+        'superseded': False,
+    },
+    'tra/tax_administration_act_cap438_re2023.pdf': {
+        'kind': 'statute',
+        'edition': 'R.E. 2023',
+        'edition_evidence': "running header on every text page: 'THE TAX ADMINISTRATION ACT [CAP . 438 R.E. 2023]'; cover 'CHAPTER 438 THE TAX ADMINISTRATION ACT [PRINCIPAL LEGISLATION]'; OAG watermark '2025 Government of Tanzania'. Fetched from tra.go.tz (images/uploads/acts/Tax_Administration_Act.pdf) with curl on 2026-12-07 (HTTP 200, 945,982 bytes, 88 pages). s.44 'Issuance of fiscal receipt' read from this file: (1) 'A person who supplies goods, renders services or receives payment in respect of goods supplied or services rendered shall issue fiscal receipt.' (2) the Commissioner General may publish a list of persons or class of persons excluded; (3) an excluded person issues a manual receipt. No turnover figure appears in the section.",
+        'superseded': False,
+    },
+    'tra/gn352j_2025_tax_administration_general_amendment_regulations.pdf': {
+        'kind': 'gazette',
+        'edition': 'GN No. 352J published 30/6/2025',
+        'edition_evidence': "first page: 'GOVERNMENT NOTICE No. 352J published on. 30/6/2025 THE TAX ADMINISTRATION ACT, (CAP. 438) REGULATIONS (Made under section 113) THE TAX ADMINISTRATION (GENERAL) (AMENDMENT) REGULATIONS, 2025'. Fetched from tra.go.tz with curl on 2026-12-07 (HTTP 200, 226,843 bytes). It replaces 'electronic fiscal device' with 'fiscal device' and amends regs 31-36 (supplier capital, device connection, failure reporting); it adds no turnover threshold.",
+        'superseded': False,
+    },
+    'tra/gn101_2016_tax_administration_general_regulations.doc': {
+        'kind': 'gazette',
+        'edition': 'GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)',
+        'edition_evidence': "Word document (98 pages, saved 25 May 2016) of the Tax Administration (General) Regulations, 2016, fetched from tra.go.tz (images/uploads/regulations/TAX_ADMINISTRATION_(GENERAL)_REGULATION,_2016_2.doc) with curl on 2026-12-07 (HTTP 200, 1,929,216 bytes); the amending GN 352J of 2025 cites it as 'GN. No. 101 of 2016'. The EFD regulations (use, inspection, temporary manual receipt in reg. 42) contain no turnover threshold in the text read; this is the ORIGINAL text, so a later amendment other than GN 352J is not excluded.",
+        'superseded': False,
+    },
     'tra/the_tax_revenue_appeals_act_cap408_re2023.pdf': {
         'kind': 'statute',
         'edition': 'R.E. 2023',

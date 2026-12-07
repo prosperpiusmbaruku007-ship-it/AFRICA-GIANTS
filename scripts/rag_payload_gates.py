@@ -415,6 +415,14 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         # 2026-12-07 (founder: the royalties row is a LIVE wrong answer and ships first): Swahili-first row, FA2026 s.27(c)(i)(aa) deleted the sports-entity limb. It must say 15% and 10%, and name NO separate sports-club rate.
         ('royalties_wht_rate', ('Asilimia 15 kwa wakazi na wasio wakazi', 'filamu, kanda za video na kurekodi sauti ni asilimia 10', 'haina kiwango tofauti tangu 1 Julai 2026'), ('5%', 'five percent', 'asilimia 5 kwa klabu'), 'First Schedule para 4(b) after Finance Act 2026 s.27(c)(i)(aa)'),
         ('company_name_maintenance_fee', ('TZS 50,000', 'utunzaji wa jina la kampuni'), ('kuhifadhi', 'reservation', 'kuhifadhi jina'), 'BRELA item Ada ya utunzaji wa Jina la Kampuni: maintenance, not reservation'),
+        # 2026-12-07: seven ELRA rows (TanzLII 14 March 2025), Swahili-first, no section numbers (R44)
+        ('elra_application_scope', ('wakiwemo watumishi wa umma', 'Zimamoto na Uokoaji', 'ubaguzi kazini'), ('haiwahusu watumishi wa umma',), 'ELRA Cap.366, TanzLII 14 March 2025: s.2 Application (read in full; amended by Acts 8 of 2021 s.17 and 9 of 2021 s.22)'),
+        ('elra_night_work', ('baada ya saa 20:00', 'asilimia 5', 'kabla ya saa 06:00'), ('asilimia 10', 'asilimia 15', 'asilimia 20'), 'ELRA Cap.366, TanzLII 14 March 2025: s.21 Night work (read in full)'),
+        ('elra_sick_leave', ('siku 126', 'siku 63', 'nusu mshahara'), ('siku 90', 'siku 180'), 'ELRA Cap.366, TanzLII 14 March 2025: s.33 Sick leave and s.31(1)(b) leave cycle (both read in full)'),
+        ('elra_other_paid_leave', ('siku 4', 'mzunguko wa miezi 36', 'kaka au dada'), ('siku 3 za msiba',), 'ELRA Cap.366, TanzLII 14 March 2025: s.35(1)(b) and (2)-(3) (read in full)'),
+        ('elra_unpaid_leave', ('siku 30', 'ombi la maandishi', 'makubaliano ya pande mbili'), ('siku 60', 'siku 90'), 'ELRA Cap.366, TanzLII 14 March 2025: s.35A Unpaid leave (added by s.10 of Act 4 of 2025)'),
+        ('elra_paid_leave_six_months', ('chini ya miezi 6', 'mfanyakazi wa msimu'), ('miezi 3',), 'ELRA Cap.366, TanzLII 14 March 2025: s.30 Application of this Sub-Part (read in full)'),
+        ('elra_unfair_termination_six_months', ('chini ya miezi 6', 'isivyo haki'), ('chini ya miezi 12',), 'ELRA Cap.366, TanzLII 14 March 2025: s.36 Application of this Sub-Part (read in full)'),
         ('GN605A_sector_count', ('sekta 16', 'hakina kiwango kimoja'), ('ndogo 46', 'sekta ndogo'),
          'GN 605A First Schedule lists 16 sectors; the Order does not state a sub-sector count (46 was our count of lettered sub-items, not a figure the Order states)'),
         ('GN605A_key_sector_rates', ('one- and two-star hotels and lodgings', 'TZS 195,000'), ('Hotel bars/restaurants',),

@@ -557,7 +557,12 @@ def g_answers():
                     ("card_017", "card_015", "likizo ya baba ni siku ngapi?", "threshold_count"), ("card_021", "card_022", "kizingiti cha kusajili VAT ni kiasi gani?", "threshold_count"), ("card_022", "card_021", "kiwango cha kawaida cha VAT ni asilimia ngapi?", "rate_amount"),
                     ("card_003", "card_001", "nani analipa SDL, mwajiri au mfanyakazi?", "who_pays"), ("card_011", "card_003", "nani anabeba mchango wa WCF?", "who_pays"), ("card_009", "card_010", "michango ya NSSF inalipwa lini?", "deadline_when"),
                     ("card_020", "card_006", "TIN naomba ndani ya siku ngapi?", "deadline_when"), ("card_019", "card_018", "dada wa kazi anayelala kwa mwajiri analipwa kima gani cha chini?", "rate_amount"), ("card_004", "card_005", "viwango vya PAYE vya mwezi ni vipi?", "rate_amount"),
-                    ("card_002", "card_001", "SDL inahusu waajiri wenye wafanyakazi wangapi?", "threshold_count"), ("card_016", "card_015", "mtoto akizaliwa kabla ya wakati likizo ya mama inaendelea hadi lini?", "threshold_count")]
+                    ("card_002", "card_001", "SDL inahusu waajiri wenye wafanyakazi wangapi?", "threshold_count"), ("card_016", "card_015", "mtoto akizaliwa kabla ya wakati likizo ya mama inaendelea hadi lini?", "threshold_count"),
+                    # 2026-12-07 (real build: H06 24/30 after the paraphrase guard): twelve more sibling cases, other wording. Same recipe, no new text.
+                    ("card_001", "card_003", "kiwango cha SDL kwa mwezi ni asilimia ngapi?", "rate_amount"), ("card_006", "card_020", "PAYE ya mwezi inapelekwa TRA siku gani?", "deadline_when"), ("card_010", "card_007", "faini ya kuchelewa kulipa NSSF ni ngapi kwa mwezi?", "penalty"),
+                    ("card_012", "card_011", "mwajiri wa kwanza kabisa anajisajili WCF baada ya siku ngapi?", "deadline_when"), ("card_014", "card_017", "mfanyakazi anapata siku ngapi za likizo ya mwaka?", "threshold_count"), ("card_017", "card_014", "baba mtoto akizaliwa apewe siku ngapi za likizo?", "threshold_count"),
+                    ("card_021", "card_006", "mauzo ya TZS ngapi yanamlazimisha mtu kusajili VAT?", "threshold_count"), ("card_022", "card_004", "VAT ya kawaida ni asilimia ngapi hapa Bara?", "rate_amount"), ("card_002", "card_003", "SDL inalipwa na waajiri wenye wafanyakazi wangapi?", "threshold_count"),
+                    ("card_013", "card_012", "ajali ya kazini taarifa iende kwa nani ndani ya siku ngapi?", "deadline_when"), ("card_019", "card_018", "kima cha chini cha dada wa kazi wa nyumbani kwa mwezi ni kipi?", "rate_amount"), ("card_015", "card_016", "likizo ya mama aliyejifungua ni siku ngapi zenye malipo?", "threshold_count")]
     for sid, other, q, ask in H06_SIBLINGS:
         for vq in [q, noise(q, "opener", RNG), noise(q, "lower", RNG)]:
             add_answer("H06", ["H02"], "C08", vq, [ans_fact(other)[0], ans_fact(sid)[0]], True, target_for(sid, ask), template="sib:" + sid, source=sid, origin="verified_text", ask_type=ask)
@@ -640,7 +645,7 @@ def g_style_rows():
             for rule in ["AN05", "AN07", "AN09", "AN10"]:
                 add_answer(rule, ["AN01"], "C07", q, [fct], True, target_for(sid, sds[0]["ask"]), template=f"style:{rule}:{sid}", source=sid, topic=s["topic"], fact_format=ffmt, ask_type=sds[0]["ask"])
         for qi2, q in enumerate([sds[-1]["q"], noise(sds[-1]["q"], "opener", RNG), noise(sds[-1]["q"], "closer", RNG), noise(sds[-1]["q"], "typo", RNG)]):
-            for rule in ["TN01", "TN02", "TN04"]:
+            for rule in ["TN01", "TN02", "TN04", "AN04"]:      # AN04 added 2026-12-07 (real build 48/50): the same short plain answer, the figure first, is the AN04 shape
                 add_answer(rule, ["AN01"], "C13", q, [fct, pick(distractors(sid, 1))], True, target_for(sid, sds[-1]["ask"]), template=f"tone:{rule}:{sid}:{qi2}", source=sid, topic=s["topic"], fact_format=ffmt, ask_type=sds[-1]["ask"])
     for sid in [k for k in SOURCES if k.startswith("st:")][:14]:
         fct, ffmt = ans_fact(sid)

@@ -66,7 +66,8 @@ def test_answer_prompts_are_exactly_phrase_build_messages(built):
 
 def test_abstain_rows_have_an_empty_answer_and_the_answering_fact_is_absent(built):
     kept, _, _ = built
-    ab = [r for r in kept if r["kind"] == "answer" and not r["covers"] and r["rule_id"] in ("H01", "H04")]
+    # the builder's OWN abstain recipe (H01/H04). A step-3 BANK abstain row (template bank3:) deliberately SHOWS the fact that lacks the asked figure (its lack pattern is validated per item and its contrastive twin carries the missing fact), so it is not this recipe.
+    ab = [r for r in kept if r["kind"] == "answer" and not r["covers"] and r["rule_id"] in ("H01", "H04") and not str(r.get("template", "")).startswith("bank3")]
     assert len(ab) > 100
     for r in ab:
         assert json.loads(r["messages"][-1]["content"]) == {"covers": False, "answer": ""}
@@ -76,10 +77,15 @@ def test_abstain_rows_have_an_empty_answer_and_the_answering_fact_is_absent(buil
 
 def test_an08_rows_lead_with_ndiyo_or_hapana_and_the_polarity_matches_the_fact(built):
     kept, _, _ = built
-    rows = [r for r in kept if r["rule_id"] == "AN08" and r["kind"] == "answer"]
-    assert len(rows) >= 20
+    allrows = [r for r in kept if r["rule_id"] == "AN08" and r["kind"] == "answer"]
+    # builder recipe rows: every one is a yes/no question and leads Ndiyo/Hapana. Step-3 bank rows (template bank3:) follow the spec's other half ("any other question leads with the figure"): only an item that CARRIES a lead is a yes/no row.
+    rows = [r for r in allrows if not str(r.get("template", "")).startswith("bank3")]
+    assert len(rows) >= 20 and len(allrows) > len(rows)
     for r in rows:
         assert r["answer"].startswith(("Ndiyo. ", "Hapana. ")), r["answer"][:40]
+    for r in allrows:
+        if r.get("polar_lead"):
+            assert r["answer"].startswith(r["polar_lead"] + " "), (r["question"], r["answer"][:40])
     neg = [r for r in rows if "inakatwa" in r["question"] or "analipa sehemu" in r["question"] or "punguzo" in r["question"]]
     assert neg and all(r["answer"].startswith("Hapana. ") for r in neg)
 

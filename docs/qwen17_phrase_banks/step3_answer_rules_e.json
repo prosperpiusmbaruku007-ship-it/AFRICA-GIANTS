@@ -94,7 +94,7 @@
      "reg": "formal",
      "fact": "medicines_vat_exempt",
      "ask": "O",
-     "lead": "Ndiyo."
+     "lead": "Hapana."
     },
     {
      "t": "Je, muuzaji wa bidhaa za kiwango sifuri anaweza kurejeshewa VAT aliyolipia manunuzi?",
@@ -1108,7 +1108,7 @@
     {
      "t": "Naomba kujua WCF inalipwa na nani.",
      "reg": "formal",
-     "fact": "wcf_paid_to_fund_not_tra",
+     "fact": "wcf_rate_0_5_percent_confirmed",
      "ask": "O"
     },
     {

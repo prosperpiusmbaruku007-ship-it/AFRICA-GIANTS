@@ -108,6 +108,13 @@ PINNED = {
     "vat_insurance_exempt_kinds": ("pending_r15", None),
     "vat_exempt_education_materials": ("pending_r15", None),
     "nssf_coverage_scope": ("pending_r15", None),
+    "elra_application_scope": ("pending_r15", None),
+    "elra_night_work": ("pending_r15", None),
+    "elra_sick_leave": ("pending_r15", None),
+    "elra_other_paid_leave": ("pending_r15", None),
+    "elra_unpaid_leave": ("pending_r15", None),
+    "elra_paid_leave_six_months": ("pending_r15", None),
+    "elra_unfair_termination_six_months": ("pending_r15", None),
     "tin_apply_duty_scope": ("pending_r15", None),
     # 2026-12-05 four-row regen (rows 31, 39, 45, 64): the served text is a Swahili-first rewrite, so the key-name exact/sibling match no longer holds; each is pinned to a needle unique to its row (checked against the landed index).
     "objection_extension_statutory_right": ("present_elsewhere", "NDIYO, ni haki ya kisheria, si jambo la nadra"),

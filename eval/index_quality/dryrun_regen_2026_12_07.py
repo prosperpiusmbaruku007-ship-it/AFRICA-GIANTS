@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""LOCAL DRY-RUN of the HELD R15 regen package as refreshed on 2026-12-07, 224 -> 233 rows: the four in-place revisions of 2026-12-06b (rows 1, 74, 207, 214), the Zanzibar row (224), EIGHT scope-fact rows (225-232), the renamed company_name_maintenance_fee (97), the presumptive renames (169, 170) and royalties_wht_rate (25: a LIVE WRONG ANSWER, first to ship). A DATED COPY of dryrun_regen_2026_12_06b.py: its guard table is read from kaggle/regenerate_rag_e5.py so the two cannot disagree, the payload gates (scripts/rag_payload_gates.py) are EXECUTED, never re-implemented, and the weights load OFFLINE.
+"""LOCAL DRY-RUN of the HELD R15 regen package as refreshed on 2026-12-07, 224 -> 240 rows: the four in-place revisions of 2026-12-06b (rows 1, 74, 207, 214), the Zanzibar row (224), EIGHT scope-fact rows (225-232), the renamed company_name_maintenance_fee (97), the presumptive renames (169, 170) and royalties_wht_rate (25: a LIVE WRONG ANSWER, first to ship). A DATED COPY of dryrun_regen_2026_12_06b.py: its guard table is read from kaggle/regenerate_rag_e5.py so the two cannot disagree, the payload gates (scripts/rag_payload_gates.py) are EXECUTED, never re-implemented, and the weights load OFFLINE.
 
     python eval/index_quality/dryrun_regen_2026_12_07.py   ->   eval/results/dryrun_regen_2026_12_07.json
 """
@@ -84,6 +84,20 @@ NEW_GUARDS = [
     {"name": "Royalties: sports club", "query": "query: mirabaha ya klabu ya michezo ni asilimia ngapi?", "anchor": "haina kiwango tofauti tangu 1 Julai 2026", "from": "AUTHORED natural phrasing", "why_this_anchor": "the sports-club question the deleted limb used to answer"},
     {"name": "BRELA: company name maintenance fee", "query": "query: ada ya kutunza jina la kampuni BRELA ni shilingi ngapi?", "anchor": "ada ya kutunza jina la kampuni", "from": "AUTHORED natural phrasing", "why_this_anchor": "the renamed maintenance-fee row"},
     {"name": "BRELA: keeping the company name (second phrasing)", "query": "query: nalipa kiasi gani BRELA ili jina la kampuni yangu libaki?", "anchor": "ada ya kutunza jina la kampuni", "from": "AUTHORED natural phrasing", "why_this_anchor": "same row"},
+    {"name": 'ELRA scope', "query": 'query: ELRA inamhusu nani?', "anchor": 'Zimamoto na Uokoaji', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'ELRA scope (police)', "query": 'query: sheria ya kazi inawahusu polisi na wanajeshi?', "anchor": 'Zimamoto na Uokoaji', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'Night work pay', "query": 'query: kazi ya usiku inalipwa kiasi gani?', "anchor": 'baada ya saa 20:00', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'Night work (second)', "query": 'query: mfanyakazi akifanya kazi usiku nimlipe ziada gani?', "anchor": 'baada ya saa 20:00', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'Sick leave', "query": 'query: likizo ya ugonjwa ni siku ngapi?', "anchor": 'siku 126', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'Sick leave (second)', "query": 'query: mfanyakazi akiugua analipwa mshahara kwa siku ngapi?', "anchor": 'siku 126', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'Bereavement leave', "query": 'query: msiba wa mzazi mfanyakazi apewe siku ngapi?', "anchor": 'kaka au dada', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'Bereavement (second)', "query": 'query: mtoto wa mfanyakazi akifariki likizo ya msiba ni siku ngapi?', "anchor": 'kaka au dada', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'Unpaid leave', "query": 'query: likizo bila malipo ni siku ngapi?', "anchor": 'makubaliano ya pande mbili', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'Unpaid leave (second)', "query": 'query: naweza kupewa likizo bila malipo na mwajiri?', "anchor": 'makubaliano ya pande mbili', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'Six months paid leave', "query": 'query: mfanyakazi mpya wa miezi 3 ana likizo ya mwaka yenye malipo?', "anchor": 'mfanyakazi wa msimu', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'Six months (second)', "query": 'query: likizo yenye malipo naipata baada ya kufanya kazi muda gani?', "anchor": 'mfanyakazi wa msimu', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'Unfair termination six months', "query": 'query: nimefanya kazi miezi 4 nikiachishwa naweza kushtaki?', "anchor": 'Ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
+    {"name": 'Unfair termination (second)', "query": 'query: ulinzi wa kuachishwa kazi isivyo haki unaanza lini?', "anchor": 'Ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu', "from": "AUTHORED natural phrasing", "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)"},
 ]
 
 
@@ -128,7 +142,7 @@ def main():
     # the regen asserts it: a gate list that silently shrinks is R20's check-that-cannot-fail.
     _gates = _load_module("scripts/rag_payload_gates.py", "rag_payload_gates")
     n_gates = _gates.run_payload_gates(keys, texts)
-    assert n_gates >= 36, (
+    assert n_gates >= 43, (
         f"only {n_gates} payload gate(s) ran; the regen enforces sixteen. A dry run with fewer "
         f"gates than the run it models is the defect this block was rewritten to close.")
     print(f"payload gates executed from scripts/rag_payload_gates.py: {n_gates}")
@@ -278,7 +292,7 @@ def main():
     # neither could be retrieved as itself). The ladder grew by four bands, which is the kind of
     # edit that can do it.
     self_checks = []
-    for _k in ("GN605A_rate_range", "paye_penalty_rate", "late_return_penalty", "severance_pay_income_tax", "zanzibar_individual_income_tax_same_bands", "royalties_wht_rate", "company_name_maintenance_fee", "presumptive_tax_bands", "presumptive_tax_ceiling", "vat_exempt_unprocessed_agricultural_produce", "vat_exports_zero_rated", "vat_education_services_exempt", "vat_residential_property_exempt", "vat_insurance_exempt_kinds", "vat_exempt_education_materials", "nssf_coverage_scope", "tin_apply_duty_scope"):
+    for _k in ("GN605A_rate_range", "paye_penalty_rate", "late_return_penalty", "severance_pay_income_tax", "zanzibar_individual_income_tax_same_bands", "royalties_wht_rate", "company_name_maintenance_fee", "presumptive_tax_bands", "presumptive_tax_ceiling", "vat_exempt_unprocessed_agricultural_produce", "vat_exports_zero_rated", "vat_education_services_exempt", "vat_residential_property_exempt", "vat_insurance_exempt_kinds", "vat_exempt_education_materials", "nssf_coverage_scope", "tin_apply_duty_scope", "elra_application_scope", "elra_night_work", "elra_sick_leave", "elra_other_paid_leave", "elra_unpaid_leave", "elra_paid_leave_six_months", "elra_unfair_termination_six_months"):
         i = keys.index(_k)
         hit = i in [j for j, _ in top(f"query: {texts[i]}")]
         self_checks.append({"key": _k, "row": i, "self_retrieves": bool(hit)})

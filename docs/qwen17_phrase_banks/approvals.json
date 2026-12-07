@@ -23,5 +23,29 @@
    "sha256": "44795fab91a4a4a02608b1bd7546b86d842309188c90d3a602e46b0b08a66ba1",
    "note": "banks a+b (AN02, AN03, AN11, H03, H07, TN04) approved by the advisor after the revision of ea67186 (AN11 abstain-or-specific, S2 closing line, contrastive twins, TN04 route rows). The founder's naturalness read is AWAITED (R50), at the end of the campaign."
   }
+ },
+ "step3_answer_rules_c.json": {
+  "advisor": {
+   "by": "advisor",
+   "date": "2026-12-07",
+   "sha256": "684832d1e5bc644e245044f1603530c251b29d2ded86c4af8f38149a5846f76b",
+   "note": "banks c (AN05, AN06, AN07, AN10) approved by the advisor 2026-12-07 CONDITIONAL on eight fixes, all applied before this record: (1) AN08 medicines lead Hapana + validator check; (2) EFD held (statements voided, REAPPROVAL_PENDING to 2026-12-14); (3) RT06 night-overtime item removed; (4) AN10 presumptive item re-pointed; (5) TN01 WCF-who-pays re-pointed; (6) CV09 'adhabu' low-confidence other; (7) CV12 bank removed (the bridge emits no media placeholder); (8) acronym casing fixed at its root (the authoring helper) and refused by the validator. The founder's naturalness read is AWAITED (R50)."
+  }
+ },
+ "step3_answer_rules_d.json": {
+  "advisor": {
+   "by": "advisor",
+   "date": "2026-12-07",
+   "sha256": "fa4b2428a4f491ebae4e27a7991888cc013638e53d7674fbf3a752a93e100574",
+   "note": "banks d (CV05, CV06, CV08, CV09, CV11, TN03, RT06, RT07, U11) approved by the advisor 2026-12-07 CONDITIONAL on eight fixes, all applied before this record: (1) AN08 medicines lead Hapana + validator check; (2) EFD held (statements voided, REAPPROVAL_PENDING to 2026-12-14); (3) RT06 night-overtime item removed; (4) AN10 presumptive item re-pointed; (5) TN01 WCF-who-pays re-pointed; (6) CV09 'adhabu' low-confidence other; (7) CV12 bank removed (the bridge emits no media placeholder); (8) acronym casing fixed at its root (the authoring helper) and refused by the validator. The founder's naturalness read is AWAITED (R50)."
+  }
+ },
+ "step3_answer_rules_e.json": {
+  "advisor": {
+   "by": "advisor",
+   "date": "2026-12-07",
+   "sha256": "2e1eae7ae1333d528d523f068894696b67e3b427ffb87f48955cbc2cec825bd8",
+   "note": "banks e (AN08, AN09, H04, H05, TN01, TN02, TN05) approved by the advisor 2026-12-07 CONDITIONAL on eight fixes, all applied before this record: (1) AN08 medicines lead Hapana + validator check; (2) EFD held (statements voided, REAPPROVAL_PENDING to 2026-12-14); (3) RT06 night-overtime item removed; (4) AN10 presumptive item re-pointed; (5) TN01 WCF-who-pays re-pointed; (6) CV09 'adhabu' low-confidence other; (7) CV12 bank removed (the bridge emits no media placeholder); (8) acronym casing fixed at its root (the authoring helper) and refused by the validator. The founder's naturalness read is AWAITED (R50)."
+  }
  }
 }

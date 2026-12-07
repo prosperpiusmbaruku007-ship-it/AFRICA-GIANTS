@@ -1,3 +1,23 @@
+# Statement status of the 240 served facts (2026-12-07, later: after the ELRA facts and batch 09; RECOUNTED from approvals.json)
+
+**LATEST COUNT (code over the 240 served keys, not subtraction):** approved **182 / 240** (182 / 236 excluding the 4 never-statements); drafted-awaiting review **15** (batch 09: 13; plus the two EFD statements whose approvals were VOIDED today); not drafted **43**.
+Why 240 and 182: seven ELRA locked facts were added (233 -> 240, each with a served row); the founder-approved EFD statements `efd_not_every_business` and `efd_threshold_tzs_11m` were VOIDED (advisor, R28: TRA's own guidance says 11M, the Act and GN 101 of 2016 say no figure, the exclusion notice is not located; dated hold to 2026-12-14).
+
+| not drafted, by reason | n |
+|---|---|
+| never a statement | 4 |
+| hedge or engine | 9 |
+| citation fact | 3 |
+| blocked, source missing | 13 (OSH Act 3, Local Government Finance Act 6, IP sources 4) |
+| blocked, fix or discrepancy | 6 + 5 = **11** (the 6 VAT-deferment / fact-fix items, plus BRELA: `beneficial_owner_information_penalty_maximum` (BRELA FAQ 5M-10M vs Companies Act 100,000-1,000,000 for register failures), `minimum_shareholders` (the 'public company needs 7' limb is not in Cap.212 R.E.2023), `name_similarity_threshold` (Companies Rules 2006 not cached), `registration_certificate_processing_time_new` ('1 days') and `compliance_license_processing_time_old` ('28 days'): no source) |
+| BRELA re-read | 0 left (6 drafted in batch 09, 5 moved to blocked above) |
+| doable now | 3 (`business_licence_expiry_30_june`, `presumptive_excluded_services`, `zanzibar_individual_income_tax_same_bands`) |
+| **total** | **43** |
+
+---
+
+(Earlier count, after batch 08, kept for provenance:)
+
 # Statement status of the 233 served facts (2026-12-07, after batch 08; RECOUNTED from approvals.json)
 
 Derived by `statement_rows.approved_statements()` against `answer_statements.ROW` plus the BATCH tables; the classification of the 49 remaining facts is a reading of each fact's own provenance and is recorded so that nothing is silently left out.

@@ -153,18 +153,6 @@
    "number": 37,
    "text_sha256": "647154aa66ec4819c101e222df819a44e547c511e17958be6320416d71032359"
   },
-  "efd_threshold_tzs_11m": {
-   "by": "founder",
-   "date": "2026-12-06",
-   "number": 38,
-   "text_sha256": "f626c81494f01db6c5cbbc95c338873533375bd23ea4c2670cc2caeef81e5202"
-  },
-  "efd_not_every_business": {
-   "by": "founder",
-   "date": "2026-12-06",
-   "number": 39,
-   "text_sha256": "73d8cf26153ea7c28a7c720db2360713d6735d5eb95858146c0af0468a15d5d7"
-  },
   "efd_receipt_per_transaction_no_minimum": {
    "by": "founder",
    "date": "2026-12-06",

@@ -50,9 +50,13 @@ REPLIES = {"s3", "who_reads"}
 _WH = re.compile(r"\b(?:nini|lini|gani|\w*ngapi|vipi|wapi|nani|kiasi|ipi|zipi|yapi|upi|lipi|kipi|when|what|how|which|who|where|much|many|why|kwanini|mangapi|\w+je|\bau\b|orodha|ngazi|tofauti)\b", re.I)
 _POLAR_EN = re.compile(r"^(can|do|does|is|are|will|should|must)\b", re.I)
 _PLACEHOLDER = re.compile(r"<[^>]+>")
+# Advisor, 2026-12-07 (item 1): an EXEMPT statement ("zimesamehewa", "hazitozwi") can never carry a "Ndiyo." lead on a "do I charge / pay" question: the lead must match what the fact says.
+_EXEMPT_STATEMENT = re.compile(r"zimesamehewa|imesamehewa|kimesamehewa|zimesamehewa|hazitozwi|haitozwi|hautozwi|hawatozwi|hazitozwa|haitozwa", re.I)
+_CHARGE_QUESTION = re.compile(r"\b(?:natoza|nitoze|nitozwe|ninatoza|toza|kutoza|inatozwa|zinatozwa|hutozwa|tozwa|nalipa|nilipe|ninalipa|nitalipa|inalipiwa|zinalipiwa|ananitoza|wanatoza)\b", re.I)
+_ACRONYM_CASING = re.compile(r"\b[a-z][A-Z]{2,}\b")      # "sDL", "wCF": the builder drops such a row (check_row); catch it at authoring (2026-12-07: 40 rows came from a bad authoring helper, not from a noise variant)
 # A fact whose approved statement was REWRITTEN and awaits the founder's re-approval. An item that depends on it (as its fact or its twin's) is DORMANT: it builds no rows (a base row without its twin would teach "Sina taarifa" with no
 # counter-example) and is not a validation error; it revives by itself when the approval is recorded. R35: a hold without an expiry lapses, so each entry carries one and tests/test_step3_banks.py FAILS once it has passed.
-REAPPROVAL_PENDING = {}      # EMPTY since 2026-12-07: royalties_wht_rate was re-approved the same day (FA2026 s.27(c)(i)(aa)); its dormant bank items revived with no edit to the approved bank file. Add {key: iso expiry} here only while a statement awaits re-approval.
+REAPPROVAL_PENDING = {"efd_not_every_business": "2026-12-14", "efd_threshold_tzs_11m": "2026-12-14"}      # 2026-12-07 (advisor, R28): TRA guidance says 11M, the Act and GN 101 of 2016 say no figure, the exclusion notice is unlocated: both approvals voided until settled. Add {key: iso expiry} only while a statement awaits (re-)approval.
 FRAME_ROUTE = {"topic": "other", "ask": "other", "st": True}      # the same frame the AB banks use (docs/qwen17_phrase_banks/step2a_scope_about.json)
 
 
@@ -157,6 +161,8 @@ def validate(data, statements, texts, kenyan=None, copies=None, allrows=None):
                 bad.append(tag + ("yes/no question without a lead",))
             if _PLACEHOLDER.search(t):
                 bad.append(tag + ("a placeholder in a question",))
+            if _ACRONYM_CASING.search(t):
+                bad.append(tag + ("an acronym with a lower-case first letter (the builder would drop the row)",))
             if mode == "understand":
                 if not it.get("topic") or not it.get("ask"):
                     bad.append(tag + ("an understand item needs `topic` and `ask`",))
@@ -194,6 +200,8 @@ def validate(data, statements, texts, kenyan=None, copies=None, allrows=None):
             if key not in statements:
                 bad.append(tag + ("fact %r has no current approved statement" % key,))
                 continue
+            if str(it.get("lead") or "").startswith("Ndiyo") and _CHARGE_QUESTION.search(t) and _EXEMPT_STATEMENT.search(statements[key]):
+                bad.append(tag + ("an exempt statement cannot carry a 'Ndiyo.' lead on a charge/pay question (the statement says it is NOT charged)",))
             if mode in ("answer", "usd", "partial", "s4") and copies and copies(t, statements[key]):
                 bad.append(tag + ("the question copies the answer: " + copies(t, statements[key]),))
             needs_lack = mode in ("abstain", "s2b") or mode == "partial"

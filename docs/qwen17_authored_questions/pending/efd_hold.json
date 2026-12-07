@@ -1,0 +1,106 @@
+{
+ "_what": "PARKED 2026-12-07 (advisor, R28): the approved statements of efd_threshold_tzs_11m and efd_not_every_business say 'regardless of turnover', while TRA's own current guidance says a person with turnover of TZS 11,000,000 or more must issue fiscal receipts and below that issues manual receipts; the Act (s.44) and the General Regulations 2016 (GN 101) contain no turnover figure and the Commissioner General's exclusion notice has not been located. Both approvals are VOIDED until settled; these questions return with the re-approved text (REAPPROVAL_PENDING expiry 2026-12-14, R35).",
+ "from_files": {
+  "batch_01c": {
+   "efd_threshold_tzs_11m": [
+    {
+     "q": "Je, kuna kiwango cha chini cha mauzo ambacho biashara huanza kutumia mashine ya EFD?",
+     "reg": "formal",
+     "ask": "T",
+     "lead": "Hapana."
+    },
+    {
+     "q": "biashara ndogo inaanza kutumia EFD mauzo yakifika kiasi gani kwa mwaka?",
+     "reg": "everyday",
+     "ask": "T"
+    },
+    {
+     "q": "mauzo yangu ya mwaka ni madogo, bado natakiwa kuwa na mashine ya EFD?",
+     "reg": "business",
+     "ask": "T",
+     "lead": "Ndiyo."
+    },
+    {
+     "q": "duka dogo la kijijini linahitaji mashine ya risiti hata mauzo yakiwa kidogo?",
+     "reg": "rural",
+     "ask": "T",
+     "lead": "Ndiyo."
+    },
+    {
+     "q": "kizingit cha mauzo kwa EFD ni kipi",
+     "reg": "typo",
+     "ask": "T"
+    },
+    {
+     "q": "EFD kizingiti cha mauzo",
+     "reg": "fragment",
+     "ask": "T"
+    }
+   ],
+   "efd_not_every_business": [
+    {
+     "q": "Ni biashara zipi zinatakiwa kutumia mashine ya EFD, na zipi zimesamehewa?",
+     "reg": "formal",
+     "ask": "T"
+    },
+    {
+     "q": "kila biashara lazima iwe na mashine ya EFD?",
+     "reg": "everyday",
+     "ask": "T",
+     "lead": "Ndiyo."
+    },
+    {
+     "q": "sina namba ya VAT, bado nahitaji mashine ya EFD kwenye biashara yangu?",
+     "reg": "business",
+     "ask": "T",
+     "lead": "Ndiyo."
+    },
+    {
+     "q": "mimi niko mtaani nauza vitu vidogo, natakiwa kuwa na mashine ya risiti?",
+     "reg": "rural",
+     "ask": "T",
+     "lead": "Ndiyo."
+    },
+    {
+     "q": "biashara gan hazihitaji efd",
+     "reg": "typo",
+     "ask": "T"
+    },
+    {
+     "q": "msamaha wa EFD",
+     "reg": "fragment",
+     "ask": "T"
+    }
+   ]
+  },
+  "batch_01e": {
+   "efd_threshold_tzs_11m": [
+    {
+     "q": "mkuu, EFD inaanza kunihusu mauzo yakifika kiasi gani?",
+     "reg": "mtaani",
+     "ask": "T"
+    },
+    {
+     "q": "kuna minimum turnover ya kuanza kutumia EFD?",
+     "reg": "mix",
+     "ask": "T",
+     "lead": "Hapana."
+    }
+   ],
+   "efd_not_every_business": [
+    {
+     "q": "oya mwanangu, hata kama sijasajiliwa VAT nahitaji EFD?",
+     "reg": "mtaani",
+     "ask": "T",
+     "lead": "Ndiyo."
+    },
+    {
+     "q": "sina VAT number, bado ni lazima kuwa na EFD machine?",
+     "reg": "mix",
+     "ask": "T",
+     "lead": "Ndiyo."
+    }
+   ]
+  }
+ }
+}

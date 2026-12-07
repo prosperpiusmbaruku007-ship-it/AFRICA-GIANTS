@@ -3908,5 +3908,96 @@
     "effective_date": "unknown",
     "verified_date": "2026-12-07",
     "verified_as_at": "2026-12-07"
+  },
+  "elra_application_scope": {
+    "fact": "The Employment and Labour Relations Act applies to all employees in Mainland Tanzania, including those in the public service of the Government of Tanzania, but NOT to members, temporary or permanent, of the Tanzania Peoples Defence Forces, the Police Force, the Prisons Service, the National Service, the Fire and Rescue Force or the Immigration Services Department; the Minister may, by Gazette notice, determine categories of employees in those services to whom the Act may apply; the core-rights provisions on child labour, forced labour and discrimination in the workplace still apply to those forces and services.",
+    "correct_value": "The Employment and Labour Relations Act applies to all employees in Mainland Tanzania, including those in the public service of the Government of Tanzania, but NOT to members, temporary or permanent, of the Tanzania Peoples Defence Forces, the Police Force, the Prisons Service, the National Service, the Fire and Rescue Force or the Immigration Services Department; the Minister may, by Gazette notice, determine categories of employees in those services to whom the Act may apply; the core-rights provisions on child labour, forced labour and discrimination in the workplace still apply to those forces and services.",
+    "wrong_patterns": [
+      "elra[^.!?]{0,60}haiwahusu\\s+watumishi\\s+wa\\s+umma"
+    ],
+    "primary_source": "Employment and Labour Relations Act, Cap.366, TanzLII consolidated version of 14 March 2025 (includes the Labour Laws (Amendments) Act 2025, Act 4 of 2025). Edition asserted: data/source_documents/elra/ELRA_Cap366_2025-03-14.pdf, sha256 893c398c...; s.2 Application (read in full; amended by Acts 8 of 2021 s.17 and 9 of 2021 s.22). Section numbers are the TanzLII consolidation's and live in metadata only (R44).",
+    "verified_by": "R28 2026-12-07 (advisor / founder instruction): the full Act (sections 1 to 105) was read from the founder's TanzLII print with the edition asserted (check_source_editions.assert_edition); s.2(1)-(3) read verbatim. Served row NEW in the held regen package (R48); rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "elra_night_work": {
+    "fact": "Night work: 'night' means the hours after twenty hours and before six hours (after 20:00 and before 06:00). An employer shall pay an employee at least 5% of the employee's basic wage for each hour worked at night, and where the hours are overtime hours the 5% is calculated on the employee's overtime rate. An employer may not require or permit at night: pregnant employees (two months before the expected date of confinement, or earlier if a medical certificate says she is unfit), mothers (for two months after the birth, with conditions on a medical certificate), children under 18, or an employee medically certified as unfit for night work; an employee who becomes certified as unfit must be transferred unless impracticable.",
+    "correct_value": "Night work: 'night' means the hours after twenty hours and before six hours (after 20:00 and before 06:00). An employer shall pay an employee at least 5% of the employee's basic wage for each hour worked at night, and where the hours are overtime hours the 5% is calculated on the employee's overtime rate. An employer may not require or permit at night: pregnant employees (two months before the expected date of confinement, or earlier if a medical certificate says she is unfit), mothers (for two months after the birth, with conditions on a medical certificate), children under 18, or an employee medically certified as unfit for night work; an employee who becomes certified as unfit must be transferred unless impracticable.",
+    "wrong_patterns": [
+      "usiku[^.!?]{0,60}asilimia\\s+(?:10|15|20|25|50)\\b"
+    ],
+    "primary_source": "Employment and Labour Relations Act, Cap.366, TanzLII consolidated version of 14 March 2025 (includes the Labour Laws (Amendments) Act 2025, Act 4 of 2025). Edition asserted: data/source_documents/elra/ELRA_Cap366_2025-03-14.pdf, sha256 893c398c...; s.21 Night work (read in full). Section numbers are the TanzLII consolidation's and live in metadata only (R44).",
+    "verified_by": "R28 2026-12-07 (advisor / founder instruction): the full Act (sections 1 to 105) was read from the founder's TanzLII print with the edition asserted (check_source_editions.assert_edition); s.21(1)-(5) read verbatim. Served row NEW in the held regen package (R48); rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "elra_sick_leave": {
+    "fact": "An employee is entitled to sick leave of at least 126 days in any leave cycle (for leave other than annual leave the cycle is 36 months of consecutive employment): the first 63 days at full wages and the second 63 days at half wages. An employer need not pay sick leave where the employee fails to produce a medical certificate or is entitled to paid sick leave under any law, fund or collective agreement.",
+    "correct_value": "An employee is entitled to sick leave of at least 126 days in any leave cycle (for leave other than annual leave the cycle is 36 months of consecutive employment): the first 63 days at full wages and the second 63 days at half wages. An employer need not pay sick leave where the employee fails to produce a medical certificate or is entitled to paid sick leave under any law, fund or collective agreement.",
+    "wrong_patterns": [
+      "likizo\\s+ya\\s+ugonjwa[^.!?]{0,60}siku\\s+(?:90|120|180)\\b"
+    ],
+    "primary_source": "Employment and Labour Relations Act, Cap.366, TanzLII consolidated version of 14 March 2025 (includes the Labour Laws (Amendments) Act 2025, Act 4 of 2025). Edition asserted: data/source_documents/elra/ELRA_Cap366_2025-03-14.pdf, sha256 893c398c...; s.33 Sick leave and s.31(1)(b) leave cycle (both read in full). Section numbers are the TanzLII consolidation's and live in metadata only (R44).",
+    "verified_by": "R28 2026-12-07 (advisor / founder instruction): the full Act (sections 1 to 105) was read from the founder's TanzLII print with the edition asserted (check_source_editions.assert_edition); s.33(1)-(4) and the definition of 'leave cycle' read verbatim. Served row NEW in the held regen package (R48); rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "elra_other_paid_leave": {
+    "fact": "In any leave cycle an employee is entitled to at least 4 days paid leave (in total, however many events occur) for the sickness or death of the employee's child, or the death of the employee's spouse, parent, grandparent, grandchild or sibling; before paying, the employer may require reasonable proof of the event; further days may be authorised by the employer but without pay.",
+    "correct_value": "In any leave cycle an employee is entitled to at least 4 days paid leave (in total, however many events occur) for the sickness or death of the employee's child, or the death of the employee's spouse, parent, grandparent, grandchild or sibling; before paying, the employer may require reasonable proof of the event; further days may be authorised by the employer but without pay.",
+    "wrong_patterns": [
+      "siku\\s+(?:2|3|5|7)\\s+(?:za\\s+)?(?:likizo\\s+)?(?:ya\\s+)?msiba"
+    ],
+    "primary_source": "Employment and Labour Relations Act, Cap.366, TanzLII consolidated version of 14 March 2025 (includes the Labour Laws (Amendments) Act 2025, Act 4 of 2025). Edition asserted: data/source_documents/elra/ELRA_Cap366_2025-03-14.pdf, sha256 893c398c...; s.35(1)(b) and (2)-(3) (read in full). Section numbers are the TanzLII consolidation's and live in metadata only (R44).",
+    "verified_by": "R28 2026-12-07 (advisor / founder instruction): the full Act (sections 1 to 105) was read from the founder's TanzLII print with the edition asserted (check_source_editions.assert_edition); s.35 read verbatim (paternity leave in paragraph (a) is already the locked fact paternity_leave_days). Served row NEW in the held regen package (R48); rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "elra_unpaid_leave": {
+    "fact": "An employer may, upon written application and on such conditions as may be specified in the regulations, grant an employee unpaid leave for a period not exceeding thirty days; the duration may be extended by agreement between employee and employer. (Section added by the Labour Laws (Amendments) Act 2025, Act 4 of 2025.)",
+    "correct_value": "An employer may, upon written application and on such conditions as may be specified in the regulations, grant an employee unpaid leave for a period not exceeding thirty days; the duration may be extended by agreement between employee and employer. (Section added by the Labour Laws (Amendments) Act 2025, Act 4 of 2025.)",
+    "wrong_patterns": [
+      "likizo\\s+bila\\s+malipo[^.!?]{0,40}siku\\s+(?:60|90)\\b"
+    ],
+    "primary_source": "Employment and Labour Relations Act, Cap.366, TanzLII consolidated version of 14 March 2025 (includes the Labour Laws (Amendments) Act 2025, Act 4 of 2025). Edition asserted: data/source_documents/elra/ELRA_Cap366_2025-03-14.pdf, sha256 893c398c...; s.35A Unpaid leave (added by s.10 of Act 4 of 2025). Section numbers are the TanzLII consolidation's and live in metadata only (R44).",
+    "verified_by": "R28 2026-12-07 (advisor / founder instruction): the full Act (sections 1 to 105) was read from the founder's TanzLII print with the edition asserted (check_source_editions.assert_edition); s.35A(1)-(2) read verbatim. Served row NEW in the held regen package (R48); rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "elra_paid_leave_six_months": {
+    "fact": "An employee with less than six months' service is not entitled to paid leave under Part III Sub-Part D, except that an employee employed on a seasonal basis is entitled to paid leave, and an employee with less than six months' service who has worked more than once in a year for the same employer is entitled where the total period worked for that employer exceeds six months in that year.",
+    "correct_value": "An employee with less than six months' service is not entitled to paid leave under Part III Sub-Part D, except that an employee employed on a seasonal basis is entitled to paid leave, and an employee with less than six months' service who has worked more than once in a year for the same employer is entitled where the total period worked for that employer exceeds six months in that year.",
+    "wrong_patterns": [
+      "huduma\\s+ya\\s+chini\\s+ya\\s+miezi\\s+3[^.!?]{0,40}likizo"
+    ],
+    "primary_source": "Employment and Labour Relations Act, Cap.366, TanzLII consolidated version of 14 March 2025 (includes the Labour Laws (Amendments) Act 2025, Act 4 of 2025). Edition asserted: data/source_documents/elra/ELRA_Cap366_2025-03-14.pdf, sha256 893c398c...; s.30 Application of this Sub-Part (read in full). Section numbers are the TanzLII consolidation's and live in metadata only (R44).",
+    "verified_by": "R28 2026-12-07 (advisor / founder instruction): the full Act (sections 1 to 105) was read from the founder's TanzLII print with the edition asserted (check_source_editions.assert_edition); s.30(1)-(2) read verbatim. Served row NEW in the held regen package (R48); rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "elra_unfair_termination_six_months": {
+    "fact": "The unfair-termination Sub-Part does not apply to an employee with less than 6 months' employment with the same employer, whether under one or more contracts.",
+    "correct_value": "The unfair-termination Sub-Part does not apply to an employee with less than 6 months' employment with the same employer, whether under one or more contracts.",
+    "wrong_patterns": [
+      "chini\\s+ya\\s+miezi\\s+12[^.!?]{0,60}kuachishwa\\s+(?:kazi\\s+)?isivyo\\s+haki"
+    ],
+    "primary_source": "Employment and Labour Relations Act, Cap.366, TanzLII consolidated version of 14 March 2025 (includes the Labour Laws (Amendments) Act 2025, Act 4 of 2025). Edition asserted: data/source_documents/elra/ELRA_Cap366_2025-03-14.pdf, sha256 893c398c...; s.36 Application of this Sub-Part (read in full). Section numbers are the TanzLII consolidation's and live in metadata only (R44).",
+    "verified_by": "R28 2026-12-07 (advisor / founder instruction): the full Act (sections 1 to 105) was read from the founder's TanzLII print with the edition asserted (check_source_editions.assert_edition); s.36 read verbatim. Served row NEW in the held regen package (R48); rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
   }
 }

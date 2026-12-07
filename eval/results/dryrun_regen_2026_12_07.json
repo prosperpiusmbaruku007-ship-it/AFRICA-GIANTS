@@ -2,11 +2,11 @@
   "_what": "Local offline dry-run of the HELD R15 regen package refreshed 2026-12-07 (224 -> 233): in-place revisions, the Zanzibar row, eight scope-fact rows, two renames and the royalties correction, before Kaggle.",
   "_model": "intfloat/multilingual-e5-base",
   "_offline": "HF_HUB_OFFLINE=1; weights already cached locally. The regen header's 'weights do not download locally' is true of DOWNLOADING, not of loading.",
-  "prospective_row_count": 233,
+  "prospective_row_count": 240,
   "deployed_row_count": 224,
   "⚠️_rag_fact_count_must_be_bumped": {
     "from": 224,
-    "to": 233,
+    "to": 240,
     "where": "kaggle/chike_config.json rag_fact_count",
     "⛔_WHEN": "IN THE SAME COMMIT AS THE FETCHED .npy/.json ARTIFACTS, NEVER BEFORE. modal_app.py asserts this count against the loaded index and REFUSES TO SERVE on a mismatch (verified live 2026-08-24: HTTP 500). The config is fetched from GitHub at runtime, so bumping it while production still holds the old index takes production DOWN."
   },
@@ -225,6 +225,118 @@
       "matches": 1,
       "rows": [
         97
+      ]
+    },
+    {
+      "guard": "ELRA scope",
+      "anchor": "Zimamoto na Uokoaji",
+      "matches": 1,
+      "rows": [
+        233
+      ]
+    },
+    {
+      "guard": "ELRA scope (police)",
+      "anchor": "Zimamoto na Uokoaji",
+      "matches": 1,
+      "rows": [
+        233
+      ]
+    },
+    {
+      "guard": "Night work pay",
+      "anchor": "baada ya saa 20:00",
+      "matches": 1,
+      "rows": [
+        234
+      ]
+    },
+    {
+      "guard": "Night work (second)",
+      "anchor": "baada ya saa 20:00",
+      "matches": 1,
+      "rows": [
+        234
+      ]
+    },
+    {
+      "guard": "Sick leave",
+      "anchor": "siku 126",
+      "matches": 1,
+      "rows": [
+        235
+      ]
+    },
+    {
+      "guard": "Sick leave (second)",
+      "anchor": "siku 126",
+      "matches": 1,
+      "rows": [
+        235
+      ]
+    },
+    {
+      "guard": "Bereavement leave",
+      "anchor": "kaka au dada",
+      "matches": 1,
+      "rows": [
+        236
+      ]
+    },
+    {
+      "guard": "Bereavement (second)",
+      "anchor": "kaka au dada",
+      "matches": 1,
+      "rows": [
+        236
+      ]
+    },
+    {
+      "guard": "Unpaid leave",
+      "anchor": "makubaliano ya pande mbili",
+      "matches": 1,
+      "rows": [
+        237
+      ]
+    },
+    {
+      "guard": "Unpaid leave (second)",
+      "anchor": "makubaliano ya pande mbili",
+      "matches": 1,
+      "rows": [
+        237
+      ]
+    },
+    {
+      "guard": "Six months paid leave",
+      "anchor": "mfanyakazi wa msimu",
+      "matches": 1,
+      "rows": [
+        238
+      ]
+    },
+    {
+      "guard": "Six months (second)",
+      "anchor": "mfanyakazi wa msimu",
+      "matches": 1,
+      "rows": [
+        238
+      ]
+    },
+    {
+      "guard": "Unfair termination six months",
+      "anchor": "Ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu",
+      "matches": 1,
+      "rows": [
+        239
+      ]
+    },
+    {
+      "guard": "Unfair termination (second)",
+      "anchor": "Ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu",
+      "matches": 1,
+      "rows": [
+        239
       ]
     }
   ],
@@ -630,6 +742,188 @@
         "business name maintenance fee: The BRELA annual business-name maintenance/operating fee ('ada ya uendeshaji', ",
         "Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhuisha (renewal) TZS 30,000; mfu"
       ]
+    },
+    {
+      "name": "ELRA scope",
+      "anchor": "Zimamoto na Uokoaji",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "ELRA inamhusu nani? Sheria ya Ajira na Mahusiano Kazini inawahusu wafanyakazi wote wa Tanzania Bara, wakiwemo ",
+        "Maelezo ya maandishi ya ajira: mkataba wenye yote hayo unatosha, hakuna hati nyingine. Mwajiri ayahifadhi miak",
+        "Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi y"
+      ]
+    },
+    {
+      "name": "ELRA scope (police)",
+      "anchor": "Zimamoto na Uokoaji",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "ELRA inamhusu nani? Sheria ya Ajira na Mahusiano Kazini inawahusu wafanyakazi wote wa Tanzania Bara, wakiwemo ",
+        "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari ",
+        "Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi y"
+      ]
+    },
+    {
+      "name": "Night work pay",
+      "anchor": "baada ya saa 20:00",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Kazi ya usiku na malipo yake: usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00. Mwajiri analipa angalau asi",
+        "Kwa wafanyakazi 12 wenye mshahara TZS 600,000 kila mmoja, NSSF jumla ni TZS 1,440,000 (SI TZS 120,000 — hiyo n",
+        "Overtime (saa za ziada) inalipwa kiasi gani? Angalau mara 1.5 ya mshahara wa msingi. Overtime ni kwa makubalia"
+      ]
+    },
+    {
+      "name": "Night work (second)",
+      "anchor": "baada ya saa 20:00",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Kazi ya usiku na malipo yake: usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00. Mwajiri analipa angalau asi",
+        "Mkataba wa ajira: mwajiri lazima ampe mfanyakazi maelezo ya maandishi anapoanza kazi — jina, umri, anwani, jin",
+        "Saa za kazi kisheria ni ngapi? Kawaida siku 6 kwa wiki, saa 45 kwa wiki, saa 9 kwa siku. Mwajiri hawezi kumlaz"
+      ]
+    },
+    {
+      "name": "Sick leave",
+      "anchor": "siku 126",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo ya ugonjwa: mfanyakazi ana haki ya angalau siku 126 katika mzunguko wa miezi 36; siku 63 za kwanza anal",
+        "Likizo ya uzazi ni siku ngapi? Siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja; siku 84",
+        "Likizo yenye malipo ya siku 4 kwa jumla katika mzunguko wa miezi 36, kwa ugonjwa au kifo cha mtoto wa mfanyaka"
+      ]
+    },
+    {
+      "name": "Sick leave (second)",
+      "anchor": "siku 126",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo ya ugonjwa: mfanyakazi ana haki ya angalau siku 126 katika mzunguko wa miezi 36; siku 63 za kwanza anal",
+        "Likizo ya mwaka ni siku ngapi? Angalau siku 28 mfululizo kwa kila mzunguko wa likizo (sikukuu zilizo ndani zin",
+        "Malipo ya kuachishwa kazi (severance pay): mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata an"
+      ]
+    },
+    {
+      "name": "Bereavement leave",
+      "anchor": "kaka au dada",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo yenye malipo ya siku 4 kwa jumla katika mzunguko wa miezi 36, kwa ugonjwa au kifo cha mtoto wa mfanyaka",
+        "Likizo ya baba (paternity leave): siku 3 zenye malipo ukichukua ndani ya siku 7 tangu mtoto azaliwe; siku 7 ik",
+        "Likizo ya uzazi ni siku ngapi? Siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja; siku 84"
+      ]
+    },
+    {
+      "name": "Bereavement (second)",
+      "anchor": "kaka au dada",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo yenye malipo ya siku 4 kwa jumla katika mzunguko wa miezi 36, kwa ugonjwa au kifo cha mtoto wa mfanyaka",
+        "Likizo ya baba (paternity leave): siku 3 zenye malipo ukichukua ndani ya siku 7 tangu mtoto azaliwe; siku 7 ik",
+        "Likizo ya uzazi ni siku ngapi? Siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja; siku 84"
+      ]
+    },
+    {
+      "name": "Unpaid leave",
+      "anchor": "makubaliano ya pande mbili",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo bila malipo: baada ya ombi la maandishi na kwa masharti ya kanuni, mwajiri anaweza kumpa mfanyakazi lik",
+        "Likizo ya uzazi ni siku ngapi? Siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja; siku 84",
+        "Likizo ya mwaka ni siku ngapi? Angalau siku 28 mfululizo kwa kila mzunguko wa likizo (sikukuu zilizo ndani zin"
+      ]
+    },
+    {
+      "name": "Unpaid leave (second)",
+      "anchor": "makubaliano ya pande mbili",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo bila malipo: baada ya ombi la maandishi na kwa masharti ya kanuni, mwajiri anaweza kumpa mfanyakazi lik",
+        "Likizo yenye malipo naipata baada ya muda gani kazini? Kwa huduma ya chini ya miezi 6 kwa mwajiri hakuna haki ",
+        "Likizo ya ugonjwa: mfanyakazi ana haki ya angalau siku 126 katika mzunguko wa miezi 36; siku 63 za kwanza anal"
+      ]
+    },
+    {
+      "name": "Six months paid leave",
+      "anchor": "mfanyakazi wa msimu",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo yenye malipo naipata baada ya muda gani kazini? Kwa huduma ya chini ya miezi 6 kwa mwajiri hakuna haki ",
+        "Malipo ya kuachishwa kazi (severance pay): mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata an",
+        "Likizo ya uzazi mtoto akizaliwa kabla ya wakati: mfanyakazi ana likizo yenye malipo kuanzia tarehe ya kujifung"
+      ]
+    },
+    {
+      "name": "Six months (second)",
+      "anchor": "mfanyakazi wa msimu",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo yenye malipo naipata baada ya muda gani kazini? Kwa huduma ya chini ya miezi 6 kwa mwajiri hakuna haki ",
+        "Likizo ya mwaka ni siku ngapi? Angalau siku 28 mfululizo kwa kila mzunguko wa likizo (sikukuu zilizo ndani zin",
+        "Malipo ya kuachishwa kazi (severance pay): mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata an"
+      ]
+    },
+    {
+      "name": "Unfair termination six months",
+      "anchor": "Ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi y",
+        "compliance license processing time old: 28 days",
+        "employer notification deadline before retirement: 6 months"
+      ]
+    },
+    {
+      "name": "Unfair termination (second)",
+      "anchor": "Ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi y",
+        "Fidia ya kuachishwa kazi isivyo haki: kwa utaratibu usio sahihi, malipo ya miezi 6 hadi 12; kwa sababu isiyo h",
+        "GN 605A ni nini na nani aliitoa? Ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi, 2025, iliyotolewa n"
+      ]
     }
   ],
   "displacement_regressions_caused_by_this_package": [],
@@ -718,6 +1012,41 @@
     {
       "key": "tin_apply_duty_scope",
       "row": 232,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_application_scope",
+      "row": 233,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_night_work",
+      "row": 234,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_sick_leave",
+      "row": 235,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_other_paid_leave",
+      "row": 236,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_unpaid_leave",
+      "row": 237,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_paid_leave_six_months",
+      "row": 238,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_unfair_termination_six_months",
+      "row": 239,
       "self_retrieves": true
     }
   ],

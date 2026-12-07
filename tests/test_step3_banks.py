@@ -415,10 +415,12 @@ def test_every_statement_behind_a_bait_item_is_free_of_the_forbidden_content():
     import build_dataset as B
     for bname, bank in DATA_C["banks"].items():
         for it in bank["items"]:
+            if G3.dormant(it, ST):                       # a held item (EFD, 2026-12-07) builds nothing, so its statement is not shown to the model
+                continue
             st = ST[it["fact"]]
             assert not B._SECTION.search(st), (bname, it["fact"])
             assert not B._AUTH.search(st), (bname, it["fact"])
-    for fact in {it["fact"] for b in DATA_C["banks"].values() for it in b["items"]}:
+    for fact in {it["fact"] for b in DATA_C["banks"].values() for it in b["items"] if not G3.dormant(it, ST)}:
         assert not re.search(r"\bsi\s+(?:TZS\s+|asilimia\s+)?\d|ilikuwa|ilishusha|ilibadilishwa", ST[fact], re.I), fact
 
 
@@ -491,7 +493,7 @@ DATA_E = json.load(open(os.path.join(PB.BANK_DIR, BANK_E), encoding="utf-8"))
 
 def test_banks_d_and_e_have_no_problems_and_cover_exactly_their_rules():
     assert _validate(DATA_D) == [] and _validate(DATA_E) == []
-    assert {b["rule"] for b in DATA_D["banks"].values()} == {"TN03", "CV05", "CV06", "CV08", "CV09", "CV11", "CV12", "RT06", "RT07", "U11"}
+    assert {b["rule"] for b in DATA_D["banks"].values()} == {"TN03", "CV05", "CV06", "CV08", "CV09", "CV11", "RT06", "RT07", "U11"}      # no CV12: the bridge emits no media placeholder today (advisor item 7)
     assert {b["rule"] for b in DATA_E["banks"].values()} == {"AN08", "AN09", "H04", "H05", "TN01", "TN02", "TN05"}
 
 
@@ -526,3 +528,26 @@ def test_every_abstain_in_bank_e_has_a_twin_that_holds_the_missing_fact():
     for bname, bank in DATA_E["banks"].items():
         if bank["mode"] == "abstain":
             assert bank["items"] and all(it.get("twin") for it in bank["items"]), bname
+
+
+def test_an_exempt_statement_cannot_carry_a_ndiyo_lead_on_a_charge_question():
+    exempt = {"t": "Je, nikiuza dawa za hospitali natoza VAT?", "reg": "everyday", "fact": "medicines_vat_exempt", "ask": "O", "lead": "Ndiyo."}
+    assert any("exempt statement" in p[-1] for p in _validate(_bank("answer", exempt, "AN08")))               # the planted defect (advisor item 1) is refused
+    assert _validate(_bank("answer", dict(exempt, lead="Hapana."), "AN08")) == []                           # positive control: the right lead passes
+    assert _validate(_bank("answer", {"t": "Je, mgeni aliyeoa Mtanzania anaruhusiwa kufanya biashara iliyokatazwa?", "reg": "formal", "fact": "gn487a_marriage_no_exemption", "ask": "O", "lead": "Hapana."}, "AN08")) == []
+
+
+def test_an_acronym_with_a_lower_case_first_letter_is_refused_at_authoring():
+    bad = {"t": "oya mkuu, wCF ni asilimia ngapi?", "reg": "mtaani", "fact": "wcf_rate_0_5_percent_confirmed", "ask": "R"}
+    assert any("acronym" in p[-1] for p in _validate(_bank("answer", bad, "AN08")))
+    assert _validate(_bank("answer", dict(bad, t="oya mkuu, WCF ni asilimia ngapi?"), "AN08")) == []
+
+
+def test_the_efd_statements_are_held_with_an_expiry_and_no_bank_row_teaches_them():
+    import datetime
+    for key in ("efd_not_every_business", "efd_threshold_tzs_11m"):
+        assert key in G3.REAPPROVAL_PENDING and key not in ST, key                                              # voided approval AND a dated hold (R35)
+        assert datetime.date.fromisoformat(G3.REAPPROVAL_PENDING[key]) >= datetime.date.today(), "the EFD hold on %s has EXPIRED: settle it (R28) or decide" % key
+    held = [(f, bn, it["t"]) for f in (BANK, BANK_C, BANK_D, BANK_E) for bn, b in json.load(open(os.path.join(PB.BANK_DIR, f), encoding="utf-8"))["banks"].items() for it in b["items"]
+            if G3.dormant(it, ST)]
+    assert held, "the hold must actually hold something (a hold that matches no item is R20's check that cannot fail)"

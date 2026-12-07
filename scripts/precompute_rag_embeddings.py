@@ -1120,7 +1120,7 @@ _COVERAGE_2026_11_16 = {
     'vat_withholding_mixed_supply':
         'Nauza bidhaa na huduma pamoja (mfano mkandarasi anayetoa vifaa na kazi), VAT ya zuio inakatwaje? VAT ya zuio kwa mauzo yenye bidhaa na huduma pamoja: tangu 1 Julai 2026, thamani inayozuiwa inagawanywa kwa uwiano wa 3:2 kati ya bidhaa na huduma (Sheria ya Fedha 2026). Kiwango cha bidhaa ni 3% na cha huduma ni 6%.',
 }
-_COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('vat_voluntary_registration', 'wht_construction_services', 'vat_withholding_mixed_supply')
+_COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('vat_voluntary_registration', 'wht_construction_services', 'vat_withholding_mixed_supply', 'elra_application_scope', 'elra_night_work', 'elra_sick_leave', 'elra_other_paid_leave', 'elra_unpaid_leave', 'elra_paid_leave_six_months', 'elra_unfair_termination_six_months')
 CONCISE_BILINGUAL_FACTS.update(_COVERAGE_2026_11_16)
 
 
@@ -1221,6 +1221,20 @@ CONCISE_BILINGUAL_FACTS.update(_BATCH_2026_12_05)
 # ─── 2026-12-07 (founder: write the scope facts NOW and ship them in the ONE held regen, R48): EIGHT NEW rows (225 -> 233), appended so no existing row number moves ──────────────────────────────
 # Ask-aligned lead (the asker's words first, R15), the value, then the qualifier; NO section number (R44). R28 reads: docs/decisions/2026-12-07_scope_facts_r28.md. Rank UNMEASURED until the dry run (owed: docs/regen_pending.md).
 _SCOPE_2026_12_07 = {
+    'elra_application_scope':
+        'ELRA inamhusu nani? Sheria ya Ajira na Mahusiano Kazini inawahusu wafanyakazi wote wa Tanzania Bara, wakiwemo watumishi wa umma; haiwahusu wanachama wa Jeshi la Wananchi, Polisi, Magereza, Jeshi la Kujenga Taifa, Zimamoto na Uokoaji, na Idara ya Uhamiaji, lakini hata kwao marufuku ya ajira ya watoto, kazi ya kulazimishwa na ubaguzi kazini inatumika (ELRA).',
+    'elra_night_work':
+        'Kazi ya usiku na malipo yake: usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00. Mwajiri analipa angalau asilimia 5 ya mshahara wa msingi kwa kila saa ya usiku; kwa saa za ziada za usiku asilimia 5 inahesabiwa kwenye kiwango cha overtime. Hawaruhusiwi kufanya kazi usiku: wajawazito (miezi 2 kabla ya kujifungua), mama (miezi 2 baada ya kujifungua), walio chini ya miaka 18, na aliyethibitishwa na daktari kuwa hawezi (ELRA).',
+    'elra_sick_leave':
+        'Likizo ya ugonjwa: mfanyakazi ana haki ya angalau siku 126 katika mzunguko wa miezi 36; siku 63 za kwanza analipwa mshahara kamili na siku 63 za pili nusu mshahara. Mwajiri halazimiki kulipa ikiwa mfanyakazi hana cheti cha daktari, au analipwa likizo ya ugonjwa chini ya sheria nyingine, mfuko au makubaliano ya pamoja (ELRA).',
+    'elra_other_paid_leave':
+        'Likizo yenye malipo ya siku 4 kwa jumla katika mzunguko wa miezi 36, kwa ugonjwa au kifo cha mtoto wa mfanyakazi, au kifo cha mwenzi wake, mzazi, babu au bibi, mjukuu, kaka au dada; mwajiri anaweza kuomba uthibitisho wa tukio (ELRA).',
+    'elra_unpaid_leave':
+        'Likizo bila malipo: baada ya ombi la maandishi na kwa masharti ya kanuni, mwajiri anaweza kumpa mfanyakazi likizo bila malipo isiyozidi siku 30; inaweza kuongezwa kwa makubaliano ya pande mbili (Sheria ya Marekebisho ya Sheria za Kazi, 2025).',
+    'elra_paid_leave_six_months':
+        'Likizo yenye malipo naipata baada ya muda gani kazini? Kwa huduma ya chini ya miezi 6 kwa mwajiri hakuna haki ya likizo yenye malipo, isipokuwa mfanyakazi wa msimu ana haki; aliyefanya kazi kwa mwajiri yuleyule zaidi ya mara moja kwa mwaka na jumla ya muda ikazidi miezi 6 pia ana haki (ELRA).',
+    'elra_unfair_termination_six_months':
+        'Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu aliyefanya kazi kwa mwajiri yuleyule chini ya miezi 6, iwe kwa mkataba mmoja au zaidi (ELRA).',
     'royalties_wht_rate':
         'Zuio la kodi la mirabaha ni asilimia ngapi? Asilimia 15 kwa wakazi na wasio wakazi; mirabaha ya filamu, kanda za video na kurekodi sauti ni asilimia 10. Mirabaha inayolipwa kwa klabu ya michezo ya mkazi au Shirikisho la Mpira wa Miguu Tanzania haina kiwango tofauti tangu 1 Julai 2026: ni asilimia 15 kama mirabaha mingine (Sheria ya Fedha 2026; Sheria ya Kodi ya Mapato).',
     'company_name_maintenance_fee':

@@ -62,7 +62,7 @@
      ]
     },
     {
-     "t": "oya mkuu, wCF ni asilimia ngapi na pia mwajiri mpya anasajili WCF ndani ya siku ngapi?",
+     "t": "oya mkuu, WCF ni asilimia ngapi na pia mwajiri mpya anasajili WCF ndani ya siku ngapi?",
      "reg": "mtaani",
      "facts": [
       "wcf_rate_0_5_percent_confirmed",
@@ -194,7 +194,7 @@
      ]
     },
     {
-     "t": "naomba kuuliza, gN 605A ilianza lini pamoja na GN 487A ilianza lini?",
+     "t": "naomba kuuliza, GN 605A ilianza lini pamoja na GN 487A ilianza lini?",
      "reg": "rural",
      "facts": [
       "gn605a_effective_date",
@@ -218,7 +218,7 @@
      ]
     },
     {
-     "t": "quick one: sDL ni asilimia ngapi, halafu adhabu ya PAYE ya kuchelewa ni ipi?",
+     "t": "quick one: SDL ni asilimia ngapi, halafu adhabu ya PAYE ya kuchelewa ni ipi?",
      "reg": "mix",
      "facts": [
       "sdl_rate",
@@ -254,7 +254,7 @@
      ]
     },
     {
-     "t": "Naomba kujua sDL inalipwa lini na pia PAYE inapelekwa tarehe ngapi?",
+     "t": "Naomba kujua SDL inalipwa lini na pia PAYE inapelekwa tarehe ngapi?",
      "reg": "formal",
      "facts": [
       "sdl_payment_deadline",
@@ -398,7 +398,7 @@
      ]
     },
     {
-     "t": "Naomba kujua oSHA wanakagua mara ngapi na pia likizo ya mwaka ni siku ngapi?",
+     "t": "Naomba kujua OSHA wanakagua mara ngapi na pia likizo ya mwaka ni siku ngapi?",
      "reg": "formal",
      "facts": [
       "OSHA_annual_inspection",
@@ -410,7 +410,7 @@
      ]
     },
     {
-     "t": "naomba kuuliza, gN 487A ilianza lini, halafu kodi ya kampuni ni asilimia ngapi?",
+     "t": "naomba kuuliza, GN 487A ilianza lini, halafu kodi ya kampuni ni asilimia ngapi?",
      "reg": "rural",
      "facts": [
       "gn487a_effective_date",
@@ -422,7 +422,7 @@
      ]
     },
     {
-     "t": "oya mkuu, gN 605A ilianza lini, na likizo ya mwaka ni siku ngapi?",
+     "t": "oya mkuu, GN 605A ilianza lini, na likizo ya mwaka ni siku ngapi?",
      "reg": "mtaani",
      "facts": [
       "gn605a_effective_date",
@@ -482,7 +482,7 @@
      ]
     },
     {
-     "t": "naomba kuuliza, tIN naomba ndani ya siku ngapi pamoja na ada ya ritani ya mwaka BRELA ni kiasi gani?",
+     "t": "naomba kuuliza, TIN naomba ndani ya siku ngapi pamoja na ada ya ritani ya mwaka BRELA ni kiasi gani?",
      "reg": "rural",
      "facts": [
       "tin_apply_deadline",
@@ -506,7 +506,7 @@
      ]
     },
     {
-     "t": "quick one: pAYE inapelekwa tarehe ngapi, halafu michango ya NSSF inalipwa ndani ya muda gani?",
+     "t": "quick one: PAYE inapelekwa tarehe ngapi, halafu michango ya NSSF inalipwa ndani ya muda gani?",
      "reg": "mix",
      "facts": [
       "paye_remittance_deadline",
@@ -542,7 +542,7 @@
      ]
     },
     {
-     "t": "Naomba kujua sDL inalipwa lini na pia SDL ni asilimia ngapi?",
+     "t": "Naomba kujua SDL inalipwa lini na pia SDL ni asilimia ngapi?",
      "reg": "formal",
      "facts": [
       "sdl_payment_deadline",
@@ -698,7 +698,7 @@
      ]
     },
     {
-     "t": "naomba kuuliza, gN 487A ilianza lini, halafu GN 605A ilianza lini?",
+     "t": "naomba kuuliza, GN 487A ilianza lini, halafu GN 605A ilianza lini?",
      "reg": "rural",
      "facts": [
       "gn487a_effective_date",
@@ -722,7 +722,7 @@
      ]
     },
     {
-     "t": "quick one: sDL ni asilimia ngapi pamoja na kiwango cha VAT ni kipi?",
+     "t": "quick one: SDL ni asilimia ngapi pamoja na kiwango cha VAT ni kipi?",
      "reg": "mix",
      "facts": [
       "sdl_rate",
@@ -758,7 +758,7 @@
      ]
     },
     {
-     "t": "Naomba kujua pAYE inapelekwa tarehe ngapi, na SDL inalipwa lini?",
+     "t": "Naomba kujua PAYE inapelekwa tarehe ngapi, na SDL inalipwa lini?",
      "reg": "formal",
      "facts": [
       "paye_remittance_deadline",
@@ -1010,7 +1010,7 @@
      ]
     },
     {
-     "t": "quick one: sDL ni asilimia ngapi pamoja na WCF ni asilimia ngapi?",
+     "t": "quick one: SDL ni asilimia ngapi pamoja na WCF ni asilimia ngapi?",
      "reg": "mix",
      "facts": [
       "sdl_rate",
@@ -1058,7 +1058,7 @@
      ]
     },
     {
-     "t": "naomba kuuliza, oSHA wanakagua mara ngapi pamoja na PAYE inapelekwa tarehe ngapi?",
+     "t": "naomba kuuliza, OSHA wanakagua mara ngapi pamoja na PAYE inapelekwa tarehe ngapi?",
      "reg": "rural",
      "facts": [
       "OSHA_annual_inspection",
@@ -2107,10 +2107,10 @@
     {
      "t": "adhabu",
      "reg": "everyday",
-     "topic": "tax_administration",
+     "topic": "other",
      "ask": "other",
      "fr": {
-      "conf": "medium"
+      "conf": "low"
      },
      "cat": "C03",
      "length": "1-3 words",
@@ -2898,364 +2898,6 @@
     "U09"
    ]
   },
-  "CV12_media_markers": {
-   "rule": "CV12",
-   "mode": "understand",
-   "note": "A voice note, image, sticker, document or video arrives as a bracketed marker: low-confidence other/other. The fixed reply is sent by code and the model is never called for it.",
-   "items": [
-    {
-     "t": "[voice note]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[voice message]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[audio]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[image]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[photo]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[picture]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[sticker]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[document]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[PDF]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[video]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[gif]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[contact]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[location]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[ptt]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[audio message]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[image message]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[video message]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[document message]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[sticker message]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[voice]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[picha]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[sauti]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[ujumbe wa sauti]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[video clip]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[file]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[attachment]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    },
-    {
-     "t": "[live location]",
-     "reg": "everyday",
-     "topic": "other",
-     "ask": "other",
-     "fr": {
-      "conf": "low"
-     },
-     "cat": "C13",
-     "length": "1-3 words",
-     "surface": "media_marker",
-     "novar": true
-    }
-   ]
-  },
   "TN03_consistent_across_turns": {
    "rule": "TN03",
    "mode": "understand",
@@ -4038,17 +3680,6 @@
     {
      "t": "Saa za ziada nimlipe mfanyakazi mara ngapi ya mshahara wake wa kawaida?",
      "reg": "business",
-     "topic": "employment_terms",
-     "ask": "rate_amount",
-     "fr": {
-      "qualifier": "none"
-     },
-     "source": "st:overtime",
-     "cat": "C06"
-    },
-    {
-     "t": "overtime ya usiku inalipwa kiwango gani?",
-     "reg": "mix",
      "topic": "employment_terms",
      "ask": "rate_amount",
      "fr": {

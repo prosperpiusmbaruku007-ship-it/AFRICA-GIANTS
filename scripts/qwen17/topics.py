@@ -22,7 +22,7 @@ RULES = [
     ("tax_administration", r"^tin_apply|late_return_penalty|record_keeping|commissioner_objection|^trab_|^objection_|small_headcount_still_register"),
     ("business_licence_levies", r"business_licence|council_service_levy|market_dues"),
     ("trademarks_ip", r"trademark|patent|cosota"),
-    ("employment_terms", r"employment_particulars|termination_notice|^severance_pay$|annual_leave|overtime|working_hours|maternity_leave|paternity_leave|unfair_termination"),
+    ("employment_terms", r"employment_particulars|termination_notice|^severance_pay$|annual_leave|overtime|working_hours|maternity_leave|paternity_leave|unfair_termination|^elra_"),
     ("company_registration", r"^brela|^company_|annual_return|minimum_directors|minimum_shareholders|business_name|name_similarity|certified_copy|late_filing_penalty|registration_certificate|beneficial_owner|act_section_12|compliance_license|business_structures|partnership|share_transfer|striking_off|course_fee"),
     ("other", r"^stamp_duty|^tmda|^brave_search|^_unresolved"),
 ]
