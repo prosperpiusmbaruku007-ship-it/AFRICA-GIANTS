@@ -102,3 +102,16 @@ def test_the_webhook_dispatches_the_media_branch_and_the_function_exists_on_moda
 def test_the_bridge_forwards_an_uncaptioned_media_message_instead_of_dropping_it():
     src = open(BR, encoding="utf-8").read()
     assert "mediaKindOf(m.message)" in src and "(!text && !mediaKind)" in src and "mediaKind" in src.split("const body")[1].split("handleInbound")[0]
+
+
+def test_the_media_prompt_is_a_model_free_immediate_send_like_the_greeting():
+    """R7 reading (founder, 2026-12-08, docs/decisions/2026-12-08_media_prompt_immediate_send.md): the one fixed string may send at once because it asserts nothing, exactly as the greeting does. AST: the
+    function reads no review/hold/model name, so it CANNOT ask a model or queue a draft; a change that adds either is a change to that decision."""
+    import ast
+    import inspect
+    tree = ast.parse(inspect.getsource(hc.deliver_media_prompt).lstrip())
+    names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} | {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)}
+    forbidden = {n for n in names if any(w in n.lower() for w in ("hold", "review", "model", "generate", "answer", "draft"))}
+    assert not forbidden, forbidden
+    assert "MEDIA_PROMPT_TEXT" in names
+    assert hc.MEDIA_PROMPT_TEXT == "Tafadhali andika swali lako."
