@@ -151,9 +151,11 @@ def test_it_does_not_copy_D_FIDELITY_7s_no_figure_stance_by_accident():
         "the fee copy has stopped stating the ladder — it is not D-FIDELITY-7's case; the "
         "table here is real, published, pinned and already served")
     seven = wrong_threshold_withheld("efd")
-    assert not re.search(r"\d[\d,]{4,}", seven), (
-        "D-FIDELITY-7's copy has started stating a figure. It must not: it fires on a "
-        "FABRICATED constant, where any number is a second guess")
+    # 2026-12-08 (EFD reversal): the one figure the copy may state is TRA's own 11,000,000 line; any OTHER figure is still a second guess.
+    figs = [f for f in re.findall(r"\d[\d,]{4,}", seven) if f != "11,000,000"]
+    assert not figs, (
+        "D-FIDELITY-7's copy has started stating a figure other than TRA's 11,000,000 line. It must not: "
+        "it fires on a wrong constant, where any other number is a second guess")
 
 
 def test_the_copy_is_long_and_that_is_a_recorded_trade_not_an_oversight():

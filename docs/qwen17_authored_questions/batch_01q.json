@@ -9,27 +9,31 @@
   {
    "q": "mimi ni askari polisi, sheria ya ajira ya kawaida inanihusu?",
    "reg": "everyday",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   },
   {
    "q": "kwenye kampuni yetu tuna watumishi wa serikali pia, sheria ya kazi inawahusu wao?",
    "reg": "business",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Ndiyo."
   },
   {
    "q": "mwanajeshi akiajiriwa na jeshi, sheria ya ajira inamlinda kama kibarua wa kawaida?",
    "reg": "rural",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   },
   {
-   "q": "does the employment law apply kwa watumishi wa umma na wa uhamiaji?",
+   "q": "employment law inatumikaje kwa watumishi wa umma na wa uhamiaji?",
    "reg": "mix",
    "ask": "T"
   },
   {
    "q": "sheria ya ajira inamuhusu mfanyakzi wa zimamoto?",
    "reg": "typo",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   },
   {
    "q": "sheria ya ajira inahusu nani",
@@ -219,12 +223,14 @@
   {
    "q": "nimeanza kazi mwezi uliopita, nina haki ya kupewa likizo ya malipo?",
    "reg": "everyday",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   },
   {
    "q": "mfanyakazi mpya wa miezi michache, je tunalazimika kumpa likizo ya kulipwa?",
    "reg": "business",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   },
   {
    "q": "kibarua wa msimu wa mavuno ana haki ya likizo ya kulipwa au hapana?",
@@ -239,7 +245,8 @@
   {
    "q": "mfanyakazi mpya ana haki ya likizo ya malipo?",
    "reg": "typo",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   },
   {
    "q": "likizo ya malipo mfanyakazi mpya",
@@ -256,22 +263,26 @@
   {
    "q": "Mfanyakazi aliyefanya kazi kwa kipindi kifupi analindwa dhidi ya kuachishwa kazi bila sababu?",
    "reg": "formal",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   },
   {
    "q": "nimefanya kazi miezi mitatu tu, mwajiri akinifukuza bila sababu nina haki ya kulalamika?",
    "reg": "everyday",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   },
   {
    "q": "tulimwachisha kazi mtu aliyekaa nasi kwa muda mdogo, anaweza kutushtaki?",
    "reg": "business",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   },
   {
    "q": "nikifukuzwa kazi wiki chache baada ya kuanza, naweza kushtaki?",
    "reg": "rural",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   },
   {
    "q": "unfair termination protection inaanza baada ya muda gani wa ajira?",
@@ -281,7 +292,8 @@
   {
    "q": "nimefukuzwa kazi mapema naweza kudai haki?",
    "reg": "typo",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   },
   {
    "q": "kufukuzwa kazi mfanyakazi mpya",
@@ -291,7 +303,8 @@
   {
    "q": "braza nimefukuzwa baada ya wiki mbili, nina ulinzi wa sheria?",
    "reg": "mtaani",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   }
  ],
  "registration_certificate_processing_time": [
@@ -387,7 +400,8 @@
   {
    "q": "nataka kusajili kampuni peke yangu, ni lazima niwe na wakurugenzi wawili?",
    "reg": "everyday",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana."
   },
   {
    "q": "kampuni yetu ina mwanahisa mmoja tu, tunahitaji wakurugenzi wangapi?",

@@ -135,7 +135,8 @@
   {
    "q": "nikifanya overtime usiku napata nyongeza ya usiku pia?",
    "reg": "everyday",
-   "ask": "R"
+   "ask": "R",
+   "lead": "Ndiyo."
   },
   {
    "q": "walinzi wetu wanafanya saa za ziada usiku, tunawalipa nyongeza ya usiku kwa msingi gani?",
