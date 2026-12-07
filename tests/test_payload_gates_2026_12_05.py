@@ -67,4 +67,4 @@ def test_the_new_rows_follow_r44_and_leave_the_guard_anchor_alone(built):
         t = texts[keys.index(k)]
         assert "Kifungu" not in t and "Vifungu" not in t, (k, "R44: no consolidated-Act section number in served Swahili text")
     assert "mfanyakazi wa kwanza" not in texts[keys.index("wcf_new_employer_registration")], "anchor of the accepted-ambiguous OSHA/WCF guard"
-    assert len(texts) == 225, "revised in place, plus ONE new row in the pending package (R48): zanzibar_individual_income_tax_same_bands"
+    assert len(texts) == 233, "revised in place, plus NINE new rows in the pending package (R48): zanzibar_individual_income_tax_same_bands and the eight scope facts of 2026-12-07"

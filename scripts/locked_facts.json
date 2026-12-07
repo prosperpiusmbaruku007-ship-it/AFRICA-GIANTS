@@ -2127,14 +2127,14 @@
     "status": "CONFIRMED (2026-09-02) -- value unchanged, upgraded from an unverified bare string",
     "verified_as_at": "2026-09-02"
   },
-  "company_name_reservation_fee": {
-    "fact": "company name reservation fee: 50,000 TZS",
+  "company_name_maintenance_fee": {
+    "fact": "company name maintenance fee: 50,000 TZS",
     "correct_value": "50,000 TZS",
     "primary_source": "https://www.brela.go.tz/pages/tozo-za-kampuni",
     "verified_by": "Direct read (2026-09-02) of BRELA's official \"Ada za Kampuni\" (Company Fees) page, cached locally at data/source_documents/brela/brela_ada_kampuni_v2.html AND re-fetched live at https://www.brela.go.tz/pages/tozo-za-kampuni via curl (scripts/fetch_primary_source.py) -- byte-identical wording confirms the local cache is not stale (R29). Found via scripts/find_revisitable_hedges.py-style source-first draining, per instruction: this one already-cached page independently confirms the values of at least 14 bare-string facts that had never been individually verified. Verbatim: Item 6: \"Kulinda jina la kampuni ni Tsh. 50,000/=\"",
     "status": "CONFIRMED (2026-09-02) -- value unchanged, upgraded from an unverified bare string",
     "verified_as_at": "2026-09-02",
-    "correction_note": "R28 2026-12-07 (advisor hold on statement batch 2): the live BRELA company-fee page (captured 2026-12-07T22:03Z, sha256 5f2fc4118cdf..., byte-identical to the 2026-12-05 capture) labels this line item 3 'Ada ya utunzaji wa Jina la Kampuni 50,000/=' (maintenance/upkeep of the company name). Nothing on the page says 'reservation' (kuhifadhi) or whether the fee recurs; the older item was worded 'Kulinda jina la kampuni'. So the figure (TZS 50,000) is right and the MEANING 'reservation' in this fact's key and served row is not supported by the page. The approved-statement draft uses the page's own word and is not approved until the fact is reworded. Served-row correction queued in docs/regen_pending.md (R48); key kept as an id."
+    "correction_note": "RENAMED 2026-12-07 (advisor, founder): key and text were 'company_name_reservation_fee' / 'company name reservation fee'. The live BRELA company-fee page (captures 2026-12-05 and 2026-12-07, sha256 5f2fc4118cdf..., identical) has ONE TZS 50,000 line about the company name, labelled 'Ada ya utunzaji wa Jina la Kampuni' (utunzaji = maintenance / upkeep), item 3; the older schedule worded it 'Kulinda jina la kampuni' (protect). No separate RESERVATION fee exists on the page (a scan for 'hifadhi', 'reserv' finds only the page footer and item 14, 'Kurejesha jina la kampuni ... (Restoration) 50,000/='). So the figure was right and the meaning 'reservation' was not supported; the fact is now the maintenance fee. Whether it recurs yearly is NOT stated on the page and is not stated here. The served row is queued in docs/regen_pending.md (R48); the statement keeps the page's own word."
   },
   "company_name_change_fee": {
     "fact": "company name change fee: 22,000 TZS",
@@ -3753,5 +3753,109 @@
     "status": "CONFIRMED",
     "verified_date": "2026-12-06",
     "verified_as_at": "2026-12-06"
+  },
+  "vat_exempt_unprocessed_agricultural_produce": {
+    "fact": "VAT-EXEMPT: livestock and unprocessed basic agricultural products and food listed in the VAT Act Schedule (live cattle, swine, sheep, goats, poultry; unprocessed meat, eggs, cow and goat milk, fish, vegetables, fruits, nuts, bulbs, tubers, cereals; maize and wheat flour; unprocessed cashew nuts, coffee, tea, pyrethrum, cotton, sisal, sugar cane; soya beans, ground nuts, sunflower seeds, oil seeds). The list is HS-coded and names the class 'unprocessed': it is the Schedule's list, not a general rule that all food is exempt.",
+    "correct_value": "VAT-EXEMPT: livestock and unprocessed basic agricultural products and food listed in the VAT Act Schedule (live cattle, swine, sheep, goats, poultry; unprocessed meat, eggs, cow and goat milk, fish, vegetables, fruits, nuts, bulbs, tubers, cereals; maize and wheat flour; unprocessed cashew nuts, coffee, tea, pyrethrum, cotton, sisal, sugar cane; soya beans, ground nuts, sunflower seeds, oil seeds). The list is HS-coded and names the class 'unprocessed': it is the Schedule's list, not a general rule that all food is exempt.",
+    "wrong_patterns": [
+      "(?:mboga|matunda|nafaka|mayai|samaki)[^.!?]{0,80}(?:zinatozwa VAT ya asilimia 18|zina VAT ya asilimia 18)"
+    ],
+    "primary_source": "VAT Act Cap.148 R.E.2023, Schedule Part I, the item 'Livestock, basic agricultural products and food for human consumption' (item numbers not carried: Finance Act 2025 renumbers the Schedule). Edition asserted: data/source_documents/tra/vat_act_cap148_re2023.pdf.",
+    "verified_by": "R28 2026-12-07 (founder's instruction: write the scope facts as locked facts now): the primary text was read directly with the edition asserted, and the Finance Acts 2024, 2025 and 2026 were read for amendments of the exact provision (docs/decisions/2026-12-07_scope_facts_r28.md). Served row NEW (R48): in the held regen package, rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "vat_exports_zero_rated": {
+    "fact": "ZERO-RATED (0%): goods exported, where 'export' means removal of goods from Mainland Tanzania to a place OUTSIDE THE UNITED REPUBLIC (so a sale to Zanzibar is not an export under this definition), and goods supplied to a tourist or visitor by a licensed duty-free vendor holding documentary evidence collected at the time of supply that the goods shall be removed from the United Republic without being effectively used or enjoyed in it. Not zero-rated where the goods are re-imported into Mainland Tanzania. Services for use outside the United Republic have their own zero-rating sections and are NOT covered by this fact.",
+    "correct_value": "ZERO-RATED (0%): goods exported, where 'export' means removal of goods from Mainland Tanzania to a place OUTSIDE THE UNITED REPUBLIC (so a sale to Zanzibar is not an export under this definition), and goods supplied to a tourist or visitor by a licensed duty-free vendor holding documentary evidence collected at the time of supply that the goods shall be removed from the United Republic without being effectively used or enjoyed in it. Not zero-rated where the goods are re-imported into Mainland Tanzania. Services for use outside the United Republic have their own zero-rating sections and are NOT covered by this fact.",
+    "wrong_patterns": [
+      "(?:mauzo ya nje|bidhaa zinazouzwa nje)[^.!?]{0,80}(?:asilimia 18|zinatozwa VAT ya kawaida)"
+    ],
+    "primary_source": "VAT Act Cap.148 R.E.2023: the definition of 'export' in the interpretation section and the zero-rating section for goods (subsections (1)-(3)). Finance Act 2025 amends the definition of 'resident' in the interpretation section and the dated zero-ratings of locally manufactured fertiliser and garments, not these; Finance Acts 2024 and 2026 VAT Parts do not touch them (read in full 2026-12-07).",
+    "verified_by": "R28 2026-12-07 (founder's instruction: write the scope facts as locked facts now): the primary text was read directly with the edition asserted, and the Finance Acts 2024, 2025 and 2026 were read for amendments of the exact provision (docs/decisions/2026-12-07_scope_facts_r28.md). Served row NEW (R48): in the held regen package, rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "vat_education_services_exempt": {
+    "fact": "VAT-EXEMPT: tuition or instruction for students provided by an institution approved by the Minister responsible for education: pre-primary, primary and secondary schools; technical and community colleges and universities; institutions for adult education, vocational training, literacy or technical education; institutions for the education or training of physically or mentally handicapped persons; institutions for the training of sportspersons.",
+    "correct_value": "VAT-EXEMPT: tuition or instruction for students provided by an institution approved by the Minister responsible for education: pre-primary, primary and secondary schools; technical and community colleges and universities; institutions for adult education, vocational training, literacy or technical education; institutions for the education or training of physically or mentally handicapped persons; institutions for the training of sportspersons.",
+    "wrong_patterns": [
+      "(?:ada za shule|huduma za elimu)[^.!?]{0,80}(?:zinatozwa VAT ya asilimia 18|zina VAT ya asilimia 18)"
+    ],
+    "primary_source": "VAT Act Cap.148 R.E.2023, Schedule Part I, the 'Educational services' item. Finance Acts 2024-2026 VAT Parts read in full 2026-12-07: none amends it.",
+    "verified_by": "R28 2026-12-07 (founder's instruction: write the scope facts as locked facts now): the primary text was read directly with the edition asserted, and the Finance Acts 2024, 2025 and 2026 were read for amendments of the exact provision (docs/decisions/2026-12-07_scope_facts_r28.md). Served row NEW (R48): in the held regen package, rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "vat_residential_property_exempt": {
+    "fact": "VAT-EXEMPT: a sale of vacant land; a lease, licence or hire to the extent that it is a supply of the right to occupy and reside in residential premises; a sale of immovable property to the extent that it relates to residential premises, NOT including the first sale of newly constructed residential premises or a subsequent sale if the premises have been occupied as a residence for less than two years; a sale of a house of a value not exceeding fifty million shillings by a real estate developer.",
+    "correct_value": "VAT-EXEMPT: a sale of vacant land; a lease, licence or hire to the extent that it is a supply of the right to occupy and reside in residential premises; a sale of immovable property to the extent that it relates to residential premises, NOT including the first sale of newly constructed residential premises or a subsequent sale if the premises have been occupied as a residence for less than two years; a sale of a house of a value not exceeding fifty million shillings by a real estate developer.",
+    "wrong_patterns": [
+      "(?:kodi ya nyumba ya kuishi|upangishaji wa nyumba ya kuishi)[^.!?]{0,80}(?:inatozwa VAT ya asilimia 18)"
+    ],
+    "primary_source": "VAT Act Cap.148 R.E.2023, Schedule Part I, the 'Immovable property' item. Finance Acts 2024-2026 VAT Parts read in full 2026-12-07: none amends it.",
+    "verified_by": "R28 2026-12-07 (founder's instruction: write the scope facts as locked facts now): the primary text was read directly with the edition asserted, and the Finance Acts 2024, 2025 and 2026 were read for amendments of the exact provision (docs/decisions/2026-12-07_scope_facts_r28.md). Served row NEW (R48): in the held regen package, rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "vat_insurance_exempt_kinds": {
+    "fact": "VAT-EXEMPT (named kinds only): life insurance or health insurance; insurance for workers' compensation; crop agricultural insurance; livestock farming insurance; insurance premiums for aircraft; reinsurance (added by Finance Act 2025). This is a list of named kinds, not a general exemption of insurance.",
+    "correct_value": "VAT-EXEMPT (named kinds only): life insurance or health insurance; insurance for workers' compensation; crop agricultural insurance; livestock farming insurance; insurance premiums for aircraft; reinsurance (added by Finance Act 2025). This is a list of named kinds, not a general exemption of insurance.",
+    "wrong_patterns": [
+      "bima[^.!?]{0,60}(?:zote zimesamehewa VAT|zote hazitozwi VAT)"
+    ],
+    "primary_source": "VAT Act Cap.148 R.E.2023, Schedule Part I, the 'Intermediary services' item (sub-items 2-6); Finance Act 2025 adds sub-item 7 'Reinsurance'. Finance Acts 2024 and 2026 VAT Parts: no change to this item (read in full 2026-12-07).",
+    "verified_by": "R28 2026-12-07 (founder's instruction: write the scope facts as locked facts now): the primary text was read directly with the edition asserted, and the Finance Acts 2024, 2025 and 2026 were read for amendments of the exact provision (docs/decisions/2026-12-07_scope_facts_r28.md). Served row NEW (R48): in the held regen package, rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "vat_exempt_education_materials": {
+    "fact": "VAT-EXEMPT: dictionaries and encyclopedias, printed books, newspapers (since Finance Act 2025 only those printed and published locally by a person licensed under the Media Services Act), children's pictures and drawing or colouring books, maps and hydrographic charts, examination question papers, instructional charts and diagrams, examination answer sheets.",
+    "correct_value": "VAT-EXEMPT: dictionaries and encyclopedias, printed books, newspapers (since Finance Act 2025 only those printed and published locally by a person licensed under the Media Services Act), children's pictures and drawing or colouring books, maps and hydrographic charts, examination question papers, instructional charts and diagrams, examination answer sheets.",
+    "wrong_patterns": [
+      "vitabu[^.!?]{0,60}(?:vinatozwa VAT ya asilimia 18)"
+    ],
+    "primary_source": "VAT Act Cap.148 R.E.2023, Schedule Part I, the 'Education material' item; Finance Act 2025 narrows 'newspapers' in sub-item 3. Finance Acts 2024 and 2026: no change (read in full 2026-12-07).",
+    "verified_by": "R28 2026-12-07 (founder's instruction: write the scope facts as locked facts now): the primary text was read directly with the edition asserted, and the Finance Acts 2024, 2025 and 2026 were read for amendments of the exact provision (docs/decisions/2026-12-07_scope_facts_r28.md). Served row NEW (R48): in the held regen package, rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "nssf_coverage_scope": {
+    "fact": "The NSSF Act applies in Mainland Tanzania in relation to a person who is (a) employed in the private sector; (b) self-employed; (c) a foreigner employed in Mainland Tanzania; (d) employed in an international organisation operating in Mainland Tanzania; and (e) any other category the Minister specifies on the recommendation of the Division. The Act says 'applies': it does NOT say 'compulsory' or 'voluntary' for the self-employed, and this fact does not either.",
+    "correct_value": "The NSSF Act applies in Mainland Tanzania in relation to a person who is (a) employed in the private sector; (b) self-employed; (c) a foreigner employed in Mainland Tanzania; (d) employed in an international organisation operating in Mainland Tanzania; and (e) any other category the Minister specifies on the recommendation of the Division. The Act says 'applies': it does NOT say 'compulsory' or 'voluntary' for the self-employed, and this fact does not either.",
+    "wrong_patterns": [
+      "nssf[^.!?]{0,80}(?:ni ya lazima kwa waliojiajiri|ni ya hiari kwa waliojiajiri)"
+    ],
+    "primary_source": "NSSF Act Cap.50 R.E.2023, Part III 'Insured persons and contributing employers', the first section (applies to a person who is ...). Edition asserted: data/source_documents/nssf/nssf_act_cap50_re2023.pdf. Neither Finance Act 2025 nor 2026 amends the NSSF Act (act-level screen, 2026-12-07).",
+    "verified_by": "R28 2026-12-07 (founder's instruction: write the scope facts as locked facts now): the primary text was read directly with the edition asserted, and the Finance Acts 2024, 2025 and 2026 were read for amendments of the exact provision (docs/decisions/2026-12-07_scope_facts_r28.md). Served row NEW (R48): in the held regen package, rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
+  },
+  "tin_apply_duty_scope": {
+    "fact": "A person who becomes potentially liable to pay tax by reason of employment or carrying on a business or investment shall apply for a Tax Identification Number within fifteen days from the date of commencing such activity. The provision says 'a person' and carries no citizenship limb; this fact states exactly that and nothing about non-citizens.",
+    "correct_value": "A person who becomes potentially liable to pay tax by reason of employment or carrying on a business or investment shall apply for a Tax Identification Number within fifteen days from the date of commencing such activity. The provision says 'a person' and carries no citizenship limb; this fact states exactly that and nothing about non-citizens.",
+    "wrong_patterns": [
+      "tin[^.!?]{0,80}(?:ni kwa raia pekee|wageni hawaombi tin)"
+    ],
+    "primary_source": "Tax Administration Act Cap.438, the TIN section (subsection (1)) as SUBSTITUTED by Finance Act 2026 s.72 (in operation 1 July 2026, s.2), read from data/source_documents/tra/finance_act_2026_no2.pdf (edition asserted).",
+    "verified_by": "R28 2026-12-07 (founder's instruction: write the scope facts as locked facts now): the primary text was read directly with the edition asserted, and the Finance Acts 2024, 2025 and 2026 were read for amendments of the exact provision (docs/decisions/2026-12-07_scope_facts_r28.md). Served row NEW (R48): in the held regen package, rank unmeasured until the dry run.",
+    "status": "CONFIRMED",
+    "effective_date": "unknown",
+    "verified_date": "2026-12-07",
+    "verified_as_at": "2026-12-07"
   }
 }

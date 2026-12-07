@@ -1218,6 +1218,29 @@ _BATCH_2026_12_05 = {
 }
 CONCISE_BILINGUAL_FACTS.update(_BATCH_2026_12_05)
 
+# ─── 2026-12-07 (founder: write the scope facts NOW and ship them in the ONE held regen, R48): EIGHT NEW rows (225 -> 233), appended so no existing row number moves ──────────────────────────────
+# Ask-aligned lead (the asker's words first, R15), the value, then the qualifier; NO section number (R44). R28 reads: docs/decisions/2026-12-07_scope_facts_r28.md. Rank UNMEASURED until the dry run (owed: docs/regen_pending.md).
+_SCOPE_2026_12_07 = {
+    'vat_exempt_unprocessed_agricultural_produce':
+        "Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu (nuts) na nafaka ambazo hazijasindikwa, unga wa mahindi na wa ngano, korosho, kahawa, chai, pamba, katani na miwa isiyosindikwa, soya, karanga, alizeti na mbegu za mafuta (Sheria ya VAT, jedwali la misamaha).",
+    'vat_exports_zero_rated':
+        'Mauzo ya nje yanatozwa VAT kiasi gani? Asilimia 0 (zero-rated): bidhaa zinazoondolewa Tanzania Bara kwenda mahali nje ya Jamhuri ya Muungano, na bidhaa zinazouzwa kwa mtalii au mgeni na muuzaji wa duty-free mwenye leseni, akiwa na ushahidi wa nyaraka kwamba zitaondolewa nchini (Sheria ya VAT).',
+    'vat_education_services_exempt':
+        'Ada za shule na huduma za elimu zinatozwa VAT? Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na Waziri wa elimu imesamehewa VAT: shule za awali, msingi na sekondari; vyuo vya ufundi na vya kijamii; vyuo vikuu; elimu ya watu wazima na ufundi stadi; taasisi za watu wenye ulemavu; na mafunzo ya wanamichezo (Sheria ya VAT).',
+    'vat_residential_property_exempt':
+        'VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji wa nyumba ya kuishi umesamehewa isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa, au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili; nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali isiyohamishika pia imesamehewa (Sheria ya VAT).',
+    'vat_insurance_exempt_kinds':
+        'Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya mazao ya kilimo na ya mifugo, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025 (Sheria ya VAT).',
+    'vat_exempt_education_materials':
+        'Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, magazeti yanayochapishwa na kuchapishwa nchini na mtu mwenye leseni (tangu Sheria ya Fedha 2025), ramani, karatasi za maswali na za majibu ya mtihani, na chati za kufundishia (Sheria ya VAT).',
+    'nssf_coverage_scope':
+        'NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri, wageni walioajiriwa Tanzania Bara, na walioajiriwa katika mashirika ya kimataifa yanayofanya kazi Tanzania Bara; Waziri anaweza kutaja makundi mengine (Sheria ya NSSF).',
+    'tin_apply_duty_scope':
+        'Nani anatakiwa kuomba TIN? Mtu yeyote anayeanza ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi anaomba TIN ndani ya siku 15 tangu aanze shughuli hiyo (Sheria ya Usimamizi wa Kodi, kama ilivyobadilishwa na Sheria ya Fedha 2026).',
+}
+_COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('vat_exempt_unprocessed_agricultural_produce', 'vat_exports_zero_rated', 'vat_education_services_exempt', 'vat_residential_property_exempt', 'vat_insurance_exempt_kinds', 'vat_exempt_education_materials', 'nssf_coverage_scope', 'tin_apply_duty_scope',)
+CONCISE_BILINGUAL_FACTS.update(_SCOPE_2026_12_07)
+
 
 def build_fact_text(key: str, value: str) -> str:
     # Concise Swahili-dominant text for high-stakes facts (short — no long English tail).

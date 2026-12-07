@@ -100,6 +100,15 @@ INDEX_PATH = os.path.join(_REPO, "kaggle", "rag_facts_text.json")
 PINNED = {
     # 2026-12-06 (R48, the HELD package 2026-12-06b): the row exists in the BUILT index (row 224) and not yet in the SERVED one. Remove this entry when the regen lands (a redundant pending_r15 entry is stale weight).
     "zanzibar_individual_income_tax_same_bands": ("pending_r15", None),
+    "company_name_maintenance_fee": ("pending_r15", None),
+    "vat_exempt_unprocessed_agricultural_produce": ("pending_r15", None),
+    "vat_exports_zero_rated": ("pending_r15", None),
+    "vat_education_services_exempt": ("pending_r15", None),
+    "vat_residential_property_exempt": ("pending_r15", None),
+    "vat_insurance_exempt_kinds": ("pending_r15", None),
+    "vat_exempt_education_materials": ("pending_r15", None),
+    "nssf_coverage_scope": ("pending_r15", None),
+    "tin_apply_duty_scope": ("pending_r15", None),
     # 2026-12-05 four-row regen (rows 31, 39, 45, 64): the served text is a Swahili-first rewrite, so the key-name exact/sibling match no longer holds; each is pinned to a needle unique to its row (checked against the landed index).
     "objection_extension_statutory_right": ("present_elsewhere", "NDIYO, ni haki ya kisheria, si jambo la nadra"),
     "brela_share_transfer_legal_effect": ("present_elsewhere", "ndani ya siku 28 tangu tarehe ya uhamisho"),

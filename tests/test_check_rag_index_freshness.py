@@ -454,6 +454,7 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
     # THIRTY-NINTH FLIP (2026-12-06), still PENDING, THREE rows now: 73 (GN605A_sector_count: "sekta ndogo 46" dropped, the Order states no sub-sector count) and 75 (GN605A_key_sector_rates: item 5(c) groups bars and restaurants with one- and two-star hotels and lodgings) join row 80. Flip back to FRESH when the bundled regen lands.
     # THIRTY-EIGHTH FLIP (2026-12-05b), back to PENDING: ONE served row differs, 80 (vat_withholding_certificate_timing: the served text says the withheld VAT is remitted on the 20th; Finance Act 2026 s.95 made it within 10 days after the end of the tax period). Flip back to FRESH when that regen lands.
     # FORTY-FIRST FLIP (2026-12-06c), back to FRESH: the six-row regen shipped (Kaggle run of 211db20, 224 facts, 22 payload gates, 102 guards PASS, 223/224 self-retrieve with the one known miss [188]; fetched files verified IDENTICAL, rows and order, to build_fact_texts(); rows 62, 73, 75, 76, 80, 83 differ from the previously served index, nothing else).
+    # FORTY-THIRD FLIP (2026-12-07), still PENDING, now EIGHT NEW ROWS more (225 -> 233 built, 224 served): vat_exempt_unprocessed_agricultural_produce, vat_exports_zero_rated, vat_education_services_exempt, vat_residential_property_exempt, vat_insurance_exempt_kinds, vat_exempt_education_materials, nssf_coverage_scope, tin_apply_duty_scope (founder: scope facts as locked facts now, served rows in the ONE held regen, R48), plus company_name_reservation_fee RENAMED company_name_maintenance_fee in place (the row text changes).
     # FORTY-SECOND FLIP (2026-12-06d), back to PENDING: FOUR served rows differ, 1 (paye_penalty_rate: currency points in shillings), 74 (GN605A_rate_range: the served `key: value` row called TZS 175,000 the "floor" and a live reply read it as the START of the range; the lowest GN 605A rate is TZS 80,000, Domestic Work 4(d), R37). Built with the Swahili-first text, served with the old; 207 (late_return_penalty, same currency point) and 214 (severance_pay_income_tax: kiinua mgongo, rank 7 -> 1-2) also differ; nothing else.
     assert ok is False, (
         f"the live repo reports FRESH: the row-74 regen has landed. Flip back to `ok is True` and re-assert row 74: {report}")
@@ -461,7 +462,7 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
     assert report["content_build_error"] is None, report
     # 2026-12-06 (R48): the pending package now ADDS a row (zanzibar_individual_income_tax_same_bands, 224 -> 225), so the check reports the COUNT difference instead of per-row detail.
     for _d in ("kaggle/rag_facts_text.json", "chike-inference/rag_facts_text.json"):
-        assert report["diverging"][_d]["reason"] == "row count differs" and report["diverging"][_d]["built_rows"] == 225 and report["diverging"][_d]["served_rows"] == 224, (_d, report["diverging"][_d])
+        assert report["diverging"][_d]["reason"] == "row count differs" and report["diverging"][_d]["built_rows"] == 233 and report["diverging"][_d]["served_rows"] == 224, (_d, report["diverging"][_d])   # 2026-12-07: 225 -> 233 built (the scope facts)
     for _d in ("kaggle", "chike-inference"):
         with open(os.path.join(REPO, _d, "rag_facts_text.json"), encoding="utf-8") as _fh:
             _srv = json.load(_fh)
@@ -478,7 +479,7 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
         assert "Waziri wa Fedha anaweza kusamehe kwa Gazeti" in _served[174], (_d, "row 174 carries the REVISED exemption wording")
         assert _served[215].startswith("Annual return ya BRELA kwa kampuni inapaswa kuwasilishwa lini?"), (_d, "row 215 is the company annual-return row")
     assert report["embedding_rows_match"] is False, report            # the pending package adds a row (225 built, 224 embedded; R48)
-    assert report["built_rows"] == 225, report["built_rows"]
+    assert report["built_rows"] == 233, report["built_rows"]   # 2026-12-07: 225 -> 233 (the scope facts)
     assert report["_stale_inputs_is_provenance_only"], "the provenance label is gone"
     assert not report["missing_inputs"] and not report["missing_artifacts"], (
         f"a missing file is a setup bug, not a stale index: {report}")
@@ -501,7 +502,7 @@ def _real_texts():
     spec.loader.exec_module(mod)
     texts, err = mod.built_fact_texts(REPO)
     assert err is None, f"the builder itself failed, so these arms cannot run: {err}"
-    assert texts and len(texts) == 225, f"unexpected builder output: {texts and len(texts)}"   # 224 -> 225 (2026-12-06: zanzibar_individual_income_tax_same_bands, a NEW row in the pending package, R48)   # 220 -> 224 (2026-11-24b: medicines, PAYE base, SDL deemed month, WCF base; PENDING the Kaggle regen)
+    assert texts and len(texts) == 233, f"unexpected builder output: {texts and len(texts)}"   # 225 -> 233 (2026-12-07: EIGHT scope-fact rows in the pending package, R48)   # 224 -> 225 (2026-12-06: zanzibar_individual_income_tax_same_bands, a NEW row in the pending package, R48)   # 220 -> 224 (2026-11-24b: medicines, PAYE base, SDL deemed month, WCF base; PENDING the Kaggle regen)
     return texts
 
 
@@ -544,9 +545,9 @@ def test_content_limb_passes_on_the_real_built_texts():
     # FORTY-SECOND FLIP (2026-12-06d), back to PENDING: row 74 is built with the Swahili-first GN 605A range text (lowest rate TZS 80,000) and served with the old "floor" wording; nothing else differs.
     assert ok is False, f"the real builder's output now matches the served index: the row-74 regen has landed. Flip back to `ok is True`, REAL == SERVED, and re-assert row 74: {rep}"
     assert rep["content_matches"] is False
-    assert len(REAL_TEXTS) == 225 and len(SERVED_TEXTS) == 224        # the pending package adds one row (R48)
+    assert len(REAL_TEXTS) == 233 and len(SERVED_TEXTS) == 224        # the pending package adds NINE rows (R48): zanzibar + the eight scope facts of 2026-12-07
     assert "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara" in REAL_TEXTS[224]
-    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == [1, 74, 207, 214]
+    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == [1, 74, 97, 207, 214]      # 97 = company_name_maintenance_fee (renamed in place 2026-12-07)
     assert "TZS 300,000 kwa kampuni" in REAL_TEXTS[1] and "alama 5" in SERVED_TEXTS[1] and "kiinua mgongo" in REAL_TEXTS[214] and "TZS 300,000 (kampuni)" in REAL_TEXTS[207]
     assert "cha chini kabisa ni TZS 80,000" in REAL_TEXTS[74] and "floor" in SERVED_TEXTS[74] and "floor" not in REAL_TEXTS[74]
     assert "s.103(1)(a)" in SERVED_TEXTS[62] and "TZS 200,000" not in SERVED_TEXTS[62]

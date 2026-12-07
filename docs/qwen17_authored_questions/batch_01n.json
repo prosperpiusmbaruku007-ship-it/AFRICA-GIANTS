@@ -1,0 +1,552 @@
+{
+ "_what": "Authored question batch 01n (2026-12-07): the 13 facts of statement batch 07, approved by the founder 2026-12-07. Eight registers each; every yes/no carries its lead; no figure or 3-word run of the statement is copied; ask codes follow docs/ask_type_guide.md.",
+ "unpaid_contribution_penalty_rate": [
+  {
+   "q": "Mwajiri anayechelewa kulipa michango ya NSSF anatozwa adhabu kwa kiwango gani?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nikichelewa kupeleka NSSF, wananitoza kiasi gani cha ziada?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "michango ya NSSF ya wafanyakazi wangu imechelewa, adhabu yake ni ya aina gani?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "sikulipa NSSF ya mwezi uliopita, nitaongezewa kiasi gani juu ya deni?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "late payment penalty ya NSSF ni percent ngapi ya deni?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "adhabu ya nssf ya kuchelewa ni ngap",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "NSSF kuchelewa adhabu kiwango",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "oya mkuu, nikichelewesha NSSF napigwa penalty ya ngapi?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "unpaid_contribution_penalty_frequency": [
+  {
+   "q": "Adhabu ya kuchelewa kulipa NSSF inaongezeka mara ngapi?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "nikichelewa miezi mitatu NSSF, adhabu inahesabiwa mara moja au kila mwezi?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "deni la NSSF lililochelewa linaongezewa adhabu kila baada ya muda gani?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "nimechelewa kulipa NSSF kwa muda mrefu, adhabu inaendelea kuongezeka?",
+   "reg": "rural",
+   "ask": "P",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "penalty ya NSSF inaongezwa monthly au once tu?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "adhabu ya nssf inaongezeka kila mwez au mara moja",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "NSSF adhabu kila mwezi",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "braza, penalty ya NSSF inapanda kila mwezi nikichelewa?",
+   "reg": "mtaani",
+   "ask": "P",
+   "lead": "Ndiyo."
+  }
+ ],
+ "minimum_monthly_contributions_for_retirement_pension": [
+  {
+   "q": "Mwanachama anahitaji kuchangia angalau miezi mingapi ili apate pensheni ya kustaafu?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "nimechangia NSSF kwa miaka kadhaa, napataje pensheni, nahitaji michango mingapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "mfanyakazi wangu anakaribia kustaafu, anatakiwa kuwa na michango mingapi ya NSSF ili alipwe pensheni?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "baba yangu amechangia NSSF muda mrefu, anapata pensheni akiwa na michango mingapi?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "minimum contributions za NSSF kwa retirement pension ni ngapi?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "michango ya nssf ya chini kwa pensheni ni mingap",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "pensheni NSSF michango ya chini",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "oya mzee, nahitaji michango mingapi NSSF nipate pensheni?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "duration_of_maternity_cash_benefit": [
+  {
+   "q": "Malipo ya uzazi kutoka NSSF yanaendelea kwa kipindi gani?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "nikijifungua, NSSF wananilipa kwa wiki ngapi?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "mfanyakazi wetu mjamzito anadai mafao ya uzazi NSSF, yanalipwa kwa kipindi gani?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "dada yangu anategemea kujifungua, NSSF inamlipa kwa muda gani?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "maternity benefit ya NSSF inalipwa for how long?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "mafao ya uzazi nssf ni wiki ngap",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "NSSF uzazi muda wa malipo",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "mkuu, mafao ya uzazi ya NSSF yanalipwa wiki ngapi?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "maternity_cash_benefit_rate": [
+  {
+   "q": "Mafao ya fedha ya uzazi ya NSSF yanakokotolewa kwa kiwango gani?",
+   "reg": "formal",
+   "ask": "R"
+  },
+  {
+   "q": "nikijifungua NSSF wananilipa kiasi gani cha mshahara wangu?",
+   "reg": "everyday",
+   "ask": "R"
+  },
+  {
+   "q": "mfanyakazi wetu anapata mafao ya uzazi NSSF, malipo yake ni asilimia ngapi ya kipato chake?",
+   "reg": "business",
+   "ask": "R"
+  },
+  {
+   "q": "mke wangu atajifungua, malipo ya NSSF ya uzazi yatakuwa kiasi gani ukilinganisha na mshahara?",
+   "reg": "rural",
+   "ask": "R"
+  },
+  {
+   "q": "NSSF maternity pay ni percent ngapi ya earnings?",
+   "reg": "mix",
+   "ask": "R"
+  },
+  {
+   "q": "malipo ya uzazi nssf ni asilimia ngap",
+   "reg": "typo",
+   "ask": "R"
+  },
+  {
+   "q": "NSSF uzazi kiwango cha malipo",
+   "reg": "fragment",
+   "ask": "R"
+  },
+  {
+   "q": "oya braza, NSSF ya uzazi inalipa asilimia ngapi?",
+   "reg": "mtaani",
+   "ask": "R"
+  }
+ ],
+ "employer_notification_deadline_before_retirement": [
+  {
+   "q": "Mwajiri anapaswa kuijulisha NSSF lini kuhusu kustaafu kwa mfanyakazi wake?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "mfanyakazi wangu anastaafu mwaka huu, nimjulishe NSSF muda gani kabla?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "tunataka kuipa NSSF taarifa ya kustaafu kwa mfanyakazi, tuiwasilishe ndani ya kipindi gani?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "mzee wetu wa kazi anastaafu karibuni, NSSF inapaswa kuambiwa lini na mwajiri?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "employer anapaswa ku-notify NSSF about retirement kabla ya muda gani?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "mwajiri amjulishe nssf kabla ya muda gan wa kustaafu",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "NSSF taarifa ya kustaafu mwajiri muda",
+   "reg": "fragment",
+   "ask": "D"
+  },
+  {
+   "q": "braza, boss anatakiwa kuiambia NSSF kabla ya muda gani mtu akistaafu?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "fund_payment_deadline_after_retirement_notification": [
+  {
+   "q": "NSSF inapaswa kumlipa mstaafu mafao yake ndani ya muda gani?",
+   "reg": "formal",
+   "ask": "D"
+  },
+  {
+   "q": "nimestaafu juzi, NSSF itanilipa pensheni yangu baada ya muda gani?",
+   "reg": "everyday",
+   "ask": "D"
+  },
+  {
+   "q": "mfanyakazi wetu amestaafu, NSSF inatakiwa kumlipa mafao kwa kipindi gani?",
+   "reg": "business",
+   "ask": "D"
+  },
+  {
+   "q": "babu amestaafu mwezi huu, pesa za NSSF zinamfikia baada ya muda gani?",
+   "reg": "rural",
+   "ask": "D"
+  },
+  {
+   "q": "after retirement NSSF inalipa benefits ndani ya muda gani?",
+   "reg": "mix",
+   "ask": "D"
+  },
+  {
+   "q": "nssf inalipa mafao ya kustaafu baada ya muda gan",
+   "reg": "typo",
+   "ask": "D"
+  },
+  {
+   "q": "NSSF malipo baada ya kustaafu muda",
+   "reg": "fragment",
+   "ask": "D"
+  },
+  {
+   "q": "mzee, nikistaafu NSSF inanilipa baada ya muda gani?",
+   "reg": "mtaani",
+   "ask": "D"
+  }
+ ],
+ "pensionable_age": [
+  {
+   "q": "Umri wa pensheni chini ya Sheria ya NSSF ni upi?",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "NSSF inasema mtu anapata pensheni akifikisha umri gani?",
+   "reg": "everyday",
+   "ask": "T"
+  },
+  {
+   "q": "wafanyakazi wetu wanafikisha umri gani wa pensheni kwa mujibu wa NSSF?",
+   "reg": "business",
+   "ask": "T"
+  },
+  {
+   "q": "mama yangu anafikia umri gani wa kupewa pensheni ya NSSF?",
+   "reg": "rural",
+   "ask": "T"
+  },
+  {
+   "q": "pensionable age ya NSSF ni miaka mingapi?",
+   "reg": "mix",
+   "ask": "T"
+  },
+  {
+   "q": "umri wa pensheni nssf ni upi",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "NSSF umri wa pensheni",
+   "reg": "fragment",
+   "ask": "T"
+  },
+  {
+   "q": "oya braza, pensheni ya NSSF ni umri gani?",
+   "reg": "mtaani",
+   "ask": "T"
+  }
+ ],
+ "fine_limit": [
+  {
+   "q": "Faini ya juu kabisa kwa kosa chini ya Sheria ya NSSF ni kiasi gani?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "mwajiri akikwepa kulipa NSSF anaweza kutozwa faini ya kiasi gani mahakamani?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "kampuni ikikutwa na kosa la NSSF, faini yake ya mwisho ni shilingi ngapi?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "mwajiri akishtakiwa kwa makosa ya NSSF mahakamani, atalipa faini ya hadi kiasi gani?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "maximum fine ya offence ya NSSF ni shilingi ngapi?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "faini kubwa ya kosa la nssf ni ngap",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "NSSF kosa faini ya juu",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "braza, kosa la NSSF linaleta faini ya mpaka shilingi ngapi?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "imprisonment_term_limit": [
+  {
+   "q": "Kosa chini ya Sheria ya NSSF linaweza kuleta kifungo cha muda gani?",
+   "reg": "formal",
+   "ask": "P"
+  },
+  {
+   "q": "mwajiri asiyelipa NSSF anaweza kufungwa jela kwa muda gani?",
+   "reg": "everyday",
+   "ask": "P"
+  },
+  {
+   "q": "mkurugenzi akihukumiwa kwa kosa la NSSF, kifungo chake ni cha hadi miaka mingapi?",
+   "reg": "business",
+   "ask": "P"
+  },
+  {
+   "q": "tukiacha kupeleka NSSF kabisa, tunaweza kufungwa kwa muda gani?",
+   "reg": "rural",
+   "ask": "P"
+  },
+  {
+   "q": "jail term ya offence ya NSSF ni mpaka lini?",
+   "reg": "mix",
+   "ask": "P"
+  },
+  {
+   "q": "kifungo cha kosa la nssf ni miaka mingap",
+   "reg": "typo",
+   "ask": "P"
+  },
+  {
+   "q": "NSSF kosa kifungo muda",
+   "reg": "fragment",
+   "ask": "P"
+  },
+  {
+   "q": "oya mkuu, kosa la NSSF linaweza kunipeleka jela kwa miaka mingapi?",
+   "reg": "mtaani",
+   "ask": "P"
+  }
+ ],
+ "medicines_vat_exempt": [
+  {
+   "q": "Dawa zinatozwa VAT au zimesamehewa?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "Je, dawa za binadamu zinatozwa VAT?",
+   "reg": "everyday",
+   "ask": "O",
+   "lead": "Hapana."
+  },
+  {
+   "q": "nauza dawa za mifugo duka langu, VAT kwenye mauzo yake ikoje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "dawa za Serikali na za duka la dawa, VAT yake ikoje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "medicines zina VAT au ni exempt kabisa?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "dawa zinatozwa vat au la",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "VAT dawa msamaha",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "oya braza, vifaa tiba VAT yake ikoje?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "medical_services_vat_exempt": [
+  {
+   "q": "Huduma za afya zimesamehewa VAT chini ya masharti gani?",
+   "reg": "formal",
+   "ask": "O"
+  },
+  {
+   "q": "kliniki yangu ndogo, VAT kwa wagonjwa inatozwa vipi?",
+   "reg": "everyday",
+   "ask": "O"
+  },
+  {
+   "q": "tunafungua zahanati ya binafsi, VAT kwenye huduma tunazotoa ikoje?",
+   "reg": "business",
+   "ask": "O"
+  },
+  {
+   "q": "mganga wa kijiji, VAT kwa matibabu yake ikoje?",
+   "reg": "rural",
+   "ask": "O"
+  },
+  {
+   "q": "medical services zinasamehewa VAT kwa masharti yapi?",
+   "reg": "mix",
+   "ask": "O"
+  },
+  {
+   "q": "huduma za afya zina vat au la",
+   "reg": "typo",
+   "ask": "O"
+  },
+  {
+   "q": "VAT huduma za afya masharti",
+   "reg": "fragment",
+   "ask": "O"
+  },
+  {
+   "q": "mkuu, daktari binafsi, VAT kwa huduma zake ikoje?",
+   "reg": "mtaani",
+   "ask": "O"
+  }
+ ],
+ "sdl_exemption_categories": [
+  {
+   "q": "Ni waajiri gani hawatozwi SDL chini ya Sheria ya Elimu ya Ufundi?",
+   "reg": "formal",
+   "ask": "W"
+  },
+  {
+   "q": "nani anasamehewa kulipa SDL?",
+   "reg": "everyday",
+   "ask": "W"
+  },
+  {
+   "q": "shule yetu binafsi iliyosajiliwa, SDL kwa walimu inatozwa vipi?",
+   "reg": "business",
+   "ask": "W"
+  },
+  {
+   "q": "kanisa letu lina wafanyakazi, SDL inatozwa kwa masharti gani?",
+   "reg": "rural",
+   "ask": "W"
+  },
+  {
+   "q": "SDL exemption inahusu employers wa aina gani?",
+   "reg": "mix",
+   "ask": "W"
+  },
+  {
+   "q": "sdl hawalipi nani",
+   "reg": "typo",
+   "ask": "W"
+  },
+  {
+   "q": "SDL msamaha makundi",
+   "reg": "fragment",
+   "ask": "W"
+  },
+  {
+   "q": "braza, shamba langu lenye vibarua, SDL inatozwa vipi?",
+   "reg": "mtaani",
+   "ask": "W"
+  }
+ ]
+}

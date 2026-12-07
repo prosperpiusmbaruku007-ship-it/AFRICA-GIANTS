@@ -403,6 +403,15 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         # 2026-12-06 (founder, Zanzibar scope; R28 read of TRA's own pages): individual income tax / PAYE bands are the SAME for Mainland and Zanzibar. A NEW row (224 -> 225) in the pending package (R48).
         ('zanzibar_individual_income_tax_same_bands', ('mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara', 'vilevile', 'TZS 270,000', 'TZS 128,000 + 30%'), ('ZRA', 'tofauti'),
          'TRA Income Tax for Individuals (capture 2026-12-04) prints identical Mainland and Zanzibar PAYE tables; At-a-Glance 2025/26 section 4.0 is one table for both; the row must never send a PAYE question to ZRA'),
+        # 2026-12-07 (founder: scope facts as locked facts now): EIGHT NEW rows (225 -> 233) in the pending package (R48). Each gate pins the value and refuses the commonest wrong reading.
+        ('vat_exempt_unprocessed_agricultural_produce', ('mifugo hai', 'maziwa ya ng\'ombe na mbuzi', 'unga wa mahindi na wa ngano', 'ambazo hazijasindikwa'), ('asilimia 18',), 'VAT Act Schedule Part I, the livestock and basic agricultural products item'),
+        ('vat_exports_zero_rated', ('Asilimia 0 (zero-rated)', 'nje ya Jamhuri ya Muungano', 'duty-free'), ('asilimia 18',), 'VAT Act: goods exported are zero-rated; export means removal to a place outside the United Republic, so Zanzibar is not an export'),
+        ('vat_education_services_exempt', ('imesamehewa VAT', 'iliyoidhinishwa na Waziri wa elimu', 'vyuo vikuu'), ('asilimia 18',), 'VAT Act Schedule Part I, the educational services item'),
+        ('vat_residential_property_exempt', ('ardhi wazi', 'nyumba ya kuishi', 'TZS 50,000,000', 'miaka miwili'), ('asilimia 18',), 'VAT Act Schedule Part I, the immovable property item'),
+        ('vat_insurance_exempt_kinds', ('bima ya maisha na ya afya', 'bima ya fidia ya wafanyakazi', 'bima mtawanyo (reinsurance)', 'Sheria ya Fedha 2025'), ('bima zote',), 'VAT Act Schedule Part I, the intermediary services item; Finance Act 2025 adds reinsurance'),
+        ('vat_exempt_education_materials', ('vitabu vilivyochapishwa', 'kamusi', 'ramani', 'mtu mwenye leseni'), ('asilimia 18',), 'VAT Act Schedule Part I, the education material item; Finance Act 2025 narrows newspapers'),
+        ('nssf_coverage_scope', ('Sheria inahusu Tanzania Bara', 'waliojiajiri', 'wageni walioajiriwa Tanzania Bara'), ('ya lazima', 'ya hiari'), 'NSSF Act Part III: the Act applies to ...; it says neither compulsory nor voluntary'),
+        ('tin_apply_duty_scope', ('Mtu yeyote', 'siku 15', 'Sheria ya Fedha 2026'), ('raia pekee', 'wageni'), 'Tax Administration Act TIN section as substituted by Finance Act 2026 s.72: a person, no citizenship limb; the row states nothing about non-citizens'),
         ('GN605A_sector_count', ('sekta 16', 'hakina kiwango kimoja'), ('ndogo 46', 'sekta ndogo'),
          'GN 605A First Schedule lists 16 sectors; the Order does not state a sub-sector count (46 was our count of lettered sub-items, not a figure the Order states)'),
         ('GN605A_key_sector_rates', ('one- and two-star hotels and lodgings', 'TZS 195,000'), ('Hotel bars/restaurants',),

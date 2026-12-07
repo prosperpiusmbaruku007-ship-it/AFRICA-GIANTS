@@ -290,12 +290,12 @@ One short Swahili statement per fact (WhatsApp length, figure first, no history,
 - **Note:** from the Swahili index row
 - **Checks:** OK
 
-### 37. `company_name_reservation_fee` (company_registration) — **not approved**
+### 37. `company_name_maintenance_fee` (company_registration) — **not approved**
 
-- **Fact (served index row):** company name reservation fee: company name reservation fee: 50,000 TZS
+- **Fact (served index row):** company name maintenance fee: company name maintenance fee: 50,000 TZS
 - **Swahili statement:** Ada ya utunzaji wa jina la kampuni ni TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026).
 - **Source:** https://www.brela.go.tz/pages/tozo-za-kampuni | status: CONFIRMED (2026-09-02) -- value unchange | verified_by: yes
-- **Note:** RE-CHECKED 2026-12-05 against the LIVE BRELA fee page (capture brela_ada_kampuni_20261205T193934Z.html, item 3, label 'utunzaji' = maintenance, now used instead of 'kuhifadhi'); HIGH churn, approval expires after 30 days; effective date unknown (CLAUDE.md Section 11). HELD 2026-12-07 (advisor): statement says 'utunzaji' (maintenance) but the FACT says 'reservation'. RE-READ 2026-12-07T22:03Z (live page, sha256 5f2fc411..., byte-identical to the 2026-12-05 capture): item 3 reads 'Ada ya utunzaji wa Jina la Kampuni 50,000/=' and nothing on the page says reservation (kuhifadhi) or whether it recurs. The statement uses the page's own label and is NOT changed; the FACT's meaning ('reservation', also the key and the served row 224-index text) is unsupported and is queued for correction (docs/regen_pending.md, docs/r28_queue.md). NOT approved; resent
+- **Note:** RE-CHECKED 2026-12-05 against the LIVE BRELA fee page (capture brela_ada_kampuni_20261205T193934Z.html, item 3, label 'utunzaji' = maintenance, now used instead of 'kuhifadhi'); HIGH churn, approval expires after 30 days; effective date unknown (CLAUDE.md Section 11). RESOLVED 2026-12-07 (advisor, founder): the fact and its key are RENAMED company_name_maintenance_fee (they said 'reservation'); the statement already used the page's own word 'utunzaji', so its text is unchanged and it is resent for approval. History of the hold: RE-READ 2026-12-07T22:03Z (live page, sha256 5f2fc411..., byte-identical to the 2026-12-05 capture): item 3 reads 'Ada ya utunzaji wa Jina la Kampuni 50,000/=' and nothing on the page says reservation (kuhifadhi) or whether it recurs. The statement uses the page's own label and is NOT changed; the FACT's meaning ('reservation', also the key and the served row 224-index text) is unsupported and is queued for correction (docs/regen_pending.md, docs/r28_queue.md). NOT approved; resent
 - **Checks:** OK
 
 APPROVED: &nbsp; CHANGES: &nbsp; REJECT:

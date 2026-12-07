@@ -826,5 +826,98 @@
    "text_sha256": "2799255da5faddd16204f5697c76b316a80c3208cdcc7018db95672d31b00c57",
    "source": "statement batch 6, founder approval 2026-12-07 (advisor review of 2f8c783)"
   }
+ },
+ "07": {
+  "unpaid_contribution_penalty_rate": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 1,
+   "text_sha256": "91a981d6ed4a91ba7b92c95df166522f2ec1d7cc5729f4a95a697bd3fb97a38b",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  },
+  "unpaid_contribution_penalty_frequency": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 2,
+   "text_sha256": "49650906dfda45be9c13d275eb38a97d79ad667ac8baf09a22591e955a9234b0",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  },
+  "minimum_monthly_contributions_for_retirement_pension": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 3,
+   "text_sha256": "82fc53a12dbf9837e29c50b00f52fab1583e70054f088dace9f50e73ae86a045",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  },
+  "duration_of_maternity_cash_benefit": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 4,
+   "text_sha256": "8e0a9d118cf7e90d2fc3e86f25865fee58a7d35d6083aecdd95bc489d6543fad",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  },
+  "maternity_cash_benefit_rate": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 5,
+   "text_sha256": "42a65dcdce1d0d3bee399487293e6f44554a21140ca72c297fa38c70bbfa820c",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  },
+  "employer_notification_deadline_before_retirement": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 6,
+   "text_sha256": "02e6752f64591f029869faeb60bfbd0213e3181bb0179815239169d4ba52e7ee",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  },
+  "fund_payment_deadline_after_retirement_notification": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 7,
+   "text_sha256": "fed209f87a7a123fcd2f789baa033fc3a787639d155b2c41c287bd7fd14b46fd",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  },
+  "pensionable_age": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 8,
+   "text_sha256": "160f49b2413171bfd9e7359dd3650dfb1663c05bb148cd0581a42aa64a5e5289",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  },
+  "fine_limit": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 9,
+   "text_sha256": "1ee8c2ab92a8ca70088b76bcdbc0c394caf5d2873cecdaf2ea04307d76d4f5c7",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  },
+  "imprisonment_term_limit": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 10,
+   "text_sha256": "4ace0a112d866476d51a621db58de49f12f26ed672d38e68ffcabb7073d67f21",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  },
+  "medicines_vat_exempt": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 11,
+   "text_sha256": "c391b4d7968f47a44bf7ddfd15860dc0895383eb6883a083f9df0542f56fde54",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  },
+  "medical_services_vat_exempt": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 12,
+   "text_sha256": "8aa3f9d2364852b1dd7e9f76337ae8f2fed4feb3a08eb992222e64eb86dd9b88",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  },
+  "sdl_exemption_categories": {
+   "by": "founder",
+   "date": "2026-12-07",
+   "number": 13,
+   "text_sha256": "b27bc18dc49a7ff91b2a55f4c0935d108a8d65e62f0b6abe6aae044e1c8ea4c5",
+   "source": "statement batch 7, founder approval 2026-12-07 (all 13), after the advisor's review"
+  }
  }
 }
