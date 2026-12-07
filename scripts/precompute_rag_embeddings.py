@@ -1018,6 +1018,12 @@ _NOISE_KEYS_REVIEWED = {
     # confirmed sibling to merge it INTO -- merging into the WCF fact would be exactly the
     # unconfirmed inference this project already declined to make).
     'late_payment_penalty_rate',
+    # 2026-12-08 (founder, item 7; R37, R25): two BARE STRINGS with no fact/source fields, 'registration_certificate_processing_time_new: 1 days' and 'compliance_license_processing_time_old: 28 days'. R25 test:
+    # (1) defect repaired: nothing in our sources supports either figure (docs/r28_reads_2026_12_07_batch11.md: BRELA FAQ Q8 says the certificate is issued within THREE days, the BRELA newsletter says a business
+    # licence within three working days, and three captured BRELA service pages state no processing time); the first was the traced source of nat_41's fabricated "siku 1" (see the [167] note in the FACT_GROUPS block).
+    # (2) correct output damaged by dropping them: none; registration_certificate_processing_time already states the sourced 3 days. They are moved to the BLOCKED list (docs/statements_status_2026_12_07.md, group D).
+    'registration_certificate_processing_time_new',
+    'compliance_license_processing_time_old',
     'exemption_category_government_departments',
     'exemption_category_diplomatic_missions',
     'exemption_category_religious_institutions',

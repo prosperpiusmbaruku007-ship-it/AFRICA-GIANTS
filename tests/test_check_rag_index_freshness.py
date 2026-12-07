@@ -462,7 +462,7 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
     assert report["content_build_error"] is None, report
     # 2026-12-06 (R48): the pending package now ADDS a row (zanzibar_individual_income_tax_same_bands, 224 -> 225), so the check reports the COUNT difference instead of per-row detail.
     for _d in ("kaggle/rag_facts_text.json", "chike-inference/rag_facts_text.json"):
-        assert report["diverging"][_d]["reason"] == "row count differs" and report["diverging"][_d]["built_rows"] == 240 and report["diverging"][_d]["served_rows"] == 224, (_d, report["diverging"][_d])   # 2026-12-07: 225 -> 233 built (the scope facts)
+        assert report["diverging"][_d]["reason"] == "row count differs" and report["diverging"][_d]["built_rows"] == 238 and report["diverging"][_d]["served_rows"] == 224, (_d, report["diverging"][_d])   # 2026-12-07: 225 -> 233 built (the scope facts)
     for _d in ("kaggle", "chike-inference"):
         with open(os.path.join(REPO, _d, "rag_facts_text.json"), encoding="utf-8") as _fh:
             _srv = json.load(_fh)
@@ -479,7 +479,7 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
         assert "Waziri wa Fedha anaweza kusamehe kwa Gazeti" in _served[174], (_d, "row 174 carries the REVISED exemption wording")
         assert _served[215].startswith("Annual return ya BRELA kwa kampuni inapaswa kuwasilishwa lini?"), (_d, "row 215 is the company annual-return row")
     assert report["embedding_rows_match"] is False, report            # the pending package adds a row (225 built, 224 embedded; R48)
-    assert report["built_rows"] == 240, report["built_rows"]   # 2026-12-07: 233 -> 240 (SEVEN ELRA rows)
+    assert report["built_rows"] == 238, report["built_rows"]   # 2026-12-08: 240 -> 238 (two unsourced BRELA bare strings dropped, item 7)   # 2026-12-07: 233 -> 240 (SEVEN ELRA rows)
     assert report["_stale_inputs_is_provenance_only"], "the provenance label is gone"
     assert not report["missing_inputs"] and not report["missing_artifacts"], (
         f"a missing file is a setup bug, not a stale index: {report}")
@@ -502,7 +502,7 @@ def _real_texts():
     spec.loader.exec_module(mod)
     texts, err = mod.built_fact_texts(REPO)
     assert err is None, f"the builder itself failed, so these arms cannot run: {err}"
-    assert texts and len(texts) == 240, f"unexpected builder output: {texts and len(texts)}"   # 225 -> 233 (2026-12-07: EIGHT scope-fact rows in the pending package, R48)   # 224 -> 225 (2026-12-06: zanzibar_individual_income_tax_same_bands, a NEW row in the pending package, R48)   # 220 -> 224 (2026-11-24b: medicines, PAYE base, SDL deemed month, WCF base; PENDING the Kaggle regen)
+    assert texts and len(texts) == 238, f"unexpected builder output: {texts and len(texts)}"   # 225 -> 233 (2026-12-07: EIGHT scope-fact rows in the pending package, R48)   # 224 -> 225 (2026-12-06: zanzibar_individual_income_tax_same_bands, a NEW row in the pending package, R48)   # 220 -> 224 (2026-11-24b: medicines, PAYE base, SDL deemed month, WCF base; PENDING the Kaggle regen)
     return texts
 
 
@@ -545,10 +545,14 @@ def test_content_limb_passes_on_the_real_built_texts():
     # FORTY-SECOND FLIP (2026-12-06d), back to PENDING: row 74 is built with the Swahili-first GN 605A range text (lowest rate TZS 80,000) and served with the old "floor" wording; nothing else differs.
     assert ok is False, f"the real builder's output now matches the served index: the row-74 regen has landed. Flip back to `ok is True`, REAL == SERVED, and re-assert row 74: {rep}"
     assert rep["content_matches"] is False
-    assert len(REAL_TEXTS) == 240 and len(SERVED_TEXTS) == 224        # the pending package adds NINE rows (R48): zanzibar + the eight scope facts of 2026-12-07
-    assert "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara" in REAL_TEXTS[224]
-    assert [i for i in range(224) if REAL_TEXTS[i] != SERVED_TEXTS[i]] == [1, 25, 57, 58, 59, 74, 97, 104, 111, 153, 169, 170, 182, 207, 214]      # 2026-12-08: + 59 (efd_receipt_per_transaction_no_minimum, scoped to EFD users, manual-receipt sentence dropped); 2026-12-07 (batch 11): + 153 (minimum_monthly_contributions_maternity_benefit: its auto `key: value` row now carries the 12-of-36 limb, R28); 2026-12-08: + 57, 58 (EFD rule reversal), 104 (VAT-threshold row re-led, only the opening words), 111 (minimum_directors single shareholder), 182 (BRELA fee group, three absent June lines dropped) -- all in commit 22a303d; 97 = company_name_maintenance_fee (renamed in place 2026-12-07), 25 = royalties_wht_rate, 169/170 = presumptive_tax_bands / _ceiling (keys renamed 2026-12-07, row text lost the '2022'/'100m' words) (the 5% sports-entity limb deleted by Finance Act 2026 s.27(c)(i)(aa), 2026-12-07)
-    assert "TZS 300,000 kwa kampuni" in REAL_TEXTS[1] and "alama 5" in SERVED_TEXTS[1] and "kiinua mgongo" in REAL_TEXTS[214] and "TZS 300,000 (kampuni)" in REAL_TEXTS[207]
+    assert len(REAL_TEXTS) == 238 and len(SERVED_TEXTS) == 224        # the pending package adds NINE rows (R48): zanzibar + the eight scope facts of 2026-12-07
+    assert "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara" in REAL_TEXTS[222]
+    # 2026-12-08 (item 7): the two unsourced BRELA bare strings (served rows 123 and 124) are DROPPED from the build, so every later row shifts by two and a POSITIONAL diff is meaningless. The pin is therefore CONTENT-based:
+    # the served rows whose text is not in the build, by their served position. (Before the drop it was [1, 25, 57, 58, 59, 74, 97, 104, 111, 153, 169, 170, 182, 207, 214].)
+    _built = set(REAL_TEXTS)
+    assert [i for i, t in enumerate(SERVED_TEXTS) if t not in _built] == [1, 25, 57, 58, 59, 74, 97, 104, 111, 123, 124, 153, 169, 170, 182, 207, 214]
+    assert "registration certificate processing time new" in SERVED_TEXTS[123] and "compliance license processing time old" in SERVED_TEXTS[124]      # 2026-12-08: + 59 (efd_receipt_per_transaction_no_minimum, scoped to EFD users, manual-receipt sentence dropped); 2026-12-07 (batch 11): + 153 (minimum_monthly_contributions_maternity_benefit: its auto `key: value` row now carries the 12-of-36 limb, R28); 2026-12-08: + 57, 58 (EFD rule reversal), 104 (VAT-threshold row re-led, only the opening words), 111 (minimum_directors single shareholder), 182 (BRELA fee group, three absent June lines dropped) -- all in commit 22a303d; 97 = company_name_maintenance_fee (renamed in place 2026-12-07), 25 = royalties_wht_rate, 169/170 = presumptive_tax_bands / _ceiling (keys renamed 2026-12-07, row text lost the '2022'/'100m' words) (the 5% sports-entity limb deleted by Finance Act 2026 s.27(c)(i)(aa), 2026-12-07)
+    assert "TZS 300,000 kwa kampuni" in REAL_TEXTS[1] and "alama 5" in SERVED_TEXTS[1] and "kiinua mgongo" in REAL_TEXTS[212] and "TZS 300,000 (kampuni)" in REAL_TEXTS[205]
     assert "cha chini kabisa ni TZS 80,000" in REAL_TEXTS[74] and "floor" in SERVED_TEXTS[74] and "floor" not in REAL_TEXTS[74]
     assert "s.103(1)(a)" in SERVED_TEXTS[62] and "TZS 200,000" not in SERVED_TEXTS[62]
     assert "sekta ndogo" not in SERVED_TEXTS[73] and "one- and two-star hotels and lodgings" in SERVED_TEXTS[75] and "Hotel bars/restaurants" not in SERVED_TEXTS[75]
