@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 105,
-    "declared": 53,
+    "files": 107,
+    "declared": 55,
     "undeclared": 52,
     "superseded": 3
   },
@@ -696,6 +696,26 @@
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
       "superseded": false
+    },
+    "tra/tra_page_efd-vfd-suppliers_20261207T124843Z.html": {
+      "sha256": "b8c63ba283937f84ec745f10b88f4ffb2cb6833156c7f72bd3c4ee58955ce594",
+      "bytes": 57220,
+      "captured_local_mtime_utc": "2026-12-07T12:48:45Z",
+      "kind": "portal",
+      "edition": "live capture of tra.go.tz EFD/VFD Suppliers page at 2026-12-07T12:48:43Z",
+      "edition_evidence": "fetched with curl, 57220 bytes, sha256 b8c63ba283937f84... (prefix). The capture timestamp is IN THE FILENAME. Reads: 'Obligation to Acquire and Use EFD/VFD: A person who supplies goods, renders services or receives payment ... whose his/her annual turnover is assessed to be Tzs.11 million and above shall acquire and issue fiscal receipt by using fiscal device'.",
+      "superseded": false,
+      "note": "Regulator summary page, not the instrument; no year label, effective date unknown. Source of the 2026-12-07 EFD rule reversal (docs/decisions/2026-12-07_efd_rule_reversal.md)."
+    },
+    "tra/tra_page_know-about-e-fiscal-devices-efd_20261207T124843Z.html": {
+      "sha256": "820dfdafa6baa2cde0990db4d9ddec287e107559fa7fc000f9092e21835c3a8b",
+      "bytes": 62316,
+      "captured_local_mtime_utc": "2026-12-07T12:48:55Z",
+      "kind": "portal",
+      "edition": "live capture of tra.go.tz E-Fiscal Devices (EFD) page at 2026-12-07T12:48:43Z",
+      "edition_evidence": "fetched with curl, 62316 bytes, sha256 820dfdafa6baa2cd... (prefix). The capture timestamp is IN THE FILENAME. Reads: 'The second phase includes non VAT registered traders ... Persons who are not VAT registered with a turnover ranging from TSHS 11 million and above per year'.",
+      "superseded": false,
+      "note": "Regulator summary page, not the instrument; no year label, effective date unknown. Describes a phased roll-out, which is why it does not settle the threshold alone."
     },
     "tra/tra_paye_sw.html": {
       "sha256": "d8e6620e301ed250460b363f0ee4c8c39426a5f04ec3f67d46d3d40a5425e3de",

@@ -46,9 +46,15 @@ def test_D_FIDELITY_7_blocks_the_fabricated_threshold_and_passes_a_correct_body(
     """⛔ THE PLANT. The dirty specimen is the live 2026-10-06 reply for eval_347, verbatim.
     The clean one is the correct no-threshold answer, which must NOT flag — a guard that flags
     the right answer is worse than one that misses the wrong one, because it blanks gold."""
-    dirty = "Kizingiti cha kuanza kutumia EFD ni mauzo ya TZS 11,000,000 kwa mwaka."
-    clean = ("EFD inahitajika kwa default kwa kila mfanyabiashara; hakuna kizingiti cha "
+    # 2026-12-07 (EFD reversal, docs/decisions/2026-12-07_efd_rule_reversal.md): the rule flipped to TRA's
+    # TZS 11,000,000 line, so the 2026-10-06 specimen ("EFD threshold is TZS 11,000,000") is now TRUE for a
+    # person not registered for VAT, and the superseded 2026-08-29 claim ("no threshold") is the one that is
+    # wrong. The founding specimen is the reply that states the superseded rule; the clean body states the
+    # current one. Both directions are asserted, so the guard cannot go inert or blank gold.
+    dirty = ("EFD inahitajika kwa default kwa kila mfanyabiashara; hakuna kizingiti cha "
              "mauzo. Usajili wa VAT ni TZS 200,000,000 kwa mwaka.")
+    clean = ("Kizingiti cha kuanza kutumia EFD ni mauzo ya TZS 11,000,000 kwa mwaka kwa asiye na "
+             "namba ya VAT. Usajili wa VAT ni TZS 200,000,000 kwa mwaka.")
     assert fidelity.body_states_wrong_threshold(dirty) is True, (
         "D-FIDELITY-7 no longer fires on its own founding specimen — it is INERT, which is "
         "byte-identical from the outside to a clean sweep from a sound rule")
@@ -435,6 +441,12 @@ def test_the_committed_key_table_exists_and_lists_rows_that_really_narrow():
         specimen = old_row["correct_answer_sw"]
         assert score_question(old_row, specimen, []) is True, (
             f"{qid}: the old gold does not satisfy its own old key — bad specimen")
+        if qid == "eval_355":
+            # 2026-12-07: the EFD reversal re-keyed eval_355 back to the TZS 11,000,000 line, so its
+            # 2026-10-09 narrowing no longer exists. Allowed ONLY for this row and ONLY if the current gold
+            # carries the reversal's wording; any other row accepting its old gold is still a defect.
+            assert "11,000,000" in new["correct_answer_sw"], "eval_355 key reverted without the reversal"
+            continue
         assert score_question(new, specimen, []) is False, (
             f"{qid} is listed as narrowing but the CURRENT key still accepts the OLD gold "
             f"answer. Then the row can never show a key-correction delta and listing it "

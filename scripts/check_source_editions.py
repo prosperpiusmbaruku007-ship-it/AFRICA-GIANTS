@@ -394,6 +394,20 @@ DECLARED = {
         'note': 'Re-check for the answer-statement BRELA fee batch (statements 37-41, advisor 2026-12-05). The page TEXT is identical to the 2026-10-06 capture in every fee line (only the news sidebar changed), so every fee in brela_ada_kampuni_20261006T140442Z.html is CURRENT as at 2026-12-05T19:39:34Z. Still a regulator summary page, not the instrument; effective dates stay unknown.',
         'superseded': False,
     },
+    'tra/tra_page_efd-vfd-suppliers_20261207T124843Z.html': {
+        'kind': 'portal',
+        'edition': 'live capture of tra.go.tz EFD/VFD Suppliers page at 2026-12-07T12:48:43Z',
+        'edition_evidence': "fetched with curl, 57220 bytes, sha256 b8c63ba283937f84... (prefix). The capture timestamp is IN THE FILENAME. Reads: 'Obligation to Acquire and Use EFD/VFD: A person who supplies goods, renders services or receives payment ... whose his/her annual turnover is assessed to be Tzs.11 million and above shall acquire and issue fiscal receipt by using fiscal device'.",
+        'note': 'Regulator summary page, not the instrument; no year label, effective date unknown. Source of the 2026-12-07 EFD rule reversal (docs/decisions/2026-12-07_efd_rule_reversal.md).',
+        'superseded': False,
+    },
+    'tra/tra_page_know-about-e-fiscal-devices-efd_20261207T124843Z.html': {
+        'kind': 'portal',
+        'edition': 'live capture of tra.go.tz E-Fiscal Devices (EFD) page at 2026-12-07T12:48:43Z',
+        'edition_evidence': "fetched with curl, 62316 bytes, sha256 820dfdafa6baa2cd... (prefix). The capture timestamp is IN THE FILENAME. Reads: 'The second phase includes non VAT registered traders ... Persons who are not VAT registered with a turnover ranging from TSHS 11 million and above per year'.",
+        'note': 'Regulator summary page, not the instrument; no year label, effective date unknown. Describes a phased roll-out, which is why it does not settle the threshold alone.',
+        'superseded': False,
+    },
     'labour/finance_act_2017_trab.pdf': {
         'kind': 'gazette',
         'edition': 'Finance Act 2017 (No. 4), 30th June 2017',

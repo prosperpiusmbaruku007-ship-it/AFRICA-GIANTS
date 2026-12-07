@@ -796,9 +796,9 @@ _STATUTORY_THRESHOLDS = {
 # D-FIDELITY-7, EFD SCOPE CLAIMS (2026-12-07). A sentence naming EFD that denies any threshold, or says every business must use EFD whatever its turnover, is the superseded 2026-08-29 position and is
 # now WRONG for a person not registered for VAT. A sentence that names VAT is left alone: 'aliyesajiliwa VAT anatumia EFD bila kujali kiasi cha mauzo' is the TRUE VAT-registered limb. That errs
 # toward silence (a wrong claim that also names VAT escapes), the only direction a guard that replaces text may err in. 'Si kila biashara ...' is a denial, not the claim.
-_EFD_NO_THRESHOLD = re.compile(r"(?:haina|hakuna|hakina|hamna)\s+kizingiti|(?:no|without)\s+(?:turnover\s+)?threshold", re.IGNORECASE)
-_EFD_EVERYONE = re.compile(r"bila\s+kujali\s+(?:kiasi\s+cha\s+)?(?:mauzo|mapato)|regardless\s+of\s+(?:sales|turnover)|kila\s+(?:biashara|duka|mtu)[^.?!]{0,60}efd|every\s+(?:business|shop)[^.?!]{0,60}efd", re.IGNORECASE)
-_EFD_SCOPE_NEGATED = re.compile(r"(?:si|sio|siyo|not)[\s,]*$", re.IGNORECASE)
+_EFD_NO_THRESHOLD = re.compile(r"(?:haina|hakuna|hakina|hamna)\s+kizingiti|\b(?:no|without)\s+(?:turnover\s+)?threshold\b", re.IGNORECASE)
+_EFD_EVERYONE = re.compile(r"bila\s+kujali\s+(?:kiasi\s+cha\s+)?(?:mauzo|mapato)|regardless\s+of\s+(?:sales|turnover)|kila\s+(?:biashara|duka|mtu)[^.?!]{0,60}\befd\b|every\s+(?:business|shop)[^.?!]{0,60}\befd\b", re.IGNORECASE)
+_EFD_SCOPE_NEGATED = re.compile(r"(?:\bsi\b|\bsio\b|\bsiyo\b|\bnot\b)[\s,]*$", re.IGNORECASE)
 _THRESHOLD_SUBJECT = {
     "makadirio": "presumptive", "makisio": "presumptive", "presumptive": "presumptive",
     "kusajili vat": "vat_registration", "kujisajili vat": "vat_registration",
