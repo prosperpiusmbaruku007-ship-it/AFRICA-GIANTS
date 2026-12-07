@@ -449,7 +449,7 @@ def test_a_planted_section_number_or_authority_in_an_answer_is_rejected_and_a_cl
 
 
 def test_every_step3_bank_file_is_listed_and_a_draft_never_enters_the_gate_listing():
-    assert PB.answer_bank_files() == sorted([BANK, BANK_C, BANK_D, BANK_E])
+    assert PB.answer_bank_files() == sorted([BANK, BANK_C, BANK_D, BANK_E, "step3_answer_rules_f.json"])  # f (RT07) is built but unreviewed; deliberately not in the reviewed-bank loops below
     assert all(row[1] != "APPROVED" for row in PB.answer_status_table()) or PB.approved_answer_banks()
 
 

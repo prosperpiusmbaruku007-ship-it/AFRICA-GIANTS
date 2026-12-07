@@ -403,7 +403,20 @@ PINNED = {
     # directly against the shipped kaggle/rag_facts_text.json, not assumed from the log.
     # 2026-12-07 (R28 reversal, R37; HELD package): the served row still says 'HAKUNA kizingiti cha mauzo' (the 2026-08-29 reading); the rewritten row (VAT-registered always, otherwise TZS 11,000,000 or more) is in the BUILT index. Return this pin to
     # ("present_elsewhere", "TZS 11,000,000 au zaidi") when the regen lands; a redundant pending_r15 entry is stale weight.
-    "efd_not_every_business": ("present_elsewhere", "TZS 11,000,000 au zaidi"),
+    # 2026-12-08 (R48, HELD package; commit 22a303d): the served index still carries the pre-reversal row 57/58 and the pre-2026-12-05 BRELA fee-group passage (built row 182 differs). Pinned as pending_r15 so the check reports
+    # them as PENDING, not stale. REMOVE these 12 entries (efd_not_every_business returns to ("present_elsewhere", "TZS 11,000,000 au zaidi")) when the regen lands; a redundant pending_r15 entry is stale weight.
+    "efd_not_every_business": ("pending_r15", None),
+    "memorandum_articles_of_association_filing_fee": ("pending_r15", None),
+    "stamp_duty_per_copy_memorandum_articles_copy": ("pending_r15", None),
+    "stamp_duty_form_14b_fee": ("pending_r15", None),
+    "document_acceptance_registration_fee": ("pending_r15", None),
+    "document_certification_fee_per_page": ("pending_r15", None),
+    "file_search_fee": ("pending_r15", None),
+    "file_search_report_fee": ("pending_r15", None),
+    "document_filing_fee_section_12_act_excluding_balance_sheet": ("pending_r15", None),
+    "balance_sheet_filing_fee_section_12_act": ("pending_r15", None),
+    "late_filing_penalty_monthly_fee_section_12_act": ("pending_r15", None),
+    "certified_copy_certificate_of_registration_fee": ("pending_r15", None),
     # needle narrowed: bare 'asilimia 0.5' is no longer unique (row 67, osha_vs_wcf_roles,
     # also now states the WCF rate inline as part of its own explanation).
     "wcf_rate_0_5_percent_confirmed": ("present_elsewhere", "asilimia 0.5 ya jumla"),
@@ -626,6 +639,9 @@ def check(facts_path=FACTS_PATH, index_path=INDEX_PATH):
             verdict, reason = _grouped_verdict(key, locked, index)
             if verdict == "grouped":
                 report["grouped"].append(key)
+            elif PINNED.get(key, (None,))[0] == "pending_r15":
+                # 2026-12-08: a group passage rebuilt in a HELD regen package is PENDING, not stale; only an explicit pin says so.
+                report["pending_r15"].append(key)
             else:
                 report["drift_pin_stale"].append(
                     {"key": key, "expected_substring": None, "reason": reason})

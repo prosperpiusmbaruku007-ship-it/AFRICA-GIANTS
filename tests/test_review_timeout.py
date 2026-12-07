@@ -154,7 +154,7 @@ def test_a_BLANKING_guard_is_recorded_and_the_item_it_makes_is_refused():
 
 def test_a_REPLACING_guard_is_recorded():
     r, t = _guarded("Kizingiti cha kuanza kutumia EFD ni kiasi gani?",
-                    "Kizingiti cha kuanza kutumia mashine ya EFD ni mauzo ya TZS 11,000,000 kwa mwaka.", facts=["Ukweli."])
+                    "EFD haina kizingiti cha mauzo kwa mwaka; kila biashara inahitaji mashine ya risiti.", facts=["Ukweli."])  # 2026-12-08: the superseded claim, since TZS 11,000,000 is now the correct EFD line
     assert t["guards"] == ["replaced"] and t["path"] == "clarification" and t["model_calls"] >= 1
 
 
