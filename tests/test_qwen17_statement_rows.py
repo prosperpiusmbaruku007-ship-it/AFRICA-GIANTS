@@ -75,7 +75,7 @@ def test_the_builder_adds_approved_statement_rows_of_all_three_types():
     assert ("AN01", True) in kinds and ("H02", True) in kinds and ("H01", False) in kinds
     for r in rows:
         assert not B.check_row(dict(r, id="t")), (r["question"], B.check_row(dict(r, id="t")))
-    keys_with_rows = {r["source"] for r in rows}
+    keys_with_rows = {x for r in rows for x in r["source"].split("+")}      # two-part rows (growth pass, 2026-12-07) name two sources joined by +
     assert keys_with_rows == {"ap:" + k for k in SR.approved_statements() if SR.authored().get(k)}
     B.ROWS.clear()
 
