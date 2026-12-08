@@ -13,6 +13,7 @@ audit of an older dataset can never clear a newer one. Checks (every one over EV
   A4 statement_rows_pinned        an answer from an approved statement is the pinned text, a sentence-subset of it, or a HEADLINE-PRESERVING variant: it may drop the first sentence only when the question names something only a
                                   later sentence holds, when it is a polar answer (lead + a chosen sentence), or when the headline does not answer the ask (the rule in build_dataset.tailor)
   A5 no_abbreviation_ending       no answer sentence ends in an abbreviation that needs a following number or word ("kwa fomu Na.", "Kif.", "Cap.", "k.m.")
+  A7 multipart_uncovered_has_s1  an authored multi-part question whose statement leaves a part uncovered carries the S1 string for it; a nominated-but-unadjudicated one fails
   A6 capture_dates (LISTED, not failed)  an answer carrying a capture date such as "(jedwali la ada la BRELA, 5 Desemba 2026)": the founder decides whether to drop them
 
 Plants: `plant()` runs every check on a violating row and on a clean row; tests/test_audit_dataset.py asserts each limb fires and stays quiet (R26)."""
@@ -127,7 +128,25 @@ def a5(r, B=None):
     return ["answer ends a sentence in an abbreviation"] if _ABBREV_BAD.search(r["answer"]) else []
 
 
-CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5)]
+def a7(r, B=None):
+    """A7 multipart_uncovered_has_s1 (founder, 2026-12-08, sample row q17_05206): an authored question adjudicated `uncovered` (multipart_adjudication.json) must be answered with the covered part AND the S1 string
+    for the part with no information; and an authored question the detector nominates but nobody adjudicated fails (it cannot slip past)."""
+    if r["kind"] != "answer" or not r.get("covers"):
+        return []
+    import multipart as MP
+    tpl = str(r.get("template") or "")
+    if not tpl.startswith(("apst:", "apdis:")):
+        return []
+    key = tpl.split(":")[1]
+    part = MP.uncovered_part(key, r["question"])
+    if part:
+        return [] if ("Sina taarifa kuhusu " + part + ".") in r["answer"] else ["multi-part question with an uncovered part, answered without the S1 string for it (" + part + ")"]
+    if MP.looks_multipart(r["question"]) and not MP.adjudicated(key, r["question"]):
+        return ["multi-part-looking authored question never adjudicated (multipart_adjudication.json)"]
+    return []
+
+
+CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A7_multipart_uncovered_has_s1", a7)]
 
 
 def audit(rows, B):
@@ -183,12 +202,14 @@ def plant(B):
         "A2_understand_slots_grounded": und({"numbers_raw": ["12"], "slots": {"employee_count": 12}}),
         "A3_banned_patterns": ans("Kwa kifungu 12 unalipa.", ["x"]),
         "A5_no_abbreviation_ending": ans("Tumia fomu Na.", ["x"]),
+        "A7_multipart_uncovered_has_s1": ans("Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5.", ["x"], template="apst:nssf_penalty:9", question="nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?"),
     }
     good = {
         "A1_answer_numbers_in_facts": ans("Kiwango ni asilimia 3.5.", ["SDL ni asilimia 3.5"]),
         "A2_understand_slots_grounded": und({"numbers_raw": ["5"], "slots": {"employee_count": 5}}),
         "A3_banned_patterns": ans("Kodi ni asilimia 18.", ["VAT 18"]),
         "A5_no_abbreviation_ending": ans("Tumia fomu Na. 128 ndani ya siku 30.", ["x"]),
+        "A7_multipart_uncovered_has_s1": ans("Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5. Sina taarifa kuhusu kulipa kwa awamu.", ["x"], template="apst:nssf_penalty:9", question="nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?"),
     }
     fn = dict(CHECKS)
     return ({k: bool(fn[k](r, B)) for k, r in bad.items()}, {k: not fn[k](r, B) for k, r in good.items()})

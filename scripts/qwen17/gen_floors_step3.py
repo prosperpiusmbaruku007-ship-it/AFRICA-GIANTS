@@ -382,6 +382,12 @@ def _gen(B, fname, data, awaiting, only_rules=None):
                     fb, _ffb = B.ans_fact(sb)
                     B.add_answer(rule, bank.get("also", ["U10"]), "C05", text, [fa, fb] if vi % 2 == 0 else [fb, fa], True, ans, source=sa + "+" + sb, topic=B.SOURCES[sa]["topic"], ask_type=aa, fact_format=ffa,
                                  template="bank3m:%s:%d:%d" % (bname, i, vi), surface="multi_part", register=_reg(it), origin="phrase_bank", **flag)
+                    if vi < 2:                                                                          # PARTIAL TWINS (founder 2026-12-08): the same two-part question, facts of ONE part only, S1 for the other
+                        for (xs, xa, xf, ys, ya, side) in ((sa, aa, fa, sb, ab_, "a"), (sb, ab_, fb, sa, aa, "b")):
+                            pt = SR.partial_twin(B, xs, xa, ys, ya)
+                            if pt:
+                                B.add_answer("H03", ["CV05", "H01"], "C05", text, [xf, B.pick(B.distractors(xs, 1))], True, pt[0], source=xs, topic=B.SOURCES[xs]["topic"], ask_type=xa,
+                                             template="bank3m_partial:%s:%d:%d:%s" % (bname, i, vi, side), surface="multi_part_partial", register=_reg(it), origin="phrase_bank", **flag)
                 continue
             if mode == "route":
                 fr = B.frame(FRAME_ROUTE["topic"], FRAME_ROUTE["ask"], st=FRAME_ROUTE["st"])

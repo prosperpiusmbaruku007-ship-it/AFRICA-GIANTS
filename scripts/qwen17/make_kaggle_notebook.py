@@ -126,7 +126,12 @@ for fn in ("train.jsonl", "valid.jsonl"):
     with open(os.path.join(DATA_DIR, fn), "rb") as f:
         h.update(f.read())
 assert h.hexdigest() == RECEIPT["dataset_sha256"], "the bundle's bytes do not match its receipt: rebuild the bundle"
-assert RECEIPT.get("training_gate") == "CLEARED" and RECEIPT.get("audit_failures") == 0, RECEIPT
+SMOKE_BUNDLE = RECEIPT.get("training_gate") == "SMOKE_ONLY_NOT_CLEARED"      # a 200-row speed/memory/resume bundle (make_kaggle_bundle.py --smoke): NOT the R50-gated dataset
+if SMOKE_BUNDLE:
+    assert MODE == "smoke", "this bundle is a SMOKE bundle (the R50 training gate is not cleared for it): MODE must be smoke; a full run needs the gated bundle"
+    assert RECEIPT.get("full_train_rows"), "a smoke receipt must carry full_train_rows (the projection needs it)"
+else:
+    assert RECEIPT.get("training_gate") == "CLEARED" and RECEIPT.get("audit_failures") == 0, RECEIPT
 assert RECEIPT.get("sealed_eval_files_in_bundle") == [], "a sealed eval file is in the bundle"
 
 
@@ -369,7 +374,7 @@ if MODE == "smoke":
     trainer2.train(resume_from_checkpoint=ck)
     resumed_ok = trainer2.state.global_step == saved_step + 2 and len(cb2.step_times) <= 3
     # --- projection of the full run
-    n_full = len(ALL_TRAIN)
+    n_full = int(RECEIPT["full_train_rows"]) if SMOKE_BUNDLE else len(ALL_TRAIN)        # a smoke bundle holds 200 rows; the projection uses the real dataset size from its receipt
     steps_full = math.ceil(n_full / rows_per_step) * EPOCHS
     hours_full = steps_full * sec_per_step / 3600.0
     usable = SESSION_LIMIT_HOURS - 0.5

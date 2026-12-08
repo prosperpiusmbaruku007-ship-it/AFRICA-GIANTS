@@ -516,6 +516,9 @@ def g_multipart():
             add_answer("CV05", ["U10"], "C05", q, [ans_fact(a)[0], ans_fact(b)[0]], True, ans, template=f"mp_ans:{a}:{b}:{join.strip()}", source=a + "+" + b)
             add_answer("H03", ["CV05", "H01"], "C05", q, [ans_fact(a)[0], pick(distractors(a, 1))], True, target_for(a, sa["ask"]) + " " + _s1(SW_TOPIC[SOURCES[b]['topic']]),
                        template=f"partial:{a}:{b}:{join.strip()}", source=a, origin="template_authored")
+            _pt = SR.partial_twin(sys.modules[__name__], b, sb["ask"], a, sa["ask"], qb)          # the REVERSE partial (founder 2026-12-08): the same question, facts of part b only, S1 for part a
+            if _pt:
+                add_answer("H03", ["CV05", "H01"], "C05", q, [ans_fact(b)[0], pick(distractors(b, 1))], True, _pt[0], template=f"partial_rev:{a}:{b}:{join.strip()}", source=b, origin="template_authored")
 
 
 def g_routing():

@@ -64,3 +64,18 @@ def test_the_bundle_refuses_without_a_cleared_gate(tmp_path):
     with pytest.raises(SystemExit) as e:
         MB.build(str(tmp_path / "out"), str(d), str(tmp_path / "no_sample.json"))
     assert "REFUSED" in str(e.value)
+
+
+def test_smoke_bundle_is_accepted_in_smoke_mode_only_and_never_looks_like_a_cleared_gate(tmp_path):
+    """Founder 2026-12-08: smoke runs BEFORE the R50 gate clears. The smoke receipt must not read as CLEARED, must carry the full dataset size for the projection, and the notebook must refuse it in full mode."""
+    import json
+    import os
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "qwen17"))
+    import make_kaggle_bundle as MB
+    rec = MB.build_smoke(str(tmp_path))
+    assert rec["training_gate"] == "SMOKE_ONLY_NOT_CLEARED" and rec["training_gate"] != "CLEARED" and rec["full_train_rows"] > rec["train_rows"] == 200
+    assert rec["sealed_eval_files_in_bundle"] == [] and sorted(os.listdir(tmp_path)) == ["train.jsonl", "training_receipt.json", "valid.jsonl"]
+    nb = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "qwen17_kaggle", "train_qwen17.ipynb"), encoding="utf-8"))
+    src = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+    assert 'SMOKE_ONLY_NOT_CLEARED' in src and 'assert MODE == "smoke"' in src and 'RECEIPT["full_train_rows"]' in src

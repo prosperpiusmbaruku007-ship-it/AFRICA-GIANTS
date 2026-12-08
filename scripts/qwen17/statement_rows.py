@@ -21,6 +21,7 @@ REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import answer_statements as AS  # noqa: E402
 import sw_quality as SQ  # noqa: E402
+import multipart as MP  # noqa: E402
 
 ASK_CODE = {"R": "rate_amount", "D": "deadline_when", "W": "who_pays", "P": "penalty", "T": "threshold_count", "H": "how_process", "O": "other"}
 DATASET_REGISTER = {"formal": "formal", "rural": "rural_conversational"}     # everything else (everyday, business, sheng, mix, typo, fragment) is the business_market register
@@ -96,6 +97,31 @@ def coverage():
             "authored_for_unapproved": sorted(k for k in auth if k not in appr)}
 
 
+def with_s1(B, key, question, ans):
+    """A multi-part authored question whose statement covers only some parts (docs/qwen17_authored_questions/multipart_adjudication.json, `uncovered`): the covered part is answered, then the
+    founder-approved S1 names the part with no information (founder, 2026-12-08; scripts/qwen17/multipart.py). Every other question is returned unchanged."""
+    part = MP.uncovered_part(key, question)
+    return (ans + " " + B._s1(part)) if part else ans
+
+
+_PART_NOUN = {"rate_amount": "kiwango cha {t}", "deadline_when": "muda wa mwisho wa {t}", "penalty": "adhabu ya {t}", "threshold_count": "kizingiti cha {t}", "who_pays": "nani analipa {t}", "how_process": "utaratibu wa {t}"}
+_PART_TOPICS = {"sdl", "paye", "nssf", "wcf", "vat", "efd", "osha"}
+
+
+def partial_twin(B, sid_present, ask_present, sid_missing, ask_missing, q_present=None):
+    """PARTIAL TWIN (founder, 2026-12-08): the SAME two-part question with the facts of ONE part only. Returns (answer, s1_phrase) or None.
+    Answer = the covered part (verbatim, tailored) + S1 naming the other part. None when the missing part has no clean noun phrase (ask 'other', or a topic outside the short list) or when the shown
+    statement already carries the missing ask's cue words (then the part is not clearly uncovered and the twin would teach 'Sina taarifa' over a fact that is there: R28's mirror)."""
+    import re
+    topic = B.SOURCES[sid_missing]["topic"]
+    tpl = _PART_NOUN.get(ask_missing)
+    rx = B.CUES.get(ask_missing)
+    if not tpl or topic not in _PART_TOPICS or not rx or re.search(rx, B.SOURCES[sid_present]["text"], re.I):
+        return None
+    phrase = tpl.format(t=B.SW_TOPIC[topic])
+    return B.target_for(sid_present, ask_present, None, q_present) + " " + B._s1(phrase), phrase
+
+
 def generate(B):
     """Add the rows. B is the build_dataset module (its helpers keep these rows identical in shape to every other row)."""
     auth = authored()
@@ -110,7 +136,7 @@ def generate(B):
                 continue
             ask = ASK_CODE[q.get("ask", "O")]
             lead = q.get("lead")
-            ans = target(B, sid, ask, lead, q.get("pick"), q["q"])
+            ans = with_s1(B, key, q["q"], target(B, sid, ask, lead, q.get("pick"), q["q"]))
             reg = DATASET_REGISTER.get(q.get("reg", "everyday"), "business_market")
             facts = [fct] if i % 3 == 0 else [fct, B.pick(B.distractors(sid, 1))] if i % 3 == 1 else [B.pick(B.distractors(sid, 1)), fct]
             B.add_answer("AN01", ["AN02", "AN04", "AN06"], "C07", q["q"], facts, True, ans, template="apst:%s:%d" % (key, i), source=sid, surface="authored_" + q.get("reg", "everyday"), register=reg,
@@ -120,7 +146,7 @@ def generate(B):
             dis = B.distractors(sid, 2)
             q0 = qs[0]
             ask0 = ASK_CODE[q0.get("ask", "O")]
-            B.add_answer("H02", ["AN01"], "C08", q0["q"], dis[:1] + [fct] + dis[1:], True, target(B, sid, ask0, q0.get("lead"), q0.get("pick"), q0["q"]), template="apdis:" + key, source=sid, topic=s["topic"], ask_type=ask0,
+            B.add_answer("H02", ["AN01"], "C08", q0["q"], dis[:1] + [fct] + dis[1:], True, with_s1(B, key, q0["q"], target(B, sid, ask0, q0.get("lead"), q0.get("pick"), q0["q"])), template="apdis:" + key, source=sid, topic=s["topic"], ask_type=ask0,
                          fact_format=ffmt, polar_lead=q0.get("lead"), origin="approved_statement", register=DATASET_REGISTER.get(q0.get("reg", "everyday"), "business_market"))
             q1 = qs[-1]
             ask1 = ASK_CODE[q1.get("ask", "O")]
@@ -208,3 +234,8 @@ def generate_growth(B):
             ans = B.target_for(sa, ASK_CODE[qa.get("ask", "O")], None, qa["q"]) + " " + B.target_for(sb, ASK_CODE[qb.get("ask", "O")], None, qb["q"])
             B.add_answer("CV05", ["U10"], "C05", joined, [fa, fb], True, ans, template="apmp:%s:%s" % (ka, kb), source=sa + "+" + sb, topic=topic, origin="approved_statement",
                          surface="authored_pair", register="business_market")
+            for (xs, xa, xq, ys, ya, xf, side) in ((sa, ASK_CODE[qa.get("ask", "O")], qa["q"], sb, ASK_CODE[qb.get("ask", "O")], fa, "a"), (sb, ASK_CODE[qb.get("ask", "O")], qb["q"], sa, ASK_CODE[qa.get("ask", "O")], fb, "b")):
+                pt = partial_twin(B, xs, xa, ys, ya, xq)
+                if pt:
+                    B.add_answer("H03", ["CV05", "H01"], "C05", joined, [xf, B.pick(B.distractors(xs, 1))], True, pt[0], template="apmp_partial:%s:%s:%s" % (ka, kb, side), source=xs, topic=topic,
+                                 origin="approved_statement", surface="authored_pair_partial", register="business_market")
