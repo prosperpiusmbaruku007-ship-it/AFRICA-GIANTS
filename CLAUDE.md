@@ -441,6 +441,14 @@ Use for: cross-border traders (Asha at Tunduma), agricultural VICOBA members.
 
 # 11. VERIFIED REGULATORY FACTS
 
+> ### ⚖️ **DECISION 2026-12-08 (founder) — THE EFD TZS 11,000,000 FIGURE IS KEPT. THE 2026-08-29 "FABRICATION" READING IS SUPERSEDED. DO NOT RE-FLAG IT.**
+> The Act (Cap.438 R.E.2023 s.44) and the Regulations (GN 101/2016 as amended by GN 352J/2025) set no figure; **TRA sets it administratively**, and states it on its own EFD page (second phase of the rollout) and in *Taxes and
+> Duties at a Glance 2025/26* (both captured 2026-12-07). The 2026-12-14 hold was lifted when the founder approved `efd_threshold_tzs_11m` and `efd_not_every_business` (statement batch 10, 2026-12-08). An answer that states it
+> cites TRA's guidance, never an Act section. **Every earlier passage in this file that calls the figure fabricated (R15's row-57 note, R20's sixth arrival point, R28, R36, the Section 11 EFD lines) is HISTORY of the 2026-08-29
+> reading, kept because the reasoning about enforcement layers still stands, and is superseded on the figure itself.** The per-transaction rule (`efd_no_per_transaction_minimum`) is a different claim and stands. Record:
+> `docs/decisions/2026-12-08_efd_threshold_administrative.md`.
+
+
 All facts below are locked from verified primary sources. Encode these exactly.
 
 **VAT (TRA.go.tz, Finance Act 2025):**
@@ -2760,6 +2768,8 @@ it, rather than composing a clean replacement from the verification findings alo
 ---
 
 ### R28 — A CORRECTION CANDIDATE CAN BE THE WRONG PARTY. VERIFY AGAINST PRIMARY SOURCE BEFORE EDITING, NOT AFTER.
+
+> **ADDENDUM 2026-12-08:** the EFD 11,000,000 reading of 2026-08-29 is itself the superseded one (see the decision block at the top of Section 11 and `docs/decisions/2026-12-08_efd_threshold_administrative.md`): a correction that was right about the instruments and wrong about the conclusion, found by reading TRA's own pages. R28 cuts both ways.
 
 **Proven 2026-09-01, Tier 3 fix phase — the exception that proves every other case in this file.**
 Every other correction across Tier 1/2/3 moved in one direction: a locked fact was found wrong

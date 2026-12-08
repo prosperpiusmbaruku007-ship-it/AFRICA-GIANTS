@@ -116,6 +116,12 @@ FEWSHOT = [
 
 
 def build_messages(history, new):
+    if adapter_prompts_enabled():
+        return build_messages_adapter(history, new)
+    return _build_messages_base(history, new)
+
+
+def _build_messages_base(history, new):
     """history: [(role, text)] of THIS conversation so far; returns chat messages for the model. FLAG OFF (the default): exactly the v1 prompt, byte for byte (pinned by tests/test_core_v2_frame_v2.py)."""
     system, shots = (SYSTEM_V2, FEWSHOT_V2) if v2_enabled() else (SYSTEM, FEWSHOT)
     msgs = [{"role": "system", "content": system}]
@@ -165,6 +171,15 @@ MAX_LIST = 6
 def v2_enabled():
     """True only when CORE_V2_FRAME_V2 is explicitly 1/true/yes/on. Anything else (unset, empty, a typo) is OFF. PURE apart from reading the environment."""
     return str(_os.environ.get(FRAME_V2_ENV, "")).strip().lower() in _TRUE
+
+
+ADAPTER_PROMPTS_ENV = "CORE_V2_ADAPTER_PROMPTS"
+
+
+def adapter_prompts_enabled():
+    """True only when CORE_V2_ADAPTER_PROMPTS is explicitly 1/true/yes/on (unset, empty or a typo is OFF). When on, `build_messages` (here and in phrase.py) return the SHORT adapter prompts the qwen17 adapter was trained on, so
+    every caller (the pipeline, the eval harness, the sealed evals) serves the same prompts. THIS FLAG GOES ON TOGETHER WITH THE v17 ADAPTER AND CORE_V2_FRAME_V2, NEVER ALONE (docs/deploy_plan_post_training.md). PURE apart from reading the environment."""
+    return str(_os.environ.get(ADAPTER_PROMPTS_ENV, "")).strip().lower() in _TRUE
 
 
 def _build_schema_v2():
@@ -237,8 +252,8 @@ FEWSHOT_V2 = [(h, n, _v2_frame(fr, **({"topic": "tax_administration"} if "TIN" i
 
 
 def schema():
-    """The guided-JSON schema for the UNDERSTAND call: the v1 SCHEMA object itself when the flag is off."""
-    return SCHEMA_V2 if v2_enabled() else SCHEMA
+    """The guided-JSON schema for the UNDERSTAND call: the v1 SCHEMA object itself when the flag is off. The adapter prompt names the v2 fields, so it implies the v2 schema."""
+    return SCHEMA_V2 if (v2_enabled() or adapter_prompts_enabled()) else SCHEMA
 
 
 def normalise_v2(frame):
@@ -262,10 +277,25 @@ def v2_view(frame):
     return {k: frame.get(k) for k in V2_FIELDS}
 
 
+def _adapter_system():
+    p = SCHEMA_V2["properties"]
+    en = lambda k: "|".join(p[k]["enum"])                                                    # noqa: E731
+    return (
+        "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\n"
+        "Sehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, "
+        "qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\n"
+        f"topic: {en('topic')}\ntask: {en('task')}\nask_type: {en('ask_type')}\nconfidence: {en('confidence')}\nmeta_intent: {en('meta_intent')}\njurisdiction: {en('jurisdiction')}\nsafety_intent: {en('safety_intent')}\n"
+        "slots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.")
+
+
+# THE ADAPTER (qwen17) PROMPT, SHORT (founder 2026-12-08: 1,986 -> 571 tokens per understand row). Generated FROM SCHEMA_V2 so the field names and enum values cannot drift from what the guided decoding allows.
+ADAPTER_SYSTEM = _adapter_system()
+
+
 def build_messages_adapter(history, new):
     """THE ADAPTER PROMPT (2026-12-05, proposed with the Qwen17 adapter; NOT used by production while the flag is off): the v2 system prompt and the user turn, WITHOUT the 41 few-shot examples. The adapter is trained
     on exactly this and must be served with exactly this: training and serving share THIS function (the prompt freeze). ~6x fewer tokens per call than `build_messages` with the flag on."""
-    return [{"role": "system", "content": SYSTEM_V2}, {"role": "user", "content": render_user(history, new)}]
+    return [{"role": "system", "content": ADAPTER_SYSTEM}, {"role": "user", "content": render_user(history, new)}]
 
 
 MEMORY_ANSWER_MAX = 300

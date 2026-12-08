@@ -27,6 +27,14 @@
 
 **What ships here:** the new adapter (`adapter_repo` in `kaggle/chike_config.json` changes from `africa-giants-adapter-v15` to `...-v17`, R14: config, not notebooks); the regenerated index from step 1; and the code in `chike/` that both apps load: **the EFD engine fix** (`chike/rules_engine/registration_thresholds.py::efd_required` states TRA's published rule, `chike/routing.py::states_efd_listed_group`, the orchestrator wiring; tests in `tests/test_registration_thresholds.py`).
 
+### HARD DEPENDENCY (founder, 2026-12-08): THE SHORT PROMPTS AND THE v17 ADAPTER SHIP TOGETHER, NEVER ONE WITHOUT THE OTHER
+
+- **Never the short prompts without the v17 adapter:** the base model and the v15 adapter were never trained on them (they would be asked for JSON in a format they were not taught).
+- **Never the v17 adapter without the short prompts:** the adapter was trained on exactly `frame.ADAPTER_SYSTEM` and `phrase.PHRASE_SYSTEM_ADAPTER` (1,096 and 291 characters) and has never seen the long ones.
+- **The switch is ONE flag set in the same window as the adapter change:** `CORE_V2_ADAPTER_PROMPTS=1` (with `CORE_V2_FRAME_V2=1`; the adapter prompt names the v2 fields and implies the v2 schema). With it on, `frame.build_messages` and `phrase.build_messages` return the adapter messages, so the pipeline, the eval harness and the sealed evals all run the SAME prompts. Off (the default, and today) nothing changes.
+- **Enforced before then:** `tests/test_prompt_parity.py` fails if any deploy file sets the flag, and fails if the dataset's system prompts differ from the adapter builders. Both limbs must be live-checked in the window: send one understand-path and one answer-path question and confirm the diag shows the adapter prompt (system prompt length 1,096 / 291) and the adapter repo is v17; then the negative case: a deploy with the flag on and the v15 adapter, or the flag off and the v17 adapter, must NOT be left running.
+- **Rollback is both together** (flag off and the previous adapter in the same window).
+
 Procedure (R16, exactly):
 1. **Cost first (R46):** state the estimate (calls x seconds x the two GPU apps, plus the scaledown tail) and wait for the founder's OK if over about $1. One window, one day.
 2. `python scripts/preflight_deploy.py chike-inference/modal_app.py` must exit 0 BEFORE any stop (provenance, chain lint, real build under a `-preflight` app that is then stopped). Same for `chike-core/modal_core.py`.

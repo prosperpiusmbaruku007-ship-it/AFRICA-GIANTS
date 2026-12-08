@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """QWEN17 DATASET BUILDER v0 (2026-12-05). Rows come from SPEC RULES (docs/chike_behaviour_spec.md); targets come from verified text (22 approved cards, 43 fixed statements, the Swahili-first index rows) and
-production templates only; every prompt is built by the REAL production builders (`frame.build_messages_adapter`, `phrase.build_messages`).
+production templates only; every prompt is built by the REAL production builders (`frame.build_messages_adapter`, `phrase.build_messages_adapter`).
 
 WHAT THIS PASS CAN AND CANNOT DO (stated, not hidden): only ~110 sources hold a VERIFIED Swahili answer. The other ~179 index facts are English `key: value` rows whose Swahili answer text needs the
 Kaggle TEACHER stage (base Qwen3-14B + the same checkers); until then they appear only as distractors and are listed `PENDING_TEACHER` in the coverage grid. So answer-surface rows are bounded by the verified
@@ -196,7 +196,7 @@ def add_understand(rule, rules, cat, history, text, fr, **attrs):
 
 
 def add_answer(rule, rules, cat, question, facts, covers, answer, **attrs):
-    msgs = PH.build_messages(question, facts) + [{"role": "assistant", "content": json.dumps({"covers": covers, "answer": answer if covers else ""}, ensure_ascii=False)}]
+    msgs = PH.build_messages_adapter(question, facts) + [{"role": "assistant", "content": json.dumps({"covers": covers, "answer": answer if covers else ""}, ensure_ascii=False)}]
     ROWS.append({"rule_id": rule, "rule_ids": sorted(set([rule] + list(rules))), "category": cat, "kind": "answer", "messages": msgs, "question": question, "facts": facts, "covers": covers, "answer": answer if covers else "",
                  "history_len": 0, "origin": attrs.pop("origin", "verified_text"), **attrs})
 
@@ -883,7 +883,7 @@ def check_row(r):
                 for m in re.finditer(r"\(([^)]*)\)", ans):
                     if _ENGLISH_LABELS.search(m.group(1)) and m.group(0) not in " ".join(r["facts"]) and m.group(0) not in " ".join(s["text"] for s in SOURCES.values()):
                         f.append("english_label")
-        if r["messages"][:2] != PH.build_messages(q, r["facts"]):
+        if r["messages"][:2] != PH.build_messages_adapter(q, r["facts"]):
             f.append("prompt_identity")
     return f
 

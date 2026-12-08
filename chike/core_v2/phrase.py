@@ -58,6 +58,14 @@ PHRASE_SYSTEM = (
     "- Usiandike mstari wa \"Thibitisha na\" wala jina la mamlaka ndani ya answer: huongezwa na mfumo."
 )
 
+# THE ADAPTER (qwen17) PROMPT, SHORT (founder 2026-12-08: 597 -> 432 tokens per answer row). The training dataset (scripts/qwen17/build_dataset.py) and the served adapter use EXACTLY this and nothing else
+# (tests/test_prompt_parity.py). PRODUCTION DOES NOT SWITCH YET: `build_messages` returns it only when CORE_V2_ADAPTER_PROMPTS is on, and that flag goes on TOGETHER with the v17 adapter, never before and never alone
+# (docs/deploy_plan_post_training.md, "Hard dependency").
+PHRASE_SYSTEM_ADAPTER = (
+    "Wewe ni mwandishi wa majibu ya Chike, msaidizi wa kodi na kazi Tanzania. Jibu kwa Kiswahili kwa kutumia UKWELI ULIOTHIBITISHWA tu; usiongeze nambari wala jina lisilo kwenye ukweli. "
+    "Toa JSON {\"covers\": true au false, \"answer\": \"...\"}. Kama ukweli haujibu swali: covers = false na answer = \"\"."
+)
+
 _UNSURE = "Sina uhakika na hilo; thibitisha na {authority}."
 
 
@@ -116,10 +124,21 @@ def select_facts(scored, min_score):
     return keep, best
 
 
-def build_messages(question, facts):
+def _user_block(question, facts):
     block = "\n".join(f"{i}. {f}" for i, f in enumerate(facts, 1))
-    return [{"role": "system", "content": PHRASE_SYSTEM},
-            {"role": "user", "content": f"Swali: {question}\n\nUKWELI ULIOTHIBITISHWA (tumia hivi TU):\n{block}\n\nToa JSON."}]
+    return {"role": "user", "content": f"Swali: {question}\n\nUKWELI ULIOTHIBITISHWA (tumia hivi TU):\n{block}\n\nToa JSON."}
+
+
+def build_messages_adapter(question, facts):
+    """THE ADAPTER PROMPT: the short system prompt and the same user turn. Training and serving share THIS function (the prompt freeze)."""
+    return [{"role": "system", "content": PHRASE_SYSTEM_ADAPTER}, _user_block(question, facts)]
+
+
+def build_messages(question, facts):
+    from chike.core_v2 import frame as _frame
+    if _frame.adapter_prompts_enabled():                     # OFF by default; goes on only together with the v17 adapter
+        return build_messages_adapter(question, facts)
+    return [{"role": "system", "content": PHRASE_SYSTEM}, _user_block(question, facts)]
 
 
 # number WORDS the digit checker cannot see: "asilimia kumi" must trace like "asilimia 10"

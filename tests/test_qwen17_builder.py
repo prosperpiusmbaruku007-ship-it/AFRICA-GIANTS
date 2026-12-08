@@ -57,11 +57,11 @@ def test_understand_prompts_are_exactly_the_production_adapter_prompt(built):
         assert r["messages"][:2] == F.build_messages_adapter([tuple(h) for h in r["history"]], r["question"])
 
 
-def test_answer_prompts_are_exactly_phrase_build_messages(built):
+def test_answer_prompts_are_exactly_phrase_build_messages_adapter(built):
     kept, _, _ = built
     from chike.core_v2 import phrase as PH
     for r in [x for x in kept if x["kind"] == "answer"][:400]:
-        assert r["messages"][:2] == PH.build_messages(r["question"], r["facts"])
+        assert r["messages"][:2] == PH.build_messages_adapter(r["question"], r["facts"])
 
 
 def test_abstain_rows_have_an_empty_answer_and_the_answering_fact_is_absent(built):
@@ -170,7 +170,7 @@ def test_train_and_valid_split_by_source_family_not_by_row(built):
 def _answer_row(answer, facts, question="swali"):
     from chike.core_v2 import phrase as PH
     return {"kind": "answer", "question": question, "facts": facts, "covers": True, "answer": answer, "origin": "verified_text",
-            "messages": PH.build_messages(question, facts) + [{"role": "assistant", "content": json.dumps({"covers": True, "answer": answer}, ensure_ascii=False)}]}
+            "messages": PH.build_messages_adapter(question, facts) + [{"role": "assistant", "content": json.dumps({"covers": True, "answer": answer}, ensure_ascii=False)}]}
 
 
 def test_PLANT_an_invented_figure_is_caught_and_a_traceable_one_passes():
