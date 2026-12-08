@@ -77,7 +77,8 @@
   {
    "q": "adhabu ya NSSF inaongezwa kila mwezi?",
    "reg": "fragment",
-   "ask": "P"
+   "ask": "P",
+   "lead": "Ndiyo."
   },
   {
    "q": "braza, penalty ya NSSF inapanda kila mwezi nikichelewa?",

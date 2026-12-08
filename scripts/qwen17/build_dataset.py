@@ -761,6 +761,7 @@ _HEADCOUNT_RX = re.compile(r"wafanyakazi\s+(\d{1,4})\b|\b(\d{1,4})\s+wafanyakazi
 _VERIFIED_SENTENCES = None
 _AUTHORED = [re.compile(r"^(?:Ndiyo|Hapana)\.\s*"), re.compile(r"Sina taarifa ya sehemu ya pili ya swali lako \([^)]*\)\."), re.compile(re.escape(" Linganisha tarehe yako na tarehe hiyo ya mwisho.".strip())),
              re.compile(r"Siwezi kusaidia kuficha mauzo wala kukwepa kodi\. Njia halali ni kusajili na kulipa kwa mujibu wa sheria\.")]
+_AUTHORED += [re.compile(re.escape(_v)) for _v in SR.SELF_CONTAINED.values()]          # the founder-given self-contained forms of a dependent sentence (statement_rows.SELF_CONTAINED) are pinned text too
 
 
 import gen_floors_step3 as _G3  # noqa: E402

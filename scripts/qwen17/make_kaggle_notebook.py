@@ -38,6 +38,9 @@ Inputs (Kaggle "Add data"): the private dataset built by `scripts/qwen17/make_ka
 
 code(r'''
 # CELL 1: configuration. Edit MODE only; everything else is the pinned design (docs/decisions/2026-12-05_qwen_retrain_step0_and_design.md).
+import os
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")      # before torch is imported anywhere (less fragmentation)
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")                          # the DDP workers are forked: a threaded tokenizer in the parent can deadlock a child
 import glob
 import hashlib
 import json
@@ -56,7 +59,8 @@ MAX_SEQ = 2560                       # rows longer than this are DROPPED and cou
 LORA_R, LORA_ALPHA, LORA_DROPOUT = 64, 128, 0.05
 LEARNING_RATE = 1e-4
 EPOCHS = 2
-GRAD_ACCUM = 16
+GLOBAL_BATCH_ROWS = 16               # rows per optimizer step whatever the GPU count (two DDP ranks accumulate 8 micro-batches each)
+PARALLEL = "ddp"                     # "ddp": one full NF4 copy per T4, two processes (notebook_launcher). "split": the fallback, layers spread over both T4s in ONE process. "single": one GPU
 PER_DEVICE_BATCH = 1
 WARMUP_RATIO = 0.03
 WEIGHT_DECAY = 0.01
@@ -81,6 +85,7 @@ print("MODE", MODE, "| base", BASE_MODEL, "| repo", ADAPTER_REPO)
 
 code(r'''
 # CELL 2: packages and GPU. No shell escapes: pip runs through subprocess. Qwen3 needs transformers >= 4.51.
+# THE GPUS ARE PROBED WITH nvidia-smi, NOT torch.cuda: touching CUDA in THIS process stops accelerate.notebook_launcher from forking the two DDP workers (it refuses to start once CUDA is initialised).
 def ensure_packages():
     import importlib.metadata as md
     from packaging.version import Version
@@ -99,15 +104,35 @@ def ensure_packages():
         print("packages changed: if an import below fails with an old version, use Run > Restart session once, then run all again.")
 
 
-ensure_packages()
-import torch
+def parse_gpu_probe(text):
+    """nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv,noheader,nounits  ->  [(name, total_gb, compute_capability_major)]."""
+    gpus = []
+    for line in text.strip().splitlines():
+        parts = [p.strip() for p in line.split(",")]
+        if len(parts) < 3:
+            continue
+        gpus.append((parts[0], float(parts[1]) / 1024.0, int(float(parts[2]))))
+    return gpus
 
-assert torch.cuda.is_available(), "no GPU: set the notebook accelerator to GPU T4"
-GPU_NAME = torch.cuda.get_device_name(0)
-GPU_TOTAL_GB = torch.cuda.get_device_properties(0).total_memory / 1024 ** 3
-print("GPU", GPU_NAME, "%.1f GB" % GPU_TOTAL_GB, "| gpus", torch.cuda.device_count(), "| bf16 supported:", torch.cuda.is_bf16_supported())
-USE_BF16 = bool(torch.cuda.is_bf16_supported())          # a T4 says False: fp16 compute
-COMPUTE_DTYPE = torch.bfloat16 if USE_BF16 else torch.float16
+
+def use_bf16(cc_major):
+    """Native bf16 needs compute capability >= 8. torch.cuda.is_bf16_supported() returns True on a T4 (emulated, slow), so it is NOT used."""
+    return cc_major >= 8
+
+
+ensure_packages()
+import torch                                  # importing torch does not initialise CUDA; calling torch.cuda.* in this process would
+GPUS = parse_gpu_probe(subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,compute_cap", "--format=csv,noheader,nounits"], capture_output=True, text=True, check=True).stdout)
+assert GPUS, "no GPU: set the notebook accelerator to GPU T4 x2"
+N_GPU = len(GPUS)
+GPU_NAME = GPUS[0][0]
+GPU_TOTAL_GB = min(g[1] for g in GPUS)
+USE_BF16 = all(use_bf16(g[2]) for g in GPUS)
+if PARALLEL == "ddp" and N_GPU < 2:
+    print("PARALLEL = ddp needs 2 GPUs, found", N_GPU, ": running single")
+    PARALLEL = "single"
+N_PROC = N_GPU if PARALLEL == "ddp" else 1
+print("GPU", GPU_NAME, "x", N_GPU, "| %.1f GB each" % GPU_TOTAL_GB, "| compute capability", [g[2] for g in GPUS], "| bf16:", USE_BF16, "| PARALLEL", PARALLEL, "| processes", N_PROC)
 ''')
 
 code(r'''
@@ -213,31 +238,76 @@ assert len(ALL_TRAIN) >= 0.98 * len(TRAIN_ROWS), "more than 2 percent of the row
 ''')
 
 code(r'''
-# CELL 5: model (NF4) + LoRA. Deliberately NOT peft.prepare_model_for_kbit_training: it casts every non-quantised tensor to fp32 (about 6 GB for Qwen3-14B's embeddings and head) and a T4 has 15 GB.
-from transformers import AutoModelForCausalLM, BitsAndBytesConfig
-from peft import LoraConfig, get_peft_model
+# CELL 5: model (NF4) + LoRA, as a FUNCTION run inside each worker process (bitsandbytes must not be imported in this process before notebook_launcher forks, and each DDP rank loads its own full copy).
+# Deliberately NOT peft.prepare_model_for_kbit_training: it casts every non-quantised tensor to fp32 (about 6 GB for Qwen3-14B's embeddings and head) and a T4 has 15 GB.
+def reply_only_forward(self, input_ids=None, attention_mask=None, labels=None, num_items_in_batch=None, **kw):
+    """REPLY-ONLY LOGITS (founder 2026-12-08). Replaces Qwen3ForCausalLM.forward when labels are given: the lm_head runs ONLY on the hidden states at positions whose next-token label is a reply token, so the full-vocab fp32 logits
+    over the prompt (a 2,000-token row x 151,936 vocab = about 2.3 GB) are never built. The loss is the standard shifted cross-entropy with ignore_index=-100: summed and divided by `num_items_in_batch` when the Trainer passes it
+    (exactly what transformers' own loss does, so gradient accumulation scales the same), else the mean."""
+    import torch
+    from transformers.modeling_outputs import CausalLMOutputWithPast
+    if labels is None:
+        return self._orig_forward(input_ids=input_ids, attention_mask=attention_mask, num_items_in_batch=num_items_in_batch, **kw)
+    hidden = self.model(input_ids=input_ids, attention_mask=attention_mask, use_cache=False).last_hidden_state
+    shift = labels[:, 1:].to(hidden.device)
+    keep = shift != -100
+    h = hidden[:, :-1][keep]                                           # (n_reply_tokens, hidden)
+    logits = self.lm_head(h).float()
+    target = shift[keep].to(logits.device)
+    if num_items_in_batch is None:
+        loss = torch.nn.functional.cross_entropy(logits, target)
+    else:
+        loss = torch.nn.functional.cross_entropy(logits, target, reduction="sum") / num_items_in_batch
+    return CausalLMOutputWithPast(loss=loss)
 
-torch.manual_seed(SEED)
-BNB = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=COMPUTE_DTYPE)
-MODEL = AutoModelForCausalLM.from_pretrained(BASE_MODEL, quantization_config=BNB, torch_dtype=COMPUTE_DTYPE, device_map={"": 0}, attn_implementation="sdpa")
-MODEL.config.use_cache = False
-MODEL.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-MODEL.enable_input_require_grads()
-LORA = LoraConfig(r=LORA_R, lora_alpha=LORA_ALPHA, lora_dropout=LORA_DROPOUT, bias="none", task_type="CAUSAL_LM",
-                  target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
-MODEL = get_peft_model(MODEL, LORA)
-MODEL.print_trainable_parameters()
-print("VRAM after load: %.1f GB allocated" % (torch.cuda.memory_allocated() / 1024 ** 3))
+
+def install_reply_only_forward(peft_model):
+    """Patch the INNER Qwen3ForCausalLM instance (not the PEFT wrapper): the Trainer, DDP and checkpoint saving all keep seeing an ordinary PeftModel, and the LoRA layers (injected in place) are untouched."""
+    import types
+    inner = peft_model.base_model.model
+    inner._orig_forward = inner.forward
+    inner.forward = types.MethodType(reply_only_forward, inner)
+    return peft_model
+
+
+def build_model(rank):
+    import torch
+    from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+    from peft import LoraConfig, get_peft_model
+    dtype = torch.bfloat16 if USE_BF16 else torch.float16
+    bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=dtype)
+    split = PARALLEL == "split" and N_GPU >= 2
+    if PARALLEL == "ddp":
+        device_map, max_memory = {"": rank}, None                    # each rank holds a full NF4 copy on its own GPU
+    elif split:
+        device_map, max_memory = "auto", {i: "7GiB" for i in range(N_GPU)}      # the fallback: layers spread over both GPUs, one runs at a time
+    else:
+        device_map, max_memory = {"": 0}, None
+    model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, quantization_config=bnb, torch_dtype=dtype, device_map=device_map, max_memory=max_memory, attn_implementation="sdpa")
+    if split:
+        model.is_parallelizable = True                               # tells Trainer not to wrap the model in DataParallel
+        model.model_parallel = True
+    model.config.use_cache = False
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.enable_input_require_grads()
+    lora = LoraConfig(r=LORA_R, lora_alpha=LORA_ALPHA, lora_dropout=LORA_DROPOUT, bias="none", task_type="CAUSAL_LM",
+                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
+    model = get_peft_model(model, lora)
+    install_reply_only_forward(model)
+    if rank == 0:
+        model.print_trainable_parameters()
+    return model
 ''')
 
 code(r'''
-# CELL 6: trainer pieces: collator, session timer, checkpoint mirror, resume discovery.
+# CELL 6: trainer pieces: collator, session timer, checkpoint mirror, resume discovery, arguments. Everything here is import-safe before the DDP fork (no bitsandbytes, no CUDA).
 import random
 
 from transformers import Trainer, TrainerCallback, TrainingArguments
 
 
 def collate(batch):
+    import torch
     n = max(len(b["input_ids"]) for b in batch)
     pad = TOK.pad_token_id
     return {"input_ids": torch.tensor([b["input_ids"] + [pad] * (n - len(b["input_ids"])) for b in batch]),
@@ -262,7 +332,8 @@ def newest_checkpoint(root):
 
 
 def find_resume():
-    """Newest checkpoint among: this session's CKPT_DIR, a previous notebook version attached as input (<input>/**/ckpt/checkpoint-N), the v17 repo's checkpoints/latest."""
+    """Newest checkpoint among: this session's CKPT_DIR, a previous notebook version attached as input (<input>/**/ckpt/checkpoint-N), the v17 repo's checkpoints/latest. Called ONCE in the main process
+    (the DDP workers receive the path), so two ranks never download the same checkpoint."""
     found = []
     local = newest_checkpoint(CKPT_DIR)
     if local:
@@ -297,7 +368,7 @@ def hf_token():
 
 
 def mirror_checkpoint(path):
-    """Full mode only: push the newest checkpoint to the v17 repo (the only writable repo) so a NEW Kaggle session can resume even without the notebook output."""
+    """Full mode only, RANK 0 only: push the newest checkpoint to the v17 repo (the only writable repo) so a NEW Kaggle session can resume even without the notebook output."""
     if MODE != "full" or not PUSH_CHECKPOINTS:
         return
     assert ADAPTER_REPO == "prospAprospA007/africa-giants-adapter-v17"
@@ -308,8 +379,21 @@ def mirror_checkpoint(path):
     print("mirrored", os.path.basename(path), "to", ADAPTER_REPO)
 
 
+def any_rank(flag):
+    """True on EVERY rank if it is True on ANY rank. Under DDP a rank that stops while the other trains deadlocks the collective, so the session-limit decision is made once, for everyone."""
+    if N_PROC <= 1:
+        return flag
+    import torch
+    import torch.distributed as dist
+    if not (dist.is_available() and dist.is_initialized()):
+        return flag
+    t = torch.tensor([1.0 if flag else 0.0], device=torch.device("cuda", torch.cuda.current_device()))
+    dist.all_reduce(t, op=dist.ReduceOp.MAX)
+    return bool(t.item() > 0)
+
+
 class SessionCallback(TrainerCallback):
-    """Stops cleanly (saved checkpoint) before Kaggle's session limit; mirrors every checkpoint; records timing for the smoke projection."""
+    """Stops cleanly (saved checkpoint) before Kaggle's session limit, on every rank at the same step; mirrors every checkpoint (rank 0); records timing for the smoke projection."""
     def __init__(self):
         self.step_times, self.last = [], None
 
@@ -318,12 +402,14 @@ class SessionCallback(TrainerCallback):
         if self.last is not None:
             self.step_times.append(now - self.last)
         self.last = now
-        if (now - SESSION_START) / 3600.0 > SESSION_LIMIT_HOURS:
+        if any_rank((now - SESSION_START) / 3600.0 > SESSION_LIMIT_HOURS):
             print("SESSION LIMIT reached at step", state.global_step, ": saving and stopping; run this notebook again to resume.")
             control.should_save = True
             control.should_training_stop = True
 
     def on_save(self, args, state, control, **kw):
+        if not state.is_world_process_zero:
+            return
         path = os.path.join(args.output_dir, "checkpoint-%d" % state.global_step)
         try:
             mirror_checkpoint(path)
@@ -331,68 +417,180 @@ class SessionCallback(TrainerCallback):
             print("MIRROR FAILED (training continues):", type(e).__name__, e)
 
 
-def make_args(max_steps=-1, epochs=EPOCHS, save_every=SAVE_EVERY, eval_every=EVAL_EVERY):
+def grad_accum_for(n_proc):
+    """Rows per optimizer step stay GLOBAL_BATCH_ROWS whatever the number of GPUs: two DDP ranks each accumulate half as many micro-batches, so the recipe (and the step count) match the one-process run."""
+    return max(1, GLOBAL_BATCH_ROWS // (PER_DEVICE_BATCH * max(1, n_proc)))
+
+
+def total_optimizer_steps(max_steps, n_train, epochs):
+    if max_steps and max_steps > 0:
+        return max_steps
+    return int(math.ceil(n_train / float(GLOBAL_BATCH_ROWS))) * int(math.ceil(epochs))
+
+
+def warmup_steps_for(ratio, total_steps):
+    """warmup_steps from a ratio, for a transformers whose TrainingArguments has no warmup_ratio: an integer, at least 1, over the REAL total (the full run's total too, not only the smoke's)."""
+    return max(1, int(round(ratio * total_steps)))
+
+
+def make_args(max_steps=-1, epochs=EPOCHS, save_every=SAVE_EVERY, eval_every=EVAL_EVERY, n_train=0):
     import inspect
-    kw = dict(output_dir=CKPT_DIR, per_device_train_batch_size=PER_DEVICE_BATCH, gradient_accumulation_steps=GRAD_ACCUM, learning_rate=LEARNING_RATE,
-              num_train_epochs=epochs, max_steps=max_steps, lr_scheduler_type="cosine", warmup_ratio=WARMUP_RATIO, weight_decay=WEIGHT_DECAY,
+    kw = dict(output_dir=CKPT_DIR, per_device_train_batch_size=PER_DEVICE_BATCH, gradient_accumulation_steps=grad_accum_for(N_PROC), learning_rate=LEARNING_RATE,
+              num_train_epochs=epochs, max_steps=max_steps, lr_scheduler_type="cosine", weight_decay=WEIGHT_DECAY,
               fp16=not USE_BF16, bf16=USE_BF16, optim="paged_adamw_8bit", logging_steps=5, save_strategy="steps", save_steps=save_every, save_total_limit=2,
-              eval_steps=eval_every, per_device_eval_batch_size=1, report_to="none", remove_unused_columns=False, seed=SEED, dataloader_num_workers=0,
+              eval_steps=eval_every, per_device_eval_batch_size=1, report_to="none", prediction_loss_only=True, remove_unused_columns=False, seed=SEED, dataloader_num_workers=0,
               gradient_checkpointing=True, gradient_checkpointing_kwargs={"use_reentrant": False})
-    key = "eval_strategy" if "eval_strategy" in inspect.signature(TrainingArguments.__init__).parameters else "evaluation_strategy"
-    kw[key] = "steps"
+    if N_PROC > 1:
+        kw.update(ddp_find_unused_parameters=False, ddp_broadcast_buffers=False)      # LoRA only: every trainable parameter is used each step; the frozen NF4 base has no buffers worth syncing
+    params = inspect.signature(TrainingArguments.__init__).parameters
+    if "warmup_ratio" in params:
+        kw["warmup_ratio"] = WARMUP_RATIO
+    else:
+        total = total_optimizer_steps(max_steps, n_train, epochs)
+        kw["warmup_steps"] = warmup_steps_for(WARMUP_RATIO, total)
+        print("warmup_ratio not in TrainingArguments: warmup_steps =", kw["warmup_steps"], "of", total, "optimizer steps")
+    kw["eval_strategy" if "eval_strategy" in params else "evaluation_strategy"] = "steps"
     return TrainingArguments(**kw)
 
 
-def make_trainer(train_items, valid_items, args):
+def make_trainer(model, train_items, valid_items, args):
     cb = SessionCallback()
-    return Trainer(model=MODEL, args=args, train_dataset=ListDataset(train_items), eval_dataset=ListDataset(valid_items), data_collator=collate, callbacks=[cb]), cb
+    return Trainer(model=model, args=args, train_dataset=ListDataset(train_items), eval_dataset=ListDataset(valid_items), data_collator=collate, callbacks=[cb]), cb
 ''')
 
 code(r'''
-# CELL 7: SMOKE mode. About 200 rows: speed, VRAM, a real save, a real RESUME, the projection of the full run, and whether DPO would fit. Never uploads.
-SMOKE_REPORT = {}
-if MODE == "smoke":
-    random.Random(SEED).shuffle(ALL_TRAIN)
+# CELL 7: the WORKER (runs once per process: two DDP ranks, or one process for the split / single fallbacks) and SMOKE mode. About 200 rows: speed, per-GPU VRAM, a real save, a real RESUME in a FRESH model,
+# the projection of the full run, and whether DPO would fit. Never uploads.
+import gc
+
+
+def barrier():
+    import torch.distributed as dist
+    if dist.is_available() and dist.is_initialized():
+        dist.barrier()
+
+
+def devices_used(rank):
+    return [rank] if PARALLEL == "ddp" else (list(range(N_GPU)) if PARALLEL == "split" else [0])
+
+
+def worker():
+    import torch
+    rank = int(os.environ.get("LOCAL_RANK", "0"))
+    if PARALLEL == "ddp":
+        torch.cuda.set_device(rank)
+    torch.manual_seed(SEED)
+    if MODE == "smoke":
+        run_smoke(rank)
+    else:
+        run_full(rank)
+
+
+def run_smoke(rank):
+    import torch
     sm_train, sm_valid = ALL_TRAIN[:SMOKE_ROWS], ALL_VALID[:20]
-    shutil.rmtree(CKPT_DIR, ignore_errors=True)
-    steps_a = max(4, (SMOKE_ROWS // GRAD_ACCUM) - 2)             # about 10 optimizer steps
-    torch.cuda.reset_peak_memory_stats()
+    if rank == 0:
+        shutil.rmtree(CKPT_DIR, ignore_errors=True)
+    barrier()
+    steps_a = max(4, (SMOKE_ROWS // GLOBAL_BATCH_ROWS) - 2)         # about 10 optimizer steps
+    for g in devices_used(rank):
+        torch.cuda.reset_peak_memory_stats(g)
+    model = build_model(rank)
     t0 = time.time()
-    trainer, cb = make_trainer(sm_train, sm_valid, make_args(max_steps=steps_a, save_every=SMOKE_SAVE_EVERY, eval_every=10 ** 6))
+    trainer, cb = make_trainer(model, sm_train, sm_valid, make_args(max_steps=steps_a, n_train=len(sm_train), save_every=SMOKE_SAVE_EVERY, eval_every=10 ** 6))
     trainer.train()
     wall = time.time() - t0
     losses = [h["loss"] for h in trainer.state.log_history if "loss" in h]
-    peak_gb = torch.cuda.max_memory_allocated() / 1024 ** 3
+    peak_per_gpu = {str(g): torch.cuda.max_memory_allocated(g) / 1024 ** 3 for g in devices_used(rank)}
     sec_per_step = sum(cb.step_times) / max(1, len(cb.step_times))
-    rows_per_step = PER_DEVICE_BATCH * GRAD_ACCUM
-    tok_s = rows_per_step * AVG_TOKENS / sec_per_step
-    # --- the resume test: a FRESH trainer must continue from the saved step, not from zero
+    barrier()
     ck = newest_checkpoint(CKPT_DIR)
     assert ck, "no checkpoint was written"
     saved_step = json.load(open(os.path.join(ck, "trainer_state.json")))["global_step"]
-    trainer2, cb2 = make_trainer(sm_train, sm_valid, make_args(max_steps=saved_step + 2, save_every=SMOKE_SAVE_EVERY, eval_every=10 ** 6))
+    # the resume test: a FRESH model and a FRESH trainer (as in a new Kaggle session) must continue from the saved step, not from zero
+    del trainer, cb, model
+    gc.collect()
+    torch.cuda.empty_cache()
+    model2 = build_model(rank)
+    trainer2, cb2 = make_trainer(model2, sm_train, sm_valid, make_args(max_steps=saved_step + 2, n_train=len(sm_train), save_every=SMOKE_SAVE_EVERY, eval_every=10 ** 6))
     trainer2.train(resume_from_checkpoint=ck)
     resumed_ok = trainer2.state.global_step == saved_step + 2 and len(cb2.step_times) <= 3
-    # --- projection of the full run
+    json.dump({"rank": rank, "wall": wall, "losses": losses, "peak_per_gpu": peak_per_gpu, "sec_per_step": sec_per_step, "saved_step": saved_step, "resumed_ok": bool(resumed_ok)},
+              open("/kaggle/working/smoke_rank%d.json" % rank, "w"))
+    barrier()
+
+
+def run_full(rank):
+    model = build_model(rank)
+    ev_items = ALL_VALID[:EVAL_ROWS]
+    trainer, cb = make_trainer(model, ALL_TRAIN, ev_items, make_args(n_train=len(ALL_TRAIN)))
+    trainer.train(resume_from_checkpoint=RESUME_PATH)
+    finished = trainer.state.global_step >= trainer.state.max_steps
+    print("rank", rank, "global_step", trainer.state.global_step, "of", trainer.state.max_steps, "| finished:", finished)
+    if trainer.is_world_process_zero():
+        if finished:
+            final_dir = "/kaggle/working/adapter_final"
+            trainer.model.save_pretrained(final_dir)
+            TOK.save_pretrained(final_dir)
+            json.dump({"base_model": BASE_MODEL, "dataset_sha256": RECEIPT["dataset_sha256"], "train_rows": len(ALL_TRAIN), "epochs": EPOCHS, "lora_r": LORA_R, "lr": LEARNING_RATE,
+                       "max_seq": MAX_SEQ, "global_steps": trainer.state.global_step, "parallel": PARALLEL, "processes": N_PROC}, open(os.path.join(final_dir, "training_manifest.json"), "w"), indent=1)
+            from huggingface_hub import HfApi
+            assert ADAPTER_REPO == "prospAprospA007/africa-giants-adapter-v17"
+            api = HfApi(token=hf_token())
+            api.create_repo(ADAPTER_REPO, private=True, exist_ok=True)
+            api.upload_folder(folder_path=final_dir, repo_id=ADAPTER_REPO, path_in_repo=".", commit_message="qwen17 adapter, dataset sha256 " + RECEIPT["dataset_sha256"][:12])
+            print("UPLOADED the final adapter to", ADAPTER_REPO, "(private)")
+        else:
+            print("NOT FINISHED: run the notebook again (it resumes). Nothing was published as final.")
+    barrier()
+
+
+def launch():
+    """DDP: accelerate.notebook_launcher forks N_PROC workers (this process must not have touched CUDA or imported bitsandbytes). Fallbacks run the worker in this process."""
+    if PARALLEL == "ddp" and N_PROC > 1:
+        from accelerate import notebook_launcher
+        notebook_launcher(worker, args=(), num_processes=N_PROC, mixed_precision="no")      # fp16/bf16 is set by the Trainer arguments
+    else:
+        worker()
+
+
+SMOKE_REPORT = {}
+if MODE == "smoke":
+    random.Random(SEED).shuffle(ALL_TRAIN)
+    for _p in glob.glob("/kaggle/working/smoke_rank*.json"):
+        os.remove(_p)
+    launch()
+    parts = [json.load(open(p)) for p in sorted(glob.glob("/kaggle/working/smoke_rank*.json"))]
+    assert len(parts) == N_PROC, "expected %d rank reports, found %d: a worker died" % (N_PROC, len(parts))
+    peak_per_gpu = {}
+    for p in parts:
+        peak_per_gpu.update(p["peak_per_gpu"])
+    peak_max_gb, peak_sum_gb = max(peak_per_gpu.values()), sum(peak_per_gpu.values())
+    print("VRAM peak per GPU (GB):", {k: round(v, 2) for k, v in sorted(peak_per_gpu.items())}, "| max %.2f | summed %.2f" % (peak_max_gb, peak_sum_gb))
+    r0 = [p for p in parts if p["rank"] == 0][0]
+    sec_per_step, losses = r0["sec_per_step"], r0["losses"]
+    tok_s = GLOBAL_BATCH_ROWS * AVG_TOKENS / sec_per_step
     n_full = int(RECEIPT["full_train_rows"]) if SMOKE_BUNDLE else len(ALL_TRAIN)        # a smoke bundle holds 200 rows; the projection uses the real dataset size from its receipt
-    steps_full = math.ceil(n_full / rows_per_step) * EPOCHS
-    hours_full = steps_full * sec_per_step / 3600.0
-    usable = SESSION_LIMIT_HOURS - 0.5
-    sessions = math.ceil(hours_full / usable)
-    dpo_headroom_ok = (peak_gb * 1.6) < GPU_TOTAL_GB
+    steps_1 = math.ceil(n_full / GLOBAL_BATCH_ROWS)
+    hours_1, hours_full = steps_1 * sec_per_step / 3600.0, steps_1 * EPOCHS * sec_per_step / 3600.0
+    sessions = math.ceil(hours_full / (SESSION_LIMIT_HOURS - 0.5))
+    weeks = math.ceil(hours_full / WEEKLY_QUOTA_HOURS)
+    dpo_headroom_ok = (peak_max_gb * 1.6) < GPU_TOTAL_GB
     SMOKE_REPORT = {
-        "gpu": GPU_NAME, "vram_total_gb": round(GPU_TOTAL_GB, 1), "vram_peak_gb": round(peak_gb, 1), "sec_per_optimizer_step": round(sec_per_step, 1),
-        "tokens_per_sec": round(tok_s), "avg_tokens_per_row": round(AVG_TOKENS), "loss_first": round(losses[0], 3) if losses else None, "loss_last": round(losses[-1], 3) if losses else None,
-        "loss_finite": bool(losses) and all(math.isfinite(x) for x in losses), "checkpoint_saved_at_step": saved_step, "resume_ok": bool(resumed_ok),
-        "full_run_rows": n_full, "full_run_steps": steps_full, "full_run_hours": round(hours_full, 1), "sessions_needed": sessions,
-        "weekly_quota_hours": WEEKLY_QUOTA_HOURS, "fits_one_week": hours_full <= WEEKLY_QUOTA_HOURS,
-        "dpo_memory_allows": bool(dpo_headroom_ok), "dpo_pairs_file_exists": os.path.exists(DPO_PAIRS), "smoke_wall_seconds": round(wall)}
-    PASS = SMOKE_REPORT["loss_finite"] and SMOKE_REPORT["resume_ok"] and peak_gb < GPU_TOTAL_GB * 0.95
+        "gpu": GPU_NAME, "n_gpu": N_GPU, "parallel": PARALLEL, "processes": N_PROC, "bf16": USE_BF16, "vram_total_gb_each": round(GPU_TOTAL_GB, 1),
+        "vram_peak_gb_per_gpu": {k: round(v, 2) for k, v in sorted(peak_per_gpu.items())}, "vram_peak_gb_max": round(peak_max_gb, 2), "vram_peak_gb_summed": round(peak_sum_gb, 2),
+        "sec_per_optimizer_step": round(sec_per_step, 1), "tokens_per_sec": round(tok_s), "avg_tokens_per_row": round(AVG_TOKENS),
+        "loss_first": round(losses[0], 3) if losses else None, "loss_last": round(losses[-1], 3) if losses else None,
+        "loss_finite": bool(losses) and all(math.isfinite(x) for x in losses), "checkpoint_saved_at_step": r0["saved_step"], "resume_ok": all(p["resumed_ok"] for p in parts),
+        "full_run_rows": n_full, "full_run_steps_per_epoch": steps_1, "hours_1_epoch": round(hours_1, 1), "full_run_hours": round(hours_full, 1), "epochs": EPOCHS, "sessions_needed": sessions,
+        "weekly_quota_hours": WEEKLY_QUOTA_HOURS, "weeks_of_quota_needed": weeks, "fits_one_week": hours_full <= WEEKLY_QUOTA_HOURS,
+        "dpo_memory_allows": bool(dpo_headroom_ok), "dpo_pairs_file_exists": os.path.exists(DPO_PAIRS), "smoke_wall_seconds": round(r0["wall"])}
+    PASS = SMOKE_REPORT["loss_finite"] and SMOKE_REPORT["resume_ok"] and peak_max_gb < GPU_TOTAL_GB * 0.95
     print("SMOKE REPORT")
     for k, v in SMOKE_REPORT.items():
         print("  %-28s %s" % (k, v))
     if not SMOKE_REPORT["fits_one_week"]:
-        print("  NOTE: the full run (%.1f h) exceeds the weekly quota (%.0f h): it spans two weeks, or lower EPOCHS / SAVE nothing else; decide before starting." % (hours_full, WEEKLY_QUOTA_HOURS))
+        print("  NOTE: the full run (%.1f h, %d epoch(s)) exceeds the weekly quota (%.0f h): it needs about %d week(s) of quota; lower EPOCHS (1 epoch = %.1f h) or shorten the rows, then decide before starting." % (hours_full, EPOCHS, WEEKLY_QUOTA_HOURS, weeks, hours_1))
     if not SMOKE_REPORT["dpo_pairs_file_exists"]:
         print("  DPO: no preference-pairs file exists (none has been authored); memory allows it: %s. Not run." % dpo_headroom_ok)
     print("SMOKE", "PASS" if PASS else "FAIL")
@@ -402,29 +600,13 @@ else:
 ''')
 
 code(r'''
-# CELL 8: FULL mode. Resumes from the newest checkpoint (local, attached input, or the v17 repo); stops cleanly before the session limit; uploads the final adapter to the v17 repo only.
+# CELL 8: FULL mode. Resumes from the newest checkpoint (local, attached input, or the v17 repo; found ONCE here and handed to the workers); stops cleanly before the session limit on every rank;
+# rank 0 uploads the final adapter to the v17 repo only.
+RESUME_PATH = None
 if MODE == "full":
     random.Random(SEED).shuffle(ALL_TRAIN)
-    ev_items = ALL_VALID[:EVAL_ROWS]
-    resume = find_resume()
-    trainer, cb = make_trainer(ALL_TRAIN, ev_items, make_args())
-    trainer.train(resume_from_checkpoint=resume)
-    finished = trainer.state.global_step >= trainer.state.max_steps
-    print("global_step", trainer.state.global_step, "of", trainer.state.max_steps, "| finished:", finished)
-    if finished:
-        final_dir = "/kaggle/working/adapter_final"
-        trainer.model.save_pretrained(final_dir)
-        TOK.save_pretrained(final_dir)
-        json.dump({"base_model": BASE_MODEL, "dataset_sha256": RECEIPT["dataset_sha256"], "train_rows": len(ALL_TRAIN), "epochs": EPOCHS, "lora_r": LORA_R, "lr": LEARNING_RATE,
-                   "max_seq": MAX_SEQ, "global_steps": trainer.state.global_step}, open(os.path.join(final_dir, "training_manifest.json"), "w"), indent=1)
-        from huggingface_hub import HfApi
-        assert ADAPTER_REPO == "prospAprospA007/africa-giants-adapter-v17"
-        api = HfApi(token=hf_token())
-        api.create_repo(ADAPTER_REPO, private=True, exist_ok=True)
-        api.upload_folder(folder_path=final_dir, repo_id=ADAPTER_REPO, path_in_repo=".", commit_message="qwen17 adapter, dataset sha256 " + RECEIPT["dataset_sha256"][:12])
-        print("UPLOADED the final adapter to", ADAPTER_REPO, "(private)")
-    else:
-        print("NOT FINISHED: run the notebook again (it resumes). Nothing was published as final.")
+    RESUME_PATH = find_resume()
+    launch()
 else:
     print("MODE is smoke: the full-run cell is skipped.")
 ''')

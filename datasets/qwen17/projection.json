@@ -1,0 +1,62 @@
+{
+ "tokens_per_epoch": {
+  "current_prompt": 18146191,
+  "short_prompt": 6823781
+ },
+ "tokens_per_s": {
+  "split_2gpu_measured": 108.4,
+  "ddp_2gpu_ideal": 216.7,
+  "ddp_2gpu_85pct": 184.2
+ },
+ "hours": {
+  "current_prompt | split_2gpu_measured | 1 epoch(s)": {
+   "hours": 46.5,
+   "within_30h": false
+  },
+  "current_prompt | split_2gpu_measured | 2 epoch(s)": {
+   "hours": 93.0,
+   "within_30h": false
+  },
+  "current_prompt | ddp_2gpu_ideal | 1 epoch(s)": {
+   "hours": 23.3,
+   "within_30h": true
+  },
+  "current_prompt | ddp_2gpu_ideal | 2 epoch(s)": {
+   "hours": 46.5,
+   "within_30h": false
+  },
+  "current_prompt | ddp_2gpu_85pct | 1 epoch(s)": {
+   "hours": 27.4,
+   "within_30h": true
+  },
+  "current_prompt | ddp_2gpu_85pct | 2 epoch(s)": {
+   "hours": 54.7,
+   "within_30h": false
+  },
+  "short_prompt | split_2gpu_measured | 1 epoch(s)": {
+   "hours": 17.5,
+   "within_30h": true
+  },
+  "short_prompt | split_2gpu_measured | 2 epoch(s)": {
+   "hours": 35.0,
+   "within_30h": false
+  },
+  "short_prompt | ddp_2gpu_ideal | 1 epoch(s)": {
+   "hours": 8.7,
+   "within_30h": true
+  },
+  "short_prompt | ddp_2gpu_ideal | 2 epoch(s)": {
+   "hours": 17.5,
+   "within_30h": true
+  },
+  "short_prompt | ddp_2gpu_85pct | 1 epoch(s)": {
+   "hours": 10.3,
+   "within_30h": true
+  },
+  "short_prompt | ddp_2gpu_85pct | 2 epoch(s)": {
+   "hours": 20.6,
+   "within_30h": true
+  }
+ },
+ "target_hours": 30
+}
