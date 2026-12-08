@@ -2070,6 +2070,12 @@ def phrase_switch_on(raw):
     return str(raw or "").strip().lower() in ("1", "true", "yes", "on")
 
 
+def qwen_writer_on(raw):
+    """THE QWEN WRITER SWITCH (founder, 2026-12-09). ON only when CORE_V2_QWEN_WRITER is EXPLICITLY on; unset, blank, a typo or anything unparseable is OFF (the 8B v1 path writes, as today). When on, EVERY non-retry sender
+    goes through v2 with the phrase step, so the trained Qwen (through chike-core, with the short prompts) writes the answer. The 8B stays deployed: it is the automatic fallback and the instant rollback."""
+    return str(raw or "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def inbound_seen_key(parsed):
     """The de-duplication key for a re-delivered message, or None when the delivery carried no id (then nothing can be de-duplicated and the message is processed once as before)."""
     mid = (parsed or {}).get("message_id")

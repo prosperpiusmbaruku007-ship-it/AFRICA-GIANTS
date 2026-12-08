@@ -55,11 +55,11 @@ def _health_fn(env, core_obj):
 
 def test_the_endpoint_body_reports_the_counts_from_the_environment():
     out = _health_fn({"CORE_V2_SENDERS": f"{H1},oops"}, hc)()
-    assert out == {"listed": 1, "rejected_entries": 1, "env_present": True, "phrase": {"listed": 0, "rejected_entries": 0, "env_present": False}, "cards": {"listed": 0, "rejected_entries": 0, "env_present": False}}
+    assert out == {"qwen_writer": False, "listed": 1, "rejected_entries": 1, "env_present": True, "phrase": {"listed": 0, "rejected_entries": 0, "env_present": False}, "cards": {"listed": 0, "rejected_entries": 0, "env_present": False}}
 
 
 def test_the_endpoint_body_reports_nobody_when_the_key_is_absent():
-    assert _health_fn({}, hc)() == {"listed": 0, "rejected_entries": 0, "env_present": False, "phrase": {"listed": 0, "rejected_entries": 0, "env_present": False}, "cards": {"listed": 0, "rejected_entries": 0, "env_present": False}}
+    assert _health_fn({}, hc)() == {"qwen_writer": False, "listed": 0, "rejected_entries": 0, "env_present": False, "phrase": {"listed": 0, "rejected_entries": 0, "env_present": False}, "cards": {"listed": 0, "rejected_entries": 0, "env_present": False}}
 
 
 def test_cannot_tell_is_None_not_zero():

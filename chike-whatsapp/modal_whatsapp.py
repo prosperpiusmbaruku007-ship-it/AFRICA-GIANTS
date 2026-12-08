@@ -455,6 +455,14 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
         _phrase_on = bool(_phrase_on and core.phrase_switch_on(os.environ.get("CORE_V2_PHRASE_ENABLED")))      # ...AND its switch explicitly on: OFF by decision (founder, 2026-12-04), whatever the list holds
     except Exception:                                                    # noqa: BLE001
         _phrase_on = False                                               # fail closed: the existing v1-written answer
+    # THE QWEN WRITER (founder, 2026-12-09): ONE flag moves answer writing from the 8B v1 path to the trained Qwen: every non-retry sender goes through v2 with the phrase step. OFF unless explicitly on.
+    # A reviewer-requested retry stays on v1. The 8B stays deployed: it answers whenever v2 falls back (core unreachable, or the adapter/prompt guard in chike.core_v2.client refuses), so it is the instant rollback.
+    try:
+        _writer = bool((not retry_of) and core.qwen_writer_on(os.environ.get("CORE_V2_QWEN_WRITER")))
+    except Exception:                                                    # noqa: BLE001
+        _writer = False                                                  # fail closed: the 8B writes
+    if _writer:
+        _v2_on, _phrase_on = True, True
     # THE COVERS GATE (founder, 2026-12-03, decision 1): in front of the v1 fact path, for a v2 sender ONLY (never a v1 sender). ON unless CORE_V2_COVERS is explicitly 0/false/no/off: a rollback needs
     # no code change. A failed gate falls to v1 inside the pipeline; it never blocks a question.
     _covers_on = bool(_v2_on and os.environ.get("CORE_V2_COVERS", "1").strip().lower() not in ("0", "false", "no", "off"))
@@ -669,7 +677,7 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
             print(f"[outbox] instant enqueue failed ({type(e).__name__})")
     row["slot_completed"] = _completed["kind"]                          # 'count' | 'amount' | None: the kind only, never the text
     row["slot_cleared"] = _completed["cleared"]
-    row["core_v2"] = {"on": _v2_on, "covers_gate": _covers_on, "phrase_on": _phrase_on, "cards_on": _cards_on, "card": captured.get("card"), "served_by": {**(captured.get("served_by") or {}), "whatsapp": BUILD}, "fallback_to_v1": captured.get("v2_fallback"), "policy": (captured.get("v2") or {}).get("policy"),
+    row["core_v2"] = {"on": _v2_on, "covers_gate": _covers_on, "phrase_on": _phrase_on, "qwen_writer": _writer, "cards_on": _cards_on, "card": captured.get("card"), "served_by": {**(captured.get("served_by") or {}), "whatsapp": BUILD}, "fallback_to_v1": captured.get("v2_fallback"), "policy": (captured.get("v2") or {}).get("policy"),
                       "pending_used": (captured.get("v2") or {}).get("pending_used"), "violations": (captured.get("v2") or {}).get("violations")}    # no text, no figures: what v2 DID
     if not retry_of and not _v2_on and not row.get("fallback") and row.get("error_class") is None:
         try:                                                              # a clarification we just asked may be answered by the next message (30 min)
@@ -787,6 +795,7 @@ def _health_core_v2():
     """COUNTS of the v2 allowlist, PARSED by the handler's own rule (no hash, no number is ever reported); `listed: None` when it cannot be determined, which is different from 0 (= nobody on v2)."""
     try:
         out = dict(_core().core_v2_allowlist_summary(os.environ.get("CORE_V2_SENDERS")))
+        out["qwen_writer"] = bool(_core().qwen_writer_on(os.environ.get("CORE_V2_QWEN_WRITER")))             # the PARSED writer flag (a typo reads False here AND in the handler)
         out["phrase"] = _core().core_v2_allowlist_summary(os.environ.get("CORE_V2_PHRASE_SENDERS"))        # the PHRASE step's own list, counts only
         out["cards"] = _core().core_v2_allowlist_summary(os.environ.get("CORE_V2_CARD_SENDERS"))            # the CARD step's own list, counts only (the card inventory and expiry are in the inference deep /health)
         return out

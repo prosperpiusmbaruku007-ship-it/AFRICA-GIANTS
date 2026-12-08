@@ -143,7 +143,8 @@ class _Core:
         o = out.outputs[0]
         return {"text": o.text, "finish": o.finish_reason, "latency_s": round(dt, 3),
                 "usage": {"prompt": len(out.prompt_token_ids), "completion": len(o.token_ids)}, "model": self.serving["model"],
-                "build": os.environ.get("CHIKE_BUILD")}      # which code answered (founder, 2026-12-04): stamped on every result, kept on the stored row
+                "build": os.environ.get("CHIKE_BUILD"),
+                "adapter": (self.serving["adapter"] or {}).get("revision")}      # which pinned adapter wrote this (None = no adapter): the client refuses a prompt/adapter mismatch (chike/core_v2/client.py); which code answered (founder, 2026-12-04): stamped on every result, kept on the stored row
 
     @modal.method()
     def generate_batch(self, jobs):
@@ -153,7 +154,8 @@ class _Core:
         outs = self.llm.chat([j["messages"] for j in jobs], sps, use_tqdm=False, lora_request=self.lora, chat_template_kwargs={"enable_thinking": False})
         dt = round(time.time() - t0, 3)
         return [{"text": o.outputs[0].text, "finish": o.outputs[0].finish_reason, "latency_s": dt, "batch": len(jobs),
-                 "usage": {"prompt": len(o.prompt_token_ids), "completion": len(o.outputs[0].token_ids)}, "model": self.MODEL_ID} for o in outs]
+                 "usage": {"prompt": len(o.prompt_token_ids), "completion": len(o.outputs[0].token_ids)}, "model": self.MODEL_ID,
+                 "adapter": (self.serving["adapter"] or {}).get("revision")} for o in outs]
 
     @modal.method()
     def generate(self, messages, json_schema=None, max_tokens=512):

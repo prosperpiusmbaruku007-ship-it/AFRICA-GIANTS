@@ -718,7 +718,7 @@ class ChikeModel:
                             phrase_enabled=bool(phrase) or os.environ.get('CORE_V2_PHRASE', '0') == '1', phrase_min_score=phrase_min_score,
                             select_enabled=bool(select), covers_enabled=bool(covers), cards_enabled=bool(cards))
         # WHICH CODE ANSWERED (founder, 2026-12-04): the builds of the two apps that ran this turn (the handler adds its own on the row). core is None when no core call was made.
-        out["served_by"] = {"inference": os.environ.get("CHIKE_BUILD", "dev"), "core": core_client.last_build}
+        out["served_by"] = {"inference": os.environ.get("CHIKE_BUILD", "dev"), "core": core_client.last_build, "core_adapter": core_client.last_adapter}
         print(f"[chike/v2] path={out.get('path')} action={out.get('action')} fallback={out.get('fallback_v1', False)} policy={(out.get('v2') or {}).get('policy')}")
         return out
 
