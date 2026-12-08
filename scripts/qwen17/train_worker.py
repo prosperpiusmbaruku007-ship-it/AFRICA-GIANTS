@@ -289,9 +289,23 @@ def make_trainer(model, train_items, valid_items, args, collate, world):
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # modes
-def run_smoke(local, rank, world, enc_train, enc_valid, collate, stats):
-    sm_train, sm_valid = enc_train[:CFG["smoke_rows"]], enc_valid[:20]
-    steps_a = max(4, (CFG["smoke_rows"] // CFG["global_batch_rows"]) - 2)         # about 10 optimizer steps
+def free_gpu(*objs):
+    # Safety net (smoke #5 OOM): drop every reference, collect, empty the cache. The real protection is that a process never holds two models: the resume test is a SECOND LAUNCH.
+    del objs
+    gc.collect()
+    torch.cuda.empty_cache()
+
+
+def smoke_subset(enc_train, enc_valid):
+    # The smoke bundle holds exactly SMOKE_ROWS train rows (the 20 LONGEST rows of the full dataset that survive MAX_SEQ plus random ones); one epoch of them is SMOKE_ROWS // GLOBAL_BATCH_ROWS optimizer steps, so the
+    # sampler visits EVERY row once, the longest included, and the phase-A peak is the peak of the real worst case.
+    n = CFG["smoke_rows"]
+    return enc_train[:n], enc_valid[:20], max(4, n // CFG["global_batch_rows"])
+
+
+def run_smoke_train(local, rank, world, enc_train, enc_valid, collate, stats):
+    # PHASE A of the smoke test: train, save checkpoints, report speed and per-GPU peaks. Only ONE model is ever loaded in this process.
+    sm_train, sm_valid, steps_a = smoke_subset(enc_train, enc_valid)
     for g in devices_used(local):
         torch.cuda.reset_peak_memory_stats(g)
     model = build_model(local)
@@ -303,23 +317,34 @@ def run_smoke(local, rank, world, enc_train, enc_valid, collate, stats):
     peak_alloc = {str(g): torch.cuda.max_memory_allocated(g) / 1024 ** 3 for g in devices_used(local)}
     peak_reserved = {str(g): torch.cuda.max_memory_reserved(g) / 1024 ** 3 for g in devices_used(local)}
     sec_per_step = sum(cb.step_times) / max(1, len(cb.step_times))
-    barrier()
     ck = newest_checkpoint(CFG["ckpt_dir"])
     assert ck, "no checkpoint was written"
     saved_step = json.load(open(os.path.join(ck, "trainer_state.json")))["global_step"]
-    # the resume test: a FRESH model and a FRESH trainer (as in a new Kaggle session) must continue from the saved step, not from zero
-    del trainer, cb, model
-    gc.collect()
-    torch.cuda.empty_cache()
-    model2 = build_model(local)
-    trainer2, cb2 = make_trainer(model2, sm_train, sm_valid, make_args(world, max_steps=saved_step + 2, n_train=len(sm_train), save_every=CFG["smoke_save_every"], eval_every=10 ** 6), collate, world)
-    trainer2.train(resume_from_checkpoint=ck)
-    resumed_ok = trainer2.state.global_step == saved_step + 2 and len(cb2.step_times) <= 3
-    rep = {"rank": rank, "wall": wall, "losses": losses, "peak_allocated_gb": peak_alloc, "peak_reserved_gb": peak_reserved, "sec_per_step": sec_per_step, "saved_step": saved_step,
-           "resumed_ok": bool(resumed_ok), "world": world}
+    rep = {"phase": "train", "rank": rank, "wall": wall, "losses": losses, "peak_allocated_gb": peak_alloc, "peak_reserved_gb": peak_reserved, "sec_per_step": sec_per_step, "steps": steps_a,
+           "saved_step": saved_step, "world": world}
     rep.update(stats)
     json.dump(rep, open(os.path.join(CFG["out_dir"], "smoke_rank%d.json" % rank), "w"))
     barrier()
+    free_gpu(trainer, cb, model)
+
+
+def run_smoke_resume(local, rank, world, enc_train, enc_valid, collate, stats):
+    # PHASE B: a FRESH launch (new processes, empty GPUs, exactly like a new Kaggle session) loads the checkpoint phase A wrote and trains two more steps from it.
+    sm_train, sm_valid, _steps_a = smoke_subset(enc_train, enc_valid)
+    ck = CFG["resume_path"]
+    assert ck and os.path.isdir(ck), "the resume phase needs the checkpoint path from phase A"
+    saved_step = json.load(open(os.path.join(ck, "trainer_state.json")))["global_step"]
+    for g in devices_used(local):
+        torch.cuda.reset_peak_memory_stats(g)
+    model = build_model(local)
+    trainer, cb = make_trainer(model, sm_train, sm_valid, make_args(world, max_steps=saved_step + 2, n_train=len(sm_train), save_every=10 ** 6, eval_every=10 ** 6), collate, world)
+    trainer.train(resume_from_checkpoint=ck)
+    resumed_ok = trainer.state.global_step == saved_step + 2 and len(cb.step_times) <= 3
+    peak_alloc = {str(g): torch.cuda.max_memory_allocated(g) / 1024 ** 3 for g in devices_used(local)}
+    json.dump({"phase": "resume", "rank": rank, "resumed_ok": bool(resumed_ok), "resumed_from_step": saved_step, "global_step_after": trainer.state.global_step, "peak_allocated_gb": peak_alloc},
+              open(os.path.join(CFG["out_dir"], "smoke_resume_rank%d.json" % rank), "w"))
+    barrier()
+    free_gpu(trainer, cb, model)
 
 
 def run_full(local, rank, world, enc_train, enc_valid, collate, stats):
@@ -373,8 +398,11 @@ def main(argv=None):
     random.Random(CFG["seed"]).shuffle(enc_train)
     stats = {"avg_tokens": avg, "p50_tokens": lens[len(lens) // 2], "p95_tokens": lens[int(len(lens) * 0.95)], "max_tokens": lens[-1], "train_encoded": len(enc_train), "train_rows": len(train_rows), "dropped": tstat}
     collate = make_collate(tok.pad_token_id)
-    if CFG["mode"] == "smoke":
-        run_smoke(local, rank, world, enc_train, enc_valid, collate, stats)
+    phase = CFG.get("phase") or ("full" if CFG["mode"] == "full" else "train")
+    if phase == "train":
+        run_smoke_train(local, rank, world, enc_train, enc_valid, collate, stats)
+    elif phase == "resume":
+        run_smoke_resume(local, rank, world, enc_train, enc_valid, collate, stats)
     else:
         run_full(local, rank, world, enc_train, enc_valid, collate, stats)
     return 0

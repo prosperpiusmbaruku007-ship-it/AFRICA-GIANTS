@@ -40,30 +40,53 @@ def build(outdir=None, dataset_dir=None, sample_path=None):
     return receipt
 
 
-def build_smoke(outdir=None, dataset_dir=None, n_train=200, n_valid=20, seed=17):
-    """SMOKE BUNDLE (founder, 2026-12-08): about 200 rows sampled (seeded) from the current dataset, so the Kaggle notebook can measure speed, VRAM, save + RESUME and project the full run BEFORE the R50 gate clears.
-    The receipt says SMOKE_ONLY_NOT_CLEARED: the notebook accepts it in MODE smoke ONLY (smoke never uploads), and a full run refuses it. The FUTA deletion check still runs on the files (R49). No eval file is copied.
-    The smoke bytes are NOT the gated dataset and prove nothing about its content; they carry `full_train_rows` so the projection uses the real size."""
+def qwen_token_len():
+    """row -> its token count exactly as the training worker renders it (Qwen3 chat template, thinking off, reply + <|im_end|>). Needs the tokenizer (cached locally)."""
+    from transformers import AutoTokenizer
+    tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-14B")
+
+    def f(row):
+        prompt = tok.apply_chat_template(row["messages"][:-1], tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        return len(tok(prompt + row["messages"][-1]["content"] + "<|im_end|>\n", add_special_tokens=False)["input_ids"])
+    return f
+
+
+def build_smoke(outdir=None, dataset_dir=None, n_train=192, n_valid=20, seed=17, longest_train=20, longest_valid=5, max_seq=2560, token_len=None):
+    """SMOKE BUNDLE (founder, 2026-12-08): 192 train rows = the 20 LONGEST rows of the full dataset that survive MAX_SEQ plus random ones (192 = 12 optimizer steps = exactly one epoch, so the worst-case rows are all
+    trained on and the phase-A VRAM peak is the real peak), and 20 valid rows (the 5 longest + random). The receipt says SMOKE_ONLY_NOT_CLEARED: the notebook accepts it in MODE smoke ONLY (smoke never uploads),
+    and a full run refuses it. It also carries the FULL dataset's real token total and average (for the projection), the token counts of the longest rows, and how many full-dataset train rows exceed MAX_SEQ (the
+    rows the full run would DROP). The FUTA deletion check still runs on the files (R49). No eval file is read. The smoke bytes are NOT the gated dataset and prove nothing about its content."""
+    token_len = token_len or qwen_token_len()
     src = dataset_dir or AD.OUTDIR
     out = outdir or os.path.join(REPO, "scratch", "kaggle_bundle_smoke")
     os.makedirs(out, exist_ok=True)
     rng = random.Random(seed)
-    counts = {}
-    for fn, n in zip(AD.FILES, (n_train, n_valid)):
+    counts, extra = {}, {}
+    for fn, n, k in zip(AD.FILES, (n_train, n_valid), (longest_train, longest_valid)):
         with io.open(os.path.join(src, fn), encoding="utf-8") as f:
             lines = [ln for ln in f if ln.strip()]
         counts["full_" + fn] = len(lines)
-        rng.shuffle(lines)
+        lens = [token_len(json.loads(ln)) for ln in lines]
+        ok = [i for i, n_tok in enumerate(lens) if n_tok <= max_seq]
+        top = sorted(ok, key=lambda i: -lens[i])[:k]
+        rest = [i for i in ok if i not in set(top)]
+        rng.shuffle(rest)
+        chosen = top + rest[:max(0, n - len(top))]
+        rng.shuffle(chosen)
+        extra[fn] = {"tokens_total": sum(lens[i] for i in ok), "rows_over_max_seq": len(lens) - len(ok), "longest": [lens[i] for i in top], "rows_ok": len(ok)}
         with io.open(os.path.join(out, fn), "w", encoding="utf-8", newline="\n") as f:
-            f.writelines(ln if ln.endswith("\n") else ln + "\n" for ln in lines[:n])
+            f.writelines(lines[i] if lines[i].endswith("\n") else lines[i] + "\n" for i in chosen)
     futa_deletion.assert_files_clean([os.path.join(out, fn) for fn in AD.FILES])
     h = hashlib.sha256()
     for fn in AD.FILES:
         with open(os.path.join(out, fn), "rb") as f:
             h.update(f.read())
     kept = {fn: sum(1 for ln in io.open(os.path.join(out, fn), encoding="utf-8") if ln.strip()) for fn in AD.FILES}
+    tr = extra["train.jsonl"]
     receipt = {"dataset_sha256": h.hexdigest(), "training_gate": "SMOKE_ONLY_NOT_CLEARED", "audit_failures": None, "sample_rows": None, "train_rows": kept["train.jsonl"], "valid_rows": kept["valid.jsonl"],
                "full_train_rows": counts["full_train.jsonl"], "full_valid_rows": counts["full_valid.jsonl"], "source_dataset_sha256": AD.dataset_sha256(src), "sealed_eval_files_in_bundle": [],
+               "max_seq": max_seq, "full_train_tokens": tr["tokens_total"], "full_train_avg_tokens": round(tr["tokens_total"] / max(1, tr["rows_ok"]), 1), "full_rows_over_max_seq": tr["rows_over_max_seq"],
+               "longest_rows_tokens": tr["longest"], "longest_valid_rows_tokens": extra["valid.jsonl"]["longest"],
                "files": sorted(os.listdir(out)) + ["training_receipt.json"]}
     with io.open(os.path.join(out, "training_receipt.json"), "w", encoding="utf-8") as f:
         json.dump(receipt, f, indent=1)

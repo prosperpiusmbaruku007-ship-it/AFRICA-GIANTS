@@ -187,3 +187,44 @@ def test_no_labels_falls_back_to_the_original_forward_and_never_builds_prompt_lo
     assert out.logits.shape == (2, 14, 120)               # generation / eval without labels is untouched
     withlab = new(**b)
     assert getattr(withlab, "logits", None) is None       # with labels: no full-vocab logits over the prompt exist at all
+
+
+def test_the_smoke_resume_test_is_a_second_launch_and_no_process_ever_holds_two_models():
+    """Smoke #5 died of CUDA OOM: the resume test loaded a SECOND model in the same processes while the first model and its optimizer were still resident (14.3 GB on a 15 GB T4)."""
+    tree = ast.parse(open(WORKER, encoding="utf-8").read())
+    calls = {}
+    for fn in [n for n in tree.body if isinstance(n, ast.FunctionDef)]:
+        calls[fn.name] = sum(1 for c in ast.walk(fn) if isinstance(c, ast.Call) and getattr(c.func, "id", "") == "build_model")
+    assert calls["run_smoke_train"] == 1 and calls["run_smoke_resume"] == 1 and calls["run_full"] == 1, calls
+    assert sum(calls.values()) == 3, calls                                                        # build_model itself is not a caller; each run_* loads exactly one model
+    n = _src()
+    assert 'launch(phase="train")' in n and 'launch(phase="resume", resume_path=ck)' in n and n.index('launch(phase="train")') < n.index('launch(phase="resume"')
+    assert "free_gpu(" in open(WORKER, encoding="utf-8").read()
+
+
+def test_a_planted_second_model_in_one_function_is_caught_by_the_counter():
+    tree = ast.parse("def run_bad():\n    a = build_model(0)\n    del a\n    b = build_model(0)\n")
+    fn = tree.body[0]
+    assert sum(1 for c in ast.walk(fn) if isinstance(c, ast.Call) and getattr(c.func, "id", "") == "build_model") == 2
+
+
+def test_the_report_projects_from_the_measured_tokens_per_second_and_the_full_datasets_real_tokens():
+    n = _src()
+    for needle in ("full_train_tokens", "full_train_avg_tokens", "full_rows_over_max_seq", "longest_rows_tokens", "phase_a_vram_peak_gb_per_gpu", "phase_a_vram_reserved_gb_per_gpu",
+                   "full_run_hours_step_based", "resume_peak_gb_max", "WARNING: the phase-A peak"):
+        assert needle in n, needle
+
+
+def test_the_smoke_bundle_holds_the_longest_rows_and_the_full_datasets_token_totals(tmp_path):
+    import make_kaggle_bundle as MB
+    import audit_dataset as AD
+    ln = lambda r: len(r["messages"][-1]["content"]) + len(r["messages"][0]["content"])                      # a cheap stand-in for the token count
+    rec = MB.build_smoke(str(tmp_path), token_len=ln, max_seq=10 ** 9)
+    rows = [json.loads(x) for x in open(os.path.join(AD.OUTDIR, "train.jsonl"), encoding="utf-8") if x.strip()]
+    lens = sorted((ln(r) for r in rows), reverse=True)
+    assert rec["longest_rows_tokens"] == lens[:20] and rec["train_rows"] == 192 and rec["valid_rows"] == 20
+    assert rec["full_train_tokens"] == sum(lens) and rec["full_rows_over_max_seq"] == 0
+    bundle = [json.loads(x) for x in open(os.path.join(tmp_path, "train.jsonl"), encoding="utf-8") if x.strip()]
+    assert sorted((ln(r) for r in bundle), reverse=True)[:20] == lens[:20]                                    # the 20 longest rows are IN the bundle
+    capped = MB.build_smoke(str(tmp_path), token_len=ln, max_seq=lens[5])                                    # rows longer than MAX_SEQ are excluded from the choice and counted
+    assert capped["full_rows_over_max_seq"] == sum(1 for x in lens if x > lens[5]) and max(capped["longest_rows_tokens"]) <= lens[5]

@@ -67,7 +67,7 @@ WEIGHT_DECAY = 0.01
 SAVE_EVERY = 100                     # optimizer steps between checkpoints
 EVAL_EVERY = 200
 EVAL_ROWS = 150                      # a FIXED slice of valid.jsonl for in-training eval (a full valid pass costs about 20 min)
-SMOKE_ROWS = 200
+SMOKE_ROWS = 192                    # the smoke bundle: the 20 LONGEST rows that fit MAX_SEQ + random rows; 192 = 12 optimizer steps = exactly one epoch, so every row (the longest too) is trained on once
 SMOKE_SAVE_EVERY = 4
 SESSION_LIMIT_HOURS = 11.0           # Kaggle stops a session at 12 h; stop cleanly with a saved checkpoint before that
 WEEKLY_QUOTA_HOURS = 30.0            # verify on your account (Settings > Accelerator quota)
@@ -226,8 +226,8 @@ def find_resume():
     return best[1]
 
 
-def worker_config(resume_path=None):
-    return {"mode": MODE, "parallel": PARALLEL, "n_gpu": N_GPU, "use_bf16": USE_BF16, "base_model": BASE_MODEL, "adapter_repo": ADAPTER_REPO, "data_dir": DATA_DIR, "out_dir": OUT_DIR, "ckpt_dir": CKPT_DIR,
+def worker_config(phase=None, resume_path=None):
+    return {"mode": MODE, "phase": phase, "parallel": PARALLEL, "n_gpu": N_GPU, "use_bf16": USE_BF16, "base_model": BASE_MODEL, "adapter_repo": ADAPTER_REPO, "data_dir": DATA_DIR, "out_dir": OUT_DIR, "ckpt_dir": CKPT_DIR,
             "max_seq": MAX_SEQ, "lora_r": LORA_R, "lora_alpha": LORA_ALPHA, "lora_dropout": LORA_DROPOUT, "lr": LEARNING_RATE, "epochs": EPOCHS, "global_batch_rows": GLOBAL_BATCH_ROWS,
             "per_device_batch": PER_DEVICE_BATCH, "warmup_ratio": WARMUP_RATIO, "weight_decay": WEIGHT_DECAY, "save_every": SAVE_EVERY, "eval_every": EVAL_EVERY, "eval_rows": EVAL_ROWS,
             "smoke_rows": SMOKE_ROWS, "smoke_save_every": SMOKE_SAVE_EVERY, "session_limit_hours": SESSION_LIMIT_HOURS, "session_start": SESSION_START, "push_checkpoints": PUSH_CHECKPOINTS,
@@ -240,12 +240,13 @@ def worker_command():
     return [sys.executable, WORKER_PATH, "--config", CONFIG_PATH]
 
 
-def launch(resume_path=None):
-    """Writes the worker and its config, runs it as a separate process (plain subprocess, no shell escapes) and STREAMS its log. A non-zero exit stops the notebook with the log tail."""
+def launch(phase=None, resume_path=None):
+    """Writes the worker and its config, runs it as a separate process (plain subprocess, no shell escapes) and STREAMS its log. A non-zero exit stops the notebook with the log tail.
+    Every call is a FRESH process group: the smoke resume test is a second launch, so a process never holds two models (smoke #5 died of that)."""
     with open(WORKER_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(WORKER_SRC)
     with open(CONFIG_PATH, "w", encoding="utf-8") as f:
-        json.dump(worker_config(resume_path), f, indent=1)
+        json.dump(worker_config(phase, resume_path), f, indent=1)
     env = dict(os.environ)
     env["NCCL_IB_DISABLE"] = "1"                     # no InfiniBand on Kaggle
     if MODE == "full":
@@ -255,7 +256,7 @@ def launch(resume_path=None):
     cmd = worker_command()
     print("LAUNCH:", " ".join(cmd))
     tail = []
-    with open(os.path.join(OUT_DIR, "worker.log"), "w", encoding="utf-8") as log:
+    with open(os.path.join(OUT_DIR, "worker.log"), "a", encoding="utf-8") as log:
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1, env=env, cwd=OUT_DIR)
         for line in proc.stdout:
             print(line, end="", flush=True)
@@ -272,49 +273,64 @@ code(r'''
 SMOKE_REPORT = {}
 if MODE == "smoke":
     shutil.rmtree(CKPT_DIR, ignore_errors=True)
-    for _p in glob.glob(os.path.join(OUT_DIR, "smoke_rank*.json")):
-        os.remove(_p)
-    launch()
+    for _p in glob.glob(os.path.join(OUT_DIR, "smoke_*rank*.json")) + [os.path.join(OUT_DIR, "worker.log")]:
+        if os.path.exists(_p):
+            os.remove(_p)
+    launch(phase="train")                                                         # PHASE A: train, save, per-GPU peaks
     parts = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(OUT_DIR, "smoke_rank*.json")))]
     assert len(parts) == N_PROC, "expected %d rank reports, found %d: a worker died" % (N_PROC, len(parts))
+    ck = newest_checkpoint(CKPT_DIR)
+    assert ck, "phase A wrote no checkpoint"
+    launch(phase="resume", resume_path=ck)                                        # PHASE B: a FRESH launch resumes from it, exactly like a new Kaggle session
+    rparts = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(OUT_DIR, "smoke_resume_rank*.json")))]
+    assert len(rparts) == N_PROC, "expected %d resume reports, found %d" % (N_PROC, len(rparts))
     peak_alloc, peak_res = {}, {}
     for p in parts:
         peak_alloc.update({"gpu" + k: v for k, v in p["peak_allocated_gb"].items()})
         peak_res.update({"gpu" + k: v for k, v in p["peak_reserved_gb"].items()})
     peak_max_gb, peak_sum_gb = max(peak_alloc.values()), sum(peak_alloc.values())
-    print("VRAM peak allocated per GPU (GB):", {k: round(v, 2) for k, v in sorted(peak_alloc.items())}, "| reserved:", {k: round(v, 2) for k, v in sorted(peak_res.items())})
+    print("PHASE A VRAM peak allocated per GPU (GB):", {k: round(v, 2) for k, v in sorted(peak_alloc.items())}, "| reserved:", {k: round(v, 2) for k, v in sorted(peak_res.items())})
     r0 = [p for p in parts if p["rank"] == 0][0]
-    sec_per_step, losses, AVG_TOKENS = r0["sec_per_step"], r0["losses"], r0["avg_tokens"]
-    tok_s = GLOBAL_BATCH_ROWS * AVG_TOKENS / sec_per_step
-    n_full = int(RECEIPT["full_train_rows"]) if SMOKE_BUNDLE else r0["train_encoded"]       # a smoke bundle holds 200 rows; the projection uses the real dataset size from its receipt
+    sec_per_step, losses, SMOKE_AVG_TOKENS = r0["sec_per_step"], r0["losses"], r0["avg_tokens"]
+    tok_s = GLOBAL_BATCH_ROWS * SMOKE_AVG_TOKENS / sec_per_step                    # measured throughput on the rows actually trained (the smoke rows include the longest ones)
+    n_full = int(RECEIPT["full_train_rows"]) if SMOKE_BUNDLE else r0["train_encoded"]       # a smoke bundle holds 192 rows; the projection uses the real dataset size from its receipt
+    full_tokens = RECEIPT.get("full_train_tokens")                                  # the full dataset's real token total (make_kaggle_bundle.py --smoke counted it with the Qwen3 tokenizer)
     steps_1 = math.ceil(n_full / GLOBAL_BATCH_ROWS)
-    hours_1, hours_full = steps_1 * sec_per_step / 3600.0, steps_1 * EPOCHS * sec_per_step / 3600.0
+    hours_steps = steps_1 * EPOCHS * sec_per_step / 3600.0                          # step-based: assumes the smoke rows are as long as the full set's average
+    hours_full = EPOCHS * full_tokens / tok_s / 3600.0 if full_tokens else hours_steps            # token-based: the measured tokens/s times the full dataset's real tokens
+    hours_1 = hours_full / EPOCHS
     sessions = math.ceil(hours_full / (SESSION_LIMIT_HOURS - 0.5))
     weeks = math.ceil(hours_full / WEEKLY_QUOTA_HOURS)
     dpo_headroom_ok = (peak_max_gb * 1.6) < GPU_TOTAL_GB
+    longest = RECEIPT.get("longest_rows_tokens") or []
     SMOKE_REPORT = {
         "gpu": GPU_NAME, "n_gpu": N_GPU, "parallel": PARALLEL, "processes": N_PROC, "bf16": USE_BF16, "vram_total_gb_each": round(GPU_TOTAL_GB, 1),
-        "vram_peak_gb_per_gpu": {k: round(v, 2) for k, v in sorted(peak_alloc.items())}, "vram_reserved_gb_per_gpu": {k: round(v, 2) for k, v in sorted(peak_res.items())},
+        "phase_a_vram_peak_gb_per_gpu": {k: round(v, 2) for k, v in sorted(peak_alloc.items())}, "phase_a_vram_reserved_gb_per_gpu": {k: round(v, 2) for k, v in sorted(peak_res.items())},
         "vram_peak_gb_max": round(peak_max_gb, 2), "vram_peak_gb_summed": round(peak_sum_gb, 2),
-        "sec_per_optimizer_step": round(sec_per_step, 1), "tokens_per_sec": round(tok_s), "avg_tokens_per_row": round(AVG_TOKENS), "p95_tokens_per_row": r0["p95_tokens"], "max_tokens_per_row": r0["max_tokens"],
-        "loss_first": round(losses[0], 3) if losses else None, "loss_last": round(losses[-1], 3) if losses else None,
-        "loss_finite": bool(losses) and all(math.isfinite(x) for x in losses), "checkpoint_saved_at_step": r0["saved_step"], "resume_ok": all(p["resumed_ok"] for p in parts),
-        "full_run_rows": n_full, "full_run_steps_per_epoch": steps_1, "hours_1_epoch": round(hours_1, 1), "full_run_hours": round(hours_full, 1), "epochs": EPOCHS, "sessions_needed": sessions,
+        "longest_smoke_rows_tokens": longest[:5], "smoke_longest_row_tokens": r0["max_tokens"], "full_rows_over_max_seq": RECEIPT.get("full_rows_over_max_seq"), "max_seq": MAX_SEQ,
+        "sec_per_optimizer_step": round(sec_per_step, 1), "tokens_per_sec": round(tok_s), "smoke_avg_tokens_per_row": round(SMOKE_AVG_TOKENS), "full_avg_tokens_per_row": RECEIPT.get("full_train_avg_tokens"),
+        "p95_tokens_per_row": r0["p95_tokens"], "loss_first": round(losses[0], 3) if losses else None, "loss_last": round(losses[-1], 3) if losses else None,
+        "loss_finite": bool(losses) and all(math.isfinite(x) for x in losses), "checkpoint_saved_at_step": r0["saved_step"],
+        "resume_ok": all(p["resumed_ok"] for p in rparts), "resumed_from_step": rparts[0]["resumed_from_step"], "resume_peak_gb_max": round(max(max(p["peak_allocated_gb"].values()) for p in rparts), 2),
+        "full_run_rows": n_full, "full_run_tokens": full_tokens, "full_run_steps_per_epoch": steps_1, "hours_1_epoch": round(hours_1, 1), "full_run_hours": round(hours_full, 1),
+        "full_run_hours_step_based": round(hours_steps, 1), "epochs": EPOCHS, "sessions_needed": sessions,
         "weekly_quota_hours": WEEKLY_QUOTA_HOURS, "weeks_of_quota_needed": weeks, "fits_one_week": hours_full <= WEEKLY_QUOTA_HOURS,
         "dpo_memory_allows": bool(dpo_headroom_ok), "dpo_pairs_file_exists": os.path.exists(DPO_PAIRS), "smoke_wall_seconds": round(r0["wall"])}
     PASS = SMOKE_REPORT["loss_finite"] and SMOKE_REPORT["resume_ok"] and peak_max_gb < GPU_TOTAL_GB * 0.95
     print("SMOKE REPORT")
     for k, v in SMOKE_REPORT.items():
-        print("  %-28s %s" % (k, v))
+        print("  %-34s %s" % (k, v))
     if not SMOKE_REPORT["fits_one_week"]:
         print("  NOTE: the full run (%.1f h, %d epoch(s)) exceeds the weekly quota (%.0f h): it needs about %d week(s) of quota; lower EPOCHS (1 epoch = %.1f h) or shorten the rows, then decide before starting." % (hours_full, EPOCHS, WEEKLY_QUOTA_HOURS, weeks, hours_1))
+    if peak_max_gb >= GPU_TOTAL_GB * 0.95:
+        print("  WARNING: the phase-A peak is within 5 percent of the GPU memory while training the LONGEST rows: lower MAX_SEQ (full_rows_over_max_seq counts the rows that would be dropped) or split the long rows BEFORE the full run.")
     if not SMOKE_REPORT["dpo_pairs_file_exists"]:
         print("  DPO: no preference-pairs file exists (none has been authored); memory allows it: %s. Not run." % dpo_headroom_ok)
     print("SMOKE", "PASS" if PASS else "FAIL")
     json.dump(SMOKE_REPORT, open(os.path.join(OUT_DIR, "smoke_report.json"), "w"), indent=1)
 else:
     RESUME_PATH = find_resume()
-    launch(RESUME_PATH)
+    launch(phase="full", resume_path=RESUME_PATH)
     print("worker finished: see the lines above for 'UPLOADED' or 'NOT FINISHED' (run this notebook again to resume).")
 ''')
 

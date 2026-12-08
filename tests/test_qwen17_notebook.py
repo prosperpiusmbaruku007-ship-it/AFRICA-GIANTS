@@ -77,8 +77,8 @@ def test_smoke_bundle_is_accepted_in_smoke_mode_only_and_never_looks_like_a_clea
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "qwen17"))
     import make_kaggle_bundle as MB
-    rec = MB.build_smoke(str(tmp_path))
-    assert rec["training_gate"] == "SMOKE_ONLY_NOT_CLEARED" and rec["training_gate"] != "CLEARED" and rec["full_train_rows"] > rec["train_rows"] == 200
+    rec = MB.build_smoke(str(tmp_path), token_len=lambda r: len(r["messages"][-1]["content"]))          # a cheap length: the tokenizer is not needed to test the receipt
+    assert rec["training_gate"] == "SMOKE_ONLY_NOT_CLEARED" and rec["training_gate"] != "CLEARED" and rec["full_train_rows"] > rec["train_rows"] == 192
     assert rec["sealed_eval_files_in_bundle"] == [] and sorted(os.listdir(tmp_path)) == ["train.jsonl", "training_receipt.json", "valid.jsonl"]
     nb = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "qwen17_kaggle", "train_qwen17.ipynb"), encoding="utf-8"))
     src = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
