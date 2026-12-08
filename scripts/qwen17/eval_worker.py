@@ -2,7 +2,7 @@
 """KAGGLE EVAL WORKER (one process per GPU): loads the v17 adapter on the chosen stack, installs the local stand-ins (eval_local) and runs the chosen suites through the EXISTING harnesses (eval_suites).
 Config is a JSON file (argv[1]); results go to cfg["out_dir"] after every suite. Reads the sealed sets and valid.jsonl only; writes NOTHING into any dataset or training file. The HF token comes from the HF_TOKEN env var, never printed.
 
-Modes (eval_suites.MODES): nf4 | awq_vllm | awq_hf.  `python eval_worker.py preflight_vllm` prints whether vLLM can serve AWQ + LoRA on this GPU and exits."""
+Modes (eval_suites.MODES): hf_nf4 | vllm_awq | vllm_nf4 | vllm_fp8.  `python eval_worker.py preflight_vllm` prints whether vLLM can run on this GPU and exits."""
 import json
 import os
 import runpy
@@ -18,6 +18,7 @@ import eval_suites as SU           # noqa: E402
 
 BASE_NF4 = "Qwen/Qwen3-14B"
 BASE_AWQ = "Qwen/Qwen3-14B-AWQ"
+VLLM_MODES = {"vllm_awq": "awq", "vllm_nf4": "bitsandbytes", "vllm_fp8": "fp8"}
 
 
 def log(*a):
@@ -51,10 +52,11 @@ class HFStack:
         from peft import PeftModel
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
         self.torch = torch
-        base = BASE_NF4 if mode == "nf4" else BASE_AWQ
+        assert mode == "hf_nf4", mode
+        base = BASE_NF4
         self.tok = AutoTokenizer.from_pretrained(base, padding_side="left")
         kw = dict(torch_dtype=torch.float16, device_map={"": device}, attn_implementation="sdpa")
-        if mode == "nf4":
+        if True:
             kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.float16)
         model = AutoModelForCausalLM.from_pretrained(base, **kw)
         self.model = PeftModel.from_pretrained(model, adapter_dir).eval()
@@ -88,10 +90,17 @@ class HFStack:
 
 
 class VllmStack:
-    def __init__(self, adapter_dir):
+    """vLLM + the LoRA. `mode` picks the BASE quantisation: vllm_awq = Qwen3-14B-AWQ with the PLAIN awq kernel (awq_marlin needs compute capability 8.0; a T4 is 7.5), vllm_nf4 = Qwen3-14B with on-load bitsandbytes NF4 (the training quantisation),
+    vllm_fp8 = Qwen3-14B with online FP8 weights (needs 8.9 for the kernels: cannot run on a T4)."""
+
+    def __init__(self, adapter_dir, mode="vllm_awq"):
         from vllm import LLM
         from vllm.lora.request import LoRARequest
-        self.llm = LLM(model=BASE_AWQ, quantization="awq", dtype="float16", enable_lora=True, max_lora_rank=32, max_model_len=8192, gpu_memory_utilization=0.88, enforce_eager=True)
+        q = VLLM_MODES[mode]
+        kw = dict(model=BASE_AWQ if q == "awq" else BASE_NF4, quantization=q, dtype="float16", enable_lora=True, max_lora_rank=32, max_model_len=8192, gpu_memory_utilization=0.88, enforce_eager=True)
+        if q == "bitsandbytes":
+            kw["load_format"] = "bitsandbytes"
+        self.llm = LLM(**kw)
         self.lora = LoRARequest("v17", 1, adapter_dir)
         self.tok = self.llm.get_tokenizer()
 
@@ -188,14 +197,14 @@ def main(cfg):
     mode, label = cfg["mode"], cfg["label"]
     assert mode in SU.MODES, mode
     sys.path.insert(0, repo)
-    if cfg.get("mode") == "awq_vllm":
+    if mode in VLLM_MODES:
         pf = vllm_preflight()
         log("vLLM preflight:", json.dumps(pf))
         if not str(pf["verdict"]).startswith("OK"):
             json.dump({"mode": mode, "preflight": pf, "ran": False}, open(os.path.join(out_dir, "report_%s.json" % mode), "w"), indent=1)
-            raise SystemExit("vLLM cannot run here: %s. Run mode awq_hf instead (documented fallback)." % pf["verdict"])
+            raise SystemExit("vLLM cannot run here: %s. Pick a setup that can run here (stage 1 reports which)." % pf["verdict"])
     t0 = time.time()
-    stack = VllmStack(cfg["adapter_dir"]) if mode == "awq_vllm" else HFStack(mode, cfg["adapter_dir"], cfg.get("device", 0))
+    stack = VllmStack(cfg["adapter_dir"], mode) if mode in VLLM_MODES else HFStack(mode, cfg["adapter_dir"], cfg.get("device", 0))
     log("model loaded in %.0f s (%s)" % (time.time() - t0, mode))
     core = EL.LocalCore(stack.generate, build="eval-%s" % mode, generate_batch=stack.generate_batch)
     wanted = [s for s in SU.SUITES if s["id"] in cfg["suites"]]
@@ -211,7 +220,7 @@ def main(cfg):
                 rows = rows[: cfg["valid_limit"]]
             sys.path.insert(0, repo)
             from chike.core_v2 import frame as F, phrase as P
-            jobs = [{"messages": r["messages"][:-1], "json_schema": (F.SCHEMA_V2 if r["kind"] == "understand" else P.PHRASE_SCHEMA) if mode == "awq_vllm" else None,
+            jobs = [{"messages": r["messages"][:-1], "json_schema": (F.SCHEMA_V2 if r["kind"] == "understand" else P.PHRASE_SCHEMA) if mode in VLLM_MODES else None,
                      "max_tokens": 400 if r["kind"] == "understand" else 450} for r in rows]
             outs = stack.generate_batch(jobs)
             preds = {r["id"]: o["text"] for r, o in zip(rows, outs)}

@@ -54,6 +54,20 @@ def test_notebook_pins_match_the_eval_files_and_run_two_arms_in_parallel():
 
 def test_the_fake_modal_serves_core_and_model_and_refuses_the_unknown():
     core = EL.LocalCore(lambda m, s, n: {"text": '{"a": 1}' if s else "hi"}, generate_batch=lambda jobs: [{"text": "b%d" % i} for i, _ in enumerate(jobs)])
+    sys.path.insert(0, REPO)
+    from chike.core_v2 import client as _client
+    saved_modal, saved_core = sys.modules.get("modal"), _client.ModalCore
+    try:
+        _body(core)
+    finally:                                                                          # the shim must never leak into the other tests of the pytest process
+        _client.ModalCore = saved_core
+        if saved_modal is None:
+            sys.modules.pop("modal", None)
+        else:
+            sys.modules["modal"] = saved_modal
+
+
+def _body(core):
     EL.install(core)
     import modal
     inst = modal.Cls.from_name("chike-core", "CoreQwen")()

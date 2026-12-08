@@ -30,9 +30,10 @@ SUITES = [
 ]
 
 MODES = {
-    "nf4": "Qwen/Qwen3-14B NF4 (the training base) + the adapter, transformers, UNGUIDED decoding: the strictest reading of the adapter and the arm that matches how it was trained",
-    "awq_vllm": "PRODUCTION STACK: vLLM + Qwen/Qwen3-14B-AWQ + LoRA adapter, GUIDED JSON like chike-core. Needs vLLM with AWQ + LoRA on compute capability 7.5 (T4): preflight below decides",
-    "awq_hf": "FALLBACK for awq_vllm: the SAME AWQ weights and the SAME adapter through transformers (+ AutoAWQ kernels): isolates the NF4-vs-AWQ quantisation gap; does not test vLLM's engine or guided decoding",
+    "hf_nf4": "transformers + bitsandbytes NF4 Qwen3-14B + the adapter, UNGUIDED decoding. The TRAINING stack and chike-inference's (v1) stack",
+    "vllm_awq": "vLLM + Qwen3-14B-AWQ + LoRA, guided JSON. chike-core's stack. On L4 the kernel is awq_marlin (compute capability 8.0+); on a T4 vLLM can only run PLAIN awq (same quantised weights and dequantisation, different kernel numerics)",
+    "vllm_nf4": "vLLM + bitsandbytes NF4 Qwen3-14B (load_format bitsandbytes) + LoRA, guided JSON. The training quantisation inside vLLM",
+    "vllm_fp8": "vLLM + online FP8 Qwen3-14B + LoRA. FP8 kernels need compute capability 8.9 (L4 has it, T4 does NOT): UNTESTABLE on Kaggle, estimated only",
 }
 
 

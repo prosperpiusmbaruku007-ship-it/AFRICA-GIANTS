@@ -12,18 +12,19 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(REPO, "qwen17_kaggle", "eval_qwen17.ipynb")
 PINNED = ["scripts/qwen17/eval_worker.py", "scripts/qwen17/eval_local.py", "scripts/qwen17/eval_scoring.py", "scripts/qwen17/eval_suites.py", "scripts/qwen17/eval_gate400.py"]
 
-C1 = r'''# CELL 1 - SETTINGS (change only what the run sheet says). Post-training eval of the v17 adapter. NOTHING here deploys anything.
+C1 = r'''# CELL 1 - SETTINGS. STAGE 2 of the post-training eval: the FULL eval on the ONE serving stack the founder approved after stage 1. NOTHING here deploys anything.
+STACK            = ""            # REQUIRED: one of hf_nf4 | vllm_awq | vllm_nf4  (vllm_fp8 cannot run on a T4). Set ONLY to the stack the founder approved from the stage-1 serving smoke.
 ADAPTER_REPO     = "prospAprospA007/africa-giants-adapter-v17"     # the PRIVATE adapter repo (final adapter at the root; a checkpoint is checkpoints/latest)
-ADAPTER_SUBDIR   = ""                                               # "" = the final adapter; "checkpoints/latest" = the newest mirrored checkpoint (for a mid-run look)
-LABEL            = "qwen17_final"                                   # the per-system label: each hold-out is scored ONCE per label (a second run refuses). A new label only for a new system.
+ADAPTER_SUBDIR   = ""                                               # "" = the final adapter
+LABEL            = "qwen17_final"                                   # the per-system label: each hold-out is scored ONCE per label (a second run refuses)
 GIT_URL          = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
-VLLM_VERSION     = "0.10.1.1"                                       # chike-core/modal_core.py VLLM_VERSION; the image tag there is v0.33.0: confirm which is live from chike-core /health before trusting the parity gap
-ARM_GPU0 = {"mode": "nf4",      "suites": ["valid_split", "holdout_v1", "holdout_v2", "oos"]}            # the TRAINING stack
-ARM_GPU1 = {"mode": "awq_vllm", "suites": ["valid_split", "holdout_v1", "holdout_v2", "conversation_v2", "conversation_v1", "gate_routing_400", "oos", "gate400_answers"]}   # the PRODUCTION stack
-PARITY_FALLBACK = "awq_hf"                                          # used for GPU1 ONLY if vLLM cannot be installed / started (the report says so)
+VLLM_VERSION     = "0.10.1.1"                                       # the version stage 1 ran with (chike-core declares 0.10.1.1; its image tag is v0.33.0: keep stage 1 and 2 identical)
+# the same stack on BOTH GPUs (data-parallel: each GPU loads it and takes a share of the suites), so the wall time is the longer share
+SUITES_GPU0 = ["valid_split", "holdout_v1", "holdout_v2", "oos", "gate_routing_400"]
+SUITES_GPU1 = ["conversation_v2", "conversation_v1", "gate400_answers"]
 VALID_LIMIT      = 0                                                # 0 = all 1,520 valid rows; a number = the first N (a dry run)
 GATE_LIMIT       = 0                                                # 0 = all 400 questions
-SESSION_LIMIT_HOURS = 8.0                                           # the arms stop starting new suites after this (the weekly quota is the limit)
+SESSION_LIMIT_HOURS = 8.0
 '''
 
 C2 = r'''# CELL 2 - ENVIRONMENT: GPUs (nvidia-smi, no CUDA in this process), the repo clone, the pinned eval files.
@@ -82,72 +83,54 @@ else:
 print("valid rows:", sum(1 for _ in open(VALID, encoding="utf-8")))
 '''
 
-C4 = r'''# CELL 4 - PREFLIGHT AND THE PLAN. vLLM goes in its OWN venv (it replaces torch; the NF4 arm needs the Kaggle torch). Prints the GPU-hour projection before anything long starts.
+C4 = r'''# CELL 4 - THE STACK AND THE PLAN. A vLLM stack goes in its OWN venv (it replaces torch). Prints the projection before anything long starts.
+assert STACK in ("hf_nf4", "vllm_awq", "vllm_nf4"), "set STACK in cell 1 to the stack the founder approved after stage 1"
 sys.path.insert(0, REPO_DIR + "/scripts/qwen17")
 import eval_suites as SU
-print("registry problems:", SU.check_registry())
-for arm in (ARM_GPU0, ARM_GPU1):
-    print("ARM", arm["mode"], "|", SU.MODES[arm["mode"]][:110]); print("   calls", SU.total_calls(arm["suites"]), "| suites", arm["suites"])
-VENV = WORK + "/venv_vllm"; VPY = VENV + "/bin/python"; GPU1_MODE = ARM_GPU1["mode"]; PREFLIGHT = None
-if GPU1_MODE == "awq_vllm":
-    r = subprocess.run([sys.executable, "-m", "venv", VENV], capture_output=True, text=True)
-    ok = r.returncode == 0
-    if ok:
-        p = subprocess.run([VPY, "-m", "pip", "install", "-q", "vllm==" + VLLM_VERSION, "peft", "sentence-transformers", "numpy"], capture_output=True, text=True)
-        ok = p.returncode == 0; print("vllm install:", "ok" if ok else p.stderr[-400:])
-    if ok:
-        q = subprocess.run([VPY, REPO_DIR + "/scripts/qwen17/eval_worker.py", "preflight_vllm"], capture_output=True, text=True, env=dict(os.environ, CUDA_VISIBLE_DEVICES="1"))
-        PREFLIGHT = q.stdout.strip().splitlines()[-1] if q.stdout.strip() else q.stderr[-300:]
-        print("vLLM preflight:", PREFLIGHT); ok = '"verdict": "OK' in (PREFLIGHT or "")
-    if not ok:
-        GPU1_MODE = PARITY_FALLBACK; print("!! vLLM unusable here -> GPU1 arm falls back to", GPU1_MODE, "(the report will say so; this isolates the quantisation gap only)")
-        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "autoawq"], check=False)
+print("registry problems:", SU.check_registry()); print("STACK", STACK, "|", SU.MODES[STACK][:140])
+print("calls GPU0:", SU.total_calls(SUITES_GPU0), "| calls GPU1:", SU.total_calls(SUITES_GPU1))
+VENV = WORK + "/venv_vllm"; VPY = VENV + "/bin/python"
+if STACK.startswith("vllm"):
+    assert subprocess.run([sys.executable, "-m", "venv", VENV]).returncode == 0
+    p = subprocess.run([VPY, "-m", "pip", "install", "-q", "vllm==" + VLLM_VERSION, "peft", "sentence-transformers", "numpy"], capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr[-500:]
 '''
 
-C5 = r'''# CELL 5 - RUN THE TWO ARMS IN PARALLEL (one subprocess per GPU, results written after every suite). Short log tails only.
-def arm_config(arm, mode, gpu):
-    cfg = {"mode": mode, "label": LABEL + "_" + mode, "adapter_dir": ADAPTER_DIR, "adapter_name": ADAPTER_REPO + ("/" + ADAPTER_SUBDIR if ADAPTER_SUBDIR else ""), "repo_dir": REPO_DIR,
-           "out_dir": WORK + "/eval_out_" + mode, "suites": arm["suites"], "valid_path": VALID, "valid_limit": VALID_LIMIT or None, "gate_limit": GATE_LIMIT or None, "device": 0}
-    path = WORK + "/eval_cfg_%s.json" % mode; json.dump(cfg, open(path, "w"), indent=1); return path, cfg
+C5 = r'''# CELL 5 - RUN THE TWO SHARES IN PARALLEL (one subprocess per GPU, results written after every suite). Short log tails only.
 procs = {}
-for gpu, (arm, mode) in enumerate([(ARM_GPU0, ARM_GPU0["mode"]), (ARM_GPU1, GPU1_MODE)]):
-    path, cfg = arm_config(arm, mode, gpu)
-    py = VPY if mode == "awq_vllm" else sys.executable
-    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True", TOKENIZERS_PARALLELISM="false")
-    logf = open(WORK + "/arm_%s.log" % mode, "w")
-    procs[mode] = (subprocess.Popen([py, REPO_DIR + "/scripts/qwen17/eval_worker.py", path], stdout=logf, stderr=subprocess.STDOUT, env=env, cwd=WORK), logf, cfg)
-    print("started arm", mode, "on GPU", gpu)
-while any(p.poll() is None for p, _, _ in procs.values()):
+for gpu, suites in enumerate([SUITES_GPU0, SUITES_GPU1]):
+    cfg = {"mode": STACK, "label": LABEL + "_" + STACK, "adapter_dir": ADAPTER_DIR, "adapter_name": ADAPTER_REPO + ("/" + ADAPTER_SUBDIR if ADAPTER_SUBDIR else ""), "repo_dir": REPO_DIR,
+           "out_dir": WORK + "/eval_out_gpu%d" % gpu, "suites": suites, "valid_path": VALID, "valid_limit": VALID_LIMIT or None, "gate_limit": GATE_LIMIT or None, "device": 0}
+    path = WORK + "/eval_cfg_gpu%d.json" % gpu; json.dump(cfg, open(path, "w"), indent=1)
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True", TOKENIZERS_PARALLELISM="false", CORE_V2_ADAPTER_PROMPTS="1", CORE_V2_FRAME_V2="1")
+    logf = open(WORK + "/arm_gpu%d.log" % gpu, "w")
+    procs[gpu] = subprocess.Popen([VPY if STACK.startswith("vllm") else sys.executable, REPO_DIR + "/scripts/qwen17/eval_worker.py", path], stdout=logf, stderr=subprocess.STDOUT, env=env, cwd=WORK)
+    print("started", STACK, "on GPU", gpu, suites)
+while any(p.poll() is None for p in procs.values()):
     time.sleep(120)
-    for mode, (p, lf, cfg) in procs.items():
-        tail = open(WORK + "/arm_%s.log" % mode, errors="replace").read().splitlines()[-2:]
-        print("[%5.1f h] %-9s %s" % ((time.time() - T0) / 3600, mode, " | ".join(t[:110] for t in tail)))
+    for gpu in procs:
+        tail = open(WORK + "/arm_gpu%d.log" % gpu, errors="replace").read().splitlines()[-2:]
+        print("[%5.1f h] gpu%d %s" % ((time.time() - T0) / 3600, gpu, " | ".join(t[:110] for t in tail)))
     if (time.time() - T0) / 3600 > SESSION_LIMIT_HOURS + 1.5:
-        print("SESSION LIMIT: stopping the arms (results written so far are kept)"); [p.terminate() for p, _, _ in procs.values()]; break
-print("exit codes:", {m: p.returncode for m, (p, _, _) in procs.items()})
+        print("SESSION LIMIT: stopping (results written so far are kept)"); [p.terminate() for p in procs.values()]; break
+print("exit codes:", {g: p.returncode for g, p in procs.items()})
 '''
 
-C6 = r'''# CELL 6 - THE REPORT: new numbers beside the recorded LIVE baseline pointers, and the NF4-vs-production gap on the SAME items. Never netted. Saved to /kaggle/working/eval_report.json.
+C6 = r'''# CELL 6 - THE REPORT: every suite's result beside the recorded LIVE baseline pointer. Never netted. Saved to /kaggle/working/eval_report.json.
 REP = {}
-for mode in procs:
-    f = WORK + "/eval_out_%s/report_%s.json" % (mode, mode)
-    REP[mode] = json.load(open(f)) if os.path.exists(f) else {"missing": True}
-a, b = REP.get("nf4", {}), REP.get(GPU1_MODE, {})
-va, vb = (a.get("suites") or {}).get("valid_split"), (b.get("suites") or {}).get("valid_split")
-if va and vb:
-    print("VALID SPLIT, frame fields, NF4 vs %s (absolute, per field; a gap > 0.02 is a finding):" % GPU1_MODE)
-    for k, v in va["frame_field_accuracy"].items():
-        w = vb["frame_field_accuracy"].get(k, {})
-        print("  %-24s nf4 %.3f   %s %s" % (k, v["rate"] or 0, GPU1_MODE, w.get("rate")))
-    for k in ("covers_accuracy", "abstain"):
-        print("  %-24s nf4 %s   %s %s" % (k, va[k]["rate"], GPU1_MODE, vb[k]["rate"]))
-    print("  JSON valid (understand/answer) nf4:", va["valid_json"], GPU1_MODE + ":", vb["valid_json"])
-for mode, rep in REP.items():
-    print("== ARM", mode, "== suites:", {s: (r.get("status") if isinstance(r, dict) else r) for s, r in (rep.get("suites") or {}).items()})
+for gpu in procs:
+    f = WORK + "/eval_out_gpu%d/report_%s.json" % (gpu, STACK)
+    REP[gpu] = json.load(open(f)) if os.path.exists(f) else {"missing": True}
+for gpu, rep in REP.items():
+    print("== GPU", gpu, "suites:", {s: (r.get("status") if isinstance(r, dict) and "status" in r else "scored") for s, r in (rep.get("suites") or {}).items()})
     for s, ptr in (rep.get("baseline_pointers") or {}).items():
         if ptr.get("baseline"): print("   %-18s live baseline: %s  (%s)" % (s, ptr["baseline"], ptr.get("note")))
-json.dump({"label": LABEL, "adapter": ADAPTER_REPO, "adapter_subdir": ADAPTER_SUBDIR, "repo_head": HEAD, "gpu1_mode": GPU1_MODE, "vllm_preflight": PREFLIGHT, "arms": REP, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/eval_report.json", "w"), indent=1)
-print("wall hours:", round((time.time() - T0) / 3600, 2), "| files to download: eval_report.json, eval_out_*/ (harness_artifacts, valid_predictions, gate400_*.json) -> commit them under eval/results/ and score gate400 with the judge tooling OFF Kaggle")
+    v = (rep.get("suites") or {}).get("valid_split")
+    if v:
+        print("   valid_split frame fields below 0.90:", {k: x["rate"] for k, x in v["frame_field_accuracy"].items() if (x["rate"] or 0) < 0.90}, "| covers", v["covers_accuracy"]["rate"], "| abstain", v["abstain"]["rate"])
+        print("   under-covered rules (n<20):", v["under_covered_rules_n_lt_20"])
+json.dump({"stack": STACK, "label": LABEL, "adapter": ADAPTER_REPO, "repo_head": HEAD, "arms": REP, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/eval_report.json", "w"), indent=1)
+print("wall hours:", round((time.time() - T0) / 3600, 2), "| download eval_report.json and eval_out_gpu*/ -> commit under eval/results/; score gate400_*.json with the judge tooling OFF Kaggle")
 '''
 
 CELLS = [C1, C2, C3, C4, C5, C6]

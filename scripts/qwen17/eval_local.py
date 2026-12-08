@@ -7,7 +7,7 @@ Every harness under eval/ reaches the system through `modal.Cls.from_name(app, c
 `install(...)` puts a fake `modal` module in sys.modules that returns these objects, and makes `chike.core_v2.client.ModalCore` return the same local core. Nothing else in a harness changes, so scorers, pins and refusal-to-rescore guards are the real ones.
 
 The pieces that need weights or an index are INJECTED (generate, orchestrator, retrieve_scored, card_scores): the worker supplies the real ones; the tests supply fakes.
-WHAT IS NOT IDENTICAL TO PRODUCTION, stated: production's core is vLLM with GUIDED JSON on AWQ weights; mode "nf4" decodes UNGUIDED on NF4 weights (the strictest reading of the adapter: it must emit valid JSON by itself); mode "awq_vllm" is the production stack."""
+WHAT IS NOT IDENTICAL TO PRODUCTION, stated: production's core is vLLM with GUIDED JSON on AWQ weights; mode "hf_nf4" decodes UNGUIDED on NF4 weights (the strictest reading of the adapter: it must emit valid JSON by itself); the vllm_* modes use guided JSON like chike-core."""
 import sys
 import time
 import types
