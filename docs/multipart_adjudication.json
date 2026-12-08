@@ -15,7 +15,7 @@
   },
   "nssf_penalty": {
    "nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?": "kulipa kwa awamu",
-   "Adhabu ya NSSF ya zamani ilikuwa kiasi gani na ya sasa ni asilimia ngapi?": "adhabu ya zamani ya NSSF"
+   "Adhabu ya NSSF ya zamani ilikuwa kiasi gani na ya sasa ni asilimia ngapi?": "adhabu ya NSSF ya kipindi cha nyuma"
   },
   "tin_apply_deadline": {
    "nimewekeza kwenye kiwanja cha kupangisha, nahitaji tin lini na nikiichelewa itakuwaje mkuu": "adhabu ya kuchelewa kuomba TIN"
@@ -40,7 +40,7 @@
    "Mkuu, nani anaamua mtu ni mgeni au raia kwenye hii amri, sheria ipi ndio kigezo?": "mamlaka inayoamua kama mtu ni mgeni au raia"
   },
   "gn605a_issuer": {
-   "Mshahara wa chini wa sekta binafsi wa 2022 ulitangazwa na nani, na wa sasa umetangazwa na nani?": "aliyetangaza mshahara wa chini wa 2022"
+   "Mshahara wa chini wa sekta binafsi wa 2022 ulitangazwa na nani, na wa sasa umetangazwa na nani?": "aliyetangaza mshahara wa chini wa kipindi cha nyuma"
   },
   "maternity_leave_days": {
    "Likizo ya uzazi ni siku ngapi, na ni kifungu gani cha sheria ya kazi?": "kifungu cha sheria"
@@ -52,18 +52,18 @@
    "website ya NSSF ni ipi na mwajiri anachangia asilimia ngapi?": "tovuti ya NSSF"
   },
   "paternity_leave_days": {
-   "Likizo ya baba ya mwaka 2020 ilikuwa siku ngapi, na ya sasa ni ngapi?": "likizo ya baba ya mwaka 2020",
+   "Likizo ya baba ya mwaka 2020 ilikuwa siku ngapi, na ya sasa ni ngapi?": "likizo ya baba ya kipindi cha nyuma",
    "Nitaulizia wapi kuhusu likizo ya baba, na ni siku ngapi?": "mahali pa kuuliza kuhusu likizo ya baba"
   },
   "paye_penalty_rate": {
-   "Faini ya PAYE ya kuchelewa mwaka 2023 ilikuwa kiasi gani, na ya sasa ni ngapi?": "faini ya PAYE ya mwaka 2023"
+   "Faini ya PAYE ya kuchelewa mwaka 2023 ilikuwa kiasi gani, na ya sasa ni ngapi?": "faini ya PAYE ya kipindi cha nyuma"
   },
   "paye_remittance_deadline": {
    "PAYE inalipwa ndani ya siku ngapi, sheria inasema wapi hasa?": "kifungu cha sheria",
    "Tovuti ya TRA ni ipi, na PAYE inalipwa ndani ya siku ngapi?": "tovuti ya TRA"
   },
   "presumptive_tax_ceiling": {
-   "Kodi ya makadirio ya mwaka 2021 ilikuwa vipi, na sasa mnatumia kiwango gani cha mauzo?": "kodi ya makadirio ya mwaka 2021"
+   "Kodi ya makadirio ya mwaka 2021 ilikuwa vipi, na sasa mnatumia kiwango gani cha mauzo?": "kodi ya makadirio ya kipindi cha nyuma"
   },
   "sdl_rate": {
    "SDL ni asilimia ngapi, na imeandikwa kwenye kifungu gani cha sheria?": "kifungu cha sheria"
@@ -72,14 +72,14 @@
    "Kizingiti cha kusajili VAT ni kiasi gani, na kimewekwa na kifungu gani?": "kifungu cha sheria"
   },
   "vat_return_submission_deadline": {
-   "Ritani ya VAT ya zamani iliwasilishwa tarehe ngapi, na ya sasa ni tarehe ngapi?": "tarehe ya zamani ya ritani ya VAT"
+   "Ritani ya VAT ya zamani iliwasilishwa tarehe ngapi, na ya sasa ni tarehe ngapi?": "tarehe ya ritani ya VAT ya kipindi cha nyuma"
   },
   "vat_withholding_certificate_timing": {
    "Nipate wapi cheti cha zuio cha VAT, na kinatolewa lini?": "mahali pa kupata cheti cha zuio cha VAT",
-   "VAT ya zuio ya miaka ya nyuma ilihitaji cheti lini, na sasa inahitaji lini?": "utaratibu wa cheti cha zuio wa miaka ya nyuma"
+   "VAT ya zuio ya miaka ya nyuma ilihitaji cheti lini, na sasa inahitaji lini?": "utaratibu wa cheti cha zuio wa kipindi cha nyuma"
   },
   "vat_withholding_services": {
-   "VAT ya zuio ya zamani kwa huduma ilikuwa ngapi, na sasa ni asilimia ngapi?": "kiwango cha zamani cha VAT ya zuio kwa huduma"
+   "VAT ya zuio ya zamani kwa huduma ilikuwa ngapi, na sasa ni asilimia ngapi?": "kiwango cha VAT ya zuio cha kipindi cha nyuma"
   },
   "wcf_new_employer_registration": {
    "Mwajiri ajisajili WCF ndani ya siku ngapi, na ni kifungu namba ngapi?": "kifungu cha sheria",

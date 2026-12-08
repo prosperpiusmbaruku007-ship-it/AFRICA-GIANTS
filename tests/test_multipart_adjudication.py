@@ -64,3 +64,10 @@ def test_the_audit_rule_fires_without_s1_and_is_quiet_with_it():
     import audit_dataset as AD
     bad, good = AD.plant(None)
     assert bad["A7_multipart_uncovered_has_s1"] is True and good["A7_multipart_uncovered_has_s1"] is True
+
+
+def test_no_s1_part_carries_history_words_or_a_year():
+    """2026-12-08: parts such as 'kiwango cha zamani' or 'faini ya mwaka 2023' made the builder drop 12 rows (no-history rule) and fail A1 (a year not in the facts) on 14 more. A part names the thing, never its date or its age."""
+    import re
+    bad = [(k, v) for k, d in MP.registry()["uncovered"].items() for v in d.values() if re.search(r"zamani|ilikuwa|\b(?:19|20)\d\d\b", v)]
+    assert not bad, bad
