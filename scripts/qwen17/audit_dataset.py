@@ -110,6 +110,7 @@ def a4(r, B):
     text = B.SOURCES[sid]["text"]
     sents = B.sentences(text)
     lead, rest = _lead_split(r["answer"])
+    rest = re.sub(r"\s*Sina taarifa kuhusu [^.]+\.", "", rest)        # the founder-approved S1 (pinned fixed string) is not a statement sentence; A7 checks it where it is required
     parts = B.sentences(rest)
     if any(p not in sents for p in parts):
         return ["answer sentence not in the pinned statement"]
