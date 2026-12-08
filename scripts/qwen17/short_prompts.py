@@ -34,31 +34,15 @@ PHRASE_SHORT = (
     "Toa JSON {\"covers\": true au false, \"answer\": \"...\"}. Kama ukweli haujibu swali: covers = false na answer = \"\".")
 
 
-def rewrite(src, dst, frame_sys, phrase_sys):
-    n = 0
-    with io.open(src, encoding="utf-8") as f, io.open(dst, "w", encoding="utf-8", newline="\n") as g:
-        for l in f:
-            if not l.strip():
-                continue
-            r = json.loads(l)
-            r["messages"][0]["content"] = frame_sys if r["kind"] == "understand" else phrase_sys
-            g.write(json.dumps(r, ensure_ascii=False) + "\n")
-            n += 1
-    return n
-
-
 def main(argv):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     import measure_tokens as MT
     from transformers import AutoTokenizer
-    import tempfile
     tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-14B")
     fs = frame_short_system()
     print("FRAME SHORT (%d chars):\n%s\n\nPHRASE SHORT (%d chars):\n%s\n" % (len(fs), fs, len(PHRASE_SHORT), PHRASE_SHORT))
     src = os.path.join(REPO, "datasets", "qwen17", "train.jsonl")
-    tmp = os.path.join(tempfile.gettempdir(), "train_shortprompt.jsonl")
-    rewrite(src, tmp, fs, PHRASE_SHORT)
-    before, after = MT.measure(src, tok), MT.measure(tmp, tok)
+    before, after = MT.measure(src, tok), MT.measure(src, tok, system_override={"understand": fs, "answer": PHRASE_SHORT})      # in memory: no training-shaped file is written
     out = {"before": before, "after": after}
     io.open(os.path.join(REPO, "datasets", "qwen17", "token_breakdown_short_prompt.json"), "w", encoding="utf-8", newline="\n").write(json.dumps(out, ensure_ascii=False, indent=1))
     for k in ("understand", "answer", "ALL"):
