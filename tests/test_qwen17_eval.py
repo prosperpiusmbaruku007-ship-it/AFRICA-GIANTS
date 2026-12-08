@@ -44,7 +44,7 @@ def test_parent_notebook_imports_no_cuda_library_and_never_prints_the_token():
 def test_notebook_pins_match_the_eval_files_and_run_two_arms_in_parallel():
     cells = _cells()
     pins = json.loads(cells[1].split("PINS = ", 1)[1].split("\nbad = []", 1)[0])
-    assert set(pins) == {"scripts/qwen17/" + f for f in ("eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "eval_gate400.py")}
+    assert set(pins) == {"scripts/qwen17/" + f for f in ("eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "eval_gate400.py", "eval_judge.py", "decision_rules.py")} | {"eval/results/live_baseline_2026_12_09.json"}
     for rel, want in pins.items():
         got = hashlib.sha256(open(os.path.join(REPO, rel), "rb").read().replace(b"\r\n", b"\n")).hexdigest()
         assert got == want, rel + ": regenerate the notebook (python scripts/qwen17/make_eval_notebook.py)"
@@ -151,3 +151,15 @@ def test_local_model_serves_run_and_run_v2_with_the_production_return_contract()
     assert "served_by" in v2 and v2["served_by"]["core"] == "local-eval"
     assert model.run_v2.remote("  ")["error"] == "No message provided"
     assert model.scored_facts.remote("q") == [("fact", 0.9)]
+
+
+def test_stage2_notebook_reads_only_the_named_judge_secret_judges_inside_and_prints_the_decision():
+    cells = _cells()
+    joined = "\n".join(cells)
+    assert 'JUDGE_SECRET_NAME = "OPENROUTER_API_KEY"' in cells[0] and "AFRICA_GIANTS" in cells[2] and "ATTACH IT, AND AFRICA_GIANTS" in cells[0]
+    assert "get_secret(JUDGE_SECRET_NAME)" in cells[3] and "del _k" in cells[3]            # checked before the GPU hours; the value is not kept
+    assert "get_secret(JUDGE_SECRET_NAME)" in cells[5] and "del key" in cells[5] and "EJ.run_judge(" in cells[5] and "DR.format_decision(RESULT)" in cells[5]
+    assert "FALLBACK on the PC" in cells[5] and "gate400_" in cells[5]
+    for bad in ("print(key", "print(_k", "print(TOKEN", "environ[JUDGE_SECRET_NAME]", "OPENROUTER_API_KEY=", "os.environ[\"OPENROUTER"):
+        assert bad not in joined, bad
+    assert "dict(os.environ" in cells[4] and "get_secret" not in cells[4]                  # the workers never see the judge key

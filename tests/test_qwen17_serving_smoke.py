@@ -72,7 +72,7 @@ def test_notebook_is_cuda_free_pinned_and_chains_the_four_setups():
             assert not (set(names) & heavy), names
     cells = _cells()
     pins = json.loads(cells[1].split("PINS = ", 1)[1].split("\nbad = []", 1)[0])
-    assert {os.path.basename(k) for k in pins} == {"eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "serving_smoke_worker.py", "serving_smoke_set.py", "serving_smoke_report.py"}
+    assert {os.path.basename(k) for k in pins} == {"eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "serving_smoke_worker.py", "serving_smoke_set.py", "serving_smoke_report.py", "decision_rules.py"}
     for rel, want in pins.items():
         assert hashlib.sha256(open(os.path.join(REPO, rel), "rb").read().replace(b"\r\n", b"\n")).hexdigest() == want, rel + ": regenerate (python scripts/qwen17/make_serving_smoke_notebook.py)"
     joined = "\n".join(cells)
@@ -121,3 +121,8 @@ def test_the_disjointness_check_is_not_inert_a_planted_holdout_conversation_is_c
     ho_text = SS.holdout_texts()
     planted = {"id": "X", "turns": [{"u": next(iter(ho_text))}]}
     assert SS._touches(planted, ho_text) and not SS._touches({"id": "Y", "turns": [{"u": "swali jipya kabisa lisilo kwenye seti"}]}, ho_text)
+
+
+def test_stage1_notebook_prints_the_decision_by_the_pre_written_rules():
+    c6 = _cells()[5]
+    assert "DR.stage1_decision(RES)" in c6 and "STAGE 1 DECISION" in c6 and "NO_STACK" in c6

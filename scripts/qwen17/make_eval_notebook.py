@@ -10,7 +10,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(REPO, "qwen17_kaggle", "eval_qwen17.ipynb")
-PINNED = ["scripts/qwen17/eval_worker.py", "scripts/qwen17/eval_local.py", "scripts/qwen17/eval_scoring.py", "scripts/qwen17/eval_suites.py", "scripts/qwen17/eval_gate400.py"]
+PINNED = ["scripts/qwen17/eval_worker.py", "scripts/qwen17/eval_local.py", "scripts/qwen17/eval_scoring.py", "scripts/qwen17/eval_suites.py", "scripts/qwen17/eval_gate400.py", "scripts/qwen17/eval_judge.py", "scripts/qwen17/decision_rules.py", "eval/results/live_baseline_2026_12_09.json"]
 
 C1 = r'''# CELL 1 - SETTINGS. STAGE 2 of the post-training eval: the FULL eval on the ONE serving stack the founder approved after stage 1. NOTHING here deploys anything.
 STACK            = ""            # REQUIRED: one of hf_nf4 | vllm_awq | vllm_nf4  (vllm_fp8 cannot run on a T4). Set ONLY to the stack the founder approved from the stage-1 serving smoke.
@@ -25,6 +25,8 @@ SUITES_GPU1 = ["conversation_v2", "conversation_v1", "gate400_answers"]
 VALID_LIMIT      = 0                                                # 0 = all 1,520 valid rows; a number = the first N (a dry run)
 GATE_LIMIT       = 0                                                # 0 = all 400 questions
 SESSION_LIMIT_HOURS = 8.0
+JUDGE_SECRET_NAME = "OPENROUTER_API_KEY"   # the Kaggle secret that holds the judge key (founder-confirmed name). ATTACH IT, AND AFRICA_GIANTS, to this notebook (Add-ons > Secrets) BEFORE Run. Only this name is read; its value is never printed or logged.
+RUN_JUDGE        = True       # the 400 answers are judged INSIDE this notebook (Internet on): the same pinned judge and majority-of-5 as the gate. False only for a dry run (the decision then cannot read GO)
 '''
 
 C2 = r'''# CELL 2 - ENVIRONMENT: GPUs (nvidia-smi, no CUDA in this process), the repo clone, the pinned eval files.
@@ -89,6 +91,11 @@ sys.path.insert(0, REPO_DIR + "/scripts/qwen17")
 import eval_suites as SU
 print("registry problems:", SU.check_registry()); print("STACK", STACK, "|", SU.MODES[STACK][:140])
 print("calls GPU0:", SU.total_calls(SUITES_GPU0), "| calls GPU1:", SU.total_calls(SUITES_GPU1))
+from kaggle_secrets import UserSecretsClient
+try:
+    _k = UserSecretsClient().get_secret(JUDGE_SECRET_NAME); assert _k; print("judge key found in the Kaggle secret named:", JUDGE_SECRET_NAME); del _k      # checked NOW so a missing secret fails before hours of GPU; the value is not kept
+except Exception as e:
+    raise SystemExit("the Kaggle secret %s is not attached to this notebook (%s): attach it under Add-ons > Secrets and run again" % (JUDGE_SECRET_NAME, type(e).__name__))
 VENV = WORK + "/venv_vllm"; VPY = VENV + "/bin/python"
 if STACK.startswith("vllm"):
     assert subprocess.run([sys.executable, "-m", "venv", VENV]).returncode == 0
@@ -116,21 +123,28 @@ while any(p.poll() is None for p in procs.values()):
 print("exit codes:", {g: p.returncode for g, p in procs.items()})
 '''
 
-C6 = r'''# CELL 6 - THE REPORT: every suite's result beside the recorded LIVE baseline pointer. Never netted. Saved to /kaggle/working/eval_report.json.
-REP = {}
-for gpu in procs:
-    f = WORK + "/eval_out_gpu%d/report_%s.json" % (gpu, STACK)
-    REP[gpu] = json.load(open(f)) if os.path.exists(f) else {"missing": True}
-for gpu, rep in REP.items():
-    print("== GPU", gpu, "suites:", {s: (r.get("status") if isinstance(r, dict) and "status" in r else "scored") for s, r in (rep.get("suites") or {}).items()})
-    for s, ptr in (rep.get("baseline_pointers") or {}).items():
-        if ptr.get("baseline"): print("   %-18s live baseline: %s  (%s)" % (s, ptr["baseline"], ptr.get("note")))
-    v = (rep.get("suites") or {}).get("valid_split")
-    if v:
-        print("   valid_split frame fields below 0.90:", {k: x["rate"] for k, x in v["frame_field_accuracy"].items() if (x["rate"] or 0) < 0.90}, "| covers", v["covers_accuracy"]["rate"], "| abstain", v["abstain"]["rate"])
-        print("   under-covered rules (n<20):", v["under_covered_rules_n_lt_20"])
-json.dump({"stack": STACK, "label": LABEL, "adapter": ADAPTER_REPO, "repo_head": HEAD, "arms": REP, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/eval_report.json", "w"), indent=1)
-print("wall hours:", round((time.time() - T0) / 3600, 2), "| download eval_report.json and eval_out_gpu*/ -> commit under eval/results/; score gate400_*.json with the judge tooling OFF Kaggle")
+C6 = r'''# CELL 6 - JUDGE, THEN THE GO / NO-GO BY THE PRE-WRITTEN RULES (docs/decisions/2026-12-09_post_training_rules.md). The judge key is read here, used for the calls, never printed or written.
+import decision_rules as DR, eval_judge as EJ, eval_scoring as ES
+O0, O1 = WORK + "/eval_out_gpu0", WORK + "/eval_out_gpu1"
+rep0 = json.load(open(O0 + "/report_%s.json" % STACK)) if os.path.exists(O0 + "/report_%s.json" % STACK) else {}
+valid_report = (rep0.get("suites") or {}).get("valid_split")
+preds = json.load(open(O0 + "/valid_predictions_%s.json" % STACK))["predictions"] if os.path.exists(O0 + "/valid_predictions_%s.json" % STACK) else None
+JUDGE = {"status": "not run"}
+ans_path = O1 + "/gate400_%s.json" % STACK            # the BACKUP export of the 400 answers: also the input of the PC fallback below
+if RUN_JUDGE and os.path.exists(ans_path):
+    key = UserSecretsClient().get_secret(JUDGE_SECRET_NAME)
+    jr = EJ.run_judge(EJ.build_rows(json.load(open(ans_path)), REPO_DIR), key); del key
+    json.dump(jr, open(WORK + "/judge_gate400_%s.json" % STACK, "w"), indent=1)
+    JUDGE = {"status": jr["status"], "upper": jr["report"]["judge_augmented"]["acc"], "graded": jr["graded"], "api_errors": jr["api_errors"], "usd": jr["usd"], "bracket": jr["report"].get("bar_a_headline_bracket")}
+    print("judge:", {k: v for k, v in JUDGE.items() if k != "bracket"}, "| bracket", JUDGE["bracket"])
+    if jr["status"] != "ok":
+        print("!! THE JUDGE API FAILED on Kaggle. FALLBACK on the PC: $env:OPENROUTER_API_KEY = '<your key>'; python scripts/qwen17/eval_judge.py <downloaded gate400_%s.json> judge.json" % STACK)
+new = DR.collect(REPO_DIR + "/eval/results", LABEL + "_" + STACK, T0 - 60, valid_report, preds, ES.load_rows(VALID), JUDGE)
+base = json.load(open(REPO_DIR + "/eval/results/live_baseline_2026_12_09.json"))
+RESULT = DR.stage2_decision(new, base)
+print(DR.format_decision(RESULT))
+json.dump({"stack": STACK, "label": LABEL, "adapter": ADAPTER_REPO, "repo_head": HEAD, "new": new, "decision": RESULT, "judge": JUDGE, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/eval_report.json", "w"), indent=1, default=str)
+print("wall hours:", round((time.time() - T0) / 3600, 2), "| download eval_report.json, judge_gate400_*.json and eval_out_gpu*/ (the answers export gate400_*.json is the backup) -> commit under eval/results/")
 '''
 
 CELLS = [C1, C2, C3, C4, C5, C6]

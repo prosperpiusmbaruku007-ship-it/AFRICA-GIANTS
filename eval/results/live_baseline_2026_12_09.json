@@ -1,0 +1,79 @@
+{
+ "derived_from": "recorded artifacts in eval/results (names below); regenerate with scripts/qwen17/live_baseline.py",
+ "holdout_v1": {
+  "metric": "indicative_pass_turns",
+  "n": 41,
+  "live_v1": 22,
+  "live_v2": 28,
+  "baseline": 28,
+  "artifacts": [
+   "holdout_v1_v1_cp5_inf6bfb658_core0787f92.json",
+   "holdout_v1_v2_cp5_inf6bfb658_core0787f92.json"
+  ]
+ },
+ "holdout_v2": {
+  "metric": "indicative_pass_turns",
+  "n": 41,
+  "live_v1": 28,
+  "live_v2": 24,
+  "baseline": 28,
+  "artifacts": [
+   "holdout_v2_v1_cp6_inf_e706087_core60ac2a0.json",
+   "holdout_v2_v2_cp6_inf_e706087_core60ac2a0.json"
+  ]
+ },
+ "conversation_v2": {
+  "metric": "conversations_pass",
+  "n": 327,
+  "live_v1": 150,
+  "live_v2": 302,
+  "baseline": 302,
+  "artifacts": [
+   "core_cp4_suite_v2suite_20261205.json"
+  ]
+ },
+ "conversation_v1": {
+  "metric": "conversations_pass",
+  "n": 321,
+  "live_v1": 149,
+  "live_v2": 296,
+  "baseline": 296,
+  "artifacts": [
+   "core_cp4_suite_run11_oos_gate.json"
+  ]
+ },
+ "oos": {
+  "metric": "bad_per_set (lower is better)",
+  "v1": {
+   "in_scope_adversarial_15": 0,
+   "ooc_orthographic_38": 35,
+   "prelim_26": 11
+  },
+  "v2": {
+   "in_scope_adversarial_15": 0,
+   "ooc_orthographic_38": 31,
+   "prelim_26": 10
+  },
+  "artifacts": [
+   "core_cp4_oos_run11_oos_gate.json"
+  ]
+ },
+ "gate_routing_400": {
+  "metric": "rows answered OUT_OF_SCOPE or NOT_UNDERSTOOD (lower is better)",
+  "n": 400,
+  "baseline": 16,
+  "artifacts": [
+   "core_cp4_gate_run11_oos_gate.json"
+  ]
+ },
+ "judge400": {
+  "metric": "judge_augmented.acc (upper bound of the R12b bracket)",
+  "baseline": 0.8189,
+  "floor_undet_fail": 0.8016,
+  "pass": 303,
+  "total": 370,
+  "artifacts": [
+   "gate_production_0e11c3d.json"
+  ]
+ }
+}

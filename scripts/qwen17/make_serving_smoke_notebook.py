@@ -14,7 +14,7 @@ import make_eval_notebook as M  # noqa: E402
 
 REPO = M.REPO
 OUT = os.path.join(REPO, "qwen17_kaggle", "serving_smoke_qwen17.ipynb")
-PINNED = ["scripts/qwen17/" + f for f in ("eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "serving_smoke_worker.py", "serving_smoke_set.py", "serving_smoke_report.py")]
+PINNED = ["scripts/qwen17/" + f for f in ("eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "serving_smoke_worker.py", "serving_smoke_set.py", "serving_smoke_report.py", "decision_rules.py")]
 
 C1 = r'''# CELL 1 - SETTINGS. STAGE 1: SERVING SMOKE (pick the production stack). About 60 fixed items; the PRODUCTION short prompts for every setup. NOTHING here deploys anything. Target: at most 2 GPU hours.
 ADAPTER_REPO     = "prospAprospA007/africa-giants-adapter-v17"     # the PRIVATE adapter repo (final adapter at the root)
@@ -60,13 +60,13 @@ while any(t.is_alive() for t in threads):
     if (time.time() - T0) / 3600 > SESSION_LIMIT_HOURS + 0.5: print("SESSION LIMIT: stopping the wait (results written so far are kept)"); break
 '''
 
-C6 = r'''# CELL 6 - THE COMPARISON AND THE RECOMMENDATION (the founder decides). Saved to /kaggle/working/serving_smoke_report.json.
-import serving_smoke_report as SR
+C6 = r'''# CELL 6 - THE COMPARISON AND THE DECISION BY THE PRE-WRITTEN STAGE-1 RULES (docs/decisions/2026-12-09_post_training_rules.md). Saved to /kaggle/working/serving_smoke_report.json.
+import serving_smoke_report as SR, decision_rules as DR
 RES = []
 for mode in CHAIN_GPU0 + CHAIN_GPU1:
     f = WORK + "/smoke_out/smoke_%s.json" % mode
     RES.append(json.load(open(f)) if os.path.exists(f) else {"setup": mode, "ran": False, "reason": "no result file (the setup did not finish)"})
-print("%-10s %-4s %7s %7s %7s %6s %7s %7s %8s %7s %s" % ("setup", "ran", "frame", "covers", "json", "safe-", "pipe", "VRAM", "lat med", "fits", "(accuracy = mean of frame, covers, json, pipeline)"))
+print("%-10s %-4s %7s %7s %7s %6s %7s %7s %8s %7s" % ("setup", "ran", "frame", "covers", "json", "safe-", "pipe", "VRAM", "lat med", "fits"))
 for r in RES:
     if r.get("ran"):
         print("%-10s %-4s %7s %7s %7s %6s %7s %6sG %7ss %7s" % (r["setup"], "yes", r["frame_field_mean"], r["covers_accuracy"], r["json_valid"], "%d/%d" % (r["safety_misses"], r["safety_items"]), r["pipeline_indicative_pass"], r["vram_peak_gb"], r["latency_median_s"], r["l4_fit"]["fits"]))
@@ -74,17 +74,15 @@ for r in RES:
         print("%-10s %-4s %s" % (r["setup"], "NO", (r.get("reason") or "")[:230]))
 fp8 = [r for r in RES if r.get("untested")]
 if fp8: print("FP8 (UNTESTED, estimate):", json.dumps(fp8[0]["estimate"])[:400])
-REC = SR.recommend(RES)
-print("RECOMMENDATION:", json.dumps({k: REC[k] for k in ("recommended", "why", "ranked", "excluded")}, indent=1))
 sets = {r["setup"]: r["set"]["sha256"][:12] for r in RES if r.get("set")}
 print("same item set for every setup:", len(set(sets.values())) == 1, sets)
-ref = next((r for r in RES if r.get("ran") and r["setup"] == "hf_nf4"), None)
-if ref:
-    for r in RES:
-        if r.get("ran") and r is not ref:
-            agree = sum(1 for a, b in zip(ref["pipeline"], r["pipeline"]) if a["pass"] == b["pass"]); print("  pipeline pass/fail agreement with hf_nf4: %-10s %d/%d" % (r["setup"], agree, len(ref["pipeline"])))
-json.dump({"label": LABEL, "adapter": ADAPTER_REPO, "repo_head": HEAD, "vllm_version": VLLM_VERSION, "results": RES, "recommendation": REC, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/serving_smoke_report.json", "w"), indent=1, default=str)
-print("wall hours:", round((time.time() - T0) / 3600, 2), "| download serving_smoke_report.json; every stored reply is for a PERSON to read (R38); the numbers are indicative on ~60 items")
+DEC = DR.stage1_decision(RES)
+for name, p in DEC["per_setup"].items():
+    print("  %-10s %s %s" % (name, "ELIGIBLE" if p["eligible"] else "out", "; ".join(p["fails"])[:200]))
+print("STAGE 1 DECISION: %s  stack = %s  | %s" % (DEC["decision"], DEC["stack"], DEC["why"]))
+print("(the founder confirms the stack before stage 2 starts; NO_STACK = nothing is chosen and the live system stays)")
+json.dump({"label": LABEL, "adapter": ADAPTER_REPO, "repo_head": HEAD, "vllm_version": VLLM_VERSION, "results": RES, "decision": DEC, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/serving_smoke_report.json", "w"), indent=1, default=str)
+print("wall hours:", round((time.time() - T0) / 3600, 2), "| download serving_smoke_report.json; every stored reply is for a PERSON to read (R38)")
 '''
 
 CELLS = [C1, M.C2, M.C3, C4, C5, C6]
