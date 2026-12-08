@@ -55,6 +55,27 @@ def test_the_audit_catches_the_old_headline_drop_and_the_old_split_on_planted_ro
     assert AD.a5({"kind": "answer", "covers": True, "answer": "Ritani inawasilishwa kwa fomu Na."})
 
 
+def test_a_yes_no_lead_never_contradicts_the_next_sentence_and_the_efd_statement_is_answered_in_full():
+    """Founder 2026-12-08, sample row q17_17439: 'Ndiyo. Si kila biashara.' (12 rows). A statement that opens with its own verdict gets NO second lead; the answer is the full statement."""
+    sid = "ap:efd_not_every_business"
+    full = B.SOURCES[sid]["text"]
+    assert B.target_for(sid, "threshold_count", "Ndiyo.") == full and B.target_for(sid, "threshold_count", "Hapana.") == full
+    assert B.effective_lead("Ndiyo.", full) is None and B.effective_lead("Ndiyo.", "Ndiyo. x") == "Ndiyo."
+    for bad in ("Ndiyo. Si kila biashara.", "Ndiyo. Hapana, sio lazima.", "Hapana. Ndiyo, ni lazima."):
+        assert AD.a9({"kind": "answer", "covers": True, "answer": bad}), bad
+    assert not AD.a9({"kind": "answer", "covers": True, "answer": "Ndiyo. Aliyesajiliwa VAT anatumia EFD."})
+    assert not AD.a9({"kind": "answer", "covers": True, "answer": full})
+
+
+def test_a4_generalised_a_yes_no_on_the_first_sentence_needs_the_figure_sentence_the_ask_wants():
+    sid = "ap:OSHA_safety_officer_threshold"
+    sents = B.sentences(B.SOURCES[sid]["text"])
+    row = {"kind": "answer", "covers": True, "source": sid, "answer": "Hapana. " + sents[0], "question": "do I have to hire a safety officer if I have 25 employees?", "ask_type": "threshold_count", "id": "p", "facts": []}
+    assert AD.a4(row, B) and "figure sentence dropped" in AD.a4(row, B)[0]
+    built = B.target_for(sid, "threshold_count", "Hapana.", row["question"])
+    assert "zaidi ya 20" in built and not AD.a4(dict(row, answer=built), B)
+
+
 def test_no_control_characters_in_the_new_scripts_r39():
     """A `\b` or `\1` pushed through a non-raw string becomes a control character that no reading of the source reveals (R39). Introspect the files and the compiled patterns."""
     for fn in ("audit_dataset.py", "founder_sample.py", "training_gate.py", "build_dataset.py"):

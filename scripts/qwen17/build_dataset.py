@@ -302,6 +302,10 @@ def _self_contained(sents, out):
     return " ".join(out)
 
 
+# The first sentence of a statement that already carries its own yes/no verdict. A lead (Ndiyo./Hapana.) is never added in front of it (founder 2026-12-08).
+SELF_LEADING = re.compile(r"^(?:Si|Sio|Siyo|Hapana|Ndiyo)\b")
+
+
 def tailor(text, ask, polar=False, question=None):
     """THE TARGET ANSWERS THE ASK (advisor 1): the sentence(s) of the verified text that answer the question's ask_type, verbatim. A polar question gets the first (core) sentence after its Ndiyo/Hapana lead
     ask ('other') or a text with no cue match gets the whole statement. Every sentence is a sentence of the verified text, so traceability is unchanged.
@@ -311,9 +315,18 @@ def tailor(text, ask, polar=False, question=None):
     sents = sentences(text)
     if len(sents) <= 1:
         return text
-    if polar:
-        return sents[0]
     rx = CUES.get(ask)
+    if polar:
+        # A statement whose first sentence already answers yes/no ("Si kila biashara.", "Hapana ...") must not get a second Ndiyo/Hapana in front of it: that produced "Ndiyo. Si kila biashara." (founder 2026-12-08, sample
+        # row q17_17439, 12 rows). The caller sees the lead is not wanted (`SELF_LEADING`) and gets the FULL statement instead.
+        if SELF_LEADING.search(sents[0]):
+            return text
+        out = [sents[0]]
+        if rx and not re.search(r"\d", sents[0]):                       # the figure rule, for a yes/no that opens on the first sentence (the OSHA "20 employees" representative)
+            extra = [x for x in sents[1:] if re.search(r"\d", x) and re.search(rx, x, re.I)]
+            if extra:
+                out = [sents[0], extra[0]]
+        return _self_contained(sents, out)
     if not rx:
         return text
     scores = [len(re.findall(rx, x, re.I)) for x in sents]
@@ -336,7 +349,14 @@ def tailor(text, ask, polar=False, question=None):
 
 def target_for(sid, ask, lead=None, question=None):
     t = tailor(SOURCES[sid]["text"], ask, polar=bool(lead), question=question)
+    if lead and SELF_LEADING.search(t):                       # the statement leads with its own verdict: the answer is the statement, with no second lead
+        return t
     return (lead + " " + t) if lead else t
+
+
+def effective_lead(lead, answer):
+    """The lead the ANSWER actually carries (None when `target_for` dropped it), so a row's `polar_lead` field never claims a lead the answer does not have."""
+    return lead if (lead and answer.startswith(lead + " ")) else None
 
 
 # engine needs (what production's engines actually take): compute_sdl(gross_monthly_payroll, employee_count); sdl_applies(employee_count); compute_paye(monthly_salary); compute_nssf(gross payroll); compute_wcf(gross payroll)

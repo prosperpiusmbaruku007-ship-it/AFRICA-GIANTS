@@ -1,29 +1,92 @@
 {
- "_what": "Adjudication of every authored question the multipart.looks_multipart detector nominates (2026-12-08, founder's sample-row finding). `uncovered`: {fact_key: {question: noun phrase of the part the statement does not cover}} -> the builder appends S1. `covered`: read against the full approved statement, every part is answered. A nominated question in neither list fails tests/test_multipart_adjudication.py.",
+ "_what": "Adjudication of every authored question the multipart.looks_multipart detector nominates (2026-12-08, founder's sample-row finding). `uncovered`: {fact_key: {question: noun phrase of the part the statement does not cover}} -> the builder appends S1. `covered`: read against the full approved statement, every part is answered. A nominated question in neither list fails tests/test_multipart_adjudication.py. WIDENED 2026-12-08 (founder, sample row q17_16125): the detector now also nominates a question split by comma / na / pia whose pieces carry two question words, or whose later piece carries wapi / ipi / nani; the registry now ALSO holds the questions of the approved phrase banks' answer-mode items (keyed by the bank item's own text; the builder appends S1 to those answer rows). New adjudications this pass: 27 uncovered, 110 covered.",
  "uncovered": {
   "gn487a_nature": {
-   "Nimekuwa na mshirika wa kigeni kwenye biashara yangu ya vipuri Kariakoo, nasikia amri mpya imeorodhesha biashara fulani zisizoruhusiwa kwa wageni, naweza kuipata wapi orodha kamili?": "mahali pa kupata orodha kamili ya shughuli hizo"
+   "Nimekuwa na mshirika wa kigeni kwenye biashara yangu ya vipuri Kariakoo, nasikia amri mpya imeorodhesha biashara fulani zisizoruhusiwa kwa wageni, naweza kuipata wapi orodha kamili?": "mahali pa kupata orodha kamili ya shughuli hizo",
+   "hii GN 487A ni kuhusu nini hasa, imetaja business gani?": "orodha ya shughuli 15 zilizokatazwa"
   },
   "corporate_tax_rate": {
-   "kampuni ya uvuvi ya Kigoma, corporate tax yake ni asilimia ngapi na je inategemea sekta?": "viwango vya kodi ya kampuni kwa sekta"
+   "kampuni ya uvuvi ya Kigoma, corporate tax yake ni asilimia ngapi na je inategemea sekta?": "viwango vya kodi ya kampuni kwa sekta",
+   "Kodi ya kampuni ni asilimia ngapi, na sheria inasema kifungu namba ngapi?": "kifungu cha sheria"
   },
   "wht_deadline": {
-   "nilikata zuio kwa mtoa huduma jana lakini sijui nilipeleke wapi na lini ili nisipate faini": "mahali pa kuwasilisha kodi ya zuio"
+   "nilikata zuio kwa mtoa huduma jana lakini sijui nilipeleke wapi na lini ili nisipate faini": "mahali pa kuwasilisha kodi ya zuio",
+   "Kodi ya zuio inapelekwa lini, na ni kifungu gani cha Sheria ya Kodi ya Mapato?": "kifungu cha sheria"
   },
   "nssf_penalty": {
-   "nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?": "kulipa kwa awamu"
+   "nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?": "kulipa kwa awamu",
+   "Adhabu ya NSSF ya zamani ilikuwa kiasi gani na ya sasa ni asilimia ngapi?": "adhabu ya zamani ya NSSF"
   },
   "tin_apply_deadline": {
    "nimewekeza kwenye kiwanja cha kupangisha, nahitaji tin lini na nikiichelewa itakuwaje mkuu": "adhabu ya kuchelewa kuomba TIN"
   },
   "annual_leave_days": {
-   "dada wa kazi wa nyumbani naye ana likizo ya mwaka? ni siku ngapi?": "likizo ya mwaka ya wafanyakazi wa nyumbani"
+   "dada wa kazi wa nyumbani naye ana likizo ya mwaka? ni siku ngapi?": "likizo ya mwaka ya wafanyakazi wa nyumbani",
+   "Likizo ya mwaka ni siku ngapi, nataka kujua ni section ipi ya ELRA?": "kifungu cha sheria"
   },
   "business_name_maintenance_fee": {
    "nimepigiwa simu na mtu anasema nilipe ada ya jina la biashara, sijui kama ni halali na ni kiasi gani": "uhalali wa mtu anayekupigia simu kudai ada hiyo"
   },
   "individual_income_tax_return": {
    "nimeajiriwa na pia nina kibanda cha kuuza vocha, ritani nawasilisha kwa tarehe gani? na niinawasilisha kwa TRA tu au kuna sehem nyingine": "mahali pengine pa kuwasilisha ritani"
+  },
+  "GN605A_effective_date": {
+   "Ninaweza kusoma wapi GN 605A yote, na ilianza lini?": "mahali pa kusoma GN 605A yote"
+  },
+  "GN605A_rate_range": {
+   "Nina duka dogo la bidhaa za nyumbani Kariakoo na sijui nitaingia sekta ipi, mshahara wa chini wa mfanyakazi wangu ni kiasi gani?": "sekta ya duka lako na kima chake cha chini"
+  },
+  "gn487a_mgeni_cap357_definition": {
+   "Mkuu, nani anaamua mtu ni mgeni au raia kwenye hii amri, sheria ipi ndio kigezo?": "mamlaka inayoamua kama mtu ni mgeni au raia"
+  },
+  "gn605a_issuer": {
+   "Mshahara wa chini wa sekta binafsi wa 2022 ulitangazwa na nani, na wa sasa umetangazwa na nani?": "aliyetangaza mshahara wa chini wa 2022"
+  },
+  "maternity_leave_days": {
+   "Likizo ya uzazi ni siku ngapi, na ni kifungu gani cha sheria ya kazi?": "kifungu cha sheria"
+  },
+  "minimum_turnover_tax": {
+   "Kodi ya chini ya mauzo ni asilimia ngapi, na iko kifungu gani?": "kifungu cha sheria"
+  },
+  "nssf_employer_rate": {
+   "website ya NSSF ni ipi na mwajiri anachangia asilimia ngapi?": "tovuti ya NSSF"
+  },
+  "paternity_leave_days": {
+   "Likizo ya baba ya mwaka 2020 ilikuwa siku ngapi, na ya sasa ni ngapi?": "likizo ya baba ya mwaka 2020",
+   "Nitaulizia wapi kuhusu likizo ya baba, na ni siku ngapi?": "mahali pa kuuliza kuhusu likizo ya baba"
+  },
+  "paye_penalty_rate": {
+   "Faini ya PAYE ya kuchelewa mwaka 2023 ilikuwa kiasi gani, na ya sasa ni ngapi?": "faini ya PAYE ya mwaka 2023"
+  },
+  "paye_remittance_deadline": {
+   "PAYE inalipwa ndani ya siku ngapi, sheria inasema wapi hasa?": "kifungu cha sheria",
+   "Tovuti ya TRA ni ipi, na PAYE inalipwa ndani ya siku ngapi?": "tovuti ya TRA"
+  },
+  "presumptive_tax_ceiling": {
+   "Kodi ya makadirio ya mwaka 2021 ilikuwa vipi, na sasa mnatumia kiwango gani cha mauzo?": "kodi ya makadirio ya mwaka 2021"
+  },
+  "sdl_rate": {
+   "SDL ni asilimia ngapi, na imeandikwa kwenye kifungu gani cha sheria?": "kifungu cha sheria"
+  },
+  "vat_registration_threshold": {
+   "Kizingiti cha kusajili VAT ni kiasi gani, na kimewekwa na kifungu gani?": "kifungu cha sheria"
+  },
+  "vat_return_submission_deadline": {
+   "Ritani ya VAT ya zamani iliwasilishwa tarehe ngapi, na ya sasa ni tarehe ngapi?": "tarehe ya zamani ya ritani ya VAT"
+  },
+  "vat_withholding_certificate_timing": {
+   "Nipate wapi cheti cha zuio cha VAT, na kinatolewa lini?": "mahali pa kupata cheti cha zuio cha VAT",
+   "VAT ya zuio ya miaka ya nyuma ilihitaji cheti lini, na sasa inahitaji lini?": "utaratibu wa cheti cha zuio wa miaka ya nyuma"
+  },
+  "vat_withholding_services": {
+   "VAT ya zuio ya zamani kwa huduma ilikuwa ngapi, na sasa ni asilimia ngapi?": "kiwango cha zamani cha VAT ya zuio kwa huduma"
+  },
+  "wcf_new_employer_registration": {
+   "Mwajiri ajisajili WCF ndani ya siku ngapi, na ni kifungu namba ngapi?": "kifungu cha sheria",
+   "Ofisi ya WCF iko wapi, na ninajisajili ndani ya muda gani?": "mahali ofisi ya WCF ilipo"
+  },
+  "wcf_rate_0_5_percent_confirmed": {
+   "oya mkuu, WCF ni asilimia ngapi na ni kifungu gani cha sheria kinasema?": "kifungu cha sheria"
   }
  },
  "covered": {
@@ -43,18 +106,23 @@
    "VAT rate ni ngapi percent, na kuna bidhaa zisizo na VAT?"
   ],
   "vat_withholding_goods": [
-   "oya braza, hii VAT ya zuio inakatwa na nani?"
+   "oya braza, hii VAT ya zuio inakatwa na nani?",
+   "kampuni kubwa imenilipa pungufu ikisema ni kodi ya zuio, ni nani anayeruhusiwa kukata?",
+   "mteja wangu anasema atanikata VAT kwenye malipo, ni nani anaruhusiwa kukata VAT ya zuio?"
   ],
   "gn487a_nature": [
    "GN 487A ni nini, na inahusu masuala gani ya biashara?"
   ],
   "gn487a_penalty_noncitizen": [
-   "how much is the fine kwa foreigner anayevunja GN 487A, na je ataendelea kukaa Tanzania?"
+   "how much is the fine kwa foreigner anayevunja GN 487A, na je ataendelea kukaa Tanzania?",
+   "Mgeni akikutwa anafanya shughuli iliyokatazwa na GN 487A, adhabu yake ni ipi?"
   ],
   "gn487a_penalty_citizen_facilitator": [
    "mtanzania akimsaidia mgeni kufanya biashara ya kuuza anakumbwa na nini?",
    "Rafiki yangu raia wa China ameniomba nimsimamie duka lake la simu Mwanza na nimuonyeshe wateja, nikikubali nitakuwa nimevunja sheria na nitaadhibiwa vipi?",
-   "If I help a foreigner run a restricted business, ni jela au faini, na ni kiasi gani kikubwa zaidi?"
+   "If I help a foreigner run a restricted business, ni jela au faini, na ni kiasi gani kikubwa zaidi?",
+   "Mtanzania anayemsaidia foreigner kuvunja amri hiyo, penalty yake ni ipi?",
+   "nilimkopesha rafiki mgeni leseni yangu, adhabu yangu ni ipi?"
   ],
   "gn487a_license_lending_is_facilitation": [
    "mgeni anataka kutumia leseni ya duka langu na ananilipa kila mwezi, nifanyeje?",
@@ -75,7 +143,8 @@
    "Je, mdogo wangu alikosa kupeleka pingamizi la kodi kwa wakati kwa sababu ya ugonjwa, anaweza kuongezewa muda?"
   ],
   "wht_deadline": [
-   "nimekata zuio la kodi kwa mtoa huduma, nilipeleke TRA lini?"
+   "nimekata zuio la kodi kwa mtoa huduma, nilipeleke TRA lini?",
+   "nimezuia kodi mwezi uliopita, nilipeleke TRA ndani ya siku ngapi baada ya mwezi kuisha?"
   ],
   "loss_carryforward_finance_act_2024": [
    "biashara yangu imepata hasara miaka minne, naweza kuondoa hasara yote kwenye faida ya mwaka ujao?",
@@ -84,20 +153,27 @@
   "brela_share_transfer_legal_effect": [
    "wanahisa wamehamisha hisa kwenye kampuni yetu, tunatakiwa kuripoti BRELA kabla ya lini na nini cha kuambatanisha?",
    "nimempa mwenzangu hisa za kampuni, nitoe taarifa BRELA ndani ya siku ngapi?",
-   "After share transfer, kampuni inatakiwa ku-notify Registrar ndani ya muda gani, na nini cha ku-attach?"
+   "After share transfer, kampuni inatakiwa ku-notify Registrar ndani ya muda gani, na nini cha ku-attach?",
+   "Mimi ni mmoja wa wanahisa wa kampuni ndogo ya usafirishaji Mwanza, nimehamisha sehemu ya hisa zangu kwa ndugu yangu jana, kampuni inatakiwa kufanya nini BRELA na kwa muda gani?"
   ],
   "brela_striking_off_non_filing": [
    "kampuni ikifutwa kwenye daftari kwa kutopeleka taarifa, naweza kuirudisha?"
   ],
   "wcf_disease_reporting_deadline": [
    "mfanyakazi amegundulika ana ugonjwa wa kazini, nani aripoti na kwa muda gani?",
-   "My employee developed an occupational illness, nani anatakiwa kuanza kutoa taarifa na ndani ya muda gani?"
+   "My employee developed an occupational illness, nani anatakiwa kuanza kutoa taarifa na ndani ya muda gani?",
+   "Ugonjwa unaosababishwa na kazi unaripotiwa kwa mfuko wa fidia kwa hatua gani na ndani ya muda gani?",
+   "mfanyakazi akipata ugonjwa kazini anamwambia mwajiri lini na mwajiri analeta taarifa WCF lini?"
   ],
   "rent_wht_rate": [
    "natoa pesa ya pango la duka kwa mwenye jengo, kuna kodi ya kukata?"
   ],
   "wcf_accident_reporting": [
-   "mfanyakazi ameumia kazini, nani anamjulisha nani, na kwa siku ngapi?"
+   "mfanyakazi ameumia kazini, nani anamjulisha nani, na kwa siku ngapi?",
+   "Ajali ikitokea kazini, taarifa inatolewa kwa nani na ndani ya muda gani?",
+   "Fundi wangu wa seremala Tanga amejikata mkono kwenye mashine jana jioni, mimi kama mwajiri nimpeleke wapi taarifa na nina muda gani, na yeye mwenyewe ana jukumu gani?",
+   "Sheria inasema siku saba na kanuni inasema siku saba za kazi, ripoti ya ajali tunafuata ipi?",
+   "mfanyakazi wangu amepata ajali, nitoe taarifa WCF lini?"
   ],
   "gn487a_transitional_provision": [
    "duka la mgeni lilikuwa na leseni halali kabla ya amri, anaweza kuhuisha leseni ikiisha?"
@@ -109,11 +185,14 @@
    "nina mfanyakazi mmoja tu, lazima nilipe WCF?"
   ],
   "wcf_rate_0_5_percent_confirmed": [
-   "Nina kiwanda cha kusindika matunda Tanga chenye wafanyakazi wengi, nahitaji kujua WCF ninayolipa kila mwezi inakokotolewaje kwenye jumla ya mishahara"
+   "Nina kiwanda cha kusindika matunda Tanga chenye wafanyakazi wengi, nahitaji kujua WCF ninayolipa kila mwezi inakokotolewaje kwenye jumla ya mishahara",
+   "Naomba kujua WCF inalipwa na nani."
   ],
   "wcf_paid_to_fund_not_tra": [
    "Michango ya WCF inalipwa kwa nani, na je mfanyakazi anachangia?",
-   "Nimeajiri wafanyakazi wawili kwenye karakana yangu Dodoma, nimeambiwa nilipe WCF kupitia mtandao, nafanyaje na je nawakata wafanyakazi kwenye mishahara yao?"
+   "Nimeajiri wafanyakazi wawili kwenye karakana yangu Dodoma, nimeambiwa nilipe WCF kupitia mtandao, nafanyaje na je nawakata wafanyakazi kwenye mishahara yao?",
+   "kampuni inalipa michango ya WCF kupitia njia gani na kwa nani?",
+   "mwanangu, WCF nalipa wapi, TRA?"
   ],
   "efd_threshold_tzs_11m": [
    "nina duka la dawa, mauzo yangu ni milioni 8 kwa mwaka na sijasajiliwa VAT, nahitaji mashine ya EFD?",
@@ -122,18 +201,26 @@
   "efd_not_every_business": [
    "mgahawa wangu mdogo, sina VAT, mauzo milioni 9 kwa mwaka, naweza kukosa EFD?",
    "nauza spare parts bila VAT, mauzo chini ya milioni 11, naweza kukwepa EFD?",
-   "duka langu la nguo sina VAT, halimo kwenye orodha ya TRA, mauzo milioni 7 kwa mwaka, naweza kuandika risiti kwa mkono?"
+   "duka langu la nguo sina VAT, halimo kwenye orodha ya TRA, mauzo milioni 7 kwa mwaka, naweza kuandika risiti kwa mkono?",
+   "oya braza, nikitaka kuhakikisha EFD ni lazima nimuulize nani?"
   ],
   "VAT_withholding_base_disputed": [
    "Nimeambiwa mnunuzi akikata zuio la VAT, mimi nabaki na sehemu ndogo ya kodi, nini hasa kinaendelea?",
-   "My client withheld VAT from my invoice, nilitoza VAT kamili lakini nimepokea kidogo, kwa nini?"
+   "My client withheld VAT from my invoice, nilitoza VAT kamili lakini nimepokea kidogo, kwa nini?",
+   "wakala wa kuzuia VAT anakata asilimia ngapi, na muuzaji anabaki na kiasi gani?"
   ],
   "NSSF_split_triggers": [
-   "Mchango wa NSSF unagawanywaje kati ya mwajiri na mfanyakazi, na je mwajiri anaweza kubadilisha mgawanyo huo?"
+   "Mchango wa NSSF unagawanywaje kati ya mwajiri na mfanyakazi, na je mwajiri anaweza kubadilisha mgawanyo huo?",
+   "NSSF inakatwa kiasi gani kwa jumla na mimi mwajiri nalipa kiasi gani?",
+   "bana, NSSF ni asilimia ngapi kwa jumla na mimi mwajiri nalipa ngapi?"
   ],
   "BRELA_fees_hedge": [
    "gharama za kusajili kampuni zinabadilika, naweza kuzipata wapi za sasa?",
-   "Before paying at BRELA, should I trust what an agent tells me about fees or check myself? Kwa nini?"
+   "Before paying at BRELA, should I trust what an agent tells me about fees or check myself? Kwa nini?",
+   "BRELA fees zinabadilika, nathibitisha wapi za sasa?",
+   "ada za usajili wa kampuni zinabadilika, nijue za sasa wapi",
+   "mkuu, ada za BRELA nacheki wapi za sasa?",
+   "nataka kusajili biashara mwezi ujao, ada za sasa nikazihakikishie wapi?"
   ],
   "efd_approved_supplier_verification": [
    "nikinunua mashine ya risiti kwa mtu asiyeidhinishwa, kuna hatari gani?",
@@ -141,22 +228,28 @@
    "Mtu wa kijijini kwetu anauza mashine za risiti kwa bei ndogo, naogopa kutapeliwa, nifanye nini kujiridhisha?"
   ],
   "OSHA_annual_inspection": [
-   "Nina kiwanda kidogo cha kusindika matunda Morogoro, nimeona watu wa OSHA hawajafika mwaka huu, nitegemee kukaguliwa lini na je ni kwa kila kiwanda?"
+   "Nina kiwanda kidogo cha kusindika matunda Morogoro, nimeona watu wa OSHA hawajafika mwaka huu, nitegemee kukaguliwa lini na je ni kwa kila kiwanda?",
+   "Nani anakagua mahali pa kazi OSHA, na ni mara ngapi kwa mwaka?"
   ],
   "BRELA_COSOTA_split": [
    "Ni taasisi ipi inasimamia alama za biashara na ipi inasimamia hakimiliki?",
    "nataka kusajili muundo wa kiwandachangu wa kipekee, nani anahusika",
    "Oya mkuu, COSOTA wanashughulika na nini na BRELA wanashughulika na nini?",
-   "Mimi ni mwandishi wa riwaya Morogoro, nataka kuzuia watu kunakili kitabu changu, nawasiliana na nani?"
+   "Mimi ni mwandishi wa riwaya Morogoro, nataka kuzuia watu kunakili kitabu changu, nawasiliana na nani?",
+   "brela na cosota nani anasimamia nini",
+   "nina nembo ya bidhaa yangu na pia nimeandika kitabu, kila kimoja nakipeleka wapi?",
+   "patent naipeleka wapi na copyright naipeleka wapi?"
   ],
   "SDL_source_law": [
    "nina kampuni yenye wafanyakazi kumi na mmoja, SDL ninalipa kiasi gani na nani anaikusanya?",
-   "mkuu, SDL ni asilimia ngapi na inahusu waajiri wa ukubwa gani?"
+   "mkuu, SDL ni asilimia ngapi na inahusu waajiri wa ukubwa gani?",
+   "SDL kiwango na nani"
   ],
   "VAT_zero_rated_vs_exempt_input_VAT": [
    "nauza bidhaa za kiwango sifuri, naweza kudai VAT ya manunuzi?",
    "nikiuza bidhaa zilizosamehewa VAT, naweza kudai VAT niliyolipa kwenye manunuzi?",
-   "Nasafirisha mazao ya kahawa kutoka Kagera kwenda nje na ninalipa VAT kwenye mbolea na usafiri, naweza kuirudisha au ni hasara?"
+   "Nasafirisha mazao ya kahawa kutoka Kagera kwenda nje na ninalipa VAT kwenye mbolea na usafiri, naweza kuirudisha au ni hasara?",
+   "mimi nauza dawa ambazo zimesamehewa vat, nikilipa vat kwa wasambazaji nadai wapi"
   ],
   "gn487a_marriage_no_exemption": [
    "nimeolewa na Mtanzania, naweza kuendesha biashara ya rejareja kama mgeni?",
@@ -164,17 +257,28 @@
    "Mke wangu ni Mtanzania, mimi ni Mhindi, naweza kufungua duka la kuuza bidhaa kwa jina langu?"
   ],
   "vat_withholding_buyer_remits_directly": [
-   "vat ya zuio inapelekwa tra na nani"
+   "vat ya zuio inapelekwa tra na nani",
+   "Mimi ni mhasibu wa shule binafsi Moshi, tumewalipa wasambazaji na tumewakata VAT, tunatuma wapi fedha hiyo?",
+   "mnunuzi akinikata kodi ya zuio ya VAT, anailipa wapi na mimi nabaki na karatasi gani?"
   ],
   "efd_tra_closure_authority": [
-   "mteja hakupewa risiti na mimi, nitaadhibiwa vipi na TRA?"
+   "mteja hakupewa risiti na mimi, nitaadhibiwa vipi na TRA?",
+   "Mgahawa wangu hautoi risiti mara kwa mara, hatua kali kuliko zote ya TRA ni ipi?",
+   "Ukaguzi wa EFD unafanywa na taasisi gani, na nikikosa risiti nini kinatokea?"
   ],
   "act_section_12": [
    "kampuni ya nje ikifanya biashara hapa, inatakiwa kupeleka nyaraka gani BRELA?",
-   "Nilisajili kampuni Kenya, sasa nafungua duka Namanga upande wa Tanzania, nahitaji kupeleka karatasi gani kwa Msajili na kuna adhabu nikichelewa?"
+   "Nilisajili kampuni Kenya, sasa nafungua duka Namanga upande wa Tanzania, nahitaji kupeleka karatasi gani kwa Msajili na kuna adhabu nikichelewa?",
+   "Kampuni ya kigeni inayofanya biashara Tanzania inasimamiwa na sheria gani, na ina wajibu gani kwa Msajili?",
+   "Kwa sheria ya kampuni, ni sehemu ipi inayoongoza biashara za makampuni yaliyoanzishwa ugenini?",
+   "Mimi ni Mhindi nina tawi la kampuni yetu Mwanza, ni sheria ipi ya kampuni inayotuhusu kwa mambo ya usajili wa matawi ya nje?"
   ],
   "vat_withholding_certificate_timing": [
-   "On the withholding certificate, nini kinaandikwa na TIN yangu lazima iwemo?"
+   "On the withholding certificate, nini kinaandikwa na TIN yangu lazima iwemo?",
+   "Cheti cha zuio la VAT kinapaswa kutolewa lini, na kiasi kilichozuiwa kinalipwa TRA ndani ya muda gani?",
+   "Kampuni yetu ya ujenzi Dodoma imeteuliwa kuwa wakala wa kuzuia VAT na tunataka kujua cheti tunachompa muuzaji kinatakiwa kutolewa lini na tunalipa TRA baada ya siku ngapi?",
+   "VAT withholding certificate ina-issue lini, na amount iliyozuiwa ina-remit TRA lini?",
+   "nimekata VAT ya zuio, nampa muuzaji cheti lini na nalipa TRA lini?"
   ],
   "osha_registration_threshold_b004": [
    "mimi nina shamba na vibarua watatu, nahitaji kujisajili OSHA?"
@@ -183,10 +287,12 @@
    "mfanyakazi akiumia kazini, nani analipa fidia, OSHA au WCF?",
    "Nina kiwanda kidogo cha mikate Mwanza, nimesajili mahali pa kazi OSHA, mwenzangu anasema nahitaji kujiunga na mfuko mwingine pia, ni upi na kwa nini?",
    "nani anakagua mahali pa kazi osha ama wcf na nani anatoa lesen?",
-   "who does the yearly inspection, OSHA or WCF? na nani anatoa compliance licence?"
+   "who does the yearly inspection, OSHA or WCF? na nani anatoa compliance licence?",
+   "Fundi wangu amejeruhiwa kazini wiki iliyopita na sijui nimpeleke wapi apate malipo, OSHA au wapi?"
   ],
   "small_headcount_still_register": [
-   "nina fundi mmoja tu kwenye karakana yangu, nahitaji kusajiliwa osha na wcf au bado mdogo"
+   "nina fundi mmoja tu kwenye karakana yangu, nahitaji kusajiliwa osha na wcf au bado mdogo",
+   "Nina mama wa kunisaidia dukani, nikajisajili wapi kwa usalama kazini na fidia ya wafanyakazi?"
   ],
   "OSHA_safety_officer_threshold": [
    "mzee, nikiwa na vijana kama 30, lazima niajiri afisa wa usalama?"
@@ -206,33 +312,40 @@
   ],
   "brela_partnership_registration": [
    "tumeungana na rafiki kuanza biashara, tunasajili wapi na vipi?",
-   "Mimi na wenzangu watatu tuna kikundi cha kuuza nafaka Mbeya, tunaweza kusajiliwa kama ushirikiano pekee, na kuna chaguo ngapi?"
+   "Mimi na wenzangu watatu tuna kikundi cha kuuza nafaka Mbeya, tunaweza kusajiliwa kama ushirikiano pekee, na kuna chaguo ngapi?",
+   "Niko kijijini na dada yangu tunaoka mikate kwa pamoja, tunataka kusajili biashara yetu rasmi, tunaanzia wapi BRELA?",
+   "Partnership yetu ya watu 3 tunaisajili BRELA kwa fomu gani na ada ngapi?"
   ],
   "tin_apply_deadline": [
-   "Nimepata kazi ya kuajiriwa kwenye hoteli Arusha wiki iliyopita, nahitaji TIN, naomba kuomba kabla ya siku ngapi tangu nianze kazi?"
+   "Nimepata kazi ya kuajiriwa kwenye hoteli Arusha wiki iliyopita, nahitaji TIN, naomba kuomba kabla ya siku ngapi tangu nianze kazi?",
+   "sijui nianzie wapi, TIN naomba ndani ya muda gani?"
   ],
   "record_keeping_period": [
    "nimehama ofisi na nina masanduku ya risiti za zamani, naweza kuyachoma au nivitunze bado?",
    "vitabu vya biashara nivitunze mda gani, na je zitunzwe Tanzania au naweza kuvipeleka nje?"
   ],
   "wcf_contribution_base": [
-   "WCF is calculated on gross pay au basic salary tu? na nani analipa?"
+   "WCF is calculated on gross pay au basic salary tu? na nani analipa?",
+   "kwenye payroll, WCF ni asilimia ngapi na ya nini?"
   ],
   "severance_pay_income_tax": [
    "is severance pay taxed? PAYE inakatwa?"
   ],
   "overtime_pay_rate": [
-   "how much should I pay for overtime hours, na je lazima mfanyakazi akubali?"
+   "how much should I pay for overtime hours, na je lazima mfanyakazi akubali?",
+   "tunalipa overtime kwa rate gani na kikomo cha saa ni ngapi?"
   ],
   "employment_particulars_required": [
-   "mkataba wa ajira unatakiwa kuwa na nini"
+   "mkataba wa ajira unatakiwa kuwa na nini",
+   "Mimi ni mwenye saluni Arusha na nimeajiri dada wawili wapya, wanataka kujua kwa maandishi watafanya nini na wataanza lini, nimwambie nini kingine?"
   ],
   "gn605a_issuer": [
    "Agizo la serikali kuhusu mshahara mdogo wa sekta binafsi lilitolewa na nani?",
    "GN 605A ni nini na nani aliitoa?",
    "sheria mpya ya mshahara wa chini ilitolewa na nani na lini?",
    "who issued GN 605A na lini ilianza?",
-   "gn 605a ilianza kutumika lin na nani alitoa"
+   "gn 605a ilianza kutumika lin na nani alitoa",
+   "Mimi ni mwenye baa Mbeya, wafanyakazi wanasema agizo jipya la mshahara limetoka, ni nani aliyelitangaza rasmi?"
   ],
   "vat_withholding_services": [
    "nimefanya kazi ya huduma nikalipwa, nani ananikata VAT ya zuio?",
@@ -276,7 +389,8 @@
   ],
   "imprisonment_term_limit": [
    "mahakama ikinikuta na hatia ya kosa la NSSF, nalipa faini au nafungwa? au zote?",
-   "Nikikataa kulipa michango ya pensheni ya wafanyakazi wangu nitafungwa miaka mingapi na nitalipa faini kiasi gani?"
+   "Nikikataa kulipa michango ya pensheni ya wafanyakazi wangu nitafungwa miaka mingapi na nitalipa faini kiasi gani?",
+   "Mimi ni mmiliki wa duka la dawa Mbeya, nimechelewa kupeleka michango ya wafanyakazi miezi mingi, nikipelekwa mahakamani adhabu yake ni ipi?"
   ],
   "gn487a_prohibited_activity_1": [
    "mimi si raia wa Tanzania, naweza kufanya biashara ya duka la jumla au la rejareja?",
@@ -341,11 +455,14 @@
    "can a foreigner do opening a salon? GN 487A inasemaje?"
   ],
   "gn487a_vs_gn605a_disambiguation": [
-   "Nina saluni Dodoma na mfanyakazi wa kigeni; mhasibu amenitumia amri mbili za serikali zenye namba zinazofanana, ipi inahusu wageni kufanya biashara na ipi ni ya kulipa wafanyakazi?"
+   "Nina saluni Dodoma na mfanyakazi wa kigeni; mhasibu amenitumia amri mbili za serikali zenye namba zinazofanana, ipi inahusu wageni kufanya biashara na ipi ni ya kulipa wafanyakazi?",
+   "Mhasibu wangu anasema amri ya mshahara ni 605A, na ya wageni kwenye biashara ni ipi?",
+   "Nimeambiwa kuna amri mbili, moja ya wageni kufanya biashara na moja ya kima cha mshahara, ni namba gani ipi?"
   ],
   "gn487a_salon_exception": [
    "can a foreigner open a salon? masharti ni yapi?",
-   "Mgeni analeta wateja wa kitalii kwenye saluni yake, kuna hali gani ya kisheria?"
+   "Mgeni analeta wateja wa kitalii kwenye saluni yake, kuna hali gani ya kisheria?",
+   "Dada yangu wa kigeni anataka kuendesha huduma za urembo kwa wageni wa kitalii tu, nimesikia kuna njia ya kisheria, ni ipi?"
   ],
   "gn487a_total_prohibited_activities": [
    "Nafundisha wageni wanaotaka kuwekeza hapa Dar, nahitaji kuwaambia kwa ufupi jedwali la marufuku lina aina ngapi za biashara?",
@@ -355,7 +472,9 @@
    "mgeni akiendelea na biashara iliyozuiwa, anaweza kwenda jela kwa muda gani?"
   ],
   "penalty_fine_tanzanian_citizen": [
-   "nimemkopesha mgeni jina langu la biashara, nitalipa faini ya kiasi gani?"
+   "nimemkopesha mgeni jina langu la biashara, nitalipa faini ya kiasi gani?",
+   "Mtu wa kwetu amemsaidia raia wa nje kuuza bidhaa zilizozuiwa kwa wageni, faini inayomkuta ni ipi?",
+   "Nimemruhusu mgeni atumie kitambulisho changu kufungua biashara, sasa naogopa, adhabu ya mwenyeji kwa upande wa pesa ni ipi?"
   ],
   "penalty_imprisonment_tanzanian_citizen": [
    "nikimsaidia mgeni aendeshe biashara iliyozuiwa, naweza kufungwa kwa muda gani?",
@@ -363,7 +482,9 @@
   ],
   "vat_refund_when": [
    "nimelipa VAT nyingi kuliko niliyokusanya, nawezaje kurudishiwa?",
-   "Nasafirisha kahawa nje ya nchi kila msimu na VAT ya pembejeo ninayolipa inazidi niliyokusanya, naweza kupata pesa taslimu au nasubiri tu?"
+   "Nasafirisha kahawa nje ya nchi kila msimu na VAT ya pembejeo ninayolipa inazidi niliyokusanya, naweza kupata pesa taslimu au nasubiri tu?",
+   "VAT refund inapatikana lini na kwa masharti gani?",
+   "VAT ya ziada hurejeshwaje, na ni kwa nani?"
   ],
   "vat_credit_sale_timing": [
    "nimeuza kwa mkopo bila kulipwa bado, nilipe VAT lini?"
@@ -372,7 +493,8 @@
    "mimi ni wakili, lazima nijisajili VAT hata mauzo yakiwa madogo?"
   ],
   "corporate_income_tax_return": [
-   "When must a company file its income tax return, na kuna extension kwa audited by CAG?"
+   "When must a company file its income tax return, na kuna extension kwa audited by CAG?",
+   "mkaguzi wetu anasema ritani ya kampuni ina tarehe ya mwisho, ni siku ipi?"
   ],
   "presumptive_tax_bands": [
    "Mimi nauza mchele wa jumla Mbeya, mauzo yangu ya mwaka yamefika milioni 9 hivi na ninaandika madaftari ya mauzo, nitalipa kodi ya makadirio kiasi gani?"
@@ -387,7 +509,8 @@
    "kampuni yetu inalipia bima ya fidia ya wafanyakazi, kuna VAT?"
   ],
   "tin_apply_duty_scope": [
-   "I'm starting a business, lazima ni-apply TIN before au baada ya kuanza?"
+   "I'm starting a business, lazima ni-apply TIN before au baada ya kuanza?",
+   "sina uhakika kama nimeuliza vizuri, TIN ni ya nani?"
   ],
   "company_name_maintenance_fee": [
    "tunataka kujua gharama ya kutunza jina la kampuni yetu BRELA, ni kiasi gani?",
@@ -404,7 +527,8 @@
   ],
   "elra_paid_leave_six_months": [
    "mfanyakazi mpya wa miezi michache, je tunalazimika kumpa likizo ya kulipwa?",
-   "Does a new hire get paid leave after only a short time? Kampuni inasema nisubiri."
+   "Does a new hire get paid leave after only a short time? Kampuni inasema nisubiri.",
+   "Nimeajiriwa na bosi mmoja mara tatu kwa mwaka kwa vipindi vifupi, jumla ni miezi saba, hali yangu ya likizo ni ipi?"
   ],
   "elra_unfair_termination_six_months": [
    "tulimwachisha kazi mtu aliyekaa nasi kwa muda mdogo, anaweza kutushtaki?",
@@ -412,10 +536,115 @@
    "Bosi wangu amenifukuza nimefanya naye miezi minne, naweza kumshtaki kwa kuachishwa kazi bila haki?"
   ],
   "registration_certificate_processing_time": [
-   "after I submit on ORS, how long until I get my certificate? na kama kuna info missing?"
+   "after I submit on ORS, how long until I get my certificate? na kama kuna info missing?",
+   "Nimetuma maombi ya kusajili kampuni yangu ya usafirishaji Kigoma kupitia mtandao wa BRELA, nipange kusubiri kwa muda gani kabla ya kupata cheti na nisipopata nifanye nini?"
   ],
   "minimum_directors": [
    "Nimesajili LTD ambayo mimi pekee ndiye mmiliki, nahitaji bodi ya watu wangapi?"
+  ],
+  "GN605A_effective_date": [
+   "Hii GN 605A ya minimum wage ilipublishiwa lini na effective date ni ipi?",
+   "nimeambiwa amri ya mshahara wa chini imetoka lakini sijui ilitoka lini na inaanza kutumika lini",
+   "sheria mpya ya mshahara wa chini ilitoka siku gani na inaanza lini kutumika?"
+  ],
+  "GN605A_rate_range": [
+   "Mshahara wa chini unaanzia kiasi gani na kufikia kiasi gani kwa mujibu wa GN 605A?",
+   "lowest minimum wage ni ngapi, na highest ni ya sekta gani?",
+   "mshahara wa chini mkubwa kuliko wote ni wa sekta gani na ni kias gani",
+   "mshkaji, mshahara wa chini wa chini kabisa ni ngapi, na wa juu ni sekta gani?"
+  ],
+  "annual_return_form_number": [
+   "Kampuni yangu ya saluni Arusha ilisajiliwa mwezi Machi, nimeambiwa nisichelewe na return, naipeleka kwa njia ipi?"
+  ],
+  "brela_business_structures": [
+   "nataka kuanzisha biashara peke yangu, nisajili kwa aina ipi ya kisheria?",
+   "oya mzee, biashara inasajiliwa BRELA kwa miundo ipi?"
+  ],
+  "fine_limit": [
+   "Mimi ni mmiliki wa kampuni ya ulinzi Dodoma, tumekuwa na mgogoro wa NSSF wa miaka mitatu, nikishitakiwa adhabu ya juu zaidi kisheria ni ipi, pesa au gerezani?"
+  ],
+  "gn487a_legal_authority": [
+   "GN 487A inatokana na sheria ipi?",
+   "Mimi ni mkulima Mbeya nasikia kuna amri mpya kuhusu wageni, serikali ilitumia sheria ipi kuitunga?",
+   "Mkuu, amri hii ya wageni imetoka kwenye sheria ya wapi, uhamiaji au biashara?",
+   "Wakili wangu anasema GN 487A ina nguvu ya kisheria kwa sababu ya sheria fulani, ni ipi?"
+  ],
+  "gn487a_mgeni_cap357_definition": [
+   "mshkaji, nani hasa ni mgeni kwenye GN 487A?"
+  ],
+  "gn487a_msaidizi_definition": [
+   "Mgeni akikamatwa pamoja na Mtanzania aliyemsaidia, ni nani anaadhibiwa?",
+   "Nani anahesabiwa msaidizi wa mgeni chini ya GN 487A, na adhabu yake ni ipi?"
+  ],
+  "gn487a_visa_revocation": [
+   "mgeni akikutwa na hatia ya kuvunja amri hiyo, kibali chake cha kukaa kinaenda wapi?"
+  ],
+  "gn605a_average_increase": [
+   "Average minimum wage sasa hivi ni TZS ngapi per month, na ilipanda kwa percent ngapi kutoka ule wa zamani?"
+  ],
+  "gn605a_increment_range": [
+   "Nina kiwanda cha kushona Dar na mgahawa mdogo, nataka kujua nyongeza ya mshahara wa chini mwaka huu ni ndogo kiasi gani na kubwa kiasi gani kote nchini?",
+   "increase ya minimum wage kwa sekta ni kati ya kiasi gani na kiasi gani?"
+  ],
+  "individual_income_tax_return": [
+   "nina biashara ya mtu mmoja, ritani ya mwaka niiwasilishe kufikia tarehe ipi?"
+  ],
+  "input_vat_passenger_vehicle": [
+   "Biashara yetu ni kukodisha magari ya wageni, tukinunua vipuri vya magari hayo kodi yake inaenda wapi?"
+  ],
+  "minimum_turnover_tax": [
+   "Biashara ya kampuni inayopata hasara kila mwaka kwa miaka mitatu hulipa kodi gani ya kudumu kwenye mauzo, kwa kiwango gani?"
+  ],
+  "nssf_penalty": [
+   "what is the NSSF penalty sasa? niliambiwa ilikuwa 10 percent"
+  ],
+  "osha_licence_renewal_frequency": [
+   "Mamlaka gani inatoa leseni ya utii ya OSHA, na ni kila baada ya muda gani?"
+  ],
+  "p45_not_tanzanian": [
+   "Mfanyakazi anapoacha kazi, mwajiri anapaswa kumpa nini kuhusu kodi alizokatwa, na kwa muda gani?"
+  ],
+  "paye_band_2_rate": [
+   "boss mfanyakazi wangu analipwa laki nne, PAYE yake inaanzia wapi?"
+  ],
+  "paye_remittance_deadline": [
+   "mshahara wa wafanyakazi tuliwalipa tarehe 28, PAYE tuliyokata tulipe TRA ifikapo siku ipi?",
+   "nimechelewa kupeleka PAYE ya mwezi uliopita kwa TRA, siku ya mwisho ilikuwa ipi?"
+  ],
+  "permit_class_a_investor": [
+   "braza, Class A ni kibali cha nani hasa?"
+  ],
+  "permit_class_c_categories": [
+   "Mama yangu mzungu amestaafu na anataka kuishi Bagamoyo, uhamiaji wametaja daraja la C, sijui linawahusu nani wengine."
+  ],
+  "provisional_tax_instalments": [
+   "Instalments za income tax kwa mwaka zinalipwa lini, na ni mara ngapi?",
+   "Nina kampuni ya usafirishaji Dar na mhasibu wangu amesema nilipe kodi ya mapato kabla ya mwisho wa mwaka kwa vipande, ni miezi ipi nahitaji kuwa na pesa tayari?",
+   "provisional tax nilipe mara ngapi kwa mwaka na miezi gani?"
+  ],
+  "sdl_deemed_month_of_payment": [
+   "nikilipa vibarua mwezi mwingine kwa kazi ya zamani, SDL naiweka wapi?"
+  ],
+  "sdl_payer": [
+   "naomba uniambie tu, SDL inalipwa na nani?"
+  ],
+  "sdl_rate": [
+   "sdl nahesabu vipi kwa mwezi, rate yake ni ngapi kwenye mishahara ya vijana wangu mkuu"
+  ],
+  "trab_appeal_two_steps": [
+   "Notisi ya kukata rufaa TRAB naipeleka kwa nani, na muda unaanza kuhesabiwa lini?",
+   "Rufaa kwa Bodi ya Rufaa za Kodi inahitaji nini na ndani ya muda gani?",
+   "TRA wamenikadiria kodi kubwa kwa duka langu Arusha na sikubali, nianzie wapi kupinga hilo kwenye Bodi ya Rufaa?",
+   "ku-appeal TRAB nafanya nini na ni siku ngapi?",
+   "nikikata rufaa TRAB naanza vipi na muda wake ni siku ngapi?",
+   "sikubaliani na uamuzi wa TRA, nipeleke wapi na kwa muda gani?"
+  ],
+  "vat_exempt_education_materials": [
+   "books na newspapers VAT treatment ni ipi?"
+  ],
+  "wcf_new_employer_registration": [
+   "kampuni mpya inasajili WCF kwa fomu gani na kwa muda gani?",
+   "mwajiri mpya ajisajili WCF ndani ya muda gani, na kwa fomu ipi?"
   ]
  }
 }

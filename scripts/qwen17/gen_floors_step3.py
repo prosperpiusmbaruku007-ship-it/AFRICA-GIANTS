@@ -412,13 +412,15 @@ def _gen(B, fname, data, awaiting, only_rules=None):
                     ask = asks[it.get("ask", "O")]
                     lead = it.get("lead")
                     ans = B.target_for(sid, ask, lead)
+                    if mode == "answer":                              # a multi-part bank question whose statement covers only some parts gets S1 for the rest (docs/multipart_adjudication.json, keyed by the bank's own question text)
+                        ans = SR.with_s1(B, key, it["t"], ans)
                     if mode == "partial":
                         ans = ans + " " + fill("S1", it["miss"])
                     if mode == "s4":
                         ans = fixed_string("S4") + " " + ans
                     facts = [fct, B.pick(B.distractors(sid, 1))] if vi % 2 else [B.pick(B.distractors(sid, 1)), fct]
                     B.add_answer(rule, bank.get("also", ["AN01"]), "C07", text, facts, True, ans, source=sid, topic=B.SOURCES[sid]["topic"], ask_type=ask, fact_format=ffmt,
-                                 polar_lead=lead, origin="phrase_bank", **common)
+                                 polar_lead=B.effective_lead(lead, ans), origin="phrase_bank", **common)
                 elif mode == "abstain":
                     fct, ffmt = B.ans_fact(sid)
                     lack = it.get("lack") or (re.escape(it["qual"]) if it.get("qual") else None)

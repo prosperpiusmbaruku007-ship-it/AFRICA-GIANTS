@@ -72,6 +72,8 @@ def target(B, sid, ask, lead, pick, question=None):
         sent = SELF_CONTAINED.get(sents[pick], sents[pick])
         if B.DEPENDENT_OPENER.search(sent):
             raise ValueError("polar answer would start from a sentence that cannot stand alone: " + sent[:60])
+        if B.SELF_LEADING.search(sent):                              # that sentence already leads with its own verdict: the answer is the full statement, never "Ndiyo. Si ..." (founder 2026-12-08)
+            return B.SOURCES[sid]["text"]
         return lead + " " + sent
     return B.target_for(sid, ask, lead, question)
 
@@ -151,14 +153,15 @@ def generate(B):
             reg = DATASET_REGISTER.get(q.get("reg", "everyday"), "business_market")
             facts = [fct] if i % 3 == 0 else [fct, B.pick(B.distractors(sid, 1))] if i % 3 == 1 else [B.pick(B.distractors(sid, 1)), fct]
             B.add_answer("AN01", ["AN02", "AN04", "AN06"], "C07", q["q"], facts, True, ans, template="apst:%s:%d" % (key, i), source=sid, surface="authored_" + q.get("reg", "everyday"), register=reg,
-                         topic=s["topic"], ask_type=ask, fact_format=ffmt, polar_lead=lead, origin="approved_statement")
+                         topic=s["topic"], ask_type=ask, fact_format=ffmt, polar_lead=B.effective_lead(lead, ans), origin="approved_statement")
         qs = [q for q in auth.get(key, []) if not usable(key, q, st)]
         if qs:
             dis = B.distractors(sid, 2)
             q0 = qs[0]
             ask0 = ASK_CODE[q0.get("ask", "O")]
-            B.add_answer("H02", ["AN01"], "C08", q0["q"], dis[:1] + [fct] + dis[1:], True, with_s1(B, key, q0["q"], target(B, sid, ask0, q0.get("lead"), q0.get("pick"), q0["q"])), template="apdis:" + key, source=sid, topic=s["topic"], ask_type=ask0,
-                         fact_format=ffmt, polar_lead=q0.get("lead"), origin="approved_statement", register=DATASET_REGISTER.get(q0.get("reg", "everyday"), "business_market"))
+            ans0 = with_s1(B, key, q0["q"], target(B, sid, ask0, q0.get("lead"), q0.get("pick"), q0["q"]))
+            B.add_answer("H02", ["AN01"], "C08", q0["q"], dis[:1] + [fct] + dis[1:], True, ans0, template="apdis:" + key, source=sid, topic=s["topic"], ask_type=ask0,
+                         fact_format=ffmt, polar_lead=B.effective_lead(q0.get("lead"), ans0), origin="approved_statement", register=DATASET_REGISTER.get(q0.get("reg", "everyday"), "business_market"))
             q1 = qs[-1]
             ask1 = ASK_CODE[q1.get("ask", "O")]
             B.add_answer("H01", ["H04"], "C09", q1["q"], B.distractors(sid, 2), False, "", template="apabs:" + key, source=sid, topic=s["topic"], ask_type=ask1, origin="approved_statement",

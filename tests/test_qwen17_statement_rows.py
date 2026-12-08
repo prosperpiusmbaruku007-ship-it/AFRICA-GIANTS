@@ -107,7 +107,9 @@ def test_every_led_answer_starts_with_its_lead_and_follows_with_a_sentence_of_th
     for r in rows:
         assert r["answer"].startswith(r["polar_lead"] + " "), r["question"]
         sents = B.sentences(B.SOURCES[r["source"]]["text"])
-        assert any(r["answer"][len(r["polar_lead"]) + 1:] in (s, SR.SELF_CONTAINED.get(s)) for s in sents), r["question"]          # or the founder-given self-contained form of a dependent sentence
+        rest = B.sentences(r["answer"][len(r["polar_lead"]) + 1:])                                                                  # one sentence, or two when the figure rule added the sentence carrying the figure
+        allowed = set(sents) | {SR.SELF_CONTAINED.get(x) for x in sents}                                                          # or the founder-given self-contained form of a dependent sentence
+        assert rest and all(x in allowed for x in rest), r["question"]
     B.ROWS.clear()
 
 
