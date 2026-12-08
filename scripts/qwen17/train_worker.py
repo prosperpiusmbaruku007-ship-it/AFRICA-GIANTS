@@ -12,6 +12,7 @@
 import argparse
 import gc
 import glob
+import inspect
 import json
 import math
 import os
@@ -26,6 +27,10 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 import torch  # noqa: E402
 
 CFG = {}
+
+# THE ONLY TWO REPOS THIS PROCESS MAY WRITE TO (founder 2026-12-08). SMOKE mode uploads ONLY to the -smoke repo; FULL mode ONLY to the v17 repo. Every upload goes through upload_guard (tests pin both names).
+V17_REPO = "prospAprospA007/africa-giants-adapter-v17"
+SMOKE_REPO = "prospAprospA007/africa-giants-adapter-v17-smoke"
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -212,19 +217,45 @@ def build_model(local):
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # trainer
 def hf_token():
-    return os.environ.get("HF_TOKEN")                                # the notebook puts the Kaggle secret in this process's environment; it is never written to disk
+    return os.environ.get("HF_TOKEN")                                # the notebook puts the Kaggle secret (found under HF_TOKEN or AFRICA_GIANTS) in THIS process's environment; it is never written to disk
+
+
+def target_repo(mode=None):
+    return SMOKE_REPO if (mode or CFG["mode"]) == "smoke" else V17_REPO
+
+
+def upload_guard(repo, mode=None):
+    # Smoke may write only to the -smoke repo and full only to v17: a smoke run can never touch the real adapter repo, a full run can never write to the smoke repo, and no third repo is ever accepted.
+    assert repo in (V17_REPO, SMOKE_REPO), "refused: " + str(repo) + " is not one of the two repos this notebook may write to"
+    assert repo == target_repo(mode), "refused: mode " + str(mode or CFG["mode"]) + " may not write to " + str(repo)
+    return repo
+
+
+def open_repo(repo):
+    # An HfApi for `repo`; the repo is created (private) only if it does not exist, so a token scoped to the existing repos never needs the create permission.
+    from huggingface_hub import HfApi
+    upload_guard(repo)
+    api = HfApi(token=hf_token())
+    try:
+        api.repo_info(repo_id=repo)
+    except Exception:
+        api.create_repo(repo, private=True, exist_ok=True)
+    return api
+
+
+def mirror_checkpoint_now(path):
+    # RANK 0 only: push a checkpoint to checkpoints/latest of this mode's repo (smoke: the -smoke repo; full: v17), replacing the previous copy, so a NEW session can resume from the hub alone.
+    repo = upload_guard(target_repo())
+    api = open_repo(repo)
+    api.upload_folder(folder_path=path, repo_id=repo, path_in_repo="checkpoints/latest", delete_patterns=["checkpoints/latest/*"], commit_message="checkpoint " + os.path.basename(path))
+    print("mirrored", os.path.basename(path), "to", repo, flush=True)
 
 
 def mirror_checkpoint(path):
-    # Full mode only, RANK 0 only: push the newest checkpoint to the v17 repo (the only writable repo) so a NEW Kaggle session can resume even without the notebook output.
+    # The Trainer callback (full mode only): mirror every saved checkpoint. Smoke mirrors once, explicitly, after phase A (run_smoke_train).
     if CFG["mode"] != "full" or not CFG["push_checkpoints"]:
         return
-    assert CFG["adapter_repo"] == "prospAprospA007/africa-giants-adapter-v17"
-    from huggingface_hub import HfApi
-    api = HfApi(token=hf_token())
-    api.create_repo(CFG["adapter_repo"], private=True, exist_ok=True)
-    api.upload_folder(folder_path=path, repo_id=CFG["adapter_repo"], path_in_repo="checkpoints/latest", delete_patterns=["checkpoints/latest/*"], commit_message="checkpoint " + os.path.basename(path))
-    print("mirrored", os.path.basename(path), "to", CFG["adapter_repo"], flush=True)
+    mirror_checkpoint_now(path)
 
 
 def make_callback_class():
@@ -281,10 +312,72 @@ def make_args(world, max_steps=-1, epochs=None, save_every=None, eval_every=None
     return TrainingArguments(**kw)
 
 
-def make_trainer(model, train_items, valid_items, args, collate, world):
+def place_optimizer_state(opt, get_paged=None, min_paged=100000):
+    # After `opt.load_state_dict(sd, move_to_device=False)` every state tensor sits on the CPU. Put them where a FRESH bitsandbytes paged optimizer would have put them: state1 / state2 of a parameter with at least
+    # `min_paged` elements go back into PAGED (unified) memory, which the GPU can evict and which torch's allocator does not count; everything else (absmax, qmaps, step vectors) goes to the parameter's device.
+    # (Smoke #6: the default load put ~1 GB of state onto the GPU as ordinary tensors and phase B ran out of memory on its first forward.)
+    paged_here = bool(getattr(opt, "is_paged", False))
+    for p, st in opt.state.items():
+        if not isinstance(st, dict):
+            continue
+        dev = p.device
+        for k, v in list(st.items()):
+            if not isinstance(v, torch.Tensor):
+                continue
+            if k in ("state1", "state2") and paged_here and p.numel() >= min_paged and (dev.type == "cuda" or get_paged is not None):
+                if get_paged is None:
+                    from bitsandbytes.functional import get_paged
+                buff = get_paged(*v.shape, dtype=v.dtype, device=dev)
+                buff.copy_(v)
+                opt.page_mng.paged_tensors.append(buff)
+                st[k] = buff
+            else:
+                st[k] = v.to(dev)
+    return opt
+
+
+def make_trainer_class():
     from transformers import Trainer
+
+    class ResumeTrainer(Trainer):
+        # Resume WITHOUT the GPU memory spike. transformers loads optimizer.pt straight onto each GPU when world_size > 1 and bitsandbytes then deep-copies it there and moves state1/state2 to the GPU as plain tensors
+        # (not paged): about 1 GB more than phase A, on a T4 that is already at 13.9 GB. Here the file is read on the CPU, loaded with move_to_device=False and re-placed by place_optimizer_state (paged again).
+        # CFG["resume_optimizer"] = False is the FALLBACK: weights + global step + LR schedule are restored, the optimizer starts fresh (logged).
+        def _load_optimizer_and_scheduler(self, checkpoint):
+            if checkpoint is None:
+                return
+            opt_file, sch_file = os.path.join(checkpoint, "optimizer.pt"), os.path.join(checkpoint, "scheduler.pt")
+            inner = getattr(self.optimizer, "optimizer", self.optimizer)                 # accelerate wraps the optimizer; the state lives in the inner one
+            lean = os.path.isfile(opt_file) and os.path.isfile(sch_file) and "move_to_device" in inspect.signature(inner.load_state_dict).parameters
+            if CFG.get("resume_optimizer", True) and not lean:
+                return super()._load_optimizer_and_scheduler(checkpoint)                  # not a bitsandbytes optimizer: the stock path
+            if os.path.isfile(sch_file):
+                self.lr_scheduler.load_state_dict(torch.load(sch_file, weights_only=True))
+            if not CFG.get("resume_optimizer", True):
+                print("RESUME_OPTIMIZER=False: weights, global step and LR schedule restored; the optimizer starts FRESH (Adam moments re-warm).", flush=True)
+            else:
+                sd = torch.load(opt_file, map_location="cpu", weights_only=True)
+                inner.load_state_dict(sd, move_to_device=False)
+                del sd
+                place_optimizer_state(inner)
+                print("RESUME: optimizer state loaded on the CPU and re-placed (paged: %s)" % bool(getattr(inner, "is_paged", False)), flush=True)
+            scaler_file = os.path.join(checkpoint, "scaler.pt")
+            if getattr(self, "scaler", None) is not None and os.path.isfile(scaler_file):
+                try:
+                    self.scaler.load_state_dict(torch.load(scaler_file, weights_only=True))
+                except Exception as e:                                                     # a missing or stale scaler only re-tunes the loss scale
+                    print("scaler state not restored:", type(e).__name__, flush=True)
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+                CFG["_after_resume_load_gb"] = torch.cuda.memory_allocated() / 1024 ** 3
+                print("RESUME: GPU memory allocated after loading the checkpoint: %.2f GB" % CFG["_after_resume_load_gb"], flush=True)
+    return ResumeTrainer
+
+
+def make_trainer(model, train_items, valid_items, args, collate, world):
     cb = make_callback_class()(world)
-    return Trainer(model=model, args=args, train_dataset=ListDataset(train_items), eval_dataset=ListDataset(valid_items), data_collator=collate, callbacks=[cb]), cb
+    return make_trainer_class()(model=model, args=args, train_dataset=ListDataset(train_items), eval_dataset=ListDataset(valid_items), data_collator=collate, callbacks=[cb]), cb
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -320,8 +413,16 @@ def run_smoke_train(local, rank, world, enc_train, enc_valid, collate, stats):
     ck = newest_checkpoint(CFG["ckpt_dir"])
     assert ck, "no checkpoint was written"
     saved_step = json.load(open(os.path.join(ck, "trainer_state.json")))["global_step"]
+    trainable = int(model.get_nb_trainable_parameters()[0])
+    barrier()
+    mirrored, mirror_seconds = False, None
+    if rank == 0:                                                                          # the Hugging Face path, exactly as session 1 of the full run will use it (to the -smoke repo ONLY)
+        t1 = time.time()
+        mirror_checkpoint_now(ck)
+        mirrored, mirror_seconds = True, time.time() - t1
+    barrier()
     rep = {"phase": "train", "rank": rank, "wall": wall, "losses": losses, "peak_allocated_gb": peak_alloc, "peak_reserved_gb": peak_reserved, "sec_per_step": sec_per_step, "steps": steps_a,
-           "saved_step": saved_step, "world": world}
+           "saved_step": saved_step, "world": world, "trainable_params": trainable, "mirrored": mirrored, "mirror_seconds": mirror_seconds, "mirror_repo": SMOKE_REPO if mirrored else None}
     rep.update(stats)
     json.dump(rep, open(os.path.join(CFG["out_dir"], "smoke_rank%d.json" % rank), "w"))
     barrier()
@@ -341,7 +442,9 @@ def run_smoke_resume(local, rank, world, enc_train, enc_valid, collate, stats):
     trainer.train(resume_from_checkpoint=ck)
     resumed_ok = trainer.state.global_step == saved_step + 2 and len(cb.step_times) <= 3
     peak_alloc = {str(g): torch.cuda.max_memory_allocated(g) / 1024 ** 3 for g in devices_used(local)}
-    json.dump({"phase": "resume", "rank": rank, "resumed_ok": bool(resumed_ok), "resumed_from_step": saved_step, "global_step_after": trainer.state.global_step, "peak_allocated_gb": peak_alloc},
+    peak_reserved = {str(g): torch.cuda.max_memory_reserved(g) / 1024 ** 3 for g in devices_used(local)}
+    json.dump({"phase": "resume", "rank": rank, "resumed_ok": bool(resumed_ok), "resumed_from_step": saved_step, "global_step_after": trainer.state.global_step, "peak_allocated_gb": peak_alloc,
+               "peak_reserved_gb": peak_reserved, "alloc_after_resume_load_gb": CFG.get("_after_resume_load_gb"), "resume_optimizer": bool(CFG.get("resume_optimizer", True))},
               open(os.path.join(CFG["out_dir"], "smoke_resume_rank%d.json" % rank), "w"))
     barrier()
     free_gpu(trainer, cb, model)
@@ -361,12 +464,10 @@ def run_full(local, rank, world, enc_train, enc_valid, collate, stats):
             enc_tok.save_pretrained(final_dir)
             json.dump({"base_model": CFG["base_model"], "dataset_sha256": CFG["receipt_sha256"], "train_rows": len(enc_train), "epochs": CFG["epochs"], "lora_r": CFG["lora_r"], "lr": CFG["lr"],
                        "max_seq": CFG["max_seq"], "global_steps": trainer.state.global_step, "parallel": CFG["parallel"], "processes": world}, open(os.path.join(final_dir, "training_manifest.json"), "w"), indent=1)
-            from huggingface_hub import HfApi
-            assert CFG["adapter_repo"] == "prospAprospA007/africa-giants-adapter-v17"
-            api = HfApi(token=hf_token())
-            api.create_repo(CFG["adapter_repo"], private=True, exist_ok=True)
-            api.upload_folder(folder_path=final_dir, repo_id=CFG["adapter_repo"], path_in_repo=".", commit_message="qwen17 adapter, dataset sha256 " + CFG["receipt_sha256"][:12])
-            print("UPLOADED the final adapter to", CFG["adapter_repo"], "(private)", flush=True)
+            repo = upload_guard(target_repo())
+            api = open_repo(repo)
+            api.upload_folder(folder_path=final_dir, repo_id=repo, path_in_repo=".", commit_message="qwen17 adapter, dataset sha256 " + CFG["receipt_sha256"][:12])
+            print("UPLOADED the final adapter to", repo, "(private)", flush=True)
         else:
             print("NOT FINISHED: run the notebook again (it resumes). Nothing was published as final.", flush=True)
     barrier()
@@ -377,6 +478,8 @@ def main(argv=None):
     ap.add_argument("--config", required=True)
     a = ap.parse_args(argv)
     CFG.update(json.load(open(a.config, encoding="utf-8")))
+    assert CFG["adapter_repo"] == V17_REPO and CFG["smoke_repo"] == SMOKE_REPO, "the configured repos are not the two pinned ones"
+    print("worker env: PYTORCH_CUDA_ALLOC_CONF=%s | hf token present: %s | upload target for this mode: %s" % (os.environ.get("PYTORCH_CUDA_ALLOC_CONF"), bool(hf_token()), target_repo()), flush=True)
     rank, local, world = rank_info()
     if CFG["parallel"] == "ddp":
         torch.cuda.set_device(local)

@@ -228,3 +228,208 @@ def test_the_smoke_bundle_holds_the_longest_rows_and_the_full_datasets_token_tot
     assert sorted((ln(r) for r in bundle), reverse=True)[:20] == lens[:20]                                    # the 20 longest rows are IN the bundle
     capped = MB.build_smoke(str(tmp_path), token_len=ln, max_seq=lens[5])                                    # rows longer than MAX_SEQ are excluded from the choice and counted
     assert capped["full_rows_over_max_seq"] == sum(1 for x in lens if x > lens[5]) and max(capped["longest_rows_tokens"]) <= lens[5]
+
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Smoke #6 -> #7 (founder 2026-12-08): memory-lean resume, the Hugging Face path, the two pinned repos, the phase-A report before phase B.
+V17 = "prospAprospA007/africa-giants-adapter-v17"
+SMOKE = "prospAprospA007/africa-giants-adapter-v17-smoke"
+
+
+def test_the_two_repos_are_pinned_and_every_upload_goes_through_the_guard():
+    import train_worker as W
+    assert W.V17_REPO == V17 and W.SMOKE_REPO == SMOKE
+    tree = ast.parse(open(WORKER, encoding="utf-8").read())
+    for fn in [n for n in tree.body if isinstance(n, ast.FunctionDef)]:
+        uploads = [c for c in ast.walk(fn) if isinstance(c, ast.Call) and getattr(c.func, "attr", "") == "upload_folder"]
+        if uploads:
+            guarded = [c for c in ast.walk(fn) if isinstance(c, ast.Call) and getattr(c.func, "id", "") in ("upload_guard", "open_repo")]
+            assert guarded, fn.name + " uploads without the repo guard"
+    src = open(WORKER, encoding="utf-8").read()
+    for other in ("adapter-v15", "adapter-v16", "africa-giants-dataset"):
+        assert other not in src
+    n = _src()
+    assert 'assert ADAPTER_REPO == "%s"' % V17 in n and 'assert SMOKE_REPO == "%s"' % SMOKE in n
+
+
+def test_smoke_may_write_only_to_the_smoke_repo_and_full_only_to_v17_and_nothing_else_is_accepted():
+    import train_worker as W
+    old = dict(W.CFG)
+    try:
+        W.CFG["mode"] = "smoke"
+        assert W.target_repo() == SMOKE and W.upload_guard(SMOKE) == SMOKE
+        for bad in (V17, "prospAprospA007/africa-giants-adapter-v15", "someone/else", ""):
+            with pytest.raises(AssertionError):
+                W.upload_guard(bad)
+        W.CFG["mode"] = "full"
+        assert W.target_repo() == V17 and W.upload_guard(V17) == V17
+        for bad in (SMOKE, "prospAprospA007/africa-giants-adapter-v16", "x/y"):
+            with pytest.raises(AssertionError):
+                W.upload_guard(bad)
+    finally:
+        W.CFG.clear()
+        W.CFG.update(old)
+
+
+def test_the_token_is_read_from_HF_TOKEN_then_AFRICA_GIANTS_and_only_the_name_is_logged(monkeypatch, capsys):
+    import types
+    calls = []
+
+    class Client:
+        def get_secret(self, name):
+            calls.append(name)
+            if name == "AFRICA_GIANTS":
+                return "hf_SECRET_VALUE_123"
+            raise Exception("secret not found")
+
+    fake = types.ModuleType("kaggle_secrets")
+    fake.UserSecretsClient = Client
+    monkeypatch.setitem(sys.modules, "kaggle_secrets", fake)
+    env = dict(os=os, HF_SECRET_NAMES=("HF_TOKEN", "AFRICA_GIANTS"))
+    f = _funcs("hf_token", **env)
+    assert f["hf_token"](log=True) == "hf_SECRET_VALUE_123"
+    out = capsys.readouterr().out
+    assert calls == ["HF_TOKEN", "AFRICA_GIANTS"] and "AFRICA_GIANTS" in out and "hf_SECRET_VALUE_123" not in out and "SECRET_VALUE" not in out
+    # HF_TOKEN present: it wins and AFRICA_GIANTS is not even asked
+    calls.clear()
+
+    class Client2(Client):
+        def get_secret(self, name):
+            calls.append(name)
+            return "hf_FIRST" if name == "HF_TOKEN" else "hf_SECOND"
+    fake.UserSecretsClient = Client2
+    assert f["hf_token"]() == "hf_FIRST" and calls == ["HF_TOKEN"]
+
+
+def test_the_token_never_reaches_a_file_or_the_config():
+    n = _src()
+    assert "worker_config" in n and "HF_TOKEN" in n
+    cfg = _funcs("worker_config", MODE="smoke", PARALLEL="ddp", N_GPU=2, USE_BF16=False, BASE_MODEL="b", ADAPTER_REPO=V17, SMOKE_REPO=SMOKE, RESUME_OPTIMIZER=True, DATA_DIR="/d", OUT_DIR="/o", CKPT_DIR="/c",
+                 MAX_SEQ=1, LORA_R=1, LORA_ALPHA=1, LORA_DROPOUT=0.0, LEARNING_RATE=1.0, EPOCHS=1, GLOBAL_BATCH_ROWS=16, PER_DEVICE_BATCH=1, WARMUP_RATIO=0.0, WEIGHT_DECAY=0.0, SAVE_EVERY=1, EVAL_EVERY=1,
+                 EVAL_ROWS=1, SMOKE_ROWS=1, SMOKE_SAVE_EVERY=1, SESSION_LIMIT_HOURS=1.0, SESSION_START=0.0, PUSH_CHECKPOINTS=True, SEED=1, RECEIPT={"dataset_sha256": "x"})["worker_config"]("train", None)
+    assert "token" not in json.dumps(cfg).lower() and cfg["smoke_repo"] == SMOKE and cfg["adapter_repo"] == V17 and cfg["resume_optimizer"] is True
+
+
+def test_the_workers_allocator_setting_is_in_the_launch_environment_and_the_worker_itself():
+    n = _src()
+    assert 'env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"' in n
+    w = open(WORKER, encoding="utf-8").read()
+    assert w.index("expandable_segments:True") < w.index("import torch") and "PYTORCH_CUDA_ALLOC_CONF=%s" in w
+
+
+def test_the_smoke_flow_prints_the_phase_a_report_before_phase_b_and_resumes_only_from_the_downloaded_copy():
+    n = _src()
+    i_train, i_rep, i_json = n.index('launch(phase="train")'), n.index('print("PHASE A REPORT")'), n.index("smoke_phase_a_report.json")
+    i_rm, i_find, i_res = n.index("shutil.rmtree(CKPT_DIR, ignore_errors=True)\n    shutil.rmtree(\"/kaggle/working/hf_resume\""), n.index("ck = find_resume()\n    assert ck and \"hf_resume\" in ck"), n.index('launch(phase="resume", resume_path=ck)')
+    assert i_train < i_rep < i_json < i_rm < i_find < i_res
+    assert 'repo = ADAPTER_REPO if MODE == "full" else SMOKE_REPO' in n and "LORA_R 64 -> 32" in n and "a_peak > 13.0" in n
+    assert 'r0["mirror_repo"] == SMOKE_REPO' in n
+
+
+def test_place_optimizer_state_puts_state1_state2_back_into_paged_memory_and_everything_else_on_the_device():
+    import types
+    import train_worker as W
+    torch = pytest.importorskip("torch")
+    big, small = torch.nn.Parameter(torch.zeros(300, 400)), torch.nn.Parameter(torch.zeros(10))
+    opt = types.SimpleNamespace(is_paged=True, page_mng=types.SimpleNamespace(paged_tensors=[]), state={})
+    s1 = torch.arange(big.numel(), dtype=torch.uint8).view(300, 400)
+    opt.state[big] = {"step": 5, "state1": s1.clone(), "state2": s1.clone() + 1, "qmap1": torch.ones(256), "absmax1": torch.ones(469)}
+    opt.state[small] = {"step": 5, "state1": torch.ones(10), "state2": torch.ones(10)}
+    made = []
+
+    def fake_get_paged(*shape, dtype=None, device=None):
+        t = torch.empty(*shape, dtype=dtype)
+        t.is_paged = True
+        made.append(shape)
+        return t
+    W.place_optimizer_state(opt, get_paged=fake_get_paged)
+    assert made == [(300, 400), (300, 400)]                                         # only the two big tensors are re-paged (>= 1e5 elements)
+    assert len(opt.page_mng.paged_tensors) == 2 and getattr(opt.state[big]["state1"], "is_paged", False)
+    assert torch.equal(opt.state[big]["state1"], s1) and torch.equal(opt.state[big]["state2"], s1 + 1)      # the VALUES survive the move
+    assert not getattr(opt.state[small]["state1"], "is_paged", False) and not getattr(opt.state[big]["qmap1"], "is_paged", False)
+    opt2 = types.SimpleNamespace(is_paged=False, page_mng=types.SimpleNamespace(paged_tensors=[]), state={big: {"state1": s1.clone()}})
+    W.place_optimizer_state(opt2, get_paged=fake_get_paged)
+    assert not opt2.page_mng.paged_tensors                                             # a non-paged optimizer is never re-paged
+
+
+def _tiny_trainer(tmp, W, optimizer_cls, max_steps, resume_flag=True):
+    import torch
+
+    class Tiny(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.l = torch.nn.Linear(4, 4)
+
+        def forward(self, x=None, labels=None):
+            return {"loss": ((self.l(x) - labels) ** 2).mean()}
+
+    from transformers import TrainingArguments
+
+    class DS(torch.utils.data.Dataset):
+        def __len__(self):
+            return 16
+
+        def __getitem__(self, i):
+            g = torch.Generator().manual_seed(i)
+            return {"x": torch.randn(4, generator=g), "labels": torch.randn(4, generator=g)}
+    torch.manual_seed(0)
+    model = Tiny()
+    opt = optimizer_cls(model.parameters(), lr=1e-2)
+    args = TrainingArguments(output_dir=str(tmp), per_device_train_batch_size=2, max_steps=max_steps, save_steps=2, use_cpu=True, report_to="none", logging_steps=1, save_strategy="steps",
+                             remove_unused_columns=False, lr_scheduler_type="cosine", learning_rate=1e-2, save_total_limit=3)
+    W.CFG["resume_optimizer"] = resume_flag
+    return W.make_trainer_class()(model=model, args=args, train_dataset=DS(), optimizers=(opt, None)), model, opt
+
+
+def test_resume_trainer_stock_path_for_a_non_bitsandbytes_optimizer(tmp_path):
+    import torch
+    import train_worker as W
+    tr, _m, _o = _tiny_trainer(tmp_path, W, torch.optim.AdamW, 2)
+    tr.train()
+    ck = str(tmp_path / "checkpoint-2")
+    assert os.path.isfile(os.path.join(ck, "optimizer.pt"))
+    tr2, _m2, _o2 = _tiny_trainer(tmp_path, W, torch.optim.AdamW, 4)
+    tr2.train(resume_from_checkpoint=ck)
+    assert tr2.state.global_step == 4 and any(len(v) for v in tr2.optimizer.state.values())          # resumed from step 2 with the optimizer state restored
+
+
+def test_resume_trainer_lean_path_reads_on_cpu_loads_without_moving_and_replaces_the_state(tmp_path, monkeypatch):
+    import torch
+    import train_worker as W
+
+    class FakeBnb(torch.optim.AdamW):                                   # the bitsandbytes signature: load_state_dict(sd, move_to_device=True)
+        is_paged = True
+        page_mng = type("M", (), {"paged_tensors": []})()
+        seen = {}
+
+        def load_state_dict(self, state_dict, move_to_device=True):
+            FakeBnb.seen["move_to_device"] = move_to_device
+            return super().load_state_dict(state_dict)
+    tr, _m, _o = _tiny_trainer(tmp_path, W, FakeBnb, 2)
+    tr.train()
+    ck = str(tmp_path / "checkpoint-2")
+    maps, placed = [], []
+    real_load = torch.load
+    monkeypatch.setattr(torch, "load", lambda *a, **k: (maps.append(k.get("map_location")), real_load(*a, **k))[1])
+    monkeypatch.setattr(W, "place_optimizer_state", lambda opt, **k: placed.append(opt) or opt)
+    tr2, _m2, _o2 = _tiny_trainer(tmp_path, W, FakeBnb, 4)
+    tr2.train(resume_from_checkpoint=ck)
+    assert FakeBnb.seen["move_to_device"] is False and "cpu" in maps and placed, (FakeBnb.seen, maps)
+    assert tr2.state.global_step == 4
+
+
+def test_resume_optimizer_false_restores_step_and_schedule_but_starts_a_fresh_optimizer(tmp_path, capsys):
+    import torch
+    import train_worker as W
+    tr, _m, _o = _tiny_trainer(tmp_path, W, torch.optim.AdamW, 2)
+    tr.train()
+    ck = str(tmp_path / "checkpoint-2")
+    saved_lr = tr.lr_scheduler.state_dict()["last_epoch"]
+    tr2, _m2, o2 = _tiny_trainer(tmp_path, W, torch.optim.AdamW, 3, resume_flag=False)
+    state_before = len(o2.state)
+    tr2.train(resume_from_checkpoint=ck)
+    out = capsys.readouterr().out
+    assert tr2.state.global_step == 3 and "RESUME_OPTIMIZER=False" in out and "starts FRESH" in out
+    assert saved_lr >= 2 and tr2.lr_scheduler.state_dict()["last_epoch"] >= 3                    # the LR schedule continued from the checkpoint's position, not from zero
+    assert state_before == 0
+    W.CFG["resume_optimizer"] = True

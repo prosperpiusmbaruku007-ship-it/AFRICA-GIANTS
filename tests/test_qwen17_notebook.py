@@ -38,9 +38,10 @@ def test_it_writes_only_to_the_v17_repo():
     assert "africa-giants-adapter-v17" in text
     for other in ("adapter-v15", "adapter-v16", "africa-giants-dataset"):
         assert other not in text
-    assert text.count('assert ADAPTER_REPO == "prospAprospA007/africa-giants-adapter-v17"') >= 1                  # the parent notebook
-    worker = open(os.path.join(REPO, "scripts", "qwen17", "train_worker.py"), encoding="utf-8").read()                 # the embedded worker does the uploads: each asserts the repo before writing
-    assert worker.count('assert CFG["adapter_repo"] == "prospAprospA007/africa-giants-adapter-v17"') >= 2
+    assert text.count('assert ADAPTER_REPO == "prospAprospA007/africa-giants-adapter-v17"') >= 1                  # the parent notebook pins both repos
+    assert text.count('assert SMOKE_REPO == "prospAprospA007/africa-giants-adapter-v17-smoke"') >= 1
+    worker = open(os.path.join(REPO, "scripts", "qwen17", "train_worker.py"), encoding="utf-8").read()                 # the embedded worker does the uploads: every one goes through upload_guard
+    assert 'V17_REPO = "prospAprospA007/africa-giants-adapter-v17"' in worker and 'SMOKE_REPO = "prospAprospA007/africa-giants-adapter-v17-smoke"' in worker
     for other in ("adapter-v15", "adapter-v16", "africa-giants-dataset"):
         assert other not in worker
 

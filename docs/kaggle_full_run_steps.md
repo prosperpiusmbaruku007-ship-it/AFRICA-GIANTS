@@ -1,4 +1,4 @@
-# FULL RUN steps (qwen17): QLoRA on Qwen3-14B, DDP on 2 x T4, 2 epochs, two sessions. Written 2026-12-08; run it only after smoke #6 PASSES.
+# FULL RUN steps (qwen17): QLoRA on Qwen3-14B, DDP on 2 x T4, 2 epochs, two sessions. Written 2026-12-08; run it only after smoke #7 PASSES (it tests the resume from the Hugging Face repo, the thing session 2 depends on; smoke #6 passed phase A and ran out of memory in the resume).
 
 **What it trains:** `datasets/qwen17` as built 2026-12-08 (train 13,454 / valid 1,520 rows, dataset sha256 `5c5df31c002a41cbc70d5af914a82c1450991ccdefaafb771594c7919d51cc0a`, average 507.6 tokens per row, 6.83 M tokens per epoch).
 **Gate:** R50 is CLEARED for exactly this hash (`python scripts/qwen17/training_gate.py` exits 0: audit 0 failures over all rows; the founder approved the 30-row sample, seed 1549660956, 2026-12-08). A rebuild voids it. The bundle's receipt says `CLEARED`; the notebook refuses a smoke bundle in full mode and a bundle whose bytes do not match its receipt.
@@ -6,13 +6,13 @@
 **Output:** the final LoRA adapter, uploaded to the PRIVATE repo `prospAprospA007/africa-giants-adapter-v17`. The notebook may write to that one repo only (asserted in the code before every upload).
 
 ## Before the first session (once)
-1. **The Hugging Face repo.** On huggingface.co create the repo `prospAprospA007/africa-giants-adapter-v17` as **Private** (empty) if it does not exist yet.
+1. **The Hugging Face repos.** Both private repos exist (you created them): `prospAprospA007/africa-giants-adapter-v17` (the run) and `...-v17-smoke` (smoke tests). If the v17 repo ever holds files from a smoke test, empty its `checkpoints/` folder before session 1.
 2. **The token.** huggingface.co > Settings > Access Tokens > Create new token > **Fine-grained**. Under "Repositories permissions" add ONLY `prospAprospA007/africa-giants-adapter-v17` with **Write**; no other repo, no org permissions, no "create repos". Name it `qwen17-kaggle`. Copy it once.
    **Never paste the token into this chat, a file in the repo, or a notebook cell.** It goes only into the Kaggle secret below.
 3. **The dataset.** Kaggle > Datasets > New Dataset. Upload the 3 files from `C:\Users\jhjh\AFRICA-GIANTS\scratch\kaggle_bundle_full\` (`train.jsonl` 32 MB, `valid.jsonl` 4 MB, `training_receipt.json`). Title it **`qwen17-full`** (the path must contain "qwen17"). Visibility **Private** (it is training data: never public).
 4. **The notebook.** Kaggle > Code > New Notebook > File > Import Notebook > upload `qwen17_kaggle/train_qwen17.ipynb` from the repo (the one from the commit that carries this document; 7 cells; cell 4 holds the embedded worker, pinned by sha256).
 5. **Settings** (right panel): Session options > Accelerator **GPU T4 x2**; Internet **On**; Persistence **No persistence** (the checkpoints live in the Hugging Face repo, not on Kaggle). Add Input: `qwen17-full` ONLY (no smoke dataset).
-6. **The secret.** Add-ons > Secrets > Add secret: Label **`HF_TOKEN`**, Value = the token from step 2; make sure the toggle "attached to this notebook" is ON.
+6. **The secret.** Add-ons > Secrets: the notebook reads the secret named **`HF_TOKEN`**, then **`AFRICA_GIANTS`** (your existing secret works); the log prints which NAME it found, never the value. Make sure the toggle "attached to this notebook" is ON. The token must have Write on `prospAprospA007/africa-giants-adapter-v17` (full mode writes ONLY there; smoke mode writes ONLY to `...-v17-smoke`).
 7. **Cell 1:** change `MODE = "smoke"` to `MODE = "full"`. Leave `EPOCHS = 2`, `PARALLEL = "ddp"`, `SAVE_EVERY = 100`, `SESSION_LIMIT_HOURS = 11.0` as they are. Change nothing else.
 
 ## Session 1
@@ -29,7 +29,7 @@ Run it as **Save Version > Save & Run All (Commit)** with the same settings (a c
 1. Wait until session 1 has fully finished (the last mirror must be uploaded). Never run two sessions at once.
 2. Open the same notebook (or re-import the same file), settings exactly as above (**T4 x2 again**: the resume needs the same 2 processes; **same dataset `qwen17-full`**), `MODE = "full"`, secret attached. Save & Run All again. You do NOT need to attach session 1's output: the notebook finds the newest checkpoint in the Hugging Face repo.
 3. Check the log:
-   - `RESUME from hub /kaggle/working/hf_resume/checkpoints/latest at step N` with N equal to the step session 1 stopped at (or its last mirrored multiple of 100). **If there is no RESUME line, STOP immediately** (it would start from zero and overwrite the mirror) and tell me.
+   - `RESUME from hub /kaggle/working/hf_resume/checkpoints/latest at step N` with N equal to the step session 1 stopped at (or its last mirrored multiple of 100), then `RESUME: optimizer state loaded on the CPU and re-placed (paged: True)` and `RESUME: GPU memory allocated after loading the checkpoint: X GB`. **If there is no RESUME line, STOP immediately** (it would start from zero and overwrite the mirror) and tell me. If `RESUME_OPTIMIZER = False` was set (the fallback, only with my word) the log says `RESUME_OPTIMIZER=False ... starts FRESH`.
    - the same start checks as session 1 (sha256, 13454 / 1520, 0 dropped rows); the loss continues from where it was (not back at 0.4); `eval_loss` at the next multiple of 200.
    - the end: `rank 0 global_step 1682 of 1682 | finished: True`, then **`UPLOADED the final adapter to prospAprospA007/africa-giants-adapter-v17 (private)`**. That line is the finish. The repo then holds the adapter and `training_manifest.json` (dataset sha256, 2 epochs, 1,682 steps).
 4. Tell me the final train loss, the last `eval_loss`, and the wall time of each session.

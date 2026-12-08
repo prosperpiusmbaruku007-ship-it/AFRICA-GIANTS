@@ -53,7 +53,9 @@ import time
 
 MODE = "smoke"                       # "smoke" or "full"
 BASE_MODEL = "Qwen/Qwen3-14B"
-ADAPTER_REPO = "prospAprospA007/africa-giants-adapter-v17"     # the ONLY repo this notebook may write to
+ADAPTER_REPO = "prospAprospA007/africa-giants-adapter-v17"     # FULL mode writes to THIS repo only
+SMOKE_REPO = "prospAprospA007/africa-giants-adapter-v17-smoke"   # SMOKE mode writes to THIS repo only (it tests the Hugging Face mirror and the resume-from-hub path)
+RESUME_OPTIMIZER = True              # False = the fallback: weights + global step + LR schedule are restored, the optimizer starts fresh (logged)
 DATA_HINT = "qwen17"                 # a /kaggle/input dataset directory whose path contains this
 MAX_SEQ = 2560                       # rows longer than this are DROPPED and counted, never truncated (a cut answer teaches a cut answer)
 LORA_R, LORA_ALPHA, LORA_DROPOUT = 64, 128, 0.05
@@ -78,7 +80,8 @@ DPO_PAIRS = "/kaggle/input/qwen17-dpo/dpo_pairs.jsonl"
 SEED = 17
 
 assert MODE in ("smoke", "full"), MODE
-assert ADAPTER_REPO == "prospAprospA007/africa-giants-adapter-v17", "the notebook may write to the v17 adapter repo only"
+assert ADAPTER_REPO == "prospAprospA007/africa-giants-adapter-v17", "full mode may write to the v17 adapter repo only"
+assert SMOKE_REPO == "prospAprospA007/africa-giants-adapter-v17-smoke", "smoke mode may write to the -smoke repo only"
 SESSION_START = time.time()
 print("MODE", MODE, "| base", BASE_MODEL, "| repo", ADAPTER_REPO)
 ''')
@@ -186,12 +189,29 @@ compile(WORKER_SRC, "train_worker.py", "exec")
 WORKER_PATH, CONFIG_PATH, OUT_DIR = "/kaggle/working/train_worker.py", "/kaggle/working/worker_config.json", "/kaggle/working"
 
 
-def hf_token():
+HF_SECRET_NAMES = ("HF_TOKEN", "AFRICA_GIANTS")             # the Kaggle secret may be named either; HF_TOKEN is tried first
+
+
+def hf_token(log=False):
+    """The Hugging Face token from the Kaggle secrets (HF_TOKEN first, then AFRICA_GIANTS), else the HF_TOKEN environment variable. Logs WHICH name was found, never the value."""
     try:
         from kaggle_secrets import UserSecretsClient
-        return UserSecretsClient().get_secret("HF_TOKEN")
+        client = UserSecretsClient()
+        for name in HF_SECRET_NAMES:
+            try:
+                value = client.get_secret(name)
+            except Exception:
+                continue
+            if value:
+                if log:
+                    print("Hugging Face token found in the Kaggle secret named:", name)
+                return value
     except Exception:
-        return os.environ.get("HF_TOKEN")
+        pass
+    value = os.environ.get("HF_TOKEN")
+    if log:
+        print("Hugging Face token found in the HF_TOKEN environment variable" if value else "NO Hugging Face token found (looked for the Kaggle secrets " + " and ".join(HF_SECRET_NAMES) + ")")
+    return value
 
 
 def newest_checkpoint(root):
@@ -200,24 +220,26 @@ def newest_checkpoint(root):
 
 
 def find_resume():
-    """Newest checkpoint among: this session's CKPT_DIR, a previous notebook version attached as input (<input>/**/ckpt/checkpoint-N), the v17 repo's checkpoints/latest. Found ONCE here and handed to the worker."""
+    """FULL: the newest checkpoint among this session's CKPT_DIR, a previous notebook version attached as input (<input>/**/ckpt/checkpoint-N) and the v17 repo's checkpoints/latest. SMOKE: the -smoke repo's
+    checkpoints/latest ONLY (the local copy was deleted on purpose: phase B resumes exactly like session 2 of the full run). Found ONCE here and handed to the worker."""
     found = []
-    local = newest_checkpoint(CKPT_DIR)
-    if local:
-        found.append(("local", local))
-    for root in glob.glob("/kaggle/input/**/ckpt", recursive=True):
-        c = newest_checkpoint(root)
-        if c:
-            found.append(("attached input", c))
+    repo = ADAPTER_REPO if MODE == "full" else SMOKE_REPO
     if MODE == "full":
-        try:
-            from huggingface_hub import snapshot_download
-            d = snapshot_download(repo_id=ADAPTER_REPO, allow_patterns=["checkpoints/latest/*"], local_dir="/kaggle/working/hf_resume", token=hf_token())
-            c = os.path.join(d, "checkpoints", "latest")
-            if os.path.exists(os.path.join(c, "trainer_state.json")):
-                found.append(("hub", c))
-        except Exception as e:                       # first run: the folder does not exist yet
-            print("no hub checkpoint:", type(e).__name__)
+        local = newest_checkpoint(CKPT_DIR)
+        if local:
+            found.append(("local", local))
+        for root in glob.glob("/kaggle/input/**/ckpt", recursive=True):
+            c = newest_checkpoint(root)
+            if c:
+                found.append(("attached input", c))
+    try:
+        from huggingface_hub import snapshot_download
+        d = snapshot_download(repo_id=repo, allow_patterns=["checkpoints/latest/*"], local_dir="/kaggle/working/hf_resume", token=hf_token())
+        c = os.path.join(d, "checkpoints", "latest")
+        if os.path.exists(os.path.join(c, "trainer_state.json")):
+            found.append(("hub", c))
+    except Exception as e:                           # first run of a full session: the folder does not exist yet
+        print("no hub checkpoint:", type(e).__name__)
     if not found:
         return None
     step = lambda p: json.load(open(os.path.join(p, "trainer_state.json")))["global_step"]
@@ -227,7 +249,7 @@ def find_resume():
 
 
 def worker_config(phase=None, resume_path=None):
-    return {"mode": MODE, "phase": phase, "parallel": PARALLEL, "n_gpu": N_GPU, "use_bf16": USE_BF16, "base_model": BASE_MODEL, "adapter_repo": ADAPTER_REPO, "data_dir": DATA_DIR, "out_dir": OUT_DIR, "ckpt_dir": CKPT_DIR,
+    return {"mode": MODE, "phase": phase, "parallel": PARALLEL, "n_gpu": N_GPU, "use_bf16": USE_BF16, "base_model": BASE_MODEL, "adapter_repo": ADAPTER_REPO, "smoke_repo": SMOKE_REPO, "resume_optimizer": RESUME_OPTIMIZER, "data_dir": DATA_DIR, "out_dir": OUT_DIR, "ckpt_dir": CKPT_DIR,
             "max_seq": MAX_SEQ, "lora_r": LORA_R, "lora_alpha": LORA_ALPHA, "lora_dropout": LORA_DROPOUT, "lr": LEARNING_RATE, "epochs": EPOCHS, "global_batch_rows": GLOBAL_BATCH_ROWS,
             "per_device_batch": PER_DEVICE_BATCH, "warmup_ratio": WARMUP_RATIO, "weight_decay": WEIGHT_DECAY, "save_every": SAVE_EVERY, "eval_every": EVAL_EVERY, "eval_rows": EVAL_ROWS,
             "smoke_rows": SMOKE_ROWS, "smoke_save_every": SMOKE_SAVE_EVERY, "session_limit_hours": SESSION_LIMIT_HOURS, "session_start": SESSION_START, "push_checkpoints": PUSH_CHECKPOINTS,
@@ -249,10 +271,10 @@ def launch(phase=None, resume_path=None):
         json.dump(worker_config(phase, resume_path), f, indent=1)
     env = dict(os.environ)
     env["NCCL_IB_DISABLE"] = "1"                     # no InfiniBand on Kaggle
-    if MODE == "full":
-        tok = hf_token()
-        if tok:
-            env["HF_TOKEN"] = tok
+    env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"      # the torch.distributed.run children inherit it before their first CUDA call (less fragmentation)
+    tok = hf_token(log=True)                         # smoke ALSO needs it: it tests the mirror and the resume-from-hub path (to the -smoke repo)
+    assert tok, "no Hugging Face token: add the Kaggle secret HF_TOKEN (or AFRICA_GIANTS) with write access to the adapter repos, and attach it to this notebook"
+    env["HF_TOKEN"] = tok
     cmd = worker_command()
     print("LAUNCH:", " ".join(cmd))
     tail = []
@@ -276,12 +298,39 @@ if MODE == "smoke":
     for _p in glob.glob(os.path.join(OUT_DIR, "smoke_*rank*.json")) + [os.path.join(OUT_DIR, "worker.log")]:
         if os.path.exists(_p):
             os.remove(_p)
-    launch(phase="train")                                                         # PHASE A: train, save, per-GPU peaks
+    launch(phase="train")                                                         # PHASE A: train, save, per-GPU peaks, mirror checkpoint-12 to the -smoke repo
     parts = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(OUT_DIR, "smoke_rank*.json")))]
     assert len(parts) == N_PROC, "expected %d rank reports, found %d: a worker died" % (N_PROC, len(parts))
-    ck = newest_checkpoint(CKPT_DIR)
-    assert ck, "phase A wrote no checkpoint"
-    launch(phase="resume", resume_path=ck)                                        # PHASE B: a FRESH launch resumes from it, exactly like a new Kaggle session
+    r0 = [p for p in parts if p["rank"] == 0][0]
+    # ---- THE PHASE-A REPORT IS WRITTEN AND PRINTED BEFORE PHASE B STARTS (smoke #6: phase B died and the phase-A numbers were never shown)
+    a_alloc, a_res = {}, {}
+    for p in parts:
+        a_alloc.update({"gpu" + k: round(v, 2) for k, v in p["peak_allocated_gb"].items()})
+        a_res.update({"gpu" + k: round(v, 2) for k, v in p["peak_reserved_gb"].items()})
+    a_peak = max(a_alloc.values())
+    PHASE_A_REPORT = {"phase": "A", "peak_allocated_gb_per_gpu": dict(sorted(a_alloc.items())), "peak_reserved_gb_per_gpu": dict(sorted(a_res.items())), "peak_allocated_gb_max": a_peak,
+                      "sec_per_optimizer_step": round(r0["sec_per_step"], 1), "loss_first": round(r0["losses"][0], 3) if r0["losses"] else None, "loss_last": round(r0["losses"][-1], 3) if r0["losses"] else None,
+                      "longest_row_trained_tokens": r0["max_tokens"], "steps": r0["steps"], "checkpoint_saved_at_step": r0["saved_step"], "trainable_params": r0["trainable_params"],
+                      "mirrored_to": r0["mirror_repo"], "mirror_seconds": round(r0["mirror_seconds"], 1) if r0["mirror_seconds"] else None, "lora_r": LORA_R}
+    print("PHASE A REPORT")
+    for k, v in PHASE_A_REPORT.items():
+        print("  %-30s %s" % (k, v))
+    json.dump(PHASE_A_REPORT, open(os.path.join(OUT_DIR, "smoke_phase_a_report.json"), "w"), indent=1)
+    if a_peak > 13.0:
+        saving_gb = r0["trainable_params"] / 2 * 8 / 1024 ** 3                        # r 64 -> 32 halves the LoRA parameters: fp32 weights (4 B) + fp32 grads (4 B) leave the allocator (the paged 8-bit Adam state is not counted)
+        print("  HEADROOM: the phase-A peak %.2f GB is above 13.0 GB. PROPOSAL (not applied): LORA_R 64 -> 32 with LORA_ALPHA 128 -> 64 (alpha/r stays 2): about %.2f GB less allocated per GPU "
+              "(%.0f M -> %.0f M trainable parameters), at some cost in adapter capacity. Tell me before changing the rank." % (a_peak, saving_gb, r0["trainable_params"] / 1e6, r0["trainable_params"] / 2e6))
+    assert r0["mirrored"] and r0["mirror_repo"] == SMOKE_REPO, "phase A did not mirror the checkpoint to the -smoke repo"
+    ck_local = newest_checkpoint(CKPT_DIR)
+    assert ck_local, "phase A wrote no checkpoint"
+    # ---- PHASE B resumes EXACTLY like session 2: the local checkpoint is DELETED and the checkpoint is downloaded from the -smoke repo into a fresh process group
+    shutil.rmtree(CKPT_DIR, ignore_errors=True)
+    shutil.rmtree("/kaggle/working/hf_resume", ignore_errors=True)
+    assert not glob.glob(os.path.join(CKPT_DIR, "checkpoint-*")), "the local checkpoint is still there"
+    ck = find_resume()
+    assert ck and "hf_resume" in ck, "the resume checkpoint did not come from the Hugging Face repo"
+    assert json.load(open(os.path.join(ck, "trainer_state.json")))["global_step"] == r0["saved_step"], "the downloaded checkpoint is not the one phase A saved"
+    launch(phase="resume", resume_path=ck)                                        # PHASE B: a FRESH launch resumes from the DOWNLOADED copy (optimizer state re-placed paged)
     rparts = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(OUT_DIR, "smoke_resume_rank*.json")))]
     assert len(rparts) == N_PROC, "expected %d resume reports, found %d" % (N_PROC, len(rparts))
     peak_alloc, peak_res = {}, {}
@@ -312,6 +361,8 @@ if MODE == "smoke":
         "p95_tokens_per_row": r0["p95_tokens"], "loss_first": round(losses[0], 3) if losses else None, "loss_last": round(losses[-1], 3) if losses else None,
         "loss_finite": bool(losses) and all(math.isfinite(x) for x in losses), "checkpoint_saved_at_step": r0["saved_step"],
         "resume_ok": all(p["resumed_ok"] for p in rparts), "resumed_from_step": rparts[0]["resumed_from_step"], "resume_peak_gb_max": round(max(max(p["peak_allocated_gb"].values()) for p in rparts), 2),
+        "resume_peak_reserved_gb_max": round(max(max(p["peak_reserved_gb"].values()) for p in rparts), 2), "alloc_after_resume_load_gb": rparts[0].get("alloc_after_resume_load_gb"), "resume_optimizer": rparts[0]["resume_optimizer"],
+        "resumed_from": "hub (" + SMOKE_REPO + ")", "mirror_seconds": PHASE_A_REPORT["mirror_seconds"],
         "full_run_rows": n_full, "full_run_tokens": full_tokens, "full_run_steps_per_epoch": steps_1, "hours_1_epoch": round(hours_1, 1), "full_run_hours": round(hours_full, 1),
         "full_run_hours_step_based": round(hours_steps, 1), "epochs": EPOCHS, "sessions_needed": sessions,
         "weekly_quota_hours": WEEKLY_QUOTA_HOURS, "weeks_of_quota_needed": weeks, "fits_one_week": hours_full <= WEEKLY_QUOTA_HOURS,
