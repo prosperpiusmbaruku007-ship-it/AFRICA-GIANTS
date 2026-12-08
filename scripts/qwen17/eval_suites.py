@@ -1,0 +1,56 @@
+# -*- coding: utf-8 -*-
+"""THE POST-TRAINING EVAL: WHICH EXISTING HARNESS RUNS WHICH SUITE, AGAINST WHICH RECORDED LIVE BASELINE. Pure data + checks (no torch). The Kaggle worker runs each entry through eval_local (the harness is NOT modified); the
+baseline artifact named here is the LIVE number recorded on the date in its filename, and the comparison is printed beside the new one, never netted.
+
+`kind`: "harness" = an existing script run with runpy under the fake `modal`; "inprocess" = scored here (eval_scoring / eval_gate400).
+`gpu_calls_est` is the model-call count the plan prices (see docs/kaggle_eval_steps.md); `tokens_out` the average generated tokens per call. `sealed`: the set is read only; nothing here ever writes it into a training file.
+`needs`: "model" (generation only), "index" (e5 retrieval + the baked index), "cpu" (no model)."""
+import os
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+
+SUITES = [
+    {"id": "valid_split", "kind": "inprocess", "what": "per-field frame accuracy (understand rows), covers gate, abstain and partial (S1) behaviour (answer rows), per rule and category, on valid.jsonl of the training bundle",
+     "sealed": False, "population": "the 10 % split of the training generators: measures 'learned what it was taught', NOT generalisation (R22)", "needs": "model", "gpu_calls": 1520, "tokens_out": 140,
+     "baseline": None, "baseline_note": "no live baseline: the live core (base Qwen3-14B-AWQ + the long v1/v2 prompts) was never scored on these rows; the number is an absolute bar per rule (R47) plus the base-model arm if hours allow"},
+    {"id": "holdout_v1", "kind": "harness", "script": "eval/core_v2/holdout_run.py", "argv": ["v2", "{label}", "set1", "covers"], "what": "the founder's hold-out, set 1 (run ONCE per label)", "sealed": True,
+     "needs": "index", "gpu_calls": 41 * 3, "tokens_out": 150, "baseline": "eval/results/holdout_v1_v2_cp5_inf6bfb658_core0787f92.json", "baseline_note": "live v2 on the v15 + AWQ core"},
+    {"id": "holdout_v2", "kind": "harness", "script": "eval/core_v2/holdout_run.py", "argv": ["v2", "{label}", "set2", "covers"], "what": "the founder's hold-out, set 2 (run ONCE per label)", "sealed": True,
+     "needs": "index", "gpu_calls": 41 * 3, "tokens_out": 150, "baseline": "eval/results/holdout_v2_v2_cp6_inf_e706087_core60ac2a0.json", "baseline_note": "live v2; hand-read notes in eval/results/holdout_v2_handread_2026_12_04.md"},
+    {"id": "conversation_v2", "kind": "harness", "script": "eval/core_v2/cp4_run.py", "argv": ["chike-core", "suite", "--suite", "v2", "--tag", "{label}"], "what": "the multi-turn / conversation suite v2 (classes A-K, incl. follow-up, correction, small talk, scope, safety-intent turns)",
+     "sealed": True, "needs": "model", "gpu_calls": 464, "tokens_out": 130, "baseline": "eval/results/conversation_baseline_2026_12_04.json", "baseline_note": "pinned suite (suite_pin); today's system 148/321 on suite v1, v2 in the 12-04 baseline"},
+    {"id": "conversation_v1", "kind": "harness", "script": "eval/core_v2/cp4_run.py", "argv": ["chike-core", "suite", "--tag", "{label}"], "what": "the conversation suite v1 (321 conversations)", "sealed": True, "needs": "model",
+     "gpu_calls": 450, "tokens_out": 130, "baseline": "eval/results/conversation_baseline_2026_12_02.json", "baseline_note": "production 307637e 122/321, working tree 148/321"},
+    {"id": "gate_routing_400", "kind": "harness", "script": "eval/core_v2/cp4_run.py", "argv": ["chike-core", "gate", "--tag", "{label}"], "what": "the 400-question gate, v1 vs v2 path/reply DIFFERENTIAL (every changed row is read by hand)", "sealed": True,
+     "needs": "model", "gpu_calls": 400, "tokens_out": 130, "baseline": "eval/results/core_cp4_gate_run11_oos_gate.json", "baseline_note": "latest recorded v2 gate differential"},
+    {"id": "oos", "kind": "harness", "script": "eval/core_v2/cp4_run.py", "argv": ["chike-core", "oos", "--tag", "{label}"], "what": "the out-of-scope / refusal arm (Gate 2 side)", "sealed": True, "needs": "model", "gpu_calls": 120, "tokens_out": 120,
+     "baseline": "eval/results/core_cp4_gate_run11_oos_gate.json", "baseline_note": "OOC arm recorded in the same artifact"},
+    {"id": "gate400_answers", "kind": "inprocess", "what": "the 400 gate questions through run_v2 (phrase + covers + cards), replies stored for the JUDGE bracket scored off Kaggle (R12b)", "sealed": True, "needs": "index",
+     "gpu_calls": 400 * 2, "tokens_out": 150, "baseline": "eval/results/gate_production_0e11c3d.json", "baseline_note": "judge bracket 81.9 % upper / lower per the artifact; regex figure is continuity only"},
+]
+
+MODES = {
+    "nf4": "Qwen/Qwen3-14B NF4 (the training base) + the adapter, transformers, UNGUIDED decoding: the strictest reading of the adapter and the arm that matches how it was trained",
+    "awq_vllm": "PRODUCTION STACK: vLLM + Qwen/Qwen3-14B-AWQ + LoRA adapter, GUIDED JSON like chike-core. Needs vLLM with AWQ + LoRA on compute capability 7.5 (T4): preflight below decides",
+    "awq_hf": "FALLBACK for awq_vllm: the SAME AWQ weights and the SAME adapter through transformers (+ AutoAWQ kernels): isolates the NF4-vs-AWQ quantisation gap; does not test vLLM's engine or guided decoding",
+}
+
+
+def argv_for(suite, label):
+    return [a.replace("{label}", label) for a in suite.get("argv", [])]
+
+
+def check_registry():
+    ids = [s["id"] for s in SUITES]
+    assert len(ids) == len(set(ids)), "duplicate suite id"
+    problems = []
+    for s in SUITES:
+        if s["kind"] == "harness" and not os.path.isfile(os.path.join(REPO, s["script"])):
+            problems.append("missing harness " + s["script"])
+        if s.get("baseline") and not os.path.isfile(os.path.join(REPO, s["baseline"])):
+            problems.append("missing baseline " + s["baseline"])
+    return problems
+
+
+def total_calls(suite_ids=None):
+    return sum(s["gpu_calls"] for s in SUITES if suite_ids is None or s["id"] in suite_ids)

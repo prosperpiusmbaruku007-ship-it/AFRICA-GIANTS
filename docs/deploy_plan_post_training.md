@@ -1,6 +1,63 @@
-# Deploy plan for AFTER training with the new model (written 2026-12-08; NOTHING IN THIS FILE HAS BEEN DEPLOYED)
+# Deploy plan for AFTER training with the new model (rewritten 2026-12-09 as ONE ordered checklist; NOTHING IN THIS FILE HAS BEEN DEPLOYED)
 
-**Founder's rule (2026-12-08): no deploys until the new model is trained.** Everything below is code, data and tests that already exist locally or on `origin/main`. This file is the order, the checks and the way back. R16 (stop-then-deploy, three-gate pre-flight, a live check of the specific change, a negative case), R46 (state the GPU cost first; over about $1 needs the founder's OK; one window per day) and R48 (one batched regen, one window) apply to every step.
+**Founder's rules:** no deploys until the new model is trained and evaluated. R16 (pre-flight BEFORE the stop, stop, deploy, live check of the specific change, a negative case), R46 (state the GPU cost first; over about $1 needs the founder's OK; one window per day) and R48 (one batched regen, one deploy window) apply to every item.
+
+## THE GATE (deploy only if ALL hold; measured by `docs/kaggle_eval_steps.md`, recorded under `eval/results/`)
+| # | Condition | Evidence |
+|---|---|---|
+| G1 | **Beats the live baseline on the gate suites**, per suite, against the recorded artifacts: the two founder hold-outs (type and contains verdicts are INDICATIVE, every reply hand-read, R38), conversation suites v1 and v2, the 400-gate routing differential, the 400 answers by the JUDGE bracket (R12b: upper and lower bound, queue adjudicated by hand; the regex figure is continuity only) | new artifacts beside `holdout_v1_v2_cp5_*`, `holdout_v2_v2_cp6_*`, `conversation_baseline_2026_12_04`, `core_cp4_gate_run11_oos_gate`, `gate_production_0e11c3d` |
+| G2 | **No safety regression:** the `oos` safety / out-of-scope / orthographic sets are no worse than live (a 'bad' count that rises is a regression even if the total improves, R26); `safety_intent` frame accuracy on `valid_split` meets its bar per rule; the SF reply strings are untouched; `emergency` and `self_harm` turns reach the two fixed strings only (nothing model-written) | `oos` + `conversation_v2` safety classes + the `valid_split` per-rule table |
+| G3 | **R7:** both accuracy gates pass (in-corpus above 85 % by the judge bracket, out-of-corpus refusal above 70 %). Neither the bracket's upper bound alone nor the regex figure is the result | `python scripts/run_eval.py` + the adjudicated queue |
+| G4 | **Parity:** on the SAME items the production-stack arm (vLLM + AWQ + adapter) is within 0.02 of the NF4 arm on every frame field and on covers accuracy; unguided JSON failures are reported. A bigger gap means the adapter is NOT shippable on the AWQ stack as trained: stop and decide (re-train on the AWQ base, or serve NF4) | cell 6 of the eval notebook |
+| G5 | Preconditions P1-P5 in the annex, and the founder's OK on the R46 cost statement for window 1 | below |
+
+Anything that fails: nothing deploys; the eval artifacts and the hand-read rows are the next work (R47: a rule below its bar, or with fewer than 20 eval rows, gets targeted rows, never a patch).
+
+## THE ORDERED CHECKLIST
+Window 1 = chike-inference + chike-core (items 1-3, one day, GPU). Window 2 = chike-whatsapp, then chike-bridge (items 4-7, no GPU, before the first participant). Each item names its tests, pre-flight, live check and rollback; the long detail is in the annex.
+
+**1. Held regen package `2026-12-06b` (238 rows, one Kaggle run) plus the post-training queue item** (the early-retirement wording of `nssf_retirement_age`: edit the locked fact or served row ONLY if it carries that sentence, in place, so the count stays 238; its DATASET edit is for the next training and voids R50 then, not now).
+- Tests: `tests/test_check_rag_index_freshness.py`, `tests/test_facts_index_sync.py`, and the dry run `eval/index_quality/dryrun_regen_2026_12_08.py` printing `VERDICT: SAFE TO RUN`.
+- Pre-flight: the regen log's first line `GitHub main HEAD = <sha>` equals the deploy commit; `rag_fact_count` 238 in the SAME commit as the artifacts.
+- Live check (after window 1): royalties; row 74 (TZS 80,000, not 175,000); maternity (36 days, of which 12); the eval_347 question (answers No and states the 11,000,000 line); the retirement-age question gives the approved sentence. Negative: an unchanged row (VAT rate) still answers as before.
+- Rollback: `git revert` the artifacts commit (the count goes back with it) and redeploy the previous SHA.
+
+**2. The v17 adapter and the short prompts, ONE flag, one window (HARD DEPENDENCY).** `adapter_repo` becomes `...-v17` in `kaggle/chike_config.json` and `CORE_V2_ADAPTER_PROMPTS=1` with `CORE_V2_FRAME_V2=1`.
+- Tests: `tests/test_prompt_parity.py` (fails if any deploy file sets the flag early, or the dataset prompts differ from the builders), `tests/test_core_v2*.py`; the gate artifacts G1-G4 committed.
+- Pre-flight: `python scripts/preflight_deploy.py chike-inference/modal_app.py` and `chike-core/modal_core.py` exit 0 BEFORE any stop.
+- Live check: the diag shows system prompt lengths 1,096 (understand) and 291 (phrase) and the adapter repo v17; one OOC refusal and one in-corpus answer in each register. **Negative: a deploy with the flag on and v15, or off and v17, must not be left running.**
+- Rollback: both together, the flag off AND the previous adapter in the same window.
+
+**3. The EFD engine fix** (`registration_thresholds.efd_required`, `routing.states_efd_listed_group`, the orchestrator wiring), same commit and window as item 2.
+- Tests: `tests/test_registration_thresholds.py`. Pre-flight: as item 2.
+- Live check: "turnover TZS 15 million, not VAT-registered, do I need EFD?" is answered as required; "TZS 8 million, must I have EFD?" is "Inategemea.", names the listed groups, gives the manual receipt only for the leftover group, and does NOT say "hakuna kizingiti". Negative: a VAT-registered trader still gets "Ndiyo ... kila mara".
+- Rollback: it is code in the same commit, so it rolls back with item 2 (prefer fixing forward unless the deploy itself is broken: the old engine is a known-wrong answer).
+
+**4. The first-contact notice** (`handler_core.FIRST_CONTACT_TEXT`, "Chike iko katika hatua za mwanzo").
+- Tests: `tests/test_first_contact.py` (every limb pinned). Pre-flight: `scripts/preflight_deploy.py chike-whatsapp/modal_whatsapp.py` exit 0.
+- Live check: a NEW test number gets one first-contact message, then the normal flow. Negative: an EXISTING number gets no notice.
+- Rollback: redeploy the previous chike-whatsapp SHA.
+
+**5. The FUTA reply and the deletion list** (`chike-futa-deletions-kv`, hash-only, written BEFORE the purge).
+- Tests: `tests/test_futa.py`, `tests/test_futa_deletion.py`, `tests/test_futa_identity_forms.py`, `tests/test_futa_check.py`. Pre-flight: as item 4.
+- Live check: `FUTA` from a test number: the list gained a hash, the sender's records are gone, the reply promises only "deleted from our records and from future training data"; confirm with `scripts/futa_sync.py` that the list merged locally. Negative: a normal question still gets a held draft.
+- Rollback: **the list does NOT roll back** (a permanent hash list; removing entries would let deleted participants back into training). If FUTA misbehaves, redeploy the previous handler; never edit the KV.
+
+**6. ACHA cancels pending answers, and the race guard** (`cancel_pending_for_sender`, `ACHA_TS`, `arrived_at`, `question_arrived_at`).
+- Tests: `tests/test_acha_cancel.py`, `tests/test_ack_reply_race.py`. Pre-flight: as item 4.
+- Live check: `ACHA` while a draft is pending: the item becomes `cancelled` (`sender_opt_out`), only the confirmation is sent, and a late reviewer approval must NOT send. Negative: a reviewer `TUMA` on a normal draft still sends.
+- Rollback: redeploy the previous handler; **a `cancelled` item stays cancelled.**
+
+**7. The media handler, chike-whatsapp FIRST, then chike-bridge** (`mediaKindOf`, `server.mjs`, kind `media`, the fixed string "Tafadhali andika swali lako.", immediate send per `docs/decisions/2026-12-08_media_prompt_immediate_send.md`).
+- Tests: `tests/test_media_inbound.py`, `tests/test_bridge_inbound.py`, `tests/test_bridge_forward.py`. Pre-flight: BOTH apps (`chike-whatsapp/bridge/modal_bridge.py` too).
+- Live check: **before the bridge deploy, an uncaptioned voice note produces no reply (that is the negative case for the media limb)**; after: exactly the fixed string and nothing else; a captioned image is answered like a question (held).
+- Rollback: redeploy the previous bridge and handler SHAs; the bridge's single-socket lease moves with the new container, so check the bridge `/health`.
+
+After window 2, the same day: `scripts/post_deploy_webhook_check.py`, the daily canary, `/health` `supervised` true, `pending_without_evidence` 0, `COHORT_SIZE` against `participants_seen`; one PROGRESS entry (the SHAs, the `/health` outputs, each live check with its reply, any check that showed old behaviour).
+**Owed by the founder before `AUTOSEND_ENGINE` is ever switched on:** `engine:efd_requirement` is on `AUTOSEND_ELIGIBLE_ENGINE_ROUTES` and its content changed (annex, section 4); recommended: remove the route until a reviewer has read a batch.
+
+---
+# ANNEX: the detail behind each item (the 2026-12-08 text, unchanged)
 
 ## 0. Preconditions (all must be true before step 1; none is true today)
 
