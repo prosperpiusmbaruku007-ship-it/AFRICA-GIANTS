@@ -403,7 +403,7 @@ def test_high_churn_statement_approval_expires_after_30_days_and_a_text_edit_voi
     import answer_statements as A
     key = "annual_return_filing_fee"
     stmt = A.parts(A.BATCH_02[key])[0]
-    assert "(jedwali la ada la BRELA, 5 Desemba 2026)" in stmt and key in A.CHURN_HIGH
+    assert "jedwali la ada la BRELA" not in stmt and key in A.CHURN_HIGH   # capture date stripped 2026-12-08 (founder)
     d0 = datetime.date(2026, 12, 5)
     monkeypatch.setattr(A, "approvals", lambda: {"02": {key: {"by": "founder", "date": d0.isoformat(), "number": 40, "text_sha256": A.sha(stmt)}}})
     assert A.approval_state("02", key, stmt, today=d0 + datetime.timedelta(days=30)) == "APPROVED"

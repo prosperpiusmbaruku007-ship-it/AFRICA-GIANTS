@@ -475,36 +475,41 @@
    "by": "founder",
    "date": "2026-12-07",
    "number": 38,
-   "text_sha256": "f68994a1add8332087220745bc031536fa688b585c73f8a20c143b91a6b4bb32",
-   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days"
+   "text_sha256": "11d2057d0aea06c15d9d6a25f7cb5f7cd6615f4dac1ef7bba673c96c76dd62cd",
+   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days",
+   "repinned": "2026-12-08 founder: capture-date bracket '(jedwali la ada la BRELA, <date>)' removed from the statement text (mechanical edit, figures unchanged); approval date kept, so the 30-day high-churn expiry still runs from the original date"
   },
   "late_filing_penalty_monthly_fee": {
    "by": "founder",
    "date": "2026-12-07",
    "number": 39,
-   "text_sha256": "0f005d1257ba729fecd76391cc511a50f45ef55323cd01a132273386d76fa64b",
-   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days"
+   "text_sha256": "9ab52dbd805d2c2eb20abcb1afb1e3d6b3ad4280edd64e70df943420e0571f2d",
+   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days",
+   "repinned": "2026-12-08 founder: capture-date bracket '(jedwali la ada la BRELA, <date>)' removed from the statement text (mechanical edit, figures unchanged); approval date kept, so the 30-day high-churn expiry still runs from the original date"
   },
   "annual_return_filing_fee": {
    "by": "founder",
    "date": "2026-12-07",
    "number": 40,
-   "text_sha256": "eeeaad85e7bae3e6edb0f9986b6a3d21a43595964d6dc8babef1594b67eb41f1",
-   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days"
+   "text_sha256": "752ecc0f7bfab8377b57319a21e4bf74be20806f2f7f998b1e2632c44f87d743",
+   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days",
+   "repinned": "2026-12-08 founder: capture-date bracket '(jedwali la ada la BRELA, <date>)' removed from the statement text (mechanical edit, figures unchanged); approval date kept, so the 30-day high-churn expiry still runs from the original date"
   },
   "certified_copy_agreement_law_constitution_fee": {
    "by": "founder",
    "date": "2026-12-07",
    "number": 41,
-   "text_sha256": "26a04e7e9f890a7a528b0081f2e244e46a5279588ed5ad3e55cc045f9ef1bcc6",
-   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days"
+   "text_sha256": "14eb0c8443acb9784ab92aba74c344741bba051157dd7ba6eda1702bd4e882cb",
+   "source": "carried batch-2 statement, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days",
+   "repinned": "2026-12-08 founder: capture-date bracket '(jedwali la ada la BRELA, <date>)' removed from the statement text (mechanical edit, figures unchanged); approval date kept, so the 30-day high-churn expiry still runs from the original date"
   },
   "company_name_maintenance_fee": {
    "by": "founder",
    "date": "2026-12-07",
    "number": 37,
-   "text_sha256": "0703e46eff86938989933a112c7f69d599085db732c057665c7d6e47257b9e01",
-   "source": "renamed from company_name_reservation_fee (BRELA item 'Ada ya utunzaji wa Jina la Kampuni'), founder approval 2026-12-07; HIGH churn, expires after 30 days"
+   "text_sha256": "deedf07e91cbb7643ff02fba4e9433183f6dba92a11ac55b73c9db6cc67eeadf",
+   "source": "renamed from company_name_reservation_fee (BRELA item 'Ada ya utunzaji wa Jina la Kampuni'), founder approval 2026-12-07; HIGH churn, expires after 30 days",
+   "repinned": "2026-12-08 founder: capture-date bracket '(jedwali la ada la BRELA, <date>)' removed from the statement text (mechanical edit, figures unchanged); approval date kept, so the 30-day high-churn expiry still runs from the original date"
   }
  },
  "03": {
@@ -791,8 +796,9 @@
    "by": "founder",
    "date": "2026-12-07",
    "number": 2,
-   "text_sha256": "04c6aed4541c9c901f4adf8b99c9122e1ddc60566e742135f3e64758d4ee9b1b",
-   "source": "statement batch 6, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days"
+   "text_sha256": "03af38878c0ca1a602fb513a83304c0c71eb9a7418cfe6323531b89174c764a3",
+   "source": "statement batch 6, founder approval 2026-12-07 (advisor review of 2f8c783); HIGH churn, expires after 30 days",
+   "repinned": "2026-12-08 founder: capture-date bracket '(jedwali la ada la BRELA, <date>)' removed from the statement text (mechanical edit, figures unchanged); approval date kept, so the 30-day high-churn expiry still runs from the original date"
   },
   "company_director_minimum_age": {
    "by": "founder",
@@ -1301,22 +1307,25 @@
    "by": "founder",
    "date": "2026-12-07",
    "number": 11,
-   "text_sha256": "1cc5a8023537a25be92be851ea7c21a16ccce5168cadf36dd61e907c254a190a",
-   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review. Approved on their text; the BRELA capture brela_ada_kampuni_20261205T193934Z.html (sha256 5f2fc411...) and the items read are recorded in the member locked facts (verified_by_2026_12_05); 30-day expiry applies (high churn)."
+   "text_sha256": "337e36acf247e147adfaf75772e2a4a4f9c8c8a277d866bac0dd4ce5b05436e2",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review. Approved on their text; the BRELA capture brela_ada_kampuni_20261205T193934Z.html (sha256 5f2fc411...) and the items read are recorded in the member locked facts (verified_by_2026_12_05); 30-day expiry applies (high churn).",
+   "repinned": "2026-12-08 founder: capture-date bracket '(jedwali la ada la BRELA, <date>)' removed from the statement text (mechanical edit, figures unchanged); approval date kept, so the 30-day high-churn expiry still runs from the original date"
   },
   "brela_foreign_late_filing_penalty": {
    "by": "founder",
    "date": "2026-12-07",
    "number": 12,
-   "text_sha256": "d184507ed7ec2484ccf19ef2d4f16e8610f0d0d18917323c44e1d3a0c4fd5fc5",
-   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review."
+   "text_sha256": "4ca0ee738b1d76d368d32c5d4c4efca610aaf11da09a9644ae1fce7d80ee91a1",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review.",
+   "repinned": "2026-12-08 founder: capture-date bracket '(jedwali la ada la BRELA, <date>)' removed from the statement text (mechanical edit, figures unchanged); approval date kept, so the 30-day high-churn expiry still runs from the original date"
   },
   "brela_filing_fees": {
    "by": "founder",
    "date": "2026-12-07",
    "number": 13,
-   "text_sha256": "e66f9f22deedec4338a9aa99899cf90b8fb599dc5361a988e79444e4623cdd0d",
-   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review. Approved on their text; the BRELA capture brela_ada_kampuni_20261205T193934Z.html (sha256 5f2fc411...) and the items read are recorded in the member locked facts (verified_by_2026_12_05); 30-day expiry applies (high churn)."
+   "text_sha256": "9cc45d5a5ed7897425ddf0dc1e449c5fe01da53b6f04d227bc71a2e994a25a08",
+   "source": "statement batch 9, founder approval 2026-12-07 after the advisor's review. Approved on their text; the BRELA capture brela_ada_kampuni_20261205T193934Z.html (sha256 5f2fc411...) and the items read are recorded in the member locked facts (verified_by_2026_12_05); 30-day expiry applies (high churn).",
+   "repinned": "2026-12-08 founder: capture-date bracket '(jedwali la ada la BRELA, <date>)' removed from the statement text (mechanical edit, figures unchanged); approval date kept, so the 30-day high-churn expiry still runs from the original date"
   }
  },
  "10": {
@@ -1333,6 +1342,13 @@
    "number": 5,
    "text_sha256": "f01ea9a7284f35a0b1cfe2d4a87fcbad148f8ce85275633a66c2cae4529a8b96",
    "source": "statement batch 10, founder approval 2026-12-08: efd_threshold_tzs_11m approved as drafted; efd_not_every_business approved with the sentence 'Wengine wanatoa risiti ya mkono yenye nakala.' added at the end (waiver of the figure-first check, a yes/no question). Sources: TRA EFD page and At a Glance 2025/26."
+  },
+  "efd_receipt_per_transaction_no_minimum": {
+   "by": "founder",
+   "date": "2026-12-08",
+   "number": 6,
+   "text_sha256": "3a7c718c9158d159a9c1197ff0a97fc1d86884ef0e495eef75f6c04f764d4539",
+   "source": "statement batch 10 #6, founder approval 2026-12-08 (the redrafted EFD-user wording, as drafted)"
   }
  }
 }

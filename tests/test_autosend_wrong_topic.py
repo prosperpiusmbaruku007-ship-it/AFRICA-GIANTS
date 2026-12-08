@@ -46,3 +46,10 @@ def test_planted_corporate_veto_disabled_lets_the_dividend_question_back_in(monk
     assert routing.detect_intent(q) != "corporate_tax"
     monkeypatch.setattr(routing, "_CORP_NEIGHBOUR_VETO", re.compile(r"(?!x)x"))
     assert routing.detect_intent(q) == "corporate_tax", "with the veto removed the s2_18 question must be captured again, or the veto proves nothing"
+
+
+def test_efd_requirement_is_out_of_auto_send_until_a_reviewer_has_read_a_batch():
+    assert "engine:efd_requirement" not in hc.AUTOSEND_ELIGIBLE_ENGINE_ROUTES
+    assert "engine:efd_requirement" in hc.AUTOSEND_EXCLUDED_ENGINE_ROUTES
+    ok, why = hc.engine_only_verdict(dict(BASE, answer_path="engine:efd_requirement"))
+    assert ok is False and "excluded" in why
