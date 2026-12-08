@@ -98,7 +98,7 @@ def coverage():
 
 
 def with_s1(B, key, question, ans):
-    """A multi-part authored question whose statement covers only some parts (docs/qwen17_authored_questions/multipart_adjudication.json, `uncovered`): the covered part is answered, then the
+    """A multi-part authored question whose statement covers only some parts (docs/multipart_adjudication.json, `uncovered`): the covered part is answered, then the
     founder-approved S1 names the part with no information (founder, 2026-12-08; scripts/qwen17/multipart.py). Every other question is returned unchanged."""
     part = MP.uncovered_part(key, question)
     return (ans + " " + B._s1(part)) if part else ans

@@ -5,7 +5,7 @@ A question with two or more parts, where the approved statement covers only some
 Row 5 of the 2026-12-08 sample answered the NSSF penalty and silently ignored "naweza kulipa polepole?".
 
 `looks_multipart(q)` is a deliberately LOOSE detector (recall over precision): it only nominates. Every nominated authored question is ADJUDICATED once, by a person reading the statement, in
-docs/qwen17_authored_questions/multipart_adjudication.json as `covered` (every part is answered by the statement) or `uncovered` (with the noun phrase of the part with no information). A nominated
+docs/multipart_adjudication.json as `covered` (every part is answered by the statement) or `uncovered` (with the noun phrase of the part with no information). A nominated
 question that is in neither list FAILS tests/test_multipart_adjudication.py, so a new authored question cannot slip past; the builder appends S1 to every `uncovered` answer; audit A7 checks the rows.
 """
 import io
@@ -15,7 +15,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
-REGISTRY = os.path.join(REPO, "docs", "qwen17_authored_questions", "multipart_adjudication.json")
+REGISTRY = os.path.join(REPO, "docs", "multipart_adjudication.json")
 
 _Q = (r"(?:vipi|je\b|lini|ngapi|nini|naweza|nifanye|ipi|gani|nani|wapi|nitaadhibiwa|inakuwaje|ilikuwa|inatakiwa|nahitaji|nawezaje|kwa nini|nitapata|nipate|ni jela|ni kiasi|inahusu|kuna|ipo|zipo|"
       r"unaweza|anaweza|inaweza|nitalipa|ataendelea|nilipe|nitoe|nifanyeje|lazima|inalipwa|inatozwa|inahitaji)")
