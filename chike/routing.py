@@ -959,7 +959,7 @@ _EFD_LISTED_GROUP_CUES = (
     "mini supermarket", "supermarket ndogo", "maduka makubwa madogo",
     "duka la jumla ndogo", "sub wholesale", "sub-wholesale",
     "duka la elektroniki", "maduka ya elektroniki", "duka la vifaa vya elektroniki", "electronic shop",
-    "baa yangu", "baa ndogo", "nina baa", "naendesha baa", "mgahawa", "migahawa", "restaurant", "hoteli ya chakula",
+    "baa yangu", "baa yetu", "baa ndogo", "nina baa", "tuna baa", "naendesha baa", "mgahawa", "migahawa", "restaurant", "hoteli ya chakula",
 )
 
 

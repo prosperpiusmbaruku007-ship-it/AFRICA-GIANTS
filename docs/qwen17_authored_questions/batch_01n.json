@@ -553,22 +553,30 @@
   {
    "q": "nina duka la dawa, mauzo yangu ni milioni 8 kwa mwaka na sijasajiliwa VAT, nahitaji mashine ya EFD?",
    "reg": "business",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 2
   },
   {
    "q": "baa yangu inauza karibu milioni 6 kwa mwaka, EFD inanihusu?",
    "reg": "everyday",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 2
   },
   {
    "q": "nina kituo kidogo cha mafuta kijijini, lazima niwe na EFD hata mauzo yakiwa chini ya milioni 11?",
    "reg": "rural",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 2
   },
   {
    "q": "duka la vipuri vya pikipiki, mauzo hayajafika milioni 11 kwa mwaka, EFD ni lazima?",
    "reg": "business",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 2
   },
   {
    "q": "TRA wameorodhesha biashara gani kutumia EFD?",
@@ -576,14 +584,11 @@
    "ask": "T"
   },
   {
-   "q": "duka langu liko katikati ya mji, kodi ya pango ni kubwa, EFD inanihusu?",
-   "reg": "everyday",
-   "ask": "T"
-  },
-  {
    "q": "Is a small pharmacy with turnover under 11 million required to use an EFD?",
    "reg": "mix",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 2
   },
   {
    "q": "dukla la dawa mauzo madogo efd inanihusu",
@@ -591,16 +596,20 @@
    "ask": "T"
   },
   {
-   "q": "maduka ya simu yanatakiwa kuwa na EFD?",
+   "q": "maduka ya dawa yanatakiwa kuwa na EFD?",
    "reg": "fragment",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 2
   }
  ],
  "efd_not_every_business": [
   {
    "q": "mgahawa wangu mdogo, sina VAT, mauzo milioni 9 kwa mwaka, naweza kukosa EFD?",
    "reg": "business",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana.",
+   "pick": 2
   },
   {
    "q": "ni biashara zipi TRA imeziorodhesha kutumia EFD?",
@@ -610,22 +619,30 @@
   {
    "q": "duka la hardware la kijijini, sina VAT, EFD ni lazima kwangu?",
    "reg": "rural",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 2
   },
   {
    "q": "nauza spare parts bila VAT, mauzo chini ya milioni 11, naweza kukwepa EFD?",
    "reg": "mix",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Hapana.",
+   "pick": 2
   },
   {
    "q": "oya, duka la dawa langu ni dogo, linahusika na EFD ya TRA?",
    "reg": "mtaani",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 2
   },
   {
    "q": "kama mauzo yangu ni milioni 12 na sijasajiliwa VAT, EFD ni lazima?",
    "reg": "everyday",
-   "ask": "T"
+   "ask": "T",
+   "lead": "Ndiyo.",
+   "pick": 2
   },
   {
    "q": "biashara gan ziko kwenye orodha ya efd ya tra",

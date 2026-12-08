@@ -452,12 +452,12 @@
    "ask": "T"
   },
   {
-   "q": "mauzo yangu ya mwaka ni madogo, bado natakiwa kuwa na mashine ya EFD?",
+   "q": "mauzo yangu ya mwaka ni madogo, EFD inaanza kunihusu lini?",
    "reg": "business",
    "ask": "T"
   },
   {
-   "q": "duka dogo la kijijini linahitaji mashine ya risiti hata mauzo yakiwa kidogo?",
+   "q": "duka dogo la kijijini, mashine ya risiti inahitajika mauzo yakifika kiasi gani?",
    "reg": "rural",
    "ask": "T"
   },
@@ -485,12 +485,12 @@
    "lead": "Hapana."
   },
   {
-   "q": "sina namba ya VAT, bado nahitaji mashine ya EFD kwenye biashara yangu?",
+   "q": "sina namba ya VAT, EFD inanihusu lini kwenye biashara yangu?",
    "reg": "business",
    "ask": "T"
   },
   {
-   "q": "mimi niko mtaani nauza vitu vidogo, natakiwa kuwa na mashine ya risiti?",
+   "q": "mimi niko mtaani nauza vitu vidogo, natoa risiti gani?",
    "reg": "rural",
    "ask": "T"
   },

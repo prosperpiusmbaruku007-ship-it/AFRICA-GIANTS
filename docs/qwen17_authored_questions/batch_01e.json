@@ -732,12 +732,12 @@
  ],
  "efd_not_every_business": [
   {
-   "q": "oya mwanangu, hata kama sijasajiliwa VAT nahitaji EFD?",
+   "q": "oya mwanangu, sijasajiliwa VAT, EFD inanihusu lini?",
    "reg": "mtaani",
    "ask": "T"
   },
   {
-   "q": "sina VAT number, bado ni lazima kuwa na EFD machine?",
+   "q": "sina VAT number, EFD machine ni lazima lini?",
    "reg": "mix",
    "ask": "T"
   }
