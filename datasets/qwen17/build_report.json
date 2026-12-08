@@ -1,7 +1,7 @@
 {
- "rows_built": 18016,
- "rows_kept": 14792,
- "train": 13288,
+ "rows_built": 18015,
+ "rows_kept": 14791,
+ "train": 13287,
  "valid": 1504,
  "dropped": {
   "duplicate": 1967,
@@ -358,10 +358,10 @@
   },
   "AN01": {
    "floor": 200,
-   "primary": 2880,
-   "any": 5100,
-   "distinct_questions": 2790,
-   "distinct_templates": 2743,
+   "primary": 2879,
+   "any": 5099,
+   "distinct_questions": 2789,
+   "distinct_templates": 2742,
    "dup_share": 0.031,
    "valid_rows": 343,
    "under_floor": false,
@@ -370,7 +370,7 @@
   "AN02": {
    "floor": 200,
    "primary": 262,
-   "any": 3142,
+   "any": 3141,
    "distinct_questions": 212,
    "distinct_templates": 262,
    "dup_share": 0.191,
@@ -392,7 +392,7 @@
   "AN04": {
    "floor": 50,
    "primary": 64,
-   "any": 3321,
+   "any": 3320,
    "distinct_questions": 58,
    "distinct_templates": 64,
    "dup_share": 0.094,
@@ -414,7 +414,7 @@
   "AN06": {
    "floor": 50,
    "primary": 78,
-   "any": 2913,
+   "any": 2912,
    "distinct_questions": 60,
    "distinct_templates": 78,
    "dup_share": 0.231,
@@ -977,7 +977,7 @@
   "gn487a_license_lending_is_facilitation": {
    "topic": "non_citizen_rules",
    "answered": 27,
-   "distractor": 18,
+   "distractor": 19,
    "abstain": 3,
    "status": "covered"
   },
@@ -1082,7 +1082,7 @@
   "wht_deadline": {
    "topic": "withholding_tax",
    "answered": 63,
-   "distractor": 36,
+   "distractor": 35,
    "abstain": 7,
    "status": "covered"
   },
@@ -1110,7 +1110,7 @@
   "brave_search_blocked_tanzania": {
    "topic": "other",
    "answered": 0,
-   "distractor": 4,
+   "distractor": 3,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1145,7 +1145,7 @@
   "wcf_disease_reporting_deadline": {
    "topic": "wcf",
    "answered": 13,
-   "distractor": 41,
+   "distractor": 40,
    "abstain": 3,
    "status": "covered"
   },
@@ -1221,22 +1221,22 @@
   },
   "efd_threshold_tzs_11m": {
    "topic": "efd",
-   "answered": 21,
-   "distractor": 29,
+   "answered": 20,
+   "distractor": 30,
    "abstain": 11,
    "status": "covered"
   },
   "efd_not_every_business": {
    "topic": "efd",
    "answered": 35,
-   "distractor": 14,
+   "distractor": 13,
    "abstain": 3,
    "status": "covered"
   },
   "efd_receipt_per_transaction_no_minimum": {
    "topic": "efd",
    "answered": 0,
-   "distractor": 32,
+   "distractor": 33,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -1285,7 +1285,7 @@
   "wcf_threshold_no_minimum": {
    "topic": "wcf",
    "answered": 21,
-   "distractor": 40,
+   "distractor": 41,
    "abstain": 3,
    "status": "covered"
   },
@@ -1418,7 +1418,7 @@
   "efd_approved_supplier_verification": {
    "topic": "efd",
    "answered": 16,
-   "distractor": 26,
+   "distractor": 25,
    "abstain": 3,
    "status": "covered"
   },
@@ -1488,7 +1488,7 @@
   "efd_tra_closure_authority": {
    "topic": "efd",
    "answered": 34,
-   "distractor": 23,
+   "distractor": 22,
    "abstain": 3,
    "status": "covered"
   },
@@ -1747,7 +1747,7 @@
   "gn487a_prohibited_activity_2": {
    "topic": "non_citizen_rules",
    "answered": 15,
-   "distractor": 23,
+   "distractor": 24,
    "abstain": 3,
    "status": "covered"
   },
@@ -2048,7 +2048,7 @@
   "market_dues_no_national_amount": {
    "topic": "business_licence_levies",
    "answered": 0,
-   "distractor": 8,
+   "distractor": 9,
    "abstain": 0,
    "status": "PARTIAL"
   },
@@ -2097,7 +2097,7 @@
   "paye_remittance_deadline": {
    "topic": "paye",
    "answered": 171,
-   "distractor": 47,
+   "distractor": 46,
    "abstain": 22,
    "status": "covered"
   },
@@ -2495,7 +2495,7 @@
   "C05": 630,
   "C06": 779,
   "C13": 615,
-  "C07": 4747,
+  "C07": 4746,
   "C08": 459,
   "C10": 101,
   "C09": 1094,
@@ -2504,6 +2504,6 @@
  },
  "by_kind": {
   "understand": 8003,
-  "answer": 6789
+  "answer": 6788
  }
 }

@@ -1,155 +1,155 @@
 {
- "dataset_sha256": "f7f7e59ec901155869c3bce6cdf0859b502c4de4a00e840e9b05c646b37e0c52",
- "seed": 4160218526,
+ "dataset_sha256": "f9a197da170e0ee40485233ebf162bceee465de3101e6fb66c29c013841a5c70",
+ "seed": 4188116954,
  "n": 30,
  "picks": [
   {
-   "id": "q17_03322",
+   "id": "q17_13228",
    "family": "AB",
    "verdict": null
   },
   {
-   "id": "q17_07173",
+   "id": "q17_15945",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "q17_14744",
+   "id": "q17_04411",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "q17_04814",
+   "id": "q17_01924",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "q17_03855",
+   "id": "q17_05206",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "q17_06662",
+   "id": "q17_16220",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "q17_04978",
+   "id": "q17_06945",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "q17_14874",
+   "id": "q17_06208",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "q17_06817",
+   "id": "q17_06958",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "q17_10306",
+   "id": "q17_01619",
    "family": "CV",
    "verdict": null
   },
   {
-   "id": "q17_09400",
+   "id": "q17_09538",
    "family": "CV",
    "verdict": null
   },
   {
-   "id": "q17_10489",
+   "id": "q17_11124",
    "family": "CV",
    "verdict": null
   },
   {
-   "id": "q17_16620",
+   "id": "q17_09791",
    "family": "CV",
    "verdict": null
   },
   {
-   "id": "q17_07502",
+   "id": "q17_16487",
    "family": "CV",
    "verdict": null
   },
   {
-   "id": "q17_10218",
+   "id": "q17_09922",
    "family": "CV",
    "verdict": null
   },
   {
-   "id": "q17_02092",
+   "id": "q17_02300",
    "family": "H",
    "verdict": null
   },
   {
-   "id": "q17_15748",
+   "id": "q17_06861",
    "family": "H",
    "verdict": null
   },
   {
-   "id": "q17_04969",
+   "id": "q17_02218",
    "family": "H",
    "verdict": null
   },
   {
-   "id": "q17_01941",
+   "id": "q17_04148",
    "family": "H",
    "verdict": null
   },
   {
-   "id": "q17_11732",
+   "id": "q17_11557",
    "family": "RT",
    "verdict": null
   },
   {
-   "id": "q17_12536",
+   "id": "q17_12659",
    "family": "SC",
    "verdict": null
   },
   {
-   "id": "q17_14315",
+   "id": "q17_14336",
    "family": "SF",
    "verdict": null
   },
   {
-   "id": "q17_14646",
+   "id": "q17_03133",
    "family": "SF",
    "verdict": null
   },
   {
-   "id": "q17_13815",
+   "id": "q17_14696",
    "family": "SF",
    "verdict": null
   },
   {
-   "id": "q17_15832",
+   "id": "q17_17867",
    "family": "TN",
    "verdict": null
   },
   {
-   "id": "q17_09044",
+   "id": "q17_13444",
    "family": "U",
    "verdict": null
   },
   {
-   "id": "q17_00765",
+   "id": "q17_00367",
    "family": "U",
    "verdict": null
   },
   {
-   "id": "q17_08401",
+   "id": "q17_13314",
    "family": "U",
    "verdict": null
   },
   {
-   "id": "q17_00803",
+   "id": "q17_08315",
    "family": "U",
    "verdict": null
   },
   {
-   "id": "q17_01021",
+   "id": "q17_00195",
    "family": "U",
    "verdict": null
   }
