@@ -1,0 +1,55 @@
+{
+ "_what": "Restored 2026-12-08 after the founder approved batch 10 #6 (efd_receipt_per_transaction_no_minimum). From the parked set (pending/efd_receipt_hold.json) each question was RE-READ against the redrafted statement: the three that presuppose a manual-receipt alternative ('naweza kuandika risiti kwa mkono badala ya EFD', 'risiti ya mkono EFD', 'handwritten receipt badala ya EFD') are DROPPED; two new ones (business, mix) added. No answer figure is copied into a question.",
+ "efd_receipt_per_transaction_no_minimum": [
+  {
+   "q": "Ni lazima kutoa risiti ya EFD kwa kila mauzo hata yakiwa madogo?",
+   "reg": "formal",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "mteja amenunua kitu kidogo sana, bado natoa risiti ya mashine?",
+   "reg": "everyday",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "kuna kiwango cha chini cha mauzo ambacho sihitaji kutoa risiti ya mashine?",
+   "reg": "rural",
+   "ask": "T",
+   "lead": "Hapana."
+  },
+  {
+   "q": "risiti ya efd kila mauzo hata madogo",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "braza, mteja kachukua kitu cha mia tano, natoa risiti ya EFD?",
+   "reg": "mtaani",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "mteja anasema hahitaji risit nimpe tu hata kama ni kidogo",
+   "reg": "typo",
+   "ask": "T"
+  },
+  {
+   "q": "Naomba kufahamu kama kuna muamala wowote unaoweza kuachwa bila risiti ya kielektroniki kwa sababu ya thamani yake ndogo.",
+   "reg": "formal",
+   "ask": "T"
+  },
+  {
+   "q": "nauza vitu vidogovidogo kwa shilingi mia moja, bado mashine yangu ya EFD inabidi itoe risiti kwa kila muuzo?",
+   "reg": "business",
+   "ask": "T",
+   "lead": "Ndiyo."
+  },
+  {
+   "q": "nikiuza kwa mteja mmoja mara tano kwa siku, risiti ya EFD ni kila muamala au moja tu?",
+   "reg": "mix",
+   "ask": "T"
+  }
+ ]
+}
