@@ -1,24 +1,34 @@
 # -*- coding: utf-8 -*-
-"""Part 2 items 7-8 (founder 2026-12-08): the notebook fixes and the DDP switch, tested on CPU. R26: the reply-only loss is compared with transformers' own loss on a tiny Qwen3 + LoRA (values AND gradients)."""
+"""Part 2 items 7-8 (founder 2026-12-08), re-done after smoke #4 failed at the launcher: the notebook (a PARENT that imports nothing CUDA-related) embeds scripts/qwen17/train_worker.py and launches it with
+`python -m torch.distributed.run`. Tested on CPU. R26: the reply-only loss is compared with transformers' own loss on a tiny Qwen3 + LoRA (values AND gradients)."""
 import ast
 import copy
+import hashlib
 import json
 import math
 import os
+import subprocess
+import sys
 
 import pytest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
 NB = os.path.join(REPO, "qwen17_kaggle", "train_qwen17.ipynb")
+WORKER = os.path.join(REPO, "scripts", "qwen17", "train_worker.py")
+CUDA_LIBS = ("torch", "transformers", "peft", "bitsandbytes", "accelerate", "trl", "deepspeed", "xformers", "flash_attn", "triton")
+
+
+def _cells():
+    return json.load(open(NB, encoding="utf-8"))["cells"]
 
 
 def _src():
-    nb = json.load(open(NB, encoding="utf-8"))
-    return "\n\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+    return "\n\n".join("".join(c["source"]) for c in _cells() if c["cell_type"] == "code")
 
 
 def _funcs(*names, **env):
-    """Exec the named top-level functions of the notebook in a namespace with `env`."""
+    """Exec the named top-level functions of the PARENT notebook in a namespace with `env`."""
     tree = ast.parse(_src())
     ns = dict(env)
     for node in tree.body:
@@ -30,28 +40,63 @@ def _funcs(*names, **env):
 
 
 def test_the_notebook_file_is_what_the_generator_writes():
-    import sys
-    sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
     import make_kaggle_notebook as G
     assert json.load(open(NB, encoding="utf-8")) == G.build()
 
 
-def test_the_main_process_never_touches_cuda_or_bitsandbytes_before_the_fork():
-    """accelerate.notebook_launcher refuses once CUDA is initialised or bitsandbytes is imported in the parent. Module-level code may not call torch.cuda.* nor import bitsandbytes; function bodies (run in the workers) may."""
+def test_the_embedded_worker_is_the_repo_file_byte_for_byte_and_pinned_by_sha256():
+    worker = open(WORKER, encoding="utf-8", newline="").read().replace("\r\n", "\n")
     tree = ast.parse(_src())
+    emb = [n.value for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "WORKER_SRC"]
+    sha = [n.value.value for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "WORKER_SHA256"]
+    assert len(emb) == 1 and ast.literal_eval(emb[0]) == worker
+    assert sha == [hashlib.sha256(worker.encode("utf-8")).hexdigest()]
+    assert "hashlib.sha256(WORKER_SRC" in _src() and "compile(WORKER_SRC" in _src()
+
+
+def test_the_parent_notebook_imports_no_cuda_initialising_library_and_never_touches_cuda():
+    """Smoke #4 died because the PARENT imported bitsandbytes (and printed CUDA info). The parent cells (everything except the worker source, which is a string literal) may not import any of these anywhere,
+    not even inside a function, and may not mention torch.cuda; the worker is launched as a separate process."""
     bad = []
-    for node in tree.body:
-        if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+    for c in _cells():
+        if c["cell_type"] != "code":
             continue
-        for sub in ast.walk(node):
-            if isinstance(sub, ast.Attribute) and isinstance(sub.value, ast.Attribute) and getattr(sub.value.value, "id", "") == "torch" and sub.value.attr == "cuda":
-                bad.append("torch.cuda." + sub.attr)
-            if isinstance(sub, (ast.Import, ast.ImportFrom)):
-                names = [a.name for a in sub.names] + [getattr(sub, "module", "") or ""]
-                if any("bitsandbytes" in n or n == "BitsAndBytesConfig" for n in names):
-                    bad.append("import bitsandbytes")
+        tree = ast.parse("".join(c["source"]))
+        for sub in ast.walk(tree):
+            if isinstance(sub, ast.Import):
+                bad += [a.name for a in sub.names if a.name.split(".")[0] in CUDA_LIBS]
+            elif isinstance(sub, ast.ImportFrom) and (sub.module or "").split(".")[0] in CUDA_LIBS:
+                bad.append(sub.module)
+            elif isinstance(sub, ast.Attribute) and sub.attr == "cuda" and getattr(sub.value, "id", "") == "torch":
+                bad.append("torch.cuda")
+            elif isinstance(sub, ast.Name) and sub.id in ("notebook_launcher", "torch"):
+                bad.append(sub.id)
     assert not bad, bad
-    assert "notebook_launcher" in _src() and "num_processes=N_PROC" in _src()
+    assert "torch.distributed.run" in _src() and "subprocess.Popen" in _src()
+
+
+def test_the_planted_parent_import_is_caught():
+    """R26: the scan above must fire on the exact smoke-#4 defect."""
+    tree = ast.parse("from transformers import BitsAndBytesConfig\nimport torch\nx = torch.cuda.get_device_name(0)")
+    found = [s for s in ast.walk(tree) if (isinstance(s, ast.ImportFrom) and s.module.split(".")[0] in CUDA_LIBS) or (isinstance(s, ast.Import) and s.names[0].name in CUDA_LIBS)]
+    assert len(found) == 2
+
+
+def test_the_parent_launches_ddp_with_torch_distributed_run_and_the_fallbacks_without_it():
+    f = _funcs("worker_command", PARALLEL="ddp", N_PROC=2, sys=sys, WORKER_PATH="/w/train_worker.py", CONFIG_PATH="/w/cfg.json")
+    cmd = f["worker_command"]()
+    assert cmd[:3] == [sys.executable, "-m", "torch.distributed.run"] and "--nproc_per_node=2" in cmd and cmd[-3:] == ["/w/train_worker.py", "--config", "/w/cfg.json"]
+    for par in ("split", "single"):
+        f = _funcs("worker_command", PARALLEL=par, N_PROC=1, sys=sys, WORKER_PATH="/w/train_worker.py", CONFIG_PATH="/w/cfg.json")
+        assert f["worker_command"]() == [sys.executable, "/w/train_worker.py", "--config", "/w/cfg.json"]
+
+
+def test_importing_the_worker_touches_no_gpu_and_bitsandbytes_stays_out():
+    code = ("import sys, importlib.util\nspec = importlib.util.spec_from_file_location('tw', r'%s'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n"
+            "import torch; print('init', torch.cuda.is_initialized(), 'bnb', 'bitsandbytes' in sys.modules)") % WORKER
+    out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=180)
+    assert out.returncode == 0, out.stderr[-400:]
+    assert "init False" in out.stdout and "bnb False" in out.stdout, out.stdout          # import-safe: bitsandbytes is imported only inside build_model
 
 
 def test_bf16_only_with_compute_capability_8_or_more():
@@ -61,31 +106,33 @@ def test_bf16_only_with_compute_capability_8_or_more():
     assert [g[2] for g in gpus] == [7, 7] and abs(gpus[0][1] - 15.0) < 1e-6 and not any(f["use_bf16"](g[2]) for g in gpus)
 
 
-def test_warmup_steps_is_computed_from_the_real_total_when_warmup_ratio_is_absent():
-    f = _funcs("total_optimizer_steps", "warmup_steps_for", GLOBAL_BATCH_ROWS=16, math=math)
-    assert f["total_optimizer_steps"](-1, 13454, 2) == math.ceil(13454 / 16) * 2 == 1682
-    assert f["total_optimizer_steps"](10, 13454, 2) == 10
-    assert f["warmup_steps_for"](0.03, 1682) == 50 and f["warmup_steps_for"](0.03, 10) == 1            # never 0
-    assert "warmup_steps_for(WARMUP_RATIO, total)" in _src() and "n_train=len(ALL_TRAIN)" in _src()      # the full run passes its real size too
+def test_warmup_steps_and_ddp_micro_batches():
+    import train_worker as W
+    assert W.total_optimizer_steps(-1, 13454, 2, 16) == math.ceil(13454 / 16) * 2 == 1682
+    assert W.total_optimizer_steps(10, 13454, 2, 16) == 10
+    assert W.warmup_steps_for(0.03, 1682) == 50 and W.warmup_steps_for(0.03, 10) == 1            # never 0
+    assert W.grad_accum_for(16, 1, 1) == 16 and W.grad_accum_for(16, 1, 2) == 8 and 8 * 2 * 1 == 16   # two ranks, 8 micro-batches each, 16 rows per step
+    src = open(WORKER, encoding="utf-8").read()
+    assert "warmup_steps_for(CFG" in src and "n_train=len(enc_train)" in src                      # the full run passes its real size too
 
 
-def test_two_ddp_ranks_keep_the_same_rows_per_optimizer_step():
-    f = _funcs("grad_accum_for", GLOBAL_BATCH_ROWS=16, PER_DEVICE_BATCH=1)
-    assert f["grad_accum_for"](1) == 16 and f["grad_accum_for"](2) == 8 and 8 * 2 * 1 == 16
-
-
-def test_env_and_reports():
-    s = _src()
-    assert s.index("expandable_segments:True") < s.index("import torch")                         # set before torch is imported
-    for needle in ("vram_peak_gb_per_gpu", "hours_1_epoch", "weeks_of_quota_needed", 'PARALLEL = "ddp"', '"split"', "ddp_find_unused_parameters=False", "any_rank(", "is_world_process_zero"):
-        assert needle in s, needle
-    assert "spans two weeks" not in s                                                              # the report states the real number of weeks
+def test_worker_and_parent_pieces_are_present():
+    w = open(WORKER, encoding="utf-8").read()
+    for needle in ("expandable_segments:True", "ddp_find_unused_parameters=False", "any_rank(", "is_world_process_zero", "peak_allocated_gb", "peak_reserved_gb", "resume_from_checkpoint",
+                   "save_steps=save_every", "nf4", "SessionCallback", "mirror_checkpoint", "africa-giants-adapter-v17"):
+        assert needle in w, needle
+    assert w.index("expandable_segments:True") < w.index("import torch")                         # set before torch is imported
+    n = _src()
+    for needle in ("vram_peak_gb_per_gpu", "hours_1_epoch", "weeks_of_quota_needed", 'PARALLEL = "ddp"', '"split"'):
+        assert needle in n, needle
+    assert "spans two weeks" not in n
 
 
 @pytest.fixture(scope="module")
 def tiny():
     torch = pytest.importorskip("torch")
     peft = pytest.importorskip("peft")
+    import train_worker as W
     from transformers import Qwen3Config, Qwen3ForCausalLM
     torch.manual_seed(0)
     cfg = Qwen3Config(vocab_size=120, hidden_size=32, intermediate_size=64, num_hidden_layers=2, num_attention_heads=4, num_key_value_heads=2, head_dim=8, max_position_embeddings=64)
@@ -96,8 +143,7 @@ def tiny():
         if "lora_B" in n:
             torch.nn.init.normal_(p, std=0.05)
     new = copy.deepcopy(ref)
-    ns = _funcs("reply_only_forward", "install_reply_only_forward")
-    ns["install_reply_only_forward"](new)
+    W.install_reply_only_forward(new)
     return torch, ref, new
 
 

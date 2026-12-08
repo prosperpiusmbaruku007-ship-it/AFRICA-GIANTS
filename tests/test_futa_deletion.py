@@ -237,7 +237,7 @@ def test_a_new_script_that_writes_a_training_jsonl_must_be_registered():
             if ('"train_sft.jsonl"' in src or "'train_sft.jsonl'" in src or '"train.jsonl"' in src) and ("write(" in src or "json.dump" in src) and "open(" in src:
                 writers.append(rel)
     assert set(writers) <= set(TRAINING_PATHS) | {"scripts/upload_dataset.py", "scripts/hf_clean_upload.py", "scripts/qwen17/outputs.py", "scripts/qwen17/audit_dataset.py", "scripts/qwen17/make_kaggle_bundle.py", "scripts/qwen17/make_kaggle_notebook.py",
-                                                                        "scripts/qwen17/measure_tokens.py", "scripts/qwen17/short_prompts.py"} | _AUTHORED_ONLY_REPAIRS      # 2026-12-08 measurement scripts: READ train.jsonl, write only reports; no training data is produced, sorted(set(writers) - set(TRAINING_PATHS))
+                                                                        "scripts/qwen17/measure_tokens.py", "scripts/qwen17/short_prompts.py", "scripts/qwen17/train_worker.py"} | _AUTHORED_ONLY_REPAIRS      # 2026-12-08 measurement scripts: READ train.jsonl, write only reports and checkpoints (train_worker.py: the Kaggle training process reads the already-filtered bundle); no training data is produced, sorted(set(writers) - set(TRAINING_PATHS))
 
 
 _AUTHORED_ONLY_REPAIRS = {p for p in (
