@@ -290,6 +290,18 @@ def _specific_words(question, headline, sent):
     return {w for w in qw if w in sw and w not in hw}
 
 
+# A sentence that cannot stand alone ("Wengine wanatoa ...", "Hiyo inalipwa ...", "Pia ..."): a variant never STARTS from one (founder 2026-12-08, q17_07191). `_self_contained` prepends the sentence it depends on.
+DEPENDENT_OPENER = re.compile(r"^(?:Wengine|Hiyo|Hizo|Huyo|Hao|Hiki|Hii|Huu|Hivyo|Pia|Vilevile|Kadhalika|Lakini|Ila|Hata hivyo|Kwa hiyo|Aidha|Zaidi ya hayo|Tena|Mbali na hayo)\b", re.I)
+
+
+def _self_contained(sents, out):
+    """`out` is a list of sentences of `sents` in order. If it starts with a dependent sentence, the sentence before it is put in front (verbatim), repeatedly."""
+    out = list(out)
+    while out and DEPENDENT_OPENER.search(out[0]) and sents.index(out[0]) > 0:
+        out.insert(0, sents[sents.index(out[0]) - 1])
+    return " ".join(out)
+
+
 def tailor(text, ask, polar=False, question=None):
     """THE TARGET ANSWERS THE ASK (advisor 1): the sentence(s) of the verified text that answer the question's ask_type, verbatim. A polar question gets the first (core) sentence after its Ndiyo/Hapana lead
     ask ('other') or a text with no cue match gets the whole statement. Every sentence is a sentence of the verified text, so traceability is unchanged.
@@ -309,12 +321,17 @@ def tailor(text, ask, polar=False, question=None):
         return text
     i = scores.index(max(scores))
     if i > 0 and scores[0] > 0 and not (question and _specific_words(question, sents[0], sents[i])):
-        out = [sents[0], sents[i]]
-        return " ".join(out)
+        return _self_contained(sents, [sents[0], sents[i]])
     out = [sents[i]]
     if len(sents[i]) < 55 and i + 1 < len(sents):
         out.append(sents[i + 1])
-    return " ".join(out)
+    # FIGURE RULE (founder 2026-12-08, q17_05909): a variant must keep every figure the question could be asking for. If the kept sentence(s) carry no figure and another sentence that answers the same ask does,
+    # that sentence is kept too (the VAT withholding certificate question asking "siku ngapi" got the sentence without the 10 days).
+    if not re.search(r"\d", " ".join(out)):
+        extra = [x for x in sents if x not in out and re.search(r"\d", x) and re.search(rx, x, re.I)]
+        if extra:
+            out = [x for x in sents if x in out or x == extra[0]]
+    return _self_contained(sents, out)
 
 
 def target_for(sid, ask, lead=None, question=None):

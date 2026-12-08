@@ -62,3 +62,29 @@ def test_no_control_characters_in_the_new_scripts_r39():
         assert not [i for i, c in enumerate(s) if ord(c) < 9], fn
     for rx in (AD._NUM, AD._SECTION, AD._EFD_OLD, AD._CONTACT, AD._ABBREV_BAD, AD._CAPTURE_DATE, B._ABBREV_END):
         assert not any(ord(c) < 32 for c in rx.pattern), rx.pattern
+
+
+def test_figure_rule_keeps_the_sentence_that_carries_the_figure_the_question_asks_for():
+    """Founder 2026-12-08 (sample row q17_05909 era): a variant keeps every figure the question could be asking for. VAT withholding certificate, 'siku ngapi': the 10 days must be in the answer."""
+    sid = "ap:vat_withholding_certificate_timing"
+    q = "cheti cha zuio la VAT kinatolewa lini, na tunalipa TRA baada ya siku ngapi?"
+    out = B.target_for(sid, "deadline_when", None, q)
+    assert "siku 10" in out, out
+    bad = {"kind": "answer", "covers": True, "source": sid, "answer": B.sentences(B.SOURCES[sid]["text"])[0], "question": q, "ask_type": "deadline_when", "id": "p", "facts": []}
+    assert AD.a4(bad, B) and "figure sentence dropped" in AD.a4(bad, B)[0]
+    assert AD.a4(dict(bad, answer=out), B) == []
+    wcf = "ap:wcf_threshold_no_minimum"                      # a question about the employee count may drop the rate: no false positive
+    if wcf in B.SOURCES:
+        r = {"kind": "answer", "covers": True, "source": wcf, "answer": B.sentences(B.SOURCES[wcf]["text"])[0], "question": "WCF inaanza kwa wafanyakazi wangapi?", "ask_type": "threshold_count", "id": "p", "facts": []}
+        assert AD.a4(r, B) == []
+
+
+def test_a_polar_answer_never_starts_from_a_sentence_that_cannot_stand_alone():
+    import statement_rows as SR
+    q = "duka langu la nguo sina VAT, halimo kwenye orodha ya TRA, mauzo milioni 7 kwa mwaka, naweza kuandika risiti kwa mkono?"
+    ans = SR.target(B, "ap:efd_not_every_business", "threshold_count", "Ndiyo.", 3, q)
+    assert ans == "Ndiyo. Asiyesajiliwa VAT, asiye kwenye orodha ya TRA na mwenye mauzo chini ya TZS 11,000,000 anatoa risiti ya mkono yenye nakala."
+    assert not AD.a8({"kind": "answer", "covers": True, "answer": ans})
+    assert AD.a8({"kind": "answer", "covers": True, "answer": "Ndiyo. Wengine wanatoa risiti ya mkono yenye nakala."})
+    sents = ["Hii ni kanuni A.", "Pia kanuni B ni asilimia 5."]
+    assert B._self_contained(sents, [sents[1]]) == "Hii ni kanuni A. Pia kanuni B ni asilimia 5."          # the tailor never starts from the dependent sentence

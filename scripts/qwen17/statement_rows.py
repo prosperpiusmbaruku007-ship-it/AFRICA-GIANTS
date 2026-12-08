@@ -56,12 +56,23 @@ def authored():
     return out
 
 
+# SELF-CONTAINED FORMS (founder, 2026-12-08, q17_07191): a polar answer that must use a sentence which cannot stand alone ("Wengine wanatoa risiti ya mkono ...") uses this founder-given form instead. Keyed by the exact
+# original sentence, so an edit to the approved statement voids the entry (it simply stops matching and the builder fails on the dependent opener instead of shipping it).
+SELF_CONTAINED = {
+    "Wengine wanatoa risiti ya mkono yenye nakala.":
+        "Asiyesajiliwa VAT, asiye kwenye orodha ya TRA na mwenye mauzo chini ya TZS 11,000,000 anatoa risiti ya mkono yenye nakala.",
+}
+
+
 def target(B, sid, ask, lead, pick, question=None):
     """The answer. With a lead (Ndiyo./Hapana.) the lead is followed by ONE sentence of the approved statement: the first by default, or sentence `pick` when the first does not answer the yes/no
     (the agricultural-company AMT question: 'Hapana.' + the exemption sentence, never 'Hapana.' + the sentence saying the tax applies)."""
     if lead and pick is not None:
         sents = B.sentences(B.SOURCES[sid]["text"])
-        return lead + " " + sents[pick]
+        sent = SELF_CONTAINED.get(sents[pick], sents[pick])
+        if B.DEPENDENT_OPENER.search(sent):
+            raise ValueError("polar answer would start from a sentence that cannot stand alone: " + sent[:60])
+        return lead + " " + sent
     return B.target_for(sid, ask, lead, question)
 
 

@@ -13,6 +13,7 @@ audit of an older dataset can never clear a newer one. Checks (every one over EV
   A4 statement_rows_pinned        an answer from an approved statement is the pinned text, a sentence-subset of it, or a HEADLINE-PRESERVING variant: it may drop the first sentence only when the question names something only a
                                   later sentence holds, when it is a polar answer (lead + a chosen sentence), or when the headline does not answer the ask (the rule in build_dataset.tailor)
   A5 no_abbreviation_ending       no answer sentence ends in an abbreviation that needs a following number or word ("kwa fomu Na.", "Kif.", "Cap.", "k.m.")
+  A8 no_dependent_opener          no covering answer starts (after Ndiyo./Hapana.) with Wengine/Hiyo/Pia/... : a sentence that cannot stand alone (founder 2026-12-08)
   A7 multipart_uncovered_has_s1  an authored multi-part question whose statement leaves a part uncovered carries the S1 string for it; a nominated-but-unadjudicated one fails
   A6 capture_dates (LISTED, not failed)  an answer carrying a capture date such as "(jedwali la ada la BRELA, 5 Desemba 2026)": the founder decides whether to drop them
 
@@ -112,8 +113,16 @@ def a4(r, B):
     lead, rest = _lead_split(r["answer"])
     rest = re.sub(r"\s*Sina taarifa kuhusu [^.]+\.", "", rest)        # the founder-approved S1 (pinned fixed string) is not a statement sentence; A7 checks it where it is required
     parts = B.sentences(rest)
-    if any(p not in sents for p in parts):
+    import statement_rows as SR
+    allowed = set(sents) | set(SR.SELF_CONTAINED.get(x) for x in sents if x in SR.SELF_CONTAINED)      # a founder-given self-contained form of a dependent sentence is pinned too
+    if any(p not in allowed for p in parts):
         return ["answer sentence not in the pinned statement"]
+    if len(sents) > 1 and not lead:
+        rx0 = B.CUES.get(r.get("ask_type") or "other")
+        kept = _nums(" ".join(parts))
+        for d in (x for x in sents if x not in parts):
+            if rx0 and re.search(rx0, d, re.I) and (_nums(d) - kept) and not kept and not any(B._specific_words(r["question"], sents[0], p) for p in parts):
+                return ["figure sentence dropped (the kept answer has no figure; a dropped sentence that answers the ask has one)"]
     if len(sents) > 1 and sents[0] not in parts and not lead:
         ask = r.get("ask_type") or "other"
         rx = B.CUES.get(ask)
@@ -121,6 +130,16 @@ def a4(r, B):
         if head_answers and not any(B._specific_words(r["question"], sents[0], s) for s in parts):
             return ["headline sentence dropped"]
     return []
+
+
+def a8(r, B=None):
+    """A8 no_dependent_opener (founder, 2026-12-08, q17_07191 'Wengine wanatoa risiti ...'): no covering answer starts (after Ndiyo./Hapana.) from a sentence that cannot stand alone."""
+    if r["kind"] != "answer" or not r.get("covers"):
+        return []
+    import build_dataset as BD
+    lead, rest = _lead_split(r["answer"])
+    rest = re.sub(r"\s*Sina taarifa kuhusu [^.]+\.", "", rest).strip()
+    return ["answer starts from a sentence that depends on an earlier one"] if rest and BD.DEPENDENT_OPENER.search(rest) else []
 
 
 def a5(r, B=None):
@@ -147,7 +166,7 @@ def a7(r, B=None):
     return []
 
 
-CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A7_multipart_uncovered_has_s1", a7)]
+CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A7_multipart_uncovered_has_s1", a7)]
 
 
 def audit(rows, B):
@@ -203,6 +222,7 @@ def plant(B):
         "A2_understand_slots_grounded": und({"numbers_raw": ["12"], "slots": {"employee_count": 12}}),
         "A3_banned_patterns": ans("Kwa kifungu 12 unalipa.", ["x"]),
         "A5_no_abbreviation_ending": ans("Tumia fomu Na.", ["x"]),
+        "A8_no_dependent_opener": ans("Ndiyo. Wengine wanatoa risiti ya mkono yenye nakala.", ["x"]),
         "A7_multipart_uncovered_has_s1": ans("Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5.", ["x"], template="apst:nssf_penalty:9", question="nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?"),
     }
     good = {
@@ -210,6 +230,7 @@ def plant(B):
         "A2_understand_slots_grounded": und({"numbers_raw": ["5"], "slots": {"employee_count": 5}}),
         "A3_banned_patterns": ans("Kodi ni asilimia 18.", ["VAT 18"]),
         "A5_no_abbreviation_ending": ans("Tumia fomu Na. 128 ndani ya siku 30.", ["x"]),
+        "A8_no_dependent_opener": ans("Ndiyo. Asiyesajiliwa VAT anatoa risiti ya mkono yenye nakala.", ["x"]),
         "A7_multipart_uncovered_has_s1": ans("Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5. Sina taarifa kuhusu kulipa kwa awamu.", ["x"], template="apst:nssf_penalty:9", question="nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?"),
     }
     fn = dict(CHECKS)
