@@ -21,6 +21,45 @@ BUILD = os.environ.get("CHIKE_BUILD", "dev")
 QWEN_ID = "Qwen/Qwen3-14B-AWQ"
 VLLM_VERSION = "0.10.1.1"
 
+# SERVING STACK AND ADAPTER (founder, 2026-12-09): the v17 adapter must be servable on EVERY candidate stack behind ONE config value, so the stage-1 decision is a one-word deploy and not engineering.
+#   CORE_SERVING_STACK    awq (default: today's Qwen3-14B-AWQ, awq_marlin) | bnb_nf4 (Qwen3-14B, bitsandbytes NF4: the adapter's training quantisation) | fp8 (Qwen3-14B, online FP8; needs compute capability 8.9: an L4 has it)
+#   CORE_ADAPTER_REVISION a 40-hex commit sha of the PRIVATE adapter repo below. EMPTY (the default) = NO adapter = exactly today's behaviour. A branch name or a short sha is REFUSED: an unpinned adapter
+#                         is a different model every time the repo changes.
+# Both are read HERE, at import, so a typo aborts `modal deploy` (and the pre-flight real build) BEFORE the stop window opens (R16), and are baked into the image env so the container sees the same values.
+ADAPTER_REPO = "prospAprospA007/africa-giants-adapter-v17"
+ADAPTER_RANK = 32
+SERVING_STACKS = {
+    "awq": {"model": "Qwen/Qwen3-14B-AWQ", "quantization": "awq_marlin", "load_format": None, "enforce_eager": False},
+    "bnb_nf4": {"model": "Qwen/Qwen3-14B", "quantization": "bitsandbytes", "load_format": "bitsandbytes", "enforce_eager": True},       # eager as in the stage-1 smoke; revisit if stage 1 shows graphs are safe
+    "fp8": {"model": "Qwen/Qwen3-14B", "quantization": "fp8", "load_format": None, "enforce_eager": False},
+}
+
+
+def serving_config(env):
+    """PURE. The vLLM settings for the chosen stack and the pinned adapter (or none). Raises ValueError on an unknown stack or an unpinned revision."""
+    stack = (env.get("CORE_SERVING_STACK") or "awq").strip().lower()
+    if stack not in SERVING_STACKS:
+        raise ValueError("CORE_SERVING_STACK=%r is not one of %s" % (stack, sorted(SERVING_STACKS)))
+    rev = (env.get("CORE_ADAPTER_REVISION") or "").strip().lower()
+    if rev and not (len(rev) == 40 and all(c in "0123456789abcdef" for c in rev)):
+        raise ValueError("CORE_ADAPTER_REVISION must be a full 40-hex commit sha (or empty for no adapter), got %r" % rev)
+    cfg = dict(SERVING_STACKS[stack], stack=stack, adapter=None)
+    if rev:
+        cfg["adapter"] = {"repo": ADAPTER_REPO, "revision": rev, "rank": ADAPTER_RANK}
+    return cfg
+
+
+def llm_kwargs(cfg, max_len, eager_default=False):
+    """PURE. The keyword arguments for vllm.LLM: guided JSON is untouched (it is a SamplingParams matter); LoRA adds enable_lora / max_lora_rank / max_loras only when an adapter is pinned."""
+    kw = dict(model=cfg["model"], max_model_len=max_len, gpu_memory_utilization=0.92, enforce_eager=bool(eager_default or cfg["enforce_eager"]), dtype="auto", quantization=cfg["quantization"])
+    if cfg.get("load_format"):
+        kw["load_format"] = cfg["load_format"]
+    if cfg["adapter"]:
+        kw.update(enable_lora=True, max_lora_rank=cfg["adapter"]["rank"], max_loras=1)
+    return kw
+
+
+SERVING = serving_config(os.environ)
 app = modal.App(APP_NAME)
 weights = modal.Volume.from_name("chike-core-weights", create_if_missing=True)
 # Operational events (a snapshot restore that fell back). chike-whatsapp's one-minute sweep reads this and raises the existing healthchecks alert; no message text ever goes in it.
@@ -35,7 +74,8 @@ image = (
     .run_commands("ln -sf $(which python3) /usr/local/bin/python && python --version")
     .entrypoint([])
     .env({"HF_HOME": f"{WEIGHTS_DIR}/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1", "CHIKE_BUILD": BUILD,
-          "CHIKE_CORE_FORCE_RESTORE_FAIL": os.environ.get("CHIKE_CORE_FORCE_RESTORE_FAIL", "0")})      # test hook for the fallback proof; "0" in every real deploy
+          "CHIKE_CORE_FORCE_RESTORE_FAIL": os.environ.get("CHIKE_CORE_FORCE_RESTORE_FAIL", "0"),
+          "CORE_SERVING_STACK": SERVING["stack"], "CORE_ADAPTER_REVISION": (SERVING["adapter"] or {}).get("revision", "")})      # test hook for the fallback proof; "0" in every real deploy
 )
 secrets = [modal.Secret.from_name("huggingface-secret")]
 
@@ -53,9 +93,19 @@ class _Core:
             os.environ["VLLM_CACHE_ROOT"] = f"{WEIGHTS_DIR}/vllm-cache"
         from vllm import LLM
         t0 = time.time()
-        kw = dict(model=self.MODEL_ID, max_model_len=self.MAX_LEN, gpu_memory_utilization=0.92, enforce_eager=self.EAGER, dtype="auto")
-        if self.QUANT:
-            kw["quantization"] = self.QUANT
+        cfg = serving_config(os.environ)                     # the container re-reads the same baked values: a mismatch with the deploy-time SERVING would be a bug, so it is asserted
+        assert cfg == SERVING, "the container's serving config differs from the one validated at deploy"
+        self.serving = cfg
+        self.MODEL_ID, self.QUANT = cfg["model"], cfg["quantization"]          # the served label follows the stack (the class constants are today's default)
+        self.lora, self.adapter_sha256 = None, None
+        if cfg["adapter"]:
+            from huggingface_hub import snapshot_download
+            from vllm.lora.request import LoRARequest
+            a_dir = snapshot_download(cfg["adapter"]["repo"], revision=cfg["adapter"]["revision"], token=os.environ.get("HF_TOKEN"), cache_dir=f"{WEIGHTS_DIR}/adapters")      # cached on the Volume: a no-op when prefetched
+            import hashlib
+            self.adapter_sha256 = hashlib.sha256(open(os.path.join(a_dir, "adapter_model.safetensors"), "rb").read()).hexdigest()
+            self.lora = LoRARequest("v17", 1, a_dir)
+        kw = llm_kwargs(cfg, self.MAX_LEN, self.EAGER)
         if self.SLEEP:
             kw["enable_sleep_mode"] = True
         self.llm = LLM(**kw)
@@ -88,11 +138,11 @@ class _Core:
     def _gen(self, messages, json_schema=None, max_tokens=512, temperature=0.0):
         sp = self._sp(json_schema, max_tokens, temperature)
         t0 = time.time()
-        out = self.llm.chat(messages, sp, use_tqdm=False, chat_template_kwargs={"enable_thinking": False})[0]
+        out = self.llm.chat(messages, sp, use_tqdm=False, lora_request=self.lora, chat_template_kwargs={"enable_thinking": False})[0]
         dt = time.time() - t0
         o = out.outputs[0]
         return {"text": o.text, "finish": o.finish_reason, "latency_s": round(dt, 3),
-                "usage": {"prompt": len(out.prompt_token_ids), "completion": len(o.token_ids)}, "model": self.MODEL_ID,
+                "usage": {"prompt": len(out.prompt_token_ids), "completion": len(o.token_ids)}, "model": self.serving["model"],
                 "build": os.environ.get("CHIKE_BUILD")}      # which code answered (founder, 2026-12-04): stamped on every result, kept on the stored row
 
     @modal.method()
@@ -100,7 +150,7 @@ class _Core:
         """Continuous batching over many independent requests (evaluation harnesses). jobs: [{messages, json_schema, max_tokens}]. latency_s is the WHOLE batch's wall time, not a per-request latency."""
         t0 = time.time()
         sps = [self._sp(j.get("json_schema"), j.get("max_tokens", 512)) for j in jobs]
-        outs = self.llm.chat([j["messages"] for j in jobs], sps, use_tqdm=False, chat_template_kwargs={"enable_thinking": False})
+        outs = self.llm.chat([j["messages"] for j in jobs], sps, use_tqdm=False, lora_request=self.lora, chat_template_kwargs={"enable_thinking": False})
         dt = round(time.time() - t0, 3)
         return [{"text": o.outputs[0].text, "finish": o.outputs[0].finish_reason, "latency_s": dt, "batch": len(jobs),
                  "usage": {"prompt": len(o.prompt_token_ids), "completion": len(o.outputs[0].token_ids)}, "model": self.MODEL_ID} for o in outs]
@@ -117,7 +167,8 @@ class _Core:
     @modal.method()
     def health(self):
         import vllm, transformers
-        return {"transformers": transformers.__version__, "image": VLLM_IMAGE, "app": APP_NAME, "build": os.environ.get("CHIKE_BUILD"), "model": self.MODEL_ID, "quant": self.QUANT or "none",
+        return {"transformers": transformers.__version__, "image": VLLM_IMAGE, "app": APP_NAME, "build": os.environ.get("CHIKE_BUILD"), "model": self.serving["model"], "quant": self.serving["quantization"] or "none", "stack": self.serving["stack"],
+                "adapter": self.serving["adapter"], "adapter_loaded": self.lora is not None, "adapter_sha256": self.adapter_sha256,
                 "vllm": vllm.__version__, "gpu": self.gpu, "vram_total_gb": self.vram_gb, "load_s": self.load_s, "wake_s": getattr(self, "wake_s", None), "eager": self.EAGER, "compile_cache": self.COMPILE_CACHE,
                 "restore": getattr(self, "restore", "cold_load"), "fallback_reason": getattr(self, "fallback_reason", None)}
 
@@ -160,6 +211,19 @@ def download(model_id: str):
     p = snapshot_download(model_id, token=os.environ.get("HF_TOKEN"))
     weights.commit()
     return {"model": model_id, "path": p, "seconds": round(time.time() - t0, 1)}
+
+
+@app.function(image=image, volumes={WEIGHTS_DIR: weights}, secrets=secrets, timeout=1800)
+def download_adapter():
+    """Prefetch the PINNED adapter into the Volume (no GPU) so the first cold start after a deploy does not pay the download. Needs CORE_ADAPTER_REVISION set at deploy. Metadata only is returned, never a token."""
+    cfg = serving_config(os.environ)
+    if not cfg["adapter"]:
+        return {"adapter": None, "note": "CORE_ADAPTER_REVISION is empty: no adapter is configured"}
+    from huggingface_hub import snapshot_download
+    t0 = time.time()
+    p = snapshot_download(cfg["adapter"]["repo"], revision=cfg["adapter"]["revision"], token=os.environ.get("HF_TOKEN"), cache_dir=f"{WEIGHTS_DIR}/adapters")
+    weights.commit()
+    return {"adapter": cfg["adapter"], "path": p, "files": sorted(os.listdir(p)), "seconds": round(time.time() - t0, 1)}
 
 
 web_image = modal.Image.debian_slim(python_version="3.11").pip_install("fastapi[standard]")  # web tier only; no model here
