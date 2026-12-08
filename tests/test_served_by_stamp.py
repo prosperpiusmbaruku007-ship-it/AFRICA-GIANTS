@@ -62,7 +62,7 @@ def test_a_core_that_predates_the_stamp_reads_as_none_not_as_a_crash():
 
 
 def test_run_v2_returns_both_builds_and_never_drops_them():
-    m = re.search(r'out\["served_by"\] = \{"inference": os\.environ\.get\("CHIKE_BUILD", "dev"\), "core": core_client\.last_build\}', INF)
+    m = re.search(r'out\["served_by"\] = \{"inference": os\.environ\.get\("CHIKE_BUILD", "dev"\), "core": core_client\.last_build, "core_adapter": core_client\.last_adapter\}', INF)
     assert m, "run_v2 stamps served_by from its own build and the core client's last_build"
     assert "core=core_client" in INF, "the stamped client is the one the pipeline used"
 
