@@ -82,8 +82,9 @@ def test_with_the_flag_on_the_production_builders_return_the_adapter_messages_an
     assert F.schema() is F.SCHEMA_V2                                      # the adapter names the v2 fields: it implies the v2 schema
 
 
-def test_no_deploy_file_sets_the_adapter_prompt_flag_yet():
-    """HARD DEPENDENCY: short prompts go live only together with the v17 adapter. Until that deploy, nothing may set the flag."""
+def test_no_deploy_file_sets_the_adapter_prompt_flag_unless_it_is_read_from_the_deploying_shell_and_off_by_default():
+    """HARD DEPENDENCY: short prompts go live only together with the v17 adapter. A deploy file may carry the flag ONLY as `os.environ.get(<name>, '')` normalised to '1'/'0' (default OFF, set by the deploying shell in the
+    post-training window); any other mention, in any file, still fails. The runtime half is chike.core_v2.client.check_adapter_dependency (tests/test_qwen_writer.py)."""
     from chike.core_v2 import frame as F
     hits = []
     for root in ("chike-core", "chike-inference", "chike-whatsapp", "chike"):
@@ -91,6 +92,10 @@ def test_no_deploy_file_sets_the_adapter_prompt_flag_yet():
             rel = os.path.relpath(p, REPO).replace(os.sep, "/")
             if rel in ("chike/core_v2/frame.py", "chike/core_v2/phrase.py"):
                 continue
-            if F.ADAPTER_PROMPTS_ENV in io.open(p, encoding="utf-8", errors="ignore").read():
+            if F.ADAPTER_PROMPTS_ENV in io.open(p, encoding="utf-8", errors="ignore").read() and rel != "chike-inference/modal_app.py":
                 hits.append(rel)
     assert not hits, hits
+    src = io.open(os.path.join(REPO, "chike-inference", "modal_app.py"), encoding="utf-8").read()
+    line = [l for l in src.splitlines() if "'CORE_V2_ADAPTER_PROMPTS':" in l]
+    assert len(line) == 1 and "os.environ.get('CORE_V2_ADAPTER_PROMPTS', '')" in line[0] and "else '0'" in line[0], line
+    assert "'CORE_V2_ADAPTER_PROMPTS': '1'" not in src.replace(" ", "") .replace("'CORE_V2_ADAPTER_PROMPTS':'1'if", "")           # never a literal on

@@ -86,6 +86,10 @@ image = (
     # deploy builds", because the stop is instant and irreversible while the deploy is not.
     .env({'CHIKE_BUILD': BUILD})
     .env({'CHIKE_CORE_APP': os.environ.get('CHIKE_CORE_APP', 'chike-core'), 'CORE_V2_PHRASE': os.environ.get('CORE_V2_PHRASE', '0')})   # v2: which core app to call, phrase step on/off (both before every add_local_*)
+    # THE SHORT PROMPTS (founder, 2026-12-09): baked at DEPLOY time from the deploying shell, OFF unless explicitly on, so the post-training window sets them with the same command that deploys the adapter (no code change in
+    # the window). They go on TOGETHER with the v17 adapter on chike-core, never alone: chike.core_v2.client refuses any call where the two disagree (-> fallback_v1, the 8B answers). Deploying without them is the rollback.
+    .env({'CORE_V2_ADAPTER_PROMPTS': '1' if os.environ.get('CORE_V2_ADAPTER_PROMPTS', '').strip().lower() in ('1', 'true', 'yes', 'on') else '0',
+          'CORE_V2_FRAME_V2': '1' if os.environ.get('CORE_V2_FRAME_V2', '').strip().lower() in ('1', 'true', 'yes', 'on') else '0'})
     .add_local_file(os.path.join(_HERE, 'rag_embeddings.npy'),   '/root/assets/rag_embeddings.npy')
     .add_local_file(os.path.join(_HERE, 'rag_facts_text.json'),  '/root/assets/rag_facts_text.json')
     .add_local_file(os.path.join(_HERE, '..', 'kaggle', 'chike_config.json'), '/root/assets/chike_config.json')
