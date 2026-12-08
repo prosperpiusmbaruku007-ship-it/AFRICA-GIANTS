@@ -17,7 +17,7 @@ The same stack is loaded on BOTH GPUs (data-parallel: GPU0 takes the first share
 | `gate400_answers` | `eval_gate400.py`: 400 questions through `run_v2` (phrase + covers + cards); replies stored | the 400 gate questions | `gate_production_0e11c3d.json` (judge bracket) |
 
 **Not done in the notebook, by design.** (1) The R12b headline is the JUDGE bracket; the judge needs an API key that is not in the notebook, so `gate400_*.json` is scored OFF Kaggle by the existing judge tooling and the notebook's regex figure is continuity only. (2) `covers_on_fact_rows_2026_12_04.py` needs the deployed handler; the covers gate is measured by `valid_split` and by the `covers` arm of both hold-outs. (3) The v1 fact path (`ChikeModel.run`, the v15 prompt) is out of distribution for this adapter: v1 numbers inside any harness are not a result for v17.
-**Sealed sets:** read only. The five hold-out conversations used in stage 1 were read to choose a stack, so they are no longer unseen for that purpose; stage 2 scores the full hold-out once under its label and reports that.
+**Sealed sets:** read only. The founder's hold-out was NOT used in stage 1 (disjoint, tested); stage 2 opens it once under its label.
 
 ## GPU hours, per candidate stack (estimates; nothing measured on this path)
 Assumptions: NF4 + transformers 9 tokens/s single and about 45 tokens/s at batch 6; vLLM AWQ 25 tokens/s single and about 250 aggregate; vLLM bitsandbytes about half the AWQ speed; 140-150 output tokens per call; 464 + 450 conversation calls, 400 routing calls, about 80 `oos` calls, 246 hold-out calls and 800 `gate400_answers` calls (two per question).

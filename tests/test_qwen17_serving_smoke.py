@@ -95,3 +95,29 @@ def test_fp8_is_recorded_untested_and_a_setup_that_cannot_run_writes_its_reason(
     assert r["ran"] is False and r["untested"] and "8.9" in r["reason"] and r["estimate"]["fit"]["fits"]
     r2 = _worker("vllm_awq")                                                            # no vLLM / no GPU on this machine: a finding with the exact reason, not a crash
     assert r2["ran"] is False and r2["reason"]
+
+
+def _L(path):
+    return [json.loads(l) for l in open(os.path.join(REPO, path), encoding="utf-8") if l.strip()]
+
+
+def test_the_stage_1_set_and_the_founder_holdout_are_disjoint_by_id_and_by_text():
+    items = SS.select(_rows())
+    ho = _L("eval/conversation/holdout_founder/holdout_v1.jsonl") + _L("eval/conversation/holdout_founder/holdout_v2.jsonl")
+    ho_ids, ho_text = {c["id"] for c in ho}, {SS._norm(t["u"]) for c in ho for t in c["turns"]}
+    assert len(ho_text) > 40, "the hold-out text set must be populated or the disjointness check is vacuous (R20)"
+    convs = [i for i in items if i["type"] == "conversation"]
+    assert len(convs) == 11 and SS.strata_counts(items)["multi_turn_b"] == 5 and "holdout" not in SS.strata_counts(items)
+    for i in convs:
+        assert i["conv"]["id"] not in ho_ids
+        assert not ({SS._norm(t["u"]) for t in i["conv"]["turns"]} & ho_text), i["item"]
+    for i in items:                                                                    # nothing else in the set may be a hold-out message either (gate questions, frame and answer rows)
+        txt = {SS._norm(i["question"])} if i["type"] == "gate" else {SS._norm(i["row"].get("question", ""))} if i["type"] != "conversation" else set()
+        assert not (txt & ho_text), i["item"]
+    assert "holdout_run" not in open(os.path.join(REPO, "scripts", "qwen17", "serving_smoke_set.py"), encoding="utf-8").read().split('"""', 2)[2].replace("holdout_texts", "")
+
+
+def test_the_disjointness_check_is_not_inert_a_planted_holdout_conversation_is_caught():
+    ho_text = SS.holdout_texts()
+    planted = {"id": "X", "turns": [{"u": next(iter(ho_text))}]}
+    assert SS._touches(planted, ho_text) and not SS._touches({"id": "Y", "turns": [{"u": "swali jipya kabisa lisilo kwenye seti"}]}, ho_text)
