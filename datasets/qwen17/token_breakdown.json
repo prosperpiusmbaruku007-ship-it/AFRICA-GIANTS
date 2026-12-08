@@ -16,9 +16,9 @@
   "facts_or_history": 185.6,
   "question": 25.7,
   "user_wrapper": 0.0,
-  "reply": 70.9,
+  "reply": 71.7,
   "user_total": 237.6,
-  "total": 432.5,
+  "total": 433.3,
   "overhead_and_wrapper": 19.0,
   "rows": 6172,
   "distinct_system_prompts": 1
@@ -28,11 +28,11 @@
   "facts_or_history": 94.7,
   "question": 20.8,
   "user_wrapper": 0.0,
-  "reply": 116.1,
+  "reply": 116.4,
   "user_total": 143.8,
-  "total": 507.3,
+  "total": 507.6,
   "overhead_and_wrapper": 19.0,
   "rows": 13454
  },
- "_total_tokens": 6825057
+ "_total_tokens": 6829674
 }

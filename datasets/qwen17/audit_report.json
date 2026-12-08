@@ -25,6 +25,10 @@
    "failures": 0,
    "examples": []
   },
+  "A9_lead_consistent": {
+   "failures": 0,
+   "examples": []
+  },
   "A7_multipart_uncovered_has_s1": {
    "failures": 0,
    "examples": []
@@ -721,6 +725,6 @@
    "answer": "GN 487A ilianza kutumika tarehe 28 Julai 2025. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa a"
   }
  ],
- "dataset_sha256": "dd6c69300edb87ed7a883ab4a554980ab84333106469459f87c7df0cfb9e6c52",
+ "dataset_sha256": "5c5df31c002a41cbc70d5af914a82c1450991ccdefaafb771594c7919d51cc0a",
  "capture_date_rows": 172
 }
