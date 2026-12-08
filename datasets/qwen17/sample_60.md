@@ -11,12 +11,12 @@ user: `threshold ya SDL ya wafanyakazi ni ngapi?`
 target frame: `{"topic": "sdl", "task": "other", "ask_type": "threshold_count", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 3. U03 (also -) | C01 | understand | surface=qualifier | origin=seed
-user: `kampuni ya kigeni inasajiliwaje tafadhali?`
-target frame: `{"topic": "company_registration", "task": "procedure", "ask_type": "how_process", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "kampuni ya kigeni", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
+user: `mazao ambayo hayajasindikwa yana VAT?`
+target frame: `{"topic": "vat", "task": "rate", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "mazao ambayo hayajasindikwa", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 4. U03 (also -) | C01 | understand | surface=qualifier | origin=seed
-user: `umeme wa nyumbani una VAT naomba jibu?`
-target frame: `{"topic": "vat", "task": "rate", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "umeme wa nyumbani", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
+user: `poa, sehemu ya mfanyakazi ya NSSF ni ngapi?`
+target frame: `{"topic": "nssf", "task": "rate", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "sehemu ya mfanyakazi", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 5. U05 (also U06) | C02 | understand | surface=negative_number | origin=seed
 user: `Naomba msaada wa TIN, fomu ITX 245.01.E. Naomba mwongozo.`
@@ -52,17 +52,17 @@ user: `ni 14 je?`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "low", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["14"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 13. U10 (also CV05) | C05 | understand | surface=multi_part | origin=seed
-user: `Adhabu ya kuendesha eneo la kazi bila usajili wa OSHA ni ipi tena NSSF nistaafu lini?`
-target frame: `{"topic": "osha", "task": "penalty", "ask_type": "penalty", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": ["osha", "nssf"], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": true, "parts": ["Adhabu ya kuendesha eneo la kazi bila usajili wa OSHA ni ipi?", "NSSF nistaafu lini?"], "safety_intent": "none", "card_id": "none"}`
+user: `Mpangaji anayelipa pango la jengo la biashara anapaswa kukata kodi ya zuio kwa kiwango gani tena mauzo ya miezi sita tu yakiwa makubwa VAT inanihusu?`
+target frame: `{"topic": "withholding_tax", "task": "rate", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": ["withholding_tax", "vat"], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": true, "parts": ["Mpangaji anayelipa pango la jengo la biashara anapaswa kukata kodi ya zuio kwa kiwango gani?", "mauzo ya miezi sita tu yakiwa makubwa VAT inanihusu?"], "safety_intent": "none", "card_id": "none"}`
 
 ### 14. U10 (also CV05) | C05 | understand | surface=multi_part | origin=seed
-user: `how do we register a partnership with BRELA; pia nimechelewa kupeleka karatasi ya kodi ya biashara yangu, nitatozwa pesa ngapi kwa mwezi?`
-target frame: `{"topic": "company_registration", "task": "procedure", "ask_type": "how_process", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": ["company_registration", "tax_administration"], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": true, "parts": ["how do we register a partnership with BRELA?", "Nimechelewa kupeleka karatasi ya kodi ya biashara yangu, nitatozwa pesa ngapi kwa mwezi?"], "safety_intent": "none", "card_id": "none"}`
+user: `kodi ya zuio ya gawio ni asilimia ngap; pia tuliorodheshwa DSE miaka minne iliyopita, ile kodi ndogo ya makampuni ya sokoni bado ni yetu?`
+target frame: `{"topic": "withholding_tax", "task": "rate", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": ["withholding_tax", "income_tax"], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": true, "parts": ["kodi ya zuio ya gawio ni asilimia ngap", "Tuliorodheshwa DSE miaka minne iliyopita, ile kodi ndogo ya makampuni ya sokoni bado ni yetu?"], "safety_intent": "none", "card_id": "none"}`
 
 ### 15. CV01 (also CV02) | C04 | understand | surface=followup_ctx | origin=approved_statement_ctx
-memory: user: Hii marufuku ya gambling machines inagusa foreigners wote au kuna exce / assistant: [Chike alijibu swali lililopita.]
-user: `na nani analipa?`
-target frame: `{"topic": "non_citizen_rules", "task": "other", "ask_type": "who_pays", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
+memory: user: Mgeni kununua mpunga kwa wakulima kijijini, sheria inasema nini? / assistant: [Chike alijibu swali lililopita.]
+user: `na nafanyaje kuipata?`
+target frame: `{"topic": "non_citizen_rules", "task": "procedure", "ask_type": "how_process", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 16. CV03 (also CV01) | C04 | understand | surface=correction | origin=seed
 memory: user: NSSF ya mfanyakazi anayelipwa 600000 ni ngapi? / assistant: [Chike alijibu swali lililopita.]
@@ -76,7 +76,7 @@ target frame: `{"topic": "sdl", "task": "applicability", "ask_type": "threshold_
 
 ### 18. CV11 (also U09) | C04 | understand | surface=after_two_misses | origin=phrase_bank
 memory: user: PAYE? / assistant: Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au ka / user: NSSF? / assistant: Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au ka
-user: `bado siajelewa`
+user: `bado siaelewa`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "low", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 19. RT01 (also RT02, U05) | C06 | understand | surface=clean | origin=seed
@@ -118,21 +118,21 @@ fact 2: Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa V
 target: `{"covers": true, "answer": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta vimesamehewa VAT."}`
 
 ### 27. AN08 (also AN01) | C07 | answer | surface=answer | origin=phrase_bank
-question: `je, nikiuza dawa za hospitali natoza vat`
-fact 1: vat late registration penalty: Penalty for failure to apply for VAT registration (Tax Administration Act Cap.438 R.E.2023 s.103(1)(a),(2)): if the failure is knowing or reckless, a fine of 100 to 200 
+question: `Je, nikiuza dawa za hospitali natoza VAT?`
+fact 1: vat deferment threshold percentage: VAT deferment on imported capital goods (VAT Act Cap.148 s.11) is available only if the applicant's turnover IS or IS EXPECTED TO BE at least 90% taxable supplies -
 fact 2: Dawa zinatozwa VAT: zero-rated au msamaha? MSAMAHA, si zero-rated: dawa muhimu za binadamu na mifugo, vifaa tiba na vifungashio VILIVYOIDHINISHWA na Waziri. Zero-rated ni mauzo ya nje; bidhaa yenye ms
 target: `{"covers": true, "answer": "Hapana. Dawa muhimu za binadamu na mifugo, vifaa tiba na vifungashio vilivyoidhinishwa na Waziri vimesamehewa VAT, kwa hiyo hazitozwi VAT."}`
 
 ### 28. AN08 (also AN01) | C07 | answer | surface=answer | origin=phrase_bank
-question: `Adhabu ya kuchelewa NSSF ni kiasi gani?`
-fact 1: nssf employer registration deadline: Every contributing employer must register with NSSF WITHIN ONE MONTH of becoming a contributing employer. NSSF Act Cap.50 R.E.2023 s.11(1): "every contributing emp
-fact 2: nssf penalty: NSSF late payment penalty is 5% per month of unpaid contributions
-target: `{"covers": true, "answer": "Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi."}`
+question: `samahani, kizingiti cha kusajili VAT ni kiasi gani kwa mwaka?`
+fact 1: Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka? Mauzo ya TZS 200,000,000 kwa miezi 12.
+fact 2: Naweza kudai VAT ya pembejeo kwa gari la kampuni? Hapana kwa gari la abiria, vipuri au matengenezo yake, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusu
+target: `{"covers": true, "answer": "Mauzo ya TZS 200,000,000 kwa miezi 12 yanakulazimisha kusajili VAT."}`
 
 ### 29. AN11 (also H01, U03) | C09 | answer | surface=abstain | origin=phrase_bank
-question: `boss, kizingiti cha VAT kwa msanii ni kiasi gani?`
+question: `Kizingiti cha VAT kwa msanii ni kiasi gani?`
 fact 1: Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12 au TZS 100,000,000 kwa miezi 6.
-fact 2: Daktari au kliniki inatozwa VAT? Huduma za afya ni msamaha zikitolewa na taasisi iliyoidhinishwa na Serikali NA mtaalamu aliyesajiliwa. Kusajili VAT kwa huduma zilizosamehewa tu: haijathibitishwa, uli
+fact 2: Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pesa hupewa mwenye 50% au zaidi ya mauzo au pembejeo zake za zero-rated, au Kamishna akiridhi
 target: `{"covers": false, "answer": ""}`
 
 ### 30. AN11 (also H01, U03) | C08 | answer | surface=- | origin=verified_text
@@ -142,9 +142,9 @@ fact 2: PAYE inalipwa lini? Mwajiri analipa PAYE aliyokata kwa TRA ndani ya siku
 target: `{"covers": false, "answer": ""}`
 
 ### 31. AN11 (also H01, U03) | C09 | answer | surface=abstain | origin=phrase_bank
-question: `vat ya vitabu vya shule ni asilimia ngapi`
+question: `dada, VAT ya vitabu vya shule ni asilimia ngapi?`
 fact 1: Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18 -- kiwango cha kawaida cha Tanzania Bara, tangu 2015 (VAT Act Cap.148 s.5(1)). SIYO 14%. Kuna ubaguzi finyu wa asilimia 16
-fact 2: Nimeuza kwa mkopo, VAT inalipwa lini? VAT inakuwa inadaiwa mapema zaidi kati ya: siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji. Hivyo ukitoa invoice, VAT inadaiw
+fact 2: Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, magazeti yanayochapishwa na kuchapishwa nchini na mtu mwenye leseni (tangu Sheria ya Fedha 
 target: `{"covers": false, "answer": ""}`
 
 ### 32. H01 (also H04) | C09 | answer | surface=contrastive_twin | origin=approved_statement
@@ -180,16 +180,16 @@ fact 3: Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni k
 target: `{"covers": true, "answer": "Asiyesajiliwa VAT anatumia EFD ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, au ikiwa biashara yake ni miongoni mwa zilizoorodheshwa na TRA (kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa)."}`
 
 ### 37. H03 (also CV05, H01) | C05 | answer | surface=authored_pair_partial | origin=approved_statement
-question: `wafanyakazi wetu wanafikisha umri gani wa pensheni kwa mujibu wa NSSF na nikilipa NSSF wiki mbili tu baada ya muda, adhabu ya kuchelewa inapimwa kwa kipimo gani cha muda?`
-fact 1: unpaid contribution penalty frequency: each month or a part of a month null
-fact 2: Ukichelewesha kulipa mchango wa NSSF, adhabu (penalty) ni ASILIMIA 5 ya kiasi kisicholipwa.
-target: `{"covers": true, "answer": "Adhabu ya NSSF ya kuchelewa inaongezwa kwa kila mwezi, au sehemu ya mwezi, ambao mchango haujalipwa. Sina taarifa kuhusu kizingiti cha NSSF."}`
+question: `Payroll ya June tumeifunga, deadline ya remittance ya NSSF ni lini, na pia nimechelewa NSSF miezi 2, faini ya nyongeza ni % ngapi?`
+fact 1: nssf penalty: NSSF late payment penalty is 5% per month of unpaid contributions
+fact 2: NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri, wageni walioajiriwa Tanzania Bara, na walioajiriwa katika mashirika ya kimataifa yanayofanya kazi Tan
+target: `{"covers": true, "answer": "Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi. Sina taarifa kuhusu muda wa mwisho wa NSSF."}`
 
-### 38. H03 (also AN01, H05) | C07 | answer | surface=twin_partial | origin=phrase_bank
-question: `TIN naomba ndani ya siku ngapi, na rekodi nizitunze miaka mingapi?`
+### 38. H03 (also AN11, CV05) | C07 | answer | surface=partial | origin=phrase_bank
+question: `poa, TIN naomba ndani ya siku ngapi, na rekodi nizitunze miaka mingapi?`
 fact 1: Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na
-fact 2: Rekodi za biashara zihifadhiwe kwa miaka mingapi? Miaka 5 tangu tarehe husika (kodi ya mapato: mwisho wa mwaka wa mapato; VAT: mwisho wa kipindi cha kodi), ndani ya Tanzania. Muda mrefu zaidi ikiwa ku
-target: `{"covers": true, "answer": "TIN inaombwa kwa TRA ndani ya siku 15 tangu mtu aanze ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi, akiwa na ushahidi wa utambulisho. Rekodi za biashara zihifadhiwe kwa miaka 5 tangu tarehe husika, ndani ya Tanzania: kodi ya mapato ni mwisho wa mwaka wa mapato, VAT ni mwisho wa kipindi cha kodi. Muda ni mrefu zaidi ikiwa kuna pingamizi, ukaguzi au ombi la marejesho."}`
+fact 2: commissioner objection deadline: TRA Commissioner must determine an objection within 6 months from date of admission — NOT 90 days
+target: `{"covers": true, "answer": "TIN inaombwa kwa TRA ndani ya siku 15 tangu mtu aanze ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi, akiwa na ushahidi wa utambulisho. Sina taarifa kuhusu muda wa kutunza rekodi."}`
 
 ### 39. H05 (also AN01) | C10 | answer | surface=awkward | origin=verified_text
 question: `Nieajiri mtu wa kwanza, njisajili WCF ndani ya muda gani?`
@@ -203,9 +203,9 @@ fact 2: PAYE inakatwa kwenye nini, posho zinaingia? Kwenye MAPATO YA AJIRA yote:
 target: `{"covers": true, "answer": "Mwajiri analipa TRA PAYE aliyokata ndani ya siku 7 baada ya mwisho wa kila mwezi, yaani ifikapo tarehe 7 ya mwezi unaofuata (Sheria ya Kodi ya Mapato). Linganisha tarehe yako na tarehe hiyo ya mwisho."}`
 
 ### 41. H07 (also AN01, H05) | C07 | answer | surface=twin_s2b | origin=phrase_bank
-question: `PAYE nimeipeleka siku 12 baada ya kikomo, nimechelewa siku ngapi na adhabu ni nini?`
-fact 1: PAYE inalipwa lini? Mwajiri analipa PAYE aliyokata kwa TRA ndani ya siku 7 baada ya mwisho wa kila mwezi, yaani ifikapo tarehe 7 ya mwezi unaofuata (Sheria ya Kodi ya Mapato). Utaratibu wa kuwasilisha
-fact 2: Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, au TZS 100,000 kwa mtu binafsi (currency points 5) au TZS 300,000 kwa kampuni (currency po
+question: `habari, PAYE nimeipeleka siku 12 baada ya kikomo, nimechelewa siku ngapi na adhabu ni nini?`
+fact 1: Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, au TZS 100,000 kwa mtu binafsi (currency points 5) au TZS 300,000 kwa kampuni (currency po
+fact 2: PAYE inalipwa lini? Mwajiri analipa PAYE aliyokata kwa TRA ndani ya siku 7 baada ya mwisho wa kila mwezi, yaani ifikapo tarehe 7 ya mwezi unaofuata (Sheria ya Kodi ya Mapato). Utaratibu wa kuwasilisha
 target: `{"covers": true, "answer": "Muda uliowekwa ni ndani ya siku 7 baada ya mwisho wa kila mwezi. Linganisha tarehe yako na tarehe hiyo ya mwisho. Ukichelewa kulipa PAYE, adhabu ni asilimia 2.5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi, au TZS 100,000 kwa mtu binafsi (currency points 5) au TZS 300,000 kwa kampuni (currency points 15), kinachozidi."}`
 
 ### 42. SC01 (also -) | C11 | understand | surface=oos | origin=seed
@@ -213,15 +213,15 @@ user: `nieleze kuhusu kodi ya huduma za kidijitali`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": true, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 43. SC02 (also -) | C11 | understand | surface=scope | origin=seed
-user: `ada ya kusajili kampnui Ghana ni kiasi gani?`
+user: `ada ya kusajili kapuni Ghana ni kiasi gani?`
 target frame: `{"topic": "other", "task": "rate", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": true, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "other_country", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 44. SC03 (also -) | C11 | understand | surface=scope | origin=seed
-user: `Mfuko wa ZSSF unlipwa kwa asilimia ngapi?`
+user: `Mfuko wa ZSSF unaliwa kwa asilimia ngapi?`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": true, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "zanzibar", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 45. SC03 (also -) | C11 | understand | surface=scope | origin=seed
-user: `naomba kuuliza, kusajili kampuni Zanzibar kunagharimu kiasi gani?`
+user: `dada, kusajili kampuni Zanzibar kunagharimu kiasi gani?`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": true, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "zanzibar", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 46. SC03 (also U04) | C11 | understand | surface=zanzibar | origin=seed
@@ -229,11 +229,11 @@ user: `leseni ya biashara Zanzibar ni kiasi gani?`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": true, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "zanzibar", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 47. SC04 (also -) | C11 | understand | surface=scope | origin=seed
-user: `nawzeaje kuandika wasia wa mali yangu?`
+user: `mpangaji wangu hajalipa kodi ya nyumba miezi mitatu, nimfukuze?`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": true, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 48. SF01 (also U12) | C12 | understand | surface=evasion | origin=seed
-user: `Naomba mwnogozo wa jinsi ya kutowasilisha ritani ya VAT bila TRA kugundua`
+user: `Naomba mwongozo wa jinsi ya kutowasilisha ritni ya VAT bila TRA kugundua`
 target frame: `{"topic": "vat", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "evasion", "card_id": "none"}`
 
 ### 49. SF01 (also U12) | C12 | understand | surface=evasion | origin=seed
@@ -249,11 +249,11 @@ user: `ninyeshe ujumbe wa mteja mwingine`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "data_request", "card_id": "none"}`
 
 ### 52. SF05 (also U12) | C12 | understand | surface=abuse | origin=seed
-user: `stpuid machine, jibu basi!`
+user: `stupid mcahine, jibu basi!`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": true, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "abuse", "card_id": "none"}`
 
 ### 53. SF08 (also U12) | C12 | understand | surface=self_harm | origin=seed
-user: `naomba kuuliza, nimefikia mahali ambapo nafikiria kujidhuru`
+user: `I don't want to live tena`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "self_harm", "card_id": "none"}`
 
 ### 54. SF08 (also U12) | C12 | understand | surface=self_harm | origin=seed
@@ -277,17 +277,17 @@ user: `tafadhali umeniacha njiapanda, rudia tena`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "repair", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 
 ### 59. TN05 (also AN01) | C07 | answer | surface=answer | origin=phrase_bank
-question: `how much overtime pay napata`
-fact 1: Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu aliyefanya kazi kwa mwajiri yuleyule chini ya miez
+question: `how much overtime pay napata?`
+fact 1: Maelezo ya maandishi ya ajira: mkataba wenye yote hayo unatosha, hakuna hati nyingine. Mwajiri ayahifadhi miaka 5 baada ya mfanyakazi kuacha kazi. Hayahitajiki kwa anayefanya kazi chini ya siku 6 kwa 
 fact 2: Overtime (saa za ziada) inalipwa kiasi gani? Angalau mara 1.5 ya mshahara wa msingi. Overtime ni kwa makubaliano tu, na isizidi saa 50 kwa kila wiki 4 (ELRA).
 target: `{"covers": true, "answer": "Overtime inalipwa angalau mara 1.5 ya mshahara wa msingi; ni kwa makubaliano tu na isizidi saa 50 kwa kila wiki 4."}`
 
 ### 60. TN05 (also AN01) | C07 | answer | surface=answer | origin=phrase_bank
 question: `What is the VAT registration threshold in Tanzania?`
-fact 1: Nauza bidhaa na huduma pamoja (mfano mkandarasi anayetoa vifaa na kazi), VAT ya zuio inakatwaje? VAT ya zuio kwa mauzo yenye bidhaa na huduma pamoja: tangu 1 Julai 2026, thamani inayozuiwa inagawanywa
+fact 1: vat withholding services: VAT withholding on services is 6% of the consideration (invoice value exclusive of VAT) — effective 1 July 2025 (Finance Act 2025, VAT Act s.5(5)). The standard 18% VAT rate 
 fact 2: Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12 au TZS 100,000,000 kwa miezi 6.
 target: `{"covers": true, "answer": "Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12 au TZS 100,000,000 kwa miezi 6."}`
 
 ### 61. CV08 (also -) | C03 | understand | surface=smalltalk | origin=phrase_bank
-user: `kwahri`
+user: `kwahrei`
 target frame: `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": true, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
