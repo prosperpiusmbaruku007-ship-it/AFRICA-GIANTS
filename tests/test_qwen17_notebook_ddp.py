@@ -322,7 +322,7 @@ def test_the_smoke_flow_prints_the_phase_a_report_before_phase_b_and_resumes_onl
     i_train, i_rep, i_json = n.index('launch(phase="train")'), n.index('print("PHASE A REPORT")'), n.index("smoke_phase_a_report.json")
     i_rm, i_find, i_res = n.index("shutil.rmtree(CKPT_DIR, ignore_errors=True)\n    shutil.rmtree(\"/kaggle/working/hf_resume\""), n.index("ck = find_resume()\n    assert ck and \"hf_resume\" in ck"), n.index('launch(phase="resume", resume_path=ck)')
     assert i_train < i_rep < i_json < i_rm < i_find < i_res
-    assert 'repo = ADAPTER_REPO if MODE == "full" else SMOKE_REPO' in n and "LORA_R 64 -> 32" in n and "a_peak > 13.0" in n
+    assert 'repo = ADAPTER_REPO if MODE == "full" else SMOKE_REPO' in n and "HEADROOM: the phase-A peak" in n and "a_peak > 13.0" in n
     assert 'r0["mirror_repo"] == SMOKE_REPO' in n
 
 
@@ -350,3 +350,14 @@ def test_place_optimizer_state_puts_state1_state2_back_into_paged_memory_and_eve
     opt2 = types.SimpleNamespace(is_paged=False, page_mng=types.SimpleNamespace(paged_tensors=[]), state={big: {"state1": s1.clone()}})
     W.place_optimizer_state(opt2, get_paged=fake_get_paged)
     assert not opt2.page_mng.paged_tensors                                             # a non-paged optimizer is never re-paged
+
+
+def test_the_approved_lora_rank_is_32_with_alpha_64_and_reaches_the_worker_config():
+    """Founder 2026-12-08 (after smoke #7: r=64 peaked at 13.54 GB allocated / 14.16 GB reserved on a T4): LORA_R 64 -> 32, LORA_ALPHA 128 -> 64, alpha/r stays 2."""
+    n = _src()
+    assert "LORA_R, LORA_ALPHA, LORA_DROPOUT = 32, 64, 0.05" in n and "64, 128, 0.05" not in n
+    tree = ast.parse(n)
+    vals = [ast.literal_eval(a.value) for a in tree.body if isinstance(a, ast.Assign) and isinstance(a.targets[0], ast.Tuple) and [t.id for t in a.targets[0].elts] == ["LORA_R", "LORA_ALPHA", "LORA_DROPOUT"]]
+    assert vals == [(32, 64, 0.05)] and vals[0][1] / vals[0][0] == 2
+    assert '"lora_r": LORA_R, "lora_alpha": LORA_ALPHA' in n                                   # the worker reads them from the config, nowhere else
+    assert 'LoraConfig(r=CFG["lora_r"], lora_alpha=CFG["lora_alpha"]' in open(WORKER, encoding="utf-8").read()

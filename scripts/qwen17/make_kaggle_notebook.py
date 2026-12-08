@@ -58,7 +58,7 @@ SMOKE_REPO = "prospAprospA007/africa-giants-adapter-v17-smoke"   # SMOKE mode wr
 RESUME_OPTIMIZER = True              # False = the fallback: weights + global step + LR schedule are restored, the optimizer starts fresh (logged)
 DATA_HINT = "qwen17"                 # a /kaggle/input dataset directory whose path contains this
 MAX_SEQ = 2560                       # rows longer than this are DROPPED and counted, never truncated (a cut answer teaches a cut answer)
-LORA_R, LORA_ALPHA, LORA_DROPOUT = 64, 128, 0.05
+LORA_R, LORA_ALPHA, LORA_DROPOUT = 32, 64, 0.05      # founder 2026-12-08 (smoke #7: r=64 peaked at 13.54 GB allocated / 14.16 GB reserved per T4): r 64 -> 32, alpha 128 -> 64 (alpha/r stays 2) for headroom over a ~22 h run
 LEARNING_RATE = 1e-4
 EPOCHS = 2
 GLOBAL_BATCH_ROWS = 16               # rows per optimizer step whatever the GPU count (two DDP ranks accumulate 8 micro-batches each)
@@ -317,9 +317,13 @@ if MODE == "smoke":
         print("  %-30s %s" % (k, v))
     json.dump(PHASE_A_REPORT, open(os.path.join(OUT_DIR, "smoke_phase_a_report.json"), "w"), indent=1)
     if a_peak > 13.0:
-        saving_gb = r0["trainable_params"] / 2 * 8 / 1024 ** 3                        # r 64 -> 32 halves the LoRA parameters: fp32 weights (4 B) + fp32 grads (4 B) leave the allocator (the paged 8-bit Adam state is not counted)
-        print("  HEADROOM: the phase-A peak %.2f GB is above 13.0 GB. PROPOSAL (not applied): LORA_R 64 -> 32 with LORA_ALPHA 128 -> 64 (alpha/r stays 2): about %.2f GB less allocated per GPU "
-              "(%.0f M -> %.0f M trainable parameters), at some cost in adapter capacity. Tell me before changing the rank." % (a_peak, saving_gb, r0["trainable_params"] / 1e6, r0["trainable_params"] / 2e6))
+        if LORA_R > 32:
+            saving_gb = r0["trainable_params"] / 2 * 8 / 1024 ** 3                    # halving the rank halves the LoRA parameters: fp32 weights (4 B) + fp32 grads (4 B) leave the allocator (the paged 8-bit Adam state is not counted)
+            print("  HEADROOM: the phase-A peak %.2f GB is above 13.0 GB. PROPOSAL (not applied): LORA_R %d -> %d with LORA_ALPHA %d -> %d (alpha/r stays %d): about %.2f GB less allocated per GPU "
+                  "(%.0f M -> %.0f M trainable parameters), at some cost in adapter capacity. Tell me before changing the rank." % (a_peak, LORA_R, LORA_R // 2, LORA_ALPHA, LORA_ALPHA // 2, LORA_ALPHA // LORA_R,
+                                                                                                                                       saving_gb, r0["trainable_params"] / 1e6, r0["trainable_params"] / 2e6))
+        else:
+            print("  HEADROOM: the phase-A peak %.2f GB is above 13.0 GB at LORA_R %d (the approved rank). Do not change the rank or MAX_SEQ yourself: send me this report." % (a_peak, LORA_R))
     assert r0["mirrored"] and r0["mirror_repo"] == SMOKE_REPO, "phase A did not mirror the checkpoint to the -smoke repo"
     ck_local = newest_checkpoint(CKPT_DIR)
     assert ck_local, "phase A wrote no checkpoint"
