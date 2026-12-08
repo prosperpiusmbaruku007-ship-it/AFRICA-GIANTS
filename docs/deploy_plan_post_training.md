@@ -1,5 +1,7 @@
 # Deploy plan for AFTER training with the new model (rewritten 2026-12-09 as ONE ordered checklist; NOTHING IN THIS FILE HAS BEEN DEPLOYED)
 
+**Companions:** the rules that decide GO / NO-GO are `docs/decisions/2026-12-09_post_training_rules.md` (executed by the notebooks); the exact order of windows, commands, phone tests and rollbacks is `docs/runbook_post_training.md`. **The writer switch** (`CORE_V2_QWEN_WRITER`, item 8 below) moves answer writing from the 8B to the trained Qwen; the 8B stays deployed as the fallback and the instant rollback.
+
 **Founder's rules:** no deploys until the new model is trained and evaluated. R16 (pre-flight BEFORE the stop, stop, deploy, live check of the specific change, a negative case), R46 (state the GPU cost first; over about $1 needs the founder's OK; one window per day) and R48 (one batched regen, one deploy window) apply to every item.
 
 ## THE GATE (deploy only if ALL hold; measured by `docs/kaggle_eval_steps.md`, recorded under `eval/results/`)
@@ -23,7 +25,7 @@ Window 1 = chike-inference + chike-core (items 1-3, one day, GPU). Window 2 = ch
 - Rollback: `git revert` the artifacts commit (the count goes back with it) and redeploy the previous SHA.
 
 **2. The v17 adapter and the short prompts, ONE flag, one window (HARD DEPENDENCY).** `adapter_repo` becomes `...-v17` in `kaggle/chike_config.json` and `CORE_V2_ADAPTER_PROMPTS=1` with `CORE_V2_FRAME_V2=1`.
-- **Stack:** the approved stack from G4. If it is chike-core's current `vllm_awq`, only the adapter and the flag change; if it is anything else, the engine or quantisation change (`CHIKE_VLLM_IMAGE`, `QUANT`, the adapter load path in `chike-core/modal_core.py`, which today serves NO LoRA: it loads `Qwen/Qwen3-14B-AWQ` only) is part of this item, is built and tested on the deploy commit, and gets its own pre-flight, live check and rollback line. **That gap is real and is the first thing the stack decision exposes: chike-core must learn to load the v17 adapter (vLLM `enable_lora`, `max_lora_rank=32`) in any case.**
+- **Stack and adapter are ONE config value each, already built and tested (not deployed):** `CORE_SERVING_STACK` = `awq` | `bnb_nf4` | `fp8` and a pinned 40-hex `CORE_ADAPTER_REVISION` in `chike-core/modal_core.py` (vLLM `enable_lora`, `max_lora_rank` 32, guided JSON kept; `/health` reports stack, revision and the adapter file's sha256); `CORE_V2_ADAPTER_PROMPTS` and `CORE_V2_FRAME_V2` are baked into chike-inference from the deploying shell (default off). The approved stack from G4 is therefore a deploy-time variable, not a code change. Exact commands: `docs/runbook_post_training.md`.
 - Tests: `tests/test_prompt_parity.py` (fails if any deploy file sets the flag early, or the dataset prompts differ from the builders), `tests/test_core_v2*.py`; the gate artifacts G1-G4 committed.
 - Pre-flight: `python scripts/preflight_deploy.py chike-inference/modal_app.py` and `chike-core/modal_core.py` exit 0 BEFORE any stop.
 - Live check: the diag shows system prompt lengths 1,096 (understand) and 291 (phrase) and the adapter repo v17; one OOC refusal and one in-corpus answer in each register. **Negative: a deploy with the flag on and v15, or off and v17, must not be left running.**
@@ -53,6 +55,11 @@ Window 1 = chike-inference + chike-core (items 1-3, one day, GPU). Window 2 = ch
 - Tests: `tests/test_media_inbound.py`, `tests/test_bridge_inbound.py`, `tests/test_bridge_forward.py`. Pre-flight: BOTH apps (`chike-whatsapp/bridge/modal_bridge.py` too).
 - Live check: **before the bridge deploy, an uncaptioned voice note produces no reply (that is the negative case for the media limb)**; after: exactly the fixed string and nothing else; a captioned image is answered like a question (held).
 - Rollback: redeploy the previous bridge and handler SHAs; the bridge's single-socket lease moves with the new container, so check the bridge `/health`.
+
+**8. The Qwen writer switch (`CORE_V2_QWEN_WRITER`, a `chike-whatsapp` secret key; window 3, only after items 1-7 are live and checked).** Moves answer writing from the 8B v1 path to the trained Qwen: every non-retry sender goes through v2 with the phrase step.
+- Tests: `tests/test_qwen_writer.py` (the flag parse, the real handler block in four cases, the runtime adapter/prompt guard, fallback to v1). Pre-flight: as item 4.
+- Live check: the phone tests of the runbook with the flag on; `/health` `qwen_writer: true`. Negative: with the key `0` every sender is on the 8B v1 path as before.
+- Rollback: stop chike-core (every v2 turn falls back to the 8B at once), or set the key to `0` and redeploy chike-whatsapp. The 8B is never touched.
 
 After window 2, the same day: `scripts/post_deploy_webhook_check.py`, the daily canary, `/health` `supervised` true, `pending_without_evidence` 0, `COHORT_SIZE` against `participants_seen`; one PROGRESS entry (the SHAs, the `/health` outputs, each live check with its reply, any check that showed old behaviour).
 **Owed by the founder before `AUTOSEND_ENGINE` is ever switched on:** `engine:efd_requirement` is on `AUTOSEND_ELIGIBLE_ENGINE_ROUTES` and its content changed (annex, section 4); recommended: remove the route until a reviewer has read a batch.

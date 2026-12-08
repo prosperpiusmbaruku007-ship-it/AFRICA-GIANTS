@@ -151,3 +151,13 @@ def test_the_judge_cli_refuses_without_a_key_and_the_notebook_reads_only_the_nam
             os.environ[EJ.KEY_ENV] = old
     src = open(os.path.join(REPO, "scripts", "qwen17", "eval_judge.py"), encoding="utf-8").read()
     assert "print(key" not in src and "print(api_key" not in src and "log(key" not in src
+
+
+def test_the_pc_fallback_reaches_the_same_decision_as_the_notebook(tmp_path):
+    import stage2_decide as SD
+    good = _good()
+    j = {"status": "ok", "graded": 300, "api_errors": 0, "report": {"judge_augmented": {"acc": 0.86}}}
+    rep = {"new": dict(good, judge={"status": "JUDGE_FAILED", "upper": 0.99})}
+    assert DR.stage2_decision(rep["new"], BASE)["decision"] == "NO-GO"                    # the failed judge blocked the notebook's decision ...
+    assert SD.decide(rep, j)["decision"] == "GO"                                          # ... and the re-run judge, through the same rules, unblocks it
+    assert SD.decide(rep, dict(j, status="JUDGE_FAILED"))["decision"] == "NO-GO"
