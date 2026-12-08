@@ -1,38 +1,38 @@
 {
  "understand": {
-  "system": 1748.0,
+  "system": 333.0,
   "facts_or_history": 17.7,
   "question": 16.7,
   "user_wrapper": 0.0,
   "reply": 154.4,
   "user_total": 64.3,
-  "total": 1985.6,
+  "total": 570.6,
   "overhead_and_wrapper": 19.0,
   "rows": 7282,
   "distinct_system_prompts": 1
  },
  "answer": {
-  "system": 270.0,
+  "system": 105.0,
   "facts_or_history": 185.6,
   "question": 25.7,
   "user_wrapper": 0.0,
-  "reply": 70.7,
+  "reply": 70.9,
   "user_total": 237.6,
-  "total": 597.3,
+  "total": 432.5,
   "overhead_and_wrapper": 19.0,
   "rows": 6172,
   "distinct_system_prompts": 1
  },
  "ALL": {
-  "system": 1070.0,
+  "system": 228.4,
   "facts_or_history": 94.7,
   "question": 20.8,
   "user_wrapper": 0.0,
-  "reply": 116.0,
+  "reply": 116.1,
   "user_total": 143.8,
-  "total": 1348.8,
+  "total": 507.3,
   "overhead_and_wrapper": 19.0,
   "rows": 13454
  },
- "_total_tokens": 18146191
+ "_total_tokens": 6825057
 }
