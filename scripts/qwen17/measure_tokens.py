@@ -26,7 +26,8 @@ def split_user(kind, u):
     return "", u, ""
 
 
-def measure(path, tok, limit=None):
+def measure(path, tok, limit=None, system_override=None):
+    """system_override: {kind: system prompt text} replaces the row's system prompt IN MEMORY (nothing is written), to price a proposed prompt."""
     acc = defaultdict(lambda: defaultdict(float))
     cnt = defaultdict(int)
     sys_prompts = defaultdict(set)
@@ -37,6 +38,8 @@ def measure(path, tok, limit=None):
         r = json.loads(line)
         k = r["kind"]
         msgs = r["messages"]
+        if system_override and k in system_override:
+            msgs = [dict(msgs[0], content=system_override[k])] + msgs[1:]
         s, u, a = msgs[0]["content"], msgs[1]["content"], msgs[2]["content"]
         ctx, q, tail = split_user(k, u)
         L = lambda t: len(tok(t, add_special_tokens=False)["input_ids"]) if t else 0       # noqa: E731
