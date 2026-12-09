@@ -44,7 +44,7 @@ def test_the_dual_file_copy_in_the_handler_is_identical():
 def test_the_manifest_records_the_number_source_and_every_number_in_the_strings_is_in_it():
     m = json.load(open(os.path.join(REPO, "sources", "safety_numbers_manifest.json"), encoding="utf-8"))
     assert {n["number"] for n in m["numbers"]} == set(SAFE.VERIFIED_NUMBERS)
-    assert "TCRA" in m["primary_source"]["name"] and "National Numbering Plan" in m["primary_source"]["name"]
+    assert "TCRA" in m["primary_source"]["name"] and "Numbering and Signaling Point Codes Plan" in m["primary_source"]["name"]
     assert m["adult_suicide_hotline_named"] is False
 
 
@@ -321,3 +321,18 @@ def test_the_limit_gate_and_the_unreachable_model_wiring_is_exactly_what_is_clai
     assert "if _safety_hint:\n        _v2_on = True" in mw                                                         # distress is always understood by the frame
     assert mw.count("core.safety_direct_result(_safety_hint)") == 2                                                 # core unreachable (fallback_v1) AND inference unreachable
     assert "never a tax answer from the 8B" in mw
+
+
+def test_the_number_source_is_the_tcra_plan_read_with_its_edition_and_sha256_and_every_label_is_recorded():
+    import hashlib
+    m = json.load(open(os.path.join(REPO, "sources", "safety_numbers_manifest.json"), encoding="utf-8"))
+    ps = m["primary_source"]
+    assert "Version 1.16-June 2026" in ps["edition"] and ps["document_no"] == "TCRA/DICT/CRTM/PLA-NMSP/002" and ps["status"].startswith("READ")
+    labels = {n["number"]: n["label_in_plan"] for n in m["numbers"]}
+    assert labels == {"112": "Emergency, Police", "114": "Fire Services", "115": "Ambulance Services & M-mama Services", "116": "Child Help Line"}
+    assert all(n["plan_status"] == "Operational" for n in m["numbers"]) and "NOT supported" in m["not_in_the_plan"]
+    src = json.load(open(os.path.join(REPO, "data", "source_documents", "MANIFEST.json"), encoding="utf-8"))["files"]["tcra/" + os.path.basename(ps["file"])]
+    assert src["sha256"] == ps["sha256"] and "Version 1.16-June 2026" in src["edition"] and src["superseded"] is False
+    f = os.path.join(REPO, ps["file"])
+    if os.path.exists(f):                                                                  # the PDF is git-ignored (data/**): checked wherever it is present
+        assert hashlib.sha256(open(f, "rb").read()).hexdigest() == ps["sha256"]

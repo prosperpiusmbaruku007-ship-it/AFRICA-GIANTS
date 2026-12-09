@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 113,
-    "declared": 61,
+    "files": 114,
+    "declared": 62,
     "undeclared": 52,
     "superseded": 3
   },
@@ -491,6 +491,15 @@
       "kind": "portal",
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
+      "superseded": false
+    },
+    "tcra/National_Numbering_and_Signaling_Point_Code_Plans_2026_486d1c745d.pdf": {
+      "sha256": "28af45d39df7a93a7c10a2505ad217c69d1a19dbac8808b6a2dfe06885e1360c",
+      "bytes": 1816050,
+      "captured_local_mtime_utc": "2026-12-09T02:17:34Z",
+      "kind": "guide",
+      "edition": "TCRA National Numbering and Signaling Point Codes Plan, Version 1.16-June 2026, document no. TCRA/DICT/CRTM/PLA-NMSP/002, dated 1st July 2026",
+      "edition_evidence": "Read by Claude Code 2026-12-09 from the PDF itself (32 pages, 1,816,050 bytes; pypdf text; page 1 cover: 'Document No: TCRA/DICT/CRTM/PLA-NMSP/002, Version 1.16-June 2026', 'Date: 1st July 2026'; page 2 approved by the Director General). Supplied by the founder from TCRA's own publication (the plan's download URLs return 404 to curl, so the file came via the founder's browser). Table 11 'Life and safety (free of charge) services' (document pages 15-16, PDF pages 22-23): 112 'Emergency, Police', 114 'Fire Services', 115 'Ambulance Services & M-mama Services', 116 'Child Help Line' (also 111 Crime Stoppers, 113 Anti-corruption, 117 Health Help Line, 119 Anti-Drugs, 190 Disaster Services, 195 Anti-human trafficking, 199 Medical Emergency for Outbreak Diseases), every one 'Operational', section 2.3.2 'Life and Safety Services (Free of Charge)'. Table 12 (East Africa common short codes) repeats 112 'Emergency, Police' and 116 'Child Helpline'. The plan does NOT say 116 is staffed 24 hours: it says free of charge and Operational. Backs sources/safety_numbers_manifest.json.",
       "superseded": false
     },
     "tra/TRA.txt": {

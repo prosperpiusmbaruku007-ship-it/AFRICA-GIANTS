@@ -1,23 +1,70 @@
 {
-  "_what": "The emergency numbers the immediate safety replies may name, and where each comes from. The strings in chike/core_v2/safety.py may carry NO other number (tests/test_safety_reply.py enforces it).",
+  "_what": "The emergency numbers the immediate safety replies may name, and where each comes from. The strings in chike/core_v2/safety.py may carry NO other number (tests/test_safety_reply.py enforces it). Confirmed against the TCRA plan itself on 2026-12-09 (see primary_source).",
   "recorded": "2026-12-09",
   "recorded_by": "founder's instruction; Claude Code wrote the record",
   "primary_source": {
-    "name": "TCRA National Numbering Plan (Tanzania Communications Regulatory Authority)",
-    "url_listing": "https://www.tcra.go.tz/publications/guidebooks",
-    "status": "FOUNDER-SUPPLIED as verified. NOT re-read by Claude Code on 2026-12-09: the TCRA plan PDFs returned by a web search answered HTTP 404 to curl, and the search itself returned only snippets. The document, its edition and its sha256 are NOT recorded here, and no edition is asserted; add them the first time the PDF is read.",
-    "to_do": "Read the current plan's short-code table, record the edition and the sha256, and set status to READ."
+    "name": "TCRA National Numbering and Signaling Point Codes Plan (Tanzania Communications Regulatory Authority)",
+    "document_no": "TCRA/DICT/CRTM/PLA-NMSP/002",
+    "edition": "Version 1.16-June 2026, dated 1st July 2026",
+    "file": "data/source_documents/tcra/National_Numbering_and_Signaling_Point_Code_Plans_2026_486d1c745d.pdf",
+    "sha256": "28af45d39df7a93a7c10a2505ad217c69d1a19dbac8808b6a2dfe06885e1360c",
+    "pages": 32,
+    "declared_in": "data/source_documents/MANIFEST.json (edition read from the document, sha256 pinned; scripts/check_source_editions.py)",
+    "status": "READ by Claude Code on 2026-12-09 from the PDF itself (supplied by the founder; the plan's download URLs 404 to curl). Table 11 'Life and safety (free of charge) services', document pages 15-16 (PDF pages 22-23), section 2.3.2 'Life and Safety Services (Free of Charge)'; every code below is status 'Operational'.",
+    "url_listing": "https://www.tcra.go.tz/publications/guidebooks"
   },
   "corroboration": {
     "name": "Tanzania Police Force site polisi.go.tz, 'Namba za Dharura Tanzania' (client-rendered; read from its bundle main.2f5c75c9.js, sha256 984bc608..., on 2026-12-05, docs/safety_reply_strings.md)",
-    "numbers_listed": {"111": "Kuzuia uhalifu", "112": "Polisi", "113": "Takukuru", "114": "Zimamoto", "115": "Gari ya wagonjwa", "116": "Msaada kwa mtoto"}
+    "numbers_listed": {
+      "111": "Kuzuia uhalifu",
+      "112": "Polisi",
+      "113": "Takukuru",
+      "114": "Zimamoto",
+      "115": "Gari ya wagonjwa",
+      "116": "Msaada kwa mtoto"
+    }
   },
   "numbers": [
-    {"number": "112", "meaning": "police emergency"},
-    {"number": "114", "meaning": "fire"},
-    {"number": "115", "meaning": "ambulance"},
-    {"number": "116", "meaning": "child helpline, free, 24 hours (founder; a third-party guide names C-Sema as the operator: unverified and NOT used in any string)"}
+    {
+      "number": "112",
+      "label_in_plan": "Emergency, Police",
+      "meaning": "police emergency",
+      "plan_status": "Operational",
+      "plan_table": "Table 11 row 3 (also Table 12 row 7, East Africa common short codes)"
+    },
+    {
+      "number": "114",
+      "label_in_plan": "Fire Services",
+      "meaning": "fire",
+      "plan_status": "Operational",
+      "plan_table": "Table 11 row 5"
+    },
+    {
+      "number": "115",
+      "label_in_plan": "Ambulance Services & M-mama Services",
+      "meaning": "ambulance (the plan's label also names the M-mama maternal transport service)",
+      "plan_status": "Operational",
+      "plan_table": "Table 11 row 6"
+    },
+    {
+      "number": "116",
+      "label_in_plan": "Child Help Line",
+      "meaning": "child helpline, free of charge",
+      "plan_status": "Operational",
+      "plan_table": "Table 11 row 7 (also Table 12 row 8: 'Child Helpline')"
+    }
   ],
   "adult_suicide_hotline_named": false,
-  "adult_suicide_hotline_note": "No adult suicide or mental-health hotline has been verified, so none is named in any reply. Add one only after a primary-source read and the founder's approval of the changed string."
+  "adult_suicide_hotline_note": "No adult suicide or mental-health hotline has been verified, so none is named in any reply. Add one only after a primary-source read and the founder's approval of the changed string.",
+  "not_in_the_plan": "The plan says 116 is FREE OF CHARGE and Operational. It does NOT say 116 is staffed 24 hours a day, seven days a week: that claim (in the founder-approved self-harm string, 'saa 24 kila siku') is NOT supported by this document. Recorded 2026-12-09 and reported to the founder; the string was not changed.",
+  "other_life_and_safety_codes_listed": {
+    "110": "Emergency services for Lake Victoria and other water bodies",
+    "111": "Crime Stoppers",
+    "113": "Anti-corruption",
+    "117": "Health Help Line",
+    "119": "Anti-Drugs",
+    "190": "Disaster Services",
+    "195": "Anti-human trafficking services",
+    "199": "Medical Emergency for Outbreak Diseases"
+  }
 }

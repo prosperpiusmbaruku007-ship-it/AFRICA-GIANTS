@@ -488,6 +488,14 @@ DECLARED = {
         'edition_evidence': "fetched with curl, HTTP 200, 58,058 bytes after two dropped connections (download list row 12, 2026-12-08). The capture timestamp is IN THE FILENAME. Regulator's own fee page for patents (item 2: application for a patent TZS 12,000; item 3: utility certificate TZS 10,000; item 19: annual fees TZS 4,000 rising by 1,000 a year). It cites the Rules by rule number, NOT by Government Notice, so it is the portal tier for the figures and not the instrument; effective dates are unknown.",
         'superseded': False,
     },
+    'tcra/National_Numbering_and_Signaling_Point_Code_Plans_2026_486d1c745d.pdf': {
+        'kind': 'guide',
+        'edition': 'TCRA National Numbering and Signaling Point Codes Plan, Version 1.16-June 2026, document no. TCRA/DICT/CRTM/PLA-NMSP/002, dated 1st July 2026',
+        'edition_evidence': "Read by Claude Code 2026-12-09 from the PDF itself (32 pages, 1,816,050 bytes; pypdf text; page 1 cover: 'Document No: TCRA/DICT/CRTM/PLA-NMSP/002, Version 1.16-June 2026', 'Date: 1st July 2026'; page 2 approved by the Director General). Supplied by the founder from TCRA's own publication (the plan's download URLs return 404 to curl, so the file came via the founder's browser). "
+                            "Table 11 'Life and safety (free of charge) services' (document pages 15-16, PDF pages 22-23): 112 'Emergency, Police', 114 'Fire Services', 115 'Ambulance Services & M-mama Services', 116 'Child Help Line' (also 111 Crime Stoppers, 113 Anti-corruption, 117 Health Help Line, 119 Anti-Drugs, 190 Disaster Services, 195 Anti-human trafficking, 199 Medical Emergency for Outbreak Diseases), every one 'Operational', section 2.3.2 'Life and Safety Services (Free of Charge)'. "
+                            "Table 12 (East Africa common short codes) repeats 112 'Emergency, Police' and 116 'Child Helpline'. The plan does NOT say 116 is staffed 24 hours: it says free of charge and Operational. Backs sources/safety_numbers_manifest.json.",
+        'superseded': False,
+    },
     'general/local_government_finance_act_cap290_mof_1676544247.pdf': {
         'kind': 'statute',
         'edition': 'R.E. 2019 (revised up to and including 30 November 2019)',
