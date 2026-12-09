@@ -6,7 +6,7 @@ Notebook: `qwen17_kaggle/serving_smoke_qwen17.ipynb` (6 cells, `python scripts/q
 | service | stack today | quantisation / kernel |
 |---|---|---|
 | chike-inference (v1, what real participants get) | transformers + bitsandbytes, no vLLM | NF4, the same as the adapter's training |
-| chike-core (v2: understand and phrase) | vLLM (declared 0.10.1.1 in `modal_core.py`, image tag v0.33.0: **confirm the live version from chike-core `/health` and set cell 1**) on an L4 | Qwen3-14B-AWQ, kernel `awq_marlin` (compute capability 8.0+) |
+| chike-core (v2: understand and phrase) | vLLM 0.33.0 (`modal_core.VLLM_VERSION`, the image tag v0.33.0 and `/health` agree) on an L4 | Qwen3-14B-AWQ, kernel `awq_marlin` (compute capability 8.0+) |
 | the v17 adapter | trained on NF4 Qwen3-14B | LoRA rank 32, alpha 64 |
 
 **How close can a Kaggle T4 (compute capability 7.5) get to chike-core?** It cannot run `awq_marlin`; vLLM will run the PLAIN `awq` kernel. Same int4 AWQ weights, same group-wise dequantisation and the same fp16 activations; Marlin fuses the dequantisation into the matrix multiply and sums in a different order, so logits differ in the last bits and greedy replies can differ only where two tokens nearly tie. **So a T4 AWQ run is a close proxy for ACCURACY and JSON validity, and NOT a proxy for latency (Marlin is much faster) or exact VRAM (workspace differs).** Latency and VRAM for the L4 are therefore reported as T4 numbers plus an arithmetic L4-fit check, and the first live checks after a deploy confirm the real kernel. Also different on a T4: no bf16 (float16 is used), CUDA graphs off (`enforce_eager`, same outputs, slower).
@@ -37,6 +37,6 @@ A setup is eligible only if it ran and passes every threshold (frame accuracy, c
 
 ## Steps (after training has finished and the adapter is in the v17 repo)
 1. Kaggle > New Notebook > Import `qwen17_kaggle/serving_smoke_qwen17.ipynb`. Settings: GPU **T4 x2**, Internet **On**, Persistence none, Input `qwen17-full` (valid rows are read), Secret `AFRICA_GIANTS` attached.
-2. Cell 1: set `VLLM_VERSION` to chike-core's live vLLM version; change nothing else. Save Version > Save & Run All (Commit).
+2. Cell 1: set `ADAPTER_SUBDIR` and `ADAPTER_REVISION` (`VLLM_VERSION` is already 0.33.0); change nothing else. Cell 2 builds the vLLM environment with uv and pre-flights it BEFORE any download: if vllm cannot install, the run stops there with the exact error and no GPU time is spent. Save Version > Save & Run All (Commit).
 3. Cell 2 must print `eval files match the pins`; cell 3 `adapter r = 32 alpha = 64` and `dataset sha256 matches the training manifest`; cell 4 `vllm install: ok` (or the failure, which is a result). Any other failure: stop and tell me.
 4. Download `serving_smoke_report.json`. I commit it under `eval/results/`, read every stored reply, and send you the table, the exact reason for every setup that did not run, the L4-fit numbers and ONE recommended stack. **Stage 2 starts only after you approve the stack.**

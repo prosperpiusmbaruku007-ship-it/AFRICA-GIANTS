@@ -10,7 +10,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(REPO, "qwen17_kaggle", "eval_qwen17.ipynb")
-PINNED = ["scripts/qwen17/eval_worker.py", "scripts/qwen17/eval_local.py", "scripts/qwen17/eval_scoring.py", "scripts/qwen17/eval_suites.py", "scripts/qwen17/eval_gate400.py", "scripts/qwen17/eval_judge.py", "scripts/qwen17/decision_rules.py", "eval/results/live_baseline_2026_12_09.json"]
+PINNED = ["scripts/qwen17/eval_worker.py", "scripts/qwen17/eval_local.py", "scripts/qwen17/eval_scoring.py", "scripts/qwen17/eval_suites.py", "scripts/qwen17/eval_gate400.py", "scripts/qwen17/eval_judge.py", "scripts/qwen17/decision_rules.py", "scripts/qwen17/vllm_env.py", "eval/results/live_baseline_2026_12_09.json"]
 
 C1 = r'''# CELL 1 - SETTINGS. STAGE 2 of the post-training eval: the FULL eval on the ONE serving stack the founder approved after stage 1. NOTHING here deploys anything.
 STACK            = ""            # REQUIRED: one of hf_nf4 | vllm_awq | vllm_nf4  (vllm_fp8 cannot run on a T4). Set ONLY to the stack the founder approved from the stage-1 serving smoke.
@@ -19,7 +19,7 @@ ADAPTER_SUBDIR   = ""                                               # "" = the f
 ADAPTER_REVISION = ""            # REQUIRED: the 40-hex Hugging Face commit sha chosen by docs/decisions/2026-12-09_checkpoint_choice_rule.md (python scripts/qwen17/choose_checkpoint.py prints it). A branch name, a short sha or empty is REFUSED.
 LABEL            = "qwen17_final"                                   # the per-system label: each hold-out is scored ONCE per label (a second run refuses)
 GIT_URL          = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
-VLLM_VERSION     = "0.10.1.1"                                       # the version stage 1 ran with (chike-core declares 0.10.1.1; its image tag is v0.33.0: keep stage 1 and 2 identical)
+VLLM_VERSION     = "0.33.0"                                         # chike-core's vLLM (image vllm/vllm-openai:v0.33.0; /health says 0.33.0). Keep stage 1 and stage 2 identical; tests/test_vllm_version_agrees.py
 # the same stack on BOTH GPUs (data-parallel: each GPU loads it and takes a share of the suites), so the wall time is the longer share
 SUITES_GPU0 = ["valid_split", "holdout_v1", "holdout_v2", "oos", "gate_routing_400"]
 SUITES_GPU1 = ["conversation_v2", "conversation_v1", "gate400_answers"]
@@ -50,6 +50,18 @@ for rel, want in PINS.items():
     if got != want: bad.append((rel, got[:12], want[:12]))
 assert not bad, ("the eval files in the clone differ from this notebook's pins (a stale or newer clone): %s" % bad)
 print("eval files match the pins:", len(PINS))
+# THE vLLM ENVIRONMENT IS BUILT AND PRE-FLIGHTED HERE, BEFORE ANY MODEL OR ADAPTER DOWNLOAD: with uv (no ensurepip: Kaggle's Python 3.13 has none), so a failure costs seconds, not GPU time (scripts/qwen17/vllm_env.py).
+sys.path.insert(0, REPO_DIR + "/scripts/qwen17")
+import vllm_env
+VENV = WORK + "/venv_vllm"; VPY = VENV + "/bin/python"
+VLLM_NEEDED = any(m in ("vllm_awq", "vllm_nf4") for m in globals().get("CHAIN_GPU0", []) + globals().get("CHAIN_GPU1", [])) or str(globals().get("STACK", "")) in ("vllm_awq", "vllm_nf4")
+VLLM_OK, VLLM_ERR, VLLM_ENV = False, "not requested (no vLLM setup in this run)", None
+if VLLM_NEEDED:
+    VLLM_ENV = vllm_env.preflight_and_install(VENV, VLLM_VERSION)
+    VLLM_OK, VLLM_ERR = VLLM_ENV["ok"], VLLM_ENV["error"]
+    if not VLLM_OK:
+        raise SystemExit("vLLM %s cannot be installed here (failed at: %s). Nothing was downloaded and no GPU time was spent. Error tail: %s" % (VLLM_VERSION, VLLM_ENV["failed_step"], VLLM_ERR))
+    print("vllm installed:", VLLM_ENV["installed_version"], "| venv", VENV)
 '''
 
 C3 = r'''# CELL 3 - THE ADAPTER AND THE BUNDLE. The token is read from the Kaggle secret HF_TOKEN, then AFRICA_GIANTS (the NAME found is printed, never the value).
@@ -73,7 +85,7 @@ assert need <= set(os.listdir(ADAPTER_DIR)), ("the adapter folder lacks %s; it h
 acfg = json.load(open(ADAPTER_DIR + "/adapter_config.json"))
 print("adapter r =", acfg.get("r"), "alpha =", acfg.get("lora_alpha"), "base =", acfg.get("base_model_name_or_path"))
 assert acfg.get("r") == 32 and acfg.get("lora_alpha") == 64, "this is not the approved rank 32 / alpha 64 adapter"
-VALID = (glob.glob("/kaggle/input/*qwen17*/valid.jsonl") or [None])[0]
+VALID = next(iter(sorted(p for p in glob.glob("/kaggle/input/**/valid.jsonl", recursive=True) if "qwen17" in p)), None)
 assert VALID, "attach the private dataset qwen17-full (valid.jsonl): it is read for the valid-split scoring only"
 vh = hashlib.sha256(open(VALID, "rb").read()).hexdigest()
 man = os.path.join(ADAPTER_DIR, "training_manifest.json")
@@ -99,11 +111,7 @@ try:
     _k = UserSecretsClient().get_secret(JUDGE_SECRET_NAME); assert _k; print("judge key found in the Kaggle secret named:", JUDGE_SECRET_NAME); del _k      # checked NOW so a missing secret fails before hours of GPU; the value is not kept
 except Exception as e:
     raise SystemExit("the Kaggle secret %s is not attached to this notebook (%s): attach it under Add-ons > Secrets and run again" % (JUDGE_SECRET_NAME, type(e).__name__))
-VENV = WORK + "/venv_vllm"; VPY = VENV + "/bin/python"
-if STACK.startswith("vllm"):
-    assert subprocess.run([sys.executable, "-m", "venv", VENV]).returncode == 0
-    p = subprocess.run([VPY, "-m", "pip", "install", "-q", "vllm==" + VLLM_VERSION, "peft", "sentence-transformers", "numpy"], capture_output=True, text=True)
-    assert p.returncode == 0, p.stderr[-500:]
+if STACK.startswith("vllm"): assert VLLM_OK, "the vLLM environment was not built in cell 2 (set STACK in cell 1 BEFORE Run, then run all)"
 '''
 
 C5 = r'''# CELL 5 - RUN THE TWO SHARES IN PARALLEL (one subprocess per GPU, results written after every suite). Short log tails only.
@@ -146,7 +154,7 @@ new = DR.collect(REPO_DIR + "/eval/results", LABEL + "_" + STACK, T0 - 60, valid
 base = json.load(open(REPO_DIR + "/eval/results/live_baseline_2026_12_09.json"))
 RESULT = DR.stage2_decision(new, base)
 print(DR.format_decision(RESULT))
-json.dump({"stack": STACK, "label": LABEL, "adapter": ADAPTER_REPO, "adapter_revision": ADAPTER_REVISION, "adapter_subdir": ADAPTER_SUBDIR, "repo_head": HEAD, "new": new, "decision": RESULT, "judge": JUDGE, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/eval_report.json", "w"), indent=1, default=str)
+json.dump({"stack": STACK, "label": LABEL, "adapter": ADAPTER_REPO, "adapter_revision": ADAPTER_REVISION, "adapter_subdir": ADAPTER_SUBDIR, "repo_head": HEAD, "vllm_version": VLLM_VERSION, "vllm_env": VLLM_ENV, "new": new, "decision": RESULT, "judge": JUDGE, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/eval_report.json", "w"), indent=1, default=str)
 print("wall hours:", round((time.time() - T0) / 3600, 2), "| download eval_report.json, judge_gate400_*.json and eval_out_gpu*/ (the answers export gate400_*.json is the backup) -> commit under eval/results/")
 '''
 

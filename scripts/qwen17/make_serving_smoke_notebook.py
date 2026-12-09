@@ -14,7 +14,7 @@ import make_eval_notebook as M  # noqa: E402
 
 REPO = M.REPO
 OUT = os.path.join(REPO, "qwen17_kaggle", "serving_smoke_qwen17.ipynb")
-PINNED = ["scripts/qwen17/" + f for f in ("eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "serving_smoke_worker.py", "serving_smoke_set.py", "serving_smoke_report.py", "decision_rules.py")]
+PINNED = ["scripts/qwen17/" + f for f in ("eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "serving_smoke_worker.py", "serving_smoke_set.py", "serving_smoke_report.py", "decision_rules.py", "vllm_env.py")]
 
 C1 = r'''# CELL 1 - SETTINGS. STAGE 1: SERVING SMOKE (pick the production stack). About 60 fixed items; the PRODUCTION short prompts for every setup. NOTHING here deploys anything. Target: at most 2 GPU hours.
 ADAPTER_REPO     = "prospAprospA007/africa-giants-adapter-v17"     # the PRIVATE adapter repo (final adapter at the root)
@@ -22,22 +22,14 @@ ADAPTER_SUBDIR   = ""                                               # "" = the f
 ADAPTER_REVISION = ""            # REQUIRED: the 40-hex Hugging Face commit sha chosen by docs/decisions/2026-12-09_checkpoint_choice_rule.md (python scripts/qwen17/choose_checkpoint.py prints it). Unpinned/empty is REFUSED.
 LABEL            = "smoke1"
 GIT_URL          = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
-VLLM_VERSION     = "0.10.1.1"                                       # chike-core/modal_core.py declares 0.10.1.1; its image tag is v0.33.0: confirm the live one from chike-core /health and set it here
+VLLM_VERSION     = "0.33.0"                                         # chike-core's vLLM (image vllm/vllm-openai:v0.33.0; /health says 0.33.0): tests/test_vllm_version_agrees.py keeps this in step with modal_core.py
 CHAIN_GPU0       = ["hf_nf4", "vllm_fp8"]                           # vllm_fp8 only records "cannot run on a T4" and the L4 estimate (seconds)
 CHAIN_GPU1       = ["vllm_awq", "vllm_nf4"]
 SESSION_LIMIT_HOURS = 2.0
 '''
 
-C4 = r'''# CELL 4 - vLLM in its OWN venv (it replaces torch; the NF4 setup keeps Kaggle's). If the install fails, the vLLM setups are recorded as "cannot run" with the pip error and the smoke continues with hf_nf4.
-import threading
-VENV = WORK + "/venv_vllm"; VPY = VENV + "/bin/python"; VLLM_OK = False; VLLM_ERR = None
-r = subprocess.run([sys.executable, "-m", "venv", VENV], capture_output=True, text=True)
-if r.returncode == 0:
-    p = subprocess.run([VPY, "-m", "pip", "install", "-q", "vllm==" + VLLM_VERSION, "peft", "sentence-transformers", "numpy"], capture_output=True, text=True)
-    VLLM_OK, VLLM_ERR = p.returncode == 0, p.stderr[-600:]
-else:
-    VLLM_ERR = r.stderr[-300:]
-print("vllm install:", "ok" if VLLM_OK else "FAILED: " + str(VLLM_ERR))
+C4 = r'''# CELL 4 - vLLM STATUS. The environment was built with uv and PRE-FLIGHTED in cell 2 (before any model download); if that had failed the run would have stopped there with the exact error. Nothing is installed here.
+print("vllm install:", ("ok: vllm==" + str((VLLM_ENV or {}).get("installed_version"))) if VLLM_OK else "not built: " + str(VLLM_ERR))
 '''
 
 C5 = r'''# CELL 5 - RUN THE SETUPS: one chain per GPU, one subprocess per setup (a setup that cannot run writes its exact reason and the chain goes on).
@@ -82,7 +74,7 @@ for name, p in DEC["per_setup"].items():
     print("  %-10s %s %s" % (name, "ELIGIBLE" if p["eligible"] else "out", "; ".join(p["fails"])[:200]))
 print("STAGE 1 DECISION: %s  stack = %s  | %s" % (DEC["decision"], DEC["stack"], DEC["why"]))
 print("(the founder confirms the stack before stage 2 starts; NO_STACK = nothing is chosen and the live system stays)")
-json.dump({"label": LABEL, "adapter": ADAPTER_REPO, "adapter_revision": ADAPTER_REVISION, "adapter_subdir": ADAPTER_SUBDIR, "repo_head": HEAD, "vllm_version": VLLM_VERSION, "results": RES, "decision": DEC, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/serving_smoke_report.json", "w"), indent=1, default=str)
+json.dump({"label": LABEL, "adapter": ADAPTER_REPO, "adapter_revision": ADAPTER_REVISION, "adapter_subdir": ADAPTER_SUBDIR, "repo_head": HEAD, "vllm_version": VLLM_VERSION, "vllm_env": VLLM_ENV, "results": RES, "decision": DEC, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/serving_smoke_report.json", "w"), indent=1, default=str)
 print("wall hours:", round((time.time() - T0) / 3600, 2), "| download serving_smoke_report.json; every stored reply is for a PERSON to read (R38)")
 '''
 

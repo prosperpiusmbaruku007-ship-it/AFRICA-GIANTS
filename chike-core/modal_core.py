@@ -20,7 +20,7 @@ import modal
 APP_NAME = os.environ.get("CHIKE_CORE_APP_NAME", "chike-core")
 BUILD = os.environ.get("CHIKE_BUILD", "dev")
 QWEN_ID = "Qwen/Qwen3-14B-AWQ"
-VLLM_VERSION = "0.10.1.1"
+VLLM_VERSION = "0.33.0"   # = the image tag below (vllm/vllm-openai:v0.33.0); chike-core /health reports 0.33.0 (eval/results/core_cp1_CoreQwen.json, core_cp2.json). Was a stale "0.10.1.1" until 2026-12-09; tests/test_vllm_version_agrees.py keeps the three in step.
 
 # SERVING STACK AND ADAPTER (founder, 2026-12-09): the v17 adapter must be servable on EVERY candidate stack behind ONE config value, so the stage-1 decision is a one-word deploy and not engineering.
 #   CORE_SERVING_STACK    awq (default: today's Qwen3-14B-AWQ, awq_marlin) | bnb_nf4 (Qwen3-14B, bitsandbytes NF4: the adapter's training quantisation) | fp8 (Qwen3-14B, online FP8; needs compute capability 8.9: an L4 has it)

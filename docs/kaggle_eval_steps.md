@@ -30,7 +30,7 @@ With stage 1 (about 1.3-2 h) the whole post-training eval is about 4-6.5 h for A
 
 ## Steps (after the founder approves the stack)
 1. Import `qwen17_kaggle/eval_qwen17.ipynb`; T4 x2, Internet On, no persistence, Input `qwen17-full`, Secret `AFRICA_GIANTS`.
-2. Cell 1: set `STACK` (the approved one) and `VLLM_VERSION` (the same one stage 1 used). Save Version > Save & Run All (Commit).
+2. Cell 1: set `STACK` (the approved one) and the same `ADAPTER_REVISION` / `ADAPTER_SUBDIR` as stage 1 (`VLLM_VERSION` is already 0.33.0). Save Version > Save & Run All (Commit).
 3. Cell 2 `eval files match the pins`; cell 3 `adapter r = 32 alpha = 64` and the dataset sha256 match; cell 4 prints the stack and the call counts. Anything else: stop and tell me.
 4. The notebook ends with `STAGE 2 DECISION: GO` or `NO-GO` by `docs/decisions/2026-12-09_post_training_rules.md`. Download `eval_report.json`, `judge_gate400_*.json` and `eval_out_gpu*/`; I commit them under `eval/results/`, hand-read every changed row (R12b, R38: a person may only move the decision toward no-go) and send the comparison. The whole procedure from here is `docs/runbook_post_training.md`.
 5. **Quota:** if the Accelerator panel shows fewer hours than the estimate for the chosen stack plus 1 h, wait for the weekly reset (the time is read from that panel) and start then; nothing else changes.

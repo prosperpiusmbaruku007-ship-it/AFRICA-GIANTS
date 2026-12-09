@@ -20,7 +20,7 @@ The regen package (`kaggle/RUN_REGEN_2026_12_06b.md`, held, R48) runs on Kaggle 
 3. `python scripts/qwen17/training_gate.py` still exits 0 and `training_manifest.json` in the repo shows `dataset_sha256` 5c5df31c... (nothing was rebuilt).
 
 ## D1. STAGE 1: serving smoke (`qwen17_kaggle/serving_smoke_qwen17.ipynb`)
-Steps: `docs/kaggle_serving_smoke_steps.md`. Secrets attached: `AFRICA_GIANTS`. Before Run, cell 1: set `VLLM_VERSION` to the version chike-core reports (`/health` of chike-core, field `vllm`; the image tag in `modal_core.py` is v0.33.0, the declared version 0.10.1.1).
+Steps: `docs/kaggle_serving_smoke_steps.md`. Secrets attached: `AFRICA_GIANTS`. Before Run, cell 1: set `ADAPTER_SUBDIR` and `ADAPTER_REVISION` (from `choose_checkpoint.py`); `VLLM_VERSION` is already `0.33.0` (chike-core's live version, `/health` field `vllm`, equal to the image tag v0.33.0 and to `modal_core.VLLM_VERSION`, pinned by `tests/test_vllm_version_agrees.py`). The vLLM environment is built with uv (no ensurepip) and pre-flighted in cell 2, before any download.
 **Quota check first:** Kaggle > Settings > Accelerator shows the hours left and the reset. Stage 1 needs about 2 h.
 Cell 6 prints `STAGE 1 DECISION: CHOSEN stack = <name>` or `NO_STACK`. Send me the printed table. **`NO_STACK` = stop here (rules, section 3). `CHOSEN` = the founder confirms the stack in writing before stage 2.**
 
