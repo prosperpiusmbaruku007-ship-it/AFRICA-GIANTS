@@ -1142,7 +1142,7 @@ async def deliver(sender, text, ask, send_once, settings, build="dev",
         # send (retry), NO acknowledgement, NO review item; the reviewers get a plain alert. Anything short of every limb falls through to the normal hold.
         safety = False
         if error_class is None and not row.get("fallback") and isinstance(result, dict):
-            safety, safety_reason, safety_kind = safety_reply_verdict(reply, result.get("path"), result.get("model_calls"), result.get("guards"), enabled=settings.safety_immediate)
+            safety, safety_reason, safety_kind = safety_reply_verdict(reply, result.get("path"), result.get("model_calls"), result.get("guards"), enabled=getattr(settings, "safety_immediate", False))      # a settings object without the field (a test stub) fails CLOSED
             row["safety_reply_verdict"] = safety_reason
         instant = False
         if safety:
