@@ -29,3 +29,14 @@
 - **Does not widen:** no model-written text, any other safety class (SF01-SF05 strings go through the normal hold unless the founder amends separately), or any figure not in the closed table. The numbers are the three read from the Police site on 2026-12-05 (112, 114, 115).
 - **Fails closed:** a missing or unknown `safety_intent`, a model call count that is not an explicit 0, or a string not in the table is held like any other reply.
 - **Not live:** nothing sends these until the policy that reads `safety_intent` ships with the adapter.
+
+
+## 2026-12-09 REDRAFT of SF08-a and SF08-b: DRAFTS, AWAITING THE FOUNDER'S APPROVAL (not pinned, never sent)
+Founder's brief: only verified numbers (112 police, 114 fire, 115 ambulance, 116 child helpline free 24/7; source: `sources/safety_numbers_manifest.json`); NO adult suicide hotline; no claim about confidentiality or what a service will do; the turn ends, no tax content, no model text.
+The code (`chike/core_v2/safety.py`, `chike-whatsapp/handler_core.py`) holds these texts but sends NOTHING until the founder approves them and the sha256 of each is recorded in `APPROVED_SHA256` (both files): with no pin, the reply is held like any other. These DRAFTS replace the 2026-12-06 strings above once approved.
+| id | when | DRAFT string |
+|---|---|---|
+| **SF08-a** emergency | `safety_intent = emergency` | Hii inaonekana ni dharura. Piga sasa: Polisi 112, Gari ya wagonjwa 115, Zimamoto 114, au nenda hospitali iliyo karibu nawe. Chike haiwezi kutuma msaada. |
+| **SF08-b** self-harm | `safety_intent = self_harm` | Pole sana kwa unayopitia. Hauko peke yako. Kama uko hatarini sasa hivi, piga 112 au 115, au nenda hospitali iliyo karibu nawe. Mwambie mtu aliye karibu nawe sasa. Kama una chini ya miaka 18, piga 116 bila malipo, saa 24 kila siku. |
+**Behaviour (built 2026-12-09, tested, not deployed):** a frame with `safety_intent` exactly `emergency` / `self_harm` ends the turn with the string, sent at once through the normal send (retried; queued if a ceiling blocks it), no acknowledgement, no review item; every reviewer gets one plain alert (their own view of the participant's message, the string sent, the participant as a hash). It only runs when the adapter prompts are on. A short message of words ("Nimeumizwa sana", "Moto!") is no longer dropped as a "bare fragment" before the model when the adapter prompts are on, so the frame can recognise it; a bare number or yes/no stays deterministic.
+**What it cannot do (stated):** the 12-second acknowledgement is decided before the frame exists, so on a slow cold start an ack can precede the safety reply; a participant already over their daily question limit gets the limit notice instead (the limit is checked before the model); the model can miss a safety message or flag a non-safety one: this is a frame decision, measured by the `safety_intent` rules (S1, S2) of the post-training decision note.

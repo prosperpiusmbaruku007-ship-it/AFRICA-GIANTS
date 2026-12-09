@@ -161,3 +161,11 @@ def test_the_pc_fallback_reaches_the_same_decision_as_the_notebook(tmp_path):
     assert DR.stage2_decision(rep["new"], BASE)["decision"] == "NO-GO"                    # the failed judge blocked the notebook's decision ...
     assert SD.decide(rep, j)["decision"] == "GO"                                          # ... and the re-run judge, through the same rules, unblocks it
     assert SD.decide(rep, dict(j, status="JUDGE_FAILED"))["decision"] == "NO-GO"
+
+
+def test_the_signed_thresholds_are_frozen():
+    """The founder signed docs/decisions/2026-12-09_post_training_rules.md on 2026-12-09 BEFORE any result existed. A change to a threshold must be a new dated, signed note, so it fails here first."""
+    import hashlib
+    blob = json.dumps({"stage1": DR.STAGE1, "stage2": DR.STAGE2}, sort_keys=True).encode()
+    assert hashlib.sha256(blob).hexdigest() == "1ff75a5a22eeef5f80e8060a077b533343a37b4b62e73dff84281a0d6982f86d", "a signed threshold changed: write a new dated note and have the founder sign it"
+    assert "SIGNED" in open(os.path.join(REPO, "docs", "decisions", "2026-12-09_post_training_rules.md"), encoding="utf-8").read()

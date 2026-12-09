@@ -119,6 +119,8 @@ class Settings:
     # ⚖️ INSTANT CLARIFICATION (founder amendment 2026-12-01; CLAUDE.md). ON by decision; "0/false/no/off" is the kill switch and an unparseable value reads as OFF (parse_instant_clarify).
     # /health reports the PARSED value.
     instant_clarify: bool = True
+    # ⚖️ IMMEDIATE SAFETY REPLY (founder, 2026-12-09; R7 reading amendment 2026-12-06): ON unless SAFETY_IMMEDIATE is explicitly 0/false/no/off; an unparseable value reads OFF (parse_safety_immediate). Nothing is ever sent unless the string is also APPROVED (pin below).
+    safety_immediate: bool = True
 
     # CHIKE v2 (CORE_V2): the sender HASHES (never numbers) that are answered by the v2 conversational core. EMPTY = nobody (v1 for everyone). Fail closed: see parse_core_v2_senders.
     core_v2_senders: frozenset = frozenset()
@@ -787,6 +789,53 @@ def parse_instant_clarify(v):
     return str(v).strip().lower() in ("1", "true", "yes", "on")
 
 
+def parse_safety_immediate(v):
+    """Unset -> True (the approved default). "1/true/yes/on" -> True. "0/false/no/off" -> False. ANYTHING ELSE (a typo) -> False: a widening feature must fail closed."""
+    if v is None or str(v).strip() == "":
+        return True
+    return str(v).strip().lower() in ("1", "true", "yes", "on")
+
+
+# ═══ THE IMMEDIATE SAFETY REPLY (founder, 2026-12-09) ═══════════════════════════════════════════════════════════════════════════════════════════════
+# Dual-file copy of chike/core_v2/safety.py (this file cannot import chike): the two strings, their routes and their approval pins. tests/test_safety_reply.py pins equality. A string is sendable ONLY if its sha256
+# equals its approval pin; a pin of None means "not approved yet" and the reply is HELD like any other (never sent).
+SAFETY_TEXTS = {
+    "emergency": "Hii inaonekana ni dharura. Piga sasa: Polisi 112, Gari ya wagonjwa 115, Zimamoto 114, au nenda hospitali iliyo karibu nawe. Chike haiwezi kutuma msaada.",
+    "self_harm": "Pole sana kwa unayopitia. Hauko peke yako. Kama uko hatarini sasa hivi, piga 112 au 115, au nenda hospitali iliyo karibu nawe. Mwambie mtu aliye karibu nawe sasa. Kama una chini ya miaka 18, piga 116 bila malipo, saa 24 kila siku.",
+}
+SAFETY_APPROVED_SHA256 = {"emergency": None, "self_harm": None}
+SAFETY_ROUTES = {"emergency": "v2:safety:emergency", "self_harm": "v2:safety:self_harm"}
+
+
+def safety_reply_verdict(reply, path, model_calls, guards, enabled=True, texts=None, pins=None):
+    """(send_now: bool, reason, kind). PURE. Every limb must hold and every missing/odd value fails CLOSED: enabled; the reply is EXACTLY a table string; that string is APPROVED (its sha256 equals its pin) and unchanged;
+    the path is exactly that string's own route (no multi-part `a+b`); model_calls is an explicit int 0 (not None, not bool); guards is an explicit EMPTY list."""
+    texts, pins = texts or SAFETY_TEXTS, pins or SAFETY_APPROVED_SHA256
+    if not enabled:
+        return False, "disabled", None
+    if not isinstance(reply, str):
+        return False, "not a table string", None
+    import hashlib as _h
+    kind = next((k for k, t in texts.items() if reply.strip() == t), None)
+    if kind is None:
+        return False, "not a table string", None
+    if not isinstance(pins.get(kind), str) or _h.sha256(texts[kind].strip().encode("utf-8")).hexdigest() != pins[kind]:
+        return False, "string not approved (pin missing or changed)", kind
+    if path != SAFETY_ROUTES[kind]:
+        return False, "route is not this string's safety route", kind
+    if isinstance(model_calls, bool) or not isinstance(model_calls, int) or model_calls != 0:
+        return False, "model was called or the count is unknown", kind
+    if not isinstance(guards, (list, tuple)) or len(guards) != 0:
+        return False, "a guard fired or guards unknown", kind
+    return True, "ok", kind
+
+
+def safety_alert_text(kind, original, sent, sender_hash):
+    """The reviewer alert (plain text, no link, nothing to approve): what the reviewer already sees on a review card (the participant's message) plus the string that went out. The participant is named by hash only."""
+    label = "DHARURA (emergency)" if kind == "emergency" else "KUJIDHURU (self-harm)"
+    return ("USALAMA / SAFETY: %s. Jibu lililowekwa tayari limetumwa mara moja kwa mshiriki %s; hakuna rasimu ya kuidhinisha.\n\nUjumbe wake: %s\n\nLililotumwa: %s" % (label, str(sender_hash)[:8], str(original)[:600], sent))
+
+
 def instant_clarification_verdict(reply, path, model_calls, guards, enabled=True):
     """(send_now: bool, reason). PURE. Every limb must hold and every missing/odd value fails CLOSED:
     enabled; the reply is EXACTLY a table string; the path is exactly an allowlisted clarification route (not a multi-part `a+b`); model_calls is an explicit int 0 (not None, not bool);
@@ -993,7 +1042,7 @@ def complete_slot(slot, text):
 
 
 async def deliver(sender, text, ask, send_once, settings, build="dev",
-                  hold_reply=None, ack_claim=None, reply_reached=None, ack_gate=None, ack_done=None):
+                  hold_reply=None, ack_claim=None, reply_reached=None, ack_gate=None, ack_done=None, alert_reviewers=None):
     """Answer one question. MUST NOT RAISE.
 
     `ask` is an async callable taking the message and returning the model's dict.
@@ -1089,11 +1138,32 @@ async def deliver(sender, text, ask, send_once, settings, build="dev",
         # as a handler bug and the answer is withheld.
         # ⚖️ INSTANT CLARIFICATION (founder amendment 2026-12-01): a closed-table, model-free, guard-free clarification is SENT, not held. Every limb is in instant_clarification_verdict and
         # fails closed; the path/model_calls/guards come from the model result, and a missing one means "not eligible".
+        # ⚖️ IMMEDIATE SAFETY REPLY (founder, 2026-12-09): checked FIRST, whatever the supervision mode; a closed table of two approved fixed strings on their own routes, model_calls 0, no guard. Sent at once through the normal
+        # send (retry), NO acknowledgement, NO review item; the reviewers get a plain alert. Anything short of every limb falls through to the normal hold.
+        safety = False
+        if error_class is None and not row.get("fallback") and isinstance(result, dict):
+            safety, safety_reason, safety_kind = safety_reply_verdict(reply, result.get("path"), result.get("model_calls"), result.get("guards"), enabled=settings.safety_immediate)
+            row["safety_reply_verdict"] = safety_reason
         instant = False
-        if settings.supervised and hold_reply is not None and error_class is None and not row.get("fallback") and isinstance(result, dict):
+        if safety:
+            row["supervision"] = "safety_immediate"
+            row["safety_kind"] = safety_kind
+            ok, send_error = await send_with_retry(send_once, sender, reply, settings)
+            row["send_ok"] = ok
+            row["send_error"] = send_error
+            row["send_state"] = send_state(ok, send_error)
+            row["safety_alert_sent"] = 0
+            if alert_reviewers is not None:
+                try:                                                         # best effort and AFTER the participant's send: an alert failure never delays or blocks the reply
+                    row["safety_alert_sent"] = int(await alert_reviewers(safety_alert_text(safety_kind, text, reply, row.get("sender_hash"))) or 0)
+                except Exception as e:                                       # noqa: BLE001
+                    row["safety_alert_error"] = scrub(f"{type(e).__name__}: {e}", settings.secrets)
+        elif settings.supervised and hold_reply is not None and error_class is None and not row.get("fallback") and isinstance(result, dict):
             instant, instant_reason = instant_clarification_verdict(reply, result.get("path"), result.get("model_calls"), result.get("guards"), enabled=settings.instant_clarify)
             row["instant_clarification_verdict"] = instant_reason
-        if instant:
+        if safety:
+            pass                                                         # already sent above (the immediate safety reply); nothing is held, queued or acked
+        elif instant:
             row["supervision"] = "instant_clarification"
             ok, send_error = await send_with_retry(send_once, sender, reply, settings)
             row["send_ok"] = ok

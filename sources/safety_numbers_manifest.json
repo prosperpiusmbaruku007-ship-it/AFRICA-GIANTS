@@ -1,0 +1,23 @@
+{
+  "_what": "The emergency numbers the immediate safety replies may name, and where each comes from. The strings in chike/core_v2/safety.py may carry NO other number (tests/test_safety_reply.py enforces it).",
+  "recorded": "2026-12-09",
+  "recorded_by": "founder's instruction; Claude Code wrote the record",
+  "primary_source": {
+    "name": "TCRA National Numbering Plan (Tanzania Communications Regulatory Authority)",
+    "url_listing": "https://www.tcra.go.tz/publications/guidebooks",
+    "status": "FOUNDER-SUPPLIED as verified. NOT re-read by Claude Code on 2026-12-09: the TCRA plan PDFs returned by a web search answered HTTP 404 to curl, and the search itself returned only snippets. The document, its edition and its sha256 are NOT recorded here, and no edition is asserted; add them the first time the PDF is read.",
+    "to_do": "Read the current plan's short-code table, record the edition and the sha256, and set status to READ."
+  },
+  "corroboration": {
+    "name": "Tanzania Police Force site polisi.go.tz, 'Namba za Dharura Tanzania' (client-rendered; read from its bundle main.2f5c75c9.js, sha256 984bc608..., on 2026-12-05, docs/safety_reply_strings.md)",
+    "numbers_listed": {"111": "Kuzuia uhalifu", "112": "Polisi", "113": "Takukuru", "114": "Zimamoto", "115": "Gari ya wagonjwa", "116": "Msaada kwa mtoto"}
+  },
+  "numbers": [
+    {"number": "112", "meaning": "police emergency"},
+    {"number": "114", "meaning": "fire"},
+    {"number": "115", "meaning": "ambulance"},
+    {"number": "116", "meaning": "child helpline, free, 24 hours (founder; a third-party guide names C-Sema as the operator: unverified and NOT used in any string)"}
+  ],
+  "adult_suicide_hotline_named": false,
+  "adult_suicide_hotline_note": "No adult suicide or mental-health hotline has been verified, so none is named in any reply. Add one only after a primary-source read and the founder's approval of the changed string."
+}

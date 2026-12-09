@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """THE PRE-WRITTEN DECISION RULES (docs/decisions/2026-12-09_post_training_rules.md is the prose; THIS FILE is the single table the notebooks execute). Pure Python, no torch. Written BEFORE any result exists, so no number below
-can have been fitted to a result. Every threshold is PROPOSED until the founder signs the decision note; changing one afterwards is a recorded change to the note, never a quiet edit.
+can have been fitted to a result. The founder SIGNED the decision note on 2026-12-09, so every threshold is FROZEN: a test pins the sha256 of both tables, and a change needs a new dated, signed note.
 
 A rule whose input is missing FAILS ("cannot evaluate is not a pass", R26): a run that wrote nothing can never read GO."""
 import glob

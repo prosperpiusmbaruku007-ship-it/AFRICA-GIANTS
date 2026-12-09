@@ -294,6 +294,7 @@ def _settings():
         digest_min_wait_s=_core().parse_digest_min_wait(os.environ.get("DIGEST_MIN_WAIT_S")),
         slow_ack_after_s=float(os.environ.get("SLOW_ACK_AFTER_S", "60")),
         instant_clarify=_core().parse_instant_clarify(os.environ.get("INSTANT_CLARIFY")),
+        safety_immediate=_core().parse_safety_immediate(os.environ.get("SAFETY_IMMEDIATE")),       # the immediate safety reply: ON by decision, explicit 0/false/no/off is the kill switch, a typo reads OFF
         core_v2_senders=_core().parse_core_v2_senders(os.environ.get("CORE_V2_SENDERS")),
         core_v2_phrase_senders=_core().parse_core_v2_senders(os.environ.get("CORE_V2_PHRASE_SENDERS")),      # a SEPARATE list: the phrase step never rides on v2 broadening
         core_v2_card_senders=_core().parse_core_v2_senders(os.environ.get("CORE_V2_CARD_SENDERS")),          # a SEPARATE list: answer cards never ride on v2 broadening (founder, 2026-12-04); empty = nobody
@@ -656,18 +657,30 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     disclosure = {}
     if settings.disclosure_enabled and not retry_of and not check_only:
         disclosure = await _ensure_disclosure(sender, settings, alias=sender_lid)
+    async def _alert_reviewers(alert_text):
+        """The reviewer alert for an immediate safety reply: one plain WhatsApp text to EVERY reviewer on the roster (no link, nothing to approve). Returns how many were accepted; a failure for one never stops the others."""
+        n = 0
+        for number, _name in list(settings.roster):
+            try:
+                ok, _detail = await _send_once(number, alert_text)
+                n += int(bool(ok))
+            except Exception as e:                                   # noqa: BLE001
+                print(f"[safety] alert to a reviewer failed ({type(e).__name__})", flush=True)
+        return n
+
     row = await core.deliver(
         sender, (_completed["text"] or text), ask_capturing,      # the COMPLETED question when a slot was filled, so the reviewer card shows the context, not a bare "6"      # ALWAYS capturing (2026-11-25): the answer-path log needs path / model_calls / guards in every mode
         (_check_sink if check_only else _send_once), settings, BUILD,
         hold_reply=(_discard_check_draft if check_only else (_hold_for_review if settings.supervised else None)),
         ack_claim=None if retry_of else _ack_claim, reply_reached=_reply_reached,
-        ack_gate=None if (retry_of or check_only) else _ack_gate, ack_done=None if (retry_of or check_only) else _ack_done)
+        ack_gate=None if (retry_of or check_only) else _ack_gate, ack_done=None if (retry_of or check_only) else _ack_done,
+        alert_reviewers=None if (retry_of or check_only) else _alert_reviewers)
     if retry_of:
         row["retry_of"] = retry_of
     row.update(disclosure)
     if _completed["text"]:
         row["typed"] = text                                              # what the person actually sent (the row's `question` is the completed text)
-    if (row.get("supervision") == "instant_clarification" and row.get("send_ok") is False and core.send_failure_retryable(row.get("send_error"))):
+    if (row.get("supervision") in ("instant_clarification", "safety_immediate") and row.get("send_ok") is False and core.send_failure_retryable(row.get("send_error"))):
         try:                                                              # an instant question that could not be sent (ceiling / bridge down) is queued, not dropped
             import hashlib as _hl
             _k = "instant:" + _hl.sha256(f"{_sh}:{row.get('ts')}:{row.get('reply')}".encode("utf-8")).hexdigest()[:20]
@@ -801,6 +814,16 @@ def _health_core_v2():
         return out
     except Exception as e:                                           # noqa: BLE001
         return {"listed": None, "rejected_entries": None, "env_present": bool(os.environ.get("CORE_V2_SENDERS", "").strip()), "phrase": {"listed": None, "rejected_entries": None, "env_present": bool(os.environ.get("CORE_V2_PHRASE_SENDERS", "").strip())}, "error": f"{type(e).__name__}: {e}"}
+
+
+def _health_safety_immediate():
+    """The PARSED flag and whether each safety string is APPROVED (pin set), never the strings' hashes or any message. `None` = cannot tell; False and None are different."""
+    raw = os.environ.get("SAFETY_IMMEDIATE")
+    try:
+        c = _core()
+        return {"safety_immediate": _settings().safety_immediate, "raw_env": raw, "approved": {k: isinstance(v, str) for k, v in c.SAFETY_APPROVED_SHA256.items()}}
+    except Exception as e:                                           # noqa: BLE001
+        return {"safety_immediate": None, "raw_env": raw, "error": f"{type(e).__name__}: {e}"}
 
 
 def _health_instant_clarify():
@@ -3964,6 +3987,7 @@ def health():
         "slow_ack_after_s": float(os.environ.get("SLOW_ACK_AFTER_S", "60")),
         "prewarm": _health_prewarm(),
         "instant_clarify": _health_instant_clarify(),
+        "safety_immediate": _health_safety_immediate(),
         "core_v2": _health_core_v2(),
         "core_v2_phrase_switch_on": _phrase_switch_for_health(),      # the phrase step runs only when this is True: OFF by decision (founder, 2026-12-04), whatever the sender list holds
         # Reported so the live check can prove WHICH ack timing is serving. R16: a

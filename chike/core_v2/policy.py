@@ -233,6 +233,19 @@ def is_bare_fragment(text):
     return False
 
 
+def bare_fragment_kind(text):
+    """Why `is_bare_fragment` is True: 'number' (only a number / amount), 'yesno', 'words' (at most two words naming no supported topic), or None. PURE; the same branches in the same order as is_bare_fragment."""
+    if not is_bare_fragment(text):
+        return None
+    t = (text or "").lower().replace("/=", " ")
+    toks = _TOKEN.findall(t)
+    if all(k.replace(",", "").replace(".", "").isdigit() or k in _CURRENCY or k in _MAGNITUDE for k in toks) and any(ch.isdigit() for ch in t):
+        return "number"
+    if all(k in _YES_NO for k in toks):
+        return "yesno"
+    return "words"
+
+
 def bare_fragment_decision(text, has_context):
     """-> a `not_understood` decision (the fixed 'sijakuelewa vizuri' clarification + examples) when the message is a bare fragment and there is NO pending question and NO session context; else None.
     With context the same fragments are answers to what Chike just asked and continue normally."""

@@ -61,6 +61,11 @@ Window 1 = chike-inference + chike-core (items 1-3, one day, GPU). Window 2 = ch
 - Live check: the phone tests of the runbook with the flag on; `/health` `qwen_writer: true`. Negative: with the key `0` every sender is on the 8B v1 path as before.
 - Rollback: stop chike-core (every v2 turn falls back to the 8B at once), or set the key to `0` and redeploy chike-whatsapp. The 8B is never touched.
 
+**9. The immediate safety reply (ships WITH item 2; inert until the founder approves the two strings).** `safety_intent` `emergency` / `self_harm` -> one fixed string, sent at once, no ack, no review, reviewers alerted (`chike/core_v2/safety.py`, `handler_core.safety_reply_verdict`).
+- Tests: `tests/test_safety_reply.py` (planted misses, non-safety messages never get it, FUTA/ACHA paths unaffected). Pre-flight: items 2 and 4.
+- Pre-condition: the founder approves SF08-a/b (`docs/safety_reply_strings.md`, 2026-12-09 draft) and the sha256 pins are recorded in BOTH `APPROVED_SHA256` tables in one commit; before that nothing is ever sent.
+- Live check: runbook phone tests 16a-16c. Rollback: `SAFETY_IMMEDIATE=0` in the `chike-whatsapp` secret and a redeploy (the replies are then held like any other), or the Window rollbacks; a participant who already received it cannot be un-sent.
+
 After window 2, the same day: `scripts/post_deploy_webhook_check.py`, the daily canary, `/health` `supervised` true, `pending_without_evidence` 0, `COHORT_SIZE` against `participants_seen`; one PROGRESS entry (the SHAs, the `/health` outputs, each live check with its reply, any check that showed old behaviour).
 **Owed by the founder before `AUTOSEND_ENGINE` is ever switched on:** `engine:efd_requirement` is on `AUTOSEND_ELIGIBLE_ENGINE_ROUTES` and its content changed (annex, section 4); recommended: remove the route until a reviewer has read a batch.
 

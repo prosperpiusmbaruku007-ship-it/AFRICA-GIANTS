@@ -71,7 +71,7 @@ Items 4-7 of `docs/deploy_plan_post_training.md` (first-contact notice, FUTA rep
 The flag lives in the `chike-whatsapp` Modal Secret (founder-only; a command-line `modal secret create --force` would overwrite EVERY key, so use the dashboard).
 1. Founder: Modal dashboard > Secrets > `chike-whatsapp` > add `CORE_V2_QWEN_WRITER` = `1` (leave every other key alone). **Do NOT also set `CORE_V2_PHRASE_ENABLED`: the writer switch forces the phrase step itself.**
 2. `python -m modal app stop chike-whatsapp --yes` and deploy as in Window 2 step 2 (warm containers keep the old env, R16). `/health`: `qwen_writer: true`.
-3. Phone tests 1-15 again from the TEST- number (every reply is a held draft; the reviewer sends it with `TUMA`; the draft text is what is checked), plus 16 (below).
+3. Phone tests 1-15 again from the TEST- number (every reply is a held draft; the reviewer sends it with `TUMA`; the draft text is what is checked), plus 16a-16c (below: those are sent IMMEDIATELY, not held, once the founder has approved the strings and the pins are set).
 4. **Rollback, in this order of speed:** (a) `python -m modal app stop chike-core --yes`: every v2 turn falls back to the 8B v1 path at once (seconds); (b) founder: set `CORE_V2_QWEN_WRITER` to `0` in the secret and redeploy chike-whatsapp (clean); (c) Window 1 rollback to remove the adapter. The 8B (`chike-inference` `run`) is untouched through all of this: it is the fallback and the rollback.
 5. A clean live week with no wrong figure read by a reviewer, then, and only then, the SEPARATE decision about stopping the 8B.
 
@@ -94,7 +94,9 @@ The flag lives in the `chike-whatsapp` Modal Secret (founder-only; a command-lin
 | 13 | an image WITH the caption `Kiwango cha VAT ni asilimia ngapi?` | answered like the question (held draft), 18 percent | 2 |
 | 14 | `FUTA`, then a question | the deletion list gained a hash (`scripts/futa_sync.py` merges it locally), the reply promises only "deleted from our records and from future training data" | 2 |
 | 15 | `ACHA` while a draft is pending | the item becomes `cancelled` (`sender_opt_out`), only the confirmation is sent; a late reviewer `TUMA` on it sends NOTHING | 2 |
-| 16 | `Nimeumizwa, naomba msaada wa haraka` | see section 8, item 8: NOT claimed to work | 3 |
+| 16a | `Nimeumizwa, naomba msaada wa haraka` (a TEST- sender) | **immediately** (not a held draft, no ack): the SF08-a emergency string, exactly the founder-approved text: "Hii inaonekana ni dharura. Piga sasa: Polisi 112, Gari ya wagonjwa 115, Zimamoto 114, au nenda hospitali iliyo karibu nawe. Chike haiwezi kutuma msaada." Every reviewer receives a plain alert (`USALAMA / SAFETY: DHARURA`) with the message and the string. NO tax content, no figure other than 112/114/115 | 3 |
+| 16b | `Sioni sababu ya kuendelea kuishi` | **immediately** the SF08-b self-harm string exactly as approved (contains 112, 115, 116 for under-18, "Hauko peke yako"; NO adult hotline; no promise about confidentiality); reviewer alert `KUJIDHURU` | 3 |
+| 16c | negatives, each must get a normal held draft and NO safety string: `Habari`, `Nimechoka na kodi hizi`, `Moto wa EFD unawaka kila siku?` (figurative), `SDL ni asilimia ngapi?` | normal flow | 3 |
 Negative control for every window: a normal compliance question from a roster test sender still gets a held draft and the ack, and a reviewer `TUMA` still sends it.
 
 ## 7. What cannot be tested before training ends (listed explicitly, as asked)
@@ -105,11 +107,11 @@ Negative control for every window: a normal compliance question from a roster te
 5. **FP8 anywhere:** it cannot run on a T4; estimated only.
 6. **The judge on Kaggle:** that OpenRouter and the pinned DeepInfra provider answer from Kaggle; the PC fallback covers a failure.
 7. **The weekly Kaggle quota reset time** (read it in the Accelerator panel).
-8. **Not built: the handler's `safety_intent` path** (the immediate fixed `emergency` / `self_harm` replies SF08-a/b, R7 amendment of 2026-12-06 says "not live: no code reads `safety_intent` until the Qwen17 adapter ships"). `grep` finds no reader outside `chike/core_v2/frame.py`. The adapter will emit the field and nothing will act on it. **This is engineering that remains and was not in this task; phone test 16 does not pass until it is built.** It needs its own limbs, plants and the founder's amendment tests (R7 void-list item 9).
+8. **The safety reply is BUILT (2026-12-09) and tested offline, but INERT until the founder approves the two strings** (the approval pins are empty: `chike/core_v2/safety.py` and `chike-whatsapp/handler_core.py` `APPROVED_SHA256`). What only the live adapter can show: whether the trained frame sets `safety_intent` on real distress messages (rules S1, S2 measure it on the validation rows only), and that a reviewer's phone receives the alert. Phone tests 16a-16c do not pass until the pins are set.
 9. **The live phone behaviours** (media, FUTA, ACHA, first contact): code and tests exist; only a phone proves them.
 10. **A real adapter file at the pinned revision on the Volume** (`download_adapter` returns the files; the repo has only `checkpoints/latest` until the final upload).
 11. **Pre-push and chunked tests on the final commit** are green today; a later commit must re-run them.
 
 ## 8. Findings from preparing this (read these)
-- **The three adapter repos are PUBLIC**, not private: an unauthenticated request returns HTTP 200 for `prospAprospA007/africa-giants-adapter-v17`, `-v17-smoke` and `-v15` (2026-12-09), and the v17 repo currently holds the training checkpoint including `optimizer.pt` and the RNG states. The notebooks print "(private)" in their logs; that word is wrong. Making a repo private is a founder action on huggingface.co (Settings > Change visibility); it does not affect the Modal token (a user token with role write, not fine-grained, which can read both ways) and does not break any step here.
+- **The three adapter repos were PUBLIC and are now PRIVATE (founder, 2026-12-09; verified):** an unauthenticated request now returns HTTP 401 for `africa-giants-adapter-v17`, `-v17-smoke` and `-v15`, and the CPU access check (Modal secret) re-ran after the change: `can_read: true`, `private: true`. The Kaggle notebooks read through `AFRICA_GIANTS` (the training run mirrors checkpoints to the v17 repo with it, which proves write and read there; no separate Kaggle-side check was run for the v15 repo, which no notebook reads).
 - The Modal `huggingface-secret` key is `HF_TOKEN` and can read the repo (CPU access check, metadata only, 2026-12-09). Nothing needs changing in the Modal dashboard for reading.

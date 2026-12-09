@@ -14,7 +14,7 @@ import json
 import re
 
 from chike import clarification as clar, swahili_numbers as swn
-from chike.core_v2 import cards as CARDS, checker, frame as F, phrase as PH, policy, relative as R, selection as SEL, session as S, validate as V
+from chike.core_v2 import cards as CARDS, checker, frame as F, phrase as PH, policy, relative as R, safety as SAFE, selection as SEL, session as S, validate as V
 
 def _fmt(n):
     return f"{int(n):,}"
@@ -189,6 +189,9 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
 
     # 2b. BARE FRAGMENT WITH NO PENDING QUESTION AND NO SESSION CONTEXT: one fixed clarification, BEFORE the model (independent of it); never the fact path or an engine
     bf = policy.bare_fragment_decision(text, has_context=bool(pend) or bool(hist))
+    if bf and F.adapter_prompts_enabled() and policy.bare_fragment_kind(text) == "words":
+        bf = None            # SAFETY (founder, 2026-12-09): a short message of words ("Nimeumizwa sana", "Moto!", "Msaada") is NOT dropped as a fragment before the model, so the frame can say safety_intent; a bare number or yes/no is still
+                             # meaningless alone and stays deterministic. Only with the adapter prompts on (the adapter names the field); off, today's behaviour is unchanged.
     if bf:
         diag["policy"] = bf["why"]
         res = {"reply": bf["reply"], "path": bf["route"], "working": None, "facts": [], "model_calls": 0, "guards": [], "frame": None, "clarify": False, "action": bf["action"]}
@@ -213,6 +216,14 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
             diag["frame_v2"] = F.v2_view(frame)
     except Exception as e:                                           # noqa: BLE001
         return {"fallback_v1": True, "error": f"{type(e).__name__}: {str(e)[:120]}", "session": S.to_storable(S.load(session_raw, now)), "v2": {**diag, "core_error": True}}
+
+    # 3b. THE IMMEDIATE SAFETY REPLY (founder, 2026-12-09): `emergency` / `self_harm` ends the turn with ONE fixed, founder-approved string. Nothing else runs: no validation, no policy, no engine, no fact path, no phrase step.
+    # model_calls is 0 because NO model wrote this reply (the understanding call is not counted, as for every other fixed reply here). Inert unless the adapter prompts are on (the adapter's prompt names the field) and the string is approved.
+    sf = SAFE.decision(frame, enabled=F.adapter_prompts_enabled())
+    if sf:
+        diag["policy"] = sf["why"]
+        res = {"reply": sf["reply"], "path": sf["route"], "working": None, "facts": [], "model_calls": 0, "guards": [], "frame": frame, "clarify": False, "action": "safety", "safety": sf["kind"]}
+        return finish(res, assistant_text=sf["reply"])
 
     # 4. VALIDATE: only the participant's own numbers survive; memory merges (newest grounded value wins)
     texts = user_texts_before + [text]
