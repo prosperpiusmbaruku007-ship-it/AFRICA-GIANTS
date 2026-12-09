@@ -54,3 +54,6 @@ A setup is ELIGIBLE only if it ran AND passes every row; the first four are the 
 
 ## 4. What this note does NOT decide
 Whether to stop the 8B (a separate decision after a clean live week); the R7 launch gate; FP8 on an L4; any change to the safety fixed strings.
+
+## 5. Addendum (2026-12-09): which checkpoint is the adapter
+See `2026-12-09_checkpoint_choice_rule.md` (lowest own-step eval_loss; the final if within 0.005; chosen by Hugging Face commit sha, `ADAPTER_REVISION`). It does not change any threshold above.

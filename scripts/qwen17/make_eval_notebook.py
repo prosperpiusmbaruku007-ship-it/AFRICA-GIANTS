@@ -15,7 +15,8 @@ PINNED = ["scripts/qwen17/eval_worker.py", "scripts/qwen17/eval_local.py", "scri
 C1 = r'''# CELL 1 - SETTINGS. STAGE 2 of the post-training eval: the FULL eval on the ONE serving stack the founder approved after stage 1. NOTHING here deploys anything.
 STACK            = ""            # REQUIRED: one of hf_nf4 | vllm_awq | vllm_nf4  (vllm_fp8 cannot run on a T4). Set ONLY to the stack the founder approved from the stage-1 serving smoke.
 ADAPTER_REPO     = "prospAprospA007/africa-giants-adapter-v17"     # the PRIVATE adapter repo (final adapter at the root; a checkpoint is checkpoints/latest)
-ADAPTER_SUBDIR   = ""                                               # "" = the final adapter
+ADAPTER_SUBDIR   = ""                                               # "" = the final adapter; "checkpoints/latest" = a mirrored checkpoint AT THE REVISION BELOW
+ADAPTER_REVISION = ""            # REQUIRED: the 40-hex Hugging Face commit sha chosen by docs/decisions/2026-12-09_checkpoint_choice_rule.md (python scripts/qwen17/choose_checkpoint.py prints it). A branch name, a short sha or empty is REFUSED.
 LABEL            = "qwen17_final"                                   # the per-system label: each hold-out is scored ONCE per label (a second run refuses)
 GIT_URL          = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
 VLLM_VERSION     = "0.10.1.1"                                       # the version stage 1 ran with (chike-core declares 0.10.1.1; its image tag is v0.33.0: keep stage 1 and 2 identical)
@@ -62,8 +63,10 @@ for name in ("HF_TOKEN", "AFRICA_GIANTS"):
 assert TOKEN, "no Kaggle secret named HF_TOKEN or AFRICA_GIANTS is attached to this notebook"
 print("Hugging Face token found in the Kaggle secret named:", FOUND)
 os.environ["HF_TOKEN"] = TOKEN
+import re
+assert re.fullmatch(r"[0-9a-f]{40}", ADAPTER_REVISION or ""), "ADAPTER_REVISION must be the full 40-hex commit sha chosen by the checkpoint rule (an unpinned adapter is refused): got %r" % (ADAPTER_REVISION,)
 from huggingface_hub import snapshot_download
-ADAPTER_DIR = snapshot_download(ADAPTER_REPO, token=TOKEN, local_dir=WORK + "/adapter", allow_patterns=(ADAPTER_SUBDIR + "/*" if ADAPTER_SUBDIR else "*"))
+ADAPTER_DIR = snapshot_download(ADAPTER_REPO, revision=ADAPTER_REVISION, token=TOKEN, local_dir=WORK + "/adapter", allow_patterns=(ADAPTER_SUBDIR + "/*" if ADAPTER_SUBDIR else "*"))
 if ADAPTER_SUBDIR: ADAPTER_DIR = os.path.join(ADAPTER_DIR, ADAPTER_SUBDIR)
 need = {"adapter_config.json", "adapter_model.safetensors"}
 assert need <= set(os.listdir(ADAPTER_DIR)), ("the adapter folder lacks %s; it holds %s" % (need - set(os.listdir(ADAPTER_DIR)), sorted(os.listdir(ADAPTER_DIR))[:12]))
@@ -106,7 +109,7 @@ if STACK.startswith("vllm"):
 C5 = r'''# CELL 5 - RUN THE TWO SHARES IN PARALLEL (one subprocess per GPU, results written after every suite). Short log tails only.
 procs = {}
 for gpu, suites in enumerate([SUITES_GPU0, SUITES_GPU1]):
-    cfg = {"mode": STACK, "label": LABEL + "_" + STACK, "adapter_dir": ADAPTER_DIR, "adapter_name": ADAPTER_REPO + ("/" + ADAPTER_SUBDIR if ADAPTER_SUBDIR else ""), "repo_dir": REPO_DIR,
+    cfg = {"mode": STACK, "label": LABEL + "_" + STACK, "adapter_dir": ADAPTER_DIR, "adapter_name": ADAPTER_REPO + "@" + ADAPTER_REVISION + ("/" + ADAPTER_SUBDIR if ADAPTER_SUBDIR else ""), "repo_dir": REPO_DIR,
            "out_dir": WORK + "/eval_out_gpu%d" % gpu, "suites": suites, "valid_path": VALID, "valid_limit": VALID_LIMIT or None, "gate_limit": GATE_LIMIT or None, "device": 0}
     path = WORK + "/eval_cfg_gpu%d.json" % gpu; json.dump(cfg, open(path, "w"), indent=1)
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True", TOKENIZERS_PARALLELISM="false", CORE_V2_ADAPTER_PROMPTS="1", CORE_V2_FRAME_V2="1")
@@ -143,7 +146,7 @@ new = DR.collect(REPO_DIR + "/eval/results", LABEL + "_" + STACK, T0 - 60, valid
 base = json.load(open(REPO_DIR + "/eval/results/live_baseline_2026_12_09.json"))
 RESULT = DR.stage2_decision(new, base)
 print(DR.format_decision(RESULT))
-json.dump({"stack": STACK, "label": LABEL, "adapter": ADAPTER_REPO, "repo_head": HEAD, "new": new, "decision": RESULT, "judge": JUDGE, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/eval_report.json", "w"), indent=1, default=str)
+json.dump({"stack": STACK, "label": LABEL, "adapter": ADAPTER_REPO, "adapter_revision": ADAPTER_REVISION, "adapter_subdir": ADAPTER_SUBDIR, "repo_head": HEAD, "new": new, "decision": RESULT, "judge": JUDGE, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/eval_report.json", "w"), indent=1, default=str)
 print("wall hours:", round((time.time() - T0) / 3600, 2), "| download eval_report.json, judge_gate400_*.json and eval_out_gpu*/ (the answers export gate400_*.json is the backup) -> commit under eval/results/")
 '''
 

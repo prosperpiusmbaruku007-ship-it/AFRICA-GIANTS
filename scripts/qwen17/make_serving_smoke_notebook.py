@@ -18,7 +18,8 @@ PINNED = ["scripts/qwen17/" + f for f in ("eval_worker.py", "eval_local.py", "ev
 
 C1 = r'''# CELL 1 - SETTINGS. STAGE 1: SERVING SMOKE (pick the production stack). About 60 fixed items; the PRODUCTION short prompts for every setup. NOTHING here deploys anything. Target: at most 2 GPU hours.
 ADAPTER_REPO     = "prospAprospA007/africa-giants-adapter-v17"     # the PRIVATE adapter repo (final adapter at the root)
-ADAPTER_SUBDIR   = ""                                               # "" = the final adapter; "checkpoints/latest" = a mid-run checkpoint (a dry run of this notebook before training ends)
+ADAPTER_SUBDIR   = ""                                               # "" = the final adapter; "checkpoints/latest" = a mirrored checkpoint AT THE REVISION BELOW
+ADAPTER_REVISION = ""            # REQUIRED: the 40-hex Hugging Face commit sha chosen by docs/decisions/2026-12-09_checkpoint_choice_rule.md (python scripts/qwen17/choose_checkpoint.py prints it). Unpinned/empty is REFUSED.
 LABEL            = "smoke1"
 GIT_URL          = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
 VLLM_VERSION     = "0.10.1.1"                                       # chike-core/modal_core.py declares 0.10.1.1; its image tag is v0.33.0: confirm the live one from chike-core /health and set it here
@@ -81,7 +82,7 @@ for name, p in DEC["per_setup"].items():
     print("  %-10s %s %s" % (name, "ELIGIBLE" if p["eligible"] else "out", "; ".join(p["fails"])[:200]))
 print("STAGE 1 DECISION: %s  stack = %s  | %s" % (DEC["decision"], DEC["stack"], DEC["why"]))
 print("(the founder confirms the stack before stage 2 starts; NO_STACK = nothing is chosen and the live system stays)")
-json.dump({"label": LABEL, "adapter": ADAPTER_REPO, "repo_head": HEAD, "vllm_version": VLLM_VERSION, "results": RES, "decision": DEC, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/serving_smoke_report.json", "w"), indent=1, default=str)
+json.dump({"label": LABEL, "adapter": ADAPTER_REPO, "adapter_revision": ADAPTER_REVISION, "adapter_subdir": ADAPTER_SUBDIR, "repo_head": HEAD, "vllm_version": VLLM_VERSION, "results": RES, "decision": DEC, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/serving_smoke_report.json", "w"), indent=1, default=str)
 print("wall hours:", round((time.time() - T0) / 3600, 2), "| download serving_smoke_report.json; every stored reply is for a PERSON to read (R38)")
 '''
 
