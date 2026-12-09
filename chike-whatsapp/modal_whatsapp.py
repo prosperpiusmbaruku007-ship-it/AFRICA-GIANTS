@@ -435,10 +435,18 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     settings = _settings()
     from datetime import datetime as _dt0, timezone as _tz0
     arrived_at = arrived_at or _dt0.now(_tz0.utc).isoformat(timespec="seconds")     # when the QUESTION arrived (the webhook passes it); a job that starts late must not look like a later question
+    # THE LEXICAL SAFETY PRE-CHECK (founder, 2026-12-09): BEFORE the daily-limit gate, so a participant over the limit never gets the limit notice instead of the safety reply. A hit bypasses the limit and sends the message
+    # through the v2 path (frame -> safety reply); if the model cannot be reached the matching fixed string is sent directly (handler_core.safety_direct_result). Never for a retry or a check-only run; off with SAFETY_IMMEDIATE=0.
+    _safety_hint = None
+    if not retry_of and not check_only and settings.safety_immediate:
+        try:
+            _safety_hint = core.safety_lexical_hit(text)
+        except Exception:                                            # noqa: BLE001
+            _safety_hint = None
     if retry_of:
         import dataclasses
         settings = dataclasses.replace(settings, slow_ack_after_s=0)    # 0 = the ack kill switch
-    elif not check_only and await _daily_limit_gate(sender, settings):                     # item C: a reviewer-requested retry never counts against the participant
+    elif not check_only and not _safety_hint and await _daily_limit_gate(sender, settings):                     # item C: a reviewer-requested retry never counts against the participant
         return {"fallback": False, "error_class": None, "supervision": None, "daily_limit": True}
 
     # CLARIFICATION MEMORY: a reply that fills the pending slot is answered AS the original question plus the filled value. The stored row keeps what the person actually typed.
@@ -464,6 +472,8 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
         _writer = False                                                  # fail closed: the 8B writes
     if _writer:
         _v2_on, _phrase_on = True, True
+    if _safety_hint:
+        _v2_on = True                                                # a distress message is always UNDERSTOOD by the frame (v1 has no safety_intent), whoever the sender is
     # THE COVERS GATE (founder, 2026-12-03, decision 1): in front of the v1 fact path, for a v2 sender ONLY (never a v1 sender). ON unless CORE_V2_COVERS is explicitly 0/false/no/off: a rollback needs
     # no code change. A failed gate falls to v1 inside the pipeline; it never blocks a question.
     _covers_on = bool(_v2_on and os.environ.get("CORE_V2_COVERS", "1").strip().lower() not in ("0", "false", "no", "off"))
@@ -494,7 +504,14 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
                 _raw_session = CORE_SESSIONS.get(_sess_key)
             except Exception:                                            # noqa: BLE001
                 _raw_session = None                                      # an unreadable memory is a fresh conversation
-            out = await ChikeModel().run_v2.remote.aio(message, _raw_session, _phrase_on, None, False, _covers_on, _cards_on)
+            try:
+                out = await ChikeModel().run_v2.remote.aio(message, _raw_session, _phrase_on, None, False, _covers_on, _cards_on)
+            except Exception:                                        # noqa: BLE001
+                _direct = core.safety_direct_result(_safety_hint) if _safety_hint else None
+                if _direct is None:
+                    raise
+                captured["v2_fallback"] = "inference unreachable: lexical safety string sent directly"
+                return _direct
             if isinstance(out, dict) and isinstance(out.get("session"), dict):
                 try:
                     CORE_SESSIONS.put(_sess_key, out["session"])
@@ -502,7 +519,8 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
                     print(f"[core_v2] session write failed ({type(e).__name__})")
             if isinstance(out, dict) and out.get("fallback_v1"):         # the core was unreachable: answer with v1, never silence
                 captured["v2_fallback"] = str(out.get("error") or "core error")[:120]
-                out = await ChikeModel().run.remote.aio(message)
+                _direct = core.safety_direct_result(_safety_hint) if _safety_hint else None
+                out = _direct if _direct is not None else await ChikeModel().run.remote.aio(message)       # a lexical safety hit gets the fixed string, never a tax answer from the 8B
             _note_model_touch()
             if isinstance(out, dict) and (out.get("served_by") or {}).get("core"):
                 _note_core_touch()                                   # a v2 turn that really called core: it is warm now
@@ -677,6 +695,8 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
         alert_reviewers=None if (retry_of or check_only) else _alert_reviewers)
     if retry_of:
         row["retry_of"] = retry_of
+    if _safety_hint:
+        row["safety_lexical_hint"] = _safety_hint                    # which net caught it (the frame's own decision is in `safety_kind` / `supervision`)
     row.update(disclosure)
     if _completed["text"]:
         row["typed"] = text                                              # what the person actually sent (the row's `question` is the completed text)

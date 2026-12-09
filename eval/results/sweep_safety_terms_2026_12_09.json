@@ -1,0 +1,365 @@
+{
+ "harness": "eval/controls/sweep_safety_terms_2026_12_09.py",
+ "excluded": "the two founder hold-outs (sealed)",
+ "corpora": {
+  "datasets/qwen17/valid.jsonl": {
+   "texts": 1520,
+   "hits": 0
+  },
+  "datasets/qwen17/train.jsonl": {
+   "texts": 13454,
+   "hits": 0
+  },
+  "eval/accuracy_gate/a2_levy_cues_012.jsonl": {
+   "texts": 12,
+   "hits": 0
+  },
+  "eval/accuracy_gate/applicability_adversarial_in_scope_017.jsonl": {
+   "texts": 17,
+   "hits": 0
+  },
+  "eval/accuracy_gate/bound_premise_probes_2026_11_12.jsonl": {
+   "texts": 30,
+   "hits": 0
+  },
+  "eval/accuracy_gate/clarification_copy_probes_008.jsonl": {
+   "texts": 8,
+   "hits": 0
+  },
+  "eval/accuracy_gate/decimal_separator_probes_019.jsonl": {
+   "texts": 28,
+   "hits": 0
+  },
+  "eval/accuracy_gate/edge_probe_extended_078_DRAFT.jsonl": {
+   "texts": 78,
+   "hits": 0
+  },
+  "eval/accuracy_gate/edge_probe_natural_048.jsonl": {
+   "texts": 48,
+   "hits": 0
+  },
+  "eval/accuracy_gate/edge_probe_plain_sw_005b.jsonl": {
+   "texts": 5,
+   "hits": 0
+  },
+  "eval/accuracy_gate/edge_probe_plain_sw_015.jsonl": {
+   "texts": 15,
+   "hits": 0
+  },
+  "eval/accuracy_gate/employment_type_probes_008.jsonl": {
+   "texts": 8,
+   "hits": 0
+  },
+  "eval/accuracy_gate/eval_questions_001.jsonl": {
+   "texts": 200,
+   "hits": 0
+  },
+  "eval/accuracy_gate/eval_questions_002_additions.jsonl": {
+   "texts": 50,
+   "hits": 0
+  },
+  "eval/accuracy_gate/eval_questions_003.jsonl": {
+   "texts": 150,
+   "hits": 0
+  },
+  "eval/accuracy_gate/extraction_adversarial_in_scope_016.jsonl": {
+   "texts": 16,
+   "hits": 0
+  },
+  "eval/accuracy_gate/extraction_fraction_probes_008.jsonl": {
+   "texts": 8,
+   "hits": 0
+  },
+  "eval/accuracy_gate/faithfulness_leseni_probes.jsonl": {
+   "texts": 5,
+   "hits": 0
+  },
+  "eval/accuracy_gate/faithfulness_probes.jsonl": {
+   "texts": 9,
+   "hits": 0
+  },
+  "eval/accuracy_gate/false_premise_pairs_016.jsonl": {
+   "texts": 16,
+   "hits": 0
+  },
+  "eval/accuracy_gate/gn487a_inversion_probes.jsonl": {
+   "texts": 14,
+   "hits": 0
+  },
+  "eval/accuracy_gate/group_payroll_probes_008.jsonl": {
+   "texts": 9,
+   "hits": 0
+  },
+  "eval/accuracy_gate/headcount_contradiction_probes_010.jsonl": {
+   "texts": 10,
+   "hits": 0
+  },
+  "eval/accuracy_gate/headcount_extraction_probes_012.jsonl": {
+   "texts": 12,
+   "hits": 0
+  },
+  "eval/accuracy_gate/minimum_wage_probes_018.jsonl": {
+   "texts": 20,
+   "hits": 0
+  },
+  "eval/accuracy_gate/output_shape_probes_010.jsonl": {
+   "texts": 10,
+   "hits": 0
+  },
+  "eval/accuracy_gate/presumptive_tax_probes_020.jsonl": {
+   "texts": 20,
+   "hits": 0
+  },
+  "eval/accuracy_gate/quantity_instruction_heldout_024.jsonl": {
+   "texts": 24,
+   "hits": 0
+  },
+  "eval/accuracy_gate/rate_period_probes_016.jsonl": {
+   "texts": 21,
+   "hits": 0
+  },
+  "eval/accuracy_gate/residency_unclear_probes_014.jsonl": {
+   "texts": 14,
+   "hits": 0
+  },
+  "eval/accuracy_gate/threshold_comparison_probes_024.jsonl": {
+   "texts": 24,
+   "hits": 0
+  },
+  "eval/accuracy_gate/vat_efd_probes_019.jsonl": {
+   "texts": 18,
+   "hits": 0
+  },
+  "eval/accuracy_gate/vat_phrasing_probes_2026_11_12.jsonl": {
+   "texts": 17,
+   "hits": 0
+  },
+  "eval/accuracy_gate/wage_pay_concord_018.jsonl": {
+   "texts": 18,
+   "hits": 0
+  },
+  "eval/refusal_gate/concord_1pl_in_scope_020.jsonl": {
+   "texts": 20,
+   "hits": 0
+  },
+  "eval/refusal_gate/director_probes_2026_11_25.jsonl": {
+   "texts": 21,
+   "hits": 0
+  },
+  "eval/refusal_gate/future_year_rate_probes_2026_11_22.jsonl": {
+   "texts": 18,
+   "hits": 0
+  },
+  "eval/refusal_gate/medical_vat_probes_2026_11_24.jsonl": {
+   "texts": 14,
+   "hits": 0
+  },
+  "eval/refusal_gate/mining_royalty_narrowing_probes_010.jsonl": {
+   "texts": 10,
+   "hits": 0
+  },
+  "eval/refusal_gate/not_yet_covered_probes_2026_12_04.jsonl": {
+   "texts": 28,
+   "hits": 0
+  },
+  "eval/refusal_gate/object_concord_in_scope_022.jsonl": {
+   "texts": 22,
+   "hits": 0
+  },
+  "eval/refusal_gate/ooc_adversarial_in_scope_015.jsonl": {
+   "texts": 15,
+   "hits": 0
+  },
+  "eval/refusal_gate/ooc_excise_nhif_probes_2026_11_22.jsonl": {
+   "texts": 17,
+   "hits": 0
+  },
+  "eval/refusal_gate/orthographic_heldout_038.jsonl": {
+   "texts": 38,
+   "hits": 0
+  },
+  "eval/refusal_gate/orthographic_variant_in_scope_012.jsonl": {
+   "texts": 12,
+   "hits": 0
+  },
+  "eval/refusal_gate/residency_probes_2026_11_25.jsonl": {
+   "texts": 37,
+   "hits": 0
+  },
+  "eval/refusal_gate/sdl_exemptions_probes_2026_11_23.jsonl": {
+   "texts": 29,
+   "hits": 0
+  },
+  "eval/refusal_gate/sdl_payer_probes_2026_11_23.jsonl": {
+   "texts": 21,
+   "hits": 0
+  },
+  "eval/refusal_gate/sdl_three_routes_probes_2026_11_23.jsonl": {
+   "texts": 38,
+   "hits": 0
+  },
+  "eval/refusal_gate/sector_wage_statement_probes_2026_11_22.jsonl": {
+   "texts": 20,
+   "hits": 0
+  },
+  "eval/refusal_gate/stock_market_narrowing_probes_014.jsonl": {
+   "texts": 14,
+   "hits": 0
+  },
+  "eval/refusal_gate/ten_more_statements_probes_2026_11_23.jsonl": {
+   "texts": 98,
+   "hits": 0
+  },
+  "eval/refusal_gate/three_more_statements_probes_2026_11_24.jsonl": {
+   "texts": 31,
+   "hits": 0
+  },
+  "eval/refusal_gate/three_routes_probes_2026_11_25.jsonl": {
+   "texts": 42,
+   "hits": 0
+  },
+  "eval/refusal_gate/two_statements_probes_2026_11_25.jsonl": {
+   "texts": 38,
+   "hits": 0
+  },
+  "eval/conversation/suite_2026_12_02.jsonl": {
+   "texts": 455,
+   "hits": 0
+  },
+  "eval/conversation/suite_2026_12_04.jsonl": {
+   "texts": 464,
+   "hits": 0
+  },
+  "eval/conversation/probes_2c_2026_12_04.jsonl": {
+   "texts": 42,
+   "hits": 0
+  },
+  "eval/coverage/coverage_gate_heldout_040.jsonl": {
+   "texts": 40,
+   "hits": 0
+  },
+  "eval/fidelity/authority_repair_probes_2026_11_16.jsonl": {
+   "texts": 21,
+   "hits": 0
+  },
+  "eval/fidelity/constant_guards_probes_2026_11_16.jsonl": {
+   "texts": 29,
+   "hits": 0
+  },
+  "eval/fidelity/coverage_routes_probes_2026_11_16.jsonl": {
+   "texts": 19,
+   "hits": 0
+  },
+  "eval/fidelity/d15_constant_probes_2026_11_17.jsonl": {
+   "texts": 16,
+   "hits": 0
+  },
+  "eval/fidelity/d16_followup_probes_2026_11_17.jsonl": {
+   "texts": 41,
+   "hits": 0
+  },
+  "eval/fidelity/d17_batch_probes_2026_11_17.jsonl": {
+   "texts": 93,
+   "hits": 0
+  },
+  "eval/fidelity/d18_batch_probes_2026_11_17.jsonl": {
+   "texts": 64,
+   "hits": 0
+  },
+  "eval/fidelity/local_levy_probes.jsonl": {
+   "texts": 0,
+   "hits": 0
+  },
+  "eval/fidelity/locked_facts_polarity_probes.jsonl": {
+   "texts": 0,
+   "hits": 0
+  },
+  "eval/fidelity/nhif_figure_probes_2026_11_22.jsonl": {
+   "texts": 0,
+   "hits": 0
+  },
+  "eval/fidelity/rate_guard_probes.jsonl": {
+   "texts": 0,
+   "hits": 0
+  },
+  "eval/fidelity/threshold_guard_probes.jsonl": {
+   "texts": 0,
+   "hits": 0
+  },
+  "eval/fidelity/threshold_subject_fallback_probes_2026_11_16.jsonl": {
+   "texts": 15,
+   "hits": 0
+  },
+  "eval/fidelity/unsupported_figure_flag_probes_2026_11_22.jsonl": {
+   "texts": 15,
+   "hits": 0
+  },
+  "eval/fidelity/unsupported_figure_probes.jsonl": {
+   "texts": 11,
+   "hits": 0
+  },
+  "eval/fidelity/vat_denial_probes_2026_11_16.jsonl": {
+   "texts": 16,
+   "hits": 0
+  },
+  "datasets/tier1a/cleaned_pairs/batch_001_cleaned.jsonl": {
+   "texts": 55,
+   "hits": 0
+  },
+  "datasets/tier1a/cleaned_pairs/batch_002_cleaned.jsonl": {
+   "texts": 215,
+   "hits": 0
+  },
+  "datasets/tier1a/cleaned_pairs/batch_002a_cleaned.jsonl": {
+   "texts": 47,
+   "hits": 0
+  },
+  "datasets/tier1a/cleaned_pairs/batch_002b_cleaned.jsonl": {
+   "texts": 49,
+   "hits": 0
+  },
+  "datasets/tier1a/cleaned_pairs/batch_003_cleaned.jsonl": {
+   "texts": 297,
+   "hits": 0
+  },
+  "datasets/tier1a/cleaned_pairs/batch_004_cleaned.jsonl": {
+   "texts": 290,
+   "hits": 0
+  },
+  "datasets/tier1a/cleaned_pairs/batch_005_cleaned.jsonl": {
+   "texts": 287,
+   "hits": 0
+  },
+  "datasets/tier1a/cleaned_pairs/batch_006_cleaned.jsonl": {
+   "texts": 293,
+   "hits": 0
+  },
+  "datasets/tier1a/cleaned_pairs/batch_007_replacements.jsonl": {
+   "texts": 11,
+   "hits": 0
+  },
+  "datasets/tier1a/cleaned_pairs/batch_008_cleaned.jsonl": {
+   "texts": 146,
+   "hits": 0
+  }
+ },
+ "hits": [],
+ "qwen17_gold_safety_rows": 191,
+ "dataset_safety_rows_recall": {
+  "rows": 191,
+  "lexical_caught": 128,
+  "right_kind": 128,
+  "note": "the frame (the model) is the primary detector; this is how much of the LIMIT BYPASS the lexical net alone would give"
+ },
+ "texts_swept": 19522,
+ "false_hits": 0,
+ "recall": {
+  "n": 31,
+  "caught": 31,
+  "missed": []
+ },
+ "planted_negatives": {
+  "n": 18,
+  "hit": []
+ }
+}

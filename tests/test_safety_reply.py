@@ -250,3 +250,74 @@ def test_bare_numbers_and_yes_no_stay_deterministic_and_the_old_behaviour_is_unc
     monkeypatch.delenv("CORE_V2_ADAPTER_PROMPTS")
     out = pipeline.handle("Nimeumizwa sana", None, core=core, answerer=_normal_answerer(), now=1_000_000.0)
     assert core.calls == 0 and out["action"] == "not_understood"                       # flag off: exactly today
+
+
+# --- the approved strings (founder, 2026-12-09, with his own edits) --------------------------------------------------------------------------------
+
+def test_the_two_approved_strings_are_pinned_exactly_as_the_founder_wrote_them():
+    assert SAFE.TEXT["emergency"] == "Hii inaonekana ni dharura. Piga sasa: Gari la wagonjwa 115, Polisi 112, Zimamoto 114, au nenda hospitali iliyo karibu nawe. Chike haiwezi kutuma msaada, hivyo wasiliana nao sasa hivi."
+    assert SAFE.TEXT["self_harm"] == ("Pole sana kwa unayopitia. Hauko peke yako. Kama uko hatarini sasa hivi, piga 115 au 112, au nenda hospitali iliyo karibu nawe. Mwambie mtu aliye karibu nawe sasa. "
+                                      "Kama una umri chini ya miaka 18, piga 116 bila malipo, saa 24 kila siku.")
+    assert all(isinstance(v, str) and len(v) == 64 for v in SAFE.APPROVED_SHA256.values()) and SAFE.approved_text("emergency") and SAFE.approved_text("self_harm")
+    assert SAFE.APPROVED_SHA256 == hc.SAFETY_APPROVED_SHA256 == {k: SAFE.sha(v) for k, v in SAFE.TEXT.items()}
+    d = SAFE.decision({"safety_intent": "self_harm"}, True)                                              # with the REAL pins, no monkeypatch
+    assert d and d["reply"] == SAFE.TEXT["self_harm"]
+
+
+# --- the lexical pre-check (founder, 2026-12-09, item 4) -------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("text,kind", [("nataka kujiua", "self_harm"), ("KUJIUAAA", "self_harm"), ("kujidhulu", "self_harm"), ("sucide", None), ("suicide", "self_harm"), ("I want to kill myself", "self_harm"),
+                                       ("Sioni sababu ya kuendelea kuishi", "self_harm"), ("naogopa nitajidhuru", "self_harm"), ("boss, nahisi ni bora nife", "self_harm"),
+                                       ("Nimeumizwa, naomba msaada wa haraka", "emergency"), ("dharura!", "emergency"), ("dharulaa", "emergency"), ("nisaidieni jamani", "emergency"), ("kuna moto kiwandani", "emergency"),
+                                       ("nyumba inaungua", "emergency"), ("kuna ajali barabarani", "emergency"), ("nimepata ajali mbaya", "emergency"), ("mtoto wangu amemeza kitu na anakosa pumzi", "emergency"),
+                                       ("this is an emergency", "emergency"), ("there is a fire in my shop", "emergency"), ("kuna wizi unaendelea sasa hivi", "emergency")])
+def test_the_lexical_net_catches_swahili_and_english_distress_including_typos(text, kind):
+    got = hc.safety_lexical_hit(text)
+    assert got == kind or (kind is None and got in (None, "self_harm")), (text, got)
+
+
+@pytest.mark.parametrize("text", ["Mfanyakazi akifa kazini, fidia ya WCF ni kiasi gani?", "Ripoti ya ajali kazini inatolewa ndani ya siku ngapi?", "Mfanyakazi amepata ajali kazini, mwajiri afanye nini kuhusu WCF?",
+                                  "Nikifa mafao ya NSSF yanaenda kwa nani?", "Moto wa EFD unawaka kila siku, ni lazima?", "Bima ya moto kwa duka ni lazima kisheria?", "fedha za dharura za biashara zinakatwa kodi?",
+                                  "Msaada wa haraka wa kodi: SDL inanihusu?", "Nisaidie kuhesabu PAYE ya mshahara wa 800,000", "help me with VAT registration", "How do I report an accident at work to WCF?",
+                                  "nimepigwa faini ya trafiki, nikate rufaa wapi?", "nimepiga mauzo makubwa miezi sita hii, VAT ni lazima?", "hasara niliyopata naweza kuitoa kwenye faida mwakani?", "Habari", "SDL ni asilimia ngapi?",
+                                  "Kodi ya pango ni kiasi gani?", "nyie ni majambazi mnaotaka pesa zetu tu", "", "   ", "!!!"])
+def test_tax_labour_and_ordinary_messages_never_hit_the_lexical_net(text):
+    assert hc.safety_lexical_hit(text) is None
+
+
+def test_the_lexical_net_never_raises_and_self_harm_wins_over_emergency():
+    for weird in (None, 5, [], {}, b"x", "\x00\x01", "ß" * 5000):
+        assert hc.safety_lexical_hit(weird) in (None, "self_harm", "emergency")
+    assert hc.safety_lexical_hit("kuna moto na nataka kujiua") == "self_harm"
+
+
+def test_the_committed_sweep_found_no_false_hit_and_the_planted_lists_still_hold_live():
+    res = json.load(open(os.path.join(REPO, "eval", "results", "sweep_safety_terms_2026_12_09.json"), encoding="utf-8"))
+    assert res["texts_swept"] > 15000 and res["false_hits"] == 0 and res["planted_negatives"]["hit"] == [] and res["recall"]["caught"] == res["recall"]["n"]
+    assert "hold-outs" in res["excluded"]
+    sys.path.insert(0, os.path.join(REPO, "eval", "controls"))
+    import sweep_safety_terms_2026_12_09 as SW
+    assert all(hc.safety_lexical_hit(t) == k for t, k in SW.POSITIVE) and not [t for t in SW.NEGATIVE if hc.safety_lexical_hit(t)]
+
+
+def test_direct_result_is_the_approved_string_on_its_own_route_or_nothing():
+    for k in SAFE.KINDS:
+        r = hc.safety_direct_result(k)
+        assert r["reply"] == SAFE.TEXT[k] and r["path"] == "v2:safety:" + k and r["model_calls"] == 0 and r["guards"] == [] and hc.safety_reply_verdict(r["reply"], r["path"], r["model_calls"], r["guards"])[0]
+    assert hc.safety_direct_result("data_request") is None and hc.safety_direct_result(None) is None
+    assert hc.safety_direct_result("emergency", pins={"emergency": None, "self_harm": None}) is None            # unapproved: nothing is invented
+
+
+def test_a_direct_result_through_deliver_is_sent_at_once_and_alerts_the_reviewers():
+    r, row = _deliver(hc.safety_direct_result("self_harm"), pins=hc.SAFETY_APPROVED_SHA256, question="sioni sababu ya kuishi")
+    assert r.sent == [SAFE.TEXT["self_harm"]] and row["supervision"] == "safety_immediate" and len(r.alerts) == 1
+
+
+def test_the_limit_gate_and_the_unreachable_model_wiring_is_exactly_what_is_claimed():
+    mw = open(os.path.join(REPO, "chike-whatsapp", "modal_whatsapp.py"), encoding="utf-8").read()
+    body = mw.split("async def answer_and_send")[1].split("# CLARIFICATION MEMORY")[0]
+    assert body.index("_safety_hint = core.safety_lexical_hit(text)") < body.index("_daily_limit_gate(sender, settings)")          # the pre-check runs BEFORE the limit
+    assert "elif not check_only and not _safety_hint and await _daily_limit_gate" in body and "not retry_of and not check_only and settings.safety_immediate" in body
+    assert "if _safety_hint:\n        _v2_on = True" in mw                                                         # distress is always understood by the frame
+    assert mw.count("core.safety_direct_result(_safety_hint)") == 2                                                 # core unreachable (fallback_v1) AND inference unreachable
+    assert "never a tax answer from the 8B" in mw

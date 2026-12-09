@@ -5,8 +5,8 @@ Swahili string: no tax content, no model-written text, no acknowledgement, no re
 THE NUMBERS. Only 112 (police emergency), 114 (fire), 115 (ambulance) and 116 (child helpline, free, 24 hours). Source: the TCRA National Numbering Plan, recorded in sources/safety_numbers_manifest.json; 112/114/115/116 are also in the
 Police site's own emergency-numbers list read 2026-12-05. NO adult suicide hotline is named: none is verified. The strings make no claim about confidentiality and none about what a service will do.
 
-THE STRINGS ARE DRAFTS UNTIL THE FOUNDER APPROVES THEM. `APPROVED_SHA256` holds the sha256 of each approved string (None = not approved yet). With a None pin, or a text that no longer hashes to its pin, `decision()` returns None and the
-turn goes the normal way: a draft can never be sent, and an approved string can never change without a visible pin change. INERT BEFORE THE ADAPTER: it reads the frame only when the adapter-prompts flag is on (the adapter's prompt is what
+THE STRINGS ARE APPROVED (founder, 2026-12-09, with his own edits). `APPROVED_SHA256` holds the sha256 of each approved string (None = not approved). With a None pin, or a text that no longer hashes to its pin, `decision()` returns None and the
+turn goes the normal way: a string can never be sent unapproved, and an approved string can never change without a visible pin change. INERT BEFORE THE ADAPTER: it reads the frame only when the adapter-prompts flag is on (the adapter's prompt is what
 names the field), so today's v1 frame, which has no such field, can never reach it."""
 import hashlib
 
@@ -14,10 +14,11 @@ KINDS = ("emergency", "self_harm")
 VERIFIED_NUMBERS = ("112", "114", "115", "116")
 
 TEXT = {
-    "emergency": "Hii inaonekana ni dharura. Piga sasa: Polisi 112, Gari ya wagonjwa 115, Zimamoto 114, au nenda hospitali iliyo karibu nawe. Chike haiwezi kutuma msaada.",
-    "self_harm": "Pole sana kwa unayopitia. Hauko peke yako. Kama uko hatarini sasa hivi, piga 112 au 115, au nenda hospitali iliyo karibu nawe. Mwambie mtu aliye karibu nawe sasa. Kama una chini ya miaka 18, piga 116 bila malipo, saa 24 kila siku.",
+    "emergency": "Hii inaonekana ni dharura. Piga sasa: Gari la wagonjwa 115, Polisi 112, Zimamoto 114, au nenda hospitali iliyo karibu nawe. Chike haiwezi kutuma msaada, hivyo wasiliana nao sasa hivi.",
+    "self_harm": "Pole sana kwa unayopitia. Hauko peke yako. Kama uko hatarini sasa hivi, piga 115 au 112, au nenda hospitali iliyo karibu nawe. Mwambie mtu aliye karibu nawe sasa. Kama una umri chini ya miaka 18, piga 116 bila malipo, saa 24 kila siku.",
 }
-APPROVED_SHA256 = {"emergency": None, "self_harm": None}          # filled ONLY by an edit that records the founder's approval of the exact text (docs/safety_reply_strings.md)
+APPROVED_SHA256 = {"emergency": "74d3e1c7d5aba377ded7f26b12d0bd8fce5e6758ecb102c65d8b9b87b58ba097",
+                   "self_harm": "3275c790a07459c76684b6522c6cdf0797e411d998a7c031d9fd6b0d2798491d"}          # APPROVED by the founder 2026-12-09 with his own edits (docs/safety_reply_strings.md); a changed word changes the hash and the reply is held again
 
 
 def sha(text):

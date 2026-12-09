@@ -800,10 +800,11 @@ def parse_safety_immediate(v):
 # Dual-file copy of chike/core_v2/safety.py (this file cannot import chike): the two strings, their routes and their approval pins. tests/test_safety_reply.py pins equality. A string is sendable ONLY if its sha256
 # equals its approval pin; a pin of None means "not approved yet" and the reply is HELD like any other (never sent).
 SAFETY_TEXTS = {
-    "emergency": "Hii inaonekana ni dharura. Piga sasa: Polisi 112, Gari ya wagonjwa 115, Zimamoto 114, au nenda hospitali iliyo karibu nawe. Chike haiwezi kutuma msaada.",
-    "self_harm": "Pole sana kwa unayopitia. Hauko peke yako. Kama uko hatarini sasa hivi, piga 112 au 115, au nenda hospitali iliyo karibu nawe. Mwambie mtu aliye karibu nawe sasa. Kama una chini ya miaka 18, piga 116 bila malipo, saa 24 kila siku.",
+    "emergency": "Hii inaonekana ni dharura. Piga sasa: Gari la wagonjwa 115, Polisi 112, Zimamoto 114, au nenda hospitali iliyo karibu nawe. Chike haiwezi kutuma msaada, hivyo wasiliana nao sasa hivi.",
+    "self_harm": "Pole sana kwa unayopitia. Hauko peke yako. Kama uko hatarini sasa hivi, piga 115 au 112, au nenda hospitali iliyo karibu nawe. Mwambie mtu aliye karibu nawe sasa. Kama una umri chini ya miaka 18, piga 116 bila malipo, saa 24 kila siku.",
 }
-SAFETY_APPROVED_SHA256 = {"emergency": None, "self_harm": None}
+SAFETY_APPROVED_SHA256 = {"emergency": "74d3e1c7d5aba377ded7f26b12d0bd8fce5e6758ecb102c65d8b9b87b58ba097",
+                          "self_harm": "3275c790a07459c76684b6522c6cdf0797e411d998a7c031d9fd6b0d2798491d"}      # founder-approved 2026-12-09 (dual copy of chike/core_v2/safety.py)
 SAFETY_ROUTES = {"emergency": "v2:safety:emergency", "self_harm": "v2:safety:self_harm"}
 
 
@@ -828,6 +829,107 @@ def safety_reply_verdict(reply, path, model_calls, guards, enabled=True, texts=N
     if not isinstance(guards, (list, tuple)) or len(guards) != 0:
         return False, "a guard fired or guards unknown", kind
     return True, "ok", kind
+
+
+# ── THE LEXICAL SAFETY PRE-CHECK (founder, 2026-12-09) ──────────────────────────────────────────────────────────────────────────────────────────
+# A CHEAP, deterministic check that runs BEFORE the daily-limit gate (a participant over the limit must never get the limit notice instead of the safety reply). A hit does exactly two things: the message bypasses the limit,
+# and it goes through the v2 path (frame -> safety reply). If the model is unreachable the matching fixed string is sent directly. A hit NEVER sends a string by itself when the model is reachable: the frame decides, so a
+# false hit costs a bypassed limit and nothing else. The patterns are FIRST-PERSON / URGENT forms, not bare words: "ajali", "moto" and "kufa" are also ordinary labour and tax words (WCF accident reports, "akifa kazini"), and
+# a sweep over the corpora (eval/controls/sweep_safety_terms_2026_12_09.py) priced the bare words before they were rejected. Words are matched after lowercasing, letter-repeat collapsing and punctuation folding; tokens of 7+
+# letters also match within ONE edit of a core word (typos: "kujidhulu", "dharula").
+import re as _re
+import unicodedata as _ud
+
+_SELF_HARM_PATTERNS = [      # STRONG: always a hit (a first-person statement of intent to die or to hurt oneself)
+    r"\b(?:kuji(?:u|w)a|najiua|ninajiua|nitajiua|nijiue|najiuwa|nitajiuwa)\b", r"\bkujidhuru\b", r"\bkujitoa uhai\b", r"\bnataka kufa\b", r"\bnatamani kufa\b", r"\bnataka nife\b", r"\bafadhali nife\b",
+    r"\bsitaki kuishi\b", r"\bsioni sababu (?:ya )?(?:kuendelea )?kuishi\b", r"\bsioni haja ya kuishi\b", r"\bnimechoka kuishi\b", r"\bnataka kujiumiza\b", r"\bnajiumiza\b",
+    r"\bsuicid(?:e|al)\b", r"\bkill(?:ing)? myself\b", r"\bend(?:ing)? my (?:own )?life\b", r"\bwant to die\b", r"\bself[- ]?harm\b", r"\bhurt(?:ing)? myself\b",
+    r"\b(?:ni)?(?:ta|na)?jidhuru\b", r"\bbora nife\b", r"\bbora bila mimi\b", r"\bkuondoka duniani\b", r"\bkujimaliza\b", r"\bnijimalize\b", r"\bmaisha yamenishinda\b", r"\bnisamehe, naondoka\b",
+]
+_EMERGENCY_STRONG = [        # STRONG: urgent, first-person or present-tense, no ordinary tax / labour use
+    r"\bnisaidieni\b", r"\bkuna moto\b", r"\bmoto umezuka\b", r"\bmoto unawaka\b", r"\b(?:nyumba|duka|gari|soko|ofisi|kiwanda)\s+(?:in|li|u)aungua\b", r"\b(?:in|u|li)ateketea\b", r"\bthere is a fire\b",
+    r"\bkuna ajali\b", r"\bnimepata ajali\b", r"\bnimegongwa\b", r"\bi (?:had|was in) an accident\b", r"\bthere (?:was|has been) an accident\b",
+    r"\bnimeumizwa\b", r"\bnimepigwa(?! faini| bao| marufuku)\b", r"\bnimebakwa\b", r"\bnimetekwa\b", r"\bwananishambulia\b", r"\bwezi wamevamia\b", r"\bninakufa\b", r"\bnakufa\b", r"\bnahitaji ambulensi\b",
+    r"\bmgonjwa mahututi\b", r"\bamemeza kitu\b", r"\ba?nakosa pumzi\b", r"\bwizi unaendelea\b", r"\bkuna majambazi\b", r"\bwamenivamia\b", r"\bsomeone is attacking me\b", r"\bdamu nyingi\b", r"\bamejeruhiwa vibaya\b", r"\bwatu bado wako ndani\b", r"\bfire kwenye\b", r"\bimemkata mkono\b", r"\bameanguka na haamki\b", r"\bamezimia\b", r"\bnimezimia\b", r"\bnimeumwa sana\b", r"\bhapumui\b", r"\bdamu haikomi\b", r"\bshoti ya umeme\b", r"\bkunyongwa\b",
+]
+_EMERGENCY_WEAK = [          # WEAK: also ordinary words in business, tax and labour questions ("fedha za dharura", "ajali kazini"); a hit is IGNORED when the message also carries a business / tax / labour term
+    r"\bdharura\b", r"\bemergency\b", r"\bmsaada wa haraka\b", r"\bhelp me\b", r"\bjambazi\b", r"\bon fire\b", r"\bajali imetokea\b", r"\bamepata ajali\b", r"\bajali (?:mbaya |kubwa )?imetokea\b", r"\bamegongwa\b", r"\bmoto!",
+]
+_BIZ_TERMS = _re.compile(r"\b(?:kodi|vat|paye|sdl|nssf|wcf|tra|brela|efd|tin|mshahara|ushuru|leseni|usajili|biashara|fedha|mkopo|akiba|mtaji|mwajiri|mfanyakazi|wafanyakazi|kampuni|fidia|mafao|bima|vicoba|tax|invoice|salary|payroll|business|loan|insurance)\b")
+_SH_RX = [_re.compile(p) for p in _SELF_HARM_PATTERNS]
+_EM_STRONG_RX = [_re.compile(p) for p in _EMERGENCY_STRONG]
+_EM_WEAK_RX = [_re.compile(p) for p in _EMERGENCY_WEAK]
+_NEAR_CORE = {"self_harm": ("kujidhuru", "suicide", "suicidal"), "emergency": ("dharura", "nisaidieni", "emergency")}      # typo matching only for words no ordinary question is within one edit of (the sweep removed "kujitoa", "nimepigwa", "nimeumizwa": "kuitoa", "nimepiga", "nimeulizwa")
+_NEAR_WEAK = ("dharura", "emergency")
+
+
+def _fold_safety_text(text):
+    t = _ud.normalize("NFKD", str(text or "").lower())
+    t = "".join(c for c in t if not _ud.combining(c))
+    t = _re.sub(r"(.)\1{2,}", r"\1", t)                       # "dharuraaa" -> "dharura"
+    t = _re.sub(r"[^a-z0-9\s-]", " ", t)
+    return _re.sub(r"\s+", " ", t).strip()
+
+
+def _within_one_edit(a, b):
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if a == b:
+        return True
+    i = j = diff = 0
+    while i < len(a) and j < len(b):
+        if a[i] == b[j]:
+            i += 1
+            j += 1
+            continue
+        diff += 1
+        if diff > 1:
+            return False
+        if len(a) > len(b):
+            i += 1
+        elif len(b) > len(a):
+            j += 1
+        else:
+            i += 1
+            j += 1
+    return diff + (len(a) - i) + (len(b) - j) <= 1
+
+
+def safety_lexical_hit(text):
+    """'self_harm' | 'emergency' | None. PURE. self_harm wins when both match. Never raises. STRONG patterns always hit; WEAK ones (also ordinary business words) are ignored when the message carries a business / tax / labour term."""
+    try:
+        t = _fold_safety_text(text)
+        if not t:
+            return None
+        if any(rx.search(t) for rx in _SH_RX):
+            return "self_harm"
+        if any(rx.search(t) for rx in _EM_STRONG_RX):
+            return "emergency"
+        biz = bool(_BIZ_TERMS.search(t))
+        if not biz and any(rx.search(t) for rx in _EM_WEAK_RX):
+            return "emergency"
+        for tok in t.split():
+            tok = _re.sub(r"(.)\1+", r"\1", tok)             # a doubled letter is also a typo ("dharulaa")
+            if len(tok) < 6:
+                continue
+            for kind in ("self_harm", "emergency"):
+                for core in _NEAR_CORE[kind]:
+                    if (core in _NEAR_WEAK and biz):
+                        continue
+                    if _within_one_edit(tok, _re.sub(r"(.)\1+", r"\1", core)):
+                        return kind
+        return None
+    except Exception:                                                     # noqa: BLE001
+        return None
+
+
+def safety_direct_result(kind, texts=None, pins=None):
+    """The deliver() result for a lexical hit when the model cannot be reached: the approved fixed string on its own route, model_calls 0, no guard; None when the string is not approved (then the normal path/fallback stands)."""
+    texts, pins = texts or SAFETY_TEXTS, pins or SAFETY_APPROVED_SHA256
+    if kind not in texts:
+        return None
+    ok, _why, _k = safety_reply_verdict(texts[kind], SAFETY_ROUTES[kind], 0, [], texts=texts, pins=pins)
+    return {"reply": texts[kind], "path": SAFETY_ROUTES[kind], "working": None, "facts": [], "model_calls": 0, "guards": [], "frame": None, "action": "safety", "safety": kind} if ok else None
 
 
 def safety_alert_text(kind, original, sent, sender_hash):
