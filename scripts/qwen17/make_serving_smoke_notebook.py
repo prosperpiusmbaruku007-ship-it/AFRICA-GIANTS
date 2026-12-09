@@ -33,6 +33,7 @@ print("vllm install:", ("ok: vllm==" + str((VLLM_ENV or {}).get("installed_versi
 '''
 
 C5 = r'''# CELL 5 - RUN THE SETUPS: one chain per GPU, one subprocess per setup (a setup that cannot run writes its exact reason and the chain goes on).
+import os, subprocess, sys, threading, time      # own imports: cell 4 used to import threading and the install code moved to cell 2 (a NameError on Kaggle, 2026-12-10)
 sys.path.insert(0, REPO_DIR + "/scripts/qwen17")
 def run_chain(gpu, chain):
     for mode in chain:
