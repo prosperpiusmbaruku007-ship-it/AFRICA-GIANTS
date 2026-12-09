@@ -34,7 +34,7 @@ def test_the_handler_wiring_sends_every_non_retry_sender_through_v2_with_the_phr
 def test_the_handler_block_really_runs_four_cases():
     """Run the REAL block (extracted by AST text) against a fake `core`: writer on + normal sender => v2 and phrase; retry => neither; flag off => unchanged; a broken core => fail closed."""
     seg = MW.split("    try:\n        _writer = bool(")[1].split("    # THE COVERS GATE")[0]
-    src = "def run(core, os, retry_of, _v2_on, _phrase_on):\n    try:\n        _writer = bool(" + seg.rstrip() + "\n    return _v2_on, _phrase_on, _writer\n"
+    src = "def run(core, os, retry_of, _v2_on, _phrase_on, _safety_hint=None):\n    try:\n        _writer = bool(" + seg.rstrip() + "\n    return _v2_on, _phrase_on, _writer\n"
     ns = {}
     exec(compile(ast.parse(src), "block", "exec"), ns)
     fake_os = lambda v: types.SimpleNamespace(environ={"CORE_V2_QWEN_WRITER": v})       # noqa: E731
@@ -43,6 +43,7 @@ def test_the_handler_block_really_runs_four_cases():
     assert ns["run"](hc, fake_os("0"), None, False, False) == (False, False, False)
     assert ns["run"](hc, fake_os("1"), None, True, False) == (True, True, True)
     assert ns["run"](types.SimpleNamespace(), fake_os("1"), None, False, False) == (False, False, False)      # core without the function: the 8B writes
+    assert ns["run"](hc, fake_os("0"), None, False, False, "self_harm") == (True, False, False)               # a lexical safety hit forces v2 (the frame decides) without switching the writer or the phrase step on
 
 
 def test_health_reports_the_parsed_writer_flag():
