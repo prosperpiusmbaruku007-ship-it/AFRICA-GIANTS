@@ -657,12 +657,12 @@ async def answer_and_send(sender: str, text: str, retry_of: str = None, sender_l
     disclosure = {}
     if settings.disclosure_enabled and not retry_of and not check_only:
         disclosure = await _ensure_disclosure(sender, settings, alias=sender_lid)
-    async def _alert_reviewers(alert_text):
+    async def _alert_reviewers(alert_text, transport):
         """The reviewer alert for an immediate safety reply: one plain WhatsApp text to EVERY reviewer on the roster (no link, nothing to approve). Returns how many were accepted; a failure for one never stops the others."""
         n = 0
         for number, _name in list(settings.roster):
             try:
-                ok, _detail = await _send_once(number, alert_text)
+                ok, _detail = await transport(number, alert_text)            # the SAME transport deliver was given (the check-only sink in a check run), never the real one directly
                 n += int(bool(ok))
             except Exception as e:                                   # noqa: BLE001
                 print(f"[safety] alert to a reviewer failed ({type(e).__name__})", flush=True)

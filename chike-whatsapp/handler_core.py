@@ -1155,7 +1155,7 @@ async def deliver(sender, text, ask, send_once, settings, build="dev",
             row["safety_alert_sent"] = 0
             if alert_reviewers is not None:
                 try:                                                         # best effort and AFTER the participant's send: an alert failure never delays or blocks the reply
-                    row["safety_alert_sent"] = int(await alert_reviewers(safety_alert_text(safety_kind, text, reply, row.get("sender_hash"))) or 0)
+                    row["safety_alert_sent"] = int(await alert_reviewers(safety_alert_text(safety_kind, text, reply, row.get("sender_hash")), send_once) or 0)
                 except Exception as e:                                       # noqa: BLE001
                     row["safety_alert_error"] = scrub(f"{type(e).__name__}: {e}", settings.secrets)
         elif settings.supervised and hold_reply is not None and error_class is None and not row.get("fallback") and isinstance(result, dict):

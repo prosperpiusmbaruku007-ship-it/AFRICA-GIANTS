@@ -161,8 +161,9 @@ class _R:
         self.held.append(text)
         return True, None
 
-    async def alert(self, text):
+    async def alert(self, text, transport=None):
         self.alerts.append(text)
+        assert transport is not None, "deliver must hand the alert the transport it was given"
         return 2
 
 
@@ -221,7 +222,7 @@ def test_a_normal_answer_is_untouched_and_a_failed_alert_never_blocks_the_partic
     r, row = _deliver({"reply": "SDL ni asilimia 3.5.", "path": "fact", "model_calls": 1, "guards": []})
     assert "SDL ni asilimia 3.5." not in r.sent and len(r.held) == 1 and r.alerts == []
 
-    async def boom(text):
+    async def boom(text, transport=None):
         raise RuntimeError("bridge down")
     r2, row2 = _deliver(_res("emergency"), alert=boom)
     assert r2.sent == [SAFE.TEXT["emergency"]] and row2["send_ok"] is True and "safety_alert_error" in row2
