@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 114,
-    "declared": 62,
+    "files": 116,
+    "declared": 64,
     "undeclared": 52,
     "superseded": 3
   },
@@ -207,6 +207,24 @@
       "kind": "statute",
       "edition": "R.E. 2023",
       "edition_evidence": "page header on every page: 'THE COMPANIES ACT [CAP. 212 R.E. 2023]'; cover 'CHAPTER 212 THE COMPANIES ACT [PRINCIPAL LEGISLATION]'. Read 2026-11-17 for the annual-return deadline: Part 'ANNUAL RETURN', s.131(1) 'A company shall deliver to the Registrar, successive annual returns each of which is made up to a date not later than the \"return date\", that is- (a) the anniversary of the company's incorporation; or (b) if the company's last return ... was made up to a different date, the anniversary of that date'; s.131(3) 'fails to deliver an annual return in accordance with this Chapter within twenty eight days of the return date, the company and every officer of the company who is in default shall be liable to a fine'. The file's own page furniture carries a 2025 OAG copyright watermark, so the text extraction is scrambled in layout mode: read in raw mode.",
+      "superseded": false
+    },
+    "csema/csema_annual_report_2024_e2823d_a11028b0.pdf": {
+      "sha256": "2f25324b874e1d0de5426db9da3098f5aeb62dea5d9b451c33327639926afc89",
+      "bytes": 3784616,
+      "captured_local_mtime_utc": "2026-12-09T03:05:48Z",
+      "kind": "guide",
+      "edition": "C-Sema (Tanzania National Child Helpline 116) Annual Report 2024, 16 pages",
+      "edition_evidence": "Read by Claude Code 2026-12-09 from the PDF itself (pypdf; cover 'ANNUAL REPORT 2024 / THE TANZANIA NATIONAL CHILD HELPLINE - 116 / SUICIDE PREVENTION INTERVENTION'). Fetched from https://www.sematanzania.org/_files/ugd/e2823d_a11028b0e1734f2ca39e2b43e437c03b.pdf on 2026-12-09T03:04Z; the server truncated the first two downloads (1,437,696 and 2,232,320 bytes, no %%EOF) and this copy is the complete one (3,784,616 bytes = the Content-Length header, ends with %%EOF). Page 5: 'our toll-free helpline that operates 24 hours a day'. Page 6: 'through our 24/7 toll-free helpline'. The OPERATOR's own statement: the source of the '24 hours, every day' limb of the self-harm string (TCRA remains the source of the number and of 'free of charge').",
+      "superseded": false
+    },
+    "csema/findahelpline_tz_suicidal_thoughts_20261209T030600Z.html": {
+      "sha256": "5166412c5a3a68d6fce985a4320b42e549894ac2ca4bb257ad2728d00332a7e1",
+      "bytes": 191428,
+      "captured_local_mtime_utc": "2026-12-09T03:06:45Z",
+      "kind": "portal",
+      "edition": "live capture of findahelpline.com/countries/tz/topics/suicidal-thoughts at 2026-12-09T03:06Z",
+      "edition_evidence": "fetched with curl, HTTP 200, 191428 bytes. The capture timestamp is IN THE FILENAME. Third-party directory, entry 'National Child Helpline Tanzania - 116' marked 'Information verified by this helpline': 'providing 24/7, free, compassionate and confidential support by phone and online chat ... We are open 24 hours a day, every day of the week.' CORROBORATION only (a directory is not the operator); the 'confidential' claim is NOT used in any string.",
       "superseded": false
     },
     "elra/ELRA_Cap366_2025-03-14.pdf": {

@@ -330,9 +330,24 @@ def test_the_number_source_is_the_tcra_plan_read_with_its_edition_and_sha256_and
     assert "Version 1.16-June 2026" in ps["edition"] and ps["document_no"] == "TCRA/DICT/CRTM/PLA-NMSP/002" and ps["status"].startswith("READ")
     labels = {n["number"]: n["label_in_plan"] for n in m["numbers"]}
     assert labels == {"112": "Emergency, Police", "114": "Fire Services", "115": "Ambulance Services & M-mama Services", "116": "Child Help Line"}
-    assert all(n["plan_status"] == "Operational" for n in m["numbers"]) and "NOT supported" in m["not_in_the_plan"]
+    assert all(n["plan_status"] == "Operational" for n in m["numbers"]) and "does not state its hours" in m["not_in_the_plan"]
     src = json.load(open(os.path.join(REPO, "data", "source_documents", "MANIFEST.json"), encoding="utf-8"))["files"]["tcra/" + os.path.basename(ps["file"])]
     assert src["sha256"] == ps["sha256"] and "Version 1.16-June 2026" in src["edition"] and src["superseded"] is False
     f = os.path.join(REPO, ps["file"])
     if os.path.exists(f):                                                                  # the PDF is git-ignored (data/**): checked wherever it is present
         assert hashlib.sha256(open(f, "rb").read()).hexdigest() == ps["sha256"]
+
+
+def test_the_24_hour_limb_of_the_self_harm_string_has_its_operator_source_cached_and_pinned():
+    import hashlib
+    m = json.load(open(os.path.join(REPO, "sources", "safety_numbers_manifest.json"), encoding="utf-8"))
+    s = m["twenty_four_seven_source"]
+    assert "saa 24 kila siku" in SAFE.TEXT["self_harm"] and "24" in s["claim"] and "KEEP" in s["decision"]
+    assert "24 hours a day" in s["primary"]["quotes"]["page 5"] and "24/7" in s["primary"]["quotes"]["page 6"] and s["primary"]["accessed"].startswith("2026-12-09")
+    files = json.load(open(os.path.join(REPO, "data", "source_documents", "MANIFEST.json"), encoding="utf-8"))["files"]
+    for key in ("primary", "corroboration"):
+        rel = s[key]["file"].split("data/source_documents/")[1]
+        assert files[rel]["sha256"] == s[key]["sha256"] and files[rel]["superseded"] is False
+        f = os.path.join(REPO, s[key]["file"])
+        if os.path.exists(f):
+            assert hashlib.sha256(open(f, "rb").read()).hexdigest() == s[key]["sha256"]

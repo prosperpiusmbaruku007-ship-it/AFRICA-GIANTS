@@ -496,6 +496,18 @@ DECLARED = {
                             "Table 12 (East Africa common short codes) repeats 112 'Emergency, Police' and 116 'Child Helpline'. The plan does NOT say 116 is staffed 24 hours: it says free of charge and Operational. Backs sources/safety_numbers_manifest.json.",
         'superseded': False,
     },
+    'csema/csema_annual_report_2024_e2823d_a11028b0.pdf': {
+        'kind': 'guide',
+        'edition': 'C-Sema (Tanzania National Child Helpline 116) Annual Report 2024, 16 pages',
+        'edition_evidence': "Read by Claude Code 2026-12-09 from the PDF itself (pypdf; cover 'ANNUAL REPORT 2024 / THE TANZANIA NATIONAL CHILD HELPLINE - 116 / SUICIDE PREVENTION INTERVENTION'). Fetched from https://www.sematanzania.org/_files/ugd/e2823d_a11028b0e1734f2ca39e2b43e437c03b.pdf on 2026-12-09T03:04Z; the server truncated the first two downloads (1,437,696 and 2,232,320 bytes, no %%EOF) and this copy is the complete one (3,784,616 bytes = the Content-Length header, ends with %%EOF). Page 5: 'our toll-free helpline that operates 24 hours a day'. Page 6: 'through our 24/7 toll-free helpline'. The OPERATOR's own statement: the source of the '24 hours, every day' limb of the self-harm string (TCRA remains the source of the number and of 'free of charge').",
+        'superseded': False,
+    },
+    'csema/findahelpline_tz_suicidal_thoughts_20261209T030600Z.html': {
+        'kind': 'portal',
+        'edition': 'live capture of findahelpline.com/countries/tz/topics/suicidal-thoughts at 2026-12-09T03:06Z',
+        'edition_evidence': "fetched with curl, HTTP 200, 191428 bytes. The capture timestamp is IN THE FILENAME. Third-party directory, entry 'National Child Helpline Tanzania - 116' marked 'Information verified by this helpline': 'providing 24/7, free, compassionate and confidential support by phone and online chat ... We are open 24 hours a day, every day of the week.' CORROBORATION only (a directory is not the operator); the 'confidential' claim is NOT used in any string.",
+        'superseded': False,
+    },
     'general/local_government_finance_act_cap290_mof_1676544247.pdf': {
         'kind': 'statute',
         'edition': 'R.E. 2019 (revised up to and including 30 November 2019)',
