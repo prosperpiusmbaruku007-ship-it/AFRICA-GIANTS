@@ -16,7 +16,7 @@ The regen package (`kaggle/RUN_REGEN_2026_12_06b.md`, held, R48) runs on Kaggle 
 
 ## D0. Training finished
 1. The last log line of the last session is `UPLOADED the final adapter to prospAprospA007/africa-giants-adapter-v17`. If it says `NOT FINISHED`, start the next session (`docs/kaggle_full_run_steps.md`).
-2. `python scripts/check_adapter_access.py > scratch/access.json` (CPU, no GPU, no deploy; prints booleans and hashes, never the token). It must show `can_read: true`, `has_final_adapter: true` and an `adapter_model_sha256`. **`head_sha` (40 hex) is the pinned revision `CORE_ADAPTER_REVISION` below; write it down and do not change it.** (2026-12-09 run: the Modal `huggingface-secret` exposes `HF_TOKEN`, role write, and CAN read the repo; see the public-repo note in section 8.)
+2. `python scripts/check_adapter_access.py > scratch/access.json` (CPU, no GPU, no deploy; prints booleans and hashes, never the token). It must show `can_read: true`, `has_final_adapter: true` and an `adapter_model_sha256`. **`head_sha` (40 hex) is the head of the repo at D0 (a check of access only). **The deployed pin is NOT this head: it is the sha and subfolder printed by `python scripts/qwen17/choose_checkpoint.py` (checkpoint rule), set as `CORE_ADAPTER_REVISION` and `CORE_ADAPTER_SUBFOLDER` below; `/health` then reports `adapter_revision`, `adapter_subfolder` and `adapter_sha256`, which must equal what was chosen.** (2026-12-09 run: the Modal `huggingface-secret` exposes `HF_TOKEN`, role write, and CAN read the repo; see the public-repo note in section 8.)
 3. `python scripts/qwen17/training_gate.py` still exits 0 and `training_manifest.json` in the repo shows `dataset_sha256` 5c5df31c... (nothing was rebuilt).
 
 ## D1. STAGE 1: serving smoke (`qwen17_kaggle/serving_smoke_qwen17.ipynb`)
@@ -43,7 +43,8 @@ It prints `judge status: ok`. Then the decision, with the SAME rules, from the f
 Set the shell once (PowerShell; replace the angle brackets from D0 and the stage-1 choice):
 ```
 $env:CORE_SERVING_STACK = "<awq | bnb_nf4 | fp8>"            # vllm_awq -> awq ; vllm_nf4 -> bnb_nf4 ; vllm_fp8 -> fp8
-$env:CORE_ADAPTER_REVISION = "<40-hex head_sha from D0>"
+$env:CORE_ADAPTER_REVISION = "<ADAPTER_REVISION printed by scripts/qwen17/choose_checkpoint.py>"     # 40-hex; the SAME sha stage 1 and stage 2 ran with (checkpoint rule: docs/decisions/2026-12-09_checkpoint_choice_rule.md)
+$env:CORE_ADAPTER_SUBFOLDER = "<ADAPTER_SUBFOLDER printed by choose_checkpoint.py>"                 # "" (repo root) when the final adapter is chosen; "checkpoints/latest" when a mirrored checkpoint is
 $env:CORE_V2_ADAPTER_PROMPTS = "1"; $env:CORE_V2_FRAME_V2 = "1"
 $env:CHIKE_BUILD = (git rev-parse --short HEAD); $env:PYTHONIOENCODING = "utf-8"; $env:PYTHONUTF8 = "1"
 ```
@@ -57,7 +58,7 @@ Order (each line runs only if the one before passed):
 6. `python scripts/post_deploy_warm.py > scratch/warm.log 2>&1` (redirect; read the file; it must report which path each app took and exit 0).
 7. `/health` of chike-core: `stack` equals the choice, `adapter.revision` equals the pinned sha, `adapter_loaded: true`, `adapter_sha256` equals the D0 `adapter_model_sha256`, `build` equals the pushed SHA (`build_matches: true` on inference).
 8. Live check (GPU; the writer flag is still OFF, so this drives the deployed v2 pipeline directly): `python eval/conversation/demo_rehearsal_v2.py > scratch/rehearsal.txt 2>&1`, then the PHONE MESSAGES of section "Phone tests" 1-9 from a TEST- number on the v2/phrase allowlist. **Negative control for the dependency:** the same rehearsal against a build deployed with the prompts flag unset must fall back to the 8B (`fallback_v1`), never answer in the short-prompt format; this is proven offline (`tests/test_qwen_writer.py`) and need not be repeated live.
-9. **Window 1 rollback** (config only, the same commit): clear the shell variables (`Remove-Item Env:CORE_SERVING_STACK,Env:CORE_ADAPTER_REVISION,Env:CORE_V2_ADAPTER_PROMPTS,Env:CORE_V2_FRAME_V2`), then repeat steps 3-6 for BOTH apps (the defaults are exactly today's behaviour). If the replacing deploy itself fails: deploy the previous SHA through the same pre-flight (`git worktree add scratch/prev <previous-sha>`, run the same commands from `scratch/prev`). Faster, in any case: `python -m modal app stop chike-core --yes` makes every v2 turn fall back to the 8B v1 path automatically (and stops GPU spend).
+9. **Window 1 rollback** (config only, the same commit): clear the shell variables (`Remove-Item Env:CORE_SERVING_STACK,Env:CORE_ADAPTER_REVISION,Env:CORE_ADAPTER_SUBFOLDER,Env:CORE_V2_ADAPTER_PROMPTS,Env:CORE_V2_FRAME_V2`), then repeat steps 3-6 for BOTH apps (the defaults are exactly today's behaviour). If the replacing deploy itself fails: deploy the previous SHA through the same pre-flight (`git worktree add scratch/prev <previous-sha>`, run the same commands from `scratch/prev`). Faster, in any case: `python -m modal app stop chike-core --yes` makes every v2 turn fall back to the 8B v1 path automatically (and stops GPU spend).
 
 ## Window 2 (D4): chike-whatsapp, then chike-bridge (no GPU)
 Items 4-7 of `docs/deploy_plan_post_training.md` (first-contact notice, FUTA reply and deletion list, ACHA cancel and race guard, media handler). Unset the Window-1 variables first (`CHIKE_BUILD` and the UTF-8 variables stay).

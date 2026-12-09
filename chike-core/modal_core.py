@@ -12,6 +12,7 @@ Callable: generate(messages, json_schema=None, max_tokens=512) -> {text, usage, 
 NOTE: `.env()` must come before every add_local_* (R16).
 """
 import os
+import re
 import time
 
 import modal
@@ -25,6 +26,8 @@ VLLM_VERSION = "0.10.1.1"
 #   CORE_SERVING_STACK    awq (default: today's Qwen3-14B-AWQ, awq_marlin) | bnb_nf4 (Qwen3-14B, bitsandbytes NF4: the adapter's training quantisation) | fp8 (Qwen3-14B, online FP8; needs compute capability 8.9: an L4 has it)
 #   CORE_ADAPTER_REVISION a 40-hex commit sha of the PRIVATE adapter repo below. EMPTY (the default) = NO adapter = exactly today's behaviour. A branch name or a short sha is REFUSED: an unpinned adapter
 #                         is a different model every time the repo changes.
+#   CORE_ADAPTER_SUBFOLDER where the adapter files sit INSIDE that revision: EMPTY (default) = the repo root (the final adapter); "checkpoints/latest" = a mirrored checkpoint (at that commit sha the folder holds exactly one checkpoint).
+#                         Printed with the sha by scripts/qwen17/choose_checkpoint.py. A subfolder with no revision, an absolute path, ".." or odd characters is REFUSED.
 # Both are read HERE, at import, so a typo aborts `modal deploy` (and the pre-flight real build) BEFORE the stop window opens (R16), and are baked into the image env so the container sees the same values.
 ADAPTER_REPO = "prospAprospA007/africa-giants-adapter-v17"
 ADAPTER_RANK = 32
@@ -43,10 +46,28 @@ def serving_config(env):
     rev = (env.get("CORE_ADAPTER_REVISION") or "").strip().lower()
     if rev and not (len(rev) == 40 and all(c in "0123456789abcdef" for c in rev)):
         raise ValueError("CORE_ADAPTER_REVISION must be a full 40-hex commit sha (or empty for no adapter), got %r" % rev)
+    sub = (env.get("CORE_ADAPTER_SUBFOLDER") or "").strip().strip("/")
+    if sub and (".." in sub.split("/") or not re.fullmatch(r"[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*", sub)):
+        raise ValueError("CORE_ADAPTER_SUBFOLDER must be a plain relative folder such as checkpoints/latest (or empty for the repo root), got %r" % sub)
+    if sub and not rev:
+        raise ValueError("CORE_ADAPTER_SUBFOLDER=%r needs CORE_ADAPTER_REVISION: a folder of an unpinned adapter is not a model" % sub)
     cfg = dict(SERVING_STACKS[stack], stack=stack, adapter=None)
     if rev:
-        cfg["adapter"] = {"repo": ADAPTER_REPO, "revision": rev, "rank": ADAPTER_RANK}
+        cfg["adapter"] = {"repo": ADAPTER_REPO, "revision": rev, "subfolder": sub, "rank": ADAPTER_RANK}
     return cfg
+
+
+def fetch_adapter(cfg, cache_dir, snapshot_download):
+    """The ONE place the pinned adapter is downloaded (the cold-start path and the prefetch both call it). Returns (folder holding adapter_config.json + adapter_model.safetensors, the snapshot root).
+    A subfolder downloads only that folder; the files are asserted present, so a wrong folder fails here and not inside vLLM."""
+    a = cfg["adapter"]
+    sub = a.get("subfolder") or ""
+    root = snapshot_download(a["repo"], revision=a["revision"], token=os.environ.get("HF_TOKEN"), cache_dir=cache_dir, allow_patterns=([sub + "/*"] if sub else None))
+    d = os.path.join(root, *sub.split("/")) if sub else root
+    missing = [f for f in ("adapter_config.json", "adapter_model.safetensors") if not os.path.exists(os.path.join(d, f))]
+    if missing:
+        raise FileNotFoundError("adapter folder %r at revision %s lacks %s" % (sub or "<root>", a["revision"], missing))
+    return d, root
 
 
 def llm_kwargs(cfg, max_len, eager_default=False):
@@ -75,7 +96,8 @@ image = (
     .entrypoint([])
     .env({"HF_HOME": f"{WEIGHTS_DIR}/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1", "CHIKE_BUILD": BUILD,
           "CHIKE_CORE_FORCE_RESTORE_FAIL": os.environ.get("CHIKE_CORE_FORCE_RESTORE_FAIL", "0"),
-          "CORE_SERVING_STACK": SERVING["stack"], "CORE_ADAPTER_REVISION": (SERVING["adapter"] or {}).get("revision", "")})      # test hook for the fallback proof; "0" in every real deploy
+          "CORE_SERVING_STACK": SERVING["stack"], "CORE_ADAPTER_REVISION": (SERVING["adapter"] or {}).get("revision", ""),
+          "CORE_ADAPTER_SUBFOLDER": (SERVING["adapter"] or {}).get("subfolder", "")})      # test hook for the fallback proof; "0" in every real deploy
 )
 secrets = [modal.Secret.from_name("huggingface-secret")]
 
@@ -101,7 +123,7 @@ class _Core:
         if cfg["adapter"]:
             from huggingface_hub import snapshot_download
             from vllm.lora.request import LoRARequest
-            a_dir = snapshot_download(cfg["adapter"]["repo"], revision=cfg["adapter"]["revision"], token=os.environ.get("HF_TOKEN"), cache_dir=f"{WEIGHTS_DIR}/adapters")      # cached on the Volume: a no-op when prefetched
+            a_dir, _root = fetch_adapter(cfg, f"{WEIGHTS_DIR}/adapters", snapshot_download)      # cached on the Volume: a no-op when prefetched
             import hashlib
             self.adapter_sha256 = hashlib.sha256(open(os.path.join(a_dir, "adapter_model.safetensors"), "rb").read()).hexdigest()
             self.lora = LoRARequest("v17", 1, a_dir)
@@ -170,7 +192,7 @@ class _Core:
     def health(self):
         import vllm, transformers
         return {"transformers": transformers.__version__, "image": VLLM_IMAGE, "app": APP_NAME, "build": os.environ.get("CHIKE_BUILD"), "model": self.serving["model"], "quant": self.serving["quantization"] or "none", "stack": self.serving["stack"],
-                "adapter": self.serving["adapter"], "adapter_loaded": self.lora is not None, "adapter_sha256": self.adapter_sha256,
+                "adapter": self.serving["adapter"], "adapter_revision": (self.serving["adapter"] or {}).get("revision"), "adapter_subfolder": (self.serving["adapter"] or {}).get("subfolder"), "adapter_loaded": self.lora is not None, "adapter_sha256": self.adapter_sha256,
                 "vllm": vllm.__version__, "gpu": self.gpu, "vram_total_gb": self.vram_gb, "load_s": self.load_s, "wake_s": getattr(self, "wake_s", None), "eager": self.EAGER, "compile_cache": self.COMPILE_CACHE,
                 "restore": getattr(self, "restore", "cold_load"), "fallback_reason": getattr(self, "fallback_reason", None)}
 
@@ -223,7 +245,7 @@ def download_adapter():
         return {"adapter": None, "note": "CORE_ADAPTER_REVISION is empty: no adapter is configured"}
     from huggingface_hub import snapshot_download
     t0 = time.time()
-    p = snapshot_download(cfg["adapter"]["repo"], revision=cfg["adapter"]["revision"], token=os.environ.get("HF_TOKEN"), cache_dir=f"{WEIGHTS_DIR}/adapters")
+    p, _root = fetch_adapter(cfg, f"{WEIGHTS_DIR}/adapters", snapshot_download)
     weights.commit()
     return {"adapter": cfg["adapter"], "path": p, "files": sorted(os.listdir(p)), "seconds": round(time.time() - t0, 1)}
 

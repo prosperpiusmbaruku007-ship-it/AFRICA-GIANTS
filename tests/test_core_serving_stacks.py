@@ -14,10 +14,11 @@ SHA = "0123456789abcdef0123456789abcdef01234567"
 
 def _load():
     tree = ast.parse(SRC)
-    keep = [n for n in tree.body if (isinstance(n, ast.FunctionDef) and n.name in ("serving_config", "llm_kwargs"))
+    keep = [n for n in tree.body if (isinstance(n, ast.FunctionDef) and n.name in ("serving_config", "llm_kwargs", "fetch_adapter"))
             or (isinstance(n, ast.Assign) and any(getattr(t, "id", "") in ("ADAPTER_REPO", "ADAPTER_RANK", "SERVING_STACKS") for t in n.targets))]
-    assert len(keep) == 5, [getattr(n, "name", None) for n in keep]
-    ns = {}
+    assert len(keep) == 6, [getattr(n, "name", None) for n in keep]
+    import re
+    ns = {"os": os, "re": re}
     exec(compile(ast.Module(body=keep, type_ignores=[]), CORE, "exec"), ns)
     return ns
 
@@ -36,7 +37,7 @@ def test_default_is_exactly_todays_behaviour_awq_marlin_no_adapter():
 @pytest.mark.parametrize("stack,model,quant,fmt,eager", [("awq", "Qwen/Qwen3-14B-AWQ", "awq_marlin", None, False), ("bnb_nf4", "Qwen/Qwen3-14B", "bitsandbytes", "bitsandbytes", True), ("fp8", "Qwen/Qwen3-14B", "fp8", None, False)])
 def test_every_stack_enables_lora_rank_32_when_an_adapter_is_pinned(stack, model, quant, fmt, eager):
     c = cfg_of({"CORE_SERVING_STACK": stack, "CORE_ADAPTER_REVISION": SHA.upper()})
-    assert c["adapter"] == {"repo": "prospAprospA007/africa-giants-adapter-v17", "revision": SHA, "rank": 32}
+    assert c["adapter"] == {"repo": "prospAprospA007/africa-giants-adapter-v17", "revision": SHA, "subfolder": "", "rank": 32}
     kw = kw_of(c, 8192, False)
     assert kw["model"] == model and kw["quantization"] == quant and kw.get("load_format") == fmt and kw["enforce_eager"] is eager
     assert kw["enable_lora"] is True and kw["max_lora_rank"] == 32 and kw["max_loras"] == 1
@@ -62,7 +63,7 @@ def test_wiring_lora_on_every_generation_path_guided_json_kept_and_config_valida
     assert 'assert cfg == SERVING' in SRC and "MODEL_ID, QUANT, SLEEP, COMPILE_CACHE = QWEN_ID, \"awq_marlin\", False, True" in SRC
     for key in ('"adapter_loaded"', '"adapter_sha256"', '"stack"'):
         assert key in SRC.split("def health")[1].split("def vram")[0]                      # /health proves which stack and which adapter bytes are live
-    assert "def download_adapter" in SRC and "revision=cfg[\"adapter\"][\"revision\"]" in SRC
+    assert "def download_adapter" in SRC and "revision=a[\"revision\"]" in SRC and SRC.count("fetch_adapter(cfg") == 3
 
 
 def test_r16_chain_lint_passes_on_the_real_file():
@@ -74,3 +75,62 @@ def test_r16_chain_lint_passes_on_the_real_file():
     os.makedirs(os.path.dirname(bad), exist_ok=True)
     open(bad, "w").write("import modal\nimage = modal.Image.debian_slim().add_local_file('a', '/a').env({'X': '1'})\n")
     assert pf.gate_chain_lint(os.path.abspath(bad))
+
+
+# ---- CORE_ADAPTER_SUBFOLDER (founder, 2026-12-09): ANY chosen checkpoint is servable, not only the repo root ----
+@pytest.mark.parametrize("sub", ["checkpoints/latest", "/checkpoints/latest/"])
+def test_a_subfolder_is_carried_at_the_pinned_revision(sub):
+    a = cfg_of({"CORE_ADAPTER_REVISION": SHA, "CORE_ADAPTER_SUBFOLDER": sub})["adapter"]
+    assert a["revision"] == SHA and a["subfolder"] == "checkpoints/latest"
+
+
+def test_empty_subfolder_is_the_repo_root():
+    assert cfg_of({"CORE_ADAPTER_REVISION": SHA})["adapter"]["subfolder"] == ""
+    assert cfg_of({"CORE_ADAPTER_REVISION": SHA, "CORE_ADAPTER_SUBFOLDER": ""})["adapter"]["subfolder"] == ""
+
+
+@pytest.mark.parametrize("sub", ["../x", "a/../b", "a b", "checkpoints\latest", "ch*", "main:x"])
+def test_an_odd_subfolder_is_refused(sub):
+    with pytest.raises(ValueError):
+        cfg_of({"CORE_ADAPTER_REVISION": SHA, "CORE_ADAPTER_SUBFOLDER": sub})
+
+
+def test_a_subfolder_without_a_revision_is_refused():
+    with pytest.raises(ValueError):
+        cfg_of({"CORE_ADAPTER_SUBFOLDER": "checkpoints/latest"})
+
+
+def _fake_snapshot(tmp_path, files):
+    calls = []
+
+    def snap(repo, revision=None, token=None, cache_dir=None, allow_patterns=None):
+        calls.append({"repo": repo, "revision": revision, "allow_patterns": allow_patterns})
+        for f in files:
+            full = tmp_path / f
+            full.parent.mkdir(parents=True, exist_ok=True)
+            full.write_bytes(b"x")
+        return str(tmp_path)
+    return snap, calls
+
+
+def test_fetch_adapter_root_and_subfolder(tmp_path):
+    fetch = NS["fetch_adapter"]
+    snap, calls = _fake_snapshot(tmp_path / "r", ["adapter_config.json", "adapter_model.safetensors"])
+    d, root = fetch(cfg_of({"CORE_ADAPTER_REVISION": SHA}), "/c", snap)
+    assert d == root and calls[0]["allow_patterns"] is None and calls[0]["revision"] == SHA
+    snap, calls = _fake_snapshot(tmp_path / "s", ["checkpoints/latest/adapter_config.json", "checkpoints/latest/adapter_model.safetensors", "adapter_model.safetensors"])
+    d, root = fetch(cfg_of({"CORE_ADAPTER_REVISION": SHA, "CORE_ADAPTER_SUBFOLDER": "checkpoints/latest"}), "/c", snap)
+    assert d == os.path.join(root, "checkpoints", "latest") and calls[0]["allow_patterns"] == ["checkpoints/latest/*"] and calls[0]["revision"] == SHA
+
+
+def test_fetch_adapter_fails_loudly_on_a_wrong_folder(tmp_path):
+    snap, _ = _fake_snapshot(tmp_path, ["adapter_config.json", "adapter_model.safetensors"])             # files only at the root
+    with pytest.raises(FileNotFoundError):
+        NS["fetch_adapter"](cfg_of({"CORE_ADAPTER_REVISION": SHA, "CORE_ADAPTER_SUBFOLDER": "checkpoints/latest"}), "/c", snap)
+
+
+def test_subfolder_is_baked_into_the_image_and_reported_by_health():
+    assert '"CORE_ADAPTER_SUBFOLDER"' in SRC.split("secrets = [")[0]
+    h = SRC.split("def health")[1].split("def vram")[0]
+    for key in ('"adapter_revision"', '"adapter_subfolder"', '"adapter_sha256"'):
+        assert key in h

@@ -89,6 +89,6 @@ def test_a_mismatch_becomes_fallback_v1_so_the_8b_answers_and_nobody_gets_silenc
 
 def test_the_core_and_inference_stamp_the_adapter_on_every_result():
     core = open(os.path.join(REPO, "chike-core", "modal_core.py"), encoding="utf-8").read()
-    assert core.count('(self.serving["adapter"] or {}).get("revision")') == 2                 # _gen and generate_batch
+    assert core.count('"adapter": (self.serving["adapter"] or {}).get("revision")') == 2        # _gen and generate_batch (health reports it under its own key, adapter_revision)
     assert '"adapter": (self.serving' in core
     assert "core_adapter" in open(os.path.join(REPO, "chike-inference", "modal_app.py"), encoding="utf-8").read()
