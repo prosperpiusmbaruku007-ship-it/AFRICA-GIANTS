@@ -580,6 +580,7 @@ def test_every_secret_key_the_app_reads_is_declared_in_expected_keys():
                 "PREWARM_ENABLED", "PREWARM_PER_HOUR", "PREWARM_SENDER_COOLDOWN_S",
                 # 2026-12-01 instant clarification (founder amendment): ON unless explicitly off, a typo reads OFF; /health reports the PARSED value (instant_clarify), not presence.
                 "INSTANT_CLARIFY",
+                "SAFETY_IMMEDIATE",            # the immediate safety reply kill switch (2026-12-09): a flag like INSTANT_CLARIFY, reported PARSED by /health (`safety_immediate`)
                 # 2026-11-16 deploy-shell switches of the tunables gate (modal_whatsapp._committed_tunables): not secrets.
                 "CHIKE_TUNABLES_OVERRIDE", "CHIKE_TUNABLES_FILE"}   # 2026-11-13: alert key (reported under /health alerting.missing); designated test senders (reported under cohort.test_senders)
     assert read - tunables == set(mw.EXPECTED_KEYS), (
