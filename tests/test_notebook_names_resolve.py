@@ -9,7 +9,7 @@ import symtable
 import pytest
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-NOTEBOOKS = ["serving_smoke_qwen17.ipynb", "eval_qwen17.ipynb", "train_qwen17.ipynb", "nf4_retest_qwen17.ipynb"]
+NOTEBOOKS = ["serving_smoke_qwen17.ipynb", "eval_qwen17.ipynb", "train_qwen17.ipynb", "nf4_retest_qwen17.ipynb", "requant_qwen17.ipynb"]
 BUILTINS = set(dir(builtins)) | {"__file__", "__name__", "get_ipython", "display"}
 
 
