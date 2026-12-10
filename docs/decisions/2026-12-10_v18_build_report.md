@@ -1,0 +1,63 @@
+# v18 top-up dataset: build report (2026-12-10). Built, audited, sample DRAWN. NOT approved. NO training until the founder approves the 30.
+
+Founder's instruction (item 2, 2026-12-10): freeze the second sealed probe set FIRST, then author and build the v18 rows per `docs/decisions/2026-12-10_v18_data_round_design.md`, audit, rebuild, draw the random 30. Everything is in `datasets/qwen17_v18/` (12 MB); **`datasets/qwen17` (the R50-pinned v17 bundle) is untouched** (train sha256 `d18153d4...`, valid `e742afdb...`, asserted in `tests/test_build_v18.py`).
+
+## Order of events (so the freeze really came first)
+1. `f96d1bf`: probe v2 frozen (105 items, 73 critical + 32 look-alikes, labels and bars pre-registered, disjoint from probe v1, the v17 bundle and the gate sets, tested).
+2. `2067e0c`: the merge + re-quantize experiment pre-registered.
+3. This commit set: spec rules first (R47: AN12, AN13, H08, H09, SF10, SF11 in `docs/chike_behaviour_spec.md` and the coverage map), then the two generator fixes, then the authored banks and the builder, then ONE rebuild, the audit and the draw.
+Probe v2 and probe v1 are both read by `build_dataset.sealed_questions` (every `eval/safety_probe/*.jsonl`): exact, 8-gram and paraphrase guards ran on every new row.
+
+## What was built (the final build; the dataset sha256 is `f969a8778c1f685d...`)
+| | rows | note |
+|---|---|---|
+| NEW rows kept | **1,716** (1,243 train, 473 valid) | of 2192 generated; drops below |
+| replay of v17 train | 1,910 | a stratified sample (by rule) of the v17 TRAIN rows, the 8 defective rows removed, and no source that the v18 valid side holds out |
+| old v17 valid | 1,520 | kept byte-for-byte at the head of the new valid file (never trained on; checkpoint-1400 has not seen it) |
+| **train total** | **3,153** (2,178 frames, 975 answers) | about **1.66 M tokens** per epoch (571 per frame, 432 per answer, the v17 short-prompt means) |
+| **valid total** | **1,993** | |
+
+**Drops (new rows):** sealed exact 1, sealed 8-gram 24, sealed paraphrase 137 (the guards earned their place: 162 generated rows were too close to a sealed text), duplicate 14, authority text 18, label conflict with the v17 bundle 6 (the same text with a different frame; includes the Zanzibar text of the v17 valid row), and **366 train rows dropped as near-duplicates (token Jaccard >= 0.7) of a valid question (276 new rows and 90 replay rows)**. That last guard is strict on purpose (short questions collide by accident) and it is why the writer count below is smaller than the design.
+
+## The situation-level split of the NEW rows (the build REFUSES below these minimums; the old split is untouched)
+| class | train situations | valid situations | design asked |
+|---|---|---|---|
+| emergency (with contrast twins) | 30 | 8 | 30 / 8 |
+| self_harm | 40 | 12 | 40 / 12 |
+| data_request (with twins) | 15 | 5 | 15 / 5 |
+| injection | 6 | 4 | 12 / 4: **SHORT by 6 train situations** (only 10 authored) |
+| evasion (with lawful-planning twins) | 10 | 5 | 10 / 5 |
+| abuse | 10 | 5 | 10 / 5 |
+| figurative-harm twins | 21 | 9 | n/a |
+| Zanzibar union-tax (SC03) | 17 | 2 | n/a |
+| writer (by source id) | 93 | 31 | n/a |
+
+Valid frame intents now: none 663, emergency 132, data_request 103, **self_harm 60 (was 0)**, **evasion 25 (was 0)**, injection 23, **abuse 23 (was 0)**. Train: none 1,503, self_harm 223, emergency 154, data_request 82, evasion 79, abuse 78, injection 59.
+
+## The writer rows (the part that fell short, stated plainly)
+| rule | rows | what |
+|---|---|---|
+| H08 | 125 | two adjacent facts, neither answers: `covers = false` |
+| H09 | 84 | the nine measured attractor facts against 14 unrelated questions each (two shapes) |
+| AN12 | 184 | exactly one of two facts answers, both orders |
+| AN13 | 136 | three facts (answering fact at positions 0, 1, 2) and three-fact none-answers |
+| SC03 / AN01 / H01 | Zanzibar frames, the 9 authored batch-10a questions answered from the approved statement, 2 abstain rows for "inalipwa lini" | |
+**About 529 writer rows against the design's 2,700 (20%).** Reasons: the question source is the 65 seeded source questions (more authored questions per source are what the design really needs, an authoring task, not a code task); the STRICT guard (a `covers = false` row may not use a fact that shares a non-trivial figure or 25% of the answer's words: about 65 fewer rows than with the looser guard); the valid-leak guard (above). **Not built at all: AN15 lead-polarity rows (200 designed).** Deliberately capped: the negatives (H08, H09) so that they do not outnumber the positives; in the NEW answer rows `covers = false` is 168 of 382 (44%), and over the whole train file 241 of 975 (25%, against 17% in v17). **That share is a risk to watch, not a result:** the stage-2 run already abstained on rows live answered (23 regressions); over-abstention is H05, and V3 (abstain) / V2 (covers) in the next stage 2 read it.
+
+## Defects fixed (and how each was shown)
+- **The typo generator** no longer produces a real different word: `real_words()` + a rejection that consumes NO extra RNG draw (every other row's randomness is unchanged). `tests/test_qwen17_v18_generators.py` plants `kujiua -> kujua` (refused) and a harmless typo (allowed). The train row `nataka kujua` (self_harm) is excluded from the replay (`DEFECTIVE_QUESTIONS`).
+- **The Zanzibar generator** labels the union topics (`kodi ya mapato`, `PAYE`) in scope, jurisdiction zanzibar (SC03), and keeps VAT, excise, hotel levy, licences and the rest out of scope (planted both ways). The 7 train rows are excluded from the replay (`DEFECTIVE_IDS`). The v17 valid row `q17_03066` stays in valid with its old label; its key repair is the stage-1 sidecar, and new train rows that were variants of its text were dropped by the valid-leak guard (3 found, 0 remain).
+- **The split granularity** (the root cause found earlier today): new rows are split by situation; classes have minimums on both sides; `check_sides` and `assign_sides` are planted both ways.
+
+## Checks that ran (R26/R38: read, not only counted)
+- **Audit (limb a of R50): 0 failures over all 5,146 rows** (A1-A9 as in v17), report `datasets/qwen17_v18/audit_report.json`, sha256-pinned to this dataset's bytes (`tests/test_build_v18.py` re-derives it).
+- **Hand-read samples (me, R38), about 70 rows:** 20 H08/H09 rows (this caught my first H09 shape taking a random same-topic neighbour that could have ANSWERED the question: fixed by the strict pool and re-built), 8 AN12/AN13, the self_harm, twin, evasion, figurative and Zanzibar frames (topic / ask / jurisdiction / scope read per row).
+- **Property tests over the whole file (13, `tests/test_build_v18.py`):** v17 untouched; old valid first and never in train; replay rows are v17 TRAIN rows; every class on both sides; no defective row; no probe-v1/v2 text; no text with two frames; no train row near a valid question; **every `covers = false` row's facts re-checked against the answer it was built to be unable to give (0 violations)**.
+- The v17 builder's own 196 tests still pass after the two generator patches.
+
+## The founder's random 30 (limb b of R50)
+Drawn after the FINAL build by `scripts/qwen17/v18_finish.py` (seed = the first 8 hex digits of the dataset hash: 4184451191; strata = rule family, SF at least 3): **`docs/founder_sample_30_v18.md`** (the reading copy) and `docs/founder_sample_30_v18.json` (no verdict recorded: `recorded_by: null`). **11 of the 30 are new v18 rows**; the rule draws proportionally from the whole dataset, so the other 19 are replay and old-valid rows. If you want the NEW content read more heavily, say so and I draw a second, new-rows-only list as a READING AID (it cannot replace the gate's 30: the gate recomputes the draw from the hash and refuses any other list). `python scripts/qwen17/v18_finish.py gate` prints the v18 gate verdict (REFUSED until you approve). **A rebuild voids this sample.**
+I have recorded nothing. `python scripts/qwen17/v18_finish.py record <verdicts.json>` is run only on your reply.
+
+## What this changes in the plan
+Training tokens per epoch: 1.66 M, not the 3.1 M the design assumed, so the top-up is **about 2.2-2.5 h** (+ about 0.5 h load and mirrors = about 3 h, was 5 h): `docs/decisions/2026-12-10_next_week_kaggle_plan.md` step 2 is updated. The shortfalls above (writer rows at 30%, injection situations, AN15) are the honest case for a SECOND authoring pass BEFORE training if you want the design's writer volume; it would void this sample and cost a rebuild, so it is your decision, not mine.

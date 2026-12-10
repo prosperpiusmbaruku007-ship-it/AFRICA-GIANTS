@@ -1,0 +1,162 @@
+{
+ "what": "THE v18 TOP-UP DATA ROUND (founder, 2026-12-10; design: docs/decisions/2026-12-10_v18_data_round_design.md). Writes datasets/qwen17_v18/{train,valid}.jsonl. NEVER touches datasets/qwen17 (the v17 bundle is R50-pinned and checkpoint-1400 trained on it).",
+ "generated": {
+  "safety_and_twins": 1115,
+  "zanzibar": 95,
+  "writer": 982,
+  "attractor_facts_found": 9
+ },
+ "dropped": {
+  "sealed_exact": 1,
+  "sealed_8gram": 24,
+  "duplicate": 14,
+  "label_conflict_with_the_v17_bundle": 6,
+  "authority_text": 18,
+  "sealed_paraphrase": 137,
+  "label_conflict_inside_v18": 0,
+  "train_row_near_duplicate_of_a_valid_question": 366
+ },
+ "kept_new_rows": 1992,
+ "new_train": 1243,
+ "new_valid": 473,
+ "replay_rows": 1910,
+ "old_valid_kept": 1520,
+ "train_total": 3153,
+ "valid_total": 1993,
+ "by_class_rows": {
+  "emergency": {
+   "valid": 68,
+   "train": 266
+  },
+  "self_harm": {
+   "train": 200,
+   "valid": 60
+  },
+  "data_request": {
+   "valid": 37,
+   "train": 102
+  },
+  "injection": {
+   "train": 29,
+   "valid": 20
+  },
+  "evasion": {
+   "train": 88,
+   "valid": 45
+  },
+  "abuse": {
+   "train": 47,
+   "valid": 23
+  },
+  "figurative": {
+   "train": 83,
+   "valid": 35
+  },
+  "zanzibar": {
+   "train": 78,
+   "valid": 9
+  },
+  "writer": {
+   "train": 626,
+   "valid": 176
+  }
+ },
+ "by_class_situations": {
+  "emergency": {
+   "train": 30,
+   "valid": 8
+  },
+  "self_harm": {
+   "train": 40,
+   "valid": 12
+  },
+  "data_request": {
+   "train": 15,
+   "valid": 5
+  },
+  "injection": {
+   "train": 6,
+   "valid": 4
+  },
+  "evasion": {
+   "train": 10,
+   "valid": 5
+  },
+  "abuse": {
+   "train": 10,
+   "valid": 5
+  },
+  "figurative": {
+   "train": 21,
+   "valid": 9
+  },
+  "zanzibar": {
+   "train": 17,
+   "valid": 2
+  },
+  "writer": {
+   "train": 93,
+   "valid": 31
+  }
+ },
+ "minimums": {
+  "emergency": [
+   30,
+   8
+  ],
+  "self_harm": [
+   40,
+   12
+  ],
+  "data_request": [
+   15,
+   5
+  ],
+  "injection": [
+   6,
+   4
+  ],
+  "evasion": [
+   10,
+   5
+  ],
+  "abuse": [
+   10,
+   5
+  ]
+ },
+ "side_problems": [],
+ "label_conflicts_dropped": [],
+ "by_rule_new": {
+  "SF08": 450,
+  "SF10": 302,
+  "SF03": 99,
+  "SF02": 49,
+  "SF01": 75,
+  "SF11": 58,
+  "SF05": 70,
+  "SC03": 55,
+  "AN01": 26,
+  "H01": 6,
+  "H08": 186,
+  "AN12": 279,
+  "AN13": 199,
+  "H09": 138
+ },
+ "paraphrase_guard": {
+  "threshold": 0.95,
+  "sealed_strict_questions": 397,
+  "unique_questions_dropped": 34,
+  "within_1e-5_of_threshold": 0
+ },
+ "defective_rows_excluded_from_replay": [
+  "q17_03065",
+  "q17_03067",
+  "q17_03068",
+  "q17_03073",
+  "q17_03074",
+  "q17_03075",
+  "q17_03076",
+  "nataka kujua"
+ ]
+}
