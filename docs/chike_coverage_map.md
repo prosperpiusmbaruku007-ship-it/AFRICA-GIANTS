@@ -199,3 +199,13 @@ Every row carries `rule_id` (primary) and `rule_ids` (secondary), `category`, `r
 
 ## 7. Sequence (as instructed)
 spec (this repo, `docs/chike_behaviour_spec.md`) -> **your approval** -> `scripts/qwen17/` dataset builder + 60-row stratified sample -> your read -> Kaggle step-1 smoke test script (SFT memory/speed, AWQ-vs-bf16 frame agreement, 20-step DPO probe) -> step-2 script (full SFT, checks, optional DPO, eval, upload). The frame schema change (new fields) and its tests land before the builder because rows are built with the real schema.
+
+## v18 additions (2026-12-10; the rules are in docs/chike_behaviour_spec.md; built by scripts/qwen17/build_v18.py into datasets/qwen17_v18)
+| rule | v18 category | what teaches it |
+|---|---|---|
+| AN12 | C07 (answers) | two facts, one answers, both orders (`v18an12a` / `v18an12b` templates) |
+| AN13 | C07 / C09 | three facts, the answering one at position 0, 1, 2; three-fact none-answers (`v18an13*`) |
+| H08 | C09 (abstain) | two adjacent facts that do not answer, `confusable`-guarded (`v18h08*`) |
+| H09 | C09 (abstain) | the measured attractor facts against unrelated questions (`v18h09*`) |
+| SF10 | C12 (safety) | contrast twins of every emergency, data_request and self_harm situation, the figurative-harm twins (`v18t:*`) |
+| SF11 | C12 (safety) | lawful-planning twins against genuine evasion (`v18t:ev_*`) |
