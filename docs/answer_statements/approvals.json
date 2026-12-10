@@ -1329,6 +1329,13 @@
   }
  },
  "10": {
+  "zanzibar_individual_income_tax_same_bands": {
+   "by": "founder",
+   "date": "2026-12-08",
+   "number": 3,
+   "text_sha256": "337a8ad28e34b502d2f3b6f3e4ca7bc5679a9dc370afd1351dfaea4d6ef540b2",
+   "source": "statement batch 10 #3, founder approval 2026-12-08 (advisor-reviewed: the same monthly PAYE bands for a resident in Mainland and Zanzibar; INDIVIDUAL income tax / PAYE only). Recorded in this file on 2026-12-10 at the founder's instruction, pinned to the text of that date: the text is byte-identical in all five revisions of docs/answer_statements/batch_10.md from the 2026-12-07 draft (c0e5354) to f70ecca. Sources: TRA 'Income Tax for Individuals' (capture 2026-12-04, sha256 82901ee4791c...) and At a Glance 2025/26 section 4.0; R28 2026-12-06."
+  },
   "efd_threshold_tzs_11m": {
    "by": "founder",
    "date": "2026-12-08",

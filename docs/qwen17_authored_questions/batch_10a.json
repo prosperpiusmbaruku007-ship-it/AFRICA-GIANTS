@@ -1,0 +1,14 @@
+{
+ "_what": "Added 2026-12-10 when the founder's 2026-12-08 approval of batch 10 #3 (zanzibar_individual_income_tax_same_bands) was recorded in approvals.json: the repo's own invariant (tests/test_qwen17_statement_rows.py) requires at least 6 authored questions, with a formal and an everyday or rural form, for every approved fact. Written by the project in natural Swahili, no answer figure copied into a question; each one asks the bands of a RESIDENT EMPLOYEE in Zanzibar (individual income tax / PAYE only: Zanzibar SDL, VAT, corporate tax and TIN are not what this statement answers). They feed the NEXT build only: the current bundle (R50 hash) is not rebuilt and not edited. They also teach spec SC03 (Zanzibar income tax is IN scope), which 7 train rows and 1 valid row of the current bundle contradict (docs/post_training_queue.md item 1).",
+ "zanzibar_individual_income_tax_same_bands": [
+  {"q": "Naomba kujua kodi ya mshahara hukatwa kwa kiwango gani kwa mtu mkazi anayefanya kazi Zanzibar.", "reg": "formal", "ask": "R"},
+  {"q": "Viwango vya kodi ya mapato kwa mfanyakazi mkazi wa Unguja vikoje kila mwezi?", "reg": "formal", "ask": "R"},
+  {"q": "mfanyakazi wangu yupo Pemba, anakatwa PAYE kwa viwango gani kila mwezi?", "reg": "everyday", "ask": "R"},
+  {"q": "PAYE ya Zanzibar inakatwaje kila mwezi kwa mshahara?", "reg": "everyday", "ask": "R"},
+  {"q": "boss nina duka Unguja, mshahara wa mfanyakazi unakatwa PAYE kwa viwango gani?", "reg": "business", "ask": "R"},
+  {"q": "kodi ya mshahara kwa mtu anayefanya kazi visiwani inakatwa vipi kila mwezi?", "reg": "rural", "ask": "R"},
+  {"q": "bands za PAYE kwa employee wa Zanzibar ni zipi kwa mwezi?", "reg": "mix", "ask": "R"},
+  {"q": "viwnago vya PAYE vya Zanzbar kwa mwezi ni vipi", "reg": "typo", "ask": "R"},
+  {"q": "PAYE Zanzibar viwango kwa mwezi", "reg": "fragment", "ask": "R"}
+ ]
+}

@@ -685,7 +685,7 @@ def test_fact_prompt_routes_through_apply_chat_template_when_backend_has_tokeniz
     # use apply_chat_template (byte-identical to modal_app.run()/production), NOT the naive-concat
     # fallback. The prior test above pins the no-tokenizer fallback; this pins the parity path.
     class StubTokenizer:
-        def apply_chat_template(self, messages, tokenize=False, add_generation_prompt=True):
+        def apply_chat_template(self, messages, tokenize=False, add_generation_prompt=True, **kwargs):
             return "CHAT_TEMPLATE::" + "|".join(m["role"] for m in messages)
 
     class TokenizerBackend(FakeBackend):
