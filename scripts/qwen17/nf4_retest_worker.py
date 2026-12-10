@@ -11,8 +11,6 @@ import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-os.environ["CORE_V2_ADAPTER_PROMPTS"] = "1"
-os.environ["CORE_V2_FRAME_V2"] = "1"
 SET_REL = "eval/controls/nf4_retest_2026_12_10/retest_set.json"
 BATCH = 6
 
@@ -32,6 +30,8 @@ def writer_reply(P, question, facts, raw):
 
 
 def main(cfg):
+    os.environ["CORE_V2_ADAPTER_PROMPTS"] = "1"      # set in main(), never at import (R40)
+    os.environ["CORE_V2_FRAME_V2"] = "1"
     part, out = cfg["part"], os.path.join(cfg["out_dir"], "nf4_retest_%s.json" % cfg["part"])
     os.makedirs(cfg["out_dir"], exist_ok=True)
     repo = cfg["repo_dir"]
