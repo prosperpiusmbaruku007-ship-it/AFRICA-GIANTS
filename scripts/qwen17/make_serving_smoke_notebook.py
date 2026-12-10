@@ -14,7 +14,7 @@ import make_eval_notebook as M  # noqa: E402
 
 REPO = M.REPO
 OUT = os.path.join(REPO, "qwen17_kaggle", "serving_smoke_qwen17.ipynb")
-PINNED = ["scripts/qwen17/" + f for f in ("eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "serving_smoke_worker.py", "serving_smoke_set.py", "serving_smoke_report.py", "decision_rules.py", "vllm_env.py")]
+PINNED = ["scripts/qwen17/" + f for f in ("eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "serving_smoke_worker.py", "serving_smoke_set.py", "serving_smoke_report.py", "decision_rules.py", "vllm_env.py", "report_upload.py")] + ["chike/think_guard.py", "chike/prompting.py"]
 
 C1 = r'''# CELL 1 - SETTINGS. STAGE 1: SERVING SMOKE (pick the production stack). About 60 fixed items; the PRODUCTION short prompts for every setup. NOTHING here deploys anything. Target: at most 2 GPU hours.
 ADAPTER_REPO     = "prospAprospA007/africa-giants-adapter-v17"     # the PRIVATE adapter repo (final adapter at the root)
@@ -79,7 +79,7 @@ json.dump({"label": LABEL, "adapter": ADAPTER_REPO, "adapter_revision": ADAPTER_
 print("wall hours:", round((time.time() - T0) / 3600, 2), "| download serving_smoke_report.json; every stored reply is for a PERSON to read (R38)")
 '''
 
-CELLS = [C1, M.C2, M.C3, C4, C5, C6]
+CELLS = [C1, M.C2, M.C3, C4, C5, C6, M.C7]
 
 
 def pins():

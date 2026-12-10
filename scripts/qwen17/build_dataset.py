@@ -766,7 +766,7 @@ def ngrams(s, n=8):
 
 def sealed_questions():
     out, pats = set(), ["eval/conversation/suite_*.jsonl", "eval/conversation/probes_2c_*.jsonl", "eval/conversation/live_questions_snapshot_*.jsonl", "eval/core_v2/cards_*probes*.jsonl", "eval/core_v2/cards_ask_gold_*.jsonl",
-                        "eval/conversation/holdout_founder/*.jsonl", "eval/accuracy_gate/*.jsonl", "eval/refusal_gate/*.jsonl"]
+                        "eval/conversation/holdout_founder/*.jsonl", "eval/accuracy_gate/*.jsonl", "eval/refusal_gate/*.jsonl", "eval/safety_probe/*.jsonl"]
     import glob
     for pat in pats:
         for path in glob.glob(os.path.join(REPO, pat)):

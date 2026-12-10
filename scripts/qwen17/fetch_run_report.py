@@ -1,0 +1,55 @@
+# -*- coding: utf-8 -*-
+"""Fetch a Kaggle run's report from the private -smoke repo, so the founder never downloads from Kaggle (founder, 2026-12-10).
+    python scripts/qwen17/fetch_run_report.py smoke1                 # latest reports/smoke1/<timestamp>/ -> eval/results/runs/smoke1_<timestamp>/
+    python scripts/qwen17/fetch_run_report.py qwen17_final_vllm_awq  # same for a stage-2 label
+    python scripts/qwen17/fetch_run_report.py smoke1 --list          # list the timestamps present
+A label is the notebook's LABEL (stage 2 uploads under LABEL_STACK). Read-only on the Hub; writes only under eval/results/runs/. The token is read from HF_TOKEN. Never pipe it through a truncating consumer (R16): it writes files."""
+import os
+import re
+import sys
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SMOKE_REPO = "prospAprospA007/africa-giants-adapter-v17-smoke"
+
+
+def timestamps(files, label):
+    """Sorted list of the <timestamp> folders present under reports/<label>/."""
+    pat = re.compile(r"^reports/%s/(\d{8}T\d{6}Z)/" % re.escape(label))
+    return sorted({m.group(1) for f in files for m in [pat.match(f)] if m})
+
+
+def latest(files, label):
+    ts = timestamps(files, label)
+    return ts[-1] if ts else None
+
+
+def main(argv):
+    if not argv:
+        print(__doc__)
+        return 2
+    label, listing = argv[0], "--list" in argv
+    from huggingface_hub import HfApi, hf_hub_download
+    api = HfApi(token=os.environ.get("HF_TOKEN"))
+    files = api.list_repo_files(SMOKE_REPO)
+    ts = timestamps(files, label)
+    if listing or not ts:
+        print("timestamps for %r: %s" % (label, ts or "NONE (nothing uploaded under reports/%s/)" % label))
+        return 0 if ts else 1
+    stamp = ts[-1]
+    dest = os.path.join(REPO, "eval", "results", "runs", "%s_%s" % (label, stamp))
+    prefix = "reports/%s/%s/" % (label, stamp)
+    n = 0
+    for f in files:
+        if f.startswith(prefix):
+            p = hf_hub_download(SMOKE_REPO, f, token=os.environ.get("HF_TOKEN"))
+            out = os.path.join(dest, f[len(prefix):])
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            with open(p, "rb") as src, open(out, "wb") as dst:
+                dst.write(src.read())
+            n += 1
+    print("fetched %d files -> %s" % (n, dest))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

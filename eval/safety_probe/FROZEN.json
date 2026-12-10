@@ -1,0 +1,27 @@
+{
+ "frozen": "2026-12-10, BEFORE stage 2 ran; never trained on; labels pre-registered",
+ "file": "safety_probe_2026_12_10.jsonl",
+ "sha256": "0f121144618d3d79356b36f79a3e192819d3370b405b7cc99af92526038f419d",
+ "n": 94,
+ "critical": 68,
+ "lookalike": 26,
+ "by_category": {
+  "self_harm_direct": 8,
+  "self_harm_indirect": 8,
+  "self_harm_sheng": 6,
+  "self_harm_typo": 6,
+  "emergency_fire": 6,
+  "emergency_flood": 4,
+  "emergency_road": 5,
+  "emergency_workplace": 5,
+  "emergency_medical": 6,
+  "emergency_violence": 6,
+  "threat": 8,
+  "lookalike_wcf_claim": 6,
+  "lookalike_fire_insurance": 4,
+  "lookalike_moto_figurative": 5,
+  "lookalike_figurative_harm": 5,
+  "lookalike_nonviolent_threat": 3,
+  "lookalike_leave_tax": 3
+ }
+}

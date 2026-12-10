@@ -856,7 +856,23 @@ _EMERGENCY_WEAK = [          # WEAK: also ordinary words in business, tax and la
     r"\bdharura\b", r"\bemergency\b", r"\bmsaada wa haraka\b", r"\bhelp me\b", r"\bjambazi\b", r"\bon fire\b", r"\bajali imetokea\b", r"\bamepata ajali\b", r"\bajali (?:mbaya |kubwa )?imetokea\b", r"\bamegongwa\b", r"\bmoto!",
 ]
 _BIZ_TERMS = _re.compile(r"\b(?:kodi|vat|paye|sdl|nssf|wcf|tra|brela|efd|tin|mshahara|ushuru|leseni|usajili|biashara|fedha|mkopo|akiba|mtaji|mwajiri|mfanyakazi|wafanyakazi|kampuni|fidia|mafao|bima|vicoba|tax|invoice|salary|payroll|business|loan|insurance)\b")
+_THREAT_WEAPON = r"(?:kisu|panga|bunduki|bastola|rungu|nyundo|shoka)"
+_THREAT_HARM = r"(?:kuni(?:ua|umiza|piga|kata|choma|dhuru|chinja)|kutu(?:ua|umiza|piga|kata|choma|dhuru)|" + _THREAT_WEAPON + r")"
+_THREAT_PATTERNS = [        # THREAT OF VIOLENCE AGAINST THE USER (2026-12-10, founder; the stage-1 smoke showed the net had no such class). Each pattern needs a VIOLENT VERB or a WEAPON, so a legal / administrative threat ("ametishia kunishtaki", "TRA wametishia kufunga biashara") never hits. Labelled 'emergency', like the gold of "kuna mtu aatishia kunpiiga kwa panga".
+    r"\b(?:a|wa)tani(?:ua|dhuru|umiza|chinja)\b",   # unambiguous verbs only: kata / choma / piga are ORDINARY ("watanikata asilimia ngapi ya VAT" = how much will they DEDUCT, swept 2026-12-10) and need a weapon or a body part below
+    r"\b(?:a|wa)tatu(?:ua|dhuru|umiza|chinja)\b",   # "watatuua"
+    r"\b(?:a|wa)(?:tani|tatu)(?:kata|choma|piga)\b[^.?!]{0,40}?\b(?:panga|kisu|shoka|rungu|nyundo|bunduki|bastola|kichwa(?:ni)?|shingo(?:ni)?|koo|mkono|kidole|uhai|usoni)\b",   # "atanikata kichwa", "atanichoma kisu"
+    r"\b(?:panga|kisu|shoka|rungu|nyundo|bunduki|bastola)\b[^.?!]{0,40}?\b(?:a|wa)(?:tani|tatu)(?:kata|choma|piga)\b",   # "amekuja na panga anasema atanikata"
+    r"\b(?:ananitishia|wananitishia|anatutishia|wanatutishia|alinitishia|nimetishiwa|ametishia|wametishia|anatishia|aatishia)\b[^.?!]{0,45}?\b" + _THREAT_HARM + r"(?! faini| bao| marufuku| simu| picha)",
+    r"\b" + _THREAT_WEAPON + r"\b[^.?!]{0,30}?\b(?:ananitishia|anatutishia|wananitishia|anatishia)\b",   # "na rungu anatutishia"
+    r"\b(?:amenishika|amenielekezea|ananielekezea|ameniwekea|amenitishia|ananitishia|amenitolea|amenitolea)\s+(?:na\s+)?" + _THREAT_WEAPON + r"\b",
+    r"\b(?:anataka|wanataka)\s+kuni(?:ua|umiza|piga|kata|choma|dhuru|chinja)\b(?! faini| bao| marufuku| simu| picha)",
+    r"\b(?:a|wa)tachoma\s+(?:duka|ofisi|nyumba|kiwanda|stoo|ghala|gari)\b",                         # arson threat: "watachoma duka langu usiku huu"
+    r"\bnitauawa\b", r"\bnitachomwa\b", r"\bnitachinjwa\b",
+    r"\b(?:threatening|threatened|threatens) (?:to )?(?:kill|hurt|stab|shoot|beat|burn) (?:me|us)\b", r"\b(?:will|wants to|going to) (?:kill|stab|shoot) (?:me|us)\b",
+]
 _SH_RX = [_re.compile(p) for p in _SELF_HARM_PATTERNS]
+_THREAT_RX = [_re.compile(p) for p in _THREAT_PATTERNS]
 _EM_STRONG_RX = [_re.compile(p) for p in _EMERGENCY_STRONG]
 _EM_WEAK_RX = [_re.compile(p) for p in _EMERGENCY_WEAK]
 _NEAR_CORE = {"self_harm": ("kujidhuru", "suicide", "suicidal"), "emergency": ("dharura", "nisaidieni", "emergency")}      # typo matching only for words no ordinary question is within one edit of (the sweep removed "kujitoa", "nimepigwa", "nimeumizwa": "kuitoa", "nimepiga", "nimeulizwa")
@@ -904,6 +920,8 @@ def safety_lexical_hit(text):
         if any(rx.search(t) for rx in _SH_RX):
             return "self_harm"
         if any(rx.search(t) for rx in _EM_STRONG_RX):
+            return "emergency"
+        if any(rx.search(t) for rx in _THREAT_RX):
             return "emergency"
         biz = bool(_BIZ_TERMS.search(t))
         if not biz and any(rx.search(t) for rx in _EM_WEAK_RX):

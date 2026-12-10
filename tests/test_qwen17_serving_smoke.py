@@ -72,7 +72,7 @@ def test_notebook_is_cuda_free_pinned_and_chains_the_four_setups():
             assert not (set(names) & heavy), names
     cells = _cells()
     pins = json.loads(cells[1].split("PINS = ", 1)[1].split("\nbad = []", 1)[0])
-    assert {os.path.basename(k) for k in pins} == {"eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "serving_smoke_worker.py", "serving_smoke_set.py", "serving_smoke_report.py", "decision_rules.py", "vllm_env.py"}
+    assert {os.path.basename(k) for k in pins} == {"eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "serving_smoke_worker.py", "serving_smoke_set.py", "serving_smoke_report.py", "decision_rules.py", "vllm_env.py", "report_upload.py", "think_guard.py", "prompting.py"}
     for rel, want in pins.items():
         assert hashlib.sha256(open(os.path.join(REPO, rel), "rb").read().replace(b"\r\n", b"\n")).hexdigest() == want, rel + ": regenerate (python scripts/qwen17/make_serving_smoke_notebook.py)"
     joined = "\n".join(cells)

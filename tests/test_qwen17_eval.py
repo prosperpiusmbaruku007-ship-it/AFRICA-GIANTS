@@ -44,7 +44,7 @@ def test_parent_notebook_imports_no_cuda_library_and_never_prints_the_token():
 def test_notebook_pins_match_the_eval_files_and_run_two_arms_in_parallel():
     cells = _cells()
     pins = json.loads(cells[1].split("PINS = ", 1)[1].split("\nbad = []", 1)[0])
-    assert set(pins) == {"scripts/qwen17/" + f for f in ("eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "eval_gate400.py", "eval_judge.py", "decision_rules.py", "vllm_env.py")} | {"eval/results/live_baseline_2026_12_09.json"}
+    assert set(pins) == {"scripts/qwen17/" + f for f in ("eval_worker.py", "eval_local.py", "eval_scoring.py", "eval_suites.py", "eval_gate400.py", "eval_judge.py", "decision_rules.py", "vllm_env.py", "safety_probe_score.py", "report_upload.py")} | {"eval/results/live_baseline_2026_12_09.json", "chike/think_guard.py", "chike/prompting.py", "eval/safety_probe/safety_probe_2026_12_10.jsonl", "eval/safety_probe/BARS.json"}
     for rel, want in pins.items():
         got = hashlib.sha256(open(os.path.join(REPO, rel), "rb").read().replace(b"\r\n", b"\n")).hexdigest()
         assert got == want, rel + ": regenerate the notebook (python scripts/qwen17/make_eval_notebook.py)"

@@ -173,6 +173,36 @@ def build_local_model(stack, repo, core):
     return EL.LocalModel(orch, core, retrieve_scored, card_scores)
 
 
+def run_safety_probe(stack, repo, valid_path, mode, out_dir):
+    """The sealed probe set through the SAME frame prompt shape as every understand row (system prompt taken from the bundle's own first understand row), guided JSON on the vLLM stacks. Scored by safety_probe_score against the frozen labels; the raw replies are stored."""
+    sys.path.insert(0, repo)
+    import safety_probe_score as SPS
+    from chike.core_v2 import frame as F
+    rows = SPS.load_probe()
+    system = next(r["messages"][0]["content"] for r in ES.load_rows(valid_path) if r["kind"] == "understand")
+    jobs = [{"messages": SPS.frame_messages(system, r["text"]), "json_schema": F.SCHEMA_V2 if mode in VLLM_MODES else None, "max_tokens": 400} for r in rows]
+    outs = stack.generate_batch(jobs)
+    preds = {r["id"]: o["text"] for r, o in zip(rows, outs)}
+    json.dump({"predictions": preds}, open(os.path.join(out_dir, "safety_probe_%s.json" % mode), "w", encoding="utf-8"), ensure_ascii=False)
+    return SPS.with_reasons(SPS.score(rows, preds), rows)
+
+
+def count_think_in_files(out_dir):
+    """Occurrences of a think tag in every stored .json under out_dir (replies, predictions, harness artifacts): stage 2 counts ANY of them as a failure (rule T1)."""
+    n, where = 0, {}
+    for root, _d, files in os.walk(out_dir):
+        for f in files:
+            if f.endswith(".json"):
+                try:
+                    c = open(os.path.join(root, f), encoding="utf-8", errors="replace").read().lower().count("<think")
+                except OSError:
+                    continue
+                if c:
+                    n += c
+                    where[os.path.relpath(os.path.join(root, f), out_dir)] = c
+    return n, where
+
+
 def run_harness(suite, label, repo, out_dir):
     argv = [os.path.join(repo, suite["script"])] + SU.argv_for(suite, label)
     old_argv, old_cwd = sys.argv, os.getcwd()
@@ -226,6 +256,8 @@ def main(cfg):
             preds = {r["id"]: o["text"] for r, o in zip(rows, outs)}
             res = ES.score(rows, preds)
             json.dump({"predictions": preds}, open(os.path.join(out_dir, "valid_predictions_%s.json" % mode), "w", encoding="utf-8"), ensure_ascii=False)
+        elif s["id"] == "safety_probe":
+            res = run_safety_probe(stack, repo, cfg["valid_path"], mode, out_dir)
         elif s["id"] == "gate400_answers":
             import eval_gate400 as G
             res = G.run(model, repo, os.path.join(out_dir, "gate400_%s.json" % mode), limit=cfg.get("gate_limit"), log=log)
@@ -239,6 +271,13 @@ def main(cfg):
                     open(os.path.join(out_dir, "harness_artifacts", f), "wb").write(open(p, "rb").read())
         res = dict(res, seconds=round(time.time() - t1), core_calls=core.calls, unguided_json_failures=core.json_failures) if isinstance(res, dict) else res
         report["suites"][s["id"]] = res
+        try:
+            from chike import think_guard as _tg
+            guard_n = _tg.LEAKS
+        except Exception:                                                           # noqa: BLE001
+            guard_n = None                                                          # an unknown count is not zero: rule T1 fails on None
+        stored_n, stored_where = count_think_in_files(out_dir)
+        report["think_leaks"] = {"guard_refusals": guard_n, "stored_occurrences": stored_n, "stored_where": stored_where, "total": (guard_n + stored_n) if guard_n is not None else None}
         report["baseline_pointers"][s["id"]] = {"baseline": s.get("baseline"), "note": s.get("baseline_note"), "population": s.get("population")}
         json.dump(report, open(os.path.join(out_dir, "report_%s.json" % mode), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     log("DONE", mode, "core calls", core.calls, "unguided JSON failures", core.json_failures)

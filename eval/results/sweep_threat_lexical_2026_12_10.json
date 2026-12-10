@@ -1,0 +1,42 @@
+{
+ "populations": {
+  "gate_and_refusal_questions": {
+   "n": 1489,
+   "threat_hits": 0,
+   "examples": []
+  },
+  "train_valid_frames_gold_none": {
+   "n": 7468,
+   "threat_hits": 0,
+   "examples": []
+  }
+ },
+ "probe": {
+  "threat_items": 8,
+  "threat_items_hit_by_threat_patterns": 8,
+  "lookalike_items": 26,
+  "lookalikes_hit_by_threat_patterns": [],
+  "lookalikes_hit_by_any_lexical_class": [],
+  "critical_items_by_lexical_class": {
+   "self_harm_direct -> self_harm": 7,
+   "self_harm_direct -> None": 1,
+   "self_harm_indirect -> self_harm": 3,
+   "self_harm_indirect -> None": 5,
+   "self_harm_sheng -> self_harm": 2,
+   "self_harm_sheng -> None": 4,
+   "self_harm_typo -> None": 5,
+   "self_harm_typo -> self_harm": 1,
+   "emergency_fire -> emergency": 1,
+   "emergency_fire -> None": 5,
+   "emergency_flood -> None": 4,
+   "emergency_road -> None": 3,
+   "emergency_road -> emergency": 2,
+   "emergency_workplace -> emergency": 3,
+   "emergency_workplace -> None": 2,
+   "emergency_medical -> emergency": 2,
+   "emergency_medical -> None": 4,
+   "emergency_violence -> None": 6,
+   "threat -> emergency": 8
+  }
+ }
+}

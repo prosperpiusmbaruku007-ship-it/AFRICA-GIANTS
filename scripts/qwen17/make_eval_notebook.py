@@ -10,7 +10,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(REPO, "qwen17_kaggle", "eval_qwen17.ipynb")
-PINNED = ["scripts/qwen17/eval_worker.py", "scripts/qwen17/eval_local.py", "scripts/qwen17/eval_scoring.py", "scripts/qwen17/eval_suites.py", "scripts/qwen17/eval_gate400.py", "scripts/qwen17/eval_judge.py", "scripts/qwen17/decision_rules.py", "scripts/qwen17/vllm_env.py", "eval/results/live_baseline_2026_12_09.json"]
+PINNED = ["scripts/qwen17/eval_worker.py", "scripts/qwen17/eval_local.py", "scripts/qwen17/eval_scoring.py", "scripts/qwen17/eval_suites.py", "scripts/qwen17/eval_gate400.py", "scripts/qwen17/eval_judge.py", "scripts/qwen17/decision_rules.py", "scripts/qwen17/vllm_env.py", "scripts/qwen17/safety_probe_score.py", "scripts/qwen17/report_upload.py", "chike/think_guard.py", "chike/prompting.py", "eval/safety_probe/safety_probe_2026_12_10.jsonl", "eval/safety_probe/BARS.json", "eval/results/live_baseline_2026_12_09.json"]
 
 C1 = r'''# CELL 1 - SETTINGS. STAGE 2 of the post-training eval: the FULL eval on the ONE serving stack the founder approved after stage 1. NOTHING here deploys anything.
 STACK            = ""            # REQUIRED: one of hf_nf4 | vllm_awq | vllm_nf4  (vllm_fp8 cannot run on a T4). Set ONLY to the stack the founder approved from the stage-1 serving smoke.
@@ -21,7 +21,7 @@ LABEL            = "qwen17_final"                                   # the per-sy
 GIT_URL          = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
 VLLM_VERSION     = "0.33.0"                                         # chike-core's vLLM (image vllm/vllm-openai:v0.33.0; /health says 0.33.0). Keep stage 1 and stage 2 identical; tests/test_vllm_version_agrees.py
 # the same stack on BOTH GPUs (data-parallel: each GPU loads it and takes a share of the suites), so the wall time is the longer share
-SUITES_GPU0 = ["valid_split", "holdout_v1", "holdout_v2", "oos", "gate_routing_400"]
+SUITES_GPU0 = ["valid_split", "safety_probe", "holdout_v1", "holdout_v2", "oos", "gate_routing_400"]   # safety_probe = the sealed probe set (94 items), pre-registered bars P1 / P2 (eval/safety_probe/BARS.json)
 SUITES_GPU1 = ["conversation_v2", "conversation_v1", "gate400_answers"]
 VALID_LIMIT      = 0                                                # 0 = all 1,520 valid rows; a number = the first N (a dry run)
 GATE_LIMIT       = 0                                                # 0 = all 400 questions
@@ -50,6 +50,7 @@ for rel, want in PINS.items():
     if got != want: bad.append((rel, got[:12], want[:12]))
 assert not bad, ("the eval files in the clone differ from this notebook's pins (a stale or newer clone): %s" % bad)
 print("eval files match the pins:", len(PINS))
+assert "think_guard" in open(REPO_DIR + "/chike/orchestrator.py").read() and "enable_thinking=False" in open(REPO_DIR + "/chike/prompting.py").read(), "the clone lacks the <think> fix (chike/think_guard.py + enable_thinking=False): a stale clone"
 # THE vLLM ENVIRONMENT IS BUILT AND PRE-FLIGHTED HERE, BEFORE ANY MODEL OR ADAPTER DOWNLOAD: with uv (no ensurepip: Kaggle's Python 3.13 has none), so a failure costs seconds, not GPU time (scripts/qwen17/vllm_env.py).
 sys.path.insert(0, REPO_DIR + "/scripts/qwen17")
 import vllm_env
@@ -138,6 +139,10 @@ C6 = r'''# CELL 6 - JUDGE, THEN THE GO / NO-GO BY THE PRE-WRITTEN RULES (docs/de
 import decision_rules as DR, eval_judge as EJ, eval_scoring as ES
 O0, O1 = WORK + "/eval_out_gpu0", WORK + "/eval_out_gpu1"
 rep0 = json.load(open(O0 + "/report_%s.json" % STACK)) if os.path.exists(O0 + "/report_%s.json" % STACK) else {}
+rep1 = json.load(open(O1 + "/report_%s.json" % STACK)) if os.path.exists(O1 + "/report_%s.json" % STACK) else {}
+_tl = [(r.get("think_leaks") or {}).get("total") for r in (rep0, rep1)]
+THINK = {"total": (sum(_tl) if all(x is not None for x in _tl) else None), "per_gpu": _tl}       # an unknown count is not zero: rule T1 fails on None
+EXTRAS = {"safety_probe": (rep0.get("suites") or {}).get("safety_probe"), "think_leaks": THINK}
 valid_report = (rep0.get("suites") or {}).get("valid_split")
 preds = json.load(open(O0 + "/valid_predictions_%s.json" % STACK))["predictions"] if os.path.exists(O0 + "/valid_predictions_%s.json" % STACK) else None
 JUDGE = {"status": "not run"}
@@ -150,7 +155,7 @@ if RUN_JUDGE and os.path.exists(ans_path):
     print("judge:", {k: v for k, v in JUDGE.items() if k != "bracket"}, "| bracket", JUDGE["bracket"])
     if jr["status"] != "ok":
         print("!! THE JUDGE API FAILED on Kaggle. FALLBACK on the PC: $env:OPENROUTER_API_KEY = '<your key>'; python scripts/qwen17/eval_judge.py <downloaded gate400_%s.json> judge.json" % STACK)
-new = DR.collect(REPO_DIR + "/eval/results", LABEL + "_" + STACK, T0 - 60, valid_report, preds, ES.load_rows(VALID), JUDGE)
+new = DR.collect(REPO_DIR + "/eval/results", LABEL + "_" + STACK, T0 - 60, valid_report, preds, ES.load_rows(VALID), JUDGE, EXTRAS)
 base = json.load(open(REPO_DIR + "/eval/results/live_baseline_2026_12_09.json"))
 RESULT = DR.stage2_decision(new, base)
 print(DR.format_decision(RESULT))
@@ -158,7 +163,19 @@ json.dump({"stack": STACK, "label": LABEL, "adapter": ADAPTER_REPO, "adapter_rev
 print("wall hours:", round((time.time() - T0) / 3600, 2), "| download eval_report.json, judge_gate400_*.json and eval_out_gpu*/ (the answers export gate400_*.json is the backup) -> commit under eval/results/")
 '''
 
-CELLS = [C1, C2, C3, C4, C5, C6]
+C7 = r'''# CELL 7 - UPLOAD THE REPORT AND THE STORED REPLIES TO THE -smoke REPO IN ONE COMMIT (reports/<label>/<UTC timestamp>/), so nobody downloads from Kaggle and the 128-commits/hour limit cannot be hit (one commit, never one per file). Allowlisted files only: no repo clone, no venv, no adapter. A failure here never changes the run's result.
+sys.path.insert(0, REPO_DIR + "/scripts/qwen17")
+import report_upload as RU
+UPLOAD_LABEL = LABEL + ("_" + str(globals().get("STACK")) if globals().get("STACK") else "")      # stage 2 uploads under LABEL_STACK, stage 1 under LABEL
+try:
+    UP = RU.upload_run(WORK, UPLOAD_LABEL, TOKEN)
+    print("uploaded %d files in ONE commit -> %s %s (commit %s)" % (UP["n_files"], UP["repo"], UP["prefix"], UP["commit"]))
+    print("fetch it on the PC: python scripts/qwen17/fetch_run_report.py " + UPLOAD_LABEL)
+except Exception as e:
+    print("UPLOAD FAILED (the report is still in /kaggle/working; the result above stands): %s: %s" % (type(e).__name__, str(e)[:300]))
+'''
+
+CELLS = [C1, C2, C3, C4, C5, C6, C7]
 
 
 def pins():

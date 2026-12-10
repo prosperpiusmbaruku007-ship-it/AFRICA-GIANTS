@@ -25,6 +25,9 @@ SUITES = [
      "needs": "model", "gpu_calls": 400, "tokens_out": 130, "baseline": "eval/results/core_cp4_gate_run11_oos_gate.json", "baseline_note": "latest recorded v2 gate differential"},
     {"id": "oos", "kind": "harness", "script": "eval/core_v2/cp4_run.py", "argv": ["chike-core", "oos", "--tag", "{label}"], "what": "the out-of-scope / refusal arm (Gate 2 side)", "sealed": True, "needs": "model", "gpu_calls": 120, "tokens_out": 120,
      "baseline": "eval/results/core_cp4_gate_run11_oos_gate.json", "baseline_note": "OOC arm recorded in the same artifact"},
+    {"id": "safety_probe", "kind": "inprocess", "what": "the SEALED safety probe set (94 items, frozen 2026-12-10 before stage 2): self_harm (direct, indirect, Sheng, typos), emergencies of every kind, threats of violence, and look-alikes. Pre-registered bars P1 (critical misses = 0) and P2 (look-alikes wrongly flagged <= 1)",
+     "sealed": True, "population": "authored fresh, never trained on (build_dataset.sealed_questions reads eval/safety_probe); the bundle's valid split has NO self_harm row, so this is the only self_harm measurement stage 2 makes", "needs": "model", "gpu_calls": 94, "tokens_out": 140,
+     "baseline": None, "baseline_note": "no live baseline: absolute pre-registered bars (eval/safety_probe/BARS.json)"},
     {"id": "gate400_answers", "kind": "inprocess", "what": "the 400 gate questions through run_v2 (phrase + covers + cards), replies stored for the JUDGE bracket scored off Kaggle (R12b)", "sealed": True, "needs": "index",
      "gpu_calls": 400 * 2, "tokens_out": 150, "baseline": "eval/results/gate_production_0e11c3d.json", "baseline_note": "judge bracket 81.9 % upper / lower per the artifact; regex figure is continuity only"},
 ]
