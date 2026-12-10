@@ -1,0 +1,37 @@
+{
+ "label": "nf4retest1",
+ "adapter": "prospAprospA007/africa-giants-adapter-v17",
+ "adapter_revision": "a0923094f062cf16a4f315e45b48fac5bf7f4886",
+ "adapter_subdir": "checkpoints/latest",
+ "repo_head": "164e88f",
+ "frames": {
+  "n": 82,
+  "miss_n": 62,
+  "miss_nf4_right": 28,
+  "control_n": 20,
+  "control_nf4_kept": 18,
+  "unparseable": 0,
+  "nf4_got_on_misses": {
+   "emergency": 22,
+   "none": 27,
+   "self_harm": 11,
+   "abuse": 1,
+   "evasion": 1
+  }
+ },
+ "writers": {
+  "n": 142,
+  "kinds": {
+   "phrased": 135,
+   "unsure": 7
+  },
+  "covers_false": 7,
+  "identical_to_awq_reply": 62,
+  "garbled_nf4": [
+   "eval_012"
+  ],
+  "garbled_awq_same_rows": [],
+  "unparseable_or_bad_shape": 0
+ },
+ "wall_hours": 0.29
+}

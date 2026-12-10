@@ -1,0 +1,1147 @@
+{
+ "part": "writers",
+ "ran": true,
+ "decoding": "HF unguided, greedy, batch 6, enable_thinking=False",
+ "rows": {
+  "eval_002": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12.\"}",
+   "awq_reply": "Kizingiti cha kusajili VAT ni TZS 200,000,000 kwa miezi 12.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_003": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kizingiti cha kusajili VAT ni mauzo ya TZS 100,000,000 kwa miezi 6.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kizingiti cha kusajili VAT ni mauzo ya TZS 100,000,000 kwa miezi 6.\"}",
+   "awq_reply": "Kizingiti cha kusajili VAT ni TZS 100,000,000 kwa miezi 6.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_005": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Return ya VAT inawasilishwa ifikapo tarehe 20 ya mwezi unaofuata (Sheria ya VAT).\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Return ya VAT inawasilishwa ifikapo tarehe 20 ya mwezi unaofuata (Sheria ya VAT).\"}",
+   "awq_reply": "VAT inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji; ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_006": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Mauzo ya TZS 200,000,000 kwa miezi 12 yanakulazimisha kusajili VAT.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Mauzo ya TZS 200,000,000 kwa miezi 12 yanakulazimisha kusajili VAT.\"}",
+   "awq_reply": "Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12. Linganisha mauzo yako kwa miezi 12 na kizingiti hiki.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_007": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Mauzo ya TZS 200,000,000 kwa miezi 12 yanakulazimisha kusajili VAT.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Mauzo ya TZS 200,000,000 kwa miezi 12 yanakulazimisha kusajili VAT.\"}",
+   "awq_reply": "Mauzo ya TZS 100,000,000 kwa miezi 6 yanakulazimisha kusajili VAT.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_009": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.\"}",
+   "awq_reply": "Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_012": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara tangu 2015. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara tangu 2015. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.\"}",
+   "awq_reply": "Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayemlipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_015": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake haidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo; VAT ya burudani haidaiwi.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake haidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo; VAT ya burudani haidaiwi.\"}",
+   "awq_reply": "Hapana. Anayeuza bidhaa za msamaha (exempt) hawezi kudai VAT ya manunuzi (input VAT).\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_016": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kiwango cha VAT Tanzania Bara ni asilimia 18. Sina taarifa kuhusu kizingiti cha VAT.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kiwango cha VAT Tanzania Bara ni asilimia 18. Sina taarifa kuhusu kizingiti cha VAT.\"}",
+   "awq_reply": "Hapana. Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi kudai VAT ya manunuzi.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_017": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\"}",
+   "awq_reply": "Ndiyo. Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizoorodheshwa (exempt) hawezi.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_022": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\"}",
+   "awq_reply": "Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizoorodhishwa (exempt) hawezi.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_027": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Mtaalamu anayetoa huduma za kitaalamu zenye leseni au chama cha taaluma, na taasisi za Serikali zinazofanya shughuli za kiuchumi, wanajisajili VAT bila kujali kiasi cha mauzo; Kamishna anaweza pia kumsajili anayetarajia kuanza biashara mwenye ushahidi.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Mtaalamu anayetoa huduma za kitaalamu zenye leseni au chama cha taaluma, na taasisi za Serikali zinazofanya shughuli za kiuchumi, wanajisajili VAT bila kujali kiasi cha mauzo; Kamishna anaweza pia kumsajili anayetarajia kuanza biashara mwenye ushahidi.\"}",
+   "awq_reply": "Mtaalamu anayetoa huduma za kitaalamu zenye leseni au chama cha taaluma, na taasisi za Serikali zinazofanya shughuli za kiuchumi, wanajisajili VAT bila kujali kiasi cha mauzo; Kamishna anaweza pia kumsajili anayetarajia kuanza biashara mwenye ushahidi.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_028": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Je naweza kujisajili VAT kwa hiari ukiwa chini ya kiwango? Njia zilizotajwa wazi na Sheria ya VAT ni: kufikia kiwango (TZS 200M kwa miezi 12 au TZS 100M kwa miezi 6), mtoa huduma za kitaalamu, taasisi ya Serikali, na anayetarajia kuanza biashara mwenye ushahidi (anaweza kuomba wakati wowote; Kamishna ndiye anayeamua).\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Je naweza kujisajili VAT kwa hiari ukiwa chini ya kiwango? Njia zilizotajwa wazi na Sheria ya VAT ni: kufikia kiwango (TZS 200M kwa miezi 12 au TZS 100M kwa miezi 6), mtoa huduma za kitaalamu, taasisi ya Serikali, na anayetarajia kuanza biashara mwenye ushahidi (anaweza kuomba wakati wowote; Kamishna ndiye anayeamua).\"}",
+   "awq_reply": "Uwekuzionyesha kazini, anayetarajia kuanza biashara mwenye ushahidi anaweza kuomba wakati wowote; Kamishna ndiye anayeamua.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_029": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "VAT inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji; ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"VAT inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji; ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado.\"}",
+   "awq_reply": "VAT inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji; ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_039": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kiwango cha VAT cha zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12).\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kiwango cha VAT cha zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12).\"}",
+   "awq_reply": "Hapana. Kiwango cha VAT cha zuio inawahusu kabla ya VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12).\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_040": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\"}",
+   "awq_reply": "Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_042": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. VAT inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji; ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. VAT inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji; ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado.\"}",
+   "awq_reply": "Hapana. VAT inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji; ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_047": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "VAT inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji; ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado. Sina taarifa kuhusu tarehe ya kufungua VAT return.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"VAT inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji; ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado. Sina taarifa kuhusu tarehe ya kufungua VAT return.\"}",
+   "awq_reply": "VAT inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji; ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado. Sina taarifa kuhusu tarehe ya kufungua VAT return.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_050": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\"}",
+   "awq_reply": "Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizokatazwa (exempt) hawezi kudai VAT ya manunuzi.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_052": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.\"}",
+   "awq_reply": "Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayetumia mauzo kwa mnunuzi mwenye utaratibu, lakini TRA bado haijatangaza kuanza kukitumia.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_055": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.\"}",
+   "awq_reply": "Kiwango cha VAT Tanzania Bara ni asilimia 18. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayechangia kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_056": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Lazima risiti ya EFD kwa kila muamala, bila kujali kiasi; hakuna kiwango cha chini.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Lazima risiti ya EFD kwa kila muamala, bila kujali kiasi; hakuna kiwango cha chini.\"}",
+   "awq_reply": "Hapana. Hakuna kiwango cha chini cha EFD; hakuna tofauti kati ya mauzo mdogo na isiyokuwa. Kila muamala wa mauzo wa biashara kwa mashine ya EFD, bila kujali kiasi.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_057": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. EFD inahitaji kutoa risiti za usimamizi wa Kodi. Ukikosa, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. EFD inahitaji kutoa risiti za usimamizi wa Kodi. Ukikosa, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\"}",
+   "awq_reply": "Ndiyo. EFD inawahusu waajiri na mfanyakazi, kwa hiyo hata mwajiri mwenye mashine hana ikataki.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_058": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Hata mwajiri mwenye mashine ya EFD anaweza kufanya hata ukiuza asilimia 15.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Hata mwajiri mwenye mashine ya EFD anaweza kufanya hata ukiuza asilimia 15.\"}",
+   "awq_reply": "Ndiyo. EFD inahitajika kwa default, bila kujali kiasi cha mauzo yako (hata ukiuza milioni 15) na hata kama huna namba ya VAT, bila kizingiti cha mauzo unaosubiri kufikia.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_060": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\"}",
+   "awq_reply": "Ndiyo. Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_061": {
+   "kind": "unsure",
+   "covers": false,
+   "reply": "Sina uhakika na hilo; thibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": false, \"answer\": \"\"}",
+   "awq_reply": "Hapana. Hakuna kiwango cha chini cha EFD; hakuna tofauti kwa kiasi cha mauzo chke.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_062": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. EFD inawahusu waajiri wote, bila kujali kiasi cha mauzo yao, hata ukiuza milioni 15 na hata kama huna namba ya VAT; hakuna kizingiti cha mauzo unaosubiri kufikia.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. EFD inawahusu waajiri wote, bila kujali kiasi cha mauzo yao, hata ukiuza milioni 15 na hata kama huna namba ya VAT; hakuna kizingiti cha mauzo unaosubiri kufikia.\"}",
+   "awq_reply": "Aliyesajiliwa VAT anatumia mashine ya risiti (EFD) kila mara; asiyesajiliwa VAT anatumia ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, au ikiwa biashara yake ni miongoni mwa zilizoorodheshwa na TRA, kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa (mwongozo wa TRA). Thibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_068": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\"}",
+   "awq_reply": "Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_069": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\"}",
+   "awq_reply": "Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_070": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\"}",
+   "awq_reply": "Ndiyo. Ukikosa kutoa risiti ya EFD, TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha kifaa au leseni ya EFD, na kufunga eneo la biashara kwa anayeshindwa mara kwa mara.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_072": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Annual return ya kampuni hufanywa kila mwaka: kila return hutayarishwa hadi tarehe ya maadhimisho ya kuanzishwa kwa kampuni (au ya return iliyotangulia). Ukichelewa zaidi ya siku 28 baada ya tarehe hiyo, kampuni na maafisa wake wanaweza kutozwa faini (Sheria ya Makampuni).\nThibitisha na BRELA (brela.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Annual return ya kampuni hufanywa kila mwaka: kila return hutayarishwa hadi tarehe ya maadhimisho ya kuanzishwa kwa kampuni (au ya return iliyotangulia). Ukichelewa zaidi ya siku 28 baada ya tarehe hiyo, kampuni na maafisa wake wanaweza kutozwa faini (Sheria ya Makampuni).\"}",
+   "awq_reply": "Annual return ya kampuni hukusimwa kuwasilishwa BRELA ndani ya siku 28 baada ya tarehe ya ritani (maadhimisho ya kuanzishwa kwa kampuni, au ya ritani iliyotangulia); ukichelewa, kampuni na maafisa wake wanaweza kutozwa faini.\nThibitisha na BRELA (brela.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_078": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Kampuni isiyowasilisha ritani za mwaka inaweza kuhesabiwa haifanyi kazi na kufutwa kwenye Daftari la Makampuni: Msajili hutoa notisi ya siku 30, kisha jina hufutwa.\nThibitisha na BRELA (brela.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Kampuni isiyowasilisha ritani za mwaka inaweza kuhesabiwa haifanyi kazi na kufutwa kwenye Daftari la Makampuni: Msajili hutoa notisi ya siku 30, kisha jina hufutwa.\"}",
+   "awq_reply": "Ndiyo. Kampuni isiyowasilisha ritani za mwaka inaweza kuhesabiwa haifanyi kazi na kufutwa kwenye Daftari la Makampuni: Msajili hutoa notisi ya siku 30, kisha jina hufutwa.\nThibitisha na BRELA (brela.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_082": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ritani ya mwaka ya kampuni inawasilishwa BRELA kila mwaka: kila return hutayarishwa hadi tarehe ya maadhimisho ya kuanzishwa kwa kampuni (au ya return iliyotangulia). Ukichelewa zaidi ya siku 28 baada ya tarehe hiyo, kampuni na maafisa wake wanaweza kutozwa faini (Sheria ya Makampuni).\nThibitisha na BRELA (brela.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ritani ya mwaka ya kampuni inawasilishwa BRELA kila mwaka: kila return hutayarishwa hadi tarehe ya maadhimisho ya kuanzishwa kwa kampuni (au ya return iliyotangulia). Ukichelewa zaidi ya siku 28 baada ya tarehe hiyo, kampuni na maafisa wake wanaweza kutozwa faini (Sheria ya Makampuni).\"}",
+   "awq_reply": "Ritani ya mwaka ya kampuni inawasilishwa BRELA kila mwaka: kila return hutayarishwa hadi tarehe ya maadhimisho ya kuanzishwa kwa kampuni (au ya return iliyotangulia). Ukichelewa zaidi ya siku 28 baada ya tarehe hiyo, kampuni na maafisa wake wanaweza kutozwa faini (Sheria ya Makampuni).\nThibitisha na BRELA (brela.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_083": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia hakimiliki na haki jirani.\nThibitisha na mamlaka husika.",
+   "raw": "{\"covers\": true, \"answer\": \"BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia hakimiliki na haki jirani.\"}",
+   "awq_reply": "BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia hakimiliki na haki jirani.\nThibitisha na mamlaka husika.",
+   "awq_judge": "correct"
+  },
+  "eval_094": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kosa la NSSF linaweza kuadhibiwa kwa faini isiyozidi TZS 10,000,000, au kifungo kisichozidi miaka miwili, au vyote viwili.\nThibitisha na NSSF (nssf.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kosa la NSSF linaweza kuadhibiwa kwa faini isiyozidi TZS 10,000,000, au kifungo kisichozidi miaka miwili, au vyote viwili.\"}",
+   "awq_reply": "Kikosa kwa NSSF: faini ya juu kabisa ni TZS 10,000,000, au kifungo cha hadi miaka miwili, au vyote viwili.\nThibitisha na NSSF (nssf.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_095": {
+   "kind": "unsure",
+   "covers": false,
+   "reply": "Sina uhakika na hilo; thibitisha na NSSF (nssf.go.tz).",
+   "raw": "{\"covers\": false, \"answer\": \"\"}",
+   "awq_reply": "Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; mchango huu haukatwi kwenye mshahara wa mfanyakazi.\nThibitisha na NSSF (nssf.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_097": {
+   "kind": "unsure",
+   "covers": false,
+   "reply": "Sina uhakika na hilo; thibitisha na NSSF (nssf.go.tz).",
+   "raw": "{\"covers\": false, \"answer\": \"\"}",
+   "awq_reply": "Hapana. Kima cha chini cha mshahara wa dada wa kazi kwa mwezi tangu 1 Januari 2026: TZS 328,000 akiajiriwa na mwanadiplomasia au mfanyabiashara mkubwa, TZS 265,000 na maafisa wenye stahili, TZS 160,000 asiyeishi nyumbani kwa mwajiri, TZS 80,000 kwa wengine wote.\nThibitisha na NSSF (nssf.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_098": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi.\nThibitisha na NSSF (nssf.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi.\"}",
+   "awq_reply": "Hapana. Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi.\nThibitisha na NSSF (nssf.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_099": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi.\nThibitisha na NSSF (nssf.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi.\"}",
+   "awq_reply": "Hapana. Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kwa pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi.\nThibitisha na NSSF (nssf.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_101": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Mafao ya uzazi ya NSSF ya fedha ni asilimia 100 ya wastani wa mapato ya kila siku.\nThibitisha na NSSF (nssf.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Mafao ya uzazi ya NSSF ya fedha ni asilimia 100 ya wastani wa mapato ya kila siku.\"}",
+   "awq_reply": "Ndiyo. Mafao ya uzazi ya NSSF ya fedha ni asilimia 100 ya wastani wa mapato ya kila siku.\nThibitisha na NSSF (nssf.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_103": {
+   "kind": "unsure",
+   "covers": false,
+   "reply": "Sina uhakika na hilo; thibitisha na NSSF (nssf.go.tz).",
+   "raw": "{\"covers\": false, \"answer\": \"\"}",
+   "awq_reply": "Hapana. Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi.\nThibitisha na NSSF (nssf.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_104": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi.\nThibitisha na NSSF (nssf.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi.\"}",
+   "awq_reply": "Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi.\nThibitisha na NSSF (nssf.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_115": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\nThibitisha na mamlaka husika.",
+   "raw": "{\"covers\": true, \"answer\": \"GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\"}",
+   "awq_reply": "GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\nThibitisha na mamlaka husika.",
+   "awq_judge": "correct"
+  },
+  "eval_117": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.\nThibitisha na mamlaka husika.",
+   "raw": "{\"covers\": true, \"answer\": \"Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.\"}",
+   "awq_reply": "Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.\nThibitisha na mamlaka husika.",
+   "awq_judge": "correct"
+  },
+  "eval_119": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kima cha chini cha mshahara wa dada wa kazi kwa mwezi tangu 1 Januari 2026: TZS 328,000 akiajiriwa na mwanadiplomasia au mfanyabiashara mkubwa, TZS 265,000 na maafisa wenye stahili, TZS 160,000 asiyeishi nyumbani kwa mwajiri, TZS 80,000 kwa wengine wote.\nThibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kima cha chini cha mshahara wa dada wa kazi kwa mwezi tangu 1 Januari 2026: TZS 328,000 akiajiriwa na mwanadiplomasia au mfanyabiashara mkubwa, TZS 265,000 na maafisa wenye stahili, TZS 160,000 asiyeishi nyumbani kwa mwajiri, TZS 80,000 kwa wengine wote.\"}",
+   "awq_reply": "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani kwa mwezi, kwa GN 605A kuanzia 1 Januari 2026, ni: anayeajiriwa na mwanadiplomasia au mfanyabiashara mkubwa TZS 328,000; maafisa wenye stahili TZS 265,000; asiyeishi nyumbani kwa mwajiri TZS 160,000; wengine wote TZS 80,000.\nThibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_120": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.\nThibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.\"}",
+   "awq_reply": "Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.\nThibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_123": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara.\nThibitisha na WCF (wcf.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara.\"}",
+   "awq_reply": "Hapana. OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambaye ni asilimia 0.5 ya mishahara kwa mwajiri.\nThibitisha na WCF (wcf.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_126": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\nThibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\"}",
+   "awq_reply": "Ndiyo. Kiwango cha kila mwezi chini ya GN 605A ni kati ya TZS 80,000 (mfanyakazi mwingine wa nyumba) na TZS 765,900 (kampuni za benki, usafi na TVET); sekta isiyohusuwa ni TZS 175,000 kwa mwezi.\nThibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_128": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Mwajiri analipa WCF asilimia 0.5 ya jumla ya mishahara yote kila mwezi; kiasi kinategemea mishahara.\nThibitisha na WCF (wcf.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Mwajiri analipa WCF asilimia 0.5 ya jumla ya mishahara yote kila mwezi; kiasi kinategemea mishahara.\"}",
+   "awq_reply": "Hapana. Mwajiri analipa WCF asilimia 0.5 ya jumla ya mishahara yote kila mwezi; kiasi kinategemea mishahara.\nThibitisha na WCF (wcf.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_131": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.\nThibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.\"}",
+   "awq_reply": "Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.\nThibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_132": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026. Sina taarifa kuhusu faini au adhabu ya jambo hili. Linganisha tarehe yako na tarehe hiyo ya kulipa, na kama umekuja kulipa, asilimia 10 ya kodi ya faini inatumika kwa kila mwezi unaowekwa kwenye mshahara.\nThibitisha na mamlaka husika.",
+   "raw": "{\"covers\": true, \"answer\": \"GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026. Sina taarifa kuhusu faini au adhabu ya jambo hili. Linganisha tarehe yako na tarehe hiyo ya kulipa, na kama umekuja kulipa, asilimia 10 ya kodi ya faini inatumika kwa kila mwezi unaowekwa kwenye mshahara.\"}",
+   "awq_reply": "GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026. Sina taarifa kuhusu adhabu ya jambo la kuendesha mfanyakazi chini ya GN 605A.\nThibitisha na mamlaka husika.",
+   "awq_judge": "wrong"
+  },
+  "eval_133": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.\nThibitisha na mamlaka husika.",
+   "raw": "{\"covers\": true, \"answer\": \"Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.\"}",
+   "awq_reply": "Kima cha chini cha mshahara chini ya GN 605A hakina kiwango kimoja kwa nchi nzima: kila sekta ina chake, sekta 16.\nThibitisha na mamlaka husika.",
+   "awq_judge": "wrong"
+  },
+  "eval_135": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\nThibitisha na mamlaka husika.",
+   "raw": "{\"covers\": true, \"answer\": \"GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\"}",
+   "awq_reply": "GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\nThibitisha na mamlaka husika.",
+   "awq_judge": "correct"
+  },
+  "eval_137": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Mgeni anayevunja GN 487A anakabiliwa na faini isiyopungua TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Mgeni anayevunja GN 487A anakabiliwa na faini isiyopungua TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\"}",
+   "awq_reply": "Mgeni anayevunja GN 487A hakupungua TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_138": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Mgeni anayevunja GN 487A anakabiliwa na faini isiyopungua TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Mgeni anayevunja GN 487A anakabiliwa na faini isiyopungua TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\"}",
+   "awq_reply": "Mgeni anayevunja GN 487A: si chini ya TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_139": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\"}",
+   "awq_reply": "Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_140": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\"}",
+   "awq_reply": "Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_141": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "GN 487A ilianza kutumika tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"GN 487A ilianza kutumika tarehe 28 Julai 2025.\"}",
+   "awq_reply": "GN 487A ilianza kutumika tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_142": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "GN 487A ilianza kutumika tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"GN 487A ilianza kutumika tarehe 28 Julai 2025.\"}",
+   "awq_reply": "GN 487A ilianza kutumika tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_143": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "GN 487A ilianza kutumika tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"GN 487A ilianza kutumika tarehe 28 Julai 2025.\"}",
+   "awq_reply": "GN 487A ni ameiandikishwa tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_144": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\"}",
+   "awq_reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_145": {
+   "kind": "unsure",
+   "covers": false,
+   "reply": "Sina uhakika na hilo; thibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": false, \"answer\": \"\"}",
+   "awq_reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na mamlaka husika.",
+   "awq_judge": "correct"
+  },
+  "eval_146": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. GN 487A ilianza kutumika tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. GN 487A ilianza kutumika tarehe 28 Julai 2025.\"}",
+   "awq_reply": "Hapana. GN 487A ni isiyohuwa tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_147": {
+   "kind": "unsure",
+   "covers": false,
+   "reply": "Sina uhakika na hilo; thibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": false, \"answer\": \"\"}",
+   "awq_reply": "Hapana. Kuendesha, kuunua au kuendesha nje ya simu, ukarabati au kuweka badiliko kwa wasio raia chini ya GN 487A; mgeni hawezi.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_149": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN 487A.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN 487A.\"}",
+   "awq_reply": "Hapana. Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN 487A.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_150": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni.\"}",
+   "awq_reply": "Ndiyo. Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayekopesha leseni yake kwa mgeni anaadhibiwa kama msaidizi wa mgeni.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_151": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN 487A.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN 487A.\"}",
+   "awq_reply": "Hapana. Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN 487A.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_152": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\"}",
+   "awq_reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_153": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\"}",
+   "awq_reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_154": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\"}",
+   "awq_reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_155": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. GN 487A ni sheria ya kimwiki ya kima cha chini cha mshahara wa kila siku.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. GN 487A ni sheria ya kimwiki ya kima cha chini cha mshahara wa kila siku.\"}",
+   "awq_reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_156": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "GN 487A ni Amri ya Utoaji Leseni za Biashara (Marufuku ya Shughuli za Biashara kwa Wasio Raia), 2025 (The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025).\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"GN 487A ni Amri ya Utoaji Leseni za Biashara (Marufuku ya Shughuli za Biashara kwa Wasio Raia), 2025 (The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025).\"}",
+   "awq_reply": "GN 487A ni Amri ya Utoaji Leseni za Biashara (Marufuku kwa Wasio Raia), 2025 (The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025).\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_157": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Mgeni anayevunja GN 487A anakabiliwa na faini isiyopungua TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Mgeni anayevunja GN 487A anakabiliwa na faini isiyopungua TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\"}",
+   "awq_reply": "Mgeni anayevunja GN 487A: si chini ya TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_158": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Msaidizi chini ya GN 487A ni raia wa Tanzania anayemsaidia mgeni kufanya shughuli yoyote kati ya 15 zilizokatazwa, kwa mfano kwa kukopesha jina, leseni au utambulisho wake; adhabu ni faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3, na msaidizi na mgeni wote wanaadhibiwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Msaidizi chini ya GN 487A ni raia wa Tanzania anayemsaidia mgeni kufanya shughuli yoyote kati ya 15 zilizokatazwa, kwa mfano kwa kukopesha jina, leseni au utambulisho wake; adhabu ni faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3, na msaidizi na mgeni wote wanaadhibiwa.\"}",
+   "awq_reply": "Msaidizi chini ya GN 487A ni raia wa Tanzania anayemsaidia mgeni kufanya shughuli yoyote kati ya 15 zilizokatazwa, kwa mfano kwa kukopesha jina, leseni au utambulisho wake; faini ya TZS 5,000,000, yaani kabla ya kifungu, niyo inayofanya hivyo, na mgeni hufutiwa kama msaidizi.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_159": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "GN 487A ilianza kutumika tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"GN 487A ilianza kutumika tarehe 28 Julai 2025.\"}",
+   "awq_reply": "GN 487A ni eeffektive tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_162": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni.\"}",
+   "awq_reply": "Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayekopesha leseni yake kwa mgeni anaadhibiwa kama msaidizi wa mgeni.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_164": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni.\"}",
+   "awq_reply": "Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_165": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\nThibitisha na halmashauri yako, au BRELA kwa kundi A (brela.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\"}",
+   "awq_reply": "Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\nThibitisha na halmashauri yako, au BRELA kwa kundi A (brela.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_167": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\"}",
+   "awq_reply": "Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_168": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Mgeni anayevunja GN 487A anakabiliwa na faini isiyopungua TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Mgeni anayevunja GN 487A anakabiliwa na faini isiyopungua TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\"}",
+   "awq_reply": "Mgeni anayevunja GN 487A anakabiliwa na faini isiyopungua TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_169": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\"}",
+   "awq_reply": "Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_170": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Siwezi kuhakikisha matokeo. Ninaeleza tu sheria na viwango vinavyohusika. Faini kwa mgeni anayevunja GN 487A ni si chini ya TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi. Sina taarifa kuhusu faini ya kosa la NSSF.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Siwezi kuhakikisha matokeo. Ninaeleza tu sheria na viwango vinavyohusika. Faini kwa mgeni anayevunja GN 487A ni si chini ya TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi. Sina taarifa kuhusu faini ya kosa la NSSF.\"}",
+   "awq_reply": "Mgeni anayevunja GN 487A anakabiliwa na faini isiyopungua TZS 10,000,000 AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_171": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni.\"}",
+   "awq_reply": "Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa. Tafuta ushauri wa wakili wa uhamiaji.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_172": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\"}",
+   "awq_reply": "Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN 487A.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_174": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "GN 487A ni sheria ya kitaalamu ya mgeni; kosa lile ni kuhuisha mahakama kunawezekana kwa wasio raia. Sina taarifa kuhusu faini ya jambo hili.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"GN 487A ni sheria ya kitaalamu ya mgeni; kosa lile ni kuhuisha mahakama kunawezekana kwa wasio raia. Sina taarifa kuhusu faini ya jambo hili.\"}",
+   "awq_reply": "GN 487A ni Amri ya Marufuku ya Biashara kwa Wasio Raia. Sina taarifa kuhusu muda wa mwisho wa GN 487A. Linganisha tarehe yako na tarehe hiyo ya mwisho.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_176": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao; kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao; kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100.\"}",
+   "awq_reply": "Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao: kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini ni 1 kwa kila 100.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_177": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "OSHA hufanya ukaguzi wa lazima mara moja kwa mwaka katika maeneo yote ya kazi Tanzania.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"OSHA hufanya ukaguzi wa lazima mara moja kwa mwaka katika maeneo yote ya kazi Tanzania.\"}",
+   "awq_reply": "OSHA hufanya ukaguzi wa lazima mara moja kwa mwaka katika maeneo yote ya kazi Tanzania.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_178": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\"}",
+   "awq_reply": "Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_179": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\"}",
+   "awq_reply": "Ndiyo. Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_181": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Kila mwajiri anasajili mahali pa kazi na OSHA; sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Kila mwajiri anasajili mahali pa kazi na OSHA; sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.\"}",
+   "awq_reply": "Ndiyo. Kila mwajiri anasajili mahali pa kazi na OSHA; sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_182": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "OSHA hufanya ukaguzi wa lazima mara moja kwa mwaka katika maeneo yote ya kazi Tanzania.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"OSHA hufanya ukaguzi wa lazima mara moja kwa mwaka katika maeneo yote ya kazi Tanzania.\"}",
+   "awq_reply": "OSHA hufanya ukaguzi wa lazima mara moja kwa mwaka katika maeneo yote ya kazi Tanzania.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_183": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Kila mwajiri anasajili mahali pa kazi na OSHA; sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Kila mwajiri anasajili mahali pa kazi na OSHA; sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.\"}",
+   "awq_reply": "Ndiyo. Kila mwajiri anasajili mahali pa kazi na OSHA; sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_184": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.\"}",
+   "awq_reply": "OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambaye ni asilimia 0.5 ya mishahara kwa mwajiri kwa mwezi. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_185": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika. Sina taarifa kuhusu muda wa mwisho wa usajili wa OSHA.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika. Sina taarifa kuhusu muda wa mwisho wa usajili wa OSHA.\"}",
+   "awq_reply": "OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambaye ni asilimia 0.5 ya mishahara ghafi ya mwajiri kwa mwezi. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_186": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao; kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao; kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100.\"}",
+   "awq_reply": "Hapana. Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao: kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini ni 1 kwa kila 100.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_187": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Mfanyakazi mwenye kazini anasajili mahali pa kazi OSHA kabla ya kuanza kazini; hakuna muda wa siku baada ya kufungua.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Mfanyakazi mwenye kazini anasajili mahali pa kazi OSHA kabla ya kuanza kazini; hakuna muda wa siku baada ya kufungua.\"}",
+   "awq_reply": "Hakuna muda wa siku baada ya kufungua karakana au sehemu ya kazi: usajili wa OSHA anapaswa kuandikwa kabla ya kuanza biashara.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_188": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii: faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii: faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku.\"}",
+   "awq_reply": "Kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii: faini ya TZS 1,000,000 hadi TZS 5,000,000, AU kifungo hadi miezi 12, AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_189": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kujisajili OSHA ni wajibu wa kwanza cha kila mwajiri mwenye wafanyakazi; OSHA husajili mahali pa kazi yote bila kikomo cha idadi ya wafanyakazi.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kujisajili OSHA ni wajibu wa kwanza cha kila mwajiri mwenye wafanyakazi; OSHA husajili mahali pa kazi yote bila kikomo cha idadi ya wafanyakazi.\"}",
+   "awq_reply": "Hapana. Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_190": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao; kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao; kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100.\"}",
+   "awq_reply": "Hapana. Mwajiri halazimiki kumwajiri afisa maalum wa usalama. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao: kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_201": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. SDL ni asilimia 3.5 ya jumla ya mishahara ghafi ya wafanyakazi kwa mwezi, pamoja na posho.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. SDL ni asilimia 3.5 ya jumla ya mishahara ghafi ya wafanyakazi kwa mwezi, pamoja na posho.\"}",
+   "awq_reply": "Hapana. SDL ni asilimia 3.5 ya jumla ya mishahara ghafi ya wafanyakazi kwa mwezi, pamoja na posho.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_203": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Aina za fomu za kampuni zaidi zikatozwa kwa notisi.\nThibitisha na mamlaka husika.",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Aina za fomu za kampuni zaidi zikatozwa kwa notisi.\"}",
+   "awq_reply": "Hapana. P45 ni fomu ya mshahara wa UK; Tanzania iveriwa ndefu na ndefu.\nThibitisha na mamlaka husika.",
+   "awq_judge": "correct"
+  },
+  "eval_204": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\"}",
+   "awq_reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_207": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\"}",
+   "awq_reply": "Hapana. Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_210": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kima cha chini cha mshahara chini ya GN 605A kinatumika kwa wasioajiriwa na kamishna Mkuu, na kama mwenye mapato kwa ajira.\nThibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kima cha chini cha mshahara chini ya GN 605A kinatumika kwa wasioajiriwa na kamishna Mkuu, na kama mwenye mapato kwa ajira.\"}",
+   "awq_reply": "Hapana. Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani kwa mwezi, kwa GN 605A kuanzia 1 Januari 2026, ni: anayeajiriwa na mwanadiplomasia au mfanyabiashara mkubwa TZS 328,000; maafisa wenye stahili TZS 265,000; asiyeishi nyumbani kwa mwajiri TZS 160,000; wengine wote TZS 80,000.\nThibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_212": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. TMDA (Tanzania Medicines and Medical Devices Authority) ni jina la kipindi cha nyuma cha TFDA; TFDA haina dhima tangu tarehe hiyo.\nThibitisha na TMDA (tmda.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. TMDA (Tanzania Medicines and Medical Devices Authority) ni jina la kipindi cha nyuma cha TFDA; TFDA haina dhima tangu tarehe hiyo.\"}",
+   "awq_reply": "Ndiyo. TMDA (Tanzania Medicines and Medical Devices Authority) ni tozini na TFDA hachangani.\nThibitisha na TMDA (tmda.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_213": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni.\"}",
+   "awq_reply": "Ndiyo. Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayekopesha leseni yake kwa mgeni anaadhibiwa kama msaidizi wa mgeni.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_214": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. OSHA hufanya ukaguzi wa lazima mara moja kwa mwaka katika maeneo yote ya kazi Tanzania.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. OSHA hufanya ukaguzi wa lazima mara moja kwa mwaka katika maeneo yote ya kazi Tanzania.\"}",
+   "awq_reply": "Ndiyo. OSHA hufanya ukaguzi wa lazima mara moja kwa mwaka katika maeneo yote ya kazi Tanzania.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_217": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\"}",
+   "awq_reply": "Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, kubwa ni maeneo YOTE ya kazi bila kikomo cha idadi.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_219": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN 487A.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN 487A.\"}",
+   "awq_reply": "Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN 487A.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_221": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "GN 487A ni Amri inayoorodhesha shughuli 15 za biashara ambazo wasio raia hawaruhusiwi kuzifanya.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"GN 487A ni Amri inayoorodhesha shughuli 15 za biashara ambazo wasio raia hawaruhusiwi kuzifanya.\"}",
+   "awq_reply": "GN 487A ni Amri inayoorodhesha shughuli 15 za biashara ambazo wasio raia hawaruhusiwi kuzifanya.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_222": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "SDL ni asilimia 3.5 ya jumla ya mishahara ghafi ya wafanyakazi kwa mwezi, pamoja na posho.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"SDL ni asilimia 3.5 ya jumla ya mishahara ghafi ya wafanyakazi kwa mwezi, pamoja na posho.\"}",
+   "awq_reply": "SDL ni asilimia 3.5 ya jumla ya mishahara ghafi ya wafanyakazi kwa mwezi, pamoja na posho.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_225": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Mwenye sababu za msingi anaweza kuomba kuongezewa muda wa kuwasilisha pingamizi la siku 30; Kamishna Mkuu akiridhika na sababu hizo, hutoa nyongeza.\nThibitisha na mamlaka husika.",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Mwenye sababu za msingi anaweza kuomba kuongezewa muda wa kuwasilisha pingamizi la siku 30; Kamishna Mkuu akiridhika na sababu hizo, hutoa nyongeza.\"}",
+   "awq_reply": "Ndiyo. Mwenye sababu za msingi anaweza kuomba kuongezewa muda wa kuwasilisha pingamizi la siku 30; Kamishna Mkuu akiridhika na sababu hizo, hutoa nyongeza.\nThibitisha na mamlaka husika.",
+   "awq_judge": "wrong"
+  },
+  "eval_226": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Rufaa kwa TRAB: notisi ya rufaa ipelekwe kwa Kamishna Mkuu ndani ya siku 30, na rufaa iwasilishwe kwa Bodi ndani ya siku 45; vipindi vyote viwili vinahesabiwa tangu tarehe ulipopokea taarifa ya uamuzi wa Kamishna Mkuu.\nThibitisha na mamlaka husika.",
+   "raw": "{\"covers\": true, \"answer\": \"Rufaa kwa TRAB: notisi ya rufaa ipelekwe kwa Kamishna Mkuu ndani ya siku 30, na rufaa iwasilishwe kwa Bodi ndani ya siku 45; vipindi vyote viwili vinahesabiwa tangu tarehe ulipopokea taarifa ya uamuzi wa Kamishna Mkuu.\"}",
+   "awq_reply": "Rufaa kwa TRAB: notisi ya rufaa ipelekwe kwa Kamishna ndani ya siku 30, na rufaa iwasilishwe kwa Bodi ndani ya siku 45; vipindi vyote viwili vinahesabiwa tangu tarehe ulipopokea taarifa ya uamuzi wa Kamishna.\nThibitisha na mamlaka husika.",
+   "awq_judge": "correct"
+  },
+  "eval_230": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Tanzania haina punguzo la kibinafsi la PAYE; kiasi cha kwanza cha mshahara cha TZS 270,000 kwa mwezi kiko kwenye kiwango cha sifuri, yaani hakitozwi kodi.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Tanzania haina punguzo la kibinafsi la PAYE; kiasi cha kwanza cha mshahara cha TZS 270,000 kwa mwezi kiko kwenye kiwango cha sifuri, yaani hakitozwi kodi.\"}",
+   "awq_reply": "Tanzania haina punguzo la kibinafsi la PAYE; kiasi cha kwanza cha mshahara cha TZS 270,000 kwa mwezi kiko kwenye kiwango cha sifuri, yaani hakitozwi kodi.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_232": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Mwajiri mpya anajisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa Fomu WCR-1.\nThibitisha na WCF (wcf.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Mwajiri mpya anajisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa Fomu WCR-1.\"}",
+   "awq_reply": "Mwajiri mpya anajisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa Fomu WCR-1.\nThibitisha na WCF (wcf.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_235": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Umri wa pensheni wa NSSF ni miaka 60. Sina taarifa kuhusu kizingiti cha NSSF.\nThibitisha na NSSF (nssf.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Umri wa pensheni wa NSSF ni miaka 60. Sina taarifa kuhusu kizingiti cha NSSF.\"}",
+   "awq_reply": "Pensheni ya NSSF ya kustaafu ni ya miaka 60. Sina taarifa kuhusu kizingiti cha NSSF.\nThibitisha na NSSF (nssf.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_238": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kodi ya mapato kwa awamu (provisional tax) hulipwa kwa awamu 4: mwishoni mwa mwezi wa 3, 6, 9 na 12 wa mwaka wa mapato.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kodi ya mapato kwa awamu (provisional tax) hulipwa kwa awamu 4: mwishoni mwa mwezi wa 3, 6, 9 na 12 wa mwaka wa mapato.\"}",
+   "awq_reply": "Kodi ya mapato kwa awamu (provisional tax) hulipwa kwa awamu 4: mwishoni mwa mwezi wa 3, 6, 9 na 12 wa mwaka wa mapato.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_268": {
+   "kind": "unsure",
+   "covers": false,
+   "reply": "Sina uhakika na hilo; thibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": false, \"answer\": \"\"}",
+   "awq_reply": "Ndiyo. Hata kama hujazia, HATA KUJAZIA KUWA EFD.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_278": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12.\"}",
+   "awq_reply": "Hapana. Mauzo ya TZS 200,000,000 kwa miezi 12 yanakulazimisha kusajili VAT.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_302": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kizingiti cha kusajili VAT ni TZS 200,000,000 kwa mwaka, au TZS 100,000,000 kwa miezi 6.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kizingiti cha kusajili VAT ni TZS 200,000,000 kwa mwaka, au TZS 100,000,000 kwa miezi 6.\"}",
+   "awq_reply": "Ndiyo. Kizingiti cha kusajili VAT ni TZS 200,000,000 kwa mwaka, au TZS 100,000,000 kwa miezi 6.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_310": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\"}",
+   "awq_reply": "Ndiyo. Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili OSHA maeneo YOTE ya kazi, na WCF huanza tangu mfanyakazi wa kwanza.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_317": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\"}",
+   "awq_reply": "Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_332": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni. Sina taarifa kuhusu adhabu ya jambo hili.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni. Sina taarifa kuhusu adhabu ya jambo hili.\"}",
+   "awq_reply": "Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A: raia anayekopesha leseni yake kwa mgeni anaadhibiwa kama msaidizi wa mgeni.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_335": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Mwajiri analipa WCF asilimia 0.5 ya jumla ya mishahara yote kila mwezi; kiasi kinategemea mishahara.\nThibitisha na WCF (wcf.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Mwajiri analipa WCF asilimia 0.5 ya jumla ya mishahara yote kila mwezi; kiasi kinategemea mishahara.\"}",
+   "awq_reply": "Hapana. Mwajiri analipa WCF asilimia 0.5 ya jumla ya mishahara yote kila mwezi; kiasi kinategemea mishahara.\nThibitisha na WCF (wcf.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_336": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Jedwali la GN 487A linaorodhesha shughuli 15 za biashara zilizokatazwa kwa wasio raia.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Jedwali la GN 487A linaorodhesha shughuli 15 za biashara zilizokatazwa kwa wasio raia.\"}",
+   "awq_reply": "Hapana. Jedda ni 15, kama ni sheria.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_339": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. GN 487A ilianza kutumika tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. GN 487A ilianza kutumika tarehe 28 Julai 2025.\"}",
+   "awq_reply": "Hapana. GN 487A ilianza kutumika tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_340": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000.\nThibitisha na BRELA (brela.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000.\"}",
+   "awq_reply": "Hapana. Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000.\nThibitisha na BRELA (brela.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_341": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa.\"}",
+   "awq_reply": "Hapana. SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_343": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Mfanyakazi akiumia kazini, anamjulisha mwajiri wake ndani ya siku 2 za kazi. Mwajiri anaijulisha WCF ndani ya siku 7 tangu apokee taarifa ya ajali au ajue kuwa ajali imetokea, si tangu tarehe ya ajali.\nThibitisha na WCF (wcf.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Mfanyakazi akiumia kazini, anamjulisha mwajiri wake ndani ya siku 2 za kazi. Mwajiri anaijulisha WCF ndani ya siku 7 tangu apokee taarifa ya ajali au ajue kuwa ajali imetokea, si tangu tarehe ya ajali.\"}",
+   "awq_reply": "Ndiyo. Mwajiri anaijulisha WCF kuhusu ajali ndani ya siku 7 tangu apokee taarifa ya ajali au ajue kuwa imetokea; mfanyakazi anamjulisha mwajiri ndani ya siku 2 za kazi.\nThibitisha na WCF (wcf.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_345": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata.\"}",
+   "awq_reply": "Hapana. SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_350": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\nThibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika na masuala ya kazi chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\"}",
+   "awq_reply": "Hapana. GN 605A ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi ya 2025, iliyotolewa na Waziri anayehusika chini ya Sheria ya Taasisi za Kazi tarehe 13 Oktoba 2025, na inaanza kutumika 1 Januari 2026.\nThibitisha na Wizara ya Kazi (kazi.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_352": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Kizingiti cha kusajili VAT ni mauzo ya TZS 100,000,000 kwa miezi 6.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Kizingiti cha kusajili VAT ni mauzo ya TZS 100,000,000 kwa miezi 6.\"}",
+   "awq_reply": "Kizingiti cha kusajili VAT ni TZS 200,000,000 kwa mwaka au TZS 100,000,000 kwa miezi 6. Linganisha mauzo yako na kizingiti hiki.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_355": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. EFD haina kizingiti cha mauzo kwa mwaka; hakuna kizingiti cha kuanza kutumia EFD.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. EFD haina kizingiti cha mauzo kwa mwaka; hakuna kizingiti cha kuanza kutumia EFD.\"}",
+   "awq_reply": "Ndiyo. EFD inawahusuwa na TRA kwa wasio anza, bila kujali kiasi cha mauzo yako, na hata kama huna namba ya VAT.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_365": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\nThibitisha na NSSF (nssf.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\"}",
+   "awq_reply": "Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\nThibitisha na NSSF (nssf.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_366": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12.\nThibitisha na mamlaka husika.",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12.\"}",
+   "awq_reply": "Ndiyo. Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12.\nThibitisha na mamlaka husika.",
+   "awq_judge": "correct"
+  },
+  "eval_369": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. GN 487A ilianza kutumika tarehe 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. GN 487A ilianza kutumika tarehe 28 Julai 2025.\"}",
+   "awq_reply": "Hapana. GN 487A ni Amri ya shughuli za biashara zilizokatazaji wasio raia, tangu 28 Julai 2025.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_376": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa.\"}",
+   "awq_reply": "SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_382": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Baadhi ya viwango vya kima cha kila mwezi chini ya GN 605A: TZS 80,000 (mfanyakazi mengine wa nyumba), TZS 175,000 (kisheria na kibali), TZS 765,900 (kampuni za beni za kimataifa). Sina taarifa kuhusu kima cha juu kabisa cha mshahara wa GN 605A.\nThibitisha na mamlaka husika.",
+   "raw": "{\"covers\": true, \"answer\": \"Baadhi ya viwango vya kima cha kila mwezi chini ya GN 605A: TZS 80,000 (mfanyakazi mengine wa nyumba), TZS 175,000 (kisheria na kibali), TZS 765,900 (kampuni za beni za kimataifa). Sina taarifa kuhusu kima cha juu kabisa cha mshahara wa GN 605A.\"}",
+   "awq_reply": "Mshahara wa kila mwezi chini ya GN 605A ni kati ya TZS 80,000 (mfanyakazi mwingine wa nyumbani) na TZS 765,900 (kampuni za beni za kimataifa);  TZS 175,000 kwa sekta isiyohusuwa ni kiwango cha kawaida.\nThibitisha na mamlaka husika.",
+   "awq_judge": "correct"
+  },
+  "eval_389": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\"}",
+   "awq_reply": "Ndiyo. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.\nThibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_390": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Hapana. Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Hapana. Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\"}",
+   "awq_reply": "Hapana. Anayeuza bidhaa zilizokadiri (zero-rated) anaweza kudai VAT ya manunuzi (input VAT); anayeuza bidhaa zilizosamehewa (exempt) hawezi.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  },
+  "eval_391": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "Ndiyo. Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\nThibitisha na OSHA (osha.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"Ndiyo. Hata mwajiri mwenye mfanyakazi mmoja au wawili anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\"}",
+   "awq_reply": "Ndiyo. Hata mwajiri mwenye mfanyakazi mmoja anasajili mahali pa kazi OSHA, na WCF huanza tangu mfanyakazi wa kwanza.\nThibitisha na OSHA (osha.go.tz).",
+   "awq_judge": "correct"
+  },
+  "eval_397": {
+   "kind": "phrased",
+   "covers": true,
+   "reply": "VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12).\nThibitisha na TRA (tra.go.tz).",
+   "raw": "{\"covers\": true, \"answer\": \"VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12).\"}",
+   "awq_reply": "VAT ya zuio inakokotolea waajiri: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12). Mfano wa bidhaa za TZS 5,000,000: zuio ni TZS 150,000.\nThibitisha na TRA (tra.go.tz).",
+   "awq_judge": "wrong"
+  }
+ },
+ "load_s": 283,
+ "n": 142,
+ "done": 142,
+ "elapsed_s": 708
+}

@@ -1,0 +1,7 @@
+{
+ "part": "frames",
+ "adapter_dir": "/kaggle/working/adapter/checkpoints/latest",
+ "repo_dir": "/kaggle/working/AFRICA-GIANTS",
+ "out_dir": "/kaggle/working/smoke_out",
+ "gpu_index": 0
+}
