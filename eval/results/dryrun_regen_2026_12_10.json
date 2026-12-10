@@ -1,0 +1,1398 @@
+{
+  "_what": "Local offline dry-run of the HELD R15 regen package refreshed 2026-12-07 (224 -> 233): in-place revisions, the Zanzibar row, eight scope-fact rows, two renames and the royalties correction, before Kaggle.",
+  "_model": "intfloat/multilingual-e5-base",
+  "_offline": "HF_HUB_OFFLINE=1; weights already cached locally. The regen header's 'weights do not download locally' is true of DOWNLOADING, not of loading.",
+  "prospective_row_count": 238,
+  "deployed_row_count": 224,
+  "⚠️_rag_fact_count_must_be_bumped": {
+    "from": 224,
+    "to": 238,
+    "where": "kaggle/chike_config.json rag_fact_count",
+    "⛔_WHEN": "IN THE SAME COMMIT AS THE FETCHED .npy/.json ARTIFACTS, NEVER BEFORE. modal_app.py asserts this count against the loaded index and REFUSES TO SERVE on a mismatch (verified live 2026-08-24: HTTP 500). The config is fetched from GitHub at runtime, so bumping it while production still holds the old index takes production DOWN."
+  },
+  "anchor_uniqueness_new_guards": [
+    {
+      "guard": "EFD: threshold row, non-VAT 15M",
+      "anchor": "Je, kila biashara inahitaji mashine ya risiti (EFD)?",
+      "matches": 1,
+      "rows": [
+        58
+      ]
+    },
+    {
+      "guard": "EFD: threshold row (second phrasing)",
+      "anchor": "Kizingiti cha kuanza kutumia mashine ya EFD",
+      "matches": 1,
+      "rows": [
+        57
+      ]
+    },
+    {
+      "guard": "EFD: not every business",
+      "anchor": "Je, kila biashara inahitaji mashine ya risiti (EFD)?",
+      "matches": 1,
+      "rows": [
+        58
+      ]
+    },
+    {
+      "guard": "EFD: not every business (second phrasing)",
+      "anchor": "Je, kila biashara inahitaji mashine ya risiti (EFD)?",
+      "matches": 1,
+      "rows": [
+        58
+      ]
+    },
+    {
+      "guard": "Maternity: months of contributions",
+      "anchor": "ndani ya miezi 36 kabla ya tarehe ya kujifungua",
+      "matches": 1,
+      "rows": [
+        151
+      ]
+    },
+    {
+      "guard": "Maternity (second phrasing)",
+      "anchor": "ndani ya miezi 36 kabla ya tarehe ya kujifungua",
+      "matches": 1,
+      "rows": [
+        151
+      ]
+    },
+    {
+      "guard": "GN 605A lowest rate is TZS 80,000 (not 175,000)",
+      "anchor": "cha chini kabisa ni TZS 80,000",
+      "matches": 1,
+      "rows": [
+        74
+      ]
+    },
+    {
+      "guard": "GN 605A lowest rate, second phrasing",
+      "anchor": "cha chini kabisa ni TZS 80,000",
+      "matches": 1,
+      "rows": [
+        74
+      ]
+    },
+    {
+      "guard": "PAYE late payment: shilling values",
+      "anchor": "kwa kampuni (currency points 15)",
+      "matches": 1,
+      "rows": [
+        1
+      ]
+    },
+    {
+      "guard": "Late return penalty: shilling values",
+      "anchor": "au TZS 100,000 (mtu binafsi)",
+      "matches": 1,
+      "rows": [
+        205
+      ]
+    },
+    {
+      "guard": "PAYE Zanzibar is the same as the Mainland",
+      "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+      "matches": 1,
+      "rows": [
+        222
+      ]
+    },
+    {
+      "guard": "Zanzibar income tax (second phrasing)",
+      "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+      "matches": 1,
+      "rows": [
+        222
+      ]
+    },
+    {
+      "guard": "Severance: kiinua mgongo",
+      "anchor": "Severance au kiinua mgongo",
+      "matches": 1,
+      "rows": [
+        212
+      ]
+    },
+    {
+      "guard": "VAT: unprocessed produce exempt",
+      "anchor": "ambazo hazijasindikwa",
+      "matches": 1,
+      "rows": [
+        223
+      ]
+    },
+    {
+      "guard": "VAT: farm produce (second phrasing)",
+      "anchor": "ambazo hazijasindikwa",
+      "matches": 1,
+      "rows": [
+        223
+      ]
+    },
+    {
+      "guard": "VAT: exports zero-rated",
+      "anchor": "nje ya Jamhuri ya Muungano",
+      "matches": 1,
+      "rows": [
+        224
+      ]
+    },
+    {
+      "guard": "VAT: exports (second phrasing)",
+      "anchor": "nje ya Jamhuri ya Muungano",
+      "matches": 1,
+      "rows": [
+        224
+      ]
+    },
+    {
+      "guard": "VAT: school fees",
+      "anchor": "iliyoidhinishwa na Waziri wa elimu",
+      "matches": 1,
+      "rows": [
+        225
+      ]
+    },
+    {
+      "guard": "VAT: university fees (second phrasing)",
+      "anchor": "iliyoidhinishwa na Waziri wa elimu",
+      "matches": 1,
+      "rows": [
+        225
+      ]
+    },
+    {
+      "guard": "VAT: residential rent",
+      "anchor": "upangishaji wa nyumba ya kuishi",
+      "matches": 1,
+      "rows": [
+        226
+      ]
+    },
+    {
+      "guard": "VAT: selling a plot",
+      "anchor": "upangishaji wa nyumba ya kuishi",
+      "matches": 1,
+      "rows": [
+        226
+      ]
+    },
+    {
+      "guard": "VAT: insurance",
+      "anchor": "bima mtawanyo",
+      "matches": 1,
+      "rows": [
+        227
+      ]
+    },
+    {
+      "guard": "VAT: life insurance (second phrasing)",
+      "anchor": "bima mtawanyo",
+      "matches": 1,
+      "rows": [
+        227
+      ]
+    },
+    {
+      "guard": "VAT: school books",
+      "anchor": "ensaiklopidia",
+      "matches": 1,
+      "rows": [
+        228
+      ]
+    },
+    {
+      "guard": "VAT: newspapers (second phrasing)",
+      "anchor": "ensaiklopidia",
+      "matches": 1,
+      "rows": [
+        228
+      ]
+    },
+    {
+      "guard": "NSSF: who is covered",
+      "anchor": "Sheria inahusu Tanzania Bara",
+      "matches": 1,
+      "rows": [
+        229
+      ]
+    },
+    {
+      "guard": "NSSF: self-employed (second phrasing)",
+      "anchor": "Sheria inahusu Tanzania Bara",
+      "matches": 1,
+      "rows": [
+        229
+      ]
+    },
+    {
+      "guard": "TIN: who must apply",
+      "anchor": "Mtu yeyote anayeanza ajira",
+      "matches": 1,
+      "rows": [
+        230
+      ]
+    },
+    {
+      "guard": "TIN: a foreigner (second phrasing)",
+      "anchor": "Mtu yeyote anayeanza ajira",
+      "matches": 1,
+      "rows": [
+        230
+      ]
+    },
+    {
+      "guard": "Royalties: rate",
+      "anchor": "haina kiwango tofauti tangu 1 Julai 2026",
+      "matches": 1,
+      "rows": [
+        25
+      ]
+    },
+    {
+      "guard": "Royalties: sports club",
+      "anchor": "haina kiwango tofauti tangu 1 Julai 2026",
+      "matches": 1,
+      "rows": [
+        25
+      ]
+    },
+    {
+      "guard": "BRELA: company name maintenance fee",
+      "anchor": "ada ya kutunza jina la kampuni",
+      "matches": 1,
+      "rows": [
+        97
+      ]
+    },
+    {
+      "guard": "BRELA: keeping the company name (second phrasing)",
+      "anchor": "ada ya kutunza jina la kampuni",
+      "matches": 1,
+      "rows": [
+        97
+      ]
+    },
+    {
+      "guard": "ELRA scope",
+      "anchor": "Zimamoto na Uokoaji",
+      "matches": 1,
+      "rows": [
+        231
+      ]
+    },
+    {
+      "guard": "ELRA scope (police)",
+      "anchor": "Zimamoto na Uokoaji",
+      "matches": 1,
+      "rows": [
+        231
+      ]
+    },
+    {
+      "guard": "Night work pay",
+      "anchor": "baada ya saa 20:00",
+      "matches": 1,
+      "rows": [
+        232
+      ]
+    },
+    {
+      "guard": "Night work (second)",
+      "anchor": "baada ya saa 20:00",
+      "matches": 1,
+      "rows": [
+        232
+      ]
+    },
+    {
+      "guard": "Sick leave",
+      "anchor": "siku 126",
+      "matches": 1,
+      "rows": [
+        233
+      ]
+    },
+    {
+      "guard": "Sick leave (second)",
+      "anchor": "siku 126",
+      "matches": 1,
+      "rows": [
+        233
+      ]
+    },
+    {
+      "guard": "Bereavement leave",
+      "anchor": "kaka au dada",
+      "matches": 1,
+      "rows": [
+        234
+      ]
+    },
+    {
+      "guard": "Bereavement (second)",
+      "anchor": "kaka au dada",
+      "matches": 1,
+      "rows": [
+        234
+      ]
+    },
+    {
+      "guard": "Unpaid leave",
+      "anchor": "makubaliano ya pande mbili",
+      "matches": 1,
+      "rows": [
+        235
+      ]
+    },
+    {
+      "guard": "Unpaid leave (second)",
+      "anchor": "makubaliano ya pande mbili",
+      "matches": 1,
+      "rows": [
+        235
+      ]
+    },
+    {
+      "guard": "Six months paid leave",
+      "anchor": "mfanyakazi wa msimu",
+      "matches": 1,
+      "rows": [
+        236
+      ]
+    },
+    {
+      "guard": "Six months (second)",
+      "anchor": "mfanyakazi wa msimu",
+      "matches": 1,
+      "rows": [
+        236
+      ]
+    },
+    {
+      "guard": "Unfair termination six months",
+      "anchor": "Ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu",
+      "matches": 1,
+      "rows": [
+        237
+      ]
+    },
+    {
+      "guard": "Unfair termination (second)",
+      "anchor": "Ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu",
+      "matches": 1,
+      "rows": [
+        237
+      ]
+    },
+    {
+      "guard": "GAP NSSF self-employed (gate eval_098)",
+      "anchor": "Sheria haisemi kama ni lazima au kwa hiari",
+      "matches": 1,
+      "rows": [
+        229
+      ]
+    },
+    {
+      "guard": "GAP NSSF self-employed (second)",
+      "anchor": "Sheria haisemi kama ni lazima au kwa hiari",
+      "matches": 1,
+      "rows": [
+        229
+      ]
+    },
+    {
+      "guard": "GAP NSSF self-employed (third)",
+      "anchor": "Sheria haisemi kama ni lazima au kwa hiari",
+      "matches": 1,
+      "rows": [
+        229
+      ]
+    },
+    {
+      "guard": "GAP VAT certificate vs return day (gate eval_047)",
+      "anchor": "tarehe mbili tofauti",
+      "matches": 1,
+      "rows": [
+        80
+      ]
+    },
+    {
+      "guard": "GAP VAT certificate (second)",
+      "anchor": "tarehe mbili tofauti",
+      "matches": 1,
+      "rows": [
+        80
+      ]
+    },
+    {
+      "guard": "GAP VAT certificate (third, eval_042)",
+      "anchor": "tarehe mbili tofauti",
+      "matches": 1,
+      "rows": [
+        80
+      ]
+    },
+    {
+      "guard": "GAP GN 487A overview (gate eval_157)",
+      "anchor": "shughuli 15 za biashara",
+      "matches": 1,
+      "rows": [
+        18
+      ]
+    },
+    {
+      "guard": "GAP GN 487A overview (second)",
+      "anchor": "shughuli 15 za biashara",
+      "matches": 1,
+      "rows": [
+        18
+      ]
+    },
+    {
+      "guard": "GAP GN 487A overview (third)",
+      "anchor": "shughuli 15 za biashara",
+      "matches": 1,
+      "rows": [
+        18
+      ]
+    }
+  ],
+  "anchor_faults_ALL_committed_guards": [
+    {
+      "guard": "OSHA/WCF small-count (Q14 verbatim)",
+      "anchor": "osha husajili",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 69,
+          "key": "osha_vs_wcf_roles"
+        },
+        {
+          "row": 70,
+          "key": "small_headcount_still_register"
+        }
+      ],
+      "accepted_benign": true
+    },
+    {
+      "guard": "OSHA/WCF small-count (Q14 verbatim)",
+      "anchor": "wcf huanza",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 69,
+          "key": "osha_vs_wcf_roles"
+        },
+        {
+          "row": 70,
+          "key": "small_headcount_still_register"
+        }
+      ],
+      "accepted_benign": true
+    },
+    {
+      "guard": "OSHA/WCF small-count (Q14 verbatim)",
+      "anchor": "mfanyakazi wa kwanza",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 69,
+          "key": "osha_vs_wcf_roles"
+        },
+        {
+          "row": 70,
+          "key": "small_headcount_still_register"
+        }
+      ],
+      "accepted_benign": true
+    }
+  ],
+  "anchor_faults_blocking": [],
+  "new_guards": [
+    {
+      "name": "EFD: threshold row, non-VAT 15M",
+      "anchor": "Je, kila biashara inahitaji mashine ya risiti (EFD)?",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "MEASURED 2026-12-08: this phrasing is answered at rank 1 by the SIBLING row 58 (which states the same 11M rule); row 57 itself ranks 4 here and 1 for the threshold phrasing below. The anchor names the row that answers it.",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Je, kila biashara inahitaji mashine ya risiti (EFD)? Si kila biashara. Mwenye namba ya VAT: ndiyo, kila mara. ",
+        "Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,",
+        "Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumi"
+      ]
+    },
+    {
+      "name": "EFD: threshold row (second phrasing)",
+      "anchor": "Kizingiti cha kuanza kutumia mashine ya EFD",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,",
+        "Je, kila biashara inahitaji mashine ya risiti (EFD)? Si kila biashara. Mwenye namba ya VAT: ndiyo, kila mara. ",
+        "Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka? Mauzo ya TZS 200,000,000 kwa miezi 12."
+      ]
+    },
+    {
+      "name": "EFD: not every business",
+      "anchor": "Je, kila biashara inahitaji mashine ya risiti (EFD)?",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "row 58 opens with the question it answers",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Je, kila biashara inahitaji mashine ya risiti (EFD)? Si kila biashara. Mwenye namba ya VAT: ndiyo, kila mara. ",
+        "Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumi",
+        "Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,"
+      ]
+    },
+    {
+      "name": "EFD: not every business (second phrasing)",
+      "anchor": "Je, kila biashara inahitaji mashine ya risiti (EFD)?",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Je, kila biashara inahitaji mashine ya risiti (EFD)? Si kila biashara. Mwenye namba ya VAT: ndiyo, kila mara. ",
+        "Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumi",
+        "Nikikosa kutoa risiti ya EFD adhabu ni nini? TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha ki"
+      ]
+    },
+    {
+      "name": "Maternity: months of contributions",
+      "anchor": "ndani ya miezi 36 kabla ya tarehe ya kujifungua",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the maternity row's 36-and-12 clause exists only there",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "NSSF mafao ya uzazi: nahitaji kuchangia miezi mingapi? Angalau michango 36 ya kila mwezi, ambayo 12 lazima iwe",
+        "duration of maternity cash benefit: 12 weeks",
+        "NSSF likizo ya uzazi (maternity benefit): mfanyakazi analipwa 100% ya mshahara wakati wa likizo ya uzazi."
+      ]
+    },
+    {
+      "name": "Maternity (second phrasing)",
+      "anchor": "ndani ya miezi 36 kabla ya tarehe ya kujifungua",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "NSSF mafao ya uzazi: nahitaji kuchangia miezi mingapi? Angalau michango 36 ya kila mwezi, ambayo 12 lazima iwe",
+        "Michango ya NSSF inakoma ukifika miaka 60? Sheria haisemi hivyo wala kinyume; 60 ni umri wa pensheni (michango",
+        "NSSF inalipwa ndani ya MWEZI MMOJA baada ya mwisho wa mwezi wa mishahara — si tarehe 10. Ukichelewa, faini ni "
+      ]
+    },
+    {
+      "name": "GN 605A lowest rate is TZS 80,000 (not 175,000)",
+      "anchor": "cha chini kabisa ni TZS 80,000",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the lowest-rate clause exists only in the rewritten row 74 (the old English row called 175,000 the floor); served ranks were 101/80/93",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026",
+        "Kima cha chini cha mshahara (GN 605A): hakina kiwango kimoja kwa nchi nzima — kila sekta ina chake, sekta 16. ",
+        "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari "
+      ]
+    },
+    {
+      "name": "GN 605A lowest rate, second phrasing",
+      "anchor": "cha chini kabisa ni TZS 80,000",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same clause, a different phrasing",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026",
+        "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango v",
+        "PAYE kwa mshahara wa TZS 800,000 ni TZS 78,000 kamili. Hii ni jibu la mwisho, si mahesabu ya ziada."
+      ]
+    },
+    {
+      "name": "PAYE late payment: shilling values",
+      "anchor": "kwa kampuni (currency points 15)",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the shilling-valued corporate figure exists only in the revised PAYE row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, ",
+        "PAYE inalipwa lini? Mwajiri analipa PAYE aliyokata kwa TRA ndani ya siku 7 baada ya mwisho wa kila mwezi, yaan",
+        "Ukichelewesha kulipa mchango wa NSSF, adhabu (penalty) ni ASILIMIA 5 ya kiasi kisicholipwa."
+      ]
+    },
+    {
+      "name": "Late return penalty: shilling values",
+      "anchor": "au TZS 100,000 (mtu binafsi)",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the shilling-valued corporate figure exists only in the revised late-return row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Adhabu ya kuchelewa kuwasilisha return ya VAT au kodi ya mapato ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.",
+        "Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malip",
+        "Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pes"
+      ]
+    },
+    {
+      "name": "PAYE Zanzibar is the same as the Mainland",
+      "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the NEW row (224 -> 225): the only row that says PAYE is the same for Zanzibar",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango v",
+        "PAYE kwa mshahara wa TZS 800,000 ni TZS 78,000 kamili. Hii ni jibu la mwisho, si mahesabu ya ziada.",
+        "PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje? Kila ngazi inatozwa kwenye KIASI KINACHOZIDI mwanzo wake:"
+      ]
+    },
+    {
+      "name": "Zanzibar income tax (second phrasing)",
+      "anchor": "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row, a different phrasing",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango v",
+        "Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi? Ndiyo, ni mapato ya ajira: yanaingia kwe",
+        "Return ya kodi ya mapato ya mtu binafsi: kila mtu awasilishe return ndani ya miezi 6 baada ya mwisho wa mwaka "
+      ]
+    },
+    {
+      "name": "Severance: kiinua mgongo",
+      "anchor": "Severance au kiinua mgongo",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the colloquial word now leads the row; it ranked 7 before",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi? Ndiyo, ni mapato ya ajira: yanaingia kwe",
+        "Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, ",
+        "duration of maternity cash benefit: 12 weeks"
+      ]
+    },
+    {
+      "name": "VAT: unprocessed produce exempt",
+      "anchor": "ambazo hazijasindikwa",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the produce list exists only in the new row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa y",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz",
+        "VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji w"
+      ]
+    },
+    {
+      "name": "VAT: farm produce (second phrasing)",
+      "anchor": "ambazo hazijasindikwa",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa y",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz",
+        "VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji w"
+      ]
+    },
+    {
+      "name": "VAT: exports zero-rated",
+      "anchor": "nje ya Jamhuri ya Muungano",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the export definition exists only in the new row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Mauzo ya nje yanatozwa VAT kiasi gani? Asilimia 0 (zero-rated): bidhaa zinazoondolewa Tanzania Bara kwenda mah",
+        "Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka? Mauzo ya TZS 200,000,000 kwa miezi 12.",
+        "Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18 -- kiwango cha kawaida cha Tanza"
+      ]
+    },
+    {
+      "name": "VAT: exports (second phrasing)",
+      "anchor": "nje ya Jamhuri ya Muungano",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Mauzo ya nje yanatozwa VAT kiasi gani? Asilimia 0 (zero-rated): bidhaa zinazoondolewa Tanzania Bara kwenda mah",
+        "Naweza kudai VAT ya manunuzi (input VAT)? Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT y",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz"
+      ]
+    },
+    {
+      "name": "VAT: school fees",
+      "anchor": "iliyoidhinishwa na Waziri wa elimu",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the educational services row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Ada za shule na huduma za elimu zinatozwa VAT? Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na ",
+        "Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, m",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz"
+      ]
+    },
+    {
+      "name": "VAT: university fees (second phrasing)",
+      "anchor": "iliyoidhinishwa na Waziri wa elimu",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Ada za shule na huduma za elimu zinatozwa VAT? Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na ",
+        "Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, m",
+        "Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pes"
+      ]
+    },
+    {
+      "name": "VAT: residential rent",
+      "anchor": "upangishaji wa nyumba ya kuishi",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the residential property row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji w",
+        "Adhabu ya kuchelewa kuwasilisha return ya VAT au kodi ya mapato ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz"
+      ]
+    },
+    {
+      "name": "VAT: selling a plot",
+      "anchor": "upangishaji wa nyumba ya kuishi",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 2,
+      "top3": [
+        "Naweza kudai VAT ya manunuzi (input VAT)? Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT y",
+        "VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji w",
+        "Naweza kudai VAT ya pembejeo kwa gari la kampuni? Hapana kwa gari la abiria, vipuri au matengenezo yake, isipo"
+      ]
+    },
+    {
+      "name": "VAT: insurance",
+      "anchor": "bima mtawanyo",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the insurance kinds row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz",
+        "Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa y",
+        "Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, m"
+      ]
+    },
+    {
+      "name": "VAT: life insurance (second phrasing)",
+      "anchor": "bima mtawanyo",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz",
+        "Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa y",
+        "VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji w"
+      ]
+    },
+    {
+      "name": "VAT: school books",
+      "anchor": "ensaiklopidia",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the education materials row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, m",
+        "Ada za shule na huduma za elimu zinatozwa VAT? Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na ",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz"
+      ]
+    },
+    {
+      "name": "VAT: newspapers (second phrasing)",
+      "anchor": "ensaiklopidia",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, m",
+        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz",
+        "Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka? Mauzo ya TZS 200,000,000 kwa miezi 12."
+      ]
+    },
+    {
+      "name": "NSSF: who is covered",
+      "anchor": "Sheria inahusu Tanzania Bara",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the coverage row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiash",
+        "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul",
+        "NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz"
+      ]
+    },
+    {
+      "name": "NSSF: self-employed (second phrasing)",
+      "anchor": "Sheria inahusu Tanzania Bara",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiash",
+        "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul",
+        "NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz"
+      ]
+    },
+    {
+      "name": "TIN: who must apply",
+      "anchor": "Mtu yeyote anayeanza ajira",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the TIN scope row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Nani anatakiwa kuomba TIN? Mtu yeyote anayeanza ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi anao",
+        "Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji a",
+        "presumptive tax bands: Kodi ya makadirio (presumptive income tax) kwa mtu binafsi, kwa MAUZO ya mwaka: hadi TZ"
+      ]
+    },
+    {
+      "name": "TIN: a foreigner (second phrasing)",
+      "anchor": "Mtu yeyote anayeanza ajira",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Nani anatakiwa kuomba TIN? Mtu yeyote anayeanza ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi anao",
+        "Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji a",
+        "presumptive tax bands: Kodi ya makadirio (presumptive income tax) kwa mtu binafsi, kwa MAUZO ya mwaka: hadi TZ"
+      ]
+    },
+    {
+      "name": "Royalties: rate",
+      "anchor": "haina kiwango tofauti tangu 1 Julai 2026",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the revised royalties row (a live wrong answer until it ships)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Zuio la kodi la mirabaha ni asilimia ngapi? Asilimia 15 kwa wakazi na wasio wakazi; mirabaha ya filamu, kanda ",
+        "Gawio (dividend) linakatwa kodi ya zuio asilimia ngapi? Kampuni iliyoorodheshwa Soko la Hisa la Dar es Salaam:",
+        "Kodi ya zuio kwa mshauri, wakili, mhasibu, mkaguzi, mhandisi au huduma nyingine za kitaalamu: mkazi 5%, asiye "
+      ]
+    },
+    {
+      "name": "Royalties: sports club",
+      "anchor": "haina kiwango tofauti tangu 1 Julai 2026",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the sports-club question the deleted limb used to answer",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Zuio la kodi la mirabaha ni asilimia ngapi? Asilimia 15 kwa wakazi na wasio wakazi; mirabaha ya filamu, kanda ",
+        "WCF (Workers Compensation Fund): mwajiri analipa asilimia 0.5 ya jumla ya mishahara yote kila mwezi. Si kiasi ",
+        "council service levy is a cap not a rate: Ushuru wa huduma wa halmashauri (service levy): sheria inaweka KIKOM"
+      ]
+    },
+    {
+      "name": "BRELA: company name maintenance fee",
+      "anchor": "ada ya kutunza jina la kampuni",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the renamed maintenance-fee row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Ada ya utunzaji wa jina la kampuni BRELA ni shilingi ngapi? TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 202",
+        "Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhuisha (renewal) TZS 30,000; mfu",
+        "Kampuni ya kigeni (Sehemu ya XII) ikichelewa kuwasilisha nyaraka BRELA: faini ya kuchelewa TZS 70,000 kwa mwez"
+      ]
+    },
+    {
+      "name": "BRELA: keeping the company name (second phrasing)",
+      "anchor": "ada ya kutunza jina la kampuni",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Ada ya utunzaji wa jina la kampuni BRELA ni shilingi ngapi? TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 202",
+        "business name maintenance fee: The BRELA annual business-name maintenance/operating fee ('ada ya uendeshaji', ",
+        "Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhuisha (renewal) TZS 30,000; mfu"
+      ]
+    },
+    {
+      "name": "ELRA scope",
+      "anchor": "Zimamoto na Uokoaji",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "ELRA inamhusu nani? Sheria ya Ajira na Mahusiano Kazini inawahusu wafanyakazi wote wa Tanzania Bara, wakiwemo ",
+        "Maelezo ya maandishi ya ajira: mkataba wenye yote hayo unatosha, hakuna hati nyingine. Mwajiri ayahifadhi miak",
+        "Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi y"
+      ]
+    },
+    {
+      "name": "ELRA scope (police)",
+      "anchor": "Zimamoto na Uokoaji",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "ELRA inamhusu nani? Sheria ya Ajira na Mahusiano Kazini inawahusu wafanyakazi wote wa Tanzania Bara, wakiwemo ",
+        "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari ",
+        "Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi y"
+      ]
+    },
+    {
+      "name": "Night work pay",
+      "anchor": "baada ya saa 20:00",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Kazi ya usiku na malipo yake: usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00. Mwajiri analipa angalau asi",
+        "Kwa wafanyakazi 12 wenye mshahara TZS 600,000 kila mmoja, NSSF jumla ni TZS 1,440,000 (SI TZS 120,000 — hiyo n",
+        "Overtime (saa za ziada) inalipwa kiasi gani? Angalau mara 1.5 ya mshahara wa msingi. Overtime ni kwa makubalia"
+      ]
+    },
+    {
+      "name": "Night work (second)",
+      "anchor": "baada ya saa 20:00",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Kazi ya usiku na malipo yake: usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00. Mwajiri analipa angalau asi",
+        "Mkataba wa ajira: mwajiri lazima ampe mfanyakazi maelezo ya maandishi anapoanza kazi — jina, umri, anwani, jin",
+        "Saa za kazi kisheria ni ngapi? Kawaida siku 6 kwa wiki, saa 45 kwa wiki, saa 9 kwa siku. Mwajiri hawezi kumlaz"
+      ]
+    },
+    {
+      "name": "Sick leave",
+      "anchor": "siku 126",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo ya ugonjwa: mfanyakazi ana haki ya angalau siku 126 katika mzunguko wa miezi 36; siku 63 za kwanza anal",
+        "Likizo ya uzazi ni siku ngapi? Siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja; siku 84",
+        "Likizo yenye malipo ya siku 4 kwa jumla katika mzunguko wa miezi 36, kwa ugonjwa au kifo cha mtoto wa mfanyaka"
+      ]
+    },
+    {
+      "name": "Sick leave (second)",
+      "anchor": "siku 126",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo ya ugonjwa: mfanyakazi ana haki ya angalau siku 126 katika mzunguko wa miezi 36; siku 63 za kwanza anal",
+        "Likizo ya mwaka ni siku ngapi? Angalau siku 28 mfululizo kwa kila mzunguko wa likizo (sikukuu zilizo ndani zin",
+        "Malipo ya kuachishwa kazi (severance pay): mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata an"
+      ]
+    },
+    {
+      "name": "Bereavement leave",
+      "anchor": "kaka au dada",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo yenye malipo ya siku 4 kwa jumla katika mzunguko wa miezi 36, kwa ugonjwa au kifo cha mtoto wa mfanyaka",
+        "Likizo ya baba (paternity leave): siku 3 zenye malipo ukichukua ndani ya siku 7 tangu mtoto azaliwe; siku 7 ik",
+        "Likizo ya uzazi ni siku ngapi? Siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja; siku 84"
+      ]
+    },
+    {
+      "name": "Bereavement (second)",
+      "anchor": "kaka au dada",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo yenye malipo ya siku 4 kwa jumla katika mzunguko wa miezi 36, kwa ugonjwa au kifo cha mtoto wa mfanyaka",
+        "Likizo ya baba (paternity leave): siku 3 zenye malipo ukichukua ndani ya siku 7 tangu mtoto azaliwe; siku 7 ik",
+        "Likizo ya uzazi ni siku ngapi? Siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja; siku 84"
+      ]
+    },
+    {
+      "name": "Unpaid leave",
+      "anchor": "makubaliano ya pande mbili",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo bila malipo: baada ya ombi la maandishi na kwa masharti ya kanuni, mwajiri anaweza kumpa mfanyakazi lik",
+        "Likizo ya uzazi ni siku ngapi? Siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja; siku 84",
+        "Likizo ya mwaka ni siku ngapi? Angalau siku 28 mfululizo kwa kila mzunguko wa likizo (sikukuu zilizo ndani zin"
+      ]
+    },
+    {
+      "name": "Unpaid leave (second)",
+      "anchor": "makubaliano ya pande mbili",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo bila malipo: baada ya ombi la maandishi na kwa masharti ya kanuni, mwajiri anaweza kumpa mfanyakazi lik",
+        "Likizo yenye malipo naipata baada ya muda gani kazini? Kwa huduma ya chini ya miezi 6 kwa mwajiri hakuna haki ",
+        "Likizo ya ugonjwa: mfanyakazi ana haki ya angalau siku 126 katika mzunguko wa miezi 36; siku 63 za kwanza anal"
+      ]
+    },
+    {
+      "name": "Six months paid leave",
+      "anchor": "mfanyakazi wa msimu",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo yenye malipo naipata baada ya muda gani kazini? Kwa huduma ya chini ya miezi 6 kwa mwajiri hakuna haki ",
+        "Malipo ya kuachishwa kazi (severance pay): mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata an",
+        "Likizo ya uzazi mtoto akizaliwa kabla ya wakati: mfanyakazi ana likizo yenye malipo kuanzia tarehe ya kujifung"
+      ]
+    },
+    {
+      "name": "Six months (second)",
+      "anchor": "mfanyakazi wa msimu",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Likizo yenye malipo naipata baada ya muda gani kazini? Kwa huduma ya chini ya miezi 6 kwa mwajiri hakuna haki ",
+        "Likizo ya mwaka ni siku ngapi? Angalau siku 28 mfululizo kwa kila mzunguko wa likizo (sikukuu zilizo ndani zin",
+        "Malipo ya kuachishwa kazi (severance pay): mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata an"
+      ]
+    },
+    {
+      "name": "Unfair termination six months",
+      "anchor": "Ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi y",
+        "employer notification deadline before retirement: 6 months",
+        "duration of maternity cash benefit: 12 weeks"
+      ]
+    },
+    {
+      "name": "Unfair termination (second)",
+      "anchor": "Ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "the ELRA row of 2026-12-07 (TanzLII 14 March 2025)",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi y",
+        "Fidia ya kuachishwa kazi isivyo haki: kwa utaratibu usio sahihi, malipo ya miezi 6 hadi 12; kwa sababu isiyo h",
+        "GN 605A ni nini na nani aliitoa? Ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi, 2025, iliyotolewa n"
+      ]
+    },
+    {
+      "name": "GAP NSSF self-employed (gate eval_098)",
+      "anchor": "Sheria haisemi kama ni lazima au kwa hiari",
+      "from": "eval_098 question (the gate row)",
+      "why_this_anchor": "the Act-silent sentence exists only in this row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiash",
+        "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul",
+        "NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz"
+      ]
+    },
+    {
+      "name": "GAP NSSF self-employed (second)",
+      "anchor": "Sheria haisemi kama ni lazima au kwa hiari",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiash",
+        "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul",
+        "Nina wafanyakazi wawili tu (au mmoja) dukani — je bado najisajili mahali fulani? Ndiyo. OSHA husajili maeneo Y"
+      ]
+    },
+    {
+      "name": "GAP NSSF self-employed (third)",
+      "anchor": "Sheria haisemi kama ni lazima au kwa hiari",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiash",
+        "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul",
+        "NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz"
+      ]
+    },
+    {
+      "name": "GAP VAT certificate vs return day (gate eval_047)",
+      "anchor": "tarehe mbili tofauti",
+      "from": "eval_047 question (the gate row)",
+      "why_this_anchor": "the two-deadlines sentence exists only in this row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Certificate ya VAT withholding (cheti cha VAT ya zuio) inatolewa lini, na VAT iliyozuiwa inalipwa lini? Cheti:",
+        "Nimeuza kwa mkopo, VAT inalipwa lini? VAT inakuwa inadaiwa mapema zaidi kati ya: siku ya kutoa invoice, siku y",
+        "Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malip"
+      ]
+    },
+    {
+      "name": "GAP VAT certificate (second)",
+      "anchor": "tarehe mbili tofauti",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Certificate ya VAT withholding (cheti cha VAT ya zuio) inatolewa lini, na VAT iliyozuiwa inalipwa lini? Cheti:",
+        "vat withholding buyer remits directly: The withholding agent (qualifying buyer / mnunuzi anayehitimu) remits V",
+        "paye p9 deadline: The annual employment-income withholding certificate is due by 30 January of the following y"
+      ]
+    },
+    {
+      "name": "GAP VAT certificate (third, eval_042)",
+      "anchor": "tarehe mbili tofauti",
+      "from": "eval_042 question (the gate row)",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "Certificate ya VAT withholding (cheti cha VAT ya zuio) inatolewa lini, na VAT iliyozuiwa inalipwa lini? Cheti:",
+        "Nimeuza kwa mkopo, VAT inalipwa lini? VAT inakuwa inadaiwa mapema zaidi kati ya: siku ya kutoa invoice, siku y",
+        "Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malip"
+      ]
+    },
+    {
+      "name": "GAP GN 487A overview (gate eval_157)",
+      "anchor": "shughuli 15 za biashara",
+      "from": "eval_157 question (the gate row)",
+      "why_this_anchor": "the 15-activities overview exists only in this row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "GN 487A inasema nini hasa, inazuia nini kwa wageni (wasio raia)? Inakataza wageni kufanya shughuli 15 za biash",
+        "Faini kwa mgeni (raia wa kigeni) anayevunja GN487A: si chini ya TZS 10,000,000 (milioni kumi) AU kifungo kisic",
+        "Kuoa au kuolewa na raia wa Tanzania HAKUKUPI msamaha wa GN487A wala uraia. Mgeni aliyeoa Mtanzania bado ni mge"
+      ]
+    },
+    {
+      "name": "GAP GN 487A overview (second)",
+      "anchor": "shughuli 15 za biashara",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "GN 487A inasema nini hasa, inazuia nini kwa wageni (wasio raia)? Inakataza wageni kufanya shughuli 15 za biash",
+        "Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya G",
+        "Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN487A. Raia anayekopesha"
+      ]
+    },
+    {
+      "name": "GAP GN 487A overview (third)",
+      "anchor": "shughuli 15 za biashara",
+      "from": "AUTHORED natural phrasing",
+      "why_this_anchor": "same row",
+      "in_top3": true,
+      "rank": 1,
+      "top3": [
+        "GN 487A inasema nini hasa, inazuia nini kwa wageni (wasio raia)? Inakataza wageni kufanya shughuli 15 za biash",
+        "gn487a total prohibited activities: GN487A Schedule lists exactly 15 prohibited business activities for non-ci",
+        "gn487a prohibited activity 15: Prohibited activity 15: Ownership and operation of micro and small industries"
+      ]
+    }
+  ],
+  "displacement_regressions_caused_by_this_package": [],
+  "pre_existing_failures_not_caused_by_this_package": [],
+  "changed_rows_self_retrieve": [
+    {
+      "key": "efd_threshold_tzs_11m",
+      "row": 57,
+      "self_retrieves": true
+    },
+    {
+      "key": "efd_not_every_business",
+      "row": 58,
+      "self_retrieves": true
+    },
+    {
+      "key": "minimum_monthly_contributions_maternity_benefit",
+      "row": 151,
+      "self_retrieves": true
+    },
+    {
+      "key": "GN605A_rate_range",
+      "row": 74,
+      "self_retrieves": true
+    },
+    {
+      "key": "paye_penalty_rate",
+      "row": 1,
+      "self_retrieves": true
+    },
+    {
+      "key": "late_return_penalty",
+      "row": 205,
+      "self_retrieves": true
+    },
+    {
+      "key": "severance_pay_income_tax",
+      "row": 212,
+      "self_retrieves": true
+    },
+    {
+      "key": "zanzibar_individual_income_tax_same_bands",
+      "row": 222,
+      "self_retrieves": true
+    },
+    {
+      "key": "royalties_wht_rate",
+      "row": 25,
+      "self_retrieves": true
+    },
+    {
+      "key": "company_name_maintenance_fee",
+      "row": 97,
+      "self_retrieves": true
+    },
+    {
+      "key": "presumptive_tax_bands",
+      "row": 167,
+      "self_retrieves": true
+    },
+    {
+      "key": "presumptive_tax_ceiling",
+      "row": 168,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_exempt_unprocessed_agricultural_produce",
+      "row": 223,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_exports_zero_rated",
+      "row": 224,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_education_services_exempt",
+      "row": 225,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_residential_property_exempt",
+      "row": 226,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_insurance_exempt_kinds",
+      "row": 227,
+      "self_retrieves": true
+    },
+    {
+      "key": "vat_exempt_education_materials",
+      "row": 228,
+      "self_retrieves": true
+    },
+    {
+      "key": "nssf_coverage_scope",
+      "row": 229,
+      "self_retrieves": true
+    },
+    {
+      "key": "tin_apply_duty_scope",
+      "row": 230,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_application_scope",
+      "row": 231,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_night_work",
+      "row": 232,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_sick_leave",
+      "row": 233,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_other_paid_leave",
+      "row": 234,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_unpaid_leave",
+      "row": 235,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_paid_leave_six_months",
+      "row": 236,
+      "self_retrieves": true
+    },
+    {
+      "key": "elra_unfair_termination_six_months",
+      "row": 237,
+      "self_retrieves": true
+    }
+  ],
+  "efd_leftover_group_ranks": [
+    {
+      "query": "query: sina VAT, duka langu si la sekta iliyoorodheshwa na mauzo ni chini ya milioni 11, natoa risiti gani?",
+      "rank_row_57": 5,
+      "rank_row_58": 1,
+      "best_of_the_two": 1
+    },
+    {
+      "query": "query: mauzo yangu ni chini ya milioni 11 na sina VAT, ninahitaji mashine ya EFD au risiti ya mkono?",
+      "rank_row_57": 2,
+      "rank_row_58": 1,
+      "best_of_the_two": 1
+    }
+  ],
+  "verdict": "SAFE TO RUN"
+}

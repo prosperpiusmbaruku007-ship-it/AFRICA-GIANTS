@@ -1,0 +1,78 @@
+{
+ "prospective_rows": 238,
+ "served_rows": 224,
+ "families": [
+  {
+   "family": "NSSF self-employed",
+   "key": "nssf_coverage_scope",
+   "prospective_row": 229,
+   "served_row": null,
+   "rows": [
+    {
+     "query": "Je, mfanyabiashara anayejitegemea (self-employed) anaweza kujiunga NSSF kwa hiari bila mwajiri?",
+     "rank_served": null,
+     "rank_prospective": 3
+    },
+    {
+     "query": "naweza kujiunga NSSF mwenyewe nikiwa nimejiajiri?",
+     "rank_served": null,
+     "rank_prospective": 6
+    },
+    {
+     "query": "mtu aliyejiajiri anahusika na NSSF?",
+     "rank_served": null,
+     "rank_prospective": 2
+    }
+   ],
+   "text": "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri, wageni walioajiriwa Tanzania Bara, na walioajiriwa katika mashirika ya kimataifa yanayofanya kazi Tanzania Bara; Waziri anaweza kutaja makundi mengine (Sheria ya NSSF)."
+  },
+  {
+   "family": "VAT withholding certificate",
+   "key": "vat_withholding_certificate_timing",
+   "prospective_row": 80,
+   "served_row": 80,
+   "rows": [
+    {
+     "query": "Tofauti kati ya tarehe ya kufungua VAT return (siku ya 20) na tarehe ya certificate ya VAT withholding ni ipi?",
+     "rank_served": 6,
+     "rank_prospective": 6
+    },
+    {
+     "query": "certificate ya VAT withholding inatolewa lini?",
+     "rank_served": 3,
+     "rank_prospective": 3
+    },
+    {
+     "query": "Je, certificate ya VAT withholding inatakiwa ifikishwe msambazaji ifikapo siku ya 20 ya mwezi unaofuata?",
+     "rank_served": 4,
+     "rank_prospective": 4
+    }
+   ],
+   "text": "Cheti cha VAT ya zuio kinatolewa lini na kiasi kilichozuiwa kinalipwa lini? Cheti: NOT LATER THAN the date on which VAT becomes payable. Kiasi kilichozuiwa kinalipwa TRA within 10 days after the end of each tax period, tangu 1 Julai 2026 (Finance Act 2026 s.95). Cheti kina TIN, namba ya usajili, mae"
+  },
+  {
+   "family": "GN 487A overview",
+   "key": "gn487a_nature",
+   "prospective_row": 18,
+   "served_row": 18,
+   "rows": [
+    {
+     "query": "GN 487A inasema nini hasa — inazuia nini kwa wageni?",
+     "rank_served": 7,
+     "rank_prospective": 7
+    },
+    {
+     "query": "GN 487A inahusu biashara zipi?",
+     "rank_served": 2,
+     "rank_prospective": 2
+    },
+    {
+     "query": "biashara 15 zilizokatazwa kwa wageni ni zipi?",
+     "rank_served": 6,
+     "rank_prospective": 8
+    }
+   ],
+   "text": "gn487a nature: GN487A is a BUSINESS PROHIBITION ORDER listing 15 activities non-citizens cannot conduct. It is NOT about immigration or residence permits."
+  }
+ ]
+}

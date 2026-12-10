@@ -66,7 +66,7 @@ The writer's measured failure is not "wrong Swahili", it is **answering from a f
 | AN14 three facts | 3-fact prompts: 0, 1 or 2 of them answer (only if `MAX_FACTS` moves to 3: see below) | 400 | per case |
 | AN15 lead polarity | yes/no questions incl. NEGATED premises ("Je, NSSF si ya hiari?"); the lead word must agree with the body | 200 | `covers=true`, lead matches the body |
 
-Facts for these rows come from the 184-row served index and the held-regen candidates (the three sourced ones: voluntary NSSF membership, VAT withholding certificate timing, GN 487A 15-activities overview; section 3), never from the golds (R6).
+Facts for these rows come from the 224-row served index and the held-regen candidates (the three sourced ones: voluntary NSSF membership, VAT withholding certificate timing, GN 487A 15-activities overview; section 3), never from the golds (R6).
 **`MAX_FACTS`:** the founder moved the 2 -> 3 question into this design. Proposal: train the writer on 1, 2 and 3 facts (so it is correct either way), decide the SERVING constant by one stage-2 arm (`MAX_FACTS` 2 vs 3, same adapter) AFTER v18, and change `chike/core_v2/phrase.py` and its test in one commit with the deploy plan (R16, R48 batching). Until then serving stays at 2.
 
 ### The queued items (from `docs/post_training_queue.md`, all in this ONE rebuild)
@@ -103,3 +103,10 @@ Measured basis: the v17 run was 1,682 optimizer steps, 2 epochs over 13,454 rows
 
 ## 4. What is NOT being done
 No threshold changes. No edit to the current bundle (R50 hash `d18153d4...` / `e742afdb...`). No rebuild. No Modal. No deploy. The hybrid is not pursued (founder). The sealed founder hold-outs are read and burned for this label; any v18 evaluation of them needs the fresh pair the founder authors.
+
+
+## 5. DECISION RECORD (founder, 2026-12-10): the split for a top-up, and what a FULL retrain must do
+
+1. **A top-up from checkpoint-1400 keeps the OLD split exactly.** Re-cutting the old banks would move rows the checkpoint trained on into the valid side and contaminate it. Only NEW rows are stratified (unit = situation, a refusing build, the minimums in section 1). The old valid rows stay a named subset (`valid_v17_frozen`).
+2. **A full situation-level re-cut of ALL banks is REQUIRED at the next FULL retrain** (path (a)), and is not optional there: the split must then be re-derived from scratch with the situation as the unit, for every safety bank AND for the 51 of 73 rules that have fewer than 20 valid rows today (23 have none). A full retrain that reuses the v17 split would carry the same defect forward. This is recorded in `docs/post_training_queue.md` item 7 so it cannot be lost between the top-up and a later full run.
+3. The choice between (a) and (b) still waits for the NF4 result.

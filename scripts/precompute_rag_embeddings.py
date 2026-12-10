@@ -557,7 +557,7 @@ CONCISE_BILINGUAL_FACTS = {
     # 2026-12-06 (R15 step zero, measured): the English `key: value` row ranked 92 / 89 / 57 for the three natural phrasings of 'when is the certificate issued and when is the withheld VAT paid',
     # so the committed row-80 guard could not pass whatever the row said. Swahili-first with the asker's words first, 354 chars: rank 1 / 1 / 1 (scratch/rank80.py). The gate needles and the guard anchor are kept verbatim.
     'vat_withholding_certificate_timing':
-        'Cheti cha VAT ya zuio kinatolewa lini na kiasi kilichozuiwa kinalipwa lini? Cheti: NOT LATER THAN the date on which VAT becomes payable. Kiasi kilichozuiwa kinalipwa TRA within 10 days after the end of each tax period, tangu 1 Julai 2026 (Finance Act 2026 s.95). Cheti kina TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango na kiasi kilichozuiwa.',
+        'Certificate ya VAT withholding (cheti cha VAT ya zuio) inatolewa lini, na VAT iliyozuiwa inalipwa lini? Cheti: NOT LATER THAN the date on which VAT becomes payable. Kiasi kilichozuiwa kinalipwa TRA within 10 days after the end of each tax period, tangu 1 Julai 2026 (Finance Act 2026 s.95). Hizi ni tarehe mbili tofauti. Cheti kina TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango na kiasi kilichozuiwa.',
 
     # 2026-12-06 (R37): the HEDGE ('renewal frequency not stated') was wrong -- the Act (OSH Act No.5 of 2003 s.17(3), read by the advisor) says the compliance licence is issued every twelve months.
     # Swahili-first, asker's words first (R15), no section number in the served text (R44). The 2017 amendment is not yet checked; see the fact's verified_by.
@@ -1273,12 +1273,21 @@ _SCOPE_2026_12_07 = {
     'vat_exempt_education_materials':
         'Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, magazeti yanayochapishwa na kuchapishwa nchini na mtu mwenye leseni (tangu Sheria ya Fedha 2025), ramani, karatasi za maswali na za majibu ya mtihani, na chati za kufundishia (Sheria ya VAT).',
     'nssf_coverage_scope':
-        'NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri, wageni walioajiriwa Tanzania Bara, na walioajiriwa katika mashirika ya kimataifa yanayofanya kazi Tanzania Bara; Waziri anaweza kutaja makundi mengine (Sheria ya NSSF).',
+        'NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiashara anayejitegemea), wageni walioajiriwa Tanzania Bara, na walioajiriwa katika mashirika ya kimataifa yanayofanya kazi Tanzania Bara; Waziri anaweza kutaja makundi mengine (Sheria ya NSSF). Je, aliyejiajiri anaweza kujiunga mwenyewe? Sheria haisemi kama ni lazima au kwa hiari: thibitisha na NSSF.',
     'tin_apply_duty_scope':
         'Nani anatakiwa kuomba TIN? Mtu yeyote anayeanza ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi anaomba TIN ndani ya siku 15 tangu aanze shughuli hiyo (Sheria ya Usimamizi wa Kodi, kama ilivyobadilishwa na Sheria ya Fedha 2026).',
 }
 _COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('vat_exempt_unprocessed_agricultural_produce', 'vat_exports_zero_rated', 'vat_education_services_exempt', 'vat_residential_property_exempt', 'vat_insurance_exempt_kinds', 'vat_exempt_education_materials', 'nssf_coverage_scope', 'tin_apply_duty_scope',)
 CONCISE_BILINGUAL_FACTS.update(_SCOPE_2026_12_07)
+
+# 2026-12-10 (held package, stage-2 index-gap read, docs/decisions/2026-12-10_stage2_index_gap_read.md): the English `key: value` row for gn487a_nature ranked 7 / 2 / 8 for the three natural phrasings of "what does GN 487A prohibit". Swahili-first, the asker's words first,
+# every activity taken from the 15 CONFIRMED gn487a_prohibited_activity_* facts (the exceptions stay in their own rows: "Baadhi zina vighairi"); measured rank 1 / 1 / 1 in the dry run (eval/results/dryrun_regen_2026_12_10.json). NO new sourcing: nothing here is not in a CONFIRMED locked fact.
+_GAP_2026_12_10 = {
+    'gn487a_nature':
+        'GN 487A inasema nini hasa, inazuia nini kwa wageni (wasio raia)? Inakataza wageni kufanya shughuli 15 za biashara, si masuala ya uhamiaji: rejareja na jumla, pesa za simu, kutengeneza simu na vifaa vya kielektroniki, saluni, usafi wa nyumba na ofisi, uchimbaji mdogo, posta na vifurushi ndani ya nchi, '
+        'uongozaji watalii ndani ya nchi, redio na TV, makumbusho na curio, udalali wa biashara na majengo, clearing and forwarding, ununuzi wa mazao shambani, mashine za kamari, viwanda vidogo (micro na small). Baadhi zina vighairi.',
+}
+CONCISE_BILINGUAL_FACTS.update(_GAP_2026_12_10)
 
 
 def build_fact_text(key: str, value: str) -> str:

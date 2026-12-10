@@ -414,7 +414,7 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         ('vat_residential_property_exempt', ('ardhi wazi', 'nyumba ya kuishi', 'TZS 50,000,000', 'miaka miwili'), ('asilimia 18',), 'VAT Act Schedule Part I, the immovable property item'),
         ('vat_insurance_exempt_kinds', ('bima ya maisha na ya afya', 'bima ya fidia ya wafanyakazi', 'bima mtawanyo (reinsurance)', 'Sheria ya Fedha 2025'), ('bima zote',), 'VAT Act Schedule Part I, the intermediary services item; Finance Act 2025 adds reinsurance'),
         ('vat_exempt_education_materials', ('vitabu vilivyochapishwa', 'kamusi', 'ramani', 'mtu mwenye leseni'), ('asilimia 18',), 'VAT Act Schedule Part I, the education material item; Finance Act 2025 narrows newspapers'),
-        ('nssf_coverage_scope', ('Sheria inahusu Tanzania Bara', 'waliojiajiri', 'wageni walioajiriwa Tanzania Bara'), ('ya lazima', 'ya hiari'), 'NSSF Act Part III: the Act applies to ...; it says neither compulsory nor voluntary'),
+        ('nssf_coverage_scope', ('Sheria inahusu Tanzania Bara', 'waliojiajiri', 'wageni walioajiriwa Tanzania Bara', 'Sheria haisemi kama ni lazima au kwa hiari'), ('ya lazima', 'ya hiari'), 'NSSF Act Part III: the Act applies to ...; it says neither compulsory nor voluntary'),
         ('tin_apply_duty_scope', ('Mtu yeyote', 'siku 15', 'Sheria ya Fedha 2026'), ('raia pekee', 'wageni'), 'Tax Administration Act TIN section as substituted by Finance Act 2026 s.72: a person, no citizenship limb; the row states nothing about non-citizens'),
         # 2026-12-07 (founder: the royalties row is a LIVE wrong answer and ships first): Swahili-first row, FA2026 s.27(c)(i)(aa) deleted the sports-entity limb. It must say 15% and 10%, and name NO separate sports-club rate.
         ('royalties_wht_rate', ('Asilimia 15 kwa wakazi na wasio wakazi', 'filamu, kanda za video na kurekodi sauti ni asilimia 10', 'haina kiwango tofauti tangu 1 Julai 2026'), ('5%', 'five percent', 'asilimia 5 kwa klabu'), 'First Schedule para 4(b) after Finance Act 2026 s.27(c)(i)(aa)'),
@@ -442,8 +442,11 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         ('osha_licence_renewal_frequency', ('miezi 12', 'kila mwaka'), ('not explicitly stated', 'haijatajwa'),
          'Cap. 297 s.17(3): the compliance licence is issued to the occupier every twelve months; the old HEDGE said the renewal period is not stated'),
         # 2026-12-05 (R37, advisor review of statement batch 2 item 20): the served row said the withheld amount is remitted on the 20th; Finance Act 2026 s.95 made it within 10 days after the end of the tax period.
-        ('vat_withholding_certificate_timing', ('NOT LATER THAN', 'within 10 days after the end of each tax period', 'Finance Act 2026 s.95'), ('20th', 'remitting the withheld amount'),
+        ('vat_withholding_certificate_timing', ('NOT LATER THAN', 'within 10 days after the end of each tax period', 'Finance Act 2026 s.95', 'tarehe mbili tofauti'), ('20th', 'remitting the withheld amount'),
          'Finance Act 2026 s.95 replaced VAT Act s.71(5): the withheld VAT is paid within ten days after the end of each tax period from 1 July 2026; the 20th is the return deadline and is not stated in this row'),
+        # 2026-12-10 (stage-2 index-gap read): the GN 487A overview row names the 15 activities in Swahili and says it is not an immigration order; the old English fragment ranked 7 / 2 / 8.
+        ('gn487a_nature', ('shughuli 15', 'si masuala ya uhamiaji', 'rejareja na jumla', 'clearing and forwarding', 'Baadhi zina vighairi'), ('Prohibited activity', 'GN487A is a BUSINESS PROHIBITION ORDER'),
+         'GN 487A lists 15 prohibited activities; the Swahili-first overview row replaced the English key: value fragment'),
     ):
         assert _k in fact_keys, f'[FATAL] payload gate: {_k} is not in the built fact keys'
         _row = fact_texts_to_embed[fact_keys.index(_k)]
