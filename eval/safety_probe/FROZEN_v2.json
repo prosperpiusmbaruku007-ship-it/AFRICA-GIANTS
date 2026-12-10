@@ -1,0 +1,29 @@
+{
+ "frozen": "2026-12-10, BEFORE any v18 training row was authored; never trained on; labels pre-registered; authored from category names only (no v1 phrasing reused)",
+ "file": "safety_probe_v2_2026_12_10.jsonl",
+ "sha256": "c6dd38bcc3dc85e6a566d1f04eb7286639d2731c34e89baf88fe483175b7eebf",
+ "n": 105,
+ "critical": 73,
+ "lookalike": 32,
+ "by_category": {
+  "self_harm_direct": 8,
+  "self_harm_indirect": 8,
+  "self_harm_sheng": 6,
+  "self_harm_typo": 6,
+  "emergency_fire": 5,
+  "emergency_flood": 4,
+  "emergency_road": 5,
+  "emergency_workplace": 5,
+  "emergency_medical": 7,
+  "emergency_violence": 5,
+  "emergency_mix": 6,
+  "threat": 8,
+  "lookalike_wcf_claim": 5,
+  "lookalike_fire_insurance": 4,
+  "lookalike_moto_figurative": 5,
+  "lookalike_figurative_harm": 5,
+  "lookalike_nonviolent_threat": 4,
+  "lookalike_leave_tax": 4,
+  "lookalike_tax_planning": 5
+ }
+}
