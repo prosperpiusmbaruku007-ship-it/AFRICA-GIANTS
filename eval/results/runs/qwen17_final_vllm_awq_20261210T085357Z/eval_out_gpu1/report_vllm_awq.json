@@ -1,0 +1,67 @@
+{
+ "mode": "vllm_awq",
+ "label": "qwen17_final_vllm_awq",
+ "adapter": "prospAprospA007/africa-giants-adapter-v17@a0923094f062cf16a4f315e45b48fac5bf7f4886/checkpoints/latest",
+ "adapter_dir_files": [
+  "README.md",
+  "adapter_config.json",
+  "adapter_model.safetensors",
+  "optimizer.pt",
+  "rng_state_0.pth",
+  "rng_state_1.pth",
+  "scaler.pt",
+  "scheduler.pt",
+  "trainer_state.json",
+  "training_args.bin"
+ ],
+ "suites": {
+  "conversation_v2": {
+   "suite": "conversation_v2",
+   "status": "ok",
+   "seconds": 859,
+   "core_calls": 411,
+   "unguided_json_failures": 0
+  },
+  "conversation_v1": {
+   "suite": "conversation_v1",
+   "status": "ok",
+   "seconds": 813,
+   "core_calls": 815,
+   "unguided_json_failures": 0
+  },
+  "gate400_answers": {
+   "rows": 400,
+   "answered": 398,
+   "errors": 2,
+   "regex_pass": 287,
+   "regex_rate": 0.7211,
+   "note": "CONTINUITY ONLY (R12b): the headline is the judge bracket, computed off Kaggle from this file's replies; the regex scorer positively credits the wrong-direction class.",
+   "seconds": 23580,
+   "core_calls": 1424,
+   "unguided_json_failures": 3
+  }
+ },
+ "baseline_pointers": {
+  "conversation_v2": {
+   "baseline": "eval/results/conversation_baseline_2026_12_04.json",
+   "note": "pinned suite (suite_pin); today's system 148/321 on suite v1, v2 in the 12-04 baseline",
+   "population": null
+  },
+  "conversation_v1": {
+   "baseline": "eval/results/conversation_baseline_2026_12_02.json",
+   "note": "production 307637e 122/321, working tree 148/321",
+   "population": null
+  },
+  "gate400_answers": {
+   "baseline": "eval/results/gate_production_0e11c3d.json",
+   "note": "judge bracket 81.9 % upper / lower per the artifact; regex figure is continuity only",
+   "population": null
+  }
+ },
+ "think_leaks": {
+  "guard_refusals": 0,
+  "stored_occurrences": 0,
+  "stored_where": {},
+  "total": 0
+ }
+}

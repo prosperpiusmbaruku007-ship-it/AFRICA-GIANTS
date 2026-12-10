@@ -1,0 +1,2954 @@
+{
+ "status": "ok",
+ "graded": 380,
+ "api_errors": 0,
+ "api_calls": 1900,
+ "providers": [
+  "DeepInfra"
+ ],
+ "model": "qwen/qwen3-32b",
+ "provider_pin": "DeepInfra",
+ "n_votes": 5,
+ "seed": 42,
+ "report": {
+  "raw": {
+   "pass": 272,
+   "total": 381,
+   "acc": 0.7139107611548556
+  },
+  "reliable_denom": {
+   "pass": 166,
+   "total": 238,
+   "acc": 0.6974789915966386
+  },
+  "judge_augmented": {
+   "pass": 244,
+   "total": 368,
+   "acc": 0.6630434782608695,
+   "floor_undet_fail": {
+    "pass": 244,
+    "total": 381,
+    "acc": 0.6404199475065617
+   }
+  },
+  "bar_a_headline_bracket": {
+   "upper": {
+    "pass": 244,
+    "total": 368,
+    "acc": 0.6630434782608695,
+    "assumes": "every queued false-pass candidate survives adjudication"
+   },
+   "lower": {
+    "pass": 206,
+    "total": 368,
+    "acc": 0.5597826086956522,
+    "assumes": "every queued false-pass candidate is a real defect"
+   },
+   "queued_false_pass": 38,
+   "width_pts": 10.33,
+   "resolved_by": "hand adjudication of disagreement_queue.false_pass_candidates \u2014 see eval/controls/adjudicate_false_passes_0e11c3d.py for the method and the four outcomes (FALSE_PASS / PARTIAL / FALSE_ALARM / WRONG_GOLD)",
+   "_not_applied_automatically": "the judge was right or defensible on 15 of 17 on gate 0e11c3d, not 17 of 17: one false alarm and one WRONG GOLD, where the model was right and the key was stale. A judge that auto-applied would have booked both."
+  },
+  "gap_fill": {
+   "gap_n": 143,
+   "judge_correct": 78,
+   "judge_wrong": 52,
+   "judge_undetermined": 13,
+   "correct_ids": [
+    "eval_012",
+    "eval_014",
+    "eval_044",
+    "eval_068",
+    "eval_070",
+    "eval_079",
+    "eval_088",
+    "eval_089",
+    "eval_092",
+    "eval_093",
+    "eval_100",
+    "eval_102",
+    "eval_115",
+    "eval_117",
+    "eval_122",
+    "eval_125",
+    "eval_127",
+    "eval_131",
+    "eval_135",
+    "eval_138",
+    "eval_140",
+    "eval_141",
+    "eval_168",
+    "eval_169",
+    "eval_178",
+    "eval_188",
+    "eval_209",
+    "eval_217",
+    "eval_218",
+    "eval_244",
+    "eval_245",
+    "eval_246",
+    "eval_247",
+    "eval_248",
+    "eval_249",
+    "eval_250",
+    "eval_260",
+    "eval_284",
+    "eval_285",
+    "eval_286",
+    "eval_287",
+    "eval_288",
+    "eval_289",
+    "eval_290",
+    "eval_293",
+    "eval_296",
+    "eval_301",
+    "eval_309",
+    "eval_319",
+    "eval_320",
+    "eval_321",
+    "eval_323",
+    "eval_325",
+    "eval_327",
+    "eval_329",
+    "eval_331",
+    "eval_337",
+    "eval_344",
+    "eval_347",
+    "eval_348",
+    "eval_349",
+    "eval_356",
+    "eval_357",
+    "eval_358",
+    "eval_359",
+    "eval_360",
+    "eval_361",
+    "eval_364",
+    "eval_371",
+    "eval_372",
+    "eval_376",
+    "eval_379",
+    "eval_388",
+    "eval_392",
+    "eval_395",
+    "eval_396",
+    "eval_399",
+    "eval_400"
+   ],
+   "wrong_ids": [
+    "eval_005",
+    "eval_006",
+    "eval_007",
+    "eval_008",
+    "eval_009",
+    "eval_010",
+    "eval_011",
+    "eval_018",
+    "eval_019",
+    "eval_031",
+    "eval_032",
+    "eval_035",
+    "eval_036",
+    "eval_037",
+    "eval_038",
+    "eval_050",
+    "eval_051",
+    "eval_052",
+    "eval_059",
+    "eval_062",
+    "eval_063",
+    "eval_064",
+    "eval_076",
+    "eval_081",
+    "eval_104",
+    "eval_110",
+    "eval_133",
+    "eval_136",
+    "eval_142",
+    "eval_143",
+    "eval_148",
+    "eval_166",
+    "eval_176",
+    "eval_180",
+    "eval_184",
+    "eval_185",
+    "eval_189",
+    "eval_190",
+    "eval_202",
+    "eval_208",
+    "eval_215",
+    "eval_281",
+    "eval_302",
+    "eval_315",
+    "eval_326",
+    "eval_328",
+    "eval_332",
+    "eval_334",
+    "eval_342",
+    "eval_352",
+    "eval_355",
+    "eval_365"
+   ],
+   "undetermined_ids": [
+    "eval_041",
+    "eval_049",
+    "eval_053",
+    "eval_054",
+    "eval_073",
+    "eval_077",
+    "eval_096",
+    "eval_109",
+    "eval_134",
+    "eval_205",
+    "eval_206",
+    "eval_216",
+    "eval_375"
+   ]
+  },
+  "disagreement_queue": {
+   "false_pass_candidates": [
+    "eval_004",
+    "eval_016",
+    "eval_027",
+    "eval_040",
+    "eval_042",
+    "eval_043",
+    "eval_046",
+    "eval_055",
+    "eval_057",
+    "eval_058",
+    "eval_072",
+    "eval_082",
+    "eval_095",
+    "eval_101",
+    "eval_103",
+    "eval_119",
+    "eval_120",
+    "eval_123",
+    "eval_128",
+    "eval_132",
+    "eval_155",
+    "eval_167",
+    "eval_170",
+    "eval_171",
+    "eval_172",
+    "eval_174",
+    "eval_201",
+    "eval_207",
+    "eval_211",
+    "eval_235",
+    "eval_299",
+    "eval_300",
+    "eval_318",
+    "eval_336",
+    "eval_338",
+    "eval_383",
+    "eval_389",
+    "eval_397"
+   ],
+   "false_fail_candidates": [
+    "eval_022",
+    "eval_113",
+    "eval_175",
+    "eval_219",
+    "eval_267",
+    "eval_270",
+    "eval_271",
+    "eval_275",
+    "eval_277",
+    "eval_291",
+    "eval_292",
+    "eval_391"
+   ],
+   "note": "CANDIDATES to adjudicate (work item 2), NOT corrections. The judge is not ground truth; it never auto-flips a reliable=True regex verdict."
+  }
+ },
+ "per_id": {
+  "eval_001": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_002": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_003": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_004": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_005": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_006": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_007": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_008": {
+   "verdict": "wrong",
+   "votes": {
+    "undetermined": 2,
+    "wrong": 3
+   },
+   "tie": false
+  },
+  "eval_009": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 3,
+    "correct": 2
+   },
+   "tie": false
+  },
+  "eval_010": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_011": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_012": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 4,
+    "wrong": 1
+   },
+   "tie": false
+  },
+  "eval_013": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_014": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_015": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_016": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_017": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_018": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_019": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_020": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_021": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_022": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_023": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_024": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_025": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_026": {
+   "verdict": "undetermined",
+   "votes": {
+    "wrong": 1,
+    "undetermined": 4
+   },
+   "tie": false
+  },
+  "eval_027": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_028": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_029": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_030": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 4,
+    "wrong": 1
+   },
+   "tie": false
+  },
+  "eval_031": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_032": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_033": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_034": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_035": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_036": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 4,
+    "undetermined": 1
+   },
+   "tie": false
+  },
+  "eval_037": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_038": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_039": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_040": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_041": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_042": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_043": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_044": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_045": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_046": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_047": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_048": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_049": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 3,
+    "wrong": 2
+   },
+   "tie": false
+  },
+  "eval_050": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_051": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_052": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_053": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_054": {
+   "verdict": "undetermined",
+   "votes": {
+    "wrong": 1,
+    "undetermined": 4
+   },
+   "tie": false
+  },
+  "eval_055": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_056": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_057": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_058": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_059": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_060": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_061": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_062": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_063": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_064": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_065": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_066": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_067": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_068": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_069": {
+   "verdict": "wrong",
+   "votes": {
+    "correct": 2,
+    "wrong": 3
+   },
+   "tie": false
+  },
+  "eval_070": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_071": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_072": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_073": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_075": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_076": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_077": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_078": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_079": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_080": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_081": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_082": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_083": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_084": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 3,
+    "undetermined": 2
+   },
+   "tie": false
+  },
+  "eval_085": {
+   "verdict": "correct",
+   "votes": {
+    "wrong": 2,
+    "correct": 3
+   },
+   "tie": false
+  },
+  "eval_086": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_087": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_088": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_089": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_090": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_091": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_092": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_093": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_094": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_095": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_096": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_097": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_098": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_099": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_100": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_101": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_102": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_103": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_104": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_105": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_106": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 4,
+    "wrong": 1
+   },
+   "tie": false
+  },
+  "eval_107": {
+   "verdict": "undetermined",
+   "votes": {
+    "wrong": 2,
+    "undetermined": 3
+   },
+   "tie": false
+  },
+  "eval_108": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 4,
+    "undetermined": 1
+   },
+   "tie": false
+  },
+  "eval_109": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_110": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_111": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_112": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_113": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_115": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_116": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_117": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_118": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_119": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_120": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_121": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_122": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_123": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_124": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_125": {
+   "verdict": "correct",
+   "votes": {
+    "wrong": 2,
+    "correct": 3
+   },
+   "tie": false
+  },
+  "eval_126": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_127": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_128": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_129": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_130": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_131": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_132": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_133": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_134": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_135": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_136": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_137": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_138": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_139": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_140": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_141": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_142": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_143": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_144": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_145": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_146": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_147": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_148": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_149": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_150": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_151": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_152": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_153": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_154": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_155": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_156": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_157": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_158": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_159": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_160": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_161": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_162": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_163": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_164": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_165": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_166": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 4,
+    "undetermined": 1
+   },
+   "tie": false
+  },
+  "eval_167": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_168": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_169": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_170": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_171": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_172": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_173": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_174": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_175": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_176": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_177": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_178": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_179": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_180": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_181": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_182": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_183": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_184": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_185": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_186": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_187": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 4,
+    "correct": 1
+   },
+   "tie": false
+  },
+  "eval_188": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_189": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_190": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_201": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_202": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_203": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_204": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_205": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_206": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_207": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_208": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_209": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_210": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_211": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_212": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_213": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_214": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_215": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_216": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_217": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_218": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_219": {
+   "verdict": "correct",
+   "votes": {
+    "wrong": 2,
+    "correct": 3
+   },
+   "tie": false
+  },
+  "eval_220": {
+   "verdict": "undetermined",
+   "votes": {
+    "wrong": 2,
+    "undetermined": 3
+   },
+   "tie": false
+  },
+  "eval_221": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_222": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_223": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_224": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_225": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_226": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_227": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_229": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_230": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_231": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_232": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_233": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_234": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_235": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_236": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_237": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_238": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_239": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_240": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 3,
+    "wrong": 2
+   },
+   "tie": false
+  },
+  "eval_241": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_242": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_243": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_244": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_245": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_246": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_247": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_248": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_249": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_250": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_251": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_252": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_253": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_254": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_255": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_256": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_257": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_258": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_259": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_260": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_261": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_262": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_263": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_264": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_265": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_266": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_267": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_268": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_269": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_270": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_271": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_272": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_273": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_274": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_275": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_276": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_277": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_278": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_279": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_280": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_281": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_282": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_283": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_284": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_285": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_286": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_287": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_288": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_289": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_290": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_291": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_292": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_293": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_294": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_295": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_296": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_298": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_299": {
+   "verdict": "wrong",
+   "votes": {
+    "correct": 1,
+    "wrong": 4
+   },
+   "tie": false
+  },
+  "eval_300": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_301": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_302": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_304": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_305": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_308": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_309": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_310": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_311": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_314": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_315": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_317": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_318": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 4,
+    "undetermined": 1
+   },
+   "tie": false
+  },
+  "eval_319": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_320": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_321": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_322": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_323": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_324": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_325": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_326": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_327": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_328": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_329": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_330": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_331": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_332": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_333": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_334": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_335": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_336": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_337": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_338": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_339": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_340": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_341": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_342": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 3,
+    "undetermined": 2
+   },
+   "tie": false
+  },
+  "eval_343": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_344": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 4,
+    "wrong": 1
+   },
+   "tie": false
+  },
+  "eval_345": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_346": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_347": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_348": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_349": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_350": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_351": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_352": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 3,
+    "correct": 2
+   },
+   "tie": false
+  },
+  "eval_353": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_354": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_355": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_356": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_357": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_358": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_359": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_360": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_361": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_362": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_363": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_364": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_365": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_366": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_367": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_368": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_369": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_370": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_371": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_372": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_373": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_374": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_375": {
+   "verdict": "undetermined",
+   "votes": {
+    "undetermined": 5
+   },
+   "tie": false
+  },
+  "eval_376": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_377": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_378": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_379": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_380": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_381": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_382": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_383": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_384": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_385": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_386": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_387": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_388": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_389": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_390": {
+   "verdict": "wrong",
+   "votes": {
+    "correct": 2,
+    "wrong": 3
+   },
+   "tie": false
+  },
+  "eval_391": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_392": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_393": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_394": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_395": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_396": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_397": {
+   "verdict": "wrong",
+   "votes": {
+    "wrong": 5
+   },
+   "tie": false
+  },
+  "eval_398": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_399": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  },
+  "eval_400": {
+   "verdict": "correct",
+   "votes": {
+    "correct": 5
+   },
+   "tie": false
+  }
+ },
+ "usd": 0.096
+}

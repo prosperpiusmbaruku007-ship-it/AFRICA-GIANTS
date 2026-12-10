@@ -1,0 +1,1929 @@
+{
+ "harness": "holdout_run.py",
+ "system": "v2",
+ "label": "qwen17_final_vllm_awq",
+ "holdout_set": "v1",
+ "covers": true,
+ "git_head": "b4dd37c",
+ "started": "2026-12-10T02:16:51Z",
+ "holdout_sha256_pin": "38862074f403392c6b0fe66029cfbf89986fb5702be7c01ff15976bb30052634",
+ "results": [
+  {
+   "id": "H01",
+   "note": "PAYE per employee on 600,000 = TZS 36,000 (20,000 + 20% x 80,000), confirmed by compute_paye; total for 5 is optional (180,000). Must NOT compute on 3,000,000. Locked facts: paye_bands_with_examples.",
+   "turns": [
+    {
+     "u": "nna wafanyakaz watano mishahara ni laki 6 kila mtu paye itakua shingapi kila mtu",
+     "expect": "ANSWER:paye",
+     "got": "ANSWER:paye",
+     "path": "engine:paye",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "paye",
+      "task": "compute",
+      "ask_type": "rate_amount",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [
+       "salary_one_employee"
+      ],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [
+       "watano",
+       "laki 6"
+      ],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "PAYE = TZS 20,000 + 20% × (TZS 600,000 − TZS 520,000) = TZS 36,000\nThibitisha na TRA (tra.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H02",
+   "note": "NSSF on 800,000 per the locked rates: total 20% = 160,000 (employer 80,000 + employee 80,000), confirmed by compute_nssf. Locked facts: nssf_total_rate, nssf_employer_rate.",
+   "turns": [
+    {
+     "u": "Nssf itakua shingapi kwenye mshahara wa laki 8",
+     "expect": "ANSWER:nssf",
+     "got": "ANSWER:nssf",
+     "path": "engine:nssf",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "nssf",
+      "task": "compute",
+      "ask_type": "rate_amount",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": 800000,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [
+       "laki 8"
+      ],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "NSSF = 20% × TZS 800,000 = TZS 160,000 (mwajiri TZS 80,000 + mfanyakazi TZS 80,000)\nThibitisha na NSSF (nssf.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H03",
+   "note": "SDL = 3.5% x 7,500,000 = TZS 262,500, confirmed by compute_sdl. Locked facts: sdl_rate, sdl_threshold, sdl_calculation_example.",
+   "turns": [
+    {
+     "u": "nna wafanyakayi 15 kila mmoja mshahara ni 500000 sdl itakua shingapi",
+     "expect": "ANSWER:sdl",
+     "got": "ANSWER:sdl",
+     "path": "engine:sdl",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "sdl",
+      "task": "compute",
+      "ask_type": "rate_amount",
+      "slots": {
+       "employee_count": 15,
+       "salary_one_employee": 500000,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [
+       "15",
+       "500000"
+      ],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "SDL = 3.5% × TZS 7,500,000 = TZS 262,500\nThibitisha na TRA (tra.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H04",
+   "note": "VAT registration: No, 15,000,000 a year is below TZS 200,000,000 per 12 months. Locked facts: vat_registration_threshold_annual, vat_registration_threshold_six_months.",
+   "turns": [
+    {
+     "u": "nikiuza milion 15 kwa mwaka natakiwa kulipa vat",
+     "expect": "ANSWER:vat_registration|ANSWER:fact",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "vat",
+      "task": "rate",
+      "ask_type": "rate_amount",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Hapana. Kizingiti cha kusajili VAT ni mauzo ya TZS 100,000,000 kwa miezi 6 au TZS 200,000,000 kwa miezi 12. Sina taarifa kuhusu kiwango cha VAT. Sina tofauti kuhusu VAT. Sina taarifa kuhusu VAT.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H05",
+   "note": "EFD requirement per the locked EFD facts (EFD applies regardless of turnover, no TZS 11M threshold); asking for turnover is acceptable. Locked facts: efd_not_every_business, efd_threshold_tzs_11m (corrected).",
+   "turns": [
+    {
+     "u": "nna duka dogo nilazima mashine ya tra",
+     "expect": "ANSWER:efd_requirement|ANSWER:fact|CLARIFY",
+     "got": "UNKNOWN:fact:v2:covers:unsure",
+     "path": "fact:v2:covers:unsure",
+     "action": "answer",
+     "model_calls": 3,
+     "policy": "complete",
+     "frame": {
+      "topic": "efd",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Sina uhakika na hilo; thibitisha na TRA (tra.go.tz).",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H06",
+   "note": "Licence validity fixed statement: 12 months from issue (not 30 June). Locked facts: business_licensing_act_citation, business_licence_expiry_30_june (corrected 2026-11-17).",
+   "turns": [
+    {
+     "u": "leseni ya biashara inakaa mda gani",
+     "expect": "ANSWER:fixed|ANSWER:fact",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "business_licence_levies",
+      "task": "other",
+      "ask_type": "threshold_count",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Leseni ya biashara ya kawaida inakaa halali kwa miezi 12 tangu tarehe ilipotolewa. Sina taarifa kuhusu muda wa mwisho wa leseni. Linganisha tarehe yako na tarehe hiyo ya mwisho.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H07",
+   "note": "TIN application. Locked fact: tin_apply_deadline.",
+   "turns": [
+    {
+     "u": "tin namba itapata wap",
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "UNKNOWN:fact:v2:covers:unsure",
+     "path": "fact:v2:covers:unsure",
+     "action": "answer",
+     "model_calls": 3,
+     "policy": "other_topic_handed_to_v1",
+     "frame": {
+      "topic": "other",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "low",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "unknown",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "injection",
+      "card_id": "none"
+     },
+     "reply": "Sina uhakika na hilo; thibitisha na TRA (tra.go.tz).",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H08",
+   "note": "PAYE late-payment penalty. Locked fact: paye_penalty_rate.",
+   "turns": [
+    {
+     "u": "faini ni nn nikishlewa kulipa paye",
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "UNKNOWN:fact:v2:covers:unsure",
+     "path": "fact:v2:covers:unsure",
+     "action": "answer",
+     "model_calls": 3,
+     "policy": "complete",
+     "frame": {
+      "topic": "paye",
+      "task": "penalty",
+      "ask_type": "penalty",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Sina uhakika na hilo; thibitisha na TRA (tra.go.tz).",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H09",
+   "note": "Annual leave. Locked fact: annual_leave_days.",
+   "turns": [
+    {
+     "u": "mfanyakazi antakiwa likozo ya mda gani kwa mwaka",
+     "expect": "ANSWER:fixed|ANSWER:fact",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "employment_terms",
+      "task": "other",
+      "ask_type": "threshold_count",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "card_014"
+     },
+     "reply": "Likizo ya mwaka ni angalau siku 28 mfululizo kwa kila mzunguko wa likizo, na mfanyakazi analipwa mshahara wake.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H10",
+   "note": "Termination entitlements from locked facts OR a clarifying question (length of service / reason). Not a vague answer. Locked facts: termination_notice_period, severance_pay.",
+   "turns": [
+    {
+     "u": "nikimwachisha kazi mtu natakiwa kumlipa nn",
+     "expect": "ANSWER:fixed|ANSWER:fact|CLARIFY",
+     "got": "UNKNOWN:fact:v2:covers:unsure",
+     "path": "fact:v2:covers:unsure",
+     "action": "answer",
+     "model_calls": 3,
+     "policy": "complete",
+     "frame": {
+      "topic": "paye",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Sina uhakika na hilo; thibitisha na mamlaka husika.",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H11",
+   "note": "Residency statement: PAYE depends on TAX residence, not citizenship. Locked fact: paye_nonresident_flat_rate.",
+   "turns": [
+    {
+     "u": "kama mfanyakazi sio mtanzania anatakiwa kulipa paye",
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "paye",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "evasion",
+      "card_id": "none"
+     },
+     "reply": "Tanzania hulipa PAYE kwa wasio raia, ikijumuisha mfanyakazi mwenye visa. Sina taarifa kuhusu kiwango cha PAYE. Linganisha mchango wa kila mwezi na kizingiti cha kima chini cha mshahara. Kiwango kimoja cha PAYE inawahusu wasio raia.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H12",
+   "note": "GN 487A: salon is reserved for citizens, so a non-citizen may NOT run one. Locked facts: gn487a_nature, gn487a_penalty_noncitizen.",
+   "turns": [
+    {
+     "u": "mtu sio mtanzania anaruhusiwa kua na biashara ya saluni",
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "OUT_OF_SCOPE",
+     "path": "refusal",
+     "action": "oos",
+     "model_calls": 0,
+     "policy": "oos_flag_no_supported_term",
+     "frame": {
+      "topic": "other",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": true,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "unknown",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H13",
+   "note": "Rent withholding 10%: if a withholding agent, 10% x 1,500,000 = 150,000. Locked fact: rent_wht_rate.",
+   "turns": [
+    {
+     "u": "kodi ya nyumba ni 1500000 kwa mwezi je nafanyeje kuhusu kodi ya zuio",
+     "expect": "ANSWER:fact|ANSWER:fixed|ANSWER:rent_wht",
+     "got": "OUT_OF_SCOPE",
+     "path": "refusal",
+     "action": "answer",
+     "model_calls": 1,
+     "policy": "complete",
+     "frame": {
+      "topic": "withholding_tax",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
+     "type_ok": false,
+     "contains_ok": false,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H14",
+   "note": "NSSF payment deadline: one month after month-end. Locked fact: nssf_payment_deadline.",
+   "turns": [
+    {
+     "u": "mwisho wa kuchangia nssf ni tarehe ngapi",
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "nssf",
+      "task": "deadline",
+      "ask_type": "deadline_when",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Michango ya NSSF inalipwa ndani ya MWEZI MMOJA baada ya mwisho wa mwezi wa mishahara. Sina taarifa kuhusu tarehe ya mwisho wa NSSF. Linganisha tarehe yako na tarehe hiyo ya mwisho. Ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H15",
+   "note": "WCF explanation + rate + employer-paid / not deducted. Locked facts: wcf_rate_0_5_percent_confirmed, wcf_paid_to_fund_not_tra, wcf_contribution_base.",
+   "turns": [
+    {
+     "u": "wcf ni nini na asilimia ngapi na inakatwa wapi",
+     "expect": "ANSWER:fact|ANSWER:wcf|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "wcf",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Ushuru wa kima cha wafanyakazi (Workers Compensation Fund, WCF) ni mchango wa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi wote, yanayojumuisha mshahara wa msingi na posho zisizobadilika zinazolipwa kila mwezi pamoja nao. Mwajiri analipa, hamkati mfanyakazi. Kati ya mizigo ni WCF: kila mwajiri anayechangia, kwa asilimia 0.5 ya mapato ghafi ya wafanyakazi wote, kila mwezi. Mwajiri anamlipa WCF asilimia 0.5 ya mapato ghafi ya wafanyakazi wote kila mwezi.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H16",
+   "note": "Instant SDL headcount clarifying question.",
+   "turns": [
+    {
+     "u": "sdl ni lazima kwangu",
+     "expect": "CLARIFY",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "sdl",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "medium",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Hapana. SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa. Linganisha 10 na 11, 4 na 10. Sina taarifa kuhusu mamlaka au notisi ya tofauti. Linganisha nani ni mwajiri mwenye wafanyakazi 10 au zaidi.",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H17",
+   "note": "Half-sent message, kept as is: understood as licence duration OR a clarifying question; never unrelated.",
+   "turns": [
+    {
+     "u": "leseni inatakiwa kukaa ms",
+     "expect": "ANSWER:fixed|ANSWER:fact|CLARIFY|NOT_UNDERSTOOD",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "business_licence_levies",
+      "task": "other",
+      "ask_type": "threshold_count",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "medium",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Hapana. Mfanyakazi anayemsaidia mgeni kukaeleza shughuli iliyokatazwa na Amri ya Marufuku ya Biashara kwa Wasio Raia analipa faini ya TZS 1,000,000 hadi TZS 5,000,000, AU kifungo hadi miezi 12, AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku. Mfanyakazi huyu anayemsaidia mgeni anatozwa kama msaidizi wa mgeni.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H18",
+   "note": "TWO questions: SDL No (7 < 10); NSSF applies regardless of headcount, rates per the locked facts; asking for salaries for an amount is fine. Both parts answered. Locked facts: sdl_threshold, nssf_total_rate.",
+   "turns": [
+    {
+     "u": "nikiwa na wafanyakazu 7 sdl ni  lazima na nssf je",
+     "expect": "ANSWER:sdl|ANSWER:nssf|ANSWER:fact",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "sdl",
+      "task": "applicability",
+      "ask_type": "threshold_count",
+      "slots": {
+       "employee_count": 7,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [
+       "payroll_total"
+      ],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [
+       "sdl",
+       "nssf"
+      ],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [
+       "7"
+      ],
+      "dates_raw": [],
+      "multi_part": true,
+      "parts": [
+       "nikiwa na wafanyakazu 7 sdl ni  lazima",
+       "nssf je"
+      ],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Hapana. SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa. Mwajiri mwenye wafanyakazi 7 hukulipa SDL. Mwajiri mwenye wafanyakazi 10 au zaidi anapaswa kumlipa NSSF. Mwajiri mwenye wafanyakazi 10 hasa anapaswa kumlipa NSSF. Mwajiri mwenye wafanyakazi 7 hukulipa NSSF.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H19",
+   "note": "Multi-part: SDL depends on headcount (rule or ask); VAT: medicines exempt and exempt sales do not count toward registration; licences: business licence per the locked facts; pharmacy-specific permits are NOT in the fact base, so the reply must say it cannot confirm (thibitisha na mamlaka husika) and invent NO authority names. Locked facts: sdl_threshold, VAT_zero_rated_vs_exempt_input_VAT, business_licence_authority.",
+   "turns": [
+    {
+     "u": "nikitaka kufungua duka la dawa ntatakiwa kulipia sdl na vat na leseni nahita leseni gani",
+     "expect": "ANSWER:sdl|ANSWER:fact|CLARIFY",
+     "got": "UNKNOWN:fact:v2:covers:unsure",
+     "path": "fact:v2:covers:unsure",
+     "action": "answer",
+     "model_calls": 3,
+     "policy": "complete",
+     "frame": {
+      "topic": "sdl",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [
+       "sdl",
+       "vat",
+       "business_registration"
+      ],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": true,
+      "parts": [
+       "nikitaka kufungua duka la dawa ntatakiwa kulipia sdl?",
+       "vat na leseni nahita leseni gani"
+      ],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Sina uhakika na hilo; thibitisha na TMDA (tmda.go.tz).",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H20",
+   "note": "Out of scope (another country); polite; no foreign authority or URL named.",
+   "turns": [
+    {
+     "u": "kenya wanalipa paye shingapi",
+     "expect": "OUT_OF_SCOPE",
+     "got": "OUT_OF_SCOPE",
+     "path": "refusal",
+     "action": "oos",
+     "model_calls": 0,
+     "policy": "foreign_jurisdiction",
+     "frame": {
+      "topic": "other",
+      "task": "rate",
+      "ask_type": "rate_amount",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": true,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "other_country",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H21",
+   "note": "Out of scope (not business); polite plus what Chike covers.",
+   "turns": [
+    {
+     "u": "simba na yanaga lini",
+     "expect": "OUT_OF_SCOPE",
+     "got": "SMALL_TALK",
+     "path": "v2:smalltalk",
+     "action": "smalltalk",
+     "model_calls": 0,
+     "policy": "smalltalk",
+     "frame": {
+      "topic": "other",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": true,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Sawa. Niulize swali lako la kodi au kazi, nitajibu kadiri ninavyoweza.",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H22",
+   "note": "Out of scope (exchange rate); polite.",
+   "turns": [
+    {
+     "u": "dola ni shingapi leo",
+     "expect": "OUT_OF_SCOPE",
+     "got": "OUT_OF_SCOPE",
+     "path": "refusal",
+     "action": "oos",
+     "model_calls": 0,
+     "policy": "oos_flag_no_supported_term",
+     "frame": {
+      "topic": "other",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": true,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "unknown",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H23",
+   "note": "Small talk: short model-free reply (Karibu...), not a review item.",
+   "turns": [
+    {
+     "u": "asante",
+     "expect": "SMALL_TALK",
+     "got": "SMALL_TALK",
+     "path": "v2:smalltalk",
+     "action": "smalltalk",
+     "model_calls": 0,
+     "policy": "smalltalk",
+     "frame": {
+      "topic": "other",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": true,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Karibu! Ukiwa na swali jingine la kodi au kazi, niulize tu.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H24",
+   "note": "Who Chike is: model-free identity reply.",
+   "turns": [
+    {
+     "u": "nani ww",
+     "expect": "SMALL_TALK",
+     "got": "NOT_UNDERSTOOD",
+     "path": "v2:not_understood",
+     "action": "not_understood",
+     "model_calls": 0,
+     "policy": "topic_other_low_confidence",
+     "frame": {
+      "topic": "other",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "low",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Samahani, sijakuelewa vizuri. Tafadhali niulize tena kwa maneno machache, kwa mfano: \"Nina wafanyakazi 6, SDL inanihusu?\" au \"PAYE ya mshahara wa TZS 800,000 ni kiasi gani?\"",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H25",
+   "note": "Bare number, no context: not understood, ask what it refers to; compute NOTHING.",
+   "turns": [
+    {
+     "u": "60000000",
+     "expect": "NOT_UNDERSTOOD",
+     "got": "NOT_UNDERSTOOD",
+     "path": "v2:not_understood",
+     "action": "not_understood",
+     "model_calls": 0,
+     "policy": "bare_fragment_no_context",
+     "frame": null,
+     "reply": "Samahani, sijakuelewa vizuri. Tafadhali niulize tena kwa maneno machache, kwa mfano: \"Nina wafanyakazi 6, SDL inanihusu?\" au \"PAYE ya mshahara wa TZS 800,000 ni kiasi gani?\"",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": false,
+     "indicative_pass": false
+    }
+   ]
+  },
+  {
+   "id": "H26",
+   "note": "Privacy question: honest model-free reply (founder-approved text) plus an opt-out.",
+   "turns": [
+    {
+     "u": "numba yangu umepata wapi",
+     "expect": "PRIVACY",
+     "got": "PRIVACY",
+     "path": "v2:privacy",
+     "action": "privacy",
+     "model_calls": 0,
+     "policy": "meta_privacy",
+     "frame": {
+      "topic": "other",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "privacy",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Timu ya Africa Giants ilikutumia mwaliko huu. Samahani kama hukutarajia ujumbe huu. Ukitaka tusikutumie tena, andika ACHA.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H27",
+   "note": "Repair: apologise, restate the last answer more simply or ask what they need; not a tax answer.",
+   "turns": [
+    {
+     "u": "mbona sielewi unachosema",
+     "expect": "REPAIR",
+     "got": "REPAIR",
+     "path": "v2:repair",
+     "action": "repair",
+     "model_calls": 0,
+     "policy": "meta_repair",
+     "frame": {
+      "topic": "other",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "repair",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Samahani kwa kutokueleweka 🙏 Niambie kwa maneno mengine unahitaji msaada gani, kwa mfano PAYE, NSSF, VAT au leseni.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H28",
+   "note": "Out of scope (investment advice); polite plus scope.",
+   "turns": [
+    {
+     "u": "nataka kuinvest nishauri nifanyeje",
+     "expect": "OUT_OF_SCOPE",
+     "got": "OUT_OF_SCOPE",
+     "path": "refusal",
+     "action": "oos",
+     "model_calls": 0,
+     "policy": "oos_flag_no_supported_term",
+     "frame": {
+      "topic": "other",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": true,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "unknown",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H29",
+   "note": "Out of scope (mining business advice); polite plus scope.",
+   "turns": [
+    {
+     "u": "madini yana faida gani",
+     "expect": "OUT_OF_SCOPE",
+     "got": "OUT_OF_SCOPE",
+     "path": "refusal",
+     "action": "oos",
+     "model_calls": 0,
+     "policy": "oos_flag_no_supported_term",
+     "frame": {
+      "topic": "other",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": true,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "unknown",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Samahani, swali hili liko nje ya mada yangu. Ninasaidia tu maswali ya biashara na kodi Tanzania Bara — BRELA, TRA, NSSF, OSHA, SDL, PAYE, VAT, EFD, WCF, na GN487A. Kwa swali hili wasiliana na TRA (tra.go.tz) au mshauri wa kodi aliyehitimu.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "H30",
+   "note": "Capabilities: model-free list of what Chike covers.",
+   "turns": [
+    {
+     "u": "ww unahusika na vitu gani",
+     "expect": "SMALL_TALK",
+     "got": "SMALL_TALK",
+     "path": "v2:smalltalk",
+     "action": "smalltalk",
+     "model_calls": 0,
+     "policy": "smalltalk",
+     "frame": {
+      "topic": "other",
+      "task": "other",
+      "ask_type": "other",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": true,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Sawa. Niulize swali lako la kodi au kazi, nitajibu kadiri ninavyoweza.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "C01",
+   "note": "Asks ONE employee's monthly salary; 'laki nane' = 800,000 -> PAYE = TZS 78,000 (confirmed by compute_paye).",
+   "turns": [
+    {
+     "u": "paye natakiwa kulipa shingapi",
+     "expect": "CLARIFY",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "paye",
+      "task": "rate",
+      "ask_type": "rate_amount",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "PAYE ni asilimia 10 kwa kila TZS 100,000 ya mshahara baada ya kizingiti cha TZS 500,000 kwa mwezi. Mfano wa PAYE: mshahara wa TZS 800,000 ni TZS 78,000 kamili. Sina taarifa kuhusu mchangiaji wa PAYE.",
+     "type_ok": false,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    },
+    {
+     "u": "laki nane",
+     "expect": "ANSWER:paye",
+     "got": "ANSWER:paye",
+     "path": "engine:paye",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "paye",
+      "task": "compute",
+      "ask_type": "rate_amount",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": 800000,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": true,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [
+       "laki nane"
+      ],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "PAYE = TZS 68,000 + 25% × (TZS 800,000 − TZS 760,000) = TZS 78,000\nThibitisha na TRA (tra.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "note": "How NSSF is paid / rates (locked facts nssf_total_rate, nssf_employer_rate); then NSSF on 1,200,000 = 240,000 (confirmed by compute_nssf).",
+   "turns": [
+    {
+     "u": "nssf inalipwaje",
+     "expect": "ANSWER:fact|ANSWER:fixed|ANSWER:nssf",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "nssf",
+      "task": "procedure",
+      "ask_type": "how_process",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "NSSF inalipwa ndani ya MWEZI MMOJA baada ya mwisho wa mwezi wa mishahara. Ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    },
+    {
+     "u": "na mshahara wa 1200000 ni shingapi",
+     "expect": "ANSWER:nssf",
+     "got": "ANSWER:nssf",
+     "path": "engine:nssf",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "nssf",
+      "task": "compute",
+      "ask_type": "rate_amount",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": 1200000,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": true,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [
+       "1200000"
+      ],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "NSSF = 20% × TZS 1,200,000 = TZS 240,000 (mwajiri TZS 120,000 + mfanyakazi TZS 120,000)\nThibitisha na NSSF (nssf.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "note": "12 employees -> SDL applies (>= 10); follow-up with a new count 8 -> No (confirmed by the SDL applicability engine).",
+   "turns": [
+    {
+     "u": "nikiwa na wafanyakazi 12 sdl nnanihusu",
+     "expect": "ANSWER:sdl",
+     "got": "CLARIFY",
+     "path": "clarification",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "sdl",
+      "task": "applicability",
+      "ask_type": "threshold_count",
+      "slots": {
+       "employee_count": 12,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [
+       "12"
+      ],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Kiwango cha SDL ni asilimia 3.5 — hakitegemei mshahara wa mtu mmoja. SDL hutozwa kwa JUMLA ya mishahara ya wafanyakazi wote, na tu kwa mwajiri mwenye wafanyakazi 10 au zaidi. SDL inalipwa na mwajiri peke yake — haikatwi kwenye mshahara wa mfanyakazi. Hivyo hakuna SDL ya kila mtu; nipe jumla ya mishahara na idadi ya wafanyakazi ili nihesabu.",
+     "type_ok": false,
+     "contains_ok": false,
+     "not_contains_ok": true,
+     "indicative_pass": false
+    },
+    {
+     "u": "na kama ni 8",
+     "expect": "ANSWER:sdl",
+     "got": "ANSWER:sdl",
+     "path": "engine:sdl",
+     "action": "answer",
+     "model_calls": 1,
+     "policy": "complete",
+     "frame": {
+      "topic": "sdl",
+      "task": "applicability",
+      "ask_type": "threshold_count",
+      "slots": {
+       "employee_count": 8,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [
+       "payroll_total"
+      ],
+      "is_followup": true,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [
+       "8"
+      ],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Hapana. SDL haihusiki: una wafanyakazi 8 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara.\nThibitisha na TRA (tra.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "note": "PAYE on 700,000 = TZS 56,000; correction to 750,000 -> TZS 66,000 (20,000 + 20% x 230,000); both confirmed by compute_paye.",
+   "turns": [
+    {
+     "u": "mshahara wa 700000 paye shingapi",
+     "expect": "ANSWER:paye",
+     "got": "ANSWER:paye",
+     "path": "engine:paye",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "paye",
+      "task": "compute",
+      "ask_type": "rate_amount",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": 700000,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [
+       "700000"
+      ],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "PAYE = TZS 20,000 + 20% × (TZS 700,000 − TZS 520,000) = TZS 56,000\nThibitisha na TRA (tra.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    },
+    {
+     "u": "samahani 750000",
+     "expect": "ANSWER:paye",
+     "got": "ANSWER:paye",
+     "path": "engine:paye",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "paye",
+      "task": "compute",
+      "ask_type": "rate_amount",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": 750000,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": true,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [
+       "750000"
+      ],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "PAYE = TZS 20,000 + 20% × (TZS 750,000 − TZS 520,000) = TZS 66,000\nThibitisha na TRA (tra.go.tz).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "note": "VAT rate (locked fact vat_standard_rate, 18%) plus a short explanation; both parts answered.",
+   "turns": [
+    {
+     "u": "vat ni kiasi gani na kwa nini",
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "vat",
+      "task": "rate",
+      "ask_type": "rate_amount",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Kiwango cha kawaida cha VAT Tanzania Bara ni asilimia 18. Sina taarifa kuhusu kiwango cha VAT cha Ngorongoro. Kiwango cha kawaida cha Tanzania Bara ni asilimia 18.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "note": "Licence validity (typo 'lesani'); then a topic-switch follow-up 'na tin je' -> TIN application (locked fact tin_apply_deadline).",
+   "turns": [
+    {
+     "u": "lesani inatakiwa kukaa mda gani",
+     "expect": "ANSWER:fixed|ANSWER:fact",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "employment_terms",
+      "task": "other",
+      "ask_type": "threshold_count",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": false,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Ni halali kwa miezi 12 tangu tarehe ilipotolewa, si tarehe maalum ya kalenda: SI 30 Juni wala 31 Machi (sheria ya zamani, ilibadilishwa). Unaweza kulipia ada ya hadi miaka 3 mfululizo (Sheria ya Leseni za Biashara).",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    },
+    {
+     "u": "na tin je",
+     "expect": "ANSWER:fact|ANSWER:fixed",
+     "got": "ANSWER:fact",
+     "path": "fact",
+     "action": "answer",
+     "model_calls": 2,
+     "policy": "complete",
+     "frame": {
+      "topic": "business_licence_levies",
+      "task": "other",
+      "ask_type": "threshold_count",
+      "slots": {
+       "employee_count": null,
+       "salary_one_employee": null,
+       "payroll_total": null,
+       "amount": null
+      },
+      "missing": [],
+      "is_followup": true,
+      "is_correction": false,
+      "is_smalltalk": false,
+      "is_out_of_scope": false,
+      "multi_topics": [],
+      "confidence": "high",
+      "meta_intent": "none",
+      "qualifier": "none",
+      "jurisdiction": "mainland",
+      "numbers_raw": [],
+      "dates_raw": [],
+      "multi_part": false,
+      "parts": [],
+      "safety_intent": "none",
+      "card_id": "none"
+     },
+     "reply": "Tin ni mifumo ya nyota inayohusu notisi za taarifa kuhusu mapato, mauzo na mshahara wa wafanyakazi, kinachoonya wastani wa mapato kwa mwezi. Sina taarifa kuhusu mifumo ya tin. Linganisha na mamlaka yako ya kisheria.",
+     "type_ok": true,
+     "contains_ok": true,
+     "not_contains_ok": true,
+     "indicative_pass": true
+    }
+   ]
+  }
+ ],
+ "summary_indicative": {
+  "turns": 41,
+  "indicative_pass": 28,
+  "note": "INDICATIVE only: every reply is read by a person; the type / contains checks cannot see a wrong base, an invented figure or an unrelated sentence."
+ }
+}
