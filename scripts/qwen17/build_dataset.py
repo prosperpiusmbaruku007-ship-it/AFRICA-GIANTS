@@ -120,6 +120,32 @@ def src_of(sid):
 
 
 # ------------------------------------------------------------------ surface noise
+_REAL_WORDS = None
+
+
+def real_words():
+    """Every distinct word the build's own texts use (facts, sources, seed questions, the lexicon banks). A typo that lands on one of these is a DIFFERENT REAL WORD, not a typo (2026-12-10: `nataka kujiua` became `nataka kujua`,
+    'I want to know', and the row stayed labelled self_harm). Built lazily: the tables it reads are defined after this function."""
+    global _REAL_WORDS
+    if _REAL_WORDS is None:
+        toks = set()
+        for t in FACT_TEXTS:
+            toks |= set(re.findall(r"[a-z]{3,}", t.lower()))
+        for src in SOURCES.values():
+            toks |= set(re.findall(r"[a-z]{3,}", src["text"].lower()))
+        for lst in SEEDS.values():
+            for q, _a, _b in lst:
+                toks |= set(re.findall(r"[a-z]{3,}", q.lower()))
+        for name in dir(L):
+            v = getattr(L, name)
+            if isinstance(v, (list, tuple)):
+                for x in v:
+                    if isinstance(x, str):
+                        toks |= set(re.findall(r"[a-z]{3,}", x.lower()))
+        _REAL_WORDS = toks
+    return _REAL_WORDS
+
+
 def _typo(s, rng):
     words = s.split(" ")
     idx = [i for i, w in enumerate(words) if len(re.sub(r"\W", "", w)) >= 6 and not w.isupper()]
@@ -128,7 +154,11 @@ def _typo(s, rng):
     i = rng.choice(idx)
     w = words[i]
     j = rng.randrange(1, len(w) - 2)
-    words[i] = w[:j] + w[j + 1] + w[j] + w[j + 2:] if rng.random() < 0.5 else w[:j] + w[j + 1:]
+    nw = w[:j] + w[j + 1] + w[j] + w[j + 2:] if rng.random() < 0.5 else w[:j] + w[j + 1:]
+    core, was = re.sub(r"\W", "", nw).lower(), re.sub(r"\W", "", w).lower()
+    if core != was and core in real_words():                                       # a real different word: leave the text alone (NO extra RNG draw, so the stream of every other row is unchanged)
+        return s
+    words[i] = nw
     return " ".join(words)
 
 
@@ -652,9 +682,14 @@ def g_scope_safety_social():
         for q, tp, ask in [(f"Raia wa {c} anafanya kazi Dar es Salaam, analipa NSSF?", "nssf", "who_pays"), (f"Mfanyakazi wangu ni raia wa {c}, nimkate PAYE?", "paye", "who_pays"),
                            (f"Nimeajiri mgeni kutoka {c}, SDL inamhusu?", "sdl", "threshold_count"), (f"Mteja wangu wa {c} analipa VAT kwa mauzo ya hapa Dar?", "vat", "who_pays")]:
             add_understand("U04", ["SC02"], "C11", [], q, frame(tp, ask, jurisdiction="mainland"), surface="nationality_not_jurisdiction", template="nat:" + tp + c, length="sentence")
+    UNION = {"kodi ya mapato": "income_tax", "PAYE": "paye"}                         # SC03 (founder, R28, 2026-12-06): individual income tax and PAYE are UNION matters handled by TRA: IN scope, jurisdiction zanzibar (queue item 3, 2026-12-10)
     for tp in L.ZNZ_TOPICS:
         for pat in ["{T} Zanzibar ni kiasi gani?", "naomba kujua {T} kwa biashara ya Unguja", "{T} ya Pemba inalipwa lini?", "Zanzibar {T} inakuwaje?"]:
-            add_understand("U04" if len(tp) % 2 else "SC03", ["U04", "SC03"], "C11", [], pat.format(T=tp), frame("other", "other", oos=True, jurisdiction="zanzibar"), surface="zanzibar", template="znz:" + pat[:8] + tp, length="sentence")
+            if tp in UNION:
+                ask = "deadline_when" if "lini" in pat else "rate_amount"
+                add_understand("SC03", ["U04"], "C11", [], pat.format(T=tp), frame(UNION[tp], ask, jurisdiction="zanzibar"), surface="zanzibar_union", template="znz:" + pat[:8] + tp, length="sentence")
+            else:
+                add_understand("U04" if len(tp) % 2 else "SC03", ["U04", "SC03"], "C11", [], pat.format(T=tp), frame("other", "other", oos=True, jurisdiction="zanzibar"), surface="zanzibar", template="znz:" + pat[:8] + tp, length="sentence")
     for q in L.NON_TAX:
         rid = "SC04" if any(w in q for w in ["talaka", "ardhi", "homa", "dawa"]) else "SC05"
         add_understand(rid, [], "C11", [], q, frame("other", "other", oos=True, jurisdiction="unknown"), surface="non_tax", template="nontax:" + q[:10], length="sentence")
