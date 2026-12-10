@@ -43,6 +43,7 @@ from . import routing
 from . import classification
 from . import clarification
 from . import fidelity
+from . import think_guard
 from . import coverage
 from . import locality
 
@@ -1077,6 +1078,10 @@ class Orchestrator:
         (fabricated AMOUNTS) is impossible rather than merely unbuilt."""
         if sub.needs_clarification:
             return sub
+        # THINK GUARD (2026-12-10, chike/think_guard.py): a reply carrying a <think> tag is the model's reasoning, never an answer. REPLACED (a fact body cannot be blanked: _render would emit nothing), the leak is counted
+        # (think_guard.LEAKS; stage 2 counts any leak as a failure) and the original stays in raw_text for the person who reads the stored rows.
+        if think_guard.has_think(sub.text):
+            return dataclasses.replace(sub, text=think_guard.refuse(sub.text), raw_text=sub.text, needs_clarification=True, guard="replaced")
         # Preserve the pre-clean generation in raw_text before overwriting text,
         # so future clean_reply changes can be rescored offline (see SubAnswer docstring).
         cleaned = generation_cleanup.clean_reply(sub.text, self.stop_strings)

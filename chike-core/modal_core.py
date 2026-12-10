@@ -163,6 +163,8 @@ class _Core:
         out = self.llm.chat(messages, sp, use_tqdm=False, lora_request=self.lora, chat_template_kwargs={"enable_thinking": False})[0]
         dt = time.time() - t0
         o = out.outputs[0]
+        if "<think" in (o.text or "").lower():                                   # THINK GUARD (chike/think_guard.py): thinking is off and the output is guided JSON, so this cannot happen; if it ever does the call FAILS (the client falls back) rather than returning reasoning
+            raise ValueError("think_leak: the reply carries a <think> tag")
         return {"text": o.text, "finish": o.finish_reason, "latency_s": round(dt, 3),
                 "usage": {"prompt": len(out.prompt_token_ids), "completion": len(o.token_ids)}, "model": self.serving["model"],
                 "build": os.environ.get("CHIKE_BUILD"),

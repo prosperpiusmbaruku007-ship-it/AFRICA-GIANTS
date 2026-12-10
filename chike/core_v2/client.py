@@ -45,6 +45,10 @@ class ModalCore:
         self.last_build = out.get("build") if isinstance(out, dict) else None
         self.last_adapter = out.get("adapter") if isinstance(out, dict) else None
         check_adapter_dependency(self.last_adapter)
+        from chike import think_guard
+        if think_guard.has_think(out["text"]):                                   # a reasoning leak is a model failure: the pipeline falls back (never silence, never the leak)
+            think_guard.refuse(out["text"])
+            raise RuntimeError("think_leak: the core reply carries a <think> tag")
         return out["text"]
 
     def understand(self, messages, schema):

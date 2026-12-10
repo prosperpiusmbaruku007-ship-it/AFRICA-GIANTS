@@ -191,7 +191,7 @@ class _StubTokenizer:
         self.raises = raises
         self.seen = None
 
-    def apply_chat_template(self, messages, tokenize=False, add_generation_prompt=True):
+    def apply_chat_template(self, messages, tokenize=False, add_generation_prompt=True, **kwargs):
         if self.raises:
             raise RuntimeError("no chat template")
         self.seen = messages

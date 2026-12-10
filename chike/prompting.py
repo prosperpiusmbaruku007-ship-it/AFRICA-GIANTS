@@ -148,7 +148,8 @@ def build_chat_prompt(
     ]
     if tokenizer is not None:
         return tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True
+            messages, tokenize=False, add_generation_prompt=True,
+            enable_thinking=False,    # Qwen3's template defaults to thinking ON and the adapter was trained OFF (the stage-1 `<think>` leak, chike/think_guard.py); a template that does not use the variable ignores it, so Llama-style prompts are byte-identical
         )
     # Test-only fallback (no tokenizer): trained naive-concat shape, never header tokens.
     return f"{enriched}\n\n{user_msg}"

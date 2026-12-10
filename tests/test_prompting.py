@@ -17,10 +17,10 @@ class _RecordingTokenizer:
     def __init__(self):
         self.calls = []
 
-    def apply_chat_template(self, messages, tokenize=False, add_generation_prompt=False):
+    def apply_chat_template(self, messages, tokenize=False, add_generation_prompt=False, **kwargs):
         self.calls.append(
             {"messages": messages, "tokenize": tokenize,
-             "add_generation_prompt": add_generation_prompt}
+             "add_generation_prompt": add_generation_prompt, "kwargs": kwargs}
         )
         return "<<TEMPLATED>>" + messages[-1]["content"]
 
@@ -51,6 +51,7 @@ def test_chat_prompt_delegates_to_tokenizer_chat_template():
     call = tok.calls[0]
     assert call["add_generation_prompt"] is True
     assert call["tokenize"] is False
+    assert call["kwargs"] == {"enable_thinking": False}      # Qwen3's template defaults to thinking ON (the stage-1 <think> leak); a Llama template ignores the variable
     sys_msg, user_msg = call["messages"]
     assert sys_msg["role"] == "system" and user_msg["role"] == "user"
     assert user_msg["content"] == "SDL ni ngapi?"

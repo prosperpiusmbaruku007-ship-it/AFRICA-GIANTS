@@ -127,6 +127,7 @@ def build_prompt(message: str, facts: Sequence[str], system_prompt: str, tokeniz
     try:
         return tokenizer.apply_chat_template(
             messages, tokenize=False, add_generation_prompt=True,
+            enable_thinking=False,   # ignored by a template that does not use it (byte-identical for Llama); keeps a Qwen3 tokenizer from opening a <think> block
         )
     except Exception:                                            # noqa: BLE001
         return (
