@@ -24,7 +24,7 @@ def _cells():
 
 def test_registry_points_at_real_harnesses_and_baselines():
     assert SU.check_registry() == []
-    assert {"valid_split", "holdout_v1", "holdout_v2", "conversation_v2", "gate400_answers"} <= {s["id"] for s in SU.SUITES}
+    assert {"valid_split", "holdout_v1", "holdout_v2", "conversation_v2", "gate400_a", "gate400_b"} <= {s["id"] for s in SU.SUITES}
     assert all(s["sealed"] or s["id"] == "valid_split" for s in SU.SUITES)
     assert "{label}" not in " ".join(SU.argv_for(SU.SUITES[1], "x"))
 

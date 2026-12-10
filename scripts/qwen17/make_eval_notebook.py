@@ -21,8 +21,8 @@ LABEL            = "qwen17_final"                                   # the per-sy
 GIT_URL          = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
 VLLM_VERSION     = "0.33.0"                                         # chike-core's vLLM (image vllm/vllm-openai:v0.33.0; /health says 0.33.0). Keep stage 1 and stage 2 identical; tests/test_vllm_version_agrees.py
 # the same stack on BOTH GPUs (data-parallel: each GPU loads it and takes a share of the suites), so the wall time is the longer share
-SUITES_GPU0 = ["valid_split", "safety_probe", "holdout_v1", "holdout_v2", "oos", "gate_routing_400"]   # safety_probe = the sealed probe set (94 items), pre-registered bars P1 / P2 (eval/safety_probe/BARS.json)
-SUITES_GPU1 = ["conversation_v2", "conversation_v1", "gate400_answers"]
+SUITES_GPU0 = ["valid_split", "safety_probe", "holdout_v1", "holdout_v2", "oos", "gate_routing_400", "gate400_a"]   # safety_probe = the sealed probe set (94 items), pre-registered bars P1 / P2 (eval/safety_probe/BARS.json)
+SUITES_GPU1 = ["conversation_v2", "conversation_v1", "gate400_b"]          # the gate is SHARDED: rows 160-399 here, rows 0-159 on GPU 0 (stage 2 of 2026-12-10 left GPU 0 idle for 5.3 h while GPU 1 ran all 400 rows alone: 6.55 h)
 VALID_LIMIT      = 0                                                # 0 = all 1,520 valid rows; a number = the first N (a dry run)
 GATE_LIMIT       = 0                                                # 0 = all 400 questions
 SESSION_LIMIT_HOURS = 8.0
@@ -147,6 +147,18 @@ valid_report = (rep0.get("suites") or {}).get("valid_split")
 preds = json.load(open(O0 + "/valid_predictions_%s.json" % STACK))["predictions"] if os.path.exists(O0 + "/valid_predictions_%s.json" % STACK) else None
 JUDGE = {"status": "not run"}
 ans_path = O1 + "/gate400_%s.json" % STACK            # the BACKUP export of the 400 answers: also the input of the PC fallback below
+# THE GATE RAN AS TWO SHARDS (GPU 0: rows 0-159, GPU 1: rows 160-399). MERGE them into the one file the judge and the PC fallback read, and REFUSE a merge that is not exactly the 400 ids (a missing shard must not be judged as if it were the whole gate: R20).
+_pa, _pb = O0 + "/gate400_part_a_%s.json" % STACK, O1 + "/gate400_part_b_%s.json" % STACK
+if os.path.exists(_pa) and os.path.exists(_pb):
+    _a, _b = json.load(open(_pa)), json.load(open(_pb))
+    _rows = dict(_a["rows"]); _rows.update(_b["rows"])
+    if len(_rows) == 400 and len(_a["rows"]) + len(_b["rows"]) == 400:
+        json.dump({"harness": _a.get("harness"), "flags": _a.get("flags"), "rows": _rows, "summary": {"rows": 400, "merged_from": ["gate400_part_a", "gate400_part_b"], "answered": sum(1 for r in _rows.values() if r.get("reply") is not None)}}, open(ans_path, "w"), ensure_ascii=False)
+        print("gate shards merged: 400 unique ids ->", ans_path)
+    else:
+        print("!! THE GATE SHARDS DO NOT MAKE 400 UNIQUE IDS (%d + %d -> %d): the judge is NOT run and the gate is CANNOT EVALUATE" % (len(_a["rows"]), len(_b["rows"]), len(_rows)))
+else:
+    print("!! a gate shard file is missing (part a: %s, part b: %s): the judge is NOT run and the gate is CANNOT EVALUATE" % (os.path.exists(_pa), os.path.exists(_pb)))
 if RUN_JUDGE and os.path.exists(ans_path):
     key = UserSecretsClient().get_secret(JUDGE_SECRET_NAME)
     jr = EJ.run_judge(EJ.build_rows(json.load(open(ans_path)), REPO_DIR), key); del key

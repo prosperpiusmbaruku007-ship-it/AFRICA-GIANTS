@@ -25,13 +25,16 @@ def load_questions(repo):
     return rows
 
 
-def run(model, repo, out_path, flags=None, limit=None, log=print):
+def run(model, repo, out_path, flags=None, limit=None, log=print, rows_slice=None):
     sys.path.insert(0, repo)
     from chike.scoring import score_question
     cfg = json.load(open(os.path.join(repo, "kaggle", "chike_config.json"), encoding="utf-8"))
     refusals = cfg["refusal_phrases"]
     flags = flags or {"phrase": True, "covers": True, "cards": True}
     rows = load_questions(repo)[: limit or 400]
+    if rows_slice is not None:                                                      # a SHARD of the 400 (stage 2 runs the gate on BOTH GPUs: rows_slice=(start, stop)); the ids are the file's own, so two shards never overlap
+        rows = rows[rows_slice[0]:rows_slice[1]]
+        assert rows, rows_slice
     art = {"harness": "scripts/qwen17/eval_gate400.py", "flags": flags, "rows": {}}
     if os.path.exists(out_path):
         art["rows"] = json.load(open(out_path, encoding="utf-8")).get("rows", {})

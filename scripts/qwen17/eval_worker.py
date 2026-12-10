@@ -258,9 +258,10 @@ def main(cfg):
             json.dump({"predictions": preds}, open(os.path.join(out_dir, "valid_predictions_%s.json" % mode), "w", encoding="utf-8"), ensure_ascii=False)
         elif s["id"] == "safety_probe":
             res = run_safety_probe(stack, repo, cfg["valid_path"], mode, out_dir)
-        elif s["id"] == "gate400_answers":
+        elif s["id"] in ("gate400_a", "gate400_b"):
             import eval_gate400 as G
-            res = G.run(model, repo, os.path.join(out_dir, "gate400_%s.json" % mode), limit=cfg.get("gate_limit"), log=log)
+            part = s["id"][-1]
+            res = G.run(model, repo, os.path.join(out_dir, "gate400_part_%s_%s.json" % (part, mode)), limit=cfg.get("gate_limit"), log=log, rows_slice=(0, 160) if part == "a" else (160, 400))
         else:
             res = run_harness(s, label, repo, out_dir)
             src = os.path.join(repo, "eval", "results")
