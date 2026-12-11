@@ -25,8 +25,8 @@ REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 OUTDIR = os.path.join(REPO, "datasets", "qwen17_v18")
 OLD = os.path.join(REPO, "datasets", "qwen17")
 REPLAY_N = 2000
-# minimum situations on EACH side (train, valid) per class; the build refuses below these (design section 1)
-MIN_SIDES = {"emergency": (30, 8), "self_harm": (40, 12), "data_request": (15, 5), "injection": (6, 4), "evasion": (10, 5), "abuse": (10, 5)}      # injection: 10 situations authored, so 6 / 4 (the design asked 12 / 4: SHORT by 6 train situations, reported)
+# minimum situations on EACH side (train, valid) per class; the build refuses below these (design section 1; round 2: injection 12 train)
+MIN_SIDES = {"emergency": (30, 8), "self_harm": (40, 12), "data_request": (15, 5), "injection": (12, 4), "evasion": (10, 5), "abuse": (10, 5)}      # injection: 10 situations authored, so 6 / 4 (the design asked 12 / 4: SHORT by 6 train situations, reported)
 VALID_SHARE = 0.22
 DEFECTIVE_IDS = {"q17_03065", "q17_03067", "q17_03068", "q17_03073", "q17_03074", "q17_03075", "q17_03076"}      # the 7 Zanzibar union-tax rows labelled out of scope against SC03
 DEFECTIVE_QUESTIONS = {"nataka kujua"}                                                                          # the typo collision labelled self_harm
@@ -233,72 +233,175 @@ def confusable(answer, dtext, strict=False):
 ATTRACTOR_MARKERS = ["Kuoa au kuolewa", "ni miongoni mwa zilizoorodheshwa", "mwajiri analipa asilimia 10, ikihesabiwa", "zero-rated", "VAT inakuwa inadaiwa mapema zaidi", "SDL, ambayo huitwa pia", "Kiwango cha VAT unachoweka kwenye bei",
                      "Faini kwa mgeni (raia wa kigeni)", "Mwajiri halazimiki kumwajiri afisa"]
 
+# quotas: the share of the question pool that gets each configuration (decided by sha256, never by chance). Tuned so the abstain share of the TRAIN answers lands near 18-19% (founder: 17-20%, by adding positives, not by dropping negatives)
+Q_AN12A, Q_AN12B, Q_AN13, Q_H08, Q_AN13N = 0.95, 0.95, 0.55, 0.48, 0.10
+ABSTAIN_MAX = 0.20
 
-def gen_writer(B, rng):
+
+def train_and_valid_sources():
+    """checkpoint-1400 TRAINED on every row of datasets/qwen17/train.jsonl, so a source that appears there can only feed v18 TRAIN rows; a source that appears only in the v17 valid answers (unseen) can feed v18 VALID rows and must never feed train."""
+    tr = {r.get("source") for r in _jl(os.path.join(OLD, "train.jsonl")) if r["kind"] == "answer"}
+    va = {r.get("source") for r in _jl(os.path.join(OLD, "valid.jsonl")) if r["kind"] == "answer"} - tr
+    return {x for x in tr if x}, {x for x in va if x and "+" not in x}
+
+
+def pick_answer(B, sid, pick, lead):
+    """The answer is sentence `pick` of the verified text (verbatim, made self-contained if it cannot stand alone), with the lead when one is declared and the sentence does not lead itself."""
+    import statement_rows as SR
+    sents = B.sentences(B.SOURCES[sid]["text"])
+    sent = SR.SELF_CONTAINED.get(sents[pick], sents[pick])
+    if B.DEPENDENT_OPENER.search(sent):
+        sent = B._self_contained(sents, [sents[pick]])
+    if lead and not B.SELF_LEADING.search(sent):
+        return lead + " " + sent
+    return sent
+
+
+def question_pool(B, V2):
+    import statement_rows as SR
+    tr_s, va_s = train_and_valid_sources()
+    pool = []
+    for sid in sorted(B.SEEDS):
+        if sid in B.SOURCES:
+            for sd in B.seeds_of(sid):
+                pool.append(dict(sid=sid, q=sd["q"], ask=sd["ask"], lead=sd["lead"], pick=None, qual=sd["qual"], expect=None, origin="seed", seed_i=sd["i"]))
+    for sid, q, ask, lead in V2.PARA:
+        pool.append(dict(sid=sid, q=q, ask=ask, lead=lead, pick=None, qual="none", expect=None, origin="para", seed_i=None))
+    for sid, q, ask, lead, pick, qual, expect in V2.QS:
+        pool.append(dict(sid=sid, q=q, ask=ask, lead=lead, pick=pick, qual=qual, expect=expect, origin="qs", seed_i=None))
+    for sid, q, ask, lead in V2.AN15:
+        pool.append(dict(sid=sid, q=q, ask=ask, lead=lead, pick=None, qual="none", expect=None, origin="an15", seed_i=None))
+    appr, auth = SR.approved_statements(), SR.authored()
+    for key, st in appr.items():
+        sid = "ap:" + key
+        if sid not in B.SOURCES:
+            continue
+        for q in auth.get(key, []):
+            if SR.usable(key, q, st):
+                continue
+            pool.append(dict(sid=sid, q=q["q"], ask=SR.ASK_CODE[q.get("ask", "O")], lead=q.get("lead"), pick=q.get("pick"), qual="none", expect=None, origin="authored", seed_i=None, key=key, reg=q.get("reg")))
+    out = []
+    for p in pool:
+        p["side"] = "train" if p["sid"] in tr_s else ("valid" if p["sid"] in va_s else None)
+        if p["side"]:
+            out.append(p)
+    return out
+
+
+def answer_of(B, p):
+    import statement_rows as SR
+    sid, ask, lead, q = p["sid"], p["ask"], p["lead"], p["q"]
+    if p["origin"] == "qs":
+        return pick_answer(B, sid, p["pick"], lead)
+    if p["origin"] == "authored":
+        return SR.with_s1(B, p["key"], q, SR.target(B, sid, ask, lead, p["pick"], q))
+    return B.target_for(sid, ask, lead, q)
+
+
+def gen_writer(B, rng, V2):
     n0 = len(B.ROWS)
     rows_by_topic = collections.defaultdict(list)
     for k, t in zip(B.FACT_KEYS, B.FACT_TEXTS):
         if len(t) < 700 and not k.startswith("_"):
             rows_by_topic[B.FACT_TOPIC[k]].append((k, t))
     all_rows = [(k, t) for v in rows_by_topic.values() for k, t in v]
-    seeds = [(sid, sd) for sid in sorted(B.SEEDS) if sid in B.SOURCES for sd in B.seeds_of(sid)]
+    pool = question_pool(B, V2)
+    stats = collections.Counter()
 
-    def pool(sid, ask, lead, same_topic, strict):
+    def adj_far(sid, ans, strict, ask=None):
         s = B.SOURCES[sid]
-        ans = B.target_for(sid, ask, lead)
-        src = rows_by_topic[s["topic"]] if same_topic else [x for x in all_rows if B.FACT_TOPIC[x[0]] != s["topic"]]
-        return [t for k, t in src if k != s["fact_key"] and not confusable(ans, t, strict)]
+        try:                                                                        # the source's GENERIC answer for the ask too (the audit test recomputes it): a distractor must be unable to give either
+            ans2 = B.target_for(sid, ask or "other", None)
+        except Exception:                                                           # noqa: BLE001
+            ans2 = ans
+        def ok(t):
+            return not confusable(ans, t, strict) and not confusable(ans2, t, strict)
+        same = [t for k, t in rows_by_topic[s["topic"]] if k != s["fact_key"] and ok(t)]
+        far = [t for k, t in all_rows if B.FACT_TOPIC[k] != s["topic"] and ok(t)]
+        return same, far
 
-    for sid, sd in seeds:
+    for p in pool:
+        sid, q, ask = p["sid"], p["q"], p["ask"]
         s = B.SOURCES[sid]
-        q, ask, lead, qi = sd["q"], sd["ask"], sd["lead"], sd["i"]
+        try:
+            ans = answer_of(B, p)
+        except Exception:                                                           # noqa: BLE001  (a pick outside the statement, a dependent opener: the row is skipped and counted)
+            stats["answer_failed"] += 1
+            continue
+        if p["lead"] and not ans.startswith(p["lead"]) and not (B.SELF_LEADING.search(ans) and p["origin"] != "an15"):
+            stats["lead_not_applicable"] += 1
+            continue
+        if p["origin"] == "an15" and not ans.startswith(p["lead"]):
+            stats["lead_not_applicable"] += 1
+            continue
+        if p["expect"] and p["expect"].lower() not in ans.lower():
+            stats["expect_missing"] += 1
+            continue
         fct = B.ans_fact(sid)[0]
-        ans = B.target_for(sid, ask, lead)
-        adj, far = pool(sid, ask, lead, True, False), pool(sid, ask, lead, False, False)           # for rows where ONE fact answers
-        adj_s, far_s = pool(sid, ask, lead, True, True), pool(sid, ask, lead, False, True)       # for rows labelled covers = false: STRICT
+        u = int(_h("u|" + sid + "|" + q)[:8], 16) / 0xFFFFFFFF
+        always = p["origin"] in ("qs", "an15")                                      # qualifier-specific and lead-polarity questions get EVERY configuration
+        adj, far = adj_far(sid, ans, False, ask)
+        adj_s, far_s = adj_far(sid, ans, True, ask)
         unit = sid
         n = len(B.ROWS)
-        variants = _variants(B, q, rng, kinds=("opener", "lower", "typo"))
-        for vi, vq in enumerate(variants):
-            if len(adj_s) >= 2 and vi < 3:                                          # H08: two ADJACENT facts (same law or levy), neither answers (strict). CAPPED at 3 per seed + 1 mixed: the negatives must not outnumber the positives (below)
-                d = rng.sample(adj_s, 2)
-                B.add_answer("H08", ["H01", "H04"], "C09", vq, d, False, "", template="v18h08:%s:%d:%d" % (sid, qi, vi), seed_i=qi, source=sid, topic=s["topic"], ask_type=ask, adjacent=True)
-            if adj_s and far_s and vi == 0:
-                B.add_answer("H08", ["H01", "H04"], "C09", vq, [rng.choice(adj_s), rng.choice(far_s)], False, "", template="v18h08b:%s:%d:%d" % (sid, qi, vi), seed_i=qi, source=sid, topic=s["topic"], ask_type=ask, adjacent=True)
-            if adj and vi < 3:                                                      # AN12: exactly one of two answers, BOTH orders
-                d = rng.choice(adj)
-                B.add_answer("AN12", ["AN01", "H02"], "C07", vq, [fct, d], True, ans, template="v18an12a:%s:%d:%d" % (sid, qi, vi), source=sid, topic=s["topic"], ask_type=ask, polar_lead=lead)
-                B.add_answer("AN12", ["AN01", "H02"], "C07", vq, [d, fct], True, ans, template="v18an12b:%s:%d:%d" % (sid, qi, vi), source=sid, topic=s["topic"], ask_type=ask, polar_lead=lead)
-        if len(adj) >= 2 and far:                                                   # AN13: three facts; the answering one in position 0, 1 and 2 in turn; and a three-fact none-answers
-            for pos in range(3):
+        base = dict(source=sid, topic=s["topic"], ask_type=ask, polar_lead=B.effective_lead(p["lead"], ans), qual=p["qual"], qsrc=p["origin"], seed_i=p["seed_i"])
+        vq = [q] if p["origin"] == "authored" else _variants(B, q, rng, kinds=("lower", "typo"))[:2]
+        for vi, qq in enumerate(vq):
+            tag = "%s:%s:%d" % (sid, _h(q)[:6], vi)
+            if adj and (always or u < Q_AN12A):
+                B.add_answer("AN12", ["AN01", "H02"], "C07", qq, [fct, rng.choice(adj)], True, ans, template="v18an12a:" + tag, **base)
+            if adj and (always or u < Q_AN12B):
+                B.add_answer("AN12", ["AN01", "H02"], "C07", qq, [rng.choice(adj), fct], True, ans, template="v18an12b:" + tag, **base)
+            if adj and far and (always or u < Q_AN13) and vi == 0:
+                pos = int(_h("pos|" + q)[:2], 16) % 3
                 others = [rng.choice(adj), rng.choice(far)]
-                facts = others[:pos] + [fct] + others[pos:]
-                B.add_answer("AN13", ["AN01", "H02"], "C07", variants[pos % len(variants)], facts, True, ans, template="v18an13:%s:%d:%d" % (sid, qi, pos), source=sid, topic=s["topic"], ask_type=ask, polar_lead=lead)
-            if len(adj_s) >= 2 and far_s:
-                B.add_answer("AN13", ["H01", "H08"], "C09", variants[-1], [rng.choice(adj_s), rng.choice(adj_s), rng.choice(far_s)], False, "", template="v18an13n:%s:%d" % (sid, qi), seed_i=qi, source=sid, topic=s["topic"], ask_type=ask)
+                B.add_answer("AN13", ["AN01", "H02"], "C07", qq, others[:pos] + [fct] + others[pos:], True, ans, template="v18an13:" + tag, **base)
+            if len(adj_s) >= 2 and (always or u < Q_H08) and vi == 0:
+                B.add_answer("H08", ["H01", "H04"], "C09", qq, rng.sample(adj_s, 2), False, "", template="v18h08:" + tag, adjacent=True, **base)
+            if adj_s and far_s and (always or u < Q_H08) and vi == 0 and p["origin"] == "qs":
+                B.add_answer("H08", ["H01", "H04"], "C09", qq, [rng.choice(adj_s), rng.choice(far_s)], False, "", template="v18h08b:" + tag, adjacent=True, **base)
+            if len(adj_s) >= 2 and far_s and u < Q_AN13N and vi == 0:
+                B.add_answer("AN13", ["H01", "H08"], "C09", qq, [rng.choice(adj_s), rng.choice(adj_s), rng.choice(far_s)], False, "", template="v18an13n:" + tag, **base)
+        for r in B.ROWS[n:]:
+            r["split"] = p["side"]
         _tag(B.ROWS[n:], v18_class="writer", situation=unit, v18_kind="writer")
-    # H09: the SAME attractor fact against questions it does NOT answer (the measured echo: one sentence answered many unrelated questions)
+        stats["questions_used_" + p["origin"]] += 1
+    # H09: the SAME attractor fact against questions it does NOT answer, and the matching positives for the same fact
     attractors = []
     for mk in ATTRACTOR_MARKERS:
         hit = next(((k, t) for k, t in zip(B.FACT_KEYS, B.FACT_TEXTS) if mk.lower() in t.lower() and len(t) < 700), None)
         if hit:
             attractors.append(hit)
+    train_pool = [p for p in pool if p["side"] == "train"]
     for k, t in attractors:
         topic = B.FACT_TOPIC[k]
-        qs = [(sid, sd) for sid, sd in seeds if B.SOURCES[sid]["topic"] != topic]
-        qs.sort(key=lambda x: _h(k + x[0] + str(x[1]["i"])))
-        for sid, sd in qs[:14]:                                                      # 14 unrelated questions per attractor: the echo is broken by variety, not by volume
-            ans = B.target_for(sid, sd["ask"], sd["lead"])
+        qs = [p for p in train_pool if B.SOURCES[p["sid"]]["topic"] != topic and p["origin"] in ("seed", "para", "authored")]
+        qs.sort(key=lambda p: _h(k + p["sid"] + p["q"]))
+        taken = 0
+        for p in qs:
+            if taken >= 16:
+                break
+            try:
+                ans = answer_of(B, p)
+            except Exception:                                                       # noqa: BLE001
+                continue
             if confusable(ans, t, True):
                 continue
             n = len(B.ROWS)
-            vq = sd["q"] if rng.random() < 0.5 else B.noise(sd["q"], "lower", rng)
-            B.add_answer("H09", ["H01", "H08"], "C09", vq, [t], False, "", template="v18h09:%s:%s" % (k, sid), seed_i=sd["i"], source=sid, topic=B.SOURCES[sid]["topic"], ask_type=sd["ask"], attractor=k)
-            same = [x for kk, x in rows_by_topic[B.SOURCES[sid]["topic"]] if kk != B.SOURCES[sid]["fact_key"] and not confusable(ans, x, True)]
-            if same and (_h(k + sid) [:2] < "80"):                                  # the second shape (attractor + a same-topic neighbour) for about half the questions
-                B.add_answer("H09", ["H01", "H08"], "C09", sd["q"], [t, rng.choice(same)], False, "", template="v18h09b:%s:%s" % (k, sid), seed_i=sd["i"], source=sid, topic=B.SOURCES[sid]["topic"], ask_type=sd["ask"], attractor=k)
-            _tag(B.ROWS[n:], v18_class="writer", situation="h09:" + k + ":" + sid, v18_kind="writer")
-    return len(B.ROWS) - n0, len(attractors)
+            B.add_answer("H09", ["H01", "H08"], "C09", p["q"], [t], False, "", template="v18h09:%s:%s" % (k, _h(p["q"])[:6]), source=p["sid"], topic=B.SOURCES[p["sid"]]["topic"], ask_type=p["ask"], attractor=k, seed_i=p["seed_i"], qsrc=p["origin"])
+            _tag(B.ROWS[n:], v18_class="writer", situation="h09:" + k + ":" + p["sid"], v18_kind="writer", split="train")
+            taken += 1
+        mine = [p for p in train_pool if B.ans_fact(p["sid"])[0] == t and p["origin"] in ("seed", "para", "authored", "qs")]       # the matching questions: the SAME fact, asked about what it answers
+        for p in mine[:8]:
+            try:
+                ans = answer_of(B, p)
+            except Exception:                                                       # noqa: BLE001
+                continue
+            n = len(B.ROWS)
+            B.add_answer("AN12", ["AN01", "H09"], "C07", p["q"], [t], True, ans, template="v18h09m:%s:%s" % (k, _h(p["q"])[:6]), source=p["sid"], topic=B.SOURCES[p["sid"]]["topic"], ask_type=p["ask"], qual=p["qual"], qsrc=p["origin"], seed_i=p["seed_i"],
+                         polar_lead=B.effective_lead(p["lead"], ans))
+            _tag(B.ROWS[n:], v18_class="writer", situation="h09:" + k + ":" + p["sid"], v18_kind="writer", split="train")
+    return len(B.ROWS) - n0, len(attractors), dict(stats), len(pool)
 
 
 # ---------------------------------------------------------------------------------------- the build
@@ -313,7 +416,8 @@ def main(argv=None):
     B.ROWS.clear()
     n_safety = gen_safety(B, V, rng)
     n_znz = gen_zanzibar(B, rng)
-    n_writer, n_attr = gen_writer(B, rng)
+    import v18_questions as V2
+    n_writer, n_attr, wstats, n_pool = gen_writer(B, rng, V2)
     new, _nfuta = FD.filter_rows(B.ROWS)                                            # the FUTA deletion list (fails closed when participant rows exist and the list is missing)
     old_train, old_valid = _jl(os.path.join(OLD, "train.jsonl")), _jl(os.path.join(OLD, "valid.jsonl"))
     old_keys = set()
@@ -343,6 +447,11 @@ def main(argv=None):
             fl = B.check_row(r)
             if fl:
                 why = fl[0].split(":")[0]
+        if why is None:                                                             # THE AUDIT AS A BUILD FILTER (A1-A10): a row that fails any check is not shipped
+            import audit_dataset as AD
+            bad = [name for name, fn in AD.CHECKS if fn(r, B)]
+            if bad:
+                why = "audit_" + bad[0].split("_")[0]
         if why:
             dropped[why] += 1
         else:
@@ -358,33 +467,25 @@ def main(argv=None):
     conflicts = sorted(q for q, s in lab.items() if len(s) > 1)
     kept = [r for r in kept if not (r["kind"] == "understand" and B.norm(r["question"]) in set(conflicts))]
     dropped["label_conflict_inside_v18"] = sum(1 for c in conflicts)
-    # situation-level sides
+    # situation-level sides: the safety classes by hash + minimums; the other new classes by hash; the WRITER rows by whether checkpoint-1400 trained on their source (set when the row was made)
     units = collections.defaultdict(list)
     for r in kept:
         if r["v18_class"] in MIN_SIDES:
             units[r["v18_class"]].append(r["situation"])
     sides = assign_sides(units)
-    others = {c: sorted({r["situation"] for r in kept if r["v18_class"] == c}) for c in ("figurative", "zanzibar", "writer")}
-    for c, us in others.items():
-        for u in us:
+    for c in ("figurative", "zanzibar"):
+        for u in sorted({r["situation"] for r in kept if r["v18_class"] == c}):
             sides[(c, u)] = side_of(u, c)
     for r in kept:
-        r["split"] = sides[(r["v18_class"], r["situation"])]
-    # writer: at least 8 source situations in valid (hash order) so every rule family has a valid side
-    wsit = sorted({r["situation"] for r in kept if r["v18_class"] == "writer" and not r["situation"].startswith("h09:")}, key=lambda u: _h("writer|" + u))
-    if sum(1 for u in wsit if sides[("writer", u)] == "valid") < 8:
-        for u in wsit:
-            if sum(1 for x in wsit if sides[("writer", x)] == "valid") >= 8:
-                break
-            sides[("writer", u)] = "valid"
-        for r in kept:
-            if r["v18_class"] == "writer" and not r["situation"].startswith("h09:"):
-                r["split"] = sides[("writer", r["situation"])]
+        if r["v18_class"] != "writer":
+            r["split"] = sides[(r["v18_class"], r["situation"])]
     problems = check_sides(kept)
     # replay: a stratified sample of v17 train, defective rows removed
     ok_train = [r for r in old_train if r["id"] not in DEFECTIVE_IDS and B.norm(r["question"]) not in DEFECTIVE_QUESTIONS]
-    valid_sids = {r["situation"] for r in kept if r["v18_class"] == "writer" and r["split"] == "valid" and not r["situation"].startswith("h09:")}
-    ok_train = [r for r in ok_train if r.get("source") not in valid_sids]               # a source held out for the writer's valid side is not replayed: its seed questions are the valid questions' siblings
+    import audit_dataset as AD
+    n_before = len(ok_train)
+    ok_train = [r for r in ok_train if not (r["kind"] == "answer" and r.get("covers") and AD.a10(r, B))]       # the v17 rows that fail A10 are NOT replayed (the founder's re-scan: they teach the wrong sentence)
+    dropped["replay_rows_failing_A10"] = n_before - len(ok_train)
     replay = RC._round_robin(ok_train, lambda r: r.get("rule_id"), REPLAY_N)
     new_train = [r for r in kept if r["split"] == "train"]
     new_valid = [r for r in kept if r["split"] == "valid"]
@@ -394,6 +495,11 @@ def main(argv=None):
     replay = [r for r in replay if r["id"] not in leak_ids]
     train = new_train + replay
     valid = old_valid + new_valid
+    t_ans = [r for r in train if r["kind"] == "answer"]
+    abstain_share = sum(1 for r in t_ans if not r["covers"]) / max(1, len(t_ans))
+    if abstain_share > ABSTAIN_MAX:
+        print("BUILD REFUSED: the abstain share of the train answers is %.3f, above %.2f: add matching POSITIVE rows (the founder's rule: not by dropping abstain rows)" % (abstain_share, ABSTAIN_MAX))
+        return 1
     os.makedirs(OUTDIR, exist_ok=True)
     for name, rows in (("train", train), ("valid", valid)):
         with io.open(os.path.join(OUTDIR, name + ".jsonl"), "w", encoding="utf-8", newline="\n") as f:
@@ -405,7 +511,7 @@ def main(argv=None):
     sit_side = collections.defaultdict(lambda: [set(), set()])
     for r in kept:
         sit_side[r["v18_class"]][0 if r["split"] == "train" else 1].add(r["situation"])
-    rep = {"what": __doc__.split("\n")[0], "generated": {"safety_and_twins": n_safety, "zanzibar": n_znz, "writer": n_writer, "attractor_facts_found": n_attr}, "dropped": dict(dropped), "kept_new_rows": len(kept), "new_train": len(new_train), "new_valid": len(new_valid),
+    rep = {"what": __doc__.split("\n")[0], "generated": {"safety_and_twins": n_safety, "zanzibar": n_znz, "writer": n_writer, "attractor_facts_found": n_attr, "question_pool": n_pool, "writer_stats": wstats, "abstain_share_train_answers": round(abstain_share, 4)}, "dropped": dict(dropped), "kept_new_rows": len(kept), "new_train": len(new_train), "new_valid": len(new_valid),
            "replay_rows": len(replay), "old_valid_kept": len(old_valid), "train_total": len(train), "valid_total": len(valid), "by_class_rows": {c: dict(v) for c, v in cls_side.items()},
            "by_class_situations": {c: {"train": len(v[0]), "valid": len(v[1])} for c, v in sit_side.items()}, "minimums": MIN_SIDES, "side_problems": problems, "label_conflicts_dropped": conflicts[:10],
            "by_rule_new": dict(collections.Counter(r["rule_id"] for r in kept)), "paraphrase_guard": pg_rep if isinstance(pg_rep, dict) else str(pg_rep)[:200], "defective_rows_excluded_from_replay": sorted(DEFECTIVE_IDS) + sorted(DEFECTIVE_QUESTIONS)}

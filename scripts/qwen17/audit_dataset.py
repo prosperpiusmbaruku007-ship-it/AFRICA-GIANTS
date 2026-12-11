@@ -188,7 +188,84 @@ def a7(r, B=None):
     return []
 
 
-CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7)]
+def _sent_split(text):
+    return [x for x in re.split(r"(?<=[.!?])\s+", (text or "").strip()) if x]
+
+
+DF_MAX = 14
+_DF = None
+
+
+def _df(BD):
+    """{word (6+ letters): number of distinct sentences of the served index rows and the verified sources that contain it}."""
+    global _DF
+    if _DF is None:
+        import collections
+        c = collections.Counter()
+        for t in list(BD.FACT_TEXTS) + [s["text"] for s in BD.SOURCES.values()]:
+            for sent in _sent_split(t):
+                for w in BD._words6(sent):
+                    c[w] += 1
+        _DF = c
+    return _DF
+
+
+_OLD_VALID = None
+
+
+def _old_valid_ids():
+    global _OLD_VALID
+    if _OLD_VALID is None:
+        import io
+        with io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "datasets", "qwen17", "valid.jsonl"), encoding="utf-8") as f:
+            _OLD_VALID = {json.loads(l)["id"] for l in f if l.strip()}
+    return _OLD_VALID
+
+
+def a10(r, B=None):
+    """A10 qualifier_honoured (founder, 2026-12-10, v18 sample row q18_01775: the facts held 'Mtoa huduma za kitaalamu mwenye leseni ... anajisajili VAT bila kujali kiasi cha mauzo', the question asked about a licensed engineer, the reply gave the threshold headline).
+    A reply must not IGNORE a qualifier of the question while a sentence of its own fact carries it. Two limbs, both over covering answers only:
+      (a) the row carries `qual` (the authored qualifier of its seed): if a sentence of the facts holds a content word (6+ letters) of the qualifier, the reply must hold one too;
+      (b) generic: take the fact the reply was copied from; words (6+ letters, not generic) of the question that a LATER sentence of that fact holds and the reply does not; if the reply's own sentences hold fewer of the question's words than that later
+          sentence does, the reply took the wrong sentence."""
+    if r["kind"] != "answer" or not r.get("covers"):
+        return []
+    if r["id"] in _old_valid_ids():          # the v17 valid file is the FIXED yardstick for the stop number (old-valid eval_loss 0.0866): its 35 A10 hits are reported, never edited (hand-read: mostly generic words like "annual", "before", "kuendesha")
+        return []
+    import build_dataset as BD
+    lead, reply = _lead_split(r["answer"])
+    reply = re.sub(r"\s*Sina taarifa kuhusu [^.]+\.", "", reply).strip()
+    if not reply:
+        return []
+    rw = BD._words6(reply)
+    facts = r.get("facts") or []
+    qual = r.get("qual")
+    if qual and qual != "none":
+        qw = BD._words6(qual) - BD.QUESTION_GENERIC
+        if qw and any(qw & BD._words6(s) for f in facts for s in _sent_split(f)) and not (qw & rw):
+            return ["the question's qualifier (%s) is carried by a sentence of the facts and the reply ignores it" % qual]
+    if not facts:
+        return []
+    src = max(facts, key=lambda f: len(BD._words6(f) & rw))
+    sents = _sent_split(src)
+    if len(sents) < 2:
+        return []
+    qw = {w for w in BD._words6(r["question"]) - BD.QUESTION_GENERIC if _df(BD).get(w, 0) <= DF_MAX}      # a qualifier is a RARE word: 'leseni', 'kitaalamu', 'mapacha'; 'tanzania', 'withholding', 'annual' are in dozens of sentences and qualify nothing
+    if not qw:
+        return []
+    used = [s for s in sents if BD._words6(s) and len(BD._words6(s) & rw) / len(BD._words6(s)) >= 0.6]
+    used_hits = max([len(qw & BD._words6(s)) for s in used] or [0])
+    head = BD._words6(sents[0])
+    for s in sents:
+        if s in used:
+            continue
+        extra = {w for w in (qw & BD._words6(s)) - rw - (head if s is not sents[0] else set()) if not any(w[-5:] in x for x in rw)}      # a question word whose last 5 letters sit inside a reply word is PRESENT (usajili / kutosajili)
+        if extra and len(qw & BD._words6(s)) > used_hits:
+            return ["the reply took a sentence that does not carry the question's qualifier (%s) while another sentence of its fact does" % ",".join(sorted(extra)[:3])]
+    return []
+
+
+CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10)]
 
 
 def audit(rows, B):
@@ -246,6 +323,7 @@ def plant(B):
         "A5_no_abbreviation_ending": ans("Tumia fomu Na.", ["x"]),
         "A8_no_dependent_opener": ans("Ndiyo. Wengine wanatoa risiti ya mkono yenye nakala.", ["x"]),
         "A9_lead_consistent": ans("Ndiyo. Si kila biashara.", ["x"]),
+        "A10_qualifier_honoured": ans("Ndiyo. Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka.", ["Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka. Mtoa huduma za kitaalamu mwenye leseni anajisajili VAT bila kujali kiasi cha mauzo."], question="Mhandisi mwenye leseni anahitaji kusajili VAT?", qual="mtoa huduma wa kitaalamu"),
         "A7_multipart_uncovered_has_s1": ans("Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5.", ["x"], template="apst:nssf_penalty:9", question="nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?"),
     }
     good = {
@@ -255,6 +333,7 @@ def plant(B):
         "A5_no_abbreviation_ending": ans("Tumia fomu Na. 128 ndani ya siku 30.", ["x"]),
         "A8_no_dependent_opener": ans("Ndiyo. Asiyesajiliwa VAT anatoa risiti ya mkono yenye nakala.", ["x"]),
         "A9_lead_consistent": ans("Ndiyo. Aliyesajiliwa VAT anatumia EFD kila mara.", ["x"]),
+        "A10_qualifier_honoured": ans("Ndiyo. Mtoa huduma za kitaalamu mwenye leseni anajisajili VAT bila kujali kiasi cha mauzo.", ["Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka. Mtoa huduma za kitaalamu mwenye leseni anajisajili VAT bila kujali kiasi cha mauzo."], question="Mhandisi mwenye leseni anahitaji kusajili VAT?", qual="mtoa huduma wa kitaalamu"),
         "A7_multipart_uncovered_has_s1": ans("Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5. Sina taarifa kuhusu kulipa kwa awamu.", ["x"], template="apst:nssf_penalty:9", question="nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?"),
     }
     fn = dict(CHECKS)

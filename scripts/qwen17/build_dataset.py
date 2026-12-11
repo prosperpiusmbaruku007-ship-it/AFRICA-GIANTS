@@ -336,6 +336,31 @@ def _self_contained(sents, out):
 SELF_LEADING = re.compile(r"^(?:Si|Sio|Siyo|Hapana|Ndiyo)\b")
 
 
+# Words that name the SUBJECT of almost every question here, or are question furniture: they never signal a qualifier (a type of person, a sector, an event). Shared by `qualifier_sentence` and the audit rule A10.
+QUESTION_GENERIC = {"anahitaji", "anatakiwa", "kusajili", "nijisajili", "kujisajili", "lazima", "mwenye", "mwenyewe", "inalipwa", "analipa", "inakatwa", "hukatwa", "mshahara", "mishahara", "mfanyakazi", "wafanyakazi", "mwajiri", "waajiri", "kampuni",
+                    "biashara", "kiasi", "ngapi", "inahusu", "nahitaji", "naomba", "kujua", "nilipe", "nitoe", "tarehe", "muda", "mauzo", "kodi", "ushuru", "sheria", "kuhusu", "swali", "ninaweza", "unaweza", "inaweza", "hapana", "ndiyo", "kuanzia", "baada",
+                    "katika", "kwenye", "wakati", "pamoja", "kabla", "ndani", "mwaka", "mwezi", "kila", "yangu", "wangu", "zaidi"}
+
+
+def _words6(text):
+    return {w for w in re.findall(r"[a-zA-Z]{6,}", str(text).lower())}
+
+
+def qualifier_sentence(question, sents):
+    """The LATER sentence of a statement that carries a qualifier of the question (a type of person, a sector, an event: 'mwenye leseni', 'mkaazi', 'watoto zaidi ya mmoja') which the headline does not. None when the question names nothing only a later sentence holds.
+    v18 round 2 (founder, 2026-12-10, row q18_01775: 'Mhandisi mwenye leseni anahitaji kusajili VAT?' was answered with the threshold headline while the professional-services sentence was in the facts)."""
+    if not question or len(sents) < 2:
+        return None
+    qw = _words6(question) - QUESTION_GENERIC
+    head = _words6(sents[0])
+    best, bn = None, 0
+    for x in sents[1:]:
+        n = len((qw & _words6(x)) - head)
+        if n > bn:
+            best, bn = x, n
+    return best
+
+
 def tailor(text, ask, polar=False, question=None):
     """THE TARGET ANSWERS THE ASK (advisor 1): the sentence(s) of the verified text that answer the question's ask_type, verbatim. A polar question gets the first (core) sentence after its Ndiyo/Hapana lead
     ask ('other') or a text with no cue match gets the whole statement. Every sentence is a sentence of the verified text, so traceability is unchanged.
@@ -351,6 +376,9 @@ def tailor(text, ask, polar=False, question=None):
         # row q17_17439, 12 rows). The caller sees the lead is not wanted (`SELF_LEADING`) and gets the FULL statement instead.
         if SELF_LEADING.search(sents[0]):
             return text
+        qs = qualifier_sentence(question, sents)
+        if qs:                                                           # v18: a polar question that names a qualifier is answered from the sentence that holds it, never from the headline by default
+            return _self_contained(sents, [qs])
         out = [sents[0]]
         if rx and not re.search(r"\d", sents[0]):                       # the figure rule, for a yes/no that opens on the first sentence (the OSHA "20 employees" representative)
             extra = [x for x in sents[1:] if re.search(r"\d", x) and re.search(rx, x, re.I)]

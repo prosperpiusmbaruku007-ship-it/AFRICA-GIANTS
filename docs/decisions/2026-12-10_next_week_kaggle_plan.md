@@ -31,4 +31,4 @@ Kaggle's disk is the assumption most likely to be wrong (the merged bf16 model a
 1. The v18 dataset built, audited and approved (the approved 30): `docs/decisions/2026-12-10_v18_build_report.md`.
 2. A top-up mode in `train_qwen17.ipynb`'s generator (initialise from the Hub checkpoint, new data, LR and epochs in the settings cell, the same refusing pins). The notebook itself is not edited by hand.
 3. A `vllm_merged` stage-2 mode.
-4. The founder's confirmation of the old-valid stop number in step 2 (0.0866, above).
+4. ~~The founder's confirmation of the old-valid stop number in step 2 (0.0866, above).~~ **CONFIRMED by the founder 2026-12-11: stop the top-up if old-valid eval_loss > 0.0866** (the v17 valid file is unchanged in v18, so the yardstick is the same; its 35 A10 hits are reported, never edited).
