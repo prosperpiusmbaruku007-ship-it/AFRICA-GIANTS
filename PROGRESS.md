@@ -1,3 +1,7 @@
+## 2026-12-12 (verdict) -- v18 ROUND-3 SAMPLE: FOUNDER APPROVED ALL 30; R50 GATE CLEARED FOR sha cc6915d07b70. TRAINING ON THIS DATASET IS APPROVED. NOT TRAINED, NOT DEPLOYED.
+
+- Recorded by the founder's instruction (`v18_finish.py record`; `gate` prints CLEARED). Four non-blocking notes queued as `docs/post_training_queue.md` items 9-12 (duplicate distractor facts: 31 rows; PAYE rate `missing` convention; asked list items first; name the site the fact names). **Do NOT rebuild before training: a rebuild voids this approval.**
+
 ## 2026-12-12 (round 3) -- v18 REBUILT AFTER THE FOUNDER'S 3 REJECTED ROWS; AUDIT 0 OVER 12,796 ROWS; sha cc6915d07b70. NOT TRAINED, NOT DEPLOYED, NO GPU.
 
 - A12 multi-part keeps its sentences; A10 limb (c) S1 for an uncovered qualifier; A11 yes/no polarity from the claims table (ruling `docs/decisions/2026-12-12_yes_no_polarity_ruling.md`). Counts and the S1-contradiction defect found on rebuild: `docs/decisions/2026-12-10_v18_build_report.md` (Round 3). New random 30 drawn, no verdict recorded.

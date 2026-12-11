@@ -229,3 +229,7 @@ VERDICT: &nbsp;
 - **frame the model must write:** {"topic": "income_tax", "task": "deadline", "ask_type": "deadline_when", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": ["income_tax", "nssf"], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": true, "parts": ["kampuni yetu ndogo inatakiwa kuwasilisha ritani ya mapato kabla ya lini?", "minimum contributions za NSSF kwa ret
 
 VERDICT: &nbsp;
+
+## VERDICT (recorded 2026-12-12 on the founder's instruction)
+
+**APPROVE ALL 30** (seed 3429438928, dataset sha256 `cc6915d07b70bb28d4145d47107196f9b74388c0f7e06da6563cb41d63a78860`). Recorded in `docs/founder_sample_30_v18.json` (`recorded_by: founder`) by `scripts/qwen17/v18_finish.py record`. `v18_finish.py gate` prints **V18 TRAINING GATE: CLEARED**. Training on this dataset is approved. Non-blocking notes queued in `docs/post_training_queue.md` items 9-12 (fix at the next full rebuild; a rebuild voids this approval).
