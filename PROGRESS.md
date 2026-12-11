@@ -1,3 +1,7 @@
+## 2026-12-12 (round 3) -- v18 REBUILT AFTER THE FOUNDER'S 3 REJECTED ROWS; AUDIT 0 OVER 12,796 ROWS; sha cc6915d07b70. NOT TRAINED, NOT DEPLOYED, NO GPU.
+
+- A12 multi-part keeps its sentences; A10 limb (c) S1 for an uncovered qualifier; A11 yes/no polarity from the claims table (ruling `docs/decisions/2026-12-12_yes_no_polarity_ruling.md`). Counts and the S1-contradiction defect found on rebuild: `docs/decisions/2026-12-10_v18_build_report.md` (Round 3). New random 30 drawn, no verdict recorded.
+
 ## 2026-12-12 -- v18 ROUND 2 BUILT AND AUDITED; TWO HELD CONTROLS EXTENDED TO 2027-01-10 (FOUNDER). NOT TRAINED, NOT DEPLOYED, NO GPU.
 
 - **v18 round 2** (commits 708df31, 6bf69f1): qualifier-aware answer sentence (fixes q18_01775), audit A10 (also a build filter; 386 new rows and 163 replay rows dropped; 35 v17 valid rows reported, untouched), writer questions 529 -> 2,710 authored, abstain share 18.25% of train answers (builder refuses above 20%), injection 14 train / 4 valid situations, AN15 rows, stricter distractor guard. Audit 0 failures over 12,870 rows, sha256 673dcd2279d3. New random 30 drawn (`docs/founder_sample_30_v18.md`, seed 1732103458), NO verdict recorded; reading aid `docs/v18_new_rows_reading_list_20.md`. Stop number confirmed: stop the top-up if old-valid eval_loss > 0.0866.

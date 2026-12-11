@@ -361,6 +361,29 @@ def qualifier_sentence(question, sents):
     return best
 
 
+# Round 3 (founder, 2026-12-12, row q18_03046): the registry detector `multipart.looks_multipart` only NOMINATES for adjudication and misses "... na hali ikoje kwa kampuni zisizoorodheshwa?": this adds the contrast part (a negative relative
+# form: zisizo-, wasio-, asiye-) and the "hali ikoje" tail. It is used ONLY to decide that a reply keeps both sentences; it never changes the adjudication registry.
+_EXTRA_PART = re.compile(r"\bhali\s+ikoje\b|\bikoje\b|\b[a-z]{0,3}si(?:zo|yo|o|ye)[a-z]{4,}", re.I)
+
+
+def _multipart(question):
+    import multipart as MP
+    return bool(MP.looks_multipart(question) or _EXTRA_PART.search(question or ""))
+
+
+# A question qualifier that NO fact states: the reply must say so with S1 (founder, 2026-12-12, row q18_07498: "anastaafu mapema" answered with the pensionable age 60 and no word on early retirement).
+# (regex on the question, regex a fact must match to COVER it, the S1 phrase). Closed and extended only by the founder's rule; the audit rule A10 limb (c) enforces it.
+QUAL_UNCOVERED = [(re.compile(r"sta+fu\w*\s+mapema|mapema\s+(?:kuliko|kustaafu)|kustaafu\s+mapema", re.I), re.compile(r"mapema|kabla ya umri|miaka 55", re.I), "kustaafu mapema")]
+
+
+def uncovered_qualifier(question, facts_text):
+    """The S1 phrase for a qualifier of the question that the facts do not carry, else None."""
+    for qrx, covered, phrase in QUAL_UNCOVERED:
+        if qrx.search(question or "") and not covered.search(facts_text or ""):
+            return phrase
+    return None
+
+
 def tailor(text, ask, polar=False, question=None):
     """THE TARGET ANSWERS THE ASK (advisor 1): the sentence(s) of the verified text that answer the question's ask_type, verbatim. A polar question gets the first (core) sentence after its Ndiyo/Hapana lead
     ask ('other') or a text with no cue match gets the whole statement. Every sentence is a sentence of the verified text, so traceability is unchanged.
@@ -378,6 +401,8 @@ def tailor(text, ask, polar=False, question=None):
             return text
         qs = qualifier_sentence(question, sents)
         if qs:                                                           # v18: a polar question that names a qualifier is answered from the sentence that holds it, never from the headline by default
+            if question and _multipart(question):                        # round 3 (founder, row q18_03046): a qualifier part AND a general part: the reply carries BOTH sentences
+                return _self_contained(sents, [sents[0], qs] if qs is not sents[0] else [sents[0]])
             return _self_contained(sents, [qs])
         out = [sents[0]]
         if rx and not re.search(r"\d", sents[0]):                       # the figure rule, for a yes/no that opens on the first sentence (the OSHA "20 employees" representative)
@@ -391,7 +416,7 @@ def tailor(text, ask, polar=False, question=None):
     if max(scores) == 0:
         return text
     i = scores.index(max(scores))
-    if i > 0 and scores[0] > 0 and not (question and _specific_words(question, sents[0], sents[i])):
+    if i > 0 and ((scores[0] > 0 and not (question and _specific_words(question, sents[0], sents[i]))) or (question and _multipart(question))):      # round 3: a multi-part question never loses the headline to the qualifier sentence
         return _self_contained(sents, [sents[0], sents[i]])
     out = [sents[i]]
     if len(sents[i]) < 55 and i + 1 < len(sents):
@@ -842,7 +867,7 @@ def sealed_questions():
 _ID_PAT = re.compile(r"\b(?:19|20)\d{2}\b|\d{9,}|\b\d{3}-\d{3}-\d{3}\b|\bITX\s?[\d.]+\w*|ukurasa wa \d+|kifungu cha \d+|tarehe \d+|asilimia \d+|\d+\s?%|\b0\d{2}[\d ]{6,}|\b\d{1,2}\s+au\s+\d{1,2}\b")
 _HEADCOUNT_RX = re.compile(r"wafanyakazi\s+(\d{1,4})\b|\b(\d{1,4})\s+wafanyakazi\b", re.I)
 _VERIFIED_SENTENCES = None
-_AUTHORED = [re.compile(r"^(?:Ndiyo|Hapana)\.\s*"), re.compile(r"Sina taarifa ya sehemu ya pili ya swali lako \([^)]*\)\."), re.compile(re.escape(" Linganisha tarehe yako na tarehe hiyo ya mwisho.".strip())),
+_AUTHORED = [re.compile(r"^(?:Ndiyo|Hapana)(?:,\s[^.!?]{3,120})?\.\s*"), re.compile(r"Sina taarifa ya sehemu ya pili ya swali lako \([^)]*\)\."), re.compile(re.escape(" Linganisha tarehe yako na tarehe hiyo ya mwisho.".strip())),
              re.compile(r"Siwezi kusaidia kuficha mauzo wala kukwepa kodi\. Njia halali ni kusajili na kulipa kwa mujibu wa sheria\.")]
 _AUTHORED += [re.compile(re.escape(_v)) for _v in SR.SELF_CONTAINED.values()]          # the founder-given self-contained forms of a dependent sentence (statement_rows.SELF_CONTAINED) are pinned text too
 
@@ -929,7 +954,7 @@ def check_row(r):
         ans = o.get("answer", "")
         if o.get("covers") is False and ans != "":
             f.append("abstain_nonempty")
-        if re.match(r"^(?:\w+,\s+)?je\b", q, re.I) and o.get("covers") and not ans.startswith(("Ndiyo.", "Hapana.")):
+        if re.match(r"^(?:\w+,\s+)?je\b", q, re.I) and o.get("covers") and not re.match(r"(?:Ndiyo|Hapana)[.,]", ans):
             f.append("polar_no_lead")
         if r.get("polar_lead") and not ans.startswith(r["polar_lead"] + " "):
             f.append("polar_wrong_lead")

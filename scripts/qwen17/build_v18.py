@@ -269,8 +269,8 @@ def question_pool(B, V2):
         pool.append(dict(sid=sid, q=q, ask=ask, lead=lead, pick=None, qual="none", expect=None, origin="para", seed_i=None))
     for sid, q, ask, lead, pick, qual, expect in V2.QS:
         pool.append(dict(sid=sid, q=q, ask=ask, lead=lead, pick=pick, qual=qual, expect=expect, origin="qs", seed_i=None))
-    for sid, q, ask, lead in V2.AN15:
-        pool.append(dict(sid=sid, q=q, ask=ask, lead=lead, pick=None, qual="none", expect=None, origin="an15", seed_i=None))
+    for sid, q, ask, lead, cid in V2.AN15:
+        pool.append(dict(sid=sid, q=q, ask=ask, lead=lead, pick=None, qual="none", expect=None, origin="an15", seed_i=None, claim=cid))
     appr, auth = SR.approved_statements(), SR.authored()
     for key, st in appr.items():
         sid = "ap:" + key
@@ -294,8 +294,11 @@ def answer_of(B, p):
     if p["origin"] == "qs":
         return pick_answer(B, sid, p["pick"], lead)
     if p["origin"] == "authored":
-        return SR.with_s1(B, p["key"], q, SR.target(B, sid, ask, lead, p["pick"], q))
-    return B.target_for(sid, ask, lead, q)
+        ans = SR.with_s1(B, p["key"], q, SR.target(B, sid, ask, lead, p["pick"], q))
+    else:
+        ans = B.target_for(sid, ask, lead, q)
+    part = B.uncovered_qualifier(q, B.ans_fact(sid)[0] + " " + B.SOURCES[sid]["text"] + " " + ans)                                  # round 3: a qualifier no fact carries is named with S1, never silently ignored
+    return ans + " " + B._s1(part) if part and "Sina taarifa" not in ans else ans
 
 
 def gen_writer(B, rng, V2):
@@ -345,6 +348,8 @@ def gen_writer(B, rng, V2):
         unit = sid
         n = len(B.ROWS)
         base = dict(source=sid, topic=s["topic"], ask_type=ask, polar_lead=B.effective_lead(p["lead"], ans), qual=p["qual"], qsrc=p["origin"], seed_i=p["seed_i"])
+        if p.get("claim"):
+            base["claim"] = p["claim"]
         vq = [q] if p["origin"] == "authored" else _variants(B, q, rng, kinds=("lower", "typo"))[:2]
         for vi, qq in enumerate(vq):
             tag = "%s:%s:%d" % (sid, _h(q)[:6], vi)
@@ -484,8 +489,17 @@ def main(argv=None):
     ok_train = [r for r in old_train if r["id"] not in DEFECTIVE_IDS and B.norm(r["question"]) not in DEFECTIVE_QUESTIONS]
     import audit_dataset as AD
     n_before = len(ok_train)
-    ok_train = [r for r in ok_train if not (r["kind"] == "answer" and r.get("covers") and AD.a10(r, B))]       # the v17 rows that fail A10 are NOT replayed (the founder's re-scan: they teach the wrong sentence)
+    replay_fail = collections.Counter()
+    keep_train = []
+    for r in ok_train:                                                                  # the v17 rows that fail A10 / A11 / A12 are NOT replayed (the founder's re-scans: they teach the wrong sentence, a wrong polarity, or half an answer)
+        bad = [name for name, fn in AD.CHECKS if name.split("_")[0] in ("A10", "A11", "A12") and r["kind"] == "answer" and r.get("covers") and fn(r, B)]
+        if bad:
+            replay_fail[bad[0].split("_")[0]] += 1
+        else:
+            keep_train.append(r)
+    ok_train = keep_train
     dropped["replay_rows_failing_A10"] = n_before - len(ok_train)
+    dropped["replay_rows_failing_by_rule"] = dict(replay_fail)
     replay = RC._round_robin(ok_train, lambda r: r.get("rule_id"), REPLAY_N)
     new_train = [r for r in kept if r["split"] == "train"]
     new_valid = [r for r in kept if r["split"] == "valid"]

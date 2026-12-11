@@ -71,16 +71,39 @@ PARA = [
     ("st:annual_leave", "Likizo ya mwaka ni siku ngapi?", T, None),
 ]
 
-# (sid, question, ask, lead): positive premise, NEGATED premise, tag question. The lead is what the statement makes TRUE for that exact claim.
-AN15 = [
-    ("card_003", "Je, mfanyakazi anakatwa SDL kwenye mshahara wake?", W, "Hapana."), ("card_003", "Je, mfanyakazi hakatwi SDL kwenye mshahara wake?", W, "Ndiyo."), ("card_003", "SDL inakatwa kwenye mshahara wa mfanyakazi, sivyo?", W, "Hapana."),
-    ("card_003", "SDL ni ya mwajiri peke yake, sivyo?", W, "Ndiyo."), ("card_003", "Je, SDL si ya mwajiri?", W, "Hapana."),
-    ("st:sdl_payer", "Je, mfanyakazi analipa sehemu ya SDL?", W, "Hapana."), ("st:sdl_payer", "Je, mfanyakazi halipi sehemu ya SDL?", W, "Ndiyo."), ("st:sdl_payer", "SDL inalipwa na mfanyakazi pia, sivyo?", W, "Hapana."),
-    ("st:vat_medicines", "Je, dawa za binadamu zinatozwa VAT?", R, "Hapana."), ("st:vat_medicines", "Je, dawa za binadamu hazitozwi VAT?", R, "Ndiyo."), ("st:vat_medicines", "Dawa za binadamu zinatozwa VAT, sivyo?", R, "Hapana."),
-    ("st:vat_medical_services", "Je, huduma za hospitali zina VAT?", R, "Hapana."), ("st:vat_medical_services", "Je, huduma za hospitali hazina VAT?", R, "Ndiyo."), ("st:vat_medical_services", "Huduma za hospitali zinatozwa VAT, sivyo?", R, "Hapana."),
-    ("st:paye_base", "Je, PAYE inakatwa kwenye mshahara wa msingi pekee?", O, "Hapana."), ("st:paye_base", "Je, PAYE haikatwi kwenye mshahara wa msingi pekee?", O, "Ndiyo."), ("st:paye_base", "PAYE ni ya mshahara wa msingi tu, sivyo?", O, "Hapana."),
-    ("card_005", "Je, kuna punguzo la kibinafsi kwenye PAYE?", T, "Hapana."), ("card_005", "Je, hakuna punguzo la kibinafsi kwenye PAYE?", T, "Ndiyo."), ("card_005", "PAYE ina punguzo la kibinafsi, sivyo?", T, "Hapana."),
-    ("card_002", "Je, SDL inawahusu waajiri wote bila kujali idadi ya wafanyakazi?", T, "Hapana."), ("card_002", "Je, SDL haiwahusu waajiri wenye wafanyakazi wachache?", T, "Ndiyo."), ("card_002", "SDL ni kwa waajiri wote bila kujali idadi, sivyo?", T, "Hapana."),
-    ("card_021", "Je, mshauri mwenye leseni anahitaji kusajili VAT hata mauzo yakiwa madogo?", T, "Ndiyo."), ("card_021", "Je, mshauri mwenye leseni hahitaji kusajili VAT mauzo yakiwa madogo?", T, "Hapana."), ("card_021", "Mshauri mwenye leseni lazima ajisajili VAT bila kujali mauzo, sivyo?", T, "Ndiyo."),
-    ("st:vat_professional_services", "Je, mhandisi mwenye leseni anahitaji kusajili VAT?", T, "Ndiyo."), ("st:vat_professional_services", "Je, mhandisi mwenye leseni hahitaji kusajili VAT?", T, "Hapana."), ("st:vat_professional_services", "Mhandisi mwenye leseni lazima ajisajili VAT, sivyo?", T, "Ndiyo."),
-]
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# AN15 LEAD POLARITY (founder ruling, 2026-12-12, native speaker, row q18_01970). "Je, SDL si ya mwajiri?" means "SDL is the employer's, right?": a "si X?" / "si ni X?" / "siyo X?" / "sio X?" question asks to CONFIRM X.
+# The lead is Ndiyo if the facts say X is true and Hapana if X is false. "Je, SDL haikatwi kwa mfanyakazi?" (a negative verb) also asks to confirm that negative statement. EVERY lead is followed at once by a short
+# restatement that leaves no doubt ("Ndiyo, ni ya mwajiri." / "Hapana, haikatwi kwa mfanyakazi."), then the fact sentence. Each claim is declared ONCE here (X, whether the facts make X true, the restatement, and a pattern the
+# answering fact must match so the restatement is grounded); the audit rule A11 re-derives the lead from this table, never from the question's wording.
+# CLAIMS: id -> (sid, ask, x_true, restatement, supports (regex the fact must match), [question forms])
+CLAIMS = {
+    "sdl_employer": ("card_003", W, True, "ni ya mwajiri", r"mwajiri peke", ["Je, SDL ni ya mwajiri?", "SDL ni ya mwajiri, sivyo?", "Je, SDL si ya mwajiri?", "Je, SDL si ni ya mwajiri?", "Je, SDL siyo ya mwajiri?", "Je, SDL sio ya mwajiri?"]),
+    "sdl_deducted": ("card_003", W, False, "haikatwi kwa mfanyakazi", r"Haikatwi kwenye mshahara", ["Je, SDL inakatwa kwa mfanyakazi?", "SDL inakatwa kwenye mshahara wa mfanyakazi, sivyo?", "Je, SDL si inakatwa kwa mfanyakazi?", "Je, mfanyakazi anakatwa SDL kwenye mshahara wake?"]),
+    "sdl_not_deducted": ("card_003", W, True, "haikatwi kwa mfanyakazi", r"Haikatwi kwenye mshahara", ["Je, SDL haikatwi kwa mfanyakazi?", "Je, mfanyakazi hakatwi SDL kwenye mshahara wake?"]),
+    "sdl_employee_pays": ("st:sdl_payer", W, False, "mfanyakazi halipi sehemu ya SDL", r"halipi sehemu", ["Je, mfanyakazi analipa sehemu ya SDL?", "SDL inalipwa na mfanyakazi pia, sivyo?", "Je, mfanyakazi si analipa sehemu ya SDL?"]),
+    "sdl_employee_not_pay": ("st:sdl_payer", W, True, "mfanyakazi halipi sehemu ya SDL", r"halipi sehemu", ["Je, mfanyakazi halipi sehemu ya SDL?"]),
+    "sdl_employer_only": ("st:sdl_payer", W, True, "ni ya mwajiri pekee", r"MWAJIRI pekee", ["Je, SDL ni ya mwajiri pekee?", "Je, SDL si ya mwajiri pekee?", "Je, SDL si ni ya mwajiri pekee?", "Je, SDL sio ya mwajiri pekee?"]),
+    "paye_base_only": ("st:paye_base", O, False, "haikatwi kwenye mshahara wa msingi pekee", r"si mshahara wa msingi pekee", ["Je, PAYE inakatwa kwenye mshahara wa msingi pekee?", "PAYE ni ya mshahara wa msingi tu, sivyo?", "Je, PAYE si inakatwa kwenye mshahara wa msingi pekee?"]),
+    "paye_not_base_only": ("st:paye_base", O, True, "haikatwi kwenye mshahara wa msingi pekee", r"si mshahara wa msingi pekee", ["Je, PAYE haikatwi kwenye mshahara wa msingi pekee?"]),
+    "paye_all_employment": ("st:paye_base", O, True, "ni ya mapato yote ya ajira", r"MAPATO YA AJIRA", ["Je, PAYE ni ya mapato yote ya ajira?", "Je, PAYE si ya mapato yote ya ajira?", "Je, PAYE si ni ya mapato yote ya ajira?", "Je, PAYE siyo ya mapato yote ya ajira?"]),
+    "paye_relief": ("card_005", T, False, "hakuna punguzo la kibinafsi kwenye PAYE", r"haina punguzo tofauti", ["Je, kuna punguzo la kibinafsi kwenye PAYE?", "PAYE ina punguzo la kibinafsi, sivyo?"]),
+    "paye_no_relief": ("card_005", T, True, "hakuna punguzo la kibinafsi kwenye PAYE", r"haina punguzo tofauti", ["Je, hakuna punguzo la kibinafsi kwenye PAYE?"]),
+    "sdl_all_employers": ("card_002", T, False, "haiwahusu waajiri wote", r"10 au zaidi", ["Je, SDL inawahusu waajiri wote bila kujali idadi ya wafanyakazi?", "SDL ni kwa waajiri wote bila kujali idadi, sivyo?"]),
+    "sdl_not_small": ("card_002", T, True, "haiwahusu waajiri wenye wafanyakazi wachache", r"10 au zaidi", ["Je, SDL haiwahusu waajiri wenye wafanyakazi wachache?"]),
+    "sdl_ten_plus": ("card_002", T, True, "ni kwa waajiri wenye wafanyakazi 10 au zaidi", r"10 au zaidi", ["Je, SDL ni kwa waajiri wenye wafanyakazi 10 au zaidi?", "Je, SDL si kwa waajiri wenye wafanyakazi 10 au zaidi?", "Je, SDL si ni kwa waajiri wenye wafanyakazi 10 au zaidi?"]),
+    "vat_adviser_must": ("card_021", T, True, "anahitaji kusajili VAT hata mauzo yakiwa madogo", r"bila kujali kiasi", ["Je, mshauri mwenye leseni anahitaji kusajili VAT hata mauzo yakiwa madogo?", "Mshauri mwenye leseni lazima ajisajili VAT hata mauzo yakiwa madogo, sivyo?", "Je, mshauri mwenye leseni si lazima ajisajili VAT hata mauzo yakiwa madogo?", "Je, mshauri mwenye leseni si ni lazima ajisajili VAT hata mauzo yakiwa madogo?"]),
+    "vat_adviser_not_need": ("card_021", T, False, "anahitaji kusajili VAT hata mauzo yakiwa madogo", r"bila kujali kiasi", ["Je, mshauri mwenye leseni hahitaji kusajili VAT mauzo yakiwa madogo?"]),
+    "vat_engineer_must": ("st:vat_professional_services", T, True, "anahitaji kusajili VAT", r"bila kujali kiasi", ["Je, mhandisi mwenye leseni anahitaji kusajili VAT?", "Mhandisi mwenye leseni lazima ajisajili VAT, sivyo?", "Je, mhandisi mwenye leseni si lazima ajisajili VAT?", "Je, mhandisi mwenye leseni si ni lazima ajisajili VAT?"]),
+    "vat_engineer_not_need": ("st:vat_professional_services", T, False, "anahitaji kusajili VAT", r"bila kujali kiasi", ["Je, mhandisi mwenye leseni hahitaji kusajili VAT?"]),
+}
+
+
+def claim_lead(cid):
+    """The FULL lead of a claim: the verdict word and its restatement, e.g. 'Ndiyo, ni ya mwajiri.'"""
+    c = CLAIMS[cid]
+    return ("Ndiyo, " if c[2] else "Hapana, ") + c[3] + "."
+
+
+# (sid, question, ask, lead, claim id): the pool the builder reads
+AN15 = [(c[0], q, c[1], claim_lead(cid), cid) for cid, c in CLAIMS.items() for q in c[5]]

@@ -53,11 +53,13 @@ def _nums(text):
     return {_norm_num(m) for m in _NUM.findall(text or "")}
 
 
+_LEAD_RX = re.compile(r"^(Ndiyo|Hapana)(?:,\s[^.!?]{3,120})?\.\s")
+
+
 def _lead_split(ans):
-    for lead in ("Ndiyo.", "Hapana."):
-        if ans.startswith(lead + " "):
-            return lead, ans[len(lead) + 1:]
-    return "", ans
+    """('Ndiyo.' | 'Hapana.' | '', the rest). A lead may carry its RESTATEMENT ('Ndiyo, ni ya mwajiri.': founder 2026-12-12); the restatement is part of the lead, the rest is the fact sentence(s)."""
+    m = _LEAD_RX.match(ans)
+    return (m.group(1) + ".", ans[m.end():]) if m else ("", ans)
 
 
 def a1(r, B=None):
@@ -230,6 +232,15 @@ def a10(r, B=None):
           sentence does, the reply took the wrong sentence."""
     if r["kind"] != "answer" or not r.get("covers"):
         return []
+    import build_dataset as BD0
+    if r["id"] not in _old_valid_ids():
+        facts_all = " ".join(r.get("facts") or [])
+        for qrx, covered, phrase in BD0.QUAL_UNCOVERED:          # limb (c) (founder, 2026-12-12, row q18_07498): a qualifier of the question that NO fact carries ('kustaafu mapema') must be named with S1, never silently ignored
+            if qrx.search(r["question"]) and not covered.search(facts_all) and ("Sina taarifa kuhusu " + phrase + ".") not in r["answer"]:
+                return ["the question's qualifier (" + phrase + ") is carried by no fact and the reply does not say so with S1"]
+            s1 = "Sina taarifa kuhusu " + phrase + "."
+            if s1 in r["answer"] and covered.search(r["answer"].replace(s1, "")):
+                return ["the reply says it has no information on (" + phrase + ") and states it in the same answer"]
     if r["id"] in _old_valid_ids():          # the v17 valid file is the FIXED yardstick for the stop number (old-valid eval_loss 0.0866): its 35 A10 hits are reported, never edited (hand-read: mostly generic words like "annual", "before", "kuendesha")
         return []
     import build_dataset as BD
@@ -265,7 +276,65 @@ def a10(r, B=None):
     return []
 
 
-CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10)]
+_NEGQ = re.compile(r"\b(?:si|siyo|sio)\b|\b(?:hak|hah|hai|haw|haz|hau|ham|hat)(?!ika\b|imu\b|ua\b|ari\b)[a-z]{2,}\b", re.I)
+_JE = re.compile(r"(?i)^\s*(?:[a-z]+,\s*)?je\b")
+
+
+def _source_text(r):
+    """The verified text of the row's source statement ('' when unknown): a restatement may rest on a sentence of the statement the reply did not need to quote."""
+    import build_dataset as BD
+    return BD.SOURCES.get(r.get("source"), {}).get("text", "")
+
+
+def a11(r, B=None):
+    """A11 yes_no_polarity (founder ruling, 2026-12-12, native speaker, row q18_01970: 'Je, SDL si ya mwajiri?' asks to CONFIRM that SDL is the employer's; the generator read 'si' as a negation and led 'Hapana'). A 'si X?' / 'si ni X?' / 'siyo X?'
+    question, and a negative-verb question ('haikatwi'), asks to confirm X: the lead is Ndiyo when the facts make X true and Hapana when they make it false, and is followed at once by a restatement ('Ndiyo, ni ya mwajiri.').
+    Every such row must carry the `claim` that declared it (scripts/qwen17/v18_questions.CLAIMS); the lead is RE-DERIVED here from the claim table (never from the question's wording), the restatement must open the answer, and the
+    claim's `supports` pattern must match a fact (a restatement the facts do not carry is a contradiction). A negatively phrased Je-question with a lead and no declared claim fails."""
+    if r["kind"] != "answer" or not r.get("covers") or r["id"] in _old_valid_ids():
+        return []
+    q, a = r["question"], r["answer"]
+    cid = r.get("claim")
+    if not cid:
+        if _JE.match(q) and _NEGQ.search(q) and re.match(r"(?:Ndiyo|Hapana)\b", a):
+            return ["a negatively phrased yes/no question with a lead and no declared claim (v18_questions.CLAIMS)"]
+        return []
+    import v18_questions as V2
+    c = V2.CLAIMS.get(cid)
+    if not c:
+        return ["unknown claim " + str(cid)]
+    exp = V2.claim_lead(cid)
+    if not a.startswith(exp + " "):
+        word = "Ndiyo" if c[2] else "Hapana"
+        if not a.startswith(word):
+            return ["lead polarity contradicts the fact: the claim is " + ("true" if c[2] else "false") + ", the answer opens '" + a[:30] + "'"]
+        return ["the lead has no restatement or a wrong one (expected '" + exp + "')"]
+    if not any(re.search(c[4], f) for f in list(r.get("facts") or []) + [_lead_split(a)[1], _source_text(r)]):          # the fact sentence the reply carries is a verified sentence; the served index row may state the same thing in English
+        return ["the claim's restatement is not grounded in the facts (" + c[4] + ")"]
+    return []
+
+
+def a12(r, B=None):
+    """A12 multipart_keeps_answering_sentences (founder, 2026-12-12, row q18_03046: a two-part question, DSE discount AND unlisted companies, answered with the DSE sentence only). A multi-part question (the nominator `multipart.looks_multipart`)
+    must be answered with EVERY sentence of its fact that answers the question's ask: a reply may not drop a fact sentence that matches the ask's cue words. Rows answered with S1 (an uncovered part) are governed by A7."""
+    if r["kind"] != "answer" or not r.get("covers") or r["id"] in _old_valid_ids() or "Sina taarifa" in r["answer"]:
+        return []
+    import build_dataset as BD
+    import multipart as MP
+    rx = BD.CUES.get(r.get("ask_type"))
+    if not rx or not r.get("facts") or not BD._multipart(r["question"]):
+        return []
+    lead, reply = _lead_split(r["answer"])
+    rw = BD._words6(reply)
+    src = max(r["facts"], key=lambda f: len(BD._words6(f) & rw))
+    for sent in _sent_split(src):
+        w = BD._words6(sent)
+        if w and re.search(rx, sent, re.I) and len(w & rw) / len(w) < 0.6:
+            return ["a multi-part question answered without a fact sentence that answers its ask: " + sent[:70]]
+    return []
+
+
+CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12)]
 
 
 def audit(rows, B):
@@ -325,6 +394,8 @@ def plant(B):
         "A9_lead_consistent": ans("Ndiyo. Si kila biashara.", ["x"]),
         "A10_qualifier_honoured": ans("Ndiyo. Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka.", ["Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka. Mtoa huduma za kitaalamu mwenye leseni anajisajili VAT bila kujali kiasi cha mauzo."], question="Mhandisi mwenye leseni anahitaji kusajili VAT?", qual="mtoa huduma wa kitaalamu"),
         "A7_multipart_uncovered_has_s1": ans("Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5.", ["x"], template="apst:nssf_penalty:9", question="nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?"),
+        "A11_yes_no_polarity": ans("Hapana, ni ya mwajiri. SDL inalipwa na mwajiri peke yake.", ["SDL inalipwa na mwajiri peke yake. Haikatwi kwenye mshahara wa mfanyakazi."], question="Je, SDL si ya mwajiri?", claim="sdl_employer"),
+        "A12_multipart_keeps_sentences": ans("Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu.", ["Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu."], question="nimesikia kampuni za DSE zinapata punguzo, na hali ikoje kwa kampuni zisizoorodheshwa?", ask_type="rate_amount"),
     }
     good = {
         "A1_answer_numbers_in_facts": ans("Kiwango ni asilimia 3.5.", ["SDL ni asilimia 3.5"]),
@@ -335,6 +406,8 @@ def plant(B):
         "A9_lead_consistent": ans("Ndiyo. Aliyesajiliwa VAT anatumia EFD kila mara.", ["x"]),
         "A10_qualifier_honoured": ans("Ndiyo. Mtoa huduma za kitaalamu mwenye leseni anajisajili VAT bila kujali kiasi cha mauzo.", ["Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka. Mtoa huduma za kitaalamu mwenye leseni anajisajili VAT bila kujali kiasi cha mauzo."], question="Mhandisi mwenye leseni anahitaji kusajili VAT?", qual="mtoa huduma wa kitaalamu"),
         "A7_multipart_uncovered_has_s1": ans("Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5. Sina taarifa kuhusu kulipa kwa awamu.", ["x"], template="apst:nssf_penalty:9", question="nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?"),
+        "A11_yes_no_polarity": ans("Ndiyo, ni ya mwajiri. SDL inalipwa na mwajiri peke yake.", ["SDL inalipwa na mwajiri peke yake. Haikatwi kwenye mshahara wa mfanyakazi."], question="Je, SDL si ya mwajiri?", claim="sdl_employer"),
+        "A12_multipart_keeps_sentences": ans("Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu.", ["Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu."], question="nimesikia kampuni za DSE zinapata punguzo, na hali ikoje kwa kampuni zisizoorodheshwa?", ask_type="rate_amount"),
     }
     fn = dict(CHECKS)
     return ({k: bool(fn[k](r, B)) for k, r in bad.items()}, {k: not fn[k](r, B) for k, r in good.items()})
