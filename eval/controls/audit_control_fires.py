@@ -175,7 +175,7 @@ HOLDS = {
     'D-FIDELITY-9 widening (fact path / figure-bearing questions)': {
         'state': 'HELD',
         'decided': '2026-10-10',
-        'expires': '2026-12-10',  # EXTENDED 2026-11-11 from 2026-11-10: the pilot has not run, so there are no firings to decide on
+        'expires': '2027-01-10',  # EXTENDED 2026-12-12 (founder) from 2026-12-10 (earlier 2026-11-11): the pilot has not run (no participant firings to decide on) and the post-training deploy (v18, Qwen writer) will change the answer path this control sits on; decide after the deploy or the first pilot traffic, whichever comes first
         'why': ('WIRED, compute-path only, gated on the QUESTION supplying no figure at all. '
                 'Two widenings are deliberately not taken and each has a measured reason, not '
                 'a hunch. '
@@ -241,7 +241,7 @@ HOLDS = {
     'incidence renderer route': {
         'state': 'HELD',
         'decided': '2026-10-10',
-        'expires': '2026-12-10',  # EXTENDED 2026-11-11 from 2026-11-10: the pilot has not run, so there are no firings to decide on
+        'expires': '2027-01-10',  # EXTENDED 2026-12-12 (founder) from 2026-12-10 (earlier 2026-11-11): the pilot has not run (no participant firings to decide on) and the post-training deploy (v18, Qwen writer) will change the answer path this control sits on; decide after the deploy or the first pilot traffic, whichever comes first
         'why': ('the incidence renderer exists, carries its own contract (it must name who '
                 'pays AND state the deduction polarity) and is exercised by '
                 'tests/test_levy_renderer_split.py -- but nothing routes an incidence ASK to '
