@@ -165,7 +165,11 @@ def test_the_audit_report_is_for_this_dataset_and_clean():
         h.update(io.open(os.path.join(V18, fn), "rb").read())
     assert rep["dataset_sha256"] == h.hexdigest() and rep["failures"] == 0
     s = json.load(io.open(os.path.join(REPO, "docs", "founder_sample_30_v18.json"), encoding="utf-8"))
-    assert s["dataset_sha256"] == h.hexdigest() and len(s["picks"]) == 30 and all(p["verdict"] is None for p in s["picks"]) and s["recorded_by"] is None, "no verdict may be recorded by the assistant"
+    assert s["dataset_sha256"] == h.hexdigest() and len(s["picks"]) == 30
+    if s["recorded_by"] is None:                                                       # not yet read: no verdict anywhere
+        assert all(p["verdict"] is None for p in s["picks"])
+    else:                                                                              # recorded only by the founder's instruction (`v18_finish.py record`), every verdict a real one; the hash above still pins it to THIS dataset
+        assert s["recorded_by"] == "founder" and all(p["verdict"] == "approve" or str(p["verdict"]).startswith("reject:") for p in s["picks"])
 
 
 def test_importing_the_builder_module_loads_nothing_heavy():
