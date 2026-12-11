@@ -3,38 +3,43 @@
  "generated": {
   "safety_and_twins": 1150,
   "zanzibar": 98,
-  "writer": 9275,
+  "writer": 9421,
   "attractor_facts_found": 9,
-  "question_pool": 2866,
+  "question_pool": 2890,
   "writer_stats": {
    "questions_used_seed": 58,
    "questions_used_para": 44,
    "questions_used_qs": 31,
-   "questions_used_an15": 23,
+   "questions_used_an15": 47,
    "questions_used_authored": 2710
   },
-  "abstain_share_train_answers": 0.1825
+  "abstain_share_train_answers": 0.1836
  },
  "dropped": {
   "sealed_exact": 33,
   "sealed_8gram": 13,
-  "duplicate": 150,
+  "duplicate": 145,
   "label_conflict_with_the_v17_bundle": 6,
-  "audit_A10": 386,
-  "polar_wrong_lead": 241,
+  "audit_A10": 380,
+  "polar_wrong_lead": 268,
+  "audit_A12": 208,
   "authority_text": 18,
-  "sealed_paraphrase": 237,
+  "sealed_paraphrase": 234,
   "label_conflict_inside_v18": 0,
-  "replay_rows_failing_A10": 163,
-  "train_row_near_duplicate_of_a_valid_question": 89
+  "replay_rows_failing_A10": 386,
+  "replay_rows_failing_by_rule": {
+   "A12": 220,
+   "A10": 166
+  },
+  "train_row_near_duplicate_of_a_valid_question": 88
  },
- "kept_new_rows": 9439,
- "new_train": 8207,
- "new_valid": 1197,
- "replay_rows": 1946,
+ "kept_new_rows": 9364,
+ "new_train": 8156,
+ "new_valid": 1173,
+ "replay_rows": 1947,
  "old_valid_kept": 1520,
- "train_total": 10153,
- "valid_total": 2717,
+ "train_total": 10103,
+ "valid_total": 2693,
  "by_class_rows": {
   "emergency": {
    "valid": 68,
@@ -69,8 +74,8 @@
    "valid": 9
   },
   "writer": {
-   "train": 7317,
-   "valid": 900
+   "train": 7266,
+   "valid": 876
   }
  },
  "by_class_situations": {
@@ -107,7 +112,7 @@
    "valid": 2
   },
   "writer": {
-   "train": 342,
+   "train": 341,
    "valid": 28
   }
  },
@@ -150,15 +155,15 @@
   "SC03": 57,
   "AN01": 21,
   "H01": 6,
-  "AN12": 5210,
-  "AN13": 1730,
-  "H08": 1142,
+  "AN12": 5164,
+  "AN13": 1703,
+  "H08": 1140,
   "H09": 135
  },
  "paraphrase_guard": {
   "threshold": 0.95,
   "sealed_strict_questions": 397,
-  "unique_questions_dropped": 86,
+  "unique_questions_dropped": 85,
   "within_1e-5_of_threshold": 0
  },
  "defective_rows_excluded_from_replay": [
