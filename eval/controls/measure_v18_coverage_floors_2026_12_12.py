@@ -63,11 +63,14 @@ def main():
     key_of_src = {sid: s.get("fact_key") for sid, s in B.SOURCES.items()}
     for k in servable:
         sit = {"train": set(), "valid": set()}
+        lit = {"train": set(), "valid": set()}
         row_text = B.KEY2ROW[k]
         for r in ans:
-            if key_of_src.get(r.get("source")) == k or row_text in (r.get("facts") or []):
+            if key_of_src.get(r.get("source")) == k:                                            # STRICT: the row's own source statement is this fact's (the fact that ANSWERS the row)
                 sit[r["_side"]].add(situation_of(r))
-        b_tab[k] = {"topic": B.FACT_TOPIC[k], "train": len(sit["train"]), "valid": len(sit["valid"])}
+            if key_of_src.get(r.get("source")) == k or row_text in (r.get("facts") or []):      # the pre-registered text literally: its "or" clause also admits a fact shown only as a DISTRACTOR
+                lit[r["_side"]].add(situation_of(r))
+        b_tab[k] = {"topic": B.FACT_TOPIC[k], "train": len(sit["train"]), "valid": len(sit["valid"]), "literal_train": len(lit["train"]), "literal_valid": len(lit["valid"])}
     # ---- understand rules (floor c)
     und = [r for r in rows if r["kind"] == "understand"]
     grid = io.open(os.path.join(REPO, "docs", "chike_coverage_grid.md"), encoding="utf-8").read()
@@ -143,9 +146,9 @@ def main():
     for c, v in d_tab.items():
         L.append("| %s | %d | %d |" % (c, v["train"], v["valid"]))
     L.append("\n### f\nabstain share of the train answers: %.4f; audit failures in the pinned report: %s\n" % (abst, rep.get("failures")))
-    L.append("\n### b: servable locked facts, distinct situations (train / valid), facts below a floor first\n| fact | topic | train | valid |\n|---|---|---|---|")
+    L.append("\n### b: servable locked facts, distinct situations, facts below a floor first. STRICT = rows whose own source statement is the fact (the measure); LITERAL = the floors file's wording, whose 'or' clause also counts a fact shown only as a distractor (see the erratum)\n| fact | topic | train | valid | literal train | literal valid |\n|---|---|---|---|---|---|")
     for k, v in sorted(b_tab.items(), key=lambda kv: (kv[1]["train"] >= 5 and kv[1]["valid"] >= 1, kv[1]["train"], kv[0])):
-        L.append("| %s | %s | %d | %d |" % (k, v["topic"], v["train"], v["valid"]))
+        L.append("| %s | %s | %d | %d | %d | %d |" % (k, v["topic"], v["train"], v["valid"], v["literal_train"], v["literal_valid"]))
     with io.open(os.path.join(REPO, "docs", "v18_coverage_gaps.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L) + "\n")
     print("gaps:", len(gaps), dict(cnt), "| servable facts", len(servable), "| topics", len(topics))

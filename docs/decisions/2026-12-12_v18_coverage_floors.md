@@ -32,3 +32,6 @@
 - An over-weighted topic (floor e) is cut by dropping the excess AT RANDOM (seeded, recorded), never by quality.
 - A rebuild voids the founder's approval of sha `cc6915d07b70`; a new random 30 is drawn and read.
 - Floors a-d are minimums, not targets: the fill does not exceed what is needed, and the abstain share (f) is rechecked.
+
+## ERRATUM (2026-12-12, written after reading the first measurement's floor-b table, BEFORE any fill; the text above is NOT edited)
+The definition "Row answers a fact" ends in an "or": *the fact's index row text is among the row's `facts`*. For a `covers = true` row the `facts` list holds the answering fact AND distractors, so that clause counts a fact that was only shown as a distractor, and floor b would be overstated. **The operative reading is the strict half: the row's own `source` statement is the fact (the fact that ANSWERS the row).** This is stricter, never looser, so it can only add gaps. `docs/v18_coverage_gaps.md` reports both (strict as the measure, the literal wording beside it) so the difference is visible.
