@@ -61,12 +61,13 @@ print("rows: stop slice", len(SLICE), "(ids sha pinned) | new v18 valid rows", l
 C4 = r'''# CELL 4 - ONE PROCESS PER GPU (GPU0 = checkpoint-1400, GPU1 = v18 checkpoint-200). HARD WATCHDOG: after WATCHDOG_MINUTES from the start of the notebook both are terminated and what is on disk is reported (the workers write every 25 rows).
 import subprocess, time
 out_dir = WORK + "/smoke_out"; os.makedirs(out_dir, exist_ok=True)
-PROCS = {}
+PROCS, LOGS = {}, []
 for gpu, label in ((0, "ckpt1400"), (1, "v18ck200")):
     cfg = {"label": label, "adapter_dir": ADAPTERS[label], "repo_dir": REPO_DIR, "out_dir": out_dir, "gpu_index": gpu}
     path = WORK + "/smoke_cfg_diag_%s.json" % label; json.dump(cfg, open(path, "w"), indent=1)
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True", TOKENIZERS_PARALLELISM="false")
     lf = open(WORK + "/smoke_diag_%s.log" % label, "w")
+    LOGS.append(lf)
     PROCS[label] = subprocess.Popen([sys.executable, REPO_DIR + "/scripts/qwen17/topup_diag_worker.py", path], stdout=lf, stderr=subprocess.STDOUT, env=env, cwd=WORK)
 WATCHDOG_FIRED = False
 while any(p.poll() is None for p in PROCS.values()):
@@ -85,6 +86,7 @@ while any(p.poll() is None for p in PROCS.values()):
         for p in PROCS.values():
             if p.poll() is None: p.kill()
         break
+for _f in LOGS: _f.close()
 print("worker exit codes:", {k: p.poll() for k, p in PROCS.items()}, "| watchdog fired:", WATCHDOG_FIRED)
 '''
 
