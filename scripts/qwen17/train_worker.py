@@ -245,7 +245,7 @@ def is_topup():
 
 def topup_path_guard(path_in_repo):
     """A top-up may write ONLY under checkpoints_v18/ and adapter_v18/: never the root of the repo (the v17 adapter) and never checkpoints/ (the v17 checkpoints)."""
-    assert path_in_repo.startswith(("checkpoints_v18/", "adapter_v18")), "refused: a top-up may not write to " + repr(path_in_repo)
+    assert path_in_repo.startswith(("checkpoints_v18/", "checkpoints_v18b/", "adapter_v18")), "refused: a top-up may not write to " + repr(path_in_repo)      # checkpoints_v18b/ and adapter_v18b: the ONE pre-registered restart (2026-12-12 stop diagnosis), a separate path so the v18 files and marker are untouched
     return path_in_repo
 
 
@@ -273,7 +273,7 @@ def mirror_checkpoint_now(path):
     repo = upload_guard(target_repo())
     api = open_repo(repo)
     if is_topup():
-        dest = topup_path_guard(TOPUP_PUSH)
+        dest = topup_path_guard(CFG.get("push_subdir") or TOPUP_PUSH)
         api.upload_folder(folder_path=path, repo_id=repo, path_in_repo=dest, delete_patterns=[dest + "/*"], commit_message="checkpoint " + os.path.basename(path))
     else:
         api.upload_folder(folder_path=path, repo_id=repo, path_in_repo="checkpoints/latest", delete_patterns=["checkpoints/latest/*"], commit_message="checkpoint " + os.path.basename(path))
@@ -508,7 +508,7 @@ def run_full(local, rank, world, enc_train, enc_valid, collate, stats):
                        "max_seq": CFG["max_seq"], "global_steps": trainer.state.global_step, "parallel": CFG["parallel"], "processes": world}, open(os.path.join(final_dir, "training_manifest.json"), "w"), indent=1)
             repo = upload_guard(target_repo())
             api = open_repo(repo)
-            dest = topup_path_guard(TOPUP_FINAL) if is_topup() else "."
+            dest = topup_path_guard(CFG.get("final_subdir") or TOPUP_FINAL) if is_topup() else "."
             api.upload_folder(folder_path=final_dir, repo_id=repo, path_in_repo=dest, commit_message=("qwen17 v18 top-up adapter" if is_topup() else "qwen17 adapter") + ", dataset sha256 " + CFG["receipt_sha256"][:12])
             print("UPLOADED the final adapter to", repo, "path", dest, "(private)", flush=True)
         elif stopped:
@@ -516,7 +516,7 @@ def run_full(local, rank, world, enc_train, enc_valid, collate, stats):
             api = open_repo(repo)
             marker = os.path.join(CFG["out_dir"], "stop_rule.json")
             json.dump(dict(stopped, dataset_sha256=CFG["receipt_sha256"], note="stop rule fired: the v18 top-up is NOT final; the founder decides"), open(marker, "w"), indent=1)
-            api.upload_file(path_or_fileobj=marker, path_in_repo=topup_path_guard(TOPUP_STOP_MARKER), repo_id=repo, commit_message="v18 top-up STOPPED by the old-valid stop rule at step %s" % stopped["step"])
+            api.upload_file(path_or_fileobj=marker, path_in_repo=topup_path_guard(CFG.get("marker_path") or TOPUP_STOP_MARKER), repo_id=repo, commit_message="v18 top-up STOPPED by the old-valid stop rule at step %s" % stopped["step"])
             print("STOPPED BY THE RULE (old-valid eval_loss %s > %s at step %s): marker uploaded, nothing published as final." % (stopped["eval_loss"], stopped["limit"], stopped["step"]), flush=True)
         else:
             print("NOT FINISHED: run the notebook again (it resumes). Nothing was published as final.", flush=True)
@@ -545,6 +545,11 @@ def main(argv=None):
     enc_train, tstat = enc.encode_all(train_rows, "train")
     if CFG["mode"] == "topup":
         valid_rows = [r for r in valid_rows if str(r.get("id", "")).startswith("q17_")]          # the OLD valid rows only: the stop rule's yardstick (the frozen v17 valid split, unchanged in v18)
+        if CFG.get("eval_ids"):          # the CLEAN-slice stop rule (2026-12-12 stop diagnosis, STALE_YARDSTICK branch): evaluate on exactly these old-valid rows, in file order
+            want = list(CFG["eval_ids"])
+            valid_rows = [r for r in valid_rows if r["id"] in set(want)]
+            assert sorted(r["id"] for r in valid_rows) == sorted(want), "the CLEAN slice ids are not all in the old-valid rows"
+            CFG["eval_rows"] = len(valid_rows)
         assert len(valid_rows) >= CFG["eval_rows"], "fewer old-valid rows than the stop rule's slice"
     enc_valid, _vstat = enc.encode_all(valid_rows, "valid")
     lens = sorted(len(e["input_ids"]) for e in enc_train)

@@ -30,11 +30,13 @@ INIT_SUBDIR = "checkpoints/latest"
 INIT_REVISION = "%(init)s"   # checkpoint-1400 of the v17 repo: the weights the top-up starts from (a 40-hex sha, never a branch)
 STOP_EVAL_LOSS = 0.0866              # stop if the loss on the OLD valid rows (the first %(n)d rows of the frozen v17 valid split) rises above this (the checkpoint-1400 value was 0.06662; +0.02)
 OLD_VALID_FIRST150_SHA256 = "%(oldsha)s"     # pins which %(n)d rows the stop rule is measured on
-PUSH_SUBDIR, FINAL_SUBDIR = "checkpoints_v18/latest", "adapter_v18"      # the ONLY paths this notebook writes in the v17 repo (the worker refuses any other)'''
+PUSH_SUBDIR, FINAL_SUBDIR = "checkpoints_v18/latest", "adapter_v18"      # the ONLY paths this notebook writes in the v17 repo (the worker refuses any other)
+MARKER_PATH = "checkpoints_v18/stop_rule.json"      # where a stop rule of THIS run leaves its marker; a later run of this notebook refuses while it is there
+EVAL_IDS = None                                     # None = the first 150 old-valid rows (the original stop rule); a list = exactly those old-valid rows (the CLEAN-slice rule)'''
 
 MODE_ASSERT = '''assert MODE in ("smoke", "full", "topup"), MODE
 if MODE == "topup":
-    assert PUSH_SUBDIR == "checkpoints_v18/latest" and FINAL_SUBDIR == "adapter_v18", "a top-up may write ONLY under checkpoints_v18/latest and adapter_v18 of the v17 adapter repo"
+    assert (PUSH_SUBDIR, FINAL_SUBDIR, MARKER_PATH) in (("checkpoints_v18/latest", "adapter_v18", "checkpoints_v18/stop_rule.json"), ("checkpoints_v18b/latest", "adapter_v18b", "checkpoints_v18b/stop_rule.json")), "a top-up may write ONLY under checkpoints_v18/ + adapter_v18 (the top-up) or checkpoints_v18b/ + adapter_v18b (the one pre-registered restart) of the v17 adapter repo"
     assert INIT_REPO == ADAPTER_REPO and len(INIT_REVISION) == 40 and INIT_SUBDIR == "checkpoints/latest", "the top-up starts from the pinned checkpoint-1400 of the v17 repo"'''
 
 BUNDLE_CHECK = '''assert RECEIPT.get("sealed_eval_files_in_bundle") == [], "a sealed eval file is in the bundle"
@@ -51,10 +53,10 @@ HELPERS = '''INIT_ADAPTER_DIR = None
 
 
 def stop_marker_present():
-    """True if a previous session of THIS top-up stopped by the old-valid rule (the worker uploads checkpoints_v18/stop_rule.json): the notebook then REFUSES to continue; the founder decides."""
+    """True if a previous session of THIS run stopped by its stop rule (the worker uploads MARKER_PATH): the notebook then REFUSES to continue; the founder decides."""
     try:
         from huggingface_hub import hf_hub_download
-        p = hf_hub_download(ADAPTER_REPO, "checkpoints_v18/stop_rule.json", token=hf_token())
+        p = hf_hub_download(ADAPTER_REPO, MARKER_PATH, token=hf_token())
         print("STOP MARKER FOUND:", open(p).read())
         return True
     except Exception:
@@ -83,6 +85,110 @@ RUN_BRANCH = '''    assert not stop_marker_present(), "a previous session of thi
     launch(phase="full", resume_path=RESUME_PATH)'''
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# THE TWO PRE-REGISTERED FOLLOW-UP NOTEBOOKS of the stop diagnosis (docs/decisions/2026-12-12_topup_stop_diagnosis_rule.md). PREPARED, NOT RUN. Each REFUSES until the committed verdict file says it is the one the rule chose
+# (and, for the resume, until the founder's clearance decision is committed): the numbers and shas below are read from files that do not exist until the diagnostic report has been applied.
+VERDICT_FILE = os.path.join(REPO, "eval", "results", "topup_stop_verdict_2026_12_12.json")           # written by scripts/qwen17/topup_stop_apply_rule.py <report> --write
+CLEARANCE_FILE = os.path.join(REPO, "docs", "decisions", "2026-12-12_topup_marker_clearance.json")   # the FOUNDER's recorded decision to clear the step-200 marker (only for the resume branch)
+RESUME_OUT = os.path.join(REPO, "qwen17_kaggle", "topup_resume_clean_qwen17.ipynb")
+RESTART_OUT = os.path.join(REPO, "qwen17_kaggle", "topup_restart_lr2e5_qwen17.ipynb")
+CK200_REVISION = "23f7fbab55021ce503e8b85eeb46a6da3e01e387"          # v18 top-up checkpoint-200 (the step the stop rule fired at)
+
+VARIANT_RESUME = """# THE STALE-YARDSTICK BRANCH: RESUME from the v18 checkpoint-200 with the CLEAN-slice stop rule (founder's pre-registered rule; nothing else changes). It REFUSES unless the generator filled these from committed files.
+RESUME_REVISION = "%(ck200)s"                       # checkpoint-200 of checkpoints_v18/latest (a 40-hex sha, never a branch)
+VERDICT_FILE_SHA256 = "%(vsha)s"                     # sha256 of eval/results/topup_stop_verdict_2026_12_12.json, which must say STALE_YARDSTICK. EMPTY = the rule did not choose this branch (or has not been applied): refused
+CLEARANCE_SHA256 = "%(csha)s"                       # sha256 of docs/decisions/2026-12-12_topup_marker_clearance.json: the founder's RECORDED decision to clear the step-200 marker. EMPTY = refused
+CLEAN_STOP_VALUE = %(stop)s                          # CLEAN1400 + 0.02 from the report: stop if the eval_loss on the CLEAN slice rows exceeds it (evaluated every 200 steps)
+EVAL_IDS = %(ids)s
+STOP_EVAL_LOSS = CLEAN_STOP_VALUE if CLEAN_STOP_VALUE is not None else 0.0      # the CLEAN-slice rule replaces 0.0866 in this branch; None = refused later"""
+
+VARIANT_RESTART = """# THE FORGETTING BRANCH: ONE restart from checkpoint-1400 at LR 2e-5 (everything else unchanged; the ORIGINAL stop rule 0.0866 on the full 150 slice), into a FRESH path so the v18 files and marker are untouched. If this stops too: STOP and report.
+VERDICT_FILE_SHA256 = "%(vsha)s"                     # sha256 of eval/results/topup_stop_verdict_2026_12_12.json, which must say FORGETTING. EMPTY = refused"""
+
+HELPERS_RESUME = """
+
+def clear_marker_with_founder_decision():
+    '''The v18 stop marker (checkpoints_v18/stop_rule.json) is cleared ONLY because a founder decision is recorded (CLEARANCE_SHA256, pinned in this notebook): it is MOVED to checkpoints_v18/stop_rule_step200_cleared.json in ONE commit (never deleted without a copy).'''
+    from huggingface_hub import HfApi, hf_hub_download, CommitOperationAdd, CommitOperationDelete
+    try:
+        p = hf_hub_download(ADAPTER_REPO, MARKER_PATH, token=hf_token())
+    except Exception:
+        print("the step-200 marker is already cleared")
+        return
+    body = json.load(open(p))
+    assert body.get("step") == 200 and abs(body.get("eval_loss", 0) - 0.08805454522371292) < 1e-9, "the marker is not the step-200 stop this decision was recorded for: %s" % body
+    body["cleared_by_founder_decision_sha256"] = CLEARANCE_SHA256
+    dest = "checkpoints_v18/stop_rule_step200_cleared.json"
+    assert MARKER_PATH.startswith("checkpoints_v18/") and dest.startswith("checkpoints_v18/")
+    HfApi(token=hf_token()).create_commit(repo_id=ADAPTER_REPO, operations=[CommitOperationAdd(path_in_repo=dest, path_or_fileobj=json.dumps(body, indent=1).encode("utf-8")), CommitOperationDelete(path_in_repo=MARKER_PATH)],
+                                          commit_message="clear the v18 step-200 stop marker by the founder's recorded decision " + CLEARANCE_SHA256[:12])
+    print("MARKER CLEARED by the recorded founder decision", CLEARANCE_SHA256[:12])
+
+
+def check_resume_is_checkpoint_200(path):
+    '''The hub's checkpoints_v18/latest must still BE checkpoint-200 (a different adapter at step 200 is refused): compared byte for byte with the pinned revision.'''
+    import hashlib
+    st = json.load(open(os.path.join(path, "trainer_state.json")))
+    if st["global_step"] != 200:
+        print("resuming from step", st["global_step"], "(a later session of this branch)")
+        return
+    from huggingface_hub import hf_hub_download
+    pinned = hf_hub_download(ADAPTER_REPO, PUSH_SUBDIR + "/adapter_model.safetensors", revision=RESUME_REVISION, token=hf_token())
+    h = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
+    assert h(pinned) == h(os.path.join(path, "adapter_model.safetensors")), "the step-200 checkpoint on the hub is not the pinned revision %s" % RESUME_REVISION[:12]
+    print("resume checkpoint is byte-identical to the pinned revision", RESUME_REVISION[:12])"""
+
+RUN_BRANCH_RESUME = """    import re as _re
+    assert _re.fullmatch(r"[0-9a-f]{64}", VERDICT_FILE_SHA256 or "") and _re.fullmatch(r"[0-9a-f]{64}", CLEARANCE_SHA256 or "") and CLEAN_STOP_VALUE is not None and EVAL_IDS, "NOT READY: the stop diagnosis has not chosen the resume branch (verdict file STALE_YARDSTICK) or the founder's marker-clearance decision is not recorded; regenerate this notebook after both are committed"
+    clear_marker_with_founder_decision()
+    RESUME_PATH = find_resume()
+    assert RESUME_PATH is not None, "no checkpoint to resume from on the hub (checkpoints_v18/latest)"
+    check_resume_is_checkpoint_200(RESUME_PATH)
+    launch(phase="full", resume_path=RESUME_PATH)"""
+
+RUN_BRANCH_RESTART_CHECK = """    import re as _re
+    assert _re.fullmatch(r"[0-9a-f]{64}", VERDICT_FILE_SHA256 or ""), "NOT READY: the stop diagnosis has not chosen the restart branch (verdict file FORGETTING); regenerate this notebook after the verdict is committed"
+"""
+
+
+def read_verdict():
+    if not os.path.exists(VERDICT_FILE):
+        return None, ""
+    raw = io.open(VERDICT_FILE, "rb").read()
+    return json.loads(raw.decode("utf-8")), hashlib.sha256(raw).hexdigest()
+
+
+def read_clearance(vsha):
+    """The founder's recorded decision, valid only if it names THIS verdict file."""
+    if not os.path.exists(CLEARANCE_FILE):
+        return ""
+    raw = io.open(CLEARANCE_FILE, "rb").read()
+    d = json.loads(raw.decode("utf-8"))
+    ok = d.get("recorded_by") == "founder" and d.get("decision") == "clear_marker_resume_clean_slice" and d.get("verdict_file_sha256") == vsha
+    return hashlib.sha256(raw).hexdigest() if ok else ""
+
+
+def variant_cell1(src, variant):
+    """Variant edits of cell 1 (applied after the base top-up edits)."""
+    v, vsha = read_verdict()
+    if variant == "restart_lr2e5":
+        ok = bool(v and v.get("verdict") == "FORGETTING")
+        src = _sub(src, "LEARNING_RATE = 5e-5                 # the top-up's (the v17 run used 1e-4)", "LEARNING_RATE = 2e-5                 # THE ONE RESTART (the original top-up used 5e-5)")
+        src = _sub(src, 'PUSH_SUBDIR, FINAL_SUBDIR = "checkpoints_v18/latest", "adapter_v18"', 'PUSH_SUBDIR, FINAL_SUBDIR = "checkpoints_v18b/latest", "adapter_v18b"')
+        src = _sub(src, 'MARKER_PATH = "checkpoints_v18/stop_rule.json"', 'MARKER_PATH = "checkpoints_v18b/stop_rule.json"')
+        src = _sub(src, "EVAL_IDS = None ", VARIANT_RESTART % {"vsha": vsha if ok else ""} + chr(10) + "EVAL_IDS = None ")
+    elif variant == "resume_clean":
+        ok = bool(v and v.get("verdict") == "STALE_YARDSTICK")
+        block = VARIANT_RESUME % {"ck200": CK200_REVISION, "vsha": vsha if ok else "", "csha": read_clearance(vsha) if ok else "",
+                                  "stop": repr(v["clean_stop_value"]) if ok else "None", "ids": repr(v["clean_ids"]) if ok else "None"}
+        src = _sub(src, "STOP_EVAL_LOSS = 0.0866 ", "_ORIGINAL_STOP_NOT_USED_HERE = 0.0866 ")
+        src = _sub(src, "EVAL_IDS = None ", "_BASE_EVAL_IDS = None ")
+        src = _sub(src, "MARKER_PATH = ", block + chr(10) + "MARKER_PATH = ")
+    else:
+        assert variant == "base", variant
+    return src
+
+
 def approved_v18_sha():
     """The dataset sha256 of the v18 dataset IF the founder's verdicts on its random 30 are recorded and the training gate is cleared; else '' (the generated notebook then refuses to run until it is regenerated after the approval)."""
     import training_gate as TG
@@ -104,7 +210,7 @@ def _sub(src, a, b):
     return src.replace(a, b)
 
 
-def topup_transform(cells, approved_sha):
+def topup_transform(cells, approved_sha, variant="base"):
     """cells: [(kind, source)] of the training notebook -> the top-up cells."""
     out = []
     for kind, src in cells:
@@ -116,6 +222,7 @@ def topup_transform(cells, approved_sha):
             src = _sub(src, "SEED = 17", SETTINGS % {"approved": approved_sha, "init": INIT_REVISION, "n": N_OLD_VALID, "oldsha": first150_old_valid_sha()})
             # the notebook's own mode assert only knew smoke / full: a top-up died on it in 12 s on Kaggle (2026-12-12). It now knows topup AND re-asserts the only places a top-up may write.
             src = _sub(src, 'assert MODE in ("smoke", "full"), MODE', MODE_ASSERT)
+            src = variant_cell1(src, variant)
         elif kind == "code" and "# CELL 3: the data bundle" in src:
             src = _sub(src, 'assert RECEIPT.get("sealed_eval_files_in_bundle") == [], "a sealed eval file is in the bundle"', BUNDLE_CHECK)
         elif kind == "code" and "# CELL 4: the worker" in src:
@@ -124,19 +231,26 @@ def topup_transform(cells, approved_sha):
     if MODE in ("full", "topup"):''')
             src = _sub(src, 'allow_patterns=["checkpoints/latest/*"]', 'allow_patterns=[(PUSH_SUBDIR if MODE == "topup" else "checkpoints/latest") + "/*"]')
             src = _sub(src, 'c = os.path.join(d, "checkpoints", "latest")', 'c = os.path.join(d, *((PUSH_SUBDIR if MODE == "topup" else "checkpoints/latest").split("/")))')
-            src = _sub(src, '"seed": SEED, "resume_path": resume_path,', '"seed": SEED, "resume_path": resume_path, "init_adapter_dir": INIT_ADAPTER_DIR, "stop_eval_loss": STOP_EVAL_LOSS,')
+            src = _sub(src, '"seed": SEED, "resume_path": resume_path,', '"seed": SEED, "resume_path": resume_path, "init_adapter_dir": INIT_ADAPTER_DIR, "stop_eval_loss": STOP_EVAL_LOSS, "push_subdir": PUSH_SUBDIR, "final_subdir": FINAL_SUBDIR, "marker_path": MARKER_PATH, "eval_ids": EVAL_IDS,')
             src = _sub(src, "def worker_command():", HELPERS)
+            if variant == "resume_clean":
+                src = _sub(src, "def worker_command():", HELPERS_RESUME.lstrip(chr(10)) + chr(10) * 2 + chr(10) + "def worker_command():")
         elif kind == "code" and "# CELL 5: run." in src:
+            run_branch = RUN_BRANCH
+            if variant == "resume_clean":
+                run_branch = RUN_BRANCH_RESUME
+            elif variant == "restart_lr2e5":
+                run_branch = RUN_BRANCH_RESTART_CHECK + RUN_BRANCH
             src = _sub(src, '''    RESUME_PATH = find_resume()
-    launch(phase="full", resume_path=RESUME_PATH)''', RUN_BRANCH)
+    launch(phase="full", resume_path=RESUME_PATH)''', run_branch)
         out.append((kind, src))
     return out
 
 
-def build_topup():
+def build_topup(variant="base", out=None):
     worker = io.open(os.path.join(HERE, "train_worker.py"), encoding="utf-8", newline="").read().replace(chr(13) + chr(10), chr(10))
     cells = []
-    for kind, src in topup_transform(K.CELLS, approved_v18_sha()):
+    for kind, src in topup_transform(K.CELLS, approved_v18_sha(), variant):
         src = src.replace("__WORKER_SRC__", repr(worker)).replace("__WORKER_SHA256__", hashlib.sha256(worker.encode("utf-8")).hexdigest())
         lines = src.split(chr(10))
         cell = {"cell_type": kind, "metadata": {}, "source": [l + chr(10) for l in lines[:-1]] + [lines[-1]]}
@@ -145,12 +259,14 @@ def build_topup():
             cell["execution_count"] = None
         cells.append(cell)
     nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
-    with io.open(TOPUP_OUT, "w", encoding="utf-8", newline=chr(10)) as f:
+    with io.open(out or TOPUP_OUT, "w", encoding="utf-8", newline=chr(10)) as f:
         json.dump(nb, f, ensure_ascii=False, indent=1)
         f.write(chr(10))
     return nb
 
 
 if __name__ == "__main__":
-    nb = build_topup()
-    print("wrote", TOPUP_OUT, "|", len(nb["cells"]), "cells | approved sha in the notebook:", approved_v18_sha() or "(EMPTY: not approved yet; the notebook refuses to run)")
+    for variant, out in (("base", TOPUP_OUT), ("resume_clean", RESUME_OUT), ("restart_lr2e5", RESTART_OUT)):
+        nb = build_topup(variant, out)
+        print("wrote", out, "|", len(nb["cells"]), "cells | variant", variant)
+    print("approved sha in the notebooks:", approved_v18_sha() or "(EMPTY: not approved yet; the notebooks refuse to run)")

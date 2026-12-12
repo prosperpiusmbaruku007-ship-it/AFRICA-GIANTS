@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """THE TOP-UP STOP DIAGNOSIS, applied MECHANICALLY (docs/decisions/2026-12-12_topup_stop_diagnosis_rule.md, committed before any per-row loss existed).
 
-    python scripts/qwen17/topup_stop_apply_rule.py <diagnostic report.json>       # prints the verdict and the numbers behind it; exit 0 STALE_YARDSTICK / FORGETTING, 2 CANNOT_EVALUATE
+    python scripts/qwen17/topup_stop_apply_rule.py <diagnostic report.json> [--write]   # prints the verdict and the numbers behind it; exit 0 STALE_YARDSTICK / FORGETTING, 2 CANNOT_EVALUATE
+    --write  also writes eval/results/topup_stop_verdict_2026_12_12.json (the file the two follow-up notebooks read: a notebook refuses unless its branch is the one named there)
 
 Also holds the pure row selection shared with the Kaggle worker (select_rows) so the notebook and the rule can never read different rows. Importing this module does nothing (R40); it never imports torch."""
 import hashlib
@@ -104,15 +105,25 @@ def losses_from_report(rep):
     return {k: {i: v["loss"] for i, v in (rep["adapters"][k].get("rows") or {}).items()} for k in ("ckpt1400", "v18ck200") if k in rep.get("adapters", {})}
 
 
+VERDICT_OUT = os.path.join(REPO, "eval", "results", "topup_stop_verdict_2026_12_12.json")
+
+
 def main(argv):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    rep = json.load(open(argv[0], encoding="utf-8"))
+    raw = open(argv[0], "rb").read()
+    rep = json.loads(raw.decode("utf-8"))
+    assert rep.get("revisions") == {"ckpt1400": CK1400_REVISION, "v18ck200": V18_CK200_REVISION} and rep.get("slice_ids_sha256") == SLICE_IDS_SHA256, "the report is not about the pinned adapters and the pinned slice"
     losses = losses_from_report(rep)
     clean, conflict = clean_ids()
     res = apply_rule(losses, clean, conflict)
     _, new = select_rows()
     res["information_only_new_v18_valid_rows"] = info_new_rows(losses, [r["id"] for r in new])
     print(json.dumps(res, indent=1, ensure_ascii=False))
+    if "--write" in argv and res["verdict"] != "CANNOT_EVALUATE":
+        out = dict(res, report_sha256=hashlib.sha256(raw).hexdigest(), conflicts_sha256=CONFLICTS_SHA256, clean_ids=clean)
+        with io.open(VERDICT_OUT, "w", encoding="utf-8", newline=chr(10)) as f:
+            json.dump(out, f, indent=1, ensure_ascii=False)
+        print("wrote", VERDICT_OUT)
     return 2 if res["verdict"] == "CANNOT_EVALUATE" else 0
 
 

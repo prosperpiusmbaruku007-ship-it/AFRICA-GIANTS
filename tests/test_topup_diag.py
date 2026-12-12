@@ -264,3 +264,133 @@ def test_planted_a_branch_name_instead_of_a_sha_is_refused_by_cell_3(tmp_path, m
         return cells
     with pytest.raises(AssertionError, match="40-hex"):
         _sandbox(tmp_path, monkeypatch, mutate=plant)
+
+
+# ---------------------------------------------------------------- the two pre-registered follow-up notebooks (prepared, not run)
+sys.path.insert(0, os.path.dirname(__file__))
+import test_notebook_dry_execution as D  # noqa: E402
+
+V17_REPO = "prospAprospA007/africa-giants-adapter-v17"
+
+
+def _gen(variant, tmp_path, monkeypatch, verdict=None, clearance=None):
+    import make_topup_notebook as MK
+    vf, cf = tmp_path / "verdict.json", tmp_path / "clearance.json"
+    monkeypatch.setattr(MK, "VERDICT_FILE", str(vf))
+    monkeypatch.setattr(MK, "CLEARANCE_FILE", str(cf))
+    if verdict is not None:
+        vf.write_text(json.dumps(verdict), encoding="utf-8")
+    if clearance is not None:
+        cf.write_text(json.dumps(clearance(hashlib.sha256(vf.read_bytes()).hexdigest())), encoding="utf-8")
+    out = tmp_path / ("nb_%s.ipynb" % variant)
+    MK.build_topup(variant, str(out))
+    return out
+
+
+def _exec_nb(path, tmp_path, monkeypatch, stubs=()):
+    """The existing dry-execution helper, pointed at a generated notebook."""
+    monkeypatch.setattr(D, "_cells", lambda name: ["".join(c["source"]) for c in json.load(io.open(str(path), encoding="utf-8"))["cells"] if c["cell_type"] == "code"])
+    root = tmp_path / "sbx"
+    root.mkdir()
+    D._bundle_topup(str(root))
+    return D._run("x.ipynb", str(root))
+
+
+import hashlib  # noqa: E402
+
+_CLEAN, _CONFLICT = T.clean_ids()
+_STALE = {"verdict": "STALE_YARDSTICK", "clean_stop_value": 0.0866, "clean_ids": _CLEAN}
+_FORGET = {"verdict": "FORGETTING"}
+_CLEAR = lambda vsha: {"recorded_by": "founder", "decision": "clear_marker_resume_clean_slice", "verdict_file_sha256": vsha}      # noqa: E731
+
+
+@pytest.mark.parametrize("variant", ["resume_clean", "restart_lr2e5"])
+def test_followup_notebooks_as_committed_refuse_to_run(variant):
+    name = {"resume_clean": "topup_resume_clean_qwen17.ipynb", "restart_lr2e5": "topup_restart_lr2e5_qwen17.ipynb"}[variant]
+    cells = D._cells(name)
+    assert "NOT READY" in cells[4]
+    assert 'VERDICT_FILE_SHA256 = ""' in cells[0]                       # no verdict file is committed: both refuse, by design, until the rule has been applied
+    if variant == "resume_clean":
+        assert 'CLEARANCE_SHA256 = ""' in cells[0] and "CLEAN_STOP_VALUE = None" in cells[0]
+
+
+def test_resume_refuses_when_the_verdict_is_not_stale_or_no_clearance(tmp_path, monkeypatch):
+    for kw in ({"verdict": _FORGET, "clearance": _CLEAR}, {"verdict": _STALE}):                          # wrong branch / founder decision missing
+        sub = tmp_path / ("a%d" % len(list(tmp_path.iterdir())))
+        sub.mkdir()
+        p = _gen("resume_clean", sub, monkeypatch, **kw)
+        with pytest.raises(AssertionError, match="NOT READY"):
+            _exec_nb(p, sub, monkeypatch)
+    sub = tmp_path / "wrongsha"
+    sub.mkdir()
+    p = _gen("resume_clean", sub, monkeypatch, verdict=_STALE, clearance=lambda v: dict(_CLEAR(v), verdict_file_sha256="0" * 64))      # a clearance that names another verdict file
+    with pytest.raises(AssertionError, match="NOT READY"):
+        _exec_nb(p, sub, monkeypatch)
+
+
+def test_resume_filled_runs_with_the_clean_slice_rule_and_the_same_write_paths(tmp_path, monkeypatch):
+    p = _gen("resume_clean", tmp_path, monkeypatch, verdict=dict(_STALE, clean_stop_value=0.0866), clearance=_CLEAR)
+    cleared, pinned = [], []
+
+    def mutate_stubs(ns):
+        ns["clear_marker_with_founder_decision"] = lambda: cleared.append(1)
+        ns["find_resume"] = lambda: "/x/checkpoints_v18/latest"
+        ns["check_resume_is_checkpoint_200"] = lambda path: pinned.append(path)
+    cells = ["".join(c["source"]) for c in json.load(io.open(str(p), encoding="utf-8"))["cells"] if c["cell_type"] == "code"]
+    seg = cells[4][cells[4].index("clear_marker_with_founder_decision()"):]
+    assert seg.index("find_resume()") < seg.index("check_resume_is_checkpoint_200") < seg.index("launch(")          # the marker is cleared FIRST, then the checkpoint is found and proved to be the pinned one, then the worker starts
+    root = tmp_path / "sbx"
+    root.mkdir()
+    D._bundle_topup(str(root))
+    monkeypatch.setattr(D, "_cells", lambda name: cells)
+    # run cells 1-4 for real; cell 5 with the hub-touching helpers stubbed (they are defined in cell 4 and replaced before cell 5 runs)
+    work = str(root / "working").replace("\\", "/")
+    ns, launches = None, None
+    orig_exec = exec
+
+    def run_with_stubs():
+        nonlocal ns, launches
+        import builtins
+        real = builtins.exec
+
+        def hooked(code, g=None, *a):
+            if g is not None and getattr(code, "co_filename", "").endswith(":cell5"):
+                mutate_stubs(g)
+                g["stop_marker_present"] = lambda: False
+            return real(code, g, *a)
+        monkeypatch.setattr(builtins, "exec", hooked)
+        ns, launches = D._run("x.ipynb", str(root))
+    run_with_stubs()
+    assert cleared == [1] and pinned == ["/x/checkpoints_v18/latest"] and launches == [("full", "/x/checkpoints_v18/latest")]
+    cfg = ns["worker_config"]("full", "/x/checkpoints_v18/latest")
+    assert cfg["mode"] == "topup" and cfg["lr"] == 5e-5 and cfg["epochs"] == 1 and cfg["stop_eval_loss"] == 0.0866 and cfg["eval_ids"] == _CLEAN and len(cfg["eval_ids"]) == 121
+    assert cfg["push_subdir"] == "checkpoints_v18/latest" and cfg["final_subdir"] == "adapter_v18" and cfg["marker_path"] == "checkpoints_v18/stop_rule.json"
+    assert ns["RESUME_REVISION"] == T.V18_CK200_REVISION
+
+
+def test_restart_filled_goes_to_the_fresh_path_at_2e5_with_the_original_stop_rule(tmp_path, monkeypatch):
+    p = _gen("restart_lr2e5", tmp_path, monkeypatch, verdict=_FORGET)
+    ns, launches = _exec_nb(p, tmp_path, monkeypatch)
+    assert launches == [("full", None)]
+    cfg = ns["worker_config"]("full", None)
+    assert cfg["lr"] == 2e-5 and cfg["epochs"] == 1 and cfg["stop_eval_loss"] == 0.0866 and cfg["eval_ids"] is None
+    assert (cfg["push_subdir"], cfg["final_subdir"], cfg["marker_path"]) == ("checkpoints_v18b/latest", "adapter_v18b", "checkpoints_v18b/stop_rule.json")
+    g = D._worker_guards(ns)
+    g["CFG"].update({"mode": "topup"})
+    for ok in ("checkpoints_v18b/latest", "adapter_v18b", "checkpoints_v18b/stop_rule.json", "checkpoints_v18/latest"):
+        assert g["topup_path_guard"](ok) == ok
+    for bad in ("checkpoints/latest", ".", "adapter_model.safetensors", "checkpoints_v1/x", ""):
+        with pytest.raises(AssertionError):
+            g["topup_path_guard"](bad)
+
+
+def test_restart_refuses_unless_the_verdict_is_forgetting(tmp_path, monkeypatch):
+    p = _gen("restart_lr2e5", tmp_path, monkeypatch, verdict=_STALE)
+    with pytest.raises(AssertionError, match="NOT READY"):
+        _exec_nb(p, tmp_path, monkeypatch)
+
+
+def test_the_base_topup_notebook_is_unchanged_in_behaviour():
+    cells = D._cells("topup_qwen17.ipynb")
+    for must in ('LEARNING_RATE = 5e-5', 'STOP_EVAL_LOSS = 0.0866', 'PUSH_SUBDIR, FINAL_SUBDIR = "checkpoints_v18/latest", "adapter_v18"', 'MARKER_PATH = "checkpoints_v18/stop_rule.json"', "EVAL_IDS = None"):
+        assert must in cells[0], must
