@@ -1,0 +1,10 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|██████████| 25/25 [00:00<00:00, 3789.30it/s]
+[variant] rtn W4A16_ASYM bf16 offload=cpu torch 2.14.1+cu130 cuda 13.0 layers=2
+2026-12-12T13:12:14.0558 | reset | INFO - Compression lifecycle reset
+2026-12-12T13:12:14.0568 | from_modifiers | INFO - Creating recipe from modifiers
+Applying quantization config:   0%|          | 0/14 [00:00<?, ?it/s]Applying quantization config: 100%|██████████| 14/14 [00:00<00:00, 3267.68it/s]
+2026-12-12T13:12:14.0807 | initialize | INFO - Compression lifecycle initialized for 1 modifiers
+2026-12-12T13:12:14.0809 | IndependentPipeline | INFO - Inferred `DataFreePipeline` for `QuantizationModifier`
+2026-12-12T13:12:15.0030 | finalize | INFO - Compression lifecycle finalized for 1 modifiers
+VARIANT_TIMING variant=rtn quantize_s=1.7 layers=2

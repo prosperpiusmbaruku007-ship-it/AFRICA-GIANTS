@@ -1,0 +1,1 @@
+{"model_dir": "/tmp/requant_check2/slice14", "variant": "gptq", "scheme": "W4A16_ASYM", "dtype": "fp16", "offload": "cuda", "calibration_json": "/tmp/requant_check2/cal14.json", "num_samples": 256, "max_seq_length": 2048}

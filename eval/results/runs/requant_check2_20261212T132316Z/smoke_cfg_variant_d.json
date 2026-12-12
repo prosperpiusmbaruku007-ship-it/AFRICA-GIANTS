@@ -1,0 +1,1 @@
+{"model_dir": "/tmp/requant_check2/slice14", "variant": "rtn", "scheme": "W4A16_ASYM", "dtype": "bf16", "offload": "cpu", "calibration_json": "/tmp/requant_check2/cal14.json", "num_samples": 256, "max_seq_length": 2048}

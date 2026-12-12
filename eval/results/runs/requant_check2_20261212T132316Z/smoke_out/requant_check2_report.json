@@ -1,0 +1,182 @@
+{
+ "label": "requant_check2",
+ "repo_head": "d577761",
+ "budget_min": 30,
+ "stages": {
+  "1_tiny_merge": {
+   "status": "PASS",
+   "detail": "download 0, adapter 0, merge 0: [merge] model.safetensors: 311 tensors written\n{'shards': 1, 'merged_weights': 196, 'untouched_weights': 115, 'adapter_pairs': 196, 'scale': 2.0, 'r': 8, 'lora_alpha': 16}\n",
+   "seconds": 35
+  },
+  "1_tiny_quantize": {
+   "status": "PASS",
+   "detail": "W4A16_ASYM RTN on CUDA GPU 1 | ok: 1 shards, 0.5 GB | CPU lines []",
+   "seconds": 25
+  },
+  "1_tiny_vllm_t4": {
+   "status": "PASS",
+   "detail": "reply 'Okay, let\\'s see. The user is asking if \"Habari\" is the same as \"SDL\". First' (24 tokens) | KERNEL LINES: ['(EngineCore pid=719) INFO 12-12 13:11:35 [__init__.py:945] Using MarlinLinearKernel for mixed-precision linear', '(EngineCore pid=719) INFO 12-12 13:11:35 [compressed_tensors_wNa16.py:153] Using MarlinLinearKernel for CompressedTensorsWNA16', '(EngineCore pid=719) INFO 12-12 13:11:43 [marlin_utils.py:679] Marlin kernel can achieve better performance for small size_n with experimental use_atomic_add feature. You can consider set environment variable VLLM_MARLIN_USE_ATOMIC_ADD to 1 if possible.']",
+   "seconds": 100
+  },
+  "2_slice": {
+   "status": "PASS",
+   "detail": "2-layer slice of Qwen3-14B (real weights of layers 0-1) + the 256 pinned calibration texts",
+   "seconds": 140
+  },
+  "2a_awq_bf16_cpu": {
+   "status": "PASS",
+   "detail": "ended cap after 722s | grid-search projection (1 completed, 1 in progress, 1 unseen priced at the dearest seen) | layer 1455.0 s | projected full 40-layer quantize: 16.17 h | GPU0 peak 10649 MiB | flags [] | ",
+   "seconds": 722
+  },
+  "2b_awq_fp16_cuda": {
+   "status": "PASS",
+   "detail": "ended layer_done after 187s | measured: one full decoder layer (subgraph 2 start to subgraph 3 start) | layer 166.5 s | projected full 40-layer quantize: 1.85 h | GPU1 peak 11811 MiB | flags [] | ",
+   "seconds": 187
+  },
+  "2c_gptq_fp16_cuda": {
+   "status": "PASS",
+   "detail": "ended layer_done after 86s | measured: one full decoder layer (subgraph 2 start to subgraph 3 start) | layer 70.6 s | projected full 40-layer quantize: 0.78 h | GPU0 peak 10649 MiB | flags [] | ",
+   "seconds": 86
+  },
+  "2d_rtn": {
+   "status": "PASS",
+   "detail": "ended exited after 10s | whole 2-layer run / 2 (includes the embedding and head: an upper bound per layer) | layer 0.8 s | projected full 40-layer quantize: 0.01 h | GPU1 peak 3 MiB | flags [] | ",
+   "seconds": 10
+  }
+ },
+ "versions": {
+  "driver_cuda": [
+   13,
+   0
+  ],
+  "torch_backend": "cu130",
+  "vllm": "0.33.0",
+  "llmc": "0.15.0"
+ },
+ "variants": {
+  "d": {
+   "variant": "rtn",
+   "dtype": "bf16",
+   "offload": "cpu",
+   "gpu": 1,
+   "ended": "exited",
+   "exit_code": 0,
+   "run_s": 10,
+   "gpu_peak_mem_mib": 3,
+   "flags": [],
+   "cpu_lines": [],
+   "layer_seconds": 0.8,
+   "method": "whole 2-layer run / 2 (includes the embedding and head: an upper bound per layer)",
+   "projected_full_40_layer_h": 0.01
+  },
+  "b": {
+   "variant": "awq",
+   "dtype": "fp16",
+   "offload": "cuda",
+   "gpu": 1,
+   "ended": "layer_done",
+   "exit_code": null,
+   "run_s": 187,
+   "gpu_peak_mem_mib": 11811,
+   "flags": [],
+   "cpu_lines": [
+    "2026-12-12T13:15:22.4992 | get_module_device | WARNING - Unable to get execution device of MemorylessMinMaxObserver(), falling back to CPU"
+   ],
+   "layer_seconds": 166.5,
+   "method": "measured: one full decoder layer (subgraph 2 start to subgraph 3 start)",
+   "projected_full_40_layer_h": 1.85
+  },
+  "a": {
+   "variant": "awq",
+   "dtype": "bf16",
+   "offload": "cpu",
+   "gpu": 0,
+   "ended": "cap",
+   "exit_code": null,
+   "run_s": 722,
+   "gpu_peak_mem_mib": 10649,
+   "flags": [],
+   "cpu_lines": [],
+   "per_mapping_s": {
+    "model.layers.0.input_layernorm": 163,
+    "model.layers.0.post_attention_layernorm": 646
+   },
+   "grid": [
+    [
+     "0.input_layernorm",
+     "20/20",
+     8.5
+    ],
+    [
+     "0.post_attention_layernorm",
+     "13/20",
+     32.3
+    ]
+   ],
+   "layer_seconds": 1455.0,
+   "method": "grid-search projection (1 completed, 1 in progress, 1 unseen priced at the dearest seen)",
+   "projected_full_40_layer_h": 16.17
+  },
+  "c": {
+   "variant": "gptq",
+   "dtype": "fp16",
+   "offload": "cuda",
+   "gpu": 0,
+   "ended": "layer_done",
+   "exit_code": null,
+   "run_s": 86,
+   "gpu_peak_mem_mib": 10649,
+   "flags": [],
+   "cpu_lines": [
+    "2026-12-12T13:23:11.0160 | get_module_device | WARNING - Unable to get execution device of MemorylessMinMaxObserver(), falling back to CPU"
+   ],
+   "layer_seconds": 70.6,
+   "method": "measured: one full decoder layer (subgraph 2 start to subgraph 3 start)",
+   "projected_full_40_layer_h": 0.78
+  }
+ },
+ "tiny": {
+  "asym": {
+   "scheme": "W4A16_ASYM",
+   "vllm_ok": true,
+   "kernel_lines": [
+    "(EngineCore pid=719) INFO 12-12 13:11:35 [__init__.py:945] Using MarlinLinearKernel for mixed-precision linear",
+    "(EngineCore pid=719) INFO 12-12 13:11:35 [compressed_tensors_wNa16.py:153] Using MarlinLinearKernel for CompressedTensorsWNA16",
+    "(EngineCore pid=719) INFO 12-12 13:11:43 [marlin_utils.py:679] Marlin kernel can achieve better performance for small size_n with experimental use_atomic_add feature. You can consider set environment variable VLLM_MARLIN_USE_ATOMIC_ADD to 1 if possible."
+   ],
+   "detail": "reply 'Okay, let\\'s see. The user is asking if \"Habari\" is the same as \"SDL\". First' (24 tokens)"
+  }
+ },
+ "notes": [],
+ "torchao_import_ok": true,
+ "decision": {
+  "choice": "AWQ",
+  "why": "AWQ variant b projects 1.85 h (<= 3 h)",
+  "projections_h": {
+   "a": {
+    "h": 16.17,
+    "flags": []
+   },
+   "b": {
+    "h": 1.85,
+    "flags": []
+   },
+   "c": {
+    "h": 0.78,
+    "flags": []
+   },
+   "d": {
+    "h": 0.01,
+    "flags": []
+   }
+  },
+  "rule": "AWQ if its best eligible variant projects <= 3 h; else GPTQ if <= 3 h; else RTN (recorded before the run; final for v18 step 3)"
+ },
+ "wall_min": 16.6,
+ "watchdog": {
+  "fired": false,
+  "where": null,
+  "stage_at_end": "report"
+ },
+ "all_pass": true
+}

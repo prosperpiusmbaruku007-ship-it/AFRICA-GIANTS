@@ -1,0 +1,3 @@
+[slice] read model-00001-of-00008.safetensors (23 wanted tensors so far)
+[slice] read model-00008-of-00008.safetensors (25 wanted tensors so far)
+{'tensors': 25, 'layers': 2, 'bytes': 4432910120}

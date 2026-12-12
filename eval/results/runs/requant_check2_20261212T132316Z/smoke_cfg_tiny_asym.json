@@ -1,0 +1,1 @@
+{"model_dir": "/tmp/requant_check2/tiny_merged", "variant": "rtn", "scheme": "W4A16_ASYM", "dtype": "bf16", "offload": "cpu", "save_dir": "/tmp/requant_check2/tiny_quant_asym"}

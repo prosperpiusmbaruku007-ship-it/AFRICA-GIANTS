@@ -1,0 +1,17 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 261/311 [00:00<00:00, 2607.63it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 2840.35it/s]
+[variant] rtn W4A16_ASYM bf16 offload=cpu torch 2.14.1+cu130 cuda 13.0 layers=28
+2026-12-12T13:10:16.4166 | reset | INFO - Compression lifecycle reset
+2026-12-12T13:10:16.4227 | from_modifiers | INFO - Creating recipe from modifiers
+Applying quantization config:   0%|          | 0/196 [00:00<?, ?it/s]Applying quantization config: 100%|██████████| 196/196 [00:00<00:00, 6295.29it/s]
+2026-12-12T13:10:16.4861 | initialize | INFO - Compression lifecycle initialized for 1 modifiers
+2026-12-12T13:10:16.4863 | IndependentPipeline | INFO - Inferred `DataFreePipeline` for `QuantizationModifier`
+2026-12-12T13:10:17.3468 | finalize | INFO - Compression lifecycle finalized for 1 modifiers
+Compressing model:   0%|          | 0/196 [00:00<?, ?it/s]Compressing model:   1%|          | 1/196 [00:04<14:03,  4.32s/it]Compressing model:   2%|▏         | 4/196 [00:04<02:47,  1.14it/s]Compressing model:  16%|█▋        | 32/196 [00:04<00:12, 12.93it/s]Compressing model:  28%|██▊       | 55/196 [00:04<00:05, 25.27it/s]Compressing model:  42%|████▏     | 82/196 [00:04<00:02, 43.59it/s]Compressing model:  56%|█████▌    | 109/196 [00:04<00:01, 65.39it/s]Compressing model:  69%|██████▉   | 135/196 [00:05<00:00, 88.84it/s]Compressing model:  82%|████████▏ | 161/196 [00:05<00:00, 113.38it/s]Compressing model:  95%|█████████▌| 187/196 [00:05<00:00, 138.71it/s]Compressing model: 100%|██████████| 196/196 [00:05<00:00, 37.11it/s] 
+2026-12-12T13:10:22.7889 | _retie_embeddings | INFO - Re-tied input/output embeddings; saving a single shared table.
+/tmp/requant_check2/venv_llmc/lib/python3.12/site-packages/transformers/modeling_utils.py:3430: UserWarning: Attempting to save a model with offloaded modules. Ensure that unallocated cpu memory exceeds the `shard_size` (50GB default)
+  warnings.warn(
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.53it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.53it/s]
+2026-12-12T13:10:23.2303 | resave_config | INFO - Resaved original config with patched fields to /tmp/requant_check2/tiny_quant_asym/config.json
+Dispatching model:   0%|          | 0/427 [00:00<?, ?it/s]Dispatching model: 100%|██████████| 427/427 [00:00<00:00, 16126.27it/s]
+VARIANT_TIMING variant=rtn quantize_s=7.7 layers=28

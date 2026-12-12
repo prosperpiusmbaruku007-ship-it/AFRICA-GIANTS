@@ -1,0 +1,2 @@
+[merge] model.safetensors: 311 tensors written
+{'shards': 1, 'merged_weights': 196, 'untouched_weights': 115, 'adapter_pairs': 196, 'scale': 2.0, 'r': 8, 'lora_alpha': 16}
