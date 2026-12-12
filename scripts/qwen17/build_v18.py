@@ -310,6 +310,70 @@ def answer_of(B, p):
     return ans + " " + B._s1(part) if part and "Sina taarifa" not in ans else ans
 
 
+def post_fix(B, rows, tally):
+    """THE FOUNDER'S 2026-12-12 FIXES, applied to every answer row that has ONE source (new rows and v17 replay candidates alike):
+      1. LEAD RULES (v18_ground.fix_lead): a conditional reply carries no Ndiyo./Hapana. lead; the statement sentence that answers the asked thing is added first when the reply lacks it;
+      2. WHERE (v18_ground.where_url): a question that asks where gets the official address a shown fact holds (the index row is shown beside the statement when only it holds the address);
+      3. GROUNDING (v18_ground.ungrounded): a reply clause no shown fact supports makes the STATEMENT the shown fact for that source (the thin or English-keyed index row is swapped out);
+      4. a literal null / None in a shown fact is removed.
+    The assistant turn and the prompt are rebuilt whenever anything changed. Counts go to `tally`."""
+    import v18_ground as GRD
+    changed = 0
+    for r in rows:
+        if r["kind"] != "answer" or not r.get("covers"):
+            if r["kind"] == "answer" and any(GRD.clean_null(f) != f for f in r["facts"]):
+                r["facts"] = [GRD.clean_null(f) for f in r["facts"]]
+                r["messages"] = B.PH.build_messages_adapter(r["question"], r["facts"]) + [r["messages"][-1]]
+                tally["null_cleaned"] += 1
+            continue
+        sid = r.get("source") or ""
+        parts = sid.split("+")
+        if any(p0 not in B.SOURCES for p0 in parts):
+            continue
+        single = len(parts) == 1
+        before = (r["answer"], tuple(r["facts"]))
+        url = None
+        if single and not r.get("list_entry"):
+            sents = B.sentences(B.SOURCES[sid]["text"])
+            new_ans, ch = GRD.fix_lead(r["question"], r["answer"], sents, B.DEPENDENT_OPENER)
+            if ch:
+                lead_dropped = not B.effective_lead(r.get("polar_lead"), new_ans) and bool(r.get("polar_lead"))
+                tally["lead_dropped_or_answering_sentence_added"] += 1
+                r["answer"] = new_ans
+                r["polar_lead"] = B.effective_lead(r.get("polar_lead"), new_ans)
+        if single:
+            url = GRD.where_url(r["question"], r["facts"])
+            if not url:
+                idx_row = B.KEY2ROW.get(B.SOURCES[sid]["fact_key"]) or ""
+                url = GRD.where_url(r["question"], [idx_row])
+                if url and idx_row not in r["facts"]:
+                    r["facts"] = (r["facts"][:1] + [idx_row] + r["facts"][1:])[:3]              # the row that holds the address is shown beside the statement
+            if url and url not in r["answer"]:
+                r["answer"] = r["answer"].rstrip() + " " + GRD.where_sentence(url)
+                tally["where_address_added"] += 1
+        if GRD.ungrounded(r["answer"], r["facts"], B.sentences, B._AUTHORED):
+            idx_rows = [B.KEY2ROW.get(B.SOURCES[p0]["fact_key"]) or "" for p0 in parts]
+            must = [B.SOURCES[p0]["text"] for p0 in parts]                                  # the statement(s) the reply is built from are SHOWN
+            if url:
+                holder = next((x for x in idx_rows + list(r["facts"]) if url in x and x not in must), None)
+                if holder:
+                    must.append(holder)                                                     # ... and the row that holds the address the reply gives
+            pos = next((i for i, f in enumerate(r["facts"]) if f in idx_rows), 0)           # the answering fact keeps the position the generator gave it (no position bias)
+            others = [f for f in r["facts"] if f not in idx_rows and f not in must]
+            r["facts"] = (others[:pos] + must + others[pos:])[: max(3, len(must))]
+            if any(m not in r["facts"] for m in must):                                      # (cannot happen: len bound >= len(must)) keep the guarantee explicit
+                r["facts"] = must + others
+            tally["statement_shown_as_the_fact"] += 1
+        if any(GRD.clean_null(f) != f for f in r["facts"]):
+            r["facts"] = [GRD.clean_null(f) for f in r["facts"]]
+            tally["null_cleaned"] += 1
+        if (r["answer"], tuple(r["facts"])) != before:
+            r["messages"] = B.PH.build_messages_adapter(r["question"], r["facts"]) + [{"role": "assistant", "content": json.dumps({"covers": True, "answer": r["answer"]}, ensure_ascii=False)}]
+            changed += 1
+    tally["rows_changed"] += changed
+    return changed
+
+
 def gen_writer(B, rng, V2):
     n0 = len(B.ROWS)
     rows_by_topic = collections.defaultdict(list)
@@ -455,6 +519,8 @@ def main(argv=None):
                 r0["messages"][-1] = {"role": "assistant", "content": json.dumps({"covers": True, "answer": new_ans}, ensure_ascii=False)}
                 r0["list_entry"] = True
                 n_list += 1
+    post_tally = collections.Counter()
+    post_fix(B, B.ROWS, post_tally)                                                 # founder 2026-12-12: lead rules, where-address, grounding, null (new rows)
     new, _nfuta = FD.filter_rows(B.ROWS)                                            # the FUTA deletion list (fails closed when participant rows exist and the list is missing)
     old_train, old_valid = _jl(os.path.join(OLD, "train.jsonl")), _jl(os.path.join(OLD, "valid.jsonl"))
     old_keys = set()
@@ -520,12 +586,14 @@ def main(argv=None):
     problems = check_sides(kept)
     # replay: a stratified sample of v17 train, defective rows removed
     ok_train = [r for r in old_train if r["id"] not in DEFECTIVE_IDS and B.norm(r["question"]) not in DEFECTIVE_QUESTIONS]
+    replay_tally = collections.Counter()
+    post_fix(B, ok_train, replay_tally)                                              # the same fixes for the v17 replay candidates (their shown facts and leads are repaired, not dropped)
     import audit_dataset as AD
     n_before = len(ok_train)
     replay_fail = collections.Counter()
     keep_train = []
     for r in ok_train:                                                                  # the v17 rows that fail A10 / A11 / A12 are NOT replayed (the founder's re-scans: they teach the wrong sentence, a wrong polarity, or half an answer)
-        bad = [name for name, fn in AD.CHECKS if name.split("_")[0] in ("A10", "A11", "A12", "A16") and r["kind"] == "answer" and r.get("covers") and fn(r, B)]
+        bad = [name for name, fn in AD.CHECKS if name.split("_")[0] in ("A10", "A11", "A12", "A16", "A17", "A18", "A19") and r["kind"] == "answer" and r.get("covers") and fn(r, B)]
         if bad:
             replay_fail[bad[0].split("_")[0]] += 1
         else:
@@ -575,6 +643,8 @@ def main(argv=None):
                    "replay_understand_floor_shortfalls": floor_short, "old_valid_rows_stating_the_retired_levy_or_old_market_citation": [r["id"] for r in old_valid if r["kind"] == "answer" and FILL.row_states_old_levy_or_market(r)],
                    "old_valid_rows_whose_question_equals_a_v17_train_question": sum(1 for r in old_valid if B.norm(r["question"]) in v17_train_q)}
     rep["list_entries"] = {"new_rows_rewritten_to_the_selected_entry": n_list, "replay_rows_dropped_as_a_list_dump": dict(replay_fail).get("A16", 0),
+                           "old_valid_rows_failing_A17_A18_A19_reported_not_edited": {n: sum(1 for r in old_valid if r["kind"] == "answer" and r.get("covers") and fn(dict(r, id="frozen_probe"), B)) for n, fn in AD.CHECKS if n.split("_")[0] in ("A17", "A18", "A19")},
+                           "post_fix_new_rows": dict(post_tally), "post_fix_replay_candidates": dict(replay_tally),
                            "old_valid_rows_that_dump_a_selected_entry_reported_not_edited": sum(1 for r in old_valid if r["kind"] == "answer" and r.get("covers") and (r.get("source") or "") in LST.LIST_SIDS and "+" not in r["source"] and LST.is_selecting(r["source"], r["question"]) and LST.dump_count(r["source"], r["answer"]) >= 2)}
     with io.open(os.path.join(OUTDIR, "build_report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(rep, f, ensure_ascii=False, indent=1)

@@ -118,6 +118,8 @@ def a4(r, B):
     text = B.SOURCES[sid]["text"]
     sents = B.sentences(text)
     lead, rest = _lead_split(r["answer"])
+    import v18_ground as _GRD
+    rest = _GRD.WHERE_RX.sub("", rest)                                # the where-sentence ("Tazama tra.go.tz/...") is a pinned form built from a shown fact (A17 / A19 hold it)
     rest = re.sub(r"\s*Sina taarifa kuhusu [^.]+\.", "", rest)        # the founder-approved S1 (pinned fixed string) is not a statement sentence; A7 checks it where it is required
     parts = B.sentences(rest)
     import statement_rows as SR
@@ -420,7 +422,49 @@ def a16(r, B=None):
     return []
 
 
-CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12), ("A13_mainland_fact_never_served_to_zanzibar", a13), ("A14_valid_never_from_v17_train", a14), ("A15_no_licence_closure_claim", a15), ("A16_list_fact_selected_entry_not_dump", a16)]
+def a17(r, B=None):
+    """CLAIM-LEVEL GROUNDING (founder verdict 2026-12-12, row q18_08765: the reply added 'kama mbadala wa faini, pamoja na kufutwa kwa visa na kibali cha ukazi' that the shown fact never said). Every claim clause of the reply (the lead, S1 and the
+    pinned fixed strings removed) must be supported by the shown facts: verbatim, or at least 80% of its content words present (the connective allow-list is reviewed in v18_ground). The old v17 valid rows are the frozen yardstick: reported, never edited."""
+    if r["kind"] != "answer" or not r.get("covers") or r["id"] in _old_valid_ids():
+        return []
+    import build_dataset as BD
+    import v18_ground as GRD
+    bad = GRD.ungrounded(r["answer"], r.get("facts") or [], BD.sentences, BD._AUTHORED)
+    return ["a clause of the reply is supported by no shown fact: " + bad[0][:90]] if bad else []
+
+
+def a18(r, B=None):
+    """A Ndiyo./Hapana. LEAD must be supported by the reply's own content (founder verdict 2026-12-12, row q18_08877: 'tunarudishiwa pesa?' answered 'Ndiyo.' + the carry-forward sentence, which does not answer it and contradicts it). (i) a conditional reply
+    (ikiwa / endapo / isipokuwa / akiridhika / mradi / kwa sharti) carries NO plain lead; (ii) when the statement holds a stand-alone sentence that answers the asked thing (the question's final clause, synonym-aware) and the reply lacks it, the reply is wrong.
+    Restated claim leads ('Ndiyo, ni ya mwajiri.') belong to A11; the old v17 valid rows are frozen."""
+    if r["kind"] != "answer" or not r.get("covers") or r["id"] in _old_valid_ids():
+        return []
+    lead, rest = _lead_split(r["answer"])
+    if not lead or re.match(r"(?:Ndiyo|Hapana),", r["answer"]):
+        return []                                                    # no lead, or a restated claim lead (A11)
+    import build_dataset as BD
+    import v18_ground as GRD
+    core = re.sub(r"\s*Sina taarifa kuhusu [^.]+\.", "", rest).strip()
+    if GRD.conditional(core):
+        return ["a conditional reply must not carry a plain %s lead (state the condition, then the default)" % lead]
+    sid = r.get("source") or ""
+    if sid in BD.SOURCES and "+" not in sid:
+        better = GRD.better_sentence(r["question"], core, BD.sentences(BD.SOURCES[sid]["text"]), BD.DEPENDENT_OPENER)
+        if better:
+            return ["the sentence that answers the asked thing is missing from the reply: " + better[:70]]
+    return []
+
+
+def a19(r, B=None):
+    """WHERE questions (founder, 2026-12-12; queue item 4): when the question asks where and a shown fact holds an official address, the reply includes it."""
+    if r["kind"] != "answer" or not r.get("covers") or r["id"] in _old_valid_ids():
+        return []
+    import v18_ground as GRD
+    u = GRD.where_url(r["question"], r.get("facts") or [])
+    return ["the question asks where and a shown fact holds %s, but the reply does not give it" % u] if u and u not in r["answer"] else []
+
+
+CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12), ("A13_mainland_fact_never_served_to_zanzibar", a13), ("A14_valid_never_from_v17_train", a14), ("A15_no_licence_closure_claim", a15), ("A16_list_fact_selected_entry_not_dump", a16), ("A17_reply_claims_grounded_in_shown_facts", a17), ("A18_yes_no_lead_supported_by_reply", a18), ("A19_where_question_gives_the_address", a19)]
 
 
 def audit(rows, B):
@@ -485,6 +529,9 @@ def plant(B):
         "A14_valid_never_from_v17_train": ans("Jibu.", ["x"], question="Ni asilimia ngapi ya mishahara ninayotakiwa kulipa kama SDL na pia SDL ni mzigo wa mwajiri au wa mwajiriwa?", split="valid"),
         "A15_no_licence_closure_claim": ans("Halmashauri inaweza kufunga biashara yako ukikosa leseni ya biashara.", ["x"]),
         "A16_list_fact_selected_entry_not_dump": ans("Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000.", ["x"], question="Nataka kusajili kampuni yenye mtaji wa TZS 200,000,000, ada ni ngapi?", source="ap:company_registration_ladder"),
+        "A17_reply_claims_grounded_in_shown_facts": ans("Mgeni anaweza kufungwa kwa muda usiozidi miezi sita, kama mbadala wa faini, pamoja na kufutwa kwa visa na kibali cha ukazi.", ["penalty imprisonment non citizen: six months"]),
+        "A18_yes_no_lead_supported_by_reply": ans("Ndiyo. VAT ya ziada kwa kawaida hubebwa mbele kwenye vipindi vinavyofuata (hadi vipindi 6).", ["x"], question="biashara yetu inauza nje na ina VAT ya ziada, tunarudishiwa pesa?", source="ap:vat_refund_when"),
+        "A19_where_question_gives_the_address": ans("Ili kujua kama msambazaji ameidhinishwa, angalia orodha kwenye tovuti ya TRA.", ["efd approved supplier verification: check tra.go.tz/page/efd-vfd-suppliers"], question="Nitapata wapi orodha ya wasambazaji wa EFD?"),
         "A12_multipart_keeps_sentences": ans("Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu.", ["Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu."], question="nimesikia kampuni za DSE zinapata punguzo, na hali ikoje kwa kampuni zisizoorodheshwa?", ask_type="rate_amount"),
     }
     good = {
@@ -501,6 +548,9 @@ def plant(B):
         "A14_valid_never_from_v17_train": ans("Jibu.", ["x"], question="swali la kipekee kabisa la jaribio xyz", split="valid"),
         "A15_no_licence_closure_claim": ans("Ukikosa kutoa risiti ya EFD, TRA inaweza kufunga eneo la biashara.", ["x"]),
         "A16_list_fact_selected_entry_not_dump": ans("Kwa mtaji wa TZS 200,000,000, ada ni TZS 450,000.", ["x"], question="Nataka kusajili kampuni yenye mtaji wa TZS 200,000,000, ada ni ngapi?", source="ap:company_registration_ladder"),
+        "A17_reply_claims_grounded_in_shown_facts": ans("Mgeni anaweza kufungwa kwa muda usiozidi miezi sita.", ["Mgeni anaweza kufungwa kwa muda usiozidi miezi sita, kama mbadala wa faini."]),
+        "A18_yes_no_lead_supported_by_reply": ans("Marejesho ya pesa hupewa mwenye asilimia 50 au zaidi ya mauzo au pembejeo zake zinazohusu mauzo ya zero-rated, au Kamishna akiridhika kuwa biashara yake mara kwa mara ina VAT ya ziada. VAT ya ziada kwa kawaida hubebwa mbele kwenye vipindi vinavyofuata (hadi vipindi 6).", ["x"], question="biashara yetu inauza nje na ina VAT ya ziada, tunarudishiwa pesa?", source="ap:vat_refund_when"),
+        "A19_where_question_gives_the_address": ans("Ili kujua kama msambazaji ameidhinishwa, angalia orodha kwenye tra.go.tz/page/efd-vfd-suppliers.", ["efd approved supplier verification: check tra.go.tz/page/efd-vfd-suppliers"], question="Nitapata wapi orodha ya wasambazaji wa EFD?"),
         "A12_multipart_keeps_sentences": ans("Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu.", ["Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu."], question="nimesikia kampuni za DSE zinapata punguzo, na hali ikoje kwa kampuni zisizoorodheshwa?", ask_type="rate_amount"),
     }
     fn = dict(CHECKS)

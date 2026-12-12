@@ -2903,7 +2903,7 @@
     "verified_by": "Direct read (2026-10-05) of NSSF Act, Cap.50 R.E.2023, fetched from https://www.nssf.go.tz/uploads/publications/en-1771921274-NSSF%20ACT%20CAP%2050%20RE.%202023.pdf and independently from https://oagmis.oag.go.tz/portal/acts/revised/155/download -- both routes byte-identical (sha256 2a820e67ed109cd36059, 773,203 bytes, 50pp), confirmed the same edition BEFORE either was used. s.14(3): \"a sum equal to five per centum of the amount unpaid shall be added as penalty for each month or a part of a month...\" Subject to the s.14(3) proviso allowing the Board to remit the penalty in whole or in part."
   },
   "unpaid_contribution_penalty_frequency": {
-    "correct_value": "each month or a part of a month null",
+    "correct_value": "each month or a part of a month",
     "status": "CONFIRMED (statute-tier, 2026-10-05)",
     "source": "data/source_documents\\nssf\\nssf_act_cap50.pdf",
     "section": "s.14(3)",
@@ -3083,7 +3083,7 @@
     "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: paragraph 3(3)(a): 'a fine of not less than ten million shillings or imprisonment for a term not exceeding six months and revocation of visa and resident permit'"
   },
   "penalty_imprisonment_non_citizen": {
-    "correct_value": "six months null",
+    "correct_value": "six months",
     "status": "CONFIRMED",
     "source": "data/source_documents\\immigration\\gn487a_official_gazette.pdf",
     "section": "Business Licensing (Prohibition of Business Activities for Non-Citizens GN. NO.4",
@@ -3103,7 +3103,7 @@
     "verified_by": "R28 2026-12-07 (the founder's condition on statement batch 8): the Order was read IN FULL (two pages) from the official gazette copy data/source_documents/immigration/gn487a_official_gazette.pdf, edition asserted with check_source_editions.assert_edition ('GN No. 487A, published 28/7/2025'), sha256 dd147c0d3c239858f2fae67e835fb0b08c0ec1f7c08bfc85d187700fd95dfbcf. Provision read: paragraph 3(3)(b): 'a fine of five million shillings or imprisonment for a term not exceeding three months'"
   },
   "penalty_imprisonment_tanzanian_citizen": {
-    "correct_value": "three months null",
+    "correct_value": "three months",
     "status": "CONFIRMED",
     "source": "data/source_documents\\immigration\\gn487a_official_gazette.pdf",
     "section": "Business Licensing (Prohibition of Business Activities for Non-Citizens GN. NO.4",

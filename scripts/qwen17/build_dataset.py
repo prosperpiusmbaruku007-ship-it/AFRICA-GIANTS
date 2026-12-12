@@ -245,7 +245,9 @@ def ans_fact(sid):
     if row and len(row) < 900:
         ok, untraced = checker.trace_check(s["text"], [row])
         if ok:
-            return row, "index_row"
+            import v18_ground as _GND                                   # claim-level grounding (founder, 2026-12-12): the index row may be SHOWN only when it supports every sentence of the statement the reply is built from;
+            if _GND.fact_grounds(s["text"], row, sentences):             # a thin or English-keyed row (q18_08765 'six months null') would let the reply carry claims the model was never shown, so the statement itself is shown
+                return row, "index_row"
     return s["text"], "verified_text"
 
 
@@ -881,6 +883,8 @@ _VERIFIED_SENTENCES = None
 _AUTHORED = [re.compile(r"^(?:Ndiyo|Hapana)(?:,\s[^.!?]{3,120})?\.\s*"), re.compile(r"Sina taarifa ya sehemu ya pili ya swali lako \([^)]*\)\."), re.compile(re.escape(" Linganisha tarehe yako na tarehe hiyo ya mwisho.".strip())),
              re.compile(r"Siwezi kusaidia kuficha mauzo wala kukwepa kodi\. Njia halali ni kusajili na kulipa kwa mujibu wa sheria\.")]
 import v18_lists as _LISTS  # noqa: E402
+import v18_ground as _GROUND  # noqa: E402
+_AUTHORED += [_GROUND.WHERE_RX]          # the where-sentence "Tazama tra.go.tz/page/..." (checked against the shown facts by check_row and by audit A17)
 _AUTHORED += _LISTS.authored_patterns()          # the derived entry sentences of list / table facts (founder, 2026-12-12): a question that selects one entry is answered with that entry
 _AUTHORED += [re.compile(re.escape(_v)) for _v in SR.SELF_CONTAINED.values()]          # the founder-given self-contained forms of a dependent sentence (statement_rows.SELF_CONTAINED) are pinned text too
 
@@ -967,7 +971,7 @@ def check_row(r):
         ans = o.get("answer", "")
         if o.get("covers") is False and ans != "":
             f.append("abstain_nonempty")
-        if re.match(r"^(?:\w+,\s+)?je\b", q, re.I) and o.get("covers") and not re.match(r"(?:Ndiyo|Hapana)[.,]", ans):
+        if re.match(r"^(?:\w+,\s+)?je\b", q, re.I) and o.get("covers") and not re.match(r"(?:Ndiyo|Hapana)[.,]", ans) and not _GROUND.conditional(ans):          # a CONDITIONAL answer gets no yes/no lead (founder, 2026-12-12)
             f.append("polar_no_lead")
         if r.get("polar_lead") and not ans.startswith(r["polar_lead"] + " "):
             f.append("polar_wrong_lead")
@@ -978,8 +982,13 @@ def check_row(r):
                 f.append("untraced:" + ",".join(map(str, untraced))[:40])
             if _SECTION.search(ans):
                 f.append("section_number")
-            if _AUTH.search(ans):
+            _wu = _GROUND.where_url(q, r["facts"])
+            if _GROUND.WHERE_RX.search(ans) and not (_wu and _wu in ans):
+                f.append("where_url_not_in_facts")                                  # the address must be one a SHOWN fact holds, and the question must ask where
+            if _AUTH.search(_GROUND.WHERE_RX.sub(" ", ans)):
                 f.append("authority_text")
+            if any(re.search(r"\b(?:null|None)\b", x) for x in r["facts"]):
+                f.append("null_in_fact")                                            # a literal null / None in a shown fact (the penalty_imprisonment rows, 2026-12-12) teaches the model to copy index debris
             if _USD.search(ans) and not any(_USD.search(x) for x in r["facts"]):
                 f.append("usd_invented")
             if len(ans) > PH.MAX_ANSWER_CHARS:
