@@ -32,3 +32,10 @@ Kaggle's disk is the assumption most likely to be wrong (the merged bf16 model a
 2. A top-up mode in `train_qwen17.ipynb`'s generator (initialise from the Hub checkpoint, new data, LR and epochs in the settings cell, the same refusing pins). The notebook itself is not edited by hand.
 3. A `vllm_merged` stage-2 mode.
 4. ~~The founder's confirmation of the old-valid stop number in step 2 (0.0866, above).~~ **CONFIRMED by the founder 2026-12-11: stop the top-up if old-valid eval_loss > 0.0866** (the v17 valid file is unchanged in v18, so the yardstick is the same; its 35 A10 hits are reported, never edited).
+
+## UPDATE 2026-12-12 (founder): steps 1, 2, 3 and 4 as they stand now
+- **Step 1 (the ckpt-1400 requant diagnostic) is DROPPED.** `requant_check` and `requant_check2` (committed unchanged under `eval/results/runs/`) found that the CPU-compression theory was wrong and that AWQ bf16 / cpu offload is infeasible on a T4 (16 h); the pre-registered rule chose **AWQ variant b (fp16, activations offloaded to cuda, 1.85 h projected)**, with GPTQ (0.78 h) as the one rerun.
+- **Step 2, the v18 top-up:** `qwen17_kaggle/topup_qwen17.ipynb` (generated, refuses until the approved dataset sha is in it), steps in `docs/kaggle_topup_v18_steps_2026_12_12.md`: checkpoint-1400 weights, fresh optimizer, 1 epoch at 5e-5, mirrors only under `checkpoints_v18/` and `adapter_v18/`, stop if the old-valid eval_loss exceeds 0.0866.
+- **Step 3, merge + re-quantize the v18 adapter:** `qwen17_kaggle/requant_qwen17.ipynb`, steps in `docs/kaggle_requant_v18_steps_2026_12_12.md`, pre-registration and fallback in `docs/decisions/2026-12-12_requant_step3_preregistration.md`.
+- **Step 4, stage 2 on the merged model:** `eval_qwen17.ipynb` with `STACK = "vllm_merged"`, steps in `docs/kaggle_stage2_merged_steps_2026_12_12.md`.
+- **Deploy** (a note only, nothing deployed): `docs/deploy_plan_post_training.md`, section "STACK DECISION OF 2026-12-12".

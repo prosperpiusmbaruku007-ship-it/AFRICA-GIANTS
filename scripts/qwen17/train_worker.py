@@ -30,6 +30,10 @@ CFG = {}
 
 # THE ONLY TWO REPOS THIS PROCESS MAY WRITE TO (founder 2026-12-08). SMOKE mode uploads ONLY to the -smoke repo; FULL mode ONLY to the v17 repo. Every upload goes through upload_guard (tests pin both names).
 V17_REPO = "prospAprospA007/africa-giants-adapter-v17"
+# THE v18 TOP-UP (plan step 2, 2026-12-12) writes to the SAME private repo but ONLY under these two paths, so every v17 checkpoint and the v17 adapter at the root stay intact (a guard below refuses anything else):
+TOPUP_PUSH = "checkpoints_v18/latest"         # the Trainer checkpoints of the top-up (resume within the top-up)
+TOPUP_FINAL = "adapter_v18"                   # the final top-up adapter, written only when the run FINISHED and no stop rule fired
+TOPUP_STOP_MARKER = "checkpoints_v18/stop_rule.json"       # written when the old-valid stop rule fires; the notebook refuses to continue past it
 SMOKE_REPO = "prospAprospA007/africa-giants-adapter-v17-smoke"
 
 
@@ -208,6 +212,17 @@ def build_model(local):
     lora = LoraConfig(r=CFG["lora_r"], lora_alpha=CFG["lora_alpha"], lora_dropout=CFG["lora_dropout"], bias="none", task_type="CAUSAL_LM",
                       target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
     model = get_peft_model(model, lora)
+    init_dir = CFG.get("init_adapter_dir")
+    if init_dir and not CFG.get("resume_path"):
+        # THE TOP-UP STARTS FROM THE CHECKPOINT-1400 WEIGHTS (fresh optimizer, a new schedule, step 0): the adapter tensors are copied into the new LoRA and EVERY key must be accounted for (a partial load would train from a half-random start).
+        from peft import set_peft_model_state_dict
+        from safetensors.torch import load_file
+        sd = load_file(os.path.join(init_dir, "adapter_model.safetensors"))
+        res = set_peft_model_state_dict(model, sd)
+        missing = [k for k in (getattr(res, "missing_keys", None) or []) if "lora_" in k]
+        unexpected = list(getattr(res, "unexpected_keys", None) or [])
+        assert not missing and not unexpected, "the top-up start adapter does not fit the new LoRA: missing %s unexpected %s" % (missing[:3], unexpected[:3])
+        print("TOP-UP: loaded %d adapter tensors from %s (checkpoint-1400); optimizer fresh, schedule new, step 0" % (len(sd), init_dir), flush=True)
     install_reply_only_forward(model)
     if local == 0:
         model.print_trainable_parameters()
@@ -221,7 +236,17 @@ def hf_token():
 
 
 def target_repo(mode=None):
-    return SMOKE_REPO if (mode or CFG["mode"]) == "smoke" else V17_REPO
+    return SMOKE_REPO if (mode or CFG["mode"]) == "smoke" else V17_REPO         # full AND topup write to the v17 repo (topup only under the paths above)
+
+
+def is_topup():
+    return CFG.get("mode") == "topup"
+
+
+def topup_path_guard(path_in_repo):
+    """A top-up may write ONLY under checkpoints_v18/ and adapter_v18/: never the root of the repo (the v17 adapter) and never checkpoints/ (the v17 checkpoints)."""
+    assert path_in_repo.startswith(("checkpoints_v18/", "adapter_v18")), "refused: a top-up may not write to " + repr(path_in_repo)
+    return path_in_repo
 
 
 def upload_guard(repo, mode=None):
@@ -247,13 +272,14 @@ def mirror_checkpoint_now(path):
     # RANK 0 only: push a checkpoint to checkpoints/latest of this mode's repo (smoke: the -smoke repo; full: v17), replacing the previous copy, so a NEW session can resume from the hub alone.
     repo = upload_guard(target_repo())
     api = open_repo(repo)
-    api.upload_folder(folder_path=path, repo_id=repo, path_in_repo="checkpoints/latest", delete_patterns=["checkpoints/latest/*"], commit_message="checkpoint " + os.path.basename(path))
+    dest = topup_path_guard(TOPUP_PUSH) if is_topup() else "checkpoints/latest"
+    api.upload_folder(folder_path=path, repo_id=repo, path_in_repo=dest, delete_patterns=[dest + "/*"], commit_message="checkpoint " + os.path.basename(path))
     print("mirrored", os.path.basename(path), "to", repo, flush=True)
 
 
 def mirror_checkpoint(path):
     # The Trainer callback (full mode only): mirror every saved checkpoint. Smoke mirrors once, explicitly, after phase A (run_smoke_train).
-    if CFG["mode"] != "full" or not CFG["push_checkpoints"]:
+    if CFG["mode"] not in ("full", "topup") or not CFG["push_checkpoints"]:
         return
     mirror_checkpoint_now(path)
 
@@ -275,6 +301,18 @@ def make_callback_class():
                 print("SESSION LIMIT reached at step", state.global_step, ": saving and stopping; run this notebook again to resume.", flush=True)
                 control.should_save = True
                 control.should_training_stop = True
+
+        def on_evaluate(self, args, state, control, metrics=None, **kw):
+            # THE TOP-UP STOP RULE (founder, 2026-12-11): stop if the loss on the OLD valid rows (the frozen v17 valid split, never trained on) rises above CFG["stop_eval_loss"] (0.0866), or is not finite. Every rank sees the same gathered metric.
+            if not is_topup() or not metrics:
+                return
+            ev = metrics.get("eval_loss")
+            bad = ev is None or not math.isfinite(ev) or ev > CFG["stop_eval_loss"]
+            if bad:
+                print("STOP RULE: old-valid eval_loss %s at step %s exceeds %s (or is not finite): saving and stopping. The top-up is NOT published as final." % (ev, state.global_step, CFG["stop_eval_loss"]), flush=True)
+                control.should_save = True
+                control.should_training_stop = True
+                CFG["_stop_rule"] = {"step": state.global_step, "eval_loss": ev, "limit": CFG["stop_eval_loss"]}
 
         def on_save(self, args, state, control, **kw):
             if not state.is_world_process_zero:
@@ -454,7 +492,8 @@ def run_full(local, rank, world, enc_train, enc_valid, collate, stats):
     model = build_model(local)
     trainer, cb = make_trainer(model, enc_train, enc_valid[:CFG["eval_rows"]], make_args(world, n_train=len(enc_train)), collate, world)
     trainer.train(resume_from_checkpoint=CFG.get("resume_path"))
-    finished = trainer.state.global_step >= trainer.state.max_steps
+    stopped = CFG.get("_stop_rule")
+    finished = trainer.state.global_step >= trainer.state.max_steps and not stopped
     print("rank", rank, "global_step", trainer.state.global_step, "of", trainer.state.max_steps, "| finished:", finished, flush=True)
     if trainer.is_world_process_zero():
         if finished:
@@ -466,8 +505,16 @@ def run_full(local, rank, world, enc_train, enc_valid, collate, stats):
                        "max_seq": CFG["max_seq"], "global_steps": trainer.state.global_step, "parallel": CFG["parallel"], "processes": world}, open(os.path.join(final_dir, "training_manifest.json"), "w"), indent=1)
             repo = upload_guard(target_repo())
             api = open_repo(repo)
-            api.upload_folder(folder_path=final_dir, repo_id=repo, path_in_repo=".", commit_message="qwen17 adapter, dataset sha256 " + CFG["receipt_sha256"][:12])
-            print("UPLOADED the final adapter to", repo, "(private)", flush=True)
+            dest = topup_path_guard(TOPUP_FINAL) if is_topup() else "."
+            api.upload_folder(folder_path=final_dir, repo_id=repo, path_in_repo=dest, commit_message=("qwen17 v18 top-up adapter" if is_topup() else "qwen17 adapter") + ", dataset sha256 " + CFG["receipt_sha256"][:12])
+            print("UPLOADED the final adapter to", repo, "path", dest, "(private)", flush=True)
+        elif stopped:
+            repo = upload_guard(target_repo())
+            api = open_repo(repo)
+            marker = os.path.join(CFG["out_dir"], "stop_rule.json")
+            json.dump(dict(stopped, dataset_sha256=CFG["receipt_sha256"], note="stop rule fired: the v18 top-up is NOT final; the founder decides"), open(marker, "w"), indent=1)
+            api.upload_file(path_or_fileobj=marker, path_in_repo=topup_path_guard(TOPUP_STOP_MARKER), repo_id=repo, commit_message="v18 top-up STOPPED by the old-valid stop rule at step %s" % stopped["step"])
+            print("STOPPED BY THE RULE (old-valid eval_loss %s > %s at step %s): marker uploaded, nothing published as final." % (stopped["eval_loss"], stopped["limit"], stopped["step"]), flush=True)
         else:
             print("NOT FINISHED: run the notebook again (it resumes). Nothing was published as final.", flush=True)
     barrier()
@@ -493,6 +540,9 @@ def main(argv=None):
     train_rows, valid_rows = read_rows("train.jsonl"), read_rows("valid.jsonl")
     enc.self_check(train_rows)
     enc_train, tstat = enc.encode_all(train_rows, "train")
+    if CFG["mode"] == "topup":
+        valid_rows = [r for r in valid_rows if str(r.get("id", "")).startswith("q17_")]          # the OLD valid rows only: the stop rule's yardstick (the frozen v17 valid split, unchanged in v18)
+        assert len(valid_rows) >= CFG["eval_rows"], "fewer old-valid rows than the stop rule's slice"
     enc_valid, _vstat = enc.encode_all(valid_rows, "valid")
     lens = sorted(len(e["input_ids"]) for e in enc_train)
     avg = sum(lens) / len(lens)
@@ -501,7 +551,7 @@ def main(argv=None):
     random.Random(CFG["seed"]).shuffle(enc_train)
     stats = {"avg_tokens": avg, "p50_tokens": lens[len(lens) // 2], "p95_tokens": lens[int(len(lens) * 0.95)], "max_tokens": lens[-1], "train_encoded": len(enc_train), "train_rows": len(train_rows), "dropped": tstat}
     collate = make_collate(tok.pad_token_id)
-    phase = CFG.get("phase") or ("full" if CFG["mode"] == "full" else "train")
+    phase = CFG.get("phase") or ("full" if CFG["mode"] in ("full", "topup") else "train")
     if phase == "train":
         run_smoke_train(local, rank, world, enc_train, enc_valid, collate, stats)
     elif phase == "resume":

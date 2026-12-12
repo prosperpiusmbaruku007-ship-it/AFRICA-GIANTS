@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-12-12.** The ckpt-1400 diagnostic this note describes was dropped (requant2 was infeasible on a T4: AWQ bf16 / cpu offload projects 16 h). `qwen17_kaggle/requant_qwen17.ipynb` is now the v18 step-3 notebook: see `docs/kaggle_requant_v18_steps_2026_12_12.md`. Kept as the record of the old plan.
+
 # MERGE + RE-QUANTIZE on Kaggle (prepared 2026-12-10; RUNS NEXT WEEK; pre-registered: `docs/decisions/2026-12-10_requant_preregistration.md`)
 
 **Question:** does checkpoint-1400 merged into bf16 Qwen3-14B and quantized to W4A16 (LLM Compressor 0.15.0) fix at least 28 of the 62 AWQ safety misses, keep at least 19 of the 20 controls, and have a writer judge count of at least 65 of 142? Nothing here deploys anything. No Modal. **Import the notebook fresh: `qwen17_kaggle/requant_qwen17.ipynb` (10 cells).**

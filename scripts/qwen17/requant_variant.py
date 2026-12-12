@@ -38,8 +38,16 @@ def run(cfg, log=print):
     from transformers import AutoModelForCausalLM
     from llmcompressor import oneshot
     dt = {"bf16": torch.bfloat16, "fp16": torch.float16}[cfg["dtype"]]
-    model = AutoModelForCausalLM.from_pretrained(cfg["model_dir"], torch_dtype=dt)
-    layers = int(getattr(model.config, "num_hidden_layers", 0))
+    if cfg.get("load") == "path":
+        # THE FULL 14B (plan step 3): a 29.6 GB model cannot be built in a 29 GB Kaggle RAM by `from_pretrained` here. llmcompressor's own loader from a PATH is the one the first check ran to layer 0 of the real model, so the path is passed through
+        # and the dtype comes from the checkpoint (the step-3 merge writes float16 weights and says so in config.json): checked, never assumed.
+        c = json.load(open(os.path.join(cfg["model_dir"], "config.json"), encoding="utf-8"))
+        want = {"bf16": "bfloat16", "fp16": "float16"}[cfg["dtype"]]
+        assert str(c.get("torch_dtype") or c.get("dtype")) == want, "the checkpoint says %s but the variant is %s: refused (merge with cast=%r)" % (c.get("torch_dtype") or c.get("dtype"), want, want)
+        model, layers = cfg["model_dir"], int(c.get("num_hidden_layers", 0))
+    else:
+        model = AutoModelForCausalLM.from_pretrained(cfg["model_dir"], torch_dtype=dt)
+        layers = int(getattr(model.config, "num_hidden_layers", 0))
     log("[variant] %s %s %s offload=%s torch %s cuda %s layers=%d" % (cfg["variant"], cfg["scheme"], cfg["dtype"], cfg["offload"], torch.__version__, torch.version.cuda, layers))
     kw = dict(model=model, recipe=build_recipe(cfg["variant"], cfg["scheme"]))
     if cfg["variant"] != "rtn":

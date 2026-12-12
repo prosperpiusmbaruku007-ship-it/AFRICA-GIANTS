@@ -22,10 +22,11 @@ def _nb():
 
 def test_the_notebook_pins_match_the_files_and_carry_the_pre_registered_settings():
     src = "".join("".join(c["source"]) for c in _nb()["cells"])
-    for rel in ("scripts/qwen17/requant_merge.py", "scripts/qwen17/requant_score.py", "eval/controls/requant_2026_12_10/calibration_ids.json", "eval/controls/nf4_retest_2026_12_10/retest_set.json", "chike/core_v2/phrase.py"):
+    # PLAN STEP 3 (2026-12-12): the notebook is now the v18 merge + re-quantize (the ckpt-1400 diagnostic and its calibration / retest pins are gone); its full shape is pinned in tests/test_v18_step3.py
+    for rel in ("scripts/qwen17/requant_merge.py", "scripts/qwen17/requant_variant.py", "scripts/qwen17/requant_step3.py", "scripts/qwen17/requant_calibration.py"):
         h = hashlib.sha256(io.open(os.path.join(REPO, rel), "rb").read().replace(b"\r\n", b"\n")).hexdigest()
         assert h in src, "the notebook pins a stale %s: regenerate it" % rel
-    for must in ('ADAPTER_REVISION = "a0923094f062cf16a4f315e45b48fac5bf7f4886"', 'BASE_REVISION    = "40c069824f4251a91eefaf281ebe4c544efd3e18"', 'LLMC_VERSION     = "0.15.0"', "MIN_FREE_DISK_GB = 45", "MIN_RAM_GB       = 20"):
+    for must in ('ADAPTER_REVISION = ""','BASE_REVISION    = "40c069824f4251a91eefaf281ebe4c544efd3e18"', 'LLMC_VERSION     = "0.15.0"', "MIN_FREE_DISK_GB = 45", "MIN_RAM_GB       = 20"):
         assert must in src, must
 
 

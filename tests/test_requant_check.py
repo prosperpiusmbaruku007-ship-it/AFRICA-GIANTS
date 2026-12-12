@@ -169,7 +169,7 @@ def test_the_main_notebook_has_the_gpu_preflight_before_any_download_and_the_str
     i_dl = next(i for i, c in enumerate(cells) if "snapshot_download(BASE_MODEL" in c)
     assert i_gpu < i_dl and cells[i_gpu].index("GPU PRE-FLIGHT FAILED in the") < cells[i_gpu].index("--preflight-recipe")
     q = next(c for c in cells if "RW.monitor(" in c)
-    assert "max_idle_s=25 * 60" in q and "max_projected_h=3.5" in q and "start_new_session=True" in q and "RG.log_shows_cpu" in q
+    assert ("max_idle_s=25 * 60" in q and "max_projected_h=3.5" in q or "max_idle_s=S3.MAX_IDLE_S" in q and "max_projected_h=S3.MAX_PROJECTED_H" in q) and "start_new_session=True" in q and "RG.log_shows_cpu" in q      # step 3 (2026-12-12) reads the 25 min / 3.5 h from requant_step3, where a test pins them
 
 
 def test_the_notebooks_set_no_environment_at_import_of_the_new_modules():

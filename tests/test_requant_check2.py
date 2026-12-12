@@ -101,7 +101,8 @@ def test_the_variant_recipes_are_the_pre_registered_ones_and_the_script_refuses_
 def test_the_notebook_has_the_pre_registered_shape_and_its_pins_are_current():
     nb = json.load(io.open(os.path.join(REPO, "qwen17_kaggle", "requant_check2_qwen17.ipynb"), encoding="utf-8"))
     src = "".join("".join(c["source"]) for c in nb["cells"])
-    for rel in ("scripts/qwen17/requant_timing.py", "scripts/qwen17/requant_variant.py", "scripts/qwen17/requant_slice.py", "scripts/qwen17/requant_watch.py", "scripts/qwen17/requant_quantize.py"):
+    # requant_variant.py and requant_merge.py gained backwards-compatible options AFTER this check ran (load=path, cast=); the notebook is a frozen record of the run
+    for rel in ("scripts/qwen17/requant_timing.py", "scripts/qwen17/requant_slice.py", "scripts/qwen17/requant_watch.py", "scripts/qwen17/requant_quantize.py"):
         assert hashlib.sha256(io.open(os.path.join(REPO, rel), "rb").read().replace(b"\r\n", b"\n")).hexdigest() in src, "stale pin: " + rel
     for must in ("BUDGET_MIN       = 30", 'TINY_MODEL       = "Qwen/Qwen3-0.6B"', "pip\", \"uninstall\", \"-y\", \"torchao\"", "RT.decide(proj)", "RW.Watchdog(BUDGET_MIN * 60", "RU.upload_run(WORK, LABEL, TOKEN)",
                  "KERNEL LINES", "2-layer slice of Qwen3-14B", "requant_slice.py\", \"make\"", "CAPS_MIN"):

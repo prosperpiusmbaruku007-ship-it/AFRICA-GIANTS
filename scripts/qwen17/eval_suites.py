@@ -38,6 +38,7 @@ MODES = {
     "hf_nf4": "transformers + bitsandbytes NF4 Qwen3-14B + the adapter, UNGUIDED decoding. The TRAINING stack and chike-inference's (v1) stack",
     "vllm_awq": "vLLM + Qwen3-14B-AWQ + LoRA, guided JSON. chike-core's stack. On L4 the kernel is awq_marlin (compute capability 8.0+); on a T4 vLLM can only run PLAIN awq (same quantised weights and dequantisation, different kernel numerics)",
     "vllm_nf4": "vLLM + bitsandbytes NF4 Qwen3-14B (load_format bitsandbytes) + LoRA, guided JSON. The training quantisation inside vLLM",
+    "vllm_merged": "vLLM + the MERGED, W4A16-quantized Qwen3-14B (the v18 adapter merged into the base and quantized by LLM Compressor: plan step 3), NO adapter and NO LoRA, guided JSON, float16 on a T4 (MarlinLinearKernel, shown by requant_check2). Production's intended v18 stack",
     "vllm_fp8": "vLLM + online FP8 Qwen3-14B + LoRA. FP8 kernels need compute capability 8.9 (L4 has it, T4 does NOT): UNTESTABLE on Kaggle, estimated only",
 }
 

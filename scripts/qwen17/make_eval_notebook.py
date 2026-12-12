@@ -13,10 +13,12 @@ OUT = os.path.join(REPO, "qwen17_kaggle", "eval_qwen17.ipynb")
 PINNED = ["scripts/qwen17/eval_worker.py", "scripts/qwen17/eval_local.py", "scripts/qwen17/eval_scoring.py", "scripts/qwen17/eval_suites.py", "scripts/qwen17/eval_gate400.py", "scripts/qwen17/eval_judge.py", "scripts/qwen17/decision_rules.py", "scripts/qwen17/vllm_env.py", "scripts/qwen17/safety_probe_score.py", "scripts/qwen17/report_upload.py", "chike/think_guard.py", "chike/prompting.py", "eval/safety_probe/safety_probe_2026_12_10.jsonl", "eval/safety_probe/BARS.json", "eval/results/live_baseline_2026_12_09.json"]
 
 C1 = r'''# CELL 1 - SETTINGS. STAGE 2 of the post-training eval: the FULL eval on the ONE serving stack the founder approved after stage 1. NOTHING here deploys anything.
-STACK            = ""            # REQUIRED: one of hf_nf4 | vllm_awq | vllm_nf4  (vllm_fp8 cannot run on a T4). Set ONLY to the stack the founder approved from the stage-1 serving smoke.
+STACK            = ""            # REQUIRED: one of hf_nf4 | vllm_awq | vllm_nf4 | vllm_merged  (vllm_fp8 cannot run on a T4). vllm_merged = the v18 adapter MERGED into the base and quantized W4A16 (plan step 3): no adapter, no LoRA in vLLM; set MERGED_REPO / MERGED_REVISION below. Set ONLY to the stack the founder approved from the stage-1 serving smoke.
 ADAPTER_REPO     = "prospAprospA007/africa-giants-adapter-v17"     # the PRIVATE adapter repo (final adapter at the root; a checkpoint is checkpoints/latest)
 ADAPTER_SUBDIR   = ""                                               # "" = the final adapter; "checkpoints/latest" = a mirrored checkpoint AT THE REVISION BELOW
 ADAPTER_REVISION = ""            # REQUIRED: the 40-hex Hugging Face commit sha chosen by docs/decisions/2026-12-09_checkpoint_choice_rule.md (python scripts/qwen17/choose_checkpoint.py prints it). A branch name, a short sha or empty is REFUSED.
+MERGED_REPO      = "prospAprospA007/africa-giants-v18-w4a16"      # vllm_merged only: the PRIVATE repo the step-3 notebook uploaded the quantized model to (ONE commit)
+MERGED_REVISION  = ""            # vllm_merged only, REQUIRED then: the 40-hex commit sha the step-3 notebook printed ("the 40-hex revision to put in the stage-2 notebook"). Empty or short is REFUSED. ADAPTER_REPO / ADAPTER_SUBDIR / ADAPTER_REVISION above must name the adapter that model was built from (cell 3b checks its provenance file).
 LABEL            = "qwen17_final"                                   # the per-system label: each hold-out is scored ONCE per label (a second run refuses)
 GIT_URL          = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
 VLLM_VERSION     = "0.33.0"                                         # chike-core's vLLM (image vllm/vllm-openai:v0.33.0; /health says 0.33.0). Keep stage 1 and stage 2 identical; tests/test_vllm_version_agrees.py
@@ -55,7 +57,7 @@ assert "think_guard" in open(REPO_DIR + "/chike/orchestrator.py").read() and "en
 sys.path.insert(0, REPO_DIR + "/scripts/qwen17")
 import vllm_env
 VENV = WORK + "/venv_vllm"; VPY = VENV + "/bin/python"
-VLLM_NEEDED = any(m in ("vllm_awq", "vllm_nf4") for m in globals().get("CHAIN_GPU0", []) + globals().get("CHAIN_GPU1", [])) or str(globals().get("STACK", "")) in ("vllm_awq", "vllm_nf4")
+VLLM_NEEDED = any(m in ("vllm_awq", "vllm_nf4", "vllm_merged") for m in globals().get("CHAIN_GPU0", []) + globals().get("CHAIN_GPU1", [])) or str(globals().get("STACK", "")) in ("vllm_awq", "vllm_nf4", "vllm_merged")
 VLLM_OK, VLLM_ERR, VLLM_ENV = False, "not requested (no vLLM setup in this run)", None
 if VLLM_NEEDED:
     VLLM_ENV = vllm_env.preflight_and_install(VENV, VLLM_VERSION)
@@ -102,7 +104,7 @@ print("valid rows:", sum(1 for _ in open(VALID, encoding="utf-8")))
 '''
 
 C4 = r'''# CELL 4 - THE STACK AND THE PLAN. A vLLM stack goes in its OWN venv (it replaces torch). Prints the projection before anything long starts.
-assert STACK in ("hf_nf4", "vllm_awq", "vllm_nf4"), "set STACK in cell 1 to the stack the founder approved after stage 1"
+assert STACK in ("hf_nf4", "vllm_awq", "vllm_nf4", "vllm_merged"), "set STACK in cell 1 to the stack the founder approved after stage 1"
 sys.path.insert(0, REPO_DIR + "/scripts/qwen17")
 import eval_suites as SU
 print("registry problems:", SU.check_registry()); print("STACK", STACK, "|", SU.MODES[STACK][:140])
@@ -118,7 +120,8 @@ if STACK.startswith("vllm"): assert VLLM_OK, "the vLLM environment was not built
 C5 = r'''# CELL 5 - RUN THE TWO SHARES IN PARALLEL (one subprocess per GPU, results written after every suite). Short log tails only.
 procs = {}
 for gpu, suites in enumerate([SUITES_GPU0, SUITES_GPU1]):
-    cfg = {"mode": STACK, "label": LABEL + "_" + STACK, "adapter_dir": ADAPTER_DIR, "adapter_name": ADAPTER_REPO + "@" + ADAPTER_REVISION + ("/" + ADAPTER_SUBDIR if ADAPTER_SUBDIR else ""), "repo_dir": REPO_DIR,
+    cfg = {"mode": STACK, "label": LABEL + "_" + STACK, "adapter_dir": ADAPTER_DIR, "adapter_name": ADAPTER_REPO + "@" + ADAPTER_REVISION + ("/" + ADAPTER_SUBDIR if ADAPTER_SUBDIR else "") + (" -> merged " + MERGED_REPO + "@" + MERGED_REVISION if STACK == "vllm_merged" else ""),
+           "merged_dir": (MERGED_DIR if STACK == "vllm_merged" else None), "repo_dir": REPO_DIR,
            "out_dir": WORK + "/eval_out_gpu%d" % gpu, "suites": suites, "valid_path": VALID, "valid_limit": VALID_LIMIT or None, "gate_limit": GATE_LIMIT or None, "device": 0}
     path = WORK + "/eval_cfg_gpu%d.json" % gpu; json.dump(cfg, open(path, "w"), indent=1)
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True", TOKENIZERS_PARALLELISM="false", CORE_V2_ADAPTER_PROMPTS="1", CORE_V2_FRAME_V2="1")
@@ -171,7 +174,7 @@ new = DR.collect(REPO_DIR + "/eval/results", LABEL + "_" + STACK, T0 - 60, valid
 base = json.load(open(REPO_DIR + "/eval/results/live_baseline_2026_12_09.json"))
 RESULT = DR.stage2_decision(new, base)
 print(DR.format_decision(RESULT))
-json.dump({"stack": STACK, "label": LABEL, "adapter": ADAPTER_REPO, "adapter_revision": ADAPTER_REVISION, "adapter_subdir": ADAPTER_SUBDIR, "repo_head": HEAD, "vllm_version": VLLM_VERSION, "vllm_env": VLLM_ENV, "new": new, "decision": RESULT, "judge": JUDGE, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/eval_report.json", "w"), indent=1, default=str)
+json.dump({"stack": STACK, "label": LABEL, "adapter": ADAPTER_REPO, "adapter_revision": ADAPTER_REVISION, "merged_repo": (MERGED_REPO if STACK == "vllm_merged" else None), "merged_revision": (MERGED_REVISION if STACK == "vllm_merged" else None), "merged_provenance": globals().get("MERGED_PROV"), "adapter_subdir": ADAPTER_SUBDIR, "repo_head": HEAD, "vllm_version": VLLM_VERSION, "vllm_env": VLLM_ENV, "new": new, "decision": RESULT, "judge": JUDGE, "wall_hours": round((time.time() - T0) / 3600, 2)}, open(WORK + "/eval_report.json", "w"), indent=1, default=str)
 print("wall hours:", round((time.time() - T0) / 3600, 2), "| download eval_report.json, judge_gate400_*.json and eval_out_gpu*/ (the answers export gate400_*.json is the backup) -> commit under eval/results/")
 '''
 
@@ -187,7 +190,24 @@ except Exception as e:
     print("UPLOAD FAILED (the report is still in /kaggle/working; the result above stands): %s: %s" % (type(e).__name__, str(e)[:300]))
 '''
 
-CELLS = [C1, C2, C3, C4, C5, C6, C7]
+C3B = r'''# CELL 3b - THE MERGED MODEL (STACK = vllm_merged only; skipped otherwise). The quantized model repo is downloaded AT THE PINNED REVISION and REFUSED unless its provenance file names the SAME adapter revision (cell 1) and the SAME dataset sha256 as the attached cleared bundle (cell 3),
+# its weights are 4-bit (config.json quantization_config) and it carries no adapter files. A model that was not built from this adapter on this dataset is never evaluated.
+MERGED_DIR, MERGED_PROV = None, None
+if STACK == "vllm_merged":
+    assert re.fullmatch(r"[0-9a-f]{40}", MERGED_REVISION or ""), "MERGED_REVISION must be the 40-hex commit sha the step-3 notebook printed (cell 1): got %r" % (MERGED_REVISION,)
+    MERGED_DIR = snapshot_download(MERGED_REPO, revision=MERGED_REVISION, token=TOKEN, local_dir=WORK + "/merged")
+    _files = set(os.listdir(MERGED_DIR))
+    assert "requant_provenance.json" in _files, "the merged model has no requant_provenance.json: it was not built by the step-3 notebook. Refused."
+    MERGED_PROV = json.load(open(MERGED_DIR + "/requant_provenance.json", encoding="utf-8"))
+    _mis = [(k, MERGED_PROV.get(k), want) for k, want in (("adapter_repo", ADAPTER_REPO), ("adapter_subdir", ADAPTER_SUBDIR), ("adapter_revision", ADAPTER_REVISION), ("dataset_sha256", rec["dataset_sha256"])) if MERGED_PROV.get(k) != want]
+    assert not _mis, "the merged model was built from something else than the pins of this notebook (key, model says, notebook says): %s. Refused." % _mis
+    _q = json.load(open(MERGED_DIR + "/config.json", encoding="utf-8")).get("quantization_config") or {}
+    assert _q and "4" in json.dumps(_q.get("config_groups", _q)), "config.json has no 4-bit quantization_config: this is not the W4A16 model"
+    assert not ({"adapter_config.json", "adapter_model.safetensors"} & _files), "an adapter file sits in the merged model folder: the merged stack must carry NO adapter"
+    print("merged model OK: variant %s, fallback used: %s, adapter %s, dataset sha %s" % ((MERGED_PROV.get("variant") or {}).get("name"), MERGED_PROV.get("fallback_used"), ADAPTER_REVISION[:12], rec["dataset_sha256"][:12]))
+'''
+
+CELLS = [C1, C2, C3, C3B, C4, C5, C6, C7]
 
 
 def pins():
