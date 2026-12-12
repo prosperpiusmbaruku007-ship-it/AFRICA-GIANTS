@@ -309,9 +309,15 @@ def test_followup_notebooks_as_committed_refuse_to_run(variant):
     name = {"resume_clean": "topup_resume_clean_qwen17.ipynb", "restart_lr2e5": "topup_restart_lr2e5_qwen17.ipynb"}[variant]
     cells = D._cells(name)
     assert "NOT READY" in cells[4]
-    assert 'VERDICT_FILE_SHA256 = ""' in cells[0]                       # no verdict file is committed: both refuse, by design, until the rule has been applied
+    # The verdict file is committed (2026-12-13: FORGETTING). The resume notebook must STILL refuse (wrong branch, no founder clearance); the restart is filled with the verdict file's sha256.
+    import hashlib, io, json, os
+    vf = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "eval", "results", "topup_stop_verdict_2026_12_12.json")
+    raw = io.open(vf, "rb").read()
+    assert json.loads(raw.decode("utf-8"))["verdict"] == "FORGETTING"
     if variant == "resume_clean":
-        assert 'CLEARANCE_SHA256 = ""' in cells[0] and "CLEAN_STOP_VALUE = None" in cells[0]
+        assert 'VERDICT_FILE_SHA256 = ""' in cells[0] and 'CLEARANCE_SHA256 = ""' in cells[0] and "CLEAN_STOP_VALUE = None" in cells[0]
+    else:
+        assert 'VERDICT_FILE_SHA256 = "%s"' % hashlib.sha256(raw).hexdigest() in cells[0]
 
 
 def test_resume_refuses_when_the_verdict_is_not_stale_or_no_clearance(tmp_path, monkeypatch):
