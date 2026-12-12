@@ -223,3 +223,11 @@ def test_the_v17_training_notebook_is_unchanged_in_behaviour():
     assert 'dest = topup_path_guard(TOPUP_FINAL) if is_topup() else "."' in code and 'path_in_repo="checkpoints/latest", delete_patterns=["checkpoints/latest/*"]' in code and "dest = topup_path_guard(TOPUP_PUSH)" in code
     src = _src("train_qwen17.ipynb")
     assert 'MODE = "smoke"' in src and "LEARNING_RATE = 1e-4" in src and "EPOCHS = 2" in src and "APPROVED_DATASET_SHA256" not in src
+
+
+def test_the_topup_steps_doc_states_the_real_row_counts_of_the_dataset_the_notebook_trains_on():
+    n_train = sum(1 for line in io.open(os.path.join(REPO, "datasets", "qwen17_v18", "train.jsonl"), encoding="utf-8") if line.strip())
+    n_valid = sum(1 for line in io.open(os.path.join(REPO, "datasets", "qwen17_v18", "valid.jsonl"), encoding="utf-8") if line.strip())
+    doc = io.open(os.path.join(REPO, "docs", "kaggle_topup_v18_steps_2026_12_12.md"), encoding="utf-8").read()
+    assert "{:,} train / {:,} valid".format(n_train, n_valid) in doc, "the steps doc must state this dataset's row counts (a stale count is how 11,275 and 11,567 got confused)"
+    assert "tokens per epoch" in doc and "7.2-8.2 h" in doc

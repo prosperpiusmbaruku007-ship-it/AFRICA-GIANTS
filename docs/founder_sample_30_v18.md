@@ -227,3 +227,7 @@ VERDICT: &nbsp;
 - **frame the model must write:** {"topic": "business_licence_levies", "task": "procedure", "ask_type": "how_process", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
 
 VERDICT: &nbsp;
+
+## VERDICT (recorded 2026-12-12 on the founder's instruction)
+
+**APPROVE ALL 30** (seed 690547340, dataset sha256 `2928ea8c55b5275b333a4bbefcdbc72389b2b2c7e5792600ecd3f192a7a014be`). Recorded in `docs/founder_sample_30_v18.json` (`recorded_by: founder`) by `scripts/qwen17/v18_finish.py record`. `v18_finish.py gate` prints **V18 TRAINING GATE: CLEARED**. Training on this dataset is approved. The founder's earlier rejections (rows q18_10257 / q18_04341 list dumps, the TMDA permit adjudication, q18_08765 grounding, q18_08877 lead, q18_04759 address) were fixed in the rebuilds that preceded this sample; the A4 old-valid exemption and the faster pre-push were approved on 2026-12-12. **Do NOT rebuild before training: a rebuild voids this approval.**

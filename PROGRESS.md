@@ -1,3 +1,8 @@
+## 2026-12-12 (verdict) -- v18 ROUND-4 SAMPLE: FOUNDER APPROVED ALL 30; R50 GATE CLEARED FOR sha 2928ea8c55b5. TRAINING ON THIS DATASET IS APPROVED. NOT TRAINED, NOT DEPLOYED.
+
+- Recorded by the founder's instruction (`v18_finish.py record`; `gate` prints CLEARED), seed 690547340, 15,250 rows (train 11,567 / valid 3,683), audit 0 failures, floors 42 gaps with no new one. The top-up notebook `qwen17_kaggle/topup_qwen17.ipynb` is regenerated with this sha; the Kaggle bundle is built by `make_kaggle_bundle.py --v18` (`docs/kaggle_topup_v18_steps_2026_12_12.md`). **Do NOT rebuild before training: a rebuild voids this approval.** **Top-up time corrected: 5,437,181 tokens per epoch measured (470 per row), so 7.7-8.7 h with load, not 3 h (the 3 h rested on a 1.66 M-token file that no longer exists).** Nothing was started on Kaggle.
+
+
 ## 2026-12-12 (verdict) -- v18 ROUND-3 SAMPLE: FOUNDER APPROVED ALL 30; R50 GATE CLEARED FOR sha cc6915d07b70. TRAINING ON THIS DATASET IS APPROVED. NOT TRAINED, NOT DEPLOYED.
 
 - Recorded by the founder's instruction (`v18_finish.py record`; `gate` prints CLEARED). Four non-blocking notes queued as `docs/post_training_queue.md` items 9-12 (duplicate distractor facts: 31 rows; PAYE rate `missing` convention; asked list items first; name the site the fact names). **Do NOT rebuild before training: a rebuild voids this approval.**
