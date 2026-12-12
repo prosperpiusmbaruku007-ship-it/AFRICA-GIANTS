@@ -1,0 +1,266 @@
+# -*- coding: utf-8 -*-
+"""The top-up stop diagnosis (founder 2026-12-12): the pre-registered rule applied mechanically, the pinned rows, the worker's encoding against the training worker's, and a DRY EXECUTION of the generated notebook's cells
+(R26: a text test of a notebook certifies wiring, not behaviour; every earlier notebook that only passed text tests died on Kaggle at its first cell)."""
+import io
+import json
+import os
+import sys
+import types
+
+import pytest
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
+import topup_stop_apply_rule as T  # noqa: E402
+
+
+def _nb_cells():
+    nb = json.load(io.open(os.path.join(REPO, "qwen17_kaggle", "topup_diag_qwen17.ipynb"), encoding="utf-8"))
+    return ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
+
+
+# ---------------------------------------------------------------- the pinned inputs
+def test_step1_conflict_file_is_the_one_committed_before_any_loss():
+    clean, conflict = T.clean_ids()
+    assert (len(clean), len(conflict)) == (121, 29) and not set(clean) & set(conflict)
+    sl, new = T.select_rows()
+    assert len(sl) == 150
+    assert set(clean) | set(conflict) == {r["id"] for r in sl}
+    assert len(new) == 300 and all(r["id"].startswith("q18_") for r in new)
+
+
+def test_changed_conflict_file_is_refused(tmp_path):
+    p = tmp_path / "c.json"
+    p.write_bytes(open(T.CONFLICTS, "rb").read() + b" ")
+    with pytest.raises(AssertionError):
+        T.clean_ids(str(p))
+
+
+# ---------------------------------------------------------------- the rule (planted both ways, R26)
+def _losses(clean, conflict, d_conflict, d_clean, base=0.0666):
+    a = {i: base for i in clean + conflict}
+    b = dict(a)
+    for i in conflict:
+        b[i] += d_conflict
+    for i in clean:
+        b[i] += d_clean
+    return {"ckpt1400": a, "v18ck200": b}
+
+
+def _ids():
+    clean, conflict = T.clean_ids()
+    return clean, conflict
+
+
+def test_stale_yardstick_when_the_increase_sits_on_conflict_rows_and_clean_rows_hold():
+    clean, conflict = _ids()
+    # recorded numbers: 0.06662 -> 0.08805 means a total increase of 150*0.02143 = 3.2145; put all of it on the 29 conflict rows
+    L = _losses(clean, conflict, d_conflict=(0.08805454522371292 - 0.06662) * 150 / 29, d_clean=0.0, base=0.06662)
+    r = T.apply_rule(L, clean, conflict, repro_tol=0.003)
+    assert r["verdict"] == "STALE_YARDSTICK" and r["conflict_share"] > 0.99 and abs(r["clean_stop_value"] - (r["clean_mean_1400"] + 0.02)) < 1e-12
+
+
+def test_forgetting_when_the_clean_rows_rose_too():
+    clean, conflict = _ids()
+    L = _losses(clean, conflict, d_conflict=0.0, d_clean=(0.08805454522371292 - 0.06662) * 150 / 121, base=0.06662)
+    r = T.apply_rule(L, clean, conflict, repro_tol=0.003)
+    assert r["verdict"] == "FORGETTING" and r["conflict_share"] < 0.01 and not r["cond_a_share_ge_75pct"]
+
+
+def test_forgetting_when_share_is_enough_but_clean_rows_rose_over_the_margin():
+    clean, conflict = _ids()
+    inc = (0.08805454522371292 - 0.06662) * 150
+    # conflict rows carry 0.8 of the increase, clean rows the rest (0.2*inc/121 per row = 0.0053 < 0.02: condition b holds); raise clean over the margin while keeping the share >= .75 by making the conflict part larger
+    L = _losses(clean, conflict, d_conflict=0.0, d_clean=0.0, base=0.06662)
+    for i in clean:
+        L["v18ck200"][i] += 0.0201
+    for i in conflict:
+        L["v18ck200"][i] += 20.0 / len(conflict)
+    r = T.apply_rule(L, clean, conflict, repro_tol=10.0)    # the reproduction gate is tested separately
+    assert r["cond_a_share_ge_75pct"] and not r["cond_b_clean_within_0.02"] and r["verdict"] == "FORGETTING"
+
+
+def test_boundaries_just_inside_and_just_outside():
+    clean, conflict = _ids()
+    for dc, want in ((0.02 - 1e-7, "STALE_YARDSTICK"), (0.02 + 1e-6, "FORGETTING")):
+        L = _losses(clean, conflict, d_conflict=0.0, d_clean=dc, base=0.06662)
+        for i in conflict:
+            L["v18ck200"][i] += 20.0 / len(conflict)           # conflict rows carry well over 75% of the increase in both cases
+        r = T.apply_rule(L, clean, conflict, repro_tol=100.0)   # the reproduction gate is tested separately
+        assert r["cond_a_share_ge_75pct"] and r["verdict"] == want, (dc, r)
+
+
+def test_share_boundary():
+    clean, conflict = _ids()
+    for share, want in ((0.76, "STALE_YARDSTICK"), (0.74, "FORGETTING")):
+        total = 3.0
+        L = _losses(clean, conflict, d_conflict=share * total / len(conflict), d_clean=(1 - share) * total / len(clean), base=0.06662)
+        r = T.apply_rule(L, clean, conflict, repro_tol=100.0)
+        assert r["verdict"] == want, (share, r)
+
+
+@pytest.mark.parametrize("what", ["repro_1400", "repro_200", "not_increasing", "missing_rows"])
+def test_cannot_evaluate_is_not_a_verdict(what):
+    clean, conflict = _ids()
+    inc = (0.08805454522371292 - 0.06662) / 29 * 150
+    L = _losses(clean, conflict, d_conflict=inc, d_clean=0.0, base=0.06662)
+    if what == "repro_1400":
+        L["ckpt1400"] = {i: v + 0.01 for i, v in L["ckpt1400"].items()}
+        L["v18ck200"] = {i: v + 0.01 for i, v in L["v18ck200"].items()}
+    elif what == "repro_200":
+        L["v18ck200"] = {i: v + 0.01 for i, v in L["v18ck200"].items()}
+    elif what == "not_increasing":
+        L["v18ck200"] = dict(L["ckpt1400"])
+    else:
+        L["v18ck200"].pop(clean[0])
+    r = T.apply_rule(L, clean, conflict)
+    assert r["verdict"] == "CANNOT_EVALUATE" and r["reasons"]
+
+
+# ---------------------------------------------------------------- the worker encodes exactly like the training worker
+class _Tok:
+    """A fake tokenizer: characters are tokens; the chat template is a fixed string format (same for both Encoders)."""
+    def apply_chat_template(self, messages, tokenize=False, add_generation_prompt=False, enable_thinking=True):
+        assert enable_thinking is False
+        s = "".join("<|im_start|>%s\n%s<|im_end|>\n" % (m["role"], m["content"]) for m in messages)
+        return s + ("<|im_start|>assistant\n" if add_generation_prompt else "")
+
+    def __call__(self, text, add_special_tokens=False):
+        return {"input_ids": [ord(c) for c in text]}
+
+
+def test_worker_encoding_equals_the_training_encoder():
+    import topup_diag_worker as W
+    import train_worker as TW
+    TW.CFG.update({"max_seq": 2560})
+    tok = _Tok()
+    enc = TW.Encoder(tok)
+    sl, _ = T.select_rows()
+    for r in sl[:20]:
+        a = enc.encode(r)
+        b = W.encode(tok, r["messages"])
+        assert (a is None) == (b is None)
+        if a:
+            assert a["input_ids"] == b[0] and a["labels"] == b[1]
+
+
+# ---------------------------------------------------------------- DRY EXECUTION of the notebook
+def _sandbox(tmp_path, monkeypatch, watchdog=False, mutate=None):
+    root = str(tmp_path).replace("\\", "/")
+    work = root + "/working"
+    os.makedirs(work)
+    nl = chr(10)
+    cells = [nl.join(l.replace("/kaggle/working", work) for l in c.split(nl)) for c in _nb_cells()]
+    if mutate:
+        cells = mutate(cells)
+    pins = json.loads(cells[1].split("PINS = ", 1)[1].split(nl + "bad = []", 1)[0])
+    import builtins
+    real_open = builtins.open                       # Kaggle's default encoding is UTF-8; this Windows console's is cp1252 and the cell reads a UTF-8 source file as text
+    monkeypatch.setattr(builtins, "open", lambda f, mode="r", *a, **k: real_open(f, mode, *a, **(k if ("b" in mode or "encoding" in k or a) else dict(k, encoding="utf-8"))))
+    ns = {"__name__": "__main__"}
+    exec(compile(cells[0], "diag:cell1", "exec"), ns)
+    calls = []
+
+    def fake_run(cmd, *a, **k):
+        calls.append(list(cmd))
+        if cmd[:2] == ["git", "clone"]:
+            for rel in list(pins) + ["chike/orchestrator.py"]:
+                dst = os.path.join(cmd[-1], rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                data = open(os.path.join(REPO, rel), "rb").read().replace(b"\r\n", b"\n")
+                open(dst, "wb").write(data)
+        out = "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB\n" if cmd and cmd[0] == "nvidia-smi" else ("abc1234\n" if "rev-parse" in cmd else "")
+        return types.SimpleNamespace(stdout=out, stderr="", returncode=0)
+    started = []
+
+    class FakeProc:
+        def __init__(self, cmd, **k):
+            self.cmd, self.k, self.alive = cmd, k, watchdog
+            started.append(self)
+            cfg = json.load(open(cmd[-1]))
+            self.cfg = cfg
+            if not watchdog:
+                self._write(cfg, full=True)
+            else:
+                self._write(cfg, full=False)
+
+        def _write(self, cfg, full):
+            sl, new = T.select_rows(REPO)
+            rows = {r["id"]: {"loss": 0.07, "set": "slice", "reply_tokens": 10} for r in sl}
+            rows.update({r["id"]: {"loss": 0.05, "set": "new", "reply_tokens": 10} for r in new})
+            if not full:
+                rows = dict(list(rows.items())[:25])
+            json.dump({"label": cfg["label"], "ran": True, "rows": rows, "done": len(rows), "elapsed_s": 5}, open(os.path.join(cfg["out_dir"], "diag_%s.json" % cfg["label"]), "w"))
+
+        def poll(self):
+            return None if self.alive else 0
+
+        def terminate(self):
+            self.alive = False
+
+        kill = terminate
+    fake = types.SimpleNamespace(PIPE=-1, STDOUT=-2, DEVNULL=-3, run=fake_run, Popen=FakeProc)
+    ns["subprocess"] = fake
+    monkeypatch.setitem(sys.modules, "subprocess_fake_marker", fake)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    # cell 2 imports subprocess itself: give it the fake through sys.modules for the duration
+    real_sub = sys.modules["subprocess"]
+    monkeypatch.setitem(sys.modules, "subprocess", fake)
+    exec(compile(cells[1], "diag:cell2", "exec"), ns)
+    assert ns["HEAD"] == "abc1234"
+    fkm = types.ModuleType("kaggle_secrets")
+    fkm.UserSecretsClient = lambda: types.SimpleNamespace(get_secret=lambda n: "hf_dummy" if n == "AFRICA_GIANTS" else (_ for _ in ()).throw(Exception("no such secret")))
+    monkeypatch.setitem(sys.modules, "kaggle_secrets", fkm)
+    snaps = []
+
+    def fake_snapshot(repo, revision=None, token=None, local_dir=None, allow_patterns=None):
+        snaps.append((repo, revision, tuple(allow_patterns)))
+        sub = allow_patterns[0].rsplit("/", 1)[0]
+        d = os.path.join(local_dir, sub)
+        os.makedirs(d, exist_ok=True)
+        json.dump({"r": 32, "lora_alpha": 64}, open(d + "/adapter_config.json", "w"))
+        open(d + "/adapter_model.safetensors", "wb").write(b"x")
+        return local_dir
+    fhf = types.ModuleType("huggingface_hub")
+    fhf.snapshot_download = fake_snapshot
+    monkeypatch.setitem(sys.modules, "huggingface_hub", fhf)
+    exec(compile(cells[2], "diag:cell3", "exec"), ns)
+    if watchdog:
+        ns["T0"] = ns["T0"] - 41 * 60
+    ns["subprocess"] = fake
+    exec(compile(cells[3], "diag:cell4", "exec"), ns)
+    exec(compile(cells[4], "diag:cell5", "exec"), ns)
+    compile(cells[5], "diag:cell6", "exec")
+    return ns, started, snaps, calls, work
+
+
+def test_notebook_dry_executes_end_to_end_and_reads_only_the_two_pinned_revisions(tmp_path, monkeypatch):
+    ns, started, snaps, calls, work = _sandbox(tmp_path, monkeypatch)
+    assert [s[1] for s in snaps] == [T.CK1400_REVISION, T.V18_CK200_REVISION]                      # the pinned shas, nothing else
+    assert [s[2][0].split("/")[0:2] for s in snaps] == [["checkpoints", "latest"], ["checkpoints_v18", "latest"]]
+    assert len(started) == 2 and all(p.cmd[1].endswith("scripts/qwen17/topup_diag_worker.py") for p in started)
+    assert [p.k["env"]["CUDA_VISIBLE_DEVICES"] for p in started] == ["0", "1"]
+    rep = json.load(open(work + "/smoke_out/topup_diag_report.json"))
+    assert rep["watchdog_fired"] is False and set(rep["adapters"]) == {"ckpt1400", "v18ck200"}
+    assert rep["revisions"] == {"ckpt1400": T.CK1400_REVISION, "v18ck200": T.V18_CK200_REVISION} and rep["slice_ids_sha256"] == T.SLICE_IDS_SHA256
+    L = T.losses_from_report(rep)
+    assert len(L["ckpt1400"]) == 450
+    nb_text = "\n".join(_nb_cells())
+    for bad in ("upload_folder", "upload_file", "create_commit", "delete_file", "push_to_hub"):
+        assert bad not in nb_text.replace("RU.upload_run", ""), "the diagnostic must not write to any adapter path: " + bad
+
+
+def test_hard_watchdog_terminates_both_workers_and_still_reports(tmp_path, monkeypatch):
+    ns, started, snaps, calls, work = _sandbox(tmp_path, monkeypatch, watchdog=True)
+    assert ns["WATCHDOG_FIRED"] is True and all(not p.alive for p in started)
+    rep = json.load(open(work + "/smoke_out/topup_diag_report.json"))
+    assert rep["watchdog_fired"] is True and len(rep["adapters"]["ckpt1400"]["rows"]) == 25         # what was on disk is reported, not lost
+
+
+def test_planted_a_branch_name_instead_of_a_sha_is_refused_by_cell_3(tmp_path, monkeypatch):
+    def plant(cells):
+        assert 'REV_V18CK200     = "23f7fbab55021ce503e8b85eeb46a6da3e01e387"' in cells[0]
+        cells[0] = cells[0].replace('REV_V18CK200     = "23f7fbab55021ce503e8b85eeb46a6da3e01e387"', 'REV_V18CK200     = "main"')
+        return cells
+    with pytest.raises(AssertionError, match="40-hex"):
+        _sandbox(tmp_path, monkeypatch, mutate=plant)
