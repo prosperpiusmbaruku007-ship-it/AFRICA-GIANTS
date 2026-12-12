@@ -106,6 +106,8 @@ def a3(r, B=None):
 def a4(r, B):
     if r["kind"] != "answer" or not r.get("covers") or not str(r.get("source", "")).startswith("ap:") or "+" in r["source"]:
         return []
+    if r["id"] in _old_valid_ids():
+        return []          # the v17 valid file is the FIXED yardstick (stop number 0.0866), never edited: 15 of its rows carry the v17 wording of vat_exempt_education_materials, which the founder's split of 2026-12-12 replaced. They are REPORTED (A4 examples in the v17 audit), not edited, and no train row teaches that wording.
     if r.get("origin") == "phrase_bank":
         return []          # a phrase-bank answer is a COMPOSITE by design (statement sentences + the pinned strings S1-S4 / "Sina taarifa ..." / H07 line): it is read by the advisor per bank and checked by A1, A3, A5 here
     sid = r["source"]

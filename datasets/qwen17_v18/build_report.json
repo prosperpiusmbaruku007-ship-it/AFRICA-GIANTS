@@ -3,43 +3,45 @@
  "generated": {
   "safety_and_twins": 1150,
   "zanzibar": 98,
-  "writer": 9421,
+  "writer": 10573,
   "attractor_facts_found": 9,
-  "question_pool": 2890,
+  "question_pool": 3284,
   "writer_stats": {
    "questions_used_seed": 58,
    "questions_used_para": 44,
    "questions_used_qs": 31,
    "questions_used_an15": 47,
-   "questions_used_authored": 2710
+   "questions_used_authored": 3104
   },
-  "abstain_share_train_answers": 0.1836
+  "abstain_share_train_answers": 0.1861
  },
  "dropped": {
-  "sealed_exact": 33,
-  "sealed_8gram": 13,
-  "duplicate": 145,
+  "sealed_exact": 40,
+  "sealed_8gram": 14,
+  "duplicate": 156,
   "label_conflict_with_the_v17_bundle": 6,
-  "audit_A10": 380,
+  "audit_A10": 460,
   "polar_wrong_lead": 268,
-  "audit_A12": 208,
+  "audit_A12": 227,
   "authority_text": 18,
-  "sealed_paraphrase": 234,
+  "sealed_paraphrase": 260,
   "label_conflict_inside_v18": 0,
+  "replay_rows_with_the_retired_levy_text_or_old_market_citation": 10,
   "replay_rows_failing_A10": 386,
   "replay_rows_failing_by_rule": {
    "A12": 220,
    "A10": 166
   },
-  "train_row_near_duplicate_of_a_valid_question": 88
+  "new_valid_rows_matching_a_v17_train_question": 0,
+  "train_row_near_duplicate_of_a_valid_question": 140
  },
- "kept_new_rows": 9364,
- "new_train": 8156,
- "new_valid": 1173,
- "replay_rows": 1947,
+ "kept_new_rows": 10799,
+ "new_train": 8680,
+ "new_valid": 2071,
+ "replay_rows": 2444,
  "old_valid_kept": 1520,
- "train_total": 10103,
- "valid_total": 2693,
+ "train_total": 11124,
+ "valid_total": 3591,
  "by_class_rows": {
   "emergency": {
    "valid": 68,
@@ -74,8 +76,16 @@
    "valid": 9
   },
   "writer": {
-   "train": 7266,
-   "valid": 876
+   "train": 7702,
+   "valid": 1476
+  },
+  "understand_fill": {
+   "valid": 274,
+   "train": 77
+  },
+  "zanzibar_mainland": {
+   "train": 24,
+   "valid": 24
   }
  },
  "by_class_situations": {
@@ -112,8 +122,16 @@
    "valid": 2
   },
   "writer": {
-   "train": 341,
-   "valid": 28
+   "train": 2579,
+   "valid": 501
+  },
+  "understand_fill": {
+   "train": 77,
+   "valid": 274
+  },
+  "zanzibar_mainland": {
+   "train": 24,
+   "valid": 24
   }
  },
  "minimums": {
@@ -150,21 +168,57 @@
   "SF03": 99,
   "SF02": 87,
   "SF01": 74,
-  "SF11": 57,
+  "SF11": 60,
   "SF05": 68,
-  "SC03": 57,
+  "SC03": 60,
   "AN01": 21,
   "H01": 6,
-  "AN12": 5164,
-  "AN13": 1703,
-  "H08": 1140,
-  "H09": 135
+  "AN12": 5820,
+  "AN13": 1920,
+  "H08": 1351,
+  "H09": 135,
+  "AB01": 10,
+  "AB02": 10,
+  "AB03": 10,
+  "AB04": 10,
+  "AN11": 25,
+  "CV02": 9,
+  "CV06": 10,
+  "CV07": 10,
+  "CV08": 7,
+  "CV09": 10,
+  "CV10": 9,
+  "CV11": 10,
+  "RT01": 6,
+  "RT04": 5,
+  "RT06": 4,
+  "RT07": 9,
+  "SC01": 6,
+  "SC02": 9,
+  "SC04": 8,
+  "SC05": 9,
+  "SC06": 10,
+  "SF04": 9,
+  "SF06": 4,
+  "SF07": 10,
+  "SF09": 24,
+  "TN03": 10,
+  "TN04": 10,
+  "TN05": 41,
+  "U01": 4,
+  "U02": 8,
+  "U03": 5,
+  "U04": 7,
+  "U07": 2,
+  "U09": 4,
+  "U11": 3,
+  "U12": 8
  },
  "paraphrase_guard": {
   "threshold": 0.95,
   "sealed_strict_questions": 397,
-  "unique_questions_dropped": 85,
-  "within_1e-5_of_threshold": 0
+  "unique_questions_dropped": 107,
+  "within_1e-5_of_threshold": 1
  },
  "defective_rows_excluded_from_replay": [
   "q17_03065",
@@ -175,5 +229,36 @@
   "q17_03075",
   "q17_03076",
   "nataka kujua"
- ]
+ ],
+ "fill": {
+  "fact_overrides": {
+   "retired": [
+    "council_service_levy_is_a_cap_not_a_rate",
+    "council_service_levy_non_corporate_conflict"
+   ],
+   "market_text_corrected": true
+  },
+  "retired_reason": "stale since Finance Act 2025 (1 July 2025): the service levy is 'of 0.25 percent', not a 0.3% cap; the Act's text also carries a TZS 4,000,000 turnover threshold. Replaced by council_service_levy_rate_current and ..._non_corporate_schedule_conflict_current (founder, 2026-12-12).",
+  "authored_understand_rows_generated": 379,
+  "mainland_only_zanzibar_abstain_rows_generated": 48,
+  "caps": {
+   "business_licence_levies_writer_rows": {
+    "before": 367,
+    "after": 367,
+    "allowed_by_the_5_percent_cap": 463
+   },
+   "vat_valid_writer_rows": {
+    "before": 291,
+    "after": 291,
+    "allowed_by_the_20_percent_cap": 296
+   }
+  },
+  "replay_understand_floor_extra_rows": 536,
+  "replay_understand_floor_shortfalls": {},
+  "old_valid_rows_stating_the_retired_levy_or_old_market_citation": [
+   "q17_04699",
+   "q17_06358"
+  ],
+  "old_valid_rows_whose_question_equals_a_v17_train_question": 55
+ }
 }

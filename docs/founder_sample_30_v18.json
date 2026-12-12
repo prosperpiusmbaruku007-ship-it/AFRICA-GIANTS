@@ -1,160 +1,160 @@
 {
- "dataset_sha256": "cc6915d07b70bb28d4145d47107196f9b74388c0f7e06da6563cb41d63a78860",
+ "dataset_sha256": "b6b3a61ddc478fa5294bb7aa93f2c42467c74f009c3cc0a0b217a3d9da23602e",
  "dataset_dir": "datasets/qwen17_v18",
- "seed": 3429438928,
+ "seed": 3065226781,
  "n": 30,
  "picks": [
   {
-   "id": "q17_03311",
+   "id": "q17_13193",
    "family": "AB",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_05913",
+   "id": "q18_08141",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_09679",
+   "id": "q18_04405",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_02108",
+   "id": "q18_10462",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_06275",
+   "id": "q18_11490",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_03018",
+   "id": "q18_03098",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_09790",
+   "id": "q18_05778",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_01897",
+   "id": "q18_07690",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_05747",
+   "id": "q18_09740",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_08610",
+   "id": "q18_09837",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_03144",
+   "id": "q18_10232",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_01385",
+   "id": "q17_16249",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_06945",
+   "id": "q17_15108",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_09216",
+   "id": "q18_03313",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_08447",
+   "id": "q18_11868",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_04487",
+   "id": "q18_06629",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_02527",
+   "id": "q18_03438",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_07416",
+   "id": "q18_10985",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_01515",
+   "id": "q17_11034",
    "family": "CV",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_02940",
+   "id": "q17_15878",
    "family": "H",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_08076",
+   "id": "q17_01976",
    "family": "H",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_10391",
+   "id": "q17_17842",
    "family": "H",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_10433",
+   "id": "q18_05847",
    "family": "H",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_12034",
+   "id": "q17_17265",
    "family": "RT",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_12550",
+   "id": "q17_12820",
    "family": "SC",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_01102",
+   "id": "q18_00181",
    "family": "SF",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_14781",
+   "id": "q18_01132",
    "family": "SF",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q18_00980",
+   "id": "q18_00138",
    "family": "SF",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_18116",
+   "id": "q17_18006",
    "family": "TN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_09022",
+   "id": "q17_00132",
    "family": "U",
-   "verdict": "approve"
+   "verdict": null
   }
  ],
- "recorded_by": "founder",
- "recorded_date": "2026-12-12"
+ "recorded_by": null,
+ "recorded_date": null
 }
