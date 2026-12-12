@@ -1,0 +1,7 @@
+{
+ "label": "v18ck200",
+ "adapter_dir": "/kaggle/working/adapter_v18ck200/checkpoints_v18/latest",
+ "repo_dir": "/kaggle/working/AFRICA-GIANTS",
+ "out_dir": "/kaggle/working/smoke_out",
+ "gpu_index": 1
+}
