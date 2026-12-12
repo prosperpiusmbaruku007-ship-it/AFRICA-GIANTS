@@ -24,3 +24,11 @@ Definitions. `L1400_i` and `L200_i` = row i's mean reply-token loss (Qwen3 chat 
 ## Honest limits (stated before the result)
 - Conflict flags are rule-based; a row can be CLEAN to the audit and still disagree with a v18 behaviour the audit cannot see, in which case the CLEAN mean would rise and rule 1(b) would send us to the forgetting branch. That is the conservative direction (a second, cheaper-to-reverse restart) and is accepted.
 - 29 CONFLICT rows is a small group: 75% of the increase from 19% of the rows needs the conflict rows to move by about 4x the clean rows on average. If the result is near the line the report says so; the line is not moved.
+
+## ADDENDUM 2026-12-13 (founder decision, recorded BEFORE the LR 2e-5 restart runs)
+Verdict applied 2026-12-13: FORGETTING (`eval/results/topup_stop_verdict_2026_12_12.json`; CONFLICT share 61.4% < 75%). The restart writes to `checkpoints_v18b/latest`. This addendum fixes what the restart's outcome means for plan steps 3-4; it changes nothing else (the restart notebook is NOT regenerated; it stays 76,213 bytes).
+
+- **The restart stops at step N** (original stop rule 0.0866 on the full 150 slice): the candidate for plan steps 3-4 is the **last v18b checkpoint whose eval passed the rule, step N-200**, pinned by the **Hub commit sha of that mirror** (each mirror is its own commit in `checkpoints_v18b/latest`'s history; the commit message is `checkpoint checkpoint-<step>`).
+- **The stop is at the first eval (step 200):** no eval passed, so there is **no v18 candidate: STOP and report.**
+- **The restart finishes without a stop:** the checkpoint-choice rule (2026-12-09) picks among the v18b evals as usual.
+- Nothing else changes: no second retry (rule 2 above stands), the v18 marker and files stay untouched.
