@@ -220,6 +220,6 @@ def test_the_worker_writes_a_topup_only_under_checkpoints_v18_and_adapter_v18_an
 
 def test_the_v17_training_notebook_is_unchanged_in_behaviour():
     code = io.open(os.path.join(REPO, "scripts", "qwen17", "train_worker.py"), encoding="utf-8").read()
-    assert 'dest = topup_path_guard(TOPUP_FINAL) if is_topup() else "."' in code and 'dest = topup_path_guard(TOPUP_PUSH) if is_topup() else "checkpoints/latest"' in code
+    assert 'dest = topup_path_guard(TOPUP_FINAL) if is_topup() else "."' in code and 'path_in_repo="checkpoints/latest", delete_patterns=["checkpoints/latest/*"]' in code and "dest = topup_path_guard(TOPUP_PUSH)" in code
     src = _src("train_qwen17.ipynb")
     assert 'MODE = "smoke"' in src and "LEARNING_RATE = 1e-4" in src and "EPOCHS = 2" in src and "APPROVED_DATASET_SHA256" not in src

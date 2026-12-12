@@ -272,8 +272,11 @@ def mirror_checkpoint_now(path):
     # RANK 0 only: push a checkpoint to checkpoints/latest of this mode's repo (smoke: the -smoke repo; full: v17), replacing the previous copy, so a NEW session can resume from the hub alone.
     repo = upload_guard(target_repo())
     api = open_repo(repo)
-    dest = topup_path_guard(TOPUP_PUSH) if is_topup() else "checkpoints/latest"
-    api.upload_folder(folder_path=path, repo_id=repo, path_in_repo=dest, delete_patterns=[dest + "/*"], commit_message="checkpoint " + os.path.basename(path))
+    if is_topup():
+        dest = topup_path_guard(TOPUP_PUSH)
+        api.upload_folder(folder_path=path, repo_id=repo, path_in_repo=dest, delete_patterns=[dest + "/*"], commit_message="checkpoint " + os.path.basename(path))
+    else:
+        api.upload_folder(folder_path=path, repo_id=repo, path_in_repo="checkpoints/latest", delete_patterns=["checkpoints/latest/*"], commit_message="checkpoint " + os.path.basename(path))
     print("mirrored", os.path.basename(path), "to", repo, flush=True)
 
 
