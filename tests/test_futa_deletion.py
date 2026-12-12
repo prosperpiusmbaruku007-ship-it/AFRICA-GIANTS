@@ -238,7 +238,7 @@ def test_a_new_script_that_writes_a_training_jsonl_must_be_registered():
                 writers.append(rel)
     assert set(writers) <= set(TRAINING_PATHS) | {"scripts/upload_dataset.py", "scripts/hf_clean_upload.py", "scripts/qwen17/outputs.py", "scripts/qwen17/audit_dataset.py", "scripts/qwen17/make_kaggle_bundle.py", "scripts/qwen17/make_kaggle_notebook.py",
                                                                         "scripts/qwen17/measure_tokens.py", "scripts/qwen17/short_prompts.py", "scripts/qwen17/train_worker.py",
-                                                                        "scripts/qwen17/requant_calibration.py", "scripts/qwen17/make_requant_notebook.py"} | _AUTHORED_ONLY_REPAIRS      # 2026-12-10: these two only READ train.jsonl (a pinned calibration selection and a notebook cell); neither writes a training file      # 2026-12-08 measurement scripts: READ train.jsonl, write only reports and checkpoints (train_worker.py: the Kaggle training process reads the already-filtered bundle); no training data is produced, sorted(set(writers) - set(TRAINING_PATHS))
+                                                                        "scripts/qwen17/requant_calibration.py", "scripts/qwen17/make_requant_notebook.py", "scripts/qwen17/v18_authored.py"} | _AUTHORED_ONLY_REPAIRS      # 2026-12-10: these two only READ train.jsonl (a pinned calibration selection and a notebook cell); neither writes a training file      # 2026-12-08 measurement scripts: READ train.jsonl, write only reports and checkpoints (train_worker.py: the Kaggle training process reads the already-filtered bundle); no training data is produced, sorted(set(writers) - set(TRAINING_PATHS))
 
 
 _AUTHORED_ONLY_REPAIRS = {p for p in (

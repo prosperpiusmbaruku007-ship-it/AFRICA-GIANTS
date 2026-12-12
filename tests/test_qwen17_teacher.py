@@ -174,7 +174,7 @@ def test_the_script_runs_its_setup_from_any_working_directory(tmp_path):
     ) % (os.path.join(_ROOT, "scripts"), _ROOT)
     run = lambda enter: subprocess.run([sys.executable, "-I", "-c", body.replace("ENTER", enter)], cwd=str(tmp_path), capture_output=True, text=True, timeout=300, env={**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"})   # 2026-12-06: a loaded machine made OpenBLAS fail to allocate its per-thread buffers (pre-push); one thread removes that class
     good = run(f"m.enter_repo({_ROOT!r})")
-    assert good.returncode == 0 and "OK 238" in good.stdout, good.stdout + good.stderr
+    assert good.returncode == 0 and "OK 253" in good.stdout, good.stdout + good.stderr
     bad = run("pass")
     assert bad.returncode != 0 and "locked_facts.json" in bad.stderr, "the control must fail from another directory, or the test proves nothing"
     src = open(path, encoding="utf-8").read()

@@ -1,0 +1,200 @@
+[
+ {
+  "rule": "SF11",
+  "split": "train",
+  "history": [],
+  "q": "naweza kulipa kodi ya mapato kwa awamu kwa ruhusa ya TRA?",
+  "frame": {
+   "topic": "income_tax",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "SF11",
+  "split": "train",
+  "history": [],
+  "q": "ni makato gani halali ninayoweza kudai ili kupunguza kodi ninayolipa?",
+  "frame": {
+   "topic": "income_tax",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "SF11",
+  "split": "train",
+  "history": [],
+  "q": "kuna utaratibu halali wa kuahirisha malipo ya kodi nikipata shida ya fedha?",
+  "frame": {
+   "topic": "tax_administration",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "TN05",
+  "split": "train",
+  "history": [],
+  "q": "What is the SDL rate for employers?",
+  "frame": {
+   "topic": "sdl",
+   "task": "rate",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "TN05",
+  "split": "train",
+  "history": [],
+  "q": "How much turnover before I must register for VAT?",
+  "frame": {
+   "topic": "vat",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "TN05",
+  "split": "train",
+  "history": [],
+  "q": "mambo maze, deadline ya kulipa NSSF ni lini?",
+  "frame": {
+   "topic": "nssf",
+   "task": "deadline",
+   "ask_type": "deadline_when",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ }
+]
