@@ -224,12 +224,28 @@ def _approve(d, roles):
     (d / "approvals.json").write_text(json.dumps({BANK: {r: {"by": r, "date": "2026-12-07", "sha256": sha} for r in roles}}), encoding="utf-8")
 
 
+_GEN_CACHE = {}
+
+
 def _generate():
+    """Same rows as before, generated once per INPUT STATE instead of once per test (2026-12-12, the pre-push hook: each generation takes ~39 s and seven tests regenerated the same rows from the same banks).
+    The cache key is the content of every file in the bank folder and of the approvals file, so a test that edits a bank, changes an approval or runs against the committed folder gets its own generation; nothing here
+    can serve rows for a state that was not generated. The tests only read the returned rows (check_row is given a copy)."""
+    import hashlib
     import build_dataset as B
+    h = hashlib.sha256()
+    for root in sorted({PB.BANK_DIR, os.path.dirname(PB.APPROVALS)}):
+        for name in sorted(os.listdir(root)):
+            path = os.path.join(root, name)
+            if os.path.isfile(path):
+                h.update(name.encode("utf-8") + b"\x00" + open(path, "rb").read() + b"\x00")
+    key = h.hexdigest()                                                                       # content only: every test makes its own tmp folder, so the path must not be part of the key
+    if key not in _GEN_CACHE:
+        B.ROWS.clear()
+        G3.generate(B)
+        _GEN_CACHE[key] = [r for r in B.ROWS if str(r.get("bank_file", "")).startswith("step3")]
     B.ROWS.clear()
-    G3.generate(B)
-    rows = [r for r in B.ROWS if str(r.get("bank_file", "")).startswith("step3")]
-    return B, rows
+    return B, _GEN_CACHE[key]
 
 
 def test_a_draft_bank_yields_no_rows_and_the_committed_state_has_none():

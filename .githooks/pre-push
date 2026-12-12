@@ -73,37 +73,68 @@ if [ $SCAN -ne 0 ]; then
     exit 1
 fi
 
-echo "[pre-push] offline suite in 4 sequential chunks, one process each (peak RAM ~0.5 GB instead of ~950 MB; the single run was killed by low memory on 2026-12-07). Same tests, same pass criteria: every chunk must exit 0."
+# FASTER, SAME GATE (founder, 2026-12-12: "it takes more than 20 min every time"). The suite is the same set of files with the same pass criteria; only the SCHEDULE changed: CHUNKS groups (default 16) with up to JOBS running at once
+# (default 3 on this 4-core, 8 GB PC; each chunk process peaks at ~0.5-0.9 GB). A new chunk starts the moment a slot frees (a queue, not waves: one 7-minute chunk no longer holds three idle slots), and JOBS is lowered automatically
+# when free RAM is low (< 3 GB: 2 jobs, < 2 GB: 1 job) so the 2026-12-07 low-memory kill cannot return. Override with CHIKE_PREPUSH_JOBS / CHIKE_PREPUSH_CHUNKS. No chunk starts after a failure; every chunk that ran must exit 0.
+CHUNKS=${CHIKE_PREPUSH_CHUNKS:-16}
+JOBS=${CHIKE_PREPUSH_JOBS:-3}
+FREE_MB=$(python -c "import psutil; print(int(psutil.virtual_memory().available // 1048576))" 2>/dev/null || echo 0)
+if [ "${CHIKE_PREPUSH_JOBS:-}" = "" ]; then
+    if [ "$FREE_MB" -lt 2000 ]; then JOBS=1; elif [ "$FREE_MB" -lt 3000 ]; then JOBS=2; fi
+fi
+echo "[pre-push] offline suite in $CHUNKS chunks, up to $JOBS at a time (free RAM ${FREE_MB} MB). Same tests, same pass criteria: every chunk must exit 0."
 # CHUNKED, NOT SKIPPED. Test files are split by position into N groups, each a separate pytest
 # process. Two guards stop a chunk from silently dropping tests (R20): the group sizes must sum
 # to the number of test files, and a chunk that collects nothing (exit 5) is a failure, not a pass.
-# NO PIPE. The exit status of pytest is read directly; nothing consumes it.
+# NO PIPE. The exit status of each pytest is written to a file by its own subshell; nothing consumes it.
 # UNBUFFERED: a run killed by a caller timeout used to leave a 0-byte log (block-buffered), hiding which test was running.
-CHUNKS=4
+# EACH CHUNK HAS ITS OWN TEMP DIRECTORY (found by the first parallel timing run, 2026-12-12): a nested pytest in tests/test_offline_guard.py scans the system temp folder and died with FileNotFoundError when ANOTHER chunk's
+# process deleted a temp file mid-scan. One folder per chunk removes the collision. Math-library threads are pinned to 1 per chunk so three chunks do not oversubscribe the 4 cores.
 ALL_FILES="$(ls "$REPO"/tests/test_*.py | sort)"
 TOTAL=$(printf '%s
 ' "$ALL_FILES" | wc -l)
 SEEN=0
 STATUS=0
 : > "$LOG_DIR/pytest.txt"
+rm -f "$LOG_DIR"/pytest_chunk*.txt "$LOG_DIR"/status_c*
 i=1
+LAUNCHED=0
 while [ $i -le $CHUNKS ]; do
+    while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do sleep 2; done
+    if ls "$LOG_DIR"/status_c* >/dev/null 2>&1 && [ "$(cat "$LOG_DIR"/status_c* | grep -vc '^0$')" -gt 0 ]; then
+        echo "[pre-push]   a chunk has failed: not starting chunk $i"
+        break
+    fi
     FILES="$(printf '%s
 ' "$ALL_FILES" | awk -v n=$CHUNKS -v k=$i '(NR-1)%n==k-1')"
     COUNT=$(printf '%s
 ' "$FILES" | grep -c .)
     SEEN=$((SEEN + COUNT))
+    LAUNCHED=$i
     echo "[pre-push]   chunk $i/$CHUNKS: $COUNT files"
+    CT="$LOG_DIR/tmp/c$i"
+    rm -rf "$CT"
+    mkdir -p "$CT"
+    if command -v cygpath >/dev/null 2>&1; then CTN="$(cygpath -w "$CT")"; else CTN="$CT"; fi
     # shellcheck disable=SC2086
-    PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8 PYTHONUTF8=1 python -m pytest $FILES -q > "$LOG_DIR/pytest_chunk$i.txt" 2>&1
-    CHUNK_STATUS=$?
-    cat "$LOG_DIR/pytest_chunk$i.txt" >> "$LOG_DIR/pytest.txt"
-    tail -n 2 "$LOG_DIR/pytest_chunk$i.txt"
-    if [ $CHUNK_STATUS -ne 0 ]; then
-        STATUS=$CHUNK_STATUS
-        break
-    fi
+    (
+        TEMP="$CTN" TMP="$CTN" TMPDIR="$CTN" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8 PYTHONUTF8=1 python -m pytest $FILES -q > "$LOG_DIR/pytest_chunk$i.txt" 2>&1
+        CHUNK_STATUS=$?
+        echo $CHUNK_STATUS > "$LOG_DIR/status_c$i"
+    ) &
     i=$((i + 1))
+done
+wait
+k=1
+while [ $k -le $LAUNCHED ]; do
+    cat "$LOG_DIR/pytest_chunk$k.txt" >> "$LOG_DIR/pytest.txt"
+    tail -n 2 "$LOG_DIR/pytest_chunk$k.txt"
+    CHUNK_STATUS=$(cat "$LOG_DIR/status_c$k" 2>/dev/null || echo 99)
+    if [ "$CHUNK_STATUS" -ne 0 ]; then
+        STATUS=$CHUNK_STATUS
+        echo "[pre-push]   chunk $k FAILED (exit $CHUNK_STATUS)"
+    fi
+    k=$((k + 1))
 done
 if [ $STATUS -eq 0 ] && [ $SEEN -ne $TOTAL ]; then
     echo "[pre-push] chunk split covered $SEEN of $TOTAL test files"
