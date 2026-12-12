@@ -115,3 +115,46 @@ def test_the_workers_set_no_environment_at_import():
     code = "import os, sys; sys.path.insert(0, %r); b = dict(os.environ); import requant_eval_worker, requant_quantize, requant_score, llmc_env; assert dict(os.environ) == b" % os.path.join(REPO, "scripts", "qwen17")
     p = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True)
     assert p.returncode == 0, p.stderr
+
+
+# requant1 (2026-12-12): the quantizer imported the DEPRECATED llmcompressor.modifiers.awq shim, which returned a nested recipe with an EMPTY QuantizationModifier. These stand-ins reproduce each shape on the CPU (R26: the check is
+# shown to fire on the real failure and stay quiet on the right recipe).
+def _stand_ins():
+    class QuantizationModifier:
+        def __init__(self, **kw):
+            self.kw = kw
+
+        def has_config(self):
+            return bool(self.kw)
+
+    class AWQModifier:
+        pass
+    AWQModifier.__module__ = "llmcompressor.modifiers.transform.awq.base"
+    return AWQModifier, QuantizationModifier
+
+
+def test_the_recipe_check_accepts_the_flat_pre_registered_recipe_and_fires_on_the_requant1_shapes():
+    A, Q = _stand_ins()
+    good = RQ.build_recipe(A, Q)
+    assert RQ.verify_recipe(good, A, Q) == [] and len(good) == 2 and type(good[0]) is A and good[1].kw == RQ.build_recipe_spec()["quantization"]
+    empty_q = [A(), Q()]                                                               # the shim's shape: a QuantizationModifier with no fields (has_config() False)
+    assert any("has_config" in p for p in RQ.verify_recipe(empty_q, A, Q))
+    nested = [[A(), Q(**RQ.build_recipe_spec()["quantization"])], Q()]                 # the recipe "became nested"
+    assert RQ.verify_recipe(nested, A, Q)
+    assert RQ.verify_recipe([A()], A, Q) and RQ.verify_recipe([A(), Q(a=1), Q(a=1)], A, Q)
+    assert RQ.verify_recipe([Q(a=1), A()], A, Q)                                       # wrong order
+    A.__module__ = "llmcompressor.modifiers.awq"                                       # the deprecated path
+    assert any("transform" in p for p in RQ.verify_recipe(good, A, Q))
+
+
+def test_the_quantizer_imports_the_transform_awq_and_the_notebook_runs_the_recipe_preflight_before_the_download():
+    src = open(os.path.join(REPO, "scripts", "qwen17", "requant_quantize.py"), encoding="utf-8").read()
+    code = [l for l in src.splitlines() if not l.lstrip().startswith("#")]
+    assert RQ.AWQ_MODULE == "llmcompressor.modifiers.transform.awq"
+    assert not any("llmcompressor.modifiers.awq" in l and "import" in l for l in code), "the deprecated shim import is back"
+    nb = json.load(open(os.path.join(REPO, "qwen17_kaggle", "requant_qwen17.ipynb"), encoding="utf-8"))
+    cells = ["".join(c["source"]) for c in nb["cells"]]
+    i_pre = next(i for i, c in enumerate(cells) if "--preflight-recipe" in c)
+    i_dl = next(i for i, c in enumerate(cells) if "snapshot_download(BASE_MODEL" in c)
+    assert i_pre < i_dl, "the recipe pre-flight must run before the base download"
+    assert "RECIPE PRE-FLIGHT FAILED before any download" in cells[i_pre]

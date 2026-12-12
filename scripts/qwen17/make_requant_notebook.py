@@ -83,6 +83,11 @@ if not ENV_V["ok"]: raise SystemExit("vLLM %s cannot be installed (failed at: %s
 ENV_L = llmc_env.preflight_and_install(VENV_L, LLMC_VERSION)
 if not ENV_L["ok"]: raise SystemExit("llmcompressor %s cannot be installed (failed at: %s). Nothing was downloaded. %s" % (LLMC_VERSION, ENV_L["failed_step"], ENV_L["error"]))
 print("vllm", ENV_V["installed_version"], "| llmcompressor", ENV_L["installed_version"], "| after the envs, free disk GB:", round(shutil.disk_usage(BIG).free / 1e9, 1))
+# RECIPE PRE-FLIGHT (requant1, 2026-12-12: the quantize step died in 0.01 h on a deprecated AWQModifier import). Inside the llmc venv, CPU only, BEFORE the base download: build the recipe exactly as the quantizer does and
+# require a FLAT list of exactly 2 modifiers, the first the transform AWQModifier, the second a QuantizationModifier whose has_config() is True. A failure costs minutes, not GPU time.
+rp = subprocess.run([ENV_L["vpy"], REPO_DIR + "/scripts/qwen17/requant_quantize.py", "--preflight-recipe"], capture_output=True, text=True, env=dict(os.environ, CUDA_VISIBLE_DEVICES=""))
+print("recipe pre-flight (exit %s):" % rp.returncode, (rp.stdout or "").strip()[-300:], (rp.stderr or "").strip()[-400:])
+if rp.returncode != 0: raise SystemExit("RECIPE PRE-FLIGHT FAILED before any download (%s %s). Nothing was downloaded; no GPU time was spent. Send me this line." % ((rp.stdout or "").strip()[-300:], (rp.stderr or "").strip()[-300:]))
 '''
 
 C4 = r'''# CELL 4 - THE CALIBRATION TEXTS: the 256 pinned training-distribution rows (train.jsonl only; never valid, probe, gate, hold-outs, conversation suites or the retest set), rendered with the base tokenizer's chat template, assistant turn included, thinking off.
