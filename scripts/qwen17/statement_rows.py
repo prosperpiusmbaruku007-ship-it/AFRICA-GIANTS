@@ -32,7 +32,7 @@ AUTHORED_DIR = os.path.join(REPO, "docs", "qwen17_authored_questions")
 def approved_statements():
     """{fact_key: statement text} for every statement whose approval is CURRENT (pinned text, not expired)."""
     out = {}
-    for b, items in {"01": AS.BATCH_01, "02": AS.BATCH_02, "03": AS.BATCH_03, "04": AS.BATCH_04, "05": AS.BATCH_05, "06": AS.BATCH_06, "07": AS.BATCH_07, "08": AS.BATCH_08, "09": AS.BATCH_09, "10": AS.BATCH_10, "11": AS.BATCH_11}.items():
+    for b, items in {"01": AS.BATCH_01, "02": AS.BATCH_02, "03": AS.BATCH_03, "04": AS.BATCH_04, "05": AS.BATCH_05, "06": AS.BATCH_06, "07": AS.BATCH_07, "08": AS.BATCH_08, "09": AS.BATCH_09, "10": AS.BATCH_10, "11": AS.BATCH_11, "12": AS.BATCH_12}.items():
         for k, it in items.items():
             text = AS.parts(it)[0]
             if AS.approval_state(b, k, text) == "APPROVED":

@@ -44,6 +44,8 @@ E5_PASSAGE_PREFIX = 'passage: '
 
 # --- Concise, Swahili-dominant text for high-stakes facts (SHORT, no long English tail) ---
 CONCISE_BILINGUAL_FACTS = {
+    # 2026-12-12 coverage batch (founder-approved split of the education-materials statement): the served row IS the approved statement
+    'vat_exempt_education_materials_other': 'Hazina VAT: vitabu vya picha na vya kuchora au kupaka rangi vya watoto, ramani na chati za bahari, karatasi za maswali na za majibu ya mtihani, na chati na michoro ya kufundishia.',
     # 2026-12-12 business-licence batch (founder-approved texts, Mainland only): the served row IS the approved statement
     'business_licence_who_needs': 'Kila anayefanya biashara Tanzania anahitaji leseni halali ya biashara hiyo, na leseni ni ya mahali palipotajwa kwenye leseni. Hawahitaji leseni hii: kilimo na ufugaji (pamoja na kuuza mazao ya shamba au mifugo yako mwenyewe), biashara ya pombe yenye leseni ya pombe, biashara ya madini yenye leseni ya madini, na biashara isiyo na ada ya leseni kwenye Jedwali la Sheria.',
     'business_licence_one_per_place': 'Kila mahali pa biashara panahitaji leseni yake; ukiwa na biashara mahali pa pili, unahitaji leseni nyingine au leseni ndogo (subsidiary licence) kwa mahali hapo.',
@@ -1199,6 +1201,8 @@ _COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('company_annual_return_deadline',)
 _COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('zanzibar_individual_income_tax_same_bands',)
 # 2026-12-12 (founder-approved business-licence batch, Mainland only): 15 new rows AFTER every existing one, so no row number moves. NOT served until the held regen package (docs/regen_pending.md).
 _COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('business_licence_who_needs', 'business_licence_one_per_place', 'business_licence_renewal_tax_clearance', 'business_licence_late_penalty', 'business_licence_penalty_trading_without', 'business_licence_penalty_within_21_days', 'business_licence_group_a_brela_vs_council', 'business_licence_fee_paid_where', 'business_licence_display_inspection', 'business_licence_eligibility_age_other_permits', 'council_service_levy_rate_current', 'council_service_levy_who_pays_threshold', 'council_service_levy_non_corporate_schedule_conflict_current', 'council_service_levy_in_lieu_of_produce_cess', 'council_hotel_levy_rate_current',)
+# 2026-12-12 (founder-approved coverage batch): ONE new row AFTER every existing one, so no row number moves. NOT served until the held regen package (docs/regen_pending.md).
+_COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('vat_exempt_education_materials_other',)
 CONCISE_BILINGUAL_FACTS.update(_BATCH3_2026_11_17)
 
 # ─── 2026-11-23: TWO NEW rows (SDL scope for household employers; NSSF contributions at age 60), founder-approved texts, appended after the company annual-return row so no existing row number moves ──────────────

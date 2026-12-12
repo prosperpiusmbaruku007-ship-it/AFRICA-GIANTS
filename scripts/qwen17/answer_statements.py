@@ -312,7 +312,7 @@ def approval_state(batch, key, stmt, today=None):
 def approved_keys(batches=None):
     """The keys with a CURRENT approval across batches: the number the hard gate counts (N/224)."""
     out = set()
-    for b, items in (batches or {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04, "05": BATCH_05, "06": BATCH_06, "07": BATCH_07, "08": BATCH_08, "09": BATCH_09, "10": BATCH_10, "11": BATCH_11}).items():
+    for b, items in (batches or {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04, "05": BATCH_05, "06": BATCH_06, "07": BATCH_07, "08": BATCH_08, "09": BATCH_09, "10": BATCH_10, "11": BATCH_11, "12": BATCH_12}).items():
         for k, it in items.items():
             if approval_state(b, k, parts(it)[0]) == "APPROVED":
                 out.add(k)
@@ -337,11 +337,25 @@ BATCH_11 = {
     'council_hotel_levy_rate_current': ('Ushuru wa hoteli (hotel levy) wa Tanzania Bara ni asilimia 2 ya malipo ya nyumba ya wageni anayolipa mgeni.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Local Government Finances Act Cap.290 R.E.2023 (data/source_documents/general/local_government_finance_act_cap290_re2023_tra.pdf, sha256 51fe55f6b349..., editio'),
 }
 
+BATCH_12 = {
+    'tmda_replaces_tfda': ('Jina la sasa la mamlaka ya dawa na vifaa tiba Tanzania ni TMDA (Tanzania Medicines and Medical Devices Authority).', 'founder-approved 2026-12-12 (read-and-approved: Finance Act 2019 (Act No.8 of 2019, in operation 1 July 2019) s.25 renames the Authority in s.4 of the Tanzania Food, Drugs and Cos)'),
+    'paye_bands_with_examples': ('PAYE kwa mshahara wa TZS 800,000 kwa mwezi ni TZS 78,000 (TZS 68,000 kwa mshahara hadi TZS 760,000, pamoja na asilimia 25 ya TZS 40,000 inayozidi).', 'founder-approved 2026-12-12 (approved as drafted)', ['paye_bands_monthly_2025_26']),
+    'sdl_calculation_example': ('Mfano: kwa mwajiri mwenye wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya mishahara; mfanyakazi mwenye mshahara wa TZS 600,000 kwa mwezi ni TZS 21,000, na wafanyakazi 12 wenye mshahara huo ni TZS 252,000 kwa mwezi.', "founder-approved 2026-12-12 (approved with the founder's wording (the threshold first))", ['sdl_threshold', 'sdl_rate']),
+    'osha_registration_before_operations': ('Sajili mahali pako pa kazi OSHA kabla ya kuanza shughuli.', 'founder-approved 2026-12-12 (read-and-approved: Occupational Health and Safety Act No.5 of 2003, Part III, s.16(1) (owner or occupier shall, before operating, be required to regis)'),
+    'presumptive_excluded_services': ('Kodi ya makadirio haitumiki kwa wataalamu huru wala watoa huduma za kitaalamu, uendeshaji, ujenzi na mafunzo; hawa hutozwa kodi kwa viwango vya kawaida vya mtu binafsi.', "founder-approved 2026-12-12 (read-and-approved: Income Tax Act Cap.332 R.E.2023 First Schedule para 2(1)(a) ('income independent professions and providers of technical, management)"),
+    'gn487a_shareholder_vs_operator_distinction': ('GN 487A inamkataza mgeni kufanya au kuendesha shughuli zilizoorodheshwa; kuwa mwanahisa au mwekezaji tu katika kampuni inayoendeshwa na Watanzania hakujakatazwa waziwazi, lakini mgeni anayeendesha au kusimamia biashara hiyo anahusika. Kwa mpangilio maalum, muulize mwanasheria.', "founder-approved 2026-12-12 (approved with ONE change: 'muulize wakili wa uhamiaji' became 'muulize mwanasheria' (GN 487A is business licensing, not immigration); the hedge 'hakuj)"),
+    'market_dues_exemptions': ('Halmashauri hazitozi ushuru wa soko kwa wakulima wanaouza mazao yao mara kwa mara, magulio yanayosimamiwa na halmashauri za vijiji, wala wauzaji wadogo wa vyakula vilivyopikwa kama maandazi na samaki wa kukaanga. Ukidaiwa ukiwa katika kundi hilo, omba maelezo kwa maandishi.', 'founder-approved 2026-12-12 (approved as drafted)'),
+    'market_dues_no_national_amount': ('Hakuna kiwango kimoja cha kitaifa cha ushuru wa soko; kiasi hupangwa na sheria ndogo za kila halmashauri na hubadilika. Uliza meneja wa soko au ofisi ya mapato ya halmashauri yako.', 'founder-approved 2026-12-12 (approved as drafted (the Cap.101 citation correction of 2026-12-12 stands))'),
+    'vat_exempt_education_materials': ('Hazina VAT: kamusi, ensaiklopidia, vitabu vilivyochapishwa na magazeti (kuanzia Sheria ya Fedha 2025, magazeti tu yanayochapishwa nchini na mwenye leseni chini ya Sheria ya Huduma za Habari).', 'founder-approved 2026-12-12 (approved as part (a) of the SPLIT of statement 9 (no length waiver; each half within 360 characters))'),
+    'vat_exempt_education_materials_other': ('Hazina VAT: vitabu vya picha na vya kuchora au kupaka rangi vya watoto, ramani na chati za bahari, karatasi za maswali na za majibu ya mtihani, na chati na michoro ya kufundishia.', 'founder-approved 2026-12-12 (approved as part (b) of the SPLIT of statement 9)'),
+}
+
 # Founder waiver (2026-12-08) of the figure-first check for a YES/NO question whose answer leads with the verdict ("Si kila biashara.") and states the figure after the group split.
 FIGURE_FIRST_WAIVER = {"efd_not_every_business", "council_service_levy_who_pays_threshold", "council_service_levy_non_corporate_schedule_conflict_current"}
 # Founder approval of the business-licence batch (2026-12-12) of texts a mechanical check flags: the figure of 12 and 13 sits after the who/what it limits (a law-conflict hedge and a who-pays sentence), statement 1 is 370 characters (a two-sentence scope-and-exemptions answer),
 # and statement 6 uses the verb "ukithibitisha" (you PROVE, in court), which the authority-line pattern reads as "thibitisha na TRA". Each is waived by KEY and by the flag it carries, nothing broader.
-STYLE_WAIVER = {"business_licence_who_needs": {"long"}, "business_licence_penalty_within_21_days": {"authority line"}}
+STYLE_WAIVER = {"business_licence_who_needs": {"long"}, "business_licence_penalty_within_21_days": {"authority line"},
+                "paye_bands_with_examples": {"UNTRACED FIGURES 40000"}}   # 40,000 = 800,000 - 760,000, the worked example's own arithmetic (founder approved the text 2026-12-12)
 
 
 def checks(key, stmt, extra=()):
@@ -402,7 +416,7 @@ def render(batch, items):
 
 if __name__ == "__main__":
     b = sys.argv[1] if len(sys.argv) > 1 else "01"
-    items = {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04, "05": BATCH_05, "06": BATCH_06, "07": BATCH_07, "08": BATCH_08, "09": BATCH_09, "10": BATCH_10, "11": BATCH_11}[b]
+    items = {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04, "05": BATCH_05, "06": BATCH_06, "07": BATCH_07, "08": BATCH_08, "09": BATCH_09, "10": BATCH_10, "11": BATCH_11, "12": BATCH_12}[b]
     missing = [k for k in items if k not in ROW]
     assert not missing, missing
     bad = render(b, items)

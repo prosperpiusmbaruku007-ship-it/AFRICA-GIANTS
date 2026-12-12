@@ -25,7 +25,8 @@ REGISTERS = {"formal", "everyday", "business", "rural", "mtaani", "mix", "typo",
 _ZNZ = re.compile(r"zanzibar|unguja|pemba|\bznz\b|\bzra\b|\bzssf\b", re.I)
 MAINLAND_ONLY_KEYS = {"business_licence_who_needs", "business_licence_one_per_place", "business_licence_renewal_tax_clearance", "business_licence_late_penalty", "business_licence_penalty_trading_without", "business_licence_penalty_within_21_days",
                       "business_licence_group_a_brela_vs_council", "business_licence_fee_paid_where", "business_licence_display_inspection", "business_licence_eligibility_age_other_permits", "council_service_levy_rate_current",
-                      "council_service_levy_who_pays_threshold", "council_service_levy_non_corporate_schedule_conflict_current", "council_service_levy_in_lieu_of_produce_cess", "council_hotel_levy_rate_current"}
+                      "council_service_levy_who_pays_threshold", "council_service_levy_non_corporate_schedule_conflict_current", "council_service_levy_in_lieu_of_produce_cess", "council_hotel_levy_rate_current",
+                      "tmda_replaces_tfda", "sdl_calculation_example", "osha_registration_before_operations", "presumptive_excluded_services", "gn487a_shareholder_vs_operator_distinction", "market_dues_exemptions", "market_dues_no_national_amount", "vat_exempt_education_materials", "vat_exempt_education_materials_other"}
 
 
 def norm(q):

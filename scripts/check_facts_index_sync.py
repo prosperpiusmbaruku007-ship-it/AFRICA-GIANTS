@@ -99,6 +99,7 @@ INDEX_PATH = os.path.join(_REPO, "kaggle", "rag_facts_text.json")
 # nowhere, not just missing from one row.
 PINNED = {
     # 2026-12-12 (founder-approved business-licence batch, Mainland only; R48 held package): 15 new rows exist in the BUILT index (after every existing row) and not yet in the SERVED one. Remove these entries when the regen lands.
+    "vat_exempt_education_materials_other": ("pending_r15", None),
     "business_licence_who_needs": ("pending_r15", None),
     "business_licence_one_per_place": ("pending_r15", None),
     "business_licence_renewal_tax_clearance": ("pending_r15", None),

@@ -870,7 +870,8 @@
     "verified_by": "TMDA official website",
     "effective_date": "2019-07-01",
     "status": "CONFIRMED",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "jurisdiction": "mainland"
   },
   "brave_search_blocked_tanzania": {
     "fact": "Brave Search API is blocked in Tanzania. TRA required Brave Software to register as non-resident electronic service provider. Brave blocked Tanzania access instead of registering.",
@@ -3132,7 +3133,8 @@
     "verified_by": "manual_review - high-value edge case, common real user question",
     "effective_date": "2025-07-28",
     "status": "CONFIRMED",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "jurisdiction": "mainland"
   },
   "paye_bands_with_examples": {
     "fact": "PAYE kwa mshahara wa TZS 800,000 ni TZS 78,000 kamili. Hii ni jibu la mwisho, si mahesabu ya ziada.",
@@ -3150,7 +3152,8 @@
     "primary_source": "Vocational Education and Training Act, Cap.82 R.E.2019, s.14",
     "verified_as_at": "2026-09-01",
     "verified_by": "Direct read (2026-09-01) of Vocational Education and Training Act Cap.82 s.14 (SDL rate). FA2026 Part XXVII (ss.97-98) read in full: touches only s.19 (funding-source wording), not s.14. Confirmed unchanged. See chike/rules_engine/rates.py FINANCE_ACT_VERIFIED_THROUGH['SDL']. 3.5% x 600,000 = 21,000; x12 employees = 252,000 verified arithmetically.",
-    "correction_note": "2026-09-02: citation upgrade only, no value change -- was CONFIRMED with no verified_by field at all. Closes membership in \"the eleven\" (PROGRESS.md). Grounding evidence already existed in rates.py from this session's Finance Act 2026 freshness audit; the only prior open question (VETA Cap.82 s.14 staleness risk) is now resolved by that same-session direct read."
+    "correction_note": "2026-09-02: citation upgrade only, no value change -- was CONFIRMED with no verified_by field at all. Closes membership in \"the eleven\" (PROGRESS.md). Grounding evidence already existed in rates.py from this session's Finance Act 2026 freshness audit; the only prior open question (VETA Cap.82 s.14 staleness risk) is now resolved by that same-session direct read.",
+    "jurisdiction": "mainland"
   },
   "nssf_calculation_example": {
     "fact": "Kwa wafanyakazi 12 wenye mshahara TZS 600,000 kila mmoja, NSSF jumla ni TZS 1,440,000 (SI TZS 120,000 — hiyo ni kwa mfanyakazi mmoja tu). Hesabu: kila mfanyakazi analipa NSSF ya TZS 120,000 (asilimia 20 ya mshahara wake), kisha zidisha kwa wafanyakazi 12 = TZS 1,440,000 jumla.",
@@ -3230,7 +3233,8 @@
     "primary_source": "Income Tax Act Cap 332 First Schedule para 2(1)(a) as amended by the Finance Act 2022 s.72(a)(i). TRA's 2025/26 summary paraphrases this more narrowly ('professional services, construction industry and trainers') - the statute is wider and governs.",
     "verified_date": "2026-08-16",
     "status": "CONFIRMED",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "jurisdiction": "mainland"
   },
   "brela_foreign_late_filing_penalty": {
     "fact": "Faini ya kampuni ya kigeni kuchelewa kuwasilisha taarifa ya mwaka ni TZS 70,000 kwa kila mwezi au sehemu ya mwezi (BRELA fee schedule item 15(iv), as at 2026-10-06; Companies Act Cap.212 R.E.2023, Part XII, ss.437-447). SUPERSEDES USD 25/month (published as at 2026-06-30). Distinct from the TZS 2,500/month penalty for local companies, which is unchanged.",
@@ -3256,7 +3260,8 @@
     "verified_by": "Tanzania government business-procedures portal (tiseza.go.tz), cross-checked against independent search results quoting identical s.16(2) text",
     "verified_date": "2026-08-17",
     "status": "CONFIRMED",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "jurisdiction": "mainland"
   },
   "sdl_exemption_categories": {
     "fact": "SDL exemptions (VETA Act Cap.82 s.19(1), ELEVEN paragraphs as at Finance Act 2026): (a) a Government department or public institution wholly financed THROUGH GOVERNMENT SUBVENTION (wording as amended by Finance Act 2026 s.98); (b) diplomatic missions; (c) the United Nations and its organisations; (d) international and other foreign institutions dealing with aid or technical assistance; (e) religious institutions whose employees are solely employed to administer places of worship, give religious instruction/administer religion, or provide public health; (f) charitable organisations (per s.19(2)); (g) registered educational institutions (nursery through higher learning); (h) local government authorities; (i) intern students under the Tanzania Employment Service Agency (TaESA) programme; (j) farm employers, for employees directly and solely engaged in farming (excluding management and processing staff); (k) a water supply and sanitation authority, on payment to casual labourers on water and sanitation projects (added by Finance Act 2024 s.112). In addition s.19(3): the Minister responsible for finance may, by Gazette order and in the public interest, exempt any person. Household employers are in none of these.",
@@ -3317,7 +3322,8 @@
     "effective_date": "2019-01-01",
     "status": "CONFIRMED",
     "_pending_whitelist": "mof.go.tz is a .go.tz government portal but is NOT in sources/whitelist.json. Cap 290 is also on TanzLII (whitelisted) but that URL has not been fetched and will not be invented (CLAUDE.md section 3). Whitelist change = founder decision.",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "jurisdiction": "mainland"
   },
   "market_dues_exemptions": {
     "fact": "Nani hatozwi ushuru wa soko: Jedwali la Sheria ya Fedha za Serikali za Mitaa (Cap 290) linakataza halmashauri kutoza wakulima wanaouza mazao yao mara kwa mara, magulio yanayosimamiwa na halmashauri za vijiji, na wauzaji wadogo wa vyakula vilivyopikwa kama maandazi na samaki wa kukaanga. Ukiwa katika makundi haya na unadaiwa, omba maelezo kwa maandishi.",
@@ -3329,7 +3335,8 @@
     "effective_date": "2019-01-01",
     "status": "CONFIRMED",
     "_pending_whitelist": "mof.go.tz is a .go.tz government portal but is NOT in sources/whitelist.json. Cap 290 is also on TanzLII (whitelisted) but that URL has not been fetched and will not be invented (CLAUDE.md section 3). Whitelist change = founder decision.",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "jurisdiction": "mainland"
   },
   "business_licence_fee_national_schedule_local_collection": {
     "fact": "Leseni ya biashara inagharimu kiasi gani? Ada imepangwa KITAIFA chini ya Sheria ya Leseni za Biashara, lakini leseni hutolewa na kukusanywa na halmashauri, na halmashauri hairuhusiwi kutoza zaidi ya ada iliyopangwa. Ada hutegemea aina ya biashara na eneo — jiji/manispaa, wilaya/mji, au kijiji — na kama ni leseni kuu au ya tawi. Uliza halmashauri yako kwa ada ya aina yako.",
@@ -3908,7 +3915,8 @@
     "status": "CONFIRMED",
     "effective_date": "unknown",
     "verified_date": "2026-12-07",
-    "verified_as_at": "2026-12-07"
+    "verified_as_at": "2026-12-07",
+    "jurisdiction": "mainland"
   },
   "nssf_coverage_scope": {
     "fact": "The NSSF Act applies in Mainland Tanzania in relation to a person who is (a) employed in the private sector; (b) self-employed; (c) a foreigner employed in Mainland Tanzania; (d) employed in an international organisation operating in Mainland Tanzania; and (e) any other category the Minister specifies on the recommendation of the Division. The Act says 'applies': it does NOT say 'compulsory' or 'voluntary' for the self-employed, and this fact does not either.",
@@ -4229,5 +4237,20 @@
     "effective_date": "1 July 2025",
     "verified_as_at": "2026-12-12",
     "_note": "MAINLAND ONLY: Cap.101 and Cap.290 apply to Tanzania Bara; Zanzibar has its own laws (including its own hotel levy law). A Zanzibar question must NOT be answered from this fact (audit A13)."
+  },
+  "vat_exempt_education_materials_other": {
+    "fact": "Hazina VAT: vitabu vya picha na vya kuchora au kupaka rangi vya watoto, ramani na chati za bahari, karatasi za maswali na za majibu ya mtihani, na chati na michoro ya kufundishia.",
+    "correct_value": "Children's picture, drawing and colouring books, maps and charts of the sea, examination question and answer papers, and teaching charts and diagrams are exempt from VAT (Mainland).",
+    "wrong_patterns": [
+      "vitabu vya watoto vya kuchora vinatozwa VAT",
+      "ramani za kufundishia zinatozwa VAT"
+    ],
+    "primary_source": "VAT Act Cap.148 R.E.2023 (data/source_documents/tra/vat_act_cap148_re2023.pdf), Schedule Part I, the education-material item; Finance Act 2025 narrows 'newspapers' (sub-item 3); Finance Acts 2024 and 2026: no change (read in full 2026-12-07, docs/decisions/2026-12-07_scope_facts_r28.md)",
+    "verified_by": "Primary text read by Claude Code on 2026-12-07 (R28 scope read, all Finance Acts 2024-2026 checked for the item) and re-checked 2026-12-12 for 'examination question papers'; the founder approved the split statement on 2026-12-12.",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-12",
+    "_note": "MAINLAND ONLY: the VAT Act Cap.148 applies to Tanzania Bara. Second half of the split of the education-materials statement (the first half is vat_exempt_education_materials)."
   }
 }

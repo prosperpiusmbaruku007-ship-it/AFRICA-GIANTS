@@ -1464,5 +1464,77 @@
    "text_sha256": "2f22b05e50ec6c89700b708ae1aec4b0abe509196b4dcd8d3bccfe9e423478a7",
    "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
   }
+ },
+ "12": {
+  "tmda_replaces_tfda": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 1,
+   "text_sha256": "a2a3aa9075f4bc2d84d7473d5f7b821bd3b3414ea5c4fc01cd749adab3519edb",
+   "source": "statement batch coverage_batch_2026_12_12, founder decision 2026-12-12: read-and-approved: Finance Act 2019 (Act No.8 of 2019, in operation 1 July 2019) s.25 renames the Authority in s.4 of the Tanzania Food, Drugs and Cosmetics Act Cap.219 and s.40 adds s.124A (any reference to TFDA is a reference to TMDA); text read from tra.go.tz on 2026-12-12"
+  },
+  "paye_bands_with_examples": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 2,
+   "text_sha256": "24608eb91e9026ef80670f796d82631fc401c72ffb7c6eb9bfd73db9bf76b5cb",
+   "source": "statement batch coverage_batch_2026_12_12, founder decision 2026-12-12: approved as drafted"
+  },
+  "sdl_calculation_example": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 3,
+   "text_sha256": "9efa02a842dbaabd86099d33529911ecbfb14677e2298717159b089346e10002",
+   "source": "statement batch coverage_batch_2026_12_12, founder decision 2026-12-12: approved with the founder's wording (the threshold first)"
+  },
+  "osha_registration_before_operations": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 4,
+   "text_sha256": "a4d9f1d1251bb6602605665429f6b5bad8091d0ff1f189e9031c3805dd632960",
+   "source": "statement batch coverage_batch_2026_12_12, founder decision 2026-12-12: read-and-approved: Occupational Health and Safety Act No.5 of 2003, Part III, s.16(1) (owner or occupier shall, before operating, be required to register) and s.16(2) (before a person occupies or uses premises as a factory or workplace, that person shall apply for registration), read from the Act's own scanned print on osha.go.tz on 2026-12-12"
+  },
+  "presumptive_excluded_services": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 5,
+   "text_sha256": "eed020c3d693a6a1445e9bf844447054f48a554d3c17a3d4133005e7631bca19",
+   "source": "statement batch coverage_batch_2026_12_12, founder decision 2026-12-12: read-and-approved: Income Tax Act Cap.332 R.E.2023 First Schedule para 2(1)(a) ('income independent professions and providers of technical, management, construction and training services'; amendment list ends '5 of 2022 s.72'); R.E.2023 includes Act 7 of 2023; Finance Acts 2024, 2025 and 2026 read: none amends para 2(1)(a) (FA2026 s.27(a) touches sub-paragraphs (2), the Table, a new (4) and class A only)"
+  },
+  "gn487a_shareholder_vs_operator_distinction": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 6,
+   "text_sha256": "0aa02584fa58e904fc5365eb2dc34b9565e73654c12671cc8b400f3284f4a9c9",
+   "source": "statement batch coverage_batch_2026_12_12, founder decision 2026-12-12: approved with ONE change: 'muulize wakili wa uhamiaji' became 'muulize mwanasheria' (GN 487A is business licensing, not immigration); the hedge 'hakujakatazwa waziwazi' kept exactly, never 'ruhusiwa'"
+  },
+  "market_dues_exemptions": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 7,
+   "text_sha256": "7314f345320b6cbc27faa1d5e92113995eb9dca49761c9d07445abdc9a9d71ba",
+   "source": "statement batch coverage_batch_2026_12_12, founder decision 2026-12-12: approved as drafted"
+  },
+  "market_dues_no_national_amount": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 8,
+   "text_sha256": "83c7adb5b122c59000d9e47c5aaa58a3025066c9506a490de119ff281554546c",
+   "source": "statement batch coverage_batch_2026_12_12, founder decision 2026-12-12: approved as drafted (the Cap.101 citation correction of 2026-12-12 stands)"
+  },
+  "vat_exempt_education_materials": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 9,
+   "text_sha256": "af7ce462f515d6957da9ea68869fc8ea5cb728aa03c1ff799f350cc3778b0b4d",
+   "source": "statement batch coverage_batch_2026_12_12, founder decision 2026-12-12: approved as part (a) of the SPLIT of statement 9 (no length waiver; each half within 360 characters)"
+  },
+  "vat_exempt_education_materials_other": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 9,
+   "text_sha256": "73ee485214139ea2a7f6574a48c23a96c8a7d5dd0010e2d74ab6b5898e97d044",
+   "source": "statement batch coverage_batch_2026_12_12, founder decision 2026-12-12: approved as part (b) of the SPLIT of statement 9"
+  }
  }
 }

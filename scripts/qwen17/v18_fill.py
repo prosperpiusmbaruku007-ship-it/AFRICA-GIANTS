@@ -145,6 +145,15 @@ ZNZ_ABSTAINS = {
     "council_service_levy_non_corporate_schedule_conflict_current": ("Mfanyabiashara binafsi Zanzibar anatozwa service levy?", "Sheria ya levy ya huduma Unguja inasemaje kuhusu wasio kampuni?"),
     "council_service_levy_in_lieu_of_produce_cess": ("Kampuni ya Zanzibar inayolipa service levy inatozwa cess ya mazao?", "Levy ya huduma Pemba inachukua nafasi ya cess ipi?"),
     "council_hotel_levy_rate_current": ("Hotel levy Zanzibar ni asilimia ngapi ya malipo ya mgeni?", "Hotel levy ya guest house Unguja ni kiwango gani?"),
+    'tmda_replaces_tfda': ('Mamlaka ya dawa Zanzibar inaitwaje na inasajili dawa vipi?', 'Naagiza dawa Unguja, nasajili kwa TMDA?'),
+    'sdl_calculation_example': ('SDL ya Zanzibar kwa mshahara wa laki sita ni kiasi gani?', 'Mfano wa hesabu ya SDL kwa wafanyakazi wa Unguja ni upi?'),
+    'osha_registration_before_operations': ('Usajili wa mahali pa kazi Zanzibar ufanyike lini kabla ya kuanza kazi?', 'Kiwanda changu kipo Pemba, nasajili OSHA kabla ya kuanza?'),
+    'presumptive_excluded_services': ('Kodi ya makadirio Zanzibar inawahusu wataalamu huru?', 'Mhasibu wa Unguja anayejitegemea analipa kodi ya makadirio?'),
+    'gn487a_shareholder_vs_operator_distinction': ('GN 487A inamruhusu mgeni kuwa mwanahisa kwenye kampuni ya Zanzibar?', 'Mgeni akiwekeza kwenye duka la Mzanzibari Unguja amevunja GN 487A?'),
+    'market_dues_exemptions': ('Wakulima wa Zanzibar wanasamehewa ushuru wa soko?', 'Muuza maandazi Unguja analipa ushuru wa soko?'),
+    'market_dues_no_national_amount': ('Ushuru wa soko Zanzibar ni kiasi gani?', 'Kuna kiwango cha taifa cha ushuru wa soko Pemba?'),
+    'vat_exempt_education_materials': ('Magazeti ya Zanzibar yana msamaha wa VAT?', 'Vitabu vya shule Unguja vinatozwa VAT?'),
+    'vat_exempt_education_materials_other': ('Vitabu vya watoto vya kupaka rangi Zanzibar vinatozwa VAT?', 'Ramani za shule Pemba zina msamaha wa VAT?'),
 }
 
 
@@ -158,7 +167,7 @@ def gen_mainland_zanzibar_abstains(B):
         fct = B.ans_fact(sid)[0]
         for side, q in (("train", qt), ("valid", qv)):
             n = len(B.ROWS)
-            B.add_answer("H08", ["H01", "H04", "SC03"], "C09", q, [fct], False, "", template="v18znzml:%s:%s" % (key, side), source=sid, topic="business_licence_levies", ask_type="other", scope="mainland_only_fact_zanzibar_question")
+            B.add_answer("H08", ["H01", "H04", "SC03"], "C09", q, [fct], False, "", template="v18znzml:%s:%s" % (key, side), source=sid, topic=B.SOURCES[sid]["topic"], ask_type="other", scope="mainland_only_fact_zanzibar_question")
             for r in B.ROWS[n:]:
                 r.update(v18_class="zanzibar_mainland", situation="znzml:%s:%s" % (key, side), v18_kind="writer", split=side)
     return len(B.ROWS) - n0

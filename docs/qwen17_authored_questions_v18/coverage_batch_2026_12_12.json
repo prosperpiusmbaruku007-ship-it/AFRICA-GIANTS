@@ -1,0 +1,443 @@
+{
+ "_what": "Coverage batch 2026-12-12 (founder approval of the nine-fact batch, split education statement): 5 train + 2 valid distinct situations for each newly approved fact. Written by the project in natural Tanzanian Swahili; no answer figure copied into a question; no 'Je,' yes/no and no negatively phrased question; Mainland-only facts carry no Zanzibar wording. Each is a different business, person or angle, not a re-wording.",
+ "ap:tmda_replaces_tfda": [
+  {
+   "q": "Nataka kusajili duka la dawa, bado ninapeleka maombi kwa TFDA?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nani anasimamia usajili wa dawa na vifaa vya hospitali nchini, na jina lake la sasa ni lipi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "TFDA sasa inaitwa nini?",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nauza vifaa tiba vya hospitali, nisajili bidhaa zangu kwa taasisi gani ya serikali?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimeona cheti kimeandikwa TFDA kwenye duka la dawa la jirani, jina hilo bado linatumika rasmi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Jina rasmi la mamlaka ya udhibiti wa dawa Tanzania ni lipi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "mimi naagiza dawa kutoka nje, nikitaka kibali naenda kwa nani, ile TFDA ya zamani?",
+   "reg": "mtaani",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "ap:paye_bands_with_examples": [
+  {
+   "q": "Mfanyakazi wangu analipwa mshahara wa laki nane kwa mwezi, PAYE yake ni kiasi gani?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Nipe mfano wa kukokotoa PAYE kwa mshahara wa laki nane kwa mwezi.",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Kodi ya mshahara (PAYE) kwa mwezi kwa mtu anayepata shilingi laki nane inakuwaje?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "nalipwa 800k kwa mwezi, napaswa kukatwa PAYE kiasi gani?",
+   "reg": "typo",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Meneja wangu wa duka ana mshahara wa shilingi laki nane, mwisho wa mwezi nimkate PAYE ngapi?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Naomba mfano halisi wa hesabu ya PAYE ya mshahara wa laki nane.",
+   "reg": "mix",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Katibu wangu mshahara wake ni shilingi laki nane, kodi ya PAYE anayopaswa kukatwa ni shilingi ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:sdl_calculation_example": [
+  {
+   "q": "Nina wafanyakazi kumi na wawili wanaolipwa laki sita kila mmoja kwa mwezi, SDL ninayolipa ni kiasi gani?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Nipe mfano wa jinsi SDL inavyokokotolewa kwa mshahara wa laki sita.",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "SDL ya mfanyakazi mmoja mwenye mshahara wa laki sita kwa mwezi ni shilingi ngapi?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "kampuni yangu ina watu kumi na wawili, kila mtu laki sita, sdl yote kwa mwezi inakuwa ngapi?",
+   "reg": "typo",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Nina karakana yenye mafundi kumi na wawili, kila mmoja nampa laki sita, ushuru wa SDL naulipaje kwa mwezi?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Naomba mfano wa hesabu ya SDL kwa waajiriwa kadhaa wenye mshahara wa laki sita.",
+   "reg": "mix",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Mwajiri mwenye wafanyakazi kumi na wawili wote wakipata laki sita kila mwezi, jumla ya SDL ni kiasi gani?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:osha_registration_before_operations": [
+  {
+   "q": "Nataka kufungua kiwanda kidogo cha samani, nisajili eneo la kazi OSHA lini?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Usajili wa mahali pa kazi OSHA unafanyika kabla au baada ya kuanza kazi?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Nimekodi jengo la kufungua karakana, nianze kazi kwanza kisha nisajili OSHA?",
+   "reg": "mtaani",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Mmiliki wa eneo la kazi anapaswa kusajili eneo hilo OSHA wakati gani?",
+   "reg": "formal",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "tunataka kuanza kushona nguo kwenye chumba kikubwa, tuna siku ngapi baada ya kufungua kusajili OSHA?",
+   "reg": "typo",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Ninafungua kiwanda cha kusindika nafaka, usajili wa OSHA unahitajika kuanzia lini?",
+   "reg": "mix",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "Mahali pangu pa kazi bado sijaanza shughuli, nisajili OSHA sasa au nisubiri?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:presumptive_excluded_services": [
+  {
+   "q": "Mimi ni mhasibu ninayejitegemea, naweza kulipa kodi ya makadirio?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Kodi ya makadirio inamhusu fundi ujenzi anayejitegemea?",
+   "reg": "mtaani",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nafundisha kwa kutoa mafunzo ya kompyuta kwa watu binafsi, nitatozwa kodi ya makadirio?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni watu gani hawawezi kutumia utaratibu wa kodi ya makadirio?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mimi ni mhandisi wa kujitegemea, kodi yangu nalipaje, makadirio au viwango vya kawaida?",
+   "reg": "typo",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Wakili anayejitegemea analipa kodi ya mapato kwa utaratibu gani?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Natoa huduma za ushauri wa usimamizi wa biashara kwa wateja binafsi, nilipe kodi ya makadirio?",
+   "reg": "mix",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "ap:gn487a_shareholder_vs_operator_distinction": [
+  {
+   "q": "Mgeni anaweza kuwa mwanahisa kwenye kampuni ya Watanzania inayouza rejareja?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Rafiki yangu raia wa nje anataka kuwekeza kwenye duka langu bila kuliendesha mwenyewe, GN 487A inasemaje?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Kuna tofauti gani kati ya mgeni anayemiliki hisa na mgeni anayeendesha biashara kwa mujibu wa GN 487A?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mwekezaji wa kigeni akiwa mwanahisa tu kwenye saluni ya Mtanzania, amevunja amri ya GN 487A?",
+   "reg": "mix",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mgeni akisimamia duka la mtu wa hapa kama meneja, hiyo inaruhusiwa chini ya GN 487A?",
+   "reg": "typo",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Naomba kujua kama mgeni anaweza kununua hisa kwenye kampuni ya Watanzania inayofanya biashara iliyokatazwa na GN 487A.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Mchina mwenzangu anataka kuweka mtaji kwenye duka langu la simu lakini mimi ndiye nitaendesha, ni sawa kisheria?",
+   "reg": "mtaani",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "ap:market_dues_exemptions": [
+  {
+   "q": "Mimi ni mkulima ninauza mazao yangu sokoni mara chache, halmashauri inaweza kunitoza ushuru wa soko?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nauza maandazi kila asubuhi mtaani, ushuru wa soko nitadaiwa?",
+   "reg": "mtaani",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni wauzaji gani wasiotozwa ushuru wa soko na halmashauri?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Soko letu la kijiji linasimamiwa na serikali ya kijiji, halmashauri inaweza kutudai ushuru?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nauza samaki wa kukaanga pembeni ya barabara, nikidaiwa ushuru wa soko nifanye nini?",
+   "reg": "typo",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Wakulima wanaouza bidhaa zao mara kwa mara wanalipa ushuru wa soko?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Muuza chakula kidogo cha kupika anaweza kusamehewa ushuru wa soko?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "ap:market_dues_no_national_amount": [
+  {
+   "q": "Ushuru wa soko ni shilingi ngapi kwa siku kwa kila mfanyabiashara wa soko?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Kuna kiwango kimoja cha taifa cha ushuru wa soko?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Natakiwa kulipa ushuru wa soko kiasi gani nikipewa meza sokoni?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "kwa nini ushuru wa soko unatofautiana kati ya halmashauri moja na nyingine?",
+   "reg": "mix",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Nikitaka kujua ushuru wa soko wa halmashauri yangu naulizia wapi?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Kiasi cha ushuru wa soko kinapangwa na nani?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Ushuru wa kibanda sokoni ni sawa nchi nzima?",
+   "reg": "mtaani",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_exempt_education_materials": [
+  {
+   "q": "Naagiza kamusi na ensaiklopidia kwa ajili ya duka langu la vitabu, zinatozwa VAT?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Muuzaji wa gazeti la ndani ya nchi analazimika kutoza VAT?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Duka la vitabu vilivyochapishwa linatakiwa kutoza VAT kwa wateja wake?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nauza vitabu vya kiada shuleni, VAT inahusika au ni bidhaa zisizo na VAT?",
+   "reg": "typo",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Gazeti la mtandaoni na gazeti la karatasi, kipi kina msamaha wa VAT?",
+   "reg": "mix",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni vitabu na machapisho gani yasiyotozwa VAT?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Muuza magazeti mtaani anapaswa kudai VAT kwa mauzo yake?",
+   "reg": "mtaani",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_exempt_education_materials_other": [
+  {
+   "q": "Daftari la kupaka rangi analonunua mtoto linatozwa VAT?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Naagiza ramani na chati za kufundishia shuleni, kuna VAT juu yake?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Karatasi za mitihani zinazouzwa kwa shule zinahusika na VAT?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mimi nachapisha vitabu vyenye picha kwa ajili ya watoto, mauzo yangu yanabeba VAT?",
+   "reg": "typo",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Vifaa vya kufundishia kama chati na michoro vina msamaha wa VAT?",
+   "reg": "mix",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Chati za bahari na ramani zinauzwa kwa VAT au hazina VAT?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Ni vifaa gani vya shule vya kufundishia ambavyo havitozwi VAT?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  }
+ ]
+}
