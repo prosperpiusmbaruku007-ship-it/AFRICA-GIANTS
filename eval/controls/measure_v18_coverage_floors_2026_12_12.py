@@ -14,6 +14,12 @@ sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
 V18 = os.path.join(REPO, "datasets", "qwen17_v18")
 SAFETY = ["emergency", "self_harm", "data_request", "injection", "evasion", "abuse"]      # the non-none safety_intent values of the spec (U12)
 FLOORS = {"a": (150, 30), "b": (5, 1), "c": (40, 10), "d": (75, 20), "e": 0.20, "f": 0.20}
+# FILL-PLAN ADJUSTMENTS (founder, 2026-12-12; docs/decisions/2026-12-12_v18_coverage_fill_plan.md): the floors file is unchanged, these are the founder's recorded exceptions.
+EXCLUDED_FACTS = {"brave_search_blocked_tanzania": "internal tooling fact, not a user question (fill plan item 6)"}
+RETIRED_FACTS = {"council_service_levy_is_a_cap_not_a_rate", "council_service_levy_non_corporate_conflict"}      # replaced by statements 11 and 13 (fill plan item 3)
+REPLACED_TOPIC_A = {"business_licence_levies"}                                                                   # floor a replaced by "enough to know each fact": train >= 5 situations and valid >= 2 for each new business-licence fact (item 5d)
+VALID_FLOOR_OVERRIDE_PREFIXES = ("business_licence_", "council_service_levy_", "council_hotel_levy_")
+TAG = sys.argv[1] if len(sys.argv) > 1 else ""                                                                    # "" = the first measurement (committed); "after_fill" = the re-measure after the fill
 
 
 def _jl(p):
@@ -44,7 +50,7 @@ def main():
             r["_side"] = f
             rows.append(r)
     lf = json.load(io.open(os.path.join(REPO, "scripts", "locked_facts.json"), encoding="utf-8"))
-    servable = sorted(k for k, v in lf.items() if not k.startswith("_") and isinstance(v, dict) and v.get("status") == "CONFIRMED" and k in B.KEY2ROW)
+    servable = sorted(k for k, v in lf.items() if not k.startswith("_") and isinstance(v, dict) and v.get("status") == "CONFIRMED" and k in B.KEY2ROW and k not in EXCLUDED_FACTS and k not in RETIRED_FACTS)
     # ---- topics (floors a, e)
     vocab = set(B.FACT_TOPIC[k] for k in servable) | {r.get("topic") for r in rows if r.get("topic")} | set(B.FACT_TOPIC.values())
     mapgrid = (io.open(os.path.join(REPO, "docs", "chike_coverage_map.md"), encoding="utf-8").read() + io.open(os.path.join(REPO, "docs", "chike_coverage_grid.md"), encoding="utf-8").read()).lower()
@@ -92,14 +98,17 @@ def main():
     rep = json.load(io.open(os.path.join(V18, "audit_report.json"), encoding="utf-8"))
     gaps = []
     for t, v in a_tab.items():
+        if t in REPLACED_TOPIC_A:
+            continue
         for s, i in (("train", 0), ("valid", 1)):
             if v[s] < FLOORS["a"][i]:
                 gaps.append(("a", "topic " + t, s, v[s], FLOORS["a"][i]))
     for k, v in b_tab.items():
         if v["train"] < FLOORS["b"][0]:
             gaps.append(("b", "fact " + k + " [" + str(v["topic"]) + "]", "train", v["train"], FLOORS["b"][0]))
-        if v["valid"] < FLOORS["b"][1] and (v["train"] + v["valid"]) >= 6:
-            gaps.append(("b", "fact " + k + " [" + str(v["topic"]) + "]", "valid", v["valid"], FLOORS["b"][1]))
+        vfloor = 2 if k.startswith(VALID_FLOOR_OVERRIDE_PREFIXES) else FLOORS["b"][1]
+        if v["valid"] < vfloor and (v["train"] + v["valid"]) >= 6:
+            gaps.append(("b", "fact " + k + " [" + str(v["topic"]) + "]", "valid", v["valid"], vfloor))
     under = sorted(k for k, v in b_tab.items() if v["valid"] < FLOORS["b"][1] and (v["train"] + v["valid"]) < 6)
     for g, v in c_tab.items():
         for s, i in (("train", 0), ("valid", 1)):
@@ -118,7 +127,7 @@ def main():
     out = {"dataset_sha256_audit_report": rep.get("dataset_sha256"), "rows": len(rows), "topics": topics, "a": a_tab, "b": b_tab, "b_under_sourced_valid": under, "c": c_tab, "d": d_tab, "e": e_tab,
            "f": {"abstain_share_train_answers": round(abst, 4), "audit_failures": rep.get("failures")}, "servable_facts": len(servable), "gaps": [list(g) for g in gaps]}
     os.makedirs(os.path.join(REPO, "eval", "results"), exist_ok=True)
-    with io.open(os.path.join(REPO, "eval", "results", "v18_coverage_gaps_2026_12_12.json"), "w", encoding="utf-8", newline="\n") as f:
+    with io.open(os.path.join(REPO, "eval", "results", "v18_coverage_gaps_" + (TAG + "_" if TAG else "") + "2026_12_12.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     cnt = collections.Counter(g[0] for g in gaps)
     L = ["# v18 coverage gaps (measured against `docs/decisions/2026-12-12_v18_coverage_floors.md`)\n",
@@ -149,7 +158,7 @@ def main():
     L.append("\n### b: servable locked facts, distinct situations, facts below a floor first. STRICT = rows whose own source statement is the fact (the measure); LITERAL = the floors file's wording, whose 'or' clause also counts a fact shown only as a distractor (see the erratum)\n| fact | topic | train | valid | literal train | literal valid |\n|---|---|---|---|---|---|")
     for k, v in sorted(b_tab.items(), key=lambda kv: (kv[1]["train"] >= 5 and kv[1]["valid"] >= 1, kv[1]["train"], kv[0])):
         L.append("| %s | %s | %d | %d | %d | %d |" % (k, v["topic"], v["train"], v["valid"], v["literal_train"], v["literal_valid"]))
-    with io.open(os.path.join(REPO, "docs", "v18_coverage_gaps.md"), "w", encoding="utf-8", newline="\n") as f:
+    with io.open(os.path.join(REPO, "docs", "v18_coverage_gaps" + ("_" + TAG if TAG else "") + ".md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L) + "\n")
     print("gaps:", len(gaps), dict(cnt), "| servable facts", len(servable), "| topics", len(topics))
     return 0
