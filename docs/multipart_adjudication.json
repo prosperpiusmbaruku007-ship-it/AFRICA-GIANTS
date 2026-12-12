@@ -677,6 +677,14 @@
   ],
   "council_service_levy_in_lieu_of_produce_cess": [
    "Nimelipa service levy halmashauri, afisa wa kilimo anadai cess ya mazao, sheria inasema nini?"
+  ],
+  "tmda_replaces_tfda": [
+   "Naomba kujua mamlaka inayoshughulikia usajili wa dawa na zana za hospitali nchini kwa sasa ni ipi?",
+   "Niliambiwa nikasajili duka langu la dawa TFDA, sasa naambiwa ni taasisi nyingine, ipi hasa?",
+   "Kibali cha kuingiza dawa kutoka nje kinatolewa na nani siku hizi?"
+  ],
+  "market_dues_exemptions": [
+   "Nimepewa bili ya ushuru wa soko nikiwa mkulima, nifanye nini?"
   ]
  }
 }
