@@ -1,6 +1,6 @@
 {
- "dataset_sha256_audit_report": "8b1dd30d9934873e8211efa24d4be72b2ae2d5626c6cfa1555d293c3365d545f",
- "rows": 14894,
+ "dataset_sha256_audit_report": "ea1a34ecdf0157f021ce6a0c030fa78e2a72bca649d50e239725097df6bc19b2",
+ "rows": 14892,
  "topics": [
   "business_licence_levies",
   "company_registration",
@@ -37,11 +37,11 @@
    "valid": 208
   },
   "income_tax": {
-   "train": 322,
+   "train": 319,
    "valid": 114
   },
   "minimum_wage": {
-   "train": 284,
+   "train": 285,
    "valid": 82
   },
   "non_citizen_rules": {
@@ -195,14 +195,14 @@
    "topic": "income_tax",
    "train": 11,
    "valid": 1,
-   "literal_train": 36,
+   "literal_train": 35,
    "literal_valid": 11
   },
   "corporate_tax_rate": {
    "topic": "income_tax",
    "train": 28,
    "valid": 2,
-   "literal_train": 52,
+   "literal_train": 51,
    "literal_valid": 18
   },
   "council_hotel_levy_rate_current": {
@@ -251,7 +251,7 @@
    "topic": "minimum_wage",
    "train": 28,
    "valid": 2,
-   "literal_train": 51,
+   "literal_train": 52,
    "literal_valid": 16
   },
   "elra_application_scope": {
@@ -573,7 +573,7 @@
    "topic": "income_tax",
    "train": 9,
    "valid": 3,
-   "literal_train": 54,
+   "literal_train": 53,
    "literal_valid": 15
   },
   "professional_service_fee_wht": {
@@ -1111,19 +1111,19 @@
  },
  "e": {
   "train": {
-   "rows": 7814,
+   "rows": 7812,
    "share": {
     "non_citizen_rules": 0.1742,
-    "vat": 0.1447,
+    "vat": 0.1448,
     "employment_terms": 0.1065,
     "nssf": 0.0863,
     "company_registration": 0.0819,
     "sdl": 0.0655,
-    "paye": 0.0601,
-    "income_tax": 0.0476,
-    "tax_administration": 0.0404,
+    "paye": 0.0602,
+    "income_tax": 0.0472,
+    "tax_administration": 0.0405,
     "business_licence_levies": 0.0383,
-    "minimum_wage": 0.0349,
+    "minimum_wage": 0.0351,
     "osha": 0.0349,
     "wcf": 0.0317,
     "withholding_tax": 0.0251,

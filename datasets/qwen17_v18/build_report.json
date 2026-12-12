@@ -20,27 +20,28 @@
   "sealed_8gram": 14,
   "duplicate": 155,
   "label_conflict_with_the_v17_bundle": 6,
-  "audit_A10": 468,
+  "audit_A10": 470,
   "polar_wrong_lead": 268,
   "audit_A12": 226,
   "authority_text": 18,
   "sealed_paraphrase": 262,
   "label_conflict_inside_v18": 0,
   "replay_rows_with_the_retired_levy_text_or_old_market_citation": 10,
-  "replay_rows_failing_A10": 386,
+  "replay_rows_failing_A10": 412,
   "replay_rows_failing_by_rule": {
    "A12": 220,
-   "A10": 166
+   "A10": 166,
+   "A16": 26
   },
   "new_valid_rows_matching_a_v17_train_question": 0,
   "train_row_near_duplicate_of_a_valid_question": 140
  },
- "kept_new_rows": 10978,
- "new_train": 8833,
+ "kept_new_rows": 10976,
+ "new_train": 8831,
  "new_valid": 2097,
  "replay_rows": 2444,
  "old_valid_kept": 1520,
- "train_total": 11277,
+ "train_total": 11275,
  "valid_total": 3617,
  "by_class_rows": {
   "emergency": {
@@ -76,7 +77,7 @@
    "valid": 9
   },
   "writer": {
-   "train": 7855,
+   "train": 7853,
    "valid": 1502
   },
   "understand_fill": {
@@ -173,8 +174,8 @@
   "SC03": 60,
   "AN01": 21,
   "H01": 6,
-  "AN12": 5927,
-  "AN13": 1958,
+  "AN12": 5926,
+  "AN13": 1957,
   "H08": 1383,
   "H09": 137,
   "AB01": 10,
@@ -260,5 +261,10 @@
    "q17_06358"
   ],
   "old_valid_rows_whose_question_equals_a_v17_train_question": 55
+ },
+ "list_entries": {
+  "new_rows_rewritten_to_the_selected_entry": 55,
+  "replay_rows_dropped_as_a_list_dump": 26,
+  "old_valid_rows_that_dump_a_selected_entry_reported_not_edited": 0
  }
 }

@@ -373,12 +373,23 @@ def _multipart(question):
 
 # A question qualifier that NO fact states: the reply must say so with S1 (founder, 2026-12-12, row q18_07498: "anastaafu mapema" answered with the pensionable age 60 and no word on early retirement).
 # (regex on the question, regex a fact must match to COVER it, the S1 phrase). Closed and extended only by the founder's rule; the audit rule A10 limb (c) enforces it.
-QUAL_UNCOVERED = [(re.compile(r"sta+fu\w*\s+mapema|mapema\s+(?:kuliko|kustaafu)|kustaafu\s+mapema", re.I), re.compile(r"mapema|kabla ya umri|miaka 55", re.I), "kustaafu mapema")]
+QUAL_UNCOVERED = [(re.compile(r"sta+fu\w*\s+mapema|mapema\s+(?:kuliko|kustaafu)|kustaafu\s+mapema", re.I), re.compile(r"mapema|kabla ya umri|miaka 55", re.I), "kustaafu mapema"),
+                  # TMDA (founder, 2026-12-12, overruling the import-permit adjudication): the statement gives only the authority's NAME. A question about its permits, registration or inspection is answered with the name and S1.
+                  # Each pattern needs a medicines / medical-devices word, so no other topic's "usajili" or "kibali" can trigger it.
+                  (re.compile(r"(?is)^(?=.*\b(?:dawa|vifaa\s+tiba|vifaa\s+vya\s+(?:hospitali|tiba)|zana\s+za\s+hospitali|tfda|tmda)\b)(?=.*\b(?:kibali|vibali|permit)\b)"), re.compile(r"(?i)\bkibali|\bvibali|\bpermit"), "vibali vya kuingiza dawa", ("ap:tmda_replaces_tfda",)),
+                  (re.compile(r"(?is)^(?=.*\b(?:dawa|vifaa\s+tiba|vifaa\s+vya\s+(?:hospitali|tiba)|zana\s+za\s+hospitali|tfda|tmda)\b)(?!.*\b(?:kibali|vibali|permit)\b)(?=.*\b(?:usajili|kusajili|nisajili|sajili|nikasajili|kusajiliwa|register)\b)"),
+                   re.compile(r"(?i)(?:usajili|kusajili|sajili)[^.]{0,40}(?:dawa|vifaa tiba)"), "usajili wa dawa na vifaa tiba", ("ap:tmda_replaces_tfda",)),
+                  (re.compile(r"(?is)^(?=.*\b(?:dawa|vifaa\s+tiba|tfda|tmda)\b)(?!.*\b(?:kibali|vibali|permit|usajili|kusajili|nisajili|sajili)\b)(?=.*\b(?:ukaguzi|kukagua|inakagua|wanakagua|hukagua|inspection|inspekta)\b)"), re.compile(r"(?i)ukaguzi|inspection"), "ukaguzi wa dawa na vifaa tiba", ("ap:tmda_replaces_tfda",))]
 
 
-def uncovered_qualifier(question, facts_text):
+def qual_entries(sid=None):
+    """(question regex, covered regex, S1 phrase) of the entries that apply to this source: an entry with a 4th element (a tuple of source ids) applies to those sources ONLY (the TMDA entries; the founder's 'kustaafu mapema' one is global)."""
+    return [e[:3] for e in QUAL_UNCOVERED if len(e) < 4 or (sid is not None and sid in e[3])]
+
+
+def uncovered_qualifier(question, facts_text, sid=None):
     """The S1 phrase for a qualifier of the question that the facts do not carry, else None."""
-    for qrx, covered, phrase in QUAL_UNCOVERED:
+    for qrx, covered, phrase in qual_entries(sid):
         if qrx.search(question or "") and not covered.search(facts_text or ""):
             return phrase
     return None
@@ -869,6 +880,8 @@ _HEADCOUNT_RX = re.compile(r"wafanyakazi\s+(\d{1,4})\b|\b(\d{1,4})\s+wafanyakazi
 _VERIFIED_SENTENCES = None
 _AUTHORED = [re.compile(r"^(?:Ndiyo|Hapana)(?:,\s[^.!?]{3,120})?\.\s*"), re.compile(r"Sina taarifa ya sehemu ya pili ya swali lako \([^)]*\)\."), re.compile(re.escape(" Linganisha tarehe yako na tarehe hiyo ya mwisho.".strip())),
              re.compile(r"Siwezi kusaidia kuficha mauzo wala kukwepa kodi\. Njia halali ni kusajili na kulipa kwa mujibu wa sheria\.")]
+import v18_lists as _LISTS  # noqa: E402
+_AUTHORED += _LISTS.authored_patterns()          # the derived entry sentences of list / table facts (founder, 2026-12-12): a question that selects one entry is answered with that entry
 _AUTHORED += [re.compile(re.escape(_v)) for _v in SR.SELF_CONTAINED.values()]          # the founder-given self-contained forms of a dependent sentence (statement_rows.SELF_CONTAINED) are pinned text too
 
 
@@ -959,7 +972,7 @@ def check_row(r):
         if r.get("polar_lead") and not ans.startswith(r["polar_lead"] + " "):
             f.append("polar_wrong_lead")
         if o.get("covers"):
-            allowed = list(r["facts"]) + [q]
+            allowed = list(r["facts"]) + [q] + (_LISTS.restated_values(q) if r.get("list_entry") else [])      # a list-entry reply restates the value the QUESTION gave (also when it was written in words)
             ok, untraced = checker.trace_check(ans, allowed)
             if not ok and not (r.get("origin") == "template_authored" and not untraced):
                 f.append("untraced:" + ",".join(map(str, untraced))[:40])

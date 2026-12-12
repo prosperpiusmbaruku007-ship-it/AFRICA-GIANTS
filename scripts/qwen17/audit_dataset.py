@@ -63,8 +63,8 @@ def _lead_split(ans):
 
 
 def a1(r, B=None):
-    if r["kind"] != "answer" or not r.get("covers"):
-        return []
+    if r["kind"] != "answer" or not r.get("covers") or r.get("list_entry"):
+        return []          # a list-entry reply (v18_lists.rewrite) carries the value the QUESTION gave and the entry's figures; A16 recomputes the exact sentence from the question
     have = _nums(" ".join(r.get("facts") or []))
     extra = sorted(n for n in _nums(r["answer"]) if n not in have)
     return ["numbers not in facts: " + ",".join(extra[:4])] if extra else []
@@ -106,6 +106,8 @@ def a3(r, B=None):
 def a4(r, B):
     if r["kind"] != "answer" or not r.get("covers") or not str(r.get("source", "")).startswith("ap:") or "+" in r["source"]:
         return []
+    if r.get("list_entry"):
+        return []          # the derived entry sentence is checked exactly by A16
     if r["id"] in _old_valid_ids():
         return []          # the v17 valid file is the FIXED yardstick (stop number 0.0866), never edited: 15 of its rows carry the v17 wording of vat_exempt_education_materials, which the founder's split of 2026-12-12 replaced. They are REPORTED (A4 examples in the v17 audit), not edited, and no train row teaches that wording.
     if r.get("origin") == "phrase_bank":
@@ -237,7 +239,7 @@ def a10(r, B=None):
     import build_dataset as BD0
     if r["id"] not in _old_valid_ids():
         facts_all = " ".join(r.get("facts") or [])
-        for qrx, covered, phrase in BD0.QUAL_UNCOVERED:          # limb (c) (founder, 2026-12-12, row q18_07498): a qualifier of the question that NO fact carries ('kustaafu mapema') must be named with S1, never silently ignored
+        for qrx, covered, phrase in BD0.qual_entries(r.get("source")):          # limb (c) (founder, 2026-12-12, row q18_07498): a qualifier of the question that NO fact carries ('kustaafu mapema') must be named with S1, never silently ignored
             if qrx.search(r["question"]) and not covered.search(facts_all) and ("Sina taarifa kuhusu " + phrase + ".") not in r["answer"]:
                 return ["the question's qualifier (" + phrase + ") is carried by no fact and the reply does not say so with S1"]
             s1 = "Sina taarifa kuhusu " + phrase + "."
@@ -396,7 +398,29 @@ def a15(r, B=None):
     return []
 
 
-CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12), ("A13_mainland_fact_never_served_to_zanzibar", a13), ("A14_valid_never_from_v17_train", a14), ("A15_no_licence_closure_claim", a15)]
+def a16(r, B=None):
+    """LIST / TABLE / BRACKET FACTS (founder verdict 2026-12-12, rows q18_10257 and q18_04341): when the question SELECTS an entry of a list fact (a share-capital bracket, a sector, a fee item, a PAYE band computed from an income), the reply leads with
+    THAT entry (v18_lists.render, recomputed here from the question) and does not dump the list. A question that selects nothing may keep the full list. The old v17 valid rows are the frozen yardstick: reported, never edited."""
+    if r["kind"] != "answer" or not r.get("covers"):
+        return []
+    sid = r.get("source") or ""
+    import v18_lists as LST
+    if sid not in LST.LIST_SIDS or "+" in sid or r["id"] in _old_valid_ids():
+        return []
+    exp = LST.render(sid, r["question"], r.get("facts"))
+    if not exp:
+        return []
+    lead, rest = _lead_split(r["answer"])
+    if not rest.startswith(exp[0]):
+        return ["the question selects an entry of the list fact but the reply does not lead with it (expected: %s)" % exp[0][:80]]
+    if any(e not in r["answer"] for e in exp):
+        return ["the reply is missing a selected entry: %s" % [e for e in exp if e not in r["answer"]][0][:80]]
+    if LST.dump_count(sid, r["answer"]) >= 2:
+        return ["the reply dumps the list although the question selects an entry"]
+    return []
+
+
+CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12), ("A13_mainland_fact_never_served_to_zanzibar", a13), ("A14_valid_never_from_v17_train", a14), ("A15_no_licence_closure_claim", a15), ("A16_list_fact_selected_entry_not_dump", a16)]
 
 
 def audit(rows, B):
@@ -460,6 +484,7 @@ def plant(B):
         "A13_mainland_fact_never_served_to_zanzibar": ans("Ushuru wa hoteli wa Tanzania Bara ni asilimia 2.", ["x"], question="Hotel levy Zanzibar ni asilimia ngapi?", source="ap:council_hotel_levy_rate_current"),
         "A14_valid_never_from_v17_train": ans("Jibu.", ["x"], question="Ni asilimia ngapi ya mishahara ninayotakiwa kulipa kama SDL na pia SDL ni mzigo wa mwajiri au wa mwajiriwa?", split="valid"),
         "A15_no_licence_closure_claim": ans("Halmashauri inaweza kufunga biashara yako ukikosa leseni ya biashara.", ["x"]),
+        "A16_list_fact_selected_entry_not_dump": ans("Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000.", ["x"], question="Nataka kusajili kampuni yenye mtaji wa TZS 200,000,000, ada ni ngapi?", source="ap:company_registration_ladder"),
         "A12_multipart_keeps_sentences": ans("Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu.", ["Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu."], question="nimesikia kampuni za DSE zinapata punguzo, na hali ikoje kwa kampuni zisizoorodheshwa?", ask_type="rate_amount"),
     }
     good = {
@@ -475,6 +500,7 @@ def plant(B):
         "A13_mainland_fact_never_served_to_zanzibar": ans("Ushuru wa hoteli wa Tanzania Bara ni asilimia 2.", ["x"], question="Hotel levy Tanzania Bara ni asilimia ngapi?", source="ap:council_hotel_levy_rate_current"),
         "A14_valid_never_from_v17_train": ans("Jibu.", ["x"], question="swali la kipekee kabisa la jaribio xyz", split="valid"),
         "A15_no_licence_closure_claim": ans("Ukikosa kutoa risiti ya EFD, TRA inaweza kufunga eneo la biashara.", ["x"]),
+        "A16_list_fact_selected_entry_not_dump": ans("Kwa mtaji wa TZS 200,000,000, ada ni TZS 450,000.", ["x"], question="Nataka kusajili kampuni yenye mtaji wa TZS 200,000,000, ada ni ngapi?", source="ap:company_registration_ladder"),
         "A12_multipart_keeps_sentences": ans("Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu.", ["Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu."], question="nimesikia kampuni za DSE zinapata punguzo, na hali ikoje kwa kampuni zisizoorodheshwa?", ask_type="rate_amount"),
     }
     fn = dict(CHECKS)

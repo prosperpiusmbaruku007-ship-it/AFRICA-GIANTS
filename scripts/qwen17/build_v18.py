@@ -306,7 +306,7 @@ def answer_of(B, p):
             ans = SR.with_s1(B, p["key"], q, ans)
     else:
         ans = B.target_for(sid, ask, lead, q)
-    part = B.uncovered_qualifier(q, B.ans_fact(sid)[0] + " " + B.SOURCES[sid]["text"] + " " + ans)                                  # round 3: a qualifier no fact carries is named with S1, never silently ignored
+    part = B.uncovered_qualifier(q, B.ans_fact(sid)[0] + " " + B.SOURCES[sid]["text"] + " " + ans, sid)                                  # round 3: a qualifier no fact carries is named with S1, never silently ignored
     return ans + " " + B._s1(part) if part and "Sina taarifa" not in ans else ans
 
 
@@ -444,6 +444,17 @@ def main(argv=None):
             rule_info.setdefault(r0["rule_id"], (r0["category"], r0["rule_ids"]))
     n_fill_u = FILL.gen_authored_understand(B, VA, rule_info)
     n_znzml = FILL.gen_mainland_zanzibar_abstains(B)
+    import v18_lists as LST
+    n_list = 0
+    for r0 in B.ROWS:                                                                   # LIST / TABLE / BRACKET facts (founder, 2026-12-12): a question that selects an entry is answered with THAT entry, never the whole table
+        sid0 = r0.get("source") or ""
+        if r0["kind"] == "answer" and r0.get("covers") and sid0 in LST.LIST_SIDS and "+" not in sid0:
+            new_ans = LST.rewrite(sid0, r0["question"], r0["answer"], r0.get("facts"))
+            if new_ans != r0["answer"]:
+                r0["answer"] = new_ans
+                r0["messages"][-1] = {"role": "assistant", "content": json.dumps({"covers": True, "answer": new_ans}, ensure_ascii=False)}
+                r0["list_entry"] = True
+                n_list += 1
     new, _nfuta = FD.filter_rows(B.ROWS)                                            # the FUTA deletion list (fails closed when participant rows exist and the list is missing)
     old_train, old_valid = _jl(os.path.join(OLD, "train.jsonl")), _jl(os.path.join(OLD, "valid.jsonl"))
     old_keys = set()
@@ -514,7 +525,7 @@ def main(argv=None):
     replay_fail = collections.Counter()
     keep_train = []
     for r in ok_train:                                                                  # the v17 rows that fail A10 / A11 / A12 are NOT replayed (the founder's re-scans: they teach the wrong sentence, a wrong polarity, or half an answer)
-        bad = [name for name, fn in AD.CHECKS if name.split("_")[0] in ("A10", "A11", "A12") and r["kind"] == "answer" and r.get("covers") and fn(r, B)]
+        bad = [name for name, fn in AD.CHECKS if name.split("_")[0] in ("A10", "A11", "A12", "A16") and r["kind"] == "answer" and r.get("covers") and fn(r, B)]
         if bad:
             replay_fail[bad[0].split("_")[0]] += 1
         else:
@@ -563,6 +574,8 @@ def main(argv=None):
     rep["fill"] = {"fact_overrides": fact_overrides, "retired_reason": FILL.RETIRED_REASON, "authored_understand_rows_generated": n_fill_u, "mainland_only_zanzibar_abstain_rows_generated": n_znzml, "caps": cap_rep, "replay_understand_floor_extra_rows": len(floor_extras),
                    "replay_understand_floor_shortfalls": floor_short, "old_valid_rows_stating_the_retired_levy_or_old_market_citation": [r["id"] for r in old_valid if r["kind"] == "answer" and FILL.row_states_old_levy_or_market(r)],
                    "old_valid_rows_whose_question_equals_a_v17_train_question": sum(1 for r in old_valid if B.norm(r["question"]) in v17_train_q)}
+    rep["list_entries"] = {"new_rows_rewritten_to_the_selected_entry": n_list, "replay_rows_dropped_as_a_list_dump": dict(replay_fail).get("A16", 0),
+                           "old_valid_rows_that_dump_a_selected_entry_reported_not_edited": sum(1 for r in old_valid if r["kind"] == "answer" and r.get("covers") and (r.get("source") or "") in LST.LIST_SIDS and "+" not in r["source"] and LST.is_selecting(r["source"], r["question"]) and LST.dump_count(r["source"], r["answer"]) >= 2)}
     with io.open(os.path.join(OUTDIR, "build_report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(rep, f, ensure_ascii=False, indent=1)
     print(json.dumps({k: rep[k] for k in ("generated", "dropped", "kept_new_rows", "new_train", "new_valid", "replay_rows", "train_total", "valid_total", "by_class_situations", "side_problems")}, ensure_ascii=False, indent=1))

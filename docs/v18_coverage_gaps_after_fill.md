@@ -1,6 +1,6 @@
 # v18 coverage gaps (measured against `docs/decisions/2026-12-12_v18_coverage_floors.md`)
 
-Data: `datasets/qwen17_v18` (audit report sha256 `8b1dd30d9934873e8211efa24d4be72b2ae2d5626c6cfa1555d293c3365d545f`), 14894 rows. Harness: `eval/controls/measure_v18_coverage_floors_2026_12_12.py` (read-only). Floors and definitions are the pre-registered ones; nothing was tuned. Nothing was authored or rebuilt.
+Data: `datasets/qwen17_v18` (audit report sha256 `ea1a34ecdf0157f021ce6a0c030fa78e2a72bca649d50e239725097df6bc19b2`), 14892 rows. Harness: `eval/controls/measure_v18_coverage_floors_2026_12_12.py` (read-only). Floors and definitions are the pre-registered ones; nothing was tuned. Nothing was authored or rebuilt.
 
 **44 gaps** across floors a-f (a 4, b 10, c 30). 111 servable locked facts measured; 0 facts are UNDER-SOURCED for valid (fewer than 6 situations in total, so the valid floor does not apply).
 
@@ -82,8 +82,8 @@ Data: `datasets/qwen17_v18` (audit report sha256 `8b1dd30d9934873e8211efa24d4be7
 | company_registration | 509 | 195 |
 | efd | 142 | 15 |
 | employment_terms | 717 | 208 |
-| income_tax | 322 | 114 |
-| minimum_wage | 284 | 82 |
+| income_tax | 319 | 114 |
+| minimum_wage | 285 | 82 |
 | non_citizen_rules | 1168 | 236 |
 | nssf | 574 | 82 |
 | osha | 228 | 100 |
@@ -95,24 +95,24 @@ Data: `datasets/qwen17_v18` (audit report sha256 `8b1dd30d9934873e8211efa24d4be7
 | wcf | 241 | 133 |
 | withholding_tax | 171 | 42 |
 
-### e: share of the writer rows by topic (train 7814 rows, valid 1502 rows)
+### e: share of the writer rows by topic (train 7812 rows, valid 1502 rows)
 | topic | train share | valid share |
 |---|---|---|
 | business_licence_levies | 0.0383 | 0.0679 |
 | company_registration | 0.0819 | 0.0939 |
 | efd | 0.0193 | 0.0146 |
 | employment_terms | 0.1065 | 0.0999 |
-| income_tax | 0.0476 | 0.0686 |
-| minimum_wage | 0.0349 | 0.03 |
+| income_tax | 0.0472 | 0.0686 |
+| minimum_wage | 0.0351 | 0.03 |
 | non_citizen_rules | 0.1742 | 0.1325 |
 | nssf | 0.0863 | 0.0333 |
 | osha | 0.0349 | 0.0313 |
 | other | 0.0035 | 0.0067 |
-| paye | 0.0601 | 0.0466 |
+| paye | 0.0602 | 0.0466 |
 | sdl | 0.0655 | 0.0506 |
-| tax_administration | 0.0404 | 0.0446 |
+| tax_administration | 0.0405 | 0.0446 |
 | trademarks_ip | 0.005 | 0.016 |
-| vat | 0.1447 | 0.1991 |
+| vat | 0.1448 | 0.1991 |
 | wcf | 0.0317 | 0.0333 |
 | withholding_tax | 0.0251 | 0.0313 |
 
@@ -220,7 +220,7 @@ abstain share of the train answers: 0.1869; audit failures in the pinned report:
 | market_dues_no_national_amount | business_licence_levies | 8 | 3 | 8 | 3 |
 | sdl_calculation_example | sdl | 8 | 2 | 45 | 9 |
 | elra_unfair_termination_six_months | employment_terms | 9 | 1 | 53 | 15 |
-| presumptive_excluded_services | income_tax | 9 | 3 | 54 | 15 |
+| presumptive_excluded_services | income_tax | 9 | 3 | 53 | 15 |
 | vat_exempt_education_materials_other | vat | 9 | 3 | 45 | 6 |
 | vat_withholding_mixed_supply | vat | 9 | 2 | 39 | 12 |
 | brela_striking_off_non_filing | company_registration | 10 | 2 | 41 | 14 |
@@ -231,7 +231,7 @@ abstain share of the train answers: 0.1869; audit failures in the pinned report:
 | paye_bands_with_examples | paye | 10 | 3 | 61 | 9 |
 | professional_service_fee_wht | withholding_tax | 10 | 3 | 39 | 6 |
 | tmda_replaces_tfda | other | 10 | 3 | 20 | 5 |
-| corporate_income_tax_return | income_tax | 11 | 1 | 36 | 11 |
+| corporate_income_tax_return | income_tax | 11 | 1 | 35 | 11 |
 | gn605a_increment_range | minimum_wage | 11 | 1 | 51 | 14 |
 | medical_services_vat_exempt | vat | 11 | 2 | 38 | 13 |
 | vat_exports_zero_rated | vat | 11 | 2 | 57 | 14 |
@@ -294,8 +294,8 @@ abstain share of the train answers: 0.1869; audit failures in the pinned report:
 | wcf_contribution_base | wcf | 24 | 2 | 48 | 21 |
 | paye_base_employment_income | paye | 25 | 1 | 60 | 13 |
 | paye_bands_monthly_2025_26 | paye | 26 | 1 | 51 | 6 |
-| corporate_tax_rate | income_tax | 28 | 2 | 52 | 18 |
-| domestic_worker_minimum_wage | minimum_wage | 28 | 2 | 51 | 16 |
+| corporate_tax_rate | income_tax | 28 | 2 | 51 | 18 |
+| domestic_worker_minimum_wage | minimum_wage | 28 | 2 | 52 | 16 |
 | sdl_threshold | sdl | 29 | 2 | 70 | 12 |
 | maternity_leave_days | employment_terms | 30 | 2 | 75 | 18 |
 | annual_leave_days | employment_terms | 31 | 2 | 71 | 25 |

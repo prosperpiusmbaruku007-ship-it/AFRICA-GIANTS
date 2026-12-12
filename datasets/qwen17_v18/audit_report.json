@@ -1,5 +1,5 @@
 {
- "rows": 14894,
+ "rows": 14892,
  "checks": {
   "A1_answer_numbers_in_facts": {
    "failures": 0,
@@ -54,6 +54,10 @@
    "examples": []
   },
   "A15_no_licence_closure_claim": {
+   "failures": 0,
+   "examples": []
+  },
+  "A16_list_fact_selected_entry_not_dump": {
    "failures": 0,
    "examples": []
   }
@@ -373,6 +377,94 @@
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
+   "id": "q18_04312",
+   "answer": "Kima cha chini kwa benki za biashara ni TZS 733,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04314",
+   "answer": "Kima cha chini kwa benki za biashara ni TZS 733,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04317",
+   "answer": "Kima cha chini kwa baa, migahawa na hoteli za nyota moja na mbili ni TZS 195,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04320",
+   "answer": "Kima cha chini kwa uchimbaji na utafutaji wa madini ni TZS 695,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04321",
+   "answer": "Kima cha chini kwa uchimbaji na utafutaji wa madini ni TZS 695,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04322",
+   "answer": "Kima cha chini kwa ujenzi Daraja la I ni TZS 515,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04324",
+   "answer": "Kima cha chini kwa ujenzi Daraja la I ni TZS 515,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04329",
+   "answer": "Kima cha chini kwa hoteli za nyota 5 na 4 ni TZS 375,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04330",
+   "answer": "Kima cha chini kwa nishati ya kimataifa ni TZS 765,900 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04331",
+   "answer": "Kima cha chini kwa nishati ya kimataifa ni TZS 765,900 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04332",
+   "answer": "Kima cha chini kwa nishati ya kimataifa ni TZS 765,900 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04333",
+   "answer": "Kima cha chini kwa hoteli za nyota 5 na 4 ni TZS 375,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04334",
+   "answer": "Kima cha chini kwa hoteli za nyota 5 na 4 ni TZS 375,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04335",
+   "answer": "Kima cha chini kwa hoteli za nyota 5 na 4 ni TZS 375,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04336",
+   "answer": "Kima cha chini kwa benki za biashara ni TZS 733,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04337",
+   "answer": "Kima cha chini kwa benki za biashara ni TZS 733,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04339",
+   "answer": "Kima cha chini kwa ujenzi Daraja la I ni TZS 515,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04340",
+   "answer": "Kima cha chini kwa ujenzi Daraja la I ni TZS 515,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04341",
+   "answer": "Kima cha chini kwa ujenzi Daraja la I ni TZS 515,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04345",
+   "answer": "Kima cha chini kwa mawasiliano ya simu ni TZS 644,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04346",
+   "answer": "Kima cha chini kwa mawasiliano ya simu ni TZS 644,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
+   "id": "q18_04347",
+   "answer": "Kima cha chini kwa mawasiliano ya simu ni TZS 644,000 kwa mwezi (GN 605A, tangu 1 Januari 2026)."
+  },
+  {
    "id": "q18_07271",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
@@ -625,12 +717,12 @@
    "answer": "Kodi ya mapato kwa awamu (provisional tax) hulipwa kwa awamu 4: mwishoni mwa mwezi wa 3, 6, 9 na 12 wa mwaka wa mapato. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya ili"
   },
   {
-   "id": "q17_16193",
-   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
-  },
-  {
    "id": "q17_16353",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q17_16193",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
   },
   {
    "id": "q17_02942",
@@ -693,6 +785,6 @@
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   }
  ],
- "dataset_sha256": "8b1dd30d9934873e8211efa24d4be72b2ae2d5626c6cfa1555d293c3365d545f",
- "capture_date_rows": 158
+ "dataset_sha256": "ea1a34ecdf0157f021ce6a0c030fa78e2a72bca649d50e239725097df6bc19b2",
+ "capture_date_rows": 180
 }

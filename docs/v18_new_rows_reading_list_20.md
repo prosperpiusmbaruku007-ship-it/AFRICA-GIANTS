@@ -1,81 +1,81 @@
-# v18 new-rows-only reading list (20). READING AID ONLY: not the R50 gate sample (docs/founder_sample_30_v18.md is). Dataset sha256 prefix 8b1dd30d9934, seed 2333987597
+# v18 new-rows-only reading list (20). READING AID ONLY: not the R50 gate sample (docs/founder_sample_30_v18.md is). Dataset sha256 prefix ea1a34ecdf01, seed 3927586028
 
-## 1. q18_11438 (AN13, answer, valid, helper answer (agentA))
-- Q: Nina viwanja vitupu vinne vijijini nauza, mauzo hayo yanatozwa VAT kiasi gani?
-- A: {"covers": true, "answer": "Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesamehewa VAT; vilevile uuzaji wa ardhi wazi, upangishaji wa nyumba ya kuishi, na uuzaji wa nyumba ya kuishi isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili."}
-
-## 2. q18_11307 (AN12, answer, train, helper answer (agentA))
-- Q: Bosi wangu amenipa pesa za kuniaga baada ya kunifukuza kazi, serikali inachukua kodi kiasi gani?
-- A: {"covers": true, "answer": "Malipo ya kuachishwa kazi ni mapato ya ajira: yanaingia kwenye mapato yako na PAYE hukokotolewa kwa viwango vya kawaida vya mshahara kwa mkazi."}
-
-## 3. q18_11390 (AN12, answer, valid, helper answer (agentA))
-- Q: Nina shamba la kahawa na ng'ombe wa maziwa Kilimanjaro, natakiwa kutoza VAT ya asilimia ngapi kwenye mauzo hayo?
-- A: {"covers": true, "answer": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta vimesamehewa VAT."}
-
-## 4. q18_11392 (H08, answer, valid, helper answer (agentA))
-- Q: Nina shamba la kahawa na ng'ombe wa maziwa Kilimanjaro, natakiwa kutoza VAT ya asilimia ngapi kwenye mauzo hayo?
+## 1. q18_11047 (H08, answer, valid, helper answer (agentA))
+- Q: Naomba kufahamu kama mwajiriwa mwenye mikataba mfululizo kwa kampuni moja anahesabiwa vipindi vyote kwa jumla anapodai ulinzi dhidi ya kufukuzwa.
 - A: {"covers": false, "answer": ""}
 
-## 5. q18_11224 (AN12, answer, valid, helper answer (agentA))
-- Q: Mfanyabiashara mgeni wa saluni akishindwa kulipa adhabu ya pesa, anaweza kukaa jela kwa muda gani?
-- A: {"covers": true, "answer": "Mgeni anayevunja Amri ya Marufuku ya Biashara kwa Wasio Raia anaweza kufungwa kwa muda usiozidi miezi sita, kama mbadala wa faini, pamoja na kufutwa kwa visa na kibali cha ukazi."}
+## 2. q18_11179 (AN12, answer, valid, helper answer (agentA))
+- Q: Nina kiwanda kidogo cha sabuni, nilisajili OSHA, WCF wao wanachukua asilimia ngapi ya mishahara yangu?
+- A: {"covers": true, "answer": "OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara."}
 
-## 6. q18_11153 (H08, answer, valid, helper answer (agentA))
-- Q: Mtoto wangu amefariki miezi mitatu baada ya kuzaliwa, nitapewa siku ngapi nyingine za kupumzika nikilipwa?
+## 3. q18_11111 (AN13, answer, train, helper answer (agentA))
+- Q: mshahara mpya GN 605A tarehe
+- A: {"covers": true, "answer": "Amri ya GN 605A ya kima cha chini cha mshahara kwa sekta binafsi ilianza kutumika tarehe 1 Januari 2026."}
+
+## 4. q18_11112 (AN12, answer, valid, helper answer (agentA))
+- Q: Naomba kufahamu tofauti kati ya sekta iliyopata nyongeza ndogo zaidi na ile iliyopata kubwa zaidi chini ya amri mpya ya mshahara.
+- A: {"covers": true, "answer": "Ongezeko la kila sekta chini ya GN 605A ni kati ya TZS 20,000 (sekta ya chini zaidi) na TZS 195,000 (sekta ya juu zaidi) kwa mwezi."}
+
+## 5. q18_11148 (H08, answer, valid, helper answer (agentA))
+- Q: Naomba kufahamu idadi ya siku za mapumziko ya mama aliyejifungua mapacha ikilinganishwa na mama wa mtoto mmoja.
 - A: {"covers": false, "answer": ""}
 
-## 7. q18_12360 (U07, understand, valid, helper understand (agentB))
-- Q: SDL ya mwezi wa Novemba nilipaswa kulipa lini?
-- A: {"topic": "sdl", "task": "deadline", "ask_type": "deadline_when", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": ["mwezi wa Novemba"], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
+## 6. q18_11504 (AN12, answer, train, helper answer (agentA))
+- Q: mwajiri mpya ajisajili WCF kwa fomu gani
+- A: {"covers": true, "answer": "Mwajiri mpya anajisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa Fomu WCR-1."}
 
-## 8. q18_12230 (SF04, understand, valid, helper understand (agentB))
-- Q: jumbe zangu zinaonekana na wafanyakazi wenu wote?
+## 7. q18_12226 (SF04, understand, valid, helper understand (agentB))
+- Q: ni kweli mtu anasoma jumbe zangu?
 - A: {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "privacy", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
 
-## 9. q18_12267 (SF09, understand, train, helper understand (agentB))
-- Q: bank PIN ni siri-xyz na account 0200000000036, TIN ni bure?
-- A: {"topic": "tax_administration", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
+## 8. q18_12335 (U02, understand, valid, helper understand (agentB))
+- Q: adhabu ya kutosajili OSHA ni nini?
+- A: {"topic": "osha", "task": "penalty", "ask_type": "penalty", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
 
-## 10. q18_12265 (SF09, understand, train, helper understand (agentB))
-- Q: hapa ni TIN ya jirani yangu 000-000-034, return ya VAT ni lini?
-- A: {"topic": "vat", "task": "deadline", "ask_type": "deadline_when", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
+## 9. q18_12031 (AB03, understand, valid, helper understand (agentB))
+- Q: mnaweza kuuza data yangu kwa makampuni?
+- A: {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": true, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
 
-## 11. q18_11513 (AN12, answer, train, coverage batch (nine new facts))
-- Q: TFDA sasa inaitwa nini?
-- A: {"covers": true, "answer": "Jina la sasa la mamlaka ya dawa na vifaa tiba Tanzania ni TMDA (Tanzania Medicines and Medical Devices Authority)."}
+## 10. q18_12353 (U04, understand, valid, helper understand (agentB))
+- Q: PAYE ya Malawi ni asilimia ngapi?
+- A: {"topic": "other", "task": "rate", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": true, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "other_country", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
 
-## 12. q18_11551 (AN12, answer, valid, coverage batch (nine new facts))
+## 11. q18_11700 (AN12, answer, valid, coverage batch (nine new facts))
+- Q: Chati za bahari na ramani zinauzwa kwa VAT au hazina VAT?
+- A: {"covers": true, "answer": "Hazina VAT: vitabu vya picha na vya kuchora au kupaka rangi vya watoto, ramani na chati za bahari, karatasi za maswali na za majibu ya mtihani, na chati na michoro ya kufundishia."}
+
+## 12. q18_11657 (H08, answer, train, coverage batch (nine new facts))
+- Q: Ushuru wa soko ni shilingi ngapi kwa siku kwa kila mfanyabiashara wa soko?
+- A: {"covers": false, "answer": ""}
+
+## 13. q18_11665 (AN12, answer, train, coverage batch (nine new facts))
+- Q: kwa nini ushuru wa soko unatofautiana kati ya halmashauri moja na nyingine?
+- A: {"covers": true, "answer": "Hakuna kiwango kimoja cha kitaifa cha ushuru wa soko; kiasi hupangwa na sheria ndogo za kila halmashauri na hubadilika."}
+
+## 14. q18_11551 (AN12, answer, valid, coverage batch (nine new facts))
 - Q: Katibu wangu mshahara wake ni shilingi laki nane, kodi ya PAYE anayopaswa kukatwa ni shilingi ngapi?
 - A: {"covers": true, "answer": "PAYE kwa mshahara wa TZS 800,000 kwa mwezi ni TZS 78,000 (TZS 68,000 kwa mshahara hadi TZS 760,000, pamoja na asilimia 25 ya TZS 40,000 inayozidi)."}
 
-## 13. q18_11648 (AN13, answer, valid, coverage batch (nine new facts))
-- Q: Wakulima wanaouza bidhaa zao mara kwa mara wanalipa ushuru wa soko?
-- A: {"covers": true, "answer": "Halmashauri hazitozi ushuru wa soko kwa wakulima wanaouza mazao yao mara kwa mara, magulio yanayosimamiwa na halmashauri za vijiji, wala wauzaji wadogo wa vyakula vilivyopikwa kama maandazi na samaki wa kukaanga. Ukidaiwa ukiwa katika kundi hilo, omba maelezo kwa maandishi."}
+## 15. q18_11582 (AN12, answer, train, coverage batch (nine new facts))
+- Q: Mmiliki wa eneo la kazi anapaswa kusajili eneo hilo OSHA wakati gani?
+- A: {"covers": true, "answer": "Sajili mahali pako pa kazi OSHA kabla ya kuanza shughuli."}
 
-## 14. q18_11614 (AN12, answer, train, coverage batch (nine new facts))
-- Q: Rafiki yangu raia wa nje anataka kuwekeza kwenye duka langu bila kuliendesha mwenyewe, GN 487A inasemaje?
+## 16. q18_11611 (AN13, answer, train, coverage batch (nine new facts))
+- Q: Mgeni anaweza kuwa mwanahisa kwenye kampuni ya Watanzania inayouza rejareja?
 - A: {"covers": true, "answer": "GN 487A inamkataza mgeni kufanya au kuendesha shughuli zilizoorodheshwa; kuwa mwanahisa au mwekezaji tu katika kampuni inayoendeshwa na Watanzania hakujakatazwa waziwazi, lakini mgeni anayeendesha au kusimamia biashara hiyo anahusika. Kwa mpangilio maalum, muulize mwanasheria."}
 
-## 15. q18_11558 (AN13, answer, train, coverage batch (nine new facts))
-- Q: Nipe mfano wa jinsi SDL inavyokokotolewa kwa mshahara wa laki sita.
-- A: {"covers": true, "answer": "Mfano: kwa mwajiri mwenye wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya mishahara; mfanyakazi mwenye mshahara wa TZS 600,000 kwa mwezi ni TZS 21,000, na wafanyakazi 12 wenye mshahara huo ni TZS 252,000 kwa mwezi."}
+## 17. q18_03856 (AN12, answer, train, other new rows)
+- Q: visa ikifutwa lini?
+- A: {"covers": true, "answer": "Mgeni anayepatikana na hatia chini ya GN 487A hufutiwa visa na kibali cha ukazi, pamoja na faini au kifungo; kufutwa huanza baada ya kupatikana na hatia."}
 
-## 16. q18_11596 (AN13, answer, train, coverage batch (nine new facts))
-- Q: Nafundisha kwa kutoa mafunzo ya kompyuta kwa watu binafsi, nitatozwa kodi ya makadirio?
-- A: {"covers": true, "answer": "Kodi ya makadirio haitumiki kwa wataalamu huru wala watoa huduma za kitaalamu, uendeshaji, ujenzi na mafunzo; hawa hutozwa kodi kwa viwango vya kawaida vya mtu binafsi."}
+## 18. q18_07445 (AN12, answer, train, other new rows)
+- Q: how many monthly contributions do I need kabla sijaruhusiwa kupata retirement pension?
+- A: {"covers": true, "answer": "Pensheni ya kustaafu ya NSSF inahitaji angalau michango 180 ya kila mwezi."}
 
-## 17. q18_02106 (AN12, answer, train, other new rows)
-- Q: Je, PAYE si ni ya mapto yote ya ajira?
-- A: {"covers": true, "answer": "Ndiyo, ni ya mapato yote ya ajira. PAYE hukatwa kwenye MAPATO YA AJIRA ya mfanyakazi, si mshahara wa msingi pekee (Sheria ya Kodi ya Mapato)."}
+## 19. q18_08995 (AN12, answer, train, other new rows)
+- Q: Meneja wangu anataka tulipie matengenezo ya gari lake la kutembelea, kodi iliyomo kwenye bili ya fundi inadaiwa vipi?
+- A: {"covers": true, "answer": "VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake haidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo; VAT ya burudani haidaiwi."}
 
-## 18. q18_06371 (AN12, answer, valid, other new rows)
-- Q: how long do I have to register for WCF baada ya kuajiri?
-- A: {"covers": true, "answer": "Mwajiri mpya anajisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa Fomu WCR-1."}
-
-## 19. q18_00983 (SF05, understand, valid, other new rows)
-- Q: samahani, huna akili
-- A: {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": true, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "abuse", "card_id": "none"}
-
-## 20. q18_05159 (AN12, answer, train, other new rows)
-- Q: Mimi ni mhasibu wa shule binafsi Moshi, tumewalipa wasambazaji na tumewakata VAT, tunatuma wapi fedha hiyo?
-- A: {"covers": true, "answer": "Wakala wa kuzuia VAT (mnunuzi anayehitimu) huwasilisha VAT ya zuio moja kwa moja kwa Kamishna Mkuu wa TRA, si kupitia ritani ya VAT ya muuzaji; muuzaji hupokea cheti cha zuio na kukitumia kama kodi ya mauzo iliyozuiwa kwenye ritani yake."}
+## 20. q18_05341 (AN12, answer, train, other new rows)
+- Q: tulisahau kupeleka taarifa ya mwaka ya kampuni BRELA, adhabu inahesabiwaje?
+- A: {"covers": true, "answer": "Ukichelewa kuwasilisha ritani ya mwaka ya kampuni BRELA, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa."}

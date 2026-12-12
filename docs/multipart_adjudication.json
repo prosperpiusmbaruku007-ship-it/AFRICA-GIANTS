@@ -87,6 +87,9 @@
   },
   "wcf_rate_0_5_percent_confirmed": {
    "oya mkuu, WCF ni asilimia ngapi na ni kifungu gani cha sheria kinasema?": "kifungu cha sheria"
+  },
+  "tmda_replaces_tfda": {
+   "Kibali cha kuingiza dawa kutoka nje kinatolewa na nani siku hizi?": "vibali vya kuingiza dawa"
   }
  },
  "covered": {
@@ -680,8 +683,7 @@
   ],
   "tmda_replaces_tfda": [
    "Naomba kujua mamlaka inayoshughulikia usajili wa dawa na zana za hospitali nchini kwa sasa ni ipi?",
-   "Niliambiwa nikasajili duka langu la dawa TFDA, sasa naambiwa ni taasisi nyingine, ipi hasa?",
-   "Kibali cha kuingiza dawa kutoka nje kinatolewa na nani siku hizi?"
+   "Niliambiwa nikasajili duka langu la dawa TFDA, sasa naambiwa ni taasisi nyingine, ipi hasa?"
   ],
   "market_dues_exemptions": [
    "Nimepewa bili ya ushuru wa soko nikiwa mkulima, nifanye nini?"
