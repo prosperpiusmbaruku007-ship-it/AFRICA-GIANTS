@@ -334,7 +334,67 @@ def a12(r, B=None):
     return []
 
 
-CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12)]
+_ZNZ_Q = re.compile(r"zanzibar|unguja|pemba|\bznz\b|\bzra\b|\bzssf\b", re.I)
+_MAINLAND_TEXTS = None
+
+
+def _mainland_texts():
+    global _MAINLAND_TEXTS
+    if _MAINLAND_TEXTS is None:
+        import answer_statements as AS
+        _MAINLAND_TEXTS = [AS.parts(it)[0] for it in AS.BATCH_11.values()]
+    return _MAINLAND_TEXTS
+
+
+def a13(r, B=None):
+    """A13 mainland_fact_never_served_to_zanzibar (founder, 2026-12-12): the business-licence and council-levy facts are Cap.101 / Cap.290, TANZANIA BARA ONLY (Zanzibar has its own laws, including its own hotel levy law). A question that names Zanzibar, Unguja or Pemba must never be ANSWERED (covers = true) from one of them."""
+    if r["kind"] != "answer" or not r.get("covers") or not _ZNZ_Q.search(r["question"]):
+        return []
+    import v18_authored as VA
+    if VA.mainland_only(r.get("source") or ""):
+        return ["a Zanzibar question is answered from a MAINLAND-ONLY fact (%s)" % r.get("source")]
+    if any(t[:80] in r["answer"] for t in _mainland_texts()):
+        return ["a Zanzibar question is answered with the text of a MAINLAND-ONLY statement"]
+    return []
+
+
+_V17_TRAIN_QS = None
+
+
+def _normq(q):
+    return re.sub(r"[^a-z0-9 ]", "", re.sub(r"\s+", " ", q.lower())).strip()
+
+
+def a14(r, B=None):
+    """A14 valid_never_from_v17_train (founder, 2026-12-12): checkpoint-1400 trained on every v17 train row, so a NEW valid row whose normalised question equals a v17 train question measures memory, not generalisation. (The v17 valid rows are the fixed yardstick: they carry no `split` field and are exempt; their count is reported.)"""
+    if r.get("split") != "valid":
+        return []
+    global _V17_TRAIN_QS
+    if _V17_TRAIN_QS is None:
+        _V17_TRAIN_QS = set()
+        with io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "datasets", "qwen17", "train.jsonl"), encoding="utf-8") as f:
+            for l in f:
+                if l.strip():
+                    _V17_TRAIN_QS.add(_normq(json.loads(l)["question"]))
+    return ["a NEW valid row whose question equals a v17 TRAIN question"] if _normq(r["question"]) in _V17_TRAIN_QS else []
+
+
+_CLOSURE = re.compile(r"kufunga (?:biashara|duka|eneo|mahali)|kufungwa kwa (?:biashara|duka)|biashara (?:kufungwa|inaweza kufungwa)|kufungia (?:biashara|duka)|funga (?:biashara|duka)|close (?:the )?(?:business )?premises|power to close", re.I)
+_CLOSURE_EXEMPT = re.compile(r"EFD|risiti|mashine|TRA\b|OSHA|WCF|NSSF", re.I)
+
+
+def a15(r, B=None):
+    """A15 no_licence_closure_claim (founder, 2026-12-12): Finance Act 2025 s.22 DELETED the Business Licensing Act s.4(4) power of a licensing authority to close the premises of a trader found trading without a licence. No answer or shown fact may claim it. (TRA's separate EFD enforcement power is a different instrument and is exempt.)"""
+    if r["kind"] != "answer":
+        return []
+    for text in [r.get("answer") or ""] + list(r.get("facts") or []):
+        for sent in re.split(r"(?<=[.!?])\s+", text):
+            if _CLOSURE.search(sent) and not _CLOSURE_EXEMPT.search(sent):
+                return ["a council/licensing authority is said to be able to close premises for trading without a licence (deleted by Finance Act 2025): " + sent[:80]]
+    return []
+
+
+CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12), ("A13_mainland_fact_never_served_to_zanzibar", a13), ("A14_valid_never_from_v17_train", a14), ("A15_no_licence_closure_claim", a15)]
 
 
 def audit(rows, B):
@@ -395,6 +455,9 @@ def plant(B):
         "A10_qualifier_honoured": ans("Ndiyo. Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka.", ["Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka. Mtoa huduma za kitaalamu mwenye leseni anajisajili VAT bila kujali kiasi cha mauzo."], question="Mhandisi mwenye leseni anahitaji kusajili VAT?", qual="mtoa huduma wa kitaalamu"),
         "A7_multipart_uncovered_has_s1": ans("Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5.", ["x"], template="apst:nssf_penalty:9", question="nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?"),
         "A11_yes_no_polarity": ans("Hapana, ni ya mwajiri. SDL inalipwa na mwajiri peke yake.", ["SDL inalipwa na mwajiri peke yake. Haikatwi kwenye mshahara wa mfanyakazi."], question="Je, SDL si ya mwajiri?", claim="sdl_employer"),
+        "A13_mainland_fact_never_served_to_zanzibar": ans("Ushuru wa hoteli wa Tanzania Bara ni asilimia 2.", ["x"], question="Hotel levy Zanzibar ni asilimia ngapi?", source="ap:council_hotel_levy_rate_current"),
+        "A14_valid_never_from_v17_train": ans("Jibu.", ["x"], question="Ni asilimia ngapi ya mishahara ninayotakiwa kulipa kama SDL na pia SDL ni mzigo wa mwajiri au wa mwajiriwa?", split="valid"),
+        "A15_no_licence_closure_claim": ans("Halmashauri inaweza kufunga biashara yako ukikosa leseni ya biashara.", ["x"]),
         "A12_multipart_keeps_sentences": ans("Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu.", ["Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu."], question="nimesikia kampuni za DSE zinapata punguzo, na hali ikoje kwa kampuni zisizoorodheshwa?", ask_type="rate_amount"),
     }
     good = {
@@ -407,6 +470,9 @@ def plant(B):
         "A10_qualifier_honoured": ans("Ndiyo. Mtoa huduma za kitaalamu mwenye leseni anajisajili VAT bila kujali kiasi cha mauzo.", ["Kizingiti cha kusajiliwa VAT ni TZS 200,000,000 kwa mwaka. Mtoa huduma za kitaalamu mwenye leseni anajisajili VAT bila kujali kiasi cha mauzo."], question="Mhandisi mwenye leseni anahitaji kusajili VAT?", qual="mtoa huduma wa kitaalamu"),
         "A7_multipart_uncovered_has_s1": ans("Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5. Sina taarifa kuhusu kulipa kwa awamu.", ["x"], template="apst:nssf_penalty:9", question="nimechelewa kulipa NSSF mwezi huu, nitaadhibiwa vipi na naweza kulipa polepole?"),
         "A11_yes_no_polarity": ans("Ndiyo, ni ya mwajiri. SDL inalipwa na mwajiri peke yake.", ["SDL inalipwa na mwajiri peke yake. Haikatwi kwenye mshahara wa mfanyakazi."], question="Je, SDL si ya mwajiri?", claim="sdl_employer"),
+        "A13_mainland_fact_never_served_to_zanzibar": ans("Ushuru wa hoteli wa Tanzania Bara ni asilimia 2.", ["x"], question="Hotel levy Tanzania Bara ni asilimia ngapi?", source="ap:council_hotel_levy_rate_current"),
+        "A14_valid_never_from_v17_train": ans("Jibu.", ["x"], question="swali la kipekee kabisa la jaribio xyz", split="valid"),
+        "A15_no_licence_closure_claim": ans("Ukikosa kutoa risiti ya EFD, TRA inaweza kufunga eneo la biashara.", ["x"]),
         "A12_multipart_keeps_sentences": ans("Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu.", ["Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu."], question="nimesikia kampuni za DSE zinapata punguzo, na hali ikoje kwa kampuni zisizoorodheshwa?", ask_type="rate_amount"),
     }
     fn = dict(CHECKS)

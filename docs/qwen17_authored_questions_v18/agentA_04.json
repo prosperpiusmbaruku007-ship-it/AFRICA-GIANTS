@@ -1,0 +1,280 @@
+{
+ "ap:termination_notice_period": [
+  {
+   "q": "Naomba kufahamu muda wa taarifa wa awali unaotakiwa kutolewa kabla ya kuachisha mfanyakazi anayelipwa kila siku.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Nimeanza kazi karakana wiki mbili zilizopita, nikitaka kuacha nampa bosi notisi ya siku ngapi katika kipindi hiki cha mwanzo?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "ap:tin_apply_deadline": [
+  {
+   "q": "Naomba kufahamu muda ambao mtu aliyepata ajira mpya anapaswa kuwa ameomba namba ya utambulisho wa mlipakodi.",
+   "reg": "formal",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "Nimefungua kibanda cha kuuza nguo mwezi huu, TIN naiomba lini ili nisipate shida na TRA?",
+   "reg": "mtaani",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:tin_apply_duty_scope": [
+  {
+   "q": "Naomba kufahamu ni makundi gani ya watu yanayolazimika kuomba TIN kwa mujibu wa mabadiliko mapya ya sheria.",
+   "reg": "formal",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Nimeajiriwa benki mwezi huu bila kuwa na biashara, TIN naomba ndani ya muda gani?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Mimi ni mkulima nimenunua hisa za kampuni, nahitaji TIN pia na naiomba lini?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "nani anatkiwa kuomba TIN akianza ajira",
+   "reg": "typo",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "TIN mwekezaji mpya muda",
+   "reg": "fragment",
+   "ask": "D",
+   "split": "train"
+  }
+ ],
+ "ap:trab_appeal_two_steps": [
+  {
+   "q": "Naomba kufahamu hatua mbili za kisheria za kupeleka rufaa ya kodi kwa Bodi ya Rufani za Kodi na vipindi vya kila hatua.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "Kamishna amekataa pingamizi langu, nimeambiwa kuna notisi na rufaa tofauti, ya kwanza naipeleka kwa nani na ya pili kwa nani?",
+   "reg": "business",
+   "ask": "W",
+   "split": "valid"
+  }
+ ],
+ "ap:unfair_termination_compensation": [
+  {
+   "q": "Naomba kufahamu kiwango cha fidia kinacholipwa mfanyakazi aliyefukuzwa kwa kukosa sababu inayokubalika na pia kwa kutofuata hatua sahihi.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Mwajiri wangu alinifukuza kwa sababu ya ukabila, CMA ikinipa ushindi nitalipwa fidia ya miezi mingapi?",
+   "reg": "mtaani",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_credit_sale_timing": [
+  {
+   "q": "Naomba kufahamu ni lini wajibu wa kulipa VAT unapotokea pale ninapomuuzia mteja kwa mkopo.",
+   "reg": "formal",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Nimempa mteja invoice ya mauzo ya mkopo wa mwezi mmoja, VAT inaanza kudaiwa lini kwangu?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Nimemuuzia mfanyabiashara mashine ya kusaga kwa mkopo, serikali inaanza kudai VAT lini?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "VAT ya mauzo ya mkopo inadaiwa lni",
+   "reg": "typo",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Oya, nimetoa invoice mteja hajalipa bado, TRA wanataka VAT sasa hivi?",
+   "reg": "mtaani",
+   "ask": "D",
+   "split": "train"
+  }
+ ],
+ "ap:vat_education_services_exempt": [
+  {
+   "q": "Naomba kufahamu aina za taasisi za mafunzo zinazotoa huduma zisizotozwa VAT kwa mujibu wa sheria.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Tuna chuo kidogo cha ufundi wa magari Mbeya, ada za wanafunzi tunatoza VAT kiasi gani?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_exempt_education_materials": [
+  {
+   "q": "Naomba kufahamu ni bidhaa zipi za kielimu zinazouzwa bila VAT chini ya sheria ya VAT.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Duka langu la vitabu linauza kamusi na ramani za dunia, nazitozaje VAT kwenye risiti?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Nauza karatasi za mitihani ya mazoezi kwa walimu wa shule za vijijini, VAT yake ikoje?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "magazeti na vitabu vinatozwa vat kiasi gni",
+   "reg": "typo",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "VAT kwenye vitabu na ramani",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  }
+ ],
+ "ap:vat_exempt_unprocessed_agricultural_produce": [
+  {
+   "q": "Naomba kufahamu hali ya VAT kwa bidhaa za mifugo na mazao ya shambani yanayouzwa bila kusindikwa.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Nina shamba la kahawa na ng'ombe wa maziwa Kilimanjaro, natakiwa kutoza VAT ya asilimia ngapi kwenye mauzo hayo?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_exports_zero_rated": [
+  {
+   "q": "Naomba kufahamu kiwango cha VAT kinachotumika kwa bidhaa zinazosafirishwa kutoka Tanzania Bara kwenda nchi nyingine.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Natuma samani kwa mteja wa Burundi, VAT nitoze kiasi gani kwenye ankara?",
+   "reg": "mtaani",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_insurance_exempt_kinds": [
+  {
+   "q": "Naomba kufahamu ni aina zipi za bima zilizosamehewa VAT baada ya mabadiliko ya hivi karibuni ya Sheria ya Fedha.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Nimekata bima ya mazao ya shamba langu la pamba, premium yangu inatozwa VAT kiasi gani?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_late_registration_penalty": [
+  {
+   "q": "Naomba kufahamu adhabu inayomkabili mfanyabiashara anayezidisha kiwango cha mauzo bila kuomba usajili wa VAT kwa makusudi.",
+   "reg": "formal",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "Dogo nimepuuza kujisajili VAT licha ya mauzo kuvuka kiwango, wakinikamata nitakaa jela miezi mingapi?",
+   "reg": "mtaani",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_refund_deadline": [
+  {
+   "q": "Naomba kufahamu Kamishna ana kipindi gani cha kutoa uamuzi kwa maandishi baada ya kupokea ombi la kurejeshewa VAT.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "VAT ya ziada tangu mwaka juzi sijaidai, nina muda gani wa mwisho wa kudai?",
+   "reg": "mix",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_refund_when": [
+  {
+   "q": "Naomba kufahamu hali zinazomwezesha mlipakodi kurejeshewa fedha taslimu badala ya VAT iliyozidi kubebwa kwenda vipindi vijavyo.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Mauzo yangu yote ni ya kwenda nje ya nchi, VAT ya pembejeo inajilimbikiza, inabebwa mbele hadi vipindi vingapi?",
+   "reg": "business",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_registration_who_must": [
+  {
+   "q": "Naomba kufahamu ni makundi gani ya wataalamu yanayolazimika kusajiliwa VAT bila kuangalia kiasi cha mauzo yao.",
+   "reg": "formal",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "Mimi ni mkaguzi wa hesabu mwenye leseni nimeanza ofisi mwezi huu, naanza kujisajili VAT lini?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_residential_property_exempt": [
+  {
+   "q": "Naomba kufahamu kiwango cha juu cha thamani ya nyumba ambacho msanidi anaweza kuiuza bila kutoza VAT.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Nina viwanja vitupu vinne vijijini nauza, mauzo hayo yanatozwa VAT kiasi gani?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  }
+ ]
+}

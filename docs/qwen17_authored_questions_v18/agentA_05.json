@@ -1,0 +1,160 @@
+{
+ "ap:vat_withholding_formula_correct": [
+  {
+   "q": "Naomba kufahamu thamani inayotumika kama msingi wa kukokotoa VAT ya zuio, ikiwemo au bila VAT yenyewe.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "Nimeuza vifaa vya shilingi milioni kumi bila VAT kwa wizara, kiasi kinachozuiwa kinahesabiwaje?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_withholding_goods": [
+  {
+   "q": "Naomba kufahamu ni asilimia ngapi ya VAT inayobaki kwa muuzaji wa bidhaa pale mnunuzi ni wakala wa kuzuia.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Kampuni kubwa imeagiza mzigo kwangu, wao ndio wanaokata VAT kabla ya kunilipa au mimi ndiye natoa?",
+   "reg": "mtaani",
+   "ask": "W",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_withholding_mixed_supply": [
+  {
+   "q": "Naomba kufahamu uwiano unaotumika kugawa thamani ya mauzo yanayojumuisha bidhaa na huduma kwa ajili ya VAT ya zuio.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Nauza kompyuta na kuzifunga kwenye ofisi ya mteja kwa bei moja, VAT ya zuio inagawanywaje kati ya vifaa na kazi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "ap:vat_withholding_services": [
+  {
+   "q": "Naomba kufahamu kiasi cha VAT ya zuio kwa huduma na kiasi anachopokea muuzaji wa huduma kutoka kwenye VAT ya kawaida.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Nimempa wizara huduma ya ushauri wa IT, wao watazuia VAT kiasi gani kabla ya kunilipa?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:wcf_contribution_base": [
+  {
+   "q": "Naomba kufahamu kiwango cha asilimia kinachotumika kwa mchango wa Mfuko wa Fidia kwa wafanyakazi na kinatumika kwenye kipimo gani cha mapato.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Nina mshahara wa msingi na posho ya nyumba ya kudumu kila mwezi, mchango wa WCF wa mwajiri wangu unahesabiwa juu ya kipi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "ap:wcf_paid_to_fund_not_tra": [
+  {
+   "q": "Naomba kufahamu njia ambayo mwajiri hutumia kuwasilisha michango ya fidia ya wafanyakazi.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "Nimeambiwa nitumie mtandao kulipa michango ya fidia ya wafanyakazi, naulipaje na kwa taasisi ipi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "ap:wcf_threshold_no_minimum": [
+  {
+   "q": "Naomba kufahamu kama kuna idadi ya chini ya wafanyakazi inayomwajibisha mwajiri kuchangia Mfuko wa Fidia.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Mimi ni fundi cherehani nimemwajiri binti mmoja wa kunisaidia, WCF naanza kulipa baada ya kuongeza watu wangapi?",
+   "reg": "mtaani",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "ap:wht_deadline": [
+  {
+   "q": "Naomba kufahamu ni ndani ya siku ngapi baada ya mwezi kuisha ninapaswa kuwa nimepeleka TRA kodi niliyozuia kutoka kwa wasambazaji.",
+   "reg": "formal",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "Nimewakata wasambazaji wangu withholding tax mwezi uliopita, nailipa TRA kabla ya tarehe gani ya mwezi huu?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:working_hours_limits": [
+  {
+   "q": "Naomba kufahamu idadi ya juu ya saa ambazo mfanyakazi anaweza kufanya kazi kwa siku hata kwa makubaliano ya pande zote.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Bosi wangu wa kiwanda cha chai anataka nifanye kazi kila siku ya wiki, kisheria nina haki ya kufanya kazi siku ngapi kwa wiki?",
+   "reg": "rural",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "ap:wcf_new_employer_registration": [
+  {
+   "q": "Naomba kufahamu muda uliowekwa kwa mwajiri mpya kujiandikisha kwenye Mfuko wa Fidia baada ya kuajiri mtumishi wa kwanza.",
+   "reg": "formal",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Nimeajiri mhasibu wangu wa kwanza leo, nifanye nini ili nijisajili WCF kwa wakati?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nimeajiri kijana wa kwanza kwenye duka langu la mbolea, WCF nijiandikishe ndani ya siku ngapi?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "mwajiri mpya ajisajili WCF kwa fomu gani",
+   "reg": "typo",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "WCF kwa mwajiri mpya muda",
+   "reg": "fragment",
+   "ask": "D",
+   "split": "train"
+  }
+ ]
+}

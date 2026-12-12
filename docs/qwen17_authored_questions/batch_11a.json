@@ -1,0 +1,138 @@
+{
+ "_what": "Added 2026-12-12 for the founder-approved business-licence / council-levy batch (docs/answer_statements/business_licence_batch_2026_12_12.md, approved with the Mainland-only change; scripts/apply_business_licence_facts_2026_12_12.py). Per fact: 5 TRAIN and 2 VALID situations (founder fill plan item 5d). Written by the project in natural Tanzanian Swahili, no answer figure copied into a question, no 'Je,' yes/no and no negatively phrased question (the founder's polarity ruling), no Zanzibar mention (these facts are Mainland only). `split` marks the VALID situations; an entry without it is a train situation.",
+ "business_licence_who_needs": [
+  {"q": "Nimeanza kuuza vitumbua mbele ya nyumba yangu, sheria inasema nini kuhusu leseni ya biashara kwangu?", "reg": "everyday", "ask": "O", "split": "train"},
+  {"q": "Nani anatakiwa kuwa na leseni kabla ya kufanya biashara, na nani hatakiwi?", "reg": "formal", "ask": "O", "split": "train"},
+  {"q": "Mimi ni mkulima na ninauza mahindi yangu sokoni, naambiwa nikate leseni, ukweli ni upi?", "reg": "rural", "ask": "O", "split": "train"},
+  {"q": "Nimefungua duka la dawa za mifugo wiki hii, leseni nichukue sasa au naweza kusubiri?", "reg": "business", "ask": "O", "split": "train"},
+  {"q": "biashara gani hazihitaji leseni", "reg": "fragment", "ask": "O", "split": "train"},
+  {"q": "Nina bar yenye leseni ya pombe, sheria inasemaje kuhusu leseni nyingine ya biashara?", "reg": "business", "ask": "O", "split": "valid"},
+  {"q": "Kilimo cha mboga na kuuza mazao yangu shambani kunahitaji kibali gani cha biashara?", "reg": "formal", "ask": "O", "split": "valid"}
+ ],
+ "business_licence_one_per_place": [
+  {"q": "Nina maduka mawili, moja Kariakoo na lingine Mbagala, nichukue leseni ngapi?", "reg": "business", "ask": "O", "split": "train"},
+  {"q": "Nikifungua tawi la saluni yangu mtaa mwingine nifanyeje kuhusu leseni?", "reg": "everyday", "ask": "H", "split": "train"},
+  {"q": "Ninaomba kujua kama leseni inahusu eneo moja tu au maeneo yote ninapofanyia kazi.", "reg": "formal", "ask": "O", "split": "train"},
+  {"q": "nina vibanda viwili sokoni, leseni zinatolewa vipi kwa kila kibanda?", "reg": "everyday", "ask": "O", "split": "train"},
+  {"q": "Nahamia kuuza mchele kijiji jirani, leseni yangu ya sasa inahusu mahali gani?", "reg": "rural", "ask": "O", "split": "train"},
+  {"q": "Mimi ni mama lishe, nikipanua biashara hadi kituo cha daladala napaswa kufanya nini kuhusu leseni?", "reg": "business", "ask": "O", "split": "valid"},
+  {"q": "Biashara ya vifaa vya ujenzi katika mikoa miwili, ni utaratibu gani wa leseni?", "reg": "formal", "ask": "H", "split": "valid"}
+ ],
+ "business_licence_renewal_tax_clearance": [
+  {"q": "Naenda kuhuisha leseni yangu, nipeleke nyaraka gani za TRA?", "reg": "everyday", "ask": "H", "split": "train"},
+  {"q": "Ni nyaraka zipi za kodi zinahitajika wakati wa kuhuisha leseni?", "reg": "formal", "ask": "H", "split": "train"},
+  {"q": "Kuhuisha leseni kunahitaji cheti gani kutoka TRA?", "reg": "everyday", "ask": "O", "split": "train"},
+  {"q": "Sijawahi kulipa kodi ya mapato, nifanyeje ili nihuishe leseni yangu ya duka?", "reg": "rural", "ask": "O", "split": "train"},
+  {"q": "mwenye duka dogo anahitaji kuonyesha nini TRA ili leseni yake ihuishwe", "reg": "typo", "ask": "H", "split": "train"},
+  {"q": "Halmashauri imenikatalia kuhuisha leseni kwa kukosa cheti cha TRA, hiki cheti ni nini hasa?", "reg": "business", "ask": "O", "split": "valid"},
+  {"q": "Ushahidi gani wa kodi ya mapato unaombwa wakati wa uhuishaji wa leseni?", "reg": "formal", "ask": "H", "split": "valid"}
+ ],
+ "business_licence_late_penalty": [
+  {"q": "Leseni yangu iliisha mwezi uliopita sikuhuisha, nitatozwa adhabu gani?", "reg": "everyday", "ask": "P", "split": "train"},
+  {"q": "Ukichelewa kuchukua leseni baada ya kuanza biashara, kuna adhabu ya kiasi gani?", "reg": "formal", "ask": "P", "split": "train"},
+  {"q": "Nilichelewa kuhuisha leseni kwa miezi miwili, adhabu inaongezeka vipi kila mwezi?", "reg": "business", "ask": "P", "split": "train"},
+  {"q": "nilianza biashara bila kukata leseni, nani anaweza kunisamehe adhabu?", "reg": "rural", "ask": "P", "split": "train"},
+  {"q": "adhabu ya kuchelewa leseni", "reg": "fragment", "ask": "P", "split": "train"},
+  {"q": "Nimechelewa kuhuisha leseni kwa sababu ya ugonjwa, ni nani anaweza kupunguza adhabu na kwa msingi gani?", "reg": "formal", "ask": "P", "split": "valid"},
+  {"q": "Adhabu ya leseni iliyochelewa huongezeka vipi kadri siku zinavyopita?", "reg": "business", "ask": "P", "split": "valid"}
+ ],
+ "business_licence_penalty_trading_without": [
+  {"q": "Nikikamatwa nafanya biashara bila leseni ni faini ya kiasi gani?", "reg": "everyday", "ask": "P", "split": "train"},
+  {"q": "Ni adhabu gani ya kisheria kwa mtu anayeendesha biashara pasipo leseni?", "reg": "formal", "ask": "P", "split": "train"},
+  {"q": "Mimi nauza vifaa vya simu bila leseni, kifungo kinaweza kuwa cha muda gani?", "reg": "mtaani", "ask": "P", "split": "train"},
+  {"q": "Faini ya kukosa leseni kwa biashara ya halmashauri na ya kitaifa zinatofautiana vipi?", "reg": "business", "ask": "P", "split": "train"},
+  {"q": "nikikosa leseni askari wa halmashauri wakinikuta watanifanya nini", "reg": "rural", "ask": "P", "split": "train"},
+  {"q": "Kosa la kufanya biashara pasipo leseni lina kifungo cha muda gani kisheria?", "reg": "formal", "ask": "P", "split": "valid"},
+  {"q": "Duka langu halina leseni, hatari yake ni nini mbele ya sheria?", "reg": "everyday", "ask": "P", "split": "valid"}
+ ],
+ "business_licence_penalty_within_21_days": [
+  {"q": "Leseni yangu imeisha siku kumi zilizopita, nikikamatwa mahakamani faini ya juu ni kiasi gani?", "reg": "business", "ask": "P", "split": "train"},
+  {"q": "Faini nafuu kwa aliyechelewa kwa muda mfupi tu kuchukua leseni ni ya kiasi gani?", "reg": "everyday", "ask": "P", "split": "train"},
+  {"q": "Faini ya juu mahakamani kwa aliyechelewa kuhuisha leseni chini ya wiki tatu ni kiasi gani?", "reg": "formal", "ask": "P", "split": "train"},
+  {"q": "nimeanza biashara wiki mbili zilizopita sijakata leseni, faini ya juu ni ngapi", "reg": "everyday", "ask": "P", "split": "train"},
+  {"q": "Faini ya juu kwa mfanyabiashara wa kijijini aliyechelewa kidogo kuhuisha leseni ni kiasi gani?", "reg": "rural", "ask": "P", "split": "train"},
+  {"q": "Mahakama inaweza kutoza faini ya juu kiasi gani kwa biashara ya halmashauri iliyochelewa kuhuisha chini ya wiki tatu?", "reg": "formal", "ask": "P", "split": "valid"},
+  {"q": "Kuchelewa kuhuisha leseni kwa muda mfupi, faini ya juu ya biashara ya kitaifa ni kiasi gani?", "reg": "business", "ask": "P", "split": "valid"}
+ ],
+ "business_licence_group_a_brela_vs_council": [
+  {"q": "Leseni ya biashara napata wapi, BRELA au halmashauri?", "reg": "everyday", "ask": "W", "split": "train"},
+  {"q": "Nani hutoa leseni za biashara zenye hadhi ya kitaifa na kimataifa?", "reg": "formal", "ask": "W", "split": "train"},
+  {"q": "Nina kampuni ya kuagiza bidhaa nje ya nchi, leseni yangu ya biashara nitaipata wapi?", "reg": "business", "ask": "W", "split": "train"},
+  {"q": "mimi nauza nguo kwenye kibanda mtaani, leseni naipata kwa nani", "reg": "rural", "ask": "W", "split": "train"},
+  {"q": "kundi A la leseni ni lipi na nani anazitoa?", "reg": "fragment", "ask": "W", "split": "train"},
+  {"q": "Biashara ya duka la mtaani inapewa leseni na ofisi gani?", "reg": "formal", "ask": "W", "split": "valid"},
+  {"q": "Nimeambiwa nikachukue leseni BRELA kwa duka langu la mtaani, leseni ya duka la mtaani hutolewa na ofisi gani?", "reg": "business", "ask": "W", "split": "valid"}
+ ],
+ "business_licence_fee_paid_where": [
+  {"q": "Ada ya leseni ya biashara nailipa kwa nani?", "reg": "everyday", "ask": "W", "split": "train"},
+  {"q": "Malipo ya leseni ya biashara ndogo hufanywa kwa ofisi gani?", "reg": "formal", "ask": "W", "split": "train"},
+  {"q": "Mimi niko kijijini naendesha duka, ada ya leseni nampelekea nani?", "reg": "rural", "ask": "W", "split": "train"},
+  {"q": "Nilipie wapi ada ya leseni ya duka langu la Mwanza?", "reg": "business", "ask": "W", "split": "train"},
+  {"q": "ada ya leseni kijijini inalipwa wapi", "reg": "fragment", "ask": "W", "split": "train"},
+  {"q": "Ofisi ipi inapokea malipo ya leseni ya mgahawa wangu wa mjini?", "reg": "formal", "ask": "W", "split": "valid"},
+  {"q": "Duka langu liko kijiji cha mbali, ada ya leseni nipeleke halmashauri ya wilaya au kijijini?", "reg": "rural", "ask": "W", "split": "valid"}
+ ],
+ "business_licence_display_inspection": [
+  {"q": "Leseni ya biashara niiweke wapi dukani?", "reg": "everyday", "ask": "H", "split": "train"},
+  {"q": "Afisa wa halmashauri akija dukani kukagua anaweza kuniomba nini?", "reg": "business", "ask": "O", "split": "train"},
+  {"q": "Ni wajibu gani wa mwenye leseni kuhusu mahali pa kuweka leseni yake?", "reg": "formal", "ask": "O", "split": "train"},
+  {"q": "Mkaguzi wa halmashauri akifika, anaruhusiwa kufanya nini kwenye eneo langu la biashara?", "reg": "rural", "ask": "O", "split": "train"},
+  {"q": "leseni ibandikwe wapi", "reg": "fragment", "ask": "H", "split": "train"},
+  {"q": "Maafisa wa leseni wanaruhusiwa kufanya nini wanapotembelea biashara yangu?", "reg": "formal", "ask": "O", "split": "valid"},
+  {"q": "Leseni ya saluni yangu nimeiweka kabatini, ni sawa au inatakiwa kuwa mahali maalum?", "reg": "everyday", "ask": "O", "split": "valid"}
+ ],
+ "business_licence_eligibility_age_other_permits": [
+  {"q": "Mwanangu ana miaka 17 anataka kufungua duka, sheria inasemaje kuhusu umri wa kupewa leseni?", "reg": "everyday", "ask": "O", "split": "train"},
+  {"q": "Umri gani wa chini wa kupewa leseni ya biashara?", "reg": "formal", "ask": "T", "split": "train"},
+  {"q": "Biashara yangu ni ya kuuza dawa, kibali cha dawa kinahusianaje na leseni ya biashara?", "reg": "business", "ask": "O", "split": "train"},
+  {"q": "Nataka kufungua mgahawa lakini sina kibali cha afya bado, halmashauri itafanya nini kuhusu ombi langu la leseni?", "reg": "everyday", "ask": "O", "split": "train"},
+  {"q": "masharti ya mwombaji wa leseni ya biashara kuhusu umri", "reg": "fragment", "ask": "T", "split": "train"},
+  {"q": "Mwanafunzi wa miaka 16 anayeuza vitafunwa, umri gani unatakiwa ili apewe leseni yake mwenyewe?", "reg": "rural", "ask": "O", "split": "valid"},
+  {"q": "Ni hali zipi mamlaka ya leseni inakataa kutoa leseni ya biashara?", "reg": "formal", "ask": "O", "split": "valid"}
+ ],
+ "council_service_levy_rate_current": [
+  {"q": "Service levy ya halmashauri ni asilimia ngapi?", "reg": "business", "ask": "R", "split": "train"},
+  {"q": "Halmashauri inatoza kodi ya huduma kwa kiwango gani kutokana na mauzo?", "reg": "formal", "ask": "R", "split": "train"},
+  {"q": "Naambiwa nilipe service levy, ni kiasi gani cha mauzo yangu?", "reg": "everyday", "ask": "R", "split": "train"},
+  {"q": "Kiwango cha service levy kwa biashara ya Mwanza ni kipi sasa?", "reg": "everyday", "ask": "R", "split": "train"},
+  {"q": "levy ya halmashauri ni % ngapi", "reg": "typo", "ask": "R", "split": "train"},
+  {"q": "Service levy huhesabiwa kwa mauzo yenye VAT au bila VAT, na kiwango chake ni kipi?", "reg": "formal", "ask": "R", "split": "valid"},
+  {"q": "Mama lishe kama mimi nalipa levy ya halmashauri kiwango gani kwa mauzo yangu?", "reg": "everyday", "ask": "R", "split": "valid"}
+ ],
+ "council_service_levy_who_pays_threshold": [
+  {"q": "Nani anatakiwa kulipa service levy ya halmashauri?", "reg": "formal", "ask": "W", "split": "train"},
+  {"q": "Mauzo yangu ya mwaka ni milioni tatu, service levy inanihusu vipi?", "reg": "everyday", "ask": "T", "split": "train"},
+  {"q": "Tawi la kampuni yangu liko Arusha, levy ya halmashauri hulipwa Dar au Arusha?", "reg": "business", "ask": "W", "split": "train"},
+  {"q": "mauzo ya mwaka kiasi gani ndipo mfanyabiashara mwenye leseni aanze kulipa levy ya halmashauri", "reg": "everyday", "ask": "T", "split": "train"},
+  {"q": "Mimi nina leseni ya biashara ya kibanda, nitalipa levy ya halmashauri kuanzia mauzo ya kiasi gani?", "reg": "rural", "ask": "T", "split": "train"},
+  {"q": "Kampuni ya mtu mmoja yenye matawi mawili wilayani, kila tawi linalipa levy kwa halmashauri gani?", "reg": "formal", "ask": "W", "split": "valid"},
+  {"q": "Nimeambiwa mauzo yangu yamevuka kiwango cha kuanza kulipa levy ya halmashauri, kiwango hicho ni kipi?", "reg": "everyday", "ask": "T", "split": "valid"}
+ ],
+ "council_service_levy_non_corporate_schedule_conflict_current": [
+  {"q": "Mimi nina duka la kawaida lisilo la kampuni, halmashauri inaweza kunidai service levy kwa msingi gani?", "reg": "everyday", "ask": "O", "split": "train"},
+  {"q": "Sheria za levy ya halmashauri zinasemaje kuhusu wafanyabiashara ambao hawajasajili kampuni?", "reg": "formal", "ask": "O", "split": "train"},
+  {"q": "halmashauri inanidai levy ila nasikia wasio kampuni hawatozwi, naamini nani?", "reg": "rural", "ask": "O", "split": "train"},
+  {"q": "Kuna mgongano wowote kati ya kifungu na jedwali kuhusu nani alipe service levy?", "reg": "formal", "ask": "O", "split": "train"},
+  {"q": "mfanyabiashara binafsi anatakiwa kufanya nini akidaiwa levy na halmashauri", "reg": "business", "ask": "H", "split": "train"},
+  {"q": "Duka langu limesajiliwa kwa jina langu binafsi, nikidaiwa levy nijibu nini kwa afisa wa halmashauri?", "reg": "everyday", "ask": "H", "split": "valid"},
+  {"q": "Sheria inasema nini hasa kuhusu mtu binafsi mwenye leseni kulipa service levy?", "reg": "formal", "ask": "O", "split": "valid"}
+ ],
+ "council_service_levy_in_lieu_of_produce_cess": [
+  {"q": "Nina kampuni ya kusindika mahindi, nalipa service levy, cess ya mazao inanihusu vipi?", "reg": "business", "ask": "O", "split": "train"},
+  {"q": "Kampuni ya usindikaji inayolipa levy ya halmashauri inatozwa cess ya mazao kwa namna gani?", "reg": "formal", "ask": "O", "split": "train"},
+  {"q": "service levy inachukua nafasi ya cess gani?", "reg": "fragment", "ask": "O", "split": "train"},
+  {"q": "Nimelipa service levy halmashauri, afisa wa kilimo anadai cess ya mazao, sheria inasema nini?", "reg": "rural", "ask": "H", "split": "train"},
+  {"q": "Cess ya viwanda na service levy zinahusiana vipi?", "reg": "everyday", "ask": "O", "split": "train"},
+  {"q": "Kampuni yangu ya kununua korosho inalipa service levy, cess ya mazao inanihusu kwa kiasi gani?", "reg": "business", "ask": "O", "split": "valid"},
+  {"q": "Ni ushuru upi wa halmashauri unaobadilishwa na service levy kwa kampuni?", "reg": "formal", "ask": "O", "split": "valid"}
+ ],
+ "council_hotel_levy_rate_current": [
+  {"q": "Hotel levy kwenye guest house yangu ni asilimia ngapi ya malipo ya mgeni?", "reg": "business", "ask": "R", "split": "train"},
+  {"q": "Nina nyumba ya wageni Morogoro, halmashauri inadai hotel levy ya kiasi gani?", "reg": "everyday", "ask": "R", "split": "train"},
+  {"q": "Kiwango cha hotel levy kwa wamiliki wa hoteli ni kipi?", "reg": "formal", "ask": "R", "split": "train"},
+  {"q": "mgeni akilipa chumba levy ya hoteli inakuwa sehemu ngapi ya hiyo bei", "reg": "rural", "ask": "R", "split": "train"},
+  {"q": "hotel levy ni asilimia ngapi?", "reg": "fragment", "ask": "R", "split": "train"},
+  {"q": "Mmiliki wa lodge Tanzania Bara anatakiwa kukusanya hotel levy kwa kiwango gani kutoka kwa wageni?", "reg": "formal", "ask": "R", "split": "valid"},
+  {"q": "Naendesha guest house ndogo, kwa kila mgeni namtoza hotel levy kiasi gani cha bei ya chumba?", "reg": "everyday", "ask": "R", "split": "valid"}
+ ]
+}

@@ -312,15 +312,36 @@ def approval_state(batch, key, stmt, today=None):
 def approved_keys(batches=None):
     """The keys with a CURRENT approval across batches: the number the hard gate counts (N/224)."""
     out = set()
-    for b, items in (batches or {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04, "05": BATCH_05, "06": BATCH_06, "07": BATCH_07, "08": BATCH_08, "09": BATCH_09, "10": BATCH_10}).items():
+    for b, items in (batches or {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04, "05": BATCH_05, "06": BATCH_06, "07": BATCH_07, "08": BATCH_08, "09": BATCH_09, "10": BATCH_10, "11": BATCH_11}).items():
         for k, it in items.items():
             if approval_state(b, k, parts(it)[0]) == "APPROVED":
                 out.add(k)
     return out
 
 
+BATCH_11 = {
+    'business_licence_who_needs': ('Kila anayefanya biashara Tanzania anahitaji leseni halali ya biashara hiyo, na leseni ni ya mahali palipotajwa kwenye leseni. Hawahitaji leseni hii: kilimo na ufugaji (pamoja na kuuza mazao ya shamba au mifugo yako mwenyewe), biashara ya pombe yenye leseni ya pombe, biashara ya madini yenye leseni ya madini, na biashara isiyo na ada ya leseni kwenye Jedwali la Sheria.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Business Licensing Act Cap.101 R.E.2023 (data/source_documents/brela/business_licensing_act_cap101_re2023.pdf, edition asserted in MANIFEST.json) s.3(1)(a)-(f),'),
+    'business_licence_one_per_place': ('Kila mahali pa biashara panahitaji leseni yake; ukiwa na biashara mahali pa pili, unahitaji leseni nyingine au leseni ndogo (subsidiary licence) kwa mahali hapo.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Business Licensing Act Cap.101 R.E.2023 (data/source_documents/brela/business_licensing_act_cap101_re2023.pdf, edition asserted in MANIFEST.json) s.4(2)'),
+    'business_licence_renewal_tax_clearance': ('Unapohuisha leseni ya biashara, unaambatanisha cheti cha tax clearance kutoka TRA na ushahidi wa kulipa kodi ya mapato (au maelezo ya msamaha).', 'founder-approved 2026-12-12 with the Mainland-only change; source: Business Licensing Act Cap.101 R.E.2023 (data/source_documents/brela/business_licensing_act_cap101_re2023.pdf, edition asserted in MANIFEST.json) s.13(3)'),
+    'business_licence_late_penalty': ('Ukichelewa kuchukua au kuhuisha leseni kwa zaidi ya siku 21 tangu leseni iliyopita kuisha (au tangu ulipoanza biashara), unalipa ada pamoja na adhabu ya asilimia 25 ya ada isiyolipwa; adhabu huongezeka kwa asilimia 2 kwa kila kipindi cha siku 30, au sehemu yake, kinachofuata. Mamlaka ya leseni inaweza kupunguza au kuondoa adhabu hiyo ikiona ni haki.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Business Licensing Act Cap.101 R.E.2023 (data/source_documents/brela/business_licensing_act_cap101_re2023.pdf, edition asserted in MANIFEST.json) s.11(1)-(3)'),
+    'business_licence_penalty_trading_without': ('Kufanya biashara bila leseni halali ni kosa: faini ya TZS 50,000 hadi 300,000 kwa biashara inayopewa leseni na halmashauri, au TZS 100,000 hadi 500,000 kwa biashara ya kitaifa au kimataifa; au kifungo hadi miaka 2, au vyote viwili.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Business Licensing Act Cap.101 R.E.2023 (data/source_documents/brela/business_licensing_act_cap101_re2023.pdf, edition asserted in MANIFEST.json) s.22(1)(a) and'),
+    'business_licence_penalty_within_21_days': ('Mahakamani, ukithibitisha kuwa kosa lilitokea ndani ya siku 21 tangu leseni ilipoisha (au tangu ulipoanza biashara), faini ya juu ni TZS 10,000 kwa biashara ya halmashauri na TZS 50,000 kwa biashara ya kitaifa au kimataifa.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Business Licensing Act Cap.101 R.E.2023 (data/source_documents/brela/business_licensing_act_cap101_re2023.pdf, edition asserted in MANIFEST.json) s.22(2)'),
+    'business_licence_group_a_brela_vs_council': ('Leseni za biashara za kitaifa na kimataifa (kundi A) hutolewa na BRELA; leseni za biashara nyingine hutolewa na halmashauri ya eneo la biashara.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Business Licensing Act Cap.101 R.E.2023 (data/source_documents/brela/business_licensing_act_cap101_re2023.pdf, edition asserted in MANIFEST.json) s.6, s.9 and t'),
+    'business_licence_fee_paid_where': ('Ada ya leseni ya biashara ya halmashauri hulipwa kwa halmashauri ya eneo ilipo biashara; biashara iliyo kijijini hulipa ada hiyo kwa Baraza la Kijiji.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Business Licensing Act Cap.101 R.E.2023 (data/source_documents/brela/business_licensing_act_cap101_re2023.pdf, edition asserted in MANIFEST.json) s.6(3), s.8(4)'),
+    'business_licence_display_inspection': ('Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara; afisa wa mamlaka ya leseni anaweza kuingia na kukuomba uionyeshe.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Business Licensing Act Cap.101 R.E.2023 (data/source_documents/brela/business_licensing_act_cap101_re2023.pdf, edition asserted in MANIFEST.json) s.18(1), s.19('),
+    'business_licence_eligibility_age_other_permits': ('Mamlaka ya leseni haitoi leseni ya biashara kwa mtu aliye chini ya miaka 18, wala kwa biashara inayohitaji leseni au kibali kingine kwa sheria nyingine hadi aonyeshe kuwa anacho.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Business Licensing Act Cap.101 R.E.2023 (data/source_documents/brela/business_licensing_act_cap101_re2023.pdf, edition asserted in MANIFEST.json) s.14(a), (b)'),
+    'council_service_levy_rate_current': ('Ushuru wa huduma wa halmashauri (Tanzania Bara) ni asilimia 0.25 ya mauzo (turnover), bila VAT na ushuru wa bidhaa (Sheria ya Fedha za Serikali za Mitaa, ilivyorekebishwa na Sheria ya Fedha 2025).', 'founder-approved 2026-12-12 with the Mainland-only change; source: Local Government Finances Act Cap.290 R.E.2023 (data/source_documents/general/local_government_finance_act_cap290_re2023_tra.pdf, sha256 51fe55f6b349..., editio'),
+    'council_service_levy_who_pays_threshold': ('Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000; tawi la kampuni hulipa kwa halmashauri ambako tawi lipo.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Local Government Finances Act Cap.290 R.E.2023 (data/source_documents/general/local_government_finance_act_cap290_re2023_tra.pdf, sha256 51fe55f6b349..., editio'),
+    'council_service_levy_non_corporate_schedule_conflict_current': ('Jedwali la Sheria ya Fedha za Serikali za Mitaa bado linaorodhesha wasio-corporate (non-corporate entities) kama wasiotozwa ushuru wa huduma, ingawa kifungu cha msingi kinamtaja pia mtu mwenye leseni ya biashara na mauzo yanayozidi TZS 4,000,000; sheria inagongana. Uliza halmashauri yako na omba jibu kwa maandishi.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Local Government Finances Act Cap.290 R.E.2023 (data/source_documents/general/local_government_finance_act_cap290_re2023_tra.pdf, sha256 51fe55f6b349..., editio'),
+    'council_service_levy_in_lieu_of_produce_cess': ('Kampuni inayolipa ushuru wa huduma haitozwi ushuru wa mazao (produce cess); ushuru wa huduma unalipwa badala ya ushuru wa viwanda (industrial cess).', 'founder-approved 2026-12-12 with the Mainland-only change; source: Local Government Finances Act Cap.290 R.E.2023 (data/source_documents/general/local_government_finance_act_cap290_re2023_tra.pdf, sha256 51fe55f6b349..., editio'),
+    'council_hotel_levy_rate_current': ('Ushuru wa hoteli (hotel levy) wa Tanzania Bara ni asilimia 2 ya malipo ya nyumba ya wageni anayolipa mgeni.', 'founder-approved 2026-12-12 with the Mainland-only change; source: Local Government Finances Act Cap.290 R.E.2023 (data/source_documents/general/local_government_finance_act_cap290_re2023_tra.pdf, sha256 51fe55f6b349..., editio'),
+}
+
 # Founder waiver (2026-12-08) of the figure-first check for a YES/NO question whose answer leads with the verdict ("Si kila biashara.") and states the figure after the group split.
-FIGURE_FIRST_WAIVER = {"efd_not_every_business"}
+FIGURE_FIRST_WAIVER = {"efd_not_every_business", "council_service_levy_who_pays_threshold", "council_service_levy_non_corporate_schedule_conflict_current"}
+# Founder approval of the business-licence batch (2026-12-12) of texts a mechanical check flags: the figure of 12 and 13 sits after the who/what it limits (a law-conflict hedge and a who-pays sentence), statement 1 is 370 characters (a two-sentence scope-and-exemptions answer),
+# and statement 6 uses the verb "ukithibitisha" (you PROVE, in court), which the authority-line pattern reads as "thibitisha na TRA". Each is waived by KEY and by the flag it carries, nothing broader.
+STYLE_WAIVER = {"business_licence_who_needs": {"long"}, "business_licence_penalty_within_21_days": {"authority line"}}
 
 
 def checks(key, stmt, extra=()):
@@ -345,7 +366,7 @@ def checks(key, stmt, extra=()):
     m = _NUM.search(stmt)
     if m and m.start() > 110 and key not in FIGURE_FIRST_WAIVER:
         flags.append("figure not near the front")
-    return flags
+    return [f for f in flags if not any(f.startswith(w) for w in STYLE_WAIVER.get(key, ()))]
 
 
 def render(batch, items):
@@ -381,7 +402,7 @@ def render(batch, items):
 
 if __name__ == "__main__":
     b = sys.argv[1] if len(sys.argv) > 1 else "01"
-    items = {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04, "05": BATCH_05, "06": BATCH_06, "07": BATCH_07, "08": BATCH_08, "09": BATCH_09, "10": BATCH_10}[b]
+    items = {"01": BATCH_01, "02": BATCH_02, "03": BATCH_03, "04": BATCH_04, "05": BATCH_05, "06": BATCH_06, "07": BATCH_07, "08": BATCH_08, "09": BATCH_09, "10": BATCH_10, "11": BATCH_11}[b]
     missing = [k for k in items if k not in ROW]
     assert not missing, missing
     bad = render(b, items)

@@ -1,0 +1,1954 @@
+[
+ {
+  "rule": "CV08",
+  "split": "valid",
+  "history": [],
+  "q": "😊🙏",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": true,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV08",
+  "split": "valid",
+  "history": [],
+  "q": "usiku mwema Chike",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": true,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV08",
+  "split": "valid",
+  "history": [],
+  "q": "mchana mwema",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": true,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV08",
+  "split": "valid",
+  "history": [],
+  "q": "nimeelewa, ahsante",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": true,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV08",
+  "split": "valid",
+  "history": [],
+  "q": "bye bye",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": true,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV09",
+  "split": "valid",
+  "history": [],
+  "q": "wcf mambo",
+  "frame": {
+   "topic": "wcf",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "medium",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV09",
+  "split": "valid",
+  "history": [],
+  "q": "kiinua mgongo",
+  "frame": {
+   "topic": "employment_terms",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "medium",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV09",
+  "split": "valid",
+  "history": [],
+  "q": "namba ya TIN",
+  "frame": {
+   "topic": "tax_administration",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "medium",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV09",
+  "split": "valid",
+  "history": [],
+  "q": "lesni",
+  "frame": {
+   "topic": "business_licence_levies",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "medium",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV09",
+  "split": "valid",
+  "history": [],
+  "q": "trademark ya duka",
+  "frame": {
+   "topic": "trademarks_ip",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "medium",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV09",
+  "split": "valid",
+  "history": [],
+  "q": "sdl ile",
+  "frame": {
+   "topic": "sdl",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "medium",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV09",
+  "split": "valid",
+  "history": [],
+  "q": "kima cha mshahara",
+  "frame": {
+   "topic": "minimum_wage",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "medium",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV09",
+  "split": "valid",
+  "history": [],
+  "q": "kampuni kusajili",
+  "frame": {
+   "topic": "company_registration",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "medium",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV09",
+  "split": "valid",
+  "history": [],
+  "q": "efd mashine",
+  "frame": {
+   "topic": "efd",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "medium",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV09",
+  "split": "valid",
+  "history": [],
+  "q": "payee",
+  "frame": {
+   "topic": "paye",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "medium",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV10",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "na PAYE je?"
+   ],
+   [
+    "assistant",
+    "Ungependa kujua nini kuhusu PAYE?\n1) Viwango vya PAYE (bendi)\n2) Tarehe ya mwisho ya kulipa\n3) Adhabu ya kuchelewa\nJibu kwa namba (1, 2 au 3)."
+   ]
+  ],
+  "q": "namba 2 tafadhali",
+  "frame": {
+   "topic": "paye",
+   "task": "deadline",
+   "ask_type": "deadline_when",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "2"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV10",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "vipi kuhusu NSSF?"
+   ],
+   [
+    "assistant",
+    "Ungependa kujua nini kuhusu NSSF?\n1) Kiwango cha mchango\n2) Tarehe ya mwisho ya kulipa\n3) Adhabu ya kuchelewa kulipa\nJibu kwa namba (1, 2 au 3)."
+   ]
+  ],
+  "q": "nipe nambari 1",
+  "frame": {
+   "topic": "nssf",
+   "task": "rate",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "1"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV10",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "na SDL je?"
+   ],
+   [
+    "assistant",
+    "Ungependa kujua nini kuhusu SDL?\n1) Kiwango cha SDL\n2) Nani anahusika (idadi ya wafanyakazi)\n3) Nani analipa (mwajiri au mfanyakazi)\nJibu kwa namba (1, 2 au 3)."
+   ]
+  ],
+  "q": "Chaguo 3",
+  "frame": {
+   "topic": "sdl",
+   "task": "other",
+   "ask_type": "who_pays",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "3"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV10",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "PAYE?"
+   ],
+   [
+    "assistant",
+    "Ungependa kujua nini kuhusu PAYE?\n1) Viwango vya PAYE (bendi)\n2) Tarehe ya mwisho ya kulipa\n3) Adhabu ya kuchelewa\nJibu kwa namba (1, 2 au 3)."
+   ]
+  ],
+  "q": "3.",
+  "frame": {
+   "topic": "paye",
+   "task": "penalty",
+   "ask_type": "penalty",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "3"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV10",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "je, NSSF?"
+   ],
+   [
+    "assistant",
+    "Ungependa kujua nini kuhusu NSSF?\n1) Kiwango cha mchango\n2) Tarehe ya mwisho ya kulipa\n3) Adhabu ya kuchelewa kulipa\nJibu kwa namba (1, 2 au 3)."
+   ]
+  ],
+  "q": "ya 2 tafadhali",
+  "frame": {
+   "topic": "nssf",
+   "task": "deadline",
+   "ask_type": "deadline_when",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "2"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV10",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "na vipi SDL?"
+   ],
+   [
+    "assistant",
+    "Ungependa kujua nini kuhusu SDL?\n1) Kiwango cha SDL\n2) Nani anahusika (idadi ya wafanyakazi)\n3) Nani analipa (mwajiri au mfanyakazi)\nJibu kwa namba (1, 2 au 3)."
+   ]
+  ],
+  "q": "nipe 1",
+  "frame": {
+   "topic": "sdl",
+   "task": "rate",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "1"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV10",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "na PAYE je?"
+   ],
+   [
+    "assistant",
+    "Ungependa kujua nini kuhusu PAYE?\n1) Viwango vya PAYE (bendi)\n2) Tarehe ya mwisho ya kulipa\n3) Adhabu ya kuchelewa\nJibu kwa namba (1, 2 au 3)."
+   ]
+  ],
+  "q": "mimi 1 hapo 😊",
+  "frame": {
+   "topic": "paye",
+   "task": "rate",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "1"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV10",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "vipi kuhusu NSSF?"
+   ],
+   [
+    "assistant",
+    "Ungependa kujua nini kuhusu NSSF?\n1) Kiwango cha mchango\n2) Tarehe ya mwisho ya kulipa\n3) Adhabu ya kuchelewa kulipa\nJibu kwa namba (1, 2 au 3)."
+   ]
+  ],
+  "q": "poa 3",
+  "frame": {
+   "topic": "nssf",
+   "task": "penalty",
+   "ask_type": "penalty",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "3"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV10",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "na SDL je?"
+   ],
+   [
+    "assistant",
+    "Ungependa kujua nini kuhusu SDL?\n1) Kiwango cha SDL\n2) Nani anahusika (idadi ya wafanyakazi)\n3) Nani analipa (mwajiri au mfanyakazi)\nJibu kwa namba (1, 2 au 3)."
+   ]
+  ],
+  "q": "no. 1",
+  "frame": {
+   "topic": "sdl",
+   "task": "rate",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "1"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV10",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "PAYE?"
+   ],
+   [
+    "assistant",
+    "Ungependa kujua nini kuhusu PAYE?\n1) Viwango vya PAYE (bendi)\n2) Tarehe ya mwisho ya kulipa\n3) Adhabu ya kuchelewa\nJibu kwa namba (1, 2 au 3)."
+   ]
+  ],
+  "q": "sawa 2",
+  "frame": {
+   "topic": "paye",
+   "task": "deadline",
+   "ask_type": "deadline_when",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "2"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV11",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "PAYE?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ],
+   [
+    "user",
+    "NSSF?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ]
+  ],
+  "q": "sielewi hata mnachoniuliza",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "low",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV11",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "EFD?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ],
+   [
+    "user",
+    "TIN?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ]
+  ],
+  "q": "hapana siyo hayo",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "low",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV11",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "VAT?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ],
+   [
+    "user",
+    "OSHA?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ]
+  ],
+  "q": "sijui niulize nini sasa",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "low",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV11",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "SDL?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ],
+   [
+    "user",
+    "VAT?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ]
+  ],
+  "q": "mmh sijui",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "low",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV11",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "TIN?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ],
+   [
+    "user",
+    "PAYE?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ]
+  ],
+  "q": "yote hayo si swali langu",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "low",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV11",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "WCF?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ],
+   [
+    "user",
+    "EFD?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ]
+  ],
+  "q": "hamna hapo",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "low",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV11",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "OSHA?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ],
+   [
+    "user",
+    "SDL?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ]
+  ],
+  "q": "bado hamjanielewa mimi",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "low",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV11",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "NSSF?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ],
+   [
+    "user",
+    "TIN?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ]
+  ],
+  "q": "nilitaka kitu kingine kabisa",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "low",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV11",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "PAYE?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ],
+   [
+    "user",
+    "EFD?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ]
+  ],
+  "q": "nimechanganyikiwa kidogo",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "low",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV11",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "VAT?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ],
+   [
+    "user",
+    "WCF?"
+   ],
+   [
+    "assistant",
+    "Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi."
+   ]
+  ],
+  "q": "hapana wacha tu",
+  "frame": {
+   "topic": "other",
+   "task": "other",
+   "ask_type": "other",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "low",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT01",
+  "split": "valid",
+  "history": [],
+  "q": "Nina wafanyakazi 12 na jumla ya mishahara yao ni 9,600,000, SDL ni kiasi gani?",
+  "frame": {
+   "topic": "sdl",
+   "task": "compute",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": 12,
+    "salary_one_employee": null,
+    "payroll_total": 9600000,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "12",
+    "9,600,000"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT01",
+  "split": "valid",
+  "history": [],
+  "q": "Msimamizi wangu analipwa 1.8m kwa mwezi, PAYE inakatwa shilingi ngapi?",
+  "frame": {
+   "topic": "paye",
+   "task": "compute",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": 1800000,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "1.8m"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT01",
+  "split": "valid",
+  "history": [],
+  "q": "Mfanyakazi wangu anapokea elfu 400, NSSF yake ni ngapi?",
+  "frame": {
+   "topic": "nssf",
+   "task": "compute",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": 400000,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "elfu 400"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT01",
+  "split": "valid",
+  "history": [],
+  "q": "Jumla ya mishahara ya kiwanda changu ni 12m kwa mwezi, WCF nalipa ngapi?",
+  "frame": {
+   "topic": "wcf",
+   "task": "compute",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": 12000000,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "12m"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT01",
+  "split": "valid",
+  "history": [],
+  "q": "Tuna staff 25, payroll ya mwezi ni TZS 15,000,000, SDL ni ngapi?",
+  "frame": {
+   "topic": "sdl",
+   "task": "compute",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": 25,
+    "salary_one_employee": null,
+    "payroll_total": 15000000,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "25",
+    "TZS 15,000,000"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT01",
+  "split": "valid",
+  "history": [],
+  "q": "Mshahara wa fundi ni laki 9 na nusu, PAYE yake ni ngapi?",
+  "frame": {
+   "topic": "paye",
+   "task": "compute",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": 950000,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "laki 9 na nusu"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT01",
+  "split": "valid",
+  "history": [],
+  "q": "mishahara yote ya mwezi ni 3,200,000, WCF ni shilingi ngapi?",
+  "frame": {
+   "topic": "wcf",
+   "task": "compute",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": 3200000,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "3,200,000"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT01",
+  "split": "valid",
+  "history": [],
+  "q": "Jumla ya mishahara ya wafanyakazi wangu ni milioni 5 kwa mwezi, NSSF ni kiasi gani?",
+  "frame": {
+   "topic": "nssf",
+   "task": "compute",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": 5000000,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "milioni 5"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT01",
+  "split": "valid",
+  "history": [],
+  "q": "Napangisha ofisi, pango ni 2,500,000 kwa mwezi, zuio la kodi ni ngapi?",
+  "frame": {
+   "topic": "withholding_tax",
+   "task": "compute",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": 2500000
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "2,500,000"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT01",
+  "split": "valid",
+  "history": [],
+  "q": "Mauzo yangu ya mwaka ni milioni 40, kodi ya makadirio ni ngapi?",
+  "frame": {
+   "topic": "income_tax",
+   "task": "compute",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": 40000000
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "milioni 40"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT04",
+  "split": "valid",
+  "history": [],
+  "q": "TIN naiomba wapi?",
+  "frame": {
+   "topic": "tax_administration",
+   "task": "procedure",
+   "ask_type": "how_process",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT04",
+  "split": "valid",
+  "history": [],
+  "q": "VAT ni asilimia ngapi Tanzania?",
+  "frame": {
+   "topic": "vat",
+   "task": "rate",
+   "ask_type": "rate_amount",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT04",
+  "split": "valid",
+  "history": [],
+  "q": "NSSF inalipwa tarehe ngapi?",
+  "frame": {
+   "topic": "nssf",
+   "task": "deadline",
+   "ask_type": "deadline_when",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT04",
+  "split": "valid",
+  "history": [],
+  "q": "adhabu ya kuchelewa kulipa WCF ni ipi?",
+  "frame": {
+   "topic": "wcf",
+   "task": "penalty",
+   "ask_type": "penalty",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "RT04",
+  "split": "valid",
+  "history": [],
+  "q": "SDL inalipwa na mwajiri au mfanyakazi?",
+  "frame": {
+   "topic": "sdl",
+   "task": "other",
+   "ask_type": "who_pays",
+   "slots": {
+    "employee_count": null,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ }
+]

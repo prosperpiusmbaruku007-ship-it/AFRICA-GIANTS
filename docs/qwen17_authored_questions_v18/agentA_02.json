@@ -1,0 +1,300 @@
+{
+ "ap:gn487a_nature": [
+  {
+   "q": "Amri ya marufuku ya biashara kwa wageni imeorodhesha idadi ya shughuli ngapi zilizokatazwa?",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Sisi wa kijijini tunauza mchele kwa jirani mgeni, kuna karatasi ya serikali inayotaja biashara anazozuiliwa, inaitwaje?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "ap:gn487a_penalty_noncitizen": [
+  {
+   "q": "Naomba kufahamu kikomo cha juu cha adhabu ya pesa anachoweza kupewa mgeni aliyekiuka Amri hii.",
+   "reg": "formal",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "Mgeni mwenzangu wa duka la simu akikamatwa, visa yake inaathirikaje mbali na adhabu nyingine?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "ap:gn487a_transitional_provision": [
+  {
+   "q": "Naomba kufahamu hatima ya leseni mpya za biashara zilizokatazwa kwa wasio raia baada ya Amri kuanza kutumika.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Jamaa yangu mgeni ana leseni bado miezi sita, ikishaisha atafanya nini ili aendelee kuuza?",
+   "reg": "mtaani",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "ap:gn605a_effective_date": [
+  {
+   "q": "Naomba kuthibitishiwa tarehe ambayo viwango vipya vya mshahara wa chini kwenye makampuni binafsi vilianza kufanya kazi.",
+   "reg": "formal",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Nalipa wafanyakazi wa duka kwa viwango vya zamani, malipo mapya ya serikali yalianza kuhesabiwa tangu siku gani?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Serikali imeongeza mshahara mdogo wa vibarua, nyongeza hiyo ilianza mwezi gani?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "mshahra mpya wa chini ulianz lini?",
+   "reg": "typo",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "mshahara mpya GN 605A tarehe",
+   "reg": "fragment",
+   "ask": "D",
+   "split": "train"
+  }
+ ],
+ "ap:gn605a_increment_range": [
+  {
+   "q": "Naomba kufahamu tofauti kati ya sekta iliyopata nyongeza ndogo zaidi na ile iliyopata kubwa zaidi chini ya amri mpya ya mshahara.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Mshahara wa mfanyakazi wa mgodini umeongezeka kuliko wa dukani, nyongeza za sekta zote zinaanzia kiasi gani na kuishia wapi?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:gn605a_issuer": [
+  {
+   "q": "Naomba kujua ni mamlaka gani ilitoa amri ya mshahara wa chini iliyoanza mwaka huu na chini ya sheria ipi.",
+   "reg": "formal",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "Oya, hii GN 605A ilitoka kwa nani hasa, ni waziri gani aliisaini?",
+   "reg": "mtaani",
+   "ask": "W",
+   "split": "valid"
+  }
+ ],
+ "ap:individual_income_tax_return": [
+  {
+   "q": "Naomba kufahamu ni kipindi gani mtu binafsi anapaswa kuwasilisha tamko la kodi ya mapato baada ya mwaka wa kodi kuisha.",
+   "reg": "formal",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "Nina maduka mawili ya kujitegemea Arusha, nimelipa kodi ya awamu, return ya mwaka naipeleka TRA mwisho wa lini?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:input_vat_passenger_vehicle": [
+  {
+   "q": "Naomba kufahamu ni katika hali zipi kampuni inaweza kudai VAT iliyolipwa kwenye ununuzi wa gari la kubeba abiria.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Kampuni yetu ya teksi Dar imenunua magari matano, VAT ya vipuri vyake tunaweza kuidai kwa masharti gani?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "ap:late_return_penalty": [
+  {
+   "q": "Naomba kufahamu jinsi adhabu ya kuchelewa kuwasilisha tamko la kodi ya mapato inavyohesabiwa kwa kila mwezi.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "Mimi ni mama lishe wa Mbeya, nimechelewa kupeleka fomu ya VAT TRA kwa miezi mitatu, naweza kutozwa kiasi gani?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "ap:loss_carryforward_finance_act_2024": [
+  {
+   "q": "Kampuni yenye hasara za kikodi kwa miaka minne mfululizo inaruhusiwa kukata hasara hizo kwa sehemu gani ya faida ya mwaka unaofuata?",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Biashara yangu ya mgahawa Moshi imekuwa ikipata minus miaka minne, mwaka wa tano nikipata faida, hasara za zamani zinapunguza kodi yangu kiasi gani?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:maternity_leave_days": [
+  {
+   "q": "Naomba kufahamu idadi ya siku za mapumziko ya mama aliyejifungua mapacha ikilinganishwa na mama wa mtoto mmoja.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Mtoto wangu amefariki miezi mitatu baada ya kuzaliwa, nitapewa siku ngapi nyingine za kupumzika nikilipwa?",
+   "reg": "rural",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "ap:maternity_leave_premature_birth": [
+  {
+   "q": "Naomba kufahamu namna mama aliyejifungua njiti anavyohesabiwa muda wake wa mapumziko ya uzazi yenye malipo.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "Mfanyakazi wangu wa ofisi ya mawakili amejifungua miezi saba, mapumziko yake ya uzazi yanahesabiwa kuisha lini?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:medical_services_vat_exempt": [
+  {
+   "q": "Ni sifa zipi mtoa huduma wa afya anapaswa kuwa nazo ili ada za matibabu zitoke nje ya wigo wa VAT?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Nina duka la dawa kijijini Kigoma ambapo muuguzi aliyesajiliwa hupima na kutibu, ada ninayopokea inatozwa VAT kiasi gani?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:medicines_vat_exempt": [
+  {
+   "q": "Naomba kujua VAT inayotozwa kwenye dawa muhimu za wanyama wa shambani zilizoidhinishwa na Waziri.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Duka letu la dawa Dar linauza vifungashio vya vidonge, nitoze VAT ya kiasi gani kwenye vifungashio vilivyoidhinishwa?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:nssf_coverage_scope": [
+  {
+   "q": "Naomba kufahamu ni makundi gani ya wafanyakazi yanayoingia kwenye usimamizi wa sheria inayosimamia NSSF Tanzania Bara.",
+   "reg": "formal",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "Mimi najiajiri kwa kufuga kuku, ninaingiaje kwenye mfumo wa NSSF?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "ap:objection_extension_statutory_right": [
+  {
+   "q": "Naomba kufahamu ni mamlaka gani inayoweza kuidhinisha muda wa ziada wa kuwasilisha pingamizi la kodi pale mlipakodi alipochelewa kwa sababu halali.",
+   "reg": "formal",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "Nilikuwa hospitali wiki mbili, makadirio ya TRA yakapita siku zangu za kupinga, nifanyeje sasa?",
+   "reg": "mtaani",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "ap:osha_vs_wcf_roles": [
+  {
+   "q": "Naomba kufahamu taasisi ipi inawajibika kutoa fidia kwa mfanyakazi aliyepata ugonjwa unaotokana na kazi.",
+   "reg": "formal",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "Nina kiwanda kidogo cha sabuni, nilisajili OSHA, WCF wao wanachukua asilimia ngapi ya mishahara yangu?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:overtime_pay_rate": [
+  {
+   "q": "Naomba kufahamu kikomo cha jumla ya saa za ziada ambazo mfanyakazi anaweza kufanya katika kipindi cha wiki nne.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Msimu wa sikukuu duka langu linafunga usiku sana, nawalipa wauzaji vipi kwa masaa yaliyozidi ya kawaida?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:paye_all_bands_sequence": [
+  {
+   "q": "Naomba kuelezwa hatua za kukokotoa kodi ya mshahara kwa mkazi anapovuka kiwango cha juu zaidi cha mapato.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "Mhasibu wangu anasema PAYE ina ngazi tano, naomba unipe mpangilio wa asilimia kutoka chini hadi juu.",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:paye_band_2_rate": [
+  {
+   "q": "Naomba kufahamu asilimia inayotozwa kwa kipande cha mshahara kinachovuka kiwango cha kutotozwa kodi lakini bado hakijafika daraja la tatu.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Mshahara wangu ni wa kati, kwenye payslip PAYE inakata asilimia ngapi kwenye kipande cha kwanza kinachotozwa?",
+   "reg": "mtaani",
+   "ask": "R",
+   "split": "valid"
+  }
+ ]
+}

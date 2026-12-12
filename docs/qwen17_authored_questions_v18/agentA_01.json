@@ -1,0 +1,298 @@
+{
+ "ap:annual_leave_days": [
+  {
+   "q": "Naomba kufahamishwa kima cha chini cha mapumziko ya kila mwaka anayostahili mwajiriwa wa sekta binafsi.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Nafanya kazi shambani kwa tajiri mmoja, mwaka mzima sijapumzika, nina haki ya kupumzika kwa muda gani nikilipwa?",
+   "reg": "rural",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "ap:brela_business_structures": [
+  {
+   "q": "Tafadhali nielekeze ni makundi gani ya kisheria yanayopatikana kwa mtu anayetaka kurasimisha biashara yake kupitia BRELA.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Niaje, nataka kufungua kijiwe cha chipsi, BRELA wananipa chaguo gani za kusajili?",
+   "reg": "mtaani",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "ap:brela_striking_off_non_filing": [
+  {
+   "q": "Naomba kujua mchakato unaofuata pale Msajili anapoamua kuiondoa kampuni kwenye daftari kwa kutowasilisha taarifa za mwaka.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "Kampuni yetu ya mawasiliano ilifutwa BRELA kwa sababu ya ritani, tunaweza kuirejesha wapi au kwa nani?",
+   "reg": "business",
+   "ask": "W",
+   "split": "valid"
+  }
+ ],
+ "ap:commissioner_objection_deadline": [
+  {
+   "q": "Naomba kufahamu kikomo cha kisheria cha muda wa Kamishna kutoa uamuzi baada ya pingamizi langu la kodi kupokelewa rasmi.",
+   "reg": "formal",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "Nilipeleka malalamiko ya kodi TRA kule Songea, wananiambia nisubiri tu, hadi lini wanatakiwa kunijibu?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:company_annual_return_deadline": [
+  {
+   "q": "Boss form ya yearly return ya kampuni BRELA inakaa muda gani kabla faini haijaanza?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  }
+ ],
+ "ap:corporate_income_tax_return": [
+  {
+   "q": "Tafadhali elekeza ni kipindi gani cha kisheria kampuni inacho kuwasilisha tamko la kodi ya mapato baada ya mwaka wake wa fedha kufungwa.",
+   "reg": "formal",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "Hesabu zetu zimefungwa mwezi Septemba mwaka huu, return ya corporate tax inatakiwa kuwa TRA kabla ya lini?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:corporate_tax_rate": [
+  {
+   "q": "Naomba kufahamu kiwango cha kodi kinachotozwa kwenye faida ya kampuni ya kawaida nchini Tanzania.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Tunataka kuingia DSE mwaka ujao, kuna punguzo la kodi ya faida kwa kampuni mpya sokoni na kwa muda gani?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:dividend_withholding_rate": [
+  {
+   "q": "Kwa mwanahisa mkazi wa kampuni binafsi isiyouzwa sokoni, ni kiasi gani cha kodi hukatwa anapolipwa gawio?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Nina hisa kwenye kampuni ya DSE, nikipokea dividend TRA wanakata withholding ya asilimia ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:domestic_worker_minimum_wage": [
+  {
+   "q": "Naomba kupata viwango vya chini vya mshahara wa kila mwezi kwa wafanyakazi wa nyumbani chini ya Amri ya GN 605A.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Mimi ni mkulima wa Njombe nimeajiri kijana wa kupika na kufagia nyumbani kwangu, mshahara wa chini ni kiasi gani?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:elra_application_scope": [
+  {
+   "q": "Ningependa kufahamu kama watumishi wa Idara ya Magereza wanahusika na sheria inayosimamia mahusiano ya ajira Tanzania Bara.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Mwanangu ameajiriwa JKT, hata yeye analindwa na sheria ya kazi dhidi ya kazi ya kulazimishwa?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "ap:elra_night_work": [
+  {
+   "q": "Naomba kufahamu ni makundi yapi ya wafanyakazi yasiyoruhusiwa kisheria kufanya kazi nyakati za usiku.",
+   "reg": "formal",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "Nina bar Mwanza, wahudumu wanaanza zamu saa mbili usiku hadi alfajiri, nawalipaje ziada ya usiku juu ya basic yao?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:elra_other_paid_leave": [
+  {
+   "q": "Tafadhali nifafanulie ni kipindi cha miezi mingapi ambacho siku za ruhusa ya dharura za kifamilia zinahesabiwa kwa jumla.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Bibi yangu amefariki kijijini Mbozi, naweza kuondoka kazini kwa siku ngapi huku mshahara ukiendelea?",
+   "reg": "rural",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "ap:elra_paid_leave_six_months": [
+  {
+   "q": "Nifafanulie hali ya mfanyakazi aliyedumu kazini kwa kipindi kifupi kuhusu stahili yake ya mapumziko ya kulipwa.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Nimeajiri mpishi mwezi wa pili, mwezi wa nne anaomba off ya kulipwa, nifanyeje kisheria?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "ap:elra_sick_leave": [
+  {
+   "q": "Naomba kufahamishwa kiwango cha mshahara ambacho mfanyakazi mgonjwa hulipwa katika nusu ya pili ya kipindi chake cha likizo ya ugonjwa.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Mzee nimepata ajali nimelazwa mwezi mzima, bosi atanilipa kiasi gani cha mshahara kipindi hiki?",
+   "reg": "mtaani",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:elra_unfair_termination_six_months": [
+  {
+   "q": "Naomba kufahamu kama mwajiriwa mwenye mikataba mfululizo kwa kampuni moja anahesabiwa vipindi vyote kwa jumla anapodai ulinzi dhidi ya kufukuzwa.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Nimeanza kazi kampuni ya ujenzi Dodoma miezi minne iliyopita, bosi amenifukuza ghafla, ulinzi gani wa kisheria nilionao?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "ap:elra_unpaid_leave": [
+  {
+   "q": "Tafadhali eleza utaratibu wa kuongeza muda wa mapumziko yasiyolipwa baada ya ule wa awali kuisha.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "Nahitaji kwenda kumuuguza mama yangu kijijini kwa miezi miwili bila mshahara, nifanyeje kupata ruhusa hiyo?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "ap:employment_particulars_keeping": [
+  {
+   "q": "Naomba mwongozo kuhusu muda wa kuhifadhi nyaraka za maandishi za ajira kwa mfanyakazi aliyejiuzulu.",
+   "reg": "formal",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "Ofisi yetu ya NGO imejaa mafaili ya wafanyakazi wa zamani, tunaweza kuyachoma baada ya miaka mingapi?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:employment_particulars_required": [
+  {
+   "q": "Ningependa kufahamu vipengele vinavyotakiwa kuandikwa kwenye hati ya kwanza ya masharti ya kazi kwa mtumishi mpya.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimempata kijana wa kuchunga ng'ombe zangu, nimwandikie nini ili mambo yawe wazi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mwjiri anatkiwa kumpa mfanykazi mpya maelezo gani ya maadnishi",
+   "reg": "typo",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Niaje, jamaa mpya ameanza kazi kwangu leo, nimpe ujumbe gani wa kimaandishi kuhusu muda wa kufanya kazi na posho zake?",
+   "reg": "mtaani",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "taarifa za ajira mfanyakazi mpya",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  }
+ ],
+ "ap:gn487a_effective_date": [
+  {
+   "q": "Naomba kuthibitishiwa siku rasmi ambayo Amri ya Marufuku ya Biashara kwa Wasio Raia ilianza kutekelezwa.",
+   "reg": "formal",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Mshirika wangu wa kigeni alisajiliwa katikati ya mwaka jana, marufuku mpya ya wageni ilianza kuwahusu kuanzia lini?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Nasikia serikali imewazuia wageni kuuza dukani, jambo hili lilianza mwezi gani?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "GN 487A ilianz kutumka lini?",
+   "reg": "typo",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "GN 487A tarehe ya kuanza",
+   "reg": "fragment",
+   "ask": "D",
+   "split": "train"
+  }
+ ]
+}

@@ -1357,5 +1357,112 @@
    "text_sha256": "3a7c718c9158d159a9c1197ff0a97fc1d86884ef0e495eef75f6c04f764d4539",
    "source": "statement batch 10 #6, founder approval 2026-12-08 (the redrafted EFD-user wording, as drafted)"
   }
+ },
+ "11": {
+  "business_licence_who_needs": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 1,
+   "text_sha256": "11035cd72989500bf35b9d0203ddd39a866984a828ff378e04a269e79619a6ec",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "business_licence_one_per_place": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 2,
+   "text_sha256": "32960acb1282a5d350c5bfc56886b79e23d1c90fc5ba2b877949cdf050eebf41",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "business_licence_renewal_tax_clearance": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 3,
+   "text_sha256": "922e12761e32d870e73425377aedef2eeb1347e398bb73ab64bf405ba77ae4c6",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "business_licence_late_penalty": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 4,
+   "text_sha256": "1600378fb40b0962d6ee49161830ea21a1ad74cb2a5d2e5f4b40052fcac91c90",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "business_licence_penalty_trading_without": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 5,
+   "text_sha256": "ef997b8a2ab264d2c9d36755a5974c22bba4663f3189a7fff2b9cb1db6b51ba6",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "business_licence_penalty_within_21_days": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 6,
+   "text_sha256": "aa1999ed597785bf4f9688b47f774fa55a0a68a776cf9ebbafc8c5c631787622",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "business_licence_group_a_brela_vs_council": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 7,
+   "text_sha256": "f66cff321a4f1b4a189d43c17104ec6803a9454bce2ef3f9ff3cb5af22a16111",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "business_licence_fee_paid_where": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 8,
+   "text_sha256": "cea1c9743523a4ba65906394f20067b469e53d5e8e0272dbf56146622bb82ccd",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "business_licence_display_inspection": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 9,
+   "text_sha256": "5fd867da5481eddfe7a893a0ba9f206e413c0579f692eaa8cbe45d5199dd4e8a",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "business_licence_eligibility_age_other_permits": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 10,
+   "text_sha256": "b984aaf1134ff079b27db2bcb94fbf0c4899111e69b161f4030859b02da35fee",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "council_service_levy_rate_current": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 11,
+   "text_sha256": "c63aee990b7ed1c986f9efe2da551c170b2e1b4d18a04663f949997bad399bec",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "council_service_levy_who_pays_threshold": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 12,
+   "text_sha256": "e493829a82f728717467752792025e668fe4d3e41145a6c088c40dac10d91f3a",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "council_service_levy_non_corporate_schedule_conflict_current": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 13,
+   "text_sha256": "672a24441a8bd5cb6cf996cd6692b822be0da4ad7b8a987eb603358260421508",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "council_service_levy_in_lieu_of_produce_cess": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 14,
+   "text_sha256": "1b1e5a11c46c4c47416ca6cc3a301e5352e00d3f22235f5da8f75e55f09a4336",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  },
+  "council_hotel_levy_rate_current": {
+   "by": "founder",
+   "date": "2026-12-12",
+   "number": 15,
+   "text_sha256": "2f22b05e50ec6c89700b708ae1aec4b0abe509196b4dcd8d3bccfe9e423478a7",
+   "source": "statement batch business_licence_batch_2026_12_12, founder approval 2026-12-12 ('APPROVE statements 1-15 with ONE change: every statement is Mainland-only; where a statement states a rate (11, 15) add (Tanzania Bara)'). Recorded in this file on 2026-12-12 at the founder's instruction, pinned to the text of that date."
+  }
  }
 }

@@ -1,0 +1,300 @@
+{
+ "ap:paye_bands_monthly_2025_26": [
+  {
+   "q": "Naomba kuelekezwa jedwali linaloonyesha asilimia za kodi ya mshahara kwa kila daraja la mapato ya mkazi.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Nataka kuhesabu payslip za wafanyakazi wangu, ngazi za PAYE za mwezi zinaanzia na kuishia wapi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "ap:paye_base_employment_income": [
+  {
+   "q": "Naomba kufahamu ni aina zipi za malipo ya ziada zinazojumuishwa kwenye kipimo cha PAYE mbali na mshahara wa msingi.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Bosi ananipa pesa ya mafuta na simu kila mwezi mbali na mshahara, kodi yangu ya PAYE inakokotolewaje nikijumlisha hizo?",
+   "reg": "mtaani",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "ap:paye_penalty_rate": [
+  {
+   "q": "Naomba kufahamu kiwango cha adhabu kinachotozwa mwajiri anayechelewa kupeleka PAYE aliyokata kutoka kwa wafanyakazi.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Nilisahau kupeleka kodi ya vibarua wangu TRA, mwezi mmoja umepita, nitalipa nyongeza ya kiasi gani?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "ap:paye_remittance_deadline": [
+  {
+   "q": "Naomba kufahamu ni siku ipi ya mwezi ambayo mwajiri anapaswa kuwa amewasilisha kodi aliyokata kwenye mishahara.",
+   "reg": "formal",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "Payroll yangu ya mwezi huu naikamilisha tarehe 28, PAYE nipeleke TRA kabla ya siku ipi ya mwezi ujao?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:penalty_fine_tanzanian_citizen": [
+  {
+   "q": "Naomba kujua kiasi cha adhabu ya pesa kwa mwananchi anayeshiriki kumsaidia mgeni kuendesha biashara iliyozuiwa.",
+   "reg": "formal",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "Nimemkodishia mgeni kibanda changu atumie kuuza vitu vilivyokatazwa, mimi mzawa nitaadhibiwa vipi kwa upande wa pesa?",
+   "reg": "mtaani",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "ap:penalty_imprisonment_non_citizen": [
+  {
+   "q": "Naomba kufahamu muda mrefu zaidi wa jela kwa mgeni anayekiuka zuio la shughuli fulani za biashara.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Mfanyabiashara mgeni wa saluni akishindwa kulipa adhabu ya pesa, anaweza kukaa jela kwa muda gani?",
+   "reg": "business",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "ap:penalty_imprisonment_tanzanian_citizen": [
+  {
+   "q": "Naomba kufahamu kifungo cha juu kinachoweza kutolewa kwa raia anayeshirikiana na mgeni kuendesha biashara iliyozuiwa.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Nimekubali mgeni atumie jina langu kwenye duka lake la jumla kijijini, nikikamatwa nitafungwa kwa muda gani?",
+   "reg": "rural",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "ap:permit_class_a_investor": [
+  {
+   "q": "Naomba kufahamu kibali cha ukazi cha Class A kinatolewa kwa aina gani ya mgeni anayefanya shughuli nchini.",
+   "reg": "formal",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "Nimewekeza kiwandani hapa Tanzania na ninajisimamia mwenyewe, ni kibali kipi cha ukazi kinanifaa?",
+   "reg": "business",
+   "ask": "W",
+   "split": "valid"
+  }
+ ],
+ "ap:permit_class_b_employed": [
+  {
+   "q": "Naomba kufahamu ni aina gani ya mgeni anayepaswa kupata kibali cha ukazi cha Class B.",
+   "reg": "formal",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "Jamaa kutoka Kenya kapata kazi kwenye kampuni ya Dar, anatakiwa kuomba residence permit ya Class ipi?",
+   "reg": "mtaani",
+   "ask": "W",
+   "split": "valid"
+  }
+ ],
+ "ap:professional_service_fee_wht": [
+  {
+   "q": "Naomba kufahamu kiwango cha kodi ya zuio kinachotumika wakati kampuni inapomlipa mshauri wa kimataifa asiye na makazi Tanzania.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Nimelipa mhandisi mshauri wa ujenzi shilingi milioni mbili, nazuia asilimia ngapi kabla ya kumpa?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:provisional_tax_instalments": [
+  {
+   "q": "Naomba kufahamu idadi ya malipo ya awamu ya kodi ya mapato ya mwaka na vipindi vya kuyalipa.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Mimi nauza mazao kwa wingi na nimeambiwa nilipe kodi kidogo kidogo kwa mwaka, hizo malipo zinalipwa miezi ipi?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:record_keeping_period": [
+  {
+   "q": "Naomba kufahamu muda wa kuhifadhi kumbukumbu za biashara kwa madhumuni ya kodi pamoja na eneo zinapopaswa kuhifadhiwa.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Niko na maboksi ya risiti za duka zangu za zamani nyumbani, nizichome lini au nizitunze wapi?",
+   "reg": "mtaani",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "ap:sdl_base_includes_allowances": [
+  {
+   "q": "Naomba kufahamu ni vipengele gani vya malipo vinavyohesabiwa kwenye kipimo cha kukokotoa ushuru wa kuendeleza ujuzi.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Nawalipa wauzaji commission kila mwezi na posho ya usafiri, hizo zinaathirije hesabu ya SDL yangu?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "ap:sdl_deemed_month_of_payment": [
+  {
+   "q": "Naomba kufahamu mwezi unaotumika kuamua ushuru wa SDL pale mwajiri anapolipa malipo yanayohusu kazi ya kipindi cha nyuma.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "Nimewalipa wafanyakazi wa shamba pesa za mwezi uliopita leo mwanzoni mwa mwezi mpya, SDL naiweka kwenye mwezi gani?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "ap:sdl_full_name": [
+  {
+   "q": "Naomba kufahamu maana kamili ya kifupi SDL kama kinavyotumika kwenye nyaraka za TRA.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Niaje, SDL maana yake nini hasa kwenye fomu za mishahara?",
+   "reg": "mtaani",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "st:sdl_payer": [
+  {
+   "q": "Naomba kufahamu ni nani anayebeba gharama ya SDL kati ya mwajiri na mfanyakazi.",
+   "reg": "formal",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "Payslip za wafanyakazi wangu zinaonyesha makato ya NSSF na PAYE, SDL inalipwa na nani na inatoka wapi?",
+   "reg": "business",
+   "ask": "W",
+   "split": "valid"
+  }
+ ],
+ "ap:sdl_threshold": [
+  {
+   "q": "Naomba kufahamu idadi ya chini ya wafanyakazi inayomfanya mwajiri awajibike kulipa SDL.",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Nina saluni yenye wafanyakazi wachache, nikiongeza mmoja kila mwezi nitaanza kulipa SDL baada ya kufikia idadi gani?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "ap:severance_pay": [
+  {
+   "q": "Naomba kufahamu kiasi cha malipo ya kuachishwa kazi anachostahili mfanyakazi kwa kila mwaka kamili wa utumishi.",
+   "reg": "formal",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "Nimefanya kazi kwa mzee wa duka miaka mitatu mfululizo, ameniachisha, nitapata malipo ya siku ngapi?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "ap:severance_pay_income_tax": [
+  {
+   "q": "Naomba kufahamu namna kodi inavyotozwa kwenye fedha zinazolipwa kwa mfanyakazi anapomaliza ajira kwa kuachishwa.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nimepata malipo makubwa ya mkupuo baada ya kuachishwa, TRA wanakata kodi ya aina gani na kwa mfumo gani?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Bosi wangu amenipa pesa za kuniaga baada ya kunifukuza kazi, serikali inachukua kodi kiasi gani?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "kodi ya mapato kwenye malpo ya kuachishwa kzi inakatwaje",
+   "reg": "typo",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "PAYE ya severance inahesabiwa kwa mfumo gani wa bands?",
+   "reg": "mix",
+   "ask": "H",
+   "split": "train"
+  }
+ ],
+ "ap:small_headcount_still_register": [
+  {
+   "q": "Naomba kufahamu majukumu ya usajili ya mwajiri mwenye wafanyakazi wachache sana kwa taasisi za usalama kazini na fidia.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Nina kijana mmoja tu anayenisaidia kwenye kiwanda cha kukoboa nafaka, nasajili wapi na lini kuhusu OSHA na WCF?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "valid"
+  }
+ ]
+}

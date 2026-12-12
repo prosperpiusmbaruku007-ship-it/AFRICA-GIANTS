@@ -1,0 +1,51 @@
+{
+ "_what": "Floor a fill (founder fill plan 2026-12-12 item 4): efd valid >= 30 and train >= 150, withholding_tax valid >= 30, trademarks_ip valid >= 30 (its train 150 is OPEN: ONE servable trademark statement exists, so more train situations would be padding). Written by the project in natural Tanzanian Swahili, no answer figure copied into a question; no 'Je,' yes/no and no negatively phrased question. Each is a distinct situation (a different business, person or angle), not a re-wording.",
+ "ap:efd_threshold_tzs_11m": [
+  {"q": "Biashara yangu ya spare za pikipiki ina mauzo madogo, bado natakiwa kuwa na mashine ya EFD?", "reg": "business", "ask": "T", "split": "valid"},
+  {"q": "Nianze kutumia mashine ya risiti ya EFD kuanzia mauzo ya mwaka kiasi gani kama sijasajiliwa VAT?", "reg": "formal", "ask": "T", "split": "valid"},
+  {"q": "Ninasubiri nifikishe mauzo gani kwa mwaka ili niagize mashine ya EFD?", "reg": "everyday", "ask": "T", "split": "train"}
+ ],
+ "ap:efd_not_every_business": [
+  {"q": "Mfanyabiashara mdogo wa nafaka sokoni, EFD ni lazima kwake?", "reg": "rural", "ask": "O", "split": "valid"},
+  {"q": "Ni wafanyabiashara gani hasa wanaohitajika kutumia mashine ya EFD?", "reg": "formal", "ask": "O", "split": "valid"},
+  {"q": "Duka la mtaani lenye mauzo kidogo na lisilo na VAT, mashine ya EFD ni lazima kwa duka hilo?", "reg": "everyday", "ask": "O", "split": "train"}
+ ],
+ "ap:efd_receipt_per_transaction_no_minimum": [
+  {"q": "Mteja ananunua kitu cha bei ndogo sana, bado natoa risiti ya mashine?", "reg": "everyday", "ask": "O", "split": "valid"},
+  {"q": "Risiti ya EFD hutolewa kwa kila mauzo au kuanzia kiasi fulani?", "reg": "formal", "ask": "T", "split": "train"},
+  {"q": "Kila ninapouza nitoe risiti ya mashine hata kama ni kiasi kidogo?", "reg": "rural", "ask": "O", "split": "train"}
+ ],
+ "ap:efd_approved_supplier_verification": [
+  {"q": "Nitajuaje kama muuzaji wa mashine ya EFD ameidhinishwa na TRA?", "reg": "everyday", "ask": "H", "split": "valid"},
+  {"q": "Nilinunua EFD kwa mtu wa mtaani asiye na idhini, TRA itafanya nini na mashine hiyo?", "reg": "rural", "ask": "O", "split": "valid"},
+  {"q": "Wauzaji wa EFD walioidhinishwa naweza kuwaona wapi?", "reg": "everyday", "ask": "H", "split": "train"}
+ ],
+ "ap:efd_tra_closure_authority": [
+  {"q": "Nisipotoa risiti ya mashine mara kwa mara, TRA inaweza kuchukua hatua gani dhidi ya biashara yangu?", "reg": "formal", "ask": "P", "split": "valid"},
+  {"q": "TRA wanaweza kufunga duka langu kwa kukosa risiti za mashine?", "reg": "everyday", "ask": "P", "split": "train"}
+ ],
+ "ap:rent_wht_rate": [
+  {"q": "Nimepanga duka kwa mwenye nyumba, kodi ya pango ninayolipa inakatwa kiasi gani kabla ya kumpa?", "reg": "everyday", "ask": "R", "split": "valid"}
+ ],
+ "ap:professional_service_fee_wht": [
+  {"q": "Nimemlipa wakili kwa ushauri wa kisheria, nizuie asilimia ngapi ya malipo yake?", "reg": "business", "ask": "R", "split": "valid"}
+ ],
+ "ap:dividend_withholding_rate": [
+  {"q": "Kampuni yetu inagawa faida kwa wanahisa, zuio la kodi ya gawio ni kiwango gani?", "reg": "formal", "ask": "R", "split": "valid"}
+ ],
+ "ap:wht_deadline": [
+  {"q": "Kodi niliyozuia kutoka kwa wasambazaji nilipe TRA lini?", "reg": "everyday", "ask": "D", "split": "valid"}
+ ],
+ "ap:royalties_wht_rate": [
+  {"q": "Ninalipa mirabaha ya muziki kwa msanii, zuio la kodi ni asilimia ngapi?", "reg": "business", "ask": "R", "split": "valid"}
+ ],
+ "ap:BRELA_COSOTA_split": [
+  {"q": "Mwanamuziki ninayetaka kulinda nyimbo zangu nipeleke wapi, BRELA au COSOTA?", "reg": "everyday", "ask": "W", "split": "valid"},
+  {"q": "Nataka kusajili nembo ya biashara yangu ya sabuni, naenda ofisi gani?", "reg": "business", "ask": "W", "split": "valid"},
+  {"q": "Mvumbuzi wa mashine ya kukoboa anataka hataza, taasisi ipi inashughulikia?", "reg": "formal", "ask": "W", "split": "valid"},
+  {"q": "Mwandishi wa kitabu anatafuta ulinzi wa hakimiliki, atawasiliana na nani?", "reg": "formal", "ask": "W", "split": "valid"},
+  {"q": "Muundo wa chupa yangu ya maji nataka ulindwe, nani anasimamia miundo ya viwanda?", "reg": "business", "ask": "W", "split": "valid"},
+  {"q": "Mimi ni msanii wa kijijini, nataka kazi yangu isiibiwe, nikimbilie ofisi ipi?", "reg": "rural", "ask": "W", "split": "valid"},
+  {"q": "Kuna tofauti gani ya majukumu kati ya BRELA na COSOTA?", "reg": "formal", "ask": "O", "split": "valid"}
+ ]
+}

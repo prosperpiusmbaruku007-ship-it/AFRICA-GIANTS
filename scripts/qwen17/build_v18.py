@@ -279,10 +279,17 @@ def question_pool(B, V2):
         for q in auth.get(key, []):
             if SR.usable(key, q, st):
                 continue
-            pool.append(dict(sid=sid, q=q["q"], ask=SR.ASK_CODE[q.get("ask", "O")], lead=q.get("lead"), pick=q.get("pick"), qual="none", expect=None, origin="authored", seed_i=None, key=key, reg=q.get("reg")))
+            pool.append(dict(split=q.get("split"), sid=sid, q=q["q"], ask=SR.ASK_CODE[q.get("ask", "O")], lead=q.get("lead"), pick=q.get("pick"), qual="none", expect=None, origin="authored", seed_i=None, key=key, reg=q.get("reg")))
+    import v18_authored as VA
+    for e in VA.load_answer_questions(B.SOURCES):                                                   # the v18 FILL: authored questions keyed by source id, each with its explicit split (fill plan 2026-12-12)
+        if e["sid"] in B.SOURCES:
+            pool.append(dict(split=e["split"], sid=e["sid"], q=e["q"], ask=e["ask"], lead=e["lead"], pick=e["pick"], qual="none", expect=None, origin="authored", seed_i=None, key=e["sid"][3:] if e["sid"].startswith("ap:") else None, reg=e["reg"]))
     out = []
     for p in pool:
-        p["side"] = "train" if p["sid"] in tr_s else ("valid" if p["sid"] in va_s else None)
+        if p.get("split") in ("train", "valid"):                                                      # an authored question that DECLARES its side (a new valid situation of a trained fact, or a question of a source the v17 bundle never saw)
+            p["side"] = p["split"]
+        else:
+            p["side"] = "train" if p["sid"] in tr_s else ("valid" if p["sid"] in va_s else None)
         if p["side"]:
             out.append(p)
     return out
@@ -294,7 +301,9 @@ def answer_of(B, p):
     if p["origin"] == "qs":
         return pick_answer(B, sid, p["pick"], lead)
     if p["origin"] == "authored":
-        ans = SR.with_s1(B, p["key"], q, SR.target(B, sid, ask, lead, p["pick"], q))
+        ans = SR.target(B, sid, ask, lead, p["pick"], q)
+        if p.get("key"):
+            ans = SR.with_s1(B, p["key"], q, ans)
     else:
         ans = B.target_for(sid, ask, lead, q)
     part = B.uncovered_qualifier(q, B.ans_fact(sid)[0] + " " + B.SOURCES[sid]["text"] + " " + ans)                                  # round 3: a qualifier no fact carries is named with S1, never silently ignored
@@ -345,11 +354,14 @@ def gen_writer(B, rng, V2):
         always = p["origin"] in ("qs", "an15")                                      # qualifier-specific and lead-polarity questions get EVERY configuration
         adj, far = adj_far(sid, ans, False, ask)
         adj_s, far_s = adj_far(sid, ans, True, ask)
-        unit = sid
+        unit = sid + ":" + _h(q)[:6]                                                # a writer SITUATION is one clean question about a source (fill plan 2026-12-12: one source now has train AND valid questions)
         n = len(B.ROWS)
         base = dict(source=sid, topic=s["topic"], ask_type=ask, polar_lead=B.effective_lead(p["lead"], ans), qual=p["qual"], qsrc=p["origin"], seed_i=p["seed_i"])
         if p.get("claim"):
             base["claim"] = p["claim"]
+        import v18_authored as VA
+        if VA.mainland_only(sid):                                                                      # Cap.101 / Cap.290: Tanzania Bara only (founder, 2026-12-12); audit A13 forbids serving it to a Zanzibar question
+            base["jurisdiction_scope"] = "mainland"
         vq = [q] if p["origin"] == "authored" else _variants(B, q, rng, kinds=("lower", "typo"))[:2]
         for vi, qq in enumerate(vq):
             tag = "%s:%s:%d" % (sid, _h(q)[:6], vi)
@@ -417,12 +429,21 @@ def main(argv=None):
     import paraphrase_guard as PG
     import v18_banks as V
     import requant_calibration as RC
+    import v18_fill as FILL
+    import v18_authored as VA
     rng = random.Random(18)
     B.ROWS.clear()
+    fact_overrides = FILL.apply_fact_overrides(B)                                   # the two stale service-levy facts leave every pool of this build; the market-dues citation is corrected (the live served index is NOT touched)
     n_safety = gen_safety(B, V, rng)
     n_znz = gen_zanzibar(B, rng)
     import v18_questions as V2
     n_writer, n_attr, wstats, n_pool = gen_writer(B, rng, V2)
+    rule_info = {}
+    for r0 in _jl(os.path.join(OLD, "train.jsonl")):
+        if r0["kind"] == "understand":
+            rule_info.setdefault(r0["rule_id"], (r0["category"], r0["rule_ids"]))
+    n_fill_u = FILL.gen_authored_understand(B, VA, rule_info)
+    n_znzml = FILL.gen_mainland_zanzibar_abstains(B)
     new, _nfuta = FD.filter_rows(B.ROWS)                                            # the FUTA deletion list (fails closed when participant rows exist and the list is missing)
     old_train, old_valid = _jl(os.path.join(OLD, "train.jsonl")), _jl(os.path.join(OLD, "valid.jsonl"))
     old_keys = set()
@@ -472,6 +493,7 @@ def main(argv=None):
     conflicts = sorted(q for q, s in lab.items() if len(s) > 1)
     kept = [r for r in kept if not (r["kind"] == "understand" and B.norm(r["question"]) in set(conflicts))]
     dropped["label_conflict_inside_v18"] = sum(1 for c in conflicts)
+    kept, cap_rep = FILL.apply_caps(B, kept)                                        # business_licence_levies <= 5% of the writer rows; vat <= 20% of the new VALID writer rows; dropped at random, never the last row of a situation
     # situation-level sides: the safety classes by hash + minimums; the other new classes by hash; the WRITER rows by whether checkpoint-1400 trained on their source (set when the row was made)
     units = collections.defaultdict(list)
     for r in kept:
@@ -482,7 +504,7 @@ def main(argv=None):
         for u in sorted({r["situation"] for r in kept if r["v18_class"] == c}):
             sides[(c, u)] = side_of(u, c)
     for r in kept:
-        if r["v18_class"] != "writer":
+        if r["v18_class"] not in ("writer", "understand_fill", "zanzibar_mainland"):
             r["split"] = sides[(r["v18_class"], r["situation"])]
     problems = check_sides(kept)
     # replay: a stratified sample of v17 train, defective rows removed
@@ -498,11 +520,20 @@ def main(argv=None):
         else:
             keep_train.append(r)
     ok_train = keep_train
-    dropped["replay_rows_failing_A10"] = n_before - len(ok_train)
+    n_retired = sum(1 for r in ok_train if FILL.row_states_old_levy_or_market(r))
+    ok_train = [r for r in ok_train if not FILL.row_states_old_levy_or_market(r)]    # a v17 row that shows or states the retired 0.3% levy text, or the old market-dues citation, is not replayed
+    dropped["replay_rows_with_the_retired_levy_text_or_old_market_citation"] = n_retired
+    dropped["replay_rows_failing_A10"] = n_before - len(ok_train) - n_retired
     dropped["replay_rows_failing_by_rule"] = dict(replay_fail)
     replay = RC._round_robin(ok_train, lambda r: r.get("rule_id"), REPLAY_N)
     new_train = [r for r in kept if r["split"] == "train"]
     new_valid = [r for r in kept if r["split"] == "valid"]
+    v17_train_q = {B.norm(r["question"]) for r in old_train}
+    bad_valid = [r for r in new_valid if B.norm(r["question"]) in v17_train_q]       # HARD RULE (founder, 2026-12-12): no v17 train row (its question) may sit in valid: checkpoint-1400 trained on it
+    dropped["new_valid_rows_matching_a_v17_train_question"] = len(bad_valid)
+    new_valid = [r for r in new_valid if B.norm(r["question"]) not in v17_train_q]
+    floor_extras, floor_short = FILL.replay_understand_floor(ok_train, replay, new_train)
+    replay = replay + floor_extras                                                   # floor c, train: understand rows up to 40 per rule where the v17 pool allows
     leak_ids = near_dupes(new_train + replay, old_valid + new_valid, 0.7)
     dropped["train_row_near_duplicate_of_a_valid_question"] = len(leak_ids)
     new_train = [r for r in new_train if r["id"] not in leak_ids]
@@ -529,6 +560,9 @@ def main(argv=None):
            "replay_rows": len(replay), "old_valid_kept": len(old_valid), "train_total": len(train), "valid_total": len(valid), "by_class_rows": {c: dict(v) for c, v in cls_side.items()},
            "by_class_situations": {c: {"train": len(v[0]), "valid": len(v[1])} for c, v in sit_side.items()}, "minimums": MIN_SIDES, "side_problems": problems, "label_conflicts_dropped": conflicts[:10],
            "by_rule_new": dict(collections.Counter(r["rule_id"] for r in kept)), "paraphrase_guard": pg_rep if isinstance(pg_rep, dict) else str(pg_rep)[:200], "defective_rows_excluded_from_replay": sorted(DEFECTIVE_IDS) + sorted(DEFECTIVE_QUESTIONS)}
+    rep["fill"] = {"fact_overrides": fact_overrides, "retired_reason": FILL.RETIRED_REASON, "authored_understand_rows_generated": n_fill_u, "mainland_only_zanzibar_abstain_rows_generated": n_znzml, "caps": cap_rep, "replay_understand_floor_extra_rows": len(floor_extras),
+                   "replay_understand_floor_shortfalls": floor_short, "old_valid_rows_stating_the_retired_levy_or_old_market_citation": [r["id"] for r in old_valid if r["kind"] == "answer" and FILL.row_states_old_levy_or_market(r)],
+                   "old_valid_rows_whose_question_equals_a_v17_train_question": sum(1 for r in old_valid if B.norm(r["question"]) in v17_train_q)}
     with io.open(os.path.join(OUTDIR, "build_report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(rep, f, ensure_ascii=False, indent=1)
     print(json.dumps({k: rep[k] for k in ("generated", "dropped", "kept_new_rows", "new_train", "new_valid", "replay_rows", "train_total", "valid_total", "by_class_situations", "side_problems")}, ensure_ascii=False, indent=1))

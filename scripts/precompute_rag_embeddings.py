@@ -44,6 +44,22 @@ E5_PASSAGE_PREFIX = 'passage: '
 
 # --- Concise, Swahili-dominant text for high-stakes facts (SHORT, no long English tail) ---
 CONCISE_BILINGUAL_FACTS = {
+    # 2026-12-12 business-licence batch (founder-approved texts, Mainland only): the served row IS the approved statement
+    'business_licence_who_needs': 'Kila anayefanya biashara Tanzania anahitaji leseni halali ya biashara hiyo, na leseni ni ya mahali palipotajwa kwenye leseni. Hawahitaji leseni hii: kilimo na ufugaji (pamoja na kuuza mazao ya shamba au mifugo yako mwenyewe), biashara ya pombe yenye leseni ya pombe, biashara ya madini yenye leseni ya madini, na biashara isiyo na ada ya leseni kwenye Jedwali la Sheria.',
+    'business_licence_one_per_place': 'Kila mahali pa biashara panahitaji leseni yake; ukiwa na biashara mahali pa pili, unahitaji leseni nyingine au leseni ndogo (subsidiary licence) kwa mahali hapo.',
+    'business_licence_renewal_tax_clearance': 'Unapohuisha leseni ya biashara, unaambatanisha cheti cha tax clearance kutoka TRA na ushahidi wa kulipa kodi ya mapato (au maelezo ya msamaha).',
+    'business_licence_late_penalty': 'Ukichelewa kuchukua au kuhuisha leseni kwa zaidi ya siku 21 tangu leseni iliyopita kuisha (au tangu ulipoanza biashara), unalipa ada pamoja na adhabu ya asilimia 25 ya ada isiyolipwa; adhabu huongezeka kwa asilimia 2 kwa kila kipindi cha siku 30, au sehemu yake, kinachofuata. Mamlaka ya leseni inaweza kupunguza au kuondoa adhabu hiyo ikiona ni haki.',
+    'business_licence_penalty_trading_without': 'Kufanya biashara bila leseni halali ni kosa: faini ya TZS 50,000 hadi 300,000 kwa biashara inayopewa leseni na halmashauri, au TZS 100,000 hadi 500,000 kwa biashara ya kitaifa au kimataifa; au kifungo hadi miaka 2, au vyote viwili.',
+    'business_licence_penalty_within_21_days': 'Mahakamani, ukithibitisha kuwa kosa lilitokea ndani ya siku 21 tangu leseni ilipoisha (au tangu ulipoanza biashara), faini ya juu ni TZS 10,000 kwa biashara ya halmashauri na TZS 50,000 kwa biashara ya kitaifa au kimataifa.',
+    'business_licence_group_a_brela_vs_council': 'Leseni za biashara za kitaifa na kimataifa (kundi A) hutolewa na BRELA; leseni za biashara nyingine hutolewa na halmashauri ya eneo la biashara.',
+    'business_licence_fee_paid_where': 'Ada ya leseni ya biashara ya halmashauri hulipwa kwa halmashauri ya eneo ilipo biashara; biashara iliyo kijijini hulipa ada hiyo kwa Baraza la Kijiji.',
+    'business_licence_display_inspection': 'Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara; afisa wa mamlaka ya leseni anaweza kuingia na kukuomba uionyeshe.',
+    'business_licence_eligibility_age_other_permits': 'Mamlaka ya leseni haitoi leseni ya biashara kwa mtu aliye chini ya miaka 18, wala kwa biashara inayohitaji leseni au kibali kingine kwa sheria nyingine hadi aonyeshe kuwa anacho.',
+    'council_service_levy_rate_current': 'Ushuru wa huduma wa halmashauri (Tanzania Bara) ni asilimia 0.25 ya mauzo (turnover), bila VAT na ushuru wa bidhaa (Sheria ya Fedha za Serikali za Mitaa, ilivyorekebishwa na Sheria ya Fedha 2025).',
+    'council_service_levy_who_pays_threshold': 'Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000; tawi la kampuni hulipa kwa halmashauri ambako tawi lipo.',
+    'council_service_levy_non_corporate_schedule_conflict_current': 'Jedwali la Sheria ya Fedha za Serikali za Mitaa bado linaorodhesha wasio-corporate (non-corporate entities) kama wasiotozwa ushuru wa huduma, ingawa kifungu cha msingi kinamtaja pia mtu mwenye leseni ya biashara na mauzo yanayozidi TZS 4,000,000; sheria inagongana. Uliza halmashauri yako na omba jibu kwa maandishi.',
+    'council_service_levy_in_lieu_of_produce_cess': 'Kampuni inayolipa ushuru wa huduma haitozwi ushuru wa mazao (produce cess); ushuru wa huduma unalipwa badala ya ushuru wa viwanda (industrial cess).',
+    'council_hotel_levy_rate_current': 'Ushuru wa hoteli (hotel levy) wa Tanzania Bara ni asilimia 2 ya malipo ya nyumba ya wageni anayolipa mgeni.',
     'gn487a_penalty_noncitizen':
         'Faini kwa mgeni (raia wa kigeni) anayevunja GN487A: si chini ya TZS 10,000,000 (milioni kumi) AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi. Kiwango cha juu cha faini hakijatajwa.',
 
@@ -1181,6 +1197,8 @@ _BATCH3_2026_11_17 = {
 }
 _COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('company_annual_return_deadline',)
 _COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('zanzibar_individual_income_tax_same_bands',)
+# 2026-12-12 (founder-approved business-licence batch, Mainland only): 15 new rows AFTER every existing one, so no row number moves. NOT served until the held regen package (docs/regen_pending.md).
+_COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + ('business_licence_who_needs', 'business_licence_one_per_place', 'business_licence_renewal_tax_clearance', 'business_licence_late_penalty', 'business_licence_penalty_trading_without', 'business_licence_penalty_within_21_days', 'business_licence_group_a_brela_vs_council', 'business_licence_fee_paid_where', 'business_licence_display_inspection', 'business_licence_eligibility_age_other_permits', 'council_service_levy_rate_current', 'council_service_levy_who_pays_threshold', 'council_service_levy_non_corporate_schedule_conflict_current', 'council_service_levy_in_lieu_of_produce_cess', 'council_hotel_levy_rate_current',)
 CONCISE_BILINGUAL_FACTS.update(_BATCH3_2026_11_17)
 
 # ─── 2026-11-23: TWO NEW rows (SDL scope for household employers; NSSF contributions at age 60), founder-approved texts, appended after the company annual-return row so no existing row number moves ──────────────

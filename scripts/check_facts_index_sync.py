@@ -98,6 +98,22 @@ INDEX_PATH = os.path.join(_REPO, "kaggle", "rag_facts_text.json")
 # difference immediately: search for their old citation text across all 183 rows and it is
 # nowhere, not just missing from one row.
 PINNED = {
+    # 2026-12-12 (founder-approved business-licence batch, Mainland only; R48 held package): 15 new rows exist in the BUILT index (after every existing row) and not yet in the SERVED one. Remove these entries when the regen lands.
+    "business_licence_who_needs": ("pending_r15", None),
+    "business_licence_one_per_place": ("pending_r15", None),
+    "business_licence_renewal_tax_clearance": ("pending_r15", None),
+    "business_licence_late_penalty": ("pending_r15", None),
+    "business_licence_penalty_trading_without": ("pending_r15", None),
+    "business_licence_penalty_within_21_days": ("pending_r15", None),
+    "business_licence_group_a_brela_vs_council": ("pending_r15", None),
+    "business_licence_fee_paid_where": ("pending_r15", None),
+    "business_licence_display_inspection": ("pending_r15", None),
+    "business_licence_eligibility_age_other_permits": ("pending_r15", None),
+    "council_service_levy_rate_current": ("pending_r15", None),
+    "council_service_levy_who_pays_threshold": ("pending_r15", None),
+    "council_service_levy_non_corporate_schedule_conflict_current": ("pending_r15", None),
+    "council_service_levy_in_lieu_of_produce_cess": ("pending_r15", None),
+    "council_hotel_levy_rate_current": ("pending_r15", None),
     # 2026-12-06 (R48, the HELD package 2026-12-06b): the row exists in the BUILT index (row 224) and not yet in the SERVED one. Remove this entry when the regen lands (a redundant pending_r15 entry is stale weight).
     "zanzibar_individual_income_tax_same_bands": ("pending_r15", None),
     "company_name_maintenance_fee": ("pending_r15", None),

@@ -1,5 +1,5 @@
 {
- "_what": "Adjudication of every authored question the multipart.looks_multipart detector nominates (2026-12-08, founder's sample-row finding). `uncovered`: {fact_key: {question: noun phrase of the part the statement does not cover}} -> the builder appends S1. `covered`: read against the full approved statement, every part is answered. A nominated question in neither list fails tests/test_multipart_adjudication.py. WIDENED 2026-12-08 (founder, sample row q17_16125): the detector now also nominates a question split by comma / na / pia whose pieces carry two question words, or whose later piece carries wapi / ipi / nani; the registry now ALSO holds the questions of the approved phrase banks' answer-mode items (keyed by the bank item's own text; the builder appends S1 to those answer rows). New adjudications this pass: 27 uncovered, 110 covered.",
+ "_what": "Adjudication of every authored question the multipart.looks_multipart detector nominates (2026-12-08, founder's sample-row finding). `uncovered`: {fact_key: {question: noun phrase of the part the statement does not cover}} -> the builder appends S1. `covered`: read against the full approved statement, every part is answered. A nominated question in neither list fails tests/test_multipart_adjudication.py. WIDENED 2026-12-08 (founder, sample row q17_16125): the detector now also nominates a question split by comma / na / pia whose pieces carry two question words, or whose later piece carries wapi / ipi / nani; the registry now ALSO holds the questions of the approved phrase banks' answer-mode items (keyed by the bank item's own text; the builder appends S1 to those answer rows). New adjudications this pass: 27 uncovered, 110 covered. 2026-12-12: the nominated business-licence / council-levy questions are all COVERED (each statement answers every part asked); read against the statement text, one by one.",
  "uncovered": {
   "gn487a_nature": {
    "Nimekuwa na mshirika wa kigeni kwenye biashara yangu ya vipuri Kariakoo, nasikia amri mpya imeorodhesha biashara fulani zisizoruhusiwa kwa wageni, naweza kuipata wapi orodha kamili?": "mahali pa kupata orodha kamili ya shughuli hizo",
@@ -645,6 +645,38 @@
   "wcf_new_employer_registration": [
    "kampuni mpya inasajili WCF kwa fomu gani na kwa muda gani?",
    "mwajiri mpya ajisajili WCF ndani ya muda gani, na kwa fomu ipi?"
+  ],
+  "business_licence_who_needs": [
+   "Nani anatakiwa kuwa na leseni kabla ya kufanya biashara, na nani hatakiwi?"
+  ],
+  "business_licence_renewal_tax_clearance": [
+   "Sijawahi kulipa kodi ya mapato, nifanyeje ili nihuishe leseni yangu ya duka?"
+  ],
+  "business_licence_late_penalty": [
+   "Ukichelewa kuchukua leseni baada ya kuanza biashara, kuna adhabu ya kiasi gani?",
+   "nilianza biashara bila kukata leseni, nani anaweza kunisamehe adhabu?",
+   "Nimechelewa kuhuisha leseni kwa sababu ya ugonjwa, ni nani anaweza kupunguza adhabu na kwa msingi gani?"
+  ],
+  "business_licence_group_a_brela_vs_council": [
+   "Nina kampuni ya kuagiza bidhaa nje ya nchi, leseni yangu ya biashara nitaipata wapi?",
+   "mimi nauza nguo kwenye kibanda mtaani, leseni naipata kwa nani",
+   "kundi A la leseni ni lipi na nani anazitoa?"
+  ],
+  "business_licence_fee_paid_where": [
+   "Mimi niko kijijini naendesha duka, ada ya leseni nampelekea nani?"
+  ],
+  "council_service_levy_rate_current": [
+   "Naambiwa nilipe service levy, ni kiasi gani cha mauzo yangu?"
+  ],
+  "council_service_levy_who_pays_threshold": [
+   "Mimi nina leseni ya biashara ya kibanda, nitalipa levy ya halmashauri kuanzia mauzo ya kiasi gani?"
+  ],
+  "council_service_levy_non_corporate_schedule_conflict_current": [
+   "halmashauri inanidai levy ila nasikia wasio kampuni hawatozwi, naamini nani?",
+   "Kuna mgongano wowote kati ya kifungu na jedwali kuhusu nani alipe service levy?"
+  ],
+  "council_service_levy_in_lieu_of_produce_cess": [
+   "Nimelipa service levy halmashauri, afisa wa kilimo anadai cess ya mazao, sheria inasema nini?"
   ]
  }
 }
