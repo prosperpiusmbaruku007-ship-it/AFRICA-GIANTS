@@ -1,8 +1,8 @@
 # v18 coverage gaps (measured against `docs/decisions/2026-12-12_v18_coverage_floors.md`)
 
-Data: `datasets/qwen17_v18` (audit report sha256 `b6b3a61ddc478fa5294bb7aa93f2c42467c74f009c3cc0a0b217a3d9da23602e`), 14715 rows. Harness: `eval/controls/measure_v18_coverage_floors_2026_12_12.py` (read-only). Floors and definitions are the pre-registered ones; nothing was tuned. Nothing was authored or rebuilt.
+Data: `datasets/qwen17_v18` (audit report sha256 `8b1dd30d9934873e8211efa24d4be72b2ae2d5626c6cfa1555d293c3365d545f`), 14894 rows. Harness: `eval/controls/measure_v18_coverage_floors_2026_12_12.py` (read-only). Floors and definitions are the pre-registered ones; nothing was tuned. Nothing was authored or rebuilt.
 
-**49 gaps** across floors a-f (a 4, b 15, c 30). 111 servable locked facts measured; 0 facts are UNDER-SOURCED for valid (fewer than 6 situations in total, so the valid floor does not apply).
+**44 gaps** across floors a-f (a 4, b 10, c 30). 111 servable locked facts measured; 0 facts are UNDER-SOURCED for valid (fewer than 6 situations in total, so the valid floor does not apply).
 
 
 ## Floor a: writer answers per topic (train >= 150, valid >= 30): 4 gap(s)
@@ -55,7 +55,7 @@ Data: `datasets/qwen17_v18` (audit report sha256 `b6b3a61ddc478fa5294bb7aa93f2c4
 ## Floor d: safety classes (train >= 75, valid >= 20): 0 gap(s)
 
 
-## Floor b: servable locked facts (train >= 5 distinct situations, valid >= 1 where the fact count allows): 15 gap(s)
+## Floor b: servable locked facts (train >= 5 distinct situations, valid >= 1 where the fact count allows): 10 gap(s)
 
 | what | side | current | floor |
 |---|---|---|---|
@@ -65,14 +65,9 @@ Data: `datasets/qwen17_v18` (audit report sha256 `b6b3a61ddc478fa5294bb7aa93f2c4
 | fact council_service_levy_in_lieu_of_produce_cess [business_licence_levies] | valid | 1 | 2 |
 | fact employment_particulars_required [employment_terms] | train | 4 | 5 |
 | fact gn605a_effective_date [minimum_wage] | train | 4 | 5 |
-| fact market_dues_no_national_amount [business_licence_levies] | train | 4 | 5 |
-| fact osha_registration_before_operations [osha] | train | 1 | 5 |
-| fact presumptive_excluded_services [income_tax] | train | 4 | 5 |
-| fact sdl_calculation_example [sdl] | train | 4 | 5 |
+| fact osha_registration_before_operations [osha] | train | 4 | 5 |
 | fact severance_pay_income_tax [income_tax] | train | 4 | 5 |
 | fact tin_apply_duty_scope [tax_administration] | train | 2 | 5 |
-| fact vat_exempt_education_materials [vat] | train | 4 | 5 |
-| fact vat_exempt_education_materials_other [vat] | train | 4 | 5 |
 | fact wcf_new_employer_registration [wcf] | train | 3 | 5 |
 
 ## Floor f: abstain share and audit: 0 gap(s)
@@ -83,43 +78,43 @@ Data: `datasets/qwen17_v18` (audit report sha256 `b6b3a61ddc478fa5294bb7aa93f2c4
 ### a: writer answers per topic (train / valid)
 | topic | train | valid |
 |---|---|---|
-| business_licence_levies | 206 | 79 |
-| company_registration | 508 | 195 |
+| business_licence_levies | 230 | 84 |
+| company_registration | 509 | 195 |
 | efd | 142 | 15 |
-| employment_terms | 716 | 208 |
-| income_tax | 308 | 112 |
-| minimum_wage | 284 | 84 |
-| non_citizen_rules | 1154 | 232 |
+| employment_terms | 717 | 208 |
+| income_tax | 322 | 114 |
+| minimum_wage | 284 | 82 |
+| non_citizen_rules | 1168 | 236 |
 | nssf | 574 | 82 |
-| osha | 220 | 98 |
-| paye | 458 | 83 |
-| sdl | 478 | 79 |
-| tax_administration | 283 | 71 |
+| osha | 228 | 100 |
+| paye | 472 | 85 |
+| sdl | 488 | 79 |
+| tax_administration | 283 | 72 |
 | trademarks_ip | 32 | 18 |
-| vat | 953 | 330 |
-| wcf | 241 | 132 |
+| vat | 973 | 336 |
+| wcf | 241 | 133 |
 | withholding_tax | 171 | 42 |
 
-### e: share of the writer rows by topic (train 7661 rows, valid 1476 rows)
+### e: share of the writer rows by topic (train 7814 rows, valid 1502 rows)
 | topic | train share | valid share |
 |---|---|---|
-| business_licence_levies | 0.035 | 0.0657 |
-| company_registration | 0.0834 | 0.0955 |
-| efd | 0.0197 | 0.0149 |
-| employment_terms | 0.1086 | 0.1016 |
-| income_tax | 0.0461 | 0.0684 |
-| minimum_wage | 0.0356 | 0.0318 |
-| non_citizen_rules | 0.1753 | 0.1314 |
-| nssf | 0.0882 | 0.0339 |
-| osha | 0.0339 | 0.0305 |
-| other | 0.0018 | 0.0054 |
-| paye | 0.0587 | 0.0461 |
-| sdl | 0.0651 | 0.0515 |
-| tax_administration | 0.0412 | 0.0447 |
-| trademarks_ip | 0.0051 | 0.0163 |
-| vat | 0.1441 | 0.1972 |
-| wcf | 0.0324 | 0.0332 |
-| withholding_tax | 0.0256 | 0.0318 |
+| business_licence_levies | 0.0383 | 0.0679 |
+| company_registration | 0.0819 | 0.0939 |
+| efd | 0.0193 | 0.0146 |
+| employment_terms | 0.1065 | 0.0999 |
+| income_tax | 0.0476 | 0.0686 |
+| minimum_wage | 0.0349 | 0.03 |
+| non_citizen_rules | 0.1742 | 0.1325 |
+| nssf | 0.0863 | 0.0333 |
+| osha | 0.0349 | 0.0313 |
+| other | 0.0035 | 0.0067 |
+| paye | 0.0601 | 0.0466 |
+| sdl | 0.0655 | 0.0506 |
+| tax_administration | 0.0404 | 0.0446 |
+| trademarks_ip | 0.005 | 0.016 |
+| vat | 0.1447 | 0.1991 |
+| wcf | 0.0317 | 0.0333 |
+| withholding_tax | 0.0251 | 0.0313 |
 
 ### c: understand rules
 | rule | train | valid |
@@ -190,120 +185,120 @@ Data: `datasets/qwen17_v18` (audit report sha256 `b6b3a61ddc478fa5294bb7aa93f2c4
 | abuse | 78 | 24 |
 
 ### f
-abstain share of the train answers: 0.1861; audit failures in the pinned report: 0
+abstain share of the train answers: 0.1869; audit failures in the pinned report: 0
 
 
 ### b: servable locked facts, distinct situations, facts below a floor first. STRICT = rows whose own source statement is the fact (the measure); LITERAL = the floors file's wording, whose 'or' clause also counts a fact shown only as a distractor (see the erratum)
 | fact | topic | train | valid | literal train | literal valid |
 |---|---|---|---|---|---|
-| osha_registration_before_operations | osha | 1 | 2 | 24 | 7 |
-| tin_apply_duty_scope | tax_administration | 2 | 27 | 31 | 33 |
-| business_licence_late_penalty | business_licence_levies | 3 | 1 | 24 | 5 |
+| tin_apply_duty_scope | tax_administration | 2 | 27 | 31 | 32 |
+| business_licence_late_penalty | business_licence_levies | 3 | 1 | 19 | 6 |
 | wcf_new_employer_registration | wcf | 3 | 82 | 42 | 90 |
-| business_licence_group_a_brela_vs_council | business_licence_levies | 4 | 1 | 28 | 6 |
-| business_licence_one_per_place | business_licence_levies | 4 | 2 | 23 | 6 |
+| business_licence_group_a_brela_vs_council | business_licence_levies | 4 | 1 | 24 | 8 |
+| business_licence_one_per_place | business_licence_levies | 4 | 2 | 22 | 9 |
 | employment_particulars_required | employment_terms | 4 | 28 | 53 | 40 |
-| gn605a_effective_date | minimum_wage | 4 | 41 | 35 | 45 |
-| market_dues_no_national_amount | business_licence_levies | 4 | 2 | 4 | 2 |
-| presumptive_excluded_services | income_tax | 4 | 2 | 49 | 14 |
-| sdl_calculation_example | sdl | 4 | 2 | 40 | 4 |
-| severance_pay_income_tax | income_tax | 4 | 24 | 36 | 32 |
-| vat_exempt_education_materials | vat | 4 | 22 | 36 | 28 |
-| vat_exempt_education_materials_other | vat | 4 | 2 | 39 | 7 |
-| business_licence_display_inspection | business_licence_levies | 5 | 2 | 20 | 11 |
-| business_licence_eligibility_age_other_permits | business_licence_levies | 5 | 2 | 14 | 8 |
-| business_licence_fee_paid_where | business_licence_levies | 5 | 2 | 22 | 8 |
-| business_licence_penalty_trading_without | business_licence_levies | 5 | 2 | 19 | 7 |
-| business_licence_penalty_within_21_days | business_licence_levies | 5 | 2 | 24 | 6 |
-| business_licence_renewal_tax_clearance | business_licence_levies | 5 | 2 | 18 | 5 |
-| business_licence_who_needs | business_licence_levies | 5 | 2 | 23 | 9 |
-| company_annual_return_deadline | company_registration | 5 | 29 | 30 | 36 |
-| council_hotel_levy_rate_current | business_licence_levies | 5 | 2 | 19 | 9 |
-| council_service_levy_in_lieu_of_produce_cess | business_licence_levies | 5 | 1 | 23 | 5 |
-| council_service_levy_non_corporate_schedule_conflict_current | business_licence_levies | 5 | 2 | 20 | 8 |
-| council_service_levy_rate_current | business_licence_levies | 5 | 2 | 18 | 7 |
-| council_service_levy_who_pays_threshold | business_licence_levies | 5 | 2 | 21 | 6 |
-| gn487a_effective_date | non_citizen_rules | 5 | 23 | 18 | 34 |
-| gn487a_shareholder_vs_operator_distinction | non_citizen_rules | 5 | 2 | 24 | 10 |
-| market_dues_exemptions | business_licence_levies | 5 | 2 | 15 | 7 |
-| paye_bands_with_examples | paye | 5 | 2 | 56 | 11 |
-| tmda_replaces_tfda | other | 5 | 2 | 15 | 3 |
-| paternity_leave_days | employment_terms | 7 | 63 | 51 | 78 |
+| gn605a_effective_date | minimum_wage | 4 | 41 | 35 | 44 |
+| osha_registration_before_operations | osha | 4 | 3 | 27 | 8 |
+| severance_pay_income_tax | income_tax | 4 | 24 | 37 | 31 |
+| business_licence_display_inspection | business_licence_levies | 5 | 2 | 29 | 6 |
+| business_licence_eligibility_age_other_permits | business_licence_levies | 5 | 2 | 15 | 7 |
+| business_licence_fee_paid_where | business_licence_levies | 5 | 2 | 28 | 8 |
+| business_licence_penalty_trading_without | business_licence_levies | 5 | 2 | 23 | 9 |
+| business_licence_penalty_within_21_days | business_licence_levies | 5 | 2 | 25 | 4 |
+| business_licence_renewal_tax_clearance | business_licence_levies | 5 | 2 | 18 | 6 |
+| business_licence_who_needs | business_licence_levies | 5 | 2 | 20 | 8 |
+| company_annual_return_deadline | company_registration | 5 | 29 | 32 | 36 |
+| council_hotel_levy_rate_current | business_licence_levies | 5 | 2 | 24 | 8 |
+| council_service_levy_in_lieu_of_produce_cess | business_licence_levies | 5 | 1 | 28 | 7 |
+| council_service_levy_non_corporate_schedule_conflict_current | business_licence_levies | 5 | 2 | 17 | 7 |
+| council_service_levy_rate_current | business_licence_levies | 5 | 2 | 22 | 8 |
+| council_service_levy_who_pays_threshold | business_licence_levies | 5 | 2 | 27 | 5 |
+| gn487a_effective_date | non_citizen_rules | 5 | 23 | 18 | 33 |
+| paternity_leave_days | employment_terms | 7 | 63 | 51 | 77 |
 | vat_credit_sale_timing | vat | 7 | 29 | 39 | 38 |
-| elra_unfair_termination_six_months | employment_terms | 9 | 1 | 50 | 18 |
-| vat_withholding_mixed_supply | vat | 9 | 2 | 41 | 12 |
-| brela_striking_off_non_filing | company_registration | 10 | 2 | 41 | 11 |
-| dividend_withholding_rate | withholding_tax | 10 | 1 | 20 | 3 |
-| gn487a_nature | non_citizen_rules | 10 | 1 | 23 | 2 |
-| professional_service_fee_wht | withholding_tax | 10 | 3 | 40 | 6 |
-| corporate_income_tax_return | income_tax | 11 | 1 | 38 | 6 |
-| gn605a_increment_range | minimum_wage | 11 | 2 | 48 | 13 |
-| medical_services_vat_exempt | vat | 11 | 2 | 38 | 16 |
-| vat_exports_zero_rated | vat | 11 | 2 | 57 | 8 |
-| elra_other_paid_leave | employment_terms | 12 | 1 | 70 | 11 |
-| employment_particulars_keeping | employment_terms | 12 | 2 | 63 | 15 |
-| gn605a_issuer | minimum_wage | 12 | 2 | 36 | 8 |
-| input_vat_passenger_vehicle | vat | 12 | 2 | 56 | 14 |
-| penalty_imprisonment_non_citizen | non_citizen_rules | 12 | 2 | 114 | 14 |
-| penalty_imprisonment_tanzanian_citizen | non_citizen_rules | 12 | 2 | 114 | 16 |
-| permit_class_b_employed | non_citizen_rules | 12 | 2 | 114 | 18 |
-| vat_refund_deadline | vat | 12 | 1 | 37 | 8 |
-| vat_withholding_goods | vat | 12 | 2 | 34 | 13 |
+| vat_exempt_education_materials | vat | 7 | 23 | 38 | 34 |
+| market_dues_no_national_amount | business_licence_levies | 8 | 3 | 8 | 3 |
+| sdl_calculation_example | sdl | 8 | 2 | 45 | 9 |
+| elra_unfair_termination_six_months | employment_terms | 9 | 1 | 53 | 15 |
+| presumptive_excluded_services | income_tax | 9 | 3 | 54 | 15 |
+| vat_exempt_education_materials_other | vat | 9 | 3 | 45 | 6 |
+| vat_withholding_mixed_supply | vat | 9 | 2 | 39 | 12 |
+| brela_striking_off_non_filing | company_registration | 10 | 2 | 41 | 14 |
+| dividend_withholding_rate | withholding_tax | 10 | 1 | 19 | 1 |
+| gn487a_nature | non_citizen_rules | 10 | 1 | 25 | 3 |
+| gn487a_shareholder_vs_operator_distinction | non_citizen_rules | 10 | 3 | 29 | 9 |
+| market_dues_exemptions | business_licence_levies | 10 | 3 | 20 | 5 |
+| paye_bands_with_examples | paye | 10 | 3 | 61 | 9 |
+| professional_service_fee_wht | withholding_tax | 10 | 3 | 39 | 6 |
+| tmda_replaces_tfda | other | 10 | 3 | 20 | 5 |
+| corporate_income_tax_return | income_tax | 11 | 1 | 36 | 11 |
+| gn605a_increment_range | minimum_wage | 11 | 1 | 51 | 14 |
+| medical_services_vat_exempt | vat | 11 | 2 | 38 | 13 |
+| vat_exports_zero_rated | vat | 11 | 2 | 57 | 14 |
+| elra_other_paid_leave | employment_terms | 12 | 1 | 70 | 12 |
+| employment_particulars_keeping | employment_terms | 12 | 2 | 61 | 18 |
+| gn605a_issuer | minimum_wage | 12 | 2 | 36 | 7 |
+| input_vat_passenger_vehicle | vat | 12 | 2 | 55 | 13 |
+| penalty_imprisonment_non_citizen | non_citizen_rules | 12 | 2 | 117 | 11 |
+| penalty_imprisonment_tanzanian_citizen | non_citizen_rules | 12 | 2 | 119 | 19 |
+| permit_class_b_employed | non_citizen_rules | 12 | 2 | 116 | 16 |
+| vat_refund_deadline | vat | 12 | 1 | 35 | 10 |
+| vat_withholding_goods | vat | 12 | 2 | 38 | 10 |
 | elra_application_scope | employment_terms | 13 | 1 | 51 | 10 |
-| elra_unpaid_leave | employment_terms | 13 | 2 | 55 | 15 |
-| gn487a_transitional_provision | non_citizen_rules | 13 | 1 | 23 | 5 |
-| loss_carryforward_finance_act_2024 | income_tax | 13 | 2 | 50 | 13 |
-| medicines_vat_exempt | vat | 13 | 2 | 42 | 14 |
-| sdl_base_includes_allowances | sdl | 13 | 2 | 54 | 10 |
-| sdl_deemed_month_of_payment | sdl | 13 | 2 | 54 | 6 |
-| unfair_termination_compensation | employment_terms | 13 | 2 | 53 | 10 |
-| vat_education_services_exempt | vat | 13 | 2 | 49 | 17 |
-| vat_exempt_unprocessed_agricultural_produce | vat | 13 | 2 | 52 | 15 |
-| vat_late_registration_penalty | vat | 13 | 2 | 45 | 10 |
-| vat_refund_when | vat | 13 | 2 | 44 | 16 |
+| elra_unpaid_leave | employment_terms | 13 | 2 | 60 | 18 |
+| gn487a_transitional_provision | non_citizen_rules | 13 | 1 | 25 | 6 |
+| loss_carryforward_finance_act_2024 | income_tax | 13 | 2 | 49 | 12 |
+| medicines_vat_exempt | vat | 13 | 2 | 43 | 12 |
+| sdl_base_includes_allowances | sdl | 13 | 2 | 55 | 11 |
+| sdl_deemed_month_of_payment | sdl | 13 | 2 | 53 | 8 |
+| unfair_termination_compensation | employment_terms | 13 | 2 | 51 | 10 |
+| vat_education_services_exempt | vat | 13 | 2 | 52 | 17 |
+| vat_exempt_unprocessed_agricultural_produce | vat | 13 | 2 | 53 | 15 |
+| vat_late_registration_penalty | vat | 13 | 2 | 46 | 11 |
+| vat_refund_when | vat | 13 | 2 | 47 | 20 |
 | brela_business_structures | company_registration | 14 | 2 | 14 | 2 |
-| commissioner_objection_deadline | tax_administration | 14 | 2 | 66 | 9 |
-| elra_sick_leave | employment_terms | 14 | 1 | 58 | 19 |
-| late_return_penalty | tax_administration | 14 | 2 | 61 | 11 |
-| objection_extension_statutory_right | tax_administration | 14 | 2 | 30 | 21 |
-| paye_band_2_rate | paye | 14 | 2 | 48 | 13 |
-| trab_appeal_two_steps | tax_administration | 14 | 1 | 45 | 8 |
-| vat_insurance_exempt_kinds | vat | 14 | 1 | 49 | 11 |
-| vat_residential_property_exempt | vat | 14 | 2 | 43 | 8 |
-| wcf_paid_to_fund_not_tra | wcf | 14 | 2 | 31 | 14 |
-| working_hours_limits | employment_terms | 14 | 2 | 49 | 9 |
-| elra_paid_leave_six_months | employment_terms | 15 | 1 | 62 | 9 |
-| nssf_coverage_scope | nssf | 15 | 1 | 44 | 6 |
-| osha_vs_wcf_roles | osha | 15 | 2 | 44 | 10 |
-| paye_all_bands_sequence | paye | 15 | 2 | 48 | 3 |
-| penalty_fine_tanzanian_citizen | non_citizen_rules | 15 | 2 | 118 | 15 |
-| permit_class_a_investor | non_citizen_rules | 15 | 2 | 116 | 12 |
-| sdl_full_name | sdl | 15 | 2 | 69 | 9 |
-| vat_withholding_formula_correct | vat | 15 | 2 | 35 | 10 |
+| commissioner_objection_deadline | tax_administration | 14 | 2 | 65 | 13 |
+| elra_sick_leave | employment_terms | 14 | 1 | 58 | 18 |
+| late_return_penalty | tax_administration | 14 | 2 | 64 | 8 |
+| objection_extension_statutory_right | tax_administration | 14 | 2 | 29 | 12 |
+| paye_band_2_rate | paye | 14 | 2 | 49 | 14 |
+| trab_appeal_two_steps | tax_administration | 14 | 2 | 44 | 11 |
+| vat_insurance_exempt_kinds | vat | 14 | 1 | 51 | 13 |
+| vat_residential_property_exempt | vat | 14 | 2 | 41 | 8 |
+| wcf_paid_to_fund_not_tra | wcf | 14 | 2 | 32 | 15 |
+| working_hours_limits | employment_terms | 14 | 2 | 49 | 7 |
+| elra_paid_leave_six_months | employment_terms | 15 | 1 | 58 | 10 |
+| nssf_coverage_scope | nssf | 15 | 1 | 43 | 5 |
+| osha_vs_wcf_roles | osha | 15 | 2 | 46 | 10 |
+| paye_all_bands_sequence | paye | 15 | 2 | 46 | 6 |
+| penalty_fine_tanzanian_citizen | non_citizen_rules | 15 | 2 | 117 | 14 |
+| permit_class_a_investor | non_citizen_rules | 15 | 2 | 125 | 12 |
+| sdl_full_name | sdl | 15 | 2 | 69 | 8 |
+| vat_withholding_formula_correct | vat | 15 | 2 | 38 | 13 |
 | individual_income_tax_return | income_tax | 16 | 2 | 46 | 13 |
-| provisional_tax_instalments | income_tax | 16 | 1 | 51 | 11 |
-| small_headcount_still_register | osha | 16 | 1 | 41 | 6 |
-| wcf_threshold_no_minimum | wcf | 16 | 2 | 36 | 14 |
-| record_keeping_period | tax_administration | 17 | 2 | 63 | 16 |
-| zanzibar_individual_income_tax_same_bands | paye | 18 | 3 | 56 | 3 |
-| gn487a_penalty_noncitizen | non_citizen_rules | 19 | 2 | 30 | 9 |
-| elra_night_work | employment_terms | 20 | 1 | 61 | 8 |
-| paye_penalty_rate | paye | 20 | 2 | 74 | 11 |
-| vat_withholding_services | vat | 20 | 2 | 47 | 10 |
-| maternity_leave_premature_birth | employment_terms | 21 | 1 | 68 | 16 |
-| severance_pay | employment_terms | 21 | 2 | 57 | 18 |
-| wht_deadline | withholding_tax | 22 | 3 | 49 | 9 |
-| termination_notice_period | employment_terms | 23 | 2 | 62 | 15 |
-| overtime_pay_rate | employment_terms | 24 | 2 | 80 | 12 |
-| vat_registration_who_must | vat | 24 | 2 | 54 | 16 |
-| wcf_contribution_base | wcf | 24 | 2 | 51 | 22 |
-| paye_base_employment_income | paye | 25 | 1 | 57 | 11 |
-| paye_bands_monthly_2025_26 | paye | 26 | 1 | 50 | 10 |
-| corporate_tax_rate | income_tax | 28 | 2 | 55 | 20 |
-| domestic_worker_minimum_wage | minimum_wage | 28 | 2 | 51 | 13 |
-| sdl_threshold | sdl | 29 | 2 | 66 | 12 |
-| maternity_leave_days | employment_terms | 30 | 2 | 70 | 18 |
-| annual_leave_days | employment_terms | 31 | 2 | 68 | 25 |
+| provisional_tax_instalments | income_tax | 16 | 1 | 57 | 10 |
+| small_headcount_still_register | osha | 16 | 1 | 42 | 6 |
+| wcf_threshold_no_minimum | wcf | 16 | 2 | 35 | 13 |
+| record_keeping_period | tax_administration | 17 | 2 | 63 | 20 |
+| zanzibar_individual_income_tax_same_bands | paye | 18 | 3 | 55 | 4 |
+| gn487a_penalty_noncitizen | non_citizen_rules | 19 | 2 | 31 | 10 |
+| elra_night_work | employment_terms | 20 | 1 | 58 | 6 |
+| paye_penalty_rate | paye | 20 | 2 | 76 | 14 |
+| vat_withholding_services | vat | 20 | 2 | 47 | 9 |
+| maternity_leave_premature_birth | employment_terms | 21 | 1 | 64 | 17 |
+| severance_pay | employment_terms | 21 | 2 | 63 | 19 |
+| wht_deadline | withholding_tax | 22 | 3 | 49 | 10 |
+| termination_notice_period | employment_terms | 23 | 2 | 63 | 15 |
+| overtime_pay_rate | employment_terms | 24 | 2 | 82 | 9 |
+| vat_registration_who_must | vat | 24 | 2 | 54 | 14 |
+| wcf_contribution_base | wcf | 24 | 2 | 48 | 21 |
+| paye_base_employment_income | paye | 25 | 1 | 60 | 13 |
+| paye_bands_monthly_2025_26 | paye | 26 | 1 | 51 | 6 |
+| corporate_tax_rate | income_tax | 28 | 2 | 52 | 18 |
+| domestic_worker_minimum_wage | minimum_wage | 28 | 2 | 51 | 16 |
+| sdl_threshold | sdl | 29 | 2 | 70 | 12 |
+| maternity_leave_days | employment_terms | 30 | 2 | 75 | 18 |
+| annual_leave_days | employment_terms | 31 | 2 | 71 | 25 |
 | tin_apply_deadline | tax_administration | 38 | 1 | 76 | 12 |
-| paye_remittance_deadline | paye | 46 | 1 | 90 | 10 |
-| sdl_payer | sdl | 52 | 2 | 96 | 9 |
+| paye_remittance_deadline | paye | 46 | 1 | 97 | 13 |
+| sdl_payer | sdl | 52 | 2 | 95 | 9 |

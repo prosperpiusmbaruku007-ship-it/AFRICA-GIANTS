@@ -143,7 +143,7 @@ def test_no_train_row_is_a_near_duplicate_of_a_valid_question():
 @built
 def test_every_row_that_says_neither_fact_answers_has_facts_that_cannot_answer():
     import build_dataset as B
-    rows = [r for r in _jl(os.path.join(V18, "train.jsonl")) + _jl(os.path.join(V18, "valid.jsonl")) if r.get("rule_id") in ("H08", "H09") and r["kind"] == "answer"]
+    rows = [r for r in _jl(os.path.join(V18, "train.jsonl")) + _jl(os.path.join(V18, "valid.jsonl")) if r.get("rule_id") in ("H08", "H09") and r["kind"] == "answer" and r.get("v18_class") != "zanzibar_mainland"]      # the Zanzibar-asks-a-Mainland-fact rows (founder, 2026-12-12) deliberately carry the Mainland fact in the context and abstain on jurisdiction; audit A13 holds them
     assert len(rows) > 100 and all(r["covers"] is False and r["answer"] == "" for r in rows)
     bad = []
     for r in rows:
