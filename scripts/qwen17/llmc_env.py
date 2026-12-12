@@ -9,22 +9,27 @@ VERSION = "0.15.0"                  # released 2026-10-28 (older than two weeks)
 EXTRA_PACKAGES = ("datasets", "accelerate", "safetensors", "sentencepiece")
 
 
-def build_commands(venv, version=VERSION, extra=EXTRA_PACKAGES, python_exe=None, py_version=PY_VERSION):
+def build_commands(venv, version=VERSION, extra=EXTRA_PACKAGES, python_exe=None, py_version=PY_VERSION, torch_backend=None):
+    """torch_backend (requant check, 2026-12-12): e.g. "cu126", from requant_gpu.pick_backend(driver CUDA). When given, torch is pinned to the wheel built for a CUDA the DRIVER can run (requant2 may have compressed on the CPU because the default
+    PyPI torch needs a newer driver than Kaggle's) and the same --torch-backend is passed to the llmcompressor install, so the resolver cannot swap it back. None keeps the original commands."""
     py = python_exe or sys.executable
     vpy = venv + "/bin/python"
     pkgs = ["llmcompressor==" + version] + list(extra)
+    tb = ["--torch-backend", torch_backend] if torch_backend else []
+    torch_step = [("install the torch build for the driver (%s)" % torch_backend, [py, "-m", "uv", "pip", "install", "--python", vpy, "--torch-backend", torch_backend, "torch>=2.10,<=2.14.1"])] if torch_backend else []
     return [
         ("install uv", [py, "-m", "pip", "install", "-q", "uv"]),
         ("create the venv (uv, Python %s, no pip)" % py_version, [py, "-m", "uv", "venv", "--python", py_version, venv]),
-        ("pre-flight: resolve llmcompressor==%s without downloading it" % version, [py, "-m", "uv", "pip", "install", "--dry-run", "--python", vpy] + pkgs),
-        ("install into the venv", [py, "-m", "uv", "pip", "install", "--python", vpy] + pkgs),
+        ("pre-flight: resolve llmcompressor==%s without downloading it" % version, [py, "-m", "uv", "pip", "install", "--dry-run", "--python", vpy] + tb + pkgs),
+    ] + torch_step + [
+        ("install into the venv", [py, "-m", "uv", "pip", "install", "--python", vpy] + tb + pkgs),
         ("verify the installed llmcompressor version", [vpy, "-c", "import importlib.metadata as m; print(m.version('llmcompressor'))"]),
     ]
 
 
-def preflight_and_install(venv, version=VERSION, extra=EXTRA_PACKAGES, run=subprocess.run, python_exe=None, log=print):
+def preflight_and_install(venv, version=VERSION, extra=EXTRA_PACKAGES, run=subprocess.run, python_exe=None, log=print, torch_backend=None):
     out = {"ok": False, "vpy": venv + "/bin/python", "version": version, "failed_step": None, "error": None, "steps": []}
-    for name, cmd in build_commands(venv, version, extra, python_exe):
+    for name, cmd in build_commands(venv, version, extra, python_exe, torch_backend=torch_backend):
         p = run(cmd, capture_output=True, text=True)
         out["steps"].append({"step": name, "rc": p.returncode})
         if p.returncode == 0 and name.startswith("verify"):

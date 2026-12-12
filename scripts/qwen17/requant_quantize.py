@@ -83,6 +83,11 @@ def run(cfg, log=print):
     from datasets import Dataset
     from llmcompressor import oneshot
     AWQModifier, QuantizationModifier = load_modifiers()
+    if cfg.get("require_cuda", True):
+        # requant2 (2026-12-12) may have compressed on the CPU for ~6.8 h ("No accelerator available!"). A quantizer that cannot see a GPU now REFUSES instead of crawling; the recipe and calibration are untouched.
+        import torch
+        log("[quantize] torch %s, built for CUDA %s, cuda available: %s, devices: %s" % (torch.__version__, torch.version.cuda, torch.cuda.is_available(), [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]))
+        assert torch.cuda.is_available(), "No accelerator: torch %s (CUDA build %s) cannot see a GPU, so llmcompressor would compress on the CPU (hours): refused" % (torch.__version__, torch.version.cuda)
     texts = json.load(open(cfg["calibration_json"], encoding="utf-8"))
     assert isinstance(texts, list) and len(texts) == int(cfg.get("num_samples", 256)) and all(isinstance(t, str) and t for t in texts), "the calibration file is not the pinned 256 texts"
     spec = build_recipe_spec()

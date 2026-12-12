@@ -23,6 +23,19 @@ def latest(files, label):
     return ts[-1] if ts else None
 
 
+def summarize_check(dest):
+    """The requant pipeline check (label requant_check) writes smoke_out/requant_check_report.json: print its stages and the projection. Returns the lines (empty when the file is absent)."""
+    import json
+    p = os.path.join(dest, "smoke_out", "requant_check_report.json")
+    if not os.path.exists(p):
+        return []
+    r = json.load(open(p, encoding="utf-8"))
+    lines = ["%-24s %-8s %s" % (k, v.get("status"), (v.get("detail") or "")[:140]) for k, v in r.get("stages", {}).items()]
+    q = r.get("real_quantize") or {}
+    lines.append("projected full quantize: %s | wall %s min | watchdog fired: %s" % (("%.2f h" % q["projected_total_h"]) if q.get("projected_total_h") is not None else "not known", r.get("wall_min"), (r.get("watchdog") or {}).get("fired")))
+    return lines
+
+
 def main(argv):
     if not argv:
         print(__doc__)
@@ -48,6 +61,8 @@ def main(argv):
                 dst.write(src.read())
             n += 1
     print("fetched %d files -> %s" % (n, dest))
+    for line in summarize_check(dest):
+        print(line)
     return 0
 
 

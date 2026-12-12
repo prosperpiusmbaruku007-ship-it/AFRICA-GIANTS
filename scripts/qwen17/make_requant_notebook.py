@@ -15,7 +15,7 @@ import make_eval_notebook as M  # noqa: E402
 
 REPO = M.REPO
 OUT = os.path.join(REPO, "qwen17_kaggle", "requant_qwen17.ipynb")
-PINNED = ["scripts/qwen17/" + f for f in ("requant_merge.py", "requant_quantize.py", "requant_eval_worker.py", "requant_score.py", "requant_calibration.py", "llmc_env.py", "vllm_env.py", "nf4_retest_worker.py", "nf4_retest_score.py", "report_upload.py")] + [
+PINNED = ["scripts/qwen17/" + f for f in ("requant_merge.py", "requant_quantize.py", "requant_eval_worker.py", "requant_score.py", "requant_calibration.py", "llmc_env.py", "vllm_env.py", "nf4_retest_worker.py", "nf4_retest_score.py", "report_upload.py", "requant_gpu.py", "requant_watch.py")] + [
     "chike/think_guard.py", "chike/prompting.py", "chike/core_v2/phrase.py", "chike/core_v2/frame.py", "eval/controls/nf4_retest_2026_12_10/retest_set.json", "eval/controls/requant_2026_12_10/calibration_ids.json"]
 
 C1 = r'''# CELL 1 - SETTINGS. MERGE + RE-QUANTIZE (pre-registered; docs/decisions/2026-12-10_requant_preregistration.md). NOTHING here deploys anything.
@@ -80,9 +80,20 @@ import vllm_env, llmc_env
 VENV_V, VENV_L = BIG + "/venv_vllm", BIG + "/venv_llmc"
 ENV_V = vllm_env.preflight_and_install(VENV_V, VLLM_VERSION)
 if not ENV_V["ok"]: raise SystemExit("vLLM %s cannot be installed (failed at: %s). Nothing was downloaded. %s" % (VLLM_VERSION, ENV_V["failed_step"], ENV_V["error"]))
-ENV_L = llmc_env.preflight_and_install(VENV_L, LLMC_VERSION)
+import requant_gpu as RG, requant_watch as RW
+DRV = RG.parse_driver_cuda(subprocess.run(["nvidia-smi"], capture_output=True, text=True).stdout); BACKEND, BNOTE = RG.pick_backend(DRV)
+print("driver CUDA:", DRV, "| torch backend for the llmc venv:", BACKEND, "|", BNOTE)
+if BACKEND is None: raise SystemExit("GPU PRE-FLIGHT FAILED before any download: %s. Nothing was downloaded; no GPU time was spent." % BNOTE)
+ENV_L = llmc_env.preflight_and_install(VENV_L, LLMC_VERSION, torch_backend=BACKEND)
 if not ENV_L["ok"]: raise SystemExit("llmcompressor %s cannot be installed (failed at: %s). Nothing was downloaded. %s" % (LLMC_VERSION, ENV_L["failed_step"], ENV_L["error"]))
 print("vllm", ENV_V["installed_version"], "| llmcompressor", ENV_L["installed_version"], "| after the envs, free disk GB:", round(shutil.disk_usage(BIG).free / 1e9, 1))
+# GPU PRE-FLIGHT (requant2, 2026-12-12: ~6.8 h inside quantize, suspected CPU compression). In BOTH venvs with the GPUs visible: torch.cuda.is_available(), the devices are T4s, an fp16 matmul runs on cuda:0. Fail = stop, before any download.
+for _nm, _env in (("llmc", ENV_L), ("vllm", ENV_V)):
+    _p = subprocess.run([_env["vpy"], REPO_DIR + "/scripts/qwen17/requant_gpu.py", "--check"], capture_output=True, text=True)
+    try: _d = json.loads((_p.stdout or "").strip().splitlines()[-1])
+    except Exception: _d = {"problems": ["no result: " + ((_p.stderr or "") + (_p.stdout or ""))[-300:]]}
+    print("GPU check in the %s venv:" % _nm, json.dumps({k: _d.get(k) for k in ("torch", "torch_cuda", "driver_cuda", "cuda_available", "devices", "matmul_ok", "problems")}))
+    if _d["problems"]: raise SystemExit("GPU PRE-FLIGHT FAILED in the %s venv before any download: %s. Nothing was downloaded; no GPU time was spent. Send me this line." % (_nm, _d["problems"]))
 # RECIPE PRE-FLIGHT (requant1, 2026-12-12: the quantize step died in 0.01 h on a deprecated AWQModifier import). Inside the llmc venv, CPU only, BEFORE the base download: build the recipe exactly as the quantizer does and
 # require a FLAT list of exactly 2 modifiers, the first the transform AWQModifier, the second a QuantizationModifier whose has_config() is True. A failure costs minutes, not GPU time.
 rp = subprocess.run([ENV_L["vpy"], REPO_DIR + "/scripts/qwen17/requant_quantize.py", "--preflight-recipe"], capture_output=True, text=True, env=dict(os.environ, CUDA_VISIBLE_DEVICES=""))
@@ -128,10 +139,21 @@ print("free disk GB after the merge:", round(shutil.disk_usage(BIG).free / 1e9, 
 C6 = r'''# CELL 6 - QUANTIZE (ONE calibration, no second try): LLM Compressor, own venv, GPU 0, activations offloaded to the CPU. Then the merged bf16 copy is deleted.
 QOUT = BIG + "/quantized"
 qcfg = {"merged_dir": MERGED, "out_dir": QOUT, "calibration_json": BIG + "/calibration_texts.json", "num_samples": 256, "max_seq_length": 2048}
+qcfg["require_cuda"] = True
 json.dump(qcfg, open(WORK + "/requant_cfg_quantize.json", "w"), indent=1)
 t3 = time.time()
-with open(WORK + "/requant_quantize.log", "w") as lf:
-    qp = subprocess.run([ENV_L["vpy"], REPO_DIR + "/scripts/qwen17/requant_quantize.py", WORK + "/requant_cfg_quantize.json"], stdout=lf, stderr=subprocess.STDOUT, env=dict(os.environ, CUDA_VISIBLE_DEVICES="0", TOKENIZERS_PARALLELISM="false", PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"), cwd=WORK)
+QLOG = WORK + "/requant_quantize.log"
+qproc = subprocess.Popen([ENV_L["vpy"], REPO_DIR + "/scripts/qwen17/requant_quantize.py", WORK + "/requant_cfg_quantize.json"], stdout=open(QLOG, "w"), stderr=subprocess.STDOUT, start_new_session=True,
+                         env=dict(os.environ, CUDA_VISIBLE_DEVICES="0", TOKENIZERS_PARALLELISM="false", PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"), cwd=WORK)
+# STREAMED PROGRESS + WATCHDOG (requant2 ran ~6.8 h with no exit line and no way to tell whether it was moving): every layer is printed as it starts; the quantizer is KILLED if no new layer appears for 25 minutes, or if the projection
+# (from layers 1-2) exceeds 3.5 h, or if it prints no layer marker at all for 40 minutes. A kill is CANNOT EVALUATE, not a fail of the method.
+QM = RW.monitor(qproc.poll, lambda: RW.kill_tree(qproc), lambda: open(QLOG, errors="replace").read(), max_idle_s=25 * 60, max_projected_h=3.5, no_marker_grace_s=40 * 60, every_s=20)
+print("quantize monitor:", json.dumps({k: v for k, v in QM.items() if k != "log_tail"}))
+_cpu = RG.log_shows_cpu(open(QLOG, errors="replace").read())
+if _cpu: print("WARNING: the quantizer log says it is not using an accelerator:", _cpu[:3])
+if QM["ended"] != "exited": raise SystemExit("QUANTIZER STOPPED BY THE WATCHDOG (%s; layers started %s/%s; projected %s h): CANNOT EVALUATE, not a fail of the method. Log tail:\n%s" % (QM["ended"], QM["layers_started"], QM["total_layers"], QM["projected_total_h"], QM["log_tail"][-600:]))
+class _R: pass
+qp = _R(); qp.returncode = QM["exit_code"]
 print("quantize exit code %s after %.2f h" % (qp.returncode, (time.time() - t3) / 3600))
 print(open(WORK + "/requant_quantize.log").read()[-1500:])
 import requant_quantize as RQ
