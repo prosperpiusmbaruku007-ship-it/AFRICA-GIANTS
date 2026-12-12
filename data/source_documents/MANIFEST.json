@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 116,
-    "declared": 64,
+    "files": 117,
+    "declared": 65,
     "undeclared": 52,
     "superseded": 3
   },
@@ -272,6 +272,16 @@
       "edition_evidence": "cover: 'CHAPTER 290 THE LOCAL GOVERNMENT FINANCE ACT [PRINCIPAL LEGISLATION] REVISED EDITION 2019. This Edition ... has been revised up to and including 30th November, 2019' (Attorney General Kilangi, Dodoma, 30th November, 2019); running header '[CAP. 290 R.E.2019]'. Fetched from mof.go.tz (uploads/documents/en-1676544247-CHAPTER_290-...-01.pdf; the number is a Feb 2023 upload stamp) with curl on 2026-12-08, HTTP 200, 216,491 bytes. Read: the service-levy source clause (all monies from the service levy payable by corporate entities or any person conducting business with a business licence 'at the rate not exceeding 0.3 percent of the turnover net of the value added tax and excise duty') and the Schedule row 4(a) (service levy: exemptions 'in excess of cap of 0.3% of turnover' and 'non-corporate entities').",
       "superseded": false,
       "note": "NOT A CURRENT TEXT ON ITS OWN (R29 mode 2): a 2019 consolidation, and BOTH Finance Act 2025 and Finance Act 2026 amend this Act (download list row 5). A figure read here needs the amending Acts' text before it is encoded; the TanzLII latest consolidation (row 4, awaited from the founder) supersedes it as the base text."
+    },
+    "general/local_government_finance_act_cap290_re2023_tra.pdf": {
+      "sha256": "51fe55f6b3493c0717d2c13abbe8f3a528aa5e76d1f9cc64145ec2d84c85cacd",
+      "bytes": 804780,
+      "captured_local_mtime_utc": "2026-12-12T01:36:08Z",
+      "kind": "statute",
+      "edition": "R.E. 2023 (Cap. 290, OAG print 2025), as amended up to Finance Act 2023 (Act No. 7 of 2023); NOT yet amended by Finance Acts 2025 and 2026",
+      "edition_evidence": "cover: 'CHAPTER 290 THE LOCAL GOVERNMENT FINANCES ACT [PRINCIPAL LEGISLATION]' and the running header '[CAP. 290 R.E. 2023]' on every page (pypdf and pdftotext read, 60 pages, watermarked '(c)2025 Government of Tanzania ... OAG'); the amendment margin notes run to '7 of 2023 s. 40 / s. 42' (Finance Act 2023) and NO Act of 2024 or 2025: s.6(1)(v) still reads 'at the rate not exceeding 0.3 percent' and the Schedule 4(a) still 'cap 0.3%', which Finance Act 2025 ss.69(b), 70(b) and 72(c) (in operation 1 July 2025, s.2) replace by 'of 0.25 percent' / '0.25%'. Fetched with curl from tra.go.tz/images/uploads/acts/The_Local_Government_Finances_Act.pdf (linked from tra.go.tz/index.php/laws) on 2026-12-12, HTTP 200, 804,780 bytes. Read: s.6(1)(v) (urban authorities) and s.7(1)(z) (district councils): service levy payable by corporate entities or any person conducting business with a business licence whose annual turnover exceeds four million shillings; Schedule 4(a) lists 'non-corporate entities' among the exemptions; Schedule 5(b) market dues 'as prescribed under the Business Licensing Act, Cap. 101'.",
+      "superseded": false,
+      "note": "THE CURRENT TEXT = this R.E.2023 + Finance Act 2024 s.53 (s.37A only) + Finance Act 2025 Part XVI (ss.68-72: s.6(1)(q) hotel levy and (v) service levy, s.7(1)(t) and (z), s.8(1)(l), Schedule) + Finance Act 2026 Part XIII (ss.48-53: s.6(1)(s) and s.7(1)(x) land-rent share, s.34, s.41). Read each of those Acts forward before encoding any figure from this consolidation (R29 mode 3, the consolidated-Act rule)."
     },
     "general/sido_urasimishaji.html": {
       "sha256": "6891cb8d7eb53c2364e2a8b82869810dcbf7dd51314d48dccd18a248131c9941",

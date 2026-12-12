@@ -508,6 +508,13 @@ DECLARED = {
         'edition_evidence': "fetched with curl, HTTP 200, 191428 bytes. The capture timestamp is IN THE FILENAME. Third-party directory, entry 'National Child Helpline Tanzania - 116' marked 'Information verified by this helpline': 'providing 24/7, free, compassionate and confidential support by phone and online chat ... We are open 24 hours a day, every day of the week.' CORROBORATION only (a directory is not the operator); the 'confidential' claim is NOT used in any string.",
         'superseded': False,
     },
+    'general/local_government_finance_act_cap290_re2023_tra.pdf': {
+        'kind': 'statute',
+        'edition': 'R.E. 2023 (Cap. 290, OAG print 2025), as amended up to Finance Act 2023 (Act No. 7 of 2023); NOT yet amended by Finance Acts 2025 and 2026',
+        'edition_evidence': "cover: 'CHAPTER 290 THE LOCAL GOVERNMENT FINANCES ACT [PRINCIPAL LEGISLATION]' and the running header '[CAP. 290 R.E. 2023]' on every page (pypdf and pdftotext read, 60 pages, watermarked '(c)2025 Government of Tanzania ... OAG'); the amendment margin notes run to '7 of 2023 s. 40 / s. 42' (Finance Act 2023) and NO Act of 2024 or 2025: s.6(1)(v) still reads 'at the rate not exceeding 0.3 percent' and the Schedule 4(a) still 'cap 0.3%', which Finance Act 2025 ss.69(b), 70(b) and 72(c) (in operation 1 July 2025, s.2) replace by 'of 0.25 percent' / '0.25%'. Fetched with curl from tra.go.tz/images/uploads/acts/The_Local_Government_Finances_Act.pdf (linked from tra.go.tz/index.php/laws) on 2026-12-12, HTTP 200, 804,780 bytes. Read: s.6(1)(v) (urban authorities) and s.7(1)(z) (district councils): service levy payable by corporate entities or any person conducting business with a business licence whose annual turnover exceeds four million shillings; Schedule 4(a) lists 'non-corporate entities' among the exemptions; Schedule 5(b) market dues 'as prescribed under the Business Licensing Act, Cap. 101'.",
+        'superseded': False,
+        'note': "THE CURRENT TEXT = this R.E.2023 + Finance Act 2024 s.53 (s.37A only) + Finance Act 2025 Part XVI (ss.68-72: s.6(1)(q) hotel levy and (v) service levy, s.7(1)(t) and (z), s.8(1)(l), Schedule) + Finance Act 2026 Part XIII (ss.48-53: s.6(1)(s) and s.7(1)(x) land-rent share, s.34, s.41). Read each of those Acts forward before encoding any figure from this consolidation (R29 mode 3, the consolidated-Act rule).",
+    },
     'general/local_government_finance_act_cap290_mof_1676544247.pdf': {
         'kind': 'statute',
         'edition': 'R.E. 2019 (revised up to and including 30 November 2019)',
