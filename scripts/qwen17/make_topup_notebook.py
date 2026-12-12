@@ -32,6 +32,11 @@ STOP_EVAL_LOSS = 0.0866              # stop if the loss on the OLD valid rows (t
 OLD_VALID_FIRST150_SHA256 = "%(oldsha)s"     # pins which %(n)d rows the stop rule is measured on
 PUSH_SUBDIR, FINAL_SUBDIR = "checkpoints_v18/latest", "adapter_v18"      # the ONLY paths this notebook writes in the v17 repo (the worker refuses any other)'''
 
+MODE_ASSERT = '''assert MODE in ("smoke", "full", "topup"), MODE
+if MODE == "topup":
+    assert PUSH_SUBDIR == "checkpoints_v18/latest" and FINAL_SUBDIR == "adapter_v18", "a top-up may write ONLY under checkpoints_v18/latest and adapter_v18 of the v17 adapter repo"
+    assert INIT_REPO == ADAPTER_REPO and len(INIT_REVISION) == 40 and INIT_SUBDIR == "checkpoints/latest", "the top-up starts from the pinned checkpoint-1400 of the v17 repo"'''
+
 BUNDLE_CHECK = '''assert RECEIPT.get("sealed_eval_files_in_bundle") == [], "a sealed eval file is in the bundle"
 # THE TOP-UP TRAINS ON THE FOUNDER-APPROVED v18 DATASET ONLY.
 import re
@@ -109,6 +114,8 @@ def topup_transform(cells, approved_sha):
             src = _sub(src, "LEARNING_RATE = 1e-4", "LEARNING_RATE = 5e-5                 # the top-up's (the v17 run used 1e-4)")
             src = _sub(src, "EPOCHS = 2", "EPOCHS = 1")
             src = _sub(src, "SEED = 17", SETTINGS % {"approved": approved_sha, "init": INIT_REVISION, "n": N_OLD_VALID, "oldsha": first150_old_valid_sha()})
+            # the notebook's own mode assert only knew smoke / full: a top-up died on it in 12 s on Kaggle (2026-12-12). It now knows topup AND re-asserts the only places a top-up may write.
+            src = _sub(src, 'assert MODE in ("smoke", "full"), MODE', MODE_ASSERT)
         elif kind == "code" and "# CELL 3: the data bundle" in src:
             src = _sub(src, 'assert RECEIPT.get("sealed_eval_files_in_bundle") == [], "a sealed eval file is in the bundle"', BUNDLE_CHECK)
         elif kind == "code" and "# CELL 4: the worker" in src:
