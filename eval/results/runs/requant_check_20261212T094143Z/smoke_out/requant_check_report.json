@@ -1,0 +1,100 @@
+{
+ "label": "requant_check",
+ "repo_head": "19edf73",
+ "budget_min": 30,
+ "stages": {
+  "1_gpu_llmc": {
+   "status": "PASS",
+   "detail": "torch 2.14.1+cu130 CUDA 13.0, driver CUDA 13.0, devices ['Tesla T4', 'Tesla T4']; problems: []",
+   "seconds": 211
+  },
+  "1_gpu_vllm": {
+   "status": "PASS",
+   "detail": "torch 2.14.0+cu130 CUDA 13.0, driver CUDA 13.0, devices ['Tesla T4', 'Tesla T4']; problems: []",
+   "seconds": 216
+  },
+  "2_tiny_download": {
+   "status": "PASS",
+   "detail": "exit 0 ",
+   "seconds": 5
+  },
+  "2_tiny_merge": {
+   "status": "FAIL",
+   "detail": "adapter exit 1, merge exit -1: 162, in is_torchao_available\n    raise ImportError(\n    ...<2 lines>...\n    )\nImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported\n",
+   "seconds": 40
+  },
+  "2_tiny_quantize_cuda": {
+   "status": "NOT RUN"
+  },
+  "2_tiny_vllm": {
+   "status": "NOT RUN"
+  },
+  "3_real_download": {
+   "status": "PASS",
+   "detail": "exit 0 after 4.6 min;  4.33s/it]\nFetching 15 files: 100%|██████████| 15/15 [02:19<00:00,  3.25s/it]\nFetching 15 files: 100%|██████████| 15/15 [02:19<00:00,  9.29s/it]\nDONE\n",
+   "seconds": 278
+  },
+  "3_real_timing": {
+   "status": "FAIL",
+   "detail": "ended: stalled | layers started 2/41 | s per layer None | GPU0 peak 10649 MiB, util 100% | 'No accelerator' lines: [] | 2, 32.24s/it, best_error=9.806e-06]\u001b[A\n\nGrid search for model.layers.0.post_attention_layernorm:  50%|█████     | 10/20 [05:54<05:22, 32.24s/it, best_error=9.806e-06]\u001b[A\n\nGrid search for model.layers.0.post_attention_layernorm:  55%|█████▌    | 11/20 [05:54<04:50, 32.25s/it, best_error=9.806e-06]\u001b[A",
+   "seconds": 630
+  }
+ },
+ "versions": {
+  "driver_cuda": [
+   13,
+   0
+  ],
+  "torch_backend": "cu130",
+  "backend_note": "driver CUDA 13.0 runs the cu130 wheel natively",
+  "nvidia_smi_header": [
+   "| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |",
+   "+-----------------------------------------+------------------------+----------------------+"
+  ],
+  "llmc": {
+   "installed": "0.15.0",
+   "torch": "2.14.1+cu130",
+   "torch_cuda": "13.0",
+   "devices": [
+    "Tesla T4",
+    "Tesla T4"
+   ],
+   "driver_cuda": "13.0"
+  },
+  "vllm": {
+   "installed": "0.33.0",
+   "torch": "2.14.0+cu130",
+   "torch_cuda": "13.0",
+   "devices": [
+    "Tesla T4",
+    "Tesla T4"
+   ],
+   "driver_cuda": "13.0"
+  }
+ },
+ "notes": [
+  "recipe pre-flight exit 0: 2026-12-12T09:30:17.2657 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead\nrecipe ok: [AWQModifier, QuantizationModifier], QuantizationModifier.has_config() True"
+ ],
+ "real_quantize": {
+  "ended": "stalled",
+  "exit_code": null,
+  "layers_started": 2,
+  "total_layers": 41,
+  "seconds_per_layer": null,
+  "projected_total_h": null,
+  "monitor_s": 630,
+  "idle_s": 600,
+  "log_tail": "ror=9.806e-06]\u001b[A\n\nGrid search for model.layers.0.post_attention_layernorm:  40%|████      | 8/20 [04:50<06:28, 32.35s/it, best_error=9.806e-06]\u001b[A\n\nGrid search for model.layers.0.post_attention_layernorm:  45%|████▌     | 9/20 [04:50<05:54, 32.27s/it, best_error=9.806e-06]\u001b[A\n\nGrid search for model.layers.0.post_attention_layernorm:  45%|████▌     | 9/20 [05:22<05:54, 32.27s/it, best_error=9.806e-06]\u001b[A\n\nGrid search for model.layers.0.post_attention_layernorm:  50%|█████     | 10/20 [05:22<05:22, 32.24s/it, best_error=9.806e-06]\u001b[A\n\nGrid search for model.layers.0.post_attention_layernorm:  50%|█████     | 10/20 [05:54<05:22, 32.24s/it, best_error=9.806e-06]\u001b[A\n\nGrid search for model.layers.0.post_attention_layernorm:  55%|█████▌    | 11/20 [05:54<04:50, 32.25s/it, best_error=9.806e-06]\u001b[A",
+  "gpu0_peak_mem_mib": 10649,
+  "gpu0_peak_util": 100,
+  "cpu_lines": [],
+  "seconds": 630
+ },
+ "wall_min": 15.6,
+ "watchdog": {
+  "fired": false,
+  "where": null,
+  "stage_at_end": "report"
+ },
+ "all_pass": false
+}

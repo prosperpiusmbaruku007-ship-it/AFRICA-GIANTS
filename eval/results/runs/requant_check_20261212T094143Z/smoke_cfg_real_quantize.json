@@ -1,0 +1,1 @@
+{"merged_dir": "/tmp/requant_check/base14", "out_dir": "/tmp/requant_check/q14", "calibration_json": "/tmp/requant_check/cal14.json", "num_samples": 256, "max_seq_length": 2048, "require_cuda": true}
