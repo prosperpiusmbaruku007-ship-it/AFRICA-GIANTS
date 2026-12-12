@@ -18,7 +18,7 @@ ADAPTER_REPO     = "prospAprospA007/africa-giants-adapter-v17"     # the PRIVATE
 ADAPTER_SUBDIR   = ""                                               # "" = the final adapter; "checkpoints/latest" = a mirrored checkpoint AT THE REVISION BELOW
 ADAPTER_REVISION = ""            # REQUIRED: the 40-hex Hugging Face commit sha chosen by docs/decisions/2026-12-09_checkpoint_choice_rule.md (python scripts/qwen17/choose_checkpoint.py prints it). A branch name, a short sha or empty is REFUSED.
 MERGED_REPO      = "prospAprospA007/africa-giants-v18-w4a16"      # vllm_merged only: the PRIVATE repo the step-3 notebook uploaded the quantized model to (ONE commit)
-MERGED_REVISION  = ""            # vllm_merged only, REQUIRED then: the 40-hex commit sha the step-3 notebook printed ("the 40-hex revision to put in the stage-2 notebook"). Empty or short is REFUSED. ADAPTER_REPO / ADAPTER_SUBDIR / ADAPTER_REVISION above must name the adapter that model was built from (cell 3b checks its provenance file).
+MERGED_REVISION  = ""            # vllm_merged only, REQUIRED then: the 40-hex commit sha the step-3 notebook printed ("the 40-hex revision to put in the stage-2 notebook"). Empty or short is REFUSED. ADAPTER_REPO / ADAPTER_SUBDIR / ADAPTER_REVISION above must name the adapter that model was built from (the last block of cell 3 checks its provenance file).
 LABEL            = "qwen17_final"                                   # the per-system label: each hold-out is scored ONCE per label (a second run refuses)
 GIT_URL          = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
 VLLM_VERSION     = "0.33.0"                                         # chike-core's vLLM (image vllm/vllm-openai:v0.33.0; /health says 0.33.0). Keep stage 1 and stage 2 identical; tests/test_vllm_version_agrees.py
@@ -190,7 +190,7 @@ except Exception as e:
     print("UPLOAD FAILED (the report is still in /kaggle/working; the result above stands): %s: %s" % (type(e).__name__, str(e)[:300]))
 '''
 
-C3B = r'''# CELL 3b - THE MERGED MODEL (STACK = vllm_merged only; skipped otherwise). The quantized model repo is downloaded AT THE PINNED REVISION and REFUSED unless its provenance file names the SAME adapter revision (cell 1) and the SAME dataset sha256 as the attached cleared bundle (cell 3),
+C3B = r'''# ---- CELL 3, last block: THE MERGED MODEL (STACK = vllm_merged only; skipped otherwise). The quantized model repo is downloaded AT THE PINNED REVISION and REFUSED unless its provenance file names the SAME adapter revision (cell 1) and the SAME dataset sha256 as the attached cleared bundle (cell 3),
 # its weights are 4-bit (config.json quantization_config) and it carries no adapter files. A model that was not built from this adapter on this dataset is never evaluated.
 MERGED_DIR, MERGED_PROV = None, None
 if STACK == "vllm_merged":
@@ -207,7 +207,8 @@ if STACK == "vllm_merged":
     print("merged model OK: variant %s, fallback used: %s, adapter %s, dataset sha %s" % ((MERGED_PROV.get("variant") or {}).get("name"), MERGED_PROV.get("fallback_used"), ADAPTER_REVISION[:12], rec["dataset_sha256"][:12]))
 '''
 
-CELLS = [C1, C2, C3, C3B, C4, C5, C6, C7]
+C3 = C3 + chr(10) + C3B          # the merged-model block is the LAST block of cell 3 (not a cell of its own: the stage-2 tests address the cells by position)
+CELLS = [C1, C2, C3, C4, C5, C6, C7]
 
 
 def pins():

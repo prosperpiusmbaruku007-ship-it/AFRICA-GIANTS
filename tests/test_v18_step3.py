@@ -132,7 +132,8 @@ def test_the_stage2_notebook_has_a_merged_mode_with_no_adapter_and_no_lora_and_a
 
 
 def test_the_merged_cell_refuses_a_short_sha_a_missing_provenance_and_a_provenance_for_another_adapter():
-    cell = next(c for c in _cells("eval_qwen17.ipynb") if c.startswith("# CELL 3b"))
+    c3 = next(c for c in _cells("eval_qwen17.ipynb") if c.startswith("# CELL 3 "))
+    cell = c3[c3.index("MERGED_DIR, MERGED_PROV = None, None"):]          # the merged-model block: the last block of cell 3
     ns = {}
     # execute ONLY the refusal logic with stand-ins: run the cell against a fake downloaded folder
     import tempfile
