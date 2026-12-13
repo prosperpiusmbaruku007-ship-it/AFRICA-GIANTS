@@ -1,0 +1,7 @@
+{
+ "step": 200,
+ "eval_loss": 0.09254308044910431,
+ "limit": 0.0866,
+ "dataset_sha256": "2928ea8c55b5275b333a4bbefcdbc72389b2b2c7e5792600ecd3f192a7a014be",
+ "note": "stop rule fired: the v18 top-up is NOT final; the founder decides"
+}
