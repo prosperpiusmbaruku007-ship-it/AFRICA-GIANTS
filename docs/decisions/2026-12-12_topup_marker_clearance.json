@@ -1,0 +1,10 @@
+{
+ "recorded_by": "founder",
+ "decision": "clear_marker_resume_clean_slice",
+ "guard_correction_doc_sha256": "b20064d3463397eb62058c404d18387ad14a57f2b52be4c62312cc8964d958ce",
+ "marker": "checkpoints_v18/stop_rule.json (v18 step-200 stop, eval_loss 0.08805454522371292, commit fe95a706)",
+ "decision_date": "2026-12-13",
+ "source": "the founder's instruction of 2026-12-13: 'Clear the v18 marker ONLY via docs/decisions/2026-12-12_topup_marker_clearance.json with recorded_by founder' (design correction: resume from checkpoint-200, CLEAN-slice guard 0.0695)",
+ "transcribed_by": "Claude Code, from that instruction in the session; the founder may delete or edit this file before any run, and the resume notebook then refuses (NOT READY)",
+ "leave_in_place": "checkpoints_v18b/stop_rule.json"
+}

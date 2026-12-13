@@ -94,13 +94,20 @@ RESUME_OUT = os.path.join(REPO, "qwen17_kaggle", "topup_resume_clean_qwen17.ipyn
 RESTART_OUT = os.path.join(REPO, "qwen17_kaggle", "topup_restart_lr2e5_qwen17.ipynb")
 CK200_REVISION = "23f7fbab55021ce503e8b85eeb46a6da3e01e387"          # v18 top-up checkpoint-200 (the step the stop rule fired at)
 
-VARIANT_RESUME = """# THE STALE-YARDSTICK BRANCH: RESUME from the v18 checkpoint-200 with the CLEAN-slice stop rule (founder's pre-registered rule; nothing else changes). It REFUSES unless the generator filled these from committed files.
+GUARD_DOC = os.path.join(REPO, "docs", "decisions", "2026-12-13_topup_guard_correction.md")         # the founder's 2026-12-13 decision (the CLEAN-slice forgetting guard); its sha256 is pinned into the resume notebook
+CLEAN_GUARD = 0.0695                       # the founder's figure: CLEAN ckpt-1400 mean 0.04954 + 0.02 (the exact sum is 0.06954, so 0.0695 is the stricter of the two)
+
+VARIANT_RESUME = """# THE CLEAN-SLICE GUARD RESUME (founder decision 2026-12-13, docs/decisions/2026-12-13_topup_guard_correction.md): RESUME the LR 5e-5 run from its checkpoint-200 with the forgetting guard on the 121 CLEAN stop-slice rows only. It REFUSES unless the generator filled these from committed files.
 RESUME_REVISION = "%(ck200)s"                       # checkpoint-200 of checkpoints_v18/latest (a 40-hex sha, never a branch)
-VERDICT_FILE_SHA256 = "%(vsha)s"                     # sha256 of eval/results/topup_stop_verdict_2026_12_12.json, which must say STALE_YARDSTICK. EMPTY = the rule did not choose this branch (or has not been applied): refused
-CLEARANCE_SHA256 = "%(csha)s"                       # sha256 of docs/decisions/2026-12-12_topup_marker_clearance.json: the founder's RECORDED decision to clear the step-200 marker. EMPTY = refused
-CLEAN_STOP_VALUE = %(stop)s                          # CLEAN1400 + 0.02 from the report: stop if the eval_loss on the CLEAN slice rows exceeds it (evaluated every 200 steps)
+GUARD_DOC_SHA256 = "%(dsha)s"                       # sha256 (line endings normalised) of the founder's guard-correction decision. EMPTY = refused
+CLEARANCE_SHA256 = "%(csha)s"                       # sha256 of docs/decisions/2026-12-12_topup_marker_clearance.json: the founder's RECORDED decision to clear the step-200 marker, naming that decision's sha256. EMPTY = refused
+CLEAN_STOP_VALUE = %(stop)s                          # stop if the eval_loss on the CLEAN slice rows exceeds this (CLEAN ckpt-1400 0.04954 + 0.02), evaluated every 200 steps
+GUARD_LABEL = "CLEAN-slice (121 rows)"
 EVAL_IDS = %(ids)s
-STOP_EVAL_LOSS = CLEAN_STOP_VALUE if CLEAN_STOP_VALUE is not None else 0.0      # the CLEAN-slice rule replaces 0.0866 in this branch; None = refused later"""
+EVAL_IDS_SHA256 = "%(idsha)s"
+INFO_EVAL_IDS = %(iids)s                          # INFORMATION ONLY: the 300 NEW v18 valid rows (topupdiag1), logged at every eval, never a stop decision
+INFO_EVAL_IDS_SHA256 = "%(iidsha)s"
+STOP_EVAL_LOSS = CLEAN_STOP_VALUE if CLEAN_STOP_VALUE is not None else 0.0      # the CLEAN-slice guard replaces 0.0866 in this run; None = refused later"""
 
 VARIANT_RESTART = """# THE FORGETTING BRANCH: ONE restart from checkpoint-1400 at LR 2e-5 (everything else unchanged; the ORIGINAL stop rule 0.0866 on the full 150 slice), into a FRESH path so the v18 files and marker are untouched. If this stops too: STOP and report.
 VERDICT_FILE_SHA256 = "%(vsha)s"                     # sha256 of eval/results/topup_stop_verdict_2026_12_12.json, which must say FORGETTING. EMPTY = refused"""
@@ -118,6 +125,7 @@ def clear_marker_with_founder_decision():
     body = json.load(open(p))
     assert body.get("step") == 200 and abs(body.get("eval_loss", 0) - 0.08805454522371292) < 1e-9, "the marker is not the step-200 stop this decision was recorded for: %s" % body
     body["cleared_by_founder_decision_sha256"] = CLEARANCE_SHA256
+    body["guard_correction_sha256"] = GUARD_DOC_SHA256
     dest = "checkpoints_v18/stop_rule_step200_cleared.json"
     assert MARKER_PATH.startswith("checkpoints_v18/") and dest.startswith("checkpoints_v18/")
     HfApi(token=hf_token()).create_commit(repo_id=ADAPTER_REPO, operations=[CommitOperationAdd(path_in_repo=dest, path_or_fileobj=json.dumps(body, indent=1).encode("utf-8")), CommitOperationDelete(path_in_repo=MARKER_PATH)],
@@ -139,7 +147,9 @@ def check_resume_is_checkpoint_200(path):
     print("resume checkpoint is byte-identical to the pinned revision", RESUME_REVISION[:12])"""
 
 RUN_BRANCH_RESUME = """    import re as _re
-    assert _re.fullmatch(r"[0-9a-f]{64}", VERDICT_FILE_SHA256 or "") and _re.fullmatch(r"[0-9a-f]{64}", CLEARANCE_SHA256 or "") and CLEAN_STOP_VALUE is not None and EVAL_IDS, "NOT READY: the stop diagnosis has not chosen the resume branch (verdict file STALE_YARDSTICK) or the founder's marker-clearance decision is not recorded; regenerate this notebook after both are committed"
+    assert _re.fullmatch(r"[0-9a-f]{64}", GUARD_DOC_SHA256 or "") and _re.fullmatch(r"[0-9a-f]{64}", CLEARANCE_SHA256 or "") and CLEAN_STOP_VALUE == 0.0695, "NOT READY: the founder's guard-correction decision or the marker-clearance decision is not recorded (a committed file naming this decision's sha256); regenerate this notebook after both are committed"
+    assert len(EVAL_IDS) == 121 and hashlib.sha256(chr(10).join(EVAL_IDS).encode("utf-8")).hexdigest() == EVAL_IDS_SHA256, "the CLEAN slice ids are not the pinned 121"
+    assert len(INFO_EVAL_IDS) == 300 and hashlib.sha256(chr(10).join(INFO_EVAL_IDS).encode("utf-8")).hexdigest() == INFO_EVAL_IDS_SHA256, "the information-only ids are not the pinned 300"
     clear_marker_with_founder_decision()
     RESUME_PATH = find_resume()
     assert RESUME_PATH is not None, "no checkpoint to resume from on the hub (checkpoints_v18/latest)"
@@ -158,14 +168,18 @@ def read_verdict():
     return json.loads(raw.decode("utf-8")), hashlib.sha256(raw).hexdigest()
 
 
-def read_clearance(vsha):
-    """The founder's recorded decision, valid only if it names THIS verdict file."""
+def norm_sha(path):
+    """sha256 of a text file with line endings normalised to LF (a checkout may convert them)."""
+    return hashlib.sha256(io.open(path, "rb").read().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def read_clearance(dsha):
+    """The founder's recorded decision, valid only if it names THIS guard-correction decision."""
     if not os.path.exists(CLEARANCE_FILE):
         return ""
-    raw = io.open(CLEARANCE_FILE, "rb").read()
-    d = json.loads(raw.decode("utf-8"))
-    ok = d.get("recorded_by") == "founder" and d.get("decision") == "clear_marker_resume_clean_slice" and d.get("verdict_file_sha256") == vsha
-    return hashlib.sha256(raw).hexdigest() if ok else ""
+    d = json.loads(io.open(CLEARANCE_FILE, "rb").read().decode("utf-8"))
+    ok = d.get("recorded_by") == "founder" and d.get("decision") == "clear_marker_resume_clean_slice" and d.get("guard_correction_doc_sha256") == dsha
+    return norm_sha(CLEARANCE_FILE) if ok else ""
 
 
 def variant_cell1(src, variant):
@@ -178,9 +192,16 @@ def variant_cell1(src, variant):
         src = _sub(src, 'MARKER_PATH = "checkpoints_v18/stop_rule.json"', 'MARKER_PATH = "checkpoints_v18b/stop_rule.json"')
         src = _sub(src, "EVAL_IDS = None ", VARIANT_RESTART % {"vsha": vsha if ok else ""} + chr(10) + "EVAL_IDS = None ")
     elif variant == "resume_clean":
-        ok = bool(v and v.get("verdict") == "STALE_YARDSTICK")
-        block = VARIANT_RESUME % {"ck200": CK200_REVISION, "vsha": vsha if ok else "", "csha": read_clearance(vsha) if ok else "",
-                                  "stop": repr(v["clean_stop_value"]) if ok else "None", "ids": repr(v["clean_ids"]) if ok else "None"}
+        import topup_stop_apply_rule as T
+        assert v and v["conflicts_sha256"] == T.CONFLICTS_SHA256, "the verdict file does not name the pinned flag file"
+        clean = list(v["clean_ids"])
+        _slice, newrows = T.select_rows(REPO)
+        info = [r["id"] for r in newrows]
+        assert len(clean) == 121 and len(info) == 300
+        dsha = norm_sha(GUARD_DOC) if os.path.exists(GUARD_DOC) else ""
+        csha = read_clearance(dsha) if dsha else ""
+        block = VARIANT_RESUME % {"ck200": CK200_REVISION, "dsha": dsha, "csha": csha, "stop": repr(CLEAN_GUARD) if dsha else "None", "ids": repr(clean), "idsha": hashlib.sha256(chr(10).join(clean).encode("utf-8")).hexdigest(),
+                                  "iids": repr(info), "iidsha": hashlib.sha256(chr(10).join(info).encode("utf-8")).hexdigest()}
         src = _sub(src, "STOP_EVAL_LOSS = 0.0866 ", "_ORIGINAL_STOP_NOT_USED_HERE = 0.0866 ")
         src = _sub(src, "EVAL_IDS = None ", "_BASE_EVAL_IDS = None ")
         src = _sub(src, "MARKER_PATH = ", block + chr(10) + "MARKER_PATH = ")
@@ -232,6 +253,8 @@ def topup_transform(cells, approved_sha, variant="base"):
             src = _sub(src, 'allow_patterns=["checkpoints/latest/*"]', 'allow_patterns=[(PUSH_SUBDIR if MODE == "topup" else "checkpoints/latest") + "/*"]')
             src = _sub(src, 'c = os.path.join(d, "checkpoints", "latest")', 'c = os.path.join(d, *((PUSH_SUBDIR if MODE == "topup" else "checkpoints/latest").split("/")))')
             src = _sub(src, '"seed": SEED, "resume_path": resume_path,', '"seed": SEED, "resume_path": resume_path, "init_adapter_dir": INIT_ADAPTER_DIR, "stop_eval_loss": STOP_EVAL_LOSS, "push_subdir": PUSH_SUBDIR, "final_subdir": FINAL_SUBDIR, "marker_path": MARKER_PATH, "eval_ids": EVAL_IDS,')
+            if variant == "resume_clean":
+                src = _sub(src, '"eval_ids": EVAL_IDS,', '"eval_ids": EVAL_IDS, "info_eval_ids": INFO_EVAL_IDS, "guard_label": GUARD_LABEL,')
             src = _sub(src, "def worker_command():", HELPERS)
             if variant == "resume_clean":
                 src = _sub(src, "def worker_command():", HELPERS_RESUME.lstrip(chr(10)) + chr(10) * 2 + chr(10) + "def worker_command():")

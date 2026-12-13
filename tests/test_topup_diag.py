@@ -273,15 +273,20 @@ import test_notebook_dry_execution as D  # noqa: E402
 V17_REPO = "prospAprospA007/africa-giants-adapter-v17"
 
 
-def _gen(variant, tmp_path, monkeypatch, verdict=None, clearance=None):
+def _gen(variant, tmp_path, monkeypatch, verdict=None, clearance=None, guard_doc="the founder's guard decision\n"):
     import make_topup_notebook as MK
-    vf, cf = tmp_path / "verdict.json", tmp_path / "clearance.json"
+    vf, cf, gf = tmp_path / "verdict.json", tmp_path / "clearance.json", tmp_path / "guard.md"
     monkeypatch.setattr(MK, "VERDICT_FILE", str(vf))
     monkeypatch.setattr(MK, "CLEARANCE_FILE", str(cf))
+    monkeypatch.setattr(MK, "GUARD_DOC", str(gf))
     if verdict is not None:
         vf.write_text(json.dumps(verdict), encoding="utf-8")
-    if clearance is not None:
-        cf.write_text(json.dumps(clearance(hashlib.sha256(vf.read_bytes()).hexdigest())), encoding="utf-8")
+    if guard_doc is not None:
+        gf.write_bytes(guard_doc.encode("utf-8"))
+    if clearance is not None and guard_doc is not None:
+        cf.write_text(json.dumps(clearance(MK.norm_sha(str(gf)))), encoding="utf-8")
+    elif clearance is not None:
+        cf.write_text(json.dumps(clearance("0" * 64)), encoding="utf-8")
     out = tmp_path / ("nb_%s.ipynb" % variant)
     MK.build_topup(variant, str(out))
     return out
@@ -299,43 +304,47 @@ def _exec_nb(path, tmp_path, monkeypatch, stubs=()):
 import hashlib  # noqa: E402
 
 _CLEAN, _CONFLICT = T.clean_ids()
+_VERDICT = json.load(io.open(os.path.join(REPO, "eval", "results", "topup_stop_verdict_2026_12_12.json"), encoding="utf-8"))      # the committed FORGETTING verdict (carries the clean ids and the flag-file sha)
 _STALE = {"verdict": "STALE_YARDSTICK", "clean_stop_value": 0.0866, "clean_ids": _CLEAN}
 _FORGET = {"verdict": "FORGETTING"}
-_CLEAR = lambda vsha: {"recorded_by": "founder", "decision": "clear_marker_resume_clean_slice", "verdict_file_sha256": vsha}      # noqa: E731
+_CLEAR = lambda dsha: {"recorded_by": "founder", "decision": "clear_marker_resume_clean_slice", "guard_correction_doc_sha256": dsha}      # noqa: E731
 
 
 @pytest.mark.parametrize("variant", ["resume_clean", "restart_lr2e5"])
-def test_followup_notebooks_as_committed_refuse_to_run(variant):
+def test_followup_notebooks_as_committed(variant):
+    import hashlib
     name = {"resume_clean": "topup_resume_clean_qwen17.ipynb", "restart_lr2e5": "topup_restart_lr2e5_qwen17.ipynb"}[variant]
     cells = D._cells(name)
     assert "NOT READY" in cells[4]
-    # The verdict file is committed (2026-12-13: FORGETTING). The resume notebook must STILL refuse (wrong branch, no founder clearance); the restart is filled with the verdict file's sha256.
-    import hashlib, io, json, os
-    vf = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "eval", "results", "topup_stop_verdict_2026_12_12.json")
-    raw = io.open(vf, "rb").read()
+    raw = io.open(os.path.join(REPO, "eval", "results", "topup_stop_verdict_2026_12_12.json"), "rb").read()
     assert json.loads(raw.decode("utf-8"))["verdict"] == "FORGETTING"
-    if variant == "resume_clean":
-        assert 'VERDICT_FILE_SHA256 = ""' in cells[0] and 'CLEARANCE_SHA256 = ""' in cells[0] and "CLEAN_STOP_VALUE = None" in cells[0]
-    else:
+    if variant == "restart_lr2e5":                      # the one restart already ran (stopped at step 200, 0.09254); the file is kept as generated
         assert 'VERDICT_FILE_SHA256 = "%s"' % hashlib.sha256(raw).hexdigest() in cells[0]
+        return
+    import make_topup_notebook as MK
+    dsha = MK.norm_sha(MK.GUARD_DOC)
+    clr = json.load(io.open(MK.CLEARANCE_FILE, encoding="utf-8"))
+    assert clr["recorded_by"] == "founder" and clr["guard_correction_doc_sha256"] == dsha
+    assert 'GUARD_DOC_SHA256 = "%s"' % dsha in cells[0] and 'CLEARANCE_SHA256 = "%s"' % MK.norm_sha(MK.CLEARANCE_FILE) in cells[0] and "CLEAN_STOP_VALUE = 0.0695" in cells[0]
+    assert 'RESUME_REVISION = "23f7fbab55021ce503e8b85eeb46a6da3e01e387"' in cells[0] and "STOP_EVAL_LOSS = CLEAN_STOP_VALUE" in cells[0]
 
 
-def test_resume_refuses_when_the_verdict_is_not_stale_or_no_clearance(tmp_path, monkeypatch):
-    for kw in ({"verdict": _FORGET, "clearance": _CLEAR}, {"verdict": _STALE}):                          # wrong branch / founder decision missing
-        sub = tmp_path / ("a%d" % len(list(tmp_path.iterdir())))
+def test_resume_refuses_without_the_guard_decision_or_the_clearance(tmp_path, monkeypatch):
+    cases = [{"clearance": None},                                                                            # founder's marker-clearance missing
+             {"clearance": lambda d: dict(_CLEAR(d), guard_correction_doc_sha256="0" * 64)},                  # a clearance that names another decision
+             {"clearance": lambda d: dict(_CLEAR(d), recorded_by="claude")},                                  # not recorded as the founder's
+             {"clearance": lambda d: dict(_CLEAR(d), decision="something_else")},
+             {"clearance": _CLEAR, "guard_doc": None}]                                                        # the decision file itself missing
+    for n, kw in enumerate(cases):
+        sub = tmp_path / ("a%d" % n)
         sub.mkdir()
-        p = _gen("resume_clean", sub, monkeypatch, **kw)
+        p = _gen("resume_clean", sub, monkeypatch, verdict=_VERDICT, **kw)
         with pytest.raises(AssertionError, match="NOT READY"):
             _exec_nb(p, sub, monkeypatch)
-    sub = tmp_path / "wrongsha"
-    sub.mkdir()
-    p = _gen("resume_clean", sub, monkeypatch, verdict=_STALE, clearance=lambda v: dict(_CLEAR(v), verdict_file_sha256="0" * 64))      # a clearance that names another verdict file
-    with pytest.raises(AssertionError, match="NOT READY"):
-        _exec_nb(p, sub, monkeypatch)
 
 
-def test_resume_filled_runs_with_the_clean_slice_rule_and_the_same_write_paths(tmp_path, monkeypatch):
-    p = _gen("resume_clean", tmp_path, monkeypatch, verdict=dict(_STALE, clean_stop_value=0.0866), clearance=_CLEAR)
+def test_resume_filled_runs_with_the_clean_guard_and_the_same_write_paths(tmp_path, monkeypatch):
+    p = _gen("resume_clean", tmp_path, monkeypatch, verdict=_VERDICT, clearance=_CLEAR)
     cleared, pinned = [], []
 
     def mutate_stubs(ns):
@@ -349,29 +358,83 @@ def test_resume_filled_runs_with_the_clean_slice_rule_and_the_same_write_paths(t
     root.mkdir()
     D._bundle_topup(str(root))
     monkeypatch.setattr(D, "_cells", lambda name: cells)
-    # run cells 1-4 for real; cell 5 with the hub-touching helpers stubbed (they are defined in cell 4 and replaced before cell 5 runs)
-    work = str(root / "working").replace("\\", "/")
-    ns, launches = None, None
-    orig_exec = exec
+    import builtins
+    real = builtins.exec
 
-    def run_with_stubs():
-        nonlocal ns, launches
-        import builtins
-        real = builtins.exec
-
-        def hooked(code, g=None, *a):
-            if g is not None and getattr(code, "co_filename", "").endswith(":cell5"):
-                mutate_stubs(g)
-                g["stop_marker_present"] = lambda: False
-            return real(code, g, *a)
-        monkeypatch.setattr(builtins, "exec", hooked)
-        ns, launches = D._run("x.ipynb", str(root))
-    run_with_stubs()
+    def hooked(code, g=None, *a):
+        if g is not None and getattr(code, "co_filename", "").endswith(":cell5"):
+            mutate_stubs(g)
+            g["stop_marker_present"] = lambda: False
+        return real(code, g, *a)
+    monkeypatch.setattr(builtins, "exec", hooked)
+    ns, launches = D._run("x.ipynb", str(root))
     assert cleared == [1] and pinned == ["/x/checkpoints_v18/latest"] and launches == [("full", "/x/checkpoints_v18/latest")]
     cfg = ns["worker_config"]("full", "/x/checkpoints_v18/latest")
-    assert cfg["mode"] == "topup" and cfg["lr"] == 5e-5 and cfg["epochs"] == 1 and cfg["stop_eval_loss"] == 0.0866 and cfg["eval_ids"] == _CLEAN and len(cfg["eval_ids"]) == 121
+    _sl, newrows = T.select_rows()
+    assert cfg["mode"] == "topup" and cfg["lr"] == 5e-5 and cfg["epochs"] == 1 and cfg["stop_eval_loss"] == 0.0695 and cfg["eval_ids"] == _CLEAN and len(cfg["eval_ids"]) == 121
+    assert cfg["info_eval_ids"] == [r["id"] for r in newrows] and len(cfg["info_eval_ids"]) == 300 and cfg["guard_label"].startswith("CLEAN-slice")
     assert cfg["push_subdir"] == "checkpoints_v18/latest" and cfg["final_subdir"] == "adapter_v18" and cfg["marker_path"] == "checkpoints_v18/stop_rule.json"
     assert ns["RESUME_REVISION"] == T.V18_CK200_REVISION
+    assert 0.0695 <= T.CLEAN_MARGIN + _VERDICT["clean_mean_1400"]             # the founder's figure is never looser than CLEAN1400 + 0.02
+
+
+def _callback_methods():
+    """The worker's SessionCallback.on_evaluate / info_eval, extracted by AST and run against a fake trainer (importing the worker would import torch)."""
+    import ast
+    src = io.open(os.path.join(REPO, "scripts", "qwen17", "train_worker.py"), encoding="utf-8").read()
+    tree = ast.parse(src)
+    cls = [n for n in ast.walk(tree) if isinstance(n, ast.ClassDef) and n.name == "SessionCallback"][0]
+    keep = [n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name in ("on_evaluate", "info_eval")]
+    assert len(keep) == 2
+    mod = ast.Module(body=[ast.ClassDef(name="CB", bases=[], keywords=[], body=keep, decorator_list=[])], type_ignores=[])
+    ns = {"CFG": {"stop_eval_loss": 0.0695, "guard_label": "CLEAN-slice (121 rows)", "out_dir": "."}, "math": __import__("math"), "json": json, "os": os, "is_topup": lambda: True}
+    exec(compile(ast.fix_missing_locations(mod), "worker_cb", "exec"), ns)
+    return ns
+
+
+class _Ctl:
+    should_save = should_training_stop = False
+
+
+def test_the_clean_guard_stops_above_its_value_and_logs_the_info_eval_without_deciding(tmp_path):
+    ns = _callback_methods()
+    ns["CFG"]["out_dir"] = str(tmp_path)
+
+    class Tr:
+        calls = []
+
+        def evaluate(self, eval_dataset=None, metric_key_prefix="eval"):
+            Tr.calls.append(metric_key_prefix)
+            return {"info_new_v18_loss": 9.9}                   # an awful information-only number must never stop anything
+    St = types.SimpleNamespace(global_step=400, is_world_process_zero=True)
+    cb = ns["CB"]()
+    cb.trainer, cb.info_ds = Tr(), [1, 2, 3]
+    ok = _Ctl()
+    cb.on_evaluate(None, St, ok, metrics={"eval_loss": 0.0694})                        # passes the guard
+    assert not ok.should_training_stop and not ns["CFG"].get("_stop_rule")
+    assert ns["CFG"]["_info_evals"] == [{"step": 400, "info_new_v18_loss": 9.9, "rows": 3}] and Tr.calls == ["info_new_v18"]
+    assert json.load(open(str(tmp_path / "info_evals.json"))) == ns["CFG"]["_info_evals"]
+    bad = _Ctl()
+    cb.on_evaluate(None, St, bad, metrics={"eval_loss": 0.0696})                       # above the CLEAN guard: stop
+    assert bad.should_training_stop and ns["CFG"]["_stop_rule"]["limit"] == 0.0695 and ns["CFG"]["_stop_rule"]["guard"].startswith("CLEAN-slice")
+    again = _Ctl()
+    ns["CFG"].pop("_stop_rule")
+    cb.on_evaluate(None, St, again, metrics={"info_new_v18_loss": 9.9})                # the nested info evaluation re-enters the callback: never a decision
+    assert not again.should_training_stop and "_stop_rule" not in ns["CFG"]
+
+
+def test_the_info_eval_failing_does_not_stop_training(tmp_path):
+    ns = _callback_methods()
+    ns["CFG"]["out_dir"] = str(tmp_path)
+
+    class Tr:
+        def evaluate(self, **k):
+            raise RuntimeError("boom")
+    cb = ns["CB"]()
+    cb.trainer, cb.info_ds = Tr(), [1]
+    c = _Ctl()
+    cb.on_evaluate(None, types.SimpleNamespace(global_step=200, is_world_process_zero=True), c, metrics={"eval_loss": 0.05})
+    assert not c.should_training_stop
 
 
 def test_restart_filled_goes_to_the_fresh_path_at_2e5_with_the_original_stop_rule(tmp_path, monkeypatch):
