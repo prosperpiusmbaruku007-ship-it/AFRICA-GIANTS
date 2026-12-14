@@ -229,5 +229,76 @@ def build():
     return nb
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------- the two PRE-FILLED stage-2 notebooks (founder, 2026-12-14b)
+# docs/decisions/2026-12-14_stage2_route_preregistration.md: stage 2 runs ONCE, on the merged model if the streaming-save attempt uploads it, else on vllm_awq. Never both. Each notebook is the same eval as eval_qwen17.ipynb (same cells, same pins, same rules)
+# with cell 1 filled and ONE block added at the end of cell 3 that REFUSES to start when a stage-2 report of the OTHER stack (label qwen17_v18) already exists in the -smoke repo.
+SMOKE_REPO = "prospAprospA007/africa-giants-adapter-v17-smoke"
+V18_LABEL = "qwen17_v18"
+CAND = os.path.join(REPO, "docs", "decisions", "2026-12-14_v18_candidate.json")
+
+C3C = r"""
+# ---- CELL 3, last block (pre-filled stage-2 notebooks only): STAGE 2 RUNS ONCE (docs/decisions/2026-12-14_stage2_route_preregistration.md). If a stage-2 report of the OTHER stack for this label already exists in the -smoke repo, this notebook REFUSES to start.
+# A listing that cannot be read is also a refusal (cannot evaluate is not a pass).
+_OTHER = "vllm_awq" if STACK == "vllm_merged" else "vllm_merged"
+try:
+    from huggingface_hub import HfApi as _HfApi
+    _seen = [f for f in _HfApi(token=TOKEN).list_repo_files("__SMOKE_REPO__") if f.startswith("reports/%s_%s/" % (LABEL, _OTHER))]
+except Exception as e:
+    raise SystemExit("STAGE-2 ONCE CHECK COULD NOT RUN (%s: %s): refusing to start, because I cannot show that stage 2 has not already run on the other stack." % (type(e).__name__, str(e)[:200]))
+assert not _seen, "STAGE 2 ALREADY RAN ON %s for the label %s (%d report files in the -smoke repo): stage 2 runs ONCE, never on both stacks (2026-12-14 pre-registration). Refused." % (_OTHER, LABEL, len(_seen))
+print("stage-2-once check: no report for", LABEL + "_" + _OTHER, "-> this is the only stage-2 run on this adapter")
+"""
+
+
+def _fill(c1, stack, adapter_subdir, adapter_revision, merged_revision):
+    out = []
+    for line in c1.split("\n"):
+        key = line.split("=")[0].strip() if "=" in line else ""
+        if key == "STACK":
+            line = 'STACK            = "%s"            # PRE-FILLED (2026-12-14b): do not edit' % stack
+        elif key == "ADAPTER_SUBDIR":
+            line = 'ADAPTER_SUBDIR   = "%s"                       # PRE-FILLED: the v18 final adapter (candidate record docs/decisions/2026-12-14_v18_candidate.md)' % adapter_subdir
+        elif key == "ADAPTER_REVISION":
+            line = 'ADAPTER_REVISION = "%s"            # PRE-FILLED: the v18 candidate (the FINAL checkpoint, 2026-12-13 candidate rule)' % adapter_revision
+        elif key == "MERGED_REVISION" and stack == "vllm_merged":
+            line = 'MERGED_REVISION  = "%s"            # vllm_merged: the 40-hex revision the step-3 notebook printed after "model uploaded in ONE commit"; EMPTY until it exists (the notebook refuses an empty one)' % merged_revision
+        elif key == "LABEL":
+            line = 'LABEL            = "%s"                                   # the stage-2 label for this adapter: each hold-out is scored ONCE per label, and the two stacks never both run (cell 3 checks)' % V18_LABEL
+        out.append(line)
+    return "\n".join(out)
+
+
+def build_variant(name, merged_revision="", out_path=None):
+    """name: 'merged' -> qwen17_kaggle/eval_merged_qwen17.ipynb (STACK vllm_merged, MERGED_REVISION as given); 'vllm_awq' -> qwen17_kaggle/eval_vllm_awq_qwen17.ipynb. Same cells and pins as eval_qwen17.ipynb; cell 1 filled; one block appended to cell 3."""
+    assert name in ("merged", "vllm_awq")
+    cand = json.load(io.open(CAND, encoding="utf-8"))
+    assert len(cand["adapter_revision"]) == 40 and cand["adapter_subdir"] == "adapter_v18"
+    assert merged_revision == "" or (len(merged_revision) == 40 and all(c in "0123456789abcdef" for c in merged_revision)), "merged_revision must be 40-hex or empty"
+    stack = "vllm_merged" if name == "merged" else "vllm_awq"
+    cells = []
+    for i, src in enumerate(CELLS):
+        if i == 0:
+            src = _fill(src, stack, cand["adapter_subdir"], cand["adapter_revision"], merged_revision)
+        if i == 2:
+            src = src + chr(10) + C3C.replace("__SMOKE_REPO__", SMOKE_REPO)
+        src = src.replace("__PINS__", json.dumps(pins(), indent=1))
+        lines = src.split("\n")
+        cells.append({"cell_type": "code", "metadata": {}, "source": [l + "\n" for l in lines[:-1]] + [lines[-1]], "outputs": [], "execution_count": None})
+    nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
+    out_path = out_path or os.path.join(REPO, "qwen17_kaggle", "eval_%s_qwen17.ipynb" % name)
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with io.open(out_path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(nb, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    return nb, out_path
+
+
 if __name__ == "__main__":
+    import sys
+    a = sys.argv[1:]
+    if a[:1] == ["merged"] or a[:1] == ["vllm_awq"]:
+        rev = a[a.index("--merged-revision") + 1] if "--merged-revision" in a else ""
+        nb, path = build_variant(a[0], rev)
+        print("wrote", path, "|", len(nb["cells"]), "cells")
+        sys.exit(0)
     print("wrote", OUT, "|", len(build()["cells"]), "cells")

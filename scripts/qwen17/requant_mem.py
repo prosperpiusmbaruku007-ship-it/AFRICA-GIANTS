@@ -135,3 +135,76 @@ def extrapolate(points, layers=40, limit_gb=PEAK_LIMIT_GB):
     slope = max(0.0, (p1 - p0) / float(n1 - n0))
     full = p1 + slope * (layers - n1)
     return {"peak_full_gb": round(full, 2), "slope_gb_per_layer": round(slope, 3), "would_oom": full > limit_gb, "limit_gb": limit_gb, "points": pts}
+
+
+class Phases(object):
+    """Per-PHASE peak resident memory of a process tree (founder, 2026-12-14b: the save-path peak must be measured per step: quantize, streaming write, pack, vLLM load). A sampler thread reads the tree's RSS every `every_s` seconds (0.25 by default);
+    begin(name) starts a phase, end() closes it and prints one `PHASE name peak=.. start=.. end=..` line (flushed, so the notebook's log reader sees it). Sampling can miss a spike shorter than the interval: the peaks are lower bounds of the true high-water mark."""
+
+    def __init__(self, get_pid=os.getpid, every_s=0.25, printer=print, rss=tree_rss_gb):
+        self.get_pid, self.every_s, self.printer, self._rss = get_pid, every_s, printer, rss
+        self.done, self._cur, self._peak, self._start, self._stop, self._lock = [], None, 0.0, 0.0, False, threading.Lock()
+        self._t = threading.Thread(target=self._loop, daemon=True)
+
+    def sample(self):
+        v = self._rss(self.get_pid())
+        with self._lock:
+            if self._cur is not None:
+                self._peak = max(self._peak, v)
+            self._last = v
+        return v
+
+    def _loop(self):
+        while not self._stop:
+            try:
+                self.sample()
+            except Exception:
+                pass
+            time.sleep(self.every_s)
+
+    def start(self):
+        self._t.start()
+        return self
+
+    def begin(self, name):
+        v = self._rss(self.get_pid())
+        with self._lock:
+            self._cur, self._peak, self._start, self._last = name, v, v, v
+        return v
+
+    def end(self):
+        v = self._rss(self.get_pid())
+        with self._lock:
+            rec = {"name": self._cur, "peak_gb": round(max(self._peak, v), 2), "start_gb": round(self._start, 2), "end_gb": round(v, 2)}
+            self._cur = None
+        self.done.append(rec)
+        self.printer("PHASE %s peak=%s start=%s end=%s" % (rec["name"], rec["peak_gb"], rec["start_gb"], rec["end_gb"]))
+        return rec
+
+    def stop(self):
+        self._stop = True
+
+
+def parse_phases(log_text):
+    """{name: {peak_gb, start_gb, end_gb}} from the `PHASE name peak=.. start=.. end=..` lines of a child's log (the LAST line of a name wins)."""
+    import re
+    out = {}
+    for m in re.finditer(r"^PHASE (\S+) peak=([0-9.]+) start=([0-9.]+) end=([0-9.]+)", log_text or "", re.M):
+        out[m.group(1)] = {"peak_gb": float(m.group(2)), "start_gb": float(m.group(3)), "end_gb": float(m.group(4))}
+    return out
+
+
+def project_steps(per_n, layers=40, limit_gb=PEAK_LIMIT_GB, gated=("write", "pack", "vllm")):
+    """per_n = {n_layers: {phase: {peak_gb,...}}} for the 1- and 2-layer slices. Returns {phase: extrapolate(...)-dict plus 'gated'}, and `would_oom` = any GATED phase projects over the limit. A phase missing for a slice raises (cannot evaluate is not a pass).
+    `quantize` is projected and REPORTED but not gated: the full-size quantize already ran to its last subgraph in the first step-3 run, and its whole-process peak at slice size is dominated by the one-off model load, so a straight line through it says nothing about 40 layers."""
+    steps = {}
+    names = sorted({k for v in per_n.values() for k in v})
+    for ph in names:
+        pts = [(n, (per_n[n].get(ph) or {}).get("peak_gb")) for n in sorted(per_n)]
+        e = extrapolate(pts, layers=layers, limit_gb=limit_gb)
+        e["gated"] = ph in gated
+        steps[ph] = e
+    missing = [g for g in gated if g not in steps]
+    if missing:
+        raise ValueError("no measurement for gated phase(s) %s" % missing)
+    return {"steps": steps, "would_oom": any(v["gated"] and v["would_oom"] for v in steps.values()), "limit_gb": limit_gb}

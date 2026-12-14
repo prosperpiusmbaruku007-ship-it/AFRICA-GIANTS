@@ -25721,3 +25721,9 @@ Total: 200 questions | Pass: 160 | Fail: 40 | **Overall: 80.0%** — Gate FAILED
 
 ### 2026-12-14 (step 3 STOPPED: b flag false positive, c SIGKILL; founder's one retry of c, memory fault fixed; notebook regenerated, NOT run)
 - Decision recorded first: `docs/decisions/2026-12-14_requant_c_memory_retry.md`. Fix: oneshot without saving, free, `save_pretrained(save_compressed=True, max_shard_size=2GB)`; swap attempt; `[mem]` every 20 s; save pre-flight on 1- and 2-layer slices (`SAVE WOULD OOM` over 30 GB projected); `best_error=inf` at progress 0 no longer counts (`requant_step3.nonfinite_in_log`); STOP uploads the logs. The exact line that tripped b could not be read (logs were never on the Hub).
+
+### 2026-12-14 (step-3 retry STOPPED at the save pre-flight; STREAMING-save attempt and stage-2 route prepared; NOT RUN)
+- Report `requant_v18_20261214T182307Z` committed unchanged (`3965efd`): swapon refused, save-path peak 6.18 -> 7.86 GB (slope 1.68 GB/layer), projected 71.7 GB vs 32 GB.
+- Stage-2 route pre-registered FIRST (`docs/decisions/2026-12-14_stage2_route_preregistration.md`, `cbfe9a8`): ONE stage-2 run, merged if the attempt uploads it, else `vllm_awq` + adapter 53a13b42 `adapter_v18`; never both.
+- `docs/decisions/2026-12-14_requant_streaming_save.md`: oneshot without saving; a layer-by-layer writer that frees each layer; a separate packer using compressed-tensors' own `PackedQuantizationCompressor.compress` (tested against the real library: bit-exact roundtrip); vLLM load check; per-step pre-flight on 1- and 2-layer slices (`SAVE WOULD OOM` if write/pack/vllm projects > 29 GB); 3 h cap; logs uploaded on any stop. Not testable on the PC: the real llmcompressor model object, RSS actually falling, vLLM loading the result.
+- Prepared: `requant_qwen17.ipynb`, `eval_merged_qwen17.ipynb` (MERGED_REVISION empty until the upload), `eval_vllm_awq_qwen17.ipynb`; each refuses mechanically (pins, provenance, stage-2-once).

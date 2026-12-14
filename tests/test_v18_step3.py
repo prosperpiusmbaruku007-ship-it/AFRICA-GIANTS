@@ -84,7 +84,7 @@ def test_the_step3_notebook_has_the_pre_registered_shape_and_drops_the_ckpt_1400
     src = _src("requant_qwen17.ipynb")
     cells = _cells("requant_qwen17.ipynb")
     for must in ('ADAPTER_REVISION = "53a13b42458f7a7b4ecdca7faef0d64d1831a237"', 'ADAPTER_SUBDIR   = "adapter_v18"', 'VARIANT_ORDER    = ["c"]', "MAX_IDLE_MIN     = 25", "MAX_PROJECTED_H  = 3.5", 'MODEL_REPO       = "prospAprospA007/africa-giants-v18-w4a16"', "variant b = AWQ",
-                 'cast="float16"', '"load": "path"', "S3.retry_verdict(HIST)", "S.finite_report(", "requant_provenance.json", "STOP (founder's one setup-cause retry", "upload_folder(", "RW.monitor("):
+                 'cast="float16"', '"load": "path"', "RMEM.project_steps(PF_N", "S.finite_report(", "requant_provenance.json", "STOP (the one streaming-save attempt failed)", "upload_folder(", "RW.monitor("):
         assert must in src, must
     for gone in ("requant_eval_worker", "score_frames_c", "requant_score", "retest_set", "FRAME BARS", "UPLOAD_MODEL = True      # push the quantized model (about 10 GB) to a PRIVATE repo in ONE commit so a PASS"):
         assert gone not in src, "the ckpt-1400 diagnostic is dropped: " + gone
@@ -108,7 +108,8 @@ def test_the_preregistration_note_exists_with_the_fallback_and_the_stop_rule_and
     note = io.open(os.path.join(REPO, "docs", "decisions", "2026-12-12_requant_step3_preregistration.md"), encoding="utf-8").read()
     for must in ("variant **b**", "ONCE", "STOPS", "No third variant", "25 minutes", "3.5 h", "per-layer", "inf / nan", "requant_provenance.json"):
         assert must in note, must
-    assert not os.path.exists(os.path.join(REPO, "eval", "results", "runs")) or not glob.glob(os.path.join(REPO, "eval", "results", "runs", "requant_v18_*")), "a step-3 report exists: the note was not written first"
+    for d in glob.glob(os.path.join(REPO, "eval", "results", "runs", "requant_v18_*")):        # the note is dated 2026-12-12: every step-3 report must be stamped after it (the first run was 2026-12-14)
+        assert os.path.basename(d).split("_")[-1] >= "20261212T000000Z", "a step-3 report older than the note: the note was not written first: " + d
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------ stage 2: vllm_merged

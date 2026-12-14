@@ -87,18 +87,41 @@ def run(cfg, log=print):
         import requant_mem as RM
         ml = RM.MemLogger(os.getpid, tag="quantize", every_s=int(cfg.get("mem_every_s", 20)), printer=lambda m: print(m, flush=True))
         ml.start()
+    ph = None
+    if cfg.get("mem_log", True):
+        import requant_mem as RM
+        ph = RM.Phases(printer=lambda m: print(m, flush=True)).start()
+        ph.begin("quantize")
     t0 = time.time()
     out_model = oneshot(**kw)
     log("VARIANT_TIMING variant=%s quantize_s=%.1f layers=%d" % (cfg["variant"], time.time() - t0, layers))
+    if ph:
+        ph.end()
     if cfg.get("save_dir") and cfg.get("save_split"):
         if ml:
             ml.tag = "save"
         split_save(out_model, kw, cfg, log)
+    if cfg.get("save_stream"):
+        # 2026-12-14b: the STREAMING save (docs/decisions/2026-12-14_requant_streaming_save.md): no save_pretrained of the whole model. One shard per decoder layer is written and that layer is freed before the next; the packing is a separate process.
+        import requant_stream as RST
+        kw.pop("dataset", None)
+        kw.pop("recipe", None)
+        import gc
+        gc.collect()
+        if ml:
+            ml.tag = "write"
+        if ph:
+            ph.begin("write")
+        RST.stream_write(out_model, cfg["stream_dir"], os.path.join(cfg["model_dir"], "config.json"), side_src=cfg["model_dir"], log=lambda m: print(m, flush=True), rss=lambda: __import__("requant_mem").tree_rss_gb(os.getpid()))
+        if ph:
+            ph.end()
+    if ph:
+        ph.stop()
     if ml:
         ml.stop()
         import requant_mem as RM
         log("PEAK_RSS_GB self=%s sampled=%s min_available_gb=%s" % (RM.self_peak_gb(), ml.peak_rss_gb, ml.min_available_gb))
-    if cfg.get("save_dir"):
+    if cfg.get("save_dir") and not cfg.get("save_stream"):
         for f in TOKENIZER_FILES:
             src = os.path.join(cfg["model_dir"], f)
             if os.path.exists(src):
