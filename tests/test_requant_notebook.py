@@ -26,7 +26,7 @@ def test_the_notebook_pins_match_the_files_and_carry_the_pre_registered_settings
     for rel in ("scripts/qwen17/requant_merge.py", "scripts/qwen17/requant_variant.py", "scripts/qwen17/requant_step3.py", "scripts/qwen17/requant_calibration.py"):
         h = hashlib.sha256(io.open(os.path.join(REPO, rel), "rb").read().replace(b"\r\n", b"\n")).hexdigest()
         assert h in src, "the notebook pins a stale %s: regenerate it" % rel
-    for must in ('ADAPTER_REVISION = ""','BASE_REVISION    = "40c069824f4251a91eefaf281ebe4c544efd3e18"', 'LLMC_VERSION     = "0.15.0"', "MIN_FREE_DISK_GB = 45", "MIN_RAM_GB       = 20"):
+    for must in ('ADAPTER_REVISION = "53a13b42458f7a7b4ecdca7faef0d64d1831a237"','BASE_REVISION    = "40c069824f4251a91eefaf281ebe4c544efd3e18"', 'LLMC_VERSION     = "0.15.0"', "MIN_FREE_DISK_GB = 45", "MIN_RAM_GB       = 20"):
         assert must in src, must
 
 

@@ -17,12 +17,22 @@ import make_eval_notebook as M  # noqa: E402
 
 REPO = M.REPO
 OUT = os.path.join(REPO, "qwen17_kaggle", "requant_qwen17.ipynb")
+CANDIDATE = os.path.join(REPO, "docs", "decisions", "2026-12-14_v18_candidate.json")
+
+
+def candidate():
+    c = json.load(io.open(CANDIDATE, encoding="utf-8"))
+    assert len(c["adapter_revision"]) == 40 and c["adapter_subdir"] == "adapter_v18", "the candidate record is not a 40-hex adapter_v18 revision"
+    return c
 PINNED = ["scripts/qwen17/" + f for f in ("requant_merge.py", "requant_quantize.py", "requant_variant.py", "requant_step3.py", "requant_timing.py", "requant_calibration.py", "requant_gpu.py", "requant_watch.py", "llmc_env.py", "vllm_env.py", "report_upload.py")]
 
 C1 = r'''# CELL 1 - SETTINGS. STEP 3: MERGE the v18 adapter into bf16 Qwen3-14B and QUANTIZE it W4A16 (pre-registered: docs/decisions/2026-12-12_requant_step3_preregistration.md). NOTHING here deploys anything.
 ADAPTER_REPO     = "prospAprospA007/africa-giants-adapter-v17"     # the PRIVATE adapter repo: v17 files stay at the root and under checkpoints/; the v18 top-up writes ONLY under checkpoints_v18/ and adapter_v18/
-ADAPTER_SUBDIR   = "adapter_v18"                                    # the final top-up adapter; "checkpoints_v18/latest" only if the checkpoint rule chose a mid-run checkpoint (then ADAPTER_REVISION is that commit)
-ADAPTER_REVISION = ""            # REQUIRED: the 40-hex Hugging Face commit sha of the checkpoint chosen by docs/decisions/2026-12-09_checkpoint_choice_rule.md (python scripts/qwen17/choose_checkpoint.py prints it). Empty, a branch name or a short sha is REFUSED.
+ADAPTER_SUBDIR   = "adapter_v18"                                    # the final top-up adapter (the candidate)
+ADAPTER_REVISION = "__ADAPTER_REVISION__"            # PINNED 2026-12-14 to the v18 candidate (docs/decisions/2026-12-14_v18_candidate.md: the FINAL checkpoint, per the 2026-12-13 candidate rule). Empty, a branch name or a short sha is REFUSED.
+STACK            = "merge_requant"   # cell 3 is shared with the stage-2 notebook: its merged-model block runs ONLY when STACK == "vllm_merged", so here it is skipped
+MERGED_REPO      = ""
+MERGED_REVISION  = ""
 BASE_MODEL       = "Qwen/Qwen3-14B"
 BASE_REVISION    = "40c069824f4251a91eefaf281ebe4c544efd3e18"       # the base the adapter was trained on
 LABEL            = "requant_v18"
@@ -234,7 +244,7 @@ def pins():
 def build():
     cells = []
     for src in CELLS:
-        src = src.replace("__PINS__", json.dumps(pins(), indent=1))
+        src = src.replace("__PINS__", json.dumps(pins(), indent=1)).replace("__ADAPTER_REVISION__", candidate()["adapter_revision"])
         lines = src.split("\n")
         cells.append({"cell_type": "code", "metadata": {}, "source": [l + "\n" for l in lines[:-1]] + [lines[-1]], "outputs": [], "execution_count": None})
     nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}

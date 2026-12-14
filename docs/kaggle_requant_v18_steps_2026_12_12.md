@@ -4,6 +4,8 @@
 **Notebook:** `qwen17_kaggle/requant_qwen17.ipynb` (import it fresh).
 
 ## Before you start
+**UPDATE 2026-12-14: cell 1 is already pinned to the chosen candidate (`docs/decisions/2026-12-14_v18_candidate.md`): `ADAPTER_REVISION = 53a13b42458f7a7b4ecdca7faef0d64d1831a237`, `ADAPTER_SUBDIR = "adapter_v18"`. You edit NOTHING. The paragraph below is the original text, kept.**
+
 You need the 40-hex revision of the adapter the checkpoint rule chose after the top-up (I give it to you after step 2: `python scripts/qwen17/choose_checkpoint.py`). It goes in cell 1 as `ADAPTER_REVISION` (and `ADAPTER_SUBDIR` stays `"adapter_v18"` for the final adapter, or becomes `"checkpoints_v18/latest"` if the rule chose a mid-run checkpoint). **Empty is refused before anything is downloaded.**
 
 ## Settings

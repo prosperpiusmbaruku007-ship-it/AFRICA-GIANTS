@@ -1,0 +1,32 @@
+{
+ "decision_date": "2026-12-14",
+ "rule": "docs/decisions/2026-12-13_topup_guard_correction.md (Candidate rule: finished without a stop -> the FINAL checkpoint)",
+ "run": "v18 top-up resume (LR 5e-5, from checkpoint-200 23f7fbab) FINISHED 723/723, no stop at 400/600/723",
+ "adapter_repo": "prospAprospA007/africa-giants-adapter-v17",
+ "adapter_subdir": "adapter_v18",
+ "adapter_revision": "53a13b42458f7a7b4ecdca7faef0d64d1831a237",
+ "adapter_commit_title": "qwen17 v18 top-up adapter, dataset sha256 2928ea8c55b5",
+ "adapter_model_safetensors_sha256": "5d7b5206db0dc5cae0c3eaaf7997ca8cf11e9244e970ff3bf0e628568d866927",
+ "step_723_mirror_revision": "b2a46224577fa7e2bf3d40baebdfc93864ba3cbd",
+ "step_723_mirror_subdir": "checkpoints_v18/latest",
+ "mirror_weights_identical_to_adapter_v18": true,
+ "dataset_sha256_prefix": "2928ea8c55b5",
+ "dataset_sha256": "2928ea8c55b5275b333a4bbefcdbc72389b2b2c7e5792600ecd3f192a7a014be",
+ "global_steps": 723,
+ "clean_slice_guard": {
+  "limit": 0.0695,
+  "rows": 121,
+  "eval_loss": {
+   "400": 0.05994468182325363,
+   "600": 0.060112275183200836,
+   "723": 0.05978105217218399
+  },
+  "all_pass": true
+ },
+ "info_new_v18_loss": {
+  "400": 0.03652585297822952,
+  "600": 0.03696750849485397,
+  "723": 0.03663726896047592
+ },
+ "note_step_200": "trainer_state carries the PRE-RESUME 150-slice eval_loss 0.08805 at step 200 (history of the stopped run); it is not a CLEAN-slice value. CLEAN-slice at step 200 is 0.05835 (topupdiag1). Info loss at 200 (0.0388) is from the Kaggle log, absent from trainer_state."
+}
