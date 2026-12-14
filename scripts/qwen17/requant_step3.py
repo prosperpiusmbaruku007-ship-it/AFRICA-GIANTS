@@ -54,6 +54,47 @@ def verdict(history):
     return ("RERUN " + n) if n else "STOP"
 
 
+# ---- 2026-12-14 (founder's setup-cause retry; recipe, calibration, settings and bars unchanged) ------------------------------------------------------------------------------------------------------------------------------------------
+RETRY_ORDER = ("c",)          # the ONE more run: variant c (GPTQ) with the memory fault fixed. No AWQ. If it fails the notebook STOPS (no automatic fourth try)
+_BEST_ERR = re.compile(r"(\d+)/(\d+)\s*\[[^\]]*best_error=(nan|inf)", re.I)
+_BEST_ERR_ONLY = re.compile(r"best_error=(?:nan|inf)", re.I)
+_NONFINITE_OTHER = re.compile(r"\bloss\b[^\n]{0,40}\b(?:nan|inf)\b|\bnan\b[^\n]{0,30}\bloss\b|overflow", re.I)
+
+
+def nonfinite_in_log(text):
+    """True when a streamed quantizer log shows a real non-finite value. requant_timing.NONFINITE is unchanged (the frozen check-2 notebook pins that file), with ONE exception made here: AWQ's grid search prints best_error=inf at progress 0 of every
+    mapping BEFORE its first candidate is scored (`0/20 [00:00<?, ?it/s, best_error=inf]`), which is the initial value, not an overflow (the v18 step-3 variant-b run was flagged `nonfinite` with bad_layers [] and every later best_error finite).
+    nan anywhere, an inf once a candidate has been scored (n >= 1), and every non-best_error pattern (loss nan / inf, 'overflow') still count."""
+    import requant_timing as RT
+    for line in (text or "").replace("\r", "\n").split("\n"):
+        if not RT.NONFINITE.search(line):
+            continue
+        if _BEST_ERR_ONLY.search(line) and not _NONFINITE_OTHER.search(line):
+            m = _BEST_ERR.search(line)
+            if m and m.group(3).lower() == "inf" and int(m.group(1)) == 0:
+                continue
+        return True
+    return False
+
+
+def flags(text):
+    """['nonfinite', 'oom'] for a log, with `nonfinite_in_log`'s rule (requant_timing.flags minus the best_error=inf-at-progress-0 false positive)."""
+    import requant_timing as RT
+    out = []
+    if nonfinite_in_log(text):
+        out.append("nonfinite")
+    if RT.OOM.search(text or ""):
+        out.append("oom")
+    return out
+
+
+def retry_verdict(history):
+    """The retry's own rule (history = [(variant, outcome)] of THIS notebook run): 'DONE' after an ok run; 'STOP' after any failure (one run only)."""
+    if history and history[-1][1] == "ok":
+        return "DONE"
+    return "STOP" if history else "RUN " + RETRY_ORDER[0]
+
+
 _LAYER = re.compile(r"(?:^|\.)layers\.(\d+)\.")
 
 

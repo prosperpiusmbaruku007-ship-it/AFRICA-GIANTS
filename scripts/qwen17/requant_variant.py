@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """One quantization VARIANT of the requant check 2 (founder, 2026-12-12), run INSIDE the llmc venv on one visible GPU. Config JSON (argv[1]):
   model_dir, variant ("awq" | "gptq" | "rtn"), scheme ("W4A16_ASYM" | "W4A16"), dtype ("bf16" | "fp16"), offload ("cpu" | "cuda"), calibration_json + num_samples + max_seq_length (not for rtn), save_dir (optional: save the compressed model there, with the tokenizer files).
-Prints `VARIANT_TIMING variant=.. quantize_s=.. layers=..` when oneshot returns. The recipe of the pre-registered pipeline is untouched (`requant_quantize.build_recipe`): AWQ = [AWQModifier(), QuantizationModifier(ignore lm_head, W4A16_ASYM, Linear)]; GPTQ = GPTQModifier with the same scheme/ignore/targets; RTN = QuantizationModifier alone.
+Prints `VARIANT_TIMING variant=.. quantize_s=.. layers=..` when oneshot returns. 2026-12-14 (founder, after the GPTQ run was SIGKILLed during finalisation in a 32 GB RAM): with `save_split: true` oneshot runs WITHOUT saving, the calibration data and caches are freed, and the model is then saved with `save_pretrained(save_compressed=True, max_shard_size=2GB)`
+(llmcompressor 0.15.0 compresses module by module in place inside that call; the `oneshot(output_dir=...)` route saves with its default 20 GB shards). Every 20 s a `[mem]` line (RSS, available RAM, swap) is printed; the peak is printed at the end. The old route (`save_split` absent) is unchanged. The recipe of the pre-registered pipeline is untouched (`requant_quantize.build_recipe`): AWQ = [AWQModifier(), QuantizationModifier(ignore lm_head, W4A16_ASYM, Linear)]; GPTQ = GPTQModifier with the same scheme/ignore/targets; RTN = QuantizationModifier alone.
 Importing this module does nothing (R40); torch and llmcompressor are imported inside run."""
 import json
 import os
@@ -32,6 +33,28 @@ def build_recipe(variant, scheme="W4A16_ASYM"):
     raise ValueError("unknown variant %r" % variant)
 
 
+def split_save(model, kw, cfg, log=print):
+    """Free what the save does not need, then save compressed in small shards. llmcompressor wraps model.save_pretrained at load (also when oneshot has no output_dir); its wrapper compresses the quantized modules one at a time in place
+    (compressed-tensors ModelCompressor.compress_model) and forwards max_shard_size to transformers (its default is 20 GB, which is a 20 GB shard held in RAM)."""
+    import gc
+    kw.pop("dataset", None)
+    kw.pop("recipe", None)
+    gc.collect()
+    try:
+        import torch
+        torch.cuda.empty_cache()
+    except Exception as e:
+        log("[save] empty_cache skipped: %s" % e)
+    from llmcompressor.transformers.compression.compressed_tensors_utils import modify_save_pretrained
+    if not getattr(model.save_pretrained, "_overridden", False):
+        modify_save_pretrained(model)
+    os.makedirs(cfg["save_dir"], exist_ok=True)
+    log("[save] begin: compressed save to %s in shards of %s" % (cfg["save_dir"], cfg.get("max_shard_size", "2GB")))
+    t = time.time()
+    model.save_pretrained(cfg["save_dir"], save_compressed=True, max_shard_size=cfg.get("max_shard_size", "2GB"))
+    log("[save] end: %.1f s" % (time.time() - t))
+
+
 def run(cfg, log=print):
     import torch
     assert torch.cuda.is_available(), "No accelerator: refused (a variant timed on the CPU says nothing about the GPU pipeline)"
@@ -57,11 +80,24 @@ def run(cfg, log=print):
         assert len(texts) >= n
         kw.update(dataset=Dataset.from_dict({"text": texts[:n]}), text_column="text", num_calibration_samples=n, max_seq_length=int(cfg.get("max_seq_length", 2048)), pipeline="sequential",
                   sequential_offload_device=cfg["offload"], shuffle_calibration_samples=False)
-    if cfg.get("save_dir"):
+    if cfg.get("save_dir") and not cfg.get("save_split"):
         kw.update(output_dir=cfg["save_dir"], save_compressed=True)
+    ml = None
+    if cfg.get("mem_log", True):
+        import requant_mem as RM
+        ml = RM.MemLogger(os.getpid, tag="quantize", every_s=int(cfg.get("mem_every_s", 20)), printer=lambda m: print(m, flush=True))
+        ml.start()
     t0 = time.time()
-    oneshot(**kw)
+    out_model = oneshot(**kw)
     log("VARIANT_TIMING variant=%s quantize_s=%.1f layers=%d" % (cfg["variant"], time.time() - t0, layers))
+    if cfg.get("save_dir") and cfg.get("save_split"):
+        if ml:
+            ml.tag = "save"
+        split_save(out_model, kw, cfg, log)
+    if ml:
+        ml.stop()
+        import requant_mem as RM
+        log("PEAK_RSS_GB self=%s sampled=%s min_available_gb=%s" % (RM.self_peak_gb(), ml.peak_rss_gb, ml.min_available_gb))
     if cfg.get("save_dir"):
         for f in TOKENIZER_FILES:
             src = os.path.join(cfg["model_dir"], f)

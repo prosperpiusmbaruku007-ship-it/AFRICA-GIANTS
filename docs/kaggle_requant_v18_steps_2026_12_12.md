@@ -3,6 +3,9 @@
 **Question this step answers:** does the v18 adapter merged into bf16 Qwen3-14B and quantized W4A16 (LLM Compressor 0.15.0, AWQ variant b, fp16, activations offloaded to cuda: the settings `requant_check2` measured) finish, finite in every layer, and load? It does NOT test any quality bar: stage 2 does. Nothing here deploys anything. No Modal. **The old ckpt-1400 diagnostic is dropped: the notebook has 7 cells and no eval cells.**
 **Notebook:** `qwen17_kaggle/requant_qwen17.ipynb` (import it fresh).
 
+## UPDATE 2026-12-14 (read first): the first run STOPPED; this notebook is the ONE founder-approved retry
+See `docs/decisions/2026-12-14_requant_c_memory_retry.md`. Cell 6 now (1) tries a 16 GB swap file (a refusal is printed and is fine), (2) prints a `[mem] ...` line every 20 s, (3) runs a **save pre-flight** on a 1-layer and a 2-layer slice (a few minutes) and stops with `SAVE WOULD OOM` if the projected peak for 40 layers is over 30 GB, then (4) runs **variant c only** (no AWQ), saving in 2 GB shards. A failure STOPS and uploads the logs to the -smoke repo (`python scripts/qwen17/fetch_run_report.py requant_v18`). Settings, secrets and cell 1 are unchanged (nothing to edit). Estimate: pre-flight ~10 min + c ~0.8 h projected + save + upload, about 2 h.
+
 ## Before you start
 **UPDATE 2026-12-14: cell 1 is already pinned to the chosen candidate (`docs/decisions/2026-12-14_v18_candidate.md`): `ADAPTER_REVISION = 53a13b42458f7a7b4ecdca7faef0d64d1831a237`, `ADAPTER_SUBDIR = "adapter_v18"`. You edit NOTHING. The paragraph below is the original text, kept.**
 

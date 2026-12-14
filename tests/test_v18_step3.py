@@ -83,8 +83,8 @@ def test_the_per_layer_finite_check_finds_a_planted_nan_in_one_layer_and_passes_
 def test_the_step3_notebook_has_the_pre_registered_shape_and_drops_the_ckpt_1400_eval_cells():
     src = _src("requant_qwen17.ipynb")
     cells = _cells("requant_qwen17.ipynb")
-    for must in ('ADAPTER_REVISION = "53a13b42458f7a7b4ecdca7faef0d64d1831a237"', 'ADAPTER_SUBDIR   = "adapter_v18"', 'VARIANT_ORDER    = ["b", "c"]', "MAX_IDLE_MIN     = 25", "MAX_PROJECTED_H  = 3.5", 'MODEL_REPO       = "prospAprospA007/africa-giants-v18-w4a16"', "variant b = AWQ",
-                 'cast="float16"', '"load": "path"', "S3.next_variant(HIST)", "S.finite_report(", "requant_provenance.json", "STOP (pre-registered)", "upload_folder(", "RW.monitor("):
+    for must in ('ADAPTER_REVISION = "53a13b42458f7a7b4ecdca7faef0d64d1831a237"', 'ADAPTER_SUBDIR   = "adapter_v18"', 'VARIANT_ORDER    = ["c"]', "MAX_IDLE_MIN     = 25", "MAX_PROJECTED_H  = 3.5", 'MODEL_REPO       = "prospAprospA007/africa-giants-v18-w4a16"', "variant b = AWQ",
+                 'cast="float16"', '"load": "path"', "S3.retry_verdict(HIST)", "S.finite_report(", "requant_provenance.json", "STOP (founder's one setup-cause retry", "upload_folder(", "RW.monitor("):
         assert must in src, must
     for gone in ("requant_eval_worker", "score_frames_c", "requant_score", "retest_set", "FRAME BARS", "UPLOAD_MODEL = True      # push the quantized model (about 10 GB) to a PRIVATE repo in ONE commit so a PASS"):
         assert gone not in src, "the ckpt-1400 diagnostic is dropped: " + gone
@@ -245,7 +245,7 @@ def test_the_step3_notebook_is_pinned_to_the_recorded_candidate_and_its_dry_exec
     exec(compile(cells[0], "cell1", "exec"), ns)                                           # cell 1 is plain settings: runs as is
     assert ns["ADAPTER_REVISION"] == rec["adapter_revision"] and ns["ADAPTER_SUBDIR"] == rec["adapter_subdir"] and ns["ADAPTER_REPO"] == cand["adapter_repo"]
     assert ns["STACK"] != "vllm_merged" and ns["MERGED_REVISION"] == ""                  # cell 3's shared stage-2 block is skipped here (it was undefined before 2026-12-14: a NameError on Kaggle)
-    assert ns["MODEL_REPO"] == "prospAprospA007/africa-giants-v18-w4a16" and ns["VARIANT_ORDER"] == ["b", "c"] and ns["MAX_IDLE_MIN"] == 25 and ns["MAX_PROJECTED_H"] == 3.5
+    assert ns["MODEL_REPO"] == "prospAprospA007/africa-giants-v18-w4a16" and ns["VARIANT_ORDER"] == ["c"] and ns["MAX_IDLE_MIN"] == 25 and ns["MAX_PROJECTED_H"] == 3.5
     line = next(l for l in cells[1].splitlines() if l.startswith("assert re.fullmatch") and "ADAPTER_REVISION" in l)
     exec(line, {"re": re, "ADAPTER_REVISION": ns["ADAPTER_REVISION"]})                    # the notebook's own pin check passes on the pinned value
     for bad in ("", "main", ns["ADAPTER_REVISION"][:12], cand["step_723_mirror_revision"].upper()):

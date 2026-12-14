@@ -24,7 +24,7 @@ def candidate():
     c = json.load(io.open(CANDIDATE, encoding="utf-8"))
     assert len(c["adapter_revision"]) == 40 and c["adapter_subdir"] == "adapter_v18", "the candidate record is not a 40-hex adapter_v18 revision"
     return c
-PINNED = ["scripts/qwen17/" + f for f in ("requant_merge.py", "requant_quantize.py", "requant_variant.py", "requant_step3.py", "requant_timing.py", "requant_calibration.py", "requant_gpu.py", "requant_watch.py", "llmc_env.py", "vllm_env.py", "report_upload.py")]
+PINNED = ["scripts/qwen17/" + f for f in ("requant_merge.py", "requant_quantize.py", "requant_variant.py", "requant_step3.py", "requant_mem.py", "requant_slice.py", "requant_timing.py", "requant_calibration.py", "requant_gpu.py", "requant_watch.py", "llmc_env.py", "vllm_env.py", "report_upload.py")]
 
 C1 = r'''# CELL 1 - SETTINGS. STEP 3: MERGE the v18 adapter into bf16 Qwen3-14B and QUANTIZE it W4A16 (pre-registered: docs/decisions/2026-12-12_requant_step3_preregistration.md). NOTHING here deploys anything.
 ADAPTER_REPO     = "prospAprospA007/africa-giants-adapter-v17"     # the PRIVATE adapter repo: v17 files stay at the root and under checkpoints/; the v18 top-up writes ONLY under checkpoints_v18/ and adapter_v18/
@@ -45,8 +45,8 @@ MIN_RAM_GB       = 20
 #   variant b = AWQ (AWQModifier from llmcompressor.modifiers.transform.awq + QuantizationModifier ignore lm_head, scheme W4A16_ASYM, targets Linear), model weights float16, sequential pipeline, activations offloaded to CUDA,
 #   256 pinned-selection calibration texts (the v18 train rows, chat template, assistant turn included, thinking off), max_seq_length 2048, ONE visible T4, 166.5 s per decoder layer measured, 1.85 h projected, 11.8 GB GPU peak.
 #   variant c (the ONE allowed rerun) = GPTQModifier, same scheme / ignore / targets / dtype / offload / calibration, 70.6 s per layer, 0.78 h projected.
-VARIANT_ORDER    = ["b", "c"]
-MAX_IDLE_MIN     = 25        # no new layer for this long: the quantizer is killed (a kill is NOT a fail of the method; it triggers the fallback)
+VARIANT_ORDER    = ["c"]       # FOUNDER DECISION 2026-12-14 (setup-cause retry, recorded before this run): the first step-3 run STOPPED (b: a false `nonfinite` flag, c: SIGKILL during finalisation); ONE more run of variant c with the memory fault fixed, no AWQ, STOP if it fails
+MAX_IDLE_MIN     = 25        # no new layer for this long: the quantizer is killed (a kill is a failed run: this notebook has ONE run of variant c and then STOPS)
 MAX_PROJECTED_H  = 3.5       # a projection over this (after layers 1-2): killed
 UPLOAD_MODEL     = True      # push the quantized model (about 10 GB) to a PRIVATE repo in ONE commit
 MODEL_REPO       = "prospAprospA007/africa-giants-v18-w4a16"
@@ -159,24 +159,89 @@ shutil.rmtree(BIG + "/base", ignore_errors=True)
 print("free disk GB after the merge:", round(shutil.disk_usage(BIG).free / 1e9, 1))
 '''
 
-C6 = r'''# CELL 6 - QUANTIZE: variant b first, EXACTLY as measured; an overflow (a non-finite value in the streamed log, or in any layer of the saved checkpoint) or a watchdog kill reruns ONCE with variant c; a second failure STOPS and reports (pre-registered).
-# The watchdog is the monitor from requant_watch: a layer line is printed as it starts, no new layer for MAX_IDLE_MIN minutes or a projection over MAX_PROJECTED_H kills the quantizer. Subgraph 1 is the embedding, decoder layer j is subgraph j + 2.
+C6 = r'''# CELL 6 - QUANTIZE: ONE run of variant c (GPTQ, exactly the settings of requant_runs.json) with the MEMORY FAULT FIXED. Founder decision 2026-12-14, recorded BEFORE this run as a setup-cause retry: the first step-3 run STOPPED (b: a `nonfinite` flag with bad_layers [] and every best_error finite,
+# a false positive of the detector; c: SIGKILL (-9) AFTER all 41/41 subgraphs, the Linux OOM killer during finalisation in a 32 GB RAM with a ~29.6 GB merged fp16 model). Recipe, calibration, settings and bars are UNCHANGED. No AWQ. If this fails the notebook STOPS (no automatic fourth try).
+# What changed (setup only): (1) oneshot runs WITHOUT saving, the calibration data and caches are freed, then the model is saved compressed in 2 GB shards (llmcompressor's default is 20 GB); (2) a swap file is attempted (logged; refused is fine);
+# (3) every 20 s a [mem] line (RSS of the quantizer process tree, RAM available, swap) is printed during the pre-flight, the quantize AND the save; (4) BEFORE the full quantize, the exact save path runs on a 1-layer and a 2-layer slice of the real merged weights and the
+# peak RSS is extrapolated to 40 layers: over 30 GB stops here with "SAVE WOULD OOM" (minutes, not 45 of them); (5) the best_error=inf at progress 0 of an AWQ grid search no longer counts as an overflow (for the record: variant b is not run).
+# The watchdog is the monitor from requant_watch (unchanged): no new layer for MAX_IDLE_MIN minutes or a projection over MAX_PROJECTED_H kills the quantizer. Subgraph 1 is the embedding, decoder layer j is subgraph j + 2.
+import requant_mem as RMEM, requant_slice as RSL, shutil
 QOUT = BIG + "/quantized"
 HIST, RUNS = [], []
+CUR = {"pid": None}
+MLOG = RMEM.MemLogger(lambda: CUR["pid"] or os.getpid(), tag="setup", every_s=20, printer=lambda m: print(m, flush=True))
+MLOG.start()
+SWAP = RMEM.try_swap(BIG + "/swapfile", 16)
+print("SWAP:", SWAP["note"], "| meminfo:", RMEM.read_meminfo())
+def _smoke_out():
+    os.makedirs(WORK + "/smoke_out", exist_ok=True)
+    for f in os.listdir(WORK):
+        if f.startswith("requant_") and (f.endswith(".log") or f.endswith(".json")):
+            shutil.copy(os.path.join(WORK, f), os.path.join(WORK + "/smoke_out", f))
+def _stop_with_report(msg):
+    MLOG.stop(); _smoke_out()
+    try:
+        _u = RU_upload(WORK, LABEL, TOKEN); print("report (logs, requant_runs.json, the pre-flight) uploaded in ONE commit:", _u["repo"], _u["prefix"], _u["commit"])
+    except Exception as e:
+        print("REPORT UPLOAD FAILED (the files are in /kaggle/working and /kaggle/working/smoke_out):", type(e).__name__, str(e)[:200])
+    raise SystemExit(msg)
+def RU_upload(work, label, token):
+    sys.path.insert(0, REPO_DIR + "/scripts/qwen17"); import report_upload as RU
+    return RU.upload_run(work, label, token)
+def _child_cfg(q, model_dir, save_dir, num_samples):
+    return {"model_dir": model_dir, "load": "path", "variant": q["variant"], "scheme": q["scheme"], "dtype": q["dtype"], "offload": q["offload"], "calibration_json": BIG + "/calibration_texts.json", "num_samples": num_samples,
+            "max_seq_length": q["max_seq_length"], "save_dir": save_dir, "save_split": True, "max_shard_size": "2GB", "mem_log": True, "mem_every_s": 20}
+def _spawn(cfg_path, log_path):
+    return subprocess.Popen([ENV_L["vpy"], REPO_DIR + "/scripts/qwen17/requant_variant.py", cfg_path], stdout=open(log_path, "w"), stderr=subprocess.STDOUT, start_new_session=True,
+                            env=dict(os.environ, CUDA_VISIBLE_DEVICES="0", TOKENIZERS_PARALLELISM="false", PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"), cwd=WORK)
+def _wait_or_kill(p, secs):
+    try: return p.wait(timeout=secs)
+    except subprocess.TimeoutExpired:
+        RW.kill_tree(p); return -999
+def _peak_from(log_text):
+    import re as _re
+    m = _re.findall(r"PEAK_RSS_GB self=([0-9.]+|None)", log_text)
+    return float(m[-1]) if m and m[-1] != "None" else None
+# ---- THE MEMORY PRE-FLIGHT: the exact save path (oneshot without saving, free, save_compressed in 2 GB shards) on the real merged weights of layers 0..n-1, n = 1 and 2, GPTQ with the real settings and 8 calibration texts. The peak RSS of each slice is projected to 40 layers.
+MLOG.tag = "save pre-flight"
+_q = S3.VARIANTS["c"]
+PF_POINTS, PF_LOGS = [], []
+for _n in (1, 2):
+    _sd, _qd = BIG + "/slice%d" % _n, BIG + "/sliceq%d" % _n
+    shutil.rmtree(_sd, ignore_errors=True); shutil.rmtree(_qd, ignore_errors=True)
+    _info = RSL.make(MERGED, _sd, _n, log=lambda *a: None)
+    _cp, _lp = WORK + "/requant_preflight_cfg_%d.json" % _n, WORK + "/requant_preflight_%d.log" % _n
+    json.dump(_child_cfg(_q, _sd, _qd, 8), open(_cp, "w"), indent=1)
+    _t = time.time(); _p = _spawn(_cp, _lp); CUR["pid"] = _p.pid; _rc = _wait_or_kill(_p, 1500); CUR["pid"] = None
+    _log = open(_lp, errors="replace").read(); _peak = _peak_from(_log)
+    _ok_files = os.path.isdir(_qd) and any(f.endswith(".safetensors") for f in os.listdir(_qd))
+    print("save pre-flight, %d layer(s): exit %s | %.0f s | peak RSS %s GB | compressed shards written: %s | slice %s bytes" % (_n, _rc, time.time() - _t, _peak, _ok_files, _info["bytes"]))
+    PF_LOGS.append({"layers": _n, "exit": _rc, "peak_rss_gb": _peak, "log_tail": _log[-600:]})
+    shutil.rmtree(_sd, ignore_errors=True); shutil.rmtree(_qd, ignore_errors=True)
+    if _rc != 0 or not _ok_files or _peak is None:
+        json.dump({"preflight": PF_LOGS, "verdict": "SAVE PRE-FLIGHT FAILED"}, open(WORK + "/requant_runs.json", "w"), indent=1)
+        _stop_with_report("SAVE PRE-FLIGHT FAILED on the %d-layer slice (exit %s, peak %s, shards %s): the save path itself does not run. Nothing of the full quantize was started. Send me requant_preflight_%d.log." % (_n, _rc, _peak, _ok_files, _n))
+    PF_POINTS.append((_n, _peak))
+PF = RMEM.extrapolate(PF_POINTS, layers=40, limit_gb=RMEM.PEAK_LIMIT_GB)
+print("save pre-flight projection:", PF)
+json.dump({"preflight": PF_LOGS, "projection": PF}, open(WORK + "/requant_preflight.json", "w"), indent=1)
+if PF["would_oom"]:
+    json.dump({"preflight": PF_LOGS, "projection": PF, "verdict": "SAVE WOULD OOM"}, open(WORK + "/requant_runs.json", "w"), indent=1)
+    _stop_with_report("SAVE WOULD OOM: the peak RSS of the exact save path, extrapolated from a 1- and a 2-layer slice (%s GB, %s GB) to 40 layers, is %s GB, over the %s GB limit. The full quantize was NOT started (it would have run for ~1 h and then been killed). Send me this line and requant_preflight.json." % (PF_POINTS[0][1], PF_POINTS[1][1], PF["peak_full_gb"], PF["limit_gb"]))
+# ---- THE ONE RUN OF VARIANT c
 def run_one(key):
     q = S3.VARIANTS[key]
     shutil.rmtree(QOUT, ignore_errors=True)
-    cfg = {"model_dir": MERGED, "load": "path", "variant": q["variant"], "scheme": q["scheme"], "dtype": q["dtype"], "offload": q["offload"], "calibration_json": BIG + "/calibration_texts.json", "num_samples": q["num_samples"],
-           "max_seq_length": q["max_seq_length"], "save_dir": QOUT}
+    cfg = _child_cfg(q, MERGED, QOUT, q["num_samples"])
     json.dump(cfg, open(WORK + "/requant_cfg_%s.json" % key, "w"), indent=1)
     log_path = WORK + "/requant_quantize_%s.log" % key
     t3 = time.time()
-    proc = subprocess.Popen([ENV_L["vpy"], REPO_DIR + "/scripts/qwen17/requant_variant.py", WORK + "/requant_cfg_%s.json" % key], stdout=open(log_path, "w"), stderr=subprocess.STDOUT, start_new_session=True,
-                            env=dict(os.environ, CUDA_VISIBLE_DEVICES="0", TOKENIZERS_PARALLELISM="false", PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"), cwd=WORK)
+    proc = _spawn(WORK + "/requant_cfg_%s.json" % key, log_path); CUR["pid"] = proc.pid; MLOG.tag = "quantize+save"
     def _read(): return open(log_path, errors="replace").read()
-    def _nonfinite(): return "nonfinite" in RT.flags(_read())                                  # the LIVE per-layer check: a nan / inf in the AWQ grid search or the loss line ends the run at once
+    def _nonfinite(): return S3.nonfinite_in_log(_read())                                         # the LIVE per-layer check (best_error=inf at progress 0 is the initial value and does not count)
     QM = RW.monitor(proc.poll, lambda: RW.kill_tree(proc), _read, max_idle_s=S3.MAX_IDLE_S, max_projected_h=S3.MAX_PROJECTED_H, no_marker_grace_s=40 * 60, every_s=20, stop_flag=_nonfinite)
-    log = _read(); flags = RT.flags(log); cpu = RG.log_shows_cpu(log)
+    CUR["pid"] = None
+    log = _read(); flags = S3.flags(log); cpu = RG.log_shows_cpu(log)
     finite = {"bad_layers": []}
     if QM["ended"] == "exited" and QM["exit_code"] == 0:                                           # the POST-SAVE per-layer check: every floating tensor of every layer, the embedding and the head
         _fp = subprocess.run([ENV_L["vpy"], "-c", "import sys, json; sys.path.insert(0, %r); import requant_step3 as S; print(json.dumps(S.finite_report(%r)))" % (REPO_DIR + "/scripts/qwen17", QOUT)], capture_output=True, text=True)
@@ -185,24 +250,23 @@ def run_one(key):
         print("per-layer finite check:", {k: finite.get(k) for k in ("layers_checked", "tensors_checked", "bad_layers", "bad_tensors")})
     out = S3.outcome(QM["ended"], QM["exit_code"], flags, finite.get("bad_layers"))
     rec_ = {"variant": key, "settings": q, "outcome": out, "ended": QM["ended"], "exit_code": QM["exit_code"], "layers_started": QM["layers_started"], "total_layers": QM["total_layers"], "seconds_per_layer": QM["seconds_per_layer"],
-            "projected_total_h": QM["projected_total_h"], "wall_s": round(time.time() - t3), "flags": flags, "cpu_lines": cpu[:3], "finite": finite, "log_tail": QM["log_tail"][-500:]}
+            "projected_total_h": QM["projected_total_h"], "wall_s": round(time.time() - t3), "flags": flags, "cpu_lines": cpu[:3], "finite": finite, "log_tail": QM["log_tail"][-500:], "peak_rss_gb": _peak_from(log), "mem_logger_peak_gb": MLOG.peak_rss_gb,
+            "min_available_gb": MLOG.min_available_gb, "swap": SWAP["note"], "preflight_projection": PF}
     RUNS.append(rec_); HIST.append((key, out))
-    print("variant %s: %s | ended %s | layers started %s/%s | %.2f h | flags %s | non-finite layers %s" % (key, out.upper(), QM["ended"], QM["layers_started"], QM["total_layers"], rec_["wall_s"] / 3600, flags, finite.get("bad_layers")))
-    json.dump({"runs": RUNS}, open(WORK + "/requant_runs.json", "w"), indent=1)
+    print("variant %s: %s | ended %s | exit %s | layers started %s/%s | %.2f h | flags %s | non-finite layers %s | peak RSS %s GB" % (key, out.upper(), QM["ended"], QM["exit_code"], QM["layers_started"], QM["total_layers"], rec_["wall_s"] / 3600, flags, finite.get("bad_layers"), rec_["peak_rss_gb"]))
+    json.dump({"preflight": PF_LOGS, "projection": PF, "runs": RUNS}, open(WORK + "/requant_runs.json", "w"), indent=1)
     return out
-nxt = S3.next_variant(HIST)
-while nxt:
-    run_one(nxt)
-    print("pre-registered rule says:", S3.verdict(HIST))
-    nxt = S3.next_variant(HIST)
-if S3.verdict(HIST) != "DONE":
-    json.dump({"runs": RUNS, "verdict": "STOP"}, open(WORK + "/requant_runs.json", "w"), indent=1)
-    raise SystemExit("STOP (pre-registered): variant b and the ONE rerun with variant c both failed: %s. No third try. The model was NOT uploaded. Send me the last 800 characters of each log (requant_runs.json). This is CANNOT EVALUATE the route, not a fail of the adapter." % HIST)
+run_one(S3.RETRY_ORDER[0])
+print("pre-registered retry rule says:", S3.retry_verdict(HIST))
+MLOG.stop()
+if S3.retry_verdict(HIST) != "DONE":
+    json.dump({"preflight": PF_LOGS, "projection": PF, "runs": RUNS, "verdict": "STOP"}, open(WORK + "/requant_runs.json", "w"), indent=1)
+    _stop_with_report("STOP (founder's one setup-cause retry of variant c failed): %s. No automatic fourth try. The model was NOT uploaded. Send me requant_runs.json and requant_quantize_c.log (uploaded as a report). This is CANNOT EVALUATE the route, not a fail of the adapter." % HIST)
 VARIANT_USED = HIST[-1][0]
 import requant_quantize as RQ
 QOK, QWHY = RQ.check_output(QOUT)
 print("quantized checkpoint check:", QOK, QWHY)
-if not QOK: raise SystemExit("QUANTIZATION PRODUCED AN UNUSABLE CHECKPOINT (%s): STOP and report; the pre-registered rerun was already spent or does not cover this." % QWHY)
+if not QOK: raise SystemExit("QUANTIZATION PRODUCED AN UNUSABLE CHECKPOINT (%s): STOP and report; the one retry was already spent." % QWHY)
 shutil.rmtree(MERGED, ignore_errors=True)
 print("free disk GB:", round(shutil.disk_usage(BIG).free / 1e9, 1))
 '''
@@ -210,6 +274,7 @@ print("free disk GB:", round(shutil.disk_usage(BIG).free / 1e9, 1))
 C7 = r'''# CELL 7 - THE PROVENANCE FILE (read by the stage-2 notebook, which refuses a model that does not match it), then UPLOAD THE MODEL TO THE PRIVATE REPO IN ONE COMMIT, then the report in ONE commit to the -smoke repo. A failed upload never changes the result above.
 vers = {"llmcompressor": ENV_L["installed_version"], "vllm": ENV_V["installed_version"], "driver_cuda": DRV, "torch_backend": BACKEND, "torch_llmc_venv": GPUCHK["llmc"].get("torch"), "torch_cuda": GPUCHK["llmc"].get("torch_cuda"), "devices": GPUCHK["llmc"].get("devices")}
 PROV = S3.provenance(ADAPTER_REPO, ADAPTER_SUBDIR, ADAPTER_REVISION, BASE_MODEL, BASE_REVISION, rec["dataset_sha256"], CAL_IDS, S3.VARIANTS[VARIANT_USED], HEAD, vers, RUNS[-1]["wall_s"], MREP, RUNS[-1]["finite"])
+PROV["setup_retry"] = "founder decision 2026-12-14: ONE more run of variant c after the first step-3 run STOPPED (b: false nonfinite flag; c: SIGKILL during finalisation); memory fix = oneshot without saving, 2 GB shards, [mem] log, save pre-flight " + json.dumps(PF)
 PROV["fallback_used"] = VARIANT_USED != "b"; PROV["runs"] = [{k: r_[k] for k in ("variant", "outcome", "ended", "wall_s", "projected_total_h")} for r_ in RUNS]
 json.dump(PROV, open(QOUT + "/requant_provenance.json", "w"), indent=1)
 os.makedirs(WORK + "/smoke_out", exist_ok=True); json.dump(PROV, open(WORK + "/smoke_out/requant_provenance.json", "w"), indent=1)
@@ -225,6 +290,7 @@ if UPLOAD_MODEL:
         print("MODEL UPLOAD FAILED (the quantized folder is still in", QOUT, "until the session ends):", type(e).__name__, str(e)[:300])
 sys.path.insert(0, REPO_DIR + "/scripts/qwen17")
 import report_upload as RU
+_smoke_out()
 try:
     UP = RU.upload_run(WORK, LABEL, TOKEN)
     print("uploaded %d files in ONE commit -> %s %s (commit %s)" % (UP["n_files"], UP["repo"], UP["prefix"], UP["commit"]))
