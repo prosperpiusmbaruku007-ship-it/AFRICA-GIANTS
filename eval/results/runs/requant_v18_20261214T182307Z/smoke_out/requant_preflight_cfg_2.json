@@ -1,0 +1,16 @@
+{
+ "model_dir": "/tmp/requant/slice2",
+ "load": "path",
+ "variant": "gptq",
+ "scheme": "W4A16_ASYM",
+ "dtype": "fp16",
+ "offload": "cuda",
+ "calibration_json": "/tmp/requant/calibration_texts.json",
+ "num_samples": 8,
+ "max_seq_length": 2048,
+ "save_dir": "/tmp/requant/sliceq2",
+ "save_split": true,
+ "max_shard_size": "2GB",
+ "mem_log": true,
+ "mem_every_s": 20
+}

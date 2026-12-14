@@ -1,0 +1,54 @@
+[variant] gptq W4A16_ASYM fp16 offload=cuda torch 2.14.1+cu130 cuda 13.0 layers=1
+[mem] quantize | rss 0.86 GB | RAM available 28.57 of 31.35 GB | swap free 0.0 of 0.0 GB
+Loading weights:   0%|          | 0/14 [00:00<?, ?it/s]Loading weights: 100%|██████████| 14/14 [00:00<00:00, 3832.16it/s]
+Tokenizing:   0%|          | 0/8 [00:00<?, ? examples/s]Tokenizing: 100%|██████████| 8/8 [00:00<00:00, 162.37 examples/s]
+2026-12-14T18:21:20.0666 | reset | INFO - Compression lifecycle reset
+2026-12-14T18:21:20.0676 | from_modifiers | INFO - Creating recipe from modifiers
+Applying quantization config:   0%|          | 0/7 [00:00<?, ?it/s]Applying quantization config: 100%|██████████| 7/7 [00:00<00:00, 923.07it/s]
+2026-12-14T18:21:20.0985 | initialize | INFO - Compression lifecycle initialized for 1 modifiers
+W1214 18:21:20.795000 490 torch/fx/_symbolic_trace.py:57] is_fx_tracing will return true for both fx.symbolic_trace and torch.export. Please use is_fx_tracing_symbolic_tracing() for specifically fx.symbolic_trace or torch.compiler.is_compiling() for specifically torch.export/compile.
+/tmp/requant/venv_llmc/lib/python3.12/site-packages/llmcompressor/pipelines/sequential/helpers.py:686: FutureWarning: Found persistent modules outside of subgraphs. This feature will be deprecated in a future release.
+  return func(*args, **kwargs)
+Preparing cache:   0%|          | 0/8 [00:00<?, ?it/s]Preparing cache: 100%|██████████| 8/8 [00:00<00:00, 1273.94it/s]
+(1/2): Calibrating:   0%|          | 0/8 [00:00<?, ?it/s](1/2): Calibrating:  12%|█▎        | 1/8 [00:00<00:01,  6.12it/s](1/2): Calibrating: 100%|██████████| 8/8 [00:00<00:00, 47.47it/s]
+(1/2): Propagating:   0%|          | 0/8 [00:00<?, ?it/s](1/2): Propagating: 100%|██████████| 8/8 [00:00<00:00, 1056.43it/s]
+(2/2): Calibrating:   0%|          | 0/8 [00:00<?, ?it/s](2/2): Calibrating:  12%|█▎        | 1/8 [00:00<00:05,  1.34it/s](2/2): Calibrating: 100%|██████████| 8/8 [00:00<00:00, 10.30it/s]
+2026-12-14T18:21:26.5730 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.0.self_attn.q_proj', 'model.layers.0.self_attn.o_proj']
+2026-12-14T18:21:31.3843 | GPTQ | METRIC - time 4.81s
+2026-12-14T18:21:31.3845 | GPTQ | METRIC - error 0.91
+2026-12-14T18:21:31.3848 | GPTQ | METRIC - Accelerator 0 | usage: 35.71% | total memory: 15.6 Gb
+2026-12-14T18:21:31.3849 | GPTQ | METRIC - time 4.81s
+2026-12-14T18:21:31.3850 | GPTQ | METRIC - error 0.28
+2026-12-14T18:21:31.3852 | GPTQ | METRIC - Accelerator 0 | usage: 35.71% | total memory: 15.6 Gb
+2026-12-14T18:21:31.3881 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.0.self_attn.k_proj', 'model.layers.0.self_attn.v_proj']
+2026-12-14T18:21:31.7169 | GPTQ | METRIC - time 0.33s
+2026-12-14T18:21:31.7171 | GPTQ | METRIC - error 0.06
+2026-12-14T18:21:31.7173 | GPTQ | METRIC - Accelerator 0 | usage: 35.71% | total memory: 15.6 Gb
+2026-12-14T18:21:31.7174 | GPTQ | METRIC - time 0.33s
+2026-12-14T18:21:31.7174 | GPTQ | METRIC - error 0.08
+2026-12-14T18:21:31.7177 | GPTQ | METRIC - Accelerator 0 | usage: 35.71% | total memory: 15.6 Gb
+2026-12-14T18:21:31.7189 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.0.mlp.gate_proj', 'model.layers.0.mlp.up_proj']
+2026-12-14T18:21:32.5794 | GPTQ | METRIC - time 0.86s
+2026-12-14T18:21:32.5795 | GPTQ | METRIC - error 14.41
+2026-12-14T18:21:32.5799 | GPTQ | METRIC - Accelerator 0 | usage: 38.88% | total memory: 15.6 Gb
+2026-12-14T18:21:32.5800 | GPTQ | METRIC - time 0.86s
+2026-12-14T18:21:32.5801 | GPTQ | METRIC - error 16.57
+2026-12-14T18:21:32.5803 | GPTQ | METRIC - Accelerator 0 | usage: 38.88% | total memory: 15.6 Gb
+2026-12-14T18:21:32.5881 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.down_proj']
+2026-12-14T18:21:37.5509 | GPTQ | METRIC - time 4.95s
+2026-12-14T18:21:37.5510 | GPTQ | METRIC - error 2.43
+2026-12-14T18:21:37.5514 | GPTQ | METRIC - Accelerator 0 | usage: 53.52% | total memory: 15.6 Gb
+(2/2): Propagating:   0%|          | 0/8 [00:00<?, ?it/s][mem] quantize | rss 3.15 GB | RAM available 26.38 of 31.35 GB | swap free 0.0 of 0.0 GB
+(2/2): Propagating: 100%|██████████| 8/8 [00:00<00:00, 435.16it/s]
+2026-12-14T18:21:38.0842 | get_module_device | WARNING - Unable to get execution device of MemorylessMinMaxObserver(), falling back to CPU
+2026-12-14T18:21:39.9444 | finalize | INFO - Compression lifecycle finalized for 1 modifiers
+VARIANT_TIMING variant=gptq quantize_s=22.4 layers=1
+[save] begin: compressed save to /tmp/requant/sliceq1 in shards of 2GB
+Compressing model:   0%|          | 0/7 [00:00<?, ?it/s]Compressing model:  14%|█▍        | 1/7 [00:00<00:01,  3.67it/s]Compressing model:  71%|███████▏  | 5/7 [00:00<00:00, 13.91it/s]Compressing model: 100%|██████████| 7/7 [00:00<00:00, 11.94it/s]Compressing model: 100%|██████████| 7/7 [00:00<00:00, 11.18it/s]
+/tmp/requant/venv_llmc/lib/python3.12/site-packages/transformers/modeling_utils.py:3430: UserWarning: Attempting to save a model with offloaded modules. Ensure that unallocated cpu memory exceeds the `shard_size` (50GB default)
+  warnings.warn(
+Writing model shards:   0%|          | 0/2 [00:00<?, ?it/s]Writing model shards:  50%|█████     | 1/2 [00:00<00:00,  1.39it/s]Writing model shards: 100%|██████████| 2/2 [00:01<00:00,  1.22it/s]Writing model shards: 100%|██████████| 2/2 [00:01<00:00,  1.24it/s]
+2026-12-14T18:21:43.6435 | resave_config | INFO - Resaved original config with patched fields to /tmp/requant/sliceq1/config.json
+Dispatching model:   0%|          | 0/22 [00:00<?, ?it/s]Dispatching model: 100%|██████████| 22/22 [00:00<00:00, 15876.58it/s]
+[save] end: 3.1 s
+PEAK_RSS_GB self=6.18 sampled=3.15 min_available_gb=26.38

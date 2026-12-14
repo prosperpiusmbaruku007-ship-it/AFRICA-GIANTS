@@ -1,0 +1,32 @@
+{
+ "preflight": [
+  {
+   "layers": 1,
+   "exit": 0,
+   "peak_rss_gb": 6.18,
+   "log_tail": "\nWriting model shards:   0%|          | 0/2 [00:00<?, ?it/s]\nWriting model shards:  50%|\u2588\u2588\u2588\u2588\u2588     | 1/2 [00:00<00:00,  1.39it/s]\nWriting model shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:01<00:00,  1.22it/s]\nWriting model shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:01<00:00,  1.24it/s]\n2026-12-14T18:21:43.6435 | resave_config | INFO - Resaved original config with patched fields to /tmp/requant/sliceq1/config.json\n\nDispatching model:   0%|          | 0/22 [00:00<?, ?it/s]\nDispatching model: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 22/22 [00:00<00:00, 15876.58it/s]\n[save] end: 3.1 s\nPEAK_RSS_GB self=6.18 sampled=3.15 min_available_gb=26.38\n"
+  },
+  {
+   "layers": 2,
+   "exit": 0,
+   "peak_rss_gb": 7.86,
+   "log_tail": "(\n\nWriting model shards:   0%|          | 0/2 [00:00<?, ?it/s]\nWriting model shards:  50%|\u2588\u2588\u2588\u2588\u2588     | 1/2 [00:00<00:00,  1.58it/s]\nWriting model shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:01<00:00,  1.01it/s]\nWriting model shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:01<00:00,  1.07it/s]\n2026-12-14T18:22:56.7026 | resave_config | INFO - Resaved original config with patched fields to /tmp/requant/sliceq2/config.json\n\nDispatching model:   0%|          | 0/37 [00:00<?, ?it/s]\nDispatching model: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 37/37 [00:00<00:00, 6370.66it/s]\n[save] end: 3.4 s\nPEAK_RSS_GB self=7.86 sampled=3.73 min_available_gb=25.7\n"
+  }
+ ],
+ "projection": {
+  "peak_full_gb": 71.7,
+  "slope_gb_per_layer": 1.68,
+  "would_oom": true,
+  "limit_gb": 30.0,
+  "points": [
+   [
+    1,
+    6.18
+   ],
+   [
+    2,
+    7.86
+   ]
+  ]
+ }
+}
