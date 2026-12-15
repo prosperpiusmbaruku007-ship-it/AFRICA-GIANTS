@@ -4,12 +4,22 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 125,
-    "declared": 74,
+    "files": 127,
+    "declared": 76,
     "undeclared": 51,
     "superseded": 4
   },
   "files": {
+    "bot/bot_mpc_244_2026_07_03.pdf": {
+      "sha256": "e6a21c073e197d40f6208c4b96b5ff2020306a1875b79e52a7980c7ac15d54b5",
+      "bytes": 289987,
+      "captured_local_mtime_utc": "2026-12-15T13:43:46Z",
+      "kind": "gazette",
+      "edition": "Bank of Tanzania Monetary Policy Committee Statement, MPC No. 244, 3rd July 2026",
+      "edition_evidence": "page 1 header 'MPC No. 244  3rd July 2026 Monetary Policy Committee Statement'; '1. Central Bank Rate: ... the MPC raised the Central Bank Rate (CBR) from 5.75 percent to 6.25 percent for the quarter ending September 2026'. Fetched from www.bot.go.tz 2026-12-15 (curl, 289987 bytes, sha256 e6a21c07...). The statement NEVER uses the words 'discount rate': it states the CBR only.",
+      "superseded": false,
+      "note": "States the Central Bank Rate. Does NOT establish the TAA s.3 \"statutory rate\" (the BoT discount rate): no percentage may be stated for the statutory rate from this file."
+    },
     "brela/bos-home_20261215T110049Z.html": {
       "sha256": "1d0c7c6e135f7f83141b2b08a30405c69dfebc6bfc01f2ff91e54672cf84a5f6",
       "bytes": 61044,
@@ -754,6 +764,16 @@
       "edition": "R.E. 2023",
       "edition_evidence": "page header on the text pages: 'THE TAX REVENUE APPEALS ACT [CAP. 408 R.E. 2023]'; cover 'CHAPTER 408 THE TAX REVENUE APPEALS ACT [PRINCIPAL LEGISLATION]'; every page carries the OAG copyright watermark '2025 Government of Tanzania'. Fetched from tra.go.tz (images/uploads/acts/The_Tax_Revenue_Appeals_Act.pdf) with curl on 2026-12-07 (HTTP 200, 595,583 bytes). The text layer is partly garbled by the watermark; pypdf extraction reads s.17 cleanly: s.17(2)(a) 'a notice of appeal is served upon the Commissioner General within thirty days following the date on which a notice of final determination ... is served on the appellant' and (b) 'the appeal is lodged with the Board within forty-five days following the date on which [the same notice] is served on the appellant'; s.17(3) the 15-day 'notice of intention to appeal' is for an appeal from the Board to the Tribunal. Finance Act 2026 ss.84-85 amend ss.8 and 23 only.",
       "superseded": false
+    },
+    "tra/tra_act_cap399_re2019_mof.pdf": {
+      "sha256": "4ef30dff0669ebf5dac9a49acea5b10c668b77c3602532d0af4a5a828c0bca33",
+      "bytes": 154223,
+      "captured_local_mtime_utc": "2026-12-15T13:45:32Z",
+      "kind": "statute",
+      "edition": "R.E. 2019 (revised up to and including 30th November 2019)",
+      "edition_evidence": "cover: 'THE TANZANIA REVENUE AUTHORITY ACT [PRINCIPAL LEGISLATION] REVISED EDITION 2019 ... revised up to and including 30th November, 2019 ... Adelardus L. Kilangi, Attorney General'. Fetched 2026-12-15 from mof.go.tz (a Government ministry host, NOT in the founder's list of approved fetch hosts: flagged), curl, 154223 bytes, sha256 4ef30dff... First Schedule Part A lists the Income Tax Act Cap.332, the Value Added Tax Act Cap.148 and the Vocational Education and Training Act Cap.82.",
+      "superseded": false,
+      "note": "A 2019 print: the Minister may amend the First Schedule by Gazette order (s.5 subsection (6)); no later order is cached. Used only to show the three laws were listed as at 30 Nov 2019."
     },
     "tra/tra_digital_service_tax_sw.html": {
       "sha256": "3f0f7ccf7f53d72ba95d9445ecec78ede99e547af0a688b134bd52fe18e2146e",

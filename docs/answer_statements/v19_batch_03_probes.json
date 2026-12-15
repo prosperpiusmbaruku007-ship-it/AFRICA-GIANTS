@@ -1,0 +1,25 @@
+{
+ "_what": "Batch-local retrieval probes for v19 batch 3, authored from the statement text only (not from any sealed or eval item).",
+ "probes": {
+  "unfair_termination_employer_must_prove": ["Nimefukuzwa kazi bila sababu, nani anapaswa kuthibitisha?"],
+  "unfair_termination_six_month_rule": ["Nimefanya kazi miezi mitatu tu, mwajiri anaweza kunifukuza bila kosa?"],
+  "unfair_termination_reasons_not_fair": ["Nimefukuzwa kwa sababu ni mjamzito, ni halali?"],
+  "unfair_termination_remedies_compensation": ["Nikishinda CMA nitalipwa fidia ya miezi mingapi?"],
+  "unfair_termination_refuses_reinstate": ["Mwajiri amekataa kunirudisha kazini baada ya amri, nini kinafuata?"],
+  "fixed_term_contract_breach_compensation": ["Mkataba wangu wa mwaka umekatishwa miezi mitatu, nalipwa nini?"],
+  "termination_payments_due_on_exit": ["Nimeacha kazi, mwajiri anapaswa kunilipa vitu gani?"],
+  "termination_transport_to_recruitment_place": ["Nimeachishwa kazi mbali na nyumbani, nauli ya kurudi nani analipa?"],
+  "certificate_of_service_right": ["Mwajiri anakataa kunipa cheti cha huduma, nifanyeje?"],
+  "retrenchment_employer_steps": ["Nataka kupunguza wafanyakazi, nifuate hatua zipi?"],
+  "retrenchment_no_agreement_route": ["Wafanyakazi wanapinga kupunguzwa, naweza kuendelea?"],
+  "retrenchment_severance_still_due": ["Nimepunguzwa kazi, bado nastahili severance?"],
+  "cma_what_it_is_and_does": ["CMA ni nini na inafanya kazi gani?"],
+  "cma_referral_form_and_service": ["Napelekaje malalamiko CMA?"],
+  "cma_mediation_time_limit": ["Usuluhishi wa CMA unachukua siku ngapi?"],
+  "cma_after_failed_mediation": ["Usuluhishi CMA umeshindwa, nifanye nini sasa?"],
+  "cma_non_attendance_consequences": ["Sikuhudhuria kikao cha CMA na shauri limefutwa, naweza kurudisha?"],
+  "cma_representation": ["Naweza kuwakilishwa na nani kwenye kesi ya CMA?"],
+  "cma_arbitration_award_and_effect": ["Tuzo ya CMA inatolewa baada ya siku ngapi na inatekelezwaje?"],
+  "cma_ex_parte_and_revision_time_limits": ["Nataka kupinga tuzo ya CMA Mahakama ya Kazi, nina muda gani?"]
+ }
+}
