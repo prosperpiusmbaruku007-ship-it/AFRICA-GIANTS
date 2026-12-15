@@ -1,0 +1,1 @@
+{"stream_dir": "/tmp/requant/stream_s2", "out_dir": "/tmp/requant/packed_s2", "merged_dir": "/tmp/requant/slice2", "delete_input": true}

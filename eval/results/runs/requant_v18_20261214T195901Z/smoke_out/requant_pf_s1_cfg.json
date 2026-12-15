@@ -1,0 +1,15 @@
+{
+ "model_dir": "/tmp/requant/slice1",
+ "load": "path",
+ "variant": "gptq",
+ "scheme": "W4A16_ASYM",
+ "dtype": "fp16",
+ "offload": "cuda",
+ "calibration_json": "/tmp/requant/calibration_texts.json",
+ "num_samples": 8,
+ "max_seq_length": 2048,
+ "save_stream": true,
+ "stream_dir": "/tmp/requant/stream_s1",
+ "mem_log": true,
+ "mem_every_s": 20
+}

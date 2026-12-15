@@ -1,0 +1,7 @@
+[pack] stream-layer_000.safetensors -> model-layer_000.safetensors (32 tensors, 2.6 s) | rss 1.09 GB
+[pack] stream-root_lm_head.safetensors -> model-root_lm_head.safetensors (1 tensors, 1.1 s) | rss 1.09 GB
+[pack] stream-root_model_embed_tokens.safetensors -> model-root_model_embed_tokens.safetensors (1 tensors, 10.9 s) | rss 1.09 GB
+[pack] stream-root_model_norm.safetensors -> model-root_model_norm.safetensors (1 tensors, 0.3 s) | rss 1.09 GB
+[pack] done: 4 shards, 7 packed Linear modules, 3.28 GB
+PHASE pack peak=2.53 start=0.01 end=1.09
+PACK_OK packed_modules=7
