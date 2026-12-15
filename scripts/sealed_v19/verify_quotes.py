@@ -60,7 +60,10 @@ def main(path):
                 except Exception as e: bad.append((it["id"], key, "EDITION: %s" % str(e)[:120])); continue
             if not it.get("section"): bad.append((it["id"], key, "NO SECTION")); continue
             if norm(q) not in text_of(key): bad.append((it["id"], key, "QUOTE NOT FOUND: " + q[:90]))
-    print("items %d, quotes checked %d, failures %d, undeclared-source quotes %d" % (len(items), n, len(bad), len(undeclared)))
+    noscope = [it["id"] for it in items if not it.get("src") and it.get("no_source_reason")]
+    nosrc_bad = [it["id"] for it in items if not it.get("src") and not it.get("no_source_reason")]
+    for i in nosrc_bad: bad.append((i, "-", "NO SOURCE AND NO no_source_reason"))
+    print("items %d, quotes checked %d, failures %d, undeclared-source quotes %d, scope-only items (no source, reason recorded) %d" % (len(items), n, len(bad), len(undeclared), len(noscope)))
     for b in bad: print("FAIL", *b)
     for u in undeclared: print("UNDECLARED", *u)
     return 1 if bad else 0
