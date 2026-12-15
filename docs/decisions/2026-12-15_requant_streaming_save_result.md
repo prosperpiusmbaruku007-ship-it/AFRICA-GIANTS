@@ -1,0 +1,9 @@
+# v18 step 3, the streaming-save attempt: RESULT = FAILED at the quantize step; stage 2 ran on `vllm_awq` as pre-registered (2026-12-15)
+
+Report `eval/results/runs/requant_v18_20261214T195901Z/` (-smoke repo commit `50d8c99f`), committed unchanged BEFORE reading (R18, `87f84f7`). Design record: `2026-12-14_requant_streaming_save.md`. Route rule: `2026-12-14_stage2_route_preregistration.md` rule 2.
+
+- **Pre-flight (1- and 2-layer slices of the real merged weights, real GPTQ settings):** quantize, streaming write, pack and the vLLM load all exited 0 on both slices; per-step projections to 40 layers: write 28.19 GB, pack 2.53 GB, vLLM 19.17 GB (all under the 29 GB limit, gated), **quantize 72.09 GB at a slope of 1.69 GB/layer (peak 6.18 -> 7.87 GB), not gated by design** (the first full run had quantized to its last subgraph in 32 GB). The 1- and 2-layer slices' vLLM replies are token salad, as expected of a 1-2 layer model; they prove only that the file loads and generates.
+- **Full run (variant c: GPTQ, W4A16_ASYM, fp16, offload cuda, 256 x 2048, sequential):** 59 s/layer, `[mem]` rss 0.87 GB at start -> 15.57 GB -> 23.66 GB -> **27.46 GB with 2.24 GB of RAM available**; **exit -9 (OOM kill) in layer 41 of 41, 2,468 s, before any shard was written.** No finite-check failure, no watchdog trip.
+- **Cause, as measured:** the oneshot GPTQ pass itself accumulates 0.6-1.2 GB per layer in a 31.35 GB RAM box. Freeing memory at save time (the whole point of the streaming writer) never ran. This is the case the design note's "Honest limits" named in advance.
+- **Consequence per the pre-registration:** the merged W4A16 model was not uploaded, so stage 2 ran ONCE on `STACK = vllm_awq` (result: `2026-12-15_stage2_v18_nogo_diagnosis.md`). `vllm_merged` was never evaluated and no statement is made about it. No second attempt is authorised by this note.
+- **Not decided here:** whether a merged route is retried with more RAM (a cost under R46), or dropped.
