@@ -285,7 +285,8 @@ def test_undeclared_sources_are_COUNTED_so_the_gap_cannot_go_quiet():
     # 113 -> 114 on 2026-12-09: the TCRA National Numbering and Signaling Point Codes Plan v1.16 (June 2026), cached WITH its edition read from its cover (the emergency short codes of the safety replies). Declared, so `undeclared` did not grow.
     # 114 -> 116 on 2026-12-09: the C-Sema 2024 annual report (the 116 helpline operator's own 24/7 statement) and the findahelpline.com capture that corroborates it, both cached WITH their editions. Declared, so `undeclared` did not grow.
     # 116 -> 117 on 2026-12-12: the Local Government Finances Act Cap.290 R.E.2023 (tra.go.tz copy) for the business-licence / service-levy R28 read, cached WITH its edition read from the page header. Declared, so `undeclared` did not grow.
-    assert man["counts"]["files"] == 117, (
+    # 117 -> 125 on 2026-12-15 (v19 batch 1): eight DATED live captures (tra paying-taxes, interest-penalties, withholding-tax, starting-business; nssf payment-of-contributions; wcf contribution; brela bos-home, ors-home), all declared; the stale nssf_mobile_taarifa.html was also declared (superseded), so `undeclared` fell by one
+    assert man["counts"]["files"] == 125, (
         f"the source tree changed size ({man['counts']['files']} files) -- rebuild the manifest "
         f"and re-derive this number rather than editing it")
     assert undeclared <= 52, (
