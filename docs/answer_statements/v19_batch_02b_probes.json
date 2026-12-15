@@ -1,0 +1,12 @@
+{
+ "_what": "Batch-local retrieval probes for v19 batch 2b, authored from the statement text only (not from any sealed or eval item).",
+ "probes": {
+  "tax_interest_current_percentage": ["Riba ya TRA kwa kodi ambayo haijalipwa ni asilimia ngapi?"],
+  "tax_penalties_apply_to_which_taxes": ["Adhabu za TRA zinatumika kwa SDL pia?"],
+  "sdl_late_payment_consequence": ["Nikichelewa kulipa SDL kuna adhabu gani?"],
+  "vat_late_payment_consequence": ["Nimechelewa kuwasilisha VAT, adhabu ni kiasi gani?"],
+  "vat_return_due_and_payment": ["Sikuuza kitu mwezi huu, bado niwasilishe ritani ya VAT?", "Tarehe 20 ni Jumapili, nawasilisha VAT lini?"],
+  "vat_amend_return": ["Nimekosea ritani ya VAT ya mwezi uliopita, nairekebisha vipi?"],
+  "vat_decisions_you_may_ask_about": ["TRA wamekataa kunisamehe adhabu ya VAT, naweza kupinga?"]
+ }
+}

@@ -564,6 +564,20 @@ DECLARED = {
         'note': 'Regulator summary page, not the instrument; no year label.',
         'superseded': False,
     },
+    'bot/bot_mpc_244_2026_07_03.pdf': {
+        'kind': 'gazette',
+        'edition': 'Bank of Tanzania Monetary Policy Committee Statement, MPC No. 244, 3rd July 2026',
+        'edition_evidence': "page 1 header 'MPC No. 244  3rd July 2026 Monetary Policy Committee Statement'; '1. Central Bank Rate: ... the MPC raised the Central Bank Rate (CBR) from 5.75 percent to 6.25 percent for the quarter ending September 2026'. Fetched from www.bot.go.tz 2026-12-15 (curl, 289987 bytes, sha256 e6a21c07...). The statement NEVER uses the words 'discount rate': it states the CBR only.",
+        'note': 'States the Central Bank Rate. Does NOT establish the TAA s.3 "statutory rate" (the BoT discount rate): no percentage may be stated for the statutory rate from this file.',
+        'superseded': False,
+    },
+    'tra/tra_act_cap399_re2019_mof.pdf': {
+        'kind': 'statute',
+        'edition': 'R.E. 2019 (revised up to and including 30th November 2019)',
+        'edition_evidence': "cover: 'THE TANZANIA REVENUE AUTHORITY ACT [PRINCIPAL LEGISLATION] REVISED EDITION 2019 ... revised up to and including 30th November, 2019 ... Adelardus L. Kilangi, Attorney General'. Fetched 2026-12-15 from mof.go.tz (a Government ministry host, NOT in the founder's list of approved fetch hosts: flagged), curl, 154223 bytes, sha256 4ef30dff... First Schedule Part A lists the Income Tax Act Cap.332, the Value Added Tax Act Cap.148 and the Vocational Education and Training Act Cap.82.",
+        'note': 'A 2019 print: the Minister may amend the First Schedule by Gazette order (s.5 subsection (6)); no later order is cached. Used only to show the three laws were listed as at 30 Nov 2019.',
+        'superseded': False,
+    },
     'tra/starting-business_20261215T105854Z.html': {
         'kind': 'portal',
         'edition': 'live capture of tra.go.tz/sw/page/starting-business-income-for-individuals-and-paying-taxes at 2026-12-15T10:58:54Z',
