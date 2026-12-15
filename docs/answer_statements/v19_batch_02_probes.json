@@ -1,0 +1,20 @@
+{
+ "_what": "Batch-local retrieval probes for v19 batch 2, authored from the statement text only (not from any sealed or eval item).",
+ "probes": {
+  "tax_late_payment_interest": ["Nikichelewa kulipa PAYE nitatozwa riba?", "Riba ya TRA ikiwa nimechelewa kulipa VAT ni vipi?"],
+  "tax_late_filing_penalty": ["Adhabu ya kuchelewa kuwasilisha ritani ni kiasi gani?", "Nimechelewa kufile return ya kampuni, faini ni shilingi ngapi?"],
+  "tax_currency_point_value": ["Sarafu moja ya TRA ni shilingi ngapi?"],
+  "tax_no_records_penalty": ["Sina vitabu vya hesabu, TRA wanatoza adhabu gani?"],
+  "tax_false_statement_penalty": ["Nikikosea taarifa kwenye ritani adhabu ni asilimia ngapi?"],
+  "tax_aiding_penalty": ["Mshauri wa kodi akisaidia kukwepa kodi adhabu yake ni nini?"],
+  "tax_provisional_underestimate_interest": ["Makadirio yangu ya kodi yalikuwa chini, kuna riba?"],
+  "tax_interest_penalty_remission": ["Naweza kuomba TRA wanisamehe adhabu?"],
+  "tax_interest_penalty_assessment_notice": ["TRA wamenitumia notisi ya adhabu, nifanyeje?"],
+  "tax_late_payment_offence": ["Kuchelewa kulipa kodi ni kosa la jinai? Faini ni shilingi ngapi?"],
+  "tax_refund_timing_interest": ["Nimelipa VAT zaidi, nitarudishiwa baada ya siku ngapi?"],
+  "wht_agent_failure_to_withhold": ["Nilisahau kukata kodi ya zuio kwa muuzaji, nini kinatokea?"],
+  "wht_agent_late_interest_not_recoverable": ["Nikichelewa kulipa kodi ya zuio, riba nani analipa?"],
+  "wcf_late_contribution_interest": ["Nikichelewa kulipa WCF kuna riba kiasi gani?"],
+  "wcf_assessment_non_payment_offence": ["Nisipolipa tathmini ya WCF nitashtakiwa?"]
+ }
+}
