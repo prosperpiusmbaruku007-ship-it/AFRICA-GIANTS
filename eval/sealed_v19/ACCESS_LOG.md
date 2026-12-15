@@ -14,3 +14,11 @@ The plaintext of the sealed set lives ONLY in the private Hugging Face repo `pro
 | 2026-12-15 | Claude Code session (same) | deleted the local scratch copies of the set, the founder file, the review files and the drafting scripts | post-freeze cleanup |
 
 **Freeze rule.** From this freeze the file is read only by the stage-2 harness (once per label). The next step, the index fact batches, runs in a FRESH Claude Code session that never opens the sealed set.
+
+## 2026-12-15 — index-growth session (append-only; this entry written WITHOUT reading the rest of this file)
+Separation rules in force for this session (founder's instruction, v19 index growth by topic):
+- NOT downloaded/opened/read: private repo prospAprospA007/africa-giants-sealed-v19; eval/sealed_v19/* other than MANIFEST.json; any eval result.
+- NOT read: docs/decisions/2026-12-15_stage2_v18_nogo_diagnosis.md, eval/controls/stage2_diagnosis_2026_12_15/*, eval/results/*, judge400, holdout_v1/v2, conversation suites, valid split, sealed probes.
+- No fact is chosen, worded or checked using them. docs/decisions/2026-12-15_round_v19_plan.md: items and rules only.
+- Allowed inputs: coverage grid/map, locked facts + served index, docs/answer_statements/*, sources/ + manifest, primary sources online, CLAUDE.md.
+- This append touched ACCESS_LOG.md only (write, not read).
