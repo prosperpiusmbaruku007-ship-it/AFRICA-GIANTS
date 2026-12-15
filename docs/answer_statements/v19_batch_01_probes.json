@@ -1,0 +1,64 @@
+{
+ "_what": "Batch-local retrieval probes for v19 batch 1, authored by the batch author from the statement text; NOT sealed, NOT from any eval/holdout/suite. Used only to measure retrieval of these new facts after approval.",
+ "probes": {
+  "tra_pay_taxes_channel": [
+   "Nalipaje PAYE ya mwezi huu TRA?",
+   "control number ya TRA naipata wapi"
+  ],
+  "tra_portal_login": [
+   "Nimesahau password ya taxpayer portal ya TRA nifanyeje"
+  ],
+  "tra_file_return_where": [
+   "Naweza kuwasilisha ritani ya kodi bila kwenda ofisi ya TRA?"
+  ],
+  "tra_return_due_dates": [
+   "Ritani ya VAT inawasilishwa lini na ya PAYE lini?"
+  ],
+  "tra_payment_receipt": [
+   "Nimelipa kodi TRA, risiti ya malipo nitaipata wapi?"
+  ],
+  "tra_pay_instalments_extension": [
+   "Siwezi kulipa kodi yote kwa mara moja, naweza kuomba muda zaidi?"
+  ],
+  "tra_tin_online_individual": [
+   "Nataka TIN ya duka langu, naomba wapi na nambatanishe nini?"
+  ],
+  "tra_company_return_filer": [
+   "Kampuni yangu imesajiliwa BRELA, TIN ni ipi na nani anawasilisha ritani?"
+  ],
+  "tra_paye_sdl_monthly_return": [
+   "Ritani ya SDL na PAYE ya kila mwezi naiwasilisha wapi?"
+  ],
+  "tra_withholding_certificate": [
+   "Nimekatwa kodi ya zuio, cheti changu nakipata wapi?"
+  ],
+  "tra_vat_registration_online": [
+   "Nataka kujisajili VAT mtandaoni, nafanyaje?"
+  ],
+  "nssf_pay_contributions_channel": [
+   "Nalipaje michango ya NSSF ya wafanyakazi wangu?",
+   "fomu ya NSSF CON.05 ni ya nini"
+  ],
+  "wcf_pay_contributions_channel": [
+   "Nalipaje michango ya WCF, control number naipata wapi?"
+  ],
+  "wcf_register_where": [
+   "Nasajili biashara yangu WCF wapi?"
+  ],
+  "wcf_annual_return_of_earnings": [
+   "Ritani ya mwaka ya WCF inawasilishwa lini?"
+  ],
+  "wcf_report_accident_channel": [
+   "Mfanyakazi wangu ameumia kazini, taarifa naitoa wapi na kwa fomu gani?"
+  ],
+  "brela_pay_channel": [
+   "Nalipa ada za BRELA kwa M-Pesa?"
+  ],
+  "brela_online_account": [
+   "Ili kusajili kampuni BRELA mtandaoni nahitaji akaunti ya aina gani?"
+  ],
+  "council_pay_levies_channel": [
+   "Ushuru wa huduma wa halmashauri nalipa wapi?"
+  ]
+ }
+}

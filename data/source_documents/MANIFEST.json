@@ -4,12 +4,22 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 117,
-    "declared": 65,
-    "undeclared": 52,
-    "superseded": 3
+    "files": 125,
+    "declared": 74,
+    "undeclared": 51,
+    "superseded": 4
   },
   "files": {
+    "brela/bos-home_20261215T110049Z.html": {
+      "sha256": "1d0c7c6e135f7f83141b2b08a30405c69dfebc6bfc01f2ff91e54672cf84a5f6",
+      "bytes": 61044,
+      "captured_local_mtime_utc": "2026-12-15T11:00:51Z",
+      "kind": "portal",
+      "edition": "live capture of bos.brela.go.tz at 2026-12-15T11:00:49Z",
+      "edition_evidence": "fetched with curl, 61044 bytes, sha256 1d0c7c6e135f7f83... (prefix). The capture timestamp is IN THE FILENAME. Reads 'Welcome to BRELA Online Services' and 'How to Pay for E-Services: Mobile Money Tigo Pesa, M-Pesa, Airtel Money; Bank Payment CRDB, NMB & other banks; Online Cards Visa, Mastercard accepted'.",
+      "superseded": false,
+      "note": "BRELA own portal home; no edition."
+    },
     "brela/brela_ada_alama.html": {
       "sha256": "0dd33cab438d1624eb657702623be4a988675fbdcc2fadbb2aeeed75aa036c4e",
       "bytes": 53307,
@@ -208,6 +218,16 @@
       "edition": "R.E. 2023",
       "edition_evidence": "page header on every page: 'THE COMPANIES ACT [CAP. 212 R.E. 2023]'; cover 'CHAPTER 212 THE COMPANIES ACT [PRINCIPAL LEGISLATION]'. Read 2026-11-17 for the annual-return deadline: Part 'ANNUAL RETURN', s.131(1) 'A company shall deliver to the Registrar, successive annual returns each of which is made up to a date not later than the \"return date\", that is- (a) the anniversary of the company's incorporation; or (b) if the company's last return ... was made up to a different date, the anniversary of that date'; s.131(3) 'fails to deliver an annual return in accordance with this Chapter within twenty eight days of the return date, the company and every officer of the company who is in default shall be liable to a fine'. The file's own page furniture carries a 2025 OAG copyright watermark, so the text extraction is scrambled in layout mode: read in raw mode.",
       "superseded": false
+    },
+    "brela/ors-home_20261215T110051Z.html": {
+      "sha256": "cd88eef44556b3245346bc3d9f4693f3cc51e30f54a31aa9f13e4329f2f6ee12",
+      "bytes": 11346,
+      "captured_local_mtime_utc": "2026-12-15T11:00:52Z",
+      "kind": "portal",
+      "edition": "live capture of ors.brela.go.tz at 2026-12-15T11:00:51Z",
+      "edition_evidence": "fetched with curl, 11346 bytes, sha256 cd88eef44556b324... (prefix). The capture timestamp is IN THE FILENAME. Old ORS front page, still served on this date; 'Mode of payment for e-services: Tigo pesa or MPesa directly at CRDB or NMB'. Older than the BOS page; BRELA's own 2026-12-07 services page says bos.brela.go.tz.",
+      "superseded": false,
+      "note": "Older system page; do not prefer over the BOS capture."
     },
     "csema/csema_annual_report_2024_e2823d_a11028b0.pdf": {
       "sha256": "2f25324b874e1d0de5426db9da3098f5aeb62dea5d9b451c33327639926afc89",
@@ -444,9 +464,11 @@
       "bytes": 49019,
       "captured_local_mtime_utc": "2026-06-30T22:50:53Z",
       "kind": "portal",
-      "edition": "UNDECLARED",
-      "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
-      "superseded": false
+      "edition": "NSSF 'Mobile Taarifa' page, footer 'Copyright 2018 National Social Security Fund'; contact e-mail on the retired nssf.or.tz domain",
+      "edition_evidence": "Reads the M-PESA payment steps (*150*00 menu) with an example contribution month of 2014. Footer and domain date the page to 2018 or earlier.",
+      "superseded": true,
+      "do_not_verify_against": true,
+      "note": "STALE: not used for any statement (v19 batch 1 rejects it); the live nssf.go.tz mobile page returned HTTP 500 on 2026-12-15."
     },
     "nssf/nssf_payment_contributions.html": {
       "sha256": "e502b012ab1956c8abaae888f482f6d140b1ed9ef2d073703e54c4c6c158ac1f",
@@ -466,6 +488,16 @@
       "edition_evidence": "size 0. There is no content and therefore no edition.",
       "superseded": false,
       "note": "⛔ AN EMPTY CACHED SOURCE IS THE R26 INERT-CONTROL SHAPE IN THE SOURCE LAYER. Anything recorded as 'verified against' this path was verified against nothing, and the verification would have looked exactly like a successful one. Kept and declared rather than deleted so the gap is visible; re-fetch or remove deliberately."
+    },
+    "nssf/payment-of-contributions_20261215T105855Z.html": {
+      "sha256": "d2ac1a84b97909af906a7dc03b135fd3b8e255972686606f9e817f4dbedd6363",
+      "bytes": 31815,
+      "captured_local_mtime_utc": "2026-12-15T10:59:10Z",
+      "kind": "portal",
+      "edition": "live capture of nssf.go.tz/pages/payment-of-contributions at 2026-12-15T10:58:55Z",
+      "edition_evidence": "fetched with curl, 31815 bytes, sha256 d2ac1a84b97909af... (prefix). The capture timestamp is IN THE FILENAME. Reads 'Payment through GePG ... supporting document (NSSF/CON.05) reaches respective NSSF office immediately ... an area inspector ... within two working days'; its own text cites 'Cap. 50 R.E. 2018', which is a superseded print, so the page is used for PROCEDURE only and never for a figure or section.",
+      "superseded": false,
+      "note": "Page cites R.E. 2018; procedure only (founder rule 2026-12-15)."
     },
     "osha/osha_faq_full.html": {
       "sha256": "483aaf2e205dc405371f867fa62885c8d43c799686a584122237ee7b5bd7c5bd",
@@ -666,6 +698,26 @@
       "superseded": false,
       "note": "A consolidated Act is a snapshot: read the amending Finance Acts before encoding any rate or schedule from it."
     },
+    "tra/interest-penalties_20261215T105827Z.html": {
+      "sha256": "1fc2eeb534d9930e8cdadafc67e62a8313b9b22b9a92709c6bf66737621f5763",
+      "bytes": 59149,
+      "captured_local_mtime_utc": "2026-12-15T10:58:29Z",
+      "kind": "portal",
+      "edition": "live capture of tra.go.tz/sw/page/interest-penalties-offences at 2026-12-15T10:58:27Z",
+      "edition_evidence": "fetched with curl, 59149 bytes, sha256 1fc2eeb534d9930e... (prefix). The capture timestamp is IN THE FILENAME. Fetched for batch 2 (penalties and interest); NOT yet read for any statement.",
+      "superseded": false,
+      "note": "Read in batch 2 before use."
+    },
+    "tra/paying-taxes_20261215T105823Z.html": {
+      "sha256": "1898545bcf6a634432ead126be7a1e8e23abd1d43020829e07efdabc759e129b",
+      "bytes": 57499,
+      "captured_local_mtime_utc": "2026-12-15T10:58:26Z",
+      "kind": "portal",
+      "edition": "live capture of tra.go.tz/sw/page/paying-taxes at 2026-12-15T10:58:23Z",
+      "edition_evidence": "fetched with curl, 57499 bytes, sha256 1898545bcf6a6344... (prefix). The capture timestamp is IN THE FILENAME. Reads 'Tarehe Zipi ni Muafaka Kulipa Ushuru na Kodi?' (PAYE and SDL within 7 days after the month; VAT by the 20th; withholding within 7 days) and 'Kuongeza Muda wa Kulipa Kodi' (written request to the Commissioner General; a missed instalment makes the whole debt plus interest due). No payment channel is named on this page.",
+      "superseded": false,
+      "note": "Regulator summary page, not the instrument; no year label."
+    },
     "tra/sdl_guide.txt": {
       "sha256": "e7bf33e61a8b74891a65ccf34dcf2b61fdc9f9039ff9c2b1c7d07b9609693259",
       "bytes": 3479,
@@ -674,6 +726,16 @@
       "edition": "UNDECLARED",
       "edition_evidence": "A portal/press capture with no edition or date marker in the document. The honest edition is 'whenever this was fetched', and that is NOT recorded anywhere -- so it may not be used to settle a figure on its own. Capture provenance was not kept when these were saved; re-fetch with a dated record if one of them needs to carry a claim.",
       "superseded": false
+    },
+    "tra/starting-business_20261215T105854Z.html": {
+      "sha256": "888942a6dd07fdb9381f1857f64780636bba44949ca27a4bbfa48aa7c36e52e0",
+      "bytes": 61880,
+      "captured_local_mtime_utc": "2026-12-15T10:58:55Z",
+      "kind": "portal",
+      "edition": "live capture of tra.go.tz/sw/page/starting-business-income-for-individuals-and-paying-taxes at 2026-12-15T10:58:54Z",
+      "edition_evidence": "fetched with curl, 61880 bytes, sha256 888942a6dd07fdb9... (prefix). The capture timestamp is IN THE FILENAME. Reads: an individual gets a TIN through the taxpayer portal / IDRAS, attaching a letter from the local government authority and a lease or title deed, within 15 days of starting business; for a company the BRELA number is the TIN and a director appoints a return filer in the system.",
+      "superseded": false,
+      "note": "Regulator summary page, not the instrument; no year label."
     },
     "tra/tax_administration_act_cap438_re2023.pdf": {
       "sha256": "bfb628da392e0862a5b3f4ed2aa12d5b0eff18a336133c9754fd9617af49ca12",
@@ -993,6 +1055,26 @@
       "edition": "R.E. 2023",
       "edition_evidence": "running page header: 'THE VOCATIONAL EDUCATION AND TRAINING ACT [CAP . 82 R.E. 2023]'; cover 'CHAPTER 82 THE VOCATIONAL EDUCATION AND TRAINING ACT [PRINCIPAL LEGISLATION]'. Fetched 2026-11-22 from https://www.tra.go.tz/images/uploads/acts/THE_VOCATIONAL_EDUCATION_AND_TRAINING_ACT.pdf. Read for SDL scope: s.14(1) 'from every employer who has in his employment ten or more employees'; s.19(1)(a)-(j) ten exemption paragraphs (i = TaESA interns); s.19(3) Minister of Finance may exempt by Gazette order. NOT the operative text alone: Finance Act 2024 s.112 adds s.19(1)(k) and Finance Act 2026 s.98 rewords s.19(1)(a) -- Finance Act 2025 has no VETA Act amendment (all three cached under tra/).",
       "superseded": false
+    },
+    "tra/withholding-tax_20261215T105852Z.html": {
+      "sha256": "8f1f6e0ccecf2f161c05d458d4777a86bc1db363798782650b54473fa93ac746",
+      "bytes": 66198,
+      "captured_local_mtime_utc": "2026-12-15T10:58:53Z",
+      "kind": "portal",
+      "edition": "live capture of tra.go.tz/sw/page/withholding-tax at 2026-12-15T10:52:52Z",
+      "edition_evidence": "fetched with curl, 66198 bytes, sha256 8f1f6e0ccecf2f16... (prefix). The capture timestamp is IN THE FILENAME. Reads 'Hati ya Kodi ya Zuio inapatikana kwenye IDRAS/ Taxpayer Portal kwenye akaunti ya Mzuiaji au Mzuiwa baada ya malipo ya kodi ya zuio kulipwa'; remit by the 7th of the following month.",
+      "superseded": false,
+      "note": "Regulator summary page, not the instrument; no year label."
+    },
+    "wcf/contribution_20261215T105912Z.html": {
+      "sha256": "1e8d23265edd0575a9609f0b34d6fb6b6fab600b25ba9bfef2e5c1e864806489",
+      "bytes": 98280,
+      "captured_local_mtime_utc": "2026-12-15T10:59:13Z",
+      "kind": "portal",
+      "edition": "live capture of wcf.go.tz/pages/contribution at 2026-12-15T10:59:12Z",
+      "edition_evidence": "fetched with curl, 98280 bytes, sha256 1e8d23265edd0575... (prefix). The capture timestamp is IN THE FILENAME. Reads 'Mwajiri anaweza kulipa ... kwa njia ya mtandao (portal.wcf.go.tz) baada ya kupata kumbukumbu namba ya malipo (control number)' and that an employer registers on the portal or with forms WCR-1 and WCR-2 at the nearest WCF office; it also states the 2% interest, read in batch 2.",
+      "superseded": false,
+      "note": "Regulator page; no edition on the page."
     },
     "wcf/gn185_2016_workers_compensation_regulations.pdf": {
       "sha256": "badaf03f30c2e0f0251a0b2feaa614804fc76b6fb8b8f3eeacbf32748efa42df",
