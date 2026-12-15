@@ -52,13 +52,18 @@
    "Mfanyakazi wangu ameumia kazini, taarifa naitoa wapi na kwa fomu gani?"
   ],
   "brela_pay_channel": [
-   "Nalipa ada za BRELA kwa M-Pesa?"
+   "Nalipa ada za BRELA kwa M-Pesa?",
+   "Naweza kulipa BRELA kwa Mixx by Yas?"
   ],
   "brela_online_account": [
    "Ili kusajili kampuni BRELA mtandaoni nahitaji akaunti ya aina gani?"
   ],
   "council_pay_levies_channel": [
    "Ushuru wa huduma wa halmashauri nalipa wapi?"
+  ],
+  "wcf_particulars_after_february": [
+   "Nimeanza biashara mwezi Machi, nawasilisha taarifa WCF ndani ya siku ngapi?",
+   "Fomu WCR-2 inawasilishwa lini?"
   ]
  }
 }
