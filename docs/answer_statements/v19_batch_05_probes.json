@@ -1,0 +1,27 @@
+{
+ "_what": "Batch-local retrieval probes for v19 batch 5, authored from the statement text only (not from any sealed or eval item).",
+ "probes": {
+  "deduction_wholly_and_exclusively": ["Gharama gani za biashara zinakatwa kwenye kodi ya mapato?"],
+  "deduction_not_allowed_list": ["Faini ya TRA naweza kuikata kama gharama ya biashara?"],
+  "deduction_fiscal_receipt_required": ["Nikinunua bidhaa bila risiti ya EFD naweza kukata gharama hiyo?"],
+  "deduction_interest_when_allowed": ["Riba ya mkopo wa benki wa biashara yangu inakatwa kodi?"],
+  "deduction_repairs_vs_improvements": ["Matengenezo ya gari la biashara yanakatwa kama gharama?"],
+  "deduction_trading_stock": ["Hesabu ya stock ya duka inaathirije kodi ya mapato?"],
+  "depreciation_classes_rates": ["Gari la biashara linashuka thamani kwa asilimia ngapi kwa mwaka?"],
+  "depreciation_buildings_intangibles": ["Jengo la biashara linashuka thamani kwa asilimia ngapi?"],
+  "depreciation_efd_and_exploration_100_percent": ["Gharama ya kununua mashine ya EFD inakatwa yote mwaka huo huo?"],
+  "depreciation_initial_allowance_50_percent": ["Mashine ya kiwanda inapata posho ya awali ya asilimia ngapi?"],
+  "depreciation_road_vehicle_cap": ["Nimenunua gari la ofisi la shilingi milioni 60, makato yanahesabiwa kwa kiasi gani?"],
+  "deduction_charitable_gifts_limit": ["Mchango kwa kanisa unakatwa kwenye kodi ya biashara hadi kiasi gani?"],
+  "loss_relief_floor_exceptions": ["Shule yangu ina hasara za miaka minne, sharti la asilimia 40 linaitumikia?"],
+  "retirement_contribution_deduction_individual": ["Michango ya NSSF inapunguza kodi yangu ya mapato?"],
+  "exempt_scholarship_gift_maintenance": ["Urithi nilioupata unatozwa kodi ya mapato?"],
+  "exempt_primary_cooperative": ["SACCOS inalipa kodi ya mapato?"],
+  "exempt_government_bond_interest": ["Riba ya hati fungani ya serikali inatozwa kodi?"],
+  "paye_benefits_not_taxed": ["Bima ya afya ya familia ninayopewa na mwajiri inatozwa PAYE?"],
+  "paye_government_employee_allowances": ["Posho za mtumishi wa umma zinakatwa PAYE?"],
+  "paye_car_benefit_value": ["Gari la kampuni nililopewa, PAYE inakokotolewa kwa thamani gani?"],
+  "paye_housing_benefit_value": ["Mwajiri amenipa nyumba ya kukaa, faida hiyo inatozwa PAYE kwa kiasi gani?"],
+  "paye_employer_loan_benefit": ["Mwajiri amenikopesha mshahara wa mwezi mmoja bila riba, kuna kodi?"]
+ }
+}
