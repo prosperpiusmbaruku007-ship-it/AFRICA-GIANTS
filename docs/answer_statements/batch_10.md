@@ -48,7 +48,7 @@ APPROVED: &nbsp; CHANGES: &nbsp; REJECT:
 - **Note:** RESTORED 2026-12-08 (founder, approved with this sentence added at the end; waiver of the figure-first check, a yes/no question; sources TRA EFD page and At a Glance 2025/26) | REDRAFTED 2026-12-07 (batch 10, founder): manual-receipt sentence removed; 'Si kila biashara' lead added; TRA-listed groups added. Needs re-approval. | REWRITTEN 2026-12-07 (R28 reversal, founder): same sources and basis as efd_threshold_tzs_11m (read above); the question this answers is who is excused (not every business), the sibling states the line. Replaces the voided 'kila biashara bila kujali mauzo' statement; needs the founder's re-approval.
 - **Checks:** OK
 
-### 6. `efd_receipt_per_transaction_no_minimum` (efd) — **not approved**
+### 6. `efd_receipt_per_transaction_no_minimum` (efd) — **APPROVED** (founder 2026-12-08, hash-pinned; RE-APPROVED 2026-12-16 when the R35 hold expired; text unchanged)
 
 - **Fact (served index row):** Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumia EFD anatoa risiti ya mashine KWA KILA muamala, bila kujali kiasi kidogo kiasi gani -- hakuna kiwango cha chini cha muamala.
 - **Swahili statement:** Anayetakiwa kutumia EFD anatoa risiti ya EFD kwa kila muamala, bila kujali kiasi; hakuna kiwango cha chini cha muamala.

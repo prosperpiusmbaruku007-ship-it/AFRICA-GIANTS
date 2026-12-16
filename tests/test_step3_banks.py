@@ -561,7 +561,7 @@ def test_an_acronym_with_a_lower_case_first_letter_is_refused_at_authoring():
 
 def test_the_efd_statements_are_approved_and_the_hold_is_lifted():
     """2026-12-08: both EFD statements are approved (batch 10, hash-pinned), so neither key is held and no bank item depending on them is dormant. The hold MECHANISM stays tested above (a synthetic hold)."""
-    for key in ("efd_not_every_business", "efd_threshold_tzs_11m"):
+    for key in ("efd_not_every_business", "efd_threshold_tzs_11m", "efd_receipt_per_transaction_no_minimum"):   # the third re-approved 2026-12-16
         assert key not in G3.REAPPROVAL_PENDING and key in ST, key
     assert "Wengine wanatoa risiti ya mkono yenye nakala." in ST["efd_not_every_business"]
     assert "risiti ya mkono" not in ST["efd_threshold_tzs_11m"]                                                # approved as drafted (founder 2026-12-08)

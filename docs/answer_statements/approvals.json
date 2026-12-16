@@ -1355,7 +1355,8 @@
    "date": "2026-12-08",
    "number": 6,
    "text_sha256": "3a7c718c9158d159a9c1197ff0a97fc1d86884ef0e495eef75f6c04f764d4539",
-   "source": "statement batch 10 #6, founder approval 2026-12-08 (the redrafted EFD-user wording, as drafted)"
+   "source": "statement batch 10 #6, founder approval 2026-12-08 (the redrafted EFD-user wording, as drafted)",
+   "reapproved": "2026-12-16 (founder, in answer to the R35 hold expiry of 2026-12-15: text unchanged, hash unchanged; source TAA Cap.438 R.E.2023 s.44(1))"
   }
  },
  "11": {
