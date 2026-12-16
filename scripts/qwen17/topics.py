@@ -24,6 +24,12 @@ RULES = [
     ("trademarks_ip", r"trademark|patent|cosota"),
     ("employment_terms", r"employment_particulars|termination_notice|^severance_pay$|annual_leave|overtime|working_hours|maternity_leave|paternity_leave|unfair_termination|^elra_"),
     ("company_registration", r"^brela|^company_|annual_return|minimum_directors|minimum_shareholders|business_name|name_similarity|certified_copy|late_filing_penalty|registration_certificate|beneficial_owner|act_section_12|compliance_license|business_structures|partnership|share_transfer|striking_off|course_fee"),
+    # 2026-12-16: the 119 founder-approved v19 rows (appended after the 254); these rules come AFTER every existing rule, so no existing key can change topic.
+    ("tax_administration", r"^tra_|^tax_"),
+    ("business_licence_levies", r"^council_pay_levies"),
+    ("employment_terms", r"^fixed_term_contract|^termination_|^certificate_of_service|^retrenchment_|^cma_"),
+    ("income_tax", r"^deduction_|^depreciation_|^loss_relief|^retirement_contribution_deduction|^exempt_"),
+    ("company_registration", r"^industrial_licence"),
     ("other", r"^stamp_duty|^tmda|^brave_search|^_unresolved"),
 ]
 ENGINE_TOPICS = {"sdl", "paye", "nssf", "wcf", "income_tax", "withholding_tax", "minimum_wage"}      # chike/rules_engine: sdl, paye, nssf, wcf, presumptive/corporate_tax, rent_wht, minimum_wage / wage_schedule
