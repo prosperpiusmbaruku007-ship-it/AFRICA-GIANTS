@@ -209,6 +209,22 @@ def apply_selection_fixes(B, AD, VS, rows, tally):
         tally["sel_fix_" + why] += 1
 
 
+def apply_part_fixes(B, AD, VP, rows, tally, frozen_ids=()):
+    """THE FOUNDER'S 2026-12-16 VERDICT (spec AN18, rows q17_16052 / q18_09663): a covering answer that leaves a part of its question neither answered from a shown fact nor named in an S1 line gets the S1 line ("Sina taarifa kuhusu <part>.").
+    A phrase that cannot be written that way (it begins with a genitive connector) is left owing, and the audit rule A23 then DROPS the row. Rows of the frozen v17 valid file are never edited (the build drops a failing one)."""
+    for r in rows:
+        if r["kind"] != "answer" or not r.get("covers") or r.get("id") in frozen_ids:
+            continue
+        owed = VP.all_owed(r["question"], r.get("facts") or [], r["answer"])
+        if not owed or not all(ok for _p, ok in owed):
+            continue
+        ans = r["answer"].rstrip() + " " + " ".join(B._s1(p) for p, _ok in owed)
+        r["answer"] = ans
+        r["messages"][-1] = {"role": "assistant", "content": json.dumps({"covers": True, "answer": ans}, ensure_ascii=False)}
+        r["s1_fix"] = True
+        tally["s1_part_fix"] += 1
+
+
 def register(VA, keys):
     """The 119 v19 facts are Tanzania Bara facts (the batch notes' jurisdiction column): audit A13 must refuse to serve them to a Zanzibar question. Called by the build and by the audit run."""
     VA.MAINLAND_ONLY_KEYS |= set(keys)
@@ -257,6 +273,8 @@ def main(argv=None):
     import v19_select as VS
     apply_selection_fixes(B, AD, VS, B.ROWS, post_tally)
     BV.post_fix(B, B.ROWS, post_tally)
+    import v19_parts as VP
+    apply_part_fixes(B, AD, VP, B.ROWS, post_tally)
     new, _nfuta = FD.filter_rows(B.ROWS)
     old_train, old_valid = _jl(os.path.join(BASE, "train.jsonl")), _jl(os.path.join(BASE, "valid.jsonl"))
     old_keys = set()
@@ -315,6 +333,7 @@ def main(argv=None):
     post_rep = collections.Counter()
     apply_selection_fixes(B, AD, VS, old_train, post_rep)
     BV.post_fix(B, old_train, post_rep)
+    apply_part_fixes(B, AD, VP, old_train, post_rep)
     replay_fail = collections.Counter()
     ok_train = []
     for r in old_train:
@@ -331,10 +350,16 @@ def main(argv=None):
     new_train = [r for r in kept if r["split"] == "train"]
     new_valid = [r for r in kept if r["split"] == "valid"]
     # the v18-built part of the valid file (q18_*, not the frozen v17 yardstick) is judged by the v19 selection rules too (founder 2026-12-16, row q18_07843): a failing row is DROPPED, never edited
-    v19_names = {"A20", "A21", "A22"}
-    bad_old_valid = [r for r in old_valid if r["kind"] == "answer" and r.get("covers") and [1 for name, fn in AD.ALL_CHECKS if name.split("_")[0] in v19_names and fn(r, B)]]
-    dropped["v18_valid_rows_failing_the_v19_selection_rules"] = len(bad_old_valid)
-    dropped["v18_valid_rows_failing_ids"] = [r["id"] for r in bad_old_valid]
+    v19_names = {"A20", "A21", "A22", "A23"}
+    frozen = AD._old_valid_ids()
+    apply_part_fixes(B, AD, VP, old_valid, post_rep, frozen_ids=frozen)                            # the S1 line for a v18-built valid row; a frozen v17 valid row is never edited
+    with io.open(os.path.join(REPO, "eval", "results", "topup_stop_conflicts_2026_12_12.json"), encoding="utf-8") as f_:
+        in_slice = {x["id"] for x in json.load(f_)["rows_detail"] if x.get("in_slice")}              # the 150-row stop slice: a row of it is never dropped (its loss is the pinned guard)
+    bad_old_valid = [r for r in old_valid if r["kind"] == "answer" and r.get("covers") and r["id"] not in in_slice and [1 for name, fn in AD.ALL_CHECKS if name.split("_")[0] in v19_names and fn(r, B)]]
+    dropped["valid_rows_in_the_stop_slice_failing_a_v19_rule_kept"] = sorted(r["id"] for r in old_valid if r["id"] in in_slice and r["kind"] == "answer" and r.get("covers") and [1 for name, fn in AD.ALL_CHECKS if name.split("_")[0] in v19_names and fn(r, B)])
+    dropped["frozen_v17_valid_rows_dropped_by_the_v19_rules"] = sorted(r["id"] for r in bad_old_valid if r["id"] in frozen)
+    dropped["valid_rows_failing_the_v19_selection_and_part_rules"] = len(bad_old_valid)
+    dropped["valid_rows_failing_ids"] = [r["id"] for r in bad_old_valid]
     old_valid = [r for r in old_valid if r["id"] not in {x["id"] for x in bad_old_valid}]
     base_train_q = {B.norm(r["question"]) for r in old_train}
     bad_valid = [r for r in new_valid if B.norm(r["question"]) in base_train_q]

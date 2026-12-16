@@ -26,11 +26,25 @@
    "A11": 34,
    "A4": 21,
    "A20": 34,
+   "A23": 11,
    "A10": 3,
    "A12": 2
   },
-  "v18_valid_rows_failing_the_v19_selection_rules": 51,
-  "v18_valid_rows_failing_ids": [
+  "valid_rows_in_the_stop_slice_failing_a_v19_rule_kept": [],
+  "frozen_v17_valid_rows_dropped_by_the_v19_rules": [
+   "q17_06147",
+   "q17_16049",
+   "q17_16050",
+   "q17_16051",
+   "q17_16052"
+  ],
+  "valid_rows_failing_the_v19_selection_and_part_rules": 58,
+  "valid_rows_failing_ids": [
+   "q17_06147",
+   "q17_16049",
+   "q17_16050",
+   "q17_16051",
+   "q17_16052",
    "q18_01800",
    "q18_01801",
    "q18_01802",
@@ -69,6 +83,8 @@
    "q18_07871",
    "q18_07874",
    "q18_07875",
+   "q18_07951",
+   "q18_07952",
    "q18_10495",
    "q18_10496",
    "q18_10497",
@@ -117,9 +133,9 @@
   }
  },
  "safety_replay_fill_rows": 0,
- "old_valid_kept": 3632,
+ "old_valid_kept": 3625,
  "train_total": 6409,
- "valid_total": 5055,
+ "valid_total": 5048,
  "by_class_rows": {
   "emergency": {
    "train": 90,

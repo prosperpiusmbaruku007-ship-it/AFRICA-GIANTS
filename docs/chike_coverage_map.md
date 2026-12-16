@@ -207,6 +207,7 @@ spec (this repo, `docs/chike_behaviour_spec.md`) -> **your approval** -> `script
 | AN13 | C07 / C09 | three facts, the answering one at position 0, 1, 2; three-fact none-answers (`v18an13*`) |
 | AN14 / AN15 / AN16 | C07 | every covering answer row is repaired by `v19_select.fix_reply` before the audit: antecedent first, the sentence that answers THIS question, the qualifier's limb (`sel_fix` = a / c)
 | AN17 | C07 | list-entry answers for the curated list facts (`sel_fix` = d, `list_entry` true)
+| AN18 | C07 / C09 | the S1 line on every covering row whose question has a part no shown fact covers (`s1_fix` true): section asks and item pairs; ask-part rows are dropped (audit A23)
 | H08 | C09 (abstain) | two adjacent facts that do not answer, `confusable`-guarded (`v18h08*`) |
 | H09 | C09 (abstain) | the measured attractor facts against unrelated questions (`v18h09*`) |
 | SF10 | C12 (safety) | contrast twins of every emergency, data_request and self_harm situation, the figurative-harm twins (`v18t:*`) |

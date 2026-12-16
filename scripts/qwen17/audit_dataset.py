@@ -542,8 +542,18 @@ def a22(r, B=None):
 
 
 CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12), ("A13_mainland_fact_never_served_to_zanzibar", a13), ("A14_valid_never_from_v17_train", a14), ("A15_no_licence_closure_claim", a15), ("A16_list_fact_selected_entry_not_dump", a16), ("A17_reply_claims_grounded_in_shown_facts", a17), ("A18_yes_no_lead_supported_by_reply", a18), ("A19_where_question_gives_the_address", a19)]
+def a23(r, B=None):
+    """A23 every_part_answered_or_s1 (founder verdict 2026-12-16, rows q17_16052 and q18_09663; spec AN18): every part or item of a multi-part question is answered from a shown fact or the reply carries its S1 line ('Sina taarifa kuhusu kifungu cha sheria.',
+    'Sina taarifa kuhusu karatasi za mtihani.'); a section ask is covered only when a shown fact states a section. Not exempted for the frozen v17 valid rows: a failing one is DROPPED by the v19 build, never edited. v19_parts.all_owed."""
+    if r["kind"] != "answer" or not r.get("covers"):
+        return []
+    import v19_parts as VP
+    owed = VP.all_owed(r["question"], r.get("facts") or [], r.get("answer") or "")
+    return ["a part of the question is neither answered from a shown fact nor named in an S1 line: " + owed[0][0]] if owed else []
+
+
 # A1-A19 above are FROZEN: approved records re-derive from `CHECKS` (relabel_old_conflicts.py, topup_stop_conflicts.py, the v17 / v18 audits), so a new rule must never be added to it. The v19 rules live in ALL_CHECKS, used by the v19 build and the v19 audit.
-ALL_CHECKS = CHECKS + [("A20_no_dangling_back_reference_start", a20), ("A21_reply_answers_this_question", a21), ("A22_list_entry_lead", a22)]
+ALL_CHECKS = CHECKS + [("A20_no_dangling_back_reference_start", a20), ("A21_reply_answers_this_question", a21), ("A22_list_entry_lead", a22), ("A23_every_part_answered_or_s1", a23)]
 
 
 def audit(rows, B, checks=None):
@@ -616,6 +626,7 @@ def plant(B):
         "A21_reply_answers_this_question": ans("Kesi ikisikilizwa upande mmoja, aliyeathirika anaweza kuomba ndani ya siku 14.", ["x"], question="nikitaka kupinga tuzo ya CMA kwa mapitio nina muda gani?", source="ap:p2",
                                               _stmt="Kesi ikisikilizwa upande mmoja, aliyeathirika anaweza kuomba ndani ya siku 14. Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita."),
         "A22_list_entry_lead": ans("SDL haitozwi kwa: taasisi za Serikali zinazofadhiliwa kikamilifu na Serikali, balozi, mashirika ya hisani, taasisi za dini kwa wafanyakazi wa ibada, mafundisho ya dini au afya ya umma tu.", ["x"], question="kanisa letu lina wafanyakazi, SDL inatozwa?", source="ap:sdl_exemption_categories"),
+        "A23_every_part_answered_or_s1": ans("Faini ya OSHA ni TZS 1,000,000 hadi TZS 5,000,000.", ["Faini ya OSHA ni TZS 1,000,000 hadi TZS 5,000,000."], question="Faini ya OSHA kwa kutosajili ni kiasi gani, na kifungu chake ni kipi?"),
     }
     good = {
         "A1_answer_numbers_in_facts": ans("Kiwango ni asilimia 3.5.", ["SDL ni asilimia 3.5"]),
@@ -639,6 +650,7 @@ def plant(B):
         "A21_reply_answers_this_question": ans("Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita.", ["x"], question="nikitaka kupinga tuzo ya CMA kwa mapitio nina muda gani?", source="ap:p2",
                                               _stmt="Kesi ikisikilizwa upande mmoja, aliyeathirika anaweza kuomba ndani ya siku 14. Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita."),
         "A22_list_entry_lead": ans("SDL haitozwi kwa: taasisi za dini kwa wafanyakazi wa ibada, mafundisho ya dini au afya ya umma tu.", ["x"], question="kanisa letu lina wafanyakazi, SDL inatozwa?", source="ap:sdl_exemption_categories"),
+        "A23_every_part_answered_or_s1": ans("Faini ya OSHA ni TZS 1,000,000 hadi TZS 5,000,000. Sina taarifa kuhusu kifungu cha sheria.", ["Faini ya OSHA ni TZS 1,000,000 hadi TZS 5,000,000."], question="Faini ya OSHA kwa kutosajili ni kiasi gani, na kifungu chake ni kipi?"),
     }
     fn = dict(ALL_CHECKS)
     return ({k: bool(fn[k](r, B)) for k, r in bad.items()}, {k: not fn[k](r, B) for k, r in good.items()})

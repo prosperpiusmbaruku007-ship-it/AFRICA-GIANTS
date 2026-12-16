@@ -1,6 +1,6 @@
 # v18 coverage gaps (measured against `docs/decisions/2026-12-12_v18_coverage_floors.md`)
 
-Data: `datasets/qwen17_v19` (audit report sha256 `951fb675c3261b2bb400a815860e537f0a79e53a26d5e85b09c57c215c432433`), 11464 rows. Harness: `eval/controls/measure_v19_coverage_floors_2026_12_16.py` (read-only). Floors and definitions are the pre-registered ones; nothing was tuned. Nothing was authored or rebuilt.
+Data: `datasets/qwen17_v19` (audit report sha256 `be0aa1ba6a16e05b75b01c8815a2480787a9a75679e0a9f9721cf28e1d0d38a8`), 11457 rows. Harness: `eval/controls/measure_v19_coverage_floors_2026_12_16.py` (read-only). Floors and definitions are the pre-registered ones; nothing was tuned. Nothing was authored or rebuilt.
 
 **140 gaps** across floors a-f (a 8, b 102, c 30). 230 servable locked facts measured; 2 facts are UNDER-SOURCED for valid (fewer than 6 situations in total, so the valid floor does not apply).
 
@@ -180,9 +180,9 @@ Data: `datasets/qwen17_v19` (audit report sha256 `951fb675c3261b2bb400a815860e53
 | employment_terms | 503 | 391 |
 | income_tax | 403 | 264 |
 | minimum_wage | 25 | 85 |
-| non_citizen_rules | 39 | 244 |
+| non_citizen_rules | 39 | 241 |
 | nssf | 264 | 181 |
-| osha | 11 | 97 |
+| osha | 11 | 93 |
 | paye | 188 | 132 |
 | sdl | 75 | 64 |
 | tax_administration | 537 | 296 |
@@ -191,25 +191,25 @@ Data: `datasets/qwen17_v19` (audit report sha256 `951fb675c3261b2bb400a815860e53
 | wcf | 492 | 321 |
 | withholding_tax | 64 | 51 |
 
-### e: share of the writer rows by topic (train 3263 rows, valid 2819 rows)
+### e: share of the writer rows by topic (train 3263 rows, valid 2817 rows)
 | topic | train share | valid share |
 |---|---|---|
 | business_licence_levies | 0.0086 | 0.038 |
-| company_registration | 0.1045 | 0.1139 |
+| company_registration | 0.1045 | 0.114 |
 | efd | 0.0009 | 0.0089 |
-| employment_terms | 0.1716 | 0.1288 |
+| employment_terms | 0.1716 | 0.1289 |
 | income_tax | 0.1318 | 0.0951 |
 | minimum_wage | 0.0009 | 0.017 |
-| non_citizen_rules | 0.0049 | 0.0734 |
-| nssf | 0.0824 | 0.0553 |
+| non_citizen_rules | 0.0049 | 0.0728 |
+| nssf | 0.0824 | 0.0554 |
 | osha | 0.0006 | 0.0156 |
 | other | 0 | 0.0035 |
 | paye | 0.0408 | 0.0426 |
-| sdl | 0.0092 | 0.0216 |
+| sdl | 0.0092 | 0.0217 |
 | tax_administration | 0.1854 | 0.1132 |
 | trademarks_ip | 0.031 | 0.0213 |
-| vat | 0.042 | 0.1369 |
-| wcf | 0.1673 | 0.094 |
+| vat | 0.042 | 0.137 |
+| wcf | 0.1673 | 0.0941 |
 | withholding_tax | 0.0181 | 0.0209 |
 
 ### c: understand rules
@@ -310,7 +310,7 @@ abstain share of the train answers: 0.1680; audit failures in the pinned report:
 | elra_unpaid_leave | employment_terms | 0 | 2 | 18 | 18 |
 | employment_particulars_required | employment_terms | 0 | 28 | 11 | 41 |
 | gn487a_effective_date | non_citizen_rules | 0 | 23 | 3 | 34 |
-| gn487a_shareholder_vs_operator_distinction | non_citizen_rules | 0 | 3 | 2 | 10 |
+| gn487a_shareholder_vs_operator_distinction | non_citizen_rules | 0 | 3 | 2 | 9 |
 | gn605a_effective_date | minimum_wage | 0 | 40 | 5 | 46 |
 | gn605a_increment_range | minimum_wage | 0 | 2 | 6 | 18 |
 | late_return_penalty | tax_administration | 0 | 2 | 9 | 13 |
@@ -352,7 +352,7 @@ abstain share of the train answers: 0.1680; audit failures in the pinned report:
 | gn605a_issuer | minimum_wage | 1 | 2 | 4 | 7 |
 | input_vat_passenger_vehicle | vat | 1 | 2 | 3 | 15 |
 | medicines_vat_exempt | vat | 1 | 2 | 8 | 15 |
-| osha_vs_wcf_roles | osha | 1 | 2 | 6 | 11 |
+| osha_vs_wcf_roles | osha | 1 | 2 | 6 | 10 |
 | paye_bands_with_examples | paye | 1 | 3 | 10 | 12 |
 | sdl_base_includes_allowances | sdl | 1 | 2 | 10 | 7 |
 | severance_pay | employment_terms | 1 | 2 | 11 | 24 |

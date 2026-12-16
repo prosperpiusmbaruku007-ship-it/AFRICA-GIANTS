@@ -3,7 +3,7 @@
 Nothing here runs. The training gate is REFUSED until the founder's verdicts on the new random 30 are recorded (R50); the notebook is regenerated only after `python scripts/qwen17/v19_finish.py gate` is exit 0 on this exact dataset sha.
 
 ## Dataset
-`datasets/qwen17_v19`, sha256 `951fb675c3261b2bb400a815860e537f0a79e53a26d5e85b09c57c215c432433`: train 6,409 / valid 5,055 = 11,464 rows; audit A1-A22 0 failures; abstain share of train answers 16.8%. A rebuild voids this record and the gate.
+`datasets/qwen17_v19`, sha256 `be0aa1ba6a16e05b75b01c8815a2480787a9a75679e0a9f9721cf28e1d0d38a8` (**amended 2026-12-17 after the founder's second sample verdict; the earlier sha 951fb675c326 is superseded**): train 6,409 / valid 5,048 = 11,457 rows; audit A1-A23 0 failures; abstain share of train answers 16.8%. The train file is the same size as before (6,409 rows, about 401 steps), so the run design and the hours estimate below are unchanged. A rebuild voids this record and the gate.
 
 ## The run (founder's decision, applied as written)
 - **Start:** `prospAprospA007/africa-giants-adapter-v17`, subfolder `adapter_v18`, revision `53a13b42458f7a7b4ecdca7faef0d64d1831a237` (the v18 final candidate; record `2026-12-14_v18_candidate.json`). Byte-checked against the candidate file before use.

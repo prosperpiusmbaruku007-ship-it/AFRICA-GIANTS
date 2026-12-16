@@ -1,6 +1,6 @@
 {
- "dataset_sha256_audit_report": "951fb675c3261b2bb400a815860e537f0a79e53a26d5e85b09c57c215c432433",
- "rows": 11464,
+ "dataset_sha256_audit_report": "be0aa1ba6a16e05b75b01c8815a2480787a9a75679e0a9f9721cf28e1d0d38a8",
+ "rows": 11457,
  "topics": [
   "business_licence_levies",
   "company_registration",
@@ -46,7 +46,7 @@
   },
   "non_citizen_rules": {
    "train": 39,
-   "valid": 244
+   "valid": 241
   },
   "nssf": {
    "train": 264,
@@ -54,7 +54,7 @@
   },
   "osha": {
    "train": 11,
-   "valid": 97
+   "valid": 93
   },
   "paye": {
    "train": 188,
@@ -588,7 +588,7 @@
    "train": 0,
    "valid": 3,
    "literal_train": 2,
-   "literal_valid": 10
+   "literal_valid": 9
   },
   "gn487a_transitional_provision": {
    "topic": "non_citizen_rules",
@@ -805,7 +805,7 @@
    "train": 1,
    "valid": 2,
    "literal_train": 6,
-   "literal_valid": 11
+   "literal_valid": 10
   },
   "overtime_pay_rate": {
    "topic": "employment_terms",
@@ -1980,19 +1980,19 @@
    }
   },
   "valid": {
-   "rows": 2819,
+   "rows": 2817,
    "share": {
-    "vat": 0.1369,
-    "employment_terms": 0.1288,
-    "company_registration": 0.1139,
+    "vat": 0.137,
+    "employment_terms": 0.1289,
+    "company_registration": 0.114,
     "tax_administration": 0.1132,
     "income_tax": 0.0951,
-    "wcf": 0.094,
-    "non_citizen_rules": 0.0734,
-    "nssf": 0.0553,
+    "wcf": 0.0941,
+    "non_citizen_rules": 0.0728,
+    "nssf": 0.0554,
     "paye": 0.0426,
     "business_licence_levies": 0.038,
-    "sdl": 0.0216,
+    "sdl": 0.0217,
     "trademarks_ip": 0.0213,
     "withholding_tax": 0.0209,
     "minimum_wage": 0.017,
