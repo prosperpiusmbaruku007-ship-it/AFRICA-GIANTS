@@ -2,11 +2,11 @@
   "_what": "Local offline dry-run of the HELD R15 regen package refreshed 2026-12-07 (224 -> 233): in-place revisions, the Zanzibar row, eight scope-fact rows, two renames and the royalties correction, before Kaggle.",
   "_model": "intfloat/multilingual-e5-base",
   "_offline": "HF_HUB_OFFLINE=1; weights already cached locally. The regen header's 'weights do not download locally' is true of DOWNLOADING, not of loading.",
-  "prospective_row_count": 238,
+  "prospective_row_count": 373,
   "deployed_row_count": 224,
   "⚠️_rag_fact_count_must_be_bumped": {
     "from": 224,
-    "to": 238,
+    "to": 373,
     "where": "kaggle/chike_config.json rag_fact_count",
     "⛔_WHEN": "IN THE SAME COMMIT AS THE FETCHED .npy/.json ARTIFACTS, NEVER BEFORE. modal_app.py asserts this count against the loaded index and REFUSES TO SERVE on a mismatch (verified live 2026-08-24: HTTP 500). The config is fetched from GitHub at runtime, so bumping it while production still holds the old index takes production DOWN."
   },
@@ -505,6 +505,46 @@
         {
           "row": 70,
           "key": "small_headcount_still_register"
+        },
+        {
+          "row": 267,
+          "key": "wcf_register_where"
+        }
+      ],
+      "accepted_benign": true
+    },
+    {
+      "guard": "Council service levy non-corporate conflict (new fact)",
+      "anchor": "non-corporate",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 174,
+          "key": "council_service_levy_non_corporate_conflict"
+        },
+        {
+          "row": 250,
+          "key": "council_service_levy_non_corporate_schedule_conflict_current"
+        }
+      ],
+      "accepted_benign": true
+    },
+    {
+      "guard": "PAYE payment deadline (coverage batch 2026-11-13)",
+      "anchor": "ifikapo tarehe 7 ya mwezi unaofuata",
+      "kind": "AMBIGUOUS",
+      "matches": [
+        {
+          "row": 182,
+          "key": "paye_remittance_deadline"
+        },
+        {
+          "row": 257,
+          "key": "tra_return_due_dates"
+        },
+        {
+          "row": 262,
+          "key": "tra_paye_sdl_monthly_return"
         }
       ],
       "accepted_benign": true
@@ -548,7 +588,7 @@
       "top3": [
         "Je, kila biashara inahitaji mashine ya risiti (EFD)? Si kila biashara. Mwenye namba ya VAT: ndiyo, kila mara. ",
         "Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumi",
-        "Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,"
+        "Mashine ya risiti ya kielektroniki (EFD) iliyonunuliwa na mfanyabiashara ASIYESAJILIWA VAT iko kundi la 8 la m"
       ]
     },
     {
@@ -560,8 +600,8 @@
       "rank": 1,
       "top3": [
         "Je, kila biashara inahitaji mashine ya risiti (EFD)? Si kila biashara. Mwenye namba ya VAT: ndiyo, kila mara. ",
-        "Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumi",
-        "Nikikosa kutoa risiti ya EFD adhabu ni nini? TRA inaweza kutoa onyo la maandishi, kutoza faini, kusimamisha ki"
+        "Kila anayefanya biashara Tanzania anahitaji leseni halali ya biashara hiyo, na leseni ni ya mahali palipotajwa",
+        "Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumi"
       ]
     },
     {
@@ -573,8 +613,8 @@
       "rank": 1,
       "top3": [
         "NSSF mafao ya uzazi: nahitaji kuchangia miezi mingapi? Angalau michango 36 ya kila mwezi, ambayo 12 lazima iwe",
-        "duration of maternity cash benefit: 12 weeks",
-        "NSSF likizo ya uzazi (maternity benefit): mfanyakazi analipwa 100% ya mshahara wakati wa likizo ya uzazi."
+        "NSSF hulipa msaada wa mazishi kwa mwanafamilia aliyegharamia mazishi ya mwanachama aliyefariki, kwa gharama ha",
+        "Fao la kukosa ajira la NSSF hulipwa kwa mwanachama aliyeacha kuwa mwajiriwa kwa sababu isiyo ya kujiuzulu, ali"
       ]
     },
     {
@@ -586,8 +626,8 @@
       "rank": 1,
       "top3": [
         "NSSF mafao ya uzazi: nahitaji kuchangia miezi mingapi? Angalau michango 36 ya kila mwezi, ambayo 12 lazima iwe",
-        "Michango ya NSSF inakoma ukifika miaka 60? Sheria haisemi hivyo wala kinyume; 60 ni umri wa pensheni (michango",
-        "NSSF inalipwa ndani ya MWEZI MMOJA baada ya mwisho wa mwezi wa mishahara — si tarehe 10. Ukichelewa, faini ni "
+        "Pensheni ya ulemavu ya NSSF hulipwa kwa mwanachama aliye chini ya umri wa kustaafu mwenye ulemavu wa kudumu wa",
+        "Fao la uzazi la NSSF la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za wastani wa mapato ya siku) kabla "
       ]
     },
     {
@@ -600,7 +640,7 @@
       "top3": [
         "Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026",
         "Kima cha chini cha mshahara (GN 605A): hakina kiwango kimoja kwa nchi nzima — kila sekta ina chake, sekta 16. ",
-        "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari "
+        "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya m"
       ]
     },
     {
@@ -612,8 +652,8 @@
       "rank": 1,
       "top3": [
         "Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026",
-        "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango v",
-        "PAYE kwa mshahara wa TZS 800,000 ni TZS 78,000 kamili. Hii ni jibu la mwisho, si mahesabu ya ziada."
+        "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya m",
+        "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango v"
       ]
     },
     {
@@ -625,8 +665,8 @@
       "rank": 1,
       "top3": [
         "Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, ",
-        "PAYE inalipwa lini? Mwajiri analipa PAYE aliyokata kwa TRA ndani ya siku 7 baada ya mwisho wa kila mwezi, yaan",
-        "Ukichelewesha kulipa mchango wa NSSF, adhabu (penalty) ni ASILIMIA 5 ya kiasi kisicholipwa."
+        "Kuchelewa kulipa kodi ifikapo tarehe ya mwisho pia ni kosa la jinai. Kodi ikizidi sarafu 50 (shilingi 1,000,00",
+        "Ukishindwa kutunza kumbukumbu na nyaraka zinazotakiwa na sheria ya kodi, unatozwa adhabu kila mwezi au sehemu "
       ]
     },
     {
@@ -651,8 +691,8 @@
       "rank": 1,
       "top3": [
         "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara? Ndiyo, viwango v",
-        "PAYE kwa mshahara wa TZS 800,000 ni TZS 78,000 kamili. Hii ni jibu la mwisho, si mahesabu ya ziada.",
-        "PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje? Kila ngazi inatozwa kwenye KIASI KINACHOZIDI mwanzo wake:"
+        "Ushuru wa hoteli (hotel levy) wa Tanzania Bara ni asilimia 2 ya malipo ya nyumba ya wageni anayolipa mgeni.",
+        "PAYE kwa mshahara wa TZS 800,000 ni TZS 78,000 kamili. Hii ni jibu la mwisho, si mahesabu ya ziada."
       ]
     },
     {
@@ -674,11 +714,11 @@
       "from": "AUTHORED natural phrasing",
       "why_this_anchor": "the colloquial word now leads the row; it ranked 7 before",
       "in_top3": true,
-      "rank": 1,
+      "rank": 2,
       "top3": [
+        "unpaid contribution penalty frequency: each month or a part of a month",
         "Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi? Ndiyo, ni mapato ya ajira: yanaingia kwe",
-        "Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, ",
-        "duration of maternity cash benefit: 12 weeks"
+        "Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, "
       ]
     },
     {
@@ -821,7 +861,7 @@
       "top3": [
         "Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, m",
         "Ada za shule na huduma za elimu zinatozwa VAT? Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na ",
-        "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz"
+        "Hazina VAT: vitabu vya picha na vya kuchora au kupaka rangi vya watoto, ramani na chati za bahari, karatasi za"
       ]
     },
     {
@@ -834,7 +874,7 @@
       "top3": [
         "Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, m",
         "Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya maz",
-        "Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka? Mauzo ya TZS 200,000,000 kwa miezi 12."
+        "Ukichelewa kuwasilisha ritani ya VAT au kulipa VAT, unatozwa riba kwa kiwango cha kisheria na adhabu ya kila m"
       ]
     },
     {
@@ -847,7 +887,7 @@
       "top3": [
         "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiash",
         "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul",
-        "NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz"
+        "Fao la kukosa ajira la NSSF hulipwa kwa mwanachama aliyeacha kuwa mwajiriwa kwa sababu isiyo ya kujiuzulu, ali"
       ]
     },
     {
@@ -859,8 +899,8 @@
       "rank": 1,
       "top3": [
         "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiash",
-        "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul",
-        "NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz"
+        "Fao la kukosa ajira la NSSF hulipwa kwa mwanachama aliyeacha kuwa mwajiriwa kwa sababu isiyo ya kujiuzulu, ali",
+        "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul"
       ]
     },
     {
@@ -873,7 +913,7 @@
       "top3": [
         "Nani anatakiwa kuomba TIN? Mtu yeyote anayeanza ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi anao",
         "Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji a",
-        "presumptive tax bands: Kodi ya makadirio (presumptive income tax) kwa mtu binafsi, kwa MAUZO ya mwaka: hadi TZ"
+        "Ili kupata TIN kwa biashara ya mtu binafsi, jaza fomu ya maombi ya TIN kwenye Taxpayer Portal (IDRAS) ya TRA, "
       ]
     },
     {
@@ -882,11 +922,11 @@
       "from": "AUTHORED natural phrasing",
       "why_this_anchor": "same row",
       "in_top3": true,
-      "rank": 1,
+      "rank": 2,
       "top3": [
+        "Ili kupata TIN kwa biashara ya mtu binafsi, jaza fomu ya maombi ya TIN kwenye Taxpayer Portal (IDRAS) ya TRA, ",
         "Nani anatakiwa kuomba TIN? Mtu yeyote anayeanza ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi anao",
-        "Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji a",
-        "presumptive tax bands: Kodi ya makadirio (presumptive income tax) kwa mtu binafsi, kwa MAUZO ya mwaka: hadi TZ"
+        "Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji a"
       ]
     },
     {
@@ -911,8 +951,8 @@
       "rank": 1,
       "top3": [
         "Zuio la kodi la mirabaha ni asilimia ngapi? Asilimia 15 kwa wakazi na wasio wakazi; mirabaha ya filamu, kanda ",
-        "WCF (Workers Compensation Fund): mwajiri analipa asilimia 0.5 ya jumla ya mishahara yote kila mwezi. Si kiasi ",
-        "council service levy is a cap not a rate: Ushuru wa huduma wa halmashauri (service levy): sheria inaweka KIKOM"
+        "Mali ya biashara huwekwa kwenye makundi na kushuka thamani kwa viwango vya kila mwaka: kundi la 1 (kompyuta, m",
+        "Ushuru wa hoteli (hotel levy) wa Tanzania Bara ni asilimia 2 ya malipo ya nyumba ya wageni anayolipa mgeni."
       ]
     },
     {
@@ -963,8 +1003,8 @@
       "rank": 1,
       "top3": [
         "ELRA inamhusu nani? Sheria ya Ajira na Mahusiano Kazini inawahusu wafanyakazi wote wa Tanzania Bara, wakiwemo ",
-        "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari ",
-        "Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi y"
+        "Ulinzi wa Sheria ya Ajira na Mahusiano Kazini dhidi ya kuachishwa kazi isivyo halali hautumiki kwa mfanyakazi ",
+        "Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari "
       ]
     },
     {
@@ -989,8 +1029,8 @@
       "rank": 1,
       "top3": [
         "Kazi ya usiku na malipo yake: usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00. Mwajiri analipa angalau asi",
-        "Mkataba wa ajira: mwajiri lazima ampe mfanyakazi maelezo ya maandishi anapoanza kazi — jina, umri, anwani, jin",
-        "Saa za kazi kisheria ni ngapi? Kawaida siku 6 kwa wiki, saa 45 kwa wiki, saa 9 kwa siku. Mwajiri hawezi kumlaz"
+        "Ajira inapoisha, mwajiri anapaswa kukupa cheti cha huduma kilichowekwa kisheria. Cheti kinaonyesha jina lako, ",
+        "Mkataba wa ajira: mwajiri lazima ampe mfanyakazi maelezo ya maandishi anapoanza kazi — jina, umri, anwani, jin"
       ]
     },
     {
@@ -1015,8 +1055,8 @@
       "rank": 1,
       "top3": [
         "Likizo ya ugonjwa: mfanyakazi ana haki ya angalau siku 126 katika mzunguko wa miezi 36; siku 63 za kwanza anal",
-        "Likizo ya mwaka ni siku ngapi? Angalau siku 28 mfululizo kwa kila mzunguko wa likizo (sikukuu zilizo ndani zin",
-        "Malipo ya kuachishwa kazi (severance pay): mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata an"
+        "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya m",
+        "Mfanyakazi akifa kwa jeraha la ajali kazini na akaacha mke au mume, mjane au mgane analipwa mkupuo wa mara mbi"
       ]
     },
     {
@@ -1081,7 +1121,7 @@
       "top3": [
         "Likizo yenye malipo naipata baada ya muda gani kazini? Kwa huduma ya chini ya miezi 6 kwa mwajiri hakuna haki ",
         "Malipo ya kuachishwa kazi (severance pay): mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata an",
-        "Likizo ya uzazi mtoto akizaliwa kabla ya wakati: mfanyakazi ana likizo yenye malipo kuanzia tarehe ya kujifung"
+        "Mwajiri akiamriwa akurudishe kazini au akuajiri tena kisha akaamua kutofanya hivyo, anakulipa fidia ya mshahar"
       ]
     },
     {
@@ -1107,7 +1147,7 @@
       "top3": [
         "Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi y",
         "employer notification deadline before retirement: 6 months",
-        "duration of maternity cash benefit: 12 weeks"
+        "penalty imprisonment non citizen: six months"
       ]
     },
     {
@@ -1120,7 +1160,7 @@
       "top3": [
         "Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi y",
         "Fidia ya kuachishwa kazi isivyo haki: kwa utaratibu usio sahihi, malipo ya miezi 6 hadi 12; kwa sababu isiyo h",
-        "GN 605A ni nini na nani aliitoa? Ni Amri ya Kima cha Chini cha Mshahara kwa Sekta Binafsi, 2025, iliyotolewa n"
+        "Ulinzi wa Sheria ya Ajira na Mahusiano Kazini dhidi ya kuachishwa kazi isivyo halali hautumiki kwa mfanyakazi "
       ]
     },
     {
@@ -1133,7 +1173,7 @@
       "top3": [
         "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiash",
         "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul",
-        "NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz"
+        "Fao la kukosa ajira la NSSF hulipwa kwa mwanachama aliyeacha kuwa mwajiriwa kwa sababu isiyo ya kujiuzulu, ali"
       ]
     },
     {
@@ -1146,7 +1186,7 @@
       "top3": [
         "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiash",
         "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul",
-        "Nina wafanyakazi wawili tu (au mmoja) dukani — je bado najisajili mahali fulani? Ndiyo. OSHA husajili maeneo Y"
+        "Fao la kukosa ajira la NSSF hulipwa kwa mwanachama aliyeacha kuwa mwajiriwa kwa sababu isiyo ya kujiuzulu, ali"
       ]
     },
     {
@@ -1158,8 +1198,8 @@
       "rank": 1,
       "top3": [
         "NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiash",
-        "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul",
-        "NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz"
+        "Fao la kukosa ajira la NSSF hulipwa kwa mwanachama aliyeacha kuwa mwajiriwa kwa sababu isiyo ya kujiuzulu, ali",
+        "NSSF sehemu ya mwajiri: mwajiri analipa asilimia 10, ikihesabiwa kwa mshahara ghafi wa mfanyakazi. Mwajiri hul"
       ]
     },
     {
@@ -1171,8 +1211,8 @@
       "rank": 1,
       "top3": [
         "Certificate ya VAT withholding (cheti cha VAT ya zuio) inatolewa lini, na VAT iliyozuiwa inalipwa lini? Cheti:",
-        "Nimeuza kwa mkopo, VAT inalipwa lini? VAT inakuwa inadaiwa mapema zaidi kati ya: siku ya kutoa invoice, siku y",
-        "Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malip"
+        "Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha k",
+        "Nimeuza kwa mkopo, VAT inalipwa lini? VAT inakuwa inadaiwa mapema zaidi kati ya: siku ya kutoa invoice, siku y"
       ]
     },
     {
@@ -1185,7 +1225,7 @@
       "top3": [
         "Certificate ya VAT withholding (cheti cha VAT ya zuio) inatolewa lini, na VAT iliyozuiwa inalipwa lini? Cheti:",
         "vat withholding buyer remits directly: The withholding agent (qualifying buyer / mnunuzi anayehitimu) remits V",
-        "paye p9 deadline: The annual employment-income withholding certificate is due by 30 January of the following y"
+        "Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha k"
       ]
     },
     {
@@ -1194,11 +1234,11 @@
       "from": "eval_042 question (the gate row)",
       "why_this_anchor": "same row",
       "in_top3": true,
-      "rank": 1,
+      "rank": 2,
       "top3": [
+        "Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha k",
         "Certificate ya VAT withholding (cheti cha VAT ya zuio) inatolewa lini, na VAT iliyozuiwa inalipwa lini? Cheti:",
-        "Nimeuza kwa mkopo, VAT inalipwa lini? VAT inakuwa inadaiwa mapema zaidi kati ya: siku ya kutoa invoice, siku y",
-        "Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malip"
+        "Nimeuza kwa mkopo, VAT inalipwa lini? VAT inakuwa inadaiwa mapema zaidi kati ya: siku ya kutoa invoice, siku y"
       ]
     },
     {
@@ -1383,7 +1423,7 @@
   "efd_leftover_group_ranks": [
     {
       "query": "query: sina VAT, duka langu si la sekta iliyoorodheshwa na mauzo ni chini ya milioni 11, natoa risiti gani?",
-      "rank_row_57": 5,
+      "rank_row_57": 6,
       "rank_row_58": 1,
       "best_of_the_two": 1
     },
