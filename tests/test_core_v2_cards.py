@@ -373,3 +373,50 @@ def test_the_tasks_the_engines_own_never_take_a_card_even_when_the_router_calls_
     core = SelectCore({Q: fr("business_registration", task)}, reply=flat((1,)))
     r = P.handle(Q, None, core=core, answerer=ans, now=NOW, cards_enabled=True, covers_enabled=False)
     assert ans.score_calls == 0 and ans.questions and not str(r["path"]).startswith("fact:v2:card")
+
+
+# ---- v19 plan item 3.2 (founder, 2026-12-16): card_022 (VAT standard rate + the 16% e-payment note) is scoped to the 16% / e-payment question ---------------------------------------------------------
+CARD_022_POSITIVE = [
+    "Kiwango cha VAT cha asilimia 16 kwa malipo ya kielektroniki kinaanza lini?",
+    "VAT ya e-payment kwa mnunuzi asiyesajiliwa ni ngapi?",
+    "B2C VAT 16% imeanza kutumika?",
+]
+CARD_022_NEGATIVE = [                                          # authored from the router rule, not from any eval row
+    "VAT withholding ni asilimia ngapi?",
+    "VAT ya zuio kwa huduma ni ngapi?",
+    "Je, chakula kina VAT ya asilimia 5?",
+    "Je, bidhaa za chakula zina kiwango cha VAT cha asilimia 10?",
+    "Kiwango cha kawaida cha VAT ni asilimia ngapi?",
+    "Nauze bidhaa za dukani, VAT ni kiasi gani?",
+]
+
+
+NOW_22 = datetime.datetime(2026, 12, 20, 9, 0, tzinfo=datetime.timezone.utc).timestamp()   # inside card_022's 30-day life (approved 2026-12-04), so the card is ACTIVE and the scope gate is what is measured
+
+
+def _card_022():
+    ld = C.load(C.__file__.replace("cards.py", "cards_served.json"))
+    return {c["id"]: c for c in ld["cards"]}["card_022"]
+
+
+def test_card_022_has_a_scope_and_the_scope_fires_on_the_sixteen_percent_epayment_question_only():
+    card = _card_022()
+    assert card["requires_scope"], "card_022 must carry a scope (it had none before 2026-12-16)"
+    for q in CARD_022_POSITIVE:
+        assert C.scope_hit(q, card["requires_scope"]) is True, q
+    for q in CARD_022_NEGATIVE:                                  # withholding rate, 'is food 5%', the standard-rate question: all fall through
+        assert C.scope_hit(q, card["requires_scope"]) is False, q
+
+
+def test_card_022_falls_through_on_a_withholding_question_and_reaches_the_scope_gate_on_the_epayment_question(monkeypatch):
+    """The REAL served card through the REAL router step: the scope gate is the only limb that differs; it blocks the negatives and lets the positive on to the next limbs (planted both ways, R26)."""
+    monkeypatch.setattr(C, "SERVED_PATH", C.__file__.replace("cards.py", "cards_served.json"))
+    card = _card_022()
+    ans = CardAns([("card_022", 0.97), ("card_001", 0.40)])
+    for q in CARD_022_NEGATIVE:
+        r = C.run(None, ans, q, NOW_22, frame={"topic": "vat", "ask_type": "rate_amount"})
+        assert r["kind"] == "pass" and r["diag"]["gates"]["scope"] is False and r["diag"]["why"] == "scope_missing", (q, r["diag"].get("why"))
+    for q in CARD_022_POSITIVE:
+        r = C.run(None, ans, q, NOW_22, frame={"topic": "vat", "ask_type": "rate_amount"})
+        assert r["diag"]["gates"]["scope"] is True and r["diag"]["why"] != "scope_missing", (q, r["diag"].get("why"))
+    assert card["topics"] == ["vat"] and card["ask_types"] == ["rate_amount"], "only the scope changed: tags and text are as approved"

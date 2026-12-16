@@ -33,7 +33,7 @@ AUTHORITIES = {
     "general": "mamlaka husika",
 }
 DEFAULT_MIN_SCORE = 0.80          # CALIBRATED on the 400 gate (eval/results/phrase_calibration_2026_12_02.json); overridable per call for the measurement harness
-MAX_FACTS = 2             # 2026-12-03: the model sees the TOP fact and a second ONLY when it scores within SECOND_FACT_MARGIN of it. Reading the 142-row sample (2026-12-02): with four facts it dragged an unrelated
+MAX_FACTS = 3             # 2026-12-16 (v19 plan item 3, founder-approved): 2 -> 3, the v18 value was 2. The SECOND_FACT_MARGIN still decides which close seconds are kept. WAS 2 since 2026-12-03: the model sees the TOP fact and a second ONLY when it scores within SECOND_FACT_MARGIN of it. Reading the 142-row sample (2026-12-02): with four facts it dragged an unrelated
 SECOND_FACT_MARGIN = 0.03  # one in ("Je, unahitaji mashine ya risiti (EFD)?" inside an NSSF answer; the 10% rent rate inside a royalty answer). Fewer facts, less to bleed.
 EVIDENCE_FACTS = 4        # what the REVIEWER sees is still the top four retrieved (R41): the reviewer judges a draft against its evidence, not against what the model was shown
 MAX_ANSWER_CHARS = 700

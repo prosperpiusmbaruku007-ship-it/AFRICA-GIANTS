@@ -1,6 +1,6 @@
 # v19 batch 8: everyday-wording aliases for the 118 English `key: value` rows (2026-12-16), for the founder's approval
 
-**STATUS: DRAFT, NOT APPROVED.** Nothing here is in `locked_facts.json`, the served index, an approval pin or any training row until approved. Separation rules unchanged (no eval result, sealed item, diagnosis, judge400, holdout, conversation suite or valid split read; nothing chosen or checked against them).
+**STATUS: APPROVED by the founder 2026-12-16 EXCEPT the aliases for `brave_search_blocked_tanzania`, which are DROPPED (117 rows, 468 aliases). The check of Swahili-lead rows for a missing everyday term moves to v20.** NOT YET IN THE SERVED INDEX (enters at the regen). Nothing here is in `locked_facts.json`, the served index, an approval pin or any training row until approved. Separation rules unchanged (no eval result, sealed item, diagnosis, judge400, holdout, conversation suite or valid split read; nothing chosen or checked against them).
 
 ## What this batch is, and is not
 - **Population:** the 118 rows listed in `docs/v19_index_coverage_matrix.md` ("Existing rows that need everyday-wording aliases"), keyed by `key` and checked against the prospective index built by `build_fact_texts()` (254 rows; **118 of 118 row numbers and keys match**; row 133, `gn487a_prohibited_activity_3`, is already a Swahili-first row and is not in the population).
@@ -41,7 +41,6 @@
 | 37 | `wht_deadline` | kodi ya zuio inapelekwa lini; withholding tax deadline; tarehe ya kulipa kodi ya zuio; kuwasilisha kodi ya zuio baada ya mwezi |
 | 38 | `loss_carryforward_finance_act_2024` | hasara ya miaka iliyopita inapunguza kodi; kubeba hasara za biashara miaka minne; hasara ya biashara kodi ya mapato mwaka wa tano; kukata hasara za zamani |
 | 40 | `tmda_replaces_tfda` | TFDA ni nini sasa; TMDA ni nini; mamlaka ya dawa na vifaa tiba; TFDA imebadilishwa jina |
-| 41 | `brave_search_blocked_tanzania` | Brave Search Tanzania; Brave haifunguki Tanzania; kwa nini Brave imezuiwa; TRA na Brave |
 | 42 | `paye_all_bands_sequence` | viwango vyote vya kodi ya mshahara; PAYE ya mshahara wa 1,500,000; kodi ya mshahara kwa kila kiwango; jedwali la PAYE la mwezi |
 | 43 | `paye_nonresident_flat_rate` | mfanyakazi mgeni anakatwa kodi ngapi; PAYE ya asiye mkazi; mfanyakazi wa kigeni asilimia 15; kodi ya mshahara kwa asiye mkazi |
 | 46 | `wcf_disease_reporting_deadline` | ugonjwa wa kazini nitoe taarifa lini; kuripoti ugonjwa wa kazini WCF; siku za kuarifu ugonjwa unaotokana na kazi; taarifa ya ugonjwa kazini kwa mwajiri |

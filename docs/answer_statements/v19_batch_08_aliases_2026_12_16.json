@@ -1,5 +1,5 @@
 {
- "_what": "v19 batch 8 aliases: everyday-wording retrieval text per English key:value row. NOT served, NOT a target; each alias asserts nothing beyond its row. Draft, not approved (2026-12-16).",
+ "_what": "v19 batch 8 aliases: everyday-wording retrieval text per English key:value row. NOT served, NOT a target; each alias asserts nothing beyond its row. Draft, not approved (2026-12-16). APPROVED 2026-12-16 except brave_search_blocked_tanzania (dropped): 117 rows.",
  "rows": {
   "paye_band_2_rate": {
    "row": 0,
@@ -224,15 +224,6 @@
     "TMDA ni nini",
     "mamlaka ya dawa na vifaa tiba",
     "TFDA imebadilishwa jina"
-   ]
-  },
-  "brave_search_blocked_tanzania": {
-   "row": 41,
-   "aliases": [
-    "Brave Search Tanzania",
-    "Brave haifunguki Tanzania",
-    "kwa nini Brave imezuiwa",
-    "TRA na Brave"
    ]
   },
   "paye_all_bands_sequence": {

@@ -238,19 +238,21 @@ def test_a_retrieval_error_falls_back():
 # ---- the model sees ONLY the facts above the floor ----
 
 def test_only_the_top_fact_and_a_close_second_reach_the_model_and_never_below_the_floor():
-    """2026-12-03: top fact always (if above the floor); a second ONLY within SECOND_FACT_MARGIN of it; never more than MAX_FACTS (2); never below the floor. The hand read found a fourth, unrelated fact bleeding in."""
+    """2026-12-03: top fact always (if above the floor); a second ONLY within SECOND_FACT_MARGIN of it; never more than MAX_FACTS (3 since 2026-12-16, v19 plan item 3; it was 2); never below the floor. The hand read found a fourth, unrelated fact bleeding in."""
     many = [(f"Ukweli namba {i} wa BRELA ni muhimu.", 0.95 - i * 0.01) for i in range(6)] + [("UKWELI USIOHUSIKA kuhusu mpira.", 0.40)]
     core = core_for()
     go(core, ScoredAns(many))
     prompt = core.prompts[0][1]["content"]
     assert "UKWELI USIOHUSIKA" not in prompt, "a fact below the floor must never be offered to the model"
-    assert sum(1 for i in range(6) if f"Ukweli namba {i}" in prompt) == 2 == PH.MAX_FACTS, "at most MAX_FACTS"
+    assert sum(1 for i in range(6) if f"Ukweli namba {i}" in prompt) == 3 == PH.MAX_FACTS, "at most MAX_FACTS"
     assert "Ukweli namba 0" in prompt and "Ukweli namba 1" in prompt and prompt.index("Ukweli namba 0") < prompt.index("Ukweli namba 1"), "best first"
     far = [("Ukweli wa kwanza wa BRELA ni muhimu.", 0.95), ("Ukweli wa pili wa BRELA ni mbali.", 0.95 - PH.SECOND_FACT_MARGIN - 0.01)]
     core2 = core_for()
     go(core2, ScoredAns(far))
     assert "Ukweli wa pili" not in core2.prompts[0][1]["content"], "a second fact further than the margin from the best is not offered"
-    assert PH.select_facts([("a", 0.95), ("b", 0.93), ("c", 0.93)], 0.8)[0] == ["a", "b"] and PH.select_facts([("a", 0.95), ("b", 0.80)], 0.8)[0] == ["a"]
+    assert PH.select_facts([("a", 0.95), ("b", 0.93), ("c", 0.93)], 0.8)[0] == ["a", "b", "c"], "a third fact within the margin is kept since MAX_FACTS is 3 (2026-12-16)"
+    assert PH.select_facts([("a", 0.95), ("b", 0.93), ("c", 0.91)], 0.8)[0] == ["a", "b"], "a third fact OUTSIDE the margin is still dropped: the margin, not only the cap, decides"
+    assert PH.select_facts([("a", 0.95), ("b", 0.80)], 0.8)[0] == ["a"]
 
 
 def test_the_reviewer_still_sees_the_top_four_retrieved_facts_whatever_the_model_was_shown():

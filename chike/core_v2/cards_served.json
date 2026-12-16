@@ -531,7 +531,15 @@
    "ask_types": [
     "rate_amount"
    ],
-   "requires_scope": []
+   "requires_scope": [
+    "16",
+    "e-payment",
+    "epayment",
+    "kielektroniki",
+    "elektroniki",
+    "b2c",
+    "mnunuzi asiyesajiliwa"
+   ]
   }
  ]
 }
