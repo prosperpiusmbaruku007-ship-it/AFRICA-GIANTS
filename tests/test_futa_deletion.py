@@ -204,7 +204,7 @@ def test_a_file_with_a_deleted_or_unscrubbed_participant_row_cannot_be_uploaded(
 
 
 # ---------------------------------------------------------------- every training-data path goes through the check
-TRAINING_PATHS = ["scripts/qwen17/build_dataset.py", "scripts/generate_sft.py", "scripts/qwen17/build_v18.py"]
+TRAINING_PATHS = ["scripts/qwen17/build_dataset.py", "scripts/generate_sft.py", "scripts/qwen17/build_v18.py", "scripts/qwen17/build_v19.py"]   # 2026-12-16: build_v19.py calls FD.filter_rows on the authored rows (no participant rows exist in v19)
 UPLOAD_PATHS = ["scripts/upload_dataset.py", "scripts/hf_clean_upload.py", "scripts/qwen17/make_kaggle_bundle.py"]
 
 
