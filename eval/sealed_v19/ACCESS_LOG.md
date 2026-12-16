@@ -28,3 +28,6 @@ Separation rules in force as before. At session start this session ran `ls eval/
 
 ## 2026-12-16 (later) — v19 step 4/5 session continuation (append-only)
 Separation rules unchanged. Read: MANIFEST.json top-level fields only (private repo name/path, file sha256) to make scripts/sealed_v19/overlap_check.py verify the frozen file and print only counts + ids. The private repo, the sealed items, the diagnosis, eval results, judge400, hold-outs, conversation suites and sealed probes were NOT opened. The overlap check against the sealed set is run by the FOUNDER on the built datasets/qwen17_v19.
+
+## 2026-12-17 — sealed overlap check run by the FOUNDER (append-only)
+The founder ran `scripts/sealed_v19/overlap_check.py` on the built `datasets/qwen17_v19` (dataset sha256 `951fb675c3261b2bb400a815860e537f0a79e53a26d5e85b09c57c215c432433`): **flagged 0, exit 0**. The downloaded sealed file was deleted afterwards and the token cleared. This session did not download or open the sealed file; it records the founder's reported result only.
