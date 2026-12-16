@@ -1537,5 +1537,840 @@
    "text_sha256": "73ee485214139ea2a7f6574a48c23a96c8a7d5dd0010e2d74ab6b5898e97d044",
    "source": "statement batch coverage_batch_2026_12_12, founder decision 2026-12-12: approved as part (b) of the SPLIT of statement 9"
   }
+ },
+ "13": {
+  "tra_pay_taxes_channel": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 1,
+   "text_sha256": "81209df2e051a333cd75ad71bb67727ccec4ae9effdc128a5210db2c09c27942",
+   "source": "v19 statement batch 1 #1, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tra_portal_login": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 2,
+   "text_sha256": "33420236af71a1775102cdc4493631226b4c4ce34e03aea2722de6029112ea27",
+   "source": "v19 statement batch 1 #2, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tra_file_return_where": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 3,
+   "text_sha256": "e3b6824f109a0d8ca8a06c7fa9fe8994d30575e9b9e040d9c5f06d9e38d2979b",
+   "source": "v19 statement batch 1 #3, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tra_return_due_dates": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 4,
+   "text_sha256": "76ccd0f5e4d206e1182846135ff9728eb9020c1f1f9ee45c0849fad1e1db9eba",
+   "source": "v19 statement batch 1 #4, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tra_payment_receipt": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 5,
+   "text_sha256": "c8864755ab40e99eacc94b3d11f1af0782aacca5eee7b732f13f782f0250b628",
+   "source": "v19 statement batch 1 #5, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tra_pay_instalments_extension": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 6,
+   "text_sha256": "7d4fedfda0791d515b44a742af66ca5e183e22570f46c24719d40c2e6d048268",
+   "source": "v19 statement batch 1 #6, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tra_tin_online_individual": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 7,
+   "text_sha256": "f2717eb2cc16e106bda1e81fcca5e409351d3eeb468cb3c3954f35b883dfd82f",
+   "source": "v19 statement batch 1 #7, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tra_company_return_filer": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 8,
+   "text_sha256": "ebf8fedbfd4b5d385337180f6fd796d2195a098af16cf8e446f91ae582d8365a",
+   "source": "v19 statement batch 1 #8, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tra_paye_sdl_monthly_return": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 9,
+   "text_sha256": "9230019d971b6dcb1ec1a33b33de0128e1ddca6fc2291fc9b66b0b492b3a1e66",
+   "source": "v19 statement batch 1 #9, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tra_withholding_certificate": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 10,
+   "text_sha256": "640e1ca943404e11527842920f592552e338c723edb4991b6540a2b8bde41962",
+   "source": "v19 statement batch 1 #10, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tra_vat_registration_online": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 11,
+   "text_sha256": "2c647185cebca5bc82536434c7d44a5e72675e272a3ae545113c3281fca67d63",
+   "source": "v19 statement batch 1 #11, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "nssf_pay_contributions_channel": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 12,
+   "text_sha256": "75be84a5feaad5ef6b1dd6da1d87b5ca0bba3895df33025f0d18fed677d20935",
+   "source": "v19 statement batch 1 #12, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_pay_contributions_channel": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 13,
+   "text_sha256": "f30b096f1e32a3282eda091234bb98c91b64ce1cc1a0232291e73cce3c2365c8",
+   "source": "v19 statement batch 1 #13, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_register_where": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 14,
+   "text_sha256": "cd576fe1b16599f64ed9116f4743921cc69bcaac48bbd9f64eeb8ec32cef867e",
+   "source": "v19 statement batch 1 #14, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_particulars_after_february": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 20,
+   "text_sha256": "2cd187e260cc0b972f0f9b24243212f75dfefa24441fa2e402f062260e076c0b",
+   "source": "v19 statement batch 1 #20, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_annual_return_of_earnings": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 15,
+   "text_sha256": "6f9584166357ec1bcad1cfe119570e0dc5a9d37c73c3b2e53ccdb51947ea80ac",
+   "source": "v19 statement batch 1 #15, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_report_accident_channel": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 16,
+   "text_sha256": "c8813b8557858463d91711a51c9e1007c4a106eb7cb2f161f35cd6203eccae3e",
+   "source": "v19 statement batch 1 #16, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "brela_pay_channel": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 17,
+   "text_sha256": "3bb904c31ceea467827df5a24060132c1beb47b128b5ca5ce0722307311345d6",
+   "source": "v19 statement batch 1 #17, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "brela_online_account": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 18,
+   "text_sha256": "95178680617c735ecb4d3d97057ff16cb2f77eda687fd9009c1ce308887c4bd7",
+   "source": "v19 statement batch 1 #18, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "council_pay_levies_channel": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 19,
+   "text_sha256": "81194e711c1d34ef073d774493a892c5e90e57315c362570b98e5e2fa541ddec",
+   "source": "v19 statement batch 1 #19, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_late_payment_interest": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 1,
+   "text_sha256": "c034823aa343d40b50088792eeb5ed6488487c2a7a792a86a03397b3c4266c78",
+   "source": "v19 statement batch 2 #1, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_late_filing_penalty": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 2,
+   "text_sha256": "62a402cf088d7f059251afb88c860b1d938fae92e94ca4367c24895ccda0a4c9",
+   "source": "v19 statement batch 2 #2, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_currency_point_value": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 3,
+   "text_sha256": "6f693ef7697efae544dbc60b7646a1bf041bc15ab2d28995c49b611386f50ac3",
+   "source": "v19 statement batch 2 #3, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_no_records_penalty": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 4,
+   "text_sha256": "c3d57fb7f5996b50e71d401353e50dd194de3c69e92bd20d173afa7238c8a942",
+   "source": "v19 statement batch 2 #4, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_false_statement_penalty": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 5,
+   "text_sha256": "43aaacc783278d2d6d934ef6c70f62e71cc248656512e69090791366c8928744",
+   "source": "v19 statement batch 2 #5, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_aiding_penalty": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 6,
+   "text_sha256": "c01d85dc0266a0af943ccf5206d284b52a6e3fd4c34938143ba017e29948fd3b",
+   "source": "v19 statement batch 2 #6, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_provisional_underestimate_interest": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 7,
+   "text_sha256": "ebd684190e7f8822fa1f9052a475f68e6ffafe178fd67621d55b09ef18f5bbc3",
+   "source": "v19 statement batch 2 #7, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_interest_penalty_remission": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 8,
+   "text_sha256": "c3e51b9c81e32f78368ba4071c7e08b903fe4931177093646fd2644cde8ac402",
+   "source": "v19 statement batch 2 #8, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_interest_penalty_assessment_notice": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 9,
+   "text_sha256": "d58ca6bb8359219093420987ae0eb865dc5e8d79296a5cded27277d9d9d84230",
+   "source": "v19 statement batch 2 #9, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_late_payment_offence": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 10,
+   "text_sha256": "a5437a20acf3de75801654012a17aa00a1426bffa85c62bce41add518236b125",
+   "source": "v19 statement batch 2 #10, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_refund_timing_interest": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 11,
+   "text_sha256": "0e57d38768d8082892daf0fc51cab02d2bee6573c0abba9420ddd1014b49a69b",
+   "source": "v19 statement batch 2 #11, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wht_agent_failure_to_withhold": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 12,
+   "text_sha256": "3e9befb93ed1886c11e1611ab6acc0c0025aee7649fba7404695e0a69c15cfa5",
+   "source": "v19 statement batch 2 #12, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wht_agent_late_interest_not_recoverable": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 13,
+   "text_sha256": "13005aa4959f37cca510429c4c2a6ada06ea2c9cd55439ffda62f4bb04daeb04",
+   "source": "v19 statement batch 2 #13, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_late_contribution_interest": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 14,
+   "text_sha256": "5c811e56200573805d2d75f06b54d9231d2af29e707c08461ff8b8b372448169",
+   "source": "v19 statement batch 2 #14, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_assessment_non_payment_offence": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 15,
+   "text_sha256": "0bb5f83f24b92bb37de169fd8356d741ba704ea33751fd7c9f73cf54bfbafbff",
+   "source": "v19 statement batch 2 #15, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_interest_current_percentage": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 1,
+   "text_sha256": "64ae06521c1d2c237a2dab2e542bc00594880e1f51cc1ea99f323435e7197949",
+   "source": "v19 statement batch 2b #1, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "tax_penalties_apply_to_which_taxes": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 2,
+   "text_sha256": "91744feadb55be1afab026609ffb49e28fd8e43087fce6879ed05c8b53698c8f",
+   "source": "v19 statement batch 2b #2, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "sdl_late_payment_consequence": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 3,
+   "text_sha256": "755a214f057760cd06b5e1af4b9fe9cb5f65384a6c3d2d54fd75b961a1a8d635",
+   "source": "v19 statement batch 2b #3, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "vat_late_payment_consequence": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 4,
+   "text_sha256": "1b9d3081902b1d5f583e8c35236fcc237f77b78de61c4edcbd93900516618df2",
+   "source": "v19 statement batch 2b #4, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "vat_return_due_and_payment": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 5,
+   "text_sha256": "e7cff99a06b8089415dec57089cf6b39af0e6e63661b3c25620cfb9dfc1e334f",
+   "source": "v19 statement batch 2b #5, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "vat_amend_return": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 6,
+   "text_sha256": "76639787ca523a50369497b0194fb7514bf8bfcdaa0d7655c1f5b42dc550c043",
+   "source": "v19 statement batch 2b #6, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "vat_decisions_you_may_ask_about": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 7,
+   "text_sha256": "e1bf5f05a64c5a0ab3fa7e4699f3af884e05253305842881029d44e638df82d6",
+   "source": "v19 statement batch 2b #7, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "unfair_termination_employer_must_prove": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 1,
+   "text_sha256": "1896b39ffc13ebeee3abcf576103d5c2a44aae06cdd472386bce8ebc2d0f81d7",
+   "source": "v19 statement batch 3 #1, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "unfair_termination_six_month_rule": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 2,
+   "text_sha256": "125ae37d7731f5bb6ddba58dd8880c508b3a41b4d9b50067cde3e054f9a02f4a",
+   "source": "v19 statement batch 3 #2, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "unfair_termination_reasons_not_fair": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 3,
+   "text_sha256": "fcd79a765962d919c4789f40871fd24a9097f438a4230b229e8ee9ba8b51187d",
+   "source": "v19 statement batch 3 #3, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "unfair_termination_remedies_compensation": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 4,
+   "text_sha256": "16e7cfe9c8112a52176a30db19417de1a916963f61770069fa76e1f257bf24e5",
+   "source": "v19 statement batch 3 #4, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "unfair_termination_refuses_reinstate": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 5,
+   "text_sha256": "a45791572400f2525e6344f92ca7abc255a17b2335a1af59e1519831137e9259",
+   "source": "v19 statement batch 3 #5, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "fixed_term_contract_breach_compensation": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 6,
+   "text_sha256": "5abbdbfd58e2f632b971f658abff72cd89f645d10cfbafa899927ab95d58f69e",
+   "source": "v19 statement batch 3 #6, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "termination_payments_due_on_exit": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 7,
+   "text_sha256": "70e4c36e7412b5b2b9809039e020d5269732457ce5bb1ecbc2ebbfd007db5db5",
+   "source": "v19 statement batch 3 #7, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "termination_transport_to_recruitment_place": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 8,
+   "text_sha256": "12d26975f4a8284ba874d8fabfc816afb789b84af5e9eebcfcccfaa6a01a112b",
+   "source": "v19 statement batch 3 #8, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "certificate_of_service_right": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 9,
+   "text_sha256": "1a23331b7b67f7eda0b2c6764ab5dc8379a82798363b65b04abc424c02eb3217",
+   "source": "v19 statement batch 3 #9, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "retrenchment_employer_steps": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 10,
+   "text_sha256": "628fbe36b2e3ffeb90a8d9dc5795d05ccb05871a683388c70365e94257e9b703",
+   "source": "v19 statement batch 3 #10, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "retrenchment_no_agreement_route": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 11,
+   "text_sha256": "508355b4df9243c1ad8aeefaaa9fc3f567ad8af247071e35488de2216b777017",
+   "source": "v19 statement batch 3 #11, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "retrenchment_severance_still_due": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 12,
+   "text_sha256": "319598492e913d1cd99b865f2d1c8f55a6a6928e9e9ed72dc08cc7bb8edc0f0c",
+   "source": "v19 statement batch 3 #12, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "cma_what_it_is_and_does": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 13,
+   "text_sha256": "1dec1a415e4005a5c3a7c6449f5fd2b5efcf4cd6b92e4f58199784f74e9debf0",
+   "source": "v19 statement batch 3 #13, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "cma_referral_form_and_service": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 14,
+   "text_sha256": "50cc599345a847e0e74659491bfa7297335533720050b03ca07134a43851730e",
+   "source": "v19 statement batch 3 #14, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "cma_mediation_time_limit": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 15,
+   "text_sha256": "996d04fd8e7acee882736d8d7a61fc3a2305e551a01ceb3030c89f478aaa7f04",
+   "source": "v19 statement batch 3 #15, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "cma_after_failed_mediation": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 16,
+   "text_sha256": "33b06f777e9e1c96e0780af523b25d727ed4a1aa09dd9b138483f66899e078d0",
+   "source": "v19 statement batch 3 #16, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "cma_non_attendance_consequences": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 17,
+   "text_sha256": "9d4dec22e8580924367077dbe26f1445e1592967610b6c93c8cdeeb85b65c491",
+   "source": "v19 statement batch 3 #17, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "cma_representation": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 18,
+   "text_sha256": "25f6ff15c66a1359a72e9bc8c37e2394ead830b20e4b7722f04d7fc5337e875a",
+   "source": "v19 statement batch 3 #18, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "cma_arbitration_award_and_effect": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 19,
+   "text_sha256": "5b47125e4a22a73458b2d6ed2c211650109180dafe739331f2ef8974f4df951a",
+   "source": "v19 statement batch 3 #19, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "cma_ex_parte_and_revision_time_limits": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 20,
+   "text_sha256": "73df35eef21c4f88028cd0a9304e5b9a35f84a241d8b951c9008d28c612b475f",
+   "source": "v19 statement batch 3 #20, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_temporary_disablement_pay": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 1,
+   "text_sha256": "5a73def2d765ea5c1f8c0cc6dd86c137cf9aef14b018b0a4a93a01efed5540bc",
+   "source": "v19 statement batch 4 #1, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_temporary_disablement_duration": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 2,
+   "text_sha256": "f516a5a2e42db3210ac171bacc432d8319cdc31aacfad439e5ef76a22342941b",
+   "source": "v19 statement batch 4 #2, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_employer_pays_first_month": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 3,
+   "text_sha256": "ec5477b4e5566408c478b51662c94760420399b2aa729f6c084c4060c1411b5d",
+   "source": "v19 statement batch 4 #3, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_permanent_disablement_pension": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 4,
+   "text_sha256": "c86ccb561c9cc1e417a5e80496de4b455a4145e2ccb28383048bbeda111308de",
+   "source": "v19 statement batch 4 #4, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_constant_attendant_care_grant": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 5,
+   "text_sha256": "bd6445e86c8ab533cf96771ce905ae9dd68d874a9bd4e566d27b405fc478cd50",
+   "source": "v19 statement batch 4 #5, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_death_benefit_spouse": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 6,
+   "text_sha256": "4464fad5ddc87a4697cd279c5bc17ac6fd7976260e25c1120eb168edcabe984e",
+   "source": "v19 statement batch 4 #6, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_death_benefit_children": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 7,
+   "text_sha256": "450126a98005cd910cdcbe7c82e0b44332139894b8f87043398af79d05e1c2af",
+   "source": "v19 statement batch 4 #7, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_death_benefit_other_dependants": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 8,
+   "text_sha256": "4633a57f6dc264913a01441f06b84bad443ddda572a7e218745db4b3573877b4",
+   "source": "v19 statement batch 4 #8, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_who_is_a_dependant": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 9,
+   "text_sha256": "1811b1871325c990df451812d45857f97cf85de60471db6b92254e451b3d795c",
+   "source": "v19 statement batch 4 #9, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_funeral_grant": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 10,
+   "text_sha256": "a79ad658ccefd0f091e587d44a50e0ba5292fb644d1735e615bb1fe6936a6c04",
+   "source": "v19 statement batch 4 #10, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_medical_aid_two_years": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 11,
+   "text_sha256": "9ecfc69da9fe3d86bf67d567da909fc4ecaf7dd99a0cd71f1b7bd318bc4f7908",
+   "source": "v19 statement batch 4 #11, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_serious_misconduct_exception": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 12,
+   "text_sha256": "0f1d72cd9df05c2f9b563c381ac0c3c2cb5cf6b4a9396a85338fe1217c7bbc3c",
+   "source": "v19 statement batch 4 #12, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "wcf_earnings_basis": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 13,
+   "text_sha256": "4cde241262aca0e0023db6b9f051e6eb265cbb4b64e6fb7955770a981f4773f1",
+   "source": "v19 statement batch 4 #13, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "nssf_benefit_types": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 14,
+   "text_sha256": "324ba5cf364da82476c402859057822c7b1ce87c32f410e39245a7845d84294b",
+   "source": "v19 statement batch 4 #14, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "nssf_retirement_special_lump_sum": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 15,
+   "text_sha256": "9f59793a24b1ac16d0a71dd356844833038e8f88f5e05f2377df8023c634aad3",
+   "source": "v19 statement batch 4 #15, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "nssf_pension_formula_since_2022": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 16,
+   "text_sha256": "dc261c40ca7ce3dd74e924cfe461d61c39b538aeff8748230c2ee7de7af16037",
+   "source": "v19 statement batch 4 #16, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "nssf_invalidity_pension": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 17,
+   "text_sha256": "7e0c4f5bde6e5a19f2200dcd66bc1f286a578198615fd7b3bb4a0aa40571901d",
+   "source": "v19 statement batch 4 #17, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "nssf_survivors_pension": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 18,
+   "text_sha256": "d51ff00b199a684169e00fd002af6911b4c1cc23cf2231500b2b8dfa466f7583",
+   "source": "v19 statement batch 4 #18, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "nssf_survivors_pension_duration": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 19,
+   "text_sha256": "4416b0b6cb2e67c507e597a55d79103b1bfe2e0a5a4f794fff784df12443b013",
+   "source": "v19 statement batch 4 #19, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "nssf_funeral_grant": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 20,
+   "text_sha256": "eddc0f66c84bb3d96ede304e49c8b33808dc65b916e2418b7e68c284e6529a9a",
+   "source": "v19 statement batch 4 #20, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "nssf_maternity_claim_and_instalments": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 21,
+   "text_sha256": "bbf726188af805e4d972f7b433312d8d6a3e2ff63d4734d2c909774aa9e4e9c5",
+   "source": "v19 statement batch 4 #21, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "nssf_unemployment_benefit": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 22,
+   "text_sha256": "7dba99026f926d8f0d2eaf89bcd0352dcfc5a432b9be234e27c15ce01891f3e3",
+   "source": "v19 statement batch 4 #22, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "deduction_wholly_and_exclusively": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 1,
+   "text_sha256": "84623052e5a82bd7978726f4b1b9ba2a47f555304231defeca65c1d356d5f81c",
+   "source": "v19 statement batch 5 #1, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "deduction_not_allowed_list": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 2,
+   "text_sha256": "5ba1835c9b60fa3550430d4cbbe21f77055b5e82c7e6081e62762adbfe21f7e0",
+   "source": "v19 statement batch 5 #2, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "deduction_fiscal_receipt_required": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 3,
+   "text_sha256": "d3377d5fd2ed80f4739d3610c3c7907e4d0c1c77d0a565a3e49e8cb377ed7a3d",
+   "source": "v19 statement batch 5 #3, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "deduction_interest_when_allowed": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 4,
+   "text_sha256": "84a3a3814599480be7b345dddf5ef49ed6f9a876c68fc20b8606f7e7480d6661",
+   "source": "v19 statement batch 5 #4, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "deduction_repairs_vs_improvements": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 5,
+   "text_sha256": "c36bb89febac437e2c4cac5ab2909e2cf6fa2f0a678269b8cc9d8ecaafa79a07",
+   "source": "v19 statement batch 5 #5, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "deduction_trading_stock": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 6,
+   "text_sha256": "a69840bcb674c28ac123bd1fd76cca7edf0a3e79b20dba066523d9b3fa91f537",
+   "source": "v19 statement batch 5 #6, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "depreciation_classes_rates": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 7,
+   "text_sha256": "6eaae8621a053ce1d58fe7446a347b5f9b62684d4e17457ebb2d42f49f440a51",
+   "source": "v19 statement batch 5 #7, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "depreciation_buildings_intangibles": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 8,
+   "text_sha256": "7ec6a4eb027bb9e39953a93ad90b3361b9f7e7cfa49b251d8d89b5e12026cc48",
+   "source": "v19 statement batch 5 #8, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "depreciation_efd_and_exploration_100_percent": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 9,
+   "text_sha256": "69538445da3eb63f3ec4a068ecd8f6dd06ab66780cba109ef7695254e32c6072",
+   "source": "v19 statement batch 5 #9, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "depreciation_initial_allowance_50_percent": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 10,
+   "text_sha256": "234e584d94dc6a9428d366e626525a5104c2dd47a42b923900fb50c2258c5883",
+   "source": "v19 statement batch 5 #10, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "depreciation_road_vehicle_cap": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 11,
+   "text_sha256": "00cfbd7c15c6cd41c8eb6e43943ede76d632d2338281a04637e1f24ae5284c0d",
+   "source": "v19 statement batch 5 #11, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "deduction_charitable_gifts_limit": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 12,
+   "text_sha256": "99a064e78394f510e58e9f2b27749506cc1712e613500d81586b1887948e58de",
+   "source": "v19 statement batch 5 #12, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "loss_relief_floor_exceptions": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 13,
+   "text_sha256": "648311633a306e123ea98553dfc6f85363fb3a59c7f9f00cebe953d16aa5adea",
+   "source": "v19 statement batch 5 #13, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "retirement_contribution_deduction_individual": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 14,
+   "text_sha256": "0927feb92737bc028fc356f9600fd35dd2c8e5fa87821d24b0c16d108e1190a4",
+   "source": "v19 statement batch 5 #14, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "exempt_scholarship_gift_maintenance": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 15,
+   "text_sha256": "62d8e9c90fb143456d74a583e20273383f4aebd0ee083233b26e1d7b86491c67",
+   "source": "v19 statement batch 5 #15, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "exempt_primary_cooperative": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 16,
+   "text_sha256": "e8160fdce51b52f77b12ca17e9bcd87dfd8712a7c86dc18a7a6c484e63a960a2",
+   "source": "v19 statement batch 5 #16, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "exempt_government_bond_interest": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 17,
+   "text_sha256": "2ec8db437995ea72eac23a8e1f77003d1b4c1c855a69f4f07214f6c2658010bb",
+   "source": "v19 statement batch 5 #17, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "paye_benefits_not_taxed": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 18,
+   "text_sha256": "816c7d5aa6e364a13e52f3ce6ae83309aeb1cefaef36bfa34d7ec02c07d501ae",
+   "source": "v19 statement batch 5 #18, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "paye_government_employee_allowances": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 19,
+   "text_sha256": "4b4b34ebdfc0096261e4ef5f6670407eabc0d7abcad79a120516a2dee799bfca",
+   "source": "v19 statement batch 5 #19, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "paye_car_benefit_value": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 20,
+   "text_sha256": "53771833c1cc2c1e23bb3cf256f066e128b2dc21f8a5e54743e41d50110c0ca6",
+   "source": "v19 statement batch 5 #20, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "paye_housing_benefit_value": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 21,
+   "text_sha256": "0888ac8b3699a2a9d0810fd596161ecfb08728703e88216db2c5b3988b0cf056",
+   "source": "v19 statement batch 5 #21, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "paye_employer_loan_benefit": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 22,
+   "text_sha256": "a0a3736b425f6c9d03f15339a13a18dd45ba546e523bc15f3dc129fbd6598d9c",
+   "source": "v19 statement batch 5 #22, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "company_registration_who_needs_what": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 1,
+   "text_sha256": "92c5379ac53f814bccb428aeaab10d03a62eec83525a216e036f6dd16ebc0271",
+   "source": "v19 statement batch 6 #1, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "company_registration_online_steps": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 2,
+   "text_sha256": "d4433b78bbaac4ccc89150ddfe7585f0ef1327f7ca2badd77caf77df6aa93e36",
+   "source": "v19 statement batch 6 #2, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "company_minimum_directors_and_members": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 3,
+   "text_sha256": "73a1aaad6826c949607dedd46fa92a305407ccc7fc2a6d86cefe5d2bae2012db",
+   "source": "v19 statement batch 6 #3, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "company_registration_statement_contents": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 4,
+   "text_sha256": "7e88c3239c18fc39c3f3453f08b9f48ae07cbef83778a1ada2602553896d3327",
+   "source": "v19 statement batch 6 #4, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "company_private_company_meaning": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 5,
+   "text_sha256": "91c358b5cae0255699bbb0a8fd1022ac7a7b30bb687afd66f176661653172227",
+   "source": "v19 statement batch 6 #5, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "business_name_who_can_register": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 6,
+   "text_sha256": "a39700806454136ebe2847d284c3e67bc50cab54fc0d3e5b197d5b692312d678",
+   "source": "v19 statement batch 6 #6, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "business_name_registration_steps": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 7,
+   "text_sha256": "54673cc367299e39c23a09554a55777645a2ffb8ab5346d7ec3aba297f3b9c24",
+   "source": "v19 statement batch 6 #7, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "trademark_registration_criteria_documents": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 8,
+   "text_sha256": "17a7e6e6886cc23581e88335fa165b105e8351bfe75470560a9cb0e4e170df31",
+   "source": "v19 statement batch 6 #8, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "trademark_registration_steps": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 9,
+   "text_sha256": "ec7de39325b891b928d136506b1602741ba8b05fd7cb6d0f2b7a30d785471adb",
+   "source": "v19 statement batch 6 #9, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "trademark_foreigners_and_companies": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 10,
+   "text_sha256": "57fb967b0a91f8ea73bba6c4fea57158b1a030d25cc29b79b5917ba535c523b6",
+   "source": "v19 statement batch 6 #10, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "trademark_stages_after_filing": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 11,
+   "text_sha256": "7cecbc418da6633c562b845b950a5a339a71d5c26b0aab4f8285e09daddf6ec7",
+   "source": "v19 statement batch 6 #11, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "industrial_licence_small_or_large": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 12,
+   "text_sha256": "1614a5cdd594005c2ee38d3dc4c6206d5f2c657bcc13522af13161b91a503c27",
+   "source": "v19 statement batch 6 #12, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  },
+  "industrial_licence_steps_documents": {
+   "by": "founder",
+   "date": "2026-12-16",
+   "number": 13,
+   "text_sha256": "60801a7ad11e92d70e9d3d54130cf1b230a64da96585573607470a945107ccf3",
+   "source": "v19 statement batch 6 #13, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+  }
  }
 }

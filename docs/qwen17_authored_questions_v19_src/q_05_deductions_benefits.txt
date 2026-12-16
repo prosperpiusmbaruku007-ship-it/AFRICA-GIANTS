@@ -1,0 +1,154 @@
+deduction_wholly_and_exclusively|t|O|everyday|Gharama gani za biashara naweza kuzipunguza kwenye mapato kabla ya kodi?
+deduction_wholly_and_exclusively|t|O|business|matumizi ya familia yangu yakilipwa na duka yanakatwa kwenye kodi?
+deduction_wholly_and_exclusively|t|O|formal|Ni gharama zipi zinazokubalika kupunguzwa kwenye mapato ya biashara kwa madhumuni ya kodi?
+deduction_wholly_and_exclusively|t|O|rural|Nikinunua mbolea ya shamba langu la biashara, gharama hiyo nakata kwenye kodi?
+deduction_wholly_and_exclusively|t|O|fragment|gharama zinazokatwa kodi ya biashara
+deduction_wholly_and_exclusively|v|O|everyday|gharama za matumizi binafsi zinaruhusiwa kama makato ya biashara?
+deduction_wholly_and_exclusively|v|O|business|kodi ya mapato inakokotolewa baada ya kutoa gharama za kuzalisha mapato tu?
+deduction_not_allowed_list|t|O|everyday|Faini nilizolipa serikali zinakatwa kwenye kodi ya biashara?
+deduction_not_allowed_list|t|O|business|rushwa niliyotoa kupata zabuni naweza kuitumia kama gharama ya biashara?
+deduction_not_allowed_list|t|O|formal|Ni gharama zipi haziruhusiwi kukatwa hata kama zililipwa na biashara?
+deduction_not_allowed_list|t|O|rural|Adhabu ya TRA niliyolipa naiweka kwenye gharama za duka?
+deduction_not_allowed_list|t|O|fragment|gharama zisizokatwa kodi
+deduction_not_allowed_list|v|O|everyday|kodi ya mapato niliyolipa ni gharama inayokatwa?
+deduction_not_allowed_list|v|O|business|faini ya kuvunja sheria ya trafiki ya gari la biashara ni makato?
+deduction_fiscal_receipt_required|t|O|everyday|Ili nikate gharama kwenye kodi ni lazima nipate risiti ya EFD?
+deduction_fiscal_receipt_required|t|O|business|gharama ya bidhaa niliyonunua bila risiti ya fiscal inakubalika TRA?
+deduction_fiscal_receipt_required|t|O|formal|Ni ushahidi gani unaohitajika kuthibitisha gharama inayotakiwa kukatwa kwenye mapato?
+deduction_fiscal_receipt_required|t|O|rural|Nilinunua kwa mkulima asiyetoa risiti ya mashine, gharama yangu inakubaliwa?
+deduction_fiscal_receipt_required|t|O|fragment|risiti ya EFD kwa makato
+deduction_fiscal_receipt_required|v|O|everyday|muuzaji asiyesajiliwa VAT akinipa risiti ya mkono, bado nakata gharama?
+deduction_fiscal_receipt_required|v|O|business|VFD ni sawa na EFD kwa kuthibitisha gharama ninazokata?
+deduction_interest_when_allowed|t|O|everyday|Riba ya mkopo wa benki ninaweza kuikata kwenye kodi?
+deduction_interest_when_allowed|t|O|business|mkopo niliochukua kununua bidhaa za duka, riba yake inakatwa?
+deduction_interest_when_allowed|t|O|formal|Riba ya mkopo inaruhusiwa kama gharama ya biashara katika mazingira yapi?
+deduction_interest_when_allowed|t|O|rural|Nilichukua mkopo kujenga nyumba yangu binafsi, riba inakatwa kwenye biashara?
+deduction_interest_when_allowed|t|O|fragment|riba ya mkopo makato ya kodi
+deduction_interest_when_allowed|v|O|everyday|mkopo wa matumizi ya nyumbani una riba inayokatwa kwenye mapato ya biashara?
+deduction_interest_when_allowed|v|O|business|mali niliyonunua kwa mkopo kwa ajili ya biashara tu, riba yake inaruhusiwa?
+deduction_repairs_vs_improvements|t|O|everyday|Nikikarabati mashine ya biashara gharama yake nakata mara moja?
+deduction_repairs_vs_improvements|t|O|business|kuboresha jengo la biashara kunakatwa kama ukarabati wa kawaida?
+deduction_repairs_vs_improvements|t|O|formal|Gharama za ukarabati wa mali ya biashara zinatofautiana vipi na za kuboresha mali kwa madhumuni ya kodi?
+deduction_repairs_vs_improvements|t|O|rural|Nimerekebisha pikipiki ya biashara, gharama inakatwa mwaka huu?
+deduction_repairs_vs_improvements|t|O|fragment|ukarabati dhidi ya kuboresha mali
+deduction_repairs_vs_improvements|v|O|everyday|gharama ya kuboresha gari la biashara inakatwa mwaka ule ule?
+deduction_repairs_vs_improvements|v|O|business|gharama za kutengeneza mashine ya biashara zinatambuliwa kwenye mwaka gani wa kodi?
+deduction_trading_stock|t|O|everyday|Makato ya bidhaa za kuuza kwenye kodi yanahesabiwaje?
+deduction_trading_stock|t|O|business|thamani ya hisa mwishoni mwa mwaka inahesabiwaje kwa TRA?
+deduction_trading_stock|t|O|formal|Gharama ya bidhaa za biashara (trading stock) inakokotolewaje kwa mwaka wa kodi?
+deduction_trading_stock|t|O|rural|Nina duka la nafaka, bidhaa zilizobaki dukani zinaathiri kodi vipi?
+deduction_trading_stock|t|O|fragment|trading stock kodi
+deduction_trading_stock|v|O|everyday|makato ya bidhaa za kuuza yanapatikana kwa kutoa kitu gani kutoka kwa ununuzi?
+deduction_trading_stock|v|O|business|bidhaa zilizoharibika zinaathiri thamani ya hisa ya mwisho?
+depreciation_classes_rates|t|R|everyday|Kompyuta ya biashara inashuka thamani kwa kiwango gani kila mwaka?
+depreciation_classes_rates|t|R|business|magari ya biashara yamo kundi gani la kushuka thamani na kwa asilimia ngapi?
+depreciation_classes_rates|t|O|formal|Vifaa vya biashara vinapangwa kwenye madaraja gani kwa ajili ya kukata gharama zake kila mwaka?
+depreciation_classes_rates|t|R|rural|Trekta ya shamba langu inashuka thamani kwa kiwango gani kwa mwaka?
+depreciation_classes_rates|t|R|fragment|viwango vya depreciation TRA
+depreciation_classes_rates|v|R|everyday|lori la mizigo linashuka thamani kwa asilimia ngapi kwa mwaka?
+depreciation_classes_rates|v|O|business|mabasi madogo yana kundi gani la kushuka thamani?
+depreciation_buildings_intangibles|t|R|everyday|Jengo la duka linashuka thamani kwa kiwango gani kwa mwaka?
+depreciation_buildings_intangibles|t|R|business|majengo ya kilimo na ufugaji yanashuka thamani kwa asilimia ngapi?
+depreciation_buildings_intangibles|t|O|formal|Mali zisizoonekana zinashuka thamani kwa kanuni gani kwa madhumuni ya kodi?
+depreciation_buildings_intangibles|t|R|rural|Banda la kuku la kudumu linashuka thamani kwa kiwango gani?
+depreciation_buildings_intangibles|t|R|fragment|depreciation ya jengo
+depreciation_buildings_intangibles|v|R|everyday|jengo la ofisi la kudumu linashuka thamani kwa asilimia ngapi kila mwaka?
+depreciation_buildings_intangibles|v|O|business|programu ya kompyuta niliyonunua inashuka thamani kwa njia gani?
+depreciation_efd_and_exploration_100_percent|t|R|everyday|Nimenunua mashine ya EFD, gharama yake nakata yote mwaka huu?
+depreciation_efd_and_exploration_100_percent|t|R|business|EFD ya asiyesajiliwa VAT inashuka thamani kwa asilimia ngapi?
+depreciation_efd_and_exploration_100_percent|t|O|formal|Mashine ya risiti ya kielektroniki iko katika kundi gani la kushuka thamani?
+depreciation_efd_and_exploration_100_percent|t|O|rural|Nilinunua mashine ya risiti ya duka langu, naweza kukata gharama yote?
+depreciation_efd_and_exploration_100_percent|t|R|fragment|makato ya EFD kodi ya mapato
+depreciation_efd_and_exploration_100_percent|v|O|everyday|gharama za utafutaji wa madini zinakatwa mara moja?
+depreciation_efd_and_exploration_100_percent|v|R|business|mfanyabiashara aliyesajiliwa VAT anakata gharama ya EFD kwa njia hiyo hiyo?
+depreciation_initial_allowance_50_percent|t|R|everyday|Mashine ya kiwanda ninayonunua inapata makato ya awali kiasi gani?
+depreciation_initial_allowance_50_percent|t|O|business|hoteli ya watalii ikinunua mashine inapata posho ya awali?
+depreciation_initial_allowance_50_percent|t|R|formal|Posho ya awali ya mashine inayotumika kiwandani ni asilimia ngapi ya gharama?
+depreciation_initial_allowance_50_percent|t|O|rural|Nafuga samaki, mashine ya kufugia inapata posho ya awali?
+depreciation_initial_allowance_50_percent|t|R|fragment|initial allowance ya mashine
+depreciation_initial_allowance_50_percent|v|R|everyday|posho ya awali inatolewa kwa mwaka wa kwanza kwa asilimia ngapi?
+depreciation_initial_allowance_50_percent|v|O|business|mashine ya kutoa huduma kwa watalii hotelini inahusika na posho ya awali?
+depreciation_road_vehicle_cap|t|T|everyday|Gari binafsi la gharama kubwa nikilitumia kwenye biashara, makato yana kikomo?
+depreciation_road_vehicle_cap|t|T|business|gari la kawaida la kutembelea likinunuliwa kwa bei kubwa, ni sehemu gani isiyotambuliwa kwenye makato?
+depreciation_road_vehicle_cap|t|O|formal|Kuna kikomo cha gharama ya gari la barabarani kinachotambuliwa kwa kushuka thamani?
+depreciation_road_vehicle_cap|t|T|rural|Nilinunua gari la thamani kubwa, gharama yote naikata kwenye kodi?
+depreciation_road_vehicle_cap|t|T|fragment|kikomo cha makato ya gari
+depreciation_road_vehicle_cap|v|T|everyday|ziada ya thamani ya gari kubwa kuliko kikomo inakatwa?
+depreciation_road_vehicle_cap|v|O|business|gari la kifahari la mkurugenzi lina kikomo cha kodi kwenye gharama?
+deduction_charitable_gifts_limit|t|R|everyday|Michango ya hisani ninayotoa naweza kuikata kwenye kodi?
+deduction_charitable_gifts_limit|t|R|business|kikomo cha makato ya misaada ya jamii kwa biashara ni asilimia ngapi?
+deduction_charitable_gifts_limit|t|O|formal|Michango kwa taasisi ya hisani inakatwa kwenye mapato ya biashara kwa kiwango gani?
+deduction_charitable_gifts_limit|t|R|rural|Nimechangia ujenzi wa zahanati, naweza kupunguza kodi ya biashara?
+deduction_charitable_gifts_limit|t|R|fragment|makato ya misaada kodi
+deduction_charitable_gifts_limit|v|R|everyday|nikitoa pesa kwa mradi wa kijamii wa kijiji, kodi yangu inapungua hadi kiasi gani?
+deduction_charitable_gifts_limit|v|O|business|mchango wa hisani unakatwa kabla au baada ya makato mengine ya biashara?
+loss_relief_floor_exceptions|t|O|everyday|Kampuni ya benki yenye hasara inabeba hasara kwa kanuni ile ile?
+loss_relief_floor_exceptions|t|O|business|sharti la kupunguza hasara hadi asilimia ya mapato linatumika kwa kila kampuni?
+loss_relief_floor_exceptions|t|O|formal|Ni kampuni zipi zisizohusika na sharti la kikomo cha kubeba hasara?
+loss_relief_floor_exceptions|t|O|rural|Kampuni yangu ya kilimo imepata hasara miaka mingi, kuna ruhusa maalum?
+loss_relief_floor_exceptions|t|O|fragment|msamaha wa sharti la hasara kubebwa
+loss_relief_floor_exceptions|v|O|everyday|kuna kampuni zinazoruhusiwa kubeba hasara bila kikomo cha asilimia?
+loss_relief_floor_exceptions|v|O|business|kampuni mpya ya uchimbaji ikipata hasara inabeba vipi?
+retirement_contribution_deduction_individual|t|O|everyday|Michango ninayolipa kwa mfuko wa kustaafu napunguza kwenye kodi?
+retirement_contribution_deduction_individual|t|O|business|mwajiri akilipa mchango wangu wa pensheni unapunguzwa kwenye mapato yangu?
+retirement_contribution_deduction_individual|t|O|formal|Ni michango ipi ya pensheni ya mtu mwenyewe inayopunguza kodi yake ya mapato?
+retirement_contribution_deduction_individual|t|O|rural|Nachangia mfuko wa pensheni mwenyewe, kodi yangu itapungua?
+retirement_contribution_deduction_individual|t|O|fragment|makato ya mchango wa pensheni binafsi
+retirement_contribution_deduction_individual|v|O|everyday|mchango wa kustaafu unaweza kupunguza mapato yangu ya ajira?
+retirement_contribution_deduction_individual|v|R|business|kuna kiwango cha juu cha michango ya kustaafu inayokatwa kwa mtu binafsi?
+exempt_scholarship_gift_maintenance|t|O|everyday|Ufadhili wa masomo nilioupata unatozwa kodi?
+exempt_scholarship_gift_maintenance|t|O|business|zawadi ninazopokea kutoka kwa ndugu zinatozwa kodi ya mapato?
+exempt_scholarship_gift_maintenance|t|O|formal|Mapato gani hayatozwi kodi ya mapato kwa mtu binafsi?
+exempt_scholarship_gift_maintenance|t|O|rural|Mtoto wangu amepewa ruzuku ya kusomea, inatozwa kodi?
+exempt_scholarship_gift_maintenance|t|O|fragment|posho ya matunzo ya mtoto kodi
+exempt_scholarship_gift_maintenance|v|O|everyday|pesa ya matunzo ya mtoto kwa amri ya mahakama inatozwa kodi?
+exempt_scholarship_gift_maintenance|v|O|business|ruzuku ya ada ya masomo ya muda wote ni msamaha wa kodi?
+exempt_primary_cooperative|t|O|everyday|Chama chetu cha ushirika kinalipa kodi ya mapato?
+exempt_primary_cooperative|t|O|business|AMCOS yetu inahusika na msamaha wa kodi ya mapato?
+exempt_primary_cooperative|t|O|formal|Chama cha ushirika kinapata msamaha wa kodi ya mapato kikifanya kazi gani tu?
+exempt_primary_cooperative|t|O|rural|Chama cha wakulima wa kijiji chetu kimesajiliwa ushirika, kinatozwa kodi?
+exempt_primary_cooperative|t|O|fragment|ushirika msamaha wa kodi
+exempt_primary_cooperative|v|O|everyday|chama cha ushirika cha kilimo na uvuvi kinasamehewa kodi ya mapato?
+exempt_primary_cooperative|v|O|business|ushirika wa akiba na mikopo unapata msamaha huo huo?
+exempt_government_bond_interest|t|O|everyday|Faida ninayopata kwenye bondi za serikali inakatwa kodi?
+exempt_government_bond_interest|t|O|business|bondi za treasury za muda mrefu zilizo DSE zinasamehewa kodi ya faida?
+exempt_government_bond_interest|t|O|formal|Faida ya bondi za serikali haitozwi kodi chini ya vigezo gani?
+exempt_government_bond_interest|t|O|rural|Nimenunua bondi ya serikali ya miaka mitano, faida yake nitakatwa kodi?
+exempt_government_bond_interest|t|O|fragment|bond za serikali kodi ya riba
+exempt_government_bond_interest|v|O|everyday|bondi zilizotolewa zamani zina msamaha huo huo wa kodi?
+exempt_government_bond_interest|v|O|business|ni lazima hati fungani iorodheshwe Soko la Hisa ili riba isamehewe?
+paye_benefits_not_taxed|t|O|everyday|Chakula cha kantini ya mwajiri kinahesabiwa kwenye mshahara wa PAYE?
+paye_benefits_not_taxed|t|O|business|bima ya matibabu ya mfanyakazi inatozwa PAYE?
+paye_benefits_not_taxed|t|O|formal|Ni faida zipi za mfanyakazi ambazo hazihesabiwi kwenye mapato ya ajira?
+paye_benefits_not_taxed|t|O|rural|Mwajiri wangu ananilipia hospitali, hiyo inaongeza kodi yangu ya mshahara?
+paye_benefits_not_taxed|t|O|fragment|faida zisizotozwa PAYE
+paye_benefits_not_taxed|v|O|everyday|matibabu ya mke na watoto wa mfanyakazi yanatozwa kodi?
+paye_benefits_not_taxed|v|O|business|chakula cha mchana cha kampuni kwa kila mtu kinaongeza kodi ya mshahara?
+paye_government_employee_allowances|t|O|everyday|Posho za mfanyakazi wa serikali zinatozwa PAYE?
+paye_government_employee_allowances|t|O|business|posho ya nyumba ya mtumishi wa umma inahesabiwa kwenye mshahara wa kodi?
+paye_government_employee_allowances|t|O|formal|Posho zipi za watumishi wa serikali zinahusika na kodi ya mshahara?
+paye_government_employee_allowances|t|O|rural|Mimi ni mwalimu wa serikali, posho ya mazingira magumu inakatwa kodi?
+paye_government_employee_allowances|t|O|fragment|posho za watumishi wa umma PAYE
+paye_government_employee_allowances|v|O|everyday|honoraria ya mfanyakazi wa serikali inapata msamaha wa PAYE?
+paye_government_employee_allowances|v|O|business|taasisi ya umma inayotegemea bajeti ya serikali inalipa posho bila PAYE?
+paye_car_benefit_value|t|R|everyday|Mwajiri amenipa gari la kutumia, kodi yangu inaongezeka kiasi gani?
+paye_car_benefit_value|t|R|business|thamani ya faida ya gari la kampuni kwa PAYE inahesabiwaje?
+paye_car_benefit_value|t|R|formal|Faida ya gari alilopewa mfanyakazi na mwajiri hutozwa kodi kwa thamani gani kwa mwaka?
+paye_car_benefit_value|t|R|rural|Nimepewa gari dogo la kampuni, linaongeza kodi ya mshahara wangu?
+paye_car_benefit_value|t|R|fragment|faida ya gari PAYE
+paye_car_benefit_value|v|R|everyday|gari lenye ujazo mkubwa wa injini lina thamani kubwa zaidi ya faida?
+paye_car_benefit_value|v|O|business|gari la zaidi ya miaka mitano linahesabiwa tofauti kwenye PAYE?
+paye_housing_benefit_value|t|R|everyday|Mwajiri ananipa nyumba ya kukaa, faida hiyo inahesabiwaje kwenye kodi?
+paye_housing_benefit_value|t|R|business|faida ya nyumba ya kampuni kwa PAYE ni kiasi gani?
+paye_housing_benefit_value|t|O|formal|Faida ya makazi aliyopewa mfanyakazi huhesabiwa kwa kigezo gani kwa madhumuni ya PAYE?
+paye_housing_benefit_value|t|R|rural|Kampuni inanipa nyumba bure, kodi yangu itaongezeka kwa kiasi gani?
+paye_housing_benefit_value|t|R|fragment|housing benefit PAYE
+paye_housing_benefit_value|v|R|everyday|faida ya nyumba ni ndogo kati ya kodi ya soko na asilimia ya mapato?
+paye_housing_benefit_value|v|O|business|nikipanga nyumba kwa gharama ya kampuni naiingiza kwenye mapato yangu?
+paye_employer_loan_benefit|t|O|everyday|Mkopo ninaopewa na mwajiri una kodi ya faida?
+paye_employer_loan_benefit|t|T|business|mkopo wa mwajiri wa chini ya mwaka mmoja unatozwa PAYE?
+paye_employer_loan_benefit|t|O|formal|Mkopo wa mwajiri kwa mfanyakazi unakuwa na faida inayotozwa kodi katika hali gani?
+paye_employer_loan_benefit|t|O|rural|Mwajiri amenikopesha pesa kidogo kwa muda mfupi, kuna kodi?
+paye_employer_loan_benefit|t|O|fragment|mkopo wa mwajiri PAYE
+paye_employer_loan_benefit|v|T|everyday|mikopo ya mwajiri ikipita kikomo fulani kwa mwaka mmoja kuna kodi?
+paye_employer_loan_benefit|v|O|business|riba ndogo ya mkopo wa mwajiri inahesabiwa kama faida ya ajira?

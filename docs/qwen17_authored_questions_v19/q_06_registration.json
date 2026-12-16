@@ -1,0 +1,574 @@
+{
+ "company_registration_who_needs_what": [
+  {
+   "q": "Nataka kusajili kampuni BRELA, nahitaji nini mimi na wenzangu?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kila mwanahisa anatakiwa kuwa na NIDA ili kampuni isajiliwe?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni nyaraka na vitambulisho gani vinahitajika wakati wa kusajili kampuni?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Tuko watatu tunataka kuanzisha kampuni, kila mmoja alete nini?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mahitaji ya kusajili kampuni",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mkurugenzi mgeni anatumia kitambulisho gani kusajili kampuni?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "mwombaji wa usajili wa kampuni anahitaji namba gani ya utambulisho?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "company_registration_online_steps": [
+  {
+   "q": "Nasajili kampuni BRELA mtandaoni hatua kwa hatua vipi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nikiingia kwenye bos.brela.go.tz nachagua huduma gani kusajili kampuni?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Naomba maelezo ya hatua za kusajili kampuni kupitia mfumo wa mtandaoni wa BRELA.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Sijawahi kusajili kampuni, naanzia wapi kwenye simu yangu?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kusajili kampuni online",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "baada ya kuingia akaunti ya BRELA nachagua nini ili nianze usajili wa kampuni?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "usajili wa kampuni kwa mtandao unaisha vipi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "company_minimum_directors_and_members": [
+  {
+   "q": "Kampuni inahitaji wakurugenzi wangapi angalau?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "naweza kuanzisha kampuni peke yangu bila mshirika?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Idadi ya chini ya wakurugenzi wa kampuni ya kawaida ni ngapi?",
+   "reg": "formal",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Mimi na mke wangu tu, tunaweza kuwa wakurugenzi wawili wa kampuni?",
+   "reg": "rural",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "wakurugenzi wa chini kampuni",
+   "reg": "fragment",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "kampuni ya mwanahisa mmoja ina mkurugenzi mmoja tu?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "kampuni ya dhima ndogo inaweza kuanzishwa na mtu mmoja?",
+   "reg": "business",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "company_registration_statement_contents": [
+  {
+   "q": "Nikisajili kampuni naambatisha taarifa gani za wakurugenzi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "fomu ya kuwataja wakurugenzi wa mwanzo na katibu ina maelezo gani?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Pamoja na katiba ya kampuni, Msajili anapokea maelezo gani kuhusu wakurugenzi wa kwanza?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Naambiwa nimtaje katibu wa kampuni, namba zipi zinahitajika?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "katibu wa kwanza wa kampuni usajili",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "TIN ya kila mkurugenzi inatakiwa wakati wa kusajili kampuni?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "anwani na barua pepe za wakurugenzi zinaingia kwenye taarifa ya usajili?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "company_private_company_meaning": [
+  {
+   "q": "Kampuni binafsi ni kampuni ya aina gani?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kampuni binafsi inaruhusiwa kuwa na wanahisa wangapi?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Kampuni binafsi (private company) inatofautishwa vipi na kampuni ya umma?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Naambiwa kampuni yetu ni ya binafsi, hiyo inamaanisha nini?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "private company maana yake",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kampuni binafsi inaruhusu kuuza hisa kwa mtu yeyote?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "katiba ya kampuni binafsi inapunguza wanachama hadi idadi gani?",
+   "reg": "business",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "business_name_who_can_register": [
+  {
+   "q": "Nani anaweza kusajili jina la biashara BRELA?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "kikundi cha watu wangapi kinaweza kusajili jina la biashara pamoja?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Mwombaji wa usajili wa jina la biashara anapaswa kutimiza masharti gani?",
+   "reg": "formal",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Nina miaka 17, naweza kusajili jina la duka langu?",
+   "reg": "rural",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "masharti ya kusajili jina la biashara",
+   "reg": "fragment",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "mgeni anaweza kusajili jina la biashara bila kuwa Mtanzania?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "nahitaji simu iliyosajiliwa kwa jina langu kusajili jina la biashara?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "business_name_registration_steps": [
+  {
+   "q": "Nasajili jina la biashara mtandaoni kwa hatua gani?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kuhifadhi jina la biashara BRELA kunafanyika vipi kupitia mfumo?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Utaratibu wa kusajili jina la biashara kupitia BRELA mtandaoni ni upi?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nataka kuweka jina rasmi la duka langu, naanza vipi?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "usajili wa jina la biashara hatua",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "baada ya kuingia akaunti ya BRELA nachagua huduma gani ya jina la biashara?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "jina la biashara likiisha kusajiliwa napata nini?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "trademark_registration_criteria_documents": [
+  {
+   "q": "Nembo ya biashara yangu inasajiliwa vipi BRELA?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "alama ya biashara ikifanana na ya mtu mwingine inakataliwa?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni vigezo gani vya alama ya biashara kusajiliwa BRELA?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimebuni nembo ya bidhaa zangu, naweza kuisajili?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "vigezo vya kusajili trademark",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nembo lazima iwe ya kipekee niliyoibuni mimi mwenyewe?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "nyaraka za kusajili alama ya huduma ni zipi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "trademark_registration_steps": [
+  {
+   "q": "Nasajili alama ya biashara mtandaoni hatua gani?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kutuma ombi la trademark kupitia akaunti ya BRELA kunafanyikaje?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Utaratibu wa kuwasilisha ombi la usajili wa alama ya biashara mtandaoni ni upi?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nataka kusajili nembo ya kiwanda changu kidogo, nafanyaje?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kusajili trademark online BRELA",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "baada ya kuingia akaunti napata wapi huduma ya alama ya biashara?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "ombi la alama ya biashara linajazwa baada ya kuchagua daraja?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "trademark_foreigners_and_companies": [
+  {
+   "q": "Mgeni anaweza kuomba alama ya biashara BRELA moja kwa moja?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "kampuni ya kigeni inasajili nembo kupitia nani nchini?",
+   "reg": "business",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Mwombaji asiye mkazi wa Tanzania anawasilishaje ombi la alama ya biashara?",
+   "reg": "formal",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Mdogo wangu anaishi nje ya nchi, anaweza kusajili nembo yake hapa?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "wakala wa alama za biashara",
+   "reg": "fragment",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "kampuni inayomiliki alama inaombaje usajili wake?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "ni lazima nitumie wakala nikiwa mgeni kusajili trademark?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "trademark_stages_after_filing": [
+  {
+   "q": "Nikituma ombi la alama ya biashara kinafuata nini?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "BRELA wanakagua nini baada ya kupokea ombi la nembo?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Ombi la alama ya biashara likishawasilishwa hupitia hatua gani?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nimetuma ombi la nembo, nasubiri nini kutoka BRELA?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "hatua baada ya kuomba trademark",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "ombi la alama ya biashara linapewa namba na nani?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "BRELA wanachunguza kama nembo yangu inafanana na ya mtu mwingine kwenye daraja langu?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "industrial_licence_small_or_large": [
+  {
+   "q": "Kiwanda changu ni kidogo au kikubwa kwa mujibu wa BRELA?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "uwekezaji wa shilingi ngapi unafanya kiwanda kuhesabiwa kikubwa?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "BRELA inaainishaje viwanda vidogo na vikubwa kwa madhumuni ya leseni?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nataka kuanzisha kinu cha kusaga nafaka, ni kiwanda kidogo?",
+   "reg": "rural",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "kiwanda kidogo uwekezaji kiasi gani",
+   "reg": "fragment",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "kiwanda chenye uwekezaji mdogo kinahitaji leseni gani?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "leseni ya kiwanda inatolewa baada ya kitu gani kukamilika?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "industrial_licence_steps_documents": [
+  {
+   "q": "Napataje leseni ya kiwanda mtandaoni?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kuomba leseni ya kiwanda BRELA nahitaji kujaza nini kwenye mfumo?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Utaratibu wa kuomba leseni ya kiwanda kupitia mfumo wa BRELA ni upi?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nimejenga kiwanda kidogo cha mafuta ya alizeti, nafanyaje kupata leseni?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "leseni ya kiwanda online",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nikichagua leseni ya kiwanda nijaze kiasi gani cha uwekezaji?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "nyaraka za kuomba leseni ya kiwanda zinaambatishwa wapi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ]
+}

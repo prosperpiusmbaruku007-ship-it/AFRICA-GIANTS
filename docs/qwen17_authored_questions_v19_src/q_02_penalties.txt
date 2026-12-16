@@ -1,0 +1,154 @@
+tax_late_payment_interest|t|P|everyday|Nikichelewa kulipa kodi ya TRA kuna riba inatozwa?
+tax_late_payment_interest|t|R|business|riba ya TRA kwa kodi iliyochelewa inakokotolewa kwa kiwango gani?
+tax_late_payment_interest|t|P|formal|Mlipakodi asiyelipa kodi ifikapo tarehe ya mwisho hutozwa riba kwa utaratibu upi?
+tax_late_payment_interest|t|P|rural|Nimechelewa kulipa kodi miezi miwili, deni langu litaongezeka?
+tax_late_payment_interest|t|P|fragment|riba ya kuchelewa kulipa PAYE
+tax_late_payment_interest|v|P|everyday|nikipewa muda zaidi wa kulipa kodi, riba bado inaendelea?
+tax_late_payment_interest|v|P|business|kesi yangu ya kodi iko mahakamani, riba ya TRA inasimama?
+tax_late_filing_penalty|t|P|everyday|Nimechelewa kuwasilisha ritani, adhabu yake ni kiasi gani?
+tax_late_filing_penalty|t|R|business|faini ya ritani iliyochelewa kwa kampuni ni shilingi ngapi kwa mwezi?
+tax_late_filing_penalty|t|P|formal|Adhabu ya kuchelewa kuwasilisha ritani ya kodi inakokotolewaje?
+tax_late_filing_penalty|t|P|rural|Mimi ni mtu binafsi, nikichelewa kupeleka ritani natozwa shilingi ngapi?
+tax_late_filing_penalty|t|P|fragment|faini ya kuchelewa return TRA
+tax_late_filing_penalty|v|P|everyday|ritani ya makadirio na ya mwisho zote zikichelewa, adhabu inahesabiwaje?
+tax_late_filing_penalty|v|P|business|nimeshindwa kufile kwa miezi mitatu, faini inakuwa ya kila mwezi?
+tax_currency_point_value|t|R|everyday|Sarafu moja ya adhabu za kodi ni shilingi ngapi?
+tax_currency_point_value|t|O|business|currency point inayotajwa kwenye faini za TRA ina thamani gani?
+tax_currency_point_value|t|R|formal|Kwenye sheria za kodi, sarafu moja inawakilisha pesa kiasi gani?
+tax_currency_point_value|t|O|rural|Faini inasema sarafu 5, hiyo ni pesa ngapi?
+tax_currency_point_value|t|R|fragment|sarafu ya TRA ni shilingi ngapi
+tax_currency_point_value|v|R|everyday|sarafu 10 za adhabu ya TRA ni shilingi ngapi kwa jumla?
+tax_currency_point_value|v|O|business|currency point moja kwenye adhabu za kodi inalingana na shilingi ngapi?
+tax_no_records_penalty|t|P|everyday|Nisipotunza vitabu vya hesabu za biashara TRA wananifanya nini?
+tax_no_records_penalty|t|R|business|adhabu ya kutotunza kumbukumbu kwa kampuni ni shilingi ngapi kwa mwezi?
+tax_no_records_penalty|t|P|formal|Mfanyabiashara asiyehifadhi nyaraka za kodi anapewa adhabu ipi?
+tax_no_records_penalty|t|P|rural|Sina daftari la mauzo, nitatozwa faini ya kodi?
+tax_no_records_penalty|t|P|fragment|faini ya kutokuwa na kumbukumbu TRA
+tax_no_records_penalty|v|P|everyday|mtu binafsi asiyetunza risiti na rekodi analipa adhabu kiasi gani kwa mwezi?
+tax_no_records_penalty|v|R|business|sarafu ngapi kwa kampuni isiyo na kumbukumbu za biashara?
+tax_false_statement_penalty|t|P|everyday|Nikidanganya TRA kwenye ritani nitaadhibiwa vipi?
+tax_false_statement_penalty|t|R|business|adhabu ya kutoa taarifa ya uongo kwa afisa wa TRA ni asilimia ngapi ya kodi?
+tax_false_statement_penalty|t|P|formal|Mlipakodi anayetoa taarifa ya kupotosha kwa Mamlaka ya Mapato hupewa adhabu gani?
+tax_false_statement_penalty|t|P|rural|Nikiandika mauzo madogo kuliko halisi, TRA wakigundua watanifanya nini?
+tax_false_statement_penalty|t|P|fragment|adhabu ya taarifa za uongo kwenye ritani
+tax_false_statement_penalty|v|P|everyday|ukidanganya kwa makusudi adhabu inaongezeka zaidi?
+tax_false_statement_penalty|v|R|business|kodi iliyopungua kwa sababu ya taarifa za uongo inaadhibiwa kwa asilimia ngapi?
+tax_aiding_penalty|t|P|everyday|Mshauri wa kodi akinisaidia kukwepa kodi, yeye anaadhibiwa?
+tax_aiding_penalty|t|R|business|adhabu kwa mtu anayemshawishi mwingine kutenda kosa la kodi ni asilimia ngapi?
+tax_aiding_penalty|t|P|formal|Mtu anayemsaidia mlipakodi kutenda kosa la kodi anakabiliwa na adhabu gani?
+tax_aiding_penalty|t|P|rural|Nilimshauri rafiki asilipe kodi, mimi pia nina kosa?
+tax_aiding_penalty|t|P|fragment|adhabu ya kumsaidia mtu kukwepa kodi
+tax_aiding_penalty|v|P|everyday|accountant anayeandaa ritani ya uongo anapata adhabu gani?
+tax_aiding_penalty|v|R|business|kumshauri mtu kukwepa kodi kuna adhabu ya asilimia ngapi?
+tax_provisional_underestimate_interest|t|P|everyday|Nikilipa kodi kwa awamu na makadirio yangu yakawa madogo, kuna riba?
+tax_provisional_underestimate_interest|t|R|business|makadirio ya kodi yakiwa chini ya asilimia ngapi ya kodi sahihi riba inatozwa?
+tax_provisional_underestimate_interest|t|P|formal|Riba ya makadirio pungufu ya kodi ya mapato inahesabiwa kwa msingi gani?
+tax_provisional_underestimate_interest|t|P|rural|Nililipa kodi ya awamu ndogo kuliko ilivyotakiwa, nitaongezewa nini?
+tax_provisional_underestimate_interest|t|P|fragment|riba ya provisional tax underestimate
+tax_provisional_underestimate_interest|v|P|everyday|makadirio yangu ya kodi ya mwaka yalikuwa pungufu, TRA watatoza riba kuanzia lini?
+tax_provisional_underestimate_interest|v|R|business|kiwango cha riba kwa makadirio madogo ya awamu za kodi ni kipi?
+tax_interest_penalty_remission|t|O|everyday|Naweza kuomba TRA wanisamehe riba na adhabu?
+tax_interest_penalty_remission|t|W|business|nani ana mamlaka ya kusamehe adhabu ya kodi?
+tax_interest_penalty_remission|t|O|formal|Ni nani anayeweza kusamehe riba au adhabu ya kodi, na kwa sharti gani?
+tax_interest_penalty_remission|t|H|rural|Nimepata adhabu ya TRA siwezi kulipa, naomba msamaha kwa nani?
+tax_interest_penalty_remission|t|O|fragment|msamaha wa adhabu TRA
+tax_interest_penalty_remission|v|O|everyday|Kamishna Mkuu anaweza kufuta riba ya kodi ikiwa kuna sababu ya msingi?
+tax_interest_penalty_remission|v|H|business|nikipewa adhabu ya kodi naombaje isamehewe?
+tax_interest_penalty_assessment_notice|t|O|everyday|TRA wakinitoza adhabu, wananipa taarifa gani?
+tax_interest_penalty_assessment_notice|t|H|business|nimepokea notisi ya riba na adhabu, naipingaje?
+tax_interest_penalty_assessment_notice|t|O|formal|Notisi ya riba au adhabu kutoka TRA inapaswa kuonyesha mambo yapi?
+tax_interest_penalty_assessment_notice|t|O|rural|Nimepewa karatasi ya adhabu ya kodi, inatakiwa kuwa na nini ndani?
+tax_interest_penalty_assessment_notice|t|H|fragment|kupinga adhabu ya TRA
+tax_interest_penalty_assessment_notice|v|O|everyday|adhabu ikilipwa, hatari ya kosa la jinai inaisha?
+tax_interest_penalty_assessment_notice|v|H|business|notisi ya adhabu ya TRA inaonyesha wapi na lini nitapinga?
+tax_late_payment_offence|t|P|everyday|Kuchelewa kulipa kodi ni kosa la jinai?
+tax_late_payment_offence|t|R|business|faini ya kodi kubwa isiyolipwa kwa wakati ni shilingi ngapi?
+tax_late_payment_offence|t|P|formal|Mlipakodi asiyelipa kodi kwa wakati anaweza kuhukumiwa kifungo cha muda gani?
+tax_late_payment_offence|t|P|rural|Nikichelewa kulipa kodi kubwa naweza kufungwa?
+tax_late_payment_offence|t|P|fragment|kifungo cha kutolipa kodi
+tax_late_payment_offence|v|P|everyday|kodi ikizidi shilingi milioni moja nikichelewa, adhabu yake ni nini?
+tax_late_payment_offence|v|R|business|faini ya kosa la kutolipa kodi kwa wakati ni kati ya shilingi ngapi na ngapi?
+tax_refund_timing_interest|t|D|everyday|Nimelipa kodi zaidi, nitarudishiwa baada ya muda gani?
+tax_refund_timing_interest|t|D|business|TRA wanatakiwa kuamua ombi la marejesho ndani ya siku ngapi?
+tax_refund_timing_interest|t|H|formal|Mlipakodi aliyelipa kodi kupita kiasi anaombaje marejesho?
+tax_refund_timing_interest|t|D|rural|Nikiomba kurudishiwa pesa ya kodi niliyozidisha, ni lini nitapata?
+tax_refund_timing_interest|t|P|fragment|TRA wakichelewa kurudisha pesa, riba
+tax_refund_timing_interest|v|D|everyday|marejesho ya kodi yanaombwa ndani ya miaka mingapi tangu nilipolipa?
+tax_refund_timing_interest|v|P|business|marejesho yakichelewa TRA inanilipa riba kuanzia tarehe gani?
+tax_interest_current_percentage|t|R|everyday|Riba ya TRA kwa sasa ni asilimia ngapi?
+tax_interest_current_percentage|t|O|business|kiwango cha kisheria cha riba ya kodi kinapatikana wapi?
+tax_interest_current_percentage|t|R|formal|Kiwango cha riba ya kodi isiyolipwa kinahesabiwa kwa msingi gani?
+tax_interest_current_percentage|t|O|rural|Naambiwa riba ya TRA hubadilika, naipata wapi asilimia ya sasa?
+tax_interest_current_percentage|t|R|fragment|asilimia ya riba ya kodi sasa
+tax_interest_current_percentage|v|O|everyday|Benki Kuu inatangaza kiwango gani kinachotumika kwa riba ya TRA?
+tax_interest_current_percentage|v|R|business|riba ya kodi inakokotolewa kwa kuzidisha kila mwezi, asilimia yake ni ipi?
+tax_penalties_apply_to_which_taxes|t|O|everyday|Adhabu na riba za TRA zinahusu kodi zipi?
+tax_penalties_apply_to_which_taxes|t|O|business|riba na adhabu zinatumika kwa SDL pia au PAYE na VAT tu?
+tax_penalties_apply_to_which_taxes|t|O|formal|Sheria ya Usimamizi wa Kodi inatumika kwa kodi gani?
+tax_penalties_apply_to_which_taxes|t|O|rural|Kodi ya zuio nayo ina adhabu na riba za TRA?
+tax_penalties_apply_to_which_taxes|t|O|fragment|adhabu za TRA zinahusu VAT?
+tax_penalties_apply_to_which_taxes|v|O|everyday|kodi ya mapato ikichelewa inakuwa na adhabu kama VAT?
+tax_penalties_apply_to_which_taxes|v|O|business|makosa ya kodi yanahusu kodi zote za TRA au baadhi tu?
+sdl_late_payment_consequence|t|P|everyday|Nikichelewa kulipa SDL kuna adhabu gani?
+sdl_late_payment_consequence|t|R|business|faini ya kuchelewa ritani ya SDL ni shilingi ngapi kwa kampuni?
+sdl_late_payment_consequence|t|P|formal|Mwajiri anayechelewa kuwasilisha ritani ya SDL anakabiliwa na hatua zipi?
+sdl_late_payment_consequence|t|P|rural|Nilichelewa kulipa kodi ya ujuzi ya wafanyakazi, nitatozwa nini?
+sdl_late_payment_consequence|t|P|fragment|adhabu ya SDL kuchelewa
+sdl_late_payment_consequence|v|P|everyday|SDL ya mwezi uliopita sijalipa, riba na faini zinahesabiwaje?
+sdl_late_payment_consequence|v|R|business|adhabu ya SDL kwa mtu binafsi ni shilingi ngapi kwa mwezi?
+vat_late_payment_consequence|t|P|everyday|Nikichelewa kulipa VAT natozwa nini?
+vat_late_payment_consequence|t|R|business|faini ya VAT return iliyochelewa ni shilingi ngapi?
+vat_late_payment_consequence|t|P|formal|Mtu aliyesajiliwa VAT anayechelewa kuwasilisha ritani anakabiliwa na adhabu gani?
+vat_late_payment_consequence|t|P|rural|Nimesahau kupeleka VAT ya mwezi, kuna adhabu?
+vat_late_payment_consequence|t|P|fragment|riba ya VAT iliyochelewa
+vat_late_payment_consequence|v|P|everyday|ritani ya VAT ikichelewa, adhabu ni kwa kila mwezi?
+vat_late_payment_consequence|v|R|business|adhabu ya VAT kwa kampuni isiyowasilisha kwa wakati ni asilimia ngapi au shilingi ngapi?
+vat_return_due_and_payment|t|D|everyday|VAT return inapelekwa tarehe ngapi kila mwezi?
+vat_return_due_and_payment|t|D|business|nikiwa sina VAT ya kulipa mwezi huu bado nawasilisha ritani?
+vat_return_due_and_payment|t|D|formal|Mtu aliyesajiliwa VAT anatakiwa kuwasilisha ritani ya VAT lini?
+vat_return_due_and_payment|t|D|rural|Siku ya mwisho ya VAT ikiangukia wikendi, nawasilisha lini?
+vat_return_due_and_payment|t|D|fragment|mwisho wa kuwasilisha VAT
+vat_return_due_and_payment|v|D|everyday|VAT ya mwezi wa Juni inawasilishwa kufikia lini?
+vat_return_due_and_payment|v|H|business|siku ya mwisho ya VAT ikiwa ni likizo, ritani inawasilishwa lini?
+vat_amend_return|t|H|everyday|Nimekosea VAT return, nairekebishaje?
+vat_amend_return|t|D|business|naweza kurekebisha ritani ya VAT ya miaka mingapi iliyopita?
+vat_amend_return|t|H|formal|Mlipakodi anaombaje kurekebisha ritani ya VAT iliyokosewa?
+vat_amend_return|t|D|rural|Kamishna anajibu ombi la kurekebisha ritani ndani ya siku ngapi?
+vat_amend_return|t|H|fragment|kurekebisha VAT return
+vat_amend_return|v|D|everyday|ombi la kurekebisha ritani ya VAT linajibiwa kwa maandishi ndani ya muda gani?
+vat_amend_return|v|H|business|ritani ya VAT ya mwaka juzi ina kosa, bado naweza kuirekebisha?
+vat_decisions_you_may_ask_about|t|O|everyday|Maamuzi gani ya VAT naweza kuyapinga TRA?
+vat_decisions_you_may_ask_about|t|O|business|kukataliwa kwa marejesho ya VAT ni uamuzi unaopingika?
+vat_decisions_you_may_ask_about|t|O|formal|Ni maamuzi yapi ya kodi chini ya Sheria ya VAT yanayoweza kupingwa?
+vat_decisions_you_may_ask_about|t|O|rural|TRA wakikataa ombi langu la kuchelewa kuwasilisha VAT, naweza kupinga?
+vat_decisions_you_may_ask_about|t|O|fragment|maamuzi ya VAT yanayopingika
+vat_decisions_you_may_ask_about|v|O|everyday|adhabu ya VAT niliyotozwa ni uamuzi ninaoweza kuupinga?
+vat_decisions_you_may_ask_about|v|O|business|ombi la kuongezewa muda wa kulipa VAT likikataliwa naweza kulipinga?
+wht_agent_failure_to_withhold|t|P|everyday|Sikukata kodi ya zuio nilipomlipa msambazaji, nini kitatokea?
+wht_agent_failure_to_withhold|t|W|business|nikishindwa kuzuia withholding tax, nani analipa TRA?
+wht_agent_failure_to_withhold|t|P|formal|Wakala wa kodi ya zuio asiyezuia kodi anawajibika vipi?
+wht_agent_failure_to_withhold|t|P|rural|Nililipa fundi bila kumkata kodi ya zuio, TRA wakidai nani analipa?
+wht_agent_failure_to_withhold|t|O|fragment|nimeshindwa kuzuia kodi ya zuio
+wht_agent_failure_to_withhold|v|W|everyday|naweza kumdai aliyelipwa kodi ya zuio niliyoilipa TRA badala yake?
+wht_agent_failure_to_withhold|v|P|business|kama sikukata zuio, aliyelipwa naye ana wajibu wa kulipa?
+wht_agent_late_interest_not_recoverable|t|W|everyday|Nikichelewa kulipa kodi ya zuio, riba anailipa nani?
+wht_agent_late_interest_not_recoverable|t|W|business|naweza kumwambia supplier alipe riba ya zuio niliyochelewa?
+wht_agent_late_interest_not_recoverable|t|P|formal|Riba ya kuchelewa kulipa kodi ya zuio ni mzigo wa nani?
+wht_agent_late_interest_not_recoverable|t|W|rural|Nilichelewa kupeleka kodi ya zuio TRA, riba ya kuchelewa nampa nani?
+wht_agent_late_interest_not_recoverable|t|P|fragment|riba ya withholding tax iliyochelewa
+wht_agent_late_interest_not_recoverable|v|W|everyday|wakala akichelewa kulipa zuio anaweza kudai riba kutoka kwa aliyelipwa?
+wht_agent_late_interest_not_recoverable|v|P|business|riba ya kodi ya zuio ninayotozwa naweza kuikata kutoka kwa mpokeaji?
+wcf_late_contribution_interest|t|R|everyday|Nikichelewa kulipa michango ya WCF kuna riba ya asilimia ngapi?
+wcf_late_contribution_interest|t|P|business|WCF wanatoza riba gani kwa mwajiri anayechelewa kulipa?
+wcf_late_contribution_interest|t|P|formal|Mwajiri aliyechelewesha michango ya fidia kwa wafanyakazi anaongezewa riba gani?
+wcf_late_contribution_interest|t|R|rural|Nimechelewa kulipa fidia ya wafanyakazi, riba ni kiasi gani?
+wcf_late_contribution_interest|t|R|fragment|riba ya WCF
+wcf_late_contribution_interest|v|R|everyday|riba ya kuchelewa kulipa WCF haizidi asilimia ngapi?
+wcf_late_contribution_interest|v|P|business|michango ya WCF ikicheleweshwa kuna riba kwa kiasi kilichocheleweshwa?
+wcf_assessment_non_payment_offence|t|P|everyday|Nisipolipa tathmini ya michango ya WCF nafanya kosa?
+wcf_assessment_non_payment_offence|t|D|business|tathmini ya WCF inapaswa kulipwa ndani ya siku ngapi za kazi?
+wcf_assessment_non_payment_offence|t|P|formal|Mwajiri akikataa kulipa tathmini ya Mfuko wa Fidia anahukumiwa vipi?
+wcf_assessment_non_payment_offence|t|P|rural|WCF wamenipa notisi ya malipo, nisipolipa nitafanywa nini?
+wcf_assessment_non_payment_offence|t|R|fragment|faini ya kutolipa tathmini WCF
+wcf_assessment_non_payment_offence|v|D|everyday|baada ya notisi ya tathmini ya WCF nina muda gani kulipa?
+wcf_assessment_non_payment_offence|v|P|business|kosa la kutolipa tathmini ya WCF lina faini ya hadi shilingi ngapi?

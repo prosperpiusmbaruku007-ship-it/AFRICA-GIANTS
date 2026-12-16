@@ -1,0 +1,970 @@
+{
+ "deduction_wholly_and_exclusively": [
+  {
+   "q": "Gharama gani za biashara naweza kuzipunguza kwenye mapato kabla ya kodi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "matumizi ya familia yangu yakilipwa na duka yanakatwa kwenye kodi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni gharama zipi zinazokubalika kupunguzwa kwenye mapato ya biashara kwa madhumuni ya kodi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nikinunua mbolea ya shamba langu la biashara, gharama hiyo nakata kwenye kodi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "gharama zinazokatwa kodi ya biashara",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "gharama za matumizi binafsi zinaruhusiwa kama makato ya biashara?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "kodi ya mapato inakokotolewa baada ya kutoa gharama za kuzalisha mapato tu?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "deduction_not_allowed_list": [
+  {
+   "q": "Faini nilizolipa serikali zinakatwa kwenye kodi ya biashara?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "rushwa niliyotoa kupata zabuni naweza kuitumia kama gharama ya biashara?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni gharama zipi haziruhusiwi kukatwa hata kama zililipwa na biashara?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Adhabu ya TRA niliyolipa naiweka kwenye gharama za duka?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "gharama zisizokatwa kodi",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kodi ya mapato niliyolipa ni gharama inayokatwa?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "faini ya kuvunja sheria ya trafiki ya gari la biashara ni makato?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "deduction_fiscal_receipt_required": [
+  {
+   "q": "Ili nikate gharama kwenye kodi ni lazima nipate risiti ya EFD?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "gharama ya bidhaa niliyonunua bila risiti ya fiscal inakubalika TRA?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni ushahidi gani unaohitajika kuthibitisha gharama inayotakiwa kukatwa kwenye mapato?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nilinunua kwa mkulima asiyetoa risiti ya mashine, gharama yangu inakubaliwa?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "risiti ya EFD kwa makato",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "muuzaji asiyesajiliwa VAT akinipa risiti ya mkono, bado nakata gharama?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "VFD ni sawa na EFD kwa kuthibitisha gharama ninazokata?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "deduction_interest_when_allowed": [
+  {
+   "q": "Riba ya mkopo wa benki ninaweza kuikata kwenye kodi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mkopo niliochukua kununua bidhaa za duka, riba yake inakatwa?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Riba ya mkopo inaruhusiwa kama gharama ya biashara katika mazingira yapi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nilichukua mkopo kujenga nyumba yangu binafsi, riba inakatwa kwenye biashara?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "riba ya mkopo makato ya kodi",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mkopo wa matumizi ya nyumbani una riba inayokatwa kwenye mapato ya biashara?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "mali niliyonunua kwa mkopo kwa ajili ya biashara tu, riba yake inaruhusiwa?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "deduction_repairs_vs_improvements": [
+  {
+   "q": "Nikikarabati mashine ya biashara gharama yake nakata mara moja?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kuboresha jengo la biashara kunakatwa kama ukarabati wa kawaida?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Gharama za ukarabati wa mali ya biashara zinatofautiana vipi na za kuboresha mali kwa madhumuni ya kodi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimerekebisha pikipiki ya biashara, gharama inakatwa mwaka huu?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "ukarabati dhidi ya kuboresha mali",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "gharama ya kuboresha gari la biashara inakatwa mwaka ule ule?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "gharama za kutengeneza mashine ya biashara zinatambuliwa kwenye mwaka gani wa kodi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "deduction_trading_stock": [
+  {
+   "q": "Makato ya bidhaa za kuuza kwenye kodi yanahesabiwaje?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "thamani ya hisa mwishoni mwa mwaka inahesabiwaje kwa TRA?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Gharama ya bidhaa za biashara (trading stock) inakokotolewaje kwa mwaka wa kodi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nina duka la nafaka, bidhaa zilizobaki dukani zinaathiri kodi vipi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "trading stock kodi",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "makato ya bidhaa za kuuza yanapatikana kwa kutoa kitu gani kutoka kwa ununuzi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "bidhaa zilizoharibika zinaathiri thamani ya hisa ya mwisho?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "depreciation_classes_rates": [
+  {
+   "q": "Kompyuta ya biashara inashuka thamani kwa kiwango gani kila mwaka?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "magari ya biashara yamo kundi gani la kushuka thamani na kwa asilimia ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Vifaa vya biashara vinapangwa kwenye madaraja gani kwa ajili ya kukata gharama zake kila mwaka?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Trekta ya shamba langu inashuka thamani kwa kiwango gani kwa mwaka?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "viwango vya depreciation TRA",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "lori la mizigo linashuka thamani kwa asilimia ngapi kwa mwaka?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "mabasi madogo yana kundi gani la kushuka thamani?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "depreciation_buildings_intangibles": [
+  {
+   "q": "Jengo la duka linashuka thamani kwa kiwango gani kwa mwaka?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "majengo ya kilimo na ufugaji yanashuka thamani kwa asilimia ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mali zisizoonekana zinashuka thamani kwa kanuni gani kwa madhumuni ya kodi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Banda la kuku la kudumu linashuka thamani kwa kiwango gani?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "depreciation ya jengo",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "jengo la ofisi la kudumu linashuka thamani kwa asilimia ngapi kila mwaka?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "programu ya kompyuta niliyonunua inashuka thamani kwa njia gani?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "depreciation_efd_and_exploration_100_percent": [
+  {
+   "q": "Nimenunua mashine ya EFD, gharama yake nakata yote mwaka huu?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "EFD ya asiyesajiliwa VAT inashuka thamani kwa asilimia ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mashine ya risiti ya kielektroniki iko katika kundi gani la kushuka thamani?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nilinunua mashine ya risiti ya duka langu, naweza kukata gharama yote?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "makato ya EFD kodi ya mapato",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "gharama za utafutaji wa madini zinakatwa mara moja?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "mfanyabiashara aliyesajiliwa VAT anakata gharama ya EFD kwa njia hiyo hiyo?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "depreciation_initial_allowance_50_percent": [
+  {
+   "q": "Mashine ya kiwanda ninayonunua inapata makato ya awali kiasi gani?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "hoteli ya watalii ikinunua mashine inapata posho ya awali?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Posho ya awali ya mashine inayotumika kiwandani ni asilimia ngapi ya gharama?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Nafuga samaki, mashine ya kufugia inapata posho ya awali?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "initial allowance ya mashine",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "posho ya awali inatolewa kwa mwaka wa kwanza kwa asilimia ngapi?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "mashine ya kutoa huduma kwa watalii hotelini inahusika na posho ya awali?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "depreciation_road_vehicle_cap": [
+  {
+   "q": "Gari binafsi la gharama kubwa nikilitumia kwenye biashara, makato yana kikomo?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "gari la kawaida la kutembelea likinunuliwa kwa bei kubwa, ni sehemu gani isiyotambuliwa kwenye makato?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Kuna kikomo cha gharama ya gari la barabarani kinachotambuliwa kwa kushuka thamani?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nilinunua gari la thamani kubwa, gharama yote naikata kwenye kodi?",
+   "reg": "rural",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "kikomo cha makato ya gari",
+   "reg": "fragment",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "ziada ya thamani ya gari kubwa kuliko kikomo inakatwa?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "gari la kifahari la mkurugenzi lina kikomo cha kodi kwenye gharama?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "deduction_charitable_gifts_limit": [
+  {
+   "q": "Michango ya hisani ninayotoa naweza kuikata kwenye kodi?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "kikomo cha makato ya misaada ya jamii kwa biashara ni asilimia ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Michango kwa taasisi ya hisani inakatwa kwenye mapato ya biashara kwa kiwango gani?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimechangia ujenzi wa zahanati, naweza kupunguza kodi ya biashara?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "makato ya misaada kodi",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "nikitoa pesa kwa mradi wa kijamii wa kijiji, kodi yangu inapungua hadi kiasi gani?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "mchango wa hisani unakatwa kabla au baada ya makato mengine ya biashara?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "loss_relief_floor_exceptions": [
+  {
+   "q": "Kampuni ya benki yenye hasara inabeba hasara kwa kanuni ile ile?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "sharti la kupunguza hasara hadi asilimia ya mapato linatumika kwa kila kampuni?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni kampuni zipi zisizohusika na sharti la kikomo cha kubeba hasara?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Kampuni yangu ya kilimo imepata hasara miaka mingi, kuna ruhusa maalum?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "msamaha wa sharti la hasara kubebwa",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kuna kampuni zinazoruhusiwa kubeba hasara bila kikomo cha asilimia?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "kampuni mpya ya uchimbaji ikipata hasara inabeba vipi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "retirement_contribution_deduction_individual": [
+  {
+   "q": "Michango ninayolipa kwa mfuko wa kustaafu napunguza kwenye kodi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mwajiri akilipa mchango wangu wa pensheni unapunguzwa kwenye mapato yangu?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni michango ipi ya pensheni ya mtu mwenyewe inayopunguza kodi yake ya mapato?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nachangia mfuko wa pensheni mwenyewe, kodi yangu itapungua?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "makato ya mchango wa pensheni binafsi",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mchango wa kustaafu unaweza kupunguza mapato yangu ya ajira?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "kuna kiwango cha juu cha michango ya kustaafu inayokatwa kwa mtu binafsi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "exempt_scholarship_gift_maintenance": [
+  {
+   "q": "Ufadhili wa masomo nilioupata unatozwa kodi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "zawadi ninazopokea kutoka kwa ndugu zinatozwa kodi ya mapato?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mapato gani hayatozwi kodi ya mapato kwa mtu binafsi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mtoto wangu amepewa ruzuku ya kusomea, inatozwa kodi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "posho ya matunzo ya mtoto kodi",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "pesa ya matunzo ya mtoto kwa amri ya mahakama inatozwa kodi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "ruzuku ya ada ya masomo ya muda wote ni msamaha wa kodi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "exempt_primary_cooperative": [
+  {
+   "q": "Chama chetu cha ushirika kinalipa kodi ya mapato?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "AMCOS yetu inahusika na msamaha wa kodi ya mapato?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Chama cha ushirika kinapata msamaha wa kodi ya mapato kikifanya kazi gani tu?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Chama cha wakulima wa kijiji chetu kimesajiliwa ushirika, kinatozwa kodi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "ushirika msamaha wa kodi",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "chama cha ushirika cha kilimo na uvuvi kinasamehewa kodi ya mapato?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "ushirika wa akiba na mikopo unapata msamaha huo huo?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "exempt_government_bond_interest": [
+  {
+   "q": "Faida ninayopata kwenye bondi za serikali inakatwa kodi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "bondi za treasury za muda mrefu zilizo DSE zinasamehewa kodi ya faida?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Faida ya bondi za serikali haitozwi kodi chini ya vigezo gani?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimenunua bondi ya serikali ya miaka mitano, faida yake nitakatwa kodi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "bond za serikali kodi ya riba",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "bondi zilizotolewa zamani zina msamaha huo huo wa kodi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "ni lazima hati fungani iorodheshwe Soko la Hisa ili riba isamehewe?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "paye_benefits_not_taxed": [
+  {
+   "q": "Chakula cha kantini ya mwajiri kinahesabiwa kwenye mshahara wa PAYE?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "bima ya matibabu ya mfanyakazi inatozwa PAYE?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni faida zipi za mfanyakazi ambazo hazihesabiwi kwenye mapato ya ajira?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri wangu ananilipia hospitali, hiyo inaongeza kodi yangu ya mshahara?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "faida zisizotozwa PAYE",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "matibabu ya mke na watoto wa mfanyakazi yanatozwa kodi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "chakula cha mchana cha kampuni kwa kila mtu kinaongeza kodi ya mshahara?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "paye_government_employee_allowances": [
+  {
+   "q": "Posho za mfanyakazi wa serikali zinatozwa PAYE?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "posho ya nyumba ya mtumishi wa umma inahesabiwa kwenye mshahara wa kodi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Posho zipi za watumishi wa serikali zinahusika na kodi ya mshahara?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mimi ni mwalimu wa serikali, posho ya mazingira magumu inakatwa kodi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "posho za watumishi wa umma PAYE",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "honoraria ya mfanyakazi wa serikali inapata msamaha wa PAYE?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "taasisi ya umma inayotegemea bajeti ya serikali inalipa posho bila PAYE?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "paye_car_benefit_value": [
+  {
+   "q": "Mwajiri amenipa gari la kutumia, kodi yangu inaongezeka kiasi gani?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "thamani ya faida ya gari la kampuni kwa PAYE inahesabiwaje?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Faida ya gari alilopewa mfanyakazi na mwajiri hutozwa kodi kwa thamani gani kwa mwaka?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Nimepewa gari dogo la kampuni, linaongeza kodi ya mshahara wangu?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "faida ya gari PAYE",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "gari lenye ujazo mkubwa wa injini lina thamani kubwa zaidi ya faida?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "gari la zaidi ya miaka mitano linahesabiwa tofauti kwenye PAYE?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "paye_housing_benefit_value": [
+  {
+   "q": "Mwajiri ananipa nyumba ya kukaa, faida hiyo inahesabiwaje kwenye kodi?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "faida ya nyumba ya kampuni kwa PAYE ni kiasi gani?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Faida ya makazi aliyopewa mfanyakazi huhesabiwa kwa kigezo gani kwa madhumuni ya PAYE?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Kampuni inanipa nyumba bure, kodi yangu itaongezeka kwa kiasi gani?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "housing benefit PAYE",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "faida ya nyumba ni ndogo kati ya kodi ya soko na asilimia ya mapato?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "nikipanga nyumba kwa gharama ya kampuni naiingiza kwenye mapato yangu?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "paye_employer_loan_benefit": [
+  {
+   "q": "Mkopo ninaopewa na mwajiri una kodi ya faida?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mkopo wa mwajiri wa chini ya mwaka mmoja unatozwa PAYE?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Mkopo wa mwajiri kwa mfanyakazi unakuwa na faida inayotozwa kodi katika hali gani?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri amenikopesha pesa kidogo kwa muda mfupi, kuna kodi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mkopo wa mwajiri PAYE",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mikopo ya mwajiri ikipita kikomo fulani kwa mwaka mmoja kuna kodi?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "riba ndogo ya mkopo wa mwajiri inahesabiwa kama faida ya ajira?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ]
+}

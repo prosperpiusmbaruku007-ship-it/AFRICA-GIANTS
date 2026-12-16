@@ -1,0 +1,970 @@
+{
+ "wcf_temporary_disablement_pay": [
+  {
+   "q": "Nikiumia kazini na nikashindwa kufanya kazi kwa muda, nalipwa kiasi gani kwa mwezi?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "fidia ya ulemavu wa muda ya WCF ni asilimia ngapi ya mshahara wangu?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa kipindi anapata fidia ya kiwango gani?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Nimeumia shambani kazini, naweza kulipwa pesa ngapi nikiwa nyumbani?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "fidia ya ulemavu wa muda WCF",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "kiwango cha chini na cha juu cha malipo ya ulemavu wa muda ni kipi?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "mshahara wangu ni mkubwa sana, malipo ya ulemavu wa muda yana kikomo?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "wcf_temporary_disablement_duration": [
+  {
+   "q": "Nimeumia kazini na kukaa nyumbani siku tatu, nitalipwa fidia?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "malipo ya ulemavu wa muda yanalipwa kwa muda wa juu wa miezi mingapi?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Ulemavu wa muda ukizidi kipindi fulani unahesabiwaje na Mkurugenzi Mkuu?",
+   "reg": "formal",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Nimeumwa kutokana na ajali ya kazi na nimepumzika siku mbili, kuna malipo?",
+   "reg": "rural",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "ulemavu wa muda unalipwa hadi lini",
+   "reg": "fragment",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "ajali kazini nilipumzika siku chache tu, WCF italipa fidia ya ulemavu?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "malipo ya ulemavu wa muda yanafanywa kila mwezi au kwa vipindi gani?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "wcf_employer_pays_first_month": [
+  {
+   "q": "Mfanyakazi akiumia kazini, nani analipa fidia ya mwezi wa kwanza?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "WCF inamrejeshea mwajiri alicholipa mfanyakazi aliyeumia?",
+   "reg": "business",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri asiyelipa fidia ya mwezi wa kwanza ya ulemavu wa muda anakabiliwa na nini?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Kijana wangu ameumia kazini, mimi mwajiri ndiye nalipa mwezi wa kwanza?",
+   "reg": "rural",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "nani analipa mwezi wa kwanza ajali kazini",
+   "reg": "fragment",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "baada ya mwezi wa kwanza malipo ya ulemavu wa muda yanatoka kwa nani?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "mwajiri akikataa kulipa fidia ya mwezi wa kwanza ni kosa?",
+   "reg": "business",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "wcf_permanent_disablement_pension": [
+  {
+   "q": "Nikipata ulemavu wa kudumu kazini nalipwa pensheni ya kiasi gani?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "ulemavu wa kudumu wa kiwango kidogo unalipwa mkupuo au pensheni ya kila mwezi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Pensheni ya ulemavu wa kudumu wa asilimia mia moja hukokotolewaje?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Nimepoteza kiungo kazini, nitapewa pesa kila mwezi au mara moja?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "pensheni ya ulemavu wa kudumu",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "kuna kiwango cha juu cha pensheni ya ulemavu wa kudumu kwa mwezi?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "ulemavu wangu ni wa nusu tu, pensheni inapunguzwa kulingana na kiwango?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "wcf_constant_attendant_care_grant": [
+  {
+   "q": "Nikilemaa kazini na nahitaji mtu wa kunisaidia kila wakati, WCF inasaidia?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nani anaamua kutoa posho ya msaidizi wa mgonjwa wa ajali ya kazi?",
+   "reg": "business",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Mfanyakazi mlemavu asiyeweza kujihudumia kutokana na ajali ya kazi anaweza kupata posho gani?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mume wangu amelemaa kazini anahitaji mtu wa kumhudumia, kuna msaada?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "posho ya mhudumu WCF",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "ulemavu wa kazini ukinifanya nitegemee msaidizi, nalipwa gharama za huduma hiyo?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "ombi la posho ya mhudumu wa kudumu linaamuliwa na ofisa gani wa WCF?",
+   "reg": "business",
+   "ask": "W",
+   "split": "valid"
+  }
+ ],
+ "wcf_death_benefit_spouse": [
+  {
+   "q": "Mume wangu amefia kazini, mimi mjane nalipwa nini?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "mke wa mfanyakazi aliyekufa kwa ajali kazini analipwa mkupuo kiasi gani?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mjane au mgane wa mfanyakazi aliyekufa kwa jeraha la kazini anapata malipo gani kutoka WCF?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mume wangu amekufa kwa ajali ya kazi, nitapewa pesa ngapi kama mke?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "malipo ya mjane WCF",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mkupuo wa mjane wa mfanyakazi aliyekufa kazini una kiwango cha chini na cha juu?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "mgane analipwa pia kama mke akifiwa na mfanyakazi aliyeumia kazini?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "wcf_death_benefit_children": [
+  {
+   "q": "Baba yetu amekufa kazini, sisi watoto tunalipwa nini?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "mtoto wa mfanyakazi aliyefia kazini anapata pensheni hadi umri gani?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Watoto wa mfanyakazi aliyekufa kwa ajali kazini hulipwa kwa kiwango gani?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mtoto wangu mlemavu wa miaka ishirini alimtegemea baba aliyekufa kazini, analipwa?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "pensheni ya watoto WCF",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kila mtoto wa marehemu aliyeumia kazini anapata pensheni ya kila mwezi?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "mtoto mwenye ulemavu asiyeweza kujipatia kipato naye anahesabiwa?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "wcf_death_benefit_other_dependants": [
+  {
+   "q": "Mfanyakazi alikufa kazini hana mke wala mtoto, wazazi wake wanalipwa?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kaka au dada aliyemtegemea marehemu analipwa pensheni kiasi gani?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Watu wengine wanaomtegemea marehemu wanastahili malipo gani asipoacha mke wala watoto?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mjukuu wangu alinitegemea kabisa, mwanangu amefia kazini, nadaiwa nini?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "pensheni ya wategemezi wengine WCF",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "babu na bibi waliomtegemea marehemu wanalipwa?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "pensheni ya wategemezi wasio mke wala mtoto ina kikomo cha asilimia ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "wcf_who_is_a_dependant": [
+  {
+   "q": "Nani anahesabiwa mtegemezi wa mfanyakazi aliyekufa kazini?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mtu aliyeishi na marehemu kama mke bila ndoa rasmi ni mtegemezi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni nani anayetambuliwa kisheria kuwa mtegemezi wa marehemu kwa madhumuni ya fidia ya WCF?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mimi sikuoana rasmi na marehemu lakini tuliishi pamoja, ninahesabiwa?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mtegemezi wa marehemu WCF",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mtegemezi wa kikamilifu na wa sehemu wanatofautishwa kwenye fidia?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "mke wa ndoa halali ni mtegemezi moja kwa moja?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "wcf_funeral_grant": [
+  {
+   "q": "Mfanyakazi akifia kazini, nani analipa gharama za mazishi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "WCF inalipa kiasi gani cha juu kwa mazishi ya mfanyakazi aliyekufa kwa ajali?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Msaada wa mazishi wa WCF unalipwa kwa msingi gani?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Kaka yangu amekufa kazini, tutapewa pesa za mazishi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "msaada wa mazishi WCF",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "gharama halisi za mazishi zikiwa ndogo kuliko kikomo, WCF inalipa ipi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "kiasi cha mazishi cha WCF kinabainishwa wapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "wcf_medical_aid_two_years": [
+  {
+   "q": "Nimeumia kazini, WCF inagharamia matibabu kwa muda gani?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "matibabu ya ajali ya kazini yanalipwa hadi miaka mingapi?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Gharama za matibabu ya ugonjwa utokanao na kazi hulipwa kwa kipindi gani?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mkono wangu ulijeruhiwa kazini, hospitali nitalipiwa mpaka lini?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "matibabu ya ajali kazini WCF",
+   "reg": "fragment",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "nikiendelea kutibiwa kwa muda mrefu WCF inanichukulia kuwa mlemavu wa kudumu?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "WCF inalipa matibabu ya jeraha la kazi kwa kipindi gani tangu tarehe ya ajali?",
+   "reg": "business",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "wcf_serious_misconduct_exception": [
+  {
+   "q": "Nikiumia kazini kwa uzembe wangu mkubwa nalipwa fidia?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "ajali ikisababishwa na mfanyakazi mwenyewe kwa makusudi, fidia inatolewa?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Fidia ya WCF inatolewa lini kama mfanyakazi alichangia ajali kwa utovu wa nidhamu?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nilikunywa pombe kazini nikaumia, bado nalipwa?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "ajali kwa uzembe wa mfanyakazi fidia",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mfanyakazi akifa kwa ajali ya makusudi yake, mtegemezi analipwa?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "nimepata ulemavu mkubwa kabisa kwa kosa langu mwenyewe, bado nalipwa?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "wcf_earnings_basis": [
+  {
+   "q": "Mshahara wa kukokotoa fidia ya WCF unahesabiwaje?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "overtime ya kawaida inaingia kwenye mshahara wa fidia?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mapato yanayotumika kukokotoa fidia ya WCF yanajumuisha vipengele vipi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri wangu ananipa chakula na makazi, vinahesabiwa kwenye fidia?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mshahara wa msingi wa fidia WCF",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "posho za mara kwa mara zinahesabiwa kwenye fidia ya ajali kazini?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "thamani ya nyumba aliyonipa mwajiri inaongezwa kwenye mshahara wa fidia?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "nssf_benefit_types": [
+  {
+   "q": "NSSF inalipa mafao gani?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mafao ya NSSF ni aina ngapi na yapi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Naomba orodha ya mafao yanayotolewa na NSSF kwa wanachama.",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nikichangia NSSF nitapata faida zipi baadaye?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mafao ya NSSF",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "NSSF ina fao la afya na la kukosa ajira pia?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "pensheni ya uzeeni na ya warithi zote zinatolewa na NSSF?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "nssf_retirement_special_lump_sum": [
+  {
+   "q": "Nimestaafu lakini sijatimiza michango ya kutosha, napata nini NSSF?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mkupuo maalum wa NSSF unalipwa kwa nani?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mwanachama anayestaafu lakini ana michango michache kuliko inavyotakiwa, NSSF inamlipa vipi?",
+   "reg": "formal",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Nina umri wa kustaafu lakini nimechangia kwa muda mfupi, nitalipwa pensheni?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mkupuo maalum wa kustaafu NSSF",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nikiwa na michango pungufu ya kustaafu nalipwa mkupuo badala ya pensheni ya kila mwezi?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "kiasi cha mkupuo maalum wa NSSF kinawekwa na nini?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "nssf_pension_formula_since_2022": [
+  {
+   "q": "Pensheni ya NSSF inakokotolewaje kwa anayestaafu sasa?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "fomula mpya ya pensheni ya NSSF kwa wanaostaafu sasa ni ipi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Pensheni ya kila mwaka ya NSSF inahesabiwa kwa wastani wa mapato ya muda gani?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Nikistaafu mwaka huu nitapata mkupuo wa awali wa NSSF?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "fomula ya pensheni NSSF",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "mkupuo wa awali wa NSSF ni sehemu ngapi ya pensheni?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "pensheni inatokana na michango mingapi mara wastani wa mapato?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "nssf_invalidity_pension": [
+  {
+   "q": "Nikipata ulemavu nikiwa bado kazini, NSSF inalipa pensheni?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "pensheni ya ulemavu ya NSSF inahitaji michango ya miezi mingapi?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Ni masharti yapi ya kustahili pensheni ya ulemavu ya NSSF?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimepoteza uwezo wa kufanya kazi kwa ugonjwa, naweza kupata pensheni ya ulemavu?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "pensheni ya ulemavu NSSF",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nimepoteza sehemu kubwa ya uwezo wangu wa kupata kipato, naweza kudai pensheni ya ulemavu?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "nimechangia miezi michache tu, bado naweza kupata pensheni ya ulemavu?",
+   "reg": "business",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "nssf_survivors_pension": [
+  {
+   "q": "Mwanachama wa NSSF akifariki, familia inalipwa nini?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "warithi wanaostahili pensheni ya NSSF ni nani?",
+   "reg": "business",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Pensheni ya warithi ya NSSF inalipwa chini ya masharti yapi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Baba amefariki alikuwa mwanachama wa NSSF, sisi watoto tunapata nini?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "warithi wa NSSF ni akina nani",
+   "reg": "fragment",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "mtoto anayesoma muda wote anahesabiwa mrithi wa NSSF?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "mfariki ni lazima awe na haki ya pensheni ya uzeeni au ya ulemavu ili warithi walipwe?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "nssf_survivors_pension_duration": [
+  {
+   "q": "Pensheni ya mjane wa NSSF inalipwa kwa muda gani?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "mjane akiolewa tena pensheni ya NSSF inaendelea?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Mjane au mgane wa mwanachama wa NSSF hulipwa pensheni kwa kipindi gani?",
+   "reg": "formal",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Mimi mjane nina umri mdogo na sina watoto, nalipwa pensheni hadi lini?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "pensheni ya mjane NSSF hadi lini",
+   "reg": "fragment",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "mjane mwenye watoto wadogo analipwa pensheni kwa muda gani?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "pensheni ya mgane ya maisha yote inalipwa kwa nani?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "nssf_funeral_grant": [
+  {
+   "q": "NSSF inalipa msaada wa mazishi ya mwanachama?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nani anapokea msaada wa mazishi wa NSSF?",
+   "reg": "business",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Msaada wa mazishi wa NSSF unalipwa kwa msingi gani?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimegharamia mazishi ya kaka yangu mwanachama wa NSSF, naweza kurudishiwa?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "msaada wa mazishi NSSF",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "marehemu ni lazima awe amechangia karibuni ili msaada wa mazishi ulipwe?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "kikomo cha msaada wa mazishi wa NSSF kinawekwa na nani?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "nssf_maternity_claim_and_instalments": [
+  {
+   "q": "Fao la uzazi la NSSF linalipwa kwa awamu ngapi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nikijifungua nina siku ngapi kupeleka dai la fao la uzazi NSSF?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Fao la uzazi la fedha la NSSF hutolewa kwa utaratibu gani?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nina mimba, NSSF wananilipa kabla ya kujifungua?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "dai la fao la uzazi NSSF",
+   "reg": "fragment",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "awamu ya pili ya fao la uzazi inalipwa baada ya kujifungua?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "fao la uzazi linahesabiwa kwa wastani wa mapato ya siku?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "nssf_unemployment_benefit": [
+  {
+   "q": "Nimepoteza kazi bila kujiuzulu, NSSF inalipa fao la kukosa ajira?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "fao la kukosa ajira linahitaji michango ya miezi mingapi?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Masharti ya kustahili fao la kukosa ajira la NSSF ni yapi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimejiuzulu mwenyewe, naweza kupata fao la kukosa ajira?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "fao la kukosa ajira NSSF",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mwanachama mzee kiasi anaweza kudai fao la kukosa ajira?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "mgeni asiye raia wa Tanzania anaweza kupata fao la kukosa ajira la NSSF?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ]
+}

@@ -29,10 +29,16 @@ REGISTERS = {"formal", "everyday", "business", "rural", "mtaani", "mix", "typo",
 AUTHORED_DIR = os.path.join(REPO, "docs", "qwen17_authored_questions")
 
 
+INCLUDE_V19 = AS.INCLUDE_V19      # CHIKE_V19_SOURCES, read once at import: build_v19.main sets it BEFORE build_dataset is imported
+
+
 def approved_statements():
     """{fact_key: statement text} for every statement whose approval is CURRENT (pinned text, not expired)."""
     out = {}
-    for b, items in {"01": AS.BATCH_01, "02": AS.BATCH_02, "03": AS.BATCH_03, "04": AS.BATCH_04, "05": AS.BATCH_05, "06": AS.BATCH_06, "07": AS.BATCH_07, "08": AS.BATCH_08, "09": AS.BATCH_09, "10": AS.BATCH_10, "11": AS.BATCH_11, "12": AS.BATCH_12}.items():
+    batches = {"01": AS.BATCH_01, "02": AS.BATCH_02, "03": AS.BATCH_03, "04": AS.BATCH_04, "05": AS.BATCH_05, "06": AS.BATCH_06, "07": AS.BATCH_07, "08": AS.BATCH_08, "09": AS.BATCH_09, "10": AS.BATCH_10, "11": AS.BATCH_11, "12": AS.BATCH_12}
+    if INCLUDE_V19:      # v19 (2026-12-16): the 119 founder-approved v19 statements are writer sources ONLY for the v19 build (build_v19 sets CHIKE_V19_SOURCES before importing build_dataset); every v17/v18 reader, the relabel script and their pinned outputs keep the v18 source set
+        batches["13"] = AS.BATCH_13
+    for b, items in batches.items():
         for k, it in items.items():
             text = AS.parts(it)[0]
             if AS.approval_state(b, k, text) == "APPROVED":

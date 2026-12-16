@@ -1,0 +1,91 @@
+company_registration_who_needs_what|t|O|everyday|Nataka kusajili kampuni BRELA, nahitaji nini mimi na wenzangu?
+company_registration_who_needs_what|t|O|business|kila mwanahisa anatakiwa kuwa na NIDA ili kampuni isajiliwe?
+company_registration_who_needs_what|t|O|formal|Ni nyaraka na vitambulisho gani vinahitajika wakati wa kusajili kampuni?
+company_registration_who_needs_what|t|O|rural|Tuko watatu tunataka kuanzisha kampuni, kila mmoja alete nini?
+company_registration_who_needs_what|t|O|fragment|mahitaji ya kusajili kampuni
+company_registration_who_needs_what|v|O|everyday|mkurugenzi mgeni anatumia kitambulisho gani kusajili kampuni?
+company_registration_who_needs_what|v|O|business|mwombaji wa usajili wa kampuni anahitaji namba gani ya utambulisho?
+company_registration_online_steps|t|H|everyday|Nasajili kampuni BRELA mtandaoni hatua kwa hatua vipi?
+company_registration_online_steps|t|H|business|nikiingia kwenye bos.brela.go.tz nachagua huduma gani kusajili kampuni?
+company_registration_online_steps|t|H|formal|Naomba maelezo ya hatua za kusajili kampuni kupitia mfumo wa mtandaoni wa BRELA.
+company_registration_online_steps|t|H|rural|Sijawahi kusajili kampuni, naanzia wapi kwenye simu yangu?
+company_registration_online_steps|t|H|fragment|kusajili kampuni online
+company_registration_online_steps|v|H|everyday|baada ya kuingia akaunti ya BRELA nachagua nini ili nianze usajili wa kampuni?
+company_registration_online_steps|v|H|business|usajili wa kampuni kwa mtandao unaisha vipi?
+company_minimum_directors_and_members|t|T|everyday|Kampuni inahitaji wakurugenzi wangapi angalau?
+company_minimum_directors_and_members|t|T|business|naweza kuanzisha kampuni peke yangu bila mshirika?
+company_minimum_directors_and_members|t|T|formal|Idadi ya chini ya wakurugenzi wa kampuni ya kawaida ni ngapi?
+company_minimum_directors_and_members|t|T|rural|Mimi na mke wangu tu, tunaweza kuwa wakurugenzi wawili wa kampuni?
+company_minimum_directors_and_members|t|T|fragment|wakurugenzi wa chini kampuni
+company_minimum_directors_and_members|v|T|everyday|kampuni ya mwanahisa mmoja ina mkurugenzi mmoja tu?
+company_minimum_directors_and_members|v|T|business|kampuni ya dhima ndogo inaweza kuanzishwa na mtu mmoja?
+company_registration_statement_contents|t|O|everyday|Nikisajili kampuni naambatisha taarifa gani za wakurugenzi?
+company_registration_statement_contents|t|O|business|fomu ya kuwataja wakurugenzi wa mwanzo na katibu ina maelezo gani?
+company_registration_statement_contents|t|O|formal|Pamoja na katiba ya kampuni, Msajili anapokea maelezo gani kuhusu wakurugenzi wa kwanza?
+company_registration_statement_contents|t|O|rural|Naambiwa nimtaje katibu wa kampuni, namba zipi zinahitajika?
+company_registration_statement_contents|t|O|fragment|katibu wa kwanza wa kampuni usajili
+company_registration_statement_contents|v|O|everyday|TIN ya kila mkurugenzi inatakiwa wakati wa kusajili kampuni?
+company_registration_statement_contents|v|O|business|anwani na barua pepe za wakurugenzi zinaingia kwenye taarifa ya usajili?
+company_private_company_meaning|t|O|everyday|Kampuni binafsi ni kampuni ya aina gani?
+company_private_company_meaning|t|T|business|kampuni binafsi inaruhusiwa kuwa na wanahisa wangapi?
+company_private_company_meaning|t|O|formal|Kampuni binafsi (private company) inatofautishwa vipi na kampuni ya umma?
+company_private_company_meaning|t|O|rural|Naambiwa kampuni yetu ni ya binafsi, hiyo inamaanisha nini?
+company_private_company_meaning|t|O|fragment|private company maana yake
+company_private_company_meaning|v|O|everyday|kampuni binafsi inaruhusu kuuza hisa kwa mtu yeyote?
+company_private_company_meaning|v|T|business|katiba ya kampuni binafsi inapunguza wanachama hadi idadi gani?
+business_name_who_can_register|t|W|everyday|Nani anaweza kusajili jina la biashara BRELA?
+business_name_who_can_register|t|T|business|kikundi cha watu wangapi kinaweza kusajili jina la biashara pamoja?
+business_name_who_can_register|t|W|formal|Mwombaji wa usajili wa jina la biashara anapaswa kutimiza masharti gani?
+business_name_who_can_register|t|W|rural|Nina miaka 17, naweza kusajili jina la duka langu?
+business_name_who_can_register|t|W|fragment|masharti ya kusajili jina la biashara
+business_name_who_can_register|v|W|everyday|mgeni anaweza kusajili jina la biashara bila kuwa Mtanzania?
+business_name_who_can_register|v|O|business|nahitaji simu iliyosajiliwa kwa jina langu kusajili jina la biashara?
+business_name_registration_steps|t|H|everyday|Nasajili jina la biashara mtandaoni kwa hatua gani?
+business_name_registration_steps|t|H|business|kuhifadhi jina la biashara BRELA kunafanyika vipi kupitia mfumo?
+business_name_registration_steps|t|H|formal|Utaratibu wa kusajili jina la biashara kupitia BRELA mtandaoni ni upi?
+business_name_registration_steps|t|H|rural|Nataka kuweka jina rasmi la duka langu, naanza vipi?
+business_name_registration_steps|t|H|fragment|usajili wa jina la biashara hatua
+business_name_registration_steps|v|H|everyday|baada ya kuingia akaunti ya BRELA nachagua huduma gani ya jina la biashara?
+business_name_registration_steps|v|H|business|jina la biashara likiisha kusajiliwa napata nini?
+trademark_registration_criteria_documents|t|O|everyday|Nembo ya biashara yangu inasajiliwa vipi BRELA?
+trademark_registration_criteria_documents|t|O|business|alama ya biashara ikifanana na ya mtu mwingine inakataliwa?
+trademark_registration_criteria_documents|t|O|formal|Ni vigezo gani vya alama ya biashara kusajiliwa BRELA?
+trademark_registration_criteria_documents|t|O|rural|Nimebuni nembo ya bidhaa zangu, naweza kuisajili?
+trademark_registration_criteria_documents|t|O|fragment|vigezo vya kusajili trademark
+trademark_registration_criteria_documents|v|O|everyday|nembo lazima iwe ya kipekee niliyoibuni mimi mwenyewe?
+trademark_registration_criteria_documents|v|O|business|nyaraka za kusajili alama ya huduma ni zipi?
+trademark_registration_steps|t|H|everyday|Nasajili alama ya biashara mtandaoni hatua gani?
+trademark_registration_steps|t|H|business|kutuma ombi la trademark kupitia akaunti ya BRELA kunafanyikaje?
+trademark_registration_steps|t|H|formal|Utaratibu wa kuwasilisha ombi la usajili wa alama ya biashara mtandaoni ni upi?
+trademark_registration_steps|t|H|rural|Nataka kusajili nembo ya kiwanda changu kidogo, nafanyaje?
+trademark_registration_steps|t|H|fragment|kusajili trademark online BRELA
+trademark_registration_steps|v|H|everyday|baada ya kuingia akaunti napata wapi huduma ya alama ya biashara?
+trademark_registration_steps|v|H|business|ombi la alama ya biashara linajazwa baada ya kuchagua daraja?
+trademark_foreigners_and_companies|t|W|everyday|Mgeni anaweza kuomba alama ya biashara BRELA moja kwa moja?
+trademark_foreigners_and_companies|t|W|business|kampuni ya kigeni inasajili nembo kupitia nani nchini?
+trademark_foreigners_and_companies|t|W|formal|Mwombaji asiye mkazi wa Tanzania anawasilishaje ombi la alama ya biashara?
+trademark_foreigners_and_companies|t|O|rural|Mdogo wangu anaishi nje ya nchi, anaweza kusajili nembo yake hapa?
+trademark_foreigners_and_companies|t|W|fragment|wakala wa alama za biashara
+trademark_foreigners_and_companies|v|W|everyday|kampuni inayomiliki alama inaombaje usajili wake?
+trademark_foreigners_and_companies|v|O|business|ni lazima nitumie wakala nikiwa mgeni kusajili trademark?
+trademark_stages_after_filing|t|H|everyday|Nikituma ombi la alama ya biashara kinafuata nini?
+trademark_stages_after_filing|t|H|business|BRELA wanakagua nini baada ya kupokea ombi la nembo?
+trademark_stages_after_filing|t|H|formal|Ombi la alama ya biashara likishawasilishwa hupitia hatua gani?
+trademark_stages_after_filing|t|H|rural|Nimetuma ombi la nembo, nasubiri nini kutoka BRELA?
+trademark_stages_after_filing|t|O|fragment|hatua baada ya kuomba trademark
+trademark_stages_after_filing|v|H|everyday|ombi la alama ya biashara linapewa namba na nani?
+trademark_stages_after_filing|v|H|business|BRELA wanachunguza kama nembo yangu inafanana na ya mtu mwingine kwenye daraja langu?
+industrial_licence_small_or_large|t|T|everyday|Kiwanda changu ni kidogo au kikubwa kwa mujibu wa BRELA?
+industrial_licence_small_or_large|t|T|business|uwekezaji wa shilingi ngapi unafanya kiwanda kuhesabiwa kikubwa?
+industrial_licence_small_or_large|t|O|formal|BRELA inaainishaje viwanda vidogo na vikubwa kwa madhumuni ya leseni?
+industrial_licence_small_or_large|t|T|rural|Nataka kuanzisha kinu cha kusaga nafaka, ni kiwanda kidogo?
+industrial_licence_small_or_large|t|T|fragment|kiwanda kidogo uwekezaji kiasi gani
+industrial_licence_small_or_large|v|T|everyday|kiwanda chenye uwekezaji mdogo kinahitaji leseni gani?
+industrial_licence_small_or_large|v|O|business|leseni ya kiwanda inatolewa baada ya kitu gani kukamilika?
+industrial_licence_steps_documents|t|H|everyday|Napataje leseni ya kiwanda mtandaoni?
+industrial_licence_steps_documents|t|H|business|kuomba leseni ya kiwanda BRELA nahitaji kujaza nini kwenye mfumo?
+industrial_licence_steps_documents|t|H|formal|Utaratibu wa kuomba leseni ya kiwanda kupitia mfumo wa BRELA ni upi?
+industrial_licence_steps_documents|t|H|rural|Nimejenga kiwanda kidogo cha mafuta ya alizeti, nafanyaje kupata leseni?
+industrial_licence_steps_documents|t|H|fragment|leseni ya kiwanda online
+industrial_licence_steps_documents|v|H|everyday|nikichagua leseni ya kiwanda nijaze kiasi gani cha uwekezaji?
+industrial_licence_steps_documents|v|H|business|nyaraka za kuomba leseni ya kiwanda zinaambatishwa wapi?

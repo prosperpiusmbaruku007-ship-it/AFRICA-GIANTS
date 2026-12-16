@@ -1,0 +1,154 @@
+wcf_temporary_disablement_pay|t|R|everyday|Nikiumia kazini na nikashindwa kufanya kazi kwa muda, nalipwa kiasi gani kwa mwezi?
+wcf_temporary_disablement_pay|t|R|business|fidia ya ulemavu wa muda ya WCF ni asilimia ngapi ya mshahara wangu?
+wcf_temporary_disablement_pay|t|R|formal|Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa kipindi anapata fidia ya kiwango gani?
+wcf_temporary_disablement_pay|t|R|rural|Nimeumia shambani kazini, naweza kulipwa pesa ngapi nikiwa nyumbani?
+wcf_temporary_disablement_pay|t|R|fragment|fidia ya ulemavu wa muda WCF
+wcf_temporary_disablement_pay|v|R|everyday|kiwango cha chini na cha juu cha malipo ya ulemavu wa muda ni kipi?
+wcf_temporary_disablement_pay|v|R|business|mshahara wangu ni mkubwa sana, malipo ya ulemavu wa muda yana kikomo?
+wcf_temporary_disablement_duration|t|T|everyday|Nimeumia kazini na kukaa nyumbani siku tatu, nitalipwa fidia?
+wcf_temporary_disablement_duration|t|T|business|malipo ya ulemavu wa muda yanalipwa kwa muda wa juu wa miezi mingapi?
+wcf_temporary_disablement_duration|t|T|formal|Ulemavu wa muda ukizidi kipindi fulani unahesabiwaje na Mkurugenzi Mkuu?
+wcf_temporary_disablement_duration|t|T|rural|Nimeumwa kutokana na ajali ya kazi na nimepumzika siku mbili, kuna malipo?
+wcf_temporary_disablement_duration|t|D|fragment|ulemavu wa muda unalipwa hadi lini
+wcf_temporary_disablement_duration|v|T|everyday|ajali kazini nilipumzika siku chache tu, WCF italipa fidia ya ulemavu?
+wcf_temporary_disablement_duration|v|D|business|malipo ya ulemavu wa muda yanafanywa kila mwezi au kwa vipindi gani?
+wcf_employer_pays_first_month|t|W|everyday|Mfanyakazi akiumia kazini, nani analipa fidia ya mwezi wa kwanza?
+wcf_employer_pays_first_month|t|W|business|WCF inamrejeshea mwajiri alicholipa mfanyakazi aliyeumia?
+wcf_employer_pays_first_month|t|P|formal|Mwajiri asiyelipa fidia ya mwezi wa kwanza ya ulemavu wa muda anakabiliwa na nini?
+wcf_employer_pays_first_month|t|W|rural|Kijana wangu ameumia kazini, mimi mwajiri ndiye nalipa mwezi wa kwanza?
+wcf_employer_pays_first_month|t|W|fragment|nani analipa mwezi wa kwanza ajali kazini
+wcf_employer_pays_first_month|v|W|everyday|baada ya mwezi wa kwanza malipo ya ulemavu wa muda yanatoka kwa nani?
+wcf_employer_pays_first_month|v|P|business|mwajiri akikataa kulipa fidia ya mwezi wa kwanza ni kosa?
+wcf_permanent_disablement_pension|t|R|everyday|Nikipata ulemavu wa kudumu kazini nalipwa pensheni ya kiasi gani?
+wcf_permanent_disablement_pension|t|R|business|ulemavu wa kudumu wa kiwango kidogo unalipwa mkupuo au pensheni ya kila mwezi?
+wcf_permanent_disablement_pension|t|R|formal|Pensheni ya ulemavu wa kudumu wa asilimia mia moja hukokotolewaje?
+wcf_permanent_disablement_pension|t|R|rural|Nimepoteza kiungo kazini, nitapewa pesa kila mwezi au mara moja?
+wcf_permanent_disablement_pension|t|R|fragment|pensheni ya ulemavu wa kudumu
+wcf_permanent_disablement_pension|v|R|everyday|kuna kiwango cha juu cha pensheni ya ulemavu wa kudumu kwa mwezi?
+wcf_permanent_disablement_pension|v|R|business|ulemavu wangu ni wa nusu tu, pensheni inapunguzwa kulingana na kiwango?
+wcf_constant_attendant_care_grant|t|O|everyday|Nikilemaa kazini na nahitaji mtu wa kunisaidia kila wakati, WCF inasaidia?
+wcf_constant_attendant_care_grant|t|W|business|nani anaamua kutoa posho ya msaidizi wa mgonjwa wa ajali ya kazi?
+wcf_constant_attendant_care_grant|t|O|formal|Mfanyakazi mlemavu asiyeweza kujihudumia kutokana na ajali ya kazi anaweza kupata posho gani?
+wcf_constant_attendant_care_grant|t|O|rural|Mume wangu amelemaa kazini anahitaji mtu wa kumhudumia, kuna msaada?
+wcf_constant_attendant_care_grant|t|O|fragment|posho ya mhudumu WCF
+wcf_constant_attendant_care_grant|v|O|everyday|ulemavu wa kazini ukinifanya nitegemee msaidizi, nalipwa gharama za huduma hiyo?
+wcf_constant_attendant_care_grant|v|W|business|ombi la posho ya mhudumu wa kudumu linaamuliwa na ofisa gani wa WCF?
+wcf_death_benefit_spouse|t|R|everyday|Mume wangu amefia kazini, mimi mjane nalipwa nini?
+wcf_death_benefit_spouse|t|R|business|mke wa mfanyakazi aliyekufa kwa ajali kazini analipwa mkupuo kiasi gani?
+wcf_death_benefit_spouse|t|O|formal|Mjane au mgane wa mfanyakazi aliyekufa kwa jeraha la kazini anapata malipo gani kutoka WCF?
+wcf_death_benefit_spouse|t|R|rural|Mume wangu amekufa kwa ajali ya kazi, nitapewa pesa ngapi kama mke?
+wcf_death_benefit_spouse|t|O|fragment|malipo ya mjane WCF
+wcf_death_benefit_spouse|v|R|everyday|mkupuo wa mjane wa mfanyakazi aliyekufa kazini una kiwango cha chini na cha juu?
+wcf_death_benefit_spouse|v|O|business|mgane analipwa pia kama mke akifiwa na mfanyakazi aliyeumia kazini?
+wcf_death_benefit_children|t|R|everyday|Baba yetu amekufa kazini, sisi watoto tunalipwa nini?
+wcf_death_benefit_children|t|O|business|mtoto wa mfanyakazi aliyefia kazini anapata pensheni hadi umri gani?
+wcf_death_benefit_children|t|R|formal|Watoto wa mfanyakazi aliyekufa kwa ajali kazini hulipwa kwa kiwango gani?
+wcf_death_benefit_children|t|O|rural|Mtoto wangu mlemavu wa miaka ishirini alimtegemea baba aliyekufa kazini, analipwa?
+wcf_death_benefit_children|t|O|fragment|pensheni ya watoto WCF
+wcf_death_benefit_children|v|R|everyday|kila mtoto wa marehemu aliyeumia kazini anapata pensheni ya kila mwezi?
+wcf_death_benefit_children|v|O|business|mtoto mwenye ulemavu asiyeweza kujipatia kipato naye anahesabiwa?
+wcf_death_benefit_other_dependants|t|O|everyday|Mfanyakazi alikufa kazini hana mke wala mtoto, wazazi wake wanalipwa?
+wcf_death_benefit_other_dependants|t|R|business|kaka au dada aliyemtegemea marehemu analipwa pensheni kiasi gani?
+wcf_death_benefit_other_dependants|t|O|formal|Watu wengine wanaomtegemea marehemu wanastahili malipo gani asipoacha mke wala watoto?
+wcf_death_benefit_other_dependants|t|O|rural|Mjukuu wangu alinitegemea kabisa, mwanangu amefia kazini, nadaiwa nini?
+wcf_death_benefit_other_dependants|t|R|fragment|pensheni ya wategemezi wengine WCF
+wcf_death_benefit_other_dependants|v|O|everyday|babu na bibi waliomtegemea marehemu wanalipwa?
+wcf_death_benefit_other_dependants|v|R|business|pensheni ya wategemezi wasio mke wala mtoto ina kikomo cha asilimia ngapi?
+wcf_who_is_a_dependant|t|O|everyday|Nani anahesabiwa mtegemezi wa mfanyakazi aliyekufa kazini?
+wcf_who_is_a_dependant|t|O|business|mtu aliyeishi na marehemu kama mke bila ndoa rasmi ni mtegemezi?
+wcf_who_is_a_dependant|t|O|formal|Ni nani anayetambuliwa kisheria kuwa mtegemezi wa marehemu kwa madhumuni ya fidia ya WCF?
+wcf_who_is_a_dependant|t|O|rural|Mimi sikuoana rasmi na marehemu lakini tuliishi pamoja, ninahesabiwa?
+wcf_who_is_a_dependant|t|O|fragment|mtegemezi wa marehemu WCF
+wcf_who_is_a_dependant|v|O|everyday|mtegemezi wa kikamilifu na wa sehemu wanatofautishwa kwenye fidia?
+wcf_who_is_a_dependant|v|O|business|mke wa ndoa halali ni mtegemezi moja kwa moja?
+wcf_funeral_grant|t|O|everyday|Mfanyakazi akifia kazini, nani analipa gharama za mazishi?
+wcf_funeral_grant|t|R|business|WCF inalipa kiasi gani cha juu kwa mazishi ya mfanyakazi aliyekufa kwa ajali?
+wcf_funeral_grant|t|O|formal|Msaada wa mazishi wa WCF unalipwa kwa msingi gani?
+wcf_funeral_grant|t|O|rural|Kaka yangu amekufa kazini, tutapewa pesa za mazishi?
+wcf_funeral_grant|t|O|fragment|msaada wa mazishi WCF
+wcf_funeral_grant|v|O|everyday|gharama halisi za mazishi zikiwa ndogo kuliko kikomo, WCF inalipa ipi?
+wcf_funeral_grant|v|R|business|kiasi cha mazishi cha WCF kinabainishwa wapi?
+wcf_medical_aid_two_years|t|O|everyday|Nimeumia kazini, WCF inagharamia matibabu kwa muda gani?
+wcf_medical_aid_two_years|t|T|business|matibabu ya ajali ya kazini yanalipwa hadi miaka mingapi?
+wcf_medical_aid_two_years|t|O|formal|Gharama za matibabu ya ugonjwa utokanao na kazi hulipwa kwa kipindi gani?
+wcf_medical_aid_two_years|t|O|rural|Mkono wangu ulijeruhiwa kazini, hospitali nitalipiwa mpaka lini?
+wcf_medical_aid_two_years|t|T|fragment|matibabu ya ajali kazini WCF
+wcf_medical_aid_two_years|v|O|everyday|nikiendelea kutibiwa kwa muda mrefu WCF inanichukulia kuwa mlemavu wa kudumu?
+wcf_medical_aid_two_years|v|T|business|WCF inalipa matibabu ya jeraha la kazi kwa kipindi gani tangu tarehe ya ajali?
+wcf_serious_misconduct_exception|t|O|everyday|Nikiumia kazini kwa uzembe wangu mkubwa nalipwa fidia?
+wcf_serious_misconduct_exception|t|O|business|ajali ikisababishwa na mfanyakazi mwenyewe kwa makusudi, fidia inatolewa?
+wcf_serious_misconduct_exception|t|O|formal|Fidia ya WCF inatolewa lini kama mfanyakazi alichangia ajali kwa utovu wa nidhamu?
+wcf_serious_misconduct_exception|t|O|rural|Nilikunywa pombe kazini nikaumia, bado nalipwa?
+wcf_serious_misconduct_exception|t|O|fragment|ajali kwa uzembe wa mfanyakazi fidia
+wcf_serious_misconduct_exception|v|O|everyday|mfanyakazi akifa kwa ajali ya makusudi yake, mtegemezi analipwa?
+wcf_serious_misconduct_exception|v|O|business|nimepata ulemavu mkubwa kabisa kwa kosa langu mwenyewe, bado nalipwa?
+wcf_earnings_basis|t|O|everyday|Mshahara wa kukokotoa fidia ya WCF unahesabiwaje?
+wcf_earnings_basis|t|O|business|overtime ya kawaida inaingia kwenye mshahara wa fidia?
+wcf_earnings_basis|t|O|formal|Mapato yanayotumika kukokotoa fidia ya WCF yanajumuisha vipengele vipi?
+wcf_earnings_basis|t|O|rural|Mwajiri wangu ananipa chakula na makazi, vinahesabiwa kwenye fidia?
+wcf_earnings_basis|t|O|fragment|mshahara wa msingi wa fidia WCF
+wcf_earnings_basis|v|O|everyday|posho za mara kwa mara zinahesabiwa kwenye fidia ya ajali kazini?
+wcf_earnings_basis|v|O|business|thamani ya nyumba aliyonipa mwajiri inaongezwa kwenye mshahara wa fidia?
+nssf_benefit_types|t|O|everyday|NSSF inalipa mafao gani?
+nssf_benefit_types|t|O|business|mafao ya NSSF ni aina ngapi na yapi?
+nssf_benefit_types|t|O|formal|Naomba orodha ya mafao yanayotolewa na NSSF kwa wanachama.
+nssf_benefit_types|t|O|rural|Nikichangia NSSF nitapata faida zipi baadaye?
+nssf_benefit_types|t|O|fragment|mafao ya NSSF
+nssf_benefit_types|v|O|everyday|NSSF ina fao la afya na la kukosa ajira pia?
+nssf_benefit_types|v|O|business|pensheni ya uzeeni na ya warithi zote zinatolewa na NSSF?
+nssf_retirement_special_lump_sum|t|O|everyday|Nimestaafu lakini sijatimiza michango ya kutosha, napata nini NSSF?
+nssf_retirement_special_lump_sum|t|O|business|mkupuo maalum wa NSSF unalipwa kwa nani?
+nssf_retirement_special_lump_sum|t|T|formal|Mwanachama anayestaafu lakini ana michango michache kuliko inavyotakiwa, NSSF inamlipa vipi?
+nssf_retirement_special_lump_sum|t|O|rural|Nina umri wa kustaafu lakini nimechangia kwa muda mfupi, nitalipwa pensheni?
+nssf_retirement_special_lump_sum|t|O|fragment|mkupuo maalum wa kustaafu NSSF
+nssf_retirement_special_lump_sum|v|T|everyday|nikiwa na michango pungufu ya kustaafu nalipwa mkupuo badala ya pensheni ya kila mwezi?
+nssf_retirement_special_lump_sum|v|O|business|kiasi cha mkupuo maalum wa NSSF kinawekwa na nini?
+nssf_pension_formula_since_2022|t|R|everyday|Pensheni ya NSSF inakokotolewaje kwa anayestaafu sasa?
+nssf_pension_formula_since_2022|t|R|business|fomula mpya ya pensheni ya NSSF kwa wanaostaafu sasa ni ipi?
+nssf_pension_formula_since_2022|t|R|formal|Pensheni ya kila mwaka ya NSSF inahesabiwa kwa wastani wa mapato ya muda gani?
+nssf_pension_formula_since_2022|t|O|rural|Nikistaafu mwaka huu nitapata mkupuo wa awali wa NSSF?
+nssf_pension_formula_since_2022|t|R|fragment|fomula ya pensheni NSSF
+nssf_pension_formula_since_2022|v|R|everyday|mkupuo wa awali wa NSSF ni sehemu ngapi ya pensheni?
+nssf_pension_formula_since_2022|v|R|business|pensheni inatokana na michango mingapi mara wastani wa mapato?
+nssf_invalidity_pension|t|O|everyday|Nikipata ulemavu nikiwa bado kazini, NSSF inalipa pensheni?
+nssf_invalidity_pension|t|T|business|pensheni ya ulemavu ya NSSF inahitaji michango ya miezi mingapi?
+nssf_invalidity_pension|t|O|formal|Ni masharti yapi ya kustahili pensheni ya ulemavu ya NSSF?
+nssf_invalidity_pension|t|O|rural|Nimepoteza uwezo wa kufanya kazi kwa ugonjwa, naweza kupata pensheni ya ulemavu?
+nssf_invalidity_pension|t|O|fragment|pensheni ya ulemavu NSSF
+nssf_invalidity_pension|v|O|everyday|nimepoteza sehemu kubwa ya uwezo wangu wa kupata kipato, naweza kudai pensheni ya ulemavu?
+nssf_invalidity_pension|v|T|business|nimechangia miezi michache tu, bado naweza kupata pensheni ya ulemavu?
+nssf_survivors_pension|t|O|everyday|Mwanachama wa NSSF akifariki, familia inalipwa nini?
+nssf_survivors_pension|t|W|business|warithi wanaostahili pensheni ya NSSF ni nani?
+nssf_survivors_pension|t|O|formal|Pensheni ya warithi ya NSSF inalipwa chini ya masharti yapi?
+nssf_survivors_pension|t|O|rural|Baba amefariki alikuwa mwanachama wa NSSF, sisi watoto tunapata nini?
+nssf_survivors_pension|t|W|fragment|warithi wa NSSF ni akina nani
+nssf_survivors_pension|v|O|everyday|mtoto anayesoma muda wote anahesabiwa mrithi wa NSSF?
+nssf_survivors_pension|v|O|business|mfariki ni lazima awe na haki ya pensheni ya uzeeni au ya ulemavu ili warithi walipwe?
+nssf_survivors_pension_duration|t|D|everyday|Pensheni ya mjane wa NSSF inalipwa kwa muda gani?
+nssf_survivors_pension_duration|t|D|business|mjane akiolewa tena pensheni ya NSSF inaendelea?
+nssf_survivors_pension_duration|t|D|formal|Mjane au mgane wa mwanachama wa NSSF hulipwa pensheni kwa kipindi gani?
+nssf_survivors_pension_duration|t|D|rural|Mimi mjane nina umri mdogo na sina watoto, nalipwa pensheni hadi lini?
+nssf_survivors_pension_duration|t|D|fragment|pensheni ya mjane NSSF hadi lini
+nssf_survivors_pension_duration|v|D|everyday|mjane mwenye watoto wadogo analipwa pensheni kwa muda gani?
+nssf_survivors_pension_duration|v|D|business|pensheni ya mgane ya maisha yote inalipwa kwa nani?
+nssf_funeral_grant|t|O|everyday|NSSF inalipa msaada wa mazishi ya mwanachama?
+nssf_funeral_grant|t|W|business|nani anapokea msaada wa mazishi wa NSSF?
+nssf_funeral_grant|t|O|formal|Msaada wa mazishi wa NSSF unalipwa kwa msingi gani?
+nssf_funeral_grant|t|O|rural|Nimegharamia mazishi ya kaka yangu mwanachama wa NSSF, naweza kurudishiwa?
+nssf_funeral_grant|t|O|fragment|msaada wa mazishi NSSF
+nssf_funeral_grant|v|O|everyday|marehemu ni lazima awe amechangia karibuni ili msaada wa mazishi ulipwe?
+nssf_funeral_grant|v|O|business|kikomo cha msaada wa mazishi wa NSSF kinawekwa na nani?
+nssf_maternity_claim_and_instalments|t|H|everyday|Fao la uzazi la NSSF linalipwa kwa awamu ngapi?
+nssf_maternity_claim_and_instalments|t|D|business|nikijifungua nina siku ngapi kupeleka dai la fao la uzazi NSSF?
+nssf_maternity_claim_and_instalments|t|H|formal|Fao la uzazi la fedha la NSSF hutolewa kwa utaratibu gani?
+nssf_maternity_claim_and_instalments|t|H|rural|Nina mimba, NSSF wananilipa kabla ya kujifungua?
+nssf_maternity_claim_and_instalments|t|D|fragment|dai la fao la uzazi NSSF
+nssf_maternity_claim_and_instalments|v|H|everyday|awamu ya pili ya fao la uzazi inalipwa baada ya kujifungua?
+nssf_maternity_claim_and_instalments|v|R|business|fao la uzazi linahesabiwa kwa wastani wa mapato ya siku?
+nssf_unemployment_benefit|t|O|everyday|Nimepoteza kazi bila kujiuzulu, NSSF inalipa fao la kukosa ajira?
+nssf_unemployment_benefit|t|T|business|fao la kukosa ajira linahitaji michango ya miezi mingapi?
+nssf_unemployment_benefit|t|O|formal|Masharti ya kustahili fao la kukosa ajira la NSSF ni yapi?
+nssf_unemployment_benefit|t|O|rural|Nimejiuzulu mwenyewe, naweza kupata fao la kukosa ajira?
+nssf_unemployment_benefit|t|O|fragment|fao la kukosa ajira NSSF
+nssf_unemployment_benefit|v|O|everyday|mwanachama mzee kiasi anaweza kudai fao la kukosa ajira?
+nssf_unemployment_benefit|v|O|business|mgeni asiye raia wa Tanzania anaweza kupata fao la kukosa ajira la NSSF?

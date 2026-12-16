@@ -1,0 +1,140 @@
+unfair_termination_employer_must_prove|t|W|everyday|Mwajiri akinifukuza kazi, nani anatakiwa kuthibitisha kuwa ilikuwa halali?
+unfair_termination_employer_must_prove|t|O|business|boss amenifukuza bila onyo, ni lazima aonyeshe sababu ya kweli?
+unfair_termination_employer_must_prove|t|O|formal|Ni sababu zipi zinazokubalika kisheria kumwachisha kazi mfanyakazi?
+unfair_termination_employer_must_prove|t|W|rural|Nimefukuzwa kazini, mimi ndiye natakiwa kuthibitisha kuwa nilionewa?
+unfair_termination_employer_must_prove|t|O|fragment|kufukuzwa kazi bila sababu
+unfair_termination_employer_must_prove|v|W|everyday|mzigo wa kuthibitisha kuachishwa kazi kulikuwa halali uko kwa nani?
+unfair_termination_employer_must_prove|v|O|business|utaratibu wa haki wa kumwachisha mfanyakazi ni upi?
+unfair_termination_six_month_rule|t|T|everyday|Nimefanya kazi miezi mitano, nikifukuzwa naweza kudai kuachishwa isivyo halali?
+unfair_termination_six_month_rule|t|T|business|mfanyakazi aliyedumu chini ya miezi sita analindwa na sheria ya kufukuzwa kazi?
+unfair_termination_six_month_rule|t|T|formal|Mfanyakazi mpya analindwa na sheria dhidi ya kufukuzwa vibaya baada ya kukaa kazini kwa muda gani?
+unfair_termination_six_month_rule|t|T|rural|Nimeajiriwa wiki sita tu, nikifukuzwa nina haki ya kulalamika?
+unfair_termination_six_month_rule|t|T|fragment|miezi sita ya ajira ulinzi
+unfair_termination_six_month_rule|v|T|everyday|mikataba miwili mfululizo ya miezi mitatu inahesabiwa kama miezi sita?
+unfair_termination_six_month_rule|v|T|business|nilifanya kazi miezi minne kisha nikafukuzwa, naweza kupeleka CMA?
+unfair_termination_reasons_not_fair|t|O|everyday|Naweza kufukuzwa kazi kwa sababu ya ujauzito wangu?
+unfair_termination_reasons_not_fair|t|O|business|mwajiri akinifukuza kwa kujiunga na chama cha wafanyakazi ni halali?
+unfair_termination_reasons_not_fair|t|O|formal|Mwajiri hawezi kutumia sababu zipi kumfukuza mfanyakazi?
+unfair_termination_reasons_not_fair|t|O|rural|Nimefukuzwa kwa sababu nina ulemavu, hiyo ni sababu halali?
+unfair_termination_reasons_not_fair|t|O|fragment|kufukuzwa kwa sababu ya mgomo halali
+unfair_termination_reasons_not_fair|v|O|everyday|kumfukuza mfanyakazi kwa sababu ya ubaguzi kunaruhusiwa?
+unfair_termination_reasons_not_fair|v|O|business|nikidai haki zangu kisheria mwajiri anaweza kunifukuza kwa sababu hiyo?
+unfair_termination_remedies_compensation|t|R|everyday|Nikifukuzwa isivyo halali, CMA inaweza kuamuru nilipwe nini?
+unfair_termination_remedies_compensation|t|R|business|fidia ya kufukuzwa kazi isivyo halali ni mshahara wa miezi mingapi angalau?
+unfair_termination_remedies_compensation|t|O|formal|Msuluhishi akigundua kuachishwa kazi si halali, ana mamlaka ya kuamuru nini?
+unfair_termination_remedies_compensation|t|R|rural|Nimefukuzwa vibaya, naweza kurudishwa kazini au kulipwa pesa?
+unfair_termination_remedies_compensation|t|R|fragment|fidia ya kufukuzwa kazi
+unfair_termination_remedies_compensation|v|O|everyday|mahakama ya kazi ikiona nimefukuzwa vibaya inaweza kuniajiri tena?
+unfair_termination_remedies_compensation|v|R|business|kuachishwa kazi isivyo halali kunalipwa fidia ya angalau miezi mingapi ya mshahara?
+unfair_termination_refuses_reinstate|t|R|everyday|Mwajiri akikataa kunirudisha kazini baada ya amri, ananilipa nini?
+unfair_termination_refuses_reinstate|t|R|business|boss ameamriwa anirudishe kazini lakini anakataa, fidia ni miezi mingapi?
+unfair_termination_refuses_reinstate|t|O|formal|Mwajiri asipotekeleza amri ya kumrudisha mfanyakazi kazini anawajibika vipi?
+unfair_termination_refuses_reinstate|t|O|rural|Nimeshinda kesi ya kazi lakini mwajiri hataki kunipokea, nafanyaje?
+unfair_termination_refuses_reinstate|t|R|fragment|mwajiri kukataa kunirudisha kazini
+unfair_termination_refuses_reinstate|v|R|everyday|mwajiri akipuuza amri ya kunirudisha, fidia ni ya muda gani wa mshahara?
+unfair_termination_refuses_reinstate|v|O|business|mwajiri akikataa kunirudisha napata mshahara na stahili za kipindi chote?
+fixed_term_contract_breach_compensation|t|R|everyday|Mkataba wangu wa mwaka umekatishwa mapema, nalipwa nini?
+fixed_term_contract_breach_compensation|t|R|business|mwajiri amevunja mkataba wa muda maalum, fidia yake ikoje?
+fixed_term_contract_breach_compensation|t|O|formal|Mkataba wa muda maalum ukivunjwa na mwajiri, mfanyakazi anaweza kudai nini?
+fixed_term_contract_breach_compensation|t|R|rural|Nilikuwa na mkataba wa miezi kumi na mbili, nimeachishwa baada ya mitatu, nalipwa nini?
+fixed_term_contract_breach_compensation|t|R|fragment|fidia ya mkataba kuvunjwa
+fixed_term_contract_breach_compensation|v|R|everyday|miezi iliyobaki ya mkataba wangu nalipwa kama mshahara?
+fixed_term_contract_breach_compensation|v|O|business|nimefukuzwa mkataba ukiwa na miezi sita imebaki, naweza kudai nini?
+termination_payments_due_on_exit|t|O|everyday|Ajira ikiisha, mwajiri anatakiwa kunilipa vitu gani?
+termination_payments_due_on_exit|t|O|business|ninapoacha kazi nalipwa likizo ambayo sijachukua?
+termination_payments_due_on_exit|t|O|formal|Mfanyakazi ajira yake ikiisha ana haki ya malipo yapi kutoka kwa mwajiri?
+termination_payments_due_on_exit|t|O|rural|Nimeacha kazi kijijini, nastahili kulipwa nini mwisho wa mwezi?
+termination_payments_due_on_exit|t|O|fragment|malipo ya mwisho wa ajira
+termination_payments_due_on_exit|v|O|everyday|mwajiri akinifukuza anatakiwa kunilipa notisi pia?
+termination_payments_due_on_exit|v|O|business|stahili za mwisho wa mkataba ni zipi?
+termination_transport_to_recruitment_place|t|O|everyday|Ajira ikiisha, mwajiri ananisafirishia kurudi kwetu?
+termination_transport_to_recruitment_place|t|O|business|nimeajiriwa Dar nikatumwa Mwanza, kazi ikiisha nani analipa usafiri wangu?
+termination_transport_to_recruitment_place|t|O|formal|Kazi ikiisha mbali na nilipoajiriwa, mwajiri ana jukumu gani kuhusu safari yangu ya kurudi?
+termination_transport_to_recruitment_place|t|O|rural|Nilichukuliwa kijijini kufanya kazi mjini, nikiachishwa nasafirishwa kurudi?
+termination_transport_to_recruitment_place|t|O|fragment|nauli ya kurudi baada ya kuachishwa kazi
+termination_transport_to_recruitment_place|v|O|everyday|mwajiri anaweza kunilipa posho ya usafiri badala ya kunisafirisha?
+termination_transport_to_recruitment_place|v|O|business|mizigo yangu inasafirishwa na mwajiri nikiacha kazi mkoa mwingine?
+certificate_of_service_right|t|O|everyday|Nikiacha kazi nina haki ya kupewa cheti cha huduma?
+certificate_of_service_right|t|O|business|cheti cha huduma kinaandikwa nini ndani yake?
+certificate_of_service_right|t|W|formal|Nani anapaswa kutoa cheti cha huduma ajira inapoisha?
+certificate_of_service_right|t|O|rural|Mwajiri wangu hataki kunipa cheti cha kazi nilichofanya, ni haki yangu?
+certificate_of_service_right|t|O|fragment|cheti cha huduma
+certificate_of_service_right|v|O|everyday|cheti cha kazi kinaonyesha tarehe nilizofanya kazi?
+certificate_of_service_right|v|O|business|mwajiri akikataa kunipa cheti cha huduma nina hatua gani?
+retrenchment_employer_steps|t|H|everyday|Mwajiri akitaka kupunguza wafanyakazi anatakiwa kufanya nini kwanza?
+retrenchment_employer_steps|t|H|business|kampuni inapunguza wafanyakazi kwa sababu ya hasara, taratibu ni zipi?
+retrenchment_employer_steps|t|O|formal|Mwajiri anayekusudia kupunguza wafanyakazi anapaswa kushauriana kuhusu mambo yapi?
+retrenchment_employer_steps|t|H|rural|Mwajiri anasema kazi imepungua, ananiambia lini kuhusu kupunguzwa?
+retrenchment_employer_steps|t|O|fragment|kupunguzwa kazi taratibu
+retrenchment_employer_steps|v|H|everyday|kabla ya kupunguza wafanyakazi, mwajiri anatoa taarifa gani?
+retrenchment_employer_steps|v|O|business|mashauriano ya kupunguza kazi yanahusu vigezo vya kuchagua nani aondoke?
+retrenchment_no_agreement_route|t|H|everyday|Mashauriano ya kupunguza kazi yakishindikana, hatua inayofuata ni ipi?
+retrenchment_no_agreement_route|t|H|business|hatukukubaliana na mwajiri kuhusu kupunguzwa kazi, tunaenda wapi?
+retrenchment_no_agreement_route|t|O|formal|Wafanyakazi na mwajiri wasipoelewana kuhusu kupunguzwa, mgogoro unapelekwa wapi?
+retrenchment_no_agreement_route|t|H|rural|Tumekataa kupunguzwa kazi, mgogoro unapelekwa kwa nani?
+retrenchment_no_agreement_route|t|O|fragment|kupunguzwa kazi bila makubaliano
+retrenchment_no_agreement_route|v|H|everyday|usuluhishi ukishindwa kuhusu kupunguzwa kazi kinafuata nini?
+retrenchment_no_agreement_route|v|O|business|mgogoro wa kupunguzwa kazi unaishia kwenye uamuzi wa mahakama gani?
+retrenchment_severance_still_due|t|O|everyday|Nikipunguzwa kazi nastahili severance?
+retrenchment_severance_still_due|t|T|business|nimekaa miezi 14 kazini, nimepunguzwa, nalipwa severance?
+retrenchment_severance_still_due|t|O|formal|Mfanyakazi aliyepunguzwa kwa mahitaji ya mwajiri anastahili malipo gani ya kiinua mgongo?
+retrenchment_severance_still_due|t|O|rural|Nimekataa kazi mbadala nilipopunguzwa, bado nalipwa severance?
+retrenchment_severance_still_due|t|O|fragment|severance ya kupunguzwa kazi
+retrenchment_severance_still_due|v|T|everyday|nikipunguzwa baada ya mwaka mmoja kamili, napata severance?
+retrenchment_severance_still_due|v|O|business|nikikataa nafasi nyingine niliyopewa bila sababu nzuri napoteza kiinua mgongo?
+cma_what_it_is_and_does|t|O|everyday|CMA ni nini na inafanya kazi gani?
+cma_what_it_is_and_does|t|O|business|mgogoro wa kazi kati yangu na mwajiri unapelekwa CMA au mahakamani?
+cma_what_it_is_and_does|t|O|formal|Taasisi ya CMA ina wajibu gani kwa wafanyakazi na waajiri?
+cma_what_it_is_and_does|t|O|rural|Mwajiri wangu na mimi hatuelewani, CMA ndiyo inatusaidia?
+cma_what_it_is_and_does|t|O|fragment|CMA ni nini
+cma_what_it_is_and_does|v|O|everyday|CMA inaweza kusuluhisha na kuamua mgogoro wa kazi?
+cma_what_it_is_and_does|v|O|business|tume ya usuluhishi ilianzishwa na sheria gani?
+cma_referral_form_and_service|t|H|everyday|Napelekaje mgogoro wa kazi CMA?
+cma_referral_form_and_service|t|H|business|nikipeleka ombi CMA ni lazima nimtumie mwajiri nakala?
+cma_referral_form_and_service|t|H|formal|Mgogoro wa kazi unawasilishwa CMA kwa utaratibu gani?
+cma_referral_form_and_service|t|H|rural|Nataka kulalamika CMA, naanza na nini?
+cma_referral_form_and_service|t|O|fragment|fomu ya CMA ya kupeleka mgogoro
+cma_referral_form_and_service|v|H|everyday|CMA ikipokea ombi langu inateua msuluhishi lini?
+cma_referral_form_and_service|v|H|business|ni lazima nionyeshe nimemfikishia mwajiri nakala ya fomu ya CMA?
+cma_mediation_time_limit|t|D|everyday|Usuluhishi wa CMA unatakiwa kuisha ndani ya siku ngapi?
+cma_mediation_time_limit|t|D|business|msuluhishi ana muda gani kumaliza mgogoro tangu upelekwe CMA?
+cma_mediation_time_limit|t|D|formal|Muda wa juu wa kusuluhisha mgogoro wa kazi ni upi kisheria?
+cma_mediation_time_limit|t|D|rural|Nimepeleka kesi CMA, nasubiri siku ngapi hadi usuluhishi uishe?
+cma_mediation_time_limit|t|D|fragment|siku za usuluhishi CMA
+cma_mediation_time_limit|v|D|everyday|pande zote zikikubaliana kwa maandishi, muda wa usuluhishi unaweza kuongezwa?
+cma_mediation_time_limit|v|D|business|usuluhishi wa mgogoro wangu wa kazi una kikomo cha siku ngapi?
+cma_after_failed_mediation|t|D|everyday|Usuluhishi ukishindwa nafanya nini ndani ya siku ngapi?
+cma_after_failed_mediation|t|H|business|baada ya mediation kushindikana kwa malalamiko ya kufukuzwa, naenda arbitration lini?
+cma_after_failed_mediation|t|H|formal|Mgogoro ukishindwa kusuluhishwa unapelekwa kwenye hatua gani?
+cma_after_failed_mediation|t|D|rural|Mwajiri na mimi hatukuelewana kwenye usuluhishi, nina siku ngapi kuendelea?
+cma_after_failed_mediation|t|H|fragment|usuluhishi umeshindwa hatua inayofuata
+cma_after_failed_mediation|v|D|everyday|baada ya mediation kushindwa nina muda mfupi wa kuendelea na arbitration?
+cma_after_failed_mediation|v|H|business|kwa mgogoro wa maslahi, usuluhishi ukishindwa ninaweza kufanya nini?
+cma_non_attendance_consequences|t|P|everyday|Nisipohudhuria kikao cha CMA nitapata madhara gani?
+cma_non_attendance_consequences|t|P|business|mwajiri wangu hakufika siku ya kikao CMA, nini kinafuata?
+cma_non_attendance_consequences|t|P|formal|Mtu aliyepeleka malalamiko lakini hakufika siku ya kikao anaweza kupata madhara gani?
+cma_non_attendance_consequences|t|H|rural|Nilishindwa kufika CMA siku ile, kesi yangu imefutwa naweza kurudisha?
+cma_non_attendance_consequences|t|P|fragment|kutohudhuria CMA
+cma_non_attendance_consequences|v|H|everyday|shauri lililofutwa kwa kutohudhuria linaweza kurejeshwa na nani?
+cma_non_attendance_consequences|v|P|business|upande usiohudhuria msuluhishi anaandika nini kuhusu shauri?
+cma_representation|t|W|everyday|Naweza kuwakilishwa na nani kwenye kikao cha CMA?
+cma_representation|t|W|business|ni lazima nipeleke wakili CMA au naweza kwenda mwenyewe?
+cma_representation|t|W|formal|Katika usuluhishi wa CMA, ni watu gani wanaruhusiwa kumwakilisha mfanyakazi?
+cma_representation|t|W|rural|Naweza kuomba kiongozi wa chama cha wafanyakazi anisaidie CMA?
+cma_representation|t|O|fragment|wakili CMA anaruhusiwa
+cma_representation|v|W|everyday|mwajiri anaweza kuwakilishwa na nani kwenye usuluhishi?
+cma_representation|v|W|business|mfanyakazi anaweza kuchagua mwakilishi binafsi kwenda CMA?
+cma_arbitration_award_and_effect|t|D|everyday|Msuluhishi wa kisheria anatoa tuzo ndani ya siku ngapi?
+cma_arbitration_award_and_effect|t|O|business|tuzo ya CMA inamfunga mwajiri na mfanyakazi wote?
+cma_arbitration_award_and_effect|t|O|formal|Tuzo ya usuluhishi wa kisheria inatekelezwaje inapokuwa na mamlaka ya kisheria?
+cma_arbitration_award_and_effect|t|D|rural|Nimeshinda CMA, tuzo inatolewa baada ya muda gani?
+cma_arbitration_award_and_effect|t|O|fragment|tuzo ya CMA inatekelezwa wapi
+cma_arbitration_award_and_effect|v|D|everyday|tuzo ya arbitration inatakiwa kuwa na maelezo ya sababu na saini ya msuluhishi?
+cma_arbitration_award_and_effect|v|O|business|mwajiri akikataa kutekeleza tuzo naipeleka wapi?
+cma_ex_parte_and_revision_time_limits|t|D|everyday|Shauri langu limesikilizwa bila mimi, nina siku ngapi kuomba kulirudisha?
+cma_ex_parte_and_revision_time_limits|t|D|business|nikitaka kupinga tuzo ya CMA kwa mapitio nina muda gani?
+cma_ex_parte_and_revision_time_limits|t|H|formal|Aliyeathirika na uamuzi wa upande mmoja anaweza kuomba kuondolewa kwa amri ndani ya siku ngapi?
+cma_ex_parte_and_revision_time_limits|t|D|rural|Kesi ilifutwa sikuwepo, naweza kuomba kuirudisha ndani ya siku ngapi?
+cma_ex_parte_and_revision_time_limits|t|D|fragment|muda wa kuomba mapitio tuzo ya CMA
+cma_ex_parte_and_revision_time_limits|v|D|everyday|amri iliyotolewa bila mimi inaweza kuondolewa kwa kuomba ndani ya muda mfupi?
+cma_ex_parte_and_revision_time_limits|v|H|business|sikuridhika na tuzo ya usuluhishi, napeleka ombi la mapitio wapi na lini?

@@ -1,0 +1,970 @@
+{
+ "tax_late_payment_interest": [
+  {
+   "q": "Nikichelewa kulipa kodi ya TRA kuna riba inatozwa?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "riba ya TRA kwa kodi iliyochelewa inakokotolewa kwa kiwango gani?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mlipakodi asiyelipa kodi ifikapo tarehe ya mwisho hutozwa riba kwa utaratibu upi?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Nimechelewa kulipa kodi miezi miwili, deni langu litaongezeka?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "riba ya kuchelewa kulipa PAYE",
+   "reg": "fragment",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "nikipewa muda zaidi wa kulipa kodi, riba bado inaendelea?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "kesi yangu ya kodi iko mahakamani, riba ya TRA inasimama?",
+   "reg": "business",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "tax_late_filing_penalty": [
+  {
+   "q": "Nimechelewa kuwasilisha ritani, adhabu yake ni kiasi gani?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "faini ya ritani iliyochelewa kwa kampuni ni shilingi ngapi kwa mwezi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Adhabu ya kuchelewa kuwasilisha ritani ya kodi inakokotolewaje?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Mimi ni mtu binafsi, nikichelewa kupeleka ritani natozwa shilingi ngapi?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "faini ya kuchelewa return TRA",
+   "reg": "fragment",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "ritani ya makadirio na ya mwisho zote zikichelewa, adhabu inahesabiwaje?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "nimeshindwa kufile kwa miezi mitatu, faini inakuwa ya kila mwezi?",
+   "reg": "business",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "tax_currency_point_value": [
+  {
+   "q": "Sarafu moja ya adhabu za kodi ni shilingi ngapi?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "currency point inayotajwa kwenye faini za TRA ina thamani gani?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Kwenye sheria za kodi, sarafu moja inawakilisha pesa kiasi gani?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Faini inasema sarafu 5, hiyo ni pesa ngapi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "sarafu ya TRA ni shilingi ngapi",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "sarafu 10 za adhabu ya TRA ni shilingi ngapi kwa jumla?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "currency point moja kwenye adhabu za kodi inalingana na shilingi ngapi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "tax_no_records_penalty": [
+  {
+   "q": "Nisipotunza vitabu vya hesabu za biashara TRA wananifanya nini?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "adhabu ya kutotunza kumbukumbu kwa kampuni ni shilingi ngapi kwa mwezi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mfanyabiashara asiyehifadhi nyaraka za kodi anapewa adhabu ipi?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Sina daftari la mauzo, nitatozwa faini ya kodi?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "faini ya kutokuwa na kumbukumbu TRA",
+   "reg": "fragment",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "mtu binafsi asiyetunza risiti na rekodi analipa adhabu kiasi gani kwa mwezi?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "sarafu ngapi kwa kampuni isiyo na kumbukumbu za biashara?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "tax_false_statement_penalty": [
+  {
+   "q": "Nikidanganya TRA kwenye ritani nitaadhibiwa vipi?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "adhabu ya kutoa taarifa ya uongo kwa afisa wa TRA ni asilimia ngapi ya kodi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mlipakodi anayetoa taarifa ya kupotosha kwa Mamlaka ya Mapato hupewa adhabu gani?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Nikiandika mauzo madogo kuliko halisi, TRA wakigundua watanifanya nini?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "adhabu ya taarifa za uongo kwenye ritani",
+   "reg": "fragment",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "ukidanganya kwa makusudi adhabu inaongezeka zaidi?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "kodi iliyopungua kwa sababu ya taarifa za uongo inaadhibiwa kwa asilimia ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "tax_aiding_penalty": [
+  {
+   "q": "Mshauri wa kodi akinisaidia kukwepa kodi, yeye anaadhibiwa?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "adhabu kwa mtu anayemshawishi mwingine kutenda kosa la kodi ni asilimia ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mtu anayemsaidia mlipakodi kutenda kosa la kodi anakabiliwa na adhabu gani?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Nilimshauri rafiki asilipe kodi, mimi pia nina kosa?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "adhabu ya kumsaidia mtu kukwepa kodi",
+   "reg": "fragment",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "accountant anayeandaa ritani ya uongo anapata adhabu gani?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "kumshauri mtu kukwepa kodi kuna adhabu ya asilimia ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "tax_provisional_underestimate_interest": [
+  {
+   "q": "Nikilipa kodi kwa awamu na makadirio yangu yakawa madogo, kuna riba?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "makadirio ya kodi yakiwa chini ya asilimia ngapi ya kodi sahihi riba inatozwa?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Riba ya makadirio pungufu ya kodi ya mapato inahesabiwa kwa msingi gani?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Nililipa kodi ya awamu ndogo kuliko ilivyotakiwa, nitaongezewa nini?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "riba ya provisional tax underestimate",
+   "reg": "fragment",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "makadirio yangu ya kodi ya mwaka yalikuwa pungufu, TRA watatoza riba kuanzia lini?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "kiwango cha riba kwa makadirio madogo ya awamu za kodi ni kipi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "tax_interest_penalty_remission": [
+  {
+   "q": "Naweza kuomba TRA wanisamehe riba na adhabu?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nani ana mamlaka ya kusamehe adhabu ya kodi?",
+   "reg": "business",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Ni nani anayeweza kusamehe riba au adhabu ya kodi, na kwa sharti gani?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimepata adhabu ya TRA siwezi kulipa, naomba msamaha kwa nani?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "msamaha wa adhabu TRA",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Kamishna Mkuu anaweza kufuta riba ya kodi ikiwa kuna sababu ya msingi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "nikipewa adhabu ya kodi naombaje isamehewe?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "tax_interest_penalty_assessment_notice": [
+  {
+   "q": "TRA wakinitoza adhabu, wananipa taarifa gani?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nimepokea notisi ya riba na adhabu, naipingaje?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Notisi ya riba au adhabu kutoka TRA inapaswa kuonyesha mambo yapi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimepewa karatasi ya adhabu ya kodi, inatakiwa kuwa na nini ndani?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kupinga adhabu ya TRA",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "adhabu ikilipwa, hatari ya kosa la jinai inaisha?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "notisi ya adhabu ya TRA inaonyesha wapi na lini nitapinga?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "tax_late_payment_offence": [
+  {
+   "q": "Kuchelewa kulipa kodi ni kosa la jinai?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "faini ya kodi kubwa isiyolipwa kwa wakati ni shilingi ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mlipakodi asiyelipa kodi kwa wakati anaweza kuhukumiwa kifungo cha muda gani?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Nikichelewa kulipa kodi kubwa naweza kufungwa?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "kifungo cha kutolipa kodi",
+   "reg": "fragment",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "kodi ikizidi shilingi milioni moja nikichelewa, adhabu yake ni nini?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "faini ya kosa la kutolipa kodi kwa wakati ni kati ya shilingi ngapi na ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "tax_refund_timing_interest": [
+  {
+   "q": "Nimelipa kodi zaidi, nitarudishiwa baada ya muda gani?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "TRA wanatakiwa kuamua ombi la marejesho ndani ya siku ngapi?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Mlipakodi aliyelipa kodi kupita kiasi anaombaje marejesho?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nikiomba kurudishiwa pesa ya kodi niliyozidisha, ni lini nitapata?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "TRA wakichelewa kurudisha pesa, riba",
+   "reg": "fragment",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "marejesho ya kodi yanaombwa ndani ya miaka mingapi tangu nilipolipa?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "marejesho yakichelewa TRA inanilipa riba kuanzia tarehe gani?",
+   "reg": "business",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "tax_interest_current_percentage": [
+  {
+   "q": "Riba ya TRA kwa sasa ni asilimia ngapi?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "kiwango cha kisheria cha riba ya kodi kinapatikana wapi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Kiwango cha riba ya kodi isiyolipwa kinahesabiwa kwa msingi gani?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Naambiwa riba ya TRA hubadilika, naipata wapi asilimia ya sasa?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "asilimia ya riba ya kodi sasa",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Benki Kuu inatangaza kiwango gani kinachotumika kwa riba ya TRA?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "riba ya kodi inakokotolewa kwa kuzidisha kila mwezi, asilimia yake ni ipi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "tax_penalties_apply_to_which_taxes": [
+  {
+   "q": "Adhabu na riba za TRA zinahusu kodi zipi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "riba na adhabu zinatumika kwa SDL pia au PAYE na VAT tu?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Sheria ya Usimamizi wa Kodi inatumika kwa kodi gani?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Kodi ya zuio nayo ina adhabu na riba za TRA?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "adhabu za TRA zinahusu VAT?",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kodi ya mapato ikichelewa inakuwa na adhabu kama VAT?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "makosa ya kodi yanahusu kodi zote za TRA au baadhi tu?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "sdl_late_payment_consequence": [
+  {
+   "q": "Nikichelewa kulipa SDL kuna adhabu gani?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "faini ya kuchelewa ritani ya SDL ni shilingi ngapi kwa kampuni?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri anayechelewa kuwasilisha ritani ya SDL anakabiliwa na hatua zipi?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Nilichelewa kulipa kodi ya ujuzi ya wafanyakazi, nitatozwa nini?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "adhabu ya SDL kuchelewa",
+   "reg": "fragment",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "SDL ya mwezi uliopita sijalipa, riba na faini zinahesabiwaje?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "adhabu ya SDL kwa mtu binafsi ni shilingi ngapi kwa mwezi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "vat_late_payment_consequence": [
+  {
+   "q": "Nikichelewa kulipa VAT natozwa nini?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "faini ya VAT return iliyochelewa ni shilingi ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mtu aliyesajiliwa VAT anayechelewa kuwasilisha ritani anakabiliwa na adhabu gani?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Nimesahau kupeleka VAT ya mwezi, kuna adhabu?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "riba ya VAT iliyochelewa",
+   "reg": "fragment",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "ritani ya VAT ikichelewa, adhabu ni kwa kila mwezi?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "adhabu ya VAT kwa kampuni isiyowasilisha kwa wakati ni asilimia ngapi au shilingi ngapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "vat_return_due_and_payment": [
+  {
+   "q": "VAT return inapelekwa tarehe ngapi kila mwezi?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "nikiwa sina VAT ya kulipa mwezi huu bado nawasilisha ritani?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Mtu aliyesajiliwa VAT anatakiwa kuwasilisha ritani ya VAT lini?",
+   "reg": "formal",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Siku ya mwisho ya VAT ikiangukia wikendi, nawasilisha lini?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "mwisho wa kuwasilisha VAT",
+   "reg": "fragment",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "VAT ya mwezi wa Juni inawasilishwa kufikia lini?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "siku ya mwisho ya VAT ikiwa ni likizo, ritani inawasilishwa lini?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "vat_amend_return": [
+  {
+   "q": "Nimekosea VAT return, nairekebishaje?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "naweza kurekebisha ritani ya VAT ya miaka mingapi iliyopita?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Mlipakodi anaombaje kurekebisha ritani ya VAT iliyokosewa?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Kamishna anajibu ombi la kurekebisha ritani ndani ya siku ngapi?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "kurekebisha VAT return",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "ombi la kurekebisha ritani ya VAT linajibiwa kwa maandishi ndani ya muda gani?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "ritani ya VAT ya mwaka juzi ina kosa, bado naweza kuirekebisha?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "vat_decisions_you_may_ask_about": [
+  {
+   "q": "Maamuzi gani ya VAT naweza kuyapinga TRA?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kukataliwa kwa marejesho ya VAT ni uamuzi unaopingika?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni maamuzi yapi ya kodi chini ya Sheria ya VAT yanayoweza kupingwa?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "TRA wakikataa ombi langu la kuchelewa kuwasilisha VAT, naweza kupinga?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "maamuzi ya VAT yanayopingika",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "adhabu ya VAT niliyotozwa ni uamuzi ninaoweza kuupinga?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "ombi la kuongezewa muda wa kulipa VAT likikataliwa naweza kulipinga?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "wht_agent_failure_to_withhold": [
+  {
+   "q": "Sikukata kodi ya zuio nilipomlipa msambazaji, nini kitatokea?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "nikishindwa kuzuia withholding tax, nani analipa TRA?",
+   "reg": "business",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Wakala wa kodi ya zuio asiyezuia kodi anawajibika vipi?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Nililipa fundi bila kumkata kodi ya zuio, TRA wakidai nani analipa?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "nimeshindwa kuzuia kodi ya zuio",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "naweza kumdai aliyelipwa kodi ya zuio niliyoilipa TRA badala yake?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "kama sikukata zuio, aliyelipwa naye ana wajibu wa kulipa?",
+   "reg": "business",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "wht_agent_late_interest_not_recoverable": [
+  {
+   "q": "Nikichelewa kulipa kodi ya zuio, riba anailipa nani?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "naweza kumwambia supplier alipe riba ya zuio niliyochelewa?",
+   "reg": "business",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Riba ya kuchelewa kulipa kodi ya zuio ni mzigo wa nani?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Nilichelewa kupeleka kodi ya zuio TRA, riba ya kuchelewa nampa nani?",
+   "reg": "rural",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "riba ya withholding tax iliyochelewa",
+   "reg": "fragment",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "wakala akichelewa kulipa zuio anaweza kudai riba kutoka kwa aliyelipwa?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "riba ya kodi ya zuio ninayotozwa naweza kuikata kutoka kwa mpokeaji?",
+   "reg": "business",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "wcf_late_contribution_interest": [
+  {
+   "q": "Nikichelewa kulipa michango ya WCF kuna riba ya asilimia ngapi?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "WCF wanatoza riba gani kwa mwajiri anayechelewa kulipa?",
+   "reg": "business",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri aliyechelewesha michango ya fidia kwa wafanyakazi anaongezewa riba gani?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Nimechelewa kulipa fidia ya wafanyakazi, riba ni kiasi gani?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "riba ya WCF",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "riba ya kuchelewa kulipa WCF haizidi asilimia ngapi?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "michango ya WCF ikicheleweshwa kuna riba kwa kiasi kilichocheleweshwa?",
+   "reg": "business",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "wcf_assessment_non_payment_offence": [
+  {
+   "q": "Nisipolipa tathmini ya michango ya WCF nafanya kosa?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "tathmini ya WCF inapaswa kulipwa ndani ya siku ngapi za kazi?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri akikataa kulipa tathmini ya Mfuko wa Fidia anahukumiwa vipi?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "WCF wamenipa notisi ya malipo, nisipolipa nitafanywa nini?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "faini ya kutolipa tathmini WCF",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "baada ya notisi ya tathmini ya WCF nina muda gani kulipa?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "kosa la kutolipa tathmini ya WCF lina faini ya hadi shilingi ngapi?",
+   "reg": "business",
+   "ask": "P",
+   "split": "valid"
+  }
+ ]
+}

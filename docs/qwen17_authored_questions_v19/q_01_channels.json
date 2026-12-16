@@ -1,0 +1,882 @@
+{
+ "tra_pay_taxes_channel": [
+  {
+   "q": "Nalipaje PAYE na SDL ya mwezi huu kwa TRA?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "boss, kodi ya TRA inalipwa kupitia wapi, na control number naipataje?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Naomba kufahamu utaratibu wa kulipa kodi ya mapato kwa Mamlaka ya Mapato Tanzania.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Mimi nina duka dogo kijijini, kodi ya TRA nalipa kwa njia gani?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kulipa VAT TRA kwa simu",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Kodi ya zuio nilipie wapi nikishapata namba ya malipo?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "nataka kulipa deni langu la kodi TRA, nianzie wapi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "tra_portal_login": [
+  {
+   "q": "Nimesahau password ya Taxpayer Portal ya TRA, nifanyeje?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kwenye mtandao wa TRA naingia kwa jina gani, na nikisahau nywila nafanyaje?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Naomba maelezo ya jinsi ya kuingia kwenye mfumo wa TRA kwa mara ya kwanza.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "TRA portal inasema TIN haipo",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nimepewa TIN lakini siwezi kuingia kwenye mtandao wa TRA, shida ni nini?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "OTP ya TRA haikuja kwenye simu yangu, nawezaje kuweka upya nywila?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "nimepata TIN jana, naingiaje kwenye akaunti yangu ya kodi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "tra_file_return_where": [
+  {
+   "q": "Nawasilishaje ritani ya kodi kwa TRA?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nimekosea ritani niliyowasilisha, naweza kuirekebisha vipi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Ritani ya kodi inawasilishwa kwa njia zipi?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Sina kompyuta, naweza kupeleka ritani ya kodi ofisini TRA?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kufile return TRA mtandaoni",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "ritani ya kodi nikikosea najazaje nyingine?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "return ya mwezi huu naiwasilishia wapi, ofisini au mtandaoni?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "tra_return_due_dates": [
+  {
+   "q": "Ritani ya PAYE na SDL inawasilishwa tarehe ngapi kila mwezi?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "VAT return inatakiwa kuwa TRA siku gani ya mwezi?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Ni lini ritani ya kodi ya mapato ya kampuni inapaswa kuwasilishwa?",
+   "reg": "formal",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Mimi ni mtu binafsi, ritani yangu ya mwaka naipeleka lini?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "deadline ya return ya zuio",
+   "reg": "fragment",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "ritani ya VAT inatakiwa ifikapo tarehe ngapi?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "kampuni yangu ina muda gani baada ya mwaka wa hesabu kuisha kuwasilisha ritani?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "tra_payment_receipt": [
+  {
+   "q": "Nikilipa kodi TRA, risiti ya malipo naipata wapi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nimelipa kupitia portal, uthibitisho wa malipo naupataje?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Naomba kujua risiti ya malipo ya kodi hutolewa vipi baada ya kulipa.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nimelipa kodi, napataje karatasi ya kuonyesha nimelipa?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "risiti ya malipo ya TRA",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nikishalipa kodi mtandaoni, risiti inatoka yenyewe au naomba ofisini?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "nahitaji ushahidi wa malipo ya kodi kwa benki, nautoa wapi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "tra_pay_instalments_extension": [
+  {
+   "q": "Siwezi kulipa kodi yote kwa wakati, naweza kuomba muda zaidi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "naomba utaratibu wa kulipa deni la TRA kwa awamu, nafanyaje?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Mlipakodi anaombaje kuongezewa muda wa kulipa kodi?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Biashara imeyumba, naweza kuomba TRA wanisogezee tarehe ya kulipa?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kulipa kodi kwa awamu inawezekana",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nimeshindwa kulipa kodi mwezi huu, naomba kuongezewa muda kwa nani?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "kuomba kusogezewa tarehe ya kulipa kodi inafanyikaje?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "tra_tin_online_individual": [
+  {
+   "q": "Nitapataje TIN ya biashara yangu mtandaoni?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nikiomba TIN kwenye portal ya TRA nahitaji kuambatisha nini?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Naomba kufahamu hatua za kuomba Namba ya Mlipakodi kwa biashara ya mtu binafsi.",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nataka kuanza biashara ndogo, nahitaji barua gani ili nipate TIN?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kuomba TIN online",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "ili nipate TIN ya duka langu nahitaji nyaraka zipi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "fomu ya kuomba TIN ya mtu binafsi naijaza wapi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "tra_company_return_filer": [
+  {
+   "q": "TIN ya kampuni ninaipata wapi baada ya kusajili BRELA?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "nani anawasilisha taarifa za kodi za kampuni yetu TRA?",
+   "reg": "business",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Mkurugenzi anamteuaje mwakilishi wa kuwasilisha ritani za kampuni?",
+   "reg": "formal",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Tumesajili kampuni, namba ya usajili ndiyo TIN yetu?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "TIN ya kampuni ni namba gani",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kampuni ikisajiliwa, ni nani hufanya makadirio ya kodi na kuwasilisha PAYE?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "nimeanzisha kampuni, naombaje TIN yake TRA?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "tra_paye_sdl_monthly_return": [
+  {
+   "q": "Ritani ya SDL na PAYE ya kila mwezi naiwasilishaje?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "PAYE return ya mwezi huu nawasilisha kufikia tarehe ngapi?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri anawasilishaje ritani ya kila mwezi ya SDL na PAYE?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nina wafanyakazi, kodi yao ya mshahara naripoti wapi kila mwezi?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "return ya SDL mtandaoni",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "cheti cha SDL cha nusu mwaka kinawasilishwaje?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "ritani za mishahara zinawasilishwa kwa TRA lini kila mwezi?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "tra_withholding_certificate": [
+  {
+   "q": "Cheti cha kodi ya zuio nakipata wapi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nimekatwa withholding tax, hati yake naipakua kwenye portal ipi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Cheti cha zuio la kodi kinapatikana kupitia njia ipi?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nilikatwa kodi ya zuio, naweza kupata karatasi ya kuonyesha?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "certificate ya withholding TRA",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "aliyezuiwa kodi naye anaona hati kwenye akaunti yake ya TRA?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "kodi ya zuio inalipwa baada ya mwezi kuisha ndani ya siku ngapi?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "tra_vat_registration_online": [
+  {
+   "q": "Nasajili VAT kupitia mtandao wa TRA vipi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "baada ya kusajiliwa VAT napewa cheti gani?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Ombi la kusajiliwa kwa VAT linawasilishwaje kwa TRA?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Duka langu limefika kiwango, nasajiliwa VAT wapi?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kujisajili VAT online",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nikisajili VAT kwenye IDRAS napata nini mwishoni?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "usajili wa VAT unafanyikaje kwenye Taxpayer Portal?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "nssf_pay_contributions_channel": [
+  {
+   "q": "Michango ya NSSF ya wafanyakazi nailipaje kila mwezi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "baada ya kulipa NSSF kwa control number napeleka nini ofisini?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri anawasilishaje malipo ya michango ya NSSF?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nalipaje michango ya NSSF ya wafanyakazi wangu wawili?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "control number ya NSSF",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Hati ninayopeleka ofisi ya NSSF baada ya kulipa inaitwaje?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "michango ya NSSF inalipwa kupitia mfumo gani wa serikali?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "wcf_pay_contributions_channel": [
+  {
+   "q": "Nalipaje michango ya WCF kwa wafanyakazi wangu?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "control number ya WCF naipataje portal?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri anaruhusiwa kulipa michango ya WCF kwa njia zipi?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Naweza kulipa WCF kwa wakala wa benki?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kulipa WCF kwa mwaka mzima",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "naweza kulipa michango ya WCF robo mwaka mapema?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "michango ya WCF ya mwezi inatakiwa kulipwa baada ya mwezi kuisha ndani ya muda gani?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "wcf_register_where": [
+  {
+   "q": "Nasajili biashara yangu WCF wapi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "fomu za usajili wa WCF ni zipi na naziwasilisha wapi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri mpya anapaswa kujisajili WCF ndani ya muda gani?",
+   "reg": "formal",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Nimeajiri kijana wa kwanza, nikajisajili WCF ofisi gani?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "usajili WCF online",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "WCR-1 na WCR-2 ni fomu za nini?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "nikiajiri mfanyakazi wa kwanza nasajili WCF kufikia siku ngapi?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "wcf_particulars_after_february": [
+  {
+   "q": "Nimeanza biashara mwezi Machi, nawasilisha taarifa gani WCF?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "fomu ya WCR-2 inawasilishwa ndani ya siku ngapi?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri aliyeanza biashara baada ya Februari anawasilisha taarifa za biashara yake vipi kwa WCF?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nilianza biashara mwezi Julai, nafanyaje na WCF?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "fomu ya WCR-2 ni ya nani",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "biashara mpya ikianza mwezi Mei, taarifa za WCF zinatakiwa lini?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "nimeanza kuajiri baada ya Februari, WCF inataka nini?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "wcf_annual_return_of_earnings": [
+  {
+   "q": "Ritani ya mwaka ya WCF inawasilishwa tarehe ngapi?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "WCR-3 ni fomu gani na ninaijaza lini?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri anawasilishaje ritani ya mapato ya wafanyakazi kwa WCF kila mwaka?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Taarifa ya mishahara ya mwaka ya WCF naipeleka mwezi gani?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "return of earnings WCF",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri ana mwisho wa mwezi gani wa kuwasilisha taarifa za mapato za wafanyakazi kwa WCF?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "taarifa ya mapato ya mwaka ya kila mfanyakazi WCF naiwasilisha vipi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "wcf_report_accident_channel": [
+  {
+   "q": "Nitoe wapi taarifa ya ajali iliyotokea kazini?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "fomu ya WCN-1 inatumika kwa nini?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Taarifa ya ugonjwa au ajali ya kazini inawasilishwa kwa njia zipi?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Mfanyakazi wangu ameumia kazini, nampelekaje taarifa WCF?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kuripoti ajali kazini WCF",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "mfanyakazi akiumia anaweza kuniambia tu kwa maneno, au lazima aandike?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "WCF ina huduma ya mtandaoni ya kutoa taarifa ya ajali?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "brela_pay_channel": [
+  {
+   "q": "Nalipa ada za BRELA kwa njia gani?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "naweza kulipa BRELA kwa M-Pesa au Tigo Pesa?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Malipo ya huduma za BRELA yanapokelewa kupitia mfumo upi?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nalipia ada ya jina la biashara kwa simu, inawezekana?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kulipa ritani ya BRELA",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "ada ya ritani ya mwaka ya kampuni nailipa kupitia benki gani?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "BOS ya BRELA inapokea malipo ya mobile money?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "brela_online_account": [
+  {
+   "q": "Nafunguaje akaunti ya BRELA mtandaoni?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "ili nisajili kampuni mtandaoni nahitaji nini kwenye akaunti ya BRELA?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Mgeni anatumia nini kufungua akaunti ya huduma za BRELA?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nina NIDA, naweza kufungua akaunti ya BRELA kwa simu?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "akaunti ya BOS BRELA",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "BRELA ORS ilibadilika kuwa nini, na naingiaje?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "nahitaji barua pepe na namba ya simu kufungua akaunti ya BRELA?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "council_pay_levies_channel": [
+  {
+   "q": "Ushuru wa huduma wa halmashauri nalipaje?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "naweza kulipa ada ya leseni ya halmashauri kwa simu?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Halmashauri inapokea malipo ya ushuru kwa njia zipi?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Ushuru wa soko nalipa kwa mkusanyaji au benki?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kulipa ushuru wa halmashauri mtandaoni",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "mapato ya halmashauri yanawekwa akaunti gani ya benki?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "malipo ya ushuru wa halmashauri yanaruhusiwa kwa mifumo ya kielektroniki?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ]
+}

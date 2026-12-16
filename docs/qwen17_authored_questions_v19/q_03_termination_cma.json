@@ -1,0 +1,882 @@
+{
+ "unfair_termination_employer_must_prove": [
+  {
+   "q": "Mwajiri akinifukuza kazi, nani anatakiwa kuthibitisha kuwa ilikuwa halali?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "boss amenifukuza bila onyo, ni lazima aonyeshe sababu ya kweli?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Ni sababu zipi zinazokubalika kisheria kumwachisha kazi mfanyakazi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimefukuzwa kazini, mimi ndiye natakiwa kuthibitisha kuwa nilionewa?",
+   "reg": "rural",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "kufukuzwa kazi bila sababu",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mzigo wa kuthibitisha kuachishwa kazi kulikuwa halali uko kwa nani?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "utaratibu wa haki wa kumwachisha mfanyakazi ni upi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "unfair_termination_six_month_rule": [
+  {
+   "q": "Nimefanya kazi miezi mitano, nikifukuzwa naweza kudai kuachishwa isivyo halali?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "mfanyakazi aliyedumu chini ya miezi sita analindwa na sheria ya kufukuzwa kazi?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Mfanyakazi mpya analindwa na sheria dhidi ya kufukuzwa vibaya baada ya kukaa kazini kwa muda gani?",
+   "reg": "formal",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Nimeajiriwa wiki sita tu, nikifukuzwa nina haki ya kulalamika?",
+   "reg": "rural",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "miezi sita ya ajira ulinzi",
+   "reg": "fragment",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "mikataba miwili mfululizo ya miezi mitatu inahesabiwa kama miezi sita?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "nilifanya kazi miezi minne kisha nikafukuzwa, naweza kupeleka CMA?",
+   "reg": "business",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "unfair_termination_reasons_not_fair": [
+  {
+   "q": "Naweza kufukuzwa kazi kwa sababu ya ujauzito wangu?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mwajiri akinifukuza kwa kujiunga na chama cha wafanyakazi ni halali?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri hawezi kutumia sababu zipi kumfukuza mfanyakazi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimefukuzwa kwa sababu nina ulemavu, hiyo ni sababu halali?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kufukuzwa kwa sababu ya mgomo halali",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kumfukuza mfanyakazi kwa sababu ya ubaguzi kunaruhusiwa?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "nikidai haki zangu kisheria mwajiri anaweza kunifukuza kwa sababu hiyo?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "unfair_termination_remedies_compensation": [
+  {
+   "q": "Nikifukuzwa isivyo halali, CMA inaweza kuamuru nilipwe nini?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "fidia ya kufukuzwa kazi isivyo halali ni mshahara wa miezi mingapi angalau?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Msuluhishi akigundua kuachishwa kazi si halali, ana mamlaka ya kuamuru nini?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimefukuzwa vibaya, naweza kurudishwa kazini au kulipwa pesa?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "fidia ya kufukuzwa kazi",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "mahakama ya kazi ikiona nimefukuzwa vibaya inaweza kuniajiri tena?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "kuachishwa kazi isivyo halali kunalipwa fidia ya angalau miezi mingapi ya mshahara?",
+   "reg": "business",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "unfair_termination_refuses_reinstate": [
+  {
+   "q": "Mwajiri akikataa kunirudisha kazini baada ya amri, ananilipa nini?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "boss ameamriwa anirudishe kazini lakini anakataa, fidia ni miezi mingapi?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri asipotekeleza amri ya kumrudisha mfanyakazi kazini anawajibika vipi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimeshinda kesi ya kazi lakini mwajiri hataki kunipokea, nafanyaje?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mwajiri kukataa kunirudisha kazini",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "mwajiri akipuuza amri ya kunirudisha, fidia ni ya muda gani wa mshahara?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "mwajiri akikataa kunirudisha napata mshahara na stahili za kipindi chote?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "fixed_term_contract_breach_compensation": [
+  {
+   "q": "Mkataba wangu wa mwaka umekatishwa mapema, nalipwa nini?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "mwajiri amevunja mkataba wa muda maalum, fidia yake ikoje?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "Mkataba wa muda maalum ukivunjwa na mwajiri, mfanyakazi anaweza kudai nini?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nilikuwa na mkataba wa miezi kumi na mbili, nimeachishwa baada ya mitatu, nalipwa nini?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "fidia ya mkataba kuvunjwa",
+   "reg": "fragment",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "miezi iliyobaki ya mkataba wangu nalipwa kama mshahara?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "nimefukuzwa mkataba ukiwa na miezi sita imebaki, naweza kudai nini?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "termination_payments_due_on_exit": [
+  {
+   "q": "Ajira ikiisha, mwajiri anatakiwa kunilipa vitu gani?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "ninapoacha kazi nalipwa likizo ambayo sijachukua?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mfanyakazi ajira yake ikiisha ana haki ya malipo yapi kutoka kwa mwajiri?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimeacha kazi kijijini, nastahili kulipwa nini mwisho wa mwezi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "malipo ya mwisho wa ajira",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mwajiri akinifukuza anatakiwa kunilipa notisi pia?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "stahili za mwisho wa mkataba ni zipi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "termination_transport_to_recruitment_place": [
+  {
+   "q": "Ajira ikiisha, mwajiri ananisafirishia kurudi kwetu?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nimeajiriwa Dar nikatumwa Mwanza, kazi ikiisha nani analipa usafiri wangu?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Kazi ikiisha mbali na nilipoajiriwa, mwajiri ana jukumu gani kuhusu safari yangu ya kurudi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nilichukuliwa kijijini kufanya kazi mjini, nikiachishwa nasafirishwa kurudi?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nauli ya kurudi baada ya kuachishwa kazi",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mwajiri anaweza kunilipa posho ya usafiri badala ya kunisafirisha?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "mizigo yangu inasafirishwa na mwajiri nikiacha kazi mkoa mwingine?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "certificate_of_service_right": [
+  {
+   "q": "Nikiacha kazi nina haki ya kupewa cheti cha huduma?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "cheti cha huduma kinaandikwa nini ndani yake?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nani anapaswa kutoa cheti cha huduma ajira inapoisha?",
+   "reg": "formal",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri wangu hataki kunipa cheti cha kazi nilichofanya, ni haki yangu?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "cheti cha huduma",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "cheti cha kazi kinaonyesha tarehe nilizofanya kazi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "mwajiri akikataa kunipa cheti cha huduma nina hatua gani?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "retrenchment_employer_steps": [
+  {
+   "q": "Mwajiri akitaka kupunguza wafanyakazi anatakiwa kufanya nini kwanza?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kampuni inapunguza wafanyakazi kwa sababu ya hasara, taratibu ni zipi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri anayekusudia kupunguza wafanyakazi anapaswa kushauriana kuhusu mambo yapi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri anasema kazi imepungua, ananiambia lini kuhusu kupunguzwa?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kupunguzwa kazi taratibu",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "kabla ya kupunguza wafanyakazi, mwajiri anatoa taarifa gani?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "mashauriano ya kupunguza kazi yanahusu vigezo vya kuchagua nani aondoke?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "retrenchment_no_agreement_route": [
+  {
+   "q": "Mashauriano ya kupunguza kazi yakishindikana, hatua inayofuata ni ipi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "hatukukubaliana na mwajiri kuhusu kupunguzwa kazi, tunaenda wapi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Wafanyakazi na mwajiri wasipoelewana kuhusu kupunguzwa, mgogoro unapelekwa wapi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Tumekataa kupunguzwa kazi, mgogoro unapelekwa kwa nani?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kupunguzwa kazi bila makubaliano",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "usuluhishi ukishindwa kuhusu kupunguzwa kazi kinafuata nini?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "mgogoro wa kupunguzwa kazi unaishia kwenye uamuzi wa mahakama gani?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "retrenchment_severance_still_due": [
+  {
+   "q": "Nikipunguzwa kazi nastahili severance?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nimekaa miezi 14 kazini, nimepunguzwa, nalipwa severance?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Mfanyakazi aliyepunguzwa kwa mahitaji ya mwajiri anastahili malipo gani ya kiinua mgongo?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimekataa kazi mbadala nilipopunguzwa, bado nalipwa severance?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "severance ya kupunguzwa kazi",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "nikipunguzwa baada ya mwaka mmoja kamili, napata severance?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "nikikataa nafasi nyingine niliyopewa bila sababu nzuri napoteza kiinua mgongo?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "cma_what_it_is_and_does": [
+  {
+   "q": "CMA ni nini na inafanya kazi gani?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mgogoro wa kazi kati yangu na mwajiri unapelekwa CMA au mahakamani?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Taasisi ya CMA ina wajibu gani kwa wafanyakazi na waajiri?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri wangu na mimi hatuelewani, CMA ndiyo inatusaidia?",
+   "reg": "rural",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "CMA ni nini",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "CMA inaweza kusuluhisha na kuamua mgogoro wa kazi?",
+   "reg": "everyday",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "tume ya usuluhishi ilianzishwa na sheria gani?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "cma_referral_form_and_service": [
+  {
+   "q": "Napelekaje mgogoro wa kazi CMA?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nikipeleka ombi CMA ni lazima nimtumie mwajiri nakala?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Mgogoro wa kazi unawasilishwa CMA kwa utaratibu gani?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Nataka kulalamika CMA, naanza na nini?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "fomu ya CMA ya kupeleka mgogoro",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "CMA ikipokea ombi langu inateua msuluhishi lini?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "ni lazima nionyeshe nimemfikishia mwajiri nakala ya fomu ya CMA?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "cma_mediation_time_limit": [
+  {
+   "q": "Usuluhishi wa CMA unatakiwa kuisha ndani ya siku ngapi?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "msuluhishi ana muda gani kumaliza mgogoro tangu upelekwe CMA?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Muda wa juu wa kusuluhisha mgogoro wa kazi ni upi kisheria?",
+   "reg": "formal",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Nimepeleka kesi CMA, nasubiri siku ngapi hadi usuluhishi uishe?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "siku za usuluhishi CMA",
+   "reg": "fragment",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "pande zote zikikubaliana kwa maandishi, muda wa usuluhishi unaweza kuongezwa?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "usuluhishi wa mgogoro wangu wa kazi una kikomo cha siku ngapi?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "cma_after_failed_mediation": [
+  {
+   "q": "Usuluhishi ukishindwa nafanya nini ndani ya siku ngapi?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "baada ya mediation kushindikana kwa malalamiko ya kufukuzwa, naenda arbitration lini?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Mgogoro ukishindwa kusuluhishwa unapelekwa kwenye hatua gani?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Mwajiri na mimi hatukuelewana kwenye usuluhishi, nina siku ngapi kuendelea?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "usuluhishi umeshindwa hatua inayofuata",
+   "reg": "fragment",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "baada ya mediation kushindwa nina muda mfupi wa kuendelea na arbitration?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "kwa mgogoro wa maslahi, usuluhishi ukishindwa ninaweza kufanya nini?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "cma_non_attendance_consequences": [
+  {
+   "q": "Nisipohudhuria kikao cha CMA nitapata madhara gani?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "mwajiri wangu hakufika siku ya kikao CMA, nini kinafuata?",
+   "reg": "business",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Mtu aliyepeleka malalamiko lakini hakufika siku ya kikao anaweza kupata madhara gani?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Nilishindwa kufika CMA siku ile, kesi yangu imefutwa naweza kurudisha?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "kutohudhuria CMA",
+   "reg": "fragment",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "shauri lililofutwa kwa kutohudhuria linaweza kurejeshwa na nani?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "upande usiohudhuria msuluhishi anaandika nini kuhusu shauri?",
+   "reg": "business",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "cma_representation": [
+  {
+   "q": "Naweza kuwakilishwa na nani kwenye kikao cha CMA?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "ni lazima nipeleke wakili CMA au naweza kwenda mwenyewe?",
+   "reg": "business",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Katika usuluhishi wa CMA, ni watu gani wanaruhusiwa kumwakilisha mfanyakazi?",
+   "reg": "formal",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "Naweza kuomba kiongozi wa chama cha wafanyakazi anisaidie CMA?",
+   "reg": "rural",
+   "ask": "W",
+   "split": "train"
+  },
+  {
+   "q": "wakili CMA anaruhusiwa",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "mwajiri anaweza kuwakilishwa na nani kwenye usuluhishi?",
+   "reg": "everyday",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "mfanyakazi anaweza kuchagua mwakilishi binafsi kwenda CMA?",
+   "reg": "business",
+   "ask": "W",
+   "split": "valid"
+  }
+ ],
+ "cma_arbitration_award_and_effect": [
+  {
+   "q": "Msuluhishi wa kisheria anatoa tuzo ndani ya siku ngapi?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "tuzo ya CMA inamfunga mwajiri na mfanyakazi wote?",
+   "reg": "business",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Tuzo ya usuluhishi wa kisheria inatekelezwaje inapokuwa na mamlaka ya kisheria?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "Nimeshinda CMA, tuzo inatolewa baada ya muda gani?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "tuzo ya CMA inatekelezwa wapi",
+   "reg": "fragment",
+   "ask": "O",
+   "split": "train"
+  },
+  {
+   "q": "tuzo ya arbitration inatakiwa kuwa na maelezo ya sababu na saini ya msuluhishi?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "mwajiri akikataa kutekeleza tuzo naipeleka wapi?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "cma_ex_parte_and_revision_time_limits": [
+  {
+   "q": "Shauri langu limesikilizwa bila mimi, nina siku ngapi kuomba kulirudisha?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "nikitaka kupinga tuzo ya CMA kwa mapitio nina muda gani?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "Aliyeathirika na uamuzi wa upande mmoja anaweza kuomba kuondolewa kwa amri ndani ya siku ngapi?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "Kesi ilifutwa sikuwepo, naweza kuomba kuirudisha ndani ya siku ngapi?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "muda wa kuomba mapitio tuzo ya CMA",
+   "reg": "fragment",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "amri iliyotolewa bila mimi inaweza kuondolewa kwa kuomba ndani ya muda mfupi?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "sikuridhika na tuzo ya usuluhishi, napeleka ombi la mapitio wapi na lini?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ]
+}

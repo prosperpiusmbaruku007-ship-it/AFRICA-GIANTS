@@ -1,0 +1,140 @@
+tra_pay_taxes_channel|t|H|everyday|Nalipaje PAYE na SDL ya mwezi huu kwa TRA?
+tra_pay_taxes_channel|t|H|business|boss, kodi ya TRA inalipwa kupitia wapi, na control number naipataje?
+tra_pay_taxes_channel|t|H|formal|Naomba kufahamu utaratibu wa kulipa kodi ya mapato kwa Mamlaka ya Mapato Tanzania.
+tra_pay_taxes_channel|t|H|rural|Mimi nina duka dogo kijijini, kodi ya TRA nalipa kwa njia gani?
+tra_pay_taxes_channel|t|H|fragment|kulipa VAT TRA kwa simu
+tra_pay_taxes_channel|v|H|everyday|Kodi ya zuio nilipie wapi nikishapata namba ya malipo?
+tra_pay_taxes_channel|v|H|business|nataka kulipa deni langu la kodi TRA, nianzie wapi?
+tra_portal_login|t|H|everyday|Nimesahau password ya Taxpayer Portal ya TRA, nifanyeje?
+tra_portal_login|t|H|business|kwenye mtandao wa TRA naingia kwa jina gani, na nikisahau nywila nafanyaje?
+tra_portal_login|t|H|formal|Naomba maelezo ya jinsi ya kuingia kwenye mfumo wa TRA kwa mara ya kwanza.
+tra_portal_login|t|H|fragment|TRA portal inasema TIN haipo
+tra_portal_login|t|H|rural|Nimepewa TIN lakini siwezi kuingia kwenye mtandao wa TRA, shida ni nini?
+tra_portal_login|v|H|everyday|OTP ya TRA haikuja kwenye simu yangu, nawezaje kuweka upya nywila?
+tra_portal_login|v|H|business|nimepata TIN jana, naingiaje kwenye akaunti yangu ya kodi?
+tra_file_return_where|t|H|everyday|Nawasilishaje ritani ya kodi kwa TRA?
+tra_file_return_where|t|H|business|nimekosea ritani niliyowasilisha, naweza kuirekebisha vipi?
+tra_file_return_where|t|H|formal|Ritani ya kodi inawasilishwa kwa njia zipi?
+tra_file_return_where|t|H|rural|Sina kompyuta, naweza kupeleka ritani ya kodi ofisini TRA?
+tra_file_return_where|t|H|fragment|kufile return TRA mtandaoni
+tra_file_return_where|v|H|everyday|ritani ya kodi nikikosea najazaje nyingine?
+tra_file_return_where|v|H|business|return ya mwezi huu naiwasilishia wapi, ofisini au mtandaoni?
+tra_return_due_dates|t|D|everyday|Ritani ya PAYE na SDL inawasilishwa tarehe ngapi kila mwezi?
+tra_return_due_dates|t|D|business|VAT return inatakiwa kuwa TRA siku gani ya mwezi?
+tra_return_due_dates|t|D|formal|Ni lini ritani ya kodi ya mapato ya kampuni inapaswa kuwasilishwa?
+tra_return_due_dates|t|D|rural|Mimi ni mtu binafsi, ritani yangu ya mwaka naipeleka lini?
+tra_return_due_dates|t|D|fragment|deadline ya return ya zuio
+tra_return_due_dates|v|D|everyday|ritani ya VAT inatakiwa ifikapo tarehe ngapi?
+tra_return_due_dates|v|D|business|kampuni yangu ina muda gani baada ya mwaka wa hesabu kuisha kuwasilisha ritani?
+tra_payment_receipt|t|H|everyday|Nikilipa kodi TRA, risiti ya malipo naipata wapi?
+tra_payment_receipt|t|H|business|nimelipa kupitia portal, uthibitisho wa malipo naupataje?
+tra_payment_receipt|t|H|formal|Naomba kujua risiti ya malipo ya kodi hutolewa vipi baada ya kulipa.
+tra_payment_receipt|t|H|rural|Nimelipa kodi, napataje karatasi ya kuonyesha nimelipa?
+tra_payment_receipt|t|H|fragment|risiti ya malipo ya TRA
+tra_payment_receipt|v|H|everyday|nikishalipa kodi mtandaoni, risiti inatoka yenyewe au naomba ofisini?
+tra_payment_receipt|v|H|business|nahitaji ushahidi wa malipo ya kodi kwa benki, nautoa wapi?
+tra_pay_instalments_extension|t|H|everyday|Siwezi kulipa kodi yote kwa wakati, naweza kuomba muda zaidi?
+tra_pay_instalments_extension|t|H|business|naomba utaratibu wa kulipa deni la TRA kwa awamu, nafanyaje?
+tra_pay_instalments_extension|t|H|formal|Mlipakodi anaombaje kuongezewa muda wa kulipa kodi?
+tra_pay_instalments_extension|t|H|rural|Biashara imeyumba, naweza kuomba TRA wanisogezee tarehe ya kulipa?
+tra_pay_instalments_extension|t|H|fragment|kulipa kodi kwa awamu inawezekana
+tra_pay_instalments_extension|v|H|everyday|nimeshindwa kulipa kodi mwezi huu, naomba kuongezewa muda kwa nani?
+tra_pay_instalments_extension|v|H|business|kuomba kusogezewa tarehe ya kulipa kodi inafanyikaje?
+tra_tin_online_individual|t|H|everyday|Nitapataje TIN ya biashara yangu mtandaoni?
+tra_tin_online_individual|t|H|business|nikiomba TIN kwenye portal ya TRA nahitaji kuambatisha nini?
+tra_tin_online_individual|t|H|formal|Naomba kufahamu hatua za kuomba Namba ya Mlipakodi kwa biashara ya mtu binafsi.
+tra_tin_online_individual|t|H|rural|Nataka kuanza biashara ndogo, nahitaji barua gani ili nipate TIN?
+tra_tin_online_individual|t|H|fragment|kuomba TIN online
+tra_tin_online_individual|v|H|everyday|ili nipate TIN ya duka langu nahitaji nyaraka zipi?
+tra_tin_online_individual|v|H|business|fomu ya kuomba TIN ya mtu binafsi naijaza wapi?
+tra_company_return_filer|t|W|everyday|TIN ya kampuni ninaipata wapi baada ya kusajili BRELA?
+tra_company_return_filer|t|W|business|nani anawasilisha taarifa za kodi za kampuni yetu TRA?
+tra_company_return_filer|t|W|formal|Mkurugenzi anamteuaje mwakilishi wa kuwasilisha ritani za kampuni?
+tra_company_return_filer|t|H|rural|Tumesajili kampuni, namba ya usajili ndiyo TIN yetu?
+tra_company_return_filer|t|O|fragment|TIN ya kampuni ni namba gani
+tra_company_return_filer|v|W|everyday|kampuni ikisajiliwa, ni nani hufanya makadirio ya kodi na kuwasilisha PAYE?
+tra_company_return_filer|v|H|business|nimeanzisha kampuni, naombaje TIN yake TRA?
+tra_paye_sdl_monthly_return|t|H|everyday|Ritani ya SDL na PAYE ya kila mwezi naiwasilishaje?
+tra_paye_sdl_monthly_return|t|D|business|PAYE return ya mwezi huu nawasilisha kufikia tarehe ngapi?
+tra_paye_sdl_monthly_return|t|H|formal|Mwajiri anawasilishaje ritani ya kila mwezi ya SDL na PAYE?
+tra_paye_sdl_monthly_return|t|H|rural|Nina wafanyakazi, kodi yao ya mshahara naripoti wapi kila mwezi?
+tra_paye_sdl_monthly_return|t|H|fragment|return ya SDL mtandaoni
+tra_paye_sdl_monthly_return|v|H|everyday|cheti cha SDL cha nusu mwaka kinawasilishwaje?
+tra_paye_sdl_monthly_return|v|D|business|ritani za mishahara zinawasilishwa kwa TRA lini kila mwezi?
+tra_withholding_certificate|t|H|everyday|Cheti cha kodi ya zuio nakipata wapi?
+tra_withholding_certificate|t|H|business|nimekatwa withholding tax, hati yake naipakua kwenye portal ipi?
+tra_withholding_certificate|t|H|formal|Cheti cha zuio la kodi kinapatikana kupitia njia ipi?
+tra_withholding_certificate|t|H|rural|Nilikatwa kodi ya zuio, naweza kupata karatasi ya kuonyesha?
+tra_withholding_certificate|t|H|fragment|certificate ya withholding TRA
+tra_withholding_certificate|v|H|everyday|aliyezuiwa kodi naye anaona hati kwenye akaunti yake ya TRA?
+tra_withholding_certificate|v|D|business|kodi ya zuio inalipwa baada ya mwezi kuisha ndani ya siku ngapi?
+tra_vat_registration_online|t|H|everyday|Nasajili VAT kupitia mtandao wa TRA vipi?
+tra_vat_registration_online|t|H|business|baada ya kusajiliwa VAT napewa cheti gani?
+tra_vat_registration_online|t|H|formal|Ombi la kusajiliwa kwa VAT linawasilishwaje kwa TRA?
+tra_vat_registration_online|t|H|rural|Duka langu limefika kiwango, nasajiliwa VAT wapi?
+tra_vat_registration_online|t|H|fragment|kujisajili VAT online
+tra_vat_registration_online|v|H|everyday|nikisajili VAT kwenye IDRAS napata nini mwishoni?
+tra_vat_registration_online|v|H|business|usajili wa VAT unafanyikaje kwenye Taxpayer Portal?
+nssf_pay_contributions_channel|t|H|everyday|Michango ya NSSF ya wafanyakazi nailipaje kila mwezi?
+nssf_pay_contributions_channel|t|H|business|baada ya kulipa NSSF kwa control number napeleka nini ofisini?
+nssf_pay_contributions_channel|t|H|formal|Mwajiri anawasilishaje malipo ya michango ya NSSF?
+nssf_pay_contributions_channel|t|H|rural|Nalipaje michango ya NSSF ya wafanyakazi wangu wawili?
+nssf_pay_contributions_channel|t|H|fragment|control number ya NSSF
+nssf_pay_contributions_channel|v|H|everyday|Hati ninayopeleka ofisi ya NSSF baada ya kulipa inaitwaje?
+nssf_pay_contributions_channel|v|H|business|michango ya NSSF inalipwa kupitia mfumo gani wa serikali?
+wcf_pay_contributions_channel|t|H|everyday|Nalipaje michango ya WCF kwa wafanyakazi wangu?
+wcf_pay_contributions_channel|t|H|business|control number ya WCF naipataje portal?
+wcf_pay_contributions_channel|t|H|formal|Mwajiri anaruhusiwa kulipa michango ya WCF kwa njia zipi?
+wcf_pay_contributions_channel|t|H|rural|Naweza kulipa WCF kwa wakala wa benki?
+wcf_pay_contributions_channel|t|H|fragment|kulipa WCF kwa mwaka mzima
+wcf_pay_contributions_channel|v|H|everyday|naweza kulipa michango ya WCF robo mwaka mapema?
+wcf_pay_contributions_channel|v|D|business|michango ya WCF ya mwezi inatakiwa kulipwa baada ya mwezi kuisha ndani ya muda gani?
+wcf_register_where|t|H|everyday|Nasajili biashara yangu WCF wapi?
+wcf_register_where|t|H|business|fomu za usajili wa WCF ni zipi na naziwasilisha wapi?
+wcf_register_where|t|D|formal|Mwajiri mpya anapaswa kujisajili WCF ndani ya muda gani?
+wcf_register_where|t|H|rural|Nimeajiri kijana wa kwanza, nikajisajili WCF ofisi gani?
+wcf_register_where|t|H|fragment|usajili WCF online
+wcf_register_where|v|H|everyday|WCR-1 na WCR-2 ni fomu za nini?
+wcf_register_where|v|D|business|nikiajiri mfanyakazi wa kwanza nasajili WCF kufikia siku ngapi?
+wcf_particulars_after_february|t|H|everyday|Nimeanza biashara mwezi Machi, nawasilisha taarifa gani WCF?
+wcf_particulars_after_february|t|D|business|fomu ya WCR-2 inawasilishwa ndani ya siku ngapi?
+wcf_particulars_after_february|t|H|formal|Mwajiri aliyeanza biashara baada ya Februari anawasilisha taarifa za biashara yake vipi kwa WCF?
+wcf_particulars_after_february|t|H|rural|Nilianza biashara mwezi Julai, nafanyaje na WCF?
+wcf_particulars_after_february|t|O|fragment|fomu ya WCR-2 ni ya nani
+wcf_particulars_after_february|v|D|everyday|biashara mpya ikianza mwezi Mei, taarifa za WCF zinatakiwa lini?
+wcf_particulars_after_february|v|H|business|nimeanza kuajiri baada ya Februari, WCF inataka nini?
+wcf_annual_return_of_earnings|t|D|everyday|Ritani ya mwaka ya WCF inawasilishwa tarehe ngapi?
+wcf_annual_return_of_earnings|t|H|business|WCR-3 ni fomu gani na ninaijaza lini?
+wcf_annual_return_of_earnings|t|H|formal|Mwajiri anawasilishaje ritani ya mapato ya wafanyakazi kwa WCF kila mwaka?
+wcf_annual_return_of_earnings|t|D|rural|Taarifa ya mishahara ya mwaka ya WCF naipeleka mwezi gani?
+wcf_annual_return_of_earnings|t|O|fragment|return of earnings WCF
+wcf_annual_return_of_earnings|v|D|everyday|Mwajiri ana mwisho wa mwezi gani wa kuwasilisha taarifa za mapato za wafanyakazi kwa WCF?
+wcf_annual_return_of_earnings|v|H|business|taarifa ya mapato ya mwaka ya kila mfanyakazi WCF naiwasilisha vipi?
+wcf_report_accident_channel|t|H|everyday|Nitoe wapi taarifa ya ajali iliyotokea kazini?
+wcf_report_accident_channel|t|H|business|fomu ya WCN-1 inatumika kwa nini?
+wcf_report_accident_channel|t|H|formal|Taarifa ya ugonjwa au ajali ya kazini inawasilishwa kwa njia zipi?
+wcf_report_accident_channel|t|H|rural|Mfanyakazi wangu ameumia kazini, nampelekaje taarifa WCF?
+wcf_report_accident_channel|t|H|fragment|kuripoti ajali kazini WCF
+wcf_report_accident_channel|v|H|everyday|mfanyakazi akiumia anaweza kuniambia tu kwa maneno, au lazima aandike?
+wcf_report_accident_channel|v|H|business|WCF ina huduma ya mtandaoni ya kutoa taarifa ya ajali?
+brela_pay_channel|t|H|everyday|Nalipa ada za BRELA kwa njia gani?
+brela_pay_channel|t|H|business|naweza kulipa BRELA kwa M-Pesa au Tigo Pesa?
+brela_pay_channel|t|H|formal|Malipo ya huduma za BRELA yanapokelewa kupitia mfumo upi?
+brela_pay_channel|t|H|rural|Nalipia ada ya jina la biashara kwa simu, inawezekana?
+brela_pay_channel|t|H|fragment|kulipa ritani ya BRELA
+brela_pay_channel|v|H|everyday|ada ya ritani ya mwaka ya kampuni nailipa kupitia benki gani?
+brela_pay_channel|v|H|business|BOS ya BRELA inapokea malipo ya mobile money?
+brela_online_account|t|H|everyday|Nafunguaje akaunti ya BRELA mtandaoni?
+brela_online_account|t|H|business|ili nisajili kampuni mtandaoni nahitaji nini kwenye akaunti ya BRELA?
+brela_online_account|t|H|formal|Mgeni anatumia nini kufungua akaunti ya huduma za BRELA?
+brela_online_account|t|H|rural|Nina NIDA, naweza kufungua akaunti ya BRELA kwa simu?
+brela_online_account|t|H|fragment|akaunti ya BOS BRELA
+brela_online_account|v|H|everyday|BRELA ORS ilibadilika kuwa nini, na naingiaje?
+brela_online_account|v|H|business|nahitaji barua pepe na namba ya simu kufungua akaunti ya BRELA?
+council_pay_levies_channel|t|H|everyday|Ushuru wa huduma wa halmashauri nalipaje?
+council_pay_levies_channel|t|H|business|naweza kulipa ada ya leseni ya halmashauri kwa simu?
+council_pay_levies_channel|t|H|formal|Halmashauri inapokea malipo ya ushuru kwa njia zipi?
+council_pay_levies_channel|t|H|rural|Ushuru wa soko nalipa kwa mkusanyaji au benki?
+council_pay_levies_channel|t|H|fragment|kulipa ushuru wa halmashauri mtandaoni
+council_pay_levies_channel|v|H|everyday|mapato ya halmashauri yanawekwa akaunti gani ya benki?
+council_pay_levies_channel|v|H|business|malipo ya ushuru wa halmashauri yanaruhusiwa kwa mifumo ya kielektroniki?
