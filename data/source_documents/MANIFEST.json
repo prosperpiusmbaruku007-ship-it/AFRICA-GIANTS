@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 127,
-    "declared": 76,
+    "files": 133,
+    "declared": 82,
     "undeclared": 51,
     "superseded": 4
   },
@@ -411,6 +411,66 @@
       "edition": "The Labour Laws (Amendments) Act, 2025 (Act No. 4 of 2025), Gazette Supplement 14 March 2025; copy hosted by FB Attorneys",
       "edition_evidence": "page 1: 'No. 4 The Labour Laws (Amendments) Act, 2025 ... ARRANGEMENT OF SECTIONS'; s.8 adds s.33(8) (premature birth: paid maternity leave from birth up to the completion of 40 weeks of pregnancy and the s.33(6) period within the leave cycle); s.9 inserts 'or in case of premature birth 7 days,' into s.34(1)(a) ONLY (the 3 days and the 4 days are the ELRA's own text, not this Act's). Fetched with curl from fbattorneys.co.tz 2026-12-04 (R28 pass for answer cards 016 and 017).",
       "superseded": false
+    },
+    "nssf/benefit_funeral-grant_20261216T0350Z.html": {
+      "sha256": "a3d9c6cc8b47a541b0e7c5c71dcaa94c4b52669ab6e3801945ff679215fd5330",
+      "bytes": 31706,
+      "captured_local_mtime_utc": "2026-12-16T00:51:28Z",
+      "kind": "portal",
+      "edition": "live capture of nssf.go.tz/benefits/funeral-grant at 2026-12-16 (about 03:50Z)",
+      "edition_evidence": "fetched with curl, 31706 bytes, sha256 a3d9c6cc8b47a541... (prefix). The capture date is IN THE FILENAME. Page title 'Funeral Grant'; no edition or instrument is stated on the page; used as the authority's own dated statement (strength B) where the NSSF Act defers to regulations or the Board.",
+      "superseded": false,
+      "note": "Authority page (B), dated capture; not the instrument."
+    },
+    "nssf/benefit_maternity-benefits_20261216T0350Z.html": {
+      "sha256": "aba00617ce5a559790bc3024ebfc29bfddf90b8957021dbbfeb5b587ddd84195",
+      "bytes": 33041,
+      "captured_local_mtime_utc": "2026-12-16T00:51:28Z",
+      "kind": "portal",
+      "edition": "live capture of nssf.go.tz/benefits/maternity-benefits at 2026-12-16 (about 03:50Z)",
+      "edition_evidence": "fetched with curl, 33041 bytes, sha256 aba00617ce5a5597... (prefix). The capture date is IN THE FILENAME. Page title 'Maternity Benefits'; no edition or instrument is stated on the page; used as the authority's own dated statement (strength B) where the NSSF Act defers to regulations or the Board.",
+      "superseded": false,
+      "note": "Authority page (B), dated capture; not the instrument."
+    },
+    "nssf/benefit_old-age-pension_20261216T0350Z.html": {
+      "sha256": "5ecf9ea730c613063f4bcd07959ed9bda9c6ad528bb652238fba1f1683c22219",
+      "bytes": 34474,
+      "captured_local_mtime_utc": "2026-12-16T00:51:28Z",
+      "kind": "portal",
+      "edition": "live capture of nssf.go.tz/benefits/old-age-pension at 2026-12-16 (about 03:50Z)",
+      "edition_evidence": "fetched with curl, 34474 bytes, sha256 5ecf9ea730c61306... (prefix). The capture date is IN THE FILENAME. Page title 'Old Age Pension'; no edition or instrument is stated on the page; used as the authority's own dated statement (strength B) where the NSSF Act defers to regulations or the Board.",
+      "superseded": false,
+      "note": "Authority page (B), dated capture; not the instrument."
+    },
+    "nssf/benefit_social-health-insurance_20261216T0350Z.html": {
+      "sha256": "a266d20039a42c87877b412ca218fdfabf1285d9e671ffd9c2eb67a1b9d48759",
+      "bytes": 31123,
+      "captured_local_mtime_utc": "2026-12-16T00:51:28Z",
+      "kind": "portal",
+      "edition": "live capture of nssf.go.tz/benefits/social-health-insurance at 2026-12-16 (about 03:50Z)",
+      "edition_evidence": "fetched with curl, 31123 bytes, sha256 a266d20039a42c87... (prefix). The capture date is IN THE FILENAME. Page title 'Social Health Benefit'; no edition or instrument is stated on the page; used as the authority's own dated statement (strength B) where the NSSF Act defers to regulations or the Board.",
+      "superseded": false,
+      "note": "Authority page (B), dated capture; not the instrument."
+    },
+    "nssf/benefit_survivors-pension_20261216T0350Z.html": {
+      "sha256": "23b66aa4063bd9ed5f3db3f4f8184665131540d65c16078995f5e04f3c0a5dfb",
+      "bytes": 31594,
+      "captured_local_mtime_utc": "2026-12-16T00:51:28Z",
+      "kind": "portal",
+      "edition": "live capture of nssf.go.tz/benefits/survivors-pension at 2026-12-16 (about 03:50Z)",
+      "edition_evidence": "fetched with curl, 31594 bytes, sha256 23b66aa4063bd9ed... (prefix). The capture date is IN THE FILENAME. Page title 'Survivors' Pension'; no edition or instrument is stated on the page; used as the authority's own dated statement (strength B) where the NSSF Act defers to regulations or the Board.",
+      "superseded": false,
+      "note": "Authority page (B), dated capture; not the instrument."
+    },
+    "nssf/benefit_unemployment-benefit_20261216T0350Z.html": {
+      "sha256": "5de9d24740521df4226464d2811f98759f93b57766d8000de002bf30be8e18ef",
+      "bytes": 30920,
+      "captured_local_mtime_utc": "2026-12-16T00:51:28Z",
+      "kind": "portal",
+      "edition": "live capture of nssf.go.tz/benefits/unemployment-benefit at 2026-12-16 (about 03:50Z)",
+      "edition_evidence": "fetched with curl, 30920 bytes, sha256 5de9d24740521df4... (prefix). The capture date is IN THE FILENAME. Page title 'Unemployment Benefit'; no edition or instrument is stated on the page; used as the authority's own dated statement (strength B) where the NSSF Act defers to regulations or the Board.",
+      "superseded": false,
+      "note": "Authority page (B), dated capture; not the instrument."
     },
     "nssf/nssf_act_cap50.pdf": {
       "sha256": "b7600960ee46fa67777c7905d7a4da74d270d4bcf8df15b70727e921c70192dc",

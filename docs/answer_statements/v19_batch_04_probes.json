@@ -1,0 +1,71 @@
+{
+ "_what": "Batch-local retrieval probes for v19 batch 4, authored from the statement text only (not from any sealed or eval item).",
+ "probes": {
+  "wcf_temporary_disablement_pay": [
+   "Nimeumia kazini na siwezi kufanya kazi, WCF itanilipa asilimia ngapi ya mshahara?"
+  ],
+  "wcf_temporary_disablement_duration": [
+   "Nimeumwa siku mbili kutokana na ajali kazini, nitalipwa?"
+  ],
+  "wcf_employer_pays_first_month": [
+   "Nani analipa fidia ya mwezi wa kwanza baada ya ajali kazini?"
+  ],
+  "wcf_permanent_disablement_pension": [
+   "Nimepoteza mkono kazini, nitalipwa pensheni au mkupuo?"
+  ],
+  "wcf_constant_attendant_care_grant": [
+   "Nimelemaa kazini nahitaji mtu wa kunisaidia, kuna posho?"
+  ],
+  "wcf_death_benefit_spouse": [
+   "Mume wangu amefariki ajali kazini, WCF inanilipa nini?"
+  ],
+  "wcf_death_benefit_children": [
+   "Baba wa watoto wangu amefariki kazini, watoto wanalipwa nini?"
+  ],
+  "wcf_death_benefit_other_dependants": [
+   "Mwanangu amefariki kazini hana mke wala mtoto, mimi mzazi nalipwa?"
+  ],
+  "wcf_who_is_a_dependant": [
+   "Nani anahesabiwa mtegemezi wa mfanyakazi aliyekufa kazini?"
+  ],
+  "wcf_funeral_grant": [
+   "WCF inalipa gharama za mazishi ya mfanyakazi aliyekufa kazini?"
+  ],
+  "wcf_medical_aid_two_years": [
+   "Matibabu ya jeraha la kazini yanalipwa kwa muda gani na WCF?"
+  ],
+  "wcf_serious_misconduct_exception": [
+   "Nimeumia kwa uzembe wangu mwenyewe kazini, bado nalipwa fidia?"
+  ],
+  "wcf_earnings_basis": [
+   "Fidia ya WCF inahesabiwa kwa mshahara gani, pamoja na nyongeza?"
+  ],
+  "nssf_benefit_types": [
+   "NSSF inalipa mafao gani?"
+  ],
+  "nssf_retirement_special_lump_sum": [
+   "Nimestaafu lakini sijatimiza michango 180 ya NSSF, napata nini?"
+  ],
+  "nssf_pension_formula_since_2022": [
+   "Pensheni ya NSSF inakokotolewaje nikistaafu?"
+  ],
+  "nssf_invalidity_pension": [
+   "Nimepata ulemavu siwezi kufanya kazi, NSSF inalipa pensheni ya ulemavu?"
+  ],
+  "nssf_survivors_pension": [
+   "Mume wangu mwanachama wa NSSF amefariki, napata nini?"
+  ],
+  "nssf_survivors_pension_duration": [
+   "Mjane analipwa pensheni ya NSSF kwa muda gani?"
+  ],
+  "nssf_funeral_grant": [
+   "NSSF inalipa gharama za mazishi ya mwanachama kiasi gani?"
+  ],
+  "nssf_maternity_claim_and_instalments": [
+   "Fao la uzazi la NSSF linalipwa lini na dai lifanywe ndani ya siku ngapi?"
+  ],
+  "nssf_unemployment_benefit": [
+   "Nimeachishwa kazi, naweza kupata fao la kukosa ajira NSSF?"
+  ]
+ }
+}
