@@ -634,6 +634,20 @@ DECLARED = {
         'note': 'Authority page (B), dated capture; not the instrument.',
         'superseded': False,
     },
+    'brela/brela_services_registration-of-business-names_20261216T0118Z.html': {
+        'kind': 'portal',
+        'edition': 'live capture of brela.go.tz/services/registration-of-business-names at 2026-12-16 (about 01:18Z)',
+        'edition_evidence': "fetched with curl, 34198 bytes, sha256 179bb4e5752c7a3a... (prefix). The capture date is IN THE FILENAME. Business name registration page (Swahili): who may register, criteria, the 10 steps; no edition or instrument is stated on the page (strength B, the authority's own dated statement).",
+        'note': 'Authority page (B), dated capture; procedure and criteria as BRELA states them.',
+        'superseded': False,
+    },
+    'brela/brela_services_trade-and-service-marks_20261216T0118Z.html': {
+        'kind': 'portal',
+        'edition': 'live capture of brela.go.tz/services/trade-and-service-marks at 2026-12-16 (about 01:18Z)',
+        'edition_evidence': "fetched with curl, 33031 bytes, sha256 29663ea07036d7de... (prefix). The capture date is IN THE FILENAME. page served at that URL is the industrial-licence (Utoaji wa Leseni za Viwanda) page, not trademarks; no edition or instrument is stated on the page (strength B, the authority's own dated statement).",
+        'note': 'Authority page (B), dated capture; procedure and criteria as BRELA states them.',
+        'superseded': False,
+    },
     'wcf/contribution_20261215T105912Z.html': {
         'kind': 'portal',
         'edition': 'live capture of wcf.go.tz/pages/contribution at 2026-12-15T10:59:12Z',

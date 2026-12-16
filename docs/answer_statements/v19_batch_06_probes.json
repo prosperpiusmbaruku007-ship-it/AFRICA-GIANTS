@@ -1,0 +1,18 @@
+{
+ "_what": "Batch-local retrieval probes for v19 batch 6, authored from the statement text only (not from any sealed or eval item).",
+ "probes": {
+  "company_registration_who_needs_what": ["Nataka kusajili kampuni, nahitaji vitu gani?"],
+  "company_registration_online_steps": ["Nasajili kampuni BRELA mtandaoni kwa hatua zipi?"],
+  "company_minimum_directors_and_members": ["Naweza kusajili kampuni peke yangu bila mkurugenzi wa pili?"],
+  "company_registration_statement_contents": ["Wamiliki manufaa wa kampuni ni nini na ninaripoti taarifa gani?"],
+  "company_private_company_meaning": ["Kampuni binafsi ni nini na wanahisa wangapi?"],
+  "business_name_who_can_register": ["Nani anaweza kusajili jina la biashara na masharti ni yapi?"],
+  "business_name_registration_steps": ["Nasajili jina la biashara BRELA vipi?"],
+  "trademark_registration_criteria_documents": ["Nataka kusajili nembo ya biashara yangu, vigezo ni vipi?"],
+  "trademark_registration_steps": ["Hatua za kusajili alama ya biashara BRELA ni zipi?"],
+  "trademark_foreigners_and_companies": ["Mgeni anaweza kusajili alama ya biashara Tanzania moja kwa moja?"],
+  "trademark_stages_after_filing": ["Nimetuma maombi ya nembo, hatua zinazofuata ni zipi?"],
+  "industrial_licence_small_or_large": ["Kiwanda kidogo ni kile chenye uwekezaji wa shilingi ngapi?"],
+  "industrial_licence_steps_documents": ["Nahitaji nyaraka gani kupata leseni ya kiwanda BRELA?"]
+ }
+}

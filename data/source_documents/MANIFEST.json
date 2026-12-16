@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 133,
-    "declared": 82,
+    "files": 135,
+    "declared": 84,
     "undeclared": 51,
     "superseded": 4
   },
@@ -190,6 +190,16 @@
       "superseded": false,
       "note": "Regulator service page, not the instrument; no year label, effective date unknown."
     },
+    "brela/brela_services_registration-of-business-names_20261216T0118Z.html": {
+      "sha256": "179bb4e5752c7a3a8a8d5d04261c89f64e38dcf5e65bf4569c593946da8bc126",
+      "bytes": 34198,
+      "captured_local_mtime_utc": "2026-12-16T01:34:31Z",
+      "kind": "portal",
+      "edition": "live capture of brela.go.tz/services/registration-of-business-names at 2026-12-16 (about 01:18Z)",
+      "edition_evidence": "fetched with curl, 34198 bytes, sha256 179bb4e5752c7a3a... (prefix). The capture date is IN THE FILENAME. Business name registration page (Swahili): who may register, criteria, the 10 steps; no edition or instrument is stated on the page (strength B, the authority's own dated statement).",
+      "superseded": false,
+      "note": "Authority page (B), dated capture; procedure and criteria as BRELA states them."
+    },
     "brela/brela_services_registration-of-companies_20261207T182818Z.html": {
       "sha256": "746933122d58af47b9975fa577a89e9f748e6ee003e66d2ed9c05c705bbdd85c",
       "bytes": 34646,
@@ -199,6 +209,16 @@
       "edition_evidence": "fetched with curl, 34646 bytes, sha256 746933122d58af47... (prefix). The capture timestamp is IN THE FILENAME. The page states no processing time (read for the BRELA re-reads, docs/r28_reads_2026_12_07_batch11.md).",
       "superseded": false,
       "note": "Regulator service page, not the instrument; no year label, effective date unknown."
+    },
+    "brela/brela_services_trade-and-service-marks_20261216T0118Z.html": {
+      "sha256": "29663ea07036d7de04903345b8608e3824955caca933ce0efb2267b61af88f2f",
+      "bytes": 33031,
+      "captured_local_mtime_utc": "2026-12-16T01:34:31Z",
+      "kind": "portal",
+      "edition": "live capture of brela.go.tz/services/trade-and-service-marks at 2026-12-16 (about 01:18Z)",
+      "edition_evidence": "fetched with curl, 33031 bytes, sha256 29663ea07036d7de... (prefix). The capture date is IN THE FILENAME. page served at that URL is the industrial-licence (Utoaji wa Leseni za Viwanda) page, not trademarks; no edition or instrument is stated on the page (strength B, the authority's own dated statement).",
+      "superseded": false,
+      "note": "Authority page (B), dated capture; procedure and criteria as BRELA states them."
     },
     "brela/business_licensing_act_cap101_re2023.pdf": {
       "sha256": "650aa1c794384100c164faa2da574d217c35e982cb898acb5f7520e8b95a5e87",
