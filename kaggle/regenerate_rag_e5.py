@@ -694,7 +694,7 @@ critical_queries = [
     # levy -- the same two-row ambiguity that made bare 'ss.437-447' and bare 'asilimia 10'
     # unusable. Both anchors below carry the SUBJECT and the CLAIM, not a bare figure.
     ('NSSF fine ceiling is ten million, not one hundred thousand (Cap.50 s.76(1))', 'query: Nisipolipa michango ya NSSF kabisa, nitatozwa faini ya kiasi gani?', ['kosa la NSSF ni TZS 10,000,000']),
-    ('NSSF deadline is one month after month-end, not the 10th (Cap.50 s.14(1))', 'query: Michango ya NSSF ya mwezi huu inatakiwa kulipwa lini?', ['ndani ya MWEZI MMOJA baada ya mwisho wa mwezi']),
+    ('NSSF deadline is one month after month-end, not the 10th (Cap.50 s.14(1))', 'query: Michango ya NSSF ya mwezi huu inatakiwa kulipwa lini?', ['MMOJA baada ya mwisho wa mwezi wa mishahara']),   # 2026-12-16: was '...baada ya mwisho wa mwezi', which the NEW wcf_pay_contributions_channel row (a different levy) also carries -> ambiguous; 'wa mishahara' is row 63 only
     # ── BRELA'S REPLACED FEE SCHEDULE, 2026-10-06 ──────────────────────────────────
     # ext_15 VERBATIM, and it is a SECOND guard on the same question as the Part XII guard above
     # rather than a replacement for it -- the two check different limbs of the same row and the
@@ -828,6 +828,11 @@ ACCEPTED_AMBIGUOUS = {
     # rotted, which is why it rotted silently. Row numbers are now named by KEY instead, which
     # an insertion cannot move.
     'OSHA/WCF small-count (Q14 verbatim)',
+    # 2026-12-16 (v19 index package), adjudicated benign: every row an anchor matches states the SAME correct fact, so passing on any of them is a correct answer to the guard's question.
+    #   PAYE 7th: paye_remittance_deadline + the NEW tra_return_due_dates + tra_paye_sdl_monthly_return all say PAYE/SDL returns are due the 7th of the following month (locked fact paye_remittance_deadline).
+    #   council 'non-corporate': council_service_levy_non_corporate_conflict + ..._schedule_conflict_current both state the same statutory conflict and tell the asker to ask the council in writing.
+    'PAYE payment deadline (coverage batch 2026-11-13)',
+    'Council service levy non-corporate conflict (new fact)',
 }
 
 _anchor_pass = True
