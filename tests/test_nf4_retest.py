@@ -12,6 +12,7 @@ import nf4_retest_score as NS          # noqa: E402
 import nf4_retest_worker as NW         # noqa: E402
 
 SET = os.path.join(REPO, "eval/controls/nf4_retest_2026_12_10/retest_set.json")
+PHRASE_PIN_WHEN_RUN = "7cc25b059d342f215299b72a18506555cabdadeb1061bf2e94391c040cac51af"
 
 
 def _set():
@@ -66,7 +67,11 @@ def test_writer_reply_uses_the_pipelines_own_composition():
 def test_the_notebook_pins_match_the_files():
     nb = json.load(io.open(os.path.join(REPO, "qwen17_kaggle", "nf4_retest_qwen17.ipynb"), encoding="utf-8"))
     src = "".join("".join(c["source"]) for c in nb["cells"])
-    for rel in ("scripts/qwen17/nf4_retest_worker.py", "eval/controls/nf4_retest_2026_12_10/retest_set.json", "chike/core_v2/phrase.py"):
+    for rel in ("scripts/qwen17/nf4_retest_worker.py", "eval/controls/nf4_retest_2026_12_10/retest_set.json"):
         h = hashlib.sha256(io.open(os.path.join(REPO, rel), "rb").read().replace(b"\r\n", b"\n")).hexdigest()
         assert h in src, "the notebook pins a stale %s: regenerate it" % rel
+    # chike/core_v2/phrase.py: the notebook pins the file AS IT WAS WHEN THE RETEST RAN (MAX_FACTS 2). The live file moved on 2026-12-16 (v19 plan item 3, MAX_FACTS 3, founder-approved), so the pin is the
+    # recorded historical sha, and the notebook MUST be regenerated before any re-run (the retest is a finished experiment; the generator `make_nf4_retest_notebook.py` has drifted from the committed notebook
+    # and `test_notebook_names_resolve` blocks a blind regeneration: that repair belongs to whoever re-runs it).
+    assert PHRASE_PIN_WHEN_RUN in src, "the notebook no longer pins the phrase.py it ran against"
     assert 'ADAPTER_REVISION = "a0923094f062cf16a4f315e45b48fac5bf7f4886"' in src and 'ADAPTER_SUBDIR   = "checkpoints/latest"' in src
