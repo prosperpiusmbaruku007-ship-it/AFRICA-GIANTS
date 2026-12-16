@@ -1,0 +1,292 @@
+{
+ "cma_after_failed_mediation": [
+  {
+   "q": "Nimefukuzwa kazi na usuluhishi umeshindwa, naweza kupeleka mgogoro wapi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "usuluhishi wa kufukuzwa kazi ukifeli nifanye nini hatua inayofuata?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "mediation ya malalamiko yangu ya kazi haikufaulu, naendelea vipi?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "usuluhishi wa kufukuzwa kazi ukishindwa nina muda gani kuendelea?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "company_minimum_directors_and_members": [
+  {
+   "q": "Wakurugenzi wawili ni lazima kwa kila kampuni?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "mkurugenzi mmoja anatosha kwa kampuni ya mtu mmoja?",
+   "reg": "business",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "Naweza kuwa mkurugenzi pekee wa kampuni yangu?",
+   "reg": "rural",
+   "ask": "T",
+   "split": "train"
+  },
+  {
+   "q": "idadi ndogo ya wakurugenzi wanaotakiwa kwenye kampuni ni ngapi?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "Kampuni ya dhima ndogo ya mwanahisa mmoja inahitaji wakurugenzi wangapi?",
+   "reg": "formal",
+   "ask": "T",
+   "split": "valid"
+  }
+ ],
+ "nssf_pension_formula_since_2022": [
+  {
+   "q": "Pensheni ya mwaka ya NSSF inakokotolewaje?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "kipengele cha mgawanyo kwenye pensheni ya NSSF ni nini hasa?",
+   "reg": "business",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "mapato ya miaka bora ya kazi yanahesabiwaje kwenye pensheni ya NSSF?",
+   "reg": "formal",
+   "ask": "R",
+   "split": "train"
+  },
+  {
+   "q": "pensheni ya NSSF inategemea idadi ya michango niliyochangia?",
+   "reg": "everyday",
+   "ask": "R",
+   "split": "valid"
+  },
+  {
+   "q": "nikistaafu NSSF wanahesabu pensheni yangu kwa mapato ya miaka mingapi?",
+   "reg": "rural",
+   "ask": "R",
+   "split": "valid"
+  }
+ ],
+ "tax_late_filing_penalty": [
+  {
+   "q": "ritani ya kampuni ikichelewa adhabu ya kila mwezi inaongezeka vipi?",
+   "reg": "business",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Adhabu ya ritani iliyochelewa inatozwa kila mwezi wa ucheleweshaji?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Adhabu ya kuchelewesha ritani ya kodi huchaguliwa kati ya vipimo gani viwili?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "Nimechelewa kuleta ritani ya kodi, natozwa kila mwezi?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "faini ya ritani iliyochelewa ni asilimia ya kodi iliyokadiriwa?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "tax_refund_timing_interest": [
+  {
+   "q": "Nikilipa kodi kupita kiasi naombaje marejesho?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "marejesho ya kodi yanaombwa kwa maandishi au kwa simu?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nina muda gani wa kuomba marejesho ya kodi niliyozidisha?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "nilizidisha kulipa kodi mwaka jana, bado naweza kuomba kurudishiwa?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "Mlipakodi anayedai marejesho ya kodi anawasilisha ombi lake kwa njia gani?",
+   "reg": "formal",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "tra_file_return_where": [
+  {
+   "q": "Ritani ya kodi nawasilisha ofisini TRA au mtandaoni?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "nawezaje kuwasilisha ritani yangu ya kodi?",
+   "reg": "business",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "naweza kupeleka ritani yangu mkononi ofisi ya TRA?",
+   "reg": "rural",
+   "ask": "H",
+   "split": "train"
+  },
+  {
+   "q": "ritani ya kodi inawasilishwa kupitia portal au ofisini kwa mkono?",
+   "reg": "everyday",
+   "ask": "H",
+   "split": "valid"
+  },
+  {
+   "q": "naweza kuwasilisha ritani ya kodi bila kwenda ofisini TRA?",
+   "reg": "business",
+   "ask": "H",
+   "split": "valid"
+  }
+ ],
+ "vat_late_payment_consequence": [
+  {
+   "q": "Ritani ya VAT ikichelewa kuna riba na adhabu?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "nikichelewa kulipa VAT natozwa riba pamoja na adhabu ya kila mwezi?",
+   "reg": "business",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "VAT iliyochelewa inatozwa riba ya kisheria?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "Nimechelewa kuleta VAT ya duka, TRA wananitoza nini?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "valid"
+  },
+  {
+   "q": "Mlipakodi wa VAT anayechelewa kuwasilisha ritani anakabiliwa na riba na adhabu gani?",
+   "reg": "formal",
+   "ask": "P",
+   "split": "valid"
+  }
+ ],
+ "vat_return_due_and_payment": [
+  {
+   "q": "Ritani ya VAT inawasilishwa kila mwezi hata nisipokuwa na VAT ya kulipa?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "VAT return ni ya kila mwezi au kila robo mwaka?",
+   "reg": "business",
+   "ask": "D",
+   "split": "train"
+  },
+  {
+   "q": "nisipokuwa na VAT ya kulipa naweza kuruka ritani ya mwezi huo?",
+   "reg": "everyday",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "VAT ya duka langu naripoti mara ngapi kwa mwaka?",
+   "reg": "rural",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "VAT ya kampuni iliyosajiliwa naiwasilisha mara ngapi?",
+   "reg": "formal",
+   "ask": "D",
+   "split": "valid"
+  }
+ ],
+ "wcf_assessment_non_payment_offence": [
+  {
+   "q": "Kutolipa tathmini ya WCF kuna faini?",
+   "reg": "everyday",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "mwajiri akikataa kulipa michango ya WCF anahukumiwa?",
+   "reg": "business",
+   "ask": "P",
+   "split": "train"
+  },
+  {
+   "q": "Sijalipa tathmini ya Mfuko wa Fidia, nitapata kesi?",
+   "reg": "rural",
+   "ask": "P",
+   "split": "train"
+  }
+ ],
+ "wcf_temporary_disablement_duration": [
+  {
+   "q": "ulemavu wa muda wa wiki moja unalipwa fidia?",
+   "reg": "everyday",
+   "ask": "T",
+   "split": "valid"
+  },
+  {
+   "q": "malipo ya ulemavu wa muda yanaendelea mpaka lini?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "nimeumia kazini nimekaa wiki nzima nyumbani, nalipwa?",
+   "reg": "rural",
+   "ask": "T",
+   "split": "valid"
+  }
+ ]
+}

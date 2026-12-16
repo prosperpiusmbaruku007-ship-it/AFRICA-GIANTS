@@ -1,0 +1,45 @@
+cma_after_failed_mediation|t|H|everyday|Nimefukuzwa kazi na usuluhishi umeshindwa, naweza kupeleka mgogoro wapi?
+cma_after_failed_mediation|v|H|business|usuluhishi wa kufukuzwa kazi ukifeli nifanye nini hatua inayofuata?
+cma_after_failed_mediation|v|H|everyday|mediation ya malalamiko yangu ya kazi haikufaulu, naendelea vipi?
+cma_after_failed_mediation|v|D|rural|usuluhishi wa kufukuzwa kazi ukishindwa nina muda gani kuendelea?
+company_minimum_directors_and_members|t|T|everyday|Wakurugenzi wawili ni lazima kwa kila kampuni?
+company_minimum_directors_and_members|t|T|business|mkurugenzi mmoja anatosha kwa kampuni ya mtu mmoja?
+company_minimum_directors_and_members|t|T|rural|Naweza kuwa mkurugenzi pekee wa kampuni yangu?
+company_minimum_directors_and_members|v|T|everyday|idadi ndogo ya wakurugenzi wanaotakiwa kwenye kampuni ni ngapi?
+company_minimum_directors_and_members|v|T|formal|Kampuni ya dhima ndogo ya mwanahisa mmoja inahitaji wakurugenzi wangapi?
+nssf_pension_formula_since_2022|t|R|everyday|Pensheni ya mwaka ya NSSF inakokotolewaje?
+nssf_pension_formula_since_2022|t|R|business|kipengele cha mgawanyo kwenye pensheni ya NSSF ni nini hasa?
+nssf_pension_formula_since_2022|t|R|formal|mapato ya miaka bora ya kazi yanahesabiwaje kwenye pensheni ya NSSF?
+nssf_pension_formula_since_2022|v|R|everyday|pensheni ya NSSF inategemea idadi ya michango niliyochangia?
+nssf_pension_formula_since_2022|v|R|rural|nikistaafu NSSF wanahesabu pensheni yangu kwa mapato ya miaka mingapi?
+tax_late_filing_penalty|t|P|business|ritani ya kampuni ikichelewa adhabu ya kila mwezi inaongezeka vipi?
+tax_late_filing_penalty|t|P|everyday|Adhabu ya ritani iliyochelewa inatozwa kila mwezi wa ucheleweshaji?
+tax_late_filing_penalty|v|P|formal|Adhabu ya kuchelewesha ritani ya kodi huchaguliwa kati ya vipimo gani viwili?
+tax_late_filing_penalty|v|P|rural|Nimechelewa kuleta ritani ya kodi, natozwa kila mwezi?
+tax_late_filing_penalty|v|P|everyday|faini ya ritani iliyochelewa ni asilimia ya kodi iliyokadiriwa?
+tax_refund_timing_interest|t|H|everyday|Nikilipa kodi kupita kiasi naombaje marejesho?
+tax_refund_timing_interest|t|H|business|marejesho ya kodi yanaombwa kwa maandishi au kwa simu?
+tax_refund_timing_interest|v|D|everyday|nina muda gani wa kuomba marejesho ya kodi niliyozidisha?
+tax_refund_timing_interest|v|H|rural|nilizidisha kulipa kodi mwaka jana, bado naweza kuomba kurudishiwa?
+tax_refund_timing_interest|v|H|formal|Mlipakodi anayedai marejesho ya kodi anawasilisha ombi lake kwa njia gani?
+tra_file_return_where|t|H|everyday|Ritani ya kodi nawasilisha ofisini TRA au mtandaoni?
+tra_file_return_where|t|H|business|nawezaje kuwasilisha ritani yangu ya kodi?
+tra_file_return_where|t|H|rural|naweza kupeleka ritani yangu mkononi ofisi ya TRA?
+tra_file_return_where|v|H|everyday|ritani ya kodi inawasilishwa kupitia portal au ofisini kwa mkono?
+tra_file_return_where|v|H|business|naweza kuwasilisha ritani ya kodi bila kwenda ofisini TRA?
+vat_late_payment_consequence|t|P|everyday|Ritani ya VAT ikichelewa kuna riba na adhabu?
+vat_late_payment_consequence|t|P|business|nikichelewa kulipa VAT natozwa riba pamoja na adhabu ya kila mwezi?
+vat_late_payment_consequence|v|P|everyday|VAT iliyochelewa inatozwa riba ya kisheria?
+vat_late_payment_consequence|v|P|rural|Nimechelewa kuleta VAT ya duka, TRA wananitoza nini?
+vat_late_payment_consequence|v|P|formal|Mlipakodi wa VAT anayechelewa kuwasilisha ritani anakabiliwa na riba na adhabu gani?
+vat_return_due_and_payment|t|D|everyday|Ritani ya VAT inawasilishwa kila mwezi hata nisipokuwa na VAT ya kulipa?
+vat_return_due_and_payment|t|D|business|VAT return ni ya kila mwezi au kila robo mwaka?
+vat_return_due_and_payment|v|D|everyday|nisipokuwa na VAT ya kulipa naweza kuruka ritani ya mwezi huo?
+vat_return_due_and_payment|v|D|rural|VAT ya duka langu naripoti mara ngapi kwa mwaka?
+vat_return_due_and_payment|v|D|formal|VAT ya kampuni iliyosajiliwa naiwasilisha mara ngapi?
+wcf_assessment_non_payment_offence|t|P|everyday|Kutolipa tathmini ya WCF kuna faini?
+wcf_assessment_non_payment_offence|t|P|business|mwajiri akikataa kulipa michango ya WCF anahukumiwa?
+wcf_assessment_non_payment_offence|t|P|rural|Sijalipa tathmini ya Mfuko wa Fidia, nitapata kesi?
+wcf_temporary_disablement_duration|v|T|everyday|ulemavu wa muda wa wiki moja unalipwa fidia?
+wcf_temporary_disablement_duration|v|D|business|malipo ya ulemavu wa muda yanaendelea mpaka lini?
+wcf_temporary_disablement_duration|v|T|rural|nimeumia kazini nimekaa wiki nzima nyumbani, nalipwa?

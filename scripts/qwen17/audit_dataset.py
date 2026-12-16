@@ -98,7 +98,8 @@ def a3(r, B=None):
         out.append("14,000,000 as an EFD figure")
     if re.search(r"\b16\s*%|asilimia\s+16\b", a, re.I) and re.search(r"vat", a, re.I) and not _VAT16_OK.search(a):
         out.append("16% VAT stated as in force")
-    if _CONTACT.search(a):
+    import build_dataset as _B0                                      # v19: a sentence copied verbatim from an APPROVED v19 statement is exempt (build_dataset.without_v19_approved_sentences; a no-op unless CHIKE_V19_SOURCES is set)
+    if _CONTACT.search(_B0.without_v19_approved_sentences(a)):
         out.append("contact-with-TRA claim")
     return out
 

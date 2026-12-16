@@ -877,6 +877,24 @@ def sealed_questions():
     return out
 
 
+_V19_SENTS = None
+
+
+def without_v19_approved_sentences(ans):
+    """v19 ONLY (CHIKE_V19_SOURCES set; otherwise a no-op, so every v17/v18 check is unchanged). A sentence copied VERBATIM from a founder-approved v19 statement is removed before the authority / contact-claim tests: the registration, payment and portal
+    statements are approved with their address and their steps ("tembelea brela.go.tz", "taxpayerportal.tra.go.tz", "namba ya simu") and cannot be served otherwise. Only a verbatim sentence of an APPROVED text is exempt; an address or a contact claim the
+    model writes itself, and every `thibitisha na ...` line, is still tested. Pending the founder's confirmation (docs/decisions/2026-12-16_v19_data_round.md); reversible by unsetting the flag."""
+    global _V19_SENTS
+    if not SR.INCLUDE_V19:
+        return ans
+    if _V19_SENTS is None:
+        _V19_SENTS = {x for t in SR.approved_statements().values() for x in sentences(t)}
+    for x in sorted(_V19_SENTS, key=len, reverse=True):
+        if x in ans:
+            ans = ans.replace(x, " ")
+    return ans
+
+
 _ID_PAT = re.compile(r"\b(?:19|20)\d{2}\b|\d{9,}|\b\d{3}-\d{3}-\d{3}\b|\bITX\s?[\d.]+\w*|ukurasa wa \d+|kifungu cha \d+|tarehe \d+|asilimia \d+|\d+\s?%|\b0\d{2}[\d ]{6,}|\b\d{1,2}\s+au\s+\d{1,2}\b")
 _HEADCOUNT_RX = re.compile(r"wafanyakazi\s+(\d{1,4})\b|\b(\d{1,4})\s+wafanyakazi\b", re.I)
 _VERIFIED_SENTENCES = None
@@ -985,7 +1003,7 @@ def check_row(r):
             _wu = _GROUND.where_url(q, r["facts"])
             if _GROUND.WHERE_RX.search(ans) and not (_wu and _wu in ans):
                 f.append("where_url_not_in_facts")                                  # the address must be one a SHOWN fact holds, and the question must ask where
-            if _AUTH.search(_GROUND.WHERE_RX.sub(" ", ans)):
+            if _AUTH.search(_GROUND.WHERE_RX.sub(" ", without_v19_approved_sentences(ans))):
                 f.append("authority_text")
             if any(re.search(r"\b(?:null|None)\b", x) for x in r["facts"]):
                 f.append("null_in_fact")                                            # a literal null / None in a shown fact (the penalty_imprisonment rows, 2026-12-12) teaches the model to copy index debris

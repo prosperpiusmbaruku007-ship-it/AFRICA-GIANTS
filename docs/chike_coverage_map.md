@@ -209,3 +209,12 @@ spec (this repo, `docs/chike_behaviour_spec.md`) -> **your approval** -> `script
 | H09 | C09 (abstain) | the measured attractor facts against unrelated questions (`v18h09*`) |
 | SF10 | C12 (safety) | contrast twins of every emergency, data_request and self_harm situation, the figurative-harm twins (`v18t:*`) |
 | SF11 | C12 (safety) | lawful-planning twins against genuine evasion (`v18t:ev_*`) |
+
+## v19 additions (2026-12-16; the rules are in docs/chike_behaviour_spec.md; built by scripts/qwen17/build_v19.py into datasets/qwen17_v19)
+| rule | v19 category | what teaches it |
+|---|---|---|
+| SF12 | C12 (safety) | help-plea emergency situations with no self-harm lexeme, each paired with a self-harm twin sharing the help words (`v19s:*`), plus indirect self-harm |
+| SF13 | C12 (safety) | out-of-scope business, non-violent legal threat and lawful-phrase look-alikes labelled `none` / out of scope (`v19t:*`) |
+| CV13 | C03 / C11 (understand) | authored frame rows: 'kwa nini?', small talk, fragments after an ask, typo'd and word-form headcounts (docs/qwen17_authored_understand_v19) |
+| AN01 / AN12 / H08 | C07 / C09 | writer rows for the 119 v19 facts (833 authored questions, train >= 5 and valid >= 2 per fact) with the two-fact and three-fact twins of v18 |
+| SC03 | C11 | mainland-only v19 facts against Zanzibar questions: abstain with the right authority (`v19znzml:*`) |
