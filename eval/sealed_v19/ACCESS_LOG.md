@@ -25,3 +25,6 @@ Separation rules in force for this session (founder's instruction, v19 index gro
 
 ## 2026-12-16 — index-regen / v19 data session (append-only)
 Separation rules in force as before. At session start this session ran `ls eval/sealed_v19` (file names only) and displayed the LAST 15 LINES of this ACCESS_LOG.md (log text, no sealed item); MANIFEST.json and every other sealed file were not opened. Private repo not touched. Decision note, diagnosis, eval results, judge400, hold-outs, conversation suites and sealed probes not read.
+
+## 2026-12-16 (later) — v19 step 4/5 session continuation (append-only)
+Separation rules unchanged. Read: MANIFEST.json top-level fields only (private repo name/path, file sha256) to make scripts/sealed_v19/overlap_check.py verify the frozen file and print only counts + ids. The private repo, the sealed items, the diagnosis, eval results, judge400, hold-outs, conversation suites and sealed probes were NOT opened. The overlap check against the sealed set is run by the FOUNDER on the built datasets/qwen17_v19.

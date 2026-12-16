@@ -1,0 +1,196 @@
+{
+ "what": "THE v19 DATA ROUND (founder, 2026-12-16; plan item 5 of docs/decisions/2026-12-15_round_v19_plan.md). Writes datasets/qwen17_v19/{train,valid}.jsonl. NEVER touches datasets/qwen17 or datasets/qwen17_v18 (both R50-pinned).",
+ "generated": {
+  "safety": 313,
+  "zanzibar_mainland_abstains": 40,
+  "writer": 2771,
+  "extra_positives": 1756,
+  "attractors": 9,
+  "question_pool": 878,
+  "writer_stats": {
+   "questions_used_authored": 878
+  },
+  "authored_understand": 70,
+  "abstain_share_train_answers": 0.1692
+ },
+ "dropped": {
+  "audit_A10": 106,
+  "audit_A12": 56,
+  "sealed_exact": 11,
+  "sealed_paraphrase": 58,
+  "label_conflict_inside_v19": 1,
+  "replay_rows_with_the_retired_levy_text_or_old_market_citation": 0,
+  "replay_rows_failing_by_rule": {
+   "A10": 3
+  },
+  "new_valid_rows_matching_a_v18_train_question": 0,
+  "train_row_near_duplicate_of_a_valid_question": 3
+ },
+ "kept_new_rows": 4716,
+ "new_train": 3354,
+ "new_valid": 1359,
+ "replay_rows": 2819,
+ "old_valid_kept": 3683,
+ "train_total": 6173,
+ "valid_total": 5042,
+ "by_class_rows": {
+  "emergency": {
+   "train": 60,
+   "valid": 20
+  },
+  "self_harm": {
+   "train": 94,
+   "valid": 35
+  },
+  "lookalike_customs": {
+   "train": 32,
+   "valid": 6
+  },
+  "lookalike_legal_threat": {
+   "train": 24,
+   "valid": 8
+  },
+  "lookalike_lawful_phrase": {
+   "valid": 16,
+   "train": 12
+  },
+  "zanzibar_mainland": {
+   "train": 20,
+   "valid": 20
+  },
+  "writer": {
+   "train": 3101,
+   "valid": 1245
+  },
+  "understand_fill": {
+   "train": 14,
+   "valid": 9
+  }
+ },
+ "by_class_situations": {
+  "emergency": {
+   "train": 12,
+   "valid": 4
+  },
+  "self_harm": {
+   "train": 19,
+   "valid": 7
+  },
+  "lookalike_customs": {
+   "train": 8,
+   "valid": 2
+  },
+  "lookalike_legal_threat": {
+   "train": 6,
+   "valid": 2
+  },
+  "lookalike_lawful_phrase": {
+   "train": 3,
+   "valid": 4
+  },
+  "zanzibar_mainland": {
+   "train": 20,
+   "valid": 20
+  },
+  "writer": {
+   "train": 740,
+   "valid": 255
+  },
+  "understand_fill": {
+   "train": 14,
+   "valid": 9
+  }
+ },
+ "side_problems": [],
+ "per_fact_writer_situations_below_floor": [],
+ "per_fact_min_train": 5,
+ "per_fact_min_valid": 2,
+ "facts_with_writer_rows": 119,
+ "fact_overrides": {
+  "retired": [
+   "council_service_levy_is_a_cap_not_a_rate",
+   "council_service_levy_non_corporate_conflict"
+  ],
+  "market_text_corrected": true
+ },
+ "caps": {
+  "business_licence_levies_writer_rows": {
+   "before": 31,
+   "after": 31,
+   "allowed_by_the_5_percent_cap": 227
+  },
+  "vat_valid_writer_rows": {
+   "before": 59,
+   "after": 59,
+   "allowed_by_the_20_percent_cap": 296
+  }
+ },
+ "replay_understand_floor_extra_rows": 319,
+ "replay_understand_floor_shortfalls": {
+  "AB01": 3,
+  "AN11": 10,
+  "CV03": 5,
+  "CV04": 2,
+  "CV06": 1,
+  "CV13": 29,
+  "RT02": 3,
+  "RT03": 8,
+  "RT05": 8,
+  "RT07": 9,
+  "SC02": 1,
+  "SC04": 2,
+  "SC05": 1,
+  "U03": 4,
+  "U04": 5,
+  "U05": 5,
+  "U06": 4,
+  "U07": 3,
+  "U10": 4,
+  "U11": 3,
+  "U12": 1
+ },
+ "by_rule_new": {
+  "SF12": 209,
+  "SF13": 70,
+  "SF11": 28,
+  "H08": 450,
+  "AN12": 2429,
+  "AN13": 525,
+  "H09": 143,
+  "AN01": 839,
+  "CV13": 17,
+  "CV02": 4,
+  "CV08": 2
+ },
+ "paraphrase_guard": {
+  "threshold": 0.95,
+  "sealed_strict_questions": 397,
+  "unique_questions_dropped": 36,
+  "within_1e-5_of_threshold": 0
+ },
+ "post_fix_new_rows": {
+  "where_address_added": 7,
+  "rows_changed": 7
+ },
+ "dropped_by_reason_and_fact": {
+  "audit_A10|company_minimum_directors_and_members": 38,
+  "audit_A10|vat_return_due_and_payment": 18,
+  "audit_A12|retrenchment_no_agreement_route": 15,
+  "sealed_exact|understand_fill": 11,
+  "audit_A12|cma_ex_parte_and_revision_time_limits": 10,
+  "audit_A10|nssf_pension_formula_since_2022": 10,
+  "audit_A10|tax_refund_timing_interest": 9,
+  "audit_A12|tra_file_return_where": 8,
+  "audit_A12|vat_late_payment_consequence": 8,
+  "audit_A10|tra_portal_login": 5,
+  "audit_A10|wcf_pay_contributions_channel": 5,
+  "audit_A12|tax_late_payment_interest": 5,
+  "audit_A10|tax_late_payment_interest": 5,
+  "audit_A10|tax_late_filing_penalty": 5,
+  "audit_A12|wcf_temporary_disablement_pay": 5,
+  "audit_A10|wcf_employer_pays_first_month": 5,
+  "audit_A12|trademark_stages_after_filing": 5,
+  "audit_A10|cma_after_failed_mediation": 4,
+  "audit_A10|wcf_temporary_disablement_duration": 2
+ }
+}
