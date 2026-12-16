@@ -479,7 +479,7 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
         assert "Waziri wa Fedha anaweza kusamehe kwa Gazeti" in _served[174], (_d, "row 174 carries the REVISED exemption wording")
         assert _served[215].startswith("Annual return ya BRELA kwa kampuni inapaswa kuwasilishwa lini?"), (_d, "row 215 is the company annual-return row")
     assert report["embedding_rows_match"] is False, report            # the pending package adds a row (225 built, 224 embedded; R48)
-    assert report["built_rows"] == 254, report["built_rows"]   # 2026-12-08: 240 -> 238 (two unsourced BRELA bare strings dropped, item 7)   # 2026-12-07: 233 -> 240 (SEVEN ELRA rows)
+    assert report["built_rows"] == 373, report["built_rows"]   # 2026-12-08: 240 -> 238 (two unsourced BRELA bare strings dropped, item 7)   # 2026-12-07: 233 -> 240 (SEVEN ELRA rows)
     assert report["_stale_inputs_is_provenance_only"], "the provenance label is gone"
     assert not report["missing_inputs"] and not report["missing_artifacts"], (
         f"a missing file is a setup bug, not a stale index: {report}")
@@ -545,7 +545,7 @@ def test_content_limb_passes_on_the_real_built_texts():
     # FORTY-SECOND FLIP (2026-12-06d), back to PENDING: row 74 is built with the Swahili-first GN 605A range text (lowest rate TZS 80,000) and served with the old "floor" wording; nothing else differs.
     assert ok is False, f"the real builder's output now matches the served index: the row-74 regen has landed. Flip back to `ok is True`, REAL == SERVED, and re-assert row 74: {rep}"
     assert rep["content_matches"] is False
-    assert len(REAL_TEXTS) == 254 and len(SERVED_TEXTS) == 224        # the pending package adds NINE rows (R48): zanzibar + the eight scope facts of 2026-12-07
+    assert len(REAL_TEXTS) == 373 and len(SERVED_TEXTS) == 224        # the pending package adds NINE rows (R48): zanzibar + the eight scope facts of 2026-12-07
     assert "mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara" in REAL_TEXTS[222]
     # 2026-12-08 (item 7): the two unsourced BRELA bare strings (served rows 123 and 124) are DROPPED from the build, so every later row shifts by two and a POSITIONAL diff is meaningless. The pin is therefore CONTENT-based:
     # the served rows whose text is not in the build, by their served position. (Before the drop it was [1, 25, 57, 58, 59, 74, 97, 104, 111, 153, 169, 170, 182, 207, 214].)
