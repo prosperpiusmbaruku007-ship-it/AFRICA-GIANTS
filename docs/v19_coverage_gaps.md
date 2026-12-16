@@ -1,8 +1,8 @@
 # v18 coverage gaps (measured against `docs/decisions/2026-12-12_v18_coverage_floors.md`)
 
-Data: `datasets/qwen17_v19` (audit report sha256 `8c97a6cf5c771cfbd03539c810b54d574fcf517e1823b70bc4a9873115a2e24c`), 11215 rows. Harness: `eval/controls/measure_v19_coverage_floors_2026_12_16.py` (read-only). Floors and definitions are the pre-registered ones; nothing was tuned. Nothing was authored or rebuilt.
+Data: `datasets/qwen17_v19` (audit report sha256 `506ce8e81d8e35de9eed245380c5807c69dd3f10bbbca419466dfaac96deac83`), 11437 rows. Harness: `eval/controls/measure_v19_coverage_floors_2026_12_16.py` (read-only). Floors and definitions are the pre-registered ones; nothing was tuned. Nothing was authored or rebuilt.
 
-**145 gaps** across floors a-f (a 8, b 101, c 31, d 5). 230 servable locked facts measured; 0 facts are UNDER-SOURCED for valid (fewer than 6 situations in total, so the valid floor does not apply).
+**139 gaps** across floors a-f (a 8, b 101, c 30). 230 servable locked facts measured; 0 facts are UNDER-SOURCED for valid (fewer than 6 situations in total, so the valid floor does not apply).
 
 
 ## Floor a: writer answers per topic (train >= 150, valid >= 30): 8 gap(s)
@@ -21,7 +21,7 @@ Data: `datasets/qwen17_v19` (audit report sha256 `8c97a6cf5c771cfbd03539c810b54d
 ## Floor e: topic share of the writer rows (<= 20%): 0 gap(s)
 
 
-## Floor c: understand rules (train >= 40, valid >= 10): 31 gap(s)
+## Floor c: understand rules (train >= 40, valid >= 10): 30 gap(s)
 
 | what | side | current | floor |
 |---|---|---|---|
@@ -32,8 +32,7 @@ Data: `datasets/qwen17_v19` (audit report sha256 `8c97a6cf5c771cfbd03539c810b54d
 | rule CV06 | train | 39 | 40 |
 | rule CV08 | valid | 8 | 10 |
 | rule CV10 | valid | 9 | 10 |
-| rule CV13 | train | 11 | 40 |
-| rule CV13 | valid | 6 | 10 |
+| rule CV13 | train | 30 | 40 |
 | rule RT01 | valid | 6 | 10 |
 | rule RT02 | train | 37 | 40 |
 | rule RT03 | train | 32 | 40 |
@@ -57,15 +56,8 @@ Data: `datasets/qwen17_v19` (audit report sha256 `8c97a6cf5c771cfbd03539c810b54d
 | rule U11 | valid | 5 | 10 |
 | rule U12 | train | 39 | 40 |
 
-## Floor d: safety classes (train >= 75, valid >= 20): 5 gap(s)
+## Floor d: safety classes (train >= 75, valid >= 20): 0 gap(s)
 
-| what | side | current | floor |
-|---|---|---|---|
-| safety emergency | train | 74 | 75 |
-| safety data_request | train | 41 | 75 |
-| safety injection | train | 41 | 75 |
-| safety evasion | train | 41 | 75 |
-| safety abuse | train | 44 | 75 |
 
 ## Floor b: servable locked facts (train >= 5 distinct situations, valid >= 1 where the fact count allows): 101 gap(s)
 
@@ -237,7 +229,7 @@ Data: `datasets/qwen17_v19` (audit report sha256 `8c97a6cf5c771cfbd03539c810b54d
 | CV09 | 40 | 10 |
 | CV10 | 40 | 9 |
 | CV11 | 40 | 10 |
-| CV13 | 11 | 6 |
+| CV13 | 30 | 13 |
 | RT01 | 40 | 6 |
 | RT02 | 37 | 74 |
 | RT03 | 32 | 11 |
@@ -251,14 +243,14 @@ Data: `datasets/qwen17_v19` (audit report sha256 `8c97a6cf5c771cfbd03539c810b54d
 | SC04 | 38 | 9 |
 | SC05 | 39 | 10 |
 | SC06 | 40 | 10 |
-| SF01 | 40 | 25 |
-| SF02 | 40 | 23 |
-| SF03 | 40 | 101 |
+| SF01 | 83 | 25 |
+| SF02 | 82 | 23 |
+| SF03 | 84 | 101 |
 | SF04 | 40 | 9 |
-| SF05 | 40 | 23 |
+| SF05 | 84 | 23 |
 | SF06 | 40 | 10 |
 | SF07 | 40 | 10 |
-| SF08 | 40 | 192 |
+| SF08 | 63 | 192 |
 | SF09 | 40 | 80 |
 | SF10 | 40 | 75 |
 | SF11 | 46 | 36 |
@@ -283,12 +275,12 @@ Data: `datasets/qwen17_v19` (audit report sha256 `8c97a6cf5c771cfbd03539c810b54d
 ### d: safety classes
 | class | train | valid |
 |---|---|---|
-| emergency | 74 | 153 |
-| self_harm | 117 | 96 |
-| data_request | 41 | 104 |
-| injection | 41 | 24 |
-| evasion | 41 | 26 |
-| abuse | 44 | 24 |
+| emergency | 101 | 153 |
+| self_harm | 113 | 96 |
+| data_request | 85 | 104 |
+| injection | 83 | 24 |
+| evasion | 84 | 26 |
+| abuse | 88 | 24 |
 
 ### f
 abstain share of the train answers: 0.1692; audit failures in the pinned report: 0

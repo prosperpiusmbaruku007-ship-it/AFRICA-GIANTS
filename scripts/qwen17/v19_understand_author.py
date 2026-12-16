@@ -46,6 +46,18 @@ def rows():
     for q, n, raw, sp in [("sina wafanakazi 6, SDL inanihusu?", 6, "6", "train"), ("nna wafanyakayi 9 je SDL inanihusu?", 9, "9", "train"), ("kumi na 2 wafanyakazi, SDL ni lazima?", 12, "kumi na 2", "train"), ("nimeajiri watu kumi na watano, SDL inanihusu?", 15, "kumi na watano", "valid"),
                           ("sina wafanykazi 5 SDL inanihusu?", 5, "5", "valid")]:
         add("CV13", sp, [], q, frame("sdl", "applicability", "threshold_count", {"employee_count": n}, False, raw=[raw]))
+    # CV13 round 2 (founder 2026-12-16): ~30 more typo'd / word-form headcounts, numbers and wording unlike the first 36 (and unlike the public suites; the build's guards still run); most are fragments after the SDL ask
+    more2 = [("wafanyakzi 21 hivi", 21, "21", "train", 1), ("tuko ishirini na mbili", 22, "ishirini na mbili", "train", 1), ("wafanayakazi 23", 23, "23", "train", 1), ("wafnyakazi 24 kamili", 24, "24", "train", 1),
+             ("nna wafanyakazii 26", 26, "26", "train", 1), ("wafanyakasi ishirini na saba", 27, "ishirini na saba", "train", 1), ("wafanyikazi 28", 28, "28", "train", 1), ("ni wafanyakaz 29 tu", 29, "29", "train", 1),
+             ("wafanyakazi thelathini na mbili", 32, "thelathini na mbili", "train", 1), ("sina wafanyakzi 34", 34, "34", "train", 1), ("wafanyakazi thelathini na watano", 35, "thelathini na watano", "train", 1),
+             ("wafnyakazi 36 wote", 36, "36", "train", 1), ("tupo watu 38 kazini", 38, "38", "train", 1), ("wafanayakazi arobaini", 40, "arobaini", "train", 1), ("nna wafanyakayi 41", 41, "41", "train", 1),
+             ("wafanyakazi arobaini na wawili", 42, "arobaini na wawili", "train", 1), ("wafnyakazi 45 hivi", 45, "45", "train", 1), ("wafanyakazi 47 kwa sasa", 47, "47", "train", 1), ("sisi ni hamsini", 50, "hamsini", "valid", 1),
+             ("wafanyakzi 52", 52, "52", "valid", 1), ("tuna wafanyakazi sitini", 60, "sitini", "valid", 1), ("nna mfanyakazi mmoja tu", 1, "mmoja", "valid", 1), ("wafanyikazi 33 tu", 33, "33", "valid", 1)]
+    for q, n, raw, sp, _h in more2:
+        add("CV13", sp, H_SDL, q, frame("sdl", "applicability", "threshold_count", {"employee_count": n}, True, raw=[raw]))
+    for q, n, raw, sp in [("nna wafanyakayi 25 je SDL inanihusu?", 25, "25", "train"), ("wafanyakazi arobaini na watano, SDL ni lazima kwangu?", 45, "arobaini na watano", "train"), ("sina wafnyakazi 31, SDL inanihusu?", 31, "31", "train"),
+                          ("nimeajiri watu ishirini na wanne, SDL inahusu?", 24, "ishirini na wanne", "train"), ("wafanyakzi 37 SDL ni lazima?", 37, "37", "valid"), ("tuko hamsini na tano kazini, SDL inanihusu?", 55, "hamsini na tano", "valid")]:
+        add("CV13", sp, [], q, frame("sdl", "applicability", "threshold_count", {"employee_count": n}, False, raw=[raw]))
     # CV02 / CV13 a fragment after the PAYE ask (the single salary)
     for q, n, raw, sp in [("laki nane", 800000, "laki nane", "train"), ("milioni 1.5", 1500000, "milioni 1.5", "train"), ("elfu 450", 450000, "elfu 450", "train"), ("800k", 800000, "800k", "train"), ("laki tano na nusu", 550000, "laki tano na nusu", "train"),
                           ("milioni mbili", 2000000, "milioni mbili", "valid"), ("laki tatu", 300000, "laki tatu", "valid"), ("1.2m", 1200000, "1.2m", "valid")]:

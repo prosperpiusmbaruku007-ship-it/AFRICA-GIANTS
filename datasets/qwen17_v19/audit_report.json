@@ -1,5 +1,5 @@
 {
- "rows": 11215,
+ "rows": 11437,
  "checks": {
   "A1_answer_numbers_in_facts": {
    "failures": 0,
@@ -277,6 +277,6 @@
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   }
  ],
- "dataset_sha256": "8c97a6cf5c771cfbd03539c810b54d574fcf517e1823b70bc4a9873115a2e24c",
+ "dataset_sha256": "506ce8e81d8e35de9eed245380c5807c69dd3f10bbbca419466dfaac96deac83",
  "capture_date_rows": 50
 }

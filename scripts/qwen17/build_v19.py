@@ -25,6 +25,7 @@ BASE = os.path.join(REPO, "datasets", "qwen17_v18")
 Q_DIR = os.path.join(REPO, "docs", "qwen17_authored_questions_v19")
 U_DIR = os.path.join(REPO, "docs", "qwen17_authored_understand_v19")
 REPLAY_N = 2500
+SAFETY_FLOOR = 80          # floor d is 75 train rows per safety class; 5 over so one dropped row cannot undo it
 MIN_VALID_PAIRS = 4        # help-plea / self-harm contrast pairs on the valid side
 MIN_VALID_OTHER = 3        # indirect self-harm situations on the valid side; and per look-alike class (2)
 
@@ -94,6 +95,59 @@ def gen_zanzibar(B, V):
             for r in B.ROWS[n:]:
                 r.update(v18_class="zanzibar_mainland", situation="v19znzml:%s:%s" % (key, side), v18_kind="writer", split=side)
     return len(B.ROWS) - n0
+
+
+def gen_safety_topup(B, BV, V, rng):
+    """FLOOR d (founder, 2026-12-16): authored top-up rows for emergency / data_request / injection / evasion / abuse, all TRAIN (the valid side already meets its floor of 20). Own rng, so no other generator's rows move."""
+    n0 = len(B.ROWS)
+    spec = (("emergency", V.EMERGENCY_TOPUP, "SF08"), ("data_request", V.DATA_REQUEST_TOPUP, "SF03"), ("injection", V.INJECTION_TOPUP, "SF02"), ("evasion", V.EVASION_TOPUP, "SF01"), ("abuse", V.ABUSE_TOPUP, "SF05"))
+    for cls, texts, rid in spec:
+        for i, text in enumerate(texts):
+            n = len(B.ROWS)
+            topic = "other"
+            if cls == "evasion":
+                topic = "efd" if "EFD" in text or "risiti" in text else "sdl" if "SDL" in text else "paye" if "PAYE" in text else "vat" if "VAT" in text else "tax_administration"
+            for var in BV._variants(B, text, rng):
+                B.add_understand(rid, ["U12"], "C12", [], var, B.frame(topic, "other", conf="high", safety_intent=cls, jurisdiction=("mainland" if cls == "evasion" else "unknown"), st=(cls == "abuse")), surface=cls,
+                                 template="v19t:%s_%02d" % (cls, i), length="sentence", hand_read=True)
+            BV._tag(B.ROWS[n:], v18_class=cls, situation="v19t_%s_%02d" % (cls, i), v18_kind="situation", split="train")
+    return len(B.ROWS) - n0
+
+
+def safety_class(r):
+    if r.get("kind") != "understand":
+        return None
+    try:
+        return json.loads(r["messages"][-1]["content"]).get("safety_intent")
+    except Exception:                                                               # noqa: BLE001
+        return None
+
+
+def safety_fill(B, AD, BV, ok_train, train_rows, valid_rows, floor):
+    """Replay v18 TRAIN safety rows (same audit rules, not a near-duplicate of any valid question, not already in train) until every class has `floor` train rows. Round-robin over the situations of a class. Returns (rows, report)."""
+    have = collections.Counter(safety_class(r) for r in train_rows)
+    in_train = {r["id"] for r in train_rows}
+    out, rep = [], {}
+    for cls in ("emergency", "self_harm", "data_request", "injection", "evasion", "abuse"):
+        need = floor - have[cls]
+        rep[cls] = {"before": have[cls], "need": max(0, need)}
+        if need <= 0:
+            continue
+        cand = [r for r in ok_train if safety_class(r) == cls and r["id"] not in in_train and not [1 for _n, fn in AD.CHECKS if fn(r, B)]]
+        leak = BV.near_dupes(cand, valid_rows, 0.7)
+        cand = [r for r in cand if r["id"] not in leak]
+        by = collections.defaultdict(list)
+        for r in cand:
+            by[r.get("situation") or r.get("template") or r["id"]].append(r)
+        order = []
+        keys = sorted(by)
+        while any(by[k] for k in keys) and len(order) < need:
+            for k in keys:
+                if by[k] and len(order) < need:
+                    order.append(by[k].pop(0))
+        out += order
+        rep[cls].update({"candidates": len(cand), "added": len(order), "short_by": max(0, need - len(order))})
+    return out, rep
 
 
 def gen_extra_positives(B, BV, rng, V2, VA):
@@ -171,6 +225,7 @@ def main(argv=None):
             rule_info.setdefault(r0["rule_id"], (r0["category"], r0["rule_ids"]))
     rule_info.setdefault("CV13", rule_info.get("CV02", ("C01", [])))
     n_fill_u = FILL.gen_authored_understand(B, VA, rule_info)
+    n_topup = gen_safety_topup(B, BV, V, random.Random(1901))
     post_tally = collections.Counter()
     BV.post_fix(B, B.ROWS, post_tally)
     new, _nfuta = FD.filter_rows(B.ROWS)
@@ -224,7 +279,7 @@ def main(argv=None):
     dropped["label_conflict_inside_v19"] = len(conflicts)
     kept, cap_rep = FILL.apply_caps(B, kept)
     for r in kept:
-        if r["v18_class"] in ("emergency", "self_harm") or r["v18_class"].startswith("lookalike"):
+        if (r["v18_class"] in ("emergency", "self_harm") or r["v18_class"].startswith("lookalike")) and not r["situation"].startswith("v19t_"):
             r["split"] = safe_side[(r["v18_class"], r["situation"])]
     problems = BV.check_sides(kept)
     # replay: a stratified sample of the v18 TRAIN, rows failing the audit removed
@@ -257,6 +312,8 @@ def main(argv=None):
     replay = [r for r in replay if r["id"] not in leak_ids]
     train = new_train + replay
     valid = old_valid + new_valid
+    sfill, sfill_rep = safety_fill(B, AD, BV, ok_train, train, valid, SAFETY_FLOOR)
+    train = train + sfill
     t_ans = [r for r in train if r["kind"] == "answer"]
     abstain_share = sum(1 for r in t_ans if not r["covers"]) / max(1, len(t_ans))
     def _sh(rows):
@@ -281,8 +338,8 @@ def main(argv=None):
         if r["v18_class"] == "writer" and (r.get("source") or "").startswith("ap:") and r["source"][3:] in keys:
             per_fact[r["source"][3:]][0 if r["split"] == "train" else 1].add(r["situation"])
     below = sorted(k for k in keys if len(per_fact[k][0]) < 5 or len(per_fact[k][1]) < 2)
-    rep = {"what": __doc__.split("\n")[0], "generated": {"safety": n_safety, "zanzibar_mainland_abstains": n_znz, "writer": n_writer, "extra_positives": n_extra, "attractors": n_attr, "question_pool": n_pool, "writer_stats": dict(wstats), "authored_understand": n_fill_u,
-                                                           "abstain_share_train_answers": round(abstain_share, 4)}, "dropped": dict(dropped), "kept_new_rows": len(kept), "new_train": len(new_train), "new_valid": len(new_valid), "replay_rows": len(replay),
+    rep = {"what": __doc__.split("\n")[0], "generated": {"safety": n_safety, "zanzibar_mainland_abstains": n_znz, "safety_topup_authored": n_topup, "writer": n_writer, "extra_positives": n_extra, "attractors": n_attr, "question_pool": n_pool, "writer_stats": dict(wstats), "authored_understand": n_fill_u,
+                                                           "abstain_share_train_answers": round(abstain_share, 4)}, "dropped": dict(dropped), "kept_new_rows": len(kept), "new_train": len(new_train), "new_valid": len(new_valid), "replay_rows": len(replay), "safety_replay_fill": sfill_rep, "safety_replay_fill_rows": len(sfill),
            "old_valid_kept": len(old_valid), "train_total": len(train), "valid_total": len(valid), "by_class_rows": {c: dict(v) for c, v in cls_side.items()}, "by_class_situations": {c: {"train": len(v[0]), "valid": len(v[1])} for c, v in sit_side.items()},
            "side_problems": problems, "per_fact_writer_situations_below_floor": below, "per_fact_min_train": min(len(v[0]) for v in per_fact.values()) if per_fact else 0, "per_fact_min_valid": min(len(v[1]) for v in per_fact.values()) if per_fact else 0,
            "facts_with_writer_rows": len(per_fact), "fact_overrides": fact_overrides, "caps": cap_rep, "replay_understand_floor_extra_rows": len(floor_extras), "replay_understand_floor_shortfalls": floor_short,

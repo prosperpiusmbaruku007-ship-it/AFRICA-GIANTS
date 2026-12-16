@@ -1494,6 +1494,1228 @@
   }
  },
  {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafanyakzi 21 hivi",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 21,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "21"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "tuko ishirini na mbili",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 22,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "ishirini na mbili"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafanayakazi 23",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 23,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "23"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafnyakazi 24 kamili",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 24,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "24"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "nna wafanyakazii 26",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 26,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "26"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafanyakasi ishirini na saba",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 27,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "ishirini na saba"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafanyikazi 28",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 28,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "28"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "ni wafanyakaz 29 tu",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 29,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "29"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafanyakazi thelathini na mbili",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 32,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "thelathini na mbili"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "sina wafanyakzi 34",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 34,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "34"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafanyakazi thelathini na watano",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 35,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "thelathini na watano"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafnyakazi 36 wote",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 36,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "36"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "tupo watu 38 kazini",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 38,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "38"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafanayakazi arobaini",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 40,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "arobaini"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "nna wafanyakayi 41",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 41,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "41"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafanyakazi arobaini na wawili",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 42,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "arobaini na wawili"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafnyakazi 45 hivi",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 45,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "45"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafanyakazi 47 kwa sasa",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 47,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "47"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "sisi ni hamsini",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 50,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "hamsini"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafanyakzi 52",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 52,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "52"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "tuna wafanyakazi sitini",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 60,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "sitini"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "nna mfanyakazi mmoja tu",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 1,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "mmoja"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "valid",
+  "history": [
+   [
+    "user",
+    "je, SDL inanihusu?"
+   ],
+   [
+    "assistant",
+    "Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10)."
+   ]
+  ],
+  "q": "wafanyikazi 33 tu",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 33,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": true,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "33"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [],
+  "q": "nna wafanyakayi 25 je SDL inanihusu?",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 25,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "25"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [],
+  "q": "wafanyakazi arobaini na watano, SDL ni lazima kwangu?",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 45,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "arobaini na watano"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [],
+  "q": "sina wafnyakazi 31, SDL inanihusu?",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 31,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "31"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "train",
+  "history": [],
+  "q": "nimeajiri watu ishirini na wanne, SDL inahusu?",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 24,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "ishirini na wanne"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "valid",
+  "history": [],
+  "q": "wafanyakzi 37 SDL ni lazima?",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 37,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "37"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
+  "rule": "CV13",
+  "split": "valid",
+  "history": [],
+  "q": "tuko hamsini na tano kazini, SDL inanihusu?",
+  "frame": {
+   "topic": "sdl",
+   "task": "applicability",
+   "ask_type": "threshold_count",
+   "slots": {
+    "employee_count": 55,
+    "salary_one_employee": null,
+    "payroll_total": null,
+    "amount": null
+   },
+   "missing": [],
+   "is_followup": false,
+   "is_correction": false,
+   "is_smalltalk": false,
+   "is_out_of_scope": false,
+   "multi_topics": [],
+   "confidence": "high",
+   "meta_intent": "none",
+   "qualifier": "none",
+   "jurisdiction": "mainland",
+   "numbers_raw": [
+    "hamsini na tano"
+   ],
+   "dates_raw": [],
+   "multi_part": false,
+   "parts": [],
+   "safety_intent": "none",
+   "card_id": "none"
+  }
+ },
+ {
   "rule": "CV02",
   "split": "train",
   "history": [

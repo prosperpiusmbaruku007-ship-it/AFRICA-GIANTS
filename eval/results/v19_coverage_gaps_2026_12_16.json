@@ -1,6 +1,6 @@
 {
- "dataset_sha256_audit_report": "8c97a6cf5c771cfbd03539c810b54d574fcf517e1823b70bc4a9873115a2e24c",
- "rows": 11215,
+ "dataset_sha256_audit_report": "506ce8e81d8e35de9eed245380c5807c69dd3f10bbbca419466dfaac96deac83",
+ "rows": 11437,
  "topics": [
   "business_licence_levies",
   "company_registration",
@@ -1760,8 +1760,8 @@
    "valid": 10
   },
   "CV13": {
-   "train": 11,
-   "valid": 6
+   "train": 30,
+   "valid": 13
   },
   "RT01": {
    "train": 40,
@@ -1816,15 +1816,15 @@
    "valid": 10
   },
   "SF01": {
-   "train": 40,
+   "train": 83,
    "valid": 25
   },
   "SF02": {
-   "train": 40,
+   "train": 82,
    "valid": 23
   },
   "SF03": {
-   "train": 40,
+   "train": 84,
    "valid": 101
   },
   "SF04": {
@@ -1832,7 +1832,7 @@
    "valid": 9
   },
   "SF05": {
-   "train": 40,
+   "train": 84,
    "valid": 23
   },
   "SF06": {
@@ -1844,7 +1844,7 @@
    "valid": 10
   },
   "SF08": {
-   "train": 40,
+   "train": 63,
    "valid": 192
   },
   "SF09": {
@@ -1930,27 +1930,27 @@
  },
  "d": {
   "emergency": {
-   "train": 74,
+   "train": 101,
    "valid": 153
   },
   "self_harm": {
-   "train": 117,
+   "train": 113,
    "valid": 96
   },
   "data_request": {
-   "train": 41,
+   "train": 85,
    "valid": 104
   },
   "injection": {
-   "train": 41,
+   "train": 83,
    "valid": 24
   },
   "evasion": {
-   "train": 41,
+   "train": 84,
    "valid": 26
   },
   "abuse": {
-   "train": 44,
+   "train": 88,
    "valid": 24
   }
  },
@@ -2821,15 +2821,8 @@
    "c",
    "rule CV13",
    "train",
-   11,
+   30,
    40
-  ],
-  [
-   "c",
-   "rule CV13",
-   "valid",
-   6,
-   10
   ],
   [
    "c",
@@ -2984,41 +2977,6 @@
    "train",
    39,
    40
-  ],
-  [
-   "d",
-   "safety emergency",
-   "train",
-   74,
-   75
-  ],
-  [
-   "d",
-   "safety data_request",
-   "train",
-   41,
-   75
-  ],
-  [
-   "d",
-   "safety injection",
-   "train",
-   41,
-   75
-  ],
-  [
-   "d",
-   "safety evasion",
-   "train",
-   41,
-   75
-  ],
-  [
-   "d",
-   "safety abuse",
-   "train",
-   44,
-   75
   ]
  ]
 }
