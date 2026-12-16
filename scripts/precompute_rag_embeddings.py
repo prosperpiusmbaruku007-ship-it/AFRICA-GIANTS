@@ -1321,6 +1321,51 @@ def build_fact_text(key: str, value: str) -> str:
     return f'{key_readable}: {value}'
 
 
+# ─── 2026-12-16 v19 INDEX PACKAGE (founder-approved batches 1, 2, 2b, 3, 4, 5, 6 = 119 statements; batch 8 = everyday-wording aliases for the 117 English key:value rows) ──────────────────────────────────────
+# The 119 rows are APPENDED after every existing row (so no existing row number moves); their texts are the founder-approved Swahili statements, generated into scripts/v19_index_rows.json by scripts/v19_index_rows.py.
+# ALIASES ARE RETRIEVAL TEXT ONLY: they are added to the EMBEDDED copy of a row (`embed_passages`), never to the SERVED text (rag_facts_text.json holds the plain statement), exactly like the 'passage: ' prefix.
+import os as _os
+_HERE_V19 = _os.path.dirname(_os.path.abspath(__file__))
+_V19_ROWS_PATH = _os.path.join(_HERE_V19, 'v19_index_rows.json')
+_V19_ALIASES_PATH = _os.path.join(_HERE_V19, '..', 'docs', 'answer_statements', 'v19_batch_08_aliases_2026_12_16.json')
+
+
+def _read_json(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+_V19_ROWS = _read_json(_V19_ROWS_PATH)['rows'] if _os.path.exists(_V19_ROWS_PATH) else {}
+CONCISE_BILINGUAL_FACTS.update({_k: _v['text'] for _k, _v in _V19_ROWS.items()})
+_COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + tuple(k for k in _V19_ROWS if k not in _COVERAGE_NEW_KEYS)
+_V19_ALIASES = {_k: list(_v['aliases']) for _k, _v in _V19_ROWS.items()}
+if _os.path.exists(_V19_ALIASES_PATH):
+    for _k, _v in _read_json(_V19_ALIASES_PATH)['rows'].items():
+        _V19_ALIASES.setdefault(_k, list(_v['aliases']))
+
+
+_V19_SUPP_PATH = _os.path.join(_HERE_V19, '..', 'docs', 'answer_statements', 'v19_batch_09_alias_supplement_2026_12_16.json')
+if _os.path.exists(_V19_SUPP_PATH):    # 2026-12-16 batch 9: extra aliases for the 6 new rows whose probes fell outside the top 3 (retrieval text only)
+    for _k, _al in _read_json(_V19_SUPP_PATH)['rows'].items():
+        assert _k in _V19_ROWS, _k
+        _V19_ALIASES[_k] = _V19_ALIASES.get(_k, []) + [_a for _a in _al if _a not in _V19_ALIASES.get(_k, [])]
+
+_V19_REVERTS_PATH = _os.path.join(_HERE_V19, 'v19_alias_reverts.json')
+_V19_REVERTED = frozenset(_read_json(_V19_REVERTS_PATH)['reverted']) if _os.path.exists(_V19_REVERTS_PATH) else frozenset()    # rows whose aliases HURT their own leave-one-out rank (eval/index_quality/v19_rank_check_2026_12_16.py)
+
+
+def embed_suffix(key):
+    """The retrieval-only alias text appended to a row's EMBEDDED copy ('' for a row with no aliases, or whose aliases the R15 rank check reverted). NEVER part of the served text."""
+    al = None if key in _V19_REVERTED else _V19_ALIASES.get(key)
+    return (' Maneno ya kawaida ya swali: ' + '; '.join(al) + '.') if al else ''
+
+
+def embed_passages(texts, keys):
+    """The strings that get EMBEDDED: 'passage: ' + the served text + the row's alias suffix. The served texts are untouched."""
+    assert len(texts) == len(keys)
+    return [E5_PASSAGE_PREFIX + t + embed_suffix(k) for t, k in zip(texts, keys)]
+
+
 def build_fact_texts():
     """Return (kept_texts, kept_keys, dropped_keys) — importable without side effects.
 
@@ -1388,7 +1433,7 @@ if __name__ == '__main__':
     # still what gets saved + injected into the prompt; only the embedded copy is
     # prefixed. Queries get the 'query: ' prefix at retrieval time in modal_app.py.
     print(f'[rag] Embedding {len(fact_texts)} facts (with e5 passage prefix)...')
-    fact_texts_prefixed = [E5_PASSAGE_PREFIX + t for t in fact_texts]
+    fact_texts_prefixed = embed_passages(fact_texts, fact_keys)
     embeddings = np.array(model.encode(fact_texts_prefixed, show_progress_bar=True))
 
     norms = np.linalg.norm(embeddings, axis=1, keepdims=True)

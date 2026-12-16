@@ -345,7 +345,7 @@ model = SentenceTransformer(EMBED_MODEL)
 # e5 asymmetric retrieval: facts embedded as passages. The saved rag_facts_text.json
 # holds the PLAIN texts (that is what gets injected into the prompt); only the embedded
 # copy is prefixed. Queries get the 'query: ' prefix at retrieval time.
-prefixed = [PASSAGE_PREFIX + t for t in fact_texts_to_embed]
+prefixed = precompute.embed_passages(fact_texts_to_embed, fact_keys)      # 2026-12-16: + the retrieval-only alias text (never served)
 embeddings = np.array(model.encode(prefixed, show_progress_bar=True))
 norms = np.linalg.norm(embeddings, axis=1, keepdims=True)
 embeddings_normalized = embeddings / (norms + 1e-10)

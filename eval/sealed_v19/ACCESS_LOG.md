@@ -22,3 +22,6 @@ Separation rules in force for this session (founder's instruction, v19 index gro
 - No fact is chosen, worded or checked using them. docs/decisions/2026-12-15_round_v19_plan.md: items and rules only.
 - Allowed inputs: coverage grid/map, locked facts + served index, docs/answer_statements/*, sources/ + manifest, primary sources online, CLAUDE.md.
 - This append touched ACCESS_LOG.md only (write, not read).
+
+## 2026-12-16 — index-regen / v19 data session (append-only)
+Separation rules in force as before. At session start this session ran `ls eval/sealed_v19` (file names only) and displayed the LAST 15 LINES of this ACCESS_LOG.md (log text, no sealed item); MANIFEST.json and every other sealed file were not opened. Private repo not touched. Decision note, diagnosis, eval results, judge400, hold-outs, conversation suites and sealed probes not read.

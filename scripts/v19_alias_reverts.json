@@ -1,0 +1,4 @@
+{
+ "_what": "rows whose retrieval-only aliases HURT their own leave-one-out rank (mean rank with the other aliases worse than with none); embed_suffix returns '' for them. Written by eval/index_quality/v19_rank_check_2026_12_16.py",
+ "reverted": []
+}

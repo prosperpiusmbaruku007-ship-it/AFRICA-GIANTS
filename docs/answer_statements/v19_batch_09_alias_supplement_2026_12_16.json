@@ -1,0 +1,58 @@
+{
+ "_what": "v19 batch 9 (founder decision 2026-12-16, step 3 item 2): EXTRA everyday-wording retrieval aliases for the 6 NEW rows that had a probe outside the top 3. Retrieval text only, never served; each alias asserts nothing beyond its row. Only these rows; no other row is touched. Appended to the row's batch aliases by scripts/precompute_rag_embeddings (embed_suffix).",
+ "triage": {
+  "tax_late_payment_interest": "competing rows (paye_penalty_rate, vat_late_payment_consequence, wht_agent_late_interest) out-rank it for tax-specific phrasings; wording gap: the row had no 'riba' + tax-type or 'watanitoza nini' phrasing",
+  "tax_late_filing_penalty": "competing row (late_filing_penalty_monthly_fee, rank 4 by a narrow margin); wording gap: 'faini', 'kampuni', 'kupeleka ritani'",
+  "tax_refund_timing_interest": "competing VAT refund rows (vat_refund_deadline); wording gap: 'kurudishiwa', 'siku ngapi', 'nimelipa zaidi'",
+  "fixed_term_contract_breach_compensation": "wording gap: row says 'kuvunja mkataba wa muda maalum', users say 'umekatishwa', 'miezi iliyobaki'; no competitor close",
+  "wcf_temporary_disablement_duration": "wording gap: row says 'ulemavu wa muda', users say 'nimeumwa', 'ajali kazini', 'siku chache'; unrelated rows won by default",
+  "wcf_permanent_disablement_pension": "competing WCF death-benefit rows; wording gap: 'pensheni au mkupuo', 'nimepoteza mkono'"
+ },
+ "rows": {
+  "tax_late_payment_interest": [
+   "riba ya kuchelewa kulipa kodi",
+   "nimechelewa kulipa TRA watanitoza nini",
+   "nikichelewa kulipa PAYE kuna riba",
+   "riba kwa VAT niliyochelewa kulipa",
+   "riba ya kila mwezi kwa kodi ambayo sijalipa",
+   "nikichelewa kulipa kodi ya mshahara PAYE nitatozwa riba"
+  ],
+  "tax_late_filing_penalty": [
+   "faini ya kuchelewa kupeleka ritani",
+   "kampuni imechelewa kuwasilisha ritani faini ni kiasi gani",
+   "nimechelewa kufile return nitatozwa shilingi ngapi",
+   "adhabu ya kila mwezi ya ritani iliyochelewa"
+  ],
+  "tax_refund_timing_interest": [
+   "nimelipa kodi zaidi nitarudishiwa lini",
+   "kurudishiwa VAT niliyolipa zaidi siku ngapi",
+   "TRA wanachukua siku ngapi kurudisha pesa ya kodi",
+   "ombi la marejesho ya kodi uamuzi ndani ya siku ngapi"
+  ],
+  "fixed_term_contract_breach_compensation": [
+   "mkataba wangu umekatishwa kabla ya muda nalipwa nini",
+   "nimefukuzwa mkataba ukiwa na miezi iliyobaki",
+   "mwajiri amevunja mkataba wa mwaka fidia ni nini",
+   "malipo ya miezi iliyobaki ya mkataba",
+   "mkataba wa mwaka umekatishwa nimebakiwa na miezi nitalipwa nini",
+   "mwajiri amekatisha mkataba wangu wa muda maalum, fidia yangu ni nini",
+   "kukatishiwa mkataba wa mwaka mmoja kabla haujaisha"
+  ],
+  "wcf_temporary_disablement_duration": [
+   "nimeumia kazini nimekaa nyumbani siku chache nalipwa",
+   "ajali kazini siku mbili sikufanya kazi fidia",
+   "ulemavu wa muda wa siku tatu au chini unalipwa",
+   "nimeumwa kwa ajali kazini nitalipwa",
+   "nimeumwa kutokana na ajali kazini, nitalipwa fidia ya ulemavu wa muda",
+   "ajali kazini nimeshindwa kufanya kazi siku mbili, WCF italipa",
+   "ulemavu wa muda kutokana na ajali kazini hulipwa lini",
+   "siku tatu au chini za ulemavu hazilipwi"
+  ],
+  "wcf_permanent_disablement_pension": [
+   "nimepoteza mkono kazini nalipwa pensheni au mkupuo",
+   "ulemavu wa kudumu wa ajali kazini malipo ya kila mwezi",
+   "nimepoteza kiungo kazini WCF inalipa nini",
+   "pensheni ya kila mwezi au malipo ya mara moja ya ulemavu"
+  ]
+ }
+}

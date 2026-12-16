@@ -1,0 +1,9240 @@
+{
+ "_what": "v19 R15 rank check (see the script docstring). BEFORE = 254 old rows, no aliases; AFTER = 373 rows with all aliases; FINAL = 373 rows with the alias reverts applied.",
+ "n_rows_before": 254,
+ "n_rows_after": 373,
+ "n_new": 119,
+ "n_old_with_aliases": 117,
+ "n_new_with_aliases": 119,
+ "served_texts_sha256": "70e45f81d98c9aa2549e40106d9d35bba13cec64a3ddd3a0d099df539e76be3b",
+ "lead": {
+  "n": 70,
+  "rank1_before": 69,
+  "rank1_after": 68,
+  "rank1_final": 68,
+  "fell_after": 1,
+  "fell_final": 1,
+  "rows_fell_final": [
+   {
+    "row": 195,
+    "key": "tin_apply_deadline",
+    "q": "Nitapataje TIN?",
+    "rank_before": 1,
+    "rank_after": 2,
+    "top_after_key": "tra_tin_online_individual",
+    "top_after_is_new": true,
+    "rank_final": 2
+   }
+  ]
+ },
+ "revert_rule_detail": [
+  {
+   "row": 0,
+   "key": "paye_band_2_rate",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 6.5,
+   "mean_without": 37.25,
+   "revert": false
+  },
+  {
+   "row": 2,
+   "key": "paye_personal_relief",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 14.75,
+   "mean_without": 102.0,
+   "revert": false
+  },
+  {
+   "row": 3,
+   "key": "paye_p9_deadline",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 13.5,
+   "mean_without": 77.25,
+   "revert": false
+  },
+  {
+   "row": 4,
+   "key": "p45_not_tanzanian",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 10.25,
+   "mean_without": 34.25,
+   "revert": false
+  },
+  {
+   "row": 6,
+   "key": "sdl_full_name",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 47.5,
+   "mean_without": 99.25,
+   "revert": false
+  },
+  {
+   "row": 8,
+   "key": "sdl_payer",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.75,
+   "mean_without": 9.75,
+   "revert": false
+  },
+  {
+   "row": 11,
+   "key": "nssf_penalty",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 6.75,
+   "mean_without": 29.25,
+   "revert": false
+  },
+  {
+   "row": 12,
+   "key": "nssf_retirement_age",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.0,
+   "mean_without": 17.75,
+   "revert": false
+  },
+  {
+   "row": 14,
+   "key": "vat_reduced_rates",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 5.0,
+   "mean_without": 17.0,
+   "revert": false
+  },
+  {
+   "row": 15,
+   "key": "vat_registration_threshold",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 3.5,
+   "mean_without": 18.75,
+   "revert": false
+  },
+  {
+   "row": 16,
+   "key": "vat_withholding_goods",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 3.0,
+   "mean_without": 41.0,
+   "revert": false
+  },
+  {
+   "row": 17,
+   "key": "vat_withholding_services",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.5,
+   "mean_without": 45.0,
+   "revert": false
+  },
+  {
+   "row": 19,
+   "key": "gn487a_effective_date",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 68.75,
+   "revert": false
+  },
+  {
+   "row": 23,
+   "key": "gn605a_effective_date",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.5,
+   "mean_without": 22.0,
+   "revert": false
+  },
+  {
+   "row": 24,
+   "key": "gn605a_average_increase",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 4.25,
+   "mean_without": 131.25,
+   "revert": false
+  },
+  {
+   "row": 28,
+   "key": "commissioner_objection_deadline",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 11.75,
+   "mean_without": 170.75,
+   "revert": false
+  },
+  {
+   "row": 29,
+   "key": "trab_appeal_two_steps",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 9.25,
+   "mean_without": 268.75,
+   "revert": false
+  },
+  {
+   "row": 30,
+   "key": "objection_deposit_requirement",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 54.5,
+   "mean_without": 239.75,
+   "revert": false
+  },
+  {
+   "row": 32,
+   "key": "stamp_duty_property_transfer",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 87.5,
+   "revert": false
+  },
+  {
+   "row": 33,
+   "key": "permit_class_b_employed",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.25,
+   "mean_without": 165.75,
+   "revert": false
+  },
+  {
+   "row": 34,
+   "key": "permit_class_a_investor",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.25,
+   "mean_without": 282.75,
+   "revert": false
+  },
+  {
+   "row": 35,
+   "key": "permit_class_c_categories",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 47.0,
+   "mean_without": 281.5,
+   "revert": false
+  },
+  {
+   "row": 37,
+   "key": "wht_deadline",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.5,
+   "mean_without": 136.75,
+   "revert": false
+  },
+  {
+   "row": 38,
+   "key": "loss_carryforward_finance_act_2024",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.75,
+   "mean_without": 67.0,
+   "revert": false
+  },
+  {
+   "row": 40,
+   "key": "tmda_replaces_tfda",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.75,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 42,
+   "key": "paye_all_bands_sequence",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 6.0,
+   "mean_without": 55.0,
+   "revert": false
+  },
+  {
+   "row": 43,
+   "key": "paye_nonresident_flat_rate",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 15.75,
+   "mean_without": 187.25,
+   "revert": false
+  },
+  {
+   "row": 46,
+   "key": "wcf_disease_reporting_deadline",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.25,
+   "mean_without": 7.5,
+   "revert": false
+  },
+  {
+   "row": 47,
+   "key": "gn605a_increment_range",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.25,
+   "mean_without": 53.5,
+   "revert": false
+  },
+  {
+   "row": 49,
+   "key": "wht_director_fees",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 16.5,
+   "mean_without": 292.25,
+   "revert": false
+  },
+  {
+   "row": 52,
+   "key": "wcf_accident_reporting_deadline",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 54,
+   "key": "dse_25_rate_three_years_only",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 4.25,
+   "mean_without": 168.75,
+   "revert": false
+  },
+  {
+   "row": 55,
+   "key": "permit_class_d_does_not_exist",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 6.0,
+   "mean_without": 141.25,
+   "revert": false
+  },
+  {
+   "row": 56,
+   "key": "gn487a_transitional_provision",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.75,
+   "mean_without": 130.0,
+   "revert": false
+  },
+  {
+   "row": 60,
+   "key": "gn487a_visa_revocation",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 5.25,
+   "mean_without": 116.5,
+   "revert": false
+  },
+  {
+   "row": 61,
+   "key": "vat_withholding_remittance_deadline",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 6.75,
+   "mean_without": 91.5,
+   "revert": false
+  },
+  {
+   "row": 62,
+   "key": "vat_late_registration_penalty",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.25,
+   "mean_without": 26.0,
+   "revert": false
+  },
+  {
+   "row": 65,
+   "key": "vat_withholding_formula_correct",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 6.0,
+   "mean_without": 51.75,
+   "revert": false
+  },
+  {
+   "row": 66,
+   "key": "wcf_threshold_no_minimum",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.75,
+   "mean_without": 14.25,
+   "revert": false
+  },
+  {
+   "row": 68,
+   "key": "wcf_paid_to_fund_not_tra",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 37.0,
+   "mean_without": 88.5,
+   "revert": false
+  },
+  {
+   "row": 71,
+   "key": "vat_threshold_200m_july2024_increase",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 7.25,
+   "mean_without": 44.25,
+   "revert": false
+  },
+  {
+   "row": 72,
+   "key": "GN605A_effective_date",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.5,
+   "mean_without": 49.25,
+   "revert": false
+  },
+  {
+   "row": 75,
+   "key": "GN605A_key_sector_rates",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 4.5,
+   "mean_without": 70.75,
+   "revert": false
+  },
+  {
+   "row": 77,
+   "key": "VAT_withholding_base_disputed",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.5,
+   "mean_without": 86.75,
+   "revert": false
+  },
+  {
+   "row": 78,
+   "key": "NSSF_split_triggers",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.0,
+   "mean_without": 18.5,
+   "revert": false
+  },
+  {
+   "row": 79,
+   "key": "BRELA_fees_hedge",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 4.25,
+   "mean_without": 17.75,
+   "revert": false
+  },
+  {
+   "row": 81,
+   "key": "brela_partnership_registration",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 8.25,
+   "mean_without": 28.0,
+   "revert": false
+  },
+  {
+   "row": 82,
+   "key": "brela_business_structures",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 8.75,
+   "mean_without": 113.0,
+   "revert": false
+  },
+  {
+   "row": 84,
+   "key": "nssf_employer_registration_deadline",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.5,
+   "mean_without": 12.25,
+   "revert": false
+  },
+  {
+   "row": 85,
+   "key": "efd_approved_supplier_verification",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.25,
+   "mean_without": 3.5,
+   "revert": false
+  },
+  {
+   "row": 88,
+   "key": "BRELA_COSOTA_split",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 17.5,
+   "mean_without": 57.25,
+   "revert": false
+  },
+  {
+   "row": 89,
+   "key": "SDL_source_law",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 3.25,
+   "mean_without": 9.0,
+   "revert": false
+  },
+  {
+   "row": 91,
+   "key": "gn487a_mgeni_cap357_definition",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 84.0,
+   "mean_without": 117.75,
+   "revert": false
+  },
+  {
+   "row": 92,
+   "key": "gn487a_msaidizi_definition",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 16.25,
+   "mean_without": 53.5,
+   "revert": false
+  },
+  {
+   "row": 94,
+   "key": "vat_withholding_buyer_remits_directly",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 5.25,
+   "mean_without": 38.25,
+   "revert": false
+  },
+  {
+   "row": 98,
+   "key": "company_name_change_fee",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 8.25,
+   "mean_without": 9.5,
+   "revert": false
+  },
+  {
+   "row": 101,
+   "key": "certified_copy_agreement_law_constitution_fee",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 3.25,
+   "mean_without": 4.0,
+   "revert": false
+  },
+  {
+   "row": 102,
+   "key": "act_section_12",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.25,
+   "mean_without": 6.75,
+   "revert": false
+  },
+  {
+   "row": 103,
+   "key": "risk_assessment_frequency",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 3.0,
+   "revert": false
+  },
+  {
+   "row": 106,
+   "key": "vat_registration_notification_deadline_commissioner",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.5,
+   "mean_without": 113.0,
+   "revert": false
+  },
+  {
+   "row": 107,
+   "key": "vat_return_submission_deadline",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 9.25,
+   "mean_without": 94.5,
+   "revert": false
+  },
+  {
+   "row": 109,
+   "key": "workers_compensation_rules_citation",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 5.75,
+   "mean_without": 11.0,
+   "revert": false
+  },
+  {
+   "row": 110,
+   "key": "workers_compensation_amendment_rules_citation",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.0,
+   "mean_without": 5.0,
+   "revert": false
+  },
+  {
+   "row": 111,
+   "key": "minimum_directors",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 16.5,
+   "mean_without": 280.5,
+   "revert": false
+  },
+  {
+   "row": 112,
+   "key": "minimum_shareholders",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 5.5,
+   "mean_without": 212.5,
+   "revert": false
+  },
+  {
+   "row": 113,
+   "key": "registration_certificate_processing_time",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 9.5,
+   "mean_without": 71.25,
+   "revert": false
+  },
+  {
+   "row": 114,
+   "key": "annual_return_form_number",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 5.0,
+   "mean_without": 54.75,
+   "revert": false
+  },
+  {
+   "row": 115,
+   "key": "beneficial_owner_information_penalty_maximum",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.5,
+   "mean_without": 48.5,
+   "revert": false
+  },
+  {
+   "row": 116,
+   "key": "business_name_maintenance_fee",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 6.75,
+   "revert": false
+  },
+  {
+   "row": 117,
+   "key": "name_similarity_threshold",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 4.5,
+   "mean_without": 50.5,
+   "revert": false
+  },
+  {
+   "row": 118,
+   "key": "trademark_renewal_period",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 10.5,
+   "mean_without": 117.5,
+   "revert": false
+  },
+  {
+   "row": 119,
+   "key": "application_fee_patent",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 10.5,
+   "mean_without": 94.75,
+   "revert": false
+  },
+  {
+   "row": 120,
+   "key": "patent_term",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 24.0,
+   "mean_without": 184.5,
+   "revert": false
+  },
+  {
+   "row": 121,
+   "key": "company_director_minimum_age",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 121.25,
+   "revert": false
+  },
+  {
+   "row": 122,
+   "key": "course_fee",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 3.75,
+   "revert": false
+  },
+  {
+   "row": 123,
+   "key": "vat_deferment_limit_date",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 5.75,
+   "mean_without": 68.0,
+   "revert": false
+  },
+  {
+   "row": 124,
+   "key": "vat_deferment_threshold_percentage",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 8.25,
+   "mean_without": 64.25,
+   "revert": false
+  },
+  {
+   "row": 125,
+   "key": "vat_deferment_minimum_value",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.75,
+   "mean_without": 17.5,
+   "revert": false
+  },
+  {
+   "row": 126,
+   "key": "vat_deferment_form_number",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.5,
+   "mean_without": 14.25,
+   "revert": false
+  },
+  {
+   "row": 127,
+   "key": "gn487a_full_legal_name",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.75,
+   "mean_without": 32.0,
+   "revert": false
+  },
+  {
+   "row": 128,
+   "key": "gn487a_vs_gn605a_disambiguation",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 14.75,
+   "mean_without": 75.5,
+   "revert": false
+  },
+  {
+   "row": 129,
+   "key": "gn487a_legal_authority",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 211.75,
+   "revert": false
+  },
+  {
+   "row": 130,
+   "key": "gn487a_salon_exception",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 3.0,
+   "mean_without": 159.0,
+   "revert": false
+  },
+  {
+   "row": 131,
+   "key": "gn487a_prohibited_activity_1",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 6.75,
+   "mean_without": 338.0,
+   "revert": false
+  },
+  {
+   "row": 132,
+   "key": "gn487a_prohibited_activity_2",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.75,
+   "mean_without": 63.75,
+   "revert": false
+  },
+  {
+   "row": 134,
+   "key": "gn487a_prohibited_activity_4",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 3.5,
+   "mean_without": 135.75,
+   "revert": false
+  },
+  {
+   "row": 135,
+   "key": "gn487a_prohibited_activity_5",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.25,
+   "mean_without": 167.0,
+   "revert": false
+  },
+  {
+   "row": 136,
+   "key": "gn487a_prohibited_activity_6",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 74.75,
+   "revert": false
+  },
+  {
+   "row": 137,
+   "key": "gn487a_prohibited_activity_7",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.25,
+   "mean_without": 149.0,
+   "revert": false
+  },
+  {
+   "row": 138,
+   "key": "gn487a_prohibited_activity_8",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.25,
+   "mean_without": 44.75,
+   "revert": false
+  },
+  {
+   "row": 139,
+   "key": "gn487a_prohibited_activity_9",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 40.5,
+   "revert": false
+  },
+  {
+   "row": 140,
+   "key": "gn487a_prohibited_activity_10",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 6.75,
+   "mean_without": 146.75,
+   "revert": false
+  },
+  {
+   "row": 141,
+   "key": "gn487a_prohibited_activity_11",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 5.5,
+   "mean_without": 263.0,
+   "revert": false
+  },
+  {
+   "row": 142,
+   "key": "gn487a_prohibited_activity_12",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 7.75,
+   "mean_without": 139.5,
+   "revert": false
+  },
+  {
+   "row": 143,
+   "key": "gn487a_prohibited_activity_13",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 175.5,
+   "revert": false
+  },
+  {
+   "row": 144,
+   "key": "gn487a_prohibited_activity_14",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.5,
+   "mean_without": 168.25,
+   "revert": false
+  },
+  {
+   "row": 145,
+   "key": "gn487a_prohibited_activity_15",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 72.25,
+   "revert": false
+  },
+  {
+   "row": 146,
+   "key": "gn487a_total_prohibited_activities",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 4.25,
+   "mean_without": 59.75,
+   "revert": false
+  },
+  {
+   "row": 148,
+   "key": "unpaid_contribution_penalty_frequency",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.0,
+   "mean_without": 6.5,
+   "revert": false
+  },
+  {
+   "row": 149,
+   "key": "minimum_monthly_contributions_for_retirement_pension",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.75,
+   "mean_without": 130.0,
+   "revert": false
+  },
+  {
+   "row": 150,
+   "key": "minimum_contribution_months_health_insurance",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.5,
+   "mean_without": 27.0,
+   "revert": false
+  },
+  {
+   "row": 152,
+   "key": "duration_of_maternity_cash_benefit",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 6.75,
+   "mean_without": 16.5,
+   "revert": false
+  },
+  {
+   "row": 154,
+   "key": "employer_notification_deadline_before_retirement",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.75,
+   "mean_without": 15.75,
+   "revert": false
+  },
+  {
+   "row": 155,
+   "key": "fund_payment_deadline_after_retirement_notification",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.75,
+   "mean_without": 4.0,
+   "revert": false
+  },
+  {
+   "row": 156,
+   "key": "pensionable_age",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 8.25,
+   "mean_without": 11.25,
+   "revert": false
+  },
+  {
+   "row": 159,
+   "key": "penalty_imprisonment_non_citizen",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 7.0,
+   "mean_without": 8.0,
+   "revert": false
+  },
+  {
+   "row": 160,
+   "key": "penalty_fine_tanzanian_citizen",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.0,
+   "mean_without": 38.0,
+   "revert": false
+  },
+  {
+   "row": 161,
+   "key": "penalty_imprisonment_tanzanian_citizen",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 7.5,
+   "revert": false
+  },
+  {
+   "row": 162,
+   "key": "gn487a_shareholder_vs_operator_distinction",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.25,
+   "mean_without": 30.5,
+   "revert": false
+  },
+  {
+   "row": 167,
+   "key": "presumptive_tax_bands",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 2.5,
+   "mean_without": 4.25,
+   "revert": false
+  },
+  {
+   "row": 168,
+   "key": "presumptive_tax_ceiling",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.25,
+   "mean_without": 2.75,
+   "revert": false
+  },
+  {
+   "row": 169,
+   "key": "presumptive_excluded_services",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.25,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 173,
+   "key": "council_service_levy_is_a_cap_not_a_rate",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.0,
+   "mean_without": 1.5,
+   "revert": false
+  },
+  {
+   "row": 174,
+   "key": "council_service_levy_non_corporate_conflict",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 175,
+   "key": "market_dues_no_national_amount",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 176,
+   "key": "market_dues_exemptions",
+   "basis": "loo",
+   "n": 4,
+   "mean_with": 1.75,
+   "mean_without": 3.75,
+   "revert": false
+  },
+  {
+   "row": 177,
+   "key": "business_licence_fee_national_schedule_local_collection",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 254,
+   "key": "tra_pay_taxes_channel",
+   "basis": "own_queries",
+   "n": 2,
+   "mean_with": 1.5,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 255,
+   "key": "tra_portal_login",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 256,
+   "key": "tra_file_return_where",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 257,
+   "key": "tra_return_due_dates",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 258,
+   "key": "tra_payment_receipt",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 259,
+   "key": "tra_pay_instalments_extension",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 260,
+   "key": "tra_tin_online_individual",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 261,
+   "key": "tra_company_return_filer",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 262,
+   "key": "tra_paye_sdl_monthly_return",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 263,
+   "key": "tra_withholding_certificate",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 264,
+   "key": "tra_vat_registration_online",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 265,
+   "key": "nssf_pay_contributions_channel",
+   "basis": "own_queries",
+   "n": 2,
+   "mean_with": 1.0,
+   "mean_without": 3.0,
+   "revert": false
+  },
+  {
+   "row": 266,
+   "key": "wcf_pay_contributions_channel",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 267,
+   "key": "wcf_register_where",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 268,
+   "key": "wcf_particulars_after_february",
+   "basis": "own_queries",
+   "n": 2,
+   "mean_with": 1.5,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 269,
+   "key": "wcf_annual_return_of_earnings",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 270,
+   "key": "wcf_report_accident_channel",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 271,
+   "key": "brela_pay_channel",
+   "basis": "own_queries",
+   "n": 2,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 272,
+   "key": "brela_online_account",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 2.0,
+   "mean_without": 7.0,
+   "revert": false
+  },
+  {
+   "row": 273,
+   "key": "council_pay_levies_channel",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 274,
+   "key": "tax_late_payment_interest",
+   "basis": "own_queries",
+   "n": 2,
+   "mean_with": 3.0,
+   "mean_without": 32.5,
+   "revert": false
+  },
+  {
+   "row": 275,
+   "key": "tax_late_filing_penalty",
+   "basis": "own_queries",
+   "n": 2,
+   "mean_with": 1.0,
+   "mean_without": 4.5,
+   "revert": false
+  },
+  {
+   "row": 276,
+   "key": "tax_currency_point_value",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 277,
+   "key": "tax_no_records_penalty",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 2.0,
+   "mean_without": 13.0,
+   "revert": false
+  },
+  {
+   "row": 278,
+   "key": "tax_false_statement_penalty",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 2.0,
+   "mean_without": 4.0,
+   "revert": false
+  },
+  {
+   "row": 279,
+   "key": "tax_aiding_penalty",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 280,
+   "key": "tax_provisional_underestimate_interest",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 18.0,
+   "revert": false
+  },
+  {
+   "row": 281,
+   "key": "tax_interest_penalty_remission",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 282,
+   "key": "tax_interest_penalty_assessment_notice",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 283,
+   "key": "tax_late_payment_offence",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 284,
+   "key": "tax_refund_timing_interest",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 2.0,
+   "mean_without": 23.0,
+   "revert": false
+  },
+  {
+   "row": 285,
+   "key": "wht_agent_failure_to_withhold",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 286,
+   "key": "wht_agent_late_interest_not_recoverable",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 287,
+   "key": "wcf_late_contribution_interest",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 15.0,
+   "revert": false
+  },
+  {
+   "row": 288,
+   "key": "wcf_assessment_non_payment_offence",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 289,
+   "key": "tax_interest_current_percentage",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 290,
+   "key": "tax_penalties_apply_to_which_taxes",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 7.0,
+   "revert": false
+  },
+  {
+   "row": 291,
+   "key": "sdl_late_payment_consequence",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 292,
+   "key": "vat_late_payment_consequence",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 293,
+   "key": "vat_return_due_and_payment",
+   "basis": "own_queries",
+   "n": 2,
+   "mean_with": 1.0,
+   "mean_without": 3.0,
+   "revert": false
+  },
+  {
+   "row": 294,
+   "key": "vat_amend_return",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 4.0,
+   "revert": false
+  },
+  {
+   "row": 295,
+   "key": "vat_decisions_you_may_ask_about",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 4.0,
+   "revert": false
+  },
+  {
+   "row": 296,
+   "key": "unfair_termination_employer_must_prove",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 297,
+   "key": "unfair_termination_six_month_rule",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 2.0,
+   "mean_without": 9.0,
+   "revert": false
+  },
+  {
+   "row": 298,
+   "key": "unfair_termination_reasons_not_fair",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 3.0,
+   "revert": false
+  },
+  {
+   "row": 299,
+   "key": "unfair_termination_remedies_compensation",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 9.0,
+   "revert": false
+  },
+  {
+   "row": 300,
+   "key": "unfair_termination_refuses_reinstate",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 301,
+   "key": "fixed_term_contract_breach_compensation",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 3.0,
+   "mean_without": 238.0,
+   "revert": false
+  },
+  {
+   "row": 302,
+   "key": "termination_payments_due_on_exit",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 303,
+   "key": "termination_transport_to_recruitment_place",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 22.0,
+   "revert": false
+  },
+  {
+   "row": 304,
+   "key": "certificate_of_service_right",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 305,
+   "key": "retrenchment_employer_steps",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 306,
+   "key": "retrenchment_no_agreement_route",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 2.0,
+   "mean_without": 7.0,
+   "revert": false
+  },
+  {
+   "row": 307,
+   "key": "retrenchment_severance_still_due",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 308,
+   "key": "cma_what_it_is_and_does",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 309,
+   "key": "cma_referral_form_and_service",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 5.0,
+   "revert": false
+  },
+  {
+   "row": 310,
+   "key": "cma_mediation_time_limit",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 15.0,
+   "revert": false
+  },
+  {
+   "row": 311,
+   "key": "cma_after_failed_mediation",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 56.0,
+   "revert": false
+  },
+  {
+   "row": 312,
+   "key": "cma_non_attendance_consequences",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 313,
+   "key": "cma_representation",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 314,
+   "key": "cma_arbitration_award_and_effect",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 5.0,
+   "revert": false
+  },
+  {
+   "row": 315,
+   "key": "cma_ex_parte_and_revision_time_limits",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 2.0,
+   "mean_without": 18.0,
+   "revert": false
+  },
+  {
+   "row": 316,
+   "key": "wcf_temporary_disablement_pay",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 6.0,
+   "revert": false
+  },
+  {
+   "row": 317,
+   "key": "wcf_temporary_disablement_duration",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 16.0,
+   "mean_without": 297.0,
+   "revert": false
+  },
+  {
+   "row": 318,
+   "key": "wcf_employer_pays_first_month",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 319,
+   "key": "wcf_permanent_disablement_pension",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 2.0,
+   "mean_without": 34.0,
+   "revert": false
+  },
+  {
+   "row": 320,
+   "key": "wcf_constant_attendant_care_grant",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 6.0,
+   "revert": false
+  },
+  {
+   "row": 321,
+   "key": "wcf_death_benefit_spouse",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 19.0,
+   "revert": false
+  },
+  {
+   "row": 322,
+   "key": "wcf_death_benefit_children",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 2.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 323,
+   "key": "wcf_death_benefit_other_dependants",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 324,
+   "key": "wcf_who_is_a_dependant",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 325,
+   "key": "wcf_funeral_grant",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 326,
+   "key": "wcf_medical_aid_two_years",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 2.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 327,
+   "key": "wcf_serious_misconduct_exception",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 6.0,
+   "revert": false
+  },
+  {
+   "row": 328,
+   "key": "wcf_earnings_basis",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 329,
+   "key": "nssf_benefit_types",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 330,
+   "key": "nssf_retirement_special_lump_sum",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 331,
+   "key": "nssf_pension_formula_since_2022",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 332,
+   "key": "nssf_invalidity_pension",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 3.0,
+   "revert": false
+  },
+  {
+   "row": 333,
+   "key": "nssf_survivors_pension",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 334,
+   "key": "nssf_survivors_pension_duration",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 335,
+   "key": "nssf_funeral_grant",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 336,
+   "key": "nssf_maternity_claim_and_instalments",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 337,
+   "key": "nssf_unemployment_benefit",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 338,
+   "key": "deduction_wholly_and_exclusively",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 3.0,
+   "mean_without": 5.0,
+   "revert": false
+  },
+  {
+   "row": 339,
+   "key": "deduction_not_allowed_list",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 7.0,
+   "revert": false
+  },
+  {
+   "row": 340,
+   "key": "deduction_fiscal_receipt_required",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 3.0,
+   "revert": false
+  },
+  {
+   "row": 341,
+   "key": "deduction_interest_when_allowed",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 342,
+   "key": "deduction_repairs_vs_improvements",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 6.0,
+   "revert": false
+  },
+  {
+   "row": 343,
+   "key": "deduction_trading_stock",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 15.0,
+   "revert": false
+  },
+  {
+   "row": 344,
+   "key": "depreciation_classes_rates",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 345,
+   "key": "depreciation_buildings_intangibles",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 8.0,
+   "revert": false
+  },
+  {
+   "row": 346,
+   "key": "depreciation_efd_and_exploration_100_percent",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 4.0,
+   "revert": false
+  },
+  {
+   "row": 347,
+   "key": "depreciation_initial_allowance_50_percent",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 348,
+   "key": "depreciation_road_vehicle_cap",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 10.0,
+   "revert": false
+  },
+  {
+   "row": 349,
+   "key": "deduction_charitable_gifts_limit",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 350,
+   "key": "loss_relief_floor_exceptions",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 351,
+   "key": "retirement_contribution_deduction_individual",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 3.0,
+   "revert": false
+  },
+  {
+   "row": 352,
+   "key": "exempt_scholarship_gift_maintenance",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 9.0,
+   "revert": false
+  },
+  {
+   "row": 353,
+   "key": "exempt_primary_cooperative",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 7.0,
+   "revert": false
+  },
+  {
+   "row": 354,
+   "key": "exempt_government_bond_interest",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 355,
+   "key": "paye_benefits_not_taxed",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 356,
+   "key": "paye_government_employee_allowances",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 357,
+   "key": "paye_car_benefit_value",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 358,
+   "key": "paye_housing_benefit_value",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 359,
+   "key": "paye_employer_loan_benefit",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 360,
+   "key": "company_registration_who_needs_what",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 361,
+   "key": "company_registration_online_steps",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 362,
+   "key": "company_minimum_directors_and_members",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 363,
+   "key": "company_registration_statement_contents",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 364,
+   "key": "company_private_company_meaning",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 365,
+   "key": "business_name_who_can_register",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 366,
+   "key": "business_name_registration_steps",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 367,
+   "key": "trademark_registration_criteria_documents",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 2.0,
+   "mean_without": 10.0,
+   "revert": false
+  },
+  {
+   "row": 368,
+   "key": "trademark_registration_steps",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 369,
+   "key": "trademark_foreigners_and_companies",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 370,
+   "key": "trademark_stages_after_filing",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  },
+  {
+   "row": 371,
+   "key": "industrial_licence_small_or_large",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 1.0,
+   "revert": false
+  },
+  {
+   "row": 372,
+   "key": "industrial_licence_steps_documents",
+   "basis": "own_queries",
+   "n": 1,
+   "mean_with": 1.0,
+   "mean_without": 2.0,
+   "revert": false
+  }
+ ],
+ "loo": {
+  "rows": 236,
+  "alias_reverts": [],
+  "mean_with": 7.419,
+  "mean_without": 48.328,
+  "rows_where_aliases_help": 207,
+  "detail": [
+   {
+    "row": 0,
+    "key": "paye_band_2_rate",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.5,
+    "mean_rank_without_aliases": 37.25,
+    "ranks_with": [
+     1,
+     23,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     132,
+     15,
+     1
+    ]
+   },
+   {
+    "row": 2,
+    "key": "paye_personal_relief",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 14.75,
+    "mean_rank_without_aliases": 102.0,
+    "ranks_with": [
+     17,
+     19,
+     1,
+     22
+    ],
+    "ranks_without": [
+     159,
+     104,
+     1,
+     144
+    ]
+   },
+   {
+    "row": 3,
+    "key": "paye_p9_deadline",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 13.5,
+    "mean_rank_without_aliases": 77.25,
+    "ranks_with": [
+     3,
+     2,
+     47,
+     2
+    ],
+    "ranks_without": [
+     65,
+     9,
+     193,
+     42
+    ]
+   },
+   {
+    "row": 4,
+    "key": "p45_not_tanzanian",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 10.25,
+    "mean_rank_without_aliases": 34.25,
+    "ranks_with": [
+     1,
+     22,
+     1,
+     17
+    ],
+    "ranks_without": [
+     1,
+     82,
+     1,
+     53
+    ]
+   },
+   {
+    "row": 6,
+    "key": "sdl_full_name",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 47.5,
+    "mean_rank_without_aliases": 99.25,
+    "ranks_with": [
+     1,
+     1,
+     187,
+     1
+    ],
+    "ranks_without": [
+     3,
+     15,
+     372,
+     7
+    ]
+   },
+   {
+    "row": 8,
+    "key": "sdl_payer",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.75,
+    "mean_rank_without_aliases": 9.75,
+    "ranks_with": [
+     4,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     14,
+     7,
+     13,
+     5
+    ]
+   },
+   {
+    "row": 11,
+    "key": "nssf_penalty",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.75,
+    "mean_rank_without_aliases": 29.25,
+    "ranks_with": [
+     2,
+     14,
+     7,
+     4
+    ],
+    "ranks_without": [
+     15,
+     34,
+     28,
+     40
+    ]
+   },
+   {
+    "row": 12,
+    "key": "nssf_retirement_age",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.0,
+    "mean_rank_without_aliases": 17.75,
+    "ranks_with": [
+     1,
+     3,
+     2,
+     2
+    ],
+    "ranks_without": [
+     8,
+     22,
+     29,
+     12
+    ]
+   },
+   {
+    "row": 14,
+    "key": "vat_reduced_rates",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.0,
+    "mean_rank_without_aliases": 17.0,
+    "ranks_with": [
+     11,
+     1,
+     1,
+     7
+    ],
+    "ranks_without": [
+     32,
+     5,
+     6,
+     25
+    ]
+   },
+   {
+    "row": 15,
+    "key": "vat_registration_threshold",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 3.5,
+    "mean_rank_without_aliases": 18.75,
+    "ranks_with": [
+     1,
+     1,
+     9,
+     3
+    ],
+    "ranks_without": [
+     10,
+     8,
+     29,
+     28
+    ]
+   },
+   {
+    "row": 16,
+    "key": "vat_withholding_goods",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 3.0,
+    "mean_rank_without_aliases": 41.0,
+    "ranks_with": [
+     6,
+     4,
+     1,
+     1
+    ],
+    "ranks_without": [
+     88,
+     30,
+     39,
+     7
+    ]
+   },
+   {
+    "row": 17,
+    "key": "vat_withholding_services",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.5,
+    "mean_rank_without_aliases": 45.0,
+    "ranks_with": [
+     5,
+     1,
+     1,
+     3
+    ],
+    "ranks_without": [
+     89,
+     9,
+     6,
+     76
+    ]
+   },
+   {
+    "row": 19,
+    "key": "gn487a_effective_date",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 68.75,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     113,
+     2,
+     78,
+     82
+    ]
+   },
+   {
+    "row": 23,
+    "key": "gn605a_effective_date",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.5,
+    "mean_rank_without_aliases": 22.0,
+    "ranks_with": [
+     1,
+     1,
+     3,
+     1
+    ],
+    "ranks_without": [
+     26,
+     28,
+     19,
+     15
+    ]
+   },
+   {
+    "row": 24,
+    "key": "gn605a_average_increase",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 4.25,
+    "mean_rank_without_aliases": 131.25,
+    "ranks_with": [
+     1,
+     2,
+     8,
+     6
+    ],
+    "ranks_without": [
+     45,
+     74,
+     260,
+     146
+    ]
+   },
+   {
+    "row": 28,
+    "key": "commissioner_objection_deadline",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 11.75,
+    "mean_rank_without_aliases": 170.75,
+    "ranks_with": [
+     1,
+     43,
+     1,
+     2
+    ],
+    "ranks_without": [
+     48,
+     368,
+     23,
+     244
+    ]
+   },
+   {
+    "row": 29,
+    "key": "trab_appeal_two_steps",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 9.25,
+    "mean_rank_without_aliases": 268.75,
+    "ranks_with": [
+     24,
+     1,
+     10,
+     2
+    ],
+    "ranks_without": [
+     373,
+     3,
+     353,
+     346
+    ]
+   },
+   {
+    "row": 30,
+    "key": "objection_deposit_requirement",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 54.5,
+    "mean_rank_without_aliases": 239.75,
+    "ranks_with": [
+     26,
+     136,
+     1,
+     55
+    ],
+    "ranks_without": [
+     161,
+     371,
+     68,
+     359
+    ]
+   },
+   {
+    "row": 32,
+    "key": "stamp_duty_property_transfer",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 87.5,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     264,
+     1,
+     18,
+     67
+    ]
+   },
+   {
+    "row": 33,
+    "key": "permit_class_b_employed",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.25,
+    "mean_rank_without_aliases": 165.75,
+    "ranks_with": [
+     1,
+     1,
+     3,
+     4
+    ],
+    "ranks_without": [
+     235,
+     83,
+     39,
+     306
+    ]
+   },
+   {
+    "row": 34,
+    "key": "permit_class_a_investor",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.25,
+    "mean_rank_without_aliases": 282.75,
+    "ranks_with": [
+     4,
+     1,
+     3,
+     1
+    ],
+    "ranks_without": [
+     335,
+     89,
+     338,
+     369
+    ]
+   },
+   {
+    "row": 35,
+    "key": "permit_class_c_categories",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 47.0,
+    "mean_rank_without_aliases": 281.5,
+    "ranks_with": [
+     76,
+     2,
+     43,
+     67
+    ],
+    "ranks_without": [
+     373,
+     11,
+     370,
+     372
+    ]
+   },
+   {
+    "row": 37,
+    "key": "wht_deadline",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.5,
+    "mean_rank_without_aliases": 136.75,
+    "ranks_with": [
+     4,
+     2,
+     2,
+     2
+    ],
+    "ranks_without": [
+     299,
+     1,
+     166,
+     81
+    ]
+   },
+   {
+    "row": 38,
+    "key": "loss_carryforward_finance_act_2024",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.75,
+    "mean_rank_without_aliases": 67.0,
+    "ranks_with": [
+     2,
+     2,
+     1,
+     2
+    ],
+    "ranks_without": [
+     41,
+     34,
+     18,
+     175
+    ]
+   },
+   {
+    "row": 40,
+    "key": "tmda_replaces_tfda",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.75,
+    "mean_rank_without_aliases": 2.0,
+    "ranks_with": [
+     1,
+     1,
+     4,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     5,
+     1
+    ]
+   },
+   {
+    "row": 42,
+    "key": "paye_all_bands_sequence",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.0,
+    "mean_rank_without_aliases": 55.0,
+    "ranks_with": [
+     1,
+     17,
+     1,
+     5
+    ],
+    "ranks_without": [
+     44,
+     90,
+     27,
+     59
+    ]
+   },
+   {
+    "row": 43,
+    "key": "paye_nonresident_flat_rate",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 15.75,
+    "mean_rank_without_aliases": 187.25,
+    "ranks_with": [
+     43,
+     6,
+     10,
+     4
+    ],
+    "ranks_without": [
+     338,
+     169,
+     127,
+     115
+    ]
+   },
+   {
+    "row": 46,
+    "key": "wcf_disease_reporting_deadline",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.25,
+    "mean_rank_without_aliases": 7.5,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     2
+    ],
+    "ranks_without": [
+     3,
+     2,
+     14,
+     11
+    ]
+   },
+   {
+    "row": 47,
+    "key": "gn605a_increment_range",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.25,
+    "mean_rank_without_aliases": 53.5,
+    "ranks_with": [
+     1,
+     1,
+     2,
+     1
+    ],
+    "ranks_without": [
+     45,
+     5,
+     67,
+     97
+    ]
+   },
+   {
+    "row": 49,
+    "key": "wht_director_fees",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 16.5,
+    "mean_rank_without_aliases": 292.25,
+    "ranks_with": [
+     22,
+     32,
+     1,
+     11
+    ],
+    "ranks_without": [
+     322,
+     356,
+     129,
+     362
+    ]
+   },
+   {
+    "row": 52,
+    "key": "wcf_accident_reporting_deadline",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.0,
+    "mean_rank_without_aliases": 6.25,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     5
+    ],
+    "ranks_without": [
+     1,
+     2,
+     2,
+     20
+    ]
+   },
+   {
+    "row": 54,
+    "key": "dse_25_rate_three_years_only",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 4.25,
+    "mean_rank_without_aliases": 168.75,
+    "ranks_with": [
+     2,
+     8,
+     6,
+     1
+    ],
+    "ranks_without": [
+     5,
+     291,
+     360,
+     19
+    ]
+   },
+   {
+    "row": 55,
+    "key": "permit_class_d_does_not_exist",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.0,
+    "mean_rank_without_aliases": 141.25,
+    "ranks_with": [
+     1,
+     1,
+     19,
+     3
+    ],
+    "ranks_without": [
+     1,
+     1,
+     371,
+     192
+    ]
+   },
+   {
+    "row": 56,
+    "key": "gn487a_transitional_provision",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.75,
+    "mean_rank_without_aliases": 130.0,
+    "ranks_with": [
+     1,
+     1,
+     4,
+     1
+    ],
+    "ranks_without": [
+     39,
+     7,
+     365,
+     109
+    ]
+   },
+   {
+    "row": 60,
+    "key": "gn487a_visa_revocation",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.25,
+    "mean_rank_without_aliases": 116.5,
+    "ranks_with": [
+     1,
+     10,
+     9,
+     1
+    ],
+    "ranks_without": [
+     5,
+     309,
+     113,
+     39
+    ]
+   },
+   {
+    "row": 61,
+    "key": "vat_withholding_remittance_deadline",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.75,
+    "mean_rank_without_aliases": 91.5,
+    "ranks_with": [
+     9,
+     4,
+     13,
+     1
+    ],
+    "ranks_without": [
+     124,
+     95,
+     146,
+     1
+    ]
+   },
+   {
+    "row": 62,
+    "key": "vat_late_registration_penalty",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.25,
+    "mean_rank_without_aliases": 26.0,
+    "ranks_with": [
+     1,
+     6,
+     1,
+     1
+    ],
+    "ranks_without": [
+     6,
+     46,
+     16,
+     36
+    ]
+   },
+   {
+    "row": 65,
+    "key": "vat_withholding_formula_correct",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.0,
+    "mean_rank_without_aliases": 51.75,
+    "ranks_with": [
+     11,
+     5,
+     6,
+     2
+    ],
+    "ranks_without": [
+     106,
+     14,
+     47,
+     40
+    ]
+   },
+   {
+    "row": 66,
+    "key": "wcf_threshold_no_minimum",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.75,
+    "mean_rank_without_aliases": 14.25,
+    "ranks_with": [
+     3,
+     1,
+     1,
+     2
+    ],
+    "ranks_without": [
+     24,
+     10,
+     20,
+     3
+    ]
+   },
+   {
+    "row": 68,
+    "key": "wcf_paid_to_fund_not_tra",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 37.0,
+    "mean_rank_without_aliases": 88.5,
+    "ranks_with": [
+     1,
+     3,
+     1,
+     143
+    ],
+    "ranks_without": [
+     2,
+     33,
+     5,
+     314
+    ]
+   },
+   {
+    "row": 71,
+    "key": "vat_threshold_200m_july2024_increase",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 7.25,
+    "mean_rank_without_aliases": 44.25,
+    "ranks_with": [
+     22,
+     3,
+     2,
+     2
+    ],
+    "ranks_without": [
+     123,
+     9,
+     13,
+     32
+    ]
+   },
+   {
+    "row": 72,
+    "key": "GN605A_effective_date",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.5,
+    "mean_rank_without_aliases": 49.25,
+    "ranks_with": [
+     2,
+     1,
+     2,
+     1
+    ],
+    "ranks_without": [
+     12,
+     59,
+     96,
+     30
+    ]
+   },
+   {
+    "row": 75,
+    "key": "GN605A_key_sector_rates",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 4.5,
+    "mean_rank_without_aliases": 70.75,
+    "ranks_with": [
+     3,
+     1,
+     8,
+     6
+    ],
+    "ranks_without": [
+     15,
+     7,
+     172,
+     89
+    ]
+   },
+   {
+    "row": 77,
+    "key": "VAT_withholding_base_disputed",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.5,
+    "mean_rank_without_aliases": 86.75,
+    "ranks_with": [
+     3,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     104,
+     71,
+     101,
+     71
+    ]
+   },
+   {
+    "row": 78,
+    "key": "NSSF_split_triggers",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.0,
+    "mean_rank_without_aliases": 18.5,
+    "ranks_with": [
+     1,
+     2,
+     1,
+     4
+    ],
+    "ranks_without": [
+     4,
+     17,
+     21,
+     32
+    ]
+   },
+   {
+    "row": 79,
+    "key": "BRELA_fees_hedge",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 4.25,
+    "mean_rank_without_aliases": 17.75,
+    "ranks_with": [
+     5,
+     1,
+     8,
+     3
+    ],
+    "ranks_without": [
+     12,
+     5,
+     39,
+     15
+    ]
+   },
+   {
+    "row": 81,
+    "key": "brela_partnership_registration",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 8.25,
+    "mean_rank_without_aliases": 28.0,
+    "ranks_with": [
+     8,
+     19,
+     1,
+     5
+    ],
+    "ranks_without": [
+     50,
+     33,
+     1,
+     28
+    ]
+   },
+   {
+    "row": 82,
+    "key": "brela_business_structures",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 8.75,
+    "mean_rank_without_aliases": 113.0,
+    "ranks_with": [
+     2,
+     8,
+     17,
+     8
+    ],
+    "ranks_without": [
+     22,
+     96,
+     206,
+     128
+    ]
+   },
+   {
+    "row": 84,
+    "key": "nssf_employer_registration_deadline",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.5,
+    "mean_rank_without_aliases": 12.25,
+    "ranks_with": [
+     1,
+     2,
+     1,
+     2
+    ],
+    "ranks_without": [
+     2,
+     14,
+     9,
+     24
+    ]
+   },
+   {
+    "row": 85,
+    "key": "efd_approved_supplier_verification",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.25,
+    "mean_rank_without_aliases": 3.5,
+    "ranks_with": [
+     1,
+     5,
+     1,
+     2
+    ],
+    "ranks_without": [
+     3,
+     7,
+     1,
+     3
+    ]
+   },
+   {
+    "row": 88,
+    "key": "BRELA_COSOTA_split",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 17.5,
+    "mean_rank_without_aliases": 57.25,
+    "ranks_with": [
+     1,
+     7,
+     1,
+     61
+    ],
+    "ranks_without": [
+     1,
+     38,
+     1,
+     189
+    ]
+   },
+   {
+    "row": 89,
+    "key": "SDL_source_law",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 3.25,
+    "mean_rank_without_aliases": 9.0,
+    "ranks_with": [
+     1,
+     2,
+     6,
+     4
+    ],
+    "ranks_without": [
+     7,
+     4,
+     11,
+     14
+    ]
+   },
+   {
+    "row": 91,
+    "key": "gn487a_mgeni_cap357_definition",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 84.0,
+    "mean_rank_without_aliases": 117.75,
+    "ranks_with": [
+     34,
+     2,
+     1,
+     299
+    ],
+    "ranks_without": [
+     89,
+     4,
+     8,
+     370
+    ]
+   },
+   {
+    "row": 92,
+    "key": "gn487a_msaidizi_definition",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 16.25,
+    "mean_rank_without_aliases": 53.5,
+    "ranks_with": [
+     1,
+     30,
+     33,
+     1
+    ],
+    "ranks_without": [
+     8,
+     89,
+     99,
+     18
+    ]
+   },
+   {
+    "row": 94,
+    "key": "vat_withholding_buyer_remits_directly",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.25,
+    "mean_rank_without_aliases": 38.25,
+    "ranks_with": [
+     1,
+     11,
+     6,
+     3
+    ],
+    "ranks_without": [
+     11,
+     74,
+     67,
+     1
+    ]
+   },
+   {
+    "row": 98,
+    "key": "company_name_change_fee",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 8.25,
+    "mean_rank_without_aliases": 9.5,
+    "ranks_with": [
+     1,
+     2,
+     29,
+     1
+    ],
+    "ranks_without": [
+     1,
+     3,
+     33,
+     1
+    ]
+   },
+   {
+    "row": 101,
+    "key": "certified_copy_agreement_law_constitution_fee",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 3.25,
+    "mean_rank_without_aliases": 4.0,
+    "ranks_with": [
+     1,
+     10,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     13,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 102,
+    "key": "act_section_12",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.25,
+    "mean_rank_without_aliases": 6.75,
+    "ranks_with": [
+     5,
+     2,
+     1,
+     1
+    ],
+    "ranks_without": [
+     9,
+     15,
+     2,
+     1
+    ]
+   },
+   {
+    "row": 103,
+    "key": "risk_assessment_frequency",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 3.0,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     6,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "row": 106,
+    "key": "vat_registration_notification_deadline_commissioner",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.5,
+    "mean_rank_without_aliases": 113.0,
+    "ranks_with": [
+     2,
+     1,
+     1,
+     2
+    ],
+    "ranks_without": [
+     162,
+     31,
+     192,
+     67
+    ]
+   },
+   {
+    "row": 107,
+    "key": "vat_return_submission_deadline",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 9.25,
+    "mean_rank_without_aliases": 94.5,
+    "ranks_with": [
+     14,
+     10,
+     7,
+     6
+    ],
+    "ranks_without": [
+     119,
+     52,
+     117,
+     90
+    ]
+   },
+   {
+    "row": 109,
+    "key": "workers_compensation_rules_citation",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.75,
+    "mean_rank_without_aliases": 11.0,
+    "ranks_with": [
+     1,
+     1,
+     20,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     36,
+     6
+    ]
+   },
+   {
+    "row": 110,
+    "key": "workers_compensation_amendment_rules_citation",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.0,
+    "mean_rank_without_aliases": 5.0,
+    "ranks_with": [
+     1,
+     5,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     5,
+     13,
+     1
+    ]
+   },
+   {
+    "row": 111,
+    "key": "minimum_directors",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 16.5,
+    "mean_rank_without_aliases": 280.5,
+    "ranks_with": [
+     2,
+     5,
+     47,
+     12
+    ],
+    "ranks_without": [
+     116,
+     275,
+     367,
+     364
+    ]
+   },
+   {
+    "row": 112,
+    "key": "minimum_shareholders",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.5,
+    "mean_rank_without_aliases": 212.5,
+    "ranks_with": [
+     8,
+     7,
+     5,
+     2
+    ],
+    "ranks_without": [
+     256,
+     316,
+     132,
+     146
+    ]
+   },
+   {
+    "row": 113,
+    "key": "registration_certificate_processing_time",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 9.5,
+    "mean_rank_without_aliases": 71.25,
+    "ranks_with": [
+     1,
+     1,
+     35,
+     1
+    ],
+    "ranks_without": [
+     10,
+     5,
+     254,
+     16
+    ]
+   },
+   {
+    "row": 114,
+    "key": "annual_return_form_number",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.0,
+    "mean_rank_without_aliases": 54.75,
+    "ranks_with": [
+     7,
+     1,
+     2,
+     10
+    ],
+    "ranks_without": [
+     84,
+     5,
+     11,
+     119
+    ]
+   },
+   {
+    "row": 115,
+    "key": "beneficial_owner_information_penalty_maximum",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.5,
+    "mean_rank_without_aliases": 48.5,
+    "ranks_with": [
+     1,
+     1,
+     4,
+     4
+    ],
+    "ranks_without": [
+     8,
+     1,
+     125,
+     60
+    ]
+   },
+   {
+    "row": 116,
+    "key": "business_name_maintenance_fee",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 6.75,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     8,
+     13,
+     5,
+     1
+    ]
+   },
+   {
+    "row": 117,
+    "key": "name_similarity_threshold",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 4.5,
+    "mean_rank_without_aliases": 50.5,
+    "ranks_with": [
+     1,
+     6,
+     1,
+     10
+    ],
+    "ranks_without": [
+     32,
+     31,
+     1,
+     138
+    ]
+   },
+   {
+    "row": 118,
+    "key": "trademark_renewal_period",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 10.5,
+    "mean_rank_without_aliases": 117.5,
+    "ranks_with": [
+     2,
+     11,
+     17,
+     12
+    ],
+    "ranks_without": [
+     19,
+     222,
+     106,
+     123
+    ]
+   },
+   {
+    "row": 119,
+    "key": "application_fee_patent",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 10.5,
+    "mean_rank_without_aliases": 94.75,
+    "ranks_with": [
+     1,
+     1,
+     37,
+     3
+    ],
+    "ranks_without": [
+     198,
+     3,
+     36,
+     142
+    ]
+   },
+   {
+    "row": 120,
+    "key": "patent_term",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 24.0,
+    "mean_rank_without_aliases": 184.5,
+    "ranks_with": [
+     5,
+     58,
+     3,
+     30
+    ],
+    "ranks_without": [
+     109,
+     292,
+     91,
+     246
+    ]
+   },
+   {
+    "row": 121,
+    "key": "company_director_minimum_age",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 121.25,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     15,
+     33,
+     223,
+     214
+    ]
+   },
+   {
+    "row": 122,
+    "key": "course_fee",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 3.75,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     7,
+     1,
+     1,
+     6
+    ]
+   },
+   {
+    "row": 123,
+    "key": "vat_deferment_limit_date",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.75,
+    "mean_rank_without_aliases": 68.0,
+    "ranks_with": [
+     14,
+     2,
+     6,
+     1
+    ],
+    "ranks_without": [
+     136,
+     25,
+     107,
+     4
+    ]
+   },
+   {
+    "row": 124,
+    "key": "vat_deferment_threshold_percentage",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 8.25,
+    "mean_rank_without_aliases": 64.25,
+    "ranks_with": [
+     28,
+     1,
+     2,
+     2
+    ],
+    "ranks_without": [
+     199,
+     8,
+     28,
+     22
+    ]
+   },
+   {
+    "row": 125,
+    "key": "vat_deferment_minimum_value",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.75,
+    "mean_rank_without_aliases": 17.5,
+    "ranks_with": [
+     1,
+     1,
+     8,
+     1
+    ],
+    "ranks_without": [
+     1,
+     9,
+     59,
+     1
+    ]
+   },
+   {
+    "row": 126,
+    "key": "vat_deferment_form_number",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.5,
+    "mean_rank_without_aliases": 14.25,
+    "ranks_with": [
+     1,
+     1,
+     3,
+     1
+    ],
+    "ranks_without": [
+     4,
+     1,
+     50,
+     2
+    ]
+   },
+   {
+    "row": 127,
+    "key": "gn487a_full_legal_name",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.75,
+    "mean_rank_without_aliases": 32.0,
+    "ranks_with": [
+     1,
+     2,
+     3,
+     1
+    ],
+    "ranks_without": [
+     44,
+     10,
+     19,
+     55
+    ]
+   },
+   {
+    "row": 128,
+    "key": "gn487a_vs_gn605a_disambiguation",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 14.75,
+    "mean_rank_without_aliases": 75.5,
+    "ranks_with": [
+     1,
+     54,
+     2,
+     2
+    ],
+    "ranks_without": [
+     1,
+     253,
+     17,
+     31
+    ]
+   },
+   {
+    "row": 129,
+    "key": "gn487a_legal_authority",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 211.75,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     223,
+     203,
+     89,
+     332
+    ]
+   },
+   {
+    "row": 130,
+    "key": "gn487a_salon_exception",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 3.0,
+    "mean_rank_without_aliases": 159.0,
+    "ranks_with": [
+     2,
+     2,
+     6,
+     2
+    ],
+    "ranks_without": [
+     171,
+     62,
+     334,
+     69
+    ]
+   },
+   {
+    "row": 131,
+    "key": "gn487a_prohibited_activity_1",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.75,
+    "mean_rank_without_aliases": 338.0,
+    "ranks_with": [
+     1,
+     8,
+     13,
+     5
+    ],
+    "ranks_without": [
+     241,
+     371,
+     371,
+     369
+    ]
+   },
+   {
+    "row": 132,
+    "key": "gn487a_prohibited_activity_2",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.75,
+    "mean_rank_without_aliases": 63.75,
+    "ranks_with": [
+     1,
+     8,
+     1,
+     1
+    ],
+    "ranks_without": [
+     29,
+     183,
+     17,
+     26
+    ]
+   },
+   {
+    "row": 134,
+    "key": "gn487a_prohibited_activity_4",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 3.5,
+    "mean_rank_without_aliases": 135.75,
+    "ranks_with": [
+     3,
+     2,
+     7,
+     2
+    ],
+    "ranks_without": [
+     85,
+     10,
+     150,
+     298
+    ]
+   },
+   {
+    "row": 135,
+    "key": "gn487a_prohibited_activity_5",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.25,
+    "mean_rank_without_aliases": 167.0,
+    "ranks_with": [
+     1,
+     2,
+     1,
+     1
+    ],
+    "ranks_without": [
+     14,
+     274,
+     94,
+     286
+    ]
+   },
+   {
+    "row": 136,
+    "key": "gn487a_prohibited_activity_6",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 74.75,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     46,
+     78,
+     27,
+     148
+    ]
+   },
+   {
+    "row": 137,
+    "key": "gn487a_prohibited_activity_7",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.25,
+    "mean_rank_without_aliases": 149.0,
+    "ranks_with": [
+     2,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     104,
+     31,
+     100,
+     361
+    ]
+   },
+   {
+    "row": 138,
+    "key": "gn487a_prohibited_activity_8",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.25,
+    "mean_rank_without_aliases": 44.75,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     2
+    ],
+    "ranks_without": [
+     60,
+     5,
+     75,
+     39
+    ]
+   },
+   {
+    "row": 139,
+    "key": "gn487a_prohibited_activity_9",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 40.5,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     3,
+     76,
+     7,
+     76
+    ]
+   },
+   {
+    "row": 140,
+    "key": "gn487a_prohibited_activity_10",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.75,
+    "mean_rank_without_aliases": 146.75,
+    "ranks_with": [
+     2,
+     17,
+     1,
+     7
+    ],
+    "ranks_without": [
+     70,
+     338,
+     14,
+     165
+    ]
+   },
+   {
+    "row": 141,
+    "key": "gn487a_prohibited_activity_11",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.5,
+    "mean_rank_without_aliases": 263.0,
+    "ranks_with": [
+     6,
+     2,
+     13,
+     1
+    ],
+    "ranks_without": [
+     314,
+     251,
+     355,
+     132
+    ]
+   },
+   {
+    "row": 142,
+    "key": "gn487a_prohibited_activity_12",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 7.75,
+    "mean_rank_without_aliases": 139.5,
+    "ranks_with": [
+     1,
+     6,
+     23,
+     1
+    ],
+    "ranks_without": [
+     14,
+     116,
+     298,
+     130
+    ]
+   },
+   {
+    "row": 143,
+    "key": "gn487a_prohibited_activity_13",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 175.5,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     161,
+     57,
+     124,
+     360
+    ]
+   },
+   {
+    "row": 144,
+    "key": "gn487a_prohibited_activity_14",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.5,
+    "mean_rank_without_aliases": 168.25,
+    "ranks_with": [
+     1,
+     3,
+     1,
+     1
+    ],
+    "ranks_without": [
+     217,
+     360,
+     28,
+     68
+    ]
+   },
+   {
+    "row": 145,
+    "key": "gn487a_prohibited_activity_15",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 72.25,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     89,
+     21,
+     152,
+     27
+    ]
+   },
+   {
+    "row": 146,
+    "key": "gn487a_total_prohibited_activities",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 4.25,
+    "mean_rank_without_aliases": 59.75,
+    "ranks_with": [
+     1,
+     1,
+     10,
+     5
+    ],
+    "ranks_without": [
+     16,
+     9,
+     175,
+     39
+    ]
+   },
+   {
+    "row": 148,
+    "key": "unpaid_contribution_penalty_frequency",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.0,
+    "mean_rank_without_aliases": 6.5,
+    "ranks_with": [
+     1,
+     1,
+     4,
+     2
+    ],
+    "ranks_without": [
+     2,
+     13,
+     1,
+     10
+    ]
+   },
+   {
+    "row": 149,
+    "key": "minimum_monthly_contributions_for_retirement_pension",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.75,
+    "mean_rank_without_aliases": 130.0,
+    "ranks_with": [
+     3,
+     1,
+     1,
+     2
+    ],
+    "ranks_without": [
+     141,
+     34,
+     47,
+     298
+    ]
+   },
+   {
+    "row": 150,
+    "key": "minimum_contribution_months_health_insurance",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.5,
+    "mean_rank_without_aliases": 27.0,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     3
+    ],
+    "ranks_without": [
+     4,
+     32,
+     26,
+     46
+    ]
+   },
+   {
+    "row": 152,
+    "key": "duration_of_maternity_cash_benefit",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.75,
+    "mean_rank_without_aliases": 16.5,
+    "ranks_with": [
+     3,
+     1,
+     22,
+     1
+    ],
+    "ranks_without": [
+     24,
+     36,
+     1,
+     5
+    ]
+   },
+   {
+    "row": 154,
+    "key": "employer_notification_deadline_before_retirement",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.75,
+    "mean_rank_without_aliases": 15.75,
+    "ranks_with": [
+     1,
+     1,
+     4,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     16,
+     45
+    ]
+   },
+   {
+    "row": 155,
+    "key": "fund_payment_deadline_after_retirement_notification",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.75,
+    "mean_rank_without_aliases": 4.0,
+    "ranks_with": [
+     1,
+     2,
+     1,
+     3
+    ],
+    "ranks_without": [
+     2,
+     4,
+     2,
+     8
+    ]
+   },
+   {
+    "row": 156,
+    "key": "pensionable_age",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 8.25,
+    "mean_rank_without_aliases": 11.25,
+    "ranks_with": [
+     27,
+     2,
+     3,
+     1
+    ],
+    "ranks_without": [
+     30,
+     1,
+     12,
+     2
+    ]
+   },
+   {
+    "row": 159,
+    "key": "penalty_imprisonment_non_citizen",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 7.0,
+    "mean_rank_without_aliases": 8.0,
+    "ranks_with": [
+     1,
+     25,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     23,
+     7,
+     1
+    ]
+   },
+   {
+    "row": 160,
+    "key": "penalty_fine_tanzanian_citizen",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.0,
+    "mean_rank_without_aliases": 38.0,
+    "ranks_with": [
+     1,
+     1,
+     5,
+     1
+    ],
+    "ranks_without": [
+     29,
+     1,
+     8,
+     114
+    ]
+   },
+   {
+    "row": 161,
+    "key": "penalty_imprisonment_tanzanian_citizen",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 7.5,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     20,
+     8,
+     1
+    ]
+   },
+   {
+    "row": 162,
+    "key": "gn487a_shareholder_vs_operator_distinction",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.25,
+    "mean_rank_without_aliases": 30.5,
+    "ranks_with": [
+     1,
+     5,
+     2,
+     1
+    ],
+    "ranks_without": [
+     26,
+     60,
+     27,
+     9
+    ]
+   },
+   {
+    "row": 167,
+    "key": "presumptive_tax_bands",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.5,
+    "mean_rank_without_aliases": 4.25,
+    "ranks_with": [
+     3,
+     5,
+     1,
+     1
+    ],
+    "ranks_without": [
+     3,
+     11,
+     1,
+     2
+    ]
+   },
+   {
+    "row": 168,
+    "key": "presumptive_tax_ceiling",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.25,
+    "mean_rank_without_aliases": 2.75,
+    "ranks_with": [
+     1,
+     1,
+     2,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     7,
+     2
+    ]
+   },
+   {
+    "row": 169,
+    "key": "presumptive_excluded_services",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.25,
+    "mean_rank_without_aliases": 2.0,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     2
+    ],
+    "ranks_without": [
+     2,
+     1,
+     1,
+     4
+    ]
+   },
+   {
+    "row": 173,
+    "key": "council_service_levy_is_a_cap_not_a_rate",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 1.5,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     2,
+     2
+    ]
+   },
+   {
+    "row": 174,
+    "key": "council_service_levy_non_corporate_conflict",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.5,
+    "mean_rank_without_aliases": 2.25,
+    "ranks_with": [
+     1,
+     2,
+     2,
+     1
+    ],
+    "ranks_without": [
+     2,
+     4,
+     2,
+     1
+    ]
+   },
+   {
+    "row": 175,
+    "key": "market_dues_no_national_amount",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.75,
+    "mean_rank_without_aliases": 6.75,
+    "ranks_with": [
+     1,
+     20,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     24,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 176,
+    "key": "market_dues_exemptions",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.75,
+    "mean_rank_without_aliases": 3.75,
+    "ranks_with": [
+     1,
+     2,
+     3,
+     1
+    ],
+    "ranks_without": [
+     2,
+     5,
+     7,
+     1
+    ]
+   },
+   {
+    "row": 177,
+    "key": "business_licence_fee_national_schedule_local_collection",
+    "new": false,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.0,
+    "mean_rank_without_aliases": 7.25,
+    "ranks_with": [
+     2,
+     1,
+     4,
+     1
+    ],
+    "ranks_without": [
+     3,
+     1,
+     24,
+     1
+    ]
+   },
+   {
+    "row": 254,
+    "key": "tra_pay_taxes_channel",
+    "new": true,
+    "n_aliases": 5,
+    "mean_rank_with_other_aliases": 2.8,
+    "mean_rank_without_aliases": 3.0,
+    "ranks_with": [
+     6,
+     3,
+     1,
+     1,
+     3
+    ],
+    "ranks_without": [
+     7,
+     3,
+     1,
+     1,
+     3
+    ]
+   },
+   {
+    "row": 255,
+    "key": "tra_portal_login",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.5,
+    "mean_rank_without_aliases": 2.5,
+    "ranks_with": [
+     1,
+     2,
+     6,
+     1
+    ],
+    "ranks_without": [
+     1,
+     2,
+     6,
+     1
+    ]
+   },
+   {
+    "row": 256,
+    "key": "tra_file_return_where",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 17.0,
+    "mean_rank_without_aliases": 25.5,
+    "ranks_with": [
+     1,
+     65,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     98,
+     1,
+     2
+    ]
+   },
+   {
+    "row": 257,
+    "key": "tra_return_due_dates",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 9.0,
+    "mean_rank_without_aliases": 14.0,
+    "ranks_with": [
+     1,
+     16,
+     1,
+     18
+    ],
+    "ranks_without": [
+     1,
+     17,
+     1,
+     37
+    ]
+   },
+   {
+    "row": 258,
+    "key": "tra_payment_receipt",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 6.667,
+    "mean_rank_without_aliases": 18.0,
+    "ranks_with": [
+     2,
+     13,
+     5
+    ],
+    "ranks_without": [
+     2,
+     34,
+     18
+    ]
+   },
+   {
+    "row": 259,
+    "key": "tra_pay_instalments_extension",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 8.75,
+    "mean_rank_without_aliases": 7.5,
+    "ranks_with": [
+     2,
+     2,
+     1,
+     30
+    ],
+    "ranks_without": [
+     3,
+     2,
+     1,
+     24
+    ]
+   },
+   {
+    "row": 260,
+    "key": "tra_tin_online_individual",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 26.0,
+    "mean_rank_without_aliases": 23.25,
+    "ranks_with": [
+     1,
+     1,
+     86,
+     16
+    ],
+    "ranks_without": [
+     1,
+     1,
+     75,
+     16
+    ]
+   },
+   {
+    "row": 261,
+    "key": "tra_company_return_filer",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.75,
+    "mean_rank_without_aliases": 2.75,
+    "ranks_with": [
+     1,
+     8,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     8,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 262,
+    "key": "tra_paye_sdl_monthly_return",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 23.5,
+    "mean_rank_without_aliases": 33.25,
+    "ranks_with": [
+     3,
+     10,
+     2,
+     79
+    ],
+    "ranks_without": [
+     3,
+     9,
+     1,
+     120
+    ]
+   },
+   {
+    "row": 263,
+    "key": "tra_withholding_certificate",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 16.0,
+    "mean_rank_without_aliases": 21.5,
+    "ranks_with": [
+     1,
+     61,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     76,
+     8,
+     1
+    ]
+   },
+   {
+    "row": 264,
+    "key": "tra_vat_registration_online",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.5,
+    "mean_rank_without_aliases": 10.25,
+    "ranks_with": [
+     1,
+     1,
+     4,
+     20
+    ],
+    "ranks_without": [
+     1,
+     3,
+     8,
+     29
+    ]
+   },
+   {
+    "row": 265,
+    "key": "nssf_pay_contributions_channel",
+    "new": true,
+    "n_aliases": 5,
+    "mean_rank_with_other_aliases": 3.6,
+    "mean_rank_without_aliases": 4.6,
+    "ranks_with": [
+     3,
+     11,
+     2,
+     1,
+     1
+    ],
+    "ranks_without": [
+     4,
+     14,
+     2,
+     1,
+     2
+    ]
+   },
+   {
+    "row": 266,
+    "key": "wcf_pay_contributions_channel",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 8.75,
+    "mean_rank_without_aliases": 10.0,
+    "ranks_with": [
+     3,
+     6,
+     25,
+     1
+    ],
+    "ranks_without": [
+     7,
+     9,
+     23,
+     1
+    ]
+   },
+   {
+    "row": 267,
+    "key": "wcf_register_where",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.75,
+    "mean_rank_without_aliases": 1.75,
+    "ranks_with": [
+     2,
+     1,
+     1,
+     3
+    ],
+    "ranks_without": [
+     2,
+     1,
+     1,
+     3
+    ]
+   },
+   {
+    "row": 268,
+    "key": "wcf_particulars_after_february",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.25,
+    "mean_rank_without_aliases": 2.75,
+    "ranks_with": [
+     2,
+     2,
+     4,
+     1
+    ],
+    "ranks_without": [
+     3,
+     2,
+     4,
+     2
+    ]
+   },
+   {
+    "row": 269,
+    "key": "wcf_annual_return_of_earnings",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 1.0,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 270,
+    "key": "wcf_report_accident_channel",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.0,
+    "mean_rank_without_aliases": 7.5,
+    "ranks_with": [
+     2,
+     2,
+     18,
+     2
+    ],
+    "ranks_without": [
+     2,
+     2,
+     24,
+     2
+    ]
+   },
+   {
+    "row": 271,
+    "key": "brela_pay_channel",
+    "new": true,
+    "n_aliases": 7,
+    "mean_rank_with_other_aliases": 9.714,
+    "mean_rank_without_aliases": 13.0,
+    "ranks_with": [
+     5,
+     7,
+     44,
+     6,
+     3,
+     2,
+     1
+    ],
+    "ranks_without": [
+     11,
+     10,
+     50,
+     5,
+     3,
+     9,
+     3
+    ]
+   },
+   {
+    "row": 272,
+    "key": "brela_online_account",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 26.75,
+    "mean_rank_without_aliases": 33.5,
+    "ranks_with": [
+     12,
+     93,
+     1,
+     1
+    ],
+    "ranks_without": [
+     10,
+     122,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 273,
+    "key": "council_pay_levies_channel",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 4.25,
+    "mean_rank_without_aliases": 4.0,
+    "ranks_with": [
+     1,
+     4,
+     11,
+     1
+    ],
+    "ranks_without": [
+     1,
+     4,
+     10,
+     1
+    ]
+   },
+   {
+    "row": 274,
+    "key": "tax_late_payment_interest",
+    "new": true,
+    "n_aliases": 10,
+    "mean_rank_with_other_aliases": 11.4,
+    "mean_rank_without_aliases": 62.5,
+    "ranks_with": [
+     4,
+     20,
+     9,
+     11,
+     22,
+     11,
+     7,
+     15,
+     7,
+     8
+    ],
+    "ranks_without": [
+     10,
+     90,
+     5,
+     59,
+     159,
+     126,
+     38,
+     78,
+     7,
+     53
+    ]
+   },
+   {
+    "row": 275,
+    "key": "tax_late_filing_penalty",
+    "new": true,
+    "n_aliases": 9,
+    "mean_rank_with_other_aliases": 2.556,
+    "mean_rank_without_aliases": 10.444,
+    "ranks_with": [
+     1,
+     3,
+     4,
+     2,
+     8,
+     1,
+     2,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     33,
+     5,
+     4,
+     32,
+     2,
+     2,
+     14,
+     1
+    ]
+   },
+   {
+    "row": 276,
+    "key": "tax_currency_point_value",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 23.25,
+    "mean_rank_without_aliases": 5.0,
+    "ranks_with": [
+     1,
+     88,
+     1,
+     3
+    ],
+    "ranks_without": [
+     1,
+     15,
+     1,
+     3
+    ]
+   },
+   {
+    "row": 277,
+    "key": "tax_no_records_penalty",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.25,
+    "mean_rank_without_aliases": 6.5,
+    "ranks_with": [
+     1,
+     4,
+     2,
+     2
+    ],
+    "ranks_without": [
+     1,
+     14,
+     3,
+     8
+    ]
+   },
+   {
+    "row": 278,
+    "key": "tax_false_statement_penalty",
+    "new": true,
+    "n_aliases": 5,
+    "mean_rank_with_other_aliases": 10.0,
+    "mean_rank_without_aliases": 17.2,
+    "ranks_with": [
+     1,
+     13,
+     3,
+     5,
+     28
+    ],
+    "ranks_without": [
+     1,
+     23,
+     2,
+     6,
+     54
+    ]
+   },
+   {
+    "row": 279,
+    "key": "tax_aiding_penalty",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.667,
+    "mean_rank_without_aliases": 2.667,
+    "ranks_with": [
+     1,
+     3,
+     1
+    ],
+    "ranks_without": [
+     1,
+     6,
+     1
+    ]
+   },
+   {
+    "row": 280,
+    "key": "tax_provisional_underestimate_interest",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 4.0,
+    "mean_rank_without_aliases": 13.75,
+    "ranks_with": [
+     4,
+     4,
+     1,
+     7
+    ],
+    "ranks_without": [
+     4,
+     13,
+     2,
+     36
+    ]
+   },
+   {
+    "row": 281,
+    "key": "tax_interest_penalty_remission",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.333,
+    "mean_rank_without_aliases": 1.0,
+    "ranks_with": [
+     1,
+     2,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 282,
+    "key": "tax_interest_penalty_assessment_notice",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.0,
+    "mean_rank_without_aliases": 5.75,
+    "ranks_with": [
+     1,
+     5,
+     1,
+     1
+    ],
+    "ranks_without": [
+     8,
+     11,
+     1,
+     3
+    ]
+   },
+   {
+    "row": 283,
+    "key": "tax_late_payment_offence",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 1.0,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 284,
+    "key": "tax_refund_timing_interest",
+    "new": true,
+    "n_aliases": 8,
+    "mean_rank_with_other_aliases": 5.625,
+    "mean_rank_without_aliases": 17.375,
+    "ranks_with": [
+     13,
+     4,
+     16,
+     4,
+     3,
+     3,
+     1,
+     1
+    ],
+    "ranks_without": [
+     21,
+     30,
+     25,
+     9,
+     9,
+     43,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 285,
+    "key": "wht_agent_failure_to_withhold",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 9.25,
+    "mean_rank_without_aliases": 21.0,
+    "ranks_with": [
+     1,
+     30,
+     5,
+     1
+    ],
+    "ranks_without": [
+     1,
+     74,
+     5,
+     4
+    ]
+   },
+   {
+    "row": 286,
+    "key": "wht_agent_late_interest_not_recoverable",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.333,
+    "mean_rank_without_aliases": 4.0,
+    "ranks_with": [
+     1,
+     2,
+     1
+    ],
+    "ranks_without": [
+     2,
+     9,
+     1
+    ]
+   },
+   {
+    "row": 287,
+    "key": "wcf_late_contribution_interest",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.75,
+    "mean_rank_without_aliases": 40.0,
+    "ranks_with": [
+     1,
+     5,
+     1,
+     4
+    ],
+    "ranks_without": [
+     12,
+     123,
+     1,
+     24
+    ]
+   },
+   {
+    "row": 288,
+    "key": "wcf_assessment_non_payment_offence",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.0,
+    "mean_rank_without_aliases": 2.25,
+    "ranks_with": [
+     3,
+     1,
+     2,
+     2
+    ],
+    "ranks_without": [
+     3,
+     1,
+     4,
+     1
+    ]
+   },
+   {
+    "row": 289,
+    "key": "tax_interest_current_percentage",
+    "new": true,
+    "n_aliases": 5,
+    "mean_rank_with_other_aliases": 8.2,
+    "mean_rank_without_aliases": 9.2,
+    "ranks_with": [
+     2,
+     1,
+     1,
+     3,
+     34
+    ],
+    "ranks_without": [
+     3,
+     1,
+     1,
+     5,
+     36
+    ]
+   },
+   {
+    "row": 290,
+    "key": "tax_penalties_apply_to_which_taxes",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 4.0,
+    "mean_rank_without_aliases": 8.25,
+    "ranks_with": [
+     11,
+     1,
+     3,
+     1
+    ],
+    "ranks_without": [
+     27,
+     1,
+     4,
+     1
+    ]
+   },
+   {
+    "row": 291,
+    "key": "sdl_late_payment_consequence",
+    "new": true,
+    "n_aliases": 5,
+    "mean_rank_with_other_aliases": 1.4,
+    "mean_rank_without_aliases": 1.2,
+    "ranks_with": [
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "ranks_without": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "row": 292,
+    "key": "vat_late_payment_consequence",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 3.25,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     2,
+     9
+    ]
+   },
+   {
+    "row": 293,
+    "key": "vat_return_due_and_payment",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 9.5,
+    "mean_rank_without_aliases": 8.5,
+    "ranks_with": [
+     1,
+     2,
+     34,
+     1
+    ],
+    "ranks_without": [
+     1,
+     2,
+     30,
+     1
+    ]
+   },
+   {
+    "row": 294,
+    "key": "vat_amend_return",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 7.25,
+    "mean_rank_without_aliases": 15.0,
+    "ranks_with": [
+     1,
+     3,
+     24,
+     1
+    ],
+    "ranks_without": [
+     2,
+     16,
+     39,
+     3
+    ]
+   },
+   {
+    "row": 295,
+    "key": "vat_decisions_you_may_ask_about",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.5,
+    "mean_rank_without_aliases": 7.0,
+    "ranks_with": [
+     1,
+     17,
+     1,
+     3
+    ],
+    "ranks_without": [
+     7,
+     17,
+     1,
+     3
+    ]
+   },
+   {
+    "row": 296,
+    "key": "unfair_termination_employer_must_prove",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 11.75,
+    "mean_rank_without_aliases": 54.0,
+    "ranks_with": [
+     10,
+     19,
+     12,
+     6
+    ],
+    "ranks_without": [
+     23,
+     103,
+     69,
+     21
+    ]
+   },
+   {
+    "row": 297,
+    "key": "unfair_termination_six_month_rule",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 2.0,
+    "mean_rank_without_aliases": 6.667,
+    "ranks_with": [
+     4,
+     1,
+     1
+    ],
+    "ranks_without": [
+     5,
+     3,
+     12
+    ]
+   },
+   {
+    "row": 298,
+    "key": "unfair_termination_reasons_not_fair",
+    "new": true,
+    "n_aliases": 5,
+    "mean_rank_with_other_aliases": 3.8,
+    "mean_rank_without_aliases": 41.6,
+    "ranks_with": [
+     1,
+     2,
+     1,
+     2,
+     13
+    ],
+    "ranks_without": [
+     75,
+     18,
+     3,
+     46,
+     66
+    ]
+   },
+   {
+    "row": 299,
+    "key": "unfair_termination_remedies_compensation",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 36.0,
+    "mean_rank_without_aliases": 40.25,
+    "ranks_with": [
+     2,
+     139,
+     2,
+     1
+    ],
+    "ranks_without": [
+     2,
+     150,
+     8,
+     1
+    ]
+   },
+   {
+    "row": 300,
+    "key": "unfair_termination_refuses_reinstate",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 3.333,
+    "mean_rank_without_aliases": 5.333,
+    "ranks_with": [
+     7,
+     1,
+     2
+    ],
+    "ranks_without": [
+     12,
+     2,
+     2
+    ]
+   },
+   {
+    "row": 301,
+    "key": "fixed_term_contract_breach_compensation",
+    "new": true,
+    "n_aliases": 10,
+    "mean_rank_with_other_aliases": 1.8,
+    "mean_rank_without_aliases": 41.6,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1,
+     3,
+     2,
+     6,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     33,
+     1,
+     9,
+     11,
+     104,
+     4,
+     107,
+     67,
+     1,
+     79
+    ]
+   },
+   {
+    "row": 302,
+    "key": "termination_payments_due_on_exit",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 12.0,
+    "mean_rank_without_aliases": 33.25,
+    "ranks_with": [
+     3,
+     8,
+     5,
+     32
+    ],
+    "ranks_without": [
+     9,
+     14,
+     16,
+     94
+    ]
+   },
+   {
+    "row": 303,
+    "key": "termination_transport_to_recruitment_place",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 12.0,
+    "mean_rank_without_aliases": 29.0,
+    "ranks_with": [
+     33,
+     2,
+     1
+    ],
+    "ranks_without": [
+     73,
+     13,
+     1
+    ]
+   },
+   {
+    "row": 304,
+    "key": "certificate_of_service_right",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 15.5,
+    "mean_rank_without_aliases": 27.5,
+    "ranks_with": [
+     1,
+     17,
+     1,
+     43
+    ],
+    "ranks_without": [
+     1,
+     58,
+     1,
+     50
+    ]
+   },
+   {
+    "row": 305,
+    "key": "retrenchment_employer_steps",
+    "new": true,
+    "n_aliases": 5,
+    "mean_rank_with_other_aliases": 40.6,
+    "mean_rank_without_aliases": 70.4,
+    "ranks_with": [
+     1,
+     158,
+     1,
+     1,
+     42
+    ],
+    "ranks_without": [
+     1,
+     253,
+     1,
+     1,
+     96
+    ]
+   },
+   {
+    "row": 306,
+    "key": "retrenchment_no_agreement_route",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 27.333,
+    "mean_rank_without_aliases": 35.667,
+    "ranks_with": [
+     18,
+     1,
+     63
+    ],
+    "ranks_without": [
+     30,
+     3,
+     74
+    ]
+   },
+   {
+    "row": 307,
+    "key": "retrenchment_severance_still_due",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.667,
+    "mean_rank_without_aliases": 7.333,
+    "ranks_with": [
+     1,
+     1,
+     3
+    ],
+    "ranks_without": [
+     2,
+     6,
+     14
+    ]
+   },
+   {
+    "row": 308,
+    "key": "cma_what_it_is_and_does",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 12.75,
+    "mean_rank_without_aliases": 19.75,
+    "ranks_with": [
+     1,
+     1,
+     47,
+     2
+    ],
+    "ranks_without": [
+     1,
+     2,
+     73,
+     3
+    ]
+   },
+   {
+    "row": 309,
+    "key": "cma_referral_form_and_service",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.25,
+    "mean_rank_without_aliases": 12.0,
+    "ranks_with": [
+     1,
+     1,
+     5,
+     2
+    ],
+    "ranks_without": [
+     3,
+     2,
+     9,
+     34
+    ]
+   },
+   {
+    "row": 310,
+    "key": "cma_mediation_time_limit",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.333,
+    "mean_rank_without_aliases": 42.0,
+    "ranks_with": [
+     1,
+     1,
+     2
+    ],
+    "ranks_without": [
+     27,
+     43,
+     56
+    ]
+   },
+   {
+    "row": 311,
+    "key": "cma_after_failed_mediation",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.5,
+    "mean_rank_without_aliases": 49.75,
+    "ranks_with": [
+     2,
+     4,
+     1,
+     3
+    ],
+    "ranks_without": [
+     14,
+     151,
+     2,
+     32
+    ]
+   },
+   {
+    "row": 312,
+    "key": "cma_non_attendance_consequences",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 3.667,
+    "ranks_with": [
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     5,
+     4,
+     2
+    ]
+   },
+   {
+    "row": 313,
+    "key": "cma_representation",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 1.0,
+    "ranks_with": [
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 314,
+    "key": "cma_arbitration_award_and_effect",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.0,
+    "mean_rank_without_aliases": 145.0,
+    "ranks_with": [
+     2,
+     13,
+     2,
+     3
+    ],
+    "ranks_without": [
+     55,
+     281,
+     16,
+     228
+    ]
+   },
+   {
+    "row": 315,
+    "key": "cma_ex_parte_and_revision_time_limits",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 15.75,
+    "mean_rank_without_aliases": 112.0,
+    "ranks_with": [
+     3,
+     10,
+     3,
+     47
+    ],
+    "ranks_without": [
+     93,
+     259,
+     47,
+     49
+    ]
+   },
+   {
+    "row": 316,
+    "key": "wcf_temporary_disablement_pay",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 17.75,
+    "mean_rank_without_aliases": 11.25,
+    "ranks_with": [
+     2,
+     4,
+     29,
+     36
+    ],
+    "ranks_without": [
+     1,
+     2,
+     19,
+     23
+    ]
+   },
+   {
+    "row": 317,
+    "key": "wcf_temporary_disablement_duration",
+    "new": true,
+    "n_aliases": 11,
+    "mean_rank_with_other_aliases": 18.364,
+    "mean_rank_without_aliases": 154.545,
+    "ranks_with": [
+     24,
+     1,
+     31,
+     23,
+     10,
+     1,
+     48,
+     17,
+     43,
+     3,
+     1
+    ],
+    "ranks_without": [
+     268,
+     1,
+     69,
+     237,
+     242,
+     1,
+     368,
+     270,
+     208,
+     32,
+     4
+    ]
+   },
+   {
+    "row": 318,
+    "key": "wcf_employer_pays_first_month",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.667,
+    "mean_rank_without_aliases": 7.667,
+    "ranks_with": [
+     2,
+     1,
+     2
+    ],
+    "ranks_without": [
+     18,
+     1,
+     4
+    ]
+   },
+   {
+    "row": 319,
+    "key": "wcf_permanent_disablement_pension",
+    "new": true,
+    "n_aliases": 8,
+    "mean_rank_with_other_aliases": 10.0,
+    "mean_rank_without_aliases": 58.0,
+    "ranks_with": [
+     1,
+     9,
+     2,
+     9,
+     2,
+     1,
+     55,
+     1
+    ],
+    "ranks_without": [
+     5,
+     143,
+     1,
+     18,
+     34,
+     3,
+     259,
+     1
+    ]
+   },
+   {
+    "row": 320,
+    "key": "wcf_constant_attendant_care_grant",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 6.667,
+    "mean_rank_without_aliases": 16.333,
+    "ranks_with": [
+     4,
+     1,
+     15
+    ],
+    "ranks_without": [
+     30,
+     3,
+     16
+    ]
+   },
+   {
+    "row": 321,
+    "key": "wcf_death_benefit_spouse",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 7.5,
+    "mean_rank_without_aliases": 9.25,
+    "ranks_with": [
+     2,
+     4,
+     23,
+     1
+    ],
+    "ranks_without": [
+     1,
+     4,
+     31,
+     1
+    ]
+   },
+   {
+    "row": 322,
+    "key": "wcf_death_benefit_children",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 46.0,
+    "mean_rank_without_aliases": 32.333,
+    "ranks_with": [
+     2,
+     135,
+     1
+    ],
+    "ranks_without": [
+     2,
+     92,
+     3
+    ]
+   },
+   {
+    "row": 323,
+    "key": "wcf_death_benefit_other_dependants",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 3.667,
+    "mean_rank_without_aliases": 1.667,
+    "ranks_with": [
+     2,
+     3,
+     6
+    ],
+    "ranks_without": [
+     1,
+     3,
+     1
+    ]
+   },
+   {
+    "row": 324,
+    "key": "wcf_who_is_a_dependant",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 45.667,
+    "mean_rank_without_aliases": 53.0,
+    "ranks_with": [
+     33,
+     103,
+     1
+    ],
+    "ranks_without": [
+     47,
+     111,
+     1
+    ]
+   },
+   {
+    "row": 325,
+    "key": "wcf_funeral_grant",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.333,
+    "mean_rank_without_aliases": 1.333,
+    "ranks_with": [
+     1,
+     1,
+     2
+    ],
+    "ranks_without": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "row": 326,
+    "key": "wcf_medical_aid_two_years",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.5,
+    "mean_rank_without_aliases": 6.0,
+    "ranks_with": [
+     7,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     16,
+     2,
+     5,
+     1
+    ]
+   },
+   {
+    "row": 327,
+    "key": "wcf_serious_misconduct_exception",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 26.0,
+    "mean_rank_without_aliases": 55.0,
+    "ranks_with": [
+     76,
+     1,
+     1
+    ],
+    "ranks_without": [
+     151,
+     4,
+     10
+    ]
+   },
+   {
+    "row": 328,
+    "key": "wcf_earnings_basis",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 5.333,
+    "mean_rank_without_aliases": 7.333,
+    "ranks_with": [
+     1,
+     10,
+     5
+    ],
+    "ranks_without": [
+     1,
+     15,
+     6
+    ]
+   },
+   {
+    "row": 329,
+    "key": "nssf_benefit_types",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 1.0,
+    "ranks_with": [
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 330,
+    "key": "nssf_retirement_special_lump_sum",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 11.0,
+    "mean_rank_without_aliases": 12.333,
+    "ranks_with": [
+     1,
+     1,
+     31
+    ],
+    "ranks_without": [
+     3,
+     2,
+     32
+    ]
+   },
+   {
+    "row": 331,
+    "key": "nssf_pension_formula_since_2022",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 10.25,
+    "mean_rank_without_aliases": 9.5,
+    "ranks_with": [
+     2,
+     8,
+     30,
+     1
+    ],
+    "ranks_without": [
+     2,
+     18,
+     16,
+     2
+    ]
+   },
+   {
+    "row": 332,
+    "key": "nssf_invalidity_pension",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.0,
+    "mean_rank_without_aliases": 28.0,
+    "ranks_with": [
+     8,
+     1,
+     3,
+     8
+    ],
+    "ranks_without": [
+     28,
+     1,
+     4,
+     79
+    ]
+   },
+   {
+    "row": 333,
+    "key": "nssf_survivors_pension",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 10.667,
+    "mean_rank_without_aliases": 12.333,
+    "ranks_with": [
+     3,
+     28,
+     1
+    ],
+    "ranks_without": [
+     6,
+     29,
+     2
+    ]
+   },
+   {
+    "row": 334,
+    "key": "nssf_survivors_pension_duration",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 2.667,
+    "mean_rank_without_aliases": 8.333,
+    "ranks_with": [
+     1,
+     3,
+     4
+    ],
+    "ranks_without": [
+     7,
+     17,
+     1
+    ]
+   },
+   {
+    "row": 335,
+    "key": "nssf_funeral_grant",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 1.0,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 336,
+    "key": "nssf_maternity_claim_and_instalments",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.667,
+    "mean_rank_without_aliases": 5.0,
+    "ranks_with": [
+     1,
+     1,
+     3
+    ],
+    "ranks_without": [
+     5,
+     1,
+     9
+    ]
+   },
+   {
+    "row": 337,
+    "key": "nssf_unemployment_benefit",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.75,
+    "mean_rank_without_aliases": 4.0,
+    "ranks_with": [
+     2,
+     1,
+     2,
+     2
+    ],
+    "ranks_without": [
+     11,
+     1,
+     2,
+     2
+    ]
+   },
+   {
+    "row": 338,
+    "key": "deduction_wholly_and_exclusively",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.25,
+    "mean_rank_without_aliases": 8.75,
+    "ranks_with": [
+     16,
+     5,
+     3,
+     1
+    ],
+    "ranks_without": [
+     27,
+     6,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 339,
+    "key": "deduction_not_allowed_list",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 4.5,
+    "mean_rank_without_aliases": 3.75,
+    "ranks_with": [
+     13,
+     2,
+     1,
+     2
+    ],
+    "ranks_without": [
+     9,
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "row": 340,
+    "key": "deduction_fiscal_receipt_required",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 8.333,
+    "mean_rank_without_aliases": 50.0,
+    "ranks_with": [
+     2,
+     20,
+     3
+    ],
+    "ranks_without": [
+     5,
+     138,
+     7
+    ]
+   },
+   {
+    "row": 341,
+    "key": "deduction_interest_when_allowed",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 3.333,
+    "mean_rank_without_aliases": 6.667,
+    "ranks_with": [
+     2,
+     1,
+     7
+    ],
+    "ranks_without": [
+     3,
+     1,
+     16
+    ]
+   },
+   {
+    "row": 342,
+    "key": "deduction_repairs_vs_improvements",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 19.0,
+    "mean_rank_without_aliases": 40.667,
+    "ranks_with": [
+     25,
+     1,
+     31
+    ],
+    "ranks_without": [
+     56,
+     1,
+     65
+    ]
+   },
+   {
+    "row": 343,
+    "key": "deduction_trading_stock",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 7.25,
+    "mean_rank_without_aliases": 24.25,
+    "ranks_with": [
+     1,
+     22,
+     1,
+     5
+    ],
+    "ranks_without": [
+     1,
+     49,
+     1,
+     46
+    ]
+   },
+   {
+    "row": 344,
+    "key": "depreciation_classes_rates",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 2.5,
+    "mean_rank_without_aliases": 12.25,
+    "ranks_with": [
+     4,
+     1,
+     4,
+     1
+    ],
+    "ranks_without": [
+     4,
+     14,
+     30,
+     1
+    ]
+   },
+   {
+    "row": 345,
+    "key": "depreciation_buildings_intangibles",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 16.0,
+    "mean_rank_without_aliases": 81.333,
+    "ranks_with": [
+     44,
+     1,
+     3
+    ],
+    "ranks_without": [
+     233,
+     6,
+     5
+    ]
+   },
+   {
+    "row": 346,
+    "key": "depreciation_efd_and_exploration_100_percent",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.667,
+    "mean_rank_without_aliases": 3.667,
+    "ranks_with": [
+     3,
+     1,
+     1
+    ],
+    "ranks_without": [
+     5,
+     4,
+     2
+    ]
+   },
+   {
+    "row": 347,
+    "key": "depreciation_initial_allowance_50_percent",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 1.0,
+    "ranks_with": [
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 348,
+    "key": "depreciation_road_vehicle_cap",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 2.0,
+    "mean_rank_without_aliases": 2.0,
+    "ranks_with": [
+     4,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     4
+    ]
+   },
+   {
+    "row": 349,
+    "key": "deduction_charitable_gifts_limit",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 5.333,
+    "ranks_with": [
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     14,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 350,
+    "key": "loss_relief_floor_exceptions",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.333,
+    "mean_rank_without_aliases": 1.333,
+    "ranks_with": [
+     1,
+     1,
+     2
+    ],
+    "ranks_without": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "row": 351,
+    "key": "retirement_contribution_deduction_individual",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 5.0,
+    "mean_rank_without_aliases": 30.0,
+    "ranks_with": [
+     10,
+     4,
+     1
+    ],
+    "ranks_without": [
+     19,
+     26,
+     45
+    ]
+   },
+   {
+    "row": 352,
+    "key": "exempt_scholarship_gift_maintenance",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 7.0,
+    "mean_rank_without_aliases": 14.5,
+    "ranks_with": [
+     25,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     55,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 353,
+    "key": "exempt_primary_cooperative",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.5,
+    "mean_rank_without_aliases": 10.75,
+    "ranks_with": [
+     2,
+     1,
+     2,
+     1
+    ],
+    "ranks_without": [
+     17,
+     1,
+     24,
+     1
+    ]
+   },
+   {
+    "row": 354,
+    "key": "exempt_government_bond_interest",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 7.0,
+    "mean_rank_without_aliases": 32.0,
+    "ranks_with": [
+     1,
+     1,
+     19
+    ],
+    "ranks_without": [
+     1,
+     2,
+     93
+    ]
+   },
+   {
+    "row": 355,
+    "key": "paye_benefits_not_taxed",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 8.25,
+    "mean_rank_without_aliases": 14.0,
+    "ranks_with": [
+     1,
+     3,
+     15,
+     14
+    ],
+    "ranks_without": [
+     1,
+     3,
+     18,
+     34
+    ]
+   },
+   {
+    "row": 356,
+    "key": "paye_government_employee_allowances",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 3.0,
+    "mean_rank_without_aliases": 17.333,
+    "ranks_with": [
+     1,
+     7,
+     1
+    ],
+    "ranks_without": [
+     2,
+     46,
+     4
+    ]
+   },
+   {
+    "row": 357,
+    "key": "paye_car_benefit_value",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.333,
+    "mean_rank_without_aliases": 1.333,
+    "ranks_with": [
+     1,
+     2,
+     1
+    ],
+    "ranks_without": [
+     1,
+     2,
+     1
+    ]
+   },
+   {
+    "row": 358,
+    "key": "paye_housing_benefit_value",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 2.333,
+    "mean_rank_without_aliases": 2.667,
+    "ranks_with": [
+     5,
+     1,
+     1
+    ],
+    "ranks_without": [
+     6,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 359,
+    "key": "paye_employer_loan_benefit",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 10.0,
+    "mean_rank_without_aliases": 11.0,
+    "ranks_with": [
+     1,
+     28,
+     1
+    ],
+    "ranks_without": [
+     1,
+     27,
+     5
+    ]
+   },
+   {
+    "row": 360,
+    "key": "company_registration_who_needs_what",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 8.0,
+    "mean_rank_without_aliases": 7.5,
+    "ranks_with": [
+     1,
+     3,
+     1,
+     27
+    ],
+    "ranks_without": [
+     2,
+     7,
+     1,
+     20
+    ]
+   },
+   {
+    "row": 361,
+    "key": "company_registration_online_steps",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.25,
+    "mean_rank_without_aliases": 1.25,
+    "ranks_with": [
+     1,
+     1,
+     2,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     2,
+     1
+    ]
+   },
+   {
+    "row": 362,
+    "key": "company_minimum_directors_and_members",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 6.75,
+    "mean_rank_without_aliases": 14.0,
+    "ranks_with": [
+     1,
+     2,
+     11,
+     13
+    ],
+    "ranks_without": [
+     1,
+     2,
+     25,
+     28
+    ]
+   },
+   {
+    "row": 363,
+    "key": "company_registration_statement_contents",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 8.75,
+    "mean_rank_without_aliases": 41.75,
+    "ranks_with": [
+     2,
+     11,
+     7,
+     15
+    ],
+    "ranks_without": [
+     2,
+     65,
+     42,
+     58
+    ]
+   },
+   {
+    "row": 364,
+    "key": "company_private_company_meaning",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 1.0,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 365,
+    "key": "business_name_who_can_register",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 1.0,
+    "mean_rank_without_aliases": 1.25,
+    "ranks_with": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ranks_without": [
+     1,
+     2,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 366,
+    "key": "business_name_registration_steps",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.333,
+    "mean_rank_without_aliases": 1.667,
+    "ranks_with": [
+     1,
+     1,
+     2
+    ],
+    "ranks_without": [
+     1,
+     2,
+     2
+    ]
+   },
+   {
+    "row": 367,
+    "key": "trademark_registration_criteria_documents",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 5.0,
+    "mean_rank_without_aliases": 8.0,
+    "ranks_with": [
+     3,
+     8,
+     4,
+     5
+    ],
+    "ranks_without": [
+     13,
+     11,
+     5,
+     3
+    ]
+   },
+   {
+    "row": 368,
+    "key": "trademark_registration_steps",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 20.0,
+    "mean_rank_without_aliases": 23.667,
+    "ranks_with": [
+     4,
+     1,
+     55
+    ],
+    "ranks_without": [
+     4,
+     3,
+     64
+    ]
+   },
+   {
+    "row": 369,
+    "key": "trademark_foreigners_and_companies",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 5.667,
+    "mean_rank_without_aliases": 13.333,
+    "ranks_with": [
+     2,
+     2,
+     13
+    ],
+    "ranks_without": [
+     9,
+     2,
+     29
+    ]
+   },
+   {
+    "row": 370,
+    "key": "trademark_stages_after_filing",
+    "new": true,
+    "n_aliases": 4,
+    "mean_rank_with_other_aliases": 17.0,
+    "mean_rank_without_aliases": 35.75,
+    "ranks_with": [
+     15,
+     47,
+     4,
+     2
+    ],
+    "ranks_without": [
+     41,
+     92,
+     6,
+     4
+    ]
+   },
+   {
+    "row": 371,
+    "key": "industrial_licence_small_or_large",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.667,
+    "mean_rank_without_aliases": 1.667,
+    "ranks_with": [
+     2,
+     2,
+     1
+    ],
+    "ranks_without": [
+     2,
+     2,
+     1
+    ]
+   },
+   {
+    "row": 372,
+    "key": "industrial_licence_steps_documents",
+    "new": true,
+    "n_aliases": 3,
+    "mean_rank_with_other_aliases": 1.667,
+    "mean_rank_without_aliases": 2.0,
+    "ranks_with": [
+     1,
+     1,
+     3
+    ],
+    "ranks_without": [
+     1,
+     3,
+     2
+    ]
+   }
+  ]
+ },
+ "new_rows": {
+  "n_probes": 126,
+  "rank1": 108,
+  "top3": 125,
+  "not_top3": [
+   {
+    "row": 317,
+    "key": "wcf_temporary_disablement_duration",
+    "q": "Nimeumwa siku mbili kutokana na ajali kazini, nitalipwa?",
+    "rank_final": 16,
+    "rank_full_aliases": 16,
+    "rank_no_aliases": 230,
+    "top3": [
+     "wcf_accident_reporting_deadline",
+     "retrenchment_severance_still_due",
+     "cma_ex_parte_and_revision_time_limits"
+    ]
+   }
+  ],
+  "detail": [
+   {
+    "row": 254,
+    "key": "tra_pay_taxes_channel",
+    "q": "Nalipaje PAYE ya mwezi huu TRA?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 3,
+    "top3": [
+     "paye_penalty_rate",
+     "tra_pay_taxes_channel",
+     "paye_remittance_deadline"
+    ]
+   },
+   {
+    "row": 254,
+    "key": "tra_pay_taxes_channel",
+    "q": "control number ya TRA naipata wapi",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tra_pay_taxes_channel",
+     "tin_apply_deadline",
+     "tra_portal_login"
+    ]
+   },
+   {
+    "row": 255,
+    "key": "tra_portal_login",
+    "q": "Nimesahau password ya taxpayer portal ya TRA nifanyeje",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tra_portal_login",
+     "tra_pay_taxes_channel",
+     "tra_payment_receipt"
+    ]
+   },
+   {
+    "row": 256,
+    "key": "tra_file_return_where",
+    "q": "Naweza kuwasilisha ritani ya kodi bila kwenda ofisi ya TRA?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tra_file_return_where",
+     "tra_pay_taxes_channel",
+     "tra_payment_receipt"
+    ]
+   },
+   {
+    "row": 257,
+    "key": "tra_return_due_dates",
+    "q": "Ritani ya VAT inawasilishwa lini na ya PAYE lini?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tra_return_due_dates",
+     "vat_return_due_and_payment",
+     "vat_credit_sale_timing"
+    ]
+   },
+   {
+    "row": 258,
+    "key": "tra_payment_receipt",
+    "q": "Nimelipa kodi TRA, risiti ya malipo nitaipata wapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 2,
+    "top3": [
+     "tra_payment_receipt",
+     "tra_pay_taxes_channel",
+     "tra_file_return_where"
+    ]
+   },
+   {
+    "row": 259,
+    "key": "tra_pay_instalments_extension",
+    "q": "Siwezi kulipa kodi yote kwa mara moja, naweza kuomba muda zaidi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tra_pay_instalments_extension",
+     "objection_extension_statutory_right",
+     "wht_deadline"
+    ]
+   },
+   {
+    "row": 260,
+    "key": "tra_tin_online_individual",
+    "q": "Nataka TIN ya duka langu, naomba wapi na nambatanishe nini?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tra_tin_online_individual",
+     "tin_apply_deadline",
+     "tra_pay_taxes_channel"
+    ]
+   },
+   {
+    "row": 261,
+    "key": "tra_company_return_filer",
+    "q": "Kampuni yangu imesajiliwa BRELA, TIN ni ipi na nani anawasilisha ritani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tra_company_return_filer",
+     "company_registration_statement_contents",
+     "company_registration_who_needs_what"
+    ]
+   },
+   {
+    "row": 262,
+    "key": "tra_paye_sdl_monthly_return",
+    "q": "Ritani ya SDL na PAYE ya kila mwezi naiwasilisha wapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tra_paye_sdl_monthly_return",
+     "tra_return_due_dates",
+     "sdl_late_payment_consequence"
+    ]
+   },
+   {
+    "row": 263,
+    "key": "tra_withholding_certificate",
+    "q": "Nimekatwa kodi ya zuio, cheti changu nakipata wapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tra_withholding_certificate",
+     "tra_pay_taxes_channel",
+     "severance_pay_income_tax"
+    ]
+   },
+   {
+    "row": 264,
+    "key": "tra_vat_registration_online",
+    "q": "Nataka kujisajili VAT mtandaoni, nafanyaje?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tra_vat_registration_online",
+     "tra_pay_taxes_channel",
+     "tra_file_return_where"
+    ]
+   },
+   {
+    "row": 265,
+    "key": "nssf_pay_contributions_channel",
+    "q": "Nalipaje michango ya NSSF ya wafanyakazi wangu?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 2,
+    "top3": [
+     "nssf_pay_contributions_channel",
+     "retirement_contribution_deduction_individual",
+     "nssf_calculation_example"
+    ]
+   },
+   {
+    "row": 265,
+    "key": "nssf_pay_contributions_channel",
+    "q": "fomu ya NSSF CON.05 ni ya nini",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 2,
+    "top3": [
+     "nssf_pay_contributions_channel",
+     "unpaid_contribution_penalty_rate",
+     "minimum_contribution_months_health_insurance"
+    ]
+   },
+   {
+    "row": 266,
+    "key": "wcf_pay_contributions_channel",
+    "q": "Nalipaje michango ya WCF, control number naipata wapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "wcf_pay_contributions_channel",
+     "nssf_pay_contributions_channel",
+     "wcf_late_contribution_interest"
+    ]
+   },
+   {
+    "row": 267,
+    "key": "wcf_register_where",
+    "q": "Nasajili biashara yangu WCF wapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "wcf_register_where",
+     "wcf_particulars_after_february",
+     "small_headcount_still_register"
+    ]
+   },
+   {
+    "row": 269,
+    "key": "wcf_annual_return_of_earnings",
+    "q": "Ritani ya mwaka ya WCF inawasilishwa lini?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "wcf_annual_return_of_earnings",
+     "tra_return_due_dates",
+     "workers_compensation_amendment_rules_citation"
+    ]
+   },
+   {
+    "row": 270,
+    "key": "wcf_report_accident_channel",
+    "q": "Mfanyakazi wangu ameumia kazini, taarifa naitoa wapi na kwa fomu gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "wcf_report_accident_channel",
+     "wcf_accident_reporting_deadline",
+     "employment_particulars_required"
+    ]
+   },
+   {
+    "row": 271,
+    "key": "brela_pay_channel",
+    "q": "Nalipa ada za BRELA kwa M-Pesa?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 3,
+    "top3": [
+     "brela_pay_channel",
+     "trademark_fees",
+     "brela_filing_fees"
+    ]
+   },
+   {
+    "row": 271,
+    "key": "brela_pay_channel",
+    "q": "Naweza kulipa BRELA kwa Mixx by Yas?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "brela_pay_channel",
+     "brela_filing_fees",
+     "trademark_fees"
+    ]
+   },
+   {
+    "row": 272,
+    "key": "brela_online_account",
+    "q": "Ili kusajili kampuni BRELA mtandaoni nahitaji akaunti ya aina gani?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 8,
+    "top3": [
+     "company_registration_online_steps",
+     "brela_online_account",
+     "trademark_registration_steps"
+    ]
+   },
+   {
+    "row": 273,
+    "key": "council_pay_levies_channel",
+    "q": "Ushuru wa huduma wa halmashauri nalipa wapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "council_pay_levies_channel",
+     "council_service_levy_is_a_cap_not_a_rate",
+     "council_service_levy_who_pays_threshold"
+    ]
+   },
+   {
+    "row": 268,
+    "key": "wcf_particulars_after_february",
+    "q": "Nimeanza biashara mwezi Machi, nawasilisha taarifa WCF ndani ya siku ngapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "wcf_particulars_after_february",
+     "wcf_accident_reporting_deadline",
+     "wcf_new_employer_registration"
+    ]
+   },
+   {
+    "row": 268,
+    "key": "wcf_particulars_after_february",
+    "q": "Fomu WCR-2 inawasilishwa lini?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 3,
+    "top3": [
+     "wcf_annual_return_of_earnings",
+     "wcf_particulars_after_february",
+     "wcf_register_where"
+    ]
+   },
+   {
+    "row": 274,
+    "key": "tax_late_payment_interest",
+    "q": "Nikichelewa kulipa PAYE nitatozwa riba?",
+    "rank_final": 3,
+    "rank_full_aliases": 3,
+    "rank_no_aliases": 15,
+    "top3": [
+     "paye_penalty_rate",
+     "wht_agent_late_interest_not_recoverable",
+     "tax_late_payment_interest"
+    ]
+   },
+   {
+    "row": 274,
+    "key": "tax_late_payment_interest",
+    "q": "Riba ya TRA ikiwa nimechelewa kulipa VAT ni vipi?",
+    "rank_final": 3,
+    "rank_full_aliases": 3,
+    "rank_no_aliases": 26,
+    "top3": [
+     "vat_decisions_you_may_ask_about",
+     "vat_late_payment_consequence",
+     "tax_late_payment_interest"
+    ]
+   },
+   {
+    "row": 275,
+    "key": "tax_late_filing_penalty",
+    "q": "Adhabu ya kuchelewa kuwasilisha ritani ni kiasi gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tax_late_filing_penalty",
+     "vat_late_payment_consequence",
+     "sdl_late_payment_consequence"
+    ]
+   },
+   {
+    "row": 275,
+    "key": "tax_late_filing_penalty",
+    "q": "Nimechelewa kufile return ya kampuni, faini ni shilingi ngapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 5,
+    "top3": [
+     "tax_late_filing_penalty",
+     "late_filing_penalty_monthly_fee",
+     "brela_foreign_late_filing_penalty"
+    ]
+   },
+   {
+    "row": 276,
+    "key": "tax_currency_point_value",
+    "q": "Sarafu moja ya TRA ni shilingi ngapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tax_currency_point_value",
+     "tax_no_records_penalty",
+     "tax_interest_penalty_assessment_notice"
+    ]
+   },
+   {
+    "row": 277,
+    "key": "tax_no_records_penalty",
+    "q": "Sina vitabu vya hesabu, TRA wanatoza adhabu gani?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 6,
+    "top3": [
+     "tax_interest_penalty_assessment_notice",
+     "tax_no_records_penalty",
+     "tax_false_statement_penalty"
+    ]
+   },
+   {
+    "row": 278,
+    "key": "tax_false_statement_penalty",
+    "q": "Nikikosea taarifa kwenye ritani adhabu ni asilimia ngapi?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 3,
+    "top3": [
+     "tax_late_filing_penalty",
+     "tax_false_statement_penalty",
+     "sdl_late_payment_consequence"
+    ]
+   },
+   {
+    "row": 279,
+    "key": "tax_aiding_penalty",
+    "q": "Mshauri wa kodi akisaidia kukwepa kodi adhabu yake ni nini?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tax_aiding_penalty",
+     "tax_late_payment_offence",
+     "tax_no_records_penalty"
+    ]
+   },
+   {
+    "row": 280,
+    "key": "tax_provisional_underestimate_interest",
+    "q": "Makadirio yangu ya kodi yalikuwa chini, kuna riba?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 6,
+    "top3": [
+     "tax_provisional_underestimate_interest",
+     "severance_pay_income_tax",
+     "deduction_not_allowed_list"
+    ]
+   },
+   {
+    "row": 281,
+    "key": "tax_interest_penalty_remission",
+    "q": "Naweza kuomba TRA wanisamehe adhabu?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tax_interest_penalty_remission",
+     "objection_extension_statutory_right",
+     "tra_pay_instalments_extension"
+    ]
+   },
+   {
+    "row": 282,
+    "key": "tax_interest_penalty_assessment_notice",
+    "q": "TRA wamenitumia notisi ya adhabu, nifanyeje?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tax_interest_penalty_assessment_notice",
+     "efd_tra_closure_authority",
+     "tax_false_statement_penalty"
+    ]
+   },
+   {
+    "row": 283,
+    "key": "tax_late_payment_offence",
+    "q": "Kuchelewa kulipa kodi ni kosa la jinai? Faini ni shilingi ngapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tax_late_payment_offence",
+     "tax_late_filing_penalty",
+     "deduction_not_allowed_list"
+    ]
+   },
+   {
+    "row": 284,
+    "key": "tax_refund_timing_interest",
+    "q": "Nimelipa VAT zaidi, nitarudishiwa baada ya siku ngapi?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 15,
+    "top3": [
+     "vat_refund_deadline",
+     "tax_refund_timing_interest",
+     "vat_credit_sale_timing"
+    ]
+   },
+   {
+    "row": 285,
+    "key": "wht_agent_failure_to_withhold",
+    "q": "Nilisahau kukata kodi ya zuio kwa muuzaji, nini kinatokea?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 2,
+    "top3": [
+     "wht_agent_failure_to_withhold",
+     "wht_agent_late_interest_not_recoverable",
+     "wht_deadline"
+    ]
+   },
+   {
+    "row": 286,
+    "key": "wht_agent_late_interest_not_recoverable",
+    "q": "Nikichelewa kulipa kodi ya zuio, riba nani analipa?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "wht_agent_late_interest_not_recoverable",
+     "wht_agent_failure_to_withhold",
+     "tra_withholding_certificate"
+    ]
+   },
+   {
+    "row": 287,
+    "key": "wcf_late_contribution_interest",
+    "q": "Nikichelewa kulipa WCF kuna riba kiasi gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 9,
+    "top3": [
+     "wcf_late_contribution_interest",
+     "wcf_rate_0_5_percent_confirmed",
+     "wcf_pay_contributions_channel"
+    ]
+   },
+   {
+    "row": 288,
+    "key": "wcf_assessment_non_payment_offence",
+    "q": "Nisipolipa tathmini ya WCF nitashtakiwa?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "wcf_assessment_non_payment_offence",
+     "wcf_late_contribution_interest",
+     "wcf_employer_pays_first_month"
+    ]
+   },
+   {
+    "row": 289,
+    "key": "tax_interest_current_percentage",
+    "q": "Riba ya TRA kwa kodi ambayo haijalipwa ni asilimia ngapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "tax_interest_current_percentage",
+     "deduction_not_allowed_list",
+     "tax_late_payment_interest"
+    ]
+   },
+   {
+    "row": 290,
+    "key": "tax_penalties_apply_to_which_taxes",
+    "q": "Adhabu za TRA zinatumika kwa SDL pia?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 5,
+    "top3": [
+     "tax_penalties_apply_to_which_taxes",
+     "sdl_domestic_workers_scope",
+     "form_number_payment_credit_slip"
+    ]
+   },
+   {
+    "row": 291,
+    "key": "sdl_late_payment_consequence",
+    "q": "Nikichelewa kulipa SDL kuna adhabu gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "sdl_late_payment_consequence",
+     "tax_penalties_apply_to_which_taxes",
+     "tax_late_filing_penalty"
+    ]
+   },
+   {
+    "row": 292,
+    "key": "vat_late_payment_consequence",
+    "q": "Nimechelewa kuwasilisha VAT, adhabu ni kiasi gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "vat_late_payment_consequence",
+     "tax_late_filing_penalty",
+     "vat_decisions_you_may_ask_about"
+    ]
+   },
+   {
+    "row": 293,
+    "key": "vat_return_due_and_payment",
+    "q": "Sikuuza kitu mwezi huu, bado niwasilishe ritani ya VAT?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 3,
+    "top3": [
+     "vat_return_due_and_payment",
+     "vat_return_submission_deadline",
+     "vat_credit_sale_timing"
+    ]
+   },
+   {
+    "row": 293,
+    "key": "vat_return_due_and_payment",
+    "q": "Tarehe 20 ni Jumapili, nawasilisha VAT lini?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "vat_return_due_and_payment",
+     "vat_credit_sale_timing",
+     "vat_return_submission_deadline"
+    ]
+   },
+   {
+    "row": 294,
+    "key": "vat_amend_return",
+    "q": "Nimekosea ritani ya VAT ya mwezi uliopita, nairekebisha vipi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "vat_amend_return",
+     "tra_file_return_where",
+     "vat_return_submission_deadline"
+    ]
+   },
+   {
+    "row": 295,
+    "key": "vat_decisions_you_may_ask_about",
+    "q": "TRA wamekataa kunisamehe adhabu ya VAT, naweza kupinga?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 2,
+    "top3": [
+     "vat_decisions_you_may_ask_about",
+     "tax_interest_penalty_remission",
+     "VAT_zero_rated_vs_exempt_input_VAT"
+    ]
+   },
+   {
+    "row": 296,
+    "key": "unfair_termination_employer_must_prove",
+    "q": "Nimefukuzwa kazi bila sababu, nani anapaswa kuthibitisha?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "unfair_termination_employer_must_prove",
+     "unfair_termination_reasons_not_fair",
+     "retrenchment_severance_still_due"
+    ]
+   },
+   {
+    "row": 297,
+    "key": "unfair_termination_six_month_rule",
+    "q": "Nimefanya kazi miezi mitatu tu, mwajiri anaweza kunifukuza bila kosa?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 9,
+    "top3": [
+     "elra_unfair_termination_six_months",
+     "unfair_termination_six_month_rule",
+     "retrenchment_severance_still_due"
+    ]
+   },
+   {
+    "row": 298,
+    "key": "unfair_termination_reasons_not_fair",
+    "q": "Nimefukuzwa kwa sababu ni mjamzito, ni halali?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "unfair_termination_reasons_not_fair",
+     "unfair_termination_employer_must_prove",
+     "retrenchment_severance_still_due"
+    ]
+   },
+   {
+    "row": 299,
+    "key": "unfair_termination_remedies_compensation",
+    "q": "Nikishinda CMA nitalipwa fidia ya miezi mingapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 4,
+    "top3": [
+     "unfair_termination_remedies_compensation",
+     "wcf_employer_pays_first_month",
+     "wcf_temporary_disablement_pay"
+    ]
+   },
+   {
+    "row": 300,
+    "key": "unfair_termination_refuses_reinstate",
+    "q": "Mwajiri amekataa kunirudisha kazini baada ya amri, nini kinafuata?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "unfair_termination_refuses_reinstate",
+     "retrenchment_severance_still_due",
+     "termination_payments_due_on_exit"
+    ]
+   },
+   {
+    "row": 301,
+    "key": "fixed_term_contract_breach_compensation",
+    "q": "Mkataba wangu wa mwaka umekatishwa miezi mitatu, nalipwa nini?",
+    "rank_final": 3,
+    "rank_full_aliases": 3,
+    "rank_no_aliases": 167,
+    "top3": [
+     "retrenchment_severance_still_due",
+     "deduction_wholly_and_exclusively",
+     "fixed_term_contract_breach_compensation"
+    ]
+   },
+   {
+    "row": 302,
+    "key": "termination_payments_due_on_exit",
+    "q": "Nimeacha kazi, mwajiri anapaswa kunilipa vitu gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "termination_payments_due_on_exit",
+     "retrenchment_severance_still_due",
+     "certificate_of_service_right"
+    ]
+   },
+   {
+    "row": 303,
+    "key": "termination_transport_to_recruitment_place",
+    "q": "Nimeachishwa kazi mbali na nyumbani, nauli ya kurudi nani analipa?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 9,
+    "top3": [
+     "termination_transport_to_recruitment_place",
+     "retrenchment_severance_still_due",
+     "unfair_termination_refuses_reinstate"
+    ]
+   },
+   {
+    "row": 304,
+    "key": "certificate_of_service_right",
+    "q": "Mwajiri anakataa kunipa cheti cha huduma, nifanyeje?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "certificate_of_service_right",
+     "council_service_levy_non_corporate_conflict",
+     "termination_payments_due_on_exit"
+    ]
+   },
+   {
+    "row": 305,
+    "key": "retrenchment_employer_steps",
+    "q": "Nataka kupunguza wafanyakazi, nifuate hatua zipi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "retrenchment_employer_steps",
+     "retrenchment_no_agreement_route",
+     "retirement_contribution_deduction_individual"
+    ]
+   },
+   {
+    "row": 306,
+    "key": "retrenchment_no_agreement_route",
+    "q": "Wafanyakazi wanapinga kupunguzwa, naweza kuendelea?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 3,
+    "top3": [
+     "retrenchment_severance_still_due",
+     "retrenchment_no_agreement_route",
+     "retrenchment_employer_steps"
+    ]
+   },
+   {
+    "row": 307,
+    "key": "retrenchment_severance_still_due",
+    "q": "Nimepunguzwa kazi, bado nastahili severance?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "retrenchment_severance_still_due",
+     "severance_pay_income_tax",
+     "unfair_termination_refuses_reinstate"
+    ]
+   },
+   {
+    "row": 308,
+    "key": "cma_what_it_is_and_does",
+    "q": "CMA ni nini na inafanya kazi gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "cma_what_it_is_and_does",
+     "cma_referral_form_and_service",
+     "cma_arbitration_award_and_effect"
+    ]
+   },
+   {
+    "row": 309,
+    "key": "cma_referral_form_and_service",
+    "q": "Napelekaje malalamiko CMA?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "cma_referral_form_and_service",
+     "cma_representation",
+     "cma_what_it_is_and_does"
+    ]
+   },
+   {
+    "row": 310,
+    "key": "cma_mediation_time_limit",
+    "q": "Usuluhishi wa CMA unachukua siku ngapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 7,
+    "top3": [
+     "cma_mediation_time_limit",
+     "cma_arbitration_award_and_effect",
+     "cma_what_it_is_and_does"
+    ]
+   },
+   {
+    "row": 311,
+    "key": "cma_after_failed_mediation",
+    "q": "Usuluhishi CMA umeshindwa, nifanye nini sasa?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 17,
+    "top3": [
+     "cma_after_failed_mediation",
+     "cma_non_attendance_consequences",
+     "cma_mediation_time_limit"
+    ]
+   },
+   {
+    "row": 312,
+    "key": "cma_non_attendance_consequences",
+    "q": "Sikuhudhuria kikao cha CMA na shauri limefutwa, naweza kurudisha?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "cma_non_attendance_consequences",
+     "cma_ex_parte_and_revision_time_limits",
+     "cma_representation"
+    ]
+   },
+   {
+    "row": 313,
+    "key": "cma_representation",
+    "q": "Naweza kuwakilishwa na nani kwenye kesi ya CMA?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "cma_representation",
+     "cma_arbitration_award_and_effect",
+     "cma_non_attendance_consequences"
+    ]
+   },
+   {
+    "row": 314,
+    "key": "cma_arbitration_award_and_effect",
+    "q": "Tuzo ya CMA inatolewa baada ya siku ngapi na inatekelezwaje?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 2,
+    "top3": [
+     "cma_arbitration_award_and_effect",
+     "cma_ex_parte_and_revision_time_limits",
+     "cma_mediation_time_limit"
+    ]
+   },
+   {
+    "row": 315,
+    "key": "cma_ex_parte_and_revision_time_limits",
+    "q": "Nataka kupinga tuzo ya CMA Mahakama ya Kazi, nina muda gani?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 12,
+    "top3": [
+     "cma_arbitration_award_and_effect",
+     "cma_ex_parte_and_revision_time_limits",
+     "cma_mediation_time_limit"
+    ]
+   },
+   {
+    "row": 316,
+    "key": "wcf_temporary_disablement_pay",
+    "q": "Nimeumia kazini na siwezi kufanya kazi, WCF itanilipa asilimia ngapi ya mshahara?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 3,
+    "top3": [
+     "wcf_temporary_disablement_pay",
+     "wcf_rate_0_5_percent_confirmed",
+     "wcf_contribution_base"
+    ]
+   },
+   {
+    "row": 317,
+    "key": "wcf_temporary_disablement_duration",
+    "q": "Nimeumwa siku mbili kutokana na ajali kazini, nitalipwa?",
+    "rank_final": 16,
+    "rank_full_aliases": 16,
+    "rank_no_aliases": 230,
+    "top3": [
+     "wcf_accident_reporting_deadline",
+     "retrenchment_severance_still_due",
+     "cma_ex_parte_and_revision_time_limits"
+    ]
+   },
+   {
+    "row": 318,
+    "key": "wcf_employer_pays_first_month",
+    "q": "Nani analipa fidia ya mwezi wa kwanza baada ya ajali kazini?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "wcf_employer_pays_first_month",
+     "wcf_temporary_disablement_pay",
+     "unfair_termination_refuses_reinstate"
+    ]
+   },
+   {
+    "row": 319,
+    "key": "wcf_permanent_disablement_pension",
+    "q": "Nimepoteza mkono kazini, nitalipwa pensheni au mkupuo?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 26,
+    "top3": [
+     "wcf_death_benefit_spouse",
+     "wcf_permanent_disablement_pension",
+     "wcf_death_benefit_other_dependants"
+    ]
+   },
+   {
+    "row": 320,
+    "key": "wcf_constant_attendant_care_grant",
+    "q": "Nimelemaa kazini nahitaji mtu wa kunisaidia, kuna posho?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 3,
+    "top3": [
+     "wcf_constant_attendant_care_grant",
+     "wcf_death_benefit_spouse",
+     "retrenchment_severance_still_due"
+    ]
+   },
+   {
+    "row": 321,
+    "key": "wcf_death_benefit_spouse",
+    "q": "Mume wangu amefariki ajali kazini, WCF inanilipa nini?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 8,
+    "top3": [
+     "wcf_death_benefit_spouse",
+     "wcf_funeral_grant",
+     "wcf_constant_attendant_care_grant"
+    ]
+   },
+   {
+    "row": 322,
+    "key": "wcf_death_benefit_children",
+    "q": "Baba wa watoto wangu amefariki kazini, watoto wanalipwa nini?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 3,
+    "top3": [
+     "wcf_death_benefit_other_dependants",
+     "wcf_death_benefit_children",
+     "paternity_leave_days"
+    ]
+   },
+   {
+    "row": 323,
+    "key": "wcf_death_benefit_other_dependants",
+    "q": "Mwanangu amefariki kazini hana mke wala mtoto, mimi mzazi nalipwa?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 2,
+    "top3": [
+     "wcf_death_benefit_other_dependants",
+     "wcf_who_is_a_dependant",
+     "elra_other_paid_leave"
+    ]
+   },
+   {
+    "row": 324,
+    "key": "wcf_who_is_a_dependant",
+    "q": "Nani anahesabiwa mtegemezi wa mfanyakazi aliyekufa kazini?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "wcf_who_is_a_dependant",
+     "wcf_death_benefit_other_dependants",
+     "wcf_death_benefit_spouse"
+    ]
+   },
+   {
+    "row": 325,
+    "key": "wcf_funeral_grant",
+    "q": "WCF inalipa gharama za mazishi ya mfanyakazi aliyekufa kazini?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "wcf_funeral_grant",
+     "wcf_death_benefit_spouse",
+     "wcf_report_accident_channel"
+    ]
+   },
+   {
+    "row": 326,
+    "key": "wcf_medical_aid_two_years",
+    "q": "Matibabu ya jeraha la kazini yanalipwa kwa muda gani na WCF?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 1,
+    "top3": [
+     "wcf_disease_reporting_deadline",
+     "wcf_medical_aid_two_years",
+     "wcf_accident_reporting_deadline"
+    ]
+   },
+   {
+    "row": 327,
+    "key": "wcf_serious_misconduct_exception",
+    "q": "Nimeumia kwa uzembe wangu mwenyewe kazini, bado nalipwa fidia?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 4,
+    "top3": [
+     "wcf_serious_misconduct_exception",
+     "unfair_termination_refuses_reinstate",
+     "retrenchment_severance_still_due"
+    ]
+   },
+   {
+    "row": 328,
+    "key": "wcf_earnings_basis",
+    "q": "Fidia ya WCF inahesabiwa kwa mshahara gani, pamoja na nyongeza?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "wcf_earnings_basis",
+     "wcf_funeral_grant",
+     "wcf_rate_0_5_percent_confirmed"
+    ]
+   },
+   {
+    "row": 329,
+    "key": "nssf_benefit_types",
+    "q": "NSSF inalipa mafao gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "nssf_benefit_types",
+     "fine_limit",
+     "imprisonment_term_limit"
+    ]
+   },
+   {
+    "row": 330,
+    "key": "nssf_retirement_special_lump_sum",
+    "q": "Nimestaafu lakini sijatimiza michango 180 ya NSSF, napata nini?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "nssf_retirement_special_lump_sum",
+     "minimum_monthly_contributions_for_retirement_pension",
+     "nssf_unemployment_benefit"
+    ]
+   },
+   {
+    "row": 331,
+    "key": "nssf_pension_formula_since_2022",
+    "q": "Pensheni ya NSSF inakokotolewaje nikistaafu?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "nssf_pension_formula_since_2022",
+     "nssf_unemployment_benefit",
+     "fund_payment_deadline_after_retirement_notification"
+    ]
+   },
+   {
+    "row": 332,
+    "key": "nssf_invalidity_pension",
+    "q": "Nimepata ulemavu siwezi kufanya kazi, NSSF inalipa pensheni ya ulemavu?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 3,
+    "top3": [
+     "nssf_invalidity_pension",
+     "wcf_constant_attendant_care_grant",
+     "nssf_benefit_types"
+    ]
+   },
+   {
+    "row": 333,
+    "key": "nssf_survivors_pension",
+    "q": "Mume wangu mwanachama wa NSSF amefariki, napata nini?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "nssf_survivors_pension",
+     "nssf_funeral_grant",
+     "wcf_death_benefit_spouse"
+    ]
+   },
+   {
+    "row": 334,
+    "key": "nssf_survivors_pension_duration",
+    "q": "Mjane analipwa pensheni ya NSSF kwa muda gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "nssf_survivors_pension_duration",
+     "wcf_death_benefit_spouse",
+     "nssf_unemployment_benefit"
+    ]
+   },
+   {
+    "row": 335,
+    "key": "nssf_funeral_grant",
+    "q": "NSSF inalipa gharama za mazishi ya mwanachama kiasi gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "nssf_funeral_grant",
+     "nssf_benefit_types",
+     "nssf_calculation_example"
+    ]
+   },
+   {
+    "row": 336,
+    "key": "nssf_maternity_claim_and_instalments",
+    "q": "Fao la uzazi la NSSF linalipwa lini na dai lifanywe ndani ya siku ngapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "nssf_maternity_claim_and_instalments",
+     "nssf_funeral_grant",
+     "nssf_payment_deadline"
+    ]
+   },
+   {
+    "row": 337,
+    "key": "nssf_unemployment_benefit",
+    "q": "Nimeachishwa kazi, naweza kupata fao la kukosa ajira NSSF?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "nssf_unemployment_benefit",
+     "nssf_invalidity_pension",
+     "retirement_contribution_deduction_individual"
+    ]
+   },
+   {
+    "row": 338,
+    "key": "deduction_wholly_and_exclusively",
+    "q": "Gharama gani za biashara zinakatwa kwenye kodi ya mapato?",
+    "rank_final": 3,
+    "rank_full_aliases": 3,
+    "rank_no_aliases": 7,
+    "top3": [
+     "deduction_not_allowed_list",
+     "record_keeping_period",
+     "deduction_wholly_and_exclusively"
+    ]
+   },
+   {
+    "row": 339,
+    "key": "deduction_not_allowed_list",
+    "q": "Faini ya TRA naweza kuikata kama gharama ya biashara?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 6,
+    "top3": [
+     "deduction_not_allowed_list",
+     "efd_tra_closure_authority",
+     "deduction_wholly_and_exclusively"
+    ]
+   },
+   {
+    "row": 340,
+    "key": "deduction_fiscal_receipt_required",
+    "q": "Nikinunua bidhaa bila risiti ya EFD naweza kukata gharama hiyo?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 3,
+    "top3": [
+     "deduction_fiscal_receipt_required",
+     "efd_receipt_per_transaction_no_minimum",
+     "efd_tra_closure_authority"
+    ]
+   },
+   {
+    "row": 341,
+    "key": "deduction_interest_when_allowed",
+    "q": "Riba ya mkopo wa benki wa biashara yangu inakatwa kodi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "deduction_interest_when_allowed",
+     "deduction_not_allowed_list",
+     "tax_provisional_underestimate_interest"
+    ]
+   },
+   {
+    "row": 342,
+    "key": "deduction_repairs_vs_improvements",
+    "q": "Matengenezo ya gari la biashara yanakatwa kama gharama?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 4,
+    "top3": [
+     "deduction_repairs_vs_improvements",
+     "depreciation_road_vehicle_cap",
+     "depreciation_classes_rates"
+    ]
+   },
+   {
+    "row": 343,
+    "key": "deduction_trading_stock",
+    "q": "Hesabu ya stock ya duka inaathirije kodi ya mapato?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 7,
+    "top3": [
+     "deduction_trading_stock",
+     "tax_provisional_underestimate_interest",
+     "corporate_income_tax_return"
+    ]
+   },
+   {
+    "row": 344,
+    "key": "depreciation_classes_rates",
+    "q": "Gari la biashara linashuka thamani kwa asilimia ngapi kwa mwaka?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "depreciation_classes_rates",
+     "paye_car_benefit_value",
+     "depreciation_road_vehicle_cap"
+    ]
+   },
+   {
+    "row": 345,
+    "key": "depreciation_buildings_intangibles",
+    "q": "Jengo la biashara linashuka thamani kwa asilimia ngapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 6,
+    "top3": [
+     "depreciation_buildings_intangibles",
+     "depreciation_classes_rates",
+     "depreciation_road_vehicle_cap"
+    ]
+   },
+   {
+    "row": 346,
+    "key": "depreciation_efd_and_exploration_100_percent",
+    "q": "Gharama ya kununua mashine ya EFD inakatwa yote mwaka huo huo?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 4,
+    "top3": [
+     "depreciation_efd_and_exploration_100_percent",
+     "efd_threshold_tzs_11m",
+     "efd_not_every_business"
+    ]
+   },
+   {
+    "row": 347,
+    "key": "depreciation_initial_allowance_50_percent",
+    "q": "Mashine ya kiwanda inapata posho ya awali ya asilimia ngapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "depreciation_initial_allowance_50_percent",
+     "depreciation_efd_and_exploration_100_percent",
+     "depreciation_classes_rates"
+    ]
+   },
+   {
+    "row": 348,
+    "key": "depreciation_road_vehicle_cap",
+    "q": "Nimenunua gari la ofisi la shilingi milioni 60, makato yanahesabiwa kwa kiasi gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 7,
+    "top3": [
+     "depreciation_road_vehicle_cap",
+     "paye_car_benefit_value",
+     "depreciation_efd_and_exploration_100_percent"
+    ]
+   },
+   {
+    "row": 349,
+    "key": "deduction_charitable_gifts_limit",
+    "q": "Mchango kwa kanisa unakatwa kwenye kodi ya biashara hadi kiasi gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 2,
+    "top3": [
+     "deduction_charitable_gifts_limit",
+     "presumptive_tax_bands",
+     "business_licence_penalty_trading_without"
+    ]
+   },
+   {
+    "row": 350,
+    "key": "loss_relief_floor_exceptions",
+    "q": "Shule yangu ina hasara za miaka minne, sharti la asilimia 40 linaitumikia?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "loss_relief_floor_exceptions",
+     "loss_carryforward_finance_act_2024",
+     "dse_25_rate_three_years_only"
+    ]
+   },
+   {
+    "row": 351,
+    "key": "retirement_contribution_deduction_individual",
+    "q": "Michango ya NSSF inapunguza kodi yangu ya mapato?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "retirement_contribution_deduction_individual",
+     "nssf_invalidity_pension",
+     "nssf_unemployment_benefit"
+    ]
+   },
+   {
+    "row": 352,
+    "key": "exempt_scholarship_gift_maintenance",
+    "q": "Urithi nilioupata unatozwa kodi ya mapato?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 7,
+    "top3": [
+     "exempt_scholarship_gift_maintenance",
+     "severance_pay_income_tax",
+     "deduction_not_allowed_list"
+    ]
+   },
+   {
+    "row": 353,
+    "key": "exempt_primary_cooperative",
+    "q": "SACCOS inalipa kodi ya mapato?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 7,
+    "top3": [
+     "exempt_primary_cooperative",
+     "deduction_charitable_gifts_limit",
+     "corporate_income_tax_return"
+    ]
+   },
+   {
+    "row": 354,
+    "key": "exempt_government_bond_interest",
+    "q": "Riba ya hati fungani ya serikali inatozwa kodi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "exempt_government_bond_interest",
+     "deduction_not_allowed_list",
+     "vat_late_payment_consequence"
+    ]
+   },
+   {
+    "row": 355,
+    "key": "paye_benefits_not_taxed",
+    "q": "Bima ya afya ya familia ninayopewa na mwajiri inatozwa PAYE?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "paye_benefits_not_taxed",
+     "termination_payments_due_on_exit",
+     "wcf_constant_attendant_care_grant"
+    ]
+   },
+   {
+    "row": 356,
+    "key": "paye_government_employee_allowances",
+    "q": "Posho za mtumishi wa umma zinakatwa PAYE?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "paye_government_employee_allowances",
+     "domestic_worker_minimum_wage",
+     "paye_base_employment_income"
+    ]
+   },
+   {
+    "row": 357,
+    "key": "paye_car_benefit_value",
+    "q": "Gari la kampuni nililopewa, PAYE inakokotolewa kwa thamani gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "paye_car_benefit_value",
+     "paye_benefits_not_taxed",
+     "depreciation_road_vehicle_cap"
+    ]
+   },
+   {
+    "row": 358,
+    "key": "paye_housing_benefit_value",
+    "q": "Mwajiri amenipa nyumba ya kukaa, faida hiyo inatozwa PAYE kwa kiasi gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "paye_housing_benefit_value",
+     "wcf_death_benefit_spouse",
+     "termination_payments_due_on_exit"
+    ]
+   },
+   {
+    "row": 359,
+    "key": "paye_employer_loan_benefit",
+    "q": "Mwajiri amenikopesha mshahara wa mwezi mmoja bila riba, kuna kodi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "paye_employer_loan_benefit",
+     "unfair_termination_refuses_reinstate",
+     "wcf_employer_pays_first_month"
+    ]
+   },
+   {
+    "row": 360,
+    "key": "company_registration_who_needs_what",
+    "q": "Nataka kusajili kampuni, nahitaji vitu gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "company_registration_who_needs_what",
+     "company_registration_ladder",
+     "company_registration_online_steps"
+    ]
+   },
+   {
+    "row": 361,
+    "key": "company_registration_online_steps",
+    "q": "Nasajili kampuni BRELA mtandaoni kwa hatua zipi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "company_registration_online_steps",
+     "trademark_registration_steps",
+     "business_name_registration_steps"
+    ]
+   },
+   {
+    "row": 362,
+    "key": "company_minimum_directors_and_members",
+    "q": "Naweza kusajili kampuni peke yangu bila mkurugenzi wa pili?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "company_minimum_directors_and_members",
+     "council_service_levy_non_corporate_conflict",
+     "minimum_directors"
+    ]
+   },
+   {
+    "row": 363,
+    "key": "company_registration_statement_contents",
+    "q": "Wamiliki manufaa wa kampuni ni nini na ninaripoti taarifa gani?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "company_registration_statement_contents",
+     "beneficial_owner_information_penalty_maximum",
+     "company_private_company_meaning"
+    ]
+   },
+   {
+    "row": 364,
+    "key": "company_private_company_meaning",
+    "q": "Kampuni binafsi ni nini na wanahisa wangapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "company_private_company_meaning",
+     "company_minimum_directors_and_members",
+     "minimum_shareholders"
+    ]
+   },
+   {
+    "row": 365,
+    "key": "business_name_who_can_register",
+    "q": "Nani anaweza kusajili jina la biashara na masharti ni yapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "business_name_who_can_register",
+     "business_name_registration_steps",
+     "brela_partnership_registration"
+    ]
+   },
+   {
+    "row": 366,
+    "key": "business_name_registration_steps",
+    "q": "Nasajili jina la biashara BRELA vipi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "business_name_registration_steps",
+     "trademark_registration_steps",
+     "business_name_maintenance_fee"
+    ]
+   },
+   {
+    "row": 367,
+    "key": "trademark_registration_criteria_documents",
+    "q": "Nataka kusajili nembo ya biashara yangu, vigezo ni vipi?",
+    "rank_final": 2,
+    "rank_full_aliases": 2,
+    "rank_no_aliases": 4,
+    "top3": [
+     "business_name_who_can_register",
+     "trademark_registration_criteria_documents",
+     "trademark_registration_steps"
+    ]
+   },
+   {
+    "row": 368,
+    "key": "trademark_registration_steps",
+    "q": "Hatua za kusajili alama ya biashara BRELA ni zipi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "trademark_registration_steps",
+     "trademark_fees",
+     "trademark_registration_criteria_documents"
+    ]
+   },
+   {
+    "row": 369,
+    "key": "trademark_foreigners_and_companies",
+    "q": "Mgeni anaweza kusajili alama ya biashara Tanzania moja kwa moja?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "trademark_foreigners_and_companies",
+     "trademark_registration_steps",
+     "business_name_who_can_register"
+    ]
+   },
+   {
+    "row": 370,
+    "key": "trademark_stages_after_filing",
+    "q": "Nimetuma maombi ya nembo, hatua zinazofuata ni zipi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "trademark_stages_after_filing",
+     "trab_appeal_two_steps",
+     "termination_payments_due_on_exit"
+    ]
+   },
+   {
+    "row": 371,
+    "key": "industrial_licence_small_or_large",
+    "q": "Kiwanda kidogo ni kile chenye uwekezaji wa shilingi ngapi?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "industrial_licence_small_or_large",
+     "depreciation_road_vehicle_cap",
+     "depreciation_classes_rates"
+    ]
+   },
+   {
+    "row": 372,
+    "key": "industrial_licence_steps_documents",
+    "q": "Nahitaji nyaraka gani kupata leseni ya kiwanda BRELA?",
+    "rank_final": 1,
+    "rank_full_aliases": 1,
+    "rank_no_aliases": 1,
+    "top3": [
+     "industrial_licence_steps_documents",
+     "industrial_licence_small_or_large",
+     "business_licence_authority"
+    ]
+   }
+  ]
+ },
+ "lead_detail": [
+  {
+   "row": 1,
+   "key": "paye_penalty_rate",
+   "q": "Nikichelewa kulipa PAYE adhabu ni nini?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "paye_penalty_rate",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 18,
+   "key": "gn487a_nature",
+   "q": "GN 487A inasema nini hasa, inazuia nini kwa wageni (wasio raia)?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "gn487a_nature",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 25,
+   "key": "royalties_wht_rate",
+   "q": "Zuio la kodi la mirabaha ni asilimia ngapi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "royalties_wht_rate",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 26,
+   "key": "provisional_tax_instalments",
+   "q": "Kodi ya mapato kwa awamu (provisional tax, instalment) inalipwa lini?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "provisional_tax_instalments",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 31,
+   "key": "objection_extension_statutory_right",
+   "q": "Naweza kuomba kuongezewa muda wa pingamizi la kodi la siku 30?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "objection_extension_statutory_right",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 39,
+   "key": "brela_share_transfer_legal_effect",
+   "q": "Nikihamisha hisa za kampuni, nimjulishe BRELA lini?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "brela_share_transfer_legal_effect",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 44,
+   "key": "brela_striking_off_non_filing",
+   "q": "Naweza kufuta, kufunga au kuondoa kampuni yangu iliyosajiliwa kwenye daftari la BRELA?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "brela_striking_off_non_filing",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 45,
+   "key": "wcf_new_employer_registration",
+   "q": "Mwajiri mpya ajisajili WCF ndani ya siku ngapi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "wcf_new_employer_registration",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 50,
+   "key": "rent_wht_rate",
+   "q": "Unalipa pango la ofisi, duka, godown au jengo la biashara?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "rent_wht_rate",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 51,
+   "key": "wcf_accident_reporting",
+   "q": "Ajali kazini, taarifa WCF ni ndani ya siku ngapi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "wcf_accident_reporting",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 52,
+   "key": "wcf_accident_reporting_deadline",
+   "q": "wcf accident reporting deadline: Mfanyakazi ameumia, nina siku ngapi za kupeleka taarifa ya ajali?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "wcf_accident_reporting_deadline",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 58,
+   "key": "efd_not_every_business",
+   "q": "Je, kila biashara inahitaji mashine ya risiti (EFD)?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "efd_not_every_business",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 59,
+   "key": "efd_receipt_per_transaction_no_minimum",
+   "q": "Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "efd_receipt_per_transaction_no_minimum",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 64,
+   "key": "paye_bands_monthly_2025_26",
+   "q": "PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "paye_bands_monthly_2025_26",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 70,
+   "key": "small_headcount_still_register",
+   "q": "Nina wafanyakazi wawili tu (au mmoja) dukani — je bado najisajili mahali fulani?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "small_headcount_still_register",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 74,
+   "key": "GN605A_rate_range",
+   "q": "Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "GN605A_rate_range",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 76,
+   "key": "OSHA_penalties",
+   "q": "Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii ni ipi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "OSHA_penalties",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 80,
+   "key": "vat_withholding_certificate_timing",
+   "q": "Certificate ya VAT withholding (cheti cha VAT ya zuio) inatolewa lini, na VAT iliyozuiwa inalipwa lini?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "vat_withholding_certificate_timing",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 83,
+   "key": "osha_licence_renewal_frequency",
+   "q": "Leseni ya OSHA inahuishwa baada ya muda gani?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "osha_licence_renewal_frequency",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 90,
+   "key": "VAT_zero_rated_vs_exempt_input_VAT",
+   "q": "Naweza kudai VAT ya manunuzi (input VAT)?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "VAT_zero_rated_vs_exempt_input_VAT",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 95,
+   "key": "efd_tra_closure_authority",
+   "q": "Nikikosa kutoa risiti ya EFD adhabu ni nini?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "efd_tra_closure_authority",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 97,
+   "key": "company_name_maintenance_fee",
+   "q": "Ada ya utunzaji wa jina la kampuni BRELA ni shilingi ngapi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "company_name_maintenance_fee",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 104,
+   "key": "vat_registration_threshold_annual",
+   "q": "Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "vat_registration_threshold_annual",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 108,
+   "key": "form_number_payment_credit_slip",
+   "q": "Nalipa SDL kwa fomu gani?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "form_number_payment_credit_slip",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 151,
+   "key": "minimum_monthly_contributions_maternity_benefit",
+   "q": "NSSF mafao ya uzazi: nahitaji kuchangia miezi mingapi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "minimum_monthly_contributions_maternity_benefit",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 166,
+   "key": "business_licence_expiry_30_june",
+   "q": "Leseni ya biashara inaisha lini?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "business_licence_expiry_30_june",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 171,
+   "key": "osha_registration_before_operations",
+   "q": "Umefungua karakana au sehemu mpya ya kazi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "osha_registration_before_operations",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 172,
+   "key": "sdl_exemption_categories",
+   "q": "Nani hatozwi SDL?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "sdl_exemption_categories",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 174,
+   "key": "council_service_levy_non_corporate_conflict",
+   "q": "council service levy non corporate conflict: Je mfanyabiashara mmoja mmoja hulipa ushuru wa huduma?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "council_service_levy_non_corporate_conflict",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 175,
+   "key": "market_dues_no_national_amount",
+   "q": "market dues no national amount: Ushuru wa soko au genge ni kiasi gani?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "market_dues_no_national_amount",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 177,
+   "key": "business_licence_fee_national_schedule_local_collection",
+   "q": "business licence fee national schedule local collection: Leseni ya biashara inagharimu kiasi gani?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "business_licence_fee_national_schedule_local_collection",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 182,
+   "key": "paye_remittance_deadline",
+   "q": "PAYE inalipwa lini?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "paye_remittance_deadline",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 185,
+   "key": "termination_notice_period",
+   "q": "Notisi ya kuacha au kuachishwa kazi ni siku ngapi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "termination_notice_period",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 187,
+   "key": "annual_leave_days",
+   "q": "Likizo ya mwaka ni siku ngapi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "annual_leave_days",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 188,
+   "key": "overtime_pay_rate",
+   "q": "Overtime (saa za ziada) inalipwa kiasi gani?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "overtime_pay_rate",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 189,
+   "key": "working_hours_limits",
+   "q": "Saa za kazi kisheria ni ngapi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "working_hours_limits",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 190,
+   "key": "maternity_leave_days",
+   "q": "Likizo ya uzazi ni siku ngapi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "maternity_leave_days",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 195,
+   "key": "tin_apply_deadline",
+   "q": "Nitapataje TIN?",
+   "rank_before": 1,
+   "rank_after": 2,
+   "top_after_key": "tra_tin_online_individual",
+   "top_after_is_new": true,
+   "rank_final": 2
+  },
+  {
+   "row": 197,
+   "key": "dividend_withholding_rate",
+   "q": "Gawio (dividend) linakatwa kodi ya zuio asilimia ngapi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "dividend_withholding_rate",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 200,
+   "key": "vat_refund_when",
+   "q": "Nawezaje kurejeshewa VAT (VAT refund)?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "vat_refund_when",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 202,
+   "key": "vat_credit_sale_timing",
+   "q": "Nimeuza kwa mkopo, VAT inalipwa lini?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "vat_credit_sale_timing",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 203,
+   "key": "record_keeping_period",
+   "q": "Rekodi za biashara zihifadhiwe kwa miaka mingapi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "record_keeping_period",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 204,
+   "key": "input_vat_passenger_vehicle",
+   "q": "Naweza kudai VAT ya pembejeo kwa gari la kampuni?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "input_vat_passenger_vehicle",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 205,
+   "key": "late_return_penalty",
+   "q": "Adhabu ya kuchelewa kuwasilisha return ya VAT au kodi ya mapato ni nini?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "late_return_penalty",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 206,
+   "key": "vat_voluntary_registration",
+   "q": "Je naweza kujisajili VAT kwa hiari ukiwa chini ya kiwango?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "vat_voluntary_registration",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 208,
+   "key": "vat_withholding_mixed_supply",
+   "q": "Nauza bidhaa na huduma pamoja (mfano mkandarasi anayetoa vifaa na kazi), VAT ya zuio inakatwaje?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "vat_withholding_mixed_supply",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 209,
+   "key": "corporate_income_tax_return",
+   "q": "Kampuni inawasilisha return ya kodi ya mapato lini?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "corporate_income_tax_return",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 210,
+   "key": "business_licence_authority",
+   "q": "Leseni ya biashara inatolewa na nani, halmashauri au BRELA?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "business_licence_authority",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 211,
+   "key": "gn605a_issuer",
+   "q": "GN 605A ni nini na nani aliitoa?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "gn605a_issuer",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 212,
+   "key": "severance_pay_income_tax",
+   "q": "Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "severance_pay_income_tax",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 213,
+   "key": "company_annual_return_deadline",
+   "q": "Annual return ya BRELA kwa kampuni inapaswa kuwasilishwa lini?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "company_annual_return_deadline",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 214,
+   "key": "sdl_domestic_workers_scope",
+   "q": "Wafanyakazi wa nyumbani wanahesabiwa kwenye kizingiti cha SDL?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "sdl_domestic_workers_scope",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 215,
+   "key": "nssf_contributions_age_60",
+   "q": "Michango ya NSSF inakoma ukifika miaka 60?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "nssf_contributions_age_60",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 216,
+   "key": "sdl_base_includes_allowances",
+   "q": "Msingi wa SDL ni nini, posho zinaingia?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "sdl_base_includes_allowances",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 217,
+   "key": "medical_services_vat_exempt",
+   "q": "Daktari au kliniki inatozwa VAT?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "medical_services_vat_exempt",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 218,
+   "key": "medicines_vat_exempt",
+   "q": "Dawa zinatozwa VAT: zero-rated au msamaha?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "medicines_vat_exempt",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 219,
+   "key": "paye_base_employment_income",
+   "q": "PAYE inakatwa kwenye nini, posho zinaingia?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "paye_base_employment_income",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 220,
+   "key": "sdl_deemed_month_of_payment",
+   "q": "SDL ya Januari ni ya mshahara wa Januari au Desemba?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "sdl_deemed_month_of_payment",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 221,
+   "key": "wcf_contribution_base",
+   "q": "WCF inakatwa kwenye nini?",
+   "rank_before": 2,
+   "rank_after": 2,
+   "top_after_key": "wcf_rate_0_5_percent_confirmed",
+   "top_after_is_new": false,
+   "rank_final": 2
+  },
+  {
+   "row": 222,
+   "key": "zanzibar_individual_income_tax_same_bands",
+   "q": "PAYE na kodi ya mapato ya mfanyakazi wa Zanzibar (Unguja, Pemba) ni sawa na ya Tanzania Bara?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "zanzibar_individual_income_tax_same_bands",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 223,
+   "key": "vat_exempt_unprocessed_agricultural_produce",
+   "q": "Mazao ya kilimo na mifugo yanatozwa VAT?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "vat_exempt_unprocessed_agricultural_produce",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 224,
+   "key": "vat_exports_zero_rated",
+   "q": "Mauzo ya nje yanatozwa VAT kiasi gani?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "vat_exports_zero_rated",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 225,
+   "key": "vat_education_services_exempt",
+   "q": "Ada za shule na huduma za elimu zinatozwa VAT?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "vat_education_services_exempt",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 227,
+   "key": "vat_insurance_exempt_kinds",
+   "q": "Bima inatozwa VAT?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "vat_insurance_exempt_kinds",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 228,
+   "key": "vat_exempt_education_materials",
+   "q": "Vitabu na vifaa vya elimu vinatozwa VAT?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "vat_exempt_education_materials",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 229,
+   "key": "nssf_coverage_scope",
+   "q": "NSSF inamhusu nani?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "nssf_coverage_scope",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 230,
+   "key": "tin_apply_duty_scope",
+   "q": "Nani anatakiwa kuomba TIN?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "tin_apply_duty_scope",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 231,
+   "key": "elra_application_scope",
+   "q": "ELRA inamhusu nani?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "elra_application_scope",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 236,
+   "key": "elra_paid_leave_six_months",
+   "q": "Likizo yenye malipo naipata baada ya muda gani kazini?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "elra_paid_leave_six_months",
+   "top_after_is_new": false,
+   "rank_final": 1
+  },
+  {
+   "row": 237,
+   "key": "elra_unfair_termination_six_months",
+   "q": "Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki?",
+   "rank_before": 1,
+   "rank_after": 1,
+   "top_after_key": "elra_unfair_termination_six_months",
+   "top_after_is_new": false,
+   "rank_final": 1
+  }
+ ]
+}

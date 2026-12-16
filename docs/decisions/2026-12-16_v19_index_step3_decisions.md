@@ -1,0 +1,5 @@
+# v19 step 3 (index regen): founder decisions, 2026-12-16
+
+1. **Row 195 `tin_apply_deadline` (rank 1 -> 2, displaced by the NEW `tra_tin_online_individual`, not by its own aliases): NOT a revert.** With MAX_FACTS 3 both rows are handed to the model. Recorded as the founder's decision.
+2. **Seven new-row probes outside the top 3 were triaged** (`docs/answer_statements/v19_batch_09_alias_supplement_2026_12_16.json`, field `triage`): 3 competing rows (PAYE / VAT / WCF-death rows rank above a more general row), the rest wording gaps. Everyday-wording retrieval aliases (retrieval text only, nothing served) were added to those 6 rows ONLY; no other row touched; probe sentences were not copied verbatim.
+3. **Result (same embedder, `eval/index_quality/v19_rank_check_2026_12_16.py`):** new-row probes in top 3: 119/126 -> 125/126 (rank 1: 107 -> 108). Before: `..._before_batch9.json`. Left over: `wcf_temporary_disablement_duration` for "Nimeumwa siku mbili kutokana na ajali kazini" = rank 16 (was 101); `tax_late_payment_interest` PAYE probe now top 3. Lead questions unchanged (68/70 at rank 1 vs 69 before; only row 195, above). Alias reverts: none.
