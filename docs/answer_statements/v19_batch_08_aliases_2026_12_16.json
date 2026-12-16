@@ -1,0 +1,1067 @@
+{
+ "_what": "v19 batch 8 aliases: everyday-wording retrieval text per English key:value row. NOT served, NOT a target; each alias asserts nothing beyond its row. Draft, not approved (2026-12-16).",
+ "rows": {
+  "paye_band_2_rate": {
+   "row": 0,
+   "aliases": [
+    "kodi ya mshahara kiwango cha pili",
+    "PAYE ya mshahara wa 400,000",
+    "asilimia ya kodi ya mshahara juu ya 270,000",
+    "kodi ya mshahara daraja la pili"
+   ]
+  },
+  "paye_personal_relief": {
+   "row": 2,
+   "aliases": [
+    "punguzo la kodi ya mshahara",
+    "msamaha wa kwanza wa kodi kwa mfanyakazi",
+    "personal relief PAYE",
+    "kiwango cha mshahara kisichokatwa kodi"
+   ]
+  },
+  "paye_p9_deadline": {
+   "row": 3,
+   "aliases": [
+    "cheti cha kodi ya mshahara cha mwaka",
+    "fomu ya P9 ya mfanyakazi",
+    "mwajiri atoe cheti cha PAYE lini",
+    "cheti cha mapato ya ajira cha mwaka"
+   ]
+  },
+  "p45_not_tanzanian": {
+   "row": 4,
+   "aliases": [
+    "fomu ya P45 Tanzania",
+    "cheti nikiacha kazi cha kodi",
+    "P45 ya mfanyakazi aliyeacha kazi",
+    "karatasi ya kodi ya mwisho ya mshahara"
+   ]
+  },
+  "sdl_full_name": {
+   "row": 6,
+   "aliases": [
+    "SDL inamaanisha nini",
+    "SDL ni kodi gani",
+    "kodi ya mafunzo ya ufundi",
+    "ada ya SDL ni nini"
+   ]
+  },
+  "sdl_payer": {
+   "row": 8,
+   "aliases": [
+    "SDL anakatwa nani",
+    "SDL inakatwa kwenye mshahara wa mfanyakazi?",
+    "mfanyakazi alipe SDL?",
+    "mwajiri analipa SDL peke yake?"
+   ]
+  },
+  "nssf_penalty": {
+   "row": 11,
+   "aliases": [
+    "adhabu ya kuchelewa kulipa NSSF",
+    "nikichelewa kupeleka michango ya NSSF",
+    "faini ya NSSF kwa mwezi",
+    "riba ya michango ya NSSF"
+   ]
+  },
+  "nssf_retirement_age": {
+   "row": 12,
+   "aliases": [
+    "umri wa kustaafu NSSF",
+    "nitastaafu NSSF nikiwa na miaka mingapi",
+    "kustaafu mapema NSSF",
+    "pensheni ya NSSF kuanzia umri gani"
+   ]
+  },
+  "vat_reduced_rates": {
+   "row": 14,
+   "aliases": [
+    "VAT ya asilimia 5 au 10",
+    "chakula kina VAT ndogo?",
+    "bidhaa zenye VAT nafuu",
+    "VAT ya asilimia 16"
+   ]
+  },
+  "vat_registration_threshold": {
+   "row": 15,
+   "aliases": [
+    "mauzo kiasi gani nisajiliwe VAT",
+    "kiwango cha kusajili VAT",
+    "lini nianze kulipa VAT",
+    "kizingiti cha VAT cha mauzo ya mwaka"
+   ]
+  },
+  "vat_withholding_goods": {
+   "row": 16,
+   "aliases": [
+    "VAT ya zuio kwa bidhaa",
+    "mnunuzi akate VAT asilimia 3",
+    "kuzuia VAT kwenye ununuzi wa bidhaa",
+    "withholding VAT bidhaa"
+   ]
+  },
+  "vat_withholding_services": {
+   "row": 17,
+   "aliases": [
+    "VAT ya zuio kwa huduma",
+    "kukata VAT asilimia 6 kwenye huduma",
+    "withholding VAT huduma",
+    "mnunuzi wa huduma akate VAT"
+   ]
+  },
+  "gn487a_effective_date": {
+   "row": 19,
+   "aliases": [
+    "amri ya wageni kufanya biashara ilianza lini",
+    "GN 487A ilianza lini",
+    "marufuku ya biashara kwa wageni tangu lini",
+    "tarehe ya kuanza kwa amri ya biashara za wageni"
+   ]
+  },
+  "gn605a_effective_date": {
+   "row": 23,
+   "aliases": [
+    "kima cha chini kipya cha mshahara kilianza lini",
+    "mshahara mpya wa chini unaanza lini",
+    "amri ya mshahara wa chini 2026",
+    "kima cha chini cha mshahara Januari 2026"
+   ]
+  },
+  "gn605a_average_increase": {
+   "row": 24,
+   "aliases": [
+    "mshahara wa chini umeongezeka kwa asilimia ngapi",
+    "ongezeko la kima cha chini cha mshahara",
+    "mshahara wa chini wastani mpya",
+    "ongezeko la mishahara la sekta binafsi"
+   ]
+  },
+  "commissioner_objection_deadline": {
+   "row": 28,
+   "aliases": [
+    "TRA wajibu pingamizi baada ya muda gani",
+    "pingamizi la kodi litaamuliwa lini",
+    "TRA wanachukua muda gani kujibu pingamizi",
+    "muda wa Kamishna kuamua pingamizi"
+   ]
+  },
+  "trab_appeal_two_steps": {
+   "row": 29,
+   "aliases": [
+    "nakata rufaa baraza la rufaa za kodi",
+    "TRAB rufaa hatua zipi",
+    "rufaa ya kodi siku ngapi",
+    "baraza la rufaa za kodi taarifa ya nia"
+   ]
+  },
+  "objection_deposit_requirement": {
+   "row": 30,
+   "aliases": [
+    "napinga makadirio ya TRA nalipa kiasi gani kwanza",
+    "amana ya pingamizi la kodi",
+    "kupinga tathmini ya TRA kunahitaji malipo",
+    "theluthi ya kodi iliyokadiriwa"
+   ]
+  },
+  "stamp_duty_property_transfer": {
+   "row": 32,
+   "aliases": [
+    "ushuru wa stempu wa kuhamisha kiwanja",
+    "stamp duty ya kuuza nyumba",
+    "ushuru wa stempu wa hati ya kuhamisha ardhi",
+    "kuhamisha umiliki wa nyumba gharama za stempu"
+   ]
+  },
+  "permit_class_b_employed": {
+   "row": 33,
+   "aliases": [
+    "kibali cha kufanya kazi mgeni aliyeajiriwa",
+    "work permit ya mfanyakazi wa kigeni",
+    "Class B kibali cha ukaazi",
+    "kibali cha mgeni aliyeajiriwa na kampuni"
+   ]
+  },
+  "permit_class_a_investor": {
+   "row": 34,
+   "aliases": [
+    "kibali cha mwekezaji mgeni",
+    "Class A kibali cha ukaazi",
+    "kibali cha mgeni anayejiajiri",
+    "kibali cha ukaazi cha mwekezaji"
+   ]
+  },
+  "permit_class_c_categories": {
+   "row": 35,
+   "aliases": [
+    "kibali cha mtafiti au mmishonari",
+    "Class C kibali cha ukaazi",
+    "kibali cha mgeni mstaafu",
+    "kibali cha mgeni mtu wa kujitolea"
+   ]
+  },
+  "wht_deadline": {
+   "row": 37,
+   "aliases": [
+    "kodi ya zuio inapelekwa lini",
+    "withholding tax deadline",
+    "tarehe ya kulipa kodi ya zuio",
+    "kuwasilisha kodi ya zuio baada ya mwezi"
+   ]
+  },
+  "loss_carryforward_finance_act_2024": {
+   "row": 38,
+   "aliases": [
+    "hasara ya miaka iliyopita inapunguza kodi",
+    "kubeba hasara za biashara miaka minne",
+    "hasara ya biashara kodi ya mapato mwaka wa tano",
+    "kukata hasara za zamani"
+   ]
+  },
+  "tmda_replaces_tfda": {
+   "row": 40,
+   "aliases": [
+    "TFDA ni nini sasa",
+    "TMDA ni nini",
+    "mamlaka ya dawa na vifaa tiba",
+    "TFDA imebadilishwa jina"
+   ]
+  },
+  "brave_search_blocked_tanzania": {
+   "row": 41,
+   "aliases": [
+    "Brave Search Tanzania",
+    "Brave haifunguki Tanzania",
+    "kwa nini Brave imezuiwa",
+    "TRA na Brave"
+   ]
+  },
+  "paye_all_bands_sequence": {
+   "row": 42,
+   "aliases": [
+    "viwango vyote vya kodi ya mshahara",
+    "PAYE ya mshahara wa 1,500,000",
+    "kodi ya mshahara kwa kila kiwango",
+    "jedwali la PAYE la mwezi"
+   ]
+  },
+  "paye_nonresident_flat_rate": {
+   "row": 43,
+   "aliases": [
+    "mfanyakazi mgeni anakatwa kodi ngapi",
+    "PAYE ya asiye mkazi",
+    "mfanyakazi wa kigeni asilimia 15",
+    "kodi ya mshahara kwa asiye mkazi"
+   ]
+  },
+  "wcf_disease_reporting_deadline": {
+   "row": 46,
+   "aliases": [
+    "ugonjwa wa kazini nitoe taarifa lini",
+    "kuripoti ugonjwa wa kazini WCF",
+    "siku za kuarifu ugonjwa unaotokana na kazi",
+    "taarifa ya ugonjwa kazini kwa mwajiri"
+   ]
+  },
+  "gn605a_increment_range": {
+   "row": 47,
+   "aliases": [
+    "ongezeko la mshahara wa chini kwa sekta",
+    "sekta iliyopata ongezeko kubwa zaidi",
+    "mshahara wa chini umeongezeka shilingi ngapi",
+    "ongezeko dogo na kubwa la mishahara"
+   ]
+  },
+  "wht_director_fees": {
+   "row": 49,
+   "aliases": [
+    "kodi ya zuio ya posho ya bodi",
+    "ada ya mkurugenzi inakatwa kodi ngapi",
+    "malipo ya wakurugenzi withholding",
+    "posho ya kikao cha bodi kodi"
+   ]
+  },
+  "wcf_accident_reporting_deadline": {
+   "row": 52,
+   "aliases": [
+    "nimeumia kazini nitoe taarifa lini",
+    "ajali kazini taarifa siku ngapi",
+    "mwajiri ajulishe WCF ajali lini",
+    "kuripoti ajali ya kazini"
+   ]
+  },
+  "dse_25_rate_three_years_only": {
+   "row": 54,
+   "aliases": [
+    "kampuni iliyoorodheshwa DSE kodi ya asilimia 25",
+    "kodi ndogo ya kampuni ya soko la hisa",
+    "kupunguziwa kodi ya kampuni baada ya kuorodheshwa",
+    "DSE punguzo la kodi miaka mitatu"
+   ]
+  },
+  "permit_class_d_does_not_exist": {
+   "row": 55,
+   "aliases": [
+    "kibali Class D",
+    "Class D permit ipo?",
+    "aina za vibali vya ukaazi",
+    "vibali vya kuishi Tanzania ni vingapi"
+   ]
+  },
+  "gn487a_transitional_provision": {
+   "row": 56,
+   "aliases": [
+    "mgeni mwenye leseni ya zamani aendelee",
+    "leseni ya mgeni kabla ya Julai 2025",
+    "kuhuisha leseni ya mgeni",
+    "wageni waliopewa leseni kabla ya amri"
+   ]
+  },
+  "gn487a_visa_revocation": {
+   "row": 60,
+   "aliases": [
+    "mgeni akihukumiwa viza yake inafutwa",
+    "kufutiwa kibali cha ukaazi kwa kosa la biashara",
+    "adhabu ya mgeni kufanya biashara iliyokatazwa",
+    "kufutwa kwa viza ya mgeni"
+   ]
+  },
+  "vat_withholding_remittance_deadline": {
+   "row": 61,
+   "aliases": [
+    "VAT ya zuio inapelekwa TRA lini",
+    "kuwasilisha VAT ya zuio siku ngapi",
+    "mwisho wa kulipa VAT ya zuio",
+    "withholding VAT remittance"
+   ]
+  },
+  "vat_late_registration_penalty": {
+   "row": 62,
+   "aliases": [
+    "adhabu ya kutosajili VAT",
+    "nimechelewa kusajiliwa VAT faini",
+    "kutosajili VAT kosa la jinai",
+    "faini ya kukwepa kusajili VAT"
+   ]
+  },
+  "vat_withholding_formula_correct": {
+   "row": 65,
+   "aliases": [
+    "VAT ya zuio inakokotolewa kwa nini",
+    "asilimia 3 ya bei bila VAT",
+    "msambazaji anapokea kiasi gani baada ya zuio la VAT",
+    "mfano wa kukokotoa VAT ya zuio"
+   ]
+  },
+  "wcf_threshold_no_minimum": {
+   "row": 66,
+   "aliases": [
+    "WCF mwajiri mmoja mwenye mfanyakazi mmoja",
+    "WCF inahitajika wafanyakazi wangapi",
+    "nina mfanyakazi mmoja nilipe WCF",
+    "WCF na SDL tofauti ya idadi ya wafanyakazi"
+   ]
+  },
+  "wcf_paid_to_fund_not_tra": {
+   "row": 68,
+   "aliases": [
+    "WCF nalipa TRA au wapi",
+    "michango ya WCF inalipwa wapi",
+    "WCF portal malipo",
+    "mfuko wa fidia unalipwa kwa nani"
+   ]
+  },
+  "vat_threshold_200m_july2024_increase": {
+   "row": 71,
+   "aliases": [
+    "kizingiti cha VAT kimepanda lini",
+    "VAT milioni 100 hadi milioni 200",
+    "kiwango kipya cha kusajili VAT",
+    "mauzo ya kusajili VAT yamebadilika"
+   ]
+  },
+  "GN605A_effective_date": {
+   "row": 72,
+   "aliases": [
+    "amri mpya ya mshahara wa chini inaanza lini",
+    "mshahara wa chini wa 2022 bado unatumika?",
+    "kima cha chini kipya kuanzia lini",
+    "amri ya mshahara wa chini ya zamani imefutwa"
+   ]
+  },
+  "GN605A_key_sector_rates": {
+   "row": 75,
+   "aliases": [
+    "mshahara wa chini wa kilimo",
+    "mshahara wa chini wa hoteli na mabaa",
+    "kima cha chini cha mfanyakazi wa mgahawa",
+    "mshahara wa chini kwa sekta"
+   ]
+  },
+  "VAT_withholding_base_disputed": {
+   "row": 77,
+   "aliases": [
+    "VAT ya zuio inakatwa kwenye bei au kwenye VAT",
+    "msingi wa kukokotoa VAT ya zuio",
+    "kokotoa VAT ya zuio ya ankara",
+    "zuio la VAT linahesabiwa vipi"
+   ]
+  },
+  "NSSF_split_triggers": {
+   "row": 78,
+   "aliases": [
+    "NSSF mwajiri anaweza kuchangia zaidi ya asilimia 10",
+    "NSSF asilimia 20 inagawanywaje",
+    "makato ya NSSF kwenye mshahara",
+    "mchango wa mwajiri na mfanyakazi NSSF"
+   ]
+  },
+  "BRELA_fees_hedge": {
+   "row": 79,
+   "aliases": [
+    "ada za BRELA ni kiasi gani",
+    "gharama za kusajili BRELA",
+    "ada ya ritani ya mwaka BRELA",
+    "BRELA ada hubadilika"
+   ]
+  },
+  "brela_partnership_registration": {
+   "row": 81,
+   "aliases": [
+    "kusajili ushirika wa kibiashara",
+    "ubia wa biashara BRELA",
+    "partnership deed ni nini",
+    "kusajili biashara ya watu wawili"
+   ]
+  },
+  "brela_business_structures": {
+   "row": 82,
+   "aliases": [
+    "aina za biashara BRELA",
+    "biashara ya mtu mmoja au kampuni",
+    "jina la biashara au kampuni nichague lipi",
+    "biashara ya ubia au kampuni ndogo"
+   ]
+  },
+  "nssf_employer_registration_deadline": {
+   "row": 84,
+   "aliases": [
+    "nimeajiri mfanyakazi nisajili NSSF lini",
+    "mwajiri kujisajili NSSF muda gani",
+    "kusajili kampuni NSSF mwezi mmoja",
+    "kuandikisha mwajiri NSSF"
+   ]
+  },
+  "efd_approved_supplier_verification": {
+   "row": 85,
+   "aliases": [
+    "msambazaji wa mashine ya EFD aliyeidhinishwa",
+    "ninunue EFD kwa nani",
+    "orodha ya wasambazaji wa EFD wa TRA",
+    "nijuaje muuzaji wa EFD ni halali"
+   ]
+  },
+  "BRELA_COSOTA_split": {
+   "row": 88,
+   "aliases": [
+    "hakimiliki naenda wapi BRELA au COSOTA",
+    "alama ya biashara na hakimiliki ni sawa?",
+    "COSOTA na BRELA tofauti yake",
+    "kulinda wimbo wangu usajili wapi"
+   ]
+  },
+  "SDL_source_law": {
+   "row": 89,
+   "aliases": [
+    "SDL inatokana na sheria ipi",
+    "kiwango cha SDL asilimia ngapi",
+    "SDL inakusanywa na nani",
+    "kodi ya SDL ya asilimia 3.5"
+   ]
+  },
+  "gn487a_mgeni_cap357_definition": {
+   "row": 91,
+   "aliases": [
+    "mgeni ni nani kwa mujibu wa amri",
+    "raia wa Tanzania kwa kuzaliwa au kuasiliwa",
+    "nani anahesabiwa si raia",
+    "mtu aliyepewa uraia anafanya biashara"
+   ]
+  },
+  "gn487a_msaidizi_definition": {
+   "row": 92,
+   "aliases": [
+    "Mtanzania anayemsaidia mgeni kufanya biashara",
+    "kumkopesha mgeni jina langu la biashara",
+    "kutumia leseni yangu kwa mgeni",
+    "msaidizi wa mgeni kwenye biashara"
+   ]
+  },
+  "vat_withholding_buyer_remits_directly": {
+   "row": 94,
+   "aliases": [
+    "mnunuzi apeleke VAT ya zuio TRA mwenyewe",
+    "VAT ya zuio inalipwa kupitia ritani ya muuzaji?",
+    "nani anapeleka VAT ya zuio",
+    "withholding agent VAT"
+   ]
+  },
+  "company_name_change_fee": {
+   "row": 98,
+   "aliases": [
+    "gharama ya kubadilisha jina la kampuni",
+    "ada ya kubadili jina la kampuni",
+    "kubadili jina la kampuni BRELA",
+    "nataka kubadili jina la kampuni yangu"
+   ]
+  },
+  "certified_copy_agreement_law_constitution_fee": {
+   "row": 101,
+   "aliases": [
+    "ada ya nakala ya katiba ya kampuni ya nje",
+    "kampuni ya kigeni nakala iliyothibitishwa BRELA",
+    "gharama ya kuwasilisha katiba ya kampuni ya kigeni",
+    "kampuni ya nje ada ya hati ya msingi"
+   ]
+  },
+  "act_section_12": {
+   "row": 102,
+   "aliases": [
+    "kampuni ya kigeni inayofanya biashara Tanzania",
+    "kusajili tawi la kampuni ya nje",
+    "sehemu ya 12 ya Sheria ya Kampuni",
+    "kampuni iliyosajiliwa nje ya nchi Tanzania"
+   ]
+  },
+  "risk_assessment_frequency": {
+   "row": 103,
+   "aliases": [
+    "tathmini ya hatari kazini",
+    "OSHA risk assessment lini",
+    "kiwanda chenye kemikali hatari tathmini",
+    "ukaguzi wa hatari mahali pa kazi"
+   ]
+  },
+  "vat_registration_notification_deadline_commissioner": {
+   "row": 106,
+   "aliases": [
+    "TRA wamenisajili VAT bila kuomba",
+    "nimesajiliwa VAT na Kamishna nijulishwe lini",
+    "kusajiliwa VAT na TRA bila ombi",
+    "siku 14 za kujulishwa VAT"
+   ]
+  },
+  "vat_return_submission_deadline": {
+   "row": 107,
+   "aliases": [
+    "ritani ya VAT lini",
+    "mwisho wa kuwasilisha VAT",
+    "tarehe 20 VAT",
+    "VAT ya mwezi inalipwa lini"
+   ]
+  },
+  "workers_compensation_rules_citation": {
+   "row": 109,
+   "aliases": [
+    "kanuni za fidia kwa wafanyakazi 2016",
+    "GN 185 ya 2016",
+    "kanuni za WCF",
+    "sheria ya fidia kwa wafanyakazi kanuni"
+   ]
+  },
+  "workers_compensation_amendment_rules_citation": {
+   "row": 110,
+   "aliases": [
+    "marekebisho ya kanuni za fidia 2021",
+    "GN 668 ya 2021",
+    "kanuni za WCF zilizorekebishwa",
+    "WCF kanuni mpya ya 2021"
+   ]
+  },
+  "minimum_directors": {
+   "row": 111,
+   "aliases": [
+    "wakurugenzi wangapi kwenye kampuni",
+    "kampuni ya mkurugenzi mmoja",
+    "idadi ya wakurugenzi BRELA",
+    "mkurugenzi ni mfanyakazi?"
+   ]
+  },
+  "minimum_shareholders": {
+   "row": 112,
+   "aliases": [
+    "wanahisa wangapi kusajili kampuni",
+    "kampuni ya mwanahisa mmoja",
+    "naweza kusajili kampuni peke yangu",
+    "idadi ya wanahisa kampuni binafsi"
+   ]
+  },
+  "registration_certificate_processing_time": {
+   "row": 113,
+   "aliases": [
+    "cheti cha kampuni kinapatikana baada ya siku ngapi",
+    "kusajili kampuni inachukua muda gani",
+    "BRELA wanatoa cheti baada ya muda gani",
+    "muda wa kupata cheti cha usajili"
+   ]
+  },
+  "annual_return_form_number": {
+   "row": 114,
+   "aliases": [
+    "fomu ya ritani ya mwaka ya kampuni",
+    "form namba 128 BRELA",
+    "annual return ya kampuni fomu gani",
+    "kujaza ritani ya mwaka BRELA"
+   ]
+  },
+  "beneficial_owner_information_penalty_maximum": {
+   "row": 115,
+   "aliases": [
+    "faini ya kutotaja wamiliki manufaa",
+    "adhabu ya kutoripoti beneficial owner",
+    "kosa la kuficha mmiliki halisi wa kampuni",
+    "taarifa za wamiliki manufaa BRELA faini"
+   ]
+  },
+  "business_name_maintenance_fee": {
+   "row": 116,
+   "aliases": [
+    "ada ya kila mwaka ya jina la biashara",
+    "ada ya uendeshaji wa jina la biashara",
+    "kuhuisha jina la biashara kila mwaka",
+    "gharama ya kuendeleza jina la biashara BRELA"
+   ]
+  },
+  "name_similarity_threshold": {
+   "row": 117,
+   "aliases": [
+    "jina la kampuni linafanana na lingine",
+    "BRELA wanakataaje jina la biashara",
+    "jina langu limekataliwa kwa kufanana",
+    "jina la biashara linalokubalika"
+   ]
+  },
+  "trademark_renewal_period": {
+   "row": 118,
+   "aliases": [
+    "alama ya biashara inahuishwa baada ya miaka mingapi",
+    "kuhuisha nembo ya biashara",
+    "usajili wa nembo unaisha lini",
+    "ada ya kuhuisha alama ya biashara"
+   ]
+  },
+  "application_fee_patent": {
+   "row": 119,
+   "aliases": [
+    "ada ya kuomba hataza",
+    "gharama ya kuomba hati miliki ya uvumbuzi",
+    "kusajili uvumbuzi BRELA ada",
+    "hataza ya uvumbuzi wangu"
+   ]
+  },
+  "patent_term": {
+   "row": 120,
+   "aliases": [
+    "hataza hudumu miaka mingapi",
+    "hati miliki ya uvumbuzi inaisha lini",
+    "kuongeza muda wa hataza",
+    "ulinzi wa uvumbuzi muda gani"
+   ]
+  },
+  "company_director_minimum_age": {
+   "row": 121,
+   "aliases": [
+    "umri wa chini wa mkurugenzi",
+    "kijana wa miaka 17 mkurugenzi wa kampuni",
+    "mkurugenzi awe na miaka mingapi",
+    "mtoto kuwa mkurugenzi"
+   ]
+  },
+  "course_fee": {
+   "row": 122,
+   "aliases": [
+    "ada ya mafunzo ya OSHA",
+    "gharama ya kozi ya usalama kazini",
+    "mafunzo ya afya na usalama kazini bei",
+    "kozi ya OSHA ni shilingi ngapi"
+   ]
+  },
+  "vat_deferment_limit_date": {
+   "row": 123,
+   "aliases": [
+    "kuahirisha VAT ya mashine zinazoagizwa",
+    "VAT deferment ya vifaa vya mtaji",
+    "VAT ya mitambo ya kuagiza inaahirishwa tena",
+    "lini VAT deferment iliisha"
+   ]
+  },
+  "vat_deferment_threshold_percentage": {
+   "row": 124,
+   "aliases": [
+    "masharti ya kuahirisha VAT ya mitambo",
+    "asilimia ya mauzo yanayotozwa VAT deferment",
+    "nani anastahili VAT deferment",
+    "VAT deferment kustahili"
+   ]
+  },
+  "vat_deferment_minimum_value": {
+   "row": 125,
+   "aliases": [
+    "thamani ya chini ya VAT deferment",
+    "VAT ya kuahirisha kiasi cha chini",
+    "kuahirisha VAT ya mashine ya shilingi milioni 10",
+    "kiwango cha chini cha VAT deferment"
+   ]
+  },
+  "vat_deferment_form_number": {
+   "row": 126,
+   "aliases": [
+    "fomu ya kuomba VAT deferment",
+    "ITX 247.02.E",
+    "kuomba kuahirisha VAT mtandaoni",
+    "maombi ya VAT deferment TanESW"
+   ]
+  },
+  "gn487a_full_legal_name": {
+   "row": 127,
+   "aliases": [
+    "amri ya marufuku ya biashara kwa wasio raia",
+    "GN 487A ni nini",
+    "jina kamili la amri ya wageni biashara",
+    "Business Licensing Order ya wasio raia"
+   ]
+  },
+  "gn487a_vs_gn605a_disambiguation": {
+   "row": 128,
+   "aliases": [
+    "GN 487A na GN 605A tofauti",
+    "amri ya wageni au ya mshahara",
+    "487A ni kuhusu nini",
+    "605A ni kuhusu nini"
+   ]
+  },
+  "gn487a_legal_authority": {
+   "row": 129,
+   "aliases": [
+    "amri ya wageni imetolewa chini ya sheria ipi",
+    "Sheria ya Leseni za Biashara na amri ya wageni",
+    "mamlaka ya amri ya wageni biashara",
+    "waziri alitoa amri ya wageni kwa sheria gani"
+   ]
+  },
+  "gn487a_salon_exception": {
+   "row": 130,
+   "aliases": [
+    "mgeni kufungua saluni",
+    "saluni ya mgeni hotelini",
+    "saluni ya wageni Tanzania",
+    "mgeni kufanya biashara ya saluni utalii"
+   ]
+  },
+  "gn487a_prohibited_activity_1": {
+   "row": 131,
+   "aliases": [
+    "mgeni kuuza bidhaa duka la rejareja",
+    "wageni wa jumla na rejareja",
+    "mgeni kufungua duka",
+    "biashara ya reja reja kwa mgeni"
+   ]
+  },
+  "gn487a_prohibited_activity_2": {
+   "row": 132,
+   "aliases": [
+    "mgeni kufanya huduma za pesa kwa simu",
+    "wakala wa M-Pesa mgeni",
+    "mgeni kutuma pesa kwa simu kama biashara",
+    "huduma ya mobile money kwa wageni"
+   ]
+  },
+  "gn487a_prohibited_activity_4": {
+   "row": 134,
+   "aliases": [
+    "mgeni kufungua saluni ya nywele",
+    "saluni isipokuwa hotelini",
+    "mgeni na biashara ya urembo",
+    "wageni na saluni"
+   ]
+  },
+  "gn487a_prohibited_activity_5": {
+   "row": 135,
+   "aliases": [
+    "mgeni kufanya usafi wa nyumba na ofisi",
+    "kampuni ya usafi ya mgeni",
+    "mgeni kusafisha mazingira kama biashara",
+    "huduma ya usafi kwa wageni"
+   ]
+  },
+  "gn487a_prohibited_activity_6": {
+   "row": 136,
+   "aliases": [
+    "mgeni kuchimba madini kidogo kidogo",
+    "mchimbaji mdogo mgeni",
+    "wageni na uchimbaji mdogo wa madini",
+    "madini ya wachimbaji wadogo mgeni"
+   ]
+  },
+  "gn487a_prohibited_activity_7": {
+   "row": 137,
+   "aliases": [
+    "mgeni kupeleka vifurushi ndani ya nchi",
+    "huduma ya posta na mizigo kwa mgeni",
+    "mgeni kufanya kazi ya courier",
+    "uwasilishaji wa vifurushi kwa wageni"
+   ]
+  },
+  "gn487a_prohibited_activity_8": {
+   "row": 138,
+   "aliases": [
+    "mgeni kuwa mwongoza watalii",
+    "tour guide mgeni ndani ya nchi",
+    "wageni kuongoza watalii",
+    "mwongoza utalii asiye raia"
+   ]
+  },
+  "gn487a_prohibited_activity_9": {
+   "row": 139,
+   "aliases": [
+    "mgeni kuanzisha redio au televisheni",
+    "kituo cha redio cha mgeni",
+    "wageni na vituo vya TV",
+    "mgeni kumiliki redio"
+   ]
+  },
+  "gn487a_prohibited_activity_10": {
+   "row": 140,
+   "aliases": [
+    "mgeni kufungua jumba la makumbusho",
+    "duka la zawadi na sanaa kwa mgeni",
+    "mgeni na curio shop",
+    "wageni na maduka ya vinyago"
+   ]
+  },
+  "gn487a_prohibited_activity_11": {
+   "row": 141,
+   "aliases": [
+    "mgeni kuwa dalali wa nyumba",
+    "udalali wa biashara kwa wageni",
+    "wakala wa mali isiyohamishika mgeni",
+    "wageni na biashara ya udalali"
+   ]
+  },
+  "gn487a_prohibited_activity_12": {
+   "row": 142,
+   "aliases": [
+    "mgeni kufanya clearing and forwarding",
+    "huduma ya kuondoa mizigo bandarini kwa mgeni",
+    "wageni na wakala wa forodha",
+    "clearing agent asiye raia"
+   ]
+  },
+  "gn487a_prohibited_activity_13": {
+   "row": 143,
+   "aliases": [
+    "mgeni kununua mazao shambani",
+    "wageni na ununuzi wa mazao kwa wakulima",
+    "mgeni kununua mazao kutoka shambani",
+    "mnunuzi wa mazao shambani mgeni"
+   ]
+  },
+  "gn487a_prohibited_activity_14": {
+   "row": 144,
+   "aliases": [
+    "mgeni kumiliki mashine za kamari",
+    "mashine za bahati nasibu kwa mgeni",
+    "wageni na gaming machines",
+    "kamari nje ya kasino mgeni"
+   ]
+  },
+  "gn487a_prohibited_activity_15": {
+   "row": 145,
+   "aliases": [
+    "mgeni kuendesha kiwanda kidogo",
+    "wageni na viwanda vidogo na vya kati",
+    "kiwanda kidogo cha mgeni",
+    "mgeni na biashara ya viwanda vidogo"
+   ]
+  },
+  "gn487a_total_prohibited_activities": {
+   "row": 146,
+   "aliases": [
+    "biashara zilizokatazwa kwa wageni ni ngapi",
+    "orodha ya biashara 15 za wageni",
+    "shughuli za marufuku kwa wageni",
+    "wageni hawaruhusiwi kufanya biashara gani"
+   ]
+  },
+  "unpaid_contribution_penalty_frequency": {
+   "row": 148,
+   "aliases": [
+    "adhabu ya michango ya NSSF kila mwezi",
+    "riba ya NSSF inatozwa mara ngapi",
+    "kuchelewa NSSF mwezi mmoja au sehemu yake",
+    "faini ya NSSF kwa kila mwezi"
+   ]
+  },
+  "minimum_monthly_contributions_for_retirement_pension": {
+   "row": 149,
+   "aliases": [
+    "michango ya NSSF kupata pensheni",
+    "miezi mingapi ya michango ili nipate pensheni",
+    "NSSF miezi 180",
+    "pensheni ya NSSF masharti ya michango"
+   ]
+  },
+  "minimum_contribution_months_health_insurance": {
+   "row": 150,
+   "aliases": [
+    "bima ya afya ya NSSF michango ya miezi mitatu",
+    "NSSF matibabu masharti ya michango",
+    "fao la afya la NSSF",
+    "kutibiwa kwa NSSF nahitaji michango mingapi"
+   ]
+  },
+  "duration_of_maternity_cash_benefit": {
+   "row": 152,
+   "aliases": [
+    "fao la uzazi NSSF wiki ngapi",
+    "likizo ya uzazi malipo ya NSSF",
+    "nitalipwa wiki ngapi nikijifungua",
+    "maternity benefit NSSF muda"
+   ]
+  },
+  "employer_notification_deadline_before_retirement": {
+   "row": 154,
+   "aliases": [
+    "mwajiri ajulishe NSSF kabla ya mfanyakazi kustaafu",
+    "taarifa ya kustaafu kwa NSSF miezi sita",
+    "ninastaafu mwajiri anatakiwa kufanya nini",
+    "kuarifu NSSF kustaafu"
+   ]
+  },
+  "fund_payment_deadline_after_retirement_notification": {
+   "row": 155,
+   "aliases": [
+    "NSSF inalipa pensheni baada ya siku ngapi",
+    "malipo ya mstaafu yanachukua muda gani",
+    "siku 60 za NSSF kulipa",
+    "nimestaafu NSSF itanilipa lini"
+   ]
+  },
+  "pensionable_age": {
+   "row": 156,
+   "aliases": [
+    "umri wa pensheni NSSF",
+    "kustaafu miaka 60",
+    "umri wa kupata pensheni",
+    "pensionable age ni nini"
+   ]
+  },
+  "penalty_imprisonment_non_citizen": {
+   "row": 159,
+   "aliases": [
+    "mgeni anayekiuka amri afungwe miezi mingapi",
+    "kifungo cha mgeni kwa biashara iliyokatazwa",
+    "adhabu ya jela kwa mgeni",
+    "miezi sita jela kwa mgeni"
+   ]
+  },
+  "penalty_fine_tanzanian_citizen": {
+   "row": 160,
+   "aliases": [
+    "Mtanzania anayemsaidia mgeni faini ni kiasi gani",
+    "faini ya shilingi milioni 5 kwa msaidizi wa mgeni",
+    "adhabu ya raia anayemkopesha mgeni leseni",
+    "faini kwa mwenyeji anayesaidia mgeni"
+   ]
+  },
+  "penalty_imprisonment_tanzanian_citizen": {
+   "row": 161,
+   "aliases": [
+    "Mtanzania anayemsaidia mgeni kifungo cha miezi mingapi",
+    "jela kwa msaidizi wa mgeni",
+    "kifungo cha raia anayemsaidia mgeni",
+    "miezi mitatu jela msaidizi wa mgeni"
+   ]
+  },
+  "gn487a_shareholder_vs_operator_distinction": {
+   "row": 162,
+   "aliases": [
+    "mgeni kuwa mwanahisa wa kampuni ya Mtanzania",
+    "mgeni kuwekeza kwenye biashara ya mwenyeji",
+    "mgeni kununua hisa na kutoendesha biashara",
+    "mwekezaji mgeni asiyeendesha biashara"
+   ]
+  },
+  "presumptive_tax_bands": {
+   "row": 167,
+   "aliases": [
+    "kodi ya makadirio kwa mauzo ya mwaka",
+    "kodi ya duka dogo",
+    "kodi ya biashara ndogo mauzo milioni 20",
+    "kiasi cha kodi ya makadirio kwa mfanyabiashara mdogo"
+   ]
+  },
+  "presumptive_tax_ceiling": {
+   "row": 168,
+   "aliases": [
+    "kodi ya makadirio mauzo yakizidi milioni 200",
+    "kikomo cha kodi ya makadirio",
+    "mauzo kiasi gani siyo tena makadirio",
+    "makadirio hadi mauzo ya shilingi ngapi"
+   ]
+  },
+  "presumptive_excluded_services": {
+   "row": 169,
+   "aliases": [
+    "mshauri na kodi ya makadirio",
+    "mwalimu wa kujitegemea kodi ya makadirio",
+    "wataalamu wanalipa kodi ya makadirio?",
+    "mkandarasi na kodi ya makadirio"
+   ]
+  },
+  "council_service_levy_is_a_cap_not_a_rate": {
+   "row": 173,
+   "aliases": [
+    "ushuru wa huduma wa halmashauri asilimia ngapi",
+    "kikomo cha ushuru wa huduma ya biashara",
+    "ushuru wa halmashauri wa mauzo",
+    "ushuru wa huduma asilimia 0.3 ya mauzo"
+   ]
+  },
+  "council_service_levy_non_corporate_conflict": {
+   "row": 174,
+   "aliases": [
+    "mfanyabiashara mdogo analipa ushuru wa huduma",
+    "ushuru wa huduma kwa mtu binafsi",
+    "duka langu linalipa service levy",
+    "ushuru wa halmashauri kwa wasio kampuni"
+   ]
+  },
+  "market_dues_no_national_amount": {
+   "row": 175,
+   "aliases": [
+    "ushuru wa soko ni shilingi ngapi",
+    "ada ya genge sokoni",
+    "ushuru wa soko kwa siku",
+    "kiwango cha ushuru wa soko halmashauri"
+   ]
+  },
+  "market_dues_exemptions": {
+   "row": 176,
+   "aliases": [
+    "nani hatozwi ushuru wa soko",
+    "mkulima anauza mazao yake hatozwi ushuru",
+    "msamaha wa ushuru wa soko",
+    "wakulima na ushuru wa soko"
+   ]
+  },
+  "business_licence_fee_national_schedule_local_collection": {
+   "row": 177,
+   "aliases": [
+    "leseni ya biashara ni shilingi ngapi",
+    "ada ya leseni ya biashara halmashauri",
+    "bei ya leseni ya duka",
+    "ada ya leseni inakusanywa wapi"
+   ]
+  }
+ }
+}
