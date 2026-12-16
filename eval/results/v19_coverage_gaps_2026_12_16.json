@@ -1,6 +1,6 @@
 {
- "dataset_sha256_audit_report": "506ce8e81d8e35de9eed245380c5807c69dd3f10bbbca419466dfaac96deac83",
- "rows": 11437,
+ "dataset_sha256_audit_report": "951fb675c3261b2bb400a815860e537f0a79e53a26d5e85b09c57c215c432433",
+ "rows": 11464,
  "topics": [
   "business_licence_levies",
   "company_registration",
@@ -21,20 +21,20 @@
  ],
  "a": {
   "business_licence_levies": {
-   "train": 21,
-   "valid": 93
+   "train": 22,
+   "valid": 88
   },
   "company_registration": {
-   "train": 286,
-   "valid": 334
+   "train": 309,
+   "valid": 353
   },
   "efd": {
    "train": 14,
-   "valid": 21
+   "valid": 18
   },
   "employment_terms": {
-   "train": 504,
-   "valid": 397
+   "train": 503,
+   "valid": 391
   },
   "income_tax": {
    "train": 403,
@@ -42,46 +42,46 @@
   },
   "minimum_wage": {
    "train": 25,
-   "valid": 90
+   "valid": 85
   },
   "non_citizen_rules": {
    "train": 39,
    "valid": 244
   },
   "nssf": {
-   "train": 258,
-   "valid": 182
+   "train": 264,
+   "valid": 181
   },
   "osha": {
-   "train": 16,
-   "valid": 100
+   "train": 11,
+   "valid": 97
   },
   "paye": {
-   "train": 186,
+   "train": 188,
    "valid": 132
   },
   "sdl": {
-   "train": 76,
-   "valid": 88
+   "train": 75,
+   "valid": 64
   },
   "tax_administration": {
-   "train": 541,
-   "valid": 285
+   "train": 537,
+   "valid": 296
   },
   "trademarks_ip": {
    "train": 91,
    "valid": 49
   },
   "vat": {
-   "train": 170,
-   "valid": 398
+   "train": 171,
+   "valid": 412
   },
   "wcf": {
-   "train": 493,
-   "valid": 317
+   "train": 492,
+   "valid": 321
   },
   "withholding_tax": {
-   "train": 63,
+   "train": 64,
    "valid": 51
   }
  },
@@ -90,7 +90,7 @@
    "topic": "employment_terms",
    "train": 11,
    "valid": 2,
-   "literal_train": 30,
+   "literal_train": 33,
    "literal_valid": 26
   },
   "brela_business_structures": {
@@ -105,28 +105,28 @@
    "train": 5,
    "valid": 2,
    "literal_train": 10,
-   "literal_valid": 9
+   "literal_valid": 8
   },
   "brela_pay_channel": {
    "topic": "company_registration",
    "train": 5,
    "valid": 2,
-   "literal_train": 12,
-   "literal_valid": 2
+   "literal_train": 11,
+   "literal_valid": 4
   },
   "brela_striking_off_non_filing": {
    "topic": "company_registration",
    "train": 0,
    "valid": 2,
    "literal_train": 13,
-   "literal_valid": 17
+   "literal_valid": 16
   },
   "business_licence_display_inspection": {
    "topic": "business_licence_levies",
    "train": 1,
    "valid": 2,
    "literal_train": 6,
-   "literal_valid": 8
+   "literal_valid": 6
   },
   "business_licence_eligibility_age_other_permits": {
    "topic": "business_licence_levies",
@@ -140,42 +140,42 @@
    "train": 0,
    "valid": 2,
    "literal_train": 1,
-   "literal_valid": 10
+   "literal_valid": 9
   },
   "business_licence_group_a_brela_vs_council": {
    "topic": "business_licence_levies",
    "train": 0,
    "valid": 1,
-   "literal_train": 4,
-   "literal_valid": 10
+   "literal_train": 3,
+   "literal_valid": 8
   },
   "business_licence_late_penalty": {
    "topic": "business_licence_levies",
    "train": 0,
    "valid": 1,
-   "literal_train": 4,
+   "literal_train": 2,
    "literal_valid": 10
   },
   "business_licence_one_per_place": {
    "topic": "business_licence_levies",
    "train": 0,
    "valid": 2,
-   "literal_train": 1,
-   "literal_valid": 10
+   "literal_train": 2,
+   "literal_valid": 8
   },
   "business_licence_penalty_trading_without": {
    "topic": "business_licence_levies",
    "train": 0,
    "valid": 2,
-   "literal_train": 5,
-   "literal_valid": 10
+   "literal_train": 2,
+   "literal_valid": 9
   },
   "business_licence_penalty_within_21_days": {
    "topic": "business_licence_levies",
-   "train": 0,
+   "train": 1,
    "valid": 2,
-   "literal_train": 4,
-   "literal_valid": 7
+   "literal_train": 3,
+   "literal_valid": 5
   },
   "business_licence_renewal_tax_clearance": {
    "topic": "business_licence_levies",
@@ -187,64 +187,64 @@
   "business_licence_who_needs": {
    "topic": "business_licence_levies",
    "train": 0,
-   "valid": 2,
-   "literal_train": 4,
-   "literal_valid": 9
+   "valid": 0,
+   "literal_train": 6,
+   "literal_valid": 8
   },
   "business_name_registration_steps": {
    "topic": "company_registration",
    "train": 5,
    "valid": 2,
-   "literal_train": 12,
-   "literal_valid": 2
+   "literal_train": 11,
+   "literal_valid": 3
   },
   "business_name_who_can_register": {
    "topic": "company_registration",
    "train": 5,
    "valid": 2,
-   "literal_train": 12,
-   "literal_valid": 3
+   "literal_train": 15,
+   "literal_valid": 5
   },
   "certificate_of_service_right": {
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
-   "literal_train": 14,
-   "literal_valid": 5
+   "literal_train": 15,
+   "literal_valid": 6
   },
   "cma_after_failed_mediation": {
    "topic": "employment_terms",
    "train": 6,
    "valid": 4,
-   "literal_train": 8,
+   "literal_train": 10,
    "literal_valid": 4
   },
   "cma_arbitration_award_and_effect": {
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
-   "literal_train": 14,
-   "literal_valid": 6
+   "literal_train": 15,
+   "literal_valid": 5
   },
   "cma_ex_parte_and_revision_time_limits": {
    "topic": "employment_terms",
    "train": 4,
    "valid": 1,
-   "literal_train": 11,
-   "literal_valid": 4
+   "literal_train": 10,
+   "literal_valid": 5
   },
   "cma_mediation_time_limit": {
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
-   "literal_train": 14,
+   "literal_train": 16,
    "literal_valid": 4
   },
   "cma_non_attendance_consequences": {
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
-   "literal_train": 13,
+   "literal_train": 12,
    "literal_valid": 6
   },
   "cma_referral_form_and_service": {
@@ -252,7 +252,7 @@
    "train": 5,
    "valid": 2,
    "literal_train": 14,
-   "literal_valid": 4
+   "literal_valid": 5
   },
   "cma_representation": {
    "topic": "employment_terms",
@@ -265,14 +265,14 @@
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
-   "literal_train": 12,
-   "literal_valid": 6
+   "literal_train": 14,
+   "literal_valid": 7
   },
   "commissioner_objection_deadline": {
    "topic": "tax_administration",
    "train": 1,
    "valid": 2,
-   "literal_train": 16,
+   "literal_train": 17,
    "literal_valid": 19
   },
   "company_annual_return_deadline": {
@@ -280,21 +280,21 @@
    "train": 1,
    "valid": 31,
    "literal_train": 9,
-   "literal_valid": 44
+   "literal_valid": 45
   },
   "company_minimum_directors_and_members": {
    "topic": "company_registration",
-   "train": 3,
-   "valid": 1,
-   "literal_train": 9,
-   "literal_valid": 4
+   "train": 8,
+   "valid": 4,
+   "literal_train": 14,
+   "literal_valid": 10
   },
   "company_private_company_meaning": {
    "topic": "company_registration",
    "train": 5,
    "valid": 2,
-   "literal_train": 11,
-   "literal_valid": 4
+   "literal_train": 14,
+   "literal_valid": 5
   },
   "company_registration_online_steps": {
    "topic": "company_registration",
@@ -308,14 +308,14 @@
    "train": 5,
    "valid": 2,
    "literal_train": 13,
-   "literal_valid": 3
+   "literal_valid": 8
   },
   "company_registration_who_needs_what": {
    "topic": "company_registration",
    "train": 5,
    "valid": 2,
    "literal_train": 11,
-   "literal_valid": 8
+   "literal_valid": 7
   },
   "corporate_income_tax_return": {
    "topic": "income_tax",
@@ -328,22 +328,22 @@
    "topic": "income_tax",
    "train": 15,
    "valid": 2,
-   "literal_train": 27,
-   "literal_valid": 19
+   "literal_train": 26,
+   "literal_valid": 20
   },
   "council_hotel_levy_rate_current": {
    "topic": "business_licence_levies",
    "train": 0,
    "valid": 2,
-   "literal_train": 5,
-   "literal_valid": 10
+   "literal_train": 4,
+   "literal_valid": 9
   },
   "council_pay_levies_channel": {
    "topic": "business_licence_levies",
    "train": 5,
    "valid": 2,
-   "literal_train": 8,
-   "literal_valid": 5
+   "literal_train": 10,
+   "literal_valid": 3
   },
   "council_service_levy_in_lieu_of_produce_cess": {
    "topic": "business_licence_levies",
@@ -356,50 +356,50 @@
    "topic": "business_licence_levies",
    "train": 1,
    "valid": 2,
-   "literal_train": 4,
+   "literal_train": 3,
    "literal_valid": 9
   },
   "council_service_levy_rate_current": {
    "topic": "business_licence_levies",
    "train": 0,
    "valid": 2,
-   "literal_train": 3,
-   "literal_valid": 9
+   "literal_train": 2,
+   "literal_valid": 6
   },
   "council_service_levy_who_pays_threshold": {
    "topic": "business_licence_levies",
    "train": 0,
    "valid": 2,
-   "literal_train": 1,
-   "literal_valid": 7
+   "literal_train": 7,
+   "literal_valid": 8
   },
   "deduction_charitable_gifts_limit": {
    "topic": "income_tax",
    "train": 5,
    "valid": 2,
-   "literal_train": 15,
+   "literal_train": 17,
    "literal_valid": 5
   },
   "deduction_fiscal_receipt_required": {
    "topic": "income_tax",
    "train": 5,
    "valid": 2,
-   "literal_train": 20,
-   "literal_valid": 4
+   "literal_train": 17,
+   "literal_valid": 5
   },
   "deduction_interest_when_allowed": {
    "topic": "income_tax",
    "train": 5,
    "valid": 2,
-   "literal_train": 15,
+   "literal_train": 14,
    "literal_valid": 5
   },
   "deduction_not_allowed_list": {
    "topic": "income_tax",
    "train": 5,
    "valid": 2,
-   "literal_train": 18,
-   "literal_valid": 8
+   "literal_train": 15,
+   "literal_valid": 6
   },
   "deduction_repairs_vs_improvements": {
    "topic": "income_tax",
@@ -412,29 +412,29 @@
    "topic": "income_tax",
    "train": 5,
    "valid": 2,
-   "literal_train": 18,
-   "literal_valid": 6
+   "literal_train": 20,
+   "literal_valid": 5
   },
   "deduction_wholly_and_exclusively": {
+   "topic": "income_tax",
+   "train": 5,
+   "valid": 2,
+   "literal_train": 14,
+   "literal_valid": 5
+  },
+  "depreciation_buildings_intangibles": {
    "topic": "income_tax",
    "train": 5,
    "valid": 2,
    "literal_train": 10,
    "literal_valid": 6
   },
-  "depreciation_buildings_intangibles": {
-   "topic": "income_tax",
-   "train": 5,
-   "valid": 2,
-   "literal_train": 13,
-   "literal_valid": 6
-  },
   "depreciation_classes_rates": {
    "topic": "income_tax",
    "train": 5,
    "valid": 2,
-   "literal_train": 9,
-   "literal_valid": 3
+   "literal_train": 10,
+   "literal_valid": 2
   },
   "depreciation_efd_and_exploration_100_percent": {
    "topic": "income_tax",
@@ -448,41 +448,41 @@
    "train": 5,
    "valid": 2,
    "literal_train": 14,
-   "literal_valid": 5
+   "literal_valid": 6
   },
   "depreciation_road_vehicle_cap": {
    "topic": "income_tax",
    "train": 5,
    "valid": 2,
-   "literal_train": 15,
+   "literal_train": 13,
    "literal_valid": 2
   },
   "dividend_withholding_rate": {
    "topic": "withholding_tax",
-   "train": 1,
+   "train": 2,
    "valid": 1,
-   "literal_train": 9,
+   "literal_train": 11,
    "literal_valid": 4
   },
   "domestic_worker_minimum_wage": {
    "topic": "minimum_wage",
    "train": 12,
    "valid": 2,
-   "literal_train": 17,
-   "literal_valid": 17
+   "literal_train": 14,
+   "literal_valid": 16
   },
   "elra_application_scope": {
    "topic": "employment_terms",
    "train": 0,
    "valid": 1,
    "literal_train": 15,
-   "literal_valid": 17
+   "literal_valid": 16
   },
   "elra_night_work": {
    "topic": "employment_terms",
    "train": 1,
    "valid": 1,
-   "literal_train": 11,
+   "literal_train": 12,
    "literal_valid": 9
   },
   "elra_other_paid_leave": {
@@ -490,7 +490,7 @@
    "train": 1,
    "valid": 1,
    "literal_train": 18,
-   "literal_valid": 18
+   "literal_valid": 17
   },
   "elra_paid_leave_six_months": {
    "topic": "employment_terms",
@@ -503,7 +503,7 @@
    "topic": "employment_terms",
    "train": 1,
    "valid": 1,
-   "literal_train": 16,
+   "literal_train": 14,
    "literal_valid": 25
   },
   "elra_unfair_termination_six_months": {
@@ -511,28 +511,28 @@
    "train": 0,
    "valid": 1,
    "literal_train": 10,
-   "literal_valid": 18
+   "literal_valid": 16
   },
   "elra_unpaid_leave": {
    "topic": "employment_terms",
    "train": 0,
    "valid": 2,
-   "literal_train": 16,
-   "literal_valid": 20
+   "literal_train": 18,
+   "literal_valid": 18
   },
   "employment_particulars_keeping": {
    "topic": "employment_terms",
    "train": 2,
    "valid": 2,
-   "literal_train": 9,
-   "literal_valid": 20
+   "literal_train": 10,
+   "literal_valid": 18
   },
   "employment_particulars_required": {
    "topic": "employment_terms",
    "train": 0,
    "valid": 28,
-   "literal_train": 10,
-   "literal_valid": 42
+   "literal_train": 11,
+   "literal_valid": 41
   },
   "exempt_government_bond_interest": {
    "topic": "income_tax",
@@ -546,20 +546,20 @@
    "train": 5,
    "valid": 2,
    "literal_train": 15,
-   "literal_valid": 4
+   "literal_valid": 5
   },
   "exempt_scholarship_gift_maintenance": {
    "topic": "income_tax",
    "train": 5,
    "valid": 2,
-   "literal_train": 11,
-   "literal_valid": 8
+   "literal_train": 13,
+   "literal_valid": 7
   },
   "fixed_term_contract_breach_compensation": {
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
-   "literal_train": 16,
+   "literal_train": 15,
    "literal_valid": 4
   },
   "gn487a_effective_date": {
@@ -567,14 +567,14 @@
    "train": 0,
    "valid": 23,
    "literal_train": 3,
-   "literal_valid": 35
+   "literal_valid": 34
   },
   "gn487a_nature": {
    "topic": "non_citizen_rules",
    "train": 6,
    "valid": 2,
    "literal_train": 10,
-   "literal_valid": 6
+   "literal_valid": 5
   },
   "gn487a_penalty_noncitizen": {
    "topic": "non_citizen_rules",
@@ -587,85 +587,85 @@
    "topic": "non_citizen_rules",
    "train": 0,
    "valid": 3,
-   "literal_train": 3,
-   "literal_valid": 9
+   "literal_train": 2,
+   "literal_valid": 10
   },
   "gn487a_transitional_provision": {
    "topic": "non_citizen_rules",
    "train": 1,
    "valid": 1,
-   "literal_train": 3,
-   "literal_valid": 8
+   "literal_train": 4,
+   "literal_valid": 6
   },
   "gn605a_effective_date": {
    "topic": "minimum_wage",
    "train": 0,
-   "valid": 41,
-   "literal_train": 6,
+   "valid": 40,
+   "literal_train": 5,
    "literal_valid": 46
   },
   "gn605a_increment_range": {
    "topic": "minimum_wage",
    "train": 0,
    "valid": 2,
-   "literal_train": 10,
-   "literal_valid": 16
+   "literal_train": 6,
+   "literal_valid": 18
   },
   "gn605a_issuer": {
    "topic": "minimum_wage",
    "train": 1,
    "valid": 2,
-   "literal_train": 6,
+   "literal_train": 4,
    "literal_valid": 7
   },
   "individual_income_tax_return": {
    "topic": "income_tax",
    "train": 4,
    "valid": 2,
-   "literal_train": 20,
+   "literal_train": 17,
    "literal_valid": 17
   },
   "industrial_licence_small_or_large": {
    "topic": "company_registration",
    "train": 5,
    "valid": 2,
-   "literal_train": 17,
+   "literal_train": 16,
    "literal_valid": 2
   },
   "industrial_licence_steps_documents": {
    "topic": "company_registration",
    "train": 5,
    "valid": 2,
-   "literal_train": 12,
-   "literal_valid": 3
+   "literal_train": 10,
+   "literal_valid": 5
   },
   "input_vat_passenger_vehicle": {
    "topic": "vat",
-   "train": 0,
+   "train": 1,
    "valid": 2,
-   "literal_train": 5,
+   "literal_train": 3,
    "literal_valid": 15
   },
   "late_return_penalty": {
    "topic": "tax_administration",
    "train": 0,
    "valid": 2,
-   "literal_train": 8,
-   "literal_valid": 14
+   "literal_train": 9,
+   "literal_valid": 13
   },
   "loss_carryforward_finance_act_2024": {
    "topic": "income_tax",
    "train": 0,
    "valid": 2,
    "literal_train": 15,
-   "literal_valid": 19
+   "literal_valid": 20
   },
   "loss_relief_floor_exceptions": {
    "topic": "income_tax",
    "train": 5,
    "valid": 2,
    "literal_train": 18,
-   "literal_valid": 8
+   "literal_valid": 9
   },
   "market_dues_exemptions": {
    "topic": "business_licence_levies",
@@ -685,7 +685,7 @@
    "topic": "employment_terms",
    "train": 12,
    "valid": 2,
-   "literal_train": 24,
+   "literal_train": 26,
    "literal_valid": 22
   },
   "maternity_leave_premature_birth": {
@@ -699,36 +699,36 @@
    "topic": "vat",
    "train": 0,
    "valid": 2,
-   "literal_train": 4,
+   "literal_train": 5,
    "literal_valid": 14
   },
   "medicines_vat_exempt": {
    "topic": "vat",
    "train": 1,
    "valid": 2,
-   "literal_train": 4,
+   "literal_train": 8,
    "literal_valid": 15
   },
   "nssf_benefit_types": {
    "topic": "nssf",
    "train": 5,
    "valid": 2,
-   "literal_train": 7,
+   "literal_train": 10,
    "literal_valid": 5
   },
   "nssf_coverage_scope": {
    "topic": "nssf",
    "train": 0,
    "valid": 1,
-   "literal_train": 6,
-   "literal_valid": 6
+   "literal_train": 5,
+   "literal_valid": 8
   },
   "nssf_funeral_grant": {
    "topic": "nssf",
    "train": 5,
    "valid": 2,
    "literal_train": 8,
-   "literal_valid": 5
+   "literal_valid": 6
   },
   "nssf_invalidity_pension": {
    "topic": "nssf",
@@ -748,85 +748,85 @@
    "topic": "nssf",
    "train": 5,
    "valid": 2,
-   "literal_train": 12,
+   "literal_train": 13,
    "literal_valid": 4
   },
   "nssf_pension_formula_since_2022": {
    "topic": "nssf",
-   "train": 6,
-   "valid": 3,
-   "literal_train": 10,
+   "train": 8,
+   "valid": 4,
+   "literal_train": 13,
    "literal_valid": 5
   },
   "nssf_retirement_special_lump_sum": {
    "topic": "nssf",
    "train": 5,
    "valid": 2,
-   "literal_train": 9,
-   "literal_valid": 7
+   "literal_train": 10,
+   "literal_valid": 5
   },
   "nssf_survivors_pension": {
    "topic": "nssf",
    "train": 5,
    "valid": 2,
    "literal_train": 12,
-   "literal_valid": 5
+   "literal_valid": 7
   },
   "nssf_survivors_pension_duration": {
    "topic": "nssf",
    "train": 5,
    "valid": 2,
-   "literal_train": 13,
-   "literal_valid": 2
+   "literal_train": 10,
+   "literal_valid": 3
   },
   "nssf_unemployment_benefit": {
    "topic": "nssf",
    "train": 5,
    "valid": 2,
-   "literal_train": 10,
-   "literal_valid": 8
+   "literal_train": 13,
+   "literal_valid": 6
   },
   "objection_extension_statutory_right": {
    "topic": "tax_administration",
    "train": 0,
    "valid": 2,
-   "literal_train": 12,
+   "literal_train": 11,
    "literal_valid": 15
   },
   "osha_registration_before_operations": {
    "topic": "osha",
    "train": 0,
    "valid": 3,
-   "literal_train": 2,
-   "literal_valid": 11
+   "literal_train": 4,
+   "literal_valid": 7
   },
   "osha_vs_wcf_roles": {
    "topic": "osha",
    "train": 1,
    "valid": 2,
-   "literal_train": 9,
+   "literal_train": 6,
    "literal_valid": 11
   },
   "overtime_pay_rate": {
    "topic": "employment_terms",
    "train": 11,
    "valid": 2,
-   "literal_train": 19,
+   "literal_train": 18,
    "literal_valid": 11
   },
   "paternity_leave_days": {
    "topic": "employment_terms",
    "train": 2,
-   "valid": 63,
-   "literal_train": 22,
-   "literal_valid": 81
+   "valid": 61,
+   "literal_train": 21,
+   "literal_valid": 78
   },
   "paye_all_bands_sequence": {
    "topic": "paye",
    "train": 4,
    "valid": 2,
    "literal_train": 18,
-   "literal_valid": 9
+   "literal_valid": 8
   },
   "paye_band_2_rate": {
    "topic": "paye",
@@ -839,57 +839,57 @@
    "topic": "paye",
    "train": 10,
    "valid": 1,
-   "literal_train": 17,
-   "literal_valid": 10
+   "literal_train": 20,
+   "literal_valid": 9
   },
   "paye_bands_with_examples": {
    "topic": "paye",
    "train": 1,
    "valid": 3,
-   "literal_train": 9,
-   "literal_valid": 10
+   "literal_train": 10,
+   "literal_valid": 12
   },
   "paye_base_employment_income": {
    "topic": "paye",
    "train": 2,
    "valid": 1,
    "literal_train": 16,
-   "literal_valid": 15
+   "literal_valid": 17
   },
   "paye_benefits_not_taxed": {
    "topic": "paye",
    "train": 5,
    "valid": 2,
-   "literal_train": 14,
-   "literal_valid": 5
+   "literal_train": 17,
+   "literal_valid": 4
   },
   "paye_car_benefit_value": {
    "topic": "paye",
    "train": 5,
    "valid": 2,
    "literal_train": 11,
-   "literal_valid": 3
+   "literal_valid": 5
   },
   "paye_employer_loan_benefit": {
    "topic": "paye",
    "train": 5,
    "valid": 2,
-   "literal_train": 11,
-   "literal_valid": 4
+   "literal_train": 12,
+   "literal_valid": 5
   },
   "paye_government_employee_allowances": {
    "topic": "paye",
    "train": 5,
    "valid": 2,
-   "literal_train": 8,
-   "literal_valid": 3
+   "literal_train": 9,
+   "literal_valid": 6
   },
   "paye_housing_benefit_value": {
    "topic": "paye",
    "train": 5,
    "valid": 2,
    "literal_train": 9,
-   "literal_valid": 5
+   "literal_valid": 3
   },
   "paye_penalty_rate": {
    "topic": "paye",
@@ -902,246 +902,246 @@
    "topic": "paye",
    "train": 29,
    "valid": 1,
-   "literal_train": 42,
+   "literal_train": 41,
    "literal_valid": 15
   },
   "penalty_fine_tanzanian_citizen": {
    "topic": "non_citizen_rules",
    "train": 0,
    "valid": 2,
-   "literal_train": 8,
-   "literal_valid": 18
+   "literal_train": 7,
+   "literal_valid": 17
   },
   "penalty_imprisonment_non_citizen": {
    "topic": "non_citizen_rules",
    "train": 0,
    "valid": 2,
-   "literal_train": 3,
+   "literal_train": 6,
    "literal_valid": 12
   },
   "penalty_imprisonment_tanzanian_citizen": {
    "topic": "non_citizen_rules",
    "train": 0,
    "valid": 2,
-   "literal_train": 8,
-   "literal_valid": 17
+   "literal_train": 7,
+   "literal_valid": 15
   },
   "permit_class_a_investor": {
    "topic": "non_citizen_rules",
    "train": 2,
    "valid": 2,
-   "literal_train": 6,
-   "literal_valid": 14
+   "literal_train": 5,
+   "literal_valid": 13
   },
   "permit_class_b_employed": {
    "topic": "non_citizen_rules",
    "train": 2,
    "valid": 2,
-   "literal_train": 8,
-   "literal_valid": 17
+   "literal_train": 6,
+   "literal_valid": 18
   },
   "presumptive_excluded_services": {
    "topic": "income_tax",
    "train": 0,
    "valid": 3,
-   "literal_train": 15,
-   "literal_valid": 19
+   "literal_train": 18,
+   "literal_valid": 20
   },
   "professional_service_fee_wht": {
    "topic": "withholding_tax",
    "train": 0,
    "valid": 3,
-   "literal_train": 11,
+   "literal_train": 14,
    "literal_valid": 8
   },
   "provisional_tax_instalments": {
    "topic": "income_tax",
    "train": 6,
    "valid": 1,
-   "literal_train": 18,
-   "literal_valid": 17
+   "literal_train": 21,
+   "literal_valid": 16
   },
   "record_keeping_period": {
    "topic": "tax_administration",
    "train": 2,
    "valid": 2,
-   "literal_train": 21,
-   "literal_valid": 26
+   "literal_train": 22,
+   "literal_valid": 24
   },
   "retirement_contribution_deduction_individual": {
    "topic": "income_tax",
    "train": 5,
    "valid": 2,
-   "literal_train": 14,
-   "literal_valid": 9
+   "literal_train": 16,
+   "literal_valid": 8
   },
   "retrenchment_employer_steps": {
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
-   "literal_train": 9,
-   "literal_valid": 9
+   "literal_train": 8,
+   "literal_valid": 8
   },
   "retrenchment_no_agreement_route": {
    "topic": "employment_terms",
    "train": 2,
    "valid": 2,
-   "literal_train": 11,
-   "literal_valid": 7
+   "literal_train": 7,
+   "literal_valid": 5
   },
   "retrenchment_severance_still_due": {
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
    "literal_train": 10,
-   "literal_valid": 6
+   "literal_valid": 7
   },
   "sdl_base_includes_allowances": {
    "topic": "sdl",
    "train": 1,
    "valid": 2,
-   "literal_train": 12,
-   "literal_valid": 13
+   "literal_train": 10,
+   "literal_valid": 7
   },
   "sdl_calculation_example": {
    "topic": "sdl",
    "train": 0,
    "valid": 2,
    "literal_train": 7,
-   "literal_valid": 12
+   "literal_valid": 10
   },
   "sdl_deemed_month_of_payment": {
    "topic": "sdl",
    "train": 0,
    "valid": 2,
-   "literal_train": 8,
-   "literal_valid": 10
+   "literal_train": 9,
+   "literal_valid": 8
   },
   "sdl_full_name": {
    "topic": "sdl",
    "train": 2,
    "valid": 2,
    "literal_train": 11,
-   "literal_valid": 11
+   "literal_valid": 10
   },
   "sdl_late_payment_consequence": {
    "topic": "sdl",
    "train": 4,
    "valid": 2,
-   "literal_train": 5,
-   "literal_valid": 2
+   "literal_train": 6,
+   "literal_valid": 3
   },
   "sdl_payer": {
    "topic": "sdl",
-   "train": 16,
-   "valid": 2,
-   "literal_train": 27,
-   "literal_valid": 11
+   "train": 15,
+   "valid": 1,
+   "literal_train": 24,
+   "literal_valid": 7
   },
   "sdl_threshold": {
    "topic": "sdl",
    "train": 7,
    "valid": 2,
-   "literal_train": 11,
-   "literal_valid": 14
+   "literal_train": 12,
+   "literal_valid": 10
   },
   "severance_pay": {
    "topic": "employment_terms",
-   "train": 2,
+   "train": 1,
    "valid": 2,
-   "literal_train": 10,
+   "literal_train": 11,
    "literal_valid": 24
   },
   "severance_pay_income_tax": {
    "topic": "income_tax",
    "train": 0,
    "valid": 24,
-   "literal_train": 10,
-   "literal_valid": 33
+   "literal_train": 12,
+   "literal_valid": 32
   },
   "small_headcount_still_register": {
    "topic": "osha",
-   "train": 5,
-   "valid": 1,
-   "literal_train": 7,
-   "literal_valid": 10
+   "train": 0,
+   "valid": 0,
+   "literal_train": 5,
+   "literal_valid": 9
   },
   "tax_aiding_penalty": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 17,
+   "literal_train": 20,
    "literal_valid": 7
   },
   "tax_currency_point_value": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 15,
-   "literal_valid": 9
+   "literal_train": 14,
+   "literal_valid": 11
   },
   "tax_false_statement_penalty": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 13,
-   "literal_valid": 4
+   "literal_train": 12,
+   "literal_valid": 5
   },
   "tax_interest_current_percentage": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
    "literal_train": 19,
-   "literal_valid": 2
+   "literal_valid": 4
   },
   "tax_interest_penalty_assessment_notice": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 17,
+   "literal_train": 19,
    "literal_valid": 3
   },
   "tax_interest_penalty_remission": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 22,
-   "literal_valid": 12
+   "literal_train": 23,
+   "literal_valid": 9
   },
   "tax_late_filing_penalty": {
    "topic": "company_registration",
    "train": 6,
-   "valid": 4,
-   "literal_train": 11,
-   "literal_valid": 8
+   "valid": 5,
+   "literal_train": 12,
+   "literal_valid": 10
   },
   "tax_late_payment_interest": {
    "topic": "tax_administration",
    "train": 4,
-   "valid": 1,
-   "literal_train": 18,
+   "valid": 2,
+   "literal_train": 19,
    "literal_valid": 6
   },
   "tax_late_payment_offence": {
    "topic": "tax_administration",
-   "train": 5,
+   "train": 3,
    "valid": 2,
-   "literal_train": 19,
+   "literal_train": 18,
    "literal_valid": 7
   },
   "tax_no_records_penalty": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 15,
-   "literal_valid": 7
+   "literal_train": 13,
+   "literal_valid": 10
   },
   "tax_penalties_apply_to_which_taxes": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 17,
-   "literal_valid": 4
+   "literal_train": 14,
+   "literal_valid": 8
   },
   "tax_provisional_underestimate_interest": {
    "topic": "tax_administration",
@@ -1154,22 +1154,22 @@
    "topic": "tax_administration",
    "train": 6,
    "valid": 4,
-   "literal_train": 12,
-   "literal_valid": 10
+   "literal_train": 11,
+   "literal_valid": 11
   },
   "termination_notice_period": {
    "topic": "employment_terms",
    "train": 4,
    "valid": 2,
-   "literal_train": 15,
+   "literal_train": 16,
    "literal_valid": 17
   },
   "termination_payments_due_on_exit": {
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
-   "literal_train": 14,
-   "literal_valid": 4
+   "literal_train": 18,
+   "literal_valid": 5
   },
   "termination_transport_to_recruitment_place": {
    "topic": "employment_terms",
@@ -1182,28 +1182,28 @@
    "topic": "tax_administration",
    "train": 22,
    "valid": 2,
-   "literal_train": 38,
-   "literal_valid": 21
+   "literal_train": 39,
+   "literal_valid": 22
   },
   "tin_apply_duty_scope": {
    "topic": "tax_administration",
    "train": 0,
    "valid": 27,
    "literal_train": 15,
-   "literal_valid": 34
+   "literal_valid": 35
   },
   "tmda_replaces_tfda": {
    "topic": "other",
    "train": 0,
    "valid": 3,
-   "literal_train": 3,
+   "literal_train": 2,
    "literal_valid": 5
   },
   "tra_company_return_filer": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 14,
+   "literal_train": 16,
    "literal_valid": 3
   },
   "tra_file_return_where": {
@@ -1217,56 +1217,56 @@
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 20,
-   "literal_valid": 8
+   "literal_train": 22,
+   "literal_valid": 11
   },
   "tra_pay_taxes_channel": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 17,
+   "literal_train": 18,
    "literal_valid": 10
   },
   "tra_paye_sdl_monthly_return": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 11,
-   "literal_valid": 9
+   "literal_train": 9,
+   "literal_valid": 8
   },
   "tra_payment_receipt": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 17,
-   "literal_valid": 5
+   "literal_train": 16,
+   "literal_valid": 4
   },
   "tra_portal_login": {
    "topic": "tax_administration",
-   "train": 4,
-   "valid": 2,
-   "literal_train": 17,
-   "literal_valid": 9
+   "train": 5,
+   "valid": 3,
+   "literal_train": 18,
+   "literal_valid": 11
   },
   "tra_return_due_dates": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 11,
-   "literal_valid": 4
+   "literal_train": 12,
+   "literal_valid": 2
   },
   "tra_tin_online_individual": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 22,
-   "literal_valid": 6
+   "literal_train": 23,
+   "literal_valid": 7
   },
   "tra_vat_registration_online": {
    "topic": "tax_administration",
    "train": 5,
    "valid": 2,
-   "literal_train": 20,
+   "literal_train": 16,
    "literal_valid": 8
   },
   "tra_withholding_certificate": {
@@ -1274,14 +1274,14 @@
    "train": 5,
    "valid": 2,
    "literal_train": 16,
-   "literal_valid": 4
+   "literal_valid": 7
   },
   "trab_appeal_two_steps": {
    "topic": "tax_administration",
    "train": 2,
    "valid": 2,
-   "literal_train": 17,
-   "literal_valid": 15
+   "literal_train": 16,
+   "literal_valid": 16
   },
   "trademark_foreigners_and_companies": {
    "topic": "trademarks_ip",
@@ -1294,57 +1294,57 @@
    "topic": "trademarks_ip",
    "train": 5,
    "valid": 2,
-   "literal_train": 11,
-   "literal_valid": 2
+   "literal_train": 10,
+   "literal_valid": 3
   },
   "trademark_registration_steps": {
    "topic": "trademarks_ip",
    "train": 5,
    "valid": 2,
-   "literal_train": 17,
+   "literal_train": 14,
    "literal_valid": 4
   },
   "trademark_stages_after_filing": {
    "topic": "trademarks_ip",
    "train": 5,
    "valid": 1,
-   "literal_train": 14,
-   "literal_valid": 6
+   "literal_train": 11,
+   "literal_valid": 8
   },
   "unfair_termination_compensation": {
    "topic": "employment_terms",
    "train": 2,
    "valid": 2,
    "literal_train": 19,
-   "literal_valid": 14
+   "literal_valid": 13
   },
   "unfair_termination_employer_must_prove": {
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
-   "literal_train": 12,
+   "literal_train": 13,
    "literal_valid": 5
   },
   "unfair_termination_reasons_not_fair": {
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
-   "literal_train": 15,
-   "literal_valid": 8
+   "literal_train": 14,
+   "literal_valid": 9
   },
   "unfair_termination_refuses_reinstate": {
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
    "literal_train": 15,
-   "literal_valid": 6
+   "literal_valid": 4
   },
   "unfair_termination_remedies_compensation": {
    "topic": "employment_terms",
    "train": 5,
    "valid": 2,
-   "literal_train": 17,
-   "literal_valid": 7
+   "literal_train": 18,
+   "literal_valid": 8
   },
   "unfair_termination_six_month_rule": {
    "topic": "employment_terms",
@@ -1355,17 +1355,17 @@
   },
   "vat_amend_return": {
    "topic": "vat",
-   "train": 5,
-   "valid": 2,
+   "train": 4,
+   "valid": 3,
    "literal_train": 5,
-   "literal_valid": 2
+   "literal_valid": 3
   },
   "vat_credit_sale_timing": {
    "topic": "vat",
    "train": 0,
    "valid": 29,
-   "literal_train": 11,
-   "literal_valid": 41
+   "literal_train": 10,
+   "literal_valid": 40
   },
   "vat_decisions_you_may_ask_about": {
    "topic": "vat",
@@ -1378,8 +1378,8 @@
    "topic": "vat",
    "train": 1,
    "valid": 2,
-   "literal_train": 6,
-   "literal_valid": 21
+   "literal_train": 7,
+   "literal_valid": 22
   },
   "vat_exempt_education_materials": {
    "topic": "vat",
@@ -1393,104 +1393,104 @@
    "train": 0,
    "valid": 3,
    "literal_train": 5,
-   "literal_valid": 7
+   "literal_valid": 9
   },
   "vat_exempt_unprocessed_agricultural_produce": {
    "topic": "vat",
    "train": 1,
    "valid": 2,
-   "literal_train": 12,
-   "literal_valid": 20
+   "literal_train": 16,
+   "literal_valid": 19
   },
   "vat_exports_zero_rated": {
    "topic": "vat",
    "train": 1,
    "valid": 2,
-   "literal_train": 3,
-   "literal_valid": 17
+   "literal_train": 7,
+   "literal_valid": 16
   },
   "vat_insurance_exempt_kinds": {
    "topic": "vat",
    "train": 0,
    "valid": 1,
-   "literal_train": 2,
-   "literal_valid": 14
+   "literal_train": 5,
+   "literal_valid": 16
   },
   "vat_late_payment_consequence": {
    "topic": "vat",
    "train": 6,
    "valid": 4,
-   "literal_train": 12,
-   "literal_valid": 6
+   "literal_train": 13,
+   "literal_valid": 8
   },
   "vat_late_registration_penalty": {
    "topic": "vat",
    "train": 1,
    "valid": 2,
-   "literal_train": 9,
-   "literal_valid": 18
+   "literal_train": 11,
+   "literal_valid": 20
   },
   "vat_refund_deadline": {
    "topic": "vat",
    "train": 0,
    "valid": 1,
    "literal_train": 6,
-   "literal_valid": 11
+   "literal_valid": 12
   },
   "vat_refund_when": {
    "topic": "vat",
    "train": 0,
    "valid": 2,
-   "literal_train": 4,
+   "literal_train": 3,
    "literal_valid": 21
   },
   "vat_registration_who_must": {
    "topic": "vat",
    "train": 3,
    "valid": 2,
-   "literal_train": 6,
+   "literal_train": 7,
    "literal_valid": 15
   },
   "vat_residential_property_exempt": {
    "topic": "vat",
    "train": 1,
    "valid": 2,
-   "literal_train": 12,
-   "literal_valid": 9
+   "literal_train": 13,
+   "literal_valid": 13
   },
   "vat_return_due_and_payment": {
    "topic": "vat",
-   "train": 5,
-   "valid": 3,
-   "literal_train": 10,
-   "literal_valid": 4
+   "train": 6,
+   "valid": 5,
+   "literal_train": 11,
+   "literal_valid": 6
   },
   "vat_withholding_formula_correct": {
    "topic": "vat",
    "train": 3,
    "valid": 2,
-   "literal_train": 8,
-   "literal_valid": 17
+   "literal_train": 10,
+   "literal_valid": 15
   },
   "vat_withholding_goods": {
    "topic": "vat",
    "train": 1,
    "valid": 1,
    "literal_train": 7,
-   "literal_valid": 12
+   "literal_valid": 13
   },
   "vat_withholding_mixed_supply": {
    "topic": "vat",
    "train": 0,
    "valid": 2,
-   "literal_train": 5,
-   "literal_valid": 12
+   "literal_train": 4,
+   "literal_valid": 14
   },
   "vat_withholding_services": {
    "topic": "vat",
    "train": 7,
    "valid": 2,
-   "literal_train": 12,
+   "literal_train": 13,
    "literal_valid": 10
   },
   "wcf_annual_return_of_earnings": {
@@ -1504,141 +1504,141 @@
    "topic": "wcf",
    "train": 7,
    "valid": 2,
-   "literal_train": 16,
-   "literal_valid": 5
+   "literal_train": 15,
+   "literal_valid": 3
   },
   "wcf_constant_attendant_care_grant": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
-   "literal_train": 18,
-   "literal_valid": 4
+   "literal_train": 16,
+   "literal_valid": 7
   },
   "wcf_contribution_base": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
    "literal_train": 15,
-   "literal_valid": 27
+   "literal_valid": 29
   },
   "wcf_death_benefit_children": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
-   "literal_train": 16,
+   "literal_train": 13,
    "literal_valid": 6
   },
   "wcf_death_benefit_other_dependants": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
-   "literal_train": 15,
-   "literal_valid": 6
+   "literal_train": 18,
+   "literal_valid": 8
   },
   "wcf_death_benefit_spouse": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
-   "literal_train": 15,
-   "literal_valid": 7
+   "literal_train": 16,
+   "literal_valid": 5
   },
   "wcf_earnings_basis": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
-   "literal_train": 13,
+   "literal_train": 11,
    "literal_valid": 11
   },
   "wcf_employer_pays_first_month": {
    "topic": "wcf",
    "train": 4,
-   "valid": 2,
-   "literal_train": 13,
-   "literal_valid": 3
+   "valid": 3,
+   "literal_train": 11,
+   "literal_valid": 4
   },
   "wcf_funeral_grant": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
    "literal_train": 21,
-   "literal_valid": 10
+   "literal_valid": 9
   },
   "wcf_late_contribution_interest": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
-   "literal_train": 19,
-   "literal_valid": 6
+   "literal_train": 18,
+   "literal_valid": 7
   },
   "wcf_medical_aid_two_years": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
-   "literal_train": 14,
+   "literal_train": 13,
    "literal_valid": 4
   },
   "wcf_new_employer_registration": {
    "topic": "wcf",
    "train": 0,
    "valid": 82,
-   "literal_train": 24,
+   "literal_train": 22,
    "literal_valid": 95
   },
   "wcf_paid_to_fund_not_tra": {
    "topic": "wcf",
    "train": 2,
    "valid": 2,
-   "literal_train": 8,
+   "literal_train": 7,
    "literal_valid": 20
   },
   "wcf_particulars_after_february": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
-   "literal_train": 10,
+   "literal_train": 13,
    "literal_valid": 6
   },
   "wcf_pay_contributions_channel": {
    "topic": "wcf",
-   "train": 4,
+   "train": 5,
    "valid": 2,
    "literal_train": 17,
-   "literal_valid": 8
+   "literal_valid": 11
   },
   "wcf_permanent_disablement_pension": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
-   "literal_train": 15,
-   "literal_valid": 6
+   "literal_train": 14,
+   "literal_valid": 5
   },
   "wcf_register_where": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
-   "literal_train": 15,
-   "literal_valid": 4
+   "literal_train": 17,
+   "literal_valid": 6
   },
   "wcf_report_accident_channel": {
    "topic": "wcf",
-   "train": 5,
+   "train": 4,
    "valid": 2,
-   "literal_train": 14,
-   "literal_valid": 8
+   "literal_train": 12,
+   "literal_valid": 7
   },
   "wcf_serious_misconduct_exception": {
    "topic": "wcf",
    "train": 5,
    "valid": 2,
-   "literal_train": 13,
-   "literal_valid": 8
+   "literal_train": 12,
+   "literal_valid": 5
   },
   "wcf_temporary_disablement_duration": {
    "topic": "wcf",
    "train": 5,
    "valid": 4,
-   "literal_train": 22,
-   "literal_valid": 7
+   "literal_train": 23,
+   "literal_valid": 6
   },
   "wcf_temporary_disablement_pay": {
    "topic": "wcf",
@@ -1651,8 +1651,8 @@
    "topic": "wcf",
    "train": 4,
    "valid": 2,
-   "literal_train": 20,
-   "literal_valid": 15
+   "literal_train": 17,
+   "literal_valid": 16
   },
   "wcf_who_is_a_dependant": {
    "topic": "wcf",
@@ -1665,8 +1665,8 @@
    "topic": "withholding_tax",
    "train": 5,
    "valid": 2,
-   "literal_train": 8,
-   "literal_valid": 3
+   "literal_train": 7,
+   "literal_valid": 4
   },
   "wht_agent_late_interest_not_recoverable": {
    "topic": "withholding_tax",
@@ -1680,24 +1680,27 @@
    "train": 12,
    "valid": 3,
    "literal_train": 17,
-   "literal_valid": 11
+   "literal_valid": 13
   },
   "working_hours_limits": {
    "topic": "employment_terms",
    "train": 2,
    "valid": 2,
-   "literal_train": 13,
-   "literal_valid": 11
+   "literal_train": 14,
+   "literal_valid": 9
   },
   "zanzibar_individual_income_tax_same_bands": {
    "topic": "paye",
-   "train": 6,
+   "train": 8,
    "valid": 3,
-   "literal_train": 23,
+   "literal_train": 25,
    "literal_valid": 5
   }
  },
- "b_under_sourced_valid": [],
+ "b_under_sourced_valid": [
+  "business_licence_who_needs",
+  "small_headcount_still_register"
+ ],
  "c": {
   "AB01": {
    "train": 37,
@@ -1956,51 +1959,51 @@
  },
  "e": {
   "train": {
-   "rows": 3237,
+   "rows": 3263,
    "share": {
-    "tax_administration": 0.1881,
-    "employment_terms": 0.173,
-    "wcf": 0.169,
-    "income_tax": 0.1328,
-    "company_registration": 0.0982,
-    "nssf": 0.0812,
-    "vat": 0.0417,
-    "paye": 0.0411,
-    "trademarks_ip": 0.0312,
-    "withholding_tax": 0.0179,
-    "sdl": 0.0096,
-    "business_licence_levies": 0.0083,
+    "tax_administration": 0.1854,
+    "employment_terms": 0.1716,
+    "wcf": 0.1673,
+    "income_tax": 0.1318,
+    "company_registration": 0.1045,
+    "nssf": 0.0824,
+    "vat": 0.042,
+    "paye": 0.0408,
+    "trademarks_ip": 0.031,
+    "withholding_tax": 0.0181,
+    "sdl": 0.0092,
+    "business_licence_levies": 0.0086,
     "non_citizen_rules": 0.0049,
-    "osha": 0.0009,
     "efd": 0.0009,
-    "minimum_wage": 0.0009
+    "minimum_wage": 0.0009,
+    "osha": 0.0006
    }
   },
   "valid": {
-   "rows": 2813,
+   "rows": 2819,
    "share": {
-    "vat": 0.1319,
-    "employment_terms": 0.1312,
-    "tax_administration": 0.1084,
-    "company_registration": 0.1074,
-    "income_tax": 0.0953,
-    "wcf": 0.0924,
-    "non_citizen_rules": 0.0736,
-    "nssf": 0.0558,
-    "paye": 0.0427,
-    "business_licence_levies": 0.0398,
-    "sdl": 0.0302,
+    "vat": 0.1369,
+    "employment_terms": 0.1288,
+    "company_registration": 0.1139,
+    "tax_administration": 0.1132,
+    "income_tax": 0.0951,
+    "wcf": 0.094,
+    "non_citizen_rules": 0.0734,
+    "nssf": 0.0553,
+    "paye": 0.0426,
+    "business_licence_levies": 0.038,
+    "sdl": 0.0216,
     "trademarks_ip": 0.0213,
-    "withholding_tax": 0.021,
-    "minimum_wage": 0.0188,
-    "osha": 0.0167,
-    "efd": 0.01,
-    "other": 0.0036
+    "withholding_tax": 0.0209,
+    "minimum_wage": 0.017,
+    "osha": 0.0156,
+    "efd": 0.0089,
+    "other": 0.0035
    }
   }
  },
  "f": {
-  "abstain_share_train_answers": 0.1692,
+  "abstain_share_train_answers": 0.168,
   "audit_failures": 0
  },
  "servable_facts": 230,
@@ -2016,7 +2019,7 @@
    "a",
    "topic efd",
    "valid",
-   21,
+   18,
    30
   ],
   [
@@ -2037,14 +2040,14 @@
    "a",
    "topic osha",
    "train",
-   16,
+   11,
    150
   ],
   [
    "a",
    "topic sdl",
    "train",
-   76,
+   75,
    150
   ],
   [
@@ -2058,7 +2061,7 @@
    "a",
    "topic withholding_tax",
    "train",
-   63,
+   64,
    150
   ],
   [
@@ -2128,7 +2131,7 @@
    "b",
    "fact business_licence_penalty_within_21_days [business_licence_levies]",
    "train",
-   0,
+   1,
    5
   ],
   [
@@ -2164,13 +2167,6 @@
    "fact company_annual_return_deadline [company_registration]",
    "train",
    1,
-   5
-  ],
-  [
-   "b",
-   "fact company_minimum_directors_and_members [company_registration]",
-   "train",
-   3,
    5
   ],
   [
@@ -2219,7 +2215,7 @@
    "b",
    "fact dividend_withholding_rate [withholding_tax]",
    "train",
-   1,
+   2,
    5
   ],
   [
@@ -2345,7 +2341,7 @@
    "b",
    "fact input_vat_passenger_vehicle [vat]",
    "train",
-   0,
+   1,
    5
   ],
   [
@@ -2555,7 +2551,7 @@
    "b",
    "fact severance_pay [employment_terms]",
    "train",
-   2,
+   1,
    5
   ],
   [
@@ -2567,9 +2563,23 @@
   ],
   [
    "b",
+   "fact small_headcount_still_register [osha]",
+   "train",
+   0,
+   5
+  ],
+  [
+   "b",
    "fact tax_late_payment_interest [tax_administration]",
    "train",
    4,
+   5
+  ],
+  [
+   "b",
+   "fact tax_late_payment_offence [tax_administration]",
+   "train",
+   3,
    5
   ],
   [
@@ -2595,13 +2605,6 @@
   ],
   [
    "b",
-   "fact tra_portal_login [tax_administration]",
-   "train",
-   4,
-   5
-  ],
-  [
-   "b",
    "fact trab_appeal_two_steps [tax_administration]",
    "train",
    2,
@@ -2612,6 +2615,13 @@
    "fact unfair_termination_compensation [employment_terms]",
    "train",
    2,
+   5
+  ],
+  [
+   "b",
+   "fact vat_amend_return [vat]",
+   "train",
+   4,
    5
   ],
   [
@@ -2742,7 +2752,7 @@
   ],
   [
    "b",
-   "fact wcf_pay_contributions_channel [wcf]",
+   "fact wcf_report_accident_channel [wcf]",
    "train",
    4,
    5

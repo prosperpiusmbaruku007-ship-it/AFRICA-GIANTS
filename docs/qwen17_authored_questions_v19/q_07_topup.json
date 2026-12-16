@@ -288,5 +288,47 @@
    "ask": "T",
    "split": "valid"
   }
+ ],
+ "tra_portal_login": [
+  {
+   "q": "username ya Taxpayer Portal ya TRA ni nini hasa?",
+   "reg": "business",
+   "ask": "O",
+   "split": "valid"
+  },
+  {
+   "q": "Jina la mtumiaji kwenye mfumo wa mlipakodi wa TRA ni lipi?",
+   "reg": "formal",
+   "ask": "O",
+   "split": "valid"
+  }
+ ],
+ "vat_amend_return": [
+  {
+   "q": "ritani ya VAT niliyokosea naweza kuirekebisha ndani ya muda gani?",
+   "reg": "business",
+   "ask": "D",
+   "split": "valid"
+  },
+  {
+   "q": "Nikikosea ritani ya VAT naomba nani aniruhusu kuirekebisha?",
+   "reg": "formal",
+   "ask": "W",
+   "split": "valid"
+  }
+ ],
+ "wcf_employer_pays_first_month": [
+  {
+   "q": "Fidia ya ulemavu wa muda ya mwezi wa kwanza inalipwa na nani?",
+   "reg": "formal",
+   "ask": "W",
+   "split": "valid"
+  },
+  {
+   "q": "mfanyakazi wangu ameumia kazini, mimi mwajiri ndiye nalipa mwezi wa kwanza?",
+   "reg": "rural",
+   "ask": "W",
+   "split": "valid"
+  }
  ]
 }

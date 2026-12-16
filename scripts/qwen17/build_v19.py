@@ -182,6 +182,33 @@ def gen_extra_positives(B, BV, rng, V2, VA):
     return len(B.ROWS) - n0
 
 
+def apply_selection_fixes(B, AD, VS, rows, tally):
+    """THE FOUNDER'S 2026-12-16 VERDICT (a)-(d), as a repair on single-source covering answers (new rows AND the v18 replay candidates): the reply starts from the antecedent sentence, answers THIS question with the sentence that holds it, and leads with the
+    selected entry of a list fact. Runs BEFORE BV.post_fix (lead rules, where-address, grounding re-derive the prompt when the shown facts must now hold the new sentence). Rows of the frozen v17 valid file are never touched."""
+    import re
+    old_ids = AD._old_valid_ids()
+    sents_all = [x for t in list(B.FACT_TEXTS) + [v["text"] for v in B.SOURCES.values()] for x in AD._sent_split(t)]
+    df = VS.make_df(sents_all)
+    n = len(sents_all)
+    for r in rows:
+        if r["kind"] != "answer" or not r.get("covers") or r.get("id") in old_ids:
+            continue
+        sid = r.get("source") or ""
+        if "+" in sid or sid not in B.SOURCES or "Sina taarifa kuhusu" in r["answer"]:
+            continue
+        lead, rest = AD._lead_split(r["answer"])
+        new, why = VS.fix_reply(r["question"], sid, AD._sent_split(rest), AD._sent_split(B.SOURCES[sid]["text"]), df, n)
+        if not new:
+            continue
+        ans = ((lead + " ") if lead else "") + " ".join(new)
+        r["answer"] = ans
+        r["messages"][-1] = {"role": "assistant", "content": json.dumps({"covers": True, "answer": ans}, ensure_ascii=False)}
+        if why == "d":
+            r["list_entry"] = True
+        r["sel_fix"] = why
+        tally["sel_fix_" + why] += 1
+
+
 def register(VA, keys):
     """The 119 v19 facts are Tanzania Bara facts (the batch notes' jurisdiction column): audit A13 must refuse to serve them to a Zanzibar question. Called by the build and by the audit run."""
     VA.MAINLAND_ONLY_KEYS |= set(keys)
@@ -227,6 +254,8 @@ def main(argv=None):
     n_fill_u = FILL.gen_authored_understand(B, VA, rule_info)
     n_topup = gen_safety_topup(B, BV, V, random.Random(1901))
     post_tally = collections.Counter()
+    import v19_select as VS
+    apply_selection_fixes(B, AD, VS, B.ROWS, post_tally)
     BV.post_fix(B, B.ROWS, post_tally)
     new, _nfuta = FD.filter_rows(B.ROWS)
     old_train, old_valid = _jl(os.path.join(BASE, "train.jsonl")), _jl(os.path.join(BASE, "valid.jsonl"))
@@ -284,11 +313,12 @@ def main(argv=None):
     problems = BV.check_sides(kept)
     # replay: a stratified sample of the v18 TRAIN, rows failing the audit removed
     post_rep = collections.Counter()
+    apply_selection_fixes(B, AD, VS, old_train, post_rep)
     BV.post_fix(B, old_train, post_rep)
     replay_fail = collections.Counter()
     ok_train = []
     for r in old_train:
-        bad = [name for name, fn in AD.CHECKS if name.split("_")[0] in ("A10", "A11", "A12", "A16", "A17", "A18", "A19") and r["kind"] == "answer" and r.get("covers") and fn(r, B)]
+        bad = [name for name, fn in AD.CHECKS if r["kind"] == "answer" and fn(r, B)]          # EVERY check, not a list of them: a replay row that fails any audit rule would fail the final audit (a list let q18_10163 fail A4 on a build where it happened to be sampled)
         if bad:
             replay_fail[bad[0].split("_")[0]] += 1
         else:
@@ -300,6 +330,12 @@ def main(argv=None):
     replay = RC._round_robin(ok_train, lambda r: r.get("rule_id"), REPLAY_N)
     new_train = [r for r in kept if r["split"] == "train"]
     new_valid = [r for r in kept if r["split"] == "valid"]
+    # the v18-built part of the valid file (q18_*, not the frozen v17 yardstick) is judged by the v19 selection rules too (founder 2026-12-16, row q18_07843): a failing row is DROPPED, never edited
+    v19_names = {"A20", "A21", "A22"}
+    bad_old_valid = [r for r in old_valid if r["kind"] == "answer" and r.get("covers") and [1 for name, fn in AD.CHECKS if name.split("_")[0] in v19_names and fn(r, B)]]
+    dropped["v18_valid_rows_failing_the_v19_selection_rules"] = len(bad_old_valid)
+    dropped["v18_valid_rows_failing_ids"] = [r["id"] for r in bad_old_valid]
+    old_valid = [r for r in old_valid if r["id"] not in {x["id"] for x in bad_old_valid}]
     base_train_q = {B.norm(r["question"]) for r in old_train}
     bad_valid = [r for r in new_valid if B.norm(r["question"]) in base_train_q]
     dropped["new_valid_rows_matching_a_v18_train_question"] = len(bad_valid)

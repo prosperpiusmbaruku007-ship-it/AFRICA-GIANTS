@@ -43,3 +43,9 @@ wcf_assessment_non_payment_offence|t|P|rural|Sijalipa tathmini ya Mfuko wa Fidia
 wcf_temporary_disablement_duration|v|T|everyday|ulemavu wa muda wa wiki moja unalipwa fidia?
 wcf_temporary_disablement_duration|v|D|business|malipo ya ulemavu wa muda yanaendelea mpaka lini?
 wcf_temporary_disablement_duration|v|T|rural|nimeumia kazini nimekaa wiki nzima nyumbani, nalipwa?
+tra_portal_login|v|O|business|username ya Taxpayer Portal ya TRA ni nini hasa?
+tra_portal_login|v|O|formal|Jina la mtumiaji kwenye mfumo wa mlipakodi wa TRA ni lipi?
+vat_amend_return|v|D|business|ritani ya VAT niliyokosea naweza kuirekebisha ndani ya muda gani?
+vat_amend_return|v|W|formal|Nikikosea ritani ya VAT naomba nani aniruhusu kuirekebisha?
+wcf_employer_pays_first_month|v|W|formal|Fidia ya ulemavu wa muda ya mwezi wa kwanza inalipwa na nani?
+wcf_employer_pays_first_month|v|W|rural|mfanyakazi wangu ameumia kazini, mimi mwajiri ndiye nalipa mwezi wa kwanza?

@@ -465,7 +465,83 @@ def a19(r, B=None):
     return ["the question asks where and a shown fact holds %s, but the reply does not give it" % u] if u and u not in r["answer"] else []
 
 
-CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12), ("A13_mainland_fact_never_served_to_zanzibar", a13), ("A14_valid_never_from_v17_train", a14), ("A15_no_licence_closure_claim", a15), ("A16_list_fact_selected_entry_not_dump", a16), ("A17_reply_claims_grounded_in_shown_facts", a17), ("A18_yes_no_lead_supported_by_reply", a18), ("A19_where_question_gives_the_address", a19)]
+_SEL_DF = None
+
+
+def _sel_df(BD):
+    """(document frequencies over every sentence of the served index rows and the verified sources, their count): the weights of the v19 sentence-selection score."""
+    global _SEL_DF
+    if _SEL_DF is None:
+        import v19_select as VS
+        sents = [x for t in list(BD.FACT_TEXTS) + [v["text"] for v in BD.SOURCES.values()] for x in _sent_split(t)]
+        _SEL_DF = (VS.make_df(sents), len(sents))
+    return _SEL_DF
+
+
+def _stmt_text(r, B):
+    """The verified statement a row was answered from ('' when unknown). A planted row may carry `_stmt` (the plants must not depend on which statement set the build loaded)."""
+    if r.get("_stmt"):
+        return r["_stmt"]
+    import build_dataset as BD
+    return BD.SOURCES.get(r.get("source") or "", {}).get("text", "")
+
+
+def _reply_sentences(r):
+    lead, rest = _lead_split(r["answer"])
+    return _sent_split(re.sub(r"\s*Sina taarifa kuhusu [^.]+\.", "", rest).strip())
+
+
+def _v19_scope(r):
+    """The rows the v19 selection rules judge: a covering answer from ONE statement, never a row of the frozen v17 valid yardstick, never a reply that names an uncovered part (S1)."""
+    sid = r.get("source") or ""
+    return r["kind"] == "answer" and r.get("covers") and "+" not in sid and r["id"] not in _old_valid_ids() and "Sina taarifa kuhusu" not in r["answer"]
+
+
+def a20(r, B=None):
+    """A20 no_dangling_back_reference_start (founder verdict 2026-12-16, row q19_01992: 'Mkupuo wa awali ni pensheni hiyo ...' after the sentence that defines the pension was dropped). A reply never starts with a sentence whose subject refers back
+    ('pensheni hiyo', 'Kampuni nyingine ...') without its antecedent sentence: the antecedent comes first. v19_select.anaphoric_start."""
+    if not _v19_scope(r):
+        return []
+    import v19_select as VS
+    rs = _reply_sentences(r)
+    return ["the reply starts with a sentence that refers back to a sentence it does not contain: " + rs[0][:70]] if rs and VS.anaphoric_start(rs[0]) else []
+
+
+def a21(r, B=None):
+    """A21 reply_answers_this_question (founder verdict 2026-12-16, rows q19_04037 and q19_01644; spec AN15/AN16). The reply's sentences must be the sentence(s) of its statement that answer THIS question: a statement sentence that holds clearly more of the
+    question's (idf-weighted) words, or the limb a qualifier names ('kiwango kidogo' -> the 30%-or-less limb), outranks the reply's sentences = a wrong-fact echo. v19_select.better_sentence."""
+    if not _v19_scope(r) or r.get("list_entry") or r.get("_stmt") is None and not _stmt_text(r, B):
+        return []
+    import build_dataset as BD
+    import v19_select as VS
+    df, n = _sel_df(BD)
+    st = _sent_split(_stmt_text(r, B))
+    t = VS.better_sentence(r["question"], _reply_sentences(r), st, df, n)
+    if t is not None:
+        return ["a sentence of the statement answers the question better than the reply's: " + st[t][:70]]
+    g = VS.amount_gap(r["question"], _reply_sentences(r), st)
+    return ["the question asks for an amount, the reply states none and omits the sentence that says it is not stated: " + st[g][:70]] if g is not None else []
+
+
+def a22(r, B=None):
+    """A22 list_entry_lead (founder verdict 2026-12-16, rows q18_07843 and q19_04410, A16 extended from tables to lists; spec AN17): a question that selects ONE entry of a list fact is answered with the heading and THAT entry, the rest omitted
+    (v19_select.LISTS); a question that selects nothing keeps the list."""
+    if r["kind"] != "answer" or not r.get("covers") or r["id"] in _old_valid_ids() or "+" in (r.get("source") or ""):
+        return []
+    import v19_select as VS
+    sid = r.get("source") or ""
+    exp = VS.list_reply(sid, r["question"])
+    if not exp:
+        return []
+    lead, rest = _lead_split(r["answer"])
+    if not rest.strip().startswith(exp):
+        return ["the question selects one entry of the list fact but the reply does not lead with it (expected: %s)" % exp[:80]]
+    if VS.entry_count(sid, rest.strip()[len(exp):]) >= 1:
+        return ["the reply states more list entries after the selected one"]
+    return []
+
+
+CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12), ("A13_mainland_fact_never_served_to_zanzibar", a13), ("A14_valid_never_from_v17_train", a14), ("A15_no_licence_closure_claim", a15), ("A16_list_fact_selected_entry_not_dump", a16), ("A17_reply_claims_grounded_in_shown_facts", a17), ("A18_yes_no_lead_supported_by_reply", a18), ("A19_where_question_gives_the_address", a19), ("A20_no_dangling_back_reference_start", a20), ("A21_reply_answers_this_question", a21), ("A22_list_entry_lead", a22)]
 
 
 def audit(rows, B):
@@ -534,6 +610,10 @@ def plant(B):
         "A18_yes_no_lead_supported_by_reply": ans("Ndiyo. VAT ya ziada kwa kawaida hubebwa mbele kwenye vipindi vinavyofuata (hadi vipindi 6).", ["x"], question="biashara yetu inauza nje na ina VAT ya ziada, tunarudishiwa pesa?", source="ap:vat_refund_when"),
         "A19_where_question_gives_the_address": ans("Ili kujua kama msambazaji ameidhinishwa, angalia orodha kwenye tovuti ya TRA.", ["efd approved supplier verification: check tra.go.tz/page/efd-vfd-suppliers"], question="Nitapata wapi orodha ya wasambazaji wa EFD?"),
         "A12_multipart_keeps_sentences": ans("Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu.", ["Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu."], question="nimesikia kampuni za DSE zinapata punguzo, na hali ikoje kwa kampuni zisizoorodheshwa?", ask_type="rate_amount"),
+        "A20_no_dangling_back_reference_start": ans("Mkupuo wa awali ni pensheni hiyo mara 12.5.", ["x"], source="ap:p1"),
+        "A21_reply_answers_this_question": ans("Kesi ikisikilizwa upande mmoja, aliyeathirika anaweza kuomba ndani ya siku 14.", ["x"], question="nikitaka kupinga tuzo ya CMA kwa mapitio nina muda gani?", source="ap:p2",
+                                              _stmt="Kesi ikisikilizwa upande mmoja, aliyeathirika anaweza kuomba ndani ya siku 14. Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita."),
+        "A22_list_entry_lead": ans("SDL haitozwi kwa: taasisi za Serikali zinazofadhiliwa kikamilifu na Serikali, balozi, mashirika ya hisani, taasisi za dini kwa wafanyakazi wa ibada, mafundisho ya dini au afya ya umma tu.", ["x"], question="kanisa letu lina wafanyakazi, SDL inatozwa?", source="ap:sdl_exemption_categories"),
     }
     good = {
         "A1_answer_numbers_in_facts": ans("Kiwango ni asilimia 3.5.", ["SDL ni asilimia 3.5"]),
@@ -553,6 +633,10 @@ def plant(B):
         "A18_yes_no_lead_supported_by_reply": ans("Marejesho ya pesa hupewa mwenye asilimia 50 au zaidi ya mauzo au pembejeo zake zinazohusu mauzo ya zero-rated, au Kamishna akiridhika kuwa biashara yake mara kwa mara ina VAT ya ziada. VAT ya ziada kwa kawaida hubebwa mbele kwenye vipindi vinavyofuata (hadi vipindi 6).", ["x"], question="biashara yetu inauza nje na ina VAT ya ziada, tunarudishiwa pesa?", source="ap:vat_refund_when"),
         "A19_where_question_gives_the_address": ans("Ili kujua kama msambazaji ameidhinishwa, angalia orodha kwenye tra.go.tz/page/efd-vfd-suppliers.", ["efd approved supplier verification: check tra.go.tz/page/efd-vfd-suppliers"], question="Nitapata wapi orodha ya wasambazaji wa EFD?"),
         "A12_multipart_keeps_sentences": ans("Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu.", ["Kodi ya mapato ya biashara Tanzania ni asilimia 30 kwa makampuni ya kawaida. Kampuni mpya iliyoorodheshwa DSE hulipa asilimia 25 kwa miaka mitatu."], question="nimesikia kampuni za DSE zinapata punguzo, na hali ikoje kwa kampuni zisizoorodheshwa?", ask_type="rate_amount"),
+        "A20_no_dangling_back_reference_start": ans("Pensheni ya mwaka ni 1/580 mara idadi ya michango. Mkupuo wa awali ni pensheni hiyo mara 12.5.", ["x"], source="ap:p1"),
+        "A21_reply_answers_this_question": ans("Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita.", ["x"], question="nikitaka kupinga tuzo ya CMA kwa mapitio nina muda gani?", source="ap:p2",
+                                              _stmt="Kesi ikisikilizwa upande mmoja, aliyeathirika anaweza kuomba ndani ya siku 14. Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita."),
+        "A22_list_entry_lead": ans("SDL haitozwi kwa: taasisi za dini kwa wafanyakazi wa ibada, mafundisho ya dini au afya ya umma tu.", ["x"], question="kanisa letu lina wafanyakazi, SDL inatozwa?", source="ap:sdl_exemption_categories"),
     }
     fn = dict(CHECKS)
     return ({k: bool(fn[k](r, B)) for k, r in bad.items()}, {k: not fn[k](r, B) for k, r in good.items()})

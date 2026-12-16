@@ -903,6 +903,8 @@ _AUTHORED = [re.compile(r"^(?:Ndiyo|Hapana)(?:,\s[^.!?]{3,120})?\.\s*"), re.comp
 import v18_lists as _LISTS  # noqa: E402
 import v18_ground as _GROUND  # noqa: E402
 _AUTHORED += [_GROUND.WHERE_RX]          # the where-sentence "Tazama tra.go.tz/page/..." (checked against the shown facts by check_row and by audit A17)
+import v19_select as _V19S          # founder 2026-12-16 (spec AN17): the curated list-entry sentences of v19_select.LISTS are pinned text too (a no-op for the v17/v18 builds: no row of theirs carries one)
+_AUTHORED += _V19S.authored_patterns()
 _AUTHORED += _LISTS.authored_patterns()          # the derived entry sentences of list / table facts (founder, 2026-12-12): a question that selects one entry is answered with that entry
 _AUTHORED += [re.compile(re.escape(_v)) for _v in SR.SELF_CONTAINED.values()]          # the founder-given self-contained forms of a dependent sentence (statement_rows.SELF_CONTAINED) are pinned text too
 

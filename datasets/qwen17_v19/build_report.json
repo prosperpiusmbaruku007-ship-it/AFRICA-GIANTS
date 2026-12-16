@@ -4,33 +4,92 @@
   "safety": 313,
   "zanzibar_mainland_abstains": 40,
   "safety_topup_authored": 228,
-  "writer": 2771,
-  "extra_positives": 1756,
+  "writer": 2792,
+  "extra_positives": 1768,
   "attractors": 9,
-  "question_pool": 878,
+  "question_pool": 884,
   "writer_stats": {
-   "questions_used_authored": 878
+   "questions_used_authored": 884
   },
   "authored_understand": 99,
-  "abstain_share_train_answers": 0.1692
+  "abstain_share_train_answers": 0.168
  },
  "dropped": {
-  "audit_A10": 106,
-  "audit_A12": 56,
+  "audit_A12": 60,
+  "audit_A4": 29,
+  "audit_A10": 17,
   "sealed_exact": 11,
   "sealed_paraphrase": 61,
   "label_conflict_inside_v19": 1,
   "replay_rows_with_the_retired_levy_text_or_old_market_citation": 0,
   "replay_rows_failing_by_rule": {
-   "A10": 3
+   "A11": 34,
+   "A4": 21,
+   "A20": 34,
+   "A10": 3,
+   "A12": 2
   },
+  "v18_valid_rows_failing_the_v19_selection_rules": 51,
+  "v18_valid_rows_failing_ids": [
+   "q18_01800",
+   "q18_01801",
+   "q18_01802",
+   "q18_01805",
+   "q18_01806",
+   "q18_01828",
+   "q18_01829",
+   "q18_01830",
+   "q18_01831",
+   "q18_01832",
+   "q18_06966",
+   "q18_06967",
+   "q18_06968",
+   "q18_06977",
+   "q18_06978",
+   "q18_06979",
+   "q18_07837",
+   "q18_07838",
+   "q18_07839",
+   "q18_07841",
+   "q18_07842",
+   "q18_07843",
+   "q18_07856",
+   "q18_07857",
+   "q18_07858",
+   "q18_07860",
+   "q18_07861",
+   "q18_07862",
+   "q18_07863",
+   "q18_07864",
+   "q18_07866",
+   "q18_07867",
+   "q18_07868",
+   "q18_07869",
+   "q18_07870",
+   "q18_07871",
+   "q18_07874",
+   "q18_07875",
+   "q18_10495",
+   "q18_10496",
+   "q18_10497",
+   "q18_10498",
+   "q18_10499",
+   "q18_11283",
+   "q18_11284",
+   "q18_11316",
+   "q18_11317",
+   "q18_11318",
+   "q18_11740",
+   "q18_11741",
+   "q18_11742"
+  ],
   "new_valid_rows_matching_a_v18_train_question": 0,
-  "train_row_near_duplicate_of_a_valid_question": 3
+  "train_row_near_duplicate_of_a_valid_question": 9
  },
- "kept_new_rows": 4970,
- "new_train": 3601,
- "new_valid": 1366,
- "replay_rows": 2787,
+ "kept_new_rows": 5059,
+ "new_train": 3627,
+ "new_valid": 1423,
+ "replay_rows": 2782,
  "safety_replay_fill": {
   "emergency": {
    "before": 101,
@@ -58,9 +117,9 @@
   }
  },
  "safety_replay_fill_rows": 0,
- "old_valid_kept": 3683,
- "train_total": 6388,
- "valid_total": 5049,
+ "old_valid_kept": 3632,
+ "train_total": 6409,
+ "valid_total": 5055,
  "by_class_rows": {
   "emergency": {
    "train": 90,
@@ -87,8 +146,8 @@
    "valid": 20
   },
   "writer": {
-   "train": 3101,
-   "valid": 1245
+   "train": 3133,
+   "valid": 1302
   },
   "understand_fill": {
    "train": 33,
@@ -133,8 +192,8 @@
    "valid": 20
   },
   "writer": {
-   "train": 740,
-   "valid": 255
+   "train": 741,
+   "valid": 262
   },
   "understand_fill": {
    "train": 33,
@@ -173,15 +232,15 @@
   "business_licence_levies_writer_rows": {
    "before": 31,
    "after": 31,
-   "allowed_by_the_5_percent_cap": 227
+   "allowed_by_the_5_percent_cap": 231
   },
   "vat_valid_writer_rows": {
-   "before": 59,
-   "after": 59,
-   "allowed_by_the_20_percent_cap": 296
+   "before": 74,
+   "after": 74,
+   "allowed_by_the_20_percent_cap": 307
   }
  },
- "replay_understand_floor_extra_rows": 287,
+ "replay_understand_floor_extra_rows": 282,
  "replay_understand_floor_shortfalls": {
   "AB01": 3,
   "AN11": 10,
@@ -209,11 +268,11 @@
   "SF12": 209,
   "SF13": 70,
   "SF11": 28,
-  "H08": 450,
-  "AN12": 2429,
-  "AN13": 525,
+  "H08": 454,
+  "AN12": 2481,
+  "AN13": 540,
   "H09": 143,
-  "AN01": 839,
+  "AN01": 857,
   "CV13": 43,
   "CV02": 4,
   "CV08": 2,
@@ -230,28 +289,29 @@
   "within_1e-5_of_threshold": 0
  },
  "post_fix_new_rows": {
+  "sel_fix_c": 374,
+  "sel_fix_d": 144,
+  "sel_fix_a": 8,
   "where_address_added": 7,
   "rows_changed": 7
  },
  "dropped_by_reason_and_fact": {
-  "audit_A10|company_minimum_directors_and_members": 38,
-  "audit_A10|vat_return_due_and_payment": 18,
   "audit_A12|retrenchment_no_agreement_route": 15,
   "sealed_exact|understand_fill": 11,
   "audit_A12|cma_ex_parte_and_revision_time_limits": 10,
-  "audit_A10|nssf_pension_formula_since_2022": 10,
+  "audit_A4|tax_late_payment_offence": 9,
   "audit_A10|tax_refund_timing_interest": 9,
   "audit_A12|tra_file_return_where": 8,
   "audit_A12|vat_late_payment_consequence": 8,
-  "audit_A10|tra_portal_login": 5,
-  "audit_A10|wcf_pay_contributions_channel": 5,
+  "audit_A4|vat_amend_return": 8,
+  "audit_A4|wcf_report_accident_channel": 5,
   "audit_A12|tax_late_payment_interest": 5,
-  "audit_A10|tax_late_payment_interest": 5,
-  "audit_A10|tax_late_filing_penalty": 5,
   "audit_A12|wcf_temporary_disablement_pay": 5,
-  "audit_A10|wcf_employer_pays_first_month": 5,
   "audit_A12|trademark_stages_after_filing": 5,
+  "audit_A4|wcf_temporary_disablement_duration": 5,
+  "audit_A12|tra_portal_login": 4,
   "audit_A10|cma_after_failed_mediation": 4,
-  "audit_A10|wcf_temporary_disablement_duration": 2
+  "audit_A10|vat_return_due_and_payment": 4,
+  "audit_A4|wcf_employer_pays_first_month": 2
  }
 }
