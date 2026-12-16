@@ -462,7 +462,7 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
     assert report["content_build_error"] is None, report
     # 2026-12-06 (R48): the pending package now ADDS a row (zanzibar_individual_income_tax_same_bands, 224 -> 225), so the check reports the COUNT difference instead of per-row detail.
     for _d in ("kaggle/rag_facts_text.json", "chike-inference/rag_facts_text.json"):
-        assert report["diverging"][_d]["reason"] == "row count differs" and report["diverging"][_d]["built_rows"] == 254 and report["diverging"][_d]["served_rows"] == 224, (_d, report["diverging"][_d])   # 2026-12-07: 225 -> 233 built (the scope facts)
+        assert report["diverging"][_d]["reason"] == "row count differs" and report["diverging"][_d]["built_rows"] == 373 and report["diverging"][_d]["served_rows"] == 224, (_d, report["diverging"][_d])   # 2026-12-07: 225 -> 233 built (the scope facts); 2026-12-16: 254 -> 373 (the 119 approved v19 rows, appended, pending the CPU regen)
     for _d in ("kaggle", "chike-inference"):
         with open(os.path.join(REPO, _d, "rag_facts_text.json"), encoding="utf-8") as _fh:
             _srv = json.load(_fh)
@@ -502,7 +502,7 @@ def _real_texts():
     spec.loader.exec_module(mod)
     texts, err = mod.built_fact_texts(REPO)
     assert err is None, f"the builder itself failed, so these arms cannot run: {err}"
-    assert texts and len(texts) == 254, f"unexpected builder output: {texts and len(texts)}"   # 225 -> 233 (2026-12-07: EIGHT scope-fact rows in the pending package, R48)   # 224 -> 225 (2026-12-06: zanzibar_individual_income_tax_same_bands, a NEW row in the pending package, R48)   # 220 -> 224 (2026-11-24b: medicines, PAYE base, SDL deemed month, WCF base; PENDING the Kaggle regen)
+    assert texts and len(texts) == 373, f"unexpected builder output: {texts and len(texts)}"   # 254 -> 373 (2026-12-16: the 119 founder-approved v19 rows of batches 1-6, appended; PENDING the CPU regen, R48)   # 225 -> 233 (2026-12-07: EIGHT scope-fact rows in the pending package, R48)   # 224 -> 225 (2026-12-06: zanzibar_individual_income_tax_same_bands, a NEW row in the pending package, R48)   # 220 -> 224 (2026-11-24b: medicines, PAYE base, SDL deemed month, WCF base; PENDING the Kaggle regen)
     return texts
 
 
