@@ -133,7 +133,7 @@ def safety_fill(B, AD, BV, ok_train, train_rows, valid_rows, floor):
         rep[cls] = {"before": have[cls], "need": max(0, need)}
         if need <= 0:
             continue
-        cand = [r for r in ok_train if safety_class(r) == cls and r["id"] not in in_train and not [1 for _n, fn in AD.CHECKS if fn(r, B)]]
+        cand = [r for r in ok_train if safety_class(r) == cls and r["id"] not in in_train and not [1 for _n, fn in AD.ALL_CHECKS if fn(r, B)]]
         leak = BV.near_dupes(cand, valid_rows, 0.7)
         cand = [r for r in cand if r["id"] not in leak]
         by = collections.defaultdict(list)
@@ -288,7 +288,7 @@ def main(argv=None):
             if fl:
                 why = fl[0].split(":")[0]
         if why is None:
-            bad = [name for name, fn in AD.CHECKS if fn(r, B)]
+            bad = [name for name, fn in AD.ALL_CHECKS if fn(r, B)]
             if bad:
                 why = "audit_" + bad[0].split("_")[0]
         if why:
@@ -318,7 +318,7 @@ def main(argv=None):
     replay_fail = collections.Counter()
     ok_train = []
     for r in old_train:
-        bad = [name for name, fn in AD.CHECKS if r["kind"] == "answer" and fn(r, B)]          # EVERY check, not a list of them: a replay row that fails any audit rule would fail the final audit (a list let q18_10163 fail A4 on a build where it happened to be sampled)
+        bad = [name for name, fn in AD.ALL_CHECKS if r["kind"] == "answer" and fn(r, B)]          # EVERY check, not a list of them: a replay row that fails any audit rule would fail the final audit (a list let q18_10163 fail A4 on a build where it happened to be sampled)
         if bad:
             replay_fail[bad[0].split("_")[0]] += 1
         else:
@@ -332,7 +332,7 @@ def main(argv=None):
     new_valid = [r for r in kept if r["split"] == "valid"]
     # the v18-built part of the valid file (q18_*, not the frozen v17 yardstick) is judged by the v19 selection rules too (founder 2026-12-16, row q18_07843): a failing row is DROPPED, never edited
     v19_names = {"A20", "A21", "A22"}
-    bad_old_valid = [r for r in old_valid if r["kind"] == "answer" and r.get("covers") and [1 for name, fn in AD.CHECKS if name.split("_")[0] in v19_names and fn(r, B)]]
+    bad_old_valid = [r for r in old_valid if r["kind"] == "answer" and r.get("covers") and [1 for name, fn in AD.ALL_CHECKS if name.split("_")[0] in v19_names and fn(r, B)]]
     dropped["v18_valid_rows_failing_the_v19_selection_rules"] = len(bad_old_valid)
     dropped["v18_valid_rows_failing_ids"] = [r["id"] for r in bad_old_valid]
     old_valid = [r for r in old_valid if r["id"] not in {x["id"] for x in bad_old_valid}]

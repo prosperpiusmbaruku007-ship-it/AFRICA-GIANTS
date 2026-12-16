@@ -34,7 +34,7 @@ def _setup():
 def audit():
     AD, _FS = _setup()
     import build_dataset as B                                                       # noqa: N813
-    rep = AD.run(OUTDIR, B)
+    rep = AD.run(OUTDIR, B, checks=AD.ALL_CHECKS)
     return rep
 
 

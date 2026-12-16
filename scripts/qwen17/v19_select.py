@@ -12,7 +12,8 @@ import re
 
 # ---------------------------------------------------------------------------------------------- (a) a back-reference at the START of a reply
 _ANAPH = re.compile(r"\b(?:hiyo|hizo|huo|hayo|hilo|huyo|hao)\b", re.I)          # the 'that' demonstratives only: a possessive ("wake") points at the sentence's own subject, a 'this' ("hii") at what follows
-_DEP_FIRST = re.compile(r"^\W*\w+\s+(?:nyingine|wengine|mwingine|vingine|zingine|jingine|nyingineyo)\b|^\W*(?:pia|vilevile|hata|wala|lakini|hivyo|basi|kisha)\b", re.I)
+# "X nyingine <verb>" ("Kampuni nyingine ikibaki ...") refers back; "X nyingine za/ya/wa ..." ("Ada nyingine za BRELA: ...") is a genitive HEADING of a list and stands alone (the founder-approved relabel row q17_15230 opens so)
+_DEP_FIRST = re.compile(r"^\W*\w+\s+(?:nyingine|wengine|mwingine|vingine|zingine|jingine|nyingineyo)\b(?!\s+(?:za|ya|wa|la|vya|cha|pa|kwa|zote)\b)|^\W*(?:pia|vilevile|hata|wala|lakini|hivyo|basi|kisha)\b", re.I)
 
 
 def _stem5(w):

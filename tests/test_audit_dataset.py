@@ -13,7 +13,7 @@ def test_every_check_fires_on_a_planted_violation_and_stays_quiet_on_a_clean_row
     fired, quiet = AD.plant(B)
     assert all(fired.values()), fired
     assert all(quiet.values()), quiet
-    assert set(fired) == {n for n, _ in AD.CHECKS if n != "A4_statement_rows_pinned"}
+    assert set(fired) == {n for n, _ in AD.ALL_CHECKS if n != "A4_statement_rows_pinned"}
 
 
 def test_banned_patterns_each_fire():

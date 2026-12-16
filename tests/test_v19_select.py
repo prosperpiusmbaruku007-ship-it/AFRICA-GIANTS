@@ -126,3 +126,8 @@ def test_no_registry_pattern_holds_a_control_character_or_a_doubled_backslash():
         assert not ctl.search(rx), repr(rx)
         assert (chr(92) * 2) not in rx, repr(rx)
     assert VS.list_selection("ap:depreciation_classes_rates", "gari la biashara linashuka thamani vipi?") is not None        # the \b alternatives work
+
+
+def test_a_genitive_heading_opener_stands_alone_but_a_subject_opener_does_not():
+    assert not VS.anaphoric_start("Ada nyingine za BRELA: kupokea nyaraka TZS 22,000; kutafuta jalada TZS 5,000.")          # the approved relabel row q17_15230
+    assert VS.anaphoric_start("Kampuni nyingine ikibaki na wanachama chini ya wawili anajibika.")

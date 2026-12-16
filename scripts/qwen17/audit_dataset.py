@@ -541,12 +541,14 @@ def a22(r, B=None):
     return []
 
 
-CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12), ("A13_mainland_fact_never_served_to_zanzibar", a13), ("A14_valid_never_from_v17_train", a14), ("A15_no_licence_closure_claim", a15), ("A16_list_fact_selected_entry_not_dump", a16), ("A17_reply_claims_grounded_in_shown_facts", a17), ("A18_yes_no_lead_supported_by_reply", a18), ("A19_where_question_gives_the_address", a19), ("A20_no_dangling_back_reference_start", a20), ("A21_reply_answers_this_question", a21), ("A22_list_entry_lead", a22)]
+CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12), ("A13_mainland_fact_never_served_to_zanzibar", a13), ("A14_valid_never_from_v17_train", a14), ("A15_no_licence_closure_claim", a15), ("A16_list_fact_selected_entry_not_dump", a16), ("A17_reply_claims_grounded_in_shown_facts", a17), ("A18_yes_no_lead_supported_by_reply", a18), ("A19_where_question_gives_the_address", a19)]
+# A1-A19 above are FROZEN: approved records re-derive from `CHECKS` (relabel_old_conflicts.py, topup_stop_conflicts.py, the v17 / v18 audits), so a new rule must never be added to it. The v19 rules live in ALL_CHECKS, used by the v19 build and the v19 audit.
+ALL_CHECKS = CHECKS + [("A20_no_dangling_back_reference_start", a20), ("A21_reply_answers_this_question", a21), ("A22_list_entry_lead", a22)]
 
 
-def audit(rows, B):
+def audit(rows, B, checks=None):
     rep = {"rows": len(rows), "checks": {}, "failures": 0, "capture_dates": []}
-    for name, fn in CHECKS:
+    for name, fn in (checks or CHECKS):
         bad = []
         for r in rows:
             for why in fn(r, B):
@@ -575,11 +577,11 @@ def load_rows(outdir=None):
     return rows
 
 
-def run(outdir=None, B=None, write=True):
+def run(outdir=None, B=None, write=True, checks=None):
     if B is None:
         import build_dataset as B                                    # noqa: N813
     rows = load_rows(outdir)
-    rep = audit(rows, B)
+    rep = audit(rows, B, checks)
     rep["dataset_sha256"] = dataset_sha256(outdir)
     rep["capture_date_rows"] = len(rep["capture_dates"])
     if write:
@@ -638,7 +640,7 @@ def plant(B):
                                               _stmt="Kesi ikisikilizwa upande mmoja, aliyeathirika anaweza kuomba ndani ya siku 14. Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita."),
         "A22_list_entry_lead": ans("SDL haitozwi kwa: taasisi za dini kwa wafanyakazi wa ibada, mafundisho ya dini au afya ya umma tu.", ["x"], question="kanisa letu lina wafanyakazi, SDL inatozwa?", source="ap:sdl_exemption_categories"),
     }
-    fn = dict(CHECKS)
+    fn = dict(ALL_CHECKS)
     return ({k: bool(fn[k](r, B)) for k, r in bad.items()}, {k: not fn[k](r, B) for k, r in good.items()})
 
 
