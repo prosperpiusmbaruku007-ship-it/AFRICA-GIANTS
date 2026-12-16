@@ -5298,8 +5298,8 @@
     "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: Cites the amending Act (R2)."
   },
   "deduction_interest_when_allowed": {
-    "fact": "Riba ya mkopo inakatwa kama gharama ya biashara ikiwa mkopo ulitumika, au ulinunua mali iliyotumika, kwa ajili ya kuzalisha mapato ya biashara hiyo tu. Mkopo uliochukuliwa kwa sababu nyingine kwa biashara hiyo hukatwa ikiwa ulichukuliwa kwa lengo hilo hilo tu.",
-    "correct_value": "Riba ya mkopo inakatwa kama gharama ya biashara ikiwa mkopo ulitumika, au ulinunua mali iliyotumika, kwa ajili ya kuzalisha mapato ya biashara hiyo tu. Mkopo uliochukuliwa kwa sababu nyingine kwa biashara hiyo hukatwa ikiwa ulichukuliwa kwa lengo hilo hilo tu.",
+    "fact": "Riba ya mkopo inakatwa kama gharama ya biashara ikiwa fedha za mkopo zilitumika kuzalisha mapato ya biashara hiyo tu, au kununua mali inayotumika kwa ajili hiyo tu. Kwa deni lisilotokana na kukopa fedha (mfano kununua bidhaa kwa mkopo), riba inakatwa ikiwa deni hilo lilichukuliwa kwa ajili ya kuzalisha mapato ya biashara hiyo tu.",
+    "correct_value": "Riba ya mkopo inakatwa kama gharama ya biashara ikiwa fedha za mkopo zilitumika kuzalisha mapato ya biashara hiyo tu, au kununua mali inayotumika kwa ajili hiyo tu. Kwa deni lisilotokana na kukopa fedha (mfano kununua bidhaa kwa mkopo), riba inakatwa ikiwa deni hilo lilichukuliwa kwa ajili ya kuzalisha mapato ya biashara hiyo tu.",
     "primary_source": "ITA R.E.2023 s.12(1) (A); FA2025 s.48 amends s.12(5) only (the 7:3 limit's \"equity\", not stated)",
     "verified_by": "Primary text and dated authority captures read by Claude Code on 2026-12-15/16 (editions asserted in data/source_documents/MANIFEST.json; Finance Acts read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-16 (docs/answer_statements/v19_batch_05_deductions_exemptions_paye_benefits_2026_12_16.md, row 4).",
     "status": "CONFIRMED",
@@ -5307,7 +5307,7 @@
     "effective_date": "in force",
     "verified_as_at": "2026-12-16",
     "coverage_batch": "v19_batch_5",
-    "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: The debt-to-equity limit for exempt-controlled entities is a separate topic, not stated."
+    "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: The debt-to-equity limit for exempt-controlled entities is a separate topic, not stated. WORDING RE-APPROVED by the founder 2026-12-17 (v19 sample row q19_02182: the second sentence of the 2026-12-16 text was garbled); the meaning is unchanged, ITA R.E.2023 s.12(1)(a)/(b); prior text sha256 84a3a3814599480be7b345dddf5ef49ed6f9a876c68fc20b8606f7e7480d6661."
   },
   "deduction_repairs_vs_improvements": {
     "fact": "Gharama za kukarabati au kutunza mali ya biashara inayoshuka thamani (depreciable asset) zinakatwa katika mwaka zilipotumika. Gharama ya kuboresha mali haikatwi mara moja; inaweza kuongezwa kwenye gharama ya mali na kukatwa kupitia kushuka thamani.",

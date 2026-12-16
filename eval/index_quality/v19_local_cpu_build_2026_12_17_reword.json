@@ -1,0 +1,13 @@
+{
+ "_what": "Local CPU build of the 373-row R15 index AFTER the founder's 2026-12-17 re-approval of the wording of deduction_interest_when_allowed (v19 batch 5 #4; sample row q19_02182). Method = the Kaggle script's own: precompute.build_fact_texts() + embed_passages() + intfloat/multilingual-e5-base on CPU + L2 normalise + np.save (float32, 373 x 768).",
+ "rows": 373,
+ "embeddings_sha256_local_cpu": "2b18aad1869bdb66572af530d8581db4749955772f30656d0e488eae30cbbe8d",
+ "texts_sha256_json_indent2": "70fcbc75c1ec928e9d446922233b48994d2a50f71de8a7eed8385b7cb7162067",
+ "texts_sha256_format": "sha256 of json.dumps(texts, ensure_ascii=False, indent=2) = the bytes regenerate_rag_e5.py writes to rag_facts_text.json",
+ "row_changed": {"row": 341, "key": "deduction_interest_when_allowed", "rows_whose_embedding_changed": 1},
+ "statement_text_sha256_new": "dd73273e34400ea49f41da952e554759505e6f6fa96fc055c77bd5f25026a6e1",
+ "statement_text_sha256_old": "84a3a3814599480be7b345dddf5ef49ed6f9a876c68fc20b8606f7e7480d6661",
+ "supersedes": "eval/index_quality/v19_local_cpu_build_2026_12_16.json (embeddings a4c8fefaf02bd9b22bf895584e7656661fa4f3b9f2de5ed74588c0aa1b763295)",
+ "method_check": "Re-running this exact method on the 2026-12-16 text (the edits stashed) reproduced the old embeddings sha a4c8fefaf02bd9b22bf895584e7656661fa4f3b9f2de5ed74588c0aa1b763295 byte for byte, so the local CPU build is deterministic and this record is comparable. The 2026-12-16 record's texts_sha256 (19d74ab772e2...) did NOT reproduce under the script's own file format (that format gives 70e45f81d98c... for the old text, the value the rank check also recorded): the embeddings sha is the comparison value; the Kaggle texts are compared row by row.",
+ "rank_check": "eval/index_quality/v19_rank_check_2026_12_17_reword.json: identical to 2026-12-16 on every summary figure (new-row probes in the top 3: 125 of 126, rank 1: 108; lead rank 1 after/final: 68 of 70; fell 1; LOO alias reverts: none; the row's own probe at rank 1). wcf_temporary_disablement_duration stays at rank 16."
+}

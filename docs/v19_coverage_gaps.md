@@ -1,6 +1,6 @@
 # v18 coverage gaps (measured against `docs/decisions/2026-12-12_v18_coverage_floors.md`)
 
-Data: `datasets/qwen17_v19` (audit report sha256 `be0aa1ba6a16e05b75b01c8815a2480787a9a75679e0a9f9721cf28e1d0d38a8`), 11457 rows. Harness: `eval/controls/measure_v19_coverage_floors_2026_12_16.py` (read-only). Floors and definitions are the pre-registered ones; nothing was tuned. Nothing was authored or rebuilt.
+Data: `datasets/qwen17_v19` (audit report sha256 `41f3c675ca4980db24b2c5917a73acf21da442a746291450f98a5d698b70d4bd`), 11457 rows. Harness: `eval/controls/measure_v19_coverage_floors_2026_12_16.py` (read-only). Floors and definitions are the pre-registered ones; nothing was tuned. Nothing was authored or rebuilt.
 
 **140 gaps** across floors a-f (a 8, b 102, c 30). 230 servable locked facts measured; 2 facts are UNDER-SOURCED for valid (fewer than 6 situations in total, so the valid floor does not apply).
 

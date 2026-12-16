@@ -1128,7 +1128,7 @@
   "deduction_interest_when_allowed": {
    "batch": "5",
    "num": 4,
-   "text": "Riba ya mkopo inakatwa kama gharama ya biashara ikiwa mkopo ulitumika, au ulinunua mali iliyotumika, kwa ajili ya kuzalisha mapato ya biashara hiyo tu. Mkopo uliochukuliwa kwa sababu nyingine kwa biashara hiyo hukatwa ikiwa ulichukuliwa kwa lengo hilo hilo tu.",
+   "text": "Riba ya mkopo inakatwa kama gharama ya biashara ikiwa fedha za mkopo zilitumika kuzalisha mapato ya biashara hiyo tu, au kununua mali inayotumika kwa ajili hiyo tu. Kwa deni lisilotokana na kukopa fedha (mfano kununua bidhaa kwa mkopo), riba inakatwa ikiwa deni hilo lilichukuliwa kwa ajili ya kuzalisha mapato ya biashara hiyo tu.",
    "aliases": [
     "riba ya mkopo wa benki inakatwa",
     "mkopo wa biashara riba kama gharama",

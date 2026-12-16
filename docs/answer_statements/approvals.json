@@ -2150,10 +2150,10 @@
   },
   "deduction_interest_when_allowed": {
    "by": "founder",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "number": 4,
-   "text_sha256": "84a3a3814599480be7b345dddf5ef49ed6f9a876c68fc20b8606f7e7480d6661",
-   "source": "v19 statement batch 5 #4, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+   "text_sha256": "dd73273e34400ea49f41da952e554759505e6f6fa96fc055c77bd5f25026a6e1",
+   "source": "v19 statement batch 5 #4, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16) RE-APPROVED 2026-12-17 by the founder (v19 sample row q19_02182, second sentence garbled; wording given by the founder, meaning unchanged, ITA s.12(1)(a)/(b)); supersedes text sha256 84a3a3814599480be7b345dddf5ef49ed6f9a876c68fc20b8606f7e7480d6661."
   },
   "deduction_repairs_vs_improvements": {
    "by": "founder",
