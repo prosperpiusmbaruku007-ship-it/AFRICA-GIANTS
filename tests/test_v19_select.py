@@ -116,3 +116,13 @@ def test_the_audit_rules_fire_on_planted_rows_and_stay_quiet_on_clean_twins():
     fired, quiet = AD.plant(B)
     for k in ("A20_no_dangling_back_reference_start", "A21_reply_answers_this_question", "A22_list_entry_lead"):
         assert fired[k] and quiet[k], k
+
+
+def test_no_registry_pattern_holds_a_control_character_or_a_doubled_backslash():
+    """R39: a `\b` written through a generating script became a literal backspace in three patterns (found by the repo-wide source scan); the COMPILED pattern is the only place the truth shows."""
+    ctl = re.compile("[\x00-\x08\x0b-\x1f]")
+    pats = [rx for spec in VS.LISTS.values() for _c, rx in spec["entries"]] + [p.pattern for pair in VS.QUAL_SYN for p in pair] + [VS._ANAPH.pattern, VS._DEP_FIRST.pattern, VS._AMOUNT_ASK.pattern, VS._NOT_STATED.pattern, VS._LIST_ASK.pattern]
+    for rx in pats:
+        assert not ctl.search(rx), repr(rx)
+        assert (chr(92) * 2) not in rx, repr(rx)
+    assert VS.list_selection("ap:depreciation_classes_rates", "gari la biashara linashuka thamani vipi?") is not None        # the \b alternatives work

@@ -175,8 +175,8 @@ LISTS = {
         ("kutoa taarifa ambayo ana haki au wajibu wa kuitoa", r"kutoa\s+taarifa|whistle")]},
     "ap:depreciation_classes_rates": {"head": "Mali ya biashara huwekwa kwenye makundi na kushuka thamani kwa viwango vya kila mwaka:", "tail": "Makundi 1 hadi 3 hutumia njia ya salio linalopungua.", "entries": [
         ("kundi la 2 (mabasi ya abiria 30 au zaidi, malori mazito, treni, meli, ndege, mitambo ya kilimo na viwandani) asilimia 25", r"treni|meli|ndege|lori\s+zito|malori\s+mazito|trekta|mitambo\s+ya\s+(?:kilimo|viwandani)|mashine\s+ya\s+kiwanda"),
-        ("kundi la 3 (samani na vifaa vya ofisi, mali nyingine isiyo kwenye kundi jingine) asilimia 12.5", r"samani|meza|kiti|vifaa\s+vya\s+ofisi|kabati"),
-        ("kundi la 1 (kompyuta, magari na mabasi madogo ya chini ya abiria 30, malori ya chini ya tani 7, mitambo ya ujenzi) asilimia 37.5", r"kompyuta|gari|magari|mabasi\s+madogo|mitambo\s+ya\s+ujenzi|lori")]},
+        ("kundi la 3 (samani na vifaa vya ofisi, mali nyingine isiyo kwenye kundi jingine) asilimia 12.5", r"samani|\bmeza\b|\bkiti\b|vifaa\s+vya\s+ofisi|kabati"),
+        ("kundi la 1 (kompyuta, magari na mabasi madogo ya chini ya abiria 30, malori ya chini ya tani 7, mitambo ya ujenzi) asilimia 37.5", r"kompyuta|\bgari\b|magari|mabasi\s+madogo|mitambo\s+ya\s+ujenzi|lori")]},
     "ap:depreciation_buildings_intangibles": {"head": "", "tail": "Makundi haya hutumia njia ya mstari ulionyooka.", "entries": [
         ("Mali zisizoonekana (kundi la 7) hushuka thamani kwa 1 gawanya maisha yake ya matumizi.", r"programu|software|hataza|patent|leseni|nembo|hakimiliki|zisizoonekana|intangible|\bapp\b"),
         ("Majengo ya kudumu ya kilimo, ufugaji au uvuvi (kundi la 5) hushuka thamani kwa asilimia 20 kwa mwaka.", r"banda|ufugaji|kuku|ng.ombe|mifugo|uvuvi|zizi|kilimo|shamba|samaki"),
