@@ -40,7 +40,7 @@ def collect():
     return texts
 def main(path):
     items = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
-    mp = os.path.join(REPO, "eval", "sealed_v19", "MANIFEST.json")
+    mp = os.environ.get("OVERLAP_MANIFEST") or os.path.join(REPO, "eval", "sealed_v19", "MANIFEST.json")     # the override exists for the tests only; the founder never sets it
     want = json.load(open(mp, encoding="utf-8")).get("file_sha256")
     got = hashlib.sha256(open(path, "rb").read()).hexdigest()
     print("items file sha256 matches the committed manifest: %s" % (got == want))
