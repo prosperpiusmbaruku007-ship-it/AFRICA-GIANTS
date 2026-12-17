@@ -1814,10 +1814,10 @@
   },
   "vat_return_due_and_payment": {
    "by": "founder",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "number": 5,
-   "text_sha256": "e7cff99a06b8089415dec57089cf6b39af0e6e63661b3c25620cfb9dfc1e334f",
-   "source": "v19 statement batch 2b #5, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+   "text_sha256": "b59f074d25e6abe69e32a2c88964e880ff2a78f9f1ce2235162308db272e6349",
+   "source": "v19 statement batch 2b #5, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16) FACT CORRECTION 2026-12-17 by the founder: s.70(7) (weekend / holiday next working day) deleted by Finance Act 2025 s.131(b); new text says the working day BEFORE the 20th; supersedes text sha256 e7cff99a06b8089415dec57089cf6b39af0e6e63661b3c25620cfb9dfc1e334f."
   },
   "vat_amend_return": {
    "by": "founder",
@@ -1870,10 +1870,10 @@
   },
   "fixed_term_contract_breach_compensation": {
    "by": "founder",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "number": 6,
-   "text_sha256": "5abbdbfd58e2f632b971f658abff72cd89f645d10cfbafa899927ab95d58f69e",
-   "source": "v19 statement batch 3 #6, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+   "text_sha256": "00bb574cacd637766450319946ee73ff8203329594f17a2d8bd996dd27b4f036",
+   "source": "v19 statement batch 3 #6, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16) RE-APPROVED 2026-12-17 by the founder (v19 sample, advisor read of all 119 statements); supersedes text sha256 5abbdbfd58e2f632b971f658abff72cd89f645d10cfbafa899927ab95d58f69e."
   },
   "termination_payments_due_on_exit": {
    "by": "founder",
@@ -2059,10 +2059,10 @@
   },
   "wcf_earnings_basis": {
    "by": "founder",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "number": 13,
-   "text_sha256": "4cde241262aca0e0023db6b9f051e6eb265cbb4b64e6fb7955770a981f4773f1",
-   "source": "v19 statement batch 4 #13, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
+   "text_sha256": "4ba40a6d28951f4d01b75a9895baf3445845b5b286219cf3a399ddfdc2b8cf5c",
+   "source": "v19 statement batch 4 #13, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16) RE-APPROVED 2026-12-17 by the founder (v19 sample, advisor read of all 119 statements); supersedes text sha256 4cde241262aca0e0023db6b9f051e6eb265cbb4b64e6fb7955770a981f4773f1."
   },
   "nssf_benefit_types": {
    "by": "founder",

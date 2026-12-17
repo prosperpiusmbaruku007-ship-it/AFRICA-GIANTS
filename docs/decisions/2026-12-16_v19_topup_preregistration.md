@@ -3,7 +3,7 @@
 Nothing here runs. The training gate is REFUSED until the founder's verdicts on the new random 30 are recorded (R50); the notebook is regenerated only after `python scripts/qwen17/v19_finish.py gate` is exit 0 on this exact dataset sha.
 
 ## Dataset
-`datasets/qwen17_v19`, sha256 `41f3c675ca4980db24b2c5917a73acf21da442a746291450f98a5d698b70d4bd` (**amended 2026-12-17 after the founder's third sample verdict and the re-approved wording of `deduction_interest_when_allowed`; the earlier shas 951fb675c326 and be0aa1ba6a16 are superseded**): train 6,409 / valid 5,048 = 11,457 rows; audit A1-A23 0 failures; abstain share of train answers 16.8%. The train file is the same size as before (6,409 rows, about 401 steps), so the run design and the hours estimate below are unchanged. A rebuild voids this record and the gate.
+`datasets/qwen17_v19`, sha256 `df6c3a38e65c5389039d1af8659350ef9a72f07905fc106b98259d7b4ea75da8` (**amended 2026-12-17 (step 5g) after the founder's re-approval of three statements (`wcf_earnings_basis`, `fixed_term_contract_breach_compensation`, `vat_return_due_and_payment`); the earlier shas 951fb675c326, be0aa1ba6a16 and 41f3c675ca49 are superseded**): train 6,413 / valid 5,039 = 11,452 rows; audit A1-A23 0 failures; abstain share of train answers 16.8%. The train file is the same size to within 4 rows (6,413 rows, about 401 steps), so the run design and the hours estimate below are unchanged. A rebuild voids this record and the gate.
 
 ## The run (founder's decision, applied as written)
 - **Start:** `prospAprospA007/africa-giants-adapter-v17`, subfolder `adapter_v18`, revision `53a13b42458f7a7b4ecdca7faef0d64d1831a237` (the v18 final candidate; record `2026-12-14_v18_candidate.json`). Byte-checked against the candidate file before use.

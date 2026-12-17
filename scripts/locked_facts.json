@@ -4722,16 +4722,16 @@
     "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: The VAT Regulations in the cache carry no penalty text; GN 225/2015 is a scan checked only by its OCR text (OPEN 2)."
   },
   "vat_return_due_and_payment": {
-    "fact": "Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, ritani inawasilishwa siku ya kazi inayofuata. VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa.",
-    "correct_value": "Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, ritani inawasilishwa siku ya kazi inayofuata. VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa.",
-    "primary_source": "VAT Act Cap.148 R.E.2023 \"Value added tax returns\" (s.70(1), (7)) and \"Calculation and payment of net amount\" (s.71(3)(a)) (A)",
+    "fact": "Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, wasilisha siku ya kazi kabla yake. VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa.",
+    "correct_value": "Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, wasilisha siku ya kazi kabla yake. VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa.",
+    "primary_source": "VAT Act Cap.148 R.E.2023 \"Value added tax returns\" (s.70(1)); the weekend / holiday rule of s.70(7) in the R.E.2023 print is DELETED by Finance Act 2025 (No. 11) s.131(b), in operation 1 July 2025 and \"Calculation and payment of net amount\" (s.71(3)(a)) (A)",
     "verified_by": "Primary text and dated authority captures read by Claude Code on 2026-12-15/16 (editions asserted in data/source_documents/MANIFEST.json; Finance Acts read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-16 (docs/answer_statements/v19_batch_02b_penalties_open_items_2026_12_15.md, row 5).",
     "status": "CONFIRMED",
     "jurisdiction": "mainland",
     "effective_date": "in force",
     "verified_as_at": "2026-12-16",
     "coverage_batch": "v19_batch_2b",
-    "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: Restates the 20th already in the index and adds the nil-return duty, the weekend rule and the payment time."
+    "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: Restates the 20th already in the index and adds the nil-return duty, the weekend rule and the payment time. FACT CORRECTED by the founder 2026-12-17: the weekend / holiday next-working-day rule was VAT Act s.70(7) (R.E.2023 print); the Finance Act 2025 (No. 11) s.131(b) DELETES s.70(7) (read directly by Claude Code, edition asserted), so the statement now says to file the working day BEFORE the 20th; TRA's older pages (data/raw/extracted/tra) still state the next-working-day rule and are superseded on this point; prior text sha256 e7cff99a06b8089415dec57089cf6b39af0e6e63661b3c25620cfb9dfc1e334f."
   },
   "vat_amend_return": {
     "fact": "Ukikosea ritani ya VAT, unaomba kwa Kamishna Mkuu kuirekebisha ndani ya miaka mitatu baada ya kipindi cha kodi cha ritani hiyo. Kamishna Mkuu anaamua ndani ya siku 90 tangu apokee ombi, kwa maandishi na kwa sababu. Ukiomba kabla hujapokea notisi ya ukaguzi, unalipa kodi ambayo haijalipwa pamoja na riba ya kuchelewa kulipa.",
@@ -4818,8 +4818,8 @@
     "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: "
   },
   "fixed_term_contract_breach_compensation": {
-    "fact": "Mwajiri akivunja mkataba wa muda maalum kwa kosa kubwa, msuluhishi au Mahakama ya Kazi inaweza kuamuru akulipe fidia sawa na mshahara wa muda uliobaki wa mkataba.",
-    "correct_value": "Mwajiri akivunja mkataba wa muda maalum kwa kosa kubwa, msuluhishi au Mahakama ya Kazi inaweza kuamuru akulipe fidia sawa na mshahara wa muda uliobaki wa mkataba.",
+    "fact": "Mwajiri akikiuka kwa kiasi kikubwa masharti ya mkataba wa muda maalum, msuluhishi au Mahakama ya Kazi inaweza kuamuru akulipe fidia sawa na mshahara wa muda uliobaki wa mkataba.",
+    "correct_value": "Mwajiri akikiuka kwa kiasi kikubwa masharti ya mkataba wa muda maalum, msuluhishi au Mahakama ya Kazi inaweza kuamuru akulipe fidia sawa na mshahara wa muda uliobaki wa mkataba.",
     "primary_source": "ELRA \"Remedies for material breach of contract\" s.42A [s.41A], inserted by Act 4 of 2025 s.13 (A, 14 Mar 2025 print)",
     "verified_by": "Primary text and dated authority captures read by Claude Code on 2026-12-15/16 (editions asserted in data/source_documents/MANIFEST.json; Finance Acts read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-16 (docs/answer_statements/v19_batch_03_termination_cma_2026_12_16.md, row 6).",
     "status": "CONFIRMED",
@@ -4827,7 +4827,7 @@
     "effective_date": "in force",
     "verified_as_at": "2026-12-16",
     "coverage_batch": "v19_batch_3",
-    "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: Applies where the employer's breach is material, as the arbitrator or Court finds."
+    "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: Applies where the employer's breach is material, as the arbitrator or Court finds. WORDING RE-APPROVED by the founder 2026-12-17 (v19 sample rows q19_04182 / q19_03807, advisor read of all 119 statements); prior text sha256 5abbdbfd58e2f632b971f658abff72cd89f645d10cfbafa899927ab95d58f69e."
   },
   "termination_payments_due_on_exit": {
     "fact": "Ajira inapoisha, mwajiri anapaswa kukulipa: mshahara wa kazi uliyofanya, malipo ya likizo ya mwaka ambayo hujachukua, malipo ya likizo iliyoongezeka katika mzunguko wa likizo ambao haujakamilika, malipo ya notisi ikiwa yanadaiwa, malipo ya severance ikiwa yanastahili, na posho ya usafiri ikiwa inastahili.",
@@ -5142,8 +5142,8 @@
     "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: "
   },
   "wcf_earnings_basis": {
-    "fact": "Mshahara unaotumika kukokotoa fidia ya WCF unajumuisha thamani ya chakula au makazi aliyotoa mwajiri, na malipo ya saa za ziada au malipo mengine maalum ya kawaida. Haujumuishi saa za ziada za mara kwa mara, malipo ya kazi za nasibu, fedha za gharama maalum, wala zawadi za hiari.",
-    "correct_value": "Mshahara unaotumika kukokotoa fidia ya WCF unajumuisha thamani ya chakula au makazi aliyotoa mwajiri, na malipo ya saa za ziada au malipo mengine maalum ya kawaida. Haujumuishi saa za ziada za mara kwa mara, malipo ya kazi za nasibu, fedha za gharama maalum, wala zawadi za hiari.",
+    "fact": "Mshahara unaotumika kukokotoa fidia ya WCF unajumuisha thamani ya chakula au makazi aliyotoa mwajiri, na malipo ya saa za ziada au malipo mengine maalum yanayolipwa kwa kawaida. Haujumuishi saa za ziada za hapa na pale (zisizo za kawaida), malipo ya kazi za nasibu, fedha za gharama maalum, wala zawadi za hiari.",
+    "correct_value": "Mshahara unaotumika kukokotoa fidia ya WCF unajumuisha thamani ya chakula au makazi aliyotoa mwajiri, na malipo ya saa za ziada au malipo mengine maalum yanayolipwa kwa kawaida. Haujumuishi saa za ziada za hapa na pale (zisizo za kawaida), malipo ya kazi za nasibu, fedha za gharama maalum, wala zawadi za hiari.",
     "primary_source": "WCA s.58(2) (A)",
     "verified_by": "Primary text and dated authority captures read by Claude Code on 2026-12-15/16 (editions asserted in data/source_documents/MANIFEST.json; Finance Acts read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-16 (docs/answer_statements/v19_batch_04_wcf_nssf_benefits_2026_12_16.md, row 13).",
     "status": "CONFIRMED",
@@ -5151,7 +5151,7 @@
     "effective_date": "in force",
     "verified_as_at": "2026-12-16",
     "coverage_batch": "v19_batch_4",
-    "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: "
+    "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note:  WORDING RE-APPROVED by the founder 2026-12-17 (v19 sample rows q19_04182 / q19_03807, advisor read of all 119 statements); prior text sha256 4cde241262aca0e0023db6b9f051e6eb265cbb4b64e6fb7955770a981f4773f1."
   },
   "nssf_benefit_types": {
     "fact": "NSSF hulipa mafao haya: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya warithi, msaada wa mazishi, fao la uzazi, fao la kukosa ajira na fao la afya.",

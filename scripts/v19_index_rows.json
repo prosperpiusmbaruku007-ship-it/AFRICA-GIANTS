@@ -526,15 +526,15 @@
   "vat_return_due_and_payment": {
    "batch": "2b",
    "num": 5,
-   "text": "Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, ritani inawasilishwa siku ya kazi inayofuata. VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa.",
+   "text": "Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, wasilisha siku ya kazi kabla yake. VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa.",
    "aliases": [
     "ritani ya VAT lini",
     "sina mauzo mwezi huu bado niwasilishe VAT",
     "nil return VAT",
     "tarehe 20 ikiwa Jumapili ritani ya VAT"
    ],
-   "source": "VAT Act Cap.148 R.E.2023 \"Value added tax returns\" (s.70(1), (7)) and \"Calculation and payment of net amount\" (s.71(3)(a)) (A)",
-   "hedge": "Restates the 20th already in the index and adds the nil-return duty, the weekend rule and the payment time."
+   "source": "VAT Act Cap.148 R.E.2023 \"Value added tax returns\" (s.70(1)); the weekend / holiday rule of s.70(7) in the R.E.2023 print is DELETED by Finance Act 2025 (No. 11) s.131(b), in operation 1 July 2025 and \"Calculation and payment of net amount\" (s.71(3)(a)) (A)",
+   "hedge": "Restates the 20th already in the index and adds the nil-return duty, the weekend rule (file the working day BEFORE the 20th) and the payment time."
   },
   "vat_amend_return": {
    "batch": "2b",
@@ -629,7 +629,7 @@
   "fixed_term_contract_breach_compensation": {
    "batch": "3",
    "num": 6,
-   "text": "Mwajiri akivunja mkataba wa muda maalum kwa kosa kubwa, msuluhishi au Mahakama ya Kazi inaweza kuamuru akulipe fidia sawa na mshahara wa muda uliobaki wa mkataba.",
+   "text": "Mwajiri akikiuka kwa kiasi kikubwa masharti ya mkataba wa muda maalum, msuluhishi au Mahakama ya Kazi inaweza kuamuru akulipe fidia sawa na mshahara wa muda uliobaki wa mkataba.",
    "aliases": [
     "mkataba wa mwaka mmoja umekatishwa mapema",
     "kuvunjiwa mkataba wa muda maalum",
@@ -966,7 +966,7 @@
   "wcf_earnings_basis": {
    "batch": "4",
    "num": 13,
-   "text": "Mshahara unaotumika kukokotoa fidia ya WCF unajumuisha thamani ya chakula au makazi aliyotoa mwajiri, na malipo ya saa za ziada au malipo mengine maalum ya kawaida. Haujumuishi saa za ziada za mara kwa mara, malipo ya kazi za nasibu, fedha za gharama maalum, wala zawadi za hiari.",
+   "text": "Mshahara unaotumika kukokotoa fidia ya WCF unajumuisha thamani ya chakula au makazi aliyotoa mwajiri, na malipo ya saa za ziada au malipo mengine maalum yanayolipwa kwa kawaida. Haujumuishi saa za ziada za hapa na pale (zisizo za kawaida), malipo ya kazi za nasibu, fedha za gharama maalum, wala zawadi za hiari.",
    "aliases": [
     "fidia ya WCF inakokotolewa kwa mshahara gani",
     "nyongeza zinahesabiwa fidia ya ajali",

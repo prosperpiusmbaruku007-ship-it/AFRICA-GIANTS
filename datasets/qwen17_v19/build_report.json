@@ -12,12 +12,12 @@
    "questions_used_authored": 884
   },
   "authored_understand": 99,
-  "abstain_share_train_answers": 0.168
+  "abstain_share_train_answers": 0.1679
  },
  "dropped": {
   "audit_A12": 60,
-  "audit_A4": 29,
-  "audit_A10": 17,
+  "audit_A4": 38,
+  "audit_A10": 13,
   "sealed_exact": 11,
   "sealed_paraphrase": 61,
   "label_conflict_inside_v19": 1,
@@ -102,9 +102,9 @@
   "new_valid_rows_matching_a_v18_train_question": 0,
   "train_row_near_duplicate_of_a_valid_question": 9
  },
- "kept_new_rows": 5059,
- "new_train": 3627,
- "new_valid": 1423,
+ "kept_new_rows": 5054,
+ "new_train": 3631,
+ "new_valid": 1414,
  "replay_rows": 2782,
  "safety_replay_fill": {
   "emergency": {
@@ -134,8 +134,8 @@
  },
  "safety_replay_fill_rows": 0,
  "old_valid_kept": 3625,
- "train_total": 6409,
- "valid_total": 5048,
+ "train_total": 6413,
+ "valid_total": 5039,
  "by_class_rows": {
   "emergency": {
    "train": 90,
@@ -162,8 +162,8 @@
    "valid": 20
   },
   "writer": {
-   "train": 3133,
-   "valid": 1302
+   "train": 3137,
+   "valid": 1293
   },
   "understand_fill": {
    "train": 33,
@@ -208,8 +208,8 @@
    "valid": 20
   },
   "writer": {
-   "train": 741,
-   "valid": 262
+   "train": 742,
+   "valid": 261
   },
   "understand_fill": {
    "train": 33,
@@ -251,8 +251,8 @@
    "allowed_by_the_5_percent_cap": 231
   },
   "vat_valid_writer_rows": {
-   "before": 74,
-   "after": 74,
+   "before": 65,
+   "after": 65,
    "allowed_by_the_20_percent_cap": 307
   }
  },
@@ -285,10 +285,10 @@
   "SF13": 70,
   "SF11": 28,
   "H08": 454,
-  "AN12": 2481,
-  "AN13": 540,
+  "AN12": 2478,
+  "AN13": 539,
   "H09": 143,
-  "AN01": 857,
+  "AN01": 856,
   "CV13": 43,
   "CV02": 4,
   "CV08": 2,
@@ -305,7 +305,7 @@
   "within_1e-5_of_threshold": 0
  },
  "post_fix_new_rows": {
-  "sel_fix_c": 374,
+  "sel_fix_c": 369,
   "sel_fix_d": 144,
   "sel_fix_a": 8,
   "where_address_added": 7,
@@ -317,6 +317,7 @@
   "audit_A12|cma_ex_parte_and_revision_time_limits": 10,
   "audit_A4|tax_late_payment_offence": 9,
   "audit_A10|tax_refund_timing_interest": 9,
+  "audit_A4|vat_return_due_and_payment": 9,
   "audit_A12|tra_file_return_where": 8,
   "audit_A12|vat_late_payment_consequence": 8,
   "audit_A4|vat_amend_return": 8,
@@ -327,7 +328,6 @@
   "audit_A4|wcf_temporary_disablement_duration": 5,
   "audit_A12|tra_portal_login": 4,
   "audit_A10|cma_after_failed_mediation": 4,
-  "audit_A10|vat_return_due_and_payment": 4,
   "audit_A4|wcf_employer_pays_first_month": 2
  }
 }
