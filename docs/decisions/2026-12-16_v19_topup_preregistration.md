@@ -19,3 +19,7 @@ Nothing here runs. The training gate is REFUSED until the founder's verdicts on 
 
 ## After the run (unchanged, not part of this approval)
 Stage 2 ONCE on `vllm_awq` with the item 2/3/4 configuration of `2026-12-15_round_v19_plan.md`; nothing deploys without the founder's GO.
+
+
+## Amendment 2026-12-17 (the dataset pin only; NO design change)
+After the founder's step 5h verdict (all 30 rows approved, sha `c5ce0c9b79b2`; sealed overlap check flagged 0) the pinned dataset is **`c5ce0c9b79b2a9b5e338668d547d341b8a32f6bc4b5d4116df07b6fbb29c7ab2`** (train 6,413 / valid 5,047 = 11,460 rows; audit A1-A24 0 failures); the sha `df6c3a38e65c` above is superseded. Every other term above is applied as written. **Exact step count, measured offline:** 6,413 train rows, 0 dropped at MAX_SEQ 2560, 3,292,641 tokens, **401 optimizer steps** (as pre-registered); about 4.9-5.5 h. Notebook `qwen17_kaggle/topup_v19_qwen17.ipynb`, steps `docs/kaggle_topup_v19_steps_2026_12_17.md`. The worker's top-up path guard now also allows exactly `checkpoints_v19/` and `adapter_v19` (the v18 notebooks were regenerated only to carry the updated embedded worker; their behaviour is unchanged).

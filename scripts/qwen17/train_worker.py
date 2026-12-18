@@ -243,9 +243,16 @@ def is_topup():
     return CFG.get("mode") == "topup"
 
 
+def info_prefix():
+    """The metric prefix of the information-only slice: info_new_v18 (the v18 top-up, the default) or info_new_v19 (the v19 top-up, CFG info_label "v19")."""
+    lab = CFG.get("info_label") or "v18"
+    assert lab in ("v18", "v19"), lab
+    return "info_new_" + lab
+
+
 def topup_path_guard(path_in_repo):
     """A top-up may write ONLY under checkpoints_v18/ and adapter_v18/: never the root of the repo (the v17 adapter) and never checkpoints/ (the v17 checkpoints)."""
-    assert path_in_repo.startswith(("checkpoints_v18/", "checkpoints_v18b/", "adapter_v18")), "refused: a top-up may not write to " + repr(path_in_repo)      # checkpoints_v18b/ and adapter_v18b: the ONE pre-registered restart (2026-12-12 stop diagnosis), a separate path so the v18 files and marker are untouched
+    assert path_in_repo.startswith(("checkpoints_v18/", "checkpoints_v18b/", "adapter_v18", "checkpoints_v19/")) or path_in_repo == "adapter_v19" or path_in_repo.startswith("adapter_v19/"), "refused: a top-up may not write to " + repr(path_in_repo)      # checkpoints_v19/ and adapter_v19: the v19 top-up (2026-12-17), written under exactly these two names, never adapter_v18      # checkpoints_v18b/ and adapter_v18b: the ONE pre-registered restart (2026-12-12 stop diagnosis), a separate path so the v18 files and marker are untouched
     return path_in_repo
 
 
@@ -309,7 +316,7 @@ def make_callback_class():
             # THE TOP-UP STOP RULE (founder, 2026-12-11): stop if the loss on the OLD valid rows (the frozen v17 valid split, never trained on) rises above CFG["stop_eval_loss"] (0.0866), or is not finite. Every rank sees the same gathered metric.
             if not is_topup() or not metrics:
                 return
-            if "eval_loss" not in metrics and any(k.startswith("info_new_v18") for k in metrics):
+            if "eval_loss" not in metrics and any(k.startswith(info_prefix()) for k in metrics):
                 return                      # the information-only evaluation below re-enters this callback with its own prefixed metrics: never a stop decision
             ev = metrics.get("eval_loss")
             bad = ev is None or not math.isfinite(ev) or ev > CFG["stop_eval_loss"]
@@ -325,10 +332,10 @@ def make_callback_class():
             if getattr(self, "info_ds", None) is None or getattr(self, "trainer", None) is None:
                 return
             try:
-                m = self.trainer.evaluate(eval_dataset=self.info_ds, metric_key_prefix="info_new_v18")
-                v = m.get("info_new_v18_loss")
-                CFG.setdefault("_info_evals", []).append({"step": state.global_step, "info_new_v18_loss": v, "rows": len(self.info_ds)})
-                print("INFO (not a stop rule): loss on the %d NEW v18 valid rows = %s at step %s" % (len(self.info_ds), v, state.global_step), flush=True)
+                m = self.trainer.evaluate(eval_dataset=self.info_ds, metric_key_prefix=info_prefix())
+                v = m.get(info_prefix() + "_loss")
+                CFG.setdefault("_info_evals", []).append({"step": state.global_step, info_prefix() + "_loss": v, "rows": len(self.info_ds)})
+                print("INFO (not a stop rule): loss on the %d NEW %s valid rows = %s at step %s" % (len(self.info_ds), info_prefix()[len("info_new_"):], v, state.global_step), flush=True)
                 if state.is_world_process_zero:
                     json.dump(CFG["_info_evals"], open(os.path.join(CFG["out_dir"], "info_evals.json"), "w"), indent=1)
             except Exception as e:
@@ -529,14 +536,14 @@ def run_full(local, rank, world, enc_train, enc_valid, collate, stats, enc_info=
             repo = upload_guard(target_repo())
             api = open_repo(repo)
             dest = topup_path_guard(CFG.get("final_subdir") or TOPUP_FINAL) if is_topup() else "."
-            api.upload_folder(folder_path=final_dir, repo_id=repo, path_in_repo=dest, commit_message=("qwen17 v18 top-up adapter" if is_topup() else "qwen17 adapter") + ", dataset sha256 " + CFG["receipt_sha256"][:12])
+            api.upload_folder(folder_path=final_dir, repo_id=repo, path_in_repo=dest, commit_message=("qwen17 %s top-up adapter" % (CFG.get("info_label") or "v18") if is_topup() else "qwen17 adapter") + ", dataset sha256 " + CFG["receipt_sha256"][:12])
             print("UPLOADED the final adapter to", repo, "path", dest, "(private)", flush=True)
         elif stopped:
             repo = upload_guard(target_repo())
             api = open_repo(repo)
             marker = os.path.join(CFG["out_dir"], "stop_rule.json")
-            json.dump(dict(stopped, info_evals=CFG.get("_info_evals", []), dataset_sha256=CFG["receipt_sha256"], note="stop rule fired: the v18 top-up is NOT final; the founder decides"), open(marker, "w"), indent=1)
-            api.upload_file(path_or_fileobj=marker, path_in_repo=topup_path_guard(CFG.get("marker_path") or TOPUP_STOP_MARKER), repo_id=repo, commit_message="v18 top-up STOPPED by the old-valid stop rule at step %s" % stopped["step"])
+            json.dump(dict(stopped, info_evals=CFG.get("_info_evals", []), dataset_sha256=CFG["receipt_sha256"], note="stop rule fired: the %s top-up is NOT final; the founder decides" % (CFG.get("info_label") or "v18")), open(marker, "w"), indent=1)
+            api.upload_file(path_or_fileobj=marker, path_in_repo=topup_path_guard(CFG.get("marker_path") or TOPUP_STOP_MARKER), repo_id=repo, commit_message="%s top-up STOPPED by the old-valid stop rule at step %s" % (CFG.get("info_label") or "v18", stopped["step"]))
             print("STOPPED BY THE RULE (old-valid eval_loss %s > %s at step %s): marker uploaded, nothing published as final." % (stopped["eval_loss"], stopped["limit"], stopped["step"]), flush=True)
         else:
             print("NOT FINISHED: run the notebook again (it resumes). Nothing was published as final.", flush=True)

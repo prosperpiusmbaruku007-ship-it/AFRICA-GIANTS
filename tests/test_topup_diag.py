@@ -386,7 +386,9 @@ def _callback_methods():
     cls = [n for n in ast.walk(tree) if isinstance(n, ast.ClassDef) and n.name == "SessionCallback"][0]
     keep = [n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name in ("on_evaluate", "info_eval")]
     assert len(keep) == 2
-    mod = ast.Module(body=[ast.ClassDef(name="CB", bases=[], keywords=[], body=keep, decorator_list=[])], type_ignores=[])
+    helper = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "info_prefix"]          # the metric-prefix helper the callback calls (module level in the worker)
+    assert len(helper) == 1
+    mod = ast.Module(body=helper + [ast.ClassDef(name="CB", bases=[], keywords=[], body=keep, decorator_list=[])], type_ignores=[])
     ns = {"CFG": {"stop_eval_loss": 0.0695, "guard_label": "CLEAN-slice (121 rows)", "out_dir": "."}, "math": __import__("math"), "json": json, "os": os, "is_topup": lambda: True}
     exec(compile(ast.fix_missing_locations(mod), "worker_cb", "exec"), ns)
     return ns
@@ -463,3 +465,24 @@ def test_the_base_topup_notebook_is_unchanged_in_behaviour():
     cells = D._cells("topup_qwen17.ipynb")
     for must in ('LEARNING_RATE = 5e-5', 'STOP_EVAL_LOSS = 0.0866', 'PUSH_SUBDIR, FINAL_SUBDIR = "checkpoints_v18/latest", "adapter_v18"', 'MARKER_PATH = "checkpoints_v18/stop_rule.json"', "EVAL_IDS = None"):
         assert must in cells[0], must
+
+
+def test_v19_info_label_logs_the_v19_slice_and_still_never_decides(tmp_path):
+    """The v19 top-up sets CFG info_label = "v19": the information-only slice is logged under info_new_v19 and, as in v18, an awful value never stops anything."""
+    ns = _callback_methods()
+    ns["CFG"].update({"out_dir": str(tmp_path), "info_label": "v19"})
+    seen = []
+
+    class Tr:
+        def evaluate(self, eval_dataset=None, metric_key_prefix="eval"):
+            seen.append(metric_key_prefix)
+            return {"info_new_v19_loss": 9.9}
+    St = types.SimpleNamespace(global_step=200, is_world_process_zero=True)
+    cb = ns["CB"]()
+    cb.trainer, cb.info_ds = Tr(), [1, 2]
+    ctl = _Ctl()
+    cb.on_evaluate(None, St, ctl, metrics={"eval_loss": 0.0694})
+    assert seen == ["info_new_v19"] and not ctl.should_training_stop
+    assert ns["CFG"]["_info_evals"] == [{"step": 200, "info_new_v19_loss": 9.9, "rows": 2}]
+    cb.on_evaluate(None, St, ctl, metrics={"info_new_v19_loss": 9.9})                  # the re-entrant info metrics are never a stop decision
+    assert not ctl.should_training_stop

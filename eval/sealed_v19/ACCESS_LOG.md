@@ -31,3 +31,6 @@ Separation rules unchanged. Read: MANIFEST.json top-level fields only (private r
 
 ## 2026-12-17 — sealed overlap check run by the FOUNDER (append-only)
 The founder ran `scripts/sealed_v19/overlap_check.py` on the built `datasets/qwen17_v19` (dataset sha256 `951fb675c3261b2bb400a815860e537f0a79e53a26d5e85b09c57c215c432433`): **flagged 0, exit 0**. The downloaded sealed file was deleted afterwards and the token cleared. This session did not download or open the sealed file; it records the founder's reported result only.
+
+## 2026-12-17 (later) — sealed overlap check re-run by the FOUNDER on the step 5h dataset (append-only)
+The founder ran `scripts/sealed_v19/overlap_check.py` on the built `datasets/qwen17_v19` (dataset sha256 `c5ce0c9b79b2a9b5e338668d547d341b8a32f6bc4b5d4116df07b6fbb29c7ab2`): **flagged 0, exit 0**. This session did not download or open the sealed file, the diagnosis, eval results, judge400, hold-outs, conversation suites or sealed probes; it records the founder's reported result only.

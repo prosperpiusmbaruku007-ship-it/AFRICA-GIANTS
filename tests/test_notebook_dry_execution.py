@@ -174,3 +174,121 @@ def test_every_mode_comparison_in_the_generated_topup_notebook_knows_topup():
     for n, line in enumerate(worker.split("\n"), 1):
         if re.search(r'CFG(?:\.get\(|\[)"mode"[\])]+\s*(==|!=|in |not in )', line):
             assert "topup" in line or '"smoke"' in line or "is_topup" in line, "worker line %d does not know topup: %s" % (n, line.strip())
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# THE v19 TOP-UP NOTEBOOK (founder pre-registration 2026-12-16; generated 2026-12-17). Same discipline: RUN the cells that precede the first download / GPU step, in the sandbox.
+def _bundle_v19(root, sha=None):
+    d = os.path.join(root, "input", "qwen17-v19-full")
+    os.makedirs(d)
+    src = os.path.join(REPO, "datasets", "qwen17_v19")
+    for fn in ("train.jsonl", "valid.jsonl"):
+        shutil.copyfile(os.path.join(src, fn), os.path.join(d, fn))
+    rec = json.load(io.open(os.path.join(REPO, "docs", "founder_sample_30_v19.json"), encoding="utf-8"))
+    n = lambda fn: sum(1 for l in io.open(os.path.join(d, fn), encoding="utf-8") if l.strip())
+    json.dump({"dataset_sha256": sha or rec["dataset_sha256"], "training_gate": "CLEARED", "audit_failures": 0, "sealed_eval_files_in_bundle": [], "train_rows": n("train.jsonl"), "valid_rows": n("valid.jsonl")},
+              io.open(os.path.join(d, "training_receipt.json"), "w", encoding="utf-8"))
+    return d
+
+
+def test_v19_topup_notebook_runs_and_launches_with_the_preregistered_settings_and_only_the_two_v19_write_paths(tmp_path):
+    _bundle_v19(str(tmp_path))
+    ns, launches = _run("topup_v19_qwen17.ipynb", str(tmp_path))
+    rec = json.load(io.open(os.path.join(REPO, "docs", "founder_sample_30_v19.json"), encoding="utf-8"))
+    assert ns["APPROVED_DATASET_SHA256"] == rec["dataset_sha256"] and rec["dataset_sha256"].startswith("c5ce0c9b79b2")
+    assert ns["MODE"] == "topup" and ns["DATA_HINT"] == "qwen17-v19"
+    assert (ns["PUSH_SUBDIR"], ns["FINAL_SUBDIR"], ns["MARKER_PATH"]) == ("checkpoints_v19/latest", "adapter_v19", "checkpoints_v19/stop_rule.json")
+    assert ns["INIT_REPO"] == V17_REPO and ns["INIT_SUBDIR"] == "adapter_v18" and ns["INIT_REVISION"] == "53a13b42458f7a7b4ecdca7faef0d64d1831a237"
+    assert ns["INIT_SAFETENSORS_SHA256"] == "5d7b5206db0dc5cae0c3eaaf7997ca8cf11e9244e970ff3bf0e628568d866927"
+    assert launches == [("full", None)], launches                                  # nothing to resume: a fresh optimizer from adapter_v18
+    cfg = ns["worker_config"]("full", None)
+    assert cfg["mode"] == "topup" and cfg["lr"] == 5e-5 and cfg["epochs"] == 1 and cfg["stop_eval_loss"] == 0.0695 and cfg["eval_every"] == 200
+    assert cfg["push_subdir"] == "checkpoints_v19/latest" and cfg["final_subdir"] == "adapter_v19" and cfg["marker_path"] == "checkpoints_v19/stop_rule.json"
+    assert len(cfg["eval_ids"]) == 121 and len(cfg["info_eval_ids"]) == 300 and cfg["info_label"] == "v19" and cfg["guard_label"].startswith("CLEAN")
+    assert all(i.startswith("q19_") for i in cfg["info_eval_ids"]) and not any(i.startswith("q19_") for i in cfg["eval_ids"])
+    import hashlib
+    ids = [json.loads(l)["id"] for l in io.open(os.path.join(REPO, "datasets", "qwen17_v19", "valid.jsonl"), encoding="utf-8") if l.strip()]
+    import random
+    assert cfg["info_eval_ids"] == random.Random(20261217).sample(sorted(i for i in ids if i.startswith("q19_")), 300)
+    assert hashlib.sha256(open(os.path.join(REPO, "eval", "results", "topup_stop_conflicts_2026_12_12.json"), "rb").read()).hexdigest() == "5a7138e6611633dfd33ddeb53e980294a335a75de482ec91febc71242e772145"
+    g = _worker_guards(ns)
+    g["CFG"].update({"mode": "topup"})
+    for ok in ("checkpoints_v19/latest", "checkpoints_v19/stop_rule.json", "adapter_v19", "adapter_v19/adapter_model.safetensors"):
+        assert g["topup_path_guard"](ok) == ok
+    for bad in ("checkpoints/latest", ".", "adapter_model.safetensors", "reports/x", "", "adapter_v20", "checkpoints_v20/latest"):
+        with pytest.raises(AssertionError):
+            g["topup_path_guard"](bad)
+
+
+def _rewrite_valid(d, drop_first_q19=False, drop_last=False):
+    """Change the bundle's valid.jsonl and rewrite the receipt's sha to the NEW bytes, so only the check under test can refuse (the bytes-vs-receipt check passes)."""
+    import hashlib
+    p = os.path.join(d, "valid.jsonl")
+    rows = [l for l in io.open(p, encoding="utf-8")]
+    if drop_first_q19:
+        del rows[next(i for i, l in enumerate(rows) if json.loads(l)["id"].startswith("q19_"))]
+    if drop_last:
+        rows = rows[:-1]
+    io.open(p, "w", encoding="utf-8", newline="").write("".join(rows))
+    h = hashlib.sha256()
+    for fn in ("train.jsonl", "valid.jsonl"):
+        h.update(open(os.path.join(d, fn), "rb").read())
+    rp = os.path.join(d, "training_receipt.json")
+    rec = json.load(open(rp, encoding="utf-8"))
+    rec["dataset_sha256"] = h.hexdigest()
+    rec["valid_rows"] = len(rows)
+    json.dump(rec, open(rp, "w", encoding="utf-8"))
+    return h.hexdigest()
+
+
+def test_v19_topup_refuses_a_bundle_that_is_not_the_approved_dataset(tmp_path):
+    d = _bundle_v19(str(tmp_path))
+    _rewrite_valid(d, drop_last=True)                          # a self-consistent bundle of a DIFFERENT dataset
+    with pytest.raises(AssertionError) as e:
+        _run("topup_v19_qwen17.ipynb", str(tmp_path))
+    assert "not the founder-approved v19 dataset" in str(e.value)
+
+
+def test_v19_topup_refuses_a_bundle_whose_info_slice_is_not_the_pinned_draw(tmp_path):
+    d = _bundle_v19(str(tmp_path))
+    newsha = _rewrite_valid(d, drop_first_q19=True)            # planted: one q19_ valid row gone; the receipt is consistent
+    approved = json.load(io.open(os.path.join(REPO, "docs", "founder_sample_30_v19.json"), encoding="utf-8"))["dataset_sha256"]
+    with pytest.raises(AssertionError) as e:                   # the approval check is satisfied by editing the PIN to the new sha, so only the re-derivation of the sample can refuse
+        _run("topup_v19_qwen17.ipynb", str(tmp_path), mutate=lambda cells: [cells[0].replace(approved, newsha)] + cells[1:])
+    assert "information-only ids" in str(e.value) or "random.Random(20261217)" in str(e.value) or "pinned 121" in str(e.value) or "CLEAN slice row" in str(e.value), str(e.value)
+
+
+def test_v19_start_adapter_is_byte_checked_after_the_download(tmp_path, monkeypatch):
+    """fetch_init_adapter must refuse weights that are not the pinned adapter_v18 candidate. The Hub is mocked; the REAL helper text from the generated notebook runs."""
+    _bundle_v19(str(tmp_path))
+    ns, _ = _run("topup_v19_qwen17.ipynb", str(tmp_path), through_run_cell=False)
+    ns["hf_token"] = lambda: "hf_dummy"
+
+    def make(payload):
+        def snapshot_download(repo, revision=None, allow_patterns=None, local_dir=None, token=None):
+            assert repo == V17_REPO and revision == "53a13b42458f7a7b4ecdca7faef0d64d1831a237" and allow_patterns == ["adapter_v18/*"]
+            d = os.path.join(local_dir, "adapter_v18")
+            os.makedirs(d, exist_ok=True)
+            json.dump({"r": 32, "lora_alpha": 64}, open(os.path.join(d, "adapter_config.json"), "w"))
+            open(os.path.join(d, "adapter_model.safetensors"), "wb").write(payload)
+            return local_dir
+        return snapshot_download
+    import hashlib
+    fake = types.ModuleType("huggingface_hub")
+    monkeypatch.setitem(sys.modules, "huggingface_hub", fake)
+    fake.snapshot_download = make(b"some other weights")
+    with pytest.raises(AssertionError) as e:
+        ns["fetch_init_adapter"]()
+    assert "not the pinned adapter_v18 candidate" in str(e.value)
+    good = b"the pinned weights"
+    ns["INIT_SAFETENSORS_SHA256"] = hashlib.sha256(good).hexdigest()                        # R26 positive control: the same helper accepts bytes that match the pin
+    fake.snapshot_download = make(good)
+    assert ns["fetch_init_adapter"]().endswith("adapter_v18")
+
+
+def test_v19_topup_never_names_the_v18_write_paths_as_destinations():
+    cells = _cells("topup_v19_qwen17.ipynb")
+    cell1 = cells[0]
+    assert 'PUSH_SUBDIR, FINAL_SUBDIR = "checkpoints_v19/latest", "adapter_v19"' in cell1
+    assert 'MARKER_PATH = "checkpoints_v19/stop_rule.json"' in cell1
+    assert 'PUSH_SUBDIR, FINAL_SUBDIR = "checkpoints_v18' not in cell1 and 'MARKER_PATH = "checkpoints_v18' not in cell1

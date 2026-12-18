@@ -77,6 +77,7 @@ def fetch_init_adapter():
 
 def worker_command():'''
 
+HELPERS_ASSERT_LINE = '    assert c.get("r") == 32 and c.get("lora_alpha") == 64, "the start adapter is not the approved rank 32 / alpha 64"'
 RUN_BRANCH = '''    assert not stop_marker_present(), "a previous session of this top-up was STOPPED by the old-valid rule (checkpoints_v18/stop_rule.json): do not continue; tell the founder"
     RESUME_PATH = find_resume()
     if RESUME_PATH is None:
@@ -161,6 +162,86 @@ RUN_BRANCH_RESTART_CHECK = """    import re as _re
 """
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# THE v19 TOP-UP (founder 2026-12-16 pre-registration docs/decisions/2026-12-16_v19_topup_preregistration.md, run applied as written; notebook generated 2026-12-17 after the v19 training gate = CLEARED).
+V19_OUT = os.path.join(REPO, "qwen17_kaggle", "topup_v19_qwen17.ipynb")
+V19_INIT_SUBDIR = "adapter_v18"
+V19_INIT_REVISION = "53a13b42458f7a7b4ecdca7faef0d64d1831a237"                                  # the v18 final candidate (record docs/decisions/2026-12-14_v18_candidate.json)
+V19_INIT_SAFETENSORS_SHA256 = "5d7b5206db0dc5cae0c3eaaf7997ca8cf11e9244e970ff3bf0e628568d866927"   # adapter_model.safetensors of that candidate (the same record): byte-checked after the download
+V19_PUSH, V19_FINAL, V19_MARKER = "checkpoints_v19/latest", "adapter_v19", "checkpoints_v19/stop_rule.json"
+V19_INFO_SEED, V19_INFO_N = 20261217, 300
+V19_CLEAN_FLAG_SHA256 = "5a7138e6611633dfd33ddeb53e980294a335a75de482ec91febc71242e772145"
+
+VARIANT_V19 = """# THE v19 TOP-UP (pre-registration 2026-12-16, applied as written): start adapter_v18 @ the pinned revision, LR 5e-5, 1 epoch, FRESH optimizer; the CLEAN-slice guard (121 rows) at steps 200, 400 and the end: STOP if eval_loss > 0.0695.
+INIT_SAFETENSORS_SHA256 = "%(initsha)s"          # adapter_model.safetensors of adapter_v18 @ INIT_REVISION (docs/decisions/2026-12-14_v18_candidate.json): byte-checked after the download
+CLEAN_STOP_VALUE = %(stop)s                          # CLEAN ckpt-1400 mean 0.04954 + 0.02 (v18 ended at 0.05978 on these rows)
+GUARD_LABEL = "CLEAN-slice (121 rows)"
+EVAL_IDS = %(ids)s
+EVAL_IDS_SHA256 = "%(idsha)s"                    # sha256 of the 121 ids joined by newlines in this order (flag file sha256 %(flag)s)
+INFO_EVAL_IDS = %(iids)s                          # INFORMATION ONLY: %(n)d q19_* valid rows, random.Random(%(seed)d).sample over the ids sorted ascending; never a stop decision
+INFO_EVAL_IDS_SHA256 = "%(iidsha)s"                 # sha256 of the SORTED ids joined by newlines
+STOP_EVAL_LOSS = CLEAN_STOP_VALUE      # the CLEAN-slice guard is the stop rule of this run (evaluated every EVAL_EVERY = 200 steps and at the end)"""
+
+BUNDLE_CHECK_V19 = """assert RECEIPT.get("sealed_eval_files_in_bundle") == [], "a sealed eval file is in the bundle"
+# THE v19 TOP-UP TRAINS ON THE FOUNDER-APPROVED v19 DATASET ONLY.
+import re
+import random
+assert not SMOKE_BUNDLE and RECEIPT.get("training_gate") == "CLEARED", "the top-up needs the CLEARED v19 bundle"
+assert re.fullmatch(r"[0-9a-f]{64}", APPROVED_DATASET_SHA256 or ""), "NOT APPROVED YET: APPROVED_DATASET_SHA256 is empty in this notebook. Regenerate it (python scripts/qwen17/make_topup_notebook.py --v19) AFTER the founder's verdicts on the v19 sample are recorded and pushed. Refused."
+assert RECEIPT["dataset_sha256"] == APPROVED_DATASET_SHA256, "this bundle (%s) is not the founder-approved v19 dataset (%s): refused" % (RECEIPT["dataset_sha256"][:12], APPROVED_DATASET_SHA256[:12])
+_valid_ids = [json.loads(l)["id"] for l in open(os.path.join(DATA_DIR, "valid.jsonl"), encoding="utf-8") if l.strip()]
+assert len(EVAL_IDS) == 121 and hashlib.sha256(chr(10).join(EVAL_IDS).encode("utf-8")).hexdigest() == EVAL_IDS_SHA256, "the CLEAN slice ids are not the pinned 121"
+assert set(EVAL_IDS) <= set(_valid_ids), "a CLEAN slice row is not in this bundle's valid.jsonl: the guard's yardstick would differ"
+_q19 = sorted(i for i in _valid_ids if i.startswith("q19_"))
+assert len(INFO_EVAL_IDS) == 300 and hashlib.sha256(chr(10).join(sorted(INFO_EVAL_IDS)).encode("utf-8")).hexdigest() == INFO_EVAL_IDS_SHA256, "the information-only ids are not the pinned 300"
+assert INFO_EVAL_IDS == random.Random(20261217).sample(_q19, 300), "the information-only ids are not random.Random(20261217).sample(300) over the sorted q19_* valid ids of this bundle"
+print("v19 TOP-UP bundle OK: the approved sha", APPROVED_DATASET_SHA256[:12], "| CLEAN slice 121 pinned | info slice 300 pinned and re-derived")"""
+
+HELPER_CHECK_V19 = """    assert c.get("r") == 32 and c.get("lora_alpha") == 64, "the start adapter is not the approved rank 32 / alpha 64"
+    import hashlib as _h
+    _got = _h.sha256(open(os.path.join(d, "adapter_model.safetensors"), "rb").read()).hexdigest()
+    assert _got == INIT_SAFETENSORS_SHA256, "the start adapter's weights (%s) are not the pinned adapter_v18 candidate (%s): refused" % (_got[:12], INIT_SAFETENSORS_SHA256[:12])"""
+
+RUN_BRANCH_V19 = """    assert not stop_marker_present(), "a previous session of this top-up was STOPPED by the CLEAN-slice guard (checkpoints_v19/stop_rule.json): do not continue; tell the founder"
+    assert (PUSH_SUBDIR, FINAL_SUBDIR, MARKER_PATH) == ("checkpoints_v19/latest", "adapter_v19", "checkpoints_v19/stop_rule.json") and INIT_SUBDIR == "adapter_v18" and INIT_REVISION == "%(rev)s", "the v19 write paths or start adapter changed"
+    RESUME_PATH = find_resume()
+    if RESUME_PATH is None:
+        INIT_ADAPTER_DIR = fetch_init_adapter()
+        print("v19 TOP-UP starts from adapter_v18 @", INIT_REVISION[:12], ":", INIT_ADAPTER_DIR)
+    launch(phase="full", resume_path=RESUME_PATH)"""
+
+MODE_ASSERT_V19 = """assert MODE in ("smoke", "full", "topup"), MODE
+if MODE == "topup":
+    assert (PUSH_SUBDIR, FINAL_SUBDIR, MARKER_PATH) == ("checkpoints_v19/latest", "adapter_v19", "checkpoints_v19/stop_rule.json"), "the v19 top-up may write ONLY under checkpoints_v19/ + adapter_v19 of the v17 adapter repo"
+    assert INIT_REPO == ADAPTER_REPO and INIT_REVISION == "%(rev)s" and INIT_SUBDIR == "adapter_v18", "the v19 top-up starts from adapter_v18 at the pinned revision"
+""" 
+
+
+def approved_v19_sha():
+    """The dataset sha256 of datasets/qwen17_v19 IF the founder's verdicts on its random 30 are recorded and the training gate is cleared; else ''."""
+    import training_gate as TG
+    try:
+        ok, rep = TG.check(os.path.join(REPO, "datasets", "qwen17_v19"), os.path.join(REPO, "docs", "founder_sample_30_v19.json"))
+    except FileNotFoundError:
+        return ""
+    return rep["dataset_sha256"] if ok else ""
+
+
+def v19_ids():
+    """(the 121 CLEAN ids in the flag file's order, the 300 info ids): both derived from committed files and checked against the v19 valid file."""
+    import random
+    import topup_stop_apply_rule as T
+    v, _vsha = read_verdict()
+    assert v and v["conflicts_sha256"] == T.CONFLICTS_SHA256 and T.CONFLICTS_SHA256 == V19_CLEAN_FLAG_SHA256, "the verdict file does not name the pinned flag file"
+    clean = list(v["clean_ids"])
+    valid = [json.loads(l)["id"] for l in io.open(os.path.join(REPO, "datasets", "qwen17_v19", "valid.jsonl"), encoding="utf-8") if l.strip()]
+    assert len(clean) == 121 and set(clean) <= set(valid), "a CLEAN row is not in the v19 valid file"
+    q19 = sorted(i for i in valid if i.startswith("q19_"))
+    info = random.Random(V19_INFO_SEED).sample(q19, V19_INFO_N)
+    assert len(set(info)) == V19_INFO_N
+    return clean, info
+
+
 def read_verdict():
     if not os.path.exists(VERDICT_FILE):
         return None, ""
@@ -205,6 +286,18 @@ def variant_cell1(src, variant):
         src = _sub(src, "STOP_EVAL_LOSS = 0.0866 ", "_ORIGINAL_STOP_NOT_USED_HERE = 0.0866 ")
         src = _sub(src, "EVAL_IDS = None ", "_BASE_EVAL_IDS = None ")
         src = _sub(src, "MARKER_PATH = ", block + chr(10) + "MARKER_PATH = ")
+    elif variant == "v19":
+        clean, info = v19_ids()
+        src = _sub(src, 'INIT_SUBDIR = "checkpoints/latest"', 'INIT_SUBDIR = "%s"   # the v18 final adapter folder of the v17 repo' % V19_INIT_SUBDIR)
+        src = _sub(src, 'INIT_REVISION = "%s"' % INIT_REVISION, 'INIT_REVISION = "%s"' % V19_INIT_REVISION)
+        src = _sub(src, 'PUSH_SUBDIR, FINAL_SUBDIR = "checkpoints_v18/latest", "adapter_v18"', 'PUSH_SUBDIR, FINAL_SUBDIR = "%s", "%s"' % (V19_PUSH, V19_FINAL))
+        src = _sub(src, 'MARKER_PATH = "checkpoints_v18/stop_rule.json"', 'MARKER_PATH = "%s"' % V19_MARKER)
+        src = _sub(src, "STOP_EVAL_LOSS = 0.0866 ", "_ORIGINAL_STOP_NOT_USED_HERE = 0.0866 ")
+        src = _sub(src, "EVAL_IDS = None ", "_BASE_EVAL_IDS = None ")
+        block = VARIANT_V19 % {"initsha": V19_INIT_SAFETENSORS_SHA256, "stop": repr(CLEAN_GUARD), "ids": repr(clean), "idsha": hashlib.sha256(chr(10).join(clean).encode("utf-8")).hexdigest(), "flag": V19_CLEAN_FLAG_SHA256,
+                               "iids": repr(info), "n": V19_INFO_N, "seed": V19_INFO_SEED, "iidsha": hashlib.sha256(chr(10).join(sorted(info)).encode("utf-8")).hexdigest()}
+        src = _sub(src, "MARKER_PATH = ", block + chr(10) + "MARKER_PATH = ")
+        src = _sub(src, MODE_ASSERT, MODE_ASSERT_V19 % {"rev": V19_INIT_REVISION})
     else:
         assert variant == "base", variant
     return src
@@ -237,7 +330,7 @@ def topup_transform(cells, approved_sha, variant="base"):
     for kind, src in cells:
         if kind == "code" and "# CELL 1: configuration." in src:
             src = _sub(src, 'MODE = "smoke"                       # "smoke" or "full"', 'MODE = "topup"                       # THE v18 TOP-UP: do not change (smoke and full are the other notebook)')
-            src = _sub(src, 'DATA_HINT = "qwen17"                 #', 'DATA_HINT = "qwen17-v18"             #')
+            src = _sub(src, 'DATA_HINT = "qwen17"                 #', ('DATA_HINT = "qwen17-v19"             #' if variant == "v19" else 'DATA_HINT = "qwen17-v18"             #'))
             src = _sub(src, "LEARNING_RATE = 1e-4", "LEARNING_RATE = 5e-5                 # the top-up's (the v17 run used 1e-4)")
             src = _sub(src, "EPOCHS = 2", "EPOCHS = 1")
             src = _sub(src, "SEED = 17", SETTINGS % {"approved": approved_sha, "init": INIT_REVISION, "n": N_OLD_VALID, "oldsha": first150_old_valid_sha()})
@@ -245,7 +338,7 @@ def topup_transform(cells, approved_sha, variant="base"):
             src = _sub(src, 'assert MODE in ("smoke", "full"), MODE', MODE_ASSERT)
             src = variant_cell1(src, variant)
         elif kind == "code" and "# CELL 3: the data bundle" in src:
-            src = _sub(src, 'assert RECEIPT.get("sealed_eval_files_in_bundle") == [], "a sealed eval file is in the bundle"', BUNDLE_CHECK)
+            src = _sub(src, 'assert RECEIPT.get("sealed_eval_files_in_bundle") == [], "a sealed eval file is in the bundle"', BUNDLE_CHECK_V19 if variant == "v19" else BUNDLE_CHECK)
         elif kind == "code" and "# CELL 4: the worker" in src:
             src = _sub(src, '''    repo = ADAPTER_REPO if MODE == "full" else SMOKE_REPO
     if MODE == "full":''', '''    repo = ADAPTER_REPO if MODE in ("full", "topup") else SMOKE_REPO
@@ -255,7 +348,9 @@ def topup_transform(cells, approved_sha, variant="base"):
             src = _sub(src, '"seed": SEED, "resume_path": resume_path,', '"seed": SEED, "resume_path": resume_path, "init_adapter_dir": INIT_ADAPTER_DIR, "stop_eval_loss": STOP_EVAL_LOSS, "push_subdir": PUSH_SUBDIR, "final_subdir": FINAL_SUBDIR, "marker_path": MARKER_PATH, "eval_ids": EVAL_IDS,')
             if variant == "resume_clean":
                 src = _sub(src, '"eval_ids": EVAL_IDS,', '"eval_ids": EVAL_IDS, "info_eval_ids": INFO_EVAL_IDS, "guard_label": GUARD_LABEL,')
-            src = _sub(src, "def worker_command():", HELPERS)
+            if variant == "v19":
+                src = _sub(src, '"eval_ids": EVAL_IDS,', '"eval_ids": EVAL_IDS, "info_eval_ids": INFO_EVAL_IDS, "guard_label": GUARD_LABEL, "info_label": "v19",')
+            src = _sub(src, "def worker_command():", HELPERS if variant != "v19" else HELPERS.replace(HELPERS_ASSERT_LINE, HELPER_CHECK_V19))
             if variant == "resume_clean":
                 src = _sub(src, "def worker_command():", HELPERS_RESUME.lstrip(chr(10)) + chr(10) * 2 + chr(10) + "def worker_command():")
         elif kind == "code" and "# CELL 5: run." in src:
@@ -264,6 +359,8 @@ def topup_transform(cells, approved_sha, variant="base"):
                 run_branch = RUN_BRANCH_RESUME
             elif variant == "restart_lr2e5":
                 run_branch = RUN_BRANCH_RESTART_CHECK + RUN_BRANCH
+            elif variant == "v19":
+                run_branch = RUN_BRANCH_V19 % {"rev": V19_INIT_REVISION}
             src = _sub(src, '''    RESUME_PATH = find_resume()
     launch(phase="full", resume_path=RESUME_PATH)''', run_branch)
         out.append((kind, src))
@@ -273,7 +370,7 @@ def topup_transform(cells, approved_sha, variant="base"):
 def build_topup(variant="base", out=None):
     worker = io.open(os.path.join(HERE, "train_worker.py"), encoding="utf-8", newline="").read().replace(chr(13) + chr(10), chr(10))
     cells = []
-    for kind, src in topup_transform(K.CELLS, approved_v18_sha(), variant):
+    for kind, src in topup_transform(K.CELLS, approved_v19_sha() if variant == "v19" else approved_v18_sha(), variant):
         src = src.replace("__WORKER_SRC__", repr(worker)).replace("__WORKER_SHA256__", hashlib.sha256(worker.encode("utf-8")).hexdigest())
         lines = src.split(chr(10))
         cell = {"cell_type": kind, "metadata": {}, "source": [l + chr(10) for l in lines[:-1]] + [lines[-1]]}
@@ -289,6 +386,10 @@ def build_topup(variant="base", out=None):
 
 
 if __name__ == "__main__":
+    if "--v19" in sys.argv:                      # ONLY the v19 top-up notebook: the v18 notebooks are historical records and are never regenerated by this flag
+        nb = build_topup("v19", V19_OUT)
+        print("wrote", V19_OUT, "|", len(nb["cells"]), "cells | variant v19 | approved sha", approved_v19_sha() or "(EMPTY: the notebook refuses to run)")
+        sys.exit(0)
     for variant, out in (("base", TOPUP_OUT), ("resume_clean", RESUME_OUT), ("restart_lr2e5", RESTART_OUT)):
         nb = build_topup(variant, out)
         print("wrote", out, "|", len(nb["cells"]), "cells | variant", variant)
