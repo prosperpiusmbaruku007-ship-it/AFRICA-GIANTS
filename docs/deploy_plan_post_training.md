@@ -164,6 +164,11 @@ Procedure (R16, exactly):
 - **Live checks after the deploy (each one a request whose answer differs before and after):** "service levy ya halmashauri ni asilimia ngapi?" must return **0.25%** (not 0.3%); "hotel levy ni asilimia ngapi?" must return **2%**; a Zanzibar form of each ("service levy Zanzibar ni asilimia ngapi?") must NOT be answered from these Mainland-only facts (audit A13 is the offline twin of this check); a negative control (a PAYE or NSSF question) must be unchanged.
 - Owed beside it: `tests/test_facts_index_sync.py` PINNED entries `pending_r15` for the 15 keys must be removed when the regen lands.
 
+## DEPLOY-PLAN ITEM (founder, 2026-12-18): the two BRELA line items the October 2026 schedule no longer lists
+`memorandum_articles_of_association_filing_fee` (June 2026: TZS 66,000) and `stamp_duty_form_14b_fee` (June 2026: TZS 1,200) are NOT stated by the 373-row index that landed on 2026-12-18 (the rebuilt BRELA fee passage correctly omits them), and the third vanished item, `stamp_duty_per_copy_memorandum_articles_copy` (TZS 10,000), is in the same position (the sync check passes it only by a coincidence of figures: another fee in the passage is also TZS 10,000). **Absence is not a value:** abolished, folded into another fee and relocated to a page we have not fetched give three different pieces of advice, and no capture distinguishes them (`_unresolved_items.brela_vanished_fee_line_items`). The locked facts were deliberately not edited and the sync check carries the two group-passage drifts as KNOWN (`tests/test_facts_index_sync.py`).
+- **Before the deploy:** decide, per item, between (a) keep silent (a user asking is told to confirm with BRELA), (b) find the instrument (the Companies (Fees) Regulations; routes in `_unresolved_items.brela_companies_fees_regulations`) and re-state with its date.
+- **Live check after the deploy:** ask for the memorandum / Form 14b fee and confirm the reply neither states the June figure nor invents a new one (it should send the user to BRELA).
+
 ## Summary order
 
 1. Dry run, then the Kaggle regen, then one artifacts commit with `rag_fact_count` 238.
