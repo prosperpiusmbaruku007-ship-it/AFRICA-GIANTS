@@ -1350,6 +1350,12 @@ if _os.path.exists(_V19_SUPP_PATH):    # 2026-12-16 batch 9: extra aliases for t
         assert _k in _V19_ROWS, _k
         _V19_ALIASES[_k] = _V19_ALIASES.get(_k, []) + [_a for _a in _al if _a not in _V19_ALIASES.get(_k, [])]
 
+_V19_FIX_PATH = _os.path.join(_HERE_V19, '..', 'docs', 'answer_statements', 'v19_batch_10_alias_fix_2026_12_18.json')
+if _os.path.exists(_V19_FIX_PATH):    # 2026-12-18 batch 10 (founder, Part B): retrieval-only aliases on EXISTING rows that the v19 rows displaced out of the regen's critical top 3 (never served text)
+    for _k, _al in _read_json(_V19_FIX_PATH)['rows'].items():
+        assert _k not in _V19_ROWS and not _k.startswith('_'), _k    # existing rows only; the new rows' aliases live in batch 8/9
+        _V19_ALIASES[_k] = _V19_ALIASES.get(_k, []) + [_a for _a in _al if _a not in _V19_ALIASES.get(_k, [])]
+
 _V19_REVERTS_PATH = _os.path.join(_HERE_V19, 'v19_alias_reverts.json')
 _V19_REVERTED = frozenset(_read_json(_V19_REVERTS_PATH)['reverted']) if _os.path.exists(_V19_REVERTS_PATH) else frozenset()    # rows whose aliases HURT their own leave-one-out rank (eval/index_quality/v19_rank_check_2026_12_16.py)
 

@@ -1,0 +1,29 @@
+{
+ "_what": "2026-12-18 batch 10 (founder, Part B): RETRIEVAL-ONLY aliases (embedded copy, never served) on existing rows that the v19 rows displaced from the regen's critical top 3 / the nat_23 rank gate. No served text, guard, tolerance or gate changed.",
+ "rows": {
+  "sdl_exemption_categories": [
+   "nani amesamehewa kulipa SDL",
+   "waajiri waliosamehewa SDL",
+   "mwajiri gani hatozwi SDL"
+  ],
+  "vat_standard_rate": [
+   "VAT ni asilimia ngapi kwenye bei ya bidhaa",
+   "kiwango cha VAT cha kuweka kwenye mauzo",
+   "nitoze VAT kiasi gani kwa mteja"
+  ],
+  "minimum_turnover_tax": [
+   "kampuni yenye hasara kila mwaka inalipa kodi gani",
+   "kodi ya kampuni inayopata hasara miaka mingi mfululizo",
+   "kodi ya chini ya mauzo kwa kampuni ya hasara"
+  ],
+  "late_return_penalty": [
+   "faini ya kuchelewa kuwasilisha return ya VAT",
+   "nimechelewa kuwasilisha return ya VAT, faini ni shilingi ngapi",
+   "adhabu ya return ya VAT iliyochelewa"
+  ],
+  "sdl_rate": [
+   "SDL rate Tanzania asilimia ngapi",
+   "nina wafanyakazi na mishahara jumla, mafunzo ni kiasi gani"
+  ]
+ }
+}
