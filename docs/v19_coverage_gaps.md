@@ -1,6 +1,6 @@
 # v18 coverage gaps (measured against `docs/decisions/2026-12-12_v18_coverage_floors.md`)
 
-Data: `datasets/qwen17_v19` (audit report sha256 `df6c3a38e65c5389039d1af8659350ef9a72f07905fc106b98259d7b4ea75da8`), 11452 rows. Harness: `eval/controls/measure_v19_coverage_floors_2026_12_16.py` (read-only). Floors and definitions are the pre-registered ones; nothing was tuned. Nothing was authored or rebuilt.
+Data: `datasets/qwen17_v19` (audit report sha256 `c5ce0c9b79b2a9b5e338668d547d341b8a32f6bc4b5d4116df07b6fbb29c7ab2`), 11460 rows. Harness: `eval/controls/measure_v19_coverage_floors_2026_12_16.py` (read-only). Floors and definitions are the pre-registered ones; nothing was tuned. Nothing was authored or rebuilt.
 
 **140 gaps** across floors a-f (a 8, b 102, c 30). 230 servable locked facts measured; 2 facts are UNDER-SOURCED for valid (fewer than 6 situations in total, so the valid floor does not apply).
 
@@ -10,13 +10,13 @@ Data: `datasets/qwen17_v19` (audit report sha256 `df6c3a38e65c5389039d1af8659350
 | what | side | current | floor |
 |---|---|---|---|
 | topic efd | train | 14 | 150 |
-| topic efd | valid | 18 | 30 |
+| topic efd | valid | 21 | 30 |
 | topic minimum_wage | train | 25 | 150 |
 | topic non_citizen_rules | train | 39 | 150 |
 | topic osha | train | 11 | 150 |
-| topic sdl | train | 75 | 150 |
+| topic sdl | train | 76 | 150 |
 | topic trademarks_ip | train | 91 | 150 |
-| topic withholding_tax | train | 64 | 150 |
+| topic withholding_tax | train | 63 | 150 |
 
 ## Floor e: topic share of the writer rows (<= 20%): 0 gap(s)
 
@@ -72,7 +72,7 @@ Data: `datasets/qwen17_v19` (audit report sha256 `df6c3a38e65c5389039d1af8659350
 | fact business_licence_late_penalty [business_licence_levies] | train | 0 | 5 |
 | fact business_licence_one_per_place [business_licence_levies] | train | 0 | 5 |
 | fact business_licence_penalty_trading_without [business_licence_levies] | train | 0 | 5 |
-| fact business_licence_penalty_within_21_days [business_licence_levies] | train | 1 | 5 |
+| fact business_licence_penalty_within_21_days [business_licence_levies] | train | 0 | 5 |
 | fact business_licence_renewal_tax_clearance [business_licence_levies] | train | 0 | 5 |
 | fact business_licence_who_needs [business_licence_levies] | train | 0 | 5 |
 | fact cma_ex_parte_and_revision_time_limits [employment_terms] | train | 4 | 5 |
@@ -84,7 +84,7 @@ Data: `datasets/qwen17_v19` (audit report sha256 `df6c3a38e65c5389039d1af8659350
 | fact council_service_levy_non_corporate_schedule_conflict_current [business_licence_levies] | train | 1 | 5 |
 | fact council_service_levy_rate_current [business_licence_levies] | train | 0 | 5 |
 | fact council_service_levy_who_pays_threshold [business_licence_levies] | train | 0 | 5 |
-| fact dividend_withholding_rate [withholding_tax] | train | 2 | 5 |
+| fact dividend_withholding_rate [withholding_tax] | train | 1 | 5 |
 | fact elra_application_scope [employment_terms] | train | 0 | 5 |
 | fact elra_night_work [employment_terms] | train | 1 | 5 |
 | fact elra_other_paid_leave [employment_terms] | train | 1 | 5 |
@@ -174,9 +174,9 @@ Data: `datasets/qwen17_v19` (audit report sha256 `df6c3a38e65c5389039d1af8659350
 ### a: writer answers per topic (train / valid)
 | topic | train | valid |
 |---|---|---|
-| business_licence_levies | 22 | 88 |
-| company_registration | 309 | 353 |
-| efd | 14 | 18 |
+| business_licence_levies | 21 | 88 |
+| company_registration | 310 | 353 |
+| efd | 14 | 21 |
 | employment_terms | 503 | 391 |
 | income_tax | 403 | 264 |
 | minimum_wage | 25 | 85 |
@@ -184,33 +184,33 @@ Data: `datasets/qwen17_v19` (audit report sha256 `df6c3a38e65c5389039d1af8659350
 | nssf | 264 | 181 |
 | osha | 11 | 93 |
 | paye | 188 | 132 |
-| sdl | 75 | 64 |
+| sdl | 76 | 69 |
 | tax_administration | 537 | 296 |
 | trademarks_ip | 91 | 49 |
 | vat | 175 | 403 |
 | wcf | 492 | 321 |
-| withholding_tax | 64 | 51 |
+| withholding_tax | 63 | 51 |
 
-### e: share of the writer rows by topic (train 3267 rows, valid 2808 rows)
+### e: share of the writer rows by topic (train 3267 rows, valid 2816 rows)
 | topic | train share | valid share |
 |---|---|---|
-| business_licence_levies | 0.0086 | 0.0381 |
-| company_registration | 0.1044 | 0.1143 |
-| efd | 0.0009 | 0.0089 |
-| employment_terms | 0.1714 | 0.1293 |
-| income_tax | 0.1316 | 0.0954 |
-| minimum_wage | 0.0009 | 0.0171 |
-| non_citizen_rules | 0.0049 | 0.073 |
-| nssf | 0.0823 | 0.0556 |
-| osha | 0.0006 | 0.0157 |
+| business_licence_levies | 0.0083 | 0.038 |
+| company_registration | 0.1047 | 0.114 |
+| efd | 0.0009 | 0.0099 |
+| employment_terms | 0.1714 | 0.1289 |
+| income_tax | 0.1316 | 0.0952 |
+| minimum_wage | 0.0009 | 0.017 |
+| non_citizen_rules | 0.0049 | 0.0728 |
+| nssf | 0.0823 | 0.0554 |
+| osha | 0.0006 | 0.0156 |
 | other | 0 | 0.0036 |
-| paye | 0.0407 | 0.0427 |
-| sdl | 0.0092 | 0.0217 |
-| tax_administration | 0.1852 | 0.1136 |
-| trademarks_ip | 0.0309 | 0.0214 |
-| vat | 0.0432 | 0.1343 |
-| wcf | 0.1671 | 0.0944 |
-| withholding_tax | 0.0181 | 0.021 |
+| paye | 0.0407 | 0.0426 |
+| sdl | 0.0095 | 0.0234 |
+| tax_administration | 0.1852 | 0.1133 |
+| trademarks_ip | 0.0309 | 0.0213 |
+| vat | 0.0432 | 0.1339 |
+| wcf | 0.1671 | 0.0941 |
+| withholding_tax | 0.0178 | 0.021 |
 
 ### c: understand rules
 | rule | train | valid |
@@ -294,17 +294,18 @@ abstain share of the train answers: 0.1679; audit failures in the pinned report:
 | brela_striking_off_non_filing | company_registration | 0 | 2 | 13 | 16 |
 | business_licence_eligibility_age_other_permits | business_licence_levies | 0 | 2 | 2 | 8 |
 | business_licence_fee_paid_where | business_licence_levies | 0 | 2 | 1 | 9 |
-| business_licence_group_a_brela_vs_council | business_licence_levies | 0 | 1 | 3 | 8 |
+| business_licence_group_a_brela_vs_council | business_licence_levies | 0 | 1 | 2 | 8 |
 | business_licence_late_penalty | business_licence_levies | 0 | 1 | 2 | 10 |
 | business_licence_one_per_place | business_licence_levies | 0 | 2 | 2 | 8 |
 | business_licence_penalty_trading_without | business_licence_levies | 0 | 2 | 2 | 9 |
+| business_licence_penalty_within_21_days | business_licence_levies | 0 | 2 | 2 | 5 |
 | business_licence_renewal_tax_clearance | business_licence_levies | 0 | 2 | 3 | 6 |
 | business_licence_who_needs | business_licence_levies | 0 | 0 | 6 | 8 |
 | corporate_income_tax_return | income_tax | 0 | 1 | 5 | 17 |
 | council_hotel_levy_rate_current | business_licence_levies | 0 | 2 | 4 | 9 |
 | council_service_levy_in_lieu_of_produce_cess | business_licence_levies | 0 | 1 | 7 | 8 |
 | council_service_levy_rate_current | business_licence_levies | 0 | 2 | 2 | 6 |
-| council_service_levy_who_pays_threshold | business_licence_levies | 0 | 2 | 7 | 8 |
+| council_service_levy_who_pays_threshold | business_licence_levies | 0 | 2 | 6 | 8 |
 | elra_application_scope | employment_terms | 0 | 1 | 16 | 16 |
 | elra_unfair_termination_six_months | employment_terms | 0 | 1 | 10 | 16 |
 | elra_unpaid_leave | employment_terms | 0 | 2 | 18 | 18 |
@@ -320,7 +321,7 @@ abstain share of the train answers: 0.1679; audit failures in the pinned report:
 | medical_services_vat_exempt | vat | 0 | 2 | 5 | 14 |
 | nssf_coverage_scope | nssf | 0 | 1 | 5 | 8 |
 | objection_extension_statutory_right | tax_administration | 0 | 2 | 11 | 15 |
-| osha_registration_before_operations | osha | 0 | 3 | 4 | 7 |
+| osha_registration_before_operations | osha | 0 | 3 | 4 | 8 |
 | penalty_fine_tanzanian_citizen | non_citizen_rules | 0 | 2 | 7 | 17 |
 | penalty_imprisonment_non_citizen | non_citizen_rules | 0 | 2 | 6 | 12 |
 | penalty_imprisonment_tanzanian_citizen | non_citizen_rules | 0 | 2 | 7 | 15 |
@@ -341,10 +342,10 @@ abstain share of the train answers: 0.1679; audit failures in the pinned report:
 | vat_withholding_mixed_supply | vat | 0 | 2 | 4 | 14 |
 | wcf_new_employer_registration | wcf | 0 | 82 | 22 | 95 |
 | business_licence_display_inspection | business_licence_levies | 1 | 2 | 6 | 6 |
-| business_licence_penalty_within_21_days | business_licence_levies | 1 | 2 | 3 | 5 |
 | commissioner_objection_deadline | tax_administration | 1 | 2 | 17 | 19 |
 | company_annual_return_deadline | company_registration | 1 | 31 | 9 | 45 |
 | council_service_levy_non_corporate_schedule_conflict_current | business_licence_levies | 1 | 2 | 3 | 9 |
+| dividend_withholding_rate | withholding_tax | 1 | 1 | 10 | 4 |
 | elra_night_work | employment_terms | 1 | 1 | 12 | 9 |
 | elra_other_paid_leave | employment_terms | 1 | 1 | 18 | 17 |
 | elra_sick_leave | employment_terms | 1 | 1 | 14 | 25 |
@@ -354,7 +355,7 @@ abstain share of the train answers: 0.1679; audit failures in the pinned report:
 | medicines_vat_exempt | vat | 1 | 2 | 8 | 15 |
 | osha_vs_wcf_roles | osha | 1 | 2 | 6 | 10 |
 | paye_bands_with_examples | paye | 1 | 3 | 10 | 12 |
-| sdl_base_includes_allowances | sdl | 1 | 2 | 10 | 7 |
+| sdl_base_includes_allowances | sdl | 1 | 2 | 10 | 8 |
 | severance_pay | employment_terms | 1 | 2 | 11 | 24 |
 | vat_education_services_exempt | vat | 1 | 2 | 7 | 22 |
 | vat_exempt_unprocessed_agricultural_produce | vat | 1 | 2 | 16 | 19 |
@@ -362,7 +363,6 @@ abstain share of the train answers: 0.1679; audit failures in the pinned report:
 | vat_late_registration_penalty | vat | 1 | 2 | 11 | 20 |
 | vat_residential_property_exempt | vat | 1 | 2 | 13 | 12 |
 | vat_withholding_goods | vat | 1 | 1 | 7 | 12 |
-| dividend_withholding_rate | withholding_tax | 2 | 1 | 11 | 4 |
 | elra_paid_leave_six_months | employment_terms | 2 | 1 | 14 | 14 |
 | employment_particulars_keeping | employment_terms | 2 | 2 | 10 | 18 |
 | paternity_leave_days | employment_terms | 2 | 61 | 21 | 78 |
@@ -502,7 +502,7 @@ abstain share of the train answers: 0.1679; audit failures in the pinned report:
 | tra_file_return_where | tax_administration | 6 | 4 | 15 | 10 |
 | vat_late_payment_consequence | vat | 6 | 4 | 14 | 8 |
 | maternity_leave_premature_birth | employment_terms | 7 | 1 | 21 | 22 |
-| sdl_threshold | sdl | 7 | 2 | 12 | 10 |
+| sdl_threshold | sdl | 7 | 2 | 13 | 12 |
 | vat_return_due_and_payment | vat | 7 | 3 | 12 | 4 |
 | vat_withholding_services | vat | 7 | 2 | 13 | 10 |
 | wcf_assessment_non_payment_offence | wcf | 7 | 2 | 15 | 3 |
@@ -517,6 +517,6 @@ abstain share of the train answers: 0.1679; audit failures in the pinned report:
 | maternity_leave_days | employment_terms | 12 | 2 | 26 | 22 |
 | wht_deadline | withholding_tax | 12 | 3 | 17 | 13 |
 | corporate_tax_rate | income_tax | 15 | 2 | 26 | 20 |
-| sdl_payer | sdl | 15 | 1 | 24 | 7 |
+| sdl_payer | sdl | 16 | 2 | 25 | 8 |
 | tin_apply_deadline | tax_administration | 22 | 2 | 39 | 22 |
 | paye_remittance_deadline | paye | 29 | 1 | 41 | 15 |

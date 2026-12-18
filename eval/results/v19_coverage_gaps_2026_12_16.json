@@ -1,6 +1,6 @@
 {
- "dataset_sha256_audit_report": "df6c3a38e65c5389039d1af8659350ef9a72f07905fc106b98259d7b4ea75da8",
- "rows": 11452,
+ "dataset_sha256_audit_report": "c5ce0c9b79b2a9b5e338668d547d341b8a32f6bc4b5d4116df07b6fbb29c7ab2",
+ "rows": 11460,
  "topics": [
   "business_licence_levies",
   "company_registration",
@@ -21,16 +21,16 @@
  ],
  "a": {
   "business_licence_levies": {
-   "train": 22,
+   "train": 21,
    "valid": 88
   },
   "company_registration": {
-   "train": 309,
+   "train": 310,
    "valid": 353
   },
   "efd": {
    "train": 14,
-   "valid": 18
+   "valid": 21
   },
   "employment_terms": {
    "train": 503,
@@ -61,8 +61,8 @@
    "valid": 132
   },
   "sdl": {
-   "train": 75,
-   "valid": 64
+   "train": 76,
+   "valid": 69
   },
   "tax_administration": {
    "train": 537,
@@ -81,7 +81,7 @@
    "valid": 321
   },
   "withholding_tax": {
-   "train": 64,
+   "train": 63,
    "valid": 51
   }
  },
@@ -146,7 +146,7 @@
    "topic": "business_licence_levies",
    "train": 0,
    "valid": 1,
-   "literal_train": 3,
+   "literal_train": 2,
    "literal_valid": 8
   },
   "business_licence_late_penalty": {
@@ -172,9 +172,9 @@
   },
   "business_licence_penalty_within_21_days": {
    "topic": "business_licence_levies",
-   "train": 1,
+   "train": 0,
    "valid": 2,
-   "literal_train": 3,
+   "literal_train": 2,
    "literal_valid": 5
   },
   "business_licence_renewal_tax_clearance": {
@@ -370,7 +370,7 @@
    "topic": "business_licence_levies",
    "train": 0,
    "valid": 2,
-   "literal_train": 7,
+   "literal_train": 6,
    "literal_valid": 8
   },
   "deduction_charitable_gifts_limit": {
@@ -459,9 +459,9 @@
   },
   "dividend_withholding_rate": {
    "topic": "withholding_tax",
-   "train": 2,
+   "train": 1,
    "valid": 1,
-   "literal_train": 11,
+   "literal_train": 10,
    "literal_valid": 4
   },
   "domestic_worker_minimum_wage": {
@@ -798,7 +798,7 @@
    "train": 0,
    "valid": 3,
    "literal_train": 4,
-   "literal_valid": 7
+   "literal_valid": 8
   },
   "osha_vs_wcf_roles": {
    "topic": "osha",
@@ -1001,7 +1001,7 @@
    "train": 1,
    "valid": 2,
    "literal_train": 10,
-   "literal_valid": 7
+   "literal_valid": 8
   },
   "sdl_calculation_example": {
    "topic": "sdl",
@@ -1033,17 +1033,17 @@
   },
   "sdl_payer": {
    "topic": "sdl",
-   "train": 15,
-   "valid": 1,
-   "literal_train": 24,
-   "literal_valid": 7
+   "train": 16,
+   "valid": 2,
+   "literal_train": 25,
+   "literal_valid": 8
   },
   "sdl_threshold": {
    "topic": "sdl",
    "train": 7,
    "valid": 2,
-   "literal_train": 12,
-   "literal_valid": 10
+   "literal_train": 13,
+   "literal_valid": 12
   },
   "severance_pay": {
    "topic": "employment_terms",
@@ -1965,14 +1965,14 @@
     "employment_terms": 0.1714,
     "wcf": 0.1671,
     "income_tax": 0.1316,
-    "company_registration": 0.1044,
+    "company_registration": 0.1047,
     "nssf": 0.0823,
     "vat": 0.0432,
     "paye": 0.0407,
     "trademarks_ip": 0.0309,
-    "withholding_tax": 0.0181,
-    "sdl": 0.0092,
-    "business_licence_levies": 0.0086,
+    "withholding_tax": 0.0178,
+    "sdl": 0.0095,
+    "business_licence_levies": 0.0083,
     "non_citizen_rules": 0.0049,
     "efd": 0.0009,
     "minimum_wage": 0.0009,
@@ -1980,24 +1980,24 @@
    }
   },
   "valid": {
-   "rows": 2808,
+   "rows": 2816,
    "share": {
-    "vat": 0.1343,
-    "employment_terms": 0.1293,
-    "company_registration": 0.1143,
-    "tax_administration": 0.1136,
-    "income_tax": 0.0954,
-    "wcf": 0.0944,
-    "non_citizen_rules": 0.073,
-    "nssf": 0.0556,
-    "paye": 0.0427,
-    "business_licence_levies": 0.0381,
-    "sdl": 0.0217,
-    "trademarks_ip": 0.0214,
+    "vat": 0.1339,
+    "employment_terms": 0.1289,
+    "company_registration": 0.114,
+    "tax_administration": 0.1133,
+    "income_tax": 0.0952,
+    "wcf": 0.0941,
+    "non_citizen_rules": 0.0728,
+    "nssf": 0.0554,
+    "paye": 0.0426,
+    "business_licence_levies": 0.038,
+    "sdl": 0.0234,
+    "trademarks_ip": 0.0213,
     "withholding_tax": 0.021,
-    "minimum_wage": 0.0171,
-    "osha": 0.0157,
-    "efd": 0.0089,
+    "minimum_wage": 0.017,
+    "osha": 0.0156,
+    "efd": 0.0099,
     "other": 0.0036
    }
   }
@@ -2019,7 +2019,7 @@
    "a",
    "topic efd",
    "valid",
-   18,
+   21,
    30
   ],
   [
@@ -2047,7 +2047,7 @@
    "a",
    "topic sdl",
    "train",
-   75,
+   76,
    150
   ],
   [
@@ -2061,7 +2061,7 @@
    "a",
    "topic withholding_tax",
    "train",
-   64,
+   63,
    150
   ],
   [
@@ -2131,7 +2131,7 @@
    "b",
    "fact business_licence_penalty_within_21_days [business_licence_levies]",
    "train",
-   1,
+   0,
    5
   ],
   [
@@ -2215,7 +2215,7 @@
    "b",
    "fact dividend_withholding_rate [withholding_tax]",
    "train",
-   2,
+   1,
    5
   ],
   [

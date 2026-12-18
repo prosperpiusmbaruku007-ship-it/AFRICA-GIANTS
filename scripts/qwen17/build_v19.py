@@ -350,7 +350,7 @@ def main(argv=None):
     new_train = [r for r in kept if r["split"] == "train"]
     new_valid = [r for r in kept if r["split"] == "valid"]
     # the v18-built part of the valid file (q18_*, not the frozen v17 yardstick) is judged by the v19 selection rules too (founder 2026-12-16, row q18_07843): a failing row is DROPPED, never edited
-    v19_names = {"A20", "A21", "A22", "A23"}
+    v19_names = {"A20", "A21", "A22", "A23", "A24"}
     frozen = AD._old_valid_ids()
     apply_part_fixes(B, AD, VP, old_valid, post_rep, frozen_ids=frozen)                            # the S1 line for a v18-built valid row; a frozen v17 valid row is never edited
     with io.open(os.path.join(REPO, "eval", "results", "topup_stop_conflicts_2026_12_12.json"), encoding="utf-8") as f_:

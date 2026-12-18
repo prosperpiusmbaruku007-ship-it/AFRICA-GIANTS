@@ -7,7 +7,10 @@ Four defects the founder found by reading, each now a pure function used by the 
       scores every sentence of the source statement by the (idf-weighted) question words it holds; a reply whose best sentence scores clearly below another sentence is wrong. Repair = lead + the top sentence (+ its antecedent).
   (d) LIST-ENTRY LEAD: a question that selects ONE entry of a list fact is answered with the heading and THAT entry only (`LISTS`, curated, validated against the statement text by tests/test_v19_select.py). A question that selects nothing keeps the full list.
 PURE: no build or audit import (the caller passes the sentence splitter results and the document frequencies). Importing this module does nothing (R40)."""
+import io
+import json
 import math
+import os
 import re
 
 # ---------------------------------------------------------------------------------------------- (a) a back-reference at the START of a reply
@@ -64,12 +67,19 @@ QUAL_SYN = [(re.compile(r"\b(?:kidogo|mdogo|ndogo|chache|kiwango\s+kidogo|asilim
             (re.compile(r"\bwapi\b|\bpapi\b|tovuti\s+gani|ofisi\s+gani|nipeleke\s+wapi", re.I), re.compile(r"\.go\.tz|\bportal\b|\bmtandao|\bofisi\b|\btovuti\b|\bbenki\b|\bwakala\b|Mahakama|\bhalmashauri\b|\bBRELA\b|\bTRA\b", re.I))]
 
 
+# 3-letter acronyms are the DISCRIMINATING words of a tax question ("VAT return" vs "ritani za SDL, PAYE"): the 4-letter floor dropped them, so a question about the VAT return scored the VAT sentence like any other sentence about a return
+# (founder verdict 2026-12-17, q19_00419; root cause 1 of the wrong-limb defect). Kept by listing, not by lowering the floor (a floor of 3 would keep "ndi", "kwa", "hii").
+ACRONYMS = frozenset({"vat", "sdl", "tra", "tin", "wcf", "cma", "efd", "bos", "nssf", "paye", "osha", "brela"})
+# English or code-switched question words -> the Swahili word the statement uses (root cause 2: "password" never matched "nywila", so a question about a forgotten password scored the sentence that says "nywila (password)" no better than its neighbours)
+SYN = {"password": ("nywila",), "return": ("ritani",), "returns": ("ritani",), "online": ("mtandao", "mtandaoni"), "mediation": ("usuluhishi",), "deadline": ("ifikapo", "tarehe"), "form": ("fomu",)}
+
+
 def _words(text, min_len=4):
-    return {w for w in re.findall(r"[^\W\d_]+", (text or "").lower()) if len(w) >= min_len}
+    return {w for w in re.findall(r"[^\W\d_]+", (text or "").lower()) if len(w) >= min_len or w in ACRONYMS}
 
 
 def _match(w, x):
-    if w == x:
+    if w == x or x in SYN.get(w, ()):
         return True
     if len(w) >= 5 and len(x) >= 5:
         return _stem5(w) in x or _stem5(x) in w
@@ -214,10 +224,72 @@ def entry_count(sid, answer):
     return sum(1 for clause, _rx in spec["entries"] if clause.split(" (")[0].split(",")[0].strip().lower()[:30] in (answer or "").lower())
 
 
+# ---------------------------------------------------------------------------------------------- (e) THE ASKED LIMBS: sentences the advisor read and pinned (founder verdict 2026-12-17, spec AN19)
+_ASKED = None
+_ASKED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "v19_asked_limbs.json")
+
+
+def _norm_q(q):
+    return re.sub(r"[^\w\s]", "", (q or "").lower()).split()
+
+
+def asked_entries():
+    """The entries of docs/v19_asked_limbs.json (loaded once). Missing file = no pins: the audit's own test asserts the file loads."""
+    global _ASKED
+    if _ASKED is None:
+        with io.open(_ASKED_PATH, encoding="utf-8") as f:
+            _ASKED = json.load(f)["entries"]
+    return _ASKED
+
+
+def asked_limbs(sid, question, stmt_sents):
+    """The sentence indexes (ascending) the question asks for, when an entry of the registry pins this (statement, question); else None. A prefix that does not identify exactly one sentence of the statement raises: a pin that silently
+    matched nothing would look exactly like an unpinned question (R20)."""
+    key = (sid or "")[3:] if (sid or "").startswith("ap:") else sid
+    qn = " ".join(_norm_q(question))
+    for e in asked_entries():
+        if e["source"] != key:
+            continue
+        if ("q_eq" in e and " ".join(_norm_q(e["q_eq"])) == qn) or ("q_has" in e and " ".join(_norm_q(e["q_has"])) in qn):
+            idx = []
+            for pre in e["reply"]:
+                hit = [i for i, st in enumerate(stmt_sents) if st.strip().startswith(pre)]
+                if len(hit) != 1:
+                    raise ValueError("asked-limb prefix %r identifies %d sentences of %s" % (pre, len(hit), key))
+                idx.append(hit[0])
+            return sorted(set(idx))
+    return None
+
+
+def limb_problem(sid, question, reply_sents, stmt_sents, df=None, n=1):
+    """None, or why the reply is not the limb(s) the question asks for. A pinned question: the reply is EXACTLY the pinned sentences (verbatim). Any other question: the single clearly best-scoring sentence of the statement (the improved scorer:
+    acronyms and synonyms kept) must be in the reply; 'clearly' = at least the floor and 25% above every other sentence, so a tie or a near-tie is never a verdict. A reply that is not made of statement sentences is not judged."""
+    if len(stmt_sents) < 2 or not reply_sents or any(x not in stmt_sents for x in reply_sents):
+        return None
+    pin = asked_limbs(sid, question, stmt_sents)
+    have = sorted({stmt_sents.index(x) for x in reply_sents})
+    if pin is not None:
+        return None if have == pin else "the question asks for sentence(s) %s of its statement, the reply has %s: %s" % ([i + 1 for i in pin], [i + 1 for i in have], " | ".join(stmt_sents[i][:50] for i in pin))
+    qw = qwords(question, df, n)
+    if not qw:
+        return None
+    sc = [score(qw, st, question) for st in stmt_sents]
+    order = sorted(range(len(sc)), key=lambda i: (-sc[i], i))
+    top, second = order[0], order[1]
+    floor = 1.0 if df is None else 1.2
+    if sc[top] >= floor and sc[top] >= 1.25 * sc[second] and top not in have:
+        return "the sentence that answers the question best is missing from the reply: " + stmt_sents[top][:70]
+    return None
+
+
 # ---------------------------------------------------------------------------------------------- the REPAIR the build applies (and the audit re-derives)
 def fix_reply(question, sid, rest_sents, stmt_sents, df=None, n=1):
     """(new_reply_sentences, reason) or (None, None). `rest_sents` are the sentences of the reply with its yes/no lead removed; `stmt_sents` the sentences of the source statement. Order of the rules: a list entry (d), the sentence that answers this
     question (b/c), a back-reference start (a). Never called for a reply carrying S1 ('Sina taarifa kuhusu ...') or built from several sources: the caller skips those."""
+    pin = asked_limbs(sid, question, stmt_sents)
+    if pin is not None:                                                        # (e) the advisor read this question against this statement: the reply is exactly the pinned sentences
+        new = [stmt_sents[i] for i in pin]
+        return (new, "e") if new != list(rest_sents) else (None, None)
     lr = list_reply(sid, question)
     if lr is not None:
         new = re.split(r"(?<=[.!?])\s+", lr.strip())

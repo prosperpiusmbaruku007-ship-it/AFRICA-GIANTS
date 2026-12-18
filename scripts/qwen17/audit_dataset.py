@@ -104,6 +104,23 @@ def a3(r, B=None):
     return out
 
 
+def _is_pinned_reply(r, B):
+    """True when the row's reply is EXACTLY the sentences the advisor pinned for this (statement, question) (docs/v19_asked_limbs.json, spec AN19). The advisor read the statement against the question, so the generic heuristics that guess which
+    sentences a question wants (A4's headline / figure rules, A12's cue words) do not overrule it; A24 judges the same row exactly. Never true for a question that is not pinned."""
+    sid = r.get("source") or ""
+    if r.get("kind") != "answer" or not r.get("covers") or "+" in sid or sid not in B.SOURCES:
+        return False
+    import v18_ground as _G
+    import v19_select as VS
+    st = _sent_split(B.SOURCES[sid]["text"])
+    pin = VS.asked_limbs(sid, r["question"], st)
+    if pin is None:
+        return False
+    lead, rest = _lead_split(r["answer"])
+    rest = re.sub(r"\s*Sina taarifa kuhusu [^.]+\.", "", _G.WHERE_RX.sub("", rest)).strip()
+    return _sent_split(rest) == [st[i] for i in pin]
+
+
 def a4(r, B):
     if r["kind"] != "answer" or not r.get("covers") or not str(r.get("source", "")).startswith("ap:") or "+" in r["source"]:
         return []
@@ -127,6 +144,8 @@ def a4(r, B):
     allowed = set(sents) | set(SR.SELF_CONTAINED.get(x) for x in sents if x in SR.SELF_CONTAINED)      # a founder-given self-contained form of a dependent sentence is pinned too
     if any(p not in allowed for p in parts):
         return ["answer sentence not in the pinned statement"]
+    if _is_pinned_reply(r, B):
+        return []          # the advisor pinned this question's limbs (v19_select / A24): the headline and figure heuristics below do not overrule a read
     if len(sents) > 1 and (not lead or parts == [sents[0]]):                # GENERALISED 2026-12-08: a yes/no that opens on the default first sentence follows the same figure rule
         rx0 = B.CUES.get(r.get("ask_type") or "other")
         kept = _nums(" ".join(parts))
@@ -240,6 +259,8 @@ def a10(r, B=None):
     if r["kind"] != "answer" or not r.get("covers"):
         return []
     import build_dataset as BD0
+    if _is_pinned_reply(r, BD0):
+        return []          # the advisor pinned this question's limbs (spec AN19): A24 judges the row exactly
     if r["id"] not in _old_valid_ids():
         facts_all = " ".join(r.get("facts") or [])
         for qrx, covered, phrase in BD0.qual_entries(r.get("source")):          # limb (c) (founder, 2026-12-12, row q18_07498): a qualifier of the question that NO fact carries ('kustaafu mapema') must be named with S1, never silently ignored
@@ -329,7 +350,7 @@ def a12(r, B=None):
     import build_dataset as BD
     import multipart as MP
     rx = BD.CUES.get(r.get("ask_type"))
-    if not rx or not r.get("facts") or not BD._multipart(r["question"]):
+    if not rx or not r.get("facts") or not BD._multipart(r["question"]) or _is_pinned_reply(r, BD):
         return []
     lead, reply = _lead_split(r["answer"])
     rw = BD._words6(reply)
@@ -516,6 +537,8 @@ def a21(r, B=None):
     import v19_select as VS
     df, n = _sel_df(BD)
     st = _sent_split(_stmt_text(r, B))
+    if VS.asked_limbs(r.get("source"), r["question"], st) is not None:       # the advisor pinned this question's limbs: A24 judges it exactly, the scorer never overrules a pin
+        return []
     t = VS.better_sentence(r["question"], _reply_sentences(r), st, df, n)
     if t is not None:
         return ["a sentence of the statement answers the question better than the reply's: " + st[t][:70]]
@@ -552,8 +575,23 @@ def a23(r, B=None):
     return ["a part of the question is neither answered from a shown fact nor named in an S1 line: " + owed[0][0]] if owed else []
 
 
+def a24(r, B=None):
+    """A24 asked_limb_present (founder verdict 2026-12-17, row q19_03160 and the advisor's read of every distinct partial v19 reply; spec AN19). A reply that quotes only PART of its statement must carry the sentence(s) the question asks for: for a question the
+    advisor pinned (docs/v19_asked_limbs.json) exactly those sentences, for any other question the one clearly best-scoring sentence (acronyms and synonyms kept). The complement case (the reply is the OTHER limb and omits the asked one) fails both ways.
+    v19_select.limb_problem; the build repairs with the same registry (v19_select.fix_reply rule e)."""
+    if not _v19_scope(r):
+        return []
+    import build_dataset as BD
+    import v19_select as VS
+    df, n = _sel_df(BD)
+    st = _sent_split(_stmt_text(r, B))
+    reply = [x for x in _reply_sentences(r) if not x.startswith("Tazama ")]       # the where-address sentence is added by the build after the selection, it is not a limb
+    why = VS.limb_problem(r.get("source"), r["question"], reply, st, df, n)
+    return [why] if why else []
+
+
 # A1-A19 above are FROZEN: approved records re-derive from `CHECKS` (relabel_old_conflicts.py, topup_stop_conflicts.py, the v17 / v18 audits), so a new rule must never be added to it. The v19 rules live in ALL_CHECKS, used by the v19 build and the v19 audit.
-ALL_CHECKS = CHECKS + [("A20_no_dangling_back_reference_start", a20), ("A21_reply_answers_this_question", a21), ("A22_list_entry_lead", a22), ("A23_every_part_answered_or_s1", a23)]
+ALL_CHECKS = CHECKS + [("A20_no_dangling_back_reference_start", a20), ("A21_reply_answers_this_question", a21), ("A22_list_entry_lead", a22), ("A23_every_part_answered_or_s1", a23), ("A24_asked_limb_present", a24)]
 
 
 def audit(rows, B, checks=None):
@@ -627,6 +665,7 @@ def plant(B):
                                               _stmt="Kesi ikisikilizwa upande mmoja, aliyeathirika anaweza kuomba ndani ya siku 14. Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita."),
         "A22_list_entry_lead": ans("SDL haitozwi kwa: taasisi za Serikali zinazofadhiliwa kikamilifu na Serikali, balozi, mashirika ya hisani, taasisi za dini kwa wafanyakazi wa ibada, mafundisho ya dini au afya ya umma tu.", ["x"], question="kanisa letu lina wafanyakazi, SDL inatozwa?", source="ap:sdl_exemption_categories"),
         "A23_every_part_answered_or_s1": ans("Faini ya OSHA ni TZS 1,000,000 hadi TZS 5,000,000.", ["Faini ya OSHA ni TZS 1,000,000 hadi TZS 5,000,000."], question="Faini ya OSHA kwa kutosajili ni kiasi gani, na kifungu chake ni kipi?"),
+        "A24_asked_limb_present": ans("Jina la mtumiaji kwenye Taxpayer Portal ya TRA ni TIN yako, na unahitaji nywila (password) uliyoibadilisha baada ya kupewa TIN. Ukipata ujumbe kuwa TIN haipo, huenda TIN yako haitumiki: weka namba yako ya NIDA na namba ya simu kwenye dirisha la kujisajili.", ["x"], question="Nimesahau password ya Taxpayer Portal ya TRA, nifanyeje?", source="ap:tra_portal_login", _stmt="Jina la mtumiaji kwenye Taxpayer Portal ya TRA ni TIN yako, na unahitaji nywila (password) uliyoibadilisha baada ya kupewa TIN. Ukisahau nywila, unaiweka upya na TRA inakutumia OTP kwenye simu yako. Ukipata ujumbe kuwa TIN haipo, huenda TIN yako haitumiki: weka namba yako ya NIDA na namba ya simu kwenye dirisha la kujisajili."),
     }
     good = {
         "A1_answer_numbers_in_facts": ans("Kiwango ni asilimia 3.5.", ["SDL ni asilimia 3.5"]),
@@ -651,6 +690,7 @@ def plant(B):
                                               _stmt="Kesi ikisikilizwa upande mmoja, aliyeathirika anaweza kuomba ndani ya siku 14. Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita."),
         "A22_list_entry_lead": ans("SDL haitozwi kwa: taasisi za dini kwa wafanyakazi wa ibada, mafundisho ya dini au afya ya umma tu.", ["x"], question="kanisa letu lina wafanyakazi, SDL inatozwa?", source="ap:sdl_exemption_categories"),
         "A23_every_part_answered_or_s1": ans("Faini ya OSHA ni TZS 1,000,000 hadi TZS 5,000,000. Sina taarifa kuhusu kifungu cha sheria.", ["Faini ya OSHA ni TZS 1,000,000 hadi TZS 5,000,000."], question="Faini ya OSHA kwa kutosajili ni kiasi gani, na kifungu chake ni kipi?"),
+        "A24_asked_limb_present": ans("Ukisahau nywila, unaiweka upya na TRA inakutumia OTP kwenye simu yako.", ["x"], question="Nimesahau password ya Taxpayer Portal ya TRA, nifanyeje?", source="ap:tra_portal_login", _stmt="Jina la mtumiaji kwenye Taxpayer Portal ya TRA ni TIN yako, na unahitaji nywila (password) uliyoibadilisha baada ya kupewa TIN. Ukisahau nywila, unaiweka upya na TRA inakutumia OTP kwenye simu yako. Ukipata ujumbe kuwa TIN haipo, huenda TIN yako haitumiki: weka namba yako ya NIDA na namba ya simu kwenye dirisha la kujisajili."),
     }
     fn = dict(ALL_CHECKS)
     return ({k: bool(fn[k](r, B)) for k, r in bad.items()}, {k: not fn[k](r, B) for k, r in good.items()})
