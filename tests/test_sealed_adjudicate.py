@@ -21,6 +21,17 @@ import test_eval_sealed_v19 as T     # noqa: E402
 WRONG = ["ANS_001", "ANS_020", "ANS_021", "ANS_040"]
 
 
+@pytest.fixture
+def tmp_path():
+    """Overrides pytest's tmp_path: the pre-push hook points TEMP INSIDE the repo (.git/prepush/tmp), and the tool correctly refuses a folder inside the repo. Every test here needs a real folder OUTSIDE it, which is the condition the tool exists to enforce."""
+    import pathlib
+    import tempfile
+    d = pathlib.Path(tempfile.mkdtemp(prefix="sealed_adj_test_", dir=os.path.dirname(REPO)))
+    assert not str(d).startswith(REPO + os.sep)
+    yield d
+    shutil.rmtree(d, ignore_errors=True)
+
+
 def _setup(tmp_path, wrong=WRONG):
     rows, path, sha = T._synthetic(tmp_path)
     d = tmp_path / "private"
