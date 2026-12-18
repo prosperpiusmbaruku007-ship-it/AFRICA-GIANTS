@@ -21,6 +21,15 @@ from chike.core_v2 import phrase as PH  # noqa: E402
 INDEX = json.load(open(os.path.join(ROOT, "chike-inference", "rag_facts_text.json"), encoding="utf-8"))
 
 
+def row_by_key(key):
+    """2026-12-18: the v19 index rewrote some served rows in Swahili (royalties_wht_rate, gn487a_nature), so a text prefix no longer finds them; the fact key does (the served index is the builder's order)."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import precompute_rag_embeddings as pre
+    _t, _k, _ = pre.build_fact_texts()
+    assert len(_t) == len(INDEX) and INDEX == _t, "the committed index no longer equals build_fact_texts()"
+    return INDEX[_k.index(key)]
+
+
 def row(prefix):
     hit = [t for t in INDEX if t.startswith(prefix)]
     assert len(hit) == 1, (prefix, len(hit))
@@ -33,10 +42,10 @@ OSHA_250 = row("course fee: UNCONFIRMED: '250,000 TZS'")
 RENT = [t for t in INDEX if t.startswith("Unalipa pango la ofisi")][0]
 PROF = [t for t in INDEX if t.startswith("Kodi ya zuio kwa mshauri")][0]
 DIVIDEND = [t for t in INDEX if t.startswith("Gawio (dividend)")][0]
-ROYALTY = row("royalties wht rate")
+ROYALTY = row_by_key("royalties_wht_rate")
 DIRECTOR = row("wht director fees")
 AMT = [t for t in INDEX if t.startswith("Kampuni yenye hasara miaka mitatu")][0]
-GN_NATURE, GN_DEF, GN_MARRY = row("gn487a nature"), row("gn487a mgeni cap357 definition"), [t for t in INDEX if t.startswith("Kuoa au kuolewa")][0]
+GN_NATURE, GN_DEF, GN_MARRY = row_by_key("gn487a_nature"), row("gn487a mgeni cap357 definition"), [t for t in INDEX if t.startswith("Kuoa au kuolewa")][0]
 
 # the four live questions and the replies the deployed stack gave (artifact: eval/results/verify_oos_terms_deploy_live_2026_12_02.json)
 Q_CLASS_C = "Ada ya kibali cha makazi Class C Tanzania ni kiasi gani?"

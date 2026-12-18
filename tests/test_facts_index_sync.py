@@ -74,6 +74,14 @@ KNOWN_PENDING_R15_GROUP_DRIFT = {
     # eval/index_quality/sweep_superseded_values_in_built_index.py, whose population is every
     # fact carrying a `superseded_value` field.
 
+    # ---- 2026-12-18 (v19 landing): THE THREE JUNE LINE ITEMS THE OCTOBER BRELA SCHEDULE NO LONGER LISTS ----------------------
+    # memorandum/articles filing TZS 66,000, stamp duty per copy TZS 10,000, Form 14b TZS 1,200 (CLAUDE.md Section 11, BRELA block; `_unresolved_items.brela_vanished_fee_line_items`).
+    # The held regen shipped the rebuilt group passage, which correctly no longer states them: ABSENCE IS NOT A VALUE (abolished, folded into another fee and relocated are three answers giving three different advice, and no capture
+    # distinguishes them), so the LOCKED FACTS were deliberately not edited and the index deliberately does not assert them. The check flags the two whose figures are not in the passage; the third (stamp_duty_per_copy_memorandum_articles_copy,
+    # TZS 10,000) resolves CLEAN by the coincidence recorded in the certified_copy note below (the passage contains "10,000" as a different fee). This entry is the worklist, not a silence: it clears when an instrument is found.
+    "memorandum_articles_of_association_filing_fee": "June 2026 figure TZS 66,000, absent from the 2026-10-06 schedule; unresolved, not edited",
+    "stamp_duty_form_14b_fee": "June 2026 figure TZS 1,200, absent from the 2026-10-06 schedule; unresolved, not edited",
+
     # ⚠️ certified_copy_certificate_of_registration_fee (TZS 4,000 -> 10,000, item 12) is
     # DELIBERATELY ABSENT from this list, and the reason is a trap worth naming: it resolves
     # CLEAN against the shipped index by COINCIDENCE. _grouped_verdict does substring

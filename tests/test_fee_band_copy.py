@@ -34,8 +34,14 @@ COPY = wrong_fee_band_withheld()
 
 
 def _served_row_181():
+    """The share-capital ladder row, found by its fact key (it was row 181 until the 373-row v19 index moved it to 179; a row number is not an identity)."""
+    sys.path.insert(0, os.path.join(REPO, "scripts"))
+    import precompute_rag_embeddings as pre
+    texts, keys, _ = pre.build_fact_texts()
     with open(os.path.join(REPO, "kaggle", "rag_facts_text.json"), encoding="utf-8") as fh:
-        return json.load(fh)[181]
+        served = json.load(fh)
+    assert served == texts, "the committed index no longer equals build_fact_texts()"
+    return served[keys.index("company_registration_ladder")]
 
 
 @pytest.mark.parametrize("lo,hi,fee", BRELA_SHARE_CAPITAL_BANDS)
@@ -50,7 +56,7 @@ def test_every_band_figure_is_in_the_served_index_row(lo, hi, fee):
         if n is None:
             continue
         assert f"{n:,}" in served, (
-            f"TZS {n:,} is in the replacement copy but NOT in served index row 181. The copy "
+            f"TZS {n:,} is in the replacement copy but NOT in the served ladder row (company_registration_ladder). The copy "
             f"and the index disagree about the fee ladder; fix the constant in "
             f"chike/clarification.py, or regenerate the index, in the SAME commit.")
 

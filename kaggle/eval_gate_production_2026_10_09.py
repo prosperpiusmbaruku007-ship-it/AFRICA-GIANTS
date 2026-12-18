@@ -174,7 +174,7 @@ RAW = f'https://raw.githubusercontent.com/{REPO}/main'
 DATASET_REPO = 'prospAprospA007/africa-giants-dataset'
 
 # The index production serves. ASSERTED, not assumed — see gate_index_identity() below.
-EXPECTED_FACT_COUNT = 224   # 2026-11-24b: 220 -> 224 (medicines, PAYE base, SDL deemed month, WCF base appended at 220-223; row 66 revised in place). Earlier: 2026-11-24: 218 -> 220 (the SDL base row and the medical-VAT row appended at 218/219; rows 4, 20, 21, 66, 89, 108 revised in place). Earlier: 2026-11-23: 216 -> 218 (the SDL household-employer row and the NSSF age-60 row appended at 216/217; row 174, the consolidated SDL exemption row, revised in place). Earlier: 2026-11-17 (batch 3): 215 -> 216 with the company annual-return row (appended at index 215). Earlier: 211 -> 215 with the licence/dividend/company-return regen: 211 -> 215 with the licence/dividend/company-return regen (rows 168, 199 rewritten, 4 appended). Earlier: 2026-11-16: 208 -> 211 with the follow-up regen (R44 strips, 3 new rows); was 184 -> 208 on 2026-11-13. The gate must be measured against THIS index
+EXPECTED_FACT_COUNT = 373   # 2026-12-18: 224 -> 373 (the v19 package: Kaggle CPU run of ac9d123, HF dataset commit 449e9380; the BRELA foreign-company probe row is now 170). Earlier: 2026-11-24b: 220 -> 224 (medicines, PAYE base, SDL deemed month, WCF base appended at 220-223; row 66 revised in place). Earlier: 2026-11-24: 218 -> 220 (the SDL base row and the medical-VAT row appended at 218/219; rows 4, 20, 21, 66, 89, 108 revised in place). Earlier: 2026-11-23: 216 -> 218 (the SDL household-employer row and the NSSF age-60 row appended at 216/217; row 174, the consolidated SDL exemption row, revised in place). Earlier: 2026-11-17 (batch 3): 215 -> 216 with the company annual-return row (appended at index 215). Earlier: 211 -> 215 with the licence/dividend/company-return regen: 211 -> 215 with the licence/dividend/company-return regen (rows 168, 199 rewritten, 4 appended). Earlier: 2026-11-16: 208 -> 211 with the follow-up regen (R44 strips, 3 new rows); was 184 -> 208 on 2026-11-13. The gate must be measured against THIS index
 
 # The commit the last full gate ran at, and its re-derived in-corpus headline. Both are read
 # back out of the committed artifact at run time rather than trusted from this comment.
@@ -312,20 +312,16 @@ print(f'[config] v={CONFIG.get("version")} adapter={ADAPTER} '
 # the same file; a digit-keyed sweep found 3 rows where a claim-keyed one found 14. So
 # 'milioni 11' is not redundant with '11,000,000'.
 INDEX_CONTENT_PROBES = [
-    {'row': 172, 'must_contain': ['70,000'],
+    {'row': 170, 'must_contain': ['70,000'],
      'must_not_assert': ['USD 25', 'dola 25'],
      'why': 'the BRELA foreign-company late-filing penalty. USD 25 is the superseded '
             '2026-06-30 figure; TZS 70,000 is the 2026-10-06 capture.'},
-    # ⚠️ `haina`, not `hakuna`. The live row reads "EFD HAINA kizingiti cha mauzo kwa mwaka"; a
-    # first draft of the offline test asserted `hakuna` and failed on the correct row. Here that
-    # slip would have been FATAL after the HF download. The forms are LISTED rather than
-    # assembled from optional morphemes (R37) and matched if ANY is present — each states the
-    # same claim, so this is claim-keyed, not loosened.
-    {'row': 57, 'must_contain_any': ['haina kizingiti', 'hakuna kizingiti', 'hakina kizingiti'],
-     'must_not_assert': ['TZS 11,000,000', '11,000,000', 'milioni 11'],
-     'why': 'the fabricated EFD turnover threshold. s.44(1) makes EFD the default for everyone; '
-            'any assertion of a threshold here is the defect row 57 carried live for five and a '
-            'half weeks. A negated MENTION is the correction working, not the defect.'},
+    # 2026-12-18 (founder decision 2026-12-08, docs/decisions/2026-12-08_efd_threshold_administrative.md): the EFD TZS 11,000,000 figure is KEPT. TRA sets it administratively (its own EFD page and "Taxes and Duties at a Glance 2025/26"), the Act
+    # and the Regulations set none. The served row states it, so the probe now asks for the figure and for the VAT-registered limb, and refuses the OPPOSITE error audit rule A3 names (14,000,000 stated as an EFD figure). The 2026-08-29 probe
+    # (row must say "haina kizingiti", must not assert 11,000,000) encoded the superseded reading and would have ABORTED a correct run after the HF download.
+    {'row': 57, 'must_contain_any': ['TZS 11,000,000'],
+     'must_not_assert': ['TZS 14,000,000', '14,000,000', 'milioni 14'],
+     'why': 'the EFD threshold row states the TRA administrative figure (TZS 11,000,000) and never 14,000,000.'},
 ]
 
 
@@ -367,7 +363,7 @@ def gate_index_identity():
          chike-inference/ (R15's dual-commit; a one-sided commit means the gate and production
          disagree and nothing says so)
       2. the row count == EXPECTED_FACT_COUNT, and == chike_config.json's rag_fact_count
-      3. a CONTENT probe: row 172 must read TZS 70,000, not USD 25. A digest proves the files
+      3. a CONTENT probe: row 170 (was 172 before the v19 package) must read TZS 70,000, not USD 25. A digest proves the files
          match each other; only a content probe proves they are the NEW build. This is the
          probe that carried the whole of the 2026-10-07 deploy evidence before /health existed.
       4. row 57 must NOT assert the fabricated TZS 11,000,000 EFD threshold.
@@ -521,7 +517,7 @@ print('PRE-FLIGHT — all gates FATAL, all before the GPU is touched')
 print('-' * 90)
 idx_fails, idx_detail, _rag_npy, _rag_txt = gate_index_identity()
 print(f'  index identity   : {"OK" if not idx_fails else "FAIL"}   rows={idx_detail["rows"]}')
-print(f'    row 172: {idx_detail.get("row_172", "")[:110]}')
+print(f'    row 170: {idx_detail.get("row_170", "")[:110]}')
 grd_fails, grd_detail = gate_guards_are_wired()
 print(f'  guards planted   : {"OK" if not grd_fails else "FAIL"}   '
       f'{len(grd_detail)} checks, both directions')

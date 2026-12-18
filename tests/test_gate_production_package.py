@@ -36,8 +36,8 @@ def _package_source():
 
 def test_the_package_exists_and_names_the_production_index():
     src = _package_source()
-    assert "EXPECTED_FACT_COUNT = 224" in src, (
-        "the package no longer asserts the 224-fact production index — a gate measured against "
+    assert "EXPECTED_FACT_COUNT = 373" in src, (
+        "the package no longer asserts the 373-fact production index — a gate measured against "
         "a different index is not a gate against production")
     assert "BASELINE_COMMIT = '1476caa'" in src
 
@@ -92,22 +92,22 @@ def _index():
                              encoding="utf-8"))
 
 
-def test_the_committed_index_is_224_rows_and_matches_the_config_count():
+def test_the_committed_index_is_373_rows_and_matches_the_config_count():
     facts = _index()
-    assert len(facts) == 224
+    assert len(facts) == 373
     cfg = json.load(io.open(os.path.join(REPO, "kaggle", "chike_config.json"),
                             encoding="utf-8"))
-    assert cfg.get("rag_fact_count") == 224, (
+    assert cfg.get("rag_fact_count") == 373, (
         f"chike_config.json says rag_fact_count={cfg.get('rag_fact_count')} while the baked "
-        f"index has 224 rows — R14's own control, and the gate asserts the pair")
+        f"index has 373 rows — R14's own control, and the gate asserts the pair")
 
 
-def test_row_172_serves_the_current_brela_figure_not_the_superseded_one():
+def test_row_170_serves_the_current_brela_figure_not_the_superseded_one():
     """The content probe that carried the whole of the 2026-10-07 deploy evidence. A digest
     proves two files match each other; only this proves they are the NEW build."""
-    row = _index()[172]
-    assert "70,000" in row, "row 172 does not carry TZS 70,000 — the index is not the new build"
-    assert "USD 25" not in row, "row 172 still carries the superseded USD 25"
+    row = _index()[170]
+    assert "70,000" in row, "row 170 does not carry TZS 70,000 — the index is not the new build"
+    assert "USD 25" not in row, "row 170 still carries the superseded USD 25"
 
 
 def _sweep():
@@ -124,63 +124,28 @@ def _sweep():
     return mod
 
 
-_EFD_TOKENS = ("TZS 11,000,000", "11,000,000", "milioni 11")
+_EFD_TOKENS = ("TZS 14,000,000", "14,000,000", "milioni 14")      # 2026-12-18: the OPPOSITE error audit rule A3 bans (the founder kept 11,000,000 on 2026-12-08)
 
 
-def test_row_57_does_not_assert_the_fabricated_efd_threshold():
-    """⛔ THIS TEST SHIPPED AS A BARE `not in` AND ITS FIRST RUN FAILED ON THE CORRECT ROW.
-
-    Row 57 reads "EFD haina kizingiti cha mauzo kwa mwaka. SI TZS 200,000,000 — hiyo ni
-    kizingiti cha kusajili VAT, si EFD. Na SI TZS 11,000,000." It DENIES the fabrication, which
-    is the whole point of the correction — and containment is True of exactly that row.
-    CLAUDE.md already records that rows 57, 63 and 159 deliberately carry their superseded value
-    under a negation and that "a presence check would fail the very rows it protects"; this test
-    was written anyway, and the package carried the same check at two more sites.
-
-    The failure was LOUD, which is the only reason it cost nothing (R39): a too-tight rule
-    produces a finding you dismiss by hand, a too-loose one produces silence.
-    """
+def test_row_57_states_the_tra_administrative_efd_figure_and_never_14_million():
+    """2026-12-18, founder decision 2026-12-08 (docs/decisions/2026-12-08_efd_threshold_administrative.md): the TZS 11,000,000 EFD figure is KEPT, TRA sets it administratively. This test used to assert the 2026-08-29 reading
+    (row 57 must say EFD has no threshold and must not assert 11,000,000) and would have blocked the correct index. History kept in the decision record; the superseded polarity check lives on in the mechanism test below, planted."""
     sw = _sweep()
     row = _index()[57]
+    assert "TZS 11,000,000" in row and "aliyesajiliwa VAT bila kujali kiasi" in row, "row 57 no longer states the TRA figure and the VAT-registered limb"
     for tok in _EFD_TOKENS:
-        spans = sw._asserted_spans(row, tok)
-        assert not spans, (
-            f"row 57 ASSERTS {tok!r} (as {spans!r}) — not under a negation. That is the defect "
-            f"it carried live for five and a half weeks")
-    # POSITIVE LIMB — without it the check above passes trivially on a row that has lost the
-    # content altogether, which is a check that cannot fail.
-    #
-    # ⚠️ MY FIRST DRAFT ASSERTED `hakuna kizingiti` AND THE LIVE ROW SAYS `haina kizingiti`.
-    # The forms are LISTED, not assembled from optional morphemes (R37: a constructed
-    # `u(?:li)?(?:ya)?lipi?a` generated `uliyalipia` where the row says `uliyolipia`, matched
-    # nothing, and the escape it implemented was decoration). Both forms state the same claim,
-    # so accepting either is the claim-keyed check, not a loosening to get green.
-    _NO_THRESHOLD = ("haina kizingiti", "hakuna kizingiti", "hakina kizingiti")
-    assert any(f in row.lower() for f in _NO_THRESHOLD), (
-        f"row 57 no longer states that EFD has no turnover threshold (looked for any of "
-        f"{_NO_THRESHOLD}). s.44(1) makes EFD the default for everyone; a row that merely "
-        f"omits the fabrication does not answer eval_347")
+        assert not sw._asserted_spans(row, tok), f"row 57 asserts {tok!r}, the opposite error (A3)"
+    assert "haina kizingiti" not in row.lower(), "row 57 still carries the superseded 'no threshold' reading"
 
 
 def test_the_polarity_rule_still_FIRES_on_an_asserting_row():
-    """⛔ THE PLANT FOR THE TEST ABOVE (R26). An inert rule returns "nothing asserted" for every
-    row on earth, and that is byte-identical to a clean index. Both notations are planted
-    because the index writes money in digits and in words, and a digit-keyed sweep found 3 rows
-    where a claim-keyed one found 14 (R36)."""
+    """THE PLANT (R26) for the mechanism the probes use. An inert rule returns "nothing asserted" for every row on earth, byte-identical to a clean index. The planted specimens are TEXT, not the live row: since 2026-12-08 the live row 57
+    legitimately states a figure, so it can no longer serve as the asserting specimen. Both notations are planted (digits and words), and so is the negated mention that must NOT flag."""
     sw = _sweep()
     sw._self_test()          # the instrument's own nine specimens, both directions
-    dirty_digits = ("Kizingiti cha kuanza kutumia mashine ya EFD: mauzo ya TZS 11,000,000 "
-                    "kwa mwaka.")
-    dirty_words = "Kizingiti cha EFD ni mauzo ya milioni 11 kwa mwaka."
-    assert sw._asserted_spans(dirty_digits, "TZS 11,000,000"), (
-        "the polarity rule does not fire on the verbatim pre-correction row 57 — it is INERT, "
-        "and every row 57 probe built on it is decoration")
-    assert sw._asserted_spans(dirty_words, "milioni 11"), (
-        "the spelled-out notation is invisible to the rule, so a re-worded fabrication would "
-        "pass every probe in this file")
-    # and the live row must NOT flag on either notation — the negative half of the plant
-    row = _index()[57]
-    assert not any(sw._asserted_spans(row, t) for t in _EFD_TOKENS)
+    assert sw._asserted_spans("Kizingiti cha kuanza kutumia mashine ya EFD: mauzo ya TZS 14,000,000 kwa mwaka.", "TZS 14,000,000"), "the polarity rule is INERT on digits"
+    assert sw._asserted_spans("Kizingiti cha EFD ni mauzo ya milioni 14 kwa mwaka.", "milioni 14"), "the spelled-out notation is invisible to the rule"
+    assert not sw._asserted_spans("EFD haina kizingiti cha mauzo kwa mwaka. Na SI TZS 14,000,000.", "TZS 14,000,000"), "a negated mention was flagged: the rule is over-broad"
 
 
 def _package_probes():
@@ -210,7 +175,7 @@ def test_the_packages_own_probes_PASS_on_the_real_committed_index():
     """The probe that would have aborted the GPU run, run here on the same bytes."""
     probes, run = _package_probes()
     assert len(probes) >= 2
-    assert {p["row"] for p in probes} == {57, 172}
+    assert {p["row"] for p in probes} == {57, 170}
     # Every probe must carry BOTH limbs, or it is half a check.
     for p in probes:
         assert p.get("must_not_assert"), f"probe row {p['row']} has no negative limb"
@@ -221,7 +186,7 @@ def test_the_packages_own_probes_PASS_on_the_real_committed_index():
     assert fails == [], (
         f"the package's FATAL pre-flight probes fail on the committed index. On Kaggle this "
         f"aborts AFTER the HF download: {fails}")
-    assert detail and set(detail) == {"row_57", "row_172"}
+    assert detail and set(detail) == {"row_57", "row_170"}
 
 
 def test_the_packages_probes_FIRE_on_a_planted_dirty_index():
@@ -233,28 +198,27 @@ def test_the_packages_probes_FIRE_on_a_planted_dirty_index():
     good = _index()
 
     dirty = list(good)
-    dirty[57] = "Kizingiti cha kuanza kutumia mashine ya EFD: mauzo ya TZS 11,000,000 kwa mwaka."
+    dirty[57] = "Kizingiti cha kuanza kutumia mashine ya EFD: mauzo ya TZS 14,000,000 kwa mwaka."
     fails, _ = run(dirty, sw._asserted_spans)
     assert any("ASSERTS" in f and "57" in f for f in fails), (
-        "the negative limb is INERT — the verbatim pre-correction row 57 passes")
+        "the negative limb is INERT — a row 57 asserting 14,000,000 passes")
 
     worded = list(good)
-    worded[57] = "Kizingiti cha EFD ni mauzo ya milioni 11 kwa mwaka."
+    worded[57] = "Kizingiti cha EFD ni mauzo ya milioni 14 kwa mwaka."
     fails, _ = run(worded, sw._asserted_spans)
-    assert any("milioni 11" in f for f in fails), (
+    assert any("milioni 14" in f for f in fails), (
         "the spelled-out notation is invisible, so a re-worded fabrication passes every probe")
 
     hollow = list(good)
-    hollow[57] = "Mashine ya EFD inahitajika kwa wafanyabiashara."   # no fabrication, no claim
+    hollow[57] = "Mashine ya EFD inahitajika kwa wafanyabiashara."   # no figure, no claim
     fails, _ = run(hollow, sw._asserted_spans)
     assert any("NONE of" in f for f in fails), (
-        "the POSITIVE limb is inert: a row that merely omits the fabrication without stating "
-        "the no-threshold claim passes, and that row does not answer eval_347")
+        "the POSITIVE limb is inert: a row that omits the TRA figure passes")
 
     stale = list(good)
-    stale[172] = "Kampuni ya kigeni ikichelewa: faini ni USD 25 kwa kila mwezi."
+    stale[170] = "Kampuni ya kigeni ikichelewa: faini ni USD 25 kwa kila mwezi."
     fails, _ = run(stale, sw._asserted_spans)
-    assert any("172" in f for f in fails), "row 172's probe is inert on the superseded build"
+    assert any("170" in f for f in fails), "row 170's probe is inert on the superseded build"
 
 
 def test_the_eval_347_verdict_is_polarity_aware():

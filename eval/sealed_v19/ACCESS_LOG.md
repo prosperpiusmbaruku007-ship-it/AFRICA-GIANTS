@@ -34,3 +34,7 @@ The founder ran `scripts/sealed_v19/overlap_check.py` on the built `datasets/qwe
 
 ## 2026-12-17 (later) — sealed overlap check re-run by the FOUNDER on the step 5h dataset (append-only)
 The founder ran `scripts/sealed_v19/overlap_check.py` on the built `datasets/qwen17_v19` (dataset sha256 `c5ce0c9b79b2a9b5e338668d547d341b8a32f6bc4b5d4116df07b6fbb29c7ab2`): **flagged 0, exit 0**. This session did not download or open the sealed file, the diagnosis, eval results, judge400, hold-outs, conversation suites or sealed probes; it records the founder's reported result only.
+
+## 2026-12-18 — stage-2 harness for the sealed set PREPARED (append-only; no access)
+This session wrote the scorer (`scripts/qwen17/eval_sealed_v19.py`), the signed-bar table (`decision_rules.STAGE2_SEALED_V19`) and the v19 stage-2 notebook, and tested them ONLY on a synthetic file with the frozen schema (fabricated text, same block composition). Read: `MANIFEST.json` top-level fields only (private repo name and path, file sha256, composition, the signed bars). **This session did not download or open the sealed file, its replies or any result of it**, and did not open the diagnosis outputs, judge400 gold, hold-outs, conversation suites or sealed probes. The first real read is the stage-2 notebook itself, once for the label `qwen17_v19`; the hand adjudication of its N1 queue will be logged here when it happens.
+

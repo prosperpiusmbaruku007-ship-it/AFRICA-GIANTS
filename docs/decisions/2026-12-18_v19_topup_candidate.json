@@ -1,0 +1,80 @@
+{
+ "decision_date": "2026-12-18",
+ "rule": "docs/decisions/2026-12-16_v19_topup_preregistration.md (Candidate rule: finished without a stop -> the FINAL checkpoint)",
+ "run": "v19 top-up (LR 5e-5, from adapter_v18 53a13b42) FINISHED 401/401, one session, no stop at 200/400/401",
+ "adapter_repo": "prospAprospA007/africa-giants-adapter-v17",
+ "adapter_subdir": "adapter_v19",
+ "adapter_revision": "404c012c5683e1a18e210a7a606663472d5138a6",
+ "adapter_commit_title": "qwen17 v19 top-up adapter, dataset sha256 c5ce0c9b79b2",
+ "previous_commit_checkpoint_401": "ee3fd1b490b9c10cd838ae3e3183b596f3812a81",
+ "dataset_sha256_prefix": "c5ce0c9b79b2",
+ "dataset_sha256": "c5ce0c9b79b2a9b5e338668d547d341b8a32f6bc4b5d4116df07b6fbb29c7ab2",
+ "base_model": "Qwen/Qwen3-14B",
+ "lora": {
+  "r": 32,
+  "lora_alpha": 64,
+  "target_modules": [
+   "down_proj",
+   "gate_proj",
+   "k_proj",
+   "o_proj",
+   "q_proj",
+   "up_proj",
+   "v_proj"
+  ]
+ },
+ "files_at_revision": {
+  "adapter_model.safetensors": {
+   "bytes": 513877864,
+   "sha256_hf_lfs_oid": "d2f04b5708a0a3dcd8495914223d4e7c7ea35a7381a5f3c665fd26fd565b0149",
+   "tensors": 560,
+   "dtype": "F32"
+  },
+  "tokenizer.json": {
+   "bytes": 11422650,
+   "sha256_hf_lfs_oid": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+  },
+  "README.md": {
+   "bytes": 5182,
+   "sha256": "42cb77294948f70e7fd8e0f0f484d19cac3e557cc33db7b2c5c500443979b96d"
+  },
+  "adapter_config.json": {
+   "bytes": 1170,
+   "sha256": "6583be0b9c358defe6cd76a0a1f0933b258d5c097faf12101f7dd81815570811"
+  },
+  "chat_template.jinja": {
+   "bytes": 4168,
+   "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+  },
+  "tokenizer_config.json": {
+   "bytes": 694,
+   "sha256": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86"
+  },
+  "training_manifest.json": {
+   "bytes": 263,
+   "sha256": "55eb337c1f4c072ab90d5a90c01cfdfdf896831bf54b2ace00725538186e3b24"
+  }
+ },
+ "adapter_v18_for_comparison": {
+  "adapter_model.safetensors_sha256_hf_lfs_oid": "5d7b5206db0dc5cae0c3eaaf7997ca8cf11e9244e970ff3bf0e628568d866927",
+  "revision": "53a13b42458f7a7b4ecdca7faef0d64d1831a237"
+ },
+ "clean_slice_guard": {
+  "limit": 0.0695,
+  "rows": 121,
+  "eval_loss": {
+   "200": 0.06526026129722595,
+   "400": 0.06439293175935745,
+   "401": 0.06438051164150238
+  },
+  "all_pass": true,
+  "v18_final_for_comparison": 0.05978105217218399
+ },
+ "info_new_v19_loss": {
+  "200": 0.011085295118391514,
+  "400": 0.011027187108991547,
+  "401": 0.011024639941751957
+ },
+ "source_of_the_numbers": "checkpoints_v19/latest/trainer_state.json at the pinned revision (read from the Hub 2026-12-18); train_loss 0.002793, runtime 1.431e4 s and the upload line are founder-relayed from the Kaggle log (not in trainer_state)",
+ "weights_sha256_recomputed_locally": null
+}

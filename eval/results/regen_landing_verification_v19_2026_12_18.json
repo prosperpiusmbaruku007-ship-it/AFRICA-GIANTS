@@ -1,0 +1,700 @@
+{
+ "sha256": {
+  "rag_facts_text.json": "d67c47fbc33c97b911441bf8eb4253add4115411d3ede00af122853e2935f60a",
+  "rag_embeddings.npy": "cf4c57657f5da3e49524feadf29003d04f80c200578cd7e1cf317c54fe028eb8"
+ },
+ "rows": {
+  "fetched": 373,
+  "built": 373,
+  "committed": 224
+ },
+ "texts_identical_to_builder": true,
+ "rows_0_223_text_changed_vs_committed": [
+  {
+   "row": 1,
+   "key": "paye_penalty_rate"
+  },
+  {
+   "row": 18,
+   "key": "gn487a_nature"
+  },
+  {
+   "row": 25,
+   "key": "royalties_wht_rate"
+  },
+  {
+   "row": 57,
+   "key": "efd_threshold_tzs_11m"
+  },
+  {
+   "row": 58,
+   "key": "efd_not_every_business"
+  },
+  {
+   "row": 59,
+   "key": "efd_receipt_per_transaction_no_minimum"
+  },
+  {
+   "row": 74,
+   "key": "GN605A_rate_range"
+  },
+  {
+   "row": 80,
+   "key": "vat_withholding_certificate_timing"
+  },
+  {
+   "row": 97,
+   "key": "company_name_maintenance_fee"
+  },
+  {
+   "row": 104,
+   "key": "vat_registration_threshold_annual"
+  },
+  {
+   "row": 111,
+   "key": "minimum_directors"
+  },
+  {
+   "row": 123,
+   "key": "vat_deferment_limit_date"
+  },
+  {
+   "row": 124,
+   "key": "vat_deferment_threshold_percentage"
+  },
+  {
+   "row": 125,
+   "key": "vat_deferment_minimum_value"
+  },
+  {
+   "row": 126,
+   "key": "vat_deferment_form_number"
+  },
+  {
+   "row": 127,
+   "key": "gn487a_full_legal_name"
+  },
+  {
+   "row": 128,
+   "key": "gn487a_vs_gn605a_disambiguation"
+  },
+  {
+   "row": 129,
+   "key": "gn487a_legal_authority"
+  },
+  {
+   "row": 130,
+   "key": "gn487a_salon_exception"
+  },
+  {
+   "row": 131,
+   "key": "gn487a_prohibited_activity_1"
+  },
+  {
+   "row": 132,
+   "key": "gn487a_prohibited_activity_2"
+  },
+  {
+   "row": 133,
+   "key": "gn487a_prohibited_activity_3"
+  },
+  {
+   "row": 134,
+   "key": "gn487a_prohibited_activity_4"
+  },
+  {
+   "row": 135,
+   "key": "gn487a_prohibited_activity_5"
+  },
+  {
+   "row": 136,
+   "key": "gn487a_prohibited_activity_6"
+  },
+  {
+   "row": 137,
+   "key": "gn487a_prohibited_activity_7"
+  },
+  {
+   "row": 138,
+   "key": "gn487a_prohibited_activity_8"
+  },
+  {
+   "row": 139,
+   "key": "gn487a_prohibited_activity_9"
+  },
+  {
+   "row": 140,
+   "key": "gn487a_prohibited_activity_10"
+  },
+  {
+   "row": 141,
+   "key": "gn487a_prohibited_activity_11"
+  },
+  {
+   "row": 142,
+   "key": "gn487a_prohibited_activity_12"
+  },
+  {
+   "row": 143,
+   "key": "gn487a_prohibited_activity_13"
+  },
+  {
+   "row": 144,
+   "key": "gn487a_prohibited_activity_14"
+  },
+  {
+   "row": 145,
+   "key": "gn487a_prohibited_activity_15"
+  },
+  {
+   "row": 146,
+   "key": "gn487a_total_prohibited_activities"
+  },
+  {
+   "row": 147,
+   "key": "unpaid_contribution_penalty_rate"
+  },
+  {
+   "row": 148,
+   "key": "unpaid_contribution_penalty_frequency"
+  },
+  {
+   "row": 149,
+   "key": "minimum_monthly_contributions_for_retirement_pension"
+  },
+  {
+   "row": 150,
+   "key": "minimum_contribution_months_health_insurance"
+  },
+  {
+   "row": 151,
+   "key": "minimum_monthly_contributions_maternity_benefit"
+  },
+  {
+   "row": 152,
+   "key": "duration_of_maternity_cash_benefit"
+  },
+  {
+   "row": 153,
+   "key": "maternity_cash_benefit_rate"
+  },
+  {
+   "row": 154,
+   "key": "employer_notification_deadline_before_retirement"
+  },
+  {
+   "row": 155,
+   "key": "fund_payment_deadline_after_retirement_notification"
+  },
+  {
+   "row": 156,
+   "key": "pensionable_age"
+  },
+  {
+   "row": 157,
+   "key": "fine_limit"
+  },
+  {
+   "row": 158,
+   "key": "imprisonment_term_limit"
+  },
+  {
+   "row": 159,
+   "key": "penalty_imprisonment_non_citizen"
+  },
+  {
+   "row": 160,
+   "key": "penalty_fine_tanzanian_citizen"
+  },
+  {
+   "row": 161,
+   "key": "penalty_imprisonment_tanzanian_citizen"
+  },
+  {
+   "row": 162,
+   "key": "gn487a_shareholder_vs_operator_distinction"
+  },
+  {
+   "row": 163,
+   "key": "paye_bands_with_examples"
+  },
+  {
+   "row": 164,
+   "key": "sdl_calculation_example"
+  },
+  {
+   "row": 165,
+   "key": "nssf_calculation_example"
+  },
+  {
+   "row": 166,
+   "key": "business_licence_expiry_30_june"
+  },
+  {
+   "row": 167,
+   "key": "presumptive_tax_bands"
+  },
+  {
+   "row": 168,
+   "key": "presumptive_tax_ceiling"
+  },
+  {
+   "row": 169,
+   "key": "presumptive_excluded_services"
+  },
+  {
+   "row": 170,
+   "key": "brela_foreign_late_filing_penalty"
+  },
+  {
+   "row": 171,
+   "key": "osha_registration_before_operations"
+  },
+  {
+   "row": 172,
+   "key": "sdl_exemption_categories"
+  },
+  {
+   "row": 173,
+   "key": "council_service_levy_is_a_cap_not_a_rate"
+  },
+  {
+   "row": 174,
+   "key": "council_service_levy_non_corporate_conflict"
+  },
+  {
+   "row": 175,
+   "key": "market_dues_no_national_amount"
+  },
+  {
+   "row": 176,
+   "key": "market_dues_exemptions"
+  },
+  {
+   "row": 177,
+   "key": "business_licence_fee_national_schedule_local_collection"
+  },
+  {
+   "row": 178,
+   "key": "trademark_fees"
+  },
+  {
+   "row": 179,
+   "key": "company_registration_ladder"
+  },
+  {
+   "row": 180,
+   "key": "brela_filing_fees"
+  },
+  {
+   "row": 181,
+   "key": "electrical_test_fee_reduction"
+  },
+  {
+   "row": 182,
+   "key": "paye_remittance_deadline"
+  },
+  {
+   "row": 183,
+   "key": "employment_particulars_required"
+  },
+  {
+   "row": 184,
+   "key": "employment_particulars_keeping"
+  },
+  {
+   "row": 185,
+   "key": "termination_notice_period"
+  },
+  {
+   "row": 186,
+   "key": "severance_pay"
+  },
+  {
+   "row": 187,
+   "key": "annual_leave_days"
+  },
+  {
+   "row": 188,
+   "key": "overtime_pay_rate"
+  },
+  {
+   "row": 189,
+   "key": "working_hours_limits"
+  },
+  {
+   "row": 190,
+   "key": "maternity_leave_days"
+  },
+  {
+   "row": 191,
+   "key": "maternity_leave_premature_birth"
+  },
+  {
+   "row": 192,
+   "key": "paternity_leave_days"
+  },
+  {
+   "row": 193,
+   "key": "unfair_termination_compensation"
+  },
+  {
+   "row": 194,
+   "key": "domestic_worker_minimum_wage"
+  },
+  {
+   "row": 195,
+   "key": "tin_apply_deadline"
+  },
+  {
+   "row": 196,
+   "key": "individual_income_tax_return"
+  },
+  {
+   "row": 197,
+   "key": "dividend_withholding_rate"
+  },
+  {
+   "row": 198,
+   "key": "professional_service_fee_wht"
+  },
+  {
+   "row": 199,
+   "key": "vat_registration_who_must"
+  },
+  {
+   "row": 200,
+   "key": "vat_refund_when"
+  },
+  {
+   "row": 201,
+   "key": "vat_refund_deadline"
+  },
+  {
+   "row": 202,
+   "key": "vat_credit_sale_timing"
+  },
+  {
+   "row": 203,
+   "key": "record_keeping_period"
+  },
+  {
+   "row": 204,
+   "key": "input_vat_passenger_vehicle"
+  },
+  {
+   "row": 205,
+   "key": "late_return_penalty"
+  },
+  {
+   "row": 206,
+   "key": "vat_voluntary_registration"
+  },
+  {
+   "row": 207,
+   "key": "wht_construction_services"
+  },
+  {
+   "row": 208,
+   "key": "vat_withholding_mixed_supply"
+  },
+  {
+   "row": 209,
+   "key": "corporate_income_tax_return"
+  },
+  {
+   "row": 210,
+   "key": "business_licence_authority"
+  },
+  {
+   "row": 211,
+   "key": "gn605a_issuer"
+  },
+  {
+   "row": 212,
+   "key": "severance_pay_income_tax"
+  },
+  {
+   "row": 213,
+   "key": "company_annual_return_deadline"
+  },
+  {
+   "row": 214,
+   "key": "sdl_domestic_workers_scope"
+  },
+  {
+   "row": 215,
+   "key": "nssf_contributions_age_60"
+  },
+  {
+   "row": 216,
+   "key": "sdl_base_includes_allowances"
+  },
+  {
+   "row": 217,
+   "key": "medical_services_vat_exempt"
+  },
+  {
+   "row": 218,
+   "key": "medicines_vat_exempt"
+  },
+  {
+   "row": 219,
+   "key": "paye_base_employment_income"
+  },
+  {
+   "row": 220,
+   "key": "sdl_deemed_month_of_payment"
+  },
+  {
+   "row": 221,
+   "key": "wcf_contribution_base"
+  },
+  {
+   "row": 222,
+   "key": "zanzibar_individual_income_tax_same_bands"
+  },
+  {
+   "row": 223,
+   "key": "vat_exempt_unprocessed_agricultural_produce"
+  }
+ ],
+ "appended_rows": [
+  224,
+  372
+ ],
+ "emb_shape": [
+  373,
+  768
+ ],
+ "emb_unit_norm_max_dev": 1.1920928955078125e-07,
+ "rows_with_alias": 241,
+ "rows_0_223_embedding_moved": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  8,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  23,
+  24,
+  25,
+  27,
+  28,
+  29,
+  30,
+  32,
+  33,
+  34,
+  35,
+  37,
+  38,
+  40,
+  42,
+  43,
+  46,
+  47,
+  49,
+  52,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  65,
+  66,
+  68,
+  71,
+  72,
+  74,
+  75,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  84,
+  85,
+  88,
+  89,
+  91,
+  92,
+  94,
+  97,
+  98,
+  101,
+  102,
+  103,
+  104,
+  106,
+  107,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  122,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  138,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147,
+  148,
+  149,
+  150,
+  151,
+  152,
+  153,
+  154,
+  155,
+  156,
+  157,
+  158,
+  159,
+  160,
+  161,
+  162,
+  163,
+  164,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  172,
+  173,
+  174,
+  175,
+  176,
+  177,
+  178,
+  179,
+  180,
+  181,
+  182,
+  183,
+  184,
+  185,
+  186,
+  187,
+  188,
+  189,
+  190,
+  191,
+  192,
+  193,
+  194,
+  195,
+  196,
+  197,
+  198,
+  199,
+  200,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  217,
+  218,
+  219,
+  220,
+  221,
+  222,
+  223
+ ],
+ "moved_rows_not_explained_by_text_change_or_alias": [],
+ "unaliased_unchanged_rows_max_dev": 2.3189932107925415e-07,
+ "payload_gates_run": 48,
+ "self_retrieval_misses_with_fetched_embeddings": [
+  {
+   "row": 65,
+   "key": "vat_withholding_formula_correct",
+   "retrieved_instead": 77
+  },
+  {
+   "row": 256,
+   "key": "tra_file_return_where",
+   "retrieved_instead": 258
+  },
+  {
+   "row": 275,
+   "key": "tax_late_filing_penalty",
+   "retrieved_instead": 148
+  },
+  {
+   "row": 288,
+   "key": "wcf_assessment_non_payment_offence",
+   "retrieved_instead": 46
+  },
+  {
+   "row": 362,
+   "key": "company_minimum_directors_and_members",
+   "retrieved_instead": 111
+  }
+ ],
+ "kaggle_vs_local_cosine": {
+  "min": 0.9999999403953552,
+  "mean": 1.0,
+  "argmin_row": 28
+ },
+ "row_digest_sha256": "92122edec4eb3bff01b427831b321778e2df605e06139f549d0069d9389e6c4b",
+ "verdict": "VERIFIED"
+}

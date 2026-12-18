@@ -1,5 +1,7 @@
 # Pending served-row package (R48): HELD, not run
 
+> **2026-12-18: the v19 package LANDED.** The Kaggle CPU run on ac9d123 (373 rows, HF dataset commit 449e9380, every regen guard PASS) is in BOTH `chike-inference/` and `kaggle/` and `rag_fact_count` is 373 (`docs/decisions/2026-12-18_r15_v19_landing.md`). **It is NOT deployed:** the live service still serves the 224-row index until the founder's GO and the R16 pre-flight. The held-package rows named below (1, 74, 207, 214 and the later additions) are IN the landed index; what remains pending is the DEPLOY, not a regen. Batch 7 and the Swahili-lead alias check stay v20.
+
 **Package: `2026-12-06b`** (cell and expected output: `kaggle/RUN_REGEN_2026_12_06b.md`; dry run: `eval/results/dryrun_regen_2026_12_06b.json`, SAFE TO RUN as of 2026-12-06 with 27 payload gates, 109 guards, 224 -> 225 rows; **STALE since 2026-12-07: the package is now 224 -> 233 rows, 35 gates, and must be re-run**). Held by the founder's decision of 2026-12-06 (R48). Runs at the next milestone (a demo, the first cohort, or weekly if many fixes are pending), or at once if a participant is live and the row is a common question.
 
 | row | key | served now | will say | measured reach | held by |

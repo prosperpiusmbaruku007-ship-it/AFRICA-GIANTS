@@ -248,6 +248,7 @@ def main(cfg):
     model = build_local_model(stack, repo, core) if any(s["needs"] == "index" for s in wanted) else None
     EL.install(core, model)
     report = {"mode": mode, "label": label, "adapter": cfg.get("adapter_name"), "adapter_dir_files": sorted(os.listdir(cfg["adapter_dir"])), "suites": {}, "baseline_pointers": {}}
+    extra_think = 0                                                                 # <think tags in the PRIVATE sealed replies (they are stored outside out_dir, so count_think_in_files cannot see them)
     for s in wanted:
         log("=== SUITE", s["id"])
         t1 = time.time()
@@ -269,6 +270,14 @@ def main(cfg):
             import eval_gate400 as G
             part = s["id"][-1]
             res = G.run(model, repo, os.path.join(out_dir, "gate400_part_%s_%s.json" % (part, mode)), limit=cfg.get("gate_limit"), log=log, rows_slice=(0, 160) if part == "a" else (160, 400))
+        elif s["id"] in ("sealed_v19_a", "sealed_v19_b"):
+            import eval_sealed_v19 as SV
+            assert cfg.get("sealed_path") and cfg.get("sealed_private_dir"), "the sealed suite needs cfg['sealed_path'] and a PRIVATE dir"
+            assert not os.path.abspath(cfg["sealed_private_dir"]).startswith(os.path.abspath(os.path.dirname(out_dir))), "the sealed private dir must be OUTSIDE the notebook's working directory (it would become notebook output)"
+            part = s["id"][-1]
+            _priv = os.path.join(cfg["sealed_private_dir"], "sealed_v19_replies_part_%s_%s.json" % (part, mode))
+            res = SV.run(model, SV.half(SV.load_rows(cfg["sealed_path"]), part), _priv, log=log)
+            extra_think += SV.think_count(_priv)
         else:
             res = run_harness(s, label, repo, out_dir)
             src = os.path.join(repo, "eval", "results")
@@ -285,6 +294,9 @@ def main(cfg):
         except Exception:                                                           # noqa: BLE001
             guard_n = None                                                          # an unknown count is not zero: rule T1 fails on None
         stored_n, stored_where = count_think_in_files(out_dir)
+        if extra_think:
+            stored_n += extra_think
+            stored_where["sealed_v19_private_replies"] = extra_think
         report["think_leaks"] = {"guard_refusals": guard_n, "stored_occurrences": stored_n, "stored_where": stored_where, "total": (guard_n + stored_n) if guard_n is not None else None}
         report["baseline_pointers"][s["id"]] = {"baseline": s.get("baseline"), "note": s.get("baseline_note"), "population": s.get("population")}
         json.dump(report, open(os.path.join(out_dir, "report_%s.json" % mode), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

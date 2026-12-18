@@ -9,7 +9,7 @@ import os
 
 SMOKE_REPO = "prospAprospA007/africa-giants-adapter-v17-smoke"
 MAX_BYTES = 60 * 1024 * 1024
-ALLOW = ["serving_smoke_report.json", "eval_report.json", "judge_gate400_*.json", "smoke_*.log", "arm_gpu*.log", "smoke_cfg_*.json", "eval_cfg_gpu*.json",
+ALLOW = ["serving_smoke_report.json", "eval_report.json", "sealed_v19_aggregate_*.json", "judge_gate400_*.json", "smoke_*.log", "arm_gpu*.log", "smoke_cfg_*.json", "eval_cfg_gpu*.json",
          "smoke_out/*", "eval_out_gpu0/*", "eval_out_gpu1/*"]
 DENY_PARTS = ("AFRICA-GIANTS", "venv_vllm", "adapter", "kaggle/input", "__pycache__", ".git")
 
