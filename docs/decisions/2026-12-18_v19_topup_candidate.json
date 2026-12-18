@@ -76,5 +76,5 @@
   "401": 0.011024639941751957
  },
  "source_of_the_numbers": "checkpoints_v19/latest/trainer_state.json at the pinned revision (read from the Hub 2026-12-18); train_loss 0.002793, runtime 1.431e4 s and the upload line are founder-relayed from the Kaggle log (not in trainer_state)",
- "weights_sha256_recomputed_locally": null
+ "weights_sha256_recomputed_locally": "d2f04b5708a0a3dcd8495914223d4e7c7ea35a7381a5f3c665fd26fd565b0149"
 }

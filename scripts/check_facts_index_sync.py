@@ -244,7 +244,7 @@ PINNED = {
     "council_hotel_levy_rate_current": ("present_elsewhere", "Ushuru wa hoteli (hotel levy) wa Tanzani"),
     # 2026-12-06 (R48, the HELD package 2026-12-06b): the row exists in the BUILT index (row 224) and not yet in the SERVED one. Remove this entry when the regen lands (a redundant pending_r15 entry is stale weight).
     "zanzibar_individual_income_tax_same_bands": ("present_elsewhere", "PAYE na kodi ya mapato ya mfanyakazi wa"),
-    "company_name_maintenance_fee": ("present_elsewhere", "Ada ya utunzaji wa jina la kampuni BRELA"),
+    "company_name_maintenance_fee": ("present_elsewhere", "TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026): ada ya kutunza jina la kampuni"),
     "vat_exempt_unprocessed_agricultural_produce": ("present_elsewhere", "Mazao ya kilimo na mifugo yanatozwa VAT?"),
     "vat_exports_zero_rated": ("present_elsewhere", "Mauzo ya nje yanatozwa VAT kiasi gani? A"),
     "vat_education_services_exempt": ("present_elsewhere", "Ada za shule na huduma za elimu zinatozw"),
