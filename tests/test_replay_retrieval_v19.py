@@ -51,3 +51,22 @@ def test_no_upload_without_the_kaggle_secret_even_with_an_ambient_token(monkeypa
     out = capsys.readouterr().out
     assert "NOTHING uploaded" in out and "uploaded stage2_v19" not in out
     os.remove(os.path.join(REPO, "retrieval_replay_v19.json"))
+
+
+def test_the_replay_calls_the_production_selector_and_the_recorded_run_stores_n_facts_only_for_accepted_writer_answers(monkeypatch):
+    """Cause of the 2026-12-19 Kaggle stop (n_facts_match 52 of 96): phrase.run writes n_facts ONLY on the 'phrased' outcome, so 44 of the 96 recorded rows never stored a count and the old check scored a missing count as a mismatch. Pinned from the stored run."""
+    _stub(monkeypatch)
+    import replay_retrieval_v19 as R
+    from chike.core_v2 import phrase as PH
+    sc = [("a", 0.90), ("b", 0.89), ("c", 0.86), ("d", 0.70)]
+    assert R.select_facts(sc) == PH.select_facts(sc, PH.DEFAULT_MIN_SCORE) == (["a", "b"], 0.90), "the replay's selector IS the production one"
+    assert "def select_facts(scored):\n    \"\"\"THE PRODUCTION SELECTOR, imported" in open(os.path.join(D, "replay_retrieval_v19.py"), encoding="utf-8").read()
+    rows = json.load(open(os.path.join(REPO, R.RUN, "eval_out_gpu1", "gate400_vllm_awq.json"), encoding="utf-8"))["rows"]
+    J = json.load(open(os.path.join(D, "s19_judge_out.json"), encoding="utf-8"))["v19"]["row_ids"]
+    ids = set(J["wrong"]) | set(J["queue"]) | set(J["live_right_model_wrong"])
+    ph = [((rows[i].get("v2") or {}).get("phrase") or {}) for i in ids]
+    ph = [p for p in ph if "best_score" in p]
+    with_n = [p for p in ph if "n_facts" in p]
+    assert (len(ph), len(with_n)) == (R.EXPECT_CHECKED, R.EXPECT_EXACT) == (96, 52)
+    assert all(p["why"] == "phrased" for p in with_n), "n_facts exists exactly when the writer answer was accepted"
+    assert all(p["why"] in ("model_says_not_covered", "checker_rejected") and "covers" in p for p in ph if "n_facts" not in p), "the other 44 reached the writer (a covers verdict is stored) and recorded no count"

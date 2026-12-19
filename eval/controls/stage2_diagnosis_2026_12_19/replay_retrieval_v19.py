@@ -17,7 +17,7 @@ written by the diagnosis session on 2026-12-19 before any replay output existed 
 also carries a PROXY column (best word-overlap index row against the gold answer, the same proxy as s19_judge.py) that is NEVER used for the category: it is there so a mapping can be written by a person reading the
 per-row record, and so the proxy can be compared with the retrieval facts.
 
-CONSISTENCY CHECK (R24): for the rows whose recorded v19 run kept a `phrase` diagnostic, the replayed best score and the replayed number of shown facts are compared with the recorded ones (best_score to 0.002, n_facts exactly);
+CONSISTENCY CHECK (R24): for the rows whose recorded v19 run kept a `phrase` diagnostic, the replayed best score and the replayed shown facts are compared with the recorded ones (best_score to 0.002; n_facts exactly where it was stored, which is only the 52 rows whose writer answer was accepted, and by the implied check described at the check for the other 44);
 the agreement count is printed. A low agreement means the replay is not the system that ran, and nothing downstream may be read from it.
 Never prints row text. Writes ids, keys, ranks and scores only; uploads ONE JSON in ONE commit to a PRIVATE Hub dataset repo.
 """
@@ -27,6 +27,7 @@ REPO_DIR = os.getcwd()
 INDEX_PIN, EMB_PIN = "d67c47fb", "cf4c5765"
 EMBED_MODEL = "intfloat/multilingual-e5-base"
 TOPK_WRITER, TOPK_RECORD = 4, 10
+EXPECT_EXACT = 52                   # of those, the rows that stored n_facts (writer answer accepted): must ALL match exactly
 EXPECT_CHECKED = 96                 # rows whose recorded v19 run kept a phrase diagnostic; ALL must agree
 MIN_SCORE, SECOND_FACT_MARGIN, MAX_FACTS = 0.80, 0.03, 3
 HUB_REPO = "prospAprospA007/africa-giants-diagnostics-private"
@@ -45,10 +46,9 @@ def W(s):
 
 
 def select_facts(scored):
-    """Same selection as chike.core_v2.phrase.select_facts (constants asserted against the repo copy below)."""
-    best = max(s for _t, s in scored)
-    ordered = sorted(scored, key=lambda x: -x[1])
-    return [t for i, (t, s) in enumerate(ordered) if s >= MIN_SCORE and (i == 0 or s >= best - SECOND_FACT_MARGIN)][:MAX_FACTS], best
+    """THE PRODUCTION SELECTOR, imported, never re-implemented (2026-12-19: chike.core_v2.phrase.select_facts with the floor phrase.run uses, DEFAULT_MIN_SCORE)."""
+    from chike.core_v2 import phrase as PH
+    return PH.select_facts(scored, PH.DEFAULT_MIN_SCORE)
 
 
 def main(enforce_agreement=True):
@@ -73,12 +73,10 @@ def main(enforce_agreement=True):
     keys = list(bk)
     assert len(keys) == len(texts)
     # constants against the repo copy
-    try:
-        from chike.core_v2 import phrase as PH
-        assert (PH.DEFAULT_MIN_SCORE, PH.SECOND_FACT_MARGIN, PH.MAX_FACTS) == (MIN_SCORE, SECOND_FACT_MARGIN, MAX_FACTS), "selector constants differ from the repo"
-        print("selector constants match chike.core_v2.phrase")
-    except ImportError as e:
-        print("note: chike.core_v2.phrase not importable here (%s); constants are the committed ones" % type(e).__name__)
+    from chike.core_v2 import phrase as PH
+    from chike import locality as LOC       # required: the replay calls the production code, so an import failure stops the run
+    assert (PH.DEFAULT_MIN_SCORE, PH.SECOND_FACT_MARGIN, PH.MAX_FACTS) == (MIN_SCORE, SECOND_FACT_MARGIN, MAX_FACTS), "selector constants differ from the repo"
+    print("selector = chike.core_v2.phrase.select_facts (imported); constants %s" % ((PH.DEFAULT_MIN_SCORE, PH.SECOND_FACT_MARGIN, PH.MAX_FACTS),))
     # 3. the rows
     J = json.load(open(D + "s19_judge_out.json", encoding="utf-8"))["v19"]
     R = J["row_ids"]
@@ -137,18 +135,28 @@ def main(enforce_agreement=True):
         rp = ((rec_rows.get(i) or {}).get("v2") or {}).get("phrase")
         chk = None
         if rp and "best_score" in rp:
-            chk = {"best_score_match": abs(float(rp["best_score"]) - best) <= 0.002, "n_facts_match": (rp.get("n_facts") == len(shown_txt)) if "n_facts" in rp else None}
-            agree["checked"] += 1; agree["best_score_match"] += chk["best_score_match"]; agree["n_facts_match"] += bool(chk["n_facts_match"])
+            # n_facts is stored ONLY when the writer's answer was accepted (phrase.run: out("phrased", ..., n_facts=len(facts))); for the other recorded outcomes the count was never written. So:
+            #   recorded n_facts  -> EXACT equality with the replayed count
+            #   no recorded count -> IMPLIED check from the recorded outcome: the writer was reached (a `covers` verdict is stored), so the production path had >= 1 shown fact AND locality.coverage
+            #                        (the production step between select_facts and the writer) passed on them; the replay must reproduce both.
+            if "n_facts" in rp:
+                kind, ok = "exact", rp["n_facts"] == len(shown_txt)
+            else:
+                kind = "implied"
+                ok = bool(shown_txt) and ("covers" in rp) and bool(LOC.coverage(q, shown_txt)[0])
+            chk = {"best_score_match": abs(float(rp["best_score"]) - best) <= 0.002, "n_facts_match": ok, "n_facts_check": kind}
+            agree["checked"] += 1; agree["best_score_match"] += chk["best_score_match"]; agree["n_facts_match"] += ok
+            agree["n_facts_%s_checked" % kind] += 1; agree["n_facts_%s_match" % kind] += ok
         out[i] = {"top10": top, "best_score": round(best, 4), "shown_rows": shown_rows, "shown_keys": [keys[j] for j in shown_rows], "expected_keys": exp, "expected_rank": exp_rank,
                   "category": cat, "stored_proxy_category": proxy_cat.get(i), "stored_path_class": stored_path, "proxy_best_gold_overlap": {"row": pj, "key": keys[pj], "overlap": round(ov[pj], 3), "rank": rank_of[pj], "shown": pj in shown_rows, "NOT_USED_FOR_CATEGORY": True},
                   "replay_vs_recorded": chk}
         if (n + 1) % 25 == 0: print("  %d / %d rows" % (n + 1, len(allids)))
     # 4b. THE HARD STOP (founder, 2026-12-19): the replay must reproduce the recorded run on every row that kept a phrase diagnostic, or nothing downstream may be read from it
-    if enforce_agreement and not (agree["checked"] == EXPECT_CHECKED and agree["best_score_match"] == EXPECT_CHECKED and agree["n_facts_match"] == EXPECT_CHECKED):
+    if enforce_agreement and not (agree["checked"] == EXPECT_CHECKED and agree["best_score_match"] == EXPECT_CHECKED and agree["n_facts_match"] == EXPECT_CHECKED and agree["n_facts_exact_checked"] == agree["n_facts_exact_match"] == EXPECT_EXACT):
         blob0 = json.dumps({"STOPPED": True, "agreement_with_recorded_run": dict(agree), "expected_checked": EXPECT_CHECKED}, indent=1)
         open("/kaggle/working/retrieval_replay_v19_STOPPED.json" if os.path.isdir("/kaggle/working") else "retrieval_replay_v19_STOPPED.json", "w", encoding="utf-8").write(blob0)
         print("=" * 100)
-        print("STOP: THE REPLAY DOES NOT REPRODUCE THE RECORDED RUN. checked %d (expected %d), best_score_match %d, n_facts_match %d (each must equal %d)." % (agree["checked"], EXPECT_CHECKED, agree["best_score_match"], agree["n_facts_match"], EXPECT_CHECKED))
+        print("STOP: THE REPLAY DOES NOT REPRODUCE THE RECORDED RUN. checked %d (expected %d), best_score_match %d, n_facts_match %d (each must equal %d); n_facts exact %d/%d (must be %d/%d), implied %d/%d." % (agree["checked"], EXPECT_CHECKED, agree["best_score_match"], agree["n_facts_match"], EXPECT_CHECKED, agree["n_facts_exact_match"], agree["n_facts_exact_checked"], EXPECT_EXACT, EXPECT_EXACT, agree["n_facts_implied_match"], agree["n_facts_implied_checked"]))
         print("Nothing was summarised and NOTHING was uploaded. Do not read any category from this run; report these four numbers.")
         print("=" * 100)
         raise SystemExit(3)
