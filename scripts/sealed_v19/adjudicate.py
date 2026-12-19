@@ -112,8 +112,10 @@ SAMPLE_N, SAMPLE_SEED = 25, 20261219                                            
 def sample_ids(agg, n=SAMPLE_N, seed=SAMPLE_SEED):
     """A seeded random sample of the JUDGE-WRONG ids (not the unjudged): the ids ranked by sha256(seed:id), the first n, sorted. Version-independent (no random module), so the draw is re-derivable from the aggregate and the seed."""
     pool = sorted(agg["N1"]["queue_judge_wrong_ids"])
+    if isinstance(n, bool) or not isinstance(n, int) or n < 1 or n > len(pool):
+        raise SystemExit("--n must be an integer from 1 to %d (the number of judge-wrong ids); got %r: nothing was drawn" % (len(pool), n))
     ranked = sorted(pool, key=lambda i: hashlib.sha256(("%s:%s" % (seed, i)).encode("utf-8")).hexdigest())
-    return sorted(ranked[:min(n, len(pool))])
+    return sorted(ranked[:n])
 
 
 def prepare_sample(d, label, aggregate=None, n=SAMPLE_N, seed=SAMPLE_SEED, expected_sha=SV.EXPECTED_SHA256):

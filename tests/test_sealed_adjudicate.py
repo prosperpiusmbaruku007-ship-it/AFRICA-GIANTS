@@ -202,7 +202,11 @@ def test_the_sample_is_a_seeded_draw_of_the_judge_wrong_ids_only_and_is_reproduc
     shuffled["N1"]["queue_judge_wrong_ids"] = list(reversed(shuffled["N1"]["queue_judge_wrong_ids"]))
     assert ADJ.sample_ids(shuffled) == a, "the draw must not depend on the order the aggregate lists the ids"
     assert ADJ.sample_ids(agg, seed=1) != a, "a different seed must give a different draw (a seed that does nothing is not a seed)"
-    assert len(ADJ.sample_ids(agg, n=500)) == len(POOL), "a sample larger than the pool is the pool"
+    assert len(ADJ.sample_ids(agg, n=len(POOL))) == len(POOL), "n equal to the pool is the pool"
+    for bad in (0, -1, len(POOL) + 1, 500, 2.5, True):
+        with pytest.raises(SystemExit):
+            ADJ.sample_ids(agg, n=bad)       # refused, never silently clamped: a requested 50 that quietly became 30 would be recorded as a 50
+    assert set(ADJ.sample_ids(agg, n=10)) <= set(ADJ.sample_ids(agg, n=20)), "a smaller n is a prefix of the same ranking"
 
 
 def test_sample_prepare_labels_the_sheet_diagnosis_only_and_prints_no_sealed_text(tmp_path, capsys):
@@ -271,3 +275,19 @@ def test_the_cli_routes_sample_and_record_sample_and_the_plain_record_is_unchang
     monkeypatch.setattr(ADJ, "record", lambda d, label, agg: calls.append(("record",)))
     assert ADJ.main(["sample", "d", "lab", "--seed", "7", "--n", "9"]) == 0 and ADJ.main(["record", "d", "lab", "--sample"]) == 0 and ADJ.main(["record", "d", "lab"]) == 0
     assert calls == [("sample", 9, 7), ("record_sample",), ("record",)]
+
+
+def test_sample_with_n_50_records_n_and_seed_and_record_sample_uses_them(tmp_path, capsys):
+    import csv
+    rows, d, sha, aggp, agg = _setup(tmp_path, wrong=POOL)
+    ids = ADJ.prepare_sample(d, "lab", aggp, n=50, expected_sha=sha)
+    capsys.readouterr()
+    meta = json.load(open(os.path.join(d, ADJ.SAMPLE_META), encoding="utf-8"))
+    assert len(ids) == 50 and meta["n"] == 50 and meta["seed"] == ADJ.SAMPLE_SEED and meta["pool"] == len(POOL)
+    with open(os.path.join(d, ADJ.SAMPLE_MARKS), "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f); w.writerow(["id", "outcome"]); [w.writerow([i, "FALSE_PASS"]) for i in ids]
+    rec = ADJ.record_sample(d, "lab", aggp, out=str(tmp_path / "s50.json"), expected_sha=sha)
+    capsys.readouterr()
+    assert rec["sample_n"] == 50 and rec["seed"] == ADJ.SAMPLE_SEED and len(rec["outcome_by_id"]) == 50
+    with pytest.raises(SystemExit):
+        ADJ.prepare_sample(d, "lab", aggp, n=len(POOL) + 1, expected_sha=sha)
