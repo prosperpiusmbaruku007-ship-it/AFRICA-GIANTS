@@ -1,0 +1,576 @@
+{
+ "_what": "W4 measurement, counts and (span, value) pairs only",
+ "n_cases": 161,
+ "cases_by_kind": {
+  "words": {
+   "n": 81,
+   "new_ok": 81,
+   "existing_ok": 73
+  },
+  "amb": {
+   "n": 13,
+   "new_ok": 13,
+   "existing_ok": 3
+  },
+  "digits": {
+   "n": 12,
+   "existing_ok": 12
+  },
+  "head": {
+   "n": 33,
+   "new_ok": 33,
+   "existing_ok": 28
+  },
+  "neg": {
+   "n": 22,
+   "new_ok": 22,
+   "existing_ok": 17
+  }
+ },
+ "new_reader_case_failures": [],
+ "existing_parser_case_failures": [
+  "amb_056",
+  "amb_057",
+  "amb_058",
+  "words_066",
+  "words_067",
+  "words_069",
+  "words_070",
+  "words_071",
+  "amb_073",
+  "words_075",
+  "words_096",
+  "words_097",
+  "head_105",
+  "head_107",
+  "head_109",
+  "head_123",
+  "head_130",
+  "neg_136",
+  "neg_137",
+  "neg_138",
+  "neg_145",
+  "neg_152",
+  "amb_155",
+  "amb_156",
+  "amb_157",
+  "amb_158",
+  "amb_159",
+  "amb_161"
+ ],
+ "suites": {
+  "n_texts": 5993,
+  "texts_with_a_number_word_reading": 243,
+  "agree_with_existing": 243,
+  "differ_from_existing": 0,
+  "new_only": 0,
+  "ambiguous_only": 0,
+  "distinct_span_value_pairs": [
+   {
+    "span": "elfu 80",
+    "value": 80000,
+    "count": 1
+   },
+   {
+    "span": "laki moja",
+    "value": 100000,
+    "count": 4
+   },
+   {
+    "span": "laki mbili",
+    "value": 200000,
+    "count": 5
+   },
+   {
+    "span": "elfu 250",
+    "value": 250000,
+    "count": 5
+   },
+   {
+    "span": "laki 2 na nusu",
+    "value": 250000,
+    "count": 7
+   },
+   {
+    "span": "laki mbili na nusu",
+    "value": 250000,
+    "count": 7
+   },
+   {
+    "span": "elfu 300",
+    "value": 300000,
+    "count": 7
+   },
+   {
+    "span": "laki 3",
+    "value": 300000,
+    "count": 2
+   },
+   {
+    "span": "laki tatu",
+    "value": 300000,
+    "count": 1
+   },
+   {
+    "span": "elfu 350",
+    "value": 350000,
+    "count": 1
+   },
+   {
+    "span": "laki tatu na elfu hamsini",
+    "value": 350000,
+    "count": 8
+   },
+   {
+    "span": "elfu 400",
+    "value": 400000,
+    "count": 1
+   },
+   {
+    "span": "laki 4",
+    "value": 400000,
+    "count": 1
+   },
+   {
+    "span": "laki 4 na nusu",
+    "value": 450000,
+    "count": 10
+   },
+   {
+    "span": "laki 5",
+    "value": 500000,
+    "count": 1
+   },
+   {
+    "span": "laki tano",
+    "value": 500000,
+    "count": 1
+   },
+   {
+    "span": "nusu milioni",
+    "value": 500000,
+    "count": 8
+   },
+   {
+    "span": "laki 6",
+    "value": 600000,
+    "count": 7
+   },
+   {
+    "span": "laki sita",
+    "value": 600000,
+    "count": 14
+   },
+   {
+    "span": "laki saba",
+    "value": 700000,
+    "count": 7
+   },
+   {
+    "span": "laki saba na nusu",
+    "value": 750000,
+    "count": 7
+   },
+   {
+    "span": "elfu 800",
+    "value": 800000,
+    "count": 7
+   },
+   {
+    "span": "laki 8",
+    "value": 800000,
+    "count": 2
+   },
+   {
+    "span": "laki nane",
+    "value": 800000,
+    "count": 17
+   },
+   {
+    "span": "elfu 900",
+    "value": 900000,
+    "count": 6
+   },
+   {
+    "span": "laki tisa",
+    "value": 900000,
+    "count": 6
+   },
+   {
+    "span": "laki 9 na nusu",
+    "value": 950000,
+    "count": 1
+   },
+   {
+    "span": "milioni 1",
+    "value": 1000000,
+    "count": 2
+   },
+   {
+    "span": "milioni moja",
+    "value": 1000000,
+    "count": 5
+   },
+   {
+    "span": "milioni 1.2",
+    "value": 1200000,
+    "count": 6
+   },
+   {
+    "span": "milioni moja na nusu",
+    "value": 1500000,
+    "count": 7
+   },
+   {
+    "span": "milioni 2",
+    "value": 2000000,
+    "count": 8
+   },
+   {
+    "span": "milioni mbili",
+    "value": 2000000,
+    "count": 5
+   },
+   {
+    "span": "milioni 2.5",
+    "value": 2500000,
+    "count": 7
+   },
+   {
+    "span": "milioni 3",
+    "value": 3000000,
+    "count": 8
+   },
+   {
+    "span": "milioni tatu",
+    "value": 3000000,
+    "count": 5
+   },
+   {
+    "span": "milioni 4",
+    "value": 4000000,
+    "count": 5
+   },
+   {
+    "span": "milioni 5",
+    "value": 5000000,
+    "count": 8
+   },
+   {
+    "span": "milioni 8",
+    "value": 8000000,
+    "count": 8
+   },
+   {
+    "span": "milioni 10",
+    "value": 10000000,
+    "count": 2
+   },
+   {
+    "span": "milioni kumi",
+    "value": 10000000,
+    "count": 2
+   },
+   {
+    "span": "milioni 20",
+    "value": 20000000,
+    "count": 6
+   },
+   {
+    "span": "milioni 25",
+    "value": 25000000,
+    "count": 1
+   },
+   {
+    "span": "milioni 95",
+    "value": 95000000,
+    "count": 2
+   },
+   {
+    "span": "milioni 100",
+    "value": 100000000,
+    "count": 7
+   },
+   {
+    "span": "120 milioni",
+    "value": 120000000,
+    "count": 5
+   },
+   {
+    "span": "milioni 180",
+    "value": 180000000,
+    "count": 1
+   },
+   {
+    "span": "milioni 200",
+    "value": 200000000,
+    "count": 2
+   }
+  ]
+ },
+ "headcount_vs_existing": {
+  "equal": 156,
+  "existing_only": 38,
+  "new_only": 37
+ },
+ "headcount_new_only_ids_values": [
+  [
+   "valid:q19_04935",
+   30
+  ],
+  [
+   "valid:q19_04943",
+   4
+  ],
+  [
+   "valid:q19_04968",
+   52
+  ],
+  [
+   "valid:q19_04969",
+   60
+  ],
+  [
+   "valid:q19_04976",
+   37
+  ],
+  [
+   "gate400:eval_285",
+   24
+  ],
+  [
+   "gate400:eval_327",
+   10
+  ],
+  [
+   "gate400:eval_365",
+   1
+  ],
+  [
+   "gate400:eval_376",
+   0
+  ],
+  [
+   "holdout_v1:H18/0",
+   7
+  ],
+  [
+   "conv:core_014/1",
+   0
+  ],
+  [
+   "conv:core_064/0",
+   12
+  ],
+  [
+   "conv:gen_009_1_0015/1",
+   9
+  ],
+  [
+   "conv:gen_009_1_0013/1",
+   9
+  ],
+  [
+   "conv:gen_004_1_0007/1",
+   6
+  ],
+  [
+   "conv:gen_009_1_0014/1",
+   9
+  ],
+  [
+   "conv:gen_004_1_0008/1",
+   6
+  ],
+  [
+   "conv:gen_014_1_0023/1",
+   0
+  ],
+  [
+   "conv:gen_014_1_0024/1",
+   0
+  ],
+  [
+   "conv:gen_014_1_0022/1",
+   0
+  ],
+  [
+   "conv:gen_014_1_0021/1",
+   0
+  ],
+  [
+   "conv:gen_039_0_0049/0",
+   6
+  ],
+  [
+   "conv:gen_038_0_0045/0",
+   6
+  ],
+  [
+   "conv:gen_037_0_0041/0",
+   6
+  ],
+  [
+   "conv:gen_040_0_0053/0",
+   6
+  ],
+  [
+   "conv:gen_041_0_0057/0",
+   6
+  ],
+  [
+   "conv:gen_046_0_0073/0",
+   6
+  ],
+  [
+   "conv:gen_048_0_0081/0",
+   6
+  ],
+  [
+   "conv:gen_047_0_0077/0",
+   6
+  ],
+  [
+   "conv:gen_049_0_0085/0",
+   6
+  ],
+  [
+   "conv:gen_054_0_0105/0",
+   6
+  ],
+  [
+   "conv:gen_058_0_0118/0",
+   12
+  ],
+  [
+   "conv:gen_058_0_0116/0",
+   12
+  ],
+  [
+   "conv:gen_062_0_0133/0",
+   8
+  ],
+  [
+   "conv:gen_062_0_0132/0",
+   8
+  ],
+  [
+   "conv:gen_064_0_0139/0",
+   12
+  ],
+  [
+   "conv:gen_064_0_0140/0",
+   12
+  ]
+ ],
+ "pattern_check_cases": {
+  "holdout_v1:H01/0": {
+   "amounts_new": [
+    600000
+   ],
+   "expected_amounts": [
+    600000
+   ],
+   "ok": true,
+   "headcount_new": 5,
+   "existing_amounts": [
+    5,
+    600000
+   ]
+  },
+  "holdout_v1:C01/1": {
+   "amounts_new": [
+    800000
+   ],
+   "expected_amounts": [
+    800000
+   ],
+   "ok": true,
+   "headcount_new": null,
+   "existing_amounts": [
+    800000
+   ]
+  },
+  "holdout_v2:H2_A10/0": {
+   "amounts_new": [
+    500000
+   ],
+   "expected_amounts": [
+    500000
+   ],
+   "ok": true,
+   "headcount_new": null,
+   "existing_amounts": [
+    500000
+   ]
+  },
+  "holdout_v2:H2_A12/0": {
+   "amounts_new": [
+    300000
+   ],
+   "expected_amounts": [
+    300000
+   ],
+   "ok": true,
+   "headcount_new": null,
+   "existing_amounts": [
+    300000
+   ]
+  },
+  "valid:q17_07958": {
+   "amounts_new": [
+    1500000
+   ],
+   "expected_amounts": [
+    1500000
+   ],
+   "ok": true,
+   "headcount_new": null,
+   "existing_amounts": [
+    1500000
+   ]
+  },
+  "valid:q17_08405": {
+   "amounts_new": [
+    800000
+   ],
+   "expected_amounts": [
+    800000
+   ],
+   "ok": true,
+   "headcount_new": null,
+   "existing_amounts": [
+    800000
+   ]
+  },
+  "conv:gen_057_0_0111/0": {
+   "amounts_new": [
+    800000
+   ],
+   "expected_amounts": [
+    800000
+   ],
+   "ok": true,
+   "headcount_new": null,
+   "existing_amounts": [
+    800000
+   ]
+  }
+ },
+ "reading_by_a_person_2026_12_20": {
+  "distinct_amount_pairs_read": 48,
+  "rejected": 0,
+  "headcount_new_only_read": 37,
+  "headcount_rejected_after_fixes": 0,
+  "history": "new-only headcount reads at each stage of the build: 72 (most false) -> 47 (about a dozen false) -> 38 (1 false, a headcount that changes by month) -> 37 (all correct on reading); each false read became a corpus case; the counts above are after the fixes"
+ },
+ "bars": {
+  "a_negative_cases_false_values": 0,
+  "a_suite_readings_rejected_by_a_person": 0,
+  "b_unit_cases_new_reader": "149/149",
+  "b_unit_cases_total": 161,
+  "b_pattern_cases": "7/7",
+  "c_disagreements_with_existing_amounts": 0,
+  "c_disagreements_with_existing_headcount": 0
+ }
+}
