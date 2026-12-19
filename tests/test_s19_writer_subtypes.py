@@ -31,3 +31,14 @@ def test_mechanical_rule_is_planted():
     assert S.mechanical("Ni asilimia 6 kwa huduma", "kiwango cha huduma?", exp, oth) is None
     assert S.mechanical("Adhabu ni TZS 500,000 kwa mwezi", "kiwango cha huduma?", exp, oth) == "wrong_number"
     assert S.mechanical("Adhabu ya kuchelewa kwa mwezi hulipwa", "kiwango cha huduma?", ["Kiwango cha huduma ni kimoja"], ["Adhabu ya kuchelewa kwa mwezi hulipwa"]) == "echo_nonanswering"
+
+
+def test_undersabstain_subtypes_are_planted_and_the_counts_are_pinned():
+    import s19_undersabstain_subtypes as U
+    facts = ["Likizo ya baba ni siku 3 zenye malipo ukichukua ndani ya siku 7 tangu mtoto azaliwe."]
+    assert U.subtype("Likizo ya baba ni siku 3 zenye malipo", facts, "q", True) == "copy_verbatim"
+    assert U.subtype("Likizo ya baba zenye malipo ukichukua ndani tangu mtoto azaliwe siku", facts, "q", False) == "echo_nonanswering_fact"
+    assert U.subtype("Adhabu ni TZS 999,999 kila mwezi", facts, "q", False) == "wrong_number"
+    assert U.subtype("Kampuni inatakiwa nyingi zaidi utaratibu soko huu vyote", facts, "q", False) == "other"
+    out = json.load(open(os.path.join(D, "s19_undersabstain_subtypes_out.json"), encoding="utf-8"))
+    assert out["n"] == 81 and out["counts"] == {"copy_verbatim": 56, "echo_nonanswering_fact": 23, "other": 2} and out["other_share"] == 0.0247 and out["other_ids"] == ["q18_10976", "q19_02861"]
