@@ -1,0 +1,43 @@
+{
+ "_what": "The index FACT KEYS involved in the 15 UNCLEAR rows of expected_fact_map.json, for re-verification against primary sources with edition asserted by the clean fact session (W3). Keys only: no gold wording, no question text, no reason text. Compiled mechanically from the key names named in the hand-mapping reasons (a key not named there is not listed).",
+ "rows": {
+  "eval_059": [
+   "efd_receipt_per_transaction_no_minimum"
+  ],
+  "eval_066": [],
+  "eval_070": [
+   "efd_tra_closure_authority"
+  ],
+  "eval_081": [
+   "brela_business_structures"
+  ],
+  "eval_082": [
+   "company_annual_return_deadline"
+  ],
+  "eval_110": [
+   "fine_limit",
+   "imprisonment_term_limit"
+  ],
+  "eval_129": [],
+  "eval_146": [
+   "gn487a_effective_date",
+   "gn487a_transitional_provision"
+  ],
+  "eval_176": [
+   "OSHA_safety_officer_threshold"
+  ],
+  "eval_180": [],
+  "eval_185": [],
+  "eval_189": [
+   "OSHA_penalties"
+  ],
+  "eval_227": [
+   "brela_share_transfer_legal_effect"
+  ],
+  "eval_330": [],
+  "eval_355": [
+   "efd_not_every_business",
+   "efd_threshold_tzs_11m"
+  ]
+ }
+}
