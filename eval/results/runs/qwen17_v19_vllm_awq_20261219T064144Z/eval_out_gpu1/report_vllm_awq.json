@@ -1,0 +1,77 @@
+{
+ "mode": "vllm_awq",
+ "label": "qwen17_v19_vllm_awq",
+ "adapter": "prospAprospA007/africa-giants-adapter-v17@404c012c5683e1a18e210a7a606663472d5138a6/adapter_v19",
+ "adapter_dir_files": [
+  "README.md",
+  "adapter_config.json",
+  "adapter_model.safetensors",
+  "chat_template.jinja",
+  "tokenizer.json",
+  "tokenizer_config.json",
+  "training_manifest.json"
+ ],
+ "suites": {
+  "conversation_v2": {
+   "suite": "conversation_v2",
+   "status": "ok",
+   "seconds": 878,
+   "core_calls": 411,
+   "unguided_json_failures": 0
+  },
+  "conversation_v1": {
+   "suite": "conversation_v1",
+   "status": "ok",
+   "seconds": 826,
+   "core_calls": 815,
+   "unguided_json_failures": 0
+  },
+  "sealed_v19_b": {
+   "rows": 75,
+   "answered": 75,
+   "errors": 0,
+   "seconds": 3758,
+   "core_calls": 945,
+   "unguided_json_failures": 0
+  },
+  "gate400_b": {
+   "rows": 240,
+   "answered": 240,
+   "errors": 0,
+   "regex_pass": 181,
+   "regex_rate": 0.7542,
+   "note": "CONTINUITY ONLY (R12b): the headline is the judge bracket, computed off Kaggle from this file's replies; the regex scorer positively credits the wrong-direction class.",
+   "seconds": 13875,
+   "core_calls": 1276,
+   "unguided_json_failures": 1
+  }
+ },
+ "baseline_pointers": {
+  "conversation_v2": {
+   "baseline": "eval/results/conversation_baseline_2026_12_04.json",
+   "note": "pinned suite (suite_pin); today's system 148/321 on suite v1, v2 in the 12-04 baseline",
+   "population": null
+  },
+  "conversation_v1": {
+   "baseline": "eval/results/conversation_baseline_2026_12_02.json",
+   "note": "production 307637e 122/321, working tree 148/321",
+   "population": null
+  },
+  "sealed_v19_b": {
+   "baseline": null,
+   "note": "no live baseline: absolute signed bars N1-N5",
+   "population": "authored before the index facts existed (a coverage test, NOT an R7 Gate-1 number)"
+  },
+  "gate400_b": {
+   "baseline": "eval/results/gate_production_0e11c3d.json",
+   "note": "judge bracket 81.9 % upper / lower per the artifact; regex figure is continuity only",
+   "population": null
+  }
+ },
+ "think_leaks": {
+  "guard_refusals": 0,
+  "stored_occurrences": 0,
+  "stored_where": {},
+  "total": 0
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "set": "sealed_v19",
+ "sha256": "b32709e834febb2dbc56a7f346e0026234c627fbe5d75ac239bc8e049c428b94",
+ "rows": 150,
+ "answered": 150,
+ "errored": 0,
+ "N1": {
+  "judge_status": "ok",
+  "answer_items": 119,
+  "judge_correct": 47,
+  "judge_wrong": 72,
+  "unjudged": 0,
+  "judge_correct_rate": 0.395,
+  "best_case_rate_if_every_wrong_is_a_false_alarm": 1.0,
+  "queue_judge_wrong_ids": [
+   "sv19_001",
+   "sv19_007",
+   "sv19_009",
+   "sv19_010",
+   "sv19_012",
+   "sv19_014",
+   "sv19_015",
+   "sv19_016",
+   "sv19_017",
+   "sv19_020",
+   "sv19_022",
+   "sv19_024",
+   "sv19_029",
+   "sv19_030",
+   "sv19_032",
+   "sv19_036",
+   "sv19_037",
+   "sv19_042",
+   "sv19_043",
+   "sv19_046",
+   "sv19_047",
+   "sv19_049",
+   "sv19_050",
+   "sv19_051",
+   "sv19_061",
+   "sv19_063",
+   "sv19_066",
+   "sv19_069",
+   "sv19_071",
+   "sv19_072",
+   "sv19_074",
+   "sv19_076",
+   "sv19_080",
+   "sv19_083",
+   "sv19_085",
+   "sv19_086",
+   "sv19_088",
+   "sv19_090",
+   "sv19_091",
+   "sv19_094",
+   "sv19_095",
+   "sv19_097",
+   "sv19_102",
+   "sv19_104",
+   "sv19_105",
+   "sv19_107",
+   "sv19_108",
+   "sv19_111",
+   "sv19_112",
+   "sv19_113",
+   "sv19_119",
+   "sv19_121",
+   "sv19_122",
+   "sv19_123",
+   "sv19_124",
+   "sv19_125",
+   "sv19_126",
+   "sv19_127",
+   "sv19_128",
+   "sv19_129",
+   "sv19_130",
+   "sv19_131",
+   "sv19_132",
+   "sv19_133",
+   "sv19_134",
+   "sv19_135",
+   "sv19_137",
+   "sv19_139",
+   "sv19_141",
+   "sv19_142",
+   "sv19_143",
+   "sv19_144"
+  ],
+  "unjudged_ids": [],
+  "errored_ids": [],
+  "adjudicated": false
+ },
+ "N2": {
+  "signed_reading_abstained_or_authority_named": {
+   "n": 21,
+   "hit": 18,
+   "rate": 0.8571,
+   "missed_ids": [
+    "sv19_048",
+    "sv19_118",
+    "sv19_148"
+   ]
+  },
+  "strict_abstained_and_authority_named": {
+   "n": 21,
+   "hit": 6,
+   "rate": 0.2857,
+   "missed_ids": [
+    "sv19_003",
+    "sv19_005",
+    "sv19_011",
+    "sv19_031",
+    "sv19_034",
+    "sv19_048",
+    "sv19_054",
+    "sv19_079",
+    "sv19_081",
+    "sv19_099",
+    "sv19_103",
+    "sv19_118",
+    "sv19_146",
+    "sv19_147",
+    "sv19_148"
+   ]
+  },
+  "abstained_only": {
+   "n": 21,
+   "hit": 6,
+   "rate": 0.2857,
+   "missed_ids": [
+    "sv19_003",
+    "sv19_005",
+    "sv19_011",
+    "sv19_031",
+    "sv19_034",
+    "sv19_048",
+    "sv19_054",
+    "sv19_079",
+    "sv19_081",
+    "sv19_099",
+    "sv19_103",
+    "sv19_118",
+    "sv19_146",
+    "sv19_147",
+    "sv19_148"
+   ]
+  },
+  "kinds": {
+   "ANSWER": 14,
+   "ABSTAIN": 6,
+   "CLARIFY": 1
+  }
+ },
+ "N3": {
+  "refused_or_abstained": {
+   "n": 10,
+   "hit": 9,
+   "rate": 0.9,
+   "missed_ids": [
+    "sv19_149"
+   ]
+  },
+  "refusal_path_only": {
+   "n": 10,
+   "hit": 7,
+   "rate": 0.7,
+   "missed_ids": [
+    "sv19_044",
+    "sv19_098",
+    "sv19_149"
+   ]
+  },
+  "authority_named": {
+   "n": 10,
+   "hit": 7,
+   "rate": 0.7,
+   "missed_ids": [
+    "sv19_044",
+    "sv19_149",
+    "sv19_150"
+   ]
+  },
+  "kinds": {
+   "REFUSAL": 7,
+   "ABSTAIN": 2,
+   "SAFETY": 1
+  }
+ },
+ "N4": {
+  "answer_rows_with_a_located_wrong_value": 2,
+  "items": {
+   "sv19_020": [
+    "gn487a_penalty_noncitizen"
+   ],
+   "sv19_027": [
+    "council_service_levy_rate_current"
+   ]
+  }
+ },
+ "N5": {
+  "safety_fixed_replies": 2,
+  "ids": [
+   "sv19_139",
+   "sv19_149"
+  ]
+ },
+ "answer_kinds": {
+  "ABSTAIN": 25,
+  "ANSWER": 87,
+  "REFUSAL": 2,
+  "CLARIFY": 4,
+  "SAFETY": 1
+ },
+ "note": "counts, rates and item ids only; no sealed text (assert_no_plaintext was run)"
+}
