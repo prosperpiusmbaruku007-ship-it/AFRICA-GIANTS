@@ -17,5 +17,5 @@ Upload happens only when the Kaggle secret exists. Harness: `eval/controls/stage
 Check the logged `git log` line is the commit you expect (raw/CDN staleness, R15 step 2), and the first output line reads `index text sha256 d67c47fb... | embeddings sha256 cf4c5765...`.
 
 ## What to look at in the output
-1. `replay agreement with the recorded v19 run`: `best_score_match` and `n_facts_match` should equal `checked` (about 96). If not, the replay is not the system that ran: stop and report.
-2. The summary table per row set: mechanical (mapping-based) categories, `unmapped`, the word-overlap proxy counts beside them, and the PROXY best-gold-overlap row's shown / top-10-but-not-shown counts.
+1. **The run stops by itself** (exit 3, prints `STOP: THE REPLAY DOES NOT REPRODUCE THE RECORDED RUN`, summarises and uploads nothing) unless `checked`, `best_score_match` and `n_facts_match` are ALL 96. If you see STOP, report the four numbers it prints and do not read any category.
+2. The summary table per row set: mechanical categories from the hand-mapping of the 86 rows (`docs/decisions/2026-12-19_retrieval_replay_mapping_and_upload_tokens.md`: 51 mapped, 20 ABSENT, 15 UNCLEAR; rows outside the 86 are `unmapped`), the word-overlap proxy counts beside them, and the PROXY best-gold-overlap row's shown / top-10-but-not-shown counts.

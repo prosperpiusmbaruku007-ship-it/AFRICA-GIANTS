@@ -8,17 +8,17 @@ Verify output: "Train: 270 | Val: 30" (for 300-pair corpus)
 
 ## Step 2: Delete ALL old files from HuggingFace
 ```bash
-python scripts/hf_clean_upload.py --delete-only
+python scripts/hf_clean_upload.py --delete-only --token <HF write token>
 ```
 
 ## Step 3: Upload new SFT files
 ```bash
-python scripts/hf_clean_upload.py --upload
+python scripts/hf_clean_upload.py --upload --token <HF write token>
 ```
 
 ## Step 4: Verify upload
 ```bash
-python scripts/hf_clean_upload.py --verify
+python scripts/hf_clean_upload.py --verify --token <HF write token>
 ```
 Expected output: "train_sft.jsonl: present | val_sft.jsonl: present | No .parquet files"
 
@@ -115,16 +115,12 @@ sys.path.insert(0, ".")
 REPO = "prospAprospA007/africa-giants-dataset"
 SFT_DIR = "datasets/tier1a/sft"
 
-def get_token():
-    try:
-        from src.common.secrets import get_hf_token
-        return get_hf_token()
-    except Exception:
-        token = os.environ.get("HF_TOKEN", "")
-        if not token:
-            print("ERROR: No HF token found. Set HF_TOKEN env var.")
-            sys.exit(1)
-        return token
+def get_token(arg=""):
+    # EXPLICIT TOKEN ONLY (2026-12-19): the --token argument; never the environment, .env or a secrets helper.
+    if not arg:
+        print("ERROR: no token. Pass --token <HF write token>; the environment is NOT read.")
+        sys.exit(1)
+    return arg
 
 def delete_old_files(api, token):
     from huggingface_hub import CommitOperationDelete

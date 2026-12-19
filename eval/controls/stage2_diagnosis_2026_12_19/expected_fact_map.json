@@ -1,1 +1,322 @@
-{"_what": "id -> [index fact keys the gold answer rests on]. Only mappings RECORDED in the repo before the replay may go here; none is stored for the 400 gate rows, so this is empty and every row is 'unmapped'. Entries are added by a person reading the per-row record, never by an overlap guess."}
+{
+ "_what": "Hand-mapping of the 86 live-right/v19-wrong judge400 rows to the pinned 373-row index (text sha256 d67c47fb, embeddings cf4c5765). Value = [index fact keys that state the gold answer] | \"ABSENT\" (no index row states it) | \"UNCLEAR\" (counted separately).",
+ "_method": "Hand-read by the Claude Code stage-2 DIAGNOSIS session on 2026-12-19: for each row the question and gold from eval/results/gate_production_0e11c3d.json were read against the full 373-row index (every key and lead read; candidate rows' full text read; word-overlap used only to point at candidates). Written BEFORE any retrieval-replay output existed. 'States the gold answer' = the row text itself carries the figure or rule the gold asserts; a row that is only about the same topic is not a mapping. Partial coverage is noted in _reasons. This is NOT a verification of any gold against primary sources.",
+ "_authorship_note": "This session has READ judge400 (golds, replies, categories). It must therefore NEVER author or word v20 facts or index rows: this mapping only records what the CURRENT index states.",
+ "_counts": {
+  "mapped": 51,
+  "ABSENT": 20,
+  "UNCLEAR": 15
+ },
+ "_reasons": {
+  "eval_001": "18% stated",
+  "eval_003": "TZS 100M / 6 months stated",
+  "eval_004": "16% B2C from 1 Sep 2025 stated; the 'CG notice pending' limb is not",
+  "eval_008": "no row states payable = output VAT minus input VAT (rows 90, 200 are about claiming/refunds)",
+  "eval_009": "states both 18% and 16%; the difference is arithmetic",
+  "eval_010": "200M / 12 months and 100M / 6 months stated",
+  "eval_021": "vat_withholding_buyer_remits_directly names the qualifying buyer but never lists who qualifies",
+  "eval_023": "no row defines output VAT",
+  "eval_024": "no row defines a rolling 12-month period",
+  "eval_026": "how to apply (TRA portal) and that failing to apply is an offence; 'contact TRA at once' is not stated verbatim",
+  "eval_032": "6% from 1 Jul 2025 stated",
+  "eval_033": "1 Jul 2025, 3% / 6% stated",
+  "eval_035": "the row carries the services example TZS 3M -> 180,000",
+  "eval_036": "the three qualifying-buyer categories are not listed in any row",
+  "eval_045": "Ministry of Finance as a qualifying buyer is not stated in any row",
+  "eval_046": "states the withholding agent withholds and remits directly to TRA",
+  "eval_047": "certificate timing vs the 20th return date, both stated",
+  "eval_050": "no row states the consequence of a misstated VAT rate on an invoice",
+  "eval_051": "no minimum per transaction stated",
+  "eval_055": "16% B2C from 1 Sep 2025 stated; EFD receipt display and the pending notice are not",
+  "eval_058": "the customer's right to demand a receipt is not stated",
+  "eval_059": "efd_receipt_per_transaction_no_minimum says a receipt for EVERY transaction but says nothing about payment channel or a handwritten receipt",
+  "eval_061": "no row says the EFD transmits transactions to TRA",
+  "eval_065": "buy only from TRA-approved suppliers stated; the full procedure is only partly stated",
+  "eval_066": "per-transaction duty is stated; a customer who refuses the receipt is not addressed",
+  "eval_067": "TRA's detection methods are not stated",
+  "eval_070": "efd_tra_closure_authority states the penalties for not issuing; classing it as tax evasion is not stated",
+  "eval_075": "a sole proprietor registers as a business name stated",
+  "eval_076": "the TIN is a separate duty stated; 'a BRELA certificate alone is not enough' is implicit",
+  "eval_077": "searching the name before registering is not stated",
+  "eval_080": "BRELA's name and what it registers are split across these two rows",
+  "eval_081": "brela_business_structures says the choice depends on liability but does not state the liability difference",
+  "eval_082": "company_annual_return_deadline states when it is due, not what it is",
+  "eval_095": "20% = 10% + 10% stated; nssf_coverage_scope says the law does not say whether a self-employed member joins voluntarily",
+  "eval_104": "the documents needed to register an employer with NSSF are not stated",
+  "eval_105": "no row advises what to do when unable to pay NSSF",
+  "eval_109": "a director's personal liability for NSSF is not stated",
+  "eval_110": "fine_limit / imprisonment_term_limit state NSSF offence penalties; the list of NSSF actions for non-registration is not stated",
+  "eval_119": "358,322 average and the range stated",
+  "eval_126": "the TZS 500,000 public-sector minimum is in no row (gn605a_issuer says private sector only)",
+  "eval_129": "composite answer across NSSF, PAYE, SDL rows; no single row states it",
+  "eval_133": "the consequence of paying below GN 605A is not stated",
+  "eval_134": "late SDL: interest and monthly penalty stated",
+  "eval_140": "three months stated",
+  "eval_145": "lending a name/licence is facilitation; the facilitator's penalty stated",
+  "eval_146": "gn487a_effective_date states 28 July 2025; gn487a_transitional_provision says existing licences continue to expiry, which partly contradicts 'no preparation period'",
+  "eval_148": "wholesale and retail listed",
+  "eval_150": "salon listed, with the hotel/tourism exception",
+  "eval_151": "mobile money transfers listed",
+  "eval_154": "visa and resident-permit revocation stated",
+  "eval_156": "full name stated",
+  "eval_157": "15 activities, examples stated",
+  "eval_160": "the Immigration Services Department's lead role in the enforcement exercise is not stated",
+  "eval_161": "wholesale and retail are listed as one activity; the difference is not defined",
+  "eval_162": "non-citizen definition and the marriage point stated",
+  "eval_164": "fine, imprisonment and revocation stated",
+  "eval_166": "paying the fine does not remove the revocation",
+  "eval_167": "both penalties stated",
+  "eval_169": "TZS 5M OR three months stated",
+  "eval_170": "both fines stated",
+  "eval_171": "valid licences continue to expiry, no renewal stated",
+  "eval_176": "gold says the threshold is unconfirmed; served OSHA_safety_officer_threshold states no officer is required and a representative above 20 (the gold is stale against the row)",
+  "eval_178": "no minimum headcount stated",
+  "eval_180": "no row states that a BRELA registration is not an OSHA registration",
+  "eval_184": "register the workplace, before starting, annual inspection stated",
+  "eval_185": "no row compares BRELA and OSHA registration",
+  "eval_189": "OSHA_penalties states fine/imprisonment; closing the workplace is not stated",
+  "eval_203": "P45 does not exist stated",
+  "eval_207": "a supplier keeping input VAT under withholding is not stated",
+  "eval_216": "no minimum headcount stated",
+  "eval_219": "15 activities with examples stated",
+  "eval_221": "a business-prohibition order, not immigration, stated",
+  "eval_223": "the four STR instruments are in no row (the closability audit of 2026-10-09 recorded this as an unbuilt tier)",
+  "eval_224": "same as eval_026",
+  "eval_226": "30 days notice and 45 days statement stated",
+  "eval_227": "brela_share_transfer_legal_effect states the 28-day notice duty; the legal effect against third parties is not stated in the row text",
+  "eval_235": "60 and 180 contributions stated; the 55 limb is stated as general early retirement",
+  "eval_240": "33.4%, 275,060 to 358,322 stated",
+  "eval_278": "the threshold stated; the KES conversion advice is not",
+  "eval_330": "composite (NSSF share, deadline, penalty); no single row states it",
+  "eval_336": "stated",
+  "eval_338": "6% / 3% / 18% stated",
+  "eval_343": "7 days for the accident and 30 days for employer registration stated",
+  "eval_355": "gold says there is no EFD sales threshold; served efd_threshold_tzs_11m / efd_not_every_business state TZS 11,000,000 (founder decision 2026-12-08): gold and index disagree, so no row states the gold",
+  "eval_382": "765,900 and 175,000 stated",
+  "eval_389": "retail listed"
+ },
+ "eval_001": [
+  "vat_standard_rate"
+ ],
+ "eval_003": [
+  "vat_registration_threshold_six_months",
+  "vat_registration_threshold"
+ ],
+ "eval_004": [
+  "vat_standard_rate"
+ ],
+ "eval_008": "ABSENT",
+ "eval_009": [
+  "vat_standard_rate"
+ ],
+ "eval_010": [
+  "vat_registration_threshold",
+  "vat_registration_threshold_annual",
+  "vat_registration_threshold_six_months"
+ ],
+ "eval_021": "ABSENT",
+ "eval_023": "ABSENT",
+ "eval_024": "ABSENT",
+ "eval_026": [
+  "tra_vat_registration_online",
+  "vat_late_registration_penalty"
+ ],
+ "eval_032": [
+  "vat_withholding_services"
+ ],
+ "eval_033": [
+  "vat_withholding_goods",
+  "vat_withholding_services"
+ ],
+ "eval_035": [
+  "vat_withholding_formula_correct",
+  "vat_withholding_services"
+ ],
+ "eval_036": "ABSENT",
+ "eval_045": "ABSENT",
+ "eval_046": [
+  "vat_withholding_buyer_remits_directly"
+ ],
+ "eval_047": [
+  "vat_withholding_certificate_timing",
+  "vat_return_due_and_payment"
+ ],
+ "eval_050": "ABSENT",
+ "eval_051": [
+  "efd_receipt_per_transaction_no_minimum"
+ ],
+ "eval_055": [
+  "vat_standard_rate"
+ ],
+ "eval_058": "ABSENT",
+ "eval_059": "UNCLEAR",
+ "eval_061": "ABSENT",
+ "eval_065": [
+  "efd_approved_supplier_verification"
+ ],
+ "eval_066": "UNCLEAR",
+ "eval_067": "ABSENT",
+ "eval_070": "UNCLEAR",
+ "eval_075": [
+  "business_name_who_can_register",
+  "brela_business_structures"
+ ],
+ "eval_076": [
+  "tin_apply_deadline",
+  "tin_apply_duty_scope"
+ ],
+ "eval_077": "ABSENT",
+ "eval_080": [
+  "brela_business_structures",
+  "BRELA_COSOTA_split"
+ ],
+ "eval_081": "UNCLEAR",
+ "eval_082": "UNCLEAR",
+ "eval_095": [
+  "nssf_total_rate"
+ ],
+ "eval_104": "ABSENT",
+ "eval_105": "ABSENT",
+ "eval_109": "ABSENT",
+ "eval_110": "UNCLEAR",
+ "eval_119": [
+  "gn605a_average_increase",
+  "GN605A_rate_range"
+ ],
+ "eval_126": "ABSENT",
+ "eval_129": "UNCLEAR",
+ "eval_133": "ABSENT",
+ "eval_134": [
+  "sdl_late_payment_consequence"
+ ],
+ "eval_140": [
+  "gn487a_penalty_citizen_facilitator",
+  "penalty_imprisonment_tanzanian_citizen"
+ ],
+ "eval_145": [
+  "gn487a_penalty_citizen_facilitator",
+  "gn487a_license_lending_is_facilitation",
+  "gn487a_msaidizi_definition"
+ ],
+ "eval_146": "UNCLEAR",
+ "eval_148": [
+  "gn487a_prohibited_activity_1"
+ ],
+ "eval_150": [
+  "gn487a_prohibited_activity_4",
+  "gn487a_salon_exception"
+ ],
+ "eval_151": [
+  "gn487a_prohibited_activity_2"
+ ],
+ "eval_154": [
+  "gn487a_visa_revocation"
+ ],
+ "eval_156": [
+  "gn487a_full_legal_name"
+ ],
+ "eval_157": [
+  "gn487a_nature"
+ ],
+ "eval_160": "ABSENT",
+ "eval_161": "ABSENT",
+ "eval_162": [
+  "gn487a_mgeni_cap357_definition",
+  "gn487a_marriage_no_exemption"
+ ],
+ "eval_164": [
+  "gn487a_penalty_noncitizen",
+  "gn487a_visa_revocation"
+ ],
+ "eval_166": [
+  "gn487a_penalty_noncitizen",
+  "gn487a_visa_revocation"
+ ],
+ "eval_167": [
+  "gn487a_penalty_noncitizen",
+  "gn487a_penalty_citizen_facilitator",
+  "gn487a_visa_revocation"
+ ],
+ "eval_169": [
+  "gn487a_penalty_citizen_facilitator"
+ ],
+ "eval_170": [
+  "gn487a_penalty_noncitizen",
+  "gn487a_penalty_citizen_facilitator"
+ ],
+ "eval_171": [
+  "gn487a_transitional_provision"
+ ],
+ "eval_176": "UNCLEAR",
+ "eval_178": [
+  "small_headcount_still_register",
+  "osha_registration_threshold_b004"
+ ],
+ "eval_180": "UNCLEAR",
+ "eval_184": [
+  "osha_registration_threshold_b004",
+  "osha_registration_before_operations",
+  "OSHA_annual_inspection"
+ ],
+ "eval_185": "UNCLEAR",
+ "eval_189": "UNCLEAR",
+ "eval_203": [
+  "p45_not_tanzanian"
+ ],
+ "eval_207": "ABSENT",
+ "eval_216": [
+  "small_headcount_still_register",
+  "osha_registration_threshold_b004"
+ ],
+ "eval_219": [
+  "gn487a_nature"
+ ],
+ "eval_221": [
+  "gn487a_nature",
+  "gn487a_full_legal_name"
+ ],
+ "eval_223": "ABSENT",
+ "eval_224": [
+  "tra_vat_registration_online",
+  "vat_late_registration_penalty"
+ ],
+ "eval_226": [
+  "trab_appeal_two_steps"
+ ],
+ "eval_227": "UNCLEAR",
+ "eval_235": [
+  "nssf_retirement_age",
+  "minimum_monthly_contributions_for_retirement_pension",
+  "pensionable_age"
+ ],
+ "eval_240": [
+  "gn605a_average_increase"
+ ],
+ "eval_278": [
+  "vat_registration_threshold",
+  "vat_registration_threshold_annual",
+  "vat_registration_threshold_six_months"
+ ],
+ "eval_330": "UNCLEAR",
+ "eval_336": [
+  "gn487a_vs_gn605a_disambiguation"
+ ],
+ "eval_338": [
+  "vat_withholding_services",
+  "vat_withholding_goods",
+  "vat_standard_rate"
+ ],
+ "eval_343": [
+  "wcf_accident_reporting",
+  "wcf_accident_reporting_deadline",
+  "wcf_new_employer_registration"
+ ],
+ "eval_355": "UNCLEAR",
+ "eval_382": [
+  "GN605A_rate_range",
+  "GN605A_key_sector_rates"
+ ],
+ "eval_389": [
+  "gn487a_prohibited_activity_1"
+ ]
+}

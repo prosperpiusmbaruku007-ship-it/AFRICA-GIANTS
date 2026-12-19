@@ -12,8 +12,8 @@ THE DECISION RULE, applied mechanically per row, nothing guessed:
   expected key(s) ABSENT from the index                      -> "missing fact"
   present, but none of them in the shown facts               -> "wrong fact retrieved"
   present AND shown                                          -> "writer" (or the stored over-abstain / routing category when the stored proxy path says so)
-THE EXPECTED-FACT MAPPING is `expected_fact_map.json` beside this file (id -> [fact keys]). It holds ONLY mappings recorded in the repo before this run. THERE IS NO STORED MAPPING FOR THE 400 GATE ROWS (the gate corpus
-carries no fact key; gold_source_register.json maps claims to URLs, not to index rows), so the committed map is EMPTY and every row is "unmapped" until a map exists. The per-row retrieval record is still written, and each row
+THE EXPECTED-FACT MAPPING is `expected_fact_map.json` beside this file (id -> [fact keys] | "ABSENT" | "UNCLEAR"). No mapping was STORED for the gate rows; the committed one is a HAND-MAPPING of the 86 live-right/v19-wrong rows only,
+written by the diagnosis session on 2026-12-19 before any replay output existed (method in the file). "ABSENT" -> "missing fact"; "UNCLEAR" -> "unclear" (counted separately); the upper/lower bracket rows have no mapping and stay "unmapped". The per-row retrieval record is still written, and each row
 also carries a PROXY column (best word-overlap index row against the gold answer, the same proxy as s19_judge.py) that is NEVER used for the category: it is there so a mapping can be written by a person reading the
 per-row record, and so the proxy can be compared with the retrieval facts.
 
@@ -27,6 +27,7 @@ REPO_DIR = os.getcwd()
 INDEX_PIN, EMB_PIN = "d67c47fb", "cf4c5765"
 EMBED_MODEL = "intfloat/multilingual-e5-base"
 TOPK_WRITER, TOPK_RECORD = 4, 10
+EXPECT_CHECKED = 96                 # rows whose recorded v19 run kept a phrase diagnostic; ALL must agree
 MIN_SCORE, SECOND_FACT_MARGIN, MAX_FACTS = 0.80, 0.03, 3
 HUB_REPO = "prospAprospA007/africa-giants-diagnostics-private"
 HUB_PATH = "stage2_v19/retrieval_replay_2026_12_19.json"
@@ -50,7 +51,8 @@ def select_facts(scored):
     return [t for i, (t, s) in enumerate(ordered) if s >= MIN_SCORE and (i == 0 or s >= best - SECOND_FACT_MARGIN)][:MAX_FACTS], best
 
 
-def main():
+def main(enforce_agreement=True):
+    """enforce_agreement=False exists ONLY for the offline stub test of the category code (tests/test_replay_retrieval_v19.py); the Kaggle cell calls main() with the stop enforced."""
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.path.insert(0, REPO_DIR)
     # 1. THE PINS, before anything is loaded
@@ -109,8 +111,15 @@ def main():
         shown_rows = [j for j, _s in scored4 if texts[j] in shown_txt][:MAX_FACTS]
         rank_of = {int(j): r + 1 for r, j in enumerate(order)}
         exp = amap.get(i)
-        if not exp:
-            cat, exp_rank = "unmapped", None
+        rr = rec_rows.get(i) or {}
+        pth, rep = str(rr.get("path") or ""), str(rr.get("reply") or "")
+        stored_path = "routing" if (pth.startswith("fact:v2:card") or "clarif" in pth or "refus" in pth) else "over_abstain" if "Sina uhakika" in rep else None
+        if exp is None:
+            cat, exp_rank, exp = "unmapped", None, []
+        elif exp == "ABSENT":
+            cat, exp_rank, exp = "missing fact", "absent from index (hand-mapped)", []
+        elif exp == "UNCLEAR":
+            cat, exp_rank, exp = "unclear", None, []
         else:
             rows_of = {k: [j for j, kk in enumerate(keys) if kk == k] for k in exp}
             present = [j for js in rows_of.values() for j in js]
@@ -121,7 +130,7 @@ def main():
                 if not any(j in shown_rows for j in present):
                     cat = "wrong fact retrieved"
                 else:
-                    cat = proxy_cat.get(i) if proxy_cat.get(i) in ("over_abstain", "routing") else "writer"
+                    cat = stored_path if stored_path else "writer"
         gw = W(live[i]["correct_answer_sw"])
         ov = [(len(gw & IW[j]) / len(gw) if gw else 0.0) for j in range(len(texts))]
         pj = int(max(range(len(texts)), key=lambda j: ov[j]))
@@ -130,10 +139,19 @@ def main():
         if rp and "best_score" in rp:
             chk = {"best_score_match": abs(float(rp["best_score"]) - best) <= 0.002, "n_facts_match": (rp.get("n_facts") == len(shown_txt)) if "n_facts" in rp else None}
             agree["checked"] += 1; agree["best_score_match"] += chk["best_score_match"]; agree["n_facts_match"] += bool(chk["n_facts_match"])
-        out[i] = {"top10": top, "best_score": round(best, 4), "shown_rows": shown_rows, "shown_keys": [keys[j] for j in shown_rows], "expected_keys": exp or [], "expected_rank": exp_rank,
-                  "category": cat, "stored_proxy_category": proxy_cat.get(i), "proxy_best_gold_overlap": {"row": pj, "key": keys[pj], "overlap": round(ov[pj], 3), "rank": rank_of[pj], "shown": pj in shown_rows, "NOT_USED_FOR_CATEGORY": True},
+        out[i] = {"top10": top, "best_score": round(best, 4), "shown_rows": shown_rows, "shown_keys": [keys[j] for j in shown_rows], "expected_keys": exp, "expected_rank": exp_rank,
+                  "category": cat, "stored_proxy_category": proxy_cat.get(i), "stored_path_class": stored_path, "proxy_best_gold_overlap": {"row": pj, "key": keys[pj], "overlap": round(ov[pj], 3), "rank": rank_of[pj], "shown": pj in shown_rows, "NOT_USED_FOR_CATEGORY": True},
                   "replay_vs_recorded": chk}
         if (n + 1) % 25 == 0: print("  %d / %d rows" % (n + 1, len(allids)))
+    # 4b. THE HARD STOP (founder, 2026-12-19): the replay must reproduce the recorded run on every row that kept a phrase diagnostic, or nothing downstream may be read from it
+    if enforce_agreement and not (agree["checked"] == EXPECT_CHECKED and agree["best_score_match"] == EXPECT_CHECKED and agree["n_facts_match"] == EXPECT_CHECKED):
+        blob0 = json.dumps({"STOPPED": True, "agreement_with_recorded_run": dict(agree), "expected_checked": EXPECT_CHECKED}, indent=1)
+        open("/kaggle/working/retrieval_replay_v19_STOPPED.json" if os.path.isdir("/kaggle/working") else "retrieval_replay_v19_STOPPED.json", "w", encoding="utf-8").write(blob0)
+        print("=" * 100)
+        print("STOP: THE REPLAY DOES NOT REPRODUCE THE RECORDED RUN. checked %d (expected %d), best_score_match %d, n_facts_match %d (each must equal %d)." % (agree["checked"], EXPECT_CHECKED, agree["best_score_match"], agree["n_facts_match"], EXPECT_CHECKED))
+        print("Nothing was summarised and NOTHING was uploaded. Do not read any category from this run; report these four numbers.")
+        print("=" * 100)
+        raise SystemExit(3)
     # 5. summary
     print("\nreplay agreement with the recorded v19 run (rows that kept a phrase diagnostic): %s" % dict(agree))
     prox = {"judge_wrong_upper_bracket": J["categories_upper_bracket_failures"], "judge_wrong_lower_bracket": J["categories_lower_bracket_failures"], "live_right_v19_wrong": J["categories_live_right_model_wrong"]}

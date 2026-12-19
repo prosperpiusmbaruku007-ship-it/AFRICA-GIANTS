@@ -6,16 +6,12 @@ sys.path.insert(0, ".")
 REPO = "prospAprospA007/africa-giants-dataset"
 SFT_DIR = "datasets/tier1a/sft"
 
-def get_token():
-    try:
-        from src.common.secrets import get_hf_token
-        return get_hf_token()
-    except Exception:
-        token = os.environ.get("HF_TOKEN", "")
-        if not token:
-            print("ERROR: No HF token found. Set HF_TOKEN env var.")
-            sys.exit(1)
-        return token
+def get_token(arg=""):
+    """EXPLICIT TOKEN ONLY (founder, 2026-12-19): the --token argument. No environment variable, no .env, no secrets helper: a stubbed dry run once published through an ambient HF_TOKEN."""
+    if not arg:
+        print("ERROR: no token. Pass --token <HF write token>; the environment is NOT read.")
+        sys.exit(1)
+    return arg
 
 def delete_old_files(api, token):
     from huggingface_hub import CommitOperationDelete
@@ -77,10 +73,11 @@ def main():
     parser.add_argument("--delete-only", action="store_true")
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--token", default="", help="HF write token (required)")
     args = parser.parse_args()
 
     from huggingface_hub import HfApi, login
-    token = get_token()
+    token = get_token(args.token)
     login(token=token)
     api = HfApi()
 

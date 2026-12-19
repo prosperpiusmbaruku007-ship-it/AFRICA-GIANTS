@@ -47,10 +47,8 @@ try:
     import hashlib as _hl; _fp = _hl.sha256((hf_token or '').encode()).hexdigest()[:8]  # no secret value in a log: length + fingerprint only
     print(f"[auth] HF token loaded ({len(hf_token)} chars, fp {_fp}...)")
 except Exception as e:
-    hf_token = os.environ.get("HF_TOKEN", "")
-    import hashlib as _hl; _fp = _hl.sha256((hf_token or '').encode()).hexdigest()[:8]  # no secret value in a log: length + fingerprint only
-    _td = ('len=%d fp=%s' % (len(hf_token), _fp)) if hf_token else 'MISSING'
-    print(f"[auth] fallback env HF_TOKEN: {_td}")
+    hf_token = ""            # no environment fallback (founder, 2026-12-19): the Kaggle secret AFRICA_GIANTS or nothing
+    print("[auth] Kaggle secret AFRICA_GIANTS not available: no token")
 
 BASE_MODEL   = "McGill-NLP/AfriqueLlama-8B"
 ADAPTER_REPO = "prospaprospa007/africa-giants-adapter-v1"

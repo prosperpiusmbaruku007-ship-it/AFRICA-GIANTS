@@ -9,10 +9,10 @@ TRAIN_SFT = 'datasets/tier1a/sft/train_sft.jsonl'
 VAL_SFT   = 'datasets/tier1a/sft/val_sft.jsonl'
 
 
-def upload():
-    hf_token = os.environ.get('HF_TOKEN', '')
+def upload(hf_token=''):
+    # EXPLICIT TOKEN ONLY (founder, 2026-12-19): no environment fallback. A stubbed dry run once published through an ambient HF_TOKEN; an upload now needs the token handed to it (--token).
     if not hf_token:
-        print("[upload] HF_TOKEN not set -- cannot upload to HuggingFace")
+        print("[upload] no token given -- pass --token <HF write token>; the environment is NOT read")
         sys.exit(1)
 
     # Step 1: Rebuild SFT files from all cleaned_pairs
@@ -98,4 +98,7 @@ Adapter: prospAprospA007/africa-giants-adapter-v8
 
 
 if __name__ == '__main__':
-    upload()
+    import argparse
+    _ap = argparse.ArgumentParser()
+    _ap.add_argument('--token', default='', help='HF write token (required; never read from the environment)')
+    upload(_ap.parse_args().token)
