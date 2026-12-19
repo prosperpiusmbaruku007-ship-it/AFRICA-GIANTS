@@ -1,0 +1,48 @@
+{
+ "_what": "W1b (a): OOV word rate per reply on gate400 (400 rows each), counts only. See the module docstring for the vocabulary and the exclusions.",
+ "primary": {
+  "vocab_size": 4412,
+  "vocab_sha256": "60c28d74ecc67e498e972bf21a76f285ce65fa9cd3d9003232c87028ea0dc84a",
+  "systems": {
+   "v19": {
+    "replies": 371,
+    "mean_oov_rate": 0.0653,
+    "share_replies_with_oov": 0.4313
+   },
+   "v18": {
+    "replies": 372,
+    "mean_oov_rate": 0.0629,
+    "share_replies_with_oov": 0.4274
+   },
+   "live": {
+    "replies": 391,
+    "mean_oov_rate": 0.1447,
+    "share_replies_with_oov": 0.8005
+   }
+  }
+ },
+ "secondary_plus_served_index": {
+  "vocab_size": 4699,
+  "vocab_sha256": "b4e6816aaba7ef65f4728f61a099f66fff8b84110c7362970935c8c1ed7164dc",
+  "systems": {
+   "v19": {
+    "replies": 371,
+    "mean_oov_rate": 0.0628,
+    "share_replies_with_oov": 0.407
+   },
+   "v18": {
+    "replies": 372,
+    "mean_oov_rate": 0.0611,
+    "share_replies_with_oov": 0.4086
+   },
+   "live": {
+    "replies": 391,
+    "mean_oov_rate": 0.1389,
+    "share_replies_with_oov": 0.7877
+   }
+  }
+ },
+ "loanword_list_size": 98,
+ "loanword_list_sha256": "8f1ab85d785a688bc9e648b1102bff15fab8a69a0f53fef396797a9596257878",
+ "limits": "Capitalised words are not tested, so names and sentence-initial words are excluded for every system (a lower bound on OOV). The primary vocabulary comes from the corpus v19/v18 were trained on, which favours them over live; the secondary adds the index text both writers were handed. A word absent from the vocabulary is not necessarily a garbled word (inflections of a real word are OOV), and a garbled word can coincide with a vocabulary word: this is a screening measure, and the fluency judgement is the founder's blind read."
+}

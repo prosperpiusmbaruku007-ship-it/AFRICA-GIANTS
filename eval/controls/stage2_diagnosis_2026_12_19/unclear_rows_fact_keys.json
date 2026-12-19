@@ -38,6 +38,18 @@
   "eval_355": [
    "efd_not_every_business",
    "efd_threshold_tzs_11m"
+  ],
+  "eval_134": [
+   "sdl_late_payment_consequence"
+  ],
+  "eval_343": [
+   "wcf_accident_reporting",
+   "wcf_accident_reporting_deadline",
+   "wcf_new_employer_registration"
   ]
+ },
+ "added_2026-12-20_from_W1_writer_subtyping": {
+  "eval_134": "keys only. The writer copied the served fact faithfully and the gold differs: re-verify the served penalty wording for late SDL against primary sources with edition asserted (what instrument sets the figures the fact states, and does it apply to SDL).",
+  "eval_343": "keys only. The reply follows the R2 stricter-deadline rule (siku 7, Act s.34 vs GN 185/2016 seven working days); the question is whether the served fact and the gold agree with the R2 record, not the writer."
  }
 }
