@@ -29,3 +29,33 @@ def test_decision_rule_needs_both_limbs_and_never_reports_an_infinite_ratio():
     r = W.compare(mk(40, 8, 100, 0))                                                         # Swahili group has zero: reported, ratio None, never inf
     assert r["ratio_share_ge2"] is None and r["any_english_or_mixed"]["share_ge2_oov"] == 0.2 and r["workstream_W3b_fires"] is True
     assert W.compare(mk(40, 0, 100, 0))["workstream_W3b_fires"] is False
+
+
+def _fake_st(monkeypatch):
+    import types
+    import numpy as np
+
+    class FakeST:
+        def __init__(self, *a, **k): pass
+        def encode(self, xs): return np.array([np.random.default_rng(abs(hash(x)) % 2**32).standard_normal(768).astype("float32") for x in xs])
+    mod = types.ModuleType("sentence_transformers")
+    mod.SentenceTransformer = FakeST
+    monkeypatch.setitem(sys.modules, "sentence_transformers", mod)
+    monkeypatch.chdir(REPO)
+
+
+def test_gate400_cell_stops_when_the_baseline_does_not_reproduce_and_uploads_nothing(monkeypatch):
+    import pytest
+    _fake_st(monkeypatch)
+    with pytest.raises(SystemExit) as e:
+        W.main_gate400()
+    assert e.value.code == 3 and os.path.exists(os.path.join(REPO, "w1c_gate400_STOPPED.json")) and not os.path.exists(os.path.join(REPO, "w1c_gate400.json"))
+    os.remove(os.path.join(REPO, "w1c_gate400_STOPPED.json"))
+
+
+def test_gate400_cell_runs_non_strict_without_upload_and_excludes_the_w1_rows(monkeypatch, capsys):
+    _fake_st(monkeypatch)
+    monkeypatch.setenv("HF_TOKEN", "hf_AMBIENT_MUST_NOT_BE_USED")
+    r = W.main_gate400(strict=False)
+    assert "NOTHING uploaded" in capsys.readouterr().out and r["excluded_w1_ids"] == 27
+    os.remove(os.path.join(REPO, "w1c_gate400.json"))

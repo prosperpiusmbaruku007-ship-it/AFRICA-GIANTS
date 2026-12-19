@@ -1,0 +1,194 @@
+{
+ "_what": "W1c, local part: the index classification (a) and the valid-split population (b)/(c). The gate400 part is the Kaggle cell (gate400 shown facts need a retrieval replay).",
+ "vocab_size": 4699,
+ "index_rows": 373,
+ "index_class_counts": {
+  "english": 97,
+  "swahili": 263,
+  "unclassified": 10,
+  "mixed": 3
+ },
+ "english_keys": [
+  "BRELA_COSOTA_split",
+  "BRELA_fees_hedge",
+  "GN605A_effective_date",
+  "GN605A_key_sector_rates",
+  "NSSF_split_triggers",
+  "SDL_source_law",
+  "VAT_withholding_base_disputed",
+  "act_section_12",
+  "annual_return_form_number",
+  "beneficial_owner_information_penalty_maximum",
+  "brave_search_blocked_tanzania",
+  "brela_business_structures",
+  "brela_partnership_registration",
+  "business_name_maintenance_fee",
+  "commissioner_objection_deadline",
+  "company_director_minimum_age",
+  "course_fee",
+  "dse_25_rate_three_years_only",
+  "duration_of_maternity_cash_benefit",
+  "efd_approved_supplier_verification",
+  "employer_notification_deadline_before_retirement",
+  "fund_payment_deadline_after_retirement_notification",
+  "gn487a_effective_date",
+  "gn487a_full_legal_name",
+  "gn487a_legal_authority",
+  "gn487a_mgeni_cap357_definition",
+  "gn487a_msaidizi_definition",
+  "gn487a_prohibited_activity_1",
+  "gn487a_prohibited_activity_10",
+  "gn487a_prohibited_activity_11",
+  "gn487a_prohibited_activity_12",
+  "gn487a_prohibited_activity_13",
+  "gn487a_prohibited_activity_14",
+  "gn487a_prohibited_activity_15",
+  "gn487a_prohibited_activity_4",
+  "gn487a_prohibited_activity_5",
+  "gn487a_prohibited_activity_7",
+  "gn487a_prohibited_activity_8",
+  "gn487a_prohibited_activity_9",
+  "gn487a_salon_exception",
+  "gn487a_shareholder_vs_operator_distinction",
+  "gn487a_total_prohibited_activities",
+  "gn487a_transitional_provision",
+  "gn487a_visa_revocation",
+  "gn487a_vs_gn605a_disambiguation",
+  "gn605a_average_increase",
+  "gn605a_effective_date",
+  "gn605a_increment_range",
+  "loss_carryforward_finance_act_2024",
+  "minimum_contribution_months_health_insurance",
+  "minimum_directors",
+  "minimum_monthly_contributions_for_retirement_pension",
+  "minimum_shareholders",
+  "name_similarity_threshold",
+  "nssf_employer_registration_deadline",
+  "nssf_penalty",
+  "nssf_retirement_age",
+  "objection_deposit_requirement",
+  "p45_not_tanzanian",
+  "patent_term",
+  "paye_all_bands_sequence",
+  "paye_band_2_rate",
+  "paye_nonresident_flat_rate",
+  "paye_p9_deadline",
+  "paye_personal_relief",
+  "permit_class_a_investor",
+  "permit_class_b_employed",
+  "permit_class_c_categories",
+  "permit_class_d_does_not_exist",
+  "risk_assessment_frequency",
+  "sdl_full_name",
+  "sdl_payer",
+  "stamp_duty_property_transfer",
+  "tmda_replaces_tfda",
+  "trab_appeal_two_steps",
+  "trademark_renewal_period",
+  "unpaid_contribution_penalty_frequency",
+  "vat_deferment_form_number",
+  "vat_deferment_limit_date",
+  "vat_deferment_minimum_value",
+  "vat_deferment_threshold_percentage",
+  "vat_late_registration_penalty",
+  "vat_reduced_rates",
+  "vat_registration_notification_deadline_commissioner",
+  "vat_registration_threshold",
+  "vat_return_submission_deadline",
+  "vat_threshold_200m_july2024_increase",
+  "vat_withholding_buyer_remits_directly",
+  "vat_withholding_formula_correct",
+  "vat_withholding_goods",
+  "vat_withholding_remittance_deadline",
+  "vat_withholding_services",
+  "wcf_disease_reporting_deadline",
+  "wcf_paid_to_fund_not_tra",
+  "wcf_threshold_no_minimum",
+  "wht_deadline",
+  "wht_director_fees"
+ ],
+ "mixed_keys": [
+  "certified_copy_agreement_law_constitution_fee",
+  "vat_withholding_certificate_timing",
+  "workers_compensation_rules_citation"
+ ],
+ "unclassified_keys": [
+  "_unresolved_items",
+  "application_fee_patent",
+  "company_name_change_fee",
+  "gn487a_prohibited_activity_2",
+  "gn487a_prohibited_activity_6",
+  "penalty_fine_tanzanian_citizen",
+  "penalty_imprisonment_non_citizen",
+  "penalty_imprisonment_tanzanian_citizen",
+  "pensionable_age",
+  "registration_certificate_processing_time"
+ ],
+ "valid_split": {
+  "excluded_w1_ids": 27,
+  "skipped": {
+   "not_a_writer_answer": 659,
+   "unparseable_prediction": 4
+  },
+  "all_shown_swahili_or_unclassified": {
+   "replies": 2012,
+   "mean_oov_rate": 0.0027,
+   "share_ge2_oov": 0.0035,
+   "n_ge2_oov": 7
+  },
+  "any_english_or_mixed": {
+   "replies": 964,
+   "mean_oov_rate": 0.0131,
+   "share_ge2_oov": 0.0342,
+   "n_ge2_oov": 33
+  },
+  "ratio_share_ge2": 9.771,
+  "english_group_replies_ge_30": true,
+  "workstream_W3b_fires": true
+ },
+ "valid_split_POST_HOC_gold_control_not_part_of_the_rule": {
+  "all_shown_swahili_or_unclassified": {
+   "replies": 1944,
+   "mean_oov_rate": 0.0021,
+   "share_ge2_oov": 0.0021,
+   "n_ge2_oov": 4
+  },
+  "any_english_or_mixed": {
+   "replies": 955,
+   "mean_oov_rate": 0.004,
+   "share_ge2_oov": 0.0073,
+   "n_ge2_oov": 7
+  },
+  "ratio_share_ge2": 3.476,
+  "english_group_replies_ge_30": true,
+  "workstream_W3b_fires": true
+ },
+ "suites_with_no_writer_reply": {
+  "holdout_v1": {
+   "fact_path_turns_by_tag": {
+    "fact": 12,
+    "fact:v2:covers:unsure": 6
+   },
+   "writer_written_turns_(path_exactly_fact:v2)": 0
+  },
+  "holdout_v2": {
+   "fact_path_turns_by_tag": {
+    "fact:v2:covers:unsure": 4,
+    "fact": 16
+   },
+   "writer_written_turns_(path_exactly_fact:v2)": 0
+  },
+  "conversation_v1": {
+   "fact_path_turns_by_tag": {
+    "fact": 69
+   },
+   "writer_written_turns_(path_exactly_fact:v2)": 0
+  },
+  "conversation_v2": {
+   "fact_path_turns_by_tag": {
+    "fact": 71
+   },
+   "writer_written_turns_(path_exactly_fact:v2)": 0
+  }
+ }
+}

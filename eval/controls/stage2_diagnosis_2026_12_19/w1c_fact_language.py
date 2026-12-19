@@ -74,7 +74,7 @@ def parse_prompt_facts(user_content):
     return [re.sub(r"^\d+\.\s*", "", ln).strip() for ln in m.group(1).split("\n") if re.match(r"^\d+\.\s", ln)]
 
 
-def valid_split(vocab, exclude=frozenset()):
+def valid_split(vocab, exclude=frozenset(), gold=False):
     V = [json.loads(l) for l in open(os.path.join(REPO, "datasets", "qwen17_v19", "valid.jsonl"), encoding="utf-8")]
     P = json.load(open(os.path.join(RUN, "eval_out_gpu0", "valid_predictions_vllm_awq.json"), encoding="utf-8"))["predictions"]
     items, skipped = [], collections.Counter()
@@ -94,7 +94,14 @@ def valid_split(vocab, exclude=frozenset()):
         if not facts:
             skipped["no_facts_in_prompt"] += 1; continue
         any_en = any(fact_class(f) in ("english", "mixed") for f in facts)
-        bad, n = oov_count(o["answer"], vocab)
+        text = o["answer"]
+        if gold:                                   # POST-HOC CONTROL (not part of the pre-registered rule): the dataset's own target answer for the SAME rows, to separate vocabulary/topic differences between the groups from the writer
+            last = next((m for m in reversed(msgs) if m.get("role") == "assistant"), None)
+            try:
+                text = json.loads(last["content"]).get("answer", "")
+            except Exception:
+                text = ""
+        bad, n = oov_count(text, vocab)
         items.append((any_en, bad, n))
     return items, dict(skipped)
 
@@ -124,9 +131,100 @@ def main_local():
     res = {"_what": "W1c, local part: the index classification (a) and the valid-split population (b)/(c). The gate400 part is the Kaggle cell (gate400 shown facts need a retrieval replay).",
            "vocab_size": len(vocab), "index_rows": len(keys), "index_class_counts": dict(counts),
            "english_keys": sorted(k for k, c in cls.items() if c == "english"), "mixed_keys": sorted(k for k, c in cls.items() if c == "mixed"), "unclassified_keys": sorted(k for k, c in cls.items() if c == "unclassified"),
-           "valid_split": {"excluded_w1_ids": len(w27), "skipped": skipped, **compare(items)}, "suites_with_no_writer_reply": suites_with_no_writer_reply()}
+           "valid_split": {"excluded_w1_ids": len(w27), "skipped": skipped, **compare(items)}, "valid_split_POST_HOC_gold_control_not_part_of_the_rule": compare(valid_split(vocab, exclude=w27, gold=True)[0]), "suites_with_no_writer_reply": suites_with_no_writer_reply()}
     json.dump(res, open(OUT, "w", encoding="utf-8"), indent=1)
     print("index:", dict(counts)); print("valid_split:", json.dumps(res["valid_split"])); print("no-writer suites:", {k: v["writer_written_turns_(path_exactly_fact:v2)"] for k, v in res["suites_with_no_writer_reply"].items()})
+    return res
+
+
+def main_gate400(strict=True):
+    """The gate400 part of W1c (Kaggle CPU cell): the shown facts of each writer-written gate400 reply come from a retrieval replay with the production selector. HARD STOP (exit 3, nothing written, nothing uploaded) unless the baseline reproduces
+    the recorded run on every row that kept a phrase diagnostic (best score to 0.002; stored n_facts exactly; the implied check of selector_grid_v19.implied_check where none was stored)."""
+    import hashlib
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.path.insert(0, os.getcwd()); sys.path.insert(0, D)
+    import numpy as np
+    import w1b_oov as O
+    import selector_grid_v19 as G
+    ts, es = G.sha256_file("kaggle/rag_facts_text.json"), G.sha256_file("kaggle/rag_embeddings.npy")
+    print("index text sha256 %s... | embeddings sha256 %s..." % (ts[:8], es[:8]))
+    if not ts.startswith(G.INDEX_PIN) or not es.startswith(G.EMB_PIN):
+        raise SystemExit("REFUSED: the index in this checkout is not the pinned R15 v19 index; nothing was run")
+    texts = json.load(open("kaggle/rag_facts_text.json", encoding="utf-8"))
+    emb = np.load("kaggle/rag_embeddings.npy")
+    assert emb.shape == (len(texts), 768) and len(texts) == 373
+    from scripts.precompute_rag_embeddings import build_fact_texts
+    bt, bk, _ = build_fact_texts()
+    if list(bt) != list(texts):
+        raise SystemExit("REFUSED: build_fact_texts() does not reproduce the pinned index text")
+    keys = list(bk)
+    cls = {k: fact_class(t) for k, t in zip(keys, texts)}
+    from chike.core_v2 import phrase as PH
+    from chike import locality as LOC
+    nf = emb / (np.linalg.norm(emb, axis=1, keepdims=True) + 1e-10)
+    live = {r["id"]: r for r in json.load(open("eval/results/gate_production_0e11c3d.json", encoding="utf-8"))["rows"]}
+    run = json.load(open("eval/results/runs/qwen17_v19_vllm_awq_20261219T064144Z/eval_out_gpu1/gate400_vllm_awq.json", encoding="utf-8"))["rows"]
+    from sentence_transformers import SentenceTransformer
+    model = SentenceTransformer(G.EMBED_MODEL)
+    ids = sorted(live)
+    base = {}
+    chk = collections.Counter()
+    for i in ids:
+        qe = model.encode(["query: " + live[i]["question_sw"]])[0]
+        cos = [float(x) for x in np.dot(nf, qe / (np.linalg.norm(qe) + 1e-10))]
+        base[i] = G.select_prod(cos, 3, 0.03, 0.80, PH)
+        rp = ((run[i].get("v2") or {}).get("phrase")) if i in run else None
+        if not (rp and "best_score" in rp):
+            continue
+        chk["checked"] += 1
+        chk["best_score_match"] += abs(float(rp["best_score"]) - max(cos[j] for j in G.top_by(cos, 4))) <= 0.002
+        if "n_facts" in rp:
+            chk["exact_checked"] += 1
+            chk["exact_match"] += rp["n_facts"] == len(base[i])
+        else:
+            chk["implied_checked"] += 1
+            chk["implied_match"] += G.implied_check(rp, [texts[j] for j in base[i]], live[i]["question_sw"], LOC.coverage)
+    ok = chk["checked"] > 0 and chk["best_score_match"] == chk["checked"] and chk["exact_match"] == chk["exact_checked"] and chk["implied_match"] == chk["implied_checked"]
+    print("baseline reproduction: %s -> %s" % (dict(chk), "OK" if ok else "FAILED"))
+    if strict and not ok:
+        open("/kaggle/working/w1c_gate400_STOPPED.json" if os.path.isdir("/kaggle/working") else "w1c_gate400_STOPPED.json", "w", encoding="utf-8").write(json.dumps({"STOPPED": True, "reproduction": dict(chk)}))
+        print("=" * 100)
+        print("STOP: THE BASELINE DOES NOT REPRODUCE THE RECORDED RUN. Nothing was evaluated or uploaded.")
+        print("=" * 100)
+        raise SystemExit(3)
+    vocab = O.build_vocab(True)
+    hand = os.path.join(D, "s19_writer_subtypes_hand.json")
+    w27 = set(json.load(open(hand, encoding="utf-8"))["labels"]) if os.path.exists(hand) else set()
+    items, ids_used, tags = [], [], collections.Counter()
+    for i in ids:
+        if i in w27 or i not in run or str(run[i].get("path")) != "fact:v2":
+            continue
+        cl = [cls[keys[j]] for j in base[i]]
+        any_en = any(c in ("english", "mixed") for c in cl)
+        bad, n = oov_count(run[i].get("reply", ""), vocab)
+        items.append((any_en, bad, n))
+        ids_used.append(i)
+        tags.update(cl)
+    res = {"what": "W1c gate400 part (retrieval replay shown facts), counts only", "baseline_reproduction": dict(chk), "excluded_w1_ids": len(w27), "writer_written_replies": len(items), "shown_fact_classes": dict(tags),
+           "gate400": compare(items), "any_english_or_mixed_ids": [i for i, it in zip(ids_used, items) if it[0]], "head": os.popen("git rev-parse HEAD").read().strip()}
+    print(json.dumps(res["gate400"]))
+    print("shown fact classes:", dict(tags), "| writer-written replies:", len(items))
+    blob = json.dumps(res, ensure_ascii=False, indent=1)
+    open("/kaggle/working/w1c_gate400.json" if os.path.isdir("/kaggle/working") else "w1c_gate400.json", "w", encoding="utf-8").write(blob)
+    try:
+        from kaggle_secrets import UserSecretsClient
+        tok = UserSecretsClient().get_secret("AFRICA_GIANTS")
+    except Exception:
+        tok = ""
+    print("[auth] token %s" % ("present" if tok else "MISSING"))
+    if not tok:
+        print("no Kaggle secret here: the JSON is written locally only, NOTHING uploaded")
+        return res
+    from huggingface_hub import HfApi, CommitOperationAdd
+    api = HfApi(token=tok)
+    api.create_repo(G.HUB_REPO, repo_type="dataset", private=True, exist_ok=True)
+    info = api.create_commit(G.HUB_REPO, repo_type="dataset", operations=[CommitOperationAdd(path_in_repo="stage2_v19/w1c_gate400_2026_12_20.json", path_or_fileobj=blob.encode("utf-8"))], commit_message="W1c gate400 (ids, counts only)")
+    print("uploaded stage2_v19/w1c_gate400_2026_12_20.json (%d bytes, sha256 %s...) in commit %s" % (len(blob.encode("utf-8")), hashlib.sha256(blob.encode("utf-8")).hexdigest()[:12], str(info.oid)[:10]))
     return res
 
 

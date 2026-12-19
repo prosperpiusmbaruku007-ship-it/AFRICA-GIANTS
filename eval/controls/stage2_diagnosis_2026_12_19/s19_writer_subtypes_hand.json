@@ -54,5 +54,35 @@
   "eval_157",
   "eval_162",
   "eval_219"
- ]
+ ],
+ "founder_read_2026_12_20": {
+  "_what": "Founder read of the 11 garbled_text_flag_any_label rows (advisor-assisted; the founder may still override). Words only, no reply text.",
+  "real_garbling_or_invented_non_words": [
+   "iliowaandisha",
+   "usigu",
+   "usioya",
+   "Mwajumuaka",
+   "Payne",
+   "visivyoviliyo",
+   "sheriazo",
+   "nyingera",
+   "uria",
+   "juzuri"
+  ],
+  "real_garbling_wrong_real_words": [
+   "ilianguka",
+   "kushoto",
+   "zinaonyesha nani"
+  ],
+  "invented_or_wrong_content": {
+   "eval_156": "sheria ya kampuni za usafi",
+   "eval_055": "bila KRA (Kenya's authority)",
+   "eval_095": "nssf.go.tz (si nssf.go.tz)"
+  },
+  "not_garbled": [
+   "zilizoorodhishwa (misspelling)",
+   "inayoongeza",
+   "inawakaza"
+  ]
+ }
 }
