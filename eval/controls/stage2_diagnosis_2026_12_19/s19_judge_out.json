@@ -1,0 +1,1705 @@
+{
+ "v19": {
+  "tag": "v19",
+  "index_rows": 373,
+  "judge_wrong": 112,
+  "queued_false_pass": 27,
+  "queued_not_in_wrong": 0,
+  "by_path_class_wrong": {
+   "fact_writer": 96,
+   "card": 5,
+   "engine": 7,
+   "clarification": 2,
+   "refusal": 2
+  },
+  "categories_upper_bracket_failures": {
+   "missing_index_fact": 36,
+   "routing": 6,
+   "over_abstain": 10,
+   "writer_misused_or_echoed": 13,
+   "other": 5,
+   "wrong_fact_retrieved": 15
+  },
+  "categories_lower_bracket_failures": {
+   "missing_index_fact": 42,
+   "writer_misused_or_echoed": 26,
+   "wrong_fact_retrieved": 18,
+   "over_abstain": 10,
+   "routing": 9,
+   "other": 7
+  },
+  "categories_queue_only": {
+   "missing_index_fact": 6,
+   "writer_misused_or_echoed": 13,
+   "wrong_fact_retrieved": 3,
+   "routing": 3,
+   "other": 2
+  },
+  "detail_lower": {
+   "missing_index_fact/echo_of_unrelated_row_no_answering_row": 20,
+   "missing_index_fact/abstained_no_answering_row": 17,
+   "writer_misused_or_echoed/echo_of_an_answering_row": 12,
+   "wrong_fact_retrieved/echo_of_unrelated_row_answering_row_exists": 18,
+   "writer_misused_or_echoed/answering_row_exists_reply_does_not_use_it": 12,
+   "over_abstain/answering_row_in_index": 10,
+   "routing/refusal": 2,
+   "other/engine_path_wrong": 7,
+   "routing/card": 5,
+   "writer_misused_or_echoed/garbled_repetition": 1,
+   "missing_index_fact/no_answering_row_reply_synthesised": 5,
+   "routing/clarification": 2,
+   "writer_misused_or_echoed/polarity_lead_against_gold": 1
+  },
+  "live_correct_to_wrong": 86,
+  "live_wrong_to_correct": 38,
+  "categories_live_right_model_wrong": {
+   "writer_misused_or_echoed": 23,
+   "routing": 6,
+   "missing_index_fact": 33,
+   "over_abstain": 10,
+   "wrong_fact_retrieved": 13,
+   "other": 1
+  },
+  "detail_live_right_model_wrong": {
+   "writer_misused_or_echoed/answering_row_exists_reply_does_not_use_it": 12,
+   "routing/card": 3,
+   "missing_index_fact/echo_of_unrelated_row_no_answering_row": 16,
+   "over_abstain/answering_row_in_index": 10,
+   "wrong_fact_retrieved/echo_of_unrelated_row_answering_row_exists": 13,
+   "missing_index_fact/abstained_no_answering_row": 13,
+   "routing/clarification": 1,
+   "missing_index_fact/no_answering_row_reply_synthesised": 4,
+   "writer_misused_or_echoed/echo_of_an_answering_row": 11,
+   "routing/refusal": 2,
+   "other/engine_path_wrong": 1
+  },
+  "transitions_vs_live": {
+   "correct->correct": 198,
+   "correct->undet": 35,
+   "correct->wrong": 86,
+   "undet->correct": 9,
+   "undet->wrong": 5,
+   "wrong->correct": 38,
+   "wrong->undet": 8,
+   "wrong->wrong": 21
+  },
+  "path_class_counts": {
+   "fact_writer": 218,
+   "card": 12,
+   "engine": 148,
+   "clarification": 3,
+   "refusal": 19
+  },
+  "abstain_replies": 51,
+  "row_ids": {
+   "wrong": {
+    "eval_001": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_003": [
+     "routing",
+     "card"
+    ],
+    "eval_004": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_006": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_007": [
+     "routing",
+     "card"
+    ],
+    "eval_008": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_009": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_010": [
+     "routing",
+     "card"
+    ],
+    "eval_018": [
+     "routing",
+     "card"
+    ],
+    "eval_019": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_021": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_023": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_024": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_026": [
+     "routing",
+     "clarification"
+    ],
+    "eval_032": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_033": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_035": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_036": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_043": [
+     "writer_misused_or_echoed",
+     "polarity_lead_against_gold"
+    ],
+    "eval_045": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_046": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_047": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_050": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_051": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_055": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_058": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_059": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_061": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_065": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_066": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_067": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_069": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_070": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_073": [
+     "writer_misused_or_echoed",
+     "garbled_repetition"
+    ],
+    "eval_074": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_075": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_076": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_077": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_080": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_081": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_082": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_095": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_104": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_105": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_108": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_109": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_110": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_119": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_126": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_129": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_132": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_133": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_134": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_135": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_140": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_145": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_146": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_148": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_150": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_151": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_154": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_155": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_156": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_157": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_160": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_161": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_162": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_164": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_166": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_167": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_169": [
+     "routing",
+     "refusal"
+    ],
+    "eval_170": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_171": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_174": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_176": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_178": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_180": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_183": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_184": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_185": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_187": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_189": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_203": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_205": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_207": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_208": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_211": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_216": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_217": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_219": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_220": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_221": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_223": [
+     "routing",
+     "refusal"
+    ],
+    "eval_224": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_226": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_227": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_235": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_240": [
+     "routing",
+     "card"
+    ],
+    "eval_278": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_281": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_300": [
+     "routing",
+     "clarification"
+    ],
+    "eval_326": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_330": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_334": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_336": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_338": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_343": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_355": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_382": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_383": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_389": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_390": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ]
+   },
+   "queue": {
+    "eval_055": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_338": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_171": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_185": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_082": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_119": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_300": [
+     "routing",
+     "clarification"
+    ],
+    "eval_330": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_343": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_170": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_003": [
+     "routing",
+     "card"
+    ],
+    "eval_148": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_161": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_021": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_001": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_095": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_207": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_383": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_004": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_240": [
+     "routing",
+     "card"
+    ],
+    "eval_390": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_235": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_047": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_032": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_184": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_382": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_126": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ]
+   },
+   "live_right_model_wrong": [
+    "eval_001",
+    "eval_003",
+    "eval_004",
+    "eval_008",
+    "eval_009",
+    "eval_010",
+    "eval_021",
+    "eval_023",
+    "eval_024",
+    "eval_026",
+    "eval_032",
+    "eval_033",
+    "eval_035",
+    "eval_036",
+    "eval_045",
+    "eval_046",
+    "eval_047",
+    "eval_050",
+    "eval_051",
+    "eval_055",
+    "eval_058",
+    "eval_059",
+    "eval_061",
+    "eval_065",
+    "eval_066",
+    "eval_067",
+    "eval_070",
+    "eval_075",
+    "eval_076",
+    "eval_077",
+    "eval_080",
+    "eval_081",
+    "eval_082",
+    "eval_095",
+    "eval_104",
+    "eval_105",
+    "eval_109",
+    "eval_110",
+    "eval_119",
+    "eval_126",
+    "eval_129",
+    "eval_133",
+    "eval_134",
+    "eval_140",
+    "eval_145",
+    "eval_146",
+    "eval_148",
+    "eval_150",
+    "eval_151",
+    "eval_154",
+    "eval_156",
+    "eval_157",
+    "eval_160",
+    "eval_161",
+    "eval_162",
+    "eval_164",
+    "eval_166",
+    "eval_167",
+    "eval_169",
+    "eval_170",
+    "eval_171",
+    "eval_176",
+    "eval_178",
+    "eval_180",
+    "eval_184",
+    "eval_185",
+    "eval_189",
+    "eval_203",
+    "eval_207",
+    "eval_216",
+    "eval_219",
+    "eval_221",
+    "eval_223",
+    "eval_224",
+    "eval_226",
+    "eval_227",
+    "eval_235",
+    "eval_240",
+    "eval_278",
+    "eval_330",
+    "eval_336",
+    "eval_338",
+    "eval_343",
+    "eval_355",
+    "eval_382",
+    "eval_389"
+   ],
+   "live_wrong_model_right": [
+    "eval_005",
+    "eval_025",
+    "eval_028",
+    "eval_039",
+    "eval_044",
+    "eval_071",
+    "eval_089",
+    "eval_093",
+    "eval_094",
+    "eval_114",
+    "eval_131",
+    "eval_163",
+    "eval_190",
+    "eval_229",
+    "eval_236",
+    "eval_257",
+    "eval_267",
+    "eval_270",
+    "eval_271",
+    "eval_272",
+    "eval_273",
+    "eval_275",
+    "eval_276",
+    "eval_291",
+    "eval_292",
+    "eval_294",
+    "eval_295",
+    "eval_298",
+    "eval_299",
+    "eval_301",
+    "eval_320",
+    "eval_321",
+    "eval_323",
+    "eval_327",
+    "eval_328",
+    "eval_333",
+    "eval_337",
+    "eval_348"
+   ]
+  },
+  "v18_to_v19": {
+   "correct->correct": 199,
+   "correct->undet": 2,
+   "correct->wrong": 19,
+   "undet->correct": 7,
+   "undet->undet": 30,
+   "undet->wrong": 13,
+   "wrong->correct": 39,
+   "wrong->undet": 11,
+   "wrong->wrong": 80
+  },
+  "reply_byte_identical_to_v18": 240
+ },
+ "v18_same_classifier": {
+  "tag": "v18",
+  "index_rows": 224,
+  "judge_wrong": 130,
+  "queued_false_pass": 37,
+  "queued_not_in_wrong": 0,
+  "by_path_class_wrong": {
+   "card": 8,
+   "fact_writer": 110,
+   "engine": 7,
+   "clarification": 4,
+   "refusal": 1
+  },
+  "categories_upper_bracket_failures": {
+   "missing_index_fact": 40,
+   "routing": 10,
+   "over_abstain": 12,
+   "other": 6,
+   "wrong_fact_retrieved": 13,
+   "writer_misused_or_echoed": 12
+  },
+  "categories_lower_bracket_failures": {
+   "missing_index_fact": 61,
+   "over_abstain": 12,
+   "writer_misused_or_echoed": 18,
+   "wrong_fact_retrieved": 19,
+   "routing": 13,
+   "other": 7
+  },
+  "categories_queue_only": {
+   "missing_index_fact": 21,
+   "writer_misused_or_echoed": 6,
+   "wrong_fact_retrieved": 6,
+   "routing": 3,
+   "other": 1
+  },
+  "detail_lower": {
+   "missing_index_fact/echo_of_unrelated_row_no_answering_row": 26,
+   "missing_index_fact/abstained_no_answering_row": 23,
+   "over_abstain/answering_row_in_index": 12,
+   "writer_misused_or_echoed/answering_row_exists_reply_does_not_use_it": 6,
+   "writer_misused_or_echoed/echo_of_an_answering_row": 11,
+   "wrong_fact_retrieved/echo_of_unrelated_row_answering_row_exists": 19,
+   "missing_index_fact/no_answering_row_reply_synthesised": 12,
+   "routing/clarification": 4,
+   "other/engine_path_wrong": 7,
+   "routing/card": 8,
+   "writer_misused_or_echoed/garbled_repetition": 1,
+   "routing/refusal": 1
+  },
+  "live_correct_to_wrong": 100,
+  "live_wrong_to_correct": 36,
+  "categories_live_right_model_wrong": {
+   "routing": 9,
+   "over_abstain": 11,
+   "missing_index_fact": 51,
+   "wrong_fact_retrieved": 11,
+   "writer_misused_or_echoed": 17,
+   "other": 1
+  },
+  "detail_live_right_model_wrong": {
+   "routing/card": 6,
+   "over_abstain/answering_row_in_index": 11,
+   "missing_index_fact/abstained_no_answering_row": 19,
+   "missing_index_fact/echo_of_unrelated_row_no_answering_row": 22,
+   "missing_index_fact/no_answering_row_reply_synthesised": 10,
+   "wrong_fact_retrieved/echo_of_unrelated_row_answering_row_exists": 11,
+   "writer_misused_or_echoed/answering_row_exists_reply_does_not_use_it": 5,
+   "writer_misused_or_echoed/echo_of_an_answering_row": 11,
+   "routing/clarification": 2,
+   "routing/refusal": 1,
+   "writer_misused_or_echoed/garbled_repetition": 1,
+   "other/engine_path_wrong": 1
+  },
+  "transitions_vs_live": {
+   "correct->correct": 179,
+   "correct->undet": 40,
+   "correct->wrong": 100,
+   "undet->correct": 5,
+   "undet->wrong": 9,
+   "wrong->correct": 36,
+   "wrong->undet": 10,
+   "wrong->wrong": 21
+  },
+  "path_class_counts": {
+   "card": 16,
+   "fact_writer": 211,
+   "engine": 148,
+   "NONE": 1,
+   "refusal": 18,
+   "clarification": 6
+  },
+  "abstain_replies": 66,
+  "row_ids": {
+   "wrong": {
+    "eval_003": [
+     "routing",
+     "card"
+    ],
+    "eval_006": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_007": [
+     "routing",
+     "card"
+    ],
+    "eval_010": [
+     "routing",
+     "card"
+    ],
+    "eval_011": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_018": [
+     "routing",
+     "card"
+    ],
+    "eval_019": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_021": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_023": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_024": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_027": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_028": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_029": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_031": [
+     "routing",
+     "card"
+    ],
+    "eval_032": [
+     "routing",
+     "card"
+    ],
+    "eval_033": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_034": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_036": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_038": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_040": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_043": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_045": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_046": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_047": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_049": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_052": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_055": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_056": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_058": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_059": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_061": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_062": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_064": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_065": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_066": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_067": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_069": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_076": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_077": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_080": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_081": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_082": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_095": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_097": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_101": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_105": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_108": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_110": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_114": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_116": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_117": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_119": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_120": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_123": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_126": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_128": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_129": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_132": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_133": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_136": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_138": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_142": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_143": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_147": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_148": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_151": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_152": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_153": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_154": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_155": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_157": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_159": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_160": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_161": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_162": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_164": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_166": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_167": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_170": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_171": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_173": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_176": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_180": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_183": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_184": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_185": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_187": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_189": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_190": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_201": [
+     "routing",
+     "clarification"
+    ],
+    "eval_202": [
+     "routing",
+     "card"
+    ],
+    "eval_203": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_207": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_208": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_211": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_215": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_219": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_220": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_222": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_223": [
+     "routing",
+     "refusal"
+    ],
+    "eval_224": [
+     "missing_index_fact",
+     "abstained_no_answering_row"
+    ],
+    "eval_226": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_227": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_235": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_236": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_237": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_240": [
+     "routing",
+     "card"
+    ],
+    "eval_278": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_281": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_299": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_300": [
+     "routing",
+     "clarification"
+    ],
+    "eval_302": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_315": [
+     "writer_misused_or_echoed",
+     "garbled_repetition"
+    ],
+    "eval_322": [
+     "routing",
+     "clarification"
+    ],
+    "eval_326": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_328": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_332": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_334": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_336": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_338": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_342": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_343": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_344": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_365": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_369": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_376": [
+     "routing",
+     "clarification"
+    ],
+    "eval_382": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_387": [
+     "over_abstain",
+     "answering_row_in_index"
+    ],
+    "eval_389": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_397": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ]
+   },
+   "queue": {
+    "eval_123": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_203": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_034": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_055": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_338": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_171": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_027": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_082": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_119": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_332": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_101": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_389": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_300": [
+     "routing",
+     "clarification"
+    ],
+    "eval_315": [
+     "writer_misused_or_echoed",
+     "garbled_repetition"
+    ],
+    "eval_059": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_343": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_170": [
+     "writer_misused_or_echoed",
+     "echo_of_an_answering_row"
+    ],
+    "eval_003": [
+     "routing",
+     "card"
+    ],
+    "eval_237": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_147": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_120": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_299": [
+     "other",
+     "engine_path_wrong"
+    ],
+    "eval_056": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_154": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_397": [
+     "writer_misused_or_echoed",
+     "answering_row_exists_reply_does_not_use_it"
+    ],
+    "eval_095": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_207": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_211": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_062": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_240": [
+     "routing",
+     "card"
+    ],
+    "eval_043": [
+     "wrong_fact_retrieved",
+     "echo_of_unrelated_row_answering_row_exists"
+    ],
+    "eval_028": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_215": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_040": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ],
+    "eval_159": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_382": [
+     "missing_index_fact",
+     "no_answering_row_reply_synthesised"
+    ],
+    "eval_128": [
+     "missing_index_fact",
+     "echo_of_unrelated_row_no_answering_row"
+    ]
+   },
+   "live_right_model_wrong": [
+    "eval_003",
+    "eval_010",
+    "eval_011",
+    "eval_021",
+    "eval_023",
+    "eval_024",
+    "eval_027",
+    "eval_029",
+    "eval_031",
+    "eval_032",
+    "eval_033",
+    "eval_034",
+    "eval_036",
+    "eval_038",
+    "eval_040",
+    "eval_045",
+    "eval_046",
+    "eval_047",
+    "eval_052",
+    "eval_055",
+    "eval_056",
+    "eval_058",
+    "eval_059",
+    "eval_061",
+    "eval_062",
+    "eval_064",
+    "eval_065",
+    "eval_066",
+    "eval_067",
+    "eval_076",
+    "eval_077",
+    "eval_080",
+    "eval_081",
+    "eval_082",
+    "eval_095",
+    "eval_097",
+    "eval_101",
+    "eval_105",
+    "eval_110",
+    "eval_116",
+    "eval_117",
+    "eval_119",
+    "eval_120",
+    "eval_123",
+    "eval_126",
+    "eval_128",
+    "eval_129",
+    "eval_133",
+    "eval_136",
+    "eval_138",
+    "eval_142",
+    "eval_147",
+    "eval_148",
+    "eval_151",
+    "eval_152",
+    "eval_153",
+    "eval_154",
+    "eval_157",
+    "eval_159",
+    "eval_160",
+    "eval_161",
+    "eval_162",
+    "eval_164",
+    "eval_166",
+    "eval_167",
+    "eval_170",
+    "eval_171",
+    "eval_173",
+    "eval_176",
+    "eval_180",
+    "eval_184",
+    "eval_185",
+    "eval_189",
+    "eval_201",
+    "eval_202",
+    "eval_203",
+    "eval_207",
+    "eval_215",
+    "eval_219",
+    "eval_222",
+    "eval_223",
+    "eval_224",
+    "eval_226",
+    "eval_227",
+    "eval_235",
+    "eval_237",
+    "eval_240",
+    "eval_278",
+    "eval_315",
+    "eval_322",
+    "eval_336",
+    "eval_338",
+    "eval_342",
+    "eval_343",
+    "eval_344",
+    "eval_365",
+    "eval_382",
+    "eval_387",
+    "eval_389",
+    "eval_397"
+   ],
+   "live_wrong_model_right": [
+    "eval_005",
+    "eval_025",
+    "eval_039",
+    "eval_044",
+    "eval_071",
+    "eval_089",
+    "eval_093",
+    "eval_094",
+    "eval_131",
+    "eval_163",
+    "eval_174",
+    "eval_217",
+    "eval_229",
+    "eval_257",
+    "eval_267",
+    "eval_270",
+    "eval_271",
+    "eval_272",
+    "eval_273",
+    "eval_275",
+    "eval_277",
+    "eval_291",
+    "eval_292",
+    "eval_294",
+    "eval_295",
+    "eval_298",
+    "eval_301",
+    "eval_320",
+    "eval_321",
+    "eval_323",
+    "eval_327",
+    "eval_333",
+    "eval_337",
+    "eval_348",
+    "eval_383",
+    "eval_390"
+   ]
+  }
+ }
+}

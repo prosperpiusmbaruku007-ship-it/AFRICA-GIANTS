@@ -237,16 +237,19 @@ V18_LABEL = "qwen17_v18"
 CAND = os.path.join(REPO, "docs", "decisions", "2026-12-14_v18_candidate.json")
 
 C3C = r"""
-# ---- CELL 3, last block (pre-filled stage-2 notebooks only): STAGE 2 RUNS ONCE (docs/decisions/2026-12-14_stage2_route_preregistration.md). If a stage-2 report of the OTHER stack for this label already exists in the -smoke repo, this notebook REFUSES to start.
-# A listing that cannot be read is also a refusal (cannot evaluate is not a pass).
-_OTHER = "vllm_awq" if STACK == "vllm_merged" else "vllm_merged"
+# ---- CELL 3, last block (pre-filled stage-2 notebooks only): STAGE 2 RUNS ONCE (docs/decisions/2026-12-14_stage2_route_preregistration.md). If a stage-2 report for THIS RUN'S OWN LABEL already exists in the -smoke repo, on EITHER stack
+# (reports/<LABEL>_vllm_awq/ or reports/<LABEL>_vllm_merged/), this notebook REFUSES to start. 2026-12-19: the block used to look only at the OTHER stack's label (qwen17_v19_vllm_merged for an awq run), so a second run of the SAME
+# stack under the same label was not refused here and the printed line named a label this run never writes. A listing that cannot be read is also a refusal (cannot evaluate is not a pass).
+_STACKS = ("vllm_awq", "vllm_merged")
 try:
     from huggingface_hub import HfApi as _HfApi
-    _seen = [f for f in _HfApi(token=TOKEN).list_repo_files("__SMOKE_REPO__") if f.startswith("reports/%s_%s/" % (LABEL, _OTHER))]
+    _files = list(_HfApi(token=TOKEN).list_repo_files("__SMOKE_REPO__"))
 except Exception as e:
-    raise SystemExit("STAGE-2 ONCE CHECK COULD NOT RUN (%s: %s): refusing to start, because I cannot show that stage 2 has not already run on the other stack." % (type(e).__name__, str(e)[:200]))
-assert not _seen, "STAGE 2 ALREADY RAN ON %s for the label %s (%d report files in the -smoke repo): stage 2 runs ONCE, never on both stacks (2026-12-14 pre-registration). Refused." % (_OTHER, LABEL, len(_seen))
-print("stage-2-once check: no report for", LABEL + "_" + _OTHER, "-> this is the only stage-2 run on this adapter")
+    raise SystemExit("STAGE-2 ONCE CHECK COULD NOT RUN (%s: %s): refusing to start, because I cannot show that stage 2 has not already run for this label." % (type(e).__name__, str(e)[:200]))
+_seen = {_s: [f for f in _files if f.startswith("reports/%s_%s/" % (LABEL, _s))] for _s in _STACKS}
+_hit = [_s for _s in _STACKS if _seen[_s]]
+assert not _hit, "STAGE 2 ALREADY RAN for the label %s (%s: %s report files in the -smoke repo; this run is %s_%s): stage 2 runs ONCE per label, on one stack, never twice (2026-12-14 pre-registration). Refused." % (LABEL, ", ".join(LABEL + "_" + _s for _s in _hit), ", ".join(str(len(_seen[_s])) for _s in _hit), LABEL, STACK)
+print("stage-2-once check: no report for", " or ".join(LABEL + "_" + _s for _s in _STACKS), "-> this run (%s_%s) is the only stage-2 run on this label" % (LABEL, STACK))
 """
 
 

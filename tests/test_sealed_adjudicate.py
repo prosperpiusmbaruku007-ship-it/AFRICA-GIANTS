@@ -186,3 +186,88 @@ def test_the_adjudicated_aggregate_drives_the_signed_rules_to_GO_or_NO_GO(tmp_pa
     assert bad["n1_verdict"] == "BELOW"
     r = DR.stage2_decision(dict(TD._good(), sealed_v19=ADJ.apply_to_aggregate(bad_agg, bad)), base, sealed_v19=True)
     assert r["decision"] == "NO-GO" and "N1" in r["failed"]
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ the DIAGNOSIS-ONLY sample (2026-12-19)
+POOL = ["ANS_%03d" % i for i in range(60)]
+
+
+def test_the_sample_is_a_seeded_draw_of_the_judge_wrong_ids_only_and_is_reproducible(tmp_path):
+    rows, d, sha, aggp, agg = _setup(tmp_path, wrong=POOL)
+    agg["N1"]["unjudged_ids"] = ["ANS_100"]
+    a = ADJ.sample_ids(agg)
+    assert len(a) == 25 and set(a) <= set(POOL) and a == sorted(a) and "ANS_100" not in a
+    assert a == ADJ.sample_ids(agg), "same seed, same aggregate: the same draw"
+    shuffled = json.loads(json.dumps(agg))
+    shuffled["N1"]["queue_judge_wrong_ids"] = list(reversed(shuffled["N1"]["queue_judge_wrong_ids"]))
+    assert ADJ.sample_ids(shuffled) == a, "the draw must not depend on the order the aggregate lists the ids"
+    assert ADJ.sample_ids(agg, seed=1) != a, "a different seed must give a different draw (a seed that does nothing is not a seed)"
+    assert len(ADJ.sample_ids(agg, n=500)) == len(POOL), "a sample larger than the pool is the pool"
+
+
+def test_sample_prepare_labels_the_sheet_diagnosis_only_and_prints_no_sealed_text(tmp_path, capsys):
+    rows, d, sha, aggp, agg = _setup(tmp_path, wrong=POOL)
+    ids = ADJ.prepare_sample(d, "lab", aggp, expected_sha=sha)
+    out = capsys.readouterr().out
+    assert len(ids) == 25 and "DIAGNOSIS ONLY" in out and "seed 20261219" in out
+    assert not any(r["question_sw"] in out or r["gold_sw"] in out or r["source_line"] in out for r in rows), "sample printed sealed text"
+    sheet = open(os.path.join(d, ADJ.SAMPLE_SHEET), encoding="utf-8").read()
+    assert "NOT N1 SCORING" in sheet and sheet.count("QUESTION: ") == 25
+    import csv
+    m = list(csv.DictReader(open(os.path.join(d, ADJ.SAMPLE_MARKS), encoding="utf-8", newline="")))
+    assert [r["id"] for r in m] == ids and not os.path.exists(os.path.join(d, ADJ.MARKS)), "the sample must not create or touch the real N1 marks file"
+
+
+def test_sample_record_writes_counts_and_an_estimate_and_never_an_n1_rate_or_verdict(tmp_path, capsys):
+    rows, d, sha, aggp, agg = _setup(tmp_path, wrong=POOL)
+    ids = ADJ.prepare_sample(d, "lab", aggp, expected_sha=sha)
+    capsys.readouterr()
+    import csv
+    p = os.path.join(d, ADJ.SAMPLE_MARKS)
+    marks = {i: ("FALSE_ALARM" if k < 5 else "WRONG_GOLD" if k < 7 else "PARTIAL" if k < 10 else "FALSE_PASS") for k, i in enumerate(ids)}
+    with open(p, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "outcome", "note"])
+        for i in ids:
+            w.writerow([i, marks[i], ""])
+    out = tmp_path / "sample_rec.json"
+    rec = ADJ.record_sample(d, "lab", aggp, out=str(out), expected_sha=sha)
+    printed = capsys.readouterr().out
+    assert rec["outcome_counts_in_sample"] == {"FALSE_PASS": 15, "PARTIAL": 3, "FALSE_ALARM": 5, "WRONG_GOLD": 2} and rec["sample_n"] == 25 and rec["judge_wrong_pool"] == 60 and rec["seed"] == 20261219
+    assert rec["share_right_in_sample"] == 0.28 and rec["estimated_right_in_pool"] == 16.8 and rec["estimated_counts_in_pool"]["FALSE_PASS"] == 36.0
+    lo, hi = rec["share_right_wilson95"]
+    assert 0.0 < lo < 0.28 < hi < 1.0
+    for forbidden in ("rate_strict", "rate_generous", "n1_verdict", "bar", "queue_size"):
+        assert forbidden not in rec, "a sample record must not look like an N1 score: %s" % forbidden
+    assert "DIAGNOSIS ONLY" in rec["what"] and "NOT N1" in rec["what"] and "DIAGNOSIS ONLY" in printed
+    blob = out.read_text(encoding="utf-8") + printed
+    assert not any(r["question_sw"] in blob or r["gold_sw"] in blob or r["source_line"] in blob for r in rows), "sealed text reached the sample record or the console"
+    assert set(rec["outcome_by_id"]) == set(ids) and not os.path.exists(os.path.join(os.path.dirname(ADJ.REPO), "x"))
+
+
+def test_sample_record_refuses_an_incomplete_mark_a_swapped_draw_and_a_folder_in_the_repo(tmp_path):
+    rows, d, sha, aggp, agg = _setup(tmp_path, wrong=POOL)
+    ids = ADJ.prepare_sample(d, "lab", aggp, expected_sha=sha)
+    with pytest.raises(SystemExit) as e:                                                    # nothing filled in
+        ADJ.record_sample(d, "lab", aggp, out=str(tmp_path / "s.json"), expected_sha=sha)
+    assert "not one of" in str(e.value) and not (tmp_path / "s.json").exists()
+    meta_p = os.path.join(d, ADJ.SAMPLE_META)
+    meta = json.load(open(meta_p, encoding="utf-8"))
+    meta["ids"] = ids[:-1] + ["ANS_059" if ids[-1] != "ANS_059" else "ANS_058"]               # a hand-edited draw
+    json.dump(meta, open(meta_p, "w", encoding="utf-8"))
+    with pytest.raises(SystemExit) as e:
+        ADJ.record_sample(d, "lab", aggp, out=str(tmp_path / "s.json"), expected_sha=sha)
+    assert "not the draw this seed gives" in str(e.value)
+    for fn in (lambda: ADJ.prepare_sample(os.path.join(REPO, "scratch", "inside"), "x"), lambda: ADJ.record_sample(os.path.join(REPO, "scratch", "inside"), "x")):
+        with pytest.raises(SystemExit) as e:
+            fn()
+        assert "OUTSIDE the repository" in str(e.value)
+
+
+def test_the_cli_routes_sample_and_record_sample_and_the_plain_record_is_unchanged(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(ADJ, "prepare_sample", lambda d, label, agg, n, seed: calls.append(("sample", n, seed)))
+    monkeypatch.setattr(ADJ, "record_sample", lambda d, label, agg: calls.append(("record_sample",)))
+    monkeypatch.setattr(ADJ, "record", lambda d, label, agg: calls.append(("record",)))
+    assert ADJ.main(["sample", "d", "lab", "--seed", "7", "--n", "9"]) == 0 and ADJ.main(["record", "d", "lab", "--sample"]) == 0 and ADJ.main(["record", "d", "lab"]) == 0
+    assert calls == [("sample", 9, 7), ("record_sample",), ("record",)]

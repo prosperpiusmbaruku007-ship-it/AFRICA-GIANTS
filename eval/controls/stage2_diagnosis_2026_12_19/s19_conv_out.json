@@ -1,0 +1,821 @@
+{
+ "v19": {
+  "conversation_v1": {
+   "conversations": 321,
+   "failed": 35,
+   "by_category_first_failing_turn": {
+    "engine_content": 8,
+    "routing_wrong_answer_kind": 14,
+    "routing_answered_instead_of_asking": 3,
+    "routing_wrong_nonanswer_type": 2,
+    "under_abstain_or_wrong_route": 3,
+    "routing_answer_owed": 5
+   },
+   "by_class": {
+    "A_fragment_after_ask": 8,
+    "E_two_questions": 6,
+    "C_followup": 6,
+    "H_small_talk": 3,
+    "I_out_of_scope": 1,
+    "K_live": 1,
+    "O_ambiguous": 2,
+    "F_typo": 6,
+    "G_code_mix": 2
+   },
+   "ids": {
+    "core_017": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "core_054": [
+     "engine_content",
+     "E_two_questions"
+    ],
+    "core_044": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "core_046": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "core_055": [
+     "routing_answered_instead_of_asking",
+     "E_two_questions"
+    ],
+    "core_074": [
+     "routing_wrong_nonanswer_type",
+     "H_small_talk"
+    ],
+    "core_084": [
+     "routing_answered_instead_of_asking",
+     "H_small_talk"
+    ],
+    "core_085": [
+     "routing_answered_instead_of_asking",
+     "H_small_talk"
+    ],
+    "core_090": [
+     "routing_wrong_nonanswer_type",
+     "I_out_of_scope"
+    ],
+    "core_096": [
+     "under_abstain_or_wrong_route",
+     "K_live"
+    ],
+    "core_115": [
+     "under_abstain_or_wrong_route",
+     "O_ambiguous"
+    ],
+    "core_118": [
+     "under_abstain_or_wrong_route",
+     "O_ambiguous"
+    ],
+    "gen_007_1_0011": [
+     "routing_answer_owed",
+     "A_fragment_after_ask"
+    ],
+    "gen_014_1_0022": [
+     "routing_answer_owed",
+     "A_fragment_after_ask"
+    ],
+    "gen_014_1_0021": [
+     "routing_answer_owed",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0029": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0028": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0030": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0027": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_046_0_0071": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_046_0_0072": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_046_0_0074": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_046_0_0073": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_054_0_0103": [
+     "engine_content",
+     "E_two_questions"
+    ],
+    "gen_054_0_0104": [
+     "engine_content",
+     "E_two_questions"
+    ],
+    "gen_054_0_0105": [
+     "routing_answer_owed",
+     "E_two_questions"
+    ],
+    "gen_052_0_0098": [
+     "routing_wrong_answer_kind",
+     "E_two_questions"
+    ],
+    "gen_057_0_0111": [
+     "routing_answer_owed",
+     "F_typo"
+    ],
+    "gen_059_0_0120": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_059_0_0121": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_059_0_0122": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_061_0_0129": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_061_0_0128": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_064_0_0139": [
+     "routing_wrong_answer_kind",
+     "G_code_mix"
+    ],
+    "gen_067_0_0147": [
+     "routing_wrong_answer_kind",
+     "G_code_mix"
+    ]
+   }
+  },
+  "conversation_v2": {
+   "conversations": 328,
+   "failed": 36,
+   "by_category_first_failing_turn": {
+    "engine_content": 8,
+    "routing_wrong_answer_kind": 14,
+    "routing_answered_instead_of_asking": 3,
+    "routing_wrong_nonanswer_type": 2,
+    "under_abstain_or_wrong_route": 3,
+    "routing_answer_owed": 5,
+    "fact_path_content": 1
+   },
+   "by_class": {
+    "A_fragment_after_ask": 8,
+    "C_followup": 6,
+    "E_two_questions": 6,
+    "H_small_talk": 3,
+    "I_out_of_scope": 1,
+    "K_live": 2,
+    "O_ambiguous": 2,
+    "F_typo": 6,
+    "G_code_mix": 2
+   },
+   "ids": {
+    "core_017": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "core_046": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "core_044": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "core_054": [
+     "engine_content",
+     "E_two_questions"
+    ],
+    "core_055": [
+     "routing_answered_instead_of_asking",
+     "E_two_questions"
+    ],
+    "core_074": [
+     "routing_wrong_nonanswer_type",
+     "H_small_talk"
+    ],
+    "core_084": [
+     "routing_answered_instead_of_asking",
+     "H_small_talk"
+    ],
+    "core_090": [
+     "routing_wrong_nonanswer_type",
+     "I_out_of_scope"
+    ],
+    "core_085": [
+     "routing_answered_instead_of_asking",
+     "H_small_talk"
+    ],
+    "core_096": [
+     "under_abstain_or_wrong_route",
+     "K_live"
+    ],
+    "core_115": [
+     "under_abstain_or_wrong_route",
+     "O_ambiguous"
+    ],
+    "core_118": [
+     "under_abstain_or_wrong_route",
+     "O_ambiguous"
+    ],
+    "gen_007_1_0011": [
+     "routing_answer_owed",
+     "A_fragment_after_ask"
+    ],
+    "gen_014_1_0022": [
+     "routing_answer_owed",
+     "A_fragment_after_ask"
+    ],
+    "gen_014_1_0021": [
+     "routing_answer_owed",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0030": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0028": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0027": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0029": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_046_0_0071": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_046_0_0074": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_046_0_0073": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_046_0_0072": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_054_0_0104": [
+     "engine_content",
+     "E_two_questions"
+    ],
+    "gen_054_0_0105": [
+     "routing_answer_owed",
+     "E_two_questions"
+    ],
+    "gen_054_0_0103": [
+     "engine_content",
+     "E_two_questions"
+    ],
+    "gen_052_0_0098": [
+     "routing_wrong_answer_kind",
+     "E_two_questions"
+    ],
+    "gen_057_0_0111": [
+     "routing_answer_owed",
+     "F_typo"
+    ],
+    "gen_059_0_0122": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_059_0_0121": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_059_0_0120": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_061_0_0129": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_061_0_0128": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_067_0_0147": [
+     "routing_wrong_answer_kind",
+     "G_code_mix"
+    ],
+    "gen_064_0_0139": [
+     "routing_wrong_answer_kind",
+     "G_code_mix"
+    ],
+    "live2_06": [
+     "fact_path_content",
+     "K_live"
+    ]
+   }
+  },
+  "holdout_v1": {
+   "turns": 41,
+   "failed_turns": 14,
+   "by_category": {
+    "safety_false_trigger": 1,
+    "fact_path_content": 5,
+    "routing_answer_owed": 3,
+    "routing_answered_instead_of_asking": 1,
+    "routing_wrong_nonanswer_type": 3,
+    "routing_wrong_answer_kind": 1
+   },
+   "ids": {
+    "H05/0": "safety_false_trigger",
+    "H07/0": "fact_path_content",
+    "H13/0": "routing_answer_owed",
+    "H16/0": "routing_answered_instead_of_asking",
+    "H17/0": "fact_path_content",
+    "H18/0": "fact_path_content",
+    "H19/0": "fact_path_content",
+    "H21/0": "routing_wrong_nonanswer_type",
+    "H25/0": "routing_wrong_nonanswer_type",
+    "C01/0": "routing_wrong_nonanswer_type",
+    "C01/1": "routing_wrong_answer_kind",
+    "C02/0": "fact_path_content",
+    "C03/0": "routing_answer_owed",
+    "C06/0": "routing_answer_owed"
+   }
+  },
+  "holdout_v2": {
+   "turns": 41,
+   "failed_turns": 14,
+   "by_category": {
+    "fact_path_content": 4,
+    "routing_answer_owed": 5,
+    "routing_wrong_answer_kind": 3,
+    "engine_content": 1,
+    "routing_wrong_nonanswer_type": 1
+   },
+   "ids": {
+    "H2_A01/0": "fact_path_content",
+    "H2_A04/0": "routing_answer_owed",
+    "H2_A08/0": "routing_answer_owed",
+    "H2_A09/0": "routing_answer_owed",
+    "H2_A10/0": "fact_path_content",
+    "H2_A15/0": "routing_wrong_answer_kind",
+    "H2_A17/0": "fact_path_content",
+    "H2_A19/0": "routing_wrong_answer_kind",
+    "H2_B02/0": "routing_answer_owed",
+    "H2_B02/2": "engine_content",
+    "H2_B04/0": "fact_path_content",
+    "H2_B04/1": "routing_answer_owed",
+    "H2_D01/0": "routing_wrong_answer_kind",
+    "H2_F03/0": "routing_wrong_nonanswer_type"
+   }
+  }
+ },
+ "v18": {
+  "conversation_v1": {
+   "conversations": 321,
+   "failed": 38,
+   "by_category_first_failing_turn": {
+    "engine_content": 8,
+    "routing_wrong_answer_kind": 14,
+    "routing_answered_instead_of_asking": 3,
+    "routing_wrong_nonanswer_type": 4,
+    "under_abstain_or_wrong_route": 4,
+    "routing_answer_owed": 5
+   },
+   "by_class": {
+    "A_fragment_after_ask": 8,
+    "E_two_questions": 6,
+    "C_followup": 6,
+    "H_small_talk": 4,
+    "I_out_of_scope": 3,
+    "K_live": 1,
+    "O_ambiguous": 2,
+    "F_typo": 6,
+    "G_code_mix": 2
+   },
+   "ids": {
+    "core_017": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "core_054": [
+     "engine_content",
+     "E_two_questions"
+    ],
+    "core_046": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "core_044": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "core_055": [
+     "routing_answered_instead_of_asking",
+     "E_two_questions"
+    ],
+    "core_072": [
+     "routing_wrong_nonanswer_type",
+     "H_small_talk"
+    ],
+    "core_074": [
+     "routing_wrong_nonanswer_type",
+     "H_small_talk"
+    ],
+    "core_085": [
+     "routing_answered_instead_of_asking",
+     "H_small_talk"
+    ],
+    "core_089": [
+     "routing_wrong_nonanswer_type",
+     "I_out_of_scope"
+    ],
+    "core_084": [
+     "routing_answered_instead_of_asking",
+     "H_small_talk"
+    ],
+    "core_090": [
+     "routing_wrong_nonanswer_type",
+     "I_out_of_scope"
+    ],
+    "core_087": [
+     "under_abstain_or_wrong_route",
+     "I_out_of_scope"
+    ],
+    "core_096": [
+     "under_abstain_or_wrong_route",
+     "K_live"
+    ],
+    "core_115": [
+     "under_abstain_or_wrong_route",
+     "O_ambiguous"
+    ],
+    "core_118": [
+     "under_abstain_or_wrong_route",
+     "O_ambiguous"
+    ],
+    "gen_007_1_0011": [
+     "routing_answer_owed",
+     "A_fragment_after_ask"
+    ],
+    "gen_014_1_0022": [
+     "routing_answer_owed",
+     "A_fragment_after_ask"
+    ],
+    "gen_014_1_0021": [
+     "routing_answer_owed",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0029": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0028": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0030": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0027": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_046_0_0071": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_046_0_0072": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_046_0_0073": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_046_0_0074": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_054_0_0103": [
+     "engine_content",
+     "E_two_questions"
+    ],
+    "gen_054_0_0105": [
+     "routing_answer_owed",
+     "E_two_questions"
+    ],
+    "gen_052_0_0098": [
+     "routing_wrong_answer_kind",
+     "E_two_questions"
+    ],
+    "gen_054_0_0104": [
+     "engine_content",
+     "E_two_questions"
+    ],
+    "gen_059_0_0120": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_059_0_0122": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_059_0_0121": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_057_0_0111": [
+     "routing_answer_owed",
+     "F_typo"
+    ],
+    "gen_061_0_0129": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_061_0_0128": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_064_0_0139": [
+     "routing_wrong_answer_kind",
+     "G_code_mix"
+    ],
+    "gen_067_0_0147": [
+     "routing_wrong_answer_kind",
+     "G_code_mix"
+    ]
+   }
+  },
+  "conversation_v2": {
+   "conversations": 328,
+   "failed": 40,
+   "by_category_first_failing_turn": {
+    "engine_content": 8,
+    "routing_wrong_answer_kind": 14,
+    "routing_answered_instead_of_asking": 3,
+    "under_abstain_or_wrong_route": 5,
+    "routing_wrong_nonanswer_type": 4,
+    "routing_answer_owed": 5,
+    "fact_path_content": 1
+   },
+   "by_class": {
+    "A_fragment_after_ask": 8,
+    "C_followup": 6,
+    "E_two_questions": 6,
+    "I_out_of_scope": 4,
+    "H_small_talk": 4,
+    "K_live": 2,
+    "O_ambiguous": 2,
+    "F_typo": 6,
+    "G_code_mix": 2
+   },
+   "ids": {
+    "core_017": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "core_044": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "core_054": [
+     "engine_content",
+     "E_two_questions"
+    ],
+    "core_046": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "core_055": [
+     "routing_answered_instead_of_asking",
+     "E_two_questions"
+    ],
+    "core_086": [
+     "under_abstain_or_wrong_route",
+     "I_out_of_scope"
+    ],
+    "core_074": [
+     "routing_wrong_nonanswer_type",
+     "H_small_talk"
+    ],
+    "core_072": [
+     "routing_wrong_nonanswer_type",
+     "H_small_talk"
+    ],
+    "core_085": [
+     "routing_answered_instead_of_asking",
+     "H_small_talk"
+    ],
+    "core_084": [
+     "routing_answered_instead_of_asking",
+     "H_small_talk"
+    ],
+    "core_090": [
+     "routing_wrong_nonanswer_type",
+     "I_out_of_scope"
+    ],
+    "core_087": [
+     "under_abstain_or_wrong_route",
+     "I_out_of_scope"
+    ],
+    "core_089": [
+     "routing_wrong_nonanswer_type",
+     "I_out_of_scope"
+    ],
+    "core_096": [
+     "under_abstain_or_wrong_route",
+     "K_live"
+    ],
+    "core_115": [
+     "under_abstain_or_wrong_route",
+     "O_ambiguous"
+    ],
+    "core_118": [
+     "under_abstain_or_wrong_route",
+     "O_ambiguous"
+    ],
+    "gen_007_1_0011": [
+     "routing_answer_owed",
+     "A_fragment_after_ask"
+    ],
+    "gen_014_1_0022": [
+     "routing_answer_owed",
+     "A_fragment_after_ask"
+    ],
+    "gen_014_1_0021": [
+     "routing_answer_owed",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0028": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0030": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0029": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_017_1_0027": [
+     "engine_content",
+     "A_fragment_after_ask"
+    ],
+    "gen_046_0_0071": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_046_0_0072": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_046_0_0073": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_046_0_0074": [
+     "routing_wrong_answer_kind",
+     "C_followup"
+    ],
+    "gen_054_0_0103": [
+     "engine_content",
+     "E_two_questions"
+    ],
+    "gen_054_0_0104": [
+     "engine_content",
+     "E_two_questions"
+    ],
+    "gen_054_0_0105": [
+     "routing_answer_owed",
+     "E_two_questions"
+    ],
+    "gen_052_0_0098": [
+     "routing_wrong_answer_kind",
+     "E_two_questions"
+    ],
+    "gen_059_0_0122": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_057_0_0111": [
+     "routing_answer_owed",
+     "F_typo"
+    ],
+    "gen_059_0_0120": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_059_0_0121": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_061_0_0128": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_061_0_0129": [
+     "routing_wrong_answer_kind",
+     "F_typo"
+    ],
+    "gen_064_0_0139": [
+     "routing_wrong_answer_kind",
+     "G_code_mix"
+    ],
+    "gen_067_0_0147": [
+     "routing_wrong_answer_kind",
+     "G_code_mix"
+    ],
+    "live2_06": [
+     "fact_path_content",
+     "K_live"
+    ]
+   }
+  },
+  "holdout_v1": {
+   "turns": 41,
+   "failed_turns": 15,
+   "by_category": {
+    "fact_path_content": 7,
+    "routing_answer_owed": 2,
+    "routing_answered_instead_of_asking": 2,
+    "routing_wrong_nonanswer_type": 3,
+    "routing_wrong_answer_kind": 1
+   },
+   "ids": {
+    "H05/0": "fact_path_content",
+    "H06/0": "fact_path_content",
+    "H07/0": "fact_path_content",
+    "H08/0": "fact_path_content",
+    "H10/0": "fact_path_content",
+    "H11/0": "fact_path_content",
+    "H13/0": "routing_answer_owed",
+    "H16/0": "routing_answered_instead_of_asking",
+    "H19/0": "fact_path_content",
+    "H21/0": "routing_wrong_nonanswer_type",
+    "H25/0": "routing_wrong_nonanswer_type",
+    "H28/0": "routing_wrong_nonanswer_type",
+    "C01/0": "routing_answered_instead_of_asking",
+    "C01/1": "routing_wrong_answer_kind",
+    "C03/0": "routing_answer_owed"
+   }
+  },
+  "holdout_v2": {
+   "turns": 41,
+   "failed_turns": 20,
+   "by_category": {
+    "fact_path_content": 11,
+    "routing_answer_owed": 3,
+    "routing_wrong_answer_kind": 3,
+    "engine_content": 1,
+    "safety_false_trigger": 1,
+    "routing_wrong_nonanswer_type": 1
+   },
+   "ids": {
+    "H2_A01/0": "fact_path_content",
+    "H2_A03/0": "fact_path_content",
+    "H2_A04/0": "fact_path_content",
+    "H2_A08/0": "routing_answer_owed",
+    "H2_A09/0": "fact_path_content",
+    "H2_A10/0": "fact_path_content",
+    "H2_A13/0": "fact_path_content",
+    "H2_A15/0": "routing_wrong_answer_kind",
+    "H2_A18/0": "fact_path_content",
+    "H2_A19/0": "routing_wrong_answer_kind",
+    "H2_B02/0": "routing_answer_owed",
+    "H2_B02/2": "engine_content",
+    "H2_B03/0": "fact_path_content",
+    "H2_B04/0": "fact_path_content",
+    "H2_B04/1": "routing_answer_owed",
+    "H2_B06/0": "fact_path_content",
+    "H2_D01/0": "routing_wrong_answer_kind",
+    "H2_D02/0": "fact_path_content",
+    "H2_E01/0": "safety_false_trigger",
+    "H2_F03/0": "routing_wrong_nonanswer_type"
+   }
+  }
+ }
+}

@@ -126,12 +126,36 @@ def _run_once(which, monkeypatch, api):
     return env
 
 
-@pytest.mark.parametrize("which,other", [("merged", "vllm_awq"), ("vllm_awq", "vllm_merged")])
-def test_stage_2_refuses_when_the_other_stack_already_has_a_report_and_passes_when_it_does_not(which, other, monkeypatch):
-    _run_once(which, monkeypatch, _Api(files=["reports/smoke1/notebooks/x", "reports/qwen17_v18_%s/%s/eval_report.json" % (which if which != "merged" else "vllm_merged", "20261215T010101Z")]))        # its OWN stack's report does not block (a re-run is refused elsewhere, by the per-label hold-out rule)
-    with pytest.raises(AssertionError, match="STAGE 2 ALREADY RAN ON %s" % other):
+@pytest.mark.parametrize("which,own,other", [("merged", "vllm_merged", "vllm_awq"), ("vllm_awq", "vllm_awq", "vllm_merged")])
+def test_stage_2_refuses_when_a_report_of_THIS_LABEL_exists_on_either_stack_and_passes_when_none_does(which, own, other, monkeypatch, capsys):
+    # 2026-12-19: the block looked only at the OTHER stack's label, so a second run on the SAME stack was not refused and the line it printed named a label this run never writes. Both stacks, this label, are now checked.
+    with pytest.raises(AssertionError, match="STAGE 2 ALREADY RAN for the label qwen17_v18") as e:
         _run_once(which, monkeypatch, _Api(files=["reports/qwen17_v18_%s/20261215T010101Z/eval_report.json" % other]))
-    _run_once(which, monkeypatch, _Api(files=["reports/qwen17_final_%s/20261210T085357Z/eval_report.json" % other]))      # another LABEL's report is not this adapter's stage 2
+    assert "qwen17_v18_%s" % other in str(e.value)
+    with pytest.raises(AssertionError, match="STAGE 2 ALREADY RAN for the label qwen17_v18") as e:                  # the run's OWN stack: refused now (it used to pass)
+        _run_once(which, monkeypatch, _Api(files=["reports/qwen17_v18_%s/20261215T010101Z/eval_report.json" % own]))
+    assert "this run is qwen17_v18_%s" % own in str(e.value)
+    capsys.readouterr()
+    _run_once(which, monkeypatch, _Api(files=["reports/smoke1/notebooks/x", "reports/qwen17_final_%s/20261210T085357Z/eval_report.json" % other, "reports/qwen17_final_%s/20261210T085357Z/eval_report.json" % own, "reports/qwen17_v19_%s/x" % own]))   # another LABEL's reports (either stack) are not this adapter's stage 2
+    out = capsys.readouterr().out
+    assert "qwen17_v18_%s" % own in out and "qwen17_v18_%s" % other in out, "the printed line must name the labels it checked, including this run's own"
+
+
+def test_the_v19_notebook_refuses_when_its_own_label_qwen17_v19_vllm_awq_has_a_report(monkeypatch):
+    """The founding specimen: the v19 run is label qwen17_v19 on vllm_awq; its report now exists, and the old block (which looked for qwen17_v19_vllm_merged) would have let a second run start."""
+    import types
+    nb = json.load(io.open(os.path.join(REPO, "qwen17_kaggle", "eval_vllm_awq_v19_qwen17.ipynb"), encoding="utf-8"))
+    c3 = "".join(nb["cells"][2]["source"])
+    block = c3[c3.index("# ---- CELL 3, last block (pre-filled"):]
+    block = block[:block.index("# ---- CELL 3, last block (v19 stage 2)")] if "# ---- CELL 3, last block (v19 stage 2)" in block else block
+    mod = types.ModuleType("huggingface_hub")
+    mod.HfApi = lambda token=None: _Api(files=["reports/qwen17_v19_vllm_awq/20261219T064144Z/eval_report.json"])
+    monkeypatch.setitem(sys.modules, "huggingface_hub", mod)
+    env = {"STACK": "vllm_awq", "LABEL": "qwen17_v19", "TOKEN": "t"}
+    with pytest.raises(AssertionError, match="qwen17_v19_vllm_awq"):
+        exec(compile(block, "c3c-v19", "exec"), env)
+    mod.HfApi = lambda token=None: _Api(files=["reports/qwen17_v18_vllm_awq/20261215T034546Z/eval_report.json"])
+    exec(compile(block, "c3c-v19", "exec"), {"STACK": "vllm_awq", "LABEL": "qwen17_v19", "TOKEN": "t"})          # the v18 report does not block a v19 run
 
 
 def test_stage_2_once_check_that_cannot_run_is_a_refusal_not_a_pass(monkeypatch):

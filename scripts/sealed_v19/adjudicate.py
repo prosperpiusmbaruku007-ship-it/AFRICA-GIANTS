@@ -7,6 +7,8 @@ THE FOLDER lives OUTSIDE the repo (default C:/Users/jhjh/sealed_v19_private; the
     python -X utf8 scripts/sealed_v19/adjudicate.py fetch   <dir> <label>     # HF_TOKEN in the environment: the sealed file (sha256 asserted) + results/<label>/replies.json from the PRIVATE sealed repo
     python -X utf8 scripts/sealed_v19/adjudicate.py prepare <dir> <label>     # writes <dir>/adjudication_sheet.txt (READ IT) and <dir>/marks.csv (FILL IT); prints counts only
     python -X utf8 scripts/sealed_v19/adjudicate.py record  <dir> <label>     # validates marks.csv; writes ONLY id -> outcome and counts into eval/results/sealed_v19_adjudication_<label>.json
+    python -X utf8 scripts/sealed_v19/adjudicate.py sample  <dir> <label> [--seed S] [--n 25]   # DIAGNOSIS ONLY, NOT N1 SCORING: a seeded random 25 of the judge-wrong ids -> adjudication_sample_sheet.txt + marks_sample.csv
+    python -X utf8 scripts/sealed_v19/adjudicate.py record  <dir> <label> --sample             # validates marks_sample.csv; writes id -> outcome and a SAMPLE ESTIMATE into eval/results/sealed_v19_adjudication_sample_<label>.json (no N1 rate, no verdict)
 
 THE QUEUE is the judge-wrong ids plus any the judge did not grade (the aggregate's `N1.queue_judge_wrong_ids` + `unjudged_ids`; the ids-only aggregate comes from `scripts/qwen17/fetch_run_report.py <label>`). A reply that errored (no reply at all) is counted wrong and is not in the sheet.
 THE FOUR OUTCOMES (R12b), as they read for a judge-WRONG item:
@@ -102,6 +104,90 @@ def prepare(d, label, aggregate=None, expected_sha=SV.EXPECTED_SHA256):
     return q
 
 
+# ------------------------------------------------------------------------------------------------------------------------------ sample (DIAGNOSIS ONLY)
+SAMPLE_SHEET, SAMPLE_MARKS, SAMPLE_META = "adjudication_sample_sheet.txt", "marks_sample.csv", "sample_meta.json"
+SAMPLE_N, SAMPLE_SEED = 25, 20261219                                                    # the seed is a recorded constant (the run date), printed and written to the record: the same draw can be re-derived
+
+
+def sample_ids(agg, n=SAMPLE_N, seed=SAMPLE_SEED):
+    """A seeded random sample of the JUDGE-WRONG ids (not the unjudged): the ids ranked by sha256(seed:id), the first n, sorted. Version-independent (no random module), so the draw is re-derivable from the aggregate and the seed."""
+    pool = sorted(agg["N1"]["queue_judge_wrong_ids"])
+    ranked = sorted(pool, key=lambda i: hashlib.sha256(("%s:%s" % (seed, i)).encode("utf-8")).hexdigest())
+    return sorted(ranked[:min(n, len(pool))])
+
+
+def prepare_sample(d, label, aggregate=None, n=SAMPLE_N, seed=SAMPLE_SEED, expected_sha=SV.EXPECTED_SHA256):
+    refuse_inside_repo(d)
+    agg = json.load(io.open(find_aggregate(label, aggregate), encoding="utf-8"))
+    rows = {r["id"]: r for r in SV.load_rows(os.path.join(d, SEALED_NAME), expected_sha)}
+    recs = json.load(io.open(os.path.join(d, REPLIES_NAME), encoding="utf-8"))["rows"]
+    ids = sample_ids(agg, n, seed)
+    missing = [i for i in ids if i not in rows]
+    if missing:
+        raise SystemExit("sample ids not in the sealed file: %s (wrong label or wrong aggregate?)" % missing[:5])
+    pool = len(agg["N1"]["queue_judge_wrong_ids"])
+    lines = ["DIAGNOSIS-ONLY SAMPLE, sealed v19, label %s, seed %s, %d of %d judge-wrong ids. THIS IS NOT N1 SCORING. PRIVATE: do not copy, paste or send any of this anywhere." % (label, seed, len(ids), pool), "",
+             "For each item mark ONE outcome in marks_sample.csv (column `outcome`): FALSE_PASS | PARTIAL | FALSE_ALARM | WRONG_GOLD", "  FALSE_PASS  = the judge was right, the reply is a real defect", "  PARTIAL     = partly right",
+             "  FALSE_ALARM = the judge was wrong, the reply is right", "  WRONG_GOLD  = the reply is right and the gold / key is stale or wrong", "Do NOT type question, gold or reply text in the `note` column: notes are never recorded.", ""]
+    for k, i in enumerate(ids, 1):
+        r, rec = rows[i], recs.get(i, {})
+        lines += ["=" * 100, "[%d/%d] id %s | block %s | topic %s | ask %s | register %s | author %s" % (k, len(ids), i, r["block"], r.get("topic"), r.get("ask_type"), r.get("register"), r.get("author")),
+                  "QUESTION: " + r["question_sw"], "GOLD: " + r["gold_sw"], "SOURCE (%s): %s" % (r.get("source_ref"), r.get("source_line")), "REPLY (path %s): %s" % (rec.get("path"), rec.get("reply")), ""]
+    io.open(os.path.join(d, SAMPLE_SHEET), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
+    with io.open(os.path.join(d, SAMPLE_MARKS), "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "outcome", "note"])
+        for i in ids:
+            w.writerow([i, "", ""])
+    json.dump({"seed": seed, "n": len(ids), "pool": pool, "ids": ids}, io.open(os.path.join(d, SAMPLE_META), "w", encoding="utf-8"))
+    print("sample prepared: DIAGNOSIS ONLY (not N1 scoring); %d of %d judge-wrong ids, seed %s; sheet -> %s ; marks -> %s" % (len(ids), pool, seed, os.path.join(d, SAMPLE_SHEET), os.path.join(d, SAMPLE_MARKS)))
+    return ids
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return (None, None)
+    p = k / n
+    den = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / den
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / den
+    return (round(max(0.0, centre - half), 4), round(min(1.0, centre + half), 4))
+
+
+def compute_sample(agg, marks, seed):
+    """The sample ESTIMATE: counts in the sample, the same counts scaled to the judge-wrong pool, and the share a person read as right with a Wilson interval. No N1 rate, no verdict: this is not the N1 rule."""
+    pool = len(agg["N1"]["queue_judge_wrong_ids"])
+    n = len(marks)
+    counts = {o: sum(1 for v in marks.values() if v == o) for o in OUTCOMES}
+    right = counts["FALSE_ALARM"] + counts["WRONG_GOLD"]
+    return {"seed": seed, "sample_n": n, "judge_wrong_pool": pool, "outcome_counts_in_sample": counts,
+            "estimated_counts_in_pool": {o: round(c * pool / n, 1) for o, c in counts.items()} if n else {},
+            "share_right_in_sample": round(right / n, 4) if n else None, "share_right_wilson95": wilson(right, n),
+            "estimated_right_in_pool": round(right * pool / n, 1) if n else None}
+
+
+def record_sample(d, label, aggregate=None, out=None, expected_sha=SV.EXPECTED_SHA256):
+    refuse_inside_repo(d)
+    agg_path = find_aggregate(label, aggregate)
+    agg = json.load(io.open(agg_path, encoding="utf-8"))
+    meta = json.load(io.open(os.path.join(d, SAMPLE_META), encoding="utf-8"))
+    ids = sample_ids(agg, meta["n"], meta["seed"])
+    if ids != meta["ids"]:
+        raise SystemExit("the sample on disk is not the draw this seed gives for this aggregate: refusing (prepare it again)")
+    marks = read_marks(os.path.join(d, SAMPLE_MARKS), set(ids))
+    res = compute_sample(agg, marks, meta["seed"])
+    rec = {"what": "DIAGNOSIS ONLY, NOT N1 SCORING: a SAMPLE ESTIMATE of how many of the judge-wrong sealed-v19 N1 items a person reads as right (ids and outcomes only; no sealed text)", "label": label,
+           "recorded_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "aggregate_file_sha256": hashlib.sha256(open(agg_path, "rb").read()).hexdigest(),
+           "marks_sample_file_sha256": hashlib.sha256(open(os.path.join(d, SAMPLE_MARKS), "rb").read()).hexdigest(), "outcome_by_id": dict(sorted(marks.items())), **res,
+           "limit": "a random sample of the judge-wrong ids only: a diagnosis aid, never the N1 rate and never a verdict; the N1 rule is scored only by the full `record` over the whole queue (R12b); items the judge called correct were not read"}
+    rows = SV.load_rows(os.path.join(d, SEALED_NAME), expected_sha)
+    SV.assert_no_plaintext(rec, rows)
+    out = out or os.path.join(REPO, "eval", "results", "sealed_v19_adjudication_sample_%s.json" % label)
+    io.open(out, "w", encoding="utf-8", newline="\n").write(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
+    print("recorded SAMPLE (DIAGNOSIS ONLY, NOT N1 SCORING): %d outcome(s) -> %s | counts %s | share right %s (95%% Wilson %s) | est. right in the pool of %d: %s" % (len(ids), out, res["outcome_counts_in_sample"], res["share_right_in_sample"], res["share_right_wilson95"], res["judge_wrong_pool"], res["estimated_right_in_pool"]))
+    return rec
+
+
 # ------------------------------------------------------------------------------------------------------------------------------ record
 def read_marks(path, queue):
     """id -> outcome, or a SystemExit naming ids and the problem (never text). Every queued id must have exactly one of the four outcomes; unknown ids and duplicates are refused."""
@@ -160,12 +246,17 @@ def apply_to_aggregate(agg, rec):
 
 def main(argv):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    if len(argv) < 3 or argv[0] not in ("fetch", "prepare", "record"):
+    if len(argv) < 3 or argv[0] not in ("fetch", "prepare", "record", "sample"):
         print(__doc__.split("THE FOLDER")[0])
         return 2
     cmd, d, label = argv[0], argv[1], argv[2]
     agg = argv[argv.index("--aggregate") + 1] if "--aggregate" in argv else None
-    {"fetch": lambda: fetch(d, label), "prepare": lambda: prepare(d, label, agg), "record": lambda: record(d, label, agg)}[cmd]()
+    seed = int(argv[argv.index("--seed") + 1]) if "--seed" in argv else SAMPLE_SEED
+    n = int(argv[argv.index("--n") + 1]) if "--n" in argv else SAMPLE_N
+    if cmd == "record" and "--sample" in argv:
+        record_sample(d, label, agg)
+        return 0
+    {"fetch": lambda: fetch(d, label), "prepare": lambda: prepare(d, label, agg), "record": lambda: record(d, label, agg), "sample": lambda: prepare_sample(d, label, agg, n, seed)}[cmd]()
     return 0
 
 
