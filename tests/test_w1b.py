@@ -40,10 +40,18 @@ def _fill(d, fn):
             a, b = fn(r["id"]); w.writerow([r["id"], a, b, ""])
 
 
-def test_prepare_refuses_a_folder_inside_the_repo_and_record_refuses_blank_marks(tmp_path):
+def _outside(monkeypatch, tmp_path):
+    """The pre-push hook runs pytest with its temp dir INSIDE .git, so the tool's own repo-root test is pointed at a fake root: tmp_path/fakerepo is 'the repo', tmp_path/outside is not inside it."""
+    monkeypatch.setattr(B, "REPO", str(tmp_path / "fakerepo"))
+    return str(tmp_path / "outside" / "w1b")
+
+
+def test_prepare_refuses_a_folder_inside_the_repo_and_record_refuses_blank_marks(tmp_path, monkeypatch):
+    d = _outside(monkeypatch, tmp_path)
     with pytest.raises(SystemExit):
-        B.prepare(os.path.join(REPO, "scratch", "blind_inside"))
-    d = str(tmp_path / "w1b")
+        B.prepare(str(tmp_path / "fakerepo" / "blind_inside"))
+    with pytest.raises(SystemExit):
+        B.prepare(str(tmp_path / "fakerepo"))
     B.prepare(d)
     sheet = open(os.path.join(d, B.SHEET), encoding="utf-8").read()
     assert "v19" not in sheet.lower() and "live" not in sheet.lower().replace("deliver", ""), "system labels are never on the sheet"
@@ -52,8 +60,8 @@ def test_prepare_refuses_a_folder_inside_the_repo_and_record_refuses_blank_marks
         B.record(d, out=str(tmp_path / "r.json"))                       # blank marks
 
 
-def test_record_unblinds_by_the_derived_order_and_applies_the_decision_rule(tmp_path):
-    d = str(tmp_path / "w1b"); B.prepare(d)
+def test_record_unblinds_by_the_derived_order_and_applies_the_decision_rule(tmp_path, monkeypatch):
+    d = _outside(monkeypatch, tmp_path); B.prepare(d)
     # v19's reply is 'garbled' and live's 'fluent' wherever it sits: the marks, written blind, must unblind to exactly that
     _fill(d, lambda i: ("garbled", "fluent") if B.v19_first(i) else ("fluent", "garbled"))
     r = B.record(d, out=str(tmp_path / "r.json"))
