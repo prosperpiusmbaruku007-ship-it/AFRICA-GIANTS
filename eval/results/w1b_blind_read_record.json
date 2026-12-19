@@ -1,0 +1,188 @@
+{
+ "seed": 20261220,
+ "n": 40,
+ "counts": {
+  "v19": {
+   "fluent": 40,
+   "minor": 0,
+   "garbled": 0
+  },
+  "live": {
+   "fluent": 40,
+   "minor": 0,
+   "garbled": 0
+  }
+ },
+ "garbled_share": {
+  "v19": 0.0,
+  "live": 0.0
+ },
+ "per_id": {
+  "eval_009": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_050": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_075": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_086": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_095": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_127": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_131": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_132": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_133": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_137": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_138": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_140": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_142": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_162": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_166": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_167": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_174": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_192": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_194": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_197": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_200": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_202": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_211": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_218": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_227": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_253": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_263": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_264": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_269": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_294": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_296": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_312": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_323": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_328": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_333": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_334": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_347": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_366": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_374": {
+   "v19": "fluent",
+   "live": "fluent"
+  },
+  "eval_386": {
+   "v19": "fluent",
+   "live": "fluent"
+  }
+ },
+ "rule": {
+  "v19_garbled_share_ge_2x_live": false,
+  "v19_garbled_share_ge_25pct": false,
+  "writer_model_choice_becomes_a_v20_decision_item": false,
+  "note": "limb 1 is literal: with a live garbled share of 0 any garbled v19 reply satisfies it; read the counts. Small n: 40 pairs."
+ }
+}
