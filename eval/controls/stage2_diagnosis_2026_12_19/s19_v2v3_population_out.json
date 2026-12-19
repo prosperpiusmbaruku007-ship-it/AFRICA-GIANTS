@@ -1,0 +1,113 @@
+{
+ "_what": "W1 second population (founder amendment 2026-12-20): valid-split V2/V3 covers failures, pre-registered CPU measurement, ids not listed here (the ids are in s19_valid_out.json covers_errors). Counts only.",
+ "n_covers_errors": 235,
+ "over_abstain": 154,
+ "under_abstain": 81,
+ "under_abstain_copy_of_handed_fact": 56,
+ "under_abstain_copy_share": 0.691,
+ "under_abstain_zanzibar_template": 22,
+ "by_family": {
+  "under_abstain/H08": {
+   "n": 57,
+   "copy": 42,
+   "v18_new": 33,
+   "v19_new": 24
+  },
+  "over_abstain/AN12": {
+   "n": 54,
+   "copy": 0,
+   "v18_new": 47,
+   "v19_new": 7
+  },
+  "over_abstain/AN01": {
+   "n": 53,
+   "copy": 0,
+   "old_CONFLICT": 47,
+   "old_CLEAN": 5,
+   "v19_new": 1
+  },
+  "over_abstain/AN13": {
+   "n": 16,
+   "copy": 0,
+   "v18_new": 15,
+   "v19_new": 1
+  },
+  "under_abstain/AN13": {
+   "n": 10,
+   "copy": 8,
+   "v18_new": 3,
+   "v19_new": 7
+  },
+  "over_abstain/H07": {
+   "n": 8,
+   "copy": 0,
+   "old_CLEAN": 8
+  },
+  "over_abstain/AN10": {
+   "n": 7,
+   "copy": 0,
+   "old_CONFLICT": 7
+  },
+  "under_abstain/AN11": {
+   "n": 6,
+   "copy": 4,
+   "old_CLEAN": 6
+  },
+  "under_abstain/H01": {
+   "n": 4,
+   "copy": 2,
+   "old_CLEAN": 4
+  },
+  "under_abstain/H04": {
+   "n": 4,
+   "copy": 0,
+   "old_CLEAN": 4
+  },
+  "over_abstain/TN04": {
+   "n": 4,
+   "copy": 0,
+   "old_CLEAN": 4
+  },
+  "over_abstain/AN03": {
+   "n": 3,
+   "copy": 0,
+   "old_CONFLICT": 3
+  },
+  "over_abstain/H05": {
+   "n": 3,
+   "copy": 0,
+   "old_CONFLICT": 3
+  },
+  "over_abstain/H02": {
+   "n": 3,
+   "copy": 0,
+   "old_CONFLICT": 3
+  },
+  "over_abstain/AN04": {
+   "n": 1,
+   "copy": 0,
+   "old_CONFLICT": 1
+  },
+  "over_abstain/AN02": {
+   "n": 1,
+   "copy": 0,
+   "old_CONFLICT": 1
+  },
+  "over_abstain/H04": {
+   "n": 1,
+   "copy": 0,
+   "old_CONFLICT": 1
+  }
+ },
+ "by_group_and_dir": {
+  "old_CONFLICT/over_abstain": 66,
+  "old_CLEAN/under_abstain": 14,
+  "old_CLEAN/over_abstain": 17,
+  "v18_new/over_abstain": 62,
+  "v18_new/under_abstain": 36,
+  "v19_new/under_abstain": 31,
+  "v19_new/over_abstain": 9
+ },
+ "five_way_note": "The five sub-types are defined for a wrong or partial ANSWER. Applied here: under-abstain rows that copy a handed fact are the echo class (mechanical); the other under-abstains are answers where the facts did not cover (not read); over-abstain rows are an abstention, not a writer content error, and are not five-way typed (their lever is the abstain boundary and the index, not the writer's wording).",
+ "note_zanzibar": "carried from s19_valid_out.json (22 of the 81 under-abstains); the per-row 'template' field is populated on every row and is NOT the Zanzibar flag"
+}
