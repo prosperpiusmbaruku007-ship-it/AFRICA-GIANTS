@@ -64,3 +64,41 @@ def test_no_upload_without_the_kaggle_secret_even_with_an_ambient_token(monkeypa
     assert any(s["label"].startswith("A max=3 margin=0.03 floor=0.80") and s["changed_params"] == 0 for s in p["settings"])
     assert all(len(s["guard_regressions"]) == 0 for s in p["settings"] if s["label"].startswith("A"))
     os.remove(os.path.join(REPO, "selector_grid_v19.json"))
+
+
+def _rows_without_n_facts():
+    import json
+    R = json.load(open(os.path.join(REPO, "eval", "results", "runs", "qwen17_v19_vllm_awq_20261219T064144Z", "eval_out_gpu1", "gate400_vllm_awq.json"), encoding="utf-8"))["rows"]
+    return {i: r["v2"]["phrase"] for i, r in R.items() if "best_score" in ((r.get("v2") or {}).get("phrase") or {}) and "n_facts" not in r["v2"]["phrase"]}
+
+
+def test_the_two_kaggle_stop_rows_are_phrase_errors_and_the_refined_implied_rule_models_them():
+    """2026-12-20 Kaggle stop at cb731ec: implied 81 of 83. The 2 failures are eval_012 and eval_201: the writer WAS reached (phrase.run returns phrase_error only after select_facts and locality.coverage passed and the model was called),
+    but its JSON failed to parse, so no `covers` was ever stored. The old rule required `covers`; this pins the cause, the control (old rule fails on exactly these two) and the fix."""
+    import selector_grid_v19 as G
+    rows = _rows_without_n_facts()
+    assert len(rows) == 83
+    whys = {}
+    for i, p in rows.items():
+        k = "phrase_error" if p["why"].startswith("phrase_error:") else p["why"]
+        whys[k] = whys.get(k, 0) + 1
+    assert whys == {"model_says_not_covered": 51, "checker_rejected": 30, "phrase_error": 2}
+    old_rule_fails = sorted(i for i, p in rows.items() if "covers" not in p)
+    assert old_rule_fails == ["eval_012", "eval_201"], "positive control: the old rule (needs a stored covers) fails on exactly these two rows"
+    cov_ok, cov_bad = (lambda q, f: (True, [])), (lambda q, f: (False, ["subject_not_in_facts:x"]))
+    for i in ("eval_012", "eval_201"):
+        assert rows[i]["why"] == "phrase_error:JSONDecodeError" and "covers" not in rows[i]
+        assert G.implied_check(rows[i], ["a fact"], "q", cov_ok) is True
+        assert G.implied_check(rows[i], [], "q", cov_ok) is False, "writer reached but the replay shows no fact: a real difference, must fail"
+        assert G.implied_check(rows[i], ["a fact"], "q", cov_bad) is False, "coverage failing on the replayed facts contradicts a reached writer: must fail"
+    assert all(G.implied_check(p, ["a fact"], "q", cov_ok) for p in rows.values()), "every one of the 83 stored implied rows is consistent with its own route when the replay shows facts that pass coverage"
+
+
+def test_implied_rule_follows_the_other_production_routes_and_fails_closed():
+    import selector_grid_v19 as G
+    ok, bad = (lambda q, f: (True, [])), (lambda q, f: (False, ["subject_not_in_facts:x"]))
+    assert G.implied_check({"why": "below_floor"}, [], "q", ok) is True and G.implied_check({"why": "below_floor"}, ["x"], "q", ok) is False
+    assert G.implied_check({"why": "uncovered:subject_not_in_facts:vat"}, ["x"], "q", bad) is True and G.implied_check({"why": "uncovered:subject_not_in_facts:vat"}, ["x"], "q", ok) is False
+    for w in ("bad_shape", "model_says_not_covered", "checker_rejected"):
+        assert G.implied_check({"why": w}, ["x"], "q", ok) is True and G.implied_check({"why": w}, ["x"], "q", bad) is False
+    assert G.implied_check({"why": "something_new"}, ["x"], "q", ok) is False and G.implied_check({}, ["x"], "q", ok) is False and G.implied_check(None, ["x"], "q", ok) is False

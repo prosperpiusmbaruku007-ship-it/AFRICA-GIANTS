@@ -4,7 +4,7 @@ Everything below the line "PRE-REGISTRATION" was fixed and committed BEFORE the 
 
 PRE-REGISTRATION
 Baseline = the production selector as replayed: e5 'query: ' cosine against the pinned 373-row index, top 4 -> chike.core_v2.phrase.select_facts (floor 0.80, SECOND_FACT_MARGIN 0.03, MAX_FACTS 3). The baseline cell MUST reproduce the recorded v19 run first (hard stop, exit 3, nothing written, nothing uploaded): for EVERY gate400 row whose recorded run kept a phrase
-diagnostic, the replayed best score matches to 0.002; where the recorded n_facts exists (the writer's answer was accepted) the replayed count is EXACTLY equal; where it does not exist the writer was reached, so the replay must show >= 1 shown fact and chike.locality.coverage must pass on them (the founder-accepted implied check).
+diagnostic, the replayed best score matches to 0.002; where the recorded n_facts exists (the writer's answer was accepted) the replayed count is EXACTLY equal; where it does not exist the recorded `why` says how far production got, and the replay must be consistent with that route exactly (`implied_check`: writer reached = phrase_error / bad_shape / model_says_not_covered / checker_rejected -> >= 1 shown fact AND chike.locality.coverage passes; below_floor -> none shown; uncovered -> shown and coverage fails; anything else fails closed) (the founder-accepted implied check, refined 2026-12-20).
 POPULATIONS (R22): WRONG-FACT rows = the live-right/v19-wrong rows of expected_fact_map.json (hand-mapped, ids from s19_judge_out.json) whose expected key(s) exist in the index and none is shown at baseline (must be 15, else stop). CONTROL rows = gate400 rows the v19 judge called `correct`, not in the 27 queued, that reached the selector (recorded phrase diagnostic with best_score).
 SETTINGS (every one evaluated once; nothing is chosen on the way; the baseline cell is also in the table):
   A. MAX_FACTS in {3,4,5} x SECOND_FACT_MARGIN in {0.03,0.05,0.08} x floor in {0.80,0.78,0.76}; candidates = the top MAX_FACTS+1 by cosine; production code (phrase.select_facts) with its constants set per cell.
@@ -77,6 +77,25 @@ class BM25:
 
 def top_by(values, n):
     return sorted(range(len(values)), key=lambda j: (-values[j], j))[:n]
+
+
+# phrase.run's own `why` values, in the order the production code reaches them (chike/core_v2/phrase.py run()): select_facts -> "below_floor" (no facts, no model call) -> locality.coverage -> "uncovered:..." (no model call) -> the MODEL CALL ->
+# "phrase_error:<Exc>" (the call or its JSON parse failed: no `covers` exists yet), "bad_shape", "model_says_not_covered", "checker_rejected", "phrased". `n_facts` is written only by "phrased".
+WRITER_REACHED_WHY = ("model_says_not_covered", "checker_rejected", "bad_shape")
+
+
+def implied_check(rp, shown_texts, question, coverage_fn):
+    """The founder-accepted IMPLIED check (no recorded n_facts), modelled on the production route exactly (2026-12-20: the first version required a stored `covers`, which a `phrase_error` row cannot have, because the JSON parse failed before any `covers` existed).
+    -> True when the replayed shown facts are consistent with the recorded outcome `why`: a writer-reached outcome needs >= 1 shown fact AND locality.coverage passing on them; "below_floor" needs NO shown fact; "uncovered:*" needs >= 1 shown fact AND coverage failing. Any other `why` fails closed."""
+    why = str((rp or {}).get("why") or "")
+    covered = lambda: bool(coverage_fn(question, list(shown_texts))[0])
+    if why.startswith("phrase_error:") or why in WRITER_REACHED_WHY:
+        return bool(shown_texts) and covered()
+    if why == "below_floor":
+        return not shown_texts
+    if why.startswith("uncovered:"):
+        return bool(shown_texts) and not covered()
+    return False
 
 
 def select_prod(cos, maxf, margin, floor, PH):
@@ -173,7 +192,7 @@ def main(strict=True):
         if "n_facts" in rp:
             chk["exact_checked"] += 1; chk["exact_match"] += rp["n_facts"] == len(base[i])
         else:
-            chk["implied_checked"] += 1; chk["implied_match"] += bool(base[i]) and ("covers" in rp) and bool(LOC.coverage(live[i]["question_sw"], [texts[j] for j in base[i]])[0])
+            chk["implied_checked"] += 1; chk["implied_match"] += implied_check(rp, [texts[j] for j in base[i]], live[i]["question_sw"], LOC.coverage)
     ok = chk["checked"] > 0 and chk["best_score_match"] == chk["checked"] and chk["exact_match"] == chk["exact_checked"] and chk["implied_match"] == chk["implied_checked"]
     print("baseline reproduction (all rows with a recorded phrase diagnostic): %s -> %s" % (dict(chk), "OK" if ok else "FAILED"))
     # the w=0 / bonus=0 cells must equal the baseline on every row (asserted)

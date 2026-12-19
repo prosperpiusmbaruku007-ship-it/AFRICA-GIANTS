@@ -14,7 +14,7 @@ The pre-registration (populations, settings, the pass bar, the winner rule, the 
 !pip -q install sentence-transformers huggingface_hub
 !python -I -X utf8 -c "import sys,os; sys.path.insert(0, os.getcwd()); sys.path.insert(0, 'eval/controls/stage2_diagnosis_2026_12_19'); import selector_grid_v19 as G; G.main()"
 ```
-Check the logged `git log` line is the commit the founder expects (raw/CDN staleness, R15 step 2), and that the first lines read `index text sha256 d67c47fb... | embeddings sha256 cf4c5765...`, `baseline reproduction ... -> OK` and `WRONG-FACT rows 15 (expected 15)`.
+**Expected baseline line (from the stored run, before it is run): `checked 218, best_score_match 218, exact_checked 135, exact_match 135, implied_checked 83, implied_match 83 -> OK`.** (The first run, at cb731ec, stopped at implied 81 of 83; cause and fix are in section 9 of the plan.) Check the logged `git log` line is the commit the founder expects (raw/CDN staleness, R15 step 2), and that the first lines read `index text sha256 d67c47fb... | embeddings sha256 cf4c5765...`, `baseline reproduction ... -> OK` and `WRONG-FACT rows 15 (expected 15)`.
 
 ## What to relay
 The whole table (one line per setting), the `WINNER per the pre-registered rule` line, the `baseline reproduction` line and the upload line. If it printed STOP, relay that line and the counts above it, and do not read anything else from the run.
