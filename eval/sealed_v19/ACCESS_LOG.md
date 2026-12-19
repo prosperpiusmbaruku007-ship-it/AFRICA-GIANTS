@@ -41,3 +41,5 @@ This session wrote the scorer (`scripts/qwen17/eval_sealed_v19.py`), the signed-
 ## 2026-12-18 (later) — local adjudication path built (append-only; no access)
 Built `scripts/sealed_v19/adjudicate.py` (+ runbook `docs/sealed_v19_adjudication_runbook_2026_12_18.md`) for the FOUNDER's own hand adjudication of the N1 queue. Tested only on a synthetic file. **No Claude session runs it or reads its folder**; it prints counts, ids and paths only. The founder's actual run will be logged here by the founder (date, "N1 queue adjudication", no content). This session still did not download or open the sealed file or any result of it.
 
+## 2026-12-19 (append-only) — five sealed items pasted into the advisor chat
+2026-12-19: after the label qwen17_v19_vllm_awq was read (set burned for choosing fixes, R21), the founder pasted 5 sealed items (question + v19 reply) into the advisor chat while marking the diagnosis sample. These items are not used to choose any fix.

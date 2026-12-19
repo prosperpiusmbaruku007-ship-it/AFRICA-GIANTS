@@ -16,6 +16,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, REPO)                       # the repo root, so `chike` resolves when run from the root in a fresh interpreter (2026-12-19; pytest hid it by putting the root on sys.path itself)
 sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
 sys.path.insert(0, HERE)
 import eval_sealed_v19 as SV        # noqa: E402

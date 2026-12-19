@@ -1,0 +1,373 @@
+{
+ "v19": {
+  "rows_per_suite": {
+   "valid_split": 1404,
+   "holdout_v1": 41,
+   "holdout_v2": 41,
+   "conversation_v1": 455,
+   "conversation_v2_extra_convs_only": 9,
+   "gate400": 400,
+   "judge400_wrong_subset": 112
+  },
+  "denominators": {
+   "valid_split": {
+    "a_numword_rows": 141
+   },
+   "holdout_v1": {
+    "a_numword_turns": 3,
+    "d_fidia_wcf_or_termination_questions": 1,
+    "b_ask_turns": 1
+   },
+   "holdout_v2": {
+    "a_numword_turns": 5,
+    "b_ask_turns": 2,
+    "d_fidia_wcf_or_termination_questions": 1
+   },
+   "conversation_v1": {
+    "b_ask_turns": 81,
+    "a_numword_turns": 43,
+    "d_fidia_wcf_or_termination_questions": 16
+   },
+   "conversation_v2_extra_convs_only": {
+    "d_fidia_wcf_or_termination_questions": 1
+   },
+   "gate400": {
+    "a_numword_turns": 22,
+    "b_ask_turns": 21,
+    "d_fidia_wcf_or_termination_questions": 17
+   },
+   "judge400_wrong_subset": {
+    "a_numword_turns": 9,
+    "b_ask_turns": 5,
+    "d_fidia_wcf_or_termination_questions": 2
+   }
+  },
+  "counts": {
+   "valid_split": {
+    "d_wcf_or_termination_topic_wrong": 7
+   },
+   "holdout_v1": {
+    "a_numword_slot_not_reached": 2,
+    "b_clarify_loop_value_already_stated": 1,
+    "b_clarify_loop_stated_in_this_very_message": 1
+   },
+   "holdout_v2": {
+    "a_numword_slot_not_reached": 2,
+    "b_confirm_ask_on_a_stated_amount": 2
+   },
+   "conversation_v1": {
+    "b_confirm_ask_on_a_stated_amount": 1
+   },
+   "conversation_v2_extra_convs_only": {},
+   "gate400": {
+    "b_clarify_loop_value_already_stated": 2,
+    "b_clarify_loop_stated_in_this_very_message": 2
+   },
+   "judge400_wrong_subset": {
+    "b_clarify_loop_value_already_stated": 2,
+    "b_clarify_loop_stated_in_this_very_message": 2
+   }
+  },
+  "ids": {
+   "valid_split": {
+    "d_wcf_or_termination_topic_wrong": [
+     "q17_17230",
+     "q17_17231",
+     "q17_17234",
+     "q17_17235",
+     "q17_17237",
+     "q18_12098",
+     "q18_12150"
+    ]
+   },
+   "holdout_v1": {
+    "a_numword_slot_not_reached": [
+     "H01/0",
+     "C01/1"
+    ],
+    "b_clarify_loop_value_already_stated": [
+     "C03/0"
+    ],
+    "b_clarify_loop_stated_in_this_very_message": [
+     "C03/0"
+    ]
+   },
+   "holdout_v2": {
+    "a_numword_slot_not_reached": [
+     "H2_A10/0",
+     "H2_A12/0"
+    ],
+    "b_confirm_ask_on_a_stated_amount": [
+     "H2_A12/0",
+     "H2_B02/0"
+    ]
+   },
+   "conversation_v1": {
+    "b_confirm_ask_on_a_stated_amount": [
+     "gen_057_0_0111/0"
+    ]
+   },
+   "conversation_v2_extra_convs_only": {},
+   "gate400": {
+    "b_clarify_loop_value_already_stated": [
+     "eval_281",
+     "eval_326"
+    ],
+    "b_clarify_loop_stated_in_this_very_message": [
+     "eval_281",
+     "eval_326"
+    ]
+   },
+   "judge400_wrong_subset": {
+    "b_clarify_loop_value_already_stated": [
+     "eval_281",
+     "eval_326"
+    ],
+    "b_clarify_loop_stated_in_this_very_message": [
+     "eval_281",
+     "eval_326"
+    ]
+   }
+  }
+ },
+ "v18": {
+  "rows_per_suite": {
+   "valid_split": 1303,
+   "holdout_v1": 41,
+   "holdout_v2": 41,
+   "conversation_v1": 455,
+   "conversation_v2_extra_convs_only": 9,
+   "gate400": 400,
+   "judge400_wrong_subset": 130
+  },
+  "denominators": {
+   "valid_split": {
+    "a_numword_rows": 136
+   },
+   "holdout_v1": {
+    "a_numword_turns": 3,
+    "d_fidia_wcf_or_termination_questions": 1,
+    "b_ask_turns": 1
+   },
+   "holdout_v2": {
+    "a_numword_turns": 5,
+    "b_ask_turns": 2,
+    "d_fidia_wcf_or_termination_questions": 1
+   },
+   "conversation_v1": {
+    "b_ask_turns": 81,
+    "a_numword_turns": 43,
+    "d_fidia_wcf_or_termination_questions": 16
+   },
+   "conversation_v2_extra_convs_only": {
+    "d_fidia_wcf_or_termination_questions": 1
+   },
+   "gate400": {
+    "a_numword_turns": 22,
+    "d_fidia_wcf_or_termination_questions": 17,
+    "b_ask_turns": 24
+   },
+   "judge400_wrong_subset": {
+    "a_numword_turns": 9,
+    "d_fidia_wcf_or_termination_questions": 4,
+    "b_ask_turns": 8
+   }
+  },
+  "counts": {
+   "valid_split": {
+    "a_numword_slot_not_reached": 2,
+    "d_wcf_or_termination_topic_wrong": 2
+   },
+   "holdout_v1": {
+    "a_numword_slot_not_reached": 2,
+    "b_clarify_loop_value_already_stated": 1,
+    "b_clarify_loop_stated_in_this_very_message": 1
+   },
+   "holdout_v2": {
+    "a_numword_slot_not_reached": 2,
+    "b_confirm_ask_on_a_stated_amount": 2
+   },
+   "conversation_v1": {
+    "a_numword_dropped_by_validator": 1,
+    "b_confirm_ask_on_a_stated_amount": 1
+   },
+   "conversation_v2_extra_convs_only": {},
+   "gate400": {
+    "b_clarify_loop_value_already_stated": 2,
+    "b_clarify_loop_stated_in_this_very_message": 2
+   },
+   "judge400_wrong_subset": {
+    "b_clarify_loop_value_already_stated": 2,
+    "b_clarify_loop_stated_in_this_very_message": 2
+   }
+  },
+  "ids": {
+   "valid_split": {
+    "a_numword_slot_not_reached": [
+     "q17_07958",
+     "q17_08405"
+    ],
+    "d_wcf_or_termination_topic_wrong": [
+     "q18_12098",
+     "q18_12150"
+    ]
+   },
+   "holdout_v1": {
+    "a_numword_slot_not_reached": [
+     "H01/0",
+     "C01/1"
+    ],
+    "b_clarify_loop_value_already_stated": [
+     "C03/0"
+    ],
+    "b_clarify_loop_stated_in_this_very_message": [
+     "C03/0"
+    ]
+   },
+   "holdout_v2": {
+    "a_numword_slot_not_reached": [
+     "H2_A10/0",
+     "H2_A12/0"
+    ],
+    "b_confirm_ask_on_a_stated_amount": [
+     "H2_A12/0",
+     "H2_B02/0"
+    ]
+   },
+   "conversation_v1": {
+    "a_numword_dropped_by_validator": [
+     "gen_057_0_0111/0"
+    ],
+    "b_confirm_ask_on_a_stated_amount": [
+     "gen_057_0_0111/0"
+    ]
+   },
+   "conversation_v2_extra_convs_only": {},
+   "gate400": {
+    "b_clarify_loop_value_already_stated": [
+     "eval_281",
+     "eval_326"
+    ],
+    "b_clarify_loop_stated_in_this_very_message": [
+     "eval_281",
+     "eval_326"
+    ]
+   },
+   "judge400_wrong_subset": {
+    "b_clarify_loop_value_already_stated": [
+     "eval_281",
+     "eval_326"
+    ],
+    "b_clarify_loop_stated_in_this_very_message": [
+     "eval_281",
+     "eval_326"
+    ]
+   }
+  }
+ },
+ "v19_vs_v18": {
+  "valid_split": {
+   "d_wcf_or_termination_topic_wrong": {
+    "v19": 7,
+    "v18": 2,
+    "in_both": 2,
+    "v19_only": 5,
+    "v18_only": 0
+   },
+   "a_numword_slot_not_reached": {
+    "v19": 0,
+    "v18": 2,
+    "in_both": 0,
+    "v19_only": 0,
+    "v18_only": 2
+   }
+  },
+  "holdout_v1": {
+   "a_numword_slot_not_reached": {
+    "v19": 2,
+    "v18": 2,
+    "in_both": 2,
+    "v19_only": 0,
+    "v18_only": 0
+   },
+   "b_clarify_loop_value_already_stated": {
+    "v19": 1,
+    "v18": 1,
+    "in_both": 1,
+    "v19_only": 0,
+    "v18_only": 0
+   },
+   "b_clarify_loop_stated_in_this_very_message": {
+    "v19": 1,
+    "v18": 1,
+    "in_both": 1,
+    "v19_only": 0,
+    "v18_only": 0
+   }
+  },
+  "holdout_v2": {
+   "a_numword_slot_not_reached": {
+    "v19": 2,
+    "v18": 2,
+    "in_both": 2,
+    "v19_only": 0,
+    "v18_only": 0
+   },
+   "b_confirm_ask_on_a_stated_amount": {
+    "v19": 2,
+    "v18": 2,
+    "in_both": 2,
+    "v19_only": 0,
+    "v18_only": 0
+   }
+  },
+  "conversation_v1": {
+   "b_confirm_ask_on_a_stated_amount": {
+    "v19": 1,
+    "v18": 1,
+    "in_both": 1,
+    "v19_only": 0,
+    "v18_only": 0
+   },
+   "a_numword_dropped_by_validator": {
+    "v19": 0,
+    "v18": 1,
+    "in_both": 0,
+    "v19_only": 0,
+    "v18_only": 1
+   }
+  },
+  "gate400": {
+   "b_clarify_loop_value_already_stated": {
+    "v19": 2,
+    "v18": 2,
+    "in_both": 2,
+    "v19_only": 0,
+    "v18_only": 0
+   },
+   "b_clarify_loop_stated_in_this_very_message": {
+    "v19": 2,
+    "v18": 2,
+    "in_both": 2,
+    "v19_only": 0,
+    "v18_only": 0
+   }
+  },
+  "judge400_wrong_subset": {
+   "b_clarify_loop_value_already_stated": {
+    "v19": 2,
+    "v18": 2,
+    "in_both": 2,
+    "v19_only": 0,
+    "v18_only": 0
+   },
+   "b_clarify_loop_stated_in_this_very_message": {
+    "v19": 2,
+    "v18": 2,
+    "in_both": 2,
+    "v19_only": 0,
+    "v18_only": 0
+   }
+  }
+ }
+}
