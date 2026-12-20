@@ -44,13 +44,20 @@ def test_the_brief_lists_are_the_real_served_keys_with_the_founders_counts():
         assert topic in b, topic
 
 
-def test_the_w6_draft_is_a_draft_with_free_ids_and_no_rows():
+def test_the_w6_rules_are_in_the_spec_as_approved_and_no_rows_exist_yet():
+    """2026-12-20: the founder approved the W6 rules with amendments and the spec was edited; rows come only after that. The rules are in the spec in the builder's row format (the report scans `| H10 |`), the amendments are folded in, and no v20 / W6 dataset file exists."""
     d = open(DRAFT, encoding="utf-8").read()
     spec = open(os.path.join(REPO, "docs", "chike_behaviour_spec.md"), encoding="utf-8").read()
-    for rid in ("H10", "H11", "H12", "H13", "SC07", "SF14", "SF15", "SF16"):
-        assert "| **%s** |" % rid in d, rid
-        assert not re.search(r"^\| %s \|" % rid, spec, re.M), "%s is already in the signed spec: the draft must not have been applied silently" % rid
-    assert "NO ROWS" in d and "DRAFT FOR THE FOUNDER'S APPROVAL" in d and "never copied into the spec" in d
+    for rid in ("H10", "H11", "H12", "H13", "H14", "SC07", "SF14", "SF15", "SF16"):
+        assert re.search(r"^\| %s \|" % rid, spec, re.M), "%s is not in the spec in the builder's `| ID |` row format" % rid
+    row = lambda rid: [l for l in spec.split(chr(10)) if l.startswith("| %s |" % rid)][0]
+    assert "QUAD" in row("H10") and "F_B" in row("H10") and "TRIPLE" in row("H10") and "COUNTED AND REPORTED SEPARATELY" in row("H10") and "matched ANSWER" in row("H10")
+    assert "at least 40% of the new answer rows" in row("H11").lower() and "one-fact ANSWER rows" in row("H12") and "at least as many" in row("H12")
+    assert "OVER-abstain" in row("H13") and "UNDER-abstain" in row("H13") and "neither may hide the other" in row("H13")
+    assert "20%" in row("H14") and "654 of 3,896" in row("H14")
+    assert "PAYE-BANDS CONTROL" in row("SC07") and "zanzibar_individual_income_tax_same_bands" in row("SC07")
+    assert "NON-SAFETY" in row("SF14") and "CLARIFYING" in row("SF14") and "footer" in row("SF14")
+    assert "APPROVED WITH AMENDMENTS" in d and "NO ROWS were authored" in d and "never copied into the spec" in d
     for dp, _d, fs in os.walk(os.path.join(REPO, "datasets")):
         for f in fs:
-            assert "w6" not in f.lower() and "v20" not in f.lower(), "a v20 / W6 dataset file exists before the spec is approved: " + os.path.join(dp, f)
+            assert "w6" not in f.lower() and "v20" not in f.lower(), "a v20 / W6 dataset file exists before the rows are authorised: " + os.path.join(dp, f)

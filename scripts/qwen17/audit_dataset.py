@@ -594,6 +594,19 @@ def a24(r, B=None):
 ALL_CHECKS = CHECKS + [("A20_no_dangling_back_reference_start", a20), ("A21_reply_answers_this_question", a21), ("A22_list_entry_lead", a22), ("A23_every_part_answered_or_s1", a23), ("A24_asked_limb_present", a24)]
 
 
+ABSTAIN_CEILING = 0.20           # H14 (founder, 2026-12-20): the share of the TRAIN split's ANSWER rows whose target is covers = false
+
+
+def abstain_ceiling(rows, ceiling=ABSTAIN_CEILING):
+    """H14, a DATASET-level check (the row checks above are per row). -> {"answer_rows", "abstain_rows", "share", "ceiling", "ok"}. PURE.
+    Denominator = TRAIN rows with kind `answer` (v19: 654 of 3,896 = 16.8%; over ALL train rows it is 10.2%, which is not the figure the founder's 16.8% reproduces). A row loaded from valid.jsonl is excluded (`load_rows` tags each row with its file in memory: a valid row's own `split` field is NOT reliable, measured 2026-12-20: filtering on it counted 780 valid rows as train); a row with no tag counts as train.
+    A dataset with NO answer rows (a synthetic unit-test list) is `ok` with share None: there is nothing to bound."""
+    ans = [r for r in rows if r.get("kind") == "answer" and r.get("_file", "train.jsonl") != "valid.jsonl"]
+    ab = [r for r in ans if r.get("covers") is False]
+    share = (len(ab) / len(ans)) if ans else None
+    return {"answer_rows": len(ans), "abstain_rows": len(ab), "share": None if share is None else round(share, 4), "ceiling": ceiling, "ok": share is None or share <= ceiling}
+
+
 def audit(rows, B, checks=None):
     rep = {"rows": len(rows), "checks": {}, "failures": 0, "capture_dates": []}
     for name, fn in (checks or CHECKS):
@@ -606,6 +619,10 @@ def audit(rows, B, checks=None):
     for r in rows:
         if r["kind"] == "answer" and r.get("covers") and _CAPTURE_DATE.search(r["answer"]):
             rep["capture_dates"].append({"id": r["id"], "answer": r["answer"][:200]})
+    ceil = abstain_ceiling(rows)                                      # H14: a dataset-level assert; a build above the ceiling FAILS (the audit's failure count is what build_dataset exits non-zero on)
+    rep["dataset_checks"] = {"H14_abstain_ceiling": ceil}
+    if not ceil["ok"]:
+        rep["failures"] += 1
     return rep
 
 
@@ -621,7 +638,7 @@ def load_rows(outdir=None):
     rows = []
     for fn in FILES:
         with io.open(os.path.join(outdir or OUTDIR, fn), encoding="utf-8") as f:
-            rows += [json.loads(l) for l in f if l.strip()]
+            rows += [dict(json.loads(l), _file=fn) for l in f if l.strip()]          # `_file` is an in-memory tag (never written back): which split file the row came from (abstain_ceiling needs the TRAIN split)
     return rows
 
 

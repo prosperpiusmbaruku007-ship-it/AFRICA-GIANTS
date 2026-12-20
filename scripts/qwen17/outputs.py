@@ -15,12 +15,42 @@ import build_dataset as B
 # different inputs; padding it to 50 would look varied and teach nothing. CV06, CV08, CV11 and AB02-AB04 keep 50 and are met by varying topic, register, context and noise.
 # 2026-12-07 (founder, recorded in PROGRESS part 16): AN09 50 -> 15 and H06 50 -> 30. AN09 (an Act and its Regulation disagree on a deadline; the stricter wins) has ONE confirmed genuine case (the WCF accident report), and H06 about 20 genuine
 # supersession pairs; padding either to 50 with invented conflicts would teach a rule that is not true. Counts are re-confirmed after the AN/H/TN banks are built (docs/decisions/2026-12-06_fa2026_vat_withholding_screen_and_floors.md).
-FLOOR_OVERRIDES = {"AN09": 15, "H06": 30}
+FLOOR_OVERRIDES = {"AN09": 15, "H06": 30,
+                   "H10": 200, "SF14": 100}      # 2026-12-20 (founder, W6 spec approval): H10 200 (a quad counts as 4 rows, a triple as 3), SF14 100; H12 / SC07 / SF15 / SF16 keep the default 50. NO v20 rows exist yet: these only set the floors the report will judge them against.
+# 2026-12-20 (founder, W6 spec approval): H11 (distractors mined from retrieval, answer rows band-matched), H13 (V2 and V3 reported together per sub-pattern) and H14 (the dataset-level abstain ceiling) are CONSTRUCTION AND MEASUREMENT PROPERTIES, not row counts: no floor, never reported as under floor.
+# Their checks live in the builder / audit / stage-2 report (audit_dataset.abstain_ceiling; the H11 band shares), not in a primary-row count.
+PROPERTY_RULES = {"H11", "H13", "H14"}
 # 2026-12-07 (founder): CV12 (non-text media) is OWNED BY THE HANDLER (D), not the model, so it has NO FLOOR. The bridge forwards an uncaptioned voice note / sticker / image / document / video and the handler sends the
 # fixed string "Tafadhali andika swali lako." without calling the model (handler_core.MEDIA_PROMPT_TEXT, tests/test_media_inbound.py); a caption arrives as ordinary text. The model never sees a media placeholder, so
 # no CV12 row is built or trained, and the rule is reported as handler-owned, never as under floor. (It was 25 on 2026-12-06 and the one rule under floor for being narrow; a floor on a rule the model does not
 # own would have counted padding as coverage.)
 HANDLER_OWNED = {"CV12"}
+
+_ZNZ = re.compile(r"unguja|pemba|zanzibar|visiwani")
+
+
+def overlap_share(r):
+    """Share of the question's content words (4+ letters) that occur in the facts handed with it (H11's measure, the one the v19 boundary analysis used); None for a row with no facts. PURE."""
+    facts = r.get("facts")
+    if r.get("kind") != "answer" or not isinstance(facts, list) or not facts:
+        return None
+    qw = set(re.findall(r"[\w']{4,}", (r.get("question") or "").lower()))
+    fw = set()
+    for f in facts:
+        fw |= set(re.findall(r"[\w']{4,}", str(f).lower()))
+    return len(qw & fw) / max(1, len(qw))
+
+
+def overlap_band(r):
+    s = overlap_share(r)
+    return "-" if s is None else ("high >=0.4" if s >= 0.4 else "mid 0.2-0.4" if s >= 0.2 else "low <0.2")
+
+
+def target_by_band(r):
+    """H11's balance in one axis: the TARGET (answer / abstain) crossed with the overlap band, so a build can be read for 'abstain when overlap is high' at a glance."""
+    b = overlap_band(r)
+    return "-" if b == "-" else ("abstain" if r.get("covers") is False else "answer") + " / " + b
+
 
 def fam(r):
     if r.get("source"):
@@ -47,7 +77,7 @@ def write_outputs(kept, dropped, nsealed):
         prim = [r for r in kept if r["rule_id"] == rid]
         allr = [r for r in kept if rid in r["rule_ids"]]
         qs = [B.norm(r["question"]) for r in prim]
-        floor = 0 if rid in HANDLER_OWNED else FLOOR_OVERRIDES.get(rid, 200 if rid in heavy else 50)
+        floor = 0 if (rid in HANDLER_OWNED or rid in PROPERTY_RULES) else FLOOR_OVERRIDES.get(rid, 200 if rid in heavy else 50)
         tcount = collections.Counter(r.get("template") for r in prim)
         rep[rid] = {"floor": floor, "primary": len(prim), "any": len(allr), "distinct_questions": len(set(qs)), "distinct_templates": len(tcount),
                     "dup_share": round(1 - len(set(qs)) / len(qs), 3) if qs else None, "valid_rows": sum(1 for r in prim if r["id"] in valid_ids), "under_floor": len(prim) < floor,
@@ -103,6 +133,12 @@ def write_grid(kept, rep):
     dim("Turn position", lambda r: r.get("turn_pos") or "first")
     dim("Surface / typo level", lambda r: r.get("surface") or "-")
     dim("Number form", lambda r: r.get("number_form") or "none")
+    # v20 axes (2026-12-20, founder, W6 spec approval): computed from the rows themselves, so the v19 baseline is visible before any v20 row exists
+    dim("Sub-pattern (v20 abstain rows and their matched answer rows; `-` until they exist)", lambda r: r.get("sub_pattern") or "-")
+    dim("Facts shown (answer rows)", lambda r: str(len(r["facts"])) if r.get("kind") == "answer" and isinstance(r.get("facts"), list) else "-")
+    dim("Overlap band (answer rows: question words found in the handed facts)", overlap_band)
+    dim("TARGET x overlap band (H11: the answer rows must be in the high band as often as the abstain rows)", target_by_band)
+    dim("Jurisdiction named in the question (a Zanzibar word)", lambda r: "zanzibar word" if _ZNZ.search((r.get("question") or "").lower()) else "none")
     out += ["", "## Topic x ask_type (understand rows)", "", "| topic | " + " | ".join(F.ASK_TYPES) + " |", "|---|" + "---|" * len(F.ASK_TYPES)]
     for tp in F.TOPICS_V2:
         out.append(f"| {tp} | " + " | ".join(str(sum(1 for r in kept if r["kind"] == "understand" and r["topic"] == tp and r["ask_type"] == a)) for a in F.ASK_TYPES) + " |")
