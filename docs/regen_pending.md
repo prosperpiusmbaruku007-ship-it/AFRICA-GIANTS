@@ -124,3 +124,9 @@ Topics outside the 16 grid topics, recorded so they are not lost (R35: dated, ow
 
 ## v20 BATCH 02 (2026-12-20): 8 W3 facts APPROVED (approvals.json batch 15; texts in v20_batch_02_approved_statements.json)
 nssf_deduct_employee_share_timing, nssf_deducted_but_not_remitted_benefits, nssf_register_employees_without_delay, sdl_deductible_for_income_tax (Act named 'Sheria ya Elimu na Mafunzo ya Ufundi Stadi (VET)'), sdl_no_return_if_not_required, gn487a_wholesale_retail_exceptions, gn487a_licensing_authority_no_issue_renew, company_name_reservation_period. **gn487a_licensing_authority_no_issue_renew REPLACES served row 57 `gn487a_transitional_provision`** (W3b skips it; the dry run must check for any R15 guard anchoring on row 57's text and re-pin it, else report). Added at the one regen with aliases and probes (`v20_batch_02_probes.json`; rank <= 3 still to be measured).
+
+## FOUNDER DECISIONS ON W3b BATCH 03 (2026-12-20), partial
+- **Population: ALL 117 English-fallback rows** are rewritten (119 minus row `gn487a_transitional_provision` replaced and `brela_partnership_registration` removed).
+- **REMOVE from the served index (non-fact notes): `_unresolved_items`, `brave_search_blocked_tanzania`.**
+- **Corrections APPROVED, applied as separate flagged items at the regen:** C1 `paye_band_2_rate` add "kwa mwezi"; C3 `vat_reduced_rates` the 16% rate awaits TRA's notice (no "kuanzia 1 Septemba 2025"; text in v20_batch_03 file, C3); C4 `vat_registration_threshold` add "(GN 448Y ya 2023; Sheria ya VAT)"; C5 `trab_appeal_two_steps` use the approved statement text. **C2 and the 20 rewrites: awaiting the founder's review.**
+- Non-fact scan of the whole served index: see `docs/answer_statements/v20_nonfact_rows_2026_12_20.md` (recommendations only; nothing removed beyond the two above).
