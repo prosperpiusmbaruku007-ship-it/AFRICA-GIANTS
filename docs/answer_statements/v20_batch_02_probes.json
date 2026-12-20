@@ -1,0 +1,37 @@
+{
+ "_what": "Batch-local retrieval probes for v20 batch 02, authored from the statement text only (not from any sealed, gate, hold-out, judge or conversation item). Rank <= 3 is measured at the one batched dry run, not before.",
+ "probes": {
+  "nssf_deduct_employee_share_timing": [
+   "Nilisahau kukata NSSF ya mfanyakazi mwezi uliopita, naweza kuikata sasa?",
+   "Naweza kukata NSSF ya mfanyakazi kwa awamu baada ya mwezi kuisha?"
+  ],
+  "nssf_deducted_but_not_remitted_benefits": [
+   "Nimekatwa NSSF kwenye mshahara lakini mwajiri hajalipa, mafao yangu yanaathirika?",
+   "Mwajiri hakupeleka michango ya NSSF niliyokatwa, nitapata fao?"
+  ],
+  "nssf_register_employees_without_delay": [
+   "Mfanyakazi mpya ameanza kazi leo, namsajili NSSF ndani ya siku ngapi?",
+   "Mwajiri anatakiwa kumsajili mfanyakazi NSSF lini?"
+  ],
+  "sdl_deductible_for_income_tax": [
+   "Naweza kuweka SDL kama gharama wakati wa kukokotoa kodi ya mapato?",
+   "SDL ninayolipa inaondolewa kwenye mapato yangu kabla ya kodi?"
+  ],
+  "sdl_no_return_if_not_required": [
+   "Mimi nina wafanyakazi 6, naandika ritani ya SDL kila mwezi?",
+   "Biashara yangu ndogo haitakiwi kulipa SDL, bado nawasilisha ritani?"
+  ],
+  "gn487a_wholesale_retail_exceptions": [
+   "Raia wa kigeni anaruhusiwa kufungua supermarket Tanzania?",
+   "GN 487A inazuia wageni kuuza rejareja, je supermarket imejumuishwa?"
+  ],
+  "gn487a_licensing_authority_no_issue_renew": [
+   "Leseni yangu ya mgeni ya duka inaisha, naweza kuihuisha?",
+   "Mgeni mwenye leseni halali ya biashara iliyozuiwa anaendelea hadi lini?"
+  ],
+  "company_name_reservation_period": [
+   "Nimehifadhi jina la kampuni BRELA, lina muda gani kabla halijaisha?",
+   "Naweza kuhifadhi jina la kampuni kwa siku 60?"
+  ]
+ }
+}
