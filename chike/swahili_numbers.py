@@ -77,10 +77,17 @@ def _value(tokens):
         # STRICTLY SMALLER than the leading one starts a new group, so the groups ADD. Before this the rest of the run was read as one small number: 100,000 x (3 + 50) = 5,300,000 (a wrong figure
         # that grounded) and 1,000,000 x (2 + 5) = 7,000,000.
         lead = BIG_SCALE[tokens[0]]
+        # TWO SCALE WORDS WITH NOTHING BETWEEN THEM ("laki laki", "laki-laki" = male, "milioni elfu") are not an amount: the old rule multiplied them (laki laki = 10,000,000,000). No value (repo fix 2026-12-20, founder).
+        if len(tokens) > 1 and tokens[1] in BIG_SCALE:
+            return Decimal(0)
         for i in range(2, len(tokens)):
             if tokens[i] in BIG_SCALE and tokens[i - 1] == "na" and BIG_SCALE[tokens[i]] < lead:
                 return _value(tokens[:i - 1]) + _value(tokens[i:])
         rest = _value(tokens[1:])
+        # "<scale> na nusu" / "<scale> na robo" with NO multiplier is one-and-a-half (one-and-a-quarter) of the scale: "laki na nusu" = 150,000, "milioni na nusu" = 1,500,000, "elfu na nusu" = 1,500. The old rule multiplied the scale by the bare
+        # fraction (laki na nusu = 100,000 x 0.5 = 50,000). A multiplier before the fraction ("laki mbili na nusu" = 250,000) is unaffected (repo fix 2026-12-20, founder).
+        if len(tokens) >= 3 and all(t == "na" or t in FRACTION for t in tokens[1:]) and any(t in FRACTION for t in tokens[1:]):
+            return Decimal(BIG_SCALE[tokens[0]]) * (Decimal(1) + rest)
         return Decimal(BIG_SCALE[tokens[0]]) * (rest if rest else Decimal(1))
     return _value_small(tokens)
 

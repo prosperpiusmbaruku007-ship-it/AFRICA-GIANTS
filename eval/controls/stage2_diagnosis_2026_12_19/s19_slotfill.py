@@ -90,6 +90,8 @@ def main():
                 ids[suite][kind + "_" + state].append(rid)
         if out:
             c["outcome_" + out] += 1
+            if state:
+                c["joint_" + state + "__" + out] += 1           # ADDED after the first run (2026-12-20): what the engine did in each slot state; the definitions and units are unchanged
     # valid split: predicted vs gold frame
     Pred = P.jl(RUN + "/eval_out_gpu0/valid_predictions_vllm_awq.json")["predictions"] if hasattr(P, "jl") else None
     V = {}

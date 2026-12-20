@@ -1,0 +1,126 @@
+{
+ "_what": "slot-fill measurement, counts and ids only (definitions: module docstring)",
+ "counts": {
+  "valid_split": {
+   "amount": {
+    "units": 243,
+    "gold_confirmed": 225,
+    "slot_FILLED_SAME": 225
+   },
+   "headcount": {
+    "units": 27,
+    "gold_confirmed": 3,
+    "slot_FILLED_SAME": 3
+   }
+  },
+  "holdout_v1": {
+   "amount": {
+    "units": 9,
+    "slot_EMPTY": 4,
+    "outcome_STATED_VALUE_USED": 6,
+    "joint_EMPTY__STATED_VALUE_USED": 1,
+    "slot_FILLED_SAME": 5,
+    "joint_FILLED_SAME__STATED_VALUE_USED": 5,
+    "outcome_NOT_ENGINE": 2,
+    "joint_EMPTY__NOT_ENGINE": 2,
+    "outcome_ENGINE_OTHER": 1,
+    "joint_EMPTY__ENGINE_OTHER": 1
+   },
+   "headcount": {
+    "units": 3,
+    "slot_EMPTY": 1,
+    "outcome_STATED_VALUE_USED": 1,
+    "joint_EMPTY__STATED_VALUE_USED": 1,
+    "slot_FILLED_SAME": 2,
+    "outcome_ENGINE_OTHER": 1,
+    "joint_FILLED_SAME__ENGINE_OTHER": 1,
+    "outcome_ASKED": 1,
+    "joint_FILLED_SAME__ASKED": 1
+   }
+  },
+  "holdout_v2": {
+   "amount": {
+    "units": 6,
+    "slot_EMPTY": 3,
+    "outcome_NOT_ENGINE": 2,
+    "joint_EMPTY__NOT_ENGINE": 2,
+    "outcome_ASKED": 2,
+    "joint_EMPTY__ASKED": 1,
+    "slot_FILLED_SAME": 3,
+    "joint_FILLED_SAME__ASKED": 1,
+    "outcome_STATED_VALUE_USED": 2,
+    "joint_FILLED_SAME__STATED_VALUE_USED": 2
+   },
+   "headcount": {
+    "units": 2,
+    "slot_FILLED_SAME": 1,
+    "outcome_STATED_VALUE_USED": 1,
+    "joint_FILLED_SAME__STATED_VALUE_USED": 1,
+    "slot_EMPTY": 1,
+    "outcome_ENGINE_OTHER": 1,
+    "joint_EMPTY__ENGINE_OTHER": 1
+   }
+  },
+  "conversation_v1": {
+   "headcount": {
+    "units": 102,
+    "outcome_STATED_VALUE_USED": 85,
+    "outcome_ENGINE_OTHER": 10,
+    "outcome_ASKED": 5,
+    "outcome_NOT_ENGINE": 2
+   },
+   "amount": {
+    "units": 118,
+    "outcome_NOT_ENGINE": 6,
+    "outcome_STATED_VALUE_USED": 91,
+    "outcome_ENGINE_OTHER": 5,
+    "outcome_ASKED": 16
+   }
+  },
+  "conversation_v2_extra": {
+   "headcount": {
+    "units": 2,
+    "outcome_STATED_VALUE_USED": 2
+   }
+  },
+  "gate400": {
+   "amount": {
+    "units": 124,
+    "outcome_NOT_ENGINE": 29,
+    "outcome_STATED_VALUE_USED": 66,
+    "outcome_ENGINE_OTHER": 20,
+    "outcome_ASKED": 9
+   },
+   "headcount": {
+    "units": 46,
+    "outcome_STATED_VALUE_USED": 17,
+    "outcome_ENGINE_OTHER": 18,
+    "outcome_NOT_ENGINE": 9,
+    "outcome_ASKED": 2
+   }
+  }
+ },
+ "ids": {
+  "holdout_v1": {
+   "amount_EMPTY": [
+    "H01/0",
+    "H13/0",
+    "H25/0",
+    "C01/1"
+   ],
+   "headcount_EMPTY": [
+    "H01/0"
+   ]
+  },
+  "holdout_v2": {
+   "amount_EMPTY": [
+    "H2_A10/0",
+    "H2_A12/0",
+    "H2_F04/0"
+   ],
+   "headcount_EMPTY": [
+    "H2_D01/0"
+   ]
+  }
+ }
+}
