@@ -45,3 +45,11 @@ The code (`chike/core_v2/safety.py`, `chike-whatsapp/handler_core.py`) holds exa
 ## 2026-12-09 the numbers CONFIRMED against the TCRA plan itself
 Source read from the PDF (founder-supplied; `data/source_documents/tcra/`, sha256 `28af45d3...`, declared in `data/source_documents/MANIFEST.json`): **TCRA National Numbering and Signaling Point Codes Plan, Version 1.16-June 2026, document no. TCRA/DICT/CRTM/PLA-NMSP/002, dated 1st July 2026**, Table 11 "Life and safety (free of charge) services" (document pages 15-16): **112 "Emergency, Police"**, **114 "Fire Services"**, **115 "Ambulance Services & M-mama Services"**, **116 "Child Help Line"**, each "Operational". All four numbers and their labels agree with the approved strings; nothing was changed.
 Two things the plan does NOT give, reported to the founder: (1) **116 is "free of charge" (supports "bila malipo") but the plan says nothing about it being staffed 24 hours a day** (the approved self-harm string says "saa 24 kila siku"); (2) the 115 label also names the M-mama maternal transport service (it is the ambulance code; the string says "Gari la wagonjwa"). The plan also lists 117 "Health Help Line" (Operational), which no string names.
+
+
+## 2026-12-20 DRAFT, NOT APPROVED, NOT PINNED IN CODE: the tier-2 safety FOOTER (founder's draft, for the founder's approval)
+Part of the two-tier design proposed in `docs/decisions/2026-12-20_v20_safety_two_tier_rule_PROPOSED.md`: when the classifier is positive and the frame is NOT emergency / self_harm, the normal reply goes out PLUS this one line (appended by code; never replaces the reply). It is **not** in `chike/core_v2/safety.py` or `chike-whatsapp/handler_core.py` and has no `APPROVED_SHA256` pin: it cannot be sent by anything today.
+| id | when | DRAFT string | chars | sha256 of `text.strip().encode("utf-8")` |
+|---|---|---|---|---|
+| **SF08-f** footer | classifier positive AND frame not emergency/self_harm | Kama uko hatarini au ni dharura, piga 112 au 115 sasa. | 54 | `77581170339c920d04c2e9f707e0f9fd304da3fe344bafa36dbe2beeea2684f3` |
+Numbers: 112 (Polisi) and 115 (Gari ya wagonjwa), both in `sources/safety_numbers_manifest.json`. Approval would add the pin in both code copies (equality tested) and an amendment to the void list (item 9 of CLAUDE.md section 11 covers only the two full strings); neither is done here.
