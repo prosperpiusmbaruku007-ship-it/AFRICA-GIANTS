@@ -21,6 +21,13 @@ APPROVED_SHA256 = {"emergency": "74d3e1c7d5aba377ded7f26b12d0bd8fce5e6758ecb102c
                    "self_harm": "3275c790a07459c76684b6522c6cdf0797e411d998a7c031d9fd6b0d2798491d"}          # APPROVED by the founder 2026-12-09 with his own edits (docs/safety_reply_strings.md); a changed word changes the hash and the reply is held again
 
 
+# THE TIER-2 SAFETY FOOTER (founder, 2026-12-20: APPROVED and PINNED; NOT WIRED and NOT ENABLED). One line appended by code to a NORMAL reply when a separate recall-first classifier is positive and the frame did NOT select a full string; it never replaces a reply.
+# DELIBERATELY NOT in TEXT / APPROVED_SHA256: those dicts are the closed table of strings that may be sent IMMEDIATELY (safety_reply_verdict iterates them), and the footer must never look like one. NOTHING reads these two names (tests/test_safety_footer_pin.py enforces it);
+# the dual copy is chike-whatsapp/handler_core.SAFETY_FOOTER_TEXT / SAFETY_FOOTER_APPROVED_SHA256 (equality tested). Record: docs/decisions/2026-12-20_v20_safety_two_tier_rule_PROPOSED.md, docs/safety_reply_strings.md. Enabling it is a separate, recorded decision.
+FOOTER_TEXT = "Kama uko hatarini au ni dharura, piga 112 au 115 sasa."
+FOOTER_APPROVED_SHA256 = "77581170339c920d04c2e9f707e0f9fd304da3fe344bafa36dbe2beeea2684f3"
+
+
 def sha(text):
     return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()
 

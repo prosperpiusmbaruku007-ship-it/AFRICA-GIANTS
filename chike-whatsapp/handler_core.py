@@ -806,6 +806,10 @@ SAFETY_TEXTS = {
 SAFETY_APPROVED_SHA256 = {"emergency": "74d3e1c7d5aba377ded7f26b12d0bd8fce5e6758ecb102c65d8b9b87b58ba097",
                           "self_harm": "3275c790a07459c76684b6522c6cdf0797e411d998a7c031d9fd6b0d2798491d"}      # founder-approved 2026-12-09 (dual copy of chike/core_v2/safety.py)
 SAFETY_ROUTES = {"emergency": "v2:safety:emergency", "self_harm": "v2:safety:self_harm"}
+# THE TIER-2 SAFETY FOOTER (founder, 2026-12-20: APPROVED and PINNED; NOT WIRED and NOT ENABLED). Dual copy of chike/core_v2/safety.FOOTER_TEXT / FOOTER_APPROVED_SHA256 (equality tested). DELIBERATELY NOT in SAFETY_TEXTS / SAFETY_APPROVED_SHA256 / SAFETY_ROUTES:
+# safety_reply_verdict iterates those and the footer must never be taken for a string that may be sent immediately. NOTHING reads these two names (tests/test_safety_footer_pin.py enforces it). Enabling it is a separate, recorded decision.
+SAFETY_FOOTER_TEXT = "Kama uko hatarini au ni dharura, piga 112 au 115 sasa."
+SAFETY_FOOTER_APPROVED_SHA256 = "77581170339c920d04c2e9f707e0f9fd304da3fe344bafa36dbe2beeea2684f3"
 
 
 def safety_reply_verdict(reply, path, model_calls, guards, enabled=True, texts=None, pins=None):

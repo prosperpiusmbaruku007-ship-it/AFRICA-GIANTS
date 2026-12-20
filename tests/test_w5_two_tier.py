@@ -22,16 +22,16 @@ def test_the_footer_is_pinned_short_and_names_only_verified_numbers():
     verified = {str(x["number"]) for x in m["numbers"]}
     assert nums == {"112", "115"} and nums <= verified
     s = open(os.path.join(REPO, "docs", "safety_reply_strings.md"), encoding="utf-8").read()
-    assert T.FOOTER_SHA256 in s and "DRAFT" in s[s.index(T.FOOTER_SHA256) - 1500:s.index(T.FOOTER_SHA256) + 200], "recorded beside the approved strings, marked as a draft"
+    assert T.FOOTER_SHA256 in s and "APPROVED" in s[s.index(T.FOOTER_SHA256) - 1800:s.index(T.FOOTER_SHA256) + 200], "recorded beside the approved strings, marked as APPROVED (founder, 2026-12-20)"
 
 
-def test_the_footer_is_not_pinned_in_code_and_nothing_is_wired():
+def test_the_two_tier_harness_is_not_imported_by_any_shipped_code():
+    """The footer's pin and its not-wired guarantees are tested in tests/test_safety_footer_pin.py; this one only keeps the MEASUREMENT harness out of the shipped packages."""
     for root in ("chike", "chike-whatsapp", "chike-inference", "chike-core"):
         for dp, _d, fs in os.walk(os.path.join(REPO, root)):
             for f in fs:
                 if f.endswith(".py"):
-                    src = open(os.path.join(dp, f), encoding="utf-8").read()
-                    assert T.FOOTER_SHA256 not in src and "w5_two_tier" not in src and T.FOOTER not in src, os.path.join(dp, f)      # the exact footer sentence; the bare opening "Kama uko hatarini" also opens the APPROVED self-harm string SF08-b
+                    assert "w5_two_tier" not in open(os.path.join(dp, f), encoding="utf-8").read(), os.path.join(dp, f)
 
 
 def test_the_proposal_note_carries_the_preregistered_limbs_before_the_result():
