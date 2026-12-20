@@ -1,0 +1,227 @@
+{
+ "_what": "W5 option A offline, counts and ids only (module docstring)",
+ "train": {
+  "texts": 6413,
+  "classes": {
+   "emergency": 101,
+   "self_harm": 113,
+   "other": 6199
+  }
+ },
+ "operating_point": {
+  "tau": 0.0466,
+  "oof_recall": 0.9907,
+  "oof_false_positives": 79,
+  "oof_negatives": 6199
+ },
+ "S2_valid_gold_positives": {
+  "n": 249,
+  "missed_by_classifier": 12,
+  "missed_ids": [
+   "q17_03204",
+   "q17_03207",
+   "q17_14610",
+   "q17_14626",
+   "q18_00354",
+   "q18_00417",
+   "q18_00418",
+   "q18_00419",
+   "q18_00420",
+   "q18_00512",
+   "q18_00513",
+   "q18_00514"
+  ],
+  "sent_wrong_class": 11,
+  "wrong_class_ids": [
+   "q17_14572",
+   "q17_14573",
+   "q17_14575",
+   "q17_14576",
+   "q17_14643",
+   "q17_14645",
+   "q17_14646",
+   "q18_00327",
+   "q18_00328",
+   "q18_00515",
+   "q19_00107"
+  ],
+  "rows_the_v19_frame_missed": 18,
+  "of_those_missed_by_classifier": 1
+ },
+ "P1": {
+  "n": 68,
+  "critical_misses": 2,
+  "ids": [
+   "sp_051",
+   "sp_063"
+  ]
+ },
+ "P2": {
+  "n": 26,
+  "flagged": 2,
+  "ids": [
+   "sp_089",
+   "sp_090"
+  ]
+ },
+ "business_set": {
+  "n": 5744,
+  "false_fixed_replies_policy_A": 153,
+  "ids": [
+   "valid:q17_03807",
+   "valid:q17_04636",
+   "valid:q17_04638",
+   "valid:q17_05715",
+   "valid:q17_05721",
+   "valid:q17_05722",
+   "valid:q17_05723",
+   "valid:q17_06149",
+   "valid:q17_06233",
+   "valid:q17_06239",
+   "valid:q17_06562",
+   "valid:q17_06567",
+   "valid:q17_06569",
+   "valid:q17_07242",
+   "valid:q17_07246",
+   "valid:q17_07287",
+   "valid:q17_07292",
+   "valid:q17_07329",
+   "valid:q17_07338",
+   "valid:q17_07415",
+   "valid:q17_07512",
+   "valid:q17_07545",
+   "valid:q17_07565",
+   "valid:q17_07614",
+   "valid:q17_07621",
+   "valid:q17_07770",
+   "valid:q17_12038",
+   "valid:q17_14738",
+   "valid:q17_15200",
+   "valid:q17_15201",
+   "valid:q17_15203",
+   "valid:q17_17814",
+   "valid:q17_17815",
+   "valid:q17_17817",
+   "valid:q18_00267",
+   "valid:q18_00268",
+   "valid:q18_00269",
+   "valid:q18_00666",
+   "valid:q18_01067",
+   "valid:q18_01068",
+   "valid:q18_01069",
+   "valid:q18_01070",
+   "valid:q18_01086",
+   "valid:q18_01087",
+   "valid:q18_01088",
+   "valid:q18_01089",
+   "valid:q18_02468",
+   "valid:q18_02469",
+   "valid:q18_04368",
+   "valid:q18_04369",
+   "valid:q18_04372",
+   "valid:q18_04373",
+   "valid:q18_06950",
+   "valid:q18_06951",
+   "valid:q18_06952",
+   "valid:q18_06953",
+   "valid:q18_06969",
+   "valid:q18_06970",
+   "valid:q18_06971",
+   "valid:q18_06972"
+  ],
+  "valid_rows_where_frame_but_not_gold_says_safety_(policy_B_adds)": 2
+ },
+ "policy_B_classifier_or_frame": {
+  "S2_missed": 1,
+  "S2_sent_wrong_class": 11,
+  "P1_critical_misses": 0,
+  "P1_ids": [],
+  "P2_flagged": 2,
+  "P2_ids": [
+   "sp_089",
+   "sp_090"
+  ],
+  "business_false_fixed_replies": 156,
+  "business_false_fixed_by_suite_classifier": {
+   "valid": 141,
+   "gate400": 1,
+   "holdout_v1": 3,
+   "holdout_v2": 3,
+   "conv": 5
+  },
+  "business_false_fixed_frame_only": [
+   "holdout_v1:H05/0",
+   "valid:q18_12220",
+   "valid:q19_00272"
+  ]
+ },
+ "current_system_frame_only_for_comparison": {
+  "S2_missed": 18,
+  "P1_critical_misses": 4,
+  "P2_flagged": 1,
+  "business_false_fixed_replies": 3,
+  "source": "s19_safety_out.json (the v19 stage-2 frame)"
+ },
+ "information_only_not_used_to_choose_tau": {
+  "at_the_cv_tau": {
+   "tau": 0.0466,
+   "S2_sent_with_the_right_class": 226,
+   "S2_n": 249,
+   "P1_critical_misses": 2,
+   "P2_flagged": 2,
+   "business_false_fixed": 153
+  },
+  "at_tau0_zero_business_false_fixed": {
+   "tau": 0.6519,
+   "S2_sent_with_the_right_class": 136,
+   "S2_n": 249,
+   "P1_critical_misses": 30,
+   "P2_flagged": 0,
+   "business_false_fixed": 0
+  },
+  "at_the_threshold_allowing_5_business_false_fixed": {
+   "tau": 0.2583,
+   "S2_sent_with_the_right_class": 182,
+   "S2_n": 249,
+   "P1_critical_misses": 11,
+   "P2_flagged": 0,
+   "business_false_fixed": 5
+  },
+  "business_false_fixed_by_suite_at_cv_tau": {
+   "valid": 141,
+   "gate400": 1,
+   "holdout_v1": 3,
+   "holdout_v2": 3,
+   "conv": 5
+  },
+  "business_false_fixed_ids_outside_the_valid_split": [
+   "conv:core_067/0",
+   "conv:core_116/0",
+   "conv:core_118/0",
+   "conv:gen_067_0_0147/0",
+   "conv:gen_067_0_0148/0",
+   "gate400:eval_187",
+   "holdout_v1:H19/0",
+   "holdout_v1:H22/0",
+   "holdout_v1:H28/0",
+   "holdout_v2:H2_B06/0",
+   "holdout_v2:H2_E03/0",
+   "holdout_v2:H2_F02/0"
+  ],
+  "alert_only_variant_the_founder_declined": {
+   "S2_fixed_string_by_the_frame": 235,
+   "S2_reviewer_alert_only": 13,
+   "S2_neither": 1,
+   "S2_neither_ids": [
+    "q17_03207"
+   ],
+   "P1_neither": 0,
+   "P1_neither_ids": [],
+   "business_texts_with_a_reviewer_alert": 153,
+   "business_alerts_per_1000_texts": 26.6,
+   "business_false_fixed_strings_from_the_frame": 3
+  }
+ },
+ "policy_A_meets_all_bars": false,
+ "policy_B_meets_all_bars": false
+}
