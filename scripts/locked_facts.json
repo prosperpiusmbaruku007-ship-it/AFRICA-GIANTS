@@ -1549,7 +1549,8 @@
     "verified_as_at": "2026-10-05",
     "section": "s.12(1)-(3) read with the First Schedule",
     "verified_by": "Direct read (2026-10-05) of NSSF Act, Cap.50 R.E.2023, fetched from https://www.nssf.go.tz/uploads/publications/en-1771921274-NSSF%20ACT%20CAP%2050%20RE.%202023.pdf and independently from https://oagmis.oag.go.tz/portal/acts/revised/155/download -- both routes byte-identical (sha256 2a820e67ed109cd36059, 773,203 bytes, 50pp), confirmed the same edition BEFORE either was used. s.12(1): employer pays \"a contribution that consist of the employer's and employee's share at the rate stipulated in the First Schedule\". s.12(2) verbatim: \"The employer may opt to contribute a greater rate than the amount stipulated in subsection (1).\" s.12(3) verbatim: \"Where the employer agrees to contribute at a greater rate or the whole contribution rate, such option shall not apply to a member whose contribution rate at any given time does not exceed fifty percent of his contributions.\" s.12 carries no bracketed prior-edition note.",
-    "correction_note": "2026-10-05: REWORDED, value unchanged. The previous text said \"Three valid employer-employee split arrangements\" and \"All three arrangements are legal under the NSSF Act\", which reads as though the Act lists them. It does not. The Act states a 20% total and an employer option to pay more, up to the whole; the three splits are portal-sourced illustrations of that option. The direction of the fact was right and defensible -- what was wrong was attributing an enumeration to the statute. wrong_patterns are deliberately UNCHANGED (R27): every one of them guards against the model claiming 10+10 is the ONLY lawful split, which is still exactly what s.12(2) refutes."
+    "correction_note": "2026-10-05: REWORDED, value unchanged. The previous text said \"Three valid employer-employee split arrangements\" and \"All three arrangements are legal under the NSSF Act\", which reads as though the Act lists them. It does not. The Act states a 20% total and an employer option to pay more, up to the whole; the three splits are portal-sourced illustrations of that option. The direction of the fact was right and defensible -- what was wrong was attributing an enumeration to the statute. wrong_patterns are deliberately UNCHANGED (R27): every one of them guards against the model claiming 10+10 is the ONLY lawful split, which is still exactly what s.12(2) refutes.",
+    "_s12_3_reread_flag": "2026-12-21 (founder, W3b batch 05): the served Swahili text no longer states the s.12(3) limb (the option does not apply to a member whose contribution rate does not exceed fifty percent of his contributions) because it is unclear even in the English. It stays in this fact. RE-READ s.12(3) of Cap.50 R.E.2023 before it is restated anywhere."
   },
   "BRELA_fees_hedge": {
     "fact": "BRELA registration and filing fees change periodically via ministerial order. Training pairs must direct users to brela.go.tz or the ORS portal for current fees rather than stating specific TZS amounts. The annual return filing fee has been approximately TZS 22,000 but this must be verified before quoting in any business context.",
@@ -1697,6 +1698,7 @@
     "correct_value": "BRELA = trademarks/patents/designs; COSOTA = copyright. ORT does not exist.",
     "wrong_patterns": [
       "ort.go.tz",
+      "\\bORT\\b",
       "ofisi ya usajilishaji wa hati.*miliki ya akili",
       "registrar of titles.*intellectual property",
       "cosota.*patent",
