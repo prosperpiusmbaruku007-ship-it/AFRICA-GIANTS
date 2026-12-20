@@ -2820,8 +2820,8 @@
    "by": "founder",
    "date": "2026-12-21",
    "number": 3,
-   "text_sha256": "8f63eebf08711efa819db7317ec7b901fcb46b9c61a29382962ce3331f97290e",
-   "source": "v20 W3b batch 05 #3, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_05_approved_rewrites.json"
+   "text_sha256": "6d4b4d7f687be3661c3ebbd77b6bd983a6354a7f66ab50c76e106a4b285cc2c1",
+   "source": "v20 W3b batch 05 #3, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_05_approved_rewrites.json | TYPOGRAPHIC EDIT 2026-12-21 (to be reported to the founder): the parentheses around \"Kifungu 124\" were removed (\"Sheria ya Fedha 2025 Kifungu 124\"), because the repo's R44 sweep (tests/test_no_section_numbers_in_answer_text.py) accepts the Finance Act section only in the form \"Sheria ya Fedha 2025 Kifungu N\"; words and figures are unchanged."
   },
   "NSSF_split_triggers": {
    "by": "founder",
@@ -2941,6 +2941,339 @@
    "number": 20,
    "text_sha256": "abf803076ba4f1595f62cc0a1b7c169267789cb6725300235cefc767f557fcab",
    "source": "v20 W3b batch 05 #20, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_05_approved_rewrites.json"
+  }
+ },
+ "19": {
+  "minimum_shareholders": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 1,
+   "text_sha256": "1ea35cf86af9b86f2159bd27e73c6e41fbfe205cc8db13fe372f477c5d457350",
+   "source": "v20 W3b batch 06 #1, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "registration_certificate_processing_time": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 2,
+   "text_sha256": "9e39ff9d159e7e421c18ce95724339acc0fccaa6df9adb1550fa9725998ab8ae",
+   "source": "v20 W3b batch 06 #2, founder approval 2026-12-21 (with edit/C19); text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "annual_return_form_number": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 3,
+   "text_sha256": "724b8bcb23139cb4e7605f847ca913e229cc1120c39559c2f03163e9c9dcaef5",
+   "source": "v20 W3b batch 06 #3, founder approval 2026-12-21 (with edit/C19); text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "business_name_maintenance_fee": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 4,
+   "text_sha256": "82548b2927df8b22b49a1e6e8498315fa6a7d4dbb424227c0d49f85cb7c59829",
+   "source": "v20 W3b batch 06 #4, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "name_similarity_threshold": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 5,
+   "text_sha256": "130530cbd6413e18096da3686c0d370bd78283c238fec08c68acf0e7456f55b1",
+   "source": "v20 W3b batch 06 #5, founder approval 2026-12-21 (with edit/C19); text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "application_fee_patent": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 6,
+   "text_sha256": "f04cf5c263acc80a139cf1c557ff858b23a085043554255d869b894946fc82fa",
+   "source": "v20 W3b batch 06 #6, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "patent_term": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 7,
+   "text_sha256": "932b24f37a7aeed69eccd4d65d7bc7c93cb459d6d8d251b1bdd6700cc4f250ab",
+   "source": "v20 W3b batch 06 #7, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "company_director_minimum_age": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 8,
+   "text_sha256": "afd9d96b338dc084a254a2e16914958e091e321d115ddbaf871b6554ab8863b6",
+   "source": "v20 W3b batch 06 #8, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "vat_deferment_limit_date": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 9,
+   "text_sha256": "98a35b8d3f2a4ea836ee1b93575577c83b9a222d82daf595a3f5ef9aaab8c423",
+   "source": "v20 W3b batch 06 #9, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "vat_deferment_threshold_percentage": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 10,
+   "text_sha256": "76003f1d39a3523e9b0e4debc641b451903afced855d13b5a9012aa84c0d80d2",
+   "source": "v20 W3b batch 06 #10, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "vat_deferment_minimum_value": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 11,
+   "text_sha256": "bf9e8ca47b272091e192ba2e0669e5d5f57d5b9a40ebc6426142fd1a91b976e6",
+   "source": "v20 W3b batch 06 #11, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "vat_deferment_form_number": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 12,
+   "text_sha256": "ce4ac92b3fc969dafc3b9337a7fbfa672a651be76fdb19481ee52f1f65aa17fe",
+   "source": "v20 W3b batch 06 #12, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "gn487a_full_legal_name": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 13,
+   "text_sha256": "8f20dd59556f2a4759e11d980e10232041a9d609f2db2043b2914ed16a9ebc8f",
+   "source": "v20 W3b batch 06 #13, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "gn487a_vs_gn605a_disambiguation": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 14,
+   "text_sha256": "54820e3763c43b696b9546ed1b511fd8cf77c8d6cf58e35f35f3aab511a5823c",
+   "source": "v20 W3b batch 06 #14, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "gn487a_legal_authority": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 15,
+   "text_sha256": "e53dd6cdc985f61fd2416122b9ae0c6177bea0822a32271e22e90349a472c7aa",
+   "source": "v20 W3b batch 06 #15, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_1": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 17,
+   "text_sha256": "53c7a0b99bbd91e2c71299f212c86c3b8fb4593b49bf8718ceb74da7e8ddfdb9",
+   "source": "v20 W3b batch 06 #17, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_2": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 18,
+   "text_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
+   "source": "v20 W3b batch 06 #18, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_06_approved_rewrites.json"
+  }
+ },
+ "20": {
+  "gn487a_prohibited_activity_4": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 1,
+   "text_sha256": "99bae5246d2bffb38940595d864742c81a372165700666c4b1576efb26f6bd1a",
+   "source": "v20 W3b batch 07 #1, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_5": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 2,
+   "text_sha256": "5b3a77b52dd9bd013b01777a084da6259c126af0a18954642999ef9498bcf4e8",
+   "source": "v20 W3b batch 07 #2, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_6": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 3,
+   "text_sha256": "3177b07aa7a1b9d86a691a71209eb49704040fa03d5e58e34524991330202cfc",
+   "source": "v20 W3b batch 07 #3, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_7": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 4,
+   "text_sha256": "25efc5b2cf2239ab9ad0c9b954db291cc8b24e4cc32d6e145d1323651fe73b82",
+   "source": "v20 W3b batch 07 #4, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_8": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 5,
+   "text_sha256": "fb2b4581c7132b12a8f94bb4f1a03fd77fbe4f4f109c353646f3f5247de0cea8",
+   "source": "v20 W3b batch 07 #5, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_9": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 6,
+   "text_sha256": "1c03c84caa8d8b23575835ad706e7de49e3b26c028903e26bc8af534f3404ee6",
+   "source": "v20 W3b batch 07 #6, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_10": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 7,
+   "text_sha256": "618a93f80aaf3cde1f50c1e7f48f4ca326b0c8cf0cf4aafbab5226225328c297",
+   "source": "v20 W3b batch 07 #7, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_11": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 8,
+   "text_sha256": "be89cf255c1fb6d6abb7061fc30f1e0e150d74ddf5532aa447d6ddc1b7f12eea",
+   "source": "v20 W3b batch 07 #8, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_12": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 9,
+   "text_sha256": "e2ae9f501a15948d2a9a303df5d816f5ef79bc61cf726b17c484094ee11cb0a5",
+   "source": "v20 W3b batch 07 #9, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_13": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 10,
+   "text_sha256": "8f34cd08428486330313897cf5c8f9e51fdd86623474389584b13248a3597fcb",
+   "source": "v20 W3b batch 07 #10, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_14": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 11,
+   "text_sha256": "2eefe800019aceaf77dac8a3418daeefebf3f9898ced1eaca143198bb9ac95b0",
+   "source": "v20 W3b batch 07 #11, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_prohibited_activity_15": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 12,
+   "text_sha256": "a8341f0f8dd40e5e89840be93df6cbb042b4d34335017a554f9ae2a36ab12c42",
+   "source": "v20 W3b batch 07 #12, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_total_prohibited_activities": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 13,
+   "text_sha256": "9cc10899eefb1ede31197a4d59410104e1f4211940a75d5f98abc95714c4b902",
+   "source": "v20 W3b batch 07 #13, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "unpaid_contribution_penalty_frequency": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 14,
+   "text_sha256": "1aab6eafe0f8b7db37d923f0f70a834d430e65670c62567e1cdac6204dd62b3e",
+   "source": "v20 W3b batch 07 #14, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "minimum_monthly_contributions_for_retirement_pension": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 15,
+   "text_sha256": "84dbd956746dca0ba89d483908c6ab77577abe52065775dba20e6ad7c72e9622",
+   "source": "v20 W3b batch 07 #15, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "duration_of_maternity_cash_benefit": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 16,
+   "text_sha256": "4e0a151dadd07919c7ac455332b75902e34e2163d75e9c6334c6b47a9417709d",
+   "source": "v20 W3b batch 07 #16, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "employer_notification_deadline_before_retirement": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 17,
+   "text_sha256": "9f268c03d1c48c231eb21a8a17316142a603d16be32aa9c9b151b98e5bc32667",
+   "source": "v20 W3b batch 07 #17, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "fund_payment_deadline_after_retirement_notification": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 18,
+   "text_sha256": "feb2ff8beb877a12df212482e852eb5b1540f9184eb12b720c9252846211495d",
+   "source": "v20 W3b batch 07 #18, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "pensionable_age": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 19,
+   "text_sha256": "0ed750ce6113af976772b9748705293e7fca52eea56223ef84aa10d7e0dcfc20",
+   "source": "v20 W3b batch 07 #19, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "penalty_imprisonment_non_citizen": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 20,
+   "text_sha256": "8d0ef6b69a5280d17efe7d73f733905c9122fb351130ce386dcf0d06cabf1e28",
+   "source": "v20 W3b batch 07 #20, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "penalty_fine_tanzanian_citizen": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 21,
+   "text_sha256": "234baf7316a1935508e7702fe9aee08dd2fc71bad99405956e2e66b3db406eeb",
+   "source": "v20 W3b batch 07 #21, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "penalty_imprisonment_tanzanian_citizen": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 22,
+   "text_sha256": "f031b5df54f2c9fc677f3ac57a942f6c814a6f0a3be3295326947c6de2f85b42",
+   "source": "v20 W3b batch 07 #22, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "gn487a_shareholder_vs_operator_distinction": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 23,
+   "text_sha256": "68de7a2a4061faf25d49c840b827bde699e0356a2f6dd22a6b53a71c8bf5bfae",
+   "source": "v20 W3b batch 07 #23, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "presumptive_tax_bands": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 24,
+   "text_sha256": "2a2b2674eb9e3905652800e544d4cd4ac79134fd3df070de6df338c4b19f87db",
+   "source": "v20 W3b batch 07 #24, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "presumptive_tax_ceiling": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 25,
+   "text_sha256": "31c5e58591f9e470f2c7b796ce58ab20cedcaa7a7b940f571ff2ecab1e004fde",
+   "source": "v20 W3b batch 07 #25, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "presumptive_excluded_services": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 26,
+   "text_sha256": "35f8f5274d6c34836343239d918dc5d373e00924df2b0b45aad10e3435d40c0e",
+   "source": "v20 W3b batch 07 #26, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "council_service_levy_is_a_cap_not_a_rate": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 27,
+   "text_sha256": "b828edf5416d7f9622f4fe014d04d6860a4f348d6f95164d91e7cb2af06952f3",
+   "source": "v20 W3b batch 07 #27, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "market_dues_no_national_amount": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 29,
+   "text_sha256": "bc8297f8f38369ff578d7745efa11cadb7366e8bde9a6e3fc5274b78708ebfbc",
+   "source": "v20 W3b batch 07 #29, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "market_dues_exemptions": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 30,
+   "text_sha256": "022da66a94b08e1ef440830b8df0e5bc1803f30e3ea9367c7ae014e78f1f643a",
+   "source": "v20 W3b batch 07 #30, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
+  },
+  "business_licence_fee_national_schedule_local_collection": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 31,
+   "text_sha256": "d515cfae70b8846308c918f82993e1ade2e5fd1998fac7d5ed5389b852caf574",
+   "source": "v20 W3b batch 07 #31, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
   }
  }
 }

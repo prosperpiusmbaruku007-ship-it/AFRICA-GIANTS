@@ -14,7 +14,7 @@
    "num": 2
   },
   "VAT_withholding_base_disputed": {
-   "statement": "VAT ya zuio inakokotolewa kwa msingi gani? Msingi ni thamani ya mauzo (ankara bila VAT). Sheria ya Fedha 2025 (Kifungu 124) inagawanya kiwango cha kawaida cha asilimia 18: wakala wa kuzuia anazuia asilimia 3 (bidhaa) au asilimia 6 (huduma) ya mauzo, na muuzaji anapokea asilimia 15 au asilimia 12 mtawalia (3 + 15 = 6 + 12 = 18).",
+   "statement": "VAT ya zuio inakokotolewa kwa msingi gani? Msingi ni thamani ya mauzo (ankara bila VAT). Sheria ya Fedha 2025 Kifungu 124 inagawanya kiwango cha kawaida cha asilimia 18: wakala wa kuzuia anazuia asilimia 3 (bidhaa) au asilimia 6 (huduma) ya mauzo, na muuzaji anapokea asilimia 15 au asilimia 12 mtawalia (3 + 15 = 6 + 12 = 18).",
    "row": 77,
    "old": "VAT withholding base disputed: RESOLVED (2026-07-25) by primary legislation: the base is the CONSIDERATION (invoice value exclusive of VAT), not the VAT amount. Finance Act 2025 s.124 (VAT Act s.5(5)) splits the 18% standard rate — the withholding agent withholds 3% (goods) / 6% (services) of the supply and the supplier receives 15% / 12% respectively (3+15 = 6+12 = 18). The earlier 'dispute' arose from practitioner summaries loosely phrasing the split as '3% of the VAT'; the VAT-amount reading is inconsistent with the statute's express 12% supplier share for services. Training pairs SHOULD now use the consideration formula. See vat_withholding_formula_correct.",
    "num": 3

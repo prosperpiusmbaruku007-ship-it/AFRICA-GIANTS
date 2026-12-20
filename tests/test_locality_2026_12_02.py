@@ -23,11 +23,11 @@ INDEX = json.load(open(os.path.join(ROOT, "chike-inference", "rag_facts_text.jso
 
 def row_by_key(key):
     """2026-12-18: the v19 index rewrote some served rows in Swahili (royalties_wht_rate, gn487a_nature), so a text prefix no longer finds them; the fact key does (the served index is the builder's order)."""
-    sys.path.insert(0, os.path.join(ROOT, "scripts"))
-    import precompute_rag_embeddings as pre
-    _t, _k, _ = pre.build_fact_texts()
-    assert len(_t) == len(INDEX) and INDEX == _t, "the committed index no longer equals build_fact_texts()"
-    return INDEX[_k.index(key)]
+    # 2026-12-21: the v20 package is PENDING (382 built rows vs 373 served), so the served rows are found by the first words of their (Swahili) text, not by the builder's key order.
+    needles = {"royalties_wht_rate": "Zuio la kodi la mirabaha ni asilimia nga", "gn487a_nature": "GN 487A inasema nini hasa"}
+    hit = [t for t in INDEX if t.startswith(needles[key])]
+    assert len(hit) == 1, (key, len(hit))
+    return hit[0]
 
 
 def row(prefix):

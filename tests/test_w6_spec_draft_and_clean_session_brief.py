@@ -26,17 +26,23 @@ def test_the_brief_has_the_start_gate_and_no_burned_row_id():
 
 
 def test_the_brief_lists_are_the_real_served_keys_with_the_founders_counts():
+    # 2026-12-21 (v20 package, R48): the brief describes the SERVED index the clean session was given (373 rows). The BUILT index now rewrites the English rows (the whole point of W3b), so the lists are checked against the SERVED texts, by key slug; the 12 keys removed by the package still count as served keys.
     from scripts.precompute_rag_embeddings import build_fact_texts
     import w1c_fact_language as W
-    texts, keys, _ = build_fact_texts()
-    served = set(keys)
+    from scripts.check_facts_index_sync import _key_slug
+    _bt, _bk, _ = build_fact_texts()
+    served_texts = json.load(open(os.path.join(REPO, "kaggle", "rag_facts_text.json"), encoding="utf-8"))
+    served = set(_bk) | set(json.load(open(os.path.join(REPO, "scripts", "v20_index_rows.json"), encoding="utf-8"))["removed"])
+    by_slug = {t.split(":")[0].strip().lower(): t for t in served_texts}
+    _built = dict(zip(_bk, _bt))
     b = open(BRIEF, encoding="utf-8").read()
     en = _keys(b, "**English (97):**")
     mx = _keys(b, "**Mixed (3):**")
     assert len(en) == 97 and len(mx) == 3 and set(en) <= served and set(mx) <= served
-    cls = {k: W.fact_class(t) for k, t in zip(keys, texts)}
-    assert all(cls[k] == "english" for k in en) and all(cls[k] == "mixed" for k in mx), "the brief's lists are exactly what the committed rule classifies"
-    assert sum(1 for c in cls.values() if c == "english") == 97 and sum(1 for c in cls.values() if c == "mixed") == 3, "no English or mixed row is missing from the brief"
+    assert all(W.fact_class(by_slug.get(_key_slug(k)) or _built[k]) == "english" for k in en) and all(W.fact_class(by_slug.get(_key_slug(k)) or _built[k]) == "mixed" for k in mx), "the brief's lists are exactly what the committed rule classifies"
+    # a row served in Swahili-first form already (no "key:" prefix, e.g. vat_withholding_certificate_timing, rewritten 2026-12-10) is taken from the build, where it is unchanged by the v20 package
+    cls = [W.fact_class(t) for t in served_texts]
+    assert cls.count("english") == 97 and cls.count("mixed") == 3, "no English or mixed row is missing from the brief"
     q = re.findall(r"^- \*\*Q(\d+):\*\*", b, re.M)
     assert len(q) == 17
     uq = _keys(b, "**Distinct keys (35):**")

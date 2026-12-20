@@ -161,6 +161,7 @@ def test_the_five_local_levy_facts_enter_the_index_on_this_same_regen(tmp_path):
                 'council_service_levy_non_corporate_conflict',
                 'market_dues_no_national_amount', 'market_dues_exemptions',
                 'business_licence_fee_national_schedule_local_collection'):
-        assert key in report['exact'] or key in report['sibling'], (
+        _pins = {r['key'] for r in report['present_elsewhere']} | set(report['absent'])    # 2026-12-21 (v20): a REWRITTEN row has no 'key:' prefix (pinned present_elsewhere by its new first words) and a REMOVED one is pinned absent
+        assert key in report['exact'] or key in report['sibling'] or key in _pins, (
             f'{key} is still not reachable after the regen — it would ship inert, which is the '
             f'exact state the pending_r15 pin was recording.')

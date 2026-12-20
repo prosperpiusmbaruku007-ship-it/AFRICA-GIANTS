@@ -47,9 +47,9 @@ def test_each_gate_refuses_the_superseded_text(built, key):
     ("wcf_new_employer_registration", "WCR-1"),
     ("paye_bands_monthly_2025_26", "TZS 68,000 + 25%"),
     ("vat_withholding_certificate_timing", "within 10 days after the end of each tax period"),
-    ("vat_late_registration_penalty", "100 to 200 currency points"),
+    ("vat_late_registration_penalty", "alama 100 hadi 200"),    # 2026-12-21 (v20): re-pinned to the Swahili figures of the rewritten row
     ("GN605A_sector_count", "hakina kiwango kimoja"),
-    ("GN605A_key_sector_rates", "one- and two-star hotels and lodgings"),
+    ("GN605A_key_sector_rates", "hoteli na nyumba za wageni za nyota moja na mbili"),    # 2026-12-21 (v20): re-pinned to the Swahili wording
 ])
 def test_each_gate_refuses_a_row_that_drops_its_claim(built, key, drop):
     keys, texts = built
@@ -67,4 +67,4 @@ def test_the_new_rows_follow_r44_and_leave_the_guard_anchor_alone(built):
         t = texts[keys.index(k)]
         assert "Kifungu" not in t and "Vifungu" not in t, (k, "R44: no consolidated-Act section number in served Swahili text")
     assert "mfanyakazi wa kwanza" not in texts[keys.index("wcf_new_employer_registration")], "anchor of the accepted-ambiguous OSHA/WCF guard"
-    assert len(texts) == 373, "revised in place, plus SIXTEEN new rows (7 ELRA of 2026-12-07 on top of the nine) in the pending package (R48): zanzibar_individual_income_tax_same_bands and the eight scope facts of 2026-12-07"
+    assert len(texts) == 382, "2026-12-21: 373 -> 382 (the v20 package: 21 new rows, 12 removed). Earlier: revised in place, plus SIXTEEN new rows (7 ELRA of 2026-12-07 on top of the nine) in the pending package (R48): zanzibar_individual_income_tax_same_bands and the eight scope facts of 2026-12-07"

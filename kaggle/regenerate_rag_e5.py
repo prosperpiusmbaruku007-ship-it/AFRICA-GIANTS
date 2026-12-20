@@ -457,16 +457,16 @@ critical_queries = [
     ('NSSF employer', 'query: Mwajiri analipa asilimia ngapi NSSF kila mwezi?',
      ['mwajiri analipa asilimia 10']),
     ('BRELA annual return', 'query: Ada ya annual return BRELA ni shilingi ngapi?', ['kila mwaka ni TZS 22,000']),
-    ('VAT withholding services', 'query: VAT withholding kwenye huduma ni asilimia ngapi?', ['services is 6']),
+    ('VAT withholding services', 'query: VAT withholding kwenye huduma ni asilimia ngapi?', ['asilimia 6 ya thamani ya mauzo']),
     ('Zero-rated input VAT', 'query: Naweza kudai input VAT kwenye bidhaa zilizo zero-rated?', ['input vat']),
-    ('GN487A effective date', 'query: GN487A ilianza kutekelezwa tarehe gani?', ['came into effect on 28 July']),
-    ('GN487A full name', 'query: Jina kamili la GN487A ni nini?', ['gn487a full legal name']),
+    ('GN487A effective date', 'query: GN487A ilianza kutekelezwa tarehe gani?', ['GN 487A ilianza kutumika lini? Ilianza kutumika tarehe 28 Julai 2025']),
+    ('GN487A full name', 'query: Jina kamili la GN487A ni nini?', ['Jina lake kamili ni: The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025']),
     ('Facilitator penalty', 'query: Adhabu ya raia wa Tanzania anayemsaidia mgeni ni nini?', ['milioni tano']),
     ('Phone repair activity', 'query: Mgeni anaweza kutengeneza simu?', ['phone', 'ukarabati wa simu', 'activity 3']),      # 2026-12-07: the bare anchor 'simu' became AMBIGUOUS when the ELRA row for 'mfanyakazi wa msimu' (seasonal) arrived: a correct new row made an old guard ambiguous with no edit to any guard (the 2026-10-05 lesson)
     # lv_01/fp_01 narrow faithfulness fix: the license-lending fact must WIN for the
     # kukopesha+leseni trigger (its distinctive tokens), while NOT displacing
     # 'Phone repair activity' above — the two guards together bracket the over-match fix.
-    ('License lending facilitation', 'query: Raia anayekopesha leseni yake kwa mgeni anaadhibiwa?', ['kukopesha']),
+    ('License lending facilitation', 'query: Raia anayekopesha leseni yake kwa mgeni anaadhibiwa?', ['Kukopesha, kukodisha au kukabidhi leseni']),
     # Marriage-exemption Swahili grounding (eval_175): the previously English-only
     # gn487a_marriage_no_exemption fact must now WIN its own Swahili query. kuoa/kuolewa
     # are distinctive to this fact (no other fact uses them), so this is unambiguous.
@@ -511,7 +511,7 @@ critical_queries = [
     # old '200,000,000' anchor matched all three of [15], [57], [145], so the guard could not
     # see that its own feared displacement had occurred. Anchored to [145] now. It still
     # passes (rank 2), but a future slip to rank 4 will now be caught.
-    ('VAT registration threshold (displacement guard)', 'query: Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka?', ['200,000,000 kwa miezi 12']),
+    ('VAT registration threshold (displacement guard)', 'query: Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka?', ['kwa mwaka? Mauzo ya TZS 200,000,000 kwa miezi 12']),
     # ── FACT-ACCURACY 2026-07-27: the three VERBATIM edge questions must each retrieve ──
     # These are the EXACT questions from the 20-edge probe that produced the fabrications
     # (not lexically-easy paraphrases — an earlier draft used paraphrases too close to the
@@ -578,7 +578,7 @@ critical_queries = [
     # verified to occur in exactly ONE index fact (asserted at runtime below, so this cannot
     # rot silently when facts are edited).
     ('GN605A sector count (nat_43 verbatim, the row that clears)', 'query: mimi ni mkulima nina vibarua je kima cha chini kinatofautiana kwa sekta', ['hakina kiwango kimoja']),
-    ('VAT six-month threshold (nat_26 displacement guard)', 'query: nimefungua duka miezi sita iliyopita nimeuza jumla milioni 60 hadi sasa je nimefika kiwango cha vat', ['100,000,000 kwa miezi 6']),
+    ('VAT six-month threshold (nat_26 displacement guard)', 'query: nimefungua duka miezi sita iliyopita nimeuza jumla milioni 60 hadi sasa je nimefika kiwango cha vat', ['Kizingiti cha kusajili VAT: mauzo ya TZS 100,000,000 kwa miezi 6']),
     # anchor UPDATED 2026-09-03: vat_standard_rate got its first CONCISE entry (it had
     # none before -- default English "key: value" fallback, which never appeared in
     # top-3 across three regens, fc9b0c8/76e64ed/b002b96 -- see PROGRESS.md). New text is
@@ -640,9 +640,9 @@ critical_queries = [
     # 187-row output before this file was packaged (all five resolve to exactly one row each,
     # since none is in CONCISE_BILINGUAL_FACTS -- default key:value rendering, EXACT-key-
     # matchable once the row exists, which is why no PINNED entry survives past this regen).
-    ('Council service levy is a ceiling (new fact)', 'query: Halmashauri wananitoza ushuru wa huduma asilimia 0.3 ya mauzo yangu, ni sahihi?', ['KIKOMO cha asilimia 0.3']),
+    ('Council service levy is 0.25 percent (Finance Act 2025; was the 0.3 ceiling guard)', 'query: Halmashauri wananitoza ushuru wa huduma asilimia 0.3 ya mauzo yangu, ni sahihi?', ['asilimia 0.25 ya mauzo']),
     ('Council service levy non-corporate conflict (new fact)', 'query: Mimi ni mfanyabiashara mmoja mmoja, ninatakiwa kulipa ushuru wa huduma wa halmashauri?', ['non-corporate']),
-    ('Market dues no national amount (new fact)', 'query: Ushuru wa genge langu sokoni ni shilingi ngapi?', ['Sheria ya Masoko (Cap 106)']),
+    ('Market dues no national amount (new fact)', 'query: Ushuru wa genge langu sokoni ni shilingi ngapi?', ['Sheria ya Masoko']),
     ('Market dues exemptions (new fact)', 'query: Ninauza maandazi sokoni, ninatakiwa kulipa ushuru wa soko?', ['maandazi na samaki wa kukaanga']),
     ('Business licence fee national schedule, local collection (new fact)', 'query: Leseni ya biashara yangu inagharimu kiasi gani, na nani hutoa?', ['Ada imepangwa KITAIFA']),
     # ── CORPORATE/PARTNERSHIP TAX SOURCE PASS, 2026-09-01 ──────────────────────────
@@ -772,7 +772,7 @@ critical_queries = [
     ('Construction services withholding (follow-up 2026-11-16)', 'query: Namlipa mkandarasi wa ujenzi, nakata kodi ya zuio asilimia ngapi?', ['uwiano wa 3:2 kati ya vifaa na huduma']),
     ('WCF accident reporting chain (rewritten row)', 'query: Ajali ya kazini nitoe taarifa WCF ndani ya siku ngapi?', ['taarifa wcf ni ndani ya siku ngapi']),
     ('VAT withholding mixed supply (FA2026 s.91(b), follow-up 2026-11-16)', 'query: VAT ya zuio kwa mauzo ya bidhaa na huduma pamoja inakatwaje?', ['uwiano wa 3:2 kati ya bidhaa na huduma']),
-    ('WCF accident reporting deadline (rewritten row, nat_45 wording)', 'query: Mfanyakazi ameumia jana nina siku ngapi za kupeleka taarifa ya ajali', ['wcf accident reporting deadline: mfanyakazi ameumia']),
+    ('WCF accident reporting deadline (rewritten row, nat_45 wording)', 'query: Mfanyakazi ameumia jana nina siku ngapi za kupeleka taarifa ya ajali', ['nina siku ngapi za kupeleka taarifa ya ajali']),
 ]
 
 # ── KNOWN-FAILING GUARDS (2026-08-22) ────────────────────────────────────────────
@@ -833,6 +833,9 @@ ACCEPTED_AMBIGUOUS = {
     #   council 'non-corporate': council_service_levy_non_corporate_conflict + ..._schedule_conflict_current both state the same statutory conflict and tell the asker to ask the council in writing.
     'PAYE payment deadline (coverage batch 2026-11-13)',
     'Council service levy non-corporate conflict (new fact)',
+    # 2026-12-21 (v20): the old English-fallback row council_service_levy_non_corporate_conflict was REMOVED; its two approved statements (who_pays_threshold, ..._schedule_conflict_current) are the rows that carry the conflict now.
+    #   'asilimia 0.25 ya mauzo' matches council_service_levy_rate_current AND the corrected council_service_levy_is_a_cap_not_a_rate; both state the SAME figure set by Finance Act 2025 (s.69(b), s.70(b), s.72(c)), so passing on either is a correct answer to the guard's question (benign).
+    'Council service levy is 0.25 percent (Finance Act 2025; was the 0.3 ceiling guard)',
 }
 
 _anchor_pass = True

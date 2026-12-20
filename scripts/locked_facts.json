@@ -329,7 +329,7 @@
   },
   "vat_reduced_rates": {
     "fact": "Tanzania does NOT have reduced VAT rates of 5% or 10% for any product category (food, electricity, etc.) — there is no such thing as a category-based reduced VAT rate. The only rates are 18% standard, 0% zero-rated, and exempt (no VAT). SEPARATELY, a narrower 16% rate applies to a specific TRANSACTION TYPE, not a product category: B2C taxable supplies to a person in Mainland Tanzania who is NOT VAT-registered, paid through a bank or electronic payment system approved by the Commissioner General, effective 1 Sep 2025 (Finance Act 2025). This does not contradict 'no 5%/10% category rates' — it is a payment-channel/customer-type carve-out on top of the standard rate, not a reduced rate for a good or service category.",
-    "correct_value": "No 5% or 10% category-based reduced rates exist. 18% standard / 0% zero-rated / exempt, PLUS a narrow 16% B2C e-payment carve-out (transaction-type, not product-category) effective 1 Sep 2025.",
+    "correct_value": "No 5% or 10% category-based reduced rates exist. 18% standard / 0% zero-rated / exempt. Finance Act 2025 provides a narrow 16% rate for B2C e-payment supplies (transaction-type, not product-category), but TRA has not announced when it starts.",
     "wrong_patterns": [
       "Tanzania ina kiwango cha 5% cha VAT",
       "Tanzania has a 5% VAT rate",
@@ -354,7 +354,8 @@
     "status": "CONFIRMED -- amended 2026-08-29 to fold in the 16% carve-out already tracked on vat_standard_rate (see correction_note)",
     "adversarial_note": "CRITICAL — inference test showed model confidently saying 5% for food and 10% for utilities. Needs 40+ adversarial pairs in batch_003",
     "correction_note": "This fact's blanket '18% standard, 0% zero-rated, exempt' had the same omission as vat_standard_rate: no mention of the 16% B2C e-payment carve-out (Finance Act 2025, eff. 1 Sep 2025). Fixed here by scoping the 'no reduced rates' claim explicitly to PRODUCT CATEGORIES (food, electricity, etc. — the claim this fact exists to guard) and stating the 16% carve-out as a separate transaction-type exception that does not contradict it. Folded in immediately after correcting its twin, per instruction, so a sibling fact does not carry the identical gap into the next audit.",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "_v20_correction_note": "2026-12-21 (v20, founder-approved C3, served-fact CORRECTION): the fact (and its correct_value) said the 16% rate was 'effective 1 Sep 2025'. CLAUDE.md Section 11: implementation rules are pending a Commissioner General notice; TRA has not announced the start. The `fact` text still contains the earlier 'effective 1 Sep 2025' wording and must be read with this note until its full text is re-authored."
   },
   "vat_registration_threshold": {
     "fact": "VAT registration threshold is TZS 200,000,000 per year OR TZS 100,000,000 per 6 months",
@@ -658,8 +659,8 @@
     "verified_as_at": "2026-12-06"
   },
   "trab_appeal_two_steps": {
-    "fact": "TRAB appeal requires TWO steps: (1) Notice of Intention within 30 days AND (2) Statement of Appeal within 45 days",
-    "correct_value": "30-day notice + 45-day statement of appeal — both mandatory",
+    "fact": "TRAB appeal: notice of appeal to the Commissioner General within 30 days, and the appeal to the Board within 45 days; both periods run from the date the Commissioner General's decision is received (Tax Revenue Appeals Act Cap.408 R.E.2023 s.17(2))",
+    "correct_value": "30-day notice of appeal to the Commissioner General + 45-day appeal to the Board, both counted from receipt of the Commissioner General's decision",
     "wrong_patterns": [
       "rufaa ndani ya siku 30 tu",
       "only 30 days to appeal",
@@ -671,7 +672,8 @@
     "effective_date": "2020-07-01",
     "status": "CONFIRMED",
     "verified_as_at": "2026-09-02",
-    "correction_note": "R28 2026-12-07 (advisor, statement batch 1 #18): Tax Revenue Appeals Act Cap.408 R.E.2023 s.17(2) re-read from the cached official PDF (edition asserted; tra/the_tax_revenue_appeals_act_cap408_re2023.pdf). BOTH periods run from the date the notice of final determination / decision of the Commissioner General is served on the appellant: (a) a notice of APPEAL served on the Commissioner General within thirty days, (b) the appeal lodged with the Board within forty-five days. They are not sequential (not 30 then 45 = 75). The 'Notice of Intention' / 'Statement of Appeal' labels of this fact and its served row are not the Act's words: 'notice of intention to appeal' is s.17(3), the 15-day step for an appeal from the Board to the Tribunal. The approved statement is rewritten and awaits approval; the SERVED ROW still carries the old labels and is queued in docs/regen_pending.md (R48)."
+    "correction_note": "R28 2026-12-07 (advisor, statement batch 1 #18): Tax Revenue Appeals Act Cap.408 R.E.2023 s.17(2) re-read from the cached official PDF (edition asserted; tra/the_tax_revenue_appeals_act_cap408_re2023.pdf). BOTH periods run from the date the notice of final determination / decision of the Commissioner General is served on the appellant: (a) a notice of APPEAL served on the Commissioner General within thirty days, (b) the appeal lodged with the Board within forty-five days. They are not sequential (not 30 then 45 = 75). The 'Notice of Intention' / 'Statement of Appeal' labels of this fact and its served row are not the Act's words: 'notice of intention to appeal' is s.17(3), the 15-day step for an appeal from the Board to the Tribunal. The approved statement is rewritten and awaits approval; the SERVED ROW still carries the old labels and is queued in docs/regen_pending.md (R48).",
+    "_v20_correction_note": "2026-12-21 (v20, founder-approved C5): the earlier text read as sequential (30 then 45 = 75 days) and called the first step a notice of INTENTION. Tax Revenue Appeals Act Cap.408 R.E.2023 s.17(2)(a) is a notice of appeal; 'notice of intention' is s.17(3), the 15-day step for an appeal from the Board to the Tribunal. Source read 2026-12-07 (docs/answer_statements, approved statement trab_appeal_two_steps)."
   },
   "objection_deposit_requirement": {
     "fact": "Before a TRA objection to a tax assessment is admitted, the taxpayer must pay the HIGHER of the undisputed tax OR one-third of the assessed tax. This payment is due CONCURRENTLY with lodging the objection -- i.e., within the same 30-day period allowed for filing the objection itself (Tax Administration Act, Cap.438 R.E.2023, s.62(7)-(9)) -- NOT on a separate 15-day clock.",
@@ -1375,7 +1377,7 @@
     "verified_as_at": "2026-12-20"
   },
   "wcf_paid_to_fund_not_tra": {
-    "fact": "WCF (Workers Compensation Fund) contributions are paid by the employer DIRECTLY to the Fund via its portal (portal.wcf.go.tz), NOT to TRA. WCF and SDL are different levies collected by different institutions: WCF = 0.5% of gross emoluments, paid to the WCF Fund, funds workplace-injury compensation; SDL = 3.5% of gross emoluments (employers with 10+ employees), paid to TRA, funds skills development. The employee does NOT contribute to WCF — it is a criminal offence for an employer to deduct a WCF contribution from an employee.",
+    "fact": "WCF (Workers Compensation Fund) contributions are paid by the employer DIRECTLY to the Fund via its portal (portal.wcf.go.tz), NOT to TRA. WCF and SDL are different levies collected by different institutions: WCF = 0.5% of the employee's earnings (basic salary and the fixed monthly allowances paid with it; GN 185/2016), paid to the WCF Fund, funds workplace-injury compensation; SDL = 3.5% of gross emoluments (employers with 10+ employees), paid to TRA, funds skills development. The employee does NOT contribute to WCF — it is a criminal offence for an employer to deduct a WCF contribution from an employee.",
     "correct_value": "WCF paid to the WCF Fund (portal.wcf.go.tz), NOT TRA; SDL paid to TRA — different institutions",
     "wrong_patterns": [
       "wcf[^.?!]{0,30}(inayolipwa|hulipwa kwa|inalipwa kwa) tra",
@@ -1385,7 +1387,8 @@
     "verified_by": "wcf.go.tz/pages/contribution — 'Mwajiri anaweza kulipa katika Mfuko kwa njia ya mtandao (portal.wcf.go.tz)', employer-only contribution, no TRA; Workers Compensation Act No.20 of 2008 — primary source, WCF-hosted",
     "verified_date": "2026-07-25",
     "status": "CONFIRMED",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "_v20_correction_note": "2026-12-21 (v20, founder-approved C8, served-fact CORRECTION): the fact called the WCF base 'gross emoluments' (the SDL base). GN 185/2016 reg 2, 'annual earnings': 'include basic salaries and other fixed allowances which are paid on monthly basis along with basic salaries'; WCF portal capture 2026-11-24: 'Mapato ya mfanyakazi yanajumuisha mshahara (basic salary) na posho anazolipwa pamoja na mshahara na zisizobadilika'. Evidence: docs/answer_statements/v20_wcf_base_finding_2026_12_20.md."
   },
   "osha_vs_wcf_roles": {
     "fact": "OSHA and WCF are two separate institutions with different roles. OSHA (Occupational Safety and Health Authority) registers workplaces (s.16, OSH Act No.5 of 2003, before commencing operations), inspects, and issues the annual Compliance Licence; OSHA does NOT pay injury compensation. Compensation for occupational injuries and diseases is paid by the WCF (Workers Compensation Fund) under the Workers Compensation Act, Cap 263, funded by the employer's 0.5% monthly wage contribution. OSHA registration and WCF registration are separate obligations and both apply. WCF applies from the first employee — there is NO 2-employee or other minimum-count threshold for WCF.",
@@ -1824,8 +1827,8 @@
     "verified_as_at": "unknown"
   },
   "efd_tra_closure_authority": {
-    "fact": "TRA has enforcement authority against businesses that repeatedly fail to issue EFD receipts. Enforcement actions can include: written warnings, imposition of fines, suspension of EFD device/licence, and closure of business premises (Tax Administration Act Cap.438 s.64 -- \"Restraint of assets\" -- grants the Commissioner General power to mark, lock up or seal any building, room or place, triggered by breach of the EFD-issuance requirement, among other tax-law breaches).",
-    "correct_value": "TRA CAN close (kufunga) a business for repeated EFD non-compliance -- TAA Cap.438 s.64(1)(c) + s.64(2)(e)",
+    "fact": "Kutotoa risiti ya EFD ni kosa la jinai: faini ni kiasi kikubwa zaidi kati ya asilimia 20 ya thamani ya mauzo na alama 100 za sarafu (TZS 2,000,000), isizidi alama 200 (TZS 4,000,000), au kifungo kisichozidi miaka 3, au vyote viwili (Tax Administration Act Cap.438 R.E.2023 s.97(1)(b), as amended by Finance Act 2024 s.96; one currency point is TZS 20,000, Finance Act 2024 s.97).",
+    "correct_value": "Failing to issue a fiscal receipt is an offence: fine of the greater of 20% of the value of goods sold or 100 currency points (TZS 2,000,000), not more than 200 points (TZS 4,000,000), or imprisonment up to 3 years, or both",
     "wrong_patterns": [
       "tra haiwezi kufunga biashara kwa efd",
       "tra cannot close business for efd",
@@ -1839,7 +1842,8 @@
     "status": "CONFIRMED (statute-tier, 2026-09-02) -- was HEDGE (TRA EFD page unavailable)",
     "training_instruction": "Always write 'kufunga' (close) never 'kufungua' (open) when describing TRA closure authority. Pairs must state TRA CAN close — answer yes_no questions with Ndiyo.",
     "verified_as_at": "2026-09-02",
-    "correction_note": "2026-09-02: upgraded from a hedge (vague statutory gesture, TRA EFD page unreachable at the time) to a specific statute citation, found via scripts/find_revisitable_hedges.py prompting a fresh live-source attempt using curl instead of WebFetch. No value change (the mechanism was always correctly asserted as \"yes, TRA can close\"); the citation is now real and specific rather than a general gesture at two Acts."
+    "correction_note": "2026-09-02: upgraded from a hedge (vague statutory gesture, TRA EFD page unreachable at the time) to a specific statute citation, found via scripts/find_revisitable_hedges.py prompting a fresh live-source attempt using curl instead of WebFetch. No value change (the mechanism was always correctly asserted as \"yes, TRA can close\"); the citation is now real and specific rather than a general gesture at two Acts.",
+    "_v20_correction_note": "2026-12-21 (v20, founder-approved row 95, served-fact CORRECTION): the earlier fact named written warnings, suspension of the EFD device or licence and 'repeated' non-compliance, none of which the Act or the TRA EFD captures state, and omitted the offence penalty. The closure power (s.75(1)(c), (2)(e)) reads as a factory/excise power and is NOT stated (founder, 2026-12-20). Full evidence: docs/answer_statements/v20_batch_00_reverification_2026_12_20.md."
   },
   "sdl_payment_deadline": {
     "fact": "An employer must file the monthly SDL return with the Commissioner on or before the 7th day of each month, covering the preceding month's emoluments",
@@ -2660,7 +2664,8 @@
     "verified_by": "Direct read (2026-09-02) of FOUR consecutive Finance Acts, each downloaded directly from tra.go.tz/images/uploads/acts/ (curl, bypassing the WebFetch tool's known header-parse failure on this domain -- direct network access to tra.go.tz is NOT blocked, only that one tool's HTTP client choked on the header) and extracted with pdftotext -layout for a full-text, not AI-summarized, read. FA2023 (ACT_NO_7_THE_FINANCE_ACT_2023.pdf): s.65(b) is the amendment that CREATED this cutoff, quoted verbatim above. FA2024 (Finance_Act_2024_(1).pdf), FA2025 (THE_FINANCE_ACT,_2025.pdf), FA2026 (THE_FINANCE_ACT,_2026.pdf): each searched in full for \"deferment\", \"defer\", and \"capital goods\" -- ZERO matches in all three. None of the three Finance Acts after 2023 touches VAT Act s.11 in any way. This directly contradicts the framing this project's own web search initially surfaced (a dated VAT-news aggregator claiming FA2026 \"made permanent\" the deferment) -- that claim does not trace to FA2026's own enacted text and was not repeated here.",
     "status": "CONFIRMED against primary statute text -- see UNRESOLVED DISCREPANCY below",
     "correction_note": "CORRECTED 2026-09-02, converted from a bare string (\"30 June 2026\") because the correction changes the date's MEANING, not just its value: the bare string, read on or after 1 July 2026, reads as an upcoming deadline; it is actually a cutoff that has ALREADY PASSED, and it only ever applied to imported capital goods, never to locally manufactured ones -- the original fact's bare form could not distinguish either point. The flag that prompted this correction (PROGRESS.md, 2026-09-02) initially suspected the OPPOSITE defect (that the date was stale because the scheme had become permanent), based on secondary sources (a VAT-news aggregator, general web search synthesis). Per instruction, that suspicion was checked against FA2026's own text rather than acted on -- and reading FA2026 (plus FA2024, FA2025, and the FA2023 amendment itself that created the clause) shows the secondary sources were wrong, not the fact: nothing since FA2023 reverses the cutoff. ⚠️ UNRESOLVED DISCREPANCY, recorded rather than hidden: TRA's own live \"Value Added Tax (VAT) Deferment\" page (tra.go.tz/page/value-added-tax-vat-deferment, fetched 2026-09-02) describes the deferment scheme's eligibility conditions in full -- including the 10,000,000 threshold, the 90% taxable-supplies test, and the ITX 247.02.E form -- with NO mention that imports specifically stopped qualifying after 30 June 2026, and no expiry language anywhere on the page. Per CLAUDE.md's own standing doctrine (\"A CONSOLIDATED ACT IS NOT THE CURRENT LAW\", \"the regulator's own summary is not the statute either\"), the enacted Finance Act text -- not the regulator's portal page -- governs here, so this fact is stated per the statute. But the live discrepancy itself is worth surfacing, not resolving by fiat: either TRA's page has not been updated to reflect the lapse (this project has found TRA portal pages stale before -- efd_threshold_tzs_11m, the presumptive-tax consolidation), or a non-Finance-Act instrument (a VAT General Regulations amendment, a Ministerial notice under s.11's own delegated \"form and manner prescribed\" language) extended or reversed the cutoff outside the annual Finance Act cycle and was not located in this pass. NOT confirmed either way -- flagged for whoever next has a route to the VAT (General) Regulations or a subsequent Government Notice on this specific point.",
-    "verified_as_at": "2026-09-02"
+    "verified_as_at": "2026-09-02",
+    "_v20_correction_note": "2026-12-21 (v20, founder C14): the SERVED row states only the branch still in force (locally manufactured capital goods); the imported-goods branch ceased 30 June 2026 and is not served. This `fact` text keeps the imported-goods wording as a record and must be read with this note."
   },
   "vat_deferment_threshold_percentage": {
     "fact": "VAT deferment on imported capital goods (VAT Act Cap.148 s.11) is available only if the applicant's turnover IS or IS EXPECTED TO BE at least 90% taxable supplies -- this is an ELIGIBILITY TEST on the importer's business mix, not a percentage of VAT that gets deferred.",
@@ -2674,10 +2679,11 @@
     "verified_by": "Cross-checked TRA's VAT Deferment page and Breakthrough Attorneys, both quoting matching statutory phrasing (\"at least ninety percent of taxable supplies\"), 2026-08-31. Section number per tanzanialaws.com's section-numbered summary, not independently confirmed against raw Act text.",
     "status": "CONFIRMED (value) -- corrected 2026-08-31 (label only, see correction_note)",
     "correction_note": "The 90% figure itself was already correct; the fact's own framing was misleading -- it read as \"90% of VAT is deferred\" when it actually means \"90%+ of turnover must be taxable supplies to qualify for deferment.\" Relabelled to state what the 90% is a percentage OF.",
-    "verified_as_at": "unknown"
+    "verified_as_at": "unknown",
+    "_v20_correction_note": "2026-12-21 (v20, founder C14): the SERVED row states only the branch still in force (locally manufactured capital goods); the imported-goods branch ceased 30 June 2026 and is not served. This `fact` text keeps the imported-goods wording as a record and must be read with this note."
   },
   "vat_deferment_minimum_value": {
-    "fact": "The minimum VAT payable per unit of imported capital goods for VAT deferment eligibility (VAT Act Cap.148 s.11 scheme) is TZS 10,000,000.",
+    "fact": "The minimum VAT payable per unit of capital goods for VAT deferment eligibility is TZS 10,000,000 (VAT (General) Regulations 2015 reg 5 as substituted by GN 448Y of 2023, in operation 1 July 2023; applies to imported or locally manufactured capital goods).",
     "correct_value": "TZS 10,000,000",
     "wrong_patterns": [
       "kiwango cha chini.{0,20}20,000,000.{0,20}ahirisho",
@@ -2688,14 +2694,16 @@
     "verified_by": "Live re-fetch (2026-09-02) of https://www.tra.go.tz/page/value-added-tax-vat-deferment via the r.jina.ai proxy: \"VAT element on the imported capital goods is at least Tshs 10,000,000/=\" -- verbatim. Corroborated by EY's dated tax alert (globaltaxnews.ey.com/news/2018-6418-tanzania-issues-new-value-added-tax-regulations, read for verification only, not as a pair source -- R6): \"The threshold for deferment of VAT on imported capital goods has been reduced and can be applied for if the VAT payable for each unit of the capital goods is Tanzanian shillings (TZS) 10 million or more. Previously, approval could only be granted if the VAT payable was at least TZS20 million,\" dated to the VAT (General) (Amendment) Regulations, 2018 (GN 608 of 2018, gazetted 19 Oct 2018), which amended the VAT (General) Regulations, 2015. GN 608/2018 itself NOT directly read: tanzlii.org CAPTCHA-blocked this fetch (same block as gn605a_average_increase, 2026-09-02); the TRA-hosted PDF URL a web search surfaced for it (tra.go.tz/IMAGES/headers/Value-Added-Tax-General-Amendment-Regulations-2018--new-version.pdf) is now itself a dead link (404). Still portal + dated-practitioner tier, not raw regulation text -- the same gap the 2026-08-31 correction flagged in its own correction_note remains open; this pass narrowed it (found the GN number and the change history) but did not close it. | R28 2026-12-07: the Regulation itself is now READ (GN 448Y/2023 reg.5, verbatim above; GN 608/2018 reg.3 also read from the cached OCR, whose 'twenty' -> 'ten' edit of the old reg.5 was then superseded by GN 448Y). The threshold is VAT PAYABLE PER UNIT of the capital goods (not the value of the goods), and the 2023 text covers 'imported or locally manufactured' goods. The text 'is ten million shillings' is quoted as gazetted; TRA's page words it 'at least'. No later amendment of reg.5 in the cached GN 714/2021 (earlier), GN 352K/2025.",
     "status": "CONFIRMED (statute-tier, regulation text read 2026-12-07: GN 448Y/2023 reg.5)",
     "correction_note": "CONFLICT HISTORY, kept because it is worth more than the number: (1) ORIGINAL fact stated TZS 10,000,000, uncontested for the life of the corpus. (2) 2026-08-31: changed to TZS 20,000,000 on the strength of \"multiple non-lineage-linked sources\" (named: \"TRA VAT Deferment guidance and Breakthrough Attorneys\"), convergent-secondary confirmation only, explicitly not checked against raw statute/regulation text (that gap was flagged in the correction's own note at the time). (3) 2026-09-02: found to directly CONTRADICT TRA's own current live VAT Deferment page while grounding a neighbouring fact (vat_deferment_form_number). Investigated rather than silently re-flipped: the 20,000,000 figure was real, but it was the PRE-2018 figure -- GN 608 of 2018 (VAT (General) (Amendment) Regulations, 2018, gazetted 19 Oct 2018) reduced it to 10,000,000, confirmed by an independent, dated, named practitioner source (EY) that had no part in the 2026-08-31 correction. (4) REVERTED to 10,000,000 here. THIS WAS OUR ERROR, not a source dispute -- the identical reasoning failure as efd_threshold_tzs_11m: agreeing secondary sources were assumed to be independent confirmation when they in fact shared a stale lineage (both reflecting a pre-2018 regulation text), and the regulator's own live page -- which this project already has a standing rule to weight above practitioner agreement when the two conflict -- was overridden instead of followed. The rule existed and was applied backwards. Neither 10,000,000 nor 20,000,000 has yet been read from raw regulation text (GN 608/2018 itself); this fact should be upgraded to statute-tier the next time tanzlii.org is reachable without a CAPTCHA challenge, or via any other primary-text route.",
-    "verified_as_at": "2026-12-07"
+    "verified_as_at": "2026-12-07",
+    "_v20_correction_note": "2026-12-21 (v20, founder C15 ACCEPTED): the instrument is GN 448Y of 2023 reg 5, NOT GN 608 of 2018. GN 608/2018 reg 3(b) changed 'twenty' to 'ten' in the OLD regulation 5; GN 448Y reg 3 deleted regulations 4-9 and substituted new ones, and its reg 5 reads '...unless the value added tax payable in respect of each unit of the capital goods is ten million shillings.' The served row now states only the locally manufactured branch (the imported branch ceased 30 June 2026)."
   },
   "vat_deferment_form_number": {
     "fact": "The VAT capital-goods deferment application form is ITX 247.02.E, filed online via TanESW",
     "correct_value": "ITX 247.02.E",
     "primary_source": "VAT (General) Regulations 2015 reg.4(2) AS SUBSTITUTED by VAT (General) (Amendment) Regulations, 2023, GN No. 448Y of 2023 (data/source_documents/tra/gn448y_2023_vat_general_amendment_regulations.pdf, deemed in operation 1 July 2023, signed 30 June 2023), read in full 2026-12-07: 'An application for deferment of value added tax shall be in Form ITX.247.02. E as prescribed in the Schedule'; the same Regulations (reg.5) delete the old form and substitute the new Form ITX247.02.E 'Application For VAT Deferment' (Under Regulation 4(2)). TRA's deferment page names the same form and says it is filled online in TanESW.",
     "verified_by": "Direct read, live fetch 2026-09-02: 'The importer shall apply for deferment by duly filling form ITX 247.02.E (filled online in TanESW) with the following attachments...' -- previously confirmed in conversation (2026-09-02, same session as vat_deferment_minimum_value's investigation) but never persisted to this key as a dict; re-fetched fresh for this pass rather than relying on the earlier unrecorded read. | R28 2026-12-07: the earlier claim here that 'no Act or Regulation names the form number itself' was WRONG: GN 448Y/2023 reg.4(2) names it and its reg.5 substitutes the form. The online filing route (TanESW) rests on TRA's page only.",
-    "verified_as_at": "2026-12-07"
+    "verified_as_at": "2026-12-07",
+    "_v20_correction_note": "2026-12-21 (v20, founder C14): the SERVED row states only the branch still in force (locally manufactured capital goods); the imported-goods branch ceased 30 June 2026 and is not served. This `fact` text keeps the imported-goods wording as a record and must be read with this note."
   },
   "gn487a_full_legal_name": {
     "fact": "GN 487A is Government Notice No. 487A. Its full legal name is: The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025. GN 487A is NOT Government Notice No. 605A. Government Notice No. 605A is a completely different instrument -- the 2026 minimum wage order. Never state that GN 487A's name or number is 605A.",
@@ -2976,14 +2984,15 @@
     "verified_by": "Direct read (2026-10-05) of NSSF Act, Cap.50 R.E.2023, fetched from https://www.nssf.go.tz/uploads/publications/en-1771921274-NSSF%20ACT%20CAP%2050%20RE.%202023.pdf and independently from https://oagmis.oag.go.tz/portal/acts/revised/155/download -- both routes byte-identical (sha256 2a820e67ed109cd36059, 773,203 bytes, 50pp), confirmed the same edition BEFORE either was used. s.51(1) verbatim: \"An employer shall, within six months before the date of retirement of his employee, notify the Fund in writing about the date of retirement of his employee.\" s.51 carries the prior-edition note [s. 49] -- THE OLD `section` FIELD HERE READ \"49.-( I)\", i.e. R.E.2015 numbering, which in R.E.2023 is a different section."
   },
   "fund_payment_deadline_after_retirement_notification": {
-    "correct_value": "60 days",
+    "correct_value": "60 days after the date of retirement (NSSF Act Cap.50 R.E.2023 s.51(2): 'within sixty days following the date of retirement')",
     "status": "CONFIRMED (statute-tier, 2026-10-05) -- s.51(3) 15%/annum limb not yet encoded as its own fact",
     "source": "data/source_documents\\nssf\\nssf_act_cap50.pdf",
     "section": "s.51(2) (R.E.2023; was s.49(2) in R.E.2015)",
     "approved": "manual_review — Tier 1 employer-facing compliance facts",
     "verified_as_at": "2026-10-05",
     "primary_source": "NSSF Act, Cap.50 R.E.2023, s.51(2)",
-    "verified_by": "Direct read (2026-10-05) of NSSF Act, Cap.50 R.E.2023, fetched from https://www.nssf.go.tz/uploads/publications/en-1771921274-NSSF%20ACT%20CAP%2050%20RE.%202023.pdf and independently from https://oagmis.oag.go.tz/portal/acts/revised/155/download -- both routes byte-identical (sha256 2a820e67ed109cd36059, 773,203 bytes, 50pp), confirmed the same edition BEFORE either was used. s.51(2) verbatim: \"Subject to subsection (1), the Fund shall, within sixty days following the date of retirement, pay to the member the due retirement pension benefits.\" s.51(3) adds a limb the fact omits and a member would want: \"Where the Fund fails to pay retirement benefits to a member within a period specified under subsection (2), and the member is not responsible for that failure, the Fund shall pay the member the principal sum that is due... plus a penalty of fifteen percent of that sum per annum.\" s.51 carries the prior-edition note [s. 49]."
+    "verified_by": "Direct read (2026-10-05) of NSSF Act, Cap.50 R.E.2023, fetched from https://www.nssf.go.tz/uploads/publications/en-1771921274-NSSF%20ACT%20CAP%2050%20RE.%202023.pdf and independently from https://oagmis.oag.go.tz/portal/acts/revised/155/download -- both routes byte-identical (sha256 2a820e67ed109cd36059, 773,203 bytes, 50pp), confirmed the same edition BEFORE either was used. s.51(2) verbatim: \"Subject to subsection (1), the Fund shall, within sixty days following the date of retirement, pay to the member the due retirement pension benefits.\" s.51(3) adds a limb the fact omits and a member would want: \"Where the Fund fails to pay retirement benefits to a member within a period specified under subsection (2), and the member is not responsible for that failure, the Fund shall pay the member the principal sum that is due... plus a penalty of fifteen percent of that sum per annum.\" s.51 carries the prior-edition note [s. 49].",
+    "_v20_correction_note": "2026-12-21 (v20, founder-approved C18, served-fact CORRECTION): the key name says 'after retirement notification' and the served row implied the clock starts at notification. Cap.50 R.E.2023 s.51(2): 'the Fund shall, within sixty days following the date of retirement, pay to the member the due retirement pension benefits'; s.51(3): late payment carries a penalty of fifteen percent per annum on the sum. The key name is legacy and kept."
   },
   "pensionable_age": {
     "correct_value": "60 years",
@@ -3158,13 +3167,14 @@
     "jurisdiction": "mainland"
   },
   "nssf_calculation_example": {
-    "fact": "Kwa wafanyakazi 12 wenye mshahara TZS 600,000 kila mmoja, NSSF jumla ni TZS 1,440,000 (SI TZS 120,000 — hiyo ni kwa mfanyakazi mmoja tu). Hesabu: kila mfanyakazi analipa NSSF ya TZS 120,000 (asilimia 20 ya mshahara wake), kisha zidisha kwa wafanyakazi 12 = TZS 1,440,000 jumla.",
+    "fact": "Kwa wafanyakazi 12 wenye mshahara TZS 600,000 kila mmoja, NSSF jumla ni TZS 1,440,000 (SI TZS 120,000 — hiyo ni kwa mfanyakazi mmoja tu). Hesabu: kwa kila mfanyakazi NSSF ni TZS 120,000 (asilimia 20 ya mshahara wake: asilimia 10 ya mwajiri na asilimia 10 ya mfanyakazi), kisha zidisha kwa wafanyakazi 12 = TZS 1,440,000 jumla.",
     "correct_value": "NSSF total for 12 employees at 600,000 each = TZS 1,440,000 (NOT 120,000 which is per-employee)",
     "status": "CONFIRMED (statute-tier, re-read in R.E.2023 on 2026-10-05)",
     "primary_source": "NSSF Act, Cap.50 R.E.2023, First Schedule (Made under sections 5(2)(c) and 12(1) and (5)) read with s.12(1)",
     "verified_as_at": "2026-10-05",
     "verified_by": "Direct read (2026-10-05) of NSSF Act, Cap.50 R.E.2023, fetched from https://www.nssf.go.tz/uploads/publications/en-1771921274-NSSF%20ACT%20CAP%2050%20RE.%202023.pdf and independently from https://oagmis.oag.go.tz/portal/acts/revised/155/download -- both routes byte-identical (sha256 2a820e67ed109cd36059, 773,203 bytes, 50pp), confirmed the same edition BEFORE either was used. First Schedule, contribution period \"(a) one month\": \"Employer's share deductible from wages by Employer: Ten cents for every complete shilling of wages\" [=10%]; \"Statutory Contributions for each employee: Twenty cents for every complete shilling of wages\" [=20%]. s.12(1): \"A contributing employer shall, for every contribution period following the date of appointment of an insured person, pay to the Fund a contribution that consist of the employer's and employee's share at the rate stipulated in the First Schedule.\" The example's arithmetic follows from the 20% total: 600,000 x 20% = 120,000 per employee, x 12 = 1,440,000.",
-    "_renumbering_note": "CITATION CORRECTED 2026-10-05: previously cited as 'Cap.50 R.E.2015, First Schedule (ss.5A(c), 12(1))'. R.E.2023 HAS NO SECTION 5A -- the Schedule's own rubric reads '(Made under sections 5(2)(c) and 12(1) and (5))'. The old citation pointed at a section that does not exist in the current edition, so a reader could not distinguish a wrong fact from a stale citation. The VALUE is unchanged and was re-confirmed against R.E.2023; only the citation moved. G.N. No. 286 of 2000 (the instrument that substituted the Schedule) was a marginal note in R.E.2015 and is not reproduced in R.E.2023's text, so it is retained here as a secondary note rather than as the operative citation."
+    "_renumbering_note": "CITATION CORRECTED 2026-10-05: previously cited as 'Cap.50 R.E.2015, First Schedule (ss.5A(c), 12(1))'. R.E.2023 HAS NO SECTION 5A -- the Schedule's own rubric reads '(Made under sections 5(2)(c) and 12(1) and (5))'. The old citation pointed at a section that does not exist in the current edition, so a reader could not distinguish a wrong fact from a stale citation. The VALUE is unchanged and was re-confirmed against R.E.2023; only the citation moved. G.N. No. 286 of 2000 (the instrument that substituted the Schedule) was a marginal note in R.E.2015 and is not reproduced in R.E.2023's text, so it is retained here as a secondary note rather than as the operative citation.",
+    "_v20_correction_note": "2026-12-21 (v20, founder-approved row 165, served-fact CORRECTION): 'kila mfanyakazi analipa NSSF ya TZS 120,000' attributed the combined 20% to the employee (party inversion). Totals and both R15 anchors (1,440,000; SI TZS 120,000) unchanged."
   },
   "business_licence_expiry_30_june": {
     "fact": "Leseni ya biashara ni halali kwa miezi 12 tangu tarehe ilipotolewa; si tarehe maalum ya kalenda. SI 30 Juni (hiyo ilikuwa sheria ya zamani, ilibadilishwa). Mwenye leseni anaweza kuchagua kulipia ada ya hadi miaka 3 mfululizo (Sheria ya Leseni za Biashara). A business licence is valid for twelve months from the date of issuance (the former 30 June rule was replaced); the holder may pay the fee for up to three consecutive years.",
@@ -3288,8 +3298,8 @@
     "verified_by": "Direct read 2026-11-23. FINANCE ACTS CHECKED for amendments to the VETA Act (Cap.82) s.14 and s.19, read directly 2026-11-23: Finance Act 2024 (No.6) Part XXIX s.112 ADDS s.19(1)(k) (water supply and sanitation authority, on payment to casual labourers engaged in implementation of water and sanitation projects); Finance Act 2025 (No.11): NO amendment to the VETA Act; Finance Act 2026 (No.2) Part XXVII s.98 REWORDS s.19(1)(a) ('by the Government' -> 'through Government subvention'). s.14 (the levy and the ten-employee condition) is amended by NONE of the three. R.E.2023 s.19(3): the Minister responsible for finance may, by Gazette order and in the public interest, exempt any person."
   },
   "council_service_levy_is_a_cap_not_a_rate": {
-    "fact": "Ushuru wa huduma wa halmashauri (service levy): sheria inaweka KIKOMO cha asilimia 0.3 ya mauzo (bila VAT na ushuru wa bidhaa) — si kiwango kimoja cha kitaifa. Kila halmashauri hupanga chake kwa sheria ndogo, na nyingi hutoza chini ya kikomo hicho. Uliza ofisi ya mapato ya halmashauri yako kwa kiwango halisi.",
-    "correct_value": "a CEILING of 0.3% of turnover net of VAT and excise — not a rate",
+    "fact": "Ushuru wa huduma wa halmashauri (service levy) ni asilimia 0.25 ya mauzo (bila VAT na ushuru wa bidhaa), Tanzania Bara, kwa mujibu wa Sheria ya Fedha za Serikali za Mitaa kama ilivyorekebishwa na Sheria ya Fedha 2025 (kuanzia 1 Julai 2025). Uliza ofisi ya mapato ya halmashauri yako kwa maelezo ya aina ya biashara yako.",
+    "correct_value": "0.25% of turnover net of VAT and excise (a rate, not a ceiling): Finance Act 2025 ss.69(b), 70(b), 72(c), in operation 1 July 2025",
     "wrong_patterns": [
       "ushuru wa huduma[^.]{0,40}(?<!kikomo cha )(?<!hauzidi )(?<!si zaidi ya )ni asilimia 0\\.3",
       "service levy[^.]{0,40}(?<!cap of )(?<!not exceeding )is 0\\.3%"
@@ -3300,7 +3310,8 @@
     "effective_date": "2019-01-01",
     "status": "CONFIRMED",
     "_pending_whitelist": "mof.go.tz is a .go.tz government portal but is NOT in sources/whitelist.json. Cap 290 is also on TanzLII (whitelisted) but that URL has not been fetched and will not be invented (CLAUDE.md section 3). Whitelist change = founder decision.",
-    "verified_as_at": "2026-08-16"
+    "verified_as_at": "2026-08-16",
+    "_v20_correction_note": "2026-12-21 (v20, founder-approved C16, served-fact CORRECTION): the fact said the law sets a CEILING of 0.3% and that each council sets its own below it. Finance Act 2025 (No. 11) Part XVI s.69(b) and s.70(b): 'deleting the words \"not exceeding 0.3 percent\" ... and substituting for them the words \"of 0.25 percent\"'; s.72(c)(i): '\"cap 0.3%\" ... substituting for it figure \"0.25%\"'. The KEY NAME is legacy (`..._is_a_cap_not_a_rate`) and is kept because pins and guards are keyed by it; the figure is a rate of 0.25%. The founder-approved statement council_service_levy_rate_current already said 0.25%."
   },
   "council_service_levy_non_corporate_conflict": {
     "fact": "Je mfanyabiashara mmoja mmoja hulipa ushuru wa huduma? Sheria yenyewe inagongana. Sheria ya Fedha za Serikali za Mitaa (Cap 290) inasema hulipwa na \"corporate entities au mtu yeyote anayefanya biashara akiwa na leseni\", lakini Jedwali la sheria hiyo hiyo linakataza halmashauri kutoza wasio-corporate. Duka la mtu mmoja ni non-corporate. Uliza halmashauri yako na omba maelezo kwa maandishi.",
@@ -5682,5 +5693,257 @@
     "verified_as_at": "2026-12-16",
     "coverage_batch": "v19_batch_6",
     "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: "
+  },
+  "vat_apply_within_30_days": {
+    "fact": "Nimefikia kizingiti cha VAT, nijisajili ndani ya siku ngapi? Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT).",
+    "correct_value": "Nimefikia kizingiti cha VAT, nijisajili ndani ya siku ngapi? Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT).",
+    "primary_source": "VAT Act R.E.2023 s.30(1) \"A person who is required to be registered for value added tax shall within thirty days from the date of such requirement, make application for registration to the Commissioner General.\"; s.30(3) \"An application for registration under this section may be made by a representative.\" Aliases: nisajili VAT lini; muda wa kuomba usajili wa VAT; nimevuka kizingiti cha VAT nifanye nini; siku ngapi kuomba VAT. Note: row 106 already carries \"not the 30-day figure\" only as a negation inside an English row.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "vat_required_from_first_day_of_month": {
+    "fact": "Nitatakiwa kusajiliwa VAT kuanzia lini? Kuanzia siku ya kwanza ya mwezi ambao mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita yamefikia TZS 200,000,000, au mauzo ya miezi 6 iliyoishia mwishoni mwa mwezi uliopita yamefikia TZS 100,000,000 (Sheria ya VAT; GN 448Y ya 2023).",
+    "correct_value": "Nitatakiwa kusajiliwa VAT kuanzia lini? Kuanzia siku ya kwanza ya mwezi ambao mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita yamefikia TZS 200,000,000, au mauzo ya miezi 6 iliyoishia mwishoni mwa mwezi uliopita yamefikia TZS 100,000,000 (Sheria ya VAT; GN 448Y ya 2023).",
+    "primary_source": "VAT Act s.28(2) \"A person is required, in respect of any month, to be registered for value added tax from the first day of that month if- (a) the person's turnover is equal to or greater than the registration threshold in the period of twelve months ending at the end of the previous month; or (b) ... equal to or greater than one half of the registration threshold in the period of six months ending at the end of the previous month.\"; s.28(4) the threshold \"shall be as prescribed in the regulations\"; GN 448Y reg 4 (reg 14: TZS 200,000,000; in operation 1 July 2023). The 100,000,000 is the half in s.28(2)(b). Aliases: kuanzia tarehe gani nasajiliwa VAT; nimefikia milioni 200 nasajiliwa lini; kizingiti cha VAT kinaanza lini kunihusu. Note: \"inatakiwa kuanzia siku ya kwanza ya mwezi\" is the Act's own wording.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "vat_turnover_what_counts": {
+    "fact": "Mauzo yanayohesabiwa kwa kizingiti cha VAT ni yapi? Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au yatakayofanywa) pamoja na huduma ulizonunua kutoka nje ya nchi ambazo zingekuwa za kodi. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).",
+    "correct_value": "Mauzo yanayohesabiwa kwa kizingiti cha VAT ni yapi? Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au yatakayofanywa) pamoja na huduma ulizonunua kutoka nje ya nchi ambazo zingekuwa za kodi. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).",
+    "primary_source": "s.28(5) \"turnover shall be the sum of- (a) total value of supplies made, or to be made, by the person in the course of an economic activity carried out during that period; and (b) total value of supplies of imported services made, or to be made, to the person during the period that would be taxable supplies if the person was a taxable person\"; s.28(6) excluded: \"(a) the value of a supply that would not be a taxable supply if the person were a taxable person; (b) the value of a sale of a capital asset of the person; (c) ... selling an economic activity ... as a going concern; and (d) ... permanently ceasing to carry on an economic activity.\" and the Act's definition \"taxable supply means a supply, other than an exempt supply ...\". I wrote \"yaliyosamehewa VAT\" for (a) because exempt supplies are outside \"taxable supply\"; zero-rated supplies are taxable supplies and are NOT excluded, and I did not say anything about them. Aliases: mauzo gani yanahesabiwa kwa VAT; mapato ya mtaji yanahesabiwa kizingiti cha VAT; mauzo yaliyosamehewa VAT yanahesabiwa; turnover ya VAT inajumuisha nini.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "vat_change_notification_14_days": {
+    "fact": "Nikibadilisha jina, anwani au shughuli ya biashara yangu, nimjulishe TRA ndani ya siku ngapi kuhusu VAT? Mtu aliyesajiliwa VAT anamjulisha Kamishna Mkuu kwa maandishi ndani ya siku 14 tangu mabadiliko: jina la mtu, la biashara au la kibiashara; anwani au mawasiliano; mahali pa kufanyia shughuli Tanzania Bara; aina ya shughuli; na hali yake ya usajili (Sheria ya VAT).",
+    "correct_value": "Nikibadilisha jina, anwani au shughuli ya biashara yangu, nimjulishe TRA ndani ya siku ngapi kuhusu VAT? Mtu aliyesajiliwa VAT anamjulisha Kamishna Mkuu kwa maandishi ndani ya siku 14 tangu mabadiliko: jina la mtu, la biashara au la kibiashara; anwani au mawasiliano; mahali pa kufanyia shughuli Tanzania Bara; aina ya shughuli; na hali yake ya usajili (Sheria ya VAT).",
+    "primary_source": "s.37 \"A registered person shall notify the Commissioner General in writing within fourteen days of the occurrence of the following changes- (a) the name of the registered person, business name, or trading name of the person; (b) the address or other contact details of that person; (c) one or more places through which the person carries on an economic activity in Mainland Tanzania; (d) the nature of one or more of the economic activities carried on by the person; (e) the person's status as a registered person; and (f) any other changes as prescribed in the regulations.\" Aliases: kubadilisha anwani VAT; nimehamisha duka nimjulishe TRA; mabadiliko ya taarifa za VAT; siku 14 VAT.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "vat_cancel_registration": {
+    "fact": "Nimeacha biashara au mauzo yamepungua, nafutaje usajili wa VAT? Ukiacha kabisa kufanya mauzo ya kodi, omba kufutiwa usajili ndani ya siku 14 tangu uache. Ukishindwa kudumisha kizingiti cha usajili unaweza pia kuomba kufutiwa. Ukisajiliwa kwa miezi 12 au zaidi, Kamishna Mkuu akiridhika kwamba hutakiwi kusajiliwa, atakufutia kwa taarifa ya maandishi; ukisajiliwa kwa chini ya miezi 12, anaweza kukufutia akiona inafaa (Sheria ya VAT; Kanuni za VAT 2015).",
+    "correct_value": "Nimeacha biashara au mauzo yamepungua, nafutaje usajili wa VAT? Ukiacha kabisa kufanya mauzo ya kodi, omba kufutiwa usajili ndani ya siku 14 tangu uache. Ukishindwa kudumisha kizingiti cha usajili unaweza pia kuomba kufutiwa. Ukisajiliwa kwa miezi 12 au zaidi, Kamishna Mkuu akiridhika kwamba hutakiwi kusajiliwa, atakufutia kwa taarifa ya maandishi; ukisajiliwa kwa chini ya miezi 12, anaweza kukufutia akiona inafaa (Sheria ya VAT; Kanuni za VAT 2015).",
+    "primary_source": "s.39(1)-(3) \"(1) A registered person who permanently ceases to make taxable supplies shall apply for the cancellation of its registration ... (2) ... within fourteen days after the date on which the person permanently ceased ... (3) A registered person who fails to maintain the registration threshold may apply for the cancellation of his registration\"; s.40 \"(a) at least twelve months, the Commissioner General shall, by notice in writing, cancel the person's registration; or (b) less than twelve months, the Commissioner General may, by notice in writing, cancel the person's registration, where satisfied that, it is appropriate to do so\"; GN 225 of 2015 reg 15(1) \"(a) permanently ceases to make taxable supplies; or (b) fails to maintain the registration threshold, shall apply for the cancellation of registration in a form ITX246.02.E\" (OCR of the scan; the form number is read from the OCR text of the Schedule). Aliases: kufuta usajili wa VAT; kufunga biashara VAT; nimeacha kuuza VAT; deregister VAT. **Check on the form number:** the GN 225 scan is OCR only; I would not state \"ITX246.02.E\" unless you want it, since an OCR error there would be invisible (the Schedule's own title reads \"Application for Cancelation of VAT Registration\"). Say if I should drop it.\n\n### VAT withholding",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. Form number ITX246.02.E deliberately omitted (GN 225 of 2015 is an OCR-only scan); founder 2026-12-20."
+  },
+  "vat_withholding_agent_who": {
+    "fact": "Nani ni wakala wa kuzuia VAT (withholding agent)? Ni Wizara inayohusika na fedha; taasisi ya Serikali inayobaki na sehemu au mapato yake yote iliyokusanya; na mtu aliyesajiliwa ambaye Kamishna Mkuu amemteua kwa tangazo (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025).",
+    "correct_value": "Nani ni wakala wa kuzuia VAT (withholding agent)? Ni Wizara inayohusika na fedha; taasisi ya Serikali inayobaki na sehemu au mapato yake yote iliyokusanya; na mtu aliyesajiliwa ambaye Kamishna Mkuu amemteua kwa tangazo (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025).",
+    "primary_source": "Finance Act 2025 (No. 11) s.123(b): \"\"withholding agent\" means- (a) the Ministry responsible for finance; (b) a Government entity which retains whole or part of its collected revenue; and (c) a registered person as may be appointed by the Commissioner General by notice;\". Aliases: wakala wa zuio VAT ni nani; nani anazuia VAT; kampuni yangu ni wakala wa VAT; mnunuzi anayezuia VAT; withholding agent. Note: the served rows say only \"qualifying buyer\" with no definition.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "vat_withholding_only_when_buyer_is_agent": {
+    "fact": "Mteja wangu si taasisi ya Serikali, atazuia VAT? Kuzuiwa VAT kunatumika tu mauzo ya Tanzania Bara kwa kiwango cha kawaida yanapouzwa kwa wakala wa kuzuia VAT. Ukimuuzia mteja ambaye si wakala, hakuna kuzuiwa: unatoza VAT ya asilimia 18 kama kawaida (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025 na 2026).",
+    "correct_value": "Mteja wangu si taasisi ya Serikali, atazuia VAT? Kuzuiwa VAT kunatumika tu mauzo ya Tanzania Bara kwa kiwango cha kawaida yanapouzwa kwa wakala wa kuzuia VAT. Ukimuuzia mteja ambaye si wakala, hakuna kuzuiwa: unatoza VAT ya asilimia 18 kama kawaida (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025 na 2026).",
+    "primary_source": "FA2025 s.124 adding VAT Act s.5(5): \"Where the supply that is taxable at a standard rate is made in Mainland Tanzania to a withholding agent, the rate shall be eighteen percent but the withholding agent shall be required to withhold the rate of three percent on supply of goods and the rate of six percent in respect of supply of service ...\"; FA2026 s.91(a) amends its closing words (goods 15%, service 12% to the supplier) and s.91(b) adds s.5(7) (mixed supplies 3:2, already served, row 208). **Inference flagged:** \"unatoza VAT ya asilimia 18 kama kawaida\" follows from s.5(5) applying only \"to a withholding agent\" plus the standard rate; the Act text I read does not say it in a sentence of its own. Aliases: mteja binafsi anazuia VAT; nani anazuia VAT kati ya mimi na mteja; VAT ya zuio inanihusu; biashara ndogo VAT ya zuio.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "vat_withholding_certificate_needed_to_subtract": {
+    "fact": "Naweza kupunguza VAT iliyozuiwa kwenye ritani yangu bila cheti? Hapana. Unapunguza kiasi kilichozuiwa na wakala kwenye ritani ya VAT ikiwa tu una cheti halali cha VAT ya zuio wakati unawasilisha ritani ya kipindi hicho. Cheti ambacho hakina taarifa zinazotakiwa hakitumiki kudai kiasi kilichozuiwa (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025).",
+    "correct_value": "Naweza kupunguza VAT iliyozuiwa kwenye ritani yangu bila cheti? Hapana. Unapunguza kiasi kilichozuiwa na wakala kwenye ritani ya VAT ikiwa tu una cheti halali cha VAT ya zuio wakati unawasilisha ritani ya kipindi hicho. Cheti ambacho hakina taarifa zinazotakiwa hakitumiki kudai kiasi kilichozuiwa (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025).",
+    "primary_source": "FA2025 s.131(a) adding VAT Act s.70(2): \"A taxable person shall not substract withheld output tax in the calculations made under section 71, unless at the time of filing the value added tax return for the relevant tax period, such person holds a valid value added tax withholding certificate.\"; s.134 adding s.90B(2): \"A withholding tax certificate which does not comply with the requirement under subsection (1), shall not be used to claim an output tax withheld.\" The contents and the issue date are already in served row 80 (English/mixed; W3b) and are not repeated. Aliases: cheti cha VAT ya zuio ni lazima; nimepoteza cheti cha VAT ya zuio; kupunguza VAT iliyozuiwa; sina cheti nimezuiwa VAT.\n\n### EFD",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "efd_device_failure_steps": {
+    "fact": "Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).",
+    "correct_value": "Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).",
+    "primary_source": "GN 352J of 2025 reg 7, substituting reg 36(1): \"A user shall, in case of fiscal device failure which may not be remedied without breaking the seal- (a) immediately cease the use of the device and record the time of the failure in the Electronic Fiscal Device Management System; (b) report the failure in the manner provided under regulation 35(7) ...\"; GN 101/2016 reg 35(7) \"Where a user's Electronic Fiscal Device fails to operate for any reasons, the user shall within a period of twenty four hours, report the incidence in writing to the approved supplier and the Commissioner General.\"; reg 42(1) \"A user may, temporarily, be allowed to use an alternative means of transacting business by using manual receipt or invoice where ... (the) user has reported to the Commissioner General that the device has failed to operate for any reason acceptable by the Commissioner General\" (also while the device is under inspection, seized or in maintenance); reg 42(2) \"the user is required to key in the Electronic Fiscal Device, all the information contained in the manually issued receipts and invoices\". **Check:** reg 35(7) was not amended by GN 352J (reg 6 amends 35(1), (2), (4), (6)). The record is now kept in the EFD management system rather than the inspection booklet (the 2016 text). Aliases: EFD imeharibika; mashine ya risiti imeacha kufanya kazi; EFD imeharibika natoa risiti gani; muhuri wa EFD; hitilafu ya mashine ya risiti.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "efd_wrong_entry_correction_20_days": {
+    "fact": "Nimekosea kuingiza taarifa kwenye mashine ya EFD, nirekebishe vipi? Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe; wakati huo huo ingiza taarifa sahihi kwenye mashine na umpe mteja risiti sahihi (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).",
+    "correct_value": "Nimekosea kuingiza taarifa kwenye mashine ya EFD, nirekebishe vipi? Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe; wakati huo huo ingiza taarifa sahihi kwenye mashine na umpe mteja risiti sahihi (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).",
+    "primary_source": "GN 352J reg 7, new reg 36(5): \"Where a user mistakenly enters an erroneous data or information into a fiscal device, he shall proceed to print the erroneous information and within twenty days submit the records for further reconciliation and rectification with the Commissioner General, meanwhile he shall proceed to enter correct data and information into his fiscal device and thereby issue a correct fiscal receipt to a customer.\" Aliases: kosa kwenye risiti ya EFD; nimeingiza bei isiyo sahihi EFD; kurekebisha risiti ya mashine; siku 20 EFD. Note: \"siku 20\" is the Regulation's own word (not \"working days\").",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "efd_customer_must_demand_receipt": {
+    "fact": "Mteja nikinunua, ni wajibu wangu kudai risiti ya EFD? Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka. Ukinyimwa risiti, toa taarifa haraka kwa Kamishna Mkuu kwa njia ya haraka zaidi. Anayeshindwa kudai au kutoa taarifa ya kunyimwa risiti anakosa: faini ya asilimia 20 ya kodi iliyokwepwa au alama 2 (TZS 40,000, kwa kuwa kila alama ni TZS 20,000), kiasi kikubwa zaidi kati ya hivyo viwili (Sheria ya Usimamizi wa Kodi; Sheria ya Fedha 2024 kwa thamani ya alama).",
+    "correct_value": "Mteja nikinunua, ni wajibu wangu kudai risiti ya EFD? Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka. Ukinyimwa risiti, toa taarifa haraka kwa Kamishna Mkuu kwa njia ya haraka zaidi. Anayeshindwa kudai au kutoa taarifa ya kunyimwa risiti anakosa: faini ya asilimia 20 ya kodi iliyokwepwa au alama 2 (TZS 40,000, kwa kuwa kila alama ni TZS 20,000), kiasi kikubwa zaidi kati ya hivyo viwili (Sheria ya Usimamizi wa Kodi; Sheria ya Fedha 2024 kwa thamani ya alama).",
+    "primary_source": "GN 101/2016 reg 55(1) \"A person to whom a fiscal receipt or invoice is issued shall demand and retain the receipt or invoice in his possession and shall, upon a request made by the Commissioner General or any officer authorised ..., produce the said receipt\"; reg 55(2) \"A person who demands a fiscal receipt or fiscal invoice upon purchasing goods or services and is denied, that person, shall immediately, report to the Commissioner General through the quickest means of such incident.\"; TAA R.E.2023 s.97(4) \"A person who fails to demand or report a denial of issuance of a fiscal receipt upon payment or receipt of goods or service, commits an offence and on conviction shall be liable to a fine of twenty percent of the tax evaded or 2 currency points, whichever is greater.\"; currency point TZS 20,000 (Finance Act 2024 s.97). **DISCREPANCY FOR YOUR CALL (R2):** the 2016 Regulation 50 says the penalty for the same failure is \"payment of twice the amount of the tax evaded\"; the Act's figure (above, in R.E.2023) is a fine of 20% of the tax evaded or 2 currency points. I used the **Act**, the instrument that sets a penalty, and did not use the \"stricter wins\" rule because that rule is for deadlines. Say if you want the Regulation's figure or both. Aliases: kudai risiti EFD; mteja asipodai risiti; nimenyimwa risiti ya mashine; kuhifadhi risiti ya EFD; muuzaji anakataa kunipa risiti.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. Regulation discrepancy (record only, NOT in served text): GN 101/2016 reg 50 says \"payment of twice the amount of the tax evaded\"; the Act (TAA R.E.2023 s.97(4), currency point TZS 20,000 per FA2024 s.97) says 20% of the tax evaded or 2 currency points, whichever is greater. The Act sets the penalty; founder 2026-12-20 chose the Act figure."
+  },
+  "efd_manual_receipt_particulars": {
+    "fact": "Nikiruhusiwa kutoa risiti ya mkono, ichukue taarifa gani? Risiti ya mkono na nakala yake zinaandikwa: tarehe ya malipo; jina kamili na anwani ya muuzaji; maelezo kamili ya bidhaa au huduma na ubora na thamani yake au kiasi kilichotozwa; jina kamili na anwani ya mnunuzi; TIN; na taarifa nyingine ambazo Kamishna Mkuu atazitangaza. Ni kwa waliotengwa na wajibu wa kutoa risiti ya mashine tu (Sheria ya Usimamizi wa Kodi).",
+    "correct_value": "Nikiruhusiwa kutoa risiti ya mkono, ichukue taarifa gani? Risiti ya mkono na nakala yake zinaandikwa: tarehe ya malipo; jina kamili na anwani ya muuzaji; maelezo kamili ya bidhaa au huduma na ubora na thamani yake au kiasi kilichotozwa; jina kamili na anwani ya mnunuzi; TIN; na taarifa nyingine ambazo Kamishna Mkuu atazitangaza. Ni kwa waliotengwa na wajibu wa kutoa risiti ya mashine tu (Sheria ya Usimamizi wa Kodi).",
+    "primary_source": "TAA R.E.2023 s.44(3)-(4): \"(3) A person who is excluded from issuing fiscal receipt shall issue manual receipt. (4) A person issuing the manual receipt shall enter or cause to be entered in the receipt and duplicate copy the following particulars-: (a) the date on which the payment is made; (b) full name and address of the person who sold the goods or rendered the services; (c) full description of the goods sold or the services rendered and a statement of the quality and value of the goods or, the amount charged in respect of the services rendered; (d) full name and address of the person to whom the goods were sold or to whom the services were rendered; (e) Taxpayer Identification Number; and (f) such other particulars as the Commissioner General may, by a notice, specify.\" The temporary manual receipt while a device is down (fact 9) is a different case; the last sentence keeps the two apart. Aliases: risiti ya mkono ina nini; fomu ya risiti ya mkono; risiti ya duplicate; risiti ya mkono TRA. **Why flagged extra:** served row 58 says \"risiti ya mkono yenye nakala\" with no contents.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "efd_device_not_transferable_and_visible": {
+    "fact": "Naweza kumpa mtu mwingine mashine yangu ya EFD aitumie? Hapana. Mtumiaji hahamishi mashine ya fiscal kwa mtu mwingine kwa matumizi yoyote wala haruhusu mtu mwingine aitumie. Mashine iwekwe mahali panapofikika na panapoonekana kwa urahisi na wateja kwenye mahali pa kazi, na bango la TRA la kudai risiti libandikwe mahali panapoonekana (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).",
+    "correct_value": "Naweza kumpa mtu mwingine mashine yangu ya EFD aitumie? Hapana. Mtumiaji hahamishi mashine ya fiscal kwa mtu mwingine kwa matumizi yoyote wala haruhusu mtu mwingine aitumie. Mashine iwekwe mahali panapofikika na panapoonekana kwa urahisi na wateja kwenye mahali pa kazi, na bango la TRA la kudai risiti libandikwe mahali panapoonekana (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).",
+    "primary_source": "GN 352J reg 7, new reg 36(6) \"A user shall not transfer a fiscal device to any other person for any use or allow the fiscal device to be used by another person.\"; reg 36(7) \"A user shall ensure that the fiscal device is placed at a place which is accessible and easily seen by customers at his place of work.\"; GN 101/2016 reg 35(8)-(9): \"Every user of electronic fiscal device shall affix a poster provided by the Commissioner General ... (9) ... at a conspicuous place so as to be visible by customers.\" Aliases: kukopesha mashine ya EFD; kuhamisha EFD; EFD iwe wapi dukani; bango la kudai risiti.\n\n## Retrieval probes\n`docs/answer_statements/v20_batch_01_probes.json`: two phrasings per key, authored from the statement text above (never from any gate, hold-out or conversation item). **Not yet measured:** the rank gate (rank <= 3 against the full served index, e5) runs in the one batched dry run at the end (the local network blocks the e5 download, so it goes on Kaggle CPU or the local harness when commit memory allows). I will not claim a rank before then.\n\n## Decisions I need from you\n1. Approve / edit / reject each of the 14 (extras 2b, 12, 13 are mine; drop them if you want to hold to the targets).\n2. #11: Act figure (20% of tax evaded or 2 points) vs Regulation 50 (\"twice the tax evaded\"), or both.\n3. #5: keep or drop the form number ITX246.02.E (OCR-read).\n4. #7: is the sentence \"unatoza VAT ya asilimia 18 kama kawaida\" acceptable as an inference from s.5(5)?",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_01",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "nssf_deduct_employee_share_timing": {
+    "fact": "Nimesahau kukata NSSF ya mfanyakazi mwezi huu, naweza kuikata baadaye? Ndiyo, ndani ya mipaka: mwajiri anakata sehemu ya mfanyakazi ya NSSF kutoka mshahara wa mwezi wa michango husika, au kutoka mshahara wa kipindi chochote ndani ya miezi 6 baada ya mwezi huo kuisha, si vinginevyo. Akikata baada ya mwezi huo, akate kwa awamu zisizopungua nne takriban sawa, isipokuwa mfanyakazi akubali awamu chache au mkupuo mmoja. Sehemu aliyokata anaishikilia kwa amana kwa ajili ya Mfuko (Sheria ya NSSF).",
+    "correct_value": "Nimesahau kukata NSSF ya mfanyakazi mwezi huu, naweza kuikata baadaye? Ndiyo, ndani ya mipaka: mwajiri anakata sehemu ya mfanyakazi ya NSSF kutoka mshahara wa mwezi wa michango husika, au kutoka mshahara wa kipindi chochote ndani ya miezi 6 baada ya mwezi huo kuisha, si vinginevyo. Akikata baada ya mwezi huo, akate kwa awamu zisizopungua nne takriban sawa, isipokuwa mfanyakazi akubali awamu chache au mkupuo mmoja. Sehemu aliyokata anaishikilia kwa amana kwa ajili ya Mfuko (Sheria ya NSSF).",
+    "primary_source": "NSSF Act Cap.50 R.E.2023 s.13(1): \"A contributing employer who is liable to make or has made a statutory contribution in respect of an insured person may deduct the employees' share of the statutory contribution- (a) from the wages due from him to the employee in respect of the contribution period to which the statutory contribution relates; or (b) from the wages due from him to the employee in respect of any period within six months after the end of the contribution period to which the statutory contribution relates, but not otherwise, and where a deduction is made under paragraph (b) it shall be made in not less than four approximately equal installments unless the employee agrees to it being deducted in a fewer number or in one lump sum.\" s.13(2): \"...the employer shall hold that share on trust for the purposes of this Act.\"",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 15).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_02",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "nssf_deducted_but_not_remitted_benefits": {
+    "fact": "Mwajiri amenikata NSSF lakini hajapeleka, nitapoteza mafao? Mkurugenzi Mkuu wa NSSF akiridhika kwamba mchango wa mfanyakazi ulikatwa kutoka mapato yake lakini mwajiri hakuupeleka pamoja na mchango wa mwajiri, anaweza kuhesabu michango hiyo kama imelipwa kikamilifu au kwa sehemu kwa ajili ya madai ya mafao. Hilo halimzuii NSSF kuchukua hatua kumdai mwajiri kiasi hicho (Sheria ya NSSF).",
+    "correct_value": "Mwajiri amenikata NSSF lakini hajapeleka, nitapoteza mafao? Mkurugenzi Mkuu wa NSSF akiridhika kwamba mchango wa mfanyakazi ulikatwa kutoka mapato yake lakini mwajiri hakuupeleka pamoja na mchango wa mwajiri, anaweza kuhesabu michango hiyo kama imelipwa kikamilifu au kwa sehemu kwa ajili ya madai ya mafao. Hilo halimzuii NSSF kuchukua hatua kumdai mwajiri kiasi hicho (Sheria ya NSSF).",
+    "primary_source": "NSSF Act R.E.2023 s.15: \"Where the Director General is satisfied that an employee's contribution has been deducted from his earnings, but the employer has failed to pay the contribution together with the paid employer's contributions to the Fund, he may treat the unpaid contributions as wholly or partially paid for the purpose of any claim to the payment of benefits provided that this shall be without prejudice to any action to recover the amount due from the employer.\" (a discretion: \"may\").",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 15).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_02",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "nssf_register_employees_without_delay": {
+    "fact": "Nimeajiri mfanyakazi mpya, nimsajili NSSF lini? Mwajiri aliyesajiliwa NSSF anamsajili bila kuchelewa kila mtu aliye mfanyakazi wake au atakayekuwa mfanyakazi wake, kwa kumjulisha Mkurugenzi Mkuu taarifa za mfanyakazi zilizoagizwa. Sheria inasema \"bila kuchelewa\" na haitaji idadi ya siku. Kila mwanachama anapewa namba ya usajili (Sheria ya NSSF).",
+    "correct_value": "Nimeajiri mfanyakazi mpya, nimsajili NSSF lini? Mwajiri aliyesajiliwa NSSF anamsajili bila kuchelewa kila mtu aliye mfanyakazi wake au atakayekuwa mfanyakazi wake, kwa kumjulisha Mkurugenzi Mkuu taarifa za mfanyakazi zilizoagizwa. Sheria inasema \"bila kuchelewa\" na haitaji idadi ya siku. Kila mwanachama anapewa namba ya usajili (Sheria ya NSSF).",
+    "primary_source": "NSSF Act R.E.2023 s.11(6): \"A contributing employer who registers or is registered under the provisions of this section shall, without delay, register as an insured person every person who is or who subsequently becomes an employee in his service, by notifying the Director General of the particulars of such employees as may be prescribed.\"; s.6(2): \"Every insured person shall be issued with a registration number upon registration.\"",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 15).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_02",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "sdl_deductible_for_income_tax": {
+    "fact": "SDL niliyolipa inapunguza kodi ya mapato ya biashara yangu? Ndiyo: SDL iliyotozwa na kulipwa inaondolewa kama gharama wakati wa kukokotoa mapato yanayotozwa kodi ya mapato (Sheria ya Elimu na Mafunzo ya Ufundi Stadi (VET), kwa kanuni za makato za Sheria ya Kodi ya Mapato).",
+    "correct_value": "SDL niliyolipa inapunguza kodi ya mapato ya biashara yangu? Ndiyo: SDL iliyotozwa na kulipwa inaondolewa kama gharama wakati wa kukokotoa mapato yanayotozwa kodi ya mapato (Sheria ya Elimu na Mafunzo ya Ufundi Stadi (VET), kwa kanuni za makato za Sheria ya Kodi ya Mapato).",
+    "primary_source": "Vocational Education and Training Act Cap.82 R.E.2023 s.14(6): \"The levy imposed and paid pursuant to this Act, shall be deducted for the purpose of ascertaining the taxable income in accordance with section 11 of the Income Tax Act.\" (ITA R.E.2023 s.11 is 'General principles of deductions': the cross-reference still points at that section, checked in the ITA R.E.2023 contents.) Founder 2026-12-20: Swahili title 'Sheria ya Elimu na Mafunzo ya Ufundi Stadi (VET)'.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 15).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_02",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "sdl_no_return_if_not_required": {
+    "fact": "Nina wafanyakazi chini ya 10, lazima niwasilishe ritani ya SDL? Hapana: mwajiri asiyetakiwa kulipa SDL hatakiwi kuwasilisha ritani ya SDL. Mwajiri anayetakiwa kulipa (mwenye wafanyakazi 10 au zaidi, isipokuwa waliosamehewa) huwasilisha ritani ya jumla ya mishahara ghafi ya mwezi uliopita na kulipa SDL ifikapo tarehe 7 ya kila mwezi (Sheria ya VET).",
+    "correct_value": "Nina wafanyakazi chini ya 10, lazima niwasilishe ritani ya SDL? Hapana: mwajiri asiyetakiwa kulipa SDL hatakiwi kuwasilisha ritani ya SDL. Mwajiri anayetakiwa kulipa (mwenye wafanyakazi 10 au zaidi, isipokuwa waliosamehewa) huwasilisha ritani ya jumla ya mishahara ghafi ya mwezi uliopita na kulipa SDL ifikapo tarehe 7 ya kila mwezi (Sheria ya VET).",
+    "primary_source": "VET Act Cap.82 R.E.2023 s.16(1): \"An employer save for an employer who is not required to pay levy file with the Commissioner on or before the seventh day of each month a return setting out the total gross monthly emoluments payable by the employer to employees in respect of the preceding month and the levy payable with respect thereto.\"; s.14(1): levy is charged \"from every employer who has in his employment ten or more employees\"; s.19 lists the exemptions (Finance Act 2024 s.112 added paragraph (k)). Finance Acts 2025 and 2026: no amendment of the VET Act (searched). READING TO CONFIRM: 'not required to pay levy' covers under-10 employers (s.14 charges only 10 or more) and exempt employers (s.19); the Act does not spell this sentence out.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 15).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_02",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "gn487a_wholesale_retail_exceptions": {
+    "fact": "Mgeni anaweza kuendesha supermarket au duka la jumla? Biashara ya kuuza bidhaa kwa jumla na rejareja imezuiwa kwa wasio raia, isipokuwa supermarket, maduka ya bidhaa maalum (specialised product outlets) na vituo vya jumla vya wazalishaji wa ndani (wholesale centers for local producers). Agizo halifafanui maneno hayo (Agizo la Leseni za Biashara (Marufuku ya Shughuli za Biashara kwa Wasio Raia), 2025, GN 487A).",
+    "correct_value": "Mgeni anaweza kuendesha supermarket au duka la jumla? Biashara ya kuuza bidhaa kwa jumla na rejareja imezuiwa kwa wasio raia, isipokuwa supermarket, maduka ya bidhaa maalum (specialised product outlets) na vituo vya jumla vya wazalishaji wa ndani (wholesale centers for local producers). Agizo halifafanui maneno hayo (Agizo la Leseni za Biashara (Marufuku ya Shughuli za Biashara kwa Wasio Raia), 2025, GN 487A).",
+    "primary_source": "GN 487A (published 28/7/2025), Schedule item 1: \"The business of sale of goods on a wholesale and retail basis, excluding supermarkets, specialised product outlets, and wholesale centers for local producers.\" The Order's para 2 defines only \"non-citizen\" (by the Tanzania Citizenship Act); it does not define the three excluded outlets. Edition asserted (assert_edition, 'GN No. 487A, published 28/7/2025').",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 15).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_02",
+    "_note": "MAINLAND ONLY. No discrepancy recorded."
+  },
+  "gn487a_licensing_authority_no_issue_renew": {
+    "fact": "Mgeni anaweza kupata au kuhuisha leseni ya shughuli zilizozuiwa na GN 487A? Hapana: mamlaka za leseni hazitoi wala kuhuisha leseni kwa mgeni kwa shughuli yoyote kati ya 15 zilizozuiwa. Mgeni mwenye leseni halali ya shughuli hizo aliyonayo wakati Agizo linaanza kutumika anaendelea nayo hadi leseni hiyo itakapoisha (Agizo la Leseni za Biashara (Marufuku ya Shughuli za Biashara kwa Wasio Raia), 2025, GN 487A).",
+    "correct_value": "Mgeni anaweza kupata au kuhuisha leseni ya shughuli zilizozuiwa na GN 487A? Hapana: mamlaka za leseni hazitoi wala kuhuisha leseni kwa mgeni kwa shughuli yoyote kati ya 15 zilizozuiwa. Mgeni mwenye leseni halali ya shughuli hizo aliyonayo wakati Agizo linaanza kutumika anaendelea nayo hadi leseni hiyo itakapoisha (Agizo la Leseni za Biashara (Marufuku ya Shughuli za Biashara kwa Wasio Raia), 2025, GN 487A).",
+    "primary_source": "GN 487A para 3(2): \"Upon coming into effect of this Order, licensing authorities shall not issue or renew a licence for a non-citizen to carry out any of the business activities prohibited under this Order.\"; para 4: \"Upon coming into effect of this Order, a non-citizen who holds a valid licence in respect of any of the business activities specified in the Schedule shall continue carrying out such activity up to such time when the licence expires.\" OVERLAP: served row 57 (gn487a_transitional_provision) says the same in English; if you approve this, row 57 is replaced by this statement in W3b instead of being rewritten twice.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 15).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_02",
+    "_note": "MAINLAND ONLY. REPLACES served row 57 gn487a_transitional_provision (founder 2026-12-20): W3b skips row 57."
+  },
+  "company_name_reservation_period": {
+    "fact": "Jina la kampuni nililohifadhi BRELA linakaa kwa muda gani? Msajili anaweza kuhifadhi jina kwa ombi la maandishi kwa siku 30, au muda mrefu zaidi usiozidi siku 60 akiruhusu kwa sababu maalum; wakati huo hakuna kampuni nyingine inayoruhusiwa kusajiliwa kwa jina hilo (Sheria ya Makampuni).",
+    "correct_value": "Jina la kampuni nililohifadhi BRELA linakaa kwa muda gani? Msajili anaweza kuhifadhi jina kwa ombi la maandishi kwa siku 30, au muda mrefu zaidi usiozidi siku 60 akiruhusu kwa sababu maalum; wakati huo hakuna kampuni nyingine inayoruhusiwa kusajiliwa kwa jina hilo (Sheria ya Makampuni).",
+    "primary_source": "Companies Act Cap.212 R.E.2023 s.32(1) (s.30 in the earlier edition): \"The Registrar may, on written application, reserve a name pending registration of a company or a change of name by a company, and any such reservation shall remain in force for a period of thirty days or such longer period not exceeding sixty days, as the Registrar may, for special reasons, allow, and during such period no other company shall be entitled to be registered with that name.\" Edition asserted (companies_act_cap212_re2023.pdf, R.E. 2023). No Finance Act 2024/2025/2026 Part amends the Companies Act (searched). RECORD-ONLY DISCREPANCY (not in the served text): BRELA's FAQ booklet (undated; answer 18) says a reserved name 'huweza kuhifadhiwa kwa siku 60' for TZS 50,000. The Act sets 30 days, up to 60 with special reasons; the statement follows the Act (the stricter limb). The fee is a separate statement (company_name_maintenance_fee) and is not repeated here.",
+    "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 15).",
+    "status": "CONFIRMED",
+    "jurisdiction": "mainland",
+    "effective_date": "in force",
+    "verified_as_at": "2026-12-20",
+    "coverage_batch": "v20_batch_02",
+    "_note": "MAINLAND ONLY. FAQ booklet says 60 days; Act says 30 days up to 60 (founder confirmed the Act 2026-12-20). Record only."
   }
 }

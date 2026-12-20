@@ -1,0 +1,185 @@
+{
+ "_what": "v20 batch 07 (W3b-5) founder-approved rewrites (pinned in approvals.json batch 20). #28 council_service_levy_non_corporate_conflict REMOVED (the approved statements council_service_levy_who_pays_threshold and ..._non_corporate_schedule_conflict_current are already served). C16 (#27), C17, C18, C20, C21 approved. NOT in the served index until the one batched regen (R48).",
+ "rows": {
+  "gn487a_prohibited_activity_4": {
+   "statement": "Shughuli ya 4 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Biashara ya saluni, isipokuwa ikiendeshwa hotelini au kwa madhumuni ya utalii.",
+   "row": 134,
+   "old": "gn487a prohibited activity 4: Prohibited activity 4: Salon business unless conducted in a hotel or for tourism purposes",
+   "num": 1
+  },
+  "gn487a_prohibited_activity_5": {
+   "statement": "Shughuli ya 5 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Usafi wa nyumba, ofisi na mazingira.",
+   "row": 135,
+   "old": "gn487a prohibited activity 5: Prohibited activity 5: Home, office and environmental cleanliness",
+   "num": 2
+  },
+  "gn487a_prohibited_activity_6": {
+   "statement": "Shughuli ya 6 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uchimbaji mdogo wa madini (small-scale mining).",
+   "row": 136,
+   "old": "gn487a prohibited activity 6: Prohibited activity 6: Small-scale mining",
+   "num": 3
+  },
+  "gn487a_prohibited_activity_7": {
+   "statement": "Shughuli ya 7 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Huduma za posta na usafirishaji wa vifurushi ndani ya nchi.",
+   "row": 137,
+   "old": "gn487a prohibited activity 7: Prohibited activity 7: Postal activities and parcel delivery within the country",
+   "num": 4
+  },
+  "gn487a_prohibited_activity_8": {
+   "statement": "Shughuli ya 8 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uongozaji wa watalii ndani ya nchi.",
+   "row": 138,
+   "old": "gn487a prohibited activity 8: Prohibited activity 8: Tour guiding within the country",
+   "num": 5
+  },
+  "gn487a_prohibited_activity_9": {
+   "statement": "Shughuli ya 9 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Kuanzisha na kuendesha redio na televisheni.",
+   "row": 139,
+   "old": "gn487a prohibited activity 9: Prohibited activity 9: Establishment and operation of radio and television",
+   "num": 6
+  },
+  "gn487a_prohibited_activity_10": {
+   "statement": "Shughuli ya 10 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uendeshaji wa makumbusho au maduka ya curio.",
+   "row": 140,
+   "old": "gn487a prohibited activity 10: Prohibited activity 10: Operation of museums or curio shops",
+   "num": 7
+  },
+  "gn487a_prohibited_activity_11": {
+   "statement": "Shughuli ya 11 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Udalali au uwakala katika biashara na mali isiyohamishika.",
+   "row": 141,
+   "old": "gn487a prohibited activity 11: Prohibited activity 11: Brokerage or agency in businesses and real estate",
+   "num": 8
+  },
+  "gn487a_prohibited_activity_12": {
+   "statement": "Shughuli ya 12 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Huduma za clearing and forwarding.",
+   "row": 142,
+   "old": "gn487a prohibited activity 12: Prohibited activity 12: Clearing and forwarding services",
+   "num": 9
+  },
+  "gn487a_prohibited_activity_13": {
+   "statement": "Shughuli ya 13 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Ununuzi wa mazao shambani (on-farm crop purchasing).",
+   "row": 143,
+   "old": "gn487a prohibited activity 13: Prohibited activity 13: On-farm crop purchasing operations",
+   "num": 10
+  },
+  "gn487a_prohibited_activity_14": {
+   "statement": "Shughuli ya 14 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Umiliki au uendeshaji wa mashine au vifaa vya kamari, isipokuwa ndani ya majengo ya kasino.",
+   "row": 144,
+   "old": "gn487a prohibited activity 14: Prohibited activity 14: Ownership or operation of gambling machines or devices, except within casino premises",
+   "num": 11
+  },
+  "gn487a_prohibited_activity_15": {
+   "statement": "Shughuli ya 15 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Umiliki na uendeshaji wa viwanda vidogo na vidogo sana (micro and small industries).",
+   "row": 145,
+   "old": "gn487a prohibited activity 15: Prohibited activity 15: Ownership and operation of micro and small industries",
+   "num": 12
+  },
+  "gn487a_total_prohibited_activities": {
+   "statement": "GN 487A inakataza wasio raia shughuli ngapi za biashara? Jedwali la GN 487A linaorodhesha shughuli 15 za biashara zilizozuiwa kwa wasio raia.",
+   "row": 146,
+   "old": "gn487a total prohibited activities: GN487A Schedule lists exactly 15 prohibited business activities for non-citizens",
+   "num": 13
+  },
+  "unpaid_contribution_penalty_frequency": {
+   "statement": "Adhabu ya NSSF ya kuchelewa kulipa inahesabiwa mara ngapi? Inahesabiwa kila mwezi au sehemu ya mwezi wa kuchelewa (Sheria ya NSSF).",
+   "row": 148,
+   "old": "unpaid contribution penalty frequency: each month or a part of a month",
+   "num": 14
+  },
+  "minimum_monthly_contributions_for_retirement_pension": {
+   "statement": "Ninahitaji michango mingapi ili kupata pensheni ya kustaafu ya NSSF? Angalau michango 180 ya kila mwezi (Sheria ya NSSF).",
+   "row": 149,
+   "old": "minimum monthly contributions for retirement pension: 180 monthly contributions",
+   "num": 15
+  },
+  "duration_of_maternity_cash_benefit": {
+   "statement": "Fao la uzazi la fedha la NSSF linalipwa kwa muda gani? Kwa wiki 12, kwa asilimia 100 ya wastani wa mapato ya kila siku (Sheria ya NSSF).",
+   "row": 152,
+   "old": "duration of maternity cash benefit: 12 weeks",
+   "num": 16
+  },
+  "employer_notification_deadline_before_retirement": {
+   "statement": "Mwajiri anatakiwa kuijulisha NSSF kuhusu kustaafu kwa mfanyakazi lini? Ndani ya miezi 6 kabla ya tarehe ya kustaafu, kwa maandishi (Sheria ya NSSF).",
+   "row": 154,
+   "old": "employer notification deadline before retirement: 6 months",
+   "num": 17
+  },
+  "fund_payment_deadline_after_retirement_notification": {
+   "statement": "NSSF inatakiwa kulipa pensheni ya kustaafu ndani ya muda gani? Ndani ya siku 60 baada ya tarehe ya kustaafu (Sheria ya NSSF).",
+   "row": 155,
+   "old": "fund payment deadline after retirement notification: 60 days",
+   "num": 18
+  },
+  "pensionable_age": {
+   "statement": "Umri wa pensheni wa NSSF ni miaka mingapi? Ni miaka 60 (Sheria ya NSSF).",
+   "row": 156,
+   "old": "pensionable age: 60 years",
+   "num": 19
+  },
+  "penalty_imprisonment_non_citizen": {
+   "statement": "Kifungo kwa mgeni anayevunja GN 487A ni cha muda gani? Ni kisichozidi miezi 6, kama mbadala wa faini ya si chini ya TZS 10,000,000, pamoja na kufutwa visa na kibali cha ukazi.",
+   "row": 159,
+   "old": "penalty imprisonment non citizen: six months",
+   "num": 20
+  },
+  "penalty_fine_tanzanian_citizen": {
+   "statement": "Faini kwa raia wa Tanzania anayemsaidia mgeni kuvunja GN 487A ni kiasi gani? Ni TZS 5,000,000.",
+   "row": 160,
+   "old": "penalty fine tanzanian citizen: five million TZS",
+   "num": 21
+  },
+  "penalty_imprisonment_tanzanian_citizen": {
+   "statement": "Kifungo kwa raia wa Tanzania anayemsaidia mgeni kuvunja GN 487A ni cha muda gani? Ni kisichozidi miezi 3, kama mbadala wa faini ya TZS 5,000,000.",
+   "row": 161,
+   "old": "penalty imprisonment tanzanian citizen: three months",
+   "num": 22
+  },
+  "gn487a_shareholder_vs_operator_distinction": {
+   "statement": "Mgeni anaweza kuwa mwanahisa wa kampuni inayofanya shughuli zilizozuiwa? GN 487A inawazuia wasio raia kufanya au kuendesha shughuli zilizoorodheshwa. Umiliki wa hisa au uwekezaji usio na ushiriki katika kampuni inayomilikiwa na kuendeshwa na Watanzania haujakatazwa waziwazi na GN 487A; katazo linamlenga anayefanya shughuli, si mwekezaji. Hata hivyo, mgeni ambaye ni mwanahisa na pia anasimamia au kuendesha biashara hiyo anahusika. Kwa miundo maalum, shauriana na wakili wa uhamiaji.",
+   "row": 162,
+   "old": "gn487a shareholder vs operator distinction: GN487A prohibits non-citizens from CONDUCTING or OPERATING the listed business activities. Passive shareholding or investment in a Tanzanian-owned and operated company is not explicitly prohibited by GN487A - the prohibition targets the person carrying out the activity, not the investor. However, a non-citizen who is a shareholder AND actively manages or operates the business would be covered. Consult an immigration lawyer for specific structures.",
+   "num": 23
+  },
+  "presumptive_tax_bands": {
+   "statement": "Kodi ya makadirio ni kiasi gani kwa mtu binafsi? Kwa mauzo ya mwaka: hadi TZS 4,000,000 ni TZS 0; zaidi ya TZS 4,000,000 hadi 7,000,000 ni TZS 100,000 (asiyetunza kumbukumbu) au asilimia 3 ya mauzo yanayozidi 4,000,000 (anayetunza kumbukumbu); zaidi ya TZS 7,000,000 hadi 11,000,000 ni TZS 250,000 (asiyetunza) au TZS 90,000 pamoja na asilimia 3 ya yanayozidi 7,000,000 (anayetunza); kuanzia TZS 11,000,001 hadi 200,000,000 ni asilimia 4.0 ya mauzo yote (Sheria ya Fedha 2026, kuanzia 1 Julai 2026). Mfanyabiashara mpya mwenye TIN aliyoipata kwa ajili ya kuanzisha biashara hii ndani ya miezi 12 anaweza kustahili msamaha wa TZS 0 (hadi TZS 200,000,000 za mauzo), lakini lazima aombe kwa Kamishna na aidhinishwe.",
+   "row": 167,
+   "old": "presumptive tax bands: Kodi ya makadirio (presumptive income tax) kwa mtu binafsi, kwa MAUZO ya mwaka: hadi TZS 4,000,000 = TZS 0; zaidi ya 4,000,000 hadi 7,000,000 = TZS 100,000 (asiyetunza kumbukumbu) au 3% ya mauzo yanayozidi 4,000,000 (anayetunza); zaidi ya 7,000,000 hadi 11,000,000 = TZS 250,000 (asiyetunza) au TZS 90,000 pamoja na 3% ya yanayozidi 7,000,000 (anayetunza); kuanzia 11,000,001 hadi 200,000,000 = 4.0% ya mauzo yote (ilikuwa asilimia 3.5, ilipanda WEF 1 Julai 2026). Pia: mfanyabiashara mpya mwenye TIN aliyoipata kwa ajili ya kuanzisha biashara hii ndani ya miezi 12 anaweza kustahili msamaha wa TZS 0 (hadi TZS 200,000,000 za mauzo) -- LAKINI si wa moja kwa moja, lazima aombe kwa Kamishna na aidhinishwe.",
+   "num": 24
+  },
+  "presumptive_tax_ceiling": {
+   "statement": "Kodi ya makadirio inamhusu mtu mwenye mauzo ya kiasi gani? Inamhusu mtu binafsi mwenye mauzo yasiyozidi TZS 200,000,000 kwa mwaka (Sheria ya Fedha 2026, kuanzia 1 Julai 2026). Mauzo yakizidi kiasi hicho, hutozwa kodi ya mapato kwa viwango vya kawaida vya mtu binafsi.",
+   "row": 168,
+   "old": "presumptive tax ceiling: Kodi ya makadirio hutumika tu kwa mtu binafsi mwenye mauzo yasiyozidi TZS 200,000,000 kwa mwaka (ilikuwa TZS 100,000,000, iliongezwa WEF 1 Julai 2026). Zaidi ya hapo hutozwa kodi ya mapato kwa viwango vya kawaida vya mtu binafsi.",
+   "num": 25
+  },
+  "presumptive_excluded_services": {
+   "statement": "Kodi ya makadirio inawahusu wataalamu huru? Hapana: kodi ya makadirio haimhusu mtu binafsi mkazi ambaye mapato yake yanatokana na taaluma huru (independent professions) au huduma za kitaalamu (technical), uendeshaji (management), ujenzi (construction) na mafunzo (training) zenye chanzo Tanzania.",
+   "row": 169,
+   "old": "presumptive excluded services: Kodi ya makadirio HAITUMIKI kwa wataalamu huru (independent professionals) wala watoa huduma za kitaalamu (technical), uendeshaji (management), ujenzi (construction) na mafunzo (training). Hawa hutozwa kodi kwa viwango vya kawaida vya mtu binafsi.",
+   "num": 26
+  },
+  "council_service_levy_is_a_cap_not_a_rate": {
+   "statement": "Ushuru wa huduma wa halmashauri ni asilimia ngapi? Ni asilimia 0.25 ya mauzo (turnover), bila VAT na ushuru wa bidhaa, Tanzania Bara (Sheria ya Fedha za Serikali za Mitaa, ilivyorekebishwa na Sheria ya Fedha 2025). Uliza ofisi ya mapato ya halmashauri yako kwa maelezo ya aina ya biashara yako.",
+   "row": 173,
+   "old": "council service levy is a cap not a rate: Ushuru wa huduma wa halmashauri (service levy): sheria inaweka KIKOMO cha asilimia 0.3 ya mauzo (bila VAT na ushuru wa bidhaa) — si kiwango kimoja cha kitaifa. Kila halmashauri hupanga chake kwa sheria ndogo, na nyingi hutoza chini ya kikomo hicho. Uliza ofisi ya mapato ya halmashauri yako kwa kiwango halisi.",
+   "num": 27
+  },
+  "market_dues_no_national_amount": {
+   "statement": "Ushuru wa soko au genge ni kiasi gani? Hakuna kiwango kimoja cha kitaifa. Kiasi hupangwa chini ya Sheria ya Masoko na sheria ndogo za kila halmashauri (zaidi ya halmashauri 180, kila moja na yake), na hubadilika mara kwa mara. Uliza meneja wa soko au ofisi ya mapato ya halmashauri yako.",
+   "row": 175,
+   "old": "market dues no national amount: Ushuru wa soko au genge ni kiasi gani? Hakuna kiwango kimoja cha kitaifa. Kiasi hupangwa chini ya Sheria ya Masoko (Cap 106) na sheria ndogo za kila halmashauri — zaidi ya halmashauri 180, kila moja na yake, na hubadilika mara kwa mara. Uliza meneja wa soko au ofisi ya mapato ya halmashauri yako.",
+   "num": 29
+  },
+  "market_dues_exemptions": {
+   "statement": "Nani hatozwi ushuru wa soko? Jedwali la Sheria ya Fedha za Serikali za Mitaa linakataza halmashauri kutoza wakulima wanaouza mazao yao mara kwa mara, magulio yanayosimamiwa na halmashauri za vijiji, na wauzaji wadogo wa vyakula vilivyopikwa kama maandazi na samaki wa kukaanga. Ukiwa katika makundi haya na unadaiwa, omba maelezo kwa maandishi.",
+   "row": 176,
+   "old": "market dues exemptions: Nani hatozwi ushuru wa soko: Jedwali la Sheria ya Fedha za Serikali za Mitaa (Cap 290) linakataza halmashauri kutoza wakulima wanaouza mazao yao mara kwa mara, magulio yanayosimamiwa na halmashauri za vijiji, na wauzaji wadogo wa vyakula vilivyopikwa kama maandazi na samaki wa kukaanga. Ukiwa katika makundi haya na unadaiwa, omba maelezo kwa maandishi.",
+   "num": 30
+  },
+  "business_licence_fee_national_schedule_local_collection": {
+   "statement": "Leseni ya biashara inagharimu kiasi gani? Ada imepangwa kitaifa chini ya Sheria ya Leseni za Biashara, lakini leseni hutolewa na kukusanywa na halmashauri, na halmashauri hairuhusiwi kutoza zaidi ya ada iliyopangwa. Ada hutegemea aina ya biashara na eneo (jiji au manispaa, wilaya au mji, au kijiji) na kama ni leseni kuu au ya tawi. Uliza halmashauri yako kwa ada ya aina yako.",
+   "row": 177,
+   "old": "business licence fee national schedule local collection: Leseni ya biashara inagharimu kiasi gani? Ada imepangwa KITAIFA chini ya Sheria ya Leseni za Biashara, lakini leseni hutolewa na kukusanywa na halmashauri, na halmashauri hairuhusiwi kutoza zaidi ya ada iliyopangwa. Ada hutegemea aina ya biashara na eneo — jiji/manispaa, wilaya/mji, au kijiji — na kama ni leseni kuu au ya tawi. Uliza halmashauri yako kwa ada ya aina yako.",
+   "num": 31
+  }
+ }
+}

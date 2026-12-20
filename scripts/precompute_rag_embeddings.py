@@ -1360,6 +1360,22 @@ _V19_REVERTS_PATH = _os.path.join(_HERE_V19, 'v19_alias_reverts.json')
 _V19_REVERTED = frozenset(_read_json(_V19_REVERTS_PATH)['reverted']) if _os.path.exists(_V19_REVERTS_PATH) else frozenset()    # rows whose aliases HURT their own leave-one-out rank (eval/index_quality/v19_rank_check_2026_12_16.py)
 
 
+# ─── 2026-12-21 v20 INDEX PACKAGE (founder-approved: 21 new W3 facts, 106 W3b rewrites of English key:value rows, the batch-00b wording of 4 rows, 12 removals; ONE batched regen, R48) ──────────────────────────────
+# Generated into scripts/v20_index_rows.json by scripts/v20_index_rows.py from the approved notes (every text pinned by sha256 in docs/answer_statements/approvals.json, batches 14-20).
+#   new_rows  APPENDED after every existing row (like v19), so no existing row moves because of them.
+#   rewrites  REPLACE the served text of an existing key IN PLACE (CONCISE_BILINGUAL_FACTS), so they move nothing.
+#   removed   keys dropped from the served index: this does shift later row numbers; every pin is by key or re-derived (scripts/verify_v20_package.py).
+# Aliases of the new rows are RETRIEVAL TEXT ONLY, like v19. The rewritten rows keep the aliases they already have (keyed by fact key).
+_V20_PATH = _os.path.join(_HERE_V19, 'v20_index_rows.json')
+_V20 = _read_json(_V20_PATH) if _os.path.exists(_V20_PATH) else {'new_rows': {}, 'rewrites': {}, 'removed': []}
+CONCISE_BILINGUAL_FACTS.update(_V20['rewrites'])
+CONCISE_BILINGUAL_FACTS.update({_k: _v['text'] for _k, _v in _V20['new_rows'].items()})
+_COVERAGE_NEW_KEYS = _COVERAGE_NEW_KEYS + tuple(k for k in _V20['new_rows'] if k not in _COVERAGE_NEW_KEYS)
+for _k, _v in _V20['new_rows'].items():
+    _V19_ALIASES[_k] = list(_v['aliases'])
+V20_REMOVED = frozenset(_V20['removed'])
+
+
 def embed_suffix(key):
     """The retrieval-only alias text appended to a row's EMBEDDED copy ('' for a row with no aliases, or whose aliases the R15 rank check reverted). NEVER part of the served text."""
     al = None if key in _V19_REVERTED else _V19_ALIASES.get(key)
@@ -1391,6 +1407,8 @@ def build_fact_texts():
     for k, v in facts.items():
         if k == '_meta':
             continue
+        if k in V20_REMOVED:
+            continue    # 2026-12-21 v20: removed from the served index by the founder (the locked fact stays)
         if is_noise_key(k):
             dropped.append(k)
             continue

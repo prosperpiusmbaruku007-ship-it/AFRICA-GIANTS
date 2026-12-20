@@ -391,8 +391,8 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
          'the bands are MARGINAL with base amounts (TRA 2025/26 s.4.0; ITA First Schedule para 1(1)); the old "Band 2: ...=8%" form reads as a flat rate'),
         # 2026-12-06 (founder, statement batch 2 #13 and #15): the Order states no sub-sector count, and item 5(c) groups bars and restaurants with one- and two-star hotels and lodgings.
         # 2026-12-06 (founder, statement batch 2 #4, R28): the served row carried the penalty of the repealed 1997 VAT Act (fine up to TZS 200,000, 2-12 months); the current offence is Tax Administration Act s.103.
-        ('vat_late_registration_penalty', ('s.103(1)(a)', '50 to 100 currency points', '100 to 200 currency points', 'TZS 20,000'), ('TZS 200,000', '2-12 months'),
-         'the offence of failing to apply for VAT registration is TAA Cap.438 R.E.2023 s.103(1)(a),(2); one currency point is TZS 20,000 after Finance Act 2024 s.97'),
+        ('vat_late_registration_penalty', ('alama 50 hadi 100', 'alama 100 hadi 200', 'TZS 20,000'), ('TZS 200,000', '2-12 months'),
+         'the offence of failing to apply for VAT registration is TAA Cap.438 R.E.2023 s.103(1)(a),(2); one currency point is TZS 20,000 after Finance Act 2024 s.97. RE-PINNED 2026-12-21 (v20, founder-approved) to the Swahili figures of the rewritten row (R44 forbids the section number in served text; the forbids are unchanged): the same check in new wording, not a loosening'),
         # 2026-12-06 (founder item 3, R37): the served row called TZS 175,000 the "floor"; a live reply said the range STARTS at 175,000. The lowest rate is 80,000 (Domestic Work 4(d)).
         ('GN605A_rate_range', ('cha chini kabisa ni TZS 80,000', 'TZS 765,900', 'TZS 175,000 ni kiwango cha kilimo'), ('floor', 'kuanzia TZS 175,000', 'kutoka TZS 175,000'),
          'GN 605A: the lowest monthly rate is TZS 80,000 (Domestic Work item 4(d)); TZS 175,000 is agriculture and the unspecified-sector rate, not the start of the range'),
@@ -428,13 +428,13 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         ('elra_paid_leave_six_months', ('chini ya miezi 6', 'mfanyakazi wa msimu'), ('miezi 3',), 'ELRA Cap.366, TanzLII 14 March 2025: s.30 Application of this Sub-Part (read in full)'),
         ('elra_unfair_termination_six_months', ('chini ya miezi 6', 'isivyo haki'), ('chini ya miezi 12',), 'ELRA Cap.366, TanzLII 14 March 2025: s.36 Application of this Sub-Part (read in full)'),
         # 2026-12-07 (founder, batch 09; R37, the served rows are stale): minimum_directors omitted the single-shareholder exception the Act states in the same sentence; brela_filing_fees still carried three line items that BRELA's own page (capture 2026-12-05) no longer prints. Both ship in the held package.
-        ('minimum_directors', ('at least 2 directors', 'limited single shareholder company', 'one director'), ('not been confirmed', 'minimum of 2 directors'),
+        ('minimum_directors', ('wasiopungua wawili', 'kampuni ya mwanahisa mmoja yenye dhima ndogo', 'mkurugenzi mmoja'), ('not been confirmed', 'minimum of 2 directors', 'haijathibitishwa'),
          'Companies Act Cap.212 R.E.2023, the directors section (read directly 2026-12-07): at least two directors, save for a limited single shareholder company, which has one'),
         ('brela_filing_fees', ('TZS 22,000', 'TZS 5,000', 'TZS 30,000', 'TZS 600,000', 'TZS 70,000'), ('66,000', '1,200', 'memorandum', 'stempu', '14B'),
          'BRELA Ada za Kampuni, capture 2026-12-05T19:39:34Z: the memorandum/articles TZS 66,000, stamp TZS 10,000 and Form 14B TZS 1,200 lines are absent; absence is not a value, so the served row asserts none of them'),
         ('GN605A_sector_count', ('sekta 16', 'hakina kiwango kimoja'), ('ndogo 46', 'sekta ndogo'),
          'GN 605A First Schedule lists 16 sectors; the Order does not state a sub-sector count (46 was our count of lettered sub-items, not a figure the Order states)'),
-        ('GN605A_key_sector_rates', ('one- and two-star hotels and lodgings', 'TZS 195,000'), ('Hotel bars/restaurants',),
+        ('GN605A_key_sector_rates', ('hoteli na nyumba za wageni za nyota moja na mbili', 'TZS 195,000'), ('Hotel bars/restaurants', 'baa za hoteli'),
          'GN 605A Second Schedule item 5(c) groups bars and restaurants with one- and two-star hotels and lodgings; it is not a rate for bars inside hotels'),
         # 2026-12-06 (founder, statement batch 2 #16 and #23, R28 from the TanzLII consolidation eng@2023-12-31): the penalty is s.17(6) with a continuing-offence figure of UP TO TZS 100,000 a day, and the compliance licence is issued every twelve months (the served row said the renewal period is not stated).
         ('OSHA_penalties', ('TZS 1,000,000', 'TZS 5,000,000', 'miezi 12', 'hadi TZS 100,000'), ('additional TZS 100,000', 'Failure to register or obtain'),
