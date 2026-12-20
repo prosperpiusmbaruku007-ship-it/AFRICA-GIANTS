@@ -51,5 +51,45 @@
  "added_2026-12-20_from_W1_writer_subtyping": {
   "eval_134": "keys only. The writer copied the served fact faithfully and the gold differs: re-verify the served penalty wording for late SDL against primary sources with edition asserted (what instrument sets the figures the fact states, and does it apply to SDL).",
   "eval_343": "keys only. The reply follows the R2 stricter-deadline rule (siku 7, Act s.34 vs GN 185/2016 seven working days); the question is whether the served fact and the gold agree with the R2 record, not the writer."
+ },
+ "candidate_keys_for_the_5_rows_that_named_none_2026-12-20": {
+  "_what": "For the 5 UNCLEAR rows whose hand-mapping named no key: the five top-ranked served keys the retrieval replay returned for the row's question (the first three are the facts the writer was shown). CANDIDATES to re-verify, NOT expected facts and not a statement that any of them is wrong. Keys only.",
+  "keys": {
+   "eval_066": [
+    "efd_tra_closure_authority",
+    "efd_receipt_per_transaction_no_minimum",
+    "deduction_fiscal_receipt_required",
+    "efd_threshold_tzs_11m",
+    "efd_not_every_business"
+   ],
+   "eval_129": [
+    "tax_provisional_underestimate_interest",
+    "paye_employer_loan_benefit",
+    "elra_paid_leave_six_months",
+    "wcf_rate_0_5_percent_confirmed",
+    "paye_housing_benefit_value"
+   ],
+   "eval_180": [
+    "small_headcount_still_register",
+    "osha_registration_before_operations",
+    "brela_share_transfer_legal_effect",
+    "brela_partnership_registration",
+    "trademark_registration_criteria_documents"
+   ],
+   "eval_185": [
+    "osha_vs_wcf_roles",
+    "small_headcount_still_register",
+    "company_registration_online_steps",
+    "osha_registration_before_operations",
+    "brela_online_account"
+   ],
+   "eval_330": [
+    "nssf_penalty",
+    "penalty_fine_tanzanian_citizen",
+    "gn487a_penalty_citizen_facilitator",
+    "fund_payment_deadline_after_retirement_notification",
+    "late_filing_penalty_monthly_fee"
+   ]
+  }
  }
 }
