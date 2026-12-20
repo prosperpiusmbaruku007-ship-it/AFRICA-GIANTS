@@ -1,0 +1,105 @@
+{
+ "_what": "v20 batch 03 (W3b-1) founder-approved rewrites (pinned in approvals.json batch 16). NOT in the served index until the one batched regen (R48).",
+ "rows": {
+  "paye_band_2_rate": {
+   "statement": "Kiwango cha pili cha PAYE ni asilimia ngapi? Ni asilimia 8 kwa mapato ya kila mwezi kati ya TZS 270,001 na TZS 520,000.",
+   "row": 0,
+   "old": "paye band 2 rate: PAYE second band rate is 8% on income between TZS 270,001 and TZS 520,000"
+  },
+  "paye_personal_relief": {
+   "statement": "Je, kuna punguzo la kibinafsi (personal relief) la PAYE? Hakuna punguzo tofauti la kibinafsi la PAYE Tanzania. Kiwango cha sifuri cha TZS 270,000 za kwanza kwa mwezi ndicho kiasi kisichotozwa kodi.",
+   "row": 2,
+   "old": "paye personal relief: Tanzania has NO separate PAYE personal relief deduction. The 0% band on first TZS 270,000/month IS the effective tax-free amount. Both TZS 26,000 and TZS 27,000 'personal relief' figures are WRONG."
+  },
+  "paye_p9_deadline": {
+   "statement": "Cheti cha mwaka cha zuio la mapato ya ajira kinatolewa lini? Kinatolewa ifikapo tarehe 30 Januari ya mwaka unaofuata, au ndani ya siku 30 tangu ajira iishe kwa mfanyakazi aliyeacha kazi (Sheria ya Kodi ya Mapato). Cheti hiki hakiitwi fomu P9 Tanzania.",
+   "row": 3,
+   "old": "paye p9 deadline: The annual employment-income withholding certificate is due by 30 January of the following year (Income Tax Act Cap.332 R.E.2023, s.110(3)(b)). 'Form P9' is Kenyan (KRA) terminology -- Tanzania's TRA has no form by that name; do not use it."
+  },
+  "p45_not_tanzanian": {
+   "statement": "Fomu P45 inatumika Tanzania? Fomu P45 ni ya Uingereza. Tanzania ajira inapoisha, mwajiri humpa mfanyakazi cheti cha zuio (withholding certificate) ndani ya siku 30 tangu ajira iishe (Sheria ya Kodi ya Mapato).",
+   "row": 4,
+   "old": "p45 not tanzanian: Form P45 does not exist in Tanzania -- it is a UK payroll form. Tanzania's actual equivalent, on employment termination, is the annual employment-income withholding certificate (Income Tax Act) -- there is no 'P9' form name in Tanzanian law either; 'P9' is Kenyan (KRA) terminology, the same defect already found and corrected in this project's paye_p9_deadline fact."
+  },
+  "sdl_full_name": {
+   "statement": "SDL inamaanisha nini? SDL ni Skills Development Levy, yaani Ushuru wa Kuendeleza Ujuzi.",
+   "row": 6,
+   "old": "sdl full name: SDL stands for Skills Development Levy — NOT Service Delivery Levy and NOT short-term disability leave"
+  },
+  "sdl_payer": {
+   "statement": "Nani analipa SDL? SDL inalipwa na mwajiri peke yake; haikatwi kwenye mshahara wa mfanyakazi.",
+   "row": 8,
+   "old": "sdl payer: SDL is paid by the employer only — NOT deducted from employee wages"
+  },
+  "nssf_penalty": {
+   "statement": "Adhabu ya kuchelewa kulipa michango ya NSSF ni kiasi gani? Ni asilimia 5 ya michango isiyolipwa kwa kila mwezi.",
+   "row": 11,
+   "old": "nssf penalty: NSSF late payment penalty is 5% per month of unpaid contributions"
+  },
+  "nssf_retirement_age": {
+   "statement": "Umri wa kustaafu wa NSSF ni miaka mingapi? Ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pensheni na aliyelipa angalau michango 180 ya kila mwezi; hii ni kanuni ya jumla kwa wanachama wote. Pensheni ya kustaafu inahitaji angalau miezi 180 (miaka 15) ya michango (Sheria ya NSSF).",
+   "row": 12,
+   "old": "nssf retirement age: NSSF pensionable (retirement) age is 60 (Cap.50 s.2, definition of 'pensionable age'). Early retirement is available from age 55 to ANY insured person within 5 years of pensionable age who has paid at least 180 monthly contributions (ss.25(c), 29) -- this is a GENERAL early-retirement provision, NOT a mining-sector-specific rate. Minimum 180 months (15 years) of contributions is required for a retirement pension (s.25(b))."
+  },
+  "vat_reduced_rates": {
+   "statement": "Viwango vya VAT Tanzania ni vipi? Ni asilimia 18 (kawaida) na asilimia 0 (zero-rated); bidhaa na huduma zilizosamehewa hazina VAT. Hakuna viwango vya asilimia 5 au 10 kwa makundi ya bidhaa kama chakula au umeme. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.",
+   "row": 14,
+   "old": "vat reduced rates: Tanzania does NOT have reduced VAT rates of 5% or 10% for any product category (food, electricity, etc.) — there is no such thing as a category-based reduced VAT rate. The only rates are 18% standard, 0% zero-rated, and exempt (no VAT). SEPARATELY, a narrower 16% rate applies to a specific TRANSACTION TYPE, not a product category: B2C taxable supplies to a person in Mainland Tanzania who is NOT VAT-registered, paid through a bank or electronic payment system approved by the Commissioner General, effective 1 Sep 2025 (Finance Act 2025). This does not contradict 'no 5%/10% category rates' — it is a payment-channel/customer-type carve-out on top of the standard rate, not a reduced rate for a good or service category."
+  },
+  "vat_registration_threshold": {
+   "statement": "Kizingiti cha kusajili VAT ni kiasi gani? Ni mauzo ya TZS 200,000,000 kwa miezi 12 au TZS 100,000,000 kwa miezi 6 (GN 448Y ya 2023; Sheria ya VAT).",
+   "row": 15,
+   "old": "vat registration threshold: VAT registration threshold is TZS 200,000,000 per year OR TZS 100,000,000 per 6 months"
+  },
+  "vat_withholding_goods": {
+   "statement": "VAT ya zuio kwa bidhaa ni asilimia ngapi? Ni asilimia 3 ya thamani ya mauzo (ankara bila VAT), kuanzia tarehe 1 Julai 2025 (Sheria ya Fedha 2025, Sheria ya VAT). Kiwango cha kawaida cha VAT cha asilimia 18 kinagawanywa: wakala wa kuzuia anapeleka asilimia 3 TRA na muuzaji anapokea asilimia 15 iliyobaki.",
+   "row": 16,
+   "old": "vat withholding goods: VAT withholding on goods is 3% of the consideration (invoice value exclusive of VAT) — effective 1 July 2025 (Finance Act 2025, VAT Act s.5(5)). The standard 18% VAT rate is split: the withholding agent remits 3% to TRA and the supplier receives the remaining 15%."
+  },
+  "vat_withholding_services": {
+   "statement": "VAT ya zuio kwa huduma ni asilimia ngapi? Ni asilimia 6 ya thamani ya mauzo (ankara bila VAT), kuanzia tarehe 1 Julai 2025 (Sheria ya Fedha 2025, Sheria ya VAT). Kiwango cha kawaida cha VAT cha asilimia 18 kinagawanywa: wakala wa kuzuia anapeleka asilimia 6 TRA na muuzaji anapokea asilimia 12 iliyobaki (sheria inataja asilimia 12 hii waziwazi).",
+   "row": 17,
+   "old": "vat withholding services: VAT withholding on services is 6% of the consideration (invoice value exclusive of VAT) — effective 1 July 2025 (Finance Act 2025, VAT Act s.5(5)). The standard 18% VAT rate is split: the withholding agent remits 6% to TRA and the supplier receives the remaining 12% (the statute states this 12% expressly)."
+  },
+  "gn487a_effective_date": {
+   "statement": "GN 487A ilianza kutumika lini? Ilianza kutumika tarehe 28 Julai 2025.",
+   "row": 19,
+   "old": "gn487a effective date: GN 487A came into effect on 28 July 2025"
+  },
+  "gn605a_effective_date": {
+   "statement": "GN 605A ilianza kutumika lini? Agizo la Kima cha Chini cha Mshahara kwa Sekta Binafsi (GN 605A) lilianza kutumika tarehe 1 Januari 2026.",
+   "row": 23,
+   "old": "gn605a effective date: GN 605A Private Sector Wage Order came into effect on 1 January 2026"
+  },
+  "gn605a_average_increase": {
+   "statement": "Ongezeko la wastani la kima cha chini cha mshahara chini ya GN 605A ni kiasi gani? Ni asilimia 33.4, kutoka TZS 275,060 hadi TZS 358,322 kwa mwezi.",
+   "row": 24,
+   "old": "gn605a average increase: GN 605A average increase is 33.4% from TZS 275,060 to TZS 358,322 per month"
+  },
+  "commissioner_objection_deadline": {
+   "statement": "Kamishna wa TRA anapaswa kuamua pingamizi ndani ya muda gani? Ndani ya miezi 6 tangu tarehe pingamizi lilipokubaliwa.",
+   "row": 28,
+   "old": "commissioner objection deadline: TRA Commissioner must determine an objection within 6 months from date of admission — NOT 90 days"
+  },
+  "trab_appeal_two_steps": {
+   "statement": "Rufaa kwa TRAB: notisi ya rufaa ipelekwe kwa Kamishna Mkuu ndani ya siku 30, na rufaa iwasilishwe kwa Bodi ndani ya siku 45; vipindi vyote viwili vinahesabiwa tangu tarehe ulipopokea taarifa ya uamuzi wa Kamishna Mkuu.",
+   "row": 29,
+   "old": "trab appeal two steps: TRAB appeal requires TWO steps: (1) Notice of Intention within 30 days AND (2) Statement of Appeal within 45 days"
+  },
+  "objection_deposit_requirement": {
+   "statement": "Nalipa kiasi gani kabla pingamizi langu la kodi halijakubaliwa? Kiasi kikubwa zaidi kati ya kodi isiyopingwa na theluthi moja ya kodi iliyokadiriwa. Malipo yanafanyika wakati wa kuwasilisha pingamizi, ndani ya siku 30 zilezile zinazoruhusiwa kuwasilisha pingamizi (Sheria ya Usimamizi wa Kodi).",
+   "row": 30,
+   "old": "objection deposit requirement: Before a TRA objection to a tax assessment is admitted, the taxpayer must pay the HIGHER of the undisputed tax OR one-third of the assessed tax. This payment is due CONCURRENTLY with lodging the objection -- i.e., within the same 30-day period allowed for filing the objection itself (Tax Administration Act, Cap.438 R.E.2023, s.62(7)-(9)) -- NOT on a separate 15-day clock."
+  },
+  "stamp_duty_property_transfer": {
+   "statement": "Ushuru wa stempu wa kuhamisha ardhi au majengo ni kiasi gani? Ni wa ngazi: asilimia 0.5 kwa TZS 100,000 za kwanza za thamani au malipo, kisha asilimia 1 kwa kinachozidi TZS 100,000 (Sheria ya Ushuru wa Stempu, Jedwali).",
+   "row": 32,
+   "old": "stamp duty property transfer: Stamp duty on transfer/conveyance of land or buildings is TIERED: 0.5% on the first TZS 100,000 of consideration/market value, then 1% on the value in excess of TZS 100,000 (Stamp Duty Act, Cap.189, Schedule, Article 22(b) 'CONVEYANCE') -- NOT a flat 1%."
+  },
+  "permit_class_b_employed": {
+   "statement": "Kibali cha ukazi Class B ni cha nani? Ni cha wageni walioajiriwa wanaofanya kazi kwa kampuni; si cha wawekezaji.",
+   "row": 33,
+   "old": "permit class b employed: Class B Residence Permit is for EMPLOYED EXPATRIATES working for companies — NOT for investors"
+  }
+ }
+}
