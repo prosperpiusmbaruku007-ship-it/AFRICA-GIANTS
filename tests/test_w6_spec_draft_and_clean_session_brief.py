@@ -22,6 +22,7 @@ def test_the_brief_has_the_start_gate_and_no_burned_row_id():
     for forbidden in ("eval/results/*", "eval/controls/stage2_diagnosis_*", "2026-12-20_round_v20_plan.md", "2026-12-20_w6_spec_rules_draft.md", "sealed-v20"):
         assert forbidden in b, forbidden
     assert "It authors NO training rows" in b and "re-flag the EFD TZS 11,000,000" in b
+    assert "WAIVER CONFIRMED by the founder, 2026-12-20" in b and "do NOT read `PROGRESS.md`" in b and "GOLD-WRITING session" in b and "Founder to confirm the waiver" not in b, "the waiver is recorded as confirmed, for both clean sessions"
 
 
 def test_the_brief_lists_are_the_real_served_keys_with_the_founders_counts():
