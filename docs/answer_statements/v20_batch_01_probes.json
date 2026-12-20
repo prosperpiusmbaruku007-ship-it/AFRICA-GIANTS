@@ -1,0 +1,19 @@
+{
+ "_what": "Batch-local retrieval probes for v20 batch 01, authored from the statement text only (not from any sealed, gate, hold-out, judge or conversation item). Rank <= 3 is measured at the one batched dry run, not before.",
+ "probes": {
+  "vat_apply_within_30_days": ["Nimevuka kizingiti cha VAT, nina siku ngapi za kuomba usajili?", "Naomba VAT lini baada ya kufikia milioni 200?"],
+  "vat_required_from_first_day_of_month": ["Nimefikia mauzo ya milioni 200 kwa miezi 12, nasajiliwa VAT kuanzia tarehe gani?", "Mauzo ya milioni 100 kwa miezi 6 yananitaka kusajiliwa VAT lini?"],
+  "vat_expected_turnover_test": ["Ninatarajia mauzo makubwa mwaka huu, naweza kutakiwa kusajili VAT kabla sijafikia kizingiti?", "TRA wanaweza kunilazimisha nisajiliwe VAT nikitarajia kuvuka kizingiti?"],
+  "vat_turnover_what_counts": ["Mauzo ya vitu vilivyosamehewa VAT yanahesabiwa kwenye kizingiti cha VAT?", "Nikiuza gari la biashara yangu linahesabiwa kwenye mauzo ya kizingiti cha VAT?"],
+  "vat_change_notification_14_days": ["Nimehamisha duka, nimjulishe TRA ndani ya siku ngapi kuhusu VAT?", "Nikibadilisha jina la biashara yangu nilichosajili VAT, nafanyaje?"],
+  "vat_cancel_registration": ["Nimefunga biashara, nafutaje usajili wa VAT?", "Mauzo yangu yamepungua chini ya kizingiti, naweza kuomba kufutiwa VAT?"],
+  "vat_withholding_agent_who": ["Wakala wa kuzuia VAT ni nani?", "Je, kampuni yangu inaweza kuteuliwa kuwa wakala wa zuio wa VAT?"],
+  "vat_withholding_only_when_buyer_is_agent": ["Mteja wangu ni mtu binafsi, atazuia VAT?", "Ninauzia mnunuzi wa kawaida, VAT ya zuio inahusika?"],
+  "vat_withholding_certificate_needed_to_subtract": ["Nimepoteza cheti cha VAT ya zuio, naweza kupunguza kiasi kilichozuiwa kwenye ritani?", "Bila cheti cha zuio naweza kudai VAT iliyozuiwa?"],
+  "efd_device_failure_steps": ["Mashine yangu ya EFD imeharibika, nifanye nini?", "EFD yangu haifanyi kazi, naweza kutoa risiti ya mkono?"],
+  "efd_wrong_entry_correction_20_days": ["Nimekosea kuingiza bei kwenye mashine ya EFD, nairekebisha vipi?", "Nina siku ngapi kurekebisha taarifa niliyoingiza vibaya kwenye EFD?"],
+  "efd_customer_must_demand_receipt": ["Mteja nikinunua ni lazima nidai risiti ya EFD?", "Muuzaji amekataa kunipa risiti ya mashine, nifanye nini?"],
+  "efd_manual_receipt_particulars": ["Risiti ya mkono inatakiwa kuwa na taarifa gani?", "Nikiandika risiti ya mkono ya duplicate niweke nini?"],
+  "efd_device_not_transferable_and_visible": ["Naweza kumpa rafiki yangu mashine yangu ya EFD aitumie?", "Mashine ya EFD iwekwe wapi dukani?"]
+ }
+}
