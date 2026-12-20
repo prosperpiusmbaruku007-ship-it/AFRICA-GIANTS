@@ -1,5 +1,7 @@
 # v20 batch 00b: FINAL WORDING for founder approval (clean fact session, 2026-12-20)
 
+**FOUNDER DECISIONS 2026-12-20: row 95 APPROVED WITHOUT the closure sentence ("Kwa kosa hili Kamishna Mkuu pia anaweza kuweka alama, kufunga au kuziba..." dropped); row 165 APPROVED; row 163 APPROVED as proposed; row 164 APPROVED with "(kwa mwajiri mwenye wafanyakazi 10 au zaidi)" after "Mfano wa hesabu ya SDL"; row 81 removal CONFIRMED (dry run re-derives shifted pins). The wording below is as proposed; edits are listed in docs/regen_pending.md.**
+
 **NOTHING BELOW IS APPLIED.** It is wording for your approve / edit / reject. Once approved it goes into `CONCISE_BILINGUAL_FACTS` (`scripts/precompute_rag_embeddings.py`) and ships only in the one batched regen (R48), after the committed dry run re-checks every anchor. Format follows the approved v19 batches (Swahili, ask-aligned lead, no section number of a consolidated Act, R44).
 
 ## 1. Row 95 `efd_tra_closure_authority` (item 1, approved in substance; wording for you)

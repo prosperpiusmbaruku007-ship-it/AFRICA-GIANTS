@@ -2372,5 +2372,98 @@
    "text_sha256": "60801a7ad11e92d70e9d3d54130cf1b230a64da96585573607470a945107ccf3",
    "source": "v19 statement batch 6 #13, approved by the founder (batch notes docs/answer_statements/v19_batch_0*; restated 2026-12-16)"
   }
+ },
+ "14": {
+  "vat_apply_within_30_days": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 1,
+   "text_sha256": "ae75dcda6148a018aaecfd812c638f6c5a46ce2c9921b8b38444da2b512db7bd",
+   "source": "v20 statement batch 01 #1, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  },
+  "vat_required_from_first_day_of_month": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 2,
+   "text_sha256": "1d4f6b84979e5eb308a634a60c185358163f56ea787bad409344a464444fe9f9",
+   "source": "v20 statement batch 01 #2, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  },
+  "vat_turnover_what_counts": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 3,
+   "text_sha256": "a3d321cca03ca75493e694f70ab81f3def78ec8899b5cd25f23bf5926dd57e45",
+   "source": "v20 statement batch 01 #3, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  },
+  "vat_change_notification_14_days": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 4,
+   "text_sha256": "776ff28d604fc1784303e0ccb2fc61b440f2224ee5eaf6a7405b6b13f78abcba",
+   "source": "v20 statement batch 01 #4, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  },
+  "vat_cancel_registration": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 5,
+   "text_sha256": "febb21fa1ac06b152e56947fe927633fb613aedb5c1e5c3f219029aff2d4b2e7",
+   "source": "v20 statement batch 01 #5, founder approval 2026-12-20 (with edit); text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  },
+  "vat_withholding_agent_who": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 6,
+   "text_sha256": "6d24df317683ea51ce888a5ab4cd1d6b18f2dfe9371089161f096de6460683cd",
+   "source": "v20 statement batch 01 #6, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  },
+  "vat_withholding_only_when_buyer_is_agent": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 7,
+   "text_sha256": "9b52eed147bdbf6b979ddd0df2ed9e73596714b3eaee89c436630627b35157a3",
+   "source": "v20 statement batch 01 #7, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  },
+  "vat_withholding_certificate_needed_to_subtract": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 8,
+   "text_sha256": "63cb2e7e5933489f113e9a9b8dc0e9be6880a46c360ff354d16d66b9156ec7c1",
+   "source": "v20 statement batch 01 #8, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  },
+  "efd_device_failure_steps": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 9,
+   "text_sha256": "b04356bac630ecac1fca9f81a844d58255979a4077b4db8a19f6d7d9b22d6827",
+   "source": "v20 statement batch 01 #9, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  },
+  "efd_wrong_entry_correction_20_days": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 10,
+   "text_sha256": "85554bff1dd2a67eb000298f9221e47a7df0eab4592a42352dc32d68e4760365",
+   "source": "v20 statement batch 01 #10, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  },
+  "efd_customer_must_demand_receipt": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 11,
+   "text_sha256": "a6d9ea8fa20302391447951cb55ae6908c538a68e37087f407a6ade7a7d858b2",
+   "source": "v20 statement batch 01 #11, founder approval 2026-12-20 (with edit); text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  },
+  "efd_manual_receipt_particulars": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 12,
+   "text_sha256": "3198bb3d643bb7dc19da5a88acfb3d83bb1ed2bbd429017937d5bec54dc98c7b",
+   "source": "v20 statement batch 01 #12, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  },
+  "efd_device_not_transferable_and_visible": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 13,
+   "text_sha256": "60f4c6ae7d66cb7bfcce56b4ee393a8593e5d17610133403abd8529a7a627dd7",
+   "source": "v20 statement batch 01 #13, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_01_approved_statements.json"
+  }
  }
 }
