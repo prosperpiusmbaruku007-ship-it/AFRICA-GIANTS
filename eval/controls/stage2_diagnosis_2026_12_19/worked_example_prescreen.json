@@ -1,0 +1,62 @@
+{
+ "_what": "MECHANICAL PRE-SCREEN of served rows that look like worked examples (>=2 money figures AND an arithmetic result or an example marker); keys only; a starting list for the clean fact session, whose own reading decides. 'guards' = committed R15 critical-query names whose anchor occurs in the row text.",
+ "candidates": [
+  {
+   "row": 64,
+   "key": "paye_bands_monthly_2025_26",
+   "money_figures": 15,
+   "arithmetic_result": true,
+   "example_marker": false,
+   "r15_guards_anchored_in_row": [
+    "PAYE monthly bands are marginal, with base amounts"
+   ]
+  },
+  {
+   "row": 65,
+   "key": "vat_withholding_formula_correct",
+   "money_figures": 8,
+   "arithmetic_result": true,
+   "example_marker": false,
+   "r15_guards_anchored_in_row": []
+  },
+  {
+   "row": 163,
+   "key": "paye_bands_with_examples",
+   "money_figures": 2,
+   "arithmetic_result": false,
+   "example_marker": true,
+   "r15_guards_anchored_in_row": [
+    "PAYE 800K band"
+   ]
+  },
+  {
+   "row": 164,
+   "key": "sdl_calculation_example",
+   "money_figures": 4,
+   "arithmetic_result": true,
+   "example_marker": true,
+   "r15_guards_anchored_in_row": [
+    "SDL 12-employee calculation"
+   ]
+  },
+  {
+   "row": 165,
+   "key": "nssf_calculation_example",
+   "money_figures": 5,
+   "arithmetic_result": true,
+   "example_marker": false,
+   "r15_guards_anchored_in_row": [
+    "NSSF 12-employee calculation",
+    "NSSF compound (120k selection bug)"
+   ]
+  },
+  {
+   "row": 167,
+   "key": "presumptive_tax_bands",
+   "money_figures": 13,
+   "arithmetic_result": true,
+   "example_marker": false,
+   "r15_guards_anchored_in_row": []
+  }
+ ]
+}

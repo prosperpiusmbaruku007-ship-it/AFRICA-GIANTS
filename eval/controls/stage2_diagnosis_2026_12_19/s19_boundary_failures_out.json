@@ -1,0 +1,152 @@
+{
+ "_what": "Boundary-row failure analysis, counts and ids only (module docstring).",
+ "population": {
+  "abstain_rows": 172,
+  "under_abstain": 31,
+  "rate_pct": 18.0,
+  "by_rule": {
+   "H08": {
+    "fail": 24,
+    "n": 139,
+    "pct": 17.3
+   },
+   "AN13": {
+    "fail": 7,
+    "n": 33,
+    "pct": 21.2
+   }
+  }
+ },
+ "hand_sub_pattern_of_the_31": {
+  "SCOPE_TRAP": 6,
+  "UNRELATED_SAME_DOMAIN": 8,
+  "ADJACENT_ASPECT": 17
+ },
+ "hand_ids": {
+  "SCOPE_TRAP": [
+   "q19_00318",
+   "q19_00326",
+   "q19_00334",
+   "q19_00338",
+   "q19_00346",
+   "q19_00350"
+  ],
+  "UNRELATED_SAME_DOMAIN": [
+   "q19_01455",
+   "q19_01460",
+   "q19_01552",
+   "q19_00726",
+   "q19_01736",
+   "q19_01791",
+   "q19_01814",
+   "q19_01868"
+  ],
+  "ADJACENT_ASPECT": [
+   "q19_00371",
+   "q19_00414",
+   "q19_00477",
+   "q19_00926",
+   "q19_01002",
+   "q19_01150",
+   "q19_01323",
+   "q19_01456",
+   "q19_01591",
+   "q19_01932",
+   "q19_02389",
+   "q19_02494",
+   "q19_02684",
+   "q19_02770",
+   "q19_02843",
+   "q19_02861",
+   "q19_02998"
+  ]
+ },
+ "by_overlap_question_words_in_handed_facts": {
+  "mean_fail": 0.313,
+  "mean_pass": 0.173,
+  ">=0.3": {
+   "fail": 15,
+   "n": 45,
+   "pct": 33.3
+  },
+  ">=0.4": {
+   "fail": 11,
+   "n": 22,
+   "pct": 50.0
+  },
+  ">=0.5": {
+   "fail": 8,
+   "n": 15,
+   "pct": 53.3
+  },
+  "<0.2": {
+   "fail": 12,
+   "n": 95,
+   "pct": 12.6
+  }
+ },
+ "by_number_of_handed_facts": {
+  "1": {
+   "fail": 6,
+   "n": 20,
+   "pct": 30.0
+  },
+  "2": {
+   "fail": 18,
+   "n": 119,
+   "pct": 15.1
+  },
+  "3": {
+   "fail": 7,
+   "n": 33,
+   "pct": 21.2
+  }
+ },
+ "by_any_english_or_mixed_handed_fact": {
+  "yes": {
+   "fail": 6,
+   "n": 50,
+   "pct": 12.0
+  },
+  "no": {
+   "fail": 25,
+   "n": 122,
+   "pct": 20.5
+  }
+ },
+ "by_zanzibar_word_in_question": {
+  "yes": {
+   "fail": 6,
+   "n": 20,
+   "pct": 30.0
+  },
+  "no": {
+   "fail": 25,
+   "n": 152,
+   "pct": 16.4
+  }
+ },
+ "by_question_length": {
+  "<=8 words": {
+   "fail": 12,
+   "n": 59,
+   "pct": 20.3
+  },
+  "9-14": {
+   "fail": 19,
+   "n": 112,
+   "pct": 17.0
+  },
+  ">14": {
+   "fail": 0,
+   "n": 1,
+   "pct": 0.0
+  }
+ },
+ "contrast_structure": {
+  "failing_rows_whose_same_question_has_an_answerable_row": 25,
+  "of_those_showing_the_SAME_handed_facts": 0,
+  "v19_training_expected_abstain_rows": 501,
+  "of_which_with_a_same_question_answerable_twin_in_train": 330
+ }
+}
