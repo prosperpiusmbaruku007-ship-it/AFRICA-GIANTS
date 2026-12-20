@@ -2465,5 +2465,63 @@
    "text_sha256": "60f4c6ae7d66cb7bfcce56b4ee393a8593e5d17610133403abd8529a7a627dd7",
    "source": "v20 statement batch 01 #13, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_01_approved_statements.json"
   }
+ },
+ "15": {
+  "nssf_deduct_employee_share_timing": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 1,
+   "text_sha256": "81006dad41cdd21b39e1b3cc53ede486c3fa44ac44e943ff7acf50db693232d9",
+   "source": "v20 statement batch 02 #1, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_02_approved_statements.json"
+  },
+  "nssf_deducted_but_not_remitted_benefits": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 2,
+   "text_sha256": "1be321ac29fc25b5ed28e8e41fb3f8bed27bd089545f3a38f821ca54d721ee2a",
+   "source": "v20 statement batch 02 #2, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_02_approved_statements.json"
+  },
+  "nssf_register_employees_without_delay": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 3,
+   "text_sha256": "a6eb37537f2719d2a64c7d3313948c4505fbc7f07ed498e664f768e3c64cc81d",
+   "source": "v20 statement batch 02 #3, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_02_approved_statements.json"
+  },
+  "sdl_deductible_for_income_tax": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 4,
+   "text_sha256": "6b96bdcc8db63bd2ab636b03b34e8edf8b02fde798725cb218c484b662939f54",
+   "source": "v20 statement batch 02 #4, founder approval 2026-12-20 (with edit); text in docs/answer_statements/v20_batch_02_approved_statements.json"
+  },
+  "sdl_no_return_if_not_required": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 5,
+   "text_sha256": "14f9eb131c1e4281f43b30565dfcbac837251a331e02a9ca5b884db3a1c00c00",
+   "source": "v20 statement batch 02 #5, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_02_approved_statements.json"
+  },
+  "gn487a_wholesale_retail_exceptions": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 6,
+   "text_sha256": "c17edde0220a6eb6fcbed8f1013db0f3286e7d26569daebffb1996669f32fff7",
+   "source": "v20 statement batch 02 #6, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_02_approved_statements.json"
+  },
+  "gn487a_licensing_authority_no_issue_renew": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 7,
+   "text_sha256": "dce2f2fb42e70b6dc65c308e8da1988f7d5a96b84198de606dc5dc479de896d7",
+   "source": "v20 statement batch 02 #7, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_02_approved_statements.json"
+  },
+  "company_name_reservation_period": {
+   "by": "founder",
+   "date": "2026-12-20",
+   "number": 8,
+   "text_sha256": "c8b67028dcd5583551c0a3e6dd1878989a1fa9b131d729884462f0c655c2ddcd",
+   "source": "v20 statement batch 02 #8, founder approval 2026-12-20; text in docs/answer_statements/v20_batch_02_approved_statements.json"
+  }
  }
 }
