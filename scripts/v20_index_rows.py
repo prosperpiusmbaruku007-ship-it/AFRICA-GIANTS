@@ -7,7 +7,7 @@
 
 What it carries (all founder-approved, each text pinned by sha256 in docs/answer_statements/approvals.json, batches 14-20):
   new_rows   21 W3 facts (batch 01: 13, batch 02: 8), APPENDED after every existing row (like v19) so no existing row moves because of them
-  rewrites   the W3b rewrites of English key:value rows (batches 03-07: 106) plus the approved wording of rows 95/163/164/165 (batch 00b)
+  rewrites   the W3b rewrites of English key:value rows (batches 03-07: 106) plus the approved wording of rows 95/163/164/165 (batch 00b) + 1 founder-directed draft
              -> they REPLACE the text of an existing key in place (CONCISE_BILINGUAL_FACTS), so they move nothing
   removed    12 keys dropped from the served index (this DOES shift later row numbers; every pin is by key or re-derived by scripts/verify_v20_package.py)
 Aliases are RETRIEVAL TEXT ONLY (embedded, never served), exactly like v19.
@@ -38,6 +38,8 @@ ROW_WORDING = {
     "efd_tra_closure_authority": "Nikikosa kutoa risiti ya EFD adhabu ni nini? Kutotoa risiti ya mashine (EFD) ni kosa la jinai. Faini ni kiasi kikubwa zaidi kati ya asilimia 20 ya thamani ya mauzo na alama 100 za sarafu (TZS 2,000,000, kwa kuwa alama moja ni TZS 20,000), lakini faini isizidi alama 200 (TZS 4,000,000); au kifungo kisichozidi miaka 3, au vyote viwili (Sheria ya Usimamizi wa Kodi, kama ilivyorekebishwa na Sheria ya Fedha 2024).",
     "paye_bands_with_examples": "Mfano wa hesabu ya PAYE: PAYE kwa mshahara wa TZS 800,000 kwa mwezi (mkazi). Mshahara huu uko kwenye ngazi ya TZS 760,001 hadi 1,000,000: TZS 68,000 + asilimia 25 ya kinachozidi 760,000 (TZS 40,000) = TZS 68,000 + TZS 10,000 = TZS 78,000.",
     "sdl_calculation_example": "Mfano wa hesabu ya SDL (kwa mwajiri mwenye wafanyakazi 10 au zaidi): mfanyakazi mmoja mwenye mshahara TZS 600,000: SDL = asilimia 3.5 × TZS 600,000 = TZS 21,000. Kwa wafanyakazi 12 wenye mshahara huo huo: 12 × TZS 21,000 = TZS 252,000 jumla.",
+    # 2026-12-21, founder-DIRECTED draft (the third MIXED row of the W1c list, missed by the English-fallback scan): same meaning as the served row. Shown to the founder with its gate re-pin; NOT pinned in approvals.json until he reviews it.
+    "vat_withholding_certificate_timing": "Cheti cha VAT ya zuio (VAT withholding certificate) kinatolewa lini, na VAT iliyozuiwa inalipwa lini? Cheti kinatolewa si baadaye ya tarehe ambayo VAT inakuwa inalipwa. Kiasi kilichozuiwa kinalipwa TRA ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi, kuanzia 1 Julai 2026 (Sheria ya Fedha 2026 Kifungu 95). Hizi ni tarehe mbili tofauti. Cheti kina TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango na kiasi kilichozuiwa.",
     "nssf_calculation_example": "Mfano wa hesabu ya NSSF: kwa wafanyakazi 12 wenye mshahara TZS 600,000 kila mmoja, NSSF jumla ni TZS 1,440,000 (SI TZS 120,000 — hiyo ni kwa mfanyakazi mmoja tu). Kwa kila mfanyakazi, NSSF ni asilimia 20 ya mshahara wake = TZS 120,000, yaani asilimia 10 ya mwajiri (TZS 60,000) na asilimia 10 ya mfanyakazi (TZS 60,000); zidisha kwa wafanyakazi 12 = TZS 1,440,000 jumla.",
 }
 # keys dropped from the served index (founder decisions 2026-12-20/21). Their locked facts stay (the checkers know them as `removed_v20`).

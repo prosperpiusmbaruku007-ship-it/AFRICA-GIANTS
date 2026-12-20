@@ -34,7 +34,9 @@ def test_the_brief_lists_are_the_real_served_keys_with_the_founders_counts():
     served_texts = json.load(open(os.path.join(REPO, "kaggle", "rag_facts_text.json"), encoding="utf-8"))
     served = set(_bk) | set(json.load(open(os.path.join(REPO, "scripts", "v20_index_rows.json"), encoding="utf-8"))["removed"])
     by_slug = {t.split(":")[0].strip().lower(): t for t in served_texts}
+    # a key with no "key:" slug in the served index is a row already served in Swahili-first form: take the SERVED row by its first words (2026-12-21: the build now REWRITES vat_withholding_certificate_timing, so the build no longer carries the served text)
     _built = dict(zip(_bk, _bt))
+    _built["vat_withholding_certificate_timing"] = next(t for t in served_texts if t.startswith("Certificate ya VAT withholding (cheti cha VAT ya zuio)"))
     b = open(BRIEF, encoding="utf-8").read()
     en = _keys(b, "**English (97):**")
     mx = _keys(b, "**Mixed (3):**")

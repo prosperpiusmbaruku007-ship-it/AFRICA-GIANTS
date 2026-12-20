@@ -442,8 +442,8 @@ def run_payload_gates(fact_keys, fact_texts_to_embed):
         ('osha_licence_renewal_frequency', ('miezi 12', 'kila mwaka'), ('not explicitly stated', 'haijatajwa'),
          'Cap. 297 s.17(3): the compliance licence is issued to the occupier every twelve months; the old HEDGE said the renewal period is not stated'),
         # 2026-12-05 (R37, advisor review of statement batch 2 item 20): the served row said the withheld amount is remitted on the 20th; Finance Act 2026 s.95 made it within 10 days after the end of the tax period.
-        ('vat_withholding_certificate_timing', ('NOT LATER THAN', 'within 10 days after the end of each tax period', 'Finance Act 2026 s.95', 'tarehe mbili tofauti'), ('20th', 'remitting the withheld amount'),
-         'Finance Act 2026 s.95 replaced VAT Act s.71(5): the withheld VAT is paid within ten days after the end of each tax period from 1 July 2026; the 20th is the return deadline and is not stated in this row'),
+        ('vat_withholding_certificate_timing', ('si baadaye ya tarehe ambayo VAT inakuwa inalipwa', 'ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi', 'Sheria ya Fedha 2026 Kifungu 95', 'tarehe mbili tofauti'), ('20th', 'remitting the withheld amount', 'tarehe 20'),
+         'Finance Act 2026 s.95 replaced VAT Act s.71(5): the withheld VAT is paid within ten days after the end of each tax period from 1 July 2026; the 20th is the return deadline and is not stated in this row. RE-PINNED 2026-12-21 (v20) to the Swahili rewrite of the row (the same four claims, plus the Swahili forbid tarehe 20): the same check in new wording, not a loosening'),
         # 2026-12-10 (stage-2 index-gap read): the GN 487A overview row names the 15 activities in Swahili and says it is not an immigration order; the old English fragment ranked 7 / 2 / 8.
         ('gn487a_nature', ('shughuli 15', 'si masuala ya uhamiaji', 'rejareja na jumla', 'clearing and forwarding', 'Baadhi zina vighairi'), ('Prohibited activity', 'GN487A is a BUSINESS PROHIBITION ORDER'),
          'GN 487A lists 15 prohibited activities; the Swahili-first overview row replaced the English key: value fragment'),

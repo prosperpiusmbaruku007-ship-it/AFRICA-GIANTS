@@ -2,6 +2,7 @@
 import os
 import sys
 
+import re
 import pytest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,7 +47,7 @@ def test_each_gate_refuses_the_superseded_text(built, key):
     ("brela_share_transfer_legal_effect", "siku 28"),
     ("wcf_new_employer_registration", "WCR-1"),
     ("paye_bands_monthly_2025_26", "TZS 68,000 + 25%"),
-    ("vat_withholding_certificate_timing", "within 10 days after the end of each tax period"),
+    ("vat_withholding_certificate_timing", "ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi"),    # 2026-12-21 (v20): re-pinned to the Swahili rewrite
     ("vat_late_registration_penalty", "alama 100 hadi 200"),    # 2026-12-21 (v20): re-pinned to the Swahili figures of the rewritten row
     ("GN605A_sector_count", "hakina kiwango kimoja"),
     ("GN605A_key_sector_rates", "hoteli na nyumba za wageni za nyota moja na mbili"),    # 2026-12-21 (v20): re-pinned to the Swahili wording
@@ -65,6 +66,7 @@ def test_the_new_rows_follow_r44_and_leave_the_guard_anchor_alone(built):
     keys, texts = built
     for k in OLD:
         t = texts[keys.index(k)]
+        t = re.sub(r"Sheria ya Fedha 20\d\d,? Kifungu \d+", "", t)    # 2026-12-21: R44 rule 2 KEEPS the section number of a FINANCE ACT ("Sheria ya Fedha 2026 Kifungu 95"); the test said "consolidated Act" and now removes exactly that form before it checks
         assert "Kifungu" not in t and "Vifungu" not in t, (k, "R44: no consolidated-Act section number in served Swahili text")
     assert "mfanyakazi wa kwanza" not in texts[keys.index("wcf_new_employer_registration")], "anchor of the accepted-ambiguous OSHA/WCF guard"
     assert len(texts) == 382, "2026-12-21: 373 -> 382 (the v20 package: 21 new rows, 12 removed). Earlier: revised in place, plus SIXTEEN new rows (7 ELRA of 2026-12-07 on top of the nine) in the pending package (R48): zanzibar_individual_income_tax_same_bands and the eight scope facts of 2026-12-07"

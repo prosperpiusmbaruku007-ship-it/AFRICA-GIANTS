@@ -31,7 +31,7 @@ def main():
     cur = io.open(v20.OUT, encoding="utf-8").read()
     if cur != v20.dump(d):
         fails.append("v20_index_rows.json is stale vs the approved notes")
-    assert d["counts"] == {"new_rows": 21, "rewrites": 110, "removed": 12}, d["counts"]
+    assert d["counts"] == {"new_rows": 21, "rewrites": 111, "removed": 12}, d["counts"]
 
     texts, keys, dropped = pre.build_fact_texts()
     served = json.load(io.open(os.path.join(REPO, "chike-inference", "rag_facts_text.json"), encoding="utf-8"))
