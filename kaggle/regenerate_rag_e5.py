@@ -205,7 +205,8 @@ SOURCE_FILES = [
 # 2026-12-04: fd451db -> ce4f4e5 (the TIN row-197 packaging commit: the Finance Act 2026 s.72 wording and the TIN payload gate, which die together). A clone older than ce4f4e5 builds the old business-only TIN row and fails the 12th payload gate loudly; the floor stops it at the ancestry check instead, with a message about the right thing.
 # 2026-12-05: ce4f4e5 -> 458b2c9 (the four-row packaging commit: rows 31/39/45/64 revised in place, four payload gates (16 in all) and four guard queries (99 in all), which die together). A clone older than 458b2c9 builds the old rows and fails the 13th payload gate loudly; the floor stops it at the ancestry check instead, with a message about the right thing.
 # 2026-12-06: 21bf527 -> ea8e1a2 (the six-row packaging commit: rows 62/73/75/76/80/83 revised in place, 22 payload gates and 102 guard queries, which die together). A clone older than ea8e1a2 builds the old rows and fails the new payload gates loudly; the floor stops it at the ancestry check instead.
-EXPECTED_HEAD = '3e1a8dc'
+# 2026-12-21: 3e1a8dc -> 9ed1958 (the v20 packaging commit: 21 new W3 rows appended, 110 rewrites, 12 removals = 382 rows, 11 guard re-pins, which die together). A clone older than 9ed1958 builds the 373-row index and its re-pinned guards cannot find their anchors.
+EXPECTED_HEAD = '9ed1958'
 
 
 def _assert_expected_head_present(local_head, live_sha):
