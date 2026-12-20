@@ -677,6 +677,37 @@ DECLARED = {
         'superseded': True,
         'do_not_verify_against': True,
     },
+    # 2026-12-20, v20 clean fact session (founder decision 7): the four files named by the sealed-gold session.
+    # Capture dates come from the local file mtime (recorded in the manifest as captured_local_mtime_utc), which
+    # is the only date evidence these files have; the pages themselves carry no capture stamp.
+    'tra/tra_withholding_tax_sw.html': {
+        'kind': 'portal',
+        'edition': 'capture of tra.go.tz/kodi-ya-zuio (Swahili withholding-tax page) made on or after 2026-06-29 and before 2026-07-01 (local file mtime 2026-06-30T22:50:43Z)',
+        'edition_evidence': "The page embeds news items dated '29 June, 2026' and '28 June, 2026' and the banner '30th Anniversary 1 Julai 2026', so it was fetched no earlier than 2026-06-29; the file mtime is 2026-06-30. It carries no capture stamp of its own, so the date is bounded, not read.",
+        'note': 'A living page: use for what TRA states on that date, not as the instrument that sets a rate.',
+        'superseded': False,
+    },
+    'tra/tra_vat_registration_sw.html': {
+        'kind': 'portal',
+        'edition': 'capture of the tra.go.tz Swahili VAT page (registration section) made on or after 2026-06-29 and before 2026-07-01 (local file mtime 2026-06-30T13:46:34Z)',
+        'edition_evidence': "Same embedded news items ('29 June, 2026', '28 June, 2026') and '30th Anniversary 1 Julai 2026' banner as the withholding page; file mtime 2026-06-30. Carries no capture stamp of its own, so the date is bounded, not read.",
+        'note': 'A living page: it pre-dates the VAT threshold and rate instruments read later; use GN 448Y of 2023 and the Finance Acts for any figure.',
+        'superseded': False,
+    },
+    'osha/osha_faq_full.html': {
+        'kind': 'portal',
+        'edition': 'capture of the OSHA (osha.go.tz) Swahili FAQ page, 17 questions, local file mtime 2026-06-30T13:22:37Z',
+        'edition_evidence': "The page body has no date or year at all (footer: 'Copyright (c) Occupational Safety and Health Authority'); the only date evidence is the local file mtime, 2026-06-30. Item 17 states that OSHA pays no compensation and refers to WCF.",
+        'note': 'No document date: weakest tier. Not a source for any OSH Act section number or threshold.',
+        'superseded': False,
+    },
+    'brela/brela_faq_official.pdf': {
+        'kind': 'portal',
+        'edition': "BRELA 'Maswali yanayoulizwa mara kwa mara' booklet (Wizara ya Uwekezaji, Viwanda na Biashara), undated; printed no earlier than mid-2022; local file mtime 2026-06-30T13:23:57Z",
+        'edition_evidence': "The booklet has no edition or date on its pages. It refers to 'kabla ya tarehe 01 Julai 2022' as a past deadline for the annual-return form 14b, and so was written after that date. The capture date is the local file mtime only.",
+        'note': 'Undated booklet: its fees and procedures may pre-date the BRELA schedule captured 2026-10-06 and 2026-12-05; never settle a figure from it.',
+        'superseded': False,
+    },
 }
 
 # Files whose edition is simply "the capture", with no in-document marker to quote. Declared as
