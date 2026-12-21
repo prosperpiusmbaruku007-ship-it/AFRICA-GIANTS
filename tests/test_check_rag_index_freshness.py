@@ -458,22 +458,23 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
     # FORTY-SECOND FLIP (2026-12-06d), back to PENDING: FOUR served rows differ, 1 (paye_penalty_rate: currency points in shillings), 74 (GN605A_rate_range: the served `key: value` row called TZS 175,000 the "floor" and a live reply read it as the START of the range; the lowest GN 605A rate is TZS 80,000, Domestic Work 4(d), R37). Built with the Swahili-first text, served with the old; 207 (late_return_penalty, same currency point) and 214 (severance_pay_income_tax: kiinua mgongo, rank 7 -> 1-2) also differ; nothing else.
     # FORTY-FOURTH FLIP (2026-12-18), back to FRESH: the 373-row v19 package shipped (Kaggle CPU run of ac9d123, HF dataset commit 449e9380, 373 facts, 48 payload gates, 368/373 self-retrieve; file sha256 d67c47fb... / cf4c5765...). Fetched files verified IDENTICAL, rows and order, to build_fact_texts() BEFORE they were committed
     # (eval/results/regen_landing_verification_v19_2026_12_18.json). (Forty-third flip, kept for provenance: PENDING, 373 built vs 224 served.) The specifics below are asserted BY FACT KEY, not by row number: the served index moved row numbers with the appended v19 rows.
-    # FORTY-FIFTH FLIP (2026-12-21), back to PENDING: the v20 package (R48) is built and committed but NOT regenerated: 382 built vs 373 served (21 new W3 rows appended, 12 rows removed, 110 rows rewritten in place). Flip back to `ok is True` when the CPU regen lands.
-    # (Forty-fourth flip, kept for provenance: FRESH, the 373-row v19 package.)
-    assert ok is False, f"the live repo reports FRESH: the v20 regen has landed. Flip back to `ok is True` and re-assert by fact key: {report}"
-    assert report["content_matches"] is False, report
+    # FORTY-FIFTH FLIP (2026-12-21), kept for provenance: PENDING, 381 built vs 373 served (the v20 package, R48; 21 new W3 rows appended, 13 rows removed, 115 rows rewritten in place).
+    # FORTY-SIXTH FLIP (2026-12-21), back to FRESH: the 381-row v20 package shipped (Kaggle CPU run of 8142bfa, HF dataset commit d36dbeee, 381 facts, 48 payload gates, every critical guard PASS, 44/44 probes; file sha256 66cd74b5... / b4cd4611...). Fetched files verified IDENTICAL, rows and order, to build_fact_texts() BEFORE they were committed
+    # (eval/results/regen_landing_verification_v20_2026_12_21.json). (Forty-fifth flip, kept for provenance: PENDING, 381 built vs 373 served.) The specifics are asserted BY FACT KEY, not by row number.
+    assert ok is True, f"the live repo reports STALE: the served 381-row v20 index no longer equals build_fact_texts(): {report}"
+    assert report["content_matches"] is True, report
     assert report["content_build_error"] is None, report
     import precompute_rag_embeddings as _pre
     _bt, _bk, _ = _pre.build_fact_texts()
     assert len(_bt) == 381, len(_bt)
-    for _d in ("kaggle/rag_facts_text.json", "chike-inference/rag_facts_text.json"):
-        assert report["diverging"][_d]["reason"] == "row count differs" and report["diverging"][_d]["built_rows"] == 381 and report["diverging"][_d]["served_rows"] == 373, (_d, report["diverging"][_d])
     for _d in ("kaggle", "chike-inference"):
         with open(os.path.join(REPO, _d, "rag_facts_text.json"), encoding="utf-8") as _fh:
             _served = json.load(_fh)
-        assert len(_served) == 373, (_d, len(_served))
-        assert sum("Mfano wa hesabu ya SDL" in t for t in _served) == 1 and "TZS 1,440,000 (SI TZS 120,000" in _served[165], (_d, "the SERVED rows are still the v19 text (the v20 wording is pending)")
-    assert report["embedding_rows_match"] is False, report            # 381 built, 373 embedded (R48)
+        assert _served == _bt, (_d, "the served rows differ from the build")
+        _nssf = _served[_bk.index("nssf_calculation_example")]
+        assert sum("Mfano wa hesabu ya SDL" in t for t in _served) == 1 and "TZS 1,440,000 (SI TZS 120,000" in _nssf, (_d, "the v20 wording is not in the served rows")
+        assert "vat_registration_threshold" not in _bk
+    assert report["embedding_rows_match"] is True, report
     assert report["built_rows"] == 381, report["built_rows"]
     assert report["_stale_inputs_is_provenance_only"], "the provenance label is gone"
     assert not report["missing_inputs"] and not report["missing_artifacts"], (
@@ -539,15 +540,14 @@ def test_content_limb_passes_on_the_real_built_texts():
     # FORTY-FIRST FLIP (2026-12-06c), back to FRESH -- the six-row regen shipped (Kaggle run of 211db20; fetched files verified IDENTICAL to build_fact_texts(); rows 62, 73, 75, 76, 80, 83 differ from the previously served index, nothing else). REAL == SERVED.
     # FORTY-SECOND FLIP (2026-12-06d), back to PENDING: row 74 is built with the Swahili-first GN 605A range text (lowest rate TZS 80,000) and served with the old "floor" wording; nothing else differs.
     # FORTY-FOURTH FLIP (2026-12-18), back to FRESH -- the 373-row v19 package shipped (Kaggle CPU run of ac9d123; fetched files verified IDENTICAL, rows and order, to build_fact_texts()). REAL == SERVED. (Forty-third flip, kept for provenance: PENDING, 373 built vs 224 served.)
-    # FORTY-FIFTH FLIP (2026-12-21), back to PENDING: see the live-repo test above. The v20 package: 381 built vs 373 served.
-    assert ok is False, f"the real builder's output now matches the served index: the v20 regen has landed. Flip back to `ok is True`, REAL == SERVED, and re-assert by key: {rep}"
-    assert rep["content_matches"] is False
-    assert len(REAL_TEXTS) == 381 and len(SERVED_TEXTS) == 373
+    # FORTY-FIFTH FLIP (2026-12-21), kept for provenance: PENDING, 381 built vs 373 served.
+    # FORTY-SIXTH FLIP (2026-12-21), back to FRESH -- the 381-row v20 package shipped (Kaggle CPU run of 8142bfa; fetched files verified IDENTICAL, rows and order, to build_fact_texts()). REAL == SERVED.
+    assert ok is True, f"the real builder's output no longer matches the served index: {rep}"
+    assert rep["content_matches"] is True
+    assert len(REAL_TEXTS) == 381 and len(SERVED_TEXTS) == 381 and REAL_TEXTS == SERVED_TEXTS
     import precompute_rag_embeddings as _pre
     _bt, _bk, _ = _pre.build_fact_texts()
     assert _bt == REAL_TEXTS
-    # the pin is CONTENT-based (removals shift every later row): 128 served texts are not in the build (13 removed + 115 rewritten), 136 built texts are not served (21 new + 115 rewritten)
-    assert len(set(SERVED_TEXTS) - set(REAL_TEXTS)) == 128 and len(set(REAL_TEXTS) - set(SERVED_TEXTS)) == 136
     _r = lambda k: REAL_TEXTS[_bk.index(k)]
     assert "asilimia 0.25 ya mauzo" in _r("council_service_levy_is_a_cap_not_a_rate") and "0.3" not in _r("council_service_levy_is_a_cap_not_a_rate")
     assert "siku 60 baada ya tarehe ya kustaafu" in _r("fund_payment_deadline_after_retirement_notification")

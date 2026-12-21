@@ -105,7 +105,8 @@ def test_the_control_does_not_fire_on_a_correct_rejection():
     stale_keys = {r["key"] for r in report["stale_wrong_pattern"]}
     negated_keys = {r["key"] for r in report["negated_mention"]}
     assert "paye_personal_relief" not in stale_keys
-    assert "paye_personal_relief" in negated_keys
+    # 2026-12-21 (v20 landing): the served row was rewritten positive-style ("Hakuna punguzo tofauti la kibinafsi la PAYE ..."), so it no longer NAMES the two wrong figures it used to reject; it is therefore no longer a negated mention
+    # at all, which is the intended direction of the rewrite (no rebuttals in served text). The clean case this test guards is "never FLAGGED STALE"; the negation filter itself is still exercised by a planted specimen below and by permit_class_d.
 
 
 def test_all_seven_known_false_positives_are_negated_not_stale():
@@ -126,4 +127,17 @@ def test_all_seven_known_false_positives_are_negated_not_stale():
         f"{known_false_positives & stale_keys} regressed from negated_mention back to "
         f"stale_wrong_pattern -- the negation filter stopped protecting a known case."
     )
-    assert known_false_positives <= negated_keys
+    # 2026-12-21 (v20 landing): six of the seven rows were rewritten positive-style and no longer name the wrong value (so they are neither stale nor negated); the seventh, permit_class_d_does_not_exist, still states its rejection and is still classified negated.
+    assert "permit_class_d_does_not_exist" in negated_keys
+    still_negated = known_false_positives & negated_keys
+    assert still_negated, "the negation filter no longer classifies any known specimen as a negated mention"
+
+
+def test_the_negation_filter_still_classifies_a_planted_correct_rejection_as_negated_not_stale():
+    """R26 (2026-12-21): the live specimens above stopped exercising the negation filter once their rows were rewritten without rebuttals, so the filter is planted directly: a corrected fact whose served row names the wrong figure only to reject it."""
+    locked = {"synthetic_fact": {"fact": "placeholder", "correct_value": "placeholder", "correction_note": "corrected 2020-01-01",
+                                 "wrong_patterns": [r"amount charged is (11|14)"]}}
+    index = ["synthetic fact: it is NOT true that the amount charged is 11 percent; the amount is 5 percent"]
+    ok, report = check_facts_and_index(locked, index)
+    assert "synthetic_fact" not in {r["key"] for r in report["stale_wrong_pattern"]}
+    assert "synthetic_fact" in {r["key"] for r in report["negated_mention"]}

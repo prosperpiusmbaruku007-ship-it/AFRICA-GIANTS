@@ -6,11 +6,13 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 
 import pytest
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+V19_LANDING = "8a6f345"   # the commit that landed the 373-row index (kept as the pin's evidence)
 sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 sys.path.insert(0, REPO)
@@ -39,8 +41,10 @@ def test_cell1_is_prefilled_with_the_route_the_adapter_commit_the_label_and_the_
     assert ns["SUITES_GPU1"] == ["conversation_v2", "conversation_v1", "gate400_b", "sealed_v19_b"] and ns["SUITES_GPU0"] == ["valid_split", "safety_probe", "holdout_v1", "holdout_v2", "oos", "gate_routing_400", "gate400_a", "sealed_v19_a"]
     assert ns["SEALED_SHA256"] == manifest["file_sha256"] and ns["SEALED_REPO"] == manifest["private_repo"].split(" ")[0] and ns["SEALED_REPO_PATH"] == manifest["private_path"]
     assert ns["INDEX_ROWS"] == 373
+    # 2026-12-21: the v20 package LANDED, so the index committed in the tree is the 381-row one and this notebook (the v19 stage-2 record, run against the 373-row index) pins the PREVIOUS one. The pin is checked against the files as committed at the v19 landing (8a6f345), not against the tree.
     for name, want in (("INDEX_TEXT_SHA256", "kaggle/rag_facts_text.json"), ("INDEX_EMB_SHA256", "kaggle/rag_embeddings.npy")):
-        assert ns[name] == hashlib.sha256(open(os.path.join(REPO, want), "rb").read()).hexdigest(), "the index file committed in the repo is not the one this notebook pins: " + want
+        blob = subprocess.run(["git", "show", V19_LANDING + ":" + want], cwd=REPO, capture_output=True, check=True).stdout
+        assert ns[name] == hashlib.sha256(blob).hexdigest(), "the index file committed at the v19 landing is not the one this notebook pins: " + want
     assert ns["INDEX_TEXT_SHA256"] == "d67c47fbc33c97b911441bf8eb4253add4115411d3ede00af122853e2935f60a" and ns["INDEX_EMB_SHA256"] == "cf4c57657f5da3e49524feadf29003d04f80c200578cd7e1cf317c54fe028eb8"
 
 
@@ -70,20 +74,32 @@ def _run_index_pin(repo_dir):
     return ns
 
 
-def test_the_index_pin_passes_on_the_real_clone_and_REFUSES_a_stale_or_altered_index(tmp_path):
-    _run_index_pin(REPO)
+def _v19_clone(tmp_path):
+    """A clone as it stood at the v19 landing (8a6f345): the index this notebook was written and run against. 2026-12-21: the tree now holds the 381-row v20 index, which this pin must REFUSE."""
     d = tmp_path / "clone"
     (d / "kaggle").mkdir(parents=True)
     for f in ("rag_facts_text.json", "rag_embeddings.npy", "chike_config.json"):
-        shutil.copy(os.path.join(REPO, "kaggle", f), d / "kaggle" / f)
-    _run_index_pin(str(d))                                                   # the copy is byte-identical: passes
+        blob = subprocess.run(["git", "show", V19_LANDING + ":kaggle/" + f], cwd=REPO, capture_output=True, check=True).stdout
+        (d / "kaggle" / f).write_bytes(blob)
+    return d
+
+
+def test_the_index_pin_REFUSES_the_current_tree_which_is_the_v20_index():
+    with pytest.raises(AssertionError) as e:
+        _run_index_pin(REPO)
+    assert "REFUSED" in str(e.value)
+
+
+def test_the_index_pin_passes_on_the_v19_clone_and_REFUSES_a_stale_or_altered_index(tmp_path):
+    d = _v19_clone(tmp_path)
+    _run_index_pin(str(d))                                                   # the v19-landing index: passes
     t = json.load(open(d / "kaggle" / "rag_facts_text.json", encoding="utf-8"))
     t[5] = t[5] + " "
     json.dump(t, open(d / "kaggle" / "rag_facts_text.json", "w", encoding="utf-8"), ensure_ascii=False)
     with pytest.raises(AssertionError) as e:
         _run_index_pin(str(d))
     assert "REFUSED" in str(e.value) and "rag_facts_text" in str(e.value)
-    shutil.copy(os.path.join(REPO, "kaggle", "rag_facts_text.json"), d / "kaggle" / "rag_facts_text.json")
+    (d / "kaggle" / "rag_facts_text.json").write_bytes(subprocess.run(["git", "show", V19_LANDING + ":kaggle/rag_facts_text.json"], cwd=REPO, capture_output=True, check=True).stdout)
     b = bytearray(open(d / "kaggle" / "rag_embeddings.npy", "rb").read())
     b[-1] ^= 1
     open(d / "kaggle" / "rag_embeddings.npy", "wb").write(bytes(b))
@@ -93,7 +109,9 @@ def test_the_index_pin_passes_on_the_real_clone_and_REFUSES_a_stale_or_altered_i
 
 
 def test_the_committed_config_count_equals_the_pinned_row_count():
-    assert json.load(open(os.path.join(REPO, "kaggle", "chike_config.json"), encoding="utf-8"))["rag_fact_count"] == 373 == MV.INDEX_ROWS
+    # 2026-12-21: read at the v19 landing commit (the tree's count is 381 since the v20 landing); the notebook is the v19 stage-2 record.
+    cfg = json.loads(subprocess.run(["git", "show", V19_LANDING + ":kaggle/chike_config.json"], cwd=REPO, capture_output=True, check=True).stdout.decode("utf-8"))
+    assert cfg["rag_fact_count"] == 373 == MV.INDEX_ROWS
 
 
 # ------------------------------------------------------------------------------------------------------------------ the sealed download block, planted

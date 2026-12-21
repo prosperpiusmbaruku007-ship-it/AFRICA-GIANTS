@@ -106,34 +106,22 @@ def test_build_REFUSES_when_a_group_names_a_key_that_no_longer_exists(monkeypatc
         pre.build_fact_texts()
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "PRE-EXISTING pin cascade, confirmed on pristine HEAD and NOT caused by the corporate/"
-    "partnership build's engine or router code. Retiring `amt_loss_companies_only` (locked_"
-    "facts.json consolidation, 2026-09-01, R27) removed one standalone key, which shifted "
-    "every fact after its old position by one row in the prospective RAG index. 29 of "
-    "check_facts_index_sync.py's hardcoded PINNED row numbers went stale as a result -- this "
-    "test checks one of them (gn487a_license_lending_is_facilitation, row 91->90). NOT "
-    "hand-patched: updating the pin locally would make this test pass without making it TRUE, "
-    "since the actually-shipped rag_embeddings.npy/rag_facts_text.json have not been "
-    "regenerated. UNBLOCK CONDITION: the pending R15 Kaggle regen (which recomputes and ships "
-    "a real index, then the pins get re-verified against it, not against a local prospective "
-    "computation) closes this circularity -- R15 needs to run against a clone that has this "
-    "session's commits, which can only happen after they are pushed; this marker exists so the "
-    "push is not blocked on a fix that itself depends on the push having already happened. "
-    "When this starts passing, delete the marker in the SAME commit that lands the new index "
-    "and the re-verified pins -- do not delete the test."))
 def test_sync_check_resolves_every_member_as_GROUPED_on_the_post_regen_index(tmp_path):
     """CONTROL 2's clean case, and the thing that makes the regen safe to run: against the index
-    the regen WILL produce, all 42 member keys resolve as grouped and nothing drifts."""
+    the regen produces, every member key resolves as grouped and nothing is unadjudicated.
+
+    2026-12-21 (v20 LANDED): this was a strict xfail from 2026-09-01 ("PRE-EXISTING pin cascade", unblock condition: the R15 regen lands and the pins are re-verified against the real index; delete the marker in the SAME commit). Both
+    happened in the v20 landing, so the marker is gone and the expectation is re-derived against the landed index: 43 members resolve as grouped (the original 42 plus the trademark group members added since), and the only members
+    reported stale are the two BRELA vanished-line-item facts that are KNOWN and recorded in tests/test_facts_index_sync.py (KNOWN_PENDING_R15_GROUP_DRIFT: absence is not a value, the facts were deliberately not edited)."""
     idx = tmp_path / 'rag_facts_text.json'
     idx.write_text(json.dumps(_prospective_index(), ensure_ascii=False), encoding='utf-8')
     ok, report = check(FACTS, str(idx))
-    assert len(report['grouped']) == 42, (
-        f"{len(report['grouped'])} grouped, expected 42; "
+    assert len(report['grouped']) == 43, (
+        f"{len(report['grouped'])} grouped, expected 43; "
         f"drift={report['drift_unpinned']} stale={report['drift_pin_stale']}")
     assert not report['drift_unpinned'], report['drift_unpinned']
-    assert not report['drift_pin_stale'], report['drift_pin_stale']
-    assert ok
+    assert {d['key'] for d in report['drift_pin_stale']} == {'memorandum_articles_of_association_filing_fee', 'stamp_duty_form_14b_fee'}, report['drift_pin_stale']
+    assert not ok, "ok is False only because of those two KNOWN stale members"
 
 
 def test_sync_check_reports_DRIFT_when_the_SHIPPED_group_passage_has_lost_a_figure(tmp_path):

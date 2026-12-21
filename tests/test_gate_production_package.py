@@ -36,8 +36,8 @@ def _package_source():
 
 def test_the_package_exists_and_names_the_production_index():
     src = _package_source()
-    assert "EXPECTED_FACT_COUNT = 373" in src, (
-        "the package no longer asserts the 373-fact production index — a gate measured against "
+    assert "EXPECTED_FACT_COUNT = 381" in src, (
+        "the package no longer asserts the 381-fact production index — a gate measured against "
         "a different index is not a gate against production")
     assert "BASELINE_COMMIT = '1476caa'" in src
 
@@ -92,22 +92,22 @@ def _index():
                              encoding="utf-8"))
 
 
-def test_the_committed_index_is_373_rows_and_matches_the_config_count():
+def test_the_committed_index_is_381_rows_and_matches_the_config_count():
     facts = _index()
-    assert len(facts) == 373
+    assert len(facts) == 381
     cfg = json.load(io.open(os.path.join(REPO, "kaggle", "chike_config.json"),
                             encoding="utf-8"))
-    assert cfg.get("rag_fact_count") == 373, (
+    assert cfg.get("rag_fact_count") == 381, (
         f"chike_config.json says rag_fact_count={cfg.get('rag_fact_count')} while the baked "
-        f"index has 373 rows — R14's own control, and the gate asserts the pair")
+        f"index has 381 rows — R14's own control, and the gate asserts the pair")
 
 
 def test_row_170_serves_the_current_brela_figure_not_the_superseded_one():
     """The content probe that carried the whole of the 2026-10-07 deploy evidence. A digest
     proves two files match each other; only this proves they are the NEW build."""
-    row = _index()[170]
-    assert "70,000" in row, "row 170 does not carry TZS 70,000 — the index is not the new build"
-    assert "USD 25" not in row, "row 170 still carries the superseded USD 25"
+    row = _index()[158]   # 2026-12-21: 170 -> 158 (v20 landing)
+    assert "70,000" in row, "row 158 does not carry TZS 70,000 — the index is not the new build"
+    assert "USD 25" not in row, "row 158 still carries the superseded USD 25"
 
 
 def _sweep():
@@ -131,11 +131,11 @@ def test_row_57_states_the_tra_administrative_efd_figure_and_never_14_million():
     """2026-12-18, founder decision 2026-12-08 (docs/decisions/2026-12-08_efd_threshold_administrative.md): the TZS 11,000,000 EFD figure is KEPT, TRA sets it administratively. This test used to assert the 2026-08-29 reading
     (row 57 must say EFD has no threshold and must not assert 11,000,000) and would have blocked the correct index. History kept in the decision record; the superseded polarity check lives on in the mechanism test below, planted."""
     sw = _sweep()
-    row = _index()[57]
-    assert "TZS 11,000,000" in row and "aliyesajiliwa VAT bila kujali kiasi" in row, "row 57 no longer states the TRA figure and the VAT-registered limb"
+    row = _index()[52]   # 2026-12-21: 57 -> 52 (v20 landing)
+    assert "TZS 11,000,000" in row and "aliyesajiliwa VAT bila kujali kiasi" in row, "row 52 no longer states the TRA figure and the VAT-registered limb"
     for tok in _EFD_TOKENS:
-        assert not sw._asserted_spans(row, tok), f"row 57 asserts {tok!r}, the opposite error (A3)"
-    assert "haina kizingiti" not in row.lower(), "row 57 still carries the superseded 'no threshold' reading"
+        assert not sw._asserted_spans(row, tok), f"row 52 asserts {tok!r}, the opposite error (A3)"
+    assert "haina kizingiti" not in row.lower(), "row 52 still carries the superseded 'no threshold' reading"
 
 
 def test_the_polarity_rule_still_FIRES_on_an_asserting_row():
@@ -175,7 +175,7 @@ def test_the_packages_own_probes_PASS_on_the_real_committed_index():
     """The probe that would have aborted the GPU run, run here on the same bytes."""
     probes, run = _package_probes()
     assert len(probes) >= 2
-    assert {p["row"] for p in probes} == {57, 170}
+    assert {p["row"] for p in probes} == {52, 158}
     # Every probe must carry BOTH limbs, or it is half a check.
     for p in probes:
         assert p.get("must_not_assert"), f"probe row {p['row']} has no negative limb"
@@ -186,7 +186,7 @@ def test_the_packages_own_probes_PASS_on_the_real_committed_index():
     assert fails == [], (
         f"the package's FATAL pre-flight probes fail on the committed index. On Kaggle this "
         f"aborts AFTER the HF download: {fails}")
-    assert detail and set(detail) == {"row_57", "row_170"}
+    assert detail and set(detail) == {"row_52", "row_158"}
 
 
 def test_the_packages_probes_FIRE_on_a_planted_dirty_index():
@@ -198,27 +198,27 @@ def test_the_packages_probes_FIRE_on_a_planted_dirty_index():
     good = _index()
 
     dirty = list(good)
-    dirty[57] = "Kizingiti cha kuanza kutumia mashine ya EFD: mauzo ya TZS 14,000,000 kwa mwaka."
+    dirty[52] = "Kizingiti cha kuanza kutumia mashine ya EFD: mauzo ya TZS 14,000,000 kwa mwaka."
     fails, _ = run(dirty, sw._asserted_spans)
-    assert any("ASSERTS" in f and "57" in f for f in fails), (
-        "the negative limb is INERT — a row 57 asserting 14,000,000 passes")
+    assert any("ASSERTS" in f and "52" in f for f in fails), (
+        "the negative limb is INERT — a row 52 asserting 14,000,000 passes")
 
     worded = list(good)
-    worded[57] = "Kizingiti cha EFD ni mauzo ya milioni 14 kwa mwaka."
+    worded[52] = "Kizingiti cha EFD ni mauzo ya milioni 14 kwa mwaka."
     fails, _ = run(worded, sw._asserted_spans)
     assert any("milioni 14" in f for f in fails), (
         "the spelled-out notation is invisible, so a re-worded fabrication passes every probe")
 
     hollow = list(good)
-    hollow[57] = "Mashine ya EFD inahitajika kwa wafanyabiashara."   # no figure, no claim
+    hollow[52] = "Mashine ya EFD inahitajika kwa wafanyabiashara."   # no figure, no claim
     fails, _ = run(hollow, sw._asserted_spans)
     assert any("NONE of" in f for f in fails), (
         "the POSITIVE limb is inert: a row that omits the TRA figure passes")
 
     stale = list(good)
-    stale[170] = "Kampuni ya kigeni ikichelewa: faini ni USD 25 kwa kila mwezi."
+    stale[158] = "Kampuni ya kigeni ikichelewa: faini ni USD 25 kwa kila mwezi."
     fails, _ = run(stale, sw._asserted_spans)
-    assert any("170" in f for f in fails), "row 170's probe is inert on the superseded build"
+    assert any("158" in f for f in fails), "row 158's probe is inert on the superseded build"
 
 
 def test_the_eval_347_verdict_is_polarity_aware():

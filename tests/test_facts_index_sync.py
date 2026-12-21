@@ -236,3 +236,56 @@ def test_present_elsewhere_pin_passes_end_to_end_on_a_clean_unique_needle(tmp_pa
     assert ok
     assert any(d["key"] == "r26_probe_clean_key" and d["row"] == 1
                for d in report["present_elsewhere"])
+
+
+# --- 2026-12-21: the v20 landing (381 rows). The pins below are DERIVED from the package manifest and the builder on every run, not copied from the pin file. ---
+import os as _os
+
+_REPO = _os.path.normpath(_os.path.join(_os.path.dirname(__file__), ".."))
+
+
+def _v20_manifest():
+    with open(_os.path.join(_REPO, "scripts", "v20_index_rows.json"), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _built_and_served():
+    from scripts.precompute_rag_embeddings import build_fact_texts
+    texts, keys, _ = build_fact_texts()
+    with open(_os.path.join(_REPO, "kaggle", "rag_facts_text.json"), encoding="utf-8") as fh:
+        served = json.load(fh)
+    return texts, keys, served
+
+
+def test_the_v20_landing_left_no_pending_r15_pin():
+    assert not [k for k, (verdict, _) in PINNED.items() if verdict == "pending_r15"]
+
+
+_INTERIOR_NEEDLE_KEYS = {"dse_25_rate_three_years_only", "paye_personal_relief", "stamp_duty_property_transfer", "vat_deferment_minimum_value", "wcf_disease_reporting_deadline"}
+
+
+def test_every_v20_rewritten_and_new_key_is_pinned_on_the_first_words_of_its_own_served_row():
+    m = _v20_manifest()
+    keys_to_pin = list(m["rewrites"]) + list(m["new_rows"])
+    assert len(m["rewrites"]) == 115 and len(m["new_rows"]) == 21 and len(set(keys_to_pin)) == 136
+    texts, keys, served = _built_and_served()
+    assert served == texts and len(served) == 381
+    for k in keys_to_pin:
+        verdict, needle = PINNED[k]
+        assert verdict == "present_elsewhere", (k, verdict)
+        row = served[keys.index(k)]
+        # Five keys (tests/test_anchor_provenance) cannot open with their row's first words: the opening QUESTION contains the fact's own superseded value, which a pin may not contain. They use the answer sentence of their own row.
+        interior = k in _INTERIOR_NEEDLE_KEYS
+        assert len(needle) >= 30 and (row.startswith(needle) or (interior and needle in row)), (k, "the needle is not the first words of the key's own served row")
+        assert interior or row.startswith(needle), k
+        assert _match_needle(needle, served)[0] == "unique", (k, "the needle no longer identifies exactly one row")
+
+
+def test_every_v20_removed_key_is_pinned_absent_and_is_not_in_the_served_index():
+    m = _v20_manifest()
+    assert len(m["removed"]) == 13
+    texts, keys, served = _built_and_served()
+    for k in m["removed"]:
+        assert PINNED[k] == ("absent", None), k
+        assert k not in keys, k
+    assert "vat_registration_threshold" in m["removed"], "the 2026-12-21 index-only removal"

@@ -44,28 +44,15 @@ def test_planted_behaviour_of_the_variants():
     assert G.topic_of_key("gn487a_penalty_noncitizen") == "non_citizen_rules" and G.topic_of_key("vat_standard_rate") == "vat" and G.topic_of_key("brela_business_structures") == "company_registration" and G.topic_of_key("zzz") is None
 
 
-@pytest.mark.xfail(strict=False, reason="2026-12-21 (v20 package, R48): the selector grid cell is pinned to the 373-row v19 SERVED index and refuses when build_fact_texts() differs row for row; the BUILT index is now 382 rows (pending the CPU regen). Re-pin the cell when the regen lands, then delete this marker.")
-def test_the_cell_stops_when_the_baseline_does_not_reproduce_and_uploads_nothing(monkeypatch):
+def test_the_selector_grid_cell_REFUSES_on_the_landed_v20_index_before_any_model_loads_and_writes_nothing(monkeypatch):
+    """2026-12-21 (v20 LANDED; was two xfail markers pending the regen): the cell is a one-shot v19 diagnostic pinned to the 373-row index. On the 381-row tree the pin must REFUSE before any model loads and write neither its STOPPED nor its results file.
+    RETIRED, with the reason: the old tests of the baseline stop (exit 3) and of no-upload-without-the-Kaggle-secret need the 373-row index in the checkout, which is gone from the tree; those paths are unreachable here by design and the run they guarded is recorded."""
     _stub(monkeypatch)
     import selector_grid_v19 as G
     with pytest.raises(SystemExit) as e:
         G.main()
-    assert e.value.code == 3
-    assert os.path.exists(os.path.join(REPO, "selector_grid_STOPPED.json")) and not os.path.exists(os.path.join(REPO, "selector_grid_v19.json"))
-    os.remove(os.path.join(REPO, "selector_grid_STOPPED.json"))
-
-
-@pytest.mark.xfail(strict=False, reason="2026-12-21 (v20 package, R48): the selector grid cell is pinned to the 373-row v19 SERVED index and refuses when build_fact_texts() differs row for row; the BUILT index is now 382 rows (pending the CPU regen). Re-pin the cell when the regen lands, then delete this marker.")
-def test_no_upload_without_the_kaggle_secret_even_with_an_ambient_token(monkeypatch, capsys):
-    _stub(monkeypatch)
-    monkeypatch.setenv("HF_TOKEN", "hf_AMBIENT_MUST_NOT_BE_USED")
-    import selector_grid_v19 as G
-    p = G.main(strict=False)
-    out = capsys.readouterr().out
-    assert "NOTHING uploaded" in out and "uploaded stage2_v19" not in out
-    assert any(s["label"].startswith("A max=3 margin=0.03 floor=0.80") and s["changed_params"] == 0 for s in p["settings"])
-    assert all(len(s["guard_regressions"]) == 0 for s in p["settings"] if s["label"].startswith("A"))
-    os.remove(os.path.join(REPO, "selector_grid_v19.json"))
+    assert "REFUSED" in str(e.value.code) and "pinned R15 v19 index" in str(e.value.code)
+    assert not os.path.exists(os.path.join(REPO, "selector_grid_STOPPED.json")) and not os.path.exists(os.path.join(REPO, "selector_grid_v19.json"))
 
 
 def _rows_without_n_facts():

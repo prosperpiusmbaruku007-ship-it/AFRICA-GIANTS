@@ -34,17 +34,16 @@ COPY = wrong_fee_band_withheld()
 
 
 def _served_row_181():
-    """The share-capital ladder row, found by its fact key (it was row 181 until the 373-row v19 index moved it to 179; a row number is not an identity)."""
+    """The share-capital ladder row, found by its fact key (it was row 181 until the 373-row v19 index moved it to 179; a row number is not an identity).
+    2026-12-21: the v20 index (381 rows) LANDED; the served row is read from the served file and must equal the builder's row for this key."""
     sys.path.insert(0, os.path.join(REPO, "scripts"))
     import precompute_rag_embeddings as pre
     texts, keys, _ = pre.build_fact_texts()
     with open(os.path.join(REPO, "kaggle", "rag_facts_text.json"), encoding="utf-8") as fh:
         served = json.load(fh)
-    # 2026-12-21: while the v20 package is PENDING the built index (382 rows) differs from the served one (373), so the old whole-index equality is
-    # replaced by the real invariant: the built ladder row IS a served row, byte for byte.
-    built = texts[keys.index("company_registration_ladder")]
-    assert built in served, "the ladder row of the build is not a served row"
-    return built
+    # 2026-12-21: the v20 package LANDED, so served == built again (381 rows); the pending-period check ("the built row is a served row") is now the stronger by-key equality.
+    assert served == texts, "the served index is not the build"
+    return served[keys.index("company_registration_ladder")]
 
 
 @pytest.mark.parametrize("lo,hi,fee", BRELA_SHARE_CAPITAL_BANDS)

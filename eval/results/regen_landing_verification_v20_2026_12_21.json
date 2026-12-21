@@ -1,0 +1,31 @@
+{
+ "sha256": {
+  "rag_facts_text.json": "66cd74b56223fe287ecfb87c33ee52c51bdb2409165c723d6d6a3f9fc360dc12",
+  "rag_embeddings.npy": "b4cd46115316a3870e1a0a71e02ac34c2b999caf2489cc3a3163a40e3f0647a5"
+ },
+ "rows": {
+  "fetched": 381,
+  "built": 381,
+  "committed_served_before": 373
+ },
+ "texts_identical_to_builder": true,
+ "emb_shape": [
+  381,
+  768
+ ],
+ "emb_unit_norm_max_dev": 1.1920928955078125e-07,
+ "rows_text_identical_to_a_served_row": 245,
+ "rows_text_changed_or_new": 136,
+ "rows_with_alias": 251,
+ "unchanged_unaliased_rows_max_dev": 3.0547380447387695e-07,
+ "unchanged_rows_that_moved_without_an_alias": [],
+ "keys_unique": true,
+ "removed_keys_expected": 13,
+ "removed_keys_still_in_build": [],
+ "old_served_keys_not_in_build_are_exactly_the_removed": null,
+ "payload_gates_run": 48,
+ "not_reproduced_locally": "self-retrieval (1 failure, row 243, tolerance 38) and Kaggle-vs-local cosine: both need the e5 model, which is not loaded locally by the founder's rule of 2026-12-21; taken from the Kaggle log",
+ "row_243_key": "tra_file_return_where",
+ "row_digest_sha256": "18a309a12370b64341819665114950a1bda8cfe24d01e4cca1b31104a0d3e525",
+ "verdict": "VERIFIED"
+}

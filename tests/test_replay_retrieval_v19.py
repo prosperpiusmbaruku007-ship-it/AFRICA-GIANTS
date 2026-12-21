@@ -34,27 +34,17 @@ def test_the_hand_mapping_is_well_formed():
     assert "NEVER author or word v20 facts" in m["_authorship_note"]
 
 
-@pytest.mark.xfail(strict=False, reason="2026-12-21 (v20 package, R48): the replay is pinned to the 373-row v19 SERVED index and refuses when build_fact_texts() differs row for row; the BUILT index is now 382 rows (pending the CPU regen). Re-pin the replay when the regen lands, then delete this marker.")
-def test_the_run_stops_and_uploads_nothing_when_the_replay_does_not_reproduce_the_recorded_run(monkeypatch):
+def test_the_replay_REFUSES_on_the_landed_v20_index_before_any_model_loads_and_writes_nothing(monkeypatch):
+    """2026-12-21 (v20 LANDED; was two xfail markers pending the regen): the replay is a one-shot v19 diagnostic pinned to the 373-row index (text sha256 d67c47fb, embeddings cf4c5765). The tree now holds the 381-row v20 index, so the pin
+    must REFUSE (SystemExit with REFUSED) before loading a model, and write neither its STOPPED file nor its results file. That refusal is the pin working, and it is what a stale cell run against a newer index must do.
+    RETIRED, with the reason: the old tests of the replay's hard stop (exit 3) and of its no-upload-without-the-Kaggle-secret path need the 373-row index in the checkout, which no longer exists in the tree; both paths are unreachable here by design, the Kaggle runs they guarded
+    are recorded (docs/decisions/2026-12-19_retrieval_replay_mapping_and_upload_tokens.md), and the explicit-token rule for uploaders stays covered by tests/test_hf_upload_explicit_token.py."""
     _stub(monkeypatch)
     import replay_retrieval_v19 as R
     with pytest.raises(SystemExit) as e:
         R.main()
-    assert e.value.code == 3
-    assert os.path.exists(os.path.join(REPO, "retrieval_replay_v19_STOPPED.json"))
-    assert not os.path.exists(os.path.join(REPO, "retrieval_replay_v19.json")), "a stopped run must not write the results file"
-    os.remove(os.path.join(REPO, "retrieval_replay_v19_STOPPED.json"))
-
-
-@pytest.mark.xfail(strict=False, reason="2026-12-21 (v20 package, R48): the replay is pinned to the 373-row v19 SERVED index and refuses when build_fact_texts() differs row for row; the BUILT index is now 382 rows (pending the CPU regen). Re-pin the replay when the regen lands, then delete this marker.")
-def test_no_upload_without_the_kaggle_secret_even_with_an_ambient_token(monkeypatch, capsys):
-    _stub(monkeypatch)
-    monkeypatch.setenv("HF_TOKEN", "hf_AMBIENT_MUST_NOT_BE_USED")
-    import replay_retrieval_v19 as R
-    R.main(enforce_agreement=False)
-    out = capsys.readouterr().out
-    assert "NOTHING uploaded" in out and "uploaded stage2_v19" not in out
-    os.remove(os.path.join(REPO, "retrieval_replay_v19.json"))
+    assert "REFUSED" in str(e.value.code) and "pinned R15 v19 index" in str(e.value.code)
+    assert not os.path.exists(os.path.join(REPO, "retrieval_replay_v19_STOPPED.json")) and not os.path.exists(os.path.join(REPO, "retrieval_replay_v19.json"))
 
 
 def test_the_replay_calls_the_production_selector_and_the_recorded_run_stores_n_facts_only_for_accepted_writer_answers(monkeypatch):

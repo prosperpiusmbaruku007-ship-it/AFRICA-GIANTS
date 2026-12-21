@@ -294,8 +294,9 @@ def test_the_not_applicable_probes_state_no_amount(row):
 # --- a PRE-EXISTING defect this route walked into, recorded rather than absorbed ---------
 
 @pytest.mark.xfail(strict=True, reason=(
-    "PRE-EXISTING decomposition defect, confirmed on pristine HEAD (05e68b5) and NOT caused "
-    "by the presumptive route. When this starts passing, someone has fixed decomposition: "
+    "PRE-EXISTING decomposition defect, confirmed on pristine HEAD (05e68b5, 2026-08-16) and NOT caused "
+    "by the presumptive route: decompose_query turns a comma clause into a fabricated sub-question. Unrelated to the RAG index (strict xfail since 2026-08-16, "
+    "classified at the v20 landing 2026-12-21 as category (c): older than the round, not an index pin). When this starts passing, someone has fixed decomposition: "
     "delete the marker, do not delete the test."))
 def test_the_comma_enumeration_split_corrupts_this_question():
     """`decompose_query` turns

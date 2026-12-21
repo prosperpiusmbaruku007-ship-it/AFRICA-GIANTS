@@ -23,11 +23,13 @@ INDEX = json.load(open(os.path.join(ROOT, "chike-inference", "rag_facts_text.jso
 
 def row_by_key(key):
     """2026-12-18: the v19 index rewrote some served rows in Swahili (royalties_wht_rate, gn487a_nature), so a text prefix no longer finds them; the fact key does (the served index is the builder's order)."""
-    # 2026-12-21: the v20 package is PENDING (382 built rows vs 373 served), so the served rows are found by the first words of their (Swahili) text, not by the builder's key order.
-    needles = {"royalties_wht_rate": "Zuio la kodi la mirabaha ni asilimia nga", "gn487a_nature": "GN 487A inasema nini hasa"}
-    hit = [t for t in INDEX if t.startswith(needles[key])]
-    assert len(hit) == 1, (key, len(hit))
-    return hit[0]
+    # 2026-12-21: the v20 package LANDED (381 served == built), so the served row is found by its fact key again, in the builder's order.
+    import sys as _sys
+    _sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import precompute_rag_embeddings as _pre
+    texts, keys, _ = _pre.build_fact_texts()
+    assert texts == INDEX, "the served index is not the build"
+    return INDEX[keys.index(key)]
 
 
 def row(prefix):
@@ -36,16 +38,22 @@ def row(prefix):
     return hit[0]
 
 
-CLASS_C = row("permit class c categories")
-NO_CLASS_D = row("permit class d does not exist")
-OSHA_250 = row("course fee: UNCONFIRMED: '250,000 TZS'")
+def served(key):
+    """2026-12-21: the v20 landing rewrote the English `key: value` rows in Swahili, so a text prefix no longer finds them; the fact key does (served == built)."""
+    return row_by_key(key)
+
+
+CLASS_C = served("permit_class_c_categories")
+NO_CLASS_D = served("permit_class_d_does_not_exist")
+# 2026-12-21: the served row `course_fee` was REMOVED from the index in the v20 package (a non-fact row: "UNCONFIRMED"). The specimen needs a retrieved fact that carries 250,000 and is not about Class C; the removed row's text is kept here as a fixture, because the property under test (locality, not absence) does not depend on the row being served.
+OSHA_250 = "course fee: UNCONFIRMED: '250,000 TZS' does not match any OSHA training course fee actually checked on osha.go.tz -- 'Safe Use of Chemicals at Work', 'OHS in Construction Industry', and 'Safety and Health in Oil and Gas Industry' are all priced at TZS 300,000. Which course (if any) '250,000 TZS' refers to could not be identified."
 RENT = [t for t in INDEX if t.startswith("Unalipa pango la ofisi")][0]
 PROF = [t for t in INDEX if t.startswith("Kodi ya zuio kwa mshauri")][0]
 DIVIDEND = [t for t in INDEX if t.startswith("Gawio (dividend)")][0]
 ROYALTY = row_by_key("royalties_wht_rate")
-DIRECTOR = row("wht director fees")
+DIRECTOR = served("wht_director_fees")
 AMT = [t for t in INDEX if t.startswith("Kampuni yenye hasara miaka mitatu")][0]
-GN_NATURE, GN_DEF, GN_MARRY = row_by_key("gn487a_nature"), row("gn487a mgeni cap357 definition"), [t for t in INDEX if t.startswith("Kuoa au kuolewa")][0]
+GN_NATURE, GN_DEF, GN_MARRY = row_by_key("gn487a_nature"), served("gn487a_mgeni_cap357_definition"), [t for t in INDEX if t.startswith("Kuoa au kuolewa")][0]
 
 # the four live questions and the replies the deployed stack gave (artifact: eval/results/verify_oos_terms_deploy_live_2026_12_02.json)
 Q_CLASS_C = "Ada ya kibali cha makazi Class C Tanzania ni kiasi gani?"
@@ -83,8 +91,9 @@ def test_the_reasons_name_the_actual_defect():
 
 
 def test_the_250000_is_in_the_index_only_in_the_osha_row_and_locality_refuses_it_for_class_c():
-    """the figure is NOT absent from what was retrieved (the OSHA row was in the facts): LOCALITY is what stops it, not absence"""
+    """the figure is NOT absent from what was retrieved (the OSHA row was in the facts): LOCALITY is what stops it, not absence. 2026-12-21: the row is now a fixture (it was removed from the served index), and the served index carries no 250,000 course-fee claim at all."""
     assert "250,000" in OSHA_250 and "250,000" not in CLASS_C
+    assert not [t for t in INDEX if "250,000 TZS" in t], "a served row states or disputes the 250,000 figure"
     ok, reasons = L.trace(A_CLASS_C, Q_CLASS_C, [CLASS_C, OSHA_250])
     assert not ok and reasons[0].startswith("untraced_number:250000")
     assert L.trace(A_CLASS_C, Q_CLASS_C, [OSHA_250, CLASS_C])[0] is False, "retrieval order does not matter"
@@ -96,7 +105,7 @@ GOOD = [
     ("rent wht", "Kodi ya zuio ya pango ni asilimia ngapi?", "Unakata asilimia 10 ya pango, kwa mkazi na asiye mkazi.", [RENT]),
     ("amt, turnover base", Q_AMT, "AMT ni asilimia 1 ya mauzo ya mwaka wa tatu kwa kampuni yenye hasara miaka mitatu mfululizo. Kilimo, afya na elimu hazihusiki.", [AMT]),
     ("royalty (software NOT named)", "Kodi ya zuio ya mrabaha ni asilimia ngapi?", "Kiwango cha kawaida ni asilimia 15 kwa mkazi na asiye mkazi.", [ROYALTY]),
-    ("gn487a, no employee limb asked", "GN 487A inazuia shughuli ngapi?", "Inazuia shughuli 15 kwa wasio raia.", [GN_NATURE, row("gn487a total prohibited activities")]),
+    ("gn487a, no employee limb asked", "GN 487A inazuia shughuli ngapi?", "Inazuia shughuli 15 kwa wasio raia.", [GN_NATURE, served("gn487a_total_prohibited_activities")]),
 ]
 
 

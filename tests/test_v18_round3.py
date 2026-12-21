@@ -100,7 +100,7 @@ def test_the_built_dataset_has_no_wrong_polarity_and_no_undeclared_negative_ques
 
 _V19_INDEX_DF_SHIFT = {"q18_06142", "q18_06143", "q18_06144"}
 
-@__import__("pytest").mark.xfail(strict=False, reason="2026-12-21 (v20 package, R48): this audit measures word frequencies (DF) over the BUILT index; the v20 package (382 rows, W3b Swahili rewrites) moves them, so rows of the v18/v19 dataset build are flagged that were passed at build time. The dataset lives under datasets/ (not readable by the clean fact session), so the flagged rows are NOT adjudicated here. Re-freeze or rebuild the dataset on the landed index (R50), then delete this marker.")
+@__import__("pytest").mark.xfail(strict=False, reason="2026-12-21 (v20 LANDED, 381 rows, R48): this DATASET audit measures word frequencies (DF) over the index; the landed v20 index (W3b Swahili rewrites) moves them, so rows of the v18/v19 dataset build are flagged that were passed at build time. The dataset lives under datasets/ (not readable by the clean fact session), so the flagged rows are NOT adjudicated here. OWNER: the founder. DEADLINE: the v20 dataset build (W6): re-freeze or rebuild the dataset on the landed 381-row index (R50), then delete this marker. It is tied to the dataset, not to the served index, so the landing does not close it.")
 @built
 def test_the_built_dataset_has_no_dropped_multipart_sentence_and_no_ignored_uncovered_qualifier():
     old = AD._old_valid_ids()

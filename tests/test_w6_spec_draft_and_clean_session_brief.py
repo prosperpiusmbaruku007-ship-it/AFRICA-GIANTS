@@ -31,7 +31,10 @@ def test_the_brief_lists_are_the_real_served_keys_with_the_founders_counts():
     import w1c_fact_language as W
     from scripts.check_facts_index_sync import _key_slug
     _bt, _bk, _ = build_fact_texts()
-    served_texts = json.load(open(os.path.join(REPO, "kaggle", "rag_facts_text.json"), encoding="utf-8"))
+    # 2026-12-21 (v20 landing): the brief is a record of the 373-row index the clean session was given, so it is checked against that index AS COMMITTED at the v19 landing (8a6f345); the tree's served index is now the 381-row Swahili one.
+    import subprocess
+    served_texts = json.loads(subprocess.run(["git", "show", "8a6f345:kaggle/rag_facts_text.json"], cwd=REPO, capture_output=True, check=True).stdout.decode("utf-8"))
+    assert len(served_texts) == 373
     served = set(_bk) | set(json.load(open(os.path.join(REPO, "scripts", "v20_index_rows.json"), encoding="utf-8"))["removed"])
     by_slug = {t.split(":")[0].strip().lower(): t for t in served_texts}
     # a key with no "key:" slug in the served index is a row already served in Swahili-first form: take the SERVED row by its first words (2026-12-21: the build now REWRITES vat_withholding_certificate_timing, so the build no longer carries the served text)

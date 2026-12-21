@@ -78,9 +78,11 @@ APP = os.path.join(REPO, "chike-inference", "modal_app.py")
 # BUMPED 2026-12-06: six rows revised in place (62, 73, 75, 76, 80, 83); 224 rows. Computed from the fetched HF file (Kaggle run of 211db20), verified IDENTICAL to build_fact_texts() and differing from the previous index at those six rows only.
 # 90f6536f035027be0016bc91caa28e728301ac7285e55bb40b59d8ac59374abf -- the 224-row index of the 2026-12-06 six-row regen, kept for rollback.
 # BUMPED 2026-12-18: the 373-row v19 package (Kaggle CPU run of ac9d123, HF dataset commit 449e9380, 373 facts, 48 payload gates, 368/373 self-retrieve; rag_facts_text.json file sha256 d67c47fb..., rag_embeddings.npy cf4c5765...). Computed from the fetched HF file, verified IDENTICAL (rows and order) to build_fact_texts() BEFORE it was committed (eval/results/regen_landing_verification_v19_2026_12_18.json).
+# 92122edec4eb3bff01b427831b321778e2df605e06139f549d0069d9389e6c4b -- the 373-row v19 index, kept for rollback.
+# BUMPED 2026-12-21: the 381-row v20 package (Kaggle CPU run of 8142bfa, HF dataset commit d36dbeee, 381 facts, 48 payload gates, every critical guard PASS, 44/44 probes; rag_facts_text.json file sha256 66cd74b5..., rag_embeddings.npy b4cd4611...). Computed from the fetched HF file, verified IDENTICAL (rows and order) to build_fact_texts() BEFORE it was committed (eval/results/regen_landing_verification_v20_2026_12_21.json).
 EXPECTED_SERVED_SHA256 = (
-    "92122edec4eb3bff01b427831b321778e2df605e06139f549d0069d9389e6c4b")
-EXPECTED_ROWS = 373
+    "18a309a12370b64341819665114950a1bda8cfe24d01e4cca1b31104a0d3e525")
+EXPECTED_ROWS = 381
 
 
 def _src():

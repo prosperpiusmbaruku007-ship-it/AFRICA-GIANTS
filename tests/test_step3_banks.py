@@ -47,7 +47,7 @@ def _bank(mode, item, rule="AN02"):
 
 
 # ---------------------------------------------------------------- the committed banks
-@__import__("pytest").mark.xfail(strict=False, reason="2026-12-21 (v20 post-Kaggle fix, founder-mandated text): the 10,000,000 non-citizen row now ends with TZS 5,000,000 ni faini ya raia anayemsaidia mgeni, so the advisor-approved bank item H03_partial_two_parts #19 (shows gn487a_penalty_noncitizen, lack anayemsaidia) is no longer a PARTIAL. The bank is pinned to the advisor review (an edit voids it), so it is NOT edited here: the advisor/founder re-pick that item (or its fact) and re-pin the review; then delete this marker.")
+@__import__("pytest").mark.xfail(strict=False, reason="2026-12-21 (v20 post-Kaggle fix, founder-mandated text): the 10,000,000 non-citizen row now ends with TZS 5,000,000 ni faini ya raia anayemsaidia mgeni, so the advisor-approved bank item H03_partial_two_parts #19 (shows gn487a_penalty_noncitizen, lack anayemsaidia) is no longer a PARTIAL. The bank is pinned to the advisor review (an edit voids it), so it is NOT edited here: the advisor/founder re-pick that item (or its fact) and re-pin the review; then delete this marker. OWNER: the founder. DEADLINE: the v20 dataset build (W6); the bank is a review bank, not the served index, so the 381-row landing does not close it.")
 def test_the_committed_banks_have_no_problems():
     assert _validate(DATA) == []
     assert _validate(DATA_C) == []
