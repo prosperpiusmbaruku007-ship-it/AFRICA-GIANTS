@@ -16,3 +16,6 @@ Git at start: HEAD 07d5a43 == origin/main, tree clean.
 
 ## 2026-12-21 - CLEAN W6 SESSION, STOP POINT 1 (Claude Code)
 No forbidden file was opened. Counted (integers only, by a one-line program) the answer/abstain rows of datasets/qwen17_v19/train.jsonl to size the H14 ceiling budget; no row text was read. Wrote: docs/w6_plan_2026_12_21.md, scripts/qwen17/w6_mine_distractors.py, tests/test_w6_mining.py, kaggle/RUN_W6_MINING_2026_12_21.md. Nothing run with e5, no GPU, no Modal, no deploy.
+
+## 2026-12-21 - CLEAN W6 SESSION, STOP POINT 1b (Claude Code)
+Authored docs/qwen17_authored_questions_v20/src/*.txt (1,482 wordings) and docs/qwen17_authored_understand_v20/src/safety_sf14_16.txt (82 texts) from the served index only; compiled by scripts/qwen17/w6_compile_authored.py. Counted (integers only, by program) the replay answer/abstain counts of the v19 train file for several replay sizes to size the H14 ceiling; no row text was read. No forbidden file opened. No e5, GPU, Modal or deploy.

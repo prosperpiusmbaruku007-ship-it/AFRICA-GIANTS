@@ -1,0 +1,202 @@
+# W6 v20 supplement: rural / conversational register (r), amount slang and vague counts, two-in-one questions (two keys), and more scope traps (another country named; sector or worker qualifiers). Format as vat.txt.
+T|xt1|b|-|NSSF ya Kenya ni asilimia ngapi ya mshahara?
+TA|xt1|b|nssf_total_rate|NSSF ya Tanzania ni asilimia ngapi ya mshahara?
+T|xt2|f|-|Je, VAT ya Uganda ni asilimia ngapi?
+TA|xt2|f|vat_standard_rate|Je, VAT ya Tanzania Bara ni asilimia ngapi?
+T|xt3|b|-|PAYE ya Rwanda inaanzia mshahara gani?
+TA|xt3|b|paye_band_2_rate|PAYE ya Tanzania ngazi ya pili ni asilimia ngapi?
+T|xt4|b|-|kampuni ya Kenya nasajili wapi na kwa ada gani?
+TA|xt4|b|company_registration_ladder|kampuni ya Tanzania nasajili BRELA kwa ada gani ya kuanzia?
+T|xt5|b|-|likizo ya uzazi Kenya ni siku ngapi?
+TA|xt5|b|maternity_leave_days|likizo ya uzazi Tanzania ni siku ngapi?
+T|xt6|f|-|Je, kodi ya kampuni nchini Uganda ni asilimia ngapi?
+TA|xt6|f|corporate_tax_rate|Je, kodi ya kampuni nchini Tanzania ni asilimia ngapi?
+T|xt7|b|-|kima cha chini cha mshahara Kenya ni shilingi ngapi?
+TA|xt7|b|GN605A_rate_range|kima cha chini cha mshahara Tanzania kinaanzia shilingi ngapi?
+T|xt8|b|-|SDL ya Burundi ni asilimia ngapi?
+TA|xt8|b|sdl_rate|SDL ya Tanzania Bara ni asilimia ngapi?
+T|xt9|b|-|EFD inatumika Zambia kwa mauzo ya kiasi gani?
+TA|xt9|b|efd_threshold_tzs_11m|EFD inatumika Tanzania kwa mauzo ya kiasi gani?
+T|xt10|f|-|Je, WCF ya Rwanda inalipwa asilimia ngapi?
+TA|xt10|f|wcf_rate_0_5_percent_confirmed|Je, WCF ya Tanzania inalipwa asilimia ngapi?
+T|xs1|b|-|SDL ya shule ya msingi ya serikali ni asilimia ngapi?
+TA|xs1|b|sdl_rate|SDL ya kampuni binafsi ni asilimia ngapi?
+T|xs2|b|-|NSSF ya mfanyakazi wa serikali ni asilimia ngapi?
+TA|xs2|b|nssf_employer_rate|NSSF ya mwajiri wa sekta binafsi ni asilimia ngapi?
+T|xs3|f|-|Je, VAT ya huduma za usafiri wa anga inatozwa kiwango gani?
+TA|xs3|f|vat_exports_zero_rated|Je, VAT ya bidhaa zinazosafirishwa nje ya nchi inatozwa kiwango gani?
+T|xs4|b|-|likizo ya mwaka ya mwalimu wa serikali ni siku ngapi?
+TA|xs4|b|annual_leave_days|likizo ya mwaka ya mfanyakazi wa sekta binafsi ni siku ngapi?
+T|xs5|b|-|PAYE ya mwanamichezo wa kulipwa ni asilimia ngapi?
+TA|xs5|b|paye_band_2_rate|PAYE ya mfanyakazi wa kawaida ngazi ya pili ni asilimia ngapi?
+T|xs6|b|-|kodi ya mapato ya mkulima wa korosho ni asilimia ngapi?
+TA|xs6|b|presumptive_tax_ceiling|kodi ya makadirio inamhusu mwenye mauzo ya kiasi gani?
+T|xs7|f|-|Je, faini ya OSHA kwa mgodi mkubwa ni kiasi gani?
+TA|xs7|f|OSHA_penalties|Je, faini ya OSHA kwa kutosajili mahali pa kazi ni kiasi gani?
+T|xs8|b|-|ushuru wa soko kwa mfanyabiashara wa mpakani ni kiasi gani?
+TA|xs8|b|market_dues_no_national_amount|ushuru wa soko kwa mfanyabiashara wa soko la kawaida ni kiasi gani?
+R||r|vat_exempt_unprocessed_agricultural_produce|nauza mahindi gunia kumi sokoni, nalipa VAT?
+R||r|vat_exempt_unprocessed_agricultural_produce|mayai ya kuku wangu nikiuza kuna kodi ya VAT?
+R||r|vat_exempt_unprocessed_agricultural_produce|ng'ombe nikiuza hai nalipa VAT?
+R||r|vat_exempt_unprocessed_agricultural_produce|nyanya na vitunguu napeleka sokoni, VAT inahusika?
+R||r|vat_exempt_unprocessed_agricultural_produce|unga wa ngano naunga kuuza, kuna VAT?
+R||r|vat_exempt_unprocessed_agricultural_produce|ufuta na alizeti nikiuza nalipa VAT?
+R||r|vat_standard_rate|dukani kwangu nikiweka VAT niweke ngapi kwa mia?
+R||r|vat_registration_threshold_annual|duka langu nikifika mauzo ya kiasi gani natakiwa kujisajili VAT?
+R||r|vat_registration_threshold_annual|mimi mfanyabiashara mdogo, VAT inanihusu lini?
+R||r|vat_return_submission_deadline|mwisho wa kupeleka kodi ya VAT ni siku gani ya mwezi?
+R||r|medicines_vat_exempt|duka langu la dawa za mifugo vijijini, dawa zina VAT?
+R||r|vat_education_services_exempt|shule yetu ya chekechea ya kijijini inalipa VAT kwenye ada?
+R||r|vat_residential_property_exempt|nimepangisha nyumba kwa familia, nalipa VAT?
+R||r|vat_exports_zero_rated|nauza kahawa Kenya kupitia mpaka, VAT ni sifuri?
+R||r|nssf_total_rate|nikimwajiri kijana dukani, NSSF kwa jumla ni asilimia ngapi?
+R||r|nssf_employer_rate|mimi mwajiri nachangia NSSF asilimia ngapi kutoka mfukoni?
+R||r|nssf_payment_deadline|NSSF ya mwezi niliyokata nalipa lini?
+R||r|nssf_register_employees_without_delay|nimemuajiri kijana wa kazi, nimsajili NSSF lini?
+R||r|nssf_coverage_scope|mimi nafanya biashara yangu mwenyewe, naweza kuingia NSSF?
+R||r|nssf_retirement_age|mzee wangu amefika miaka 58, atastaafu NSSF lini?
+R||r|nssf_funeral_grant|mwanachama wa NSSF amefariki, familia inapata msaada wa mazishi?
+R||r|nssf_survivors_pension|baba amefariki alikuwa NSSF, watoto wanapata nini?
+R||r|nssf_maternity_claim_and_instalments|dada yangu amejifungua, fao la uzazi NSSF analidai vipi?
+R||r|nssf_deducted_but_not_remitted_benefits|bosi alinikata NSSF lakini hajapeleka, mafao yangu yanapotea?
+R||r|sdl_threshold|nina wafanyakazi wanne tu, nalipa SDL?
+R||r|sdl_threshold|wafanyakazi wangu ni kama watano hivi, SDL inanihusu?
+R||r|sdl_threshold|nina wafanyakazi wengi, karibu kumi na wawili, SDL inaanza?
+R||r|sdl_payer|SDL nalipa mimi mwajiri au namkata mfanyakazi?
+R||r|sdl_rate|SDL ni mafunzo, asilimia ngapi ya mishahara?
+R||r|paye_bands_monthly_2025_26|mshahara wa mfanyakazi wangu ukiwa laki tatu, anakatwa PAYE?
+R||r|paye_band_2_rate|mshahara wa laki nne na nusu, PAYE ni asilimia ngapi kwa ile sehemu?
+R||r|paye_bands_monthly_2025_26|mshahara wa shilingi laki nane PAYE inaanzia ngazi gani?
+R||r|paye_remittance_deadline|PAYE niliyokata napeleka TRA siku gani?
+R||r|paye_base_employment_income|posho ya chakula ninayompa mfanyakazi inakatwa PAYE?
+R||r|wcf_threshold_no_minimum|nina mfanyakazi mmoja tu dukani, nalipa WCF?
+R||r|wcf_rate_0_5_percent_confirmed|nalipa WCF asilimia ngapi ya mishahara?
+R||r|wcf_accident_reporting|fundi wangu ameumia kazini, nampa nani taarifa na lini?
+R||r|wcf_temporary_disablement_pay|fundi wangu ameumia, analipwa kiasi gani akiwa nyumbani?
+R||r|wcf_death_benefit_spouse|mume wangu alikufa kazini, mimi mjane napata nini?
+R||r|wcf_funeral_grant|mfanyakazi wangu amefia kazini, gharama za mazishi nani analipa?
+R||r|osha_registration_before_operations|nimefungua karakana ya kuchomelea, najisajili OSHA lini?
+R||r|small_headcount_still_register|nina vijana wawili tu kwenye duka, bado najisajili OSHA?
+R||r|OSHA_penalties|nikiendesha mahali pa kazi bila usajili OSHA nalipa faini ya kiasi gani?
+R||r|business_licence_authority|leseni ya duka langu la kijijini natoa wapi?
+R||r|business_licence_fee_paid_where|ada ya leseni ya biashara kijijini nalipa Baraza la Kijiji?
+R||r|business_licence_who_needs|kilimo cha shamba langu kinahitaji leseni ya biashara?
+R||r|business_licence_one_per_place|nina vibanda viwili vya biashara, leseni moja inatosha?
+R||r|council_service_levy_who_pays_threshold|ushuru wa huduma wa halmashauri nalipa mimi mfanyabiashara mdogo?
+R||r|market_dues_no_national_amount|ushuru wa gulio ni kiasi gani siku ya mnada?
+R||r|market_dues_exemptions|mkulima nikiuza mazao yangu mwenyewe sokoni, natozwa ushuru wa soko?
+R||r|efd_not_every_business|duka langu la kijijini linahitaji mashine ya EFD?
+R||r|efd_receipt_per_transaction_no_minimum|mteja amenunua sukari ya mia tano, nampa risiti ya mashine?
+R||r|efd_customer_must_demand_receipt|nikinunua dukani ni lazima nidai risiti?
+R||r|tin_apply_deadline|nimeanza kibanda cha chipsi, TIN naomba ndani ya siku ngapi?
+R||r|record_keeping_period|karatasi za biashara yangu nazitunza miaka mingapi?
+R||r|late_return_penalty|nimechelewa kupeleka return ya kodi, nalipa adhabu gani?
+R||r|presumptive_tax_ceiling|biashara yangu ndogo ya mauzo ya milioni 20 kwa mwaka nahusika na kodi ya makadirio?
+R||r|presumptive_tax_bands|mauzo yangu ya mwaka ni milioni 6, kodi ya makadirio ni shilingi ngapi?
+R||r|individual_income_tax_return|mimi mtu binafsi nawasilisha return ya mapato lini?
+R||r|termination_notice_period|nikitaka kuacha kazi nampa bosi notisi ya siku ngapi?
+R||r|annual_leave_days|likizo yangu ya mwaka ni siku ngapi kisheria?
+R||r|maternity_leave_days|nimejifungua, likizo yangu ya uzazi ni siku ngapi na inalipwa?
+R||r|paternity_leave_days|mke wangu amejifungua, naruhusiwa siku ngapi kukaa naye?
+R||r|overtime_pay_rate|nimefanya kazi saa za ziada, nalipwa mara ngapi ya mshahara?
+R||r|working_hours_limits|bosi ananilazimisha kazi saa 14 kwa siku, ni sawa kisheria?
+R||r|elra_sick_leave|nimeugua wiki mbili, bosi anaweza kunikata mshahara?
+R||r|severance_pay|nimefanya kazi miaka minne na nimeachishwa, napata severance?
+R||r|certificate_of_service_right|nimeacha kazi, bosi anakataa kunipa cheti cha kazi, ni haki yangu?
+R||r|unfair_termination_employer_must_prove|bosi amenifukuza bila kosa, nani ana wajibu wa kuthibitisha?
+R||r|cma_referral_form_and_service|nimefukuzwa kazi, naomba haki CMA kwa hatua zipi?
+R||r|employment_particulars_required|mwajiri wangu hajanipa mkataba wa maandishi, ana wajibu huo?
+R||r|domestic_worker_minimum_wage|dada wa kazi nampa mshahara wa chini kiasi gani?
+R||r|GN605A_key_sector_rates|mfanyakazi wa shambani mshahara wa chini ni shilingi ngapi kwa mwezi?
+R||r|GN605A_rate_range|mshahara wa chini kabisa kwa mwezi ni shilingi ngapi?
+R||r|gn487a_prohibited_activity_1|mgeni anaruhusiwa kufungua duka la rejareja kijijini?
+R||r|gn487a_prohibited_activity_3|mgeni anaweza kufungua kibanda cha kutengeneza simu?
+R||r|gn487a_prohibited_activity_13|mgeni anaweza kununua mazao shambani kwa wakulima?
+R||r|gn487a_license_lending_is_facilitation|nimempa mgeni leseni yangu aendeshe duka, nikikamatwa nitaadhibiwa?
+R||r|gn487a_penalty_citizen_facilitator|raia anayemsaidia mgeni kuvunja agizo analipa faini ya shilingi ngapi?
+R||r|permit_class_b_employed|mgeni aliyeajiriwa na kampuni anapewa kibali gani cha ukazi?
+R||r|company_registration_who_needs_what|tunataka kusajili kampuni watu watatu, kila mmoja anahitaji NIDA?
+R||r|business_name_who_can_register|mimi na wenzangu watano tunaweza kusajili jina la biashara?
+R||r|business_name_maintenance_fee|jina la biashara yetu tunalipia kiasi gani kila mwaka?
+R||r|annual_return_filing_fee|annual return ya kampuni ndogo ya kijiji ni ada gani?
+R||r|rent_wht_rate|namlipa mwenye nyumba pango la duka, namkata asilimia ngapi?
+R||r|trademark_fees|nataka kusajili nembo ya biashara yangu, ada ni shilingi ngapi?
+R||b|paye_bands_monthly_2025_26|mshahara wa laki 8, PAYE inaanzia ngazi ipi?
+R||b|paye_band_2_rate|mshahara wa laki 4 na nusu, PAYE ya ngazi ya pili ni asilimia ngapi?
+R||b|paye_bands_monthly_2025_26|mshahara wa milioni 1.2, PAYE ni ngazi ya 30%?
+R||b|paye_bands_monthly_2025_26|staff wangu analipwa 750k, yuko ngazi gani ya PAYE?
+R||b|paye_bands_monthly_2025_26|nalipa mfanyakazi elfu 270, anakatwa PAYE?
+R||b|paye_bands_monthly_2025_26|mshahara wa 300k PAYE ni ngazi gani?
+R||b|paye_bands_with_examples|PAYE ya mshahara wa laki nane kwa mwezi ni ngapi?
+R||b|nssf_calculation_example|mfanyakazi wa mshahara wa laki sita, NSSF jumla ni shilingi ngapi?
+R||b|nssf_calculation_example|wafanyakazi 12 kila mmoja 600k, NSSF jumla ni kiasi gani?
+R||b|sdl_calculation_example|mshahara wa laki sita, SDL ni shilingi ngapi?
+R||b|sdl_calculation_example|SDL ya mshahara wa 600k ni ngapi?
+R||b|sdl_threshold|staff 10, SDL inanihusu?
+R||b|sdl_threshold|nina staff 9, SDL inanihusu?
+R||b|sdl_threshold|nina wafanyakazi kumi na mmoja, naanza kulipa SDL?
+R||b|vat_withholding_formula_correct|invoice ya 5m ya bidhaa, VAT ya zuio ni ngapi?
+R||b|vat_withholding_formula_correct|invoice ya 3m ya huduma, zuio la VAT ni kiasi gani?
+R||b|vat_registration_threshold_annual|nimeuza 200m mwaka huu, nasajili VAT?
+R||b|vat_registration_threshold_six_months|nimeuza 100m ndani ya miezi 6, nasajili VAT?
+R||b|vat_late_registration_penalty|alama 50 hadi 100 za faini ya VAT ni TZS ngapi?
+R||b|vat_deferment_minimum_value|VAT ya 10m kwa kila mashine inastahili ahirisho?
+R||b|vat_refund_deadline|refund ya VAT naomba ndani ya miaka 3?
+R||b|presumptive_tax_bands|mauzo ya 5m kwa mwaka, kodi ya makadirio ni kiasi gani?
+R||b|presumptive_tax_ceiling|mauzo ya 200m kwa mwaka bado nahusika na makadirio?
+R||b|presumptive_tax_bands|mauzo ya milioni mbili na nusu, kodi ya makadirio ni sifuri?
+R||b|efd_threshold_tzs_11m|nimeuza elfu 900 kwa mwezi, EFD ni lazima?
+R||b|efd_threshold_tzs_11m|mauzo ya mwaka ya 11m yanalazimisha EFD?
+R||b|minimum_turnover_tax|kampuni yangu ina hasara miaka 3, AMT ni asilimia ngapi ya mauzo?
+R||b|business_licence_penalty_trading_without|nauza bila leseni, faini ni 50k hadi 300k?
+R||b|council_service_levy_who_pays_threshold|mauzo yangu 4m kwa mwaka, nalipa ushuru wa huduma?
+R||b|wcf_temporary_disablement_pay|mfanyakazi wa mshahara wa laki tano ameumia, analipwa asilimia ngapi?
+R||b|wcf_rate_0_5_percent_confirmed|payroll yangu ni milioni 10 kwa mwezi, WCF ni asilimia ngapi?
+R||b|nssf_penalty|nimechelewa kulipa NSSF ya 2m, adhabu ni asilimia ngapi kwa mwezi?
+R||b|paye_penalty_rate|nimechelewa kulipa PAYE, faini ni 100k au 300k?
+R||b|tax_currency_point_value|alama moja ya faini ya kodi ni elfu 20?
+R||b|company_name_maintenance_fee|ada ya kutunza jina la kampuni ni 50k?
+R||b|company_name_change_fee|kubadilisha jina la kampuni ni 22k?
+R||b|annual_return_filing_fee|annual return ni 22,000 kila mwaka?
+R||b|brela_foreign_late_filing_penalty|kampuni ya kigeni faini ya kuchelewa ni 70,000 kwa mwezi?
+R||b|trademark_fees|kusajili alama ya biashara ni 60k?
+R||b|application_fee_patent|ombi la hataza ni 12k?
+R||b|certified_copy_agreement_law_constitution_fee|nakala ya katiba ya kampuni ya nje ni milioni 2?
+R||b|gn487a_penalty_noncitizen|faini ya mgeni ni angalau milioni 10?
+R||b|gn487a_penalty_citizen_facilitator|faini ya raia msaidizi ni milioni 5?
+R||b|domestic_worker_minimum_wage|dada wa kazi wa mwanadiplomasia mshahara wa chini ni ngapi?
+R||b|GN605A_rate_range|mshahara wa chini ni 80k hadi 765,900?
+R||b|rent_wht_rate|pango la 1.5m kwa mwezi, zuio ni asilimia gani?
+R||b|dividend_withholding_rate|gawio la milioni 20 linazuiwa asilimia ngapi?
+R||b|royalties_wht_rate|mirabaha ya 5m inakatwa asilimia ngapi?
+R||b|professional_service_fee_wht|ada ya wakili ya 2m, nakata zuio asilimia ngapi?
+R||b|wht_director_fees|ada ya mkurugenzi ya 3m inakatwa zuio kiasi gani?
+R||b|corporate_tax_rate|kampuni yangu ya mauzo ya 500m, kodi ya kampuni ni asilimia ngapi?
+R||b|depreciation_road_vehicle_cap|nimenunua gari la 45m, kushuka thamani kunazingatia kiasi gani?
+R||b|deduction_charitable_gifts_limit|mapato 50m, mchango wa hisani unakatwa hadi kiasi gani?
+R|2in1|b|sdl_payment_deadline,paye_remittance_deadline|SDL na PAYE zinalipwa siku gani ya mwezi?
+R|2in1|b|nssf_payment_deadline,wcf_new_employer_registration|NSSF inalipwa lini na WCF najisajili ndani ya siku ngapi?
+R|2in1|b|sdl_rate,sdl_threshold|SDL ni asilimia ngapi na inaanza kwa wafanyakazi wangapi?
+R|2in1|b|vat_standard_rate,vat_registration_threshold_annual|VAT ni asilimia ngapi na nasajili nikiuza kiasi gani?
+R|2in1|f|annual_leave_days,maternity_leave_days|Likizo ya mwaka ni siku ngapi na ya uzazi ni siku ngapi?
+R|2in1|b|termination_notice_period,severance_pay|notisi ya kuachishwa ni siku ngapi na severance inalipwa lini?
+R|2in1|b|wcf_rate_0_5_percent_confirmed,nssf_total_rate|WCF ni asilimia ngapi na NSSF jumla ni asilimia ngapi?
+R|2in1|f|paye_remittance_deadline,paye_penalty_rate|PAYE inalipwa lini, na nikichelewa adhabu ni nini?
+R|2in1|b|tin_apply_deadline,tra_pay_taxes_channel|TIN naomba ndani ya siku ngapi na kodi nalipia wapi?
+R|2in1|b|osha_registration_before_operations,OSHA_penalties|OSHA nasajili lini na nisiposajili faini ni nini?
+R|2in1|b|company_name_maintenance_fee,annual_return_filing_fee|ada ya jina la kampuni na ya annual return ni shilingi ngapi kila moja?
+R|2in1|b|gn487a_effective_date,gn487a_total_prohibited_activities|GN 487A ilianza lini na inazuia shughuli ngapi?
+R|2in1|f|vat_return_submission_deadline,vat_late_payment_consequence|Ritani ya VAT ni tarehe ngapi na kuchelewa kuna adhabu gani?
+R|2in1|b|efd_not_every_business,efd_tra_closure_authority|EFD nani anaitumia na nikikosa kutoa risiti nalipa nini?
+R|2in1|b|elra_sick_leave,elra_unpaid_leave|likizo ya ugonjwa ni siku ngapi na ya bila malipo ni siku ngapi?
+R|2in1|b|business_licence_authority,business_licence_late_penalty|leseni natoa wapi na nikichelewa kuhuisha kuna nini?
+R|2in1|f|unfair_termination_employer_must_prove,unfair_termination_remedies_compensation|Nani anathibitisha sababu ya kufukuzwa na fidia ni ya miezi mingapi?
+R|2in1|b|rent_wht_rate,wht_deadline|zuio la pango ni asilimia ngapi na napeleka TRA lini?
+R|2in1|b|trademark_fees,trademark_registration_steps|alama ya biashara ada ni shilingi ngapi na nasajili kwa hatua zipi?
+R|2in1|b|presumptive_tax_ceiling,presumptive_tax_bands|kodi ya makadirio inamhusu mwenye mauzo ya kiasi gani na kodi yake ni kiasi gani?
+R|2in1|b|nssf_retirement_age,minimum_monthly_contributions_for_retirement_pension|NSSF nastaafu miaka mingapi na nahitaji michango mingapi?
+R|2in1|b|wcf_accident_reporting,wcf_temporary_disablement_pay|ajali kazini taarifa ni siku ngapi na fidia ya muda ni asilimia ngapi?
+R|2in1|b|vat_exempt_education_materials,vat_education_services_exempt|vitabu vya shule na ada za shule vina VAT?
+R|2in1|b|council_service_levy_rate_current,market_dues_no_national_amount|ushuru wa huduma ni asilimia ngapi na wa soko ni kiasi gani?
+R|2in1|b|paye_bands_monthly_2025_26,paye_remittance_deadline|PAYE ngazi zake ni zipi na nalipa lini?
+R|2in1|b|sdl_exemption_categories,sdl_threshold|nani hatozwi SDL na SDL inaanza kwa wafanyakazi wangapi?

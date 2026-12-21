@@ -1,0 +1,1158 @@
+{
+"items": [
+{
+"id": "company_registration:2",
+"rule": "A",
+"sit": "cq1",
+"reg": "b",
+"answering_keys": [
+"minimum_shareholders"
+],
+"q": "kampuni binafsi inahitaji wanahisa wangapi angalau?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:3",
+"rule": "B",
+"sit": "cq1",
+"reg": "b",
+"answering_keys": [
+"company_director_minimum_age"
+],
+"q": "mkurugenzi wa kampuni lazima awe na umri gani?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:4",
+"rule": "A",
+"sit": "cq2",
+"reg": "b",
+"answering_keys": [
+"annual_return_filing_fee"
+],
+"q": "ada ya kuwasilisha annual return ya kampuni ni shilingi ngapi?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:5",
+"rule": "B",
+"sit": "cq2",
+"reg": "b",
+"answering_keys": [
+"company_annual_return_deadline"
+],
+"q": "annual return ya BRELA naiwasilisha lini kila mwaka?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:6",
+"rule": "A",
+"sit": "cq3",
+"reg": "f",
+"answering_keys": [
+"company_name_maintenance_fee"
+],
+"q": "Ada ya kutunza jina la kampuni BRELA ni kiasi gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:7",
+"rule": "B",
+"sit": "cq3",
+"reg": "f",
+"answering_keys": [
+"company_name_reservation_period"
+],
+"q": "Jina la kampuni nililohifadhi BRELA linakaa kwa siku ngapi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:8",
+"rule": "A",
+"sit": "cq4",
+"reg": "b",
+"answering_keys": [
+"registration_certificate_processing_time"
+],
+"q": "cheti cha usajili wa kampuni kinatoka baada ya siku ngapi?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:9",
+"rule": "B",
+"sit": "cq4",
+"reg": "b",
+"answering_keys": [
+"brela_pay_channel"
+],
+"q": "BRELA nalipa kwa M-Pesa au benki tu?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:10",
+"rule": "A",
+"sit": "cq5",
+"reg": "r",
+"answering_keys": [
+"business_name_maintenance_fee"
+],
+"q": "jina la biashara ninalipia ada kila mwaka kiasi gani?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:11",
+"rule": "B",
+"sit": "cq5",
+"reg": "r",
+"answering_keys": [
+"business_name_who_can_register"
+],
+"q": "nani anaruhusiwa kusajili jina la biashara?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:12",
+"rule": "A",
+"sit": "cq6",
+"reg": "f",
+"answering_keys": [
+"brela_share_transfer_legal_effect"
+],
+"q": "Kampuni inapohamisha hisa, inapaswa kumjulisha Msajili ndani ya siku ngapi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:13",
+"rule": "B",
+"sit": "cq6",
+"reg": "f",
+"answering_keys": [
+"company_private_company_meaning"
+],
+"q": "Kampuni binafsi inamaanisha nini kisheria?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:14",
+"rule": "A",
+"sit": "cq7",
+"reg": "b",
+"answering_keys": [
+"industrial_licence_small_or_large"
+],
+"q": "kiwanda kidogo na kikubwa vinatofautishwa vipi BRELA?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:15",
+"rule": "B0",
+"sit": "cq7",
+"reg": "b",
+"answering_keys": [],
+"q": "leseni ya kiwanda BRELA ada yake ni shilingi ngapi?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "company_registration:16",
+"rule": "M",
+"sit": "cm01",
+"reg": "b",
+"answering_keys": [
+"brela_striking_off_non_filing"
+],
+"q": "naweza kufunga kampuni yangu BRELA kama sifanyi biashara tena?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:17",
+"rule": "M",
+"sit": "cm02",
+"reg": "b",
+"answering_keys": [
+"brela_business_structures"
+],
+"q": "aina za biashara BRELA inasajili ni zipi?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:18",
+"rule": "M",
+"sit": "cm03",
+"reg": "b",
+"answering_keys": [
+"company_name_change_fee"
+],
+"q": "kubadilisha jina la kampuni kunagharimu shilingi ngapi?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:19",
+"rule": "M",
+"sit": "cm04",
+"reg": "b",
+"answering_keys": [
+"late_filing_penalty_monthly_fee"
+],
+"q": "nimechelewa kuwasilisha annual return, faini kwa mwezi ni kiasi gani?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:20",
+"rule": "M",
+"sit": "cm05",
+"reg": "f",
+"answering_keys": [
+"certified_copy_agreement_law_constitution_fee"
+],
+"q": "Ada ya nakala iliyothibitishwa ya katiba ya kampuni ya nje ni kiasi gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:21",
+"rule": "M",
+"sit": "cm06",
+"reg": "f",
+"answering_keys": [
+"act_section_12"
+],
+"q": "Kampuni za kigeni zinasimamiwa na sehemu gani ya Sheria ya Makampuni?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:22",
+"rule": "M",
+"sit": "cm07",
+"reg": "b",
+"answering_keys": [
+"minimum_directors"
+],
+"q": "kampuni ya mtu mmoja ina wakurugenzi wangapi?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:23",
+"rule": "M",
+"sit": "cm08",
+"reg": "f",
+"answering_keys": [
+"annual_return_form_number"
+],
+"q": "Ritani ya mwaka ya kampuni inawasilishwa kwa fomu namba ngapi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:24",
+"rule": "M",
+"sit": "cm09",
+"reg": "f",
+"answering_keys": [
+"name_similarity_threshold"
+],
+"q": "BRELA inakataa jina la kampuni kwa sababu ya kufanana kwa asilimia ngapi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:25",
+"rule": "M",
+"sit": "cm10",
+"reg": "b",
+"answering_keys": [
+"brela_foreign_late_filing_penalty"
+],
+"q": "kampuni ya kigeni ikichelewa kuwasilisha ritani, faini kwa mwezi ni kiasi gani?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:26",
+"rule": "M",
+"sit": "cm11",
+"reg": "b",
+"answering_keys": [
+"company_registration_ladder"
+],
+"q": "kusajili kampuni gharama ya kuanzia ni shilingi ngapi?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:27",
+"rule": "M",
+"sit": "cm12",
+"reg": "f",
+"answering_keys": [
+"brela_filing_fees"
+],
+"q": "Ada ya kuwasilisha mizania ya kampuni ya nje BRELA ni kiasi gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:28",
+"rule": "M",
+"sit": "cm13",
+"reg": "b",
+"answering_keys": [
+"brela_online_account"
+],
+"q": "nafungua akaunti ya BRELA mtandaoni kwa namba gani?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:29",
+"rule": "M",
+"sit": "cm14",
+"reg": "b",
+"answering_keys": [
+"tax_late_filing_penalty"
+],
+"q": "nikichelewa kuwasilisha ritani ya kodi adhabu ni asilimia ngapi kwa mwezi?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:30",
+"rule": "M",
+"sit": "cm15",
+"reg": "b",
+"answering_keys": [
+"company_registration_who_needs_what"
+],
+"q": "mwanahisa na mkurugenzi wanahitaji NIDA kusajili kampuni?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:31",
+"rule": "M",
+"sit": "cm16",
+"reg": "b",
+"answering_keys": [
+"company_registration_online_steps"
+],
+"q": "nasajili kampuni BRELA mtandaoni kwa hatua zipi?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:32",
+"rule": "M",
+"sit": "cm17",
+"reg": "f",
+"answering_keys": [
+"company_minimum_directors_and_members"
+],
+"q": "Kampuni ya mwanahisa mmoja inaanzishwa na wanachama wangapi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:33",
+"rule": "M",
+"sit": "cm18",
+"reg": "f",
+"answering_keys": [
+"company_registration_statement_contents"
+],
+"q": "Taarifa ya wakurugenzi wa kwanza inapaswa kuwa na nini?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:34",
+"rule": "M",
+"sit": "cm19",
+"reg": "b",
+"answering_keys": [
+"business_name_registration_steps"
+],
+"q": "nasajili jina la biashara BRELA mtandaoni kwa hatua zipi?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:35",
+"rule": "M",
+"sit": "cm20",
+"reg": "b",
+"answering_keys": [
+"industrial_licence_steps_documents"
+],
+"q": "nataka leseni ya kiwanda, napakia nyaraka gani BRELA?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:36",
+"rule": "M",
+"sit": "cm21",
+"reg": "f",
+"answering_keys": [
+"company_name_reservation_period"
+],
+"q": "Msajili anaweza kuongeza muda wa kuhifadhi jina hadi siku ngapi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:37",
+"rule": "M",
+"sit": "cm22",
+"reg": "b",
+"answering_keys": [
+"brela_pay_channel"
+],
+"q": "nikilipia BRELA kwa kadi inawezekana?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:38",
+"rule": "T",
+"sit": "ct1",
+"reg": "b",
+"answering_keys": [],
+"q": "ada ya kusajili kampuni ya Zanzibar BRELA ni shilingi ngapi?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "company_registration:39",
+"rule": "TA",
+"sit": "ct1",
+"reg": "b",
+"answering_keys": [
+"company_registration_ladder"
+],
+"q": "ada ya kusajili kampuni Tanzania Bara BRELA inaanzia shilingi ngapi?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:40",
+"rule": "T",
+"sit": "ct2",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, kampuni ya hisani isiyo ya faida inasajiliwa BRELA kwa ada gani?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "company_registration:41",
+"rule": "TA",
+"sit": "ct2",
+"reg": "f",
+"answering_keys": [
+"company_name_change_fee"
+],
+"q": "Je, kubadilisha jina la kampuni kunagharimu kiasi gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:42",
+"rule": "T",
+"sit": "ct3",
+"reg": "b",
+"answering_keys": [],
+"q": "nikisajili kampuni ya ushirika wa wakulima, wanahisa wangapi angalau?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:43",
+"rule": "TA",
+"sit": "ct3",
+"reg": "b",
+"answering_keys": [
+"minimum_shareholders"
+],
+"q": "nikisajili kampuni binafsi, wanahisa wangapi angalau?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:44",
+"rule": "T",
+"sit": "ct4",
+"reg": "b",
+"answering_keys": [],
+"q": "jina la biashara ya kimataifa naweza kulisajili BRELA kwa ada gani?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "company_registration:45",
+"rule": "TA",
+"sit": "ct4",
+"reg": "b",
+"answering_keys": [
+"business_name_maintenance_fee"
+],
+"q": "jina la biashara lililosajiliwa nalitunza kwa ada gani kila mwaka?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:46",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"brela_share_transfer_legal_effect"
+],
+"q": "nimeuza hisa zangu, kampuni inamjulisha Msajili lini?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:47",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"brela_share_transfer_legal_effect"
+],
+"q": "Uhamisho wa hisa unaambatana na nakala ya cheti gani kwa Msajili?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:48",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"brela_striking_off_non_filing"
+],
+"q": "kampuni isipowasilisha ritani inaweza kufutwa kwenye daftari?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:49",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"brela_striking_off_non_filing"
+],
+"q": "Je, kampuni lazima imalize muda wake kabla ya kufutwa?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:50",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"brela_business_structures"
+],
+"q": "biashara ya mtu mmoja na kampuni zinatofautianaje kwa BRELA?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:51",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"brela_business_structures"
+],
+"q": "aina za biashara BRELA",
+"topic": "company_registration",
+"register": "fragment"
+},
+{
+"id": "company_registration:52",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_name_maintenance_fee"
+],
+"q": "ada ya kutunza jina la kampuni ni TZS 50,000?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:53",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_name_change_fee"
+],
+"q": "TZS 22,000 ni ada ya nini BRELA?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:54",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"late_filing_penalty_monthly_fee"
+],
+"q": "faini ya TZS 2,500 kwa mwezi ni ya nini?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:55",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"late_filing_penalty_monthly_fee"
+],
+"q": "Faini ya kuchelewa kuwasilisha ritani ya kampuni ya ndani ni kiasi gani kwa mwezi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:56",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"annual_return_filing_fee"
+],
+"q": "annual return ya kila mwaka nalipa TZS ngapi?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:57",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"certified_copy_agreement_law_constitution_fee"
+],
+"q": "katiba ya kampuni ya kigeni nakala iliyothibitishwa ni TZS milioni 2?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:58",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"act_section_12"
+],
+"q": "Sehemu ya XII ya Sheria ya Makampuni inahusu nini?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:59",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"minimum_directors"
+],
+"q": "kampuni ya kawaida inahitaji wakurugenzi wawili angalau?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:60",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"minimum_directors"
+],
+"q": "Kampuni ya mwanahisa mmoja yenye dhima ndogo ina wakurugenzi wangapi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:61",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"minimum_shareholders"
+],
+"q": "kampuni ya mtu mmoja inawezekana?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:62",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"registration_certificate_processing_time"
+],
+"q": "BOS ni nini na inatoa cheti ndani ya siku tatu?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:63",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"registration_certificate_processing_time"
+],
+"q": "Cheti cha usajili wa kampuni kinatolewa kupitia mfumo gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:64",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"annual_return_form_number"
+],
+"q": "fomu namba 128 ni ya nini?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:65",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"annual_return_form_number"
+],
+"q": "Ritani ya mwaka inawasilishwa ndani ya siku ngapi tangu tarehe ya ritani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:66",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_name_maintenance_fee"
+],
+"q": "ada ya awali ya kuomba jina la biashara ni shilingi ngapi?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:67",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"name_similarity_threshold"
+],
+"q": "jina la kampuni likifanana na jingine linakataliwa?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:68",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"name_similarity_threshold"
+],
+"q": "Kipimo cha kisheria cha kukataa jina la kampuni ni cha ubora au cha asilimia?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:69",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_director_minimum_age"
+],
+"q": "mtoto wa miaka 17 anaweza kuwa mkurugenzi?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:70",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"brela_foreign_late_filing_penalty"
+],
+"q": "faini ya kampuni ya kigeni ni TZS 70,000 kwa mwezi?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:71",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"brela_foreign_late_filing_penalty"
+],
+"q": "Faini ya kampuni ya nje na ya ndani zinatofautianaje?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:72",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_registration_ladder"
+],
+"q": "kuhifadhi jina la kampuni kunagharimu shilingi ngapi?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:73",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"company_registration_ladder"
+],
+"q": "Ada ya usajili wa kampuni inategemea nini?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:74",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"brela_filing_fees"
+],
+"q": "kuwasilisha nyaraka za kampuni ya nje BRELA ni TZS 600,000?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:75",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_annual_return_deadline"
+],
+"q": "nikichelewa annual return kuna nini?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:76",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"company_annual_return_deadline"
+],
+"q": "Ritani ya mwaka huandaliwa hadi tarehe ipi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:77",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"brela_pay_channel"
+],
+"q": "bos.brela.go.tz inapokea malipo ya mobile money?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:78",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"brela_pay_channel"
+],
+"q": "Huduma gani za BRELA zinalipiwa kupitia mfumo wa BOS?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:79",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"brela_online_account"
+],
+"q": "mgeni anafungua akaunti ya BRELA kwa pasipoti?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:80",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"brela_online_account"
+],
+"q": "Raia wa Tanzania anafungua akaunti ya BRELA mtandaoni kwa kutumia nini?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:81",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_late_filing_penalty"
+],
+"q": "faini ya laki moja kwa mtu binafsi kwa kuchelewa kuwasilisha ritani ni ya nini?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:82",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tax_late_filing_penalty"
+],
+"q": "Adhabu ya kuchelewa kuwasilisha ritani kwa kampuni ni shilingi ngapi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:83",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_registration_who_needs_what"
+],
+"q": "kusajili kampuni nahitaji nini mimi mwombaji?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:84",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"company_registration_who_needs_what"
+],
+"q": "mkurugenzi wa kigeni anatumia pasipoti kusajili kampuni?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:85",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_registration_online_steps"
+],
+"q": "naanzia wapi kusajili kampuni BRELA mtandaoni?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "company_registration:86",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"company_registration_online_steps"
+],
+"q": "Ni huduma zipi nachagua kwenye BOS kusajili kampuni?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:87",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_minimum_directors_and_members"
+],
+"q": "kampuni nyingine zinahitaji wakurugenzi wangapi?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:88",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_registration_statement_contents"
+],
+"q": "katibu wa kwanza wa kampuni anatajwa kwenye usajili?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:89",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"company_registration_statement_contents"
+],
+"q": "Taarifa ya wakurugenzi wa kwanza inajumuisha TIN na NIDA?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:90",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_private_company_meaning"
+],
+"q": "kampuni binafsi inaweza kuwa na wanachama wangapi?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:91",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"company_private_company_meaning"
+],
+"q": "Kampuni binafsi inaruhusiwa kualika umma kununua hisa?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:92",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_name_who_can_register"
+],
+"q": "kikundi cha watu 20 wanaweza kusajili jina la biashara?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:93",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"business_name_who_can_register"
+],
+"q": "Mwombaji wa jina la biashara anapaswa kuwa na sifa gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:94",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_name_registration_steps"
+],
+"q": "jina la biashara nasajili kwa simu yangu mwenyewe?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:95",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"industrial_licence_small_or_large"
+],
+"q": "kiwanda cha uwekezaji wa milioni 150 ni kidogo au kikubwa?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:96",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"industrial_licence_small_or_large"
+],
+"q": "Kiwanda kinahesabiwa kidogo kwa uwekezaji usiozidi kiasi gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "company_registration:97",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"industrial_licence_steps_documents"
+],
+"q": "leseni ya kiwanda naomba kwa mtandao?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "company_registration:98",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_name_reservation_period"
+],
+"q": "nimehifadhi jina siku 30, naweza kuongezewa?",
+"topic": "company_registration",
+"register": "rural_conversational"
+}
+]
+}

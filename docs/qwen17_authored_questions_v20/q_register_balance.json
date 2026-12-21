@@ -1,0 +1,1362 @@
+{
+"items": [
+{
+"id": "register_balance:2",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_certificate_timing"
+],
+"q": "Je, cheti cha VAT ya zuio kinapaswa kutolewa lini kwa mujibu wa Sheria ya Fedha?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "register_balance:3",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_registration_who_must"
+],
+"q": "Je, ni watu gani wanaolazimika kusajiliwa VAT bila kujali kiwango cha mauzo?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "register_balance:4",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_refund_when"
+],
+"q": "Je, Sheria ya VAT inaruhusu marejesho ya fedha taslimu katika mazingira yapi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "register_balance:5",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_credit_sale_timing"
+],
+"q": "Je, wajibu wa kulipa VAT kwa mauzo ya mkopo unaanza lini?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "register_balance:6",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_late_registration_penalty"
+],
+"q": "Je, adhabu ya kushindwa kuomba usajili wa VAT kwa kujua ni ipi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "register_balance:7",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_voluntary_registration"
+],
+"q": "Je, mfanyabiashara aliye chini ya kizingiti anaweza kuomba kusajiliwa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "register_balance:8",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"input_vat_passenger_vehicle"
+],
+"q": "Je, VAT ya pembejeo ya gari la abiria inaweza kudaiwa na kampuni?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "register_balance:9",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_amend_return"
+],
+"q": "Je, ritani ya VAT iliyokosewa inaweza kurekebishwa ndani ya muda gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "register_balance:10",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_cancel_registration"
+],
+"q": "Je, ni taratibu zipi za kufutiwa usajili wa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "register_balance:11",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_mixed_supply"
+],
+"q": "Je, VAT ya zuio inakokotolewaje kwa mauzo yenye bidhaa na huduma pamoja?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "register_balance:12",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"employment_particulars_required"
+],
+"q": "Je, mwajiri anawajibika kutoa maelezo gani ya maandishi kwa mfanyakazi mpya?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "register_balance:13",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "Je, kipindi cha notisi ya kuachisha kazi kinatofautiana vipi kati ya wafanyakazi wa kila siku na wa kila mwezi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "register_balance:14",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"severance_pay"
+],
+"q": "Je, mfanyakazi anastahili malipo ya kuachishwa kazi baada ya kukamilisha kipindi gani cha huduma?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "register_balance:15",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"overtime_pay_rate"
+],
+"q": "Je, kiwango cha chini cha malipo ya saa za ziada ni kipi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "register_balance:16",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"elra_unpaid_leave"
+],
+"q": "Je, mwajiri anaweza kumruhusu mfanyakazi likizo bila malipo kwa muda gani?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "register_balance:17",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"maternity_leave_premature_birth"
+],
+"q": "Je, likizo ya uzazi inahesabiwaje pale mtoto anapozaliwa kabla ya wakati?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "register_balance:18",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_reasons_not_fair"
+],
+"q": "Je, ni sababu zipi hazikubaliki kisheria katika kumwachisha mfanyakazi kazi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "register_balance:19",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"retrenchment_employer_steps"
+],
+"q": "Je, mwajiri anapaswa kufuata hatua zipi kabla ya kupunguza wafanyakazi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "register_balance:20",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"cma_representation"
+],
+"q": "Je, mlalamikaji anaweza kuwakilishwa na nani katika kikao cha usuluhishi cha CMA?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "register_balance:21",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_benefit_types"
+],
+"q": "Je, ni mafao yapi yanayotolewa na Mfuko wa Taifa wa Hifadhi ya Jamii?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "register_balance:22",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_employer_registration_deadline"
+],
+"q": "Je, mwajiri anapaswa kusajiliwa NSSF ndani ya muda gani?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "register_balance:23",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_deduct_employee_share_timing"
+],
+"q": "Je, mwajiri anaruhusiwa kukata mchango wa mfanyakazi wa NSSF kwa kipindi cha nyuma?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "register_balance:24",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_unemployment_benefit"
+],
+"q": "Je, ni masharti gani ya kupata fao la kukosa ajira?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "register_balance:25",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_invalidity_pension"
+],
+"q": "Je, pensheni ya ulemavu hulipwa kwa mwanachama mwenye sifa zipi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "register_balance:26",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_register_where"
+],
+"q": "Je, mwajiri anaweza kujisajili WCF kwa njia zipi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "register_balance:27",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_death_benefit_children"
+],
+"q": "Je, watoto wa mfanyakazi aliyefariki kwa ajali kazini hulipwa kiasi gani?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "register_balance:28",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_particulars_after_february"
+],
+"q": "Je, mwajiri anayeanza biashara baada ya Februari anawasilisha fomu gani na lini?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "register_balance:29",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"OSHA_annual_inspection"
+],
+"q": "Je, OSHA hufanya ukaguzi wa maeneo ya kazi kwa mara ngapi?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "register_balance:30",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"osha_vs_wcf_roles"
+],
+"q": "Je, majukumu ya OSHA na WCF yanatofautianaje?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "register_balance:31",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"business_licence_renewal_tax_clearance"
+],
+"q": "Je, hati gani za TRA zinaambatanishwa wakati wa kuhuisha leseni ya biashara?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "register_balance:32",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"business_licence_group_a_brela_vs_council"
+],
+"q": "Je, leseni za kundi A hutolewa na taasisi ipi?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "register_balance:33",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"council_hotel_levy_rate_current"
+],
+"q": "Je, ushuru wa hoteli wa halmashauri ni asilimia ngapi?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "register_balance:34",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tin_apply_duty_scope"
+],
+"q": "Je, ni nani anawajibika kuomba Namba ya Mlipakodi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "register_balance:35",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tax_no_records_penalty"
+],
+"q": "Je, adhabu ya kutotunza kumbukumbu za kodi huhesabiwaje?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "register_balance:36",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tra_tin_online_individual"
+],
+"q": "Je, TIN ya mfanyabiashara binafsi huombwa kwa njia gani?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "register_balance:37",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tax_refund_timing_interest"
+],
+"q": "Je, ombi la marejesho ya kodi iliyolipwa kupita kiasi linawasilishwa ndani ya muda gani?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "register_balance:38",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"corporate_income_tax_return"
+],
+"q": "Je, kampuni inapaswa kuwasilisha ritani ya kodi ya mapato lini?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "register_balance:39",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"loss_relief_floor_exceptions"
+],
+"q": "Je, ni kampuni zipi hazitumiwi sharti la asilimia 40 la hasara zilizobebwa?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "register_balance:40",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"deduction_interest_when_allowed"
+],
+"q": "Je, riba ya mkopo inakatwa kama gharama ya biashara katika mazingira yapi?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "register_balance:41",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"depreciation_classes_rates"
+],
+"q": "Je, mali za biashara zinakundishwa vipi kwa ajili ya kushuka thamani?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "register_balance:42",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"presumptive_tax_bands"
+],
+"q": "Je, kodi ya makadirio kwa mtu binafsi huhesabiwaje kulingana na mauzo ya mwaka?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "register_balance:43",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paye_p9_deadline"
+],
+"q": "Je, cheti cha zuio la mapato ya ajira hutolewa lini kwa mfanyakazi?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "register_balance:44",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paye_nonresident_flat_rate"
+],
+"q": "Je, kiwango cha PAYE kwa mfanyakazi asiye mkazi ni kipi?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "register_balance:45",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"sdl_exemption_categories"
+],
+"q": "Je, ni taasisi zipi zimesamehewa kulipa Ushuru wa Kuendeleza Ujuzi?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "register_balance:46",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"sdl_late_payment_consequence"
+],
+"q": "Je, matokeo ya kuchelewa kulipa SDL ni yapi?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "register_balance:47",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"efd_wrong_entry_correction_20_days"
+],
+"q": "Je, marekebisho ya taarifa iliyokosewa kwenye mashine ya EFD yanawasilishwa ndani ya siku ngapi?",
+"topic": "efd",
+"register": "formal"
+},
+{
+"id": "register_balance:48",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wht_agent_failure_to_withhold"
+],
+"q": "Je, wakala anayeshindwa kuzuia kodi ya zuio anawajibika vipi?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "register_balance:49",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"dividend_withholding_rate"
+],
+"q": "Je, kiwango cha kodi ya zuio ya gawio ni kipi kwa kampuni iliyoorodheshwa DSE?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "register_balance:50",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"GN605A_sector_count"
+],
+"q": "Je, GN 605A inaweka viwango vya mshahara wa chini kwa sekta ngapi?",
+"topic": "minimum_wage",
+"register": "formal"
+},
+{
+"id": "register_balance:51",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"domestic_worker_minimum_wage"
+],
+"q": "Je, kima cha chini cha mshahara wa mfanyakazi wa nyumbani kimewekwa kiasi gani?",
+"topic": "minimum_wage",
+"register": "formal"
+},
+{
+"id": "register_balance:52",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_shareholder_vs_operator_distinction"
+],
+"q": "Je, mgeni anaruhusiwa kumiliki hisa katika kampuni inayofanya shughuli zilizozuiwa?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "register_balance:53",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"permit_class_a_investor"
+],
+"q": "Je, kibali cha ukazi cha Daraja A hutolewa kwa nani?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "register_balance:54",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"company_director_minimum_age"
+],
+"q": "Je, umri wa chini wa mkurugenzi wa kampuni ni upi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "register_balance:55",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"brela_online_account"
+],
+"q": "Je, akaunti ya mtandaoni ya BRELA hufunguliwa kwa kutumia taarifa zipi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "register_balance:56",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"trademark_foreigners_and_companies"
+],
+"q": "Je, mgeni anawasilisha ombi la alama ya biashara kupitia njia gani?",
+"topic": "trademarks_ip",
+"register": "formal"
+},
+{
+"id": "register_balance:57",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"patent_term"
+],
+"q": "Je, hataza inadumu kwa muda gani nchini Tanzania?",
+"topic": "trademarks_ip",
+"register": "formal"
+},
+{
+"id": "register_balance:58",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_goods"
+],
+"q": "supplier wangu ni wakala wa kuzuia, VAT withholding kwa goods ni ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "register_balance:59",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"VAT_zero_rated_vs_exempt_input_VAT"
+],
+"q": "nauza bidhaa za exempt, input VAT yangu naidai au la?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "register_balance:60",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_return_submission_deadline"
+],
+"q": "deadline ya return ya VAT ni tarehe ngapi mwezi huu?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "register_balance:61",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_refund_when"
+],
+"q": "nauza export tu, naweza kupata VAT refund ya cash?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "register_balance:62",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_late_payment_consequence"
+],
+"q": "nimechelewa kufile return ya VAT, penalty ni kiasi gani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "register_balance:63",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_certificate_needed_to_subtract"
+],
+"q": "sina withholding certificate, naweza ku-claim VAT iliyozuiwa?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "register_balance:64",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_registration_threshold_annual"
+],
+"q": "turnover yangu ya mwaka ikifika 200m natakiwa ku-register VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "register_balance:65",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_late_filing_penalty"
+],
+"q": "nimechelewa ku-file return ya TRA, penalty ni asilimia ngapi kwa mwezi?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "register_balance:66",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_pay_taxes_channel"
+],
+"q": "control number ya TRA nai-generate wapi kwenye portal?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "register_balance:67",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_file_return_where"
+],
+"q": "return ya kodi nafile online au naenda ofisini TRA?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "register_balance:68",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_withholding_certificate"
+],
+"q": "withholding certificate naipata wapi kwenye IDRAS?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "register_balance:69",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_paye_sdl_monthly_return"
+],
+"q": "return ya PAYE na SDL ni deadline tarehe ngapi?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "register_balance:70",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_bands_monthly_2025_26"
+],
+"q": "payroll ya staff wangu ina mshahara wa 520k, PAYE band ni ipi?",
+"topic": "paye",
+"register": "business_market",
+"amount_unread_by_production_readers": true
+},
+{
+"id": "register_balance:71",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_penalty_rate"
+],
+"q": "nimechelewa ku-remit PAYE, penalty ni 100k au asilimia 2.5?",
+"topic": "paye",
+"register": "business_market",
+"amount_unread_by_production_readers": true
+},
+{
+"id": "register_balance:72",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "nina staff 10, SDL inanihusu au bado?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "register_balance:73",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_base_includes_allowances"
+],
+"q": "allowances za staff zinaingia kwenye base ya SDL?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "register_balance:74",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_payment_deadline"
+],
+"q": "NSSF contribution ya mwezi naremit kabla ya tarehe ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "register_balance:75",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_employer_rate"
+],
+"q": "employer share ya NSSF ni asilimia ngapi ya gross salary?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "register_balance:76",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_penalty"
+],
+"q": "nimechelewa ku-pay NSSF, penalty ni asilimia ngapi kwa mwezi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "register_balance:77",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed"
+],
+"q": "WCF contribution yangu ni asilimia ngapi ya payroll?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "register_balance:78",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_contribution_base"
+],
+"q": "basic salary na fixed allowances zinaingia kwenye WCF base?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "register_balance:79",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_accident_reporting"
+],
+"q": "staff ameumia site, ni-report WCF ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "register_balance:80",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"osha_licence_renewal_frequency"
+],
+"q": "OSHA compliance licence ni-renew kila baada ya muda gani?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "register_balance:81",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_threshold_tzs_11m"
+],
+"q": "annual sales yangu ni 11m, EFD ni mandatory?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "register_balance:82",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_device_failure_steps"
+],
+"q": "EFD device imekufa, nifanye nini ili nisipate penalty?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "register_balance:83",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_approved_supplier_verification"
+],
+"q": "ni-verify vipi kama EFD supplier ame-approve-iwa na TRA?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "register_balance:84",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_late_penalty"
+],
+"q": "nilichelewa ku-renew business licence, penalty ya asilimia 25 inatumika?",
+"topic": "business_licence_levies",
+"register": "business_market"
+},
+{
+"id": "register_balance:85",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_authority"
+],
+"q": "business licence ya duka natoa halmashauri au BRELA?",
+"topic": "business_licence_levies",
+"register": "business_market"
+},
+{
+"id": "register_balance:86",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"council_service_levy_rate_current"
+],
+"q": "service levy ya halmashauri ni asilimia ngapi ya turnover?",
+"topic": "business_licence_levies",
+"register": "business_market"
+},
+{
+"id": "register_balance:87",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_registration_online_steps"
+],
+"q": "ni-register company BRELA online kwa steps zipi?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "register_balance:88",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"annual_return_filing_fee"
+],
+"q": "annual return ya company ni fee gani kwa BRELA?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "register_balance:89",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"late_filing_penalty_monthly_fee"
+],
+"q": "nilichelewa ku-file annual return, penalty kwa mwezi ni kiasi gani?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "register_balance:90",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_name_registration_steps"
+],
+"q": "ni-register business name BRELA online kwa steps zipi?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "register_balance:91",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"trademark_registration_steps"
+],
+"q": "trademark ya brand yangu nai-register kwa steps zipi BRELA?",
+"topic": "trademarks_ip",
+"register": "business_market"
+},
+{
+"id": "register_balance:92",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"minimum_directors"
+],
+"q": "company ya wawili inahitaji directors wangapi angalau?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "register_balance:93",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"brela_pay_channel"
+],
+"q": "BRELA fees nalipia kwa mobile money au bank?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "register_balance:94",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"severance_pay"
+],
+"q": "severance ni siku ngapi kwa kila mwaka wa kazi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "register_balance:95",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"overtime_pay_rate"
+],
+"q": "overtime rate ni mara ngapi ya basic salary?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "register_balance:96",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "notice period ya mfanyakazi wa mwezi ni siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "register_balance:97",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"elra_sick_leave"
+],
+"q": "sick leave ni siku ngapi na nalipwa full pay kwa siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "register_balance:98",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"annual_leave_days"
+],
+"q": "annual leave ni siku 28 mfululizo?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "register_balance:99",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"certificate_of_service_right"
+],
+"q": "certificate of service lazima mwajiri anipe nikiacha kazi?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "register_balance:100",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "compensation ya unfair termination ni miezi mingapi ya mshahara?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "register_balance:101",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"cma_after_failed_mediation"
+],
+"q": "mediation ya CMA imeshindikana, nafile arbitration ndani ya siku ngapi?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "register_balance:102",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_2"
+],
+"q": "mgeni anaweza kuwa agent wa mobile money?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "register_balance:103",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_penalty_noncitizen"
+],
+"q": "penalty ya mgeni anayevunja GN 487A ni fine ya kiasi gani?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "register_balance:104",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"rent_wht_rate"
+],
+"q": "withholding tax ya rent ni asilimia ngapi nikilipa landlord?",
+"topic": "withholding_tax",
+"register": "business_market"
+},
+{
+"id": "register_balance:105",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"royalties_wht_rate"
+],
+"q": "royalties withholding ni asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "business_market"
+},
+{
+"id": "register_balance:106",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"professional_service_fee_wht"
+],
+"q": "professional fees za consultant zina withholding ya asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "business_market"
+},
+{
+"id": "register_balance:107",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"corporate_tax_rate"
+],
+"q": "corporate tax rate ya company ni asilimia ngapi?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "register_balance:108",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"minimum_turnover_tax"
+],
+"q": "AMT ya company yenye losses miaka mitatu ni asilimia ngapi ya turnover?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "register_balance:109",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"deduction_fiscal_receipt_required"
+],
+"q": "expense ina-qualify kama deduction bila EFD receipt?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "register_balance:110",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"depreciation_efd_and_exploration_100_percent"
+],
+"q": "EFD machine ya non-VAT business inakatwa 100% kama depreciation?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "register_balance:111",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"provisional_tax_instalments"
+],
+"q": "provisional tax ni-pay kwa instalments ngapi kwa mwaka?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "register_balance:112",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"trademark_fees"
+],
+"q": "trademark registration fee ni shilingi ngapi na renewal?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "register_balance:113",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"GN605A_key_sector_rates"
+],
+"q": "minimum wage ya hotel ya nyota 5 ni kiasi gani?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "register_balance:114",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn605a_effective_date"
+],
+"q": "GN 605A minimum wage order ilianza lini?",
+"topic": "minimum_wage",
+"register": "business_market"
+}
+]
+}

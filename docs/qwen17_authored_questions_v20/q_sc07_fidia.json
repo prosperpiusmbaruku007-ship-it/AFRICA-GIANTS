@@ -1,0 +1,1228 @@
+{
+"items": [
+{
+"id": "sc07_fidia:2",
+"rule": "SM",
+"sit": "zp01",
+"reg": "b",
+"answering_keys": [
+"vat_standard_rate"
+],
+"q": "VAT ya kawaida Tanzania Bara ni asilimia ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:3",
+"rule": "SZ",
+"sit": "zp01",
+"reg": "b",
+"answering_keys": [
+"vat_standard_rate"
+],
+"q": "VAT ya kawaida hapa Zanzibar ni asilimia ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:4",
+"rule": "SM",
+"sit": "zp02",
+"reg": "b",
+"answering_keys": [
+"vat_return_submission_deadline"
+],
+"q": "ritani ya VAT ya mauzo ya ndani nawasilisha tarehe ngapi Dar es Salaam?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:5",
+"rule": "SZ",
+"sit": "zp02",
+"reg": "b",
+"answering_keys": [
+"vat_return_submission_deadline"
+],
+"q": "ritani ya VAT ya mauzo ya ndani nawasilisha tarehe ngapi hapa Unguja?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:6",
+"rule": "SM",
+"sit": "zp03",
+"reg": "f",
+"answering_keys": [
+"vat_registration_threshold_annual"
+],
+"q": "Kizingiti cha kusajili VAT kwa biashara ya Tanzania Bara ni kiasi gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:7",
+"rule": "SZ",
+"sit": "zp03",
+"reg": "f",
+"answering_keys": [
+"vat_registration_threshold_annual"
+],
+"q": "Kizingiti cha kusajili VAT kwa biashara ya visiwani ni kiasi gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:8",
+"rule": "SM",
+"sit": "zp04",
+"reg": "b",
+"answering_keys": [
+"vat_exports_zero_rated"
+],
+"q": "bidhaa nikiuza nje kutoka Mwanza VAT ni kiasi gani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:9",
+"rule": "SZ",
+"sit": "zp04",
+"reg": "b",
+"answering_keys": [
+"vat_exports_zero_rated"
+],
+"q": "bidhaa nikiuza nje kutoka Pemba VAT ni kiasi gani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:10",
+"rule": "SM",
+"sit": "zp05",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_goods"
+],
+"q": "VAT ya zuio kwa bidhaa Tanzania Bara ni asilimia ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:11",
+"rule": "SZ",
+"sit": "zp05",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_goods"
+],
+"q": "VAT ya zuio kwa bidhaa Zanzibar ni asilimia ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:12",
+"rule": "SM",
+"sit": "zp06",
+"reg": "b",
+"answering_keys": [
+"nssf_employer_rate"
+],
+"q": "mwajiri wa Arusha anachangia NSSF asilimia ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:13",
+"rule": "SZ",
+"sit": "zp06",
+"reg": "b",
+"answering_keys": [
+"nssf_employer_rate"
+],
+"q": "mwajiri wa Unguja anachangia NSSF asilimia ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:14",
+"rule": "SM",
+"sit": "zp07",
+"reg": "f",
+"answering_keys": [
+"nssf_payment_deadline"
+],
+"q": "Michango ya NSSF kwa mwajiri wa Dodoma hulipwa lini?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:15",
+"rule": "SZ",
+"sit": "zp07",
+"reg": "f",
+"answering_keys": [
+"nssf_payment_deadline"
+],
+"q": "Michango ya NSSF kwa mwajiri wa Zanzibar hulipwa lini?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:16",
+"rule": "SM",
+"sit": "zp08",
+"reg": "b",
+"answering_keys": [
+"nssf_penalty"
+],
+"q": "nikichelewa kulipa NSSF Dar es Salaam adhabu ni asilimia ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:17",
+"rule": "SZ",
+"sit": "zp08",
+"reg": "b",
+"answering_keys": [
+"nssf_penalty"
+],
+"q": "nikichelewa kulipa NSSF Pemba adhabu ni asilimia ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:18",
+"rule": "SM",
+"sit": "zp09",
+"reg": "b",
+"answering_keys": [
+"nssf_retirement_age"
+],
+"q": "umri wa kustaafu NSSF kwa mfanyakazi wa Mbeya ni miaka mingapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:19",
+"rule": "SZ",
+"sit": "zp09",
+"reg": "b",
+"answering_keys": [
+"nssf_retirement_age"
+],
+"q": "umri wa kustaafu NSSF kwa mfanyakazi wa Unguja ni miaka mingapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:20",
+"rule": "SM",
+"sit": "zp10",
+"reg": "b",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed"
+],
+"q": "WCF kwa mwajiri wa Tanga ni asilimia ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:21",
+"rule": "SZ",
+"sit": "zp10",
+"reg": "b",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed"
+],
+"q": "WCF kwa mwajiri wa Zanzibar ni asilimia ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:22",
+"rule": "SM",
+"sit": "zp11",
+"reg": "b",
+"answering_keys": [
+"wcf_new_employer_registration"
+],
+"q": "mwajiri mpya Moshi najisajili WCF ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:23",
+"rule": "SZ",
+"sit": "zp11",
+"reg": "b",
+"answering_keys": [
+"wcf_new_employer_registration"
+],
+"q": "mwajiri mpya Unguja najisajili WCF ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:24",
+"rule": "SM",
+"sit": "zp12",
+"reg": "f",
+"answering_keys": [
+"wcf_accident_reporting"
+],
+"q": "Ajali kazini Mwanza inatolewa taarifa WCF ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:25",
+"rule": "SZ",
+"sit": "zp12",
+"reg": "f",
+"answering_keys": [
+"wcf_accident_reporting"
+],
+"q": "Ajali kazini Pemba inatolewa taarifa WCF ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:26",
+"rule": "SM",
+"sit": "zp13",
+"reg": "b",
+"answering_keys": [
+"sdl_rate"
+],
+"q": "SDL kwa mwajiri wa Dar es Salaam ni asilimia ngapi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:27",
+"rule": "SZ",
+"sit": "zp13",
+"reg": "b",
+"answering_keys": [
+"sdl_rate"
+],
+"q": "SDL kwa mwajiri wa Unguja ni asilimia ngapi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:28",
+"rule": "SM",
+"sit": "zp14",
+"reg": "b",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "SDL inaanza kwa wafanyakazi wangapi Tanzania Bara?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:29",
+"rule": "SZ",
+"sit": "zp14",
+"reg": "b",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "SDL inaanza kwa wafanyakazi wangapi visiwani Zanzibar?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:30",
+"rule": "SM",
+"sit": "zp15",
+"reg": "b",
+"answering_keys": [
+"sdl_payment_deadline"
+],
+"q": "SDL kwa mwajiri wa Arusha nalipa siku gani?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:31",
+"rule": "SZ",
+"sit": "zp15",
+"reg": "b",
+"answering_keys": [
+"sdl_payment_deadline"
+],
+"q": "SDL kwa mwajiri wa Zanzibar nalipa siku gani?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:32",
+"rule": "SM",
+"sit": "zp16",
+"reg": "f",
+"answering_keys": [
+"annual_leave_days"
+],
+"q": "Likizo ya mwaka kwa mfanyakazi wa Mwanza ni siku ngapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:33",
+"rule": "SZ",
+"sit": "zp16",
+"reg": "f",
+"answering_keys": [
+"annual_leave_days"
+],
+"q": "Likizo ya mwaka kwa mfanyakazi wa Unguja ni siku ngapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:34",
+"rule": "SM",
+"sit": "zp17",
+"reg": "b",
+"answering_keys": [
+"maternity_leave_days"
+],
+"q": "likizo ya uzazi kwa mfanyakazi wa Dodoma ni siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:35",
+"rule": "SZ",
+"sit": "zp17",
+"reg": "b",
+"answering_keys": [
+"maternity_leave_days"
+],
+"q": "likizo ya uzazi kwa mfanyakazi wa Pemba ni siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:36",
+"rule": "SM",
+"sit": "zp18",
+"reg": "b",
+"answering_keys": [
+"overtime_pay_rate"
+],
+"q": "overtime kwa mfanyakazi wa Mbeya inalipwa mara ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:37",
+"rule": "SZ",
+"sit": "zp18",
+"reg": "b",
+"answering_keys": [
+"overtime_pay_rate"
+],
+"q": "overtime kwa mfanyakazi wa Zanzibar inalipwa mara ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:38",
+"rule": "SM",
+"sit": "zp19",
+"reg": "b",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "notisi ya kuacha kazi Dar es Salaam ni siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:39",
+"rule": "SZ",
+"sit": "zp19",
+"reg": "b",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "notisi ya kuacha kazi Unguja ni siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:40",
+"rule": "SM",
+"sit": "zp20",
+"reg": "b",
+"answering_keys": [
+"company_registration_ladder"
+],
+"q": "kusajili kampuni BRELA kwa mwekezaji wa Arusha gharama ya kuanzia ni shilingi ngapi?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:41",
+"rule": "SZ",
+"sit": "zp20",
+"reg": "b",
+"answering_keys": [
+"company_registration_ladder"
+],
+"q": "kusajili kampuni BRELA kwa mwekezaji wa Zanzibar gharama ya kuanzia ni shilingi ngapi?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:42",
+"rule": "SM",
+"sit": "zp21",
+"reg": "f",
+"answering_keys": [
+"annual_return_filing_fee"
+],
+"q": "Ada ya annual return ya kampuni ya Moshi ni kiasi gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:43",
+"rule": "SZ",
+"sit": "zp21",
+"reg": "f",
+"answering_keys": [
+"annual_return_filing_fee"
+],
+"q": "Ada ya annual return ya kampuni ya Unguja ni kiasi gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:44",
+"rule": "SM",
+"sit": "zp22",
+"reg": "b",
+"answering_keys": [
+"business_licence_authority"
+],
+"q": "leseni ya biashara Dodoma inatolewa na nani?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:45",
+"rule": "SZ",
+"sit": "zp22",
+"reg": "b",
+"answering_keys": [
+"business_licence_authority"
+],
+"q": "leseni ya biashara Pemba inatolewa na nani?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:46",
+"rule": "SM",
+"sit": "zp23",
+"reg": "b",
+"answering_keys": [
+"business_licence_expiry_30_june"
+],
+"q": "leseni ya biashara ya Tanga inaisha lini?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:47",
+"rule": "SZ",
+"sit": "zp23",
+"reg": "b",
+"answering_keys": [
+"business_licence_expiry_30_june"
+],
+"q": "leseni ya biashara ya Unguja inaisha lini?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:48",
+"rule": "SM",
+"sit": "zp24",
+"reg": "b",
+"answering_keys": [
+"osha_licence_renewal_frequency"
+],
+"q": "leseni ya OSHA kwa mahali pa kazi Mwanza nahuisha lini?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:49",
+"rule": "SZ",
+"sit": "zp24",
+"reg": "b",
+"answering_keys": [
+"osha_licence_renewal_frequency"
+],
+"q": "leseni ya OSHA kwa mahali pa kazi Zanzibar nahuisha lini?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:50",
+"rule": "SM",
+"sit": "zp25",
+"reg": "b",
+"answering_keys": [
+"record_keeping_period"
+],
+"q": "rekodi za biashara Dar es Salaam nahifadhi miaka mingapi?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:51",
+"rule": "SZ",
+"sit": "zp25",
+"reg": "b",
+"answering_keys": [
+"record_keeping_period"
+],
+"q": "rekodi za biashara Unguja nahifadhi miaka mingapi?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:52",
+"rule": "SC",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "PAYE ya mshahara wa mfanyakazi wa Zanzibar ni sawa na ya Bara?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:53",
+"rule": "SC",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "mimi niko Unguja, viwango vya PAYE ni vipi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:54",
+"rule": "SC",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "Je, mfanyakazi wa Pemba analipa PAYE kwa viwango gani kwa mwezi?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:55",
+"rule": "SC",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "mshahara wa laki nne Zanzibar unatozwa PAYE?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:56",
+"rule": "SC",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "return ya PAYE ya mfanyakazi wa visiwani, viwango ni vilevile na vya Dar?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:57",
+"rule": "SC",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "kodi ya mshahara kule Unguja na hapa Bara ni sawa?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:58",
+"rule": "SC",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "PAYE band ya kwanza Zanzibar ni mpaka shilingi ngapi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:59",
+"rule": "SC",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "Kodi ya mapato ya mtu binafsi kwa mkazi wa Zanzibar inahesabiwa kwa ngazi zipi?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:60",
+"rule": "SC",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "staff wangu wa Pemba kodi ya mshahara 8% inaanza kwa kiasi gani?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:61",
+"rule": "SC",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "hadi shilingi ngapi kwa mwezi hakuna PAYE kwa Mzanzibari?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:62",
+"rule": "SC",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "PAYE Zanzibar",
+"topic": "paye",
+"register": "fragment"
+},
+{
+"id": "sc07_fidia:63",
+"rule": "SC",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "mfanyakazi wa Unguja wa mshahara wa milioni 1.5 ana ngazi ya 30%?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:64",
+"rule": "FD",
+"sit": "fd01",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "nimeachishwa kazi bila haki, fidia napata miezi mingapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:65",
+"rule": "FD",
+"sit": "fd02",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "Fidia ya mfanyakazi aliyeachishwa kazi kwa utaratibu usio sahihi ni miezi mingapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:66",
+"rule": "FD",
+"sit": "fd03",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_remedies_compensation"
+],
+"q": "Mahakama ya Kazi ikiona nimefukuzwa isivyo halali, fidia ni ya miezi mingapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:67",
+"rule": "FD",
+"sit": "fd04",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_refuses_reinstate"
+],
+"q": "mwajiri amekataa kunirudisha kazini, fidia ninayodai ni ya miezi mingapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:68",
+"rule": "FD",
+"sit": "fd05",
+"reg": "f",
+"answering_keys": [
+"fixed_term_contract_breach_compensation"
+],
+"q": "Mwajiri akivunja mkataba wa muda maalum, fidia ni nini?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:69",
+"rule": "FD",
+"sit": "fd06",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "fidia ya kufukuzwa kazi kwa ubaguzi ni miezi mingapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:70",
+"rule": "FD",
+"sit": "fd07",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "nimefukuzwa bila sababu na bila utaratibu, fidia ni miezi 12 hadi 20?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:71",
+"rule": "FD",
+"sit": "fd08",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_remedies_compensation"
+],
+"q": "fidia ya kufukuzwa kazi inalipwa kwa mshahara wa miezi mingapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:72",
+"rule": "FD",
+"sit": "fd09",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_refuses_reinstate"
+],
+"q": "Mwajiri akikataa amri ya kunirudisha kazini, fidia ya mshahara wa miezi 12 inalipwa?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:73",
+"rule": "FD",
+"sit": "fd10",
+"reg": "b",
+"answering_keys": [
+"fixed_term_contract_breach_compensation"
+],
+"q": "mkataba wangu wa muda ulikatwa mapema, fidia ni mshahara wa kipindi kilichobaki?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:74",
+"rule": "FD",
+"sit": "fd11",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "fidia ya kuachishwa kazi isivyo haki inatolewa na nani?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:75",
+"rule": "FD",
+"sit": "fd12",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_remedies_compensation"
+],
+"q": "Msuluhishi akiona kuachishwa kazi si halali, fidia inayoamriwa ni kiasi gani?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:76",
+"rule": "FD",
+"sit": "fd13",
+"reg": "b",
+"answering_keys": [
+"termination_payments_due_on_exit"
+],
+"q": "nikiachishwa kazi nalipwa fidia ya notisi na likizo?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:77",
+"rule": "FD",
+"sit": "fd14",
+"reg": "b",
+"answering_keys": [
+"retrenchment_severance_still_due"
+],
+"q": "nimepunguzwa kazi, fidia ya kuachishwa inaitwa severance?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:78",
+"rule": "FD",
+"sit": "fd15",
+"reg": "b",
+"answering_keys": [
+"severance_pay"
+],
+"q": "fidia ya miaka yangu ya kazi ni severance ya siku saba kwa mwaka?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:79",
+"rule": "FD",
+"sit": "fd16",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "Fidia kwa kufukuzwa kazi kwa sababu isiyo halali ni miezi 12 hadi 18?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:80",
+"rule": "FD",
+"sit": "fd17",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_remedies_compensation"
+],
+"q": "nimeshinda kesi CMA, fidia napewa lini?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:81",
+"rule": "FD",
+"sit": "fd18",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_refuses_reinstate"
+],
+"q": "fidia ya kukataliwa kurudishwa kazini inalipwa pamoja na mshahara uliopotea?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:82",
+"rule": "FD",
+"sit": "fd19",
+"reg": "b",
+"answering_keys": [
+"fixed_term_contract_breach_compensation"
+],
+"q": "fidia ya mkataba wa muda maalum uliovunjwa na mwajiri nani anaamua?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:83",
+"rule": "FD",
+"sit": "fd20",
+"reg": "r",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "nikifukuzwa kazi bila haki napata fidia?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:84",
+"rule": "FD",
+"sit": "fd21",
+"reg": "b",
+"answering_keys": [
+"wcf_temporary_disablement_pay"
+],
+"q": "nimeumia kazini, fidia ya WCF ni asilimia ngapi ya mshahara?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:85",
+"rule": "FD",
+"sit": "fd22",
+"reg": "f",
+"answering_keys": [
+"wcf_permanent_disablement_pension"
+],
+"q": "Fidia ya WCF kwa ulemavu wa kudumu wa asilimia 100 ni pensheni ya kiasi gani?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:86",
+"rule": "FD",
+"sit": "fd23",
+"reg": "b",
+"answering_keys": [
+"wcf_death_benefit_spouse"
+],
+"q": "mume wangu amefia kazini, fidia ya mjane ni nini?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:87",
+"rule": "FD",
+"sit": "fd24",
+"reg": "b",
+"answering_keys": [
+"wcf_death_benefit_children"
+],
+"q": "fidia ya watoto wa mfanyakazi aliyefia kazini ni asilimia ngapi?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:88",
+"rule": "FD",
+"sit": "fd25",
+"reg": "f",
+"answering_keys": [
+"wcf_medical_aid_two_years"
+],
+"q": "Fidia ya matibabu ya jeraha la kazini inalipwa kwa muda gani?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:89",
+"rule": "FD",
+"sit": "fd26",
+"reg": "b",
+"answering_keys": [
+"wcf_funeral_grant"
+],
+"q": "fidia ya mazishi ya mfanyakazi aliyefia kazini naipata wapi?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:90",
+"rule": "FD",
+"sit": "fd27",
+"reg": "b",
+"answering_keys": [
+"wcf_serious_misconduct_exception"
+],
+"q": "nikijiumiza kwa uzembe mkubwa fidia ya WCF inatolewa?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:91",
+"rule": "FD",
+"sit": "fd28",
+"reg": "b",
+"answering_keys": [
+"wcf_accident_reporting"
+],
+"q": "fidia ya ajali kazini nadai baada ya kutoa taarifa siku ngapi?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:92",
+"rule": "FD",
+"sit": "fd29",
+"reg": "f",
+"answering_keys": [
+"wcf_disease_reporting_deadline"
+],
+"q": "Madai ya fidia ya ugonjwa wa kazini yanaanza na taarifa ya lini?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:93",
+"rule": "FD",
+"sit": "fd30",
+"reg": "b",
+"answering_keys": [
+"wcf_death_benefit_other_dependants"
+],
+"q": "fidia ya wazazi wa mfanyakazi aliyefia kazini inalipwa kiasi gani?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:94",
+"rule": "FD",
+"sit": "fd31",
+"reg": "b",
+"answering_keys": [
+"wcf_temporary_disablement_duration"
+],
+"q": "fidia ya ulemavu wa muda inalipwa kwa miezi mingapi?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:95",
+"rule": "FD",
+"sit": "fd32",
+"reg": "f",
+"answering_keys": [
+"wcf_employer_pays_first_month"
+],
+"q": "Fidia ya mwezi wa kwanza ya ulemavu wa muda inalipwa na mwajiri?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:96",
+"rule": "FD",
+"sit": "fd33",
+"reg": "b",
+"answering_keys": [
+"wcf_constant_attendant_care_grant"
+],
+"q": "fidia ya msaidizi wa kudumu kwa mfanyakazi aliyelemaa kazini ipo?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:97",
+"rule": "FD",
+"sit": "fd34",
+"reg": "b",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed"
+],
+"q": "michango ya fidia ya wafanyakazi (WCF) ni asilimia 0.5?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:98",
+"rule": "FD",
+"sit": "fd35",
+"reg": "f",
+"answering_keys": [
+"wcf_earnings_basis"
+],
+"q": "Mshahara wa kukokotoa fidia ya ajali unajumuisha thamani ya chakula?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:99",
+"rule": "FD",
+"sit": "fd36",
+"reg": "b",
+"answering_keys": [
+"wcf_paid_to_fund_not_tra"
+],
+"q": "michango ya Mfuko wa Fidia nalipa TRA?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "sc07_fidia:100",
+"rule": "FD",
+"sit": "fd37",
+"reg": "b",
+"answering_keys": [
+"wcf_who_is_a_dependant"
+],
+"q": "nani anapewa fidia kama mtegemezi wa mfanyakazi aliyekufa kazini?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:101",
+"rule": "FD",
+"sit": "fd38",
+"reg": "b",
+"answering_keys": [
+"wcf_report_accident_channel"
+],
+"q": "dai la fidia ya kifo kazini linaanza kwa fomu gani?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "sc07_fidia:102",
+"rule": "FD",
+"sit": "fd39",
+"reg": "f",
+"answering_keys": [
+"wcf_new_employer_registration"
+],
+"q": "Mwajiri mpya ajisajili Mfuko wa Fidia ya Wafanyakazi ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "sc07_fidia:103",
+"rule": "FD",
+"sit": "fd40",
+"reg": "b",
+"answering_keys": [
+"wcf_annual_return_of_earnings"
+],
+"q": "ritani ya mapato kwa Mfuko wa Fidia ya Wafanyakazi ni lini?",
+"topic": "wcf",
+"register": "rural_conversational"
+}
+]
+}

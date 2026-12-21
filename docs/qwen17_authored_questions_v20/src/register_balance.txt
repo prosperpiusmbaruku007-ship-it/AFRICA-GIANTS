@@ -1,0 +1,114 @@
+# W6 v20 supplement to meet the register minimums (CLAUDE.md section 10: >= 40 business_market, >= 30 formal, >= 20 rural per 100): FORMAL wordings (full sentences, Standard Swahili, the register of TRA circulars) and BUSINESS_MARKET wordings (urban, English financial terms inside Swahili). Format as vat.txt. Distinct questions, each answered by its declared key(s).
+R||f|vat_withholding_certificate_timing|Je, cheti cha VAT ya zuio kinapaswa kutolewa lini kwa mujibu wa Sheria ya Fedha?
+R||f|vat_registration_who_must|Je, ni watu gani wanaolazimika kusajiliwa VAT bila kujali kiwango cha mauzo?
+R||f|vat_refund_when|Je, Sheria ya VAT inaruhusu marejesho ya fedha taslimu katika mazingira yapi?
+R||f|vat_credit_sale_timing|Je, wajibu wa kulipa VAT kwa mauzo ya mkopo unaanza lini?
+R||f|vat_late_registration_penalty|Je, adhabu ya kushindwa kuomba usajili wa VAT kwa kujua ni ipi?
+R||f|vat_voluntary_registration|Je, mfanyabiashara aliye chini ya kizingiti anaweza kuomba kusajiliwa VAT?
+R||f|input_vat_passenger_vehicle|Je, VAT ya pembejeo ya gari la abiria inaweza kudaiwa na kampuni?
+R||f|vat_amend_return|Je, ritani ya VAT iliyokosewa inaweza kurekebishwa ndani ya muda gani?
+R||f|vat_cancel_registration|Je, ni taratibu zipi za kufutiwa usajili wa VAT?
+R||f|vat_withholding_mixed_supply|Je, VAT ya zuio inakokotolewaje kwa mauzo yenye bidhaa na huduma pamoja?
+R||f|employment_particulars_required|Je, mwajiri anawajibika kutoa maelezo gani ya maandishi kwa mfanyakazi mpya?
+R||f|termination_notice_period|Je, kipindi cha notisi ya kuachisha kazi kinatofautiana vipi kati ya wafanyakazi wa kila siku na wa kila mwezi?
+R||f|severance_pay|Je, mfanyakazi anastahili malipo ya kuachishwa kazi baada ya kukamilisha kipindi gani cha huduma?
+R||f|overtime_pay_rate|Je, kiwango cha chini cha malipo ya saa za ziada ni kipi?
+R||f|elra_unpaid_leave|Je, mwajiri anaweza kumruhusu mfanyakazi likizo bila malipo kwa muda gani?
+R||f|maternity_leave_premature_birth|Je, likizo ya uzazi inahesabiwaje pale mtoto anapozaliwa kabla ya wakati?
+R||f|unfair_termination_reasons_not_fair|Je, ni sababu zipi hazikubaliki kisheria katika kumwachisha mfanyakazi kazi?
+R||f|retrenchment_employer_steps|Je, mwajiri anapaswa kufuata hatua zipi kabla ya kupunguza wafanyakazi?
+R||f|cma_representation|Je, mlalamikaji anaweza kuwakilishwa na nani katika kikao cha usuluhishi cha CMA?
+R||f|nssf_benefit_types|Je, ni mafao yapi yanayotolewa na Mfuko wa Taifa wa Hifadhi ya Jamii?
+R||f|nssf_employer_registration_deadline|Je, mwajiri anapaswa kusajiliwa NSSF ndani ya muda gani?
+R||f|nssf_deduct_employee_share_timing|Je, mwajiri anaruhusiwa kukata mchango wa mfanyakazi wa NSSF kwa kipindi cha nyuma?
+R||f|nssf_unemployment_benefit|Je, ni masharti gani ya kupata fao la kukosa ajira?
+R||f|nssf_invalidity_pension|Je, pensheni ya ulemavu hulipwa kwa mwanachama mwenye sifa zipi?
+R||f|wcf_register_where|Je, mwajiri anaweza kujisajili WCF kwa njia zipi?
+R||f|wcf_death_benefit_children|Je, watoto wa mfanyakazi aliyefariki kwa ajali kazini hulipwa kiasi gani?
+R||f|wcf_particulars_after_february|Je, mwajiri anayeanza biashara baada ya Februari anawasilisha fomu gani na lini?
+R||f|OSHA_annual_inspection|Je, OSHA hufanya ukaguzi wa maeneo ya kazi kwa mara ngapi?
+R||f|osha_vs_wcf_roles|Je, majukumu ya OSHA na WCF yanatofautianaje?
+R||f|business_licence_renewal_tax_clearance|Je, hati gani za TRA zinaambatanishwa wakati wa kuhuisha leseni ya biashara?
+R||f|business_licence_group_a_brela_vs_council|Je, leseni za kundi A hutolewa na taasisi ipi?
+R||f|council_hotel_levy_rate_current|Je, ushuru wa hoteli wa halmashauri ni asilimia ngapi?
+R||f|tin_apply_duty_scope|Je, ni nani anawajibika kuomba Namba ya Mlipakodi?
+R||f|tax_no_records_penalty|Je, adhabu ya kutotunza kumbukumbu za kodi huhesabiwaje?
+R||f|tra_tin_online_individual|Je, TIN ya mfanyabiashara binafsi huombwa kwa njia gani?
+R||f|tax_refund_timing_interest|Je, ombi la marejesho ya kodi iliyolipwa kupita kiasi linawasilishwa ndani ya muda gani?
+R||f|corporate_income_tax_return|Je, kampuni inapaswa kuwasilisha ritani ya kodi ya mapato lini?
+R||f|loss_relief_floor_exceptions|Je, ni kampuni zipi hazitumiwi sharti la asilimia 40 la hasara zilizobebwa?
+R||f|deduction_interest_when_allowed|Je, riba ya mkopo inakatwa kama gharama ya biashara katika mazingira yapi?
+R||f|depreciation_classes_rates|Je, mali za biashara zinakundishwa vipi kwa ajili ya kushuka thamani?
+R||f|presumptive_tax_bands|Je, kodi ya makadirio kwa mtu binafsi huhesabiwaje kulingana na mauzo ya mwaka?
+R||f|paye_p9_deadline|Je, cheti cha zuio la mapato ya ajira hutolewa lini kwa mfanyakazi?
+R||f|paye_nonresident_flat_rate|Je, kiwango cha PAYE kwa mfanyakazi asiye mkazi ni kipi?
+R||f|sdl_exemption_categories|Je, ni taasisi zipi zimesamehewa kulipa Ushuru wa Kuendeleza Ujuzi?
+R||f|sdl_late_payment_consequence|Je, matokeo ya kuchelewa kulipa SDL ni yapi?
+R||f|efd_wrong_entry_correction_20_days|Je, marekebisho ya taarifa iliyokosewa kwenye mashine ya EFD yanawasilishwa ndani ya siku ngapi?
+R||f|wht_agent_failure_to_withhold|Je, wakala anayeshindwa kuzuia kodi ya zuio anawajibika vipi?
+R||f|dividend_withholding_rate|Je, kiwango cha kodi ya zuio ya gawio ni kipi kwa kampuni iliyoorodheshwa DSE?
+R||f|GN605A_sector_count|Je, GN 605A inaweka viwango vya mshahara wa chini kwa sekta ngapi?
+R||f|domestic_worker_minimum_wage|Je, kima cha chini cha mshahara wa mfanyakazi wa nyumbani kimewekwa kiasi gani?
+R||f|gn487a_shareholder_vs_operator_distinction|Je, mgeni anaruhusiwa kumiliki hisa katika kampuni inayofanya shughuli zilizozuiwa?
+R||f|permit_class_a_investor|Je, kibali cha ukazi cha Daraja A hutolewa kwa nani?
+R||f|company_director_minimum_age|Je, umri wa chini wa mkurugenzi wa kampuni ni upi?
+R||f|brela_online_account|Je, akaunti ya mtandaoni ya BRELA hufunguliwa kwa kutumia taarifa zipi?
+R||f|trademark_foreigners_and_companies|Je, mgeni anawasilisha ombi la alama ya biashara kupitia njia gani?
+R||f|patent_term|Je, hataza inadumu kwa muda gani nchini Tanzania?
+R||b|vat_withholding_goods|supplier wangu ni wakala wa kuzuia, VAT withholding kwa goods ni ngapi?
+R||b|VAT_zero_rated_vs_exempt_input_VAT|nauza bidhaa za exempt, input VAT yangu naidai au la?
+R||b|vat_return_submission_deadline|deadline ya return ya VAT ni tarehe ngapi mwezi huu?
+R||b|vat_refund_when|nauza export tu, naweza kupata VAT refund ya cash?
+R||b|vat_late_payment_consequence|nimechelewa kufile return ya VAT, penalty ni kiasi gani?
+R||b|vat_withholding_certificate_needed_to_subtract|sina withholding certificate, naweza ku-claim VAT iliyozuiwa?
+R||b|vat_registration_threshold_annual|turnover yangu ya mwaka ikifika 200m natakiwa ku-register VAT?
+R||b|tax_late_filing_penalty|nimechelewa ku-file return ya TRA, penalty ni asilimia ngapi kwa mwezi?
+R||b|tra_pay_taxes_channel|control number ya TRA nai-generate wapi kwenye portal?
+R||b|tra_file_return_where|return ya kodi nafile online au naenda ofisini TRA?
+R||b|tra_withholding_certificate|withholding certificate naipata wapi kwenye IDRAS?
+R||b|tra_paye_sdl_monthly_return|return ya PAYE na SDL ni deadline tarehe ngapi?
+R||b|paye_bands_monthly_2025_26|payroll ya staff wangu ina mshahara wa 520k, PAYE band ni ipi?
+R||b|paye_penalty_rate|nimechelewa ku-remit PAYE, penalty ni 100k au asilimia 2.5?
+R||b|sdl_threshold|nina staff 10, SDL inanihusu au bado?
+R||b|sdl_base_includes_allowances|allowances za staff zinaingia kwenye base ya SDL?
+R||b|nssf_payment_deadline|NSSF contribution ya mwezi naremit kabla ya tarehe ngapi?
+R||b|nssf_employer_rate|employer share ya NSSF ni asilimia ngapi ya gross salary?
+R||b|nssf_penalty|nimechelewa ku-pay NSSF, penalty ni asilimia ngapi kwa mwezi?
+R||b|wcf_rate_0_5_percent_confirmed|WCF contribution yangu ni asilimia ngapi ya payroll?
+R||b|wcf_contribution_base|basic salary na fixed allowances zinaingia kwenye WCF base?
+R||b|wcf_accident_reporting|staff ameumia site, ni-report WCF ndani ya siku ngapi?
+R||b|osha_licence_renewal_frequency|OSHA compliance licence ni-renew kila baada ya muda gani?
+R||b|efd_threshold_tzs_11m|annual sales yangu ni 11m, EFD ni mandatory?
+R||b|efd_device_failure_steps|EFD device imekufa, nifanye nini ili nisipate penalty?
+R||b|efd_approved_supplier_verification|ni-verify vipi kama EFD supplier ame-approve-iwa na TRA?
+R||b|business_licence_late_penalty|nilichelewa ku-renew business licence, penalty ya asilimia 25 inatumika?
+R||b|business_licence_authority|business licence ya duka natoa halmashauri au BRELA?
+R||b|council_service_levy_rate_current|service levy ya halmashauri ni asilimia ngapi ya turnover?
+R||b|company_registration_online_steps|ni-register company BRELA online kwa steps zipi?
+R||b|annual_return_filing_fee|annual return ya company ni fee gani kwa BRELA?
+R||b|late_filing_penalty_monthly_fee|nilichelewa ku-file annual return, penalty kwa mwezi ni kiasi gani?
+R||b|business_name_registration_steps|ni-register business name BRELA online kwa steps zipi?
+R||b|trademark_registration_steps|trademark ya brand yangu nai-register kwa steps zipi BRELA?
+R||b|minimum_directors|company ya wawili inahitaji directors wangapi angalau?
+R||b|brela_pay_channel|BRELA fees nalipia kwa mobile money au bank?
+R||b|severance_pay|severance ni siku ngapi kwa kila mwaka wa kazi?
+R||b|overtime_pay_rate|overtime rate ni mara ngapi ya basic salary?
+R||b|termination_notice_period|notice period ya mfanyakazi wa mwezi ni siku ngapi?
+R||b|elra_sick_leave|sick leave ni siku ngapi na nalipwa full pay kwa siku ngapi?
+R||b|annual_leave_days|annual leave ni siku 28 mfululizo?
+R||b|certificate_of_service_right|certificate of service lazima mwajiri anipe nikiacha kazi?
+R||b|unfair_termination_compensation|compensation ya unfair termination ni miezi mingapi ya mshahara?
+R||b|cma_after_failed_mediation|mediation ya CMA imeshindikana, nafile arbitration ndani ya siku ngapi?
+R||b|gn487a_prohibited_activity_2|mgeni anaweza kuwa agent wa mobile money?
+R||b|gn487a_penalty_noncitizen|penalty ya mgeni anayevunja GN 487A ni fine ya kiasi gani?
+R||b|rent_wht_rate|withholding tax ya rent ni asilimia ngapi nikilipa landlord?
+R||b|royalties_wht_rate|royalties withholding ni asilimia ngapi?
+R||b|professional_service_fee_wht|professional fees za consultant zina withholding ya asilimia ngapi?
+R||b|corporate_tax_rate|corporate tax rate ya company ni asilimia ngapi?
+R||b|minimum_turnover_tax|AMT ya company yenye losses miaka mitatu ni asilimia ngapi ya turnover?
+R||b|deduction_fiscal_receipt_required|expense ina-qualify kama deduction bila EFD receipt?
+R||b|depreciation_efd_and_exploration_100_percent|EFD machine ya non-VAT business inakatwa 100% kama depreciation?
+R||b|provisional_tax_instalments|provisional tax ni-pay kwa instalments ngapi kwa mwaka?
+R||b|trademark_fees|trademark registration fee ni shilingi ngapi na renewal?
+R||b|GN605A_key_sector_rates|minimum wage ya hotel ya nyota 5 ni kiasi gani?
+R||b|gn605a_effective_date|GN 605A minimum wage order ilianza lini?

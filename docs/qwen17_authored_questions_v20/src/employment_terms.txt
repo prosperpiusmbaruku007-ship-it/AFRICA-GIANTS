@@ -1,0 +1,133 @@
+# W6 v20 authored wordings, topic employment_terms. Format as vat.txt.
+A|eq1|f|employment_particulars_required|Mwajiri anapaswa kumpa mfanyakazi maelezo gani ya maandishi anapoanza kazi?
+B|eq1|f|employment_particulars_keeping|Mwajiri anapaswa kuhifadhi maelezo ya ajira kwa muda gani baada ya mfanyakazi kuondoka?
+A|eq2|b|termination_notice_period|notisi ya kuacha kazi ni siku ngapi kwa mfanyakazi wa mshahara wa mwezi?
+B|eq2|b|severance_pay|nikiachishwa baada ya miaka mitano napata severance ya siku ngapi?
+A|eq3|r|annual_leave_days|Likizo ya mwaka ni siku ngapi kwa mfanyakazi?
+B|eq3|r|elra_paid_leave_six_months|Nimefanya kazi miezi minne tu, nina haki ya likizo yenye malipo?
+A|eq4|b|maternity_leave_days|likizo ya uzazi ni siku ngapi?
+B|eq4|b|maternity_leave_premature_birth|nimejifungua mapema kabla ya wakati, likizo yangu ya uzazi inahesabiwaje?
+A|eq5|b|overtime_pay_rate|overtime inalipwa mara ngapi ya mshahara wa kawaida?
+B|eq5|b|working_hours_limits|saa za kazi kwa siku ni ngapi kisheria?
+A|eq6|f|retrenchment_employer_steps|Mwajiri anayepunguza wafanyakazi anapaswa kufuata hatua zipi?
+B|eq6|f|retrenchment_severance_still_due|Nikipunguzwa kazi kwa sababu ya mahitaji ya mwajiri, bado nalipwa severance?
+A|eq7|f|cma_referral_form_and_service|Mgogoro wa kazi unapelekwaje CMA na fomu gani inatumika?
+B|eq7|f|cma_mediation_time_limit|Msuluhishi wa CMA anapaswa kumaliza usuluhishi ndani ya muda gani?
+A|eq8|b|unfair_termination_employer_must_prove|nimefukuzwa kazi, nani anatakiwa kuthibitisha kuwa kufukuzwa kulikuwa halali?
+B|eq8|b|unfair_termination_remedies_compensation|nikishinda kesi ya kufukuzwa kazi isivyo haki napata fidia ya miezi mingapi?
+M|em01|b|employment_particulars_required|mkataba wangu wa ajira lazima uwe na nini ndani?
+M|em02|f|termination_notice_period|Notisi ya kuachishwa kazi katika mwezi wa kwanza wa ajira ni siku ngapi?
+M|em03|b|severance_pay|severance inalipwa kwa mfanyakazi gani na haifai lini?
+M|em04|b|annual_leave_days|likizo ya mwaka siku 28 ni mfululizo au naweza kugawa?
+M|em05|b|maternity_leave_days|nimejifungua mapacha, likizo yangu ni siku ngapi?
+M|em06|f|paternity_leave_days|Baba ana haki ya siku ngapi za likizo mtoto anapozaliwa?
+M|em07|b|unfair_termination_compensation|fidia ya kuachishwa kazi kwa utaratibu usio sahihi ni miezi mingapi?
+M|em08|f|elra_application_scope|Je, Sheria ya Ajira na Mahusiano Kazini inawahusu watumishi wa umma?
+M|em09|b|elra_night_work|ukifanya kazi usiku unalipwa kiasi gani zaidi?
+M|em10|b|elra_sick_leave|likizo ya ugonjwa ni siku ngapi na nalipwa nusu mshahara lini?
+M|em11|f|elra_other_paid_leave|Mfanyakazi akifiwa na mzazi anapata siku ngapi za likizo yenye malipo?
+M|em12|b|elra_unpaid_leave|boss anaweza kunipa likizo bila malipo ya siku ngapi?
+M|em13|b|elra_unfair_termination_six_months|nimefanya kazi miezi mitano, nikifukuzwa naweza kudai haki?
+M|em14|f|unfair_termination_reasons_not_fair|Je, kumfukuza mfanyakazi kwa sababu ya ujauzito ni sababu ya haki?
+M|em15|b|unfair_termination_refuses_reinstate|mwajiri akikataa kunirudisha kazini baada ya amri ya mahakama, nalipwa nini?
+M|em16|f|fixed_term_contract_breach_compensation|Mwajiri akikiuka mkataba wa muda maalum, fidia ni kiasi gani?
+M|em17|b|termination_payments_due_on_exit|nikiacha kazi nalipwa vitu gani vyote mwisho?
+M|em18|b|termination_transport_to_recruitment_place|nimeajiriwa Mbeya nimeachishwa Dar, mwajiri ananisafirisha?
+M|em19|b|certificate_of_service_right|cheti cha huduma kinakuwa na taarifa gani na nani anakitoa?
+M|em20|f|retrenchment_no_agreement_route|Mashauriano ya kupunguza wafanyakazi yakikosa makubaliano, hatua inayofuata ni ipi?
+M|em21|b|cma_after_failed_mediation|usuluhishi CMA umeshindikana, nina siku ngapi kupeleka arbitration?
+M|em22|f|cma_non_attendance_consequences|Mlalamikaji asipohudhuria kikao cha CMA, kinatokea nini?
+M|em23|b|cma_representation|kwenye CMA naweza kuwakilishwa na wakili au kiongozi wa chama?
+M|em24|f|cma_ex_parte_and_revision_time_limits|Shauri likisikilizwa upande mmoja, ninaomba kuliondoa ndani ya siku ngapi?
+T|et1|b|-|fidia ya kuachishwa kazi kwa mfanyakazi wa nyumbani (house girl) ni miezi mingapi?
+TA|et1|b|unfair_termination_compensation|fidia kwa kuachishwa kazi kwa sababu isiyo halali ni miezi mingapi?
+T|et2|f|-|Je, mfanyakazi wa mkataba wa Zanzibar ana siku ngapi za likizo ya mwaka?
+TA|et2|f|annual_leave_days|Je, mfanyakazi wa Tanzania Bara ana siku ngapi za likizo ya mwaka?
+T|et3|b|-|likizo ya uzazi ya mfanyakazi wa kujitolea ni siku ngapi?
+TA|et3|b|maternity_leave_days|likizo ya uzazi ya mfanyakazi wa mkataba wa kawaida ni siku ngapi?
+T|et4|b|-|notisi ya kuachishwa kazi kwa mfanyakazi wa msimu wa mavuno ni siku ngapi?
+TA|et4|b|termination_notice_period|notisi ya kuachishwa kazi kwa mfanyakazi wa kila wiki ni siku ngapi?
+R||f|employment_particulars_required|Je, mkataba wa ajira unapaswa kutaja saa za kazi na malipo?
+R||b|employment_particulars_required|mfanyakazi mpya nampa karatasi gani ya maelezo ya kazi?
+R||x|employment_particulars_required|mkataba wa ajira nini ndani
+R||b|employment_particulars_keeping|nahifadhi mkataba wa mfanyakazi aliyeondoka kwa miaka mingapi?
+R||f|employment_particulars_keeping|Je, mfanyakazi anayefanya kazi chini ya siku sita kwa mwezi anahitaji maelezo ya maandishi?
+R||b|employment_particulars_keeping|mwajiri akishindwa kuonyesha mkataba, nani anathibitisha masharti?
+R||b|termination_notice_period|nataka kuacha kazi nampa boss notisi ya siku ngapi?
+R||r|termination_notice_period|nikiachishwa kazi napewa muda wa siku ngapi kabla?
+R||b|termination_notice_period|notisi lazima iwe ya maandishi?
+R||f|termination_notice_period|Mfanyakazi wa kila siku anapaswa kupewa notisi ya siku ngapi baada ya mwezi wa kwanza?
+R||b|severance_pay|nimefanya kazi miaka 12 nikaachishwa, severance ni siku ngapi kwa mwaka?
+R||f|severance_pay|Malipo ya kuachishwa kazi yana kikomo cha miaka mingapi?
+R||b|severance_pay|nikifukuzwa kwa utovu wa nidhamu nalipwa severance?
+R||b|severance_pay|nimekataa kazi mbadala, severance naipata?
+R||b|annual_leave_days|likizo yangu ya mwaka lazima nichukue ndani ya miezi mingapi?
+R||f|annual_leave_days|Sikukuu zinazoangukia kwenye likizo ya mwaka zinahesabiwa?
+R||x|annual_leave_days|likizo siku ngapi
+R||b|overtime_pay_rate|overtime isizidi saa ngapi kwa wiki nne?
+R||f|overtime_pay_rate|Kazi ya saa za ziada ni kwa makubaliano tu?
+R||b|overtime_pay_rate|nimefanya saa 10 za ziada, nalipwa mara 1.5?
+R||b|working_hours_limits|saa 45 kwa wiki ndiyo kikomo?
+R||f|working_hours_limits|Mwajiri anaweza kumlazimisha mfanyakazi afanye kazi zaidi ya saa 12 kwa siku?
+R||b|working_hours_limits|siku za kazi kwa wiki ni ngapi kisheria?
+R||b|maternity_leave_days|mtoto akifa ndani ya mwaka naongezewa siku ngapi za likizo?
+R||f|maternity_leave_days|Mfanyakazi anapaswa kutoa notisi ya uzazi miezi mingapi kabla ya kujifungua?
+R||b|maternity_leave_days|siku 84 za likizo ya uzazi zinalipwa?
+R||b|maternity_leave_premature_birth|mtoto wangu amezaliwa kabla ya wakati, nina likizo hadi lini?
+R||f|maternity_leave_premature_birth|Likizo ya uzazi kwa mtoto aliyezaliwa kabla ya wakati inaendelea hadi wiki ngapi za ujauzito?
+R||b|paternity_leave_days|mke wangu amejifungua, nachukua siku ngapi za likizo ya baba?
+R||f|paternity_leave_days|Likizo ya baba ina siku ngapi mtoto akizaliwa kabla ya wakati?
+R||b|paternity_leave_days|nimefiwa na mke wangu, napata siku ngapi za likizo yenye malipo?
+R||b|unfair_termination_compensation|nimeachishwa kwa sababu isiyo halali na utaratibu mbovu pia, fidia ni miezi mingapi?
+R||f|unfair_termination_compensation|Fidia ya kuachishwa kazi kwa ubaguzi au unyanyasaji ni miezi mingapi?
+R||b|unfair_termination_compensation|fidia ya miezi 6 hadi 12 inatolewa lini?
+R||b|elra_application_scope|askari wa Polisi wanalindwa na ELRA?
+R||f|elra_application_scope|Je, ELRA inamhusu wafanyakazi wa Tanzania Bara tu?
+R||b|elra_night_work|kazi ya usiku ni saa ngapi hadi saa ngapi?
+R||f|elra_night_work|Ni makundi gani ya wafanyakazi hawaruhusiwi kufanya kazi usiku?
+R||b|elra_sick_leave|nimeugua, mwajiri anaweza kukataa kunilipa bila cheti cha daktari?
+R||f|elra_sick_leave|Likizo ya ugonjwa ni angalau siku ngapi katika mzunguko wa miezi 36?
+R||b|elra_other_paid_leave|kifo cha babu au bibi kinatoa siku ngapi za likizo?
+R||b|elra_other_paid_leave|mwajiri anaweza kudai uthibitisho wa msiba?
+R||b|elra_unpaid_leave|likizo bila malipo inaweza kuongezwa zaidi ya siku 30?
+R||f|elra_unpaid_leave|Ombi la likizo bila malipo linapaswa kuwa la maandishi?
+R||b|elra_paid_leave_six_months|mfanyakazi wa msimu ana haki ya likizo yenye malipo?
+R||f|elra_paid_leave_six_months|Mfanyakazi aliyeajiriwa mara mbili kwa mwajiri mmoja ndani ya mwaka anahesabiwa vipi kwa likizo?
+R||b|elra_unfair_termination_six_months|nimefanya kazi kwa mikataba miwili ya miezi mitatu mitatu, ulinzi wa kufukuzwa unanihusu?
+R||b|unfair_termination_employer_must_prove|mwajiri asipothibitisha sababu ya kunifukuza, kufukuzwa kunahesabiwaje?
+R||f|unfair_termination_employer_must_prove|Sababu za haki za kuachisha kazi ni zipi?
+R||b|unfair_termination_six_month_rule|ulinzi wa kufukuzwa kazi unaanza baada ya miezi sita ya kazi?
+R||f|unfair_termination_six_month_rule|Mikataba mingi ya mwajiri mmoja inajumlishwa kwa kipimo cha miezi sita?
+R||b|unfair_termination_reasons_not_fair|nimefukuzwa kwa kushiriki mgomo halali, ni haki?
+R||f|unfair_termination_reasons_not_fair|Kumfukuza mfanyakazi kwa sababu ya ulemavu ni halali?
+R||b|unfair_termination_reasons_not_fair|kufukuzwa kwa kuwa mwanachama wa chama cha wafanyakazi kunaruhusiwa?
+R||b|unfair_termination_remedies_compensation|Mahakama ya Kazi inaweza kuamuru mwajiri anirudishe kazini?
+R||f|unfair_termination_remedies_compensation|Fidia ya kuachishwa kazi isivyo halali kwa sababu na utaratibu wote ni miezi mingapi?
+R||b|unfair_termination_refuses_reinstate|mwajiri akikataa kunirudisha kazini nalipwa fidia ya miezi mingapi?
+R||f|unfair_termination_refuses_reinstate|Je, fidia ya kuachishwa kazi inalipwa pamoja na malipo mengine ya mwisho?
+R||b|fixed_term_contract_breach_compensation|mkataba wa mwaka mmoja umekatishwa baada ya miezi mitatu, napata fidia gani?
+R||f|fixed_term_contract_breach_compensation|Fidia ya kukiukwa kwa mkataba wa muda maalum huhesabiwa kwa muda upi?
+R||b|termination_payments_due_on_exit|malipo ya likizo ya mwaka ambayo sijachukua nalipwa nikiacha kazi?
+R||f|termination_payments_due_on_exit|Mwajiri anapaswa kulipa nini mfanyakazi ajira inapoisha?
+R||b|termination_transport_to_recruitment_place|posho ya usafiri baada ya kuachishwa kazi nani analipa?
+R||f|termination_transport_to_recruitment_place|Ajira ikiisha mbali na mahali pa kuajiriwa, mfanyakazi anasafirishwa vipi?
+R||b|certificate_of_service_right|boss anakataa kunipa cheti cha huduma, ni haki yangu?
+R||x|certificate_of_service_right|cheti cha kazi
+R||b|retrenchment_employer_steps|kampuni inapunguza wafanyakazi 12, inashauriana na nani?
+R||f|retrenchment_employer_steps|Mwajiri anapaswa kujadili nini wakati wa kupunguza wafanyakazi?
+R||b|retrenchment_no_agreement_route|upunguzaji wa kazi ukishindikana kusuluhishwa, arbitration inachukua siku ngapi?
+R||b|retrenchment_severance_still_due|nimepunguzwa kazi nina miezi 14, nastahili severance?
+R||b|cma_what_it_is_and_does|CMA ni nini na inafanya kazi gani?
+R||f|cma_what_it_is_and_does|Tume ya Usuluhishi na Uamuzi ilianzishwa na sheria ipi?
+R||b|cma_referral_form_and_service|nikipeleka mgogoro CMA, lazima nimtumie mwajiri nakala?
+R||f|cma_referral_form_and_service|Baada ya CMA kupokea ombi, inafanya nini kuhusu kikao?
+R||b|cma_mediation_time_limit|usuluhishi wa CMA unachukua siku ngapi?
+R||f|cma_mediation_time_limit|Pande zinaweza kukubaliana kuongeza muda wa usuluhishi?
+R||b|cma_after_failed_mediation|mgogoro wa maslahi ukishindikana CMA, mgomo unaruhusiwa baada ya nini?
+R||b|cma_non_attendance_consequences|mwajiri hakuhudhuria kikao cha CMA, shauri linaandikwa vipi?
+R||f|cma_non_attendance_consequences|Shauri lililofutwa kwa kutohudhuria linaweza kurejeshwa?
+R||b|cma_representation|mfanyakazi anaweza kujiwakilisha mwenyewe CMA?
+R||b|cma_arbitration_award_and_effect|tuzo ya arbitration CMA inatolewa ndani ya siku ngapi?
+R||f|cma_arbitration_award_and_effect|Tuzo ya CMA inatekelezwa wapi?
+R||b|cma_ex_parte_and_revision_time_limits|nimepoteza kesi CMA nikiwa sipo, nina siku ngapi kuomba kurejesha?
+R||b|cma_ex_parte_and_revision_time_limits|tuzo ina kasoro, naomba mapitio Mahakama ya Kazi?

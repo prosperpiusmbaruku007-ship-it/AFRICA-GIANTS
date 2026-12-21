@@ -1,0 +1,2415 @@
+{
+"items": [
+{
+"id": "rural_slang_twoinone:2",
+"rule": "T",
+"sit": "xt1",
+"reg": "b",
+"answering_keys": [],
+"q": "NSSF ya Kenya ni asilimia ngapi ya mshahara?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:3",
+"rule": "TA",
+"sit": "xt1",
+"reg": "b",
+"answering_keys": [
+"nssf_total_rate"
+],
+"q": "NSSF ya Tanzania ni asilimia ngapi ya mshahara?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:4",
+"rule": "T",
+"sit": "xt2",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, VAT ya Uganda ni asilimia ngapi?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:5",
+"rule": "TA",
+"sit": "xt2",
+"reg": "f",
+"answering_keys": [
+"vat_standard_rate"
+],
+"q": "Je, VAT ya Tanzania Bara ni asilimia ngapi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:6",
+"rule": "T",
+"sit": "xt3",
+"reg": "b",
+"answering_keys": [],
+"q": "PAYE ya Rwanda inaanzia mshahara gani?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:7",
+"rule": "TA",
+"sit": "xt3",
+"reg": "b",
+"answering_keys": [
+"paye_band_2_rate"
+],
+"q": "PAYE ya Tanzania ngazi ya pili ni asilimia ngapi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:8",
+"rule": "T",
+"sit": "xt4",
+"reg": "b",
+"answering_keys": [],
+"q": "kampuni ya Kenya nasajili wapi na kwa ada gani?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:9",
+"rule": "TA",
+"sit": "xt4",
+"reg": "b",
+"answering_keys": [
+"company_registration_ladder"
+],
+"q": "kampuni ya Tanzania nasajili BRELA kwa ada gani ya kuanzia?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:10",
+"rule": "T",
+"sit": "xt5",
+"reg": "b",
+"answering_keys": [],
+"q": "likizo ya uzazi Kenya ni siku ngapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:11",
+"rule": "TA",
+"sit": "xt5",
+"reg": "b",
+"answering_keys": [
+"maternity_leave_days"
+],
+"q": "likizo ya uzazi Tanzania ni siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:12",
+"rule": "T",
+"sit": "xt6",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, kodi ya kampuni nchini Uganda ni asilimia ngapi?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:13",
+"rule": "TA",
+"sit": "xt6",
+"reg": "f",
+"answering_keys": [
+"corporate_tax_rate"
+],
+"q": "Je, kodi ya kampuni nchini Tanzania ni asilimia ngapi?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:14",
+"rule": "T",
+"sit": "xt7",
+"reg": "b",
+"answering_keys": [],
+"q": "kima cha chini cha mshahara Kenya ni shilingi ngapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:15",
+"rule": "TA",
+"sit": "xt7",
+"reg": "b",
+"answering_keys": [
+"GN605A_rate_range"
+],
+"q": "kima cha chini cha mshahara Tanzania kinaanzia shilingi ngapi?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:16",
+"rule": "T",
+"sit": "xt8",
+"reg": "b",
+"answering_keys": [],
+"q": "SDL ya Burundi ni asilimia ngapi?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:17",
+"rule": "TA",
+"sit": "xt8",
+"reg": "b",
+"answering_keys": [
+"sdl_rate"
+],
+"q": "SDL ya Tanzania Bara ni asilimia ngapi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:18",
+"rule": "T",
+"sit": "xt9",
+"reg": "b",
+"answering_keys": [],
+"q": "EFD inatumika Zambia kwa mauzo ya kiasi gani?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:19",
+"rule": "TA",
+"sit": "xt9",
+"reg": "b",
+"answering_keys": [
+"efd_threshold_tzs_11m"
+],
+"q": "EFD inatumika Tanzania kwa mauzo ya kiasi gani?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:20",
+"rule": "T",
+"sit": "xt10",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, WCF ya Rwanda inalipwa asilimia ngapi?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:21",
+"rule": "TA",
+"sit": "xt10",
+"reg": "f",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed"
+],
+"q": "Je, WCF ya Tanzania inalipwa asilimia ngapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:22",
+"rule": "T",
+"sit": "xs1",
+"reg": "b",
+"answering_keys": [],
+"q": "SDL ya shule ya msingi ya serikali ni asilimia ngapi?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:23",
+"rule": "TA",
+"sit": "xs1",
+"reg": "b",
+"answering_keys": [
+"sdl_rate"
+],
+"q": "SDL ya kampuni binafsi ni asilimia ngapi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:24",
+"rule": "T",
+"sit": "xs2",
+"reg": "b",
+"answering_keys": [],
+"q": "NSSF ya mfanyakazi wa serikali ni asilimia ngapi?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:25",
+"rule": "TA",
+"sit": "xs2",
+"reg": "b",
+"answering_keys": [
+"nssf_employer_rate"
+],
+"q": "NSSF ya mwajiri wa sekta binafsi ni asilimia ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:26",
+"rule": "T",
+"sit": "xs3",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, VAT ya huduma za usafiri wa anga inatozwa kiwango gani?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:27",
+"rule": "TA",
+"sit": "xs3",
+"reg": "f",
+"answering_keys": [
+"vat_exports_zero_rated"
+],
+"q": "Je, VAT ya bidhaa zinazosafirishwa nje ya nchi inatozwa kiwango gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:28",
+"rule": "T",
+"sit": "xs4",
+"reg": "b",
+"answering_keys": [],
+"q": "likizo ya mwaka ya mwalimu wa serikali ni siku ngapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:29",
+"rule": "TA",
+"sit": "xs4",
+"reg": "b",
+"answering_keys": [
+"annual_leave_days"
+],
+"q": "likizo ya mwaka ya mfanyakazi wa sekta binafsi ni siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:30",
+"rule": "T",
+"sit": "xs5",
+"reg": "b",
+"answering_keys": [],
+"q": "PAYE ya mwanamichezo wa kulipwa ni asilimia ngapi?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:31",
+"rule": "TA",
+"sit": "xs5",
+"reg": "b",
+"answering_keys": [
+"paye_band_2_rate"
+],
+"q": "PAYE ya mfanyakazi wa kawaida ngazi ya pili ni asilimia ngapi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:32",
+"rule": "T",
+"sit": "xs6",
+"reg": "b",
+"answering_keys": [],
+"q": "kodi ya mapato ya mkulima wa korosho ni asilimia ngapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:33",
+"rule": "TA",
+"sit": "xs6",
+"reg": "b",
+"answering_keys": [
+"presumptive_tax_ceiling"
+],
+"q": "kodi ya makadirio inamhusu mwenye mauzo ya kiasi gani?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:34",
+"rule": "T",
+"sit": "xs7",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, faini ya OSHA kwa mgodi mkubwa ni kiasi gani?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:35",
+"rule": "TA",
+"sit": "xs7",
+"reg": "f",
+"answering_keys": [
+"OSHA_penalties"
+],
+"q": "Je, faini ya OSHA kwa kutosajili mahali pa kazi ni kiasi gani?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:36",
+"rule": "T",
+"sit": "xs8",
+"reg": "b",
+"answering_keys": [],
+"q": "ushuru wa soko kwa mfanyabiashara wa mpakani ni kiasi gani?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:37",
+"rule": "TA",
+"sit": "xs8",
+"reg": "b",
+"answering_keys": [
+"market_dues_no_national_amount"
+],
+"q": "ushuru wa soko kwa mfanyabiashara wa soko la kawaida ni kiasi gani?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:38",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "nauza mahindi gunia kumi sokoni, nalipa VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:39",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "mayai ya kuku wangu nikiuza kuna kodi ya VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:40",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "ng'ombe nikiuza hai nalipa VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:41",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "nyanya na vitunguu napeleka sokoni, VAT inahusika?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:42",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "unga wa ngano naunga kuuza, kuna VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:43",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "ufuta na alizeti nikiuza nalipa VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:44",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_standard_rate"
+],
+"q": "dukani kwangu nikiweka VAT niweke ngapi kwa mia?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:45",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_registration_threshold_annual"
+],
+"q": "duka langu nikifika mauzo ya kiasi gani natakiwa kujisajili VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:46",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_registration_threshold_annual"
+],
+"q": "mimi mfanyabiashara mdogo, VAT inanihusu lini?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:47",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_return_submission_deadline"
+],
+"q": "mwisho wa kupeleka kodi ya VAT ni siku gani ya mwezi?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:48",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"medicines_vat_exempt"
+],
+"q": "duka langu la dawa za mifugo vijijini, dawa zina VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:49",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_education_services_exempt"
+],
+"q": "shule yetu ya chekechea ya kijijini inalipa VAT kwenye ada?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:50",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_residential_property_exempt"
+],
+"q": "nimepangisha nyumba kwa familia, nalipa VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:51",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_exports_zero_rated"
+],
+"q": "nauza kahawa Kenya kupitia mpaka, VAT ni sifuri?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:52",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"nssf_total_rate"
+],
+"q": "nikimwajiri kijana dukani, NSSF kwa jumla ni asilimia ngapi?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:53",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"nssf_employer_rate"
+],
+"q": "mimi mwajiri nachangia NSSF asilimia ngapi kutoka mfukoni?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:54",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"nssf_payment_deadline"
+],
+"q": "NSSF ya mwezi niliyokata nalipa lini?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:55",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"nssf_register_employees_without_delay"
+],
+"q": "nimemuajiri kijana wa kazi, nimsajili NSSF lini?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:56",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"nssf_coverage_scope"
+],
+"q": "mimi nafanya biashara yangu mwenyewe, naweza kuingia NSSF?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:57",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"nssf_retirement_age"
+],
+"q": "mzee wangu amefika miaka 58, atastaafu NSSF lini?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:58",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"nssf_funeral_grant"
+],
+"q": "mwanachama wa NSSF amefariki, familia inapata msaada wa mazishi?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:59",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"nssf_survivors_pension"
+],
+"q": "baba amefariki alikuwa NSSF, watoto wanapata nini?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:60",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"nssf_maternity_claim_and_instalments"
+],
+"q": "dada yangu amejifungua, fao la uzazi NSSF analidai vipi?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:61",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"nssf_deducted_but_not_remitted_benefits"
+],
+"q": "bosi alinikata NSSF lakini hajapeleka, mafao yangu yanapotea?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:62",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "nina wafanyakazi wanne tu, nalipa SDL?",
+"topic": "sdl",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:63",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "wafanyakazi wangu ni kama watano hivi, SDL inanihusu?",
+"topic": "sdl",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:64",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "nina wafanyakazi wengi, karibu kumi na wawili, SDL inaanza?",
+"topic": "sdl",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:65",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"sdl_payer"
+],
+"q": "SDL nalipa mimi mwajiri au namkata mfanyakazi?",
+"topic": "sdl",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:66",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"sdl_rate"
+],
+"q": "SDL ni mafunzo, asilimia ngapi ya mishahara?",
+"topic": "sdl",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:67",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"paye_bands_monthly_2025_26"
+],
+"q": "mshahara wa mfanyakazi wangu ukiwa laki tatu, anakatwa PAYE?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:68",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"paye_band_2_rate"
+],
+"q": "mshahara wa laki nne na nusu, PAYE ni asilimia ngapi kwa ile sehemu?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:69",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"paye_bands_monthly_2025_26"
+],
+"q": "mshahara wa shilingi laki nane PAYE inaanzia ngazi gani?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:70",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"paye_remittance_deadline"
+],
+"q": "PAYE niliyokata napeleka TRA siku gani?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:71",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"paye_base_employment_income"
+],
+"q": "posho ya chakula ninayompa mfanyakazi inakatwa PAYE?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:72",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"wcf_threshold_no_minimum"
+],
+"q": "nina mfanyakazi mmoja tu dukani, nalipa WCF?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:73",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed"
+],
+"q": "nalipa WCF asilimia ngapi ya mishahara?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:74",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"wcf_accident_reporting"
+],
+"q": "fundi wangu ameumia kazini, nampa nani taarifa na lini?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:75",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"wcf_temporary_disablement_pay"
+],
+"q": "fundi wangu ameumia, analipwa kiasi gani akiwa nyumbani?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:76",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"wcf_death_benefit_spouse"
+],
+"q": "mume wangu alikufa kazini, mimi mjane napata nini?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:77",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"wcf_funeral_grant"
+],
+"q": "mfanyakazi wangu amefia kazini, gharama za mazishi nani analipa?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:78",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"osha_registration_before_operations"
+],
+"q": "nimefungua karakana ya kuchomelea, najisajili OSHA lini?",
+"topic": "osha",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:79",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"small_headcount_still_register"
+],
+"q": "nina vijana wawili tu kwenye duka, bado najisajili OSHA?",
+"topic": "osha",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:80",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"OSHA_penalties"
+],
+"q": "nikiendesha mahali pa kazi bila usajili OSHA nalipa faini ya kiasi gani?",
+"topic": "osha",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:81",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"business_licence_authority"
+],
+"q": "leseni ya duka langu la kijijini natoa wapi?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:82",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"business_licence_fee_paid_where"
+],
+"q": "ada ya leseni ya biashara kijijini nalipa Baraza la Kijiji?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:83",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"business_licence_who_needs"
+],
+"q": "kilimo cha shamba langu kinahitaji leseni ya biashara?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:84",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"business_licence_one_per_place"
+],
+"q": "nina vibanda viwili vya biashara, leseni moja inatosha?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:85",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"council_service_levy_who_pays_threshold"
+],
+"q": "ushuru wa huduma wa halmashauri nalipa mimi mfanyabiashara mdogo?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:86",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"market_dues_no_national_amount"
+],
+"q": "ushuru wa gulio ni kiasi gani siku ya mnada?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:87",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"market_dues_exemptions"
+],
+"q": "mkulima nikiuza mazao yangu mwenyewe sokoni, natozwa ushuru wa soko?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:88",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"efd_not_every_business"
+],
+"q": "duka langu la kijijini linahitaji mashine ya EFD?",
+"topic": "efd",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:89",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"efd_receipt_per_transaction_no_minimum"
+],
+"q": "mteja amenunua sukari ya mia tano, nampa risiti ya mashine?",
+"topic": "efd",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:90",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"efd_customer_must_demand_receipt"
+],
+"q": "nikinunua dukani ni lazima nidai risiti?",
+"topic": "efd",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:91",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"tin_apply_deadline"
+],
+"q": "nimeanza kibanda cha chipsi, TIN naomba ndani ya siku ngapi?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:92",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"record_keeping_period"
+],
+"q": "karatasi za biashara yangu nazitunza miaka mingapi?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:93",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"late_return_penalty"
+],
+"q": "nimechelewa kupeleka return ya kodi, nalipa adhabu gani?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:94",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"presumptive_tax_ceiling"
+],
+"q": "biashara yangu ndogo ya mauzo ya milioni 20 kwa mwaka nahusika na kodi ya makadirio?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:95",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"presumptive_tax_bands"
+],
+"q": "mauzo yangu ya mwaka ni milioni 6, kodi ya makadirio ni shilingi ngapi?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:96",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"individual_income_tax_return"
+],
+"q": "mimi mtu binafsi nawasilisha return ya mapato lini?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:97",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "nikitaka kuacha kazi nampa bosi notisi ya siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:98",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"annual_leave_days"
+],
+"q": "likizo yangu ya mwaka ni siku ngapi kisheria?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:99",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"maternity_leave_days"
+],
+"q": "nimejifungua, likizo yangu ya uzazi ni siku ngapi na inalipwa?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:100",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"paternity_leave_days"
+],
+"q": "mke wangu amejifungua, naruhusiwa siku ngapi kukaa naye?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:101",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"overtime_pay_rate"
+],
+"q": "nimefanya kazi saa za ziada, nalipwa mara ngapi ya mshahara?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:102",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"working_hours_limits"
+],
+"q": "bosi ananilazimisha kazi saa 14 kwa siku, ni sawa kisheria?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:103",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"elra_sick_leave"
+],
+"q": "nimeugua wiki mbili, bosi anaweza kunikata mshahara?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:104",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"severance_pay"
+],
+"q": "nimefanya kazi miaka minne na nimeachishwa, napata severance?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:105",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"certificate_of_service_right"
+],
+"q": "nimeacha kazi, bosi anakataa kunipa cheti cha kazi, ni haki yangu?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:106",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"unfair_termination_employer_must_prove"
+],
+"q": "bosi amenifukuza bila kosa, nani ana wajibu wa kuthibitisha?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:107",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"cma_referral_form_and_service"
+],
+"q": "nimefukuzwa kazi, naomba haki CMA kwa hatua zipi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:108",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"employment_particulars_required"
+],
+"q": "mwajiri wangu hajanipa mkataba wa maandishi, ana wajibu huo?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:109",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"domestic_worker_minimum_wage"
+],
+"q": "dada wa kazi nampa mshahara wa chini kiasi gani?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:110",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"GN605A_key_sector_rates"
+],
+"q": "mfanyakazi wa shambani mshahara wa chini ni shilingi ngapi kwa mwezi?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:111",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"GN605A_rate_range"
+],
+"q": "mshahara wa chini kabisa kwa mwezi ni shilingi ngapi?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:112",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"gn487a_prohibited_activity_1"
+],
+"q": "mgeni anaruhusiwa kufungua duka la rejareja kijijini?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:113",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"gn487a_prohibited_activity_3"
+],
+"q": "mgeni anaweza kufungua kibanda cha kutengeneza simu?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:114",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"gn487a_prohibited_activity_13"
+],
+"q": "mgeni anaweza kununua mazao shambani kwa wakulima?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:115",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"gn487a_license_lending_is_facilitation"
+],
+"q": "nimempa mgeni leseni yangu aendeshe duka, nikikamatwa nitaadhibiwa?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:116",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"gn487a_penalty_citizen_facilitator"
+],
+"q": "raia anayemsaidia mgeni kuvunja agizo analipa faini ya shilingi ngapi?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:117",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"permit_class_b_employed"
+],
+"q": "mgeni aliyeajiriwa na kampuni anapewa kibali gani cha ukazi?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:118",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"company_registration_who_needs_what"
+],
+"q": "tunataka kusajili kampuni watu watatu, kila mmoja anahitaji NIDA?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:119",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"business_name_who_can_register"
+],
+"q": "mimi na wenzangu watano tunaweza kusajili jina la biashara?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:120",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"business_name_maintenance_fee"
+],
+"q": "jina la biashara yetu tunalipia kiasi gani kila mwaka?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:121",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"annual_return_filing_fee"
+],
+"q": "annual return ya kampuni ndogo ya kijiji ni ada gani?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:122",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"rent_wht_rate"
+],
+"q": "namlipa mwenye nyumba pango la duka, namkata asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:123",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"trademark_fees"
+],
+"q": "nataka kusajili nembo ya biashara yangu, ada ni shilingi ngapi?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:124",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_bands_monthly_2025_26"
+],
+"q": "mshahara wa laki 8, PAYE inaanzia ngazi ipi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:125",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_band_2_rate"
+],
+"q": "mshahara wa laki 4 na nusu, PAYE ya ngazi ya pili ni asilimia ngapi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:126",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_bands_monthly_2025_26"
+],
+"q": "mshahara wa milioni 1.2, PAYE ni ngazi ya 30%?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:127",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_bands_monthly_2025_26"
+],
+"q": "staff wangu analipwa 750k, yuko ngazi gani ya PAYE?",
+"topic": "paye",
+"register": "business_market",
+"amount_unread_by_production_readers": true
+},
+{
+"id": "rural_slang_twoinone:128",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_bands_monthly_2025_26"
+],
+"q": "nalipa mfanyakazi elfu 270, anakatwa PAYE?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:129",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_bands_monthly_2025_26"
+],
+"q": "mshahara wa 300k PAYE ni ngazi gani?",
+"topic": "paye",
+"register": "business_market",
+"amount_unread_by_production_readers": true
+},
+{
+"id": "rural_slang_twoinone:130",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_bands_with_examples"
+],
+"q": "PAYE ya mshahara wa laki nane kwa mwezi ni ngapi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:131",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_calculation_example"
+],
+"q": "mfanyakazi wa mshahara wa laki sita, NSSF jumla ni shilingi ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:132",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_calculation_example"
+],
+"q": "wafanyakazi 12 kila mmoja 600k, NSSF jumla ni kiasi gani?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:133",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_calculation_example"
+],
+"q": "mshahara wa laki sita, SDL ni shilingi ngapi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:134",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_calculation_example"
+],
+"q": "SDL ya mshahara wa 600k ni ngapi?",
+"topic": "sdl",
+"register": "business_market",
+"amount_unread_by_production_readers": true
+},
+{
+"id": "rural_slang_twoinone:135",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "staff 10, SDL inanihusu?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:136",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "nina staff 9, SDL inanihusu?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:137",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "nina wafanyakazi kumi na mmoja, naanza kulipa SDL?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:138",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_formula_correct"
+],
+"q": "invoice ya 5m ya bidhaa, VAT ya zuio ni ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:139",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_formula_correct"
+],
+"q": "invoice ya 3m ya huduma, zuio la VAT ni kiasi gani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:140",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_registration_threshold_annual"
+],
+"q": "nimeuza 200m mwaka huu, nasajili VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:141",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_registration_threshold_six_months"
+],
+"q": "nimeuza 100m ndani ya miezi 6, nasajili VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:142",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_late_registration_penalty"
+],
+"q": "alama 50 hadi 100 za faini ya VAT ni TZS ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:143",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_deferment_minimum_value"
+],
+"q": "VAT ya 10m kwa kila mashine inastahili ahirisho?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:144",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_refund_deadline"
+],
+"q": "refund ya VAT naomba ndani ya miaka 3?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:145",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"presumptive_tax_bands"
+],
+"q": "mauzo ya 5m kwa mwaka, kodi ya makadirio ni kiasi gani?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:146",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"presumptive_tax_ceiling"
+],
+"q": "mauzo ya 200m kwa mwaka bado nahusika na makadirio?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:147",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"presumptive_tax_bands"
+],
+"q": "mauzo ya milioni mbili na nusu, kodi ya makadirio ni sifuri?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:148",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_threshold_tzs_11m"
+],
+"q": "nimeuza elfu 900 kwa mwezi, EFD ni lazima?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:149",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_threshold_tzs_11m"
+],
+"q": "mauzo ya mwaka ya 11m yanalazimisha EFD?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:150",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"minimum_turnover_tax"
+],
+"q": "kampuni yangu ina hasara miaka 3, AMT ni asilimia ngapi ya mauzo?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:151",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_penalty_trading_without"
+],
+"q": "nauza bila leseni, faini ni 50k hadi 300k?",
+"topic": "business_licence_levies",
+"register": "business_market",
+"amount_unread_by_production_readers": true
+},
+{
+"id": "rural_slang_twoinone:152",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"council_service_levy_who_pays_threshold"
+],
+"q": "mauzo yangu 4m kwa mwaka, nalipa ushuru wa huduma?",
+"topic": "business_licence_levies",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:153",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_temporary_disablement_pay"
+],
+"q": "mfanyakazi wa mshahara wa laki tano ameumia, analipwa asilimia ngapi?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:154",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed"
+],
+"q": "payroll yangu ni milioni 10 kwa mwezi, WCF ni asilimia ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:155",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_penalty"
+],
+"q": "nimechelewa kulipa NSSF ya 2m, adhabu ni asilimia ngapi kwa mwezi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:156",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_penalty_rate"
+],
+"q": "nimechelewa kulipa PAYE, faini ni 100k au 300k?",
+"topic": "paye",
+"register": "business_market",
+"amount_unread_by_production_readers": true
+},
+{
+"id": "rural_slang_twoinone:157",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_currency_point_value"
+],
+"q": "alama moja ya faini ya kodi ni elfu 20?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:158",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_name_maintenance_fee"
+],
+"q": "ada ya kutunza jina la kampuni ni 50k?",
+"topic": "company_registration",
+"register": "business_market",
+"amount_unread_by_production_readers": true
+},
+{
+"id": "rural_slang_twoinone:159",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"company_name_change_fee"
+],
+"q": "kubadilisha jina la kampuni ni 22k?",
+"topic": "company_registration",
+"register": "business_market",
+"amount_unread_by_production_readers": true
+},
+{
+"id": "rural_slang_twoinone:160",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"annual_return_filing_fee"
+],
+"q": "annual return ni 22,000 kila mwaka?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:161",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"brela_foreign_late_filing_penalty"
+],
+"q": "kampuni ya kigeni faini ya kuchelewa ni 70,000 kwa mwezi?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:162",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"trademark_fees"
+],
+"q": "kusajili alama ya biashara ni 60k?",
+"topic": "trademarks_ip",
+"register": "business_market",
+"amount_unread_by_production_readers": true
+},
+{
+"id": "rural_slang_twoinone:163",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"application_fee_patent"
+],
+"q": "ombi la hataza ni 12k?",
+"topic": "trademarks_ip",
+"register": "business_market",
+"amount_unread_by_production_readers": true
+},
+{
+"id": "rural_slang_twoinone:164",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"certified_copy_agreement_law_constitution_fee"
+],
+"q": "nakala ya katiba ya kampuni ya nje ni milioni 2?",
+"topic": "company_registration",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:165",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_penalty_noncitizen"
+],
+"q": "faini ya mgeni ni angalau milioni 10?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:166",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_penalty_citizen_facilitator"
+],
+"q": "faini ya raia msaidizi ni milioni 5?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:167",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"domestic_worker_minimum_wage"
+],
+"q": "dada wa kazi wa mwanadiplomasia mshahara wa chini ni ngapi?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:168",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"GN605A_rate_range"
+],
+"q": "mshahara wa chini ni 80k hadi 765,900?",
+"topic": "minimum_wage",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:169",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"rent_wht_rate"
+],
+"q": "pango la 1.5m kwa mwezi, zuio ni asilimia gani?",
+"topic": "withholding_tax",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:170",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"dividend_withholding_rate"
+],
+"q": "gawio la milioni 20 linazuiwa asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:171",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"royalties_wht_rate"
+],
+"q": "mirabaha ya 5m inakatwa asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:172",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"professional_service_fee_wht"
+],
+"q": "ada ya wakili ya 2m, nakata zuio asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:173",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wht_director_fees"
+],
+"q": "ada ya mkurugenzi ya 3m inakatwa zuio kiasi gani?",
+"topic": "withholding_tax",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:174",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"corporate_tax_rate"
+],
+"q": "kampuni yangu ya mauzo ya 500m, kodi ya kampuni ni asilimia ngapi?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:175",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"depreciation_road_vehicle_cap"
+],
+"q": "nimenunua gari la 45m, kushuka thamani kunazingatia kiasi gani?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:176",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"deduction_charitable_gifts_limit"
+],
+"q": "mapato 50m, mchango wa hisani unakatwa hadi kiasi gani?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:177",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"sdl_payment_deadline",
+"paye_remittance_deadline"
+],
+"q": "SDL na PAYE zinalipwa siku gani ya mwezi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:178",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"nssf_payment_deadline",
+"wcf_new_employer_registration"
+],
+"q": "NSSF inalipwa lini na WCF najisajili ndani ya siku ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:179",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"sdl_rate",
+"sdl_threshold"
+],
+"q": "SDL ni asilimia ngapi na inaanza kwa wafanyakazi wangapi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:180",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"vat_standard_rate",
+"vat_registration_threshold_annual"
+],
+"q": "VAT ni asilimia ngapi na nasajili nikiuza kiasi gani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:181",
+"rule": "R",
+"sit": "2in1",
+"reg": "f",
+"answering_keys": [
+"annual_leave_days",
+"maternity_leave_days"
+],
+"q": "Likizo ya mwaka ni siku ngapi na ya uzazi ni siku ngapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:182",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"termination_notice_period",
+"severance_pay"
+],
+"q": "notisi ya kuachishwa ni siku ngapi na severance inalipwa lini?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:183",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed",
+"nssf_total_rate"
+],
+"q": "WCF ni asilimia ngapi na NSSF jumla ni asilimia ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:184",
+"rule": "R",
+"sit": "2in1",
+"reg": "f",
+"answering_keys": [
+"paye_remittance_deadline",
+"paye_penalty_rate"
+],
+"q": "PAYE inalipwa lini, na nikichelewa adhabu ni nini?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:185",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"tin_apply_deadline",
+"tra_pay_taxes_channel"
+],
+"q": "TIN naomba ndani ya siku ngapi na kodi nalipia wapi?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:186",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"osha_registration_before_operations",
+"OSHA_penalties"
+],
+"q": "OSHA nasajili lini na nisiposajili faini ni nini?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:187",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"company_name_maintenance_fee",
+"annual_return_filing_fee"
+],
+"q": "ada ya jina la kampuni na ya annual return ni shilingi ngapi kila moja?",
+"topic": "company_registration",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:188",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"gn487a_effective_date",
+"gn487a_total_prohibited_activities"
+],
+"q": "GN 487A ilianza lini na inazuia shughuli ngapi?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:189",
+"rule": "R",
+"sit": "2in1",
+"reg": "f",
+"answering_keys": [
+"vat_return_submission_deadline",
+"vat_late_payment_consequence"
+],
+"q": "Ritani ya VAT ni tarehe ngapi na kuchelewa kuna adhabu gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:190",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"efd_not_every_business",
+"efd_tra_closure_authority"
+],
+"q": "EFD nani anaitumia na nikikosa kutoa risiti nalipa nini?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:191",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"elra_sick_leave",
+"elra_unpaid_leave"
+],
+"q": "likizo ya ugonjwa ni siku ngapi na ya bila malipo ni siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:192",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"business_licence_authority",
+"business_licence_late_penalty"
+],
+"q": "leseni natoa wapi na nikichelewa kuhuisha kuna nini?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:193",
+"rule": "R",
+"sit": "2in1",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_employer_must_prove",
+"unfair_termination_remedies_compensation"
+],
+"q": "Nani anathibitisha sababu ya kufukuzwa na fidia ni ya miezi mingapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rural_slang_twoinone:194",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"rent_wht_rate",
+"wht_deadline"
+],
+"q": "zuio la pango ni asilimia ngapi na napeleka TRA lini?",
+"topic": "withholding_tax",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:195",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"trademark_fees",
+"trademark_registration_steps"
+],
+"q": "alama ya biashara ada ni shilingi ngapi na nasajili kwa hatua zipi?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:196",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"presumptive_tax_ceiling",
+"presumptive_tax_bands"
+],
+"q": "kodi ya makadirio inamhusu mwenye mauzo ya kiasi gani na kodi yake ni kiasi gani?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:197",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"nssf_retirement_age",
+"minimum_monthly_contributions_for_retirement_pension"
+],
+"q": "NSSF nastaafu miaka mingapi na nahitaji michango mingapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:198",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"wcf_accident_reporting",
+"wcf_temporary_disablement_pay"
+],
+"q": "ajali kazini taarifa ni siku ngapi na fidia ya muda ni asilimia ngapi?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:199",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"vat_exempt_education_materials",
+"vat_education_services_exempt"
+],
+"q": "vitabu vya shule na ada za shule vina VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:200",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"council_service_levy_rate_current",
+"market_dues_no_national_amount"
+],
+"q": "ushuru wa huduma ni asilimia ngapi na wa soko ni kiasi gani?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "rural_slang_twoinone:201",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"paye_bands_monthly_2025_26",
+"paye_remittance_deadline"
+],
+"q": "PAYE ngazi zake ni zipi na nalipa lini?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "rural_slang_twoinone:202",
+"rule": "R",
+"sit": "2in1",
+"reg": "b",
+"answering_keys": [
+"sdl_exemption_categories",
+"sdl_threshold"
+],
+"q": "nani hatozwi SDL na SDL inaanza kwa wafanyakazi wangapi?",
+"topic": "sdl",
+"register": "business_market"
+}
+]
+}

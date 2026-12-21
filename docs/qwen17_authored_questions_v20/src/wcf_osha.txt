@@ -1,0 +1,124 @@
+# W6 v20 authored wordings, topics wcf and osha (plus the WCF-OSHA occupational-disease boundary, both orders; rule BD). Format as vat.txt.
+A|wq1|b|wcf_new_employer_registration|nimeajiri mfanyakazi wa kwanza, najisajili WCF ndani ya siku ngapi?
+B|wq1|b|wcf_annual_return_of_earnings|ritani ya mapato ya wafanyakazi WCF inawasilishwa tarehe ngapi kila mwaka?
+A|wq2|b|wcf_rate_0_5_percent_confirmed|WCF mwajiri analipa asilimia ngapi ya mishahara?
+B|wq2|b|wcf_late_contribution_interest|nikichelewa kulipa michango ya WCF natozwa riba ya kiasi gani?
+A|wq3|f|wcf_temporary_disablement_pay|Mfanyakazi aliyeumia kazini na akashindwa kufanya kazi kwa muda hulipwa asilimia ngapi ya mshahara?
+B|wq3|f|wcf_temporary_disablement_duration|Malipo ya ulemavu wa muda yanalipwa kwa muda wa juu wa miezi mingapi?
+A|wq4|f|wcf_permanent_disablement_pension|Pensheni ya ulemavu wa kudumu wa asilimia 100 ni kiasi gani cha mshahara?
+B|wq4|f|wcf_constant_attendant_care_grant|Je, kuna posho ya mfanyakazi anayehitaji msaidizi wa kudumu kutokana na ulemavu wa kazini?
+A|wq5|b|wcf_death_benefit_spouse|mfanyakazi amefia kazini, mke wake anapata nini kutoka WCF?
+B|wq5|b|wcf_death_benefit_children|na watoto wa mfanyakazi aliyefia kazini wanalipwa kiasi gani kwa mwezi?
+A|wq6|b|wcf_medical_aid_two_years|WCF inalipia matibabu ya jeraha la kazini kwa muda gani?
+B|wq6|b|wcf_serious_misconduct_exception|mfanyakazi akijiumiza makusudi, WCF inalipa fidia?
+A|wq7|b|wcf_accident_reporting|ajali imetokea kazini, nampa taarifa WCF ndani ya siku ngapi?
+B|wq7|b|wcf_report_accident_channel|taarifa ya ajali WCF natoa kwa fomu gani na kwa njia ipi?
+A|wq8|f|wcf_contribution_base|Michango ya WCF inahesabiwa kwa msingi gani wa mapato?
+B|wq8|f|wcf_assessment_non_payment_offence|Mwajiri asiyelipa tathmini ya WCF ndani ya siku 30 za kazi anakabiliwa na nini?
+A|oq1|b|OSHA_annual_inspection|OSHA wanakagua mahali pa kazi mara ngapi kwa mwaka?
+B|oq1|b|osha_licence_renewal_frequency|leseni ya OSHA nahuisha baada ya muda gani?
+A|oq2|f|OSHA_penalties|Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA ni ipi?
+B0|oq2|f|-|Ada ya kusajili mahali pa kazi OSHA ni shilingi ngapi?
+A|oq3|b|osha_vs_wcf_roles|OSHA na WCF zinatofautianaje?
+B0|oq3|b|-|OSHA wanakagua kwa kutoa notisi ya siku ngapi kabla?
+M|wm01|b|wcf_disease_reporting_deadline|mfanyakazi amegundulika na ugonjwa wa kazini, mwajiri anamjulisha WCF ndani ya siku ngapi?
+M|wm02|b|wcf_accident_reporting_deadline|mfanyakazi ameumia leo, nina siku ngapi kupeleka taarifa?
+M|wm03|f|wcf_threshold_no_minimum|Je, mwajiri wa mfanyakazi mmoja tu anatakiwa kusajiliwa WCF?
+M|wm04|b|wcf_paid_to_fund_not_tra|WCF nalipa TRA au WCF moja kwa moja?
+M|wm05|b|wcf_pay_contributions_channel|control number ya WCF naipataje na nalipia wapi?
+M|wm06|f|wcf_register_where|Mwajiri anajisajili WCF kwa fomu zipi na wapi?
+M|wm07|b|wcf_particulars_after_february|nimeanza biashara mwezi Machi, nawasilisha WCR-2 ndani ya siku ngapi?
+M|wm08|f|wcf_employer_pays_first_month|Fidia ya ulemavu wa muda ya mwezi wa kwanza inalipwa na nani?
+M|wm09|b|wcf_death_benefit_other_dependants|mfanyakazi amefia kazini hakuacha mke wala mtoto, mzazi wake analipwa?
+M|wm10|f|wcf_who_is_a_dependant|Nani anahesabiwa kuwa mtegemezi wa mfanyakazi aliyekufa kazini?
+M|wm11|b|wcf_funeral_grant|WCF inalipa gharama za mazishi ya mfanyakazi aliyefia kazini?
+M|wm12|f|wcf_earnings_basis|Mshahara wa kukokotoa fidia ya WCF unajumuisha thamani ya chakula na makazi?
+M|wm13|f|workers_compensation_rules_citation|Kanuni za Fidia kwa Wafanyakazi ni tangazo gani la serikali?
+M|wm14|f|workers_compensation_amendment_rules_citation|Marekebisho ya Kanuni za Fidia kwa Wafanyakazi yalichapishwa mwaka gani?
+M|wm15|b|OSHA_safety_officer_threshold|nina wafanyakazi 25, lazima niajiri afisa wa usalama?
+M|wm16|b|small_headcount_still_register|nina wafanyakazi wawili tu dukani, bado najisajili OSHA na WCF?
+M|wm17|b|osha_registration_before_operations|nimefungua karakana jana, naweza kusajili OSHA mwezi ujao?
+M|wm18|f|risk_assessment_frequency|Tathmini ya hatari kazini inahitajika kwa mahali pa kazi pa aina gani?
+M|wm19|b|electrical_test_fee_reduction|ada ya ukaguzi wa umeme kituo cha mafuta kijijini ni shilingi ngapi sasa?
+M|wm20|b|osha_registration_threshold_b004|OSHA inasajili maeneo yenye wafanyakazi wengi tu?
+BD|wd01|b|wcf_disease_reporting_deadline|mfanyakazi wangu ana ugonjwa wa kazini, nitoe taarifa WCF lini na pia usalama kazini ufanyeje?
+BD|wd02|f|osha_vs_wcf_roles|Katika ugonjwa wa kazini, WCF inalipa fidia na OSHA inafanya nini?
+BD|wd03|b|wcf_medical_aid_two_years|ugonjwa wa kazini umempata mfanyakazi, matibabu yanalipwa na nani na OSHA wanahusika wapi?
+BD|wd04|b|osha_vs_wcf_roles|OSHA wanahusika vipi na ugonjwa wa kazini na fidia nani analipa?
+BD|wd05|f|wcf_disease_reporting_deadline|Ugonjwa wa kazini unatolewa taarifa kwa nani, na mahali pa kazi pasajiliwe wapi pia?
+BD|wd06|b|osha_vs_wcf_roles|nikagua mahali pa kazi OSHA au nilipe WCF kwa ugonjwa wa kazini?
+BD|wd07|b|wcf_temporary_disablement_pay|mfanyakazi ana ugonjwa wa kazini, analipwa asilimia ngapi na OSHA wanamlipa?
+BD|wd08|f|OSHA_penalties|Mwajiri asiyesajili mahali pa kazi OSHA na mfanyakazi akapata ugonjwa wa kazini, WCF inalipa bado?
+BD|wd09|b|wcf_disease_reporting_deadline|OSHA au WCF napeleka taarifa ya ugonjwa wa kazini na ndani ya siku ngapi?
+BD|wd10|b|wcf_paid_to_fund_not_tra|mfanyakazi ana ugonjwa wa kazini, michango ya WCF nililipa wapi na OSHA wananihitaji nini?
+BD|wd11|f|osha_licence_renewal_frequency|Leseni ya OSHA ikiisha na mfanyakazi akapata ugonjwa wa kazini, nini kinafuata kwa WCF?
+BD|wd12|b|wcf_permanent_disablement_pension|ugonjwa wa kazini umemfanya mfanyakazi mlemavu wa kudumu, pensheni ni kiasi gani na OSHA wanahusika?
+T|wt1|b|-|WCF inalipa fidia kwa mfanyakazi wa nyumbani aliyeumia?
+TA|wt1|b|wcf_threshold_no_minimum|WCF inawahusu waajiri wa viwanda tu au wote?
+T|wt2|f|-|Je, mfanyakazi wa Zanzibar anaumia kazini, WCF ya Tanzania Bara inalipa?
+TA|wt2|f|wcf_accident_reporting|Mfanyakazi wa Tanzania Bara anaumia kazini, taarifa inatolewa WCF ndani ya siku ngapi?
+T|wt3|b|-|OSHA inafanya ukaguzi wa mashamba ya wakulima wadogo?
+TA|wt3|b|OSHA_annual_inspection|OSHA inakagua maeneo ya kazi mara moja kwa mwaka?
+T|wt4|b|-|WCF ya wafanyakazi wa mgodi ni asilimia ngapi?
+TA|wt4|b|wcf_rate_0_5_percent_confirmed|WCF ya wafanyakazi wa duka ni asilimia ngapi?
+R||b|wcf_new_employer_registration|WCR-1 ni fomu ya nini?
+R||f|wcf_new_employer_registration|Mwajiri mpya anawasilisha taarifa zake kwa nani WCF?
+R||b|wcf_disease_reporting_deadline|mfanyakazi anatoa taarifa ya ugonjwa kwa mwajiri ndani ya siku ngapi za kazi?
+R||f|wcf_disease_reporting_deadline|Ugonjwa wa kazini ukigunduliwa, mwajiri ana siku ngapi kuijulisha WCF baada ya kupokea taarifa?
+R||b|wcf_accident_reporting|nimeumia kazini, namjulisha boss ndani ya siku ngapi?
+R||f|wcf_accident_reporting|Siku saba za taarifa ya ajali zinahesabiwa tangu tarehe ya ajali au tangu mwajiri apate taarifa?
+R||b|wcf_accident_reporting_deadline|ajali kazini taarifa WCF ndani ya siku 7?
+R||x|wcf_accident_reporting_deadline|taarifa ya ajali kazini
+R||b|wcf_threshold_no_minimum|WCF inahusu waajiri wenye wafanyakazi wangapi angalau?
+R||f|wcf_threshold_no_minimum|Mchango wa WCF unahesabiwa kwa mshahara wa msingi na posho zipi?
+R||b|wcf_rate_0_5_percent_confirmed|WCF ni kiasi kinachobaki kila mwezi au inategemea mishahara?
+R||f|wcf_rate_0_5_percent_confirmed|Kiwango cha WCF ni asilimia 0.5 ya nini?
+R||b|wcf_paid_to_fund_not_tra|WCF na SDL zinakusanywa na taasisi moja?
+R||b|workers_compensation_rules_citation|Workers Compensation Regulations 2016 ni GN namba ngapi?
+R||f|workers_compensation_amendment_rules_citation|Kanuni za Fidia kwa Wafanyakazi (Marekebisho) 2021 zilitangazwa kwa tangazo namba ngapi?
+R||b|wcf_contribution_base|posho ya usafiri inayolipwa kila mwezi inaingia kwenye msingi wa WCF?
+R||f|wcf_contribution_base|Mwajiri anaruhusiwa kumkata mfanyakazi mchango wa WCF?
+R||b|wcf_pay_contributions_channel|WCF nalipa kwa benki au kwa mtandao tu?
+R||f|wcf_pay_contributions_channel|Control number ya malipo ya WCF inapatikana wapi?
+R||b|wcf_register_where|naweza kujisajili WCF kwa mtandao bila kwenda ofisini?
+R||f|wcf_register_where|WCR-2 inajazwa na nani na lini?
+R||b|wcf_particulars_after_february|biashara mpya baada ya Februari inawasilisha taarifa WCF kwa fomu gani?
+R||b|wcf_annual_return_of_earnings|WCR-3 ni nini na inaisha lini?
+R||f|wcf_annual_return_of_earnings|Ritani ya mapato ya wafanyakazi ya WCF ifikapo tarehe ngapi?
+R||b|wcf_report_accident_channel|mfanyakazi anaweza kumjulisha mwajiri kwa mdomo kuhusu ajali?
+R||f|wcf_report_accident_channel|Taarifa ya kifo kilichotokana na kazi inatolewa kwa fomu ipi?
+R||b|wcf_late_contribution_interest|riba ya kuchelewa WCF ni hadi asilimia ngapi?
+R||b|wcf_assessment_non_payment_offence|nikishindwa kulipa tathmini ya WCF nakuwa nimetenda kosa?
+R||b|wcf_temporary_disablement_pay|ulemavu wa muda WCF analipwa asilimia 70 ya mshahara?
+R||f|wcf_temporary_disablement_pay|Kiwango cha chini na cha juu cha fidia ya ulemavu wa muda kwa mwezi ni kipi?
+R||b|wcf_temporary_disablement_duration|nimeumia na nimekaa nje siku tatu, nalipwa WCF?
+R||f|wcf_temporary_disablement_duration|Ulemavu wa muda ukizidi miezi 24 unachukuliwaje?
+R||b|wcf_employer_pays_first_month|mwezi wa kwanza wa ulemavu wa muda nani analipa, boss au WCF?
+R||f|wcf_employer_pays_first_month|Mwajiri asiyelipa fidia ya mwezi wa kwanza anatenda kosa?
+R||b|wcf_permanent_disablement_pension|ulemavu wa kudumu wa asilimia 100 napata pensheni ya kiasi gani kwa mwezi?
+R||f|wcf_permanent_disablement_pension|Kiwango cha juu cha pensheni ya ulemavu wa kudumu kwa mwezi ni shilingi ngapi?
+R||b|wcf_constant_attendant_care_grant|mtu anayehitaji msaidizi wa kila wakati baada ya ajali anapewa posho?
+R||b|wcf_death_benefit_spouse|mjane analipwa mkupuo au pensheni kutoka WCF?
+R||f|wcf_death_benefit_children|Mtoto chini ya miaka 18 wa mfanyakazi aliyefia kazini hulipwa asilimia ngapi ya pensheni?
+R||b|wcf_death_benefit_other_dependants|babu na bibi waliomtegemea marehemu wanalipwa WCF?
+R||b|wcf_who_is_a_dependant|aliyeishi na marehemu kama mke bila ndoa anahesabiwa mtegemezi?
+R||b|wcf_funeral_grant|gharama za mazishi WCF inalipa kiasi gani cha juu?
+R||b|wcf_medical_aid_two_years|matibabu ya ugonjwa wa kazini WCF inalipa hadi miaka mingapi?
+R||f|wcf_medical_aid_two_years|Baada ya miaka miwili ya matibabu, mfanyakazi anahesabiwaje?
+R||b|wcf_serious_misconduct_exception|ajali iliyosababishwa na utovu mkubwa wa nidhamu inalipwa fidia?
+R||f|wcf_serious_misconduct_exception|Ni lini fidia hutolewa licha ya utovu mkubwa wa nidhamu wa mfanyakazi?
+R||b|wcf_earnings_basis|saa za ziada za hapa na pale zinaingia kwenye mshahara wa kukokotoa fidia?
+R||b|OSHA_penalties|faini ya kutosajili OSHA ni kati ya shilingi ngapi na ngapi?
+R||f|OSHA_penalties|Kosa linaloendelea la kutosajili OSHA lina faini ya kila siku ya kiasi gani?
+R||b|osha_licence_renewal_frequency|nikiendesha bila cheti cha utii cha OSHA nakuwa na kosa?
+R||b|OSHA_annual_inspection|ukaguzi wa OSHA ni wa lazima kila mwaka?
+R||b|OSHA_safety_officer_threshold|nina wafanyakazi 30, nateua mwakilishi wa usalama kutoka kwa wafanyakazi?
+R||f|OSHA_safety_officer_threshold|Mwajiri analazimika kuajiri afisa maalum wa usalama?
+R||b|risk_assessment_frequency|tathmini ya hatari lazima kwa duka la nguo?
+R||b|osha_registration_before_operations|usajili wa OSHA unafanyika kabla au baada ya kuanza biashara?
+R||b|electrical_test_fee_reduction|majaribio manne ya umeme OSHA ni yapi?
+R||f|electrical_test_fee_reduction|Ada ya ukaguzi wa umeme ilipunguzwa mwaka 2025 kutoka kiasi gani?
+R||b|osha_vs_wcf_roles|OSHA inalipa fidia ya ajali?
+R||b|osha_vs_wcf_roles|nani anakagua usalama na nani analipa fidia, OSHA au WCF?
+R||b|small_headcount_still_register|nina mfanyakazi mmoja tu, WCF inaanza lini kunihusu?
+R||f|osha_registration_threshold_b004|Je, usajili wa OSHA una kikomo cha idadi ya wafanyakazi?

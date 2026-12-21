@@ -1,0 +1,1580 @@
+{
+"items": [
+{
+"id": "employment_terms:2",
+"rule": "A",
+"sit": "eq1",
+"reg": "f",
+"answering_keys": [
+"employment_particulars_required"
+],
+"q": "Mwajiri anapaswa kumpa mfanyakazi maelezo gani ya maandishi anapoanza kazi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:3",
+"rule": "B",
+"sit": "eq1",
+"reg": "f",
+"answering_keys": [
+"employment_particulars_keeping"
+],
+"q": "Mwajiri anapaswa kuhifadhi maelezo ya ajira kwa muda gani baada ya mfanyakazi kuondoka?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:4",
+"rule": "A",
+"sit": "eq2",
+"reg": "b",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "notisi ya kuacha kazi ni siku ngapi kwa mfanyakazi wa mshahara wa mwezi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:5",
+"rule": "B",
+"sit": "eq2",
+"reg": "b",
+"answering_keys": [
+"severance_pay"
+],
+"q": "nikiachishwa baada ya miaka mitano napata severance ya siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:6",
+"rule": "A",
+"sit": "eq3",
+"reg": "r",
+"answering_keys": [
+"annual_leave_days"
+],
+"q": "Likizo ya mwaka ni siku ngapi kwa mfanyakazi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:7",
+"rule": "B",
+"sit": "eq3",
+"reg": "r",
+"answering_keys": [
+"elra_paid_leave_six_months"
+],
+"q": "Nimefanya kazi miezi minne tu, nina haki ya likizo yenye malipo?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:8",
+"rule": "A",
+"sit": "eq4",
+"reg": "b",
+"answering_keys": [
+"maternity_leave_days"
+],
+"q": "likizo ya uzazi ni siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:9",
+"rule": "B",
+"sit": "eq4",
+"reg": "b",
+"answering_keys": [
+"maternity_leave_premature_birth"
+],
+"q": "nimejifungua mapema kabla ya wakati, likizo yangu ya uzazi inahesabiwaje?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:10",
+"rule": "A",
+"sit": "eq5",
+"reg": "b",
+"answering_keys": [
+"overtime_pay_rate"
+],
+"q": "overtime inalipwa mara ngapi ya mshahara wa kawaida?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:11",
+"rule": "B",
+"sit": "eq5",
+"reg": "b",
+"answering_keys": [
+"working_hours_limits"
+],
+"q": "saa za kazi kwa siku ni ngapi kisheria?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:12",
+"rule": "A",
+"sit": "eq6",
+"reg": "f",
+"answering_keys": [
+"retrenchment_employer_steps"
+],
+"q": "Mwajiri anayepunguza wafanyakazi anapaswa kufuata hatua zipi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:13",
+"rule": "B",
+"sit": "eq6",
+"reg": "f",
+"answering_keys": [
+"retrenchment_severance_still_due"
+],
+"q": "Nikipunguzwa kazi kwa sababu ya mahitaji ya mwajiri, bado nalipwa severance?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:14",
+"rule": "A",
+"sit": "eq7",
+"reg": "f",
+"answering_keys": [
+"cma_referral_form_and_service"
+],
+"q": "Mgogoro wa kazi unapelekwaje CMA na fomu gani inatumika?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:15",
+"rule": "B",
+"sit": "eq7",
+"reg": "f",
+"answering_keys": [
+"cma_mediation_time_limit"
+],
+"q": "Msuluhishi wa CMA anapaswa kumaliza usuluhishi ndani ya muda gani?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:16",
+"rule": "A",
+"sit": "eq8",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_employer_must_prove"
+],
+"q": "nimefukuzwa kazi, nani anatakiwa kuthibitisha kuwa kufukuzwa kulikuwa halali?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:17",
+"rule": "B",
+"sit": "eq8",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_remedies_compensation"
+],
+"q": "nikishinda kesi ya kufukuzwa kazi isivyo haki napata fidia ya miezi mingapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:18",
+"rule": "M",
+"sit": "em01",
+"reg": "b",
+"answering_keys": [
+"employment_particulars_required"
+],
+"q": "mkataba wangu wa ajira lazima uwe na nini ndani?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:19",
+"rule": "M",
+"sit": "em02",
+"reg": "f",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "Notisi ya kuachishwa kazi katika mwezi wa kwanza wa ajira ni siku ngapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:20",
+"rule": "M",
+"sit": "em03",
+"reg": "b",
+"answering_keys": [
+"severance_pay"
+],
+"q": "severance inalipwa kwa mfanyakazi gani na haifai lini?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:21",
+"rule": "M",
+"sit": "em04",
+"reg": "b",
+"answering_keys": [
+"annual_leave_days"
+],
+"q": "likizo ya mwaka siku 28 ni mfululizo au naweza kugawa?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:22",
+"rule": "M",
+"sit": "em05",
+"reg": "b",
+"answering_keys": [
+"maternity_leave_days"
+],
+"q": "nimejifungua mapacha, likizo yangu ni siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:23",
+"rule": "M",
+"sit": "em06",
+"reg": "f",
+"answering_keys": [
+"paternity_leave_days"
+],
+"q": "Baba ana haki ya siku ngapi za likizo mtoto anapozaliwa?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:24",
+"rule": "M",
+"sit": "em07",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "fidia ya kuachishwa kazi kwa utaratibu usio sahihi ni miezi mingapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:25",
+"rule": "M",
+"sit": "em08",
+"reg": "f",
+"answering_keys": [
+"elra_application_scope"
+],
+"q": "Je, Sheria ya Ajira na Mahusiano Kazini inawahusu watumishi wa umma?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:26",
+"rule": "M",
+"sit": "em09",
+"reg": "b",
+"answering_keys": [
+"elra_night_work"
+],
+"q": "ukifanya kazi usiku unalipwa kiasi gani zaidi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:27",
+"rule": "M",
+"sit": "em10",
+"reg": "b",
+"answering_keys": [
+"elra_sick_leave"
+],
+"q": "likizo ya ugonjwa ni siku ngapi na nalipwa nusu mshahara lini?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:28",
+"rule": "M",
+"sit": "em11",
+"reg": "f",
+"answering_keys": [
+"elra_other_paid_leave"
+],
+"q": "Mfanyakazi akifiwa na mzazi anapata siku ngapi za likizo yenye malipo?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:29",
+"rule": "M",
+"sit": "em12",
+"reg": "b",
+"answering_keys": [
+"elra_unpaid_leave"
+],
+"q": "boss anaweza kunipa likizo bila malipo ya siku ngapi?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:30",
+"rule": "M",
+"sit": "em13",
+"reg": "b",
+"answering_keys": [
+"elra_unfair_termination_six_months"
+],
+"q": "nimefanya kazi miezi mitano, nikifukuzwa naweza kudai haki?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:31",
+"rule": "M",
+"sit": "em14",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_reasons_not_fair"
+],
+"q": "Je, kumfukuza mfanyakazi kwa sababu ya ujauzito ni sababu ya haki?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:32",
+"rule": "M",
+"sit": "em15",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_refuses_reinstate"
+],
+"q": "mwajiri akikataa kunirudisha kazini baada ya amri ya mahakama, nalipwa nini?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:33",
+"rule": "M",
+"sit": "em16",
+"reg": "f",
+"answering_keys": [
+"fixed_term_contract_breach_compensation"
+],
+"q": "Mwajiri akikiuka mkataba wa muda maalum, fidia ni kiasi gani?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:34",
+"rule": "M",
+"sit": "em17",
+"reg": "b",
+"answering_keys": [
+"termination_payments_due_on_exit"
+],
+"q": "nikiacha kazi nalipwa vitu gani vyote mwisho?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:35",
+"rule": "M",
+"sit": "em18",
+"reg": "b",
+"answering_keys": [
+"termination_transport_to_recruitment_place"
+],
+"q": "nimeajiriwa Mbeya nimeachishwa Dar, mwajiri ananisafirisha?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:36",
+"rule": "M",
+"sit": "em19",
+"reg": "b",
+"answering_keys": [
+"certificate_of_service_right"
+],
+"q": "cheti cha huduma kinakuwa na taarifa gani na nani anakitoa?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:37",
+"rule": "M",
+"sit": "em20",
+"reg": "f",
+"answering_keys": [
+"retrenchment_no_agreement_route"
+],
+"q": "Mashauriano ya kupunguza wafanyakazi yakikosa makubaliano, hatua inayofuata ni ipi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:38",
+"rule": "M",
+"sit": "em21",
+"reg": "b",
+"answering_keys": [
+"cma_after_failed_mediation"
+],
+"q": "usuluhishi CMA umeshindikana, nina siku ngapi kupeleka arbitration?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:39",
+"rule": "M",
+"sit": "em22",
+"reg": "f",
+"answering_keys": [
+"cma_non_attendance_consequences"
+],
+"q": "Mlalamikaji asipohudhuria kikao cha CMA, kinatokea nini?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:40",
+"rule": "M",
+"sit": "em23",
+"reg": "b",
+"answering_keys": [
+"cma_representation"
+],
+"q": "kwenye CMA naweza kuwakilishwa na wakili au kiongozi wa chama?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:41",
+"rule": "M",
+"sit": "em24",
+"reg": "f",
+"answering_keys": [
+"cma_ex_parte_and_revision_time_limits"
+],
+"q": "Shauri likisikilizwa upande mmoja, ninaomba kuliondoa ndani ya siku ngapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:42",
+"rule": "T",
+"sit": "et1",
+"reg": "b",
+"answering_keys": [],
+"q": "fidia ya kuachishwa kazi kwa mfanyakazi wa nyumbani (house girl) ni miezi mingapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:43",
+"rule": "TA",
+"sit": "et1",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "fidia kwa kuachishwa kazi kwa sababu isiyo halali ni miezi mingapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:44",
+"rule": "T",
+"sit": "et2",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, mfanyakazi wa mkataba wa Zanzibar ana siku ngapi za likizo ya mwaka?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "employment_terms:45",
+"rule": "TA",
+"sit": "et2",
+"reg": "f",
+"answering_keys": [
+"annual_leave_days"
+],
+"q": "Je, mfanyakazi wa Tanzania Bara ana siku ngapi za likizo ya mwaka?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:46",
+"rule": "T",
+"sit": "et3",
+"reg": "b",
+"answering_keys": [],
+"q": "likizo ya uzazi ya mfanyakazi wa kujitolea ni siku ngapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:47",
+"rule": "TA",
+"sit": "et3",
+"reg": "b",
+"answering_keys": [
+"maternity_leave_days"
+],
+"q": "likizo ya uzazi ya mfanyakazi wa mkataba wa kawaida ni siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:48",
+"rule": "T",
+"sit": "et4",
+"reg": "b",
+"answering_keys": [],
+"q": "notisi ya kuachishwa kazi kwa mfanyakazi wa msimu wa mavuno ni siku ngapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:49",
+"rule": "TA",
+"sit": "et4",
+"reg": "b",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "notisi ya kuachishwa kazi kwa mfanyakazi wa kila wiki ni siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:50",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"employment_particulars_required"
+],
+"q": "Je, mkataba wa ajira unapaswa kutaja saa za kazi na malipo?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:51",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"employment_particulars_required"
+],
+"q": "mfanyakazi mpya nampa karatasi gani ya maelezo ya kazi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:52",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"employment_particulars_required"
+],
+"q": "mkataba wa ajira nini ndani",
+"topic": "employment_terms",
+"register": "fragment"
+},
+{
+"id": "employment_terms:53",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"employment_particulars_keeping"
+],
+"q": "nahifadhi mkataba wa mfanyakazi aliyeondoka kwa miaka mingapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:54",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"employment_particulars_keeping"
+],
+"q": "Je, mfanyakazi anayefanya kazi chini ya siku sita kwa mwezi anahitaji maelezo ya maandishi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:55",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"employment_particulars_keeping"
+],
+"q": "mwajiri akishindwa kuonyesha mkataba, nani anathibitisha masharti?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:56",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "nataka kuacha kazi nampa boss notisi ya siku ngapi?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:57",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "nikiachishwa kazi napewa muda wa siku ngapi kabla?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:58",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "notisi lazima iwe ya maandishi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:59",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "Mfanyakazi wa kila siku anapaswa kupewa notisi ya siku ngapi baada ya mwezi wa kwanza?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:60",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"severance_pay"
+],
+"q": "nimefanya kazi miaka 12 nikaachishwa, severance ni siku ngapi kwa mwaka?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:61",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"severance_pay"
+],
+"q": "Malipo ya kuachishwa kazi yana kikomo cha miaka mingapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:62",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"severance_pay"
+],
+"q": "nikifukuzwa kwa utovu wa nidhamu nalipwa severance?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:63",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"severance_pay"
+],
+"q": "nimekataa kazi mbadala, severance naipata?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:64",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"annual_leave_days"
+],
+"q": "likizo yangu ya mwaka lazima nichukue ndani ya miezi mingapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:65",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"annual_leave_days"
+],
+"q": "Sikukuu zinazoangukia kwenye likizo ya mwaka zinahesabiwa?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:66",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"annual_leave_days"
+],
+"q": "likizo siku ngapi",
+"topic": "employment_terms",
+"register": "fragment"
+},
+{
+"id": "employment_terms:67",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"overtime_pay_rate"
+],
+"q": "overtime isizidi saa ngapi kwa wiki nne?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:68",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"overtime_pay_rate"
+],
+"q": "Kazi ya saa za ziada ni kwa makubaliano tu?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:69",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"overtime_pay_rate"
+],
+"q": "nimefanya saa 10 za ziada, nalipwa mara 1.5?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:70",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"working_hours_limits"
+],
+"q": "saa 45 kwa wiki ndiyo kikomo?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:71",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"working_hours_limits"
+],
+"q": "Mwajiri anaweza kumlazimisha mfanyakazi afanye kazi zaidi ya saa 12 kwa siku?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:72",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"working_hours_limits"
+],
+"q": "siku za kazi kwa wiki ni ngapi kisheria?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:73",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"maternity_leave_days"
+],
+"q": "mtoto akifa ndani ya mwaka naongezewa siku ngapi za likizo?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:74",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"maternity_leave_days"
+],
+"q": "Mfanyakazi anapaswa kutoa notisi ya uzazi miezi mingapi kabla ya kujifungua?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:75",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"maternity_leave_days"
+],
+"q": "siku 84 za likizo ya uzazi zinalipwa?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:76",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"maternity_leave_premature_birth"
+],
+"q": "mtoto wangu amezaliwa kabla ya wakati, nina likizo hadi lini?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:77",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"maternity_leave_premature_birth"
+],
+"q": "Likizo ya uzazi kwa mtoto aliyezaliwa kabla ya wakati inaendelea hadi wiki ngapi za ujauzito?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:78",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paternity_leave_days"
+],
+"q": "mke wangu amejifungua, nachukua siku ngapi za likizo ya baba?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:79",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paternity_leave_days"
+],
+"q": "Likizo ya baba ina siku ngapi mtoto akizaliwa kabla ya wakati?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:80",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paternity_leave_days"
+],
+"q": "nimefiwa na mke wangu, napata siku ngapi za likizo yenye malipo?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:81",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "nimeachishwa kwa sababu isiyo halali na utaratibu mbovu pia, fidia ni miezi mingapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:82",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "Fidia ya kuachishwa kazi kwa ubaguzi au unyanyasaji ni miezi mingapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:83",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "fidia ya miezi 6 hadi 12 inatolewa lini?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:84",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"elra_application_scope"
+],
+"q": "askari wa Polisi wanalindwa na ELRA?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:85",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"elra_application_scope"
+],
+"q": "Je, ELRA inamhusu wafanyakazi wa Tanzania Bara tu?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:86",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"elra_night_work"
+],
+"q": "kazi ya usiku ni saa ngapi hadi saa ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:87",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"elra_night_work"
+],
+"q": "Ni makundi gani ya wafanyakazi hawaruhusiwi kufanya kazi usiku?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:88",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"elra_sick_leave"
+],
+"q": "nimeugua, mwajiri anaweza kukataa kunilipa bila cheti cha daktari?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:89",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"elra_sick_leave"
+],
+"q": "Likizo ya ugonjwa ni angalau siku ngapi katika mzunguko wa miezi 36?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:90",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"elra_other_paid_leave"
+],
+"q": "kifo cha babu au bibi kinatoa siku ngapi za likizo?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:91",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"elra_other_paid_leave"
+],
+"q": "mwajiri anaweza kudai uthibitisho wa msiba?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:92",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"elra_unpaid_leave"
+],
+"q": "likizo bila malipo inaweza kuongezwa zaidi ya siku 30?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:93",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"elra_unpaid_leave"
+],
+"q": "Ombi la likizo bila malipo linapaswa kuwa la maandishi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:94",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"elra_paid_leave_six_months"
+],
+"q": "mfanyakazi wa msimu ana haki ya likizo yenye malipo?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:95",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"elra_paid_leave_six_months"
+],
+"q": "Mfanyakazi aliyeajiriwa mara mbili kwa mwajiri mmoja ndani ya mwaka anahesabiwa vipi kwa likizo?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:96",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"elra_unfair_termination_six_months"
+],
+"q": "nimefanya kazi kwa mikataba miwili ya miezi mitatu mitatu, ulinzi wa kufukuzwa unanihusu?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:97",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_employer_must_prove"
+],
+"q": "mwajiri asipothibitisha sababu ya kunifukuza, kufukuzwa kunahesabiwaje?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:98",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_employer_must_prove"
+],
+"q": "Sababu za haki za kuachisha kazi ni zipi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:99",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_six_month_rule"
+],
+"q": "ulinzi wa kufukuzwa kazi unaanza baada ya miezi sita ya kazi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:100",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_six_month_rule"
+],
+"q": "Mikataba mingi ya mwajiri mmoja inajumlishwa kwa kipimo cha miezi sita?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:101",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_reasons_not_fair"
+],
+"q": "nimefukuzwa kwa kushiriki mgomo halali, ni haki?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:102",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_reasons_not_fair"
+],
+"q": "Kumfukuza mfanyakazi kwa sababu ya ulemavu ni halali?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:103",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_reasons_not_fair"
+],
+"q": "kufukuzwa kwa kuwa mwanachama wa chama cha wafanyakazi kunaruhusiwa?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:104",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_remedies_compensation"
+],
+"q": "Mahakama ya Kazi inaweza kuamuru mwajiri anirudishe kazini?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:105",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_remedies_compensation"
+],
+"q": "Fidia ya kuachishwa kazi isivyo halali kwa sababu na utaratibu wote ni miezi mingapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:106",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"unfair_termination_refuses_reinstate"
+],
+"q": "mwajiri akikataa kunirudisha kazini nalipwa fidia ya miezi mingapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:107",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_refuses_reinstate"
+],
+"q": "Je, fidia ya kuachishwa kazi inalipwa pamoja na malipo mengine ya mwisho?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:108",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"fixed_term_contract_breach_compensation"
+],
+"q": "mkataba wa mwaka mmoja umekatishwa baada ya miezi mitatu, napata fidia gani?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:109",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"fixed_term_contract_breach_compensation"
+],
+"q": "Fidia ya kukiukwa kwa mkataba wa muda maalum huhesabiwa kwa muda upi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:110",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"termination_payments_due_on_exit"
+],
+"q": "malipo ya likizo ya mwaka ambayo sijachukua nalipwa nikiacha kazi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:111",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"termination_payments_due_on_exit"
+],
+"q": "Mwajiri anapaswa kulipa nini mfanyakazi ajira inapoisha?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:112",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"termination_transport_to_recruitment_place"
+],
+"q": "posho ya usafiri baada ya kuachishwa kazi nani analipa?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:113",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"termination_transport_to_recruitment_place"
+],
+"q": "Ajira ikiisha mbali na mahali pa kuajiriwa, mfanyakazi anasafirishwa vipi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:114",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"certificate_of_service_right"
+],
+"q": "boss anakataa kunipa cheti cha huduma, ni haki yangu?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:115",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"certificate_of_service_right"
+],
+"q": "cheti cha kazi",
+"topic": "employment_terms",
+"register": "fragment"
+},
+{
+"id": "employment_terms:116",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"retrenchment_employer_steps"
+],
+"q": "kampuni inapunguza wafanyakazi 12, inashauriana na nani?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:117",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"retrenchment_employer_steps"
+],
+"q": "Mwajiri anapaswa kujadili nini wakati wa kupunguza wafanyakazi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:118",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"retrenchment_no_agreement_route"
+],
+"q": "upunguzaji wa kazi ukishindikana kusuluhishwa, arbitration inachukua siku ngapi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:119",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"retrenchment_severance_still_due"
+],
+"q": "nimepunguzwa kazi nina miezi 14, nastahili severance?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+},
+{
+"id": "employment_terms:120",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"cma_what_it_is_and_does"
+],
+"q": "CMA ni nini na inafanya kazi gani?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:121",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"cma_what_it_is_and_does"
+],
+"q": "Tume ya Usuluhishi na Uamuzi ilianzishwa na sheria ipi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:122",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"cma_referral_form_and_service"
+],
+"q": "nikipeleka mgogoro CMA, lazima nimtumie mwajiri nakala?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:123",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"cma_referral_form_and_service"
+],
+"q": "Baada ya CMA kupokea ombi, inafanya nini kuhusu kikao?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:124",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"cma_mediation_time_limit"
+],
+"q": "usuluhishi wa CMA unachukua siku ngapi?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:125",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"cma_mediation_time_limit"
+],
+"q": "Pande zinaweza kukubaliana kuongeza muda wa usuluhishi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:126",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"cma_after_failed_mediation"
+],
+"q": "mgogoro wa maslahi ukishindikana CMA, mgomo unaruhusiwa baada ya nini?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:127",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"cma_non_attendance_consequences"
+],
+"q": "mwajiri hakuhudhuria kikao cha CMA, shauri linaandikwa vipi?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:128",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"cma_non_attendance_consequences"
+],
+"q": "Shauri lililofutwa kwa kutohudhuria linaweza kurejeshwa?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:129",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"cma_representation"
+],
+"q": "mfanyakazi anaweza kujiwakilisha mwenyewe CMA?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:130",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"cma_arbitration_award_and_effect"
+],
+"q": "tuzo ya arbitration CMA inatolewa ndani ya siku ngapi?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:131",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"cma_arbitration_award_and_effect"
+],
+"q": "Tuzo ya CMA inatekelezwa wapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "employment_terms:132",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"cma_ex_parte_and_revision_time_limits"
+],
+"q": "nimepoteza kesi CMA nikiwa sipo, nina siku ngapi kuomba kurejesha?",
+"topic": "employment_terms",
+"register": "business_market"
+},
+{
+"id": "employment_terms:133",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"cma_ex_parte_and_revision_time_limits"
+],
+"q": "tuzo ina kasoro, naomba mapitio Mahakama ya Kazi?",
+"topic": "employment_terms",
+"register": "rural_conversational"
+}
+]
+}

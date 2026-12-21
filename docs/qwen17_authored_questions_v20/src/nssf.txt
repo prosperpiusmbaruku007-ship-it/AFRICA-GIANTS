@@ -1,0 +1,106 @@
+# W6 v20 authored wordings, topic nssf. Format as vat.txt.
+A|nq1|b|nssf_employer_rate|mwajiri analipa NSSF asilimia ngapi ya mshahara?
+B|nq1|b|nssf_payment_deadline|na michango ya NSSF inalipwa kufikia lini kila mwezi?
+A|nq2|f|pensionable_age|Umri wa pensheni wa NSSF ni miaka mingapi?
+B|nq2|f|minimum_monthly_contributions_for_retirement_pension|Ni michango mingapi inayohitajika ili kupata pensheni ya kustaafu?
+A|nq3|b|nssf_penalty|nikichelewa kulipa NSSF naadhibiwa asilimia ngapi?
+B|nq3|b|nssf_employer_registration_deadline|nimeanza kuajiri, nasajili kampuni NSSF ndani ya muda gani?
+A|nq4|f|nssf_maternity_claim_and_instalments|Fao la uzazi la NSSF hulipwa kwa awamu ngapi?
+B|nq4|f|minimum_monthly_contributions_maternity_benefit|Mfanyakazi anapaswa kuwa amechangia miezi mingapi ili kupata fao la uzazi la NSSF?
+A|nq5|b|nssf_survivors_pension|mwanachama wa NSSF akifa, nani anapata pensheni ya warithi?
+B|nq5|b|nssf_survivors_pension_duration|pensheni ya mjane inalipwa kwa muda gani?
+A|nq6|b|nssf_pay_contributions_channel|michango ya NSSF nalipia wapi na nawasilisha hati gani?
+B|nq6|b|nssf_deduct_employee_share_timing|nimesahau kukata NSSF ya mfanyakazi mwezi huu, naweza kuikata mwezi ujao?
+A|nq7|f|fine_limit|Faini ya juu kabisa kwa kosa la NSSF ni kiasi gani?
+B|nq7|f|nssf_register_employees_without_delay|Mfanyakazi mpya anapaswa kusajiliwa NSSF lini?
+A|nq8|b|nssf_total_rate|NSSF jumla ni asilimia ngapi ya mshahara?
+B0|nq8|b|-|mchango wa NSSF unakatwa pia kwenye bonasi ya mwisho wa mwaka?
+M|nm01|b|nssf_employer_rate|sehemu ya NSSF ya mwajiri inakatwa kwenye mshahara wa mfanyakazi?
+M|nm02|b|nssf_retirement_age|naweza kustaafu NSSF mapema nikiwa na miaka 55?
+M|nm03|b|NSSF_split_triggers|mwajiri anaweza kuchangia NSSF zaidi ya asilimia 10?
+M|nm04|f|unpaid_contribution_penalty_frequency|Adhabu ya NSSF ya kuchelewa inahesabiwa mara ngapi?
+M|nm05|b|duration_of_maternity_cash_benefit|fao la uzazi la NSSF linalipwa kwa wiki ngapi?
+M|nm06|b|maternity_cash_benefit_rate|nikiwa likizo ya uzazi NSSF inanilipa asilimia ngapi ya mshahara?
+M|nm07|f|employer_notification_deadline_before_retirement|Mwajiri anapaswa kuijulisha NSSF kuhusu kustaafu kwa mfanyakazi miezi mingapi kabla?
+M|nm08|b|fund_payment_deadline_after_retirement_notification|NSSF inanilipa pensheni baada ya siku ngapi tangu nistaafu?
+M|nm09|b|imprisonment_term_limit|kosa la NSSF linaweza kunipeleka jela kwa muda gani?
+M|nm10|b|nssf_calculation_example|wafanyakazi 12 kila mmoja mshahara laki sita, NSSF jumla ni shilingi ngapi?
+M|nm11|f|nssf_contributions_age_60|Je, michango ya NSSF inakoma mfanyakazi akifikisha miaka 60?
+M|nm12|b|nssf_coverage_scope|mimi nimejiajiri naweza kuwa mwanachama wa NSSF?
+M|nm13|b|nssf_benefit_types|NSSF inalipa mafao gani?
+M|nm14|f|nssf_retirement_special_lump_sum|Mwanachama aliyefikia miaka 60 bila michango 180 hulipwa nini?
+M|nm15|f|nssf_pension_formula_since_2022|Pensheni ya mwaka ya NSSF kwa wanaostaafu tangu Julai 2022 huhesabiwaje?
+M|nm16|b|nssf_invalidity_pension|pensheni ya ulemavu ya NSSF inalipwa kwa nani?
+M|nm17|b|nssf_funeral_grant|NSSF inalipa msaada wa mazishi kwa nani na lini?
+M|nm18|f|nssf_unemployment_benefit|Ni masharti gani anayotakiwa kutimiza mwanachama ili apate fao la kukosa ajira?
+M|nm19|b|nssf_deducted_but_not_remitted_benefits|boss amenikata NSSF lakini hajapeleka, nitapoteza mafao?
+M|nm20|b|nssf_register_employees_without_delay|nimeajiri mtu leo, namsajili NSSF lini?
+M|nm21|b|nssf_penalty|adhabu ya NSSF kwa mwezi ni asilimia ngapi ya kiasi nilichochelewa?
+M|nm22|b|nssf_payment_deadline|NSSF ya mwezi uliopita nalipa tarehe 10?
+T|nt1|b|-|NSSF ya mfanyakazi wa Zanzibar inalipwa asilimia ngapi?
+TA|nt1|b|nssf_total_rate|NSSF ya mfanyakazi wa Tanzania Bara jumla ni asilimia ngapi?
+T|nt2|f|-|Je, mfanyakazi wa kigeni wa shirika la kimataifa analipa NSSF kiwango tofauti?
+TA|nt2|f|nssf_coverage_scope|Je, mgeni aliyeajiriwa Tanzania Bara anahusika na NSSF?
+T|nt3|b|-|pensheni ya NSSF kwa mwanachama wa kujitolea inahesabiwaje?
+TA|nt3|b|nssf_pension_formula_since_2022|pensheni ya NSSF kwa anayestaafu tangu Julai 2022 inahesabiwaje?
+R||b|nssf_employer_rate|boss anachangia NSSF asilimia ngapi mbali na ile ninayokatwa?
+R||f|nssf_employer_rate|Sehemu ya mwajiri ya NSSF inahesabiwa kwa mshahara gani?
+R||x|nssf_employer_rate|NSSF mwajiri asilimia
+R||b|nssf_total_rate|NSSF jumla ya mwajiri na mfanyakazi ni 20%?
+R||f|nssf_total_rate|Jumla ya michango ya NSSF ni asilimia ngapi ya mshahara ghafi?
+R||b|nssf_penalty|nimechelewa miezi miwili kulipa NSSF, adhabu inaongezeka?
+R||f|nssf_penalty|Adhabu ya kuchelewa kulipa michango ya NSSF ni asilimia ngapi?
+R||b|nssf_retirement_age|umri wa kustaafu NSSF ni miaka mingapi?
+R||f|nssf_retirement_age|Kustaafu mapema NSSF kunahitaji michango mingapi?
+R||b|nssf_payment_deadline|NSSF inalipwa ndani ya mwezi mmoja au tarehe ya 10?
+R||f|nssf_payment_deadline|Michango ya NSSF hulipwa lini baada ya mwisho wa mwezi wa mishahara?
+R||b|NSSF_split_triggers|nikitaka kuchangia zaidi ya kiwango cha kawaida cha NSSF naweza?
+R||f|NSSF_split_triggers|Sehemu ya mfanyakazi inayokatwa kwenye mshahara ni asilimia ngapi?
+R||b|nssf_employer_registration_deadline|kampuni yangu mpya inasajiliwa NSSF ndani ya mwezi gani?
+R||f|nssf_employer_registration_deadline|Mwezi wa kusajiliwa NSSF kwa mwajiri unaanza lini?
+R||b|unpaid_contribution_penalty_rate|nikichelewesha mchango wa NSSF adhabu ni asilimia ngapi?
+R||b|unpaid_contribution_penalty_frequency|adhabu ya NSSF ya kuchelewa inaongezwa kila mwezi au mara moja?
+R||f|unpaid_contribution_penalty_frequency|Mwezi usiokamilika wa kuchelewa unahesabiwa kama mwezi mzima kwa adhabu ya NSSF?
+R||b|minimum_monthly_contributions_for_retirement_pension|nimechangia NSSF miezi 120, napata pensheni?
+R||f|minimum_monthly_contributions_for_retirement_pension|Idadi ya chini ya michango ya kila mwezi kwa pensheni ya kustaafu ni ipi?
+R||b|minimum_monthly_contributions_maternity_benefit|nimechangia NSSF miezi 24, nastahili fao la uzazi?
+R||f|minimum_monthly_contributions_maternity_benefit|Michango 12 kati ya 36 inapaswa kuwa ndani ya miezi mingapi kabla ya kujifungua?
+R||b|duration_of_maternity_cash_benefit|wiki 12 za fao la uzazi NSSF zinalipwa kwa asilimia ngapi?
+R||b|maternity_cash_benefit_rate|nikiwa likizo ya uzazi napokea 100% ya mshahara?
+R||b|employer_notification_deadline_before_retirement|nimebakiza miezi 6 kustaafu, mwajiri amjulishe NSSF kwa maandishi?
+R||f|fund_payment_deadline_after_retirement_notification|NSSF hulipa pensheni ya kustaafu ndani ya siku ngapi?
+R||b|pensionable_age|pensheni ya NSSF naipata nikifikisha miaka mingapi?
+R||b|fine_limit|faini ya juu ya kosa la NSSF ni shilingi ngapi?
+R||f|fine_limit|Kosa la NSSF linaweza kuleta faini na kifungo kwa pamoja?
+R||b|imprisonment_term_limit|kifungo cha kosa la NSSF ni hadi miaka mingapi?
+R||f|imprisonment_term_limit|Adhabu ya kosa la NSSF ni faini ya hadi kiasi gani au kifungo?
+R||b|nssf_calculation_example|NSSF ya mfanyakazi mmoja wa mshahara TZS 600,000 ni shilingi ngapi?
+R||b|nssf_calculation_example|nina wafanyakazi kumi na wawili kila mmoja laki sita, NSSF yote kwa mwezi ni kiasi gani?
+R||f|nssf_calculation_example|Jumla ya NSSF kwa wafanyakazi 12 wenye mshahara sawa wa TZS 600,000 ni kiasi gani?
+R||b|nssf_contributions_age_60|nikifikisha miaka 60 bado naendelea kulipa NSSF?
+R||b|nssf_coverage_scope|wafanyakazi wa mashirika ya kimataifa wanahusika na NSSF?
+R||f|nssf_coverage_scope|Sheria ya NSSF inahusu eneo gani la nchi?
+R||b|nssf_pay_contributions_channel|GePG inatumika kulipa NSSF?
+R||f|nssf_pay_contributions_channel|Hati ya kuthibitisha malipo ya NSSF inaitwaje?
+R||b|nssf_benefit_types|NSSF ina fao la afya?
+R||b|nssf_benefit_types|fao la kukosa ajira lipo NSSF?
+R||b|nssf_retirement_special_lump_sum|sikufikisha michango 180 nimestaafu, napata nini NSSF?
+R||b|nssf_pension_formula_since_2022|mkupuo wa awali wa pensheni NSSF unakokotolewaje?
+R||f|nssf_pension_formula_since_2022|Wastani wa mapato wa miaka mingapi unatumika kukokotoa pensheni ya NSSF?
+R||b|nssf_invalidity_pension|nimepata ulemavu wa kudumu kazini, NSSF inalipa pensheni gani?
+R||f|nssf_invalidity_pension|Ulemavu wa kupoteza theluthi mbili ya uwezo wa kuchuma ni sharti la pensheni ipi?
+R||b|nssf_survivors_pension|mtoto wa mwanachama aliyefariki analipwa mpaka umri gani?
+R||f|nssf_survivors_pension|Wazazi wa mwanachama wanapata pensheni ya warithi lini?
+R||b|nssf_survivors_pension_duration|mjane wa miaka 50 analipwa pensheni mpaka lini?
+R||f|nssf_survivors_pension_duration|Mjane wa chini ya miaka 45 asiye na watoto hulipwa kwa miaka mingapi?
+R||b|nssf_funeral_grant|msaada wa mazishi wa NSSF nadai ndani ya muda gani?
+R||f|nssf_funeral_grant|Mwanachama anapaswa kuwa amechangia ndani ya miezi mingapi kabla ya kifo ili msaada wa mazishi ulipwe?
+R||b|nssf_maternity_claim_and_instalments|dai la fao la uzazi NSSF napeleka ndani ya siku ngapi?
+R||f|nssf_maternity_claim_and_instalments|Awamu ya kwanza ya fao la uzazi ni siku ngapi za wastani wa mapato?
+R||b|nssf_unemployment_benefit|nimeachishwa kazi nina miaka 50, napata fao la kukosa ajira?
+R||b|nssf_unemployment_benefit|fao la kukosa ajira linahitaji michango ya miezi mingapi?
+R||b|nssf_deduct_employee_share_timing|nimesahau kumkata mfanyakazi NSSF, naweza kukata ndani ya miezi 6?
+R||f|nssf_deduct_employee_share_timing|Mwajiri anaweza kukata sehemu ya mfanyakazi ya NSSF kutoka mshahara wa kipindi gani?
+R||b|nssf_deducted_but_not_remitted_benefits|NSSF itahesabu michango niliyokatwa hata kama mwajiri hakuwasilisha?
+R||b|nssf_register_employees_without_delay|nikiajiri mfanyakazi namsajili NSSF bila kuchelewa?
+R||f|nssf_register_employees_without_delay|Mwajiri anamjulisha nani taarifa za mfanyakazi mpya wa NSSF?

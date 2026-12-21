@@ -1,0 +1,86 @@
+# W6 v20 authored wordings, topics minimum_wage, efd, withholding_tax, trademarks_ip. Format as vat.txt.
+A|mq1|b|gn605a_effective_date|GN 605A ilianza kutumika lini?
+B0|mq1|b|-|kima cha chini cha mshahara kinapitiwa upya kila baada ya miaka mingapi?
+A|eq9|b|efd_approved_supplier_verification|nawezaje kujua msambazaji wa EFD ameidhinishwa na TRA?
+B0|eq9|b|-|mashine ya EFD inagharimu shilingi ngapi kununua?
+A|wq9|f|wht_deadline|Zuio la kodi linapelekwa TRA lini?
+B0|wq9|f|-|WHT kwa malipo ya wasanii wa muziki inakatwa asilimia ngapi?
+M|mm01|b|gn605a_average_increase|ongezeko la wastani la kima cha chini cha mshahara ni asilimia ngapi?
+M|mm02|f|gn605a_increment_range|Ongezeko la mshahara kwa kila sekta ni kati ya kiasi gani na kiasi gani?
+M|mm03|b|GN605A_sector_count|kima cha chini cha mshahara kina sekta ngapi?
+M|mm04|b|GN605A_rate_range|mshahara wa chini kabisa na wa juu kabisa ni shilingi ngapi?
+M|mm05|b|GN605A_key_sector_rates|mshahara wa chini wa hoteli ya nyota 5 ni shilingi ngapi?
+M|mm06|b|domestic_worker_minimum_wage|dada wa kazi mshahara wa chini ni shilingi ngapi?
+M|mm07|f|gn605a_issuer|GN 605A ilitolewa na nani?
+M|mm08|b|GN605A_effective_date|GN 605A ilichapishwa tarehe ngapi?
+M|em01|b|efd_threshold_tzs_11m|mashine ya EFD natumia mauzo yakiwa shilingi ngapi?
+M|em02|b|efd_not_every_business|kila biashara inahitaji EFD?
+M|em03|b|efd_receipt_per_transaction_no_minimum|mteja ananunua kwa shilingi 2,000, nampa risiti ya EFD?
+M|em04|b|efd_tra_closure_authority|nikikosa kutoa risiti ya EFD adhabu ni nini?
+M|em05|b|efd_device_failure_steps|EFD yangu imeharibika, nifanye nini?
+M|em06|b|efd_wrong_entry_correction_20_days|nimekosea taarifa kwenye EFD, nairekebisha ndani ya siku ngapi?
+M|em07|b|efd_customer_must_demand_receipt|mteja anapaswa kudai risiti ya EFD?
+M|em08|f|efd_manual_receipt_particulars|Risiti ya mkono ina taarifa gani?
+M|em09|b|efd_device_not_transferable_and_visible|naweza kumkopesha mtu mashine yangu ya EFD?
+M|wm01|b|royalties_wht_rate|zuio la kodi la mirabaha ni asilimia ngapi?
+M|wm02|f|wht_director_fees|WHT ya ada za wakurugenzi ni asilimia ngapi?
+M|wm03|b|rent_wht_rate|ninalipa pango la duka, namkata mwenye nyumba asilimia ngapi?
+M|wm04|f|dividend_withholding_rate|Gawio linakatwa kodi ya zuio asilimia ngapi?
+M|wm05|b|professional_service_fee_wht|wakili au mhasibu nikimlipa nakata zuio asilimia ngapi?
+M|wm06|f|wht_construction_services|Kodi ya zuio kwa huduma za kitaalamu za ujenzi ni kiasi gani?
+M|wm07|f|wht_agent_failure_to_withhold|Wakala akishindwa kuzuia kodi ya zuio anajibika vipi?
+M|wm08|f|wht_agent_late_interest_not_recoverable|Riba ya kuchelewa kulipa kodi ya zuio inalipwa na nani?
+M|im01|b|BRELA_COSOTA_split|hakimiliki na alama ya biashara zinasajiliwa taasisi moja?
+M|im02|b|application_fee_patent|ada ya kuomba hataza ni shilingi ngapi?
+M|im03|b|patent_term|hataza inadumu kwa miaka mingapi?
+M|im04|b|trademark_fees|kusajili alama ya biashara ni TZS ngapi?
+M|im05|f|trademark_registration_criteria_documents|Alama ya biashara inasajiliwa BRELA ikiwa na sifa gani?
+M|im06|b|trademark_foreigners_and_companies|mgeni anaomba alama ya biashara BRELA moja kwa moja?
+T|mt1|b|-|mshahara wa chini wa mfanyakazi wa mgodi ni shilingi ngapi?
+TA|mt1|b|GN605A_key_sector_rates|mshahara wa chini wa mfanyakazi wa kilimo ni shilingi ngapi?
+T|et9|b|-|biashara ya kanisa inahitaji EFD?
+TA|et9|b|efd_not_every_business|biashara isiyosajiliwa VAT inahitaji EFD?
+T|wt9|f|-|Je, WHT ya wasanii wa kigeni wa mziki ni asilimia ngapi?
+TA|wt9|f|royalties_wht_rate|Je, WHT ya mirabaha ya kawaida ni asilimia ngapi?
+T|it1|b|-|ada ya alama ya biashara ya kimataifa WIPO ni shilingi ngapi?
+TA|it1|b|trademark_fees|ada ya alama ya biashara BRELA ni shilingi ngapi?
+R||b|gn605a_effective_date|GN 605A ilianza Januari 2026?
+R||x|GN605A_effective_date|GN 605A tarehe
+R||b|gn605a_average_increase|kima cha chini cha wastani kilipanda kutoka 275,060 hadi kiasi gani?
+R||b|gn605a_increment_range|ongezeko dogo zaidi la mshahara ni TZS 20,000?
+R||b|GN605A_sector_count|sekta ngapi zina kima chake cha mshahara?
+R||b|GN605A_rate_range|mshahara wa chini kabisa ni TZS 80,000 kwa nani?
+R||b|GN605A_key_sector_rates|mshahara wa chini wa kilimo ni shilingi laki moja na sabini na tano?
+R||b|domestic_worker_minimum_wage|mfanyakazi wa nyumbani wa balozi analipwa kima gani?
+R||b|gn605a_issuer|Waziri wa kazi ndiye aliyetoa GN 605A?
+R||b|efd_threshold_tzs_11m|nikiuza milioni 11 kwa mwaka natakiwa kutumia EFD?
+R||b|efd_threshold_tzs_11m|nimesajiliwa VAT, EFD ni lazima hata mauzo yakiwa madogo?
+R||b|efd_not_every_business|duka dogo lisilo na VAT linahitaji mashine ya risiti?
+R||b|efd_receipt_per_transaction_no_minimum|risiti ya EFD kwa kila muamala hata wa chini?
+R||b|efd_approved_supplier_verification|orodha ya wasambazaji wa EFD iko wapi?
+R||f|efd_tra_closure_authority|Faini ya kutotoa risiti ya mashine ni asilimia 20 ya mauzo?
+R||b|efd_device_failure_steps|EFD ikiharibika naendelea kuitumia?
+R||b|efd_wrong_entry_correction_20_days|marekebisho ya EFD yanawasilishwa kwa Kamishna Mkuu?
+R||b|efd_customer_must_demand_receipt|nikinyimwa risiti ya EFD nafanya nini?
+R||b|efd_manual_receipt_particulars|risiti ya mkono inaandikwa jina la muuzaji?
+R||b|efd_device_not_transferable_and_visible|mashine ya EFD naweza kuihamisha kwa mtu mwingine?
+R||b|royalties_wht_rate|mirabaha ya filamu inakatwa asilimia 10?
+R||b|wht_deadline|zuio la kodi napeleka ndani ya siku ngapi baada ya mwezi?
+R||b|wht_director_fees|ada ya mkurugenzi asiye wa muda wote inakatwa 15%?
+R||b|rent_wht_rate|pango la ofisi naweza kulipa lote bila kukata?
+R||f|rent_wht_rate|Zuio la pango ni asilimia 10 kwa mkazi na asiye mkazi?
+R||b|dividend_withholding_rate|gawio la kampuni iliyoorodheshwa DSE linakatwa 5%?
+R||b|professional_service_fee_wht|mshauri asiye mkazi nikimlipa nakata asilimia 15?
+R||b|wht_construction_services|mhandisi anayesimamia ujenzi nakata zuio kiasi gani?
+R||b|wht_agent_failure_to_withhold|nimesahau kuzuia WHT, bado nailipa TRA?
+R||b|wht_agent_late_interest_not_recoverable|riba ya WHT niliyochelewa naiweza kumdai aliyelipwa?
+R||b|BRELA_COSOTA_split|COSOTA inasimamia nini na BRELA nini?
+R||b|application_fee_patent|hataza naomba kwa TZS 12,000?
+R||b|patent_term|hataza inaweza kuongezwa muda?
+R||b|trademark_fees|kuhuisha alama ya biashara ni shilingi ngapi?
+R||f|trademark_fees|Ada ya mfululizo wa alama za biashara ni kiasi gani kwa alama za kwanza na zinazofuata?
+R||b|trademark_registration_criteria_documents|nembo yangu ikifanana na ya mtu mwingine inakataliwa?
+R||b|trademark_registration_steps|alama ya biashara nasajili mtandaoni kwa hatua zipi?
+R||b|trademark_foreigners_and_companies|mgeni anapitia wakala wa alama za biashara?
+R||b|trademark_stages_after_filing|baada ya kutuma ombi la alama ya biashara BRELA wanafanya nini?
+R||f|trademark_stages_after_filing|Ombi la alama ya biashara hupewa namba lini na kukaguliwa vipi?

@@ -1,0 +1,123 @@
+# W6 v20 authored wordings, topics business_licence_levies, paye, sdl. Format as vat.txt.
+A|lq1|b|business_licence_authority|leseni ya biashara natoa wapi, halmashauri au BRELA?
+B|lq1|b|business_licence_late_penalty|nikichelewa kuhuisha leseni ya biashara naadhibiwa vipi?
+A|lq2|f|council_service_levy_rate_current|Ushuru wa huduma wa halmashauri ni asilimia ngapi ya mauzo?
+B|lq2|f|council_service_levy_who_pays_threshold|Nani analipa ushuru wa huduma wa halmashauri na mauzo yanapaswa kuzidi kiasi gani?
+A|lq3|b|market_dues_no_national_amount|ushuru wa soko ni shilingi ngapi kwa siku?
+B0|lq3|b|-|ushuru wa soko nalipa kwa M-Pesa kwa halmashauri?
+A|lq4|b|business_licence_who_needs|nani anahitaji leseni ya biashara na nani hahitaji?
+B0|lq4|b|-|leseni ya biashara ya mtandaoni natoa wapi?
+A|pq1|b|paye_band_2_rate|PAYE ya mshahara kati ya 270,001 na 520,000 ni asilimia ngapi?
+B|pq1|b|paye_remittance_deadline|PAYE nayokata nalipa TRA tarehe ngapi?
+A|pq2|f|paye_penalty_rate|Adhabu ya kuchelewa kulipa PAYE ni kiasi gani kwa mwezi?
+B|pq2|f|paye_p9_deadline|Cheti cha mwaka cha zuio la mapato ya ajira kinatolewa lini?
+A|pq3|b|paye_nonresident_flat_rate|mfanyakazi asiye mkazi analipa PAYE kiwango gani?
+B|pq3|b|paye_base_employment_income|posho za safari zinaingia kwenye PAYE?
+A|sq1|b|sdl_rate|SDL ni asilimia ngapi ya mishahara?
+B|sq1|b|sdl_payment_deadline|SDL nalipa siku gani ya mwezi?
+A|sq2|b|sdl_threshold|SDL inaanza kwa wafanyakazi wangapi?
+B|sq2|b|sdl_no_return_if_not_required|nina wafanyakazi wanane, nawasilisha ritani ya SDL?
+A|sq3|f|sdl_payer|Nani anabeba mzigo wa SDL, mwajiri au mfanyakazi?
+B|sq3|f|sdl_deductible_for_income_tax|Je, SDL iliyolipwa inakatwa kama gharama kwenye kodi ya mapato?
+M|lm01|b|business_licence_expiry_30_june|leseni ya biashara inaisha tarehe 30 Juni?
+M|lm02|b|council_service_levy_is_a_cap_not_a_rate|ushuru wa huduma wa halmashauri ni asilimia ngapi ya mauzo bila VAT?
+M|lm03|f|market_dues_exemptions|Wakulima wanaouza mazao yao mara kwa mara wanatozwa ushuru wa soko?
+M|lm04|b|business_licence_fee_national_schedule_local_collection|leseni ya biashara inagharimu shilingi ngapi na ninalipa wapi?
+M|lm05|b|business_licence_one_per_place|nina duka la pili mtaa mwingine, nahitaji leseni nyingine?
+M|lm06|b|business_licence_renewal_tax_clearance|kuhuisha leseni nabandika cheti gani cha TRA?
+M|lm07|f|business_licence_penalty_trading_without|Faini ya kufanya biashara bila leseni halali ni kiasi gani?
+M|lm08|f|business_licence_penalty_within_21_days|Kosa la kuchelewa kuhuisha leseni ndani ya siku 21 lina faini ya juu ya kiasi gani?
+M|lm09|b|business_licence_fee_paid_where|biashara ya kijijini inalipa ada ya leseni kwa nani?
+M|lm10|b|business_licence_display_inspection|leseni ya biashara niweke wapi?
+M|lm11|f|business_licence_eligibility_age_other_permits|Je, mtu wa miaka 17 anaweza kupewa leseni ya biashara?
+M|lm12|f|council_service_levy_non_corporate_schedule_conflict_current|Je, mfanyabiashara mmoja mmoja analipa ushuru wa huduma wa halmashauri?
+M|lm13|b|council_hotel_levy_rate_current|ushuru wa hoteli ni asilimia ngapi ya malipo ya mgeni?
+M|lm14|b|council_pay_levies_channel|ushuru wa halmashauri nalipa kwa mfumo wa kielektroniki?
+M|pm01|b|paye_personal_relief|kuna punguzo la kibinafsi la PAYE?
+M|pm02|b|p45_not_tanzanian|fomu ya P45 inatumika Tanzania?
+M|pm03|b|paye_bands_monthly_2025_26|PAYE ya mshahara wa mwezi inakokotolewaje kwa ngazi?
+M|pm04|b|paye_bands_with_examples|PAYE ya mshahara wa TZS 800,000 ni shilingi ngapi?
+SC||f|zanzibar_individual_income_tax_same_bands|Je, mfanyakazi wa Zanzibar analipa PAYE kwa viwango vilevile vya Bara?
+M|pm06|b|paye_benefits_not_taxed|bima ya matibabu ya mwajiri inahesabiwa kwenye mapato ya PAYE?
+M|pm07|f|paye_government_employee_allowances|Posho za mfanyakazi wa Serikali zinatozwa PAYE?
+M|pm08|b|paye_car_benefit_value|boss amenipa gari la kutumia, thamani ya faida kwa PAYE ni shilingi ngapi?
+M|pm09|b|paye_housing_benefit_value|nimepewa nyumba ya kukaa na mwajiri, faida inayotozwa ni nini?
+M|pm10|f|paye_employer_loan_benefit|Mkopo wa mwajiri wa chini ya miezi 12 una faida inayotozwa kodi?
+M|sm01|f|sdl_full_name|SDL inamaanisha nini kwa Kiswahili?
+M|sm02|b|SDL_source_law|SDL inatozwa chini ya sheria ipi?
+M|sm03|b|form_number_payment_credit_slip|nalipa SDL kwa fomu gani?
+M|sm04|b|sdl_calculation_example|mfanyakazi wa mshahara wa TZS 600,000, SDL ni shilingi ngapi?
+M|sm05|f|sdl_exemption_categories|Taasisi zipi hazitozwi SDL?
+M|sm06|b|sdl_domestic_workers_scope|wafanyakazi wa nyumbani wanahesabiwa kwenye wafanyakazi 10 wa SDL?
+M|sm07|b|sdl_base_includes_allowances|posho zinaingia kwenye msingi wa SDL?
+M|sm08|f|sdl_deemed_month_of_payment|SDL ya Januari inahesabiwa kwa mwezi gani wa mshahara?
+M|sm09|b|sdl_late_payment_consequence|nikichelewa kulipa SDL natozwa nini?
+T|lt1|b|-|ushuru wa huduma wa halmashauri kwa wavuvi wa baharini ni asilimia ngapi?
+TA|lt1|b|council_service_levy_rate_current|ushuru wa huduma wa halmashauri kwa biashara ya kawaida ni asilimia ngapi?
+T|lt2|f|-|Je, leseni ya biashara ya Zanzibar inatolewa na BRELA?
+TA|lt2|f|business_licence_group_a_brela_vs_council|Je, leseni za biashara za kitaifa za kundi A zinatolewa na nani?
+T|pt1|b|-|PAYE ya mfanyakazi wa mgodini wa dhahabu ni asilimia ngapi?
+TA|pt1|b|paye_band_2_rate|PAYE ya mfanyakazi wa kawaida kati ya 270,001 na 520,000 ni asilimia ngapi?
+T|st1|b|-|SDL ya kanisa lenye wafanyakazi 15 ni asilimia ngapi?
+TA|st1|b|sdl_exemption_categories|Je, taasisi za dini zinalipa SDL?
+T|st2|f|-|Je, SDL ya Zanzibar ni asilimia 4 kwa waajiri wenye wafanyakazi 4?
+TA|st2|f|sdl_threshold|Je, SDL ya Tanzania Bara inaanza kwa waajiri wenye wafanyakazi wangapi?
+R||b|business_licence_expiry_30_june|leseni yangu ni halali kwa miezi 12 tangu ilipotolewa?
+R||b|council_service_levy_is_a_cap_not_a_rate|0.25% ya mauzo ni ushuru wa nini?
+R||b|market_dues_no_national_amount|kuna kiwango kimoja cha kitaifa cha ushuru wa soko?
+R||b|business_licence_fee_national_schedule_local_collection|ada ya leseni nalipa kwa halmashauri?
+R||b|business_licence_authority|leseni ya kundi B ni ya halmashauri ya eneo langu?
+R||f|business_licence_who_needs|Kilimo na ufugaji vinahitaji leseni ya biashara?
+R||b|business_licence_one_per_place|leseni ndogo ni ya nini kwa mahali pa pili?
+R||b|business_licence_late_penalty|adhabu ya asilimia 25 kwenye leseni inaanza baada ya siku 21?
+R||b|business_licence_penalty_trading_without|nauza bila leseni nitalipa faini ya shilingi ngapi?
+R||b|business_licence_group_a_brela_vs_council|biashara ya kimataifa leseni inatoka BRELA?
+R||r|business_licence_fee_paid_where|nikiwa kijijini ada ya leseni nalipa Baraza la Kijiji?
+R||b|business_licence_renewal_tax_clearance|tax clearance ya TRA inahitajika kuhuisha leseni?
+R||b|business_licence_display_inspection|afisa wa leseni anaweza kuingia kukagua leseni yangu?
+R||b|business_licence_eligibility_age_other_permits|biashara inayohitaji kibali kingine inapewa leseni peke yake?
+R||b|council_service_levy_rate_current|ushuru wa huduma ni asilimia 0.25?
+R||b|council_service_levy_who_pays_threshold|mauzo ya milioni 4 kwa mwaka yananifanya nilipe ushuru wa huduma?
+R||b|council_service_levy_non_corporate_schedule_conflict_current|mimi si kampuni, nalipa ushuru wa huduma?
+R||b|council_service_levy_in_lieu_of_produce_cess|kampuni inayolipa ushuru wa huduma inalipa pia ushuru wa mazao?
+R||b|council_hotel_levy_rate_current|ushuru wa hoteli ni 2% ya nini?
+R||b|council_pay_levies_channel|halmashauri zinaruhusiwa kukusanya mapato kielektroniki?
+R||b|market_dues_exemptions|magulio yanayosimamiwa na vijiji yanatozwa ushuru wa soko?
+R||b|paye_band_2_rate|ngazi ya pili ya PAYE ni 8%?
+R||x|paye_band_2_rate|PAYE ngazi ya pili
+R||b|paye_penalty_rate|faini ya PAYE kwa kampuni iliyochelewa ni shilingi ngapi?
+R||f|paye_penalty_rate|Adhabu ya kuchelewa kulipa PAYE kwa mtu binafsi ni kiasi gani?
+R||b|paye_personal_relief|TZS 270,000 za kwanza ndizo zisizotozwa kodi?
+R||b|paye_p9_deadline|cheti cha zuio nampa mfanyakazi aliyeacha kazi ndani ya siku ngapi?
+R||b|p45_not_tanzanian|mfanyakazi akiondoka namkabidhi cheti gani Tanzania?
+R||b|paye_nonresident_flat_rate|asiye mkazi PAYE ni 15% ya mwisho?
+R||b|paye_bands_monthly_2025_26|mshahara wa laki tano PAYE inaanzia ngazi gani?
+R||b|paye_bands_monthly_2025_26|mshahara wa milioni 1.2 una ngazi ya asilimia 30?
+R||f|paye_bands_with_examples|Ukokotozi wa PAYE kwa mshahara wa TZS 800,000 unatumia ngazi ipi?
+R||b|paye_remittance_deadline|PAYE ya Machi nalipa tarehe 7 Aprili?
+R||b|paye_base_employment_income|bonasi na kamisheni zinakatwa PAYE?
+SC||b|zanzibar_individual_income_tax_same_bands|Unguja na Pemba PAYE ni sawa na Bara?
+R||b|paye_benefits_not_taxed|chakula cha kantini ya kampuni kinatozwa PAYE?
+R||b|paye_government_employee_allowances|honoraria za mfanyakazi wa serikali zinakatwa PAYE?
+R||b|paye_car_benefit_value|gari la cc 1,500 la miaka mitatu faida yake kwa mwaka ni shilingi ngapi?
+R||b|paye_housing_benefit_value|nyumba ya mwajiri inatozwa kwa asilimia 15 ya mapato?
+R||b|paye_employer_loan_benefit|mkopo wa mwajiri wa miezi sita una PAYE?
+R||b|sdl_rate|SDL ni mafunzo asilimia 3.5?
+R||x|sdl_rate|SDL asilimia
+R||b|sdl_full_name|Skills Development Levy ni SDL?
+R||b|sdl_threshold|nina wafanyakazi 10 kamili, nalipa SDL?
+R||f|sdl_threshold|Kizingiti cha SDL ni wafanyakazi wangapi?
+R||b|sdl_threshold|nina wafanyakazi kama watano, SDL inanihusu?
+R||b|sdl_threshold|wafanyakazi wangu ni karibu kumi, SDL inaanza lini kunihusu?
+R||b|sdl_payer|SDL inakatwa kwenye mshahara wa mfanyakazi?
+R||b|sdl_payment_deadline|SDL ifikapo tarehe ngapi?
+R||b|SDL_source_law|TRA ndiyo inakusanya SDL?
+R||b|sdl_calculation_example|wafanyakazi 12 kila mmoja laki sita, SDL jumla ni kiasi gani?
+R||b|sdl_exemption_categories|shule iliyosajiliwa inalipa SDL?
+R||b|sdl_domestic_workers_scope|msaidizi wa nyumbani ananihesabu kwenye 10?
+R||b|sdl_base_includes_allowances|bonasi inaingia kwenye msingi wa SDL?
+R||b|sdl_deemed_month_of_payment|mshahara wa Desemba niliolipa Januari SDL ni ya mwezi gani?
+R||b|sdl_late_payment_consequence|riba ya SDL ni kiwango cha kisheria?
+R||b|sdl_deductible_for_income_tax|SDL ni gharama inayokatwa?
+R||b|sdl_no_return_if_not_required|waajiri wasiotakiwa kulipa SDL wasiwasilishe ritani?
+R||b|form_number_payment_credit_slip|ritani ya SDL inawasilishwa kupitia IDRAS?

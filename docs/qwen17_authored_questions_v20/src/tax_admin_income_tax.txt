@@ -1,0 +1,137 @@
+# W6 v20 authored wordings, topics tax_administration and income_tax. Format as vat.txt.
+A|tq1|b|tin_apply_deadline|nimeanza kazi, naomba TIN ndani ya siku ngapi?
+B|tq1|b|tra_tin_online_individual|TIN ya biashara ya mtu binafsi naomba wapi na nabandika barua gani?
+A|tq2|f|record_keeping_period|Rekodi za biashara zinatakiwa kuhifadhiwa kwa miaka mingapi?
+B|tq2|f|tax_no_records_penalty|Mfanyabiashara asiyetunza kumbukumbu zinazotakiwa anatozwa adhabu gani?
+A|tq3|f|commissioner_objection_deadline|Kamishna wa TRA anapaswa kuamua pingamizi la kodi ndani ya muda gani?
+B|tq3|f|objection_deposit_requirement|Ni kiasi gani kinalipwa kabla pingamizi la kodi halijakubaliwa?
+A|tq4|b|tra_return_due_dates|ritani ya PAYE na SDL inawasilishwa tarehe ngapi kila mwezi?
+B|tq4|b|tra_file_return_where|ritani ya kodi nawasilisha mtandaoni au ofisini TRA?
+A|tq5|b|tax_late_payment_interest|nikichelewa kulipa kodi natozwa riba ya kiasi gani?
+B|tq5|b|tax_interest_penalty_remission|Kamishna anaweza kusamehe riba na adhabu ya kodi?
+A|tq6|b|tra_pay_taxes_channel|kodi za TRA nalipia kupitia wapi?
+B0|tq6|b|-|nikilipia TRA kwa M-Pesa kuna ada ya ziada ya muamala?
+A|tq7|f|trab_appeal_two_steps|Rufaa kwa TRAB inafanyika kwa hatua zipi mbili?
+B0|tq7|f|-|Kesi ya rufaa TRAB inachukua muda gani kuamuliwa?
+A|iq1|b|corporate_tax_rate|kodi ya kampuni ni asilimia ngapi?
+B|iq1|b|corporate_income_tax_return|ritani ya kodi ya mapato ya kampuni naiwasilisha lini?
+A|iq2|f|presumptive_tax_ceiling|Kodi ya makadirio inamhusu mtu mwenye mauzo ya kiasi gani cha juu?
+B|iq2|f|presumptive_excluded_services|Je, kodi ya makadirio inawahusu wataalamu huru?
+A|iq3|b|depreciation_road_vehicle_cap|gari la kawaida la milioni 45, kushuka thamani kunatambua kiasi gani?
+B|iq3|b|depreciation_initial_allowance_50_percent|mashine ya kiwandani inapata posho ya awali ya asilimia ngapi?
+A|iq4|f|deduction_wholly_and_exclusively|Gharama zipi zinakatwa kwenye mapato ya biashara?
+B0|iq4|f|-|Zawadi za wateja zinakatwa kama gharama ya biashara?
+A|iq5|b|provisional_tax_instalments|kodi ya mapato kwa awamu nalipa miezi gani?
+B0|iq5|b|-|kodi ya awamu nalipa kupitia M-Pesa?
+M|tm01|b|objection_extension_statutory_right|nikiomba kuongezewa muda wa pingamizi la kodi, inawezekana?
+M|tm02|f|tin_apply_duty_scope|Ni nani anatakiwa kuomba TIN?
+M|tm03|b|late_return_penalty|nikichelewa kuwasilisha return ya kodi ya mapato, adhabu ni asilimia ngapi kwa mwezi?
+M|tm04|b|tra_portal_login|nimesahau nywila ya Taxpayer Portal ya TRA, naweka upya vipi?
+M|tm05|b|tra_payment_receipt|baada ya kulipa kodi risiti napata wapi?
+M|tm06|b|tra_pay_instalments_extension|nimeshindwa kulipa kodi kwa wakati, naomba kuongezewa muda?
+M|tm07|f|tra_company_return_filer|Kampuni ikisajiliwa BRELA, TIN yake ni ipi?
+M|tm08|b|tra_paye_sdl_monthly_return|ritani ya PAYE na SDL napeleka kupitia mfumo gani?
+M|tm09|b|tra_withholding_certificate|hati ya kodi ya zuio naipata wapi?
+M|tm10|b|tra_vat_registration_online|VAT naomba kusajili mtandaoni vipi?
+M|tm11|f|tax_currency_point_value|Sarafu moja ya adhabu za kodi ni shilingi ngapi?
+M|tm12|f|tax_false_statement_penalty|Adhabu ya kutoa taarifa ya uongo kwa TRA ni asilimia ngapi ya kodi iliyopungua?
+M|tm13|f|tax_aiding_penalty|Anayemshauri mtu kutenda kosa la kodi anaadhibiwa vipi?
+M|tm14|b|tax_provisional_underestimate_interest|makadirio yangu ya kodi ya awamu ni chini ya asilimia 80, kuna riba?
+M|tm15|f|tax_interest_penalty_assessment_notice|Taarifa ya TRA ya riba na adhabu ina maelezo gani?
+M|tm16|f|tax_late_payment_offence|Kuchelewa kulipa kodi ni kosa la jinai lini?
+M|tm17|b|tax_refund_timing_interest|nililipa kodi kupita kiasi, naomba marejesho ndani ya muda gani?
+M|tm18|f|tax_interest_current_percentage|Kiwango cha kisheria cha riba ya kodi kinatokana na nini?
+M|tm19|f|tax_penalties_apply_to_which_taxes|Adhabu za Sheria ya Usimamizi wa Kodi zinatumika kwa kodi zipi?
+M|im01|b|minimum_turnover_tax|kampuni yenye hasara miaka mitatu inalipa AMT asilimia ngapi?
+M|im02|f|loss_carryforward_finance_act_2024|Hasara za kodi zinapunguzwaje baada ya miaka minne mfululizo?
+M|im03|f|dse_25_rate_three_years_only|Kiwango cha asilimia 25 cha kampuni zilizoorodheshwa DSE kinatumika kwa miaka mingapi?
+M|im04|b|presumptive_tax_bands|mauzo yangu ya mwaka ni milioni 5, kodi ya makadirio ni kiasi gani?
+M|im05|b|individual_income_tax_return|ritani ya mtu binafsi ya kodi ya mapato naiwasilisha lini?
+M|im06|b|severance_pay_income_tax|kiinua mgongo kinakatwa kodi?
+M|im07|f|deduction_not_allowed_list|Gharama zipi hazikatwi hata zikilipwa na biashara?
+M|im08|b|deduction_fiscal_receipt_required|gharama ya biashara naikata bila risiti ya EFD?
+M|im09|b|deduction_interest_when_allowed|riba ya mkopo wa biashara inakatwa lini?
+M|im10|f|deduction_repairs_vs_improvements|Ukarabati na uboreshaji wa mali ya biashara unakatwa vipi tofauti?
+M|im11|f|deduction_trading_stock|Makato ya bidhaa za kuuza yanakokotolewaje kwa mwaka?
+M|im12|b|depreciation_classes_rates|kompyuta na magari kushuka thamani ni asilimia ngapi kwa mwaka?
+M|im13|f|deduction_charitable_gifts_limit|Michango ya hisani inakatwa hadi asilimia ngapi ya mapato?
+M|im14|b|retirement_contribution_deduction_individual|michango ya kustaafu napunguza kwenye mapato yangu?
+T|tt1|b|-|kodi ya mapato kwa mchimbaji mdogo wa madini ni asilimia ngapi?
+TA|tt1|b|corporate_tax_rate|kodi ya mapato kwa kampuni ya kawaida ni asilimia ngapi?
+T|tt2|f|-|Je, riba ya kodi kwa kampuni ya Zanzibar inakokotolewa kwa kiwango gani?
+TA|tt2|f|tax_interest_current_percentage|Je, riba ya kodi ya Tanzania Bara inakokotolewa kwa kiwango gani?
+T|tt3|b|-|nikipoteza risiti za mwaka jana, rekodi za kodi za wakulima wadogo zinahifadhiwa miaka mingapi?
+TA|tt3|b|record_keeping_period|rekodi za biashara kwa ujumla zinahifadhiwa miaka mingapi?
+T|tt4|f|-|Je, mapato ya kanisa yanayotokana na biashara yana kodi ya mapato ya kiwango gani?
+TA|tt4|f|exempt_primary_cooperative|Je, mapato ya chama cha msingi cha ushirika wa kilimo yanatozwa kodi ya mapato?
+R||b|commissioner_objection_deadline|TRA wana miezi mingapi kuamua pingamizi langu?
+R||b|trab_appeal_two_steps|rufaa TRAB ni siku 30 na 45?
+R||f|trab_appeal_two_steps|Muda wa rufaa TRAB unahesabiwa tangu tarehe gani?
+R||b|objection_deposit_requirement|kabla ya pingamizi nalipa theluthi ya kodi?
+R||f|objection_extension_statutory_right|Kamishna Mkuu anaweza kuongeza muda wa kupinga uamuzi wa kodi?
+R||b|tin_apply_deadline|TIN naomba ndani ya siku 15?
+R||x|tin_apply_deadline|TIN naipataje
+R||b|record_keeping_period|rekodi za VAT zinahifadhiwa miaka mingapi?
+R||f|record_keeping_period|Rekodi za kodi ya mapato zinahifadhiwa kuanzia tarehe gani?
+R||b|late_return_penalty|faini ya kuchelewa return ya VAT ni TZS 100,000 au 300,000?
+R||b|tin_apply_duty_scope|mwanafunzi anayeanza ajira anaomba TIN?
+R||b|tra_pay_taxes_channel|control number ya TRA natengeneza wapi?
+R||f|tra_pay_taxes_channel|Taxpayer Portal ya TRA ni anwani gani?
+R||b|tra_portal_login|jina la mtumiaji la portal ya TRA ni TIN yangu?
+R||b|tra_file_return_where|nikikosea ritani nawasilisha nyingine iliyorekebishwa?
+R||b|tra_return_due_dates|ritani ya VAT ni tarehe 20 na ya SDL tarehe 7?
+R||f|tra_return_due_dates|Ritani ya kodi ya zuio inawasilishwa tarehe ipi?
+R||b|tra_payment_receipt|risiti ya malipo ya TRA inatolewa kiotomatiki?
+R||b|tra_pay_instalments_extension|naweza kulipa kodi kwa awamu nikiomba Kamishna?
+R||b|tra_tin_online_individual|IDRAS ni nini na inahusika vipi na TIN?
+R||b|tra_company_return_filer|mkurugenzi anamteua nani kuwasilisha ritani za kampuni?
+R||b|tra_paye_sdl_monthly_return|nawasilisha PAYE na SDL kwa ritani moja?
+R||b|tra_withholding_certificate|aliyezuiwa kodi ya zuio anapata hati kutoka akaunti ipi?
+R||b|tra_vat_registration_online|nikisajiliwa VAT napewa cheti?
+R||b|tax_late_payment_interest|riba ya kodi ni discount rate ya Benki Kuu pamoja na kiasi gani?
+R||f|tax_late_payment_interest|Riba ya kodi isiyolipwa inatozwa kila mwezi kwa kiwango gani?
+R||b|tax_currency_point_value|faini ya sarafu 25 ni shilingi ngapi?
+R||b|tax_no_records_penalty|sarafu moja kwa mwezi kwa kutotunza kumbukumbu ni shilingi 20,000?
+R||b|tax_false_statement_penalty|nikidanganya TRA kwa makusudi adhabu ni 75%?
+R||b|tax_aiding_penalty|nikimshauri jirani kukwepa kodi nawajibika vipi?
+R||b|tax_provisional_underestimate_interest|kodi ya awamu nikikadiria chini ya 80% natozwa nini?
+R||b|tax_interest_penalty_remission|nina sababu ya msingi ya kuchelewa, naomba kusamehewa riba?
+R||b|tax_interest_penalty_assessment_notice|TRA wakinitoza adhabu wananipa taarifa ya maandishi?
+R||b|tax_late_payment_offence|kodi ya zaidi ya milioni moja ikichelewa kuna faini ya mahakama?
+R||b|tax_refund_timing_interest|refund ya kodi Kamishna anaamua ndani ya siku 90?
+R||b|tax_interest_current_percentage|riba ya kodi inahesabiwa na kiwango cha Benki Kuu?
+R||b|tax_penalties_apply_to_which_taxes|adhabu za TRA zinahusu PAYE na VAT zote?
+R||b|provisional_tax_instalments|awamu nne za kodi ya mapato ni mwezi wa 3, 6, 9 na 12?
+R||f|provisional_tax_instalments|Kodi ya mapato kwa awamu inalipwa mara ngapi kwa mwaka?
+R||b|minimum_turnover_tax|AMT ilipanda kutoka 0.5% hadi 1% lini?
+R||f|minimum_turnover_tax|Alternative Minimum Tax inamhusu mlipakodi gani?
+R||b|corporate_tax_rate|kampuni iliyoorodheshwa DSE inalipa kodi ya mapato kiwango gani?
+R||f|corporate_tax_rate|Kampuni yenye asilimia 25 ya hisa kwa umma hulipa kodi ya kampuni kiasi gani?
+R||b|loss_carryforward_finance_act_2024|mwaka wa tano wa hasara kodi inahesabiwa kwa asilimia 60 ya mapato?
+R||b|dse_25_rate_three_years_only|kiwango cha 25% cha DSE kinaisha baada ya miaka mitatu?
+R||b|presumptive_tax_bands|mauzo ya milioni 3 kodi ya makadirio ni sifuri?
+R||f|presumptive_tax_bands|Kodi ya makadirio kwa mauzo ya zaidi ya milioni 4 hadi 7 ni kiasi gani?
+R||b|presumptive_tax_ceiling|mauzo yangu ni milioni 150 kwa mwaka, nahusika na kodi ya makadirio?
+R||b|presumptive_excluded_services|mhasibu huru analipa kodi ya makadirio?
+R||b|individual_income_tax_return|mwaka wa mapato wa mtu binafsi ni mwaka wa kalenda?
+R||b|corporate_income_tax_return|ritani ya kampuni ni ndani ya miezi sita baada ya mwaka wa mapato?
+R||f|severance_pay_income_tax|Kiinua mgongo kinahesabiwa kama mapato ya ajira kwa PAYE?
+R||b|deduction_wholly_and_exclusively|gharama za familia yangu naziweka kwenye gharama za biashara?
+R||b|deduction_not_allowed_list|faini za serikali zinakatwa kama gharama?
+R||b|deduction_fiscal_receipt_required|risiti ya VFD inakubaliwa kama ya EFD?
+R||b|deduction_interest_when_allowed|mkopo nilitumia kununua mali ya biashara tu, riba inakatwa?
+R||b|deduction_repairs_vs_improvements|nimeboresha jengo la duka, gharama inakatwa mwaka huu huu?
+R||b|deduction_trading_stock|thamani ya mwisho ya hisa za dukani inakadiriwaje?
+R||b|depreciation_classes_rates|kundi la kwanza la mali linashuka thamani kwa kiwango gani?
+R||b|depreciation_buildings_intangibles|majengo ya kudumu yanashuka thamani kwa asilimia 5?
+R||f|depreciation_buildings_intangibles|Majengo ya kilimo na uvuvi yanashuka thamani kwa asilimia ngapi?
+R||b|depreciation_efd_and_exploration_100_percent|mashine ya EFD niliyonunua nikiwa sijasajiliwa VAT inakatwa mara moja?
+R||b|depreciation_initial_allowance_50_percent|mashine ya kufuga samaki inapata posho ya awali?
+R||b|depreciation_road_vehicle_cap|gari la milioni 30 na zaidi linakatwa lote kwa kushuka thamani?
+R||b|deduction_charitable_gifts_limit|nimechangia kanisa na shule, naweza kukata asilimia 2 ya mapato?
+R||b|loss_relief_floor_exceptions|sharti la asilimia 40 la hasara halitumiki kwa kampuni ipi?
+R||b|retirement_contribution_deduction_individual|mwajiri akilipia michango yangu ya kustaafu, inapunguza mapato jumla?
+R||b|exempt_scholarship_gift_maintenance|ufadhili wa masomo unakatwa kodi ya mapato?
+R||f|exempt_scholarship_gift_maintenance|Posho ya matunzo ya mtoto inatozwa kodi ya mapato?
+R||b|exempt_primary_cooperative|chama cha ushirika cha kilimo kinalipa kodi ya mapato?
+R||f|exempt_government_bond_interest|Riba ya hati fungani za serikali za miaka mitatu au zaidi inatozwa kodi?

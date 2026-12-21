@@ -1,0 +1,2248 @@
+{
+"items": [
+{
+"id": "vat:3",
+"rule": "A",
+"sit": "vq1",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_goods"
+],
+"q": "VAT ya zuio kwa bidhaa ni asilimia ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:4",
+"rule": "B",
+"sit": "vq1",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_remittance_deadline"
+],
+"q": "na hiyo VAT ya zuio inapelekwa TRA siku gani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:5",
+"rule": "A",
+"sit": "vq2",
+"reg": "f",
+"answering_keys": [
+"vat_return_submission_deadline"
+],
+"q": "Ritani ya VAT inapaswa kuwasilishwa tarehe ngapi ya mwezi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:6",
+"rule": "B",
+"sit": "vq2",
+"reg": "f",
+"answering_keys": [
+"vat_late_payment_consequence"
+],
+"q": "Nikichelewa kuwasilisha ritani ya VAT, adhabu yake ni nini?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:7",
+"rule": "A",
+"sit": "vq3",
+"reg": "b",
+"answering_keys": [
+"vat_registration_threshold_annual"
+],
+"q": "mauzo ya kiasi gani kwa mwaka ndiyo yanaanza kunilazimisha kusajili VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:8",
+"rule": "B",
+"sit": "vq3",
+"reg": "b",
+"answering_keys": [
+"vat_apply_within_30_days"
+],
+"q": "mauzo yamefika kiwango, ninao muda gani kuomba usajili wa VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:9",
+"rule": "A",
+"sit": "vq4",
+"reg": "f",
+"answering_keys": [
+"vat_refund_when"
+],
+"q": "Ni lini mfanyabiashara hurejeshewa fedha za VAT badala ya kubebeshwa mbele?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:10",
+"rule": "B",
+"sit": "vq4",
+"reg": "f",
+"answering_keys": [
+"vat_refund_deadline"
+],
+"q": "Ombi la kurejeshewa VAT linapaswa kuwasilishwa ndani ya muda gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:11",
+"rule": "A",
+"sit": "vq5",
+"reg": "b",
+"answering_keys": [
+"vat_deferment_form_number"
+],
+"q": "fomu ya kuomba ahirisho la VAT kwa mitambo ni ipi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:12",
+"rule": "B",
+"sit": "vq5",
+"reg": "b",
+"answering_keys": [
+"vat_deferment_minimum_value"
+],
+"q": "VAT ya kiasi gani kwa kila mashine ndiyo inastahili ahirisho?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:13",
+"rule": "A",
+"sit": "vq6",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_agent_who"
+],
+"q": "Nani anahesabiwa kuwa wakala wa kuzuia VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:14",
+"rule": "B",
+"sit": "vq6",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_certificate_needed_to_subtract"
+],
+"q": "Je, ninaweza kupunguza VAT iliyozuiwa kwenye ritani yangu bila kuwa na cheti?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:15",
+"rule": "A",
+"sit": "vq7",
+"reg": "r",
+"answering_keys": [
+"vat_late_registration_penalty"
+],
+"q": "Nikichelewa kuomba usajili wa VAT nitaadhibiwa vipi?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "vat:16",
+"rule": "B",
+"sit": "vq7",
+"reg": "r",
+"answering_keys": [
+"vat_cancel_registration"
+],
+"q": "Nimefunga duka langu, nafutaje usajili wa VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "vat:17",
+"rule": "A",
+"sit": "vq8",
+"reg": "b",
+"answering_keys": [
+"vat_exports_zero_rated"
+],
+"q": "bidhaa nikiuza nje ya nchi VAT yake ni kiasi gani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:18",
+"rule": "B",
+"sit": "vq8",
+"reg": "b",
+"answering_keys": [
+"VAT_zero_rated_vs_exempt_input_VAT"
+],
+"q": "kwa mauzo ya zero-rated, naweza kudai input VAT ya manunuzi yangu?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:19",
+"rule": "M",
+"sit": "vm01",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_services"
+],
+"q": "VAT ya zuio kwa huduma ni asilimia ngapi, mimi nauza huduma za ushauri",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:20",
+"rule": "M",
+"sit": "vm02",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_formula_correct"
+],
+"q": "Ankara yangu ya huduma ni TZS 3,000,000, zuio la VAT linahesabiwaje?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:21",
+"rule": "M",
+"sit": "vm03",
+"reg": "f",
+"answering_keys": [
+"VAT_withholding_base_disputed"
+],
+"q": "Msingi wa kukokotoa VAT ya zuio ni thamani gani ya mauzo?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:22",
+"rule": "M",
+"sit": "vm04",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_certificate_timing"
+],
+"q": "cheti cha VAT ya zuio nakipata lini?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:23",
+"rule": "M",
+"sit": "vm05",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_buyer_remits_directly"
+],
+"q": "ile VAT ya zuio, anayepeleka TRA ni mimi muuzaji au mnunuzi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:24",
+"rule": "M",
+"sit": "vm06",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_only_when_buyer_is_agent"
+],
+"q": "Mteja wangu ni kampuni binafsi, je, atanizuia VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:25",
+"rule": "M",
+"sit": "vm07",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_mixed_supply"
+],
+"q": "nauza vifaa na kazi ya kufunga pamoja, zuio la VAT linagawanywaje?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:26",
+"rule": "M",
+"sit": "vm08",
+"reg": "b",
+"answering_keys": [
+"vat_threshold_200m_july2024_increase"
+],
+"q": "kizingiti cha VAT kilipanda lini kutoka milioni 100?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:27",
+"rule": "M",
+"sit": "vm09",
+"reg": "b",
+"answering_keys": [
+"vat_registration_threshold_six_months"
+],
+"q": "nikiuza milioni 100 ndani ya miezi sita nasajili VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:28",
+"rule": "M",
+"sit": "vm10",
+"reg": "f",
+"answering_keys": [
+"vat_registration_notification_deadline_commissioner"
+],
+"q": "Kamishna akinisajili VAT mwenyewe, nitaarifiwa ndani ya siku ngapi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:29",
+"rule": "M",
+"sit": "vm11",
+"reg": "b",
+"answering_keys": [
+"vat_required_from_first_day_of_month"
+],
+"q": "nitaanza kuhesabiwa kama mlipa VAT kuanzia tarehe ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:30",
+"rule": "M",
+"sit": "vm12",
+"reg": "b",
+"answering_keys": [
+"vat_turnover_what_counts"
+],
+"q": "mauzo ya kuangalia kizingiti cha VAT yanajumuisha nini na nini?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:31",
+"rule": "M",
+"sit": "vm13",
+"reg": "f",
+"answering_keys": [
+"vat_registration_who_must"
+],
+"q": "Je, mshauri wa kodi mwenye leseni lazima ajisajili VAT hata mauzo yakiwa madogo?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:32",
+"rule": "M",
+"sit": "vm14",
+"reg": "b",
+"answering_keys": [
+"vat_voluntary_registration"
+],
+"q": "mimi nauza chini ya kizingiti, naweza kujisajili VAT kwa hiari?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:33",
+"rule": "M",
+"sit": "vm15",
+"reg": "b",
+"answering_keys": [
+"vat_change_notification_14_days"
+],
+"q": "nimehamisha ofisi, nimjulishe TRA kuhusu VAT ndani ya siku ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:34",
+"rule": "M",
+"sit": "vm16",
+"reg": "f",
+"answering_keys": [
+"vat_amend_return"
+],
+"q": "Nikigundua kosa kwenye ritani ya VAT niliyowasilisha, nalirekebishaje?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:35",
+"rule": "M",
+"sit": "vm17",
+"reg": "b",
+"answering_keys": [
+"vat_return_due_and_payment"
+],
+"q": "sina VAT ya kulipa mwezi huu, bado nawasilisha ritani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:36",
+"rule": "M",
+"sit": "vm18",
+"reg": "b",
+"answering_keys": [
+"vat_credit_sale_timing"
+],
+"q": "nimeuza kwa mkopo, VAT yake inadaiwa lini?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:37",
+"rule": "M",
+"sit": "vm19",
+"reg": "b",
+"answering_keys": [
+"input_vat_passenger_vehicle"
+],
+"q": "gari la boss la kampuni, VAT ya manunuzi yake naidai?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:38",
+"rule": "M",
+"sit": "vm20",
+"reg": "f",
+"answering_keys": [
+"vat_deferment_threshold_percentage"
+],
+"q": "Ni masharti gani ya mauzo yanayomstahilisha mtu kupata ahirisho la VAT kwa bidhaa za mtaji?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:39",
+"rule": "M",
+"sit": "vm21",
+"reg": "b",
+"answering_keys": [
+"vat_deferment_limit_date"
+],
+"q": "ahirisho la VAT la mitambo lililotengenezwa hapa nchini lina tarehe ya mwisho?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:40",
+"rule": "M",
+"sit": "vm22",
+"reg": "f",
+"answering_keys": [
+"vat_decisions_you_may_ask_about"
+],
+"q": "Ni maamuzi yapi ya VAT ninaweza kuyapinga rasmi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:41",
+"rule": "M",
+"sit": "vm23",
+"reg": "b",
+"answering_keys": [
+"vat_standard_rate"
+],
+"q": "VAT ya kawaida ni asilimia ngapi sasa hivi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:42",
+"rule": "M",
+"sit": "vm24",
+"reg": "b",
+"answering_keys": [
+"vat_reduced_rates"
+],
+"q": "kuna VAT ya asilimia 5 kwa chakula?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:43",
+"rule": "M",
+"sit": "vm25",
+"reg": "r",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "mahindi na maharage niliyovuna nikiyauza kuna VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "vat:44",
+"rule": "M",
+"sit": "vm26",
+"reg": "b",
+"answering_keys": [
+"vat_insurance_exempt_kinds"
+],
+"q": "bima ya mifugo yangu ina VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:45",
+"rule": "T",
+"sit": "vt1",
+"reg": "b",
+"answering_keys": [],
+"q": "VAT ya zuio kwa mauzo ya madini ni asilimia ngapi?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "vat:46",
+"rule": "TA",
+"sit": "vt1",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_goods"
+],
+"q": "VAT ya zuio kwa mauzo ya bidhaa za kawaida ni asilimia ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:47",
+"rule": "T",
+"sit": "vt2",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, mauzo ya huduma za utalii kwa wageni yana VAT ya kiwango maalum?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "vat:48",
+"rule": "TA",
+"sit": "vt2",
+"reg": "f",
+"answering_keys": [
+"vat_exports_zero_rated"
+],
+"q": "Mauzo ya bidhaa zinazosafirishwa nje ya nchi yanatozwa VAT kwa kiwango gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:49",
+"rule": "T",
+"sit": "vt3",
+"reg": "b",
+"answering_keys": [],
+"q": "kwenye vifaa vya kilimo kama matrekta, VAT yake ni kiasi gani?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "vat:50",
+"rule": "TA",
+"sit": "vt3",
+"reg": "b",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "kwenye mazao ya shamba kama nafaka, VAT yake ikoje?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:51",
+"rule": "T",
+"sit": "vt4",
+"reg": "b",
+"answering_keys": [],
+"q": "VAT ya zuio kwa mauzo ya Zanzibar ni kiasi gani?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "vat:52",
+"rule": "TA",
+"sit": "vt4",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_services"
+],
+"q": "VAT ya zuio kwa mauzo ya huduma Tanzania Bara ni kiasi gani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:53",
+"rule": "T",
+"sit": "vt5",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, huduma za benki zinatozwa VAT kwa kiwango gani?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "vat:54",
+"rule": "TA",
+"sit": "vt5",
+"reg": "f",
+"answering_keys": [
+"vat_insurance_exempt_kinds"
+],
+"q": "Je, bima ya maisha inatozwa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:55",
+"rule": "T",
+"sit": "vt6",
+"reg": "b",
+"answering_keys": [],
+"q": "nauza dawa za mifugo za kuagiza kutoka Kenya, VAT ya kuagiza ni kiasi gani?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "vat:56",
+"rule": "TA",
+"sit": "vt6",
+"reg": "b",
+"answering_keys": [
+"medicines_vat_exempt"
+],
+"q": "nauza dawa za binadamu zilizoidhinishwa, zinatozwa VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:57",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_standard_rate"
+],
+"q": "VAT niweke asilimia ngapi kwenye bei ya bidhaa yangu?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:58",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_standard_rate"
+],
+"q": "Kiwango cha kawaida cha ushuru wa ongezeko la thamani nchini ni kipi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:59",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"vat_standard_rate"
+],
+"q": "VAT rate?",
+"topic": "vat",
+"register": "fragment"
+},
+{
+"id": "vat:60",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_standard_rate"
+],
+"q": "bado ni 18% au imebadilika?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "vat:61",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_standard_rate"
+],
+"q": "je VAT ya malipo ya kielektroniki kwa mteja wa kawaida ni asilimia 16?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:62",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_standard_rate"
+],
+"q": "kodi ya VAT kwenye bidhaa dukani niweke asilimia ngapi mimi?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "vat:63",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_reduced_rates"
+],
+"q": "viwango vya VAT Tanzania ni vingapi na vipi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:64",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_reduced_rates"
+],
+"q": "Je, kuna kiwango cha VAT cha asilimia 10 kwa umeme?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:65",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_reduced_rates"
+],
+"q": "zero-rated na exempt ni kitu kimoja kwenye VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:66",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_goods"
+],
+"q": "nikiuza bidhaa kwa taasisi ya serikali wanazuia VAT kiasi gani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:67",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_goods"
+],
+"q": "VAT withholding kwa goods ni ngapi percent?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:68",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"vat_withholding_goods"
+],
+"q": "zuio la VAT bidhaa",
+"topic": "vat",
+"register": "fragment"
+},
+{
+"id": "vat:69",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_goods"
+],
+"q": "nimeuza bidhaa za laki 5 kwa wizara, nitazuiwa VAT asilimia ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:70",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_services"
+],
+"q": "nikitoa huduma kwa wakala wa kuzuia, VAT inazuiwa kwa kiwango gani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:71",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_services"
+],
+"q": "Asilimia ya VAT inayozuiwa kwa huduma ni ipi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:72",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_services"
+],
+"q": "VAT withholding ya service ni 6%?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:73",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_remittance_deadline"
+],
+"q": "VAT niliyozuia nampelekea TRA ndani ya siku ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:74",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_remittance_deadline"
+],
+"q": "Je, VAT ya zuio hulipwa TRA kwa tarehe ipi baada ya kipindi cha kodi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:75",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_remittance_deadline"
+],
+"q": "na taarifa ya VAT ya zuio nawasilisha lini?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:76",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_late_registration_penalty"
+],
+"q": "faini ya kuchelewa kuomba VAT ni shilingi ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:77",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_late_registration_penalty"
+],
+"q": "Kushindwa kuomba usajili wa VAT kwa uzembe kuna adhabu gani ya kifungo?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:78",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_late_registration_penalty"
+],
+"q": "alama moja ya faini kwenye VAT ni TZS ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:79",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_formula_correct"
+],
+"q": "ankara ya TZS 5,000,000 ya bidhaa, VAT ya zuio ni shilingi ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:80",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_formula_correct"
+],
+"q": "ankara ya milioni 3 ya huduma, muuzaji anapokea VAT kiasi gani baada ya zuio?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:81",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_formula_correct"
+],
+"q": "Kiwango cha zuio kinatumika kwa thamani ipi, yenye VAT au isiyo na VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:82",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_formula_correct"
+],
+"q": "3 + 15 ni nini kwenye VAT ya zuio?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:83",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_threshold_200m_july2024_increase"
+],
+"q": "GN 448Y ilibadilisha nini kwenye VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:84",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_threshold_200m_july2024_increase"
+],
+"q": "Kizingiti cha usajili wa VAT kilikuwa kiasi gani kabla ya kuongezwa?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:85",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_threshold_200m_july2024_increase"
+],
+"q": "kanuni ya 14 ya VAT ilirekebishwa lini?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:86",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"VAT_withholding_base_disputed"
+],
+"q": "VAT ya zuio ni asilimia 3 ya nini hasa?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:87",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"VAT_withholding_base_disputed"
+],
+"q": "Sheria ya Fedha 2025 inagawanyaje VAT ya asilimia 18 kati ya wakala na muuzaji?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:88",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_certificate_timing"
+],
+"q": "cheti cha VAT ya zuio kina nini ndani yake?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:89",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_certificate_timing"
+],
+"q": "Je, cheti cha zuio hutolewa tarehe ile ile ya kulipa VAT iliyozuiwa?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:90",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"VAT_zero_rated_vs_exempt_input_VAT"
+],
+"q": "nikiuza vitu vya msamaha (exempt) naweza kudai VAT ya manunuzi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:91",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"VAT_zero_rated_vs_exempt_input_VAT"
+],
+"q": "input VAT inadaiwa na nani kati ya zero-rated na exempt?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:92",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"VAT_zero_rated_vs_exempt_input_VAT"
+],
+"q": "input VAT naweza kudai?",
+"topic": "vat",
+"register": "fragment"
+},
+{
+"id": "vat:93",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_buyer_remits_directly"
+],
+"q": "nikipokea cheti cha zuio nakitumiaje kwenye ritani yangu ya VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:94",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_buyer_remits_directly"
+],
+"q": "Je, VAT ya zuio hupitia ritani ya VAT ya muuzaji?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:95",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_registration_threshold_annual"
+],
+"q": "nikiuza TZS 200,000,000 kwa mwaka nasajili VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:96",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_registration_threshold_annual"
+],
+"q": "biashara yangu ikifika mauzo ya milioni mia mbili kwa mwaka natakiwa kujisajili VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "vat:97",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_registration_threshold_annual"
+],
+"q": "kizingiti cha VAT ni mauzo mangapi kwa mwaka?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:98",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_registration_threshold_annual"
+],
+"q": "Mauzo ya kiasi gani katika miezi kumi na miwili yanamlazimisha mfanyabiashara kusajili VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:99",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_registration_threshold_six_months"
+],
+"q": "VAT threshold ya miezi 6 ni shilingi ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:100",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_registration_threshold_six_months"
+],
+"q": "nimeuza milioni 100 ndani ya miezi 6, nasajili VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:101",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_registration_notification_deadline_commissioner"
+],
+"q": "TRA wakinisajili VAT bila kuomba nitajulishwa ndani ya muda gani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:102",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_return_submission_deadline"
+],
+"q": "return ya VAT inaisha tarehe ngapi kila mwezi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:103",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_return_submission_deadline"
+],
+"q": "Mwisho wa kuwasilisha ritani ya VAT ya mauzo ya ndani ni siku ipi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:104",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"vat_return_submission_deadline"
+],
+"q": "VAT tarehe ngapi",
+"topic": "vat",
+"register": "fragment"
+},
+{
+"id": "vat:105",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_return_submission_deadline"
+],
+"q": "VAT ya mauzo ya ndani nalipa na kuwasilisha lini?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:106",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_deferment_limit_date"
+],
+"q": "ahirisho la VAT la bidhaa za mtaji lililotengenezwa Tanzania linaisha lini?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:107",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_deferment_limit_date"
+],
+"q": "Ni nani anaomba idhini ya kuahirisha VAT ya bidhaa za mtaji?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:108",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_deferment_threshold_percentage"
+],
+"q": "asilimia 90 kwenye ahirisho la VAT ni ya nini?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:109",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_deferment_threshold_percentage"
+],
+"q": "Je, ni masharti gani anayotakiwa kutimiza mwombaji wa ahirisho la VAT kwa bidhaa za mtaji?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:110",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_deferment_minimum_value"
+],
+"q": "VAT ya milioni 10 kwa kila kipande cha mtambo inastahili ahirisho?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:111",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_deferment_minimum_value"
+],
+"q": "kiwango cha chini cha VAT kwa ahirisho ni shilingi ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:112",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_deferment_form_number"
+],
+"q": "ITX.247.02.E ni fomu ya nini?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "vat:113",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_deferment_form_number"
+],
+"q": "Ombi la ahirisho la VAT linajazwa kwenye fomu gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:114",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_registration_who_must"
+],
+"q": "mtoa huduma wa kitaalamu mwenye leseni anasajili VAT hata akiuza kidogo?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:115",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_registration_who_must"
+],
+"q": "Je, taasisi ya Serikali inayofanya shughuli za kiuchumi inatakiwa kusajiliwa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:116",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_registration_who_must"
+],
+"q": "Kamishna anaweza kunisajili VAT kama bado sijaanza biashara?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:117",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_refund_when"
+],
+"q": "VAT ya ziada inabebwa mbele hadi vipindi vingapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:118",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_refund_when"
+],
+"q": "Ni sharti gani linamfanya mlipakodi astahili marejesho ya fedha taslimu ya VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:119",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_refund_when"
+],
+"q": "nauza nje kwa asilimia 50 ya mauzo yangu, nastahili refund ya VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:120",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_refund_deadline"
+],
+"q": "refund ya VAT naomba ndani ya miaka mingapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:121",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_refund_deadline"
+],
+"q": "Kamishna huchukua siku ngapi kutoa uamuzi wa ombi la kurejeshewa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:122",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_refund_deadline"
+],
+"q": "nililipa VAT zaidi kwenye return, naweza kurudishiwa?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:123",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_credit_sale_timing"
+],
+"q": "nimetoa invoice mteja hajalipa bado, VAT nalipa sasa?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:124",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_credit_sale_timing"
+],
+"q": "Muda wa kodi ya VAT kwa mauzo ya mkopo unaanza lini?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:125",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_credit_sale_timing"
+],
+"q": "mteja amelipa nusu tu, VAT ya hiyo nusu inadaiwa?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:126",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"input_vat_passenger_vehicle"
+],
+"q": "nina kampuni ya teksi, naweza kudai VAT ya gari nililonunua?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:127",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"input_vat_passenger_vehicle"
+],
+"q": "Je, VAT ya vipuri vya gari la abiria la kampuni inadaiwa?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:128",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"input_vat_passenger_vehicle"
+],
+"q": "burudani za wateja VAT yake naidai?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:129",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_voluntary_registration"
+],
+"q": "naweza kuomba VAT mapema kabla sijafikia kizingiti?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:130",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_voluntary_registration"
+],
+"q": "Je, Sheria ya VAT inaruhusu usajili wa hiari kwa mfanyabiashara aliye chini ya kizingiti?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:131",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_mixed_supply"
+],
+"q": "3:2 kwenye VAT ya zuio ni nini?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:132",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_mixed_supply"
+],
+"q": "Mauzo ya bidhaa na huduma pamoja yanazuiwa VAT vipi tangu Julai 2026?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:133",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"medical_services_vat_exempt"
+],
+"q": "kliniki yangu binafsi inatozwa VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:134",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"medical_services_vat_exempt"
+],
+"q": "Huduma za afya zinasamehewa VAT chini ya masharti gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:135",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"medical_services_vat_exempt"
+],
+"q": "daktari aliyesajiliwa anayefanya kazi hospitali ya kibinafsi, huduma zake zina VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:136",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"medicines_vat_exempt"
+],
+"q": "dawa za duka la dawa zina VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:137",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"medicines_vat_exempt"
+],
+"q": "Dawa za mifugo zilizoidhinishwa na Waziri zinatozwa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:138",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"medicines_vat_exempt"
+],
+"q": "vifaa tiba kama sindano vinatozwa VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:139",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "maziwa ya ng'ombe nikiuza yana VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "vat:140",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "unga wa mahindi una VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:141",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "Je, korosho ghafi zinatozwa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:142",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "nauza samaki na mboga sokoni, nalipa VAT?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "vat:143",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "kahawa na chai VAT yake ikoje?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:144",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_exports_zero_rated"
+],
+"q": "mteja wa nje akinunua bidhaa zangu, nitatoza VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:145",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_exports_zero_rated"
+],
+"q": "Bidhaa zinazouzwa kwa mtalii na muuzaji wa duty-free zinatozwa VAT kiwango gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:146",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_exports_zero_rated"
+],
+"q": "nasafirisha mizigo Kongo, VAT ni 0%?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:147",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_education_services_exempt"
+],
+"q": "ada ya shule ya msingi binafsi ina VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:148",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_education_services_exempt"
+],
+"q": "Mafunzo ya ufundi stadi yaliyoidhinishwa yanatozwa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:149",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_education_services_exempt"
+],
+"q": "chuo cha ufundi cha watu wenye ulemavu kina VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:150",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_residential_property_exempt"
+],
+"q": "nakodisha nyumba ya kuishi, VAT inahusika?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:151",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_residential_property_exempt"
+],
+"q": "Uuzaji wa nyumba mpya iliyojengwa unasamehewa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:152",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_residential_property_exempt"
+],
+"q": "nauza kiwanja wazi, nalipa VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:153",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_residential_property_exempt"
+],
+"q": "nyumba ya milioni 50 inayouzwa na msanidi ina VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:154",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_insurance_exempt_kinds"
+],
+"q": "bima ya afya ina VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:155",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_insurance_exempt_kinds"
+],
+"q": "Bima mtawanyo (reinsurance) imesamehewa VAT tangu lini?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:156",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_insurance_exempt_kinds"
+],
+"q": "bima ya ajali za wafanyakazi na VAT ikoje?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:157",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_exempt_education_materials"
+],
+"q": "vitabu vya shule vinatozwa VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:158",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_exempt_education_materials"
+],
+"q": "Magazeti yanayochapishwa nchini yanasamehewa VAT chini ya sharti gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:159",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_exempt_education_materials"
+],
+"q": "kamusi na ramani zina VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:160",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_exempt_education_materials_other"
+],
+"q": "vitabu vya kuchora vya watoto vina VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:161",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_exempt_education_materials_other"
+],
+"q": "Karatasi za maswali ya mtihani zinatozwa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:162",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_exempt_education_materials_other"
+],
+"q": "chati za kufundishia VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:163",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_late_payment_consequence"
+],
+"q": "nikichelewa kulipa VAT nitatozwa riba na adhabu gani kila mwezi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:164",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_late_payment_consequence"
+],
+"q": "Adhabu ya kuchelewa kuwasilisha ritani ya VAT kwa kampuni ni kiasi gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:165",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_late_payment_consequence"
+],
+"q": "faini ya laki 3 kwenye VAT ni kwa nani?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:166",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_return_due_and_payment"
+],
+"q": "tarehe 20 ikiwa Jumapili nawasilisha VAT lini?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:167",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_return_due_and_payment"
+],
+"q": "Je, ninatakiwa kuwasilisha ritani ya VAT hata kama sina VAT ya kulipa?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:168",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_return_due_and_payment"
+],
+"q": "VAT nalipa lini kwa mwezi uliopita?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:169",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_amend_return"
+],
+"q": "nina muda gani kurekebisha ritani ya VAT iliyokosewa?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:170",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_amend_return"
+],
+"q": "Kamishna Mkuu anaamua ndani ya siku ngapi ombi la kurekebisha ritani ya VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:171",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_amend_return"
+],
+"q": "nikirekebisha kabla ya ukaguzi, nalipa riba?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "vat:172",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_decisions_you_may_ask_about"
+],
+"q": "nikikataliwa refund ya VAT naweza kuomba mapitio?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:173",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_decisions_you_may_ask_about"
+],
+"q": "Je, uamuzi wa kutosamehe riba ni uamuzi wa kodi unaoweza kupingwa?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:174",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_apply_within_30_days"
+],
+"q": "nimefikisha kizingiti jana, naomba usajili wa VAT lini?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:175",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_apply_within_30_days"
+],
+"q": "Mwakilishi wangu anaweza kuwasilisha ombi la usajili wa VAT kwa niaba yangu?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:176",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_required_from_first_day_of_month"
+],
+"q": "VAT inaanza kunibana mwezi gani baada ya kufikia kizingiti?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:177",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_required_from_first_day_of_month"
+],
+"q": "mauzo ya miezi 6 yamefika milioni 100, VAT naanza lini?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:178",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_turnover_what_counts"
+],
+"q": "mauzo ya mali ya mtaji yanahesabiwa kwenye kizingiti cha VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:179",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_turnover_what_counts"
+],
+"q": "Huduma zilizonunuliwa kutoka nje ya nchi zinahesabiwa katika mauzo ya kizingiti cha VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:180",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_turnover_what_counts"
+],
+"q": "mauzo yaliyosamehewa VAT nayahesabu kwenye kizingiti?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:181",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_change_notification_14_days"
+],
+"q": "nikibadilisha jina la biashara namjulisha Kamishna kwa maandishi lini?",
+"topic": "vat",
+"register": "rural_conversational"
+},
+{
+"id": "vat:182",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_change_notification_14_days"
+],
+"q": "Mabadiliko gani ya mlipakodi wa VAT lazima yatolewe taarifa ndani ya siku 14?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:183",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_cancel_registration"
+],
+"q": "nimeacha kuuza kabisa, naomba kufutiwa VAT ndani ya siku ngapi?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:184",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_cancel_registration"
+],
+"q": "Mlipakodi akishindwa kudumisha kizingiti anaweza kuomba kufutiwa usajili wa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:185",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_agent_who"
+],
+"q": "taasisi ya serikali inayojikusanyia mapato ni wakala wa kuzuia VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:186",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_agent_who"
+],
+"q": "Kamishna Mkuu anaweza kumteua mtu aliyesajiliwa kuwa wakala wa kuzuia VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "vat:187",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_only_when_buyer_is_agent"
+],
+"q": "nauzia mteja wa kawaida, natoza VAT ya 18% kamili?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:188",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_only_when_buyer_is_agent"
+],
+"q": "mteja wangu ni mtu binafsi, hakuna zuio la VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:189",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"vat_withholding_certificate_needed_to_subtract"
+],
+"q": "cheti cha zuio kikikosa taarifa, nakitumia kupunguza VAT?",
+"topic": "vat",
+"register": "business_market"
+},
+{
+"id": "vat:190",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_certificate_needed_to_subtract"
+],
+"q": "Ni sharti gani nitimize ili kupunguza kiasi kilichozuiwa kwenye ritani ya VAT?",
+"topic": "vat",
+"register": "formal"
+}
+]
+}

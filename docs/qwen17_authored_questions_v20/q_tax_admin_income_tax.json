@@ -1,0 +1,1620 @@
+{
+"items": [
+{
+"id": "tax_admin_income_tax:2",
+"rule": "A",
+"sit": "tq1",
+"reg": "b",
+"answering_keys": [
+"tin_apply_deadline"
+],
+"q": "nimeanza kazi, naomba TIN ndani ya siku ngapi?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:3",
+"rule": "B",
+"sit": "tq1",
+"reg": "b",
+"answering_keys": [
+"tra_tin_online_individual"
+],
+"q": "TIN ya biashara ya mtu binafsi naomba wapi na nabandika barua gani?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:4",
+"rule": "A",
+"sit": "tq2",
+"reg": "f",
+"answering_keys": [
+"record_keeping_period"
+],
+"q": "Rekodi za biashara zinatakiwa kuhifadhiwa kwa miaka mingapi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:5",
+"rule": "B",
+"sit": "tq2",
+"reg": "f",
+"answering_keys": [
+"tax_no_records_penalty"
+],
+"q": "Mfanyabiashara asiyetunza kumbukumbu zinazotakiwa anatozwa adhabu gani?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:6",
+"rule": "A",
+"sit": "tq3",
+"reg": "f",
+"answering_keys": [
+"commissioner_objection_deadline"
+],
+"q": "Kamishna wa TRA anapaswa kuamua pingamizi la kodi ndani ya muda gani?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:7",
+"rule": "B",
+"sit": "tq3",
+"reg": "f",
+"answering_keys": [
+"objection_deposit_requirement"
+],
+"q": "Ni kiasi gani kinalipwa kabla pingamizi la kodi halijakubaliwa?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:8",
+"rule": "A",
+"sit": "tq4",
+"reg": "b",
+"answering_keys": [
+"tra_return_due_dates"
+],
+"q": "ritani ya PAYE na SDL inawasilishwa tarehe ngapi kila mwezi?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:9",
+"rule": "B",
+"sit": "tq4",
+"reg": "b",
+"answering_keys": [
+"tra_file_return_where"
+],
+"q": "ritani ya kodi nawasilisha mtandaoni au ofisini TRA?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:10",
+"rule": "A",
+"sit": "tq5",
+"reg": "b",
+"answering_keys": [
+"tax_late_payment_interest"
+],
+"q": "nikichelewa kulipa kodi natozwa riba ya kiasi gani?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:11",
+"rule": "B",
+"sit": "tq5",
+"reg": "b",
+"answering_keys": [
+"tax_interest_penalty_remission"
+],
+"q": "Kamishna anaweza kusamehe riba na adhabu ya kodi?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:12",
+"rule": "A",
+"sit": "tq6",
+"reg": "b",
+"answering_keys": [
+"tra_pay_taxes_channel"
+],
+"q": "kodi za TRA nalipia kupitia wapi?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:13",
+"rule": "B0",
+"sit": "tq6",
+"reg": "b",
+"answering_keys": [],
+"q": "nikilipia TRA kwa M-Pesa kuna ada ya ziada ya muamala?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:14",
+"rule": "A",
+"sit": "tq7",
+"reg": "f",
+"answering_keys": [
+"trab_appeal_two_steps"
+],
+"q": "Rufaa kwa TRAB inafanyika kwa hatua zipi mbili?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:15",
+"rule": "B0",
+"sit": "tq7",
+"reg": "f",
+"answering_keys": [],
+"q": "Kesi ya rufaa TRAB inachukua muda gani kuamuliwa?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:16",
+"rule": "A",
+"sit": "iq1",
+"reg": "b",
+"answering_keys": [
+"corporate_tax_rate"
+],
+"q": "kodi ya kampuni ni asilimia ngapi?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:17",
+"rule": "B",
+"sit": "iq1",
+"reg": "b",
+"answering_keys": [
+"corporate_income_tax_return"
+],
+"q": "ritani ya kodi ya mapato ya kampuni naiwasilisha lini?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:18",
+"rule": "A",
+"sit": "iq2",
+"reg": "f",
+"answering_keys": [
+"presumptive_tax_ceiling"
+],
+"q": "Kodi ya makadirio inamhusu mtu mwenye mauzo ya kiasi gani cha juu?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:19",
+"rule": "B",
+"sit": "iq2",
+"reg": "f",
+"answering_keys": [
+"presumptive_excluded_services"
+],
+"q": "Je, kodi ya makadirio inawahusu wataalamu huru?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:20",
+"rule": "A",
+"sit": "iq3",
+"reg": "b",
+"answering_keys": [
+"depreciation_road_vehicle_cap"
+],
+"q": "gari la kawaida la milioni 45, kushuka thamani kunatambua kiasi gani?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:21",
+"rule": "B",
+"sit": "iq3",
+"reg": "b",
+"answering_keys": [
+"depreciation_initial_allowance_50_percent"
+],
+"q": "mashine ya kiwandani inapata posho ya awali ya asilimia ngapi?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:22",
+"rule": "A",
+"sit": "iq4",
+"reg": "f",
+"answering_keys": [
+"deduction_wholly_and_exclusively"
+],
+"q": "Gharama zipi zinakatwa kwenye mapato ya biashara?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:23",
+"rule": "B0",
+"sit": "iq4",
+"reg": "f",
+"answering_keys": [],
+"q": "Zawadi za wateja zinakatwa kama gharama ya biashara?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:24",
+"rule": "A",
+"sit": "iq5",
+"reg": "b",
+"answering_keys": [
+"provisional_tax_instalments"
+],
+"q": "kodi ya mapato kwa awamu nalipa miezi gani?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:25",
+"rule": "B0",
+"sit": "iq5",
+"reg": "b",
+"answering_keys": [],
+"q": "kodi ya awamu nalipa kupitia M-Pesa?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:26",
+"rule": "M",
+"sit": "tm01",
+"reg": "b",
+"answering_keys": [
+"objection_extension_statutory_right"
+],
+"q": "nikiomba kuongezewa muda wa pingamizi la kodi, inawezekana?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:27",
+"rule": "M",
+"sit": "tm02",
+"reg": "f",
+"answering_keys": [
+"tin_apply_duty_scope"
+],
+"q": "Ni nani anatakiwa kuomba TIN?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:28",
+"rule": "M",
+"sit": "tm03",
+"reg": "b",
+"answering_keys": [
+"late_return_penalty"
+],
+"q": "nikichelewa kuwasilisha return ya kodi ya mapato, adhabu ni asilimia ngapi kwa mwezi?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:29",
+"rule": "M",
+"sit": "tm04",
+"reg": "b",
+"answering_keys": [
+"tra_portal_login"
+],
+"q": "nimesahau nywila ya Taxpayer Portal ya TRA, naweka upya vipi?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:30",
+"rule": "M",
+"sit": "tm05",
+"reg": "b",
+"answering_keys": [
+"tra_payment_receipt"
+],
+"q": "baada ya kulipa kodi risiti napata wapi?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:31",
+"rule": "M",
+"sit": "tm06",
+"reg": "b",
+"answering_keys": [
+"tra_pay_instalments_extension"
+],
+"q": "nimeshindwa kulipa kodi kwa wakati, naomba kuongezewa muda?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:32",
+"rule": "M",
+"sit": "tm07",
+"reg": "f",
+"answering_keys": [
+"tra_company_return_filer"
+],
+"q": "Kampuni ikisajiliwa BRELA, TIN yake ni ipi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:33",
+"rule": "M",
+"sit": "tm08",
+"reg": "b",
+"answering_keys": [
+"tra_paye_sdl_monthly_return"
+],
+"q": "ritani ya PAYE na SDL napeleka kupitia mfumo gani?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:34",
+"rule": "M",
+"sit": "tm09",
+"reg": "b",
+"answering_keys": [
+"tra_withholding_certificate"
+],
+"q": "hati ya kodi ya zuio naipata wapi?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:35",
+"rule": "M",
+"sit": "tm10",
+"reg": "b",
+"answering_keys": [
+"tra_vat_registration_online"
+],
+"q": "VAT naomba kusajili mtandaoni vipi?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:36",
+"rule": "M",
+"sit": "tm11",
+"reg": "f",
+"answering_keys": [
+"tax_currency_point_value"
+],
+"q": "Sarafu moja ya adhabu za kodi ni shilingi ngapi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:37",
+"rule": "M",
+"sit": "tm12",
+"reg": "f",
+"answering_keys": [
+"tax_false_statement_penalty"
+],
+"q": "Adhabu ya kutoa taarifa ya uongo kwa TRA ni asilimia ngapi ya kodi iliyopungua?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:38",
+"rule": "M",
+"sit": "tm13",
+"reg": "f",
+"answering_keys": [
+"tax_aiding_penalty"
+],
+"q": "Anayemshauri mtu kutenda kosa la kodi anaadhibiwa vipi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:39",
+"rule": "M",
+"sit": "tm14",
+"reg": "b",
+"answering_keys": [
+"tax_provisional_underestimate_interest"
+],
+"q": "makadirio yangu ya kodi ya awamu ni chini ya asilimia 80, kuna riba?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:40",
+"rule": "M",
+"sit": "tm15",
+"reg": "f",
+"answering_keys": [
+"tax_interest_penalty_assessment_notice"
+],
+"q": "Taarifa ya TRA ya riba na adhabu ina maelezo gani?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:41",
+"rule": "M",
+"sit": "tm16",
+"reg": "f",
+"answering_keys": [
+"tax_late_payment_offence"
+],
+"q": "Kuchelewa kulipa kodi ni kosa la jinai lini?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:42",
+"rule": "M",
+"sit": "tm17",
+"reg": "b",
+"answering_keys": [
+"tax_refund_timing_interest"
+],
+"q": "nililipa kodi kupita kiasi, naomba marejesho ndani ya muda gani?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:43",
+"rule": "M",
+"sit": "tm18",
+"reg": "f",
+"answering_keys": [
+"tax_interest_current_percentage"
+],
+"q": "Kiwango cha kisheria cha riba ya kodi kinatokana na nini?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:44",
+"rule": "M",
+"sit": "tm19",
+"reg": "f",
+"answering_keys": [
+"tax_penalties_apply_to_which_taxes"
+],
+"q": "Adhabu za Sheria ya Usimamizi wa Kodi zinatumika kwa kodi zipi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:45",
+"rule": "M",
+"sit": "im01",
+"reg": "b",
+"answering_keys": [
+"minimum_turnover_tax"
+],
+"q": "kampuni yenye hasara miaka mitatu inalipa AMT asilimia ngapi?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:46",
+"rule": "M",
+"sit": "im02",
+"reg": "f",
+"answering_keys": [
+"loss_carryforward_finance_act_2024"
+],
+"q": "Hasara za kodi zinapunguzwaje baada ya miaka minne mfululizo?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:47",
+"rule": "M",
+"sit": "im03",
+"reg": "f",
+"answering_keys": [
+"dse_25_rate_three_years_only"
+],
+"q": "Kiwango cha asilimia 25 cha kampuni zilizoorodheshwa DSE kinatumika kwa miaka mingapi?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:48",
+"rule": "M",
+"sit": "im04",
+"reg": "b",
+"answering_keys": [
+"presumptive_tax_bands"
+],
+"q": "mauzo yangu ya mwaka ni milioni 5, kodi ya makadirio ni kiasi gani?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:49",
+"rule": "M",
+"sit": "im05",
+"reg": "b",
+"answering_keys": [
+"individual_income_tax_return"
+],
+"q": "ritani ya mtu binafsi ya kodi ya mapato naiwasilisha lini?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:50",
+"rule": "M",
+"sit": "im06",
+"reg": "b",
+"answering_keys": [
+"severance_pay_income_tax"
+],
+"q": "kiinua mgongo kinakatwa kodi?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:51",
+"rule": "M",
+"sit": "im07",
+"reg": "f",
+"answering_keys": [
+"deduction_not_allowed_list"
+],
+"q": "Gharama zipi hazikatwi hata zikilipwa na biashara?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:52",
+"rule": "M",
+"sit": "im08",
+"reg": "b",
+"answering_keys": [
+"deduction_fiscal_receipt_required"
+],
+"q": "gharama ya biashara naikata bila risiti ya EFD?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:53",
+"rule": "M",
+"sit": "im09",
+"reg": "b",
+"answering_keys": [
+"deduction_interest_when_allowed"
+],
+"q": "riba ya mkopo wa biashara inakatwa lini?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:54",
+"rule": "M",
+"sit": "im10",
+"reg": "f",
+"answering_keys": [
+"deduction_repairs_vs_improvements"
+],
+"q": "Ukarabati na uboreshaji wa mali ya biashara unakatwa vipi tofauti?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:55",
+"rule": "M",
+"sit": "im11",
+"reg": "f",
+"answering_keys": [
+"deduction_trading_stock"
+],
+"q": "Makato ya bidhaa za kuuza yanakokotolewaje kwa mwaka?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:56",
+"rule": "M",
+"sit": "im12",
+"reg": "b",
+"answering_keys": [
+"depreciation_classes_rates"
+],
+"q": "kompyuta na magari kushuka thamani ni asilimia ngapi kwa mwaka?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:57",
+"rule": "M",
+"sit": "im13",
+"reg": "f",
+"answering_keys": [
+"deduction_charitable_gifts_limit"
+],
+"q": "Michango ya hisani inakatwa hadi asilimia ngapi ya mapato?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:58",
+"rule": "M",
+"sit": "im14",
+"reg": "b",
+"answering_keys": [
+"retirement_contribution_deduction_individual"
+],
+"q": "michango ya kustaafu napunguza kwenye mapato yangu?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:59",
+"rule": "T",
+"sit": "tt1",
+"reg": "b",
+"answering_keys": [],
+"q": "kodi ya mapato kwa mchimbaji mdogo wa madini ni asilimia ngapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:60",
+"rule": "TA",
+"sit": "tt1",
+"reg": "b",
+"answering_keys": [
+"corporate_tax_rate"
+],
+"q": "kodi ya mapato kwa kampuni ya kawaida ni asilimia ngapi?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:61",
+"rule": "T",
+"sit": "tt2",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, riba ya kodi kwa kampuni ya Zanzibar inakokotolewa kwa kiwango gani?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:62",
+"rule": "TA",
+"sit": "tt2",
+"reg": "f",
+"answering_keys": [
+"tax_interest_current_percentage"
+],
+"q": "Je, riba ya kodi ya Tanzania Bara inakokotolewa kwa kiwango gani?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:63",
+"rule": "T",
+"sit": "tt3",
+"reg": "b",
+"answering_keys": [],
+"q": "nikipoteza risiti za mwaka jana, rekodi za kodi za wakulima wadogo zinahifadhiwa miaka mingapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:64",
+"rule": "TA",
+"sit": "tt3",
+"reg": "b",
+"answering_keys": [
+"record_keeping_period"
+],
+"q": "rekodi za biashara kwa ujumla zinahifadhiwa miaka mingapi?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:65",
+"rule": "T",
+"sit": "tt4",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, mapato ya kanisa yanayotokana na biashara yana kodi ya mapato ya kiwango gani?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:66",
+"rule": "TA",
+"sit": "tt4",
+"reg": "f",
+"answering_keys": [
+"exempt_primary_cooperative"
+],
+"q": "Je, mapato ya chama cha msingi cha ushirika wa kilimo yanatozwa kodi ya mapato?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:67",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"commissioner_objection_deadline"
+],
+"q": "TRA wana miezi mingapi kuamua pingamizi langu?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:68",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"trab_appeal_two_steps"
+],
+"q": "rufaa TRAB ni siku 30 na 45?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:69",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"trab_appeal_two_steps"
+],
+"q": "Muda wa rufaa TRAB unahesabiwa tangu tarehe gani?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:70",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"objection_deposit_requirement"
+],
+"q": "kabla ya pingamizi nalipa theluthi ya kodi?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:71",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"objection_extension_statutory_right"
+],
+"q": "Kamishna Mkuu anaweza kuongeza muda wa kupinga uamuzi wa kodi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:72",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tin_apply_deadline"
+],
+"q": "TIN naomba ndani ya siku 15?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:73",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"tin_apply_deadline"
+],
+"q": "TIN naipataje",
+"topic": "tax_administration",
+"register": "fragment"
+},
+{
+"id": "tax_admin_income_tax:74",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"record_keeping_period"
+],
+"q": "rekodi za VAT zinahifadhiwa miaka mingapi?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:75",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"record_keeping_period"
+],
+"q": "Rekodi za kodi ya mapato zinahifadhiwa kuanzia tarehe gani?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:76",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"late_return_penalty"
+],
+"q": "faini ya kuchelewa return ya VAT ni TZS 100,000 au 300,000?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:77",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tin_apply_duty_scope"
+],
+"q": "mwanafunzi anayeanza ajira anaomba TIN?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:78",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_pay_taxes_channel"
+],
+"q": "control number ya TRA natengeneza wapi?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:79",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tra_pay_taxes_channel"
+],
+"q": "Taxpayer Portal ya TRA ni anwani gani?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:80",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_portal_login"
+],
+"q": "jina la mtumiaji la portal ya TRA ni TIN yangu?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:81",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_file_return_where"
+],
+"q": "nikikosea ritani nawasilisha nyingine iliyorekebishwa?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:82",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_return_due_dates"
+],
+"q": "ritani ya VAT ni tarehe 20 na ya SDL tarehe 7?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:83",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tra_return_due_dates"
+],
+"q": "Ritani ya kodi ya zuio inawasilishwa tarehe ipi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:84",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_payment_receipt"
+],
+"q": "risiti ya malipo ya TRA inatolewa kiotomatiki?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:85",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_pay_instalments_extension"
+],
+"q": "naweza kulipa kodi kwa awamu nikiomba Kamishna?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:86",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_tin_online_individual"
+],
+"q": "IDRAS ni nini na inahusika vipi na TIN?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:87",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_company_return_filer"
+],
+"q": "mkurugenzi anamteua nani kuwasilisha ritani za kampuni?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:88",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_paye_sdl_monthly_return"
+],
+"q": "nawasilisha PAYE na SDL kwa ritani moja?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:89",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_withholding_certificate"
+],
+"q": "aliyezuiwa kodi ya zuio anapata hati kutoka akaunti ipi?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:90",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tra_vat_registration_online"
+],
+"q": "nikisajiliwa VAT napewa cheti?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:91",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_late_payment_interest"
+],
+"q": "riba ya kodi ni discount rate ya Benki Kuu pamoja na kiasi gani?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:92",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tax_late_payment_interest"
+],
+"q": "Riba ya kodi isiyolipwa inatozwa kila mwezi kwa kiwango gani?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:93",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_currency_point_value"
+],
+"q": "faini ya sarafu 25 ni shilingi ngapi?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:94",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_no_records_penalty"
+],
+"q": "sarafu moja kwa mwezi kwa kutotunza kumbukumbu ni shilingi 20,000?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:95",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_false_statement_penalty"
+],
+"q": "nikidanganya TRA kwa makusudi adhabu ni 75%?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:96",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_aiding_penalty"
+],
+"q": "nikimshauri jirani kukwepa kodi nawajibika vipi?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:97",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_provisional_underestimate_interest"
+],
+"q": "kodi ya awamu nikikadiria chini ya 80% natozwa nini?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:98",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_interest_penalty_remission"
+],
+"q": "nina sababu ya msingi ya kuchelewa, naomba kusamehewa riba?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:99",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_interest_penalty_assessment_notice"
+],
+"q": "TRA wakinitoza adhabu wananipa taarifa ya maandishi?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:100",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_late_payment_offence"
+],
+"q": "kodi ya zaidi ya milioni moja ikichelewa kuna faini ya mahakama?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:101",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_refund_timing_interest"
+],
+"q": "refund ya kodi Kamishna anaamua ndani ya siku 90?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:102",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_interest_current_percentage"
+],
+"q": "riba ya kodi inahesabiwa na kiwango cha Benki Kuu?",
+"topic": "tax_administration",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:103",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"tax_penalties_apply_to_which_taxes"
+],
+"q": "adhabu za TRA zinahusu PAYE na VAT zote?",
+"topic": "tax_administration",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:104",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"provisional_tax_instalments"
+],
+"q": "awamu nne za kodi ya mapato ni mwezi wa 3, 6, 9 na 12?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:105",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"provisional_tax_instalments"
+],
+"q": "Kodi ya mapato kwa awamu inalipwa mara ngapi kwa mwaka?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:106",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"minimum_turnover_tax"
+],
+"q": "AMT ilipanda kutoka 0.5% hadi 1% lini?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:107",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"minimum_turnover_tax"
+],
+"q": "Alternative Minimum Tax inamhusu mlipakodi gani?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:108",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"corporate_tax_rate"
+],
+"q": "kampuni iliyoorodheshwa DSE inalipa kodi ya mapato kiwango gani?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:109",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"corporate_tax_rate"
+],
+"q": "Kampuni yenye asilimia 25 ya hisa kwa umma hulipa kodi ya kampuni kiasi gani?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:110",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"loss_carryforward_finance_act_2024"
+],
+"q": "mwaka wa tano wa hasara kodi inahesabiwa kwa asilimia 60 ya mapato?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:111",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"dse_25_rate_three_years_only"
+],
+"q": "kiwango cha 25% cha DSE kinaisha baada ya miaka mitatu?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:112",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"presumptive_tax_bands"
+],
+"q": "mauzo ya milioni 3 kodi ya makadirio ni sifuri?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:113",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"presumptive_tax_bands"
+],
+"q": "Kodi ya makadirio kwa mauzo ya zaidi ya milioni 4 hadi 7 ni kiasi gani?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:114",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"presumptive_tax_ceiling"
+],
+"q": "mauzo yangu ni milioni 150 kwa mwaka, nahusika na kodi ya makadirio?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:115",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"presumptive_excluded_services"
+],
+"q": "mhasibu huru analipa kodi ya makadirio?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:116",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"individual_income_tax_return"
+],
+"q": "mwaka wa mapato wa mtu binafsi ni mwaka wa kalenda?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:117",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"corporate_income_tax_return"
+],
+"q": "ritani ya kampuni ni ndani ya miezi sita baada ya mwaka wa mapato?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:118",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"severance_pay_income_tax"
+],
+"q": "Kiinua mgongo kinahesabiwa kama mapato ya ajira kwa PAYE?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:119",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"deduction_wholly_and_exclusively"
+],
+"q": "gharama za familia yangu naziweka kwenye gharama za biashara?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:120",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"deduction_not_allowed_list"
+],
+"q": "faini za serikali zinakatwa kama gharama?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:121",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"deduction_fiscal_receipt_required"
+],
+"q": "risiti ya VFD inakubaliwa kama ya EFD?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:122",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"deduction_interest_when_allowed"
+],
+"q": "mkopo nilitumia kununua mali ya biashara tu, riba inakatwa?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:123",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"deduction_repairs_vs_improvements"
+],
+"q": "nimeboresha jengo la duka, gharama inakatwa mwaka huu huu?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:124",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"deduction_trading_stock"
+],
+"q": "thamani ya mwisho ya hisa za dukani inakadiriwaje?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:125",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"depreciation_classes_rates"
+],
+"q": "kundi la kwanza la mali linashuka thamani kwa kiwango gani?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:126",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"depreciation_buildings_intangibles"
+],
+"q": "majengo ya kudumu yanashuka thamani kwa asilimia 5?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:127",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"depreciation_buildings_intangibles"
+],
+"q": "Majengo ya kilimo na uvuvi yanashuka thamani kwa asilimia ngapi?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:128",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"depreciation_efd_and_exploration_100_percent"
+],
+"q": "mashine ya EFD niliyonunua nikiwa sijasajiliwa VAT inakatwa mara moja?",
+"topic": "income_tax",
+"register": "business_market"
+},
+{
+"id": "tax_admin_income_tax:129",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"depreciation_initial_allowance_50_percent"
+],
+"q": "mashine ya kufuga samaki inapata posho ya awali?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:130",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"depreciation_road_vehicle_cap"
+],
+"q": "gari la milioni 30 na zaidi linakatwa lote kwa kushuka thamani?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:131",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"deduction_charitable_gifts_limit"
+],
+"q": "nimechangia kanisa na shule, naweza kukata asilimia 2 ya mapato?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:132",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"loss_relief_floor_exceptions"
+],
+"q": "sharti la asilimia 40 la hasara halitumiki kwa kampuni ipi?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:133",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"retirement_contribution_deduction_individual"
+],
+"q": "mwajiri akilipia michango yangu ya kustaafu, inapunguza mapato jumla?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:134",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"exempt_scholarship_gift_maintenance"
+],
+"q": "ufadhili wa masomo unakatwa kodi ya mapato?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:135",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"exempt_scholarship_gift_maintenance"
+],
+"q": "Posho ya matunzo ya mtoto inatozwa kodi ya mapato?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "tax_admin_income_tax:136",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"exempt_primary_cooperative"
+],
+"q": "chama cha ushirika cha kilimo kinalipa kodi ya mapato?",
+"topic": "income_tax",
+"register": "rural_conversational"
+},
+{
+"id": "tax_admin_income_tax:137",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"exempt_government_bond_interest"
+],
+"q": "Riba ya hati fungani za serikali za miaka mitatu au zaidi inatozwa kodi?",
+"topic": "income_tax",
+"register": "formal"
+}
+]
+}

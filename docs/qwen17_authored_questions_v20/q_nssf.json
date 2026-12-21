@@ -1,0 +1,1256 @@
+{
+"items": [
+{
+"id": "nssf:2",
+"rule": "A",
+"sit": "nq1",
+"reg": "b",
+"answering_keys": [
+"nssf_employer_rate"
+],
+"q": "mwajiri analipa NSSF asilimia ngapi ya mshahara?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:3",
+"rule": "B",
+"sit": "nq1",
+"reg": "b",
+"answering_keys": [
+"nssf_payment_deadline"
+],
+"q": "na michango ya NSSF inalipwa kufikia lini kila mwezi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:4",
+"rule": "A",
+"sit": "nq2",
+"reg": "f",
+"answering_keys": [
+"pensionable_age"
+],
+"q": "Umri wa pensheni wa NSSF ni miaka mingapi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:5",
+"rule": "B",
+"sit": "nq2",
+"reg": "f",
+"answering_keys": [
+"minimum_monthly_contributions_for_retirement_pension"
+],
+"q": "Ni michango mingapi inayohitajika ili kupata pensheni ya kustaafu?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:6",
+"rule": "A",
+"sit": "nq3",
+"reg": "b",
+"answering_keys": [
+"nssf_penalty"
+],
+"q": "nikichelewa kulipa NSSF naadhibiwa asilimia ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:7",
+"rule": "B",
+"sit": "nq3",
+"reg": "b",
+"answering_keys": [
+"nssf_employer_registration_deadline"
+],
+"q": "nimeanza kuajiri, nasajili kampuni NSSF ndani ya muda gani?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:8",
+"rule": "A",
+"sit": "nq4",
+"reg": "f",
+"answering_keys": [
+"nssf_maternity_claim_and_instalments"
+],
+"q": "Fao la uzazi la NSSF hulipwa kwa awamu ngapi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:9",
+"rule": "B",
+"sit": "nq4",
+"reg": "f",
+"answering_keys": [
+"minimum_monthly_contributions_maternity_benefit"
+],
+"q": "Mfanyakazi anapaswa kuwa amechangia miezi mingapi ili kupata fao la uzazi la NSSF?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:10",
+"rule": "A",
+"sit": "nq5",
+"reg": "b",
+"answering_keys": [
+"nssf_survivors_pension"
+],
+"q": "mwanachama wa NSSF akifa, nani anapata pensheni ya warithi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:11",
+"rule": "B",
+"sit": "nq5",
+"reg": "b",
+"answering_keys": [
+"nssf_survivors_pension_duration"
+],
+"q": "pensheni ya mjane inalipwa kwa muda gani?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "nssf:12",
+"rule": "A",
+"sit": "nq6",
+"reg": "b",
+"answering_keys": [
+"nssf_pay_contributions_channel"
+],
+"q": "michango ya NSSF nalipia wapi na nawasilisha hati gani?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:13",
+"rule": "B",
+"sit": "nq6",
+"reg": "b",
+"answering_keys": [
+"nssf_deduct_employee_share_timing"
+],
+"q": "nimesahau kukata NSSF ya mfanyakazi mwezi huu, naweza kuikata mwezi ujao?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:14",
+"rule": "A",
+"sit": "nq7",
+"reg": "f",
+"answering_keys": [
+"fine_limit"
+],
+"q": "Faini ya juu kabisa kwa kosa la NSSF ni kiasi gani?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:15",
+"rule": "B",
+"sit": "nq7",
+"reg": "f",
+"answering_keys": [
+"nssf_register_employees_without_delay"
+],
+"q": "Mfanyakazi mpya anapaswa kusajiliwa NSSF lini?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:16",
+"rule": "A",
+"sit": "nq8",
+"reg": "b",
+"answering_keys": [
+"nssf_total_rate"
+],
+"q": "NSSF jumla ni asilimia ngapi ya mshahara?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:17",
+"rule": "B0",
+"sit": "nq8",
+"reg": "b",
+"answering_keys": [],
+"q": "mchango wa NSSF unakatwa pia kwenye bonasi ya mwisho wa mwaka?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "nssf:18",
+"rule": "M",
+"sit": "nm01",
+"reg": "b",
+"answering_keys": [
+"nssf_employer_rate"
+],
+"q": "sehemu ya NSSF ya mwajiri inakatwa kwenye mshahara wa mfanyakazi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:19",
+"rule": "M",
+"sit": "nm02",
+"reg": "b",
+"answering_keys": [
+"nssf_retirement_age"
+],
+"q": "naweza kustaafu NSSF mapema nikiwa na miaka 55?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:20",
+"rule": "M",
+"sit": "nm03",
+"reg": "b",
+"answering_keys": [
+"NSSF_split_triggers"
+],
+"q": "mwajiri anaweza kuchangia NSSF zaidi ya asilimia 10?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:21",
+"rule": "M",
+"sit": "nm04",
+"reg": "f",
+"answering_keys": [
+"unpaid_contribution_penalty_frequency"
+],
+"q": "Adhabu ya NSSF ya kuchelewa inahesabiwa mara ngapi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:22",
+"rule": "M",
+"sit": "nm05",
+"reg": "b",
+"answering_keys": [
+"duration_of_maternity_cash_benefit"
+],
+"q": "fao la uzazi la NSSF linalipwa kwa wiki ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:23",
+"rule": "M",
+"sit": "nm06",
+"reg": "b",
+"answering_keys": [
+"maternity_cash_benefit_rate"
+],
+"q": "nikiwa likizo ya uzazi NSSF inanilipa asilimia ngapi ya mshahara?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:24",
+"rule": "M",
+"sit": "nm07",
+"reg": "f",
+"answering_keys": [
+"employer_notification_deadline_before_retirement"
+],
+"q": "Mwajiri anapaswa kuijulisha NSSF kuhusu kustaafu kwa mfanyakazi miezi mingapi kabla?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:25",
+"rule": "M",
+"sit": "nm08",
+"reg": "b",
+"answering_keys": [
+"fund_payment_deadline_after_retirement_notification"
+],
+"q": "NSSF inanilipa pensheni baada ya siku ngapi tangu nistaafu?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:26",
+"rule": "M",
+"sit": "nm09",
+"reg": "b",
+"answering_keys": [
+"imprisonment_term_limit"
+],
+"q": "kosa la NSSF linaweza kunipeleka jela kwa muda gani?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:27",
+"rule": "M",
+"sit": "nm10",
+"reg": "b",
+"answering_keys": [
+"nssf_calculation_example"
+],
+"q": "wafanyakazi 12 kila mmoja mshahara laki sita, NSSF jumla ni shilingi ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:28",
+"rule": "M",
+"sit": "nm11",
+"reg": "f",
+"answering_keys": [
+"nssf_contributions_age_60"
+],
+"q": "Je, michango ya NSSF inakoma mfanyakazi akifikisha miaka 60?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:29",
+"rule": "M",
+"sit": "nm12",
+"reg": "b",
+"answering_keys": [
+"nssf_coverage_scope"
+],
+"q": "mimi nimejiajiri naweza kuwa mwanachama wa NSSF?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:30",
+"rule": "M",
+"sit": "nm13",
+"reg": "b",
+"answering_keys": [
+"nssf_benefit_types"
+],
+"q": "NSSF inalipa mafao gani?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:31",
+"rule": "M",
+"sit": "nm14",
+"reg": "f",
+"answering_keys": [
+"nssf_retirement_special_lump_sum"
+],
+"q": "Mwanachama aliyefikia miaka 60 bila michango 180 hulipwa nini?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:32",
+"rule": "M",
+"sit": "nm15",
+"reg": "f",
+"answering_keys": [
+"nssf_pension_formula_since_2022"
+],
+"q": "Pensheni ya mwaka ya NSSF kwa wanaostaafu tangu Julai 2022 huhesabiwaje?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:33",
+"rule": "M",
+"sit": "nm16",
+"reg": "b",
+"answering_keys": [
+"nssf_invalidity_pension"
+],
+"q": "pensheni ya ulemavu ya NSSF inalipwa kwa nani?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:34",
+"rule": "M",
+"sit": "nm17",
+"reg": "b",
+"answering_keys": [
+"nssf_funeral_grant"
+],
+"q": "NSSF inalipa msaada wa mazishi kwa nani na lini?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:35",
+"rule": "M",
+"sit": "nm18",
+"reg": "f",
+"answering_keys": [
+"nssf_unemployment_benefit"
+],
+"q": "Ni masharti gani anayotakiwa kutimiza mwanachama ili apate fao la kukosa ajira?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:36",
+"rule": "M",
+"sit": "nm19",
+"reg": "b",
+"answering_keys": [
+"nssf_deducted_but_not_remitted_benefits"
+],
+"q": "boss amenikata NSSF lakini hajapeleka, nitapoteza mafao?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:37",
+"rule": "M",
+"sit": "nm20",
+"reg": "b",
+"answering_keys": [
+"nssf_register_employees_without_delay"
+],
+"q": "nimeajiri mtu leo, namsajili NSSF lini?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:38",
+"rule": "M",
+"sit": "nm21",
+"reg": "b",
+"answering_keys": [
+"nssf_penalty"
+],
+"q": "adhabu ya NSSF kwa mwezi ni asilimia ngapi ya kiasi nilichochelewa?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:39",
+"rule": "M",
+"sit": "nm22",
+"reg": "b",
+"answering_keys": [
+"nssf_payment_deadline"
+],
+"q": "NSSF ya mwezi uliopita nalipa tarehe 10?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:40",
+"rule": "T",
+"sit": "nt1",
+"reg": "b",
+"answering_keys": [],
+"q": "NSSF ya mfanyakazi wa Zanzibar inalipwa asilimia ngapi?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "nssf:41",
+"rule": "TA",
+"sit": "nt1",
+"reg": "b",
+"answering_keys": [
+"nssf_total_rate"
+],
+"q": "NSSF ya mfanyakazi wa Tanzania Bara jumla ni asilimia ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:42",
+"rule": "T",
+"sit": "nt2",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, mfanyakazi wa kigeni wa shirika la kimataifa analipa NSSF kiwango tofauti?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "nssf:43",
+"rule": "TA",
+"sit": "nt2",
+"reg": "f",
+"answering_keys": [
+"nssf_coverage_scope"
+],
+"q": "Je, mgeni aliyeajiriwa Tanzania Bara anahusika na NSSF?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:44",
+"rule": "T",
+"sit": "nt3",
+"reg": "b",
+"answering_keys": [],
+"q": "pensheni ya NSSF kwa mwanachama wa kujitolea inahesabiwaje?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "nssf:45",
+"rule": "TA",
+"sit": "nt3",
+"reg": "b",
+"answering_keys": [
+"nssf_pension_formula_since_2022"
+],
+"q": "pensheni ya NSSF kwa anayestaafu tangu Julai 2022 inahesabiwaje?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:46",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_employer_rate"
+],
+"q": "boss anachangia NSSF asilimia ngapi mbali na ile ninayokatwa?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:47",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_employer_rate"
+],
+"q": "Sehemu ya mwajiri ya NSSF inahesabiwa kwa mshahara gani?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:48",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"nssf_employer_rate"
+],
+"q": "NSSF mwajiri asilimia",
+"topic": "nssf",
+"register": "fragment"
+},
+{
+"id": "nssf:49",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_total_rate"
+],
+"q": "NSSF jumla ya mwajiri na mfanyakazi ni 20%?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:50",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_total_rate"
+],
+"q": "Jumla ya michango ya NSSF ni asilimia ngapi ya mshahara ghafi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:51",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_penalty"
+],
+"q": "nimechelewa miezi miwili kulipa NSSF, adhabu inaongezeka?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:52",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_penalty"
+],
+"q": "Adhabu ya kuchelewa kulipa michango ya NSSF ni asilimia ngapi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:53",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_retirement_age"
+],
+"q": "umri wa kustaafu NSSF ni miaka mingapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:54",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_retirement_age"
+],
+"q": "Kustaafu mapema NSSF kunahitaji michango mingapi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:55",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_payment_deadline"
+],
+"q": "NSSF inalipwa ndani ya mwezi mmoja au tarehe ya 10?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:56",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_payment_deadline"
+],
+"q": "Michango ya NSSF hulipwa lini baada ya mwisho wa mwezi wa mishahara?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:57",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"NSSF_split_triggers"
+],
+"q": "nikitaka kuchangia zaidi ya kiwango cha kawaida cha NSSF naweza?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:58",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"NSSF_split_triggers"
+],
+"q": "Sehemu ya mfanyakazi inayokatwa kwenye mshahara ni asilimia ngapi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:59",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_employer_registration_deadline"
+],
+"q": "kampuni yangu mpya inasajiliwa NSSF ndani ya mwezi gani?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:60",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_employer_registration_deadline"
+],
+"q": "Mwezi wa kusajiliwa NSSF kwa mwajiri unaanza lini?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:61",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"unpaid_contribution_penalty_rate"
+],
+"q": "nikichelewesha mchango wa NSSF adhabu ni asilimia ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:62",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"unpaid_contribution_penalty_frequency"
+],
+"q": "adhabu ya NSSF ya kuchelewa inaongezwa kila mwezi au mara moja?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:63",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"unpaid_contribution_penalty_frequency"
+],
+"q": "Mwezi usiokamilika wa kuchelewa unahesabiwa kama mwezi mzima kwa adhabu ya NSSF?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:64",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"minimum_monthly_contributions_for_retirement_pension"
+],
+"q": "nimechangia NSSF miezi 120, napata pensheni?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:65",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"minimum_monthly_contributions_for_retirement_pension"
+],
+"q": "Idadi ya chini ya michango ya kila mwezi kwa pensheni ya kustaafu ni ipi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:66",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"minimum_monthly_contributions_maternity_benefit"
+],
+"q": "nimechangia NSSF miezi 24, nastahili fao la uzazi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:67",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"minimum_monthly_contributions_maternity_benefit"
+],
+"q": "Michango 12 kati ya 36 inapaswa kuwa ndani ya miezi mingapi kabla ya kujifungua?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:68",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"duration_of_maternity_cash_benefit"
+],
+"q": "wiki 12 za fao la uzazi NSSF zinalipwa kwa asilimia ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:69",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"maternity_cash_benefit_rate"
+],
+"q": "nikiwa likizo ya uzazi napokea 100% ya mshahara?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "nssf:70",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"employer_notification_deadline_before_retirement"
+],
+"q": "nimebakiza miezi 6 kustaafu, mwajiri amjulishe NSSF kwa maandishi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:71",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"fund_payment_deadline_after_retirement_notification"
+],
+"q": "NSSF hulipa pensheni ya kustaafu ndani ya siku ngapi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:72",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"pensionable_age"
+],
+"q": "pensheni ya NSSF naipata nikifikisha miaka mingapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:73",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"fine_limit"
+],
+"q": "faini ya juu ya kosa la NSSF ni shilingi ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:74",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"fine_limit"
+],
+"q": "Kosa la NSSF linaweza kuleta faini na kifungo kwa pamoja?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:75",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"imprisonment_term_limit"
+],
+"q": "kifungo cha kosa la NSSF ni hadi miaka mingapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:76",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"imprisonment_term_limit"
+],
+"q": "Adhabu ya kosa la NSSF ni faini ya hadi kiasi gani au kifungo?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:77",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_calculation_example"
+],
+"q": "NSSF ya mfanyakazi mmoja wa mshahara TZS 600,000 ni shilingi ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:78",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_calculation_example"
+],
+"q": "nina wafanyakazi kumi na wawili kila mmoja laki sita, NSSF yote kwa mwezi ni kiasi gani?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:79",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_calculation_example"
+],
+"q": "Jumla ya NSSF kwa wafanyakazi 12 wenye mshahara sawa wa TZS 600,000 ni kiasi gani?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:80",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_contributions_age_60"
+],
+"q": "nikifikisha miaka 60 bado naendelea kulipa NSSF?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:81",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_coverage_scope"
+],
+"q": "wafanyakazi wa mashirika ya kimataifa wanahusika na NSSF?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:82",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_coverage_scope"
+],
+"q": "Sheria ya NSSF inahusu eneo gani la nchi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:83",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_pay_contributions_channel"
+],
+"q": "GePG inatumika kulipa NSSF?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:84",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_pay_contributions_channel"
+],
+"q": "Hati ya kuthibitisha malipo ya NSSF inaitwaje?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:85",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_benefit_types"
+],
+"q": "NSSF ina fao la afya?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:86",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_benefit_types"
+],
+"q": "fao la kukosa ajira lipo NSSF?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:87",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_retirement_special_lump_sum"
+],
+"q": "sikufikisha michango 180 nimestaafu, napata nini NSSF?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:88",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_pension_formula_since_2022"
+],
+"q": "mkupuo wa awali wa pensheni NSSF unakokotolewaje?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:89",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_pension_formula_since_2022"
+],
+"q": "Wastani wa mapato wa miaka mingapi unatumika kukokotoa pensheni ya NSSF?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:90",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_invalidity_pension"
+],
+"q": "nimepata ulemavu wa kudumu kazini, NSSF inalipa pensheni gani?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:91",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_invalidity_pension"
+],
+"q": "Ulemavu wa kupoteza theluthi mbili ya uwezo wa kuchuma ni sharti la pensheni ipi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:92",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_survivors_pension"
+],
+"q": "mtoto wa mwanachama aliyefariki analipwa mpaka umri gani?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "nssf:93",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_survivors_pension"
+],
+"q": "Wazazi wa mwanachama wanapata pensheni ya warithi lini?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:94",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_survivors_pension_duration"
+],
+"q": "mjane wa miaka 50 analipwa pensheni mpaka lini?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "nssf:95",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_survivors_pension_duration"
+],
+"q": "Mjane wa chini ya miaka 45 asiye na watoto hulipwa kwa miaka mingapi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:96",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_funeral_grant"
+],
+"q": "msaada wa mazishi wa NSSF nadai ndani ya muda gani?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:97",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_funeral_grant"
+],
+"q": "Mwanachama anapaswa kuwa amechangia ndani ya miezi mingapi kabla ya kifo ili msaada wa mazishi ulipwe?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:98",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_maternity_claim_and_instalments"
+],
+"q": "dai la fao la uzazi NSSF napeleka ndani ya siku ngapi?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:99",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_maternity_claim_and_instalments"
+],
+"q": "Awamu ya kwanza ya fao la uzazi ni siku ngapi za wastani wa mapato?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:100",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_unemployment_benefit"
+],
+"q": "nimeachishwa kazi nina miaka 50, napata fao la kukosa ajira?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "nssf:101",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_unemployment_benefit"
+],
+"q": "fao la kukosa ajira linahitaji michango ya miezi mingapi?",
+"topic": "nssf",
+"register": "rural_conversational"
+},
+{
+"id": "nssf:102",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_deduct_employee_share_timing"
+],
+"q": "nimesahau kumkata mfanyakazi NSSF, naweza kukata ndani ya miezi 6?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:103",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_deduct_employee_share_timing"
+],
+"q": "Mwajiri anaweza kukata sehemu ya mfanyakazi ya NSSF kutoka mshahara wa kipindi gani?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "nssf:104",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_deducted_but_not_remitted_benefits"
+],
+"q": "NSSF itahesabu michango niliyokatwa hata kama mwajiri hakuwasilisha?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:105",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"nssf_register_employees_without_delay"
+],
+"q": "nikiajiri mfanyakazi namsajili NSSF bila kuchelewa?",
+"topic": "nssf",
+"register": "business_market"
+},
+{
+"id": "nssf:106",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_register_employees_without_delay"
+],
+"q": "Mwajiri anamjulisha nani taarifa za mfanyakazi mpya wa NSSF?",
+"topic": "nssf",
+"register": "formal"
+}
+]
+}

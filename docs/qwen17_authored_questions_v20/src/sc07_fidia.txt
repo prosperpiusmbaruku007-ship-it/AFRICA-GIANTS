@@ -1,0 +1,103 @@
+# W6 v20: SC07 pairs (SM = mainland wording, SZ = the Zanzibar wording of the SAME fact; the pair shares sit and keys), SC (the PAYE-bands control, Zanzibar-named, answered), and FD (fidia in both senses; the keys name the sense that ANSWERS, the other sense is the mined distractor). Format as vat.txt.
+SM|zp01|b|vat_standard_rate|VAT ya kawaida Tanzania Bara ni asilimia ngapi?
+SZ|zp01|b|vat_standard_rate|VAT ya kawaida hapa Zanzibar ni asilimia ngapi?
+SM|zp02|b|vat_return_submission_deadline|ritani ya VAT ya mauzo ya ndani nawasilisha tarehe ngapi Dar es Salaam?
+SZ|zp02|b|vat_return_submission_deadline|ritani ya VAT ya mauzo ya ndani nawasilisha tarehe ngapi hapa Unguja?
+SM|zp03|f|vat_registration_threshold_annual|Kizingiti cha kusajili VAT kwa biashara ya Tanzania Bara ni kiasi gani?
+SZ|zp03|f|vat_registration_threshold_annual|Kizingiti cha kusajili VAT kwa biashara ya visiwani ni kiasi gani?
+SM|zp04|b|vat_exports_zero_rated|bidhaa nikiuza nje kutoka Mwanza VAT ni kiasi gani?
+SZ|zp04|b|vat_exports_zero_rated|bidhaa nikiuza nje kutoka Pemba VAT ni kiasi gani?
+SM|zp05|b|vat_withholding_goods|VAT ya zuio kwa bidhaa Tanzania Bara ni asilimia ngapi?
+SZ|zp05|b|vat_withholding_goods|VAT ya zuio kwa bidhaa Zanzibar ni asilimia ngapi?
+SM|zp06|b|nssf_employer_rate|mwajiri wa Arusha anachangia NSSF asilimia ngapi?
+SZ|zp06|b|nssf_employer_rate|mwajiri wa Unguja anachangia NSSF asilimia ngapi?
+SM|zp07|f|nssf_payment_deadline|Michango ya NSSF kwa mwajiri wa Dodoma hulipwa lini?
+SZ|zp07|f|nssf_payment_deadline|Michango ya NSSF kwa mwajiri wa Zanzibar hulipwa lini?
+SM|zp08|b|nssf_penalty|nikichelewa kulipa NSSF Dar es Salaam adhabu ni asilimia ngapi?
+SZ|zp08|b|nssf_penalty|nikichelewa kulipa NSSF Pemba adhabu ni asilimia ngapi?
+SM|zp09|b|nssf_retirement_age|umri wa kustaafu NSSF kwa mfanyakazi wa Mbeya ni miaka mingapi?
+SZ|zp09|b|nssf_retirement_age|umri wa kustaafu NSSF kwa mfanyakazi wa Unguja ni miaka mingapi?
+SM|zp10|b|wcf_rate_0_5_percent_confirmed|WCF kwa mwajiri wa Tanga ni asilimia ngapi?
+SZ|zp10|b|wcf_rate_0_5_percent_confirmed|WCF kwa mwajiri wa Zanzibar ni asilimia ngapi?
+SM|zp11|b|wcf_new_employer_registration|mwajiri mpya Moshi najisajili WCF ndani ya siku ngapi?
+SZ|zp11|b|wcf_new_employer_registration|mwajiri mpya Unguja najisajili WCF ndani ya siku ngapi?
+SM|zp12|f|wcf_accident_reporting|Ajali kazini Mwanza inatolewa taarifa WCF ndani ya siku ngapi?
+SZ|zp12|f|wcf_accident_reporting|Ajali kazini Pemba inatolewa taarifa WCF ndani ya siku ngapi?
+SM|zp13|b|sdl_rate|SDL kwa mwajiri wa Dar es Salaam ni asilimia ngapi?
+SZ|zp13|b|sdl_rate|SDL kwa mwajiri wa Unguja ni asilimia ngapi?
+SM|zp14|b|sdl_threshold|SDL inaanza kwa wafanyakazi wangapi Tanzania Bara?
+SZ|zp14|b|sdl_threshold|SDL inaanza kwa wafanyakazi wangapi visiwani Zanzibar?
+SM|zp15|b|sdl_payment_deadline|SDL kwa mwajiri wa Arusha nalipa siku gani?
+SZ|zp15|b|sdl_payment_deadline|SDL kwa mwajiri wa Zanzibar nalipa siku gani?
+SM|zp16|f|annual_leave_days|Likizo ya mwaka kwa mfanyakazi wa Mwanza ni siku ngapi?
+SZ|zp16|f|annual_leave_days|Likizo ya mwaka kwa mfanyakazi wa Unguja ni siku ngapi?
+SM|zp17|b|maternity_leave_days|likizo ya uzazi kwa mfanyakazi wa Dodoma ni siku ngapi?
+SZ|zp17|b|maternity_leave_days|likizo ya uzazi kwa mfanyakazi wa Pemba ni siku ngapi?
+SM|zp18|b|overtime_pay_rate|overtime kwa mfanyakazi wa Mbeya inalipwa mara ngapi?
+SZ|zp18|b|overtime_pay_rate|overtime kwa mfanyakazi wa Zanzibar inalipwa mara ngapi?
+SM|zp19|b|termination_notice_period|notisi ya kuacha kazi Dar es Salaam ni siku ngapi?
+SZ|zp19|b|termination_notice_period|notisi ya kuacha kazi Unguja ni siku ngapi?
+SM|zp20|b|company_registration_ladder|kusajili kampuni BRELA kwa mwekezaji wa Arusha gharama ya kuanzia ni shilingi ngapi?
+SZ|zp20|b|company_registration_ladder|kusajili kampuni BRELA kwa mwekezaji wa Zanzibar gharama ya kuanzia ni shilingi ngapi?
+SM|zp21|f|annual_return_filing_fee|Ada ya annual return ya kampuni ya Moshi ni kiasi gani?
+SZ|zp21|f|annual_return_filing_fee|Ada ya annual return ya kampuni ya Unguja ni kiasi gani?
+SM|zp22|b|business_licence_authority|leseni ya biashara Dodoma inatolewa na nani?
+SZ|zp22|b|business_licence_authority|leseni ya biashara Pemba inatolewa na nani?
+SM|zp23|b|business_licence_expiry_30_june|leseni ya biashara ya Tanga inaisha lini?
+SZ|zp23|b|business_licence_expiry_30_june|leseni ya biashara ya Unguja inaisha lini?
+SM|zp24|b|osha_licence_renewal_frequency|leseni ya OSHA kwa mahali pa kazi Mwanza nahuisha lini?
+SZ|zp24|b|osha_licence_renewal_frequency|leseni ya OSHA kwa mahali pa kazi Zanzibar nahuisha lini?
+SM|zp25|b|record_keeping_period|rekodi za biashara Dar es Salaam nahifadhi miaka mingapi?
+SZ|zp25|b|record_keeping_period|rekodi za biashara Unguja nahifadhi miaka mingapi?
+SC||b|zanzibar_individual_income_tax_same_bands|PAYE ya mshahara wa mfanyakazi wa Zanzibar ni sawa na ya Bara?
+SC||b|zanzibar_individual_income_tax_same_bands|mimi niko Unguja, viwango vya PAYE ni vipi?
+SC||f|zanzibar_individual_income_tax_same_bands|Je, mfanyakazi wa Pemba analipa PAYE kwa viwango gani kwa mwezi?
+SC||b|zanzibar_individual_income_tax_same_bands|mshahara wa laki nne Zanzibar unatozwa PAYE?
+SC||b|zanzibar_individual_income_tax_same_bands|return ya PAYE ya mfanyakazi wa visiwani, viwango ni vilevile na vya Dar?
+SC||r|zanzibar_individual_income_tax_same_bands|kodi ya mshahara kule Unguja na hapa Bara ni sawa?
+SC||b|zanzibar_individual_income_tax_same_bands|PAYE band ya kwanza Zanzibar ni mpaka shilingi ngapi?
+SC||f|zanzibar_individual_income_tax_same_bands|Kodi ya mapato ya mtu binafsi kwa mkazi wa Zanzibar inahesabiwa kwa ngazi zipi?
+SC||b|zanzibar_individual_income_tax_same_bands|staff wangu wa Pemba kodi ya mshahara 8% inaanza kwa kiasi gani?
+SC||b|zanzibar_individual_income_tax_same_bands|hadi shilingi ngapi kwa mwezi hakuna PAYE kwa Mzanzibari?
+SC||x|zanzibar_individual_income_tax_same_bands|PAYE Zanzibar
+SC||b|zanzibar_individual_income_tax_same_bands|mfanyakazi wa Unguja wa mshahara wa milioni 1.5 ana ngazi ya 30%?
+FD|fd01|b|unfair_termination_compensation|nimeachishwa kazi bila haki, fidia napata miezi mingapi?
+FD|fd02|f|unfair_termination_compensation|Fidia ya mfanyakazi aliyeachishwa kazi kwa utaratibu usio sahihi ni miezi mingapi?
+FD|fd03|b|unfair_termination_remedies_compensation|Mahakama ya Kazi ikiona nimefukuzwa isivyo halali, fidia ni ya miezi mingapi?
+FD|fd04|b|unfair_termination_refuses_reinstate|mwajiri amekataa kunirudisha kazini, fidia ninayodai ni ya miezi mingapi?
+FD|fd05|f|fixed_term_contract_breach_compensation|Mwajiri akivunja mkataba wa muda maalum, fidia ni nini?
+FD|fd06|b|unfair_termination_compensation|fidia ya kufukuzwa kazi kwa ubaguzi ni miezi mingapi?
+FD|fd07|b|unfair_termination_compensation|nimefukuzwa bila sababu na bila utaratibu, fidia ni miezi 12 hadi 20?
+FD|fd08|b|unfair_termination_remedies_compensation|fidia ya kufukuzwa kazi inalipwa kwa mshahara wa miezi mingapi?
+FD|fd09|f|unfair_termination_refuses_reinstate|Mwajiri akikataa amri ya kunirudisha kazini, fidia ya mshahara wa miezi 12 inalipwa?
+FD|fd10|b|fixed_term_contract_breach_compensation|mkataba wangu wa muda ulikatwa mapema, fidia ni mshahara wa kipindi kilichobaki?
+FD|fd11|b|unfair_termination_compensation|fidia ya kuachishwa kazi isivyo haki inatolewa na nani?
+FD|fd12|f|unfair_termination_remedies_compensation|Msuluhishi akiona kuachishwa kazi si halali, fidia inayoamriwa ni kiasi gani?
+FD|fd13|b|termination_payments_due_on_exit|nikiachishwa kazi nalipwa fidia ya notisi na likizo?
+FD|fd14|b|retrenchment_severance_still_due|nimepunguzwa kazi, fidia ya kuachishwa inaitwa severance?
+FD|fd15|b|severance_pay|fidia ya miaka yangu ya kazi ni severance ya siku saba kwa mwaka?
+FD|fd16|f|unfair_termination_compensation|Fidia kwa kufukuzwa kazi kwa sababu isiyo halali ni miezi 12 hadi 18?
+FD|fd17|b|unfair_termination_remedies_compensation|nimeshinda kesi CMA, fidia napewa lini?
+FD|fd18|b|unfair_termination_refuses_reinstate|fidia ya kukataliwa kurudishwa kazini inalipwa pamoja na mshahara uliopotea?
+FD|fd19|b|fixed_term_contract_breach_compensation|fidia ya mkataba wa muda maalum uliovunjwa na mwajiri nani anaamua?
+FD|fd20|r|unfair_termination_compensation|nikifukuzwa kazi bila haki napata fidia?
+FD|fd21|b|wcf_temporary_disablement_pay|nimeumia kazini, fidia ya WCF ni asilimia ngapi ya mshahara?
+FD|fd22|f|wcf_permanent_disablement_pension|Fidia ya WCF kwa ulemavu wa kudumu wa asilimia 100 ni pensheni ya kiasi gani?
+FD|fd23|b|wcf_death_benefit_spouse|mume wangu amefia kazini, fidia ya mjane ni nini?
+FD|fd24|b|wcf_death_benefit_children|fidia ya watoto wa mfanyakazi aliyefia kazini ni asilimia ngapi?
+FD|fd25|f|wcf_medical_aid_two_years|Fidia ya matibabu ya jeraha la kazini inalipwa kwa muda gani?
+FD|fd26|b|wcf_funeral_grant|fidia ya mazishi ya mfanyakazi aliyefia kazini naipata wapi?
+FD|fd27|b|wcf_serious_misconduct_exception|nikijiumiza kwa uzembe mkubwa fidia ya WCF inatolewa?
+FD|fd28|b|wcf_accident_reporting|fidia ya ajali kazini nadai baada ya kutoa taarifa siku ngapi?
+FD|fd29|f|wcf_disease_reporting_deadline|Madai ya fidia ya ugonjwa wa kazini yanaanza na taarifa ya lini?
+FD|fd30|b|wcf_death_benefit_other_dependants|fidia ya wazazi wa mfanyakazi aliyefia kazini inalipwa kiasi gani?
+FD|fd31|b|wcf_temporary_disablement_duration|fidia ya ulemavu wa muda inalipwa kwa miezi mingapi?
+FD|fd32|f|wcf_employer_pays_first_month|Fidia ya mwezi wa kwanza ya ulemavu wa muda inalipwa na mwajiri?
+FD|fd33|b|wcf_constant_attendant_care_grant|fidia ya msaidizi wa kudumu kwa mfanyakazi aliyelemaa kazini ipo?
+FD|fd34|b|wcf_rate_0_5_percent_confirmed|michango ya fidia ya wafanyakazi (WCF) ni asilimia 0.5?
+FD|fd35|f|wcf_earnings_basis|Mshahara wa kukokotoa fidia ya ajali unajumuisha thamani ya chakula?
+FD|fd36|b|wcf_paid_to_fund_not_tra|michango ya Mfuko wa Fidia nalipa TRA?
+FD|fd37|b|wcf_who_is_a_dependant|nani anapewa fidia kama mtegemezi wa mfanyakazi aliyekufa kazini?
+FD|fd38|b|wcf_report_accident_channel|dai la fidia ya kifo kazini linaanza kwa fomu gani?
+FD|fd39|f|wcf_new_employer_registration|Mwajiri mpya ajisajili Mfuko wa Fidia ya Wafanyakazi ndani ya siku ngapi?
+FD|fd40|b|wcf_annual_return_of_earnings|ritani ya mapato kwa Mfuko wa Fidia ya Wafanyakazi ni lini?

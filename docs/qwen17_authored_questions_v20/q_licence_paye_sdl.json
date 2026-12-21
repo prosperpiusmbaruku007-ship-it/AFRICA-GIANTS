@@ -1,0 +1,1454 @@
+{
+"items": [
+{
+"id": "licence_paye_sdl:2",
+"rule": "A",
+"sit": "lq1",
+"reg": "b",
+"answering_keys": [
+"business_licence_authority"
+],
+"q": "leseni ya biashara natoa wapi, halmashauri au BRELA?",
+"topic": "business_licence_levies",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:3",
+"rule": "B",
+"sit": "lq1",
+"reg": "b",
+"answering_keys": [
+"business_licence_late_penalty"
+],
+"q": "nikichelewa kuhuisha leseni ya biashara naadhibiwa vipi?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:4",
+"rule": "A",
+"sit": "lq2",
+"reg": "f",
+"answering_keys": [
+"council_service_levy_rate_current"
+],
+"q": "Ushuru wa huduma wa halmashauri ni asilimia ngapi ya mauzo?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:5",
+"rule": "B",
+"sit": "lq2",
+"reg": "f",
+"answering_keys": [
+"council_service_levy_who_pays_threshold"
+],
+"q": "Nani analipa ushuru wa huduma wa halmashauri na mauzo yanapaswa kuzidi kiasi gani?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:6",
+"rule": "A",
+"sit": "lq3",
+"reg": "b",
+"answering_keys": [
+"market_dues_no_national_amount"
+],
+"q": "ushuru wa soko ni shilingi ngapi kwa siku?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:7",
+"rule": "B0",
+"sit": "lq3",
+"reg": "b",
+"answering_keys": [],
+"q": "ushuru wa soko nalipa kwa M-Pesa kwa halmashauri?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:8",
+"rule": "A",
+"sit": "lq4",
+"reg": "b",
+"answering_keys": [
+"business_licence_who_needs"
+],
+"q": "nani anahitaji leseni ya biashara na nani hahitaji?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:9",
+"rule": "B0",
+"sit": "lq4",
+"reg": "b",
+"answering_keys": [],
+"q": "leseni ya biashara ya mtandaoni natoa wapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:10",
+"rule": "A",
+"sit": "pq1",
+"reg": "b",
+"answering_keys": [
+"paye_band_2_rate"
+],
+"q": "PAYE ya mshahara kati ya 270,001 na 520,000 ni asilimia ngapi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:11",
+"rule": "B",
+"sit": "pq1",
+"reg": "b",
+"answering_keys": [
+"paye_remittance_deadline"
+],
+"q": "PAYE nayokata nalipa TRA tarehe ngapi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:12",
+"rule": "A",
+"sit": "pq2",
+"reg": "f",
+"answering_keys": [
+"paye_penalty_rate"
+],
+"q": "Adhabu ya kuchelewa kulipa PAYE ni kiasi gani kwa mwezi?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:13",
+"rule": "B",
+"sit": "pq2",
+"reg": "f",
+"answering_keys": [
+"paye_p9_deadline"
+],
+"q": "Cheti cha mwaka cha zuio la mapato ya ajira kinatolewa lini?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:14",
+"rule": "A",
+"sit": "pq3",
+"reg": "b",
+"answering_keys": [
+"paye_nonresident_flat_rate"
+],
+"q": "mfanyakazi asiye mkazi analipa PAYE kiwango gani?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:15",
+"rule": "B",
+"sit": "pq3",
+"reg": "b",
+"answering_keys": [
+"paye_base_employment_income"
+],
+"q": "posho za safari zinaingia kwenye PAYE?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:16",
+"rule": "A",
+"sit": "sq1",
+"reg": "b",
+"answering_keys": [
+"sdl_rate"
+],
+"q": "SDL ni asilimia ngapi ya mishahara?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:17",
+"rule": "B",
+"sit": "sq1",
+"reg": "b",
+"answering_keys": [
+"sdl_payment_deadline"
+],
+"q": "SDL nalipa siku gani ya mwezi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:18",
+"rule": "A",
+"sit": "sq2",
+"reg": "b",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "SDL inaanza kwa wafanyakazi wangapi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:19",
+"rule": "B",
+"sit": "sq2",
+"reg": "b",
+"answering_keys": [
+"sdl_no_return_if_not_required"
+],
+"q": "nina wafanyakazi wanane, nawasilisha ritani ya SDL?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:20",
+"rule": "A",
+"sit": "sq3",
+"reg": "f",
+"answering_keys": [
+"sdl_payer"
+],
+"q": "Nani anabeba mzigo wa SDL, mwajiri au mfanyakazi?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:21",
+"rule": "B",
+"sit": "sq3",
+"reg": "f",
+"answering_keys": [
+"sdl_deductible_for_income_tax"
+],
+"q": "Je, SDL iliyolipwa inakatwa kama gharama kwenye kodi ya mapato?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:22",
+"rule": "M",
+"sit": "lm01",
+"reg": "b",
+"answering_keys": [
+"business_licence_expiry_30_june"
+],
+"q": "leseni ya biashara inaisha tarehe 30 Juni?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:23",
+"rule": "M",
+"sit": "lm02",
+"reg": "b",
+"answering_keys": [
+"council_service_levy_is_a_cap_not_a_rate"
+],
+"q": "ushuru wa huduma wa halmashauri ni asilimia ngapi ya mauzo bila VAT?",
+"topic": "business_licence_levies",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:24",
+"rule": "M",
+"sit": "lm03",
+"reg": "f",
+"answering_keys": [
+"market_dues_exemptions"
+],
+"q": "Wakulima wanaouza mazao yao mara kwa mara wanatozwa ushuru wa soko?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:25",
+"rule": "M",
+"sit": "lm04",
+"reg": "b",
+"answering_keys": [
+"business_licence_fee_national_schedule_local_collection"
+],
+"q": "leseni ya biashara inagharimu shilingi ngapi na ninalipa wapi?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:26",
+"rule": "M",
+"sit": "lm05",
+"reg": "b",
+"answering_keys": [
+"business_licence_one_per_place"
+],
+"q": "nina duka la pili mtaa mwingine, nahitaji leseni nyingine?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:27",
+"rule": "M",
+"sit": "lm06",
+"reg": "b",
+"answering_keys": [
+"business_licence_renewal_tax_clearance"
+],
+"q": "kuhuisha leseni nabandika cheti gani cha TRA?",
+"topic": "business_licence_levies",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:28",
+"rule": "M",
+"sit": "lm07",
+"reg": "f",
+"answering_keys": [
+"business_licence_penalty_trading_without"
+],
+"q": "Faini ya kufanya biashara bila leseni halali ni kiasi gani?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:29",
+"rule": "M",
+"sit": "lm08",
+"reg": "f",
+"answering_keys": [
+"business_licence_penalty_within_21_days"
+],
+"q": "Kosa la kuchelewa kuhuisha leseni ndani ya siku 21 lina faini ya juu ya kiasi gani?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:30",
+"rule": "M",
+"sit": "lm09",
+"reg": "b",
+"answering_keys": [
+"business_licence_fee_paid_where"
+],
+"q": "biashara ya kijijini inalipa ada ya leseni kwa nani?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:31",
+"rule": "M",
+"sit": "lm10",
+"reg": "b",
+"answering_keys": [
+"business_licence_display_inspection"
+],
+"q": "leseni ya biashara niweke wapi?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:32",
+"rule": "M",
+"sit": "lm11",
+"reg": "f",
+"answering_keys": [
+"business_licence_eligibility_age_other_permits"
+],
+"q": "Je, mtu wa miaka 17 anaweza kupewa leseni ya biashara?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:33",
+"rule": "M",
+"sit": "lm12",
+"reg": "f",
+"answering_keys": [
+"council_service_levy_non_corporate_schedule_conflict_current"
+],
+"q": "Je, mfanyabiashara mmoja mmoja analipa ushuru wa huduma wa halmashauri?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:34",
+"rule": "M",
+"sit": "lm13",
+"reg": "b",
+"answering_keys": [
+"council_hotel_levy_rate_current"
+],
+"q": "ushuru wa hoteli ni asilimia ngapi ya malipo ya mgeni?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:35",
+"rule": "M",
+"sit": "lm14",
+"reg": "b",
+"answering_keys": [
+"council_pay_levies_channel"
+],
+"q": "ushuru wa halmashauri nalipa kwa mfumo wa kielektroniki?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:36",
+"rule": "M",
+"sit": "pm01",
+"reg": "b",
+"answering_keys": [
+"paye_personal_relief"
+],
+"q": "kuna punguzo la kibinafsi la PAYE?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:37",
+"rule": "M",
+"sit": "pm02",
+"reg": "b",
+"answering_keys": [
+"p45_not_tanzanian"
+],
+"q": "fomu ya P45 inatumika Tanzania?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:38",
+"rule": "M",
+"sit": "pm03",
+"reg": "b",
+"answering_keys": [
+"paye_bands_monthly_2025_26"
+],
+"q": "PAYE ya mshahara wa mwezi inakokotolewaje kwa ngazi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:39",
+"rule": "M",
+"sit": "pm04",
+"reg": "b",
+"answering_keys": [
+"paye_bands_with_examples"
+],
+"q": "PAYE ya mshahara wa TZS 800,000 ni shilingi ngapi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:40",
+"rule": "SC",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "Je, mfanyakazi wa Zanzibar analipa PAYE kwa viwango vilevile vya Bara?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:41",
+"rule": "M",
+"sit": "pm06",
+"reg": "b",
+"answering_keys": [
+"paye_benefits_not_taxed"
+],
+"q": "bima ya matibabu ya mwajiri inahesabiwa kwenye mapato ya PAYE?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:42",
+"rule": "M",
+"sit": "pm07",
+"reg": "f",
+"answering_keys": [
+"paye_government_employee_allowances"
+],
+"q": "Posho za mfanyakazi wa Serikali zinatozwa PAYE?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:43",
+"rule": "M",
+"sit": "pm08",
+"reg": "b",
+"answering_keys": [
+"paye_car_benefit_value"
+],
+"q": "boss amenipa gari la kutumia, thamani ya faida kwa PAYE ni shilingi ngapi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:44",
+"rule": "M",
+"sit": "pm09",
+"reg": "b",
+"answering_keys": [
+"paye_housing_benefit_value"
+],
+"q": "nimepewa nyumba ya kukaa na mwajiri, faida inayotozwa ni nini?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:45",
+"rule": "M",
+"sit": "pm10",
+"reg": "f",
+"answering_keys": [
+"paye_employer_loan_benefit"
+],
+"q": "Mkopo wa mwajiri wa chini ya miezi 12 una faida inayotozwa kodi?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:46",
+"rule": "M",
+"sit": "sm01",
+"reg": "f",
+"answering_keys": [
+"sdl_full_name"
+],
+"q": "SDL inamaanisha nini kwa Kiswahili?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:47",
+"rule": "M",
+"sit": "sm02",
+"reg": "b",
+"answering_keys": [
+"SDL_source_law"
+],
+"q": "SDL inatozwa chini ya sheria ipi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:48",
+"rule": "M",
+"sit": "sm03",
+"reg": "b",
+"answering_keys": [
+"form_number_payment_credit_slip"
+],
+"q": "nalipa SDL kwa fomu gani?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:49",
+"rule": "M",
+"sit": "sm04",
+"reg": "b",
+"answering_keys": [
+"sdl_calculation_example"
+],
+"q": "mfanyakazi wa mshahara wa TZS 600,000, SDL ni shilingi ngapi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:50",
+"rule": "M",
+"sit": "sm05",
+"reg": "f",
+"answering_keys": [
+"sdl_exemption_categories"
+],
+"q": "Taasisi zipi hazitozwi SDL?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:51",
+"rule": "M",
+"sit": "sm06",
+"reg": "b",
+"answering_keys": [
+"sdl_domestic_workers_scope"
+],
+"q": "wafanyakazi wa nyumbani wanahesabiwa kwenye wafanyakazi 10 wa SDL?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:52",
+"rule": "M",
+"sit": "sm07",
+"reg": "b",
+"answering_keys": [
+"sdl_base_includes_allowances"
+],
+"q": "posho zinaingia kwenye msingi wa SDL?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:53",
+"rule": "M",
+"sit": "sm08",
+"reg": "f",
+"answering_keys": [
+"sdl_deemed_month_of_payment"
+],
+"q": "SDL ya Januari inahesabiwa kwa mwezi gani wa mshahara?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:54",
+"rule": "M",
+"sit": "sm09",
+"reg": "b",
+"answering_keys": [
+"sdl_late_payment_consequence"
+],
+"q": "nikichelewa kulipa SDL natozwa nini?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:55",
+"rule": "T",
+"sit": "lt1",
+"reg": "b",
+"answering_keys": [],
+"q": "ushuru wa huduma wa halmashauri kwa wavuvi wa baharini ni asilimia ngapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:56",
+"rule": "TA",
+"sit": "lt1",
+"reg": "b",
+"answering_keys": [
+"council_service_levy_rate_current"
+],
+"q": "ushuru wa huduma wa halmashauri kwa biashara ya kawaida ni asilimia ngapi?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:57",
+"rule": "T",
+"sit": "lt2",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, leseni ya biashara ya Zanzibar inatolewa na BRELA?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:58",
+"rule": "TA",
+"sit": "lt2",
+"reg": "f",
+"answering_keys": [
+"business_licence_group_a_brela_vs_council"
+],
+"q": "Je, leseni za biashara za kitaifa za kundi A zinatolewa na nani?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:59",
+"rule": "T",
+"sit": "pt1",
+"reg": "b",
+"answering_keys": [],
+"q": "PAYE ya mfanyakazi wa mgodini wa dhahabu ni asilimia ngapi?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:60",
+"rule": "TA",
+"sit": "pt1",
+"reg": "b",
+"answering_keys": [
+"paye_band_2_rate"
+],
+"q": "PAYE ya mfanyakazi wa kawaida kati ya 270,001 na 520,000 ni asilimia ngapi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:61",
+"rule": "T",
+"sit": "st1",
+"reg": "b",
+"answering_keys": [],
+"q": "SDL ya kanisa lenye wafanyakazi 15 ni asilimia ngapi?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:62",
+"rule": "TA",
+"sit": "st1",
+"reg": "b",
+"answering_keys": [
+"sdl_exemption_categories"
+],
+"q": "Je, taasisi za dini zinalipa SDL?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:63",
+"rule": "T",
+"sit": "st2",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, SDL ya Zanzibar ni asilimia 4 kwa waajiri wenye wafanyakazi 4?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:64",
+"rule": "TA",
+"sit": "st2",
+"reg": "f",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "Je, SDL ya Tanzania Bara inaanza kwa waajiri wenye wafanyakazi wangapi?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:65",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_expiry_30_june"
+],
+"q": "leseni yangu ni halali kwa miezi 12 tangu ilipotolewa?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:66",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"council_service_levy_is_a_cap_not_a_rate"
+],
+"q": "0.25% ya mauzo ni ushuru wa nini?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:67",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"market_dues_no_national_amount"
+],
+"q": "kuna kiwango kimoja cha kitaifa cha ushuru wa soko?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:68",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_fee_national_schedule_local_collection"
+],
+"q": "ada ya leseni nalipa kwa halmashauri?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:69",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_authority"
+],
+"q": "leseni ya kundi B ni ya halmashauri ya eneo langu?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:70",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"business_licence_who_needs"
+],
+"q": "Kilimo na ufugaji vinahitaji leseni ya biashara?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:71",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_one_per_place"
+],
+"q": "leseni ndogo ni ya nini kwa mahali pa pili?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:72",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_late_penalty"
+],
+"q": "adhabu ya asilimia 25 kwenye leseni inaanza baada ya siku 21?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:73",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_penalty_trading_without"
+],
+"q": "nauza bila leseni nitalipa faini ya shilingi ngapi?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:74",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_group_a_brela_vs_council"
+],
+"q": "biashara ya kimataifa leseni inatoka BRELA?",
+"topic": "business_licence_levies",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:75",
+"rule": "R",
+"sit": "",
+"reg": "r",
+"answering_keys": [
+"business_licence_fee_paid_where"
+],
+"q": "nikiwa kijijini ada ya leseni nalipa Baraza la Kijiji?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:76",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_renewal_tax_clearance"
+],
+"q": "tax clearance ya TRA inahitajika kuhuisha leseni?",
+"topic": "business_licence_levies",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:77",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_display_inspection"
+],
+"q": "afisa wa leseni anaweza kuingia kukagua leseni yangu?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:78",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"business_licence_eligibility_age_other_permits"
+],
+"q": "biashara inayohitaji kibali kingine inapewa leseni peke yake?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:79",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"council_service_levy_rate_current"
+],
+"q": "ushuru wa huduma ni asilimia 0.25?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:80",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"council_service_levy_who_pays_threshold"
+],
+"q": "mauzo ya milioni 4 kwa mwaka yananifanya nilipe ushuru wa huduma?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:81",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"council_service_levy_non_corporate_schedule_conflict_current"
+],
+"q": "mimi si kampuni, nalipa ushuru wa huduma?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:82",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"council_service_levy_in_lieu_of_produce_cess"
+],
+"q": "kampuni inayolipa ushuru wa huduma inalipa pia ushuru wa mazao?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:83",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"council_hotel_levy_rate_current"
+],
+"q": "ushuru wa hoteli ni 2% ya nini?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:84",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"council_pay_levies_channel"
+],
+"q": "halmashauri zinaruhusiwa kukusanya mapato kielektroniki?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:85",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"market_dues_exemptions"
+],
+"q": "magulio yanayosimamiwa na vijiji yanatozwa ushuru wa soko?",
+"topic": "business_licence_levies",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:86",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_band_2_rate"
+],
+"q": "ngazi ya pili ya PAYE ni 8%?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:87",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"paye_band_2_rate"
+],
+"q": "PAYE ngazi ya pili",
+"topic": "paye",
+"register": "fragment"
+},
+{
+"id": "licence_paye_sdl:88",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_penalty_rate"
+],
+"q": "faini ya PAYE kwa kampuni iliyochelewa ni shilingi ngapi?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:89",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paye_penalty_rate"
+],
+"q": "Adhabu ya kuchelewa kulipa PAYE kwa mtu binafsi ni kiasi gani?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:90",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_personal_relief"
+],
+"q": "TZS 270,000 za kwanza ndizo zisizotozwa kodi?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:91",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_p9_deadline"
+],
+"q": "cheti cha zuio nampa mfanyakazi aliyeacha kazi ndani ya siku ngapi?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:92",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"p45_not_tanzanian"
+],
+"q": "mfanyakazi akiondoka namkabidhi cheti gani Tanzania?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:93",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_nonresident_flat_rate"
+],
+"q": "asiye mkazi PAYE ni 15% ya mwisho?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:94",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_bands_monthly_2025_26"
+],
+"q": "mshahara wa laki tano PAYE inaanzia ngazi gani?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:95",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_bands_monthly_2025_26"
+],
+"q": "mshahara wa milioni 1.2 una ngazi ya asilimia 30?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:96",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paye_bands_with_examples"
+],
+"q": "Ukokotozi wa PAYE kwa mshahara wa TZS 800,000 unatumia ngazi ipi?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:97",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_remittance_deadline"
+],
+"q": "PAYE ya Machi nalipa tarehe 7 Aprili?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:98",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_base_employment_income"
+],
+"q": "bonasi na kamisheni zinakatwa PAYE?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:99",
+"rule": "SC",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"zanzibar_individual_income_tax_same_bands"
+],
+"q": "Unguja na Pemba PAYE ni sawa na Bara?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:100",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_benefits_not_taxed"
+],
+"q": "chakula cha kantini ya kampuni kinatozwa PAYE?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:101",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_government_employee_allowances"
+],
+"q": "honoraria za mfanyakazi wa serikali zinakatwa PAYE?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:102",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_car_benefit_value"
+],
+"q": "gari la cc 1,500 la miaka mitatu faida yake kwa mwaka ni shilingi ngapi?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:103",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_housing_benefit_value"
+],
+"q": "nyumba ya mwajiri inatozwa kwa asilimia 15 ya mapato?",
+"topic": "paye",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:104",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"paye_employer_loan_benefit"
+],
+"q": "mkopo wa mwajiri wa miezi sita una PAYE?",
+"topic": "paye",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:105",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_rate"
+],
+"q": "SDL ni mafunzo asilimia 3.5?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:106",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"sdl_rate"
+],
+"q": "SDL asilimia",
+"topic": "sdl",
+"register": "fragment"
+},
+{
+"id": "licence_paye_sdl:107",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_full_name"
+],
+"q": "Skills Development Levy ni SDL?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:108",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "nina wafanyakazi 10 kamili, nalipa SDL?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:109",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "Kizingiti cha SDL ni wafanyakazi wangapi?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "licence_paye_sdl:110",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "nina wafanyakazi kama watano, SDL inanihusu?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:111",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "wafanyakazi wangu ni karibu kumi, SDL inaanza lini kunihusu?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:112",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_payer"
+],
+"q": "SDL inakatwa kwenye mshahara wa mfanyakazi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:113",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_payment_deadline"
+],
+"q": "SDL ifikapo tarehe ngapi?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:114",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"SDL_source_law"
+],
+"q": "TRA ndiyo inakusanya SDL?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:115",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_calculation_example"
+],
+"q": "wafanyakazi 12 kila mmoja laki sita, SDL jumla ni kiasi gani?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:116",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_exemption_categories"
+],
+"q": "shule iliyosajiliwa inalipa SDL?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:117",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_domestic_workers_scope"
+],
+"q": "msaidizi wa nyumbani ananihesabu kwenye 10?",
+"topic": "sdl",
+"register": "rural_conversational"
+},
+{
+"id": "licence_paye_sdl:118",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_base_includes_allowances"
+],
+"q": "bonasi inaingia kwenye msingi wa SDL?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:119",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_deemed_month_of_payment"
+],
+"q": "mshahara wa Desemba niliolipa Januari SDL ni ya mwezi gani?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:120",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_late_payment_consequence"
+],
+"q": "riba ya SDL ni kiwango cha kisheria?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:121",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_deductible_for_income_tax"
+],
+"q": "SDL ni gharama inayokatwa?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:122",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"sdl_no_return_if_not_required"
+],
+"q": "waajiri wasiotakiwa kulipa SDL wasiwasilishe ritani?",
+"topic": "sdl",
+"register": "business_market"
+},
+{
+"id": "licence_paye_sdl:123",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"form_number_payment_credit_slip"
+],
+"q": "ritani ya SDL inawasilishwa kupitia IDRAS?",
+"topic": "sdl",
+"register": "business_market"
+}
+]
+}

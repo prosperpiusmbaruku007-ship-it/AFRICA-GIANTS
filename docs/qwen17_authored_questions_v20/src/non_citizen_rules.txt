@@ -1,0 +1,79 @@
+# W6 v20 authored wordings, topic non_citizen_rules. Format as vat.txt.
+A|gq1|b|gn487a_penalty_citizen_facilitator|raia nikimsaidia mgeni kuendesha duka, faini yangu ni kiasi gani?
+B|gq1|b|gn487a_license_lending_is_facilitation|kumkopesha mgeni leseni yangu ya biashara ni kosa?
+A|gq2|f|gn487a_total_prohibited_activities|GN 487A inakataza wasio raia shughuli ngapi za biashara?
+B|gq2|f|gn487a_legal_authority|GN 487A imetolewa chini ya sheria ipi?
+A|gq3|b|gn487a_prohibited_activity_2|mgeni anaweza kufanya biashara ya pesa za simu?
+B0|gq3|b|-|mgeni akishtakiwa chini ya GN 487A kesi inasikilizwa mahakama gani?
+A|gq4|f|gn487a_nature|GN 487A inazuia nini hasa kwa wageni?
+B0|gq4|f|-|GN 487A itaendelea kutumika hadi lini?
+A|gq5|b|permit_class_b_employed|kibali cha Class B ni cha nani?
+B0|gq5|b|-|kibali cha Class B kinagharimu shilingi ngapi?
+M|gm01|b|gn487a_effective_date|GN 487A ilianza kutumika tarehe ngapi?
+M|gm02|b|gn487a_penalty_noncitizen|mgeni akipatikana na hatia ya GN 487A, faini ya chini ni kiasi gani?
+M|gm03|f|gn487a_visa_revocation|Je, mgeni aliyehukumiwa chini ya GN 487A anafutiwa visa na kibali cha ukazi?
+M|gm04|b|gn487a_mgeni_cap357_definition|nani anaitwa mgeni kwa GN 487A?
+M|gm05|b|gn487a_msaidizi_definition|msaidizi wa mgeni kwa GN 487A ni nani hasa?
+M|gm06|b|gn487a_marriage_no_exemption|nimeolewa na Mtanzania, naweza kuuza rejareja?
+M|gm07|f|gn487a_full_legal_name|Jina kamili la GN 487A ni lipi?
+M|gm08|f|gn487a_vs_gn605a_disambiguation|GN 487A na GN 605A zinatofautianaje?
+M|gm09|b|permit_class_a_investor|kibali cha Class A kinatolewa kwa nani?
+M|gm10|f|permit_class_c_categories|Kibali cha Class C kinawahusu makundi gani ya wageni?
+M|gm11|b|permit_class_d_does_not_exist|kuna kibali cha Class D Tanzania?
+M|gm12|b|penalty_imprisonment_non_citizen|mgeni akifungwa kwa kuvunja GN 487A, ni miezi mingapi?
+M|gm13|b|penalty_fine_tanzanian_citizen|faini ya raia anayemsaidia mgeni ni shilingi milioni ngapi?
+M|gm14|b|penalty_imprisonment_tanzanian_citizen|raia anayemsaidia mgeni anaweza kufungwa kwa muda gani?
+M|gm15|b|gn487a_shareholder_vs_operator_distinction|mgeni anaweza kuwa mwanahisa wa kampuni ya saluni?
+M|gm16|b|gn487a_wholesale_retail_exceptions|mgeni anaweza kuendesha supermarket?
+M|gm17|f|gn487a_licensing_authority_no_issue_renew|Je, mamlaka za leseni zinaweza kumhuishia mgeni leseni ya shughuli iliyozuiwa?
+T|gt1|b|-|mgeni akifanya biashara ya kuuza magari yaliyotumika, GN 487A inamzuia?
+TA|gt1|b|gn487a_wholesale_retail_exceptions|mgeni akifanya biashara ya supermarket, GN 487A inamzuia?
+T|gt2|f|-|Je, Mtanzania anayeishi nje ya nchi anahesabiwa mgeni chini ya GN 487A?
+TA|gt2|f|gn487a_mgeni_cap357_definition|Je, GN 487A inatumia maana gani ya mgeni?
+R||b|gn487a_nature|GN 487A inahusu uhamiaji au biashara?
+R||x|gn487a_nature|GN 487A ni nini
+R||b|gn487a_effective_date|GN 487A ilitoka Julai 2025?
+R||b|gn487a_penalty_noncitizen|mgeni anaadhibiwa kwa faini ya milioni 10 au kifungo?
+R||f|gn487a_penalty_noncitizen|Adhabu ya mgeni anayekiuka GN 487A ni faini ya si chini ya kiasi gani?
+R||b|gn487a_penalty_citizen_facilitator|raia anayemsaidia mgeni analipa TZS 5,000,000 au kufungwa?
+R||b|gn487a_license_lending_is_facilitation|nimekodisha leseni yangu kwa mgeni, naadhibiwa kama msaidizi?
+R||f|gn487a_license_lending_is_facilitation|Kukabidhi leseni ya biashara kwa mgeni kunahesabiwa kosa gani?
+R||b|permit_class_b_employed|mgeni aliyeajiriwa kampuni anatumia kibali gani?
+R||b|permit_class_a_investor|mwekezaji wa kigeni anayejiajiri anapewa kibali gani?
+R||f|permit_class_c_categories|Wamisionari na wastaafu wa kigeni wanatumia kibali gani?
+R||b|permit_class_c_categories|mwanafunzi wa mafunzo kazini mgeni ana kibali gani?
+R||b|permit_class_d_does_not_exist|Class A, B na C ndiyo vibali vyote vya ukazi?
+R||b|gn487a_visa_revocation|hatia ya GN 487A inafuta kibali changu cha ukazi?
+R||b|gn487a_mgeni_cap357_definition|raia kwa kuzaliwa ni mgeni wa GN 487A?
+R||b|gn487a_msaidizi_definition|kukopesha jina la biashara kwa mgeni kunahesabiwa msaada?
+R||b|gn487a_marriage_no_exemption|mgeni aliyeoa Mtanzania bado anazuiwa rejareja?
+R||f|gn487a_marriage_no_exemption|Ndoa na raia wa Tanzania humpa mgeni uraia kwa GN 487A?
+R||b|gn487a_full_legal_name|GN 487A kwa jina lake rasmi ni nini?
+R||b|gn487a_vs_gn605a_disambiguation|GN 605A ni ya mishahara na GN 487A ni ya wageni?
+R||b|gn487a_legal_authority|GN 487A inatokana na Sheria ya Leseni za Biashara?
+R||b|gn487a_prohibited_activity_1|mgeni anaruhusiwa kuuza rejareja na jumla?
+R||f|gn487a_prohibited_activity_1|Je, uuzaji wa bidhaa kwa jumla na rejareja umezuiwa kwa wasio raia?
+R||b|gn487a_prohibited_activity_2|mgeni anaweza kuwa wakala wa M-Pesa?
+R||b|gn487a_prohibited_activity_3|mgeni anaweza kufungua duka la kutengeneza simu?
+R||f|gn487a_prohibited_activity_3|Je, ukarabati wa vifaa vya kielektroniki umezuiwa kwa wasio raia?
+R||b|gn487a_prohibited_activity_4|mgeni anaweza kuendesha saluni ya nywele?
+R||b|gn487a_prohibited_activity_4|saluni ndani ya hoteli ya kitalii inaruhusiwa kwa mgeni?
+R||b|gn487a_prohibited_activity_5|mgeni anaweza kufanya biashara ya usafi wa ofisi?
+R||b|gn487a_prohibited_activity_6|mgeni anaweza kuchimba madini kidogo kidogo?
+R||b|gn487a_prohibited_activity_7|mgeni anaweza kuendesha huduma ya kusafirisha vifurushi ndani ya nchi?
+R||b|gn487a_prohibited_activity_8|mgeni anaweza kuongoza watalii ndani ya nchi?
+R||b|gn487a_prohibited_activity_9|mgeni anaweza kuanzisha kituo cha redio?
+R||b|gn487a_prohibited_activity_10|mgeni anaweza kuendesha duka la curio?
+R||b|gn487a_prohibited_activity_11|mgeni anaweza kuwa dalali wa nyumba?
+R||b|gn487a_prohibited_activity_12|mgeni anaweza kufanya clearing and forwarding?
+R||b|gn487a_prohibited_activity_13|mgeni anaweza kununua mazao shambani?
+R||b|gn487a_prohibited_activity_14|mgeni anaweza kuweka mashine za kamari nje ya kasino?
+R||b|gn487a_prohibited_activity_15|mgeni anaweza kuendesha kiwanda kidogo?
+R||b|gn487a_total_prohibited_activities|ni shughuli kumi na tano zimezuiwa?
+R||b|penalty_imprisonment_non_citizen|kifungo cha mgeni ni mbadala wa faini?
+R||b|penalty_fine_tanzanian_citizen|faini ya msaidizi wa mgeni na ya mgeni mwenyewe zinatofautiana?
+R||b|penalty_imprisonment_tanzanian_citizen|kifungo cha msaidizi wa mgeni ni miezi 3?
+R||f|gn487a_shareholder_vs_operator_distinction|Umiliki wa hisa na uendeshaji wa shughuli zilizozuiwa vinatofautianaje chini ya GN 487A?
+R||b|gn487a_wholesale_retail_exceptions|mgeni anaweza kuuza bidhaa maalum kwa jumla?
+R||f|gn487a_wholesale_retail_exceptions|Ni biashara zipi za rejareja na jumla ambazo wageni wanaruhusiwa?
+R||b|gn487a_licensing_authority_no_issue_renew|halmashauri inaweza kunipa mgeni leseni ya shughuli iliyozuiwa?

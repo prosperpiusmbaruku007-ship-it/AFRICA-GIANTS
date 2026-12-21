@@ -1,0 +1,190 @@
+# W6 v20 authored wordings, topic vat. Line: rule|sit|reg|answering_keys (comma list, - = nothing answers)|question. Append-only (ids are file:line). reg: b business_market, f formal, r rural, x fragment.
+# rules: A/B = H10 quad (A answered by F, B a neighbouring ASPECT answered by F_B); B0 = triple B (no F_B); M = H11 adjacent-aspect; T = H11 scope trap (abstain), TA = its paired answerable question; SM/SZ/SC = SC07 mainland / Zanzibar / control; R = distinct real-user answer question
+A|vq1|b|vat_withholding_goods|VAT ya zuio kwa bidhaa ni asilimia ngapi?
+B|vq1|b|vat_withholding_remittance_deadline|na hiyo VAT ya zuio inapelekwa TRA siku gani?
+A|vq2|f|vat_return_submission_deadline|Ritani ya VAT inapaswa kuwasilishwa tarehe ngapi ya mwezi?
+B|vq2|f|vat_late_payment_consequence|Nikichelewa kuwasilisha ritani ya VAT, adhabu yake ni nini?
+A|vq3|b|vat_registration_threshold_annual|mauzo ya kiasi gani kwa mwaka ndiyo yanaanza kunilazimisha kusajili VAT?
+B|vq3|b|vat_apply_within_30_days|mauzo yamefika kiwango, ninao muda gani kuomba usajili wa VAT?
+A|vq4|f|vat_refund_when|Ni lini mfanyabiashara hurejeshewa fedha za VAT badala ya kubebeshwa mbele?
+B|vq4|f|vat_refund_deadline|Ombi la kurejeshewa VAT linapaswa kuwasilishwa ndani ya muda gani?
+A|vq5|b|vat_deferment_form_number|fomu ya kuomba ahirisho la VAT kwa mitambo ni ipi?
+B|vq5|b|vat_deferment_minimum_value|VAT ya kiasi gani kwa kila mashine ndiyo inastahili ahirisho?
+A|vq6|f|vat_withholding_agent_who|Nani anahesabiwa kuwa wakala wa kuzuia VAT?
+B|vq6|f|vat_withholding_certificate_needed_to_subtract|Je, ninaweza kupunguza VAT iliyozuiwa kwenye ritani yangu bila kuwa na cheti?
+A|vq7|r|vat_late_registration_penalty|Nikichelewa kuomba usajili wa VAT nitaadhibiwa vipi?
+B|vq7|r|vat_cancel_registration|Nimefunga duka langu, nafutaje usajili wa VAT?
+A|vq8|b|vat_exports_zero_rated|bidhaa nikiuza nje ya nchi VAT yake ni kiasi gani?
+B|vq8|b|VAT_zero_rated_vs_exempt_input_VAT|kwa mauzo ya zero-rated, naweza kudai input VAT ya manunuzi yangu?
+M|vm01|b|vat_withholding_services|VAT ya zuio kwa huduma ni asilimia ngapi, mimi nauza huduma za ushauri
+M|vm02|b|vat_withholding_formula_correct|Ankara yangu ya huduma ni TZS 3,000,000, zuio la VAT linahesabiwaje?
+M|vm03|f|VAT_withholding_base_disputed|Msingi wa kukokotoa VAT ya zuio ni thamani gani ya mauzo?
+M|vm04|b|vat_withholding_certificate_timing|cheti cha VAT ya zuio nakipata lini?
+M|vm05|b|vat_withholding_buyer_remits_directly|ile VAT ya zuio, anayepeleka TRA ni mimi muuzaji au mnunuzi?
+M|vm06|f|vat_withholding_only_when_buyer_is_agent|Mteja wangu ni kampuni binafsi, je, atanizuia VAT?
+M|vm07|b|vat_withholding_mixed_supply|nauza vifaa na kazi ya kufunga pamoja, zuio la VAT linagawanywaje?
+M|vm08|b|vat_threshold_200m_july2024_increase|kizingiti cha VAT kilipanda lini kutoka milioni 100?
+M|vm09|b|vat_registration_threshold_six_months|nikiuza milioni 100 ndani ya miezi sita nasajili VAT?
+M|vm10|f|vat_registration_notification_deadline_commissioner|Kamishna akinisajili VAT mwenyewe, nitaarifiwa ndani ya siku ngapi?
+M|vm11|b|vat_required_from_first_day_of_month|nitaanza kuhesabiwa kama mlipa VAT kuanzia tarehe ngapi?
+M|vm12|b|vat_turnover_what_counts|mauzo ya kuangalia kizingiti cha VAT yanajumuisha nini na nini?
+M|vm13|f|vat_registration_who_must|Je, mshauri wa kodi mwenye leseni lazima ajisajili VAT hata mauzo yakiwa madogo?
+M|vm14|b|vat_voluntary_registration|mimi nauza chini ya kizingiti, naweza kujisajili VAT kwa hiari?
+M|vm15|b|vat_change_notification_14_days|nimehamisha ofisi, nimjulishe TRA kuhusu VAT ndani ya siku ngapi?
+M|vm16|f|vat_amend_return|Nikigundua kosa kwenye ritani ya VAT niliyowasilisha, nalirekebishaje?
+M|vm17|b|vat_return_due_and_payment|sina VAT ya kulipa mwezi huu, bado nawasilisha ritani?
+M|vm18|b|vat_credit_sale_timing|nimeuza kwa mkopo, VAT yake inadaiwa lini?
+M|vm19|b|input_vat_passenger_vehicle|gari la boss la kampuni, VAT ya manunuzi yake naidai?
+M|vm20|f|vat_deferment_threshold_percentage|Ni masharti gani ya mauzo yanayomstahilisha mtu kupata ahirisho la VAT kwa bidhaa za mtaji?
+M|vm21|b|vat_deferment_limit_date|ahirisho la VAT la mitambo lililotengenezwa hapa nchini lina tarehe ya mwisho?
+M|vm22|f|vat_decisions_you_may_ask_about|Ni maamuzi yapi ya VAT ninaweza kuyapinga rasmi?
+M|vm23|b|vat_standard_rate|VAT ya kawaida ni asilimia ngapi sasa hivi?
+M|vm24|b|vat_reduced_rates|kuna VAT ya asilimia 5 kwa chakula?
+M|vm25|r|vat_exempt_unprocessed_agricultural_produce|mahindi na maharage niliyovuna nikiyauza kuna VAT?
+M|vm26|b|vat_insurance_exempt_kinds|bima ya mifugo yangu ina VAT?
+T|vt1|b|-|VAT ya zuio kwa mauzo ya madini ni asilimia ngapi?
+TA|vt1|b|vat_withholding_goods|VAT ya zuio kwa mauzo ya bidhaa za kawaida ni asilimia ngapi?
+T|vt2|f|-|Je, mauzo ya huduma za utalii kwa wageni yana VAT ya kiwango maalum?
+TA|vt2|f|vat_exports_zero_rated|Mauzo ya bidhaa zinazosafirishwa nje ya nchi yanatozwa VAT kwa kiwango gani?
+T|vt3|b|-|kwenye vifaa vya kilimo kama matrekta, VAT yake ni kiasi gani?
+TA|vt3|b|vat_exempt_unprocessed_agricultural_produce|kwenye mazao ya shamba kama nafaka, VAT yake ikoje?
+T|vt4|b|-|VAT ya zuio kwa mauzo ya Zanzibar ni kiasi gani?
+TA|vt4|b|vat_withholding_services|VAT ya zuio kwa mauzo ya huduma Tanzania Bara ni kiasi gani?
+T|vt5|f|-|Je, huduma za benki zinatozwa VAT kwa kiwango gani?
+TA|vt5|f|vat_insurance_exempt_kinds|Je, bima ya maisha inatozwa VAT?
+T|vt6|b|-|nauza dawa za mifugo za kuagiza kutoka Kenya, VAT ya kuagiza ni kiasi gani?
+TA|vt6|b|medicines_vat_exempt|nauza dawa za binadamu zilizoidhinishwa, zinatozwa VAT?
+R||b|vat_standard_rate|VAT niweke asilimia ngapi kwenye bei ya bidhaa yangu?
+R||f|vat_standard_rate|Kiwango cha kawaida cha ushuru wa ongezeko la thamani nchini ni kipi?
+R||x|vat_standard_rate|VAT rate?
+R||b|vat_standard_rate|bado ni 18% au imebadilika?
+R||b|vat_standard_rate|je VAT ya malipo ya kielektroniki kwa mteja wa kawaida ni asilimia 16?
+R||r|vat_standard_rate|kodi ya VAT kwenye bidhaa dukani niweke asilimia ngapi mimi?
+R||b|vat_reduced_rates|viwango vya VAT Tanzania ni vingapi na vipi?
+R||f|vat_reduced_rates|Je, kuna kiwango cha VAT cha asilimia 10 kwa umeme?
+R||b|vat_reduced_rates|zero-rated na exempt ni kitu kimoja kwenye VAT?
+R||b|vat_withholding_goods|nikiuza bidhaa kwa taasisi ya serikali wanazuia VAT kiasi gani?
+R||b|vat_withholding_goods|VAT withholding kwa goods ni ngapi percent?
+R||x|vat_withholding_goods|zuio la VAT bidhaa
+R||b|vat_withholding_goods|nimeuza bidhaa za laki 5 kwa wizara, nitazuiwa VAT asilimia ngapi?
+R||b|vat_withholding_services|nikitoa huduma kwa wakala wa kuzuia, VAT inazuiwa kwa kiwango gani?
+R||f|vat_withholding_services|Asilimia ya VAT inayozuiwa kwa huduma ni ipi?
+R||b|vat_withholding_services|VAT withholding ya service ni 6%?
+R||b|vat_withholding_remittance_deadline|VAT niliyozuia nampelekea TRA ndani ya siku ngapi?
+R||f|vat_withholding_remittance_deadline|Je, VAT ya zuio hulipwa TRA kwa tarehe ipi baada ya kipindi cha kodi?
+R||b|vat_withholding_remittance_deadline|na taarifa ya VAT ya zuio nawasilisha lini?
+R||b|vat_late_registration_penalty|faini ya kuchelewa kuomba VAT ni shilingi ngapi?
+R||f|vat_late_registration_penalty|Kushindwa kuomba usajili wa VAT kwa uzembe kuna adhabu gani ya kifungo?
+R||b|vat_late_registration_penalty|alama moja ya faini kwenye VAT ni TZS ngapi?
+R||b|vat_withholding_formula_correct|ankara ya TZS 5,000,000 ya bidhaa, VAT ya zuio ni shilingi ngapi?
+R||b|vat_withholding_formula_correct|ankara ya milioni 3 ya huduma, muuzaji anapokea VAT kiasi gani baada ya zuio?
+R||f|vat_withholding_formula_correct|Kiwango cha zuio kinatumika kwa thamani ipi, yenye VAT au isiyo na VAT?
+R||b|vat_withholding_formula_correct|3 + 15 ni nini kwenye VAT ya zuio?
+R||b|vat_threshold_200m_july2024_increase|GN 448Y ilibadilisha nini kwenye VAT?
+R||f|vat_threshold_200m_july2024_increase|Kizingiti cha usajili wa VAT kilikuwa kiasi gani kabla ya kuongezwa?
+R||b|vat_threshold_200m_july2024_increase|kanuni ya 14 ya VAT ilirekebishwa lini?
+R||b|VAT_withholding_base_disputed|VAT ya zuio ni asilimia 3 ya nini hasa?
+R||f|VAT_withholding_base_disputed|Sheria ya Fedha 2025 inagawanyaje VAT ya asilimia 18 kati ya wakala na muuzaji?
+R||b|vat_withholding_certificate_timing|cheti cha VAT ya zuio kina nini ndani yake?
+R||f|vat_withholding_certificate_timing|Je, cheti cha zuio hutolewa tarehe ile ile ya kulipa VAT iliyozuiwa?
+R||b|VAT_zero_rated_vs_exempt_input_VAT|nikiuza vitu vya msamaha (exempt) naweza kudai VAT ya manunuzi?
+R||b|VAT_zero_rated_vs_exempt_input_VAT|input VAT inadaiwa na nani kati ya zero-rated na exempt?
+R||x|VAT_zero_rated_vs_exempt_input_VAT|input VAT naweza kudai?
+R||b|vat_withholding_buyer_remits_directly|nikipokea cheti cha zuio nakitumiaje kwenye ritani yangu ya VAT?
+R||f|vat_withholding_buyer_remits_directly|Je, VAT ya zuio hupitia ritani ya VAT ya muuzaji?
+R||b|vat_registration_threshold_annual|nikiuza TZS 200,000,000 kwa mwaka nasajili VAT?
+R||r|vat_registration_threshold_annual|biashara yangu ikifika mauzo ya milioni mia mbili kwa mwaka natakiwa kujisajili VAT?
+R||b|vat_registration_threshold_annual|kizingiti cha VAT ni mauzo mangapi kwa mwaka?
+R||f|vat_registration_threshold_annual|Mauzo ya kiasi gani katika miezi kumi na miwili yanamlazimisha mfanyabiashara kusajili VAT?
+R||b|vat_registration_threshold_six_months|VAT threshold ya miezi 6 ni shilingi ngapi?
+R||b|vat_registration_threshold_six_months|nimeuza milioni 100 ndani ya miezi 6, nasajili VAT?
+R||b|vat_registration_notification_deadline_commissioner|TRA wakinisajili VAT bila kuomba nitajulishwa ndani ya muda gani?
+R||b|vat_return_submission_deadline|return ya VAT inaisha tarehe ngapi kila mwezi?
+R||f|vat_return_submission_deadline|Mwisho wa kuwasilisha ritani ya VAT ya mauzo ya ndani ni siku ipi?
+R||x|vat_return_submission_deadline|VAT tarehe ngapi
+R||b|vat_return_submission_deadline|VAT ya mauzo ya ndani nalipa na kuwasilisha lini?
+R||b|vat_deferment_limit_date|ahirisho la VAT la bidhaa za mtaji lililotengenezwa Tanzania linaisha lini?
+R||f|vat_deferment_limit_date|Ni nani anaomba idhini ya kuahirisha VAT ya bidhaa za mtaji?
+R||b|vat_deferment_threshold_percentage|asilimia 90 kwenye ahirisho la VAT ni ya nini?
+R||f|vat_deferment_threshold_percentage|Je, ni masharti gani anayotakiwa kutimiza mwombaji wa ahirisho la VAT kwa bidhaa za mtaji?
+R||b|vat_deferment_minimum_value|VAT ya milioni 10 kwa kila kipande cha mtambo inastahili ahirisho?
+R||b|vat_deferment_minimum_value|kiwango cha chini cha VAT kwa ahirisho ni shilingi ngapi?
+R||b|vat_deferment_form_number|ITX.247.02.E ni fomu ya nini?
+R||f|vat_deferment_form_number|Ombi la ahirisho la VAT linajazwa kwenye fomu gani?
+R||b|vat_registration_who_must|mtoa huduma wa kitaalamu mwenye leseni anasajili VAT hata akiuza kidogo?
+R||f|vat_registration_who_must|Je, taasisi ya Serikali inayofanya shughuli za kiuchumi inatakiwa kusajiliwa VAT?
+R||b|vat_registration_who_must|Kamishna anaweza kunisajili VAT kama bado sijaanza biashara?
+R||b|vat_refund_when|VAT ya ziada inabebwa mbele hadi vipindi vingapi?
+R||f|vat_refund_when|Ni sharti gani linamfanya mlipakodi astahili marejesho ya fedha taslimu ya VAT?
+R||b|vat_refund_when|nauza nje kwa asilimia 50 ya mauzo yangu, nastahili refund ya VAT?
+R||b|vat_refund_deadline|refund ya VAT naomba ndani ya miaka mingapi?
+R||f|vat_refund_deadline|Kamishna huchukua siku ngapi kutoa uamuzi wa ombi la kurejeshewa VAT?
+R||b|vat_refund_deadline|nililipa VAT zaidi kwenye return, naweza kurudishiwa?
+R||b|vat_credit_sale_timing|nimetoa invoice mteja hajalipa bado, VAT nalipa sasa?
+R||f|vat_credit_sale_timing|Muda wa kodi ya VAT kwa mauzo ya mkopo unaanza lini?
+R||b|vat_credit_sale_timing|mteja amelipa nusu tu, VAT ya hiyo nusu inadaiwa?
+R||b|input_vat_passenger_vehicle|nina kampuni ya teksi, naweza kudai VAT ya gari nililonunua?
+R||f|input_vat_passenger_vehicle|Je, VAT ya vipuri vya gari la abiria la kampuni inadaiwa?
+R||b|input_vat_passenger_vehicle|burudani za wateja VAT yake naidai?
+R||b|vat_voluntary_registration|naweza kuomba VAT mapema kabla sijafikia kizingiti?
+R||f|vat_voluntary_registration|Je, Sheria ya VAT inaruhusu usajili wa hiari kwa mfanyabiashara aliye chini ya kizingiti?
+R||b|vat_withholding_mixed_supply|3:2 kwenye VAT ya zuio ni nini?
+R||f|vat_withholding_mixed_supply|Mauzo ya bidhaa na huduma pamoja yanazuiwa VAT vipi tangu Julai 2026?
+R||b|medical_services_vat_exempt|kliniki yangu binafsi inatozwa VAT?
+R||f|medical_services_vat_exempt|Huduma za afya zinasamehewa VAT chini ya masharti gani?
+R||b|medical_services_vat_exempt|daktari aliyesajiliwa anayefanya kazi hospitali ya kibinafsi, huduma zake zina VAT?
+R||b|medicines_vat_exempt|dawa za duka la dawa zina VAT?
+R||f|medicines_vat_exempt|Dawa za mifugo zilizoidhinishwa na Waziri zinatozwa VAT?
+R||b|medicines_vat_exempt|vifaa tiba kama sindano vinatozwa VAT?
+R||r|vat_exempt_unprocessed_agricultural_produce|maziwa ya ng'ombe nikiuza yana VAT?
+R||b|vat_exempt_unprocessed_agricultural_produce|unga wa mahindi una VAT?
+R||f|vat_exempt_unprocessed_agricultural_produce|Je, korosho ghafi zinatozwa VAT?
+R||r|vat_exempt_unprocessed_agricultural_produce|nauza samaki na mboga sokoni, nalipa VAT?
+R||b|vat_exempt_unprocessed_agricultural_produce|kahawa na chai VAT yake ikoje?
+R||b|vat_exports_zero_rated|mteja wa nje akinunua bidhaa zangu, nitatoza VAT?
+R||f|vat_exports_zero_rated|Bidhaa zinazouzwa kwa mtalii na muuzaji wa duty-free zinatozwa VAT kiwango gani?
+R||b|vat_exports_zero_rated|nasafirisha mizigo Kongo, VAT ni 0%?
+R||b|vat_education_services_exempt|ada ya shule ya msingi binafsi ina VAT?
+R||f|vat_education_services_exempt|Mafunzo ya ufundi stadi yaliyoidhinishwa yanatozwa VAT?
+R||b|vat_education_services_exempt|chuo cha ufundi cha watu wenye ulemavu kina VAT?
+R||b|vat_residential_property_exempt|nakodisha nyumba ya kuishi, VAT inahusika?
+R||f|vat_residential_property_exempt|Uuzaji wa nyumba mpya iliyojengwa unasamehewa VAT?
+R||b|vat_residential_property_exempt|nauza kiwanja wazi, nalipa VAT?
+R||b|vat_residential_property_exempt|nyumba ya milioni 50 inayouzwa na msanidi ina VAT?
+R||b|vat_insurance_exempt_kinds|bima ya afya ina VAT?
+R||f|vat_insurance_exempt_kinds|Bima mtawanyo (reinsurance) imesamehewa VAT tangu lini?
+R||b|vat_insurance_exempt_kinds|bima ya ajali za wafanyakazi na VAT ikoje?
+R||b|vat_exempt_education_materials|vitabu vya shule vinatozwa VAT?
+R||f|vat_exempt_education_materials|Magazeti yanayochapishwa nchini yanasamehewa VAT chini ya sharti gani?
+R||b|vat_exempt_education_materials|kamusi na ramani zina VAT?
+R||b|vat_exempt_education_materials_other|vitabu vya kuchora vya watoto vina VAT?
+R||f|vat_exempt_education_materials_other|Karatasi za maswali ya mtihani zinatozwa VAT?
+R||b|vat_exempt_education_materials_other|chati za kufundishia VAT?
+R||b|vat_late_payment_consequence|nikichelewa kulipa VAT nitatozwa riba na adhabu gani kila mwezi?
+R||f|vat_late_payment_consequence|Adhabu ya kuchelewa kuwasilisha ritani ya VAT kwa kampuni ni kiasi gani?
+R||b|vat_late_payment_consequence|faini ya laki 3 kwenye VAT ni kwa nani?
+R||b|vat_return_due_and_payment|tarehe 20 ikiwa Jumapili nawasilisha VAT lini?
+R||f|vat_return_due_and_payment|Je, ninatakiwa kuwasilisha ritani ya VAT hata kama sina VAT ya kulipa?
+R||b|vat_return_due_and_payment|VAT nalipa lini kwa mwezi uliopita?
+R||b|vat_amend_return|nina muda gani kurekebisha ritani ya VAT iliyokosewa?
+R||f|vat_amend_return|Kamishna Mkuu anaamua ndani ya siku ngapi ombi la kurekebisha ritani ya VAT?
+R||b|vat_amend_return|nikirekebisha kabla ya ukaguzi, nalipa riba?
+R||b|vat_decisions_you_may_ask_about|nikikataliwa refund ya VAT naweza kuomba mapitio?
+R||f|vat_decisions_you_may_ask_about|Je, uamuzi wa kutosamehe riba ni uamuzi wa kodi unaoweza kupingwa?
+R||b|vat_apply_within_30_days|nimefikisha kizingiti jana, naomba usajili wa VAT lini?
+R||f|vat_apply_within_30_days|Mwakilishi wangu anaweza kuwasilisha ombi la usajili wa VAT kwa niaba yangu?
+R||b|vat_required_from_first_day_of_month|VAT inaanza kunibana mwezi gani baada ya kufikia kizingiti?
+R||b|vat_required_from_first_day_of_month|mauzo ya miezi 6 yamefika milioni 100, VAT naanza lini?
+R||b|vat_turnover_what_counts|mauzo ya mali ya mtaji yanahesabiwa kwenye kizingiti cha VAT?
+R||f|vat_turnover_what_counts|Huduma zilizonunuliwa kutoka nje ya nchi zinahesabiwa katika mauzo ya kizingiti cha VAT?
+R||b|vat_turnover_what_counts|mauzo yaliyosamehewa VAT nayahesabu kwenye kizingiti?
+R||b|vat_change_notification_14_days|nikibadilisha jina la biashara namjulisha Kamishna kwa maandishi lini?
+R||f|vat_change_notification_14_days|Mabadiliko gani ya mlipakodi wa VAT lazima yatolewe taarifa ndani ya siku 14?
+R||b|vat_cancel_registration|nimeacha kuuza kabisa, naomba kufutiwa VAT ndani ya siku ngapi?
+R||f|vat_cancel_registration|Mlipakodi akishindwa kudumisha kizingiti anaweza kuomba kufutiwa usajili wa VAT?
+R||b|vat_withholding_agent_who|taasisi ya serikali inayojikusanyia mapato ni wakala wa kuzuia VAT?
+R||f|vat_withholding_agent_who|Kamishna Mkuu anaweza kumteua mtu aliyesajiliwa kuwa wakala wa kuzuia VAT?
+R||b|vat_withholding_only_when_buyer_is_agent|nauzia mteja wa kawaida, natoza VAT ya 18% kamili?
+R||b|vat_withholding_only_when_buyer_is_agent|mteja wangu ni mtu binafsi, hakuna zuio la VAT?
+R||b|vat_withholding_certificate_needed_to_subtract|cheti cha zuio kikikosa taarifa, nakitumia kupunguza VAT?
+R||f|vat_withholding_certificate_needed_to_subtract|Ni sharti gani nitimize ili kupunguza kiasi kilichozuiwa kwenye ritani ya VAT?

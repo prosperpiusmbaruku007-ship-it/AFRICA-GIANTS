@@ -1,0 +1,98 @@
+# W6 v20 authored wordings, topic company_registration. Format as vat.txt.
+A|cq1|b|minimum_shareholders|kampuni binafsi inahitaji wanahisa wangapi angalau?
+B|cq1|b|company_director_minimum_age|mkurugenzi wa kampuni lazima awe na umri gani?
+A|cq2|b|annual_return_filing_fee|ada ya kuwasilisha annual return ya kampuni ni shilingi ngapi?
+B|cq2|b|company_annual_return_deadline|annual return ya BRELA naiwasilisha lini kila mwaka?
+A|cq3|f|company_name_maintenance_fee|Ada ya kutunza jina la kampuni BRELA ni kiasi gani?
+B|cq3|f|company_name_reservation_period|Jina la kampuni nililohifadhi BRELA linakaa kwa siku ngapi?
+A|cq4|b|registration_certificate_processing_time|cheti cha usajili wa kampuni kinatoka baada ya siku ngapi?
+B|cq4|b|brela_pay_channel|BRELA nalipa kwa M-Pesa au benki tu?
+A|cq5|r|business_name_maintenance_fee|jina la biashara ninalipia ada kila mwaka kiasi gani?
+B|cq5|r|business_name_who_can_register|nani anaruhusiwa kusajili jina la biashara?
+A|cq6|f|brela_share_transfer_legal_effect|Kampuni inapohamisha hisa, inapaswa kumjulisha Msajili ndani ya siku ngapi?
+B|cq6|f|company_private_company_meaning|Kampuni binafsi inamaanisha nini kisheria?
+A|cq7|b|industrial_licence_small_or_large|kiwanda kidogo na kikubwa vinatofautishwa vipi BRELA?
+B0|cq7|b|-|leseni ya kiwanda BRELA ada yake ni shilingi ngapi?
+M|cm01|b|brela_striking_off_non_filing|naweza kufunga kampuni yangu BRELA kama sifanyi biashara tena?
+M|cm02|b|brela_business_structures|aina za biashara BRELA inasajili ni zipi?
+M|cm03|b|company_name_change_fee|kubadilisha jina la kampuni kunagharimu shilingi ngapi?
+M|cm04|b|late_filing_penalty_monthly_fee|nimechelewa kuwasilisha annual return, faini kwa mwezi ni kiasi gani?
+M|cm05|f|certified_copy_agreement_law_constitution_fee|Ada ya nakala iliyothibitishwa ya katiba ya kampuni ya nje ni kiasi gani?
+M|cm06|f|act_section_12|Kampuni za kigeni zinasimamiwa na sehemu gani ya Sheria ya Makampuni?
+M|cm07|b|minimum_directors|kampuni ya mtu mmoja ina wakurugenzi wangapi?
+M|cm08|f|annual_return_form_number|Ritani ya mwaka ya kampuni inawasilishwa kwa fomu namba ngapi?
+M|cm09|f|name_similarity_threshold|BRELA inakataa jina la kampuni kwa sababu ya kufanana kwa asilimia ngapi?
+M|cm10|b|brela_foreign_late_filing_penalty|kampuni ya kigeni ikichelewa kuwasilisha ritani, faini kwa mwezi ni kiasi gani?
+M|cm11|b|company_registration_ladder|kusajili kampuni gharama ya kuanzia ni shilingi ngapi?
+M|cm12|f|brela_filing_fees|Ada ya kuwasilisha mizania ya kampuni ya nje BRELA ni kiasi gani?
+M|cm13|b|brela_online_account|nafungua akaunti ya BRELA mtandaoni kwa namba gani?
+M|cm14|b|tax_late_filing_penalty|nikichelewa kuwasilisha ritani ya kodi adhabu ni asilimia ngapi kwa mwezi?
+M|cm15|b|company_registration_who_needs_what|mwanahisa na mkurugenzi wanahitaji NIDA kusajili kampuni?
+M|cm16|b|company_registration_online_steps|nasajili kampuni BRELA mtandaoni kwa hatua zipi?
+M|cm17|f|company_minimum_directors_and_members|Kampuni ya mwanahisa mmoja inaanzishwa na wanachama wangapi?
+M|cm18|f|company_registration_statement_contents|Taarifa ya wakurugenzi wa kwanza inapaswa kuwa na nini?
+M|cm19|b|business_name_registration_steps|nasajili jina la biashara BRELA mtandaoni kwa hatua zipi?
+M|cm20|b|industrial_licence_steps_documents|nataka leseni ya kiwanda, napakia nyaraka gani BRELA?
+M|cm21|f|company_name_reservation_period|Msajili anaweza kuongeza muda wa kuhifadhi jina hadi siku ngapi?
+M|cm22|b|brela_pay_channel|nikilipia BRELA kwa kadi inawezekana?
+T|ct1|b|-|ada ya kusajili kampuni ya Zanzibar BRELA ni shilingi ngapi?
+TA|ct1|b|company_registration_ladder|ada ya kusajili kampuni Tanzania Bara BRELA inaanzia shilingi ngapi?
+T|ct2|f|-|Je, kampuni ya hisani isiyo ya faida inasajiliwa BRELA kwa ada gani?
+TA|ct2|f|company_name_change_fee|Je, kubadilisha jina la kampuni kunagharimu kiasi gani?
+T|ct3|b|-|nikisajili kampuni ya ushirika wa wakulima, wanahisa wangapi angalau?
+TA|ct3|b|minimum_shareholders|nikisajili kampuni binafsi, wanahisa wangapi angalau?
+T|ct4|b|-|jina la biashara ya kimataifa naweza kulisajili BRELA kwa ada gani?
+TA|ct4|b|business_name_maintenance_fee|jina la biashara lililosajiliwa nalitunza kwa ada gani kila mwaka?
+R||b|brela_share_transfer_legal_effect|nimeuza hisa zangu, kampuni inamjulisha Msajili lini?
+R||f|brela_share_transfer_legal_effect|Uhamisho wa hisa unaambatana na nakala ya cheti gani kwa Msajili?
+R||b|brela_striking_off_non_filing|kampuni isipowasilisha ritani inaweza kufutwa kwenye daftari?
+R||f|brela_striking_off_non_filing|Je, kampuni lazima imalize muda wake kabla ya kufutwa?
+R||b|brela_business_structures|biashara ya mtu mmoja na kampuni zinatofautianaje kwa BRELA?
+R||x|brela_business_structures|aina za biashara BRELA
+R||b|company_name_maintenance_fee|ada ya kutunza jina la kampuni ni TZS 50,000?
+R||b|company_name_change_fee|TZS 22,000 ni ada ya nini BRELA?
+R||b|late_filing_penalty_monthly_fee|faini ya TZS 2,500 kwa mwezi ni ya nini?
+R||f|late_filing_penalty_monthly_fee|Faini ya kuchelewa kuwasilisha ritani ya kampuni ya ndani ni kiasi gani kwa mwezi?
+R||b|annual_return_filing_fee|annual return ya kila mwaka nalipa TZS ngapi?
+R||b|certified_copy_agreement_law_constitution_fee|katiba ya kampuni ya kigeni nakala iliyothibitishwa ni TZS milioni 2?
+R||f|act_section_12|Sehemu ya XII ya Sheria ya Makampuni inahusu nini?
+R||b|minimum_directors|kampuni ya kawaida inahitaji wakurugenzi wawili angalau?
+R||f|minimum_directors|Kampuni ya mwanahisa mmoja yenye dhima ndogo ina wakurugenzi wangapi?
+R||b|minimum_shareholders|kampuni ya mtu mmoja inawezekana?
+R||b|registration_certificate_processing_time|BOS ni nini na inatoa cheti ndani ya siku tatu?
+R||f|registration_certificate_processing_time|Cheti cha usajili wa kampuni kinatolewa kupitia mfumo gani?
+R||b|annual_return_form_number|fomu namba 128 ni ya nini?
+R||f|annual_return_form_number|Ritani ya mwaka inawasilishwa ndani ya siku ngapi tangu tarehe ya ritani?
+R||b|business_name_maintenance_fee|ada ya awali ya kuomba jina la biashara ni shilingi ngapi?
+R||b|name_similarity_threshold|jina la kampuni likifanana na jingine linakataliwa?
+R||f|name_similarity_threshold|Kipimo cha kisheria cha kukataa jina la kampuni ni cha ubora au cha asilimia?
+R||b|company_director_minimum_age|mtoto wa miaka 17 anaweza kuwa mkurugenzi?
+R||b|brela_foreign_late_filing_penalty|faini ya kampuni ya kigeni ni TZS 70,000 kwa mwezi?
+R||f|brela_foreign_late_filing_penalty|Faini ya kampuni ya nje na ya ndani zinatofautianaje?
+R||b|company_registration_ladder|kuhifadhi jina la kampuni kunagharimu shilingi ngapi?
+R||f|company_registration_ladder|Ada ya usajili wa kampuni inategemea nini?
+R||b|brela_filing_fees|kuwasilisha nyaraka za kampuni ya nje BRELA ni TZS 600,000?
+R||b|company_annual_return_deadline|nikichelewa annual return kuna nini?
+R||f|company_annual_return_deadline|Ritani ya mwaka huandaliwa hadi tarehe ipi?
+R||b|brela_pay_channel|bos.brela.go.tz inapokea malipo ya mobile money?
+R||f|brela_pay_channel|Huduma gani za BRELA zinalipiwa kupitia mfumo wa BOS?
+R||b|brela_online_account|mgeni anafungua akaunti ya BRELA kwa pasipoti?
+R||f|brela_online_account|Raia wa Tanzania anafungua akaunti ya BRELA mtandaoni kwa kutumia nini?
+R||b|tax_late_filing_penalty|faini ya laki moja kwa mtu binafsi kwa kuchelewa kuwasilisha ritani ni ya nini?
+R||f|tax_late_filing_penalty|Adhabu ya kuchelewa kuwasilisha ritani kwa kampuni ni shilingi ngapi?
+R||b|company_registration_who_needs_what|kusajili kampuni nahitaji nini mimi mwombaji?
+R||r|company_registration_who_needs_what|mkurugenzi wa kigeni anatumia pasipoti kusajili kampuni?
+R||b|company_registration_online_steps|naanzia wapi kusajili kampuni BRELA mtandaoni?
+R||f|company_registration_online_steps|Ni huduma zipi nachagua kwenye BOS kusajili kampuni?
+R||b|company_minimum_directors_and_members|kampuni nyingine zinahitaji wakurugenzi wangapi?
+R||b|company_registration_statement_contents|katibu wa kwanza wa kampuni anatajwa kwenye usajili?
+R||f|company_registration_statement_contents|Taarifa ya wakurugenzi wa kwanza inajumuisha TIN na NIDA?
+R||b|company_private_company_meaning|kampuni binafsi inaweza kuwa na wanachama wangapi?
+R||f|company_private_company_meaning|Kampuni binafsi inaruhusiwa kualika umma kununua hisa?
+R||b|business_name_who_can_register|kikundi cha watu 20 wanaweza kusajili jina la biashara?
+R||f|business_name_who_can_register|Mwombaji wa jina la biashara anapaswa kuwa na sifa gani?
+R||b|business_name_registration_steps|jina la biashara nasajili kwa simu yangu mwenyewe?
+R||b|industrial_licence_small_or_large|kiwanda cha uwekezaji wa milioni 150 ni kidogo au kikubwa?
+R||f|industrial_licence_small_or_large|Kiwanda kinahesabiwa kidogo kwa uwekezaji usiozidi kiasi gani?
+R||b|industrial_licence_steps_documents|leseni ya kiwanda naomba kwa mtandao?
+R||b|company_name_reservation_period|nimehifadhi jina siku 30, naweza kuongezewa?

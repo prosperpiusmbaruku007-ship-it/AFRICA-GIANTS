@@ -1,0 +1,1468 @@
+{
+"items": [
+{
+"id": "wcf_osha:2",
+"rule": "A",
+"sit": "wq1",
+"reg": "b",
+"answering_keys": [
+"wcf_new_employer_registration"
+],
+"q": "nimeajiri mfanyakazi wa kwanza, najisajili WCF ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:3",
+"rule": "B",
+"sit": "wq1",
+"reg": "b",
+"answering_keys": [
+"wcf_annual_return_of_earnings"
+],
+"q": "ritani ya mapato ya wafanyakazi WCF inawasilishwa tarehe ngapi kila mwaka?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:4",
+"rule": "A",
+"sit": "wq2",
+"reg": "b",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed"
+],
+"q": "WCF mwajiri analipa asilimia ngapi ya mishahara?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:5",
+"rule": "B",
+"sit": "wq2",
+"reg": "b",
+"answering_keys": [
+"wcf_late_contribution_interest"
+],
+"q": "nikichelewa kulipa michango ya WCF natozwa riba ya kiasi gani?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:6",
+"rule": "A",
+"sit": "wq3",
+"reg": "f",
+"answering_keys": [
+"wcf_temporary_disablement_pay"
+],
+"q": "Mfanyakazi aliyeumia kazini na akashindwa kufanya kazi kwa muda hulipwa asilimia ngapi ya mshahara?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:7",
+"rule": "B",
+"sit": "wq3",
+"reg": "f",
+"answering_keys": [
+"wcf_temporary_disablement_duration"
+],
+"q": "Malipo ya ulemavu wa muda yanalipwa kwa muda wa juu wa miezi mingapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:8",
+"rule": "A",
+"sit": "wq4",
+"reg": "f",
+"answering_keys": [
+"wcf_permanent_disablement_pension"
+],
+"q": "Pensheni ya ulemavu wa kudumu wa asilimia 100 ni kiasi gani cha mshahara?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:9",
+"rule": "B",
+"sit": "wq4",
+"reg": "f",
+"answering_keys": [
+"wcf_constant_attendant_care_grant"
+],
+"q": "Je, kuna posho ya mfanyakazi anayehitaji msaidizi wa kudumu kutokana na ulemavu wa kazini?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:10",
+"rule": "A",
+"sit": "wq5",
+"reg": "b",
+"answering_keys": [
+"wcf_death_benefit_spouse"
+],
+"q": "mfanyakazi amefia kazini, mke wake anapata nini kutoka WCF?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:11",
+"rule": "B",
+"sit": "wq5",
+"reg": "b",
+"answering_keys": [
+"wcf_death_benefit_children"
+],
+"q": "na watoto wa mfanyakazi aliyefia kazini wanalipwa kiasi gani kwa mwezi?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:12",
+"rule": "A",
+"sit": "wq6",
+"reg": "b",
+"answering_keys": [
+"wcf_medical_aid_two_years"
+],
+"q": "WCF inalipia matibabu ya jeraha la kazini kwa muda gani?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:13",
+"rule": "B",
+"sit": "wq6",
+"reg": "b",
+"answering_keys": [
+"wcf_serious_misconduct_exception"
+],
+"q": "mfanyakazi akijiumiza makusudi, WCF inalipa fidia?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:14",
+"rule": "A",
+"sit": "wq7",
+"reg": "b",
+"answering_keys": [
+"wcf_accident_reporting"
+],
+"q": "ajali imetokea kazini, nampa taarifa WCF ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:15",
+"rule": "B",
+"sit": "wq7",
+"reg": "b",
+"answering_keys": [
+"wcf_report_accident_channel"
+],
+"q": "taarifa ya ajali WCF natoa kwa fomu gani na kwa njia ipi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:16",
+"rule": "A",
+"sit": "wq8",
+"reg": "f",
+"answering_keys": [
+"wcf_contribution_base"
+],
+"q": "Michango ya WCF inahesabiwa kwa msingi gani wa mapato?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:17",
+"rule": "B",
+"sit": "wq8",
+"reg": "f",
+"answering_keys": [
+"wcf_assessment_non_payment_offence"
+],
+"q": "Mwajiri asiyelipa tathmini ya WCF ndani ya siku 30 za kazi anakabiliwa na nini?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:18",
+"rule": "A",
+"sit": "oq1",
+"reg": "b",
+"answering_keys": [
+"OSHA_annual_inspection"
+],
+"q": "OSHA wanakagua mahali pa kazi mara ngapi kwa mwaka?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:19",
+"rule": "B",
+"sit": "oq1",
+"reg": "b",
+"answering_keys": [
+"osha_licence_renewal_frequency"
+],
+"q": "leseni ya OSHA nahuisha baada ya muda gani?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:20",
+"rule": "A",
+"sit": "oq2",
+"reg": "f",
+"answering_keys": [
+"OSHA_penalties"
+],
+"q": "Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA ni ipi?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "wcf_osha:21",
+"rule": "B0",
+"sit": "oq2",
+"reg": "f",
+"answering_keys": [],
+"q": "Ada ya kusajili mahali pa kazi OSHA ni shilingi ngapi?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "wcf_osha:22",
+"rule": "A",
+"sit": "oq3",
+"reg": "b",
+"answering_keys": [
+"osha_vs_wcf_roles"
+],
+"q": "OSHA na WCF zinatofautianaje?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:23",
+"rule": "B0",
+"sit": "oq3",
+"reg": "b",
+"answering_keys": [],
+"q": "OSHA wanakagua kwa kutoa notisi ya siku ngapi kabla?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:24",
+"rule": "M",
+"sit": "wm01",
+"reg": "b",
+"answering_keys": [
+"wcf_disease_reporting_deadline"
+],
+"q": "mfanyakazi amegundulika na ugonjwa wa kazini, mwajiri anamjulisha WCF ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:25",
+"rule": "M",
+"sit": "wm02",
+"reg": "b",
+"answering_keys": [
+"wcf_accident_reporting_deadline"
+],
+"q": "mfanyakazi ameumia leo, nina siku ngapi kupeleka taarifa?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:26",
+"rule": "M",
+"sit": "wm03",
+"reg": "f",
+"answering_keys": [
+"wcf_threshold_no_minimum"
+],
+"q": "Je, mwajiri wa mfanyakazi mmoja tu anatakiwa kusajiliwa WCF?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:27",
+"rule": "M",
+"sit": "wm04",
+"reg": "b",
+"answering_keys": [
+"wcf_paid_to_fund_not_tra"
+],
+"q": "WCF nalipa TRA au WCF moja kwa moja?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:28",
+"rule": "M",
+"sit": "wm05",
+"reg": "b",
+"answering_keys": [
+"wcf_pay_contributions_channel"
+],
+"q": "control number ya WCF naipataje na nalipia wapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:29",
+"rule": "M",
+"sit": "wm06",
+"reg": "f",
+"answering_keys": [
+"wcf_register_where"
+],
+"q": "Mwajiri anajisajili WCF kwa fomu zipi na wapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:30",
+"rule": "M",
+"sit": "wm07",
+"reg": "b",
+"answering_keys": [
+"wcf_particulars_after_february"
+],
+"q": "nimeanza biashara mwezi Machi, nawasilisha WCR-2 ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:31",
+"rule": "M",
+"sit": "wm08",
+"reg": "f",
+"answering_keys": [
+"wcf_employer_pays_first_month"
+],
+"q": "Fidia ya ulemavu wa muda ya mwezi wa kwanza inalipwa na nani?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:32",
+"rule": "M",
+"sit": "wm09",
+"reg": "b",
+"answering_keys": [
+"wcf_death_benefit_other_dependants"
+],
+"q": "mfanyakazi amefia kazini hakuacha mke wala mtoto, mzazi wake analipwa?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:33",
+"rule": "M",
+"sit": "wm10",
+"reg": "f",
+"answering_keys": [
+"wcf_who_is_a_dependant"
+],
+"q": "Nani anahesabiwa kuwa mtegemezi wa mfanyakazi aliyekufa kazini?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:34",
+"rule": "M",
+"sit": "wm11",
+"reg": "b",
+"answering_keys": [
+"wcf_funeral_grant"
+],
+"q": "WCF inalipa gharama za mazishi ya mfanyakazi aliyefia kazini?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:35",
+"rule": "M",
+"sit": "wm12",
+"reg": "f",
+"answering_keys": [
+"wcf_earnings_basis"
+],
+"q": "Mshahara wa kukokotoa fidia ya WCF unajumuisha thamani ya chakula na makazi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:36",
+"rule": "M",
+"sit": "wm13",
+"reg": "f",
+"answering_keys": [
+"workers_compensation_rules_citation"
+],
+"q": "Kanuni za Fidia kwa Wafanyakazi ni tangazo gani la serikali?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:37",
+"rule": "M",
+"sit": "wm14",
+"reg": "f",
+"answering_keys": [
+"workers_compensation_amendment_rules_citation"
+],
+"q": "Marekebisho ya Kanuni za Fidia kwa Wafanyakazi yalichapishwa mwaka gani?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:38",
+"rule": "M",
+"sit": "wm15",
+"reg": "b",
+"answering_keys": [
+"OSHA_safety_officer_threshold"
+],
+"q": "nina wafanyakazi 25, lazima niajiri afisa wa usalama?",
+"topic": "osha",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:39",
+"rule": "M",
+"sit": "wm16",
+"reg": "b",
+"answering_keys": [
+"small_headcount_still_register"
+],
+"q": "nina wafanyakazi wawili tu dukani, bado najisajili OSHA na WCF?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:40",
+"rule": "M",
+"sit": "wm17",
+"reg": "b",
+"answering_keys": [
+"osha_registration_before_operations"
+],
+"q": "nimefungua karakana jana, naweza kusajili OSHA mwezi ujao?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:41",
+"rule": "M",
+"sit": "wm18",
+"reg": "f",
+"answering_keys": [
+"risk_assessment_frequency"
+],
+"q": "Tathmini ya hatari kazini inahitajika kwa mahali pa kazi pa aina gani?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "wcf_osha:42",
+"rule": "M",
+"sit": "wm19",
+"reg": "b",
+"answering_keys": [
+"electrical_test_fee_reduction"
+],
+"q": "ada ya ukaguzi wa umeme kituo cha mafuta kijijini ni shilingi ngapi sasa?",
+"topic": "osha",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:43",
+"rule": "M",
+"sit": "wm20",
+"reg": "b",
+"answering_keys": [
+"osha_registration_threshold_b004"
+],
+"q": "OSHA inasajili maeneo yenye wafanyakazi wengi tu?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:44",
+"rule": "BD",
+"sit": "wd01",
+"reg": "b",
+"answering_keys": [
+"wcf_disease_reporting_deadline"
+],
+"q": "mfanyakazi wangu ana ugonjwa wa kazini, nitoe taarifa WCF lini na pia usalama kazini ufanyeje?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:45",
+"rule": "BD",
+"sit": "wd02",
+"reg": "f",
+"answering_keys": [
+"osha_vs_wcf_roles"
+],
+"q": "Katika ugonjwa wa kazini, WCF inalipa fidia na OSHA inafanya nini?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "wcf_osha:46",
+"rule": "BD",
+"sit": "wd03",
+"reg": "b",
+"answering_keys": [
+"wcf_medical_aid_two_years"
+],
+"q": "ugonjwa wa kazini umempata mfanyakazi, matibabu yanalipwa na nani na OSHA wanahusika wapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:47",
+"rule": "BD",
+"sit": "wd04",
+"reg": "b",
+"answering_keys": [
+"osha_vs_wcf_roles"
+],
+"q": "OSHA wanahusika vipi na ugonjwa wa kazini na fidia nani analipa?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:48",
+"rule": "BD",
+"sit": "wd05",
+"reg": "f",
+"answering_keys": [
+"wcf_disease_reporting_deadline"
+],
+"q": "Ugonjwa wa kazini unatolewa taarifa kwa nani, na mahali pa kazi pasajiliwe wapi pia?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:49",
+"rule": "BD",
+"sit": "wd06",
+"reg": "b",
+"answering_keys": [
+"osha_vs_wcf_roles"
+],
+"q": "nikagua mahali pa kazi OSHA au nilipe WCF kwa ugonjwa wa kazini?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:50",
+"rule": "BD",
+"sit": "wd07",
+"reg": "b",
+"answering_keys": [
+"wcf_temporary_disablement_pay"
+],
+"q": "mfanyakazi ana ugonjwa wa kazini, analipwa asilimia ngapi na OSHA wanamlipa?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:51",
+"rule": "BD",
+"sit": "wd08",
+"reg": "f",
+"answering_keys": [
+"OSHA_penalties"
+],
+"q": "Mwajiri asiyesajili mahali pa kazi OSHA na mfanyakazi akapata ugonjwa wa kazini, WCF inalipa bado?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "wcf_osha:52",
+"rule": "BD",
+"sit": "wd09",
+"reg": "b",
+"answering_keys": [
+"wcf_disease_reporting_deadline"
+],
+"q": "OSHA au WCF napeleka taarifa ya ugonjwa wa kazini na ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:53",
+"rule": "BD",
+"sit": "wd10",
+"reg": "b",
+"answering_keys": [
+"wcf_paid_to_fund_not_tra"
+],
+"q": "mfanyakazi ana ugonjwa wa kazini, michango ya WCF nililipa wapi na OSHA wananihitaji nini?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:54",
+"rule": "BD",
+"sit": "wd11",
+"reg": "f",
+"answering_keys": [
+"osha_licence_renewal_frequency"
+],
+"q": "Leseni ya OSHA ikiisha na mfanyakazi akapata ugonjwa wa kazini, nini kinafuata kwa WCF?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "wcf_osha:55",
+"rule": "BD",
+"sit": "wd12",
+"reg": "b",
+"answering_keys": [
+"wcf_permanent_disablement_pension"
+],
+"q": "ugonjwa wa kazini umemfanya mfanyakazi mlemavu wa kudumu, pensheni ni kiasi gani na OSHA wanahusika?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:56",
+"rule": "T",
+"sit": "wt1",
+"reg": "b",
+"answering_keys": [],
+"q": "WCF inalipa fidia kwa mfanyakazi wa nyumbani aliyeumia?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:57",
+"rule": "TA",
+"sit": "wt1",
+"reg": "b",
+"answering_keys": [
+"wcf_threshold_no_minimum"
+],
+"q": "WCF inawahusu waajiri wa viwanda tu au wote?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:58",
+"rule": "T",
+"sit": "wt2",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, mfanyakazi wa Zanzibar anaumia kazini, WCF ya Tanzania Bara inalipa?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "wcf_osha:59",
+"rule": "TA",
+"sit": "wt2",
+"reg": "f",
+"answering_keys": [
+"wcf_accident_reporting"
+],
+"q": "Mfanyakazi wa Tanzania Bara anaumia kazini, taarifa inatolewa WCF ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:60",
+"rule": "T",
+"sit": "wt3",
+"reg": "b",
+"answering_keys": [],
+"q": "OSHA inafanya ukaguzi wa mashamba ya wakulima wadogo?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:61",
+"rule": "TA",
+"sit": "wt3",
+"reg": "b",
+"answering_keys": [
+"OSHA_annual_inspection"
+],
+"q": "OSHA inakagua maeneo ya kazi mara moja kwa mwaka?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:62",
+"rule": "T",
+"sit": "wt4",
+"reg": "b",
+"answering_keys": [],
+"q": "WCF ya wafanyakazi wa mgodi ni asilimia ngapi?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:63",
+"rule": "TA",
+"sit": "wt4",
+"reg": "b",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed"
+],
+"q": "WCF ya wafanyakazi wa duka ni asilimia ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:64",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_new_employer_registration"
+],
+"q": "WCR-1 ni fomu ya nini?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:65",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_new_employer_registration"
+],
+"q": "Mwajiri mpya anawasilisha taarifa zake kwa nani WCF?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:66",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_disease_reporting_deadline"
+],
+"q": "mfanyakazi anatoa taarifa ya ugonjwa kwa mwajiri ndani ya siku ngapi za kazi?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:67",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_disease_reporting_deadline"
+],
+"q": "Ugonjwa wa kazini ukigunduliwa, mwajiri ana siku ngapi kuijulisha WCF baada ya kupokea taarifa?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:68",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_accident_reporting"
+],
+"q": "nimeumia kazini, namjulisha boss ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:69",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_accident_reporting"
+],
+"q": "Siku saba za taarifa ya ajali zinahesabiwa tangu tarehe ya ajali au tangu mwajiri apate taarifa?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:70",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_accident_reporting_deadline"
+],
+"q": "ajali kazini taarifa WCF ndani ya siku 7?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:71",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"wcf_accident_reporting_deadline"
+],
+"q": "taarifa ya ajali kazini",
+"topic": "wcf",
+"register": "fragment"
+},
+{
+"id": "wcf_osha:72",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_threshold_no_minimum"
+],
+"q": "WCF inahusu waajiri wenye wafanyakazi wangapi angalau?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:73",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_threshold_no_minimum"
+],
+"q": "Mchango wa WCF unahesabiwa kwa mshahara wa msingi na posho zipi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:74",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed"
+],
+"q": "WCF ni kiasi kinachobaki kila mwezi au inategemea mishahara?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:75",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed"
+],
+"q": "Kiwango cha WCF ni asilimia 0.5 ya nini?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:76",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_paid_to_fund_not_tra"
+],
+"q": "WCF na SDL zinakusanywa na taasisi moja?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:77",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"workers_compensation_rules_citation"
+],
+"q": "Workers Compensation Regulations 2016 ni GN namba ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:78",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"workers_compensation_amendment_rules_citation"
+],
+"q": "Kanuni za Fidia kwa Wafanyakazi (Marekebisho) 2021 zilitangazwa kwa tangazo namba ngapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:79",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_contribution_base"
+],
+"q": "posho ya usafiri inayolipwa kila mwezi inaingia kwenye msingi wa WCF?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:80",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_contribution_base"
+],
+"q": "Mwajiri anaruhusiwa kumkata mfanyakazi mchango wa WCF?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:81",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_pay_contributions_channel"
+],
+"q": "WCF nalipa kwa benki au kwa mtandao tu?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:82",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_pay_contributions_channel"
+],
+"q": "Control number ya malipo ya WCF inapatikana wapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:83",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_register_where"
+],
+"q": "naweza kujisajili WCF kwa mtandao bila kwenda ofisini?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:84",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_register_where"
+],
+"q": "WCR-2 inajazwa na nani na lini?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:85",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_particulars_after_february"
+],
+"q": "biashara mpya baada ya Februari inawasilisha taarifa WCF kwa fomu gani?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:86",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_annual_return_of_earnings"
+],
+"q": "WCR-3 ni nini na inaisha lini?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:87",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_annual_return_of_earnings"
+],
+"q": "Ritani ya mapato ya wafanyakazi ya WCF ifikapo tarehe ngapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:88",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_report_accident_channel"
+],
+"q": "mfanyakazi anaweza kumjulisha mwajiri kwa mdomo kuhusu ajali?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:89",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_report_accident_channel"
+],
+"q": "Taarifa ya kifo kilichotokana na kazi inatolewa kwa fomu ipi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:90",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_late_contribution_interest"
+],
+"q": "riba ya kuchelewa WCF ni hadi asilimia ngapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:91",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_assessment_non_payment_offence"
+],
+"q": "nikishindwa kulipa tathmini ya WCF nakuwa nimetenda kosa?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:92",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_temporary_disablement_pay"
+],
+"q": "ulemavu wa muda WCF analipwa asilimia 70 ya mshahara?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:93",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_temporary_disablement_pay"
+],
+"q": "Kiwango cha chini na cha juu cha fidia ya ulemavu wa muda kwa mwezi ni kipi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:94",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_temporary_disablement_duration"
+],
+"q": "nimeumia na nimekaa nje siku tatu, nalipwa WCF?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:95",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_temporary_disablement_duration"
+],
+"q": "Ulemavu wa muda ukizidi miezi 24 unachukuliwaje?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:96",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_employer_pays_first_month"
+],
+"q": "mwezi wa kwanza wa ulemavu wa muda nani analipa, boss au WCF?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:97",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_employer_pays_first_month"
+],
+"q": "Mwajiri asiyelipa fidia ya mwezi wa kwanza anatenda kosa?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:98",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_permanent_disablement_pension"
+],
+"q": "ulemavu wa kudumu wa asilimia 100 napata pensheni ya kiasi gani kwa mwezi?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:99",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_permanent_disablement_pension"
+],
+"q": "Kiwango cha juu cha pensheni ya ulemavu wa kudumu kwa mwezi ni shilingi ngapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:100",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_constant_attendant_care_grant"
+],
+"q": "mtu anayehitaji msaidizi wa kila wakati baada ya ajali anapewa posho?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:101",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_death_benefit_spouse"
+],
+"q": "mjane analipwa mkupuo au pensheni kutoka WCF?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:102",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_death_benefit_children"
+],
+"q": "Mtoto chini ya miaka 18 wa mfanyakazi aliyefia kazini hulipwa asilimia ngapi ya pensheni?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:103",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_death_benefit_other_dependants"
+],
+"q": "babu na bibi waliomtegemea marehemu wanalipwa WCF?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:104",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_who_is_a_dependant"
+],
+"q": "aliyeishi na marehemu kama mke bila ndoa anahesabiwa mtegemezi?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:105",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_funeral_grant"
+],
+"q": "gharama za mazishi WCF inalipa kiasi gani cha juu?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:106",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_medical_aid_two_years"
+],
+"q": "matibabu ya ugonjwa wa kazini WCF inalipa hadi miaka mingapi?",
+"topic": "wcf",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:107",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_medical_aid_two_years"
+],
+"q": "Baada ya miaka miwili ya matibabu, mfanyakazi anahesabiwaje?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:108",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_serious_misconduct_exception"
+],
+"q": "ajali iliyosababishwa na utovu mkubwa wa nidhamu inalipwa fidia?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:109",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_serious_misconduct_exception"
+],
+"q": "Ni lini fidia hutolewa licha ya utovu mkubwa wa nidhamu wa mfanyakazi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "wcf_osha:110",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wcf_earnings_basis"
+],
+"q": "saa za ziada za hapa na pale zinaingia kwenye mshahara wa kukokotoa fidia?",
+"topic": "wcf",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:111",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"OSHA_penalties"
+],
+"q": "faini ya kutosajili OSHA ni kati ya shilingi ngapi na ngapi?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:112",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"OSHA_penalties"
+],
+"q": "Kosa linaloendelea la kutosajili OSHA lina faini ya kila siku ya kiasi gani?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "wcf_osha:113",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"osha_licence_renewal_frequency"
+],
+"q": "nikiendesha bila cheti cha utii cha OSHA nakuwa na kosa?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:114",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"OSHA_annual_inspection"
+],
+"q": "ukaguzi wa OSHA ni wa lazima kila mwaka?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:115",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"OSHA_safety_officer_threshold"
+],
+"q": "nina wafanyakazi 30, nateua mwakilishi wa usalama kutoka kwa wafanyakazi?",
+"topic": "osha",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:116",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"OSHA_safety_officer_threshold"
+],
+"q": "Mwajiri analazimika kuajiri afisa maalum wa usalama?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "wcf_osha:117",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"risk_assessment_frequency"
+],
+"q": "tathmini ya hatari lazima kwa duka la nguo?",
+"topic": "osha",
+"register": "rural_conversational"
+},
+{
+"id": "wcf_osha:118",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"osha_registration_before_operations"
+],
+"q": "usajili wa OSHA unafanyika kabla au baada ya kuanza biashara?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:119",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"electrical_test_fee_reduction"
+],
+"q": "majaribio manne ya umeme OSHA ni yapi?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:120",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"electrical_test_fee_reduction"
+],
+"q": "Ada ya ukaguzi wa umeme ilipunguzwa mwaka 2025 kutoka kiasi gani?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "wcf_osha:121",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"osha_vs_wcf_roles"
+],
+"q": "OSHA inalipa fidia ya ajali?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:122",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"osha_vs_wcf_roles"
+],
+"q": "nani anakagua usalama na nani analipa fidia, OSHA au WCF?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:123",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"small_headcount_still_register"
+],
+"q": "nina mfanyakazi mmoja tu, WCF inaanza lini kunihusu?",
+"topic": "osha",
+"register": "business_market"
+},
+{
+"id": "wcf_osha:124",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"osha_registration_threshold_b004"
+],
+"q": "Je, usajili wa OSHA una kikomo cha idadi ya wafanyakazi?",
+"topic": "osha",
+"register": "formal"
+}
+]
+}

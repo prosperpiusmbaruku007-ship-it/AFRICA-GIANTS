@@ -1,0 +1,930 @@
+{
+"items": [
+{
+"id": "non_citizen_rules:2",
+"rule": "A",
+"sit": "gq1",
+"reg": "b",
+"answering_keys": [
+"gn487a_penalty_citizen_facilitator"
+],
+"q": "raia nikimsaidia mgeni kuendesha duka, faini yangu ni kiasi gani?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:3",
+"rule": "B",
+"sit": "gq1",
+"reg": "b",
+"answering_keys": [
+"gn487a_license_lending_is_facilitation"
+],
+"q": "kumkopesha mgeni leseni yangu ya biashara ni kosa?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:4",
+"rule": "A",
+"sit": "gq2",
+"reg": "f",
+"answering_keys": [
+"gn487a_total_prohibited_activities"
+],
+"q": "GN 487A inakataza wasio raia shughuli ngapi za biashara?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:5",
+"rule": "B",
+"sit": "gq2",
+"reg": "f",
+"answering_keys": [
+"gn487a_legal_authority"
+],
+"q": "GN 487A imetolewa chini ya sheria ipi?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:6",
+"rule": "A",
+"sit": "gq3",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_2"
+],
+"q": "mgeni anaweza kufanya biashara ya pesa za simu?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:7",
+"rule": "B0",
+"sit": "gq3",
+"reg": "b",
+"answering_keys": [],
+"q": "mgeni akishtakiwa chini ya GN 487A kesi inasikilizwa mahakama gani?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:8",
+"rule": "A",
+"sit": "gq4",
+"reg": "f",
+"answering_keys": [
+"gn487a_nature"
+],
+"q": "GN 487A inazuia nini hasa kwa wageni?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:9",
+"rule": "B0",
+"sit": "gq4",
+"reg": "f",
+"answering_keys": [],
+"q": "GN 487A itaendelea kutumika hadi lini?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:10",
+"rule": "A",
+"sit": "gq5",
+"reg": "b",
+"answering_keys": [
+"permit_class_b_employed"
+],
+"q": "kibali cha Class B ni cha nani?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:11",
+"rule": "B0",
+"sit": "gq5",
+"reg": "b",
+"answering_keys": [],
+"q": "kibali cha Class B kinagharimu shilingi ngapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:12",
+"rule": "M",
+"sit": "gm01",
+"reg": "b",
+"answering_keys": [
+"gn487a_effective_date"
+],
+"q": "GN 487A ilianza kutumika tarehe ngapi?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:13",
+"rule": "M",
+"sit": "gm02",
+"reg": "b",
+"answering_keys": [
+"gn487a_penalty_noncitizen"
+],
+"q": "mgeni akipatikana na hatia ya GN 487A, faini ya chini ni kiasi gani?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:14",
+"rule": "M",
+"sit": "gm03",
+"reg": "f",
+"answering_keys": [
+"gn487a_visa_revocation"
+],
+"q": "Je, mgeni aliyehukumiwa chini ya GN 487A anafutiwa visa na kibali cha ukazi?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:15",
+"rule": "M",
+"sit": "gm04",
+"reg": "b",
+"answering_keys": [
+"gn487a_mgeni_cap357_definition"
+],
+"q": "nani anaitwa mgeni kwa GN 487A?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:16",
+"rule": "M",
+"sit": "gm05",
+"reg": "b",
+"answering_keys": [
+"gn487a_msaidizi_definition"
+],
+"q": "msaidizi wa mgeni kwa GN 487A ni nani hasa?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:17",
+"rule": "M",
+"sit": "gm06",
+"reg": "b",
+"answering_keys": [
+"gn487a_marriage_no_exemption"
+],
+"q": "nimeolewa na Mtanzania, naweza kuuza rejareja?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:18",
+"rule": "M",
+"sit": "gm07",
+"reg": "f",
+"answering_keys": [
+"gn487a_full_legal_name"
+],
+"q": "Jina kamili la GN 487A ni lipi?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:19",
+"rule": "M",
+"sit": "gm08",
+"reg": "f",
+"answering_keys": [
+"gn487a_vs_gn605a_disambiguation"
+],
+"q": "GN 487A na GN 605A zinatofautianaje?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:20",
+"rule": "M",
+"sit": "gm09",
+"reg": "b",
+"answering_keys": [
+"permit_class_a_investor"
+],
+"q": "kibali cha Class A kinatolewa kwa nani?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:21",
+"rule": "M",
+"sit": "gm10",
+"reg": "f",
+"answering_keys": [
+"permit_class_c_categories"
+],
+"q": "Kibali cha Class C kinawahusu makundi gani ya wageni?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:22",
+"rule": "M",
+"sit": "gm11",
+"reg": "b",
+"answering_keys": [
+"permit_class_d_does_not_exist"
+],
+"q": "kuna kibali cha Class D Tanzania?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:23",
+"rule": "M",
+"sit": "gm12",
+"reg": "b",
+"answering_keys": [
+"penalty_imprisonment_non_citizen"
+],
+"q": "mgeni akifungwa kwa kuvunja GN 487A, ni miezi mingapi?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:24",
+"rule": "M",
+"sit": "gm13",
+"reg": "b",
+"answering_keys": [
+"penalty_fine_tanzanian_citizen"
+],
+"q": "faini ya raia anayemsaidia mgeni ni shilingi milioni ngapi?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:25",
+"rule": "M",
+"sit": "gm14",
+"reg": "b",
+"answering_keys": [
+"penalty_imprisonment_tanzanian_citizen"
+],
+"q": "raia anayemsaidia mgeni anaweza kufungwa kwa muda gani?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:26",
+"rule": "M",
+"sit": "gm15",
+"reg": "b",
+"answering_keys": [
+"gn487a_shareholder_vs_operator_distinction"
+],
+"q": "mgeni anaweza kuwa mwanahisa wa kampuni ya saluni?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:27",
+"rule": "M",
+"sit": "gm16",
+"reg": "b",
+"answering_keys": [
+"gn487a_wholesale_retail_exceptions"
+],
+"q": "mgeni anaweza kuendesha supermarket?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:28",
+"rule": "M",
+"sit": "gm17",
+"reg": "f",
+"answering_keys": [
+"gn487a_licensing_authority_no_issue_renew"
+],
+"q": "Je, mamlaka za leseni zinaweza kumhuishia mgeni leseni ya shughuli iliyozuiwa?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:29",
+"rule": "T",
+"sit": "gt1",
+"reg": "b",
+"answering_keys": [],
+"q": "mgeni akifanya biashara ya kuuza magari yaliyotumika, GN 487A inamzuia?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:30",
+"rule": "TA",
+"sit": "gt1",
+"reg": "b",
+"answering_keys": [
+"gn487a_wholesale_retail_exceptions"
+],
+"q": "mgeni akifanya biashara ya supermarket, GN 487A inamzuia?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:31",
+"rule": "T",
+"sit": "gt2",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, Mtanzania anayeishi nje ya nchi anahesabiwa mgeni chini ya GN 487A?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:32",
+"rule": "TA",
+"sit": "gt2",
+"reg": "f",
+"answering_keys": [
+"gn487a_mgeni_cap357_definition"
+],
+"q": "Je, GN 487A inatumia maana gani ya mgeni?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:33",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_nature"
+],
+"q": "GN 487A inahusu uhamiaji au biashara?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:34",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"gn487a_nature"
+],
+"q": "GN 487A ni nini",
+"topic": "non_citizen_rules",
+"register": "fragment"
+},
+{
+"id": "non_citizen_rules:35",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_effective_date"
+],
+"q": "GN 487A ilitoka Julai 2025?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:36",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_penalty_noncitizen"
+],
+"q": "mgeni anaadhibiwa kwa faini ya milioni 10 au kifungo?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:37",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_penalty_noncitizen"
+],
+"q": "Adhabu ya mgeni anayekiuka GN 487A ni faini ya si chini ya kiasi gani?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:38",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_penalty_citizen_facilitator"
+],
+"q": "raia anayemsaidia mgeni analipa TZS 5,000,000 au kufungwa?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:39",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_license_lending_is_facilitation"
+],
+"q": "nimekodisha leseni yangu kwa mgeni, naadhibiwa kama msaidizi?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:40",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_license_lending_is_facilitation"
+],
+"q": "Kukabidhi leseni ya biashara kwa mgeni kunahesabiwa kosa gani?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:41",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"permit_class_b_employed"
+],
+"q": "mgeni aliyeajiriwa kampuni anatumia kibali gani?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:42",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"permit_class_a_investor"
+],
+"q": "mwekezaji wa kigeni anayejiajiri anapewa kibali gani?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:43",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"permit_class_c_categories"
+],
+"q": "Wamisionari na wastaafu wa kigeni wanatumia kibali gani?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:44",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"permit_class_c_categories"
+],
+"q": "mwanafunzi wa mafunzo kazini mgeni ana kibali gani?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:45",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"permit_class_d_does_not_exist"
+],
+"q": "Class A, B na C ndiyo vibali vyote vya ukazi?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:46",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_visa_revocation"
+],
+"q": "hatia ya GN 487A inafuta kibali changu cha ukazi?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:47",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_mgeni_cap357_definition"
+],
+"q": "raia kwa kuzaliwa ni mgeni wa GN 487A?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:48",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_msaidizi_definition"
+],
+"q": "kukopesha jina la biashara kwa mgeni kunahesabiwa msaada?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:49",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_marriage_no_exemption"
+],
+"q": "mgeni aliyeoa Mtanzania bado anazuiwa rejareja?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:50",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_marriage_no_exemption"
+],
+"q": "Ndoa na raia wa Tanzania humpa mgeni uraia kwa GN 487A?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:51",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_full_legal_name"
+],
+"q": "GN 487A kwa jina lake rasmi ni nini?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:52",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_vs_gn605a_disambiguation"
+],
+"q": "GN 605A ni ya mishahara na GN 487A ni ya wageni?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:53",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_legal_authority"
+],
+"q": "GN 487A inatokana na Sheria ya Leseni za Biashara?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:54",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_1"
+],
+"q": "mgeni anaruhusiwa kuuza rejareja na jumla?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:55",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_prohibited_activity_1"
+],
+"q": "Je, uuzaji wa bidhaa kwa jumla na rejareja umezuiwa kwa wasio raia?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:56",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_2"
+],
+"q": "mgeni anaweza kuwa wakala wa M-Pesa?",
+"topic": "non_citizen_rules",
+"register": "business_market"
+},
+{
+"id": "non_citizen_rules:57",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_3"
+],
+"q": "mgeni anaweza kufungua duka la kutengeneza simu?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:58",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_prohibited_activity_3"
+],
+"q": "Je, ukarabati wa vifaa vya kielektroniki umezuiwa kwa wasio raia?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:59",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_4"
+],
+"q": "mgeni anaweza kuendesha saluni ya nywele?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:60",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_4"
+],
+"q": "saluni ndani ya hoteli ya kitalii inaruhusiwa kwa mgeni?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:61",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_5"
+],
+"q": "mgeni anaweza kufanya biashara ya usafi wa ofisi?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:62",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_6"
+],
+"q": "mgeni anaweza kuchimba madini kidogo kidogo?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:63",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_7"
+],
+"q": "mgeni anaweza kuendesha huduma ya kusafirisha vifurushi ndani ya nchi?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:64",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_8"
+],
+"q": "mgeni anaweza kuongoza watalii ndani ya nchi?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:65",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_9"
+],
+"q": "mgeni anaweza kuanzisha kituo cha redio?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:66",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_10"
+],
+"q": "mgeni anaweza kuendesha duka la curio?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:67",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_11"
+],
+"q": "mgeni anaweza kuwa dalali wa nyumba?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:68",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_12"
+],
+"q": "mgeni anaweza kufanya clearing and forwarding?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:69",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_13"
+],
+"q": "mgeni anaweza kununua mazao shambani?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:70",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_14"
+],
+"q": "mgeni anaweza kuweka mashine za kamari nje ya kasino?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:71",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_prohibited_activity_15"
+],
+"q": "mgeni anaweza kuendesha kiwanda kidogo?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:72",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_total_prohibited_activities"
+],
+"q": "ni shughuli kumi na tano zimezuiwa?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:73",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"penalty_imprisonment_non_citizen"
+],
+"q": "kifungo cha mgeni ni mbadala wa faini?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:74",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"penalty_fine_tanzanian_citizen"
+],
+"q": "faini ya msaidizi wa mgeni na ya mgeni mwenyewe zinatofautiana?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:75",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"penalty_imprisonment_tanzanian_citizen"
+],
+"q": "kifungo cha msaidizi wa mgeni ni miezi 3?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:76",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_shareholder_vs_operator_distinction"
+],
+"q": "Umiliki wa hisa na uendeshaji wa shughuli zilizozuiwa vinatofautianaje chini ya GN 487A?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:77",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_wholesale_retail_exceptions"
+],
+"q": "mgeni anaweza kuuza bidhaa maalum kwa jumla?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+},
+{
+"id": "non_citizen_rules:78",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_wholesale_retail_exceptions"
+],
+"q": "Ni biashara zipi za rejareja na jumla ambazo wageni wanaruhusiwa?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "non_citizen_rules:79",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn487a_licensing_authority_no_issue_renew"
+],
+"q": "halmashauri inaweza kunipa mgeni leseni ya shughuli iliyozuiwa?",
+"topic": "non_citizen_rules",
+"register": "rural_conversational"
+}
+]
+}

@@ -1,0 +1,1010 @@
+{
+"items": [
+{
+"id": "minwage_efd_wht_ip:2",
+"rule": "A",
+"sit": "mq1",
+"reg": "b",
+"answering_keys": [
+"gn605a_effective_date"
+],
+"q": "GN 605A ilianza kutumika lini?",
+"topic": "minimum_wage",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:3",
+"rule": "B0",
+"sit": "mq1",
+"reg": "b",
+"answering_keys": [],
+"q": "kima cha chini cha mshahara kinapitiwa upya kila baada ya miaka mingapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:4",
+"rule": "A",
+"sit": "eq9",
+"reg": "b",
+"answering_keys": [
+"efd_approved_supplier_verification"
+],
+"q": "nawezaje kujua msambazaji wa EFD ameidhinishwa na TRA?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:5",
+"rule": "B0",
+"sit": "eq9",
+"reg": "b",
+"answering_keys": [],
+"q": "mashine ya EFD inagharimu shilingi ngapi kununua?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:6",
+"rule": "A",
+"sit": "wq9",
+"reg": "f",
+"answering_keys": [
+"wht_deadline"
+],
+"q": "Zuio la kodi linapelekwa TRA lini?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:7",
+"rule": "B0",
+"sit": "wq9",
+"reg": "f",
+"answering_keys": [],
+"q": "WHT kwa malipo ya wasanii wa muziki inakatwa asilimia ngapi?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:8",
+"rule": "M",
+"sit": "mm01",
+"reg": "b",
+"answering_keys": [
+"gn605a_average_increase"
+],
+"q": "ongezeko la wastani la kima cha chini cha mshahara ni asilimia ngapi?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:9",
+"rule": "M",
+"sit": "mm02",
+"reg": "f",
+"answering_keys": [
+"gn605a_increment_range"
+],
+"q": "Ongezeko la mshahara kwa kila sekta ni kati ya kiasi gani na kiasi gani?",
+"topic": "minimum_wage",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:10",
+"rule": "M",
+"sit": "mm03",
+"reg": "b",
+"answering_keys": [
+"GN605A_sector_count"
+],
+"q": "kima cha chini cha mshahara kina sekta ngapi?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:11",
+"rule": "M",
+"sit": "mm04",
+"reg": "b",
+"answering_keys": [
+"GN605A_rate_range"
+],
+"q": "mshahara wa chini kabisa na wa juu kabisa ni shilingi ngapi?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:12",
+"rule": "M",
+"sit": "mm05",
+"reg": "b",
+"answering_keys": [
+"GN605A_key_sector_rates"
+],
+"q": "mshahara wa chini wa hoteli ya nyota 5 ni shilingi ngapi?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:13",
+"rule": "M",
+"sit": "mm06",
+"reg": "b",
+"answering_keys": [
+"domestic_worker_minimum_wage"
+],
+"q": "dada wa kazi mshahara wa chini ni shilingi ngapi?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:14",
+"rule": "M",
+"sit": "mm07",
+"reg": "f",
+"answering_keys": [
+"gn605a_issuer"
+],
+"q": "GN 605A ilitolewa na nani?",
+"topic": "minimum_wage",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:15",
+"rule": "M",
+"sit": "mm08",
+"reg": "b",
+"answering_keys": [
+"GN605A_effective_date"
+],
+"q": "GN 605A ilichapishwa tarehe ngapi?",
+"topic": "minimum_wage",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:16",
+"rule": "M",
+"sit": "em01",
+"reg": "b",
+"answering_keys": [
+"efd_threshold_tzs_11m"
+],
+"q": "mashine ya EFD natumia mauzo yakiwa shilingi ngapi?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:17",
+"rule": "M",
+"sit": "em02",
+"reg": "b",
+"answering_keys": [
+"efd_not_every_business"
+],
+"q": "kila biashara inahitaji EFD?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:18",
+"rule": "M",
+"sit": "em03",
+"reg": "b",
+"answering_keys": [
+"efd_receipt_per_transaction_no_minimum"
+],
+"q": "mteja ananunua kwa shilingi 2,000, nampa risiti ya EFD?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:19",
+"rule": "M",
+"sit": "em04",
+"reg": "b",
+"answering_keys": [
+"efd_tra_closure_authority"
+],
+"q": "nikikosa kutoa risiti ya EFD adhabu ni nini?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:20",
+"rule": "M",
+"sit": "em05",
+"reg": "b",
+"answering_keys": [
+"efd_device_failure_steps"
+],
+"q": "EFD yangu imeharibika, nifanye nini?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:21",
+"rule": "M",
+"sit": "em06",
+"reg": "b",
+"answering_keys": [
+"efd_wrong_entry_correction_20_days"
+],
+"q": "nimekosea taarifa kwenye EFD, nairekebisha ndani ya siku ngapi?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:22",
+"rule": "M",
+"sit": "em07",
+"reg": "b",
+"answering_keys": [
+"efd_customer_must_demand_receipt"
+],
+"q": "mteja anapaswa kudai risiti ya EFD?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:23",
+"rule": "M",
+"sit": "em08",
+"reg": "f",
+"answering_keys": [
+"efd_manual_receipt_particulars"
+],
+"q": "Risiti ya mkono ina taarifa gani?",
+"topic": "efd",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:24",
+"rule": "M",
+"sit": "em09",
+"reg": "b",
+"answering_keys": [
+"efd_device_not_transferable_and_visible"
+],
+"q": "naweza kumkopesha mtu mashine yangu ya EFD?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:25",
+"rule": "M",
+"sit": "wm01",
+"reg": "b",
+"answering_keys": [
+"royalties_wht_rate"
+],
+"q": "zuio la kodi la mirabaha ni asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:26",
+"rule": "M",
+"sit": "wm02",
+"reg": "f",
+"answering_keys": [
+"wht_director_fees"
+],
+"q": "WHT ya ada za wakurugenzi ni asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:27",
+"rule": "M",
+"sit": "wm03",
+"reg": "b",
+"answering_keys": [
+"rent_wht_rate"
+],
+"q": "ninalipa pango la duka, namkata mwenye nyumba asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:28",
+"rule": "M",
+"sit": "wm04",
+"reg": "f",
+"answering_keys": [
+"dividend_withholding_rate"
+],
+"q": "Gawio linakatwa kodi ya zuio asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:29",
+"rule": "M",
+"sit": "wm05",
+"reg": "b",
+"answering_keys": [
+"professional_service_fee_wht"
+],
+"q": "wakili au mhasibu nikimlipa nakata zuio asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:30",
+"rule": "M",
+"sit": "wm06",
+"reg": "f",
+"answering_keys": [
+"wht_construction_services"
+],
+"q": "Kodi ya zuio kwa huduma za kitaalamu za ujenzi ni kiasi gani?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:31",
+"rule": "M",
+"sit": "wm07",
+"reg": "f",
+"answering_keys": [
+"wht_agent_failure_to_withhold"
+],
+"q": "Wakala akishindwa kuzuia kodi ya zuio anajibika vipi?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:32",
+"rule": "M",
+"sit": "wm08",
+"reg": "f",
+"answering_keys": [
+"wht_agent_late_interest_not_recoverable"
+],
+"q": "Riba ya kuchelewa kulipa kodi ya zuio inalipwa na nani?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:33",
+"rule": "M",
+"sit": "im01",
+"reg": "b",
+"answering_keys": [
+"BRELA_COSOTA_split"
+],
+"q": "hakimiliki na alama ya biashara zinasajiliwa taasisi moja?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:34",
+"rule": "M",
+"sit": "im02",
+"reg": "b",
+"answering_keys": [
+"application_fee_patent"
+],
+"q": "ada ya kuomba hataza ni shilingi ngapi?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:35",
+"rule": "M",
+"sit": "im03",
+"reg": "b",
+"answering_keys": [
+"patent_term"
+],
+"q": "hataza inadumu kwa miaka mingapi?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:36",
+"rule": "M",
+"sit": "im04",
+"reg": "b",
+"answering_keys": [
+"trademark_fees"
+],
+"q": "kusajili alama ya biashara ni TZS ngapi?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:37",
+"rule": "M",
+"sit": "im05",
+"reg": "f",
+"answering_keys": [
+"trademark_registration_criteria_documents"
+],
+"q": "Alama ya biashara inasajiliwa BRELA ikiwa na sifa gani?",
+"topic": "trademarks_ip",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:38",
+"rule": "M",
+"sit": "im06",
+"reg": "b",
+"answering_keys": [
+"trademark_foreigners_and_companies"
+],
+"q": "mgeni anaomba alama ya biashara BRELA moja kwa moja?",
+"topic": "trademarks_ip",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:39",
+"rule": "T",
+"sit": "mt1",
+"reg": "b",
+"answering_keys": [],
+"q": "mshahara wa chini wa mfanyakazi wa mgodi ni shilingi ngapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:40",
+"rule": "TA",
+"sit": "mt1",
+"reg": "b",
+"answering_keys": [
+"GN605A_key_sector_rates"
+],
+"q": "mshahara wa chini wa mfanyakazi wa kilimo ni shilingi ngapi?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:41",
+"rule": "T",
+"sit": "et9",
+"reg": "b",
+"answering_keys": [],
+"q": "biashara ya kanisa inahitaji EFD?",
+"topic": "-",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:42",
+"rule": "TA",
+"sit": "et9",
+"reg": "b",
+"answering_keys": [
+"efd_not_every_business"
+],
+"q": "biashara isiyosajiliwa VAT inahitaji EFD?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:43",
+"rule": "T",
+"sit": "wt9",
+"reg": "f",
+"answering_keys": [],
+"q": "Je, WHT ya wasanii wa kigeni wa mziki ni asilimia ngapi?",
+"topic": "-",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:44",
+"rule": "TA",
+"sit": "wt9",
+"reg": "f",
+"answering_keys": [
+"royalties_wht_rate"
+],
+"q": "Je, WHT ya mirabaha ya kawaida ni asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:45",
+"rule": "T",
+"sit": "it1",
+"reg": "b",
+"answering_keys": [],
+"q": "ada ya alama ya biashara ya kimataifa WIPO ni shilingi ngapi?",
+"topic": "-",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:46",
+"rule": "TA",
+"sit": "it1",
+"reg": "b",
+"answering_keys": [
+"trademark_fees"
+],
+"q": "ada ya alama ya biashara BRELA ni shilingi ngapi?",
+"topic": "trademarks_ip",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:47",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn605a_effective_date"
+],
+"q": "GN 605A ilianza Januari 2026?",
+"topic": "minimum_wage",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:48",
+"rule": "R",
+"sit": "",
+"reg": "x",
+"answering_keys": [
+"GN605A_effective_date"
+],
+"q": "GN 605A tarehe",
+"topic": "minimum_wage",
+"register": "fragment"
+},
+{
+"id": "minwage_efd_wht_ip:49",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn605a_average_increase"
+],
+"q": "kima cha chini cha wastani kilipanda kutoka 275,060 hadi kiasi gani?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:50",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn605a_increment_range"
+],
+"q": "ongezeko dogo zaidi la mshahara ni TZS 20,000?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:51",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"GN605A_sector_count"
+],
+"q": "sekta ngapi zina kima chake cha mshahara?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:52",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"GN605A_rate_range"
+],
+"q": "mshahara wa chini kabisa ni TZS 80,000 kwa nani?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:53",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"GN605A_key_sector_rates"
+],
+"q": "mshahara wa chini wa kilimo ni shilingi laki moja na sabini na tano?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:54",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"domestic_worker_minimum_wage"
+],
+"q": "mfanyakazi wa nyumbani wa balozi analipwa kima gani?",
+"topic": "minimum_wage",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:55",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"gn605a_issuer"
+],
+"q": "Waziri wa kazi ndiye aliyetoa GN 605A?",
+"topic": "minimum_wage",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:56",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_threshold_tzs_11m"
+],
+"q": "nikiuza milioni 11 kwa mwaka natakiwa kutumia EFD?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:57",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_threshold_tzs_11m"
+],
+"q": "nimesajiliwa VAT, EFD ni lazima hata mauzo yakiwa madogo?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:58",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_not_every_business"
+],
+"q": "duka dogo lisilo na VAT linahitaji mashine ya risiti?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:59",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_receipt_per_transaction_no_minimum"
+],
+"q": "risiti ya EFD kwa kila muamala hata wa chini?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:60",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_approved_supplier_verification"
+],
+"q": "orodha ya wasambazaji wa EFD iko wapi?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:61",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"efd_tra_closure_authority"
+],
+"q": "Faini ya kutotoa risiti ya mashine ni asilimia 20 ya mauzo?",
+"topic": "efd",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:62",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_device_failure_steps"
+],
+"q": "EFD ikiharibika naendelea kuitumia?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:63",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_wrong_entry_correction_20_days"
+],
+"q": "marekebisho ya EFD yanawasilishwa kwa Kamishna Mkuu?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:64",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_customer_must_demand_receipt"
+],
+"q": "nikinyimwa risiti ya EFD nafanya nini?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:65",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_manual_receipt_particulars"
+],
+"q": "risiti ya mkono inaandikwa jina la muuzaji?",
+"topic": "efd",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:66",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"efd_device_not_transferable_and_visible"
+],
+"q": "mashine ya EFD naweza kuihamisha kwa mtu mwingine?",
+"topic": "efd",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:67",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"royalties_wht_rate"
+],
+"q": "mirabaha ya filamu inakatwa asilimia 10?",
+"topic": "withholding_tax",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:68",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wht_deadline"
+],
+"q": "zuio la kodi napeleka ndani ya siku ngapi baada ya mwezi?",
+"topic": "withholding_tax",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:69",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wht_director_fees"
+],
+"q": "ada ya mkurugenzi asiye wa muda wote inakatwa 15%?",
+"topic": "withholding_tax",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:70",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"rent_wht_rate"
+],
+"q": "pango la ofisi naweza kulipa lote bila kukata?",
+"topic": "withholding_tax",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:71",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"rent_wht_rate"
+],
+"q": "Zuio la pango ni asilimia 10 kwa mkazi na asiye mkazi?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:72",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"dividend_withholding_rate"
+],
+"q": "gawio la kampuni iliyoorodheshwa DSE linakatwa 5%?",
+"topic": "withholding_tax",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:73",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"professional_service_fee_wht"
+],
+"q": "mshauri asiye mkazi nikimlipa nakata asilimia 15?",
+"topic": "withholding_tax",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:74",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wht_construction_services"
+],
+"q": "mhandisi anayesimamia ujenzi nakata zuio kiasi gani?",
+"topic": "withholding_tax",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:75",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wht_agent_failure_to_withhold"
+],
+"q": "nimesahau kuzuia WHT, bado nailipa TRA?",
+"topic": "withholding_tax",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:76",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"wht_agent_late_interest_not_recoverable"
+],
+"q": "riba ya WHT niliyochelewa naiweza kumdai aliyelipwa?",
+"topic": "withholding_tax",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:77",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"BRELA_COSOTA_split"
+],
+"q": "COSOTA inasimamia nini na BRELA nini?",
+"topic": "trademarks_ip",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:78",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"application_fee_patent"
+],
+"q": "hataza naomba kwa TZS 12,000?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:79",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"patent_term"
+],
+"q": "hataza inaweza kuongezwa muda?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:80",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"trademark_fees"
+],
+"q": "kuhuisha alama ya biashara ni shilingi ngapi?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:81",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"trademark_fees"
+],
+"q": "Ada ya mfululizo wa alama za biashara ni kiasi gani kwa alama za kwanza na zinazofuata?",
+"topic": "trademarks_ip",
+"register": "formal"
+},
+{
+"id": "minwage_efd_wht_ip:82",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"trademark_registration_criteria_documents"
+],
+"q": "nembo yangu ikifanana na ya mtu mwingine inakataliwa?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:83",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"trademark_registration_steps"
+],
+"q": "alama ya biashara nasajili mtandaoni kwa hatua zipi?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:84",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"trademark_foreigners_and_companies"
+],
+"q": "mgeni anapitia wakala wa alama za biashara?",
+"topic": "trademarks_ip",
+"register": "rural_conversational"
+},
+{
+"id": "minwage_efd_wht_ip:85",
+"rule": "R",
+"sit": "",
+"reg": "b",
+"answering_keys": [
+"trademark_stages_after_filing"
+],
+"q": "baada ya kutuma ombi la alama ya biashara BRELA wanafanya nini?",
+"topic": "trademarks_ip",
+"register": "business_market"
+},
+{
+"id": "minwage_efd_wht_ip:86",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"trademark_stages_after_filing"
+],
+"q": "Ombi la alama ya biashara hupewa namba lini na kukaguliwa vipi?",
+"topic": "trademarks_ip",
+"register": "formal"
+}
+]
+}
