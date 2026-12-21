@@ -42,7 +42,7 @@ def test_the_forbidden_list_is_complete_and_the_brief_passes_on_no_burned_id_or_
 
 
 def test_the_stop_points_and_the_open_questions_are_in_the_brief():
-    for needle in ("1. **After the spec-to-rows PLAN", "1b", "2. **After the BUILD + AUDIT", "3. **After the RANDOM-30 file", "OPEN QUESTIONS FOR THE FOUNDER", "withheld_h13.jsonl", "ACCESS_LOG"):
+    for needle in ("1. **After the spec-to-rows PLAN", "1b", "2. **After the BUILD + AUDIT", "3. **After the RANDOM-30 file", "FOUNDER ANSWERS, 2026-12-21", "withheld_h13.jsonl", "ACCESS_LOG"):
         assert needle in BRIEF, needle
 
 

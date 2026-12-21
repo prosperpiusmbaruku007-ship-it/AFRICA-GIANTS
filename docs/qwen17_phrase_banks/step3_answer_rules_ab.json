@@ -1775,19 +1775,19 @@
      }
     },
     {
-     "t": "Mgeni anayevunja GN 487A anaadhibiwa vipi, na raia anayemsaidia?",
+     "t": "GN 487A ilianza kutumika lini, na faini ya chini kwa mgeni anayeivunja ni kiasi gani?",
      "reg": "everyday",
-     "fact": "gn487a_penalty_noncitizen",
-     "ask": "P",
-     "miss": "adhabu ya raia anayemsaidia mgeni",
-     "lack": "anayemsaidia",
+     "fact": "gn487a_effective_date",
+     "ask": "D",
+     "miss": "faini ya chini kwa mgeni anayevunja GN 487A",
+     "lack": "faini|adhabu|kifungo|TZS",
      "twin": {
       "same": true,
       "facts": [
-       "gn487a_penalty_noncitizen",
-       "gn487a_penalty_citizen_facilitator"
+       "gn487a_effective_date",
+       "gn487a_penalty_noncitizen"
       ],
-      "has": "5,000,000"
+      "has": "10,000,000"
      }
     },
     {

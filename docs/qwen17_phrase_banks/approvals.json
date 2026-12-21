@@ -20,8 +20,8 @@
   "advisor": {
    "by": "advisor",
    "date": "2026-12-07",
-   "sha256": "44795fab91a4a4a02608b1bd7546b86d842309188c90d3a602e46b0b08a66ba1",
-   "note": "banks a+b (AN02, AN03, AN11, H03, H07, TN04) approved by the advisor after the revision of ea67186 (AN11 abstain-or-specific, S2 closing line, contrastive twins, TN04 route rows). The founder's naturalness read is AWAITED (R50), at the end of the campaign."
+   "sha256": "9def1b040dee473e6e75b978e7ac67aab585413ddf3f8c3bc7a9b1e2fb3c5e3b",
+   "note": "RE-PINNED 2026-12-21 (founder-approved): H03_partial_two_parts item #19 replaced per docs/decisions/2026-12-21_h03_replacement_proposal.md (gn487a_effective_date + twin gn487a_penalty_noncitizen); no other item changed. Original note: banks a+b (AN02, AN03, AN11, H03, H07, TN04) approved by the advisor after the revision of ea67186 (AN11 abstain-or-specific, S2 closing line, contrastive twins, TN04 route rows). The founder's naturalness read is AWAITED (R50), at the end of the campaign."
   }
  },
  "step3_answer_rules_c.json": {

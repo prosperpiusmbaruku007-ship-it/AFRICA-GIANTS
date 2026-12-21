@@ -2,7 +2,7 @@
 
 **Read this first: this brief is the ONLY decision document the clean session reads.** It is complete on its own. The session reads ONLY this brief, `docs/chike_behaviour_spec.md`, `docs/chike_coverage_map.md` / `docs/chike_coverage_grid.md`, the builder and audit code, and the served index (section 1). It must not open anything on the forbidden list, however relevant it looks.
 
-**START GATE (founder confirms in writing before the session starts):** (a) the sealed v20 set is FROZEN (`eval/sealed_v20/MANIFEST.json` carries the hashes; the founder, not the session, checks this); (b) the v20.1 index is LANDED in the repo (commit `6b2de6f` + the landing follow-up; 383 rows, served-text dedupe on every retrieval path); (c) the founder has answered the OPEN QUESTIONS at the end of this brief.
+**START GATE (founder confirms in writing before the session starts):** (a) the sealed v20 set is FROZEN [**CONFIRMED by the founder 2026-12-21**] (`eval/sealed_v20/MANIFEST.json` carries the hashes; the founder, not the session, checks this); (b) the v20.1 index is LANDED in the repo (commit `6b2de6f` + the dedupe follow-up, landed at `5f253cc`; 383 rows, served-text dedupe on every retrieval path) [**DONE**]; (c) the founder has answered the open questions [**DONE: see FOUNDER ANSWERS at the end of this brief**].
 **Who wrote this brief:** the diagnosis session, which has read judge400, the hold-outs, the conversation suites and eval results. It therefore passes on ONLY rules, rule IDs, floors, counts, paths and procedures. **It passes on no question text, no gold wording, no reply text, no row id and no number from any burned set, and no number from any burned set may be used to choose wording, a threshold or a composition** (R21, R33). Where a number appears below, it is a design target the founder approved in the spec, not a measurement.
 **The session writes ROWS (R47: spec rule first). This session did not write any, and the diagnosis session never will.** R9 stands: nothing under `datasets/tier3/`.
 
@@ -86,7 +86,7 @@ The v19 and earlier measuring suites under-represented how people actually write
 The new generators and their tests (each limb planted both ways, R26), the authored question files, the mining script and cell, `datasets/qwen17_v20/` and its reports, the coverage-grid regeneration (`docs/chike_coverage_grid.md`), the resolved dataset audits, the random-30 file, its ACCESS_LOG append, and a short note listing every cell it consciously left empty and why. It authors NO sealed items and never opens the sealed set.
 
 ---
-## OPEN QUESTIONS FOR THE FOUNDER (answer before the session starts)
-1. **Where does H13's WITHHELD slice live?** The spec withholds a slice of each sub-pattern from training and this brief keeps the VALID split untouched. Proposed: a SEPARATE file `datasets/qwen17_v20/withheld_h13.jsonl`, never in train and never in valid, read only by the stage-2 report. Confirm, or name another place.
-2. **The ACCESS_LOG append:** this brief allows the session one append-only touch of `eval/sealed_v20/ACCESS_LOG.md` although `eval/` is otherwise forbidden (as the earlier clean-session brief did). Confirm.
-3. **Who writes the NEW-row sample script:** `scripts/qwen17/w6_new_rows_sample.py` is a tool, not training rows; the diagnosis session writes and tests it (it is in this commit), so the clean session only runs it.
+## FOUNDER ANSWERS, 2026-12-21
+1. **H13's WITHHELD slice: YES, a separate file** `datasets/qwen17_v20/withheld_h13.jsonl`, never in train and never in valid, read only by the stage-2 report.
+2. **ACCESS_LOG: YES.** One append-only entry to `eval/sealed_v20/ACCESS_LOG.md` at the START of the session and one at the FINISH (this is the only touch of `eval/` allowed).
+3. **NEW-row sample script: YES.** The clean session only RUNS `scripts/qwen17/w6_new_rows_sample.py`; it does not write or edit it.
