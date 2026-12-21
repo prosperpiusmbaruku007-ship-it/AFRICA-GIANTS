@@ -75,6 +75,12 @@ def build():
             assert rec["text_sha256"] == _sha(v["statement"]), "approved text moved after approval: " + k
             assert k not in new_rows
             new_rows[k] = {"batch": label, "text": v["statement"], "aliases": v["aliases"], "source": v["source"], "note": v.get("note", "")}
+    # 2026-12-21 (founder): retrieval-only alias supplement (never served), pinned in approvals.json batch 22
+    sup = _read("v20_alias_supplement_2026_12_21.json")["rows"]
+    for k, al in sup.items():
+        assert k in new_rows, k
+        assert ap["22"][k]["text_sha256"] == _sha("; ".join(al)), "alias supplement moved after approval: " + k
+        new_rows[k]["aliases"] = list(new_rows[k]["aliases"]) + [a for a in al if a not in new_rows[k]["aliases"]]
     for b, fn, expect in REWRITE_SOURCES:
         d = _read(fn)
         rows = d["rows"]

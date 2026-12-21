@@ -3319,5 +3319,14 @@
    "text_sha256": "f230920f0698fd11addc7cd160fb5acf2e27dca9c53958cf2bda76196f4acc31",
    "source": "v20 vat_withholding_certificate_timing rewrite (the third mixed row), APPROVED as shown by the founder 2026-12-21 (text + payload-gate and critical-query re-pins); text in scripts/v20_index_rows.json"
   }
+ },
+ "22": {
+  "vat_apply_within_30_days": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 1,
+   "text_sha256": "604ba7c1e35d3170c877f6b7eaadcaefc69e59ae2f64aae483e169e6a58de4d9",
+   "source": "v20 retrieval-only alias supplement (never served), founder 2026-12-21: vat_apply_within_30_days ranked 8 for an everyday threshold phrasing; text in docs/answer_statements/v20_alias_supplement_2026_12_21.json (the aliases joined with \"; \")"
+  }
  }
 }
