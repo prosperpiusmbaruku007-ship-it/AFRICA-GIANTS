@@ -5695,8 +5695,8 @@
     "_note": "MAINLAND ONLY (audit A13). Hedge / limit recorded in the batch note: "
   },
   "vat_apply_within_30_days": {
-    "fact": "Nimefikia kizingiti cha VAT, nijisajili ndani ya siku ngapi? Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT).",
-    "correct_value": "Nimefikia kizingiti cha VAT, nijisajili ndani ya siku ngapi? Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT).",
+    "fact": "Mauzo yangu ya mwaka yamefikia kizingiti cha VAT; nina muda gani kuomba usajili? Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT).",
+    "correct_value": "Mauzo yangu ya mwaka yamefikia kizingiti cha VAT; nina muda gani kuomba usajili? Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT).",
     "primary_source": "VAT Act R.E.2023 s.30(1) \"A person who is required to be registered for value added tax shall within thirty days from the date of such requirement, make application for registration to the Commissioner General.\"; s.30(3) \"An application for registration under this section may be made by a representative.\" Aliases: nisajili VAT lini; muda wa kuomba usajili wa VAT; nimevuka kizingiti cha VAT nifanye nini; siku ngapi kuomba VAT. Note: row 106 already carries \"not the 30-day figure\" only as a negation inside an English row.",
     "verified_by": "Primary text read by Claude Code on 2026-12-20 in the clean fact session (editions asserted in data/source_documents/MANIFEST.json; Finance Acts 2024-2026 read forward from each consolidation, R28/R29); the statement was approved by the founder on 2026-12-20 (docs/answer_statements/approvals.json, batch 14).",
     "status": "CONFIRMED",

@@ -3328,5 +3328,14 @@
    "text_sha256": "604ba7c1e35d3170c877f6b7eaadcaefc69e59ae2f64aae483e169e6a58de4d9",
    "source": "v20 retrieval-only alias supplement (never served), founder 2026-12-21: vat_apply_within_30_days ranked 8 for an everyday threshold phrasing; text in docs/answer_statements/v20_alias_supplement_2026_12_21.json (the aliases joined with \"; \")"
   }
+ },
+ "23": {
+  "vat_apply_within_30_days": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 1,
+   "text_sha256": "d28e16620f5c9280ce1c34beb45944163141c06cb17808fc0b08f4daa22c4781",
+   "source": "v20 R15 lead revision (founder 2026-12-21, after the run of fbd1558: probe rank 4): the opening question is now in the asker's vocabulary, the body and citation word for word; text in docs/answer_statements/v20_founder_revisions_2026_12_21.json (new_row_texts). Supersedes the batch-14 text of this key."
+  }
  }
 }

@@ -75,6 +75,11 @@ def build():
             assert rec["text_sha256"] == _sha(v["statement"]), "approved text moved after approval: " + k
             assert k not in new_rows
             new_rows[k] = {"batch": label, "text": v["statement"], "aliases": v["aliases"], "source": v["source"], "note": v.get("note", "")}
+    # 2026-12-21 (founder): R15 lead revision of a NEW row (batch 23): the served text of the key replaces its batch-14 text; the body is word for word.
+    for k, t in _read("v20_founder_revisions_2026_12_21.json").get("new_row_texts", {}).items():
+        assert k in new_rows and ap["23"][k]["text_sha256"] == _sha(t), "new-row revision moved after approval: " + k
+        assert t.split("? ", 1)[1] == new_rows[k]["text"].split("? ", 1)[1], "the body must stay word for word"
+        new_rows[k]["text"] = t
     # 2026-12-21 (founder): retrieval-only alias supplement (never served), pinned in approvals.json batch 22
     sup = _read("v20_alias_supplement_2026_12_21.json")["rows"]
     for k, al in sup.items():
