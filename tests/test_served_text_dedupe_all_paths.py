@@ -146,7 +146,7 @@ def test_core_v2_phrase_and_selection_dedupe_the_scored_list_and_the_evidence():
 
 
 # ---- the census: every code path that reads the index is classified, so a new one cannot slip in undeduped ----
-DEDUPED = {"chike/retrieval.py", "chike-inference/modal_app.py", "kaggle/eval.py", "scripts/qwen17/eval_worker.py", "kaggle/regenerate_rag_e5.py"}
+DEDUPED = {"chike/retrieval.py", "chike-inference/modal_app.py", "kaggle/eval.py", "scripts/qwen17/eval_worker.py", "kaggle/regenerate_rag_e5.py", "scripts/qwen17/w6_mine_distractors.py"}
 VIA_SELECT_FACTS = {"scripts/qwen17/make_nf4_retest_set.py": "builds its facts with phrase.select_facts, which dedupes"}
 RECORDS = {   # file -> why it is not on a shipping or stage-2 path
     "chike-inference/main.py": "the Cerebrium predecessor of modal_app.py ('Modal port of chike-inference/main.py'); the Modal image mounts modal_app.py and the index files, never main.py (pinned below), so the shipping system never runs it; it is not a stage-2 path either",
