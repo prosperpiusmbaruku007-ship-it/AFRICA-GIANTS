@@ -1,159 +1,159 @@
 {
- "dataset_sha256": "5c5df31c002a41cbc70d5af914a82c1450991ccdefaafb771594c7919d51cc0a",
- "seed": 1549660956,
+ "dataset_sha256": "533f5f00ad2d57d54fb5cee9d0c18b72b0e854b2a5cdac5c40244c129bed5ef0",
+ "seed": 1396662016,
  "n": 30,
  "picks": [
   {
-   "id": "q17_12980",
+   "id": "q17_13050",
    "family": "AB",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_15340",
+   "id": "q20_01004",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_06766",
+   "id": "q18_07845",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_05152",
+   "id": "q17_05725",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_15470",
+   "id": "q20_00861",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_06494",
+   "id": "q19_01592",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_05365",
+   "id": "q19_00724",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_16308",
+   "id": "q17_02856",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_05446",
+   "id": "q18_11607",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_10274",
+   "id": "q20_01289",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q18_02560",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q20_01084",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q18_08158",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q17_07545",
    "family": "CV",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_10788",
+   "id": "q18_12099",
    "family": "CV",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_07432",
-   "family": "CV",
-   "verdict": "approve"
-  },
-  {
-   "id": "q17_07825",
-   "family": "CV",
-   "verdict": "approve"
-  },
-  {
-   "id": "q17_09549",
-   "family": "CV",
-   "verdict": "approve"
-  },
-  {
-   "id": "q17_15548",
+   "id": "q17_06355",
    "family": "H",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_02930",
+   "id": "q20_00101",
    "family": "H",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_05920",
+   "id": "q19_01864",
    "family": "H",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_17907",
+   "id": "q17_17783",
    "family": "H",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_11612",
+   "id": "q20_00003",
+   "family": "H",
+   "verdict": null
+  },
+  {
+   "id": "q17_02862",
    "family": "RT",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_11643",
-   "family": "RT",
-   "verdict": "approve"
-  },
-  {
-   "id": "q17_12364",
+   "id": "q17_12595",
    "family": "SC",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_03702",
+   "id": "q18_00939",
    "family": "SF",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_14773",
+   "id": "q18_00278",
    "family": "SF",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_03377",
+   "id": "q17_14063",
    "family": "SF",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_18132",
+   "id": "q18_01021",
+   "family": "SF",
+   "verdict": null
+  },
+  {
+   "id": "q19_00230",
+   "family": "SF",
+   "verdict": null
+  },
+  {
+   "id": "q17_15903",
    "family": "TN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_00236",
+   "id": "q17_00675",
    "family": "U",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "q17_01411",
+   "id": "q17_08970",
    "family": "U",
-   "verdict": "approve"
-  },
-  {
-   "id": "q17_00780",
-   "family": "U",
-   "verdict": "approve"
-  },
-  {
-   "id": "q17_08882",
-   "family": "U",
-   "verdict": "approve"
-  },
-  {
-   "id": "q17_00790",
-   "family": "U",
-   "verdict": "approve"
+   "verdict": null
   }
  ],
- "recorded_by": "founder",
- "recorded_date": "2026-12-08"
+ "recorded_by": null,
+ "recorded_date": null
 }

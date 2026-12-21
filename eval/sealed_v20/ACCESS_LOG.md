@@ -28,3 +28,7 @@ FINISH entry. Opened only: the brief, the plan, the spec/coverage files, scripts
 
 ## 2026-12-22 - CLEAN W6 SESSION, STOP POINT 2 REVISION (Claude Code)
 Same scope as the previous entry: tests/, scripts/qwen17/*, the served index, build outputs. The sealed v20 MANIFEST (one-way hashes only) is read BY THE BUILD PROGRAM to drop 6 matching rows (my own authored wording, one template family); no sealed text opened. No e5 locally, no GPU, Modal or deploy; SAFETY_IMMEDIATE untouched.
+
+## 2026-12-22 - CLEAN W6 SESSION, FINAL BUILD AFTER THE FOUNDER'S TWO CHECKS (Claude Code)
+FOUNDER CHECKS on a0a8e6f (ids and counts only): (A) Kaggle paraphrase guard, threshold 0.95, 397 strict sealed questions, 2,444 new rows, 1,481 unique new questions, 57 unique questions flagged = 84 row ids (list in scripts/qwen17/w6_paraphrase_flagged.json as question hashes); the guard ran on train sha d6ebc194... and withheld a4a364b1..., which I confirmed equal to my local files. (B) sealed v20 overlap check (local): both manifest hashes matched, 0 flagged of 150 answers and 40 safety messages.
+FINISH: removed every row with a flagged wording (the build refuses their hashes) and whole situations that lost a leg. Opened only the same files as the previous entries; no sealed text, no e5 locally, no GPU, Modal or deploy; SAFETY_IMMEDIATE untouched.
