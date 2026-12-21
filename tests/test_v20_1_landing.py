@@ -75,7 +75,9 @@ def test_the_standing_no_deploy_rule_is_recorded_where_the_founder_asked_and_the
 
 
 def test_no_xfail_is_tied_to_the_served_index_and_the_owned_ones_name_owner_and_deadline():
-    owned = {"test_v18_round3.py", "test_valid_relabel.py"}   # test_step3_banks.py left this set 2026-12-21: its xfail was removed when the founder approved the H03 #19 replacement
+    owned = set()   # EMPTY since the W6 build (2026-12-21): test_step3_banks.py left on the H03 #19 replacement; test_v18_round3.py and test_valid_relabel.py left when their dataset audits were resolved (brief section 5: no xfail left)
+    for name in ("test_v18_round3.py", "test_valid_relabel.py", "test_step3_banks.py"):
+        assert "mark.xfail(" not in _t("tests", name), name + ": the owned xfail set is closed, no xfail may come back"
     for name in owned:
         src = _t("tests", name)
         assert "OWNER: the founder" in src and "DEADLINE: the v20 dataset build (W6)" in src, name

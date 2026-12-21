@@ -33,14 +33,14 @@
    "U12": 1
   }
  },
- "new_train_rows": 2256,
+ "new_train_rows": 2255,
  "new_withheld_rows": 406,
- "train_total": 5327,
+ "train_total": 5326,
  "valid_total": 5047,
  "ceiling": {
-  "answer_rows": 2745,
+  "answer_rows": 2744,
   "abstain_rows": 524,
-  "share": 0.1909,
+  "share": 0.191,
   "ceiling": 0.2,
   "ok": true,
   "margin_target": 0.195,
@@ -48,7 +48,7 @@
    "replay_n": 2500,
    "replay_answers": 733,
    "replay_abstain": 148,
-   "new_train_answers": 2012,
+   "new_train_answers": 2011,
    "new_train_abstain": 376
   }
  },
@@ -57,7 +57,7 @@
   "H11": 779,
   "H12": 178,
   "SC07": 55,
-  "AN01": 739,
+  "AN01": 738,
   "SF14": 125,
   "SF15": 59,
   "SF16": 60
@@ -104,11 +104,11 @@
   "abstain_rows": 155,
   "answer_rows": 624,
   "band_high_share_abstain": 0.432,
-  "band_high_share_answer": 0.792
+  "band_high_share_answer": 0.785
  },
  "h12": {
   "one_fact_abstain": 89,
-  "one_fact_answer": 814
+  "one_fact_answer": 813
  },
  "sub_pattern_split": {
   "train|ADJACENT_ASPECT|abstain": 233,
@@ -143,14 +143,14 @@
  },
  "register_balance": {
   "before": {
-   "business_market": 0.388,
+   "business_market": 0.386,
    "formal": 0.306,
-   "rural_conversational": 0.306
+   "rural_conversational": 0.308
   },
   "after": {
-   "business_market": 0.388,
+   "business_market": 0.386,
    "formal": 0.306,
-   "rural_conversational": 0.306
+   "rural_conversational": 0.308
   },
   "rset_dropped": 0
  },
@@ -805,18 +805,19 @@
   "situation_dropped:H10": 41,
   "sealed_exact": 14,
   "duplicate_of_base": 18,
-  "situation_dropped:H11": 37,
+  "situation_dropped:H11": 38,
   "audit:A16": 40,
   "audit:A12": 33,
   "audit:A4": 29,
   "check_row:authority_text": 12,
   "audit:A8": 6,
+  "sealed_v20_exact_hash": 6,
   "sealed_8gram": 12,
   "situation_dropped:SC07": 5,
   "check_row:polar_no_lead": 3,
   "situation_dropped:H12": 68,
   "audit:A20": 4,
-  "situation_dropped:RSET": 122,
+  "situation_dropped:RSET": 123,
   "check_row:too_long": 1,
   "audit:A23": 1
  },
@@ -868,7 +869,7 @@
  ],
  "new_rows_dropped_by_the_final_audit": [
   "q20_01340",
-  "q20_01834"
+  "q20_01833"
  ],
  "valid_rows_dropped": [],
  "triple_decisions": {

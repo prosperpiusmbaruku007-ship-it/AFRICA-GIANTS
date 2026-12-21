@@ -158,6 +158,10 @@ def main(argv=None):
     drop_reason = collections.Counter()
     seen = set()
 
+    sys.path.insert(0, os.path.join(REPO, "scripts", "sealed_v20"))
+    from overlap_check import norm as _SV20_NORM                                      # noqa: N813
+    _man = json.load(io.open(os.path.join(REPO, "eval", "sealed_v20", "MANIFEST.json"), encoding="utf-8"))             # hashes only
+    _SV20_HASHES = set(_man["question_hashes_sha256_of_normalised_text"]) | set(_man["safety_message_hashes_sha256_of_normalised_text"])
     def fix_rows(rows):
         BV19.apply_selection_fixes(B, AD, VS, rows, post)
         BV.post_fix(B, rows, post)
@@ -171,6 +175,8 @@ def main(argv=None):
             return "realism"
         if B.norm(r["question"]) in sealed:
             return "sealed_exact"
+        if hashlib.sha256(_SV20_NORM(r["question"]).encode("utf-8")).hexdigest() in _SV20_HASHES:
+            return "sealed_v20_exact_hash"                                            # the frozen sealed v20 set, by its one-way hashes in the committed MANIFEST (the text is never opened); tests/test_sealed_v20_frozen.py is the same check
         if len(B.norm(r["question"]).split()) >= 8 and B.ngrams(r["question"]) & sealed_ng:
             return "sealed_8gram"
         r.setdefault("id", "q20_tmp")

@@ -1,5 +1,5 @@
 {
- "rows": 10374,
+ "rows": 10373,
  "checks": {
   "A1_answer_numbers_in_facts": {
    "failures": 0,
@@ -109,23 +109,23 @@
    "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
   },
   {
-   "id": "q20_01579",
+   "id": "q20_01578",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
-   "id": "q20_01604",
+   "id": "q20_01603",
    "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
   },
   {
-   "id": "q20_01649",
+   "id": "q20_01648",
    "answer": "Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuorodheshwa (sharti la asilimia 25 la hisa kwa umma ni la tangu 1 "
   },
   {
-   "id": "q20_01871",
+   "id": "q20_01870",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
-   "id": "q20_01933",
+   "id": "q20_01932",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
@@ -331,13 +331,13 @@
  ],
  "dataset_checks": {
   "H14_abstain_ceiling": {
-   "answer_rows": 2745,
+   "answer_rows": 2744,
    "abstain_rows": 524,
-   "share": 0.1909,
+   "share": 0.191,
    "ceiling": 0.2,
    "ok": true
   }
  },
- "dataset_sha256": "00d82a6fd80e7f07a505f9c2f92b3bfb8911dbb7e34eb0703e6994ac9682004d",
+ "dataset_sha256": "ee42c52133a249599f11ad82ef223ebcb833b81b30a041b02f969542301d319c",
  "capture_date_rows": 58
 }
