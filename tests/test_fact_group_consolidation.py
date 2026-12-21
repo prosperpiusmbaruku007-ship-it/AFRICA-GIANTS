@@ -37,7 +37,14 @@ FACTS = os.path.join(REPO, 'scripts', 'locked_facts.json')
 def _prospective_index():
     """The rag_facts_text.json the next R15 regen will produce, built from the same function
     the regen calls (kaggle/regenerate_rag_e5.py imports precompute.build_fact_texts)."""
-    texts, _keys, _dropped = pre.build_fact_texts()
+    texts, keys, _dropped = pre.build_fact_texts()
+    texts = list(texts)
+    # 2026-12-21 (v20.1 landing): the index the regen now saves is the 381 built rows PLUS the two retrieval-only entries (each repeats its successor's served text), named by the committed passage file
+    import json as _json
+    import os as _os
+    rp = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "scripts", "v20_retrieval_passages.json"), encoding="utf-8"))
+    for _entry, _succ in rp["design"]["entries"].items():
+        texts.append(texts[list(keys).index(_succ)])
     return texts
 
 
