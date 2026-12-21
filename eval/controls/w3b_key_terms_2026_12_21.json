@@ -1,0 +1,206 @@
+{
+ "_what": "Information-only terms (NOT a bar): the main figure or term of each lost key, chosen from the key's approved text BEFORE the 3-arm run (2026-12-21). from=v20 = the landed served text; v19 = the removed key's frozen v19 text.",
+ "terms": {
+  "GN605A_sector_count": {
+   "term": "sekta 16",
+   "from": "v20"
+  },
+  "NSSF_split_triggers": {
+   "term": "asilimia 20 ya mshahara ghafi",
+   "from": "v20"
+  },
+  "brela_partnership_registration": {
+   "term": "ushirikiano wa kibiashara",
+   "from": "v19"
+  },
+  "business_licence_penalty_trading_without": {
+   "term": "TZS 50,000 hadi 300,000",
+   "from": "v20"
+  },
+  "council_service_levy_non_corporate_schedule_conflict_current": {
+   "term": "TZS 4,000,000",
+   "from": "v20"
+  },
+  "dividend_withholding_rate": {
+   "term": "gawio",
+   "from": "v20"
+  },
+  "domestic_worker_minimum_wage": {
+   "term": "TZS 328,000",
+   "from": "v20"
+  },
+  "efd_receipt_per_transaction_no_minimum": {
+   "term": "kwa kila muamala",
+   "from": "v20"
+  },
+  "efd_tra_closure_authority": {
+   "term": "alama 100 za sarafu",
+   "from": "v20"
+  },
+  "gn487a_nature": {
+   "term": "shughuli 15",
+   "from": "v20"
+  },
+  "gn487a_penalty_noncitizen": {
+   "term": "TZS 10,000,000",
+   "from": "v20"
+  },
+  "gn487a_salon_exception": {
+   "term": "salon",
+   "from": "v19"
+  },
+  "gn487a_shareholder_vs_operator_distinction": {
+   "term": "mwanahisa",
+   "from": "v20"
+  },
+  "gn487a_vs_gn605a_disambiguation": {
+   "term": "Agizo la Leseni za Biashara",
+   "from": "v20"
+  },
+  "gn605a_issuer": {
+   "term": "Amri ya Kima cha Chini cha Mshahara",
+   "from": "v20"
+  },
+  "minimum_monthly_contributions_maternity_benefit": {
+   "term": "michango 36",
+   "from": "v20"
+  },
+  "nssf_calculation_example": {
+   "term": "TZS 1,440,000",
+   "from": "v20"
+  },
+  "nssf_employer_rate": {
+   "term": "mwajiri analipa asilimia 10",
+   "from": "v20"
+  },
+  "nssf_employer_registration_deadline": {
+   "term": "anasajiliwa NSSF",
+   "from": "v20"
+  },
+  "nssf_pay_contributions_channel": {
+   "term": "NSSF/CON.05",
+   "from": "v20"
+  },
+  "nssf_payment_deadline": {
+   "term": "mwezi mmoja baada ya mwisho wa mwezi",
+   "from": "v20"
+  },
+  "nssf_pension_formula_since_2022": {
+   "term": "1/580",
+   "from": "v20"
+  },
+  "nssf_total_rate": {
+   "term": "asilimia 20 ya mshahara",
+   "from": "v20"
+  },
+  "nssf_unemployment_benefit": {
+   "term": "miezi 18",
+   "from": "v20"
+  },
+  "paye_all_bands_sequence": {
+   "term": "270",
+   "from": "v19"
+  },
+  "paye_bands_monthly_2025_26": {
+   "term": "270,001-520,000",
+   "from": "v20"
+  },
+  "paye_bands_with_examples": {
+   "term": "TZS 78,000",
+   "from": "v20"
+  },
+  "paye_penalty_rate": {
+   "term": "currency points 5",
+   "from": "v20"
+  },
+  "penalty_fine_tanzanian_citizen": {
+   "term": "TZS 5,000,000",
+   "from": "v20"
+  },
+  "sdl_domestic_workers_scope": {
+   "term": "wafanyakazi wa nyumbani",
+   "from": "v20"
+  },
+  "sdl_payer": {
+   "term": "inalipwa na mwajiri peke yake",
+   "from": "v20"
+  },
+  "sdl_payment_deadline": {
+   "term": "siku ya 7",
+   "from": "v20"
+  },
+  "sdl_rate": {
+   "term": "asilimia 3.5",
+   "from": "v20"
+  },
+  "sdl_threshold": {
+   "term": "wafanyakazi 10",
+   "from": "v20"
+  },
+  "trademark_renewal_period": {
+   "term": "TZS 30,000",
+   "from": "v19"
+  },
+  "vat_registration_threshold": {
+   "term": "200,000,000",
+   "from": "v19"
+  },
+  "vat_registration_threshold_annual": {
+   "term": "TZS 200,000,000",
+   "from": "v20"
+  },
+  "vat_registration_threshold_six_months": {
+   "term": "TZS 100,000,000",
+   "from": "v20"
+  },
+  "vat_registration_who_must": {
+   "term": "ajisajili VAT bila kujali",
+   "from": "v20"
+  },
+  "vat_return_submission_deadline": {
+   "term": "tarehe 20",
+   "from": "v20"
+  },
+  "vat_withholding_buyer_remits_directly": {
+   "term": "wakala wa kuzuia",
+   "from": "v20"
+  },
+  "vat_withholding_certificate_timing": {
+   "term": "cheti cha VAT ya zuio",
+   "from": "v20"
+  },
+  "vat_withholding_formula_correct": {
+   "term": "asilimia 15",
+   "from": "v20"
+  },
+  "vat_withholding_remittance_deadline": {
+   "term": "siku 10 baada ya mwisho",
+   "from": "v20"
+  },
+  "vat_withholding_services": {
+   "term": "asilimia 6 ya thamani ya mauzo",
+   "from": "v20"
+  },
+  "wcf_annual_return_of_earnings": {
+   "term": "WCR-3",
+   "from": "v20"
+  },
+  "wcf_death_benefit_other_dependants": {
+   "term": "110,281.13",
+   "from": "v20"
+  },
+  "wcf_pay_contributions_channel": {
+   "term": "portal.wcf.go.tz",
+   "from": "v20"
+  },
+  "wcf_threshold_no_minimum": {
+   "term": "asilimia 0.5",
+   "from": "v20"
+  },
+  "wht_deadline": {
+   "term": "siku 7 baada ya mwisho wa mwezi",
+   "from": "v20"
+  }
+ },
+ "_limit": "Terms of the five REMOVED keys come from their frozen v19 text, which is English for gn487a_salon_exception and paye_all_bands_sequence: a Swahili selected row may state the same fact without that literal ('saluni', '270,000'), so 'no term found' is a weak signal for those two. Information only."
+}

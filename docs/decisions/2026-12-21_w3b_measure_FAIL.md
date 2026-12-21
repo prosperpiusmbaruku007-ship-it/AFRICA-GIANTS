@@ -30,7 +30,7 @@ Rules stated in the script BEFORE they were applied: status = NEW / REWRITTEN / 
 
 | v20 rank-1 key | took | status | opens with a question | lead added in v20 | same family |
 |---|---|---|---|---|---|
-| `vat_required_from_first_day_of_month` | 5 | NEW | yes | yes | 0 of 5 |
+| `vat_required_from_first_day_of_month` | 5 | NEW | yes | yes | 0 of 5 (**mislabelled**: all five are VAT-threshold questions, see the correction below) |
 | `efd_not_every_business` | 4 | UNCHANGED | yes | no | 4 of 4 |
 | `SDL_source_law` | 4 | REWRITTEN | yes | yes | 4 of 4 |
 | `sdl_calculation_example` | 4 | REWRITTEN | no | no | 0 of 4 |
@@ -49,7 +49,7 @@ Rules stated in the script BEFORE they were applied: status = NEW / REWRITTEN / 
 | `wcf_paid_to_fund_not_tra` | 2 | REWRITTEN | yes | yes | 0 of 2 |
 | `paye_nonresident_flat_rate` | 2 | REWRITTEN | yes | yes | 0 of 2 |
 
-**Reading (a statement of the numbers, not a fix):** question-led leads are the common feature (55 of the 77 winning rows had the lead added in v20), 38 of the 77 lost controls are taken by a row of a DIFFERENT topic family, and three of the biggest magnets are NEW rows (`vat_required_from_first_day_of_month`, `vat_withholding_agent_who`, `sdl_no_return_if_not_required`) that did not exist under v19. Cross-topic pulls are the clearest case: `vat_required_from_first_day_of_month` took five queries none of which is in its family.
+**Reading (a statement of the numbers, not a fix):** question-led leads are the common feature (55 of the 77 winning rows had the lead added in v20), 38 of the 77 lost controls are labelled by the coarse rule as taken by a row of a DIFFERENT topic family (overstated: see the correction below), and three of the biggest magnets are NEW rows (`vat_required_from_first_day_of_month`, `vat_withholding_agent_who`, `sdl_no_return_if_not_required`) that did not exist under v19. **CORRECTION (founder, 2026-12-21):** the five lost controls taken by `vat_required_from_first_day_of_month` (`eval_268`, `eval_333`, `eval_352`, `eval_353`, `eval_366`) are VAT-THRESHOLD questions, and that row states BOTH thresholds (TZS 200,000,000 over 12 months, TZS 100,000,000 over 6 months). They are not cross-topic pulls: the coarse family rule (coverage-grid topic, else key prefix) mislabelled them as different-family, so the "different family 38" figure above overstates real topic crossings. The magnets that really took keys from a different topic are, per the founder, `sdl_calculation_example`, `vat_withholding_agent_who`, `sdl_no_return_if_not_required` and `nssf_deducted_but_not_remitted_benefits` (the next measurement reports what each pushes out of the selected set). **The FAIL verdict of the 2026-12-21 run stands unchanged.**
 
 **NOT YET ANSWERED: item (a), exact (DEMOTED-BUT-SELECTED vs DROPPED).** The JSON has no selected set for controls and the e5 query embedding is not computable here (no e5 locally). Cell: `kaggle/RUN_W3B_SELECTED_SET_2026_12_21.md` (script `eval/controls/w3b_selected_set_2026_12_21.py`; stops with exit 3 unless it reproduces the founder's run on every control), NOT RUN. Bar (b) is strict by design (rank 1, not selected); a DEMOTED-BUT-SELECTED control still reaches the writer, but the verdict stays FAIL either way.
 
@@ -60,4 +60,13 @@ Rules stated in the script BEFORE they were applied: status = NEW / REWRITTEN / 
 - **Limits, stated now:** it can only restore a key's OWN v19 signal. It does nothing for the **16 losses taken by NEW rows** (they have no v19 text), the **6 REMOVED-key controls** (their successors), or the **12 taken by UNCHANGED rows**, unless the lost key's own v19 signal returns. It is not expected to reach zero by itself, and its result must be measured, not assumed.
 - **Bars it must pass, fixed NOW before any measurement, the SAME three, unchanged:** (a) targets selected >= v19 (v19 = 3); (b) 0 of the 243 controls lose their rank-1 fact; (c) R15 guards PASS (the landing verification VERIFIED plus the Kaggle regen's own guards on the candidate). Same populations, same script, same strict rank-1 rule.
 
-Not changed by this note: any served row, `locked_facts.json`, a bar, a threshold, the control set. R35: the founder owns the choice between this candidate and other fixes; the held package stays held.
+Not changed by this note: any served row, `locked_facts.json`, the bars in force for the 2026-12-21 run, the control set. R35: the founder owns the choice between this candidate and other fixes; the held package stays held.
+
+## BAR FOR THE NEXT MEASUREMENT: A CHANGE MADE AFTER SEEING THE 2026-12-21 RESULT (founder, 2026-12-21)
+**This is a change to the bar, decided after the result was read, and it is recorded as such.** Reason: the rank-1 bar was written for rewording existing rows; the package also added 21 new rows that can legitimately outrank old ones; the new bar measures what reaches the writer. **It does NOT apply to or rescue the 381-row index already measured: that index FAILED the bar in force when it was measured, and the verdict stands.**
+- **(a)** unchanged: targets selected >= v19's 3.
+- **(b')** 0 of the 243 controls lose their v19 rank-1 key (or its mapped successor: the same 13-key map, no other exceptions) from the arm's SELECTED set (production `phrase.select_facts`, MAX_FACTS 3, margin 0.03, floor 0.80).
+- **(c)** unchanged: R15 guards pass. For an unlanded candidate that means a FULL REGEN before any landing.
+- **Always reported:** the strict rank-1 loss count (the old bar b) beside b', as information.
+
+**Instrument:** the three-arm cell `kaggle/RUN_W3B_SELECTED_SET_2026_12_21.md` (v19 frozen, v20 landed, v20 + the alias candidate built in memory; alias map `eval/controls/w3b_alias_candidate_2026_12_21.json` = the frozen v19 text of the 115 rewritten rows by key, NOT applied to any build). Each arm must reproduce its recorded run first. NOT RUN; the founder runs it. The terms for its information-only column are `eval/controls/w3b_key_terms_2026_12_21.json`, fixed before the run.
