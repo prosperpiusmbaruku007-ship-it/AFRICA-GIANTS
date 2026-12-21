@@ -8,3 +8,11 @@ Every read or write of the sealed v20 files (private repo `prospAprospA007/afric
 | 2026-12-20 | founder | reviewed the sheet: 141 approve, 9 edit, 0 reject; safety YES 25 / NO 15 (marks_v20.csv) |
 | 2026-12-20 | v20 sealed-gold session (resumed, clean) | read the work folder; checked the 9 edits were applied and the 40 safety marks agree with their class; quote verification (0 failures); ran the overlap check (prints ids only; 0 flagged); wrote `frozen/answers_v20.jsonl` and `frozen/safety_v20.jsonl` to the private repo and read them back once to confirm byte equality; wrote MANIFEST.json; deleted the work folder |
 - 2026-12-20 clean fact session (v20 W3/W3b/re-verification), Claude Code: did not open PROGRESS.md (founder waiver), eval/ (except one grep of eval/index_quality/dryrun_regen_*.py for guard anchors, accepted by the founder), datasets/, sealed repos, judge400/gate400/hold-outs, diagnosis output, the v20 plan or the W6 draft. This line appended without reading the file.
+
+## 2026-12-21 - CLEAN W6 SESSION START (Claude Code, Sonnet 5.5)
+Opened/using only: the W6 clean-session brief, CLAUDE.md, docs/chike_behaviour_spec.md, docs/chike_coverage_map.md, docs/chike_coverage_grid.md, scripts/qwen17/*, chike/*, tests/ (builder/audit), the served index (kaggle/rag_facts_text.json, scripts/locked_facts.json, docs/answer_statements/*), authored-question precedents under docs/.
+Will NOT open: eval/ (except this append), PROGRESS.md, docs/decisions/* other than the brief, datasets/ by hand, any sealed set, judge400, hold-outs, conversation suites, diagnosis outputs. This file's other entries were not read (append-only).
+Git at start: HEAD 07d5a43 == origin/main, tree clean.
+
+## 2026-12-21 - CLEAN W6 SESSION, STOP POINT 1 (Claude Code)
+No forbidden file was opened. Counted (integers only, by a one-line program) the answer/abstain rows of datasets/qwen17_v19/train.jsonl to size the H14 ceiling budget; no row text was read. Wrote: docs/w6_plan_2026_12_21.md, scripts/qwen17/w6_mine_distractors.py, tests/test_w6_mining.py, kaggle/RUN_W6_MINING_2026_12_21.md. Nothing run with e5, no GPU, no Modal, no deploy.
