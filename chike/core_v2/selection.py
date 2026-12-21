@@ -75,7 +75,8 @@ def candidates(scored, min_score):
             return [], None
         pairs.append((it[0], float(it[1])))
     best = max(s for _t, s in pairs)
-    return [t for t, s in sorted(pairs, key=lambda x: -x[1]) if s >= min_score][:MAX_CANDIDATES], best
+    # a fact never fills two candidate slots (retrieval-only index entries, 2026-12-21); unchanged when no text repeats
+    return [t for t, s in PH.distinct_by_text(sorted(pairs, key=lambda x: -x[1])) if s >= min_score][:MAX_CANDIDATES], best
 
 
 def build_messages(question, cands):

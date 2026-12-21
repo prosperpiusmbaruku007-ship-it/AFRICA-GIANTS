@@ -108,14 +108,14 @@ def test_the_guard_harness_extracts_the_committed_guards_and_fires_both_ways():
 
 def test_the_cell_states_the_frozen_bars_the_intended_removals_and_that_nothing_is_landed_and_runs_the_v19vec_script():
     doc = open(os.path.join(REPO, "kaggle", "RUN_W3B_SELECTED_SET_2026_12_21.md"), encoding="utf-8").read()
-    nxt = doc.split("# NEXT RUN:")[1]
-    for needle in ("(b'')", "FROZEN", "INTENDED REMOVALS", "eval_079", "eval_194", "NOT RUN", "SAFETY_IMMEDIATE", "REJECTED", "NEW", "EXCEPTIONS", "NEITHER", "355", "council_service_levy_non_corporate_schedule_conflict_current",
+    nxt = doc.split("# RUN 2")[1].split("# NEXT RUN 3:")[0]
+    for needle in ("(b'')", "FROZEN", "INTENDED REMOVALS", "eval_079", "eval_194", "ALREADY RUN", "SAFETY_IMMEDIATE", "REJECTED", "NEW", "EXCEPTIONS", "NEITHER", "355", "council_service_levy_non_corporate_schedule_conflict_current",
                    "gn487a_penalty_noncitizen"):
         assert needle in nxt, needle
     assert "full regen" in nxt.lower()
     cell = nxt.split("```python")[1].split("```")[0]
     assert "w3b_v19vec_2026_12_21 as V" in cell and not any(ln.lstrip().startswith(("!", "%")) for ln in cell.splitlines())
-    assert "DO NOT RE-RUN" in doc.split("# NEXT RUN:")[0]
+    assert "DO NOT RE-RUN" in doc.split("# RUN 2")[0]
     src = open(os.path.join(REPO, "eval", "controls", "w3b_v19vec_2026_12_21.py"), encoding="utf-8").read()
     assert src.count("raise SystemExit(3)") >= 4 and "np.save" not in src and ".encode(passages" not in src
     note = open(os.path.join(REPO, "docs", "decisions", "2026-12-21_w3b_measure_FAIL.md"), encoding="utf-8").read()

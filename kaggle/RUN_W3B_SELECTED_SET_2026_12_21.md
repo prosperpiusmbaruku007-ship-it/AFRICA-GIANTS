@@ -18,7 +18,7 @@ Runs `eval/controls/w3b_selected_set_2026_12_21.py` (its docstring is the full m
 ## What it prints, per arm
 bar (a), bar (b'), the strict rank-1 loss count; the ids that fail b'; for each of the 77 lost controls SELECTED or DROPPED in all three arms; for the four cross-topic magnets (`sdl_calculation_example`, `vat_withholding_agent_who`, `sdl_no_return_if_not_required`, `nssf_deducted_but_not_remitted_benefits`) the controls out of the selected set while that magnet IS selected. **Information only, NOT a bar:** for each DROPPED control, whether any selected row's text contains the lost key's main figure or term; the 50 terms are in `eval/controls/w3b_key_terms_2026_12_21.json`, chosen from the keys' approved text BEFORE the run and printed first (two removed English keys' terms are weak, see its `_limit`).
 
-## The three-arm cell: ALREADY RUN by the founder on `4b6d322` (uploaded `2e9ca5036a`); kept as the record, DO NOT RE-RUN. The cell to run NEXT is the second one, "v20_v19vec", at the end of this file.
+## The three-arm cell: ALREADY RUN by the founder on `4b6d322` (uploaded `2e9ca5036a`); kept as the record, DO NOT RE-RUN. Run 2 (`v20_v19vec`) is ALREADY RUN too; the cell to run NEXT is the last one in this file, run 3 (`v20_v19vec_r`).
 ```python
 import os, subprocess, sys
 
@@ -44,7 +44,7 @@ print('SELECTED-SET EXIT CODE', rc, '(0 = done, 3 = an arm did not reproduce its
 
 ---
 
-# NEXT RUN: arm "v20 served / v19 retrieval" (`v20_v19vec`) — 2026-12-21 (CPU ONLY, NO GENERATION, NOT RUN)
+# RUN 2 — ALREADY RUN by the founder on `3f2bed9` (uploaded `58dd96abca`); DO NOT RE-RUN. Arm "v20 served / v19 retrieval" (`v20_v19vec`) — 2026-12-21 (CPU ONLY, NO GENERATION)
 
 **Accelerator: None. Internet: On. Secret: `AFRICA_GIANTS`.** Pure Python, ONE cell, no `!` or `%`. R46: no GPU. CPU: about 400 query encodings and the 111 R15 guard queries; **no passage is encoded** (the arm copies recorded vectors). Script `eval/controls/w3b_v19vec_2026_12_21.py` (docstring = full method). Nothing is saved as an index, landed or deployed (`SAFETY_IMMEDIATE` stays OFF).
 
@@ -87,4 +87,51 @@ rc = sh([sys.executable, '-I', '-X', 'utf8', '-c',
          "import sys, os; sys.path.insert(0, os.getcwd()); sys.path.insert(0, 'eval/controls'); "
          "import w3b_v19vec_2026_12_21 as V; sys.exit(V.main())"])
 print('V19VEC EXIT CODE', rc, '(0 = done, 3 = an arm, the constructed vectors or the guard harness did not reproduce: read nothing)')
+```
+
+---
+
+# NEXT RUN 3: arm `v20_v19vec_r` = `v20_v19vec` + TWO RETRIEVAL-ONLY ENTRIES — 2026-12-21 (CPU ONLY, NO GENERATION, NOT RUN)
+
+**Accelerator: None. Internet: On. Secret: `AFRICA_GIANTS`.** Pure Python, ONE cell, no `!` or `%`. R46: no GPU; CPU: about 400 query encodings, 111 guard queries and 44 probe queries; no passage is encoded. Script `eval/controls/w3b_v19vec_r_2026_12_21.py` (docstring = full method). Nothing is saved as an index, landed or deployed (`SAFETY_IMMEDIATE` stays OFF).
+
+## What run 2 showed (founder run on `3f2bed9`, uploaded `58dd96abca`; all reproduced)
+111/111 R15 guards PASS on `v20_v19vec`; (a) 3 PASS; **(b'') 4 lost: `eval_064`, `eval_259`, `eval_317`, `eval_342`**. The design (served text = landed Swahili; retrieval = exact v19 vectors for every v19 key except the 5 batch-21 rows; new rows on v20 vectors) is ADOPTED in principle.
+
+## Founder adjudication (recorded like the adjudicated-benign guard anchors; the bar b'' itself is NOT changed)
+- `eval_064` (EFD machine breakdown): **NOT A LOSS.** The new approved row `efd_device_failure_steps` is the exact answer; the v19 rank-1 (`efd_receipt_per_transaction_no_minimum`) answers a different question. Passing the bar here would require hiding the correct fact.
+- `eval_259` (WCF estimate on business vehicles): **NOT A LOSS.** The v19 rank-1 (`council_service_levy_non_corporate_schedule_conflict_current`) is unrelated to WCF; losing an irrelevant retrieval is not a loss.
+- `eval_317` (salon, foreigner) and `eval_342` (top PAYE rate premise): **REAL LOSSES, to be fixed** by this arm.
+
+## The arm
+`v20_v19vec` (381 rows) plus two RETRIEVAL-ONLY ENTRIES, each an extra index row carrying the EXACT v19 vector of a removed key and SERVING its successor's landed text (no new wording): `gn487a_salon_exception` -> `gn487a_prohibited_activity_4`; `paye_all_bands_sequence` -> `paye_bands_monthly_2025_26`. 383 rows. **Selection dedupes by served text** (`chike/core_v2/phrase.py` `distinct_by_text`, also in `selection.candidates` and the evidence list): a fact never fills two slots; with no repeated text the output is unchanged (property-tested; the v19 and v20 replays reproduce unchanged in this cell's own reproduction checks).
+
+## PASS FOR THIS ARM (fixed now, before any result)
+(a) targets selected >= 3; **(b'') 0 after the two adjudicated items** (intended removals `eval_079`, `eval_194` listed separately as before); **111/111 R15 guards** on this arm's vectors (a repeated served text counts once in a top-3); **44/44 new-row probes at rank <= 3** (rank counts a repeated served text once). The binding (c) is still a FULL REGEN before any landing.
+
+## Reproduction (exit 3, read nothing, otherwise)
+The v19 arm reproduces the recorded replay run; the v20 arm reproduces the uploaded W3b run on every control; the constructed rows are byte-equal to the vectors they claim (entries = exact v19 vectors, texts = the successors' landed texts); the guard harness passes 111/111 on the LANDED vectors AND on `v20_v19vec`; and the `v20_v19vec` arm reproduces run 2's failing ids (`eval_064`, `eval_259`, `eval_317`, `eval_342`).
+
+## The cell (one cell)
+```python
+import os, subprocess, sys
+
+URL = 'https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git'
+
+def sh(args, cwd=None):
+    p = subprocess.Popen(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    for line in p.stdout:
+        print(line, end='')
+    return p.wait()
+
+if not os.path.isdir('AFRICA-GIANTS'):
+    assert sh(['git', 'clone', URL]) == 0, 'clone failed'
+os.chdir('AFRICA-GIANTS')
+sh(['git', 'log', '--oneline', '-1'])       # check this is the commit you expect (raw/CDN staleness, R15 step 2); the history must include 8a6f345
+assert sh(['git', 'cat-file', '-e', '8a6f345^{commit}']) == 0, 'the clone has no 8a6f345: it is shallow or stale'
+assert sh([sys.executable, '-m', 'pip', '-q', 'install', 'sentence-transformers', 'huggingface_hub']) == 0
+rc = sh([sys.executable, '-I', '-X', 'utf8', '-c',
+         "import sys, os; sys.path.insert(0, os.getcwd()); sys.path.insert(0, 'eval/controls'); "
+         "import w3b_v19vec_r_2026_12_21 as V; sys.exit(V.main())"])
+print('V19VEC_R EXIT CODE', rc, '(0 = done, 3 = an arm, the constructed rows or the guard harness did not reproduce: read nothing)')
 ```

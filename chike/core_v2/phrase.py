@@ -119,9 +119,30 @@ def select_facts(scored, min_score):
             return [], None
         pairs.append((it[0], float(it[1])))
     best = max(s for _t, s in pairs)
-    ordered = sorted(pairs, key=lambda x: -x[1])
+    ordered = distinct_by_text(sorted(pairs, key=lambda x: -x[1]))
     keep = [t for i, (t, s) in enumerate(ordered) if s >= min_score and (i == 0 or s >= best - SECOND_FACT_MARGIN)][:MAX_FACTS]
     return keep, best
+
+
+def distinct_by_text(ordered_pairs):
+    """[(text, score)] best first -> the same list with a repeated text dropped after its FIRST (best) occurrence. PURE. A fact never fills two slots: a RETRIEVAL-ONLY index entry (a second vector that serves another
+    row's text, 2026-12-21) would otherwise put the same sentence in the context twice. With no repeated text the list is returned unchanged, so every replay of an index without such entries is byte-identical."""
+    seen, out = set(), []
+    for t, s in ordered_pairs:
+        if t not in seen:
+            seen.add(t)
+            out.append((t, s))
+    return out
+
+
+def distinct_texts(texts):
+    """[text] in order -> the list with repeats dropped after the first. PURE."""
+    seen, out = set(), []
+    for t in texts:
+        if t not in seen:
+            seen.add(t)
+            out.append(t)
+    return out
 
 
 def _user_block(question, facts):
@@ -220,7 +241,7 @@ def run(core, answerer, question, user_texts, min_score=None):
     diag["best_score"] = None if best is None else round(best, 4)
     if best is None:
         return out("fallback", "", 0, "no_scores")
-    evidence.extend([it[0] for it in scored][:EVIDENCE_FACTS])
+    evidence.extend(distinct_texts([it[0] for it in scored])[:EVIDENCE_FACTS])
     if not facts:                                                    # nothing retrieved is close enough: NO model call, never a guess
         return out("unsure", unsure_reply(authority_for(question)), 0, "below_floor")
     # ANSWERABILITY IS NOT SCOPE (founder, 2026-12-02): a supported term only avoids refusal. For a question that names a subject in chike.locality.SUBJECTS the retrieved facts must be ABOUT it and carry the

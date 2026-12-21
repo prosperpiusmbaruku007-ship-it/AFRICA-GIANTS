@@ -1,0 +1,20 @@
+{
+ "_what": "W3b RETRIEVAL-ONLY ENTRIES (founder, 2026-12-21). Each entry is an extra index row that carries the EXACT v19 embedding vector of a v19 key that v20 removed, and SERVES the landed text of its successor (no new wording). Selection dedupes by served text (chike/core_v2/phrase.py distinct_by_text), so a fact never fills two slots. Used only by the measurement arm v20_v19vec_r; NOT applied to any index build.",
+ "v19_commit": "8a6f345",
+ "entries": {
+  "gn487a_salon_exception": "gn487a_prohibited_activity_4",
+  "paye_all_bands_sequence": "paye_bands_monthly_2025_26"
+ },
+ "adjudicated_not_losses": {
+  "eval_064": "EFD machine yangu imeharibika ghafla: the new approved row efd_device_failure_steps is the exact answer; the v19 rank-1 (efd_receipt_per_transaction_no_minimum) answers a different question. Passing the bar here would require hiding the correct fact. (founder, 2026-12-21)",
+  "eval_259": "WCF estimate on business vehicles: the v19 rank-1 (council_service_levy_non_corporate_schedule_conflict_current) is unrelated to WCF; losing an irrelevant retrieval is not a loss. (founder, 2026-12-21)"
+ },
+ "real_losses_to_fix": {
+  "eval_317": "salon, foreigner: gn487a_salon_exception -> gn487a_prohibited_activity_4",
+  "eval_342": "top PAYE rate premise: paye_all_bands_sequence -> paye_bands_monthly_2025_26"
+ },
+ "recorded_v20_v19vec_result": {
+  "uploaded": "58dd96abca",
+  "b_double_prime_lost_ids": ["eval_064", "eval_259", "eval_317", "eval_342"]
+ }
+}

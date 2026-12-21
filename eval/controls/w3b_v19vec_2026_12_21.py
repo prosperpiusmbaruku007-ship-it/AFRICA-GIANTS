@@ -100,17 +100,31 @@ CONTRAST_QUERY = "query: Kampuni ina wafanyakazi 12 wenye mshahara TZS 600,000 k
 DISAMBIG_QUERY = "query: Faini ya chini kabisa anayotozwa asiye raia kwa kukiuka GN 487A ni TZS ngapi hasa?"
 
 
+def top3_distinct(scores, texts):
+    """The top-3 row indices by score, a repeated served text counted ONCE (a retrieval-only entry serves another row's text). With no repeated text this is exactly argsort(scores)[-3:][::-1]."""
+    import numpy as np
+    out, seen = [], set()
+    for i in np.argsort(scores)[::-1]:
+        if texts[int(i)] in seen:
+            continue
+        seen.add(texts[int(i)])
+        out.append(int(i))
+        if len(out) == 3:
+            break
+    return out
+
+
 def run_guards(nf, texts, encode, critical):
     """The regen's three R15 retrieval guards, same conditions, against normalised vectors `nf`: every critical query (top-3 holds an anchor), the NSSF contrast guard, the eval_380 disambiguation guard. `encode(query)` returns
-    a raw query vector. Returns {name: bool}."""
+    a raw query vector. The top-3 counts a repeated served text once (identical to the regen's top-3 when no text repeats). Returns {name: bool}."""
     import numpy as np
     res = {}
     for name, query, expected in critical:
-        top3 = np.argsort(np.dot(nf, _unit(encode(query))))[-3:][::-1]
+        top3 = top3_distinct(np.dot(nf, _unit(encode(query))), texts)
         res["critical:" + name] = any(kw.lower() in texts[i].lower() for i in top3 for kw in expected)
-    top3 = np.argsort(np.dot(nf, _unit(encode(CONTRAST_QUERY))))[-3:][::-1]
+    top3 = top3_distinct(np.dot(nf, _unit(encode(CONTRAST_QUERY))), texts)
     res["contrast:NSSF 120k"] = any(("1,440,000" in texts[i]) and any(c in texts[i].lower() for c in ("si tzs 120,000", "si 120,000")) for i in top3)
-    dtop = np.argsort(np.dot(nf, _unit(encode(DISAMBIG_QUERY))))[-3:][::-1]
+    dtop = top3_distinct(np.dot(nf, _unit(encode(DISAMBIG_QUERY))), texts)
     has_10m = any(("10,000,000" in texts[i] or "milioni kumi" in texts[i].lower()) for i in dtop)
     has_license = any("kukopesha, kukodisha au kukabidhi leseni" in texts[i].lower() for i in dtop)
     ncit = [i for i, t in enumerate(texts) if t.startswith("Faini ya chini kabisa kwa mgeni (asiye raia) anayevunja GN 487A")]
