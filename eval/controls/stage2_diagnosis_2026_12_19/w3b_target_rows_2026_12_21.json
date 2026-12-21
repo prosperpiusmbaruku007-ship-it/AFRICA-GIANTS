@@ -1,0 +1,111 @@
+{
+ "_what": "W3b retrieval measurement, TARGET rows (2026-12-21). The 15 judge400 upper-bracket rows (queue excluded) that stage 2 v19 classified 'wrong_fact_retrieved' (eval/controls/stage2_diagnosis_2026_12_19/s19_judge_out.json row_ids; 15 = the count in docs/decisions/2026-12-19_stage2_v19_nogo_diagnosis.md section 2). Expected fact key(s) FIXED HERE, BEFORE any v20 retrieval result exists: the hand mapping when the row has one (expected_fact_map.json), otherwise the best word-overlap row of the v19 373-row index against the gold (the proxy of s19_judge.py, computed offline from the v19 builder at 8a6f345; no model). A row whose expected key is selected means: the key is in the facts phrase.select_facts shows the writer.",
+ "_authorship_note": "Fixed from stored artifacts only; no v20 retrieval was run. eval_176 (hand map UNCLEAR: its gold contradicts the served index) and the 4 unmapped rows use the proxy key, and that is a weaker expectation than a hand map; reported as such.",
+ "rows": {
+  "eval_035": {
+   "expected_keys": [
+    "vat_withholding_formula_correct",
+    "vat_withholding_services"
+   ],
+   "source": "hand_map"
+  },
+  "eval_051": {
+   "expected_keys": [
+    "efd_receipt_per_transaction_no_minimum"
+   ],
+   "source": "hand_map"
+  },
+  "eval_059": {
+   "expected_keys": [
+    "tra_pay_taxes_channel"
+   ],
+   "source": "proxy_best_gold_overlap_v19_index (hand map UNCLEAR)",
+   "proxy_overlap": 0.32
+  },
+  "eval_108": {
+   "expected_keys": [
+    "vat_late_payment_consequence"
+   ],
+   "source": "proxy_best_gold_overlap_v19_index (no hand map)",
+   "proxy_overlap": 0.375
+  },
+  "eval_140": {
+   "expected_keys": [
+    "gn487a_penalty_citizen_facilitator",
+    "penalty_imprisonment_tanzanian_citizen"
+   ],
+   "source": "hand_map"
+  },
+  "eval_145": {
+   "expected_keys": [
+    "gn487a_penalty_citizen_facilitator",
+    "gn487a_license_lending_is_facilitation",
+    "gn487a_msaidizi_definition"
+   ],
+   "source": "hand_map"
+  },
+  "eval_164": {
+   "expected_keys": [
+    "gn487a_penalty_noncitizen",
+    "gn487a_visa_revocation"
+   ],
+   "source": "hand_map"
+  },
+  "eval_167": {
+   "expected_keys": [
+    "gn487a_penalty_noncitizen",
+    "gn487a_penalty_citizen_facilitator",
+    "gn487a_visa_revocation"
+   ],
+   "source": "hand_map"
+  },
+  "eval_176": {
+   "expected_keys": [
+    "severance_pay_income_tax"
+   ],
+   "source": "proxy_best_gold_overlap_v19_index (hand map UNCLEAR)",
+   "proxy_overlap": 0.3
+  },
+  "eval_178": {
+   "expected_keys": [
+    "small_headcount_still_register",
+    "osha_registration_threshold_b004"
+   ],
+   "source": "hand_map"
+  },
+  "eval_183": {
+   "expected_keys": [
+    "OSHA_penalties"
+   ],
+   "source": "proxy_best_gold_overlap_v19_index (no hand map)",
+   "proxy_overlap": 0.55
+  },
+  "eval_187": {
+   "expected_keys": [
+    "OSHA_penalties"
+   ],
+   "source": "proxy_best_gold_overlap_v19_index (no hand map)",
+   "proxy_overlap": 0.312
+  },
+  "eval_217": {
+   "expected_keys": [
+    "severance_pay_income_tax"
+   ],
+   "source": "proxy_best_gold_overlap_v19_index (no hand map)",
+   "proxy_overlap": 0.318
+  },
+  "eval_224": {
+   "expected_keys": [
+    "tra_vat_registration_online",
+    "vat_late_registration_penalty"
+   ],
+   "source": "hand_map"
+  },
+  "eval_389": {
+   "expected_keys": [
+    "gn487a_prohibited_activity_1"
+   ],
+   "source": "hand_map"
+  }
+ }
+}
