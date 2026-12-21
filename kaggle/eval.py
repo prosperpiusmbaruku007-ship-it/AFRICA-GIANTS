@@ -208,7 +208,7 @@ fact_embeddings_norm = fact_embeddings / (_fact_norms + 1e-10)
 def _top_rows_distinct(scores, texts, top_k):
     """Row indices of the `top_k` best-scoring rows, a repeated SERVED text counted once at its best row (2026-12-21, v20.1 landing). A retrieval-only index entry carries a removed key's old vector but SERVES its
     successor's text, so the same sentence must never fill two slots. The `top_k` rows are taken FIRST and the repeats dropped after, which is exactly what the W3b gates measured (top-4 rows, then phrase.select_facts
-    dedupes); with no repeated text this is exactly np.argsort(scores)[-top_k:][::-1]. IDENTICAL BODY in kaggle/eval.py and chike-inference/modal_app.py (R12 dual-file sync, pinned by tests/test_served_text_dedupe.py)."""
+    dedupes); with no repeated text this is exactly np.argsort(scores)[-top_k:][::-1]. IDENTICAL BODY in kaggle/eval.py, chike-inference/modal_app.py and chike/served_dedupe.py (R12 dual-file sync, pinned by tests/test_served_text_dedupe.py)."""
     out, seen = [], set()
     for i in np.argsort(scores)[-top_k:][::-1]:
         t = texts[int(i)]

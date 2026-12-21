@@ -144,6 +144,7 @@ def build_local_model(stack, repo, core):
     from chike.classification import resolve_phrases
     from chike.model_abstraction import ModelBackend
     from chike.orchestrator import Orchestrator
+    from chike.served_dedupe import top_rows_distinct      # 2026-12-21 (v20.1): the stage-2 harness measures the system the gates measured: one served text, one slot
     cfg = json.load(open(os.path.join(repo, "kaggle", "chike_config.json"), encoding="utf-8"))
     emb = np.load(os.path.join(repo, "kaggle", "rag_embeddings.npy"))
     texts = json.load(open(os.path.join(repo, "kaggle", "rag_facts_text.json"), encoding="utf-8"))
@@ -156,7 +157,7 @@ def build_local_model(stack, repo, core):
         q = e5.encode(["query: " + question])[0]
         q = q / (np.linalg.norm(q) + 1e-10)
         sc = norm @ q
-        return [(texts[i], float(sc[i])) for i in np.argsort(sc)[-top_k:][::-1]]
+        return [(texts[i], float(sc[i])) for i in top_rows_distinct(sc, texts, top_k)]
 
     def card_scores(question, items):
         q = e5.encode(["query: " + question])[0]

@@ -93,7 +93,21 @@ def _has_digit(text: str) -> bool:
     return any(ch.isdigit() for ch in text)
 
 
-def _rank_indices(q_emb, fact_embeddings, top_k: int) -> List[int]:
+def _top_rows_distinct(scores, texts, top_k):
+    """Row indices of the `top_k` best-scoring rows, a repeated SERVED text counted once at its best row (2026-12-21, v20.1 landing). A retrieval-only index entry carries a removed key's old vector but SERVES its
+    successor's text, so the same sentence must never fill two slots. The `top_k` rows are taken FIRST and the repeats dropped after, which is exactly what the W3b gates measured (top-4 rows, then phrase.select_facts
+    dedupes); with no repeated text this is exactly np.argsort(scores)[-top_k:][::-1]. IDENTICAL BODY in kaggle/eval.py, chike-inference/modal_app.py and chike/served_dedupe.py (R12 dual-file sync, pinned by tests/test_served_text_dedupe.py)."""
+    out, seen = [], set()
+    for i in np.argsort(scores)[-top_k:][::-1]:
+        t = texts[int(i)]
+        if t in seen:
+            continue
+        seen.add(t)
+        out.append(int(i))
+    return out
+
+
+def _rank_indices(q_emb, fact_embeddings, top_k: int, fact_texts=None) -> List[int]:
     """Cosine similarity + top-k index selection, copied verbatim from
     modal_app.retrieve_facts. Normalize the query AND the fact vectors before the
     dot-product: raw dot-product favoured high-norm vectors and surfaced semantically-
@@ -103,12 +117,15 @@ def _rank_indices(q_emb, fact_embeddings, top_k: int) -> List[int]:
     norms = np.linalg.norm(fact_embeddings, axis=1, keepdims=True)
     normalized_facts = fact_embeddings / (norms + 1e-10)
     scores = np.dot(normalized_facts, q_norm)
+    if fact_texts is not None:
+        # 2026-12-21 (v20.1): a retrieval-only index entry repeats its successor's served text; one text fills one slot (the same rule as modal_app.retrieve_scored)
+        return _top_rows_distinct(scores, fact_texts, top_k)
     return list(np.argsort(scores)[-top_k:][::-1])
 
 
 def _score_and_rank(q_emb, fact_embeddings, fact_texts, top_k: int) -> List[str]:
     """Index selection (above) mapped to fact texts. Signature/behaviour unchanged."""
-    return [fact_texts[i] for i in _rank_indices(q_emb, fact_embeddings, top_k)]
+    return [fact_texts[i] for i in _rank_indices(q_emb, fact_embeddings, top_k, fact_texts)]
 
 
 class Retriever:
@@ -210,7 +227,7 @@ class Retriever:
         # e5 asymmetric retrieval: queries take the 'query: ' prefix (facts were
         # embedded with 'passage: ' at build time). Verbatim from production.
         q_emb = self.embed_model.encode([f"query: {text}"])[0]
-        return _rank_indices(q_emb, self.fact_embeddings, top_k)
+        return _rank_indices(q_emb, self.fact_embeddings, top_k, self.fact_texts)
 
     def retrieve(self, question: str, top_k: int = 3) -> List[str]:
         self._ensure_index()
@@ -234,8 +251,9 @@ class Retriever:
 
         stripped_idx = self._encode_and_rank(stripped, _STRIPPED_POOL)
         merged = list(full_idx)
+        have = {self.fact_texts[j] for j in merged}                    # 2026-12-21 (v20.1): "new" means a new SERVED TEXT, not just a new row
         for i in stripped_idx:
-            if i not in merged:
+            if i not in merged and self.fact_texts[i] not in have:
                 merged.append(i)
                 break
         return [self.fact_texts[i] for i in merged]
