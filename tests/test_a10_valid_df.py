@@ -87,3 +87,30 @@ def test_paraphrase_cell_flags_only_rows_at_or_above_the_threshold(mods):
     best = [0.95 if q == B.norm(rows[0]["question"]) else 0.9499 for q in uq]
     assert W.flagged_ids(rows, best, uq, 0.95) == ["q20_1", "q20_2"]
     assert W.flagged_ids(rows, [0.5] * len(uq), uq, 0.95) == []
+
+
+def test_the_current_table_is_a_single_function_of_committed_inputs(mods):
+    """THE CAUSE OF THE 2026-12-21 BUILD/STANDALONE DISAGREEMENT, as a permanent test: the build adds `sv:` trimmed copies of served-index text to B.SOURCES while it runs, which changed 395 words of a table computed lazily from SOURCES. The audit now reads a PINNED file, so registering those
+    sources cannot change it; and the pinned file equals what the committed inputs give (regenerate with make_a10_valid_df.py if the index or the statements change on purpose)."""
+    import collections
+    B, AD = mods
+    if len(B.SOURCES) < 395:
+        pytest.skip("v19 statement sources not loaded in this process (build_dataset imported before CHIKE_V19_SOURCES=1)")
+    before = dict(AD._df(B))
+    import w6_gen as G
+    n0 = set(B.SOURCES)
+    G.register_served_sources(B, list(B.KEY2ROW))
+    try:
+        assert len(B.SOURCES) > len(n0), "the control needs sources to have been added"
+        AD._DF = None
+        assert AD._df(B) == before, "the A10 table moved when the build's sv: sources were registered"
+    finally:
+        for k in set(B.SOURCES) - n0:
+            del B.SOURCES[k]
+        B._VERIFIED_SENTENCES = None
+    cur = collections.Counter()
+    for t in list(B.FACT_TEXTS) + [x["text"] for x in B.SOURCES.values() if x.get("kind") != "served_trimmed" and not x["id"].startswith("sv:")]:
+        for sent in AD._sent_split(t):
+            for w in B._words6(sent):
+                cur[w] += 1
+    assert dict(cur) == before, "a10_current_df.json is stale against the committed inputs: regenerate it deliberately"

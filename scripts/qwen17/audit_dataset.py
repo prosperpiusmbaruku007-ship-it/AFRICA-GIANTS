@@ -224,17 +224,20 @@ DF_MAX = 14
 _DF = None
 
 
-def _df(BD):
-    """{word (6+ letters): number of distinct sentences of the served index rows and the verified sources that contain it}."""
+A10_CURRENT_DF_FILE = os.path.join(HERE, "a10_current_df.json")
+A10_CURRENT_DF_SHA256 = "b3c9feeb395f7a881b2a081b404ca0ab128f5dc9ef2a4166c3f51e51b0d07b97"
+
+
+def _df(BD=None):
+    """{word (6+ letters): number of distinct sentences holding it}: THE A10 RARITY TABLE FOR TRAIN AND NEW ROWS, a single function of COMMITTED inputs (2026-12-22). It is the pinned file a10_current_df.json (served-index texts + the verified sources
+    of the approved statements), asserted by sha256, and used by the build, the standalone audit and the tests alike. WHY: it used to be computed lazily from build_dataset.SOURCES at the first call, and the build adds `sv:` trimmed COPIES of served-index text
+    to SOURCES while it runs (w6_gen.register_served_sources: 44 sources, 395 words changed), so the build-time audit saw a different table from the standalone audit and passed two rows the standalone failed. `BD` is accepted for the old call shape and ignored."""
     global _DF
     if _DF is None:
-        import collections
-        c = collections.Counter()
-        for t in list(BD.FACT_TEXTS) + [s["text"] for s in BD.SOURCES.values()]:
-            for sent in _sent_split(t):
-                for w in BD._words6(sent):
-                    c[w] += 1
-        _DF = c
+        raw = open(A10_CURRENT_DF_FILE, "rb").read()
+        if hashlib.sha256(raw).hexdigest() != A10_CURRENT_DF_SHA256:
+            raise RuntimeError("a10_current_df.json does not match its pinned sha256: regenerate with scripts/qwen17/make_a10_valid_df.py and update A10_CURRENT_DF_SHA256 deliberately")
+        _DF = json.loads(raw.decode("utf-8"))["df"]
     return _DF
 
 

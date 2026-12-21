@@ -31,6 +31,8 @@ SAFETY_FLOOR = 80
 ABSTAIN_MAX = 0.20
 ABSTAIN_MARGIN = 0.195             # the build must clear the 0.20 ceiling with at least half a point of margin; 0.20 is the failure line
 WITHHELD_SHARE = 0.25
+ST_WITHHELD_ABSTAIN_MIN = 20       # H13
+ST_TRAIN_SHARE_MIN = 0.105         # SCOPE_TRAP abstains >= 10% of the train abstains (+0.5 point of margin)
 # design targets from the approved plan (docs/w6_plan_2026_12_21.md)
 H11_TRAIN = {"ADJACENT_ASPECT": 133, "SCOPE_TRAP": 60}
 H11_WITHHELD = {"ADJACENT_ASPECT": 44, "SCOPE_TRAP": 24}
@@ -90,7 +92,92 @@ def apply_triple_decisions(items, dec):
 # Two R-set answer rows that the build-time audit passes and the STANDALONE audit (v20_finish.audit, the R50 limb (a)) fails with A10 (2026-12-21, found on the first full audit; the build and the standalone audit see a different
 # rarity table that was not chased further, the standalone audit being the gate). Both are real defects read from the served text: one answers the leave-days sentence to a question about the notice period, one answers only the
 # shareholder limb of a question naming applicant, shareholders and directors. DROPPED (founder: "fix from the served text or drop, reported"), by the template of the authored wording; reported in build_report.json.
-STANDALONE_AUDIT_DROPS = {"w6rs:employment_terms:74", "w6rs:rsetx_formal_extra:77"}
+STANDALONE_AUDIT_DROPS = set()                                                    # EMPTY since 2026-12-22: the cause was found and fixed (A10 now uses ONE pinned table); the two rows are judged by the audit like every other
+
+
+def _rebalance_scope_trap(train_sits):
+    """Keep SCOPE_TRAP >= 10% of the NEW TRAIN abstain rows after whole SCOPE_TRAP situations moved to the withheld file: if short, drop WHOLE H11 ADJACENT_ASPECT situations (abstain + matched answers, deterministic by hash) from the train situations. Runs BEFORE the R-set
+    balance, so the balance sees the final abstain count (run after it, the trim left the H14 share at 19.6%, over the margin). Trimming removes abstains, so the ceiling only improves. -> (train_sits, report)"""
+    def counts(sits):
+        ab = [r for s in sits for r in s.rows if r["kind"] == "answer" and not r["covers"]]
+        return len(ab), sum(1 for r in ab if r.get("sub_pattern") == "SCOPE_TRAP")
+    def share(sits):
+        n, st = counts(sits)
+        return (st / n) if n else 1.0
+    start = share(train_sits)
+    cands = sorted([s for s in train_sits if s.rule == "H11" and s.sub_pattern == "ADJACENT_ASPECT"], key=lambda s: hashlib.sha256(("st|" + str(s.id)).encode()).hexdigest())
+    removed = 0
+    for s in cands:
+        if share(train_sits) >= ST_TRAIN_SHARE_MIN:
+            break
+        train_sits = [x for x in train_sits if x is not s]
+        removed += 1
+    n, st = counts(train_sits)
+    return train_sits, {"new_train_abstains": n, "scope_trap_abstains": st, "share_before": round(start, 4), "share_after": round(share(train_sits), 4), "adjacent_situations_trimmed": removed}
+
+
+def _trim_replay_abstain_surplus(B, replay, new_train_rows, old_valid):
+    """H14 margin (founder 2026-12-22: ceiling under 20% WITH margin). Trimming whole situations cannot move the share (a situation is ~1 abstain to 4 answers, the same ratio), so when the share of the train answers that abstain is over ABSTAIN_MARGIN the SURPLUS replayed
+    abstain rows are trimmed instead: abstain-only rule families (every row an abstain) are cut back, family by family from the largest surplus, but NEVER below the family's coverage-grid floor counted with the valid file. Deterministic (hash order). -> (replay, report)"""
+    floors = rule_floors(B)
+    def ans_counts(rep):
+        a = [r for r in rep + new_train_rows if r["kind"] == "answer"]
+        return len(a), sum(1 for r in a if not r["covers"])
+    n0, ab0 = ans_counts(replay)
+    rep_out = {"share_before": round(ab0 / max(1, n0), 4), "trimmed": {}}
+    target = ABSTAIN_MARGIN - 0.002
+    cnt = collections.Counter(r["rule_id"] for r in replay) + collections.Counter(r["rule_id"] for r in new_train_rows) + collections.Counter(r["rule_id"] for r in old_valid)
+    pools = collections.defaultdict(list)
+    for r in sorted(replay, key=lambda r: hashlib.sha256(("trim|" + r["id"]).encode()).hexdigest()):
+        if r["kind"] == "answer" and not r["covers"]:
+            pools[r["rule_id"]].append(r)
+    drop = set()
+    while True:
+        n, ab = ans_counts([r for r in replay if r["id"] not in drop])
+        if ab / max(1, n) <= target:
+            break
+        surplus = sorted(((cnt[rid] - floors.get(rid, 0), rid) for rid in pools if pools[rid]), reverse=True)
+        if not surplus or surplus[0][0] <= 0:
+            break
+        _s, rid = surplus[0]
+        victim = pools[rid].pop()
+        drop.add(victim["id"])
+        cnt[rid] -= 1
+        rep_out["trimmed"][rid] = rep_out["trimmed"].get(rid, 0) + 1
+    replay = [r for r in replay if r["id"] not in drop]
+    n1, ab1 = ans_counts(replay)
+    rep_out.update(share_after=round(ab1 / max(1, n1), 4), rows_trimmed=len(drop))
+    return replay, rep_out
+
+
+def rule_floors(B):
+    """{rule id: floor} exactly as the coverage grid (v20_finish.grid) computes it: handler-owned and property rules 0, FLOOR_OVERRIDES, 200 for HEAVY rules, else 50."""
+    import re
+    import outputs as O
+    spec = io.open(os.path.join(B.REPO, "docs", "chike_behaviour_spec.md"), encoding="utf-8").read()
+    heavy = set(json.load(io.open(os.path.join(HERE, "allocation.json"), encoding="utf-8"))["HEAVY"])
+    return {rid: (0 if (rid in O.HANDLER_OWNED or rid in O.PROPERTY_RULES) else O.FLOOR_OVERRIDES.get(rid, 200 if rid in heavy else 50)) for rid in re.findall(r"^\| ((?:U|CV|RT|AN|H|SC|SF|AB|TN)\d+) \|", spec, re.M)}
+
+
+def _topup_to_floor(B, ok_train, replay, old_train, old_valid):
+    """(2026-12-22, founder) every BASE family reaches its coverage-grid floor, or its full v19 count (train + valid) when v19 had fewer. The 2,500-row round-robin already takes whole small families; it falls short only where a family is large in v19 and was
+    thinned (measured: H09 177 -> 32, H01 34 -> 33). A short family is topped up from its OWN unused audited v19 train rows, stratified by template (round-robin), deterministic. -> (replay, report)"""
+    import requant_calibration as RC
+    floors = rule_floors(B)
+    have = collections.Counter(r["rule_id"] for r in replay) + collections.Counter(r["rule_id"] for r in old_valid)
+    v19 = collections.Counter(r["rule_id"] for r in old_train) + collections.Counter(r["rule_id"] for r in old_valid)
+    used = {r["id"] for r in replay}
+    rep, extra = {}, []
+    for rid, fl in sorted(floors.items()):
+        goal = min(fl, v19[rid])
+        need = goal - have[rid]
+        if need <= 0:
+            continue
+        pool = [r for r in ok_train if r["rule_id"] == rid and r["id"] not in used]
+        got = RC._round_robin(pool, lambda r: r.get("template"), need)
+        extra += got
+        rep[rid] = {"floor": fl, "v19_total": v19[rid], "had": have[rid], "needed": need, "added": len(got), "short_by": need - len(got)}
+    return replay + extra, rep
 
 
 def main(argv=None):
@@ -156,6 +243,7 @@ def main(argv=None):
     old_keys = {(r["kind"], B.norm(r["question"]), r["messages"][-1]["content"][:120] if r["kind"] == "understand" else tuple(r["facts"])) for r in old_train + old_valid}
     post = collections.Counter()
     drop_reason = collections.Counter()
+    sv20_hits = []                                                                    # authored template ids of rows dropped by the frozen sealed-v20 manifest hash (ids only, never text)
     seen = set()
 
     sys.path.insert(0, os.path.join(REPO, "scripts", "sealed_v20"))
@@ -197,6 +285,8 @@ def main(argv=None):
                 w = row_failure(r)
                 if w:
                     drop_reason[w] += 1
+                    if w == "sealed_v20_exact_hash":
+                        sv20_hits.append(r.get("template") or "?")
                     if req:
                         why = why or w
             if why:
@@ -279,6 +369,8 @@ def _finish(L):
         if len(wanted) < total:
             wanted += pick_with_band(r_pool, total - len(wanted), "h11r|")
         n_w = min(H11_WITHHELD[sp], int(round(WITHHELD_SHARE * len(wanted))))
+        if sp == "SCOPE_TRAP":
+            n_w = min(len(wanted), max(n_w, ST_WITHHELD_ABSTAIN_MIN + 2))         # H13: a sub-pattern with fewer than 20 held-out rows is UNDER-COVERED; +2 buffers situations lost to later filters (founder 2026-12-22)
         wh = sorted(wanted, key=lambda s: _h("h11w|" + s.id))[:n_w]
         tr = [s for s in wanted if s not in wh]
         withheld_sits += claim(wh)
@@ -366,8 +458,10 @@ def _assemble(L):
     n_retired = sum(1 for r in ok_train if FILL.row_states_old_levy_or_market(r))
     ok_train = [r for r in ok_train if not FILL.row_states_old_levy_or_market(r)]
     replay = RC._round_robin(ok_train, lambda r: r.get("rule_id"), REPLAY_N)
+    replay, topup_rep = _topup_to_floor(B, ok_train, replay, old_train, old_valid)
     rep_ans = [r for r in replay if r["kind"] == "answer"]
     rep_abs = sum(1 for r in rep_ans if not r["covers"])
+    train_sits, st_rebalance = _rebalance_scope_trap(train_sits)
     fixed_rows = [r for s in train_sits for r in s.rows if r["kind"] == "answer"]
     new_abs_now = sum(1 for r in fixed_rows if not r["covers"]) + sum(1 for s_ in train_sits for r in s_.rows if r["kind"] == "answer" and not r["covers"] and r not in fixed_rows)
     abstain_now = rep_abs + sum(1 for s_ in train_sits for r in s_.rows if r["kind"] == "answer" and not r["covers"])
@@ -391,7 +485,7 @@ def _assemble(L):
     new_withheld_rows, broken_b = _drop_broken(new_withheld_rows, set())
     broken = broken_a + broken_b
     final_audit_dropped = []
-    AD._DF = None                                                                     # A10's rarity table is a lazy cache: the standalone audit (v20_finish.audit) computes it fresh over the FINAL index + sources, so the build's last audit must too (two rows passed here and failed there)
+
     for _round in range(4):                                                           # the audit is the LAST word: a new row that fails it now (after every fix, id and filter) is removed with its situation, never shipped
         bad = {r["id"] for r in new_train_rows + new_withheld_rows if [1 for _n, fn in AD.ALL_CHECKS if fn(r, B)] or r.get("template") in STANDALONE_AUDIT_DROPS}
         if not bad:
@@ -401,13 +495,14 @@ def _assemble(L):
         new_withheld_rows, b2 = _drop_broken(new_withheld_rows, bad)
         broken += b1 + b2
     replay = [r for r in replay if r["id"] not in leak]
+    replay, trim_rep = _trim_replay_abstain_surplus(B, replay, new_train_rows, old_valid)
     floor_extras, floor_short = FILL.replay_understand_floor(ok_train, replay, new_train_rows)
     replay = replay + floor_extras
     train = new_train_rows + replay
     sfill, sfill_rep = BV19.safety_fill(B, AD, BV, ok_train, train, old_valid, SAFETY_FLOOR)
     train = train + sfill
-    L.update(replay=replay, ok_train=ok_train, replay_fail=replay_fail, n_retired=n_retired, rep_ans=rep_ans, rep_abs=rep_abs, regrep=regrep, floor_extras=floor_extras, floor_short=floor_short, sfill=sfill, sfill_rep=sfill_rep,
-             new_train_rows=new_train_rows, new_withheld_rows=new_withheld_rows, train=train, npg=npg, pg_rep=pg_rep, leak=leak, rset_sits=rset, broken=broken, final_audit_dropped=final_audit_dropped)
+    L.update(replay=replay, ok_train=ok_train, replay_fail=replay_fail, topup=topup_rep, n_retired=n_retired, rep_ans=rep_ans, rep_abs=rep_abs, regrep=regrep, floor_extras=floor_extras, floor_short=floor_short, sfill=sfill, sfill_rep=sfill_rep,
+             st_rebalance=st_rebalance, replay_trim=trim_rep, new_train_rows=new_train_rows, new_withheld_rows=new_withheld_rows, train=train, npg=npg, pg_rep=pg_rep, leak=leak, rset_sits=rset, broken=broken, final_audit_dropped=final_audit_dropped)
     return _write(L)
 
 
@@ -493,7 +588,7 @@ def _write(L):
            "h11": {"abstain_rows": len(h11_ab), "answer_rows": len(h11_an), "band_high_share_abstain": round(band_ab, 3), "band_high_share_answer": round(band_an, 3)},
            "h12": {"one_fact_abstain": len(one_ab), "one_fact_answer": len(one_an)}, "sub_pattern_split": {"%s|%s|%s" % k: v for k, v in sorted(sub.items())}, "h13_withheld": h13, "register_balance": L["regrep"],
            "skipped_by_reason": {k: len(v) for k, v in sorted(C.skipped.items())}, "skipped_ids": {k: v for k, v in sorted(C.skipped.items()) if k in ("polar_no_lead", "mined_distractor_confusable")},
-           "row_drop_reasons": dict(L["drop_reason"]), "paraphrase_guard_dropped": L["npg"], "near_duplicate_of_valid_dropped": len(L["leak"]), "safety_replay_fill": L["sfill_rep"], "situations_dropped_after_final_filters": L["broken"], "new_rows_dropped_by_the_final_audit": L["final_audit_dropped"], "valid_rows_dropped": L.get("valid_dropped", []), "triple_decisions": L["dec"],
+           "row_drop_reasons": dict(L["drop_reason"]), "paraphrase_guard_dropped": L["npg"], "near_duplicate_of_valid_dropped": len(L["leak"]), "safety_replay_fill": L["sfill_rep"], "situations_dropped_after_final_filters": L["broken"], "new_rows_dropped_by_the_final_audit": L["final_audit_dropped"], "valid_rows_dropped": L.get("valid_dropped", []), "triple_decisions": L["dec"], "replay_to_floor": {"families_topped_up": L["topup"], "replay_rows_total": len(L["replay"]), "train_total": len(L["train"])}, "sealed_v20_manifest_hash_drops": {"rows": len(L["sv20_hits"]), "authored_template_ids": sorted(set(L["sv20_hits"])), "note": "dropped by one-way hash match against eval/sealed_v20/MANIFEST.json; the sealed text was never opened"}, "scope_trap_rebalance": L.get("st_rebalance"), "replay_abstain_surplus_trim": L.get("replay_trim"),
            "retrieval_finding": _retrieval_finding(L), "nnk_wordings_unread_by_production_readers": sorted(i["id"] for i in L["items"] if i.get("amount_unread_by_production_readers")), "problems": problems}
     os.makedirs(out_dir, exist_ok=True)
     rep["valid_rows_dropped"] = []                                                  # the VALID split is kept byte for byte (brief section 5); nothing is ever dropped from it
