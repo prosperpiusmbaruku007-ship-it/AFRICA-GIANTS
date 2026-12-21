@@ -404,7 +404,7 @@ critical_queries = [
     # 'efd threshold tzs 11m' matched ZERO facts, so they had never contributed anything and
     # would never have fired. A dead anchor is invisible while a live sibling carries the
     # guard; both of these sat behind an ambiguous one that always passed.
-    ('GN487A penalty', 'query: Faini kwa raia wa kigeni anayevunja GN487A ni kiasi gani hasa?', ['Faini kwa mgeni']),
+    ('GN487A penalty', 'query: Faini kwa raia wa kigeni anayevunja GN487A ni kiasi gani hasa?', ['Faini ya chini kabisa kwa mgeni (asiye raia)']),    # 2026-12-21 (v20, founder-signed): the 10M row now OPENS with the asker's question; the old anchor 'Faini kwa mgeni' also matches the two rows that now say 'Faini kwa mgeni mwenyewe ...'. Same row, same check.
     ('SDL rate', 'query: SDL rate Tanzania ni asilimia ngapi?', ['asilimia tatu na nusu']),
     # ── 2026-11-17 FOLLOW-UP GUARDS (licence validity corrected, dividend clarified, four new rows). Each anchor IS the claim under guard and was checked unique against the
     # prospective index (eval/index_quality/dryrun_regen_2026_11_17.py). The licence anchor is the CORRECTED value: the old row said 30 Juni, and an anchor written by searching the
@@ -837,6 +837,7 @@ ACCEPTED_AMBIGUOUS = {
     # 2026-12-21 (v20): the old English-fallback row council_service_levy_non_corporate_conflict was REMOVED; its two approved statements (who_pays_threshold, ..._schedule_conflict_current) are the rows that carry the conflict now.
     #   'asilimia 0.25 ya mauzo' matches council_service_levy_rate_current AND the corrected council_service_levy_is_a_cap_not_a_rate; both state the SAME figure set by Finance Act 2025 (s.69(b), s.70(b), s.72(c)), so passing on either is a correct answer to the guard's question (benign).
     'Council service levy is 0.25 percent (Finance Act 2025; was the 0.3 ceiling guard)',
+    # 2026-12-21 (v20 verification fix): CONFIRMED that 'Council service levy non-corporate conflict (new fact)' is in this set. After the lead revision BOTH council_service_levy_non_corporate_schedule_conflict_current and council_service_levy_who_pays_threshold carry the word 'non-corporate' and state the SAME conflict (the Schedule still lists non-corporate entities as not charged); passing on either is a correct answer to the guard's question (benign). The anchor 'non-corporate' is unchanged.
 }
 
 _anchor_pass = True
@@ -959,10 +960,19 @@ _dtop3 = np.argsort(_dscores)[-3:][::-1]
 _has_10m = any(
     ('10,000,000' in fact_texts_to_embed[i] or 'milioni kumi' in fact_texts_to_embed[i].lower())
     for i in _dtop3)
-_has_license = any('kukopesha' in fact_texts_to_embed[i].lower() for i in _dtop3)
-disambig_pass = _has_10m and not _has_license
+# RE-PINNED 2026-12-21 (v20, founder-signed): the detection token 'kukopesha' is also a word of the rewritten gn487a_msaidizi_definition row, so a bare 'kukopesha' would flag
+# the msaidizi row as "the licence-lending fact". The token is now the opening words of gn487a_license_lending_is_facilitation ITSELF, unique to it: the same check, TIGHTER.
+_has_license = any('kukopesha, kukodisha au kukabidhi leseni' in fact_texts_to_embed[i].lower() for i in _dtop3)
+# NEW RULE (founder, 2026-12-21; the Kaggle run of f374999 showed top-3 = the 5M citizen fine #1, the 10M row #2, the msaidizi row #3, i.e. TWO 5,000,000 figures around the 10,000,000 answer,
+# which is the original eval_380 failure mode): every top-3 row that contains '5,000,000' must ALSO contain '10,000,000', unless the 10M non-citizen row is rank 1. A tightening, never a loosening.
+_ncit = [i for i, t in enumerate(fact_texts_to_embed) if t.startswith('Faini ya chini kabisa kwa mgeni (asiye raia) anayevunja GN 487A')]
+assert len(_ncit) == 1, ('the 10M non-citizen row must be found by its opening words, exactly once', _ncit)
+_five_alone = [i for i in _dtop3 if '5,000,000' in fact_texts_to_embed[i] and '10,000,000' not in fact_texts_to_embed[i]]
+_ncit_first = int(_dtop3[0]) == _ncit[0]
+_five_ok = (not _five_alone) or _ncit_first
+disambig_pass = _has_10m and not _has_license and _five_ok
 print(f'[{"PASS" if disambig_pass else "FAIL"}] 10M non-citizen fact in top-3 '
-      f'(present={_has_10m}) AND license-lending fact absent (present={_has_license})')
+      f'(present={_has_10m}) AND license-lending fact absent (present={_has_license}) AND no 5M-only row in top-3 unless the 10M row is rank 1 (five_only={len(_five_alone)}, ncit_first={_ncit_first})')
 if not disambig_pass:
     for r, idx in enumerate(_dtop3, 1):
         print(f'        top{r}: {fact_texts_to_embed[idx][:110]}')

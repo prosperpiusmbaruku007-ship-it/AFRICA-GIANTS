@@ -31,7 +31,7 @@ def main():
     cur = io.open(v20.OUT, encoding="utf-8").read()
     if cur != v20.dump(d):
         fails.append("v20_index_rows.json is stale vs the approved notes")
-    assert d["counts"] == {"new_rows": 21, "rewrites": 111, "removed": 12}, d["counts"]
+    assert d["counts"] == {"new_rows": 21, "rewrites": 114, "removed": 12}, d["counts"]
 
     texts, keys, dropped = pre.build_fact_texts()
     served = json.load(io.open(os.path.join(REPO, "chike-inference", "rag_facts_text.json"), encoding="utf-8"))
@@ -49,8 +49,18 @@ def main():
     for k, t in d["rewrites"].items():
         if texts[keys.index(k)] != t:
             fails.append("rewrite not served verbatim: " + k)
+    # eval_380 composition rule (static part; the rank part needs the model): every row that states 5,000,000 as the citizen/facilitator fine also states 10,000,000 (the non-citizen figure)
+    for k in ("penalty_fine_tanzanian_citizen", "gn487a_msaidizi_definition", "gn487a_penalty_noncitizen"):
+        t = texts[keys.index(k)]
+        if "5,000,000" not in t or "10,000,000" not in t:
+            fails.append("eval_380 rule: %s must state both 5,000,000 and 10,000,000" % k)
+    if not texts[keys.index("gn487a_penalty_noncitizen")].startswith("Faini ya chini kabisa kwa mgeni (asiye raia) anayevunja GN 487A"):
+        fails.append("the 10M row no longer opens with the asker's question (the guard finds it by those words)")
+    for k in ("council_service_levy_non_corporate_schedule_conflict_current", "council_service_levy_who_pays_threshold"):
+        if "non-corporate" not in texts[keys.index(k)]:
+            fails.append("the guard anchor non-corporate is missing from " + k)
     # R44
-    sec = re.compile(r"\b(Kifungu|Vifungu|Cap\.?\s*\d|Sura\s+\d|\bs\.\s*\d|\bss\.\s*\d)", re.I)
+    sec = re.compile(r"\b((?:Kifungu|Vifungu)\s+\d|Cap\.?\s*\d|Sura\s+\d|\bs\.\s*\d|\bss\.\s*\d)", re.I)    # a number must follow: "Kifungu cha msingi" (the main provision) is plain Swahili, not a citation
     finance_ok = re.compile(r"Sheria ya Fedha (?:20\d\d)(?:,)? \(?(?:Kifungu|Vifungu)\s*\d+(?:\([a-z0-9]+\))*\)?")
     for k in list(d["rewrites"]) + list(d["new_rows"]):
         t = texts[keys.index(k)]

@@ -3275,5 +3275,49 @@
    "text_sha256": "d515cfae70b8846308c918f82993e1ade2e5fd1998fac7d5ed5389b852caf574",
    "source": "v20 W3b batch 07 #31, founder approval 2026-12-21; text in docs/answer_statements/v20_batch_07_approved_rewrites.json"
   }
+ },
+ "21": {
+  "council_service_levy_non_corporate_schedule_conflict_current": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 1,
+   "text_sha256": "60d5c7ee8dcc47746ee9def9c0e9ec971ad2064b6d88f06b86a90b26a59a85ea",
+   "source": "v20 post-Kaggle fix #1 (R15 lead revision), founder 2026-12-21; text in docs/answer_statements/v20_founder_revisions_2026_12_21.json"
+  },
+  "council_service_levy_who_pays_threshold": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 2,
+   "text_sha256": "4b5e78a652f8a69d41a86388f548123ac2a198a7674dc76b93eb53e5a0f50580",
+   "source": "v20 post-Kaggle fix #2 (R15 lead revision), founder 2026-12-21; text in docs/answer_statements/v20_founder_revisions_2026_12_21.json"
+  },
+  "penalty_fine_tanzanian_citizen": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 3,
+   "text_sha256": "5e5cc551ac3a3f276b6d0abe6391d5043a6f5c358a8cfaa7326c33047ac38459",
+   "source": "v20 post-Kaggle fix #3 (R15 lead revision), founder 2026-12-21; text in docs/answer_statements/v20_founder_revisions_2026_12_21.json"
+  },
+  "gn487a_msaidizi_definition": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 4,
+   "text_sha256": "fb2e30314407193c127d69a0a13f1afc20a0dacf4fe35e45e9fa341a083b5e8c",
+   "source": "v20 post-Kaggle fix #4 (R15 lead revision), founder 2026-12-21; text in docs/answer_statements/v20_founder_revisions_2026_12_21.json"
+  },
+  "gn487a_penalty_noncitizen": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 5,
+   "text_sha256": "ac2b33b26bb7b56c23082c99c61a316bf3b7adaee689904c3771b82215f67d6b",
+   "source": "v20 post-Kaggle fix #5 (R15 lead revision), founder 2026-12-21; text in docs/answer_statements/v20_founder_revisions_2026_12_21.json"
+  },
+  "vat_withholding_certificate_timing": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 6,
+   "text_sha256": "f230920f0698fd11addc7cd160fb5acf2e27dca9c53958cf2bda76196f4acc31",
+   "source": "v20 vat_withholding_certificate_timing rewrite (the third mixed row), APPROVED as shown by the founder 2026-12-21 (text + payload-gate and critical-query re-pins); text in scripts/v20_index_rows.json"
+  }
  }
 }

@@ -546,8 +546,8 @@ def test_content_limb_passes_on_the_real_built_texts():
     import precompute_rag_embeddings as _pre
     _bt, _bk, _ = _pre.build_fact_texts()
     assert _bt == REAL_TEXTS
-    # the pin is CONTENT-based (removals shift every later row): 123 served texts are not in the build (12 removed + 111 rewritten), 132 built texts are not served (21 new + 111 rewritten)
-    assert len(set(SERVED_TEXTS) - set(REAL_TEXTS)) == 123 and len(set(REAL_TEXTS) - set(SERVED_TEXTS)) == 132
+    # the pin is CONTENT-based (removals shift every later row): 126 served texts are not in the build (12 removed + 114 rewritten), 135 built texts are not served (21 new + 114 rewritten)
+    assert len(set(SERVED_TEXTS) - set(REAL_TEXTS)) == 126 and len(set(REAL_TEXTS) - set(SERVED_TEXTS)) == 135
     _r = lambda k: REAL_TEXTS[_bk.index(k)]
     assert "asilimia 0.25 ya mauzo" in _r("council_service_levy_is_a_cap_not_a_rate") and "0.3" not in _r("council_service_levy_is_a_cap_not_a_rate")
     assert "siku 60 baada ya tarehe ya kustaafu" in _r("fund_payment_deadline_after_retirement_notification")
