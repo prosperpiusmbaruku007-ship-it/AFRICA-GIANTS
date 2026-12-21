@@ -1,0 +1,4 @@
+{"items": [
+{"id": "sc07x:1", "rule": "SM", "sit": "zp26", "reg": "b", "answering_keys": ["record_keeping_period"], "q": "Nahitaji kuhifadhi vitabu vya hesabu za duka langu Tanzania Bara kwa muda gani?", "topic": "tax_administration", "register": "business_market"},
+{"id": "sc07x:2", "rule": "SZ", "sit": "zp26", "reg": "b", "answering_keys": ["record_keeping_period"], "q": "Nahitaji kuhifadhi vitabu vya hesabu za duka langu hapa Zanzibar kwa muda gani?", "topic": "tax_administration", "register": "business_market"}
+]}

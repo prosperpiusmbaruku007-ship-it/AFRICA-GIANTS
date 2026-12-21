@@ -72,7 +72,14 @@ def load_authored():
             if fn.startswith("q_") and fn.endswith(".json"):
                 for it in json.load(io.open(os.path.join(xdir, fn), encoding="utf-8"))["items"]:
                     extras.append(dict(it, src="rsetx_" + fn[2:-5], unmined=True, rule="R"))
-    return items + extras, rec, dec
+    sdir = os.path.join(QDIR, "sc07_extra")                                           # ONE SC07 pair authored AFTER the mining run (founder 2026-12-22, to reach the floor of 50): the rule stays SM / SZ; SC07 rows need no distractor, so it is never mined
+    sc07x = []
+    if os.path.isdir(sdir):
+        for fn in sorted(os.listdir(sdir)):
+            if fn.startswith("q_") and fn.endswith(".json"):
+                for it in json.load(io.open(os.path.join(sdir, fn), encoding="utf-8"))["items"]:
+                    sc07x.append(dict(it, src="sc07x_" + fn[2:-5], unmined=True))
+    return items + extras + sc07x, rec, dec
 
 
 def apply_triple_decisions(items, dec):
@@ -105,15 +112,9 @@ def _rebalance_scope_trap(train_sits):
         n, st = counts(sits)
         return (st / n) if n else 1.0
     start = share(train_sits)
-    cands = sorted([s for s in train_sits if s.rule == "H11" and s.sub_pattern == "ADJACENT_ASPECT"], key=lambda s: hashlib.sha256(("st|" + str(s.id)).encode()).hexdigest())
-    removed = 0
-    for s in cands:
-        if share(train_sits) >= ST_TRAIN_SHARE_MIN:
-            break
-        train_sits = [x for x in train_sits if x is not s]
-        removed += 1
+    removed = 0                                                                       # REPORT ONLY (founder 2026-12-22): the SCOPE_TRAP share is a composition DESIGN TARGET, not a pass bar; H11 ADJACENT_ASPECT situations are never trimmed to meet a ratio
     n, st = counts(train_sits)
-    return train_sits, {"new_train_abstains": n, "scope_trap_abstains": st, "share_before": round(start, 4), "share_after": round(share(train_sits), 4), "adjacent_situations_trimmed": removed}
+    return train_sits, {"new_train_abstains": n, "scope_trap_abstains": st, "share_before": round(start, 4), "share_after": round(share(train_sits), 4), "adjacent_situations_trimmed": removed, "target": ST_TRAIN_SHARE_MIN, "thin_cell": share(train_sits) < 0.10, "reason": "THIN CELL BY DESIGN: the SCOPE_TRAP situations that survive the filters (H11 scope traps + SC07 pairs) are few; 22+ of their abstain rows go to the withheld H13 file (>= 20 needed there), so the train share is below the 10% composition target. H11 ADJACENT_ASPECT situations are never trimmed to meet a ratio."}
 
 
 def _trim_replay_abstain_surplus(B, replay, new_train_rows, old_valid):
@@ -222,11 +223,11 @@ def main(argv=None):
     orphan_a = [i for s, g in by_sit.items() if s not in complete_sits for i in g if i["rule"] == "A"]              # a situation whose B0 was dropped: its A is an ordinary answer question
     sits = []
     sits += G.gen_h10(C, complete_sits)
-    C.items = [i for i in items if not i.get("unmined")]                           # H11 / SC07 / safety read C.items: the unmined extras are R-set only
+    C.items = [i for i in items if not i.get("unmined") or i["rule"] in ("SM", "SZ")]                           # H11 / SC07 / safety read C.items: the unmined extras are R-set only
     sits += G.gen_h11(C)
     sits += G.gen_sc07(C)
     r_all = [i for i in items if i["rule"] == "R" and not i.get("unmined")]
-    r_extra = [i for i in items if i.get("unmined")]
+    r_extra = [i for i in items if i.get("unmined") and i["rule"] == "R"]
     single = sorted([i for i in r_all if len(i["answering_keys"]) == 1], key=lambda i: _h("h12|" + i["id"]))
     sits += G.gen_h12(C, single)                                                    # a candidate for every single-key R question; the selection takes 120 and leaves the rest to the R-set
     sits += G.gen_h10_derived(C, [i for i in r_all + [x for x in items if x["rule"] == "M"]], 200)

@@ -3,7 +3,7 @@
  "base": "datasets/qwen17_v19",
  "replay_n": 2500,
  "replay": {
-  "rows": 2795,
+  "rows": 2791,
   "answers": 752,
   "abstain": 167,
   "audit_failures": {},
@@ -33,14 +33,14 @@
    "U12": 1
   }
  },
- "new_train_rows": 1728,
+ "new_train_rows": 2115,
  "new_withheld_rows": 476,
- "train_total": 4799,
+ "train_total": 5182,
  "valid_total": 5047,
  "ceiling": {
-  "answer_rows": 2226,
-  "abstain_rows": 429,
-  "share": 0.1927,
+  "answer_rows": 2609,
+  "abstain_rows": 503,
+  "share": 0.1928,
   "ceiling": 0.2,
   "ok": true,
   "margin_target": 0.195,
@@ -48,15 +48,15 @@
    "replay_n": 2500,
    "replay_answers": 752,
    "replay_abstain": 167,
-   "new_train_answers": 1493,
-   "new_train_abstain": 281
+   "new_train_answers": 1880,
+   "new_train_abstain": 359
   }
  },
  "new_rows_by_rule": {
   "H10": 263,
-  "H11": 315,
+  "H11": 700,
   "H12": 178,
-  "SC07": 49,
+  "SC07": 51,
   "AN01": 688,
   "SF14": 116,
   "SF15": 59,
@@ -75,8 +75,8 @@
   },
   "SC07": {
    "floor": 50,
-   "rows": 49,
-   "met": false
+   "rows": 51,
+   "met": true
   },
   "SF14": {
    "floor": 100,
@@ -101,20 +101,20 @@
   "triples": 8
  },
  "h11": {
-  "abstain_rows": 63,
-  "answer_rows": 252,
-  "band_high_share_abstain": 0.444,
-  "band_high_share_answer": 0.813
+  "abstain_rows": 140,
+  "answer_rows": 560,
+  "band_high_share_abstain": 0.45,
+  "band_high_share_answer": 0.786
  },
  "h12": {
   "one_fact_abstain": 89,
-  "one_fact_answer": 688
+  "one_fact_answer": 766
  },
  "sub_pattern_split": {
-  "train|ADJACENT_ASPECT|abstain": 156,
-  "train|ADJACENT_ASPECT|answer": 358,
-  "train|SCOPE_TRAP|abstain": 29,
-  "train|SCOPE_TRAP|answer": 70,
+  "train|ADJACENT_ASPECT|abstain": 233,
+  "train|ADJACENT_ASPECT|answer": 666,
+  "train|SCOPE_TRAP|abstain": 30,
+  "train|SCOPE_TRAP|answer": 71,
   "train|UNRELATED_SAME_DOMAIN|abstain": 96,
   "train|UNRELATED_SAME_DOMAIN|answer": 96,
   "withheld|ADJACENT_ASPECT|abstain": 78,
@@ -143,14 +143,14 @@
  },
  "register_balance": {
   "before": {
-   "business_market": 0.383,
-   "formal": 0.307,
-   "rural_conversational": 0.31
+   "business_market": 0.377,
+   "formal": 0.311,
+   "rural_conversational": 0.313
   },
   "after": {
-   "business_market": 0.383,
-   "formal": 0.307,
-   "rural_conversational": 0.31
+   "business_market": 0.377,
+   "formal": 0.311,
+   "rural_conversational": 0.313
   },
   "rset_dropped": 0
  },
@@ -824,7 +824,7 @@
   "situation_dropped:SF14": 3
  },
  "paraphrase_guard_dropped": 0,
- "near_duplicate_of_valid_dropped": 19,
+ "near_duplicate_of_valid_dropped": 34,
  "safety_replay_fill": {
   "emergency": {
    "before": 143,
@@ -1252,8 +1252,8 @@
     "short_by": 0
    }
   },
-  "replay_rows_total": 2921,
-  "train_total": 4799
+  "replay_rows_total": 2917,
+  "train_total": 5182
  },
  "sealed_v20_manifest_hash_drops": {
   "rows": 6,
@@ -1268,20 +1268,23 @@
   "note": "dropped by one-way hash match against eval/sealed_v20/MANIFEST.json; the sealed text was never opened"
  },
  "scope_trap_rebalance": {
-  "new_train_abstains": 285,
-  "scope_trap_abstains": 30,
-  "share_before": 0.0822,
-  "share_after": 0.1053,
-  "adjacent_situations_trimmed": 80
+  "new_train_abstains": 366,
+  "scope_trap_abstains": 31,
+  "share_before": 0.0847,
+  "share_after": 0.0847,
+  "adjacent_situations_trimmed": 0,
+  "target": 0.105,
+  "thin_cell": true,
+  "reason": "THIN CELL BY DESIGN: the SCOPE_TRAP situations that survive the filters (H11 scope traps + SC07 pairs) are few; 22+ of their abstain rows go to the withheld H13 file (>= 20 needed there), so the train share is below the 10% composition target. H11 ADJACENT_ASPECT situations are never trimmed to meet a ratio."
  },
  "replay_abstain_surplus_trim": {
-  "share_before": 0.1996,
+  "share_before": 0.1998,
   "trimmed": {
    "AN13": 3,
-   "H08": 16
+   "H08": 20
   },
-  "share_after": 0.1927,
-  "rows_trimmed": 19
+  "share_after": 0.1928,
+  "rows_trimmed": 23
  },
  "retrieval_finding": {
   "expected": {
