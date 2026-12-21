@@ -1,0 +1,2612 @@
+{
+ "what": "W3b retrieval measurement, v20 (381) vs v19 (373), retrieval only, no generation, no row text",
+ "head": "fc73d6518c1074761906176be061ead2f2d3a040",
+ "v19_commit": "8a6f345",
+ "pins": {
+  "v19": [
+   "d67c47fb",
+   "cf4c5765",
+   373
+  ],
+  "v20": [
+   "66cd74b5",
+   "b4cd4611",
+   381
+  ]
+ },
+ "agreement_with_recorded_v19_run": {
+  "checked": 96,
+  "best_score_match": 96,
+  "exact_checked": 52,
+  "exact_match": 52,
+  "n_facts_match": 96
+ },
+ "bars": {
+  "a_targets_selected_at_least_as_many_as_v19": {
+   "v19": 3,
+   "v20": 4,
+   "pass": true
+  },
+  "b_zero_controls_lose_rank1": {
+   "controls": 243,
+   "lost": 77,
+   "lost_ids": [
+    "eval_011",
+    "eval_014",
+    "eval_016",
+    "eval_020",
+    "eval_027",
+    "eval_034",
+    "eval_040",
+    "eval_041",
+    "eval_042",
+    "eval_049",
+    "eval_054",
+    "eval_057",
+    "eval_060",
+    "eval_062",
+    "eval_064",
+    "eval_068",
+    "eval_079",
+    "eval_086",
+    "eval_088",
+    "eval_089",
+    "eval_090",
+    "eval_093",
+    "eval_096",
+    "eval_102",
+    "eval_103",
+    "eval_111",
+    "eval_117",
+    "eval_121",
+    "eval_122",
+    "eval_124",
+    "eval_125",
+    "eval_128",
+    "eval_136",
+    "eval_137",
+    "eval_139",
+    "eval_152",
+    "eval_172",
+    "eval_194",
+    "eval_201",
+    "eval_218",
+    "eval_233",
+    "eval_237",
+    "eval_251",
+    "eval_252",
+    "eval_253",
+    "eval_254",
+    "eval_255",
+    "eval_258",
+    "eval_259",
+    "eval_268",
+    "eval_269",
+    "eval_274",
+    "eval_303",
+    "eval_307",
+    "eval_308",
+    "eval_311",
+    "eval_315",
+    "eval_316",
+    "eval_317",
+    "eval_318",
+    "eval_319",
+    "eval_327",
+    "eval_333",
+    "eval_337",
+    "eval_342",
+    "eval_345",
+    "eval_349",
+    "eval_352",
+    "eval_353",
+    "eval_366",
+    "eval_367",
+    "eval_370",
+    "eval_373",
+    "eval_384",
+    "eval_392",
+    "eval_397",
+    "eval_398"
+   ],
+   "pass": false
+  },
+  "c_r15_guards_already_pass": {
+   "landing_verification_verified": true,
+   "kaggle_regen_log": "founder-relayed, recorded in the decision note; not re-checked here",
+   "pass": true
+  }
+ },
+ "verdict": "AT LEAST ONE BAR FAILS: b_zero_controls_lose_rank1",
+ "targets": {
+  "eval_035": {
+   "expected_keys": [
+    "vat_withholding_formula_correct",
+    "vat_withholding_services"
+   ],
+   "source": "hand_map",
+   "v19": {
+    "selected": true,
+    "best_expected_rank": 1,
+    "shown_keys": [
+     "vat_withholding_formula_correct",
+     "vat_withholding_services",
+     "VAT_withholding_base_disputed"
+    ],
+    "top3": [
+     {
+      "key": "vat_withholding_formula_correct",
+      "score": 0.888
+     },
+     {
+      "key": "vat_withholding_services",
+      "score": 0.8818
+     },
+     {
+      "key": "VAT_withholding_base_disputed",
+      "score": 0.8715
+     }
+    ]
+   },
+   "v20": {
+    "selected": true,
+    "best_expected_rank": 3,
+    "shown_keys": [
+     "vat_deferment_minimum_value",
+     "vat_withholding_agent_who",
+     "vat_withholding_services"
+    ],
+    "top3": [
+     {
+      "key": "vat_deferment_minimum_value",
+      "score": 0.8606
+     },
+     {
+      "key": "vat_withholding_agent_who",
+      "score": 0.8605
+     },
+     {
+      "key": "vat_withholding_services",
+      "score": 0.8593
+     }
+    ]
+   }
+  },
+  "eval_051": {
+   "expected_keys": [
+    "efd_receipt_per_transaction_no_minimum"
+   ],
+   "source": "hand_map",
+   "v19": {
+    "selected": false,
+    "best_expected_rank": 5,
+    "shown_keys": [
+     "efd_not_every_business",
+     "depreciation_efd_and_exploration_100_percent",
+     "deduction_fiscal_receipt_required"
+    ],
+    "top3": [
+     {
+      "key": "efd_not_every_business",
+      "score": 0.8873
+     },
+     {
+      "key": "depreciation_efd_and_exploration_100_percent",
+      "score": 0.8778
+     },
+     {
+      "key": "deduction_fiscal_receipt_required",
+      "score": 0.869
+     }
+    ]
+   },
+   "v20": {
+    "selected": false,
+    "best_expected_rank": 7,
+    "shown_keys": [
+     "efd_not_every_business",
+     "depreciation_efd_and_exploration_100_percent",
+     "deduction_fiscal_receipt_required"
+    ],
+    "top3": [
+     {
+      "key": "efd_not_every_business",
+      "score": 0.8873
+     },
+     {
+      "key": "depreciation_efd_and_exploration_100_percent",
+      "score": 0.8778
+     },
+     {
+      "key": "deduction_fiscal_receipt_required",
+      "score": 0.869
+     }
+    ]
+   }
+  },
+  "eval_059": {
+   "expected_keys": [
+    "tra_pay_taxes_channel"
+   ],
+   "source": "proxy_best_gold_overlap_v19_index (hand map UNCLEAR)",
+   "v19": {
+    "selected": false,
+    "best_expected_rank": 13,
+    "shown_keys": [
+     "efd_receipt_per_transaction_no_minimum",
+     "efd_threshold_tzs_11m",
+     "deduction_fiscal_receipt_required"
+    ],
+    "top3": [
+     {
+      "key": "efd_receipt_per_transaction_no_minimum",
+      "score": 0.8808
+     },
+     {
+      "key": "efd_threshold_tzs_11m",
+      "score": 0.8682
+     },
+     {
+      "key": "deduction_fiscal_receipt_required",
+      "score": 0.8624
+     }
+    ]
+   },
+   "v20": {
+    "selected": false,
+    "best_expected_rank": 19,
+    "shown_keys": [
+     "efd_receipt_per_transaction_no_minimum",
+     "efd_customer_must_demand_receipt",
+     "efd_threshold_tzs_11m"
+    ],
+    "top3": [
+     {
+      "key": "efd_receipt_per_transaction_no_minimum",
+      "score": 0.8808
+     },
+     {
+      "key": "efd_customer_must_demand_receipt",
+      "score": 0.872
+     },
+     {
+      "key": "efd_threshold_tzs_11m",
+      "score": 0.8682
+     }
+    ]
+   }
+  },
+  "eval_108": {
+   "expected_keys": [
+    "vat_late_payment_consequence"
+   ],
+   "source": "proxy_best_gold_overlap_v19_index (no hand map)",
+   "v19": {
+    "selected": false,
+    "best_expected_rank": 82,
+    "shown_keys": [
+     "wcf_late_contribution_interest",
+     "nssf_employer_rate",
+     "nssf_retirement_special_lump_sum"
+    ],
+    "top3": [
+     {
+      "key": "wcf_late_contribution_interest",
+      "score": 0.8655
+     },
+     {
+      "key": "nssf_employer_rate",
+      "score": 0.8655
+     },
+     {
+      "key": "nssf_retirement_special_lump_sum",
+      "score": 0.8598
+     }
+    ]
+   },
+   "v20": {
+    "selected": false,
+    "best_expected_rank": 96,
+    "shown_keys": [
+     "NSSF_split_triggers",
+     "wcf_late_contribution_interest",
+     "nssf_employer_rate"
+    ],
+    "top3": [
+     {
+      "key": "NSSF_split_triggers",
+      "score": 0.883
+     },
+     {
+      "key": "wcf_late_contribution_interest",
+      "score": 0.8655
+     },
+     {
+      "key": "nssf_employer_rate",
+      "score": 0.8655
+     }
+    ]
+   }
+  },
+  "eval_140": {
+   "expected_keys": [
+    "gn487a_penalty_citizen_facilitator",
+    "penalty_imprisonment_tanzanian_citizen"
+   ],
+   "source": "hand_map",
+   "v19": {
+    "selected": true,
+    "best_expected_rank": 1,
+    "shown_keys": [
+     "penalty_imprisonment_tanzanian_citizen",
+     "penalty_imprisonment_non_citizen",
+     "business_licence_penalty_trading_without"
+    ],
+    "top3": [
+     {
+      "key": "penalty_imprisonment_tanzanian_citizen",
+      "score": 0.8755
+     },
+     {
+      "key": "penalty_imprisonment_non_citizen",
+      "score": 0.8704
+     },
+     {
+      "key": "business_licence_penalty_trading_without",
+      "score": 0.8644
+     }
+    ]
+   },
+   "v20": {
+    "selected": true,
+    "best_expected_rank": 1,
+    "shown_keys": [
+     "penalty_imprisonment_tanzanian_citizen",
+     "penalty_imprisonment_non_citizen",
+     "gn487a_msaidizi_definition"
+    ],
+    "top3": [
+     {
+      "key": "penalty_imprisonment_tanzanian_citizen",
+      "score": 0.8829
+     },
+     {
+      "key": "penalty_imprisonment_non_citizen",
+      "score": 0.8797
+     },
+     {
+      "key": "gn487a_msaidizi_definition",
+      "score": 0.8764
+     }
+    ]
+   }
+  },
+  "eval_145": {
+   "expected_keys": [
+    "gn487a_penalty_citizen_facilitator",
+    "gn487a_license_lending_is_facilitation",
+    "gn487a_msaidizi_definition"
+   ],
+   "source": "hand_map",
+   "v19": {
+    "selected": false,
+    "best_expected_rank": 8,
+    "shown_keys": [
+     "business_name_who_can_register",
+     "gn487a_marriage_no_exemption",
+     "trademark_foreigners_and_companies"
+    ],
+    "top3": [
+     {
+      "key": "business_name_who_can_register",
+      "score": 0.8627
+     },
+     {
+      "key": "gn487a_marriage_no_exemption",
+      "score": 0.8417
+     },
+     {
+      "key": "trademark_foreigners_and_companies",
+      "score": 0.8412
+     }
+    ]
+   },
+   "v20": {
+    "selected": false,
+    "best_expected_rank": 4,
+    "shown_keys": [
+     "business_name_who_can_register",
+     "gn487a_marriage_no_exemption",
+     "trademark_foreigners_and_companies"
+    ],
+    "top3": [
+     {
+      "key": "business_name_who_can_register",
+      "score": 0.8627
+     },
+     {
+      "key": "gn487a_marriage_no_exemption",
+      "score": 0.8417
+     },
+     {
+      "key": "trademark_foreigners_and_companies",
+      "score": 0.8412
+     }
+    ]
+   }
+  },
+  "eval_164": {
+   "expected_keys": [
+    "gn487a_penalty_noncitizen",
+    "gn487a_visa_revocation"
+   ],
+   "source": "hand_map",
+   "v19": {
+    "selected": false,
+    "best_expected_rank": 5,
+    "shown_keys": [
+     "gn487a_marriage_no_exemption",
+     "penalty_imprisonment_non_citizen",
+     "gn487a_license_lending_is_facilitation"
+    ],
+    "top3": [
+     {
+      "key": "gn487a_marriage_no_exemption",
+      "score": 0.842
+     },
+     {
+      "key": "penalty_imprisonment_non_citizen",
+      "score": 0.8414
+     },
+     {
+      "key": "gn487a_license_lending_is_facilitation",
+      "score": 0.8393
+     }
+    ]
+   },
+   "v20": {
+    "selected": false,
+    "best_expected_rank": 7,
+    "shown_keys": [
+     "gn487a_prohibited_activity_1",
+     "gn487a_msaidizi_definition",
+     "penalty_imprisonment_non_citizen"
+    ],
+    "top3": [
+     {
+      "key": "gn487a_prohibited_activity_1",
+      "score": 0.8498
+     },
+     {
+      "key": "gn487a_msaidizi_definition",
+      "score": 0.8469
+     },
+     {
+      "key": "penalty_imprisonment_non_citizen",
+      "score": 0.8467
+     }
+    ]
+   }
+  },
+  "eval_167": {
+   "expected_keys": [
+    "gn487a_penalty_noncitizen",
+    "gn487a_penalty_citizen_facilitator",
+    "gn487a_visa_revocation"
+   ],
+   "source": "hand_map",
+   "v19": {
+    "selected": false,
+    "best_expected_rank": 4,
+    "shown_keys": [
+     "gn487a_marriage_no_exemption",
+     "penalty_fine_tanzanian_citizen",
+     "penalty_imprisonment_tanzanian_citizen"
+    ],
+    "top3": [
+     {
+      "key": "gn487a_marriage_no_exemption",
+      "score": 0.8434
+     },
+     {
+      "key": "penalty_fine_tanzanian_citizen",
+      "score": 0.8424
+     },
+     {
+      "key": "penalty_imprisonment_tanzanian_citizen",
+      "score": 0.83
+     }
+    ]
+   },
+   "v20": {
+    "selected": true,
+    "best_expected_rank": 3,
+    "shown_keys": [
+     "gn487a_marriage_no_exemption",
+     "gn487a_msaidizi_definition",
+     "gn487a_penalty_citizen_facilitator"
+    ],
+    "top3": [
+     {
+      "key": "gn487a_marriage_no_exemption",
+      "score": 0.8434
+     },
+     {
+      "key": "gn487a_msaidizi_definition",
+      "score": 0.8339
+     },
+     {
+      "key": "gn487a_penalty_citizen_facilitator",
+      "score": 0.8277
+     }
+    ]
+   }
+  },
+  "eval_176": {
+   "expected_keys": [
+    "severance_pay_income_tax"
+   ],
+   "source": "proxy_best_gold_overlap_v19_index (hand map UNCLEAR)",
+   "v19": {
+    "selected": false,
+    "best_expected_rank": 64,
+    "shown_keys": [
+     "OSHA_safety_officer_threshold",
+     "small_headcount_still_register",
+     "osha_vs_wcf_roles"
+    ],
+    "top3": [
+     {
+      "key": "OSHA_safety_officer_threshold",
+      "score": 0.8646
+     },
+     {
+      "key": "small_headcount_still_register",
+      "score": 0.8609
+     },
+     {
+      "key": "osha_vs_wcf_roles",
+      "score": 0.8499
+     }
+    ]
+   },
+   "v20": {
+    "selected": false,
+    "best_expected_rank": 70,
+    "shown_keys": [
+     "OSHA_safety_officer_threshold",
+     "small_headcount_still_register",
+     "osha_vs_wcf_roles"
+    ],
+    "top3": [
+     {
+      "key": "OSHA_safety_officer_threshold",
+      "score": 0.8646
+     },
+     {
+      "key": "small_headcount_still_register",
+      "score": 0.8609
+     },
+     {
+      "key": "osha_vs_wcf_roles",
+      "score": 0.8499
+     }
+    ]
+   }
+  },
+  "eval_178": {
+   "expected_keys": [
+    "small_headcount_still_register",
+    "osha_registration_threshold_b004"
+   ],
+   "source": "hand_map",
+   "v19": {
+    "selected": true,
+    "best_expected_rank": 1,
+    "shown_keys": [
+     "small_headcount_still_register",
+     "osha_vs_wcf_roles"
+    ],
+    "top3": [
+     {
+      "key": "small_headcount_still_register",
+      "score": 0.8864
+     },
+     {
+      "key": "osha_vs_wcf_roles",
+      "score": 0.8709
+     },
+     {
+      "key": "osha_registration_threshold_b004",
+      "score": 0.8544
+     }
+    ]
+   },
+   "v20": {
+    "selected": true,
+    "best_expected_rank": 1,
+    "shown_keys": [
+     "small_headcount_still_register",
+     "osha_vs_wcf_roles"
+    ],
+    "top3": [
+     {
+      "key": "small_headcount_still_register",
+      "score": 0.8864
+     },
+     {
+      "key": "osha_vs_wcf_roles",
+      "score": 0.8709
+     },
+     {
+      "key": "osha_registration_threshold_b004",
+      "score": 0.8544
+     }
+    ]
+   }
+  },
+  "eval_183": {
+   "expected_keys": [
+    "OSHA_penalties"
+   ],
+   "source": "proxy_best_gold_overlap_v19_index (no hand map)",
+   "v19": {
+    "selected": false,
+    "best_expected_rank": 5,
+    "shown_keys": [
+     "small_headcount_still_register",
+     "osha_registration_threshold_b004",
+     "osha_registration_before_operations"
+    ],
+    "top3": [
+     {
+      "key": "small_headcount_still_register",
+      "score": 0.8642
+     },
+     {
+      "key": "osha_registration_threshold_b004",
+      "score": 0.856
+     },
+     {
+      "key": "osha_registration_before_operations",
+      "score": 0.856
+     }
+    ]
+   },
+   "v20": {
+    "selected": false,
+    "best_expected_rank": 5,
+    "shown_keys": [
+     "small_headcount_still_register",
+     "osha_registration_threshold_b004",
+     "osha_registration_before_operations"
+    ],
+    "top3": [
+     {
+      "key": "small_headcount_still_register",
+      "score": 0.8642
+     },
+     {
+      "key": "osha_registration_threshold_b004",
+      "score": 0.856
+     },
+     {
+      "key": "osha_registration_before_operations",
+      "score": 0.856
+     }
+    ]
+   }
+  },
+  "eval_187": {
+   "expected_keys": [
+    "OSHA_penalties"
+   ],
+   "source": "proxy_best_gold_overlap_v19_index (no hand map)",
+   "v19": {
+    "selected": false,
+    "best_expected_rank": 4,
+    "shown_keys": [
+     "osha_registration_before_operations",
+     "small_headcount_still_register",
+     "osha_vs_wcf_roles"
+    ],
+    "top3": [
+     {
+      "key": "osha_registration_before_operations",
+      "score": 0.8742
+     },
+     {
+      "key": "small_headcount_still_register",
+      "score": 0.8687
+     },
+     {
+      "key": "osha_vs_wcf_roles",
+      "score": 0.8443
+     }
+    ]
+   },
+   "v20": {
+    "selected": false,
+    "best_expected_rank": 4,
+    "shown_keys": [
+     "osha_registration_before_operations",
+     "small_headcount_still_register",
+     "osha_vs_wcf_roles"
+    ],
+    "top3": [
+     {
+      "key": "osha_registration_before_operations",
+      "score": 0.8742
+     },
+     {
+      "key": "small_headcount_still_register",
+      "score": 0.8687
+     },
+     {
+      "key": "osha_vs_wcf_roles",
+      "score": 0.8443
+     }
+    ]
+   }
+  },
+  "eval_217": {
+   "expected_keys": [
+    "severance_pay_income_tax"
+   ],
+   "source": "proxy_best_gold_overlap_v19_index (no hand map)",
+   "v19": {
+    "selected": false,
+    "best_expected_rank": 51,
+    "shown_keys": [
+     "osha_vs_wcf_roles",
+     "small_headcount_still_register",
+     "OSHA_safety_officer_threshold"
+    ],
+    "top3": [
+     {
+      "key": "osha_vs_wcf_roles",
+      "score": 0.8715
+     },
+     {
+      "key": "small_headcount_still_register",
+      "score": 0.871
+     },
+     {
+      "key": "OSHA_safety_officer_threshold",
+      "score": 0.8688
+     }
+    ]
+   },
+   "v20": {
+    "selected": false,
+    "best_expected_rank": 60,
+    "shown_keys": [
+     "osha_vs_wcf_roles",
+     "small_headcount_still_register",
+     "OSHA_safety_officer_threshold"
+    ],
+    "top3": [
+     {
+      "key": "osha_vs_wcf_roles",
+      "score": 0.8715
+     },
+     {
+      "key": "small_headcount_still_register",
+      "score": 0.871
+     },
+     {
+      "key": "OSHA_safety_officer_threshold",
+      "score": 0.8688
+     }
+    ]
+   }
+  },
+  "eval_224": {
+   "expected_keys": [
+    "tra_vat_registration_online",
+    "vat_late_registration_penalty"
+   ],
+   "source": "hand_map",
+   "v19": {
+    "selected": false,
+    "best_expected_rank": 30,
+    "shown_keys": [
+     "vat_registration_threshold_annual",
+     "efd_not_every_business",
+     "vat_refund_when"
+    ],
+    "top3": [
+     {
+      "key": "vat_registration_threshold_annual",
+      "score": 0.847
+     },
+     {
+      "key": "efd_not_every_business",
+      "score": 0.8445
+     },
+     {
+      "key": "vat_refund_when",
+      "score": 0.8439
+     }
+    ]
+   },
+   "v20": {
+    "selected": false,
+    "best_expected_rank": 38,
+    "shown_keys": [
+     "vat_required_from_first_day_of_month",
+     "vat_cancel_registration",
+     "vat_threshold_200m_july2024_increase"
+    ],
+    "top3": [
+     {
+      "key": "vat_required_from_first_day_of_month",
+      "score": 0.8689
+     },
+     {
+      "key": "vat_cancel_registration",
+      "score": 0.8543
+     },
+     {
+      "key": "vat_threshold_200m_july2024_increase",
+      "score": 0.8519
+     }
+    ]
+   }
+  },
+  "eval_389": {
+   "expected_keys": [
+    "gn487a_prohibited_activity_1"
+   ],
+   "source": "hand_map",
+   "v19": {
+    "selected": false,
+    "best_expected_rank": 7,
+    "shown_keys": [
+     "gn487a_marriage_no_exemption",
+     "gn487a_salon_exception"
+    ],
+    "top3": [
+     {
+      "key": "gn487a_marriage_no_exemption",
+      "score": 0.8788
+     },
+     {
+      "key": "gn487a_salon_exception",
+      "score": 0.8622
+     },
+     {
+      "key": "gn487a_nature",
+      "score": 0.8481
+     }
+    ]
+   },
+   "v20": {
+    "selected": false,
+    "best_expected_rank": 8,
+    "shown_keys": [
+     "gn487a_marriage_no_exemption",
+     "gn487a_shareholder_vs_operator_distinction",
+     "gn487a_wholesale_retail_exceptions"
+    ],
+    "top3": [
+     {
+      "key": "gn487a_marriage_no_exemption",
+      "score": 0.8788
+     },
+     {
+      "key": "gn487a_shareholder_vs_operator_distinction",
+      "score": 0.8622
+     },
+     {
+      "key": "gn487a_wholesale_retail_exceptions",
+      "score": 0.8537
+     }
+    ]
+   }
+  }
+ },
+ "controls": {
+  "eval_002": {
+   "v19_rank1_key": "vat_registration_threshold_annual",
+   "v19_rank1_score": 0.9305,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_registration_threshold_annual",
+   "lost": false
+  },
+  "eval_005": {
+   "v19_rank1_key": "vat_return_due_and_payment",
+   "v19_rank1_score": 0.8991,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_return_due_and_payment",
+   "lost": false
+  },
+  "eval_011": {
+   "v19_rank1_key": "vat_withholding_services",
+   "v19_rank1_score": 0.8565,
+   "v20_rank_of_that_key": 33,
+   "v20_rank1_key": "vat_withholding_agent_who",
+   "lost": true
+  },
+  "eval_012": {
+   "v19_rank1_key": "vat_standard_rate",
+   "v19_rank1_score": 0.8347,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_standard_rate",
+   "lost": false
+  },
+  "eval_013": {
+   "v19_rank1_key": "vat_voluntary_registration",
+   "v19_rank1_score": 0.9029,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_voluntary_registration",
+   "lost": false
+  },
+  "eval_014": {
+   "v19_rank1_key": "vat_registration_threshold_annual",
+   "v19_rank1_score": 0.8897,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "vat_voluntary_registration",
+   "lost": true
+  },
+  "eval_015": {
+   "v19_rank1_key": "VAT_zero_rated_vs_exempt_input_VAT",
+   "v19_rank1_score": 0.8804,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "VAT_zero_rated_vs_exempt_input_VAT",
+   "lost": false
+  },
+  "eval_016": {
+   "v19_rank1_key": "vat_withholding_services",
+   "v19_rank1_score": 0.8597,
+   "v20_rank_of_that_key": 4,
+   "v20_rank1_key": "vat_withholding_goods",
+   "lost": true
+  },
+  "eval_017": {
+   "v19_rank1_key": "VAT_zero_rated_vs_exempt_input_VAT",
+   "v19_rank1_score": 0.8803,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "VAT_zero_rated_vs_exempt_input_VAT",
+   "lost": false
+  },
+  "eval_020": {
+   "v19_rank1_key": "vat_registration_who_must",
+   "v19_rank1_score": 0.848,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "vat_deferment_limit_date",
+   "lost": true
+  },
+  "eval_022": {
+   "v19_rank1_key": "vat_exports_zero_rated",
+   "v19_rank1_score": 0.8825,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_exports_zero_rated",
+   "lost": false
+  },
+  "eval_027": {
+   "v19_rank1_key": "vat_withholding_buyer_remits_directly",
+   "v19_rank1_score": 0.8602,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "vat_deferment_limit_date",
+   "lost": true
+  },
+  "eval_030": {
+   "v19_rank1_key": "vat_return_due_and_payment",
+   "v19_rank1_score": 0.8805,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_return_due_and_payment",
+   "lost": false
+  },
+  "eval_031": {
+   "v19_rank1_key": "vat_withholding_goods",
+   "v19_rank1_score": 0.902,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_withholding_goods",
+   "lost": false
+  },
+  "eval_034": {
+   "v19_rank1_key": "vat_withholding_formula_correct",
+   "v19_rank1_score": 0.8954,
+   "v20_rank_of_that_key": 7,
+   "v20_rank1_key": "vat_deferment_minimum_value",
+   "lost": true
+  },
+  "eval_037": {
+   "v19_rank1_key": "vat_withholding_buyer_remits_directly",
+   "v19_rank1_score": 0.8912,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_withholding_buyer_remits_directly",
+   "lost": false
+  },
+  "eval_038": {
+   "v19_rank1_key": "vat_withholding_services",
+   "v19_rank1_score": 0.8832,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_withholding_services",
+   "lost": false
+  },
+  "eval_040": {
+   "v19_rank1_key": "vat_withholding_buyer_remits_directly",
+   "v19_rank1_score": 0.8737,
+   "v20_rank_of_that_key": 3,
+   "v20_rank1_key": "vat_withholding_agent_who",
+   "lost": true
+  },
+  "eval_041": {
+   "v19_rank1_key": "vat_withholding_remittance_deadline",
+   "v19_rank1_score": 0.8714,
+   "v20_rank_of_that_key": 4,
+   "v20_rank1_key": "vat_withholding_agent_who",
+   "lost": true
+  },
+  "eval_042": {
+   "v19_rank1_key": "vat_withholding_certificate_timing",
+   "v19_rank1_score": 0.881,
+   "v20_rank_of_that_key": 3,
+   "v20_rank1_key": "vat_return_submission_deadline",
+   "lost": true
+  },
+  "eval_049": {
+   "v19_rank1_key": "vat_withholding_buyer_remits_directly",
+   "v19_rank1_score": 0.8834,
+   "v20_rank_of_that_key": 3,
+   "v20_rank1_key": "vat_decisions_you_may_ask_about",
+   "lost": true
+  },
+  "eval_052": {
+   "v19_rank1_key": "vat_standard_rate",
+   "v19_rank1_score": 0.8801,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_standard_rate",
+   "lost": false
+  },
+  "eval_053": {
+   "v19_rank1_key": "efd_not_every_business",
+   "v19_rank1_score": 0.8759,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "efd_not_every_business",
+   "lost": false
+  },
+  "eval_054": {
+   "v19_rank1_key": "wcf_annual_return_of_earnings",
+   "v19_rank1_score": 0.8589,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "vat_withholding_remittance_deadline",
+   "lost": true
+  },
+  "eval_056": {
+   "v19_rank1_key": "efd_receipt_per_transaction_no_minimum",
+   "v19_rank1_score": 0.8833,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "efd_receipt_per_transaction_no_minimum",
+   "lost": false
+  },
+  "eval_057": {
+   "v19_rank1_key": "efd_tra_closure_authority",
+   "v19_rank1_score": 0.876,
+   "v20_rank_of_that_key": 10,
+   "v20_rank1_key": "efd_not_every_business",
+   "lost": true
+  },
+  "eval_060": {
+   "v19_rank1_key": "efd_tra_closure_authority",
+   "v19_rank1_score": 0.9106,
+   "v20_rank_of_that_key": 5,
+   "v20_rank1_key": "efd_not_every_business",
+   "lost": true
+  },
+  "eval_062": {
+   "v19_rank1_key": "efd_tra_closure_authority",
+   "v19_rank1_score": 0.8895,
+   "v20_rank_of_that_key": 9,
+   "v20_rank1_key": "efd_not_every_business",
+   "lost": true
+  },
+  "eval_064": {
+   "v19_rank1_key": "efd_receipt_per_transaction_no_minimum",
+   "v19_rank1_score": 0.8597,
+   "v20_rank_of_that_key": 3,
+   "v20_rank1_key": "efd_device_failure_steps",
+   "lost": true
+  },
+  "eval_068": {
+   "v19_rank1_key": "efd_tra_closure_authority",
+   "v19_rank1_score": 0.9074,
+   "v20_rank_of_that_key": 5,
+   "v20_rank1_key": "efd_not_every_business",
+   "lost": true
+  },
+  "eval_072": {
+   "v19_rank1_key": "company_annual_return_deadline",
+   "v19_rank1_score": 0.8994,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "company_annual_return_deadline",
+   "lost": false
+  },
+  "eval_078": {
+   "v19_rank1_key": "brela_striking_off_non_filing",
+   "v19_rank1_score": 0.8912,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "brela_striking_off_non_filing",
+   "lost": false
+  },
+  "eval_079": {
+   "v19_rank1_key": "brela_partnership_registration",
+   "v19_rank1_score": 0.8901,
+   "v20_rank_of_that_key": null,
+   "v20_rank1_key": "brela_business_structures",
+   "lost": true
+  },
+  "eval_083": {
+   "v19_rank1_key": "BRELA_COSOTA_split",
+   "v19_rank1_score": 0.8449,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "BRELA_COSOTA_split",
+   "lost": false
+  },
+  "eval_084": {
+   "v19_rank1_key": "business_name_registration_steps",
+   "v19_rank1_score": 0.898,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "business_name_registration_steps",
+   "lost": false
+  },
+  "eval_085": {
+   "v19_rank1_key": "corporate_income_tax_return",
+   "v19_rank1_score": 0.8468,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "corporate_income_tax_return",
+   "lost": false
+  },
+  "eval_086": {
+   "v19_rank1_key": "nssf_employer_rate",
+   "v19_rank1_score": 0.914,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "NSSF_split_triggers",
+   "lost": true
+  },
+  "eval_087": {
+   "v19_rank1_key": "nssf_total_rate",
+   "v19_rank1_score": 0.9061,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_total_rate",
+   "lost": false
+  },
+  "eval_088": {
+   "v19_rank1_key": "nssf_total_rate",
+   "v19_rank1_score": 0.9102,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "NSSF_split_triggers",
+   "lost": true
+  },
+  "eval_089": {
+   "v19_rank1_key": "minimum_monthly_contributions_maternity_benefit",
+   "v19_rank1_score": 0.8703,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "minimum_monthly_contributions_for_retirement_pension",
+   "lost": true
+  },
+  "eval_090": {
+   "v19_rank1_key": "nssf_employer_rate",
+   "v19_rank1_score": 0.8973,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": true
+  },
+  "eval_091": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.9049,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_092": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.9012,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_093": {
+   "v19_rank1_key": "nssf_payment_deadline",
+   "v19_rank1_score": 0.8591,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "employer_notification_deadline_before_retirement",
+   "lost": true
+  },
+  "eval_096": {
+   "v19_rank1_key": "nssf_employer_rate",
+   "v19_rank1_score": 0.8526,
+   "v20_rank_of_that_key": 4,
+   "v20_rank1_key": "nssf_register_employees_without_delay",
+   "lost": true
+  },
+  "eval_097": {
+   "v19_rank1_key": "domestic_worker_minimum_wage",
+   "v19_rank1_score": 0.8449,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "domestic_worker_minimum_wage",
+   "lost": false
+  },
+  "eval_098": {
+   "v19_rank1_key": "nssf_coverage_scope",
+   "v19_rank1_score": 0.8738,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_coverage_scope",
+   "lost": false
+  },
+  "eval_099": {
+   "v19_rank1_key": "nssf_employer_rate",
+   "v19_rank1_score": 0.9206,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_employer_rate",
+   "lost": false
+  },
+  "eval_100": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.8996,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_101": {
+   "v19_rank1_key": "nssf_benefit_types",
+   "v19_rank1_score": 0.8645,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_benefit_types",
+   "lost": false
+  },
+  "eval_102": {
+   "v19_rank1_key": "nssf_pay_contributions_channel",
+   "v19_rank1_score": 0.8697,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "minimum_monthly_contributions_for_retirement_pension",
+   "lost": true
+  },
+  "eval_103": {
+   "v19_rank1_key": "nssf_unemployment_benefit",
+   "v19_rank1_score": 0.8579,
+   "v20_rank_of_that_key": 4,
+   "v20_rank1_key": "nssf_deducted_but_not_remitted_benefits",
+   "lost": true
+  },
+  "eval_111": {
+   "v19_rank1_key": "sdl_rate",
+   "v19_rank1_score": 0.8882,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "SDL_source_law",
+   "lost": true
+  },
+  "eval_112": {
+   "v19_rank1_key": "wcf_rate_0_5_percent_confirmed",
+   "v19_rank1_score": 0.9005,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "wcf_rate_0_5_percent_confirmed",
+   "lost": false
+  },
+  "eval_113": {
+   "v19_rank1_key": "sdl_threshold",
+   "v19_rank1_score": 0.8734,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_threshold",
+   "lost": false
+  },
+  "eval_114": {
+   "v19_rank1_key": "tra_paye_sdl_monthly_return",
+   "v19_rank1_score": 0.8948,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "tra_paye_sdl_monthly_return",
+   "lost": false
+  },
+  "eval_115": {
+   "v19_rank1_key": "gn605a_effective_date",
+   "v19_rank1_score": 0.8989,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn605a_effective_date",
+   "lost": false
+  },
+  "eval_116": {
+   "v19_rank1_key": "gn605a_average_increase",
+   "v19_rank1_score": 0.9116,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn605a_average_increase",
+   "lost": false
+  },
+  "eval_117": {
+   "v19_rank1_key": "GN605A_sector_count",
+   "v19_rank1_score": 0.8834,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "GN605A_effective_date",
+   "lost": true
+  },
+  "eval_118": {
+   "v19_rank1_key": "gn605a_average_increase",
+   "v19_rank1_score": 0.878,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn605a_average_increase",
+   "lost": false
+  },
+  "eval_120": {
+   "v19_rank1_key": "gn605a_increment_range",
+   "v19_rank1_score": 0.8937,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn605a_increment_range",
+   "lost": false
+  },
+  "eval_121": {
+   "v19_rank1_key": "sdl_threshold",
+   "v19_rank1_score": 0.8833,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "sdl_no_return_if_not_required",
+   "lost": true
+  },
+  "eval_122": {
+   "v19_rank1_key": "sdl_payer",
+   "v19_rank1_score": 0.8838,
+   "v20_rank_of_that_key": 5,
+   "v20_rank1_key": "SDL_source_law",
+   "lost": true
+  },
+  "eval_123": {
+   "v19_rank1_key": "wcf_paid_to_fund_not_tra",
+   "v19_rank1_score": 0.8443,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "wcf_paid_to_fund_not_tra",
+   "lost": false
+  },
+  "eval_124": {
+   "v19_rank1_key": "sdl_threshold",
+   "v19_rank1_score": 0.8908,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "sdl_no_return_if_not_required",
+   "lost": true
+  },
+  "eval_125": {
+   "v19_rank1_key": "gn605a_issuer",
+   "v19_rank1_score": 0.8745,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "GN605A_effective_date",
+   "lost": true
+  },
+  "eval_127": {
+   "v19_rank1_key": "sdl_payment_deadline",
+   "v19_rank1_score": 0.8775,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_payment_deadline",
+   "lost": false
+  },
+  "eval_128": {
+   "v19_rank1_key": "wcf_pay_contributions_channel",
+   "v19_rank1_score": 0.8608,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "wcf_paid_to_fund_not_tra",
+   "lost": true
+  },
+  "eval_130": {
+   "v19_rank1_key": "tra_paye_sdl_monthly_return",
+   "v19_rank1_score": 0.8844,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "tra_paye_sdl_monthly_return",
+   "lost": false
+  },
+  "eval_136": {
+   "v19_rank1_key": "gn487a_nature",
+   "v19_rank1_score": 0.8948,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "gn487a_total_prohibited_activities",
+   "lost": true
+  },
+  "eval_137": {
+   "v19_rank1_key": "business_licence_penalty_trading_without",
+   "v19_rank1_score": 0.8635,
+   "v20_rank_of_that_key": 3,
+   "v20_rank1_key": "gn487a_msaidizi_definition",
+   "lost": true
+  },
+  "eval_138": {
+   "v19_rank1_key": "penalty_imprisonment_non_citizen",
+   "v19_rank1_score": 0.8841,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "penalty_imprisonment_non_citizen",
+   "lost": false
+  },
+  "eval_139": {
+   "v19_rank1_key": "penalty_fine_tanzanian_citizen",
+   "v19_rank1_score": 0.8784,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "gn487a_msaidizi_definition",
+   "lost": true
+  },
+  "eval_141": {
+   "v19_rank1_key": "gn487a_effective_date",
+   "v19_rank1_score": 0.8599,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_effective_date",
+   "lost": false
+  },
+  "eval_142": {
+   "v19_rank1_key": "gn487a_effective_date",
+   "v19_rank1_score": 0.8581,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_effective_date",
+   "lost": false
+  },
+  "eval_143": {
+   "v19_rank1_key": "gn487a_effective_date",
+   "v19_rank1_score": 0.8493,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_effective_date",
+   "lost": false
+  },
+  "eval_147": {
+   "v19_rank1_key": "gn487a_prohibited_activity_1",
+   "v19_rank1_score": 0.8692,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_prohibited_activity_1",
+   "lost": false
+  },
+  "eval_149": {
+   "v19_rank1_key": "gn487a_prohibited_activity_3",
+   "v19_rank1_score": 0.857,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_prohibited_activity_3",
+   "lost": false
+  },
+  "eval_152": {
+   "v19_rank1_key": "gn487a_shareholder_vs_operator_distinction",
+   "v19_rank1_score": 0.8555,
+   "v20_rank_of_that_key": 5,
+   "v20_rank1_key": "gn487a_prohibited_activity_5",
+   "lost": true
+  },
+  "eval_153": {
+   "v19_rank1_key": "gn487a_marriage_no_exemption",
+   "v19_rank1_score": 0.8879,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_marriage_no_exemption",
+   "lost": false
+  },
+  "eval_158": {
+   "v19_rank1_key": "gn487a_msaidizi_definition",
+   "v19_rank1_score": 0.8947,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_msaidizi_definition",
+   "lost": false
+  },
+  "eval_159": {
+   "v19_rank1_key": "gn487a_effective_date",
+   "v19_rank1_score": 0.8517,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_effective_date",
+   "lost": false
+  },
+  "eval_165": {
+   "v19_rank1_key": "business_licence_penalty_trading_without",
+   "v19_rank1_score": 0.872,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "business_licence_penalty_trading_without",
+   "lost": false
+  },
+  "eval_168": {
+   "v19_rank1_key": "gn487a_visa_revocation",
+   "v19_rank1_score": 0.8984,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_visa_revocation",
+   "lost": false
+  },
+  "eval_172": {
+   "v19_rank1_key": "gn487a_vs_gn605a_disambiguation",
+   "v19_rank1_score": 0.8461,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "gn487a_full_legal_name",
+   "lost": true
+  },
+  "eval_173": {
+   "v19_rank1_key": "gn487a_shareholder_vs_operator_distinction",
+   "v19_rank1_score": 0.8809,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_shareholder_vs_operator_distinction",
+   "lost": false
+  },
+  "eval_175": {
+   "v19_rank1_key": "business_name_who_can_register",
+   "v19_rank1_score": 0.8615,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "business_name_who_can_register",
+   "lost": false
+  },
+  "eval_177": {
+   "v19_rank1_key": "OSHA_annual_inspection",
+   "v19_rank1_score": 0.8858,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "OSHA_annual_inspection",
+   "lost": false
+  },
+  "eval_179": {
+   "v19_rank1_key": "small_headcount_still_register",
+   "v19_rank1_score": 0.909,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "small_headcount_still_register",
+   "lost": false
+  },
+  "eval_181": {
+   "v19_rank1_key": "small_headcount_still_register",
+   "v19_rank1_score": 0.8769,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "small_headcount_still_register",
+   "lost": false
+  },
+  "eval_182": {
+   "v19_rank1_key": "OSHA_annual_inspection",
+   "v19_rank1_score": 0.8883,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "OSHA_annual_inspection",
+   "lost": false
+  },
+  "eval_186": {
+   "v19_rank1_key": "small_headcount_still_register",
+   "v19_rank1_score": 0.8757,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "small_headcount_still_register",
+   "lost": false
+  },
+  "eval_188": {
+   "v19_rank1_key": "OSHA_penalties",
+   "v19_rank1_score": 0.8768,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "OSHA_penalties",
+   "lost": false
+  },
+  "eval_190": {
+   "v19_rank1_key": "small_headcount_still_register",
+   "v19_rank1_score": 0.8544,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "small_headcount_still_register",
+   "lost": false
+  },
+  "eval_191": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.9132,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_192": {
+   "v19_rank1_key": "company_registration_ladder",
+   "v19_rank1_score": 0.7995,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "company_registration_ladder",
+   "lost": false
+  },
+  "eval_193": {
+   "v19_rank1_key": "deduction_wholly_and_exclusively",
+   "v19_rank1_score": 0.8558,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "deduction_wholly_and_exclusively",
+   "lost": false
+  },
+  "eval_194": {
+   "v19_rank1_key": "trademark_renewal_period",
+   "v19_rank1_score": 0.834,
+   "v20_rank_of_that_key": null,
+   "v20_rank1_key": "act_section_12",
+   "lost": true
+  },
+  "eval_195": {
+   "v19_rank1_key": "zanzibar_individual_income_tax_same_bands",
+   "v19_rank1_score": 0.8945,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "zanzibar_individual_income_tax_same_bands",
+   "lost": false
+  },
+  "eval_196": {
+   "v19_rank1_key": "tin_apply_duty_scope",
+   "v19_rank1_score": 0.8421,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "tin_apply_duty_scope",
+   "lost": false
+  },
+  "eval_197": {
+   "v19_rank1_key": "stamp_duty_property_transfer",
+   "v19_rank1_score": 0.8619,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "stamp_duty_property_transfer",
+   "lost": false
+  },
+  "eval_198": {
+   "v19_rank1_key": "corporate_tax_rate",
+   "v19_rank1_score": 0.8262,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "corporate_tax_rate",
+   "lost": false
+  },
+  "eval_199": {
+   "v19_rank1_key": "council_hotel_levy_rate_current",
+   "v19_rank1_score": 0.8481,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "council_hotel_levy_rate_current",
+   "lost": false
+  },
+  "eval_200": {
+   "v19_rank1_key": "deduction_not_allowed_list",
+   "v19_rank1_score": 0.8483,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "deduction_not_allowed_list",
+   "lost": false
+  },
+  "eval_201": {
+   "v19_rank1_key": "sdl_payer",
+   "v19_rank1_score": 0.891,
+   "v20_rank_of_that_key": 4,
+   "v20_rank1_key": "SDL_source_law",
+   "lost": true
+  },
+  "eval_202": {
+   "v19_rank1_key": "vat_reduced_rates",
+   "v19_rank1_score": 0.8803,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_reduced_rates",
+   "lost": false
+  },
+  "eval_204": {
+   "v19_rank1_key": "gn487a_marriage_no_exemption",
+   "v19_rank1_score": 0.8915,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_marriage_no_exemption",
+   "lost": false
+  },
+  "eval_206": {
+   "v19_rank1_key": "small_headcount_still_register",
+   "v19_rank1_score": 0.8698,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "small_headcount_still_register",
+   "lost": false
+  },
+  "eval_209": {
+   "v19_rank1_key": "corporate_tax_rate",
+   "v19_rank1_score": 0.8768,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "corporate_tax_rate",
+   "lost": false
+  },
+  "eval_210": {
+   "v19_rank1_key": "GN605A_effective_date",
+   "v19_rank1_score": 0.8719,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "GN605A_effective_date",
+   "lost": false
+  },
+  "eval_212": {
+   "v19_rank1_key": "tmda_replaces_tfda",
+   "v19_rank1_score": 0.8558,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "tmda_replaces_tfda",
+   "lost": false
+  },
+  "eval_213": {
+   "v19_rank1_key": "gn487a_license_lending_is_facilitation",
+   "v19_rank1_score": 0.8964,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_license_lending_is_facilitation",
+   "lost": false
+  },
+  "eval_214": {
+   "v19_rank1_key": "OSHA_annual_inspection",
+   "v19_rank1_score": 0.9,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "OSHA_annual_inspection",
+   "lost": false
+  },
+  "eval_215": {
+   "v19_rank1_key": "efd_receipt_per_transaction_no_minimum",
+   "v19_rank1_score": 0.8842,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "efd_receipt_per_transaction_no_minimum",
+   "lost": false
+  },
+  "eval_218": {
+   "v19_rank1_key": "dividend_withholding_rate",
+   "v19_rank1_score": 0.8699,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "paye_nonresident_flat_rate",
+   "lost": true
+  },
+  "eval_222": {
+   "v19_rank1_key": "sdl_full_name",
+   "v19_rank1_score": 0.8697,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_full_name",
+   "lost": false
+  },
+  "eval_225": {
+   "v19_rank1_key": "objection_extension_statutory_right",
+   "v19_rank1_score": 0.9053,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "objection_extension_statutory_right",
+   "lost": false
+  },
+  "eval_230": {
+   "v19_rank1_key": "paye_personal_relief",
+   "v19_rank1_score": 0.9136,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_personal_relief",
+   "lost": false
+  },
+  "eval_231": {
+   "v19_rank1_key": "gn487a_license_lending_is_facilitation",
+   "v19_rank1_score": 0.8901,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_license_lending_is_facilitation",
+   "lost": false
+  },
+  "eval_232": {
+   "v19_rank1_key": "wcf_new_employer_registration",
+   "v19_rank1_score": 0.8978,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "wcf_new_employer_registration",
+   "lost": false
+  },
+  "eval_233": {
+   "v19_rank1_key": "sdl_domestic_workers_scope",
+   "v19_rank1_score": 0.8653,
+   "v20_rank_of_that_key": 4,
+   "v20_rank1_key": "SDL_source_law",
+   "lost": true
+  },
+  "eval_234": {
+   "v19_rank1_key": "fund_payment_deadline_after_retirement_notification",
+   "v19_rank1_score": 0.879,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "fund_payment_deadline_after_retirement_notification",
+   "lost": false
+  },
+  "eval_237": {
+   "v19_rank1_key": "wht_deadline",
+   "v19_rank1_score": 0.916,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "vat_withholding_remittance_deadline",
+   "lost": true
+  },
+  "eval_238": {
+   "v19_rank1_key": "provisional_tax_instalments",
+   "v19_rank1_score": 0.8959,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "provisional_tax_instalments",
+   "lost": false
+  },
+  "eval_239": {
+   "v19_rank1_key": "wcf_disease_reporting_deadline",
+   "v19_rank1_score": 0.9113,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "wcf_disease_reporting_deadline",
+   "lost": false
+  },
+  "eval_241": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.9026,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_242": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.9026,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_243": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.9111,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_244": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.8868,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_245": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8991,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_246": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.9022,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_247": {
+   "v19_rank1_key": "sdl_threshold",
+   "v19_rank1_score": 0.8814,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_threshold",
+   "lost": false
+  },
+  "eval_248": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.8929,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_249": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8846,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_250": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.9086,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_251": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.848,
+   "v20_rank_of_that_key": 7,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": true
+  },
+  "eval_252": {
+   "v19_rank1_key": "nssf_employer_registration_deadline",
+   "v19_rank1_score": 0.8172,
+   "v20_rank_of_that_key": 21,
+   "v20_rank1_key": "nssf_deducted_but_not_remitted_benefits",
+   "lost": true
+  },
+  "eval_253": {
+   "v19_rank1_key": "vat_registration_threshold_six_months",
+   "v19_rank1_score": 0.8257,
+   "v20_rank_of_that_key": 17,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": true
+  },
+  "eval_254": {
+   "v19_rank1_key": "vat_registration_threshold_annual",
+   "v19_rank1_score": 0.8334,
+   "v20_rank_of_that_key": 36,
+   "v20_rank1_key": "wcf_paid_to_fund_not_tra",
+   "lost": true
+  },
+  "eval_255": {
+   "v19_rank1_key": "paye_penalty_rate",
+   "v19_rank1_score": 0.8624,
+   "v20_rank_of_that_key": 4,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": true
+  },
+  "eval_256": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.841,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_258": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8438,
+   "v20_rank_of_that_key": 4,
+   "v20_rank1_key": "paye_penalty_rate",
+   "lost": true
+  },
+  "eval_259": {
+   "v19_rank1_key": "council_service_levy_non_corporate_schedule_conflict_current",
+   "v19_rank1_score": 0.8398,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "vat_deferment_minimum_value",
+   "lost": true
+  },
+  "eval_261": {
+   "v19_rank1_key": "electrical_test_fee_reduction",
+   "v19_rank1_score": 0.8442,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "electrical_test_fee_reduction",
+   "lost": false
+  },
+  "eval_262": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8779,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_263": {
+   "v19_rank1_key": "minimum_monthly_contributions_for_retirement_pension",
+   "v19_rank1_score": 0.8368,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "minimum_monthly_contributions_for_retirement_pension",
+   "lost": false
+  },
+  "eval_264": {
+   "v19_rank1_key": "tra_paye_sdl_monthly_return",
+   "v19_rank1_score": 0.8533,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "tra_paye_sdl_monthly_return",
+   "lost": false
+  },
+  "eval_265": {
+   "v19_rank1_key": "osha_registration_threshold_b004",
+   "v19_rank1_score": 0.8074,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "osha_registration_threshold_b004",
+   "lost": false
+  },
+  "eval_266": {
+   "v19_rank1_key": "small_headcount_still_register",
+   "v19_rank1_score": 0.8335,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "small_headcount_still_register",
+   "lost": false
+  },
+  "eval_268": {
+   "v19_rank1_key": "vat_registration_threshold",
+   "v19_rank1_score": 0.8405,
+   "v20_rank_of_that_key": 6,
+   "v20_rank1_key": "vat_required_from_first_day_of_month",
+   "lost": true
+  },
+  "eval_269": {
+   "v19_rank1_key": "sdl_payment_deadline",
+   "v19_rank1_score": 0.823,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "sdl_no_return_if_not_required",
+   "lost": true
+  },
+  "eval_274": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.8486,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "nssf_employer_rate",
+   "lost": true
+  },
+  "eval_279": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.9158,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_280": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.9078,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_282": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.8716,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_283": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8905,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_284": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8795,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_285": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.9076,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_286": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.8592,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_287": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8859,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_288": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.8902,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_289": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.9159,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_290": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8871,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_293": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8363,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_296": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.8753,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_303": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8669,
+   "v20_rank_of_that_key": 7,
+   "v20_rank1_key": "presumptive_tax_bands",
+   "lost": true
+  },
+  "eval_304": {
+   "v19_rank1_key": "company_name_maintenance_fee",
+   "v19_rank1_score": 0.895,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "company_name_maintenance_fee",
+   "lost": false
+  },
+  "eval_305": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8855,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_306": {
+   "v19_rank1_key": "company_registration_ladder",
+   "v19_rank1_score": 0.8419,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "company_registration_ladder",
+   "lost": false
+  },
+  "eval_307": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8312,
+   "v20_rank_of_that_key": 17,
+   "v20_rank1_key": "council_service_levy_non_corporate_schedule_conflict_current",
+   "lost": true
+  },
+  "eval_308": {
+   "v19_rank1_key": "NSSF_split_triggers",
+   "v19_rank1_score": 0.854,
+   "v20_rank_of_that_key": 7,
+   "v20_rank1_key": "nssf_deducted_but_not_remitted_benefits",
+   "lost": true
+  },
+  "eval_309": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.8754,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_310": {
+   "v19_rank1_key": "small_headcount_still_register",
+   "v19_rank1_score": 0.8661,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "small_headcount_still_register",
+   "lost": false
+  },
+  "eval_311": {
+   "v19_rank1_key": "wcf_threshold_no_minimum",
+   "v19_rank1_score": 0.8437,
+   "v20_rank_of_that_key": 4,
+   "v20_rank1_key": "wcf_rate_0_5_percent_confirmed",
+   "lost": true
+  },
+  "eval_312": {
+   "v19_rank1_key": "stamp_duty_property_transfer",
+   "v19_rank1_score": 0.8825,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "stamp_duty_property_transfer",
+   "lost": false
+  },
+  "eval_313": {
+   "v19_rank1_key": "depreciation_classes_rates",
+   "v19_rank1_score": 0.8302,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "depreciation_classes_rates",
+   "lost": false
+  },
+  "eval_314": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.9078,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_315": {
+   "v19_rank1_key": "vat_withholding_formula_correct",
+   "v19_rank1_score": 0.888,
+   "v20_rank_of_that_key": 3,
+   "v20_rank1_key": "vat_withholding_services",
+   "lost": true
+  },
+  "eval_316": {
+   "v19_rank1_key": "vat_registration_threshold_annual",
+   "v19_rank1_score": 0.8701,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "zanzibar_individual_income_tax_same_bands",
+   "lost": true
+  },
+  "eval_317": {
+   "v19_rank1_key": "gn487a_salon_exception",
+   "v19_rank1_score": 0.8686,
+   "v20_rank_of_that_key": 6,
+   "v20_rank1_key": "gn487a_msaidizi_definition",
+   "lost": true
+  },
+  "eval_318": {
+   "v19_rank1_key": "vat_registration_threshold_annual",
+   "v19_rank1_score": 0.8549,
+   "v20_rank_of_that_key": 7,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": true
+  },
+  "eval_319": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.8679,
+   "v20_rank_of_that_key": 3,
+   "v20_rank1_key": "sdl_threshold",
+   "lost": true
+  },
+  "eval_320": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8629,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_321": {
+   "v19_rank1_key": "small_headcount_still_register",
+   "v19_rank1_score": 0.8468,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "small_headcount_still_register",
+   "lost": false
+  },
+  "eval_322": {
+   "v19_rank1_key": "efd_receipt_per_transaction_no_minimum",
+   "v19_rank1_score": 0.8425,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "efd_receipt_per_transaction_no_minimum",
+   "lost": false
+  },
+  "eval_323": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8856,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_324": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8928,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_325": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.8526,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_327": {
+   "v19_rank1_key": "wcf_threshold_no_minimum",
+   "v19_rank1_score": 0.8584,
+   "v20_rank_of_that_key": 5,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": true
+  },
+  "eval_329": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8762,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_331": {
+   "v19_rank1_key": "efd_receipt_per_transaction_no_minimum",
+   "v19_rank1_score": 0.8567,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "efd_receipt_per_transaction_no_minimum",
+   "lost": false
+  },
+  "eval_333": {
+   "v19_rank1_key": "vat_registration_threshold_annual",
+   "v19_rank1_score": 0.9142,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "vat_required_from_first_day_of_month",
+   "lost": true
+  },
+  "eval_335": {
+   "v19_rank1_key": "wcf_rate_0_5_percent_confirmed",
+   "v19_rank1_score": 0.8592,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "wcf_rate_0_5_percent_confirmed",
+   "lost": false
+  },
+  "eval_337": {
+   "v19_rank1_key": "nssf_pension_formula_since_2022",
+   "v19_rank1_score": 0.8621,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "NSSF_split_triggers",
+   "lost": true
+  },
+  "eval_339": {
+   "v19_rank1_key": "gn487a_effective_date",
+   "v19_rank1_score": 0.8519,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_effective_date",
+   "lost": false
+  },
+  "eval_340": {
+   "v19_rank1_key": "annual_return_filing_fee",
+   "v19_rank1_score": 0.8905,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "annual_return_filing_fee",
+   "lost": false
+  },
+  "eval_341": {
+   "v19_rank1_key": "sdl_threshold",
+   "v19_rank1_score": 0.8686,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_threshold",
+   "lost": false
+  },
+  "eval_342": {
+   "v19_rank1_key": "paye_all_bands_sequence",
+   "v19_rank1_score": 0.8268,
+   "v20_rank_of_that_key": 13,
+   "v20_rank1_key": "paye_band_2_rate",
+   "lost": true
+  },
+  "eval_344": {
+   "v19_rank1_key": "paye_nonresident_flat_rate",
+   "v19_rank1_score": 0.8345,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_nonresident_flat_rate",
+   "lost": false
+  },
+  "eval_345": {
+   "v19_rank1_key": "vat_return_submission_deadline",
+   "v19_rank1_score": 0.8367,
+   "v20_rank_of_that_key": 4,
+   "v20_rank1_key": "sdl_payment_deadline",
+   "lost": true
+  },
+  "eval_346": {
+   "v19_rank1_key": "gn487a_penalty_citizen_facilitator",
+   "v19_rank1_score": 0.8879,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_penalty_citizen_facilitator",
+   "lost": false
+  },
+  "eval_349": {
+   "v19_rank1_key": "vat_registration_threshold_annual",
+   "v19_rank1_score": 0.8788,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "vat_registration_threshold_six_months",
+   "lost": true
+  },
+  "eval_350": {
+   "v19_rank1_key": "GN605A_effective_date",
+   "v19_rank1_score": 0.8969,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "GN605A_effective_date",
+   "lost": false
+  },
+  "eval_351": {
+   "v19_rank1_key": "vat_registration_threshold_annual",
+   "v19_rank1_score": 0.8782,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_registration_threshold_annual",
+   "lost": false
+  },
+  "eval_352": {
+   "v19_rank1_key": "vat_registration_threshold",
+   "v19_rank1_score": 0.8771,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "vat_required_from_first_day_of_month",
+   "lost": true
+  },
+  "eval_353": {
+   "v19_rank1_key": "vat_registration_threshold_annual",
+   "v19_rank1_score": 0.9001,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "vat_required_from_first_day_of_month",
+   "lost": true
+  },
+  "eval_354": {
+   "v19_rank1_key": "efd_threshold_tzs_11m",
+   "v19_rank1_score": 0.8701,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "efd_threshold_tzs_11m",
+   "lost": false
+  },
+  "eval_356": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8961,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_357": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.895,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_358": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8841,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_359": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.9119,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_360": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.898,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_361": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8988,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_362": {
+   "v19_rank1_key": "sdl_threshold",
+   "v19_rank1_score": 0.9063,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_threshold",
+   "lost": false
+  },
+  "eval_363": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8947,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_366": {
+   "v19_rank1_key": "vat_registration_threshold_annual",
+   "v19_rank1_score": 0.8592,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "vat_required_from_first_day_of_month",
+   "lost": true
+  },
+  "eval_367": {
+   "v19_rank1_key": "domestic_worker_minimum_wage",
+   "v19_rank1_score": 0.8766,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": true
+  },
+  "eval_368": {
+   "v19_rank1_key": "sdl_threshold",
+   "v19_rank1_score": 0.8459,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_threshold",
+   "lost": false
+  },
+  "eval_369": {
+   "v19_rank1_key": "gn487a_effective_date",
+   "v19_rank1_score": 0.8848,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_effective_date",
+   "lost": false
+  },
+  "eval_370": {
+   "v19_rank1_key": "vat_registration_threshold_annual",
+   "v19_rank1_score": 0.8881,
+   "v20_rank_of_that_key": 4,
+   "v20_rank1_key": "vat_threshold_200m_july2024_increase",
+   "lost": true
+  },
+  "eval_371": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8988,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_372": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8583,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_373": {
+   "v19_rank1_key": "paye_bands_monthly_2025_26",
+   "v19_rank1_score": 0.8758,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": true
+  },
+  "eval_374": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8954,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_377": {
+   "v19_rank1_key": "domestic_worker_minimum_wage",
+   "v19_rank1_score": 0.8786,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "domestic_worker_minimum_wage",
+   "lost": false
+  },
+  "eval_378": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8876,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_379": {
+   "v19_rank1_key": "sdl_threshold",
+   "v19_rank1_score": 0.8961,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_threshold",
+   "lost": false
+  },
+  "eval_380": {
+   "v19_rank1_key": "gn487a_penalty_noncitizen",
+   "v19_rank1_score": 0.8831,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "gn487a_penalty_noncitizen",
+   "lost": false
+  },
+  "eval_381": {
+   "v19_rank1_key": "vat_registration_threshold_annual",
+   "v19_rank1_score": 0.9198,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "vat_registration_threshold_annual",
+   "lost": false
+  },
+  "eval_384": {
+   "v19_rank1_key": "gn487a_penalty_noncitizen",
+   "v19_rank1_score": 0.8883,
+   "v20_rank_of_that_key": 3,
+   "v20_rank1_key": "penalty_fine_tanzanian_citizen",
+   "lost": true
+  },
+  "eval_385": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8827,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_386": {
+   "v19_rank1_key": "nssf_calculation_example",
+   "v19_rank1_score": 0.8797,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": false
+  },
+  "eval_387": {
+   "v19_rank1_key": "company_name_maintenance_fee",
+   "v19_rank1_score": 0.8932,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "company_name_maintenance_fee",
+   "lost": false
+  },
+  "eval_391": {
+   "v19_rank1_key": "small_headcount_still_register",
+   "v19_rank1_score": 0.8425,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "small_headcount_still_register",
+   "lost": false
+  },
+  "eval_392": {
+   "v19_rank1_key": "wcf_death_benefit_other_dependants",
+   "v19_rank1_score": 0.8526,
+   "v20_rank_of_that_key": 2,
+   "v20_rank1_key": "paye_nonresident_flat_rate",
+   "lost": true
+  },
+  "eval_393": {
+   "v19_rank1_key": "sdl_threshold",
+   "v19_rank1_score": 0.8239,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_threshold",
+   "lost": false
+  },
+  "eval_394": {
+   "v19_rank1_key": "nssf_employer_rate",
+   "v19_rank1_score": 0.8802,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "nssf_employer_rate",
+   "lost": false
+  },
+  "eval_395": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.9221,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_396": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.9107,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  },
+  "eval_397": {
+   "v19_rank1_key": "vat_withholding_formula_correct",
+   "v19_rank1_score": 0.8982,
+   "v20_rank_of_that_key": 13,
+   "v20_rank1_key": "vat_late_registration_penalty",
+   "lost": true
+  },
+  "eval_398": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8779,
+   "v20_rank_of_that_key": 3,
+   "v20_rank1_key": "nssf_calculation_example",
+   "lost": true
+  },
+  "eval_399": {
+   "v19_rank1_key": "paye_bands_with_examples",
+   "v19_rank1_score": 0.8873,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "paye_bands_with_examples",
+   "lost": false
+  },
+  "eval_400": {
+   "v19_rank1_key": "sdl_calculation_example",
+   "v19_rank1_score": 0.8988,
+   "v20_rank_of_that_key": 1,
+   "v20_rank1_key": "sdl_calculation_example",
+   "lost": false
+  }
+ }
+}

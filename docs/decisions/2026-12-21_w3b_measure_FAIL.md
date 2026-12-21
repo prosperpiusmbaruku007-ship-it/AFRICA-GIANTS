@@ -1,0 +1,63 @@
+# W3b retrieval measurement: VERDICT FAIL (2026-12-21)
+
+**Run:** founder, Kaggle CPU, on `fc73d65`; JSON `w3b/retrieval_measure_2026_12_21.json` in the private diagnostics repo (HF commit `57b872655a`), committed here as `eval/results/w3b_retrieval_measure_2026_12_21.json` (ids, keys, ranks, scores; no row text). Harness: `eval/controls/w3b_retrieval_measure_2026_12_21.py`.
+**R24 baseline reproduced:** 96/96 best-score, 52/52 exact, 96/96 n_facts. **The result is readable.**
+
+| bar | result |
+|---|---|
+| (a) targets selected, v20 at least v19 | **PASS**: v19 3 -> v20 4 (`eval_035` fell from rank 1 to rank 3 and is still selected) |
+| (b) 0 controls lose their rank-1 fact | **FAIL**: **77 of 243** lost, 166 unchanged |
+| (c) R15 guards already pass | **PASS** |
+| **VERDICT** | **FAIL (bar b)** |
+
+**The verdict stands. No bar, threshold or control set changes.** The landed 381-row index is **NOT cleared for v20 training or W6** until a FIXED index passes the same three bars. Nothing is deployed (no `modal deploy`, no secret edit, `SAFETY_IMMEDIATE` stays OFF). Recorded in `docs/regen_pending.md`.
+
+## Diagnosis (offline, from the JSON; `eval/controls/w3b_diagnosis_2026_12_21.py` -> `eval/results/w3b_diagnosis_2026_12_21.json`)
+Rules stated in the script BEFORE they were applied: status = NEW / REWRITTEN / REMOVED / UNCHANGED from `scripts/v20_index_rows.json`; topic family = the `docs/chike_coverage_grid.md` topic of the key, else `prefix:` + first key token (26 key-slots had no grid topic, so (c) is coarse there); question-led = first sentence ends in `?`; language = fixed Swahili/English marker lists over `question_sw`.
+
+| | 77 LOST | 166 unchanged (sanity) |
+|---|---|---|
+| **a) v20 rank of the v19 rank-1 key <= 4** (NECESSARY for "selected"; the exact test is the Kaggle cell `kaggle/RUN_W3B_SELECTED_SET_2026_12_21.md`, NOT RUN) | 54 may be selected, **23 are certainly DROPPED** (rank > 4 or no successor) | 166 of 166 (rank 1) |
+| **b) status of the v19 rank-1 key** | REWRITTEN 44, UNCHANGED 27, REMOVED 6 | REWRITTEN 89, UNCHANGED 77 |
+| **c) v20 rank-1 key vs the lost key** | same family 39, **different family 38** | same 166 (it is the same key) |
+| **d) v20 rank-1 text opens with a question** | 62 of 77; **lead added in v20: 55** | 66 of 166; added 33 |
+| v20 rank-1 key status | NEW 16, REWRITTEN 49, UNCHANGED 12 | REWRITTEN 89, UNCHANGED 77 |
+| **e) query language** | Swahili 69, mixed 8 | Swahili 142, mixed 22, English 1, none 1 |
+
+**Loss rate by the status of the v19 key (all 243):** REWRITTEN 44 of 133 (33%), UNCHANGED 27 of 104 (26%), REMOVED **6 of 6**. Rewriting a row did not by itself make it lose (89 rewritten rows still hold rank 1); and 27 UNCHANGED keys lost, so the damage is mostly rows CROWDING a key, not the key's own text changing.
+
+**Magnet table (v20 rank-1 keys that took >= 2 lost controls):**
+
+| v20 rank-1 key | took | status | opens with a question | lead added in v20 | same family |
+|---|---|---|---|---|---|
+| `vat_required_from_first_day_of_month` | 5 | NEW | yes | yes | 0 of 5 |
+| `efd_not_every_business` | 4 | UNCHANGED | yes | no | 4 of 4 |
+| `SDL_source_law` | 4 | REWRITTEN | yes | yes | 4 of 4 |
+| `sdl_calculation_example` | 4 | REWRITTEN | no | no | 0 of 4 |
+| `vat_withholding_agent_who` | 3 | NEW | yes | yes | 0 of 3 |
+| `NSSF_split_triggers` | 3 | REWRITTEN | yes | yes | 2 of 3 |
+| `nssf_deducted_but_not_remitted_benefits` | 3 | NEW | yes | yes | 1 of 3 |
+| `sdl_no_return_if_not_required` | 3 | NEW | yes | yes | 0 of 3 |
+| `gn487a_msaidizi_definition` | 3 | REWRITTEN | yes | yes | 2 of 3 |
+| `paye_bands_with_examples` | 3 | REWRITTEN | no | no | 2 of 3 |
+| `vat_deferment_limit_date` | 2 | REWRITTEN | yes | yes | 2 of 2 |
+| `vat_deferment_minimum_value` | 2 | REWRITTEN | yes | yes | 1 of 2 |
+| `vat_withholding_remittance_deadline` | 2 | REWRITTEN | yes | yes | 0 of 2 |
+| `minimum_monthly_contributions_for_retirement_pension` | 2 | REWRITTEN | yes | yes | 1 of 2 |
+| `nssf_calculation_example` | 2 | REWRITTEN | no | no | 1 of 2 |
+| `GN605A_effective_date` | 2 | REWRITTEN | yes | yes | 2 of 2 |
+| `wcf_paid_to_fund_not_tra` | 2 | REWRITTEN | yes | yes | 0 of 2 |
+| `paye_nonresident_flat_rate` | 2 | REWRITTEN | yes | yes | 0 of 2 |
+
+**Reading (a statement of the numbers, not a fix):** question-led leads are the common feature (55 of the 77 winning rows had the lead added in v20), 38 of the 77 lost controls are taken by a row of a DIFFERENT topic family, and three of the biggest magnets are NEW rows (`vat_required_from_first_day_of_month`, `vat_withholding_agent_who`, `sdl_no_return_if_not_required`) that did not exist under v19. Cross-topic pulls are the clearest case: `vat_required_from_first_day_of_month` took five queries none of which is in its family.
+
+**NOT YET ANSWERED: item (a), exact (DEMOTED-BUT-SELECTED vs DROPPED).** The JSON has no selected set for controls and the e5 query embedding is not computable here (no e5 locally). Cell: `kaggle/RUN_W3B_SELECTED_SET_2026_12_21.md` (script `eval/controls/w3b_selected_set_2026_12_21.py`; stops with exit 3 unless it reproduces the founder's run on every control), NOT RUN. Bar (b) is strict by design (rank 1, not selected); a DEMOTED-BUT-SELECTED control still reaches the writer, but the verdict stays FAIL either way.
+
+## CANDIDATE FIX, SCOPED ONLY (not implemented; founder decision)
+**Keep every served text as landed, and add each REWRITTEN row's v19 text as a RETRIEVAL-ONLY alias** (embedded, never served), so retrieval approximates v19 while answers stay Swahili.
+- **Mechanism exists:** `precompute_rag_embeddings.embed_passages` appends alias text to the EMBEDDED copy only (`_V19_ALIASES`, batch 8/9/10 files; `_V19_REVERTED` drops aliases that hurt a row's leave-one-out rank). A new alias batch file for the 115 rewritten keys (v19 text = mostly the English `key: value` rows) would load the same way.
+- **Touches:** embeddings only (`rag_embeddings.npy`, so a new Kaggle regen under R15 and R48), the alias file, and the dry run. **Does NOT touch:** served text (`rag_facts_text.json` byte-identical), payload gates (they read served text), critical-query ANCHORS (served text). **Does affect:** every rank-based guard (critical queries rank <= 3, the three VAT/EFD displacement guards, contrast, eval_380, the rank gate, self-retrieval) because embeddings move; all must be re-run, and the row-57 length lesson applies (an alias lengthens the embedded passage and can dilute).
+- **Limits, stated now:** it can only restore a key's OWN v19 signal. It does nothing for the **16 losses taken by NEW rows** (they have no v19 text), the **6 REMOVED-key controls** (their successors), or the **12 taken by UNCHANGED rows**, unless the lost key's own v19 signal returns. It is not expected to reach zero by itself, and its result must be measured, not assumed.
+- **Bars it must pass, fixed NOW before any measurement, the SAME three, unchanged:** (a) targets selected >= v19 (v19 = 3); (b) 0 of the 243 controls lose their rank-1 fact; (c) R15 guards PASS (the landing verification VERIFIED plus the Kaggle regen's own guards on the candidate). Same populations, same script, same strict rank-1 rule.
+
+Not changed by this note: any served row, `locked_facts.json`, a bar, a threshold, the control set. R35: the founder owns the choice between this candidate and other fixes; the held package stays held.
