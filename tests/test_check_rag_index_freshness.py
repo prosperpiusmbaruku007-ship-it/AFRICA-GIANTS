@@ -465,16 +465,16 @@ def test_against_live_repo_state_is_fresh_after_the_part_xii_regen():
     assert report["content_build_error"] is None, report
     import precompute_rag_embeddings as _pre
     _bt, _bk, _ = _pre.build_fact_texts()
-    assert len(_bt) == 382, len(_bt)
+    assert len(_bt) == 381, len(_bt)
     for _d in ("kaggle/rag_facts_text.json", "chike-inference/rag_facts_text.json"):
-        assert report["diverging"][_d]["reason"] == "row count differs" and report["diverging"][_d]["built_rows"] == 382 and report["diverging"][_d]["served_rows"] == 373, (_d, report["diverging"][_d])
+        assert report["diverging"][_d]["reason"] == "row count differs" and report["diverging"][_d]["built_rows"] == 381 and report["diverging"][_d]["served_rows"] == 373, (_d, report["diverging"][_d])
     for _d in ("kaggle", "chike-inference"):
         with open(os.path.join(REPO, _d, "rag_facts_text.json"), encoding="utf-8") as _fh:
             _served = json.load(_fh)
         assert len(_served) == 373, (_d, len(_served))
         assert sum("Mfano wa hesabu ya SDL" in t for t in _served) == 1 and "TZS 1,440,000 (SI TZS 120,000" in _served[165], (_d, "the SERVED rows are still the v19 text (the v20 wording is pending)")
-    assert report["embedding_rows_match"] is False, report            # 382 built, 373 embedded (R48)
-    assert report["built_rows"] == 382, report["built_rows"]
+    assert report["embedding_rows_match"] is False, report            # 381 built, 373 embedded (R48)
+    assert report["built_rows"] == 381, report["built_rows"]
     assert report["_stale_inputs_is_provenance_only"], "the provenance label is gone"
     assert not report["missing_inputs"] and not report["missing_artifacts"], (
         f"a missing file is a setup bug, not a stale index: {report}")
@@ -497,7 +497,7 @@ def _real_texts():
     spec.loader.exec_module(mod)
     texts, err = mod.built_fact_texts(REPO)
     assert err is None, f"the builder itself failed, so these arms cannot run: {err}"
-    assert texts and len(texts) == 382, f"unexpected builder output: {texts and len(texts)}"   # 373 -> 382 (2026-12-21: the v20 package, R48: 21 new W3 rows appended, 12 rows removed, 110 rows rewritten in place; PENDING the CPU regen)   # 254 -> 373 (2026-12-16: the 119 founder-approved v19 rows of batches 1-6, appended; PENDING the CPU regen, R48)   # 225 -> 233 (2026-12-07: EIGHT scope-fact rows in the pending package, R48)   # 224 -> 225 (2026-12-06: zanzibar_individual_income_tax_same_bands, a NEW row in the pending package, R48)   # 220 -> 224 (2026-11-24b: medicines, PAYE base, SDL deemed month, WCF base; PENDING the Kaggle regen)
+    assert texts and len(texts) == 381, f"unexpected builder output: {texts and len(texts)}"   # 2026-12-21 (founder, after the Kaggle run of 428ba2a): 382 -> 381, vat_registration_threshold removed from the index (a near-duplicate of its two split rows)   # 373 -> 382 (2026-12-21: the v20 package, R48: 21 new W3 rows appended, 12 rows removed, 110 rows rewritten in place; PENDING the CPU regen)   # 254 -> 373 (2026-12-16: the 119 founder-approved v19 rows of batches 1-6, appended; PENDING the CPU regen, R48)   # 225 -> 233 (2026-12-07: EIGHT scope-fact rows in the pending package, R48)   # 224 -> 225 (2026-12-06: zanzibar_individual_income_tax_same_bands, a NEW row in the pending package, R48)   # 220 -> 224 (2026-11-24b: medicines, PAYE base, SDL deemed month, WCF base; PENDING the Kaggle regen)
     return texts
 
 
@@ -539,22 +539,22 @@ def test_content_limb_passes_on_the_real_built_texts():
     # FORTY-FIRST FLIP (2026-12-06c), back to FRESH -- the six-row regen shipped (Kaggle run of 211db20; fetched files verified IDENTICAL to build_fact_texts(); rows 62, 73, 75, 76, 80, 83 differ from the previously served index, nothing else). REAL == SERVED.
     # FORTY-SECOND FLIP (2026-12-06d), back to PENDING: row 74 is built with the Swahili-first GN 605A range text (lowest rate TZS 80,000) and served with the old "floor" wording; nothing else differs.
     # FORTY-FOURTH FLIP (2026-12-18), back to FRESH -- the 373-row v19 package shipped (Kaggle CPU run of ac9d123; fetched files verified IDENTICAL, rows and order, to build_fact_texts()). REAL == SERVED. (Forty-third flip, kept for provenance: PENDING, 373 built vs 224 served.)
-    # FORTY-FIFTH FLIP (2026-12-21), back to PENDING: see the live-repo test above. The v20 package: 382 built vs 373 served.
+    # FORTY-FIFTH FLIP (2026-12-21), back to PENDING: see the live-repo test above. The v20 package: 381 built vs 373 served.
     assert ok is False, f"the real builder's output now matches the served index: the v20 regen has landed. Flip back to `ok is True`, REAL == SERVED, and re-assert by key: {rep}"
     assert rep["content_matches"] is False
-    assert len(REAL_TEXTS) == 382 and len(SERVED_TEXTS) == 373
+    assert len(REAL_TEXTS) == 381 and len(SERVED_TEXTS) == 373
     import precompute_rag_embeddings as _pre
     _bt, _bk, _ = _pre.build_fact_texts()
     assert _bt == REAL_TEXTS
-    # the pin is CONTENT-based (removals shift every later row): 126 served texts are not in the build (12 removed + 114 rewritten), 135 built texts are not served (21 new + 114 rewritten)
-    assert len(set(SERVED_TEXTS) - set(REAL_TEXTS)) == 126 and len(set(REAL_TEXTS) - set(SERVED_TEXTS)) == 135
+    # the pin is CONTENT-based (removals shift every later row): 128 served texts are not in the build (13 removed + 115 rewritten), 136 built texts are not served (21 new + 115 rewritten)
+    assert len(set(SERVED_TEXTS) - set(REAL_TEXTS)) == 128 and len(set(REAL_TEXTS) - set(SERVED_TEXTS)) == 136
     _r = lambda k: REAL_TEXTS[_bk.index(k)]
     assert "asilimia 0.25 ya mauzo" in _r("council_service_levy_is_a_cap_not_a_rate") and "0.3" not in _r("council_service_levy_is_a_cap_not_a_rate")
     assert "siku 60 baada ya tarehe ya kustaafu" in _r("fund_payment_deadline_after_retirement_notification")
     assert "mshahara wa msingi na posho zisizobadilika" in _r("wcf_paid_to_fund_not_tra") and "mapato ghafi" in _r("wcf_paid_to_fund_not_tra") and "WCF ni asilimia 0.5 ya mapato ya mfanyakazi (mshahara wa msingi" in _r("wcf_paid_to_fund_not_tra")
     assert "TZS 1,440,000 (SI TZS 120,000" in _r("nssf_calculation_example") and "asilimia 10 ya mwajiri (TZS 60,000)" in _r("nssf_calculation_example")
-    assert "GN 448Y ya 2023" in _r("vat_registration_threshold") and "TRA bado haijatangaza kuanza kukitumia" in _r("vat_reduced_rates")
-    for _gone in ("brela_partnership_registration", "gn487a_transitional_provision", "_unresolved_items", "brave_search_blocked_tanzania", "BRELA_fees_hedge", "course_fee", "minimum_contribution_months_health_insurance", "paye_all_bands_sequence", "beneficial_owner_information_penalty_maximum", "trademark_renewal_period", "gn487a_salon_exception", "council_service_levy_non_corporate_conflict"):
+    assert "GN 448Y ya 2023" in _r("vat_registration_threshold_annual") and "GN 448Y ya 2023" in _r("vat_registration_threshold_six_months") and "TRA bado haijatangaza kuanza kukitumia" in _r("vat_reduced_rates")
+    for _gone in ("vat_registration_threshold", "brela_partnership_registration", "gn487a_transitional_provision", "_unresolved_items", "brave_search_blocked_tanzania", "BRELA_fees_hedge", "course_fee", "minimum_contribution_months_health_insurance", "paye_all_bands_sequence", "beneficial_owner_information_penalty_maximum", "trademark_renewal_period", "gn487a_salon_exception", "council_service_levy_non_corporate_conflict"):
         assert _gone not in _bk, _gone
     assert _bk[-21:] == [k for k in _bk if k in _pre._V20["new_rows"]], "the 21 new W3 rows are appended last"
     for _t in REAL_TEXTS[-21:]:

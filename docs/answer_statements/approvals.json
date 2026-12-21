@@ -3337,5 +3337,21 @@
    "text_sha256": "d28e16620f5c9280ce1c34beb45944163141c06cb17808fc0b08f4daa22c4781",
    "source": "v20 R15 lead revision (founder 2026-12-21, after the run of fbd1558: probe rank 4): the opening question is now in the asker's vocabulary, the body and citation word for word; text in docs/answer_statements/v20_founder_revisions_2026_12_21.json (new_row_texts). Supersedes the batch-14 text of this key."
   }
+ },
+ "24": {
+  "vat_registration_threshold_annual": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 1,
+   "text_sha256": "112a30b8065753c1e87bfa53ec1a1fe22ad90dbb9db96d8ce6e41c86eec1020b",
+   "source": "v20 structural fix (founder 2026-12-21, after the run of 428ba2a: vat_apply_within_30_days still rank 4): vat_registration_threshold is removed from the INDEX and its citation (GN 448Y ya 2023; Sheria ya VAT) is carried by the two split rows; text in docs/answer_statements/v20_founder_revisions_2026_12_21.json (split_rows)"
+  },
+  "vat_registration_threshold_six_months": {
+   "by": "founder",
+   "date": "2026-12-21",
+   "number": 2,
+   "text_sha256": "77b1dd16c3cddc1777961689f2f19ef5e3376a25a2a97dd9b0a6a396d6fdf95b",
+   "source": "v20 structural fix (founder 2026-12-21, after the run of 428ba2a: vat_apply_within_30_days still rank 4): vat_registration_threshold is removed from the INDEX and its citation (GN 448Y ya 2023; Sheria ya VAT) is carried by the two split rows; text in docs/answer_statements/v20_founder_revisions_2026_12_21.json (split_rows)"
+  }
  }
 }

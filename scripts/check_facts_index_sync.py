@@ -108,7 +108,7 @@ PINNED = {
     "nssf_penalty": ("present_elsewhere", "Adhabu ya kuchelewa kulipa michango "),
     "nssf_retirement_age": ("present_elsewhere", "Umri wa kustaafu wa NSSF ni miaka mi"),
     "vat_reduced_rates": ("present_elsewhere", "Viwango vya VAT Tanzania ni vipi? Ni"),
-    "vat_registration_threshold": ("present_elsewhere", "Kizingiti cha kusajili VAT ni kiasi "),
+    "vat_registration_threshold": ("absent", None),    # 2026-12-21 (v20, founder): removed from the INDEX (near-duplicate of its two split rows); the locked fact stays. Was present_elsewhere "Kizingiti cha kusajili VAT ni kiasi ".
     "vat_withholding_goods": ("present_elsewhere", "VAT ya zuio kwa bidhaa ni asilimia n"),
     "vat_withholding_services": ("present_elsewhere", "VAT ya zuio kwa huduma ni asilimia n"),
     "gn487a_effective_date": ("present_elsewhere", "GN 487A ilianza kutumika lini? Ilian"),

@@ -9,5 +9,9 @@
  },
  "new_row_texts": {
   "vat_apply_within_30_days": "Mauzo yangu ya mwaka yamefikia kizingiti cha VAT; nina muda gani kuomba usajili? Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT)."
+ },
+ "split_rows": {
+  "vat_registration_threshold_annual": "Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka? Mauzo ya TZS 200,000,000 kwa miezi 12 (GN 448Y ya 2023; Sheria ya VAT).",
+  "vat_registration_threshold_six_months": "Kizingiti cha kusajili VAT: mauzo ya TZS 100,000,000 kwa miezi 6 (GN 448Y ya 2023; Sheria ya VAT)."
  }
 }

@@ -15,7 +15,7 @@ _TEXTS, _KEYS, _ = P.build_fact_texts()
 
 
 def test_every_one_of_the_224_keys_maps_to_a_v2_topic():
-    assert len(_KEYS) == 382    # 2026-12-21: 373 -> 382 (v20 package, R48)
+    assert len(_KEYS) == 381    # 2026-12-21: 373 -> 382 (v20 package, R48)
     bad = [k for k in _KEYS if T.topic_of(k) not in F.TOPICS_V2]
     assert bad == [], bad
 

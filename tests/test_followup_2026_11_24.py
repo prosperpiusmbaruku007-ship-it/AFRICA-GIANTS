@@ -72,7 +72,7 @@ def test_medical_fact_and_the_two_new_index_rows():
     f = _facts()["medical_services_vat_exempt"]
     assert f["status"] == "CONFIRMED" and "HAIJATHIBITISHWA" in f["fact"] and "Part I" in f["primary_source"] and "R.E. 2023" in f["verified_by"]
     texts, keys, _ = p.build_fact_texts()
-    assert len(texts) == 382 and keys.index("medical_services_vat_exempt") == keys.index("sdl_base_includes_allowances") + 1   # 2026-12-21: 373 -> 382 (v20 package), found by key   # 225 -> 233 on 2026-12-07 (the scope facts, held package); 220 -> 224 on 2026-11-24b (four rows appended after these two)
+    assert len(texts) == 381 and keys.index("medical_services_vat_exempt") == keys.index("sdl_base_includes_allowances") + 1   # 2026-12-21: 373 -> 382 (v20 package), found by key   # 225 -> 233 on 2026-12-07 (the scope facts, held package); 220 -> 224 on 2026-11-24b (four rows appended after these two)
     _med = texts[keys.index("medical_services_vat_exempt")]
     assert "msamaha" in _med.lower() and len(_med) < 260       # 2026-12-08: 219 -> 217 (two bare strings dropped)
 

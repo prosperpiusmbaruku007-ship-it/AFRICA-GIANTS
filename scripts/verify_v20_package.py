@@ -3,7 +3,7 @@
 
 Checks everything about the ONE batched regen that does not need embeddings:
   1. scripts/v20_index_rows.json is exactly what the approved notes say (sha-pinned approvals), counts 21 / 110 / 12
-  2. the built index: 382 rows, unique keys, removed keys absent, the 21 new rows appended last, every rewrite served verbatim
+  2. the built index: 381 rows, unique keys, removed keys absent, the 21 new rows appended last, every rewrite served verbatim
   3. R44: no consolidated-Act section number in any NEW or REWRITTEN served text (Finance Act / GN numbers are allowed)
   4. every critical-query anchor of kaggle/regenerate_rag_e5.py resolves to >= 1 row (DEAD anchors fail), and to exactly 1 unless adjudicated benign
   5. the payload gates of scripts/rag_payload_gates.py run on the built texts
@@ -31,13 +31,13 @@ def main():
     cur = io.open(v20.OUT, encoding="utf-8").read()
     if cur != v20.dump(d):
         fails.append("v20_index_rows.json is stale vs the approved notes")
-    assert d["counts"] == {"new_rows": 21, "rewrites": 114, "removed": 12}, d["counts"]
+    assert d["counts"] == {"new_rows": 21, "rewrites": 115, "removed": 13}, d["counts"]
 
     texts, keys, dropped = pre.build_fact_texts()
     served = json.load(io.open(os.path.join(REPO, "chike-inference", "rag_facts_text.json"), encoding="utf-8"))
     print("built rows:", len(texts), "| served rows:", len(served), "| noise dropped:", len(dropped))
-    if len(texts) != 373 - 12 + 21:
-        fails.append("row count %d != 382" % len(texts))
+    if len(texts) != 373 - 13 + 21:
+        fails.append("row count %d != 381" % len(texts))
     if len(set(keys)) != len(keys):
         fails.append("duplicate keys")
     for k in d["removed"]:
