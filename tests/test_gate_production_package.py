@@ -36,8 +36,8 @@ def _package_source():
 
 def test_the_package_exists_and_names_the_production_index():
     src = _package_source()
-    assert "EXPECTED_FACT_COUNT = 381" in src, (
-        "the package no longer asserts the 381-fact production index — a gate measured against "
+    assert "EXPECTED_FACT_COUNT = 383" in src, (
+        "the package no longer asserts the 383-row production index — a gate measured against "
         "a different index is not a gate against production")
     assert "BASELINE_COMMIT = '1476caa'" in src
 
@@ -92,14 +92,14 @@ def _index():
                              encoding="utf-8"))
 
 
-def test_the_committed_index_is_381_rows_and_matches_the_config_count():
+def test_the_committed_index_is_383_rows_and_matches_the_config_count():
     facts = _index()
-    assert len(facts) == 381
+    assert len(facts) == 383      # 2026-12-21 (v20.1 landing): 381 built rows + 2 retrieval-only entries
     cfg = json.load(io.open(os.path.join(REPO, "kaggle", "chike_config.json"),
                             encoding="utf-8"))
-    assert cfg.get("rag_fact_count") == 381, (
+    assert cfg.get("rag_fact_count") == 383, (
         f"chike_config.json says rag_fact_count={cfg.get('rag_fact_count')} while the baked "
-        f"index has 381 rows — R14's own control, and the gate asserts the pair")
+        f"index has 383 rows — R14's own control, and the gate asserts the pair")
 
 
 def test_row_170_serves_the_current_brela_figure_not_the_superseded_one():

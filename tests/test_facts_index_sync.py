@@ -269,7 +269,7 @@ def test_every_v20_rewritten_and_new_key_is_pinned_on_the_first_words_of_its_own
     keys_to_pin = list(m["rewrites"]) + list(m["new_rows"])
     assert len(m["rewrites"]) == 115 and len(m["new_rows"]) == 21 and len(set(keys_to_pin)) == 136
     texts, keys, served = _built_and_served()
-    assert served == texts and len(served) == 381
+    assert served[:381] == texts and len(served) == 383           # 2026-12-21 (v20.1 landing): the 381 built rows + the two retrieval-only entries
     for k in keys_to_pin:
         verdict, needle = PINNED[k]
         assert verdict == "present_elsewhere", (k, verdict)
@@ -285,7 +285,38 @@ def test_every_v20_removed_key_is_pinned_absent_and_is_not_in_the_served_index()
     m = _v20_manifest()
     assert len(m["removed"]) == 13
     texts, keys, served = _built_and_served()
+    entries = {"gn487a_salon_exception": "gn487a_prohibited_activity_4", "paye_all_bands_sequence": "paye_bands_monthly_2025_26"}      # 2026-12-21 (v20.1 landing): two removed keys are RETRIEVAL-ONLY entries
     for k in m["removed"]:
-        assert PINNED[k] == ("absent", None), k
-        assert k not in keys, k
+        assert PINNED[k] == (("retrieval_only", entries[k]) if k in entries else ("absent", None)), k
+        assert k not in keys, k           # not a served FACT: the build has no row for it (an entry row is index-only)
     assert "vat_registration_threshold" in m["removed"], "the 2026-12-21 index-only removal"
+
+
+# ---- v20.1 landing (2026-12-21): the two retrieval-only entries ----
+def test_the_two_entries_are_pinned_retrieval_only_and_verified_against_the_passage_file():
+    from scripts.check_facts_index_sync import _retrieval_only_verdict, check
+    _texts, _keys, served = _built_and_served()
+    ok, rep = check()
+    assert not rep["drift_unpinned"] and not [d for d in rep["drift_pin_stale"] if d["key"] not in KNOWN_PENDING_R15_GROUP_DRIFT], rep["drift_pin_stale"] + rep["drift_unpinned"]      # the two BRELA drifts are the known, listed ones
+    assert sorted(rep["retrieval_only"]) == ["gn487a_salon_exception", "paye_all_bands_sequence"]
+    assert not rep["pending_r15"] and len(served) == 383
+    assert _retrieval_only_verdict("gn487a_salon_exception", "gn487a_prohibited_activity_4", served) == ("retrieval_only", None)
+
+
+def test_the_retrieval_only_pin_fires_on_each_planted_defect():
+    """R26: it must be able to fail. Wrong successor, a missing entry row, a changed entry text, a third copy of the text, a missing passage file."""
+    from scripts.check_facts_index_sync import _retrieval_only_verdict
+    _texts, _keys, served = _built_and_served()
+    f = _retrieval_only_verdict
+    assert f("gn487a_salon_exception", "paye_bands_monthly_2025_26", served)[0] == "drift"                      # the pin names the wrong successor
+    assert f("no_such_entry", "x", served)[0] == "drift"
+    assert f("gn487a_salon_exception", "gn487a_prohibited_activity_4", served[:382])[0] == "drift"             # the entry row is gone
+    changed = list(served); changed[381] = "changed text"
+    assert f("gn487a_salon_exception", "gn487a_prohibited_activity_4", changed)[0] == "drift"                  # the entry no longer serves the successor's text
+    assert f("gn487a_salon_exception", "gn487a_prohibited_activity_4", served, passages_path="/no/such/file.json")[0] == "drift"
+
+
+def test_match_needle_counts_a_repeated_served_text_once():
+    from scripts.check_facts_index_sync import _match_needle
+    assert _match_needle("needle", ["a", "has needle here", "b", "has needle here"]) == ("unique", [1])
+    assert _match_needle("needle", ["has needle one", "has needle two"])[0] == "ambiguous"

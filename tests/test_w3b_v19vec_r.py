@@ -57,12 +57,18 @@ def test_the_planted_defect_is_caught_without_the_dedupe_a_text_would_fill_two_s
     assert _old_select_facts([("A", 0.90), ("A", 0.895), ("B", 0.89)], 0.80)[0] == ["A", "A", "B"]
 
 
+def _landed_v20_381_emb():
+    """The landed 381-row v20 embeddings, read from git (efc157e): after the v20.1 landing the working tree holds the 383-row index."""
+    blob = subprocess.run(["git", "show", "efc157e:kaggle/rag_embeddings.npy"], cwd=REPO, check=True, capture_output=True).stdout
+    return np.load(io.BytesIO(blob))
+
+
 @pytest.fixture(scope="module")
 def built():
     old = W.v19_keys_from_archive()
     blob = subprocess.run(["git", "show", W.V19_COMMIT + ":kaggle/rag_embeddings.npy"], cwd=REPO, check=True, capture_output=True).stdout
     emb19 = np.load(io.BytesIO(blob))
-    emb20 = np.load(os.path.join(REPO, "kaggle", "rag_embeddings.npy"))
+    emb20 = _landed_v20_381_emb()      # 2026-12-21 (v20.1 landing): the landed 381-row v20 index from git, not the working tree
     t20, k20, _ = P.build_fact_texts()
     mat, rep = V.build_v19vec(emb19, list(old["keys"]), emb20, list(k20))
     en = _j("eval/controls/w3b_retrieval_entries_2026_12_21.json")["entries"]

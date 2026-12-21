@@ -37,6 +37,12 @@ def _segment(start, end):
     return SRC[a:SRC.index(end, a)]
 
 
+def _landed_v20_381_emb():
+    """The landed 381-row v20 embeddings, read from git (efc157e): after the v20.1 landing the working tree holds the 383-row index."""
+    blob = subprocess.run(["git", "show", "efc157e:kaggle/rag_embeddings.npy"], cwd=REPO, check=True, capture_output=True).stdout
+    return np.load(io.BytesIO(blob))
+
+
 @pytest.fixture(scope="module")
 def passages():
     return _j("scripts/v20_retrieval_passages.json")
@@ -47,7 +53,7 @@ def run3():
     old = W.v19_keys_from_archive()
     blob = subprocess.run(["git", "show", W.V19_COMMIT + ":kaggle/rag_embeddings.npy"], cwd=REPO, check=True, capture_output=True).stdout
     emb19 = np.load(io.BytesIO(blob))
-    emb20 = np.load(os.path.join(REPO, "kaggle", "rag_embeddings.npy"))
+    emb20 = _landed_v20_381_emb()      # 2026-12-21 (v20.1 landing): the landed 381-row v20 index from git, not the working tree
     t20, k20, _ = P.build_fact_texts()
     mat, _rep = V.build_v19vec(emb19, list(old["keys"]), emb20, list(k20))
     en = _j("eval/controls/w3b_retrieval_entries_2026_12_21.json")["entries"]
@@ -172,7 +178,7 @@ def test_the_regen_saves_nothing_before_the_gate_and_keeps_every_existing_check(
 # ---------- the cell and the replay ----------
 def test_the_cell_runs_the_regen_then_the_replay_only_after_a_passing_regen_and_writes_the_landing_steps():
     doc = open(os.path.join(REPO, "kaggle", "RUN_REGEN_V20_1_2026_12_21.md"), encoding="utf-8").read()
-    for needle in ("NOT RUN", "NOT LANDED", "NOT DEPLOYED", "SAFETY_IMMEDIATE", "383", "REPRODUCTION GATE", "0.9999", "44/44", "INTENDED REMOVALS", "eval_079", "eval_194", "eval_064", "eval_259", "VERDICT", "LANDING STEPS",
+    for needle in ("DO NOT RE-RUN", "LANDED", "NOT DEPLOYED", "STANDING FOUNDER RULE", "SAFETY_IMMEDIATE", "383", "REPRODUCTION GATE", "0.9999", "44/44", "INTENDED REMOVALS", "eval_079", "eval_194", "eval_064", "eval_259", "VERDICT", "LANDING STEPS",
                    "EXPECTED_SERVED_SHA256", "rag_fact_count", "retrieve_scored", "kaggle/eval.py", "retrieval_only", "AFRICA_GIANTS", "Accelerator: None", "Internet: On", "scripts/v20_retrieval_passages.json"):
         assert needle in doc, needle
     cell = doc.split("```python")[1].split("```")[0]

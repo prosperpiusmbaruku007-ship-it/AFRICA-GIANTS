@@ -42,7 +42,7 @@ def _served_row_181():
     with open(os.path.join(REPO, "kaggle", "rag_facts_text.json"), encoding="utf-8") as fh:
         served = json.load(fh)
     # 2026-12-21: the v20 package LANDED, so served == built again (381 rows); the pending-period check ("the built row is a served row") is now the stronger by-key equality.
-    assert served == texts, "the served index is not the build"
+    assert served[:len(texts)] == texts and len(served) == len(texts) + 2, "the served index is not the build plus the two retrieval-only entries"      # 2026-12-21 (v20.1 landing)
     return served[keys.index("company_registration_ladder")]
 
 

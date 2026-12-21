@@ -21,12 +21,18 @@ def _j(p):
     return json.load(open(os.path.join(REPO, p), encoding="utf-8"))
 
 
+def _landed_v20_381_emb():
+    """The landed 381-row v20 embeddings, read from git (efc157e): after the v20.1 landing the working tree holds the 383-row index."""
+    blob = subprocess.run(["git", "show", "efc157e:kaggle/rag_embeddings.npy"], cwd=REPO, check=True, capture_output=True).stdout
+    return np.load(io.BytesIO(blob))
+
+
 @pytest.fixture(scope="module")
 def indexes():
     old = W.v19_keys_from_archive()
     blob = subprocess.run(["git", "show", W.V19_COMMIT + ":kaggle/rag_embeddings.npy"], cwd=REPO, check=True, capture_output=True).stdout
     emb19 = np.load(io.BytesIO(blob))
-    emb20 = np.load(os.path.join(REPO, "kaggle", "rag_embeddings.npy"))
+    emb20 = _landed_v20_381_emb()      # 2026-12-21 (v20.1 landing): the landed 381-row v20 index from git, not the working tree
     _t, keys20, _d = P.build_fact_texts()
     return list(old["keys"]), emb19, list(keys20), emb20
 

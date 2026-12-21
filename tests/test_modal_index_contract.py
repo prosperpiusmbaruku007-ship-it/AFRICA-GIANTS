@@ -157,7 +157,7 @@ def test_the_real_shipped_index_rejects_the_superseded_count():
     from chike.retrieval import Retriever, RetrievalIndexError
     with open(TXT, encoding='utf-8') as f:
         n = len(json.load(f))
-    assert n == 381, f'expected the shipped index to be the 381-row R15 regen (2026-12-21: the v20 package, Kaggle CPU run of 8142bfa, HF dataset commit d36dbeee), got {n}'
+    assert n == 383, f'expected the shipped index to be the 383-row R15 regen (2026-12-21: the v20.1 retrieval index, Kaggle CPU run of ff7e51f, HF dataset commit 8a50652257; 381 served rows + 2 retrieval-only entries), got {n}'
     with pytest.raises(RetrievalIndexError):
         Retriever(emb_path=EMB, texts_path=TXT, expected_fact_count=183).preflight()
 

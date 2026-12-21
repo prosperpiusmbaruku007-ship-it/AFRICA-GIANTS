@@ -205,6 +205,20 @@ embed_model = SentenceTransformer('intfloat/multilingual-e5-base')
 _fact_norms = np.linalg.norm(fact_embeddings, axis=1, keepdims=True)
 fact_embeddings_norm = fact_embeddings / (_fact_norms + 1e-10)
 
+def _top_rows_distinct(scores, texts, top_k):
+    """Row indices of the `top_k` best-scoring rows, a repeated SERVED text counted once at its best row (2026-12-21, v20.1 landing). A retrieval-only index entry carries a removed key's old vector but SERVES its
+    successor's text, so the same sentence must never fill two slots. The `top_k` rows are taken FIRST and the repeats dropped after, which is exactly what the W3b gates measured (top-4 rows, then phrase.select_facts
+    dedupes); with no repeated text this is exactly np.argsort(scores)[-top_k:][::-1]. IDENTICAL BODY in kaggle/eval.py and chike-inference/modal_app.py (R12 dual-file sync, pinned by tests/test_served_text_dedupe.py)."""
+    out, seen = [], set()
+    for i in np.argsort(scores)[-top_k:][::-1]:
+        t = texts[int(i)]
+        if t in seen:
+            continue
+        seen.add(t)
+        out.append(int(i))
+    return out
+
+
 def retrieve_facts(question, top_k=3):
     # e5 asymmetric retrieval: query gets the 'query: ' prefix (facts were embedded
     # as 'passage: ' at build time). Cosine similarity on normalized vectors — same
@@ -212,7 +226,7 @@ def retrieve_facts(question, top_k=3):
     q_emb = embed_model.encode([f'query: {question}'])[0]
     q_norm = q_emb / (np.linalg.norm(q_emb) + 1e-10)
     scores = np.dot(fact_embeddings_norm, q_norm)
-    top_indices = np.argsort(scores)[-top_k:][::-1]
+    top_indices = _top_rows_distinct(scores, fact_texts, top_k)      # 2026-12-21: a repeated served text counts once
     return [fact_texts[i] for i in top_indices]
 
 # === Query decomposition ===

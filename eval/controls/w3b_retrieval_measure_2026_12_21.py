@@ -44,6 +44,9 @@ TARGET_FILE = D + "w3b_target_rows_2026_12_21.json"
 RUN = "eval/results/runs/qwen17_v19_vllm_awq_20261219T064144Z/"
 LIVE_GATE = "eval/results/gate_production_0e11c3d.json"
 LANDING_VERIFICATION = "eval/results/regen_landing_verification_v20_2026_12_21.json"
+# 2026-12-21 (v20.1 landing): the instrument measured the 381-row index that was the checkout's `kaggle/` index; the checkout now holds the 383-row v20.1 index, so main() REFUSES (by design). The paths are constants so a test
+# can point it at the landed 381-row index (git efc157e) and keep exercising its stop rules.
+V20_TEXT_PATH, V20_EMB_PATH = "kaggle/rag_facts_text.json", "kaggle/rag_embeddings.npy"
 HUB_REPO = "prospAprospA007/africa-giants-diagnostics-private"
 HUB_PATH = "w3b/retrieval_measure_2026_12_21.json"
 # THE 13 KEYS THE v20 PACKAGE REMOVED (scripts/v20_index_rows.json "removed"), each decided from the package's OWN recorded removal reason, never from a measurement (founder, 2026-12-21, before any result exists).
@@ -133,7 +136,7 @@ def main():
     sys.path.insert(0, REPO_DIR)
     import numpy as np
     # ---- 1. the pins, before any model loads
-    tp, ep = "kaggle/rag_facts_text.json", "kaggle/rag_embeddings.npy"
+    tp, ep = V20_TEXT_PATH, V20_EMB_PATH
     ts, es = sha256_file(tp), sha256_file(ep)
     print("v20 index in this checkout: text sha256 %s... embeddings sha256 %s..." % (ts[:8], es[:8]))
     if not ts.startswith(V20_PINS[0]) or not es.startswith(V20_PINS[1]):

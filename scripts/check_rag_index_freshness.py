@@ -98,8 +98,18 @@ def built_fact_texts(repo_dir="."):
         mod = importlib.util.module_from_spec(spec)
         sys.modules["_freshness_precompute"] = mod
         spec.loader.exec_module(mod)
-        texts, _keys, _dropped = mod.build_fact_texts()
-        return list(texts), None
+        texts, keys, _dropped = mod.build_fact_texts()
+        texts = list(texts)
+        # 2026-12-21 (v20.1 landing): the served index is the build PLUS the retrieval-only entries, each repeating its successor's served text (scripts/v20_retrieval_passages.json `design.entries`). The EXPECTED
+        # served rows are therefore derived here from the builder's own rows and that committed file; with no such file the expectation is the build alone (every earlier index).
+        rp_path = os.path.join("scripts", "v20_retrieval_passages.json")
+        if os.path.exists(rp_path):
+            import json as _json
+            with open(rp_path, encoding="utf-8") as _fh:
+                entries = _json.load(_fh)["design"]["entries"]
+            for _ek, _succ in entries.items():
+                texts.append(texts[list(keys).index(_succ)])
+        return texts, None
     except Exception as exc:                      # noqa: BLE001 - reported, never swallowed
         return None, f"{type(exc).__name__}: {str(exc)[:200]}"
     finally:

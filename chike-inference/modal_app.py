@@ -228,6 +228,21 @@ if PIPELINE not in ('v15', 'v16'):
 print(f'[config] pipeline = {PIPELINE}')
 
 
+def _top_rows_distinct(scores, texts, top_k):
+    """Row indices of the `top_k` best-scoring rows, a repeated SERVED text counted once at its best row (2026-12-21, v20.1 landing). A retrieval-only index entry carries a removed key's old vector but SERVES its
+    successor's text, so the same sentence must never fill two slots. The `top_k` rows are taken FIRST and the repeats dropped after, which is exactly what the W3b gates measured (top-4 rows, then phrase.select_facts
+    dedupes); with no repeated text this is exactly np.argsort(scores)[-top_k:][::-1]. IDENTICAL BODY in kaggle/eval.py and chike-inference/modal_app.py (R12 dual-file sync, pinned by tests/test_served_text_dedupe.py)."""
+    import numpy as np
+    out, seen = [], set()
+    for i in np.argsort(scores)[-top_k:][::-1]:
+        t = texts[int(i)]
+        if t in seen:
+            continue
+        seen.add(t)
+        out.append(int(i))
+    return out
+
+
 def classify_question(message: str) -> bool:
     """Return False if the question is explicitly OOC, True otherwise (pass to model).
 
@@ -444,7 +459,7 @@ class ChikeModel:
             norms  = np.linalg.norm(self.fact_embeddings, axis=1, keepdims=True)
             normalized_facts = self.fact_embeddings / (norms + 1e-10)
             scores = np.dot(normalized_facts, q_norm)
-            top_indices = np.argsort(scores)[-top_k:][::-1]
+            top_indices = _top_rows_distinct(scores, self.fact_texts, top_k)      # 2026-12-21: a repeated served text counts once
             for i, idx in enumerate(top_indices):
                 print(f'[RAG] rank {i+1} score={scores[idx]:.3f}: {self.fact_texts[idx][:80]}')
             return [(self.fact_texts[i], float(scores[i])) for i in top_indices]

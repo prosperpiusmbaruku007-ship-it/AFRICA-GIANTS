@@ -28,7 +28,8 @@ def row_by_key(key):
     _sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import precompute_rag_embeddings as _pre
     texts, keys, _ = _pre.build_fact_texts()
-    assert texts == INDEX, "the served index is not the build"
+    # 2026-12-21 (v20.1 LANDED): the served index is the 381 built rows PLUS two retrieval-only entries (rows 381-382 repeat their successors' served text), so the first 381 rows are the build.
+    assert INDEX[:len(texts)] == texts and len(INDEX) == len(texts) + 2, "the served index is not the build plus the two retrieval-only entries"
     return INDEX[keys.index(key)]
 
 

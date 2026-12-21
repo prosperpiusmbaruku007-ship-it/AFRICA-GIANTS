@@ -70,11 +70,12 @@ def test_resolve_rows_follows_a_removed_key_to_its_successors_and_only_those():
 
 
 def test_the_pins_are_the_committed_index_files():
-    for label, pins, getter in (("v20", W.V20_PINS, lambda f: open(os.path.join(REPO, "kaggle", f), "rb").read()),
+    # 2026-12-21 (v20.1 landing): the v20 pins are the LANDED 381-row index, read from git (efc157e); the working tree now holds the 383-row v20.1 index
+    for label, pins, getter in (("v20", W.V20_PINS, lambda f: subprocess.run(["git", "show", "efc157e:kaggle/" + f], cwd=REPO, capture_output=True, check=True).stdout),
                                 ("v19", W.V19_PINS, lambda f: subprocess.run(["git", "show", W.V19_COMMIT + ":kaggle/" + f], cwd=REPO, capture_output=True, check=True).stdout)):
         assert hashlib.sha256(getter("rag_facts_text.json")).hexdigest().startswith(pins[0]), label
         assert hashlib.sha256(getter("rag_embeddings.npy")).hexdigest().startswith(pins[1]), label
-    assert len(json.load(open(os.path.join(REPO, "kaggle", "rag_facts_text.json"), encoding="utf-8"))) == W.V20_PINS[2] == 381
+    assert len(json.loads(subprocess.run(["git", "show", "efc157e:kaggle/rag_facts_text.json"], cwd=REPO, capture_output=True, check=True).stdout.decode("utf-8"))) == W.V20_PINS[2] == 381
 
 
 def test_the_measurement_calls_the_production_selector_and_never_a_copy():
@@ -84,7 +85,16 @@ def test_the_measurement_calls_the_production_selector_and_never_a_copy():
     assert not re.search(r'print\([^)]*texts\[[^\]]+\]\[', src), "row text must never be printed"
 
 
-def test_the_run_STOPS_with_exit_3_when_the_baseline_arm_does_not_reproduce_the_recorded_run(monkeypatch, capsys):
+def test_the_run_REFUSES_on_the_383_row_checkout_after_the_v20_1_landing(monkeypatch, capsys):
+    """After the landing the working tree holds the 383-row index, so the recorded instrument (pinned to the 381-row index) must REFUSE rather than measure the wrong system."""
+    monkeypatch.chdir(REPO)
+    monkeypatch.setattr(W, "REPO_DIR", REPO)
+    with pytest.raises(SystemExit) as e:
+        W.main()
+    assert isinstance(e.value.code, str) and e.value.code.startswith("REFUSED: the index in this checkout is not the pinned R15 v20 index")
+
+
+def test_the_run_STOPS_with_exit_3_when_the_baseline_arm_does_not_reproduce_the_recorded_run(monkeypatch, capsys, tmp_path):
     """A random-embedding stub cannot reproduce the recorded v19 run, so the R24 precondition must stop the run: exit 3, no output file, nothing uploaded."""
     class FakeST:
         def __init__(self, *a, **k): pass
@@ -93,6 +103,10 @@ def test_the_run_STOPS_with_exit_3_when_the_baseline_arm_does_not_reproduce_the_
     monkeypatch.setitem(sys.modules, "sentence_transformers", mod)
     monkeypatch.chdir(REPO)
     monkeypatch.setattr(W, "REPO_DIR", REPO)
+    for name in ("rag_facts_text.json", "rag_embeddings.npy"):      # point the instrument at the LANDED 381-row index (git efc157e): the checkout now holds the 383-row index
+        (tmp_path / name).write_bytes(subprocess.run(["git", "show", "efc157e:kaggle/" + name], cwd=REPO, check=True, capture_output=True).stdout)
+    monkeypatch.setattr(W, "V20_TEXT_PATH", str(tmp_path / "rag_facts_text.json"))
+    monkeypatch.setattr(W, "V20_EMB_PATH", str(tmp_path / "rag_embeddings.npy"))
     with pytest.raises(SystemExit) as e:
         W.main()
     assert e.value.code == 3

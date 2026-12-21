@@ -80,9 +80,13 @@ APP = os.path.join(REPO, "chike-inference", "modal_app.py")
 # BUMPED 2026-12-18: the 373-row v19 package (Kaggle CPU run of ac9d123, HF dataset commit 449e9380, 373 facts, 48 payload gates, 368/373 self-retrieve; rag_facts_text.json file sha256 d67c47fb..., rag_embeddings.npy cf4c5765...). Computed from the fetched HF file, verified IDENTICAL (rows and order) to build_fact_texts() BEFORE it was committed (eval/results/regen_landing_verification_v19_2026_12_18.json).
 # 92122edec4eb3bff01b427831b321778e2df605e06139f549d0069d9389e6c4b -- the 373-row v19 index, kept for rollback.
 # BUMPED 2026-12-21: the 381-row v20 package (Kaggle CPU run of 8142bfa, HF dataset commit d36dbeee, 381 facts, 48 payload gates, every critical guard PASS, 44/44 probes; rag_facts_text.json file sha256 66cd74b5..., rag_embeddings.npy b4cd4611...). Computed from the fetched HF file, verified IDENTICAL (rows and order) to build_fact_texts() BEFORE it was committed (eval/results/regen_landing_verification_v20_2026_12_21.json).
+# 18a309a12370b64341819665114950a1bda8cfe24d01e4cca1b31104a0d3e525 -- the 381-row v20 index (landed 2026-12-21, HF dataset commit d36dbeee), kept for rollback. The 373-row v19 value is above (92122ede...).
+# BUMPED 2026-12-21: the 383-row v20.1 retrieval index (Kaggle CPU run of ff7e51f, HF dataset commit 8a50652257: 381 served rows + 2 retrieval-only entries serving their successors' text, 2 texts repeated; rag_facts_text.json FILE
+# sha256 41d99e93..., rag_embeddings.npy 4578f20f...). THIS CONSTANT IS THE DIGEST OF THE PARSED ROWS (sha256 of json.dumps(rows, ensure_ascii=False)), the value /health reports, NOT the file's own sha256. The file gains two rows,
+# so it changes. Verified by eval/controls/verify_regen_landing_v20_1_2026_12_21.py (VERIFIED; its row_digest_sha256).
 EXPECTED_SERVED_SHA256 = (
-    "18a309a12370b64341819665114950a1bda8cfe24d01e4cca1b31104a0d3e525")
-EXPECTED_ROWS = 381
+    "7ab9d15bbce4182cbb712b9333f67ad23518d4377789d9dc9cecac5722cd4100")
+EXPECTED_ROWS = 383
 
 
 def _src():

@@ -108,10 +108,10 @@ PINNED = {
     "BRELA_fees_hedge": ("absent", None),
     "course_fee": ("absent", None),
     "minimum_contribution_months_health_insurance": ("absent", None),
-    "paye_all_bands_sequence": ("absent", None),
+    "paye_all_bands_sequence": ("retrieval_only", "paye_bands_monthly_2025_26"),     # 2026-12-21 (v20.1 landing): a retrieval-only index entry with the exact v19 vector, serving its successor's text
     "beneficial_owner_information_penalty_maximum": ("absent", None),
     "trademark_renewal_period": ("absent", None),
-    "gn487a_salon_exception": ("absent", None),
+    "gn487a_salon_exception": ("retrieval_only", "gn487a_prohibited_activity_4"),     # 2026-12-21 (v20.1 landing): a retrieval-only index entry with the exact v19 vector, serving its successor's text
     "council_service_levy_non_corporate_conflict": ("absent", None),
     # 2026-12-18 (v19 landing): the held regen shipped. Every former pending_r15 pin whose fact has a served row is now a present_elsewhere pin whose needle is the first words of THAT row (derived from build_fact_texts() and checked unique by the same _match_needle that re-checks it every run); the 11 BRELA fee-group members left the pending list because the group passage is in the index now.
     # 2026-12-18: five facts whose served row was rewritten Swahili-first by the package (read against the row text, not just the key) and so no longer match by key prefix:
@@ -891,12 +891,39 @@ def _match_needle(needle, index):
     the needle, so it broke on every reorder. This checks EVERY row for the needle
     and only accepts a result that is unambiguous, so reordering is free and a real
     loss of content -- or a real new collision -- both still fail loudly."""
-    matches = [i for i, row in enumerate(index) if needle in row]
+    # 2026-12-21 (v20.1 landing): a retrieval-only entry REPEATS its successor's served text, so a needle is counted over DISTINCT served texts (the first row of each): one fact is one match, however many rows carry it.
+    matches, _seen = [], set()
+    for i, row in enumerate(index):
+        if needle in row and row not in _seen:
+            _seen.add(row)
+            matches.append(i)
     if len(matches) == 1:
         return "unique", matches
     if len(matches) == 0:
         return "absent", matches
     return "ambiguous", matches
+
+
+PASSAGES_PATH = os.path.join(_REPO, "scripts", "v20_retrieval_passages.json")
+
+
+def _retrieval_only_verdict(key, successor, index, passages_path=PASSAGES_PATH):
+    """RETRIEVAL-ONLY pin (v20.1, 2026-12-21). `key` is a removed fact kept as an extra index ROW that serves `successor`'s text: the committed passage file names the entry, and the index must carry that row at that position, with
+    exactly two rows of that text (the successor's and the entry's). Returns ('retrieval_only', None) | ('drift', reason). A missing passage file is DRIFT, never a pass (cannot evaluate is not passed)."""
+    if not os.path.exists(passages_path):
+        return "drift", "scripts/v20_retrieval_passages.json is missing: cannot evaluate a retrieval-only pin"
+    rows = json.load(open(passages_path, encoding="utf-8"))["rows"]
+    hit = [(j, r) for j, r in enumerate(rows) if r["key"] == key and r["kind"] == "entry"]
+    if len(hit) != 1:
+        return "drift", f"the passage file has {len(hit)} entry rows for {key!r}, expected 1"
+    j, r = hit[0]
+    if r.get("successor") != successor:
+        return "drift", f"the passage file maps {key!r} to {r.get('successor')!r}, the pin says {successor!r}"
+    if len(index) != len(rows) or j >= len(index) or index[j] != r["served_text"]:
+        return "drift", f"the index does not carry the entry row for {key!r} at row {j} with the successor's served text"
+    if sum(1 for t in index if t == r["served_text"]) != 2:
+        return "drift", f"the successor's served text must appear in exactly two rows (the fact and its entry), found {sum(1 for t in index if t == r['served_text'])}"
+    return "retrieval_only", None
 
 
 def check(facts_path=FACTS_PATH, index_path=INDEX_PATH):
@@ -906,7 +933,7 @@ def check(facts_path=FACTS_PATH, index_path=INDEX_PATH):
 
     report = {
         "exact": [], "sibling": [], "grouped": [], "present_elsewhere": [],
-        "absent": [], "fragment": [], "pending_r15": [],
+        "absent": [], "fragment": [], "pending_r15": [], "retrieval_only": [],
         "drift_unpinned": [], "drift_pin_stale": [],
     }
 
@@ -949,6 +976,12 @@ def check(facts_path=FACTS_PATH, index_path=INDEX_PATH):
                                f"no longer identifies one: {matches}")
                 report["drift_pin_stale"].append(
                     {"key": key, "expected_substring": needle, "reason": reason})
+        elif verdict == "retrieval_only":
+            v, reason = _retrieval_only_verdict(key, needle, index)
+            if v == "retrieval_only":
+                report["retrieval_only"].append(key)
+            else:
+                report["drift_pin_stale"].append({"key": key, "expected_substring": needle, "reason": reason})
         elif verdict in ("absent", "fragment", "pending_r15"):
             report[verdict].append(key)
         else:  # pragma: no cover -- guards a typo in PINNED itself

@@ -1,0 +1,37 @@
+{
+ "sha256": {
+  "rag_facts_text.json": "41d99e939f9ea94278e6eb0015c70c24027c0a10c2339a36b7b63cc08a00d458",
+  "rag_embeddings.npy": "4578f20fdb8fbf93591bf8e906088484a753635f1ba14c01fbe266fd18a7df2e"
+ },
+ "rows": {
+  "fetched": 383,
+  "passage_file": 383,
+  "built_served": 381
+ },
+ "texts_identical_to_passage_file_column": true,
+ "first_381_identical_to_builder": true,
+ "texts_repeated": 2,
+ "emb_shape": [
+  383,
+  768
+ ],
+ "emb_unit_norm_max_dev": 1.1920928955078125e-07,
+ "reproduction": {
+  "rows": 383,
+  "min_cosine": 0.9999998211860657,
+  "below_0.9999": []
+ },
+ "v20_passage_rows": {
+  "n": 26,
+  "max_dev_vs_landed_v20": 4.246830940246582e-07
+ },
+ "keys_unique": true,
+ "entries": {
+  "gn487a_salon_exception": "gn487a_prohibited_activity_4",
+  "paye_all_bands_sequence": "paye_bands_monthly_2025_26"
+ },
+ "payload_gates_run": 48,
+ "not_reproduced_locally": "self-retrieval (5 failures, tolerance 38), the 111 guards and the replay: all need the e5 model, which is not loaded locally; taken from the Kaggle log and the replay uploaded 5879ac0095 (44/44 probes, (a) 3, b'' 0 real)",
+ "row_digest_sha256": "7ab9d15bbce4182cbb712b9333f67ad23518d4377789d9dc9cecac5722cd4100",
+ "verdict": "VERIFIED"
+}
