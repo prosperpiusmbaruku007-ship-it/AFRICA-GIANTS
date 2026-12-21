@@ -46,8 +46,37 @@ LIVE_GATE = "eval/results/gate_production_0e11c3d.json"
 LANDING_VERIFICATION = "eval/results/regen_landing_verification_v20_2026_12_21.json"
 HUB_REPO = "prospAprospA007/africa-giants-diagnostics-private"
 HUB_PATH = "w3b/retrieval_measure_2026_12_21.json"
-# keys removed by the v20 package that have a successor carrying their content (vat_registration_threshold: index-only removal, 2026-12-21, founder). Any other removed key has NO successor.
-REMOVED_SUCCESSORS = {"vat_registration_threshold": ["vat_registration_threshold_annual", "vat_registration_threshold_six_months"]}
+# THE 13 KEYS THE v20 PACKAGE REMOVED (scripts/v20_index_rows.json "removed"), each decided from the package's OWN recorded removal reason, never from a measurement (founder, 2026-12-21, before any result exists).
+# MOVED to a named approved row -> successors listed (the removed key counts through them). DROPPED (wrong, unsourced/parked, noise or duplicate-by-hedge) -> NONE: a target or control that depended on it stays LOST.
+# (key, successors, reason, source file:line)
+REMOVED_MAP = [
+    ("vat_registration_threshold", ["vat_registration_threshold_annual", "vat_registration_threshold_six_months"],
+     "MOVED: index-only removal, near-duplicate of its two split rows, which carry the citation (founder, 2026-12-21)", "git 8142bfa; docs/regen_pending.md:3"),
+    ("gn487a_transitional_provision", ["gn487a_licensing_authority_no_issue_renew"],
+     "MOVED: the approved statement REPLACES served row 57", "docs/regen_pending.md:133"),
+    ("paye_all_bands_sequence", ["paye_bands_monthly_2025_26"],
+     "MOVED: duplicate of paye_bands_monthly_2025_26 (the marginal bands with base amounts)", "docs/regen_pending.md:150; docs/answer_statements/v20_batch_04_approved_rewrites.json:2"),
+    ("gn487a_salon_exception", ["gn487a_prohibited_activity_4"],
+     "MOVED: removed as a duplicate of gn487a_prohibited_activity_4", "docs/answer_statements/v20_batch_06_approved_rewrites.json:2"),
+    ("council_service_levy_non_corporate_conflict", ["council_service_levy_who_pays_threshold", "council_service_levy_non_corporate_schedule_conflict_current"],
+     "MOVED: the two approved statements are already served and carry the content (the TZS 4,000,000 limb the old row omitted)", "docs/answer_statements/v20_batch_07_approved_rewrites.json:2"),
+    ("brela_partnership_registration", [],
+     "DROPPED: unsourced 'Limited Partnership' claim; ORS is the former name", "docs/regen_pending.md:123"),
+    ("_unresolved_items", [], "DROPPED: not a compliance fact (non-fact note)", "docs/regen_pending.md:137"),
+    ("brave_search_blocked_tanzania", [], "DROPPED: not a compliance fact (non-fact note)", "docs/regen_pending.md:137"),
+    ("BRELA_fees_hedge", [], "DROPPED: an internal instruction that hedges the fee rows", "docs/regen_pending.md:144; docs/answer_statements/v20_nonfact_rows_2026_12_20.md:8"),
+    ("course_fee", [], "DROPPED: a verification remark about a figure nobody asked, OSHA-dependent (parked)", "docs/regen_pending.md:144; docs/answer_statements/v20_nonfact_rows_2026_12_20.md:9"),
+    ("minimum_contribution_months_health_insurance", [], "DROPPED: 'NOT SETTLEABLE' hedge, no claim made", "docs/regen_pending.md:144; docs/answer_statements/v20_nonfact_rows_2026_12_20.md:12"),
+    ("beneficial_owner_information_penalty_maximum", [], "DROPPED: C12, TZS 10,000,000 NOT SOURCED, parked as unsourced", "docs/answer_statements/v20_batch_06_w3b_rows.json:132"),
+    ("trademark_renewal_period", [], "DROPPED: C13, Trade and Service Marks Act not cached, parked as unconfirmed (the renewal FEE stays in trademark_fees, the period does not)", "docs/answer_statements/v20_batch_06_w3b_rows.json:133"),
+]
+REMOVED_SUCCESSORS = {k: list(s) for k, s, _, _ in REMOVED_MAP if s}
+
+
+def print_removed_map():
+    print("REMOVED-KEY MAP (13 keys, from the package's recorded reasons; NONE = dropped, anything depending on it stays LOST):")
+    for k, s, why, src in REMOVED_MAP:
+        print("  %-48s -> %s\n      %s  [%s]" % (k, ", ".join(s) if s else "NONE", why, src))
 
 
 def sha256_file(p):
@@ -100,6 +129,7 @@ def v19_keys_from_archive():
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    print_removed_map()
     sys.path.insert(0, REPO_DIR)
     import numpy as np
     # ---- 1. the pins, before any model loads

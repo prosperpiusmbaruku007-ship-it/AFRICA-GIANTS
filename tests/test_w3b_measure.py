@@ -111,3 +111,26 @@ def test_the_run_doc_cell_is_pure_python_one_cell_and_points_at_the_committed_sc
     assert "w3b_retrieval_measure_2026_12_21" in cells[0] and "AFRICA-GIANTS.git" in cells[0]
     for needle in ("Accelerator: None", "Internet: On", "AFRICA_GIANTS", "(a)", "(b)", "(c)"):
         assert needle in doc, needle
+
+
+def test_removed_key_map_is_the_13_removed_keys_and_is_pinned():
+    """2026-12-21 (founder, before any result): each removed key is MOVED (named successors) or DROPPED (NONE), decided from the package's recorded reasons. Pins the map, its coverage of v20_index_rows.json 'removed', that
+    every successor is a key of the landed 381-row index, and that the map is printed first in main()."""
+    removed = json.load(open(os.path.join(REPO, "scripts", "v20_index_rows.json"), encoding="utf-8"))["removed"]
+    assert sorted(k for k, _, _, _ in W.REMOVED_MAP) == sorted(removed) and len(removed) == 13
+    assert all(why and src for _, _, why, src in W.REMOVED_MAP)
+    assert {k: s for k, s, _, _ in W.REMOVED_MAP} == {
+        "vat_registration_threshold": ["vat_registration_threshold_annual", "vat_registration_threshold_six_months"],
+        "gn487a_transitional_provision": ["gn487a_licensing_authority_no_issue_renew"],
+        "paye_all_bands_sequence": ["paye_bands_monthly_2025_26"],
+        "gn487a_salon_exception": ["gn487a_prohibited_activity_4"],
+        "council_service_levy_non_corporate_conflict": ["council_service_levy_who_pays_threshold", "council_service_levy_non_corporate_schedule_conflict_current"],
+        "brela_partnership_registration": [], "_unresolved_items": [], "brave_search_blocked_tanzania": [], "BRELA_fees_hedge": [], "course_fee": [],
+        "minimum_contribution_months_health_insurance": [], "beneficial_owner_information_penalty_maximum": [], "trademark_renewal_period": []}
+    assert set(W.REMOVED_SUCCESSORS) == {k for k, s, _, _ in W.REMOVED_MAP if s}
+    sys.path.insert(0, os.path.join(REPO, "scripts"))
+    from precompute_rag_embeddings import build_fact_texts
+    keys = set(build_fact_texts()[1])
+    assert all(s in keys for ss in W.REMOVED_SUCCESSORS.values() for s in ss) and not (set(removed) & keys)
+    body = open(os.path.join(REPO, "eval", "controls", "w3b_retrieval_measure_2026_12_21.py"), encoding="utf-8").read()
+    assert "def main():\n    print_removed_map()\n" in body
