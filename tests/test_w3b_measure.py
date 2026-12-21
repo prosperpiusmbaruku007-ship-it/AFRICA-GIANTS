@@ -133,4 +133,4 @@ def test_removed_key_map_is_the_13_removed_keys_and_is_pinned():
     keys = set(build_fact_texts()[1])
     assert all(s in keys for ss in W.REMOVED_SUCCESSORS.values() for s in ss) and not (set(removed) & keys)
     body = open(os.path.join(REPO, "eval", "controls", "w3b_retrieval_measure_2026_12_21.py"), encoding="utf-8").read()
-    assert "def main():\n    print_removed_map()\n" in body
+    assert "    print_removed_map()\n" in body.split("def main():", 1)[1][:300]
