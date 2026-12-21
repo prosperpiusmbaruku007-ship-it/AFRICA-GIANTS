@@ -1,0 +1,11 @@
+{
+ "_what": "The founder's step 3 (2026-12-21): for each of the 16 triples, if the top MINED row of the second question looks like a real answer, convert it to a quad or drop it. Read from the mining result (keys, ranks, scores) and the served texts of the top-2 rows. 13 triples stand; 2 dropped; 1 converted. Kept as a sidecar so the mining input hashes stay pinned.",
+ "drop": ["licence_paye_sdl:9", "minwage_efd_wht_ip:7"],
+ "convert_to_quad": {"tax_admin_income_tax:25": ["tra_pay_taxes_channel"]},
+ "reasons": {
+  "licence_paye_sdl:9": "'leseni ya biashara ya mtandaoni natoa wapi?' is answered by business_licence_authority (halmashauri or BRELA): the question is about where a licence is obtained, and that fact states it. The mined top rows were who_needs and industrial_licence_steps, but a real answer exists in the index: dropped; its A question (lq4) becomes an ordinary answer question.",
+  "minwage_efd_wht_ip:7": "'WHT kwa malipo ya wasanii wa muziki' could be a royalties question: royalties_wht_rate states 10% for film, video and sound-recording royalties. Not mined in the top rows, but a plausible answer exists: dropped; its A question (wq9) becomes an ordinary answer question.",
+  "tax_admin_income_tax:25": "'kodi ya awamu nalipa kupitia M-Pesa?': the mined top row tra_pay_taxes_channel says TRA taxes are paid by mobile money, bank, card or an approved agent. That is a real answer: converted to a QUAD with F_B = tra_pay_taxes_channel (F, the provisional-tax instalments fact, holds no payment channel)."
+ },
+ "kept_triples_note": "The other 13 B0 questions stand as 'nothing answers': company_registration:15, licence_paye_sdl:7, minwage_efd_wht_ip:3, minwage_efd_wht_ip:5, non_citizen_rules:7, 9, 11, nssf:17, tax_admin_income_tax:13, 15, 23, wcf_osha:21, 23. For tax_admin_income_tax:13 the top row (tra_pay_taxes_channel) says mobile money is a channel but states no transaction fee, so the fee question is not answered by it."
+}

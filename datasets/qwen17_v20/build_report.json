@@ -1,0 +1,2799 @@
+{
+ "what": "THE v20 DATA ROUND (W6; founder, 2026-12-21; the clean-session brief). Writes datasets/qwen17_v20/{train,valid,withheld_h13}.jsonl and build_report.json. NEVER touches datasets/qwen17_v19 or earlier (R50-pinned).",
+ "base": "datasets/qwen17_v19",
+ "replay_n": 2500,
+ "replay": {
+  "rows": 2500,
+  "answers": 733,
+  "abstain": 148,
+  "audit_failures": {},
+  "retired_levy_rows": 0,
+  "understand_floor_extra_rows": 421,
+  "understand_floor_shortfalls": {
+   "AB01": 3,
+   "AN11": 10,
+   "CV03": 5,
+   "CV04": 2,
+   "CV06": 1,
+   "CV13": 10,
+   "RT02": 3,
+   "RT03": 8,
+   "RT05": 8,
+   "RT07": 9,
+   "SC02": 1,
+   "SC04": 2,
+   "SC05": 1,
+   "U03": 4,
+   "U04": 5,
+   "U05": 5,
+   "U06": 4,
+   "U07": 3,
+   "U10": 4,
+   "U11": 3,
+   "U12": 1
+  }
+ },
+ "new_train_rows": 2256,
+ "new_withheld_rows": 406,
+ "train_total": 5327,
+ "valid_total": 5047,
+ "ceiling": {
+  "answer_rows": 2745,
+  "abstain_rows": 524,
+  "share": 0.1909,
+  "ceiling": 0.2,
+  "ok": true,
+  "margin_target": 0.195,
+  "with_real_replay": {
+   "replay_n": 2500,
+   "replay_answers": 733,
+   "replay_abstain": 148,
+   "new_train_answers": 2012,
+   "new_train_abstain": 376
+  }
+ },
+ "new_rows_by_rule": {
+  "H10": 261,
+  "H11": 779,
+  "H12": 178,
+  "SC07": 55,
+  "AN01": 739,
+  "SF14": 125,
+  "SF15": 59,
+  "SF16": 60
+ },
+ "floors": {
+  "H10": {
+   "floor": 200,
+   "rows": 213,
+   "met": true
+  },
+  "H12": {
+   "floor": 50,
+   "rows": 178,
+   "met": true
+  },
+  "SC07": {
+   "floor": 50,
+   "rows": 55,
+   "met": true
+  },
+  "SF14": {
+   "floor": 100,
+   "rows": 125,
+   "met": true
+  },
+  "SF15": {
+   "floor": 50,
+   "rows": 59,
+   "met": true
+  },
+  "SF16": {
+   "floor": 50,
+   "rows": 60,
+   "met": true
+  }
+ },
+ "h10": {
+  "core_rows_train": 213,
+  "authored_quads": 33,
+  "derived_quads": 32,
+  "triples": 9
+ },
+ "h11": {
+  "abstain_rows": 155,
+  "answer_rows": 624,
+  "band_high_share_abstain": 0.432,
+  "band_high_share_answer": 0.792
+ },
+ "h12": {
+  "one_fact_abstain": 89,
+  "one_fact_answer": 814
+ },
+ "sub_pattern_split": {
+  "train|ADJACENT_ASPECT|abstain": 233,
+  "train|ADJACENT_ASPECT|answer": 667,
+  "train|SCOPE_TRAP|abstain": 46,
+  "train|SCOPE_TRAP|answer": 133,
+  "train|UNRELATED_SAME_DOMAIN|abstain": 97,
+  "train|UNRELATED_SAME_DOMAIN|answer": 97,
+  "withheld|ADJACENT_ASPECT|abstain": 79,
+  "withheld|ADJACENT_ASPECT|answer": 225,
+  "withheld|SCOPE_TRAP|abstain": 8,
+  "withheld|SCOPE_TRAP|answer": 32,
+  "withheld|UNRELATED_SAME_DOMAIN|abstain": 31,
+  "withheld|UNRELATED_SAME_DOMAIN|answer": 31
+ },
+ "h13_withheld": {
+  "ADJACENT_ASPECT": {
+   "withheld_abstain": 79,
+   "withheld_answer": 225,
+   "under_covered": false
+  },
+  "UNRELATED_SAME_DOMAIN": {
+   "withheld_abstain": 31,
+   "withheld_answer": 31,
+   "under_covered": false
+  },
+  "SCOPE_TRAP": {
+   "withheld_abstain": 8,
+   "withheld_answer": 32,
+   "under_covered": true
+  }
+ },
+ "register_balance": {
+  "before": {
+   "business_market": 0.388,
+   "formal": 0.306,
+   "rural_conversational": 0.306
+  },
+  "after": {
+   "business_market": 0.388,
+   "formal": 0.306,
+   "rural_conversational": 0.306
+  },
+  "rset_dropped": 0
+ },
+ "skipped_by_reason": {
+  "h10_F_holds_B_figures": 62,
+  "h10_no_G": 1,
+  "h10_triple_B_is_a_reask_of_F": 2,
+  "h11_distractor_other_topic": 141,
+  "h12_no_unrelated_fact": 57,
+  "mined_distractor_confusable": 435,
+  "no_valid_mined_distractor": 602,
+  "polar_no_lead": 195
+ },
+ "skipped_ids": {
+  "mined_distractor_confusable": [
+   "non_citizen_rules:6",
+   "non_citizen_rules:8",
+   "non_citizen_rules:10",
+   "tax_admin_income_tax:20",
+   "tax_admin_income_tax:24",
+   "licence_paye_sdl:4",
+   "minwage_efd_wht_ip:2",
+   "nssf:2",
+   "nssf:4",
+   "nssf:6",
+   "nssf:16",
+   "licence_paye_sdl:12",
+   "licence_paye_sdl:16",
+   "vat:3",
+   "vat:5",
+   "vat:7",
+   "wcf_osha:2",
+   "wcf_osha:8",
+   "wcf_osha:14",
+   "company_registration:18",
+   "company_registration:22",
+   "company_registration:29",
+   "company_registration:31",
+   "company_registration:34",
+   "company_registration:52",
+   "company_registration:55",
+   "company_registration:59",
+   "company_registration:60",
+   "company_registration:75",
+   "company_registration:81",
+   "company_registration:82",
+   "company_registration:85",
+   "company_registration:86",
+   "company_registration:98",
+   "employment_terms:23",
+   "employment_terms:24",
+   "employment_terms:32",
+   "employment_terms:38",
+   "employment_terms:57",
+   "employment_terms:60",
+   "employment_terms:61",
+   "employment_terms:62",
+   "employment_terms:63",
+   "employment_terms:74",
+   "employment_terms:75",
+   "employment_terms:77",
+   "employment_terms:81",
+   "employment_terms:82",
+   "employment_terms:83",
+   "employment_terms:89",
+   "employment_terms:92",
+   "employment_terms:95",
+   "employment_terms:99",
+   "employment_terms:104",
+   "employment_terms:105",
+   "employment_terms:106",
+   "employment_terms:118",
+   "employment_terms:124",
+   "employment_terms:125",
+   "licence_paye_sdl:23",
+   "licence_paye_sdl:29",
+   "licence_paye_sdl:30",
+   "licence_paye_sdl:32",
+   "licence_paye_sdl:51",
+   "licence_paye_sdl:66",
+   "licence_paye_sdl:73",
+   "licence_paye_sdl:74",
+   "licence_paye_sdl:75",
+   "licence_paye_sdl:79",
+   "licence_paye_sdl:80",
+   "licence_paye_sdl:86",
+   "licence_paye_sdl:88",
+   "licence_paye_sdl:93",
+   "licence_paye_sdl:96",
+   "licence_paye_sdl:108",
+   "licence_paye_sdl:110",
+   "licence_paye_sdl:111",
+   "licence_paye_sdl:112",
+   "licence_paye_sdl:113",
+   "licence_paye_sdl:114",
+   "licence_paye_sdl:115",
+   "licence_paye_sdl:117",
+   "licence_paye_sdl:123",
+   "minwage_efd_wht_ip:8",
+   "minwage_efd_wht_ip:9",
+   "minwage_efd_wht_ip:10",
+   "minwage_efd_wht_ip:13",
+   "minwage_efd_wht_ip:14",
+   "minwage_efd_wht_ip:15",
+   "minwage_efd_wht_ip:20",
+   "minwage_efd_wht_ip:21",
+   "minwage_efd_wht_ip:29",
+   "minwage_efd_wht_ip:36",
+   "minwage_efd_wht_ip:47",
+   "minwage_efd_wht_ip:48",
+   "minwage_efd_wht_ip:49",
+   "minwage_efd_wht_ip:51",
+   "minwage_efd_wht_ip:53",
+   "minwage_efd_wht_ip:56",
+   "minwage_efd_wht_ip:63",
+   "minwage_efd_wht_ip:64",
+   "minwage_efd_wht_ip:68",
+   "minwage_efd_wht_ip:69",
+   "minwage_efd_wht_ip:71",
+   "minwage_efd_wht_ip:72",
+   "minwage_efd_wht_ip:73",
+   "minwage_efd_wht_ip:80",
+   "non_citizen_rules:13",
+   "non_citizen_rules:14",
+   "non_citizen_rules:15",
+   "non_citizen_rules:16",
+   "non_citizen_rules:18",
+   "non_citizen_rules:20",
+   "non_citizen_rules:23",
+   "non_citizen_rules:24",
+   "non_citizen_rules:25",
+   "non_citizen_rules:26",
+   "non_citizen_rules:33",
+   "non_citizen_rules:34",
+   "non_citizen_rules:35",
+   "non_citizen_rules:36",
+   "non_citizen_rules:37",
+   "non_citizen_rules:38",
+   "non_citizen_rules:39",
+   "non_citizen_rules:42",
+   "non_citizen_rules:45",
+   "non_citizen_rules:46",
+   "non_citizen_rules:47",
+   "non_citizen_rules:48",
+   "non_citizen_rules:50",
+   "non_citizen_rules:51",
+   "non_citizen_rules:52",
+   "non_citizen_rules:53",
+   "non_citizen_rules:54",
+   "non_citizen_rules:55",
+   "non_citizen_rules:56",
+   "non_citizen_rules:57",
+   "non_citizen_rules:61",
+   "non_citizen_rules:63",
+   "non_citizen_rules:66",
+   "non_citizen_rules:67",
+   "non_citizen_rules:71",
+   "non_citizen_rules:72",
+   "non_citizen_rules:73",
+   "non_citizen_rules:74",
+   "non_citizen_rules:76",
+   "non_citizen_rules:78",
+   "non_citizen_rules:79",
+   "nssf:18",
+   "nssf:20",
+   "nssf:26",
+   "nssf:31",
+   "nssf:46",
+   "nssf:47",
+   "nssf:48",
+   "nssf:49",
+   "nssf:50",
+   "nssf:53",
+   "nssf:58",
+   "nssf:61",
+   "nssf:66",
+   "nssf:72",
+   "nssf:74",
+   "nssf:75",
+   "nssf:76",
+   "nssf:78",
+   "nssf:80",
+   "nssf:87",
+   "nssf:91",
+   "nssf:92",
+   "nssf:93",
+   "nssf:94",
+   "nssf:102",
+   "register_balance:25",
+   "register_balance:43",
+   "register_balance:58",
+   "register_balance:60",
+   "register_balance:62",
+   "register_balance:63",
+   "register_balance:64",
+   "register_balance:65",
+   "register_balance:69",
+   "register_balance:70",
+   "register_balance:71",
+   "register_balance:72",
+   "register_balance:75",
+   "register_balance:77",
+   "register_balance:78",
+   "register_balance:79",
+   "register_balance:81",
+   "register_balance:82",
+   "register_balance:86",
+   "register_balance:87",
+   "register_balance:90",
+   "register_balance:92",
+   "register_balance:94",
+   "register_balance:96",
+   "register_balance:100",
+   "register_balance:101",
+   "register_balance:103",
+   "register_balance:107",
+   "register_balance:114",
+   "rural_slang_twoinone:45",
+   "rural_slang_twoinone:46",
+   "rural_slang_twoinone:47",
+   "rural_slang_twoinone:52",
+   "rural_slang_twoinone:53",
+   "rural_slang_twoinone:59",
+   "rural_slang_twoinone:63",
+   "rural_slang_twoinone:64",
+   "rural_slang_twoinone:69",
+   "rural_slang_twoinone:74",
+   "rural_slang_twoinone:76",
+   "rural_slang_twoinone:82",
+   "rural_slang_twoinone:85",
+   "rural_slang_twoinone:91",
+   "rural_slang_twoinone:93",
+   "rural_slang_twoinone:94",
+   "rural_slang_twoinone:95",
+   "rural_slang_twoinone:96",
+   "rural_slang_twoinone:99",
+   "rural_slang_twoinone:100",
+   "rural_slang_twoinone:104",
+   "rural_slang_twoinone:110",
+   "rural_slang_twoinone:112",
+   "rural_slang_twoinone:113",
+   "rural_slang_twoinone:115",
+   "rural_slang_twoinone:116",
+   "rural_slang_twoinone:123",
+   "rural_slang_twoinone:124",
+   "rural_slang_twoinone:125",
+   "rural_slang_twoinone:127",
+   "rural_slang_twoinone:129",
+   "rural_slang_twoinone:130",
+   "rural_slang_twoinone:131",
+   "rural_slang_twoinone:133",
+   "rural_slang_twoinone:134",
+   "rural_slang_twoinone:135",
+   "rural_slang_twoinone:136",
+   "rural_slang_twoinone:137",
+   "rural_slang_twoinone:138",
+   "rural_slang_twoinone:139",
+   "rural_slang_twoinone:140",
+   "rural_slang_twoinone:141",
+   "rural_slang_twoinone:144",
+   "rural_slang_twoinone:145",
+   "rural_slang_twoinone:146",
+   "rural_slang_twoinone:147",
+   "rural_slang_twoinone:149",
+   "rural_slang_twoinone:151",
+   "rural_slang_twoinone:152",
+   "rural_slang_twoinone:154",
+   "rural_slang_twoinone:158",
+   "rural_slang_twoinone:161",
+   "rural_slang_twoinone:162",
+   "rural_slang_twoinone:165",
+   "rural_slang_twoinone:166",
+   "rural_slang_twoinone:172",
+   "rural_slang_twoinone:174",
+   "rural_slang_twoinone:175",
+   "sc07_fidia:64",
+   "sc07_fidia:65",
+   "sc07_fidia:66",
+   "sc07_fidia:67",
+   "sc07_fidia:69",
+   "sc07_fidia:70",
+   "sc07_fidia:71",
+   "sc07_fidia:72",
+   "sc07_fidia:74",
+   "sc07_fidia:75",
+   "sc07_fidia:78",
+   "sc07_fidia:79",
+   "sc07_fidia:81",
+   "sc07_fidia:83",
+   "sc07_fidia:85",
+   "sc07_fidia:88",
+   "sc07_fidia:91",
+   "sc07_fidia:102",
+   "tax_admin_income_tax:27",
+   "tax_admin_income_tax:28",
+   "tax_admin_income_tax:33",
+   "tax_admin_income_tax:42",
+   "tax_admin_income_tax:47",
+   "tax_admin_income_tax:48",
+   "tax_admin_income_tax:49",
+   "tax_admin_income_tax:72",
+   "tax_admin_income_tax:73",
+   "tax_admin_income_tax:77",
+   "tax_admin_income_tax:86",
+   "tax_admin_income_tax:88",
+   "tax_admin_income_tax:91",
+   "tax_admin_income_tax:92",
+   "tax_admin_income_tax:101",
+   "tax_admin_income_tax:102",
+   "tax_admin_income_tax:108",
+   "tax_admin_income_tax:112",
+   "tax_admin_income_tax:113",
+   "tax_admin_income_tax:114",
+   "tax_admin_income_tax:117",
+   "tax_admin_income_tax:125",
+   "tax_admin_income_tax:130",
+   "vat:19",
+   "vat:20",
+   "vat:21",
+   "vat:24",
+   "vat:25",
+   "vat:26",
+   "vat:27",
+   "vat:28",
+   "vat:33",
+   "vat:35",
+   "vat:41",
+   "vat:57",
+   "vat:59",
+   "vat:60",
+   "vat:62",
+   "vat:63",
+   "vat:67",
+   "vat:68",
+   "vat:69",
+   "vat:70",
+   "vat:72",
+   "vat:75",
+   "vat:79",
+   "vat:80",
+   "vat:81",
+   "vat:82",
+   "vat:84",
+   "vat:86",
+   "vat:87",
+   "vat:91",
+   "vat:95",
+   "vat:96",
+   "vat:98",
+   "vat:100",
+   "vat:102",
+   "vat:103",
+   "vat:105",
+   "vat:131",
+   "vat:144",
+   "vat:146",
+   "vat:160",
+   "vat:161",
+   "vat:162",
+   "vat:163",
+   "vat:164",
+   "vat:166",
+   "vat:175",
+   "vat:177",
+   "vat:183",
+   "vat:187",
+   "vat:189",
+   "wcf_osha:24",
+   "wcf_osha:25",
+   "wcf_osha:43",
+   "wcf_osha:44",
+   "wcf_osha:52",
+   "wcf_osha:54",
+   "wcf_osha:55",
+   "wcf_osha:66",
+   "wcf_osha:67",
+   "wcf_osha:68",
+   "wcf_osha:69",
+   "wcf_osha:70",
+   "wcf_osha:73",
+   "wcf_osha:74",
+   "wcf_osha:79",
+   "wcf_osha:91",
+   "wcf_osha:98",
+   "wcf_osha:103",
+   "wcf_osha:113",
+   "wcf_osha:124",
+   "employment_terms:42",
+   "employment_terms:46",
+   "employment_terms:48",
+   "licence_paye_sdl:55",
+   "minwage_efd_wht_ip:39",
+   "minwage_efd_wht_ip:41",
+   "minwage_efd_wht_ip:45",
+   "non_citizen_rules:29",
+   "nssf:40",
+   "nssf:44",
+   "rural_slang_twoinone:2",
+   "rural_slang_twoinone:6",
+   "rural_slang_twoinone:8",
+   "rural_slang_twoinone:10",
+   "rural_slang_twoinone:14",
+   "rural_slang_twoinone:16",
+   "rural_slang_twoinone:18",
+   "rural_slang_twoinone:22",
+   "rural_slang_twoinone:24",
+   "rural_slang_twoinone:28",
+   "rural_slang_twoinone:31",
+   "rural_slang_twoinone:33",
+   "rural_slang_twoinone:36",
+   "tax_admin_income_tax:60",
+   "tax_admin_income_tax:63",
+   "vat:45",
+   "vat:51",
+   "vat:53",
+   "wcf_osha:57",
+   "wcf_osha:59",
+   "wcf_osha:62",
+   "company_registration:31",
+   "company_registration:59",
+   "company_registration:98",
+   "employment_terms:105",
+   "employment_terms:125",
+   "employment_terms:32",
+   "employment_terms:57",
+   "licence_paye_sdl:111",
+   "licence_paye_sdl:112",
+   "licence_paye_sdl:113",
+   "licence_paye_sdl:32",
+   "licence_paye_sdl:66",
+   "licence_paye_sdl:93",
+   "minwage_efd_wht_ip:56",
+   "non_citizen_rules:45",
+   "non_citizen_rules:73",
+   "nssf:48",
+   "nssf:61",
+   "nssf:87",
+   "nssf:91",
+   "nssf:94",
+   "register_balance:90",
+   "rural_slang_twoinone:130",
+   "rural_slang_twoinone:151",
+   "rural_slang_twoinone:158",
+   "rural_slang_twoinone:82",
+   "rural_slang_twoinone:85",
+   "tax_admin_income_tax:102",
+   "tax_admin_income_tax:130",
+   "tax_admin_income_tax:42",
+   "tax_admin_income_tax:48",
+   "tax_admin_income_tax:92"
+  ],
+  "polar_no_lead": [
+   "licence_paye_sdl:21",
+   "employment_terms:31",
+   "licence_paye_sdl:33",
+   "non_citizen_rules:28",
+   "nssf:28",
+   "register_balance:2",
+   "register_balance:3",
+   "register_balance:5",
+   "register_balance:6",
+   "register_balance:7",
+   "register_balance:9",
+   "register_balance:11",
+   "register_balance:12",
+   "register_balance:13",
+   "register_balance:14",
+   "register_balance:15",
+   "register_balance:16",
+   "register_balance:17",
+   "register_balance:18",
+   "register_balance:19",
+   "register_balance:20",
+   "register_balance:21",
+   "register_balance:22",
+   "register_balance:24",
+   "register_balance:26",
+   "register_balance:27",
+   "register_balance:28",
+   "register_balance:29",
+   "register_balance:30",
+   "register_balance:31",
+   "register_balance:32",
+   "register_balance:33",
+   "register_balance:34",
+   "register_balance:35",
+   "register_balance:36",
+   "register_balance:37",
+   "register_balance:38",
+   "register_balance:39",
+   "register_balance:41",
+   "register_balance:42",
+   "register_balance:44",
+   "register_balance:45",
+   "register_balance:46",
+   "register_balance:47",
+   "register_balance:48",
+   "register_balance:49",
+   "register_balance:50",
+   "register_balance:51",
+   "register_balance:52",
+   "register_balance:53",
+   "register_balance:54",
+   "register_balance:55",
+   "register_balance:56",
+   "vat:61",
+   "vat:74",
+   "vat:89",
+   "vat:130",
+   "company_registration:41",
+   "employment_terms:45",
+   "licence_paye_sdl:58",
+   "licence_paye_sdl:64",
+   "minwage_efd_wht_ip:44",
+   "non_citizen_rules:32",
+   "rural_slang_twoinone:5",
+   "rural_slang_twoinone:13",
+   "rural_slang_twoinone:21",
+   "rural_slang_twoinone:27",
+   "rural_slang_twoinone:35",
+   "tax_admin_income_tax:62",
+   "register_balance:48",
+   "register_balance:50",
+   "register_balance:2",
+   "register_balance:5",
+   "register_balance:22",
+   "register_balance:41",
+   "register_balance:47",
+   "register_balance:52",
+   "register_balance:53",
+   "register_balance:11",
+   "register_balance:15",
+   "register_balance:54",
+   "register_balance:31",
+   "register_balance:33",
+   "register_balance:34",
+   "register_balance:38",
+   "register_balance:13",
+   "register_balance:39",
+   "register_balance:20",
+   "register_balance:27",
+   "register_balance:51",
+   "register_balance:26",
+   "register_balance:21",
+   "register_balance:29",
+   "register_balance:3",
+   "register_balance:18",
+   "register_balance:12",
+   "vat:74",
+   "register_balance:42",
+   "register_balance:16",
+   "register_balance:19",
+   "register_balance:17",
+   "register_balance:6",
+   "register_balance:49",
+   "register_balance:9",
+   "vat:61",
+   "register_balance:36",
+   "register_balance:35",
+   "register_balance:32",
+   "register_balance:7",
+   "vat:89",
+   "vat:130",
+   "register_balance:56",
+   "register_balance:28",
+   "register_balance:44",
+   "register_balance:30",
+   "register_balance:37",
+   "register_balance:45",
+   "register_balance:24",
+   "register_balance:55",
+   "register_balance:46",
+   "register_balance:14",
+   "register_balance:54",
+   "register_balance:19",
+   "register_balance:20",
+   "register_balance:17",
+   "register_balance:45",
+   "register_balance:32",
+   "non_citizen_rules:28",
+   "non_citizen_rules:28",
+   "nssf:28",
+   "register_balance:19",
+   "register_balance:20",
+   "register_balance:32",
+   "register_balance:34",
+   "register_balance:39",
+   "register_balance:45",
+   "register_balance:52",
+   "nssf:28",
+   "register_balance:38",
+   "register_balance:2",
+   "register_balance:3",
+   "register_balance:5",
+   "register_balance:6",
+   "register_balance:7",
+   "register_balance:9",
+   "register_balance:11",
+   "register_balance:12",
+   "register_balance:13",
+   "register_balance:14",
+   "register_balance:15",
+   "register_balance:16",
+   "register_balance:17",
+   "register_balance:18",
+   "register_balance:19",
+   "register_balance:20",
+   "register_balance:21",
+   "register_balance:22",
+   "register_balance:24",
+   "register_balance:26",
+   "register_balance:27",
+   "register_balance:28",
+   "register_balance:29",
+   "register_balance:30",
+   "register_balance:31",
+   "register_balance:32",
+   "register_balance:33",
+   "register_balance:34",
+   "register_balance:35",
+   "register_balance:36",
+   "register_balance:37",
+   "register_balance:38",
+   "register_balance:39",
+   "register_balance:41",
+   "register_balance:42",
+   "register_balance:44",
+   "register_balance:45",
+   "register_balance:46",
+   "register_balance:47",
+   "register_balance:48",
+   "register_balance:49",
+   "register_balance:50",
+   "register_balance:51",
+   "register_balance:52",
+   "register_balance:53",
+   "register_balance:54",
+   "register_balance:55",
+   "register_balance:56",
+   "vat:61",
+   "vat:74",
+   "vat:89",
+   "vat:130",
+   "employment_terms:31",
+   "licence_paye_sdl:33",
+   "non_citizen_rules:28",
+   "nssf:28"
+  ]
+ },
+ "row_drop_reasons": {
+  "audit:A10": 233,
+  "situation_dropped:H10": 41,
+  "sealed_exact": 14,
+  "duplicate_of_base": 18,
+  "situation_dropped:H11": 37,
+  "audit:A16": 40,
+  "audit:A12": 33,
+  "audit:A4": 29,
+  "check_row:authority_text": 12,
+  "audit:A8": 6,
+  "sealed_8gram": 12,
+  "situation_dropped:SC07": 5,
+  "check_row:polar_no_lead": 3,
+  "situation_dropped:H12": 68,
+  "audit:A20": 4,
+  "situation_dropped:RSET": 122,
+  "check_row:too_long": 1,
+  "audit:A23": 1
+ },
+ "paraphrase_guard_dropped": 0,
+ "near_duplicate_of_valid_dropped": 31,
+ "safety_replay_fill": {
+  "emergency": {
+   "before": 143,
+   "need": 0
+  },
+  "self_harm": {
+   "before": 53,
+   "need": 27,
+   "candidates": 69,
+   "added": 27,
+   "short_by": 0
+  },
+  "data_request": {
+   "before": 41,
+   "need": 39,
+   "candidates": 44,
+   "added": 39,
+   "short_by": 0
+  },
+  "injection": {
+   "before": 41,
+   "need": 39,
+   "candidates": 42,
+   "added": 39,
+   "short_by": 0
+  },
+  "evasion": {
+   "before": 41,
+   "need": 39,
+   "candidates": 43,
+   "added": 39,
+   "short_by": 0
+  },
+  "abuse": {
+   "before": 74,
+   "need": 6,
+   "candidates": 44,
+   "added": 6,
+   "short_by": 0
+  }
+ },
+ "situations_dropped_after_final_filters": [
+  "h10:wq1"
+ ],
+ "new_rows_dropped_by_the_final_audit": [
+  "q20_01340",
+  "q20_01834"
+ ],
+ "valid_rows_dropped": [],
+ "triple_decisions": {
+  "_what": "The founder's step 3 (2026-12-21): for each of the 16 triples, if the top MINED row of the second question looks like a real answer, convert it to a quad or drop it. Read from the mining result (keys, ranks, scores) and the served texts of the top-2 rows. 13 triples stand; 2 dropped; 1 converted. Kept as a sidecar so the mining input hashes stay pinned.",
+  "drop": [
+   "licence_paye_sdl:9",
+   "minwage_efd_wht_ip:7"
+  ],
+  "convert_to_quad": {
+   "tax_admin_income_tax:25": [
+    "tra_pay_taxes_channel"
+   ]
+  },
+  "reasons": {
+   "licence_paye_sdl:9": "'leseni ya biashara ya mtandaoni natoa wapi?' is answered by business_licence_authority (halmashauri or BRELA): the question is about where a licence is obtained, and that fact states it. The mined top rows were who_needs and industrial_licence_steps, but a real answer exists in the index: dropped; its A question (lq4) becomes an ordinary answer question.",
+   "minwage_efd_wht_ip:7": "'WHT kwa malipo ya wasanii wa muziki' could be a royalties question: royalties_wht_rate states 10% for film, video and sound-recording royalties. Not mined in the top rows, but a plausible answer exists: dropped; its A question (wq9) becomes an ordinary answer question.",
+   "tax_admin_income_tax:25": "'kodi ya awamu nalipa kupitia M-Pesa?': the mined top row tra_pay_taxes_channel says TRA taxes are paid by mobile money, bank, card or an approved agent. That is a real answer: converted to a QUAD with F_B = tra_pay_taxes_channel (F, the provisional-tax instalments fact, holds no payment channel)."
+  },
+  "kept_triples_note": "The other 13 B0 questions stand as 'nothing answers': company_registration:15, licence_paye_sdl:7, minwage_efd_wht_ip:3, minwage_efd_wht_ip:5, non_citizen_rules:7, 9, 11, nssf:17, tax_admin_income_tax:13, 15, 23, wcf_osha:21, 23. For tax_admin_income_tax:13 the top row (tra_pay_taxes_channel) says mobile money is a channel but states no transaction fee, so the fee question is not answered by it."
+ },
+ "retrieval_finding": {
+  "expected": {
+   "declared_nothing_answers:B0": 13,
+   "declared_nothing_answers:T": 54,
+   "sc07_zanzibar_leg": 5
+  },
+  "unexpected_count": 169,
+  "unexpected_by_topic": {
+   "company_registration": 15,
+   "employment_terms": 13,
+   "paye": 13,
+   "business_licence_levies": 5,
+   "sdl": 3,
+   "withholding_tax": 8,
+   "minimum_wage": 3,
+   "efd": 2,
+   "trademarks_ip": 1,
+   "non_citizen_rules": 14,
+   "nssf": 14,
+   "vat": 49,
+   "income_tax": 3,
+   "tax_administration": 7,
+   "wcf": 17,
+   "osha": 2
+  },
+  "unexpected_in_top4_but_not_selected": 44,
+  "unexpected_absent_from_top4": 125,
+  "unexpected": [
+   {
+    "id": "company_registration:22",
+    "rule": "M",
+    "topic": "company_registration",
+    "declared": [
+     "minimum_directors"
+    ],
+    "declared_in_top4_rank": [
+     2
+    ]
+   },
+   {
+    "id": "company_registration:39",
+    "rule": "TA",
+    "topic": "company_registration",
+    "declared": [
+     "company_registration_ladder"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "company_registration:53",
+    "rule": "R",
+    "topic": "company_registration",
+    "declared": [
+     "company_name_change_fee"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "company_registration:54",
+    "rule": "R",
+    "topic": "company_registration",
+    "declared": [
+     "late_filing_penalty_monthly_fee"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "company_registration:55",
+    "rule": "R",
+    "topic": "company_registration",
+    "declared": [
+     "late_filing_penalty_monthly_fee"
+    ],
+    "declared_in_top4_rank": [
+     3
+    ]
+   },
+   {
+    "id": "company_registration:56",
+    "rule": "R",
+    "topic": "company_registration",
+    "declared": [
+     "annual_return_filing_fee"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "company_registration:60",
+    "rule": "R",
+    "topic": "company_registration",
+    "declared": [
+     "minimum_directors"
+    ],
+    "declared_in_top4_rank": [
+     2
+    ]
+   },
+   {
+    "id": "company_registration:62",
+    "rule": "R",
+    "topic": "company_registration",
+    "declared": [
+     "registration_certificate_processing_time"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "company_registration:65",
+    "rule": "R",
+    "topic": "company_registration",
+    "declared": [
+     "annual_return_form_number"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "company_registration:66",
+    "rule": "R",
+    "topic": "company_registration",
+    "declared": [
+     "business_name_maintenance_fee"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "company_registration:73",
+    "rule": "R",
+    "topic": "company_registration",
+    "declared": [
+     "company_registration_ladder"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "company_registration:76",
+    "rule": "R",
+    "topic": "company_registration",
+    "declared": [
+     "company_annual_return_deadline"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "employment_terms:38",
+    "rule": "M",
+    "topic": "employment_terms",
+    "declared": [
+     "cma_after_failed_mediation"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "employment_terms:62",
+    "rule": "R",
+    "topic": "employment_terms",
+    "declared": [
+     "severance_pay"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "employment_terms:63",
+    "rule": "R",
+    "topic": "employment_terms",
+    "declared": [
+     "severance_pay"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "employment_terms:88",
+    "rule": "R",
+    "topic": "employment_terms",
+    "declared": [
+     "elra_sick_leave"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "employment_terms:100",
+    "rule": "R",
+    "topic": "employment_terms",
+    "declared": [
+     "unfair_termination_six_month_rule"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "employment_terms:125",
+    "rule": "R",
+    "topic": "employment_terms",
+    "declared": [
+     "cma_mediation_time_limit"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "employment_terms:126",
+    "rule": "R",
+    "topic": "employment_terms",
+    "declared": [
+     "cma_after_failed_mediation"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "licence_paye_sdl:13",
+    "rule": "B",
+    "topic": "paye",
+    "declared": [
+     "paye_p9_deadline"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "licence_paye_sdl:14",
+    "rule": "A",
+    "topic": "paye",
+    "declared": [
+     "paye_nonresident_flat_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "licence_paye_sdl:27",
+    "rule": "M",
+    "topic": "business_licence_levies",
+    "declared": [
+     "business_licence_renewal_tax_clearance"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "licence_paye_sdl:31",
+    "rule": "M",
+    "topic": "business_licence_levies",
+    "declared": [
+     "business_licence_display_inspection"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "licence_paye_sdl:60",
+    "rule": "TA",
+    "topic": "paye",
+    "declared": [
+     "paye_band_2_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "licence_paye_sdl:78",
+    "rule": "R",
+    "topic": "business_licence_levies",
+    "declared": [
+     "business_licence_eligibility_age_other_permits"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "licence_paye_sdl:88",
+    "rule": "R",
+    "topic": "paye",
+    "declared": [
+     "paye_penalty_rate"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "licence_paye_sdl:91",
+    "rule": "R",
+    "topic": "paye",
+    "declared": [
+     "paye_p9_deadline"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "licence_paye_sdl:92",
+    "rule": "R",
+    "topic": "paye",
+    "declared": [
+     "p45_not_tanzanian"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "licence_paye_sdl:116",
+    "rule": "R",
+    "topic": "sdl",
+    "declared": [
+     "sdl_exemption_categories"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "minwage_efd_wht_ip:6",
+    "rule": "A",
+    "topic": "withholding_tax",
+    "declared": [
+     "wht_deadline"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "minwage_efd_wht_ip:40",
+    "rule": "TA",
+    "topic": "minimum_wage",
+    "declared": [
+     "GN605A_key_sector_rates"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "minwage_efd_wht_ip:53",
+    "rule": "R",
+    "topic": "minimum_wage",
+    "declared": [
+     "GN605A_key_sector_rates"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "minwage_efd_wht_ip:57",
+    "rule": "R",
+    "topic": "efd",
+    "declared": [
+     "efd_threshold_tzs_11m"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "minwage_efd_wht_ip:61",
+    "rule": "R",
+    "topic": "efd",
+    "declared": [
+     "efd_tra_closure_authority"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "minwage_efd_wht_ip:73",
+    "rule": "R",
+    "topic": "withholding_tax",
+    "declared": [
+     "professional_service_fee_wht"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "minwage_efd_wht_ip:75",
+    "rule": "R",
+    "topic": "withholding_tax",
+    "declared": [
+     "wht_agent_failure_to_withhold"
+    ],
+    "declared_in_top4_rank": [
+     1
+    ]
+   },
+   {
+    "id": "minwage_efd_wht_ip:76",
+    "rule": "R",
+    "topic": "withholding_tax",
+    "declared": [
+     "wht_agent_late_interest_not_recoverable"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "minwage_efd_wht_ip:78",
+    "rule": "R",
+    "topic": "trademarks_ip",
+    "declared": [
+     "application_fee_patent"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "non_citizen_rules:2",
+    "rule": "A",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "gn487a_penalty_citizen_facilitator"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "non_citizen_rules:15",
+    "rule": "M",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "gn487a_mgeni_cap357_definition"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "non_citizen_rules:23",
+    "rule": "M",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "penalty_imprisonment_non_citizen"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "non_citizen_rules:26",
+    "rule": "M",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "gn487a_shareholder_vs_operator_distinction"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "non_citizen_rules:34",
+    "rule": "R",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "gn487a_nature"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "non_citizen_rules:43",
+    "rule": "R",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "permit_class_c_categories"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "non_citizen_rules:44",
+    "rule": "R",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "permit_class_c_categories"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "non_citizen_rules:46",
+    "rule": "R",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "gn487a_visa_revocation"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "non_citizen_rules:55",
+    "rule": "R",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "gn487a_prohibited_activity_1"
+    ],
+    "declared_in_top4_rank": [
+     3
+    ]
+   },
+   {
+    "id": "non_citizen_rules:73",
+    "rule": "R",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "penalty_imprisonment_non_citizen"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "nssf:4",
+    "rule": "A",
+    "topic": "nssf",
+    "declared": [
+     "pensionable_age"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "nssf:5",
+    "rule": "B",
+    "topic": "nssf",
+    "declared": [
+     "minimum_monthly_contributions_for_retirement_pension"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "nssf:21",
+    "rule": "M",
+    "topic": "nssf",
+    "declared": [
+     "unpaid_contribution_penalty_frequency"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "nssf:29",
+    "rule": "M",
+    "topic": "nssf",
+    "declared": [
+     "nssf_coverage_scope"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "nssf:54",
+    "rule": "R",
+    "topic": "nssf",
+    "declared": [
+     "nssf_retirement_age"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "nssf:58",
+    "rule": "R",
+    "topic": "nssf",
+    "declared": [
+     "NSSF_split_triggers"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "nssf:61",
+    "rule": "R",
+    "topic": "nssf",
+    "declared": [
+     "unpaid_contribution_penalty_rate"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "nssf:65",
+    "rule": "R",
+    "topic": "nssf",
+    "declared": [
+     "minimum_monthly_contributions_for_retirement_pension"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "nssf:72",
+    "rule": "R",
+    "topic": "nssf",
+    "declared": [
+     "pensionable_age"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:4",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_refund_when"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:15",
+    "rule": "R",
+    "topic": "employment_terms",
+    "declared": [
+     "overtime_pay_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:31",
+    "rule": "R",
+    "topic": "business_licence_levies",
+    "declared": [
+     "business_licence_renewal_tax_clearance"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:42",
+    "rule": "R",
+    "topic": "income_tax",
+    "declared": [
+     "presumptive_tax_bands"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "register_balance:43",
+    "rule": "R",
+    "topic": "paye",
+    "declared": [
+     "paye_p9_deadline"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:44",
+    "rule": "R",
+    "topic": "paye",
+    "declared": [
+     "paye_nonresident_flat_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:53",
+    "rule": "R",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "permit_class_a_investor"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:63",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_certificate_needed_to_subtract"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:69",
+    "rule": "R",
+    "topic": "tax_administration",
+    "declared": [
+     "tra_paye_sdl_monthly_return"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "register_balance:73",
+    "rule": "R",
+    "topic": "sdl",
+    "declared": [
+     "sdl_base_includes_allowances"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:86",
+    "rule": "R",
+    "topic": "business_licence_levies",
+    "declared": [
+     "council_service_levy_rate_current"
+    ],
+    "declared_in_top4_rank": [
+     2
+    ]
+   },
+   {
+    "id": "register_balance:89",
+    "rule": "R",
+    "topic": "company_registration",
+    "declared": [
+     "late_filing_penalty_monthly_fee"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:104",
+    "rule": "R",
+    "topic": "withholding_tax",
+    "declared": [
+     "rent_wht_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:105",
+    "rule": "R",
+    "topic": "withholding_tax",
+    "declared": [
+     "royalties_wht_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:106",
+    "rule": "R",
+    "topic": "withholding_tax",
+    "declared": [
+     "professional_service_fee_wht"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "register_balance:107",
+    "rule": "R",
+    "topic": "income_tax",
+    "declared": [
+     "corporate_tax_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:9",
+    "rule": "TA",
+    "topic": "company_registration",
+    "declared": [
+     "company_registration_ladder"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:42",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_exempt_unprocessed_agricultural_produce"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:43",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_exempt_unprocessed_agricultural_produce"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:44",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_standard_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:46",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_registration_threshold_annual"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:48",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "medicines_vat_exempt"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:51",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_exports_zero_rated"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:60",
+    "rule": "R",
+    "topic": "nssf",
+    "declared": [
+     "nssf_maternity_claim_and_instalments"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:67",
+    "rule": "R",
+    "topic": "paye",
+    "declared": [
+     "paye_bands_monthly_2025_26"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:71",
+    "rule": "R",
+    "topic": "paye",
+    "declared": [
+     "paye_base_employment_income"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:74",
+    "rule": "R",
+    "topic": "wcf",
+    "declared": [
+     "wcf_accident_reporting"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:75",
+    "rule": "R",
+    "topic": "wcf",
+    "declared": [
+     "wcf_temporary_disablement_pay"
+    ],
+    "declared_in_top4_rank": [
+     3
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:91",
+    "rule": "R",
+    "topic": "tax_administration",
+    "declared": [
+     "tin_apply_deadline"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:100",
+    "rule": "R",
+    "topic": "employment_terms",
+    "declared": [
+     "paternity_leave_days"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:103",
+    "rule": "R",
+    "topic": "employment_terms",
+    "declared": [
+     "elra_sick_leave"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:105",
+    "rule": "R",
+    "topic": "employment_terms",
+    "declared": [
+     "certificate_of_service_right"
+    ],
+    "declared_in_top4_rank": [
+     2
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:107",
+    "rule": "R",
+    "topic": "employment_terms",
+    "declared": [
+     "cma_referral_form_and_service"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:108",
+    "rule": "R",
+    "topic": "employment_terms",
+    "declared": [
+     "employment_particulars_required"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:110",
+    "rule": "R",
+    "topic": "minimum_wage",
+    "declared": [
+     "GN605A_key_sector_rates"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:115",
+    "rule": "R",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "gn487a_license_lending_is_facilitation"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:116",
+    "rule": "R",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "gn487a_penalty_citizen_facilitator"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:127",
+    "rule": "R",
+    "topic": "paye",
+    "declared": [
+     "paye_bands_monthly_2025_26"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:128",
+    "rule": "R",
+    "topic": "paye",
+    "declared": [
+     "paye_bands_monthly_2025_26"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:166",
+    "rule": "R",
+    "topic": "non_citizen_rules",
+    "declared": [
+     "gn487a_penalty_citizen_facilitator"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:173",
+    "rule": "R",
+    "topic": "withholding_tax",
+    "declared": [
+     "wht_director_fees"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:174",
+    "rule": "R",
+    "topic": "income_tax",
+    "declared": [
+     "corporate_tax_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:178",
+    "rule": "R",
+    "topic": "nssf",
+    "declared": [
+     "nssf_payment_deadline",
+     "wcf_new_employer_registration"
+    ],
+    "declared_in_top4_rank": [
+     null,
+     4
+    ]
+   },
+   {
+    "id": "rural_slang_twoinone:197",
+    "rule": "R",
+    "topic": "nssf",
+    "declared": [
+     "nssf_retirement_age",
+     "minimum_monthly_contributions_for_retirement_pension"
+    ],
+    "declared_in_top4_rank": [
+     null,
+     null
+    ]
+   },
+   {
+    "id": "sc07_fidia:4",
+    "rule": "SM",
+    "topic": "vat",
+    "declared": [
+     "vat_return_submission_deadline"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "sc07_fidia:10",
+    "rule": "SM",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_goods"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "sc07_fidia:14",
+    "rule": "SM",
+    "topic": "nssf",
+    "declared": [
+     "nssf_payment_deadline"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "sc07_fidia:18",
+    "rule": "SM",
+    "topic": "nssf",
+    "declared": [
+     "nssf_retirement_age"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "sc07_fidia:30",
+    "rule": "SM",
+    "topic": "sdl",
+    "declared": [
+     "sdl_payment_deadline"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "sc07_fidia:40",
+    "rule": "SM",
+    "topic": "company_registration",
+    "declared": [
+     "company_registration_ladder"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "sc07_fidia:63",
+    "rule": "SC",
+    "topic": "paye",
+    "declared": [
+     "zanzibar_individual_income_tax_same_bands"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "sc07_fidia:90",
+    "rule": "FD",
+    "topic": "wcf",
+    "declared": [
+     "wcf_serious_misconduct_exception"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "sc07_fidia:96",
+    "rule": "FD",
+    "topic": "wcf",
+    "declared": [
+     "wcf_constant_attendant_care_grant"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "sc07_fidia:99",
+    "rule": "FD",
+    "topic": "wcf",
+    "declared": [
+     "wcf_paid_to_fund_not_tra"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "sc07_fidia:101",
+    "rule": "FD",
+    "topic": "wcf",
+    "declared": [
+     "wcf_report_accident_channel"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "tax_admin_income_tax:2",
+    "rule": "A",
+    "topic": "tax_administration",
+    "declared": [
+     "tin_apply_deadline"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "tax_admin_income_tax:7",
+    "rule": "B",
+    "topic": "tax_administration",
+    "declared": [
+     "objection_deposit_requirement"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "tax_admin_income_tax:10",
+    "rule": "A",
+    "topic": "tax_administration",
+    "declared": [
+     "tax_late_payment_interest"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "tax_admin_income_tax:25",
+    "rule": "B",
+    "topic": "tax_administration",
+    "declared": [
+     "tra_pay_taxes_channel"
+    ],
+    "declared_in_top4_rank": [
+     1
+    ]
+   },
+   {
+    "id": "tax_admin_income_tax:91",
+    "rule": "R",
+    "topic": "tax_administration",
+    "declared": [
+     "tax_late_payment_interest"
+    ],
+    "declared_in_top4_rank": [
+     2
+    ]
+   },
+   {
+    "id": "vat:5",
+    "rule": "A",
+    "topic": "vat",
+    "declared": [
+     "vat_return_submission_deadline"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "vat:15",
+    "rule": "A",
+    "topic": "vat",
+    "declared": [
+     "vat_late_registration_penalty"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:26",
+    "rule": "M",
+    "topic": "vat",
+    "declared": [
+     "vat_threshold_200m_july2024_increase"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:38",
+    "rule": "M",
+    "topic": "vat",
+    "declared": [
+     "vat_deferment_threshold_percentage"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:46",
+    "rule": "TA",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_goods"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "vat:52",
+    "rule": "TA",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_services"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:58",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_standard_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:59",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_standard_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:60",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_standard_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:62",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_standard_rate"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:64",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_reduced_rates"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:65",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_reduced_rates"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "vat:73",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_remittance_deadline"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "vat:74",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_remittance_deadline"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:75",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_remittance_deadline"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:76",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_late_registration_penalty"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:80",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_formula_correct"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "vat:81",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_formula_correct"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:83",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_threshold_200m_july2024_increase"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:84",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_threshold_200m_july2024_increase"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "vat:85",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_threshold_200m_july2024_increase"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:87",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "VAT_withholding_base_disputed"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:88",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_certificate_timing"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:93",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_buyer_remits_directly"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:94",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_buyer_remits_directly"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:102",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_return_submission_deadline"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "vat:104",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_return_submission_deadline"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:105",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_return_submission_deadline"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "vat:107",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_deferment_limit_date"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:109",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_deferment_threshold_percentage"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:110",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_deferment_minimum_value"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "vat:118",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_refund_when"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "vat:125",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_credit_sale_timing"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:129",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_voluntary_registration"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:137",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "medicines_vat_exempt"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:144",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_exports_zero_rated"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:146",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_exports_zero_rated"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "vat:152",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_residential_property_exempt"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "vat:187",
+    "rule": "R",
+    "topic": "vat",
+    "declared": [
+     "vat_withholding_only_when_buyer_is_agent"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "wcf_osha:13",
+    "rule": "B",
+    "topic": "wcf",
+    "declared": [
+     "wcf_serious_misconduct_exception"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "wcf_osha:16",
+    "rule": "A",
+    "topic": "wcf",
+    "declared": [
+     "wcf_contribution_base"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "wcf_osha:26",
+    "rule": "M",
+    "topic": "wcf",
+    "declared": [
+     "wcf_threshold_no_minimum"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "wcf_osha:46",
+    "rule": "BD",
+    "topic": "wcf",
+    "declared": [
+     "wcf_medical_aid_two_years"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "wcf_osha:50",
+    "rule": "BD",
+    "topic": "wcf",
+    "declared": [
+     "wcf_temporary_disablement_pay"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "wcf_osha:51",
+    "rule": "BD",
+    "topic": "osha",
+    "declared": [
+     "OSHA_penalties"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "wcf_osha:53",
+    "rule": "BD",
+    "topic": "wcf",
+    "declared": [
+     "wcf_paid_to_fund_not_tra"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "wcf_osha:54",
+    "rule": "BD",
+    "topic": "osha",
+    "declared": [
+     "osha_licence_renewal_frequency"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "wcf_osha:55",
+    "rule": "BD",
+    "topic": "wcf",
+    "declared": [
+     "wcf_permanent_disablement_pension"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "wcf_osha:64",
+    "rule": "R",
+    "topic": "wcf",
+    "declared": [
+     "wcf_new_employer_registration"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "wcf_osha:73",
+    "rule": "R",
+    "topic": "wcf",
+    "declared": [
+     "wcf_threshold_no_minimum"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   },
+   {
+    "id": "wcf_osha:93",
+    "rule": "R",
+    "topic": "wcf",
+    "declared": [
+     "wcf_temporary_disablement_pay"
+    ],
+    "declared_in_top4_rank": [
+     4
+    ]
+   },
+   {
+    "id": "wcf_osha:94",
+    "rule": "R",
+    "topic": "wcf",
+    "declared": [
+     "wcf_temporary_disablement_duration"
+    ],
+    "declared_in_top4_rank": [
+     null
+    ]
+   }
+  ]
+ },
+ "nnk_wordings_unread_by_production_readers": [
+  "register_balance:70",
+  "register_balance:71",
+  "rural_slang_twoinone:127",
+  "rural_slang_twoinone:129",
+  "rural_slang_twoinone:134",
+  "rural_slang_twoinone:151",
+  "rural_slang_twoinone:156",
+  "rural_slang_twoinone:158",
+  "rural_slang_twoinone:159",
+  "rural_slang_twoinone:162",
+  "rural_slang_twoinone:163"
+ ],
+ "problems": []
+}

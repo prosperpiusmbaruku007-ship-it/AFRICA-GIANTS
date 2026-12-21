@@ -1535,14 +1535,14 @@
    "flags": [
     "A10"
    ],
-   "why": "unrecoverable:shown_fact:A10,A4"
+   "why": "unrecoverable:shown_fact:A4"
   },
   {
    "id": "q17_06911",
    "flags": [
     "A10"
    ],
-   "why": "unrecoverable:shown_fact:A10,A4"
+   "why": "unrecoverable:shown_fact:A4"
   },
   {
    "id": "q17_06913",

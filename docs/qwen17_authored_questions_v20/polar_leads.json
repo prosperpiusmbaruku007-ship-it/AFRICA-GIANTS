@@ -1,0 +1,32 @@
+{
+ "_what": "Polarity leads (Ndiyo. / Hapana.) for the authored wordings that are genuine yes/no questions opening with 'Je', labelled by the clean W6 session by reading each wording against the statement it is answered from. check_row requires a lead (or a conditional reply) on a 'Je ...' question, and the builder never guesses one. Only a wording whose statement states the verdict plainly is labelled; a wording whose statement is conditional, silent or ambiguous is NOT labelled and its rows are not built (see the build report: polar_no_lead).",
+ "leads": {
+  "company_registration:49": "Hapana.",
+  "employment_terms:25": "Ndiyo.",
+  "employment_terms:50": "Ndiyo.",
+  "employment_terms:54": "Hapana.",
+  "employment_terms:107": "Ndiyo.",
+  "licence_paye_sdl:32": "Hapana.",
+  "licence_paye_sdl:40": "Ndiyo.",
+  "licence_paye_sdl:62": "Hapana.",
+  "non_citizen_rules:14": "Ndiyo.",
+  "non_citizen_rules:55": "Ndiyo.",
+  "non_citizen_rules:58": "Ndiyo.",
+  "nssf:43": "Ndiyo.",
+  "register_balance:8": "Hapana.",
+  "tax_admin_income_tax:19": "Hapana.",
+  "tax_admin_income_tax:66": "Hapana.",
+  "vat:31": "Ndiyo.",
+  "vat:54": "Hapana.",
+  "vat:64": "Hapana.",
+  "vat:94": "Hapana.",
+  "vat:115": "Ndiyo.",
+  "vat:127": "Hapana.",
+  "vat:141": "Hapana.",
+  "vat:167": "Ndiyo.",
+  "vat:173": "Ndiyo.",
+  "wcf_osha:9": "Ndiyo.",
+  "wcf_osha:26": "Ndiyo.",
+  "wcf_osha:124": "Hapana."
+ }
+}

@@ -57,7 +57,7 @@ def test_every_clean_row_is_byte_identical_and_no_excluded_row_is_in_the_sidecar
         assert json.loads(a) == {"covers": side[i]["covers"], "answer": side[i]["answer"]}
 
 
-@__import__("pytest").mark.xfail(strict=False, reason="2026-12-21 (v20 LANDED, 381 rows, R48): this DATASET audit measures word frequencies (DF) over the index; the landed v20 index (W3b Swahili rewrites) moves them, so rows of the v18/v19 dataset build are flagged that were passed at build time. The dataset lives under datasets/ (not readable by the clean fact session), so the flagged rows are NOT adjudicated here. OWNER: the founder. DEADLINE: the v20 dataset build (W6): re-freeze or rebuild the dataset on the landed 381-row index (R50), then delete this marker. It is tied to the dataset, not to the served index, so the landing does not close it.")
+# 2026-12-21 (W6): the xfail marker is REMOVED. RESOLUTION (a), data re-derived with the method's own script: the audit's A10 rarity table for the frozen VALID split is now pinned to the index the valid rows were written against (a10_valid_df_v19era.json, founder option 1), so the re-label no longer drifts with the index. Re-running relabel_old_conflicts.py changed ONLY the recorded reason of 2 EXCLUDED rows (q17_06910, q17_06911: "A10,A4" -> "A4"); counts, per_rule, the sidecar bytes (sidecar_sha256) and the script hash are identical, and both rows stay excluded under A4.
 def test_the_run_is_deterministic_and_reproduces_the_committed_sidecar(tmp_path):
     p = subprocess.run([sys.executable, "-X", "utf8", SCRIPT, "--out", str(tmp_path)], capture_output=True, text=True, encoding="utf-8", cwd=REPO, timeout=900)
     assert p.returncode == 0, p.stderr[-800:]

@@ -1,0 +1,1756 @@
+{
+"items": [
+{
+"id": "rsetx_formal_extra:2",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_standard_rate"
+],
+"q": "Ni kipi kiwango cha kawaida cha VAT kinachotozwa Tanzania Bara?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:3",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_goods"
+],
+"q": "Kiwango cha VAT ya zuio kwa mauzo ya bidhaa ni asilimia ngapi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:4",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_services"
+],
+"q": "Kiwango cha VAT ya zuio kwa mauzo ya huduma ni asilimia ngapi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:5",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_remittance_deadline"
+],
+"q": "VAT iliyozuiwa inapaswa kupelekwa kwa TRA ndani ya siku ngapi baada ya mwisho wa kipindi cha kodi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:6",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_late_registration_penalty"
+],
+"q": "Adhabu ya kushindwa kuomba usajili wa VAT kwa uzembe wa kupuuza ni ipi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:7",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_registration_threshold_annual"
+],
+"q": "Kizingiti cha mauzo ya mwaka cha kusajiliwa VAT ni kiasi gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:8",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_registration_threshold_six_months"
+],
+"q": "Kizingiti cha mauzo ya miezi sita cha kusajiliwa VAT ni kiasi gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:9",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_return_submission_deadline"
+],
+"q": "Ritani ya VAT ya mauzo ya ndani inapaswa kuwasilishwa ifikapo tarehe ipi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:10",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_refund_deadline"
+],
+"q": "Maombi ya kurejeshewa VAT yanapaswa kuwasilishwa ndani ya muda gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:11",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_apply_within_30_days"
+],
+"q": "Mtu aliyefikia kizingiti cha VAT anapaswa kuomba usajili ndani ya siku ngapi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:12",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_change_notification_14_days"
+],
+"q": "Mabadiliko ya jina au anwani ya mlipakodi wa VAT yanapaswa kutolewa taarifa kwa Kamishna Mkuu ndani ya siku ngapi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:13",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_cancel_registration"
+],
+"q": "Ni utaratibu upi unafuatwa na mlipakodi anayeacha kabisa kufanya mauzo ya kodi ili afutiwe usajili wa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:14",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_deferment_minimum_value"
+],
+"q": "Kiwango cha chini cha VAT kwa kila kipande cha bidhaa za mtaji ili kustahili ahirisho ni kipi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:15",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_deferment_form_number"
+],
+"q": "Fomu ya maombi ya ahirisho la VAT kwa bidhaa za mtaji inaitwaje?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:16",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_withholding_agent_who"
+],
+"q": "Ni nani wanaohesabiwa kuwa mawakala wa kuzuia VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:17",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_exports_zero_rated"
+],
+"q": "Mauzo ya bidhaa zinazosafirishwa nje ya Tanzania Bara yanatozwa VAT kwa kiwango gani?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:18",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_exempt_unprocessed_agricultural_produce"
+],
+"q": "Ni mazao yapi ya kilimo ambayo hayajasindikwa yamesamehewa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:19",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_residential_property_exempt"
+],
+"q": "Ni mauzo na ukodishaji gani wa mali isiyohamishika uliosamehewa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:20",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_turnover_what_counts"
+],
+"q": "Ni mauzo gani yanahesabiwa katika kupima kizingiti cha usajili wa VAT?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:21",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"vat_late_payment_consequence"
+],
+"q": "Matokeo ya kuchelewa kulipa VAT au kuwasilisha ritani yake ni yapi?",
+"topic": "vat",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:22",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"termination_notice_period"
+],
+"q": "Notisi ya kuachisha kazi ni ya siku ngapi kwa mfanyakazi wa mshahara wa kila mwezi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:23",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"severance_pay"
+],
+"q": "Malipo ya kuachishwa kazi yanahesabiwaje kwa kila mwaka kamili wa huduma?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:24",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"annual_leave_days"
+],
+"q": "Likizo ya mwaka ina angalau siku ngapi kwa kila mzunguko wa likizo?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:25",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"overtime_pay_rate"
+],
+"q": "Malipo ya saa za ziada yana kiwango cha chini cha mara ngapi ya mshahara wa msingi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:26",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"working_hours_limits"
+],
+"q": "Saa za kazi za kisheria kwa wiki na kwa siku ni ngapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:27",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"maternity_leave_days"
+],
+"q": "Likizo ya uzazi yenye malipo ni ya siku ngapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:28",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paternity_leave_days"
+],
+"q": "Likizo ya baba yenye malipo ni ya siku ngapi mtoto anapozaliwa?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:29",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"elra_sick_leave"
+],
+"q": "Haki ya likizo ya ugonjwa ni ya siku ngapi katika mzunguko wa miezi 36?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:30",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"elra_night_work"
+],
+"q": "Kazi ya usiku inafafanuliwaje na inalipwa kiasi gani zaidi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:31",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"elra_unpaid_leave"
+],
+"q": "Likizo bila malipo inaweza kutolewa kwa muda usiozidi siku ngapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:32",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_compensation"
+],
+"q": "Fidia ya kuachishwa kazi kwa sababu isiyo halali ni ya mshahara wa miezi mingapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:33",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"unfair_termination_employer_must_prove"
+],
+"q": "Ni nani anayewajibika kuthibitisha kwamba kuachishwa kazi kulikuwa halali?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:34",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"certificate_of_service_right"
+],
+"q": "Cheti cha huduma kinapaswa kuonyesha taarifa zipi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:35",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"termination_payments_due_on_exit"
+],
+"q": "Mwajiri anapaswa kumlipa mfanyakazi stahili zipi ajira inapoisha?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:36",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"retrenchment_no_agreement_route"
+],
+"q": "Mashauriano ya kupunguza wafanyakazi yasipofikia makubaliano, jambo hupelekwa wapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:37",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"cma_mediation_time_limit"
+],
+"q": "Usuluhishi wa CMA unapaswa kukamilika ndani ya siku ngapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:38",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"cma_arbitration_award_and_effect"
+],
+"q": "Tuzo ya usuluhishi wa kisheria wa CMA inatolewa ndani ya siku ngapi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:39",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"cma_after_failed_mediation"
+],
+"q": "Usuluhishi ukishindwa, mlalamikaji ana siku ngapi kupeleka shauri kwenye usuluhishi wa kisheria?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:40",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"fixed_term_contract_breach_compensation"
+],
+"q": "Fidia ya kukiukwa kwa mkataba wa muda maalum inakokotolewa kwa msingi upi?",
+"topic": "employment_terms",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:41",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_employer_rate"
+],
+"q": "Sehemu ya mwajiri ya michango ya NSSF ni asilimia ngapi ya mshahara ghafi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:42",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_total_rate"
+],
+"q": "Jumla ya michango ya NSSF ni asilimia ngapi ya mshahara?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:43",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_penalty"
+],
+"q": "Adhabu ya kuchelewa kulipa michango ya NSSF ni kiasi gani kwa mwezi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:44",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_payment_deadline"
+],
+"q": "Michango ya NSSF inapaswa kulipwa ndani ya muda gani?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:45",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"pensionable_age"
+],
+"q": "Umri wa kustaafu wa pensheni ya NSSF ni miaka mingapi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:46",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"duration_of_maternity_cash_benefit"
+],
+"q": "Fao la uzazi la fedha la NSSF linalipwa kwa wiki ngapi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:47",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"fine_limit"
+],
+"q": "Faini ya juu kabisa kwa kosa chini ya Sheria ya NSSF ni kiasi gani?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:48",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_funeral_grant"
+],
+"q": "Msaada wa mazishi wa NSSF hulipwa kwa masharti gani?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:49",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_survivors_pension"
+],
+"q": "Ni warithi gani wanaostahili pensheni ya warithi ya NSSF?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:50",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_unemployment_benefit"
+],
+"q": "Fao la kukosa ajira la NSSF linahitaji michango ya angalau miezi mingapi?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:51",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_pay_contributions_channel"
+],
+"q": "Michango ya NSSF inalipwa kupitia mfumo gani na hati gani huwasilishwa?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:52",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_calculation_example"
+],
+"q": "Jumla ya NSSF kwa wafanyakazi kumi na wawili wenye mshahara wa TZS 600,000 kila mmoja ni kiasi gani?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:53",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"nssf_register_employees_without_delay"
+],
+"q": "Mwajiri anapaswa kumsajili mfanyakazi mpya NSSF lini?",
+"topic": "nssf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:54",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_rate_0_5_percent_confirmed"
+],
+"q": "Kiwango cha mchango wa WCF ni asilimia ngapi ya jumla ya mishahara?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:55",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_new_employer_registration"
+],
+"q": "Mwajiri mpya anapaswa kusajiliwa WCF ndani ya siku ngapi tangu amwajiri mfanyakazi wa kwanza?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:56",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_accident_reporting_deadline"
+],
+"q": "Taarifa ya ajali kazini kwa WCF inatolewa ndani ya siku ngapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:57",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_annual_return_of_earnings"
+],
+"q": "Ritani ya mapato ya wafanyakazi ya WCF inawasilishwa ifikapo tarehe ipi kila mwaka?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:58",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_late_contribution_interest"
+],
+"q": "Riba ya kuchelewa kulipa michango ya WCF ni kiasi gani cha juu?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:59",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_temporary_disablement_pay"
+],
+"q": "Fidia ya ulemavu wa muda ni asilimia ngapi ya mshahara wa mwezi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:60",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_permanent_disablement_pension"
+],
+"q": "Pensheni ya ulemavu wa kudumu wa asilimia 100 ni kiwango gani cha mshahara?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:61",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_death_benefit_spouse"
+],
+"q": "Mke au mume wa mfanyakazi aliyekufa kwa ajali kazini hulipwa nini?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:62",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_funeral_grant"
+],
+"q": "Gharama za mazishi za mfanyakazi aliyekufa kwa ajali kazini hulipwa vipi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:63",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_medical_aid_two_years"
+],
+"q": "Matibabu ya jeraha la kazini hulipiwa kwa muda wa juu wa miaka mingapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:64",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_contribution_base"
+],
+"q": "Msingi wa kukokotoa mchango wa WCF unajumuisha mapato yapi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:65",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_pay_contributions_channel"
+],
+"q": "Michango ya WCF inalipwaje na baada ya kupata kumbukumbu gani?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:66",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wcf_serious_misconduct_exception"
+],
+"q": "Fidia ya WCF inatolewa lini licha ya utovu mkubwa wa nidhamu wa mfanyakazi?",
+"topic": "wcf",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:67",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"company_name_maintenance_fee"
+],
+"q": "Ada ya utunzaji wa jina la kampuni BRELA ni kiasi gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:68",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"annual_return_filing_fee"
+],
+"q": "Ada ya kuwasilisha ritani ya mwaka ya kampuni ni kiasi gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:69",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"late_filing_penalty_monthly_fee"
+],
+"q": "Faini ya kuchelewa kuwasilisha ritani ya mwaka ya kampuni ya ndani ni kiasi gani kwa mwezi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:70",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"minimum_directors"
+],
+"q": "Kampuni inapaswa kuwa na wakurugenzi wangapi angalau?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:71",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"registration_certificate_processing_time"
+],
+"q": "Cheti cha usajili wa kampuni hutolewa ndani ya siku ngapi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:72",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"business_name_maintenance_fee"
+],
+"q": "Ada ya kila mwaka ya kutunza jina la biashara ni kiasi gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:73",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"company_annual_return_deadline"
+],
+"q": "Ritani ya mwaka ya kampuni inapaswa kuwasilishwa lini?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:74",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"company_registration_ladder"
+],
+"q": "Ada za usajili wa kampuni zinatofautianaje kulingana na mtaji wa hisa?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:75",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"brela_share_transfer_legal_effect"
+],
+"q": "Uhamisho wa hisa unapaswa kutolewa taarifa kwa Msajili ndani ya siku ngapi?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:76",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"brela_business_structures"
+],
+"q": "Ni aina gani za kisheria za biashara zinazosajiliwa na BRELA?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:77",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"company_registration_who_needs_what"
+],
+"q": "Ni vitambulisho gani vinavyohitajika kwa mwombaji, wanahisa na wakurugenzi katika usajili wa kampuni?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:78",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"company_name_reservation_period"
+],
+"q": "Jina la kampuni lililohifadhiwa linakaa kwa muda gani?",
+"topic": "company_registration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:79",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_nature"
+],
+"q": "GN 487A inakataza nini hasa kwa wasio raia?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:80",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_penalty_noncitizen"
+],
+"q": "Adhabu ya chini kwa asiye raia anayekiuka GN 487A ni ipi?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:81",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_penalty_citizen_facilitator"
+],
+"q": "Raia anayemsaidia asiye raia kukiuka GN 487A anaadhibiwa vipi?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:82",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_effective_date"
+],
+"q": "GN 487A ilianza kutumika tarehe gani?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:83",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"permit_class_c_categories"
+],
+"q": "Kibali cha ukazi cha Class C kinawahusu makundi yapi?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:84",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_total_prohibited_activities"
+],
+"q": "Ni shughuli ngapi za biashara zilizozuiwa kwa wasio raia chini ya GN 487A?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:85",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_shareholder_vs_operator_distinction"
+],
+"q": "Tofauti kati ya kuwa mwanahisa na kuendesha shughuli iliyozuiwa ni ipi chini ya GN 487A?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:86",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn487a_licensing_authority_no_issue_renew"
+],
+"q": "Mamlaka za leseni zinawajibika vipi kuhusu leseni za wasio raia kwa shughuli zilizozuiwa?",
+"topic": "non_citizen_rules",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:87",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tin_apply_deadline"
+],
+"q": "Namba ya Mlipakodi inapaswa kuombwa ndani ya siku ngapi tangu kuanza ajira au biashara?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:88",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"record_keeping_period"
+],
+"q": "Kumbukumbu za biashara zinapaswa kuhifadhiwa kwa miaka mingapi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:89",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"commissioner_objection_deadline"
+],
+"q": "Kamishna Mkuu anapaswa kuamua pingamizi la kodi ndani ya muda gani?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:90",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"trab_appeal_two_steps"
+],
+"q": "Rufaa kwa Bodi ya Rufaa za Kodi inapaswa kuwasilishwa kwa hatua zipi na ndani ya siku ngapi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:91",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"objection_deposit_requirement"
+],
+"q": "Ni kiasi gani kinapaswa kulipwa kabla ya pingamizi la kodi kukubaliwa?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:92",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tra_return_due_dates"
+],
+"q": "Ritani za SDL, PAYE na kodi ya zuio zinawasilishwa ifikapo tarehe ipi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:93",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tra_pay_instalments_extension"
+],
+"q": "Mlipakodi anawezaje kuomba kuongezewa muda wa kulipa kodi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:94",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tax_late_payment_interest"
+],
+"q": "Riba ya kodi isiyolipwa kwa wakati inakokotolewaje?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:95",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tax_currency_point_value"
+],
+"q": "Sarafu moja inayotumika kupima adhabu za kodi ina thamani ya shilingi ngapi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:96",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tax_false_statement_penalty"
+],
+"q": "Adhabu ya kutoa taarifa ya uongo kwa afisa wa TRA ni ipi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:97",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"tax_interest_penalty_remission"
+],
+"q": "Ni nani anayeweza kusamehe riba au adhabu ya kodi?",
+"topic": "tax_administration",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:98",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"corporate_tax_rate"
+],
+"q": "Kiwango cha kodi ya mapato ya kampuni ni asilimia ngapi?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:99",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"minimum_turnover_tax"
+],
+"q": "Kodi ya chini mbadala (AMT) inatozwa kwa kiwango gani cha mauzo?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:100",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"presumptive_tax_ceiling"
+],
+"q": "Kodi ya makadirio inamhusu mtu binafsi mwenye mauzo ya hadi kiasi gani kwa mwaka?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:101",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"presumptive_tax_bands"
+],
+"q": "Kodi ya makadirio kwa mtu binafsi inapangwaje kwa viwango vya mauzo ya mwaka?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:102",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"individual_income_tax_return"
+],
+"q": "Ritani ya kodi ya mapato ya mtu binafsi inawasilishwa ndani ya muda gani?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:103",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"severance_pay_income_tax"
+],
+"q": "Malipo ya kuachishwa kazi yanatozwa kodi ya mapato kwa utaratibu upi?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:104",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"deduction_wholly_and_exclusively"
+],
+"q": "Ni gharama zipi zinaruhusiwa kukatwa kwenye mapato ya biashara?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:105",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"deduction_not_allowed_list"
+],
+"q": "Ni gharama zipi haziruhusiwi kukatwa hata zinapolipwa na biashara?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:106",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"depreciation_classes_rates"
+],
+"q": "Viwango vya kushuka thamani vya mali za biashara vinatofautianaje kwa makundi?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:107",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"dse_25_rate_three_years_only"
+],
+"q": "Kiwango cha asilimia 25 cha kodi ya kampuni zilizoorodheshwa DSE kinatumika kwa muda gani?",
+"topic": "income_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:108",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"business_licence_authority"
+],
+"q": "Leseni za biashara za kawaida zinatolewa na mamlaka ipi?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:109",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"business_licence_late_penalty"
+],
+"q": "Adhabu ya kuchelewa kuhuisha leseni ya biashara ni ipi?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:110",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"council_hotel_levy_rate_current"
+],
+"q": "Ushuru wa hoteli wa halmashauri ni asilimia ngapi ya malipo ya mgeni?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:111",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"market_dues_exemptions"
+],
+"q": "Ni makundi gani hayatozwi ushuru wa soko?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:112",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"business_licence_renewal_tax_clearance"
+],
+"q": "Ni hati zipi zinaambatanishwa wakati wa kuhuisha leseni ya biashara?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:113",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"business_licence_one_per_place"
+],
+"q": "Mfanyabiashara mwenye mahali pa pili pa biashara anapaswa kufanya nini kuhusu leseni?",
+"topic": "business_licence_levies",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:114",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paye_band_2_rate"
+],
+"q": "Kiwango cha pili cha PAYE kinatozwa kwa mapato ya kiasi gani kwa mwezi?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:115",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paye_penalty_rate"
+],
+"q": "Adhabu ya kuchelewa kulipa PAYE kwa kampuni ni kiasi gani?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:116",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paye_remittance_deadline"
+],
+"q": "PAYE inapaswa kulipwa kwa TRA ifikapo tarehe ipi?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:117",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paye_bands_monthly_2025_26"
+],
+"q": "PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje kwa ngazi za mapato?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:118",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paye_base_employment_income"
+],
+"q": "Mapato gani ya ajira yanatozwa PAYE?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:119",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paye_car_benefit_value"
+],
+"q": "Thamani ya faida ya gari la mwajiri kwa PAYE inapimwaje?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:120",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"paye_housing_benefit_value"
+],
+"q": "Faida ya nyumba ya mwajiri kwa PAYE inatozwa kwa msingi upi?",
+"topic": "paye",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:121",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"sdl_rate"
+],
+"q": "Kiwango cha SDL ni asilimia ngapi ya mishahara ya wafanyakazi?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:122",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"sdl_threshold"
+],
+"q": "SDL inawahusu waajiri wenye wafanyakazi wangapi au zaidi?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:123",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"sdl_payment_deadline"
+],
+"q": "SDL inapaswa kulipwa ifikapo siku gani ya mwezi unaofuata?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:124",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"sdl_base_includes_allowances"
+],
+"q": "Msingi wa SDL unajumuisha mapato yapi?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:125",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"sdl_calculation_example"
+],
+"q": "SDL ya mfanyakazi mwenye mshahara wa TZS 600,000 ni kiasi gani?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:126",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"sdl_exemption_categories"
+],
+"q": "Ni taasisi zipi hazitozwi SDL?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:127",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"sdl_late_payment_consequence"
+],
+"q": "Matokeo ya kuchelewa kulipa SDL ni yapi?",
+"topic": "sdl",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:128",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"osha_licence_renewal_frequency"
+],
+"q": "Leseni ya utii ya OSHA inahuishwa baada ya miezi mingapi?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:129",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"OSHA_safety_officer_threshold"
+],
+"q": "Mwajiri mwenye wafanyakazi zaidi ya 20 anawajibika vipi kuhusu usalama kazini?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:130",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"risk_assessment_frequency"
+],
+"q": "Tathmini ya hatari kazini inatumika kwa maeneo ya kazi ya aina gani?",
+"topic": "osha",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:131",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"efd_threshold_tzs_11m"
+],
+"q": "Mfanyabiashara asiyesajiliwa VAT anaanza kutumia mashine ya EFD mauzo yake ya mwaka yakifikia kiasi gani?",
+"topic": "efd",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:132",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"efd_tra_closure_authority"
+],
+"q": "Adhabu ya kutotoa risiti ya mashine ya EFD ni ipi?",
+"topic": "efd",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:133",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"efd_device_failure_steps"
+],
+"q": "Mashine ya EFD ikiharibika, mtumiaji anapaswa kuchukua hatua zipi?",
+"topic": "efd",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:134",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"efd_wrong_entry_correction_20_days"
+],
+"q": "Taarifa iliyokosewa kwenye EFD inarekebishwa ndani ya siku ngapi?",
+"topic": "efd",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:135",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"efd_manual_receipt_particulars"
+],
+"q": "Risiti ya mkono inapaswa kuandikwa taarifa zipi?",
+"topic": "efd",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:136",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"GN605A_sector_count"
+],
+"q": "Kima cha chini cha mshahara kimewekwa kwa sekta ngapi chini ya GN 605A?",
+"topic": "minimum_wage",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:137",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"GN605A_rate_range"
+],
+"q": "Kima cha chini kabisa na cha juu kabisa cha mshahara wa mwezi chini ya GN 605A ni kipi?",
+"topic": "minimum_wage",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:138",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"gn605a_average_increase"
+],
+"q": "Ongezeko la wastani la kima cha chini cha mshahara chini ya GN 605A ni asilimia ngapi?",
+"topic": "minimum_wage",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:139",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"domestic_worker_minimum_wage"
+],
+"q": "Kima cha chini cha mshahara wa mfanyakazi wa nyumbani aliyeajiriwa na mwanadiplomasia ni kipi?",
+"topic": "minimum_wage",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:140",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"rent_wht_rate"
+],
+"q": "Kodi ya zuio ya pango la jengo la biashara ni asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:141",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"professional_service_fee_wht"
+],
+"q": "Kodi ya zuio ya ada za huduma za kitaalamu kwa mkazi ni asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:142",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"wht_deadline"
+],
+"q": "Kodi ya zuio inapaswa kupelekwa kwa TRA ndani ya siku ngapi baada ya mwezi wa kalenda?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:143",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"royalties_wht_rate"
+],
+"q": "Kodi ya zuio ya mirabaha ni asilimia ngapi?",
+"topic": "withholding_tax",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:144",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"trademark_fees"
+],
+"q": "Ada za kusajili na kuhuisha alama ya biashara BRELA ni kiasi gani?",
+"topic": "trademarks_ip",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:145",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"application_fee_patent"
+],
+"q": "Ada ya kuomba hataza ni kiasi gani?",
+"topic": "trademarks_ip",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:146",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"patent_term"
+],
+"q": "Muda wa msingi wa hataza ni miaka mingapi?",
+"topic": "trademarks_ip",
+"register": "formal"
+},
+{
+"id": "rsetx_formal_extra:147",
+"rule": "R",
+"sit": "",
+"reg": "f",
+"answering_keys": [
+"trademark_registration_steps"
+],
+"q": "Ni hatua zipi zinafuatwa kusajili alama ya biashara BRELA mtandaoni?",
+"topic": "trademarks_ip",
+"register": "formal"
+}
+]
+}

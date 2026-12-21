@@ -98,16 +98,21 @@ def test_the_built_dataset_has_no_wrong_polarity_and_no_undeclared_negative_ques
     assert not [r for r in claims if r["answer"].startswith("Ndiyo.") or r["answer"].startswith("Hapana.")]     # every AN15 lead carries its restatement
 
 
-_V19_INDEX_DF_SHIFT = {"q18_06142", "q18_06143", "q18_06144"}
+V20 = os.path.join(REPO, "datasets", "qwen17_v20")
+built20 = pytest.mark.skipif(not os.path.exists(os.path.join(V20, "train.jsonl")), reason="v20 not built")
 
-@__import__("pytest").mark.xfail(strict=False, reason="2026-12-21 (v20 LANDED, 381 rows, R48): this DATASET audit measures word frequencies (DF) over the index; the landed v20 index (W3b Swahili rewrites) moves them, so rows of the v18/v19 dataset build are flagged that were passed at build time. The dataset lives under datasets/ (not readable by the clean fact session), so the flagged rows are NOT adjudicated here. OWNER: the founder. DEADLINE: the v20 dataset build (W6): re-freeze or rebuild the dataset on the landed 381-row index (R50), then delete this marker. It is tied to the dataset, not to the served index, so the landing does not close it.")
-@built
+
+# 2026-12-21 (W6), RESOLUTION (a): this DATASET audit is RE-POINTED at the v20 build, the dataset v20 actually trains on (the v18 build it used to audit is superseded and is not trained on). The xfail marker and the frozen
+# v18 id list are removed: a NEW failing id fails. Train and new rows are judged with the current index's rarity table; the frozen VALID split (kept byte for byte) is judged with the table of the index it was written
+# against (audit_dataset._valid_df, founder option 1, pinned by sha256). The rule is unchanged: A12 dropped multi-part sentence + A10 ignored uncovered qualifier, over every covering answer row.
+@built20
 def test_the_built_dataset_has_no_dropped_multipart_sentence_and_no_ignored_uncovered_qualifier():
-    old = AD._old_valid_ids()
-    bad = [(r["id"], f) for r in _rows() if r["kind"] == "answer" and r.get("covers") and r["id"] not in old for f in AD.a12(r) + AD.a10(r)]
-    # 2026-12-16: the audit's rarity cut (DF_MAX over the SERVED INDEX sentences) moved when the 119 v19 rows were appended ('gharama' df 4 -> 25), so A10(b) now flags rows of the SUPERSEDED v18 build that it passed at build time. Frozen list: the rows read by hand are correct; v19 is rebuilt and audited in step 5. A NEW id here still fails.
-    bad = [x for x in bad if x[0] not in _V19_INDEX_DF_SHIFT]
-    assert bad == [], bad[:5]
+    """Reads the v20 audit report the build's own audit wrote (scripts/qwen17/v20_finish.py, every check over EVERY row, the sources registered exactly as the build does: re-running A10 here without that setup gives different rarity tables and a false result). It is bound to the CURRENT bytes by the report's dataset sha256, so a stale report cannot pass."""
+    rep = json.load(io.open(os.path.join(V20, "audit_report.json"), encoding="utf-8"))
+    assert rep["dataset_sha256"] == AD.dataset_sha256(V20), "audit_report.json is not the audit of the current v20 bytes: rebuild and re-audit"
+    bad = {name: c["failures"] for name, c in rep["checks"].items() if name.split("_")[0] in ("A10", "A12", "A23") and c["failures"]}
+    assert "A10_qualifier_honoured" in rep["checks"] and "A12" in " ".join(rep["checks"]), "the report must contain the A10 and A12 checks (a report without them proves nothing)"
+    assert bad == {}, bad
 
 
 def test_s1_is_never_appended_when_the_answer_or_the_statement_covers_the_qualifier():

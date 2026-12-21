@@ -241,6 +241,37 @@ def _df(BD):
 _OLD_VALID = None
 
 
+A10_VALID_DF_FILE = os.path.join(HERE, "a10_valid_df_v19era.json")
+A10_VALID_DF_SHA256 = "acfe70208e2ddcc3e02e2be898fe4a9cf5fb0260e5723b467047528f761b15f9"
+_VALID_DF = None
+_BASE_VALID_IDS = None
+
+
+def _valid_df():
+    """THE A10 RARITY TABLE FOR THE FROZEN VALID SPLIT (founder, 2026-12-21, option 1). WHY: the base valid rows (datasets/qwen17_v19/valid.jsonl, kept byte for byte) were written and audited against the 373-row served index; the v20.1 Swahili rewrites
+    changed word frequencies, so three of them (q18_11158/59/60) crossed the rarity cut DF_MAX = 14 without a word of those rows changing. The RULE IS UNCHANGED AND STAYS STRICT: it is the same check with the same DF_MAX; only the table of the index the row was written against is used for a valid row.
+    Train and new rows use the CURRENT table (`_df`). The file is data pinned by sha256 and ASSERTED here (a changed file raises); derive it with scripts/qwen17/make_a10_valid_df.py from git 8a6f345, never from eval/."""
+    global _VALID_DF
+    if _VALID_DF is None:
+        raw = open(A10_VALID_DF_FILE, "rb").read()
+        if hashlib.sha256(raw).hexdigest() != A10_VALID_DF_SHA256:
+            raise RuntimeError("a10_valid_df_v19era.json does not match its pinned sha256: the valid-split rarity table must not drift")
+        _VALID_DF = json.loads(raw.decode("utf-8"))["df"]
+    return _VALID_DF
+
+
+def _base_valid_ids():
+    global _BASE_VALID_IDS
+    if _BASE_VALID_IDS is None:
+        with io.open(os.path.join(REPO, "datasets", "qwen17_v19", "valid.jsonl"), encoding="utf-8") as f:
+            _BASE_VALID_IDS = {json.loads(l)["id"] for l in f if l.strip()}
+    return _BASE_VALID_IDS
+
+
+def _is_frozen_valid(r):
+    return r.get("_file") == "valid.jsonl" or r.get("id") in _base_valid_ids()
+
+
 def _old_valid_ids():
     global _OLD_VALID
     if _OLD_VALID is None:
@@ -289,7 +320,7 @@ def a10(r, B=None):
     sents = _sent_split(src)
     if len(sents) < 2:
         return []
-    qw = {w for w in BD._words6(r["question"]) - BD.QUESTION_GENERIC if _df(BD).get(w, 0) <= DF_MAX}      # a qualifier is a RARE word: 'leseni', 'kitaalamu', 'mapacha'; 'tanzania', 'withholding', 'annual' are in dozens of sentences and qualify nothing
+    qw = {w for w in BD._words6(r["question"]) - BD.QUESTION_GENERIC if (_valid_df() if _is_frozen_valid(r) else _df(BD)).get(w, 0) <= DF_MAX}      # a qualifier is a RARE word: 'leseni', 'kitaalamu', 'mapacha'; 'tanzania', 'withholding', 'annual' are in dozens of sentences and qualify nothing
     if not qw:
         return []
     used = [s for s in sents if BD._words6(s) and len(BD._words6(s) & rw) / len(BD._words6(s)) >= 0.6]

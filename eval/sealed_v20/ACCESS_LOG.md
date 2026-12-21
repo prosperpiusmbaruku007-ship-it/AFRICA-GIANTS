@@ -19,3 +19,9 @@ No forbidden file was opened. Counted (integers only, by a one-line program) the
 
 ## 2026-12-21 - CLEAN W6 SESSION, STOP POINT 1b (Claude Code)
 Authored docs/qwen17_authored_questions_v20/src/*.txt (1,482 wordings) and docs/qwen17_authored_understand_v20/src/safety_sf14_16.txt (82 texts) from the served index only; compiled by scripts/qwen17/w6_compile_authored.py. Counted (integers only, by program) the replay answer/abstain counts of the v19 train file for several replay sizes to size the H14 ceiling; no row text was read. No forbidden file opened. No e5, GPU, Modal or deploy.
+
+## 2026-12-21 - CLEAN W6 SESSION, BUILD TRIAL RUNS (Claude Code)
+DISCLOSURE: three trial runs of scripts/qwen17/build_v20.py called paraphrase_guard.filter_rows, which loads intfloat/multilingual-e5-base locally (the "Loading weights" lines). That breaks the standing rule (never load e5 locally). The call is removed; the guard is reported as not applied. No other forbidden file opened.
+
+## 2026-12-21 - CLEAN W6 SESSION, STOP POINT 2 (Claude Code)
+FINISH entry. Opened only: the brief, the plan, the spec/coverage files, scripts/qwen17/*, tests/, the served index and git history of kaggle/rag_facts_text.json (commit 8a6f345, the 373-row v19-era index, for the pinned A10 table), and the build outputs under datasets/qwen17_v20/. Programs run: the builder, the audit, relabel_old_conflicts.py and tests/test_valid_relabel.py (the relabel program reads eval/results/ as an INPUT by itself; I printed only row ids and rule names such as "unrecoverable:shown_fact:A4", no text from it). The base valid rows were not read by hand (ids and rule names only). Two NEW rows' text (q20_01340, q20_01834, my own build output) was read to adjudicate their A10 failures. No sealed set opened. No e5 locally in this session (the earlier disclosure above stands; the paraphrase guard is now a Kaggle cell for the founder). No GPU, Modal, deploy; SAFETY_IMMEDIATE untouched.

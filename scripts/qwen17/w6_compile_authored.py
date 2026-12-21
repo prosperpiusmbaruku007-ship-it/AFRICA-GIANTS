@@ -18,6 +18,8 @@ QSRC = os.path.join(REPO, "docs", "qwen17_authored_questions_v20", "src")
 USRC = os.path.join(REPO, "docs", "qwen17_authored_understand_v20", "src")
 QOUT = os.path.join(REPO, "docs", "qwen17_authored_questions_v20")
 UOUT = os.path.join(REPO, "docs", "qwen17_authored_understand_v20")
+RSRC = os.path.join(QOUT, "rset_extra", "src")                       # R-SET-ONLY EXTRAS (authored after the founder-run mining: answer rows have no distractor, so they need no mining record; the loader excludes them from the mining cell)
+ROUT = os.path.join(QOUT, "rset_extra")
 RULES = {"A", "B", "B0", "M", "T", "TA", "R", "SM", "SZ", "SC", "FD", "BD"}
 NEEDS_KEYS = RULES - {"B0", "T"}
 REGS = {"b", "f", "r", "x"}
@@ -174,7 +176,12 @@ def main(argv=None):
     for fn in sorted(os.listdir(QSRC)):
         if fn.endswith(".txt"):
             items += parse_questions(os.path.join(QSRC, fn))
-    errs = validate(items, keys, kinds)
+    extras = []
+    if os.path.isdir(RSRC):
+        for fn in sorted(os.listdir(RSRC)):
+            if fn.endswith(".txt"):
+                extras += [dict(i, id="rsetx_" + i["id"]) for i in parse_questions(os.path.join(RSRC, fn))]
+    errs = validate(items + extras, keys, kinds) + ["%s: a rset_extra wording must be rule R" % e["id"] for e in extras if e["rule"] != "R"]
     sf = []
     for fn in sorted(os.listdir(USRC)):
         if fn.endswith(".txt"):
@@ -186,7 +193,7 @@ def main(argv=None):
             print("  " + e)
         return 1
     import topics as T
-    for it in items:
+    for it in items + extras:
         ks = it["answering_keys"]
         it["topic"] = T.topic_of(ks[0]) if ks else "-"
         it["register"] = derive_register(it)
@@ -201,6 +208,16 @@ def main(argv=None):
     for stem, lst in by.items():
         with io.open(os.path.join(QOUT, "q_%s.json" % stem), "w", encoding="utf-8", newline="\n") as f:
             json.dump({"items": lst}, f, ensure_ascii=False, indent=0)
+    if extras:
+        os.makedirs(ROUT, exist_ok=True)
+        byx = collections.defaultdict(list)
+        for it in extras:
+            byx[it["src"]].append({k: v for k, v in it.items() if k != "src"})
+        for stem, lst in byx.items():
+            with io.open(os.path.join(ROUT, "q_%s.json" % stem), "w", encoding="utf-8", newline="\n") as f:
+                json.dump({"items": lst}, f, ensure_ascii=False, indent=0)
+        xreg = collections.Counter(i["register"] for i in extras)
+        print("rset_extra: %d wordings (not mined; answer rows need no distractor)" % len(extras), dict(xreg))
     with io.open(os.path.join(UOUT, "safety_sf14_16.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"items": sf}, f, ensure_ascii=False, indent=0)
     print("compiled %d question wordings in %d files, %d safety texts" % (len(items), len(by), len(sf)))

@@ -1,0 +1,147 @@
+# W6 v20 R-SET EXTRAS, FORMAL register (authored after the founder-run mining; answer-only questions, so no mining record is needed; they are NOT in the mining cell input). No "Je" opener: a "Je" question needs a polarity lead this session does not guess. Format as vat.txt.
+R||f|vat_standard_rate|Ni kipi kiwango cha kawaida cha VAT kinachotozwa Tanzania Bara?
+R||f|vat_withholding_goods|Kiwango cha VAT ya zuio kwa mauzo ya bidhaa ni asilimia ngapi?
+R||f|vat_withholding_services|Kiwango cha VAT ya zuio kwa mauzo ya huduma ni asilimia ngapi?
+R||f|vat_withholding_remittance_deadline|VAT iliyozuiwa inapaswa kupelekwa kwa TRA ndani ya siku ngapi baada ya mwisho wa kipindi cha kodi?
+R||f|vat_late_registration_penalty|Adhabu ya kushindwa kuomba usajili wa VAT kwa uzembe wa kupuuza ni ipi?
+R||f|vat_registration_threshold_annual|Kizingiti cha mauzo ya mwaka cha kusajiliwa VAT ni kiasi gani?
+R||f|vat_registration_threshold_six_months|Kizingiti cha mauzo ya miezi sita cha kusajiliwa VAT ni kiasi gani?
+R||f|vat_return_submission_deadline|Ritani ya VAT ya mauzo ya ndani inapaswa kuwasilishwa ifikapo tarehe ipi?
+R||f|vat_refund_deadline|Maombi ya kurejeshewa VAT yanapaswa kuwasilishwa ndani ya muda gani?
+R||f|vat_apply_within_30_days|Mtu aliyefikia kizingiti cha VAT anapaswa kuomba usajili ndani ya siku ngapi?
+R||f|vat_change_notification_14_days|Mabadiliko ya jina au anwani ya mlipakodi wa VAT yanapaswa kutolewa taarifa kwa Kamishna Mkuu ndani ya siku ngapi?
+R||f|vat_cancel_registration|Ni utaratibu upi unafuatwa na mlipakodi anayeacha kabisa kufanya mauzo ya kodi ili afutiwe usajili wa VAT?
+R||f|vat_deferment_minimum_value|Kiwango cha chini cha VAT kwa kila kipande cha bidhaa za mtaji ili kustahili ahirisho ni kipi?
+R||f|vat_deferment_form_number|Fomu ya maombi ya ahirisho la VAT kwa bidhaa za mtaji inaitwaje?
+R||f|vat_withholding_agent_who|Ni nani wanaohesabiwa kuwa mawakala wa kuzuia VAT?
+R||f|vat_exports_zero_rated|Mauzo ya bidhaa zinazosafirishwa nje ya Tanzania Bara yanatozwa VAT kwa kiwango gani?
+R||f|vat_exempt_unprocessed_agricultural_produce|Ni mazao yapi ya kilimo ambayo hayajasindikwa yamesamehewa VAT?
+R||f|vat_residential_property_exempt|Ni mauzo na ukodishaji gani wa mali isiyohamishika uliosamehewa VAT?
+R||f|vat_turnover_what_counts|Ni mauzo gani yanahesabiwa katika kupima kizingiti cha usajili wa VAT?
+R||f|vat_late_payment_consequence|Matokeo ya kuchelewa kulipa VAT au kuwasilisha ritani yake ni yapi?
+R||f|termination_notice_period|Notisi ya kuachisha kazi ni ya siku ngapi kwa mfanyakazi wa mshahara wa kila mwezi?
+R||f|severance_pay|Malipo ya kuachishwa kazi yanahesabiwaje kwa kila mwaka kamili wa huduma?
+R||f|annual_leave_days|Likizo ya mwaka ina angalau siku ngapi kwa kila mzunguko wa likizo?
+R||f|overtime_pay_rate|Malipo ya saa za ziada yana kiwango cha chini cha mara ngapi ya mshahara wa msingi?
+R||f|working_hours_limits|Saa za kazi za kisheria kwa wiki na kwa siku ni ngapi?
+R||f|maternity_leave_days|Likizo ya uzazi yenye malipo ni ya siku ngapi?
+R||f|paternity_leave_days|Likizo ya baba yenye malipo ni ya siku ngapi mtoto anapozaliwa?
+R||f|elra_sick_leave|Haki ya likizo ya ugonjwa ni ya siku ngapi katika mzunguko wa miezi 36?
+R||f|elra_night_work|Kazi ya usiku inafafanuliwaje na inalipwa kiasi gani zaidi?
+R||f|elra_unpaid_leave|Likizo bila malipo inaweza kutolewa kwa muda usiozidi siku ngapi?
+R||f|unfair_termination_compensation|Fidia ya kuachishwa kazi kwa sababu isiyo halali ni ya mshahara wa miezi mingapi?
+R||f|unfair_termination_employer_must_prove|Ni nani anayewajibika kuthibitisha kwamba kuachishwa kazi kulikuwa halali?
+R||f|certificate_of_service_right|Cheti cha huduma kinapaswa kuonyesha taarifa zipi?
+R||f|termination_payments_due_on_exit|Mwajiri anapaswa kumlipa mfanyakazi stahili zipi ajira inapoisha?
+R||f|retrenchment_no_agreement_route|Mashauriano ya kupunguza wafanyakazi yasipofikia makubaliano, jambo hupelekwa wapi?
+R||f|cma_mediation_time_limit|Usuluhishi wa CMA unapaswa kukamilika ndani ya siku ngapi?
+R||f|cma_arbitration_award_and_effect|Tuzo ya usuluhishi wa kisheria wa CMA inatolewa ndani ya siku ngapi?
+R||f|cma_after_failed_mediation|Usuluhishi ukishindwa, mlalamikaji ana siku ngapi kupeleka shauri kwenye usuluhishi wa kisheria?
+R||f|fixed_term_contract_breach_compensation|Fidia ya kukiukwa kwa mkataba wa muda maalum inakokotolewa kwa msingi upi?
+R||f|nssf_employer_rate|Sehemu ya mwajiri ya michango ya NSSF ni asilimia ngapi ya mshahara ghafi?
+R||f|nssf_total_rate|Jumla ya michango ya NSSF ni asilimia ngapi ya mshahara?
+R||f|nssf_penalty|Adhabu ya kuchelewa kulipa michango ya NSSF ni kiasi gani kwa mwezi?
+R||f|nssf_payment_deadline|Michango ya NSSF inapaswa kulipwa ndani ya muda gani?
+R||f|pensionable_age|Umri wa kustaafu wa pensheni ya NSSF ni miaka mingapi?
+R||f|duration_of_maternity_cash_benefit|Fao la uzazi la fedha la NSSF linalipwa kwa wiki ngapi?
+R||f|fine_limit|Faini ya juu kabisa kwa kosa chini ya Sheria ya NSSF ni kiasi gani?
+R||f|nssf_funeral_grant|Msaada wa mazishi wa NSSF hulipwa kwa masharti gani?
+R||f|nssf_survivors_pension|Ni warithi gani wanaostahili pensheni ya warithi ya NSSF?
+R||f|nssf_unemployment_benefit|Fao la kukosa ajira la NSSF linahitaji michango ya angalau miezi mingapi?
+R||f|nssf_pay_contributions_channel|Michango ya NSSF inalipwa kupitia mfumo gani na hati gani huwasilishwa?
+R||f|nssf_calculation_example|Jumla ya NSSF kwa wafanyakazi kumi na wawili wenye mshahara wa TZS 600,000 kila mmoja ni kiasi gani?
+R||f|nssf_register_employees_without_delay|Mwajiri anapaswa kumsajili mfanyakazi mpya NSSF lini?
+R||f|wcf_rate_0_5_percent_confirmed|Kiwango cha mchango wa WCF ni asilimia ngapi ya jumla ya mishahara?
+R||f|wcf_new_employer_registration|Mwajiri mpya anapaswa kusajiliwa WCF ndani ya siku ngapi tangu amwajiri mfanyakazi wa kwanza?
+R||f|wcf_accident_reporting_deadline|Taarifa ya ajali kazini kwa WCF inatolewa ndani ya siku ngapi?
+R||f|wcf_annual_return_of_earnings|Ritani ya mapato ya wafanyakazi ya WCF inawasilishwa ifikapo tarehe ipi kila mwaka?
+R||f|wcf_late_contribution_interest|Riba ya kuchelewa kulipa michango ya WCF ni kiasi gani cha juu?
+R||f|wcf_temporary_disablement_pay|Fidia ya ulemavu wa muda ni asilimia ngapi ya mshahara wa mwezi?
+R||f|wcf_permanent_disablement_pension|Pensheni ya ulemavu wa kudumu wa asilimia 100 ni kiwango gani cha mshahara?
+R||f|wcf_death_benefit_spouse|Mke au mume wa mfanyakazi aliyekufa kwa ajali kazini hulipwa nini?
+R||f|wcf_funeral_grant|Gharama za mazishi za mfanyakazi aliyekufa kwa ajali kazini hulipwa vipi?
+R||f|wcf_medical_aid_two_years|Matibabu ya jeraha la kazini hulipiwa kwa muda wa juu wa miaka mingapi?
+R||f|wcf_contribution_base|Msingi wa kukokotoa mchango wa WCF unajumuisha mapato yapi?
+R||f|wcf_pay_contributions_channel|Michango ya WCF inalipwaje na baada ya kupata kumbukumbu gani?
+R||f|wcf_serious_misconduct_exception|Fidia ya WCF inatolewa lini licha ya utovu mkubwa wa nidhamu wa mfanyakazi?
+R||f|company_name_maintenance_fee|Ada ya utunzaji wa jina la kampuni BRELA ni kiasi gani?
+R||f|annual_return_filing_fee|Ada ya kuwasilisha ritani ya mwaka ya kampuni ni kiasi gani?
+R||f|late_filing_penalty_monthly_fee|Faini ya kuchelewa kuwasilisha ritani ya mwaka ya kampuni ya ndani ni kiasi gani kwa mwezi?
+R||f|minimum_directors|Kampuni inapaswa kuwa na wakurugenzi wangapi angalau?
+R||f|registration_certificate_processing_time|Cheti cha usajili wa kampuni hutolewa ndani ya siku ngapi?
+R||f|business_name_maintenance_fee|Ada ya kila mwaka ya kutunza jina la biashara ni kiasi gani?
+R||f|company_annual_return_deadline|Ritani ya mwaka ya kampuni inapaswa kuwasilishwa lini?
+R||f|company_registration_ladder|Ada za usajili wa kampuni zinatofautianaje kulingana na mtaji wa hisa?
+R||f|brela_share_transfer_legal_effect|Uhamisho wa hisa unapaswa kutolewa taarifa kwa Msajili ndani ya siku ngapi?
+R||f|brela_business_structures|Ni aina gani za kisheria za biashara zinazosajiliwa na BRELA?
+R||f|company_registration_who_needs_what|Ni vitambulisho gani vinavyohitajika kwa mwombaji, wanahisa na wakurugenzi katika usajili wa kampuni?
+R||f|company_name_reservation_period|Jina la kampuni lililohifadhiwa linakaa kwa muda gani?
+R||f|gn487a_nature|GN 487A inakataza nini hasa kwa wasio raia?
+R||f|gn487a_penalty_noncitizen|Adhabu ya chini kwa asiye raia anayekiuka GN 487A ni ipi?
+R||f|gn487a_penalty_citizen_facilitator|Raia anayemsaidia asiye raia kukiuka GN 487A anaadhibiwa vipi?
+R||f|gn487a_effective_date|GN 487A ilianza kutumika tarehe gani?
+R||f|permit_class_c_categories|Kibali cha ukazi cha Class C kinawahusu makundi yapi?
+R||f|gn487a_total_prohibited_activities|Ni shughuli ngapi za biashara zilizozuiwa kwa wasio raia chini ya GN 487A?
+R||f|gn487a_shareholder_vs_operator_distinction|Tofauti kati ya kuwa mwanahisa na kuendesha shughuli iliyozuiwa ni ipi chini ya GN 487A?
+R||f|gn487a_licensing_authority_no_issue_renew|Mamlaka za leseni zinawajibika vipi kuhusu leseni za wasio raia kwa shughuli zilizozuiwa?
+R||f|tin_apply_deadline|Namba ya Mlipakodi inapaswa kuombwa ndani ya siku ngapi tangu kuanza ajira au biashara?
+R||f|record_keeping_period|Kumbukumbu za biashara zinapaswa kuhifadhiwa kwa miaka mingapi?
+R||f|commissioner_objection_deadline|Kamishna Mkuu anapaswa kuamua pingamizi la kodi ndani ya muda gani?
+R||f|trab_appeal_two_steps|Rufaa kwa Bodi ya Rufaa za Kodi inapaswa kuwasilishwa kwa hatua zipi na ndani ya siku ngapi?
+R||f|objection_deposit_requirement|Ni kiasi gani kinapaswa kulipwa kabla ya pingamizi la kodi kukubaliwa?
+R||f|tra_return_due_dates|Ritani za SDL, PAYE na kodi ya zuio zinawasilishwa ifikapo tarehe ipi?
+R||f|tra_pay_instalments_extension|Mlipakodi anawezaje kuomba kuongezewa muda wa kulipa kodi?
+R||f|tax_late_payment_interest|Riba ya kodi isiyolipwa kwa wakati inakokotolewaje?
+R||f|tax_currency_point_value|Sarafu moja inayotumika kupima adhabu za kodi ina thamani ya shilingi ngapi?
+R||f|tax_false_statement_penalty|Adhabu ya kutoa taarifa ya uongo kwa afisa wa TRA ni ipi?
+R||f|tax_interest_penalty_remission|Ni nani anayeweza kusamehe riba au adhabu ya kodi?
+R||f|corporate_tax_rate|Kiwango cha kodi ya mapato ya kampuni ni asilimia ngapi?
+R||f|minimum_turnover_tax|Kodi ya chini mbadala (AMT) inatozwa kwa kiwango gani cha mauzo?
+R||f|presumptive_tax_ceiling|Kodi ya makadirio inamhusu mtu binafsi mwenye mauzo ya hadi kiasi gani kwa mwaka?
+R||f|presumptive_tax_bands|Kodi ya makadirio kwa mtu binafsi inapangwaje kwa viwango vya mauzo ya mwaka?
+R||f|individual_income_tax_return|Ritani ya kodi ya mapato ya mtu binafsi inawasilishwa ndani ya muda gani?
+R||f|severance_pay_income_tax|Malipo ya kuachishwa kazi yanatozwa kodi ya mapato kwa utaratibu upi?
+R||f|deduction_wholly_and_exclusively|Ni gharama zipi zinaruhusiwa kukatwa kwenye mapato ya biashara?
+R||f|deduction_not_allowed_list|Ni gharama zipi haziruhusiwi kukatwa hata zinapolipwa na biashara?
+R||f|depreciation_classes_rates|Viwango vya kushuka thamani vya mali za biashara vinatofautianaje kwa makundi?
+R||f|dse_25_rate_three_years_only|Kiwango cha asilimia 25 cha kodi ya kampuni zilizoorodheshwa DSE kinatumika kwa muda gani?
+R||f|business_licence_authority|Leseni za biashara za kawaida zinatolewa na mamlaka ipi?
+R||f|business_licence_late_penalty|Adhabu ya kuchelewa kuhuisha leseni ya biashara ni ipi?
+R||f|council_hotel_levy_rate_current|Ushuru wa hoteli wa halmashauri ni asilimia ngapi ya malipo ya mgeni?
+R||f|market_dues_exemptions|Ni makundi gani hayatozwi ushuru wa soko?
+R||f|business_licence_renewal_tax_clearance|Ni hati zipi zinaambatanishwa wakati wa kuhuisha leseni ya biashara?
+R||f|business_licence_one_per_place|Mfanyabiashara mwenye mahali pa pili pa biashara anapaswa kufanya nini kuhusu leseni?
+R||f|paye_band_2_rate|Kiwango cha pili cha PAYE kinatozwa kwa mapato ya kiasi gani kwa mwezi?
+R||f|paye_penalty_rate|Adhabu ya kuchelewa kulipa PAYE kwa kampuni ni kiasi gani?
+R||f|paye_remittance_deadline|PAYE inapaswa kulipwa kwa TRA ifikapo tarehe ipi?
+R||f|paye_bands_monthly_2025_26|PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje kwa ngazi za mapato?
+R||f|paye_base_employment_income|Mapato gani ya ajira yanatozwa PAYE?
+R||f|paye_car_benefit_value|Thamani ya faida ya gari la mwajiri kwa PAYE inapimwaje?
+R||f|paye_housing_benefit_value|Faida ya nyumba ya mwajiri kwa PAYE inatozwa kwa msingi upi?
+R||f|sdl_rate|Kiwango cha SDL ni asilimia ngapi ya mishahara ya wafanyakazi?
+R||f|sdl_threshold|SDL inawahusu waajiri wenye wafanyakazi wangapi au zaidi?
+R||f|sdl_payment_deadline|SDL inapaswa kulipwa ifikapo siku gani ya mwezi unaofuata?
+R||f|sdl_base_includes_allowances|Msingi wa SDL unajumuisha mapato yapi?
+R||f|sdl_calculation_example|SDL ya mfanyakazi mwenye mshahara wa TZS 600,000 ni kiasi gani?
+R||f|sdl_exemption_categories|Ni taasisi zipi hazitozwi SDL?
+R||f|sdl_late_payment_consequence|Matokeo ya kuchelewa kulipa SDL ni yapi?
+R||f|osha_licence_renewal_frequency|Leseni ya utii ya OSHA inahuishwa baada ya miezi mingapi?
+R||f|OSHA_safety_officer_threshold|Mwajiri mwenye wafanyakazi zaidi ya 20 anawajibika vipi kuhusu usalama kazini?
+R||f|risk_assessment_frequency|Tathmini ya hatari kazini inatumika kwa maeneo ya kazi ya aina gani?
+R||f|efd_threshold_tzs_11m|Mfanyabiashara asiyesajiliwa VAT anaanza kutumia mashine ya EFD mauzo yake ya mwaka yakifikia kiasi gani?
+R||f|efd_tra_closure_authority|Adhabu ya kutotoa risiti ya mashine ya EFD ni ipi?
+R||f|efd_device_failure_steps|Mashine ya EFD ikiharibika, mtumiaji anapaswa kuchukua hatua zipi?
+R||f|efd_wrong_entry_correction_20_days|Taarifa iliyokosewa kwenye EFD inarekebishwa ndani ya siku ngapi?
+R||f|efd_manual_receipt_particulars|Risiti ya mkono inapaswa kuandikwa taarifa zipi?
+R||f|GN605A_sector_count|Kima cha chini cha mshahara kimewekwa kwa sekta ngapi chini ya GN 605A?
+R||f|GN605A_rate_range|Kima cha chini kabisa na cha juu kabisa cha mshahara wa mwezi chini ya GN 605A ni kipi?
+R||f|gn605a_average_increase|Ongezeko la wastani la kima cha chini cha mshahara chini ya GN 605A ni asilimia ngapi?
+R||f|domestic_worker_minimum_wage|Kima cha chini cha mshahara wa mfanyakazi wa nyumbani aliyeajiriwa na mwanadiplomasia ni kipi?
+R||f|rent_wht_rate|Kodi ya zuio ya pango la jengo la biashara ni asilimia ngapi?
+R||f|professional_service_fee_wht|Kodi ya zuio ya ada za huduma za kitaalamu kwa mkazi ni asilimia ngapi?
+R||f|wht_deadline|Kodi ya zuio inapaswa kupelekwa kwa TRA ndani ya siku ngapi baada ya mwezi wa kalenda?
+R||f|royalties_wht_rate|Kodi ya zuio ya mirabaha ni asilimia ngapi?
+R||f|trademark_fees|Ada za kusajili na kuhuisha alama ya biashara BRELA ni kiasi gani?
+R||f|application_fee_patent|Ada ya kuomba hataza ni kiasi gani?
+R||f|patent_term|Muda wa msingi wa hataza ni miaka mingapi?
+R||f|trademark_registration_steps|Ni hatua zipi zinafuatwa kusajili alama ya biashara BRELA mtandaoni?
