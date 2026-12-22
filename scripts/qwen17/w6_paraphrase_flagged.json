@@ -1,5 +1,5 @@
 {
-"what": "W6 paraphrase guard result on build a0a8e6f (train sha d6ebc194..., withheld a4a364b1...): the sha256 of the normalised question of every flagged row (overlap_check.norm). The build refuses any row with one of these questions; hashes, not text; ids are of that build only.",
+"what": "W6 paraphrase guard result on build a0a8e6f (train sha d6ebc194..., withheld a4a364b1...): the sha256 of the normalised question of every flagged row (overlap_check.norm). The build refuses any row with one of these questions; hashes, not text; ids are of that build only. Second run (build 72f5fbe, train d9b4c44b..., withheld 093dd7a1...) added 1 question (5 rows).",
 "threshold": 0.95,
 "flagged_row_ids_of_a0a8e6f": [
 "q20_00012",
@@ -136,6 +136,7 @@
 "c4ee20ce50c323618149b757325cf7b2b27a21c2fc09f331379bfb2178e17885",
 "c6339705b9fa831cfbb411efb5f05a36fa517e5754aca7e438f199ee28d54887",
 "ce6309187e1644401a8d7292135f99df8a0cdaef8fe82c6810296ace90492ea9",
+"cfcee35d018431fd8d18c9a66e2eacf96a72bbe200040c94cfe04e607b71354c",
 "d336cf08db98e0ef9b4fb8f6dac5311c569afe0a8778053d622131fddd8069e2",
 "d49b2d466b7bc4c2ab8d5950d792202fab30a7a3e63df222e2206ef31c6dd1e1",
 "d7f00b01371e4326965383e7c552bfa24175984cdaeb2c71375b9a8c9cb3207e",
@@ -145,5 +146,12 @@
 "e3599a24b47d475bdd8c763b3ab2da3a37fa003d97cffcab74ffc1ff4c5cff85",
 "ef04b7de227bbdba834e70ec39f67c201d72e965b0026f4ffcfa2fa2fd652ce2",
 "f339df408b9d9988cf4257c73e2bdb826af1827a6498654baa9a593175b3e125"
+],
+"flagged_row_ids_of_72f5fbe": [
+"q20_00433",
+"q20_00434",
+"q20_00435",
+"q20_00436",
+"q20_00437"
 ]
 }
