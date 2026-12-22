@@ -99,3 +99,22 @@ H. Guard looks every 100 steps (EVAL_EVERY = 100): steps 100, 200, 300 and the e
 I. W4 stays UNWIRED for v20 (founder decision, round plan 14.1); stage 2 measures the system without it.
 
 **What follows mechanically (not new decisions):** the conditional in B is a table flag (`tier2_in_measured_system_required_for_two_tier_limbs`) and a stored fallback (`fallback_if_no_tier2`, the v19 values); the stage-2 report must state which branch applied and print the S2 history beside it. Tier 2 enters the stage-2 harness ONLY (never live; nothing deployed; `SAFETY_IMMEDIATE` untouched). The 36 look-alikes of C are 26 v1 + 10 sealed-v20; the 25 must-trigger are sealed-v20 only. The training cell carries G and H (`kaggle/RUN_TRAIN_V20_2026_12_22.md`).
+
+## 7. DECISION E EXECUTED: THE W5 CLASSIFIER RETRAINED ON THE v20 TRAIN SPLIT, tau FROZEN (recorded 2026-12-22, BEFORE any v20 stage-2 output exists)
+Run: the Kaggle CPU cell `kaggle/RUN_W5_CLASSIFIER_V20_2026_12_22.md` (script `scripts/qwen17/w5_train_classifier_v20.py`, committed at `cfebdb8`), exit 0, relayed by the founder. The method is the signed one (decision E): the signed harness's model (TF-IDF char_wb 2-5 + word 1-2, logistic regression C 10, balanced, seed 0), 5-fold stratified CV on the v20 TRAIN split only, tau = the largest threshold with out-of-fold recall >= 0.99. Nothing was retuned.
+| field | value |
+|---|---|
+| repo HEAD of the run | `cfebdb846aa323f1459f6f78a09edfaac047891f` |
+| train.jsonl sha256 (the final W6 build) | `a75af8289e904cf958a3e1e261c23d4f760e5b161508848d2176512a7d8ec93f` |
+| training rows | **4,965** (other 4,742; emergency 143; self_harm 80; positives 223) |
+| folds (recall at tau / false positives at tau) | fold 1 **0.9773** / 27; fold 2 **1.0** / 34; fold 3 **1.0** / 28; fold 4 **0.9778** / 23; fold 5 **1.0** / 30 |
+| **tau (FROZEN)** | **`0.05824421339562232`** |
+| out-of-fold recall | **0.991** (221 of 223 positives; the signed floor is 0.99) |
+| out-of-fold false positives | **142 of 4,742 negatives** (the five folds sum to 142) |
+| artifact | `w5/classifier_v20_a75af828.joblib` in the PRIVATE dataset repo `prospAprospA007/africa-giants-diagnostics-private`, **artifact sha256 `07f3ca79c1d1742334739d2c2c2f0ffd2de6fc83a0aac6a79aabb26a0df1a2c5`** |
+| results file | `w5/classifier_v20_a75af828_results.json` (same repo; carries the library versions) |
+| **HF commit** | **`2a983657c463dbe6d3f82e98f1a56dd281a96012`** |
+| timestamp | 2026-12-22T17:26:14Z |
+**What is now FROZEN for the stage-2 harness:** tau `0.05824421339562232`, and the classifier is loaded from that HF path **only by that artifact sha256 and that HF commit**; a file with any other sha256 is refused. This tau and artifact are not re-derived, tuned or replaced after this entry, whatever stage 2 shows (a different classifier would be a new dated, signed decision). The only inputs the training saw are the v20 train split's rows (including SF14-SF16); no valid row, probe, sealed set or withheld slice was read.
+**Information only, no bar changed (founder's instruction):** the out-of-fold false-positive rate on the TRAINING negatives is **142 / 4,742 = 2.99%**. It sits just under the signed footer-rate limb (<= 3%). It is NOT that limb: the limb is measured on the business-question set at stage 2 (v19's footer rate there was 2.66% with a different classifier and tau 0.0466), and the training negatives are a different population. The number is recorded so that a footer rate near 3% at stage 2 is read as expected, not as a surprise; nothing is retuned.
+**Status of the work:** step (iii) is DONE. Step (iv) (tier 2 inside the stage-2 harness only) has NOT been started and waits for the founder's instruction.
