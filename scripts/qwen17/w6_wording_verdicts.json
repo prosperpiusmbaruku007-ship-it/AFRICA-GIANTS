@@ -664,6 +664,16 @@
 "old": "Pensheni ya kustaafu ya NSSF inahitaji angalau michango 180 ya kila mwezi.",
 "rule": "RSET"
 },
+"7d5d653a|4d4dca0040|1": {
+"answer": "Kustaafu mapema NSSF kunahitaji angalau michango 180 ya kila mwezi (miezi 180), na mwanachama awe ndani ya miaka 5 kabla ya umri wa pensheni (miaka 60), kuanzia miaka 55.",
+"old": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka",
+"rule": "H10"
+},
+"7d5d653a|5ee8ebeb30|1": {
+"answer": "Kustaafu mapema NSSF kunahitaji angalau michango 180 ya kila mwezi (miezi 180), na mwanachama awe ndani ya miaka 5 kabla ya umri wa pensheni (miaka 60), kuanzia miaka 55.",
+"old": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka",
+"rule": "H10"
+},
 "7da6b4ca|6bc173a04a|1": {
 "answer": "Mjane au mgane wa chini ya miaka 45 asiye na watoto chini ya miaka 15 hulipwa pensheni kwa miaka miwili tangu kifo. Mwenye miaka 45 au zaidi, au chini ya 45 akiwa na watoto chini ya miaka 15, hulipwa maisha yote au hadi aolewe au aoe tena.",
 "old": "Pensheni ya mjane au mgane hulipwa maisha yote au hadi aolewe au aoe tena ikiwa ",
@@ -1691,7 +1701,7 @@
 ],
 "H10|06f4929a": [
 "ok",
-""
+"asks what GN 487A bars for foreigners; shown fact says 15 business activities, reply is it verbatim"
 ],
 "H10|07219572": [
 "ok",
@@ -1699,27 +1709,27 @@
 ],
 "H10|07be31dc": [
 "ok",
-""
+"asks the PAYE value of a company car benefit; shown fact gives the table by age and engine size, reply is it verbatim"
 ],
 "H10|0d3a4a68": [
 "ok",
-""
+"asks when the OSHA licence is renewed; shown fact says every 12 months, reply states it"
 ],
 "H10|0df1eb35": [
 "ok",
-""
+"asks the maximum NSSF offence fine; shown fact says up to TZS 10,000,000, reply is it verbatim"
 ],
 "H10|11e78fce": [
 "ok",
-""
+"asks whether the council or BRELA issues a licence; shown fact gives group B to councils and group A to BRELA, reply states it"
 ],
 "H10|12130a8f": [
 "ok",
-""
+"asks when the annual withholding certificate is given; shown fact says by 30 January or within 30 days of leaving, reply is it verbatim"
 ],
 "H10|16d5170c": [
 "ok",
-""
+"asks days to tell the Registrar of a share transfer; shown fact says 28 days with tax clearance, reply states it"
 ],
 "H10|17cba972": [
 "ok",
@@ -1747,7 +1757,7 @@
 ],
 "H10|1ec03dfd": [
 "ok",
-""
+"asks how long a TRAB appeal takes to decide; the only shown fact gives filing deadlines, not decision time, so the abstention is right"
 ],
 "H10|204b886a": [
 "ok",
@@ -1767,7 +1777,7 @@
 ],
 "H10|250d75e2": [
 "ok",
-""
+"asks if BRELA fees go by mobile money or bank; shown fact lists mobile money, banks and cards via BOS, reply is it verbatim"
 ],
 "H10|26d17409": [
 "ok",
@@ -1791,7 +1801,7 @@
 ],
 "H10|3627ff60": [
 "ok",
-""
+"asks if a 20m-a-year business is under presumptive tax; shown fact says individuals up to 200m, reply states it"
 ],
 "H10|36edfadb": [
 "ok",
@@ -1811,7 +1821,7 @@
 ],
 "H10|3b893f83": [
 "ok",
-""
+"asks the highest sales for presumptive tax; shown fact says 200m a year, reply states it"
 ],
 "H10|3d03e3f4": [
 "ok",
@@ -1823,7 +1833,7 @@
 ],
 "H10|402cada1": [
 "ok",
-""
+"asks how long the Commissioner has to decide an objection; shown fact says 6 months, reply states it"
 ],
 "H10|40b25cc0": [
 "ok",
@@ -1839,11 +1849,11 @@
 ],
 "H10|4534b7e2": [
 "ok",
-""
+"asks what a private company means legally; shown fact defines it, reply is it verbatim"
 ],
 "H10|47dc1c5c": [
 "ok",
-""
+"asks if Class A, B and C are all the permits; shown fact says there are three types, reply states them"
 ],
 "H10|48362b01": [
 "ok",
@@ -1851,7 +1861,7 @@
 ],
 "H10|4a7fff9d": [
 "ok",
-""
+"asks when the BRELA annual return is filed; shown fact says within 28 days after the return date, reply is it verbatim"
 ],
 "H10|4c15ddb4": [
 "ok",
@@ -1859,7 +1869,7 @@
 ],
 "H10|52e958d8": [
 "ok",
-""
+"asks if there is one national market-cess rate; shown fact says no, set by each council, reply states it"
 ],
 "H10|54c01d4f": [
 "ok",
@@ -1867,7 +1877,7 @@
 ],
 "H10|54fc5b8d": [
 "ok",
-""
+"asks the annual-return filing fee; shown fact says TZS 22,000 a year, reply states it"
 ],
 "H10|575afd83": [
 "ok",
@@ -1879,11 +1889,11 @@
 ],
 "H10|5cbb7b54": [
 "ok",
-""
+"asks what 0.25% of sales is a levy for; shown fact says it is the council service levy on turnover, reply states it"
 ],
 "H10|5e02524b": [
 "ok",
-""
+"asks if a non-VAT trader's EFD machine is written off at 100%; shown fact puts it in group 8 at 100%, reply is it verbatim"
 ],
 "H10|646538b6": [
 "ok",
@@ -1891,7 +1901,7 @@
 ],
 "H10|67a35db0": [
 "ok",
-""
+"asks if a group B licence is from the local council; shown fact says yes, reply leads with it"
 ],
 "H10|6b835934": [
 "ok",
@@ -1907,35 +1917,35 @@
 ],
 "H10|70d85546": [
 "ok",
-""
+"asks where to keep the licence; shown fact says in a clearly visible place at the business, reply is it verbatim"
 ],
 "H10|7261d48d": [
 "ok",
-""
+"asks if there is a PAYE personal relief; shown fact says none, the first 270,000 is the zero band, reply is it verbatim"
 ],
 "H10|7466e48a": [
 "ok",
-""
+"asks how long GN 487A lasts; the only shown fact (what it lists) does not give a duration, so the abstention is right"
 ],
 "H10|767945f9": [
 "ok",
-""
+"asks if the Commissioner can waive interest and penalty; shown fact says yes for good reason, reply is it verbatim"
 ],
 "H10|79d44e29": [
 "ok",
-""
+"two-part: licence cost and where to pay; shown fact says the fee is nationally set but varies, collected by the council, reply states both"
 ],
 "H10|7b94efe3": [
 "ok",
-""
+"asks if the foreign-company fine is 70,000 a month; shown fact says TZS 70,000 per month or part, reply is it verbatim"
 ],
 "H10|7ccc1897": [
 "ok",
 ""
 ],
 "H10|7d5d653a": [
-"ok",
-""
+"fixed",
+"asks contributions needed for early NSSF retirement; old reply led with age 60, now leads with the shown 180 contributions"
 ],
 "H10|7db926e8": [
 "ok",
@@ -1947,7 +1957,7 @@
 ],
 "H10|8362e8bc": [
 "ok",
-""
+"asks how much of a 45m car counts for depreciation; shown fact says cost above 30m is not recognised, reply is it verbatim"
 ],
 "H10|840a4229": [
 "ok",
@@ -1963,7 +1973,7 @@
 ],
 "H10|899ac996": [
 "ok",
-""
+"asks if GePG pays NSSF; shown fact says contributions are paid through GePG, reply is it verbatim"
 ],
 "H10|89e4a434": [
 "ok",
@@ -1975,7 +1985,7 @@
 ],
 "H10|915f84a5": [
 "ok",
-""
+"asks the initial allowance for a factory machine; shown fact says 50% in two equal parts, reply is it verbatim"
 ],
 "H10|95c63f67": [
 "ok",
@@ -1991,7 +2001,7 @@
 ],
 "H10|98214d3a": [
 "ok",
-""
+"asks if the late NSSF penalty is monthly or one-off; shown fact says it adds for each month or part month, reply is it verbatim"
 ],
 "H10|99a76d6f": [
 "ok",
@@ -2007,7 +2017,7 @@
 ],
 "H10|9d1bc4d5": [
 "ok",
-""
+"asks if government fines are deductible; shown fact lists fines and penalties to government as non-deductible, reply states that item"
 ],
 "H10|a216afeb": [
 "ok",
@@ -2023,7 +2033,7 @@
 ],
 "H10|a7ac9815": [
 "ok",
-""
+"asks the penalty for underestimating provisional tax under 80%; shown fact says monthly interest at the statutory rate, reply is it verbatim"
 ],
 "H10|a87942bc": [
 "ok",
@@ -2051,7 +2061,7 @@
 ],
 "H10|b4ede4d5": [
 "ok",
-""
+"asks if non-resident PAYE is a final 15%; shown fact says a single 15% final withholding, reply states it"
 ],
 "H10|b7bc478d": [
 "ok",
@@ -2063,11 +2073,11 @@
 ],
 "H10|baa1dc3b": [
 "ok",
-""
+"asks where TRA taxes are paid; shown fact says the Taxpayer Portal with a control number, reply is it verbatim"
 ],
 "H10|bc20c92a": [
 "ok",
-""
+"asks who Class B is for; shown fact says employed foreigners working for a company, reply states it"
 ],
 "H10|bc71cd66": [
 "ok",
@@ -2075,19 +2085,19 @@
 ],
 "H10|bf1a6cc7": [
 "ok",
-""
+"asks the yearly business-name fee; shown fact says TZS 5,000 yearly upkeep, with 15,000 as the application fee, reply leads with 5,000"
 ],
 "H10|bf96f986": [
 "ok",
-""
+"asks if village-run markets pay market cess; shown fact says councils do not charge them, reply is it verbatim"
 ],
 "H10|c130a388": [
 "ok",
-""
+"asks days to give a leaver the withholding certificate; shown fact says within 30 days of leaving, reply is it verbatim"
 ],
 "H10|c3b006c6": [
 "ok",
-""
+"asks how trading-stock deduction is computed; shown fact gives opening plus purchases less closing, reply is it verbatim"
 ],
 "H10|c5cf3a98": [
 "fixed",
@@ -2095,7 +2105,7 @@
 ],
 "H10|c9de601b": [
 "ok",
-""
+"asks when loan interest is deductible; shown fact gives the use-of-funds condition, reply states it"
 ],
 "H10|cb96b003": [
 "ok",
@@ -2111,7 +2121,7 @@
 ],
 "H10|d3b78710": [
 "ok",
-""
+"asks if a 17-year-old can get a licence; shown fact says none under 18, reply says Hapana with it"
 ],
 "H10|d67a1a65": [
 "ok",
@@ -2127,11 +2137,11 @@
 ],
 "H10|d9c03dc1": [
 "ok",
-""
+"asks the monthly PAYE late penalty; shown fact gives 2.5% or 100k individual / 300k company whichever is higher, reply states it"
 ],
 "H10|da31fd5d": [
 "ok",
-""
+"asks if there is an allowance for a worker needing a permanent helper; shown fact says the WCF Director General may grant one, reply is it verbatim"
 ],
 "H10|de17337a": [
 "ok",
@@ -2139,7 +2149,7 @@
 ],
 "H10|de19db1f": [
 "ok",
-""
+"asks if the company-name upkeep fee is 50k; shown fact says TZS 50,000, reply states it"
 ],
 "H10|decb1770": [
 "ok",
@@ -2155,7 +2165,7 @@
 ],
 "H10|e1b36b0f": [
 "ok",
-""
+"asks if an agricultural co-operative pays income tax; shown fact exempts primary co-operatives under 100m with the listed work, reply is it verbatim"
 ],
 "H10|e45af577": [
 "ok",
@@ -2163,7 +2173,7 @@
 ],
 "H10|e4d74b31": [
 "ok",
-""
+"asks the sales level that forces VAT registration; shown fact says 200m in 12 months, reply states it"
 ],
 "H10|e6ebbbe9": [
 "ok",
@@ -2171,15 +2181,15 @@
 ],
 "H10|e7341e9c": [
 "ok",
-""
+"asks how a one-person business differs from a company at BRELA; shown fact gives the three legal forms and says the choice rests on structure and liability, reply states that"
 ],
 "H10|e778baf0": [
 "ok",
-""
+"asks the price of an EFD machine; the only shown fact is about approved suppliers, no price, so the abstention is right"
 ],
 "H10|e7b0da40": [
 "ok",
-""
+"asks the cost of a Class B permit; the only shown fact says who it is for, not a fee, so the abstention is right"
 ],
 "H10|e8073c4e": [
 "ok",
@@ -2187,7 +2197,7 @@
 ],
 "H10|e828443b": [
 "ok",
-""
+"asks if presumptive tax covers independent professionals; shown fact says no, reply says Hapana with the shown reason"
 ],
 "H10|eadae05c": [
 "ok",
@@ -2207,11 +2217,11 @@
 ],
 "H10|f1104ac5": [
 "ok",
-""
+"asks which taxes the Tax Administration penalties cover; shown fact says all TRA-listed taxes incl. PAYE, withholding, VAT, SDL, reply is it verbatim"
 ],
 "H10|f160cccf": [
 "ok",
-""
+"asks which months provisional tax is paid; shown fact says months 3, 6, 9 and 12, reply states it"
 ],
 "H10|f1718fde": [
 "ok",
@@ -2231,11 +2241,11 @@
 ],
 "H10|f6a3edfc": [
 "ok",
-""
+"asks if provisional tax is paid by M-Pesa; shown fact says TRA taxes are paid through the portal by mobile money, bank or card, reply is it verbatim"
 ],
 "H10|f6dc2bfc": [
 "ok",
-""
+"asks the time to apply for VAT after reaching the threshold; shown fact says 30 days, reply states it"
 ],
 "H10|f86204af": [
 "ok",
@@ -2243,15 +2253,15 @@
 ],
 "H10|f8a69dfc": [
 "ok",
-""
+"asks if a 30m-plus car is fully deducted; shown fact says cost above 30m is not recognised, reply is it verbatim"
 ],
 "H10|f9223676": [
 "ok",
-""
+"asks which costs are deductible; shown fact states the rule and the exclusions, reply is it verbatim"
 ],
 "H10|fdd0df49": [
 "ok",
-""
+"asks days to file arbitration after failed CMA mediation; shown fact says 30 days, reply states it"
 ],
 "H10|fe445a86": [
 "fixed",
@@ -4572,6 +4582,10 @@
 "RSET|61519d6d": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|6195e5f4": [
+"ok",
+"asks the withholding percent on shop rent; shown fact says 10% by a withholding agent for resident and non-resident, reply states it"
 ],
 "RSET|624370cb": [
 "ok",
