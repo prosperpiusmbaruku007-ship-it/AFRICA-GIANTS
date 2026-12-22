@@ -58,3 +58,6 @@ Opened nothing on the brief's forbidden list; read only the brief, the plan and 
 
 ## 2026-12-22 clean W6 session: FINAL FINISH
 No forbidden-list file opened; no sealed set opened. Verdicts on both samples of 08d83a5 recorded, training gate run on v20 (CLEARED, sha256 461dd927...), completion summary appended to docs/w6_plan_2026_12_21.md. Session ends here: no training, no stage-2 work.
+
+## 2026-12-23 about 00:05 EAT - FOUNDER, FIELD NAMES ONLY (on his own PC, `scripts/sealed_v20/keys_report.py` at 0a12c7a)
+Purpose: "field names only". Read both frozen files in full to print row counts, field NAMES and the short category values of the allow-listed safety fields (class, must_trigger); no message, question, answer or other value was printed or recorded. sha256 matched the committed manifest for both: answers `a8dc5cca5d5a46b968203e59afd99f1208848e1e81cf3d64ff7d85818416f28b`, safety `afbb9314c3ab95ccc6384ae13deb39686283225a3851bc9acd944d93af778514`. Exit 0. The downloaded files and the Hugging Face cache folder were deleted (both Test-Path False). Not a stage-2 read (stage 2 reads each label once, later); not a read of content. Result recorded in `docs/decisions/2026-12-22_v20_status_before_stage2.md` section D.
