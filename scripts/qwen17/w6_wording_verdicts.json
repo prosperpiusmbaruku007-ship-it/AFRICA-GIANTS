@@ -135,7 +135,7 @@
 "rule": "RSET"
 },
 "1a3f2038|df514e552b|1": {
-"answer": "Hapana, isipokuwa penye michakato, vifaa au kemikali hatari: tathmini ya hatari inahitajika kwa mahali pa kazi penye michakato, vifaa au kemikali hatari tu, angalau mara moja kwa mwaka, ikifanywa na mamlaka ya ukaguzi iliyoidhinishwa.",
+"answer": "Tathmini ya hatari inahitajika kwa mahali pa kazi penye michakato, vifaa au kemikali hatari tu: angalau mara moja kwa mwaka, au mara nyingi zaidi inapohitajika, ikifanywa na mamlaka ya ukaguzi iliyoidhinishwa. Sina taarifa kama duka la nguo liko kwenye kundi hilo.",
 "old": "Tathmini ya hatari inahitajika kwa mahali pa kazi penye michakato, vifaa au kemi",
 "rule": "RSET"
 },
@@ -285,7 +285,7 @@
 "rule": "RSET"
 },
 "2c2e57d3|ff57976d08|1": {
-"answer": "Hawaruhusiwi kufanya kazi usiku: wajawazito (miezi 2 kabla ya kujifungua), mama (miezi 2 baada ya kujifungua), walio chini ya miaka 18, na aliyethibitishwa na daktari kuwa hawezi. Usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00.",
+"answer": "Hawaruhusiwi kufanya kazi usiku: wajawazito (miezi 2 kabla ya kujifungua), mama (miezi 2 baada ya kujifungua), walio chini ya miaka 18, na aliyethibitishwa na daktari kuwa hawezi (ELRA). Usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00.",
 "old": "Usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00; mwajiri analipa angalau asi",
 "rule": "RSET"
 },
@@ -450,7 +450,7 @@
 "rule": "H12"
 },
 "432116fa|b657160e95|1": {
-"answer": "Mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi; mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa.",
+"answer": "Mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi; mfanyakazi mwenyewe amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa.",
 "old": "Ugonjwa wa kazini huripotiwa kwa hatua mbili: mfanyakazi amjulishe mwajiri ndani",
 "rule": "RSET"
 },
@@ -1004,6 +1004,11 @@
 "old": "Mwajiri akikupa gari la kutumia, thamani ya faida hiyo kwa mwaka mmoja (kwa mwak",
 "rule": "H12"
 },
+"9bb725ae|3f15df2302|1": {
+"answer": "Hapana: mkurugenzi wa kampuni lazima awe na umri wa miaka 18 au zaidi wakati wa kuteuliwa (Sheria ya Makampuni), kwa hiyo mtoto wa miaka 17 hawezi kuteuliwa.",
+"old": "Mkurugenzi wa kampuni lazima awe na umri wa miaka 18 au zaidi wakati wa kuteuliw",
+"rule": "RSET"
+},
 "9c7d9618|2634785f6b|1": {
 "answer": "Malipo ya ulemavu wa muda yanalipwa mradi ulemavu unaendelea, lakini si zaidi ya miezi 24; baada ya hapo Mkurugenzi Mkuu anaweza kuuchukulia kuwa ulemavu wa kudumu. Hayalipwi ikiwa ulemavu unadumu siku tatu au chini.",
 "old": "Malipo ya ulemavu wa muda hayalipwi ikiwa ulemavu unadumu siku tatu au chini. Ya",
@@ -1395,7 +1400,7 @@
 "rule": "H10"
 },
 "c7c77107|f6e51f9aef|1": {
-"answer": "Hapana, isipokuwa ni wakala wa kuzuia VAT: ukimuuzia mteja ambaye si wakala, hakuna kuzuiwa; unatoza VAT ya asilimia 18 kama kawaida (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025 na 2026).",
+"answer": "Atazuia VAT tu ikiwa ni wakala wa kuzuia VAT: kuzuiwa VAT kunatumika tu mauzo ya Tanzania Bara kwa kiwango cha kawaida yanapouzwa kwa wakala wa kuzuia VAT. Ukimuuzia mteja ambaye si wakala, hakuna kuzuiwa: unatoza VAT ya asilimia 18 kama kawaida (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025 na 2026).",
 "old": "Ukimuuzia mteja ambaye si wakala, hakuna kuzuiwa: unatoza VAT ya asilimia 18 kam",
 "rule": "RSET"
 },
@@ -1445,7 +1450,7 @@
 "rule": "H11"
 },
 "d20dc637|5cca2dcaf8|1": {
-"answer": "Ritani ya mwaka ya kampuni inawasilishwa BRELA kwa fomu Na. 128, na hujazwa kila mwaka tarehe ile ile kampuni ilipoandikishwa.",
+"answer": "Fomu Na. 128 ni ritani ya mwaka ya kampuni; inawasilishwa BRELA na hujazwa kila mwaka tarehe ile ile kampuni ilipoandikishwa.",
 "old": "Ritani ya mwaka ya kampuni inawasilishwa BRELA kwa fomu Na. 128 kupitia mfumo wa",
 "rule": "RSET"
 },
@@ -1495,7 +1500,7 @@
 "rule": "RSET"
 },
 "de916546|b657160e95|1": {
-"answer": "Mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi; mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa, kwa hiyo muda mrefu zaidi kutoka utambuzi hadi WCF ni hadi siku 21 za kazi.",
+"answer": "Mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi, ambaye amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; kwa hiyo muda mrefu zaidi kutoka utambuzi hadi WCF ni hadi siku 21 za kazi.",
 "old": "Ugonjwa wa kazini huripotiwa kwa hatua mbili: mfanyakazi amjulishe mwajiri ndani",
 "rule": "RSET"
 },
@@ -1695,7 +1700,7 @@
 "rule": "RSET"
 },
 "f63a53ff|87e8fdc9b9|1": {
-"answer": "Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikali NA mtaalamu aliyesajiliwa. Kusajili VAT kwa huduma zilizosamehewa tu: haijathibitishwa, uliza TRA.",
+"answer": "Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikali na mtaalamu aliyesajiliwa.",
 "old": "Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikal",
 "rule": "RSET"
 },
@@ -1815,7 +1820,7 @@
 "rule": "H12"
 },
 "ff9fb3cc|b657160e95|1": {
-"answer": "Taarifa ya ugonjwa wa kazini inatolewa kwa WCF kwa hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi.",
+"answer": "Taarifa ya ugonjwa wa kazini kwa WCF inatolewa kwa hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa. Sina taarifa kuhusu kutuma taarifa hii kwa OSHA.",
 "old": "Ugonjwa wa kazini huripotiwa kwa hatua mbili: mfanyakazi amjulishe mwajiri ndani",
 "rule": "RSET"
 }
@@ -4009,7 +4014,7 @@
 ],
 "RSET|1a3f2038": [
 "fixed",
-"asks if a clothes shop must have a risk assessment; shown fact says only hazardous workplaces, reply now says Hapana first"
+"global read: old lead 'Hapana, isipokuwa ...' gave a no the shown fact does not give for a clothes shop; reply now states the fact's condition and says it has nothing on whether a clothes shop falls in it"
 ],
 "RSET|1a792cb4": [
 "ok",
@@ -4213,7 +4218,7 @@
 ],
 "RSET|2c2e57d3": [
 "fixed",
-"asks which workers may not work nights; old reply led with pay and invented an exception for mothers, now lists the shown groups first without it"
+"global search: reply invented 'isipokuwa kwa cheti cha daktari'; shown fact lists the barred groups without that exception, reply now lists them as shown"
 ],
 "RSET|2c404a98": [
 "ok",
@@ -4445,7 +4450,7 @@
 ],
 "RSET|432116fa": [
 "fixed",
-"asks the employer's days to tell WCF after receiving notice; old reply said 'baada ya ugonjwa kutokea' (the fact says from discovery) and led with the employee step, now leads with the 7 working days"
+"global search: reply said 'baada ya ugonjwa kutokea'; asks the employer's days after receiving notice, reply now leads with 7 working days and uses 'tangu kugunduliwa ugonjwa'"
 ],
 "RSET|43636456": [
 "ok",
@@ -5316,8 +5321,8 @@
 "asks documents attached at licence renewal; shown fact names tax clearance and income tax proof, reply is it verbatim"
 ],
 "RSET|9bb725ae": [
-"ok",
-"asks if a 17-year-old can be a director; shown fact says a director must be 18 or older, reply states it"
+"fixed",
+"global search: reply cited the unserved name 'Sheria ya Kampuni'; served name is 'Sheria ya Makampuni'; shown fact says a person under 18 cannot be appointed, so Hapana leads"
 ],
 "RSET|9bbb5501": [
 "ok",
@@ -5349,7 +5354,7 @@
 ],
 "RSET|9f0bf511": [
 "fixed",
-"asks the form number of the annual return; reply keeps the shown form 128 and drops the stale system name from the old fact"
+"global search: reply named the stale 'ORS' system with no BOS; asks the form number, reply now gives 128 and drops the system name"
 ],
 "RSET|9f2e7f46": [
 "ok",
@@ -5377,7 +5382,7 @@
 ],
 "RSET|a3a13250": [
 "fixed",
-"reply rewritten from the shown text (1 leg(s))"
+"global search: reply said 'baada ya ugonjwa kutokea'; shown fact says 'tangu kugunduliwa ugonjwa', reply now leads with the employee's 14 working days in the fact's words"
 ],
 "RSET|a3d6cd07": [
 "ok",
@@ -5749,7 +5754,7 @@
 ],
 "RSET|c7c77107": [
 "fixed",
-"reply rewritten from the shown text (1 leg(s))"
+"global read: old lead 'Hapana, isipokuwa ni wakala' gave a no the shown fact does not give (a private company can be an agent); reply now says it withholds only if it is a withholding agent, as the fact states"
 ],
 "RSET|c7c7a6f1": [
 "fixed",
@@ -5821,7 +5826,7 @@
 ],
 "RSET|d20dc637": [
 "fixed",
-"reply rewritten from the shown text (1 leg(s))"
+"global search: reply named the stale 'ORS' system with no BOS; asks what form 128 is for, reply now says it is the company annual return and drops the system name"
 ],
 "RSET|d235d87c": [
 "ok",
@@ -5937,7 +5942,7 @@
 ],
 "RSET|de916546": [
 "fixed",
-"reply rewritten from the shown text (1 leg(s))"
+"global search: reply said 'baada ya ugonjwa kutokea'; asks the employer's days to WCF after diagnosis, shown fact gives 7 working days after receipt and a 21-day maximum, reply now says so"
 ],
 "RSET|def7f81e": [
 "ok",
@@ -6249,7 +6254,7 @@
 ],
 "RSET|f63a53ff": [
 "fixed",
-"reply rewritten from the shown text (1 leg(s))"
+"global search: reply invented 'chini ya usimamizi wake'; shown fact requires an approved institution AND a registered professional, reply now says only that"
 ],
 "RSET|f67eed27": [
 "ok",
@@ -6329,7 +6334,7 @@
 ],
 "RSET|ff9fb3cc": [
 "fixed",
-"asks OSHA or WCF and the days for an occupational disease report; old reply said 'baada ya ugonjwa kutokea' but the fact says from discovery, now corrected and names WCF"
+"global search: reply said 'baada ya ugonjwa kutokea'; asks OSHA or WCF; shown fact covers WCF only, reply now gives the WCF two steps and says it has nothing on OSHA"
 ],
 "RSET|fffe90b7": [
 "ok",
