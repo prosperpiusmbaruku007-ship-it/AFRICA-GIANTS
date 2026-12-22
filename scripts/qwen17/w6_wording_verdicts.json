@@ -16,6 +16,7 @@
 "h11:wcf_osha:71": "vague fragment 'taarifa ya ajali kazini': the handed 'non-answering' fact (how to report: Form WCN-1, oral/written) answers it as much as the declared deadline fact; key not unique",
 "h12:vat:84": "asks the threshold BEFORE it was raised; the declared fact states only the current threshold (since 1 July 2023), so the asked past value is not in the shown text",
 "h12:wcf_osha:76": "asks whether WCF and SDL are collected by one institution; the declared fact says only that WCF is paid to the WCF fund and never says who collects SDL: adjacent question",
+"rs:sc07_fidia:74": "asks WHO awards compensation for unfair dismissal; the declared fact gives only the month bands, never the awarding body (the fact that does is not shown): adjacent question",
 "rs:vat:78": "asks the TZS value of ONE currency point; the declared fact gives only ranges (alama 50 hadi 100 = TZS 1,000,000 hadi 2,000,000), the per-point value is in another fact and would need arithmetic"
 },
 "fixed_answers": {
@@ -33,6 +34,11 @@
 "answer": "Gharama ya kuanzia ya kusajili kampuni ni TZS 95,000 (mtaji wa hisa hadi TZS 1,000,000). Kwa mtaji wa hisa: hadi TZS 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000; bila mtaji wa hisa: 500,000.",
 "old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
 "rule": "SC07"
+},
+"0d15d98f|776e92d8b3|1": {
+"answer": "Fao la kukosa ajira la NSSF linahitaji michango ya angalau miezi 18. Masharti mengine: aliyeacha kuwa mwajiriwa kwa sababu isiyo ya kujiuzulu, aliye chini ya miaka 55, raia wa Tanzania, asiyestahili pensheni au fao jingine la muda mrefu, na asiyepata ajira nyingine; dai lifanywe ndani ya miezi sita tangu kuacha kazi.",
+"old": "Fao la kukosa ajira la NSSF hulipwa kwa mwanachama aliyeacha kuwa mwajiriwa kwa ",
+"rule": "RSET"
 },
 "0f2b72fd|9ba76f8169|1": {
 "answer": "Siku 7 zinahesabiwa tangu mwajiri apokee taarifa au ajue ajali, si tangu tarehe ya ajali: mwajiri aijulishe WCF ndani ya siku 7 (Kanuni: siku 7 za kazi) tangu apokee taarifa au ajue ajali; mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi. Sheria inasema 'siku 7' tu: ripoti mapema.",
@@ -69,6 +75,11 @@
 "old": "Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesameh",
 "rule": "H11"
 },
+"180d06ba|28201777e0|1": {
+"answer": "Fao la kukosa ajira la NSSF linahitaji michango ya angalau miezi 18. Masharti mengine: aliyeacha kuwa mwajiriwa kwa sababu isiyo ya kujiuzulu, aliye chini ya miaka 55, raia wa Tanzania, asiyestahili pensheni au fao jingine la muda mrefu, na asiyepata ajira nyingine; dai lifanywe ndani ya miezi sita tangu kuacha kazi.",
+"old": "Fao la kukosa ajira la NSSF hulipwa kwa mwanachama aliyeacha kuwa mwajiriwa kwa ",
+"rule": "RSET"
+},
 "225e8c49|285afd3a5b|1": {
 "answer": "Kwa kampuni, adhabu ya kuchelewa kuwasilisha ritani ni shilingi 300,000 kwa kila mwezi au sehemu ya mwezi ambao kosa linaendelea, au asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa kodi uliyokwisha kulipa, kutegemea kiasi kikubwa zaidi; kwa mtu binafsi ni shilingi 100,000.",
 "old": "Ukichelewa kuwasilisha ritani au kulipa kodi, unatozwa adhabu kila mwezi au sehe",
@@ -93,6 +104,16 @@
 "answer": "Hapana: korosho (visivyosindikwa) zimesamehewa VAT, pamoja na mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Hapana. Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, mat",
 "rule": "H11"
+},
+"26530dbf|9195b7ba4a|1": {
+"answer": "Faini ya kampuni ya kigeni inayofanya biashara Tanzania ni TZS 70,000 kwa kila mwezi au sehemu ya mwezi ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili. Sina taarifa kuhusu faini ya kampuni ya ndani kwenye ukweli niliopewa.",
+"old": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayo",
+"rule": "RSET"
+},
+"2a45bcd9|9ba76f8169|1": {
+"answer": "Sina taarifa kuhusu muda wa kudai fidia baada ya kutoa taarifa kwenye ukweli niliopewa. Kuhusu kutoa taarifa ya ajali: mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndani ya siku 7 tangu apokee taarifa au ajue ajali.",
+"old": "Mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndan",
+"rule": "RSET"
 },
 "2fe0e610|00c6f43a27|1": {
 "answer": "Dai lipelekwe ndani ya siku 84 tangu kujifungua. Fao la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za wastani wa mapato ya siku) kabla ya kujifungua, na ya pili (siku 56) baada ya kujifungua. Sina taarifa kuhusu fomu au njia ya kuwasilisha dai.",
@@ -244,6 +265,11 @@
 "old": "Dawa muhimu za binadamu na mifugo, vifaa tiba na vifungashio vilivyoidhinishwa n",
 "rule": "H11"
 },
+"58f82c01|d23ef0579d|1": {
+"answer": "Ndiyo: kwa kuachishwa kazi kwa sababu isiyo halali fidia ni miezi 12 hadi 18. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 20 kwa zote mbili, na miezi 12 hadi 24 kwa ubaguzi au unyanyasaji.",
+"old": "Kuachishwa kazi isivyo haki: fidia ni miezi 6 hadi 12 kwa utaratibu usio sahihi,",
+"rule": "RSET"
+},
 "5a9095c7|454cbb3a75|1": {
 "answer": "Hapana, si tarehe 10: michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.",
 "old": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa misha",
@@ -393,6 +419,11 @@
 "answer": "Hapana: alizeti na mbegu za mafuta zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya na karanga.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
+},
+"7ff634b4|e968f8fa39|1": {
+"answer": "Kwa sababu isiyo halali, fidia ya kuachishwa kazi isivyo haki ni mshahara wa miezi 12 hadi 18. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 20 kwa zote mbili, na miezi 12 hadi 24 kwa ubaguzi au unyanyasaji.",
+"old": "Kuachishwa kazi isivyo haki: fidia ni miezi 6 hadi 12 kwa utaratibu usio sahihi,",
+"rule": "RSET"
 },
 "827f04e5|6d6a745f1d|1": {
 "answer": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000; tawi la kampuni hulipa kwa halmashauri ambako tawi lipo. Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi.",
@@ -629,6 +660,11 @@
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
 "rule": "H11"
 },
+"a9edd14f|d23ef0579d|1": {
+"answer": "Kwa ubaguzi au unyanyasaji, fidia ya kuachishwa kazi isivyo haki ni miezi 12 hadi 24. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 18 kwa sababu isiyo halali, miezi 12 hadi 20 kwa zote mbili.",
+"old": "Kuachishwa kazi isivyo haki: fidia ni miezi 6 hadi 12 kwa utaratibu usio sahihi,",
+"rule": "RSET"
+},
 "aa1641f8|22d77233fc|1": {
 "answer": "Ndiyo, Sheria ya NSSF inawahusu waliojiajiri (mfanyabiashara anayejitegemea), pamoja na walioajiriwa katika sekta binafsi, wageni walioajiriwa Tanzania Bara na walioajiriwa katika mashirika ya kimataifa; Waziri anaweza kutaja makundi mengine. Sheria haisemi kama aliyejiajiri anajiunga kwa lazima au kwa hiari: thibitisha na NSSF.",
 "old": "Sheria ya NSSF inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, walioji",
@@ -722,6 +758,16 @@
 "b14e3578|93fbe9cc22|1": {
 "answer": "Kwa ankara ya TZS 5,000,000 ya bidhaa, VAT ya zuio ni TZS 150,000. VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12).",
 "old": "VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ",
+"rule": "RSET"
+},
+"b42ed933|0e04b7379f|1": {
+"answer": "Si kila biashara. Aliyesajiliwa VAT anatumia EFD kila mara. Asiyesajiliwa VAT anatumia EFD ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, au ikiwa biashara yake ni miongoni mwa zilizoorodheshwa na TRA (kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa). Wengine wanatoa risiti ya mkono yenye nakala.",
+"old": "Aliyesajiliwa VAT anatumia EFD kila mara.",
+"rule": "RSET"
+},
+"b5ae1989|99a5dcc430|1": {
+"answer": "Raia wa Tanzania anayemsaidia mgeni kuendesha shughuli iliyokatazwa na Amri ya Marufuku ya Biashara kwa Wasio Raia analipa faini ya shilingi milioni tano. Sina taarifa kuhusu faini ya mgeni mwenyewe kwenye ukweli niliopewa.",
+"old": "Raia wa Tanzania anayemsaidia mgeni kuendesha shughuli iliyokatazwa na Amri ya M",
 "rule": "RSET"
 },
 "b964d11a|6754b85da7|1": {
@@ -1093,6 +1139,11 @@
 "answer": "Hapana: anayeuza bidhaa zilizosamehewa (exempt) hawezi kudai VAT ya manunuzi (input VAT); anayeuza bidhaa za zero-rated (kiwango 0%) anaweza.",
 "old": "Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input ",
 "rule": "H11"
+},
+"fada653a|dc3ee0396f|1": {
+"answer": "Shilingi 300,000 ni ya kampuni (shilingi 100,000 ni ya mtu binafsi): ukichelewa kuwasilisha ritani ya VAT au kulipa VAT, adhabu ya kila mwezi ni asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa uliyokwisha kulipa, au shilingi 100,000 kwa mtu binafsi na shilingi 300,000 kwa kampuni, kutegemea kiasi kikubwa zaidi; pia unatozwa riba kwa kiwango cha kisheria.",
+"old": "Ukichelewa kuwasilisha ritani ya VAT au kulipa VAT, unatozwa riba kwa kiwango ch",
+"rule": "RSET"
 },
 "fb0ea767|6c23f50fe3|1": {
 "answer": "Bima ya afya imesamehewa VAT, pamoja na bima ya maisha, bima ya fidia ya wafanyakazi, bima ya mazao na ya mifugo, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
@@ -3067,11 +3118,23 @@
 "ok",
 ""
 ],
+"RSET|04c45e8f": [
+"dropped",
+"asks WHO awards compensation for unfair dismissal; the declared fact gives only the month bands, never the awarding body (the fact that does is not shown): adjacent question"
+],
 "RSET|065f9350": [
 "ok",
 ""
 ],
+"RSET|086682db": [
+"ok",
+""
+],
 "RSET|087e32b3": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|0d15d98f": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
@@ -3087,7 +3150,23 @@
 "ok",
 ""
 ],
+"RSET|14918cdb": [
+"ok",
+""
+],
 "RSET|152194c0": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|1624211f": [
+"ok",
+""
+],
+"RSET|163048d3": [
+"ok",
+""
+],
+"RSET|180d06ba": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
@@ -3103,6 +3182,14 @@
 "ok",
 ""
 ],
+"RSET|1d02f238": [
+"ok",
+""
+],
+"RSET|1d6cece0": [
+"ok",
+""
+],
 "RSET|211371d3": [
 "ok",
 ""
@@ -3111,7 +3198,27 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|252b896e": [
+"ok",
+""
+],
+"RSET|26530dbf": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|26fcf58d": [
+"ok",
+""
+],
 "RSET|289eb367": [
+"ok",
+""
+],
+"RSET|2a45bcd9": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|2e451f9e": [
 "ok",
 ""
 ],
@@ -3131,6 +3238,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|4d745bdd": [
+"ok",
+""
+],
 "RSET|4e8e00f5": [
 "ok",
 ""
@@ -3143,15 +3254,35 @@
 "ok",
 ""
 ],
+"RSET|58f82c01": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|5d6193ce": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|5fac42a8": [
+"ok",
+""
 ],
 "RSET|61519d6d": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|63c103e6": [
+"ok",
+""
+],
 "RSET|667f83cd": [
+"ok",
+""
+],
+"RSET|674f5832": [
+"ok",
+""
+],
+"RSET|68e1e244": [
 "ok",
 ""
 ],
@@ -3175,6 +3306,10 @@
 "ok",
 ""
 ],
+"RSET|6e4fb19b": [
+"ok",
+""
+],
 "RSET|781d7863": [
 "ok",
 ""
@@ -3187,7 +3322,19 @@
 "ok",
 ""
 ],
+"RSET|7d638922": [
+"ok",
+""
+],
+"RSET|7ff634b4": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|81987371": [
+"ok",
+""
+],
+"RSET|81fd3fd7": [
 "ok",
 ""
 ],
@@ -3199,13 +3346,29 @@
 "ok",
 ""
 ],
+"RSET|8dec8309": [
+"ok",
+""
+],
 "RSET|9248c9c7": [
+"ok",
+""
+],
+"RSET|939f9464": [
+"ok",
+""
+],
+"RSET|97f09479": [
 "ok",
 ""
 ],
 "RSET|a9be994a": [
 "ok",
 ""
+],
+"RSET|a9edd14f": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|ac6c50c0": [
 "ok",
@@ -3220,6 +3383,18 @@
 "reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|b14e3578": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|b3fc85e6": [
+"ok",
+""
+],
+"RSET|b42ed933": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|b5ae1989": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
@@ -3243,6 +3418,10 @@
 "ok",
 ""
 ],
+"RSET|c56566aa": [
+"ok",
+""
+],
 "RSET|c7256f36": [
 "ok",
 ""
@@ -3255,9 +3434,17 @@
 "ok",
 ""
 ],
+"RSET|d471914e": [
+"ok",
+""
+],
 "RSET|d5ce1c68": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|d6188c14": [
+"ok",
+""
 ],
 "RSET|d6339060": [
 "ok",
@@ -3299,9 +3486,21 @@
 "ok",
 ""
 ],
+"RSET|f67eed27": [
+"ok",
+""
+],
+"RSET|f6b90e04": [
+"ok",
+""
+],
 "RSET|f6cb570f": [
 "ok",
 ""
+],
+"RSET|fada653a": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "SC07|0638a015": [
 "ok",
