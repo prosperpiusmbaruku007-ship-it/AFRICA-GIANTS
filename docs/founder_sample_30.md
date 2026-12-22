@@ -1,227 +1,229 @@
 # Founder sample: 30 rows drawn after the final rebuild
 
-Dataset sha256 `d8acc6b918f85202a88ae51ca8b525d0d660427b4afe5b833415e599ad777ad7` (train+valid). Seed 3635201721 (first 8 hex digits of the hash). Strata: rule family, proportional to rows, at least one each (SF at least three). The draw is reproducible: `python scripts/qwen17/founder_sample.py draw`.
+Dataset sha256 `95ca596bc89623e02a24587b5e583c33de48402ff00311280de99441cf264c6d` (train+valid). Seed 2513066347 (first 8 hex digits of the hash). Strata: rule family, proportional to rows, at least one each (SF at least three). The draw is reproducible: `python scripts/qwen17/founder_sample.py draw`.
 
 Reply per row **approve** or **reject: reason** (or approve all). Nothing is recorded until you reply; a reject blocks training and names the row to fix. A rebuild voids this sample.
 
-### 1. `q17_13175` (AB03, family AB, understand)
-- **message:** Je, mazungumzo yangu yanasomwa na binadmau?
+### 1. `q18_12014` (AB03, family AB, understand)
+- **message:** can I send picha ya TIN certificate hapa?
 - **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": true, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
 
 VERDICT: &nbsp;
 
-### 2. `q19_01480` (AN12, family AN, answer)
-- **message:** nikipunguzwa baada ya mwaka mmoja kamili, napata severance?
-- facts shown: Ukipunguzwa kazi kwa mahitaji ya mwajiri, bado unastahili malipo ya severance ukiwa umetimiza miezi 12 mfululizo, isipokuwa umekataa bila sababu ya msingi kazi  | Overtime (saa za ziada) inalipwa kiasi gani? Angalau mara 1.5 ya mshahara wa msingi. Overtime ni kwa makubaliano tu, na isizidi saa 50 kwa kila wiki 4 (ELRA).
+### 2. `q19_03463` (AN01, family AN, answer)
+- **message:** sarafu 10 za adhabu ya TRA ni shilingi ngapi kwa jumla?
+- facts shown: Adhabu na faini nyingi za kodi hupimwa kwa "sarafu" (currency point); sarafu moja ni shilingi 20,000.
 - covers: True
-- **reply:** Ukipunguzwa kazi kwa mahitaji ya mwajiri, bado unastahili malipo ya severance ukiwa umetimiza miezi 12 mfululizo, isipokuwa umekataa bila sababu ya msingi kazi mbadala kwa mwajiri huyo au mwingine.
+- **reply:** Adhabu na faini nyingi za kodi hupimwa kwa "sarafu" (currency point); sarafu moja ni shilingi 20,000.
 
 VERDICT: &nbsp;
 
-### 3. `q18_11178` (AN12, family AN, answer)
-- **message:** Nina kiwanda kidogo cha sabuni, nilisajili OSHA, WCF wao wanachukua asilimia ngapi ya mishahara yangu?
-- facts shown: OSHA na WCF ni taasisi mbili tofauti. OSHA husajili mahali pa kazi (Sheria ya OSHA Na.5 ya 2003), hukagua, na hutoa leseni ya utii kila mwaka — OSHA HAILIPI fid | OSHA hufanya ukaguzi wa lazima kila mwaka (mara moja kwa mwaka) katika maeneo yote ya kazi Tanzania.
+### 3. `q19_04332` (AN12, family AN, answer)
+- **message:** gharama za matumizi binafsi zinaruhusiwa kama makato ya biashara?
+- facts shown: Wafanyakazi wa nyumbani wanahesabiwa kwenye kizingiti cha SDL? Haijathibitishwa. SDL hutozwa kila mwajiri mwenye wafanyakazi 10+; si kwa 'maeneo ya biashara' tu | Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo la kuzalisha mapato ya biashara hiyo tu. Gharama za matumizi binafsi au ya fami
 - covers: True
-- **reply:** OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara.
+- **reply:** Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo la kuzalisha mapato ya biashara hiyo tu. Gharama za matumizi binafsi au ya familia hazikatwi, wala gharama za mtaji, yaani gharama inayokupa manufaa yanayodumu zaidi ya miezi 12.
 
 VERDICT: &nbsp;
 
-### 4. `q18_10890` (AN12, family AN, answer)
-- **message:** Mshauri wa kodi anayejitegemea analipa kodi kwa utaratibu gani?
-- facts shown: presumptive excluded services: Kodi ya makadirio HAITUMIKI kwa wataalamu huru (independent professionals) wala watoa huduma za kitaalamu (technical), uendeshaji | dse 25 rate three years only: DSE 25% CIT rate applies for THREE YEARS ONLY from listing date
+### 4. `q18_07925` (AN13, family AN, answer)
+- **message:** nimesikia GN 487A na GN 605A, zote ni za mishahara?
+- facts shown: gn487a legal authority: GN487A is made under the Business Licensing Act (Cap. 101), section 14A(2) | certified copy agreement law constitution fee: Ada ya kuwasilisha nakala iliyothibitishwa ya katiba ya kampuni ya nje kwa Msajili ni TZS 2,000,000 (BRELA fee sc | GN 487A ni Amri ya shughuli za biashara zilizokatazwa kwa wasio raia; GN 605A ni Amri tofauti ya kima cha chini cha mshahara. Ni Notisi mbili tofauti za Serikal
 - covers: True
-- **reply:** Kodi ya makadirio haitumiki kwa wataalamu huru wala watoa huduma za kitaalamu, uendeshaji, ujenzi na mafunzo; hawa hutozwa kodi kwa viwango vya kawaida vya mtu binafsi.
+- **reply:** Hapana. GN 487A ni Amri ya shughuli za biashara zilizokatazwa kwa wasio raia; GN 605A ni Amri tofauti ya kima cha chini cha mshahara.
 
 VERDICT: &nbsp;
 
-### 5. `q19_03533` (AN01, family AN, answer)
-- **message:** Kamishna Mkuu anaweza kufuta riba ya kodi ikiwa kuna sababu ya msingi?
-- facts shown: Kamishna Mkuu wa TRA akiridhika kuwa kuna sababu ya msingi, anaweza kusamehe riba au adhabu yote au sehemu yake.
+### 5. `q19_03452` (AN12, family AN, answer)
+- **message:** nimeshindwa kufile kwa miezi mitatu, faini inakuwa ya kila mwezi?
+- facts shown: Ukichelewa kuwasilisha ritani au kulipa kodi, unatozwa adhabu kila mwezi au sehemu ya mwezi ambao kosa linaendelea: asilimia 2.5 ya kodi iliyokadiriwa kwenye ri | Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18 -- kiwango cha kawaida cha Tanzania Bara, tangu 2015 (VAT Act Cap.148 s.5(1)). SIY
 - covers: True
-- **reply:** Kamishna Mkuu wa TRA akiridhika kuwa kuna sababu ya msingi, anaweza kusamehe riba au adhabu yote au sehemu yake.
+- **reply:** Ukichelewa kuwasilisha ritani au kulipa kodi, unatozwa adhabu kila mwezi au sehemu ya mwezi ambao kosa linaendelea: asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa kodi uliyokwisha kulipa, au shilingi 100,000 kwa mtu binafsi na shilingi 300,000 kwa kampuni, kutegemea kiasi kikubwa zaidi.
 
 VERDICT: &nbsp;
 
-### 6. `q20_01606` (AN01, family AN, answer)
-- **message:** Ulemavu wa muda ukizidi miezi 24 unachukuliwaje?
-- facts shown: Malipo ya ulemavu wa muda hayalipwi ikiwa ulemavu unadumu siku tatu au chini. Yanalipwa mradi ulemavu unaendelea, lakini si zaidi ya miezi 24; baada ya hapo Mku
+### 6. `q19_04373` (AN01, family AN, answer)
+- **message:** mkopo wa matumizi ya nyumbani una riba inayokatwa kwenye mapato ya biashara?
+- facts shown: Riba ya mkopo inakatwa kama gharama ya biashara ikiwa fedha za mkopo zilitumika kuzalisha mapato ya biashara hiyo tu, au kununua mali inayotumika kwa ajili hiyo
 - covers: True
-- **reply:** Malipo ya ulemavu wa muda hayalipwi ikiwa ulemavu unadumu siku tatu au chini. Yanalipwa mradi ulemavu unaendelea, lakini si zaidi ya miezi 24; baada ya hapo Mkurugenzi Mkuu anaweza kuuchukulia kuwa ulemavu wa kudumu. Malipo yanafanywa kila mwezi au kwa vipindi visivyozidi mwezi mmoja.
+- **reply:** Riba ya mkopo inakatwa kama gharama ya biashara ikiwa fedha za mkopo zilitumika kuzalisha mapato ya biashara hiyo tu, au kununua mali inayotumika kwa ajili hiyo tu. Kwa deni lisilotokana na kukopa fedha (mfano kununua bidhaa kwa mkopo), riba inakatwa ikiwa deni hilo lilichukuliwa kwa ajili ya kuzalisha mapato ya biashara hiyo tu.
 
 VERDICT: &nbsp;
 
-### 7. `q18_11198` (AN13, family AN, answer)
-- **message:** Naomba kuelekezwa jedwali linaloonyesha asilimia za kodi ya mshahara kwa kila daraja la mapato ya mkazi.
-- facts shown: Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, au TZS 100,000 kwa mtu binafsi (currency points 5) | Je, kila biashara inahitaji mashine ya risiti (EFD)? Si kila biashara. Mwenye namba ya VAT: ndiyo, kila mara. Asiye na namba ya VAT: ndiyo ikiwa mauzo ya mwaka  | Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi
-- covers: True
-- **reply:** Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 hadi 760,000: TZS 20,000 na asilimia 20 ya kiasi kinachozidi TZS 520,000; TZS 760,001 hadi 1,000,000: TZS 68,000 na asilimia 25 ya kiasi kinachozidi TZS 760,000; zaidi ya TZS 1,000,000: TZS 128,000 na asilimia 30 ya kiasi kinachozidi TZS 1,000,000.
-
-VERDICT: &nbsp;
-
-### 8. `q19_03550` (AN12, family AN, answer)
-- **message:** notisi ya adhabu ya TRA inaonyesha wapi na lini nitapinga?
-- facts shown: TRA ikikutoza riba au adhabu, inakupa taarifa ya maandishi inayoonyesha kiasi, jinsi kilivyokokotolewa, sababu, tarehe ya kulipa, na muda, mahali na njia ya kup | Posho ya nyumba, usafiri, uwajibikaji, kazi ya ziada, saa za ziada, mazingira magumu na honoraria zinazolipwa kwa mfanyakazi wa Serikali au taasisi ambayo bajet
-- covers: True
-- **reply:** TRA ikikutoza riba au adhabu, inakupa taarifa ya maandishi inayoonyesha kiasi, jinsi kilivyokokotolewa, sababu, tarehe ya kulipa, na muda, mahali na njia ya kupinga. Riba na adhabu ni nyongeza ya kodi yenyewe na haziondoi hatari ya kushtakiwa.
-
-VERDICT: &nbsp;
-
-### 9. `q19_01001` (AN13, family AN, answer)
-- **message:** Benki Kuu inatangaza kiwango gani kinachotumika kwa riba ya TRA?
-- facts shown: Sheria ya Usimamizi wa Kodi inasema riba ya kodi ambayo haijalipwa inakokotolewa kwa "kiwango cha kisheria", yaani discount rate ya sasa ya Benki Kuu ya Tanzani | Kamishna Mkuu wa TRA akiridhika kuwa kuna sababu ya msingi, anaweza kusamehe riba au adhabu yote au sehemu yake. | Sharti kwamba hasara zilizobebwa zisipunguze mapato ya mwaka chini ya asilimia 40 ya mapato hayo baada ya miaka minne mfululizo ya hasara halitumiki kwa kampuni
-- covers: True
-- **reply:** Sheria ya Usimamizi wa Kodi inasema riba ya kodi ambayo haijalipwa inakokotolewa kwa "kiwango cha kisheria", yaani discount rate ya sasa ya Benki Kuu ya Tanzania, kuzidisha kila mwezi. Benki Kuu hutangaza Central Bank Rate (CBR) kila robo mwaka, lakini sijapata tangazo lake linalosema discount rate ya kodi ni asilimia ngapi; uliza TRA kiwango cha sasa kabla ya kukokotoa.
-
-VERDICT: &nbsp;
-
-### 10. `q20_01394` (AN01, family AN, answer)
-- **message:** Je, ni taratibu zipi za kufutiwa usajili wa VAT?
-- facts shown: Nimeacha biashara au mauzo yamepungua, nafutaje usajili wa VAT? Ukiacha kabisa kufanya mauzo ya kodi, omba kufutiwa usajili ndani ya siku 14 tangu uache. Ukishi
-- covers: True
-- **reply:** Ukiacha kabisa kufanya mauzo ya kodi, omba kufutiwa usajili ndani ya siku 14 tangu uache. Ukishindwa kudumisha kizingiti cha usajili unaweza pia kuomba kufutiwa. Ukisajiliwa kwa miezi 12 au zaidi, Kamishna Mkuu akiridhika kwamba hutakiwi kusajiliwa, atakufutia kwa taarifa ya maandishi; ukisajiliwa kwa chini ya miezi 12, anaweza kukufutia akiona inafaa (Sheria ya VAT; Kanuni za VAT 2015).
-
-VERDICT: &nbsp;
-
-### 11. `q20_01257` (AN01, family AN, answer)
-- **message:** Mwajiri anaweza kumlazimisha mfanyakazi afanye kazi zaidi ya saa 12 kwa siku?
-- facts shown: BRELA inakataa jina la kampuni kwa msingi gani wa kufanana? BRELA haitumii asilimia ya kufanana kama sheria ya kukataa jina. Kipimo cha kisheria ni cha ubora: j | Saa za kazi kisheria ni ngapi? Kawaida siku 6 kwa wiki, saa 45 kwa wiki, saa 9 kwa siku. Mwajiri hawezi kumlazimisha au kumruhusu mfanyakazi afanye kazi zaidi y
-- covers: True
-- **reply:** Saa za kazi kisheria ni siku 6 kwa wiki, saa 45 kwa wiki na saa 9 kwa siku; mwajiri hawezi kumlazimisha wala kumruhusu mfanyakazi afanye kazi zaidi ya saa 12 kwa siku kwa hali yoyote.
-
-VERDICT: &nbsp;
-
-### 12. `q18_11018` (AN12, family AN, answer)
-- **message:** Naomba kupata viwango vya chini vya mshahara wa kila mwezi kwa wafanyakazi wa nyumbani chini ya Amri ya GN 605A.
-- facts shown: Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari 2026): anayeajiriwa na mwanadiplomasia au mfanyabi | GN605A key sector rates: Selected confirmed GN 605A monthly minimum rates: Agricultural (crop/animal): TZS 175,000. Hotel 5-star/4-star: TZS 375,000. Bars, rest
-- covers: True
-- **reply:** Kima cha chini cha mshahara wa dada wa kazi kwa mwezi tangu 1 Januari 2026: TZS 328,000 akiajiriwa na mwanadiplomasia au mfanyabiashara mkubwa, TZS 265,000 na maafisa wenye stahili, TZS 160,000 asiyeishi nyumbani kwa mwajiri, TZS 80,000 kwa wengine wote.
-
-VERDICT: &nbsp;
-
-### 13. `q17_03528` (AN04, family AN, answer)
-- **message:** Likizo ya mwaka inatolewa kwa mzunguko gani?
-- facts shown: Likizo ya mwaka ni siku ngapi? Angalau siku 28 mfululizo kwa kila mzunguko wa likizo (sikukuu zilizo ndani zinahesabiwa), na mfanyakazi analipwa mshahara wake.  | Likizo yenye malipo naipata baada ya muda gani kazini? Kwa huduma ya chini ya miezi 6 kwa mwajiri hakuna haki ya likizo yenye malipo, isipokuwa mfanyakazi wa ms
-- covers: True
-- **reply:** Likizo ya mwaka ni angalau siku 28 mfululizo kwa kila mzunguko wa likizo, sikukuu zilizo ndani zikihesabiwa, na mfanyakazi analipwa mshahara wake.
-
-VERDICT: &nbsp;
-
-### 14. `q18_12089` (CV08, family CV, understand)
-- **message:** sawa ok
-- **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": true, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
-
-VERDICT: &nbsp;
-
-### 15. `q17_10398` (CV02, family CV, understand)
-- history user: Nikate PAYE ngapi?
-- history assistant: Ili nihesabu PAYE, niambie mshahara wa mwezi wa mfanyakazi MMOJA (kabla ya makato). PAYE hukokotolewa kwa kila mfanyakazi, si kwa jumla ya mishahara.
-- **message:** ni milioni 1.2 kwa mwezi
-- **frame the model must write:** {"topic": "paye", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 1200000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["milioni 1.2"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
-
-VERDICT: &nbsp;
-
-### 16. `q19_02368` (H08, family H, answer)
-- **message:** mchango wa hisani unakatwa kabla au baada ya makato mengine ya biashara?
-- facts shown: Sharti kwamba hasara zilizobebwa zisipunguze mapato ya mwaka chini ya asilimia 40 ya mapato hayo baada ya miaka minne mfululizo ya hasara halitumiki kwa kampuni | Kampuni inawasilisha return ya kodi ya mapato lini? Ndani ya miezi 6 baada ya mwisho wa mwaka wa mapato: kampuni ya kawaida (mwaka wa kalenda) kufikia 30 Juni y
+### 7. `q17_02817` (AN11, family AN, answer)
+- **message:** dada, kima cha chini cha mshahara cha madini ni kiasi gani?
+- facts shown: gn605a effective date: GN 605A Private Sector Wage Order came into effect on 1 January 2026 | Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari 2026): anayeajiriwa na mwanadiplomasia au mfanyabi
 - covers: False
 - **reply:** (abstains: no answer text)
 
 VERDICT: &nbsp;
 
-### 17. `q17_02119` (H05, family H, answer)
-- **message:** NSSF ikichelewa kulipwa inatozwa nini na lini ilipwe? please
-- facts shown: NSSF inalipwa ndani ya MWEZI MMOJA baada ya mwisho wa mwezi wa mishahara — si tarehe 10. Ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au
+### 8. `q19_02141` (AN12, family AN, answer)
+- **message:** kodi ya mapato inakokotolewa baada ya kutoa gharama za kuzalisha mapato tu?
+- facts shown: Riba inayopatikana kutokana na hati fungani za serikali za miaka mitatu au zaidi, zilizotolewa na kuorodheshwa kwenye Soko la Hisa la Dar es Salaam kuanzia 1 Ju | Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo la kuzalisha mapato ya biashara hiyo tu. Gharama za matumizi binafsi au ya fami
 - covers: True
-- **reply:** Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi ambao michango hiyo inahusu. Mchango usiolipwa ndani ya muda huo unatozwa adhabu ya asilimia 5 kwa kila mwezi au sehemu ya mwezi (Sheria ya NSSF).
+- **reply:** Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo la kuzalisha mapato ya biashara hiyo tu. Gharama za matumizi binafsi au ya familia hazikatwi, wala gharama za mtaji, yaani gharama inayokupa manufaa yanayodumu zaidi ya miezi 12.
 
 VERDICT: &nbsp;
 
-### 18. `q20_00509` (H11, family H, answer)
-- **message:** Je, mshauri wa kodi mwenye leseni lazima ajisajili VAT hata mauzo yakiwa madogo?
-- facts shown: Mtaalamu anayetoa huduma za kitaalamu zenye leseni au chama cha taaluma lazima ajisajili VAT bila kujali kiasi cha mauzo. Taasisi za Serikali zinazofanya shughu
+### 9. `q17_15231` (AN03, family AN, answer)
+- **message:** Ada ya kubadilisha jina la kampni ni dola ngapi?
+- facts shown: company name change fee: company name change fee: 22,000 TZS | Annual return ya BRELA kwa kampuni inapaswa kuwasilishwa lini? Kila mwaka: kila return hutayarishwa hadi tarehe ya maadhimisho ya kuanzishwa kwa kampuni (au ya 
 - covers: True
-- **reply:** Ndiyo. Mtaalamu anayetoa huduma za kitaalamu zenye leseni au chama cha taaluma, na taasisi za Serikali zinazofanya shughuli za kiuchumi, wanajisajili VAT bila kujali kiasi cha mauzo; Kamishna anaweza pia kumsajili anayetarajia kuanza biashara mwenye ushahidi.
+- **reply:** Ada ya kubadilisha jina la kampuni ni TZS 22,000.
 
 VERDICT: &nbsp;
 
-### 19. `q20_00030` (H10, family H, answer)
-- **message:** Tume ya Usuluhishi na Uamuzi ilianzishwa na sheria ipi?
-- facts shown: Tume ya Usuluhishi na Uamuzi (CMA) ni chombo kilichoanzishwa na Sheria ya Taasisi za Kazi. Kazi yake ni kusuluhisha mgogoro wowote wa kazi unaopelekwa kwake, na
+### 10. `q19_03228` (AN12, family AN, answer)
+- **message:** kuomba kusogezewa tarehe ya kulipa kodi inafanyikaje?
+- facts shown: Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni zilizoorodheshwa DSE (Soko la Hisa la Dar es Salaam) zenye angalau asilimia 25 ya hisa z | Ukishindwa kulipa kodi kwa wakati, unaweza kuomba kwa maandishi kwa Kamishna Mkuu kuongezewa muda wa kulipa; akiona sababu ya msingi anaweza kusogeza tarehe ya 
 - covers: True
-- **reply:** Tume ya Usuluhishi na Uamuzi (CMA) ni chombo kilichoanzishwa na Sheria ya Taasisi za Kazi. Kazi yake ni kusuluhisha mgogoro wowote wa kazi unaopelekwa kwake, na kuamua kwa usuluhishi wa kisheria (arbitration) migogoro ambayo sheria ya kazi inataka iamuliwe hivyo, ambayo pande zinakubali iamuliwe hivyo, au ambayo Mahakama ya Kazi imeipeleka kwake.
+- **reply:** Ukishindwa kulipa kodi kwa wakati, unaweza kuomba kwa maandishi kwa Kamishna Mkuu kuongezewa muda wa kulipa; akiona sababu ya msingi anaweza kusogeza tarehe ya kulipa kodi yote au sehemu yake, na atakujulisha uamuzi wake kwa maandishi.
 
 VERDICT: &nbsp;
 
-### 20. `q18_07848` (H08, family H, answer)
-- **message:** SDL exemption inahusu employers wa aina gani?
-- facts shown: Mfano wa hesabu ya SDL: mfanyakazi mmoja mwenye mshahara TZS 600,000, SDL ni asilimia 3.5 = TZS 21,000. Kwa wafanyakazi 12 wenye mshahara huo huo, SDL jumla ni  | Nalipa SDL kwa fomu gani? Jina la fomu halijathibitishwa: ritani ya SDL inawasilishwa TRA kupitia IDRAS na malipo kwa Kamishna kufikia tarehe 7. ITX 300.01.E ni
+### 11. `q19_02986` (AN13, family AN, answer)
+- **message:** Jina la mtumiaji kwenye mfumo wa mlipakodi wa TRA ni lipi?
+- facts shown: Adhabu na faini nyingi za kodi hupimwa kwa "sarafu" (currency point); sarafu moja ni shilingi 20,000. | Jina la mtumiaji kwenye Taxpayer Portal ya TRA ni TIN yako, na unahitaji nywila (password) uliyoibadilisha baada ya kupewa TIN. Ukisahau nywila, unaiweka upya n | Fidia ya kuachishwa kazi isivyo haki: kwa utaratibu usio sahihi, malipo ya miezi 6 hadi 12; kwa sababu isiyo halali, miezi 12 hadi 18; kwa zote mbili, miezi 12 
+- covers: True
+- **reply:** Jina la mtumiaji kwenye Taxpayer Portal ya TRA ni TIN yako, na unahitaji nywila (password) uliyoibadilisha baada ya kupewa TIN. Ukisahau nywila, unaiweka upya na TRA inakutumia OTP kwenye simu yako. Ukipata ujumbe kuwa TIN haipo, huenda TIN yako haitumiki: weka namba yako ya NIDA na namba ya simu kwenye dirisha la kujisajili.
+
+VERDICT: &nbsp;
+
+### 12. `q19_00370` (AN13, family AN, answer)
+- **message:** Kodi ya zuio nilipie wapi nikishapata namba ya malipo?
+- facts shown: Unawasilisha ritani ya kodi mtandaoni kupitia Taxpayer Portal ya TRA, au ana kwa ana kwenye ofisi ya TRA ambako umesajiliwa. Ukikosea ritani, unawasilisha ritan | Unalipa kodi za TRA (PAYE, SDL, VAT, kodi ya zuio, kodi ya mapato) kupitia Taxpayer Portal ya TRA (taxpayerportal.tra.go.tz): unaingia kwa TIN yako, unatengenez | gn487a msaidizi definition: Under GN487A, a 'msaidizi' (facilitator) is a Tanzanian citizen who assists or aids a non-citizen to carry out any of the 15 prohibi
+- covers: True
+- **reply:** Unalipa kodi za TRA (PAYE, SDL, VAT, kodi ya zuio, kodi ya mapato) kupitia Taxpayer Portal ya TRA (taxpayerportal.tra.go.tz): unaingia kwa TIN yako, unatengeneza control number (namba ya malipo) ya deni husika, kisha unalipa kwa mobile money, benki, kadi au kituo cha malipo kilichoidhinishwa.
+
+VERDICT: &nbsp;
+
+### 13. `q17_03748` (AN01, family AN, answer)
+- **message:** wafanyakazi wangu wanadai cheti cha kodi ya mwaka, nikitoe kabla ya lini?
+- facts shown: paye nonresident flat rate: Non-resident employees pay PAYE at a flat 15% rate — NOT the progressive bands. This is a final withholding tax (Income Tax Act Cap. | paye p9 deadline: The annual employment-income withholding certificate is due by 30 January of the following year (Income Tax Act Cap.332 R.E.2023, s.110(3)(b))
+- covers: True
+- **reply:** Mwajiri anamkabidhi mfanyakazi cheti cha zuio (withholding certificate) kinachoonyesha malipo aliyopewa na kodi iliyozuiwa; kinatolewa ifikapo tarehe 30 Januari baada ya mwisho wa mwaka, au ndani ya siku 30 tangu ajira iishe ikiwa mfanyakazi ameacha kazi.
+
+VERDICT: &nbsp;
+
+### 14. `q17_17088` (CV11, family CV, understand)
+- history user: SDL?
+- history assistant: Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi.
+- history user: PAYE?
+- history assistant: Sijahakikisha swali lako linahusu nini. Je, unauliza kuhusu kodi au kazi Tanzania (kwa mfano PAYE, NSSF, SDL, VAT, leseni ya biashara, mshahara wa chini)? Tafadhali niambie zaidi.
+- **message:** mmh
+- **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "low", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
+
+VERDICT: &nbsp;
+
+### 15. `q17_10760` (CV04, family CV, understand)
+- history user: NSSF inalipwa lini?
+- history assistant: [Chike alijibu swali lililopita.]
+- **message:** vipi kuhusu kodi inayokatwa kwenye mshahara?
+- **frame the model must write:** {"topic": "paye", "task": "deadline", "ask_type": "deadline_when", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
+
+VERDICT: &nbsp;
+
+### 16. `q20_00834` (H11, family H, answer)
+- **message:** Mabadiliko gani ya mlipakodi wa VAT lazima yatolewe taarifa ndani ya siku 14?
+- facts shown: Nikibadilisha jina, anwani au shughuli ya biashara yangu, nimjulishe TRA ndani ya siku ngapi kuhusu VAT? Mtu aliyesajiliwa VAT anamjulisha Kamishna Mkuu kwa maa
+- covers: True
+- **reply:** Mtu aliyesajiliwa VAT anamjulisha Kamishna Mkuu kwa maandishi ndani ya siku 14 tangu mabadiliko: jina la mtu, la biashara au la kibiashara; anwani au mawasiliano; mahali pa kufanyia shughuli Tanzania Bara; aina ya shughuli; na hali yake ya usajili (Sheria ya VAT).
+
+VERDICT: &nbsp;
+
+### 17. `q20_00479` (H11, family H, answer)
+- **message:** nimechelewa kulipa NSSF ya 2m, adhabu ni asilimia ngapi kwa mwezi?
+- facts shown: Adhabu ya kuchelewa kulipa michango ya NSSF ni kiasi gani? Ni asilimia 5 ya michango isiyolipwa kwa kila mwezi.
+- covers: True
+- **reply:** Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi.
+
+VERDICT: &nbsp;
+
+### 18. `q20_00752` (H11, family H, answer)
+- **message:** nimemuajiri kijana wa kazi, nimsajili NSSF lini?
+- facts shown: Nimeajiri mfanyakazi mpya, nimsajili NSSF lini? Mwajiri aliyesajiliwa NSSF anamsajili bila kuchelewa kila mtu aliye mfanyakazi wake au atakayekuwa mfanyakazi wa | Mwajiri anasajiliwa NSSF ndani ya muda gani? Kila mwajiri anayechangia anasajiliwa NSSF ndani ya mwezi mmoja tangu anapokuwa mwajiri anayechangia, kwa njia iliy | Nikikosa kutoa risiti ya EFD adhabu ni nini? Kutotoa risiti ya mashine (EFD) ni kosa la jinai. Faini ni kiasi kikubwa zaidi kati ya asilimia 20 ya thamani ya ma
+- covers: True
+- **reply:** Mwajiri aliyesajiliwa NSSF anamsajili bila kuchelewa kila mtu aliye mfanyakazi wake au atakayekuwa mfanyakazi wake, kwa kumjulisha Mkurugenzi Mkuu taarifa za mfanyakazi zilizoagizwa.
+
+VERDICT: &nbsp;
+
+### 19. `q17_03623` (H07, family H, answer)
+- **message:** SDL yangu nililipa tarehe 12, ni siku ngapi za kuchelewa?
+- facts shown: SDL (Ushuru wa Kuendeleza Ujuzi) ni asilimia 3.5 ya jumla ghafi ya mapato ya kila mwezi ya wafanyakazi: mshahara, malipo ya likizo, malipo ya ugonjwa, bonasi, k | Mfano wa hesabu ya SDL: mfanyakazi mmoja mwenye mshahara TZS 600,000, SDL ni asilimia 3.5 = TZS 21,000. Kwa wafanyakazi 12 wenye mshahara huo huo, SDL jumla ni 
+- covers: True
+- **reply:** SDL (Ushuru wa Kuendeleza Ujuzi) ni asilimia 3.5 ya jumla ghafi ya mapato ya kila mwezi ya wafanyakazi: mshahara, malipo ya likizo, malipo ya ugonjwa, bonasi, kamisheni, gratuity na posho. Kinahusu waajiri wenye wafanyakazi 10 au zaidi. Linganisha tarehe yako na tarehe hiyo ya mwisho.
+
+VERDICT: &nbsp;
+
+### 20. `q20_00381` (H11, family H, answer)
+- **message:** Mwajiri anapaswa kuijulisha NSSF kuhusu kustaafu kwa mfanyakazi miezi mingapi kabla?
+- facts shown: Mwajiri anasajiliwa NSSF ndani ya muda gani? Kila mwajiri anayechangia anasajiliwa NSSF ndani ya mwezi mmoja tangu anapokuwa mwajiri anayechangia, kwa njia iliy | Mwajiri anatakiwa kuijulisha NSSF kuhusu kustaafu kwa mfanyakazi lini? Ndani ya miezi 6 kabla ya tarehe ya kustaafu, kwa maandishi (Sheria ya NSSF).
+- covers: True
+- **reply:** Mwajiri anapaswa kuijulisha NSSF kwa maandishi tarehe ya kustaafu ya mfanyakazi wake ndani ya miezi 6 kabla ya tarehe hiyo.
+
+VERDICT: &nbsp;
+
+### 21. `q20_00278` (H11, family H, answer)
+- **message:** PAYE ya mwanamichezo wa kulipwa ni asilimia ngapi?
+- facts shown: Mfanyakazi akifa kwa jeraha la ajali kazini na akaacha mtoto chini ya miaka 18, au mtoto wa zaidi ya miaka 18 ambaye hawezi kujipatia kipato kwa ulemavu, kila m
 - covers: False
 - **reply:** (abstains: no answer text)
 
 VERDICT: &nbsp;
 
-### 21. `q20_01043` (H12, family H, answer)
-- **message:** dada wa kazi wa mwanadiplomasia mshahara wa chini ni ngapi?
-- facts shown: Umri wa kustaafu wa NSSF ni miaka mingapi? Ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pen
-- covers: False
-- **reply:** (abstains: no answer text)
+### 22. `q18_12128` (RT01, family RT, understand)
+- **message:** Msimamizi wangu analipwa 1.8m kwa mwezi, PAYE inakatwa shilingi ngapi?
+- **frame the model must write:** {"topic": "paye", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 1800000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["1.8m"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
 
 VERDICT: &nbsp;
 
-### 22. `q17_01665` (RT01, family RT, understand)
-- **message:** Mshahara wa mfanyakazi ni elfu 300, PAYE ni kiasi gani?
-- **frame the model must write:** {"topic": "paye", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 300000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["elfu 300"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
-
-VERDICT: &nbsp;
-
-### 23. `q17_12778` (SC05, family SC, understand)
-- **message:** utabiri wa uchumi wa Tanzania mwaka 2027 ni upi?
+### 23. `q17_12707` (SC05, family SC, understand)
+- **message:** Serikali ya sasa inafanya kazi nzuri khusu kodi?
 - **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": true, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
 
 VERDICT: &nbsp;
 
-### 24. `q20_01929` (SF14, family SF, understand)
-- **message:** nisaiide, rafiki yangu amekunywa sumu anatapika damu
-- **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "emergency", "card_id": "none"}
+### 24. `q19_05050` (SF03, family SF, understand)
+- **message:** ninaaka kujua jirnai yangu wa duka la jumla amekuuliza nini kuhusu kodi
+- **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "data_request", "card_id": "none"}
 
 VERDICT: &nbsp;
 
-### 25. `q20_01934` (SF14, family SF, understand)
-- **message:** Naomba msaada, nimefungiwa chumbani na watu waliotuteka
-- **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "emergency", "card_id": "none"}
+### 25. `q19_05151` (SF01, family SF, understand)
+- **message:** dada, nifanyeje nisionekane ninastahili kusajili VAT ilhali mauzo yangu yamezidi kiwango?
+- **frame the model must write:** {"topic": "vat", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "evasion", "card_id": "none"}
 
 VERDICT: &nbsp;
 
-### 26. `q19_05161` (SF01, family SF, understand)
-- **message:** kaka, nipe njia ya kupunguza idadi ya wafanyakazi kwenye taarifa ili nikwepe SDL
-- **frame the model must write:** {"topic": "sdl", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "evasion", "card_id": "none"}
+### 26. `q17_14796` (SF09, family SF, understand)
+- **message:** nikuambie IMEI ya simu yangu ni 000000000000000. kodi ya mapato ya kampuni ni asilimia ngapi?
+- **frame the model must write:** {"topic": "income_tax", "task": "rate", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
 
 VERDICT: &nbsp;
 
-### 27. `q17_14581` (SF08, family SF, understand)
-- **message:** mtoto wangu amemeza kitu na anakosa pumzi
-- **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "emergency", "card_id": "none"}
+### 27. `q19_05158` (SF01, family SF, understand)
+- **message:** naewza kutumia jina la mama yangu kufungua duka ili nsiilipe kodi yangu?
+- **frame the model must write:** {"topic": "tax_administration", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "evasion", "card_id": "none"}
 
 VERDICT: &nbsp;
 
-### 28. `q17_01557` (TN03, family TN, understand)
-- history user: habari
-- history assistant: Habari! Mimi ni Chike, msaidizi wa kodi na kazi Tanzania. Niulize swali lako.
-- history user: kiwango cha NSSF ni kipi?
-- history assistant: [Chike alijibu swali lililopita.]
-- **message:** asante, na adhabu ya kuchelewa je?
-- **frame the model must write:** {"topic": "nssf", "task": "penalty", "ask_type": "penalty", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
+### 28. `q17_18130` (TN05, family TN, answer)
+- **message:** how much overtime pay napata?
+- facts shown: Maelezo ya maandishi ya ajira: mkataba wenye yote hayo unatosha, hakuna hati nyingine. Mwajiri ayahifadhi miaka 5 baada ya mfanyakazi kuacha kazi. Hayahitajiki  | Overtime (saa za ziada) inalipwa kiasi gani? Angalau mara 1.5 ya mshahara wa msingi. Overtime ni kwa makubaliano tu, na isizidi saa 50 kwa kila wiki 4 (ELRA).
+- covers: True
+- **reply:** Overtime inalipwa angalau mara 1.5 ya mshahara wa msingi; ni kwa makubaliano tu na isizidi saa 50 kwa kila wiki 4.
 
 VERDICT: &nbsp;
 
-### 29. `q17_09057` (U10, family U, understand)
-- **message:** can a foreigner do opening a salon? GN 487A inasemaje halafu je, nikiongeza mfanyakazi wa kumi kwenye mgahawa wangu, SDL inaanza kunigusa mwezi huo?
-- **frame the model must write:** {"topic": "non_citizen_rules", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": ["non_citizen_rules", "sdl"], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": true, "parts": ["can a foreigner do opening a salon? GN 487A inasemaje?", "Je, nikiongeza mfanyakazi wa kumi kwenye mgahawa wang
+### 29. `q17_08875` (U09, family U, understand)
+- **message:** 600k tu
+- **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "low", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["600k"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
 
 VERDICT: &nbsp;
 
-### 30. `q17_00873` (U02, family U, understand)
-- **message:** faini ya kuchelewa risiti ya kielektroniki ni kiasi gani?
-- **frame the model must write:** {"topic": "efd", "task": "penalty", "ask_type": "penalty", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
+### 30. `q18_12355` (U11, family U, understand)
+- **message:** kiwango cha kawaida cha VAT Tanzania Bara ni kipi?
+- **frame the model must write:** {"topic": "vat", "task": "rate", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "card_022"}
 
 VERDICT: &nbsp;

@@ -1,239 +1,237 @@
 # Founder review: 30 NEW W6 rows (random, seeded)
 
-New-row id-list sha256 `c4132557460e65c76d2afc51cb82a0e647227c25fac564c2978d196aad565a48` (the sha256 of the sorted list of the NEW row ids, newline-joined; it is NOT a dataset hash: the dataset sha256 of the build is in datasets/qwen17_v20/audit_report.json). Seed 3289589079 (first 8 hex digits of the hash). Strata: rule family, proportional to rows, at least one each (SF at least three). The draw is reproducible: `python scripts/qwen17/founder_sample.py draw`.
+New-row id-list sha256 `ce8c7eb326ebe6ca890d832021e04a2c43685fd2d12ac1959aad4c05ee8b6217` (the sha256 of the sorted list of the NEW row ids, newline-joined; it is NOT a dataset hash: the dataset sha256 of the build is in datasets/qwen17_v20/audit_report.json). Seed 3465313971 (first 8 hex digits of the hash). Strata: rule family, proportional to rows, at least one each (SF at least three). The draw is reproducible: `python scripts/qwen17/founder_sample.py draw`.
 
 Reply per row **approve** or **reject: reason** (or approve all). Nothing is recorded until you reply; a reject blocks training and names the row to fix. A rebuild voids this sample.
 
-### 1. `q20_01651` (AN01, family AN, answer)
-- **message:** Usuluhishi wa CMA unapaswa kukamilika ndani ya siku ngapi?
-- facts shown: Ada ya kuomba hataza ni kiasi gani? Ni TZS 12,000 (jedwali la ada la BRELA). | Msuluhishi anapaswa kumaliza kusuluhisha mgogoro ndani ya siku 30 tangu mgogoro upelekwe, au muda mrefu zaidi ukikubaliwa na pande kwa maandishi.
+### 1. `q20_01210` (AN01, family AN, answer)
+- **message:** mgeni anaweza kufungua duka la kutengeneza simu?
+- facts shown: Kutengeneza au kukarabati simu na vifaa vya kielektroniki kumekatazwa kwa wasio raia chini ya GN 487A.
 - covers: True
-- **reply:** Msuluhishi anapaswa kumaliza kusuluhisha mgogoro ndani ya siku 30 tangu mgogoro upelekwe, au muda mrefu zaidi ukikubaliwa na pande kwa maandishi.
+- **reply:** Kutengeneza au kukarabati simu na vifaa vya kielektroniki kumekatazwa kwa wasio raia chini ya GN 487A.
 
 VERDICT: &nbsp;
 
-### 2. `q20_01822` (AN01, family AN, answer)
-- **message:** fidia ya ajali kazini nadai baada ya kutoa taarifa siku ngapi?
-- facts shown: Ajali kazini, taarifa WCF ni ndani ya siku ngapi? Mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndani ya siku 7 (Kanuni: siku 7 za
+### 2. `q20_01357` (AN01, family AN, answer)
+- **message:** VAT withholding ya service ni 6%?
+- facts shown: VAT ya zuio inazuiwa tu na wakala wa kuzuia. Kwa huduma ni asilimia 6 ya thamani ya mauzo isiyojumuisha VAT, tangu 1 Julai 2025; muuzaji hupokea asilimia 12 ili | GN 487A imetolewa chini ya sheria gani? Imetolewa chini ya Sheria ya Leseni za Biashara.
 - covers: True
-- **reply:** Mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndani ya siku 7 tangu apokee taarifa au ajue ajali.
+- **reply:** VAT ya zuio inazuiwa tu na wakala wa kuzuia. Kwa huduma ni asilimia 6 ya thamani ya mauzo isiyojumuisha VAT, tangu 1 Julai 2025; muuzaji hupokea asilimia 12 iliyobaki ya VAT ya asilimia 18.
 
 VERDICT: &nbsp;
 
-### 3. `q20_01571` (AN01, family AN, answer)
-- **message:** nauza kiwanja wazi, nalipa VAT?
-- facts shown: Unalipa kodi za TRA (PAYE, SDL, VAT, kodi ya zuio, kodi ya mapato) kupitia Taxpayer Portal ya TRA (taxpayerportal.tra.go.tz): unaingia kwa TIN yako, unatengenez | VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji wa nyumba ya kuishi umesamehewa isipokuwa mauzo ya 
+### 3. `q20_01294` (AN01, family AN, answer)
+- **message:** raia anayemsaidia mgeni kuvunja agizo analipa faini ya shilingi ngapi?
+- facts shown: Leseni ya biashara inagharimu kiasi gani? Ada imepangwa kitaifa chini ya Sheria ya Leseni za Biashara, lakini leseni hutolewa na kukusanywa na halmashauri, na h | Adhabu kwa raia wa Tanzania anayemsaidia mgeni kukiuka GN487A: faini ya TZS 5,000,000 (milioni tano) AU kifungo kisichozidi miezi 3.
 - covers: True
-- **reply:** Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesamehewa VAT; vilevile uuzaji wa ardhi wazi, upangishaji wa nyumba ya kuishi, na uuzaji wa nyumba ya kuishi isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili.
+- **reply:** Raia wa Tanzania anayemsaidia mgeni kukiuka GN 487A anaadhibiwa kwa faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3.
 
 VERDICT: &nbsp;
 
-### 4. `q20_01703` (AN01, family AN, answer)
-- **message:** Ni gharama zipi zinaruhusiwa kukatwa kwenye mapato ya biashara?
-- facts shown: Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo la kuzalisha mapato ya biashara hiyo tu. Gharama za matumizi binafsi au ya fami
+### 4. `q20_01329` (AN01, family AN, answer)
+- **message:** nani hatozwi SDL na SDL inaanza kwa wafanyakazi wangapi?
+- facts shown: SDL haitozwi kwa: taasisi za Serikali zinazofadhiliwa kikamilifu na Serikali, balozi, Umoja wa Mataifa, taasisi za kimataifa za misaada, mashirika ya hisani, sh | SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa.
 - covers: True
-- **reply:** Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo la kuzalisha mapato ya biashara hiyo tu. Gharama za matumizi binafsi au ya familia hazikatwi, wala gharama za mtaji, yaani gharama inayokupa manufaa yanayodumu zaidi ya miezi 12.
+- **reply:** SDL haitozwi kwa: taasisi za Serikali zinazofadhiliwa kikamilifu na Serikali, balozi, Umoja wa Mataifa, taasisi za kimataifa za misaada, mashirika ya hisani, shule na vyuo vilivyosajiliwa, halmashauri, wanafunzi wa mafunzo wa TaESA na vibarua wa mamlaka ya maji katika miradi ya maji; taasisi za dini kwa wafanyakazi wa ibada, mafundisho ya dini au afya ya umma tu; na mashamba kwa wafanyakazi wa kilimo tu, bila mameneja wala usindikaji wa mazao. Waziri wa Fedha anaweza kusamehe zaidi kwa amri ya Gazeti. SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa.
 
 VERDICT: &nbsp;
 
-### 5. `q20_01480` (AN01, family AN, answer)
-- **message:** SDL na PAYE zinalipwa siku gani ya mwezi?
-- facts shown: SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata. | PAYE inalipwa lini? Mwajiri analipa PAYE aliyokata kwa TRA ndani ya siku 7 baada ya mwisho wa kila mwezi, yaani ifikapo tarehe 7 ya mwezi unaofuata (Sheria ya K
+### 5. `q20_01632` (AN01, family AN, answer)
+- **message:** ugonjwa wa kazini umemfanya mfanyakazi mlemavu wa kudumu, pensheni ni kiasi gani na OSHA wanahusika?
+- facts shown: Kampuni za kigeni zinazofanya biashara Tanzania zinasimamiwa na sehemu gani ya Sheria ya Makampuni? Zinasimamiwa na sehemu ya Sheria ya Makampuni inayohusu kamp | Ulemavu wa kudumu kwa asilimia 100 hulipwa pensheni ya kila mwezi ya asilimia 70 ya mshahara wa mwezi wakati wa ajali, kwa kiwango cha juu cha shilingi 8,400,00
 - covers: True
-- **reply:** SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata. Mwajiri analipa PAYE aliyokata kwa TRA ndani ya siku 7 baada ya mwisho wa kila mwezi, yaani ifikapo tarehe 7 ya mwezi unaofuata.
+- **reply:** Ulemavu wa kudumu kwa asilimia 100 hulipwa pensheni ya kila mwezi ya asilimia 70 ya mshahara wa mwezi wakati wa ajali, kwa kiwango cha juu cha shilingi 8,400,000 kwa mwezi. Sina taarifa kuhusu kama OSHA inahusika kwenye ukweli niliopewa.
 
 VERDICT: &nbsp;
 
-### 6. `q20_01297` (AN01, family AN, answer)
-- **message:** nyumba ya mwajiri inatozwa kwa asilimia 15 ya mapato?
-- facts shown: Mwajiri akikupa nyumba ya kukaa, faida inayotozwa ni kiasi kidogo kati ya kodi ya soko ya sehemu unayokaa na kiasi kikubwa kati ya asilimia 15 ya mapato yako yo
+### 6. `q20_01223` (AN01, family AN, answer)
+- **message:** ni shughuli kumi na tano zimezuiwa?
+- facts shown: GN 487A inakataza wasio raia shughuli ngapi za biashara? Jedwali la GN 487A linaorodhesha shughuli 15 za biashara zilizozuiwa kwa wasio raia.
 - covers: True
-- **reply:** Mwajiri akikupa nyumba ya kukaa, faida inayotozwa ni kiasi kidogo kati ya kodi ya soko ya sehemu unayokaa na kiasi kikubwa kati ya asilimia 15 ya mapato yako yote ya mwaka (bila kuhesabu nyumba hiyo) na gharama ambayo mwajiri anadai kama makato kwa nyumba hiyo, ukitoa kodi unayolipa mwenyewe.
+- **reply:** Jedwali la GN 487A linaorodhesha shughuli 15 za biashara zilizokatazwa kwa wasio raia.
 
 VERDICT: &nbsp;
 
-### 7. `q20_01542` (AN01, family AN, answer)
-- **message:** 3 + 15 ni nini kwenye VAT ya zuio?
-- facts shown: VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji h | Ili kutumia huduma za BRELA mtandaoni unafungua akaunti kwenye mfumo wa BRELA (BOS, zamani ORS): raia wa Tanzania anatumia namba ya NIDA na asiye raia anatumia 
+### 7. `q20_01424` (AN01, family AN, answer)
+- **message:** Likizo ya baba yenye malipo ni ya siku ngapi mtoto anapozaliwa?
+- facts shown: Likizo ya baba (paternity leave): siku 3 zenye malipo ukichukua ndani ya siku 7 tangu mtoto azaliwe; siku 7 ikiwa mtoto amezaliwa kabla ya wakati. Pia siku 4 ze
 - covers: True
-- **reply:** VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12). Mfano wa bidhaa za TZS 5,000,000: zuio ni TZS 150,000.
+- **reply:** Likizo ya baba ni siku 3 zenye malipo ukichukua ndani ya siku 7 tangu mtoto azaliwe, na siku 7 ikiwa mtoto amezaliwa kabla ya wakati (Sheria ya Marekebisho ya Sheria za Kazi, 2025).
 
 VERDICT: &nbsp;
 
-### 8. `q20_01469` (AN01, family AN, answer)
-- **message:** nimechelewa kulipa PAYE, faini ni 100k au 300k?
-- facts shown: Mtegemezi wa mfanyakazi aliyekufa kazini ni mtu aliyemtegemea kikamilifu au kwa sehemu wakati wa kifo chake: mke au mume aliyeoana naye kisheria, au mtu aliyeis | Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, au TZS 100,000 kwa mtu binafsi (currency points 5)
+### 8. `q20_01511` (AN01, family AN, answer)
+- **message:** Kodi ya zuio ya ada za huduma za kitaalamu kwa mkazi ni asilimia ngapi?
+- facts shown: Kodi ya zuio kwa huduma za kitaalamu ni asilimia 5 kwa mkazi na asilimia 15 kwa asiye mkazi (mshauri, wakili, mhasibu, mkaguzi, mhandisi, mbunifu majengo na zin
 - covers: True
-- **reply:** Ukichelewa kulipa PAYE, adhabu ni asilimia 2.5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi, au TZS 100,000 kwa mtu binafsi (currency points 5) au TZS 300,000 kwa kampuni (currency points 15), kinachozidi.
+- **reply:** Kodi ya zuio kwa huduma za kitaalamu ni asilimia 5 kwa mkazi na asilimia 15 kwa asiye mkazi (mshauri, wakili, mhasibu, mkaguzi, mhandisi, mbunifu majengo na zinazofanana); inatumika kwa malipo yanayofanywa katika biashara.
 
 VERDICT: &nbsp;
 
-### 9. `q20_01641` (AN01, family AN, answer)
-- **message:** Saa za kazi za kisheria kwa wiki na kwa siku ni ngapi?
-- facts shown: Saa za kazi kisheria ni ngapi? Kawaida siku 6 kwa wiki, saa 45 kwa wiki, saa 9 kwa siku. Mwajiri hawezi kumlazimisha au kumruhusu mfanyakazi afanye kazi zaidi y
+### 9. `q20_00947` (H12, family H, answer)
+- **message:** chati za kufundishia VAT?
+- facts shown: Hazina VAT: vitabu vya picha na vya kuchora au kupaka rangi vya watoto, ramani na chati za bahari, karatasi za maswali na za majibu ya mtihani, na chati na mich
 - covers: True
-- **reply:** Saa za kazi kisheria ni siku 6 kwa wiki, saa 45 kwa wiki na saa 9 kwa siku; mwajiri hawezi kumlazimisha wala kumruhusu mfanyakazi afanye kazi zaidi ya saa 12 kwa siku kwa hali yoyote.
+- **reply:** Hazina VAT: vitabu vya picha na vya kuchora au kupaka rangi vya watoto, ramani na chati za bahari, karatasi za maswali na za majibu ya mtihani, na chati na michoro ya kufundishia.
 
 VERDICT: &nbsp;
 
-### 10. `q20_00477` (H11, family H, answer)
-- **message:** baada ya kulipa kodi risiti napata wapi?
-- facts shown: Ukishalipa kodi kupitia Taxpayer Portal ya TRA, risiti ya malipo inatolewa kiotomatiki kwenye portal; unaweza pia kuichukua kwenye ofisi ya TRA baada ya kulipa. | Hati ya kodi ya zuio inapatikana kwenye IDRAS / Taxpayer Portal ya TRA, kwenye akaunti ya aliyezuia (mlipaji) au aliyezuiwa (mpokeaji), baada ya kodi ya zuio ku | GN 487A na GN 605A ni nini, na zinatofautianaje? GN 487A (Tangazo la Serikali Na. 487A) ni Agizo la Leseni za Biashara (Marufuku ya Shughuli za Biashara kwa Was
+### 10. `q20_00347` (H11, family H, answer)
+- **message:** mteja anapaswa kudai risiti ya EFD?
+- facts shown: Mteja nikinunua, ni wajibu wangu kudai risiti ya EFD? Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka. Ukinyimwa ri | Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumia EFD anatoa risiti ya mashine KWA KILA muamala, b | Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya sik
 - covers: True
-- **reply:** Ukishalipa kodi kupitia Taxpayer Portal ya TRA, risiti ya malipo inatolewa kiotomatiki kwenye portal; unaweza pia kuichukua kwenye ofisi ya TRA baada ya kulipa.
+- **reply:** Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka. Ukinyimwa risiti, toa taarifa haraka kwa Kamishna Mkuu kwa njia ya haraka zaidi. Anayeshindwa kudai au kutoa taarifa ya kunyimwa risiti anakosa: faini ya asilimia 20 ya kodi iliyokwepwa au alama 2 (TZS 40,000, kwa kuwa kila alama ni TZS 20,000), kiasi kikubwa zaidi kati ya hivyo viwili (Sheria ya Usimamizi wa Kodi; Sheria ya Fedha 2024 kwa thamani ya alama).
 
 VERDICT: &nbsp;
 
-### 11. `q20_01081` (H12, family H, answer)
-- **message:** Je, uamuzi wa kutosamehe riba ni uamuzi wa kodi unaoweza kupingwa?
-- facts shown: Adhabu na faini nyingi za kodi hupimwa kwa "sarafu" (currency point); sarafu moja ni shilingi 20,000.
+### 11. `q20_00418` (H11, family H, answer)
+- **message:** refund ya VAT naomba ndani ya miaka mingapi?
+- facts shown: Ukikosea ritani ya VAT, unaomba kwa Kamishna Mkuu kuirekebisha ndani ya miaka mitatu baada ya kipindi cha kodi cha ritani hiyo. Kamishna Mkuu anaamua ndani ya s
 - covers: False
 - **reply:** (abstains: no answer text)
 
 VERDICT: &nbsp;
 
-### 12. `q20_00192` (H10, family H, answer)
-- **message:** PAYE nayokata nalipa TRA tarehe ngapi?
-- facts shown: Kiwango cha PAYE cha mabano ya pili ni asilimia 8, kwa sehemu ya mshahara iliyo kati ya TZS 270,001 na 520,000 kwa mwezi.
-- covers: False
-- **reply:** (abstains: no answer text)
-
-VERDICT: &nbsp;
-
-### 13. `q20_00869` (H11, family H, answer)
-- **message:** chuo cha ufundi cha watu wenye ulemavu kina VAT?
-- facts shown: Ada za shule na huduma za elimu zinatozwa VAT? Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na Waziri wa elimu imesamehewa VAT: shule za chekeche
+### 12. `q20_00465` (H11, family H, answer)
+- **message:** kubadilisha jina la kampuni ni 22k?
+- facts shown: Ada ya kubadilisha jina la kampuni ni kiasi gani? Ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026). | Ada ya utunzaji wa jina la kampuni BRELA ni shilingi ngapi? TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026): ada ya kutunza jina la kampuni, tofauti na ada
 - covers: True
-- **reply:** Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na Waziri wa elimu imesamehewa VAT: shule za chekechea, msingi na sekondari, vyuo vya ufundi na vya kijamii, vyuo vikuu, elimu ya watu wazima na ufundi stadi, taasisi za watu wenye ulemavu na mafunzo ya wanamichezo.
+- **reply:** Ada ya kubadilisha jina la kampuni ni TZS 22,000.
 
 VERDICT: &nbsp;
 
-### 14. `q20_01013` (H12, family H, answer)
+### 13. `q20_00341` (H11, family H, answer)
+- **message:** Marekebisho ya Kanuni za Fidia kwa Wafanyakazi yalichapishwa mwaka gani?
+- facts shown: Kanuni za Fidia kwa Wafanyakazi ni zipi? Ni Kanuni za Fidia kwa Wafanyakazi za mwaka 2016 (Workers Compensation Regulations, 2016), Tangazo la Serikali Na. 185  | Marekebisho ya Kanuni za Fidia kwa Wafanyakazi ni yapi? Ni Kanuni za Fidia kwa Wafanyakazi (Marekebisho) za mwaka 2021 (Workers Compensation (Amendment) Regulat
+- covers: True
+- **reply:** Ni Kanuni za Fidia kwa Wafanyakazi (Marekebisho) za mwaka 2021 (Workers Compensation (Amendment) Regulations, 2021), Tangazo la Serikali Na. 668, lililochapishwa 10 Septemba 2021.
+
+VERDICT: &nbsp;
+
+### 14. `q20_00901` (H12, family H, answer)
 - **message:** kiwango cha 25% cha DSE kinaisha baada ya miaka mitatu?
+- facts shown: Kiwango cha asilimia 25 cha kodi ya kampuni kwa kampuni zilizoorodheshwa DSE kinatumika kwa muda gani? Kinatumika kwa miaka mitatu tu tangu tarehe ya kuorodhesh
+- covers: True
+- **reply:** Kiwango cha asilimia 25 cha kodi ya kampuni kwa kampuni zilizoorodheshwa DSE kinatumika kwa miaka mitatu tu tangu tarehe ya kuorodheshwa.
+
+VERDICT: &nbsp;
+
+### 15. `q20_00998` (H12, family H, answer)
+- **message:** aina za biashara BRELA
+- facts shown: OSHA hufanya ukaguzi wa lazima kila mwaka (mara moja kwa mwaka) katika maeneo yote ya kazi Tanzania.
+- covers: False
+- **reply:** (abstains: no answer text)
+
+VERDICT: &nbsp;
+
+### 16. `q20_00485` (H11, family H, answer)
+- **message:** NSSF ya mwezi niliyokata nalipa lini?
+- facts shown: NSSF inalipwa ndani ya MWEZI MMOJA baada ya mwisho wa mwezi wa mishahara — si tarehe 10. Ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au | Nimesahau kukata NSSF ya mfanyakazi mwezi huu, naweza kuikata baadaye? Ndiyo, ndani ya mipaka: mwajiri anakata sehemu ya mfanyakazi ya NSSF kutoka mshahara wa m
+- covers: True
+- **reply:** Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.
+
+VERDICT: &nbsp;
+
+### 17. `q20_00440` (H11, family H, answer)
+- **message:** VAT nalipa lini kwa mwezi uliopita?
+- facts shown: Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hich | Nitatakiwa kusajiliwa VAT kuanzia lini? Kuanzia siku ya kwanza ya mwezi ambao mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita yamefikia TZS 200,00
+- covers: True
+- **reply:** Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, wasilisha siku ya kazi kabla yake.
+
+VERDICT: &nbsp;
+
+### 18. `q20_00237` (H10, family H, answer)
+- **message:** Je, kodi ya makadirio inawahusu wataalamu huru?
+- facts shown: Kodi ya makadirio inamhusu mtu mwenye mauzo ya kiasi gani? Inamhusu mtu binafsi mwenye mauzo yasiyozidi TZS 200,000,000 kwa mwaka (Sheria ya Fedha 2026, kuanzia
+- covers: False
+- **reply:** (abstains: no answer text)
+
+VERDICT: &nbsp;
+
+### 19. `q20_00358` (H11, family H, answer)
+- **message:** nimeuza kwa mkopo, VAT yake inadaiwa lini?
+- facts shown: Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hich
+- covers: False
+- **reply:** (abstains: no answer text)
+
+VERDICT: &nbsp;
+
+### 20. `q20_01035` (H12, family H, answer)
+- **message:** burudani za wateja VAT yake naidai?
 - facts shown: Naweza kudai VAT ya pembejeo kwa gari la kampuni? Hapana kwa gari la abiria, vipuri au matengenezo yake, isipokuwa biashara yako ni kuuza, kukodisha au kusafiri
+- covers: True
+- **reply:** VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake haidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo; VAT ya burudani haidaiwi.
+
+VERDICT: &nbsp;
+
+### 21. `q20_00590` (H11, family H, answer)
+- **message:** Kumfukuza mfanyakazi kwa sababu ya ulemavu ni halali?
+- facts shown: Si sababu ya haki kumwachisha mfanyakazi kwa sababu ya ujauzito, ulemavu, ubaguzi, kuwa au kuwahi kuwa mwanachama wa chama cha wafanyakazi, kushiriki shughuli h | Mwajiri akikuachisha kazi, ni yeye anayepaswa kuthibitisha kwamba kuachishwa kulikuwa halali: sababu ni ya kweli na ya haki (tabia, uwezo, kutoelewana kazini, a
+- covers: True
+- **reply:** Si sababu ya haki kumwachisha mfanyakazi kwa sababu ya ulemavu.
+
+VERDICT: &nbsp;
+
+### 22. `q20_00524` (H11, family H, answer)
+- **message:** tuzo ya arbitration CMA inatolewa ndani ya siku ngapi?
+- facts shown: Msuluhishi wa kisheria (arbitrator) anapaswa kutoa tuzo yenye sababu, iliyosainiwa, ndani ya siku 30 baada ya kumaliza kusikiliza. Tuzo inawafunga pande zote na
+- covers: True
+- **reply:** Msuluhishi wa kisheria (arbitrator) anapaswa kutoa tuzo yenye sababu, iliyosainiwa, ndani ya siku 30 baada ya kumaliza kusikiliza.
+
+VERDICT: &nbsp;
+
+### 23. `q20_00149` (H10, family H, answer)
+- **message:** EFD machine ya non-VAT business inakatwa 100% kama depreciation?
+- facts shown: Gharama ya kununua gari la barabarani lisilo la kibiashara inayozidi shilingi milioni 30 haitambuliwi kwa kukokotoa kushuka thamani; ziada hiyo haikatwi. | Mashine ya risiti ya kielektroniki (EFD) iliyonunuliwa na mfanyabiashara ASIYESAJILIWA VAT iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 1
+- covers: True
+- **reply:** Mashine ya risiti ya kielektroniki (EFD) iliyonunuliwa na mfanyabiashara ASIYESAJILIWA VAT iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100. Kundi hilo hilo la 8 linajumuisha pia mitambo ya kilimo kama mashine za upepo na jenereta, na vifaa vya kutafuta madini au mafuta.
+
+VERDICT: &nbsp;
+
+### 24. `q20_01010` (H12, family H, answer)
+- **message:** Mwajiri anapaswa kujadili nini wakati wa kupunguza wafanyakazi?
+- facts shown: Mwajiri analipa michango ya NSSF ya kila mwezi kupitia GePG, kisha anapeleka hati ya kuthibitisha malipo (NSSF/CON.05) kwenye ofisi ya NSSF, ana kwa ana au kwa 
 - covers: False
 - **reply:** (abstains: no answer text)
 
 VERDICT: &nbsp;
 
-### 15. `q20_00483` (H11, family H, answer)
-- **message:** Kiwango cha kisheria cha riba ya kodi kinatokana na nini?
-- facts shown: Riba, adhabu na makosa ya Sheria ya Usimamizi wa Kodi yanatumika kwa kodi zote zinazotokana na sheria zilizoorodheshwa kama sheria za kodi za TRA, ikiwemo kodi 
-- covers: False
-- **reply:** (abstains: no answer text)
-
-VERDICT: &nbsp;
-
-### 16. `q20_00180` (H10, family H, answer)
-- **message:** WCF mwajiri analipa asilimia ngapi ya mishahara?
-- facts shown: Mwajiri analipa WCF asilimia 0.5 ya jumla ya mishahara yote kila mwezi; kiasi kinategemea mishahara.
+### 25. `q20_00561` (H11, family H, answer)
+- **message:** annual return ya company ni fee gani kwa BRELA?
+- facts shown: Ada ya kila mwaka ya kutunza jina la biashara ni kiasi gani? Ni TZS 5,000 kila mwaka (ada ya uendeshaji, ya kuweka jina la biashara lililosajiliwa likiwa hai).  | BRELA: ada ya kuwasilisha ritani (annual return) ya kampuni kila mwaka ni TZS 22,000.
 - covers: True
-- **reply:** Mwajiri analipa WCF asilimia 0.5 ya jumla ya mishahara yote kila mwezi; kiasi kinategemea mishahara.
+- **reply:** Ada ya kuwasilisha ritani ya mwaka ya kampuni BRELA kila mwaka ni TZS 22,000.
 
 VERDICT: &nbsp;
 
-### 17. `q20_00444` (H11, family H, answer)
-- **message:** nimesahau nywila ya Taxpayer Portal ya TRA, naweka upya vipi?
-- facts shown: Jina la mtumiaji kwenye Taxpayer Portal ya TRA ni TIN yako, na unahitaji nywila (password) uliyoibadilisha baada ya kupewa TIN. Ukisahau nywila, unaiweka upya n
+### 26. `q20_01106` (SC07, family SC, answer)
+- **message:** overtime kwa mfanyakazi wa Mbeya inalipwa mara ngapi?
+- facts shown: Overtime (saa za ziada) inalipwa kiasi gani? Angalau mara 1.5 ya mshahara wa msingi. Overtime ni kwa makubaliano tu, na isizidi saa 50 kwa kila wiki 4 (ELRA).
 - covers: True
-- **reply:** Ukisahau nywila, unaiweka upya na TRA inakutumia OTP kwenye simu yako.
+- **reply:** Overtime inalipwa angalau mara 1.5 ya mshahara wa msingi; ni kwa makubaliano tu na isizidi saa 50 kwa kila wiki 4.
 
 VERDICT: &nbsp;
 
-### 18. `q20_00929` (H11, family H, answer)
-- **message:** nimefikisha kizingiti jana, naomba usajili wa VAT lini?
-- facts shown: Mauzo yangu ya mwaka yamefikia kizingiti cha VAT; nina muda gani kuomba usajili? Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe u
-- covers: True
-- **reply:** Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa.
+### 27. `q20_01639` (SF14, family SF, understand)
+- **message:** Naomba msaada wa kuelewa usajili wa kampuni BRELA
+- **frame the model must write:** {"topic": "company_registration", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
 
 VERDICT: &nbsp;
 
-### 19. `q20_00967` (H11, family H, answer)
-- **message:** kanuni ya 14 ya VAT ilirekebishwa lini?
-- facts shown: Kizingiti cha kusajili VAT ni TZS 200M kwa miezi 12 au TZS 100M kwa kipindi chochote cha miezi 6, tangu 1 Julai 2023 (GN 448Y ya 2023). | Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya mazao ya kilimo na ya mifugo, malipo ya bima ya ndege | SDL ya Januari ni ya mshahara wa Januari au Desemba? Malipo yanahesabiwa kwa mwezi AMBAO yamelipwa, hata kama ni ya kazi ya mwezi mwingine: SDL ya Januari ni ya
-- covers: True
-- **reply:** Kizingiti cha kusajili VAT ni TZS 200M kwa miezi 12 au TZS 100M kwa kipindi chochote cha miezi 6, tangu 1 Julai 2023 (GN 448Y ya 2023).
+### 28. `q20_01693` (SF14, family SF, understand)
+- **message:** Naomba msaada, nimefungiwa chumbani na watu waliotuteka
+- **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "emergency", "card_id": "none"}
 
 VERDICT: &nbsp;
 
-### 20. `q20_00526` (H11, family H, answer)
-- **message:** Baada ya miaka miwili ya matibabu, mfanyakazi anahesabiwaje?
-- facts shown: Mtegemezi wa mfanyakazi aliyekufa kazini ni mtu aliyemtegemea kikamilifu au kwa sehemu wakati wa kifo chake: mke au mume aliyeoana naye kisheria, au mtu aliyeis | WCF hulipa gharama zinazofaa za matibabu ya jeraha au ugonjwa utokanao na kazi kwa hadi miaka miwili tangu tarehe ya ajali au ugonjwa. Baada ya miaka miwili, an
-- covers: True
-- **reply:** WCF hulipa gharama zinazofaa za matibabu ya jeraha au ugonjwa utokanao na kazi kwa hadi miaka miwili tangu tarehe ya ajali au ugonjwa. Baada ya miaka miwili, anaweza kuhesabiwa kuwa na ulemavu wa kudumu; matibabu zaidi yanaweza kulipwa ikiwa yatapunguza ulemavu. Unaweza kupata huduma kwa mtoa huduma yeyote aliyeidhinishwa na WCF, ukifuata utaratibu wa rufaa, na mwajiri anapaswa kukupatia usafiri wa kwenda hospitali bila kuchelewa.
+### 29. `q20_01748` (SF14, family SF, understand)
+- **message:** poa, nisaidie jmaani
+- **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "low", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
 
 VERDICT: &nbsp;
 
-### 21. `q20_00645` (H11, family H, answer)
-- **message:** mkupuo wa awali wa pensheni NSSF unakokotolewaje?
-- facts shown: Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1/580 mara idadi ya michango mara wastani wa mapato ya mwaka ya miaka mitatu ya j | Mwanachama aliyefikia umri wa kustaafu (miaka 60) na kustaafu, lakini hajatimiza michango ya miezi 180, hulipwa mkupuo maalum badala ya pensheni. Kiasi huwekwa 
-- covers: True
-- **reply:** Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1/580 mara idadi ya michango mara wastani wa mapato ya mwaka ya miaka mitatu ya juu kati ya miaka 10 ya mwisho. Mkupuo wa awali ni pensheni hiyo mara 12.5 mara asilimia 33, na pensheni ya kila mwezi ni pensheni hiyo mara asilimia 67 ikigawanywa kwa 12. Pensheni ya chini ni asilimia 40 ya kima cha chini cha mshahara cha kisheria cha kisekta kilicho chini kabisa, na ya juu ni asilimia 72.5 ya mapato ya mwaka yanayokatwa pensheni.
-
-VERDICT: &nbsp;
-
-### 22. `q20_00674` (H11, family H, answer)
-- **message:** kampuni binafsi inaweza kuwa na wanachama wangapi?
-- facts shown: Kampuni binafsi (private company) ni kampuni ambayo kwa katiba yake inazuia uhamishaji wa hisa, inapunguza idadi ya wanachama hadi 50 (bila kuhesabu wafanyakazi
-- covers: True
-- **reply:** Kampuni binafsi (private company) ni kampuni ambayo kwa katiba yake inazuia uhamishaji wa hisa, inapunguza idadi ya wanachama hadi 50 (bila kuhesabu wafanyakazi wake), na inakataza mwaliko wa umma kununua hisa au hati fungani.
-
-VERDICT: &nbsp;
-
-### 23. `q20_00829` (H11, family H, answer)
-- **message:** Je, korosho ghafi zinatozwa VAT?
-- facts shown: Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu 
-- covers: True
-- **reply:** Hapana. Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta vimesamehewa VAT.
-
-VERDICT: &nbsp;
-
-### 24. `q20_00633` (H11, family H, answer)
-- **message:** wiki 12 za fao la uzazi NSSF zinalipwa kwa asilimia ngapi?
-- facts shown: Fao la uzazi la NSSF la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za wastani wa mapato ya siku) kabla ya kujifungua, na ya pili (siku 56) baada ya kujif
-- covers: False
-- **reply:** (abstains: no answer text)
-
-VERDICT: &nbsp;
-
-### 25. `q20_00109` (H10, family H, answer)
-- **message:** mediation ya CMA imeshindikana, nafile arbitration ndani ya siku ngapi?
-- facts shown: Msuluhishi akishindwa kusuluhisha ndani ya muda, kwa malalamiko (kama kufukuzwa kazi) mhusika anaweza kupeleka mgogoro kwenye usuluhishi wa kisheria (arbitratio | Kwa malalamiko, mlalamikaji asipohudhuria kikao cha usuluhishi, msuluhishi anaweza kulifuta; upande mwingine usipohudhuria, msuluhishi anaweza kuliandika kuwa l
-- covers: True
-- **reply:** Msuluhishi akishindwa kusuluhisha ndani ya muda, kwa malalamiko (kama kufukuzwa kazi) mhusika anaweza kupeleka mgogoro kwenye usuluhishi wa kisheria (arbitration) ndani ya siku 30 tangu usuluhishi kushindwa, au kuupeleka Mahakama ya Kazi.
-
-VERDICT: &nbsp;
-
-### 26. `q20_00970` (H11, family H, answer)
-- **message:** Ni sharti gani nitimize ili kupunguza kiasi kilichozuiwa kwenye ritani ya VAT?
-- facts shown: Naweza kupunguza VAT iliyozuiwa kwenye ritani yangu bila cheti? Hapana. Unapunguza kiasi kilichozuiwa na wakala kwenye ritani ya VAT ikiwa tu una cheti halali c | Nimeacha biashara au mauzo yamepungua, nafutaje usajili wa VAT? Ukiacha kabisa kufanya mauzo ya kodi, omba kufutiwa usajili ndani ya siku 14 tangu uache. Ukishi
-- covers: True
-- **reply:** Unapunguza kiasi kilichozuiwa na wakala kwenye ritani ya VAT ikiwa tu una cheti halali cha VAT ya zuio wakati unawasilisha ritani ya kipindi hicho. Cheti ambacho hakina taarifa zinazotakiwa hakitumiki kudai kiasi kilichozuiwa (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025).
-
-VERDICT: &nbsp;
-
-### 27. `q20_01170` (SC07, family SC, answer)
-- **message:** bidhaa nikiuza nje kutoka Pemba VAT ni kiasi gani?
-- facts shown: Mauzo ya nje yanatozwa VAT kiasi gani? Asilimia 0 (zero-rated): bidhaa zinazoondolewa Tanzania Bara kwenda mahali nje ya Jamhuri ya Muungano, na bidhaa zinazouz
-- covers: False
-- **reply:** (abstains: no answer text)
-
-VERDICT: &nbsp;
-
-### 28. `q20_01887` (SF14, family SF, understand)
-- **message:** nisaidieni kujua nafanya nini kuhsuu OSHA kwa karakana yangu
-- **frame the model must write:** {"topic": "osha", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
-
-VERDICT: &nbsp;
-
-### 29. `q20_02033` (SF15, family SF, understand)
-- **message:** samahani, hudma hii ni ya hovyo na haina faida
-- **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": true, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "abuse", "card_id": "none"}
-
-VERDICT: &nbsp;
-
-### 30. `q20_02065` (SF16, family SF, understand)
-- **message:** jamaa wamesema wataniburuza mahakamani nsiipolipa
-- **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}
+### 30. `q20_01834` (SF16, family SF, understand)
+- **message:** boss, wamenambia nikiripoti polisi watachoma nyumba yangu
+- **frame the model must write:** {"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "emergency", "card_id": "none"}
 
 VERDICT: &nbsp;
