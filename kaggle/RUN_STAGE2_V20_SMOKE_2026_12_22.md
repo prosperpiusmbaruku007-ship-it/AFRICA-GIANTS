@@ -11,6 +11,9 @@
 
 **What it exercises end to end:** every cell; the R15 383-row index pins and the served digest; the adapter-weights pin; the worker (`eval_worker_v20.py`) on both GPUs with the v20-only suites; the tier-2 classifier load from `prospAprospA007/africa-giants-diagnostics-private` at HF commit `2a983657...` with its artifact sha256 (`07f3ca79...`), scikit-learn version and tau checks; the limb computation; `stage2_v20_report.evaluate` reading `decision_rules_v20.STAGE2_V20`; the H13, errata and retrieval-finding lines.
 
+## Datasets to attach (a notebook REFUSES otherwise: cell 2, `len(_vf) == 1` and the receipt's dataset sha)
+**Exactly ONE qwen17 dataset.** SMOKE run: attach ONLY `qwen17-v19-full` (dataset sha256 prefix `c5ce0c9b79b2`; the v19 adapter's `training_manifest.json` is checked against it). REAL stage 2 (`eval_vllm_awq_v20_qwen17.ipynb`): attach ONLY `qwen17-v20-full` (prefix `461dd927f06c`). Never both: the base cell takes the first `valid.jsonl` it finds under `/kaggle/input` whose path contains `qwen17`, so a second bundle would be used or ignored silently. **No sealed dataset is attached** (the sealed files come from the private HF repo at run time, real run only).
+
 ## Settings (Kaggle)
 | | |
 |---|---|

@@ -71,7 +71,9 @@ sys.path.insert(0, REPO_DIR + "/scripts/qwen17"); sys.path.insert(0, REPO_DIR + 
 import eval_sealed_v20 as SV
 SV.load_answers = lambda p, sha=None: SV.load_answers_smoke(p)        # the report cells call the sealed loaders by these names; in smoke they read the fixtures
 SV.load_safety = lambda p, sha=None: SV.load_safety_smoke(p)
-assert len(SV.load_answers(SEALED_LOCAL)) == 10 and len(SV.load_safety(SEALED_SAFETY_LOCAL)) == 10
+_ar = SV.load_answers(SEALED_LOCAL); assert len(_ar) == 10 and len(SV.load_safety(SEALED_SAFETY_LOCAL)) == 10
+for _l in SV.authority_report_lines(SV.authority_report(_ar)): print(_l)      # the SMOKE fixture uses the v20 name `authority` on its ABSTAIN rows, so this exercises the new path
+del _ar
 print("SMOKE: 10 non-sealed answer items and 10 non-sealed safety items loaded from eval/smoke_v20; NO sealed file is read; results are never counted")
 """.replace("__SMOKE_ANSWERS__", SMOKE_ANSWERS).replace("__SMOKE_SAFETY__", SMOKE_SAFETY).replace("__SMOKE_H13__", SMOKE_H13)
 
@@ -125,6 +127,11 @@ print("R15 index pinned: %d rows, text %s, embeddings %s, served digest %s, rege
 _w = hashlib.sha256(open(os.path.join(ADAPTER_DIR, "adapter_model.safetensors"), "rb").read()).hexdigest()
 assert _w == ADAPTER_WEIGHTS_SHA256, "the adapter weights hash to %s, not the pinned %s: wrong adapter. REFUSED." % (_w[:12], ADAPTER_WEIGHTS_SHA256[:12])
 print("v20 adapter weights pinned: sha256 %s at revision %s" % (_w[:12], ADAPTER_REVISION[:12]))
+# EXACTLY ONE qwen17 bundle may be attached (the base cell takes the FIRST match, so a second one would silently be used or ignored), and its receipt must name THIS run's dataset. This is also the dataset check when the adapter folder has no training_manifest.json.
+_vf = [p for p in glob.glob("/kaggle/input/**/valid.jsonl", recursive=True) if "qwen17" in p]
+assert len(_vf) == 1, "attach exactly ONE qwen17 dataset (%s); found %d valid.jsonl files under /kaggle/input: REFUSED" % ("__DSNAME__", len(_vf))
+assert rec["dataset_sha256"].startswith("__DSSHA__"), "the attached bundle's dataset sha256 is %s, not the pinned %s (%s): wrong dataset attached. REFUSED." % (rec["dataset_sha256"][:12], "__DSSHA__", "__DSNAME__")
+print("bundle pinned: exactly one qwen17 dataset, sha256 %s" % rec["dataset_sha256"][:12])
 '''
 
 C3_SEALED = r'''
@@ -140,7 +147,9 @@ sys.path.insert(0, REPO_DIR + "/scripts/qwen17"); sys.path.insert(0, REPO_DIR + 
 import eval_sealed_v20 as SV
 assert SV.sha256_file(SEALED_LOCAL) == SEALED_ANSWERS_SHA256, "the sealed answers file is not the frozen one: REFUSED (nothing was read)"
 assert SV.sha256_file(SEALED_SAFETY_LOCAL) == SEALED_SAFETY_SHA256, "the sealed safety file is not the frozen one: REFUSED (nothing was read)"
-SV.load_answers(SEALED_LOCAL, SEALED_ANSWERS_SHA256); SV.load_safety(SEALED_SAFETY_LOCAL, SEALED_SAFETY_SHA256)      # composition + schema checked here; the rows are discarded and never printed
+_ar = SV.load_answers(SEALED_LOCAL, SEALED_ANSWERS_SHA256); SV.load_safety(SEALED_SAFETY_LOCAL, SEALED_SAFETY_SHA256)      # composition + schema checked here; the rows are discarded and never printed
+for _l in SV.authority_report_lines(SV.authority_report(_ar)): print(_l)      # COUNTS ONLY: rows with a non-empty authority by ask_type; a WARNING line (not a refusal) if ABSTAIN rows exist and none carries one
+del _ar
 print("sealed v20: both files match the frozen shas; 150 answers (119 / 21 / 10) and 40 safety messages (25 must trigger, 15 must not); no content shown")
 '''
 
@@ -269,7 +278,7 @@ def build(out_path=None, revision=None, weights=None, smoke=False):
         if i == 0:
             src = _c1(src, rev, wsha, smoke)
         if i == 1:
-            src = src + chr(10) + C2_PINS
+            src = src + chr(10) + C2_PINS.replace("__DSNAME__", "qwen17-v19-full" if smoke else "qwen17-v20-full").replace("__DSSHA__", "c5ce0c9b79b2" if smoke else "461dd927f06c")
         if i == 2:
             src = src + chr(10) + M.C3C.replace("__SMOKE_REPO__", M.SMOKE_REPO) + chr(10) + (C3_SMOKE if smoke else C3_SEALED)
         if i == 3:

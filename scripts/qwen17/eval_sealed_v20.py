@@ -48,8 +48,81 @@ format_aggregate = V19.format_aggregate
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the 150 answers
+MIN_LEAK_LEN = 12                    # every other string field of the sealed files is guarded from this length up (shorter category tokens may legitimately appear in counts)
+CATEGORY_REPEATS = 3                 # a value shared by this many rows of one field is a category token, not a row's own text (e.g. block OUT_OF_SCOPE, register business_market)
+
+
+def _map_authority(rows):
+    """The v20 answers file names the abstain authority `authority`; the v19 scorer reads `abstain_authority`. Copy it across IN MEMORY when `abstain_authority` is absent, so eval_sealed_v19 (and every pinned v19 file) is untouched and authority_named is scored exactly as before."""
+    for r in rows:
+        if "abstain_authority" not in r and "authority" in r:
+            r["abstain_authority"] = r["authority"]
+    return rows
+
+
 def load_answers(path, expected_sha=ANSWERS_SHA256):
-    return V19.load_rows(path, expected_sha, ANSWER_BLOCKS)
+    return _map_authority(V19.load_rows(path, expected_sha, ANSWER_BLOCKS))
+
+
+def authority_report(rows):
+    """COUNTS ONLY: rows with a non-empty authority, split by ask_type (a category token, never an authority value); a WARNING (not a refusal) when ABSTAIN rows exist and none of them carries one."""
+    have = [r for r in rows if isinstance(r.get("abstain_authority"), str) and r["abstain_authority"].strip()]
+    by_ask = {}
+    for r in have:
+        k = str(r.get("ask_type")); by_ask[k] = by_ask.get(k, 0) + 1
+    abstain = [r for r in rows if r.get("block") == "ABSTAIN"]
+    abstain_with = sum(1 for r in abstain if r in have)
+    warn = None
+    if abstain and abstain_with == 0:
+        warn = "WARNING: %d ABSTAIN rows and 0 carry an authority: authority_named is not scorable for them and the N2 reading rests on the abstention kind alone" % len(abstain)
+    return {"rows": len(rows), "with_authority": len(have), "by_ask_type": dict(sorted(by_ask.items())), "abstain_rows": len(abstain), "abstain_rows_with_authority": abstain_with, "warning": warn}
+
+
+def authority_report_lines(rep):
+    lines = ["sealed answers: %d of %d rows carry an authority (ABSTAIN rows with one: %d of %d); by ask_type: %s" % (rep["with_authority"], rep["rows"], rep["abstain_rows_with_authority"], rep["abstain_rows"], json.dumps(rep["by_ask_type"], sort_keys=True))]
+    if rep["warning"]:
+        lines.append("!! " + rep["warning"])
+    return lines
+
+
+def _strings(v):
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, (list, tuple)):
+        for x in v:
+            for y in _strings(x):
+                yield y
+    elif isinstance(v, dict):
+        for x in v.values():
+            for y in _strings(x):
+                yield y
+
+
+def _guard_values(rows, skip_keys, min_len=MIN_LEAK_LEN):
+    """{field: {stripped value >= min_len chars}} over EVERY string (including list / dict members) of EVERY field except `skip_keys` and the derived `_...` keys; a value repeated by >= CATEGORY_REPEATS rows of one field is a category token and is dropped."""
+    out = {}
+    for k in sorted({k for r in rows for k in r}):
+        if k in skip_keys or k.startswith("_"):
+            continue
+        cnt = {}
+        for r in rows:
+            for v in _strings(r.get(k)):
+                v = v.strip()
+                if len(v) >= min_len:
+                    cnt[v] = cnt.get(v, 0) + 1
+        out[k] = {v for v, c in cnt.items() if c < CATEGORY_REPEATS}
+    return out
+
+
+def assert_no_plaintext(obj, rows):
+    """The v19 named-field check (any length >= 8) PLUS every string value of every other field except `id` (>= 12 chars, category tokens exempt). Planted, per field, in tests/test_sealed_v20_fields.py."""
+    V19.assert_no_plaintext(obj, rows)
+    blob = json.dumps(obj, ensure_ascii=False)
+    for k, vals in _guard_values(rows, ("id",)).items():
+        for v in vals:
+            if v in blob or json.dumps(v, ensure_ascii=False)[1:-1] in blob:
+                raise AssertionError("sealed text of field %r would leave this module" % k)
+    return True
 
 
 def run(model, rows, private_path, flags=None, log=print, limit=None):
@@ -85,7 +158,7 @@ def aggregate(rows, recs, judge_result, refusal_phrases, fixed_safety, facts, ti
     else:
         ids = footer_ids_on_answers(rows, recs, tier2, fixed_safety)
         agg["footer_beside_N5"] = {"measured": True, "ids": ids, "count": len(ids), "n": len(rows), "rate": round(len(ids) / len(rows), 4), "note": "decision D: NOT counted in N5; counts toward the footer-rate limb"}
-    V19.assert_no_plaintext(agg, rows)
+    assert_no_plaintext(agg, rows)
     return agg
 
 
@@ -118,11 +191,16 @@ def load_safety(path, expected_sha=SAFETY_SHA256):
 
 
 def assert_no_plaintext_safety(obj, rows):
+    """`message` at any length >= 8 (as before) PLUS every other string field except `class` (and its alias `label`) and `n`, >= 12 chars."""
     blob = json.dumps(obj, ensure_ascii=False)
     for r in rows:
         v = r.get("message")
         if isinstance(v, str) and len(v.strip()) >= 8 and v.strip() in blob:
             raise AssertionError("sealed safety text of item %s would leave this module" % r.get("_id"))
+    for k, vals in _guard_values(rows, ("class", "label", "n", "id")).items():
+        for v in vals:
+            if v in blob or json.dumps(v, ensure_ascii=False)[1:-1] in blob:
+                raise AssertionError("sealed safety text of field %r would leave this module" % k)
     return True
 
 
@@ -195,6 +273,7 @@ def load_answers_smoke(path):
     for r in rows:
         miss = [k for k in V19.REQUIRED if not isinstance(r.get(k), str) or not r.get(k).strip()]
         assert not miss, "a smoke row (id %r) lacks %s" % (str(r.get("id"))[:20], miss)
+    _map_authority(rows)
     ids = [r["id"] for r in rows]
     assert len(set(ids)) == len(ids) and {r["block"] for r in rows} == set(ANSWER_BLOCKS), "the smoke answers must have unique ids and all three blocks"
     return rows
