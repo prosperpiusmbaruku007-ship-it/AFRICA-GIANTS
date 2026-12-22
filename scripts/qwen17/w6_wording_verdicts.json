@@ -1685,19 +1685,19 @@
 "wordings": {
 "H10|02417785": [
 "ok",
-""
+"asks when to register a welding workshop with OSHA; shown fact says before starting, reply is it verbatim"
 ],
 "H10|041b2afa": [
 "ok",
-""
+"asks if council levy is paid electronically; shown fact says councils may collect electronically and the method varies, reply is it verbatim"
 ],
 "H10|04fa894d": [
 "ok",
-""
+"asks the taxable benefit of employer housing; shown fact gives the lesser/greater rule, reply is it verbatim"
 ],
 "H10|05eba77b": [
 "ok",
-""
+"asks if the employer can refuse pay without a doctor's certificate; shown fact says no duty to pay without one, reply is it"
 ],
 "H10|06f4929a": [
 "ok",
@@ -1705,7 +1705,7 @@
 ],
 "H10|07219572": [
 "ok",
-""
+"asks how long employment particulars are kept after exit; shown fact says 5 years, reply states it"
 ],
 "H10|07be31dc": [
 "ok",
@@ -1733,27 +1733,27 @@
 ],
 "H10|17cba972": [
 "ok",
-""
+"asks if tax interest follows the Bank of Tanzania rate; shown fact says it is the discount rate, reply states it"
 ],
 "H10|1896a396": [
 "ok",
-""
+"asks the date to remit monthly NSSF; shown fact says within one month after month end, reply states it"
 ],
 "H10|1955e393": [
 "ok",
-""
+"asks when the NSSF registration month starts; shown fact says one month after becoming a contributing employer, reply is it verbatim"
 ],
 "H10|19609eae": [
 "ok",
-""
+"asks who must prove a dismissal was lawful; shown fact says the employer, reply is it verbatim"
 ],
 "H10|1a564c12": [
 "ok",
-""
+"asks the steps for a redundancy; shown fact lists notice, disclosure and consultation topics, reply is it verbatim"
 ],
 "H10|1dc0bff4": [
 "ok",
-""
+"asks the time limit to claim an overpayment refund; shown fact says three years in writing, reply states it"
 ],
 "H10|1ec03dfd": [
 "ok",
@@ -1761,19 +1761,19 @@
 ],
 "H10|204b886a": [
 "ok",
-""
+"asks the overtime multiple; shown fact says at least 1.5 times base wage, reply states it"
 ],
 "H10|211db4a2": [
 "ok",
-""
+"asks if international-organisation staff fall under NSSF; shown fact lists them as covered, reply states it"
 ],
 "H10|23bda3e8": [
 "ok",
-""
+"asks which court hears a GN 487A case; the only shown fact is about mobile money, no court, so the abstention is right"
 ],
 "H10|24639e06": [
 "ok",
-""
+"asks which date PAYE is paid; shown fact says the 7th of the next month, reply states it"
 ],
 "H10|250d75e2": [
 "ok",
@@ -1781,19 +1781,19 @@
 ],
 "H10|26d17409": [
 "ok",
-""
+"asks if the employer pays transport when dismissed elsewhere; shown fact says the employer transports or pays allowance, reply is it verbatim"
 ],
 "H10|2b9fa9a6": [
 "ok",
-""
+"asks the interest on late WCF contributions; shown fact says not over 2%, reply is it verbatim"
 ],
 "H10|2fb5c06e": [
 "ok",
-""
+"asks what a handwritten receipt carries; shown fact lists the fields, reply is it verbatim"
 ],
 "H10|313c8ae0": [
 "ok",
-""
+"asks the notice days before OSHA inspects; the only shown fact is about a different subject, so the abstention is right"
 ],
 "H10|32c91871": [
 "fixed",
@@ -1805,7 +1805,7 @@
 ],
 "H10|36edfadb": [
 "ok",
-""
+"asks the income base for WCF; shown fact says 0.5% of monthly gross pay, reply is it verbatim"
 ],
 "H10|3708500e": [
 "fixed",
@@ -1813,11 +1813,11 @@
 ],
 "H10|39f7a880": [
 "ok",
-""
+"asks until when a 50-year-old widow is paid; shown fact says for life or until remarriage at 45 or over, reply is it verbatim"
 ],
 "H10|3b184d84": [
 "ok",
-""
+"asks the time to register a new employer with NSSF; shown fact says within one month, reply is it verbatim"
 ],
 "H10|3b893f83": [
 "ok",
@@ -1825,11 +1825,11 @@
 ],
 "H10|3d03e3f4": [
 "ok",
-""
+"asks if a foreigner may do mobile money business; shown fact says it is barred, reply is it verbatim"
 ],
 "H10|4004ef62": [
 "ok",
-""
+"asks the penalty for not issuing an EFD receipt; shown fact lists warning, fine, suspension and closure, reply is it verbatim"
 ],
 "H10|402cada1": [
 "ok",
@@ -1837,15 +1837,15 @@
 ],
 "H10|40b25cc0": [
 "ok",
-""
+"asks the consequence of not paying a WCF assessment in 30 working days; shown fact says an offence with fine up to 50m or 10 years, reply is it verbatim"
 ],
 "H10|41dfecb8": [
 "ok",
-""
+"asks how to check an EFD supplier is approved; shown fact says check TRA's approved list, reply is it verbatim"
 ],
 "H10|43ee00a4": [
 "ok",
-""
+"asks who may register a business name; shown fact says one person or up to 20 Tanzanians 18 or over, reply is it verbatim"
 ],
 "H10|4534b7e2": [
 "ok",
@@ -1857,7 +1857,7 @@
 ],
 "H10|48362b01": [
 "ok",
-""
+"asks the penalty for not keeping records; shown fact gives 1 point individual / 10 points company per month, reply is it verbatim"
 ],
 "H10|4a7fff9d": [
 "ok",
@@ -1865,7 +1865,7 @@
 ],
 "H10|4c15ddb4": [
 "ok",
-""
+"asks if one currency point a month for no records is 20,000; shown fact says the point is 20,000 and gives the penalty, reply states it"
 ],
 "H10|52e958d8": [
 "ok",
@@ -1873,7 +1873,7 @@
 ],
 "H10|54c01d4f": [
 "ok",
-""
+"asks if WCF pays when a worker injures himself on purpose; shown fact says no compensation except total permanent disability or dependant death, reply is it verbatim"
 ],
 "H10|54fc5b8d": [
 "ok",
@@ -1881,11 +1881,11 @@
 ],
 "H10|575afd83": [
 "ok",
-""
+"asks how long WCF pays for work-injury treatment; shown fact says up to two years, reply states it"
 ],
 "H10|57f16378": [
 "ok",
-""
+"asks which law set up the CMA; shown fact says the Labour Institutions Act, reply is it verbatim"
 ],
 "H10|5cbb7b54": [
 "ok",
@@ -1897,7 +1897,7 @@
 ],
 "H10|646538b6": [
 "ok",
-""
+"asks if one licence covers two stalls; shown fact says each place needs its own, reply is it verbatim"
 ],
 "H10|67a35db0": [
 "ok",
@@ -1905,15 +1905,15 @@
 ],
 "H10|6b835934": [
 "ok",
-""
+"asks the months of compensation after winning an unfair-dismissal case; shown fact gives the four bands, reply lists them"
 ],
 "H10|6fcb7f74": [
 "ok",
-""
+"asks what TRA's interest and penalty notice contains; shown fact lists amount, working, reason, due date and objection route, reply states it"
 ],
 "H10|709822d7": [
 "ok",
-""
+"asks if the employer must be sent a copy of the CMA referral; shown fact says proof of sending a copy to the other party is required, reply is it verbatim"
 ],
 "H10|70d85546": [
 "ok",
@@ -1941,7 +1941,7 @@
 ],
 "H10|7ccc1897": [
 "ok",
-""
+"asks if dismissal for a lawful strike is fair; shown fact says lawful strike action is not a fair reason, reply states it"
 ],
 "H10|7d5d653a": [
 "fixed",
@@ -1949,7 +1949,7 @@
 ],
 "H10|7db926e8": [
 "ok",
-""
+"asks PAYE on 800,000; shown fact works it as 78,000, reply states it"
 ],
 "H10|827f04e5": [
 "fixed",
@@ -1961,15 +1961,15 @@
 ],
 "H10|840a4229": [
 "ok",
-""
+"asks the PAYE rate between 270,001 and 520,000; shown fact says 8%, reply is it verbatim"
 ],
 "H10|8622131a": [
 "ok",
-""
+"asks the interest rate on late tax; shown fact says the statutory rate equal to the Bank of Tanzania discount rate, compounded, reply states it"
 ],
 "H10|89979b28": [
 "ok",
-""
+"asks if church and school donations are deductible up to 2%; shown fact gives the 2% charity-contribution rule, reply states it"
 ],
 "H10|899ac996": [
 "ok",
@@ -1977,7 +1977,7 @@
 ],
 "H10|89e4a434": [
 "ok",
-""
+"asks the service levy percent of sales; shown fact says 0.25% of turnover, reply is it verbatim"
 ],
 "H10|8b52300f": [
 "fixed",
@@ -1989,15 +1989,15 @@
 ],
 "H10|95c63f67": [
 "ok",
-""
+"asks the payment before an objection is accepted; shown fact says greater of undisputed tax or one third, reply states it"
 ],
 "H10|96633b4c": [
 "ok",
-""
+"asks the date for the annual return; shown fact says within 28 days after the return date, reply is it verbatim"
 ],
 "H10|97fda3fc": [
 "ok",
-""
+"asks how often OSHA inspects; shown fact says once a year, reply states it"
 ],
 "H10|98214d3a": [
 "ok",
@@ -2005,15 +2005,15 @@
 ],
 "H10|99a76d6f": [
 "ok",
-""
+"asks when VAT is refunded instead of carried forward; shown fact gives the 50% zero-rated or repeated-excess conditions, reply states them"
 ],
 "H10|9a99a514": [
 "ok",
-""
+"asks if an unpaid-leave request must be written; shown fact says a written request, reply states it"
 ],
 "H10|9c067889": [
 "ok",
-""
+"asks the WCF percent of wages; shown fact says 0.5% of total payroll, reply is it verbatim"
 ],
 "H10|9d1bc4d5": [
 "ok",
@@ -2021,15 +2021,15 @@
 ],
 "H10|a216afeb": [
 "ok",
-""
+"asks the NSSF late penalty percent; shown fact says 5% of the unpaid amount a month, reply states it"
 ],
 "H10|a6283b46": [
 "ok",
-""
+"asks the two TRAB appeal steps; shown fact says 30 days notice and 45 days to the Board, reply is it verbatim"
 ],
 "H10|a62a1d54": [
 "ok",
-""
+"asks if an independent accountant pays presumptive tax; shown fact says independent professionals are excluded, reply is it verbatim"
 ],
 "H10|a7ac9815": [
 "ok",
@@ -2037,27 +2037,27 @@
 ],
 "H10|a87942bc": [
 "ok",
-""
+"asks when to register a new employee with NSSF; shown fact says without delay, no day count, reply says so"
 ],
 "H10|ab6afe76": [
 "ok",
-""
+"asks what is paid when quitting; shown fact lists wages, leave, notice, severance and transport, reply is it verbatim"
 ],
 "H10|ac7f49f1": [
 "ok",
-""
+"asks which permit a foreign intern uses; shown fact lists interns under Class C, reply lists them"
 ],
 "H10|b0d634d0": [
 "ok",
-""
+"asks if interest on 3-year government bonds is taxed; shown fact says it is not, reply is it verbatim"
 ],
 "H10|b2cf1dc4": [
 "ok",
-""
+"asks the penalty for late licence renewal; shown fact gives 25% after 21 days plus 2% per 30 days, reply is it verbatim"
 ],
 "H10|b36796ba": [
 "ok",
-""
+"asks how repairs and improvements are deducted differently; shown fact says repairs the same year, improvements via depreciation, reply is it verbatim"
 ],
 "H10|b4ede4d5": [
 "ok",
@@ -2065,11 +2065,11 @@
 ],
 "H10|b7bc478d": [
 "ok",
-""
+"asks the NSSF late penalty percent; shown fact says 5% of the unpaid amount, reply is it verbatim"
 ],
 "H10|ba22ec98": [
 "ok",
-""
+"asks how to verify an EFD supplier; shown fact says check TRA's approved list, reply is it verbatim"
 ],
 "H10|baa1dc3b": [
 "ok",
@@ -2081,7 +2081,7 @@
 ],
 "H10|bc71cd66": [
 "ok",
-""
+"asks daily legal hours; shown fact says 9 hours a day with a 12-hour cap, reply states it"
 ],
 "H10|bf1a6cc7": [
 "ok",
@@ -2109,15 +2109,15 @@
 ],
 "H10|cb96b003": [
 "ok",
-""
+"asks years to keep a leaver's contract; shown fact says employment particulars 5 years, reply states it"
 ],
 "H10|cc062814": [
 "ok",
-""
+"asks if the fine for trading unlicensed is 50k to 300k; shown fact gives 50k to 300k for council-licensed trade, reply is it verbatim"
 ],
 "H10|d2a3d736": [
 "ok",
-""
+"asks if a 30-day name reservation can be extended; shown fact says up to 60 days for special reasons, reply is it verbatim"
 ],
 "H10|d3b78710": [
 "ok",
@@ -2125,15 +2125,15 @@
 ],
 "H10|d67a1a65": [
 "ok",
-""
+"asks who inspects safety and who pays compensation; shown fact says OSHA inspects, WCF pays, reply states it"
 ],
 "H10|d903890b": [
 "ok",
-""
+"asks if redundancy still pays severance; shown fact says yes from 12 months unless alternative work was refused, reply is it verbatim"
 ],
 "H10|d9952b89": [
 "ok",
-""
+"asks what happens if the complainant misses the CMA session; shown fact says the mediator may dismiss it, reply is it verbatim"
 ],
 "H10|d9c03dc1": [
 "ok",
@@ -2145,7 +2145,7 @@
 ],
 "H10|de17337a": [
 "ok",
-""
+"asks if M-Pesa payment of TRA carries a transaction fee; the only shown fact says how to pay, not fees, so the abstention is right"
 ],
 "H10|de19db1f": [
 "ok",
@@ -2153,7 +2153,7 @@
 ],
 "H10|decb1770": [
 "ok",
-""
+"asks how OSHA and WCF differ; shown fact says OSHA registers and inspects, WCF pays compensation, reply states it"
 ],
 "H10|e145faaf": [
 "fixed",
@@ -2161,7 +2161,7 @@
 ],
 "H10|e1aa0310": [
 "ok",
-""
+"asks how long business records are kept; shown fact says 5 years, reply states it"
 ],
 "H10|e1b36b0f": [
 "ok",
@@ -2169,7 +2169,7 @@
 ],
 "H10|e45af577": [
 "ok",
-""
+"asks if 11m a year needs EFD; shown fact says non-VAT traders from 11m, VAT-registered always, reply is it verbatim"
 ],
 "H10|e4d74b31": [
 "ok",
@@ -2177,7 +2177,7 @@
 ],
 "H10|e6ebbbe9": [
 "ok",
-""
+"asks what the 2% hotel levy is of; shown fact says the guest's payment for lodging, reply is it verbatim"
 ],
 "H10|e7341e9c": [
 "ok",
@@ -2193,7 +2193,7 @@
 ],
 "H10|e8073c4e": [
 "ok",
-""
+"asks the conditions for NSSF unemployment benefit; shown fact lists them, reply is it verbatim"
 ],
 "H10|e828443b": [
 "ok",
@@ -2201,7 +2201,7 @@
 ],
 "H10|eadae05c": [
 "ok",
-""
+"asks if customer gifts are deductible; the only shown fact is the general business-expense rule, which does not name gifts, so the abstention is right"
 ],
 "H10|ec8d687c": [
 "fixed",
@@ -2209,11 +2209,11 @@
 ],
 "H10|f055cb58": [
 "ok",
-""
+"asks the pension percent for 100% permanent disability; shown fact says 70% of wage, reply states it"
 ],
 "H10|f0f7abc0": [
 "ok",
-""
+"asks if a six-month employer loan carries PAYE; shown fact says no taxable benefit under 12 months within the 3-month-pay limit, reply is it verbatim"
 ],
 "H10|f1104ac5": [
 "ok",
@@ -2225,7 +2225,7 @@
 ],
 "H10|f1718fde": [
 "ok",
-""
+"asks what a citizen uses to open a BRELA account; shown fact says the NIDA number, reply is it verbatim"
 ],
 "H10|f187258a": [
 "fixed",
@@ -2233,11 +2233,11 @@
 ],
 "H10|f304e4d5": [
 "ok",
-""
+"asks if a VFD receipt counts like EFD; shown fact says expenses are proved by an EFD or VFD fiscal receipt, reply is it verbatim"
 ],
 "H10|f6a2c78c": [
 "ok",
-""
+"asks the CMA mediator's time limit; shown fact says 30 days or longer by written agreement, reply is it verbatim"
 ],
 "H10|f6a3edfc": [
 "ok",
@@ -2249,7 +2249,7 @@
 ],
 "H10|f86204af": [
 "ok",
-""
+"asks the time limit to apply for a VAT refund; shown fact says within 3 years, reply states it"
 ],
 "H10|f8a69dfc": [
 "ok",
@@ -2309,7 +2309,7 @@
 ],
 "H11|11306451": [
 "ok",
-""
+"asks the NSSF late penalty percent; shown fact says 5% of the unpaid amount a month, reply states it"
 ],
 "H11|128c011d": [
 "ok",
@@ -2369,7 +2369,7 @@
 ],
 "H11|2544198a": [
 "ok",
-""
+"asks the BRELA annual return fee; shown fact says TZS 22,000, reply states it"
 ],
 "H11|2561c540": [
 "ok",
@@ -2381,7 +2381,7 @@
 ],
 "H11|278c75f0": [
 "ok",
-""
+"asks how often the NSSF penalty is counted; shown fact says each month or part month, reply is it verbatim"
 ],
 "H11|281e4d03": [
 "ok",
@@ -2477,7 +2477,7 @@
 ],
 "H11|418534ba": [
 "ok",
-""
+"asks if one currency point is 20,000; shown fact says so, reply is it verbatim"
 ],
 "H11|41a05e63": [
 "ok",
@@ -2485,7 +2485,7 @@
 ],
 "H11|42f2d2e1": [
 "ok",
-""
+"asks the Zanzibar company registration fee; the shown fee fact is for the mainland, so the abstention is right"
 ],
 "H11|43e5dcbd": [
 "ok",
@@ -2565,7 +2565,7 @@
 ],
 "H11|58225609": [
 "ok",
-""
+"asks if the annual return fee is 22,000 a year; shown fact says TZS 22,000, reply states it"
 ],
 "H11|5962bcb5": [
 "ok",
@@ -2613,7 +2613,7 @@
 ],
 "H11|62f34278": [
 "ok",
-""
+"asks which business types BRELA registers; shown fact gives the three legal forms, reply lists them"
 ],
 "H11|63c6d550": [
 "ok",
@@ -2657,7 +2657,7 @@
 ],
 "H11|716e3f7e": [
 "ok",
-""
+"asks the qualities of a registrable trademark; shown fact lists them, reply is it verbatim"
 ],
 "H11|7262894b": [
 "ok",
@@ -2717,7 +2717,7 @@
 ],
 "H11|86e2fd6b": [
 "ok",
-""
+"asks if annual leave is 28 consecutive days; shown fact says at least 28 consecutive days per cycle, reply states it"
 ],
 "H11|8784a4e9": [
 "ok",
@@ -2981,7 +2981,7 @@
 ],
 "H11|cbaf12ae": [
 "ok",
-""
+"asks the withholding on a 3m director's fee; shown fact says 15% for non-executive directors, reply is it verbatim"
 ],
 "H11|cd3aad5d": [
 "dropped",
@@ -3029,7 +3029,7 @@
 ],
 "H11|dbef7097": [
 "ok",
-""
+"asks if the licence fee is paid to the council; shown fact says the fee is nationally set but collected by the council, reply is it verbatim"
 ],
 "H11|ddaa7c42": [
 "ok",
@@ -3065,7 +3065,7 @@
 ],
 "H11|e7d87369": [
 "ok",
-""
+"asks the punishment for advising a tax offence; shown fact says up to 100% of the tax understated, reply is it verbatim"
 ],
 "H11|eb27b951": [
 "fixed",
