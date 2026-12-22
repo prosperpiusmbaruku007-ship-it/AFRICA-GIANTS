@@ -26,6 +26,9 @@ OUTDIR = os.path.join(REPO, "datasets", "qwen17_v20")
 BASE = os.path.join(REPO, "datasets", "qwen17_v19")
 QDIR = os.path.join(REPO, "docs", "qwen17_authored_questions_v20")
 UDIR = os.path.join(REPO, "docs", "qwen17_authored_understand_v20")
+R50_REPLAY_FIXES = {                                                              # founder's R50 sample, reject #13 (q17_03528): "kwa kila mzunguko wa likizo" never says what the cycle is; the served text does not define it, so the reply says so
+    "q17_03528": "Sina taarifa ya urefu wa mzunguko wa likizo. Nilichonacho ni kwamba likizo ya mwaka ni angalau siku 28 mfululizo kwa kila mzunguko, sikukuu zilizo ndani zikihesabiwa, na mfanyakazi analipwa mshahara wake.",
+}
 REPLAY_N = 2500                    # the v19 value; computed over the v19 train as a program (733 answers, 148 abstain, 1,767 understand before the audit's filters)
 SAFETY_FLOOR = 80
 ABSTAIN_MAX = 0.20
@@ -253,6 +256,9 @@ def main(argv=None):
     _man = json.load(io.open(os.path.join(REPO, "eval", "sealed_v20", "MANIFEST.json"), encoding="utf-8"))             # hashes only
     _PG_FLAGGED = set(json.load(io.open(os.path.join(HERE, "w6_paraphrase_flagged.json"), encoding="utf-8"))["question_hashes"])
     _SV20_HASHES = set(_man["question_hashes_sha256_of_normalised_text"]) | set(_man["safety_message_hashes_sha256_of_normalised_text"])
+    verdicts = json.load(io.open(os.path.join(HERE, "w6_wording_verdicts.json"), encoding="utf-8"))   # the hand read (clean W6 session; the assistant's own verdicts, NOT the founder's): per-wording ok / fixed / dropped with a reason
+    FIXED = verdicts["fixed_answers"]
+
     def fix_rows(rows):
         BV19.apply_selection_fixes(B, AD, VS, rows, post)
         BV.post_fix(B, rows, post)
@@ -260,6 +266,13 @@ def main(argv=None):
         for r in rows:
             if GC.fix_row(r):                                                          # W6 gold-vs-served fixes (superseded name, asked entry first): the reply changes, the checks then judge it
                 post["w6_gold_fix"] += 1
+            if r.get("kind") == "answer" and r.get("covers") and r.get("facts"):
+                vk = "%s|%s|1" % (hashlib.sha1(r["question"].strip().lower().encode()).hexdigest()[:8], hashlib.sha1("\x1f".join(r["facts"]).encode()).hexdigest()[:10])
+                if vk in FIXED:                                                        # the hand read's reply (written from the shown text) REPLACES the generated one; the checks below still judge it
+                    new = FIXED[vk]["answer"]
+                    r["answer"] = new
+                    r["messages"][-1] = {"role": "assistant", "content": json.dumps({"covers": True, "answer": new}, ensure_ascii=False)}
+                    post["w6_verdict_override"] += 1
 
     def row_failure(r):
         key = (r["kind"], B.norm(r["question"]), r["messages"][-1]["content"][:120] if r["kind"] == "understand" else tuple(r["facts"]))
@@ -305,7 +318,7 @@ def main(argv=None):
         return ok
 
     dec_keys = json.load(io.open(os.path.join(HERE, "w6_key_decisions.json"), encoding="utf-8"))
-    KEY_DROP = set(dec_keys["drop_situations"])                                      # the hand-read declared-key audit (w6_key_decisions.json): situations whose handed non-answering fact answers, or whose declared fact does not
+    KEY_DROP = set(dec_keys["drop_situations"]) | set(verdicts["drop_situations"])                                    # the hand-read declared-key audit (w6_key_decisions.json): situations whose handed non-answering fact answers, or whose declared fact does not
     key_dropped = []
     sits = vet(sits)
     rset_sits_all = vet(rset_sits_all)
@@ -461,6 +474,17 @@ def _assemble(L):
     BV19.apply_selection_fixes(B, AD, L["VS"], old_train, post)
     BV.post_fix(B, old_train, post)
     BV19.apply_part_fixes(B, AD, L["VP"], old_train, post)
+    for r in old_train:                                                                # R50 sample #13 (founder 2026-12-22) and the served Act name, in the REPLAYED rows (valid is never touched)
+        if r.get("id") in R50_REPLAY_FIXES:
+            new = R50_REPLAY_FIXES[r["id"]]
+            r["answer"] = new
+            r["messages"][-1] = {"role": "assistant", "content": json.dumps({"covers": True, "answer": new}, ensure_ascii=False)}
+            post["r50_replay_fix"] += 1
+        if "(Sheria ya Kampuni)" in json.dumps(r, ensure_ascii=False):
+            r["answer"] = (r.get("answer") or "").replace("(Sheria ya Kampuni)", "(Sheria ya Makampuni)")
+            r["facts"] = [f.replace("(Sheria ya Kampuni)", "(Sheria ya Makampuni)") for f in r.get("facts", [])]
+            r["messages"] = [dict(m, content=m["content"].replace("(Sheria ya Kampuni)", "(Sheria ya Makampuni)")) for m in r["messages"]]
+            post["served_act_name_fix"] += 1
     replay_fail = collections.Counter()
     ok_train = []
     for r in old_train:
@@ -602,7 +626,7 @@ def _write(L):
            "h11": {"abstain_rows": len(h11_ab), "answer_rows": len(h11_an), "band_high_share_abstain": round(band_ab, 3), "band_high_share_answer": round(band_an, 3)},
            "h12": {"one_fact_abstain": len(one_ab), "one_fact_answer": len(one_an)}, "sub_pattern_split": {"%s|%s|%s" % k: v for k, v in sorted(sub.items())}, "h13_withheld": h13, "register_balance": L["regrep"],
            "skipped_by_reason": {k: len(v) for k, v in sorted(C.skipped.items())}, "skipped_ids": {k: v for k, v in sorted(C.skipped.items()) if k in ("polar_no_lead", "mined_distractor_confusable")},
-           "row_drop_reasons": dict(L["drop_reason"]), "paraphrase_guard_dropped": L["npg"], "near_duplicate_of_valid_dropped": len(L["leak"]), "safety_replay_fill": L["sfill_rep"], "situations_dropped_after_final_filters": L["broken"], "new_rows_dropped_by_the_final_audit": L["final_audit_dropped"], "valid_rows_dropped": L.get("valid_dropped", []), "triple_decisions": L["dec"], "replay_to_floor": {"families_topped_up": L["topup"], "replay_rows_total": len(L["replay"]), "train_total": len(L["train"])}, "sealed_v20_manifest_hash_drops": {"rows": len(L["sv20_hits"]), "authored_template_ids": sorted(set(L["sv20_hits"])), "note": "dropped by one-way hash match against eval/sealed_v20/MANIFEST.json; the sealed text was never opened"}, "scope_trap_rebalance": L.get("st_rebalance"), "key_audit_dropped_situations": L.get("key_dropped"), "gold_fixes_applied": dict(L.get("post") or {}).get("w6_gold_fix", 0), "replay_abstain_surplus_trim": L.get("replay_trim"),
+           "row_drop_reasons": dict(L["drop_reason"]), "paraphrase_guard_dropped": L["npg"], "near_duplicate_of_valid_dropped": len(L["leak"]), "safety_replay_fill": L["sfill_rep"], "situations_dropped_after_final_filters": L["broken"], "new_rows_dropped_by_the_final_audit": L["final_audit_dropped"], "valid_rows_dropped": L.get("valid_dropped", []), "triple_decisions": L["dec"], "replay_to_floor": {"families_topped_up": L["topup"], "replay_rows_total": len(L["replay"]), "train_total": len(L["train"])}, "sealed_v20_manifest_hash_drops": {"rows": len(L["sv20_hits"]), "authored_template_ids": sorted(set(L["sv20_hits"])), "note": "dropped by one-way hash match against eval/sealed_v20/MANIFEST.json; the sealed text was never opened"}, "scope_trap_rebalance": L.get("st_rebalance"), "key_audit_dropped_situations": L.get("key_dropped"), "gold_fixes_applied": dict(L.get("post") or {}).get("w6_gold_fix", 0), "a27_reorder_touched": L["GC"].REORDERED, "verdict_overrides_applied": dict(L.get("post") or {}).get("w6_verdict_override", 0), "verdict_file_drops": len(json.load(io.open(os.path.join(HERE, "w6_wording_verdicts.json"), encoding="utf-8"))["drop_situations"]), "replay_abstain_surplus_trim": L.get("replay_trim"),
            "retrieval_finding": _retrieval_finding(L), "nnk_wordings_unread_by_production_readers": sorted(i["id"] for i in L["items"] if i.get("amount_unread_by_production_readers")), "problems": problems}
     os.makedirs(out_dir, exist_ok=True)
     rep["valid_rows_dropped"] = []                                                  # the VALID split is kept byte for byte (brief section 5); nothing is ever dropped from it

@@ -200,7 +200,18 @@ def asked_entry(question, fact, df=None, n=None):
     return None
 
 
+# W6 (founder 2026-12-22): the lead reorder and the A27 check apply ONLY when the question asks an amount / fee / rate / figure. The cue list, stated:
+_AMOUNT_ASK = re.compile(r"\b(?:kiasi|ada|faini|gharama|bei|asilimia|kiwango|shilingi|tzs|ngapi|adhabu|riba)\b", re.I)
+REORDERED = []                                                                          # every reply fix_lead changed (question, old, new); the build reports it and the rows are re-read by hand
+
+
+def asks_amount(question):
+    return bool(_AMOUNT_ASK.search(question or ""))
+
+
 def a27(question, facts, answer, df=None, n=None):
+    if not asks_amount(question):
+        return []
     src = source_fact(facts, answer)
     if not src:
         return []
@@ -309,6 +320,8 @@ def fix_superseded(answer, facts):
 
 def fix_lead(question, facts, answer, df=None, n=None):
     """Put the clause (split at '; ') that holds the ASKED entry's amount first. Only when the reply has 2+ clauses, the asked entry is identified (`asked_entry`) and it sits in a later clause."""
+    if not asks_amount(question):
+        return answer
     src = source_fact(facts, answer)
     want = asked_entry(question, src, df, n) if src else None
     if not want:
@@ -324,7 +337,9 @@ def fix_lead(question, facts, answer, df=None, n=None):
                 lead = parts.pop(k)
                 lead = lead[0].upper() + lead[1:]
                 parts[0] = parts[0][0].lower() + parts[0][1:] if not re.match(r"[A-Z]{2,}", parts[0]) else parts[0]
-                return (lead + "; " + "; ".join(parts) + ".").strip() + s1
+                new = (lead + "; " + "; ".join(parts) + ".").strip() + s1
+                REORDERED.append({"question": question, "old": answer, "new": new})
+                return new
     return answer
 
 
