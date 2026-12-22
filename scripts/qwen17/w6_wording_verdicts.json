@@ -147,6 +147,11 @@
 "old": "Njia zilizotajwa wazi na Sheria ya VAT ni: kufikia kiwango (TZS 200M kwa miezi 1",
 "rule": "RSET"
 },
+"22a3bee6|97410a8698|1": {
+"answer": "Hapana: severance halipwi kwa anayekataa kazi mbadala bila sababu; pia halipwi kwa kuachishwa kihalali kwa utovu wa nidhamu, wala kwa aliyestaafu au mkataba kuisha.",
+"old": "Hayalipwi kwa kuachishwa kihalali kwa utovu wa nidhamu, kwa anayekataa kazi mbad",
+"rule": "RSET"
+},
 "23db7939|0a0c5dfded|1": {
 "answer": "Hapana: mwajiri analipa, hamkati mfanyakazi. WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi, yanayojumuisha mshahara wa msingi na posho zisizobadilika zinazolipwa kila mwezi pamoja nao.",
 "old": "WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi,",
@@ -190,6 +195,16 @@
 "2c2e57d3|ff57976d08|1": {
 "answer": "Hawaruhusiwi kufanya kazi usiku: wajawazito (miezi 2 kabla ya kujifungua), mama (miezi 2 baada ya kujifungua), walio chini ya miaka 18, na aliyethibitishwa na daktari kuwa hawezi. Usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00.",
 "old": "Usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00; mwajiri analipa angalau asi",
+"rule": "RSET"
+},
+"2c91b033|ebc3ff300e|1": {
+"answer": "Mafao ya uzazi ya NSSF ya fedha ni asilimia 100 ya wastani wa mapato ya kila siku. Sina taarifa kuhusu malipo ya mwajiri wakati wa likizo ya uzazi kwenye ukweli niliopewa.",
+"old": "Mafao ya uzazi ya NSSF ya fedha ni asilimia 100 ya wastani wa mapato ya kila sik",
+"rule": "RSET"
+},
+"2e86702b|8389bed43e|1": {
+"answer": "Hapana: gharama ya kuboresha mali haikatwi mara moja; inaweza kuongezwa kwenye gharama ya mali na kukatwa kupitia kushuka thamani. Gharama za kukarabati au kutunza mali inayoshuka thamani zinakatwa katika mwaka zilipotumika.",
+"old": "Gharama za kukarabati au kutunza mali ya biashara inayoshuka thamani (depreciabl",
 "rule": "RSET"
 },
 "2edc56a0|a711634820|1": {
@@ -265,6 +280,11 @@
 "3bef5afc|2285322730|1": {
 "answer": "Kusajili kampuni BRELA, mwombaji anahitaji namba ya kitambulisho cha Taifa (NIDA), kila mwanahisa anahitaji namba yake ya NIDA, na kila mkurugenzi anahitaji NIDA (au pasi ya kusafiria kwa raia wa kigeni) pamoja na namba ya mlipakodi (TIN). Viambatisho ni katiba ya kampuni, fomu ya uadilifu na fomu ya majumuisho (consolidated form).",
 "old": "Kusajili kampuni BRELA, mwombaji anahitaji namba ya kitambulisho cha Taifa (NIDA",
+"rule": "RSET"
+},
+"3e571f58|58223d91f4|1": {
+"answer": "Ndiyo: mwenye sababu za msingi anaweza kuomba kuongezewa muda wa kuwasilisha pingamizi la siku 30; Kamishna Mkuu akiridhika na sababu hizo, hutoa nyongeza.",
+"old": "Mwenye sababu za msingi anaweza kuomba kuongezewa muda wa kuwasilisha pingamizi ",
 "rule": "RSET"
 },
 "4016b0bd|1bff6db4ea|1": {
@@ -567,6 +587,11 @@
 "old": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): ",
 "rule": "RSET"
 },
+"7cc92e87|47908ec7ee|1": {
+"answer": "Hapana kwa pensheni ya kustaafu: inahitaji angalau michango 180 ya kila mwezi, na umechangia 120.",
+"old": "Pensheni ya kustaafu ya NSSF inahitaji angalau michango 180 ya kila mwezi.",
+"rule": "RSET"
+},
 "7da6b4ca|6bc173a04a|1": {
 "answer": "Mjane au mgane wa chini ya miaka 45 asiye na watoto chini ya miaka 15 hulipwa pensheni kwa miaka miwili tangu kifo. Mwenye miaka 45 au zaidi, au chini ya 45 akiwa na watoto chini ya miaka 15, hulipwa maisha yote au hadi aolewe au aoe tena.",
 "old": "Pensheni ya mjane au mgane hulipwa maisha yote au hadi aolewe au aoe tena ikiwa ",
@@ -671,6 +696,16 @@
 "answer": "Ukizaa watoto zaidi ya mmoja kwa pamoja (kama mapacha), likizo ya uzazi ni siku 100 zenye malipo. Kwa mtoto mmoja ni siku 84 zenye malipo; siku 84 za ziada mtoto akifa ndani ya mwaka.",
 "old": "Likizo ya uzazi ni siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja k",
 "rule": "H11"
+},
+"8ffeca47|deb556d1ec|1": {
+"answer": "Ndiyo, ukichelewa kuchukua au kuhuisha leseni kwa zaidi ya siku 21 tangu leseni iliyopita kuisha (au tangu ulipoanza biashara), unalipa ada pamoja na adhabu ya asilimia 25 ya ada isiyolipwa; adhabu huongezeka kwa asilimia 2 kwa kila kipindi cha siku 30, au sehemu yake, kinachofuata.",
+"old": "Ukichelewa kuchukua au kuhuisha leseni kwa zaidi ya siku 21 tangu leseni iliyopi",
+"rule": "RSET"
+},
+"91e13a74|163661e03c|1": {
+"answer": "Ndiyo: kuachishwa kazi isivyo haki kunastahili fidia ya mshahara wa miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 18 kwa sababu isiyo halali, miezi 12 hadi 20 kwa zote mbili, na miezi 12 hadi 24 kwa ubaguzi au unyanyasaji.",
+"old": "Kuachishwa kazi isivyo haki: fidia ni miezi 6 hadi 12 kwa utaratibu usio sahihi,",
+"rule": "RSET"
 },
 "91f25347|b551e43838|1": {
 "answer": "Majaribio manne ya ukaguzi wa umeme OSHA ni: Polarity, Continuity, Earth Resistance na Insulation Test.",
@@ -811,6 +846,11 @@
 "answer": "Kima cha chini kabisa cha mshahara kwa mwezi chini ya GN 605A ni TZS 80,000 (wafanyakazi wengine wa nyumbani); cha juu ni TZS 765,900 (sekta ya nishati, kampuni za kimataifa). TZS 175,000 ni kiwango cha kilimo na cha sekta yoyote isiyotajwa kwenye Agizo, si cha chini kabisa.",
 "old": "Viwango vya kima cha chini chini ya GN 605A ni kati ya TZS 80,000 (wafanyakazi w",
 "rule": "H12"
+},
+"a52e4e95|4c9c3b79b8|1": {
+"answer": "Ndiyo: ukitoa taarifa ya uongo au ya kupotosha kwa afisa wa TRA kwa makusudi au kwa uzembe mkubwa, adhabu ni asilimia 75 ya kodi iliyopungua; ukiwa huna sababu ya msingi, ni asilimia 50.",
+"old": "Ukitoa taarifa ya uongo au ya kupotosha kwa afisa wa TRA, adhabu ni asilimia 50 ",
+"rule": "RSET"
 },
 "a6822b8b|0b16f4dc46|1": {
 "answer": "Ndiyo. Kamishna anaweza kumsajili VAT anayetarajia kuanza biashara (intending trader) mwenye ushahidi (Sheria ya VAT).",
@@ -1037,6 +1077,11 @@
 "old": "Kifo kinachotokana na ajali au ugonjwa wa kazini kinajulishwa kwa mwajiri au kwa",
 "rule": "H11"
 },
+"bacf7199|82b1b5f124|1": {
+"answer": "Ndiyo: kwa zote mbili (sababu isiyo halali na utaratibu usio sahihi), fidia ni miezi 12 hadi 20. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 18 kwa sababu isiyo halali, na miezi 12 hadi 24 kwa ubaguzi au unyanyasaji.",
+"old": "Kuachishwa kazi isivyo haki: fidia ni miezi 6 hadi 12 kwa utaratibu usio sahihi,",
+"rule": "RSET"
+},
 "bce1d799|82c9d63c4d|1": {
 "answer": "Upande mwingine usipohudhuria kikao cha usuluhishi, msuluhishi anaweza kuliandika shauri kuwa limeshindikana. Mlalamikaji asipohudhuria, msuluhishi anaweza kulifuta; lililofutwa linaweza kurejeshwa na CMA ikiwa ombi limetolewa kwa utaratibu na kuna sababu nzuri ya kutohudhuria.",
 "old": "Kwa malalamiko, mlalamikaji asipohudhuria kikao cha usuluhishi, msuluhishi anawe",
@@ -1077,6 +1122,11 @@
 "old": "Ndiyo. Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri",
 "rule": "H11"
 },
+"c0f4fc4b|e53b2a839e|1": {
+"answer": "Kwa sababu isiyo halali na utaratibu usio sahihi pamoja (zote mbili), fidia ni miezi 12 hadi 20. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 18 kwa sababu isiyo halali, na miezi 12 hadi 24 kwa ubaguzi au unyanyasaji.",
+"old": "Kuachishwa kazi isivyo haki: fidia ni miezi 6 hadi 12 kwa utaratibu usio sahihi,",
+"rule": "RSET"
+},
 "c2393464|01de61b67f|1": {
 "answer": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya mshahara wake wa mwezi wakati wa ajali. Kiwango cha chini ni shilingi 275,702.83 kwa mwezi na cha juu ni shilingi 8,400,000 kwa mwezi.",
 "old": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya ",
@@ -1101,6 +1151,11 @@
 "answer": "Kwa kampuni, adhabu ya kuchelewa kulipa PAYE ni TZS 300,000 (currency points 15) au asilimia 2.5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi, kinachozidi; kwa mtu binafsi ni TZS 100,000 (currency points 5).",
 "old": "Ukichelewa kulipa PAYE, adhabu ni asilimia 2.5 ya kiasi ambacho hakijalipwa kwa ",
 "rule": "H12"
+},
+"c5a11603|d5e4729179|1": {
+"answer": "Hapana: severance halipwi kwa kuachishwa kihalali kwa utovu wa nidhamu, wala kwa anayekataa kazi mbadala bila sababu, wala kwa aliyestaafu au mkataba kuisha.",
+"old": "Hayalipwi kwa kuachishwa kihalali kwa utovu wa nidhamu, kwa anayekataa kazi mbad",
+"rule": "RSET"
 },
 "c5cf3a98|a7d0e308d2|1": {
 "answer": "Mgogoro unapelekwa CMA kwa fomu iliyowekwa, na anayepeleka anapaswa kuonyesha kwamba nakala ya ombi imetumwa kwa upande mwingine. Sina taarifa kuhusu jina la fomu hiyo.",
@@ -3436,6 +3491,10 @@
 "dropped",
 "asks WHO awards compensation for unfair dismissal; the declared fact gives only the month bands, never the awarding body (the fact that does is not shown): adjacent question"
 ],
+"RSET|0631664d": [
+"ok",
+"asks if the PAYE penalty is 100k or 2.5%; shown fact gives both with the higher applying, reply states it"
+],
 "RSET|065f9350": [
 "ok",
 ""
@@ -3488,9 +3547,17 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|0d279343": [
+"ok",
+"asks if registration gives a certificate; shown fact says a VAT registration certificate is issued, reply is it verbatim"
+],
 "RSET|0d376763": [
 "ok",
 ""
+],
+"RSET|0d51676b": [
+"ok",
+"asks VAT interest and monthly penalty when late; shown fact gives interest at statutory rate plus 2.5% or 100k/300k, reply states it"
 ],
 "RSET|0d7760dc": [
 "ok",
@@ -3596,6 +3663,10 @@
 "ok",
 ""
 ],
+"RSET|1a792cb4": [
+"ok",
+"asks if giving a licence to a foreigner is punished; shown fact says it is an offence punished as facilitator, reply is it"
+],
 "RSET|1aa0ef98": [
 "ok",
 ""
@@ -3663,6 +3734,10 @@
 "RSET|229bcc3e": [
 "fixed",
 "asks if one can register VAT before the threshold; old reply dropped the shown caveat for an existing trader, now keeps it"
+],
+"RSET|22a3bee6": [
+"fixed",
+"asks severance after refusing alternative work; reply now leads with the refusal exception from the shown fact"
 ],
 "RSET|234f4f72": [
 "ok",
@@ -3736,6 +3811,10 @@
 "ok",
 "asks how many activities GN 487A blocks; shown fact says 15, reply states it"
 ],
+"RSET|2c91b033": [
+"fixed",
+"asks if maternity leave pays 100% of salary; shown fact gives the NSSF benefit only, so the reply states it and says employer pay is not in the shown text"
+],
 "RSET|2d9194d1": [
 "ok",
 "asks if the second PAYE band is 8%; shown fact says so, reply is it verbatim"
@@ -3751,6 +3830,10 @@
 "RSET|2e451f9e": [
 "ok",
 ""
+],
+"RSET|2e86702b": [
+"fixed",
+"asks if building improvement is deducted this year; reply now says Hapana first with the shown rule on repairs vs improvement"
 ],
 "RSET|2edc56a0": [
 "fixed",
@@ -3832,6 +3915,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|3bf5fdfd": [
+"ok",
+"asks monthly NSSF penalty when late; shown fact says 5% of the unpaid amount per month, reply states it"
+],
 "RSET|3c2e83b9": [
 "ok",
 ""
@@ -3839,6 +3926,10 @@
 "RSET|3d4c736f": [
 "ok",
 ""
+],
+"RSET|3e571f58": [
+"fixed",
+"asks if an extension of the objection period is possible; reply now leads with Ndiyo, then the shown conditions"
 ],
 "RSET|3ef182a0": [
 "ok",
@@ -3900,6 +3991,10 @@
 "ok",
 "asks how much is paid before an objection; reply gives greater of undisputed tax or one third, from the shown fact"
 ],
+"RSET|4acadb60": [
+"ok",
+"asks when to register a new hand with NSSF; shown fact says without delay, no day count, reply says so"
+],
 "RSET|4b313142": [
 "ok",
 ""
@@ -3944,6 +4039,14 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|53ee5213": [
+"ok",
+"asks the penalty for a late VAT return; shown fact gives interest plus monthly penalty, reply states it"
+],
+"RSET|56be598d": [
+"ok",
+"asks what happens if the annual return is late; shown fact says late filing can bring fines, reply is it verbatim"
+],
 "RSET|56d439f0": [
 "ok",
 ""
@@ -3963,6 +4066,10 @@
 "RSET|5806d522": [
 "ok",
 ""
+],
+"RSET|58830ab5": [
+"ok",
+"asks monthly penalty for a late return; shown fact gives 2.5% or 100k/300k whichever is higher, reply states it"
 ],
 "RSET|58f82c01": [
 "fixed",
@@ -3987,6 +4094,10 @@
 "RSET|5d6193ce": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|5db511ec": [
+"ok",
+"asks liability for advising a neighbour to evade tax; shown fact says up to 100% of tax underpaid, reply is it verbatim"
 ],
 "RSET|5dc74951": [
 "ok",
@@ -4023,6 +4134,10 @@
 "RSET|63c103e6": [
 "ok",
 ""
+],
+"RSET|63edec14": [
+"ok",
+"asks the penalty for a late return; shown fact gives the monthly penalty for VAT or income tax returns, reply states it"
 ],
 "RSET|6483e66d": [
 "ok",
@@ -4116,6 +4231,10 @@
 "ok",
 ""
 ],
+"RSET|6edb5caa": [
+"ok",
+"asks if 10 overtime hours pay 1.5; shown fact says at least 1.5, reply states it"
+],
 "RSET|7097dfa3": [
 "ok",
 ""
@@ -4123,6 +4242,10 @@
 "RSET|70af753d": [
 "ok",
 ""
+],
+"RSET|71af359e": [
+"ok",
+"asks months of compensation for unfair dismissal; reply lists the four shown bands"
 ],
 "RSET|722b68e9": [
 "fixed",
@@ -4136,6 +4259,10 @@
 "ok",
 ""
 ],
+"RSET|73fecdab": [
+"ok",
+"asks if the PAYE fine is 100k or 300k; shown fact gives 100k individual and 300k company, reply states both"
+],
 "RSET|74da727d": [
 "ok",
 ""
@@ -4148,9 +4275,17 @@
 "ok",
 ""
 ],
+"RSET|78a174a2": [
+"ok",
+"asks how to correct a filed VAT return; shown fact says apply to the Commissioner General within three years, reply is it verbatim"
+],
 "RSET|78bdaee0": [
 "ok",
 ""
+],
+"RSET|794dd5f6": [
+"ok",
+"asks the monthly fine for a late annual return; shown fact says TZS 2,500 a month, reply states it"
 ],
 "RSET|79d32624": [
 "ok",
@@ -4191,6 +4326,10 @@
 "RSET|7c8eea2d": [
 "ok",
 ""
+],
+"RSET|7cc92e87": [
+"fixed",
+"asks if 120 contributions give a pension; shown fact needs at least 180, reply says no with that figure"
 ],
 "RSET|7d4139a6": [
 "ok",
@@ -4260,9 +4399,17 @@
 "ok",
 ""
 ],
+"RSET|839c4b20": [
+"ok",
+"asks days to file WCR-2 after starting in March; shown fact says seven working days, reply is it verbatim"
+],
 "RSET|83e12c59": [
 "ok",
 ""
+],
+"RSET|8473fbc2": [
+"ok",
+"asks severance days per year after 12 years; shown fact says 7 days per full year up to 10 years, reply states it"
 ],
 "RSET|84d46710": [
 "ok",
@@ -4276,9 +4423,17 @@
 "ok",
 ""
 ],
+"RSET|87269d5d": [
+"ok",
+"asks if 100m in six months means registering; shown fact says 100m in 6 months is the threshold, reply states it"
+],
 "RSET|884a74dc": [
 "ok",
 ""
+],
+"RSET|890f7e18": [
+"ok",
+"asks monthly penalty for a late income-tax return; shown fact gives 2.5% or 100k individual / 300k company, reply states it"
 ],
 "RSET|89399959": [
 "ok",
@@ -4316,6 +4471,14 @@
 "ok",
 ""
 ],
+"RSET|8ffeca47": [
+"fixed",
+"asks if the 25% late-renewal penalty applies; reply now says yes with the shown 21-day condition"
+],
+"RSET|91e13a74": [
+"fixed",
+"asks if unfair dismissal gets compensation; reply now says yes first then the shown bands"
+],
 "RSET|91f25347": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -4343,6 +4506,10 @@
 "RSET|95071610": [
 "ok",
 ""
+],
+"RSET|967c0ac0": [
+"ok",
+"asks overtime multiple; shown fact says at least 1.5 times base wage, reply states it with the agreement and 50-hour limits"
 ],
 "RSET|97a8fe10": [
 "ok",
@@ -4383,6 +4550,10 @@
 "RSET|99ba6ad5": [
 "ok",
 ""
+],
+"RSET|9a187668": [
+"ok",
+"asks days to apply for VAT deregistration after stopping sales; shown fact says 14 days, reply states it"
 ],
 "RSET|9a222ab0": [
 "ok",
@@ -4448,6 +4619,14 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|a3d6cd07": [
+"ok",
+"asks if a village business pays the licence fee to the Village Council; shown fact says so, reply is it verbatim"
+],
+"RSET|a52e4e95": [
+"fixed",
+"asks if lying to TRA on purpose is 75%; old reply started with the 50% case, now confirms 75% first from the shown fact"
+],
 "RSET|a696e2dd": [
 "ok",
 ""
@@ -4484,6 +4663,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|ae7aa8fb": [
+"ok",
+"asks if a spouse of a citizen can retail; shown fact says marriage gives no exemption, reply restates it"
+],
 "RSET|ae8401af": [
 "ok",
 ""
@@ -4511,6 +4694,10 @@
 "RSET|b06a5aaf": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|b08f8071": [
+"ok",
+"asks if renting a licence to a foreigner is punished as a facilitator; shown fact says so, reply is it"
 ],
 "RSET|b122137f": [
 "ok",
@@ -4572,6 +4759,10 @@
 "ok",
 ""
 ],
+"RSET|b5a11fff": [
+"ok",
+"asks if 200m a year means registering; shown fact says 200m in 12 months, reply states it"
+],
 "RSET|b5ac1cc1": [
 "ok",
 ""
@@ -4583,6 +4774,10 @@
 "RSET|b5cc3a75": [
 "ok",
 ""
+],
+"RSET|b61cb54f": [
+"ok",
+"asks days to apply for a TIN when starting a business; shown fact says 15 days, reply is it verbatim"
 ],
 "RSET|b797a300": [
 "ok",
@@ -4620,6 +4815,10 @@
 "ok",
 ""
 ],
+"RSET|bacf7199": [
+"fixed",
+"asks if both-unfair dismissal is 12 to 20 months; reply confirms that band first"
+],
 "RSET|bc3542dc": [
 "ok",
 ""
@@ -4639,6 +4838,10 @@
 "RSET|c030aa5f": [
 "ok",
 ""
+],
+"RSET|c0f4fc4b": [
+"fixed",
+"asks compensation when both reason and procedure were unfair; reply now leads with the 12 to 20 band from the shown fact"
 ],
 "RSET|c1104e25": [
 "ok",
@@ -4675,6 +4878,10 @@
 "RSET|c56566aa": [
 "ok",
 ""
+],
+"RSET|c5a11603": [
+"fixed",
+"asks severance after dismissal for misconduct; old reply had no subject, now says Hapana with the shown exceptions"
 ],
 "RSET|c5e4223f": [
 "ok",
@@ -4888,6 +5095,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|e7c29ed5": [
+"ok",
+"asks if severance is paid after four years; shown fact gives 7 days per full year with the listed exceptions, reply keeps them"
+],
 "RSET|e890a8f9": [
 "ok",
 ""
@@ -4907,6 +5118,10 @@
 "RSET|e947eb17": [
 "ok",
 "asks who may waive interest and penalty; shown fact says the Commissioner General, reply is it verbatim"
+],
+"RSET|e984a19c": [
+"ok",
+"asks how much of a 45m car counts for depreciation; shown fact says cost above 30m is not recognised, reply is it verbatim"
 ],
 "RSET|e9948f46": [
 "ok",
