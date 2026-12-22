@@ -47,8 +47,65 @@ def sample(train_rows, base_ids, n=FS.N):
     return {"seed": FS.seed_of(sha), "new_ids_sha256": sha, "n_new": len(new), "picks": FS.draw(new, sha, n)}
 
 
+def _norm_q(q):
+    return " ".join(q.lower().split())
+
+
+def excluded_history(repo=REPO):
+    """Founder 2026-12-22: every id (and every question text, since ids move between builds) shown in ANY earlier random-30 file of this round, read from git history plus the working-tree file. -> (ids, question texts, commits)"""
+    import subprocess
+
+    def git(*a):
+        return subprocess.run(["git", "-C", repo] + list(a), capture_output=True, encoding="utf-8").stdout
+    ids, qs, commits = set(), set(), []
+    for c in [x for x in git("log", "--format=%H", "--", "docs/w6_new_rows_random30.json").split() if x]:
+        try:
+            j = json.loads(git("show", "%s:docs/w6_new_rows_random30.json" % c))
+            tr = {r["id"]: r for r in (json.loads(l) for l in git("show", "%s:datasets/qwen17_v20/train.jsonl" % c).splitlines() if l.strip())}
+        except Exception:
+            continue
+        commits.append(c[:7])
+        for i in j["ids"]:
+            ids.add(i)
+            if i in tr:
+                qs.add(_norm_q(tr[i]["question"]))
+    if os.path.exists(JSON_PATH):
+        j = json.load(io.open(JSON_PATH, encoding="utf-8"))
+        tr = {r["id"]: r for r in _read(TRAIN)}
+        for i in j["ids"]:
+            ids.add(i)
+            if i in tr:
+                qs.add(_norm_q(tr[i]["question"]))
+        commits.append("working-tree")
+    return ids, qs, commits
+
+
+def draw_fresh():
+    """`draw-fresh`: a random-30 of NEW train rows that EXCLUDES every id / question already shown in an earlier random-30 file of this round; seeded from the audit dataset sha256 (train+valid bytes)."""
+    import audit_dataset as AD
+    AD.OUTDIR = os.path.join(REPO, "datasets", "qwen17_v20")
+    sha = AD.dataset_sha256()
+    base_ids = {r["id"] for p in BASE if os.path.exists(p) for r in _read(p)}
+    train = _read(TRAIN)
+    new = new_rows(train, base_ids)
+    ex_ids, ex_qs, commits = excluded_history()
+    pool = [r for r in new if r["id"] not in ex_ids and _norm_q(r["question"]) not in ex_qs]
+    picks = FS.draw(pool, sha, FS.N)
+    by_id = {r["id"]: r for r in train}
+    json.dump({"seed": FS.seed_of(sha), "dataset_sha256": sha, "n_new": len(new), "pool_after_exclusion": len(pool), "excluded_ids": len(ex_ids), "excluded_new_rows_by_id_or_question": len(new) - len(pool),
+               "excluded_question_texts": len(ex_qs), "excluded_from_files_of_commits": commits, "ids": [i for i, _f in picks], "families": dict(picks),
+               "rule": "FRESH random-30: NEW rows of datasets/qwen17_v20/train.jsonl (id not in datasets/qwen17_v19 train or valid) minus every id and question text shown in an earlier random-30 file of this round; seed = first 8 hex of the audit dataset sha256; strata = rule families"},
+              io.open(JSON_PATH, "w", encoding="utf-8", newline=chr(10)), ensure_ascii=False, indent=1)
+    md = FS.render_md(by_id, picks, sha, FS.seed_of(sha)).replace("# Founder sample: 30 rows drawn after the final rebuild", "# Founder review: 30 FRESH NEW W6 rows (random, seeded, earlier-read rows excluded)")
+    io.open(MD_PATH, "w", encoding="utf-8", newline=chr(10)).write(md)
+    print("FRESH random-30: NEW rows %d, excluded %d (by id or question), pool %d; seed %d (audit sha256 %s); wrote %s and %s" % (len(new), len(new) - len(pool), len(pool), FS.seed_of(sha), sha, JSON_PATH, MD_PATH))
+    return 0
+
+
 def main(argv):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if argv[:1] == ["draw-fresh"]:
+        return draw_fresh()
     if argv[:1] != ["draw"]:
         print(__doc__)
         return 2

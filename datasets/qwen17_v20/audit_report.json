@@ -1,5 +1,5 @@
 {
- "rows": 10038,
+ "rows": 10012,
  "checks": {
   "A1_answer_numbers_in_facts": {
    "failures": 0,
@@ -113,31 +113,31 @@
  "failures": 0,
  "capture_dates": [
   {
-   "id": "q20_00903",
+   "id": "q20_00878",
    "answer": "Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuorodheshwa (sharti la asilimia 25 la hisa kwa umma ni la tangu 1 "
   },
   {
-   "id": "q20_01017",
+   "id": "q20_00990",
    "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
   },
   {
-   "id": "q20_01071",
+   "id": "q20_01044",
    "answer": "Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuorodheshwa (sharti la asilimia 25 la hisa kwa umma ni la tangu 1 "
   },
   {
-   "id": "q20_01264",
+   "id": "q20_01239",
    "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
   },
   {
-   "id": "q20_01298",
+   "id": "q20_01273",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
-   "id": "q20_01492",
+   "id": "q20_01466",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
-   "id": "q20_01544",
+   "id": "q20_01518",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
@@ -343,13 +343,13 @@
  ],
  "dataset_checks": {
   "H14_abstain_ceiling": {
-   "answer_rows": 2418,
-   "abstain_rows": 469,
+   "answer_rows": 2392,
+   "abstain_rows": 464,
    "share": 0.194,
    "ceiling": 0.2,
    "ok": true
   }
  },
- "dataset_sha256": "1bc0280197f09202b86d3a90e2ee3a6f5a9ad44614d7fa60630251d44647aef2",
+ "dataset_sha256": "461dd927f06c79efb0251ae279998d55acb63460aaf1a3cdf7f060cc59d41d0c",
  "capture_date_rows": 57
 }

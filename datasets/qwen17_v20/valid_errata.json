@@ -1,0 +1,13 @@
+{
+ "what": "valid-set errata: rows of datasets/qwen17_v20/valid.jsonl found defective by a reviewer. valid.jsonl is the v19/v20 yardstick and is NOT edited; these are reported separately for BOTH models in the stage-2 report (never counted as training-row rejects).",
+ "items": [
+  {
+   "id": "q17_16272",
+   "reject_reason": "says \"Sina taarifa\" about the previous order, but the shown fact states it (\"Revokes and replaces the Minimum Wage Order 2022\"); that part should have been answered from the fact.",
+   "found_in": "R50 sample of 60a7e54, verdict #8 (founder-relayed from the advisor's read)",
+   "date": "2026-12-22",
+   "action": "not edited: valid is the v19/v20 yardstick",
+   "recorded_as": "valid-errata item, not a training-row reject"
+  }
+ ]
+}

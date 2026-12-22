@@ -1,0 +1,159 @@
+{
+ "dataset_sha256": "1bc0280197f09202b86d3a90e2ee3a6f5a9ad44614d7fa60630251d44647aef2",
+ "seed": 465577985,
+ "n": 30,
+ "picks": [
+  {
+   "id": "q18_12006",
+   "family": "AB",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_11020",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_04885",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_06100",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_10183",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_02824",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_01256",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_02981",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_11471",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_08174",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_05337",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_11124",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_01359",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_04981",
+   "family": "CV",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_12099",
+   "family": "CV",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_02896",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_08930",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_06114",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_00886",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_00896",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_15840",
+   "family": "H",
+   "verdict": "reject: the question asks about a delay of six days; the shown fact's operative clause \"kwa kila mwezi au sehemu ya mwezi\" is cut to \"kwa kila mwezi\", which drops what answers it; keep the clause verbatim."
+  },
+  {
+   "id": "q17_12226",
+   "family": "RT",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_12826",
+   "family": "SC",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_01679",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_00721",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_00078",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_14155",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_12257",
+   "family": "TN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_09107",
+   "family": "U",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_12347",
+   "family": "U",
+   "verdict": "approve"
+  }
+ ],
+ "recorded_by": "founder-relayed verdicts from the advisor's read, recorded at the founder's instruction (2026-12-22); the assistant made none",
+ "recorded_date": "2026-12-22"
+}

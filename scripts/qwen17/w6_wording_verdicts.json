@@ -1983,6 +1983,7 @@
 "fixed_by_question": {
 "0188dc46": "Hapana. Gharama za matumizi binafsi au ya familia hazikatwi, wala gharama za mtaji, yaani gharama inayokupa manufaa yanayodumu zaidi ya miezi 12. Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo la kuzalisha mapato ya biashara hiyo tu.",
 "152194c0": "Hapana, VAT ya burudani haidaiwi. VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake haidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo; VAT ya burudani haidaiwi.",
+"3bf5fdfd": "Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi. Inahesabiwa kila mwezi au sehemu ya mwezi wa kuchelewa (Sheria ya NSSF).",
 "5fe4e3fd": "Ndiyo, unawasilisha ritani iliyorekebishwa. Unawasilisha ritani ya kodi mtandaoni kupitia Taxpayer Portal ya TRA, au ana kwa ana kwenye ofisi ya TRA ambako umesajiliwa. Ukikosea ritani, unawasilisha ritani iliyorekebishwa kwa njia hiyo hiyo.",
 "70007e4d": "Ndiyo. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT). Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa.",
 "72d4d2ae": "Kusajili kampuni BRELA mtandaoni: tembelea brela.go.tz au bos.brela.go.tz; ingia kwenye akaunti yako au tengeneza akaunti; chagua huduma mtandao, kisha kampuni, aina ya huduma na aina ya kampuni; jaza taarifa za kampuni; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.",
@@ -1991,18 +1992,24 @@
 "97f4a108": "Kusajili alama ya biashara au huduma BRELA mtandaoni: tembelea brela.go.tz; ingia kwenye akaunti yako ya BRELA au tengeneza akaunti; chagua huduma mtandao, kisha alama ya biashara/huduma na aina ya huduma; jaza taarifa za alama; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.",
 "995c1170": "Kusajili jina la biashara BRELA mtandaoni: tembelea brela.go.tz au bos.brela.go.tz; ingia kwenye akaunti yako au tengeneza akaunti; chagua huduma mtandao, kisha jina la biashara, aina ya huduma na aina ya jina la biashara; jaza taarifa za biashara; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.",
 "b69abcee": "Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1/580 mara idadi ya michango mara wastani wa mapato ya mwaka ya miaka mitatu ya juu kati ya miaka 10 ya mwisho. Mkupuo wa awali ni pensheni hiyo mara 12.5 mara asilimia 33, na pensheni ya kila mwezi ni pensheni hiyo mara asilimia 67 ikigawanywa kwa 12.",
+"d2cdd123": "Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi. Inahesabiwa kila mwezi au sehemu ya mwezi wa kuchelewa (Sheria ya NSSF).",
 "e37cd139": "Ndiyo, jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi cha kupotosha umma. Kipimo cha kisheria ni cha ubora: jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi kwamba linaweza kupotosha umma, au halifai vinginevyo, kwa uamuzi wa Msajili (Kanuni za Makampuni 2006; Sheria ya Makampuni; Sheria ya Majina ya Biashara (Usajili)).",
 "e588674c": "Mgogoro unapelekwa CMA kwa fomu iliyowekwa, na anayepeleka anapaswa kuonyesha kwamba nakala ya ombi imetumwa kwa upande mwingine. CMA inapopokea, huteua msuluhishi, na kupanga tarehe, saa na mahali pa kikao cha usuluhishi, kisha kuwajulisha pande zote.",
 "ece900a2": "Ndiyo, kustaafu mapema kunawezekana kuanzia miaka 55 ukiwa umechangia angalau miezi 180. Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa aliyebakiza miaka 5 kufikia umri huo na aliyechangia angalau miezi 180.",
 "f3763b15": "Kusajili alama ya biashara au huduma BRELA mtandaoni: tembelea brela.go.tz; ingia kwenye akaunti yako ya BRELA au tengeneza akaunti; chagua huduma mtandao, kisha alama ya biashara/huduma na aina ya huduma; jaza taarifa za alama; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa."
 },
 "note": "",
+"part_month_sweep_note": "every reply whose shown fact holds an 'au sehemu ya ...' clause that the reply cut was searched in train, withheld and valid: 2 replay rows (q17_15840, q17_15823) and the 2 new NSSF wordings (6 rows); no other row, no valid row",
 "reinstate_situations": {
 "h11:wcf_osha:64": "asks what form WCR-1 is for; the declared fact says new employers register with WCF on WCR-1, the old reply led with the deadline and never said what the form is (reply-only defect), reinstated with a reply from the shown fact",
 "h11:wcf_osha:80": "asks if the employer may deduct WCF from the worker; the declared fact says the employer pays and does not deduct, the old reply was the rate sentence with no yes/no lead (reply-only defect), reinstated with a Hapana lead the shown fact gives",
 "rs:employment_terms:80": "asks the paid days after the wife's death; the declared fact states 4 paid days for the death of a spouse, the old reply gave the paternity 3/7 days instead (reply-only defect), reinstated with a reply from the shown fact"
 },
 "replay_fixes": {
+"q17_02894": "Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi (Sheria ya NSSF).",
+"q17_02895": "Ukichelewa kulipa michango ya NSSF, adhabu ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi (Sheria ya NSSF).",
+"q17_15823": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi. Linganisha tarehe yako na tarehe hiyo ya mwisho.",
+"q17_15840": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi. Linganisha tarehe yako na tarehe hiyo ya mwisho.",
 "q17_16133": "Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi. Tovuti sahihi ni nssf.go.tz (si nssf.or.tz).",
 "q19_02568": "Kusajili kampuni BRELA mtandaoni: tembelea brela.go.tz au bos.brela.go.tz; ingia kwenye akaunti yako au tengeneza akaunti; chagua huduma mtandao, kisha kampuni, aina ya huduma na aina ya kampuni; jaza taarifa za kampuni; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.",
 "q19_02690": "Kusajili jina la biashara BRELA mtandaoni: tembelea brela.go.tz au bos.brela.go.tz; ingia kwenye akaunti yako au tengeneza akaunti; chagua huduma mtandao, kisha jina la biashara, aina ya huduma na aina ya jina la biashara; jaza taarifa za biashara; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.",
@@ -2107,6 +2114,22 @@
 "q17_15718": [
 "ok",
 "SINA sweep read: same as q17_15717"
+],
+"q17_02894": [
+"fixed",
+"PART-MONTH sweep (every row whose reply states the NSSF late penalty per month): the reply said 'asilimia 5 kwa mwezi' and cut the shown clause 'kwa kila mwezi au sehemu ya mwezi'; the shown fact sentence is now kept verbatim"
+],
+"q17_02895": [
+"fixed",
+"PART-MONTH sweep (every row whose reply states the NSSF late penalty per month): the reply said 'asilimia 5 kwa mwezi' and cut the shown clause 'kwa kila mwezi au sehemu ya mwezi'; the shown fact sentence is now kept verbatim"
+],
+"q17_15823": [
+"fixed",
+"advisor reject (R50 #21) / PART-MONTH sweep: the reply cut the shown clause 'kwa kila mwezi au sehemu ya mwezi' to 'kwa kila mwezi'; the shown fact sentence is now kept verbatim, with the pinned 'Linganisha' line after it"
+],
+"q17_15840": [
+"fixed",
+"advisor reject (R50 #21) / PART-MONTH sweep: the reply cut the shown clause 'kwa kila mwezi au sehemu ya mwezi' to 'kwa kila mwezi'; the shown fact sentence is now kept verbatim, with the pinned 'Linganisha' line after it"
 ],
 "q17_15999": [
 "ok",
@@ -3142,6 +3165,10 @@
 "ok",
 "asks SDL percent; shown fact says 3.5% of gross wages with allowances, reply is it verbatim"
 ],
+"H11|3bf5fdfd": [
+"fixed",
+"PART-MONTH sweep: the shown fact says the penalty is counted every month OR PART OF A MONTH and the reply cut it to 'kwa kila mwezi'; the shown sentence that states the clause is now kept verbatim after the rate sentence"
+],
 "H11|3f3b5043": [
 "ok",
 "LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
@@ -3691,8 +3718,8 @@
 "reply rewritten from the shown text (4 leg(s))"
 ],
 "H11|d2cdd123": [
-"ok",
-"asks the monthly NSSF late penalty on 2m; shown fact says 5% of the unpaid amount a month, reply states it"
+"fixed",
+"PART-MONTH sweep: the shown fact says the penalty is counted every month OR PART OF A MONTH and the reply cut it to 'kwa kila mwezi'; the shown sentence that states the clause is now kept verbatim after the rate sentence"
 ],
 "H11|d3114864": [
 "ok",
