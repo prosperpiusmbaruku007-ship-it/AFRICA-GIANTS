@@ -1,0 +1,159 @@
+{
+ "dataset_sha256": "d8acc6b918f85202a88ae51ca8b525d0d660427b4afe5b833415e599ad777ad7",
+ "seed": 3635201721,
+ "n": 30,
+ "picks": [
+  {
+   "id": "q17_13175",
+   "family": "AB",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_01480",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_11178",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_10890",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_03533",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_01606",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_11198",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_03550",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_01001",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_01394",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_01257",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_11018",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_03528",
+   "family": "AN",
+   "verdict": "reject: \"kwa kila mzunguko wa likizo\" does not say what the cycle is; the reply is circular; fix from the served text or mark the cycle unknown."
+  },
+  {
+   "id": "q18_12089",
+   "family": "CV",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_10398",
+   "family": "CV",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_02368",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_02119",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_00509",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_00030",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_07848",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_01043",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_01665",
+   "family": "RT",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_12778",
+   "family": "SC",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_01929",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_01934",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_05161",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_14581",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_01557",
+   "family": "TN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_09057",
+   "family": "U",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_00873",
+   "family": "U",
+   "verdict": "approve"
+  }
+ ],
+ "recorded_by": "founder",
+ "recorded_date": "2026-12-22"
+}
