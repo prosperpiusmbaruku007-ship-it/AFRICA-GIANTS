@@ -15,13 +15,19 @@
 "h11:vat:93": "the handed 'non-answering' fact (reduce the amount withheld on the return only with a valid certificate) also answers how the certificate is used on the return; the key is not unique",
 "h11:wcf_osha:71": "vague fragment 'taarifa ya ajali kazini': the handed 'non-answering' fact (how to report: Form WCN-1, oral/written) answers it as much as the declared deadline fact; key not unique",
 "h12:vat:84": "asks the threshold BEFORE it was raised; the declared fact states only the current threshold (since 1 July 2023), so the asked past value is not in the shown text",
-"h12:wcf_osha:76": "asks whether WCF and SDL are collected by one institution; the declared fact says only that WCF is paid to the WCF fund and never says who collects SDL: adjacent question"
+"h12:wcf_osha:76": "asks whether WCF and SDL are collected by one institution; the declared fact says only that WCF is paid to the WCF fund and never says who collects SDL: adjacent question",
+"rs:vat:78": "asks the TZS value of ONE currency point; the declared fact gives only ranges (alama 50 hadi 100 = TZS 1,000,000 hadi 2,000,000), the per-point value is in another fact and would need arithmetic"
 },
 "fixed_answers": {
 "02ef8698|a38ec05073|1": {
 "answer": "Ndiyo: ritani za SDL, PAYE na kodi ya zuio zinawasilishwa ifikapo tarehe 7 ya mwezi unaofuata, na ritani ya VAT ifikapo tarehe 20 ya mwezi unaofuata.",
 "old": "Ritani za SDL, PAYE na kodi ya zuio zinawasilishwa ifikapo tarehe 7 ya mwezi una",
 "rule": "H12"
+},
+"087e32b3|20ea594a06|1": {
+"answer": "Kwa kampuni, adhabu ya kila mwezi ni shilingi 300,000 au asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa uliyokwisha kulipa, kutegemea kiasi kikubwa zaidi; kwa mtu binafsi ni shilingi 100,000. Pia unatozwa riba kwa kiwango cha kisheria. Sheria ya VAT yenyewe haiweki kiwango cha adhabu: inatumia Sheria ya Usimamizi wa Kodi.",
+"old": "Ukichelewa kuwasilisha ritani ya VAT au kulipa VAT, unatozwa riba kwa kiwango ch",
+"rule": "RSET"
 },
 "092d1e44|dfb8b42a50|1": {
 "answer": "Gharama ya kuanzia ya kusajili kampuni ni TZS 95,000 (mtaji wa hisa hadi TZS 1,000,000). Kwa mtaji wa hisa: hadi TZS 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000; bila mtaji wa hisa: 500,000.",
@@ -37,6 +43,11 @@
 "answer": "Kwa kodi ya mapato, rekodi zihifadhiwe miaka 5 tangu mwisho wa mwaka wa mapato (kwa VAT: tangu mwisho wa kipindi cha kodi), ndani ya Tanzania.",
 "old": "Rekodi za biashara zihifadhiwe kwa miaka 5 tangu tarehe husika, ndani ya Tanzani",
 "rule": "H12"
+},
+"152194c0|b64ab63f21|1": {
+"answer": "Hapana: VAT ya burudani haidaiwi. VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake pia haidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo.",
+"old": "VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake haidaiwi, isipokuw",
+"rule": "RSET"
 },
 "15a29235|19cca7c2d3|1": {
 "answer": "Hapana: upangishaji wa nyumba ya kuishi umesamehewa VAT; vilevile uuzaji wa ardhi wazi, uuzaji wa nyumba ya kuishi isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili, na nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali.",
@@ -57,6 +68,11 @@
 "answer": "Hapana: upangishaji wa nyumba ya kuishi umesamehewa VAT; vilevile uuzaji wa ardhi wazi, uuzaji wa nyumba ya kuishi isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili, na nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali.",
 "old": "Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesameh",
 "rule": "H11"
+},
+"225e8c49|285afd3a5b|1": {
+"answer": "Kwa kampuni, adhabu ya kuchelewa kuwasilisha ritani ni shilingi 300,000 kwa kila mwezi au sehemu ya mwezi ambao kosa linaendelea, au asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa kodi uliyokwisha kulipa, kutegemea kiasi kikubwa zaidi; kwa mtu binafsi ni shilingi 100,000.",
+"old": "Ukichelewa kuwasilisha ritani au kulipa kodi, unatozwa adhabu kila mwezi au sehe",
+"rule": "RSET"
 },
 "23ed645f|0c18d1189e|1": {
 "answer": "Hapana: korosho (visivyosindikwa) zimesamehewa VAT, pamoja na mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
@@ -97,6 +113,11 @@
 "answer": "Dai lipelekwe ndani ya siku 84 tangu kujifungua. Fao la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za wastani wa mapato ya siku) kabla ya kujifungua, na ya pili (siku 56) baada ya kujifungua. Sina taarifa kuhusu fomu au njia ya kuwasilisha dai.",
 "old": "Fao la uzazi la NSSF la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za was",
 "rule": "H11"
+},
+"30e720e9|254eb5f4af|1": {
+"answer": "Halina tarehe ya kikomo: ahirisho hili la VAT kwa bidhaa za mtaji zilizotengenezwa nchini halina tarehe ya kikomo; mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT, kwa fomu na njia iliyoagizwa (Sheria ya VAT).",
+"old": "Ndiyo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha mali",
+"rule": "RSET"
 },
 "32c91871|3e40975650|1": {
 "answer": "Kusajili kampuni BRELA, kila mwanahisa anahitaji namba yake ya NIDA, na kila mkurugenzi anahitaji NIDA (au pasi ya kusafiria kwa raia wa kigeni) pamoja na namba ya mlipakodi (TIN).",
@@ -148,6 +169,11 @@
 "old": "Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input ",
 "rule": "H12"
 },
+"44bc3559|180dbe78c7|1": {
+"answer": "Kwa mfululizo wa alama za biashara: ya kwanza TZS 60,000, zinazofuata TZS 30,000. Kuhuisha mfululizo: ya kwanza TZS 30,000, zinazofuata TZS 10,000.",
+"old": "Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhu",
+"rule": "RSET"
+},
 "464e4107|067eaa6933|1": {
 "answer": "Ndiyo, NSSF hulipa fao la afya. Mafao yake ni: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya warithi, msaada wa mazishi, fao la uzazi, fao la kukosa ajira na fao la afya.",
 "old": "NSSF hulipa mafao haya: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya war",
@@ -193,6 +219,11 @@
 "old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
 "rule": "H11"
 },
+"533df275|cdc68b8e16|1": {
+"answer": "Cheti cha VAT ya zuio kina TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango cha zuio na kiasi kilichozuiwa. Kinatolewa kabla ya, au siku ambayo, VAT inakuwa inalipwa; kiasi kilichozuiwa kinalipwa TRA ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi, tangu 1 Julai 2026.",
+"old": "Cheti cha VAT ya zuio kinatolewa kabla ya, au siku ambayo, VAT inakuwa inalipwa;",
+"rule": "RSET"
+},
 "566c9b94|1180359908|1": {
 "answer": "Vifaa tiba vilivyoidhinishwa na Waziri vimesamehewa VAT, pamoja na dawa muhimu za binadamu na mifugo na vifungashio; kwa hiyo hazitozwi VAT.",
 "old": "Dawa muhimu za binadamu na mifugo, vifaa tiba na vifungashio vilivyoidhinishwa n",
@@ -233,6 +264,11 @@
 "old": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa misha",
 "rule": "H11"
 },
+"5d6193ce|a0b2aa370a|1": {
+"answer": "AMT ilipanda hadi asilimia 1 ya mauzo ya mwaka wa tatu tangu Julai 2025 (awali ilikuwa asilimia 0.5); inalipwa na kampuni yenye hasara kwa miaka mitatu mfululizo. Haitumiki kwa kampuni za kilimo, afya na elimu, wala kampuni za usindikaji chai hadi Juni 2027.",
+"old": "Kampuni yenye hasara kwa miaka mitatu mfululizo hulipa AMT ya asilimia 1 ya mauz",
+"rule": "RSET"
+},
 "5deb4157|6754b85da7|1": {
 "answer": "Hapana: nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
@@ -253,6 +289,11 @@
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
 },
+"61519d6d|dfb8b42a50|1": {
+"answer": "Ada ya kusajili kampuni inategemea mtaji wa hisa (share capital): hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000. Kampuni isiyo na mtaji wa hisa ni 500,000.",
+"old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
+"rule": "RSET"
+},
 "616b5226|493db26dd5|1": {
 "answer": "Anwani ya Taxpayer Portal ya TRA ni taxpayerportal.tra.go.tz: unaingia kwa TIN yako, unatengeneza control number (namba ya malipo) ya deni husika, kisha unalipa kwa mobile money, benki, kadi au kituo cha malipo kilichoidhinishwa.",
 "old": "Unalipa kodi za TRA (PAYE, SDL, VAT, kodi ya zuio, kodi ya mapato) kupitia Taxpa",
@@ -272,6 +313,21 @@
 "answer": "Anwani ya Taxpayer Portal ya TRA ni taxpayerportal.tra.go.tz: unaingia kwa TIN yako, unatengeneza control number (namba ya malipo) ya deni husika, kisha unalipa kwa mobile money, benki, kadi au kituo cha malipo kilichoidhinishwa.",
 "old": "Unalipa kodi za TRA (PAYE, SDL, VAT, kodi ya zuio, kodi ya mapato) kupitia Taxpa",
 "rule": "H11"
+},
+"697c980c|f0b2e9390b|1": {
+"answer": "BRELA haitumii asilimia ya kufanana kama sheria ya kukataa jina. Kipimo cha kisheria ni cha ubora: jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi kwamba linaweza kupotosha umma, au halifai vinginevyo, kwa uamuzi wa Msajili. Asilimia 50 inayotajwa mara nyingi ni kiashiria cha kufanana kwenye mfumo wa usajili mtandaoni wa BOS (zamani ORS), si kiwango cha kisheria.",
+"old": "BRELA haitumii asilimia ya kufanana kama sheria ya kukataa jina.",
+"rule": "RSET"
+},
+"6a8c6eed|18059acc7d|1": {
+"answer": "Bidhaa zinazouzwa kwa mtalii au mgeni na muuzaji wa duty-free mwenye leseni, akiwa na ushahidi wa nyaraka kwamba zitaondolewa nchini, zinatozwa VAT ya asilimia 0 (zero-rated); vivyo hivyo bidhaa zinazoondolewa Tanzania Bara kwenda mahali nje ya Jamhuri ya Muungano (Sheria ya VAT).",
+"old": "Mauzo ya nje yana VAT ya asilimia 0 (zero-rated): bidhaa zinazoondolewa Tanzania",
+"rule": "RSET"
+},
+"6ad96b58|d8ec8e719f|1": {
+"answer": "Hapana: mwajiri hawezi kumlazimisha wala kumruhusu mfanyakazi afanye kazi zaidi ya saa 12 kwa siku kwa hali yoyote. Saa za kazi kisheria ni siku 6 kwa wiki, saa 45 kwa wiki na saa 9 kwa siku.",
+"old": "Saa za kazi kisheria ni siku 6 kwa wiki, saa 45 kwa wiki na saa 9 kwa siku; mwaj",
+"rule": "RSET"
 },
 "6c495bb5|22d714484d|1": {
 "answer": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
@@ -638,6 +694,11 @@
 "old": "Umri wa kustaafu wa NSSF ni miaka 60.",
 "rule": "H11"
 },
+"b02971a2|18ab6576c7|1": {
+"answer": "Ada ya ukaguzi wa umeme OSHA kwa vituo vya mafuta vijijini (majaribio manne: Polarity, Continuity, Earth Resistance, Insulation Test) sasa ni TZS 150,000; ilipunguzwa mwaka 2025 kutoka TZS 650,000 ili kuhamasisha uwekezaji vijijini.",
+"old": "Ada ya ukaguzi wa umeme OSHA kwa VITUO VYA MAFUTA VIJIJINI (majaribio manne: Pol",
+"rule": "RSET"
+},
 "b0d8cd99|1031a88a5c|1": {
 "answer": "Kwa huduma za kitaalamu zinazohusisha ujenzi (mfano usanifu, uhandisi, usimamizi), kiwango cha zuio kwa mkazi ni 5%; Sheria ya Kodi ya Mapato pia inasema kiasi kinachokatwa kinahesabiwa kwa uwiano wa 3:2 kati ya vifaa na huduma.",
 "old": "Kodi ya zuio kwa kazi za ujenzi: kwa huduma za kitaalamu zinazohusisha ujenzi (m",
@@ -657,6 +718,11 @@
 "answer": "Kwa huduma za kitaalamu zinazohusisha ujenzi (mfano usanifu, uhandisi, usimamizi), kiwango cha zuio kwa mkazi ni 5%; Sheria ya Kodi ya Mapato pia inasema kiasi kinachokatwa kinahesabiwa kwa uwiano wa 3:2 kati ya vifaa na huduma.",
 "old": "Kodi ya zuio kwa kazi za ujenzi: kwa huduma za kitaalamu zinazohusisha ujenzi (m",
 "rule": "H11"
+},
+"b14e3578|93fbe9cc22|1": {
+"answer": "Kwa ankara ya TZS 5,000,000 ya bidhaa, VAT ya zuio ni TZS 150,000. VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12).",
+"old": "VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ",
+"rule": "RSET"
 },
 "b964d11a|6754b85da7|1": {
 "answer": "Hapana: mifugo hai imesamehewa VAT, pamoja na nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
@@ -808,6 +874,11 @@
 "old": "Asiyesajiliwa VAT anatakiwa kutumia mashine ya EFD mauzo yake ya mwaka yakiwa TZ",
 "rule": "H11"
 },
+"d5ce1c68|7175269131|1": {
+"answer": "Bima ya fidia ya wafanyakazi imesamehewa VAT, pamoja na bima ya maisha na ya afya, bima ya mazao na ya mifugo, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
+"old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
+"rule": "RSET"
+},
 "d93c7df8|06aaedd33e|1": {
 "answer": "Ndiyo: mtu aliyesajiliwa ambaye Kamishna Mkuu amemteua kwa tangazo ni wakala wa kuzuia VAT (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025); wengine ni Wizara inayohusika na fedha na taasisi ya Serikali inayobaki na sehemu au mapato yake yote iliyokusanya.",
 "old": "Ni Wizara inayohusika na fedha; taasisi ya Serikali inayobaki na sehemu au mapat",
@@ -873,6 +944,11 @@
 "old": "Viwango vya PAYE vya kila mwezi kwa mkazi ni vilevile Tanzania Bara na Zanzibar:",
 "rule": "SC07"
 },
+"eacaf5e7|e0032aba99|1": {
+"answer": "Kwa mtu binafsi, adhabu ya kuchelewa kulipa PAYE ni TZS 100,000 (currency points 5) au asilimia 2.5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi, kinachozidi; kwa kampuni ni TZS 300,000 (currency points 15).",
+"old": "Ukichelewa kulipa PAYE, adhabu ni asilimia 2.5 ya kiasi ambacho hakijalipwa kwa ",
+"rule": "RSET"
+},
 "eb27b951|0136285e2f|1": {
 "answer": "Hapana: OSHA haitoi fidia ya ajali. OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.",
 "old": "OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ",
@@ -892,6 +968,11 @@
 "answer": "Hapana: OSHA haitoi fidia ya ajali. OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.",
 "old": "OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ",
 "rule": "H11"
+},
+"eb2cd582|b4fb5a09fe|1": {
+"answer": "Kwa kampuni, adhabu ya kuchelewa kulipa PAYE ni TZS 300,000 (currency points 15) au asilimia 2.5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi, kinachozidi; kwa mtu binafsi ni TZS 100,000 (currency points 5).",
+"old": "Ukichelewa kulipa PAYE, adhabu ni asilimia 2.5 ya kiasi ambacho hakijalipwa kwa ",
+"rule": "RSET"
 },
 "ec8d687c|6d6a745f1d|1": {
 "answer": "Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi. Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000; tawi la kampuni hulipa kwa halmashauri ambako tawi lipo.",
@@ -2978,6 +3059,250 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|01bba97a": [
+"ok",
+""
+],
+"RSET|03a602c1": [
+"ok",
+""
+],
+"RSET|065f9350": [
+"ok",
+""
+],
+"RSET|087e32b3": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|109db3b9": [
+"ok",
+""
+],
+"RSET|10fa4318": [
+"ok",
+""
+],
+"RSET|12305050": [
+"ok",
+""
+],
+"RSET|152194c0": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|195cd895": [
+"ok",
+""
+],
+"RSET|19b8a955": [
+"ok",
+""
+],
+"RSET|1aebe067": [
+"ok",
+""
+],
+"RSET|211371d3": [
+"ok",
+""
+],
+"RSET|225e8c49": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|289eb367": [
+"ok",
+""
+],
+"RSET|30e720e9": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|37bed235": [
+"ok",
+""
+],
+"RSET|3ae86fd8": [
+"ok",
+""
+],
+"RSET|44bc3559": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|4e8e00f5": [
+"ok",
+""
+],
+"RSET|533df275": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|5756c38f": [
+"ok",
+""
+],
+"RSET|5d6193ce": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|61519d6d": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|667f83cd": [
+"ok",
+""
+],
+"RSET|697c980c": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|6a8c6eed": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|6acbb506": [
+"ok",
+""
+],
+"RSET|6ad96b58": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|6d41f640": [
+"ok",
+""
+],
+"RSET|781d7863": [
+"ok",
+""
+],
+"RSET|79d32624": [
+"ok",
+""
+],
+"RSET|7a07beb5": [
+"ok",
+""
+],
+"RSET|81987371": [
+"ok",
+""
+],
+"RSET|83e12c59": [
+"ok",
+""
+],
+"RSET|8cde3c1d": [
+"ok",
+""
+],
+"RSET|9248c9c7": [
+"ok",
+""
+],
+"RSET|a9be994a": [
+"ok",
+""
+],
+"RSET|ac6c50c0": [
+"ok",
+""
+],
+"RSET|b005270e": [
+"ok",
+""
+],
+"RSET|b02971a2": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|b14e3578": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|b7c6859d": [
+"ok",
+""
+],
+"RSET|ba3635cc": [
+"ok",
+""
+],
+"RSET|bd1ce05c": [
+"ok",
+""
+],
+"RSET|c2b73a18": [
+"ok",
+""
+],
+"RSET|c4fbe103": [
+"ok",
+""
+],
+"RSET|c7256f36": [
+"ok",
+""
+],
+"RSET|ca6b1126": [
+"ok",
+""
+],
+"RSET|d0e6aa3f": [
+"ok",
+""
+],
+"RSET|d5ce1c68": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|d6339060": [
+"ok",
+""
+],
+"RSET|dc84497b": [
+"ok",
+""
+],
+"RSET|e025446b": [
+"ok",
+""
+],
+"RSET|e38203df": [
+"ok",
+""
+],
+"RSET|eacaf5e7": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|eb2cd582": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|f11bd573": [
+"dropped",
+"asks the TZS value of ONE currency point; the declared fact gives only ranges (alama 50 hadi 100 = TZS 1,000,000 hadi 2,000,000), the per-point value is in another fact and would need arithmetic"
+],
+"RSET|f322f77d": [
+"ok",
+""
+],
+"RSET|f3763b15": [
+"ok",
+""
+],
+"RSET|f4a4b713": [
+"ok",
+""
+],
+"RSET|f6cb570f": [
+"ok",
+""
+],
 "SC07|0638a015": [
 "ok",
 ""
@@ -2998,7 +3323,15 @@
 "ok",
 ""
 ],
+"SC07|1360c595": [
+"ok",
+""
+],
 "SC07|20e4cdd9": [
+"ok",
+""
+],
+"SC07|26421601": [
 "ok",
 ""
 ],
@@ -3086,6 +3419,10 @@
 "ok",
 ""
 ],
+"SC07|93e05786": [
+"ok",
+""
+],
 "SC07|997b7c64": [
 "ok",
 ""
@@ -3149,6 +3486,10 @@
 "SC07|eab35245": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"SC07|ec01c7f0": [
+"ok",
+""
 ],
 "SC07|ec261a1d": [
 "ok",
