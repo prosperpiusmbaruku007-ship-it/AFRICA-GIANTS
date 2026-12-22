@@ -1,7 +1,10 @@
 {
 "drop_situations": {
+"h11:company_registration:32": "handed 'non-answering' fact says a one-member company is set up by 1 shareholder, which answers the asked wording; declared key puts the directors rule first",
+"h11:company_registration:94": "handed 'non-answering' fact says the phone must be registered in the applicant's own name, which answers the asked wording; declared key (online steps) is the adjacent question",
 "h11:minwage_efd_wht_ip:61": "asks whether the SELLER's fine is 20% of sales; the declared fact states no rate (the 20% fact handed as non-answering concerns the buyer); declared key does not answer the asked figure",
-"h11:tax_admin_income_tax:93": "the handed 'non-answering' fact states sarafu 25 = shilingi 500,000, so it answers the question; the declared key is wrong"
+"h11:tax_admin_income_tax:93": "the handed 'non-answering' fact states sarafu 25 = shilingi 500,000, so it answers the question; the declared key is wrong",
+"h11:vat:85": "asks when VAT regulation 14 was amended; the declared fact (VAT registration threshold GN 448Y) never mentions regulation 14 (founder reject on q20_00967)"
 },
 "fixed_answers": {
 "2fe0e610|00c6f43a27|1": {
@@ -134,6 +137,86 @@
 "old": "Malipo ya ulemavu wa muda hayalipwi ikiwa ulemavu unadumu siku tatu au chini. Ya",
 "rule": "H11"
 },
+"a6822b8b|0b16f4dc46|1": {
+"answer": "Ndiyo. Kamishna anaweza kumsajili VAT anayetarajia kuanza biashara (intending trader) mwenye ushahidi (Sheria ya VAT).",
+"old": "Mtaalamu anayetoa huduma za kitaalamu zenye leseni au chama cha taaluma, na taas",
+"rule": "H11"
+},
+"a6822b8b|131f5feb39|1": {
+"answer": "Ndiyo. Kamishna anaweza kumsajili VAT anayetarajia kuanza biashara (intending trader) mwenye ushahidi (Sheria ya VAT).",
+"old": "Mtaalamu anayetoa huduma za kitaalamu zenye leseni au chama cha taaluma, na taas",
+"rule": "H11"
+},
+"a6822b8b|2de0c03e47|1": {
+"answer": "Ndiyo. Kamishna anaweza kumsajili VAT anayetarajia kuanza biashara (intending trader) mwenye ushahidi (Sheria ya VAT).",
+"old": "Mtaalamu anayetoa huduma za kitaalamu zenye leseni au chama cha taaluma, na taas",
+"rule": "H11"
+},
+"a6822b8b|94c1b489b1|1": {
+"answer": "Ndiyo. Kamishna anaweza kumsajili VAT anayetarajia kuanza biashara (intending trader) mwenye ushahidi (Sheria ya VAT).",
+"old": "Mtaalamu anayetoa huduma za kitaalamu zenye leseni au chama cha taaluma, na taas",
+"rule": "H11"
+},
+"abc8afd3|6754b85da7|1": {
+"answer": "Nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta. Sina taarifa kuhusu maharage kwa jina.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"abc8afd3|a082a6659c|1": {
+"answer": "Nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta. Sina taarifa kuhusu maharage kwa jina.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"abc8afd3|b149850f16|1": {
+"answer": "Nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta. Sina taarifa kuhusu maharage kwa jina.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"abc8afd3|f44d0eb8bb|1": {
+"answer": "Nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta. Sina taarifa kuhusu maharage kwa jina.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"b9e84a68|8aaabaa66f|1": {
+"answer": "Taarifa ya ugonjwa wa kazini ina hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi, kwa hiyo muda mrefu zaidi kutoka utambuzi hadi WCF ni hadi siku 21 za kazi. Madai ya fidia yawasilishwe ndani ya miezi 12 tangu ajali au kugunduliwa ugonjwa.",
+"old": "Kifo kinachotokana na ajali au ugonjwa wa kazini kinajulishwa kwa mwajiri au kwa",
+"rule": "H11"
+},
+"b9e84a68|b657160e95|1": {
+"answer": "Taarifa ya ugonjwa wa kazini ina hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi, kwa hiyo muda mrefu zaidi kutoka utambuzi hadi WCF ni hadi siku 21 za kazi. Madai ya fidia yawasilishwe ndani ya miezi 12 tangu ajali au kugunduliwa ugonjwa.",
+"old": "Kifo kinachotokana na ajali au ugonjwa wa kazini kinajulishwa kwa mwajiri au kwa",
+"rule": "H11"
+},
+"b9e84a68|d02f492cd9|1": {
+"answer": "Taarifa ya ugonjwa wa kazini ina hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi, kwa hiyo muda mrefu zaidi kutoka utambuzi hadi WCF ni hadi siku 21 za kazi. Madai ya fidia yawasilishwe ndani ya miezi 12 tangu ajali au kugunduliwa ugonjwa.",
+"old": "Kifo kinachotokana na ajali au ugonjwa wa kazini kinajulishwa kwa mwajiri au kwa",
+"rule": "H11"
+},
+"b9e84a68|eefc31c027|1": {
+"answer": "Taarifa ya ugonjwa wa kazini ina hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi, kwa hiyo muda mrefu zaidi kutoka utambuzi hadi WCF ni hadi siku 21 za kazi. Madai ya fidia yawasilishwe ndani ya miezi 12 tangu ajali au kugunduliwa ugonjwa.",
+"old": "Kifo kinachotokana na ajali au ugonjwa wa kazini kinajulishwa kwa mwajiri au kwa",
+"rule": "H11"
+},
+"be312101|25541774ef|1": {
+"answer": "Ndiyo. Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
+"old": "Ndiyo. Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri",
+"rule": "H11"
+},
+"be312101|4b24448d0f|1": {
+"answer": "Ndiyo. Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
+"old": "Ndiyo. Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri",
+"rule": "H11"
+},
+"be312101|a90b7b65d5|1": {
+"answer": "Ndiyo. Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
+"old": "Ndiyo. Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri",
+"rule": "H11"
+},
+"be312101|b41e809c27|1": {
+"answer": "Ndiyo. Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
+"old": "Ndiyo. Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri",
+"rule": "H11"
+},
 "c2393464|01de61b67f|1": {
 "answer": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya mshahara wake wa mwezi wakati wa ajali. Kiwango cha chini ni shilingi 275,702.83 kwa mwezi na cha juu ni shilingi 8,400,000 kwa mwezi.",
 "old": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya ",
@@ -159,6 +242,26 @@
 "old": "Mgogoro unapelekwa CMA kwa fomu iliyowekwa, na anayepeleka anapaswa kuonyesha kw",
 "rule": "H10"
 },
+"cae093da|0d4b6f6773|1": {
+"answer": "Nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"cae093da|781a13c1d6|1": {
+"answer": "Nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"cae093da|b149850f16|1": {
+"answer": "Nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"cae093da|ee5a34a4d6|1": {
+"answer": "Nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
 "e145faaf|5d6125ce59|1": {
 "answer": "PAYE inakatwa kwenye mapato yote ya ajira, ikiwemo posho, si mshahara wa msingi pekee; posho inayorudisha gharama tu haihesabiwi.",
 "old": "PAYE inakatwa kwenye mapato yote ya ajira: mshahara, bonasi, kamisheni, posho za",
@@ -183,6 +286,26 @@
 "answer": "Kwa kuachishwa kazi isivyo halali kwa sababu na utaratibu wote, fidia ni mshahara wa miezi 12 hadi 20. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio wa haki; 12 hadi 18 kwa sababu isiyo ya haki; 12 hadi 24 kwa ubaguzi au unyanyasaji.",
 "old": "Fidia ni mshahara wa miezi: kuanzia 6 hadi 12 kwa utaratibu usio wa haki; 12 had",
 "rule": "H10"
+},
+"f27253be|2bc90d001e|1": {
+"answer": "Kahawa na chai (vikiwa visivyosindikwa) vimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, pamba, katani na miwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"f27253be|2f0ae06b1f|1": {
+"answer": "Kahawa na chai (vikiwa visivyosindikwa) vimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, pamba, katani na miwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"f27253be|b149850f16|1": {
+"answer": "Kahawa na chai (vikiwa visivyosindikwa) vimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, pamba, katani na miwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"f27253be|fcfe85157a|1": {
+"answer": "Kahawa na chai (vikiwa visivyosindikwa) vimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, pamba, katani na miwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
 },
 "f7e19a09|2b76bae01e|1": {
 "answer": "Hapana: BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia hakimiliki na haki jirani.",
@@ -816,6 +939,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"H11|00d3ec1f": [
+"ok",
+""
+],
 "H11|078159c5": [
 "ok",
 ""
@@ -831,6 +958,18 @@
 "H11|145fd0d3": [
 "dropped",
 "asks whether the SELLER's fine is 20% of sales; the declared fact states no rate (the 20% fact handed as non-answering concerns the buyer); declared key does not answer the asked figure"
+],
+"H11|18834303": [
+"ok",
+""
+],
+"H11|202a0f41": [
+"ok",
+""
+],
+"H11|23ed645f": [
+"ok",
+""
 ],
 "H11|251a1211": [
 "ok",
@@ -848,11 +987,27 @@
 "ok",
 ""
 ],
+"H11|2b37801e": [
+"ok",
+""
+],
 "H11|2fe0e610": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
+"H11|2ff1660f": [
+"ok",
+""
+],
 "H11|3066ba45": [
+"ok",
+""
+],
+"H11|3198ae85": [
+"ok",
+""
+],
+"H11|34f34878": [
 "ok",
 ""
 ],
@@ -860,7 +1015,19 @@
 "ok",
 ""
 ],
+"H11|37b11a19": [
+"ok",
+""
+],
 "H11|39b3c462": [
+"ok",
+""
+],
+"H11|3f3b5043": [
+"ok",
+""
+],
+"H11|40338487": [
 "ok",
 ""
 ],
@@ -872,11 +1039,23 @@
 "ok",
 ""
 ],
+"H11|46ccbc8c": [
+"dropped",
+"handed 'non-answering' fact says a one-member company is set up by 1 shareholder, which answers the asked wording; declared key puts the directors rule first"
+],
+"H11|4add35ed": [
+"ok",
+""
+],
 "H11|4d4bf4d4": [
 "ok",
 ""
 ],
 "H11|4d81bd4f": [
+"ok",
+""
+],
+"H11|4f17468f": [
 "ok",
 ""
 ],
@@ -888,7 +1067,19 @@
 "ok",
 ""
 ],
+"H11|560de98e": [
+"ok",
+""
+],
 "H11|58225609": [
+"ok",
+""
+],
+"H11|5985442d": [
+"ok",
+""
+],
+"H11|5b605dd9": [
 "ok",
 ""
 ],
@@ -896,11 +1087,31 @@
 "ok",
 ""
 ],
+"H11|5c438ab0": [
+"ok",
+""
+],
 "H11|62f34278": [
 "ok",
 ""
 ],
+"H11|6a45d61b": [
+"ok",
+""
+],
 "H11|716e3f7e": [
+"ok",
+""
+],
+"H11|7492f4f6": [
+"ok",
+""
+],
+"H11|7965ecc6": [
+"ok",
+""
+],
+"H11|7b72378d": [
 "ok",
 ""
 ],
@@ -916,17 +1127,33 @@
 "ok",
 ""
 ],
+"H11|8784a4e9": [
+"ok",
+""
+],
 "H11|8bd7751c": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
+"H11|8d390ca9": [
+"ok",
+""
+],
 "H11|9486a630": [
+"ok",
+""
+],
+"H11|993ae63a": [
 "ok",
 ""
 ],
 "H11|99be13fc": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
+],
+"H11|9c510754": [
+"ok",
+""
 ],
 "H11|9c7d9618": [
 "fixed",
@@ -936,7 +1163,27 @@
 "ok",
 ""
 ],
+"H11|a3ef303b": [
+"ok",
+""
+],
+"H11|a6822b8b": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|ab4fca6a": [
+"ok",
+""
+],
 "H11|ab94019a": [
+"ok",
+""
+],
+"H11|abc8afd3": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|b0401cd5": [
 "ok",
 ""
 ],
@@ -952,17 +1199,33 @@
 "ok",
 ""
 ],
+"H11|b9e84a68": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
 "H11|bbc74890": [
 "ok",
 ""
 ],
+"H11|be312101": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
 "H11|c2393464": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|cae093da": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
 "H11|cbaf12ae": [
 "ok",
 ""
+],
+"H11|cd3aad5d": [
+"dropped",
+"asks when VAT regulation 14 was amended; the declared fact (VAT registration threshold GN 448Y) never mentions regulation 14 (founder reject on q20_00967)"
 ],
 "H11|cf0f429b": [
 "ok",
@@ -972,7 +1235,27 @@
 "ok",
 ""
 ],
+"H11|ddaa7c42": [
+"ok",
+""
+],
 "H11|df286e3a": [
+"ok",
+""
+],
+"H11|df493a26": [
+"ok",
+""
+],
+"H11|df761164": [
+"ok",
+""
+],
+"H11|e0a036a2": [
+"dropped",
+"handed 'non-answering' fact says the phone must be registered in the applicant's own name, which answers the asked wording; declared key (online steps) is the adjacent question"
+],
+"H11|e6384334": [
 "ok",
 ""
 ],
@@ -984,6 +1267,14 @@
 "ok",
 ""
 ],
+"H11|f27253be": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|f281bd7d": [
+"ok",
+""
+],
 "H11|f7e19a09": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
@@ -991,6 +1282,14 @@
 "H11|fb0ea767": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
+],
+"H11|fc398e79": [
+"ok",
+""
+],
+"H11|fdfde901": [
+"ok",
+""
 ]
 }
 }
