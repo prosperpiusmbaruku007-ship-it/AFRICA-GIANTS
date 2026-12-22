@@ -27,6 +27,9 @@ BASE = os.path.join(REPO, "datasets", "qwen17_v19")
 QDIR = os.path.join(REPO, "docs", "qwen17_authored_questions_v20")
 UDIR = os.path.join(REPO, "docs", "qwen17_authored_understand_v20")
 R50_REPLAY_FIXES = {                                                              # founder's R50 sample, reject #13 (q17_03528): "kwa kila mzunguko wa likizo" never says what the cycle is; the served text does not define it, so the reply says so
+    "q17_03623": "Sina taarifa kuhusu tarehe ya mwisho ya kulipa SDL, kwa hiyo siwezi kukokotoa siku za kuchelewa. Nilichonacho ni kwamba SDL ni asilimia 3.5 ya jumla ghafi ya mapato ya kila mwezi ya wafanyakazi: mshahara, malipo ya likizo, malipo ya ugonjwa, bonasi, kamisheni, gratuity na posho; inawahusu waajiri wenye wafanyakazi 10 au zaidi.",
+    "q17_15501": "SDL inawahusu waajiri wenye wafanyakazi 10 au zaidi; mwajiri mwenye wafanyakazi 10 hasa analipa. SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata.",
+    "q19_04257": "Mke au mume hupata asilimia 40 na watoto asilimia 60 wakigawana; mke au mume asiye na watoto tegemezi hupata asilimia 100; bila mke au mume watoto hupata asilimia 100; bila mke, mume wala watoto, wazazi hupata asilimia 100 maisha yote. Warithi ni mke au mume, mtoto chini ya miaka 18 (au 21 anaposoma kwa muda wote), na wazazi ikiwa hakuna mke, mume wala mtoto.",
     "q18_10163": "Sina taarifa ya jina la sasa la mfumo huo. Ritani ya mwaka ya kampuni inawasilishwa BRELA kwa fomu Na. 128 kupitia mfumo wa BRELA, na hujazwa kila mwaka tarehe ile ile kampuni ilipoandikishwa.",
     "q17_03528": "Sina taarifa ya urefu wa mzunguko wa likizo. Nilichonacho ni kwamba likizo ya mwaka ni angalau siku 28 mfululizo kwa kila mzunguko, sikukuu zilizo ndani zikihesabiwa, na mfanyakazi analipwa mshahara wake.",
 }
@@ -301,7 +304,8 @@ def main(argv=None):
     _PG_FLAGGED = set(json.load(io.open(os.path.join(HERE, "w6_paraphrase_flagged.json"), encoding="utf-8"))["question_hashes"])
     _SV20_HASHES = set(_man["question_hashes_sha256_of_normalised_text"]) | set(_man["safety_message_hashes_sha256_of_normalised_text"])
     verdicts = json.load(io.open(os.path.join(HERE, "w6_wording_verdicts.json"), encoding="utf-8"))   # the hand read (clean W6 session; the assistant's own verdicts, NOT the founder's): per-wording ok / fixed / dropped with a reason
-    FIXED = verdicts["fixed_answers"]
+    FIXED = dict(verdicts["fixed_answers"])
+    FIXED_BY_Q = verdicts.get("fixed_by_question", {})
 
     def fix_rows(rows):
         BV19.apply_selection_fixes(B, AD, VS, rows, post)
@@ -312,6 +316,8 @@ def main(argv=None):
                 post["w6_gold_fix"] += 1
             if r.get("kind") == "answer" and r.get("covers") and r.get("facts"):
                 vk = "%s|%s|1" % (hashlib.sha1(r["question"].strip().lower().encode()).hexdigest()[:8], hashlib.sha1("\x1f".join(r["facts"]).encode()).hexdigest()[:10])
+                if vk not in FIXED and hashlib.sha1(r["question"].strip().lower().encode()).hexdigest()[:8] in FIXED_BY_Q:                # a sweep fix written for the WORDING: every covering leg of it carries the same reply
+                    FIXED[vk] = {"answer": FIXED_BY_Q[hashlib.sha1(r["question"].strip().lower().encode()).hexdigest()[:8]]}
                 if vk in FIXED:                                                        # the hand read's reply (written from the shown text) REPLACES the generated one; the checks below still judge it
                     new = FIXED[vk]["answer"]
                     r["answer"] = new
@@ -348,6 +354,9 @@ def main(argv=None):
             why = None
             for r, req in zip(s.rows, s.required):
                 w = row_failure(r)
+                if w and os.environ.get("W6_DUMP_FAIL") and r.get("covers") and r.get("answer"):          # diagnostic only: which check a reply fails (question, reason), appended to the file asked for
+                    with io.open(os.environ["W6_DUMP_FAIL"], "a", encoding="utf-8") as _fh:
+                        _fh.write(json.dumps({"q": r["question"], "why": w, "sit": s.id, "a": r["answer"][:120]}, ensure_ascii=False) + chr(10))
                 if w:
                     drop_reason[w] += 1
                     if w == "sealed_v20_exact_hash":

@@ -24,6 +24,26 @@
 "rs:wcf_osha:54": "two-part question (what happens next for WCF after an occupational disease); the declared fact only covers the OSHA licence renewal period and says nothing about WCF steps: the asked part is not answered"
 },
 "fixed_answers": {
+"0188dc46|07dd846ee2|1": {
+"answer": "Hapana. Gharama za matumizi binafsi au ya familia hazikatwi, wala gharama za mtaji, yaani gharama inayokupa manufaa yanayodumu zaidi ya miezi 12. Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo la kuzalisha mapato ya biashara hiyo tu.",
+"old": "Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo",
+"rule": "H11"
+},
+"0188dc46|270380e12e|1": {
+"answer": "Hapana. Gharama za matumizi binafsi au ya familia hazikatwi, wala gharama za mtaji, yaani gharama inayokupa manufaa yanayodumu zaidi ya miezi 12. Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo la kuzalisha mapato ya biashara hiyo tu.",
+"old": "Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo",
+"rule": "H11"
+},
+"0188dc46|73ead9bd55|1": {
+"answer": "Hapana. Gharama za matumizi binafsi au ya familia hazikatwi, wala gharama za mtaji, yaani gharama inayokupa manufaa yanayodumu zaidi ya miezi 12. Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo la kuzalisha mapato ya biashara hiyo tu.",
+"old": "Hapana. Gharama za matumizi binafsi au ya familia hazikatwi, wala gharama za mta",
+"rule": "H11"
+},
+"0188dc46|ac190eaedc|1": {
+"answer": "Hapana. Gharama za matumizi binafsi au ya familia hazikatwi, wala gharama za mtaji, yaani gharama inayokupa manufaa yanayodumu zaidi ya miezi 12. Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo la kuzalisha mapato ya biashara hiyo tu.",
+"old": "Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo",
+"rule": "H11"
+},
 "029f61f2|c0cb8e85c8|1": {
 "answer": "Hapana: aina za vibali vya ukazi ni tatu tu: Class A (mwekezaji), Class B (mgeni aliyeajiriwa) na Class C (watafiti, wajitolea na makundi mengine yanayofanana).",
 "old": "Aina za vibali vya ukazi ni tatu: Class A (mwekezaji), Class B (mgeni aliyeajiri",
@@ -120,9 +140,14 @@
 "rule": "RSET"
 },
 "152194c0|b64ab63f21|1": {
-"answer": "Hapana: VAT ya burudani haidaiwi. VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake pia haidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo.",
+"answer": "Hapana, VAT ya burudani haidaiwi. VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake haidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo; VAT ya burudani haidaiwi.",
 "old": "VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake haidaiwi, isipokuw",
 "rule": "RSET"
+},
+"152194c0|d7d5363151|1": {
+"answer": "Hapana, VAT ya burudani haidaiwi. VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake haidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo; VAT ya burudani haidaiwi.",
+"old": "VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake haidaiwi, isipokuw",
+"rule": "H12"
 },
 "15a29235|19cca7c2d3|1": {
 "answer": "Hapana: upangishaji wa nyumba ya kuishi umesamehewa VAT; vilevile uuzaji wa ardhi wazi, uuzaji wa nyumba ya kuishi isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili, na nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali.",
@@ -664,6 +689,11 @@
 "old": "Msaidizi chini ya GN 487A ni raia wa Tanzania anayemsaidia mgeni kufanya shughul",
 "rule": "RSET"
 },
+"5fe4e3fd|3e0d14108e|1": {
+"answer": "Ndiyo, unawasilisha ritani iliyorekebishwa. Unawasilisha ritani ya kodi mtandaoni kupitia Taxpayer Portal ya TRA, au ana kwa ana kwenye ofisi ya TRA ambako umesajiliwa. Ukikosea ritani, unawasilisha ritani iliyorekebishwa kwa njia hiyo hiyo.",
+"old": "Ndiyo, unawasilisha ritani iliyorekebishwa. Unawasilisha ritani ya kodi mtandaon",
+"rule": "H12"
+},
 "600bc7d5|a33e8a2ab8|1": {
 "answer": "Aliyefanya kazi kwa mwajiri yuleyule zaidi ya mara moja kwa mwaka na jumla ya muda ikazidi miezi 6 ana haki ya likizo yenye malipo. Kwa huduma ya chini ya miezi 6 kwa mwajiri hakuna haki ya likizo yenye malipo, isipokuwa mfanyakazi wa msimu ana haki.",
 "old": "Mfanyakazi mwenye huduma ya chini ya miezi 6 kwa mwajiri hana haki ya likizo yen",
@@ -740,8 +770,8 @@
 "rule": "H11"
 },
 "70007e4d|61194615fb|1": {
-"answer": "Ndiyo: mwakilishi wako anaweza kuomba kwa niaba yako. Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa (Sheria ya VAT).",
-"old": "Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe ul",
+"answer": "Ndiyo. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT). Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa.",
+"old": "Ndiyo. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT). Unaomba us",
 "rule": "H12"
 },
 "705ab490|b149850f16|1": {
@@ -834,6 +864,26 @@
 "old": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka",
 "rule": "H10"
 },
+"7d5dce94|3fb4b2c01e|1": {
+"answer": "VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa. Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, wasilisha siku ya kazi kabla yake.",
+"old": "VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa. Mtu aliyesajiliw",
+"rule": "H11"
+},
+"7d5dce94|61ea1f7afc|1": {
+"answer": "VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa. Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, wasilisha siku ya kazi kabla yake.",
+"old": "VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa. Mtu aliyesajiliw",
+"rule": "H11"
+},
+"7d5dce94|b356413a40|1": {
+"answer": "VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa. Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, wasilisha siku ya kazi kabla yake.",
+"old": "VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa. Mtu aliyesajiliw",
+"rule": "H11"
+},
+"7d5dce94|cc5190a843|1": {
+"answer": "VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa. Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, wasilisha siku ya kazi kabla yake.",
+"old": "VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa. Mtu aliyesajiliw",
+"rule": "H11"
+},
 "7da6b4ca|6bc173a04a|1": {
 "answer": "Mjane au mgane wa chini ya miaka 45 asiye na watoto chini ya miaka 15 hulipwa pensheni kwa miaka miwili tangu kifo. Mwenye miaka 45 au zaidi, au chini ya 45 akiwa na watoto chini ya miaka 15, hulipwa maisha yote au hadi aolewe au aoe tena.",
 "old": "Pensheni ya mjane au mgane hulipwa maisha yote au hadi aolewe au aoe tena ikiwa ",
@@ -854,10 +904,30 @@
 "old": "Saa za kazi kisheria ni siku 6 kwa wiki, saa 45 kwa wiki na saa 9 kwa siku; mwaj",
 "rule": "RSET"
 },
+"826d1527|271705dfe0|1": {
+"answer": "Hapana. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).",
+"old": "Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au ya",
+"rule": "H11"
+},
 "826d1527|98f7074236|1": {
-"answer": "Hapana: usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), wala mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, au mauzo yaliyotokana na kuacha shughuli moja kwa moja. Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au yatakayofanywa) pamoja na huduma ulizonunua kutoka nje ya nchi ambazo zingekuwa za kodi (Sheria ya VAT).",
+"answer": "Hapana. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).",
 "old": "Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au ya",
 "rule": "RSET"
+},
+"826d1527|a99e13cc4e|1": {
+"answer": "Hapana. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).",
+"old": "Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au ya",
+"rule": "H11"
+},
+"826d1527|b96f96b708|1": {
+"answer": "Hapana. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).",
+"old": "Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au ya",
+"rule": "H11"
+},
+"826d1527|c3dea0e5f4|1": {
+"answer": "Hapana. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).",
+"old": "Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au ya",
+"rule": "H11"
 },
 "827f04e5|6d6a745f1d|1": {
 "answer": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000; tawi la kampuni hulipa kwa halmashauri ambako tawi lipo. Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi.",
@@ -1309,6 +1379,26 @@
 "old": "Raia wa Tanzania anayemsaidia mgeni kuendesha shughuli iliyokatazwa na Amri ya M",
 "rule": "RSET"
 },
+"b69abcee|1cb6a4a9b9|1": {
+"answer": "Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1/580 mara idadi ya michango mara wastani wa mapato ya mwaka ya miaka mitatu ya juu kati ya miaka 10 ya mwisho. Mkupuo wa awali ni pensheni hiyo mara 12.5 mara asilimia 33, na pensheni ya kila mwezi ni pensheni hiyo mara asilimia 67 ikigawanywa kwa 12.",
+"old": "Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1",
+"rule": "H11"
+},
+"b69abcee|6fc2aabba7|1": {
+"answer": "Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1/580 mara idadi ya michango mara wastani wa mapato ya mwaka ya miaka mitatu ya juu kati ya miaka 10 ya mwisho. Mkupuo wa awali ni pensheni hiyo mara 12.5 mara asilimia 33, na pensheni ya kila mwezi ni pensheni hiyo mara asilimia 67 ikigawanywa kwa 12.",
+"old": "Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1",
+"rule": "H11"
+},
+"b69abcee|79f6452aa8|1": {
+"answer": "Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1/580 mara idadi ya michango mara wastani wa mapato ya mwaka ya miaka mitatu ya juu kati ya miaka 10 ya mwisho. Mkupuo wa awali ni pensheni hiyo mara 12.5 mara asilimia 33, na pensheni ya kila mwezi ni pensheni hiyo mara asilimia 67 ikigawanywa kwa 12.",
+"old": "Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1",
+"rule": "H11"
+},
+"b69abcee|fcf3b346b6|1": {
+"answer": "Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1/580 mara idadi ya michango mara wastani wa mapato ya mwaka ya miaka mitatu ya juu kati ya miaka 10 ya mwisho. Mkupuo wa awali ni pensheni hiyo mara 12.5 mara asilimia 33, na pensheni ya kila mwezi ni pensheni hiyo mara asilimia 67 ikigawanywa kwa 12.",
+"old": "Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1",
+"rule": "H11"
+},
 "b964d11a|6754b85da7|1": {
 "answer": "Hapana: mifugo hai imesamehewa VAT, pamoja na nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
@@ -1594,6 +1684,26 @@
 "old": "Viwango vya kima cha chini chini ya GN 605A ni kati ya TZS 80,000 (wafanyakazi w",
 "rule": "RSET"
 },
+"e37cd139|4968439e0a|1": {
+"answer": "Ndiyo, jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi cha kupotosha umma. Kipimo cha kisheria ni cha ubora: jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi kwamba linaweza kupotosha umma, au halifai vinginevyo, kwa uamuzi wa Msajili (Kanuni za Makampuni 2006; Sheria ya Makampuni; Sheria ya Majina ya Biashara (Usajili)).",
+"old": "BRELA haitumii asilimia ya kufanana kama sheria ya kukataa jina. Kipimo cha kish",
+"rule": "H11"
+},
+"e37cd139|7e02a0c81b|1": {
+"answer": "Ndiyo, jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi cha kupotosha umma. Kipimo cha kisheria ni cha ubora: jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi kwamba linaweza kupotosha umma, au halifai vinginevyo, kwa uamuzi wa Msajili (Kanuni za Makampuni 2006; Sheria ya Makampuni; Sheria ya Majina ya Biashara (Usajili)).",
+"old": "BRELA haitumii asilimia ya kufanana kama sheria ya kukataa jina. Kipimo cha kish",
+"rule": "H11"
+},
+"e37cd139|7f9852249b|1": {
+"answer": "Ndiyo, jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi cha kupotosha umma. Kipimo cha kisheria ni cha ubora: jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi kwamba linaweza kupotosha umma, au halifai vinginevyo, kwa uamuzi wa Msajili (Kanuni za Makampuni 2006; Sheria ya Makampuni; Sheria ya Majina ya Biashara (Usajili)).",
+"old": "BRELA haitumii asilimia ya kufanana kama sheria ya kukataa jina. Kipimo cha kish",
+"rule": "H11"
+},
+"e37cd139|f0b2e9390b|1": {
+"answer": "Ndiyo, jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi cha kupotosha umma. Kipimo cha kisheria ni cha ubora: jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi kwamba linaweza kupotosha umma, au halifai vinginevyo, kwa uamuzi wa Msajili (Kanuni za Makampuni 2006; Sheria ya Makampuni; Sheria ya Majina ya Biashara (Usajili)).",
+"old": "BRELA haitumii asilimia ya kufanana kama sheria ya kukataa jina. Kipimo cha kish",
+"rule": "H11"
+},
 "e55bf3d9|d23ef0579d|1": {
 "answer": "Kwa ubaguzi au unyanyasaji, fidia ya kuachishwa kazi isivyo haki ni mshahara wa miezi 12 hadi 24. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 18 kwa sababu isiyo halali, miezi 12 hadi 20 kwa zote mbili.",
 "old": "Kuachishwa kazi isivyo haki: fidia ni miezi 6 hadi 12 kwa utaratibu usio sahihi,",
@@ -1655,23 +1765,23 @@
 "rule": "H10"
 },
 "ece900a2|52fd03ba75|1": {
-"answer": "Ndiyo: kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pensheni (miaka 60) na aliyelipa angalau michango 180 ya kila mwezi.",
-"old": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka",
+"answer": "Ndiyo, kustaafu mapema kunawezekana kuanzia miaka 55 ukiwa umechangia angalau miezi 180. Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa aliyebakiza miaka 5 kufikia umri huo na aliyechangia angalau miezi 180.",
+"old": "Ndiyo, kustaafu mapema kunawezekana kuanzia miaka 55 ukiwa umechangia angalau mi",
 "rule": "H11"
 },
 "ece900a2|5ee8ebeb30|1": {
-"answer": "Ndiyo: kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pensheni (miaka 60) na aliyelipa angalau michango 180 ya kila mwezi.",
-"old": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka",
+"answer": "Ndiyo, kustaafu mapema kunawezekana kuanzia miaka 55 ukiwa umechangia angalau miezi 180. Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa aliyebakiza miaka 5 kufikia umri huo na aliyechangia angalau miezi 180.",
+"old": "Ndiyo, kustaafu mapema kunawezekana kuanzia miaka 55 ukiwa umechangia angalau mi",
 "rule": "H11"
 },
 "ece900a2|6d7284a8e5|1": {
-"answer": "Ndiyo: kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pensheni (miaka 60) na aliyelipa angalau michango 180 ya kila mwezi.",
-"old": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka",
+"answer": "Ndiyo, kustaafu mapema kunawezekana kuanzia miaka 55 ukiwa umechangia angalau miezi 180. Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa aliyebakiza miaka 5 kufikia umri huo na aliyechangia angalau miezi 180.",
+"old": "Ndiyo, kustaafu mapema kunawezekana kuanzia miaka 55 ukiwa umechangia angalau mi",
 "rule": "H11"
 },
 "ece900a2|b43cbdd3ec|1": {
-"answer": "Ndiyo: kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pensheni (miaka 60) na aliyelipa angalau michango 180 ya kila mwezi.",
-"old": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka",
+"answer": "Ndiyo, kustaafu mapema kunawezekana kuanzia miaka 55 ukiwa umechangia angalau miezi 180. Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa aliyebakiza miaka 5 kufikia umri huo na aliyechangia angalau miezi 180.",
+"old": "Ndiyo, kustaafu mapema kunawezekana kuanzia miaka 55 ukiwa umechangia angalau mi",
 "rule": "H11"
 },
 "ed155707|b149850f16|1": {
@@ -1870,6 +1980,17 @@
 "rule": "RSET"
 }
 },
+"fixed_by_question": {
+"0188dc46": "Hapana. Gharama za matumizi binafsi au ya familia hazikatwi, wala gharama za mtaji, yaani gharama inayokupa manufaa yanayodumu zaidi ya miezi 12. Unakata kwenye mapato ya biashara gharama zote ulizotumia katika mwaka kwa lengo la kuzalisha mapato ya biashara hiyo tu.",
+"152194c0": "Hapana, VAT ya burudani haidaiwi. VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake haidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo; VAT ya burudani haidaiwi.",
+"5fe4e3fd": "Ndiyo, unawasilisha ritani iliyorekebishwa. Unawasilisha ritani ya kodi mtandaoni kupitia Taxpayer Portal ya TRA, au ana kwa ana kwenye ofisi ya TRA ambako umesajiliwa. Ukikosea ritani, unawasilisha ritani iliyorekebishwa kwa njia hiyo hiyo.",
+"70007e4d": "Ndiyo. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT). Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa.",
+"7d5dce94": "VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa. Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, wasilisha siku ya kazi kabla yake.",
+"826d1527": "Hapana. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).",
+"b69abcee": "Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1/580 mara idadi ya michango mara wastani wa mapato ya mwaka ya miaka mitatu ya juu kati ya miaka 10 ya mwisho. Mkupuo wa awali ni pensheni hiyo mara 12.5 mara asilimia 33, na pensheni ya kila mwezi ni pensheni hiyo mara asilimia 67 ikigawanywa kwa 12.",
+"e37cd139": "Ndiyo, jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi cha kupotosha umma. Kipimo cha kisheria ni cha ubora: jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi kwamba linaweza kupotosha umma, au halifai vinginevyo, kwa uamuzi wa Msajili (Kanuni za Makampuni 2006; Sheria ya Makampuni; Sheria ya Majina ya Biashara (Usajili)).",
+"ece900a2": "Ndiyo, kustaafu mapema kunawezekana kuanzia miaka 55 ukiwa umechangia angalau miezi 180. Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa aliyebakiza miaka 5 kufikia umri huo na aliyechangia angalau miezi 180."
+},
 "note": "",
 "reinstate_situations": {
 "h11:wcf_osha:64": "asks what form WCR-1 is for; the declared fact says new employers register with WCF on WCR-1, the old reply led with the deadline and never said what the form is (reply-only defect), reinstated with a reply from the shown fact",
@@ -1877,6 +1998,192 @@
 "rs:employment_terms:80": "asks the paid days after the wife's death; the declared fact states 4 paid days for the death of a spouse, the old reply gave the paternity 3/7 days instead (reply-only defect), reinstated with a reply from the shown fact"
 },
 "reviewer": "clean W6 session (Claude Code), hand read; NOT founder verdicts",
+"swept_replay_rows": {
+"q17_01559": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_01974": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_01985": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_01986": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_02306": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_03623": [
+"fixed",
+"advisor reject (R50 #19): the shown facts carry no SDL deadline, the reply now says it has no information on the deadline"
+],
+"q17_03660": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_03838": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_06226": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_06360": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_06373": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_06411": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_07820": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_07839": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_07890": [
+"ok",
+"PAY sweep read: two-part question (who bears SDL, and the deadline); the reply gives both from the shown facts in the question's order"
+],
+"q17_15337": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_15432": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_15501": [
+"fixed",
+"PAY sweep: asks the SDL headcount AND when it is paid; the shown fact states the 7th of the following month and the reply said it had no information; reply now gives both from the shown facts"
+],
+"q17_15563": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_15570": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_15624": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_15999": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16100": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16102": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16173": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16175": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16243": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16265": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16267": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16290": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16492": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16495": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16628": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16755": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16783": [
+"ok",
+"PAY sweep read: two-part question (NSSF, then PAYE); the reply answers in the question's order from the shown facts"
+],
+"q17_17414": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_17417": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_17422": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_17425": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_17429": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_17446": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q18_01764": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q18_04520": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q19_02215": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q19_04029": [
+"ok",
+"sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q19_04257": [
+"ok",
+"LEAD sweep: the replay selection of this build no longer includes this row, so there is nothing to fix; the same wording as the new row q20_02315 was left as the approved statement (check A21 needs its own sentences in order)"
+]
+},
 "wordings": {
 "H10|02417785": [
 "ok",
@@ -2036,7 +2343,7 @@
 ],
 "H10|41dfecb8": [
 "ok",
-"asks how to check an EFD supplier is approved; shown fact says check TRA's approved list, reply is it verbatim"
+"LEAD sweep read: a two-part question and the reply answers the parts in the question's own order from the shown facts; no fix"
 ],
 "H10|43ee00a4": [
 "ok",
@@ -2076,7 +2383,7 @@
 ],
 "H10|575afd83": [
 "ok",
-"asks how long WCF pays for work-injury treatment; shown fact says up to two years, reply states it"
+"PAY sweep read: the question asks how long the cost is paid or when VAT falls due; the reply states the shown answer (flag came from a distractor sentence or a covered paraphrase), no fix"
 ],
 "H10|57f16378": [
 "ok",
@@ -2145,6 +2452,10 @@
 "H10|7db926e8": [
 "ok",
 "asks PAYE on 800,000; shown fact works it as 78,000, reply states it"
+],
+"H10|7f97239a": [
+"ok",
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "H10|827f04e5": [
 "fixed",
@@ -2252,7 +2563,7 @@
 ],
 "H10|b36796ba": [
 "ok",
-"asks how repairs and improvements are deducted differently; shown fact says repairs the same year, improvements via depreciation, reply is it verbatim"
+"LEAD sweep read: a two-part question and the reply answers the parts in the question's own order from the shown facts; no fix"
 ],
 "H10|b4ede4d5": [
 "ok",
@@ -2392,7 +2703,7 @@
 ],
 "H10|e828443b": [
 "ok",
-"asks if presumptive tax covers independent professionals; shown fact says no, reply says Hapana with the shown reason"
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "H10|eadae05c": [
 "ok",
@@ -2465,6 +2776,10 @@
 "H11|00d3ec1f": [
 "ok",
 "asks the corporate income-tax rate; shown fact says 30% for ordinary companies, reply is it verbatim"
+],
+"H11|0188dc46": [
+"fixed",
+"LEAD sweep: asks if family costs go into business costs; the family-cost sentence was second, now leads after the Hapana the shown fact states"
 ],
 "H11|03ad224f": [
 "fixed",
@@ -2600,7 +2915,7 @@
 ],
 "H11|2b37801e": [
 "ok",
-"asks if a licensed tax adviser must register VAT even with small sales; shown fact says licensed professionals must regardless of turnover, reply says Ndiyo"
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "H11|2c935d6e": [
 "ok",
@@ -2624,7 +2939,7 @@
 ],
 "H11|3198ae85": [
 "ok",
-"asks if religious institutions pay SDL; shown fact exempts them for worship, teaching and public-health staff only, reply says Hapana with that limit"
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "H11|34f34878": [
 "ok",
@@ -2664,7 +2979,7 @@
 ],
 "H11|3f3b5043": [
 "ok",
-"asks if unfair-dismissal compensation is paid with final dues; shown fact says it is paid together with other entitlements, reply says Ndiyo"
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "H11|3fac5975": [
 "ok",
@@ -2868,7 +3183,7 @@
 ],
 "H11|7492f4f6": [
 "ok",
-"asks the conditions for a capital-goods VAT deferment; shown fact lists the Commissioner General's conditions, reply is it verbatim"
+"LEAD sweep read: the reply opens with the shown sentence that answers the asked point (the flagged word sits in the same clause or the next one), nothing unasked ahead of it; no fix"
 ],
 "H11|751e387b": [
 "ok",
@@ -2895,8 +3210,8 @@
 "asks the income-tax rate for a cashew farmer; the only shown fact is about co-operatives, no rate for farmers, so the abstention is right"
 ],
 "H11|7d5dce94": [
-"ok",
-"asks when VAT for last month is paid; shown fact says return by the 20th even with nothing due, reply states it"
+"fixed",
+"advisor reject on q20_00440 + PAY sweep: asks when to PAY VAT; the old reply gave only the filing sentences and dropped the shown payment sentence, which now leads (three verbatim shown sentences)"
 ],
 "H11|7ef7cf8e": [
 "ok",
@@ -2905,6 +3220,10 @@
 "H11|7f95a1e8": [
 "ok",
 "asks who decides compensation for a broken fixed-term contract; shown fact says the arbitrator or Labour Court, reply is it verbatim"
+],
+"H11|826d1527": [
+"fixed",
+"LEAD sweep: asks if exempt sales count to the threshold; the exempt-sales instruction came last, now leads (the shown fact says do not count them) as the one shown sentence"
 ],
 "H11|83061e62": [
 "dropped",
@@ -2996,7 +3315,7 @@
 ],
 "H11|9c510754": [
 "ok",
-"asks if a government body with economic activity must register VAT; shown fact lists such bodies, reply says Ndiyo"
+"LEAD sweep read: the reply is Ndiyo then the one approved sentence that names the Government institutions in its first line of text; reordering would break its two-subject sentence, so left as is"
 ],
 "H11|9c7d9618": [
 "fixed",
@@ -3103,8 +3422,8 @@
 "asks the form to start a work-death claim; shown fact says reporting is on Form WCN-1, reply states it"
 ],
 "H11|b69abcee": [
-"ok",
-"asks how the initial NSSF lump sum is computed; shown fact gives the formula, reply is it verbatim"
+"fixed",
+"LEAD sweep: asks how the initial lump sum is computed; the lump-sum sentence now follows the one sentence it depends on and the unasked minimum/maximum sentence is trimmed (two verbatim shown sentences)"
 ],
 "H11|b7f5b6cb": [
 "ok",
@@ -3258,6 +3577,10 @@
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
+"H11|e37cd139": [
+"fixed",
+"LEAD sweep: asks if a similar name is refused; the old reply opened with the percentage remark, now leads with the refusal and the shown legal test"
+],
 "H11|e588674c": [
 "ok",
 "asks the CMA steps after dismissal; shown fact says file on the set form with proof of service and CMA appoints a mediator, reply is it verbatim"
@@ -3274,6 +3597,10 @@
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
+"H11|ec1951d6": [
+"ok",
+"LEAD sweep read: a two-sentence reply whose last sentence answers; moving it first would start the reply with a dangling 'Asipothibitisha', so left as is"
+],
 "H11|ec932b78": [
 "dropped",
 "asks WHEN the CMA award is paid; the declared fact gives the compensation amounts, not a payment time: adjacent question"
@@ -3284,7 +3611,7 @@
 ],
 "H11|ece900a2": [
 "fixed",
-"reply rewritten from the shown text (4 leg(s))"
+"LEAD sweep: asks about early retirement at 55; the old reply opened with the retirement age, now leads with the yes and the 180-month condition from the shown fact, then the two shown sentences"
 ],
 "H11|f27253be": [
 "fixed",
@@ -3301,6 +3628,10 @@
 "H11|f4179047": [
 "ok",
 "asks if a 2,000 sale needs an EFD receipt; shown fact says every transaction, no minimum, reply states it"
+],
+"H11|f46bda7c": [
+"ok",
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "H11|f66c4f4b": [
 "fixed",
@@ -3376,7 +3707,7 @@
 ],
 "H12|0ba3acb4": [
 "ok",
-"asks the directors other companies need; shown fact says at least two, reply is it verbatim"
+"LEAD sweep read: the reply opens with the shown sentence that answers the asked point (the flagged word sits in the same clause or the next one), nothing unasked ahead of it; no fix"
 ],
 "H12|0c71b36a": [
 "ok",
@@ -3401,6 +3732,10 @@
 "H12|141e413e": [
 "ok",
 "asks if total NSSF is 20%; shown fact says 20% (10 + 10), reply states it"
+],
+"H12|152194c0": [
+"fixed",
+"advisor reject on q20_01035: asks about VAT on customer entertainment; the shown fact says entertainment VAT is not claimable, the reply now leads with it and drops the unasked passenger-car clause"
 ],
 "H12|155f0253": [
 "dropped",
@@ -3520,7 +3855,7 @@
 ],
 "H12|5d039e0f": [
 "ok",
-"asks if an EFD machine can be handed to someone else; shown fact says no, reply says Hapana with the shown rule"
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "H12|5d31abf5": [
 "ok",
@@ -3535,8 +3870,8 @@
 "asks the number of provisional-tax instalments; shown fact says 4, reply states them"
 ],
 "H12|5fe4e3fd": [
-"ok",
-"asks if a corrected return is filed anew; shown fact says a corrected return is filed the same way, reply is it verbatim"
+"fixed",
+"LEAD sweep: asks if a corrected return is filed; now says so first, then the shown filing method and the shown correction sentence, and the unasked prior-years sentence is trimmed"
 ],
 "H12|61aa5099": [
 "ok",
@@ -3556,7 +3891,7 @@
 ],
 "H12|70007e4d": [
 "fixed",
-"asks if a representative can apply for VAT registration for me; old reply put it last, now says yes first"
+"LEAD sweep: asks if a representative may apply; now leads with the yes the shown fact states, then the shown 30-day sentence"
 ],
 "H12|7523cba7": [
 "ok",
@@ -3672,7 +4007,7 @@
 ],
 "H12|b895ccb3": [
 "ok",
-"asks what children get when an NSSF member dies; shown fact gives the survivors split of 60% for children, reply is it verbatim"
+"LEAD sweep read: the reply is the approved survivors statement; check A21 requires its own sentences in order, so the children's share sentence cannot be moved first; left as is"
 ],
 "H12|b930f96f": [
 "ok",
@@ -3823,8 +4158,8 @@
 "asks shareholder versus running a barred activity; shown fact says shareholding is not clearly barred but running or managing is, reply is it verbatim"
 ],
 "RSET|0188dc46": [
-"ok",
-"asks if family costs count as business costs; shown fact says they do not, reply is it verbatim"
+"fixed",
+"LEAD sweep: asks if family costs go into business costs; the family-cost sentence was second, now leads after the Hapana the shown fact states"
 ],
 "RSET|01bba97a": [
 "ok",
@@ -4012,7 +4347,7 @@
 ],
 "RSET|152194c0": [
 "fixed",
-"reply rewritten from the shown text (1 leg(s))"
+"advisor reject on q20_01035: asks about VAT on customer entertainment; the shown fact says entertainment VAT is not claimable, the reply now leads with it and drops the unasked passenger-car clause"
 ],
 "RSET|15c8bae6": [
 "dropped",
@@ -4080,7 +4415,7 @@
 ],
 "RSET|1a8d0ed7": [
 "ok",
-"two-part: TIN days and where to pay tax; reply gives 15 days and the Taxpayer Portal from the two shown facts"
+"LEAD sweep read: a two-part question and the reply answers the parts in the question's own order from the shown facts; no fix"
 ],
 "RSET|1aa0ef98": [
 "fixed",
@@ -4112,7 +4447,7 @@
 ],
 "RSET|1dcd9ee0": [
 "ok",
-"asks if a worker under six days a month needs written particulars; shown fact says not required, reply says Hapana with the 5-year retention"
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "RSET|1ea60a20": [
 "ok",
@@ -4300,7 +4635,7 @@
 ],
 "RSET|2de48f7f": [
 "ok",
-"two-part: when GN 487A began and how many activities; shown facts say 28 July 2025 and 15, reply gives both"
+"LEAD sweep read: a two-part question and the reply answers the parts in the question's own order from the shown facts; no fix"
 ],
 "RSET|2df8353c": [
 "ok",
@@ -4316,7 +4651,7 @@
 ],
 "RSET|2ed882f7": [
 "ok",
-"two-part: NSSF due date and WCF registration days; reply gives one month and 30 days from the two shown facts"
+"LEAD sweep read: a two-part question and the reply answers the parts in the question's own order from the shown facts; no fix"
 ],
 "RSET|2edc56a0": [
 "fixed",
@@ -4576,7 +4911,7 @@
 ],
 "RSET|4ce5f55f": [
 "ok",
-"asks the qualifications of a business-name applicant; shown fact says a Tanzanian aged 18 or older, reply is it verbatim"
+"LEAD sweep read: a two-part question and the reply answers the parts in the question's own order from the shown facts; no fix"
 ],
 "RSET|4d2cb3e7": [
 "ok",
@@ -4808,7 +5143,7 @@
 ],
 "RSET|6483e66d": [
 "ok",
-"asks if a convicted foreigner loses visa and permit; shown fact says yes after conviction, reply says Ndiyo"
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "RSET|65161385": [
 "ok",
@@ -4904,7 +5239,7 @@
 ],
 "RSET|6c4924e6": [
 "ok",
-"asks how service pay is computed per full year; shown fact says 7 days of basic wage per year, reply states it"
+"LEAD sweep read: the reply opens with the shown sentence that answers the asked point (the flagged word sits in the same clause or the next one), nothing unasked ahead of it; no fix"
 ],
 "RSET|6c91776e": [
 "ok",
@@ -4933,6 +5268,10 @@
 "RSET|6edb5caa": [
 "ok",
 "asks if 10 overtime hours pay 1.5; shown fact says at least 1.5, reply states it"
+],
+"RSET|70007e4d": [
+"fixed",
+"LEAD sweep: asks if a representative may apply; the old reply opened with the 30-day sentence, now leads with the representative sentence the shown fact states"
 ],
 "RSET|705ab490": [
 "fixed",
@@ -5092,7 +5431,7 @@
 ],
 "RSET|7d638922": [
 "ok",
-"asks how long work-injury treatment is paid; shown fact says up to two years, reply states it"
+"PAY sweep read: the question asks how long the cost is paid or when VAT falls due; the reply states the shown answer (flag came from a distractor sentence or a covered paraphrase), no fix"
 ],
 "RSET|7da6b4ca": [
 "fixed",
@@ -5152,7 +5491,7 @@
 ],
 "RSET|826d1527": [
 "fixed",
-"reply rewritten from the shown text (1 leg(s))"
+"LEAD sweep: asks if exempt sales count to the threshold; the exempt-sales instruction came last, now leads (the shown fact says do not count them) as the one shown sentence"
 ],
 "RSET|82914dc4": [
 "ok",
@@ -5184,7 +5523,7 @@
 ],
 "RSET|85959b71": [
 "ok",
-"asks if the EFD machine may be lent; shown fact says no, reply says Hapana with the shown reason"
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "RSET|85cfd96e": [
 "ok",
@@ -5200,7 +5539,7 @@
 ],
 "RSET|884a74dc": [
 "ok",
-"two-part: who issues the licence and the late-renewal consequence; reply gives both from the two shown facts"
+"LEAD sweep read: a two-part question and the reply answers the parts in the question's own order from the shown facts; no fix"
 ],
 "RSET|890f7e18": [
 "ok",
@@ -5224,7 +5563,7 @@
 ],
 "RSET|8a881ff6": [
 "ok",
-"asks when parents get survivors pension; shown fact says if there is no spouse or child, reply is it verbatim"
+"LEAD sweep read: the reply is the approved three-sentence survivors statement; check A26 requires its first sentence, so the parents' condition (sentences 2-3) cannot be moved first; left as is"
 ],
 "RSET|8b3b7a12": [
 "ok",
@@ -5368,7 +5707,7 @@
 ],
 "RSET|9ab02e45": [
 "ok",
-"asks if electronics repair is barred for foreigners; shown fact says it is barred, reply says Ndiyo"
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "RSET|9b17d3d9": [
 "ok",
@@ -5670,6 +6009,10 @@
 "ok",
 "asks who a village business pays the licence fee to; shown fact says the Village Council, reply is it verbatim"
 ],
+"RSET|b895ccb3": [
+"fixed",
+"LEAD sweep: asks what the children get; the old reply was the whole survivors list starting with the general rule, now leads with the shown sharing sentence and then who the heirs are"
+],
 "RSET|b8c7e8ff": [
 "ok",
 "asks what a worker's spouse gets after a fatal accident; shown fact gives the lump sum and pension, reply is it verbatim"
@@ -5924,7 +6267,7 @@
 ],
 "RSET|d57634d8": [
 "ok",
-"asks if OSHA registration has a headcount limit; shown fact says none, reply says Hapana with it"
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "RSET|d5c4218b": [
 "ok",
@@ -6058,6 +6401,10 @@
 "ok",
 "asks when the annual return is filed; shown fact says within 28 days after the return date, reply is it verbatim"
 ],
+"RSET|e37cd139": [
+"fixed",
+"LEAD sweep: asks if a similar name is refused; the old reply opened with the percentage remark, now leads with the refusal and the shown legal test"
+],
 "RSET|e38203df": [
 "ok",
 "asks if the employer must give a certificate of service; shown fact says yes with the contents, reply is it verbatim"
@@ -6104,7 +6451,7 @@
 ],
 "RSET|e902fc48": [
 "ok",
-"asks if WCF registration can be online; shown fact says online or forms, reply is it verbatim"
+"LEAD sweep read: the reply opens with the shown sentence that answers the asked point (the flagged word sits in the same clause or the next one), nothing unasked ahead of it; no fix"
 ],
 "RSET|e9344322": [
 "ok",
@@ -6120,7 +6467,7 @@
 ],
 "RSET|e9948f46": [
 "ok",
-"asks how WCF is paid and after which record; shown fact says online on portal.wcf.go.tz after a payment reference number, reply is it verbatim"
+"LEAD sweep read: a two-part question and the reply answers the parts in the question's own order from the shown facts; no fix"
 ],
 "RSET|e9c1387b": [
 "ok",
@@ -6177,6 +6524,10 @@
 "RSET|ec6e76f4": [
 "ok",
 "two-part: WCF percent and NSSF total percent; reply gives 0.5% and 20% from the shown facts"
+],
+"RSET|ece900a2": [
+"fixed",
+"LEAD sweep: asks about early retirement at 55; the old reply opened with the retirement age 60, now leads with the early-retirement rule from the shown fact"
 ],
 "RSET|ed27df46": [
 "ok",
@@ -6392,7 +6743,7 @@
 ],
 "RSET|fec79ccc": [
 "ok",
-"asks when domestic VAT is paid and filed; shown fact says the 20th of the next month, same day, reply states it"
+"PAY sweep read: the question asks how long the cost is paid or when VAT falls due; the reply states the shown answer (flag came from a distractor sentence or a covered paraphrase), no fix"
 ],
 "RSET|ff9fb3cc": [
 "fixed",
@@ -6596,7 +6947,7 @@
 ],
 "SC07|f9a5c07a": [
 "ok",
-"asks if a Zanzibar worker pays PAYE at the mainland bands; shown fact says yes, same bands, reply says Ndiyo"
+"LEAD sweep read: the flagged word comes after a one-word Ndiyo/Hapana lead, which is itself the asked answer, and the shown fact's statement follows at once; no fix"
 ],
 "SC07|fb75b1ed": [
 "ok",

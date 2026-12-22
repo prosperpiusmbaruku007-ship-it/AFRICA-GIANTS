@@ -1,0 +1,159 @@
+{
+ "dataset_sha256": "95ca596bc89623e02a24587b5e583c33de48402ff00311280de99441cf264c6d",
+ "seed": 2513066347,
+ "n": 30,
+ "picks": [
+  {
+   "id": "q18_12014",
+   "family": "AB",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_03463",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_04332",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_07925",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_03452",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_04373",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_02817",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_02141",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_15231",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_03228",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_02986",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_00370",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_03748",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_17088",
+   "family": "CV",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_10760",
+   "family": "CV",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_00834",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_00479",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_00752",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_03623",
+   "family": "H",
+   "verdict": "reject: the shown facts carry no SDL deadline, yet the reply says \"Linganisha tarehe yako na tarehe hiyo ya mwisho\"; it must say it has no information on the deadline (it is the only train row with that template and no deadline before it)."
+  },
+  {
+   "id": "q20_00381",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_00278",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_12128",
+   "family": "RT",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_12707",
+   "family": "SC",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_05050",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_05151",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_14796",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_05158",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_18130",
+   "family": "TN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_08875",
+   "family": "U",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_12355",
+   "family": "U",
+   "verdict": "approve"
+  }
+ ],
+ "recorded_by": "founder-relayed verdicts from the advisor's read, recorded at the founder's instruction (2026-12-22); the assistant made none",
+ "recorded_date": "2026-12-22"
+}

@@ -7,6 +7,7 @@
   "answers": 750,
   "abstain": 167,
   "audit_failures": {
+   "A21": 1,
    "A4": 3,
    "A17": 1
   },
@@ -36,14 +37,14 @@
    "U12": 1
   }
  },
- "new_train_rows": 1810,
+ "new_train_rows": 1809,
  "new_withheld_rows": 476,
- "train_total": 4993,
+ "train_total": 4992,
  "valid_total": 5047,
  "ceiling": {
-  "answer_rows": 2420,
+  "answer_rows": 2419,
   "abstain_rows": 469,
-  "share": 0.1938,
+  "share": 0.1939,
   "ceiling": 0.2,
   "ok": true,
   "margin_target": 0.195,
@@ -51,7 +52,7 @@
    "replay_n": 2500,
    "replay_answers": 750,
    "replay_abstain": 167,
-   "new_train_answers": 1575,
+   "new_train_answers": 1574,
    "new_train_abstain": 337
   }
  },
@@ -60,7 +61,7 @@
   "H11": 595,
   "H12": 176,
   "SC07": 50,
-  "AN01": 491,
+  "AN01": 490,
   "SF14": 116,
   "SF15": 59,
   "SF16": 60
@@ -146,14 +147,14 @@
  },
  "register_balance": {
   "before": {
-   "business_market": 0.371,
+   "business_market": 0.37,
    "formal": 0.339,
-   "rural_conversational": 0.29
+   "rural_conversational": 0.291
   },
   "after": {
-   "business_market": 0.371,
+   "business_market": 0.37,
    "formal": 0.339,
-   "rural_conversational": 0.29
+   "rural_conversational": 0.291
   },
   "rset_dropped": 0
  },
@@ -806,11 +807,11 @@
  "row_drop_reasons": {
   "audit:A10": 227,
   "situation_dropped:H10": 77,
-  "check_row:not_verbatim": 546,
+  "check_row:not_verbatim": 539,
   "paraphrase_guard_flagged": 164,
   "sealed_exact": 14,
   "duplicate_of_base": 18,
-  "situation_dropped:H11": 129,
+  "situation_dropped:H11": 128,
   "audit:A26": 51,
   "audit:A12": 33,
   "audit:A4": 29,
@@ -824,11 +825,11 @@
   "audit:A29": 6,
   "situation_dropped:SC07": 10,
   "audit:A16": 32,
-  "situation_dropped:H12": 225,
+  "situation_dropped:H12": 224,
   "check_row:polar_wrong_lead": 2,
   "audit:A20": 4,
   "check_row:untraced": 3,
-  "situation_dropped:RSET": 374,
+  "situation_dropped:RSET": 372,
   "audit:A22": 1,
   "check_row:too_long": 1,
   "audit:A23": 1,
@@ -1280,7 +1281,7 @@
    }
   },
   "replay_rows_total": 3033,
-  "train_total": 4993
+  "train_total": 4992
  },
  "sealed_v20_manifest_hash_drops": {
   "rows": 6,
@@ -1563,15 +1564,15 @@
    "new": "Kampuni ya kigeni: kuwasilisha hati TZS 600,000 na mizania TZS 600,000; kupokea au kusajili hati ya kisheria ni TZS 22,000; uthibitisho wa waraka TZS 3,000 kwa ukurasa; kutafuta jalada la kampuni TZS 5,000; ripoti maalum ya taarifa za kampuni TZS 30,000; nakala ya cheti cha usajili TZS 10,000."
   }
  ],
- "verdict_overrides_applied": 549,
+ "verdict_overrides_applied": 586,
  "verdict_file_drops": 22,
  "replay_abstain_surplus_trim": {
-  "share_before": 0.2168,
+  "share_before": 0.2169,
   "trimmed": {
    "AN13": 3,
    "H08": 32
   },
-  "share_after": 0.2048,
+  "share_after": 0.2049,
   "rows_trimmed": 35
  },
  "h11_band_trim": {
@@ -1670,10 +1671,10 @@
   }
  },
  "ceiling_answer_fill": {
-  "share_before": 0.2048,
-  "share_after": 0.1938,
+  "share_before": 0.2049,
+  "share_after": 0.1939,
   "answer_rows_added": 130,
-  "pool_size": 2655,
+  "pool_size": 2654,
   "by_family": {
    "AN12": 43,
    "AN13": 43,
