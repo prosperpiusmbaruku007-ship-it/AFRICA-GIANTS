@@ -139,6 +139,11 @@
 "old": "Tathmini ya hatari inahitajika kwa mahali pa kazi penye michakato, vifaa au kemi",
 "rule": "RSET"
 },
+"1b0bbc60|4750f168c7|1": {
+"answer": "Hati ya kuthibitisha malipo ya NSSF ni NSSF/CON.05: mwajiri analipa michango ya NSSF ya kila mwezi kupitia GePG, kisha anapeleka hati hiyo kwenye ofisi ya NSSF, ana kwa ana au kwa njia ya kielektroniki.",
+"old": "Mwajiri analipa michango ya NSSF ya kila mwezi kupitia GePG, kisha anapeleka hat",
+"rule": "H12"
+},
 "1d4a1f68|58342c7aec|1": {
 "answer": "Chini ya Sheria ya VAT, maamuzi haya ni \"maamuzi ya kodi\" (tax decisions): kutolipa marejesho, kutoza adhabu na kiasi chake, jibu la ombi la kuwasilisha ritani ya VAT kwa kuchelewa, jibu la ombi la kuongezewa muda wa kulipa, na uamuzi wa kutosamehe riba au adhabu yote au sehemu yake. Sina taarifa kwenye ukweli huu kuhusu jinsi ya kuyapinga rasmi.",
 "old": "Chini ya Sheria ya VAT, maamuzi haya ni \"maamuzi ya kodi\" (tax decisions): kutol",
@@ -424,6 +429,11 @@
 "old": "Jina la fomu halijathibitishwa: ritani ya SDL inawasilishwa TRA kupitia IDRAS na",
 "rule": "RSET"
 },
+"41cab807|d7127ec329|1": {
+"answer": "Ndiyo: afisa wa mamlaka ya leseni anaweza kuingia na kukuomba uonyeshe leseni; weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara.",
+"old": "Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara; afisa",
+"rule": "H12"
+},
 "432116fa|b657160e95|1": {
 "answer": "Mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi; mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa.",
 "old": "Ugonjwa wa kazini huripotiwa kwa hatua mbili: mfanyakazi amjulishe mwajiri ndani",
@@ -664,6 +674,11 @@
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
 "rule": "H11"
 },
+"70007e4d|61194615fb|1": {
+"answer": "Ndiyo: mwakilishi wako anaweza kuomba kwa niaba yako. Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa (Sheria ya VAT).",
+"old": "Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe ul",
+"rule": "H12"
+},
 "705ab490|b149850f16|1": {
 "answer": "Hapana: unga wa mahindi na wa ngano umesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
@@ -788,6 +803,11 @@
 "answer": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000; tawi la kampuni hulipa kwa halmashauri ambako tawi lipo. Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi.",
 "old": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye l",
 "rule": "H10"
+},
+"867ff85f|3c5d9d2ead|1": {
+"answer": "Hapana: fao la uzazi linahitaji angalau michango 36 ya kila mwezi, ambayo 12 lazima iwe ndani ya miezi 36 kabla ya tarehe ya kujifungua, na umechangia 24 (Sheria ya NSSF).",
+"old": "Angalau michango 36 ya kila mwezi, ambayo 12 lazima iwe ndani ya miezi 36 kabla ",
+"rule": "H12"
 },
 "8a7dbd97|54b1cbe569|1": {
 "answer": "Gharama ya kuanzia ya kusajili kampuni ni TZS 95,000 (mtaji wa hisa hadi TZS 1,000,000). Kwa mtaji wa hisa: hadi TZS 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000; bila mtaji wa hisa: 500,000.",
@@ -3245,43 +3265,43 @@
 ],
 "H12|02f1a919": [
 "ok",
-""
+"asks the months of compensation for unfair termination; shown fact gives the four bands, reply lists them"
 ],
 "H12|05b8390d": [
 "ok",
-""
+"asks if a VAT refund is applied for within 3 years; shown fact says so, reply states it"
 ],
 "H12|06199430": [
 "ok",
-""
+"asks the investment ceiling for a small factory; shown fact says up to 100m, reply is it verbatim"
 ],
 "H12|07851ff4": [
 "ok",
-""
+"asks if 200m a year is still under presumptive tax; shown fact says up to 200m, reply states it"
 ],
 "H12|0a24032b": [
 "ok",
-""
+"asks if VAT is due when the customer has not paid; shown fact says yes once the invoice is issued, reply states it"
 ],
 "H12|0aca44c2": [
 "ok",
-""
+"asks if a foreign director registers with a passport; shown fact says directors use NIDA or a passport if foreign, reply states it"
 ],
 "H12|0b1a051d": [
 "ok",
-""
+"asks VAT on teaching charts; shown fact lists teaching charts as VAT-free, reply is it verbatim"
 ],
 "H12|0ba3acb4": [
 "ok",
-""
+"asks the directors other companies need; shown fact says at least two, reply is it verbatim"
 ],
 "H12|0c71b36a": [
 "ok",
-""
+"asks if 100m in 6 months means VAT registration; shown fact says 100m in 6 months, reply states it"
 ],
 "H12|0f1b3320": [
 "ok",
-""
+"asks when to tell the Commissioner of a business-name change; shown fact says within 14 days in writing, reply states it"
 ],
 "H12|0f2b72fd": [
 "fixed",
@@ -3293,23 +3313,23 @@
 ],
 "H12|1166eeff": [
 "ok",
-""
+"asks if employers not liable for SDL still file; shown fact says no return needed, reply says Hapana with the rest"
 ],
 "H12|141e413e": [
 "ok",
-""
+"asks if total NSSF is 20%; shown fact says 20% (10 + 10), reply states it"
 ],
 "H12|155f0253": [
 "dropped",
 "asks whether WCF and SDL are collected by one institution; the declared fact says only that WCF is paid to the WCF fund and never says who collects SDL: adjacent question"
 ],
 "H12|1b0bbc60": [
-"ok",
-""
+"fixed",
+"asks the name of the NSSF payment-proof document; old reply buried NSSF/CON.05 in the sentence, now names it first"
 ],
 "H12|20e431e5": [
 "ok",
-""
+"asks the highest NSSF offence fine; shown fact says TZS 10,000,000, reply is it verbatim"
 ],
 "H12|220796e5": [
 "ok",
@@ -3317,15 +3337,15 @@
 ],
 "H12|24addf11": [
 "ok",
-""
+"asks the VAT percent to put on prices; shown fact says 18%, reply states it"
 ],
 "H12|2dd07ae3": [
 "ok",
-""
+"asks where a village shop gets its licence; shown fact says group B licences from the council, reply states it with group A"
 ],
 "H12|2fb3e35a": [
 "ok",
-""
+"asks the trademark registration steps at BRELA; shown fact gives the online steps, reply states them"
 ],
 "H12|35c4566d": [
 "fixed",
@@ -3337,7 +3357,7 @@
 ],
 "H12|37a79941": [
 "ok",
-""
+"asks the VAT date; shown fact says the 20th of the next month, reply states it"
 ],
 "H12|38a49572": [
 "fixed",
@@ -3345,27 +3365,27 @@
 ],
 "H12|39442a2d": [
 "ok",
-""
+"asks if SDL applies at 10 staff; shown fact says 10 or more, exactly 10 pays, reply is it verbatim"
 ],
 "H12|3a197159": [
 "ok",
-""
+"asks until which week of pregnancy premature-birth leave runs; shown fact says 40 weeks, reply states it"
 ],
 "H12|3b477d6c": [
 "ok",
-""
+"asks the market cess on auction day; shown fact says no single national rate, set by council by-laws, reply states it"
 ],
 "H12|41cab807": [
-"ok",
-""
+"fixed",
+"asks if a licence officer may enter to inspect the licence; old reply led with the display rule, now says yes first from the shown fact"
 ],
 "H12|41d27ea1": [
 "ok",
-""
+"asks if failing to pay a WCF assessment is an offence; shown fact says yes with fine up to 50m or 10 years, reply is it verbatim"
 ],
 "H12|41f01433": [
 "ok",
-""
+"asks VAT on exam papers; shown fact lists exam papers as VAT-free, reply is it verbatim"
 ],
 "H12|43a47124": [
 "fixed",
@@ -3381,7 +3401,7 @@
 ],
 "H12|4917960c": [
 "ok",
-""
+"asks how many sectors have their own minimum wage; shown fact says 16, reply states it"
 ],
 "H12|4ab48a8e": [
 "ok",
@@ -3389,27 +3409,27 @@
 ],
 "H12|4c9df44d": [
 "ok",
-""
+"asks if the portal username is my TIN; shown fact says yes with the password and reset rules, reply is it verbatim"
 ],
 "H12|4f85e2b4": [
 "ok",
-""
+"asks the royalty withholding percent; shown fact says 15%, reply states it"
 ],
 "H12|4ff5caf2": [
 "ok",
-""
+"asks whom the employer tells about a new NSSF employee; shown fact says the Director General, without delay, reply states it"
 ],
 "H12|516a1178": [
 "ok",
-""
+"asks if the Labour Court can order reinstatement; shown fact says yes, reply is it verbatim"
 ],
 "H12|58c06064": [
 "ok",
-""
+"asks if paying a non-resident adviser means withholding 15%; shown fact says 15% for non-residents, reply is it verbatim"
 ],
 "H12|5921ae24": [
 "ok",
-""
+"asks when compensation is paid despite serious misconduct; shown fact gives total permanent disability or dependant death, reply is it verbatim"
 ],
 "H12|5a169d8a": [
 "ok",
@@ -3417,7 +3437,7 @@
 ],
 "H12|5d039e0f": [
 "ok",
-""
+"asks if an EFD machine can be handed to someone else; shown fact says no, reply says Hapana with the shown rule"
 ],
 "H12|5d31abf5": [
 "ok",
@@ -3425,39 +3445,39 @@
 ],
 "H12|5d4dbd7a": [
 "ok",
-""
+"asks if interest is paid when correcting before audit; shown fact says tax due plus late-payment interest, reply states it"
 ],
 "H12|5d6a481e": [
 "ok",
-""
+"asks the number of provisional-tax instalments; shown fact says 4, reply states them"
 ],
 "H12|5fe4e3fd": [
 "ok",
-""
+"asks if a corrected return is filed anew; shown fact says a corrected return is filed the same way, reply is it verbatim"
 ],
 "H12|61aa5099": [
 "ok",
-""
+"asks if the labour minister issued GN 605A; shown fact says the minister responsible for labour, reply states it"
 ],
 "H12|6431313d": [
 "ok",
-""
+"asks if a foreigner opens a BRELA account with a passport; shown fact says non-citizens use the passport number, reply is it verbatim"
 ],
 "H12|6959e9f1": [
 "ok",
-""
+"asks years to keep business papers; shown fact says 5 years, reply states it"
 ],
 "H12|6c51e24f": [
 "ok",
-""
+"asks days for the Commissioner General to decide a VAT correction; shown fact says 90 days, reply states it"
 ],
 "H12|70007e4d": [
-"ok",
-""
+"fixed",
+"asks if a representative can apply for VAT registration for me; old reply put it last, now says yes first"
 ],
 "H12|7523cba7": [
 "ok",
-""
+"asks the minimum sick days in a 36-month cycle; shown fact says 126, reply states it"
 ],
 "H12|7563c31e": [
 "fixed",
@@ -3465,11 +3485,11 @@
 ],
 "H12|75f7e873": [
 "ok",
-""
+"asks which certificate a leaver gets; shown fact says the withholding certificate within 30 days, reply states it"
 ],
 "H12|7eeb7223": [
 "ok",
-""
+"asks if an international business licence comes from BRELA; shown fact says group A national and international licences are from BRELA, reply is it verbatim"
 ],
 "H12|80db3d8c": [
 "ok",
@@ -3480,20 +3500,20 @@
 "asks if the 25% licence penalty starts after 21 days; shown fact says so, reply states it"
 ],
 "H12|867ff85f": [
-"ok",
-""
+"fixed",
+"asks if 24 contributions qualify for maternity benefit; shown fact needs 36 with 12 in the last 36 months, reply now says Hapana with the user's own 24"
 ],
 "H12|874df7ba": [
 "ok",
-""
+"asks if EFD is mandatory at 11m annual sales; shown fact says non-VAT traders from 11m, reply is it verbatim"
 ],
 "H12|89bc97d9": [
 "ok",
-""
+"asks if late withholding interest can be claimed from the payee; shown fact says no, reply is it verbatim"
 ],
 "H12|8cf832ef": [
 "ok",
-""
+"asks if 18% VAT is charged in full to an ordinary customer; shown fact says yes when the buyer is not a withholding agent, reply states it"
 ],
 "H12|8db819a5": [
 "fixed",
@@ -3505,23 +3525,23 @@
 ],
 "H12|93d7d531": [
 "ok",
-""
+"asks notice days for a daily worker after the first month; shown fact says 4 days, reply states the scale"
 ],
 "H12|97dc1c29": [
 "ok",
-""
+"asks the minimum wage for a diplomat's domestic worker; shown fact says TZS 328,000, reply lists the bands with it first"
 ],
 "H12|994c24f5": [
 "ok",
-""
+"asks who the director appoints to file company returns; shown fact says a representative, reply is it verbatim"
 ],
 "H12|99a3c985": [
 "ok",
-""
+"asks the shilling value of 50 to 100 points for the VAT fine; shown fact says TZS 1,000,000 to 2,000,000, reply is it verbatim"
 ],
 "H12|9ae60250": [
 "ok",
-""
+"asks sick-leave days and the full-pay days; shown fact says 126 days with 63 at full pay, reply states it"
 ],
 "H12|9b74dd2f": [
 "fixed",
@@ -3529,15 +3549,15 @@
 ],
 "H12|9e902ee1": [
 "ok",
-""
+"asks if the service levy is 0.25%; shown fact says 0.25% of turnover, reply is it verbatim"
 ],
 "H12|9fbee146": [
 "ok",
-""
+"asks the VAT return date this month; shown fact says the 20th of the next month, reply states it"
 ],
 "H12|a1b865bf": [
 "ok",
-""
+"asks if employer-paid retirement contributions reduce total income; shown fact says yes, limited to the lesser amount, reply is it verbatim"
 ],
 "H12|a42db635": [
 "fixed",
@@ -3545,7 +3565,7 @@
 ],
 "H12|ab05caa2": [
 "ok",
-""
+"asks the yearly annual-return fee; shown fact says TZS 22,000, reply states it"
 ],
 "H12|ae487fd2": [
 "fixed",
@@ -3553,35 +3573,35 @@
 ],
 "H12|ae613b52": [
 "ok",
-""
+"asks if deducted-but-unremitted NSSF is lost; shown fact says the Director General may count it as paid, reply is it verbatim"
 ],
 "H12|b0f642e2": [
 "ok",
-""
+"asks if a VAT return is still filed with nothing due; shown fact says yes, reply says Ndiyo"
 ],
 "H12|b4486b1e": [
 "ok",
-""
+"asks the PAYE rate for a 450k wage in the second band; shown fact says 8%, reply is it verbatim"
 ],
 "H12|b8205042": [
 "ok",
-""
+"asks if VAT is still 18%; shown fact says 18% standard, reply states it"
 ],
 "H12|b895ccb3": [
 "ok",
-""
+"asks what children get when an NSSF member dies; shown fact gives the survivors split of 60% for children, reply is it verbatim"
 ],
 "H12|b930f96f": [
 "ok",
-""
+"asks where to create a TRA control number; shown fact says in the Taxpayer Portal, reply is it verbatim"
 ],
 "H12|bb45c209": [
 "ok",
-""
+"asks if a 50-year-old dismissed worker gets unemployment benefit; shown fact lists the conditions incl. under 55, reply is it verbatim"
 ],
 "H12|c2d5690a": [
 "ok",
-""
+"asks if 11m annual sales forces EFD; shown fact says non-VAT traders from 11m, reply is it verbatim"
 ],
 "H12|c2f97d41": [
 "fixed",
@@ -3589,35 +3609,35 @@
 ],
 "H12|c3a9dad1": [
 "ok",
-""
+"asks where on the portal the TRA control number is generated; shown fact says in the Taxpayer Portal after login, reply is it verbatim"
 ],
 "H12|c4930e20": [
 "ok",
-""
+"asks the domestic VAT return deadline; shown fact says the 20th of the next month, reply states it"
 ],
 "H12|c552fd09": [
 "ok",
-""
+"asks when VAT cash refunds are allowed; shown fact says 50% or more zero-rated, or repeated excess, reply states it"
 ],
 "H12|c72c87b0": [
 "ok",
-""
+"asks until when premature-birth leave runs; shown fact says to 40 weeks of pregnancy, reply states it"
 ],
 "H12|c80b1800": [
 "ok",
-""
+"asks the types of business BRELA registers; shown fact gives the three legal forms, reply lists them"
 ],
 "H12|c9bbfe87": [
 "ok",
-""
+"asks if 200m a year means VAT registration; shown fact says 200m in 12 months, reply states it"
 ],
 "H12|cbc5c302": [
 "ok",
-""
+"asks the monthly VAT return date; shown fact says the 20th, reply states it"
 ],
 "H12|d706e314": [
 "ok",
-""
+"asks the monthly fine for a late annual return; shown fact says TZS 2,500 a month, reply states it"
 ],
 "H12|d93c7df8": [
 "fixed",
@@ -3637,15 +3657,15 @@
 ],
 "H12|ddbed726": [
 "ok",
-""
+"asks if the 25% DSE rate ends after three years; shown fact says it applies for three years only, reply states it"
 ],
 "H12|e37cd139": [
 "ok",
-""
+"asks if a similar company name is refused; shown fact says refused when it may mislead, with no fixed percentage, reply states it"
 ],
 "H12|e542866b": [
 "ok",
-""
+"asks if councils may collect revenue electronically; shown fact says yes, reply is it verbatim"
 ],
 "H12|e55bf3d9": [
 "fixed",
@@ -3653,7 +3673,7 @@
 ],
 "H12|e8de6a52": [
 "ok",
-""
+"asks if a bonus is in the SDL base; shown fact says gross wages incl. bonuses and commissions, reply states it"
 ],
 "H12|e96cb96a": [
 "fixed",
@@ -3661,15 +3681,15 @@
 ],
 "H12|eb7b1a7d": [
 "ok",
-""
+"asks the notice for a monthly worker; shown fact says 28 days after the first month, reply states the scale"
 ],
 "H12|ec1951d6": [
 "ok",
-""
+"asks how an unproven dismissal is treated; shown fact says it is treated as unfair, reply is it verbatim"
 ],
 "H12|ec998a5a": [
 "ok",
-""
+"asks the days a father may stay home; shown fact says 3 paid days within 7 days of birth, reply states it"
 ],
 "H12|ed155707": [
 "fixed",
@@ -3677,7 +3697,7 @@
 ],
 "H12|eddadb47": [
 "ok",
-""
+"asks the withholding on consultant fees; shown fact says 5% resident, 15% non-resident, reply is it verbatim"
 ],
 "H12|ef39f1ff": [
 "dropped",
@@ -3685,31 +3705,31 @@
 ],
 "H12|f13e036a": [
 "ok",
-""
+"asks how VAT is withheld on mixed sales from July 2026; shown fact says split 3:2 with 3% and 6%, reply is it verbatim"
 ],
 "H12|f2cc1b16": [
 "ok",
-""
+"asks if bonuses and commissions are subject to PAYE; shown fact says yes, reply is it verbatim"
 ],
 "H12|f43d7d19": [
 "ok",
-""
+"asks if 100m in 6 months means VAT registration; shown fact says 100m in 6 months, reply states it"
 ],
 "H12|f877ee98": [
 "ok",
-""
+"asks the percent for withholding VAT on goods; shown fact says 3% of sale value ex VAT, reply states it"
 ],
 "H12|fa5f2527": [
 "ok",
-""
+"asks the income-tax rate for a DSE-listed company; shown fact says 25% for three years if 25% is held by the public, reply states it"
 ],
 "H12|fe9f291a": [
 "ok",
-""
+"asks the minimum directors for a two-person company; shown fact says at least two, one for a one-member limited company, reply is it verbatim"
 ],
 "H12|feb26f07": [
 "ok",
-""
+"asks how a worker is transported when employment ends away from the hiring place; shown fact says the employer transports, pays for it or pays an allowance, reply is it verbatim"
 ],
 "H12|fee6f31a": [
 "fixed",
