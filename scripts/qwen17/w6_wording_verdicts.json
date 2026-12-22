@@ -2,11 +2,38 @@
 "drop_situations": {
 "h11:company_registration:32": "handed 'non-answering' fact says a one-member company is set up by 1 shareholder, which answers the asked wording; declared key puts the directors rule first",
 "h11:company_registration:94": "handed 'non-answering' fact says the phone must be registered in the applicant's own name, which answers the asked wording; declared key (online steps) is the adjacent question",
+"h11:employment_terms:96": "two 3-month contracts total exactly 6 months, not 'chini ya miezi 6', so the reply 'hana ulinzi' misapplies the rule; the handed non-answering fact says the same thing as the declared one",
 "h11:minwage_efd_wht_ip:61": "asks whether the SELLER's fine is 20% of sales; the declared fact states no rate (the 20% fact handed as non-answering concerns the buyer); declared key does not answer the asked figure",
+"h11:nssf:51": "handed 'non-answering' fact says the NSSF penalty is counted every month or part of a month, which answers 'does the penalty increase'; the key is not unique",
+"h11:sc07_fidia:77": "the handed 'non-answering' fact is the one that equates severance with malipo ya kuachishwa kazi (it answers the naming question); declared key inverted",
+"h11:sc07_fidia:80": "asks WHEN the CMA award is paid; the declared fact gives the compensation amounts, not a payment time: adjacent question",
+"h11:sc07_fidia:90": "asks about 'uzembe mkubwa' (gross negligence); the declared fact speaks of gross misconduct or intent (utovu mkubwa wa nidhamu au makusudi): an adjacent question",
 "h11:tax_admin_income_tax:93": "the handed 'non-answering' fact states sarafu 25 = shilingi 500,000, so it answers the question; the declared key is wrong",
-"h11:vat:85": "asks when VAT regulation 14 was amended; the declared fact (VAT registration threshold GN 448Y) never mentions regulation 14 (founder reject on q20_00967)"
+"h11:vat:172": "asks whether a refused VAT refund can be reviewed; the declared fact only lists which decisions are 'tax decisions' and never says review is possible",
+"h11:vat:85": "asks when VAT regulation 14 was amended; the declared fact (VAT registration threshold GN 448Y) never mentions regulation 14 (founder reject on q20_00967)",
+"h11:vat:93": "the handed 'non-answering' fact (reduce the amount withheld on the return only with a valid certificate) also answers how the certificate is used on the return; the key is not unique"
 },
 "fixed_answers": {
+"15a29235|19cca7c2d3|1": {
+"answer": "Hapana: upangishaji wa nyumba ya kuishi umesamehewa VAT; vilevile uuzaji wa ardhi wazi, uuzaji wa nyumba ya kuishi isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili, na nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali.",
+"old": "Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesameh",
+"rule": "H11"
+},
+"15a29235|3236a14e31|1": {
+"answer": "Hapana: upangishaji wa nyumba ya kuishi umesamehewa VAT; vilevile uuzaji wa ardhi wazi, uuzaji wa nyumba ya kuishi isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili, na nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali.",
+"old": "Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesameh",
+"rule": "H11"
+},
+"15a29235|65e248cfa6|1": {
+"answer": "Hapana: upangishaji wa nyumba ya kuishi umesamehewa VAT; vilevile uuzaji wa ardhi wazi, uuzaji wa nyumba ya kuishi isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili, na nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali.",
+"old": "Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesameh",
+"rule": "H11"
+},
+"15a29235|7cee9945d4|1": {
+"answer": "Hapana: upangishaji wa nyumba ya kuishi umesamehewa VAT; vilevile uuzaji wa ardhi wazi, uuzaji wa nyumba ya kuishi isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili, na nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali.",
+"old": "Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesameh",
+"rule": "H11"
+},
 "23ed645f|0c18d1189e|1": {
 "answer": "Hapana: korosho (visivyosindikwa) zimesamehewa VAT, pamoja na mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Hapana. Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, mat",
@@ -62,6 +89,46 @@
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
 "rule": "H10"
 },
+"4016b0bd|1bff6db4ea|1": {
+"answer": "Hapana: mboga zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"4016b0bd|81bcf5835d|1": {
+"answer": "Hapana: mboga zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"4016b0bd|a48e688db0|1": {
+"answer": "Hapana: mboga zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"4016b0bd|b149850f16|1": {
+"answer": "Hapana: mboga zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"464e4107|067eaa6933|1": {
+"answer": "Ndiyo, NSSF hulipa fao la afya. Mafao yake ni: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya warithi, msaada wa mazishi, fao la uzazi, fao la kukosa ajira na fao la afya.",
+"old": "NSSF hulipa mafao haya: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya war",
+"rule": "H11"
+},
+"464e4107|0f29d69e1a|1": {
+"answer": "Ndiyo, NSSF hulipa fao la afya. Mafao yake ni: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya warithi, msaada wa mazishi, fao la uzazi, fao la kukosa ajira na fao la afya.",
+"old": "NSSF hulipa mafao haya: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya war",
+"rule": "H11"
+},
+"464e4107|533e4dcd7a|1": {
+"answer": "Ndiyo, NSSF hulipa fao la afya. Mafao yake ni: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya warithi, msaada wa mazishi, fao la uzazi, fao la kukosa ajira na fao la afya.",
+"old": "NSSF hulipa mafao haya: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya war",
+"rule": "H11"
+},
+"464e4107|75df2f7810|1": {
+"answer": "Ndiyo, NSSF hulipa fao la afya. Mafao yake ni: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya warithi, msaada wa mazishi, fao la uzazi, fao la kukosa ajira na fao la afya.",
+"old": "NSSF hulipa mafao haya: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya war",
+"rule": "H11"
+},
 "4f62cf3d|2552df3b71|1": {
 "answer": "Gharama ya kuanzia ya kusajili kampuni ni TZS 95,000 (mtaji wa hisa hadi TZS 1,000,000). Kwa mtaji wa hisa: hadi TZS 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000; bila mtaji wa hisa: 500,000.",
 "old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
@@ -82,6 +149,46 @@
 "old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
 "rule": "H11"
 },
+"5a9095c7|454cbb3a75|1": {
+"answer": "Hapana, si tarehe 10: michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.",
+"old": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa misha",
+"rule": "H11"
+},
+"5a9095c7|b121259855|1": {
+"answer": "Hapana, si tarehe 10: michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.",
+"old": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa misha",
+"rule": "H11"
+},
+"5a9095c7|ce44febfd3|1": {
+"answer": "Hapana, si tarehe 10: michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.",
+"old": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa misha",
+"rule": "H11"
+},
+"5a9095c7|d49c38824c|1": {
+"answer": "Hapana, si tarehe 10: michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.",
+"old": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa misha",
+"rule": "H11"
+},
+"5deb4157|6754b85da7|1": {
+"answer": "Hapana: nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"5deb4157|67a72e8150|1": {
+"answer": "Hapana: nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"5deb4157|b149850f16|1": {
+"answer": "Hapana: nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"5deb4157|f44d0eb8bb|1": {
+"answer": "Hapana: nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
 "6c495bb5|22d714484d|1": {
 "answer": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
@@ -100,6 +207,26 @@
 "6c495bb5|a90b7b65d5|1": {
 "answer": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
+"rule": "H11"
+},
+"706b24d3|0e025e46b2|1": {
+"answer": "Hapana: mahali pa kazi pasajiliwe OSHA kabla ya kuanza shughuli.",
+"old": "Sajili mahali pako pa kazi OSHA kabla ya kuanza shughuli.",
+"rule": "H11"
+},
+"706b24d3|133585d251|1": {
+"answer": "Hapana: mahali pa kazi pasajiliwe OSHA kabla ya kuanza shughuli.",
+"old": "Sajili mahali pako pa kazi OSHA kabla ya kuanza shughuli.",
+"rule": "H11"
+},
+"706b24d3|b9105d6fb5|1": {
+"answer": "Hapana: mahali pa kazi pasajiliwe OSHA kabla ya kuanza shughuli.",
+"old": "Sajili mahali pako pa kazi OSHA kabla ya kuanza shughuli.",
+"rule": "H11"
+},
+"706b24d3|e5ed855654|1": {
+"answer": "Hapana: mahali pa kazi pasajiliwe OSHA kabla ya kuanza shughuli.",
+"old": "Sajili mahali pako pa kazi OSHA kabla ya kuanza shughuli.",
 "rule": "H11"
 },
 "827f04e5|6d6a745f1d|1": {
@@ -135,6 +262,46 @@
 "8bd7751c|7175269131|1": {
 "answer": "Bima ya mazao na ya mifugo imesamehewa VAT, pamoja na bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
 "old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
+"rule": "H11"
+},
+"8e57afcc|080171fbeb|1": {
+"answer": "Mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT kwa bidhaa za mtaji zilizotengenezwa nchini, kwa fomu na njia iliyoagizwa; ahirisho hili halina tarehe ya kikomo (Sheria ya VAT).",
+"old": "Ndiyo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha mali",
+"rule": "H11"
+},
+"8e57afcc|254eb5f4af|1": {
+"answer": "Mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT kwa bidhaa za mtaji zilizotengenezwa nchini, kwa fomu na njia iliyoagizwa; ahirisho hili halina tarehe ya kikomo (Sheria ya VAT).",
+"old": "Ndiyo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha mali",
+"rule": "H11"
+},
+"8e57afcc|4b858e9574|1": {
+"answer": "Mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT kwa bidhaa za mtaji zilizotengenezwa nchini, kwa fomu na njia iliyoagizwa; ahirisho hili halina tarehe ya kikomo (Sheria ya VAT).",
+"old": "Ndiyo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha mali",
+"rule": "H11"
+},
+"8e57afcc|5f56d32375|1": {
+"answer": "Mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT kwa bidhaa za mtaji zilizotengenezwa nchini, kwa fomu na njia iliyoagizwa; ahirisho hili halina tarehe ya kikomo (Sheria ya VAT).",
+"old": "Ndiyo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha mali",
+"rule": "H11"
+},
+"8f649a2d|1a7e258e99|1": {
+"answer": "Ukizaa watoto zaidi ya mmoja kwa pamoja (kama mapacha), likizo ya uzazi ni siku 100 zenye malipo. Kwa mtoto mmoja ni siku 84 zenye malipo; siku 84 za ziada mtoto akifa ndani ya mwaka.",
+"old": "Likizo ya uzazi ni siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja k",
+"rule": "H11"
+},
+"8f649a2d|c2c8839238|1": {
+"answer": "Ukizaa watoto zaidi ya mmoja kwa pamoja (kama mapacha), likizo ya uzazi ni siku 100 zenye malipo. Kwa mtoto mmoja ni siku 84 zenye malipo; siku 84 za ziada mtoto akifa ndani ya mwaka.",
+"old": "Likizo ya uzazi ni siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja k",
+"rule": "H11"
+},
+"8f649a2d|d187015353|1": {
+"answer": "Ukizaa watoto zaidi ya mmoja kwa pamoja (kama mapacha), likizo ya uzazi ni siku 100 zenye malipo. Kwa mtoto mmoja ni siku 84 zenye malipo; siku 84 za ziada mtoto akifa ndani ya mwaka.",
+"old": "Likizo ya uzazi ni siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja k",
+"rule": "H11"
+},
+"8f649a2d|d81c202b98|1": {
+"answer": "Ukizaa watoto zaidi ya mmoja kwa pamoja (kama mapacha), likizo ya uzazi ni siku 100 zenye malipo. Kwa mtoto mmoja ni siku 84 zenye malipo; siku 84 za ziada mtoto akifa ndani ya mwaka.",
+"old": "Likizo ya uzazi ni siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja k",
 "rule": "H11"
 },
 "92120351|63b893633e|1": {
@@ -337,6 +504,26 @@
 "old": "Kodi ya zuio kwa kazi za ujenzi: kwa huduma za kitaalamu zinazohusisha ujenzi (m",
 "rule": "H11"
 },
+"b964d11a|6754b85da7|1": {
+"answer": "Hapana: mifugo hai imesamehewa VAT, pamoja na nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"b964d11a|b149850f16|1": {
+"answer": "Hapana: mifugo hai imesamehewa VAT, pamoja na nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"b964d11a|df0042a4a5|1": {
+"answer": "Hapana: mifugo hai imesamehewa VAT, pamoja na nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"b964d11a|f44d0eb8bb|1": {
+"answer": "Hapana: mifugo hai imesamehewa VAT, pamoja na nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
 "b9e84a68|8aaabaa66f|1": {
 "answer": "Taarifa ya ugonjwa wa kazini ina hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi, kwa hiyo muda mrefu zaidi kutoka utambuzi hadi WCF ni hadi siku 21 za kazi. Madai ya fidia yawasilishwe ndani ya miezi 12 tangu ajali au kugunduliwa ugonjwa.",
 "old": "Kifo kinachotokana na ajali au ugonjwa wa kazini kinajulishwa kwa mwajiri au kwa",
@@ -496,6 +683,26 @@
 "answer": "Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi. Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000; tawi la kampuni hulipa kwa halmashauri ambako tawi lipo.",
 "old": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye l",
 "rule": "H10"
+},
+"ece900a2|52fd03ba75|1": {
+"answer": "Ndiyo: kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pensheni (miaka 60) na aliyelipa angalau michango 180 ya kila mwezi.",
+"old": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka",
+"rule": "H11"
+},
+"ece900a2|5ee8ebeb30|1": {
+"answer": "Ndiyo: kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pensheni (miaka 60) na aliyelipa angalau michango 180 ya kila mwezi.",
+"old": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka",
+"rule": "H11"
+},
+"ece900a2|6d7284a8e5|1": {
+"answer": "Ndiyo: kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pensheni (miaka 60) na aliyelipa angalau michango 180 ya kila mwezi.",
+"old": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka",
+"rule": "H11"
+},
+"ece900a2|b43cbdd3ec|1": {
+"answer": "Ndiyo: kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pensheni (miaka 60) na aliyelipa angalau michango 180 ya kila mwezi.",
+"old": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka",
+"rule": "H11"
 },
 "f187258a|5928c7bb4c|1": {
 "answer": "Kwa kuachishwa kazi isivyo halali kwa sababu na utaratibu wote, fidia ni mshahara wa miezi 12 hadi 20. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio wa haki; 12 hadi 18 kwa sababu isiyo ya haki; 12 hadi 24 kwa ubaguzi au unyanyasaji.",
@@ -1203,11 +1410,23 @@
 "ok",
 ""
 ],
+"H11|03f12f31": [
+"dropped",
+"asks about 'uzembe mkubwa' (gross negligence); the declared fact speaks of gross misconduct or intent (utovu mkubwa wa nidhamu au makusudi): an adjacent question"
+],
 "H11|0571692e": [
 "ok",
 ""
 ],
 "H11|078159c5": [
+"ok",
+""
+],
+"H11|0af1adaf": [
+"ok",
+""
+],
+"H11|0d86f97f": [
 "ok",
 ""
 ],
@@ -1235,11 +1454,23 @@
 "dropped",
 "asks whether the SELLER's fine is 20% of sales; the declared fact states no rate (the 20% fact handed as non-answering concerns the buyer); declared key does not answer the asked figure"
 ],
+"H11|15a29235": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
 "H11|16ddd032": [
 "ok",
 ""
 ],
 "H11|18834303": [
+"ok",
+""
+],
+"H11|18be591a": [
+"ok",
+""
+],
+"H11|1d4a1f68": [
 "ok",
 ""
 ],
@@ -1251,6 +1482,10 @@
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
+"H11|24ca42e6": [
+"ok",
+""
+],
 "H11|251a1211": [
 "ok",
 ""
@@ -1259,7 +1494,15 @@
 "ok",
 ""
 ],
+"H11|2561c540": [
+"ok",
+""
+],
 "H11|278c75f0": [
+"ok",
+""
+],
+"H11|28b86aa6": [
 "ok",
 ""
 ],
@@ -1268,6 +1511,10 @@
 ""
 ],
 "H11|2b37801e": [
+"ok",
+""
+],
+"H11|2c935d6e": [
 "ok",
 ""
 ],
@@ -1315,6 +1562,10 @@
 "ok",
 ""
 ],
+"H11|4016b0bd": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
 "H11|40338487": [
 "ok",
 ""
@@ -1327,11 +1578,27 @@
 "ok",
 ""
 ],
+"H11|43e5dcbd": [
+"ok",
+""
+],
+"H11|464e4107": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
 "H11|46ccbc8c": [
 "dropped",
 "handed 'non-answering' fact says a one-member company is set up by 1 shareholder, which answers the asked wording; declared key puts the directors rule first"
 ],
+"H11|49b615f5": [
+"dropped",
+"the handed 'non-answering' fact (reduce the amount withheld on the return only with a valid certificate) also answers how the certificate is used on the return; the key is not unique"
+],
 "H11|4add35ed": [
+"ok",
+""
+],
+"H11|4b440aa8": [
 "ok",
 ""
 ],
@@ -1379,6 +1646,10 @@
 "ok",
 ""
 ],
+"H11|5a9095c7": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
 "H11|5b605dd9": [
 "ok",
 ""
@@ -1391,6 +1662,18 @@
 "ok",
 ""
 ],
+"H11|5d10ed63": [
+"ok",
+""
+],
+"H11|5deb4157": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|60a1ce2b": [
+"ok",
+""
+],
 "H11|62f34278": [
 "ok",
 ""
@@ -1398,6 +1681,10 @@
 "H11|63c6d550": [
 "ok",
 ""
+],
+"H11|68dd953d": [
+"dropped",
+"handed 'non-answering' fact says the NSSF penalty is counted every month or part of a month, which answers 'does the penalty increase'; the key is not unique"
 ],
 "H11|6a45d61b": [
 "ok",
@@ -1410,6 +1697,10 @@
 "H11|6f42847b": [
 "ok",
 ""
+],
+"H11|706b24d3": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
 ],
 "H11|70d71b6d": [
 "ok",
@@ -1424,6 +1715,10 @@
 ""
 ],
 "H11|751e387b": [
+"ok",
+""
+],
+"H11|768fca22": [
 "ok",
 ""
 ],
@@ -1455,6 +1750,10 @@
 "ok",
 ""
 ],
+"H11|86111f63": [
+"ok",
+""
+],
 "H11|86e2fd6b": [
 "ok",
 ""
@@ -1462,6 +1761,10 @@
 "H11|8784a4e9": [
 "ok",
 ""
+],
+"H11|8a261091": [
+"dropped",
+"asks whether a refused VAT refund can be reviewed; the declared fact only lists which decisions are 'tax decisions' and never says review is possible"
 ],
 "H11|8b498691": [
 "ok",
@@ -1472,6 +1775,22 @@
 "reply rewritten from the shown text (4 leg(s))"
 ],
 "H11|8d390ca9": [
+"ok",
+""
+],
+"H11|8dd838dc": [
+"ok",
+""
+],
+"H11|8e57afcc": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|8f649a2d": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|90f27604": [
 "ok",
 ""
 ],
@@ -1490,6 +1809,10 @@
 "H11|993ae63a": [
 "ok",
 ""
+],
+"H11|99a6c7aa": [
+"dropped",
+"the handed 'non-answering' fact is the one that equates severance with malipo ya kuachishwa kazi (it answers the naming question); declared key inverted"
 ],
 "H11|99be13fc": [
 "fixed",
@@ -1512,6 +1835,10 @@
 ""
 ],
 "H11|a05f9062": [
+"ok",
+""
+],
+"H11|a0bd5171": [
 "ok",
 ""
 ],
@@ -1583,6 +1910,14 @@
 "ok",
 ""
 ],
+"H11|b182ae79": [
+"dropped",
+"two 3-month contracts total exactly 6 months, not 'chini ya miezi 6', so the reply 'hana ulinzi' misapplies the rule; the handed non-answering fact says the same thing as the declared one"
+],
+"H11|b1ff780b": [
+"ok",
+""
+],
 "H11|b3b2f540": [
 "ok",
 ""
@@ -1594,6 +1929,10 @@
 "H11|b944e2b3": [
 "ok",
 ""
+],
+"H11|b964d11a": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
 ],
 "H11|b9e84a68": [
 "fixed",
@@ -1607,6 +1946,10 @@
 "ok",
 ""
 ],
+"H11|bc6ae064": [
+"ok",
+""
+],
 "H11|bce1d799": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
@@ -1615,11 +1958,23 @@
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
+"H11|be9458dc": [
+"ok",
+""
+],
 "H11|c2393464": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
+"H11|c272cf00": [
+"ok",
+""
+],
 "H11|c2891635": [
+"ok",
+""
+],
+"H11|c3b12a3b": [
 "ok",
 ""
 ],
@@ -1642,6 +1997,18 @@
 "H11|cfd9e02a": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
+],
+"H11|d2cdd123": [
+"ok",
+""
+],
+"H11|d3114864": [
+"ok",
+""
+],
+"H11|d66f7459": [
+"ok",
+""
 ],
 "H11|da4011e4": [
 "ok",
@@ -1675,6 +2042,10 @@
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
+"H11|e588674c": [
+"ok",
+""
+],
 "H11|e6384334": [
 "ok",
 ""
@@ -1683,9 +2054,17 @@
 "ok",
 ""
 ],
+"H11|ec932b78": [
+"dropped",
+"asks WHEN the CMA award is paid; the declared fact gives the compensation amounts, not a payment time: adjacent question"
+],
 "H11|ecb22923": [
 "ok",
 ""
+],
+"H11|ece900a2": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
 ],
 "H11|f27253be": [
 "fixed",
@@ -1712,6 +2091,10 @@
 "reply rewritten from the shown text (4 leg(s))"
 ],
 "H11|f8fc565b": [
+"ok",
+""
+],
+"H11|f9fb3b43": [
 "ok",
 ""
 ],
