@@ -628,6 +628,15 @@ def a24(r, B=None):
 ALL_CHECKS = CHECKS + [("A20_no_dangling_back_reference_start", a20), ("A21_reply_answers_this_question", a21), ("A22_list_entry_lead", a22), ("A23_every_part_answered_or_s1", a23), ("A24_asked_limb_present", a24)]
 
 
+def _w6_checks():
+    """ALL_CHECKS + the W6 gold-vs-served checks (A25-A29, scripts/qwen17/w6_gold_checks.py): they apply to NEW rows only (ids q20_*), so every older audit of an older dataset is unchanged."""
+    import w6_gold_checks as GC
+    return ALL_CHECKS + GC.GOLD_CHECKS
+
+
+W6_CHECKS = _w6_checks()
+
+
 ABSTAIN_CEILING = 0.20           # H14 (founder, 2026-12-20): the share of the TRAIN split's ANSWER rows whose target is covers = false
 
 

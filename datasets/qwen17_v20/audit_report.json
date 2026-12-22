@@ -1,5 +1,5 @@
 {
- "rows": 10228,
+ "rows": 10176,
  "checks": {
   "A1_answer_numbers_in_facts": {
    "failures": 0,
@@ -92,40 +92,56 @@
   "A24_asked_limb_present": {
    "failures": 0,
    "examples": []
+  },
+  "A25_no_superseded_term_in_gold": {
+   "failures": 0,
+   "examples": []
+  },
+  "A26_served_answering_sentence_kept": {
+   "failures": 0,
+   "examples": []
+  },
+  "A27_lead_is_the_asked_entry": {
+   "failures": 0,
+   "examples": []
+  },
+  "A29_two_part_ask_both_parts_present": {
+   "failures": 0,
+   "examples": []
   }
  },
  "failures": 0,
  "capture_dates": [
   {
-   "id": "q20_01026",
+   "id": "q20_01016",
    "answer": "Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuorodheshwa (sharti la asilimia 25 la hisa kwa umma ni la tangu 1 "
   },
   {
-   "id": "q20_01060",
+   "id": "q20_01048",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
-   "id": "q20_01433",
+   "id": "q20_01415",
    "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
   },
   {
-   "id": "q20_01481",
+   "id": "q20_01458",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
-   "id": "q20_01503",
+   "id": "q20_01478",
    "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
   },
   {
-   "id": "q20_01546",
+   "id": "q20_01518",
    "answer": "Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuorodheshwa (sharti la asilimia 25 la hisa kwa umma ni la tangu 1 "
   },
   {
-   "id": "q20_01752",
+   "id": "q20_01714",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
-   "id": "q20_01810",
+   "id": "q20_01770",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
@@ -331,13 +347,13 @@
  ],
  "dataset_checks": {
   "H14_abstain_ceiling": {
-   "answer_rows": 2608,
-   "abstain_rows": 503,
+   "answer_rows": 2556,
+   "abstain_rows": 493,
    "share": 0.1929,
    "ceiling": 0.2,
    "ok": true
   }
  },
- "dataset_sha256": "5ff92a6a4b545e93199a9478589323c25ac06f899fe0d91743cb8ff0a9606a7f",
+ "dataset_sha256": "d8acc6b918f85202a88ae51ca8b525d0d660427b4afe5b833415e599ad777ad7",
  "capture_date_rows": 58
 }

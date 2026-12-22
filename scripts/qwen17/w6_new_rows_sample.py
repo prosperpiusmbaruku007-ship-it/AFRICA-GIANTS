@@ -66,6 +66,7 @@ def main(argv):
                "rule": "NEW rows of datasets/qwen17_v20/train.jsonl (id not in datasets/qwen17_v19 train or valid); seed = first 8 hex of the sha256 of the sorted NEW-row id list; strata = rule families"},
               io.open(JSON_PATH, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     md = FS.render_md(by_id, out["picks"], out["new_ids_sha256"], out["seed"]).replace("# Founder sample: 30 rows drawn after the final rebuild", "# Founder review: 30 NEW W6 rows (random, seeded)")
+    md = md.replace("Dataset sha256 `%s` (train+valid)" % out["new_ids_sha256"], "New-row id-list sha256 `%s` (the sha256 of the sorted list of the NEW row ids, newline-joined; it is NOT a dataset hash: the dataset sha256 of the build is in datasets/qwen17_v20/audit_report.json)" % out["new_ids_sha256"])
     io.open(MD_PATH, "w", encoding="utf-8", newline="\n").write(md)
     print("NEW rows %d; seed %d; wrote %s and %s" % (out["n_new"], out["seed"], JSON_PATH, MD_PATH))
     return 0

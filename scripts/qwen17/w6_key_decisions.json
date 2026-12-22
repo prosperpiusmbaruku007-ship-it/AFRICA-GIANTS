@@ -1,0 +1,32 @@
+{
+ "what": "W6 declared-key audit (founder 2026-12-22, the #26 class). The automated screen (w6_gold_checks.key_flags + A25-A29 over every new H10/H11/H12 situation) flagged 100 situations (H10 25, H11 70, H12 5); the 70 H11 ones were READ by hand against the served texts (question, declared fact, handed fact). Situations below are DROPPED: the handed 'non-answering' fact answers the question, or the declared fact does not answer it, or the reply drops a part. Situation ids are stable across builds (derived from the authored item ids). 'rs:' = an R-set wording (q20_01227 'BOS ni nini': a part the facts do not answer and the reply does not mark). 'rs:employment_terms:80' is the R-SET sibling of the #26 wording (the same bereavement question answered with the paternity fact), found by searching every new row for the wording; R-set rows were not otherwise audited by hand.",
+ "drop_situations": [
+  "h11:company_registration:61",
+  "h11:company_registration:87",
+  "h11:employment_terms:76",
+  "h11:employment_terms:80",
+  "h11:employment_terms:64",
+  "h11:licence_paye_sdl:47",
+  "h11:nssf:86",
+  "h11:register_balance:99",
+  "h11:rural_slang_twoinone:88",
+  "h11:vat:65",
+  "h11:wcf_osha:28",
+  "h11:wcf_osha:48",
+  "h11:wcf_osha:51",
+  "h11:wcf_osha:64",
+  "h11:wcf_osha:65",
+  "h11:wcf_osha:80",
+  "h11:wcf_osha:84",
+  "rs:company_registration:62",
+  "rs:employment_terms:80"
+ ],
+ "reviewed_by_hand": {
+  "H11_flagged": 70,
+  "H10_flagged_read": 14,
+  "H10_flagged_total": 25,
+  "H12_flagged_read": 0,
+  "H12_flagged_total": 5
+ },
+ "not_reviewed_by_hand": "the 328 situations the screen did NOT flag (H10 48, H11 136, H12 114) and the 11 H10 and 5 H12 flagged situations not read: the screen is lexical and cannot see a synonym (the #26 'nimefiwa' case is found only because a score ratio happened to flag it)"
+}

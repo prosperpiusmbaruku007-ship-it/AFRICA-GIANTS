@@ -3,7 +3,7 @@
  "base": "datasets/qwen17_v19",
  "replay_n": 2500,
  "replay": {
-  "rows": 2791,
+  "rows": 2781,
   "answers": 752,
   "abstain": 167,
   "audit_failures": {},
@@ -33,13 +33,13 @@
    "U12": 1
   }
  },
- "new_train_rows": 2114,
+ "new_train_rows": 2072,
  "new_withheld_rows": 476,
- "train_total": 5181,
+ "train_total": 5129,
  "valid_total": 5047,
  "ceiling": {
-  "answer_rows": 2608,
-  "abstain_rows": 503,
+  "answer_rows": 2556,
+  "abstain_rows": 493,
   "share": 0.1929,
   "ceiling": 0.2,
   "ok": true,
@@ -48,7 +48,7 @@
    "replay_n": 2500,
    "replay_answers": 752,
    "replay_abstain": 167,
-   "new_train_answers": 1879,
+   "new_train_answers": 1837,
    "new_train_abstain": 359
   }
  },
@@ -57,7 +57,7 @@
   "H11": 700,
   "H12": 178,
   "SC07": 51,
-  "AN01": 687,
+  "AN01": 645,
   "SF14": 116,
   "SF15": 59,
   "SF16": 60
@@ -96,19 +96,19 @@
  },
  "h10": {
   "core_rows_train": 214,
-  "authored_quads": 29,
-  "derived_quads": 37,
+  "authored_quads": 28,
+  "derived_quads": 38,
   "triples": 8
  },
  "h11": {
   "abstain_rows": 140,
   "answer_rows": 560,
-  "band_high_share_abstain": 0.45,
-  "band_high_share_answer": 0.78
+  "band_high_share_abstain": 0.464,
+  "band_high_share_answer": 0.804
  },
  "h12": {
   "one_fact_abstain": 89,
-  "one_fact_answer": 766
+  "one_fact_answer": 739
  },
  "sub_pattern_split": {
   "train|ADJACENT_ASPECT|abstain": 233,
@@ -143,14 +143,14 @@
  },
  "register_balance": {
   "before": {
-   "business_market": 0.374,
-   "formal": 0.311,
-   "rural_conversational": 0.315
+   "business_market": 0.383,
+   "formal": 0.306,
+   "rural_conversational": 0.311
   },
   "after": {
-   "business_market": 0.374,
-   "formal": 0.311,
-   "rural_conversational": 0.315
+   "business_market": 0.383,
+   "formal": 0.306,
+   "rural_conversational": 0.311
   },
   "rset_dropped": 0
  },
@@ -801,24 +801,28 @@
   ]
  },
  "row_drop_reasons": {
-  "audit:A10": 228,
-  "situation_dropped:H10": 52,
+  "audit:A10": 227,
+  "situation_dropped:H10": 59,
+  "check_row:not_verbatim": 60,
   "paraphrase_guard_flagged": 164,
   "sealed_exact": 14,
   "duplicate_of_base": 18,
-  "situation_dropped:H11": 45,
-  "audit:A16": 40,
+  "situation_dropped:H11": 58,
+  "audit:A26": 51,
   "audit:A12": 33,
   "audit:A4": 29,
   "check_row:authority_text": 12,
   "audit:A8": 6,
   "sealed_v20_exact_hash": 6,
   "sealed_8gram": 12,
+  "audit:A27": 20,
+  "audit:A29": 6,
   "situation_dropped:SC07": 8,
   "check_row:polar_no_lead": 3,
-  "situation_dropped:H12": 89,
+  "audit:A16": 32,
+  "situation_dropped:H12": 114,
   "audit:A20": 4,
-  "situation_dropped:RSET": 167,
+  "situation_dropped:RSET": 206,
   "check_row:too_long": 1,
   "audit:A23": 1,
   "situation_dropped:SF14": 3
@@ -1252,8 +1256,8 @@
     "short_by": 0
    }
   },
-  "replay_rows_total": 2917,
-  "train_total": 5181
+  "replay_rows_total": 2907,
+  "train_total": 5129
  },
  "sealed_v20_manifest_hash_drops": {
   "rows": 6,
@@ -1277,14 +1281,30 @@
   "thin_cell": true,
   "reason": "THIN CELL BY DESIGN: the SCOPE_TRAP situations that survive the filters (H11 scope traps + SC07 pairs) are few; 22+ of their abstain rows go to the withheld H13 file (>= 20 needed there), so the train share is below the 10% composition target. H11 ADJACENT_ASPECT situations are never trimmed to meet a ratio."
  },
+ "key_audit_dropped_situations": [
+  "h11:company_registration:61",
+  "h11:company_registration:87",
+  "h11:employment_terms:76",
+  "h11:employment_terms:80",
+  "h11:licence_paye_sdl:47",
+  "h11:nssf:86",
+  "h11:register_balance:99",
+  "h11:rural_slang_twoinone:88",
+  "h11:vat:65",
+  "h11:wcf_osha:64",
+  "h11:wcf_osha:80",
+  "h11:wcf_osha:84",
+  "rs:employment_terms:80"
+ ],
+ "gold_fixes_applied": 60,
  "replay_abstain_surplus_trim": {
-  "share_before": 0.1999,
+  "share_before": 0.2032,
   "trimmed": {
    "AN13": 3,
-   "H08": 20
+   "H08": 30
   },
   "share_after": 0.1929,
-  "rows_trimmed": 23
+  "rows_trimmed": 33
  },
  "retrieval_finding": {
   "expected": {

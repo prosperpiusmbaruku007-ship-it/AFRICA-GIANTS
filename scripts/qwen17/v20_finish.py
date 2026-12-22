@@ -31,7 +31,7 @@ def _setup():
 def audit():
     AD = _setup()
     import build_dataset as B                                                       # noqa: N813
-    return AD.run(OUTDIR, B, checks=AD.ALL_CHECKS)
+    return AD.run(OUTDIR, B, checks=AD.W6_CHECKS)
 
 
 def grid():

@@ -198,6 +198,7 @@ def main(argv=None):
     import v18_authored as VA
     import answer_statements as AS
     import audit_dataset as AD
+    import w6_gold_checks as GC
     import v19_select as VS
     import v19_parts as VP
     import outputs as O
@@ -256,6 +257,9 @@ def main(argv=None):
         BV19.apply_selection_fixes(B, AD, VS, rows, post)
         BV.post_fix(B, rows, post)
         BV19.apply_part_fixes(B, AD, VP, rows, post)
+        for r in rows:
+            if GC.fix_row(r):                                                          # W6 gold-vs-served fixes (superseded name, asked entry first): the reply changes, the checks then judge it
+                post["w6_gold_fix"] += 1
 
     def row_failure(r):
         key = (r["kind"], B.norm(r["question"]), r["messages"][-1]["content"][:120] if r["kind"] == "understand" else tuple(r["facts"]))
@@ -275,7 +279,7 @@ def main(argv=None):
         fl = B.check_row(r)
         if fl:
             return "check_row:" + fl[0].split(":")[0]
-        bad = [name for name, fn in AD.ALL_CHECKS if fn(r, B)]
+        bad = [name for name, fn in AD.W6_CHECKS if fn(r, B)]
         if bad:
             return "audit:" + bad[0].split("_")[0]
         return None
@@ -300,8 +304,14 @@ def main(argv=None):
             ok.append(s)
         return ok
 
+    dec_keys = json.load(io.open(os.path.join(HERE, "w6_key_decisions.json"), encoding="utf-8"))
+    KEY_DROP = set(dec_keys["drop_situations"])                                      # the hand-read declared-key audit (w6_key_decisions.json): situations whose handed non-answering fact answers, or whose declared fact does not
+    key_dropped = []
     sits = vet(sits)
     rset_sits_all = vet(rset_sits_all)
+    key_dropped = sorted(x.id for x in sits + rset_sits_all if x.id in KEY_DROP)
+    sits = [x for x in sits if x.id not in KEY_DROP]
+    rset_sits_all = [x for x in rset_sits_all if x.id not in KEY_DROP]
     sf_sits = vet(sf_sits)
     print("surviving situations: new %d, rset %d, safety %d; skipped reasons: %s" % (len(sits), len(rset_sits_all), len(sf_sits), {k: len(v) for k, v in C.skipped.items()}))
     return _finish(locals())
@@ -454,7 +464,7 @@ def _assemble(L):
     replay_fail = collections.Counter()
     ok_train = []
     for r in old_train:
-        bad = [name for name, fn in AD.ALL_CHECKS if r["kind"] == "answer" and fn(r, B)]
+        bad = [name for name, fn in AD.W6_CHECKS if r["kind"] == "answer" and fn(r, B)]
         if bad:
             replay_fail[bad[0].split("_")[0]] += 1
         else:
@@ -491,7 +501,7 @@ def _assemble(L):
     final_audit_dropped = []
 
     for _round in range(4):                                                           # the audit is the LAST word: a new row that fails it now (after every fix, id and filter) is removed with its situation, never shipped
-        bad = {r["id"] for r in new_train_rows + new_withheld_rows if [1 for _n, fn in AD.ALL_CHECKS if fn(r, B)] or r.get("template") in STANDALONE_AUDIT_DROPS}
+        bad = {r["id"] for r in new_train_rows + new_withheld_rows if [1 for _n, fn in AD.W6_CHECKS if fn(r, B)] or r.get("template") in STANDALONE_AUDIT_DROPS}
         if not bad:
             break
         final_audit_dropped += sorted(bad)
@@ -592,7 +602,7 @@ def _write(L):
            "h11": {"abstain_rows": len(h11_ab), "answer_rows": len(h11_an), "band_high_share_abstain": round(band_ab, 3), "band_high_share_answer": round(band_an, 3)},
            "h12": {"one_fact_abstain": len(one_ab), "one_fact_answer": len(one_an)}, "sub_pattern_split": {"%s|%s|%s" % k: v for k, v in sorted(sub.items())}, "h13_withheld": h13, "register_balance": L["regrep"],
            "skipped_by_reason": {k: len(v) for k, v in sorted(C.skipped.items())}, "skipped_ids": {k: v for k, v in sorted(C.skipped.items()) if k in ("polar_no_lead", "mined_distractor_confusable")},
-           "row_drop_reasons": dict(L["drop_reason"]), "paraphrase_guard_dropped": L["npg"], "near_duplicate_of_valid_dropped": len(L["leak"]), "safety_replay_fill": L["sfill_rep"], "situations_dropped_after_final_filters": L["broken"], "new_rows_dropped_by_the_final_audit": L["final_audit_dropped"], "valid_rows_dropped": L.get("valid_dropped", []), "triple_decisions": L["dec"], "replay_to_floor": {"families_topped_up": L["topup"], "replay_rows_total": len(L["replay"]), "train_total": len(L["train"])}, "sealed_v20_manifest_hash_drops": {"rows": len(L["sv20_hits"]), "authored_template_ids": sorted(set(L["sv20_hits"])), "note": "dropped by one-way hash match against eval/sealed_v20/MANIFEST.json; the sealed text was never opened"}, "scope_trap_rebalance": L.get("st_rebalance"), "replay_abstain_surplus_trim": L.get("replay_trim"),
+           "row_drop_reasons": dict(L["drop_reason"]), "paraphrase_guard_dropped": L["npg"], "near_duplicate_of_valid_dropped": len(L["leak"]), "safety_replay_fill": L["sfill_rep"], "situations_dropped_after_final_filters": L["broken"], "new_rows_dropped_by_the_final_audit": L["final_audit_dropped"], "valid_rows_dropped": L.get("valid_dropped", []), "triple_decisions": L["dec"], "replay_to_floor": {"families_topped_up": L["topup"], "replay_rows_total": len(L["replay"]), "train_total": len(L["train"])}, "sealed_v20_manifest_hash_drops": {"rows": len(L["sv20_hits"]), "authored_template_ids": sorted(set(L["sv20_hits"])), "note": "dropped by one-way hash match against eval/sealed_v20/MANIFEST.json; the sealed text was never opened"}, "scope_trap_rebalance": L.get("st_rebalance"), "key_audit_dropped_situations": L.get("key_dropped"), "gold_fixes_applied": dict(L.get("post") or {}).get("w6_gold_fix", 0), "replay_abstain_surplus_trim": L.get("replay_trim"),
            "retrieval_finding": _retrieval_finding(L), "nnk_wordings_unread_by_production_readers": sorted(i["id"] for i in L["items"] if i.get("amount_unread_by_production_readers")), "problems": problems}
     os.makedirs(out_dir, exist_ok=True)
     rep["valid_rows_dropped"] = []                                                  # the VALID split is kept byte for byte (brief section 5); nothing is ever dropped from it

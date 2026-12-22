@@ -1,0 +1,159 @@
+{
+ "dataset_sha256": "5ff92a6a4b545e93199a9478589323c25ac06f899fe0d91743cb8ff0a9606a7f",
+ "seed": 1610164842,
+ "n": 30,
+ "picks": [
+  {
+   "id": "q17_13240",
+   "family": "AB",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_03478",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_09937",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_02139",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_16376",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_11429",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_00841",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_01227",
+   "family": "AN",
+   "verdict": "reject: the gold says \"ORS\" while the served fact says \"BOS (zamani ORS)\"; also \"BOS ni nini\" is not answered or marked unknown."
+  },
+  {
+   "id": "q19_02827",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_11132",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_01903",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_05333",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_02016",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_10864",
+   "family": "CV",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_16562",
+   "family": "CV",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_00686",
+   "family": "H",
+   "verdict": "reject: asked for the application fee; the reply leads with the annual maintenance fee (5,000) before the application fee (15,000); lead with the asked entry."
+  },
+  {
+   "id": "q20_00148",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_05299",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_00294",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q19_00332",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q20_00191",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_01663",
+   "family": "RT",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_12713",
+   "family": "SC",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_00663",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_01027",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_00079",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_00721",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_03434",
+   "family": "TN",
+   "verdict": "approve"
+  },
+  {
+   "id": "q17_13463",
+   "family": "U",
+   "verdict": "approve"
+  },
+  {
+   "id": "q18_12318",
+   "family": "U",
+   "verdict": "approve"
+  }
+ ],
+ "recorded_by": "founder",
+ "recorded_date": "2026-12-22"
+}
