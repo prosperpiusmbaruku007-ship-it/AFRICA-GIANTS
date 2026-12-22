@@ -16,6 +16,7 @@
 "h11:wcf_osha:71": "vague fragment 'taarifa ya ajali kazini': the handed 'non-answering' fact (how to report: Form WCN-1, oral/written) answers it as much as the declared deadline fact; key not unique",
 "h12:vat:84": "asks the threshold BEFORE it was raised; the declared fact states only the current threshold (since 1 July 2023), so the asked past value is not in the shown text",
 "h12:wcf_osha:76": "asks whether WCF and SDL are collected by one institution; the declared fact says only that WCF is paid to the WCF fund and never says who collects SDL: adjacent question",
+"rs:employment_terms:129": "asks whether a worker can represent HIMSELF at CMA; the declared fact lists who may represent a party (union member, lawyer, a personal representative chosen by the worker) and never says self-representation is allowed: adjacent question",
 "rs:sc07_fidia:74": "asks WHO awards compensation for unfair dismissal; the declared fact gives only the month bands, never the awarding body (the fact that does is not shown): adjacent question",
 "rs:vat:78": "asks the TZS value of ONE currency point; the declared fact gives only ranges (alama 50 hadi 100 = TZS 1,000,000 hadi 2,000,000), the per-point value is in another fact and would need arithmetic",
 "rs:wcf_osha:54": "two-part question (what happens next for WCF after an occupational disease); the declared fact only covers the OSHA licence renewal period and says nothing about WCF steps: the asked part is not answered"
@@ -56,6 +57,11 @@
 "old": "Kila anayefanya biashara Tanzania anahitaji leseni halali ya biashara hiyo, na l",
 "rule": "RSET"
 },
+"0b237174|62ad8172ad|1": {
+"answer": "Mwajiri analipa michango ya WCF moja kwa moja kwa Mfuko wa WCF kupitia mfumo wake wa mtandaoni, si kwa TRA; mfanyakazi hachangii WCF. Sina taarifa kuhusu kile OSHA wanachohitaji kwenye ukweli niliopewa.",
+"old": "Mwajiri analipa michango ya WCF moja kwa moja kwa Mfuko wa WCF kupitia mfumo wak",
+"rule": "RSET"
+},
 "0cb2fab7|5583d68258|1": {
 "answer": "Kwa huduma za kitaalamu zinazohusisha ujenzi (mfano usanifu, uhandisi, usimamizi), kiwango cha kodi ya zuio kwa mkazi ni 5%; Sheria ya Kodi ya Mapato inasema kiasi kinachokatwa kinahesabiwa kwa uwiano wa 3:2 kati ya vifaa na huduma.",
 "old": "Kodi ya zuio kwa kazi za ujenzi: kwa huduma za kitaalamu zinazohusisha ujenzi (m",
@@ -80,6 +86,11 @@
 "answer": "Kwa kodi ya mapato, rekodi zihifadhiwe miaka 5 tangu mwisho wa mwaka wa mapato (kwa VAT: tangu mwisho wa kipindi cha kodi), ndani ya Tanzania.",
 "old": "Rekodi za biashara zihifadhiwe kwa miaka 5 tangu tarehe husika, ndani ya Tanzani",
 "rule": "H12"
+},
+"14da406d|6d6a745f1d|1": {
+"answer": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000; mauzo ya TZS 4,000,000 kamili hayazidi kiasi hicho. Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi.",
+"old": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye l",
+"rule": "RSET"
 },
 "152194c0|b64ab63f21|1": {
 "answer": "Hapana: VAT ya burudani haidaiwi. VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake pia haidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo.",
@@ -116,6 +127,11 @@
 "old": "Fao la kukosa ajira la NSSF hulipwa kwa mwanachama aliyeacha kuwa mwajiriwa kwa ",
 "rule": "RSET"
 },
+"21fec16c|b149850f16|1": {
+"answer": "Hapana: maziwa ya ng'ombe na mbuzi yamesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "RSET"
+},
 "225e8c49|285afd3a5b|1": {
 "answer": "Kwa kampuni, adhabu ya kuchelewa kuwasilisha ritani ni shilingi 300,000 kwa kila mwezi au sehemu ya mwezi ambao kosa linaendelea, au asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa kodi uliyokwisha kulipa, kutegemea kiasi kikubwa zaidi; kwa mtu binafsi ni shilingi 100,000.",
 "old": "Ukichelewa kuwasilisha ritani au kulipa kodi, unatozwa adhabu kila mwezi au sehe",
@@ -140,6 +156,11 @@
 "answer": "Hapana: korosho (visivyosindikwa) zimesamehewa VAT, pamoja na mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Hapana. Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, mat",
 "rule": "H11"
+},
+"24e75289|411adadb8d|1": {
+"answer": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya mshahara wake wa mwezi wakati wa ajali. Sina taarifa kuhusu kama OSHA inalipa fidia kwenye ukweli niliopewa.",
+"old": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya ",
+"rule": "RSET"
 },
 "26530dbf|9195b7ba4a|1": {
 "answer": "Faini ya kampuni ya kigeni inayofanya biashara Tanzania ni TZS 70,000 kwa kila mwezi au sehemu ya mwezi ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili. Sina taarifa kuhusu faini ya kampuni ya ndani kwenye ukweli niliopewa.",
@@ -376,6 +397,11 @@
 "old": "Msaidizi chini ya GN 487A ni raia wa Tanzania anayemsaidia mgeni kufanya shughul",
 "rule": "RSET"
 },
+"600bc7d5|a33e8a2ab8|1": {
+"answer": "Aliyefanya kazi kwa mwajiri yuleyule zaidi ya mara moja kwa mwaka na jumla ya muda ikazidi miezi 6 ana haki ya likizo yenye malipo. Kwa huduma ya chini ya miezi 6 kwa mwajiri hakuna haki ya likizo yenye malipo, isipokuwa mfanyakazi wa msimu ana haki.",
+"old": "Mfanyakazi mwenye huduma ya chini ya miezi 6 kwa mwajiri hana haki ya likizo yen",
+"rule": "RSET"
+},
 "60d8f5dd|b9b8758f81|1": {
 "answer": "Kamusi hazina VAT: hazina VAT kamusi, ensaiklopidia, vitabu vilivyochapishwa na magazeti (kuanzia Sheria ya Fedha 2025, magazeti tu yanayochapishwa nchini na mwenye leseni chini ya Sheria ya Huduma za Habari). Sina taarifa kuhusu ramani kwenye ukweli huu.",
 "old": "Hazina VAT: kamusi, ensaiklopidia, vitabu vilivyochapishwa na magazeti (kuanzia ",
@@ -501,6 +527,11 @@
 "old": "Kuachishwa kazi isivyo haki: fidia ni miezi 6 hadi 12 kwa utaratibu usio sahihi,",
 "rule": "RSET"
 },
+"826d1527|98f7074236|1": {
+"answer": "Hapana: usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), wala mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, au mauzo yaliyotokana na kuacha shughuli moja kwa moja. Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au yatakayofanywa) pamoja na huduma ulizonunua kutoka nje ya nchi ambazo zingekuwa za kodi (Sheria ya VAT).",
+"old": "Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au ya",
+"rule": "RSET"
+},
 "827f04e5|6d6a745f1d|1": {
 "answer": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000; tawi la kampuni hulipa kwa halmashauri ambako tawi lipo. Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi.",
 "old": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye l",
@@ -616,6 +647,11 @@
 "old": "Mwajiri analipa michango ya WCF kwa njia ya mtandao kupitia portal.wcf.go.tz baa",
 "rule": "H12"
 },
+"981de2b4|a8a08030a2|1": {
+"answer": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000; mauzo ya TZS 4,000,000 kamili hayazidi kiasi hicho. Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi.",
+"old": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye l",
+"rule": "RSET"
+},
 "99be13fc|210504406c|1": {
 "answer": "Hapana, ahirisho hili halina tarehe ya kikomo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT kwa bidhaa za mtaji zilizotengenezwa nchini, kwa fomu na njia iliyoagizwa (Sheria ya VAT).",
 "old": "Ndiyo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha mali",
@@ -705,6 +741,11 @@
 "answer": "Hapana: mayai yamesamehewa VAT, pamoja na mifugo hai, nyama, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
+},
+"a3a13250|b657160e95|1": {
+"answer": "Mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; kisha mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi.",
+"old": "Ugonjwa wa kazini huripotiwa kwa hatua mbili: mfanyakazi amjulishe mwajiri ndani",
+"rule": "RSET"
 },
 "a42db635|a711634820|1": {
 "answer": "Kima cha chini kabisa cha mshahara kwa mwezi chini ya GN 605A ni TZS 80,000 (wafanyakazi wengine wa nyumbani); cha juu ni TZS 765,900 (sekta ya nishati, kampuni za kimataifa). TZS 175,000 ni kiwango cha kilimo na cha sekta yoyote isiyotajwa kwenye Agizo, si cha chini kabisa.",
@@ -831,6 +872,11 @@
 "old": "Ada ya ukaguzi wa umeme OSHA kwa VITUO VYA MAFUTA VIJIJINI (majaribio manne: Pol",
 "rule": "RSET"
 },
+"b06a5aaf|fa99c15dcd|1": {
+"answer": "Kwa mfanyakazi mwenye mshahara wa TZS 600,000, NSSF jumla ni TZS 120,000 (asilimia 20 ya mshahara wake), yaani asilimia 10 ya mwajiri (TZS 60,000) na asilimia 10 ya mfanyakazi (TZS 60,000).",
+"old": "Kwa kila mfanyakazi, NSSF ni asilimia 20 ya mshahara wake = TZS 120,000, yaani a",
+"rule": "RSET"
+},
 "b0d8cd99|1031a88a5c|1": {
 "answer": "Kwa huduma za kitaalamu zinazohusisha ujenzi (mfano usanifu, uhandisi, usimamizi), kiwango cha zuio kwa mkazi ni 5%; Sheria ya Kodi ya Mapato pia inasema kiasi kinachokatwa kinahesabiwa kwa uwiano wa 3:2 kati ya vifaa na huduma.",
 "old": "Kodi ya zuio kwa kazi za ujenzi: kwa huduma za kitaalamu zinazohusisha ujenzi (m",
@@ -854,6 +900,11 @@
 "b14e3578|93fbe9cc22|1": {
 "answer": "Kwa ankara ya TZS 5,000,000 ya bidhaa, VAT ya zuio ni TZS 150,000. VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12).",
 "old": "VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ",
+"rule": "RSET"
+},
+"b3d3f46b|9f3c7ed6ce|1": {
+"answer": "Kilimo (mazao na mifugo): TZS 175,000 kwa mwezi chini ya GN 605A. Baadhi ya viwango vya sekta nyingine: hoteli za nyota 5 na 4 TZS 375,000; baa, migahawa na hoteli za nyota moja na mbili TZS 195,000; uchimbaji na utafutaji wa madini TZS 695,000; benki za biashara TZS 733,000; ujenzi Daraja la I TZS 515,000; mawasiliano ya simu TZS 644,000; viwanda TZS 200,000; nishati ya kimataifa TZS 765,900.",
+"old": "Baadhi ya viwango vya kima cha chini kwa mwezi chini ya GN 605A: kilimo TZS 175,",
 "rule": "RSET"
 },
 "b42ed933|0e04b7379f|1": {
@@ -1046,6 +1097,11 @@
 "old": "Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha ",
 "rule": "H12"
 },
+"de916546|b657160e95|1": {
+"answer": "Mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi; mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa, kwa hiyo muda mrefu zaidi kutoka utambuzi hadi WCF ni hadi siku 21 za kazi.",
+"old": "Ugonjwa wa kazini huripotiwa kwa hatua mbili: mfanyakazi amjulishe mwajiri ndani",
+"rule": "RSET"
+},
 "e0e8074f|c12eb4d3c9|1": {
 "answer": "Hapana: kampuni binafsi (private company) kwa katiba yake inakataza mwaliko wa umma kununua hisa au hati fungani; pia inazuia uhamishaji wa hisa na inapunguza idadi ya wanachama hadi 50 (bila kuhesabu wafanyakazi wake).",
 "old": "Kampuni binafsi (private company) ni kampuni ambayo kwa katiba yake inazuia uham",
@@ -1109,6 +1165,11 @@
 "eacaf5e7|e0032aba99|1": {
 "answer": "Kwa mtu binafsi, adhabu ya kuchelewa kulipa PAYE ni TZS 100,000 (currency points 5) au asilimia 2.5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi, kinachozidi; kwa kampuni ni TZS 300,000 (currency points 15).",
 "old": "Ukichelewa kulipa PAYE, adhabu ni asilimia 2.5 ya kiasi ambacho hakijalipwa kwa ",
+"rule": "RSET"
+},
+"eb1ca7b7|c3dea0e5f4|1": {
+"answer": "Hapana: usihesabu mauzo ya mali ya mtaji; pia usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).",
+"old": "Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji,",
 "rule": "RSET"
 },
 "eb27b951|0136285e2f|1": {
@@ -3293,7 +3354,15 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|0aebc10c": [
+"ok",
+""
+],
 "RSET|0b146867": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|0b237174": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
@@ -3321,13 +3390,25 @@
 "ok",
 ""
 ],
+"RSET|115f3c25": [
+"ok",
+""
+],
 "RSET|12305050": [
+"ok",
+""
+],
+"RSET|1448f6bd": [
 "ok",
 ""
 ],
 "RSET|14918cdb": [
 "ok",
 ""
+],
+"RSET|14da406d": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|152194c0": [
 "fixed",
@@ -3397,6 +3478,10 @@
 "ok",
 ""
 ],
+"RSET|1f40146d": [
+"ok",
+""
+],
 "RSET|1f586ebd": [
 "ok",
 ""
@@ -3409,6 +3494,10 @@
 "ok",
 ""
 ],
+"RSET|21fec16c": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|225e8c49": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3416,6 +3505,14 @@
 "RSET|234f4f72": [
 "ok",
 ""
+],
+"RSET|23a5610d": [
+"dropped",
+"asks whether a worker can represent HIMSELF at CMA; the declared fact lists who may represent a party (union member, lawyer, a personal representative chosen by the worker) and never says self-representation is allowed: adjacent question"
+],
+"RSET|24e75289": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|24fdd3d9": [
 "ok",
@@ -3513,6 +3610,10 @@
 "ok",
 ""
 ],
+"RSET|4135a6e1": [
+"ok",
+""
+],
 "RSET|415de250": [
 "ok",
 ""
@@ -3528,6 +3629,10 @@
 "RSET|44bc3559": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|47473fad": [
+"ok",
+""
 ],
 "RSET|4b313142": [
 "ok",
@@ -3601,6 +3706,10 @@
 "ok",
 ""
 ],
+"RSET|600bc7d5": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|60ba8c93": [
 "ok",
 ""
@@ -3654,6 +3763,10 @@
 ""
 ],
 "RSET|68e1e244": [
+"ok",
+""
+],
+"RSET|68f3a6ad": [
 "ok",
 ""
 ],
@@ -3729,6 +3842,10 @@
 "ok",
 ""
 ],
+"RSET|7c8eea2d": [
+"ok",
+""
+],
 "RSET|7d638922": [
 "ok",
 ""
@@ -3769,6 +3886,14 @@
 "ok",
 ""
 ],
+"RSET|826d1527": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|82d0cf4b": [
+"ok",
+""
+],
 "RSET|83450ee6": [
 "ok",
 ""
@@ -3785,11 +3910,19 @@
 "ok",
 ""
 ],
+"RSET|8a531bb4": [
+"ok",
+""
+],
 "RSET|8a7dbd97": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|8cde3c1d": [
+"ok",
+""
+],
+"RSET|8d211a13": [
 "ok",
 ""
 ],
@@ -3821,6 +3954,10 @@
 "ok",
 ""
 ],
+"RSET|9417d6b6": [
+"ok",
+""
+],
 "RSET|95071610": [
 "ok",
 ""
@@ -3832,6 +3969,10 @@
 "RSET|97f09479": [
 "ok",
 ""
+],
+"RSET|981de2b4": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|9918ef8d": [
 "ok",
@@ -3850,6 +3991,10 @@
 ""
 ],
 "RSET|9ab02e45": [
+"ok",
+""
+],
+"RSET|9bbb5501": [
 "ok",
 ""
 ],
@@ -3876,6 +4021,10 @@
 "RSET|a25a2908": [
 "ok",
 ""
+],
+"RSET|a3a13250": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|a696e2dd": [
 "ok",
@@ -3905,6 +4054,10 @@
 "ok",
 ""
 ],
+"RSET|ac761833": [
+"ok",
+""
+],
 "RSET|ae8401af": [
 "ok",
 ""
@@ -3924,6 +4077,14 @@
 "RSET|b02971a2": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|b06a5aaf": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|b122137f": [
+"ok",
+""
 ],
 "RSET|b124e96a": [
 "ok",
@@ -3953,6 +4114,10 @@
 "ok",
 ""
 ],
+"RSET|b3d3f46b": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|b3fc85e6": [
 "ok",
 ""
@@ -3972,6 +4137,10 @@
 "RSET|b5ae1989": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|b5cc3a75": [
+"ok",
+""
 ],
 "RSET|b797a300": [
 "ok",
@@ -3993,6 +4162,14 @@
 "ok",
 ""
 ],
+"RSET|ba916261": [
+"ok",
+""
+],
+"RSET|bc3542dc": [
+"ok",
+""
+],
 "RSET|bd15ae6e": [
 "ok",
 ""
@@ -4002,6 +4179,18 @@
 ""
 ],
 "RSET|bfca2596": [
+"ok",
+""
+],
+"RSET|c030aa5f": [
+"ok",
+""
+],
+"RSET|c1104e25": [
+"ok",
+""
+],
+"RSET|c2593851": [
 "ok",
 ""
 ],
@@ -4026,6 +4215,10 @@
 ""
 ],
 "RSET|c56566aa": [
+"ok",
+""
+],
+"RSET|c5e4223f": [
 "ok",
 ""
 ],
@@ -4069,6 +4262,10 @@
 "ok",
 ""
 ],
+"RSET|d49322df": [
+"ok",
+""
+],
 "RSET|d57634d8": [
 "ok",
 ""
@@ -4097,9 +4294,17 @@
 "ok",
 ""
 ],
+"RSET|dd74cda6": [
+"ok",
+""
+],
 "RSET|dda9ed52": [
 "ok",
 ""
+],
+"RSET|de916546": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|e025446b": [
 "ok",
@@ -4113,11 +4318,19 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|e2295e4b": [
+"ok",
+""
+],
 "RSET|e22f1d4c": [
 "ok",
 ""
 ],
 "RSET|e38203df": [
+"ok",
+""
+],
+"RSET|e423c85a": [
 "ok",
 ""
 ],
@@ -4146,6 +4359,14 @@
 ""
 ],
 "RSET|eacaf5e7": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|ead16c6d": [
+"ok",
+""
+],
+"RSET|eb1ca7b7": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
