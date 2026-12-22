@@ -35,6 +35,11 @@
 "old": "Ukichelewa kuwasilisha ritani ya VAT au kulipa VAT, unatozwa riba kwa kiwango ch",
 "rule": "RSET"
 },
+"09090f8e|05fc855edc|1": {
+"answer": "Ndiyo: overtime ni kwa makubaliano tu na isizidi saa 50 kwa kila wiki 4; inalipwa angalau mara 1.5 ya mshahara wa msingi.",
+"old": "Overtime inalipwa angalau mara 1.5 ya mshahara wa msingi; ni kwa makubaliano tu ",
+"rule": "RSET"
+},
 "092d1e44|dfb8b42a50|1": {
 "answer": "Gharama ya kuanzia ya kusajili kampuni ni TZS 95,000 (mtaji wa hisa hadi TZS 1,000,000). Kwa mtaji wa hisa: hadi TZS 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000; bila mtaji wa hisa: 500,000.",
 "old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
@@ -154,6 +159,11 @@
 "answer": "Kusajili kampuni BRELA, kila mwanahisa anahitaji namba yake ya NIDA, na kila mkurugenzi anahitaji NIDA (au pasi ya kusafiria kwa raia wa kigeni) pamoja na namba ya mlipakodi (TIN).",
 "old": "Kusajili kampuni BRELA, kila mwanahisa anahitaji namba yake ya NIDA.",
 "rule": "H10"
+},
+"340c8da2|e671a503d7|1": {
+"answer": "Ndiyo: kampuni ya mwanahisa mmoja yenye dhima ndogo inaanzishwa na mwanahisa 1 (Sheria ya Makampuni); kampuni nyingine inahitaji wanahisa wasiopungua 2. Mwanahisa ni mtu au mwanachama; si lazima awe mfanyakazi wa kampuni.",
+"old": "Wanahisa wasiopungua 2, isipokuwa kampuni ya mwanahisa mmoja yenye dhima ndogo, ",
+"rule": "RSET"
 },
 "35c4566d|539b06fe4a|1": {
 "answer": "Kwa huduma, VAT ya zuio ni asilimia 6 ya thamani ya mauzo isiyojumuisha VAT, na muuzaji hupokea asilimia 12; kwa bidhaa zuio ni asilimia 3 na muuzaji hupokea asilimia 15. Sina kiasi kilichokokotolewa kwa ankara ya TZS milioni 3 kwenye ukweli niliopewa.",
@@ -324,6 +334,11 @@
 "answer": "Hapana: nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
+},
+"60d8f5dd|b9b8758f81|1": {
+"answer": "Kamusi hazina VAT: hazina VAT kamusi, ensaiklopidia, vitabu vilivyochapishwa na magazeti (kuanzia Sheria ya Fedha 2025, magazeti tu yanayochapishwa nchini na mwenye leseni chini ya Sheria ya Huduma za Habari). Sina taarifa kuhusu ramani kwenye ukweli huu.",
+"old": "Hazina VAT: kamusi, ensaiklopidia, vitabu vilivyochapishwa na magazeti (kuanzia ",
+"rule": "RSET"
 },
 "61519d6d|dfb8b42a50|1": {
 "answer": "Ada ya kusajili kampuni inategemea mtaji wa hisa (share capital): hadi TZS 1,000,000: 95,000; hadi 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000. Kampuni isiyo na mtaji wa hisa ni 500,000.",
@@ -605,6 +620,11 @@
 "old": "Malipo ya ulemavu wa muda hayalipwi ikiwa ulemavu unadumu siku tatu au chini. Ya",
 "rule": "H11"
 },
+"9e8036cb|d0dd2666ee|1": {
+"answer": "Kampuni ya dhima ndogo ya mwanahisa mmoja inatakiwa kuwa na mkurugenzi mmoja; kampuni nyingine inatakiwa kuwa na wakurugenzi angalau wawili.",
+"old": "Kampuni inatakiwa kuwa na wakurugenzi angalau wawili, isipokuwa kampuni ya dhima",
+"rule": "RSET"
+},
 "a2d503f2|6754b85da7|1": {
 "answer": "Hapana: mayai yamesamehewa VAT, pamoja na mifugo hai, nyama, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
@@ -669,6 +689,11 @@
 "answer": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
 "rule": "H11"
+},
+"a80bdd8a|fa99c15dcd|1": {
+"answer": "NSSF jumla ni TZS 1,440,000. Kwa kila mfanyakazi, NSSF ni asilimia 20 ya mshahara wake = TZS 120,000, yaani asilimia 10 ya mwajiri (TZS 60,000) na asilimia 10 ya mfanyakazi (TZS 60,000); zidisha kwa wafanyakazi 12 = TZS 1,440,000 jumla.",
+"old": "Kwa kila mfanyakazi, NSSF ni asilimia 20 ya mshahara wake = TZS 120,000, yaani a",
+"rule": "RSET"
 },
 "a9edd14f|d23ef0579d|1": {
 "answer": "Kwa ubaguzi au unyanyasaji, fidia ya kuachishwa kazi isivyo haki ni miezi 12 hadi 24. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 18 kwa sababu isiyo halali, miezi 12 hadi 20 kwa zote mbili.",
@@ -959,6 +984,11 @@
 "answer": "Ukinyimwa risiti, toa taarifa haraka kwa Kamishna Mkuu kwa njia ya haraka zaidi. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka. Anayeshindwa kudai au kutoa taarifa ya kunyimwa risiti anakosa: faini ya asilimia 20 ya kodi iliyokwepwa au alama 2 (TZS 40,000, kwa kuwa kila alama ni TZS 20,000), kiasi kikubwa zaidi kati ya hivyo viwili (Sheria ya Usimamizi wa Kodi; Sheria ya Fedha 2024 kwa thamani ya alama).",
 "old": "Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha ",
 "rule": "H12"
+},
+"e0e8074f|c12eb4d3c9|1": {
+"answer": "Hapana: kampuni binafsi (private company) kwa katiba yake inakataza mwaliko wa umma kununua hisa au hati fungani; pia inazuia uhamishaji wa hisa na inapunguza idadi ya wanachama hadi 50 (bila kuhesabu wafanyakazi wake).",
+"old": "Kampuni binafsi (private company) ni kampuni ambayo kwa katiba yake inazuia uham",
+"rule": "RSET"
 },
 "e145faaf|5d6125ce59|1": {
 "answer": "PAYE inakatwa kwenye mapato yote ya ajira, ikiwemo posho, si mshahara wa msingi pekee; posho inayorudisha gharama tu haihesabiwi.",
@@ -3171,6 +3201,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|09090f8e": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|0d15d98f": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3199,6 +3233,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|15f7df72": [
+"ok",
+""
+],
 "RSET|1624211f": [
 "ok",
 ""
@@ -3214,6 +3252,10 @@
 "RSET|180d06ba": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|18a7282a": [
+"ok",
+""
 ],
 "RSET|195cd895": [
 "ok",
@@ -3239,7 +3281,19 @@
 "ok",
 ""
 ],
+"RSET|1dcd9ee0": [
+"ok",
+""
+],
+"RSET|1ea60a20": [
+"ok",
+""
+],
 "RSET|211371d3": [
+"ok",
+""
+],
+"RSET|21444641": [
 "ok",
 ""
 ],
@@ -3283,6 +3337,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|340c8da2": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|34e410fb": [
 "ok",
 ""
@@ -3292,6 +3350,14 @@
 ""
 ],
 "RSET|37bed235": [
+"ok",
+""
+],
+"RSET|38122807": [
+"ok",
+""
+],
+"RSET|389e3a7a": [
 "ok",
 ""
 ],
@@ -3315,9 +3381,17 @@
 "ok",
 ""
 ],
+"RSET|4fdb578f": [
+"ok",
+""
+],
 "RSET|533df275": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|5712756c": [
+"ok",
+""
 ],
 "RSET|5756c38f": [
 "ok",
@@ -3331,9 +3405,17 @@
 "ok",
 ""
 ],
+"RSET|5c1e7e8d": [
+"ok",
+""
+],
 "RSET|5d6193ce": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|5dc74951": [
+"ok",
+""
 ],
 "RSET|5e70ebc5": [
 "ok",
@@ -3347,6 +3429,10 @@
 "ok",
 ""
 ],
+"RSET|60d8f5dd": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|61519d6d": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3355,11 +3441,19 @@
 "ok",
 ""
 ],
+"RSET|6483e66d": [
+"ok",
+""
+],
 "RSET|667f83cd": [
 "ok",
 ""
 ],
 "RSET|674f5832": [
+"ok",
+""
+],
+"RSET|678a7500": [
 "ok",
 ""
 ],
@@ -3383,7 +3477,15 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|6cb2c9fe": [
+"ok",
+""
+],
 "RSET|6d41f640": [
+"ok",
+""
+],
+"RSET|6d9c3529": [
 "ok",
 ""
 ],
@@ -3391,7 +3493,15 @@
 "ok",
 ""
 ],
+"RSET|7097dfa3": [
+"ok",
+""
+],
 "RSET|781d7863": [
+"ok",
+""
+],
+"RSET|78bdaee0": [
 "ok",
 ""
 ],
@@ -3404,6 +3514,10 @@
 ""
 ],
 "RSET|7d638922": [
+"ok",
+""
+],
+"RSET|7f97239a": [
 "ok",
 ""
 ],
@@ -3439,6 +3553,10 @@
 "ok",
 ""
 ],
+"RSET|8fb2ceed": [
+"ok",
+""
+],
 "RSET|9248c9c7": [
 "ok",
 ""
@@ -3463,9 +3581,29 @@
 "ok",
 ""
 ],
+"RSET|9ab02e45": [
+"ok",
+""
+],
+"RSET|9e8036cb": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|a1792d9f": [
 "ok",
 ""
+],
+"RSET|a2355d70": [
+"ok",
+""
+],
+"RSET|a25a2908": [
+"ok",
+""
+],
+"RSET|a80bdd8a": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|a9be994a": [
 "ok",
@@ -3476,6 +3614,18 @@
 "reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|ac6c50c0": [
+"ok",
+""
+],
+"RSET|ae8401af": [
+"ok",
+""
+],
+"RSET|af84dce1": [
+"ok",
+""
+],
+"RSET|afd3b093": [
 "ok",
 ""
 ],
@@ -3495,6 +3645,14 @@
 "ok",
 ""
 ],
+"RSET|b2011465": [
+"ok",
+""
+],
+"RSET|b2ec93e2": [
+"ok",
+""
+],
 "RSET|b3fc85e6": [
 "ok",
 ""
@@ -3510,6 +3668,10 @@
 "RSET|b5ae1989": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|b797a300": [
+"ok",
+""
 ],
 "RSET|b7c6859d": [
 "ok",
@@ -3567,6 +3729,10 @@
 "ok",
 ""
 ],
+"RSET|d57634d8": [
+"ok",
+""
+],
 "RSET|d5c4218b": [
 "ok",
 ""
@@ -3594,6 +3760,10 @@
 "RSET|e025446b": [
 "ok",
 ""
+],
+"RSET|e0e8074f": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|e22f1d4c": [
 "ok",
@@ -3627,6 +3797,14 @@
 "ok",
 ""
 ],
+"RSET|eea03a73": [
+"ok",
+""
+],
+"RSET|ef8a0cda": [
+"ok",
+""
+],
 "RSET|f11bd573": [
 "dropped",
 "asks the TZS value of ONE currency point; the declared fact gives only ranges (alama 50 hadi 100 = TZS 1,000,000 hadi 2,000,000), the per-point value is in another fact and would need arithmetic"
@@ -3647,7 +3825,19 @@
 "ok",
 ""
 ],
+"RSET|f410366f": [
+"ok",
+""
+],
+"RSET|f46bda7c": [
+"ok",
+""
+],
 "RSET|f4a4b713": [
+"ok",
+""
+],
+"RSET|f4d1e7be": [
 "ok",
 ""
 ],
