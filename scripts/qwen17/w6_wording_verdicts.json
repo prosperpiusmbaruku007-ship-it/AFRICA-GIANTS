@@ -45,6 +45,16 @@
 "old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
 "rule": "SC07"
 },
+"0b146867|ac5f843e21|1": {
+"answer": "Hapana: kilimo na ufugaji (pamoja na kuuza mazao ya shamba au mifugo yako mwenyewe) havihitaji leseni ya biashara. Wengine wasiohitaji: biashara ya pombe yenye leseni ya pombe, biashara ya madini yenye leseni ya madini, na biashara isiyo na ada ya leseni kwenye Jedwali la Sheria. Kila anayefanya biashara nyingine Tanzania anahitaji leseni halali, ya mahali palipotajwa kwenye leseni.",
+"old": "Kila anayefanya biashara Tanzania anahitaji leseni halali ya biashara hiyo, na l",
+"rule": "RSET"
+},
+"0cb2fab7|5583d68258|1": {
+"answer": "Kwa huduma za kitaalamu zinazohusisha ujenzi (mfano usanifu, uhandisi, usimamizi), kiwango cha kodi ya zuio kwa mkazi ni 5%; Sheria ya Kodi ya Mapato inasema kiasi kinachokatwa kinahesabiwa kwa uwiano wa 3:2 kati ya vifaa na huduma.",
+"old": "Kodi ya zuio kwa kazi za ujenzi: kwa huduma za kitaalamu zinazohusisha ujenzi (m",
+"rule": "RSET"
+},
 "0d15d98f|776e92d8b3|1": {
 "answer": "Fao la kukosa ajira la NSSF linahitaji michango ya angalau miezi 18. Masharti mengine: aliyeacha kuwa mwajiriwa kwa sababu isiyo ya kujiuzulu, aliye chini ya miaka 55, raia wa Tanzania, asiyestahili pensheni au fao jingine la muda mrefu, na asiyepata ajira nyingine; dai lifanywe ndani ya miezi sita tangu kuacha kazi.",
 "old": "Fao la kukosa ajira la NSSF hulipwa kwa mwanachama aliyeacha kuwa mwajiriwa kwa ",
@@ -89,6 +99,11 @@
 "answer": "Hapana: upangishaji wa nyumba ya kuishi umesamehewa VAT; vilevile uuzaji wa ardhi wazi, uuzaji wa nyumba ya kuishi isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili, na nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali.",
 "old": "Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesameh",
 "rule": "H11"
+},
+"169c805f|42db1fe4bf|1": {
+"answer": "Kuhuisha (renewal) alama ya biashara ni TZS 30,000; kuhuisha mfululizo wa alama: ya kwanza TZS 30,000, zinazofuata TZS 10,000.",
+"old": "Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhu",
+"rule": "RSET"
 },
 "180d06ba|28201777e0|1": {
 "answer": "Fao la kukosa ajira la NSSF linahitaji michango ya angalau miezi 18. Masharti mengine: aliyeacha kuwa mwajiriwa kwa sababu isiyo ya kujiuzulu, aliye chini ya miaka 55, raia wa Tanzania, asiyestahili pensheni au fao jingine la muda mrefu, na asiyepata ajira nyingine; dai lifanywe ndani ya miezi sita tangu kuacha kazi.",
@@ -184,6 +199,11 @@
 "answer": "Ndiyo: mwaka wa mapato ni mwaka wa kalenda, hivyo mtu binafsi awasilishe ritani ya kodi ya mapato ndani ya miezi 6 baada ya mwisho wa mwaka wa mapato, yaani 30 Juni ya mwaka unaofuata. Mkazi asiye na kodi ya kulipa, au mwenye mapato ya ajira tu ambayo PAYE inakatwa, hahitajiki isipokuwa TRA ikiomba.",
 "old": "Mtu binafsi awasilishe ritani ya kodi ya mapato ndani ya miezi 6 baada ya mwisho",
 "rule": "H12"
+},
+"39fe4392|27508f05bc|1": {
+"answer": "Wastani mpya ni TZS 358,322 kwa mwezi (ongezeko la wastani la asilimia 33.4 chini ya GN 605A).",
+"old": "Ongezeko la wastani la kima cha chini cha mshahara chini ya GN 605A ni asilimia ",
+"rule": "RSET"
 },
 "4016b0bd|1bff6db4ea|1": {
 "answer": "Hapana: mboga zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
@@ -334,6 +354,11 @@
 "answer": "Hapana: nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
+},
+"5ea95522|57b23466d7|1": {
+"answer": "Ndiyo: msaidizi (facilitator) chini ya GN 487A ni raia wa Tanzania anayemsaidia mgeni kufanya shughuli yoyote kati ya 15 zilizozuiwa, ikiwemo kukopesha jina, leseni ya biashara au utambulisho wake; adhabu ni faini ya TZS 5,000,000 AU kifungo kisichozidi miezi 3, na msaidizi na mgeni wote wanaadhibiwa.",
+"old": "Msaidizi chini ya GN 487A ni raia wa Tanzania anayemsaidia mgeni kufanya shughul",
+"rule": "RSET"
 },
 "60d8f5dd|b9b8758f81|1": {
 "answer": "Kamusi hazina VAT: hazina VAT kamusi, ensaiklopidia, vitabu vilivyochapishwa na magazeti (kuanzia Sheria ya Fedha 2025, magazeti tu yanayochapishwa nchini na mwenye leseni chini ya Sheria ya Huduma za Habari). Sina taarifa kuhusu ramani kwenye ukweli huu.",
@@ -990,6 +1015,11 @@
 "old": "Kampuni binafsi (private company) ni kampuni ambayo kwa katiba yake inazuia uham",
 "rule": "RSET"
 },
+"e1009656|1bb1ffd26c|1": {
+"answer": "Ni kikubwa: BRELA inaainisha viwanda kuwa vidogo (uwekezaji usiozidi shilingi 100,000,000) na vikubwa (uwekezaji unaozidi shilingi 100,000,000); uwekezaji wa shilingi milioni 150 unazidi kiasi hicho.",
+"old": "BRELA inaainisha viwanda kuwa vidogo (uwekezaji usiozidi shilingi 100,000,000) n",
+"rule": "RSET"
+},
 "e145faaf|5d6125ce59|1": {
 "answer": "PAYE inakatwa kwenye mapato yote ya ajira, ikiwemo posho, si mshahara wa msingi pekee; posho inayorudisha gharama tu haihesabiwi.",
 "old": "PAYE inakatwa kwenye mapato yote ya ajira: mshahara, bonasi, kamisheni, posho za",
@@ -1193,6 +1223,11 @@
 "f8ea9a21|6a6df6df28|1": {
 "answer": "Kwa ankara ya TZS 5,000,000 ya bidhaa, VAT ya zuio ni TZS 150,000. VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15), kwa huduma ni asilimia 6 (muuzaji hupokea asilimia 12).",
 "old": "VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ",
+"rule": "RSET"
+},
+"f978fb4a|2e648bf0cb|1": {
+"answer": "Kompyuta na magari ni kundi la 1: kushuka thamani ni asilimia 37.5 kwa mwaka. Makundi 1 hadi 3 hutumia njia ya salio linalopungua.",
+"old": "Mali ya biashara huwekwa kwenye makundi na kushuka thamani kwa viwango vya kila ",
 "rule": "RSET"
 },
 "fada653a|dc3ee0396f|1": {
@@ -3205,6 +3240,14 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|0b146867": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|0cb2fab7": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|0d15d98f": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3244,6 +3287,10 @@
 "RSET|163048d3": [
 "ok",
 ""
+],
+"RSET|169c805f": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|17647e5f": [
 "ok",
@@ -3309,6 +3356,10 @@
 "ok",
 ""
 ],
+"RSET|253d94de": [
+"ok",
+""
+],
 "RSET|26530dbf": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3345,6 +3396,10 @@
 "ok",
 ""
 ],
+"RSET|35037e52": [
+"ok",
+""
+],
 "RSET|35a92f5b": [
 "ok",
 ""
@@ -3361,7 +3416,19 @@
 "ok",
 ""
 ],
+"RSET|39fe4392": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|3ae86fd8": [
+"ok",
+""
+],
+"RSET|3f96214c": [
+"ok",
+""
+],
+"RSET|438767c5": [
 "ok",
 ""
 ],
@@ -3372,6 +3439,10 @@
 "RSET|44bc3559": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|4d2cb3e7": [
+"ok",
+""
 ],
 "RSET|4d745bdd": [
 "ok",
@@ -3405,6 +3476,10 @@
 "ok",
 ""
 ],
+"RSET|5c17c965": [
+"ok",
+""
+],
 "RSET|5c1e7e8d": [
 "ok",
 ""
@@ -3420,6 +3495,10 @@
 "RSET|5e70ebc5": [
 "ok",
 ""
+],
+"RSET|5ea95522": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|5fac42a8": [
 "ok",
@@ -3458,6 +3537,10 @@
 ""
 ],
 "RSET|68e1e244": [
+"ok",
+""
+],
+"RSET|695f4c33": [
 "ok",
 ""
 ],
@@ -3521,6 +3604,14 @@
 "ok",
 ""
 ],
+"RSET|7fca4d61": [
+"ok",
+""
+],
+"RSET|7fe9dfc0": [
+"ok",
+""
+],
 "RSET|7ff634b4": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3541,7 +3632,15 @@
 "ok",
 ""
 ],
+"RSET|83450ee6": [
+"ok",
+""
+],
 "RSET|83e12c59": [
+"ok",
+""
+],
+"RSET|89399959": [
 "ok",
 ""
 ],
@@ -3569,6 +3668,10 @@
 "ok",
 ""
 ],
+"RSET|95071610": [
+"ok",
+""
+],
 "RSET|97f09479": [
 "ok",
 ""
@@ -3577,7 +3680,15 @@
 "ok",
 ""
 ],
+"RSET|99684efc": [
+"ok",
+""
+],
 "RSET|99ba6ad5": [
+"ok",
+""
+],
+"RSET|9aabac22": [
 "ok",
 ""
 ],
@@ -3589,6 +3700,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|9f2e7f46": [
+"ok",
+""
+],
 "RSET|a1792d9f": [
 "ok",
 ""
@@ -3598,6 +3713,14 @@
 ""
 ],
 "RSET|a25a2908": [
+"ok",
+""
+],
+"RSET|a696e2dd": [
+"ok",
+""
+],
+"RSET|a7afcf58": [
 "ok",
 ""
 ],
@@ -3637,6 +3760,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|b124e96a": [
+"ok",
+""
+],
 "RSET|b14e3578": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3653,6 +3780,10 @@
 "ok",
 ""
 ],
+"RSET|b38efe55": [
+"ok",
+""
+],
 "RSET|b3fc85e6": [
 "ok",
 ""
@@ -3662,6 +3793,10 @@
 "reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|b495ba6f": [
+"ok",
+""
+],
+"RSET|b5ac1cc1": [
 "ok",
 ""
 ],
@@ -3678,6 +3813,10 @@
 ""
 ],
 "RSET|b8e2b88d": [
+"ok",
+""
+],
+"RSET|b94b7b7e": [
 "ok",
 ""
 ],
@@ -3701,6 +3840,18 @@
 "ok",
 ""
 ],
+"RSET|c2e78855": [
+"ok",
+""
+],
+"RSET|c37df7dc": [
+"ok",
+""
+],
+"RSET|c4a9dac5": [
+"ok",
+""
+],
 "RSET|c4fbe103": [
 "ok",
 ""
@@ -3717,13 +3868,29 @@
 "ok",
 ""
 ],
+"RSET|cd01a72e": [
+"ok",
+""
+],
+"RSET|ce3d4320": [
+"ok",
+""
+],
 "RSET|d0e6aa3f": [
+"ok",
+""
+],
+"RSET|d15f74f4": [
 "ok",
 ""
 ],
 "RSET|d20dc637": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|d3d5501c": [
+"ok",
+""
 ],
 "RSET|d471914e": [
 "ok",
@@ -3749,6 +3916,10 @@
 "ok",
 ""
 ],
+"RSET|d7a4ca21": [
+"ok",
+""
+],
 "RSET|dc84497b": [
 "ok",
 ""
@@ -3762,6 +3933,10 @@
 ""
 ],
 "RSET|e0e8074f": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|e1009656": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
@@ -3781,7 +3956,15 @@
 "ok",
 ""
 ],
+"RSET|e895da18": [
+"ok",
+""
+],
 "RSET|e9344322": [
+"ok",
+""
+],
+"RSET|ea924bba": [
 "ok",
 ""
 ],
@@ -3818,6 +4001,10 @@
 ""
 ],
 "RSET|f322f77d": [
+"ok",
+""
+],
+"RSET|f35bc082": [
 "ok",
 ""
 ],
@@ -3861,6 +4048,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|f978fb4a": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|f9e663da": [
 "ok",
 ""
@@ -3868,6 +4059,10 @@
 "RSET|fada653a": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|fe54b730": [
+"ok",
+""
 ],
 "SC07|0638a015": [
 "ok",
