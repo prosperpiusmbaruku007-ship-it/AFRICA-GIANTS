@@ -326,17 +326,26 @@ def test_the_sealed_private_dir_must_be_outside_the_working_directory(tmp_path):
     W20._assert_private({"sealed_private_dir": str(tmp_path / "elsewhere")}, str(out))
 
 
-def test_the_notebook_generator_REFUSES_until_the_adapter_revision_and_weights_are_filled(tmp_path):
+def test_the_notebook_generator_REFUSES_a_missing_or_malformed_adapter_revision_or_weights(tmp_path):
     import make_v20_notebook as N
-    assert N.ADAPTER_REVISION == "" and N.ADAPTER_WEIGHTS_SHA256 == ""                                    # left empty on purpose, until the training upload exists
+    assert N.ADAPTER_REVISION == "cec710768f95491648200a2897b69d2293aae20a" and N.ADAPTER_WEIGHTS_SHA256 == "2d3340cc4fef2d76aa49b37aa83e1a293b4d99bfba61492090e5435d08c7e6b7"   # pinned 2026-12-23 from the training upload
     out = tmp_path / "nb.ipynb"
     for rev, w in (("", ""), ("a" * 40, ""), ("", "b" * 64), ("a" * 39, "b" * 64), ("A" * 40, "b" * 64), ("a" * 40, "b" * 63), ("main", "b" * 64)):
         with pytest.raises(SystemExit, match="REFUSED"):
             N.build(str(out), revision=rev, weights=w)
         assert not out.exists()                                                                          # nothing was written
-    with pytest.raises(SystemExit, match="REFUSED"):
-        N.build(str(out))                                                                                # the committed (empty) values refuse too
-    assert not out.exists()
+    for rev, w in ((N.ADAPTER_REVISION, ""), ("", N.ADAPTER_WEIGHTS_SHA256), (N.ADAPTER_REVISION.upper(), N.ADAPTER_WEIGHTS_SHA256), (N.ADAPTER_REVISION, N.ADAPTER_WEIGHTS_SHA256.upper())):
+        with pytest.raises(SystemExit, match="REFUSED"):
+            N.build(str(out), revision=rev, weights=w)                                                   # a malformed form of the real pins refuses too
+        assert not out.exists()
+
+
+def test_the_committed_pins_build_the_real_notebook_and_it_checks_the_weights_before_any_model_loads(tmp_path):
+    import make_v20_notebook as N
+    nb, path = N.build(str(tmp_path / "real.ipynb"))                                                     # the committed pins, no override
+    allsrc = chr(10).join("".join(c["source"]) for c in nb["cells"])
+    assert 'ADAPTER_REVISION = "%s"' % N.ADAPTER_REVISION in allsrc and 'ADAPTER_WEIGHTS_SHA256 = "%s"' % N.ADAPTER_WEIGHTS_SHA256 in allsrc
+    assert "SMOKE = False" in allsrc and "revision=ADAPTER_REVISION" in allsrc
 
 
 def test_the_generated_notebook_carries_every_pin_and_none_of_the_v19_machinery(tmp_path):

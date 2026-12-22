@@ -25,7 +25,7 @@ def _smoke(tmp_path):
 
 
 def test_smoke_builds_without_any_v20_pin_and_every_cell_parses(tmp_path):
-    assert N.ADAPTER_REVISION == "" and N.ADAPTER_WEIGHTS_SHA256 == ""                    # the real generator still refuses
+    assert N.ADAPTER_REVISION != N.SMOKE_ADAPTER["revision"] and N.ADAPTER_WEIGHTS_SHA256 != N.SMOKE_ADAPTER["weights"]   # the real pins are v20's, never the smoke (v19) ones
     nb, cells = _smoke(tmp_path)
     assert len(cells) == 7
     for src in cells:

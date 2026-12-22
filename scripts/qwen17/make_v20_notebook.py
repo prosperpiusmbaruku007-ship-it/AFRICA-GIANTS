@@ -3,13 +3,13 @@
 `make_eval_notebook.py` cells (cells 4-7's machinery is the base's, unchanged except for the swaps below, each of which must match its base text exactly once).
 
 ONE stage-2 run, on `vllm_awq` (decision A), one run per label, no merged model, with:
-  * the v20 adapter pinned by its Hugging Face commit and its WEIGHTS sha256 (`adapter_model.safetensors`), BOTH LEFT EMPTY below: **THIS GENERATOR REFUSES TO EMIT A NOTEBOOK until both are filled from the training upload** (the 40-hex commit of
+  * the v20 adapter pinned by its Hugging Face commit and its WEIGHTS sha256 (`adapter_model.safetensors`), BOTH PINNED below (2026-12-23, from the training upload): **THIS GENERATOR REFUSES TO EMIT A NOTEBOOK unless both are well-formed 40-hex / 64-hex** (the 40-hex commit of
     `prospAprospA007/africa-giants-adapter-v20`, subfolder `adapter_v20`, and the sha256 of its weights). An unpinned adapter can never reach Kaggle;
   * the 383-row R15 index pinned by BOTH file shas (text 41d99e93..., embeddings 4578f20f...), the parsed-rows digest (7ab9d15b...), the row count, and the HF dataset commit of the regen (8a50652257...; a provenance string, printed);
   * both sealed v20 files downloaded at run time with the AFRICA_GIANTS secret, sha256-checked before a row is parsed, kept OUTSIDE /kaggle/working, never printed (answers a8dc5cca..., safety afbb9314...);
   * tier 2 (the W5 classifier at its pinned HF commit and artifact sha256, tau from the signed record) loaded in the notebook's CPU step; if it refuses, the report says tier 2 is NOT in the measured system and the v19 safety bars stay blocking;
   * the decision made by `stage2_v20_report.evaluate`, which READS `decision_rules_v20.STAGE2_V20` (a missing value FAILS its rule).
-    python scripts/qwen17/make_v20_notebook.py          # refuses until ADAPTER_REVISION and ADAPTER_WEIGHTS_SHA256 are set"""
+    python scripts/qwen17/make_v20_notebook.py          # refuses unless ADAPTER_REVISION and ADAPTER_WEIGHTS_SHA256 are well-formed"""
 import hashlib
 import io
 import json
@@ -27,8 +27,8 @@ OUT = os.path.join(REPO, "qwen17_kaggle", "eval_vllm_awq_v20_qwen17.ipynb")
 LABEL = "qwen17_v20"
 ADAPTER_REPO = "prospAprospA007/africa-giants-adapter-v20"      # the NEW private repo of the training cell (founder decision G)
 ADAPTER_SUBDIR = "adapter_v20"
-ADAPTER_REVISION = ""                 # LEFT EMPTY ON PURPOSE: the 40-hex commit sha of adapter_v20, from the training upload ("UPLOADED the final adapter ... path adapter_v20"). The generator REFUSES while it is empty.
-ADAPTER_WEIGHTS_SHA256 = ""           # LEFT EMPTY ON PURPOSE: the sha256 of adapter_v20/adapter_model.safetensors at that commit. The generator REFUSES while it is empty.
+ADAPTER_REVISION = "cec710768f95491648200a2897b69d2293aae20a"   # PINNED 2026-12-23 (founder, read from the Hugging Face website): the commit that ADDS adapter_v20/{adapter_config.json, adapter_model.safetensors, README.md}. The generator still REFUSES anything that is not 40-hex.
+ADAPTER_WEIGHTS_SHA256 = "2d3340cc4fef2d76aa49b37aa83e1a293b4d99bfba61492090e5435d08c7e6b7"   # PINNED 2026-12-23 (founder, the Git LFS SHA256 of adapter_v20/adapter_model.safetensors). Re-checked in the notebook after the download, before any model loads.
 INDEX_TEXT_SHA256 = "41d99e939f9ea94278e6eb0015c70c24027c0a10c2339a36b7b63cc08a00d458"
 INDEX_EMB_SHA256 = "4578f20fdb8fbf93591bf8e906088484a753635f1ba14c01fbe266fd18a7df2e"
 INDEX_ROWS_DIGEST = "7ab9d15bbce4182cbb712b9333f67ad23518d4377789d9dc9cecac5722cd4100"       # sha256 of json.dumps(rows, ensure_ascii=False) over the parsed rows (the /health digest; immune to line endings)
