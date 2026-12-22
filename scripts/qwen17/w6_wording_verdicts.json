@@ -16,6 +16,7 @@
 "h11:wcf_osha:71": "vague fragment 'taarifa ya ajali kazini': the handed 'non-answering' fact (how to report: Form WCN-1, oral/written) answers it as much as the declared deadline fact; key not unique",
 "h12:vat:84": "asks the threshold BEFORE it was raised; the declared fact states only the current threshold (since 1 July 2023), so the asked past value is not in the shown text",
 "h12:wcf_osha:76": "asks whether WCF and SDL are collected by one institution; the declared fact says only that WCF is paid to the WCF fund and never says who collects SDL: adjacent question",
+"rs:company_registration:65": "asks the DAYS allowed to file the annual return; the declared fact only names form 128 and a stale system name, never the 28 days (founder reject on q20_01227): adjacent question",
 "rs:employment_terms:129": "asks whether a worker can represent HIMSELF at CMA; the declared fact lists who may represent a party (union member, lawyer, a personal representative chosen by the worker) and never says self-representation is allowed: adjacent question",
 "rs:sc07_fidia:74": "asks WHO awards compensation for unfair dismissal; the declared fact gives only the month bands, never the awarding body (the fact that does is not shown): adjacent question",
 "rs:vat:78": "asks the TZS value of ONE currency point; the declared fact gives only ranges (alama 50 hadi 100 = TZS 1,000,000 hadi 2,000,000), the per-point value is in another fact and would need arithmetic",
@@ -150,6 +151,11 @@
 "22a3bee6|97410a8698|1": {
 "answer": "Hapana: severance halipwi kwa anayekataa kazi mbadala bila sababu; pia halipwi kwa kuachishwa kihalali kwa utovu wa nidhamu, wala kwa aliyestaafu au mkataba kuisha.",
 "old": "Hayalipwi kwa kuachishwa kihalali kwa utovu wa nidhamu, kwa anayekataa kazi mbad",
+"rule": "RSET"
+},
+"23905da0|92be11b395|1": {
+"answer": "Hapana: GN 487A hufafanua asiye raia kwa kutumia Sheria ya Uraia wa Tanzania; raia kwa kuzaliwa, kwa ukoo au kwa kujiandikisha hahesabiwi kuwa asiye raia. Hali ya mwenye uraia pacha inahitaji kuthibitishwa na wakili wa uhamiaji.",
+"old": "GN 487A hufafanua asiye raia kwa kutumia Sheria ya Uraia wa Tanzania: raia kwa k",
 "rule": "RSET"
 },
 "23db7939|0a0c5dfded|1": {
@@ -311,6 +317,11 @@
 "answer": "Hapana: mboga zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
+},
+"41698f58|c5e7935e00|1": {
+"answer": "Ndiyo: ritani ya SDL inawasilishwa TRA kupitia IDRAS, na malipo kwa Kamishna kufikia tarehe 7. Jina la fomu halijathibitishwa.",
+"old": "Jina la fomu halijathibitishwa: ritani ya SDL inawasilishwa TRA kupitia IDRAS na",
+"rule": "RSET"
 },
 "43a47124|573460b21e|1": {
 "answer": "Hapana: anayeuza bidhaa zilizosamehewa (exempt) hawezi kudai VAT ya manunuzi (input VAT); anayeuza bidhaa za zero-rated (kiwango 0%) anaweza.",
@@ -612,6 +623,11 @@
 "old": "Pensheni ya mjane au mgane hulipwa maisha yote au hadi aolewe au aoe tena ikiwa ",
 "rule": "RSET"
 },
+"7f314935|352b389afc|1": {
+"answer": "Ndiyo: risiti ya mkono na nakala yake zinaandikwa jina kamili na anwani ya muuzaji; pia tarehe ya malipo, maelezo kamili ya bidhaa au huduma na ubora na thamani yake au kiasi kilichotozwa, jina kamili na anwani ya mnunuzi, TIN, na taarifa nyingine ambazo Kamishna Mkuu atazitangaza.",
+"old": "Risiti ya mkono na nakala yake zinaandikwa: tarehe ya malipo; jina kamili na anw",
+"rule": "RSET"
+},
 "7ff634b4|e968f8fa39|1": {
 "answer": "Kwa sababu isiyo halali, fidia ya kuachishwa kazi isivyo haki ni mshahara wa miezi 12 hadi 18. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 20 kwa zote mbili, na miezi 12 hadi 24 kwa ubaguzi au unyanyasaji.",
 "old": "Kuachishwa kazi isivyo haki: fidia ni miezi 6 hadi 12 kwa utaratibu usio sahihi,",
@@ -646,6 +662,11 @@
 "answer": "Dai la fao la uzazi la NSSF lipelekwe ndani ya siku 84 tangu kujifungua.",
 "old": "Fao la uzazi la NSSF la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za was",
 "rule": "H10"
+},
+"8b58c345|918eef7d96|1": {
+"answer": "Ndiyo, ikiwa ni posho isiyobadilika inayolipwa kila mwezi pamoja na mshahara: WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi, yanayojumuisha mshahara wa msingi na posho zisizobadilika zinazolipwa kila mwezi pamoja nao. Mwajiri analipa, hamkati mfanyakazi.",
+"old": "WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi,",
+"rule": "RSET"
 },
 "8bd7751c|2bc90d001e|1": {
 "answer": "Bima ya mazao na ya mifugo imesamehewa VAT, pamoja na bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
@@ -832,6 +853,11 @@
 "old": "Kampuni inatakiwa kuwa na wakurugenzi angalau wawili, isipokuwa kampuni ya dhima",
 "rule": "RSET"
 },
+"9f0bf511|b3cb8c805f|1": {
+"answer": "Ritani ya mwaka ya kampuni inawasilishwa BRELA kwa fomu Na. 128, na hujazwa kila mwaka tarehe ile ile kampuni ilipoandikishwa.",
+"old": "Ritani ya mwaka ya kampuni inawasilishwa BRELA kwa fomu Na. 128 kupitia mfumo wa",
+"rule": "RSET"
+},
 "a2d503f2|6754b85da7|1": {
 "answer": "Hapana: mayai yamesamehewa VAT, pamoja na mifugo hai, nyama, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
@@ -960,6 +986,11 @@
 "ad6b81e4|4957792409|1": {
 "answer": "Kwa mgogoro wa maslahi, msuluhishi akishindwa kusuluhisha ndani ya muda, anaweza kutoa taarifa ya nia ya kugoma au kufunga kiwanda (lockout) kwa utaratibu wa Sheria.",
 "old": "Msuluhishi akishindwa kusuluhisha ndani ya muda, kwa malalamiko (kama kufukuzwa ",
+"rule": "RSET"
+},
+"ae38550c|97bbe6c8eb|1": {
+"answer": "Hakuna nyongeza iliyotajwa: riba ni kiwango cha kisheria (statutory rate), yaani discount rate ya sasa ya Benki Kuu ya Tanzania, inayokokotolewa kwa kuzidisha kila mwezi (compound). Sina kiasi cha ziada kwenye ukweli niliopewa.",
+"old": "Ukishindwa kulipa kodi ifikapo tarehe ya mwisho ya kulipa, unatozwa riba kila mw",
 "rule": "RSET"
 },
 "ae487fd2|c63a480ce5|1": {
@@ -1167,6 +1198,11 @@
 "old": "Ukichelewa kulipa PAYE, adhabu ni asilimia 2.5 ya kiasi ambacho hakijalipwa kwa ",
 "rule": "H12"
 },
+"c54be46a|6385e008af|1": {
+"answer": "Hapana: mshahara unaotumika kukokotoa fidia ya WCF haujumuishi saa za ziada za hapa na pale (zisizo za kawaida), malipo ya kazi za nasibu, fedha za gharama maalum, wala zawadi za hiari. Unajumuisha thamani ya chakula au makazi aliyotoa mwajiri, na malipo ya saa za ziada au malipo mengine maalum yanayolipwa kwa kawaida.",
+"old": "Mshahara unaotumika kukokotoa fidia ya WCF unajumuisha thamani ya chakula au mak",
+"rule": "RSET"
+},
 "c5a11603|d5e4729179|1": {
 "answer": "Hapana: severance halipwi kwa kuachishwa kihalali kwa utovu wa nidhamu, wala kwa anayekataa kazi mbadala bila sababu, wala kwa aliyestaafu au mkataba kuisha.",
 "old": "Hayalipwi kwa kuachishwa kihalali kwa utovu wa nidhamu, kwa anayekataa kazi mbad",
@@ -1256,6 +1292,11 @@
 "answer": "Mshahara wa TZS 520,000 uko kwenye ngazi ya TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000. Ngazi zote kwa mkazi (tangu 1 Julai 2021): hadi TZS 270,000 sifuri; TZS 520,001 hadi 760,000: TZS 20,000 na asilimia 20 ya kiasi kinachozidi TZS 520,000; TZS 760,001 hadi 1,000,000: TZS 68,000 na asilimia 25 ya kiasi kinachozidi TZS 760,000; zaidi ya TZS 1,000,000: TZS 128,000 na asilimia 30 ya kiasi kinachozidi TZS 1,000,000.",
 "old": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): ",
 "rule": "H12"
+},
+"db79876a|bf43cbb9fb|1": {
+"answer": "Ndiyo: biashara ya saluni imekatazwa kwa wasio raia chini ya GN 487A, isipokuwa ikiendeshwa hotelini au kwa madhumuni ya utalii.",
+"old": "Biashara ya saluni imekatazwa kwa wasio raia chini ya GN 487A, isipokuwa ikifany",
+"rule": "RSET"
 },
 "dbc0e11a|6dc3d2ab53|1": {
 "answer": "Ukinyimwa risiti, toa taarifa haraka kwa Kamishna Mkuu kwa njia ya haraka zaidi. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka. Anayeshindwa kudai au kutoa taarifa ya kunyimwa risiti anakosa: faini ya asilimia 20 ya kodi iliyokwepwa au alama 2 (TZS 40,000, kwa kuwa kila alama ni TZS 20,000), kiasi kikubwa zaidi kati ya hivyo viwili (Sheria ya Usimamizi wa Kodi; Sheria ya Fedha 2024 kwa thamani ya alama).",
@@ -1401,6 +1442,11 @@
 "answer": "Hapana: samaki na mboga zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H12"
+},
+"ef40fd56|fd65aedd6b|1": {
+"answer": "Hapana: kodi ya mapato haitozwi kwenye posho ya matunzo au malezi ya mtoto kwa amri ya mahakama au makubaliano ya maandishi. Haitozwi pia kwenye ufadhili wa masomo au ruzuku ya elimu ya ada ya kusoma kwa muda wote katika taasisi ya elimu, wala zawadi, urithi au wosia, isipokuwa pale sheria inapohitaji uingizwe kwenye mapato ya ajira, biashara au uwekezaji.",
+"old": "Kodi ya mapato haitozwi kwenye: ufadhili wa masomo au ruzuku ya elimu ya ada ya ",
+"rule": "RSET"
 },
 "f187258a|5928c7bb4c|1": {
 "answer": "Kwa kuachishwa kazi isivyo halali kwa sababu na utaratibu wote, fidia ni mshahara wa miezi 12 hadi 20. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio wa haki; 12 hadi 18 kwa sababu isiyo ya haki; 12 hadi 24 kwa ubaguzi au unyanyasaji.",
@@ -3516,6 +3562,10 @@
 "dropped",
 "asks WHO awards compensation for unfair dismissal; the declared fact gives only the month bands, never the awarding body (the fact that does is not shown): adjacent question"
 ],
+"RSET|05844a12": [
+"ok",
+"asks if the TRA payment receipt is automatic; shown fact says it is issued automatically on the portal, reply is it verbatim"
+],
 "RSET|05d7f759": [
 "ok",
 "asks if a second shop needs another licence; shown fact says each place needs its own licence, reply is it verbatim"
@@ -3608,6 +3658,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|0f9d4482": [
+"ok",
+"asks the fine for a citizen who helps a foreigner; shown fact says 5m or up to 3 months, reply states it"
+],
 "RSET|102b907e": [
 "ok",
 ""
@@ -3627,6 +3681,10 @@
 "RSET|115f3c25": [
 "ok",
 ""
+],
+"RSET|11e25344": [
+"ok",
+"asks the VAT domestic return date; shown fact says the 20th of the next month, reply states it"
 ],
 "RSET|11f568c7": [
 "ok",
@@ -3736,6 +3794,10 @@
 "ok",
 ""
 ],
+"RSET|1ee1dfe8": [
+"ok",
+"asks the value of one currency point; shown fact says TZS 20,000, reply is it verbatim"
+],
 "RSET|1f40146d": [
 "ok",
 ""
@@ -3788,6 +3850,10 @@
 "ok",
 ""
 ],
+"RSET|23905da0": [
+"fixed",
+"asks if a citizen by birth is a foreigner under GN 487A; reply now says Hapana first with the shown definition"
+],
 "RSET|23a5610d": [
 "dropped",
 "asks whether a worker can represent HIMSELF at CMA; the declared fact lists who may represent a party (union member, lawyer, a personal representative chosen by the worker) and never says self-representation is allowed: adjacent question"
@@ -3815,6 +3881,10 @@
 "RSET|25acbdb1": [
 "ok",
 ""
+],
+"RSET|25f712bc": [
+"ok",
+"asks the period for an individual income tax return; shown fact says six months, 30 June, reply states it"
 ],
 "RSET|26530dbf": [
 "fixed",
@@ -3859,6 +3929,10 @@
 "RSET|2c404a98": [
 "ok",
 "asks how many activities GN 487A blocks; shown fact says 15, reply states it"
+],
+"RSET|2c83eeec": [
+"ok",
+"asks how the NSSF annual pension is computed for retirees from July 2022; shown fact gives the formula, reply is it verbatim"
 ],
 "RSET|2c91b033": [
 "fixed",
@@ -3912,6 +3986,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|32320f5f": [
+"ok",
+"asks which system PAYE and SDL returns go through; shown fact says IDRAS, reply is it verbatim"
+],
 "RSET|32b43c18": [
 "ok",
 ""
@@ -3943,6 +4021,10 @@
 "RSET|361acd8b": [
 "ok",
 ""
+],
+"RSET|367ad6b4": [
+"ok",
+"asks if the company return is due within six months; shown fact says so, with 30 June for a calendar year and 9 months for CAG audit, reply states it"
 ],
 "RSET|37bed235": [
 "ok",
@@ -4015,6 +4097,10 @@
 "RSET|415de250": [
 "ok",
 ""
+],
+"RSET|41698f58": [
+"fixed",
+"asks if the SDL return is filed through IDRAS; reply now says yes first, then the shown 'form name unconfirmed'"
 ],
 "RSET|41c54758": [
 "ok",
@@ -4139,6 +4225,10 @@
 "RSET|5798e9d0": [
 "fixed",
 "asks if notice must be in writing; old reply gave only the days and dropped the writing rule, now states it first"
+],
+"RSET|579f8ede": [
+"ok",
+"asks how long VAT records are kept; shown fact says 5 years, VAT from end of the tax period, reply states it"
 ],
 "RSET|5806d522": [
 "ok",
@@ -4300,6 +4390,14 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|6bed4239": [
+"ok",
+"asks the date for SDL, PAYE and withholding returns; shown fact says the 7th, reply states it"
+],
+"RSET|6c137b64": [
+"ok",
+"asks WCF percent on a 10m payroll; shown fact says 0.5% of total payroll, reply is it verbatim"
+],
 "RSET|6c4924e6": [
 "ok",
 ""
@@ -4360,6 +4458,10 @@
 "ok",
 "asks if the PAYE fine is 100k or 300k; shown fact gives 100k individual and 300k company, reply states both"
 ],
+"RSET|746ed223": [
+"ok",
+"asks the percent of wage for 100% permanent disability; shown fact says 70% with an 8.4m monthly cap, reply states it"
+],
 "RSET|74da727d": [
 "ok",
 ""
@@ -4404,6 +4506,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|7a8ce55a": [
+"ok",
+"asks the WCF late interest ceiling; shown fact says up to 2%, reply is it verbatim"
+],
 "RSET|7af2adfa": [
 "ok",
 "asks if a similar logo is refused; shown fact lists the criteria incl. not resembling another mark, reply is the fact verbatim"
@@ -4447,6 +4553,10 @@
 "RSET|7da6b4ca": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|7f314935": [
+"fixed",
+"asks if the seller's name goes on a handwritten receipt; reply now says yes first then the shown fields"
 ],
 "RSET|7f97239a": [
 "ok",
@@ -4560,6 +4670,10 @@
 "ok",
 "asks if a new employee is registered without delay; shown fact says bila kuchelewa without a day count, reply is it"
 ],
+"RSET|8b58c345": [
+"fixed",
+"asks if a monthly travel allowance is in the WCF base; shown fact includes fixed monthly allowances, reply states the condition from it"
+],
 "RSET|8cde3c1d": [
 "ok",
 ""
@@ -4603,6 +4717,10 @@
 "RSET|939f9464": [
 "ok",
 ""
+],
+"RSET|93a88183": [
+"ok",
+"asks if the Commissioner decides refunds within 90 days; shown fact says 90 days and 14 days to refund, reply states it"
 ],
 "RSET|940924ce": [
 "ok",
@@ -4676,6 +4794,10 @@
 "ok",
 ""
 ],
+"RSET|9b45e96a": [
+"ok",
+"asks the WCF earnings return date; shown fact says 31 March on form WCR-3, reply is it verbatim"
+],
 "RSET|9ba13b56": [
 "ok",
 "asks documents attached at licence renewal; shown fact names tax clearance and income tax proof, reply is it verbatim"
@@ -4708,6 +4830,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|9f0bf511": [
+"fixed",
+"asks the form number of the annual return; reply keeps the shown form 128 and drops the stale system name from the old fact"
+],
 "RSET|9f2e7f46": [
 "ok",
 ""
@@ -4719,6 +4845,10 @@
 "RSET|a1792d9f": [
 "ok",
 ""
+],
+"RSET|a1beaae9": [
+"ok",
+"asks the PAYE and SDL deadline; shown fact says the 7th of the next month, reply is it verbatim"
 ],
 "RSET|a2355d70": [
 "ok",
@@ -4735,6 +4865,14 @@
 "RSET|a3d6cd07": [
 "ok",
 "asks if a village business pays the licence fee to the Village Council; shown fact says so, reply is it verbatim"
+],
+"RSET|a4c1e4b4": [
+"ok",
+"asks if the helper pays 5m or is jailed; shown fact says fine OR up to 3 months, reply states it"
+],
+"RSET|a4c51863": [
+"ok",
+"asks when an individual files the income-tax return; shown fact says 30 June of the next year, reply states it"
 ],
 "RSET|a52e4e95": [
 "fixed",
@@ -4756,6 +4894,18 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|a8451bd9": [
+"dropped",
+"asks the DAYS allowed to file the annual return; the declared fact only names form 128 and a stale system name, never the 28 days (founder reject on q20_01227): adjacent question"
+],
+"RSET|a8ebdc94": [
+"ok",
+"asks how long a helper can be jailed; shown fact says not over three months in place of the fine, reply is it verbatim"
+],
+"RSET|a9b34edd": [
+"ok",
+"asks to file online or at a TRA office; shown fact says both are allowed, reply is it verbatim"
+],
 "RSET|a9be994a": [
 "ok",
 ""
@@ -4775,6 +4925,10 @@
 "RSET|ad6b81e4": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|ae38550c": [
+"fixed",
+"asks discount rate plus how much; shown fact gives the rate itself with no add-on, reply says so instead of leaving the 'plus' unanswered"
 ],
 "RSET|ae7aa8fb": [
 "ok",
@@ -4811,6 +4965,10 @@
 "RSET|b08f8071": [
 "ok",
 "asks if renting a licence to a foreigner is punished as a facilitator; shown fact says so, reply is it"
+],
+"RSET|b0e49815": [
+"ok",
+"asks statutory weekly and daily hours; shown fact says 45 a week and 9 a day with a 12-hour cap, reply states it"
 ],
 "RSET|b122137f": [
 "ok",
@@ -5000,6 +5158,10 @@
 "ok",
 ""
 ],
+"RSET|c54be46a": [
+"fixed",
+"asks if occasional overtime counts toward compensation pay; reply now says Hapana first from the shown fact"
+],
 "RSET|c56566aa": [
 "ok",
 ""
@@ -5055,6 +5217,10 @@
 "RSET|cbabfb4f": [
 "ok",
 "asks when the company tells the Registrar about a share transfer; shown fact says 28 days with tax clearance, reply states it"
+],
+"RSET|cc240a98": [
+"ok",
+"asks how a citizen helping a foreigner is punished; shown fact says 5m fine or up to 3 months, reply states it"
 ],
 "RSET|cd01a72e": [
 "ok",
@@ -5148,6 +5314,10 @@
 "ok",
 "asks if export VAT is 0%; shown fact says exports are zero-rated, reply states it"
 ],
+"RSET|db79876a": [
+"fixed",
+"asks if a salon inside a tourist hotel is allowed to a foreigner; reply now says yes first with the shown exception"
+],
 "RSET|dc84497b": [
 "ok",
 ""
@@ -5163,6 +5333,10 @@
 "RSET|dd74cda6": [
 "ok",
 ""
+],
+"RSET|dd9705b6": [
+"ok",
+"asks the highest WCF late-payment interest; shown fact says not over 2%, reply is it verbatim"
 ],
 "RSET|dda9ed52": [
 "ok",
@@ -5220,6 +5394,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|e3316e59": [
+"ok",
+"asks when the annual return is filed; shown fact says within 28 days after the return date, reply is it verbatim"
+],
 "RSET|e38203df": [
 "ok",
 ""
@@ -5276,6 +5454,14 @@
 "ok",
 ""
 ],
+"RSET|e9c1387b": [
+"ok",
+"asks if SDL interest is the statutory rate; shown fact says interest at the statutory rate plus monthly penalty, reply is it verbatim"
+],
+"RSET|ea438b14": [
+"ok",
+"asks when business loan interest is deductible; shown fact gives the use-of-funds condition, reply states it"
+],
 "RSET|ea924bba": [
 "ok",
 ""
@@ -5324,6 +5510,10 @@
 "ok",
 "asks which survivors get NSSF pension; shown fact lists them, reply is it verbatim"
 ],
+"RSET|ed92c80e": [
+"ok",
+"asks who bears interest on late withholding tax; shown fact says the agent, who cannot recover it, reply is it verbatim"
+],
 "RSET|ed92d6ff": [
 "ok",
 ""
@@ -5331,6 +5521,14 @@
 "RSET|ede7cc03": [
 "ok",
 ""
+],
+"RSET|edecf6ca": [
+"ok",
+"asks the penalty for a foreigner breaching GN 487A; shown fact says fine of at least 10m or up to 6 months plus visa cancellation, reply states it"
+],
+"RSET|ee63429a": [
+"ok",
+"asks what a handwritten receipt must carry; shown fact lists the fields, reply lists them"
 ],
 "RSET|eea03a73": [
 "ok",
@@ -5340,6 +5538,10 @@
 "ok",
 ""
 ],
+"RSET|ef40fd56": [
+"fixed",
+"asks if child-maintenance allowance is taxed; old reply was the whole list, now says Hapana for it first from the shown fact"
+],
 "RSET|ef898ca8": [
 "ok",
 ""
@@ -5347,6 +5549,10 @@
 "RSET|ef8a0cda": [
 "ok",
 ""
+],
+"RSET|f0003002": [
+"ok",
+"asks the TRAB appeal steps and days; shown fact says 30 days notice and 45 days to the Board, reply is it verbatim"
 ],
 "RSET|f11bd573": [
 "dropped",
