@@ -13,7 +13,8 @@
 "h11:vat:172": "asks whether a refused VAT refund can be reviewed; the declared fact only lists which decisions are 'tax decisions' and never says review is possible",
 "h11:vat:85": "asks when VAT regulation 14 was amended; the declared fact (VAT registration threshold GN 448Y) never mentions regulation 14 (founder reject on q20_00967)",
 "h11:vat:93": "the handed 'non-answering' fact (reduce the amount withheld on the return only with a valid certificate) also answers how the certificate is used on the return; the key is not unique",
-"h11:wcf_osha:71": "vague fragment 'taarifa ya ajali kazini': the handed 'non-answering' fact (how to report: Form WCN-1, oral/written) answers it as much as the declared deadline fact; key not unique"
+"h11:wcf_osha:71": "vague fragment 'taarifa ya ajali kazini': the handed 'non-answering' fact (how to report: Form WCN-1, oral/written) answers it as much as the declared deadline fact; key not unique",
+"h12:vat:84": "asks the threshold BEFORE it was raised; the declared fact states only the current threshold (since 1 July 2023), so the asked past value is not in the shown text"
 },
 "fixed_answers": {
 "15a29235|19cca7c2d3|1": {
@@ -80,6 +81,11 @@
 "answer": "Kusajili kampuni BRELA, kila mwanahisa anahitaji namba yake ya NIDA, na kila mkurugenzi anahitaji NIDA (au pasi ya kusafiria kwa raia wa kigeni) pamoja na namba ya mlipakodi (TIN).",
 "old": "Kusajili kampuni BRELA, kila mwanahisa anahitaji namba yake ya NIDA.",
 "rule": "H10"
+},
+"35c4566d|539b06fe4a|1": {
+"answer": "Kwa huduma, VAT ya zuio ni asilimia 6 ya thamani ya mauzo isiyojumuisha VAT, na muuzaji hupokea asilimia 12; kwa bidhaa zuio ni asilimia 3 na muuzaji hupokea asilimia 15. Sina kiasi kilichokokotolewa kwa ankara ya TZS milioni 3 kwenye ukweli niliopewa.",
+"old": "VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ",
+"rule": "H12"
 },
 "3708500e|25541774ef|1": {
 "answer": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
@@ -426,6 +432,11 @@
 "old": "Mwajiri akikuachisha kazi, ni yeye anayepaswa kuthibitisha kwamba kuachishwa kul",
 "rule": "H11"
 },
+"9b74dd2f|ba8b959a89|1": {
+"answer": "Gari la chini ya miaka 5 la zaidi ya cc 1,000 hadi 2,000 (kama cc 1,500): thamani ya faida kwa mwaka kwa PAYE ni shilingi 500,000. Viwango vingine: hadi cc 1,000 shilingi 250,000, zaidi ya cc 2,000 hadi 3,000 shilingi 1,000,000, zaidi ya cc 3,000 shilingi 1,500,000; gari la zaidi ya miaka 5: nusu ya kiasi hicho kwa kila kundi la cc (125,000; 250,000; 500,000; 750,000).",
+"old": "Mwajiri akikupa gari la kutumia, thamani ya faida hiyo kwa mwaka mmoja (kwa mwak",
+"rule": "H12"
+},
 "9c7d9618|2634785f6b|1": {
 "answer": "Malipo ya ulemavu wa muda yanalipwa mradi ulemavu unaendelea, lakini si zaidi ya miezi 24; baada ya hapo Mkurugenzi Mkuu anaweza kuuchukulia kuwa ulemavu wa kudumu. Hayalipwi ikiwa ulemavu unadumu siku tatu au chini.",
 "old": "Malipo ya ulemavu wa muda hayalipwi ikiwa ulemavu unadumu siku tatu au chini. Ya",
@@ -465,6 +476,11 @@
 "answer": "Hapana: mayai yamesamehewa VAT, pamoja na mifugo hai, nyama, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
+},
+"a42db635|a711634820|1": {
+"answer": "Kima cha chini kabisa cha mshahara kwa mwezi chini ya GN 605A ni TZS 80,000 (wafanyakazi wengine wa nyumbani); cha juu ni TZS 765,900 (sekta ya nishati, kampuni za kimataifa). TZS 175,000 ni kiwango cha kilimo na cha sekta yoyote isiyotajwa kwenye Agizo, si cha chini kabisa.",
+"old": "Viwango vya kima cha chini chini ya GN 605A ni kati ya TZS 80,000 (wafanyakazi w",
+"rule": "H12"
 },
 "a6822b8b|0b16f4dc46|1": {
 "answer": "Ndiyo. Kamishna anaweza kumsajili VAT anayetarajia kuanza biashara (intending trader) mwenye ushahidi (Sheria ya VAT).",
@@ -545,6 +561,11 @@
 "answer": "Nafaka ambazo hazijasindikwa zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta. Sina taarifa kuhusu maharage kwa jina.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
+},
+"ae487fd2|c63a480ce5|1": {
+"answer": "Ndiyo, uamuzi wa kutosamehe riba au adhabu yote au sehemu yake ni \"uamuzi wa kodi\" (tax decision) chini ya Sheria ya VAT, pamoja na: kutolipa marejesho, kutoza adhabu na kiasi chake, jibu la ombi la kuwasilisha ritani ya VAT kwa kuchelewa, na jibu la ombi la kuongezewa muda wa kulipa. Sina taarifa kwenye ukweli huu kuhusu jinsi ya kuupinga.",
+"old": "Ndiyo. Chini ya Sheria ya VAT, maamuzi haya ni \"maamuzi ya kodi\" (tax decisions)",
+"rule": "H12"
 },
 "ae9459ff|52fd03ba75|1": {
 "answer": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pensheni na aliyelipa angalau michango 180 ya kila mwezi.",
@@ -686,6 +707,11 @@
 "old": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya ",
 "rule": "H11"
 },
+"c2f97d41|db18f903e6|1": {
+"answer": "Kwa kampuni, adhabu ya kuchelewa kulipa PAYE ni TZS 300,000 (currency points 15) au asilimia 2.5 ya kiasi ambacho hakijalipwa kwa kila mwezi au sehemu ya mwezi, kinachozidi; kwa mtu binafsi ni TZS 100,000 (currency points 5).",
+"old": "Ukichelewa kulipa PAYE, adhabu ni asilimia 2.5 ya kiasi ambacho hakijalipwa kwa ",
+"rule": "H12"
+},
 "c5cf3a98|a7d0e308d2|1": {
 "answer": "Mgogoro unapelekwa CMA kwa fomu iliyowekwa, na anayepeleka anapaswa kuonyesha kwamba nakala ya ombi imetumwa kwa upande mwingine. Sina taarifa kuhusu jina la fomu hiyo.",
 "old": "Mgogoro unapelekwa CMA kwa fomu iliyowekwa, na anayepeleka anapaswa kuonyesha kw",
@@ -731,6 +757,16 @@
 "old": "Asiyesajiliwa VAT anatakiwa kutumia mashine ya EFD mauzo yake ya mwaka yakiwa TZ",
 "rule": "H11"
 },
+"d93c7df8|06aaedd33e|1": {
+"answer": "Ndiyo: mtu aliyesajiliwa ambaye Kamishna Mkuu amemteua kwa tangazo ni wakala wa kuzuia VAT (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025); wengine ni Wizara inayohusika na fedha na taasisi ya Serikali inayobaki na sehemu au mapato yake yote iliyokusanya.",
+"old": "Ni Wizara inayohusika na fedha; taasisi ya Serikali inayobaki na sehemu au mapat",
+"rule": "H12"
+},
+"db05acee|fa99c15dcd|1": {
+"answer": "NSSF jumla ni TZS 1,440,000. Kwa kila mfanyakazi, NSSF ni asilimia 20 ya mshahara wake = TZS 120,000, yaani asilimia 10 ya mwajiri (TZS 60,000) na asilimia 10 ya mfanyakazi (TZS 60,000); zidisha kwa wafanyakazi 12 = TZS 1,440,000 jumla.",
+"old": "Kwa kila mfanyakazi, NSSF ni asilimia 20 ya mshahara wake = TZS 120,000, yaani a",
+"rule": "H12"
+},
 "e145faaf|5d6125ce59|1": {
 "answer": "PAYE inakatwa kwenye mapato yote ya ajira, ikiwemo posho, si mshahara wa msingi pekee; posho inayorudisha gharama tu haihesabiwi.",
 "old": "PAYE inakatwa kwenye mapato yote ya ajira: mshahara, bonasi, kamisheni, posho za",
@@ -760,6 +796,16 @@
 "answer": "Mtoto akifa ndani ya mwaka, unaongezewa siku 84 za ziada za likizo ya uzazi. Likizo ya uzazi ni siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja.",
 "old": "Likizo ya uzazi ni siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja k",
 "rule": "H11"
+},
+"e55bf3d9|d23ef0579d|1": {
+"answer": "Kwa ubaguzi au unyanyasaji, fidia ya kuachishwa kazi isivyo haki ni mshahara wa miezi 12 hadi 24. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 18 kwa sababu isiyo halali, miezi 12 hadi 20 kwa zote mbili.",
+"old": "Kuachishwa kazi isivyo haki: fidia ni miezi 6 hadi 12 kwa utaratibu usio sahihi,",
+"rule": "H12"
+},
+"e96cb96a|ae026afe38|1": {
+"answer": "Hapana: kilimo na ufugaji (pamoja na kuuza mazao ya shamba au mifugo yako mwenyewe) havihitaji leseni ya biashara. Wengine wasiohitaji: biashara ya pombe yenye leseni ya pombe, biashara ya madini yenye leseni ya madini, na biashara isiyo na ada ya leseni kwenye Jedwali la Sheria. Kila anayefanya biashara nyingine Tanzania anahitaji leseni halali, ya mahali palipotajwa kwenye leseni.",
+"old": "Kila anayefanya biashara Tanzania anahitaji leseni halali ya biashara hiyo, na l",
+"rule": "H12"
 },
 "eb27b951|0136285e2f|1": {
 "answer": "Hapana: OSHA haitoi fidia ya ajali. OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.",
@@ -920,6 +966,11 @@
 "answer": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
 "rule": "H10"
+},
+"fee6f31a|539b06fe4a|1": {
+"answer": "Kwa huduma, zuio la VAT ni asilimia 6 ya thamani ya mauzo isiyojumuisha VAT (muuzaji hupokea asilimia 12); kwa bidhaa ni asilimia 3 (muuzaji hupokea asilimia 15). Sina kiasi kilichokokotolewa kwa ankara ya TZS milioni 3 kwenye ukweli niliopewa.",
+"old": "VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ",
+"rule": "H12"
 }
 },
 "note": "",
@@ -2380,13 +2431,285 @@
 "ok",
 ""
 ],
+"H12|02f1a919": [
+"ok",
+""
+],
+"H12|06199430": [
+"ok",
+""
+],
+"H12|07851ff4": [
+"ok",
+""
+],
+"H12|0aca44c2": [
+"ok",
+""
+],
+"H12|0b1a051d": [
+"ok",
+""
+],
+"H12|0ba3acb4": [
+"ok",
+""
+],
+"H12|1b0bbc60": [
+"ok",
+""
+],
+"H12|20e431e5": [
+"ok",
+""
+],
+"H12|220796e5": [
+"ok",
+""
+],
+"H12|2dd07ae3": [
+"ok",
+""
+],
+"H12|35c4566d": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "H12|36c09a53": [
+"ok",
+""
+],
+"H12|3a197159": [
+"ok",
+""
+],
+"H12|41cab807": [
+"ok",
+""
+],
+"H12|41f01433": [
 "ok",
 ""
 ],
 "H12|4ab48a8e": [
 "ok",
 ""
+],
+"H12|4c9df44d": [
+"ok",
+""
+],
+"H12|4ff5caf2": [
+"ok",
+""
+],
+"H12|516a1178": [
+"ok",
+""
+],
+"H12|58c06064": [
+"ok",
+""
+],
+"H12|5a169d8a": [
+"ok",
+""
+],
+"H12|5d039e0f": [
+"ok",
+""
+],
+"H12|6431313d": [
+"ok",
+""
+],
+"H12|6959e9f1": [
+"ok",
+""
+],
+"H12|6c51e24f": [
+"ok",
+""
+],
+"H12|7523cba7": [
+"ok",
+""
+],
+"H12|75f7e873": [
+"ok",
+""
+],
+"H12|7eeb7223": [
+"ok",
+""
+],
+"H12|80db3d8c": [
+"ok",
+""
+],
+"H12|866ad82e": [
+"ok",
+""
+],
+"H12|874df7ba": [
+"ok",
+""
+],
+"H12|93d7d531": [
+"ok",
+""
+],
+"H12|97dc1c29": [
+"ok",
+""
+],
+"H12|994c24f5": [
+"ok",
+""
+],
+"H12|99a3c985": [
+"ok",
+""
+],
+"H12|9b74dd2f": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|9fbee146": [
+"ok",
+""
+],
+"H12|a1b865bf": [
+"ok",
+""
+],
+"H12|a42db635": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|ab05caa2": [
+"ok",
+""
+],
+"H12|ae487fd2": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|ae613b52": [
+"ok",
+""
+],
+"H12|b0f642e2": [
+"ok",
+""
+],
+"H12|b4486b1e": [
+"ok",
+""
+],
+"H12|b8205042": [
+"ok",
+""
+],
+"H12|b895ccb3": [
+"ok",
+""
+],
+"H12|b930f96f": [
+"ok",
+""
+],
+"H12|c2d5690a": [
+"ok",
+""
+],
+"H12|c2f97d41": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|c3a9dad1": [
+"ok",
+""
+],
+"H12|c552fd09": [
+"ok",
+""
+],
+"H12|c72c87b0": [
+"ok",
+""
+],
+"H12|c80b1800": [
+"ok",
+""
+],
+"H12|c9bbfe87": [
+"ok",
+""
+],
+"H12|d93c7df8": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|db05acee": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|ddbed726": [
+"ok",
+""
+],
+"H12|e37cd139": [
+"ok",
+""
+],
+"H12|e542866b": [
+"ok",
+""
+],
+"H12|e55bf3d9": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|e8de6a52": [
+"ok",
+""
+],
+"H12|e96cb96a": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|ec998a5a": [
+"ok",
+""
+],
+"H12|ef39f1ff": [
+"dropped",
+"asks the threshold BEFORE it was raised; the declared fact states only the current threshold (since 1 July 2023), so the asked past value is not in the shown text"
+],
+"H12|f13e036a": [
+"ok",
+""
+],
+"H12|f2cc1b16": [
+"ok",
+""
+],
+"H12|fa5f2527": [
+"ok",
+""
+],
+"H12|fe9f291a": [
+"ok",
+""
+],
+"H12|feb26f07": [
+"ok",
+""
+],
+"H12|fee6f31a": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ]
 }
 }
