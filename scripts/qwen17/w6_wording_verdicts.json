@@ -549,6 +549,11 @@
 "old": "Notisi ya kuacha au kuachishwa kazi ni siku 7 katika mwezi wa kwanza; baada ya h",
 "rule": "RSET"
 },
+"5806d522|d717141fbd|1": {
+"answer": "Ndiyo: ukishindwa kudumisha kizingiti cha usajili wa VAT unaweza pia kuomba kufutiwa usajili.",
+"old": "Ukishindwa kudumisha kizingiti cha usajili unaweza pia kuomba kufutiwa.",
+"rule": "RSET"
+},
 "58f82c01|d23ef0579d|1": {
 "answer": "Ndiyo: kwa kuachishwa kazi kwa sababu isiyo halali fidia ni miezi 12 hadi 18. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 20 kwa zote mbili, na miezi 12 hadi 24 kwa ubaguzi au unyanyasaji.",
 "old": "Kuachishwa kazi isivyo haki: fidia ni miezi 6 hadi 12 kwa utaratibu usio sahihi,",
@@ -3776,7 +3781,7 @@
 ],
 "RSET|03b6a3eb": [
 "ok",
-""
+"asks the compensation when the arbitrator finds dismissal unfair; shown fact gives reinstatement or the compensation bands, reply is it verbatim"
 ],
 "RSET|047b23b7": [
 "ok",
@@ -3836,7 +3841,7 @@
 ],
 "RSET|0aebc10c": [
 "ok",
-""
+"asks if a foreigner may buy crops at the farm; shown fact says barred, reply states it"
 ],
 "RSET|0b146867": [
 "fixed",
@@ -3868,11 +3873,11 @@
 ],
 "RSET|0d7760dc": [
 "ok",
-""
+"asks when to register a new employee with NSSF; shown fact says without delay, reply is it verbatim"
 ],
 "RSET|0dde6d55": [
 "ok",
-""
+"asks who is a foreigner under GN 487A; shown fact says defined by the Citizenship Act, reply is it verbatim"
 ],
 "RSET|0eada178": [
 "ok",
@@ -3892,7 +3897,7 @@
 ],
 "RSET|102b907e": [
 "ok",
-""
+"asks if the minimum wage is 80k to 765,900; shown fact says between 80,000 and 765,900, reply states it"
 ],
 "RSET|109db3b9": [
 "ok",
@@ -3932,7 +3937,7 @@
 ],
 "RSET|1448f6bd": [
 "ok",
-""
+"asks if a foreigner may run a small factory; shown fact says small and micro industries are barred, reply states it"
 ],
 "RSET|14918cdb": [
 "ok",
@@ -3976,7 +3981,7 @@
 ],
 "RSET|17bee1b8": [
 "ok",
-""
+"asks if interest on a loan used only for business assets is deductible; shown fact says yes, reply states it"
 ],
 "RSET|180d06ba": [
 "fixed",
@@ -3988,7 +3993,7 @@
 ],
 "RSET|18f74fd2": [
 "ok",
-""
+"asks the charity deduction percent; shown fact gives the cap of income, reply is it verbatim"
 ],
 "RSET|195cd895": [
 "ok",
@@ -4024,7 +4029,7 @@
 ],
 "RSET|1b5a9a45": [
 "ok",
-""
+"asks the father's leave days after my wife gave birth; shown fact says 3 paid days within 7 days, reply states it"
 ],
 "RSET|1cddb91a": [
 "ok",
@@ -4056,7 +4061,7 @@
 ],
 "RSET|1f40146d": [
 "ok",
-""
+"asks if a foreigner may run a hair salon; shown fact says barred except in hotels or for tourism, reply states it"
 ],
 "RSET|1f586ebd": [
 "ok",
@@ -4144,7 +4149,7 @@
 ],
 "RSET|25acbdb1": [
 "ok",
-""
+"asks if a foreigner may be an M-Pesa agent; shown fact says mobile money services are barred, reply states it"
 ],
 "RSET|25f712bc": [
 "ok",
@@ -4188,7 +4193,7 @@
 ],
 "RSET|2abd6af4": [
 "ok",
-""
+"asks what the employer pays when employment ends; shown fact lists the final dues, reply is it verbatim"
 ],
 "RSET|2ad8ce4c": [
 "ok",
@@ -4204,7 +4209,7 @@
 ],
 "RSET|2be127e4": [
 "ok",
-""
+"asks if a foreigner may be a house broker; shown fact says real-estate brokerage is barred, reply states it"
 ],
 "RSET|2c2e57d3": [
 "fixed",
@@ -4256,11 +4261,11 @@
 ],
 "RSET|2f6079f2": [
 "ok",
-""
+"asks the months claimed for refused reinstatement; shown fact says 12 months, reply states it"
 ],
 "RSET|2f688662": [
 "ok",
-""
+"asks days for a new employer to register with WCF; shown fact says 30 calendar days on Form WCR-1, reply is it verbatim"
 ],
 "RSET|2f903741": [
 "ok",
@@ -4296,7 +4301,7 @@
 ],
 "RSET|32b43c18": [
 "ok",
-""
+"asks what is paid at 60 without 180 contributions; shown fact says a lump sum, reply is it verbatim"
 ],
 "RSET|32baa1f5": [
 "ok",
@@ -4304,7 +4309,7 @@
 ],
 "RSET|32beee38": [
 "ok",
-""
+"asks when the VAT time starts for credit sales; shown fact says the earliest of invoice, payment or supply, reply is it verbatim"
 ],
 "RSET|32f4bd4e": [
 "ok",
@@ -4392,11 +4397,11 @@
 ],
 "RSET|3c2e83b9": [
 "ok",
-""
+"asks which permit a self-employed foreign investor gets; shown fact says Class A, reply states it"
 ],
 "RSET|3d4c736f": [
 "ok",
-""
+"asks the SDL base; shown fact says gross monthly pay incl. allowances, reply is it verbatim"
 ],
 "RSET|3e4ce39b": [
 "ok",
@@ -4408,7 +4413,7 @@
 ],
 "RSET|3ef182a0": [
 "ok",
-""
+"two-part: who SDL does not apply to and the headcount start; reply gives the exempt list and 10 or more from the two shown facts"
 ],
 "RSET|3f6c7607": [
 "ok",
@@ -4424,7 +4429,7 @@
 ],
 "RSET|4135a6e1": [
 "ok",
-""
+"asks which residence permit a company-employed foreigner gets; shown fact says Class B, reply states it"
 ],
 "RSET|415de250": [
 "fixed",
@@ -4436,7 +4441,7 @@
 ],
 "RSET|41c54758": [
 "ok",
-""
+"asks if the employer must hire a special safety officer; shown fact says no, appoint a representative above 20 staff, reply states it"
 ],
 "RSET|432116fa": [
 "fixed",
@@ -4444,7 +4449,7 @@
 ],
 "RSET|43636456": [
 "ok",
-""
+"asks what to discuss in a retrenchment; shown fact lists notice, disclosure and consultation items, reply is it verbatim"
 ],
 "RSET|438767c5": [
 "ok",
@@ -4464,7 +4469,7 @@
 ],
 "RSET|46553c40": [
 "ok",
-""
+"asks if a farmer selling own produce pays market cess; shown fact says councils do not charge such farmers, reply states it"
 ],
 "RSET|473b9a1e": [
 "ok",
@@ -4472,7 +4477,7 @@
 ],
 "RSET|47473fad": [
 "ok",
-""
+"asks if a foreigner may do office cleaning; shown fact says cleaning services are barred, reply states it"
 ],
 "RSET|48b7fa38": [
 "fixed",
@@ -4480,7 +4485,7 @@
 ],
 "RSET|48eecc43": [
 "ok",
-""
+"asks how long the Registrar can extend a name reservation; shown fact says 30 days, up to 60, reply states it"
 ],
 "RSET|4949d26a": [
 "fixed",
@@ -4504,7 +4509,7 @@
 ],
 "RSET|4ce5f55f": [
 "ok",
-""
+"asks the qualifications of a business-name applicant; shown fact says a Tanzanian aged 18 or older, reply is it verbatim"
 ],
 "RSET|4d2cb3e7": [
 "ok",
@@ -4548,7 +4553,7 @@
 ],
 "RSET|5245728b": [
 "ok",
-""
+"asks if VAT is charged to a foreign buyer; shown fact says exports are zero-rated, reply states it"
 ],
 "RSET|5272b2a3": [
 "ok",
@@ -4556,11 +4561,11 @@
 ],
 "RSET|5279abce": [
 "ok",
-""
+"asks what is paid when the employer refuses reinstatement after a court order; shown fact says 12 months pay, reply is it verbatim"
 ],
 "RSET|528eaa75": [
 "ok",
-""
+"asks if film royalties are withheld at 10%; shown fact says 10% for film, video and sound recording, reply is it verbatim"
 ],
 "RSET|533df275": [
 "fixed",
@@ -4584,7 +4589,7 @@
 ],
 "RSET|56d439f0": [
 "ok",
-""
+"asks what a widow gets after her husband died at work; shown fact gives the lump sum and pension, reply is it verbatim"
 ],
 "RSET|5708aa6d": [
 "ok",
@@ -4611,8 +4616,8 @@
 "asks days to refer to arbitration after failed mediation; shown fact says 30 days, reply states it"
 ],
 "RSET|5806d522": [
-"ok",
-""
+"fixed",
+"asks if a taxpayer who cannot keep the threshold may apply to deregister; shown fact says yes, reply now leads with Ndiyo"
 ],
 "RSET|5821c870": [
 "ok",
@@ -4788,7 +4793,7 @@
 ],
 "RSET|68b1896a": [
 "ok",
-""
+"asks if the WCF wage includes food value; shown fact says it includes food or housing value, reply states it"
 ],
 "RSET|68e1e244": [
 "ok",
@@ -4836,7 +4841,7 @@
 ],
 "RSET|6c91776e": [
 "ok",
-""
+"asks when VAT applies to a small trader; shown fact says 200m in 12 months, reply states it"
 ],
 "RSET|6ca914ee": [
 "ok",
@@ -4896,7 +4901,7 @@
 ],
 "RSET|7303c1fb": [
 "ok",
-""
+"asks if a foreigner may place gambling machines outside a casino; shown fact says barred except inside the licensed premises, reply states it"
 ],
 "RSET|73db8092": [
 "ok",
@@ -4912,7 +4917,7 @@
 ],
 "RSET|74da727d": [
 "ok",
-""
+"asks if a student starting work applies for a TIN; shown fact says anyone starting employment applies within 15 days, reply states it"
 ],
 "RSET|74f8545d": [
 "fixed",
@@ -4920,7 +4925,7 @@
 ],
 "RSET|774288ed": [
 "ok",
-""
+"two-part: who proves the reason and the months; reply gives the employer's burden and the compensation bands from the two shown facts"
 ],
 "RSET|781d7863": [
 "ok",
@@ -4992,7 +4997,7 @@
 ],
 "RSET|7c6b1168": [
 "ok",
-""
+"asks months of compensation for refused reinstatement; shown fact says 12 months, reply states it"
 ],
 "RSET|7c87313e": [
 "ok",
@@ -5000,11 +5005,11 @@
 ],
 "RSET|7c8d21b1": [
 "ok",
-""
+"asks if the foreign-company charter copy is 2m; shown fact says TZS 2,000,000, reply states it"
 ],
 "RSET|7c8eea2d": [
 "ok",
-""
+"asks if a foreigner married to a Tanzanian is still barred from retail; shown fact says marriage gives no exemption, reply states it"
 ],
 "RSET|7cc92e87": [
 "fixed",
@@ -5012,7 +5017,7 @@
 ],
 "RSET|7d4139a6": [
 "ok",
-""
+"asks if a foreigner may wholesale specialised goods; shown fact says wholesale is barred except supermarkets and listed specialist shops, reply states it"
 ],
 "RSET|7d6344bb": [
 "ok",
@@ -5064,7 +5069,7 @@
 ],
 "RSET|81795dd9": [
 "ok",
-""
+"asks the withholding on a 5m royalty; shown fact says 15%, reply states it"
 ],
 "RSET|81987371": [
 "ok",
@@ -5108,7 +5113,7 @@
 ],
 "RSET|84d46710": [
 "ok",
-""
+"asks which dues are owed at the end of employment; shown fact lists the final dues, reply is it verbatim"
 ],
 "RSET|85959b71": [
 "ok",
@@ -5116,7 +5121,7 @@
 ],
 "RSET|85cfd96e": [
 "ok",
-""
+"asks the percent to withhold when paying a shop landlord; shown fact says 10% of rent for a withholding agent, reply states it"
 ],
 "RSET|862b47d6": [
 "ok",
@@ -5140,11 +5145,11 @@
 ],
 "RSET|8a072ae5": [
 "ok",
-""
+"asks the basic patent term; shown fact says 10 years, reply states it"
 ],
 "RSET|8a531bb4": [
 "ok",
-""
+"asks if a foreigner may open a phone-repair kiosk; shown fact says barred, reply states it"
 ],
 "RSET|8a7dbd97": [
 "fixed",
@@ -5172,7 +5177,7 @@
 ],
 "RSET|8d211a13": [
 "ok",
-""
+"asks if a foreigner may run inland parcel delivery; shown fact says postal and parcel services are barred, reply states it"
 ],
 "RSET|8dec8309": [
 "ok",
@@ -5228,7 +5233,7 @@
 ],
 "RSET|9417d6b6": [
 "ok",
-""
+"asks if a foreigner applies for a trademark through an agent; shown fact says yes through a registered agent, reply states it"
 ],
 "RSET|947afb0a": [
 "ok",
@@ -5256,7 +5261,7 @@
 ],
 "RSET|980d994e": [
 "ok",
-""
+"asks if the WCF wage includes food and housing; shown fact says yes, reply states it"
 ],
 "RSET|981de2b4": [
 "fixed",
@@ -5288,7 +5293,7 @@
 ],
 "RSET|9a222ab0": [
 "ok",
-""
+"asks who a GN 487A helper is; shown fact says a Tanzanian citizen assisting a foreigner, reply is it verbatim"
 ],
 "RSET|9aabac22": [
 "ok",
@@ -5312,15 +5317,15 @@
 ],
 "RSET|9bb725ae": [
 "ok",
-""
+"asks if a 17-year-old can be a director; shown fact says a director must be 18 or older, reply states it"
 ],
 "RSET|9bbb5501": [
 "ok",
-""
+"asks if a foreigner may open a village retail shop; shown fact says wholesale and retail are barred with named exceptions, reply states it"
 ],
 "RSET|9d34ad86": [
 "ok",
-""
+"asks the WCF base income; shown fact says gross monthly pay with basic and allowances, reply is it verbatim"
 ],
 "RSET|9d67d553": [
 "ok",
@@ -5436,7 +5441,7 @@
 ],
 "RSET|ac761833": [
 "ok",
-""
+"asks the pay of an ambassador's domestic worker; shown fact says TZS 328,000 for diplomat employers, reply states it with the other cases"
 ],
 "RSET|ad6b81e4": [
 "fixed",
@@ -5460,7 +5465,7 @@
 ],
 "RSET|aee6ba7c": [
 "ok",
-""
+"asks the NSSF payment period; shown fact says within one month after month end, reply states it"
 ],
 "RSET|af84dce1": [
 "ok",
@@ -5500,7 +5505,7 @@
 ],
 "RSET|b122137f": [
 "ok",
-""
+"asks if a foreigner may buy crops at the farm; shown fact says barred, reply states it"
 ],
 "RSET|b124e96a": [
 "ok",
@@ -5560,7 +5565,7 @@
 ],
 "RSET|b47aac3b": [
 "ok",
-""
+"asks days to apply for a TIN; shown fact says 15 days, reply states it"
 ],
 "RSET|b495ba6f": [
 "ok",
@@ -5580,7 +5585,7 @@
 ],
 "RSET|b5cc3a75": [
 "ok",
-""
+"asks if a foreigner may do small-scale mining; shown fact says barred, reply states it"
 ],
 "RSET|b61cb54f": [
 "ok",
@@ -5600,7 +5605,7 @@
 ],
 "RSET|b8c7e8ff": [
 "ok",
-""
+"asks what a worker's spouse gets after a fatal accident; shown fact gives the lump sum and pension, reply is it verbatim"
 ],
 "RSET|b8e2b88d": [
 "ok",
@@ -5620,7 +5625,7 @@
 ],
 "RSET|b9c9275e": [
 "ok",
-""
+"asks if an employer loan under 12 months has a taxable benefit; shown fact says none under the stated conditions, reply states it"
 ],
 "RSET|ba3635cc": [
 "ok",
@@ -5640,7 +5645,7 @@
 ],
 "RSET|bc3542dc": [
 "ok",
-""
+"asks if a foreigner may open a phone-repair shop; shown fact says barred, reply states it"
 ],
 "RSET|bd15ae6e": [
 "ok",
@@ -5660,7 +5665,7 @@
 ],
 "RSET|c030aa5f": [
 "ok",
-""
+"asks the months of jail for a foreigner breaching GN 487A; shown fact says not over six months, reply states it"
 ],
 "RSET|c0cc8981": [
 "ok",
@@ -5672,7 +5677,7 @@
 ],
 "RSET|c1104e25": [
 "ok",
-""
+"asks if the foreigner is fined 10m or jailed; shown fact says fine not under 10m or jail up to 6 months plus visa loss, reply states it"
 ],
 "RSET|c142887a": [
 "ok",
@@ -5696,7 +5701,7 @@
 ],
 "RSET|c349333f": [
 "ok",
-""
+"asks the base value of withholding VAT; shown fact says exclusive of VAT, reply states it"
 ],
 "RSET|c37df7dc": [
 "ok",
@@ -5728,11 +5733,11 @@
 ],
 "RSET|c5e4223f": [
 "ok",
-""
+"asks the minimum fine for a convicted foreigner; shown fact says not under TZS 10,000,000, reply states it"
 ],
 "RSET|c6b256d0": [
 "ok",
-""
+"asks the conditions of the NSSF funeral grant; shown fact gives family member, actual cost, reply is it verbatim"
 ],
 "RSET|c7256f36": [
 "ok",
@@ -5740,7 +5745,7 @@
 ],
 "RSET|c72ddbc1": [
 "ok",
-""
+"asks which system pays NSSF and which document is filed; shown fact says GePG and NSSF/CON.05, reply states both"
 ],
 "RSET|c7c77107": [
 "fixed",
@@ -5768,7 +5773,7 @@
 ],
 "RSET|cad2db76": [
 "ok",
-""
+"asks how a taxpayer asks for more time to pay; shown fact says apply in writing to the Commissioner General, reply is it verbatim"
 ],
 "RSET|cb843212": [
 "ok",
@@ -5796,7 +5801,7 @@
 ],
 "RSET|ce12f0ce": [
 "ok",
-""
+"asks who counts as a dependant of a worker who died at work; shown fact lists the dependants, reply is it verbatim"
 ],
 "RSET|ce3d4320": [
 "ok",
@@ -5828,7 +5833,7 @@
 ],
 "RSET|d2941aba": [
 "ok",
-""
+"asks if 12 months pay is due when the employer refuses to reinstate; shown fact says 12 months pay compensation, reply states it"
 ],
 "RSET|d3d5501c": [
 "ok",
@@ -5836,7 +5841,7 @@
 ],
 "RSET|d43e1aa0": [
 "ok",
-""
+"asks within how many months the 12 contributions must fall; shown fact says within 36 months before birth, reply states it"
 ],
 "RSET|d471914e": [
 "ok",
@@ -5844,7 +5849,7 @@
 ],
 "RSET|d49322df": [
 "ok",
-""
+"asks if a foreigner may do clearing and forwarding; shown fact says barred, reply states it"
 ],
 "RSET|d4bf0df4": [
 "ok",
@@ -5884,7 +5889,7 @@
 ],
 "RSET|d6c91bd6": [
 "ok",
-""
+"asks the VAT remittance day; shown fact says the 20th of the next month, reply states it"
 ],
 "RSET|d7994d24": [
 "fixed",
@@ -5908,7 +5913,7 @@
 ],
 "RSET|dcb9450c": [
 "ok",
-""
+"asks if five of us can register a business name; shown fact says up to 20 people, reply states it"
 ],
 "RSET|dcca7863": [
 "ok",
@@ -5916,7 +5921,7 @@
 ],
 "RSET|dd74cda6": [
 "ok",
-""
+"asks if a foreigner may guide tourists locally; shown fact says barred, reply states it"
 ],
 "RSET|dd9705b6": [
 "ok",
@@ -5964,7 +5969,7 @@
 ],
 "RSET|e148ceee": [
 "ok",
-""
+"asks who needs a business licence; shown fact says every trader needs a valid licence tied to the place, reply is it verbatim"
 ],
 "RSET|e1a53c8f": [
 "ok",
@@ -5972,7 +5977,7 @@
 ],
 "RSET|e2295e4b": [
 "ok",
-""
+"asks if a foreigner may sell retail and wholesale; shown fact says barred with exceptions, reply states it"
 ],
 "RSET|e22f1d4c": [
 "ok",
@@ -5996,7 +6001,7 @@
 ],
 "RSET|e423c85a": [
 "ok",
-""
+"asks which permit a company-employed foreigner uses; shown fact says Class B, reply states it"
 ],
 "RSET|e4421610": [
 "ok",
@@ -6020,7 +6025,7 @@
 ],
 "RSET|e890a8f9": [
 "ok",
-""
+"asks if a foreigner may be a shareholder of a salon company; shown fact says holding shares only is not the barred activity, reply states it"
 ],
 "RSET|e895da18": [
 "ok",
@@ -6048,7 +6053,7 @@
 ],
 "RSET|e9948f46": [
 "ok",
-""
+"asks how WCF is paid and after which record; shown fact says online on portal.wcf.go.tz after a payment reference number, reply is it verbatim"
 ],
 "RSET|e9c1387b": [
 "ok",
@@ -6068,11 +6073,11 @@
 ],
 "RSET|ead16c6d": [
 "ok",
-""
+"asks days to report after a worker is hurt today; shown fact says employer tells WCF within 7 days of notice, reply states it"
 ],
 "RSET|eaf750cd": [
 "ok",
-""
+"asks if a foreigner may be a mobile-money agent; shown fact says barred, reply states it"
 ],
 "RSET|eb1385ac": [
 "ok",
@@ -6088,7 +6093,7 @@
 ],
 "RSET|eb9ff8b1": [
 "ok",
-""
+"asks if retirement contributions reduce my income; shown fact says yes up to the lesser limit, reply states it"
 ],
 "RSET|ebf8fec7": [
 "ok",
@@ -6116,7 +6121,7 @@
 ],
 "RSET|ed92d6ff": [
 "ok",
-""
+"asks the WCF percent of wages; shown fact says 0.5% of total wages, reply is it verbatim"
 ],
 "RSET|ede7cc03": [
 "ok",
@@ -6176,7 +6181,7 @@
 ],
 "RSET|f23cfa24": [
 "ok",
-""
+"asks where to start online company registration; shown fact says visit brela.go.tz or bos.brela.go.tz and log in, reply is it verbatim"
 ],
 "RSET|f287929c": [
 "ok",
@@ -6184,7 +6189,7 @@
 ],
 "RSET|f2b22d39": [
 "ok",
-""
+"asks the PAYE rate on the part of a 450,000 wage; shown fact says 8% for 270,001 to 520,000, reply is it verbatim"
 ],
 "RSET|f2f2217e": [
 "ok",
@@ -6196,7 +6201,7 @@
 ],
 "RSET|f349e368": [
 "ok",
-""
+"asks if several contracts of one employer add up to the six-month measure; shown fact covers the six-month exclusion, reply states it"
 ],
 "RSET|f35bc082": [
 "ok",
@@ -6260,7 +6265,7 @@
 ],
 "RSET|f7084879": [
 "ok",
-""
+"asks days to apply for VAT registration once the threshold is reached; shown fact says 30 days, reply states it"
 ],
 "RSET|f71b7e61": [
 "ok",
@@ -6308,7 +6313,7 @@
 ],
 "RSET|fd53d759": [
 "ok",
-""
+"asks if a widow gets a lump sum or pension from WCF; shown fact says twice the pension as a lump sum, reply states it"
 ],
 "RSET|fd9c4a84": [
 "fixed",
@@ -6328,7 +6333,7 @@
 ],
 "RSET|fffe90b7": [
 "ok",
-""
+"asks if a deceased member's family gets the funeral grant; shown fact says paid to the family member who met the cost, reply states it"
 ],
 "SC07|0638a015": [
 "ok",
