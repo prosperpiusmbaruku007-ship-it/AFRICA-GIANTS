@@ -142,6 +142,11 @@
 "old": "Ukichelewa kuwasilisha ritani au kulipa kodi, unatozwa adhabu kila mwezi au sehe",
 "rule": "RSET"
 },
+"229bcc3e|c1019bff1a|1": {
+"answer": "Njia zilizotajwa wazi na Sheria ya VAT ni: kufikia kiwango (TZS 200M kwa miezi 12 au TZS 100M kwa miezi 6), mtoa huduma za kitaalamu, taasisi ya Serikali, na anayetarajia kuanza biashara mwenye ushahidi (anaweza kuomba wakati wowote; Kamishna ndiye anayeamua). Maandishi ya Sheria hayataji usajili wa hiari kwa mfanyabiashara aliyepo aliye chini ya kiwango, lakini TRA inasema usajili wa hiari unaruhusiwa kwa 'shughuli maalum za kiuchumi' bila kuzitaja -- thibitisha na TRA kabla ya kuomba (Sheria ya VAT; TRA).",
+"old": "Njia zilizotajwa wazi na Sheria ya VAT ni: kufikia kiwango (TZS 200M kwa miezi 1",
+"rule": "RSET"
+},
 "23db7939|0a0c5dfded|1": {
 "answer": "Hapana: mwajiri analipa, hamkati mfanyakazi. WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi, yanayojumuisha mshahara wa msingi na posho zisizobadilika zinazolipwa kila mwezi pamoja nao.",
 "old": "WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi,",
@@ -180,6 +185,11 @@
 "2a45bcd9|9ba76f8169|1": {
 "answer": "Sina taarifa kuhusu muda wa kudai fidia baada ya kutoa taarifa kwenye ukweli niliopewa. Kuhusu kutoa taarifa ya ajali: mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndani ya siku 7 tangu apokee taarifa au ajue ajali.",
 "old": "Mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndan",
+"rule": "RSET"
+},
+"2c2e57d3|ff57976d08|1": {
+"answer": "Hawaruhusiwi kufanya kazi usiku: wajawazito (miezi 2 kabla ya kujifungua), mama (miezi 2 baada ya kujifungua), walio chini ya miaka 18, na aliyethibitishwa na daktari kuwa hawezi. Usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00.",
+"old": "Usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00; mwajiri analipa angalau asi",
 "rule": "RSET"
 },
 "2edc56a0|a711634820|1": {
@@ -1002,6 +1012,11 @@
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
 },
+"b991a6e3|10267bef68|1": {
+"answer": "Kusajili alama moja ya biashara ni TZS 60,000; mfululizo wa alama: ya kwanza TZS 60,000, zinazofuata TZS 30,000. Kuhuisha (renewal) ni TZS 30,000.",
+"old": "Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhu",
+"rule": "RSET"
+},
 "b9e84a68|8aaabaa66f|1": {
 "answer": "Taarifa ya ugonjwa wa kazini ina hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi, kwa hiyo muda mrefu zaidi kutoka utambuzi hadi WCF ni hadi siku 21 za kazi. Madai ya fidia yawasilishwe ndani ya miezi 12 tangu ajali au kugunduliwa ugonjwa.",
 "old": "Kifo kinachotokana na ajali au ugonjwa wa kazini kinajulishwa kwa mwajiri au kwa",
@@ -1095,6 +1110,11 @@
 "c7c77107|f6e51f9aef|1": {
 "answer": "Hapana, isipokuwa ni wakala wa kuzuia VAT: ukimuuzia mteja ambaye si wakala, hakuna kuzuiwa; unatoza VAT ya asilimia 18 kama kawaida (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025 na 2026).",
 "old": "Ukimuuzia mteja ambaye si wakala, hakuna kuzuiwa: unatoza VAT ya asilimia 18 kam",
+"rule": "RSET"
+},
+"c7c7a6f1|4a1b3425cf|1": {
+"answer": "Hapana: uuzaji wa ardhi wazi umesamehewa VAT; vilevile upangishaji wa nyumba ya kuishi, uuzaji wa nyumba ya kuishi isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili, na nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali.",
+"old": "Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesameh",
 "rule": "RSET"
 },
 "cae093da|0d4b6f6773|1": {
@@ -1454,6 +1474,7 @@
 }
 },
 "note": "",
+"reviewer": "clean W6 session (Claude Code), hand read; NOT founder verdicts",
 "wordings": {
 "H10|02417785": [
 "ok",
@@ -3439,6 +3460,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|08d314e6": [
+"ok",
+"asks who counts as a VAT withholding agent; reply lists the three in the shown fact"
+],
 "RSET|09090f8e": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3474,6 +3499,10 @@
 "RSET|0dde6d55": [
 "ok",
 ""
+],
+"RSET|0eada178": [
+"ok",
+"asks the legal forms BRELA registers; reply lists the three in the shown fact"
 ],
 "RSET|0f0b7ae5": [
 "fixed",
@@ -3579,6 +3608,10 @@
 "ok",
 ""
 ],
+"RSET|1cddb91a": [
+"ok",
+"asks business-name steps online; reply is the shown steps verbatim"
+],
 "RSET|1d02f238": [
 "ok",
 ""
@@ -3603,6 +3636,14 @@
 "ok",
 ""
 ],
+"RSET|1f65bdba": [
+"ok",
+"asks the VAT deregistration procedure; reply keeps the shown steps"
+],
+"RSET|20f04536": [
+"ok",
+"asks the fine for trading without a licence; reply gives the shown fine ranges"
+],
 "RSET|211371d3": [
 "ok",
 ""
@@ -3618,6 +3659,10 @@
 "RSET|225e8c49": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|229bcc3e": [
+"fixed",
+"asks if one can register VAT before the threshold; old reply dropped the shown caveat for an existing trader, now keeps it"
 ],
 "RSET|234f4f72": [
 "ok",
@@ -3659,6 +3704,10 @@
 "ok",
 ""
 ],
+"RSET|27846742": [
+"ok",
+"asks which sales count to the VAT threshold; reply gives the shown inclusions and exclusions"
+],
 "RSET|289eb367": [
 "ok",
 ""
@@ -3671,13 +3720,33 @@
 "ok",
 ""
 ],
+"RSET|2b78e0b7": [
+"ok",
+"asks who must prove a dismissal was fair; shown fact says the employer, reply is it verbatim"
+],
 "RSET|2be127e4": [
 "ok",
 ""
 ],
+"RSET|2c2e57d3": [
+"fixed",
+"asks which workers may not work nights; old reply led with pay and invented an exception for mothers, now lists the shown groups first without it"
+],
+"RSET|2c404a98": [
+"ok",
+"asks how many activities GN 487A blocks; shown fact says 15, reply states it"
+],
+"RSET|2d9194d1": [
+"ok",
+"asks if the second PAYE band is 8%; shown fact says so, reply is it verbatim"
+],
 "RSET|2de48f7f": [
 "ok",
 ""
+],
+"RSET|2df8353c": [
+"ok",
+"asks which unprocessed farm produce is VAT-exempt; reply lists the shown items"
 ],
 "RSET|2e451f9e": [
 "ok",
@@ -3698,6 +3767,10 @@
 "RSET|2f973949": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|30a8ebfd": [
+"ok",
+"asks if PAYE and SDL go on one return; shown fact says one monthly PAYE+SDL return via IDRAS, reply is it verbatim"
 ],
 "RSET|30e720e9": [
 "fixed",
@@ -3775,6 +3848,10 @@
 "ok",
 ""
 ],
+"RSET|41049a90": [
+"ok",
+"asks groups not charged market cess; shown fact lists them, reply is it verbatim"
+],
 "RSET|4135a6e1": [
 "ok",
 ""
@@ -3818,6 +3895,10 @@
 "RSET|48eecc43": [
 "ok",
 ""
+],
+"RSET|49833e56": [
+"ok",
+"asks how much is paid before an objection; reply gives greater of undisputed tax or one third, from the shown fact"
 ],
 "RSET|4b313142": [
 "ok",
@@ -3867,6 +3948,10 @@
 "ok",
 ""
 ],
+"RSET|5708aa6d": [
+"ok",
+"asks which property sales/rentals are VAT-exempt; reply lists the shown items"
+],
 "RSET|5712756c": [
 "ok",
 ""
@@ -3886,6 +3971,10 @@
 "RSET|59392473": [
 "ok",
 ""
+],
+"RSET|59a6cbc4": [
+"ok",
+"asks which institutions pay no SDL; shown fact lists them, reply is it verbatim"
 ],
 "RSET|5c17c965": [
 "ok",
@@ -4039,6 +4128,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|72d4d2ae": [
+"ok",
+"asks the online steps for a company; reply gives the shown steps"
+],
 "RSET|7303c1fb": [
 "ok",
 ""
@@ -4078,6 +4171,10 @@
 "RSET|7a6452ce": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|7af2adfa": [
+"ok",
+"asks if a similar logo is refused; shown fact lists the criteria incl. not resembling another mark, reply is the fact verbatim"
 ],
 "RSET|7b3dd18f": [
 "fixed",
@@ -4171,6 +4268,10 @@
 "ok",
 ""
 ],
+"RSET|85959b71": [
+"ok",
+"asks if the EFD machine may be lent; shown fact says no, reply says Hapana with the shown reason"
+],
 "RSET|85cfd96e": [
 "ok",
 ""
@@ -4194,6 +4295,10 @@
 "RSET|8a7dbd97": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|8b3b7a12": [
+"ok",
+"asks if a new employee is registered without delay; shown fact says bila kuchelewa without a day count, reply is it"
 ],
 "RSET|8cde3c1d": [
 "ok",
@@ -4247,6 +4352,10 @@
 "ok",
 ""
 ],
+"RSET|97f4a108": [
+"ok",
+"asks online trademark steps; reply gives the shown steps"
+],
 "RSET|980d994e": [
 "ok",
 ""
@@ -4262,6 +4371,10 @@
 "RSET|9918ef8d": [
 "ok",
 ""
+],
+"RSET|995c1170": [
+"ok",
+"asks the online steps for a business name; reply gives the shown steps"
 ],
 "RSET|99684efc": [
 "ok",
@@ -4283,6 +4396,10 @@
 "ok",
 ""
 ],
+"RSET|9ba13b56": [
+"ok",
+"asks documents attached at licence renewal; shown fact names tax clearance and income tax proof, reply is it verbatim"
+],
 "RSET|9bb725ae": [
 "ok",
 ""
@@ -4299,6 +4416,10 @@
 "ok",
 ""
 ],
+"RSET|9e349ef8": [
+"ok",
+"asks company steps online; reply is the shown steps verbatim"
+],
 "RSET|9e8036cb": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -4306,6 +4427,10 @@
 "RSET|9f2e7f46": [
 "ok",
 ""
+],
+"RSET|9f62d730": [
+"ok",
+"asks how withholding VAT splits on mixed sales; shown fact states 3:2, reply is it verbatim"
 ],
 "RSET|a1792d9f": [
 "ok",
@@ -4479,6 +4604,10 @@
 "ok",
 ""
 ],
+"RSET|b991a6e3": [
+"fixed",
+"asks the trademark registration fee; old reply was the whole fee list, now leads with the registration fee from the shown list"
+],
 "RSET|b9c9275e": [
 "ok",
 ""
@@ -4567,6 +4696,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|c7c7a6f1": [
+"fixed",
+"asks VAT on selling an empty plot; old reply led with developer houses, now leads with empty land exempt from the shown fact"
+],
 "RSET|ca6b1126": [
 "ok",
 ""
@@ -4602,6 +4735,10 @@
 "RSET|d20dc637": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|d2642f0f": [
+"ok",
+"asks which costs are deductible; shown fact states the rule, reply is it verbatim"
 ],
 "RSET|d2941aba": [
 "ok",
@@ -4643,6 +4780,10 @@
 "ok",
 ""
 ],
+"RSET|d6c709fe": [
+"ok",
+"asks the notice period before dismissal; reply gives 7 / 4 / 28 days from the shown fact"
+],
 "RSET|d6c91bd6": [
 "ok",
 ""
@@ -4655,6 +4796,10 @@
 "ok",
 ""
 ],
+"RSET|da738a76": [
+"ok",
+"asks if export VAT is 0%; shown fact says exports are zero-rated, reply states it"
+],
 "RSET|dc84497b": [
 "ok",
 ""
@@ -4662,6 +4807,10 @@
 "RSET|dcb9450c": [
 "ok",
 ""
+],
+"RSET|dcca7863": [
+"ok",
+"asks which services to choose on BOS to register a company; reply gives the shown steps"
 ],
 "RSET|dd74cda6": [
 "ok",
@@ -4679,9 +4828,17 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|def7f81e": [
+"ok",
+"asks which retail/wholesale trades foreigners may do; reply gives the shown exceptions"
+],
 "RSET|e025446b": [
 "ok",
 ""
+],
+"RSET|e06f4f75": [
+"ok",
+"asks which costs are never deductible; shown fact lists them, reply is it verbatim"
 ],
 "RSET|e0e8074f": [
 "fixed",
@@ -4690,6 +4847,10 @@
 "RSET|e1009656": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|e13ac532": [
+"ok",
+"asks if 15 activities are blocked; shown fact says 15, reply states it"
 ],
 "RSET|e148ceee": [
 "ok",
@@ -4735,9 +4896,17 @@
 "ok",
 ""
 ],
+"RSET|e902fc48": [
+"ok",
+"asks if WCF registration can be online; shown fact says online or forms, reply is it verbatim"
+],
 "RSET|e9344322": [
 "ok",
 ""
+],
+"RSET|e947eb17": [
+"ok",
+"asks who may waive interest and penalty; shown fact says the Commissioner General, reply is it verbatim"
 ],
 "RSET|e9948f46": [
 "ok",
@@ -4774,6 +4943,10 @@
 "RSET|ebfe3b65": [
 "ok",
 ""
+],
+"RSET|ed27df46": [
+"ok",
+"asks which survivors get NSSF pension; shown fact lists them, reply is it verbatim"
 ],
 "RSET|ed92d6ff": [
 "ok",
@@ -4847,6 +5020,10 @@
 "ok",
 ""
 ],
+"RSET|f4a85751": [
+"ok",
+"asks notice days to quit; reply gives 7 / 4 / 28 days from the shown fact"
+],
 "RSET|f4d1e7be": [
 "ok",
 ""
@@ -4898,6 +5075,10 @@
 "RSET|fba8ae89": [
 "ok",
 ""
+],
+"RSET|fd13b26b": [
+"ok",
+"asks if marriage gives citizenship or exemption; shown fact says it does not, reply restates it"
 ],
 "RSET|fd53d759": [
 "ok",
