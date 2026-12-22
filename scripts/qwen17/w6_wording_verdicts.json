@@ -269,6 +269,11 @@
 "old": "Wanahisa wasiopungua 2, isipokuwa kampuni ya mwanahisa mmoja yenye dhima ndogo, ",
 "rule": "RSET"
 },
+"353d77c0|e2af5ed083|1": {
+"answer": "Baada ya miezi 24, Mkurugenzi Mkuu anaweza kuuchukulia ulemavu wa muda kuwa ulemavu wa kudumu. Malipo ya ulemavu wa muda yanalipwa mradi ulemavu unaendelea, lakini si zaidi ya miezi 24; hayalipwi ikiwa ulemavu unadumu siku tatu au chini.",
+"old": "Malipo ya ulemavu wa muda hayalipwi ikiwa ulemavu unadumu siku tatu au chini. Ya",
+"rule": "RSET"
+},
 "35c4566d|539b06fe4a|1": {
 "answer": "Kwa huduma, VAT ya zuio ni asilimia 6 ya thamani ya mauzo isiyojumuisha VAT, na muuzaji hupokea asilimia 12; kwa bidhaa zuio ni asilimia 3 na muuzaji hupokea asilimia 15. Sina kiasi kilichokokotolewa kwa ankara ya TZS milioni 3 kwenye ukweli niliopewa.",
 "old": "VAT ya zuio inakokotolewa kwenye thamani ya mauzo isiyojumuisha VAT: kwa bidhaa ",
@@ -288,6 +293,11 @@
 "answer": "Ndiyo: mwaka wa mapato ni mwaka wa kalenda, hivyo mtu binafsi awasilishe ritani ya kodi ya mapato ndani ya miezi 6 baada ya mwisho wa mwaka wa mapato, yaani 30 Juni ya mwaka unaofuata. Mkazi asiye na kodi ya kulipa, au mwenye mapato ya ajira tu ambayo PAYE inakatwa, hahitajiki isipokuwa TRA ikiomba.",
 "old": "Mtu binafsi awasilishe ritani ya kodi ya mapato ndani ya miezi 6 baada ya mwisho",
 "rule": "H12"
+},
+"38ce4649|6281dac809|1": {
+"answer": "Ulemavu wa kudumu kwa asilimia 100 hulipwa pensheni ya kila mwezi ya asilimia 70 ya mshahara wa mwezi wakati wa ajali, kwa kiwango cha juu cha shilingi 8,400,000 kwa mwezi. Sina taarifa kuhusu kama OSHA inahusika kwenye ukweli niliopewa.",
+"old": "Ulemavu wa kudumu kwa asilimia 100 hulipwa pensheni ya kila mwezi ya asilimia 70",
+"rule": "RSET"
 },
 "392b4c0a|ce44febfd3|1": {
 "answer": "Ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 10; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.",
@@ -334,6 +344,11 @@
 "old": "Jina la fomu halijathibitishwa: ritani ya SDL inawasilishwa TRA kupitia IDRAS na",
 "rule": "RSET"
 },
+"432116fa|b657160e95|1": {
+"answer": "Mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi; mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa.",
+"old": "Ugonjwa wa kazini huripotiwa kwa hatua mbili: mfanyakazi amjulishe mwajiri ndani",
+"rule": "RSET"
+},
 "43a47124|573460b21e|1": {
 "answer": "Hapana: anayeuza bidhaa zilizosamehewa (exempt) hawezi kudai VAT ya manunuzi (input VAT); anayeuza bidhaa za zero-rated (kiwango 0%) anaweza.",
 "old": "Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input ",
@@ -372,6 +387,11 @@
 "48b7fa38|a2afa3b1aa|1": {
 "answer": "Ndiyo: VAT inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji; ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado.",
 "old": "VAT inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo ",
+"rule": "RSET"
+},
+"4949d26a|97d4e2120f|1": {
+"answer": "Hapana kwa ujumla: mauzo ya kwanza ya nyumba mpya iliyojengwa hayajasamehewa VAT, isipokuwa nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali, ambayo imesamehewa. Uuzaji wa nyumba ya kuishi umesamehewa isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili.",
+"old": "Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesameh",
 "rule": "RSET"
 },
 "4f62cf3d|2552df3b71|1": {
@@ -564,6 +584,11 @@
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
 "rule": "H11"
 },
+"705ab490|b149850f16|1": {
+"answer": "Hapana: unga wa mahindi na wa ngano umesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "RSET"
+},
 "706b24d3|0e025e46b2|1": {
 "answer": "Hapana: mahali pa kazi pasajiliwe OSHA kabla ya kuanza shughuli.",
 "old": "Sajili mahali pako pa kazi OSHA kabla ya kuanza shughuli.",
@@ -587,6 +612,11 @@
 "722b68e9|8b31619520|1": {
 "answer": "Ndiyo: kusajili alama moja ya biashara ni TZS 60,000. Kuhuisha (renewal) ni TZS 30,000; mfululizo wa alama: ya kwanza TZS 60,000, zinazofuata TZS 30,000.",
 "old": "Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhu",
+"rule": "RSET"
+},
+"74f8545d|4cab803672|1": {
+"answer": "Hapana: unga wa mahindi na wa ngano umesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "RSET"
 },
 "7563c31e|3236a14e31|1": {
@@ -1074,6 +1104,11 @@
 "old": "Mfanyakazi ana haki ya siku 4 za likizo yenye malipo kwa jumla katika mzunguko w",
 "rule": "RSET"
 },
+"b33b0720|fd65aedd6b|1": {
+"answer": "Hapana: kodi ya mapato haitozwi kwenye ufadhili wa masomo au ruzuku ya elimu ya ada ya kusoma kwa muda wote katika taasisi ya elimu. Haitozwi pia kwenye posho ya matunzo au malezi ya mtoto kwa amri ya mahakama au makubaliano ya maandishi, wala zawadi, urithi au wosia, isipokuwa pale sheria inapohitaji uingizwe kwenye mapato ya ajira, biashara au uwekezaji.",
+"old": "Kodi ya mapato haitozwi kwenye: ufadhili wa masomo au ruzuku ya elimu ya ada ya ",
+"rule": "RSET"
+},
 "b3d3f46b|9f3c7ed6ce|1": {
 "answer": "Kilimo (mazao na mifugo): TZS 175,000 kwa mwezi chini ya GN 605A. Baadhi ya viwango vya sekta nyingine: hoteli za nyota 5 na 4 TZS 375,000; baa, migahawa na hoteli za nyota moja na mbili TZS 195,000; uchimbaji na utafutaji wa madini TZS 695,000; benki za biashara TZS 733,000; ujenzi Daraja la I TZS 515,000; mawasiliano ya simu TZS 644,000; viwanda TZS 200,000; nishati ya kimataifa TZS 765,900.",
 "old": "Baadhi ya viwango vya kima cha chini kwa mwezi chini ya GN 605A: kilimo TZS 175,",
@@ -1287,6 +1322,11 @@
 "d5ce1c68|7175269131|1": {
 "answer": "Bima ya fidia ya wafanyakazi imesamehewa VAT, pamoja na bima ya maisha na ya afya, bima ya mazao na ya mifugo, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
 "old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
+"rule": "RSET"
+},
+"d69cdb04|5627787b95|1": {
+"answer": "NSSF jumla ni TZS 1,440,000. Kwa kila mfanyakazi, NSSF ni asilimia 20 ya mshahara wake = TZS 120,000, yaani asilimia 10 ya mwajiri (TZS 60,000) na asilimia 10 ya mfanyakazi (TZS 60,000); zidisha kwa wafanyakazi 12 = TZS 1,440,000 jumla.",
+"old": "Kwa kila mfanyakazi, NSSF ni asilimia 20 ya mshahara wake = TZS 120,000, yaani a",
 "rule": "RSET"
 },
 "d7994d24|e69d401100|1": {
@@ -1608,6 +1648,11 @@
 "answer": "Bima ya afya imesamehewa VAT, pamoja na bima ya maisha, bima ya fidia ya wafanyakazi, bima ya mazao na ya mifugo, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
 "old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
 "rule": "H11"
+},
+"fd9c4a84|d621bc4ab7|1": {
+"answer": "NSSF jumla ni TZS 1,440,000. Kwa kila mfanyakazi, NSSF ni asilimia 20 ya mshahara wake = TZS 120,000, yaani asilimia 10 ya mwajiri (TZS 60,000) na asilimia 10 ya mfanyakazi (TZS 60,000); zidisha kwa wafanyakazi 12 = TZS 1,440,000 jumla.",
+"old": "Kwa kila mfanyakazi, NSSF ni asilimia 20 ya mshahara wake = TZS 120,000, yaani a",
+"rule": "RSET"
 },
 "fe445a86|4b24448d0f|1": {
 "answer": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
@@ -3580,6 +3625,10 @@
 "ok",
 ""
 ],
+"RSET|03ad224f": [
+"ok",
+"asks what WCR-1 is for; shown fact says employer registration with WCF within 30 days, reply states it"
+],
 "RSET|03b6a3eb": [
 "ok",
 ""
@@ -3603,6 +3652,10 @@
 "RSET|0631664d": [
 "ok",
 "asks if the PAYE penalty is 100k or 2.5%; shown fact gives both with the higher applying, reply states it"
+],
+"RSET|06534609": [
+"ok",
+"asks days to go to arbitration after failed CMA mediation; shown fact says 30 days or the Labour Court, reply states it"
 ],
 "RSET|065f9350": [
 "ok",
@@ -3708,9 +3761,17 @@
 "ok",
 ""
 ],
+"RSET|110e6e36": [
+"ok",
+"asks withholding on lawyer or accountant fees; shown fact says 5% resident 15% non-resident, reply is it verbatim"
+],
 "RSET|115f3c25": [
 "ok",
 ""
+],
+"RSET|1165f276": [
+"ok",
+"asks who fills WCR-2 and when; shown fact says employers starting after February within seven working days, reply is it verbatim"
 ],
 "RSET|11e25344": [
 "ok",
@@ -3792,6 +3853,10 @@
 "ok",
 ""
 ],
+"RSET|1a295331": [
+"ok",
+"two-part: school books and school fees VAT; reply gives the book and education facts"
+],
 "RSET|1a3f2038": [
 "fixed",
 "asks if a clothes shop must have a risk assessment; shown fact says only hazardous workplaces, reply now says Hapana first"
@@ -3819,6 +3884,10 @@
 "RSET|1cddb91a": [
 "ok",
 "asks business-name steps online; reply is the shown steps verbatim"
+],
+"RSET|1cfa65d3": [
+"ok",
+"asks WCF percent of payroll; shown fact says 0.5% of total wages, reply is it verbatim"
 ],
 "RSET|1d02f238": [
 "ok",
@@ -3904,6 +3973,10 @@
 "dropped",
 "asks whether a worker can represent HIMSELF at CMA; the declared fact lists who may represent a party (union member, lawyer, a personal representative chosen by the worker) and never says self-representation is allowed: adjacent question"
 ],
+"RSET|23c13f08": [
+"ok",
+"two-part: service levy percent and market cess; reply gives 0.25% and no single national rate from the two shown facts"
+],
 "RSET|23db7939": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3955,6 +4028,10 @@
 "RSET|289eb367": [
 "ok",
 ""
+],
+"RSET|28f709c3": [
+"ok",
+"asks days to notify the Registrar of a share transfer; shown fact says 28 days, reply states it"
 ],
 "RSET|295bb891": [
 "fixed",
@@ -4040,17 +4117,33 @@
 "ok",
 ""
 ],
+"RSET|2f903741": [
+"ok",
+"asks if rent withholding is 10% resident and non-resident; shown fact says so for a withholding agent, reply states it"
+],
 "RSET|2f973949": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|30a55c54": [
+"ok",
+"asks if zero-rated and exempt are the same; shown fact lists them separately with exempt having no VAT, reply states the rates"
 ],
 "RSET|30a8ebfd": [
 "ok",
 "asks if PAYE and SDL go on one return; shown fact says one monthly PAYE+SDL return via IDRAS, reply is it verbatim"
 ],
+"RSET|30e5639f": [
+"ok",
+"asks CMA mediation time limit; shown fact says 30 days, reply is it verbatim"
+],
 "RSET|30e720e9": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|31f6db1a": [
+"ok",
+"asks if WCF pays funeral costs; shown fact says it pays reasonable costs up to a cap, reply is it verbatim"
 ],
 "RSET|32320f5f": [
 "ok",
@@ -4060,13 +4153,25 @@
 "ok",
 ""
 ],
+"RSET|32baa1f5": [
+"ok",
+"asks how long CMA mediation takes; shown fact says 30 days or longer by written agreement, reply is it verbatim"
+],
 "RSET|32beee38": [
 "ok",
 ""
 ],
+"RSET|32f4bd4e": [
+"ok",
+"asks when withholding tax goes to TRA; shown fact says within 7 days after month end, reply is it verbatim"
+],
 "RSET|340c8da2": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|3456cf01": [
+"ok",
+"asks days to remit VAT I withheld; shown fact says 10 days, reply states it"
 ],
 "RSET|348d5c22": [
 "ok",
@@ -4079,6 +4184,10 @@
 "RSET|35037e52": [
 "ok",
 ""
+],
+"RSET|353d77c0": [
+"fixed",
+"asks how temporary disability past 24 months is treated; old reply opened with the 3-day rule, now leads with the shown 24-month consequence"
 ],
 "RSET|35a92f5b": [
 "ok",
@@ -4107,6 +4216,10 @@
 "RSET|389e3a7a": [
 "ok",
 ""
+],
+"RSET|38ce4649": [
+"fixed",
+"two-part ask (pension amount and OSHA role); old reply dropped the OSHA part, now says it is not in the shown text"
 ],
 "RSET|392b4c0a": [
 "fixed",
@@ -4180,6 +4293,10 @@
 "ok",
 ""
 ],
+"RSET|432116fa": [
+"fixed",
+"asks the employer's days to tell WCF after receiving notice; old reply said 'baada ya ugonjwa kutokea' (the fact says from discovery) and led with the employee step, now leads with the 7 working days"
+],
 "RSET|43636456": [
 "ok",
 ""
@@ -4220,6 +4337,10 @@
 "ok",
 ""
 ],
+"RSET|4949d26a": [
+"fixed",
+"asks if selling a newly built house is VAT-exempt; old reply led with the developer 50m case, now leads with the first-sale rule and the 50m exception"
+],
 "RSET|49833e56": [
 "ok",
 "asks how much is paid before an objection; reply gives greater of undisputed tax or one third, from the shown fact"
@@ -4252,6 +4373,10 @@
 "ok",
 "asks days to reopen after losing a CMA case in absence; shown fact says 14 days from the decision, reply states it"
 ],
+"RSET|4daa79c5": [
+"ok",
+"asks the VAT rate; shown fact says 18% standard, reply states it"
+],
 "RSET|4e859f19": [
 "ok",
 "asks how resident monthly PAYE is computed by band; shown table, reply is it verbatim"
@@ -4271,6 +4396,10 @@
 "RSET|4fdb578f": [
 "ok",
 ""
+],
+"RSET|51c58463": [
+"ok",
+"asks if the first 270,000 is untaxed; shown fact says it is the zero band, reply is it verbatim"
 ],
 "RSET|5245728b": [
 "ok",
@@ -4332,9 +4461,17 @@
 "ok",
 "asks how long VAT records are kept; shown fact says 5 years, VAT from end of the tax period, reply states it"
 ],
+"RSET|57f61820": [
+"ok",
+"asks days to refer to arbitration after failed mediation; shown fact says 30 days, reply states it"
+],
 "RSET|5806d522": [
 "ok",
 ""
+],
+"RSET|5821c870": [
+"ok",
+"asks days to remit withholding tax; shown fact says 7 days after the month, reply is it verbatim"
 ],
 "RSET|58830ab5": [
 "ok",
@@ -4355,6 +4492,14 @@
 "RSET|59a6cbc4": [
 "ok",
 "asks which institutions pay no SDL; shown fact lists them, reply is it verbatim"
+],
+"RSET|59ef5e2b": [
+"ok",
+"asks if WCF is paid to TRA or direct; shown fact says direct to the WCF fund, reply is it verbatim"
+],
+"RSET|5ac41e40": [
+"ok",
+"asks how many periods excess VAT carries forward; shown fact says up to 6, reply states it"
 ],
 "RSET|5ae2b007": [
 "fixed",
@@ -4428,6 +4573,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|624370cb": [
+"ok",
+"asks days for a CMA arbitration award; shown fact says 30 days after the hearing ends, reply states it"
+],
 "RSET|63c103e6": [
 "ok",
 ""
@@ -4439,6 +4588,10 @@
 "RSET|6483e66d": [
 "ok",
 ""
+],
+"RSET|65161385": [
+"ok",
+"asks which pension needs loss of two thirds earning capacity; shown fact is the NSSF disability pension, reply is it verbatim"
 ],
 "RSET|661279b7": [
 "fixed",
@@ -4475,6 +4628,14 @@
 "RSET|6837f61f": [
 "ok",
 "asks the withholding rate on 1.5m rent; shown fact says 10% by a withholding agent, reply states it"
+],
+"RSET|685026b6": [
+"ok",
+"asks the royalty withholding rate; shown fact says 15%, reply states it"
+],
+"RSET|6865b688": [
+"ok",
+"asks if dismissal protection starts after six months; shown fact excludes those under six months, reply is it verbatim"
 ],
 "RSET|68b1896a": [
 "ok",
@@ -4528,6 +4689,10 @@
 "ok",
 ""
 ],
+"RSET|6ca914ee": [
+"ok",
+"asks 3 percent of what; shown fact says of the sale value excluding VAT, reply states it"
+],
 "RSET|6cb2c9fe": [
 "ok",
 ""
@@ -4547,6 +4712,10 @@
 "RSET|6edb5caa": [
 "ok",
 "asks if 10 overtime hours pay 1.5; shown fact says at least 1.5, reply states it"
+],
+"RSET|705ab490": [
+"fixed",
+"asks VAT on wheat flour; old reply buried flour mid-list, now leads with flour exempt from the shown list"
 ],
 "RSET|7097dfa3": [
 "ok",
@@ -4580,6 +4749,10 @@
 "ok",
 ""
 ],
+"RSET|73db8092": [
+"ok",
+"asks which certificate accompanies a share transfer notice; shown fact says a tax clearance copy within 28 days, reply states it"
+],
 "RSET|73fecdab": [
 "ok",
 "asks if the PAYE fine is 100k or 300k; shown fact gives 100k individual and 300k company, reply states both"
@@ -4591,6 +4764,10 @@
 "RSET|74da727d": [
 "ok",
 ""
+],
+"RSET|74f8545d": [
+"fixed",
+"asks VAT on maize flour; old reply buried flour mid-list, now leads with flour exempt from the shown list"
 ],
 "RSET|774288ed": [
 "ok",
@@ -4635,6 +4812,14 @@
 "RSET|7a6452ce": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|7a65a5db": [
+"ok",
+"asks the hotel levy percent; shown fact says 2% of the guest payment, reply is it verbatim"
+],
+"RSET|7a6679ea": [
+"ok",
+"asks the service levy percent of sales excluding VAT; shown fact says 0.25%, reply states it"
 ],
 "RSET|7a8ce55a": [
 "ok",
@@ -4748,6 +4933,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|82914dc4": [
+"ok",
+"asks the minimum staff for WCF; shown fact says none, from the first employee, reply states it"
+],
 "RSET|82d0cf4b": [
 "ok",
 ""
@@ -4812,6 +5001,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|8a881ff6": [
+"ok",
+"asks when parents get survivors pension; shown fact says if there is no spouse or child, reply is it verbatim"
+],
 "RSET|8b3b7a12": [
 "ok",
 "asks if a new employee is registered without delay; shown fact says bila kuchelewa without a day count, reply is it"
@@ -4824,6 +5017,10 @@
 "ok",
 ""
 ],
+"RSET|8cf1c27b": [
+"ok",
+"asks which permit missionaries and foreign retirees use; shown fact lists them under Class C, reply states it"
+],
 "RSET|8d211a13": [
 "ok",
 ""
@@ -4831,6 +5028,10 @@
 "RSET|8dec8309": [
 "ok",
 ""
+],
+"RSET|8e445573": [
+"ok",
+"fragment asking withholding VAT on goods; shown fact says 3% of the sale value ex VAT, reply is it verbatim"
 ],
 "RSET|8f253604": [
 "ok",
@@ -4867,6 +5068,10 @@
 "RSET|93a88183": [
 "ok",
 "asks if the Commissioner decides refunds within 90 days; shown fact says 90 days and 14 days to refund, reply states it"
+],
+"RSET|93c9c7b8": [
+"ok",
+"asks when SDL starts for nearly ten staff; shown fact says 10 or more, exactly 10 pays, reply is it verbatim"
 ],
 "RSET|940924ce": [
 "ok",
@@ -4980,6 +5185,10 @@
 "ok",
 "asks company steps online; reply is the shown steps verbatim"
 ],
+"RSET|9e7c450d": [
+"ok",
+"two-part: rent withholding rate and when to remit; reply gives 10% and 7 days from the shown facts"
+],
 "RSET|9e8036cb": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -5084,6 +5293,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|ae2faa7b": [
+"ok",
+"asks days to remit withheld VAT after the tax period; shown fact says 10 days from 1 July 2026, reply states it"
+],
 "RSET|ae38550c": [
 "fixed",
 "asks discount rate plus how much; shown fact gives the rate itself with no add-on, reply says so instead of leaving the 'plus' unanswered"
@@ -5132,6 +5345,10 @@
 "ok",
 "asks statutory weekly and daily hours; shown fact says 45 a week and 9 a day with a 12-hour cap, reply states it"
 ],
+"RSET|b101d4d2": [
+"ok",
+"asks arbitration days after failed redundancy mediation; shown fact says 30 days and no redundancy until then, reply states it"
+],
 "RSET|b122137f": [
 "ok",
 ""
@@ -5163,6 +5380,14 @@
 "RSET|b30c970e": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|b33b0720": [
+"fixed",
+"asks if a scholarship is taxed; old reply was the whole list, now says Hapana first for it"
+],
+"RSET|b3760bdb": [
+"ok",
+"asks shareholding versus running a barred activity; shown fact distinguishes them, reply is it verbatim"
 ],
 "RSET|b38efe55": [
 "ok",
@@ -5211,6 +5436,10 @@
 "RSET|b61cb54f": [
 "ok",
 "asks days to apply for a TIN when starting a business; shown fact says 15 days, reply is it verbatim"
+],
+"RSET|b679f5df": [
+"ok",
+"asks VAT on children drawing books; shown fact lists them as VAT-free, reply is it verbatim"
 ],
 "RSET|b797a300": [
 "ok",
@@ -5296,6 +5525,10 @@
 "ok",
 ""
 ],
+"RSET|c142887a": [
+"ok",
+"asks the withholding VAT percent for services; shown fact says 6%, reply states it"
+],
 "RSET|c2593851": [
 "ok",
 ""
@@ -5307,6 +5540,10 @@
 "RSET|c2e78855": [
 "ok",
 ""
+],
+"RSET|c3244aac": [
+"ok",
+"asks how many years of earnings the NSSF pension uses; shown fact says the three highest years of the last ten, reply is it verbatim"
 ],
 "RSET|c349333f": [
 "ok",
@@ -5404,6 +5641,10 @@
 "ok",
 ""
 ],
+"RSET|cdeda908": [
+"ok",
+"asks monthly pension for 100% permanent disability; shown fact says 70% of wage capped at 8.4m, reply states it"
+],
 "RSET|ce12f0ce": [
 "ok",
 ""
@@ -5427,6 +5668,10 @@
 "RSET|d20dc637": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|d235d87c": [
+"ok",
+"asks how to register VAT online; shown fact says via the Taxpayer Portal IDRAS with a certificate issued, reply is it verbatim"
 ],
 "RSET|d2642f0f": [
 "ok",
@@ -5479,6 +5724,10 @@
 "RSET|d6339060": [
 "ok",
 ""
+],
+"RSET|d69cdb04": [
+"fixed",
+"asks the NSSF total for 12 staff at 600k; old reply ended with the total, now leads with the shown 1,440,000"
 ],
 "RSET|d6c709fe": [
 "ok",
@@ -5568,6 +5817,10 @@
 "ok",
 ""
 ],
+"RSET|e1a53c8f": [
+"ok",
+"asks if farmers selling their own produce pay market cess; shown fact says councils do not charge them, reply is it verbatim"
+],
 "RSET|e2295e4b": [
 "ok",
 ""
@@ -5603,6 +5856,10 @@
 "RSET|e5e6c55b": [
 "ok",
 ""
+],
+"RSET|e6063083": [
+"ok",
+"asks the GN number of the 2016 WCF regulations; shown fact says GN 185 of 2016, reply states it"
 ],
 "RSET|e65eeb50": [
 "fixed",
@@ -5696,6 +5953,10 @@
 "ok",
 "asks the second PAYE band; shown fact says 8% between 270,001 and 520,000, reply is it verbatim"
 ],
+"RSET|ec6e76f4": [
+"ok",
+"two-part: WCF percent and NSSF total percent; reply gives 0.5% and 20% from the shown facts"
+],
 "RSET|ed27df46": [
 "ok",
 "asks which survivors get NSSF pension; shown fact lists them, reply is it verbatim"
@@ -5715,6 +5976,10 @@
 "RSET|edecf6ca": [
 "ok",
 "asks the penalty for a foreigner breaching GN 487A; shown fact says fine of at least 10m or up to 6 months plus visa cancellation, reply states it"
+],
+"RSET|ee060e25": [
+"ok",
+"asks the council hotel levy percent; shown fact says 2%, reply is it verbatim"
 ],
 "RSET|ee63429a": [
 "ok",
@@ -5771,6 +6036,10 @@
 "RSET|f2b22d39": [
 "ok",
 ""
+],
+"RSET|f2f2217e": [
+"ok",
+"asks if service withholding VAT is 6%; shown fact says 6% of the sale value ex VAT, reply is it verbatim"
 ],
 "RSET|f322f77d": [
 "ok",
@@ -5868,6 +6137,10 @@
 "ok",
 ""
 ],
+"RSET|faa91069": [
+"ok",
+"asks if OSHA inspection is mandatory yearly; shown fact says once a year at all workplaces, reply states it"
+],
 "RSET|fada653a": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -5888,9 +6161,17 @@
 "ok",
 ""
 ],
+"RSET|fd9c4a84": [
+"fixed",
+"asks the NSSF total for 12 staff at 600k; old reply ended with the total, now leads with the shown 1,440,000"
+],
 "RSET|fe54b730": [
 "ok",
 ""
+],
+"RSET|fec79ccc": [
+"ok",
+"asks when domestic VAT is paid and filed; shown fact says the 20th of the next month, same day, reply states it"
 ],
 "RSET|ff9fb3cc": [
 "fixed",
