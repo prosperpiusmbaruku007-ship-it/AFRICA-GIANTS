@@ -5,6 +5,7 @@
     python scripts/qwen17/make_kaggle_bundle.py [outdir]     (default: scratch/kaggle_bundle; upload that folder as a PRIVATE Kaggle dataset named qwen17-*)
     python scripts/qwen17/make_kaggle_bundle.py --v18 [outdir]  (the v18 top-up: datasets/qwen17_v18 + docs/founder_sample_30_v18.json; default scratch/kaggle_bundle_v18; upload as the PRIVATE Kaggle dataset named qwen17-v18-full)
     python scripts/qwen17/make_kaggle_bundle.py --v19 [outdir]  (the v19 top-up: datasets/qwen17_v19 + docs/founder_sample_30_v19.json; default scratch/kaggle_bundle_v19; upload as the PRIVATE Kaggle dataset named qwen17-v19-full)
+    python scripts/qwen17/make_kaggle_bundle.py --v20 [outdir]  (the v20 top-up: datasets/qwen17_v20 + docs/founder_sample_30.json; default scratch/kaggle_bundle_v20; upload as the PRIVATE Kaggle dataset named qwen17-v20-full)
 Only the two dataset files and the receipt are written; no eval file is ever copied."""
 import hashlib
 import io
@@ -108,6 +109,10 @@ if __name__ == "__main__":
         args = [a for a in sys.argv[1:] if a != "--v19"]
         r = build(args[0] if args else os.path.join(REPO, "scratch", "kaggle_bundle_v19"), os.path.join(REPO, "datasets", "qwen17_v19"), os.path.join(REPO, "docs", "founder_sample_30_v19.json"))
         print("v19 bundle written:", r["train_rows"], "train /", r["valid_rows"], "valid | sha256", r["dataset_sha256"])
+    elif "--v20" in sys.argv:
+        args = [a for a in sys.argv[1:] if a != "--v20"]
+        r = build(args[0] if args else os.path.join(REPO, "scratch", "kaggle_bundle_v20"), os.path.join(REPO, "datasets", "qwen17_v20"), os.path.join(REPO, "docs", "founder_sample_30.json"))
+        print("v20 bundle written:", r["train_rows"], "train /", r["valid_rows"], "valid | sha256", r["dataset_sha256"])
     else:
         r = build(sys.argv[1] if len(sys.argv) > 1 else None)
         print("bundle written:", r["train_rows"], "train /", r["valid_rows"], "valid | sha256", r["dataset_sha256"][:12])

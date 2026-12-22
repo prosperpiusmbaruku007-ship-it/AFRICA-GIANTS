@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """THE TRAINING GATE, R50 AS CHANGED BY THE FOUNDER ON 2026-12-08 (docs/decisions/2026-12-08_r50_sample_gate.md). TRAINING REFUSES UNLESS BOTH LIMBS HOLD:
 
-    python scripts/qwen17/training_gate.py            # exit 0 = cleared, exit 1 = REFUSED (names what is missing), exit 2 = could not evaluate
+    python scripts/qwen17/training_gate.py                              # exit 0 = cleared, exit 1 = REFUSED (names what is missing), exit 2 = could not evaluate
+    python scripts/qwen17/training_gate.py --data datasets/qwen17_v20   # the same two limbs over another dataset directory (default: datasets/qwen17, unchanged)
 
   (a) THE ADVISOR'S AUTOMATED AUDIT PASSES OVER ALL ROWS OF THIS DATASET: datasets/qwen17/audit_report.json exists, its `dataset_sha256` equals the sha256 of the CURRENT train+valid bytes, and its
       `failures` is 0. (An audit of an older dataset cannot clear a newer one; the audit runs in every build: scripts/qwen17/audit_dataset.py.)
@@ -70,10 +71,27 @@ def check(dataset_dir=None, sample_path=None):
     return (not problems), rep
 
 
+def parse_data_arg(argv):
+    """`--data DIR` (or `--data=DIR`) -> an absolute dataset directory, else None (the default dataset). A repo-relative DIR is resolved against the repo root, not the cwd.
+    Anything else on the command line is refused: a typo'd flag must not silently gate the DEFAULT dataset instead of the one the caller meant."""
+    d, i = None, 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--data" and i + 1 < len(argv):
+            d, i = argv[i + 1], i + 2
+        elif a.startswith("--data="):
+            d, i = a.split("=", 1)[1], i + 1
+        else:
+            raise ValueError("unknown argument %r (usage: training_gate.py [--data DIR])" % a)
+    if d is None:
+        return None
+    return d if os.path.isabs(d) else os.path.normpath(os.path.join(REPO, d))
+
+
 def main(argv):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")      # in main(), never at import (R40)
     try:
-        ok, rep = check()
+        ok, rep = check(parse_data_arg(argv))
     except Exception as e:                                           # noqa: BLE001
         print(f"TRAINING GATE: COULD NOT EVALUATE ({type(e).__name__}: {e}). This is NOT a pass.")
         return 2

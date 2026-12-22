@@ -118,3 +118,49 @@ def test_the_cli_exit_codes(monkeypatch, capsys):
     assert TG.main([]) == 1 and "REFUSED" in capsys.readouterr().out
     monkeypatch.setattr(TG, "check", lambda *a, **k: (True, {"problems": [], "sample_rows": 30, "dataset_sha256": "0" * 64}))
     assert TG.main([]) == 0
+
+
+# ---- `--data` (2026-12-22): the same two limbs over another dataset directory; the default is unchanged -------------------------------------------------------------------------------------------
+V20 = os.path.join(REPO, "datasets", "qwen17_v20")
+
+
+def test_parse_data_arg_forms_and_a_typod_flag_is_not_silently_the_default():
+    assert TG.parse_data_arg([]) is None
+    assert TG.parse_data_arg(["--data", "datasets/qwen17_v20"]) == os.path.normpath(V20)
+    assert TG.parse_data_arg(["--data=datasets/qwen17_v20"]) == os.path.normpath(V20)
+    assert TG.parse_data_arg(["--data", V20]) == V20                                            # an absolute path is kept
+    for bad in (["--dat", "x"], ["datasets/qwen17_v20"], ["--data"], ["--data", "a", "extra"]):
+        try:
+            TG.parse_data_arg(bad)
+        except ValueError:
+            continue
+        raise AssertionError("accepted a malformed command line: %r" % (bad,))
+
+
+def test_main_with_a_malformed_argument_is_exit_2_not_a_pass_on_the_default(capsys):
+    assert TG.main(["--dat", "datasets/qwen17_v20"]) == 2
+    assert "NOT a pass" in capsys.readouterr().out
+
+
+def test_the_real_sample_refuses_on_the_wrong_dataset_and_clears_on_v20():
+    """Positive control and negative control on the REAL committed files: the founder sample on file is the draw for v20's hash, so the default dataset (datasets/qwen17) must refuse it and v20 must clear."""
+    ok_default, rep_default = TG.check(None, None)
+    assert ok_default is False, "the default dataset must not clear on a sample drawn from v20"
+    assert any("different dataset" in p for p in rep_default["problems"]), rep_default["problems"]
+    ok_v20, rep_v20 = TG.check(V20, None)
+    assert ok_v20 is True and rep_v20["problems"] == [] and rep_v20["sample_rows"] == 30, rep_v20
+    assert rep_v20["dataset_sha256"] == "461dd927f06c79efb0251ae279998d55acb63460aaf1a3cdf7f060cc59d41d0c"
+
+
+def test_the_cli_exit_codes_with_data_on_the_real_files(capsys):
+    assert TG.main(["--data", "datasets/qwen17_v20"]) == 0
+    assert "CLEARED" in capsys.readouterr().out
+    assert TG.main([]) == 1                                                                      # bare = the default dataset: REFUSED, naming the reason
+    assert "different dataset" in capsys.readouterr().out
+    assert TG.main(["--data", "datasets/qwen17_v20_does_not_exist"]) == 2                        # a missing dataset is "could not evaluate"
+
+
+def test_the_founder_sample_file_records_its_basis():
+    s = json.load(open(FS.JSON_PATH, encoding="utf-8"))
+    assert s["basis"] == "advisor's read at the founder's instruction, adopted by the founder 2026-12-22"
+    assert s["recorded_by"] == "founder" and s["recorded_date"] == "2026-12-22"
