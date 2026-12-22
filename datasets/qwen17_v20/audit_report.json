@@ -1,5 +1,5 @@
 {
- "rows": 10176,
+ "rows": 10040,
  "checks": {
   "A1_answer_numbers_in_facts": {
    "failures": 0,
@@ -113,35 +113,31 @@
  "failures": 0,
  "capture_dates": [
   {
-   "id": "q20_01016",
+   "id": "q20_00903",
    "answer": "Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuorodheshwa (sharti la asilimia 25 la hisa kwa umma ni la tangu 1 "
   },
   {
-   "id": "q20_01048",
-   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
-  },
-  {
-   "id": "q20_01415",
+   "id": "q20_01015",
    "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
   },
   {
-   "id": "q20_01458",
-   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
-  },
-  {
-   "id": "q20_01478",
-   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
-  },
-  {
-   "id": "q20_01518",
+   "id": "q20_01069",
    "answer": "Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuorodheshwa (sharti la asilimia 25 la hisa kwa umma ni la tangu 1 "
   },
   {
-   "id": "q20_01714",
+   "id": "q20_01264",
+   "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
+  },
+  {
+   "id": "q20_01298",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
-   "id": "q20_01770",
+   "id": "q20_01492",
+   "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
+  },
+  {
+   "id": "q20_01544",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
@@ -249,11 +245,11 @@
    "answer": "Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni mpya iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa zake kwa umma hulipa asilimia 25 kwa miaka mitatu mfululizo tangu kuo"
   },
   {
-   "id": "q17_02943",
+   "id": "q17_05856",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
-   "id": "q17_05856",
+   "id": "q17_02943",
    "answer": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 520,001 ha"
   },
   {
@@ -347,13 +343,13 @@
  ],
  "dataset_checks": {
   "H14_abstain_ceiling": {
-   "answer_rows": 2556,
-   "abstain_rows": 493,
-   "share": 0.1929,
+   "answer_rows": 2420,
+   "abstain_rows": 469,
+   "share": 0.1938,
    "ceiling": 0.2,
    "ok": true
   }
  },
- "dataset_sha256": "d8acc6b918f85202a88ae51ca8b525d0d660427b4afe5b833415e599ad777ad7",
- "capture_date_rows": 58
+ "dataset_sha256": "95ca596bc89623e02a24587b5e583c33de48402ff00311280de99441cf264c6d",
+ "capture_date_rows": 57
 }

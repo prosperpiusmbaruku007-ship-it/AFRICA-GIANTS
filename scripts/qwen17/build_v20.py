@@ -27,6 +27,7 @@ BASE = os.path.join(REPO, "datasets", "qwen17_v19")
 QDIR = os.path.join(REPO, "docs", "qwen17_authored_questions_v20")
 UDIR = os.path.join(REPO, "docs", "qwen17_authored_understand_v20")
 R50_REPLAY_FIXES = {                                                              # founder's R50 sample, reject #13 (q17_03528): "kwa kila mzunguko wa likizo" never says what the cycle is; the served text does not define it, so the reply says so
+    "q18_10163": "Sina taarifa ya jina la sasa la mfumo huo. Ritani ya mwaka ya kampuni inawasilishwa BRELA kwa fomu Na. 128 kupitia mfumo wa BRELA, na hujazwa kila mwaka tarehe ile ile kampuni ilipoandikishwa.",
     "q17_03528": "Sina taarifa ya urefu wa mzunguko wa likizo. Nilichonacho ni kwamba likizo ya mwaka ni angalau siku 28 mfululizo kwa kila mzunguko, sikukuu zilizo ndani zikihesabiwa, na mfanyakazi analipwa mshahara wake.",
 }
 REPLAY_N = 2500                    # the v19 value; computed over the v19 train as a program (733 answers, 148 abstain, 1,767 understand before the audit's filters)
@@ -161,6 +162,49 @@ def rule_floors(B):
     spec = io.open(os.path.join(B.REPO, "docs", "chike_behaviour_spec.md"), encoding="utf-8").read()
     heavy = set(json.load(io.open(os.path.join(HERE, "allocation.json"), encoding="utf-8"))["HEAVY"])
     return {rid: (0 if (rid in O.HANDLER_OWNED or rid in O.PROPERTY_RULES) else O.FLOOR_OVERRIDES.get(rid, 200 if rid in heavy else 50)) for rid in re.findall(r"^\| ((?:U|CV|RT|AN|H|SC|SF|AB|TN)\d+) \|", spec, re.M)}
+
+
+def _h11_band_trim(O, train_sits):
+    """Founder 2026-12-22 step 2: when the share of H11 abstain rows in the high overlap band (>= 0.4) is under 0.40, remove the FEWEST low-band H11 situations (whole situations, lowest abstain overlap first) until it is >= 0.40. -> (train_sits, report)"""
+    def abs_rows(s):
+        return [r for r in s.rows if r.get("h11_leg") == "abstain"]
+
+    def share(r):
+        return O.overlap_share(r) or 0.0
+    h11 = [s for s in train_sits if s.rule == "H11"]
+    tot = sum(len(abs_rows(s)) for s in h11)
+    hi = sum(1 for s in h11 for r in abs_rows(s) if share(r) >= 0.4)
+    rep = {"abstain_rows_before": tot, "high_before": hi, "share_before": round(hi / max(1, tot), 3), "removed": []}
+    low = sorted([s for s in h11 if abs_rows(s) and not any(share(r) >= 0.4 for r in abs_rows(s))], key=lambda s: (max(share(r) for r in abs_rows(s)), s.id))
+    gone = set()
+    for s in low:
+        if tot and hi / tot >= 0.402:
+            break
+        tot -= len(abs_rows(s))
+        gone.add(s.id)
+        rep["removed"].append({"id": s.id, "abstain_rows": len(abs_rows(s)), "max_overlap": round(max(share(r) for r in abs_rows(s)), 3), "rows": len(s.rows)})
+    rep.update(abstain_rows_after=tot, share_after=round(hi / max(1, tot), 3), situations_removed=len(gone))
+    return [s for s in train_sits if s.id not in gone], rep
+
+
+def _ceiling_fill(AD, BV, ok_train, replay, new_train_rows, sfill, old_valid):
+    """Founder 2026-12-22 step 3: while the abstain share of the train answers is >= the margin, add replayed v19 ANSWER rows (covers true) from the UNUSED audited v19 train pool, stratified by family (round-robin), deterministic. H10/H11/H12 rows are never trimmed for this.
+    -> (extra rows, report)"""
+    import requant_calibration as RCQ
+    used = {r["id"] for r in replay} | {r["id"] for r in sfill}
+    pool = [r for r in ok_train if r["id"] not in used and r["kind"] == "answer" and r["covers"]]
+    leak = BV.near_dupes(pool, old_valid, 0.7)
+    pool = [r for r in pool if r["id"] not in leak]
+
+    def share(extra):
+        c = AD.abstain_ceiling([dict(r, _file="train.jsonl") for r in new_train_rows + replay + extra + sfill])
+        return c["share"]
+    extra, before = [], share([])
+    target = ABSTAIN_MARGIN - 0.0005
+    while share(extra) >= target and len(extra) < len(pool):
+        extra = RCQ._round_robin(pool, lambda r: r.get("rule_id"), len(extra) + 10)
+    return extra, {"share_before": before, "share_after": share(extra), "answer_rows_added": len(extra), "pool_size": len(pool), "by_family": dict(collections.Counter(r.get("rule_id") for r in extra))}
+
 
 
 def _topup_to_floor(B, ok_train, replay, old_train, old_valid):
@@ -318,11 +362,13 @@ def main(argv=None):
         return ok
 
     dec_keys = json.load(io.open(os.path.join(HERE, "w6_key_decisions.json"), encoding="utf-8"))
-    KEY_DROP = set(dec_keys["drop_situations"]) | set(verdicts["drop_situations"])                                    # the hand-read declared-key audit (w6_key_decisions.json): situations whose handed non-answering fact answers, or whose declared fact does not
+    KEY_DROP = (set(dec_keys["drop_situations"]) | set(verdicts["drop_situations"])) - set(verdicts.get("reinstate_situations", {}))                                    # the hand-read declared-key audit (w6_key_decisions.json): situations whose handed non-answering fact answers, or whose declared fact does not
     key_dropped = []
     sits = vet(sits)
     rset_sits_all = vet(rset_sits_all)
     key_dropped = sorted(x.id for x in sits + rset_sits_all if x.id in KEY_DROP)
+    if os.environ.get("W6_DUMP_DROPPED"):                                             # diagnostic only: the rows of every situation the hand read dropped (so a drop can be re-read), written where asked
+        json.dump({x.id: [{k: r.get(k) for k in ("question", "facts", "covers", "answer", "kind")} for r in x.rows] for x in sits + rset_sits_all if x.id in KEY_DROP}, io.open(os.environ["W6_DUMP_DROPPED"], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     sits = [x for x in sits if x.id not in KEY_DROP]
     rset_sits_all = [x for x in rset_sits_all if x.id not in KEY_DROP]
     sf_sits = vet(sf_sits)
@@ -500,6 +546,7 @@ def _assemble(L):
     rep_ans = [r for r in replay if r["kind"] == "answer"]
     rep_abs = sum(1 for r in rep_ans if not r["covers"])
     train_sits, st_rebalance = _rebalance_scope_trap(train_sits)
+    train_sits, h11_trim_rep = _h11_band_trim(O, train_sits)
     fixed_rows = [r for s in train_sits for r in s.rows if r["kind"] == "answer"]
     new_abs_now = sum(1 for r in fixed_rows if not r["covers"]) + sum(1 for s_ in train_sits for r in s_.rows if r["kind"] == "answer" and not r["covers"] and r not in fixed_rows)
     abstain_now = rep_abs + sum(1 for s_ in train_sits for r in s_.rows if r["kind"] == "answer" and not r["covers"])
@@ -532,6 +579,26 @@ def _assemble(L):
         new_train_rows, b1 = _drop_broken(new_train_rows, bad)
         new_withheld_rows, b2 = _drop_broken(new_withheld_rows, bad)
         broken += b1 + b2
+    h11_final = {"removed": []}                                                       # step 2 again on the FINAL rows (later filters move the share): remove whole low-band H11 situations, lowest abstain overlap first, until >= 0.402
+    while True:
+        h11a = [r for r in new_train_rows if r.get("h11_leg") == "abstain"]
+        hi_n = sum(1 for r in h11a if (O.overlap_share(r) or 0) >= 0.4)
+        if not h11a or hi_n / len(h11a) >= 0.402:
+            break
+        bysit = collections.defaultdict(list)
+        for r in new_train_rows:
+            if r.get("w6_rule") == "H11":
+                bysit[r.get("situation")].append(r)
+        lowsit = [(max((O.overlap_share(x) or 0) for x in rs if x.get("h11_leg") == "abstain"), sid, rs) for sid, rs in bysit.items()
+                  if any(x.get("h11_leg") == "abstain" for x in rs) and not any((O.overlap_share(x) or 0) >= 0.4 for x in rs if x.get("h11_leg") == "abstain")]
+        if not lowsit:
+            break
+        lowsit.sort(key=lambda t: (t[0], str(t[1])))
+        _m, sid, rs = lowsit[0]
+        new_train_rows, b3 = _drop_broken(new_train_rows, {x["id"] for x in rs})
+        broken += b3
+        h11_final["removed"].append({"situation": sid, "max_overlap": round(_m, 3), "rows": len(rs)})
+    h11_final["share_after"] = round(sum(1 for r in new_train_rows if r.get("h11_leg") == "abstain" and (O.overlap_share(r) or 0) >= 0.4) / max(1, sum(1 for r in new_train_rows if r.get("h11_leg") == "abstain")), 3)
     replay = [r for r in replay if r["id"] not in leak]
     replay, trim_rep = _trim_replay_abstain_surplus(B, replay, new_train_rows, old_valid)
     floor_extras, floor_short = FILL.replay_understand_floor(ok_train, replay, new_train_rows)
@@ -539,8 +606,11 @@ def _assemble(L):
     train = new_train_rows + replay
     sfill, sfill_rep = BV19.safety_fill(B, AD, BV, ok_train, train, old_valid, SAFETY_FLOOR)
     train = train + sfill
+    fill_extra, fill_rep = _ceiling_fill(AD, BV, ok_train, replay, new_train_rows, sfill, old_valid)
+    replay = replay + fill_extra
+    train = new_train_rows + replay + sfill
     L.update(replay=replay, ok_train=ok_train, replay_fail=replay_fail, topup=topup_rep, n_retired=n_retired, rep_ans=rep_ans, rep_abs=rep_abs, regrep=regrep, floor_extras=floor_extras, floor_short=floor_short, sfill=sfill, sfill_rep=sfill_rep,
-             st_rebalance=st_rebalance, replay_trim=trim_rep, new_train_rows=new_train_rows, new_withheld_rows=new_withheld_rows, train=train, npg=npg, pg_rep=pg_rep, leak=leak, rset_sits=rset, broken=broken, final_audit_dropped=final_audit_dropped)
+             st_rebalance=st_rebalance, replay_trim=trim_rep, h11_trim_rep=dict(h11_trim_rep, final_pass=h11_final), fill_rep=fill_rep, new_train_rows=new_train_rows, new_withheld_rows=new_withheld_rows, train=train, npg=npg, pg_rep=pg_rep, leak=leak, rset_sits=rset, broken=broken, final_audit_dropped=final_audit_dropped)
     return _write(L)
 
 
@@ -626,7 +696,7 @@ def _write(L):
            "h11": {"abstain_rows": len(h11_ab), "answer_rows": len(h11_an), "band_high_share_abstain": round(band_ab, 3), "band_high_share_answer": round(band_an, 3)},
            "h12": {"one_fact_abstain": len(one_ab), "one_fact_answer": len(one_an)}, "sub_pattern_split": {"%s|%s|%s" % k: v for k, v in sorted(sub.items())}, "h13_withheld": h13, "register_balance": L["regrep"],
            "skipped_by_reason": {k: len(v) for k, v in sorted(C.skipped.items())}, "skipped_ids": {k: v for k, v in sorted(C.skipped.items()) if k in ("polar_no_lead", "mined_distractor_confusable")},
-           "row_drop_reasons": dict(L["drop_reason"]), "paraphrase_guard_dropped": L["npg"], "near_duplicate_of_valid_dropped": len(L["leak"]), "safety_replay_fill": L["sfill_rep"], "situations_dropped_after_final_filters": L["broken"], "new_rows_dropped_by_the_final_audit": L["final_audit_dropped"], "valid_rows_dropped": L.get("valid_dropped", []), "triple_decisions": L["dec"], "replay_to_floor": {"families_topped_up": L["topup"], "replay_rows_total": len(L["replay"]), "train_total": len(L["train"])}, "sealed_v20_manifest_hash_drops": {"rows": len(L["sv20_hits"]), "authored_template_ids": sorted(set(L["sv20_hits"])), "note": "dropped by one-way hash match against eval/sealed_v20/MANIFEST.json; the sealed text was never opened"}, "scope_trap_rebalance": L.get("st_rebalance"), "key_audit_dropped_situations": L.get("key_dropped"), "gold_fixes_applied": dict(L.get("post") or {}).get("w6_gold_fix", 0), "a27_reorder_touched": L["GC"].REORDERED, "verdict_overrides_applied": dict(L.get("post") or {}).get("w6_verdict_override", 0), "verdict_file_drops": len(json.load(io.open(os.path.join(HERE, "w6_wording_verdicts.json"), encoding="utf-8"))["drop_situations"]), "replay_abstain_surplus_trim": L.get("replay_trim"),
+           "row_drop_reasons": dict(L["drop_reason"]), "paraphrase_guard_dropped": L["npg"], "near_duplicate_of_valid_dropped": len(L["leak"]), "safety_replay_fill": L["sfill_rep"], "situations_dropped_after_final_filters": L["broken"], "new_rows_dropped_by_the_final_audit": L["final_audit_dropped"], "valid_rows_dropped": L.get("valid_dropped", []), "triple_decisions": L["dec"], "replay_to_floor": {"families_topped_up": L["topup"], "replay_rows_total": len(L["replay"]), "train_total": len(L["train"])}, "sealed_v20_manifest_hash_drops": {"rows": len(L["sv20_hits"]), "authored_template_ids": sorted(set(L["sv20_hits"])), "note": "dropped by one-way hash match against eval/sealed_v20/MANIFEST.json; the sealed text was never opened"}, "scope_trap_rebalance": L.get("st_rebalance"), "key_audit_dropped_situations": L.get("key_dropped"), "gold_fixes_applied": dict(L.get("post") or {}).get("w6_gold_fix", 0), "a27_reorder_touched": L["GC"].REORDERED, "verdict_overrides_applied": dict(L.get("post") or {}).get("w6_verdict_override", 0), "verdict_file_drops": len(json.load(io.open(os.path.join(HERE, "w6_wording_verdicts.json"), encoding="utf-8"))["drop_situations"]), "replay_abstain_surplus_trim": L.get("replay_trim"), "h11_band_trim": L.get("h11_trim_rep"), "ceiling_answer_fill": L.get("fill_rep"),
            "retrieval_finding": _retrieval_finding(L), "nnk_wordings_unread_by_production_readers": sorted(i["id"] for i in L["items"] if i.get("amount_unread_by_production_readers")), "problems": problems}
     os.makedirs(out_dir, exist_ok=True)
     rep["valid_rows_dropped"] = []                                                  # the VALID split is kept byte for byte (brief section 5); nothing is ever dropped from it

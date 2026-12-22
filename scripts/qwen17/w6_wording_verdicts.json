@@ -34,6 +34,26 @@
 "old": "Ritani za SDL, PAYE na kodi ya zuio zinawasilishwa ifikapo tarehe 7 ya mwezi una",
 "rule": "H12"
 },
+"03ad224f|105afa6c8d|1": {
+"answer": "Fomu WCR-1 ni ya usajili wa mwajiri mpya kwa WCF: mwajiri mpya anajisajili ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa kuwasilisha taarifa zake kwa Mkurugenzi Mkuu wa WCF kwenye Fomu WCR-1.",
+"old": "Mwajiri mpya anajisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyaka",
+"rule": "H11"
+},
+"03ad224f|9492ec7b8e|1": {
+"answer": "Fomu WCR-1 ni ya usajili wa mwajiri mpya kwa WCF: mwajiri mpya anajisajili ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa kuwasilisha taarifa zake kwa Mkurugenzi Mkuu wa WCF kwenye Fomu WCR-1.",
+"old": "Mwajiri mpya anajisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyaka",
+"rule": "H11"
+},
+"03ad224f|9cbfac0acd|1": {
+"answer": "Fomu WCR-1 ni ya usajili wa mwajiri mpya kwa WCF: mwajiri mpya anajisajili ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa kuwasilisha taarifa zake kwa Mkurugenzi Mkuu wa WCF kwenye Fomu WCR-1.",
+"old": "Mwajiri mpya anajisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyaka",
+"rule": "H11"
+},
+"03ad224f|c5d78623d7|1": {
+"answer": "Fomu WCR-1 ni ya usajili wa mwajiri mpya kwa WCF: mwajiri mpya anajisajili ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa kuwasilisha taarifa zake kwa Mkurugenzi Mkuu wa WCF kwenye Fomu WCR-1.",
+"old": "Mwajiri mpya anajisajili WCF ndani ya siku 30 za kalenda tangu amwajiri mfanyaka",
+"rule": "H11"
+},
 "066e61b8|c4e1315ca6|1": {
 "answer": "Ndiyo: mmiliki au mwenye leseni anaweza kuomba nyongeza mbili tofauti za miaka 5 kila moja (ombi litolewe miezi 1 hadi 12 kabla ya kila kipindi kuisha, na ikiwa uvumbuzi unatumika Tanzania au sababu halali ya kutoutumia imethibitishwa), hadi kiwango cha juu cha miaka 20. Muda wa msingi ni miaka 10 tangu tarehe ya kuwasilisha ombi; hataza isiyoombewa nyongeza huisha baada ya miaka 10 (Sheria ya Hataza (Usajili)).",
 "old": "Muda wa msingi ni miaka 10 tangu tarehe ya kuwasilisha ombi (Sheria ya Hataza (U",
@@ -199,6 +219,26 @@
 "old": "WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi,",
 "rule": "RSET"
 },
+"23db7939|53423e0ad3|1": {
+"answer": "Hapana: mwajiri analipa WCF, hamkati mfanyakazi. WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi, yanayojumuisha mshahara wa msingi na posho zisizobadilika zinazolipwa kila mwezi pamoja nao.",
+"old": "WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi,",
+"rule": "H11"
+},
+"23db7939|918eef7d96|1": {
+"answer": "Hapana: mwajiri analipa WCF, hamkati mfanyakazi. WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi, yanayojumuisha mshahara wa msingi na posho zisizobadilika zinazolipwa kila mwezi pamoja nao.",
+"old": "WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi,",
+"rule": "H11"
+},
+"23db7939|e7a0a1bff0|1": {
+"answer": "Hapana: mwajiri analipa WCF, hamkati mfanyakazi. WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi, yanayojumuisha mshahara wa msingi na posho zisizobadilika zinazolipwa kila mwezi pamoja nao.",
+"old": "WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi,",
+"rule": "H11"
+},
+"23db7939|eb8db12966|1": {
+"answer": "Hapana: mwajiri analipa WCF, hamkati mfanyakazi. WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi, yanayojumuisha mshahara wa msingi na posho zisizobadilika zinazolipwa kila mwezi pamoja nao.",
+"old": "WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi,",
+"rule": "H11"
+},
 "23ed645f|0c18d1189e|1": {
 "answer": "Hapana: korosho (visivyosindikwa) zimesamehewa VAT, pamoja na mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Hapana. Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, mat",
@@ -363,6 +403,11 @@
 "answer": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
 "rule": "H10"
+},
+"384a2951|a2747fc909|1": {
+"answer": "Siku 4 zenye malipo kwa kifo cha mke/mume; siku hizo 4 zinatolewa pia kwa ugonjwa au kifo cha mtoto wako, mzazi, babu/bibi, mjukuu au ndugu (ELRA; Sheria ya Marekebisho ya Sheria za Kazi, 2025).",
+"old": "Likizo ya baba ni siku 3 zenye malipo ukichukua ndani ya siku 7 tangu mtoto azal",
+"rule": "RSET"
 },
 "38a49572|8a8179de79|1": {
 "answer": "Ndiyo: mwaka wa mapato ni mwaka wa kalenda, hivyo mtu binafsi awasilishe ritani ya kodi ya mapato ndani ya miezi 6 baada ya mwisho wa mwaka wa mapato, yaani 30 Juni ya mwaka unaofuata. Mkazi asiye na kodi ya kulipa, au mwenye mapato ya ajira tu ambayo PAYE inakatwa, hahitajiki isipokuwa TRA ikiomba.",
@@ -1826,6 +1871,11 @@
 }
 },
 "note": "",
+"reinstate_situations": {
+"h11:wcf_osha:64": "asks what form WCR-1 is for; the declared fact says new employers register with WCF on WCR-1, the old reply led with the deadline and never said what the form is (reply-only defect), reinstated with a reply from the shown fact",
+"h11:wcf_osha:80": "asks if the employer may deduct WCF from the worker; the declared fact says the employer pays and does not deduct, the old reply was the rate sentence with no yes/no lead (reply-only defect), reinstated with a Hapana lead the shown fact gives",
+"rs:employment_terms:80": "asks the paid days after the wife's death; the declared fact states 4 paid days for the death of a spouse, the old reply gave the paternity 3/7 days instead (reply-only defect), reinstated with a reply from the shown fact"
+},
 "reviewer": "clean W6 session (Claude Code), hand read; NOT founder verdicts",
 "wordings": {
 "H10|02417785": [
@@ -2416,6 +2466,10 @@
 "ok",
 "asks the corporate income-tax rate; shown fact says 30% for ordinary companies, reply is it verbatim"
 ],
+"H11|03ad224f": [
+"fixed",
+"asks what form WCR-1 is for; the declared fact says new employers register with WCF on WCR-1, the old reply led with the deadline and never said what the form is (reply-only defect), reinstated with a reply from the shown fact"
+],
 "H11|03f12f31": [
 "dropped",
 "asks about 'uzembe mkubwa' (gross negligence); the declared fact speaks of gross misconduct or intent (utovu mkubwa wa nidhamu au makusudi): an adjacent question"
@@ -2499,6 +2553,10 @@
 "H11|232e83f9": [
 "ok",
 "asks the years to apply for a VAT refund; shown fact says within 3 years, reply states it"
+],
+"H11|23db7939": [
+"fixed",
+"asks if the employer may deduct WCF from the worker; the declared fact says the employer pays and does not deduct, the old reply was the rate sentence with no yes/no lead (reply-only defect), reinstated with a Hapana lead the shown fact gives"
 ],
 "H11|23ed645f": [
 "fixed",
@@ -4367,6 +4425,10 @@
 "RSET|38122807": [
 "ok",
 "asks the AMT percent of sales for a company with 3 loss years; shown fact says 1% of year-3 sales, reply states it"
+],
+"RSET|384a2951": [
+"fixed",
+"asks the paid days after the wife's death; the declared fact states 4 paid days for the death of a spouse, the old reply gave the paternity 3/7 days instead (reply-only defect), reinstated with a reply from the shown fact"
 ],
 "RSET|389e3a7a": [
 "ok",

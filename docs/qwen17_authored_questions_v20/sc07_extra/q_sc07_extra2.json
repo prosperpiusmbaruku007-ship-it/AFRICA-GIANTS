@@ -1,0 +1,4 @@
+{"items": [
+{"id": "sc07x:3", "rule": "SM", "sit": "zp27", "reg": "b", "answering_keys": ["vat_withholding_services"], "q": "VAT ya zuio kwa huduma Tanzania Bara ni asilimia ngapi?", "topic": "vat", "register": "business_market"},
+{"id": "sc07x:4", "rule": "SZ", "sit": "zp27", "reg": "b", "answering_keys": ["vat_withholding_services"], "q": "VAT ya zuio kwa huduma Zanzibar ni asilimia ngapi?", "topic": "vat", "register": "business_market"}
+]}
