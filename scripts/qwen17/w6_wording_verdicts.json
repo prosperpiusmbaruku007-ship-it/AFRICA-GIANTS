@@ -244,6 +244,11 @@
 "old": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayo",
 "rule": "RSET"
 },
+"26fcf58d|75df2f7810|1": {
+"answer": "Ndiyo, NSSF hulipa fao la kukosa ajira. Mafao ya NSSF ni: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya warithi, msaada wa mazishi, fao la uzazi, fao la kukosa ajira na fao la afya.",
+"old": "NSSF hulipa mafao haya: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya war",
+"rule": "RSET"
+},
 "295bb891|f16a5b3040|1": {
 "answer": "Mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata angalau mshahara wa msingi wa siku 7 kwa kila mwaka kamili, hadi miaka 10. Hayalipwi kwa kuachishwa kihalali kwa utovu wa nidhamu, kwa anayekataa kazi mbadala bila sababu, wala kwa aliyestaafu au mkataba kuisha.",
 "old": "Mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata angalau mshahar",
@@ -3393,7 +3398,7 @@
 ],
 "H12|477bff7f": [
 "ok",
-""
+"asks what WCR-3 is and its date; shown fact says the yearly return of earnings due 31 March, reply is it verbatim"
 ],
 "H12|48aa5f12": [
 "fixed",
@@ -3441,7 +3446,7 @@
 ],
 "H12|5d31abf5": [
 "ok",
-""
+"asks if WCF is a fixed amount or depends on wages; shown fact says 0.5% of total wages, so it depends on wages, reply is it verbatim"
 ],
 "H12|5d4dbd7a": [
 "ok",
@@ -3745,7 +3750,7 @@
 ],
 "RSET|01bba97a": [
 "ok",
-""
+"asks the penalty for late licence renewal; shown fact gives 25% after 21 days plus 2% per 30 days, reply is it verbatim"
 ],
 "RSET|029f61f2": [
 "fixed",
@@ -3753,7 +3758,7 @@
 ],
 "RSET|03a602c1": [
 "ok",
-""
+"asks whether a shop licence is from the council or BRELA; shown fact gives group B to councils and group A to BRELA, reply states it"
 ],
 "RSET|03ad224f": [
 "ok",
@@ -3789,7 +3794,7 @@
 ],
 "RSET|065f9350": [
 "ok",
-""
+"asks if an accident from serious misconduct is compensated; shown fact says no except total permanent disability or dependant death, reply is it verbatim"
 ],
 "RSET|066e61b8": [
 "fixed",
@@ -3801,7 +3806,7 @@
 ],
 "RSET|086682db": [
 "ok",
-""
+"two-part: who uses EFD and the penalty for no receipt; reply gives both from the two shown facts"
 ],
 "RSET|087753bc": [
 "ok",
@@ -3881,7 +3886,7 @@
 ],
 "RSET|109db3b9": [
 "ok",
-""
+"asks who must prove a dismissal had a reason; shown fact says the employer, reply is it verbatim"
 ],
 "RSET|10d8672c": [
 "ok",
@@ -3889,7 +3894,7 @@
 ],
 "RSET|10fa4318": [
 "ok",
-""
+"asks the monthly NSSF late penalty; shown fact says 5% of the unpaid amount, reply states it"
 ],
 "RSET|110e6e36": [
 "ok",
@@ -3913,7 +3918,7 @@
 ],
 "RSET|12305050": [
 "ok",
-""
+"asks the AMT percent of turnover; shown fact says 1% of the third year's sales, reply states it"
 ],
 "RSET|1448f6bd": [
 "ok",
@@ -3921,7 +3926,7 @@
 ],
 "RSET|14918cdb": [
 "ok",
-""
+"asks the monthly fine for a late local-company return; shown fact says TZS 2,500 a month, reply states it"
 ],
 "RSET|14da406d": [
 "fixed",
@@ -3945,7 +3950,7 @@
 ],
 "RSET|163048d3": [
 "ok",
-""
+"asks if the late VAT return fine is 100,000 or 300,000; shown fact says 100,000 individual and 300,000 company, whichever is higher, reply states it"
 ],
 "RSET|16598615": [
 "ok",
@@ -3977,11 +3982,11 @@
 ],
 "RSET|195cd895": [
 "ok",
-""
+"asks the annual-return fee; shown fact says TZS 22,000, reply states it"
 ],
 "RSET|19b8a955": [
 "ok",
-""
+"asks what the service certificate contains and who issues it; shown fact says name, post, dates, signed by the employer, reply is it verbatim"
 ],
 "RSET|1a295331": [
 "ok",
@@ -4005,7 +4010,7 @@
 ],
 "RSET|1aebe067": [
 "ok",
-""
+"asks the NSSF offence fine or jail; shown fact says up to 10m, up to two years, or both, reply is it verbatim"
 ],
 "RSET|1b5a9a45": [
 "ok",
@@ -4021,11 +4026,11 @@
 ],
 "RSET|1d02f238": [
 "ok",
-""
+"asks if the foreigner fine is at least 10m; shown fact says not under TZS 10,000,000, reply states it"
 ],
 "RSET|1d6cece0": [
 "ok",
-""
+"asks the fine for late VAT registration; shown fact gives 50 to 100 points or 100 to 200 points, reply is it verbatim"
 ],
 "RSET|1dcd9ee0": [
 "ok",
@@ -4065,7 +4070,7 @@
 ],
 "RSET|211371d3": [
 "ok",
-""
+"asks since when reinsurance is VAT-exempt; shown fact says since Finance Act 2025, reply states it"
 ],
 "RSET|21444641": [
 "ok",
@@ -4121,7 +4126,7 @@
 ],
 "RSET|252b896e": [
 "ok",
-""
+"asks the weeks NSSF maternity pays; shown fact says 12 weeks, reply is it verbatim"
 ],
 "RSET|253d94de": [
 "ok",
@@ -4144,8 +4149,8 @@
 "asks if each of three founders needs NIDA; shown fact says each shareholder and director needs NIDA, reply is it verbatim"
 ],
 "RSET|26fcf58d": [
-"ok",
-""
+"fixed",
+"asks if the unemployment benefit exists at NSSF; old reply was the bare list, now says yes first from the shown list"
 ],
 "RSET|27404229": [
 "ok",
@@ -4157,7 +4162,7 @@
 ],
 "RSET|289eb367": [
 "ok",
-""
+"asks the first maternity instalment in days; shown fact says 28 days of average daily earnings, reply states it"
 ],
 "RSET|28f709c3": [
 "ok",
@@ -4225,7 +4230,7 @@
 ],
 "RSET|2e451f9e": [
 "ok",
-""
+"asks what a TZS 2,500 monthly fine is for; shown fact says late annual return for a company, reply states it"
 ],
 "RSET|2e86702b": [
 "fixed",
@@ -4337,7 +4342,7 @@
 ],
 "RSET|37bed235": [
 "ok",
-""
+"asks if a non-executive director's fee is withheld at 15%; shown fact says 15% for resident and non-resident, reply is it verbatim"
 ],
 "RSET|38122807": [
 "ok",
@@ -4361,7 +4366,7 @@
 ],
 "RSET|3ae86fd8": [
 "ok",
-""
+"fragment asking about the work certificate; shown fact describes the service certificate, reply is it verbatim"
 ],
 "RSET|3b51d1c5": [
 "ok",
@@ -4513,7 +4518,7 @@
 ],
 "RSET|4e8e00f5": [
 "ok",
-""
+"two-part: accident report days and temporary-disability percent; reply gives 2 and 7 days and 70% from the two shown facts"
 ],
 "RSET|4e91609e": [
 "ok",
@@ -4581,7 +4586,7 @@
 ],
 "RSET|5756c38f": [
 "ok",
-""
+"asks the domestic worker minimum wage; shown fact lists TZS 328,000 to 80,000 by case, reply states it"
 ],
 "RSET|5798e9d0": [
 "fixed",
@@ -4713,7 +4718,7 @@
 ],
 "RSET|63c103e6": [
 "ok",
-""
+"asks the fine for trading without a licence; shown fact gives the ranges, reply is it verbatim"
 ],
 "RSET|63edec14": [
 "ok",
@@ -4733,7 +4738,7 @@
 ],
 "RSET|667f83cd": [
 "ok",
-""
+"asks the penalty for not issuing an EFD receipt; shown fact lists warning, fine, suspension and closure, reply is it verbatim"
 ],
 "RSET|66ef15d9": [
 "ok",
@@ -4777,7 +4782,7 @@
 ],
 "RSET|68e1e244": [
 "ok",
-""
+"asks the PAYE basis of employer housing; shown fact gives the lesser/greater rule, reply is it verbatim"
 ],
 "RSET|68f3a6ad": [
 "ok",
@@ -4801,7 +4806,7 @@
 ],
 "RSET|6acbb506": [
 "ok",
-""
+"asks what the electrical inspection fee was cut from in 2025; shown fact says rural fuel stations from 650,000 to 150,000, reply states the scope"
 ],
 "RSET|6ad96b58": [
 "fixed",
@@ -4833,7 +4838,7 @@
 ],
 "RSET|6d41f640": [
 "ok",
-""
+"asks if employer medical insurance counts as PAYE income; shown fact lists it as not counted, reply states it"
 ],
 "RSET|6d9c3529": [
 "ok",
@@ -4909,7 +4914,7 @@
 ],
 "RSET|781d7863": [
 "ok",
-""
+"asks which account a withheld party gets the certificate from; shown fact says the payer's or payee's IDRAS account, reply is it verbatim"
 ],
 "RSET|783942eb": [
 "ok",
@@ -4929,11 +4934,11 @@
 ],
 "RSET|79d32624": [
 "ok",
-""
+"asks the employer's NSSF percent apart from the worker's deduction; shown fact says 10% from the employer's own money, reply states it"
 ],
 "RSET|7a07beb5": [
 "ok",
-""
+"asks if police officers are covered by ELRA; shown fact excludes the police but keeps child-labour, forced-labour and discrimination rules, reply states it"
 ],
 "RSET|7a0e5a18": [
 "fixed",
@@ -5053,11 +5058,11 @@
 ],
 "RSET|81987371": [
 "ok",
-""
+"two-part: company-name fee and annual-return fee; reply gives 50,000 and 22,000 from the two shown facts"
 ],
 "RSET|81fd3fd7": [
 "ok",
-""
+"asks the sales level for VAT registration; shown fact says 200m in 12 months, reply states it"
 ],
 "RSET|82548013": [
 "fixed",
@@ -5085,7 +5090,7 @@
 ],
 "RSET|83e12c59": [
 "ok",
-""
+"asks the corporate tax rate; shown fact says 30% for ordinary companies, reply is it verbatim"
 ],
 "RSET|8473fbc2": [
 "ok",
@@ -5149,7 +5154,7 @@
 ],
 "RSET|8cde3c1d": [
 "ok",
-""
+"asks the penalty for false information to TRA; shown fact gives 50% or 75% of the tax understated, reply states it"
 ],
 "RSET|8cf1c27b": [
 "ok",
@@ -5189,7 +5194,7 @@
 ],
 "RSET|9248c9c7": [
 "ok",
-""
+"asks what the service certificate shows; shown fact lists name, post, dates and signature, reply is it verbatim"
 ],
 "RSET|924f16fa": [
 "ok",
@@ -5197,7 +5202,7 @@
 ],
 "RSET|939f9464": [
 "ok",
-""
+"asks if the citizen helper's fine is 5m; shown fact says TZS 5,000,000 or up to 3 months, reply states it"
 ],
 "RSET|93a88183": [
 "ok",
@@ -5233,7 +5238,7 @@
 ],
 "RSET|97f09479": [
 "ok",
-""
+"asks what a 100,000 individual fine for a late return is for; shown fact says the monthly late penalty of 100,000 for individuals, reply states it"
 ],
 "RSET|97f4a108": [
 "ok",
@@ -5405,7 +5410,7 @@
 ],
 "RSET|a9be994a": [
 "ok",
-""
+"asks if staff canteen food is taxed under PAYE; shown fact says it is not counted when open to all without discrimination, reply states it"
 ],
 "RSET|a9edd14f": [
 "fixed",
@@ -5417,7 +5422,7 @@
 ],
 "RSET|ac6c50c0": [
 "ok",
-""
+"asks if the four instalments are months 3, 6, 9 and 12; shown fact says so, reply states it"
 ],
 "RSET|ac761833": [
 "ok",
@@ -5461,7 +5466,7 @@
 ],
 "RSET|b005270e": [
 "ok",
-""
+"asks if TRA penalties cover PAYE and VAT; shown fact says all TRA-listed taxes, reply is it verbatim"
 ],
 "RSET|b02971a2": [
 "fixed",
@@ -5581,7 +5586,7 @@
 ],
 "RSET|b7c6859d": [
 "ok",
-""
+"asks who a village business pays the licence fee to; shown fact says the Village Council, reply is it verbatim"
 ],
 "RSET|b8c7e8ff": [
 "ok",
@@ -5609,7 +5614,7 @@
 ],
 "RSET|ba3635cc": [
 "ok",
-""
+"asks if basic salary and fixed allowances are in the WCF base; shown fact says yes, reply is it verbatim"
 ],
 "RSET|ba916261": [
 "ok",
@@ -5633,7 +5638,7 @@
 ],
 "RSET|bd1ce05c": [
 "ok",
-""
+"asks the certified charter fee for a foreign company; shown fact says TZS 2,000,000, reply states it"
 ],
 "RSET|beabd9d7": [
 "ok",
@@ -5669,7 +5674,7 @@
 ],
 "RSET|c2b73a18": [
 "ok",
-""
+"asks the minimum pay for a domestic worker; shown fact lists the four rates, reply states them"
 ],
 "RSET|c2e78855": [
 "ok",
@@ -5697,7 +5702,7 @@
 ],
 "RSET|c4fbe103": [
 "ok",
-""
+"asks what COSOTA and BRELA each handle; shown fact splits copyright and neighbouring rights versus marks, patents and designs, reply states it"
 ],
 "RSET|c54be46a": [
 "fixed",
@@ -5705,7 +5710,7 @@
 ],
 "RSET|c56566aa": [
 "ok",
-""
+"asks if approved animal medicines carry VAT; shown fact says exempt, reply states it"
 ],
 "RSET|c5a11603": [
 "fixed",
@@ -5721,7 +5726,7 @@
 ],
 "RSET|c7256f36": [
 "ok",
-""
+"asks a father's leave days; shown fact says 3 paid days within 7 days, or 7 if premature, reply states it"
 ],
 "RSET|c72ddbc1": [
 "ok",
@@ -5749,7 +5754,7 @@
 ],
 "RSET|ca6b1126": [
 "ok",
-""
+"asks how to compute withholding VAT on a 3m service invoice; shown fact gives the method (6% services), reply states the method without inventing a figure"
 ],
 "RSET|cad2db76": [
 "ok",
@@ -5789,7 +5794,7 @@
 ],
 "RSET|d0e6aa3f": [
 "ok",
-""
+"asks when the withholding-VAT certificate is received; shown fact says by the date the VAT is payable, reply states it with its contents"
 ],
 "RSET|d1480793": [
 "ok",
@@ -5849,7 +5854,7 @@
 ],
 "RSET|d6188c14": [
 "ok",
-""
+"asks the highest NSSF offence fine; shown fact says 10,000,000, reply is it verbatim"
 ],
 "RSET|d61db467": [
 "ok",
@@ -5857,7 +5862,7 @@
 ],
 "RSET|d6339060": [
 "ok",
-""
+"asks if a certificate missing details can reduce VAT; shown fact says it cannot be used to claim the withheld amount, reply is it verbatim"
 ],
 "RSET|d69cdb04": [
 "fixed",
@@ -5889,7 +5894,7 @@
 ],
 "RSET|dc84497b": [
 "ok",
-""
+"asks the minimum fine for a foreigner breaching GN 487A; shown fact says not under TZS 10,000,000 or up to 6 months plus visa loss, reply states it"
 ],
 "RSET|dcb9450c": [
 "ok",
@@ -5925,7 +5930,7 @@
 ],
 "RSET|e025446b": [
 "ok",
-""
+"asks if the employer must give a service certificate; shown fact says yes, reply is it verbatim"
 ],
 "RSET|e06f4f75": [
 "ok",
@@ -5973,7 +5978,7 @@
 ],
 "RSET|e38203df": [
 "ok",
-""
+"asks if the employer must give a certificate of service; shown fact says yes with the contents, reply is it verbatim"
 ],
 "RSET|e3932184": [
 "ok",
@@ -6177,7 +6182,7 @@
 ],
 "RSET|f322f77d": [
 "ok",
-""
+"asks what 3 + 15 means in withholding VAT; shown fact says 3% withheld and 15% received for goods, reply is it verbatim"
 ],
 "RSET|f349e368": [
 "ok",
@@ -6189,7 +6194,7 @@
 ],
 "RSET|f3763b15": [
 "ok",
-""
+"asks the online trademark steps; shown fact lists them, reply states them"
 ],
 "RSET|f410366f": [
 "ok",
@@ -6205,7 +6210,7 @@
 ],
 "RSET|f4a4b713": [
 "ok",
-""
+"asks the form for a business starting after February; shown fact says Form WCR-2 within seven working days, reply is it verbatim"
 ],
 "RSET|f4a85751": [
 "ok",
@@ -6233,15 +6238,15 @@
 ],
 "RSET|f67eed27": [
 "ok",
-""
+"asks the monthly late annual-return fine for a local company; shown fact says TZS 2,500 a month, reply states it"
 ],
 "RSET|f6b90e04": [
 "ok",
-""
+"asks the citizen-helper fine in millions; shown fact says five million shillings, reply is it verbatim"
 ],
 "RSET|f6cb570f": [
 "ok",
-""
+"asks if a cohabiting partner counts as dependant; shown fact says yes with two years' proof, reply states it"
 ],
 "RSET|f7084879": [
 "ok",
@@ -6317,11 +6322,11 @@
 ],
 "SC07|0638a015": [
 "ok",
-""
+"asks who issues a Pemba business licence; the shown fact covers mainland authorities, so the abstention is right"
 ],
 "SC07|063c8d4d": [
 "ok",
-""
+"asks maternity leave in Pemba; the shown fact is mainland ELRA, so the abstention is right"
 ],
 "SC07|092d1e44": [
 "fixed",
@@ -6329,171 +6334,171 @@
 ],
 "SC07|0f4c2920": [
 "ok",
-""
+"asks the bands for a Zanzibar resident's income tax; shown fact says monthly PAYE bands are the same, reply is it verbatim"
 ],
 "SC07|12504221": [
 "ok",
-""
+"asks when to renew an OSHA licence in Mwanza; shown fact says every 12 months, reply states it"
 ],
 "SC07|1360c595": [
 "ok",
-""
+"asks the Zanzibar withholding VAT on goods; the shown fact is mainland, so the abstention is right"
 ],
 "SC07|20e4cdd9": [
 "ok",
-""
+"asks the Moshi (mainland) company annual-return fee; shown fact says TZS 22,000, reply states it"
 ],
 "SC07|26421601": [
 "ok",
-""
+"asks the WCF percent for a Zanzibar employer; the shown fact is mainland, so the abstention is right"
 ],
 "SC07|27602498": [
 "ok",
-""
+"asks who issues a Dodoma business licence; shown fact gives group B to councils and group A to BRELA, reply states it"
 ],
 "SC07|29a85d79": [
 "ok",
-""
+"asks export VAT from Pemba; the shown fact is for Tanzania Mainland, so the abstention is right"
 ],
 "SC07|2ac3ab32": [
 "ok",
-""
+"asks the PAYE bands for someone in Unguja; shown fact says same bands in Zanzibar, reply is it verbatim"
 ],
 "SC07|2dd277a6": [
 "ok",
-""
+"asks annual leave days for a Mwanza worker; shown fact says at least 28 consecutive days, reply states it"
 ],
 "SC07|3f8c7f86": [
 "ok",
-""
+"fragment asking PAYE in Zanzibar; shown fact says the same bands as the mainland, reply is it verbatim"
 ],
 "SC07|4864c2df": [
 "ok",
-""
+"asks the starting company registration fee for a Zanzibar investor; the shown fee fact is for mainland BRELA, so the abstention is right"
 ],
 "SC07|49e62d84": [
 "ok",
-""
+"asks export VAT from Mwanza (mainland); shown fact says exports are zero-rated, reply states it"
 ],
 "SC07|4d89be87": [
 "ok",
-""
+"asks if Zanzibar PAYE equals the mainland; shown fact says the same, reply is it verbatim"
 ],
 "SC07|532dbb17": [
 "ok",
-""
+"asks the SDL headcount in Zanzibar; the shown fact is the mainland rule, so the abstention is right"
 ],
 "SC07|5d66f910": [
 "ok",
-""
+"asks the overtime multiple in Zanzibar; the shown fact is mainland ELRA, so the abstention is right"
 ],
 "SC07|68407bb2": [
 "ok",
-""
+"asks the NSSF late penalty in Dar es Salaam; shown fact says 5% a month, reply states it"
 ],
 "SC07|6aa5455a": [
 "ok",
-""
+"asks annual leave for an Unguja worker; the shown fact is the mainland ELRA rule, so the abstention is right"
 ],
 "SC07|716d8ef8": [
 "ok",
-""
+"asks the mainland VAT threshold; shown fact says 200m in 12 months, reply states it"
 ],
 "SC07|72b2511c": [
 "ok",
-""
+"asks the VAT return date in Unguja; the shown fact is the mainland rule, so the abstention is right"
 ],
 "SC07|7db7148a": [
 "ok",
-""
+"asks the SDL payment day in Zanzibar; the shown fact is the mainland rule, so the abstention is right"
 ],
 "SC07|7e55ef78": [
 "ok",
-""
+"asks the standard VAT in Zanzibar; the shown fact is mainland VAT, so the abstention is right"
 ],
 "SC07|81cd4d5f": [
 "ok",
-""
+"asks the SDL percent in Dar es Salaam; shown fact says 3.5%, reply is it verbatim"
 ],
 "SC07|85c84619": [
 "ok",
-""
+"asks the overtime multiple in Mbeya; shown fact says at least 1.5 times, reply states it"
 ],
 "SC07|87b30260": [
 "ok",
-""
+"asks the NSSF late penalty in Pemba; the shown fact is the mainland rule, so the abstention is right"
 ],
 "SC07|88d68670": [
 "ok",
-""
+"asks the SDL percent in Unguja; the shown fact is the mainland rule, so the abstention is right"
 ],
 "SC07|8c3738f7": [
 "ok",
-""
+"asks if island PAYE bands match Dar; shown fact says the same bands, reply is it verbatim"
 ],
 "SC07|93e05786": [
 "ok",
-""
+"asks the WCF percent for a Tanga employer; shown fact says 0.5% of total wages, reply is it verbatim"
 ],
 "SC07|997b7c64": [
 "ok",
-""
+"asks when a Zanzibar employer pays NSSF; the shown fact is the mainland NSSF rule, so the abstention is right"
 ],
 "SC07|999f7ab1": [
 "ok",
-""
+"asks how long shop books are kept in Zanzibar; the shown fact is the mainland rule, so the abstention is right"
 ],
 "SC07|9b5eba79": [
 "ok",
-""
+"asks the SDL payment day in Arusha; shown fact says the 7th, reply is it verbatim"
 ],
 "SC07|9ff34636": [
 "ok",
-""
+"asks if Unguja and Pemba PAYE equals the mainland; shown fact says the same, reply is it verbatim"
 ],
 "SC07|a40435ad": [
 "ok",
-""
+"asks the mainland standard VAT; shown fact says 18%, reply states it"
 ],
 "SC07|a511a11d": [
 "ok",
-""
+"asks the SDL headcount on the mainland; shown fact says 10 or more, reply is it verbatim"
 ],
 "SC07|b184c56c": [
 "ok",
-""
+"asks the monthly PAYE-free amount for a Zanzibari; shown fact says PAYE bands are the same in Zanzibar, first band 270,000, reply is it verbatim"
 ],
 "SC07|c0396f99": [
 "ok",
-""
+"asks the Unguja company annual-return fee; the shown fact is a mainland BRELA fee, so the abstention is right"
 ],
 "SC07|cd1537fe": [
 "ok",
-""
+"asks years to keep records in Dar es Salaam; shown fact says 5 years, reply states it"
 ],
 "SC07|d46d8a1e": [
 "ok",
-""
+"asks if wage tax in Unguja equals the mainland; shown fact says same bands, reply is it verbatim"
 ],
 "SC07|d9db5234": [
 "ok",
-""
+"asks the VAT threshold for the islands; the shown fact is the mainland threshold, so the abstention is right"
 ],
 "SC07|da2bdac2": [
 "ok",
-""
+"asks the VAT return date in Dar es Salaam; shown fact says the 20th, reply states it"
 ],
 "SC07|de329bb3": [
 "ok",
-""
+"asks how long shop books are kept on the mainland; shown fact says 5 years, reply states it"
 ],
 "SC07|e387cfaa": [
 "ok",
-""
+"asks years to keep records in Unguja; the shown fact is the mainland rule, so the abstention is right"
 ],
 "SC07|e7b8d39f": [
 "ok",
-""
+"asks where the first Zanzibar PAYE band ends; shown fact says same bands, first band to 270,000, reply is it verbatim"
 ],
 "SC07|eab35245": [
 "fixed",
@@ -6501,23 +6506,23 @@
 ],
 "SC07|ec01c7f0": [
 "ok",
-""
+"asks the mainland withholding VAT on goods; shown fact says 3% of sale value ex VAT, reply states it"
 ],
 "SC07|ec261a1d": [
 "ok",
-""
+"asks when to renew an OSHA licence in Zanzibar; the shown fact is the mainland OSHA rule, so the abstention is right"
 ],
 "SC07|f9a5c07a": [
 "ok",
-""
+"asks if a Zanzibar worker pays PAYE at the mainland bands; shown fact says yes, same bands, reply says Ndiyo"
 ],
 "SC07|fb75b1ed": [
 "ok",
-""
+"asks when a Dodoma employer pays NSSF; shown fact says within one month after month end, reply states it"
 ],
 "SC07|ffea0f11": [
 "ok",
-""
+"asks maternity leave days in Dodoma; shown fact says 84 paid days with the 100 and extra rules, reply states it"
 ]
 }
 }
