@@ -18,6 +18,7 @@
 "h12:wcf_osha:76": "asks whether WCF and SDL are collected by one institution; the declared fact says only that WCF is paid to the WCF fund and never says who collects SDL: adjacent question",
 "rs:company_registration:65": "asks the DAYS allowed to file the annual return; the declared fact only names form 128 and a stale system name, never the 28 days (founder reject on q20_01227): adjacent question",
 "rs:employment_terms:129": "asks whether a worker can represent HIMSELF at CMA; the declared fact lists who may represent a party (union member, lawyer, a personal representative chosen by the worker) and never says self-representation is allowed: adjacent question",
+"rs:licence_paye_sdl:47": "asks WHICH LAW levies SDL; the declared fact gives rate, employer size and collector (TRA) but never names the law: adjacent question",
 "rs:sc07_fidia:74": "asks WHO awards compensation for unfair dismissal; the declared fact gives only the month bands, never the awarding body (the fact that does is not shown): adjacent question",
 "rs:vat:78": "asks the TZS value of ONE currency point; the declared fact gives only ranges (alama 50 hadi 100 = TZS 1,000,000 hadi 2,000,000), the per-point value is in another fact and would need arithmetic",
 "rs:wcf_osha:54": "two-part question (what happens next for WCF after an occupational disease); the declared fact only covers the OSHA licence renewal period and says nothing about WCF steps: the asked part is not answered"
@@ -133,6 +134,11 @@
 "old": "Fao la kukosa ajira la NSSF hulipwa kwa mwanachama aliyeacha kuwa mwajiriwa kwa ",
 "rule": "RSET"
 },
+"1a3f2038|df514e552b|1": {
+"answer": "Hapana, isipokuwa penye michakato, vifaa au kemikali hatari: tathmini ya hatari inahitajika kwa mahali pa kazi penye michakato, vifaa au kemikali hatari tu, angalau mara moja kwa mwaka, ikifanywa na mamlaka ya ukaguzi iliyoidhinishwa.",
+"old": "Tathmini ya hatari inahitajika kwa mahali pa kazi penye michakato, vifaa au kemi",
+"rule": "RSET"
+},
 "21fec16c|b149850f16|1": {
 "answer": "Hapana: maziwa ya ng'ombe na mbuzi yamesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
@@ -191,6 +197,11 @@
 "26530dbf|9195b7ba4a|1": {
 "answer": "Faini ya kampuni ya kigeni inayofanya biashara Tanzania ni TZS 70,000 kwa kila mwezi au sehemu ya mwezi ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili. Sina taarifa kuhusu faini ya kampuni ya ndani kwenye ukweli niliopewa.",
 "old": "TZS 70,000 kwa kila mwezi au sehemu ya mwezi ni faini ya kampuni ya kigeni inayo",
+"rule": "RSET"
+},
+"295bb891|f16a5b3040|1": {
+"answer": "Mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata angalau mshahara wa msingi wa siku 7 kwa kila mwaka kamili, hadi miaka 10. Hayalipwi kwa kuachishwa kihalali kwa utovu wa nidhamu, kwa anayekataa kazi mbadala bila sababu, wala kwa aliyestaafu au mkataba kuisha.",
+"old": "Mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata angalau mshahar",
 "rule": "RSET"
 },
 "2a45bcd9|9ba76f8169|1": {
@@ -437,6 +448,11 @@
 "answer": "Hapana, si tarehe 10: michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.",
 "old": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa misha",
 "rule": "H11"
+},
+"5ae2b007|ad3c09f13f|1": {
+"answer": "Ndiyo: taasisi ya Serikali inayobaki na sehemu au mapato yake yote iliyokusanya ni wakala wa kuzuia VAT; wengine ni Wizara inayohusika na fedha, na mtu aliyesajiliwa ambaye Kamishna Mkuu amemteua kwa tangazo (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025).",
+"old": "Ni Wizara inayohusika na fedha; taasisi ya Serikali inayobaki na sehemu au mapat",
+"rule": "RSET"
 },
 "5d580a81|5b434cfb5e|1": {
 "answer": "Inategemea kama wewe ni wakala wa kuzuia (withholding agent): mlipaji wa pango la ofisi, duka au jengo la biashara ambaye ni wakala wa kuzuia hukata asilimia 10 ya pango kabla ya kumlipa mwenye nyumba; mtu wa kawaida asiye wakala hazuii kitu.",
@@ -1443,6 +1459,11 @@
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H12"
 },
+"ef4029cd|20f2a78a40|1": {
+"answer": "Hapana: SDL haitozwi kwa shule na vyuo vilivyosajiliwa.",
+"old": "SDL haitozwi kwa: shule na vyuo vilivyosajiliwa.",
+"rule": "RSET"
+},
 "ef40fd56|fd65aedd6b|1": {
 "answer": "Hapana: kodi ya mapato haitozwi kwenye posho ya matunzo au malezi ya mtoto kwa amri ya mahakama au makubaliano ya maandishi. Haitozwi pia kwenye ufadhili wa masomo au ruzuku ya elimu ya ada ya kusoma kwa muda wote katika taasisi ya elimu, wala zawadi, urithi au wosia, isipokuwa pale sheria inapohitaji uingizwe kwenye mapato ya ajira, biashara au uwekezaji.",
 "old": "Kodi ya mapato haitozwi kwenye: ufadhili wa masomo au ruzuku ya elimu ya ada ya ",
@@ -1556,6 +1577,11 @@
 "f978fb4a|2e648bf0cb|1": {
 "answer": "Kompyuta na magari ni kundi la 1: kushuka thamani ni asilimia 37.5 kwa mwaka. Makundi 1 hadi 3 hutumia njia ya salio linalopungua.",
 "old": "Mali ya biashara huwekwa kwenye makundi na kushuka thamani kwa viwango vya kila ",
+"rule": "RSET"
+},
+"f99cace8|250ee3ea71|1": {
+"answer": "Ndiyo: mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, wasilisha siku ya kazi kabla yake.",
+"old": "Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya",
 "rule": "RSET"
 },
 "fada653a|dc3ee0396f|1": {
@@ -3534,6 +3560,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|002fd514": [
+"ok",
+"asks shareholder versus running a barred activity; shown fact says shareholding is not clearly barred but running or managing is, reply is it verbatim"
+],
 "RSET|0188dc46": [
 "ok",
 ""
@@ -3726,6 +3756,10 @@
 "ok",
 ""
 ],
+"RSET|16598615": [
+"ok",
+"asks if TRA gives a written notice of penalty; shown fact says yes with amount, workings and objection route, reply states it"
+],
 "RSET|169c805f": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3758,9 +3792,17 @@
 "ok",
 ""
 ],
+"RSET|1a3f2038": [
+"fixed",
+"asks if a clothes shop must have a risk assessment; shown fact says only hazardous workplaces, reply now says Hapana first"
+],
 "RSET|1a792cb4": [
 "ok",
 "asks if giving a licence to a foreigner is punished; shown fact says it is an offence punished as facilitator, reply is it"
+],
+"RSET|1a8d0ed7": [
+"ok",
+"two-part: TIN days and where to pay tax; reply gives 15 days and the Taxpayer Portal from the two shown facts"
 ],
 "RSET|1aa0ef98": [
 "ok",
@@ -3813,6 +3855,10 @@
 "RSET|20728c33": [
 "ok",
 "asks the overtime multiple; shown fact says at least 1.5 times base wage, reply states it"
+],
+"RSET|20e6ee7b": [
+"ok",
+"asks what NSSF pays under 180 contributions at retirement; shown fact says a special lump sum of contributions plus interest, reply is it verbatim"
 ],
 "RSET|20f04536": [
 "ok",
@@ -3890,9 +3936,17 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|26e58716": [
+"ok",
+"asks if each of three founders needs NIDA; shown fact says each shareholder and director needs NIDA, reply is it verbatim"
+],
 "RSET|26fcf58d": [
 "ok",
 ""
+],
+"RSET|27404229": [
+"ok",
+"asks if the TIN is applied for within 15 days; shown fact says 15 days, reply is it verbatim"
 ],
 "RSET|27846742": [
 "ok",
@@ -3901,6 +3955,10 @@
 "RSET|289eb367": [
 "ok",
 ""
+],
+"RSET|295bb891": [
+"fixed",
+"two-part ask (who gets severance and when not); old reply dropped the 'when not' exceptions, now keeps both from the shown fact"
 ],
 "RSET|2a45bcd9": [
 "fixed",
@@ -3918,6 +3976,10 @@
 "ok",
 "asks who must prove a dismissal was fair; shown fact says the employer, reply is it verbatim"
 ],
+"RSET|2b9312de": [
+"ok",
+"asks the due day for SDL and PAYE; shown facts both say the 7th, reply gives both"
+],
 "RSET|2be127e4": [
 "ok",
 ""
@@ -3929,6 +3991,10 @@
 "RSET|2c404a98": [
 "ok",
 "asks how many activities GN 487A blocks; shown fact says 15, reply states it"
+],
+"RSET|2c7d185b": [
+"ok",
+"asks if the employer pays SDL or deducts it; shown fact says the employer alone, reply states it"
 ],
 "RSET|2c83eeec": [
 "ok",
@@ -4026,6 +4092,10 @@
 "ok",
 "asks if the company return is due within six months; shown fact says so, with 30 June for a calendar year and 9 months for CAG audit, reply states it"
 ],
+"RSET|36e81204": [
+"ok",
+"asks which wage month SDL January counts; shown fact says the month paid, reply states it"
+],
 "RSET|37bed235": [
 "ok",
 ""
@@ -4069,6 +4139,10 @@
 "RSET|3d4c736f": [
 "ok",
 ""
+],
+"RSET|3e4ce39b": [
+"ok",
+"asks if first-director details include TIN and NIDA; shown fact lists both, reply is it verbatim"
 ],
 "RSET|3e571f58": [
 "fixed",
@@ -4122,9 +4196,17 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|4618a771": [
+"ok",
+"asks how the 18% VAT is split between agent and seller; shown fact gives 3 or 6 withheld and 15 or 12 kept, reply states it"
+],
 "RSET|46553c40": [
 "ok",
 ""
+],
+"RSET|473b9a1e": [
+"ok",
+"asks when to file VAT if the 20th is a Sunday; shown fact says the working day before, reply states it"
 ],
 "RSET|47473fad": [
 "ok",
@@ -4145,6 +4227,10 @@
 "RSET|4acadb60": [
 "ok",
 "asks when to register a new hand with NSSF; shown fact says without delay, no day count, reply says so"
+],
+"RSET|4ad39976": [
+"ok",
+"asks how the car benefit is valued for PAYE; shown fact gives the table by age and engine size, reply is it verbatim"
 ],
 "RSET|4b313142": [
 "ok",
@@ -4174,6 +4260,14 @@
 "ok",
 ""
 ],
+"RSET|4e91609e": [
+"ok",
+"asks days to correct wrong EFD data; shown fact says report to the Commissioner General within 20 days, reply states it"
+],
+"RSET|4fa41d3b": [
+"ok",
+"asks if TRA collects SDL; shown fact says SDL is 3.5% and collected by TRA, reply is it verbatim"
+],
 "RSET|4fdb578f": [
 "ok",
 ""
@@ -4201,6 +4295,14 @@
 "RSET|53ee5213": [
 "ok",
 "asks the penalty for a late VAT return; shown fact gives interest plus monthly penalty, reply states it"
+],
+"RSET|5433dbe3": [
+"ok",
+"asks the form for reporting a work-related death; shown fact says Form WCN-1, reply states it"
+],
+"RSET|54a2e3f3": [
+"ok",
+"asks if SDL is 3.5%; shown fact says 3.5% of gross payroll including allowances, reply is it verbatim"
 ],
 "RSET|56be598d": [
 "ok",
@@ -4254,6 +4356,14 @@
 "ok",
 "asks which institutions pay no SDL; shown fact lists them, reply is it verbatim"
 ],
+"RSET|5ae2b007": [
+"fixed",
+"asks if a self-collecting government body is a VAT withholding agent; reply now says yes first with the shown list"
+],
+"RSET|5b3595d9": [
+"ok",
+"asks if the 84 maternity days are paid; shown fact says 84 paid days, reply states it"
+],
 "RSET|5c17c965": [
 "ok",
 ""
@@ -4286,6 +4396,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|5f50bd33": [
+"ok",
+"asks the notice days when the Commissioner registers VAT unasked; shown fact says 14 days, reply states it"
+],
 "RSET|5f66e3c8": [
 "ok",
 "asks if employer housing is taxed at 15% of income; shown fact gives the full housing-benefit rule including the 15%, reply is it verbatim"
@@ -4305,6 +4419,10 @@
 "RSET|60d8f5dd": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|613b3d2e": [
+"ok",
+"asks the SDL due day; shown fact says the 7th of the next month, reply is it verbatim"
 ],
 "RSET|61519d6d": [
 "fixed",
@@ -4378,6 +4496,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|6a208892": [
+"ok",
+"asks the SDL percent and the headcount; shown facts say 3.5% and 10 or more, reply gives both"
+],
 "RSET|6a8c6eed": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -4446,6 +4568,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|729efbea": [
+"ok",
+"asks the council service levy percent of turnover; shown fact says 0.25% of turnover, reply is it verbatim"
+],
 "RSET|72d4d2ae": [
 "ok",
 "asks the online steps for a company; reply gives the shown steps"
@@ -4473,6 +4599,10 @@
 "RSET|781d7863": [
 "ok",
 ""
+],
+"RSET|783942eb": [
+"ok",
+"asks which area the NSSF law covers; shown fact says Tanzania Mainland with the covered groups, reply states it"
 ],
 "RSET|78a174a2": [
 "ok",
@@ -4510,6 +4640,10 @@
 "ok",
 "asks the WCF late interest ceiling; shown fact says up to 2%, reply is it verbatim"
 ],
+"RSET|7af21d03": [
+"ok",
+"asks SDL percent of wages; shown fact says 3.5% of gross wages with allowances, reply is it verbatim"
+],
 "RSET|7af2adfa": [
 "ok",
 "asks if a similar logo is refused; shown fact lists the criteria incl. not resembling another mark, reply is the fact verbatim"
@@ -4517,6 +4651,10 @@
 "RSET|7b3dd18f": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|7c5db8ef": [
+"ok",
+"asks if TRA tax clearance is needed to renew a licence; shown fact says it is attached, reply is it verbatim"
 ],
 "RSET|7c6b1168": [
 "ok",
@@ -4578,6 +4716,10 @@
 "ok",
 ""
 ],
+"RSET|803fbc8f": [
+"ok",
+"asks which workplaces need a risk assessment; shown fact says only those with hazardous processes, equipment or chemicals, reply is it verbatim"
+],
 "RSET|8079d367": [
 "ok",
 ""
@@ -4637,6 +4779,10 @@
 "RSET|85cfd96e": [
 "ok",
 ""
+],
+"RSET|862b47d6": [
+"ok",
+"asks how closing stock is valued; shown fact says the lower of cost and market price, reply is it verbatim"
 ],
 "RSET|87269d5d": [
 "ok",
@@ -4730,6 +4876,10 @@
 "ok",
 ""
 ],
+"RSET|947afb0a": [
+"ok",
+"asks what Part XII covers; shown fact says foreign-registered companies and their filing duties, reply is it verbatim"
+],
 "RSET|95071610": [
 "ok",
 ""
@@ -4793,6 +4943,10 @@
 "RSET|9ab02e45": [
 "ok",
 ""
+],
+"RSET|9b17d3d9": [
+"ok",
+"asks the legal working days a week; shown fact says 6 days, 45 hours, 9 a day, reply states it"
 ],
 "RSET|9b45e96a": [
 "ok",
@@ -4914,6 +5068,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|aa9599a7": [
+"ok",
+"asks how many months TRA has to decide an objection; shown fact says 6 months, reply states it"
+],
 "RSET|ac6c50c0": [
 "ok",
 ""
@@ -4945,6 +5103,10 @@
 "RSET|af84dce1": [
 "ok",
 ""
+],
+"RSET|af84e0e6": [
+"dropped",
+"asks WHICH LAW levies SDL; the declared fact gives rate, employer size and collector (TRA) but never names the law: adjacent question"
 ],
 "RSET|afd3b093": [
 "ok",
@@ -5094,6 +5256,10 @@
 "fixed",
 "asks if both-unfair dismissal is 12 to 20 months; reply confirms that band first"
 ],
+"RSET|bb0723a8": [
+"ok",
+"asks if SDL means Skills Development Levy; shown fact says so, reply states it"
+],
 "RSET|bc3542dc": [
 "ok",
 ""
@@ -5150,6 +5316,10 @@
 "ok",
 ""
 ],
+"RSET|c44a9408": [
+"ok",
+"asks if SDL applies at 10 staff; shown fact says 10 or more and exactly 10 pays, reply is it verbatim"
+],
 "RSET|c4a9dac5": [
 "ok",
 ""
@@ -5202,6 +5372,10 @@
 "ok",
 "asks days for NSSF to pay retirement pension; shown fact says within 60 days, reply is it verbatim"
 ],
+"RSET|ca1841c1": [
+"ok",
+"asks if a village nursery pays VAT on fees; shown fact exempts approved nursery teaching, reply states it"
+],
 "RSET|ca6b1126": [
 "ok",
 ""
@@ -5242,6 +5416,10 @@
 "ok",
 ""
 ],
+"RSET|d1480793": [
+"ok",
+"asks which wage the employer NSSF share is computed on; shown fact says the employee's gross wage at 10%, reply states it"
+],
 "RSET|d15f74f4": [
 "ok",
 ""
@@ -5274,6 +5452,10 @@
 "ok",
 ""
 ],
+"RSET|d4bf0df4": [
+"ok",
+"asks how to get a TIN; shown fact says apply to TRA within 15 days with ID, reply is it verbatim"
+],
 "RSET|d57634d8": [
 "ok",
 ""
@@ -5289,6 +5471,10 @@
 "RSET|d6188c14": [
 "ok",
 ""
+],
+"RSET|d61db467": [
+"ok",
+"asks days to set aside an ex parte hearing; shown fact says 14 days, reply states it"
 ],
 "RSET|d6339060": [
 "ok",
@@ -5401,6 +5587,10 @@
 "RSET|e38203df": [
 "ok",
 ""
+],
+"RSET|e3932184": [
+"ok",
+"asks which workplaces a risk assessment applies to; shown fact says hazardous ones only, reply is it verbatim"
 ],
 "RSET|e423c85a": [
 "ok",
@@ -5538,6 +5728,10 @@
 "ok",
 ""
 ],
+"RSET|ef4029cd": [
+"fixed",
+"asks if a registered school pays SDL; shown list exempts registered schools, reply now says Hapana first"
+],
 "RSET|ef40fd56": [
 "fixed",
 "asks if child-maintenance allowance is taxed; old reply was the whole list, now says Hapana for it first from the shown fact"
@@ -5598,6 +5792,10 @@
 "ok",
 ""
 ],
+"RSET|f445d547": [
+"ok",
+"asks if 200m turnover means registering VAT; shown fact says 200m in 12 months, reply states it"
+],
 "RSET|f46bda7c": [
 "ok",
 ""
@@ -5617,6 +5815,10 @@
 "RSET|f4d1e7be": [
 "ok",
 ""
+],
+"RSET|f582fc5f": [
+"ok",
+"asks the employee count where SDL starts; shown fact says 10 or more, reply is it verbatim"
 ],
 "RSET|f61b5b2c": [
 "ok",
@@ -5657,6 +5859,10 @@
 "RSET|f978fb4a": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|f99cace8": [
+"fixed",
+"asks if a return is still filed with no VAT due; reply now says yes first from the shown fact"
 ],
 "RSET|f9e663da": [
 "ok",
