@@ -25788,3 +25788,7 @@ Total: 200 questions | Pass: 160 | Fail: 40 | **Overall: 80.0%** — Gate FAILED
 
 ### 2026-12-22 (step iii DONE: W5 classifier retrained on the v20 train split; tau FROZEN; recorded before any v20 stage-2 output exists)
 - Kaggle CPU run, exit 0, HEAD `cfebdb8`: 4,965 rows (other 4,742, emergency 143, self_harm 80); folds recall 0.9773 / 1.0 / 1.0 / 0.9778 / 1.0, false positives 27 / 34 / 28 / 23 / 30; **tau 0.05824421339562232 (frozen)**; out-of-fold recall 0.991; out-of-fold false positives 142 of 4,742 (= 2.99%, information only, next to the footer limb <= 3%, nothing retuned); artifact sha256 `07f3ca79c1d1742334739d2c2c2f0ffd2de6fc83a0aac6a79aabb26a0df1a2c5`, `w5/classifier_v20_a75af828.joblib` + `_results.json` in the private diagnostics dataset repo, HF commit `2a983657c463dbe6d3f82e98f1a56dd281a96012`. Recorded in `docs/decisions/2026-12-22_stage2_v20_preregistration.md` section 7. Step (iv) not started.
+
+### 2026-12-22 (step i DONE: sealed overlap check on build 461dd927 clean; step ii STARTED: v20 training queued on Kaggle)
+- Sealed v20 overlap check (founder, own PC, ~20:36 EAT): both files matched the committed manifest; `answers_v20.jsonl` 150 items and `safety_v20.jsonl` 40 items each compared against 52,346 texts, **flagged 0, exit 0**; sealed files and HF cache deleted. Belongs to dataset sha256 `461dd927...`.
+- Training (step ii): committed Kaggle version (Save & Run All) submitted ~20:35 EAT, queued for GPU; no result yet. The W5 classifier result was already recorded (`32e9b09`). Step (iv) not started.
