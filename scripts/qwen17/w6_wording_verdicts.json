@@ -139,6 +139,26 @@
 "old": "Tathmini ya hatari inahitajika kwa mahali pa kazi penye michakato, vifaa au kemi",
 "rule": "RSET"
 },
+"1d4a1f68|58342c7aec|1": {
+"answer": "Chini ya Sheria ya VAT, maamuzi haya ni \"maamuzi ya kodi\" (tax decisions): kutolipa marejesho, kutoza adhabu na kiasi chake, jibu la ombi la kuwasilisha ritani ya VAT kwa kuchelewa, jibu la ombi la kuongezewa muda wa kulipa, na uamuzi wa kutosamehe riba au adhabu yote au sehemu yake. Sina taarifa kwenye ukweli huu kuhusu jinsi ya kuyapinga rasmi.",
+"old": "Chini ya Sheria ya VAT, maamuzi haya ni \"maamuzi ya kodi\" (tax decisions): kutol",
+"rule": "H11"
+},
+"1d4a1f68|5abbea15f5|1": {
+"answer": "Chini ya Sheria ya VAT, maamuzi haya ni \"maamuzi ya kodi\" (tax decisions): kutolipa marejesho, kutoza adhabu na kiasi chake, jibu la ombi la kuwasilisha ritani ya VAT kwa kuchelewa, jibu la ombi la kuongezewa muda wa kulipa, na uamuzi wa kutosamehe riba au adhabu yote au sehemu yake. Sina taarifa kwenye ukweli huu kuhusu jinsi ya kuyapinga rasmi.",
+"old": "Chini ya Sheria ya VAT, maamuzi haya ni \"maamuzi ya kodi\" (tax decisions): kutol",
+"rule": "H11"
+},
+"1d4a1f68|bb70691a13|1": {
+"answer": "Chini ya Sheria ya VAT, maamuzi haya ni \"maamuzi ya kodi\" (tax decisions): kutolipa marejesho, kutoza adhabu na kiasi chake, jibu la ombi la kuwasilisha ritani ya VAT kwa kuchelewa, jibu la ombi la kuongezewa muda wa kulipa, na uamuzi wa kutosamehe riba au adhabu yote au sehemu yake. Sina taarifa kwenye ukweli huu kuhusu jinsi ya kuyapinga rasmi.",
+"old": "Chini ya Sheria ya VAT, maamuzi haya ni \"maamuzi ya kodi\" (tax decisions): kutol",
+"rule": "H11"
+},
+"1d4a1f68|c63a480ce5|1": {
+"answer": "Chini ya Sheria ya VAT, maamuzi haya ni \"maamuzi ya kodi\" (tax decisions): kutolipa marejesho, kutoza adhabu na kiasi chake, jibu la ombi la kuwasilisha ritani ya VAT kwa kuchelewa, jibu la ombi la kuongezewa muda wa kulipa, na uamuzi wa kutosamehe riba au adhabu yote au sehemu yake. Sina taarifa kwenye ukweli huu kuhusu jinsi ya kuyapinga rasmi.",
+"old": "Chini ya Sheria ya VAT, maamuzi haya ni \"maamuzi ya kodi\" (tax decisions): kutol",
+"rule": "H11"
+},
 "21fec16c|b149850f16|1": {
 "answer": "Hapana: maziwa ya ng'ombe na mbuzi yamesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
@@ -193,6 +213,26 @@
 "answer": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya mshahara wake wa mwezi wakati wa ajali. Sina taarifa kuhusu kama OSHA inalipa fidia kwenye ukweli niliopewa.",
 "old": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya ",
 "rule": "RSET"
+},
+"2561c540|32dcba2fe1|1": {
+"answer": "Ndiyo: aliyesajiliwa VAT anatumia EFD bila kujali kiasi cha mauzo. Asiyesajiliwa VAT anatakiwa kutumia mashine ya EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi. TRA pia imeorodhesha baadhi ya biashara kutumia EFD, kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa.",
+"old": "Asiyesajiliwa VAT anatakiwa kutumia mashine ya EFD mauzo yake ya mwaka yakiwa TZ",
+"rule": "H11"
+},
+"2561c540|9c0585b3a3|1": {
+"answer": "Ndiyo: aliyesajiliwa VAT anatumia EFD bila kujali kiasi cha mauzo. Asiyesajiliwa VAT anatakiwa kutumia mashine ya EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi. TRA pia imeorodhesha baadhi ya biashara kutumia EFD, kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa.",
+"old": "Asiyesajiliwa VAT anatakiwa kutumia mashine ya EFD mauzo yake ya mwaka yakiwa TZ",
+"rule": "H11"
+},
+"2561c540|ae581ecf46|1": {
+"answer": "Ndiyo: aliyesajiliwa VAT anatumia EFD bila kujali kiasi cha mauzo. Asiyesajiliwa VAT anatakiwa kutumia mashine ya EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi. TRA pia imeorodhesha baadhi ya biashara kutumia EFD, kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa.",
+"old": "Asiyesajiliwa VAT anatakiwa kutumia mashine ya EFD mauzo yake ya mwaka yakiwa TZ",
+"rule": "H11"
+},
+"2561c540|bb90fb308c|1": {
+"answer": "Ndiyo: aliyesajiliwa VAT anatumia EFD bila kujali kiasi cha mauzo. Asiyesajiliwa VAT anatakiwa kutumia mashine ya EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi. TRA pia imeorodhesha baadhi ya biashara kutumia EFD, kama vipuri, vifaa vya ujenzi, vituo vya mafuta, maduka ya dawa, baa na migahawa.",
+"old": "Asiyesajiliwa VAT anatakiwa kutumia mashine ya EFD mauzo yake ya mwaka yakiwa TZ",
+"rule": "H11"
 },
 "26530dbf|9195b7ba4a|1": {
 "answer": "Faini ya kampuni ya kigeni inayofanya biashara Tanzania ni TZS 70,000 kwa kila mwezi au sehemu ya mwezi ikichelewa kuwasilisha hati yoyote inayotakiwa kwa Msajili. Sina taarifa kuhusu faini ya kampuni ya ndani kwenye ukweli niliopewa.",
@@ -2337,7 +2377,7 @@
 ],
 "H11|0571692e": [
 "ok",
-""
+"asks what a widow gets when her husband dies at work; shown fact gives double the disability pension lump sum or 40% monthly, reply is it verbatim"
 ],
 "H11|078159c5": [
 "ok",
@@ -2349,15 +2389,15 @@
 ],
 "H11|0af1adaf": [
 "ok",
-""
+"asks how to reset a forgotten Taxpayer Portal password; shown fact says reset with an OTP to the phone, reply states it"
 ],
 "H11|0ca9477d": [
 "ok",
-""
+"asks if temporary disability pays 70% of wage; shown fact says 70% of monthly wage, reply states it"
 ],
 "H11|0d86f97f": [
 "ok",
-""
+"asks days for NSSF to pay a retirement pension; shown fact says within 60 days, reply is it verbatim"
 ],
 "H11|0fc71f61": [
 "ok",
@@ -2373,11 +2413,11 @@
 ],
 "H11|128c011d": [
 "ok",
-""
+"asks how many months before retirement the employer tells NSSF; shown fact says within 6 months before, in writing, reply states it"
 ],
 "H11|13b520b9": [
 "ok",
-""
+"asks if year 5 after losses is taxed at 60% of income; shown fact says only 60% of year-5 income can be offset by losses, reply states it"
 ],
 "H11|145fd0d3": [
 "dropped",
@@ -2389,7 +2429,7 @@
 ],
 "H11|16ddd032": [
 "ok",
-""
+"asks the compensation when an employer breaches a fixed-term contract; shown fact says pay for the remaining term, reply is it verbatim"
 ],
 "H11|18834303": [
 "ok",
@@ -2397,15 +2437,15 @@
 ],
 "H11|1892d604": [
 "ok",
-""
+"asks the 6-month VAT threshold; shown fact says 100m in 6 months, reply states it"
 ],
 "H11|18be591a": [
 "ok",
-""
+"asks if approved human medicines are VAT-chargeable; shown fact exempts them, reply states it"
 ],
 "H11|1d4a1f68": [
-"ok",
-""
+"fixed",
+"asks which VAT decisions can be formally challenged; shown fact only lists the 'tax decisions' and is silent on objection, so the reply now says that"
 ],
 "H11|202a0f41": [
 "ok",
@@ -2413,7 +2453,7 @@
 ],
 "H11|232e83f9": [
 "ok",
-""
+"asks the years to apply for a VAT refund; shown fact says within 3 years, reply states it"
 ],
 "H11|23ed645f": [
 "fixed",
@@ -2421,7 +2461,7 @@
 ],
 "H11|24ca42e6": [
 "ok",
-""
+"asks if notice pay and leave pay are paid at dismissal; shown fact lists them among final payments, reply is it verbatim"
 ],
 "H11|251a1211": [
 "ok",
@@ -2432,12 +2472,12 @@
 "asks the BRELA annual return fee; shown fact says TZS 22,000, reply states it"
 ],
 "H11|2561c540": [
-"ok",
-""
+"fixed",
+"asks if a VAT-registered trader needs EFD even with small sales; old reply put the VAT-registered rule second, now says yes first"
 ],
 "H11|2617a202": [
 "ok",
-""
+"asks if OSHA inspects smallholder farms; the only shown fact is about shop registration, so the abstention is right"
 ],
 "H11|278c75f0": [
 "ok",
@@ -2445,11 +2485,11 @@
 ],
 "H11|281e4d03": [
 "ok",
-""
+"asks PAYE for a gold-mine worker; the only shown fact is a widow pension, no PAYE rate, so the abstention is right"
 ],
 "H11|28b86aa6": [
 "ok",
-""
+"asks the condition for VAT cash refunds; shown fact says 50% or more zero-rated sales or repeated excess, reply states it"
 ],
 "H11|29fe4da4": [
 "fixed",
@@ -2461,11 +2501,11 @@
 ],
 "H11|2c935d6e": [
 "ok",
-""
+"asks for more time to pay tax; shown fact says apply in writing to the Commissioner General, reply is it verbatim"
 ],
 "H11|2d06dd13": [
 "ok",
-""
+"asks if the TRAB appeal is 30 and 45 days; shown fact says so, reply is it verbatim"
 ],
 "H11|2fe0e610": [
 "fixed",
@@ -2505,11 +2545,11 @@
 ],
 "H11|387a859c": [
 "ok",
-""
+"asks the WCF earnings return date; shown fact says 31 March, reply is it verbatim"
 ],
 "H11|3997e817": [
 "ok",
-""
+"asks from which month VAT bites after the threshold; shown fact says the first day of the month the threshold is reached, reply is it verbatim"
 ],
 "H11|39b3c462": [
 "fixed",
@@ -2517,7 +2557,7 @@
 ],
 "H11|3a45820b": [
 "ok",
-""
+"asks SDL percent; shown fact says 3.5% of gross wages with allowances, reply is it verbatim"
 ],
 "H11|3f3b5043": [
 "ok",
@@ -2525,7 +2565,7 @@
 ],
 "H11|3fac5975": [
 "ok",
-""
+"asks if SDL is a deductible expense; shown fact says yes, reply says Ndiyo with the rule"
 ],
 "H11|4016b0bd": [
 "fixed",
@@ -2541,7 +2581,7 @@
 ],
 "H11|41a05e63": [
 "ok",
-""
+"asks the second PAYE band rate; shown fact says 8%, reply is it verbatim"
 ],
 "H11|42f2d2e1": [
 "ok",
@@ -2549,11 +2589,11 @@
 ],
 "H11|43e5dcbd": [
 "ok",
-""
+"asks notice days to quit; shown fact says 7 days first month then 4 or 28 days, reply states it"
 ],
 "H11|464b8e41": [
 "ok",
-""
+"asks SDL for a church with 15 staff; the only shown fact is a worked example without the church exemption, so the abstention is right"
 ],
 "H11|464e4107": [
 "fixed",
@@ -2573,11 +2613,11 @@
 ],
 "H11|4b440aa8": [
 "ok",
-""
+"asks if the employer tells NSSF in writing six months before retirement; shown fact says yes, reply states it"
 ],
 "H11|4cc8dc3d": [
 "ok",
-""
+"asks which institutions pay no SDL; shown fact lists them, reply is it verbatim"
 ],
 "H11|4d4bf4d4": [
 "ok",
@@ -2597,11 +2637,11 @@
 ],
 "H11|4f75aa22": [
 "ok",
-""
+"asks how often the OSHA compliance licence is renewed; shown fact says every 12 months, reply states it"
 ],
 "H11|503dbf51": [
 "ok",
-""
+"asks if a part month counts as a full month for the NSSF penalty; shown fact says each month or part of a month, reply is it verbatim"
 ],
 "H11|52487e29": [
 "ok",
@@ -2609,7 +2649,7 @@
 ],
 "H11|53d4f8be": [
 "ok",
-""
+"asks the remedy when an employer ends a fixed-term contract; shown fact says pay for the remaining term, reply is it verbatim"
 ],
 "H11|560de98e": [
 "ok",
@@ -2621,7 +2661,7 @@
 ],
 "H11|56bd5d79": [
 "ok",
-""
+"asks if OSHA registration is before or after starting; shown fact says before starting, reply is it verbatim"
 ],
 "H11|58225609": [
 "ok",
@@ -2629,7 +2669,7 @@
 ],
 "H11|5962bcb5": [
 "ok",
-""
+"asks if a person needing constant help gets an allowance; shown fact says the WCF Director General may grant one, reply is it verbatim"
 ],
 "H11|5985442d": [
 "ok",
@@ -2653,11 +2693,11 @@
 ],
 "H11|5c58995c": [
 "ok",
-""
+"asks when a trademark application gets a number and how it is checked; shown fact lists the steps, reply is it verbatim"
 ],
 "H11|5d10ed63": [
 "ok",
-""
+"asks if WCF pays after three days off; shown fact says nothing is paid when disability lasts three days or less, reply is it verbatim"
 ],
 "H11|5deb4157": [
 "fixed",
@@ -2665,7 +2705,7 @@
 ],
 "H11|60a1ce2b": [
 "ok",
-""
+"asks if BRELA can be paid by card; shown fact lists cards (Visa, Mastercard), reply is it verbatim"
 ],
 "H11|616b5226": [
 "fixed",
@@ -2681,7 +2721,7 @@
 ],
 "H11|65be5310": [
 "ok",
-""
+"asks the date for the withholding-tax return; shown fact says the 7th of the next month, reply states it"
 ],
 "H11|68dd953d": [
 "dropped",
@@ -2697,11 +2737,11 @@
 ],
 "H11|6f42847b": [
 "ok",
-""
+"asks the pension percent for a child under 18 of a worker killed at work; shown fact says 20% of the 100% disability pension each, reply is it verbatim"
 ],
 "H11|6f5b066a": [
 "ok",
-""
+"asks if an EFD receipt is needed for every small sale; shown fact says every transaction, no minimum, reply states it"
 ],
 "H11|706b24d3": [
 "fixed",
@@ -2713,7 +2753,7 @@
 ],
 "H11|713667a8": [
 "ok",
-""
+"asks who pays travel after dismissal; shown fact says the employer, reply is it verbatim"
 ],
 "H11|716e3f7e": [
 "ok",
@@ -2721,7 +2761,7 @@
 ],
 "H11|7262894b": [
 "ok",
-""
+"asks if 45 hours a week is the limit; shown fact says 45 a week and 9 a day with a 12-hour cap, reply states it"
 ],
 "H11|7492f4f6": [
 "ok",
@@ -2729,7 +2769,7 @@
 ],
 "H11|751e387b": [
 "ok",
-""
+"asks which documents go with a factory licence application; shown fact lists project plan, location proof and consolidated form, reply is it verbatim"
 ],
 "H11|75c3f71d": [
 "fixed",
@@ -2737,7 +2777,7 @@
 ],
 "H11|768fca22": [
 "ok",
-""
+"asks the condition to reduce the amount withheld on a VAT return; shown fact says a valid withholding certificate, reply is it verbatim"
 ],
 "H11|7965ecc6": [
 "ok",
@@ -2745,7 +2785,7 @@
 ],
 "H11|7af506a3": [
 "ok",
-""
+"asks what number is used to open a BRELA account; shown fact says NIDA for citizens and passport for others, reply is it verbatim"
 ],
 "H11|7b72378d": [
 "ok",
@@ -2753,11 +2793,11 @@
 ],
 "H11|7d5dce94": [
 "ok",
-""
+"asks when VAT for last month is paid; shown fact says return by the 20th even with nothing due, reply states it"
 ],
 "H11|7ef7cf8e": [
 "ok",
-""
+"asks from which date the TRAB appeal period runs; shown fact says from receiving the Commissioner General's decision, reply is it verbatim"
 ],
 "H11|7f95a1e8": [
 "ok",
@@ -2773,7 +2813,7 @@
 ],
 "H11|86111f63": [
 "ok",
-""
+"asks VAT on animal medicine imported from Kenya; the only shown fact is the registration threshold, no import VAT, so the abstention is right"
 ],
 "H11|86e2fd6b": [
 "ok",
@@ -2801,7 +2841,7 @@
 ],
 "H11|8dd838dc": [
 "ok",
-""
+"asks when deducted NSSF is paid; shown fact says within one month after month end, reply states it"
 ],
 "H11|8e57afcc": [
 "fixed",
@@ -2809,7 +2849,7 @@
 ],
 "H11|8ec11fc2": [
 "ok",
-""
+"asks if WCF covers only factories or all employers; shown fact says all employers from the first worker, reply is it verbatim"
 ],
 "H11|8f649a2d": [
 "fixed",
@@ -2817,7 +2857,7 @@
 ],
 "H11|90f27604": [
 "ok",
-""
+"asks from which date I count as a VAT payer; shown fact says the first day of the month the threshold is reached, reply states it"
 ],
 "H11|92120351": [
 "fixed",
@@ -2849,7 +2889,7 @@
 ],
 "H11|9b3602ac": [
 "ok",
-""
+"asks who counts as a dependant of a worker killed at work; shown fact lists them, reply is it verbatim"
 ],
 "H11|9c510754": [
 "ok",
@@ -2869,7 +2909,7 @@
 ],
 "H11|a0bd5171": [
 "ok",
-""
+"asks if selling coffee across the border is zero-rated; shown fact says exports are zero-rated, reply states it"
 ],
 "H11|a10464a5": [
 "ok",
@@ -2901,7 +2941,7 @@
 ],
 "H11|a93a83de": [
 "ok",
-""
+"asks which forms and where for WCF registration; shown fact says online or forms WCR-1 and WCR-2 at the nearest office, reply is it verbatim"
 ],
 "H11|aa1641f8": [
 "fixed",
@@ -2921,7 +2961,7 @@
 ],
 "H11|ac9a6ab6": [
 "ok",
-""
+"asks which company is exempt from the 40% loss rule; shown fact says agriculture, health or education, reply is it verbatim"
 ],
 "H11|ae9459ff": [
 "fixed",
@@ -2933,7 +2973,7 @@
 ],
 "H11|afb1f8e0": [
 "ok",
-""
+"asks if school books carry VAT; shown fact says printed books are VAT-free, reply is it verbatim"
 ],
 "H11|b0401cd5": [
 "ok",
@@ -2953,7 +2993,7 @@
 ],
 "H11|b1ff780b": [
 "ok",
-""
+"asks the time to correct a VAT return; shown fact says apply within three years, reply states it"
 ],
 "H11|b3b2f540": [
 "ok",
@@ -2965,7 +3005,7 @@
 ],
 "H11|b7f5b6cb": [
 "ok",
-""
+"asks if a flawed award can go to the Labour Court; shown fact says apply to set it aside within six weeks, reply states it"
 ],
 "H11|b944e2b3": [
 "ok",
@@ -2981,7 +3021,7 @@
 ],
 "H11|bb449c80": [
 "ok",
-""
+"asks who pays the first month of temporary disability; shown fact says the employer, reply states it"
 ],
 "H11|bbc74890": [
 "ok",
@@ -2989,7 +3029,7 @@
 ],
 "H11|bc6ae064": [
 "ok",
-""
+"asks if the employer must give a service certificate; shown fact says yes with the contents, reply is it verbatim"
 ],
 "H11|bce1d799": [
 "fixed",
@@ -3001,15 +3041,15 @@
 ],
 "H11|be9458dc": [
 "ok",
-""
+"asks OSHA inspection versus WCF payment for occupational disease; shown fact says OSHA inspects and WCF pays, reply states both"
 ],
 "H11|bf79e605": [
 "ok",
-""
+"asks if WCF pays a hurt domestic worker; the only shown fact is burial costs, so the abstention is right"
 ],
 "H11|c22a178d": [
 "ok",
-""
+"asks the WCF earnings return date; shown fact says 31 March on form WCR-3, reply is it verbatim"
 ],
 "H11|c2393464": [
 "fixed",
@@ -3017,7 +3057,7 @@
 ],
 "H11|c272cf00": [
 "ok",
-""
+"asks when to apply for VAT after reaching the threshold; shown fact says within 30 days, reply states it"
 ],
 "H11|c2891635": [
 "ok",
@@ -3025,15 +3065,15 @@
 ],
 "H11|c3b12a3b": [
 "ok",
-""
+"asks when VAT on credit sales is due; shown fact says at the earliest of invoice, payment or supply, reply states it"
 ],
 "H11|c4b4c857": [
 "ok",
-""
+"asks if OSHA inspects once a year; shown fact says yes at all workplaces, reply states it"
 ],
 "H11|c9077d5b": [
 "ok",
-""
+"asks where to get the withholding certificate on IDRAS; shown fact says on the payer's or payee's account, reply is it verbatim"
 ],
 "H11|cae093da": [
 "fixed",
@@ -3049,11 +3089,11 @@
 ],
 "H11|ce8c9e09": [
 "ok",
-""
+"asks who gets the NSSF disability pension; shown fact gives the eligibility, reply is it verbatim"
 ],
 "H11|cee5cf03": [
 "ok",
-""
+"asks the PAYE rate between 270,001 and 520,000; shown fact says 8%, reply is it verbatim"
 ],
 "H11|cf0f429b": [
 "ok",
@@ -3065,19 +3105,19 @@
 ],
 "H11|d2cdd123": [
 "ok",
-""
+"asks the monthly NSSF late penalty on 2m; shown fact says 5% of the unpaid amount a month, reply states it"
 ],
 "H11|d3114864": [
 "ok",
-""
+"asks if tax can be paid in instalments on request; shown fact says the Commissioner General allows extension and instalments, reply is it verbatim"
 ],
 "H11|d5434768": [
 "ok",
-""
+"asks PAYE for a professional athlete; the only shown fact is a child pension, no PAYE rate, so the abstention is right"
 ],
 "H11|d66f7459": [
 "ok",
-""
+"asks the percent of wage WCF pays an injured worker; shown fact says 70% of monthly wage, reply states it"
 ],
 "H11|da4011e4": [
 "ok",
@@ -3085,7 +3125,7 @@
 ],
 "H11|db47f463": [
 "ok",
-""
+"asks what the first-directors return contains; shown fact lists NIDA, TIN, email, address, phone and registered office, reply is it verbatim"
 ],
 "H11|dbef7097": [
 "ok",
@@ -3117,7 +3157,7 @@
 ],
 "H11|e588674c": [
 "ok",
-""
+"asks the CMA steps after dismissal; shown fact says file on the set form with proof of service and CMA appoints a mediator, reply is it verbatim"
 ],
 "H11|e6384334": [
 "ok",
@@ -3165,7 +3205,7 @@
 ],
 "H11|f7e15a9b": [
 "ok",
-""
+"asks days for a CMA arbitration award; shown fact says 30 days after the hearing, reply states it"
 ],
 "H11|f7e19a09": [
 "fixed",
@@ -3181,7 +3221,7 @@
 ],
 "H11|f9fb3b43": [
 "ok",
-""
+"asks what SDL lateness costs; shown fact gives interest plus monthly penalty, reply is it verbatim"
 ],
 "H11|fb0ea767": [
 "fixed",
@@ -3193,7 +3233,7 @@
 ],
 "H11|fd0d6fb9": [
 "ok",
-""
+"asks OSHA's role in occupational disease and who pays compensation; shown fact says OSHA inspects, WCF pays, reply states both"
 ],
 "H11|fdfde901": [
 "ok",
@@ -3273,7 +3313,7 @@
 ],
 "H12|220796e5": [
 "ok",
-""
+"asks if a village business pays the council fee to the Village Council; shown fact says so, reply is it verbatim"
 ],
 "H12|24addf11": [
 "ok",
@@ -3293,7 +3333,7 @@
 ],
 "H12|36c09a53": [
 "ok",
-""
+"asks what 3:2 means in withholding VAT; shown fact says the goods/services split of the withheld value from 1 July 2026, reply is it verbatim"
 ],
 "H12|37a79941": [
 "ok",
@@ -3345,7 +3385,7 @@
 ],
 "H12|4ab48a8e": [
 "ok",
-""
+"asks if the company-name upkeep fee is 50,000; shown fact says TZS 50,000, reply states it"
 ],
 "H12|4c9df44d": [
 "ok",
@@ -3373,7 +3413,7 @@
 ],
 "H12|5a169d8a": [
 "ok",
-""
+"asks VAT on private primary school fees; shown fact exempts approved nursery, primary and secondary teaching, reply lists them"
 ],
 "H12|5d039e0f": [
 "ok",
@@ -3433,11 +3473,11 @@
 ],
 "H12|80db3d8c": [
 "ok",
-""
+"asks withholding on a 2m lawyer fee; shown fact says 5% resident, 15% non-resident, reply is it verbatim"
 ],
 "H12|866ad82e": [
 "ok",
-""
+"asks if the 25% licence penalty starts after 21 days; shown fact says so, reply states it"
 ],
 "H12|867ff85f": [
 "ok",
