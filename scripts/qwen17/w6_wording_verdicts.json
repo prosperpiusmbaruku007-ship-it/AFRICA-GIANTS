@@ -204,6 +204,26 @@
 "old": "Mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata angalau mshahar",
 "rule": "RSET"
 },
+"29fe4da4|20b2bf4189|1": {
+"answer": "Hapana: mamlaka ya leseni haitoi leseni ya biashara kwa biashara inayohitaji leseni au kibali kingine kwa sheria nyingine hadi aonyeshe kuwa anacho; wala kwa mtu aliye chini ya miaka 18.",
+"old": "Mamlaka ya leseni haitoi leseni ya biashara kwa mtu aliye chini ya miaka 18, wal",
+"rule": "H11"
+},
+"29fe4da4|97d01d0aa6|1": {
+"answer": "Hapana: mamlaka ya leseni haitoi leseni ya biashara kwa biashara inayohitaji leseni au kibali kingine kwa sheria nyingine hadi aonyeshe kuwa anacho; wala kwa mtu aliye chini ya miaka 18.",
+"old": "Mamlaka ya leseni haitoi leseni ya biashara kwa mtu aliye chini ya miaka 18, wal",
+"rule": "H11"
+},
+"29fe4da4|9e995cf831|1": {
+"answer": "Hapana: mamlaka ya leseni haitoi leseni ya biashara kwa biashara inayohitaji leseni au kibali kingine kwa sheria nyingine hadi aonyeshe kuwa anacho; wala kwa mtu aliye chini ya miaka 18.",
+"old": "Mamlaka ya leseni haitoi leseni ya biashara kwa mtu aliye chini ya miaka 18, wal",
+"rule": "H11"
+},
+"29fe4da4|ad16190277|1": {
+"answer": "Hapana: mamlaka ya leseni haitoi leseni ya biashara kwa biashara inayohitaji leseni au kibali kingine kwa sheria nyingine hadi aonyeshe kuwa anacho; wala kwa mtu aliye chini ya miaka 18.",
+"old": "Mamlaka ya leseni haitoi leseni ya biashara kwa mtu aliye chini ya miaka 18, wal",
+"rule": "H11"
+},
 "2a45bcd9|9ba76f8169|1": {
 "answer": "Sina taarifa kuhusu muda wa kudai fidia baada ya kutoa taarifa kwenye ukweli niliopewa. Kuhusu kutoa taarifa ya ajali: mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndani ya siku 7 tangu apokee taarifa au ajue ajali.",
 "old": "Mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndan",
@@ -303,6 +323,26 @@
 "answer": "Ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 10; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.",
 "old": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa misha",
 "rule": "RSET"
+},
+"39b3c462|58b5956650|1": {
+"answer": "Baada ya miaka miwili, mfanyakazi anaweza kuhesabiwa kuwa na ulemavu wa kudumu; matibabu zaidi yanaweza kulipwa ikiwa yatapunguza ulemavu. WCF hulipa gharama zinazofaa za matibabu ya jeraha au ugonjwa utokanao na kazi kwa hadi miaka miwili tangu tarehe ya ajali au ugonjwa.",
+"old": "WCF hulipa gharama zinazofaa za matibabu ya jeraha au ugonjwa utokanao na kazi k",
+"rule": "H11"
+},
+"39b3c462|95a5415288|1": {
+"answer": "Baada ya miaka miwili, mfanyakazi anaweza kuhesabiwa kuwa na ulemavu wa kudumu; matibabu zaidi yanaweza kulipwa ikiwa yatapunguza ulemavu. WCF hulipa gharama zinazofaa za matibabu ya jeraha au ugonjwa utokanao na kazi kwa hadi miaka miwili tangu tarehe ya ajali au ugonjwa.",
+"old": "WCF hulipa gharama zinazofaa za matibabu ya jeraha au ugonjwa utokanao na kazi k",
+"rule": "H11"
+},
+"39b3c462|bbc5042cee|1": {
+"answer": "Baada ya miaka miwili, mfanyakazi anaweza kuhesabiwa kuwa na ulemavu wa kudumu; matibabu zaidi yanaweza kulipwa ikiwa yatapunguza ulemavu. WCF hulipa gharama zinazofaa za matibabu ya jeraha au ugonjwa utokanao na kazi kwa hadi miaka miwili tangu tarehe ya ajali au ugonjwa.",
+"old": "WCF hulipa gharama zinazofaa za matibabu ya jeraha au ugonjwa utokanao na kazi k",
+"rule": "H11"
+},
+"39b3c462|c4834ff119|1": {
+"answer": "Baada ya miaka miwili, mfanyakazi anaweza kuhesabiwa kuwa na ulemavu wa kudumu; matibabu zaidi yanaweza kulipwa ikiwa yatapunguza ulemavu. WCF hulipa gharama zinazofaa za matibabu ya jeraha au ugonjwa utokanao na kazi kwa hadi miaka miwili tangu tarehe ya ajali au ugonjwa.",
+"old": "WCF hulipa gharama zinazofaa za matibabu ya jeraha au ugonjwa utokanao na kazi k",
+"rule": "H11"
 },
 "39fe4392|27508f05bc|1": {
 "answer": "Wastani mpya ni TZS 358,322 kwa mwezi (ongezeko la wastani la asilimia 33.4 chini ya GN 605A).",
@@ -1549,6 +1589,26 @@
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
 },
+"f281bd7d|392e424e5d|1": {
+"answer": "Mashauriano yanafanywa na chama cha wafanyakazi kinachotambuliwa, chama kilichosajiliwa chenye wanachama, na wafanyakazi wasio na chama. Mwajiri anayepunguza wafanyakazi kwa sababu ya mahitaji ya biashara anapaswa kutoa taarifa mapema iwezekanavyo, kutoa taarifa zote muhimu, na kushauriana kuhusu sababu, njia za kuepuka au kupunguza idadi, njia ya kuchagua wa kupunguzwa, wakati wa kupunguza, na malipo ya severance.",
+"old": "Mwajiri anayepunguza wafanyakazi kwa sababu ya mahitaji ya biashara anapaswa: ku",
+"rule": "H11"
+},
+"f281bd7d|68f5cfc2cd|1": {
+"answer": "Mashauriano yanafanywa na chama cha wafanyakazi kinachotambuliwa, chama kilichosajiliwa chenye wanachama, na wafanyakazi wasio na chama. Mwajiri anayepunguza wafanyakazi kwa sababu ya mahitaji ya biashara anapaswa kutoa taarifa mapema iwezekanavyo, kutoa taarifa zote muhimu, na kushauriana kuhusu sababu, njia za kuepuka au kupunguza idadi, njia ya kuchagua wa kupunguzwa, wakati wa kupunguza, na malipo ya severance.",
+"old": "Mwajiri anayepunguza wafanyakazi kwa sababu ya mahitaji ya biashara anapaswa: ku",
+"rule": "H11"
+},
+"f281bd7d|829e8ae6f7|1": {
+"answer": "Mashauriano yanafanywa na chama cha wafanyakazi kinachotambuliwa, chama kilichosajiliwa chenye wanachama, na wafanyakazi wasio na chama. Mwajiri anayepunguza wafanyakazi kwa sababu ya mahitaji ya biashara anapaswa kutoa taarifa mapema iwezekanavyo, kutoa taarifa zote muhimu, na kushauriana kuhusu sababu, njia za kuepuka au kupunguza idadi, njia ya kuchagua wa kupunguzwa, wakati wa kupunguza, na malipo ya severance.",
+"old": "Mwajiri anayepunguza wafanyakazi kwa sababu ya mahitaji ya biashara anapaswa: ku",
+"rule": "H11"
+},
+"f281bd7d|90dc0862c3|1": {
+"answer": "Mashauriano yanafanywa na chama cha wafanyakazi kinachotambuliwa, chama kilichosajiliwa chenye wanachama, na wafanyakazi wasio na chama. Mwajiri anayepunguza wafanyakazi kwa sababu ya mahitaji ya biashara anapaswa kutoa taarifa mapema iwezekanavyo, kutoa taarifa zote muhimu, na kushauriana kuhusu sababu, njia za kuepuka au kupunguza idadi, njia ya kuchagua wa kupunguzwa, wakati wa kupunguza, na malipo ya severance.",
+"old": "Mwajiri anayepunguza wafanyakazi kwa sababu ya mahitaji ya biashara anapaswa: ku",
+"rule": "H11"
+},
 "f4b0a34c|cc389e25d7|1": {
 "answer": "Ndiyo: ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao; kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100.",
 "old": "Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka k",
@@ -2269,7 +2329,7 @@
 ],
 "H11|00d3ec1f": [
 "ok",
-""
+"asks the corporate income-tax rate; shown fact says 30% for ordinary companies, reply is it verbatim"
 ],
 "H11|03f12f31": [
 "dropped",
@@ -2281,7 +2341,7 @@
 ],
 "H11|078159c5": [
 "ok",
-""
+"asks which costs are never deductible; shown fact lists them, reply is it verbatim"
 ],
 "H11|096c8e30": [
 "dropped",
@@ -2301,11 +2361,11 @@
 ],
 "H11|0fc71f61": [
 "ok",
-""
+"asks where to get the receipt after paying tax; shown fact says automatically on the portal or at a TRA office, reply is it verbatim"
 ],
 "H11|10e2aa71": [
 "ok",
-""
+"asks if an accident can be reported to the employer orally; shown fact says orally, in writing or electronically, reply states it"
 ],
 "H11|11306451": [
 "ok",
@@ -2333,7 +2393,7 @@
 ],
 "H11|18834303": [
 "ok",
-""
+"asks the condition for newspapers to be VAT-exempt; shown fact says printed in Tanzania by a licensee, reply is it verbatim"
 ],
 "H11|1892d604": [
 "ok",
@@ -2349,7 +2409,7 @@
 ],
 "H11|202a0f41": [
 "ok",
-""
+"asks the month for a new company's NSSF registration; shown fact says within one month of becoming a contributing employer, reply is it verbatim"
 ],
 "H11|232e83f9": [
 "ok",
@@ -2365,7 +2425,7 @@
 ],
 "H11|251a1211": [
 "ok",
-""
+"asks how tax losses are reduced after four years; shown fact says only 60% of year-5 income can be offset, reply states it"
 ],
 "H11|2544198a": [
 "ok",
@@ -2392,12 +2452,12 @@
 ""
 ],
 "H11|29fe4da4": [
-"ok",
-""
+"fixed",
+"asks if a business needing another permit gets a licence alone; old reply led with the under-18 clause, now leads with the other-permit rule and says Hapana"
 ],
 "H11|2b37801e": [
 "ok",
-""
+"asks if a licensed tax adviser must register VAT even with small sales; shown fact says licensed professionals must regardless of turnover, reply says Ndiyo"
 ],
 "H11|2c935d6e": [
 "ok",
@@ -2413,35 +2473,35 @@
 ],
 "H11|2ff1660f": [
 "ok",
-""
+"asks how many members a private company can have; shown fact says up to 50 excluding employees, reply is the definition"
 ],
 "H11|3066ba45": [
 "ok",
-""
+"asks VAT on animal medicine at a rural shop; shown fact exempts essential approved animal medicines, reply states it"
 ],
 "H11|3198ae85": [
 "ok",
-""
+"asks if religious institutions pay SDL; shown fact exempts them for worship, teaching and public-health staff only, reply says Hapana with that limit"
 ],
 "H11|34f34878": [
 "ok",
-""
+"asks if dismissal for union membership is allowed; shown fact says it is not a fair reason, reply states it"
 ],
 "H11|354eab4c": [
 "ok",
-""
+"asks if WCF is paid to TRA; shown fact says it is paid directly to the WCF fund, reply is it verbatim"
 ],
 "H11|36a0b5ab": [
 "ok",
-""
+"asks if there is compensation for a permanent helper; shown fact says the WCF Director General may grant an allowance, reply is it verbatim"
 ],
 "H11|3775f653": [
 "ok",
-""
+"asks the year the WCF amendment regulations were published; shown fact says 2021, GN 668, reply states it"
 ],
 "H11|37b11a19": [
 "ok",
-""
+"asks VAT on farm tractors; the only shown fact is about EFD depreciation, so the abstention is right"
 ],
 "H11|387a859c": [
 "ok",
@@ -2452,8 +2512,8 @@
 ""
 ],
 "H11|39b3c462": [
-"ok",
-""
+"fixed",
+"asks how a worker is treated after two years of treatment; old reply led with the two-year payment rule, now leads with the shown permanent-disability consequence"
 ],
 "H11|3a45820b": [
 "ok",
@@ -2461,7 +2521,7 @@
 ],
 "H11|3f3b5043": [
 "ok",
-""
+"asks if unfair-dismissal compensation is paid with final dues; shown fact says it is paid together with other entitlements, reply says Ndiyo"
 ],
 "H11|3fac5975": [
 "ok",
@@ -2473,7 +2533,7 @@
 ],
 "H11|40338487": [
 "ok",
-""
+"asks if an employer of one worker must register with WCF; shown fact says all employers from the first worker, reply says Ndiyo"
 ],
 "H11|418534ba": [
 "ok",
@@ -2509,7 +2569,7 @@
 ],
 "H11|4add35ed": [
 "ok",
-""
+"asks which Companies Act part governs foreign companies; shown fact says the part on companies registered outside Tanzania, reply is it verbatim"
 ],
 "H11|4b440aa8": [
 "ok",
@@ -2521,15 +2581,15 @@
 ],
 "H11|4d4bf4d4": [
 "ok",
-""
+"asks the weeks NSSF maternity pays; shown fact says 12 weeks, reply is it verbatim"
 ],
 "H11|4d81bd4f": [
 "ok",
-""
+"asks if a disabled persons' technical college has VAT; shown fact exempts approved technical colleges and institutions for the disabled, reply lists them"
 ],
 "H11|4f17468f": [
 "ok",
-""
+"asks which foreigner groups Class C covers; shown fact lists them, reply lists them"
 ],
 "H11|4f62cf3d": [
 "fixed",
@@ -2545,7 +2605,7 @@
 ],
 "H11|52487e29": [
 "ok",
-""
+"asks if a broken EFD can still be used; shown fact says stop using it and report within 24 hours, reply is it verbatim"
 ],
 "H11|53d4f8be": [
 "ok",
@@ -2553,7 +2613,7 @@
 ],
 "H11|560de98e": [
 "ok",
-""
+"asks if an agricultural co-operative pays income tax; shown fact exempts primary co-operatives with listed work under 100m, reply is it verbatim"
 ],
 "H11|566c9b94": [
 "fixed",
@@ -2573,7 +2633,7 @@
 ],
 "H11|5985442d": [
 "ok",
-""
+"asks the yearly VAT threshold; shown fact says 200m in 12 months, reply states it"
 ],
 "H11|5a9095c7": [
 "fixed",
@@ -2581,15 +2641,15 @@
 ],
 "H11|5b605dd9": [
 "ok",
-""
+"asks if a foreigner employed on the mainland is under NSSF; shown fact lists employed foreigners, reply says Ndiyo"
 ],
 "H11|5c1166a5": [
 "ok",
-""
+"asks the amount for parents of a worker killed at work; shown fact gives the pension up to 40% where there is no spouse or child, reply is it verbatim"
 ],
 "H11|5c438ab0": [
 "ok",
-""
+"asks if 28 days of leave are consecutive or splittable; shown fact says at least 28 consecutive days, reply states it"
 ],
 "H11|5c58995c": [
 "ok",
@@ -2617,7 +2677,7 @@
 ],
 "H11|63c6d550": [
 "ok",
-""
+"asks leave days when a parent dies; shown fact says 4 paid days, reply states it"
 ],
 "H11|65be5310": [
 "ok",
@@ -2629,7 +2689,7 @@
 ],
 "H11|6a45d61b": [
 "ok",
-""
+"asks the income-tax rate for a small miner; the only shown fact is about royalties, not miners, so the abstention is right"
 ],
 "H11|6c495bb5": [
 "fixed",
@@ -2649,7 +2709,7 @@
 ],
 "H11|70d71b6d": [
 "ok",
-""
+"asks how many years WCF pays for occupational-disease treatment; shown fact says up to two years, reply states it"
 ],
 "H11|713667a8": [
 "ok",
@@ -2665,7 +2725,7 @@
 ],
 "H11|7492f4f6": [
 "ok",
-""
+"asks the conditions for a capital-goods VAT deferment; shown fact lists the Commissioner General's conditions, reply is it verbatim"
 ],
 "H11|751e387b": [
 "ok",
@@ -2681,7 +2741,7 @@
 ],
 "H11|7965ecc6": [
 "ok",
-""
+"asks the cap on charity deductions at 50m income; shown fact says up to 2% of business income, reply states it"
 ],
 "H11|7af506a3": [
 "ok",
@@ -2689,7 +2749,7 @@
 ],
 "H11|7b72378d": [
 "ok",
-""
+"asks the income-tax rate for a cashew farmer; the only shown fact is about co-operatives, no rate for farmers, so the abstention is right"
 ],
 "H11|7d5dce94": [
 "ok",
@@ -2701,7 +2761,7 @@
 ],
 "H11|7f95a1e8": [
 "ok",
-""
+"asks who decides compensation for a broken fixed-term contract; shown fact says the arbitrator or Labour Court, reply is it verbatim"
 ],
 "H11|83061e62": [
 "dropped",
@@ -2709,7 +2769,7 @@
 ],
 "H11|838c6952": [
 "ok",
-""
+"asks if a licensed professional registers VAT despite small sales; shown fact says licensed professionals must regardless of turnover, reply states it"
 ],
 "H11|86111f63": [
 "ok",
@@ -2721,7 +2781,7 @@
 ],
 "H11|8784a4e9": [
 "ok",
-""
+"asks if the Commissioner General can extend the objection time; shown fact says yes for good reasons, reply states it"
 ],
 "H11|8a261091": [
 "dropped",
@@ -2729,7 +2789,7 @@
 ],
 "H11|8b498691": [
 "ok",
-""
+"asks if a non-company trader pays the service levy; shown fact says the law conflicts and to ask the council in writing, reply states that"
 ],
 "H11|8bd7751c": [
 "fixed",
@@ -2737,7 +2797,7 @@
 ],
 "H11|8d390ca9": [
 "ok",
-""
+"asks leave days for a grandparent's death; shown fact says 4 paid days in a 36-month cycle, reply states it"
 ],
 "H11|8dd838dc": [
 "ok",
@@ -2765,15 +2825,15 @@
 ],
 "H11|9486a630": [
 "ok",
-""
+"asks where to get funeral compensation for a worker killed at work; shown fact says WCF pays reasonable costs, reply is it verbatim"
 ],
 "H11|95972a6f": [
 "ok",
-""
+"asks if the remaining-term pay is the compensation; shown fact says so, reply is it verbatim"
 ],
 "H11|993ae63a": [
 "ok",
-""
+"asks if one third of the tax is paid before an objection; shown fact says the greater of undisputed tax or one third, reply states it"
 ],
 "H11|99a6c7aa": [
 "dropped",
@@ -2793,7 +2853,7 @@
 ],
 "H11|9c510754": [
 "ok",
-""
+"asks if a government body with economic activity must register VAT; shown fact lists such bodies, reply says Ndiyo"
 ],
 "H11|9c7d9618": [
 "fixed",
@@ -2801,11 +2861,11 @@
 ],
 "H11|9f92bc48": [
 "ok",
-""
+"asks the percent paid to an injured worker; shown fact says 70% of monthly wage, reply states it"
 ],
 "H11|a05f9062": [
 "ok",
-""
+"asks when NSSF is paid after month end; shown fact says within one month with a 5% late penalty, reply states it"
 ],
 "H11|a0bd5171": [
 "ok",
@@ -2813,7 +2873,7 @@
 ],
 "H11|a10464a5": [
 "ok",
-""
+"asks the annual-return fee for a small village company; shown fact says TZS 22,000 for companies, reply states it"
 ],
 "H11|a2d503f2": [
 "fixed",
@@ -2821,11 +2881,11 @@
 ],
 "H11|a3ef303b": [
 "ok",
-""
+"asks if unused annual leave is paid at exit; shown fact lists it among final payments, reply is it verbatim"
 ],
 "H11|a49af9d8": [
 "ok",
-""
+"asks if WCF contributions are 0.5%; shown fact says 0.5% of total wages, reply is it verbatim"
 ],
 "H11|a6822b8b": [
 "fixed",
@@ -2837,7 +2897,7 @@
 ],
 "H11|a86e1126": [
 "ok",
-""
+"asks who pays funeral costs for a worker killed at work; shown fact says WCF, reply is it verbatim"
 ],
 "H11|a93a83de": [
 "ok",
@@ -2849,11 +2909,11 @@
 ],
 "H11|ab4fca6a": [
 "ok",
-""
+"asks the minimum monthly contributions for a retirement pension; shown fact says at least 180, reply states it"
 ],
 "H11|ab94019a": [
 "ok",
-""
+"asks the longest unpaid leave; shown fact says up to 30 days, extendable by agreement, reply states it"
 ],
 "H11|abc8afd3": [
 "fixed",
@@ -2869,7 +2929,7 @@
 ],
 "H11|af3fc10e": [
 "ok",
-""
+"asks if a parent is paid when a worker dies leaving no spouse or child; shown fact gives the pension up to 40% for dependants, reply is it verbatim"
 ],
 "H11|afb1f8e0": [
 "ok",
@@ -2877,7 +2937,7 @@
 ],
 "H11|b0401cd5": [
 "ok",
-""
+"asks the sales level for presumptive tax; shown fact says up to 200m, reply states it"
 ],
 "H11|b0d8cd99": [
 "fixed",
@@ -2885,7 +2945,7 @@
 ],
 "H11|b0e6b0d5": [
 "ok",
-""
+"asks if an expense is deductible without an EFD receipt; shown fact says a fiscal receipt is required with two exceptions, reply is it verbatim"
 ],
 "H11|b182ae79": [
 "dropped",
@@ -2897,11 +2957,11 @@
 ],
 "H11|b3b2f540": [
 "ok",
-""
+"asks the form to start a work-death claim; shown fact says reporting is on Form WCN-1, reply states it"
 ],
 "H11|b69abcee": [
 "ok",
-""
+"asks how the initial NSSF lump sum is computed; shown fact gives the formula, reply is it verbatim"
 ],
 "H11|b7f5b6cb": [
 "ok",
@@ -2909,7 +2969,7 @@
 ],
 "H11|b944e2b3": [
 "ok",
-""
+"asks which BRELA services are paid through BOS; shown fact lists company, name, trademark and annual return, reply is it verbatim"
 ],
 "H11|b964d11a": [
 "fixed",
@@ -2925,7 +2985,7 @@
 ],
 "H11|bbc74890": [
 "ok",
-""
+"asks what BRELA does after a trademark application; shown fact lists preliminary exam, number, search, deep exam and decision, reply is it verbatim"
 ],
 "H11|bc6ae064": [
 "ok",
@@ -2961,7 +3021,7 @@
 ],
 "H11|c2891635": [
 "ok",
-""
+"asks the compensation when a one-year contract is cut at three months; shown fact says pay for the remaining term, reply is it verbatim"
 ],
 "H11|c3b12a3b": [
 "ok",
@@ -2997,7 +3057,7 @@
 ],
 "H11|cf0f429b": [
 "ok",
-""
+"asks the percent for children of a worker killed at work; shown fact says 20% of the 100% disability pension each, reply is it verbatim"
 ],
 "H11|cfd9e02a": [
 "fixed",
@@ -3021,7 +3081,7 @@
 ],
 "H11|da4011e4": [
 "ok",
-""
+"asks if a foreigner applies for a trademark directly; shown fact says not directly, only through an agent, reply is it verbatim"
 ],
 "H11|db47f463": [
 "ok",
@@ -3033,19 +3093,19 @@
 ],
 "H11|ddaa7c42": [
 "ok",
-""
+"asks if the certified charter of a foreign company is 2 million; shown fact says TZS 2,000,000, reply states it"
 ],
 "H11|df286e3a": [
 "ok",
-""
+"asks what CMA does about the session after receiving the referral; shown fact says it appoints a mediator and sets date, time and place, reply is it"
 ],
 "H11|df493a26": [
 "ok",
-""
+"asks if a company paying service levy also pays produce cess; shown fact says it does not, reply is it verbatim"
 ],
 "H11|df761164": [
 "ok",
-""
+"asks the income-tax rate on church business income; the only shown fact is about charity deductions, no rate, so the abstention is right"
 ],
 "H11|e0a036a2": [
 "dropped",
@@ -3061,7 +3121,7 @@
 ],
 "H11|e6384334": [
 "ok",
-""
+"asks if a company name change is 22k; shown fact says TZS 22,000, reply states it"
 ],
 "H11|e7d87369": [
 "ok",
@@ -3077,7 +3137,7 @@
 ],
 "H11|ecb22923": [
 "ok",
-""
+"asks the VAT percent to add on shop prices; shown fact says 18%, reply states it"
 ],
 "H11|ece900a2": [
 "fixed",
@@ -3088,8 +3148,8 @@
 "reply rewritten from the shown text (4 leg(s))"
 ],
 "H11|f281bd7d": [
-"ok",
-""
+"fixed",
+"asks who is consulted in a 12-person redundancy; old reply put the who last, now leads with the recognised union, registered union and non-members"
 ],
 "H11|f2b0d476": [
 "dropped",
@@ -3097,7 +3157,7 @@
 ],
 "H11|f4179047": [
 "ok",
-""
+"asks if a 2,000 sale needs an EFD receipt; shown fact says every transaction, no minimum, reply states it"
 ],
 "H11|f66c4f4b": [
 "fixed",
@@ -3117,7 +3177,7 @@
 ],
 "H11|f8fc565b": [
 "ok",
-""
+"asks if a customer must demand an EFD receipt; shown fact says yes with the penalty for failing, reply is it verbatim"
 ],
 "H11|f9fb3b43": [
 "ok",
@@ -3129,7 +3189,7 @@
 ],
 "H11|fc398e79": [
 "ok",
-""
+"asks what the legal tax-interest rate derives from; shown fact says the Bank of Tanzania discount rate, compounded, reply states it"
 ],
 "H11|fd0d6fb9": [
 "ok",
@@ -3137,7 +3197,7 @@
 ],
 "H11|fdfde901": [
 "ok",
-""
+"asks if a foreign international-organisation worker pays a different NSSF rate; the only shown fact is the employer share, nothing on foreigners, so the abstention is right"
 ],
 "H12|02ef8698": [
 "fixed",
