@@ -13,7 +13,7 @@ WHAT CHANGES FROM v19 (each is a substitution below; everything else is byte-ide
   * the unmodified worker (`scripts/qwen17/train_worker.py`, sha256 pinned, equal to the one embedded in the v19 notebook) hard-codes the v17 repo and v18/v19 write paths, so the cell applies `patch_worker` to a COPY at run time:
     three exact-match edits (the repo constant, the path guard, the info-label list). The repo file is not edited, so the v17-v19 notebooks and their byte-for-byte pin tests are untouched. The patched worker can write ONLY
     the v20 repo under checkpoints_v20/ and adapter_v20 (a test proves a v19 path and the v17 repo are refused).
-  * the start adapter is OPEN (the founder's): `START = None` makes the cell REFUSE before any download or GPU use. The two pinned candidates are listed in START_OPTIONS.
+  * the start adapter is `START = "v19"` (founder decision G, 2026-12-22), pinned by revision and weights sha256; any other value (including None) REFUSES before any download or GPU use.
   * the stop-rule value 0.0695 and the two id slices (121 CLEAN, 300 info) are carried unchanged: the v20 valid file is byte-identical to v19's, which the cell re-derives from the bundle.
 """
 import hashlib
@@ -36,7 +36,7 @@ DATASET_SHA256 = "461dd927f06c79efb0251ae279998d55acb63460aaf1a3cdf7f060cc59d41d
 TRAIN_SHA256 = "a75af8289e904cf958a3e1e261c23d4f760e5b161508848d2176512a7d8ec93f"
 VALID_SHA256 = "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf"            # byte for byte the v19 valid file
 V17_REPO = "prospAprospA007/africa-giants-adapter-v17"
-NEW_REPO = "prospAprospA007/africa-giants-adapter-v20"                                         # OPEN for the founder to confirm the name; never the v17 repo
+NEW_REPO = "prospAprospA007/africa-giants-adapter-v20"                                         # confirmed by the founder 2026-12-22 (decision G); never the v17, v18 or v19 repos
 GITHUB_URL = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
 
 
@@ -94,19 +94,19 @@ assert _rc == 0, "THE R50 TRAINING GATE DID NOT CLEAR for datasets/qwen17_v20 (e
 print("R50 TRAINING GATE CLEARED for datasets/qwen17_v20, sha256", V20_DATASET_SHA256[:12], "| clone files match the approved bytes")
 '''
 
-START_BLOCK = '''# THE START ADAPTER IS THE FOUNDER'S DECISION (OPEN: the round plan names no start point). START = None REFUSES the run before any download or GPU use. Set it to "v19" or "v18" and nothing else.
+START_BLOCK = '''# THE START ADAPTER (founder decision G, 2026-12-22): "v19". Anything not in START_OPTIONS (including None) REFUSES the run before any download or GPU use.
 # Both options are READ from the v17 repo at a pinned 40-hex revision and byte-checked by sha256 after the download; nothing is ever written to the v17 repo.
-START = None
+START = "v19"
 START_OPTIONS = {
-    "v19": {"subdir": "adapter_v19", "revision": "404c012c5683e1a18e210a7a606663472d5138a6", "sha256": "d2f04b5708a0a3dcd8495914223d4e7c7ea35a7381a5f3c665fd26fd565b0149"},     # docs/decisions/2026-12-18_v19_topup_candidate.json (stage 2 on it: NO-GO)
+    "v19": {"subdir": "adapter_v19", "revision": "404c012c5683e1a18e210a7a606663472d5138a6", "sha256": "d2f04b5708a0a3dcd8495914223d4e7c7ea35a7381a5f3c665fd26fd565b0149"},     # docs/decisions/2026-12-18_v19_topup_candidate.json (the founder's chosen start; stage 2 on it was NO-GO)
     "v18": {"subdir": "adapter_v18", "revision": "53a13b42458f7a7b4ecdca7faef0d64d1831a237", "sha256": "5d7b5206db0dc5cae0c3eaaf7997ca8cf11e9244e970ff3bf0e628568d866927"},     # the v19 top-up's own start (docs/decisions/2026-12-14_v18_candidate.json)
 }
-assert START in START_OPTIONS, "OPEN (founder): the v20 start adapter is not chosen. Set START to one of %s in this cell, then run again. Refused before any download or GPU use." % sorted(START_OPTIONS)
+assert START in START_OPTIONS, "the v20 start adapter is not one of %s (founder decision G: v19). Refused before any download or GPU use." % sorted(START_OPTIONS)
 INIT_SUBDIR, INIT_REVISION, INIT_SAFETENSORS_SHA256 = (START_OPTIONS[START][k] for k in ("subdir", "revision", "sha256"))'''
 
 WORKER_BLOCK = '''# THE WORKER IS READ FROM THE CLONE, byte-checked against the sha256 the v19 notebook embedded (so it is the worker that ran v19), then PATCHED IN MEMORY (three exact-match edits, see patch_worker) so that its upload
 # guard accepts only the NEW v20 repo and v20 paths. The repo file is not edited.
-NEW_REPO = "%(new)s"      # OPEN (founder): confirm the repo name; it is created PRIVATE by the worker if absent (the token needs the create permission)
+NEW_REPO = "%(new)s"      # confirmed by the founder 2026-12-22; it is created PRIVATE by the worker if absent (the token needs the create permission)
 
 
 %(patch_src)s
@@ -159,7 +159,9 @@ def derive():
     c1 = _line(c1, "INIT_REVISION = ", "# (INIT_REVISION and INIT_SAFETENSORS_SHA256 are set by the START block above)")
     c1 = _line(c1, "INIT_SAFETENSORS_SHA256 = ", "# (the start adapter's weights are byte-checked against the sha256 in START_OPTIONS after the download)")
     c1 = _line(c1, "PUSH_SUBDIR, FINAL_SUBDIR = ", 'PUSH_SUBDIR, FINAL_SUBDIR = "checkpoints_v20/latest", "adapter_v20"      # the ONLY paths this run writes, in the NEW v20 repo (the patched worker refuses any other)')
-    c1 = _line(c1, "# THE v19 TOP-UP (pre-registration", "# THE v20 TOP-UP (round v20 plan; recipe of the v19 top-up unchanged): LR 5e-5, 1 epoch, FRESH optimizer, LoRA r 32 / alpha 64; the CLEAN-slice guard (121 rows) at every EVAL_EVERY = 200 steps and at the end: STOP if eval_loss > 0.0695.")
+    c1 = _line(c1, "# THE v19 TOP-UP (pre-registration", "# THE v20 TOP-UP (round v20 plan; recipe of the v19 top-up unchanged): LR 5e-5, 1 epoch, FRESH optimizer, LoRA r 32 / alpha 64; the CLEAN-slice guard (121 rows) at every EVAL_EVERY = 100 steps and at the end (311): STOP if eval_loss > 0.0695.")
+    c1 = _sub(c1, "(evaluated every EVAL_EVERY = 200 steps and at the end)", "(evaluated every EVAL_EVERY = 100 steps and at the end)")
+    c1 = _line(c1, "EVAL_EVERY = ", "EVAL_EVERY = 100                     # founder decision H (2026-12-22): the CLEAN-slice guard is evaluated at steps 100, 200, 300 and the end (311); the threshold 0.0695 is unchanged")
     c1 = _line(c1, "MARKER_PATH = ", 'MARKER_PATH = "checkpoints_v20/stop_rule.json"      # where a stop rule of THIS run leaves its marker; a later run of this cell refuses while it is there')
     c1 = _line(c1, '    assert (PUSH_SUBDIR, FINAL_SUBDIR, MARKER_PATH) == ("checkpoints_v19/latest"',
                '    assert (PUSH_SUBDIR, FINAL_SUBDIR, MARKER_PATH) == ("checkpoints_v20/latest", "adapter_v20", "checkpoints_v20/stop_rule.json"), "the v20 top-up may write ONLY under checkpoints_v20/ + adapter_v20 of the NEW v20 repo"')
@@ -207,8 +209,8 @@ MD_HEAD = """# v20 TRAINING CELL (Kaggle GPU): DRAFT 2026-12-22, NOT RUN. Nothin
 (sha256 `e10d14a62a8e...`, the notebook that ran v19: `docs/kaggle_topup_v19_steps_2026_12_17.md`). Every v19-specific line is an exact-match substitution; the rest of the notebook's cells 1-5 is byte-identical.
 
 ## BEFORE YOU RUN IT (founder), in order
-1. **Decide the start adapter (OPEN).** The cell has `START = None` and REFUSES before any download or GPU use until you set it to `"v19"` or `"v18"` in the cell. The round plan names no start point; both candidates are pinned (revision + weights sha256) in `START_OPTIONS`.
-2. **Confirm the new repo name** `prospAprospA007/africa-giants-adapter-v20` (created PRIVATE by the worker if absent: the token needs the create permission; the v17 repo is only READ).
+1. **Start adapter: DECIDED (founder, 2026-12-22): `START = "v19"`**, pinned by revision `404c012c...` and weights sha256 `d2f04b57...`. Any other value refuses before any download or GPU use. Nothing is ever written to the v17, v18 or v19 locations.
+2. **New repo name: CONFIRMED (founder, 2026-12-22)** `prospAprospA007/africa-giants-adapter-v20` (created PRIVATE by the worker if absent: the token needs the create permission; the v17 repo is only READ).
 3. **Run the founder's sealed-overlap command** (`docs/sealed_v20_overlap_command_2026_12_22.md`) against this exact build once, and record the result. A flagged row means a rebuild and a new R50 sample; this cell then refuses (the gate is pinned to the sha).
 4. Build the bundle on the PC and upload it: `python scripts/qwen17/make_kaggle_bundle.py --v20` writes `scratch/kaggle_bundle_v20/` (`train.jsonl`, `valid.jsonl`, `training_receipt.json`; it REFUSES unless the gate clears and the FUTA deletion check passes). Kaggle > Datasets > New > those three files > **Private** > name it exactly `qwen17-v20-full`; attach ONLY it.
 5. Push first: the cell clones `main` from GitHub, so the commit that holds `datasets/qwen17_v20` and the gate change must be on origin. The cell prints the clone's HEAD.
@@ -223,17 +225,17 @@ MD_HEAD = """# v20 TRAINING CELL (Kaggle GPU): DRAFT 2026-12-22, NOT RUN. Nothin
 | | v19 (ran) | v20 (this cell) |
 |---|---|---|
 | recipe | LR 5e-5, 1 epoch, fresh optimizer, r 32 / alpha 64, 16 rows/step, seed 17, MAX_SEQ 2560 | **same** |
-| stop rule | CLEAN-slice (121 rows) eval_loss > **0.0695**, checked at steps 200, 400 and the end | **same threshold, same 121 rows.** The schedule moves with the data: checked at step **200 and the end (311)**; there is no step 400 |
+| stop rule | CLEAN-slice (121 rows) eval_loss > **0.0695**, checked at steps 200, 400 and the end | **same threshold, same 121 rows.** `EVAL_EVERY = 100` (founder decision H): checked at steps **100, 200, 300 and the end (311)** |
 | information only | loss on 300 `q19_*` valid rows | same ids (the valid file is byte-identical) |
 | train rows / steps | 6,413 / 401 | **4,965 / 311** (measured with the cached Qwen3 tokenizer: 0 rows over 2,560 tokens) |
 | tokens per epoch | 3,292,641 (avg 513.4) | **2,476,323 (avg 498.8, max 1,059)** |
 
 ## Estimate (R46). Kaggle GPU is free quota, not Modal: no Modal GPU is used
-Token counts above are MEASURED (the same function reproduced v19's published 3,292,641 tokens and 401 steps). Time is an ESTIMATE from the v17/v19 throughput of 184-210 tokens/s on two T4s: 2,476,323 / 184-210 = **3.3-3.7 h of training**, plus about 0.5 h to load and mirror, plus two small evals: **about 3.8-4.3 h**, one session, about 4 of the ~30 weekly GPU hours. The cell prints its own tokens/s in the first minutes; if it differs materially, stop and tell me.
+Token counts above are MEASURED (the same function reproduced v19's published 3,292,641 tokens and 401 steps). Time is an ESTIMATE from the v17/v19 throughput of 184-210 tokens/s on two T4s: 2,476,323 / 184-210 = **3.3-3.7 h of training**, plus about 0.5 h to load and mirror, plus four small evals: **about 3.8-4.3 h**, one session, about 4 of the ~30 weekly GPU hours. The cell prints its own tokens/s in the first minutes; if it differs materially, stop and tell me.
 
 ## What the log must show
 `R50 TRAINING GATE CLEARED for datasets/qwen17_v20` first; `v20 TOP-UP bundle OK`; `worker: base sha256 5298a3796d5e -> patched for v20`; `v20 TOP-UP starts from adapter_v1x @ <rev>`; a line every 5 steps; `mirrored checkpoint-N to prospAprospA007/africa-giants-adapter-v20`;
-an `eval_loss` on the 121 CLEAN rows at step 200 and at 311; `UPLOADED the final adapter to prospAprospA007/africa-giants-adapter-v20 path adapter_v20 (private)`. If an eval_loss is above 0.0695 the worker prints `STOP RULE: ...`, uploads the marker and publishes nothing as final: send me the line, do not rerun.
+an `eval_loss` on the 121 CLEAN rows at steps 100, 200, 300 and 311; `UPLOADED the final adapter to prospAprospA007/africa-giants-adapter-v20 path adapter_v20 (private)`. If an eval_loss is above 0.0695 the worker prints `STOP RULE: ...`, uploads the marker and publishes nothing as final: send me the line, do not rerun.
 
 ## The cell
 """

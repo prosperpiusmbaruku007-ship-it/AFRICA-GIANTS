@@ -76,7 +76,8 @@ def test_the_carried_guard_slices_are_in_the_v20_valid_file_and_the_threshold_is
     assert len(ns["EVAL_IDS"]) == 121 and set(ns["EVAL_IDS"]) <= ids
     assert len(ns["INFO_EVAL_IDS"]) == 300 and set(ns["INFO_EVAL_IDS"]) <= ids
     assert "CLEAN_STOP_VALUE = 0.0695" in code and "STOP_EVAL_LOSS = CLEAN_STOP_VALUE" in code                       # not loosened
-    for line in ("LEARNING_RATE = 5e-5", "EPOCHS = 1", "LORA_R, LORA_ALPHA, LORA_DROPOUT = 32, 64, 0.05", "GLOBAL_BATCH_ROWS = 16", "MAX_SEQ = 2560", "EVAL_EVERY = 200", "SEED = 17", "RESUME_OPTIMIZER = True"):
+    assert "EVAL_EVERY = 200" not in code
+    for line in ("LEARNING_RATE = 5e-5", "EPOCHS = 1", "LORA_R, LORA_ALPHA, LORA_DROPOUT = 32, 64, 0.05", "GLOBAL_BATCH_ROWS = 16", "MAX_SEQ = 2560", "EVAL_EVERY = 100", "SEED = 17", "RESUME_OPTIMIZER = True"):
         assert line in code, line
 
 
@@ -89,18 +90,19 @@ def test_no_write_path_or_repo_of_v17_through_v19_survives_in_the_run_configurat
     assert '"info_label": "v20"' in code and '"info_label": "v19"' not in code
 
 
-def test_the_start_adapter_is_open_and_refuses_until_chosen_then_resolves_to_a_pinned_revision():
+def test_the_start_adapter_is_v19_pinned_and_anything_else_refuses():
     code = _code()
-    m = re.search(r"^# THE START ADAPTER IS THE FOUNDER'S DECISION.*?^INIT_SUBDIR, INIT_REVISION, INIT_SAFETENSORS_SHA256 = [^\n]*", code, re.S | re.M)
+    m = re.search(r"^# THE START ADAPTER.*?^INIT_SUBDIR, INIT_REVISION, INIT_SAFETENSORS_SHA256 = [^\n]*", code, re.S | re.M)
     block = m.group(0)
-    with pytest.raises(AssertionError, match="OPEN \\(founder\\)"):
-        exec(block, {})                                                                     # START = None as committed: REFUSES
+    assert 'START = "v19"' in block and "START = None" not in block      # founder decision G
+    with pytest.raises(AssertionError, match="start adapter is not one of"):
+        exec(block.replace('START = "v19"', "START = None"), {})      # None REFUSES
     for choice, rev in (("v19", "404c012c5683e1a18e210a7a606663472d5138a6"), ("v18", "53a13b42458f7a7b4ecdca7faef0d64d1831a237")):
         g = {}
-        exec(block.replace("START = None", 'START = "%s"' % choice), g)
+        exec(block.replace('START = "v19"', 'START = "%s"' % choice), g)
         assert g["INIT_REVISION"] == rev and re.fullmatch(r"[0-9a-f]{64}", g["INIT_SAFETENSORS_SHA256"])
     with pytest.raises(AssertionError):
-        exec(block.replace("START = None", 'START = "v17"'), {})                             # anything else is refused
+        exec(block.replace('START = "v19"', 'START = "v17"'), {})                             # anything else is refused
     cand = json.load(open(os.path.join(REPO, "docs", "decisions", "2026-12-18_v19_topup_candidate.json"), encoding="utf-8"))          # the v19 option is the recorded candidate, not a retyped value
     assert cand["adapter_revision"] == "404c012c5683e1a18e210a7a606663472d5138a6" and cand["files_at_revision"]["adapter_model.safetensors"]["sha256_hf_lfs_oid"] == "d2f04b5708a0a3dcd8495914223d4e7c7ea35a7381a5f3c665fd26fd565b0149"
 
