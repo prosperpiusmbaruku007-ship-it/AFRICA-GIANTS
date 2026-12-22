@@ -17,6 +17,21 @@
 "h12:vat:84": "asks the threshold BEFORE it was raised; the declared fact states only the current threshold (since 1 July 2023), so the asked past value is not in the shown text"
 },
 "fixed_answers": {
+"02ef8698|a38ec05073|1": {
+"answer": "Ndiyo: ritani za SDL, PAYE na kodi ya zuio zinawasilishwa ifikapo tarehe 7 ya mwezi unaofuata, na ritani ya VAT ifikapo tarehe 20 ya mwezi unaofuata.",
+"old": "Ritani za SDL, PAYE na kodi ya zuio zinawasilishwa ifikapo tarehe 7 ya mwezi una",
+"rule": "H12"
+},
+"0f2b72fd|9ba76f8169|1": {
+"answer": "Siku 7 zinahesabiwa tangu mwajiri apokee taarifa au ajue ajali, si tangu tarehe ya ajali: mwajiri aijulishe WCF ndani ya siku 7 (Kanuni: siku 7 za kazi) tangu apokee taarifa au ajue ajali; mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi. Sheria inasema 'siku 7' tu: ripoti mapema.",
+"old": "Mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndan",
+"rule": "H12"
+},
+"1097fde3|b4f3a68863|1": {
+"answer": "Kwa kodi ya mapato, rekodi zihifadhiwe miaka 5 tangu mwisho wa mwaka wa mapato (kwa VAT: tangu mwisho wa kipindi cha kodi), ndani ya Tanzania.",
+"old": "Rekodi za biashara zihifadhiwe kwa miaka 5 tangu tarehe husika, ndani ya Tanzani",
+"rule": "H12"
+},
 "15a29235|19cca7c2d3|1": {
 "answer": "Hapana: upangishaji wa nyumba ya kuishi umesamehewa VAT; vilevile uuzaji wa ardhi wazi, uuzaji wa nyumba ya kuishi isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili, na nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali.",
 "old": "Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesameh",
@@ -97,6 +112,11 @@
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
 "rule": "H10"
 },
+"38a49572|8a8179de79|1": {
+"answer": "Ndiyo: mwaka wa mapato ni mwaka wa kalenda, hivyo mtu binafsi awasilishe ritani ya kodi ya mapato ndani ya miezi 6 baada ya mwisho wa mwaka wa mapato, yaani 30 Juni ya mwaka unaofuata. Mkazi asiye na kodi ya kulipa, au mwenye mapato ya ajira tu ambayo PAYE inakatwa, hahitajiki isipokuwa TRA ikiomba.",
+"old": "Mtu binafsi awasilishe ritani ya kodi ya mapato ndani ya miezi 6 baada ya mwisho",
+"rule": "H12"
+},
 "4016b0bd|1bff6db4ea|1": {
 "answer": "Hapana: mboga zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
@@ -117,6 +137,11 @@
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
 },
+"43a47124|573460b21e|1": {
+"answer": "Hapana: anayeuza bidhaa zilizosamehewa (exempt) hawezi kudai VAT ya manunuzi (input VAT); anayeuza bidhaa za zero-rated (kiwango 0%) anaweza.",
+"old": "Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai VAT ya manunuzi (input ",
+"rule": "H12"
+},
 "464e4107|067eaa6933|1": {
 "answer": "Ndiyo, NSSF hulipa fao la afya. Mafao yake ni: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya warithi, msaada wa mazishi, fao la uzazi, fao la kukosa ajira na fao la afya.",
 "old": "NSSF hulipa mafao haya: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya war",
@@ -136,6 +161,11 @@
 "answer": "Ndiyo, NSSF hulipa fao la afya. Mafao yake ni: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya warithi, msaada wa mazishi, fao la uzazi, fao la kukosa ajira na fao la afya.",
 "old": "NSSF hulipa mafao haya: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya war",
 "rule": "H11"
+},
+"48aa5f12|1d52424bd3|1": {
+"answer": "Mshahara wa TZS 750,000 uko kwenye ngazi ya TZS 520,001 hadi 760,000: TZS 20,000 na asilimia 20 ya kiasi kinachozidi TZS 520,000. Ngazi zingine kwa mkazi (tangu 1 Julai 2021): hadi TZS 270,000 sifuri; TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000; TZS 760,001 hadi 1,000,000: TZS 68,000 na asilimia 25 ya kiasi kinachozidi TZS 760,000; zaidi ya TZS 1,000,000: TZS 128,000 na asilimia 30 ya kiasi kinachozidi TZS 1,000,000.",
+"old": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): ",
+"rule": "H12"
 },
 "4f62cf3d|2552df3b71|1": {
 "answer": "Gharama ya kuanzia ya kusajili kampuni ni TZS 95,000 (mtaji wa hisa hadi TZS 1,000,000). Kwa mtaji wa hisa: hadi TZS 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000; bila mtaji wa hisa: 500,000.",
@@ -276,6 +306,11 @@
 "answer": "Hapana: mahali pa kazi pasajiliwe OSHA kabla ya kuanza shughuli.",
 "old": "Sajili mahali pako pa kazi OSHA kabla ya kuanza shughuli.",
 "rule": "H11"
+},
+"7563c31e|3236a14e31|1": {
+"answer": "Hapana: upangishaji wa nyumba ya kuishi umesamehewa VAT; vilevile uuzaji wa ardhi wazi, na nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali; uuzaji wa nyumba ya kuishi umesamehewa isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili.",
+"old": "Nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali imesameh",
+"rule": "H12"
 },
 "75c3f71d|b149850f16|1": {
 "answer": "Hapana: alizeti na mbegu za mafuta zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya na karanga.",
@@ -767,6 +802,16 @@
 "old": "Kwa kila mfanyakazi, NSSF ni asilimia 20 ya mshahara wake = TZS 120,000, yaani a",
 "rule": "H12"
 },
+"db5b3534|1d52424bd3|1": {
+"answer": "Mshahara wa TZS 520,000 uko kwenye ngazi ya TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000. Ngazi zote kwa mkazi (tangu 1 Julai 2021): hadi TZS 270,000 sifuri; TZS 520,001 hadi 760,000: TZS 20,000 na asilimia 20 ya kiasi kinachozidi TZS 520,000; TZS 760,001 hadi 1,000,000: TZS 68,000 na asilimia 25 ya kiasi kinachozidi TZS 760,000; zaidi ya TZS 1,000,000: TZS 128,000 na asilimia 30 ya kiasi kinachozidi TZS 1,000,000.",
+"old": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): ",
+"rule": "H12"
+},
+"dbc0e11a|6dc3d2ab53|1": {
+"answer": "Ukinyimwa risiti, toa taarifa haraka kwa Kamishna Mkuu kwa njia ya haraka zaidi. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka. Anayeshindwa kudai au kutoa taarifa ya kunyimwa risiti anakosa: faini ya asilimia 20 ya kodi iliyokwepwa au alama 2 (TZS 40,000, kwa kuwa kila alama ni TZS 20,000), kiasi kikubwa zaidi kati ya hivyo viwili (Sheria ya Usimamizi wa Kodi; Sheria ya Fedha 2024 kwa thamani ya alama).",
+"old": "Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha ",
+"rule": "H12"
+},
 "e145faaf|5d6125ce59|1": {
 "answer": "PAYE inakatwa kwenye mapato yote ya ajira, ikiwemo posho, si mshahara wa msingi pekee; posho inayorudisha gharama tu haihesabiwi.",
 "old": "PAYE inakatwa kwenye mapato yote ya ajira: mshahara, bonasi, kamisheni, posho za",
@@ -851,6 +896,11 @@
 "answer": "Ndiyo: kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pensheni (miaka 60) na aliyelipa angalau michango 180 ya kila mwezi.",
 "old": "Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka",
 "rule": "H11"
+},
+"ed155707|b149850f16|1": {
+"answer": "Hapana: samaki na mboga zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H12"
 },
 "f187258a|5928c7bb4c|1": {
 "answer": "Kwa kuachishwa kazi isivyo halali kwa sababu na utaratibu wote, fidia ni mshahara wa miezi 12 hadi 20. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio wa haki; 12 hadi 18 kwa sababu isiyo ya haki; 12 hadi 24 kwa ubaguzi au unyanyasaji.",
@@ -2431,7 +2481,15 @@
 "ok",
 ""
 ],
+"H12|02ef8698": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "H12|02f1a919": [
+"ok",
+""
+],
+"H12|05b8390d": [
 "ok",
 ""
 ],
@@ -2440,6 +2498,10 @@
 ""
 ],
 "H12|07851ff4": [
+"ok",
+""
+],
+"H12|0a24032b": [
 "ok",
 ""
 ],
@@ -2452,6 +2514,26 @@
 ""
 ],
 "H12|0ba3acb4": [
+"ok",
+""
+],
+"H12|0c71b36a": [
+"ok",
+""
+],
+"H12|0f1b3320": [
+"ok",
+""
+],
+"H12|0f2b72fd": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|1097fde3": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|141e413e": [
 "ok",
 ""
 ],
@@ -2479,6 +2561,14 @@
 "ok",
 ""
 ],
+"H12|38a49572": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|39442a2d": [
+"ok",
+""
+],
 "H12|3a197159": [
 "ok",
 ""
@@ -2487,7 +2577,23 @@
 "ok",
 ""
 ],
+"H12|41d27ea1": [
+"ok",
+""
+],
 "H12|41f01433": [
+"ok",
+""
+],
+"H12|43a47124": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|48aa5f12": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|4917960c": [
 "ok",
 ""
 ],
@@ -2496,6 +2602,10 @@
 ""
 ],
 "H12|4c9df44d": [
+"ok",
+""
+],
+"H12|4f85e2b4": [
 "ok",
 ""
 ],
@@ -2511,11 +2621,27 @@
 "ok",
 ""
 ],
+"H12|5921ae24": [
+"ok",
+""
+],
 "H12|5a169d8a": [
 "ok",
 ""
 ],
 "H12|5d039e0f": [
+"ok",
+""
+],
+"H12|5d4dbd7a": [
+"ok",
+""
+],
+"H12|5d6a481e": [
+"ok",
+""
+],
+"H12|5fe4e3fd": [
 "ok",
 ""
 ],
@@ -2531,9 +2657,17 @@
 "ok",
 ""
 ],
+"H12|70007e4d": [
+"ok",
+""
+],
 "H12|7523cba7": [
 "ok",
 ""
+],
+"H12|7563c31e": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "H12|75f7e873": [
 "ok",
@@ -2551,7 +2685,19 @@
 "ok",
 ""
 ],
+"H12|867ff85f": [
+"ok",
+""
+],
 "H12|874df7ba": [
+"ok",
+""
+],
+"H12|89bc97d9": [
+"ok",
+""
+],
+"H12|8cf832ef": [
 "ok",
 ""
 ],
@@ -2568,6 +2714,10 @@
 ""
 ],
 "H12|99a3c985": [
+"ok",
+""
+],
+"H12|9ae60250": [
 "ok",
 ""
 ],
@@ -2619,6 +2769,10 @@
 "ok",
 ""
 ],
+"H12|bb45c209": [
+"ok",
+""
+],
 "H12|c2d5690a": [
 "ok",
 ""
@@ -2628,6 +2782,10 @@
 "reply rewritten from the shown text (1 leg(s))"
 ],
 "H12|c3a9dad1": [
+"ok",
+""
+],
+"H12|c4930e20": [
 "ok",
 ""
 ],
@@ -2647,11 +2805,27 @@
 "ok",
 ""
 ],
+"H12|cbc5c302": [
+"ok",
+""
+],
+"H12|d706e314": [
+"ok",
+""
+],
 "H12|d93c7df8": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
 "H12|db05acee": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|db5b3534": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|dbc0e11a": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
@@ -2679,7 +2853,23 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"H12|eb7b1a7d": [
+"ok",
+""
+],
+"H12|ec1951d6": [
+"ok",
+""
+],
 "H12|ec998a5a": [
+"ok",
+""
+],
+"H12|ed155707": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|eddadb47": [
 "ok",
 ""
 ],
@@ -2692,6 +2882,10 @@
 ""
 ],
 "H12|f2cc1b16": [
+"ok",
+""
+],
+"H12|f43d7d19": [
 "ok",
 ""
 ],
