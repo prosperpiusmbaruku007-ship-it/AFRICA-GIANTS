@@ -172,6 +172,11 @@
 "old": "Mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndan",
 "rule": "RSET"
 },
+"2edc56a0|a711634820|1": {
+"answer": "TZS 80,000 kwa mwezi ni kima cha chini kabisa chini ya GN 605A kwa wafanyakazi wengine wa nyumbani; cha juu ni TZS 765,900 (sekta ya nishati, kampuni za kimataifa). TZS 175,000 ni kiwango cha kilimo na cha sekta yoyote isiyotajwa kwenye Agizo, si cha chini kabisa.",
+"old": "Viwango vya kima cha chini chini ya GN 605A ni kati ya TZS 80,000 (wafanyakazi w",
+"rule": "RSET"
+},
 "2f973949|35068610fb|1": {
 "answer": "Kusajili alama moja ya biashara ni TZS 60,000; mfululizo wa alama: ya kwanza TZS 60,000, zinazofuata TZS 30,000.",
 "old": "Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhu",
@@ -522,6 +527,21 @@
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
 },
+"7a6452ce|8a8179de79|1": {
+"answer": "Mtu binafsi awasilishe ritani ya kodi ya mapato ndani ya miezi 6 baada ya mwisho wa mwaka wa mapato (30 Juni ya mwaka unaofuata, mwaka wa mapato ukiwa mwaka wa kalenda). Mkazi asiye na kodi ya kulipa, au mwenye mapato ya ajira tu ambayo PAYE inakatwa, hahitajiki isipokuwa TRA ikiomba.",
+"old": "Mtu binafsi awasilishe ritani ya kodi ya mapato ndani ya miezi 6 baada ya mwisho",
+"rule": "RSET"
+},
+"7b3dd18f|1d52424bd3|1": {
+"answer": "Mshahara wa TZS 300,000 uko kwenye ngazi ya TZS 270,001 hadi 520,000: asilimia 8 ya kiasi kinachozidi TZS 270,000. Ngazi zote kwa mkazi (tangu 1 Julai 2021): mapato hadi TZS 270,000 ni sifuri; TZS 520,001 hadi 760,000: TZS 20,000 na asilimia 20 ya kiasi kinachozidi TZS 520,000; TZS 760,001 hadi 1,000,000: TZS 68,000 na asilimia 25 ya kiasi kinachozidi TZS 760,000; zaidi ya TZS 1,000,000: TZS 128,000 na asilimia 30 ya kiasi kinachozidi TZS 1,000,000.",
+"old": "Viwango vya PAYE kwa mwezi kwa mkazi (vinavyotumika tangu tarehe 1 Julai 2021): ",
+"rule": "RSET"
+},
+"7da6b4ca|6bc173a04a|1": {
+"answer": "Mjane au mgane wa chini ya miaka 45 asiye na watoto chini ya miaka 15 hulipwa pensheni kwa miaka miwili tangu kifo. Mwenye miaka 45 au zaidi, au chini ya 45 akiwa na watoto chini ya miaka 15, hulipwa maisha yote au hadi aolewe au aoe tena.",
+"old": "Pensheni ya mjane au mgane hulipwa maisha yote au hadi aolewe au aoe tena ikiwa ",
+"rule": "RSET"
+},
 "7ff634b4|e968f8fa39|1": {
 "answer": "Kwa sababu isiyo halali, fidia ya kuachishwa kazi isivyo haki ni mshahara wa miezi 12 hadi 18. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 20 kwa zote mbili, na miezi 12 hadi 24 kwa ubaguzi au unyanyasaji.",
 "old": "Kuachishwa kazi isivyo haki: fidia ni miezi 6 hadi 12 kwa utaratibu usio sahihi,",
@@ -842,6 +862,11 @@
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
 },
+"ad6b81e4|4957792409|1": {
+"answer": "Kwa mgogoro wa maslahi, msuluhishi akishindwa kusuluhisha ndani ya muda, anaweza kutoa taarifa ya nia ya kugoma au kufunga kiwanda (lockout) kwa utaratibu wa Sheria.",
+"old": "Msuluhishi akishindwa kusuluhisha ndani ya muda, kwa malalamiko (kama kufukuzwa ",
+"rule": "RSET"
+},
 "ae487fd2|c63a480ce5|1": {
 "answer": "Ndiyo, uamuzi wa kutosamehe riba au adhabu yote au sehemu yake ni \"uamuzi wa kodi\" (tax decision) chini ya Sheria ya VAT, pamoja na: kutolipa marejesho, kutoza adhabu na kiasi chake, jibu la ombi la kuwasilisha ritani ya VAT kwa kuchelewa, na jibu la ombi la kuongezewa muda wa kulipa. Sina taarifa kwenye ukweli huu kuhusu jinsi ya kuupinga.",
 "old": "Ndiyo. Chini ya Sheria ya VAT, maamuzi haya ni \"maamuzi ya kodi\" (tax decisions)",
@@ -1141,6 +1166,11 @@
 "answer": "Mtoto akifa ndani ya mwaka, unaongezewa siku 84 za ziada za likizo ya uzazi. Likizo ya uzazi ni siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja.",
 "old": "Likizo ya uzazi ni siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja k",
 "rule": "H11"
+},
+"e305e186|9219c9eba1|1": {
+"answer": "Kima cha chini kabisa cha mshahara kwa mwezi chini ya GN 605A ni TZS 80,000 (wafanyakazi wengine wa nyumbani); cha juu kabisa ni TZS 765,900 (sekta ya nishati, kampuni za kimataifa). TZS 175,000 ni kiwango cha kilimo na cha sekta yoyote isiyotajwa kwenye Agizo, si cha chini kabisa.",
+"old": "Viwango vya kima cha chini chini ya GN 605A ni kati ya TZS 80,000 (wafanyakazi w",
+"rule": "RSET"
 },
 "e55bf3d9|d23ef0579d|1": {
 "answer": "Kwa ubaguzi au unyanyasaji, fidia ya kuachishwa kazi isivyo haki ni mshahara wa miezi 12 hadi 24. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio sahihi, miezi 12 hadi 18 kwa sababu isiyo halali, miezi 12 hadi 20 kwa zote mbili.",
@@ -3382,6 +3412,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|102b907e": [
+"ok",
+""
+],
 "RSET|109db3b9": [
 "ok",
 ""
@@ -3438,11 +3472,19 @@
 "ok",
 ""
 ],
+"RSET|17bee1b8": [
+"ok",
+""
+],
 "RSET|180d06ba": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|18a7282a": [
+"ok",
+""
+],
+"RSET|18f74fd2": [
 "ok",
 ""
 ],
@@ -3459,6 +3501,10 @@
 ""
 ],
 "RSET|1aebe067": [
+"ok",
+""
+],
+"RSET|1b5a9a45": [
 "ok",
 ""
 ],
@@ -3526,6 +3572,10 @@
 "ok",
 ""
 ],
+"RSET|25acbdb1": [
+"ok",
+""
+],
 "RSET|26530dbf": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3542,6 +3592,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|2be127e4": [
+"ok",
+""
+],
 "RSET|2de48f7f": [
 "ok",
 ""
@@ -3549,6 +3603,10 @@
 "RSET|2e451f9e": [
 "ok",
 ""
+],
+"RSET|2edc56a0": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|2f973949": [
 "fixed",
@@ -3630,7 +3688,15 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|46553c40": [
+"ok",
+""
+],
 "RSET|47473fad": [
+"ok",
+""
+],
+"RSET|48eecc43": [
 "ok",
 ""
 ],
@@ -3658,6 +3724,10 @@
 "ok",
 ""
 ],
+"RSET|528eaa75": [
+"ok",
+""
+],
 "RSET|533df275": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3667,6 +3737,10 @@
 ""
 ],
 "RSET|5756c38f": [
+"ok",
+""
+],
+"RSET|5806d522": [
 "ok",
 ""
 ],
@@ -3762,6 +3836,10 @@
 "ok",
 ""
 ],
+"RSET|68b1896a": [
+"ok",
+""
+],
 "RSET|68e1e244": [
 "ok",
 ""
@@ -3794,6 +3872,10 @@
 "ok",
 ""
 ],
+"RSET|6c91776e": [
+"ok",
+""
+],
 "RSET|6cb2c9fe": [
 "ok",
 ""
@@ -3822,6 +3904,10 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|7303c1fb": [
+"ok",
+""
+],
 "RSET|781d7863": [
 "ok",
 ""
@@ -3842,13 +3928,29 @@
 "ok",
 ""
 ],
+"RSET|7a6452ce": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|7b3dd18f": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|7c8eea2d": [
+"ok",
+""
+],
+"RSET|7d4139a6": [
 "ok",
 ""
 ],
 "RSET|7d638922": [
 "ok",
 ""
+],
+"RSET|7da6b4ca": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|7f97239a": [
 "ok",
@@ -3875,6 +3977,10 @@
 ""
 ],
 "RSET|808c9383": [
+"ok",
+""
+],
+"RSET|81795dd9": [
 "ok",
 ""
 ],
@@ -3970,6 +4076,10 @@
 "ok",
 ""
 ],
+"RSET|980d994e": [
+"ok",
+""
+],
 "RSET|981de2b4": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -3986,6 +4096,10 @@
 "ok",
 ""
 ],
+"RSET|9a222ab0": [
+"ok",
+""
+],
 "RSET|9aabac22": [
 "ok",
 ""
@@ -3995,6 +4109,10 @@
 ""
 ],
 "RSET|9bbb5501": [
+"ok",
+""
+],
+"RSET|9d34ad86": [
 "ok",
 ""
 ],
@@ -4058,7 +4176,15 @@
 "ok",
 ""
 ],
+"RSET|ad6b81e4": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|ae8401af": [
+"ok",
+""
+],
+"RSET|aee6ba7c": [
 "ok",
 ""
 ],
@@ -4150,11 +4276,19 @@
 "ok",
 ""
 ],
+"RSET|b8c7e8ff": [
+"ok",
+""
+],
 "RSET|b8e2b88d": [
 "ok",
 ""
 ],
 "RSET|b94b7b7e": [
+"ok",
+""
+],
+"RSET|b9c9275e": [
 "ok",
 ""
 ],
@@ -4202,6 +4336,10 @@
 "ok",
 ""
 ],
+"RSET|c349333f": [
+"ok",
+""
+],
 "RSET|c37df7dc": [
 "ok",
 ""
@@ -4222,11 +4360,23 @@
 "ok",
 ""
 ],
+"RSET|c6b256d0": [
+"ok",
+""
+],
 "RSET|c7256f36": [
 "ok",
 ""
 ],
+"RSET|c72ddbc1": [
+"ok",
+""
+],
 "RSET|ca6b1126": [
+"ok",
+""
+],
+"RSET|cad2db76": [
 "ok",
 ""
 ],
@@ -4255,6 +4405,10 @@
 "reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|d3d5501c": [
+"ok",
+""
+],
+"RSET|d43e1aa0": [
 "ok",
 ""
 ],
@@ -4294,6 +4448,10 @@
 "ok",
 ""
 ],
+"RSET|dcb9450c": [
+"ok",
+""
+],
 "RSET|dd74cda6": [
 "ok",
 ""
@@ -4326,6 +4484,10 @@
 "ok",
 ""
 ],
+"RSET|e305e186": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "RSET|e38203df": [
 "ok",
 ""
@@ -4346,11 +4508,19 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"RSET|e890a8f9": [
+"ok",
+""
+],
 "RSET|e895da18": [
 "ok",
 ""
 ],
 "RSET|e9344322": [
+"ok",
+""
+],
+"RSET|e9948f46": [
 "ok",
 ""
 ],
@@ -4366,6 +4536,10 @@
 "ok",
 ""
 ],
+"RSET|eaf750cd": [
+"ok",
+""
+],
 "RSET|eb1ca7b7": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -4373,6 +4547,10 @@
 "RSET|eb2cd582": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"RSET|eb9ff8b1": [
+"ok",
+""
 ],
 "RSET|ebfe3b65": [
 "ok",
@@ -4410,7 +4588,15 @@
 "ok",
 ""
 ],
+"RSET|f2b22d39": [
+"ok",
+""
+],
 "RSET|f322f77d": [
+"ok",
+""
+],
+"RSET|f349e368": [
 "ok",
 ""
 ],
@@ -4479,6 +4665,10 @@
 "reply rewritten from the shown text (1 leg(s))"
 ],
 "RSET|fba8ae89": [
+"ok",
+""
+],
+"RSET|fd53d759": [
 "ok",
 ""
 ],
