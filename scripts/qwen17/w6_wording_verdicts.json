@@ -1,6 +1,29 @@
 {
-"drop_situations": {},
+"drop_situations": {
+"h11:minwage_efd_wht_ip:61": "asks whether the SELLER's fine is 20% of sales; the declared fact states no rate (the 20% fact handed as non-answering concerns the buyer); declared key does not answer the asked figure",
+"h11:tax_admin_income_tax:93": "the handed 'non-answering' fact states sarafu 25 = shilingi 500,000, so it answers the question; the declared key is wrong"
+},
 "fixed_answers": {
+"2fe0e610|00c6f43a27|1": {
+"answer": "Dai lipelekwe ndani ya siku 84 tangu kujifungua. Fao la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za wastani wa mapato ya siku) kabla ya kujifungua, na ya pili (siku 56) baada ya kujifungua. Sina taarifa kuhusu fomu au njia ya kuwasilisha dai.",
+"old": "Fao la uzazi la NSSF la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za was",
+"rule": "H11"
+},
+"2fe0e610|0857b599bc|1": {
+"answer": "Dai lipelekwe ndani ya siku 84 tangu kujifungua. Fao la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za wastani wa mapato ya siku) kabla ya kujifungua, na ya pili (siku 56) baada ya kujifungua. Sina taarifa kuhusu fomu au njia ya kuwasilisha dai.",
+"old": "Fao la uzazi la NSSF la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za was",
+"rule": "H11"
+},
+"2fe0e610|188def82ac|1": {
+"answer": "Dai lipelekwe ndani ya siku 84 tangu kujifungua. Fao la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za wastani wa mapato ya siku) kabla ya kujifungua, na ya pili (siku 56) baada ya kujifungua. Sina taarifa kuhusu fomu au njia ya kuwasilisha dai.",
+"old": "Fao la uzazi la NSSF la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za was",
+"rule": "H11"
+},
+"2fe0e610|be77291cc8|1": {
+"answer": "Dai lipelekwe ndani ya siku 84 tangu kujifungua. Fao la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za wastani wa mapato ya siku) kabla ya kujifungua, na ya pili (siku 56) baada ya kujifungua. Sina taarifa kuhusu fomu au njia ya kuwasilisha dai.",
+"old": "Fao la uzazi la NSSF la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za was",
+"rule": "H11"
+},
 "32c91871|3e40975650|1": {
 "answer": "Kusajili kampuni BRELA, kila mwanahisa anahitaji namba yake ya NIDA, na kila mkurugenzi anahitaji NIDA (au pasi ya kusafiria kwa raia wa kigeni) pamoja na namba ya mlipakodi (TIN).",
 "old": "Kusajili kampuni BRELA, kila mwanahisa anahitaji namba yake ya NIDA.",
@@ -15,6 +38,26 @@
 "answer": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
 "rule": "H10"
+},
+"4f62cf3d|2552df3b71|1": {
+"answer": "Gharama ya kuanzia ya kusajili kampuni ni TZS 95,000 (mtaji wa hisa hadi TZS 1,000,000). Kwa mtaji wa hisa: hadi TZS 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000; bila mtaji wa hisa: 500,000.",
+"old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
+"rule": "H11"
+},
+"4f62cf3d|8c6312ee0f|1": {
+"answer": "Gharama ya kuanzia ya kusajili kampuni ni TZS 95,000 (mtaji wa hisa hadi TZS 1,000,000). Kwa mtaji wa hisa: hadi TZS 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000; bila mtaji wa hisa: 500,000.",
+"old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
+"rule": "H11"
+},
+"4f62cf3d|dfb8b42a50|1": {
+"answer": "Gharama ya kuanzia ya kusajili kampuni ni TZS 95,000 (mtaji wa hisa hadi TZS 1,000,000). Kwa mtaji wa hisa: hadi TZS 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000; bila mtaji wa hisa: 500,000.",
+"old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
+"rule": "H11"
+},
+"4f62cf3d|e224285bc8|1": {
+"answer": "Gharama ya kuanzia ya kusajili kampuni ni TZS 95,000 (mtaji wa hisa hadi TZS 1,000,000). Kwa mtaji wa hisa: hadi TZS 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000; bila mtaji wa hisa: 500,000.",
+"old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
+"rule": "H11"
 },
 "827f04e5|6d6a745f1d|1": {
 "answer": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000; tawi la kampuni hulipa kwa halmashauri ambako tawi lipo. Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi.",
@@ -31,6 +74,86 @@
 "old": "Fao la uzazi la NSSF la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za was",
 "rule": "H10"
 },
+"8bd7751c|2bc90d001e|1": {
+"answer": "Bima ya mazao na ya mifugo imesamehewa VAT, pamoja na bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
+"old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
+"rule": "H11"
+},
+"8bd7751c|2f0ae06b1f|1": {
+"answer": "Bima ya mazao na ya mifugo imesamehewa VAT, pamoja na bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
+"old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
+"rule": "H11"
+},
+"8bd7751c|61ff35bd4a|1": {
+"answer": "Bima ya mazao na ya mifugo imesamehewa VAT, pamoja na bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
+"old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
+"rule": "H11"
+},
+"8bd7751c|7175269131|1": {
+"answer": "Bima ya mazao na ya mifugo imesamehewa VAT, pamoja na bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
+"old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
+"rule": "H11"
+},
+"99be13fc|210504406c|1": {
+"answer": "Hapana, ahirisho hili halina tarehe ya kikomo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT kwa bidhaa za mtaji zilizotengenezwa nchini, kwa fomu na njia iliyoagizwa (Sheria ya VAT).",
+"old": "Ndiyo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha mali",
+"rule": "H11"
+},
+"99be13fc|254eb5f4af|1": {
+"answer": "Hapana, ahirisho hili halina tarehe ya kikomo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT kwa bidhaa za mtaji zilizotengenezwa nchini, kwa fomu na njia iliyoagizwa (Sheria ya VAT).",
+"old": "Ndiyo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha mali",
+"rule": "H11"
+},
+"99be13fc|51d76129fa|1": {
+"answer": "Hapana, ahirisho hili halina tarehe ya kikomo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT kwa bidhaa za mtaji zilizotengenezwa nchini, kwa fomu na njia iliyoagizwa (Sheria ya VAT).",
+"old": "Ndiyo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha mali",
+"rule": "H11"
+},
+"99be13fc|f7b6d7cdc5|1": {
+"answer": "Hapana, ahirisho hili halina tarehe ya kikomo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT kwa bidhaa za mtaji zilizotengenezwa nchini, kwa fomu na njia iliyoagizwa (Sheria ya VAT).",
+"old": "Ndiyo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha mali",
+"rule": "H11"
+},
+"9c7d9618|2634785f6b|1": {
+"answer": "Malipo ya ulemavu wa muda yanalipwa mradi ulemavu unaendelea, lakini si zaidi ya miezi 24; baada ya hapo Mkurugenzi Mkuu anaweza kuuchukulia kuwa ulemavu wa kudumu. Hayalipwi ikiwa ulemavu unadumu siku tatu au chini.",
+"old": "Malipo ya ulemavu wa muda hayalipwi ikiwa ulemavu unadumu siku tatu au chini. Ya",
+"rule": "H11"
+},
+"9c7d9618|af6762eb39|1": {
+"answer": "Malipo ya ulemavu wa muda yanalipwa mradi ulemavu unaendelea, lakini si zaidi ya miezi 24; baada ya hapo Mkurugenzi Mkuu anaweza kuuchukulia kuwa ulemavu wa kudumu. Hayalipwi ikiwa ulemavu unadumu siku tatu au chini.",
+"old": "Malipo ya ulemavu wa muda hayalipwi ikiwa ulemavu unadumu siku tatu au chini. Ya",
+"rule": "H11"
+},
+"9c7d9618|d279d9e89b|1": {
+"answer": "Malipo ya ulemavu wa muda yanalipwa mradi ulemavu unaendelea, lakini si zaidi ya miezi 24; baada ya hapo Mkurugenzi Mkuu anaweza kuuchukulia kuwa ulemavu wa kudumu. Hayalipwi ikiwa ulemavu unadumu siku tatu au chini.",
+"old": "Malipo ya ulemavu wa muda hayalipwi ikiwa ulemavu unadumu siku tatu au chini. Ya",
+"rule": "H11"
+},
+"9c7d9618|e2af5ed083|1": {
+"answer": "Malipo ya ulemavu wa muda yanalipwa mradi ulemavu unaendelea, lakini si zaidi ya miezi 24; baada ya hapo Mkurugenzi Mkuu anaweza kuuchukulia kuwa ulemavu wa kudumu. Hayalipwi ikiwa ulemavu unadumu siku tatu au chini.",
+"old": "Malipo ya ulemavu wa muda hayalipwi ikiwa ulemavu unadumu siku tatu au chini. Ya",
+"rule": "H11"
+},
+"c2393464|01de61b67f|1": {
+"answer": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya mshahara wake wa mwezi wakati wa ajali. Kiwango cha chini ni shilingi 275,702.83 kwa mwezi na cha juu ni shilingi 8,400,000 kwa mwezi.",
+"old": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya ",
+"rule": "H11"
+},
+"c2393464|dcab8863b9|1": {
+"answer": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya mshahara wake wa mwezi wakati wa ajali. Kiwango cha chini ni shilingi 275,702.83 kwa mwezi na cha juu ni shilingi 8,400,000 kwa mwezi.",
+"old": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya ",
+"rule": "H11"
+},
+"c2393464|e3477fbef3|1": {
+"answer": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya mshahara wake wa mwezi wakati wa ajali. Kiwango cha chini ni shilingi 275,702.83 kwa mwezi na cha juu ni shilingi 8,400,000 kwa mwezi.",
+"old": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya ",
+"rule": "H11"
+},
+"c2393464|ffdb1cd686|1": {
+"answer": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya mshahara wake wa mwezi wakati wa ajali. Kiwango cha chini ni shilingi 275,702.83 kwa mwezi na cha juu ni shilingi 8,400,000 kwa mwezi.",
+"old": "Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya ",
+"rule": "H11"
+},
 "c5cf3a98|a7d0e308d2|1": {
 "answer": "Mgogoro unapelekwa CMA kwa fomu iliyowekwa, na anayepeleka anapaswa kuonyesha kwamba nakala ya ombi imetumwa kwa upande mwingine. Sina taarifa kuhusu jina la fomu hiyo.",
 "old": "Mgogoro unapelekwa CMA kwa fomu iliyowekwa, na anayepeleka anapaswa kuonyesha kw",
@@ -46,6 +169,11 @@
 "old": "PAYE inakatwa kwenye mapato yote ya ajira: mshahara, bonasi, kamisheni, posho za",
 "rule": "H10"
 },
+"ec8d687c|6d6a745f1d|1": {
+"answer": "Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi. Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000; tawi la kampuni hulipa kwa halmashauri ambako tawi lipo.",
+"old": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye l",
+"rule": "H10"
+},
 "f187258a|5928c7bb4c|1": {
 "answer": "Kwa kuachishwa kazi isivyo halali kwa sababu na utaratibu wote, fidia ni mshahara wa miezi 12 hadi 20. Viwango vingine: miezi 6 hadi 12 kwa utaratibu usio wa haki; 12 hadi 18 kwa sababu isiyo ya haki; 12 hadi 24 kwa ubaguzi au unyanyasaji.",
 "old": "Fidia ni mshahara wa miezi: kuanzia 6 hadi 12 kwa utaratibu usio wa haki; 12 had",
@@ -56,6 +184,46 @@
 "old": "Fidia ni mshahara wa miezi: kuanzia 6 hadi 12 kwa utaratibu usio wa haki; 12 had",
 "rule": "H10"
 },
+"f7e19a09|2b76bae01e|1": {
+"answer": "Hapana: BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia hakimiliki na haki jirani.",
+"old": "BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia",
+"rule": "H11"
+},
+"f7e19a09|7ca52748d8|1": {
+"answer": "Hapana: BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia hakimiliki na haki jirani.",
+"old": "BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia",
+"rule": "H11"
+},
+"f7e19a09|8a5d19f10e|1": {
+"answer": "Hapana: BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia hakimiliki na haki jirani.",
+"old": "BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia",
+"rule": "H11"
+},
+"f7e19a09|e837356a69|1": {
+"answer": "Hapana: BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia hakimiliki na haki jirani.",
+"old": "BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia",
+"rule": "H11"
+},
+"fb0ea767|6c23f50fe3|1": {
+"answer": "Bima ya afya imesamehewa VAT, pamoja na bima ya maisha, bima ya fidia ya wafanyakazi, bima ya mazao na ya mifugo, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
+"old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
+"rule": "H11"
+},
+"fb0ea767|7175269131|1": {
+"answer": "Bima ya afya imesamehewa VAT, pamoja na bima ya maisha, bima ya fidia ya wafanyakazi, bima ya mazao na ya mifugo, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
+"old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
+"rule": "H11"
+},
+"fb0ea767|8b63ee29af|1": {
+"answer": "Bima ya afya imesamehewa VAT, pamoja na bima ya maisha, bima ya fidia ya wafanyakazi, bima ya mazao na ya mifugo, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
+"old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
+"rule": "H11"
+},
+"fb0ea767|bf62fbc8e1|1": {
+"answer": "Bima ya afya imesamehewa VAT, pamoja na bima ya maisha, bima ya fidia ya wafanyakazi, bima ya mazao na ya mifugo, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025.",
+"old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
+"rule": "H11"
+},
 "fe445a86|4b24448d0f|1": {
 "answer": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
@@ -65,6 +233,10 @@
 "note": "",
 "wordings": {
 "H10|02417785": [
+"ok",
+""
+],
+"H10|041b2afa": [
 "ok",
 ""
 ],
@@ -108,6 +280,10 @@
 "ok",
 ""
 ],
+"H10|17cba972": [
+"ok",
+""
+],
 "H10|1896a396": [
 "ok",
 ""
@@ -136,6 +312,10 @@
 "ok",
 ""
 ],
+"H10|211db4a2": [
+"ok",
+""
+],
 "H10|23bda3e8": [
 "ok",
 ""
@@ -153,6 +333,10 @@
 ""
 ],
 "H10|2b9fa9a6": [
+"ok",
+""
+],
+"H10|2fb5c06e": [
 "ok",
 ""
 ],
@@ -228,6 +412,10 @@
 "ok",
 ""
 ],
+"H10|4c15ddb4": [
+"ok",
+""
+],
 "H10|52e958d8": [
 "ok",
 ""
@@ -237,6 +425,14 @@
 ""
 ],
 "H10|54fc5b8d": [
+"ok",
+""
+],
+"H10|575afd83": [
+"ok",
+""
+],
+"H10|57f16378": [
 "ok",
 ""
 ],
@@ -257,6 +453,10 @@
 ""
 ],
 "H10|6b835934": [
+"ok",
+""
+],
+"H10|6fcb7f74": [
 "ok",
 ""
 ],
@@ -324,6 +524,10 @@
 "ok",
 ""
 ],
+"H10|89e4a434": [
+"ok",
+""
+],
 "H10|8b52300f": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
@@ -333,6 +537,10 @@
 ""
 ],
 "H10|95c63f67": [
+"ok",
+""
+],
+"H10|96633b4c": [
 "ok",
 ""
 ],
@@ -352,11 +560,19 @@
 "ok",
 ""
 ],
+"H10|9c067889": [
+"ok",
+""
+],
 "H10|9d1bc4d5": [
 "ok",
 ""
 ],
 "H10|a216afeb": [
+"ok",
+""
+],
+"H10|a6283b46": [
 "ok",
 ""
 ],
@@ -380,7 +596,15 @@
 "ok",
 ""
 ],
+"H10|b0d634d0": [
+"ok",
+""
+],
 "H10|b2cf1dc4": [
+"ok",
+""
+],
+"H10|b36796ba": [
 "ok",
 ""
 ],
@@ -401,6 +625,10 @@
 ""
 ],
 "H10|bc20c92a": [
+"ok",
+""
+],
+"H10|bc71cd66": [
 "ok",
 ""
 ],
@@ -480,6 +708,10 @@
 "fixed",
 "reply rewritten from the shown text (2 leg(s))"
 ],
+"H10|e1aa0310": [
+"ok",
+""
+],
 "H10|e1b36b0f": [
 "ok",
 ""
@@ -489,6 +721,10 @@
 ""
 ],
 "H10|e4d74b31": [
+"ok",
+""
+],
+"H10|e6ebbbe9": [
 "ok",
 ""
 ],
@@ -512,6 +748,14 @@
 "ok",
 ""
 ],
+"H10|eadae05c": [
+"ok",
+""
+],
+"H10|ec8d687c": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "H10|f055cb58": [
 "ok",
 ""
@@ -528,9 +772,17 @@
 "ok",
 ""
 ],
+"H10|f1718fde": [
+"ok",
+""
+],
 "H10|f187258a": [
 "fixed",
 "reply rewritten from the shown text (2 leg(s))"
+],
+"H10|f304e4d5": [
+"ok",
+""
 ],
 "H10|f6a2c78c": [
 "ok",
@@ -563,6 +815,182 @@
 "H10|fe445a86": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"H11|078159c5": [
+"ok",
+""
+],
+"H11|0fc71f61": [
+"ok",
+""
+],
+"H11|11306451": [
+"ok",
+""
+],
+"H11|145fd0d3": [
+"dropped",
+"asks whether the SELLER's fine is 20% of sales; the declared fact states no rate (the 20% fact handed as non-answering concerns the buyer); declared key does not answer the asked figure"
+],
+"H11|251a1211": [
+"ok",
+""
+],
+"H11|2544198a": [
+"ok",
+""
+],
+"H11|278c75f0": [
+"ok",
+""
+],
+"H11|29fe4da4": [
+"ok",
+""
+],
+"H11|2fe0e610": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|3066ba45": [
+"ok",
+""
+],
+"H11|36a0b5ab": [
+"ok",
+""
+],
+"H11|39b3c462": [
+"ok",
+""
+],
+"H11|418534ba": [
+"ok",
+""
+],
+"H11|42f2d2e1": [
+"ok",
+""
+],
+"H11|4d4bf4d4": [
+"ok",
+""
+],
+"H11|4d81bd4f": [
+"ok",
+""
+],
+"H11|4f62cf3d": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|52487e29": [
+"ok",
+""
+],
+"H11|58225609": [
+"ok",
+""
+],
+"H11|5c1166a5": [
+"ok",
+""
+],
+"H11|62f34278": [
+"ok",
+""
+],
+"H11|716e3f7e": [
+"ok",
+""
+],
+"H11|7f95a1e8": [
+"ok",
+""
+],
+"H11|83061e62": [
+"dropped",
+"the handed 'non-answering' fact states sarafu 25 = shilingi 500,000, so it answers the question; the declared key is wrong"
+],
+"H11|86e2fd6b": [
+"ok",
+""
+],
+"H11|8bd7751c": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|9486a630": [
+"ok",
+""
+],
+"H11|99be13fc": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|9c7d9618": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|a10464a5": [
+"ok",
+""
+],
+"H11|ab94019a": [
+"ok",
+""
+],
+"H11|b0e6b0d5": [
+"ok",
+""
+],
+"H11|b3b2f540": [
+"ok",
+""
+],
+"H11|b944e2b3": [
+"ok",
+""
+],
+"H11|bbc74890": [
+"ok",
+""
+],
+"H11|c2393464": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|cbaf12ae": [
+"ok",
+""
+],
+"H11|cf0f429b": [
+"ok",
+""
+],
+"H11|dbef7097": [
+"ok",
+""
+],
+"H11|df286e3a": [
+"ok",
+""
+],
+"H11|e7d87369": [
+"ok",
+""
+],
+"H11|ecb22923": [
+"ok",
+""
+],
+"H11|f7e19a09": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|fb0ea767": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
 ]
 }
 }
