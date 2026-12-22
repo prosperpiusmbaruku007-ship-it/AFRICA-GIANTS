@@ -14,13 +14,19 @@
 "h11:vat:85": "asks when VAT regulation 14 was amended; the declared fact (VAT registration threshold GN 448Y) never mentions regulation 14 (founder reject on q20_00967)",
 "h11:vat:93": "the handed 'non-answering' fact (reduce the amount withheld on the return only with a valid certificate) also answers how the certificate is used on the return; the key is not unique",
 "h11:wcf_osha:71": "vague fragment 'taarifa ya ajali kazini': the handed 'non-answering' fact (how to report: Form WCN-1, oral/written) answers it as much as the declared deadline fact; key not unique",
-"h12:vat:84": "asks the threshold BEFORE it was raised; the declared fact states only the current threshold (since 1 July 2023), so the asked past value is not in the shown text"
+"h12:vat:84": "asks the threshold BEFORE it was raised; the declared fact states only the current threshold (since 1 July 2023), so the asked past value is not in the shown text",
+"h12:wcf_osha:76": "asks whether WCF and SDL are collected by one institution; the declared fact says only that WCF is paid to the WCF fund and never says who collects SDL: adjacent question"
 },
 "fixed_answers": {
 "02ef8698|a38ec05073|1": {
 "answer": "Ndiyo: ritani za SDL, PAYE na kodi ya zuio zinawasilishwa ifikapo tarehe 7 ya mwezi unaofuata, na ritani ya VAT ifikapo tarehe 20 ya mwezi unaofuata.",
 "old": "Ritani za SDL, PAYE na kodi ya zuio zinawasilishwa ifikapo tarehe 7 ya mwezi una",
 "rule": "H12"
+},
+"092d1e44|dfb8b42a50|1": {
+"answer": "Gharama ya kuanzia ya kusajili kampuni ni TZS 95,000 (mtaji wa hisa hadi TZS 1,000,000). Kwa mtaji wa hisa: hadi TZS 5,000,000: 175,000; hadi 20,000,000: 260,000; hadi 50,000,000: 290,000; hadi 100,000,000: 400,000; hadi 500,000,000: 450,000; hadi 1,000,000,000: 500,000; hadi 10,000,000,000: 600,000; zaidi: 1,000,000; bila mtaji wa hisa: 500,000.",
+"old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
+"rule": "SC07"
 },
 "0f2b72fd|9ba76f8169|1": {
 "answer": "Siku 7 zinahesabiwa tangu mwajiri apokee taarifa au ajue ajali, si tangu tarehe ya ajali: mwajiri aijulishe WCF ndani ya siku 7 (Kanuni: siku 7 za kazi) tangu apokee taarifa au ajue ajali; mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi. Sheria inasema 'siku 7' tu: ripoti mapema.",
@@ -367,6 +373,11 @@
 "old": "Tangu Sheria ya Fedha 2025, bima mtawanyo (reinsurance) imesamehewa VAT pamoja n",
 "rule": "H11"
 },
+"8db819a5|a1d7cd8fba|1": {
+"answer": "Mshahara wa TZS 800,000 uko kwenye ngazi ya TZS 760,001 hadi 1,000,000: TZS 68,000 + asilimia 25 ya kinachozidi 760,000 (TZS 40,000) = TZS 78,000.",
+"old": "PAYE kwa mshahara wa TZS 800,000 kwa mwezi ni TZS 78,000 (TZS 68,000 kwa mshahar",
+"rule": "H12"
+},
 "8e57afcc|080171fbeb|1": {
 "answer": "Mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT kwa bidhaa za mtaji zilizotengenezwa nchini, kwa fomu na njia iliyoagizwa; ahirisho hili halina tarehe ya kikomo (Sheria ya VAT).",
 "old": "Ndiyo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha mali",
@@ -426,6 +437,11 @@
 "answer": "Ndiyo, Sheria ya NSSF inawahusu waliojiajiri (mfanyabiashara anayejitegemea), pamoja na walioajiriwa katika sekta binafsi, wageni walioajiriwa Tanzania Bara na walioajiriwa katika mashirika ya kimataifa; Waziri anaweza kutaja makundi mengine. Sheria haisemi kama aliyejiajiri anajiunga kwa lazima au kwa hiari: thibitisha na NSSF.",
 "old": "Sheria ya NSSF inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, walioji",
 "rule": "H11"
+},
+"929df9b8|3d17e61086|1": {
+"answer": "Hapana, si kwa mtandao tu: kanuni zinaruhusu malipo kupitia akaunti ya benki, wakala, taasisi ya fedha au njia nyingine ya malipo inayodhibitiwa na Benki Kuu. Mwajiri pia analipa kwa njia ya mtandao kupitia portal.wcf.go.tz baada ya kupata kumbukumbu namba ya malipo (control number). Michango ya mwezi inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi husika; mwajiri anaweza kuchagua kulipa mwaka mzima, nusu mwaka au robo mwaka mwanzoni mwa kipindi, akimjulisha Mkurugenzi Mkuu kwa maandishi kabla.",
+"old": "Mwajiri analipa michango ya WCF kwa njia ya mtandao kupitia portal.wcf.go.tz baa",
+"rule": "H12"
 },
 "99be13fc|210504406c|1": {
 "answer": "Hapana, ahirisho hili halina tarehe ya kikomo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT kwa bidhaa za mtaji zilizotengenezwa nchini, kwa fomu na njia iliyoagizwa (Sheria ya VAT).",
@@ -851,6 +867,11 @@
 "answer": "Hapana: kilimo na ufugaji (pamoja na kuuza mazao ya shamba au mifugo yako mwenyewe) havihitaji leseni ya biashara. Wengine wasiohitaji: biashara ya pombe yenye leseni ya pombe, biashara ya madini yenye leseni ya madini, na biashara isiyo na ada ya leseni kwenye Jedwali la Sheria. Kila anayefanya biashara nyingine Tanzania anahitaji leseni halali, ya mahali palipotajwa kwenye leseni.",
 "old": "Kila anayefanya biashara Tanzania anahitaji leseni halali ya biashara hiyo, na l",
 "rule": "H12"
+},
+"eab35245|bf7d80680d|1": {
+"answer": "Asilimia 8 inaanza kwa kinachozidi TZS 270,000 (hadi TZS 270,000 hakuna kodi). Viwango vya PAYE vya kila mwezi kwa mkazi ni vilevile Tanzania Bara na Zanzibar: TZS 20,000 na asilimia 20 ya kinachozidi TZS 520,000; TZS 68,000 na asilimia 25 ya kinachozidi TZS 760,000; TZS 128,000 na asilimia 30 ya kinachozidi TZS 1,000,000.",
+"old": "Viwango vya PAYE vya kila mwezi kwa mkazi ni vilevile Tanzania Bara na Zanzibar:",
+"rule": "SC07"
 },
 "eb27b951|0136285e2f|1": {
 "answer": "Hapana: OSHA haitoi fidia ya ajali. OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.",
@@ -2533,9 +2554,17 @@
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
 ],
+"H12|1166eeff": [
+"ok",
+""
+],
 "H12|141e413e": [
 "ok",
 ""
+],
+"H12|155f0253": [
+"dropped",
+"asks whether WCF and SDL are collected by one institution; the declared fact says only that WCF is paid to the WCF fund and never says who collects SDL: adjacent question"
 ],
 "H12|1b0bbc60": [
 "ok",
@@ -2549,7 +2578,15 @@
 "ok",
 ""
 ],
+"H12|24addf11": [
+"ok",
+""
+],
 "H12|2dd07ae3": [
+"ok",
+""
+],
+"H12|2fb3e35a": [
 "ok",
 ""
 ],
@@ -2558,6 +2595,10 @@
 "reply rewritten from the shown text (1 leg(s))"
 ],
 "H12|36c09a53": [
+"ok",
+""
+],
+"H12|37a79941": [
 "ok",
 ""
 ],
@@ -2570,6 +2611,10 @@
 ""
 ],
 "H12|3a197159": [
+"ok",
+""
+],
+"H12|3b477d6c": [
 "ok",
 ""
 ],
@@ -2588,6 +2633,10 @@
 "H12|43a47124": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"H12|477bff7f": [
+"ok",
+""
 ],
 "H12|48aa5f12": [
 "fixed",
@@ -2633,6 +2682,10 @@
 "ok",
 ""
 ],
+"H12|5d31abf5": [
+"ok",
+""
+],
 "H12|5d4dbd7a": [
 "ok",
 ""
@@ -2642,6 +2695,10 @@
 ""
 ],
 "H12|5fe4e3fd": [
+"ok",
+""
+],
+"H12|61aa5099": [
 "ok",
 ""
 ],
@@ -2701,6 +2758,14 @@
 "ok",
 ""
 ],
+"H12|8db819a5": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"H12|929df9b8": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
 "H12|93d7d531": [
 "ok",
 ""
@@ -2724,6 +2789,10 @@
 "H12|9b74dd2f": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"H12|9e902ee1": [
+"ok",
+""
 ],
 "H12|9fbee146": [
 "ok",
@@ -2889,6 +2958,10 @@
 "ok",
 ""
 ],
+"H12|f877ee98": [
+"ok",
+""
+],
 "H12|fa5f2527": [
 "ok",
 ""
@@ -2904,6 +2977,194 @@
 "H12|fee6f31a": [
 "fixed",
 "reply rewritten from the shown text (1 leg(s))"
+],
+"SC07|0638a015": [
+"ok",
+""
+],
+"SC07|063c8d4d": [
+"ok",
+""
+],
+"SC07|092d1e44": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"SC07|0f4c2920": [
+"ok",
+""
+],
+"SC07|12504221": [
+"ok",
+""
+],
+"SC07|20e4cdd9": [
+"ok",
+""
+],
+"SC07|27602498": [
+"ok",
+""
+],
+"SC07|29a85d79": [
+"ok",
+""
+],
+"SC07|2ac3ab32": [
+"ok",
+""
+],
+"SC07|2dd277a6": [
+"ok",
+""
+],
+"SC07|3f8c7f86": [
+"ok",
+""
+],
+"SC07|4864c2df": [
+"ok",
+""
+],
+"SC07|49e62d84": [
+"ok",
+""
+],
+"SC07|4d89be87": [
+"ok",
+""
+],
+"SC07|532dbb17": [
+"ok",
+""
+],
+"SC07|5d66f910": [
+"ok",
+""
+],
+"SC07|68407bb2": [
+"ok",
+""
+],
+"SC07|6aa5455a": [
+"ok",
+""
+],
+"SC07|716d8ef8": [
+"ok",
+""
+],
+"SC07|72b2511c": [
+"ok",
+""
+],
+"SC07|7db7148a": [
+"ok",
+""
+],
+"SC07|7e55ef78": [
+"ok",
+""
+],
+"SC07|81cd4d5f": [
+"ok",
+""
+],
+"SC07|85c84619": [
+"ok",
+""
+],
+"SC07|87b30260": [
+"ok",
+""
+],
+"SC07|88d68670": [
+"ok",
+""
+],
+"SC07|8c3738f7": [
+"ok",
+""
+],
+"SC07|997b7c64": [
+"ok",
+""
+],
+"SC07|999f7ab1": [
+"ok",
+""
+],
+"SC07|9b5eba79": [
+"ok",
+""
+],
+"SC07|9ff34636": [
+"ok",
+""
+],
+"SC07|a40435ad": [
+"ok",
+""
+],
+"SC07|a511a11d": [
+"ok",
+""
+],
+"SC07|b184c56c": [
+"ok",
+""
+],
+"SC07|c0396f99": [
+"ok",
+""
+],
+"SC07|cd1537fe": [
+"ok",
+""
+],
+"SC07|d46d8a1e": [
+"ok",
+""
+],
+"SC07|d9db5234": [
+"ok",
+""
+],
+"SC07|da2bdac2": [
+"ok",
+""
+],
+"SC07|de329bb3": [
+"ok",
+""
+],
+"SC07|e387cfaa": [
+"ok",
+""
+],
+"SC07|e7b8d39f": [
+"ok",
+""
+],
+"SC07|eab35245": [
+"fixed",
+"reply rewritten from the shown text (1 leg(s))"
+],
+"SC07|ec261a1d": [
+"ok",
+""
+],
+"SC07|f9a5c07a": [
+"ok",
+""
+],
+"SC07|fb75b1ed": [
+"ok",
+""
+],
+"SC07|ffea0f11": [
+"ok",
+""
 ]
 }
 }
