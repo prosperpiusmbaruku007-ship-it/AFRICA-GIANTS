@@ -139,6 +139,11 @@
 "old": "Tathmini ya hatari inahitajika kwa mahali pa kazi penye michakato, vifaa au kemi",
 "rule": "RSET"
 },
+"1aa0ef98|ba1126fa1e|1": {
+"answer": "Fomu ITX.247.02.E ni fomu ya ombi la ahirisho la VAT kwa bidhaa za mtaji (GN 448Y ya 2023, kanuni ya 4).",
+"old": "Ni fomu ITX.247.02.E (GN 448Y ya 2023, kanuni ya 4).",
+"rule": "RSET"
+},
 "1b0bbc60|4750f168c7|1": {
 "answer": "Hati ya kuthibitisha malipo ya NSSF ni NSSF/CON.05: mwajiri analipa michango ya NSSF ya kila mwezi kupitia GePG, kisha anapeleka hati hiyo kwenye ofisi ya NSSF, ana kwa ana au kwa njia ya kielektroniki.",
 "old": "Mwajiri analipa michango ya NSSF ya kila mwezi kupitia GePG, kisha anapeleka hat",
@@ -428,6 +433,11 @@
 "answer": "Hapana: mboga zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya, karanga, alizeti na mbegu za mafuta.",
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
+},
+"415de250|0e9b415066|1": {
+"answer": "Hapana: si sababu ya haki kumwachisha mfanyakazi kwa sababu ya ulemavu.",
+"old": "Si sababu ya haki kumwachisha mfanyakazi kwa sababu ya ulemavu.",
+"rule": "RSET"
 },
 "41698f58|c5e7935e00|1": {
 "answer": "Ndiyo: ritani ya SDL inawasilishwa TRA kupitia IDRAS, na malipo kwa Kamishna kufikia tarehe 7. Jina la fomu halijathibitishwa.",
@@ -3746,7 +3756,7 @@
 ],
 "RSET|0188dc46": [
 "ok",
-""
+"asks if family costs count as business costs; shown fact says they do not, reply is it verbatim"
 ],
 "RSET|01bba97a": [
 "ok",
@@ -3770,7 +3780,7 @@
 ],
 "RSET|047b23b7": [
 "ok",
-""
+"asks if a factory licence can be applied for online; shown fact gives the online steps, reply is it verbatim"
 ],
 "RSET|04c45e8f": [
 "dropped",
@@ -3802,7 +3812,7 @@
 ],
 "RSET|08398796": [
 "ok",
-""
+"asks if a council can give a foreigner a licence for a barred activity; shown fact says no, reply says Hapana with the rest"
 ],
 "RSET|086682db": [
 "ok",
@@ -3810,7 +3820,7 @@
 ],
 "RSET|087753bc": [
 "ok",
-""
+"asks the maximum unpaid leave; shown fact says up to 30 days, reply states it"
 ],
 "RSET|087e32b3": [
 "fixed",
@@ -3850,7 +3860,7 @@
 ],
 "RSET|0d376763": [
 "ok",
-""
+"asks which employment income PAYE covers; shown fact lists salary, bonus, commission, allowances and benefits, reply is it verbatim"
 ],
 "RSET|0d51676b": [
 "ok",
@@ -3902,7 +3912,7 @@
 ],
 "RSET|115f3c25": [
 "ok",
-""
+"asks if 150m a year falls under presumptive tax; shown fact says up to 200m, reply states it"
 ],
 "RSET|1165f276": [
 "ok",
@@ -3942,11 +3952,11 @@
 ],
 "RSET|15f7df72": [
 "ok",
-""
+"asks WCF compensation and OSHA's role in occupational disease; shown fact says OSHA inspects and WCF pays, reply states both"
 ],
 "RSET|1624211f": [
 "ok",
-""
+"asks months for improper-procedure dismissal; shown fact says 6 to 12 months, reply lists the bands with it first"
 ],
 "RSET|163048d3": [
 "ok",
@@ -3962,7 +3972,7 @@
 ],
 "RSET|17647e5f": [
 "ok",
-""
+"asks how long a patent lasts; shown fact says 10 years extendable twice by 5 to 20, reply states it"
 ],
 "RSET|17bee1b8": [
 "ok",
@@ -3974,7 +3984,7 @@
 ],
 "RSET|18a7282a": [
 "ok",
-""
+"asks who Class A is for; shown fact says foreign investors who self-employ, reply states it"
 ],
 "RSET|18f74fd2": [
 "ok",
@@ -4005,8 +4015,8 @@
 "two-part: TIN days and where to pay tax; reply gives 15 days and the Taxpayer Portal from the two shown facts"
 ],
 "RSET|1aa0ef98": [
-"ok",
-""
+"fixed",
+"asks what form ITX.247.02.E is for; old reply gave the number without its purpose, now says it is the capital-goods VAT deferment application"
 ],
 "RSET|1aebe067": [
 "ok",
@@ -4034,11 +4044,11 @@
 ],
 "RSET|1dcd9ee0": [
 "ok",
-""
+"asks if a worker under six days a month needs written particulars; shown fact says not required, reply says Hapana with the 5-year retention"
 ],
 "RSET|1ea60a20": [
 "ok",
-""
+"asks the notice number of the 2021 WCF amendment regulations; shown fact says GN 668, reply states it"
 ],
 "RSET|1ee1dfe8": [
 "ok",
@@ -4050,7 +4060,7 @@
 ],
 "RSET|1f586ebd": [
 "ok",
-""
+"asks how long business records are kept; shown fact says 5 years, reply states it"
 ],
 "RSET|1f65bdba": [
 "ok",
@@ -4074,7 +4084,7 @@
 ],
 "RSET|21444641": [
 "ok",
-""
+"asks if an ordinary company needs two directors; shown fact says at least two, reply is it verbatim"
 ],
 "RSET|21fec16c": [
 "fixed",
@@ -4098,7 +4108,7 @@
 ],
 "RSET|234f4f72": [
 "ok",
-""
+"asks what a subsidiary licence is for at a second place; shown fact says each place needs its own licence or a subsidiary one, reply is it verbatim"
 ],
 "RSET|23905da0": [
 "fixed",
@@ -4122,7 +4132,7 @@
 ],
 "RSET|24fdd3d9": [
 "ok",
-""
+"asks if GN 487A is about immigration or business; shown fact says it lists 15 business activities, reply is it verbatim"
 ],
 "RSET|252b896e": [
 "ok",
@@ -4130,7 +4140,7 @@
 ],
 "RSET|253d94de": [
 "ok",
-""
+"asks if a foreigner's jail term is an alternative to the fine; shown fact says so, reply is it verbatim"
 ],
 "RSET|25acbdb1": [
 "ok",
@@ -4222,7 +4232,7 @@
 ],
 "RSET|2de48f7f": [
 "ok",
-""
+"two-part: when GN 487A began and how many activities; shown facts say 28 July 2025 and 15, reply gives both"
 ],
 "RSET|2df8353c": [
 "ok",
@@ -4314,11 +4324,11 @@
 ],
 "RSET|34e410fb": [
 "ok",
-""
+"asks where to get the withholding certificate; shown fact says IDRAS, the payer's or payee's account, reply is it verbatim"
 ],
 "RSET|35037e52": [
 "ok",
-""
+"asks the standard VAT rate; shown fact says 18%, reply states it"
 ],
 "RSET|353d77c0": [
 "fixed",
@@ -4326,11 +4336,11 @@
 ],
 "RSET|35a92f5b": [
 "ok",
-""
+"asks the sick-leave days in 36 months; shown fact says at least 126, reply states it"
 ],
 "RSET|361acd8b": [
 "ok",
-""
+"asks the paid days for a father; shown fact says 3 paid days within 7 days of birth, reply states it"
 ],
 "RSET|367ad6b4": [
 "ok",
@@ -4346,11 +4356,11 @@
 ],
 "RSET|38122807": [
 "ok",
-""
+"asks the AMT percent of sales for a company with 3 loss years; shown fact says 1% of year-3 sales, reply states it"
 ],
 "RSET|389e3a7a": [
 "ok",
-""
+"asks who qualifies for NSSF disability pension; shown fact gives the eligibility, reply is it verbatim"
 ],
 "RSET|38ce4649": [
 "fixed",
@@ -4370,7 +4380,7 @@
 ],
 "RSET|3b51d1c5": [
 "ok",
-""
+"asks the time limit for a VAT refund application; shown fact says 3 years, reply states it"
 ],
 "RSET|3bef5afc": [
 "fixed",
@@ -4406,7 +4416,7 @@
 ],
 "RSET|3f96214c": [
 "ok",
-""
+"asks days to remit withholding tax; shown fact says 7 days after month end, reply is it verbatim"
 ],
 "RSET|41049a90": [
 "ok",
@@ -4417,8 +4427,8 @@
 ""
 ],
 "RSET|415de250": [
-"ok",
-""
+"fixed",
+"asks if dismissing a worker for disability is lawful; shown fact says it is not a fair reason, reply now says Hapana first"
 ],
 "RSET|41698f58": [
 "fixed",
@@ -4438,11 +4448,11 @@
 ],
 "RSET|438767c5": [
 "ok",
-""
+"asks if an NSSF offence can bring both fine and jail; shown fact says yes, reply is it verbatim"
 ],
 "RSET|444303a2": [
 "ok",
-""
+"asks who issued GN 605A; shown fact says the labour minister under the Labour Institutions Act, reply states it"
 ],
 "RSET|44bc3559": [
 "fixed",
@@ -4490,7 +4500,7 @@
 ],
 "RSET|4b313142": [
 "ok",
-""
+"asks the maximum years of work-injury treatment; shown fact says two years, reply states it"
 ],
 "RSET|4ce5f55f": [
 "ok",
@@ -4498,11 +4508,11 @@
 ],
 "RSET|4d2cb3e7": [
 "ok",
-""
+"asks the jail term for an NSSF offence; shown fact says up to two years, reply is it verbatim"
 ],
 "RSET|4d745bdd": [
 "ok",
-""
+"asks over what period fixed-term breach pay is computed; shown fact says the remaining term, reply is it verbatim"
 ],
 "RSET|4d95fcbb": [
 "ok",
@@ -4530,7 +4540,7 @@
 ],
 "RSET|4fdb578f": [
 "ok",
-""
+"asks which groups Class C covers; shown fact lists them, reply lists them"
 ],
 "RSET|51c58463": [
 "ok",
@@ -4542,7 +4552,7 @@
 ],
 "RSET|5272b2a3": [
 "ok",
-""
+"asks the minimum overtime multiple; shown fact says at least 1.5 times, reply states it"
 ],
 "RSET|5279abce": [
 "ok",
@@ -4582,7 +4592,7 @@
 ],
 "RSET|5712756c": [
 "ok",
-""
+"asks the GN of the WCF regulations; shown fact says GN 185 of 2016, reply states it"
 ],
 "RSET|5756c38f": [
 "ok",
@@ -4622,7 +4632,7 @@
 ],
 "RSET|59392473": [
 "ok",
-""
+"asks if GN 605A started in January 2026; shown fact says 1 January 2026, reply states it"
 ],
 "RSET|59a6cbc4": [
 "ok",
@@ -4646,11 +4656,11 @@
 ],
 "RSET|5c17c965": [
 "ok",
-""
+"asks the AMT rate on sales; shown fact says 1% of year-3 sales, reply states it"
 ],
 "RSET|5c1e7e8d": [
 "ok",
-""
+"asks if wholesale and retail are barred for foreigners; shown fact says barred with exceptions, reply is it verbatim"
 ],
 "RSET|5d580a81": [
 "fixed",
@@ -4666,11 +4676,11 @@
 ],
 "RSET|5dc74951": [
 "ok",
-""
+"asks the yearly business-name fee; shown fact says TZS 5,000 yearly upkeep, reply leads with it"
 ],
 "RSET|5e70ebc5": [
 "ok",
-""
+"asks when WCF pays despite serious misconduct; shown fact gives total permanent disability or dependant death, reply is it verbatim"
 ],
 "RSET|5ea95522": [
 "fixed",
@@ -4686,7 +4696,7 @@
 ],
 "RSET|5fac42a8": [
 "ok",
-""
+"asks the basis of fixed-term breach compensation; shown fact says wages for the remaining term, reply is it verbatim"
 ],
 "RSET|600bc7d5": [
 "fixed",
@@ -4694,7 +4704,7 @@
 ],
 "RSET|60ba8c93": [
 "ok",
-""
+"asks if input VAT can be claimed; shown fact says zero-rated sellers can and exempt sellers cannot, reply states it"
 ],
 "RSET|60d8f5dd": [
 "fixed",
@@ -4726,7 +4736,7 @@
 ],
 "RSET|6483e66d": [
 "ok",
-""
+"asks if a convicted foreigner loses visa and permit; shown fact says yes after conviction, reply says Ndiyo"
 ],
 "RSET|65161385": [
 "ok",
@@ -4742,27 +4752,27 @@
 ],
 "RSET|66ef15d9": [
 "ok",
-""
+"asks days to notify a name or address change; shown fact says 14 days in writing, reply states it"
 ],
 "RSET|674f5832": [
 "ok",
-""
+"asks when the 6-to-12-month compensation applies; shown fact says for improper procedure, reply states it"
 ],
 "RSET|678a7500": [
 "ok",
-""
+"asks the AMT percent after three loss years; shown fact says 1%, reply states it"
 ],
 "RSET|67918fb8": [
 "ok",
-""
+"asks if a lawyer or union leader can represent me at CMA; shown fact says yes, reply is it verbatim"
 ],
 "RSET|67e86fe7": [
 "ok",
-""
+"asks the 12-month sales that force VAT registration; shown fact says 200m, reply states it"
 ],
 "RSET|682cce5b": [
 "ok",
-""
+"asks the paid maternity days; shown fact says 84 with 100 for multiples and 84 extra after a child's death, reply states it"
 ],
 "RSET|6837f61f": [
 "ok",
@@ -4786,11 +4796,11 @@
 ],
 "RSET|68f3a6ad": [
 "ok",
-""
+"asks when VAT starts once 6-month sales reach 100m; shown fact says the first day of the month the threshold is reached, reply states it"
 ],
 "RSET|695f4c33": [
 "ok",
-""
+"asks when the VAT threshold rose from 100m; shown fact gives the current 200m/12-month and 100m/6-month thresholds since 1 July 2023, reply is it verbatim"
 ],
 "RSET|697c980c": [
 "fixed",
@@ -4822,7 +4832,7 @@
 ],
 "RSET|6c4924e6": [
 "ok",
-""
+"asks how service pay is computed per full year; shown fact says 7 days of basic wage per year, reply states it"
 ],
 "RSET|6c91776e": [
 "ok",
@@ -4834,7 +4844,7 @@
 ],
 "RSET|6cb2c9fe": [
 "ok",
-""
+"asks if the foreign-company fine is 70,000 a month; shown fact says so, reply is it verbatim"
 ],
 "RSET|6d41f640": [
 "ok",
@@ -4842,11 +4852,11 @@
 ],
 "RSET|6d9c3529": [
 "ok",
-""
+"asks when the annual employment withholding certificate is given; shown fact says by 30 January or within 30 days of leaving, reply is it verbatim"
 ],
 "RSET|6e4fb19b": [
 "ok",
-""
+"asks if compensation for refused reinstatement comes with lost wages; shown fact says 12 months pay plus wages from dismissal, reply is it verbatim"
 ],
 "RSET|6edb5caa": [
 "ok",
@@ -4858,11 +4868,11 @@
 ],
 "RSET|7097dfa3": [
 "ok",
-""
+"asks if VAT on passenger-car spare parts is claimable; shown fact says no, reply states it"
 ],
 "RSET|70af753d": [
 "ok",
-""
+"asks if approved vocational training is VAT-chargeable; shown fact exempts approved institutions, reply lists them"
 ],
 "RSET|71820749": [
 "ok",
@@ -4926,7 +4936,7 @@
 ],
 "RSET|78bdaee0": [
 "ok",
-""
+"asks the tax rate for a company with 25% public shares; shown fact says 25% for three years, reply states it"
 ],
 "RSET|794dd5f6": [
 "ok",
@@ -4946,7 +4956,7 @@
 ],
 "RSET|7a62a1ee": [
 "ok",
-""
+"asks sick-leave days and when half pay starts; shown fact says 126 days, 63 full then 63 half, reply states it"
 ],
 "RSET|7a6452ce": [
 "fixed",
@@ -5010,7 +5020,7 @@
 ],
 "RSET|7d638922": [
 "ok",
-""
+"asks how long work-injury treatment is paid; shown fact says up to two years, reply states it"
 ],
 "RSET|7da6b4ca": [
 "fixed",
@@ -5022,15 +5032,15 @@
 ],
 "RSET|7f97239a": [
 "ok",
-""
+"asks if a company must run out its term before removal; shown fact says no such rule, a non-filing company can be struck off after 30 days notice, reply says Hapana with the shown route"
 ],
 "RSET|7fca4d61": [
 "ok",
-""
+"asks the VAT percent to charge in the shop; shown fact says 18%, reply states it"
 ],
 "RSET|7fe9dfc0": [
 "ok",
-""
+"asks if the name-refusal test is quality or percent; shown fact says quality, no percentage, reply states it"
 ],
 "RSET|7ff634b4": [
 "fixed",
@@ -5038,7 +5048,7 @@
 ],
 "RSET|8014432e": [
 "ok",
-""
+"asks how funeral costs for a worker killed at work are paid; shown fact says WCF pays reasonable costs up to a cap, reply is it verbatim"
 ],
 "RSET|803fbc8f": [
 "ok",
@@ -5046,11 +5056,11 @@
 ],
 "RSET|8079d367": [
 "ok",
-""
+"asks if a non-VAT trader's EFD machine is written off immediately; shown fact puts it in group 8 at 100%, reply is it verbatim"
 ],
 "RSET|808c9383": [
 "ok",
-""
+"asks what GN 487A bars for non-citizens; shown fact says 15 business activities, reply is it verbatim"
 ],
 "RSET|81795dd9": [
 "ok",
@@ -5078,11 +5088,11 @@
 ],
 "RSET|82d0cf4b": [
 "ok",
-""
+"asks the sales level where a non-VAT trader starts EFD; shown fact says 11m a year, reply states it"
 ],
 "RSET|83450ee6": [
 "ok",
-""
+"asks the six-month VAT threshold; shown fact says 100m in 6 months, reply states it"
 ],
 "RSET|839c4b20": [
 "ok",
@@ -5118,7 +5128,7 @@
 ],
 "RSET|884a74dc": [
 "ok",
-""
+"two-part: who issues the licence and the late-renewal consequence; reply gives both from the two shown facts"
 ],
 "RSET|890f7e18": [
 "ok",
@@ -5126,7 +5136,7 @@
 ],
 "RSET|89399959": [
 "ok",
-""
+"asks if a helper's jail is three months; shown fact says not over three months in place of the fine, reply is it verbatim"
 ],
 "RSET|8a072ae5": [
 "ok",
@@ -5166,7 +5176,7 @@
 ],
 "RSET|8dec8309": [
 "ok",
-""
+"asks months of compensation for improper procedure; shown fact says 6 to 12 months, reply lists it first with the other bands"
 ],
 "RSET|8e445573": [
 "ok",
@@ -5178,7 +5188,7 @@
 ],
 "RSET|8fb2ceed": [
 "ok",
-""
+"asks the night-work hours; shown fact says 20:00 to 06:00, reply states them"
 ],
 "RSET|8ffeca47": [
 "fixed",
@@ -5198,7 +5208,7 @@
 ],
 "RSET|924f16fa": [
 "ok",
-""
+"asks when the GN 605A wage order started; shown fact says 1 January 2026, reply states it"
 ],
 "RSET|939f9464": [
 "ok",
@@ -5214,7 +5224,7 @@
 ],
 "RSET|940924ce": [
 "ok",
-""
+"asks the consequence of late VAT or return; shown fact gives interest plus monthly penalty, reply is it verbatim"
 ],
 "RSET|9417d6b6": [
 "ok",
@@ -5226,7 +5236,7 @@
 ],
 "RSET|95071610": [
 "ok",
-""
+"asks how long the 25% DSE rate applies; shown fact says three years, reply states it"
 ],
 "RSET|967c0ac0": [
 "ok",
@@ -5234,7 +5244,7 @@
 ],
 "RSET|97a8fe10": [
 "ok",
-""
+"asks the depreciation percent for farm buildings; shown fact says 20% a year, straight line, reply states it"
 ],
 "RSET|97f09479": [
 "ok",
@@ -5258,7 +5268,7 @@
 ],
 "RSET|9918ef8d": [
 "ok",
-""
+"asks the temporary-disability percent of monthly wage; shown fact says 70%, reply states it"
 ],
 "RSET|995c1170": [
 "ok",
@@ -5266,11 +5276,11 @@
 ],
 "RSET|99684efc": [
 "ok",
-""
+"asks the income range of the second PAYE band; shown fact says 270,001 to 520,000, reply is it verbatim"
 ],
 "RSET|99ba6ad5": [
 "ok",
-""
+"asks when GN 605A was published; shown fact says 13 October 2025 and effective 1 January 2026, reply states both"
 ],
 "RSET|9a187668": [
 "ok",
@@ -5282,11 +5292,11 @@
 ],
 "RSET|9aabac22": [
 "ok",
-""
+"asks how presumptive tax scales by sales; shown fact gives the bands, reply is it verbatim"
 ],
 "RSET|9ab02e45": [
 "ok",
-""
+"asks if electronics repair is barred for foreigners; shown fact says it is barred, reply says Ndiyo"
 ],
 "RSET|9b17d3d9": [
 "ok",
@@ -5318,7 +5328,7 @@
 ],
 "RSET|9d77320e": [
 "ok",
-""
+"asks if a fish-farm machine gets the initial allowance; shown fact says 50% in two parts for factory, fish-farming and hotel tourism machines, reply is it verbatim"
 ],
 "RSET|9e349ef8": [
 "ok",
@@ -5338,7 +5348,7 @@
 ],
 "RSET|9f2e7f46": [
 "ok",
-""
+"asks which offence handing a licence to a foreigner is; shown fact says an offence under GN 487A punished as a facilitator, reply states it"
 ],
 "RSET|9f62d730": [
 "ok",
@@ -5346,7 +5356,7 @@
 ],
 "RSET|a1792d9f": [
 "ok",
-""
+"asks the maximum WCF funeral cost; shown fact says the lower of actual cost and a cap set by guidelines, amount not stated, reply is it verbatim"
 ],
 "RSET|a1beaae9": [
 "ok",
@@ -5354,11 +5364,11 @@
 ],
 "RSET|a2355d70": [
 "ok",
-""
+"asks how night work is defined and the extra pay; shown fact says 20:00 to 06:00 and at least 5% of base per night hour, reply states it"
 ],
 "RSET|a25a2908": [
 "ok",
-""
+"asks if input VAT on a passenger car can be claimed; shown fact says not, with the passenger-transport exception, reply states it"
 ],
 "RSET|a3a13250": [
 "fixed",
@@ -5382,15 +5392,15 @@
 ],
 "RSET|a696e2dd": [
 "ok",
-""
+"asks which TRA certificate is attached to renew a licence; shown fact says tax clearance, reply is it verbatim"
 ],
 "RSET|a6f8b988": [
 "ok",
-""
+"asks the cap on service pay years; shown fact says up to 10 years, reply states it"
 ],
 "RSET|a7afcf58": [
 "ok",
-""
+"asks the royalty withholding; shown fact says 15%, reply states it"
 ],
 "RSET|a80bdd8a": [
 "fixed",
@@ -5446,7 +5456,7 @@
 ],
 "RSET|ae8401af": [
 "ok",
-""
+"asks the company tax rate at 500m sales; shown fact says 30% for ordinary companies, reply is it verbatim"
 ],
 "RSET|aee6ba7c": [
 "ok",
@@ -5454,7 +5464,7 @@
 ],
 "RSET|af84dce1": [
 "ok",
-""
+"asks the monthly late-return fine for a foreign company; shown fact says TZS 70,000 a month or part, reply is it verbatim"
 ],
 "RSET|af84e0e6": [
 "dropped",
@@ -5462,7 +5472,7 @@
 ],
 "RSET|afd3b093": [
 "ok",
-""
+"asks the maximum NSSF offence jail term; shown fact says two years, reply is it verbatim"
 ],
 "RSET|b005270e": [
 "ok",
@@ -5494,7 +5504,7 @@
 ],
 "RSET|b124e96a": [
 "ok",
-""
+"asks the maximum fine for a licence-renewal offence within 21 days; shown fact says TZS 10,000 for council licences and 50,000 for national, reply is it verbatim"
 ],
 "RSET|b14e3578": [
 "fixed",
@@ -5502,19 +5512,19 @@
 ],
 "RSET|b158f644": [
 "ok",
-""
+"asks who may claim input VAT between zero-rated and exempt; shown fact says zero-rated sellers can, exempt cannot, reply states it"
 ],
 "RSET|b2011465": [
 "ok",
-""
+"asks the TIN of a registered company; shown fact says the BRELA registration number, reply is it verbatim"
 ],
 "RSET|b2ec93e2": [
 "ok",
-""
+"asks how long the Commissioner General has to decide an objection; shown fact says 6 months, reply states it"
 ],
 "RSET|b306f1a5": [
 "ok",
-""
+"asks sick-leave days and unpaid-leave days; shown facts give 126 and up to 30, reply gives both"
 ],
 "RSET|b30c970e": [
 "fixed",
@@ -5530,7 +5540,7 @@
 ],
 "RSET|b38efe55": [
 "ok",
-""
+"asks how many sectors the minimum wage has; shown fact says 16, reply states it"
 ],
 "RSET|b3d3f46b": [
 "fixed",
@@ -5538,7 +5548,7 @@
 ],
 "RSET|b3fc85e6": [
 "ok",
-""
+"asks if service pay is seven days a year; shown fact says 7 days per full year up to 10 years, reply states it"
 ],
 "RSET|b418bfb5": [
 "fixed",
@@ -5554,7 +5564,7 @@
 ],
 "RSET|b495ba6f": [
 "ok",
-""
+"asks if GN 487A derives from the Business Licensing Act; shown fact says so, reply states it"
 ],
 "RSET|b5a11fff": [
 "ok",
@@ -5562,7 +5572,7 @@
 ],
 "RSET|b5ac1cc1": [
 "ok",
-""
+"asks 0.5% of what for WCF; shown fact says of total monthly wages, reply is it verbatim"
 ],
 "RSET|b5ae1989": [
 "fixed",
@@ -5582,7 +5592,7 @@
 ],
 "RSET|b797a300": [
 "ok",
-""
+"asks if a company that does not file returns can be struck off; shown fact says yes after 30 days notice, reply states it"
 ],
 "RSET|b7c6859d": [
 "ok",
@@ -5594,11 +5604,11 @@
 ],
 "RSET|b8e2b88d": [
 "ok",
-""
+"asks whom to tell and when after a worker is hurt; shown fact says employee tells employer in 2 working days, employer tells WCF in 7, reply states it"
 ],
 "RSET|b94b7b7e": [
 "ok",
-""
+"asks the withholding VAT percent for services; shown fact says 6%, reply states it"
 ],
 "RSET|b9523412": [
 "ok",
@@ -5618,7 +5628,7 @@
 ],
 "RSET|ba916261": [
 "ok",
-""
+"asks which pay elements the WCF contribution covers; shown fact says basic pay and fixed monthly allowances at 0.5%, reply is it verbatim"
 ],
 "RSET|bacf7199": [
 "fixed",
@@ -5634,7 +5644,7 @@
 ],
 "RSET|bd15ae6e": [
 "ok",
-""
+"asks whether the seller or buyer remits withheld VAT; shown fact says the buyer agent remits directly to TRA, reply is it verbatim"
 ],
 "RSET|bd1ce05c": [
 "ok",
@@ -5646,7 +5656,7 @@
 ],
 "RSET|bfca2596": [
 "ok",
-""
+"asks if GN 605A is wages and GN 487A is foreigners; shown fact says they are two separate orders, reply is it verbatim"
 ],
 "RSET|c030aa5f": [
 "ok",
@@ -5670,7 +5680,7 @@
 ],
 "RSET|c2593851": [
 "ok",
-""
+"asks what a trader with a second place does about licences; shown fact says another or subsidiary licence, reply is it verbatim"
 ],
 "RSET|c2b73a18": [
 "ok",
@@ -5678,7 +5688,7 @@
 ],
 "RSET|c2e78855": [
 "ok",
-""
+"asks the presumptive-tax sales ceiling; shown fact says 200m, reply states it"
 ],
 "RSET|c3244aac": [
 "ok",
@@ -5690,7 +5700,7 @@
 ],
 "RSET|c37df7dc": [
 "ok",
-""
+"asks the lowest and highest minimum monthly wage; shown fact says 80,000 and 765,900, reply states them"
 ],
 "RSET|c44a9408": [
 "ok",
@@ -5698,7 +5708,7 @@
 ],
 "RSET|c4a9dac5": [
 "ok",
-""
+"asks how many sectors the minimum wage covers; shown fact says 16, reply states it"
 ],
 "RSET|c4fbe103": [
 "ok",
@@ -5774,11 +5784,11 @@
 ],
 "RSET|cd01a72e": [
 "ok",
-""
+"asks how many times provisional tax is paid; shown fact says 4 instalments, reply states them"
 ],
 "RSET|cd8fba60": [
 "ok",
-""
+"asks the minimum annual-leave days per cycle; shown fact says 28 consecutive days, reply states it"
 ],
 "RSET|cdeda908": [
 "ok",
@@ -5790,7 +5800,7 @@
 ],
 "RSET|ce3d4320": [
 "ok",
-""
+"asks if a group of 20 can register a business name; shown fact says up to 20, reply is it verbatim"
 ],
 "RSET|d0e6aa3f": [
 "ok",
@@ -5802,7 +5812,7 @@
 ],
 "RSET|d15f74f4": [
 "ok",
-""
+"asks the withholding VAT percent for goods; shown fact says 3%, reply states it"
 ],
 "RSET|d20dc637": [
 "fixed",
@@ -5822,7 +5832,7 @@
 ],
 "RSET|d3d5501c": [
 "ok",
-""
+"asks the cost of a company name change; shown fact says TZS 22,000, reply states it"
 ],
 "RSET|d43e1aa0": [
 "ok",
@@ -5830,7 +5840,7 @@
 ],
 "RSET|d471914e": [
 "ok",
-""
+"asks months of pay for dismissal compensation; shown fact gives the four bands, reply lists them"
 ],
 "RSET|d49322df": [
 "ok",
@@ -5842,11 +5852,11 @@
 ],
 "RSET|d57634d8": [
 "ok",
-""
+"asks if OSHA registration has a headcount limit; shown fact says none, reply says Hapana with it"
 ],
 "RSET|d5c4218b": [
 "ok",
-""
+"asks what GN 487A is; shown fact says it lists the 15 activities non-citizens may not do, reply is it verbatim"
 ],
 "RSET|d5ce1c68": [
 "fixed",
@@ -5882,7 +5892,7 @@
 ],
 "RSET|d7a4ca21": [
 "ok",
-""
+"asks the minimum wage of a domestic worker employed by a diplomat; shown fact says TZS 328,000, reply lists the cases with it first"
 ],
 "RSET|da738a76": [
 "ok",
@@ -5914,7 +5924,7 @@
 ],
 "RSET|dda9ed52": [
 "ok",
-""
+"fragment asking the date of GN 605A; shown fact says published 13 October 2025 and effective 1 January 2026, reply states both"
 ],
 "RSET|de38b575": [
 "fixed",
@@ -5966,7 +5976,7 @@
 ],
 "RSET|e22f1d4c": [
 "ok",
-""
+"asks if GN 487A came out in July 2025; shown fact says it started on 28 July 2025, reply states it"
 ],
 "RSET|e305e186": [
 "fixed",
@@ -5990,11 +6000,11 @@
 ],
 "RSET|e4421610": [
 "ok",
-""
+"asks what GN 448Y changed for VAT; shown fact states the threshold set since 1 July 2023 under GN 448Y, reply is it verbatim"
 ],
 "RSET|e5e6c55b": [
 "ok",
-""
+"asks what IDRAS is and how it relates to a TIN; shown fact says the TIN application is made on the TRA Taxpayer Portal (IDRAS) with attachments, reply is it verbatim"
 ],
 "RSET|e6063083": [
 "ok",
@@ -6014,7 +6024,7 @@
 ],
 "RSET|e895da18": [
 "ok",
-""
+"asks the resident withholding on professional fees; shown fact says 5%, reply is it verbatim"
 ],
 "RSET|e899edf4": [
 "ok",
@@ -6026,7 +6036,7 @@
 ],
 "RSET|e9344322": [
 "ok",
-""
+"asks if government honoraria are subject to PAYE; shown fact says they are not counted for qualifying government employees, reply is it verbatim"
 ],
 "RSET|e947eb17": [
 "ok",
@@ -6050,7 +6060,7 @@
 ],
 "RSET|ea924bba": [
 "ok",
-""
+"asks when late tax payment is a crime; shown fact says it is also an offence with tiered penalties, reply is it verbatim"
 ],
 "RSET|eacaf5e7": [
 "fixed",
@@ -6086,7 +6096,7 @@
 ],
 "RSET|ebfe3b65": [
 "ok",
-""
+"asks if a business cost is deductible without an EFD receipt; shown fact requires a fiscal receipt with two exceptions, reply is it verbatim"
 ],
 "RSET|ec1208cd": [
 "ok",
@@ -6110,7 +6120,7 @@
 ],
 "RSET|ede7cc03": [
 "ok",
-""
+"asks if EFD corrections go to the Commissioner General; shown fact says report within 20 days, reply states it"
 ],
 "RSET|edecf6ca": [
 "ok",
@@ -6126,11 +6136,11 @@
 ],
 "RSET|eea03a73": [
 "ok",
-""
+"asks if the first company secretary is named at registration; shown fact says the first directors and secretary details are filed, reply is it verbatim"
 ],
 "RSET|eee3b5bd": [
 "ok",
-""
+"asks which authority issues ordinary licences; shown fact says the local council for group B, reply states it"
 ],
 "RSET|ef4029cd": [
 "fixed",
@@ -6142,11 +6152,11 @@
 ],
 "RSET|ef898ca8": [
 "ok",
-""
+"asks how licensing authorities treat licences for barred activities; shown fact says they neither issue nor renew them, reply says Hapana with the rest"
 ],
 "RSET|ef8a0cda": [
 "ok",
-""
+"asks days to be notified when the Commissioner registers me unasked; shown fact says 14 days, reply states it"
 ],
 "RSET|f0003002": [
 "ok",
@@ -6158,11 +6168,11 @@
 ],
 "RSET|f1a1538e": [
 "ok",
-""
+"asks the pension for 100% permanent disability; shown fact says 70% of wage capped at 8.4m, reply states it"
 ],
 "RSET|f202001e": [
 "ok",
-""
+"asks if services bought from abroad count to the VAT threshold; shown fact says they are included, reply states it"
 ],
 "RSET|f23cfa24": [
 "ok",
@@ -6190,7 +6200,7 @@
 ],
 "RSET|f35bc082": [
 "ok",
-""
+"asks whether withholding applies to the VAT-inclusive or VAT-exclusive value; shown fact says exclusive of VAT, reply states it"
 ],
 "RSET|f3763b15": [
 "ok",
@@ -6198,7 +6208,7 @@
 ],
 "RSET|f410366f": [
 "ok",
-""
+"asks the VAT deregistration steps; shown fact gives the 14-day request and the Commissioner's discretion, reply is it verbatim"
 ],
 "RSET|f445d547": [
 "ok",
@@ -6206,7 +6216,7 @@
 ],
 "RSET|f46bda7c": [
 "ok",
-""
+"asks if withholding VAT passes through the seller's return; shown fact says no, it goes direct to the Commissioner General, reply says Hapana"
 ],
 "RSET|f4a4b713": [
 "ok",
@@ -6222,7 +6232,7 @@
 ],
 "RSET|f4d1e7be": [
 "ok",
-""
+"asks if ELRA covers public servants; shown fact says yes except the listed forces with child-labour and discrimination rules still applying, reply states it"
 ],
 "RSET|f582fc5f": [
 "ok",
@@ -6230,7 +6240,7 @@
 ],
 "RSET|f61b5b2c": [
 "ok",
-""
+"asks if there is interest when the instalment estimate is under 80%; shown fact says yes at the statutory rate, reply is it verbatim"
 ],
 "RSET|f63a53ff": [
 "fixed",
@@ -6254,7 +6264,7 @@
 ],
 "RSET|f71b7e61": [
 "ok",
-""
+"asks the consequence of late SDL; shown fact gives interest plus monthly penalty, reply is it verbatim"
 ],
 "RSET|f7e42044": [
 "ok",
@@ -6274,7 +6284,7 @@
 ],
 "RSET|f9e663da": [
 "ok",
-""
+"asks if a GN 487A conviction cancels my residence permit; shown fact says visa and permit are cancelled after conviction, reply is it verbatim"
 ],
 "RSET|faa91069": [
 "ok",
@@ -6290,7 +6300,7 @@
 ],
 "RSET|fba8ae89": [
 "ok",
-""
+"asks which VAT-payer changes must be notified within 14 days; shown fact lists name, address, place, activity and status, reply is it verbatim"
 ],
 "RSET|fd13b26b": [
 "ok",
@@ -6306,7 +6316,7 @@
 ],
 "RSET|fe54b730": [
 "ok",
-""
+"asks the years of the 25% DSE rate; shown fact says three years, reply states it"
 ],
 "RSET|fec79ccc": [
 "ok",
