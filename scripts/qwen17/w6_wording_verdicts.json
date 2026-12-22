@@ -5,13 +5,15 @@
 "h11:employment_terms:96": "two 3-month contracts total exactly 6 months, not 'chini ya miezi 6', so the reply 'hana ulinzi' misapplies the rule; the handed non-answering fact says the same thing as the declared one",
 "h11:minwage_efd_wht_ip:61": "asks whether the SELLER's fine is 20% of sales; the declared fact states no rate (the 20% fact handed as non-answering concerns the buyer); declared key does not answer the asked figure",
 "h11:nssf:51": "handed 'non-answering' fact says the NSSF penalty is counted every month or part of a month, which answers 'does the penalty increase'; the key is not unique",
+"h11:nssf:68": "asks the PERCENTAGE paid; the declared fact only says the benefit is paid for 12 weeks and never gives a percentage: adjacent question",
 "h11:sc07_fidia:77": "the handed 'non-answering' fact is the one that equates severance with malipo ya kuachishwa kazi (it answers the naming question); declared key inverted",
 "h11:sc07_fidia:80": "asks WHEN the CMA award is paid; the declared fact gives the compensation amounts, not a payment time: adjacent question",
 "h11:sc07_fidia:90": "asks about 'uzembe mkubwa' (gross negligence); the declared fact speaks of gross misconduct or intent (utovu mkubwa wa nidhamu au makusudi): an adjacent question",
 "h11:tax_admin_income_tax:93": "the handed 'non-answering' fact states sarafu 25 = shilingi 500,000, so it answers the question; the declared key is wrong",
 "h11:vat:172": "asks whether a refused VAT refund can be reviewed; the declared fact only lists which decisions are 'tax decisions' and never says review is possible",
 "h11:vat:85": "asks when VAT regulation 14 was amended; the declared fact (VAT registration threshold GN 448Y) never mentions regulation 14 (founder reject on q20_00967)",
-"h11:vat:93": "the handed 'non-answering' fact (reduce the amount withheld on the return only with a valid certificate) also answers how the certificate is used on the return; the key is not unique"
+"h11:vat:93": "the handed 'non-answering' fact (reduce the amount withheld on the return only with a valid certificate) also answers how the certificate is used on the return; the key is not unique",
+"h11:wcf_osha:71": "vague fragment 'taarifa ya ajali kazini': the handed 'non-answering' fact (how to report: Form WCN-1, oral/written) answers it as much as the declared deadline fact; key not unique"
 },
 "fixed_answers": {
 "15a29235|19cca7c2d3|1": {
@@ -149,6 +151,26 @@
 "old": "Kusajili kampuni yenye mtaji wa hisa: hadi TZS 1,000,000: 95,000; hadi 5,000,000",
 "rule": "H11"
 },
+"566c9b94|1180359908|1": {
+"answer": "Vifaa tiba vilivyoidhinishwa na Waziri vimesamehewa VAT, pamoja na dawa muhimu za binadamu na mifugo na vifungashio; kwa hiyo hazitozwi VAT.",
+"old": "Dawa muhimu za binadamu na mifugo, vifaa tiba na vifungashio vilivyoidhinishwa n",
+"rule": "H11"
+},
+"566c9b94|542b16c234|1": {
+"answer": "Vifaa tiba vilivyoidhinishwa na Waziri vimesamehewa VAT, pamoja na dawa muhimu za binadamu na mifugo na vifungashio; kwa hiyo hazitozwi VAT.",
+"old": "Dawa muhimu za binadamu na mifugo, vifaa tiba na vifungashio vilivyoidhinishwa n",
+"rule": "H11"
+},
+"566c9b94|99dcc46032|1": {
+"answer": "Vifaa tiba vilivyoidhinishwa na Waziri vimesamehewa VAT, pamoja na dawa muhimu za binadamu na mifugo na vifungashio; kwa hiyo hazitozwi VAT.",
+"old": "Dawa muhimu za binadamu na mifugo, vifaa tiba na vifungashio vilivyoidhinishwa n",
+"rule": "H11"
+},
+"566c9b94|b4b63471c5|1": {
+"answer": "Vifaa tiba vilivyoidhinishwa na Waziri vimesamehewa VAT, pamoja na dawa muhimu za binadamu na mifugo na vifungashio; kwa hiyo hazitozwi VAT.",
+"old": "Dawa muhimu za binadamu na mifugo, vifaa tiba na vifungashio vilivyoidhinishwa n",
+"rule": "H11"
+},
 "5a9095c7|454cbb3a75|1": {
 "answer": "Hapana, si tarehe 10: michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara; ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.",
 "old": "Michango ya NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa misha",
@@ -189,6 +211,26 @@
 "old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
 },
+"616b5226|493db26dd5|1": {
+"answer": "Anwani ya Taxpayer Portal ya TRA ni taxpayerportal.tra.go.tz: unaingia kwa TIN yako, unatengeneza control number (namba ya malipo) ya deni husika, kisha unalipa kwa mobile money, benki, kadi au kituo cha malipo kilichoidhinishwa.",
+"old": "Unalipa kodi za TRA (PAYE, SDL, VAT, kodi ya zuio, kodi ya mapato) kupitia Taxpa",
+"rule": "H11"
+},
+"616b5226|5e0d53c530|1": {
+"answer": "Anwani ya Taxpayer Portal ya TRA ni taxpayerportal.tra.go.tz: unaingia kwa TIN yako, unatengeneza control number (namba ya malipo) ya deni husika, kisha unalipa kwa mobile money, benki, kadi au kituo cha malipo kilichoidhinishwa.",
+"old": "Unalipa kodi za TRA (PAYE, SDL, VAT, kodi ya zuio, kodi ya mapato) kupitia Taxpa",
+"rule": "H11"
+},
+"616b5226|5fa709b8c3|1": {
+"answer": "Anwani ya Taxpayer Portal ya TRA ni taxpayerportal.tra.go.tz: unaingia kwa TIN yako, unatengeneza control number (namba ya malipo) ya deni husika, kisha unalipa kwa mobile money, benki, kadi au kituo cha malipo kilichoidhinishwa.",
+"old": "Unalipa kodi za TRA (PAYE, SDL, VAT, kodi ya zuio, kodi ya mapato) kupitia Taxpa",
+"rule": "H11"
+},
+"616b5226|fe9c9352d2|1": {
+"answer": "Anwani ya Taxpayer Portal ya TRA ni taxpayerportal.tra.go.tz: unaingia kwa TIN yako, unatengeneza control number (namba ya malipo) ya deni husika, kisha unalipa kwa mobile money, benki, kadi au kituo cha malipo kilichoidhinishwa.",
+"old": "Unalipa kodi za TRA (PAYE, SDL, VAT, kodi ya zuio, kodi ya mapato) kupitia Taxpa",
+"rule": "H11"
+},
 "6c495bb5|22d714484d|1": {
 "answer": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.",
 "old": "Mwajiri anampa mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwan",
@@ -227,6 +269,26 @@
 "706b24d3|e5ed855654|1": {
 "answer": "Hapana: mahali pa kazi pasajiliwe OSHA kabla ya kuanza shughuli.",
 "old": "Sajili mahali pako pa kazi OSHA kabla ya kuanza shughuli.",
+"rule": "H11"
+},
+"75c3f71d|b149850f16|1": {
+"answer": "Hapana: alizeti na mbegu za mafuta zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya na karanga.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"75c3f71d|b3ef7a4a54|1": {
+"answer": "Hapana: alizeti na mbegu za mafuta zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya na karanga.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"75c3f71d|b6b48a5bbb|1": {
+"answer": "Hapana: alizeti na mbegu za mafuta zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya na karanga.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
+"rule": "H11"
+},
+"75c3f71d|d2360744a8|1": {
+"answer": "Hapana: alizeti na mbegu za mafuta zimesamehewa VAT, pamoja na: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu na nafaka ambazo hazijasindikwa; unga wa mahindi na wa ngano; korosho, kahawa, chai, pamba, katani na miwa visivyosindikwa; na soya na karanga.",
+"old": "Mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, nj",
 "rule": "H11"
 },
 "827f04e5|6d6a745f1d|1": {
@@ -342,6 +404,26 @@
 "99be13fc|f7b6d7cdc5|1": {
 "answer": "Hapana, ahirisho hili halina tarehe ya kikomo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha malipo ya VAT kwa bidhaa za mtaji zilizotengenezwa nchini, kwa fomu na njia iliyoagizwa (Sheria ya VAT).",
 "old": "Ndiyo: mtu aliyesajiliwa VAT anaomba kwa Kamishna Mkuu idhini ya kuahirisha mali",
+"rule": "H11"
+},
+"9ae4b4c8|5caabeb689|1": {
+"answer": "Sababu ya haki ni ya kweli na ya haki: tabia, uwezo, kutoelewana kazini, au mahitaji ya mwajiri; na utaratibu wa haki lazima ufuatwe. Mwajiri ndiye anayepaswa kuthibitisha hilo; asipothibitisha, kuachishwa kunahesabiwa si halali.",
+"old": "Mwajiri akikuachisha kazi, ni yeye anayepaswa kuthibitisha kwamba kuachishwa kul",
+"rule": "H11"
+},
+"9ae4b4c8|ab11ece8f6|1": {
+"answer": "Sababu ya haki ni ya kweli na ya haki: tabia, uwezo, kutoelewana kazini, au mahitaji ya mwajiri; na utaratibu wa haki lazima ufuatwe. Mwajiri ndiye anayepaswa kuthibitisha hilo; asipothibitisha, kuachishwa kunahesabiwa si halali.",
+"old": "Mwajiri akikuachisha kazi, ni yeye anayepaswa kuthibitisha kwamba kuachishwa kul",
+"rule": "H11"
+},
+"9ae4b4c8|b0174bd559|1": {
+"answer": "Sababu ya haki ni ya kweli na ya haki: tabia, uwezo, kutoelewana kazini, au mahitaji ya mwajiri; na utaratibu wa haki lazima ufuatwe. Mwajiri ndiye anayepaswa kuthibitisha hilo; asipothibitisha, kuachishwa kunahesabiwa si halali.",
+"old": "Mwajiri akikuachisha kazi, ni yeye anayepaswa kuthibitisha kwamba kuachishwa kul",
+"rule": "H11"
+},
+"9ae4b4c8|c5b3961d99|1": {
+"answer": "Sababu ya haki ni ya kweli na ya haki: tabia, uwezo, kutoelewana kazini, au mahitaji ya mwajiri; na utaratibu wa haki lazima ufuatwe. Mwajiri ndiye anayepaswa kuthibitisha hilo; asipothibitisha, kuachishwa kunahesabiwa si halali.",
+"old": "Mwajiri akikuachisha kazi, ni yeye anayepaswa kuthibitisha kwamba kuachishwa kul",
 "rule": "H11"
 },
 "9c7d9618|2634785f6b|1": {
@@ -677,6 +759,26 @@
 "e15ebcc8|d187015353|1": {
 "answer": "Mtoto akifa ndani ya mwaka, unaongezewa siku 84 za ziada za likizo ya uzazi. Likizo ya uzazi ni siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja kwa pamoja.",
 "old": "Likizo ya uzazi ni siku 84 zenye malipo; siku 100 ukizaa watoto zaidi ya mmoja k",
+"rule": "H11"
+},
+"eb27b951|0136285e2f|1": {
+"answer": "Hapana: OSHA haitoi fidia ya ajali. OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.",
+"old": "OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ",
+"rule": "H11"
+},
+"eb27b951|46ea92c9d3|1": {
+"answer": "Hapana: OSHA haitoi fidia ya ajali. OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.",
+"old": "OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ",
+"rule": "H11"
+},
+"eb27b951|e947ad6eec|1": {
+"answer": "Hapana: OSHA haitoi fidia ya ajali. OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.",
+"old": "OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ",
+"rule": "H11"
+},
+"eb27b951|fe06684b3c|1": {
+"answer": "Hapana: OSHA haitoi fidia ya ajali. OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ya ajali na magonjwa ya kazini hulipwa na WCF, ambapo mwajiri huchangia asilimia 0.5 ya mishahara. Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika.",
+"old": "OSHA husajili mahali pa kazi, hukagua na hutoa leseni ya utii kila mwaka; fidia ",
 "rule": "H11"
 },
 "ec8d687c|6d6a745f1d|1": {
@@ -1422,7 +1524,15 @@
 "ok",
 ""
 ],
+"H11|096c8e30": [
+"dropped",
+"vague fragment 'taarifa ya ajali kazini': the handed 'non-answering' fact (how to report: Form WCN-1, oral/written) answers it as much as the declared deadline fact; key not unique"
+],
 "H11|0af1adaf": [
+"ok",
+""
+],
+"H11|0ca9477d": [
 "ok",
 ""
 ],
@@ -1466,6 +1576,10 @@
 "ok",
 ""
 ],
+"H11|1892d604": [
+"ok",
+""
+],
 "H11|18be591a": [
 "ok",
 ""
@@ -1475,6 +1589,10 @@
 ""
 ],
 "H11|202a0f41": [
+"ok",
+""
+],
+"H11|232e83f9": [
 "ok",
 ""
 ],
@@ -1498,7 +1616,15 @@
 "ok",
 ""
 ],
+"H11|2617a202": [
+"ok",
+""
+],
 "H11|278c75f0": [
+"ok",
+""
+],
+"H11|281e4d03": [
 "ok",
 ""
 ],
@@ -1515,6 +1641,10 @@
 ""
 ],
 "H11|2c935d6e": [
+"ok",
+""
+],
+"H11|2d06dd13": [
 "ok",
 ""
 ],
@@ -1554,11 +1684,27 @@
 "ok",
 ""
 ],
+"H11|387a859c": [
+"ok",
+""
+],
+"H11|3997e817": [
+"ok",
+""
+],
 "H11|39b3c462": [
 "ok",
 ""
 ],
+"H11|3a45820b": [
+"ok",
+""
+],
 "H11|3f3b5043": [
+"ok",
+""
+],
+"H11|3fac5975": [
 "ok",
 ""
 ],
@@ -1574,11 +1720,19 @@
 "ok",
 ""
 ],
+"H11|41a05e63": [
+"ok",
+""
+],
 "H11|42f2d2e1": [
 "ok",
 ""
 ],
 "H11|43e5dcbd": [
+"ok",
+""
+],
+"H11|464b8e41": [
 "ok",
 ""
 ],
@@ -1602,6 +1756,10 @@
 "ok",
 ""
 ],
+"H11|4cc8dc3d": [
+"ok",
+""
+],
 "H11|4d4bf4d4": [
 "ok",
 ""
@@ -1618,6 +1776,10 @@
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
+"H11|4f75aa22": [
+"ok",
+""
+],
 "H11|503dbf51": [
 "ok",
 ""
@@ -1631,6 +1793,14 @@
 ""
 ],
 "H11|560de98e": [
+"ok",
+""
+],
+"H11|566c9b94": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|56bd5d79": [
 "ok",
 ""
 ],
@@ -1662,6 +1832,10 @@
 "ok",
 ""
 ],
+"H11|5c58995c": [
+"ok",
+""
+],
 "H11|5d10ed63": [
 "ok",
 ""
@@ -1674,11 +1848,19 @@
 "ok",
 ""
 ],
+"H11|616b5226": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
 "H11|62f34278": [
 "ok",
 ""
 ],
 "H11|63c6d550": [
+"ok",
+""
+],
+"H11|65be5310": [
 "ok",
 ""
 ],
@@ -1698,6 +1880,10 @@
 "ok",
 ""
 ],
+"H11|6f5b066a": [
+"ok",
+""
+],
 "H11|706b24d3": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
@@ -1706,7 +1892,15 @@
 "ok",
 ""
 ],
+"H11|713667a8": [
+"ok",
+""
+],
 "H11|716e3f7e": [
+"ok",
+""
+],
+"H11|7262894b": [
 "ok",
 ""
 ],
@@ -1717,6 +1911,10 @@
 "H11|751e387b": [
 "ok",
 ""
+],
+"H11|75c3f71d": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
 ],
 "H11|768fca22": [
 "ok",
@@ -1731,6 +1929,10 @@
 ""
 ],
 "H11|7b72378d": [
+"ok",
+""
+],
+"H11|7d5dce94": [
 "ok",
 ""
 ],
@@ -1786,6 +1988,10 @@
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
+"H11|8ec11fc2": [
+"ok",
+""
+],
 "H11|8f649a2d": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
@@ -1815,6 +2021,10 @@
 "the handed 'non-answering' fact is the one that equates severance with malipo ya kuachishwa kazi (it answers the naming question); declared key inverted"
 ],
 "H11|99be13fc": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
+"H11|9ae4b4c8": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
@@ -1890,11 +2100,19 @@
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
+"H11|ac9a6ab6": [
+"ok",
+""
+],
 "H11|ae9459ff": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
 ],
 "H11|af3fc10e": [
+"ok",
+""
+],
+"H11|afb1f8e0": [
 "ok",
 ""
 ],
@@ -1923,6 +2141,10 @@
 ""
 ],
 "H11|b69abcee": [
+"ok",
+""
+],
+"H11|b7f5b6cb": [
 "ok",
 ""
 ],
@@ -1962,6 +2184,14 @@
 "ok",
 ""
 ],
+"H11|bf79e605": [
+"ok",
+""
+],
+"H11|c22a178d": [
+"ok",
+""
+],
 "H11|c2393464": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
@@ -1978,6 +2208,14 @@
 "ok",
 ""
 ],
+"H11|c4b4c857": [
+"ok",
+""
+],
+"H11|c9077d5b": [
+"ok",
+""
+],
 "H11|cae093da": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
@@ -1989,6 +2227,14 @@
 "H11|cd3aad5d": [
 "dropped",
 "asks when VAT regulation 14 was amended; the declared fact (VAT registration threshold GN 448Y) never mentions regulation 14 (founder reject on q20_00967)"
+],
+"H11|ce8c9e09": [
+"ok",
+""
+],
+"H11|cee5cf03": [
+"ok",
+""
 ],
 "H11|cf0f429b": [
 "ok",
@@ -2006,11 +2252,19 @@
 "ok",
 ""
 ],
+"H11|d5434768": [
+"ok",
+""
+],
 "H11|d66f7459": [
 "ok",
 ""
 ],
 "H11|da4011e4": [
+"ok",
+""
+],
+"H11|db47f463": [
 "ok",
 ""
 ],
@@ -2054,6 +2308,10 @@
 "ok",
 ""
 ],
+"H11|eb27b951": [
+"fixed",
+"reply rewritten from the shown text (4 leg(s))"
+],
 "H11|ec932b78": [
 "dropped",
 "asks WHEN the CMA award is paid; the declared fact gives the compensation amounts, not a payment time: adjacent question"
@@ -2074,6 +2332,10 @@
 "ok",
 ""
 ],
+"H11|f2b0d476": [
+"dropped",
+"asks the PERCENTAGE paid; the declared fact only says the benefit is paid for 12 weeks and never gives a percentage: adjacent question"
+],
 "H11|f4179047": [
 "ok",
 ""
@@ -2081,6 +2343,10 @@
 "H11|f66c4f4b": [
 "fixed",
 "reply rewritten from the shown text (4 leg(s))"
+],
+"H11|f7e15a9b": [
+"ok",
+""
 ],
 "H11|f7e19a09": [
 "fixed",
@@ -2106,7 +2372,19 @@
 "ok",
 ""
 ],
+"H11|fd0d6fb9": [
+"ok",
+""
+],
 "H11|fdfde901": [
+"ok",
+""
+],
+"H12|36c09a53": [
+"ok",
+""
+],
+"H12|4ab48a8e": [
 "ok",
 ""
 ]
