@@ -1985,11 +1985,16 @@
 "152194c0": "Hapana, VAT ya burudani haidaiwi. VAT ya pembejeo ya gari la abiria, vipuri au matengenezo yake haidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo; VAT ya burudani haidaiwi.",
 "5fe4e3fd": "Ndiyo, unawasilisha ritani iliyorekebishwa. Unawasilisha ritani ya kodi mtandaoni kupitia Taxpayer Portal ya TRA, au ana kwa ana kwenye ofisi ya TRA ambako umesajiliwa. Ukikosea ritani, unawasilisha ritani iliyorekebishwa kwa njia hiyo hiyo.",
 "70007e4d": "Ndiyo. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT). Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa.",
+"72d4d2ae": "Kusajili kampuni BRELA mtandaoni: tembelea brela.go.tz au bos.brela.go.tz; ingia kwenye akaunti yako au tengeneza akaunti; chagua huduma mtandao, kisha kampuni, aina ya huduma na aina ya kampuni; jaza taarifa za kampuni; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.",
 "7d5dce94": "VAT inayodaiwa inalipwa wakati ritani inapotakiwa kuwasilishwa. Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, hata kama hana VAT ya kulipa kwa kipindi hicho. Tarehe 20 ikiangukia Jumamosi, Jumapili au sikukuu, wasilisha siku ya kazi kabla yake.",
 "826d1527": "Hapana. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).",
+"97f4a108": "Kusajili alama ya biashara au huduma BRELA mtandaoni: tembelea brela.go.tz; ingia kwenye akaunti yako ya BRELA au tengeneza akaunti; chagua huduma mtandao, kisha alama ya biashara/huduma na aina ya huduma; jaza taarifa za alama; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.",
+"995c1170": "Kusajili jina la biashara BRELA mtandaoni: tembelea brela.go.tz au bos.brela.go.tz; ingia kwenye akaunti yako au tengeneza akaunti; chagua huduma mtandao, kisha jina la biashara, aina ya huduma na aina ya jina la biashara; jaza taarifa za biashara; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.",
 "b69abcee": "Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1/580 mara idadi ya michango mara wastani wa mapato ya mwaka ya miaka mitatu ya juu kati ya miaka 10 ya mwisho. Mkupuo wa awali ni pensheni hiyo mara 12.5 mara asilimia 33, na pensheni ya kila mwezi ni pensheni hiyo mara asilimia 67 ikigawanywa kwa 12.",
 "e37cd139": "Ndiyo, jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi cha kupotosha umma. Kipimo cha kisheria ni cha ubora: jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi kwamba linaweza kupotosha umma, au halifai vinginevyo, kwa uamuzi wa Msajili (Kanuni za Makampuni 2006; Sheria ya Makampuni; Sheria ya Majina ya Biashara (Usajili)).",
-"ece900a2": "Ndiyo, kustaafu mapema kunawezekana kuanzia miaka 55 ukiwa umechangia angalau miezi 180. Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa aliyebakiza miaka 5 kufikia umri huo na aliyechangia angalau miezi 180."
+"e588674c": "Mgogoro unapelekwa CMA kwa fomu iliyowekwa, na anayepeleka anapaswa kuonyesha kwamba nakala ya ombi imetumwa kwa upande mwingine. CMA inapopokea, huteua msuluhishi, na kupanga tarehe, saa na mahali pa kikao cha usuluhishi, kisha kuwajulisha pande zote.",
+"ece900a2": "Ndiyo, kustaafu mapema kunawezekana kuanzia miaka 55 ukiwa umechangia angalau miezi 180. Umri wa kustaafu wa NSSF ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa aliyebakiza miaka 5 kufikia umri huo na aliyechangia angalau miezi 180.",
+"f3763b15": "Kusajili alama ya biashara au huduma BRELA mtandaoni: tembelea brela.go.tz; ingia kwenye akaunti yako ya BRELA au tengeneza akaunti; chagua huduma mtandao, kisha alama ya biashara/huduma na aina ya huduma; jaza taarifa za alama; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa."
 },
 "note": "",
 "reinstate_situations": {
@@ -1997,7 +2002,15 @@
 "h11:wcf_osha:80": "asks if the employer may deduct WCF from the worker; the declared fact says the employer pays and does not deduct, the old reply was the rate sentence with no yes/no lead (reply-only defect), reinstated with a Hapana lead the shown fact gives",
 "rs:employment_terms:80": "asks the paid days after the wife's death; the declared fact states 4 paid days for the death of a spouse, the old reply gave the paternity 3/7 days instead (reply-only defect), reinstated with a reply from the shown fact"
 },
+"replay_fixes": {
+"q17_16133": "Mwajiri anachangia NSSF asilimia 10 ya mshahara ghafi wa mfanyakazi, kutoka pesa zake mwenyewe; haikatwi kwenye mshahara wa mfanyakazi. Tovuti sahihi ni nssf.go.tz (si nssf.or.tz).",
+"q19_02568": "Kusajili kampuni BRELA mtandaoni: tembelea brela.go.tz au bos.brela.go.tz; ingia kwenye akaunti yako au tengeneza akaunti; chagua huduma mtandao, kisha kampuni, aina ya huduma na aina ya kampuni; jaza taarifa za kampuni; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.",
+"q19_02690": "Kusajili jina la biashara BRELA mtandaoni: tembelea brela.go.tz au bos.brela.go.tz; ingia kwenye akaunti yako au tengeneza akaunti; chagua huduma mtandao, kisha jina la biashara, aina ya huduma na aina ya jina la biashara; jaza taarifa za biashara; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.",
+"q19_02734": "Kusajili alama ya biashara au huduma BRELA mtandaoni: tembelea brela.go.tz; ingia kwenye akaunti yako ya BRELA au tengeneza akaunti; chagua huduma mtandao, kisha alama ya biashara/huduma na aina ya huduma; jaza taarifa za alama; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.",
+"q19_02738": "Kusajili alama ya biashara au huduma BRELA mtandaoni: tembelea brela.go.tz; ingia kwenye akaunti yako ya BRELA au tengeneza akaunti; chagua huduma mtandao, kisha alama ya biashara/huduma na aina ya huduma; jaza taarifa za alama; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa."
+},
 "reviewer": "clean W6 session (Claude Code), hand read; NOT founder verdicts",
+"sina_sweep_note": "all 77 replies carrying a 'Sina taarifa kuhusu' line were read against their shown facts: 1 fixed (q17_16133); 1 reject sits in valid.jsonl (q17_16272, not editable); the rest keep the line because no shown fact answers the named part",
 "swept_replay_rows": {
 "q17_01559": [
 "ok",
@@ -2083,9 +2096,77 @@
 "ok",
 "sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
 ],
+"q17_15646": [
+"ok",
+"SINA sweep read: the shown fact for the company rate is not the asked one in this row (instalment part answered), no-information line stays"
+],
+"q17_15717": [
+"ok",
+"SINA sweep read: asks when annual-leave pay is paid; no shown fact gives it"
+],
+"q17_15718": [
+"ok",
+"SINA sweep read: same as q17_15717"
+],
 "q17_15999": [
 "ok",
 "sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16019": [
+"ok",
+"SINA sweep read: same as q17_16081"
+],
+"q17_16020": [
+"ok",
+"SINA sweep read: same as q17_16081"
+],
+"q17_16021": [
+"ok",
+"SINA sweep read: same as q17_16081"
+],
+"q17_16040": [
+"ok",
+"SINA sweep read: same as q17_16081"
+],
+"q17_16047": [
+"ok",
+"SINA sweep read: same as q17_16081"
+],
+"q17_16062": [
+"ok",
+"SINA sweep read: same as q17_16081"
+],
+"q17_16066": [
+"ok",
+"SINA sweep read: same as q17_16081"
+],
+"q17_16067": [
+"ok",
+"SINA sweep read: same as q17_16081"
+],
+"q17_16070": [
+"ok",
+"SINA sweep read: same as q17_16081"
+],
+"q17_16076": [
+"ok",
+"SINA sweep read: same as q17_16081"
+],
+"q17_16079": [
+"ok",
+"SINA sweep read: same as q17_16081"
+],
+"q17_16081": [
+"ok",
+"SINA sweep read: asks the law section; the shown facts never give a section (and R44 keeps section numbers out of answer text), so the no-information line is right"
+],
+"q17_16088": [
+"ok",
+"SINA sweep read: same as q17_16081"
+],
+"q17_16091": [
+"ok",
+"SINA sweep read: same as q17_16081"
 ],
 "q17_16100": [
 "ok",
@@ -2094,6 +2175,18 @@
 "q17_16102": [
 "ok",
 "sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16133": [
+"fixed",
+"SINA-TAARIFA sweep: the reply said 'Sina taarifa kuhusu tovuti ya NSSF' while the shown fact states 'Tovuti sahihi ni nssf.go.tz (si nssf.or.tz).'; that sentence now replaces the no-information line"
+],
+"q17_16160": [
+"ok",
+"SINA sweep read: asks WHERE to get the withholding certificate; no shown fact says where, the reply gives the timing from the fact and says it has no information on the place"
+],
+"q17_16162": [
+"ok",
+"SINA sweep read: same as q17_16160"
 ],
 "q17_16173": [
 "ok",
@@ -2107,6 +2200,14 @@
 "ok",
 "sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
 ],
+"q17_16249": [
+"ok",
+"SINA sweep read: asks the earlier PAYE penalty; the shown fact gives only the current one"
+],
+"q17_16250": [
+"ok",
+"SINA sweep read: same as q17_16249"
+],
 "q17_16265": [
 "ok",
 "sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
@@ -2115,9 +2216,29 @@
 "ok",
 "sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
 ],
+"q17_16272": [
+"not changed (valid row)",
+"advisor reject (R50 #8): says no information on the previous order although the shown fact states it; the row is in valid.jsonl, which must stay byte for byte, so it is NOT edited here and the founder is asked"
+],
 "q17_16290": [
 "ok",
 "sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q17_16369": [
+"ok",
+"SINA sweep read: asks who announced the 2022 order; the shown facts name only the 2025 order's issuer"
+],
+"q17_16388": [
+"ok",
+"SINA sweep read: asks the earlier certificate procedure; the shown facts give only the current one"
+],
+"q17_16390": [
+"ok",
+"SINA sweep read: same as q17_16388"
+],
+"q17_16400": [
+"ok",
+"SINA sweep read: asks the earlier NSSF penalty; the shown fact gives only the current one, so the no-information line for the earlier one is right"
 ],
 "q17_16492": [
 "ok",
@@ -2171,9 +2292,45 @@
 "ok",
 "sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
 ],
+"q18_10557": [
+"not changed (valid row)",
+"STEPS sweep read: valid-set row, untouched (fixed yardstick); the dropped sentence is the authority's power to reduce the penalty, not a step"
+],
+"q19_00380": [
+"ok",
+"STEPS sweep read: both asked parts (the username, and what to do after forgetting the password) are answered; the dropped TIN-not-found sentence is not a step; no fix"
+],
 "q19_02215": [
 "ok",
 "sweep read (replayed v17-v19 row): the flagged word follows a one-word Ndiyo/Hapana lead or the question is multi-part answered in its own order from the shown facts; no fix"
+],
+"q19_02568": [
+"fixed",
+"STEPS sweep: asks for the steps; the last shown step sentence ('Ombi linashughulikiwa baada ya malipo kupokelewa.') was dropped from the reply, now restored verbatim after the other steps"
+],
+"q19_02586": [
+"not changed (valid row)",
+"STEPS sweep read: valid-set row, untouched (fixed yardstick); the same missing last step sentence as the fixed train rows, to be raised with the founder if the valid file is ever reopened"
+],
+"q19_02690": [
+"fixed",
+"STEPS sweep: asks for the steps; the last shown step sentence ('Ombi linashughulikiwa baada ya malipo kupokelewa.') was dropped from the reply, now restored verbatim after the other steps"
+],
+"q19_02734": [
+"fixed",
+"STEPS sweep: asks for the steps; the last shown step sentence ('Ombi linashughulikiwa baada ya malipo kupokelewa.') was dropped from the reply, now restored verbatim after the other steps"
+],
+"q19_02738": [
+"fixed",
+"STEPS sweep: asks for the steps; the last shown step sentence ('Ombi linashughulikiwa baada ya malipo kupokelewa.') was dropped from the reply, now restored verbatim after the other steps"
+],
+"q19_02834": [
+"not changed (valid row)",
+"STEPS sweep read: valid-set row, untouched (fixed yardstick); the dropped sentence is the strike notice for an interest dispute, which the question about a dismissal does not ask"
+],
+"q19_02836": [
+"not changed (valid row)",
+"STEPS sweep read: valid-set row, untouched (fixed yardstick); same as q19_02834"
 ],
 "q19_04029": [
 "ok",
@@ -2182,6 +2339,14 @@
 "q19_04257": [
 "ok",
 "LEAD sweep: the replay selection of this build no longer includes this row, so there is nothing to fix; the same wording as the new row q20_02315 was left as the approved statement (check A21 needs its own sentences in order)"
+],
+"q20_01235": [
+"ok",
+"SINA sweep read: asks whether maternity leave pays 100%; no shown fact states the employer's payment, so the no-information line is right"
+],
+"q20_02154": [
+"ok",
+"STEPS sweep read: the question asks how OSHA is involved and who pays compensation; the reply is the approved statement and answers both; the dropped sentences repeat it; no fix"
 ]
 },
 "wordings": {
@@ -2734,8 +2899,8 @@
 "asks what a citizen uses to open a BRELA account; shown fact says the NIDA number, reply is it verbatim"
 ],
 "H10|f187258a": [
-"fixed",
-"reply rewritten from the shown text (2 leg(s))"
+"ok",
+"STEPS sweep read: asks the number of months; the kept sentence gives them, the dropped sentence is the reinstatement option, not a step; no fix"
 ],
 "H10|f304e4d5": [
 "ok",
@@ -2803,7 +2968,7 @@
 ],
 "H11|0af1adaf": [
 "ok",
-"asks how to reset a forgotten Taxpayer Portal password; shown fact says reset with an OTP to the phone, reply states it"
+"STEPS sweep read: the question is how to reset the password; the kept sentence is the reset path (reset, OTP to the phone), the dropped sentences are the username rule and the TIN-not-found message, which are not steps of the reset; no fix"
 ],
 "H11|0ca9477d": [
 "ok",
@@ -3111,7 +3276,7 @@
 ],
 "H11|5c58995c": [
 "ok",
-"asks when a trademark application gets a number and how it is checked; shown fact lists the steps, reply is it verbatim"
+"STEPS sweep read: asks when the application gets its number and how it is checked; the kept sentence answers both, the dropped publication/opposition/fee sentence is a later stage nobody asked about; no fix"
 ],
 "H11|5d10ed63": [
 "ok",
@@ -3582,8 +3747,8 @@
 "LEAD sweep: asks if a similar name is refused; the old reply opened with the percentage remark, now leads with the refusal and the shown legal test"
 ],
 "H11|e588674c": [
-"ok",
-"asks the CMA steps after dismissal; shown fact says file on the set form with proof of service and CMA appoints a mediator, reply is it verbatim"
+"fixed",
+"advisor reject on q20_00660 + STEPS sweep: asks for the steps at CMA; the reply kept only the first shown sentence, now both shown step sentences (file the dispute, then CMA appoints a mediator and sets the session) verbatim"
 ],
 "H11|e6384334": [
 "ok",
@@ -3624,6 +3789,10 @@
 "H11|f2b0d476": [
 "dropped",
 "asks the PERCENTAGE paid; the declared fact only says the benefit is paid for 12 weeks and never gives a percentage: adjacent question"
+],
+"H11|f3763b15": [
+"fixed",
+"STEPS sweep: asks for the steps; the last shown step sentence ('Ombi linashughulikiwa baada ya malipo kupokelewa.') was dropped from the reply, now restored verbatim after the other steps"
 ],
 "H11|f4179047": [
 "ok",
@@ -5302,8 +5471,8 @@
 "asks the council service levy percent of turnover; shown fact says 0.25% of turnover, reply is it verbatim"
 ],
 "RSET|72d4d2ae": [
-"ok",
-"asks the online steps for a company; reply gives the shown steps"
+"fixed",
+"STEPS sweep: asks for the steps; the last shown step sentence ('Ombi linashughulikiwa baada ya malipo kupokelewa.') was dropped from the reply, now restored verbatim after the other steps"
 ],
 "RSET|7303c1fb": [
 "ok",
@@ -5662,8 +5831,8 @@
 "asks what a 100,000 individual fine for a late return is for; shown fact says the monthly late penalty of 100,000 for individuals, reply states it"
 ],
 "RSET|97f4a108": [
-"ok",
-"asks online trademark steps; reply gives the shown steps"
+"fixed",
+"STEPS sweep: asks for the steps; the last shown step sentence ('Ombi linashughulikiwa baada ya malipo kupokelewa.') was dropped from the reply, now restored verbatim after the other steps"
 ],
 "RSET|980d994e": [
 "ok",
@@ -5682,8 +5851,8 @@
 "asks the temporary-disability percent of monthly wage; shown fact says 70%, reply states it"
 ],
 "RSET|995c1170": [
-"ok",
-"asks the online steps for a business name; reply gives the shown steps"
+"fixed",
+"STEPS sweep: asks for the steps; the last shown step sentence ('Ombi linashughulikiwa baada ya malipo kupokelewa.') was dropped from the reply, now restored verbatim after the other steps"
 ],
 "RSET|99684efc": [
 "ok",

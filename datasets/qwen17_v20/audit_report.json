@@ -1,5 +1,5 @@
 {
- "rows": 10039,
+ "rows": 10038,
  "checks": {
   "A1_answer_numbers_in_facts": {
    "failures": 0,
@@ -343,13 +343,13 @@
  ],
  "dataset_checks": {
   "H14_abstain_ceiling": {
-   "answer_rows": 2419,
+   "answer_rows": 2418,
    "abstain_rows": 469,
-   "share": 0.1939,
+   "share": 0.194,
    "ceiling": 0.2,
    "ok": true
   }
  },
- "dataset_sha256": "a0e37a5848801a979fa749aa409480a465d3c92410fad05d917ebed6dde2e320",
+ "dataset_sha256": "1bc0280197f09202b86d3a90e2ee3a6f5a9ad44614d7fa60630251d44647aef2",
  "capture_date_rows": 57
 }

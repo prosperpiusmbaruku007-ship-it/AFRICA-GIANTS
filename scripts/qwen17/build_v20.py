@@ -303,6 +303,7 @@ def main(argv=None):
     _man = json.load(io.open(os.path.join(REPO, "eval", "sealed_v20", "MANIFEST.json"), encoding="utf-8"))             # hashes only
     _PG_FLAGGED = set(json.load(io.open(os.path.join(HERE, "w6_paraphrase_flagged.json"), encoding="utf-8"))["question_hashes"])
     _SV20_HASHES = set(_man["question_hashes_sha256_of_normalised_text"]) | set(_man["safety_message_hashes_sha256_of_normalised_text"])
+    verb_rows, verb_sits = collections.Counter(), collections.defaultdict(set)                  # every verbatim-check drop, counted by rule (founder 2026-12-22: never silent)
     verdicts = json.load(io.open(os.path.join(HERE, "w6_wording_verdicts.json"), encoding="utf-8"))   # the hand read (clean W6 session; the assistant's own verdicts, NOT the founder's): per-wording ok / fixed / dropped with a reason
     FIXED = dict(verdicts["fixed_answers"])
     FIXED_BY_Q = verdicts.get("fixed_by_question", {})
@@ -359,6 +360,9 @@ def main(argv=None):
                         _fh.write(json.dumps({"q": r["question"], "why": w, "sit": s.id, "a": r["answer"][:120]}, ensure_ascii=False) + chr(10))
                 if w:
                     drop_reason[w] += 1
+                    if w == "check_row:not_verbatim":
+                        verb_rows[s.rule] += 1
+                        verb_sits[s.rule].add(s.id)
                     if w == "sealed_v20_exact_hash":
                         sv20_hits.append(r.get("template") or "?")
                     if req:
@@ -529,9 +533,10 @@ def _assemble(L):
     BV19.apply_selection_fixes(B, AD, L["VS"], old_train, post)
     BV.post_fix(B, old_train, post)
     BV19.apply_part_fixes(B, AD, L["VP"], old_train, post)
+    _rf = dict(R50_REPLAY_FIXES, **json.load(io.open(os.path.join(HERE, "w6_wording_verdicts.json"), encoding="utf-8")).get("replay_fixes", {}))
     for r in old_train:                                                                # R50 sample #13 (founder 2026-12-22) and the served Act name, in the REPLAYED rows (valid is never touched)
-        if r.get("id") in R50_REPLAY_FIXES:
-            new = R50_REPLAY_FIXES[r["id"]]
+        if r.get("id") in _rf:
+            new = _rf[r["id"]]
             r["answer"] = new
             r["messages"][-1] = {"role": "assistant", "content": json.dumps({"covers": True, "answer": new}, ensure_ascii=False)}
             post["r50_replay_fix"] += 1
@@ -642,6 +647,14 @@ def _retrieval_finding(L):
             "unexpected_absent_from_top4": sum(1 for u in unexpected if not any(u["declared_in_top4_rank"])), "unexpected": unexpected}
 
 
+def _fixed_wordings_not_in_final(L):
+    """Wordings the hand read marked 'fixed' that are NOT in the final new rows (the fixed reply failed the verbatim check or another filter, so the situation was dropped; founder 2026-12-22: reported, not repaired this round). -> {by_rule, count}"""
+    V = json.load(io.open(os.path.join(HERE, "w6_wording_verdicts.json"), encoding="utf-8"))
+    have = {(r.get("w6_rule"), hashlib.sha1(r["question"].strip().lower().encode()).hexdigest()[:8]) for r in L["new_train_rows"] + L["new_withheld_rows"] if r["kind"] == "answer"}
+    miss = [tuple(k.split("|")) for k, v in V["wordings"].items() if v[0] == "fixed" and tuple(k.split("|")) not in have]
+    return {"count": len(miss), "by_rule": dict(collections.Counter(k[0] for k in miss))}
+
+
 def _write(L):
     B, AD, O, G, C = L["B"], L["AD"], L["O"], L["G"], L["C"]
     out_dir, old_valid = L["out_dir"], L["old_valid"]
@@ -705,7 +718,7 @@ def _write(L):
            "h11": {"abstain_rows": len(h11_ab), "answer_rows": len(h11_an), "band_high_share_abstain": round(band_ab, 3), "band_high_share_answer": round(band_an, 3)},
            "h12": {"one_fact_abstain": len(one_ab), "one_fact_answer": len(one_an)}, "sub_pattern_split": {"%s|%s|%s" % k: v for k, v in sorted(sub.items())}, "h13_withheld": h13, "register_balance": L["regrep"],
            "skipped_by_reason": {k: len(v) for k, v in sorted(C.skipped.items())}, "skipped_ids": {k: v for k, v in sorted(C.skipped.items()) if k in ("polar_no_lead", "mined_distractor_confusable")},
-           "row_drop_reasons": dict(L["drop_reason"]), "paraphrase_guard_dropped": L["npg"], "near_duplicate_of_valid_dropped": len(L["leak"]), "safety_replay_fill": L["sfill_rep"], "situations_dropped_after_final_filters": L["broken"], "new_rows_dropped_by_the_final_audit": L["final_audit_dropped"], "valid_rows_dropped": L.get("valid_dropped", []), "triple_decisions": L["dec"], "replay_to_floor": {"families_topped_up": L["topup"], "replay_rows_total": len(L["replay"]), "train_total": len(L["train"])}, "sealed_v20_manifest_hash_drops": {"rows": len(L["sv20_hits"]), "authored_template_ids": sorted(set(L["sv20_hits"])), "note": "dropped by one-way hash match against eval/sealed_v20/MANIFEST.json; the sealed text was never opened"}, "scope_trap_rebalance": L.get("st_rebalance"), "key_audit_dropped_situations": L.get("key_dropped"), "gold_fixes_applied": dict(L.get("post") or {}).get("w6_gold_fix", 0), "a27_reorder_touched": L["GC"].REORDERED, "verdict_overrides_applied": dict(L.get("post") or {}).get("w6_verdict_override", 0), "verdict_file_drops": len(json.load(io.open(os.path.join(HERE, "w6_wording_verdicts.json"), encoding="utf-8"))["drop_situations"]), "replay_abstain_surplus_trim": L.get("replay_trim"), "h11_band_trim": L.get("h11_trim_rep"), "ceiling_answer_fill": L.get("fill_rep"),
+           "row_drop_reasons": dict(L["drop_reason"]), "paraphrase_guard_dropped": L["npg"], "near_duplicate_of_valid_dropped": len(L["leak"]), "safety_replay_fill": L["sfill_rep"], "situations_dropped_after_final_filters": L["broken"], "new_rows_dropped_by_the_final_audit": L["final_audit_dropped"], "valid_rows_dropped": L.get("valid_dropped", []), "triple_decisions": L["dec"], "replay_to_floor": {"families_topped_up": L["topup"], "replay_rows_total": len(L["replay"]), "train_total": len(L["train"])}, "sealed_v20_manifest_hash_drops": {"rows": len(L["sv20_hits"]), "authored_template_ids": sorted(set(L["sv20_hits"])), "note": "dropped by one-way hash match against eval/sealed_v20/MANIFEST.json; the sealed text was never opened"}, "scope_trap_rebalance": L.get("st_rebalance"), "key_audit_dropped_situations": L.get("key_dropped"), "gold_fixes_applied": dict(L.get("post") or {}).get("w6_gold_fix", 0), "a27_reorder_touched": L["GC"].REORDERED, "verdict_overrides_applied": dict(L.get("post") or {}).get("w6_verdict_override", 0), "verdict_file_drops": len(json.load(io.open(os.path.join(HERE, "w6_wording_verdicts.json"), encoding="utf-8"))["drop_situations"]), "replay_abstain_surplus_trim": L.get("replay_trim"), "verbatim_check_drops": {"rows_by_rule": dict(L["verb_rows"]), "situations_by_rule": {k: sorted(v) for k, v in L["verb_sits"].items()}}, "verdict_fixed_wordings_not_in_final": _fixed_wordings_not_in_final(L), "h11_band_trim": L.get("h11_trim_rep"), "ceiling_answer_fill": L.get("fill_rep"),
            "retrieval_finding": _retrieval_finding(L), "nnk_wordings_unread_by_production_readers": sorted(i["id"] for i in L["items"] if i.get("amount_unread_by_production_readers")), "problems": problems}
     os.makedirs(out_dir, exist_ok=True)
     rep["valid_rows_dropped"] = []                                                  # the VALID split is kept byte for byte (brief section 5); nothing is ever dropped from it
