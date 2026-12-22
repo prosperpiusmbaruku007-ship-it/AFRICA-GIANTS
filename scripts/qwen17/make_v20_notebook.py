@@ -40,6 +40,52 @@ SEALED_SAFETY_PATH, SEALED_SAFETY_SHA256 = "frozen/safety_v20.jsonl", "afbb9314c
 NEW_PINNED = ["scripts/qwen17/eval_worker_v20.py", "scripts/qwen17/eval_sealed_v20.py", "scripts/qwen17/stage2_v20_report.py", "scripts/qwen17/decision_rules_v20.py", "scripts/qwen17/tier2_w5.py", "scripts/qwen17/make_v20_notebook.py"]
 
 
+
+# ================================================================================================================================ SMOKE MODE (founder, 2026-12-22): the same notebook on the v19 adapter and NON-SEALED fixtures, so it can run BEFORE v20 exists
+SMOKE_OUT = os.path.join(REPO, "qwen17_kaggle", "eval_vllm_awq_v20_SMOKE_qwen17.ipynb")
+SMOKE_LABEL = "SMOKE_qwen17_v20"                     # a label no real stage-2 record uses; the stage-2-once check therefore finds nothing and the real label is never touched
+SMOKE_ADAPTER = {"repo": "prospAprospA007/africa-giants-adapter-v17", "subdir": "adapter_v19", "revision": "404c012c5683e1a18e210a7a606663472d5138a6",
+                 "weights": "d2f04b5708a0a3dcd8495914223d4e7c7ea35a7381a5f3c665fd26fd565b0149"}      # docs/decisions/2026-12-18_v19_topup_candidate.json (read-only)
+SMOKE_ANSWERS, SMOKE_SAFETY, SMOKE_H13 = "eval/smoke_v20/answers_smoke.jsonl", "eval/smoke_v20/safety_smoke.jsonl", "eval/smoke_v20/h13_smoke.jsonl"
+
+C1_SMOKE_EXTRA = """
+# ---- SMOKE (PRE-FILLED, do not edit): THIS NOTEBOOK IS A SMOKE RUN. v19 adapter (read-only), NON-SEALED fixtures only, results NEVER counted and never uploaded. It does not know any sealed repo, path or hash.
+SMOKE = True
+ADAPTER_WEIGHTS_SHA256 = "__WSHA__"       # the v19 adapter's weights (a stand-in: the point is to exercise the pin check)
+SEALED_REPO = None
+SEALED_ANSWERS_SHA256 = SEALED_SAFETY_SHA256 = None
+INDEX_TEXT_SHA256 = "__IDX_TEXT__"
+INDEX_EMB_SHA256  = "__IDX_EMB__"
+INDEX_ROWS_DIGEST = "__IDX_DIGEST__"
+INDEX_HF_COMMIT   = "__IDX_HF__"
+INDEX_ROWS        = __IDX_ROWS__
+"""
+
+C3_SMOKE = r"""
+# ---- CELL 3, last block (SMOKE): the NON-SEALED fixtures, committed in the repo (eval/smoke_v20). NO sealed file is downloaded, named or read: eval_sealed_v20.guard_path REFUSES a sealed file in smoke mode.
+SEALED_PRIVATE_DIR = "/tmp/smoke_v20_private"; os.makedirs(SEALED_PRIVATE_DIR, exist_ok=True)
+SEALED_LOCAL = REPO_DIR + "/__SMOKE_ANSWERS__"
+SEALED_SAFETY_LOCAL = REPO_DIR + "/__SMOKE_SAFETY__"
+H13_PATH = REPO_DIR + "/__SMOKE_H13__"
+sys.path.insert(0, REPO_DIR + "/scripts/qwen17"); sys.path.insert(0, REPO_DIR + "/scripts"); sys.path.insert(0, REPO_DIR)
+import eval_sealed_v20 as SV
+SV.load_answers = lambda p, sha=None: SV.load_answers_smoke(p)        # the report cells call the sealed loaders by these names; in smoke they read the fixtures
+SV.load_safety = lambda p, sha=None: SV.load_safety_smoke(p)
+assert len(SV.load_answers(SEALED_LOCAL)) == 10 and len(SV.load_safety(SEALED_SAFETY_LOCAL)) == 10
+print("SMOKE: 10 non-sealed answer items and 10 non-sealed safety items loaded from eval/smoke_v20; NO sealed file is read; results are never counted")
+""".replace("__SMOKE_ANSWERS__", SMOKE_ANSWERS).replace("__SMOKE_SAFETY__", SMOKE_SAFETY).replace("__SMOKE_H13__", SMOKE_H13)
+
+C7_SMOKE_NEW = """# SMOKE: NOTHING IS UPLOADED to any repo. Results stay in /kaggle/working/SMOKE_RESULTS (a scratch folder marked SMOKE), never counted, in no stage-2 record.
+import shutil as _sh
+_SM = WORK + "/SMOKE_RESULTS"; os.makedirs(_SM, exist_ok=True)
+open(_SM + "/DO_NOT_COUNT.txt", "w").write("SMOKE RUN of the v20 stage-2 notebook on the v19 adapter and NON-SEALED fixtures. These files are NOT a stage-2 result and must never be cited as one.\\n")
+for _f in os.listdir(WORK):
+    if _f.endswith(".json") and ("stage2_v20" in _f or "sealed_v20" in _f or "eval_report" in _f or "judge" in _f):
+        _sh.copy(os.path.join(WORK, _f), _SM)
+print("SMOKE: nothing uploaded; results copied to", _SM, "(marked DO_NOT_COUNT)")
+"""
+
+
 def refuse_unless_pinned(revision=None, weights=None):
     rev = ADAPTER_REVISION if revision is None else revision
     w = ADAPTER_WEIGHTS_SHA256 if weights is None else weights
@@ -52,6 +98,7 @@ def refuse_unless_pinned(revision=None, weights=None):
 
 C1_EXTRA = '''
 # ---- v20 stage 2 (PRE-FILLED, do not edit): the adapter, the sealed sets and the index pins
+SMOKE = False                              # the real stage-2 notebook (the smoke notebook sets True and reads only committed non-sealed fixtures)
 ADAPTER_WEIGHTS_SHA256 = "__WSHA__"       # sha256 of adapter_model.safetensors at ADAPTER_REVISION (checked after the download, before any model loads)
 SEALED_REPO       = "__SEALED_REPO__"     # PRIVATE dataset repo; read with the AFRICA_GIANTS secret, ONCE per label, by this notebook only
 SEALED_ANSWERS_PATH, SEALED_ANSWERS_SHA256 = "__A_PATH__", "__A_SHA__"
@@ -83,6 +130,7 @@ print("v20 adapter weights pinned: sha256 %s at revision %s" % (_w[:12], ADAPTER
 C3_SEALED = r'''
 # ---- CELL 3, last block (v20 stage 2): BOTH SEALED FILES. Downloaded NOW to a directory OUTSIDE /kaggle/working, sha256 asserted BEFORE a row is parsed. Nothing sealed is ever printed.
 SEALED_PRIVATE_DIR = "/tmp/sealed_v20_private"; os.makedirs(SEALED_PRIVATE_DIR, exist_ok=True)
+H13_PATH = REPO_DIR + "/datasets/qwen17_v20/withheld_h13.jsonl"
 from huggingface_hub import hf_hub_download
 SEALED_LOCAL = hf_hub_download(SEALED_REPO, SEALED_ANSWERS_PATH, repo_type="dataset", token=TOKEN, local_dir="/tmp/sealed_v20")
 SEALED_SAFETY_LOCAL = hf_hub_download(SEALED_REPO, SEALED_SAFETY_PATH, repo_type="dataset", token=TOKEN, local_dir="/tmp/sealed_v20")
@@ -137,7 +185,7 @@ except Exception as _e:
     print("!! the sealed safety block could not be scored (%s): its limbs CANNOT EVALUATE" % type(_e).__name__)
 if TIER2 is not None:
     _limbs = R20.build_limbs(REPO_DIR, [WORK + "/eval_out_gpu0", WORK + "/eval_out_gpu1"], STACK, TIER2, _sb, (SEALED or {}).get("footer_beside_N5"))
-_wh = [json.loads(l) for l in open(REPO_DIR + "/datasets/qwen17_v20/withheld_h13.jsonl", encoding="utf-8") if l.strip()]
+_wh = [json.loads(l) for l in open(H13_PATH, encoding="utf-8") if l.strip()]
 _hp = {}
 for _d in (WORK + "/eval_out_gpu0", WORK + "/eval_out_gpu1"):
     _f = _d + "/h13_predictions_%s.json" % STACK
@@ -168,28 +216,37 @@ def _swap(src, old, new):
     return src.replace(old, new)
 
 
-def _c1(c1, rev, wsha):
+def _c1(c1, rev, wsha, smoke=False):
     out = []
     for line in c1.split("\n"):
         key = line.split("=")[0].strip() if "=" in line else ""
-        if key == "STACK":
+        if smoke and key == "SUITES_GPU0":
+            line = 'SUITES_GPU0 = ["valid_split", "safety_probe", "gate400_a", "sealed_v20_a", "h13_withheld"]      # SMOKE: a small subset, so every v20 code path runs once on a short clock'
+        elif smoke and key == "SUITES_GPU1":
+            line = 'SUITES_GPU1 = ["gate400_b", "sealed_v20_b", "sealed_v20_safety"]'
+        elif smoke and key == "VALID_LIMIT":
+            line = 'VALID_LIMIT      = 40                                               # SMOKE: the first 40 valid rows'
+        elif smoke and key == "GATE_LIMIT":
+            line = 'GATE_LIMIT       = 10                                               # SMOKE: 10 gate questions per shard'
+        elif key == "STACK":
             line = 'STACK            = "vllm_awq"            # PRE-FILLED (decision A, 2026-12-22): do not edit'
         elif key == "ADAPTER_REPO":
-            line = 'ADAPTER_REPO     = "%s"     # PRE-FILLED: the NEW private v20 adapter repo (decision G)' % ADAPTER_REPO
+            line = 'ADAPTER_REPO     = "%s"     # PRE-FILLED: %s' % ((SMOKE_ADAPTER["repo"], "SMOKE: the v19 adapter repo (READ-ONLY)") if smoke else (ADAPTER_REPO, "the NEW private v20 adapter repo (decision G)"))
         elif key == "ADAPTER_SUBDIR":
-            line = 'ADAPTER_SUBDIR   = "%s"                       # PRE-FILLED' % ADAPTER_SUBDIR
+            line = 'ADAPTER_SUBDIR   = "%s"                       # PRE-FILLED' % (SMOKE_ADAPTER["subdir"] if smoke else ADAPTER_SUBDIR)
         elif key == "ADAPTER_REVISION":
             line = 'ADAPTER_REVISION = "%s"            # PRE-FILLED: the Hugging Face commit of adapter_v20' % rev
         elif key == "LABEL":
-            line = 'LABEL            = "%s"                                   # a NEW label: each hold-out is scored once per label, and the sealed sets are read once per label' % LABEL
-        elif key == "SUITES_GPU1":
+            line = 'LABEL            = "%s"                                   # a NEW label: each hold-out is scored once per label, and the sealed sets are read once per label' % (SMOKE_LABEL if smoke else LABEL)
+        elif key == "SUITES_GPU1" and not smoke:
             assert '"gate400_b"]' in line
             line = line.replace('"gate400_b"]', '"gate400_b", "sealed_v20_b", "sealed_v20_safety"]', 1)
-        elif key == "SUITES_GPU0":
+        elif key == "SUITES_GPU0" and not smoke:
             assert '"gate400_a"]' in line
             line = line.replace('"gate400_a"]', '"gate400_a", "sealed_v20_a", "h13_withheld"]', 1)
         out.append(line)
-    extra = (C1_EXTRA.replace("__WSHA__", wsha).replace("__SEALED_REPO__", SEALED_REPO).replace("__A_PATH__", SEALED_ANSWERS_PATH).replace("__A_SHA__", SEALED_ANSWERS_SHA256).replace("__S_PATH__", SEALED_SAFETY_PATH)
+    base_extra = C1_SMOKE_EXTRA if smoke else C1_EXTRA
+    extra = (base_extra.replace("__WSHA__", wsha).replace("__SEALED_REPO__", SEALED_REPO).replace("__A_PATH__", SEALED_ANSWERS_PATH).replace("__A_SHA__", SEALED_ANSWERS_SHA256).replace("__S_PATH__", SEALED_SAFETY_PATH)
              .replace("__S_SHA__", SEALED_SAFETY_SHA256).replace("__IDX_TEXT__", INDEX_TEXT_SHA256).replace("__IDX_EMB__", INDEX_EMB_SHA256).replace("__IDX_DIGEST__", INDEX_ROWS_DIGEST).replace("__IDX_HF__", INDEX_HF_COMMIT)
              .replace("__IDX_ROWS__", str(INDEX_ROWS)))
     return "\n".join(out) + extra
@@ -202,32 +259,41 @@ def pins():
     return p
 
 
-def build(out_path=None, revision=None, weights=None):
-    rev, wsha = refuse_unless_pinned(revision, weights)                       # BEFORE anything else: no notebook is built, let alone written, without both pins
+def build(out_path=None, revision=None, weights=None, smoke=False):
+    if smoke:
+        rev, wsha = refuse_unless_pinned(SMOKE_ADAPTER["revision"], SMOKE_ADAPTER["weights"])     # the SMOKE notebook is pinned to the v19 adapter, so it needs nothing from v20 training
+    else:
+        rev, wsha = refuse_unless_pinned(revision, weights)                       # BEFORE anything else: no notebook is built, let alone written, without both pins
     cells = []
     for i, src in enumerate(M.CELLS):
         if i == 0:
-            src = _c1(src, rev, wsha)
+            src = _c1(src, rev, wsha, smoke)
         if i == 1:
             src = src + chr(10) + C2_PINS
         if i == 2:
-            src = src + chr(10) + M.C3C.replace("__SMOKE_REPO__", M.SMOKE_REPO) + chr(10) + C3_SEALED
+            src = src + chr(10) + M.C3C.replace("__SMOKE_REPO__", M.SMOKE_REPO) + chr(10) + (C3_SMOKE if smoke else C3_SEALED)
         if i == 3:
             pass
         if i == 4:
             src = _swap(src, '"gate_limit": GATE_LIMIT or None, "device": 0}', '"gate_limit": GATE_LIMIT or None, "device": 0, "sealed_path": SEALED_LOCAL, "sealed_safety_path": SEALED_SAFETY_LOCAL, "sealed_private_dir": SEALED_PRIVATE_DIR, '
-                                                                          '"withheld_path": REPO_DIR + "/datasets/qwen17_v20/withheld_h13.jsonl"}')
+                                                                          '"withheld_path": H13_PATH, "smoke": SMOKE}')
             src = _swap(src, '/scripts/qwen17/eval_worker.py"', '/scripts/qwen17/eval_worker_v20.py"')
         if i == 5:
             src = _swap(src, "new = DR.collect(", C6_SEALED + "new = DR.collect(")
             src = _swap(src, "RESULT = DR.stage2_decision(new, base)", C6_DECISION.rstrip("\n"))
         if i == 6:
-            src = src + chr(10) + C7_REPLIES
+            if smoke:
+                a = src.index("try:" + chr(10) + "    UP = RU.upload_run")
+                e = src.index("UPLOAD FAILED", a)
+                e = src.index(chr(10), e)
+                src = src[:a] + C7_SMOKE_NEW.rstrip(chr(10)) + src[e:]                       # NOTHING is uploaded in a smoke run
+            else:
+                src = src + chr(10) + C7_REPLIES
         src = src.replace("__PINS__", json.dumps(pins(), indent=1))
         lines = src.split("\n")
         cells.append({"cell_type": "code", "metadata": {}, "source": [l + "\n" for l in lines[:-1]] + [lines[-1]], "outputs": [], "execution_count": None})
     nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
-    out_path = out_path or OUT
+    out_path = out_path or (SMOKE_OUT if smoke else OUT)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with io.open(out_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(nb, f, ensure_ascii=False, indent=1)
@@ -236,5 +302,5 @@ def build(out_path=None, revision=None, weights=None):
 
 
 if __name__ == "__main__":
-    nb, path = build()
+    nb, path = build(smoke="--smoke" in sys.argv)
     print("wrote", path, "|", len(nb["cells"]), "cells")

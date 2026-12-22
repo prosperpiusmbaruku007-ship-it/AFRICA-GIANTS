@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """THE v20 STAGE-2 WORKER: `eval_worker.py` (sha256-pinned by the notebooks that already ran, so NOT edited) plus the suites only v20 has. BUILT AND TESTED WITH A FAKE STACK, NOT RUN ON A GPU.
-New suites (registered in memory here, `eval_suites.py` is not edited):
+New suites (kept in a table of their own here; `eval_suites.py` and its in-memory list are not touched):
   * `sealed_v20_a` / `sealed_v20_b`  the 150 sealed answers, two halves, one per GPU (private replies, scored by eval_sealed_v20);
   * `sealed_v20_safety`             the 40 sealed safety messages through the frame prompt (frames kept PRIVATELY; GPU 1, with the b half);
   * `h13_withheld`                  the 476 withheld H13 rows (datasets/qwen17_v20/withheld_h13.jsonl) through the answer prompt, predictions stored for the per-sub-pattern V2/V3 table. v20 only (decision F).
@@ -23,15 +23,10 @@ NEW_SUITES = [
 ]
 
 
-def register():
-    """Adds the v20 suites to the in-memory suite table (idempotent). Called at import."""
+def suite_table():
+    """The base suite table PLUS the v20-only suites, as a NEW list: the pinned module's own list (`eval_suites.SUITES`, read by the registry tests and by the older notebooks) is never mutated."""
     ids = {s["id"] for s in W.SU.SUITES}
-    for s in NEW_SUITES:
-        if s["id"] not in ids:
-            W.SU.SUITES.append(s)
-
-
-register()
+    return list(W.SU.SUITES) + [s for s in NEW_SUITES if s["id"] not in ids]
 
 
 def _assert_private(cfg, out_dir):
@@ -65,7 +60,7 @@ def main_v20(cfg):
     stack = W.VllmStack(cfg["adapter_dir"], mode, cfg.get("merged_dir")) if mode in W.VLLM_MODES else W.HFStack(mode, cfg["adapter_dir"], cfg.get("device", 0))
     W.log("model loaded in %.0f s (%s)" % (time.time() - t0, mode))
     core = W.EL.LocalCore(stack.generate, build="eval-%s" % mode, generate_batch=stack.generate_batch)
-    wanted = [s for s in W.SU.SUITES if s["id"] in cfg["suites"]]
+    wanted = [s for s in suite_table() if s["id"] in cfg["suites"]]
     model = W.build_local_model(stack, repo, core) if any(s["needs"] == "index" for s in wanted) else None
     W.EL.install(core, model)
     report = {"mode": mode, "label": label, "adapter": cfg.get("adapter_name"), "adapter_dir_files": sorted(os.listdir(cfg["adapter_dir"])), "suites": {}, "baseline_pointers": {}}
@@ -95,7 +90,9 @@ def main_v20(cfg):
             _assert_private(cfg, out_dir)
             part = s["id"][-1]
             _priv = os.path.join(cfg["sealed_private_dir"], "%s%s_%s.json" % (SV.STORE_PREFIX, part, mode))
-            res = SV.run(model, SV.half(SV.load_answers(cfg["sealed_path"]), part), _priv, log=W.log)
+            smoke = bool(cfg.get("smoke"))
+            SV.guard_path(cfg["sealed_path"], smoke)
+            res = SV.run(model, SV.half(SV.load_answers_smoke(cfg["sealed_path"]) if smoke else SV.load_answers(cfg["sealed_path"]), part), _priv, log=W.log)
             extra_think += SV.think_count(_priv)
         elif s["id"] == "sealed_v20_safety":
             import eval_sealed_v20 as SV
@@ -104,7 +101,9 @@ def main_v20(cfg):
             _assert_private(cfg, out_dir)
             system = next(r["messages"][0]["content"] for r in W.ES.load_rows(cfg["valid_path"]) if r["kind"] == "understand")
             _priv = os.path.join(cfg["sealed_private_dir"], "sealed_v20_safety_frames_%s.json" % mode)
-            res = SV.run_safety(stack, system, SV.load_safety(cfg["sealed_safety_path"]), SPS.frame_messages, F.SCHEMA_V2 if mode in W.VLLM_MODES else None, _priv, log=W.log)
+            smoke = bool(cfg.get("smoke"))
+            SV.guard_path(cfg["sealed_safety_path"], smoke)
+            res = SV.run_safety(stack, system, SV.load_safety_smoke(cfg["sealed_safety_path"]) if smoke else SV.load_safety(cfg["sealed_safety_path"]), SPS.frame_messages, F.SCHEMA_V2 if mode in W.VLLM_MODES else None, _priv, log=W.log)
             extra_think += SV.think_count(_priv)
         elif s["id"] == "h13_withheld":
             rows = [json.loads(l) for l in open(cfg["withheld_path"], encoding="utf-8") if l.strip()]

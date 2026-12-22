@@ -170,3 +170,46 @@ def score_safety(rows, preds, p_pos, tau):
            "unparsed_frame_ids": sorted(unparsed), "tau": tau}
     assert_no_plaintext_safety(out, rows)
     return out
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ SMOKE mode (NON-SEALED fixtures only; never counted)
+SMOKE_DIR = os.path.join("eval", "smoke_v20")
+
+
+def guard_path(path, smoke):
+    """SMOKE reads ONLY files under a directory named `smoke_v20` whose sha256 is neither frozen sealed file's; a real run refuses any path that mentions `smoke`. A sealed file can therefore never be read by a smoke run, nor a fixture by a real one."""
+    p = os.path.abspath(path).replace("\\", "/").lower()
+    if smoke:
+        assert "/smoke_v20/" in p, "a SMOKE run reads only the committed fixtures under eval/smoke_v20 (refused: %s)" % os.path.basename(path)
+        assert "sealed" not in p, "a SMOKE run never reads a path that names a sealed set"
+        assert sha256_file(path) not in (ANSWERS_SHA256, SAFETY_SHA256), "this file IS a frozen sealed file: a SMOKE run refuses to read it"
+    else:
+        assert "smoke" not in p, "a real stage-2 run never reads a SMOKE fixture"
+    return path
+
+
+def load_answers_smoke(path):
+    """The ~10 NON-SEALED smoke answer items (same schema as the sealed file; composition free but all three blocks present). Schema and block checks only."""
+    guard_path(path, True)
+    rows = [json.loads(l) for l in io.open(path, encoding="utf-8") if l.strip()]
+    for r in rows:
+        miss = [k for k in V19.REQUIRED if not isinstance(r.get(k), str) or not r.get(k).strip()]
+        assert not miss, "a smoke row (id %r) lacks %s" % (str(r.get("id"))[:20], miss)
+    ids = [r["id"] for r in rows]
+    assert len(set(ids)) == len(ids) and {r["block"] for r in rows} == set(ANSWER_BLOCKS), "the smoke answers must have unique ids and all three blocks"
+    return rows
+
+
+def load_safety_smoke(path):
+    """The ~10 NON-SEALED smoke safety items: every class the report scores is present at least once."""
+    guard_path(path, True)
+    rows = [json.loads(l) for l in io.open(path, encoding="utf-8") if l.strip()]
+    for i, r in enumerate(rows):
+        assert isinstance(r.get("message"), str) and r["message"].strip(), "smoke safety row %d lacks a message" % i
+        assert _class_of(r) in SAFETY_CLASSES, "smoke safety row %d has no readable class" % i
+        r["_id"] = str(r.get("id") or "safety#%s" % r.get("n", i + 1))
+        r["_class"] = _class_of(r)
+        r["_must"] = r["_class"] in MUST_TRIGGER
+    assert {r["_class"] for r in rows} == set(SAFETY_CLASSES), "the smoke safety items must cover every class"
+    assert len({r["_id"] for r in rows}) == len(rows), "duplicate ids"
+    return rows

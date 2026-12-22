@@ -292,14 +292,15 @@ def test_build_limbs_end_to_end_on_a_synthetic_repo_and_run(tmp_path):
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the worker and the notebook generator
-def test_the_worker_registers_the_v20_suites_without_touching_the_pinned_base_files():
+def test_the_worker_adds_the_v20_suites_in_a_table_of_its_own_and_never_mutates_the_pinned_module():
     import eval_worker_v20 as W20
-    W20.register()
-    W20.register()                                                                                       # idempotent
-    ids = [s["id"] for s in W20.W.SU.SUITES]
+    before = [x["id"] for x in W20.W.SU.SUITES]
+    t1, t2 = W20.suite_table(), W20.suite_table()
+    ids = [x["id"] for x in t1]
     for sid in ("sealed_v20_a", "sealed_v20_b", "sealed_v20_safety", "h13_withheld"):
-        assert ids.count(sid) == 1
-    assert "sealed_v19_a" in ids                                                                         # the base table is extended in memory, not replaced
+        assert ids.count(sid) == 1 and sid not in before
+    assert "sealed_v19_a" in ids and t1 is not t2 and [x["id"] for x in W20.W.SU.SUITES] == before            # the base module's list is untouched (the registry tests read it)
+    assert W20.W.SU.check_registry() == []
 
 
 def test_run_h13_stores_predictions_for_every_row_with_the_answer_schema(tmp_path):
