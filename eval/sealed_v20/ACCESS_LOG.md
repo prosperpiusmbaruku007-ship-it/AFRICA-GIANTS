@@ -55,3 +55,6 @@ No sealed text was opened. Verdicts on the samples of 60a7e54 recorded as founde
 
 ## 2026-12-22 clean W6 session, resumed after a crash: FINISH
 Opened nothing on the brief's forbidden list; read only the brief, the plan and builder/audit/sample code and outputs; no sealed set opened; this entry is the only touch of eval/. Rebuilt datasets/qwen17_v20 (audit sha256 461dd927f06c79efb0251ae279998d55acb63460aaf1a3cdf7f060cc59d41d0c), drew the R50 sample and a fresh random-30.
+
+## 2026-12-22 clean W6 session: FINAL FINISH
+No forbidden-list file opened; no sealed set opened. Verdicts on both samples of 08d83a5 recorded, training gate run on v20 (CLEARED, sha256 461dd927...), completion summary appended to docs/w6_plan_2026_12_21.md. Session ends here: no training, no stage-2 work.
