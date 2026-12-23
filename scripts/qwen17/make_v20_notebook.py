@@ -85,6 +85,13 @@ for _f in os.listdir(WORK):
     if _f.endswith(".json") and ("stage2_v20" in _f or "sealed_v20" in _f or "eval_report" in _f or "judge" in _f):
         _sh.copy(os.path.join(WORK, _f), _SM)
 print("SMOKE: nothing uploaded; results copied to", _SM, "(marked DO_NOT_COUNT)")
+import stage2_v20_report as R20      # the SAME scan the real notebook runs before its upload, against the FIXTURE texts; nothing is uploaded or moved
+_NEEDLES = R20.sealed_needles(SV.load_answers(SEALED_LOCAL), SV.load_safety(SEALED_SAFETY_LOCAL))
+_seen, _files = set(), []
+for _p, _rel in RU.collect_files(WORK) + R20.collect_v20_files(WORK):
+    if _rel not in _seen:
+        _seen.add(_rel); _files.append((_p, _rel))
+R20.scan_and_withhold(_files, _NEEDLES, SEALED_PRIVATE_DIR, move=False)
 """
 
 
@@ -218,6 +225,7 @@ try:
 except Exception as _e:
     print("!! the sealed safety rows could not be loaded (%s): the sealed limbs CANNOT EVALUATE" % type(_e).__name__)
 _cov = R20.add_sealed_coverage(_cov, R20.sealed_coverage(_ans, _recs, _srows, _frames, (SEALED or {}).get("N1")))      # sealed limbs + P2' = 26 v1 + the sealed look-alikes: counts only
+_limbs = R20.finalize_limbs(_limbs, _cov)      # the STORED limbs carry the same coverage as COVERAGE (no second, stale copy)
 _wh = [json.loads(l) for l in open(H13_PATH, encoding="utf-8") if l.strip()]
 _hp = {}
 for _d in (WORK + "/eval_out_gpu0", WORK + "/eval_out_gpu1"):
@@ -232,10 +240,14 @@ print(R20.format_report(RESULT, _limbs, _extras))
 json.dump({"result": RESULT, "limbs": _limbs, "extras": _extras}, open(WORK + "/stage2_v20_decision_%s.json" % STACK, "w"), indent=1, default=str)
 '''
 
+C7_SCAN_REAL = '''    import stage2_v20_report as R20      # FAIL CLOSED: every file is scanned against the sealed texts held in memory BEFORE any upload; a file with a hit is withheld (name and count only); no sealed text loaded = no upload
+    _NEEDLES = R20.sealed_needles(SV.load_answers(SEALED_LOCAL, SEALED_ANSWERS_SHA256), SV.load_safety(SEALED_SAFETY_LOCAL, SEALED_SAFETY_SHA256))
+'''
+
 C7_REPLIES = r'''
 # ---- CELL 7, v20 block 1: the v20 decision and the sealed AGGREGATES (counts and ids only) into the SAME reports/<label>/<timestamp>/ folder, so the non-sealed results are all fetchable from one place.
 try:
-    _X = R20.upload_v20_extras(WORK, UP["prefix"], TOKEN)
+    _X = R20.upload_v20_extras(WORK, UP["prefix"], TOKEN, _NEEDLES, SEALED_PRIVATE_DIR)
     print("v20 decision and aggregates (counts and ids only): %d files -> %s %s" % (_X["n_files"], _X["repo"], _X["prefix"]))
 except Exception as e:
     print("V20 EXTRAS UPLOAD FAILED (%s: %s): the files are still in /kaggle/working; the result above stands" % (type(e).__name__, str(e)[:200]))
@@ -330,6 +342,7 @@ def build(out_path=None, revision=None, weights=None, smoke=False):
                 e = src.index(chr(10), e)
                 src = src[:a] + C7_SMOKE_NEW.rstrip(chr(10)) + src[e:]                       # NOTHING is uploaded in a smoke run
             else:
+                src = _swap(src, "    UP = RU.upload_run(WORK, UPLOAD_LABEL, TOKEN)", C7_SCAN_REAL + "    UP = R20.upload_run_scanned(WORK, UPLOAD_LABEL, _NEEDLES, SEALED_PRIVATE_DIR, token=TOKEN)")
                 src = src + chr(10) + C7_REPLIES
         src = src.replace("__PINS__", json.dumps(pins(), indent=1))
         lines = src.split("\n")

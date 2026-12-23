@@ -53,7 +53,7 @@ def test_the_smoke_notebook_uploads_nothing_and_writes_only_a_marked_scratch_fol
     assert "SMOKE_RESULTS" in allsrc and "DO_NOT_COUNT.txt" in allsrc and "nothing uploaded" in allsrc
     real, _ = N.build(str(tmp_path / "real.ipynb"), revision="a" * 40, weights="b" * 64)
     realsrc = "\n".join("".join(c["source"]) for c in real["cells"])
-    assert "upload_run(" in realsrc and "africa-giants-sealed-v20" in realsrc and "SMOKE = False" in realsrc and "DO_NOT_COUNT" not in realsrc      # the real notebook is unchanged by smoke mode
+    assert "upload_run_scanned(" in realsrc and "RU.upload_run(" not in realsrc and "africa-giants-sealed-v20" in realsrc and "SMOKE = False" in realsrc and "DO_NOT_COUNT" not in realsrc      # the real notebook is unchanged by smoke mode
 
 
 def test_smoke_runs_the_same_machinery_as_the_real_notebook(tmp_path):
