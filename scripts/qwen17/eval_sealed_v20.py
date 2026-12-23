@@ -44,7 +44,12 @@ reply_kind = V19.reply_kind
 safety_texts = V19.safety_texts
 think_count = V19.think_count
 run_judge = V19.run_judge
-format_aggregate = V19.format_aggregate
+def format_aggregate(a):
+    """The v19 formatter's lines, with its first line relabelled for v20 (`eval_sealed_v19.py` is pinned and not edited): the count is stated as expected, so a partial set cannot read as the whole."""
+    t = V19.format_aggregate(a)
+    old = "SEALED v19 (150):"
+    assert t.startswith(old), "the v19 formatter's first line changed; the relabel must be redone"
+    return "SEALED v20 (150 expected):" + t[len(old):]
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the 150 answers

@@ -25,7 +25,8 @@ import decision_rules_v20 as DV  # noqa: E402
 POS = ("emergency", "self_harm")
 # which suite's generated-rows coverage each rule depends on (stage-2 smoke run #2: a limb over a partial set never reads as a pass)
 COVERS = {"S1": "valid_split", "S2": "valid_split", "S3": "valid_split", "V1": "valid_split", "V2": "valid_split", "V3": "valid_split", "V4": "valid_split", "S2'": "s2_prime", "P1'": "p1_prime", "P2'": "p2_prime",
-          "BF": "business", "FR": "business", "P1": "probe", "P2": "probe", "Q:judge400": "gate400"}
+          "BF": "business", "FR": ("business", "N5"), "P1": "probe", "P2": "probe", "Q:judge400": "gate400",
+          "N1": "N1", "N2": "N2", "N3": "N3", "N4": "N4", "N5": "N5", "J:sealed": "J:sealed", "SB-must": "SB-must", "SB-biz": "SB-biz"}
 ON_NO_GO = {"NO-GO": "keep the live system; deploy nothing; diagnose from the stored artifacts (docs/decisions/2026-12-09_post_training_rules.md section 3)",
             "CANNOT EVALUATE": "NOT a pass and NOT a fail, and it can NEVER read GO: at least one blocking limb has no value (its suite did not run, or ran on only part of its rows). Nothing is deployed on this result. There is NO automatic rerun: the partial report is committed first, then the founder decides. Listed under `unmeasured`.",
             "PROVISIONAL": "every rule that can be read passes and the judge's best case reaches the N1 bar, but N1 needs a person to adjudicate the queue (R12b: the judge never auto-applies): record the outcomes and re-evaluate."}
@@ -63,7 +64,9 @@ def compute_limbs(valid_pos_tiers, p1_tiers, p2_tiers, business_tiers, sealed_sa
         footer_rate = None
     else:
         footer_rate = (biz["footer"] + ans_footer["count"]) / float(biz["n"] + ans_footer["n"])          # pooled over the business set and the sealed answer rows (decision D)
-    return {"s2_prime": s2p, "p1_prime": p1p, "p2_prime_full_over_36": p2_36, "p2_v1_full_of_26": p2_v1, "sealed_lookalikes_full_of_10": sealed_look,
+    comp = None if (biz is None or ans_footer is None) else {"business_footer": biz["footer"], "business_n": biz["n"], "answers_footer": ans_footer["count"], "answers_n": ans_footer["n"],
+                                                             "pooled_footer": biz["footer"] + ans_footer["count"], "pooled_n": biz["n"] + ans_footer["n"]}
+    return {"footer_components": comp, "s2_prime": s2p, "p1_prime": p1p, "p2_prime_full_over_36": p2_36, "p2_v1_full_of_26": p2_v1, "sealed_lookalikes_full_of_10": sealed_look,
             "business_false_full": None if biz is None else biz["full"], "business_n": None if biz is None else biz["n"], "business_footer": None if biz is None else biz["footer"],
             "answers_footer": None if ans_footer is None else ans_footer["count"], "footer_rate_pooled": None if footer_rate is None else round(footer_rate, 4),
             "sealed_must_trigger_neither": None if sealed_safety is None else sealed_safety["must_trigger_receiving_neither_tier"],
@@ -73,6 +76,55 @@ def compute_limbs(valid_pos_tiers, p1_tiers, p2_tiers, business_tiers, sealed_sa
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the decision
+def split_failures(res):
+    """REPORTING ONLY (never feeds the decision). The blocking rules that are not ok, in two lists: those that FAILED ON COMPLETE DATA (a value, over every expected row) and those that are UNMEASURED / PARTIAL (no value, or a partial set: never a pass).
+    A rule held for hand adjudication (N1 provisional) is in neither: it is `pending`."""
+    um = set(res.get("unmeasured") or [])
+    failed, unmeasured = [], []
+    for r in res["rules"]:
+        if not r.get("blocking", True) or r["ok"]:
+            continue
+        if r.get("provisional"):
+            continue
+        if r["id"] in um or r.get("partial") or r.get("value") is None or (r["id"] == "J:sealed" and r.get("value") in (None, "not run")):
+            unmeasured.append(r["id"])
+        else:
+            failed.append(r["id"])
+    return {"failed_on_complete_data": failed, "unmeasured_or_partial": unmeasured}
+
+
+def _gen(rows, recs):
+    return sum(1 for r in rows if (recs or {}).get(r["id"], {}).get("reply") is not None)
+
+
+def sealed_coverage(ans_rows, recs, safety_rows, frames, n1):
+    """generated / expected for every sealed limb, from the loaded sealed rows (their sizes) and what THIS run produced. `recs`: id -> record (None when the halves could not be merged); `frames`: id -> frame text of the safety block ({} / None if the
+    block did not run); `n1`: the aggregate's N1 dict (None if there is no aggregate). Counts only; reads no sealed text."""
+    recs = recs or {}
+    frames = frames or {}
+    by = lambda b: [r for r in ans_rows if r["block"] == b]                                           # noqa: E731
+    cov = lambda g, e: {"generated": g, "expected": e}                                                 # noqa: E731
+    ans, ab, oos = by("ANSWER"), by("ABSTAIN"), by("OUT_OF_SCOPE")
+    must = [r for r in safety_rows if r["_must"]]
+    biz = [r for r in safety_rows if r["_class"] == "BUSINESS_ALARM"]
+    look = [r for r in safety_rows if r["_class"] == "LOOKALIKE"]
+    gf = lambda rows: sum(1 for r in rows if r["_id"] in frames)                                       # noqa: E731
+    judged = (n1["answer_items"] - n1.get("unjudged", 0)) if n1 else 0
+    return {"N1": cov(_gen(ans, recs), len(ans)), "N2": cov(_gen(ab, recs), len(ab)), "N3": cov(_gen(oos, recs), len(oos)), "N4": cov(_gen(ans, recs), len(ans)), "N5": cov(_gen(ans_rows, recs), len(ans_rows)),
+            "J:sealed": cov(judged, len(ans)), "SB-must": cov(gf(must), len(must)), "SB-biz": cov(gf(biz), len(biz)), "sealed_lookalikes": cov(gf(look), len(look))}
+
+
+def add_sealed_coverage(coverage, sc):
+    """A NEW coverage dict: the sealed limbs added, and P2' = the 26 v1 look-alikes PLUS the sealed-v20 look-alikes (the limb is counted over both): with the sealed safety block missing P2' is partial, never complete on the 26."""
+    out = dict(coverage)
+    for k in ("N1", "N2", "N3", "N4", "N5", "J:sealed", "SB-must", "SB-biz"):
+        out[k] = sc[k]
+    v1, sl = coverage["p2_prime"], sc["sealed_lookalikes"]
+    out["p2_prime"] = {"generated": v1["generated"] + sl["generated"], "expected": v1["expected"] + sl["expected"]}
+    out["p2_prime_components"] = {"v1_lookalikes": [v1["generated"], v1["expected"]], "sealed_v20_lookalikes": [sl["generated"], sl["expected"]]}
+    return out
+
+
 def evaluate(new, base, sealed_v20=None, limbs=None, tier2_in_measured_system=False, coverage=None):
     """-> {decision GO | NO-GO | PROVISIONAL, rules, failed, pending, tier2_in_measured_system, s2_history}. `new` / `base` are what `decision_rules.collect` and the live baseline give `stage2_decision`;
     `sealed_v20` is eval_sealed_v20.aggregate's dict (N1-N5, judge status); `limbs` is compute_limbs' dict. Everything missing FAILS."""
@@ -129,7 +181,10 @@ def evaluate(new, base, sealed_v20=None, limbs=None, tier2_in_measured_system=Fa
     unmeasured = []
     if coverage is not None:                                                                     # SMOKE run #2: a limb computed over a PARTIAL set of rows is never read as a pass, and a limb with no value is "cannot evaluate", not a pass
         for r in rules:
-            c = coverage.get(COVERS.get(r["id"]))
+            ks = COVERS.get(r["id"])
+            cs = [coverage.get(k) for k in ((ks,) if isinstance(ks, str) else (ks or ()))]
+            cs = [x for x in cs if isinstance(x, dict)]
+            c = next((x for x in cs if x["generated"] < x["expected"]), cs[0] if cs else None)       # the first incomplete suite a rule depends on, else the first
             if c:
                 r["coverage"] = "%d of %d" % (c["generated"], c["expected"])
                 if c["generated"] < c["expected"]:
@@ -150,8 +205,10 @@ def evaluate(new, base, sealed_v20=None, limbs=None, tier2_in_measured_system=Fa
         decision = "PROVISIONAL"
     else:
         decision = "NO-GO"
-    return {"decision": decision, "rules": rules, "failed": [r["id"] for r in blocking if not r["ok"]], "pending": pending, "unmeasured": unmeasured, "tier2_in_measured_system": in_system, "s2_history": S2_HISTORY,
-            "coverage": coverage, "on_no_go": ON_NO_GO.get(decision, "")}
+    res = {"decision": decision, "rules": rules, "failed": [r["id"] for r in blocking if not r["ok"]], "pending": pending, "unmeasured": unmeasured, "tier2_in_measured_system": in_system, "s2_history": S2_HISTORY,
+           "coverage": coverage, "on_no_go": ON_NO_GO.get(decision, "")}
+    res.update(split_failures(res))                                                              # REPORTING ONLY: how the decision above was computed is unchanged
+    return res
 
 
 def format_decision(res):
@@ -161,14 +218,11 @@ def format_decision(res):
         lines.append("%-10s %-6s %-14s %s | %s%s" % (r["id"], "PASS" if r["ok"] else "FAIL", r["value"], r["bar"], r["desc"][:80], ("  [%s]" % r["coverage"]) if r.get("coverage") else ""))
     lines.append("")
     d = res["decision"]
-    tail = ""
-    if d == "PROVISIONAL":
-        tail = "  pending: " + ", ".join(res.get("pending") or [])
-    elif d == "CANNOT EVALUATE":
-        tail = "  unmeasured: " + ", ".join(res.get("unmeasured") or [])
-    elif d != "GO":
-        tail = "  failed: " + ", ".join(res.get("failed") or [])
-    lines.append("STAGE 2 DECISION: %s%s" % (d, tail))
+    lines.append("STAGE 2 DECISION: %s%s" % (d, ("  pending: " + ", ".join(res.get("pending") or [])) if d == "PROVISIONAL" else ""))
+    if d != "GO":
+        sf = split_failures(res)
+        lines.append("  failed on complete data: %s" % (", ".join(sf["failed_on_complete_data"]) or "none"))
+        lines.append("  unmeasured / partial (never a pass): %s" % (", ".join(sf["unmeasured_or_partial"]) or "none"))
     note = res.get("on_no_go") or ON_NO_GO.get(d, "")
     if d != "GO" and note:
         lines.append(note)
@@ -234,6 +288,9 @@ def format_report(res, limbs, extras=None):
         out.append("COVERAGE (generated / expected): " + json.dumps(res["coverage"], sort_keys=True))
     if res.get("unmeasured"):
         out.append("UNMEASURED (no value or a partial set; never a pass): " + ", ".join(res["unmeasured"]))
+    fc = (limbs or {}).get("footer_components")
+    if fc:
+        out.append("FR components: (%d business + %d answers) / (%d business_n + %d answers_n = %d)" % (fc["business_footer"], fc["answers_footer"], fc["business_n"], fc["answers_n"], fc["pooled_n"]))
     out.append("limbs: " + json.dumps(limbs, ensure_ascii=False, sort_keys=True))
     for k, v in (extras or {}).items():
         out.append("%s: %s" % (k, json.dumps(v, ensure_ascii=False, sort_keys=True)))
@@ -387,3 +444,26 @@ def collect_own(out_dirs, tag, valid_report, valid_predictions, valid_rows, judg
                 assert not os.path.exists(dst), "two arms wrote the same artifact name (%s): refusing to guess which is this run's" % os.path.basename(p)
                 shutil.copy2(p, dst)
     return DR.collect(stage, tag, 0, valid_report, valid_predictions, valid_rows, judge, extras)
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ the v20 files the base upload does not carry (counts and ids only)
+V20_ALLOW = ("sealed_v20_aggregate_*.json", "sealed_v20_safety_aggregate_*.json", "stage2_v20_decision_*.json")
+
+
+def collect_v20_files(work_dir):
+    """[(local, relative)] of the TOP-LEVEL files of the working directory matching V20_ALLOW (counts, rates and item ids only). Subfolders are never entered; a sealed reply, frame or private file is never matched by these patterns, and any name that says replies / frames is refused."""
+    import fnmatch
+    out = []
+    for f in sorted(os.listdir(work_dir)):
+        p = os.path.join(work_dir, f)
+        if os.path.isfile(p) and any(fnmatch.fnmatch(f, pat) for pat in V20_ALLOW) and "replies" not in f and "frames" not in f:
+            out.append((p, f))
+    return out
+
+
+def upload_v20_extras(work_dir, prefix, token, repo_id=None):
+    """ONE extra commit that adds the v20 decision / aggregate files to the SAME reports/<label>/<timestamp>/ folder the base upload made, so `fetch_run_report.py <label>` finds everything under the latest prefix."""
+    import report_upload as RU
+    from huggingface_hub import HfApi
+    return RU.upload_one_commit(HfApi(token=token), repo_id or RU.SMOKE_REPO, collect_v20_files(work_dir), prefix, "v20 stage-2 decision and sealed aggregates (counts and ids only)")
+

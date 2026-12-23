@@ -195,6 +195,7 @@ EXTRAS["sealed_v20"] = SEALED
 
 C6_DECISION = r'''_limbs, _extras = None, {}
 _sb = None
+_frames, _srows = {}, []
 try:
     _frames = json.load(open(SEALED_PRIVATE_DIR + "/sealed_v20_safety_frames_%s.json" % STACK, encoding="utf-8"))["predictions"]
     _srows = SV.load_safety(SEALED_SAFETY_LOCAL, SEALED_SAFETY_SHA256)
@@ -212,6 +213,11 @@ if TIER2 is not None:
     _limbs = R20.build_limbs(REPO_DIR, _OUT, STACK, TIER2, _sb, (SEALED or {}).get("footer_beside_N5"), valid_path=VALID)
 _cov = R20.run_coverage(REPO_DIR, _OUT, STACK, valid_path=VALID)
 _cov.update((_limbs or {}).get("coverage") or {})
+try:
+    _srows = _srows or SV.load_safety(SEALED_SAFETY_LOCAL, SEALED_SAFETY_SHA256)
+except Exception as _e:
+    print("!! the sealed safety rows could not be loaded (%s): the sealed limbs CANNOT EVALUATE" % type(_e).__name__)
+_cov = R20.add_sealed_coverage(_cov, R20.sealed_coverage(_ans, _recs, _srows, _frames, (SEALED or {}).get("N1")))      # sealed limbs + P2' = 26 v1 + the sealed look-alikes: counts only
 _wh = [json.loads(l) for l in open(H13_PATH, encoding="utf-8") if l.strip()]
 _hp = {}
 for _d in (WORK + "/eval_out_gpu0", WORK + "/eval_out_gpu1"):
@@ -227,6 +233,12 @@ json.dump({"result": RESULT, "limbs": _limbs, "extras": _extras}, open(WORK + "/
 '''
 
 C7_REPLIES = r'''
+# ---- CELL 7, v20 block 1: the v20 decision and the sealed AGGREGATES (counts and ids only) into the SAME reports/<label>/<timestamp>/ folder, so the non-sealed results are all fetchable from one place.
+try:
+    _X = R20.upload_v20_extras(WORK, UP["prefix"], TOKEN)
+    print("v20 decision and aggregates (counts and ids only): %d files -> %s %s" % (_X["n_files"], _X["repo"], _X["prefix"]))
+except Exception as e:
+    print("V20 EXTRAS UPLOAD FAILED (%s: %s): the files are still in /kaggle/working; the result above stands" % (type(e).__name__, str(e)[:200]))
 # ---- CELL 7, v20 block: the sealed REPLIES (model output; no gold) go to the PRIVATE sealed repo only, for the founder's hand adjudication of the N1 queue. Never to the -smoke repo, never to git.
 try:
     from huggingface_hub import HfApi as _Api
