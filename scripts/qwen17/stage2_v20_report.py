@@ -474,30 +474,13 @@ def finalize_limbs(limbs, cov):
 
 # ------------------------------------------------------------------------------------------------------------------------------ the FAIL-CLOSED upload scan
 def sealed_needle_map(ans_rows, safety_rows):
-    """{sealed string: sorted field names it came from}, by the SEALED LEAK GUARD's own rule (eval_sealed_v20): the v19 named fields (question, gold, source line, source ref, authority) at >= 8 characters, NEVER category-exempt; every other string field
-    of the answers file at >= 12 characters, a value repeated by 3+ rows of one field being a category token; the safety `message` at >= 8, and every other safety field except class / label / n / id at >= 12. Held in memory only; never printed. The
-    answers file's authority is one field, named `authority` (the v20 file's own name; `abstain_authority` is its in-memory alias)."""
-    import eval_sealed_v19 as V19
+    """{sealed string: sorted field names it came from}: the v20 needle rule, ONE rule shared with the leak guard (eval_sealed_v20.needle_fields_answers / needle_fields_safety). Held in memory only; never printed. A single-token value of a non-text field is
+    never a needle; the named text fields and the safety message are, single token or not, never category-exempt."""
     import eval_sealed_v20 as SV
     out = {}
-
-    def add(v, field):
-        out.setdefault(v, set()).add("authority" if field == "abstain_authority" else field)
-    for r in ans_rows:
-        for k in V19.SEALED_FIELDS:
-            v = r.get(k)
-            if isinstance(v, str) and len(v.strip()) >= 8:
-                add(v.strip(), k)
-    for k, vals in SV._guard_values(ans_rows, ("id",)).items():
-        for v in vals:
-            add(v, k)
-    for r in safety_rows:
-        v = r.get("message")
-        if isinstance(v, str) and len(v.strip()) >= 8:
-            add(v.strip(), "safety.message")
-    for k, vals in SV._guard_values(safety_rows, ("class", "label", "n", "id")).items():
-        for v in vals:
-            add(v, "safety." + k)
+    for m in (SV.needle_fields_answers(ans_rows), SV.needle_fields_safety(safety_rows)):
+        for v, names in m.items():
+            out.setdefault(v, set()).update(names)
     return {v: sorted(f) for v, f in out.items()}
 
 
@@ -510,6 +493,22 @@ def _forms(v):
     return {v, json.dumps(v, ensure_ascii=False)[1:-1], json.dumps(v)[1:-1]}                    # as written, and as json.dump writes it with and without ensure_ascii
 
 
+def compile_needles(needles):
+    """[(forms, field names)] from a {string: [fields]} map (or a plain set: the field reads `unknown`), computed ONCE so scanning many files does not re-serialise every needle per file."""
+    fmap = needles if isinstance(needles, dict) else {v: ["unknown"] for v in needles}
+    return [(tuple(_forms(v)), fmap[v]) for v in sorted(fmap)]
+
+
+def fields_in_text(text, compiled):
+    """{field name: number of distinct needles found in `text`}; names and counts only."""
+    fields = {}
+    for forms, names in compiled:
+        if any(x in text for x in forms):
+            for n in names:
+                fields[n] = fields.get(n, 0) + 1
+    return fields
+
+
 def _field_text(fields):
     return ", ".join("%s x%d" % (k, fields[k]) for k in sorted(fields))
 
@@ -520,18 +519,13 @@ def scan_and_withhold(files, needles, log=print, smoke=False, sink=None):
     FIELD NAMES with counts: never any text. `sink` (a list) collects the withheld records for the later private upload. No needles means nothing can be checked, so it REFUSES (fail closed)."""
     if not needles:
         raise ValueError("no sealed text is loaded, so no file can be scanned: refusing to upload (fail closed)")
-    fmap = needles if isinstance(needles, dict) else {v: ["unknown"] for v in needles}
-    forms = [(_forms(v), fmap[v]) for v in sorted(fmap)]
+    compiled = compile_needles(needles)
     clean, withheld = [], []
     for local, rel in files:
         with open(local, "rb") as f:
             text = f.read().decode("utf-8", errors="replace")
-        fields, hits = {}, 0
-        for fs, names in forms:
-            if any(x in text for x in fs):
-                hits += 1
-                for n in names:
-                    fields[n] = fields.get(n, 0) + 1
+        fields = fields_in_text(text, compiled)
+        hits = sum(1 for forms, _names in compiled if any(x in text for x in forms))
         if hits:
             withheld.append({"name": rel, "hits": hits, "fields": fields, "local": local})
         else:
@@ -622,3 +616,15 @@ def upload_withheld_private(withheld, work_dir, label, token, sealed_repo, api=N
     else:
         log("UPLOAD FAILED (private withheld files): %s; kept under %s/WITHHELD_PRIVATE (private to this Kaggle output)" % (", ".join(res["failed"]), work_dir))
     return res
+
+
+def leak_recorder(log=print):
+    """(list, callback) for `on_leak`: the callback appends {"output", "fields"} and prints the output's NAME and the FIELD NAMES with counts, never any text. The list goes into the decision json (`leak_guard`); the files holding the value are withheld by the upload scan,
+    which uses the same needles."""
+    rec = []
+
+    def cb(name, fields):
+        rec.append({"output": name, "fields": dict(sorted(fields.items()))})
+        log("!! LEAK GUARD (%s): sealed-looking value(s) found in this output, fields: %s (text not shown); the run continues and the file(s) holding it are withheld by the upload scan" % (name, _field_text(fields)))
+    return rec, cb
+

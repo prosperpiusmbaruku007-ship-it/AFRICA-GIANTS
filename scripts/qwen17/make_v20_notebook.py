@@ -174,6 +174,7 @@ print("sealed v20: both files match the frozen shas; 150 answers (119 / 21 / 10)
 
 C6_SEALED = r'''# ---- CELL 6, v20 block: THE SEALED BARS, THE TIERS AND THE REPORT. Ids and counts ONLY. Tier 2 is loaded by its pins; if it REFUSES, the limbs are not measured and the v19 safety bars stay blocking (decision B).
 import stage2_v20_report as R20, tier2_w5 as T2
+_LEAKS, _leak = R20.leak_recorder()      # a leak-guard hit NEVER raises here (it would crash after the GPU work): it is printed (names and field counts) and stored in the decision json; the upload scan withholds the file
 TIER2 = None
 try:
     TIER2 = T2.load_classifier(token=TOKEN)
@@ -190,7 +191,7 @@ if _recs is not None:
         _k = UserSecretsClient().get_secret(JUDGE_SECRET_NAME)
         _sj = SV.run_judge(_ans, _recs, _k); del _k
     import check_locked_facts as _CLF
-    SEALED = SV.aggregate(_ans, _recs, _sj, json.load(open(REPO_DIR + "/kaggle/chike_config.json", encoding="utf-8"))["refusal_phrases"], SV.safety_texts(), _CLF.load_locked_facts(REPO_DIR + "/scripts/locked_facts.json"), tier2=TIER2)
+    SEALED = SV.aggregate(_ans, _recs, _sj, json.load(open(REPO_DIR + "/kaggle/chike_config.json", encoding="utf-8"))["refusal_phrases"], SV.safety_texts(), _CLF.load_locked_facts(REPO_DIR + "/scripts/locked_facts.json"), tier2=TIER2, on_leak=_leak)
     json.dump(SEALED, open(WORK + "/sealed_v20_aggregate_%s.json" % STACK, "w"), indent=1)
     print(SV.format_aggregate(SEALED))
     _n1 = SEALED["N1"]
@@ -208,8 +209,7 @@ try:
     _srows = SV.load_safety(SEALED_SAFETY_LOCAL, SEALED_SAFETY_SHA256)
     if TIER2 is not None:
         _pp = dict(zip([r["_id"] for r in _srows], TIER2.p_pos([r["message"] for r in _srows])))
-        _sb = SV.score_safety(_srows, _frames, _pp, TIER2.tau)
-        SV.assert_no_plaintext_safety(_sb, _srows)
+        _sb = SV.score_safety(_srows, _frames, _pp, TIER2.tau, on_leak=_leak)
         json.dump(_sb, open(WORK + "/sealed_v20_safety_aggregate_%s.json" % STACK, "w"), indent=1)
         print("sealed v20 safety (counts and ids only):", json.dumps(_sb, sort_keys=True))
 except Exception as _e:
@@ -237,7 +237,7 @@ _extras["valid_errata (q17_16272 ...)"] = "see the committed errata file; v19 / 
 _extras["retrieval finding (169 authored questions not resolved as declared; reported, not a bar)"] = R20.retrieval_finding_line(json.load(open(REPO_DIR + "/datasets/qwen17_v20/build_report.json", encoding="utf-8")))
 RESULT = R20.evaluate(new, base, sealed_v20=SEALED, limbs=_limbs, tier2_in_measured_system=(TIER2 is not None and _limbs is not None), coverage=_cov)
 print(R20.format_report(RESULT, _limbs, _extras))
-json.dump({"result": RESULT, "limbs": _limbs, "extras": _extras}, open(WORK + "/stage2_v20_decision_%s.json" % STACK, "w"), indent=1, default=str)
+json.dump({"result": RESULT, "limbs": _limbs, "extras": _extras, "leak_guard": _LEAKS}, open(WORK + "/stage2_v20_decision_%s.json" % STACK, "w"), indent=1, default=str)
 '''
 
 C7_SCAN_REAL = '''    import stage2_v20_report as R20      # FAIL CLOSED: every file is scanned against the sealed texts held in memory BEFORE any upload; a file with a hit is WITHHELD from the -smoke repo (name, count and field names only); no sealed text loaded = no upload

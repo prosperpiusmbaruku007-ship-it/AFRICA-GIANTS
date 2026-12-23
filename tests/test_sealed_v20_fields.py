@@ -170,7 +170,7 @@ def test_the_category_exemption_NEVER_applies_to_the_v19_named_fields_or_the_saf
             SV.assert_no_plaintext({"x": loaded[2][field]}, loaded)
     # positive control: the same repetition in an UNNAMED field IS exempt (so the test above is not passing for the wrong reason)
     for r in loaded:
-        r["note"] = "maelezo yale yale yanayorudiwa"
+        r["comment"] = "maelezo yale yale yanayorudiwa"                         # `comment` is not a named text field (2026-12-24: `note` now IS one, never category-exempt: tests/test_sealed_v20_needles.py)
     assert SV.assert_no_plaintext({"x": "maelezo yale yale yanayorudiwa"}, loaded)
     # safety: `message` repeated 3+ times is still caught
     import hashlib

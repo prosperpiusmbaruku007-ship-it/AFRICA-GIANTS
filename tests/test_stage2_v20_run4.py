@@ -53,7 +53,7 @@ def test_needles_are_the_values_the_leak_guard_refuses_and_nothing_it_exempts():
                 assert r[k].strip() in needles                                                 # the v19 named fields, >= 8 chars
     for r in saf:
         assert r["message"].strip() in needles                                                 # the safety message, >= 8 chars
-    rows = [{"id": "a%d" % i, "block": "OUT_OF_SCOPE", "register": "business_market", "question_sw": "swali la %d kuhusu kodi" % i, "gold_sw": "jibu %d" % i, "note": "A CATEGORY TOKEN HERE"} for i in range(5)]
+    rows = [{"id": "a%d" % i, "block": "OUT_OF_SCOPE", "register": "business_market", "question_sw": "swali la %d kuhusu kodi" % i, "gold_sw": "jibu %d" % i, "comment": "A CATEGORY TOKEN HERE"} for i in range(5)]
     n = R.sealed_needles(rows, [])
     assert "OUT_OF_SCOPE" not in n and "business_market" not in n and "A CATEGORY TOKEN HERE" not in n          # a value repeated by 3+ rows of an unnamed field is a category token
     assert "swali la 0 kuhusu kodi" in n and "jibu 0" not in n                                # gold_sw is a named field at >= 8 chars: "jibu 0" (6) is below the floor, as in the guard

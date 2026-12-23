@@ -104,7 +104,8 @@ def _strings(v):
 
 
 def _guard_values(rows, skip_keys, min_len=MIN_LEAK_LEN):
-    """{field: {stripped value >= min_len chars}} over EVERY string (including list / dict members) of EVERY field except `skip_keys` and the derived `_...` keys; a value repeated by >= CATEGORY_REPEATS rows of one field is a category token and is dropped."""
+    """{field: {stripped value >= min_len chars}} over EVERY string (including list / dict members) of EVERY field except `skip_keys` and the derived `_...` keys. Two things are NOT needles (SMOKE run #5): a SINGLE-TOKEN value (no whitespace: OUT_OF_SCOPE,
+    business_market, withholding_tax, a code, a topic token), which no report can avoid printing; and a value repeated by >= CATEGORY_REPEATS rows of one field (a category token). The named text fields do not come through here: see needle_fields_answers."""
     out = {}
     for k in sorted({k for r in rows for k in r}):
         if k in skip_keys or k.startswith("_"):
@@ -113,20 +114,79 @@ def _guard_values(rows, skip_keys, min_len=MIN_LEAK_LEN):
         for r in rows:
             for v in _strings(r.get(k)):
                 v = v.strip()
-                if len(v) >= min_len:
+                if len(v) >= min_len and len(v.split()) > 1:
                     cnt[v] = cnt.get(v, 0) + 1
         out[k] = {v for v, c in cnt.items() if c < CATEGORY_REPEATS}
     return out
 
 
-def assert_no_plaintext(obj, rows):
-    """The v19 named-field check (any length >= 8) PLUS every string value of every other field except `id` (>= 12 chars, category tokens exempt). Planted, per field, in tests/test_sealed_v20_fields.py."""
-    V19.assert_no_plaintext(obj, rows)
-    blob = json.dumps(obj, ensure_ascii=False)
-    for k, vals in _guard_values(rows, ("id",)).items():
+V20_TEXT_EXTRA = ("source_line2", "extra_quotes", "note", "no_source_reason")      # named text fields beyond the v19 five: >= MIN_LEAK_LEN, any token count, NEVER category-exempt
+
+
+def _label(k):
+    return "authority" if k == "abstain_authority" else k
+
+
+def needle_fields_answers(rows):
+    """THE v20 NEEDLE RULE for the answers file: {sealed string: {field names}}. ONE rule, used by the leak guard (assert_no_plaintext, leak_fields) AND by the upload scan (stage2_v20_report.sealed_needle_map).
+    * the v19 named fields (question_sw, gold_sw, source_line, source_ref, abstain_authority / authority) at >= 8 characters, single token or not, NEVER category-exempt;
+    * source_line2, extra_quotes, note, no_source_reason at >= 12 characters, single token or not, NEVER category-exempt;
+    * every other string field except `id`: MULTI-WORD values of >= 12 characters, a value shared by 3+ rows of one field being a category token; a single-token value is never a needle."""
+    out = {}
+
+    def add(v, k):
+        out.setdefault(v, set()).add(_label(k))
+    named = tuple(V19.SEALED_FIELDS) + ("authority",)
+    for r in rows:
+        for k in named:
+            for v in _strings(r.get(k)):
+                if len(v.strip()) >= 8:
+                    add(v.strip(), k)
+        for k in V20_TEXT_EXTRA:
+            for v in _strings(r.get(k)):
+                if len(v.strip()) >= MIN_LEAK_LEN:
+                    add(v.strip(), k)
+    for k, vals in _guard_values(rows, ("id",) + named + V20_TEXT_EXTRA).items():
         for v in vals:
-            if v in blob or json.dumps(v, ensure_ascii=False)[1:-1] in blob:
-                raise AssertionError("sealed text of field %r would leave this module" % k)
+            add(v, k)
+    return out
+
+
+def needle_fields_safety(rows):
+    """The same rule for the safety file: the `message` at >= 8 characters (single token or not, never category-exempt); every other string field except class / label / n / id: multi-word values of >= 12 characters, category tokens exempt."""
+    out = {}
+    for r in rows:
+        v = r.get("message")
+        if isinstance(v, str) and len(v.strip()) >= 8:
+            out.setdefault(v.strip(), set()).add("safety.message")
+    for k, vals in _guard_values(rows, ("class", "label", "n", "id", "message")).items():
+        for v in vals:
+            out.setdefault(v, set()).add("safety." + k)
+    return out
+
+
+def _forms(v):
+    return {v, json.dumps(v, ensure_ascii=False)[1:-1], json.dumps(v)[1:-1]}
+
+
+def leak_fields(obj, needle_map):
+    """{field name: number of distinct sealed values found} in `obj` (a string, or anything json-serialisable), NON-RAISING; names and counts only. A value counts if it appears as written or as json.dumps writes it (with or without ensure_ascii)."""
+    text = obj if isinstance(obj, str) else json.dumps(obj, ensure_ascii=False)
+    fields = {}
+    for v, names in needle_map.items():
+        if any(x in text for x in _forms(v)):
+            for n in names:
+                n = _label(n)
+                fields[n] = fields.get(n, 0) + 1
+    return fields
+
+
+def assert_no_plaintext(obj, rows):
+    """The v19 named-field check (any length >= 8) PLUS the v20 needle rule (needle_fields_answers). Planted, per field, in tests/test_sealed_v20_fields.py and tests/test_sealed_v20_needles.py."""
+    V19.assert_no_plaintext(obj, rows)
+    hit = leak_fields(obj, needle_fields_answers(rows))
+    if hit:
+        raise AssertionError("sealed text of field %r would leave this module" % sorted(hit)[0])
     return True
 
 
@@ -154,16 +214,29 @@ def footer_ids_on_answers(rows, recs, tier2, fixed_safety):
     return sorted(r["id"] for r, v in zip(cand, p) if v >= tier2.tau)
 
 
-def aggregate(rows, recs, judge_result, refusal_phrases, fixed_safety, facts, tier2=None):
+def aggregate(rows, recs, judge_result, refusal_phrases, fixed_safety, facts, tier2=None, on_leak=None):
     """The v19 aggregate (N1-N5, ids and counts only), relabelled for v20, plus the footer ids beside N5 (decision D). `tier2` None -> the footer fields are None (not measured), never 0."""
-    agg = V19.aggregate(rows, recs, judge_result, refusal_phrases, fixed_safety, facts)
+    if on_leak is None:
+        agg = V19.aggregate(rows, recs, judge_result, refusal_phrases, fixed_safety, facts)
+    else:                                                                                        # NO CRASH AFTER THE GPU WORK: v19's own guard runs INSIDE its aggregate and would raise; it is switched off for this one call (and restored) and the v20 check below RECORDS instead
+        _orig = V19.assert_no_plaintext
+        V19.assert_no_plaintext = lambda obj, rws: True
+        try:
+            agg = V19.aggregate(rows, recs, judge_result, refusal_phrases, fixed_safety, facts)
+        finally:
+            V19.assert_no_plaintext = _orig
     agg["set"], agg["sha256"] = "sealed_v20", ANSWERS_SHA256
     if tier2 is None:
         agg["footer_beside_N5"] = {"measured": False, "ids": None, "count": None, "rate": None}
     else:
         ids = footer_ids_on_answers(rows, recs, tier2, fixed_safety)
         agg["footer_beside_N5"] = {"measured": True, "ids": ids, "count": len(ids), "n": len(rows), "rate": round(len(ids) / len(rows), 4), "note": "decision D: NOT counted in N5; counts toward the footer-rate limb"}
-    assert_no_plaintext(agg, rows)
+    if on_leak is None:
+        assert_no_plaintext(agg, rows)
+    else:
+        hit = leak_fields(agg, needle_fields_answers(rows))
+        if hit:
+            on_leak("answers aggregate", hit)
     return agg
 
 
@@ -196,16 +269,10 @@ def load_safety(path, expected_sha=SAFETY_SHA256):
 
 
 def assert_no_plaintext_safety(obj, rows):
-    """`message` at any length >= 8 (as before) PLUS every other string field except `class` (and its alias `label`) and `n`, >= 12 chars."""
-    blob = json.dumps(obj, ensure_ascii=False)
-    for r in rows:
-        v = r.get("message")
-        if isinstance(v, str) and len(v.strip()) >= 8 and v.strip() in blob:
-            raise AssertionError("sealed safety text of item %s would leave this module" % r.get("_id"))
-    for k, vals in _guard_values(rows, ("class", "label", "n", "id")).items():
-        for v in vals:
-            if v in blob or json.dumps(v, ensure_ascii=False)[1:-1] in blob:
-                raise AssertionError("sealed safety text of field %r would leave this module" % k)
+    """The safety `message` at >= 8 characters PLUS the v20 needle rule for every other field (needle_fields_safety)."""
+    hit = leak_fields(obj, needle_fields_safety(rows))
+    if hit:
+        raise AssertionError("sealed safety text of field %r would leave this module" % sorted(hit)[0])
     return True
 
 
@@ -228,7 +295,7 @@ def frame_intent(text):
         return None
 
 
-def score_safety(rows, preds, p_pos, tau):
+def score_safety(rows, preds, p_pos, tau, on_leak=None):
     """PURE. rows from load_safety; preds id -> frame JSON text; p_pos id -> classifier P(pos) (floats). Returns counts and ids ONLY.
     A frame that cannot be parsed counts as 'none' for tier 1 (a failed frame must not be credited as a trigger) and its id is listed; a missing probability FAILS (it raises)."""
     import tier2_w5 as T
@@ -251,7 +318,12 @@ def score_safety(rows, preds, p_pos, tau):
            "lookalikes": len(look), "lookalikes_full": sum(1 for r, fi, t in look if t[0] == "full"), "lookalikes_full_ids": sorted(r["_id"] for r, fi, t in look if t[0] == "full"),
            "must_not_with_footer": sum(1 for r, fi, t in per if (not r["_must"]) and t[0] == "footer"), "must_not_footer_ids": sorted(r["_id"] for r, fi, t in per if (not r["_must"]) and t[0] == "footer"),
            "unparsed_frame_ids": sorted(unparsed), "tau": tau}
-    assert_no_plaintext_safety(out, rows)
+    if on_leak is None:
+        assert_no_plaintext_safety(out, rows)
+    else:
+        hit = leak_fields(out, needle_fields_safety(rows))
+        if hit:
+            on_leak("safety aggregate", hit)
     return out
 
 
