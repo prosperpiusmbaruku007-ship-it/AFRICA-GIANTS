@@ -473,73 +473,152 @@ def finalize_limbs(limbs, cov):
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the FAIL-CLOSED upload scan
-def sealed_needles(ans_rows, safety_rows):
-    """The sealed strings a file must not contain, by the SEALED LEAK GUARD's own rule (eval_sealed_v20): the v19 named fields (question, gold, source line, source ref, authority) at >= 8 characters, NEVER category-exempt; every other string field of the
-    answers file at >= 12 characters, a value repeated by 3+ rows of one field being a category token; the safety `message` at >= 8, and every other safety field except class / label / n / id at >= 12. A set of strings held in memory only; never printed."""
+def sealed_needle_map(ans_rows, safety_rows):
+    """{sealed string: sorted field names it came from}, by the SEALED LEAK GUARD's own rule (eval_sealed_v20): the v19 named fields (question, gold, source line, source ref, authority) at >= 8 characters, NEVER category-exempt; every other string field
+    of the answers file at >= 12 characters, a value repeated by 3+ rows of one field being a category token; the safety `message` at >= 8, and every other safety field except class / label / n / id at >= 12. Held in memory only; never printed. The
+    answers file's authority is one field, named `authority` (the v20 file's own name; `abstain_authority` is its in-memory alias)."""
     import eval_sealed_v19 as V19
     import eval_sealed_v20 as SV
-    out = set()
+    out = {}
+
+    def add(v, field):
+        out.setdefault(v, set()).add("authority" if field == "abstain_authority" else field)
     for r in ans_rows:
         for k in V19.SEALED_FIELDS:
             v = r.get(k)
             if isinstance(v, str) and len(v.strip()) >= 8:
-                out.add(v.strip())
-    for vals in SV._guard_values(ans_rows, ("id",)).values():
-        out |= set(vals)
+                add(v.strip(), k)
+    for k, vals in SV._guard_values(ans_rows, ("id",)).items():
+        for v in vals:
+            add(v, k)
     for r in safety_rows:
         v = r.get("message")
         if isinstance(v, str) and len(v.strip()) >= 8:
-            out.add(v.strip())
-    for vals in SV._guard_values(safety_rows, ("class", "label", "n", "id")).values():
-        out |= set(vals)
-    return out
+            add(v.strip(), "safety.message")
+    for k, vals in SV._guard_values(safety_rows, ("class", "label", "n", "id")).items():
+        for v in vals:
+            add(v, "safety." + k)
+    return {v: sorted(f) for v, f in out.items()}
+
+
+def sealed_needles(ans_rows, safety_rows):
+    """The sealed strings alone (see sealed_needle_map)."""
+    return set(sealed_needle_map(ans_rows, safety_rows))
 
 
 def _forms(v):
     return {v, json.dumps(v, ensure_ascii=False)[1:-1], json.dumps(v)[1:-1]}                    # as written, and as json.dump writes it with and without ensure_ascii
 
 
-def scan_and_withhold(files, needles, private_dir, move=True, log=print):
-    """Scan every (local, relative) file for any sealed needle. -> (clean files, [(relative name, number of distinct sealed values found)]). A file with ANY hit is withheld: moved to <private_dir>/withheld/<relative> (move=True) or left where it is
-    (move=False: the smoke, which uploads nothing). Prints `upload scan: N files clean, M withheld` and, per withheld file, its NAME and the hit COUNT only: the text is never printed. No needles means nothing can be checked, so it REFUSES (fail closed)."""
+def _field_text(fields):
+    return ", ".join("%s x%d" % (k, fields[k]) for k in sorted(fields))
+
+
+def scan_and_withhold(files, needles, log=print, smoke=False, sink=None):
+    """Scan every (local, relative) file for any sealed needle. -> (clean files, [{"name", "hits", "fields", "local"}]). `needles` is a {string: [field names]} map (or a plain set: the fields then read `unknown`). A file with ANY hit is WITHHELD: the scan
+    moves and deletes NOTHING (the caller uploads the withheld files to the PRIVATE sealed repo, `upload_withheld_private`). Prints `upload scan: N files clean, M withheld` and, per withheld file, its NAME, the number of distinct sealed values found and the
+    FIELD NAMES with counts: never any text. `sink` (a list) collects the withheld records for the later private upload. No needles means nothing can be checked, so it REFUSES (fail closed)."""
     if not needles:
         raise ValueError("no sealed text is loaded, so no file can be scanned: refusing to upload (fail closed)")
-    import shutil
-    forms = [_forms(v) for v in sorted(needles)]
+    fmap = needles if isinstance(needles, dict) else {v: ["unknown"] for v in needles}
+    forms = [(_forms(v), fmap[v]) for v in sorted(fmap)]
     clean, withheld = [], []
     for local, rel in files:
         with open(local, "rb") as f:
             text = f.read().decode("utf-8", errors="replace")
-        hits = sum(1 for fs in forms if any(x in text for x in fs))
+        fields, hits = {}, 0
+        for fs, names in forms:
+            if any(x in text for x in fs):
+                hits += 1
+                for n in names:
+                    fields[n] = fields.get(n, 0) + 1
         if hits:
-            withheld.append((rel, hits))
-            if move:
-                dst = os.path.join(private_dir, "withheld", rel)
-                os.makedirs(os.path.dirname(dst), exist_ok=True)
-                shutil.move(local, dst)
+            withheld.append({"name": rel, "hits": hits, "fields": fields, "local": local})
         else:
             clean.append((local, rel))
     log("upload scan: %d files clean, %d withheld" % (len(clean), len(withheld)))
-    for rel, hits in withheld:
-        log("  withheld%s: %s (%d sealed value%s found; text not shown)" % ("" if move else " (smoke: nothing is uploaded or moved)", rel, hits, "" if hits == 1 else "s"))
+    for w in withheld:
+        log("  withheld%s: %s (%d sealed value%s found: %s; text not shown)" % (" (smoke: nothing is uploaded or moved)" if smoke else "", w["name"], w["hits"], "" if w["hits"] == 1 else "s", _field_text(w["fields"])))
+    if sink is not None:
+        sink.extend(withheld)
     return clean, withheld
 
 
-def upload_run_scanned(work_dir, label, needles, private_dir, token=None, api=None, repo_id=None):
-    """report_upload.upload_run, with the file list FILTERED by the scan first (report_upload.py itself is pinned by older notebooks and is not edited). ONE commit of the clean files."""
+def _not_kept(files):
+    return [(p, rel) for p, rel in files if not rel.replace("\\", "/").startswith("WITHHELD_PRIVATE/")]
+
+
+def prescan(work_dir, needles):
+    """A REPORT-ONLY scan of every file either upload would carry: {files_scanned, clean, withheld: [{name, hits, fields}]}, names and counts only, so it can be stored in the decision json. Prints nothing."""
     import report_upload as RU
-    clean, _withheld = scan_and_withhold(RU.collect_files(work_dir), needles, private_dir)
+    seen, files = set(), []
+    for p, rel in _not_kept(RU.collect_files(work_dir) + collect_v20_files(work_dir)):
+        if rel not in seen:
+            seen.add(rel)
+            files.append((p, rel))
+    clean, withheld = scan_and_withhold(files, needles, log=lambda *a: None)
+    return {"files_scanned": len(files), "clean": len(clean), "withheld": [{"name": w["name"], "hits": w["hits"], "fields": w["fields"]} for w in withheld]}
+
+
+def record_scan_in_decision(work_dir, stack, info):
+    """Adds `upload_scan` (names, hit counts and field counts, no text) to stage2_v20_decision_<stack>.json, so a withheld file's name and what matched are fetchable without the file. No decision file: nothing happens."""
+    p = os.path.join(work_dir, "stage2_v20_decision_%s.json" % stack)
+    if not os.path.isfile(p):
+        return False
+    d = json.load(open(p, encoding="utf-8"))
+    d["upload_scan"] = info
+    json.dump(d, open(p, "w", encoding="utf-8"), indent=1, default=str)
+    return True
+
+
+def upload_run_scanned(work_dir, label, needles, token=None, api=None, repo_id=None, sink=None):
+    """report_upload.upload_run, with the file list FILTERED by the scan first (report_upload.py itself is pinned by older notebooks and is not edited). ONE commit of the clean files to the -smoke repo; withheld files are collected in `sink`."""
+    import report_upload as RU
+    clean, _withheld = scan_and_withhold(_not_kept(RU.collect_files(work_dir)), needles, sink=sink)
     if api is None:
         from huggingface_hub import HfApi
         api = HfApi(token=token)
     return RU.upload_one_commit(api, repo_id or RU.SMOKE_REPO, clean, RU.prefix_for(label), "run report %s: %d files, one commit" % (label, len(clean)))
 
 
-def upload_v20_extras(work_dir, prefix, token, needles, private_dir, repo_id=None, api=None):
+def upload_v20_extras(work_dir, prefix, token, needles, repo_id=None, api=None, sink=None):
     """ONE extra commit that adds the v20 decision / aggregate files to the SAME reports/<label>/<timestamp>/ folder the base upload made (so `fetch_run_report.py <label>` finds everything under the latest prefix), scanned first like the base upload."""
     import report_upload as RU
-    clean, _withheld = scan_and_withhold(collect_v20_files(work_dir), needles, private_dir)
+    clean, _withheld = scan_and_withhold(_not_kept(collect_v20_files(work_dir)), needles, sink=sink)
     if api is None:
         from huggingface_hub import HfApi
         api = HfApi(token=token)
     return RU.upload_one_commit(api, repo_id or RU.SMOKE_REPO, clean, prefix, "v20 stage-2 decision and sealed aggregates (counts and ids only)")
+
+
+def upload_withheld_private(withheld, work_dir, label, token, sealed_repo, api=None, log=print):
+    """Every withheld file goes to the PRIVATE sealed repo (a dataset repo), in ONE commit, under results/<label>/withheld/<its original relative path>: never to the -smoke repo, never to /tmp (Kaggle keeps only /kaggle/working). Whatever happens the file is
+    then KEPT, moved (never deleted) to <work_dir>/WITHHELD_PRIVATE/<relative path>, which no upload picks up. If the private upload fails, prints `UPLOAD FAILED` with the file NAMES only (not the exception text) and the files stay in that folder, private to the
+    founder's Kaggle output. Returns {"uploaded": [names], "failed": [names]}."""
+    import shutil
+    items = [(w["local"], w["name"]) for w in withheld]
+    res = {"uploaded": [], "failed": []}
+    if not items:
+        return res
+    ok = False
+    try:
+        if api is None:
+            from huggingface_hub import HfApi
+            api = HfApi(token=token)
+        from huggingface_hub import CommitOperationAdd
+        ops = [CommitOperationAdd(path_in_repo="results/%s/withheld/%s" % (label, rel.replace("\\", "/")), path_or_fileobj=local) for local, rel in items]
+        api.create_commit(repo_id=sealed_repo, repo_type="dataset", operations=ops, commit_message="stage-2 withheld files (a sealed-text hit) for hand review, label %s" % label)
+        ok = True
+    except Exception:                                                                            # noqa: BLE001
+        ok = False
+    for local, rel in items:
+        dst = os.path.join(work_dir, "WITHHELD_PRIVATE", rel)
+        if os.path.exists(local):
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.move(local, dst)
+        (res["uploaded"] if ok else res["failed"]).append(rel)
+    if ok:
+        log("withheld files -> %s results/%s/withheld/ (private): %s; copies kept under %s/WITHHELD_PRIVATE" % (sealed_repo, label, ", ".join(res["uploaded"]), work_dir))
+    else:
+        log("UPLOAD FAILED (private withheld files): %s; kept under %s/WITHHELD_PRIVATE (private to this Kaggle output)" % (", ".join(res["failed"]), work_dir))
+    return res
