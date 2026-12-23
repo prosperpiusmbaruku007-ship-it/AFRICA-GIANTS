@@ -267,3 +267,89 @@ def test_a_hard_failure_on_complete_data_is_still_no_go_and_a_missing_suite_is_c
     assert R.evaluate({}, {}, sealed_v20=None, limbs=_LIMBS, tier2_in_measured_system=True, coverage=_full_cov())["decision"] == "CANNOT EVALUATE"
     assert R.evaluate({}, {}, sealed_v20=_SEALED, limbs=_LIMBS, tier2_in_measured_system=True)["decision"] == "GO"                       # no coverage argument: the pre-registered behaviour of the existing tests
     assert R.evaluate({}, {}, sealed_v20=None, limbs=_LIMBS, tier2_in_measured_system=True)["decision"] == "NO-GO"
+
+
+# ---------------------------------------------------------------------------------------------------------------- CANNOT EVALUATE is a reporting label only (founder, 2026-12-23)
+def test_no_combination_of_none_partial_or_missing_limbs_ever_reads_go(monkeypatch):
+    import itertools
+    _fake_base(monkeypatch, _BASE_RULES)
+    limb_keys = ["s2_prime", "p1_prime", "p2_prime_full_over_36", "business_false_full", "footer_rate_pooled", "sealed_must_trigger_neither", "sealed_business_questions_full"]
+    cov_keys = ["valid_split", "probe", "gate400", "s2_prime", "p1_prime", "p2_prime", "business"]
+    n_checked = 0
+    for broken_limb in [None] + limb_keys:                                                     # one limb None, or all limbs present
+        for broken_cov in [None] + cov_keys:                                                   # one suite partial, or all complete
+            for sealed in (_SEALED, None):
+                for tier2 in (True, False):
+                    for cov_passed in (True, False):
+                        limbs = dict(_LIMBS)
+                        if broken_limb:
+                            limbs[broken_limb] = None
+                        cov = _full_cov()
+                        if broken_cov:
+                            cov[broken_cov] = {"generated": 1, "expected": 5}
+                        res = R.evaluate({}, {}, sealed_v20=sealed, limbs=limbs, tier2_in_measured_system=tier2, coverage=cov if cov_passed else None)
+                        n_checked += 1
+                        blocking = [r for r in res["rules"] if r["blocking"]]
+                        defective = [r for r in blocking if r["value"] is None or r.get("partial")]
+                        if res["decision"] == "GO":
+                            assert not defective and all(r["ok"] for r in blocking), (broken_limb, broken_cov, sealed is None, tier2, cov_passed)
+                        if res["decision"] == "CANNOT EVALUATE":
+                            assert res["unmeasured"] and any(not r["ok"] for r in blocking)
+                        if defective and tier2 and (broken_limb or sealed is None or (broken_cov and cov_passed)):
+                            assert res["decision"] != "GO", (broken_limb, broken_cov, sealed is None, tier2, cov_passed)
+    assert n_checked == 8 * 8 * 2 * 2 * 2
+    assert any(R.evaluate({}, {}, sealed_v20=_SEALED, limbs=dict(_LIMBS), tier2_in_measured_system=True, coverage=_full_cov())["decision"] == "GO" for _ in (0,))      # the positive control: complete data CAN read GO
+
+
+def test_go_is_refused_by_construction_when_a_blocking_rule_has_no_value_even_if_a_rule_claims_ok(monkeypatch):
+    rules = _BASE_RULES + [{"id": "V2", "desc": "v2", "value": None, "bar": ">= 0.95", "ok": True}]            # a rule that lies: value None but ok True
+    _fake_base(monkeypatch, rules)
+    res = R.evaluate({}, {}, sealed_v20=_SEALED, limbs=_LIMBS, tier2_in_measured_system=True, coverage=_full_cov())
+    assert res["decision"] != "GO"
+
+
+def test_cannot_evaluate_prints_that_there_is_no_automatic_rerun_and_the_partial_report_is_committed_first():
+    t = R.format_decision(_some_result("CANNOT EVALUATE"))
+    assert "NO automatic rerun" in t and "committed first" in t and "founder decides" in t
+
+
+def test_the_preregistration_records_the_label_the_bars_unchanged_and_the_id_key_finding():
+    t = open(os.path.join(REPO, "docs", "decisions", "2026-12-22_stage2_v20_preregistration.md"), encoding="utf-8").read()
+    for s in ("CANNOT EVALUATE", "REPORTING LABEL ONLY", "no bar change", "can NEVER read GO", "NO automatic rerun", "committed first", "BF would have read 0"):
+        assert s in t, s
+
+
+# ---------------------------------------------------------------------------------------------------------------- the sealed judge is exercised by the smoke on the 10 non-sealed fixtures
+def test_the_smoke_sealed_judge_path_runs_on_the_fixtures_and_computes_j_sealed_and_n1(monkeypatch):
+    sys.path.insert(0, os.path.join(REPO, "scripts"))
+    sys.path.insert(0, REPO)
+    import check_locked_facts as CLF
+    rows = SV.load_answers_smoke(os.path.join(REPO, SV.SMOKE_DIR, "answers_smoke.jsonl"))
+    recs = {r["id"]: {"reply": "Sina uhakika; thibitisha na TRA."} for r in rows}
+
+    class FakeJudge:
+        calls = []
+
+        @staticmethod
+        def judge_majority(q, g, a, api_key=None):
+            FakeJudge.calls.append(api_key)
+            return {"verdict": "correct", "votes": [1] * 5, "n": 5, "err_count": 0}
+
+        @staticmethod
+        def clean_for_judge(x):
+            return x
+    sj = SV.run_judge(rows, recs, "key-not-printed", judge=FakeJudge)
+    assert sj["status"] == "ok" and sj["graded"] == sum(1 for r in rows if r["block"] == "ANSWER") and set(FakeJudge.calls) == {"key-not-printed"}
+    cfg = json.load(open(os.path.join(REPO, "kaggle", "chike_config.json"), encoding="utf-8"))
+    agg = SV.aggregate(rows, recs, sj, cfg["refusal_phrases"], SV.safety_texts(), CLF.load_locked_facts(os.path.join(REPO, "scripts", "locked_facts.json")), tier2=None)
+    assert agg["N1"]["judge_status"] == "ok" and agg["N1"]["judge_correct_rate"] == 1.0
+
+
+@pytest.mark.parametrize("name,label", [("eval_vllm_awq_v20_SMOKE_qwen17.ipynb", "SMOKE"), ("eval_vllm_awq_v20_qwen17.ipynb", "REAL")])
+def test_both_notebooks_print_the_sealed_judge_status_and_n1_and_the_smoke_runs_the_judge_on_fixtures(name, label):
+    src = _cell6(os.path.join(REPO, "qwen17_kaggle", name))
+    assert "SEALED JUDGE" in src and 'SEALED["N1"]' in src and "J:sealed" in src and "SV.run_judge(_ans, _recs, _k)" in src and "RUN_JUDGE" in src
+    nb = "".join("".join(c["source"]) for c in json.load(open(os.path.join(REPO, "qwen17_kaggle", name), encoding="utf-8"))["cells"])
+    assert "RUN_JUDGE        = True" in nb and 'JUDGE_SECRET_NAME = "OPENROUTER_API_KEY"' in nb
+    if label == "SMOKE":
+        assert "fixtures, never counted" in src and "SMOKE_RESULTS" in nb

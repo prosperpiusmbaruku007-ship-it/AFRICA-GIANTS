@@ -186,6 +186,8 @@ if _recs is not None:
     SEALED = SV.aggregate(_ans, _recs, _sj, json.load(open(REPO_DIR + "/kaggle/chike_config.json", encoding="utf-8"))["refusal_phrases"], SV.safety_texts(), _CLF.load_locked_facts(REPO_DIR + "/scripts/locked_facts.json"), tier2=TIER2)
     json.dump(SEALED, open(WORK + "/sealed_v20_aggregate_%s.json" % STACK, "w"), indent=1)
     print(SV.format_aggregate(SEALED))
+    _n1 = SEALED["N1"]
+    print("SEALED JUDGE (%s): J:sealed status = %s; N1 judge rate = %s over %s ANSWER rows (hand adjudication %s); judge = the pinned chike.judge, key from the Kaggle secret %s (never printed)" % ("SMOKE fixtures, never counted" if SMOKE else "the real sealed set", _n1.get("judge_status"), _n1.get("judge_correct_rate"), _n1.get("answer_items"), "done" if _n1.get("adjudicated") else "PENDING", JUDGE_SECRET_NAME))
 else:
     print("!! the sealed replies of BOTH halves are not all there: the N rules CANNOT EVALUATE and the decision cannot read GO")
 EXTRAS["sealed_v20"] = SEALED
