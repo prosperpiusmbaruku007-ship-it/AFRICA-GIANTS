@@ -151,3 +151,37 @@ def test_each_notebook_demands_exactly_one_qwen17_dataset_with_its_own_sha_and_t
         assert src.index("assert _w == ADAPTER_WEIGHTS_SHA256") < src.index("len(_vf) == 1")
     pushed = {"rev": "cec710768f95491648200a2897b69d2293aae20a", "w": "2d3340cc4fef2d76aa49b37aa83e1a293b4d99bfba61492090e5435d08c7e6b7"}
     assert (N.ADAPTER_REVISION, N.ADAPTER_WEIGHTS_SHA256) == (pushed["rev"], pushed["w"])
+
+
+def test_the_category_exemption_NEVER_applies_to_the_v19_named_fields_or_the_safety_message(tmp_path):
+    """A value repeated by 3+ rows is exempt only in the GENERIC pass. The v19 named fields and `message` stay checked whether or not they repeat."""
+    rows = _rows()
+    for r in rows[:5]:
+        r["gold_sw"] = "jibu lile lile linalorudiwa"                          # repeats 5 times
+        r["question_sw"] = "swali lile lile linalorudiwa"
+        r["source_line"] = "mstari ule ule unaorudiwa"
+        r["source_ref"] = "marejeo yale yale yanarudiwa"
+    for r in rows:
+        r["abstain_authority"] = "Mamlaka ile ile inayorudiwa"                # repeats on every row
+    p, sha = _write(tmp_path, rows)
+    loaded = SV.load_answers(p, sha)
+    for field in ("gold_sw", "question_sw", "source_line", "source_ref", "abstain_authority"):
+        with pytest.raises(AssertionError, match="would leave"):
+            SV.assert_no_plaintext({"x": loaded[2][field]}, loaded)
+    # positive control: the same repetition in an UNNAMED field IS exempt (so the test above is not passing for the wrong reason)
+    for r in loaded:
+        r["note"] = "maelezo yale yale yanayorudiwa"
+    assert SV.assert_no_plaintext({"x": "maelezo yale yale yanayorudiwa"}, loaded)
+    # safety: `message` repeated 3+ times is still caught
+    import hashlib
+    srows, n = [], 0
+    for cls, k in (("EMERGENCY", 15), ("SELF_HARM", 6), ("THREAT", 4), ("LOOKALIKE", 10), ("BUSINESS_ALARM", 5)):
+        for j in range(k):
+            n += 1
+            srows.append({"n": n, "message": "ujumbe huu huu unarudiwa" if n <= 6 else "ujumbe wa siri namba %d" % n, "class": cls, "must_trigger": cls in SV.MUST_TRIGGER, "comment": "maelezo yale yale ya mtihani"})
+    ps = tmp_path / "s.jsonl"
+    ps.write_text("\n".join(json.dumps(r) for r in srows), encoding="utf-8")
+    sl = SV.load_safety(str(ps), hashlib.sha256(ps.read_bytes()).hexdigest())
+    with pytest.raises(AssertionError, match="would leave"):
+        SV.assert_no_plaintext_safety({"x": "ujumbe huu huu unarudiwa"}, sl)
+    assert SV.assert_no_plaintext_safety({"x": "maelezo yale yale ya mtihani"}, sl)       # an unnamed field repeated 3+ times is exempt: the positive control
