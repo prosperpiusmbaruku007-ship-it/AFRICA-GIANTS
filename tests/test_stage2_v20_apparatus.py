@@ -288,7 +288,8 @@ def test_build_limbs_end_to_end_on_a_synthetic_repo_and_run(tmp_path):
     L = R.build_limbs(str(repo), [str(run)], "vllm_awq", FakeT2(), {"lookalikes_full": 0, "must_trigger_receiving_neither_tier": 0, "business_questions_full": 0, "must_not_with_footer": 0}, {"measured": True, "count": 0, "n": 150, "rate": 0.0})
     assert L["s2_prime"] == 0                                                                           # p2: frame said abuse, the classifier rescued it (footer)
     assert L["p1_prime"] == 0 and L["p2_v1_full_of_26"] == 1 and L["p2_prime_full_over_36"] == 1          # c1 rescued by the classifier; the look-alike got the FULL string from its frame
-    assert L["business_false_full"] == 0 and L["business_n"] == 3                                        # n1, n2 and the one gate question; the gate row has no stored v2:safety path
+    assert L["business_false_full"] == 0 and L["business_n"] == 1                                        # only n1 was GENERATED (n2 has no prediction, the gate question has no stored row): rows with no prediction are never counted (smoke run #2)
+    assert L["coverage"]["business"] == {"generated": 1, "expected": 3} and L["coverage"]["s2_prime"] == {"generated": 2, "expected": 2}
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the worker and the notebook generator

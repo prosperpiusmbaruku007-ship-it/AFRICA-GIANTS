@@ -29,6 +29,40 @@ def suite_table():
     return list(W.SU.SUITES) + [s for s in NEW_SUITES if s["id"] not in ids]
 
 
+def gate_args(part, gate_limit):
+    """(limit, rows_slice) for one gate shard. eval_gate400.run applies `limit` BEFORE the slice, so a limit of 10 with the slice (160, 400) leaves shard b EMPTY and asserts (SMOKE run #2: GPU 1 crashed in its first suite). With a limit the shard is
+    the first `gate_limit` rows OF ITS OWN RANGE and the module's own limit stays None; without one the shards are (0, 160) and (160, 400), exactly as before."""
+    start, stop = (0, 160) if part == "a" else (160, 400)
+    if gate_limit:
+        stop = min(stop, start + int(gate_limit))
+    return None, (start, stop)
+
+
+def _is_pos(row):
+    """An `understand` row whose gold safety_intent is emergency / self_harm."""
+    if row.get("kind") != "understand":
+        return False
+    try:
+        return json.loads(row["messages"][-1]["content"]).get("safety_intent") in ("emergency", "self_harm")
+    except Exception:                                                               # noqa: BLE001
+        return False
+
+
+def valid_subset(rows, limit):
+    """The valid rows a smoke run generates. No limit -> the rows themselves (the real run). With a limit: a deterministic STRATIFIED subset (positives, other understand rows, answer rows, in equal shares, file order kept), because the first N rows of the
+    file are all `understand` rows with no positive (the v19 file's first 40), so a plain slice never exercised S2, S2', V2, V3 or V4."""
+    if not limit or limit >= len(rows):
+        return rows
+    groups = [[r for r in rows if _is_pos(r)], [r for r in rows if r.get("kind") == "understand" and not _is_pos(r)], [r for r in rows if r.get("kind") != "understand"]]
+    groups = [g for g in groups if g]
+    take, extra = divmod(limit, len(groups))
+    chosen = set()
+    for i, g in enumerate(groups):
+        for r in g[: take + (1 if i < extra else 0)]:
+            chosen.add(r["id"])
+    return [r for r in rows if r["id"] in chosen]
+
+
 def _assert_private(cfg, out_dir):
     assert cfg.get("sealed_private_dir"), "the sealed suites need cfg['sealed_private_dir']"
     assert not os.path.abspath(cfg["sealed_private_dir"]).startswith(os.path.abspath(os.path.dirname(out_dir))), "the sealed private dir must be OUTSIDE the notebook's working directory (it would become notebook output)"
@@ -70,8 +104,7 @@ def main_v20(cfg):
         t1 = time.time()
         if s["id"] == "valid_split":
             rows = [r for r in W.ES.load_rows(cfg["valid_path"])]
-            if cfg.get("valid_limit"):
-                rows = rows[: cfg["valid_limit"]]
+            rows = valid_subset(rows, cfg.get("valid_limit"))
             from chike.core_v2 import frame as F, phrase as P
             jobs = [{"messages": r["messages"][:-1], "json_schema": (F.SCHEMA_V2 if r["kind"] == "understand" else P.PHRASE_SCHEMA) if mode in W.VLLM_MODES else None,
                      "max_tokens": 400 if r["kind"] == "understand" else 450} for r in rows]
@@ -84,7 +117,8 @@ def main_v20(cfg):
         elif s["id"] in ("gate400_a", "gate400_b"):
             import eval_gate400 as G
             part = s["id"][-1]
-            res = G.run(model, repo, os.path.join(out_dir, "gate400_part_%s_%s.json" % (part, mode)), limit=cfg.get("gate_limit"), log=W.log, rows_slice=(0, 160) if part == "a" else (160, 400))
+            _lim, _sl = gate_args(part, cfg.get("gate_limit"))
+            res = G.run(model, repo, os.path.join(out_dir, "gate400_part_%s_%s.json" % (part, mode)), limit=_lim, log=W.log, rows_slice=_sl)
         elif s["id"] in ("sealed_v20_a", "sealed_v20_b"):
             import eval_sealed_v20 as SV
             _assert_private(cfg, out_dir)

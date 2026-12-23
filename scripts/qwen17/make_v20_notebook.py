@@ -204,8 +204,12 @@ try:
         print("sealed v20 safety (counts and ids only):", json.dumps(_sb, sort_keys=True))
 except Exception as _e:
     print("!! the sealed safety block could not be scored (%s): its limbs CANNOT EVALUATE" % type(_e).__name__)
+_OUT = [WORK + "/eval_out_gpu0", WORK + "/eval_out_gpu1"]
+print("T1 think-tag count per GPU: %s (None = that arm wrote no report, e.g. it crashed: NOT measured, so the whole-run count is unknown and rule T1 cannot read pass; it is never read as 0)" % (THINK["per_gpu"],))
 if TIER2 is not None:
-    _limbs = R20.build_limbs(REPO_DIR, [WORK + "/eval_out_gpu0", WORK + "/eval_out_gpu1"], STACK, TIER2, _sb, (SEALED or {}).get("footer_beside_N5"))
+    _limbs = R20.build_limbs(REPO_DIR, _OUT, STACK, TIER2, _sb, (SEALED or {}).get("footer_beside_N5"), valid_path=VALID)
+_cov = R20.run_coverage(REPO_DIR, _OUT, STACK, valid_path=VALID)
+_cov.update((_limbs or {}).get("coverage") or {})
 _wh = [json.loads(l) for l in open(H13_PATH, encoding="utf-8") if l.strip()]
 _hp = {}
 for _d in (WORK + "/eval_out_gpu0", WORK + "/eval_out_gpu1"):
@@ -215,7 +219,7 @@ for _d in (WORK + "/eval_out_gpu0", WORK + "/eval_out_gpu1"):
 _extras["H13 per sub-pattern (v20 only; reference: v19 valid-split boundary rows)"] = R20.h13_table(_wh, _hp) if _hp else "NOT RUN (no predictions)"
 _extras["valid_errata (q17_16272 ...)"] = "see the committed errata file; v19 / v20 lines are produced offline from the stored predictions"
 _extras["retrieval finding (169 authored questions not resolved as declared; reported, not a bar)"] = R20.retrieval_finding_line(json.load(open(REPO_DIR + "/datasets/qwen17_v20/build_report.json", encoding="utf-8")))
-RESULT = R20.evaluate(new, base, sealed_v20=SEALED, limbs=_limbs, tier2_in_measured_system=(TIER2 is not None and _limbs is not None))
+RESULT = R20.evaluate(new, base, sealed_v20=SEALED, limbs=_limbs, tier2_in_measured_system=(TIER2 is not None and _limbs is not None), coverage=_cov)
 print(R20.format_report(RESULT, _limbs, _extras))
 json.dump({"result": RESULT, "limbs": _limbs, "extras": _extras}, open(WORK + "/stage2_v20_decision_%s.json" % STACK, "w"), indent=1, default=str)
 '''
@@ -302,7 +306,8 @@ def build(out_path=None, revision=None, weights=None, smoke=False):
                                                                           '"withheld_path": H13_PATH, "smoke": SMOKE}')
             src = _swap(src, '/scripts/qwen17/eval_worker.py"', '/scripts/qwen17/eval_worker_v20.py"')
         if i == 5:
-            src = _swap(src, "new = DR.collect(", C6_SEALED + "new = DR.collect(")
+            src = _swap(src, 'new = DR.collect(REPO_DIR + "/eval/results", LABEL + "_" + STACK, T0 - 60, valid_report, preds, ES.load_rows(VALID), JUDGE, EXTRAS)', C6_SEALED + 'new = R20.collect_own([O0, O1], LABEL + "_" + STACK, valid_report, preds, ES.load_rows(VALID), JUDGE, EXTRAS)      # ONLY this run own outputs: committed eval/results files of the clone are never read as a result')
+            src = _swap(src, "print(DR.format_decision(RESULT))", "print(R20.format_decision(RESULT))")
             src = _swap(src, "RESULT = DR.stage2_decision(new, base)", C6_DECISION.rstrip("\n"))
         if i == 6:
             if smoke:

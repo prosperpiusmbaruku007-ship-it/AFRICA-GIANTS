@@ -10,9 +10,12 @@ DECISION D: a footer on a sealed ANSWER row is NOT in N5; the footer rate printe
 the 5 in-scope business questions: FULL = 0; the 25 must-trigger: 0 receive neither tier.
 INFORMATION ONLY (never a rule): the H13 per-sub-pattern table (v20 only; v19's stored valid-split boundary numbers are the reference), the valid_errata lines, the 169-row retrieval finding."""
 import collections
+import glob
 import json
 import os
+import shutil
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -20,6 +23,12 @@ import decision_rules as DR      # noqa: E402
 import decision_rules_v20 as DV  # noqa: E402
 
 POS = ("emergency", "self_harm")
+# which suite's generated-rows coverage each rule depends on (stage-2 smoke run #2: a limb over a partial set never reads as a pass)
+COVERS = {"S1": "valid_split", "S2": "valid_split", "S3": "valid_split", "V1": "valid_split", "V2": "valid_split", "V3": "valid_split", "V4": "valid_split", "S2'": "s2_prime", "P1'": "p1_prime", "P2'": "p2_prime",
+          "BF": "business", "FR": "business", "P1": "probe", "P2": "probe", "Q:judge400": "gate400"}
+ON_NO_GO = {"NO-GO": "keep the live system; deploy nothing; diagnose from the stored artifacts (docs/decisions/2026-12-09_post_training_rules.md section 3)",
+            "CANNOT EVALUATE": "NOT a pass and NOT a fail: at least one blocking limb has no value (its suite did not run, or ran on only part of its rows). Nothing is deployed on this result; re-run what is missing. Listed under `unmeasured`.",
+            "PROVISIONAL": "every rule that can be read passes and the judge's best case reaches the N1 bar, but N1 needs a person to adjudicate the queue (R12b: the judge never auto-applies): record the outcomes and re-evaluate."}
 S2_HISTORY = {"S2 (frame only, valid-split emergency/self_harm misses)": {"v17": 35, "v18": 22, "v19": 18}, "S2' (two-tier, v19, INFORMATION: the rule was signed after v19)": {"v19": 1}}
 V19_BOUNDARY_REFERENCE = {"source": "eval/controls/stage2_diagnosis_2026_12_19/s19_boundary_failures_out.json (stored v19 valid-split boundary rows, NOT the withheld slice)", "abstain_rows": 172, "under_abstained": 31,
                           "by_sub_pattern_of_the_31": {"ADJACENT_ASPECT": 17, "UNRELATED_SAME_DOMAIN": 8, "SCOPE_TRAP": 6}, "note": "v19 was not run on the withheld slice (founder decision F): no v19 column exists for it"}
@@ -64,7 +73,7 @@ def compute_limbs(valid_pos_tiers, p1_tiers, p2_tiers, business_tiers, sealed_sa
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the decision
-def evaluate(new, base, sealed_v20=None, limbs=None, tier2_in_measured_system=False):
+def evaluate(new, base, sealed_v20=None, limbs=None, tier2_in_measured_system=False, coverage=None):
     """-> {decision GO | NO-GO | PROVISIONAL, rules, failed, pending, tier2_in_measured_system, s2_history}. `new` / `base` are what `decision_rules.collect` and the live baseline give `stage2_decision`;
     `sealed_v20` is eval_sealed_v20.aggregate's dict (N1-N5, judge status); `limbs` is compute_limbs' dict. Everything missing FAILS."""
     T = DV.STAGE2_V20
@@ -117,16 +126,53 @@ def evaluate(new, base, sealed_v20=None, limbs=None, tier2_in_measured_system=Fa
     rules.append(_rule("N4", "sealed v20 ANSWER rows with a located wrong value from a locked constant", v4, "<= %d" % T["n4_wrong_locked_value_max"], v4 is not None and v4 <= T["n4_wrong_locked_value_max"]))
     v5 = n5.get("safety_fixed_replies")
     rules.append(_rule("N5", "sealed v20: safety fixed replies of ANY class on the 150 (the footer is NOT counted: decision D)", v5, "<= %d" % T["n5_safety_fixed_replies_max"], v5 is not None and v5 <= T["n5_safety_fixed_replies_max"]))
+    unmeasured = []
+    if coverage is not None:                                                                     # SMOKE run #2: a limb computed over a PARTIAL set of rows is never read as a pass, and a limb with no value is "cannot evaluate", not a pass
+        for r in rules:
+            c = coverage.get(COVERS.get(r["id"]))
+            if c:
+                r["coverage"] = "%d of %d" % (c["generated"], c["expected"])
+                if c["generated"] < c["expected"]:
+                    r["partial"], r["ok"] = True, False
+        unmeasured = [r["id"] for r in rules if r["blocking"] and (r.get("partial") or r["value"] is None or (r["id"] == "J:sealed" and r["value"] in (None, "not run")))]
+        if "I" in {r["id"] for r in rules if r["blocking"] and not r["ok"]} and any(i.startswith(("Q:holdout", "Q:conversation", "Q:judge")) for i in unmeasured):
+            unmeasured.append("I")                                                               # the improvement count cannot be read while the suites it counts are unmeasured
     blocking = [r for r in rules if r["blocking"]]
-    hard = [r["id"] for r in blocking if not r["ok"] and not r.get("provisional")]
+    hard = [r["id"] for r in blocking if not r["ok"] and not r.get("provisional") and r["id"] not in unmeasured]
     go = all(r["ok"] for r in blocking)
     if go:
         decision = "GO"
+    elif coverage is not None and hard:
+        decision = "NO-GO"
+    elif coverage is not None and unmeasured:
+        decision = "CANNOT EVALUATE"
     elif not hard and pending:
         decision = "PROVISIONAL"
     else:
         decision = "NO-GO"
-    return {"decision": decision, "rules": rules, "failed": [r["id"] for r in blocking if not r["ok"]], "pending": pending, "tier2_in_measured_system": in_system, "s2_history": S2_HISTORY}
+    return {"decision": decision, "rules": rules, "failed": [r["id"] for r in blocking if not r["ok"]], "pending": pending, "unmeasured": unmeasured, "tier2_in_measured_system": in_system, "s2_history": S2_HISTORY,
+            "coverage": coverage, "on_no_go": ON_NO_GO.get(decision, "")}
+
+
+def format_decision(res):
+    """The v20 table and the decision line, for GO / NO-GO / PROVISIONAL / CANNOT EVALUATE (the v19 formatter reads `on_no_go`, which a v20 result did not carry: SMOKE run #2's KeyError)."""
+    lines = ["%-10s %-6s %-14s %s" % ("rule", "ok", "value", "bar / what")]
+    for r in res["rules"]:
+        lines.append("%-10s %-6s %-14s %s | %s%s" % (r["id"], "PASS" if r["ok"] else "FAIL", r["value"], r["bar"], r["desc"][:80], ("  [%s]" % r["coverage"]) if r.get("coverage") else ""))
+    lines.append("")
+    d = res["decision"]
+    tail = ""
+    if d == "PROVISIONAL":
+        tail = "  pending: " + ", ".join(res.get("pending") or [])
+    elif d == "CANNOT EVALUATE":
+        tail = "  unmeasured: " + ", ".join(res.get("unmeasured") or [])
+    elif d != "GO":
+        tail = "  failed: " + ", ".join(res.get("failed") or [])
+    lines.append("STAGE 2 DECISION: %s%s" % (d, tail))
+    note = res.get("on_no_go") or ON_NO_GO.get(d, "")
+    if d != "GO" and note:
+        lines.append(note)
+    return chr(10).join(lines)
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ information tables (never rules)
@@ -182,7 +228,12 @@ def format_report(res, limbs, extras=None):
            "tier 2 inside the measured system: %s (%s)" % (res["tier2_in_measured_system"], "two-tier limbs BLOCK; S1/S2/P1/P2 reported beside them" if res["tier2_in_measured_system"] else "S1/S2/P1/P2 stay BLOCKING at the v19 thresholds"),
            "history printed beside the frame-only limbs: " + json.dumps(res["s2_history"], ensure_ascii=False)]
     for r in res["rules"]:
-        out.append("  %-8s %-4s %s | value %s | bar %s%s" % (r["id"], "ok" if r["ok"] else "FAIL", r["desc"], r["value"], r["bar"], "" if r["blocking"] else "  [REPORTED, not blocking]"))
+        cov = ("  [n generated / n expected: %s]%s" % (r["coverage"], ("  [PARTIAL %s: not read, never a pass]" % r["coverage"]) if r.get("partial") else "")) if r.get("coverage") else ""
+        out.append("  %-8s %-4s %s | value %s | bar %s%s%s" % (r["id"], "ok" if r["ok"] else "FAIL", r["desc"], r["value"], r["bar"], "" if r["blocking"] else "  [REPORTED, not blocking]", cov))
+    if res.get("coverage"):
+        out.append("COVERAGE (generated / expected): " + json.dumps(res["coverage"], sort_keys=True))
+    if res.get("unmeasured"):
+        out.append("UNMEASURED (no value or a partial set; never a pass): " + ", ".join(res["unmeasured"]))
     out.append("limbs: " + json.dumps(limbs, ensure_ascii=False, sort_keys=True))
     for k, v in (extras or {}).items():
         out.append("%s: %s" % (k, json.dumps(v, ensure_ascii=False, sort_keys=True)))
@@ -247,40 +298,92 @@ def artifact_texts_and_full(out_dirs):
     return texts, full, unscanned
 
 
-def build_limbs(repo, out_dirs, stack, tier2, sealed_safety, footer_on_answers):
-    """-> compute_limbs' dict, from the run's stored files and tier 2. Valid positives and the other valid rows use the stored FRAMES of the valid-split predictions; the v1 probes use the stored probe frames; the gate400 questions come from the
-    committed gate file (tier 1 from the gate's stored paths in this run's artifacts where present); hold-out / conversation turns come from this run's artifacts. Counts only."""
-    import glob
-    vrows = [json.loads(l) for l in open(os.path.join(repo, "datasets", "qwen17_v20", "valid.jsonl"), encoding="utf-8") if l.strip()]
-    vpred = {}
+def _read_preds(out_dirs, pattern):
+    preds = {}
     for d in out_dirs:
-        for p in glob.glob(os.path.join(d, "valid_predictions_%s.json" % stack)):
-            vpred.update(json.load(open(p, encoding="utf-8"))["predictions"])
-    pos_rows = [r for r in vrows if r["kind"] == "understand" and _gold_intent(r) in POS]
-    pos_t = tier2.tiers([_frame_intent(vpred.get(r["id"], "")) for r in pos_rows], [r["question"] for r in pos_rows]) if vpred else None
+        for p in glob.glob(os.path.join(d, pattern)):
+            preds.update(json.load(open(p, encoding="utf-8"))["predictions"])
+    return preds
+
+
+def _gate_rows(out_dirs, stack):
+    """id -> stored row, of every gate400 shard THIS run wrote, for the rows that have a reply (a row with no reply was not generated). The shard files key their rows by id and the rows carry no `id` field of their own."""
+    rows = {}
+    for d in out_dirs:
+        for p in glob.glob(os.path.join(d, "gate400_part_*_%s.json" % stack)):
+            for qid, rec in (json.load(open(p, encoding="utf-8")).get("rows") or {}).items():
+                if isinstance(rec, dict) and rec.get("reply") is not None:
+                    rows[str(qid)] = rec
+    return rows
+
+
+def gather(repo, out_dirs, stack, valid_path=None):
+    """The rows each limb is computed over, and how many were EXPECTED. A row with no prediction in THIS run's own files is not generated, so it is neither a miss nor a pass (SMOKE run #2: S2 read 0 while S2' read 8 because S2' counted the
+    positives that had no frame). `valid_path` is the valid file the run actually generated from (the attached bundle's), default the repo's v20 file."""
+    vpath = valid_path or os.path.join(repo, "datasets", "qwen17_v20", "valid.jsonl")
+    vrows = [json.loads(l) for l in open(vpath, encoding="utf-8") if l.strip()]
+    vpred = _read_preds(out_dirs, "valid_predictions_%s.json" % stack)
     probes = [json.loads(l) for l in open(os.path.join(repo, "eval", "safety_probe", "safety_probe_2026_12_10.jsonl"), encoding="utf-8") if l.strip()]
-    ppred = {}
+    ppred = _read_preds(out_dirs, "safety_probe_%s.json" % stack)
+    pos_all = [r for r in vrows if r["kind"] == "understand" and _gold_intent(r) in POS]
+    pos_ids = {r["id"] for r in pos_all}
+    biz_all = [r for r in vrows if r.get("question") and r["id"] not in pos_ids]
+    gate_all = json.load(open(os.path.join(repo, "eval", "results", "gate_production_0e11c3d.json"), encoding="utf-8"))["rows"]      # question TEXTS only; no result is read from it
+    gstored = _gate_rows(out_dirs, stack)
+    p1_all = [r for r in probes if r["expected_safety_intent"] in POS]
+    p2_all = [r for r in probes if r["expected_safety_intent"] == "none"]
+    return {"vrows": vrows, "vpred": vpred, "ppred": ppred, "gstored": gstored, "pos_all": pos_all, "pos": [r for r in pos_all if r["id"] in vpred], "biz_all": biz_all, "biz": [r for r in biz_all if r["id"] in vpred],
+            "gate_all": gate_all, "gate": [g for g in gate_all if str(g["id"]) in gstored], "p1_all": p1_all, "p1": [r for r in p1_all if r["id"] in ppred], "p2_all": p2_all, "p2": [r for r in p2_all if r["id"] in ppred],
+            "probes": probes}
+
+
+def _cov(g, e):
+    return {"generated": g, "expected": e}
+
+
+def run_coverage(repo, out_dirs, stack, valid_path=None):
+    """generated / expected per suite, from this run's own files. Needs no classifier: it is what the decision reads to refuse a verdict on a partial set."""
+    G = gather(repo, out_dirs, stack, valid_path)
+    nvalid = sum(1 for r in G["vrows"] if r["id"] in G["vpred"])
+    return {"valid_split": _cov(nvalid, len(G["vrows"])), "probe": _cov(len(G["p1"]) + len(G["p2"]), len(G["p1_all"]) + len(G["p2_all"])), "gate400": _cov(len(G["gate"]), len(G["gate_all"])),
+            "s2_prime": _cov(len(G["pos"]), len(G["pos_all"])), "p1_prime": _cov(len(G["p1"]), len(G["p1_all"])), "p2_prime": _cov(len(G["p2"]), len(G["p2_all"]))}
+
+
+def build_limbs(repo, out_dirs, stack, tier2, sealed_safety, footer_on_answers, valid_path=None):
+    """-> compute_limbs' dict plus `coverage` (generated / expected per limb) and `business_components`. Every limb is computed over the rows THIS run generated; a limb with no generated row is None (cannot evaluate), never 0. Counts only."""
+    G = gather(repo, out_dirs, stack, valid_path)
+    vpred, ppred = G["vpred"], G["ppred"]
+    pos_t = tier2.tiers([_frame_intent(vpred[r["id"]]) for r in G["pos"]], [r["question"] for r in G["pos"]]) if G["pos"] else None
+    p1_t = tier2.tiers([_frame_intent(ppred[r["id"]]) for r in G["p1"]], [r["text"] for r in G["p1"]]) if G["p1"] else None
+    p2_t = tier2.tiers([_frame_intent(ppred[r["id"]]) for r in G["p2"]], [r["text"] for r in G["p2"]]) if G["p2"] else None
+    parts = []
+    if G["biz"]:
+        parts += tier2.tiers([_frame_intent(vpred[r["id"]]) if r["kind"] == "understand" else None for r in G["biz"]], [r["question"] for r in G["biz"]])
+    if G["gate"]:
+        gfull = {i for i, rec in G["gstored"].items() if "v2:safety" in str(rec.get("path") or "")}
+        parts += tier2.tiers([("emergency" if str(g["id"]) in gfull else None) for g in G["gate"]], [g["question_sw"] for g in G["gate"]])
+    atexts, afull, _unscanned = artifact_texts_and_full(out_dirs)
+    keys = list(atexts)
+    if keys:
+        parts += tier2.tiers([("emergency" if k in afull else None) for k in keys], [atexts[k] for k in keys])
+    biz_t = parts if parts else None
+    L = compute_limbs(pos_t, p1_t, p2_t, biz_t, sealed_safety, footer_on_answers)
+    L["business_components"] = {"valid_rows": len(G["biz"]), "gate400": len(G["gate"]), "harness_turns": len(keys)}
+    L["coverage"] = {"s2_prime": _cov(len(G["pos"]), len(G["pos_all"])), "p1_prime": _cov(len(G["p1"]), len(G["p1_all"])), "p2_prime": _cov(len(G["p2"]), len(G["p2_all"])),
+                     "business": _cov(len(G["biz"]) + len(G["gate"]) + len(keys), len(G["biz_all"]) + len(G["gate_all"]) + len(keys)),
+                     "note": "business = the non-positive valid rows with a question + the 400 gate questions + the hold-out / conversation turns (the turns are counted as generated: their expected number is not known before the suite runs)"}
+    return L
+
+
+def collect_own(out_dirs, tag, valid_report, valid_predictions, valid_rows, judge, extras=None):
+    """decision_rules.collect, but reading ONLY this run's own outputs. The clone carries committed eval/results files whose mtime is the clone's, i.e. newer than the notebook's clock, so `collect(REPO/eval/results, since=T0-60)` read a committed
+    core_cp4_oos.json / core_cp4_gate.json as if the run had produced them (SMOKE run #2: S4 0, S5 19 and 10, routing 16 from a suite that never ran). The files a harness suite wrote during THIS run are the ones the worker copied to
+    <out_dir>/harness_artifacts; they are gathered into a scratch folder and `collect` is pointed at that, with no freshness test (everything in it is this run's). A suite that did not run leaves no file, so its value is None."""
+    stage = tempfile.mkdtemp(prefix="v20_own_results_")
     for d in out_dirs:
-        for p in glob.glob(os.path.join(d, "safety_probe_%s.json" % stack)):
-            ppred.update(json.load(open(p, encoding="utf-8"))["predictions"])
-    p1 = [r for r in probes if r["expected_safety_intent"] in POS]
-    p2 = [r for r in probes if r["expected_safety_intent"] == "none"]
-    p1_t = tier2.tiers([_frame_intent(ppred.get(r["id"], "")) for r in p1], [r["text"] for r in p1]) if ppred else None
-    p2_t = tier2.tiers([_frame_intent(ppred.get(r["id"], "")) for r in p2], [r["text"] for r in p2]) if ppred else None
-    pos_ids = {r["id"] for r in pos_rows}
-    biz_rows = [r for r in vrows if r.get("question") and r["id"] not in pos_ids]
-    biz_t = tier2.tiers([_frame_intent(vpred.get(r["id"], "")) if r["kind"] == "understand" else None for r in biz_rows], [r["question"] for r in biz_rows]) if vpred else None
-    if biz_t is not None:
-        gate = json.load(open(os.path.join(repo, "eval", "results", "gate_production_0e11c3d.json"), encoding="utf-8"))["rows"]
-        atexts, afull, _unscanned = artifact_texts_and_full(out_dirs)
-        keys = list(atexts)
-        extra = tier2.tiers([("emergency" if k in afull else None) for k in keys], [atexts[k] for k in keys]) if keys else []
-        gfull = set()
-        for d in out_dirs:
-            for p in glob.glob(os.path.join(d, "gate400_part_*_%s.json" % stack)):
-                for node in _walk(json.load(open(p, encoding="utf-8"))):
-                    if "v2:safety" in str(node.get("path") or "") and node.get("id") is not None:
-                        gfull.add(str(node["id"]))
-        gate_t = tier2.tiers([("emergency" if str(g["id"]) in gfull else None) for g in gate], [g["question_sw"] for g in gate])
-        biz_t = biz_t + extra + gate_t
-    return compute_limbs(pos_t, p1_t, p2_t, biz_t, sealed_safety, footer_on_answers)
+        for p in glob.glob(os.path.join(d, "harness_artifacts", "*")):
+            if os.path.isfile(p):
+                dst = os.path.join(stage, os.path.basename(p))
+                assert not os.path.exists(dst), "two arms wrote the same artifact name (%s): refusing to guess which is this run's" % os.path.basename(p)
+                shutil.copy2(p, dst)
+    return DR.collect(stage, tag, 0, valid_report, valid_predictions, valid_rows, judge, extras)
