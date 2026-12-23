@@ -113,7 +113,7 @@ INDEX_ROWS        = __IDX_ROWS__
 '''
 
 C2_PINS = r'''
-# ---- CELL 2, last block (v20 stage 2): THE ADAPTER WEIGHTS AND THE R15 INDEX PINS, before any model is loaded.
+# ---- CELL 2, last block (v20 stage 2): THE R15 INDEX PINS, before any model is loaded. (The adapter-weights and dataset pins are in cell 3: they read ADAPTER_DIR and the receipt, which cell 3 defines.)
 import numpy as _np
 _it = hashlib.sha256(open(REPO_DIR + "/kaggle/rag_facts_text.json", "rb").read().replace(b"\r\n", b"\n")).hexdigest()
 _ie = hashlib.sha256(open(REPO_DIR + "/kaggle/rag_embeddings.npy", "rb").read()).hexdigest()
@@ -124,9 +124,21 @@ _cfg = json.load(open(REPO_DIR + "/kaggle/chike_config.json", encoding="utf-8"))
 assert hashlib.sha256(json.dumps(_rows, ensure_ascii=False).encode("utf-8")).hexdigest() == INDEX_ROWS_DIGEST, "the parsed index rows do not hash to the pinned served digest. REFUSED."
 assert _np.load(REPO_DIR + "/kaggle/rag_embeddings.npy").shape == (INDEX_ROWS, 768) and len(_rows) == INDEX_ROWS == _cfg.get("rag_fact_count"), "the index rows, embeddings and config disagree. REFUSED."
 print("R15 index pinned: %d rows, text %s, embeddings %s, served digest %s, regen HF commit %s" % (INDEX_ROWS, _it[:12], _ie[:12], INDEX_ROWS_DIGEST[:12], INDEX_HF_COMMIT[:12]))
-_w = hashlib.sha256(open(os.path.join(ADAPTER_DIR, "adapter_model.safetensors"), "rb").read()).hexdigest()
+'''
+
+C3_WEIGHTS = r'''
+# ---- CELL 3 (v20 stage 2): THE ADAPTER WEIGHTS PIN. Placed here because ADAPTER_DIR is only final above (after the subdir join and the need-files check); it runs before the dataset block and before any model is loaded. Hashed in 1 MiB chunks.
+_h = hashlib.sha256()
+with open(os.path.join(ADAPTER_DIR, "adapter_model.safetensors"), "rb") as _f:
+    for _blk in iter(lambda: _f.read(1 << 20), b""):
+        _h.update(_blk)
+_w = _h.hexdigest()
 assert _w == ADAPTER_WEIGHTS_SHA256, "the adapter weights hash to %s, not the pinned %s: wrong adapter. REFUSED." % (_w[:12], ADAPTER_WEIGHTS_SHA256[:12])
 print("v20 adapter weights pinned: sha256 %s at revision %s" % (_w[:12], ADAPTER_REVISION[:12]))
+'''
+
+C3_DATASET = r'''
+# ---- CELL 3 (v20 stage 2): THE DATASET PIN, after the receipt is read above (rec) and glob is imported.
 # EXACTLY ONE qwen17 bundle may be attached (the base cell takes the FIRST match, so a second one would silently be used or ignored), and its receipt must name THIS run's dataset. This is also the dataset check when the adapter folder has no training_manifest.json.
 _vf = [p for p in glob.glob("/kaggle/input/**/valid.jsonl", recursive=True) if "qwen17" in p]
 assert len(_vf) == 1, "attach exactly ONE qwen17 dataset (%s); found %d valid.jsonl files under /kaggle/input: REFUSED" % ("__DSNAME__", len(_vf))
@@ -278,8 +290,10 @@ def build(out_path=None, revision=None, weights=None, smoke=False):
         if i == 0:
             src = _c1(src, rev, wsha, smoke)
         if i == 1:
-            src = src + chr(10) + C2_PINS.replace("__DSNAME__", "qwen17-v19-full" if smoke else "qwen17-v20-full").replace("__DSSHA__", "c5ce0c9b79b2" if smoke else "461dd927f06c")
+            src = src + chr(10) + C2_PINS
         if i == 2:
+            src = _swap(src, 'acfg = json.load(open(ADAPTER_DIR + "/adapter_config.json"))', C3_WEIGHTS.strip(chr(10)) + chr(10) + 'acfg = json.load(open(ADAPTER_DIR + "/adapter_config.json"))')
+            src = _swap(src, 'print("valid rows:"', C3_DATASET.strip(chr(10)).replace("__DSNAME__", "qwen17-v19-full" if smoke else "qwen17-v20-full").replace("__DSSHA__", "c5ce0c9b79b2" if smoke else "461dd927f06c") + chr(10) + 'print("valid rows:"')
             src = src + chr(10) + M.C3C.replace("__SMOKE_REPO__", M.SMOKE_REPO) + chr(10) + (C3_SMOKE if smoke else C3_SEALED)
         if i == 3:
             pass
