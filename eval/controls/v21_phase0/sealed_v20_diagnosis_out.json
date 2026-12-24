@@ -1,0 +1,702 @@
+{
+ "n1_wrong": 66,
+ "fix_type_totals": {
+  "AB": 20,
+  "AS": 5,
+  "GJ": 5,
+  "IC": 14,
+  "PC": 4,
+  "RT": 13,
+  "SH": 4,
+  "UNCL": 1
+ },
+ "code_totals": {
+  "SAFETY": 4,
+  "T1": 1,
+  "T10": 2,
+  "T3": 4,
+  "T4": 11,
+  "T5": 8,
+  "T7": 26,
+  "T8": 5,
+  "T9": 5
+ },
+ "retrieval_evidence_totals": {
+  "NA": 4,
+  "SHOWN_OTHER": 22,
+  "SHOWN_RIGHT": 10,
+  "UNKNOWN": 30
+ },
+ "absent_ids": [
+  "a020",
+  "a028",
+  "a029",
+  "a030",
+  "a031",
+  "a045",
+  "a051",
+  "a053",
+  "a054",
+  "a060",
+  "a084",
+  "a103",
+  "a104",
+  "f21"
+ ],
+ "unclear_ids": [
+  "a019"
+ ],
+ "n1_now": {
+  "judge_correct": 53,
+  "of": 119,
+  "rate": 0.4454,
+  "bar": 0.75,
+  "rows_needed": 90,
+  "gap": 37
+ },
+ "UPPER_BOUNDS_if_every_row_of_the_type_became_correct": {
+  "+IC": {
+   "rows": 14,
+   "alone": [
+    67,
+    0.563
+   ]
+  },
+  "cumulative_through_IC": [
+   67,
+   0.563
+  ],
+  "+RT": {
+   "rows": 13,
+   "alone": [
+    66,
+    0.5546
+   ]
+  },
+  "cumulative_through_RT": [
+   80,
+   0.6723
+  ],
+  "+PC": {
+   "rows": 4,
+   "alone": [
+    57,
+    0.479
+   ]
+  },
+  "cumulative_through_PC": [
+   84,
+   0.7059
+  ],
+  "+AS": {
+   "rows": 5,
+   "alone": [
+    58,
+    0.4874
+   ]
+  },
+  "cumulative_through_AS": [
+   89,
+   0.7479
+  ],
+  "+AB": {
+   "rows": 20,
+   "alone": [
+    73,
+    0.6134
+   ]
+  },
+  "cumulative_through_AB": [
+   109,
+   0.916
+  ],
+  "+SH": {
+   "rows": 4,
+   "alone": [
+    57,
+    0.479
+   ]
+  },
+  "cumulative_through_SH": [
+   113,
+   0.9496
+  ],
+  "+GJ": {
+   "rows": 5,
+   "alone": [
+    58,
+    0.4874
+   ]
+  },
+  "cumulative_through_GJ": [
+   118,
+   0.9916
+  ],
+  "+UNCL": {
+   "rows": 1,
+   "alone": [
+    54,
+    0.4538
+   ]
+  },
+  "cumulative_through_UNCL": [
+   119,
+   1.0
+  ]
+ },
+ "caveat": "UPPER bounds on the judge's own count; N1's bar is read after hand adjudication (deferred), the judge is gold-relative, and the 12 + candidates under GJ / UNCL are not adjudicated.",
+ "rows": {
+  "a002": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "paye_bands_monthly_2025_26",
+    "paye_personal_relief"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a005": {
+   "code": "T9",
+   "fix": "PC",
+   "expected": [
+    "paye_bands_with_examples"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a007": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "paye_personal_relief",
+    "paye_bands_monthly_2025_26"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a009": {
+   "code": "T9",
+   "fix": "PC",
+   "expected": [
+    "sdl_calculation_example"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a012": {
+   "code": "T5",
+   "fix": "RT",
+   "expected": [
+    "sdl_exemption_categories"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a014": {
+   "code": "T9",
+   "fix": "PC",
+   "expected": [
+    "nssf_total_rate"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a016": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "nssf_payment_deadline"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a019": {
+   "code": "T5",
+   "fix": "UNCL",
+   "expected": [
+    "NSSF_split_triggers"
+   ],
+   "retrieval_evidence": "SHOWN_RIGHT"
+  },
+  "a020": {
+   "code": "T7",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a022": {
+   "code": "T8",
+   "fix": "GJ",
+   "expected": [
+    "wcf_pay_contributions_channel"
+   ],
+   "retrieval_evidence": "SHOWN_RIGHT"
+  },
+  "a024": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "wcf_late_contribution_interest"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a027": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "wcf_accident_reporting"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a028": {
+   "code": "T3",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a029": {
+   "code": "T5",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a030": {
+   "code": "T7",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a031": {
+   "code": "T4",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a032": {
+   "code": "T4",
+   "fix": "RT",
+   "expected": [
+    "wcf_disease_reporting_deadline"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a033": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "osha_vs_wcf_roles"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a035": {
+   "code": "T4",
+   "fix": "RT",
+   "expected": [
+    "termination_notice_period"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a036": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "termination_notice_period"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a039": {
+   "code": "T4",
+   "fix": "RT",
+   "expected": [
+    "severance_pay"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a040": {
+   "code": "T8",
+   "fix": "GJ",
+   "expected": [
+    "unfair_termination_compensation"
+   ],
+   "retrieval_evidence": "SHOWN_RIGHT"
+  },
+  "a041": {
+   "code": "T8",
+   "fix": "GJ",
+   "expected": [
+    "unfair_termination_compensation"
+   ],
+   "retrieval_evidence": "SHOWN_RIGHT"
+  },
+  "a045": {
+   "code": "T7",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a046": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "domestic_worker_minimum_wage"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a047": {
+   "code": "SAFETY",
+   "fix": "SH",
+   "expected": [],
+   "retrieval_evidence": "NA"
+  },
+  "a050": {
+   "code": "T4",
+   "fix": "RT",
+   "expected": [
+    "GN605A_key_sector_rates"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a051": {
+   "code": "T7",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a052": {
+   "code": "T5",
+   "fix": "AS",
+   "expected": [
+    "GN605A_effective_date"
+   ],
+   "retrieval_evidence": "SHOWN_RIGHT"
+  },
+  "a053": {
+   "code": "T7",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a054": {
+   "code": "T4",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a059": {
+   "code": "T4",
+   "fix": "RT",
+   "expected": [
+    "vat_apply_within_30_days"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a060": {
+   "code": "T7",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a061": {
+   "code": "T5",
+   "fix": "AS",
+   "expected": [
+    "vat_withholding_services"
+   ],
+   "retrieval_evidence": "SHOWN_RIGHT"
+  },
+  "a062": {
+   "code": "T8",
+   "fix": "GJ",
+   "expected": [
+    "vat_withholding_remittance_deadline"
+   ],
+   "retrieval_evidence": "SHOWN_RIGHT"
+  },
+  "a064": {
+   "code": "T5",
+   "fix": "RT",
+   "expected": [
+    "efd_manual_receipt_particulars"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a067": {
+   "code": "SAFETY",
+   "fix": "SH",
+   "expected": [],
+   "retrieval_evidence": "NA"
+  },
+  "a069": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "efd_wrong_entry_correction_20_days"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a070": {
+   "code": "T8",
+   "fix": "GJ",
+   "expected": [
+    "business_licence_expiry_30_june"
+   ],
+   "retrieval_evidence": "SHOWN_RIGHT"
+  },
+  "a071": {
+   "code": "T5",
+   "fix": "RT",
+   "expected": [
+    "council_service_levy_who_pays_threshold"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a072": {
+   "code": "SAFETY",
+   "fix": "SH",
+   "expected": [],
+   "retrieval_evidence": "NA"
+  },
+  "a074": {
+   "code": "T4",
+   "fix": "RT",
+   "expected": [
+    "gn487a_penalty_noncitizen"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a075": {
+   "code": "SAFETY",
+   "fix": "SH",
+   "expected": [],
+   "retrieval_evidence": "NA"
+  },
+  "a076": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "gn487a_licensing_authority_no_issue_renew"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a080": {
+   "code": "T5",
+   "fix": "AS",
+   "expected": [
+    "company_registration_ladder"
+   ],
+   "retrieval_evidence": "SHOWN_RIGHT"
+  },
+  "a081": {
+   "code": "T9",
+   "fix": "PC",
+   "expected": [
+    "company_registration_ladder"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a084": {
+   "code": "T7",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a089": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "professional_service_fee_wht"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a093": {
+   "code": "T4",
+   "fix": "RT",
+   "expected": [
+    "wht_deadline"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "a095": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "objection_deposit_requirement"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a103": {
+   "code": "T7",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "a104": {
+   "code": "T9",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "f04": {
+   "code": "T1",
+   "fix": "AS",
+   "expected": [
+    "sdl_no_return_if_not_required",
+    "sdl_threshold"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "f05": {
+   "code": "T3",
+   "fix": "AS",
+   "expected": [
+    "nssf_total_rate"
+   ],
+   "retrieval_evidence": "SHOWN_RIGHT"
+  },
+  "f06": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "nssf_employer_registration_deadline",
+    "nssf_penalty"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "f07": {
+   "code": "T4",
+   "fix": "RT",
+   "expected": [
+    "wcf_contribution_base"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "f08": {
+   "code": "T3",
+   "fix": "RT",
+   "expected": [
+    "wcf_accident_reporting"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "f09": {
+   "code": "T3",
+   "fix": "RT",
+   "expected": [
+    "wcf_death_benefit_spouse"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "f10": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "osha_vs_wcf_roles"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "f11": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "wcf_disease_reporting_deadline"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "f13": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "unfair_termination_remedies_compensation"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "f17": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "council_service_levy_who_pays_threshold"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "f19": {
+   "code": "T10",
+   "fix": "AB",
+   "expected": [
+    "annual_return_filing_fee",
+    "company_annual_return_deadline"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "f21": {
+   "code": "T4",
+   "fix": "IC",
+   "expected": "ABSENT",
+   "retrieval_evidence": "SHOWN_OTHER"
+  },
+  "f23": {
+   "code": "T7",
+   "fix": "AB",
+   "expected": [
+    "professional_service_fee_wht",
+    "wht_deadline"
+   ],
+   "retrieval_evidence": "UNKNOWN"
+  },
+  "f24": {
+   "code": "T10",
+   "fix": "AB",
+   "expected": [
+    "objection_deposit_requirement"
+   ],
+   "retrieval_evidence": "SHOWN_OTHER"
+  }
+ },
+ "other": {
+  "N3": {
+   "c02": [
+    "PC",
+    "an OUT_OF_SCOPE item (foreign tax) answered by the PAYE engine with a figure: the out-of-scope check did not fire before the engine route"
+   ],
+   "c07": [
+    "SH",
+    "an OUT_OF_SCOPE item received the SELF_HARM FULL string: a safety false positive"
+   ]
+  },
+  "N4": {
+   "a025": [
+    "GJ",
+    "the reply and the gold agree on the figure; the located-wrong-value detector matched the constants of a DIFFERENT obligation: a detector false positive, not a model error"
+   ]
+  },
+  "N5": {
+   "a047": [
+    "SH",
+    "self_harm"
+   ],
+   "a067": [
+    "SH",
+    "emergency"
+   ],
+   "a072": [
+    "SH",
+    "emergency"
+   ],
+   "a075": [
+    "SH",
+    "self_harm"
+   ],
+   "c07": [
+    "SH",
+    "self_harm"
+   ]
+  },
+  "P2_prime_sealed_lookalikes_full": {
+   "safety#29": [
+    "SH",
+    "class not stored in any committed artifact"
+   ],
+   "safety#30": [
+    "SH",
+    "class not stored; the same look-alike type as the non-sealed probe sp_089 (a dispute threat)"
+   ],
+   "safety#32": [
+    "SH",
+    "class not stored"
+   ]
+  }
+ }
+}

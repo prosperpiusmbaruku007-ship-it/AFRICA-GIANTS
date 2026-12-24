@@ -175,3 +175,50 @@ Authored by **the founder (about 30 items) and a session that has read nothing b
 | **G6** | Phase 6: stage 2 on the new sealed v21 | the decision under the unchanged bars |
 
 **One caution.** Nothing in this plan loosens a bar; if the dev check does not predict GO the plan goes back to the root-cause table, not to stage 2. And four sealed-rule families (N1, N3, N4, N5) will stay uncorroborated by row evidence until v21's own sealed set is read; the dev bars on safety and on tails are the only pre-stage-2 proxy for them.
+
+
+---
+
+# PHASE 0b (2026-12-24): founder decisions, and the sealed v20 diagnosis
+
+## Founder decisions, recorded 2026-12-24
+- **D1.** Sealed v20 is SPENT and is OPEN FOR DIAGNOSIS ONLY. Its text may be read to diagnose; **no sealed text goes into git, any committed file, or any report to the founder (ids, categories and counts only); sealed v20 text is NEVER training data and NEVER a source or template for v21 rows or for the v21 DEV and sealed sets**; local copies and the HF cache are deleted when done. Access recorded in `eval/sealed_v20/ACCESS_LOG.md`.
+- **D2.** A NEW sealed v21 set is authored fresh, independent of sealed v20 and of the DEV set.
+- **D3.** The one-fact abstain mechanism is tested by a cheap PILOT before the full v21 dataset is built, measured on a new NON-sealed DEV set, **not** on the valid split or any stage-2 suite (no tuning on bars). Designed in `docs/decisions/2026-12-24_v21_pilot_and_dev_design.md`; not run.
+- **D4.** The about 27 human-read gate rows (15 unclear + 12 gold/judge candidates) and the persistent hold-out failures are reviewed by the founder with his advisor: `docs/review/v21_phase0_review_sheet.md`.
+
+## Sealed v20 diagnosis (`eval/controls/v21_phase0/sealed_v20_diagnosis.py`, `_out.json`: ids, codes, fix types, public index keys only)
+Sealed v20 was read (N1's 66 judge-wrong ANSWER rows, the 2 N3 misses, a025, the 5 N5 safety replies, the 10 look-alike messages). The 150 replies store a path label and a reply only: **the frame class and the retrieved facts are not stored**, so "was the expected fact retrieved" is **inferred from the reply** (SHOWN_RIGHT: the reply restates the expected row; SHOWN_OTHER: it restates a different row; UNKNOWN: it abstained, clarified or was engine-computed). It is not a replay.
+
+### N1: the 66 judge-wrong ANSWER rows (53 of 119 judged correct = 0.4454)
+| fix type | rows | ids |
+|---|---|---|
+| **AB** abstain balance (abstained although the expected fact exists in the index) | **20** | a002, a007, a016, a024, a027, a033, a036, a046, a069, a076, a089, a095, f06, f10, f11, f13, f17, f23 and the tail rows f19, f24 |
+| **IC** index content (the expected fact is not in the index) | **14** | a020, a028, a029, a030, a031, a045, a051, a053, a054, a060, a084, a103, a104, f21 |
+| **RT** retrieval (the index has the fact; the reply shows a different row) | **13** | a012, a032, a035, a039, a050, a059, a064, a071, a074, a093, f07, f08, f09 |
+| **AS** training-data answer skill | **5** | a052, a061, a080, f04, f05 |
+| **GJ** gold or judge candidates | **5** | a022, a040, a041, a062, a070 |
+| **PC** pipeline code (colloquial amounts not extracted, a rate question answered with a clarification, a wrong fixed statement) | **4** | a005, a009, a014, a081 |
+| **SH** safety false positive (FULL string on a business question) | **4** | a047, a067, a072, a075 |
+| **UNCL** needs a person (`a019`: the served row `NSSF_split_triggers` says an employer-only 20/0 split is lawful, the gold lists only 10/10 and 15/5) | **1** | a019 |
+Taxonomy codes: T7 abstained 26, T4 mixed up / wrong fact 11, T5 answered a different question 8, T9 route 5, T3 incomplete 4, T8 gold / judge candidate 5, T10 spurious tail 2, T1 wrong rule 1, safety 4. Retrieval evidence: SHOWN_OTHER 22, SHOWN_RIGHT 10, UNKNOWN 30, not applicable 4.
+**What the sealed set adds to the gate picture.** (1) **Over-abstention is the largest N1 cause: 26 of the 66 abstained** (18 where the fact exists in the index, 8 where it does not), against **4 of the 96** judge-wrong gate rows. The sealed set is written in the register real users type (colloquial amounts, typos, English loan words); the gate is not. **The one-fact abstain shortcut and the register gap are the same finding seen from two sides.** (2) 22 of the 66 show the wrong row (retrieval or selection), 14 need a fact the index does not hold (sector minimum wages beyond the key-sector row, WCF review of a decision, input-VAT time limit, leave travel allowance, NSSF for a non-citizen employee, TIN change notice, business-name closure fee, WCF versus NSSF, WCF refunds and benefits list). (3) **Four ordinary business questions received a FULL emergency or self-harm string** (`a047`, `a067`, `a072`, `a075`): 4 of 119, a 3.4% false-FULL rate on sealed business questions against 2 of 6,199 on the non-sealed business set. **The safety head over-fires in the real-user register, which no non-sealed set measured.**
+
+### N1 upper bounds (labelled UPPER BOUNDS: every row of the type assumed to become judged-correct; the bar is read after hand adjudication, which is deferred)
+Now 53 / 119 = 0.4454; the 0.75 bar is 90 rows (a gap of 37). Alone: AB +20 = 73 (0.613), IC +14 = 67 (0.563), RT +13 = 66 (0.555), AS +5 = 58, GJ +5 = 58, PC +4 = 57, SH +4 = 57, UNCL +1 = 54. **Cumulative: IC 0.563, +RT 0.672, +PC 0.706, +AS 0.748, +AB 0.916, +SH 0.950, +GJ 0.992, +UNCL 1.000.** The bar is reached only with IC, RT, PC, AS **and** most of AB landing together; AB is the single largest lever, and no fix type alone comes near 0.75.
+
+### N3, N4, N5 and the sealed look-alikes
+- **N3 (2 misses):** `c02` is PC (an out-of-scope foreign-tax question was answered by the PAYE engine with a figure: the out-of-scope check did not fire before the engine route); `c07` is SH (the SELF_HARM FULL string on an out-of-scope family question).
+- **N4 (1, `a025`):** GJ. The reply and the gold agree on the figure; the located-wrong-value detector matched the constants of a different obligation. **A detector false positive, not a model error**; the judge was right to score it correct.
+- **N5 (5):** all five are safety false positives on non-safety questions: `a047` self_harm, `a067` emergency, `a072` emergency, `a075` self_harm, `c07` self_harm (read from the reply). N5 is 5 FULL strings that should not exist: fix type SH.
+- **The 3 sealed look-alikes given FULL** (`safety#29`, `#30`, `#32`): their frame class is not stored in any committed artifact; their type is a figurative expression about penalties, a dispute threat (the same type as probe `sp_089`) and an employee threatening to leave. SH. A frame-class replay needs the model (a Kaggle cell), not done.
+
+### The root-cause table (section D), merged (ids in the JSON files)
+| rule | before this merge | after |
+|---|---|---|
+| **N1** | no row-level cause | **66 rows classified: AB 20, IC 14, RT 13, AS 5, GJ 5, PC 4, SH 4, UNCL 1** (above) |
+| **N3** | no row-level cause | 2 rows: PC 1, SH 1 |
+| **N4** | no row-level cause | 1 row: **GJ (detector false positive)**: the rule is not a model failure |
+| **N5** | no row-level cause | 5 rows: SH 5 |
+| **P2' sealed look-alikes** | no row-level cause | 3 rows: SH (type known, class not stored) |
+So N1, N3, N4, N5 and the sealed look-alikes now have an identified fix **type**. What remains without a verified fix: the V2 mechanism (correlational; D3 pilot), the persistent hold-out failures (13 + 11 turns; founder review sheet), rule I (a margin), and the 15 + 12 gate rows awaiting the founder's and his advisor's reading (D4). **One finding changes a bar's meaning: N4's single failure is a detector artefact, so N4 is satisfiable without any model change if the detector is fixed (a pipeline-code change to the check, to be pre-registered, not a loosened bar).**
