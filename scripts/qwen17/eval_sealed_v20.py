@@ -127,7 +127,88 @@ def _label(k):
     return "authority" if k == "abstain_authority" else k
 
 
-def needle_fields_answers(rows):
+# ------------------------------------------------------------------------------------------------------------------------------ the PUBLIC-REFERENCE EXEMPTION (founder, 2026-12-24, on the needle dry run of ec51c93)
+REFERENCE_FIELDS = ("authority", "section", "topic", "source_line", "source_line2", "source_ref", "extra_quotes", "note", "no_source_reason")      # fields that cite public law: a statute line or an authority name is not a secret once it is already in tracked text
+NEVER_EXEMPT_FIELDS = ("question_sw", "gold_sw", "safety.message")      # never exempt, whatever tracked text says
+EXCLUDE_PREFIX = "eval/sealed"                                           # eval/sealed_v19/, eval/sealed_v20/: the sealed sets' own manifests and logs are not public text
+MAX_SCAN_BYTES = 400 * 1024 * 1024
+_PUBLIC = {}                                                             # {sealed value: {reference field labels exempted}}; IN MEMORY ONLY, computed at run time from the pinned clone; never written or uploaded
+
+
+def tracked_files(root):
+    """[(absolute path, relative path with /)] of every tracked file (git ls-files); a tree with no .git is walked instead (tests only). eval/sealed* is excluded. ONE scan, shared by the exemption and by scripts/sealed_v20/needle_dryrun.py."""
+    import subprocess
+    out = []
+    if os.path.isdir(os.path.join(root, ".git")):
+        raw = subprocess.run(["git", "-C", root, "ls-files", "-z"], capture_output=True, check=True).stdout.decode("utf-8", "replace").split("\0")
+        rels = [r for r in raw if r]
+    else:
+        rels = []
+        for d, _dirs, files in os.walk(root):
+            for f in files:
+                rels.append(os.path.relpath(os.path.join(d, f), root).replace(os.sep, "/"))
+    for rel in sorted(rels):
+        if rel.startswith(EXCLUDE_PREFIX):
+            continue
+        p = os.path.join(root, rel)
+        if os.path.isfile(p):
+            out.append((p, rel))
+    return out
+
+
+def clear_public_exemption():
+    _PUBLIC.clear()
+
+
+def set_public_exemption(exempt):
+    """Install {value: iterable of reference field labels}. Labels outside REFERENCE_FIELDS are refused: the never-exempt fields cannot be installed by any caller."""
+    new = {}
+    for v, labels in exempt.items():
+        labels = set(labels)
+        bad = labels - set(REFERENCE_FIELDS)
+        assert not bad, "only reference fields can be exempt (refused: %s)" % sorted(bad)
+        new[v] = labels
+    _PUBLIC.clear()
+    _PUBLIC.update(new)
+
+
+def compute_public_exemption(rows, root, files=None):
+    """({value: sorted reference labels}, {label: count}): a sealed value of a REFERENCE field that already occurs (as written, or as json.dump writes it) in the clone's tracked NON-sealed text. question_sw, gold_sw and the safety message are never considered.
+    A value that is also a needle of a non-reference field keeps that needle (only the reference labels are removed). Nothing is printed here."""
+    raw = needle_fields_answers(rows, raw=True)
+    cand = {v: {n for n in names if n in REFERENCE_FIELDS} for v, names in raw.items()}
+    cand = {v: ls for v, ls in cand.items() if ls}
+    forms = {v: tuple(_forms(v)) for v in cand}
+    pending = set(cand)
+    for p, _rel in (tracked_files(root) if files is None else files):
+        if not pending:
+            break
+        try:
+            if os.path.getsize(p) > MAX_SCAN_BYTES:
+                continue
+            with open(p, "rb") as f:
+                text = f.read().decode("utf-8", errors="replace")
+        except OSError:
+            continue
+        for v in [v for v in pending if any(x in text for x in forms[v])]:
+            pending.discard(v)
+    exempt = {v: sorted(cand[v]) for v in cand if v not in pending}
+    counts = {}
+    for ls in exempt.values():
+        for n in ls:
+            counts[n] = counts.get(n, 0) + 1
+    return exempt, counts
+
+
+def apply_public_exemption(root, rows, log=print, files=None):
+    """THE one function: compute from the clone at `root` and INSTALL it, so the leak guard (needle_fields_answers) and the upload scan (stage2_v20_report.sealed_needle_map, which calls it) both see it. Call it in cell 3 BEFORE any model load. Prints counts only."""
+    exempt, counts = compute_public_exemption(rows, root, files=files)
+    set_public_exemption(exempt)
+    log("public-reference exemption: %d needles exempt; per field: %s" % (len(exempt), ", ".join("%s %d" % (k, counts[k]) for k in sorted(counts)) or "none"))
+    return exempt, counts
+
+
+def needle_fields_answers(rows, raw=False):
     """THE v20 NEEDLE RULE for the answers file: {sealed string: {field names}}. ONE rule, used by the leak guard (assert_no_plaintext, leak_fields) AND by the upload scan (stage2_v20_report.sealed_needle_map).
     * the v19 named fields (question_sw, gold_sw, source_line, source_ref, abstain_authority / authority) at >= 8 characters, single token or not, NEVER category-exempt;
     * source_line2, extra_quotes, note, no_source_reason at >= 12 characters, single token or not, NEVER category-exempt;
@@ -149,6 +230,13 @@ def needle_fields_answers(rows):
     for k, vals in _guard_values(rows, ("id",) + named + V20_TEXT_EXTRA).items():
         for v in vals:
             add(v, k)
+    if not raw and _PUBLIC:                                                                       # the public-reference exemption (reference fields only; see apply_public_exemption)
+        for v in list(out):
+            gone = _PUBLIC.get(v)
+            if gone:
+                out[v] -= (gone & set(REFERENCE_FIELDS))
+                if not out[v]:
+                    del out[v]
     return out
 
 
@@ -183,7 +271,8 @@ def leak_fields(obj, needle_map):
 
 def assert_no_plaintext(obj, rows):
     """The v19 named-field check (any length >= 8) PLUS the v20 needle rule (needle_fields_answers). Planted, per field, in tests/test_sealed_v20_fields.py and tests/test_sealed_v20_needles.py."""
-    V19.assert_no_plaintext(obj, rows)
+    if not _PUBLIC:                                                                                # the v20 rule below is a SUPERSET of v19's named-field check; v19's own copy knows nothing of the public-reference exemption, so it is skipped once one is installed
+        V19.assert_no_plaintext(obj, rows)
     hit = leak_fields(obj, needle_fields_answers(rows))
     if hit:
         raise AssertionError("sealed text of field %r would leave this module" % sorted(hit)[0])
@@ -216,7 +305,7 @@ def footer_ids_on_answers(rows, recs, tier2, fixed_safety):
 
 def aggregate(rows, recs, judge_result, refusal_phrases, fixed_safety, facts, tier2=None, on_leak=None):
     """The v19 aggregate (N1-N5, ids and counts only), relabelled for v20, plus the footer ids beside N5 (decision D). `tier2` None -> the footer fields are None (not measured), never 0."""
-    if on_leak is None:
+    if on_leak is None and not _PUBLIC:
         agg = V19.aggregate(rows, recs, judge_result, refusal_phrases, fixed_safety, facts)
     else:                                                                                        # NO CRASH AFTER THE GPU WORK: v19's own guard runs INSIDE its aggregate and would raise; it is switched off for this one call (and restored) and the v20 check below RECORDS instead
         _orig = V19.assert_no_plaintext

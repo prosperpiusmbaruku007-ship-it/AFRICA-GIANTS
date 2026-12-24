@@ -8,11 +8,14 @@
 
 **What it scans.** Every tracked file of the repo **except `eval/sealed*`**, and the text of a v20 report **rendered from synthetic outputs** with the real report code: the rule table and decision, the coverage and limbs lines, the decision json, the H13 table, the retrieval-finding line, the authority count lines and a sealed aggregate built from the real rows with placeholder replies.
 
+**The public-reference exemption (2026-12-24).** For the reference fields only (`authority, section, topic, source_line, source_line2, source_ref, extra_quotes, note, no_source_reason`) a sealed value that already occurs in a tracked non-sealed file is public and is NOT a needle; `question_sw`, `gold_sw` and the safety `message` are never exempt. The dry run applies the SAME function the real notebook runs in cell 3 (`eval_sealed_v20.apply_public_exemption`), so what it reports is what the real run will do.
+
 **What it prints (an ALLOW-LIST; nothing else).**
 - the two `sha256 matches the committed manifest: True` lines;
-- `needles: N distinct; per field: ...`: the NUMBER of needles per field name;
+- `needles before the exemption: N distinct; per field: ...`, then `public-reference exemption: N needles exempt; per field: ...`, then `needles: N distinct; per field: ... (after the exemption)`: the NUMBER of needles per field name;
 - `scanned: N tracked files (eval/sealed* excluded) and M rendered report parts`;
 - for each place with a hit: `HIT: <path or rendered part> | <field name> x<count>`;
+- for every hit on `question_sw`, `gold_sw` or the safety `message`: `HIT-DETAIL: <place> | <field> | item <id> | <N> chars, <W> words | WHOLE or SUBSTRING` (the sealed item id: answers `id`, safety `safety#n`; WHOLE = the needle is a whole line or a whole JSON string value of the tracked text, SUBSTRING = part of something longer). A hit on these three fields is a candidate overlap between our text and a sealed item, so it is reported with enough to decide, never with text;
 - the last line: `needle dry run: no hits`, or `needle dry run: HITS in K place(s): ...`.
 **It never prints a needle, never any matched text, never a sealed value of any kind** (`tests/test_sealed_v20_needle_dryrun.py` plants gold, question, authority and message values in tracked files and in a rendered part and asserts none of them appears in the output).
 

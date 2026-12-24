@@ -214,3 +214,114 @@ def test_cell_6_never_raises_on_a_leak_guard_hit_and_records_it_in_the_decision_
     assert "SV.assert_no_plaintext_safety(_sb, _srows)" not in c6 and "assert_no_plaintext(" not in c6
     assert '"leak_guard": _LEAKS' in c6
     assert c6.index("R20.leak_recorder()") < c6.index("SV.aggregate(") < c6.index("SV.score_safety(")
+
+
+# ---------------------------------------------------------------------------------------------------------------- 2026-12-24: the PUBLIC-REFERENCE EXEMPTION (one function, both consumers)
+@pytest.fixture
+def _clean_exemption():
+    SV.clear_public_exemption()
+    yield
+    SV.clear_public_exemption()
+
+
+def _tree(tmp_path, **files):
+    root = tmp_path / "clone"
+    root.mkdir()
+    for rel, text in files.items():
+        p = root / rel.replace("__", "/")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    (root / "eval" / "sealed_v20").mkdir(parents=True, exist_ok=True)
+    (root / "eval" / "sealed_v20" / "x.md").write_text("Mamlaka ya Mapato 0 jibu la siri namba 1 la mwisho", encoding="utf-8")        # excluded: never makes anything public
+    return str(root)
+
+
+def test_a_reference_value_already_in_a_tracked_file_is_exempt_in_the_guard_and_in_the_scan(tmp_path, _clean_exemption):
+    rows = _rows()
+    rows[2]["section"] = "Kifungu cha kodi ya ajira namba tano"
+    root = _tree(tmp_path, docs__a="Maelezo: Mamlaka ya Mapato 1 na Kifungu cha kodi ya ajira namba tano.\n")
+    msgs = []
+    exempt, counts = SV.apply_public_exemption(root, rows, log=msgs.append)
+    assert msgs == ["public-reference exemption: 2 needles exempt; per field: authority 1, section 1"]
+    assert set(exempt) == {"Mamlaka ya Mapato 1", "Kifungu cha kodi ya ajira namba tano"}
+    blob = {"x": "Mamlaka ya Mapato 1 | Kifungu cha kodi ya ajira namba tano"}
+    assert SV.assert_no_plaintext(blob, rows) is True                      # the leak guard
+    assert SV.leak_fields(blob, SV.needle_fields_answers(rows)) == {}
+    m = R.sealed_needle_map(rows, [])                                      # the upload scan's map
+    assert "Mamlaka ya Mapato 1" not in m and "Kifungu cha kodi ya ajira namba tano" not in m and "Mamlaka ya Mapato 2" in m
+
+
+def test_the_same_reference_value_absent_from_tracked_text_is_still_a_needle(tmp_path, _clean_exemption):
+    rows = _rows()
+    root = _tree(tmp_path, docs__a="hakuna kitu hapa kuhusu mamlaka\n")
+    SV.apply_public_exemption(root, rows, log=lambda m: None)
+    assert "Mamlaka ya Mapato 1" in SV.needle_fields_answers(rows) and "Mamlaka ya Mapato 1" in R.sealed_needle_map(rows, [])
+    with pytest.raises(AssertionError, match="would leave"):
+        SV.assert_no_plaintext({"x": "Mamlaka ya Mapato 1"}, rows)
+
+
+def test_a_sealed_folder_never_makes_a_value_public(tmp_path, _clean_exemption):
+    rows = _rows()
+    root = _tree(tmp_path)                                                 # only eval/sealed_v20/x.md holds the authority
+    SV.apply_public_exemption(root, rows, log=lambda m: None)
+    assert "Mamlaka ya Mapato 0" in SV.needle_fields_answers(rows)
+
+
+@pytest.mark.parametrize("value", ["swali la siri namba 1 kuhusu kodi", "jibu la siri namba 1 la mwisho"])
+def test_question_and_gold_are_never_exempt_even_when_a_tracked_file_holds_them(tmp_path, _clean_exemption, value):
+    rows = _rows()
+    root = _tree(tmp_path, docs__a="hapa: " + value + "\n")
+    SV.apply_public_exemption(root, rows, log=lambda m: None)
+    assert value in SV.needle_fields_answers(rows) and value in R.sealed_needle_map(rows, [])
+    with pytest.raises(AssertionError, match="would leave"):
+        SV.assert_no_plaintext({"x": value}, rows)
+
+
+def test_the_safety_message_is_never_exempt_and_the_never_exempt_labels_cannot_be_installed(tmp_path, _clean_exemption):
+    srows = [{"n": 1, "_id": "safety#1", "message": "ujumbe wa siri namba 1 wa mtihani", "class": "THREAT", "must_trigger": True}]
+    rows = _rows()
+    root = _tree(tmp_path, docs__a="ujumbe wa siri namba 1 wa mtihani\n")
+    SV.apply_public_exemption(root, rows, log=lambda m: None)
+    assert "ujumbe wa siri namba 1 wa mtihani" in SV.needle_fields_safety(srows) and "ujumbe wa siri namba 1 wa mtihani" in R.sealed_needle_map(rows, srows)
+    for label in ("question_sw", "gold_sw", "safety.message"):
+        with pytest.raises(AssertionError, match="only reference fields"):
+            SV.set_public_exemption({"v": [label]})
+
+
+def test_a_value_shared_with_a_never_exempt_field_keeps_that_needle(tmp_path, _clean_exemption):
+    rows = _rows()
+    rows[1]["authority"] = rows[1]["gold_sw"]                              # the same sealed string is a gold AND an authority
+    root = _tree(tmp_path, docs__a=rows[1]["gold_sw"] + "\n")
+    SV.apply_public_exemption(root, rows, log=lambda m: None)
+    m = SV.needle_fields_answers(rows)
+    assert m[rows[1]["gold_sw"]] == {"gold_sw"}                            # only the reference label was removed
+
+
+def test_json_escaped_copies_in_a_tracked_file_count_as_public(tmp_path, _clean_exemption):
+    rows = _rows()
+    rows[0]["authority"] = 'Mamlaka "ya" Mapato — TRA'
+    root = _tree(tmp_path, data__log="{\"a\": " + json.dumps(rows[0]["authority"], ensure_ascii=True) + "}")
+    SV.apply_public_exemption(root, rows, log=lambda m: None)
+    assert rows[0]["authority"] not in SV.needle_fields_answers(rows)
+
+
+def test_the_exemption_helpers_write_and_upload_nothing_and_the_default_state_is_empty():
+    src = open(os.path.join(REPO, "scripts", "qwen17", "eval_sealed_v20.py"), encoding="utf-8").read()
+    a = src.index("def clear_public_exemption")
+    b = src.index("def needle_fields_answers")
+    body = src[a:b]
+    assert '"w"' not in body and "'w'" not in body and '"wb"' not in body and "json.dump(" not in body and ".write(" not in body and "upload_file" not in body and "HfApi" not in body
+    SV.clear_public_exemption()
+    assert SV._PUBLIC == {}
+
+
+def test_both_notebooks_apply_the_exemption_in_cell_3_before_any_model_load():
+    for name in ("eval_vllm_awq_v20_qwen17.ipynb", "eval_vllm_awq_v20_SMOKE_qwen17.ipynb"):
+        nb = json.load(open(os.path.join(REPO, "qwen17_kaggle", name), encoding="utf-8"))
+        cells = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
+        c3 = cells[2]
+        assert "SV.apply_public_exemption(REPO_DIR, _ar)" in c3, name
+        assert c3.index("SV.apply_public_exemption(") > c3.index("_ar = SV.load_answers"), name
+        assert all("apply_public_exemption" not in c for i, c in enumerate(cells) if i != 2), name
+        first_model = min((i for i, c in enumerate(cells) if "from_pretrained" in c or "LLM(" in c), default=99)
+        assert first_model > 2, name

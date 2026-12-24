@@ -72,6 +72,7 @@ import eval_sealed_v20 as SV
 SV.load_answers = lambda p, sha=None: SV.load_answers_smoke(p)        # the report cells call the sealed loaders by these names; in smoke they read the fixtures
 SV.load_safety = lambda p, sha=None: SV.load_safety_smoke(p)
 _ar = SV.load_answers(SEALED_LOCAL); assert len(_ar) == 10 and len(SV.load_safety(SEALED_SAFETY_LOCAL)) == 10
+SV.apply_public_exemption(REPO_DIR, _ar)      # the same exemption, on the FIXTURES (counts only)
 for _l in SV.authority_report_lines(SV.authority_report(_ar)): print(_l)      # the SMOKE fixture uses the v20 name `authority` on its ABSTAIN rows, so this exercises the new path
 del _ar
 print("SMOKE: 10 non-sealed answer items and 10 non-sealed safety items loaded from eval/smoke_v20; NO sealed file is read; results are never counted")
@@ -167,6 +168,7 @@ import eval_sealed_v20 as SV
 assert SV.sha256_file(SEALED_LOCAL) == SEALED_ANSWERS_SHA256, "the sealed answers file is not the frozen one: REFUSED (nothing was read)"
 assert SV.sha256_file(SEALED_SAFETY_LOCAL) == SEALED_SAFETY_SHA256, "the sealed safety file is not the frozen one: REFUSED (nothing was read)"
 _ar = SV.load_answers(SEALED_LOCAL, SEALED_ANSWERS_SHA256); SV.load_safety(SEALED_SAFETY_LOCAL, SEALED_SAFETY_SHA256)      # composition + schema checked here; the rows are discarded and never printed
+SV.apply_public_exemption(REPO_DIR, _ar)      # THE PUBLIC-REFERENCE EXEMPTION (founder, 2026-12-24): a sealed value of a REFERENCE field (authority, section, topic, source lines, ...) that already occurs in the pinned clone's tracked non-sealed text is public, not a needle; question_sw, gold_sw and the safety message never are. Counts only; held in memory; before any model load; used by the leak guard AND the upload scan
 for _l in SV.authority_report_lines(SV.authority_report(_ar)): print(_l)      # COUNTS ONLY: rows with a non-empty authority by ask_type; a WARNING line (not a refusal) if ABSTAIN rows exist and none carries one
 del _ar
 print("sealed v20: both files match the frozen shas; 150 answers (119 / 21 / 10) and 40 safety messages (25 must trigger, 15 must not); no content shown")

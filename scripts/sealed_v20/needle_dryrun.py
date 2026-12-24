@@ -4,7 +4,8 @@ frozen files, and scans the repo's own NON-sealed text for them: every tracked f
 count lines and a sealed aggregate built from the real rows with placeholder replies). A hit there is what would withhold a file of the real run, or trip the leak guard.
     python -X utf8 scripts/sealed_v20/needle_dryrun.py <answers.jsonl> <safety.jsonl>
 
-WHAT IT PRINTS (and nothing else): the sha256 checks, the NUMBER of needles per field, the number of files scanned, and for each place with a hit: its path (or the rendered part's name), the FIELD NAME and the count of distinct needles found. NEVER a needle, never any matched text.
+WHAT IT PRINTS (and nothing else): the sha256 checks, the NUMBER of needles per field BEFORE and AFTER the public-reference exemption (the exemption line itself: counts), the number of files scanned, for each place with a hit its path (or the rendered part's name), the FIELD NAME and the count of distinct needles found, and for each hit on question_sw, gold_sw or the safety message a HIT-DETAIL line: place, field, the sealed ITEM ID (answers `id`, safety `safety#n`), the needle's length in characters and words, and WHOLE (the needle is a whole line or a whole JSON string value of the tracked text) or SUBSTRING (part of something longer). NEVER a needle, never any matched text.
+THE PUBLIC-REFERENCE EXEMPTION (2026-12-24): for the reference fields only (eval_sealed_v20.REFERENCE_FIELDS) a sealed value already present in tracked non-sealed text is public and is not a needle; the same function (eval_sealed_v20.apply_public_exemption) runs in cell 3 of the real notebook. question_sw, gold_sw and the safety message are never exempt.
 Both files' sha256 must equal the frozen ones in eval/sealed_v20/MANIFEST.json BEFORE a row is parsed (OVERLAP_MANIFEST overrides the manifest path, for tests only; --root DIR scans another tree, for tests only).
 Exit 0: no hits. Exit 1: hits. Exit 2: cannot evaluate (a wrong sha, an unreadable or malformed file, an error); nothing is printed about content in that case either."""
 import collections
@@ -32,23 +33,9 @@ def sha256_file(path):
 
 
 def tracked_files(root):
-    """[(absolute path, relative path with /)] of every tracked file (git ls-files); a tree with no .git is walked instead (tests only). eval/sealed* is excluded."""
-    out = []
-    if os.path.isdir(os.path.join(root, ".git")):
-        raw = subprocess.run(["git", "-C", root, "ls-files", "-z"], capture_output=True, check=True).stdout.decode("utf-8", "replace").split("\0")
-        rels = [r for r in raw if r]
-    else:
-        rels = []
-        for d, _dirs, files in os.walk(root):
-            for f in files:
-                rels.append(os.path.relpath(os.path.join(d, f), root).replace(os.sep, "/"))
-    for rel in sorted(rels):
-        if rel.startswith(EXCLUDE_PREFIX):
-            continue
-        p = os.path.join(root, rel)
-        if os.path.isfile(p):
-            out.append((p, rel))
-    return out
+    """[(absolute path, relative path with /)] of every tracked file except eval/sealed*: the ONE scan of eval_sealed_v20.tracked_files, shared with the public-reference exemption."""
+    import eval_sealed_v20 as SV
+    return SV.tracked_files(root)
 
 
 def rendered_parts(rows, srows):
@@ -81,6 +68,51 @@ def rendered_parts(rows, srows):
     except Exception as e:                                                                       # noqa: BLE001
         print("note: the sealed aggregate could not be rendered here (%s); the other parts were" % type(e).__name__)
     return parts
+
+
+TEXT_FIELDS = ("question_sw", "gold_sw", "safety.message")      # a hit on one of these is a candidate overlap, so it gets the item id, the needle's size and whether it is the whole tracked string
+
+
+def _per_field(nmap):
+    c = collections.Counter(f for names in nmap.values() for f in names)
+    return ", ".join("%s %d" % (k, c[k]) for k in sorted(c)) or "none"
+
+
+def _item_ids(ans, saf):
+    """{sealed string: sorted item ids} for the three text fields (answers `id`, safety `n` as safety#n). Ids only ever leave this function."""
+    out = {}
+    for r in ans:
+        for k in ("question_sw", "gold_sw"):
+            v = r.get(k)
+            if isinstance(v, str) and v.strip():
+                out.setdefault(v.strip(), set()).add(str(r.get("id")))
+    for r in saf:
+        v = r.get("message")
+        if isinstance(v, str) and v.strip():
+            out.setdefault(v.strip(), set()).add(str(r.get("_id")))
+    return out
+
+
+def _whole(text, v):
+    """True if the needle is a whole line of `text`, or a whole JSON string value (between its quotes), in any of the forms a file writes it; False if it is only a substring of something longer."""
+    import eval_sealed_v20 as SV
+    fs = SV._forms(v)
+    if any(ln.strip() == f for ln in text.splitlines() for f in fs):
+        return True
+    return any(('"' + f + '"') in text for f in fs)
+
+
+def _details(where, text, nmap, ids):
+    """One allow-listed line per (needle, item id) found in `text` on a question_sw / gold_sw / safety.message needle: place, field, item id, length in characters, word count, WHOLE or SUBSTRING. Never the needle, never matched text."""
+    import eval_sealed_v20 as SV
+    out = []
+    for v, names in sorted(nmap.items(), key=lambda kv: min(ids.get(kv[0], {"~"}))):
+        fl = sorted(n for n in names if n in TEXT_FIELDS)
+        if not fl or not any(x in text for x in SV._forms(v)):
+            continue
+        for i in sorted(ids.get(v, {"?"})):
+            out.append("HIT-DETAIL: %s | %s | item %s | %d chars, %d words | %s" % (where, "/".join(fl), i, len(v), len(v.split()), "WHOLE" if _whole(text, v) else "SUBSTRING"))
+    return out
 
 
 def main(argv):
@@ -126,31 +158,42 @@ def main(argv):
             cls = r.get("class") or r.get("label")
             r.setdefault("_class", cls)
             r.setdefault("_must", bool(r["must_trigger"]) if isinstance(r.get("must_trigger"), bool) else cls in SV.MUST_TRIGGER)
-        nmap = R.sealed_needle_map(ans, saf)
-        compiled = R.compile_needles(nmap)
-        per_field = collections.Counter(f for names in nmap.values() for f in names)
-        print("needles: %d distinct; per field: %s" % (len(nmap), ", ".join("%s %d" % (k, per_field[k]) for k in sorted(per_field)) or "none"))
         files = tracked_files(root)
-        hits = []
-        for p, rel in files:
-            try:
-                if os.path.getsize(p) > MAX_BYTES:
+        SV.clear_public_exemption()
+        try:
+            before = R.sealed_needle_map(ans, saf)                                                # the rule WITHOUT the public-reference exemption
+            print("needles before the exemption: %d distinct; per field: %s" % (len(before), _per_field(before)))
+            SV.apply_public_exemption(root, ans, files=files)                                     # the SAME function the real run calls in cell 3 (prints counts only)
+            nmap = R.sealed_needle_map(ans, saf)
+            print("needles: %d distinct; per field: %s (after the exemption)" % (len(nmap), _per_field(nmap)))
+            ids = _item_ids(ans, saf)
+            compiled = R.compile_needles(nmap)
+            hits, details = [], []
+            for p, rel in files:
+                try:
+                    if os.path.getsize(p) > MAX_BYTES:
+                        continue
+                    with open(p, "rb") as f:
+                        text = f.read().decode("utf-8", errors="replace")
+                except OSError:
                     continue
-                with open(p, "rb") as f:
-                    text = f.read().decode("utf-8", errors="replace")
-            except OSError:
-                continue
-            fields = R.fields_in_text(text, compiled)
-            if fields:
-                hits.append((rel, fields))
-        parts = rendered_parts(ans, saf)
-        for name in sorted(parts):
-            fields = R.fields_in_text(parts[name], compiled)
-            if fields:
-                hits.append((name, fields))
+                fields = R.fields_in_text(text, compiled)
+                if fields:
+                    hits.append((rel, fields))
+                    details += _details(rel, text, nmap, ids)
+            parts = rendered_parts(ans, saf)
+            for name in sorted(parts):
+                fields = R.fields_in_text(parts[name], compiled)
+                if fields:
+                    hits.append((name, fields))
+                    details += _details(name, parts[name], nmap, ids)
+        finally:
+            SV.clear_public_exemption()
         print("scanned: %d tracked files (eval/sealed* excluded) and %d rendered report parts" % (len(files), len(parts)))
         for where, fields in hits:
             print("HIT: %s | %s" % (where, ", ".join("%s x%d" % (k, fields[k]) for k in sorted(fields))))
+        for line in details:
+            print(line)
         if hits:
             print("needle dry run: HITS in %d place(s): these would withhold a file or trip the leak guard in the real run" % len(hits))
             return 1

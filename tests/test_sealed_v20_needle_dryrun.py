@@ -2,6 +2,7 @@
 """scripts/sealed_v20/needle_dryrun.py: the founder's pre-check. It builds the sealed needles with the EXACT v20 rule from the two frozen files and scans the repo's own NON-sealed text (every tracked file except eval/sealed*) and a v20 report rendered from synthetic
 outputs. It prints ONLY the number of needles per field and, per place with a hit, its path, the field name and a count: never a needle, never matched text. Exit 0 no hits / 1 hits / 2 cannot evaluate. Synthetic files only; the real sealed files are never opened."""
 import hashlib
+import pytest
 import json
 import os
 import sys
@@ -74,10 +75,10 @@ def test_single_token_category_values_in_a_tracked_file_are_not_hits(tmp_path, m
 
 
 def test_a_planted_sealed_sentence_in_a_tracked_file_exits_1_with_path_field_and_count_only(tmp_path, monkeypatch, capsys):
-    planted = [("docs/leak.md", "intro\n" + GOLD % 2 + "\nmore\n" + GOLD % 3 + "\nand " + QUESTION % 4), ("scripts/x.py", "# " + AUTH % 1 + "\n"), ("data/log.json", json.dumps({"r": MSG % 2}, ensure_ascii=True))]
+    planted = [("docs/leak.md", "intro\n" + GOLD % 2 + "\nmore\n" + GOLD % 3 + "\nand " + QUESTION % 4), ("scripts/x.py", "# " + QUESTION % 1 + "\n"), ("data/log.json", json.dumps({"r": MSG % 2}, ensure_ascii=True))]
     rc, out = _run(tmp_path, monkeypatch, capsys, planted)
     assert rc == 1
-    assert "HIT: docs/leak.md | gold_sw x2, question_sw x1" in out and "HIT: scripts/x.py | authority x1" in out and "HIT: data/log.json | safety.message x1" in out
+    assert "HIT: docs/leak.md | gold_sw x2, question_sw x1" in out and "HIT: scripts/x.py | question_sw x1" in out and "HIT: data/log.json | safety.message x1" in out
     assert "needle dry run: HITS in 3 place(s)" in out
     for s in ALL_SECRETS:
         assert s not in out, s                                             # nothing of any needle or matched text is printed
@@ -157,3 +158,50 @@ def test_the_doc_carries_the_command_with_the_pins_the_token_prompt_and_the_dele
               "scripts/sealed_v20/needle_dryrun.py", "datasets--prospAprospA007--africa-giants-sealed-v20", "Test-Path scratch/sealed_v20_dl", "Exit 0", "Exit 1", "Exit 2", "ACCESS_LOG", "eval/sealed*"):
         assert s in t, s
     assert t.count("Test-Path") >= 2 and "must print False" in t
+
+
+# ---------------------------------------------------------------------------------------------------------------- 2026-12-24: the public-reference exemption in the dry run, and the HIT-DETAIL lines
+def test_an_authority_in_a_tracked_file_is_exempt_and_the_before_and_after_counts_are_printed(tmp_path, monkeypatch, capsys):
+    rc, out = _run(tmp_path, monkeypatch, capsys, [("docs/cite.md", "Chanzo: " + AUTH % 2 + " pamoja na mstari wa chanzo namba 3 wa siri\n")])
+    assert rc == 0, out                                                    # a reference field (authority, source_line) already in tracked text: public, not a hit
+    assert "needles before the exemption: " in out and "(after the exemption)" in out
+    assert "public-reference exemption: 2 needles exempt; per field: authority 1, source_line 1" in out
+    assert "authority 5" in out.split("needles: ")[1]                       # 6 before, 5 after
+    for s in ALL_SECRETS:
+        assert s not in out
+
+
+def test_an_authority_absent_from_tracked_text_is_still_a_needle(tmp_path, monkeypatch, capsys):
+    rc, out = _run(tmp_path, monkeypatch, capsys)
+    assert "public-reference exemption: 0 needles exempt; per field: none" in out and "authority 6" in out.split("needles: ")[1]
+
+
+@pytest.mark.parametrize("planted,field", [(GOLD % 1, "gold_sw"), (QUESTION % 1, "question_sw"), (MSG % 1, "safety.message")])
+def test_question_gold_and_message_are_never_exempt_even_when_a_tracked_file_holds_them(tmp_path, monkeypatch, capsys, planted, field):
+    rc, out = _run(tmp_path, monkeypatch, capsys, [("docs/leak.md", planted + "\n")])
+    assert rc == 1 and ("HIT: docs/leak.md | %s x1" % field) in out
+    assert "public-reference exemption: 0 needles exempt" in out
+
+
+def test_hit_detail_gives_item_id_size_and_whole_or_substring_and_never_the_text(tmp_path, monkeypatch, capsys):
+    whole = QUESTION % 1                                                   # the entire line
+    sub = "maelezo marefu kabla " + GOLD % 2 + " na baada yake yanaendelea"   # a substring of a longer line
+    msg = json.dumps({"m": MSG % 3}, ensure_ascii=True)                    # the whole JSON string value
+    rc, out = _run(tmp_path, monkeypatch, capsys, [("docs/a.md", whole + "\n"), ("docs/b.md", sub + "\n"), ("docs/c.json", msg)])
+    assert rc == 1
+    assert "HIT-DETAIL: docs/a.md | question_sw | item a1 | %d chars, %d words | WHOLE" % (len(whole), len(whole.split())) in out
+    assert "HIT-DETAIL: docs/b.md | gold_sw | item a2 | %d chars, %d words | SUBSTRING" % (len(GOLD % 2), len((GOLD % 2).split())) in out
+    assert "HIT-DETAIL: docs/c.json | safety.message | item safety#3 | %d chars, %d words | WHOLE" % (len(MSG % 3), len((MSG % 3).split())) in out
+    for s in ALL_SECRETS + [sub, "maelezo marefu"]:
+        assert s not in out
+
+
+def test_hit_detail_is_not_printed_for_a_reference_field_hit(tmp_path, monkeypatch, capsys):
+    rc, out = _run(tmp_path, monkeypatch, capsys, rare=RARE_PHRASE)
+    assert rc == 1 and "HIT-DETAIL" not in out                            # `author` is not one of the three text fields
+
+
+def test_the_exemption_is_cleared_after_the_dry_run(tmp_path, monkeypatch, capsys):
+    import eval_sealed_v20 as SV
+    _run(tmp_path, monkeypatch, capsys, [("docs/cite.md", AUTH % 2)])
+    assert SV._PUBLIC == {}
