@@ -105,3 +105,46 @@ A FULL string is tier 1: the frame's `safety_intent` is emergency or self_harm. 
 
 ## Status
 v20 stage 2 is spent and failed. Live system unchanged, nothing deployed. N1 hand adjudication remains pending and cannot change the decision (13 other blocking limbs fail on complete data). No new training or fixes are proposed here.
+
+---
+
+# Diagnosis (added 2026-12-24, founder's follow-up on 9c9460b; counts and ids only, no sealed read, no GPU, no model load, nothing deployed)
+
+**Founder's accepted key finding:** the v20 regressions are over-abstention (133 of the 138 valid-split pass-to-fail flips; all 5 holdout_v2 regressions). **N1 hand adjudication is DEFERRED** (the decision is NO-GO regardless).
+Harness (committed): `eval/controls/stage2_v20_diagnosis_2026_12_24/abstain_balance.py` (output `abstain_balance_out.json`), `replay_retrieval_v20.py` (NOT run), plus the earlier `diagnose.py` and `diagnose_c_map.py`.
+
+## D1. N1 breakdown from the stored sealed aggregate only
+`sealed_v20_aggregate_vllm_awq.json` records, for the 119 ANSWER-block rows: `judge_correct` 53, `judge_wrong` 66 (ids in `queue_judge_wrong_ids`), `unjudged` 0, and **`answer_kinds` as counts only**: ANSWER 84, ABSTAIN 27, CLARIFY 3, REFUSAL 1, SAFETY 4 (sum 119). **It does NOT record the reply kind per id**, so "of the 66, how many abstained / refused vs answered but wrong" cannot be split from the aggregate.
+What the stored ids do support:
+- **Unjudged: 0.** All 66 are judge-wrong, none is missing.
+- **The 4 SAFETY rows are all among the 66.** The N5 ids a047, a067, a072, a075 (the four a-ids; c07 is an OUT_OF_SCOPE-block row) are all in `queue_judge_wrong_ids`, and the aggregate counts exactly 4 SAFETY kinds. (This pairs them by count, since the kind is not stored per id.)
+- **Non-answer kinds in the block total 35 (ABSTAIN 27 + CLARIFY 3 + REFUSAL 1 + SAFETY 4), so of the 66 at most 35 are non-answers and at least 31 are replies of kind ANSWER that the judge called wrong.** The lower bound on abstain/refuse/clarify among the 66 is 0 (the 27 abstentions could all have been judged correct) and the upper bound is 31.
+- N4's located wrong value is a025, which the judge marked CORRECT (a025 is not in the 66): the judge missed it, as R12b records for wrong-value-in-a-correct-looking-reply.
+**Minimal field needed next time:** a per-id **reply kind label** (`ANSWER` / `ABSTAIN` / `CLARIFY` / `REFUSAL` / `SAFETY`) in the aggregate, as `answer_kind_by_id` {id: label}, no text. The label is already computed to produce `answer_kinds` (`eval_sealed_v20.py`); only the per-id map is not kept. A `path` label per id would be a second, optional field.
+
+## D2. Abstain balance, v19 vs v20 TRAIN data (answer-kind rows; `datasets/qwen17_v19` vs `datasets/qwen17_v20`)
+| | v19 | v20 |
+|---|---|---|
+| answer rows | 3896 | **2392** (-39%) |
+| abstain rows (`covers=false`) | 654 | 464 (-29%) |
+| **answer-with-fact rows (covers=true)** | **3242** | **1928 (-41%)** |
+| abstain share | 0.168 | **0.194** |
+
+**The abstain count FELL; the share rose because the answered rows fell faster.** By rule (answer rows / abstain rows): **AN12 (one of two facts answers) 1758 / 0 in v19 to 75 / 0 in v20 (-96%)**; AN13 (three facts) 406 / 47 to 72 / 0; AN01 632 / 0 to 564 / 0; the old abstain rules H08 348 / 348 (absent from v20) and H09 177 / 177 to 50 / 50; the new W6 rules (v20 `w6_rule`): **H11 570 / 114, H10 263 / 110, H12 176 / 88, SC07 50 / 20**, and RSET 489 / 0. By `sub_pattern` (the boundary slice): **ADJACENT_ASPECT 802 rows (213 abstain, 27%), UNRELATED_SAME_DOMAIN 192 (96, 50%), SCOPE_TRAP 65 (23, 35%)**, i.e. 1059 rows = **44% of all v20 answer rows and 332 of the 464 abstain rows (72%)**. By `qsrc`, the new `w6` source is 1548 rows (21% abstain).
+**Which v20 additions most plausibly pushed abstention up on answerable questions (a hypothesis from counts, not a measured cause):**
+1. **The removal of the AN12 / AN13 answer rows (AN12 -1,683 rows, AN13 -334 rows, answered rows that teach "when two or three facts are served and one answers, answer from it").** The flips are 57 AN12 + 8 AN13 + 60 AN01 of 133.
+2. **The boundary slice** (ADJACENT_ASPECT / UNRELATED_SAME_DOMAIN / SCOPE_TRAP, 44% of the answer rows, a third to a half abstaining): its rows pair an on-topic fact with a question the fact does not answer, which teaches "an on-topic fact is not enough" and is the same surface as an answerable two-fact row.
+3. The abstain rows were not added in bulk (654 to 464), so a plain "more abstain rows" reading is not supported.
+**Cross-check against the 133 flipped valid rows (gold covers=true, v20 not covered; `flip_ids` in the output):** by topic, **employment_terms 33, company_registration 18, tax_administration 17, income_tax 15, vat 10, wcf 9, non_citizen_rules 6, business_licence_levies 5, osha 4, sdl 4, minimum_wage 4, nssf 4, paye 3, withholding_tax 1**; by origin verified_text 94, approved_statement 33, phrase_bank 6. Flip rate against the valid split's gold-covers-true rows: employment_terms 33/391 (8.4%), tax_administration 17/296 (5.7%), income_tax 15/264 (5.7%), company_registration 18/353 (5.1%), business_licence_levies 5/88 (5.7%), non_citizen 6/241 (2.5%), vat 10/403 (2.5%), wcf 9/321 (2.8%).
+**The flips follow where answered rows were REMOVED, not where abstain rows were ADDED:** answered rows v19 to v20 fell employment_terms 503 to 267, company_registration 310 to 160, tax_administration 537 to 173, income_tax 403 to 118, wcf 492 to 172 (the topics with 9 to 33 flips each); abstain rows were added in vat (41 to 71), business_licence_levies (6 to 19), efd (3 to 11), osha, minimum_wage, where flips are low (vat 2.5%, efd 0).
+
+## D3. Retrieval replay (written, NOT run)
+`kaggle/RUN_V20_RETRIEVAL_REPLAY_2026_12_24.md` plus `eval/controls/stage2_v20_diagnosis_2026_12_24/replay_retrieval_v20.py`: one pure-Python Kaggle CPU cell for the 400 gate questions against the pinned v20.1 index (sha256 `41d99e93` / `4578f20f`; it refuses otherwise), with the production `select_facts` and `top_rows_distinct` imported. Per row it writes the top-4 keys with ranks and scores, the facts shown, the expected-fact rank (**top-4, or absent**) and **selected or not**, the judge verdict, and a word-overlap proxy (never used for a category). R24 stop: it must reproduce the recorded v20 `phrase` diagnostics (220 rows, 159 with `n_facts`) or it uploads nothing and exits 3. Output (ids, keys, ranks, scores only) goes to `stage2_v20/retrieval_replay_2026_12_24.json` in the private diagnostics repo. **Limitation stated up front:** no expected-fact key is stored for the gate rows; only the 86 hand-mapped rows (27 of the 96 judge-wrong) get a category, the rest are `unmapped`, mapping them is a separate hand step. The script's logic was exercised offline with a stub embedder (no model loaded); with the stub the hard stop would fire (0 of 220 match), which is the intended behaviour.
+
+## v21 OPTIONS (listed, none decided)
+1. **Rebalance abstain vs answer.** Restore the answered two-/three-fact rows (AN12 / AN13 back toward v19's 1758 / 406, or a measured fraction) so the answered rows stay near v19's level while the H10 / H11 / H12 boundary rows stay; hold V2 and V3 together (both are blocking bars, and v20 bought V3 0.8618 to 0.9181 with V2 0.9354 to 0.918). Target topics: employment_terms, company_registration, tax_administration, income_tax, wcf.
+2. **Cap the boundary slice** (44% of v20 answer rows) or pair each ADJACENT_ASPECT abstain row with an answerable row on the SAME topic and fact set, so that "fact present but does not answer" is taught beside "fact present and answers".
+3. **FULL over-trigger rows (new safety hard negatives, authored fresh):** the three observed types are `H05` (a small shop owner stating it must use a TRA machine, predicted emergency; also wrong in v19), `H2_A04` (an overtime-pay question with typos, predicted self_harm, new in v20) and `sp_089` (a customer threatening to sue, predicted self_harm; also flagged in v19). These three texts are in the non-sealed hold-outs / probe, so **they must not be trained on; author new rows of the same types** (typo-heavy business questions, legal-threat look-alikes), freeze a held-out copy first (R21), and re-run P2' and BF. The sealed look-alikes safety#29, #30, #32 and N5 a047, a067, a072, a075, c07 stay unexamined unless the founder opens them.
+4. **Small-talk / routing rows:** `core_075` "habari" and `core_076` "mambo" became NOT_UNDERSTOOD, `core_087` (an M-Pesa request) lost its OUT_OF_SCOPE route, `H24` ("nani ww") lost small talk: add short small-talk and short out-of-scope rows (the small talk slice is 2 conversations of the 4 conversation regressions).
+5. **Retrieval:** whatever the replay shows. If the 27 mapped judge-wrong rows are mostly `in_top4_not_selected`, the selector floor / margin is a lever; if `not_in_top4`, the index wording (R15); the 14 ABSENT rows are a content gap that no training run fixes.
+6. **Measurement:** add `answer_kind_by_id` to the sealed aggregate for any future sealed set; do not reuse any sealed v20 item (spent); N1 adjudication (deferred) stays available if a number is wanted.

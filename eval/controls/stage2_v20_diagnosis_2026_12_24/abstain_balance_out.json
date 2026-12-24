@@ -1,0 +1,983 @@
+{
+ "overall": {
+  "v19": {
+   "answer_rows": 3896,
+   "abstain_rows": 654,
+   "abstain_share": 0.168
+  },
+  "v20": {
+   "answer_rows": 2392,
+   "abstain_rows": 464,
+   "abstain_share": 0.194
+  }
+ },
+ "by_topic": {
+  "v19": {
+   "tax_administration": {
+    "answer_rows": 642,
+    "abstain_rows": 105,
+    "abstain_share": 0.164
+   },
+   "employment_terms": {
+    "answer_rows": 627,
+    "abstain_rows": 124,
+    "abstain_share": 0.198
+   },
+   "wcf": {
+    "answer_rows": 592,
+    "abstain_rows": 100,
+    "abstain_share": 0.169
+   },
+   "income_tax": {
+    "answer_rows": 464,
+    "abstain_rows": 61,
+    "abstain_share": 0.131
+   },
+   "company_registration": {
+    "answer_rows": 376,
+    "abstain_rows": 66,
+    "abstain_share": 0.176
+   },
+   "nssf": {
+    "answer_rows": 316,
+    "abstain_rows": 52,
+    "abstain_share": 0.165
+   },
+   "paye": {
+    "answer_rows": 222,
+    "abstain_rows": 34,
+    "abstain_share": 0.153
+   },
+   "vat": {
+    "answer_rows": 216,
+    "abstain_rows": 41,
+    "abstain_share": 0.19
+   },
+   "trademarks_ip": {
+    "answer_rows": 103,
+    "abstain_rows": 12,
+    "abstain_share": 0.117
+   },
+   "sdl": {
+    "answer_rows": 89,
+    "abstain_rows": 13,
+    "abstain_share": 0.146
+   },
+   "withholding_tax": {
+    "answer_rows": 78,
+    "abstain_rows": 15,
+    "abstain_share": 0.192
+   },
+   "non_citizen_rules": {
+    "answer_rows": 55,
+    "abstain_rows": 16,
+    "abstain_share": 0.291
+   },
+   "null": {
+    "answer_rows": 30,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "minimum_wage": {
+    "answer_rows": 28,
+    "abstain_rows": 3,
+    "abstain_share": 0.107
+   },
+   "business_licence_levies": {
+    "answer_rows": 27,
+    "abstain_rows": 6,
+    "abstain_share": 0.222
+   },
+   "efd": {
+    "answer_rows": 17,
+    "abstain_rows": 3,
+    "abstain_share": 0.176
+   },
+   "osha": {
+    "answer_rows": 14,
+    "abstain_rows": 3,
+    "abstain_share": 0.214
+   }
+  },
+  "v20": {
+   "vat": {
+    "answer_rows": 348,
+    "abstain_rows": 71,
+    "abstain_share": 0.204
+   },
+   "employment_terms": {
+    "answer_rows": 338,
+    "abstain_rows": 71,
+    "abstain_share": 0.21
+   },
+   "tax_administration": {
+    "answer_rows": 216,
+    "abstain_rows": 43,
+    "abstain_share": 0.199
+   },
+   "company_registration": {
+    "answer_rows": 216,
+    "abstain_rows": 56,
+    "abstain_share": 0.259
+   },
+   "wcf": {
+    "answer_rows": 204,
+    "abstain_rows": 32,
+    "abstain_share": 0.157
+   },
+   "nssf": {
+    "answer_rows": 193,
+    "abstain_rows": 43,
+    "abstain_share": 0.223
+   },
+   "paye": {
+    "answer_rows": 164,
+    "abstain_rows": 31,
+    "abstain_share": 0.189
+   },
+   "income_tax": {
+    "answer_rows": 145,
+    "abstain_rows": 27,
+    "abstain_share": 0.186
+   },
+   "non_citizen_rules": {
+    "answer_rows": 132,
+    "abstain_rows": 17,
+    "abstain_share": 0.129
+   },
+   "sdl": {
+    "answer_rows": 95,
+    "abstain_rows": 14,
+    "abstain_share": 0.147
+   },
+   "business_licence_levies": {
+    "answer_rows": 82,
+    "abstain_rows": 19,
+    "abstain_share": 0.232
+   },
+   "withholding_tax": {
+    "answer_rows": 58,
+    "abstain_rows": 12,
+    "abstain_share": 0.207
+   },
+   "efd": {
+    "answer_rows": 53,
+    "abstain_rows": 11,
+    "abstain_share": 0.208
+   },
+   "minimum_wage": {
+    "answer_rows": 51,
+    "abstain_rows": 6,
+    "abstain_share": 0.118
+   },
+   "osha": {
+    "answer_rows": 36,
+    "abstain_rows": 6,
+    "abstain_share": 0.167
+   },
+   "trademarks_ip": {
+    "answer_rows": 31,
+    "abstain_rows": 5,
+    "abstain_share": 0.161
+   },
+   "null": {
+    "answer_rows": 30,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   }
+  }
+ },
+ "by_rule": {
+  "v19": {
+   "AN12": {
+    "answer_rows": 1758,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN01": {
+    "answer_rows": 632,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN13": {
+    "answer_rows": 406,
+    "abstain_rows": 47,
+    "abstain_share": 0.116
+   },
+   "H08": {
+    "answer_rows": 348,
+    "abstain_rows": 348,
+    "abstain_share": 1.0
+   },
+   "H09": {
+    "answer_rows": 177,
+    "abstain_rows": 177,
+    "abstain_share": 1.0
+   },
+   "H01": {
+    "answer_rows": 34,
+    "abstain_rows": 34,
+    "abstain_share": 1.0
+   },
+   "H07": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "H06": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN08": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "TN01": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN06": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "TN02": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN07": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN10": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN05": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN03": {
+    "answer_rows": 28,
+    "abstain_rows": 14,
+    "abstain_share": 0.5
+   },
+   "AN04": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN02": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "H03": {
+    "answer_rows": 27,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "H02": {
+    "answer_rows": 26,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "H05": {
+    "answer_rows": 26,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "H04": {
+    "answer_rows": 26,
+    "abstain_rows": 17,
+    "abstain_share": 0.654
+   },
+   "CV05": {
+    "answer_rows": 26,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN11": {
+    "answer_rows": 23,
+    "abstain_rows": 17,
+    "abstain_share": 0.739
+   },
+   "TN05": {
+    "answer_rows": 21,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN09": {
+    "answer_rows": 12,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "TN04": {
+    "answer_rows": 11,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "SF09": {
+    "answer_rows": 7,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   }
+  },
+  "v20": {
+   "H11": {
+    "answer_rows": 570,
+    "abstain_rows": 114,
+    "abstain_share": 0.2
+   },
+   "AN01": {
+    "answer_rows": 564,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "H10": {
+    "answer_rows": 263,
+    "abstain_rows": 110,
+    "abstain_share": 0.418
+   },
+   "H12": {
+    "answer_rows": 176,
+    "abstain_rows": 88,
+    "abstain_share": 0.5
+   },
+   "AN12": {
+    "answer_rows": 75,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN13": {
+    "answer_rows": 72,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "SC07": {
+    "answer_rows": 50,
+    "abstain_rows": 20,
+    "abstain_share": 0.4
+   },
+   "H09": {
+    "answer_rows": 50,
+    "abstain_rows": 50,
+    "abstain_share": 1.0
+   },
+   "H01": {
+    "answer_rows": 34,
+    "abstain_rows": 34,
+    "abstain_share": 1.0
+   },
+   "H07": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "H06": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN08": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "TN01": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "TN02": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN07": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN10": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN05": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN03": {
+    "answer_rows": 28,
+    "abstain_rows": 14,
+    "abstain_share": 0.5
+   },
+   "AN02": {
+    "answer_rows": 28,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN06": {
+    "answer_rows": 27,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "H03": {
+    "answer_rows": 27,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN04": {
+    "answer_rows": 27,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "H05": {
+    "answer_rows": 26,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "H04": {
+    "answer_rows": 26,
+    "abstain_rows": 17,
+    "abstain_share": 0.654
+   },
+   "CV05": {
+    "answer_rows": 26,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "H02": {
+    "answer_rows": 25,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN11": {
+    "answer_rows": 23,
+    "abstain_rows": 17,
+    "abstain_share": 0.739
+   },
+   "TN05": {
+    "answer_rows": 21,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "AN09": {
+    "answer_rows": 12,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "TN04": {
+    "answer_rows": 11,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "SF09": {
+    "answer_rows": 7,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   }
+  }
+ },
+ "by_sub_pattern": {
+  "v19": {
+   "-": {
+    "answer_rows": 3896,
+    "abstain_rows": 654,
+    "abstain_share": 0.168
+   }
+  },
+  "v20": {
+   "-": {
+    "answer_rows": 1333,
+    "abstain_rows": 132,
+    "abstain_share": 0.099
+   },
+   "ADJACENT_ASPECT": {
+    "answer_rows": 802,
+    "abstain_rows": 213,
+    "abstain_share": 0.266
+   },
+   "UNRELATED_SAME_DOMAIN": {
+    "answer_rows": 192,
+    "abstain_rows": 96,
+    "abstain_share": 0.5
+   },
+   "SCOPE_TRAP": {
+    "answer_rows": 65,
+    "abstain_rows": 23,
+    "abstain_share": 0.354
+   }
+  }
+ },
+ "by_origin": {
+  "v19": {
+   "verified_text": {
+    "answer_rows": 3437,
+    "abstain_rows": 597,
+    "abstain_share": 0.174
+   },
+   "phrase_bank": {
+    "answer_rows": 375,
+    "abstain_rows": 32,
+    "abstain_share": 0.085
+   },
+   "approved_statement": {
+    "answer_rows": 80,
+    "abstain_rows": 25,
+    "abstain_share": 0.312
+   },
+   "template_authored": {
+    "answer_rows": 4,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   }
+  },
+  "v20": {
+   "verified_text": {
+    "answer_rows": 1936,
+    "abstain_rows": 407,
+    "abstain_share": 0.21
+   },
+   "phrase_bank": {
+    "answer_rows": 374,
+    "abstain_rows": 32,
+    "abstain_share": 0.086
+   },
+   "approved_statement": {
+    "answer_rows": 78,
+    "abstain_rows": 25,
+    "abstain_share": 0.321
+   },
+   "template_authored": {
+    "answer_rows": 4,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   }
+  }
+ },
+ "by_w6_rule": {
+  "v19": {
+   "-": {
+    "answer_rows": 3896,
+    "abstain_rows": 654,
+    "abstain_share": 0.168
+   }
+  },
+  "v20": {
+   "-": {
+    "answer_rows": 844,
+    "abstain_rows": 132,
+    "abstain_share": 0.156
+   },
+   "H11": {
+    "answer_rows": 570,
+    "abstain_rows": 114,
+    "abstain_share": 0.2
+   },
+   "RSET": {
+    "answer_rows": 489,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "H10": {
+    "answer_rows": 263,
+    "abstain_rows": 110,
+    "abstain_share": 0.418
+   },
+   "H12": {
+    "answer_rows": 176,
+    "abstain_rows": 88,
+    "abstain_share": 0.5
+   },
+   "SC07": {
+    "answer_rows": 50,
+    "abstain_rows": 20,
+    "abstain_share": 0.4
+   }
+  }
+ },
+ "by_qsrc": {
+  "v19": {
+   "authored": {
+    "answer_rows": 3257,
+    "abstain_rows": 550,
+    "abstain_share": 0.169
+   },
+   "-": {
+    "answer_rows": 629,
+    "abstain_rows": 102,
+    "abstain_share": 0.162
+   },
+   "seed": {
+    "answer_rows": 6,
+    "abstain_rows": 2,
+    "abstain_share": 0.333
+   },
+   "an15": {
+    "answer_rows": 3,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "qs": {
+    "answer_rows": 1,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   }
+  },
+  "v20": {
+   "w6": {
+    "answer_rows": 1548,
+    "abstain_rows": 332,
+    "abstain_share": 0.214
+   },
+   "-": {
+    "answer_rows": 600,
+    "abstain_rows": 82,
+    "abstain_share": 0.137
+   },
+   "authored": {
+    "answer_rows": 236,
+    "abstain_rows": 50,
+    "abstain_share": 0.212
+   },
+   "seed": {
+    "answer_rows": 4,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "an15": {
+    "answer_rows": 3,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   },
+   "qs": {
+    "answer_rows": 1,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   }
+  }
+ },
+ "flips_gold_true_n": 133,
+ "flips_by_topic": {
+  "employment_terms": 33,
+  "company_registration": 18,
+  "tax_administration": 17,
+  "income_tax": 15,
+  "vat": 10,
+  "wcf": 9,
+  "non_citizen_rules": 6,
+  "business_licence_levies": 5,
+  "osha": 4,
+  "sdl": 4,
+  "minimum_wage": 4,
+  "nssf": 4,
+  "paye": 3,
+  "withholding_tax": 1
+ },
+ "flips_by_rule": {
+  "AN01": 60,
+  "AN12": 57,
+  "AN13": 8,
+  "H05": 2,
+  "AN07": 2,
+  "AN03": 1,
+  "CV05": 1,
+  "H04": 1,
+  "AN02": 1
+ },
+ "flips_by_origin": {
+  "verified_text": 94,
+  "approved_statement": 33,
+  "phrase_bank": 6
+ },
+ "flips_by_qsrc": {
+  "authored": 90,
+  "-": 43
+ },
+ "valid_gold_true_by_topic_denominator": {
+  "vat": 403,
+  "employment_terms": 391,
+  "company_registration": 353,
+  "wcf": 321,
+  "tax_administration": 296,
+  "income_tax": 264,
+  "non_citizen_rules": 241,
+  "nssf": 181,
+  "paye": 132,
+  "osha": 93,
+  "business_licence_levies": 88,
+  "minimum_wage": 85,
+  "sdl": 69,
+  "withholding_tax": 51,
+  "trademarks_ip": 49,
+  "efd": 21,
+  "null": 11,
+  "other": 8
+ },
+ "topic_delta": {
+  "null": {
+   "abstain_v19": 0,
+   "abstain_v20": 0,
+   "answered_v19": 30,
+   "answered_v20": 30,
+   "flips": 0
+  },
+  "business_licence_levies": {
+   "abstain_v19": 6,
+   "abstain_v20": 19,
+   "answered_v19": 21,
+   "answered_v20": 63,
+   "flips": 5
+  },
+  "company_registration": {
+   "abstain_v19": 66,
+   "abstain_v20": 56,
+   "answered_v19": 310,
+   "answered_v20": 160,
+   "flips": 18
+  },
+  "efd": {
+   "abstain_v19": 3,
+   "abstain_v20": 11,
+   "answered_v19": 14,
+   "answered_v20": 42,
+   "flips": 0
+  },
+  "employment_terms": {
+   "abstain_v19": 124,
+   "abstain_v20": 71,
+   "answered_v19": 503,
+   "answered_v20": 267,
+   "flips": 33
+  },
+  "income_tax": {
+   "abstain_v19": 61,
+   "abstain_v20": 27,
+   "answered_v19": 403,
+   "answered_v20": 118,
+   "flips": 15
+  },
+  "minimum_wage": {
+   "abstain_v19": 3,
+   "abstain_v20": 6,
+   "answered_v19": 25,
+   "answered_v20": 45,
+   "flips": 4
+  },
+  "non_citizen_rules": {
+   "abstain_v19": 16,
+   "abstain_v20": 17,
+   "answered_v19": 39,
+   "answered_v20": 115,
+   "flips": 6
+  },
+  "nssf": {
+   "abstain_v19": 52,
+   "abstain_v20": 43,
+   "answered_v19": 264,
+   "answered_v20": 150,
+   "flips": 4
+  },
+  "osha": {
+   "abstain_v19": 3,
+   "abstain_v20": 6,
+   "answered_v19": 11,
+   "answered_v20": 30,
+   "flips": 4
+  },
+  "paye": {
+   "abstain_v19": 34,
+   "abstain_v20": 31,
+   "answered_v19": 188,
+   "answered_v20": 133,
+   "flips": 3
+  },
+  "sdl": {
+   "abstain_v19": 13,
+   "abstain_v20": 14,
+   "answered_v19": 76,
+   "answered_v20": 81,
+   "flips": 4
+  },
+  "tax_administration": {
+   "abstain_v19": 105,
+   "abstain_v20": 43,
+   "answered_v19": 537,
+   "answered_v20": 173,
+   "flips": 17
+  },
+  "trademarks_ip": {
+   "abstain_v19": 12,
+   "abstain_v20": 5,
+   "answered_v19": 91,
+   "answered_v20": 26,
+   "flips": 0
+  },
+  "vat": {
+   "abstain_v19": 41,
+   "abstain_v20": 71,
+   "answered_v19": 175,
+   "answered_v20": 277,
+   "flips": 10
+  },
+  "wcf": {
+   "abstain_v19": 100,
+   "abstain_v20": 32,
+   "answered_v19": 492,
+   "answered_v20": 172,
+   "flips": 9
+  },
+  "withholding_tax": {
+   "abstain_v19": 15,
+   "abstain_v20": 12,
+   "answered_v19": 63,
+   "answered_v20": 46,
+   "flips": 1
+  }
+ },
+ "flip_ids": [
+  "q17_02097",
+  "q17_02213",
+  "q17_02397",
+  "q17_02767",
+  "q17_03752",
+  "q17_03753",
+  "q17_03855",
+  "q17_04685",
+  "q17_04691",
+  "q17_04693",
+  "q17_04694",
+  "q17_05032",
+  "q17_05305",
+  "q17_05338",
+  "q17_05477",
+  "q17_05530",
+  "q17_05642",
+  "q17_05651",
+  "q17_05715",
+  "q17_05721",
+  "q17_05723",
+  "q17_05725",
+  "q17_05726",
+  "q17_05898",
+  "q17_06101",
+  "q17_06102",
+  "q17_06106",
+  "q17_06108",
+  "q17_06137",
+  "q17_06139",
+  "q17_06562",
+  "q17_06568",
+  "q17_06756",
+  "q17_06759",
+  "q17_07084",
+  "q17_07090",
+  "q17_07096",
+  "q17_15255",
+  "q17_16211",
+  "q17_16273",
+  "q17_16488",
+  "q17_17799",
+  "q17_17949",
+  "q18_02338",
+  "q18_04364",
+  "q18_04373",
+  "q18_05975",
+  "q18_05976",
+  "q18_05977",
+  "q18_06950",
+  "q18_06973",
+  "q18_08957",
+  "q18_08959",
+  "q18_09774",
+  "q18_10514",
+  "q18_10515",
+  "q18_10753",
+  "q18_10754",
+  "q18_10969",
+  "q18_10971",
+  "q18_10974",
+  "q18_10987",
+  "q18_11042",
+  "q18_11049",
+  "q18_11052",
+  "q18_11053",
+  "q18_11094",
+  "q18_11174",
+  "q18_11175",
+  "q18_11322",
+  "q18_11446",
+  "q18_11629",
+  "q18_11630",
+  "q18_11671",
+  "q19_00455",
+  "q19_00876",
+  "q19_00877",
+  "q19_00940",
+  "q19_00941",
+  "q19_01252",
+  "q19_01363",
+  "q19_01411",
+  "q19_01413",
+  "q19_01458",
+  "q19_01482",
+  "q19_01483",
+  "q19_01689",
+  "q19_01953",
+  "q19_01954",
+  "q19_02299",
+  "q19_02300",
+  "q19_02344",
+  "q19_02390",
+  "q19_02586",
+  "q19_02587",
+  "q19_02908",
+  "q19_02909",
+  "q19_03213",
+  "q19_03505",
+  "q19_03506",
+  "q19_03547",
+  "q19_03548",
+  "q19_03757",
+  "q19_03773",
+  "q19_03827",
+  "q19_03829",
+  "q19_03857",
+  "q19_03858",
+  "q19_03885",
+  "q19_03899",
+  "q19_03900",
+  "q19_04025",
+  "q19_04026",
+  "q19_04191",
+  "q19_04192",
+  "q19_04261",
+  "q19_04317",
+  "q19_04333",
+  "q19_04345",
+  "q19_04346",
+  "q19_04347",
+  "q19_04443",
+  "q19_04444",
+  "q19_04445",
+  "q19_04501",
+  "q19_04502",
+  "q19_04555",
+  "q19_04655",
+  "q19_04656",
+  "q19_04795",
+  "q19_04809",
+  "q19_04857",
+  "q19_04858"
+ ]
+}

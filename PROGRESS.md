@@ -1,3 +1,7 @@
+## 2026-12-24 (follow-up on 9c9460b) -- v20 DIAGNOSIS: OVER-ABSTENTION TRACES TO REMOVED ANSWERED ROWS; RETRIEVAL REPLAY WRITTEN, NOT RUN. NOTHING DEPLOYED. N1 ADJUDICATION DEFERRED.
+
+Record: `docs/decisions/2026-12-24_stage2_v20_result.md` (Diagnosis section + v21 OPTIONS, none decided). (1) The sealed aggregate has reply kinds as counts only (ANSWER 84, ABSTAIN 27, CLARIFY 3, REFUSAL 1, SAFETY 4), no per-id kind, so the 66 N1 rows cannot be split; at least 31 are ANSWER-kind and the 4 SAFETY rows are among them; next time the aggregate needs `answer_kind_by_id`. (2) v19 to v20 train: answer rows 3896 to 2392, abstain rows 654 to 464 (FELL), abstain share .168 to .194; AN12 1758 to 75 and AN13 406 to 72; the boundary slice (ADJACENT / UNRELATED / SCOPE_TRAP) is 44% of v20 answer rows. The 133 flips follow topics that LOST answered rows (employment_terms 503 to 267, company_registration, tax_administration, income_tax, wcf), not where abstain rows were added (vat, efd). (3) `kaggle/RUN_V20_RETRIEVAL_REPLAY_2026_12_24.md` + `replay_retrieval_v20.py`: Kaggle CPU cell, founder runs it; not run here.
+
 ## 2026-12-24 -- STAGE 2 v20 RAN ONCE (Kaggle, HEAD 7f817b5, 7.59 h): NO-GO. SEALED v20 IS NOW SPENT. LIVE SYSTEM UNCHANGED, NOTHING DEPLOYED.
 
 Report fetched and committed as fetched: `eval/results/runs/qwen17_v20_vllm_awq_20261224T152557Z/` (23 files; key scan clean). Full record: `docs/decisions/2026-12-24_stage2_v20_result.md` (every rule's value / bar / coverage, the final / v18 / v19 / v20 table, v20-only limbs, the a017 line, the diagnosis plan).
