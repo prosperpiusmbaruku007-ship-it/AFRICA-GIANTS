@@ -1,0 +1,146 @@
+{
+ "rows": 6151,
+ "checks": {
+  "A1_answer_numbers_in_facts": {
+   "failures": 0,
+   "examples": []
+  },
+  "A2_understand_slots_grounded": {
+   "failures": 0,
+   "examples": []
+  },
+  "A3_banned_patterns": {
+   "failures": 0,
+   "examples": []
+  },
+  "A4_statement_rows_pinned": {
+   "failures": 0,
+   "examples": []
+  },
+  "A5_no_abbreviation_ending": {
+   "failures": 0,
+   "examples": []
+  },
+  "A8_no_dependent_opener": {
+   "failures": 0,
+   "examples": []
+  },
+  "A9_lead_consistent": {
+   "failures": 0,
+   "examples": []
+  },
+  "A7_multipart_uncovered_has_s1": {
+   "failures": 0,
+   "examples": []
+  },
+  "A10_qualifier_honoured": {
+   "failures": 0,
+   "examples": []
+  },
+  "A11_yes_no_polarity": {
+   "failures": 0,
+   "examples": []
+  },
+  "A12_multipart_keeps_sentences": {
+   "failures": 0,
+   "examples": []
+  },
+  "A13_mainland_fact_never_served_to_zanzibar": {
+   "failures": 0,
+   "examples": []
+  },
+  "A14_valid_never_from_v17_train": {
+   "failures": 0,
+   "examples": []
+  },
+  "A15_no_licence_closure_claim": {
+   "failures": 0,
+   "examples": []
+  },
+  "A16_list_fact_selected_entry_not_dump": {
+   "failures": 0,
+   "examples": []
+  },
+  "A17_reply_claims_grounded_in_shown_facts": {
+   "failures": 0,
+   "examples": []
+  },
+  "A18_yes_no_lead_supported_by_reply": {
+   "failures": 0,
+   "examples": []
+  },
+  "A19_where_question_gives_the_address": {
+   "failures": 0,
+   "examples": []
+  },
+  "A20_no_dangling_back_reference_start": {
+   "failures": 0,
+   "examples": []
+  },
+  "A21_reply_answers_this_question": {
+   "failures": 0,
+   "examples": []
+  },
+  "A22_list_entry_lead": {
+   "failures": 0,
+   "examples": []
+  },
+  "A23_every_part_answered_or_s1": {
+   "failures": 0,
+   "examples": []
+  },
+  "A24_asked_limb_present": {
+   "failures": 0,
+   "examples": []
+  },
+  "A25_no_superseded_term_in_gold": {
+   "failures": 0,
+   "examples": []
+  },
+  "A26_served_answering_sentence_kept": {
+   "failures": 0,
+   "examples": []
+  },
+  "A27_lead_is_the_asked_entry": {
+   "failures": 0,
+   "examples": []
+  },
+  "A29_two_part_ask_both_parts_present": {
+   "failures": 0,
+   "examples": []
+  }
+ },
+ "failures": 0,
+ "dataset_checks": {
+  "combined_view_v20_train_plus_arm": {
+   "by_n_facts": {
+    "1": {
+     "answer_rows": 1091,
+     "abstain_rows": 392,
+     "share": 0.3593
+    },
+    "2": {
+     "answer_rows": 2156,
+     "abstain_rows": 72,
+     "share": 0.0334
+    },
+    "3": {
+     "answer_rows": 249,
+     "abstain_rows": 0,
+     "share": 0.0
+    }
+   },
+   "overall": {
+    "answer_rows": 3496,
+    "abstain_rows": 464,
+    "share": 0.1327
+   }
+  },
+  "H14_abstain_ceiling_on_combined_view": {
+   "ceiling": 0.2,
+   "share": 0.1327,
+   "ok": true
+  }
+ },
+ "dataset_sha256": "d11f68194f189c7ab436690cb6deb7e7d23f20769f6e00c80d81a3d9dd53d375"
+}

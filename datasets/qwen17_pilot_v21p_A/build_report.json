@@ -1,0 +1,57 @@
+{
+ "arm": "A",
+ "rows": 1104,
+ "by_kind": {
+  "P1_v19_one_fact": 551,
+  "P3_abstain_k2": 173,
+  "P2_one_fact_render": 318,
+  "P4_abstain_k3": 62
+ },
+ "rows_by_n_facts_and_target": {
+  "1/answer": 869,
+  "2/abstain": 173,
+  "3/abstain": 62
+ },
+ "dev_overlap": {
+  "dev_items": 210,
+  "rows_checked": 1104,
+  "exact": 0,
+  "near_duplicate_jaccard_ge_0_7": 0,
+  "shared_8gram": 0,
+  "highest_jaccard": 0.6
+ },
+ "valid_is_v20_valid_byte_for_byte": true,
+ "train_sha256": "66eb290bc230c4c340f7d2db12fdb029e233c895629391f063b228be05533356",
+ "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
+ "sources": {
+  "v19_train_sha256": "5b768fbe4b84a412d3a29057c33171cfe7647c61d41a65c83707925ab4cac971",
+  "v20_train_sha256": "a75af8289e904cf958a3e1e261c23d4f760e5b161508848d2176512a7d8ec93f",
+  "mining_result_sha256": "d72d7eaf8b625e225bb4cf935a2bb2730c246f7b6dacc22a42c6a8cce309f38a",
+  "dev_items_sha256": "0a47a00447da5fa73442796caffdc73a90fd45b7173120b2a5ea96fb519e6670"
+ },
+ "authored_wording_in_these_rows": 0,
+ "sealed_text_in_these_rows": 0,
+ "p2_renders_that_exactly_duplicate_an_existing_row": 318,
+ "token_len_source": "qwen3_chat_template_tokens",
+ "tokens_A": 464505,
+ "tokens_B": 558549,
+ "token_ratio_B_over_A": 1.2025,
+ "token_ratio_B_over_A_minimum_achievable_with_1104_rows": 1.1998,
+ "token_match_note": "same ROW COUNT (same optimizer steps); B's extra tokens are the second fact each two-fact row carries: even the 1,104 shortest healthy AN12 rows total more than A",
+ "skipped_P2": {
+  "answering_fact_not_unique_or_not_verbatim": 11
+ },
+ "audit_selection": {
+  "P1_candidates": 551,
+  "P1_removed_by_audit": 0,
+  "B_pool_removed_by_audit": 0
+ },
+ "P1_rows": 551,
+ "P2_rows": 318,
+ "abstain_share": {
+  "pilot_rows_only": {
+   "A": 0.2129,
+   "B": 0.0
+  }
+ }
+}

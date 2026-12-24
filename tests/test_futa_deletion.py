@@ -204,7 +204,7 @@ def test_a_file_with_a_deleted_or_unscrubbed_participant_row_cannot_be_uploaded(
 
 
 # ---------------------------------------------------------------- every training-data path goes through the check
-TRAINING_PATHS = ["scripts/qwen17/build_dataset.py", "scripts/generate_sft.py", "scripts/qwen17/build_v18.py", "scripts/qwen17/build_v19.py", "scripts/qwen17/build_v20.py"]   # 2026-12-21: build_v20.py calls FD.filter_rows on every new row. 2026-12-16: build_v19.py calls FD.filter_rows on the authored rows (no participant rows exist in v19)
+TRAINING_PATHS = ["scripts/qwen17/build_dataset.py", "scripts/generate_sft.py", "scripts/qwen17/build_v18.py", "scripts/qwen17/build_v19.py", "scripts/qwen17/build_v20.py", "scripts/qwen17/build_pilot_v21p.py"]   # 2026-12-21: build_v20.py calls FD.filter_rows on every new row. 2026-12-16: build_v19.py calls FD.filter_rows on the authored rows (no participant rows exist in v19)
 UPLOAD_PATHS = ["scripts/upload_dataset.py", "scripts/hf_clean_upload.py", "scripts/qwen17/make_kaggle_bundle.py"]
 
 
@@ -237,7 +237,7 @@ def test_a_new_script_that_writes_a_training_jsonl_must_be_registered():
             if ('"train_sft.jsonl"' in src or "'train_sft.jsonl'" in src or '"train.jsonl"' in src) and ("write(" in src or "json.dump" in src) and "open(" in src:
                 writers.append(rel)
     assert set(writers) <= set(TRAINING_PATHS) | {"scripts/qwen17/w6_new_rows_sample.py", "scripts/upload_dataset.py", "scripts/hf_clean_upload.py", "scripts/qwen17/outputs.py", "scripts/qwen17/audit_dataset.py", "scripts/qwen17/make_kaggle_bundle.py", "scripts/qwen17/make_kaggle_notebook.py",
-                                                                        "scripts/qwen17/measure_tokens.py", "scripts/qwen17/make_v20_train_cell.py", "scripts/qwen17/w5_train_classifier_v20.py", "scripts/qwen17/short_prompts.py", "scripts/qwen17/train_worker.py",
+                                                                        "scripts/qwen17/measure_tokens.py", "scripts/qwen17/make_v20_train_cell.py", "scripts/qwen17/pilot_gate.py", "scripts/qwen17/make_pilot_train_cell.py", "scripts/qwen17/w5_train_classifier_v20.py", "scripts/qwen17/short_prompts.py", "scripts/qwen17/train_worker.py",
                                                                         "scripts/qwen17/requant_calibration.py", "scripts/qwen17/make_requant_notebook.py", "scripts/qwen17/v18_authored.py", "scripts/qwen17/topup_stop_conflicts.py", "scripts/qwen17/v20_finish.py", "scripts/qwen17/w6_paraphrase_cell.py"} | _AUTHORED_ONLY_REPAIRS      # 2026-12-12: topup_stop_conflicts.py only READS train.jsonl (to flag old-valid questions that sit in v17 train) and writes one results JSON      # 2026-12-10: these two only READ train.jsonl (a pinned calibration selection and a notebook cell); neither writes a training file      # 2026-12-08 measurement scripts: READ train.jsonl, write only reports and checkpoints (train_worker.py: the Kaggle training process reads the already-filtered bundle); no training data is produced, sorted(set(writers) - set(TRAINING_PATHS))
 
 

@@ -1,5 +1,7 @@
 # v21 phase 0b task 3: the PILOT DEV set (built) and the one-fact PILOT (designed, NOT run) (2026-12-24)
 
+> **2026-12-25: APPROVED by the founder (both arms, about 4 GPU hours) and the prediction of section 4 is FROZEN as written. Artifacts built, NOT run: `docs/decisions/2026-12-25_v21_pilot_approved_and_built.md`.**
+
 Founder decision D3: the one-fact abstain mechanism is tested by a cheap pilot **before** the full v21 dataset is built, measured on a new NON-sealed DEV set, **not** on the valid split or any stage-2 suite (no tuning on bars). **Nothing is run here: no training, no GPU, no model.** The DEV set below is built (offline, deterministic) because the pilot needs it frozen first; the pilot itself is a design for the founder's approval (R46: cost stated first).
 
 ## 1. The hypothesis being tested

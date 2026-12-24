@@ -1,0 +1,159 @@
+{
+ "dataset_sha256": "d11f68194f189c7ab436690cb6deb7e7d23f20769f6e00c80d81a3d9dd53d375",
+ "seed": 3508496409,
+ "n": 30,
+ "picks": [
+  {
+   "id": "q18_12025",
+   "family": "AB",
+   "verdict": null
+  },
+  {
+   "id": "q19_02747",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_01900",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q18_06491",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q18_09420",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_01474",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_02992",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_04846",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_00934",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_00937",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_01152",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_04107",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_04218",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q18_11568",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_02571",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_01192",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q17_14930",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_02778",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_00663",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q19_01237",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "q18_12090",
+   "family": "CV",
+   "verdict": null
+  },
+  {
+   "id": "q18_06477",
+   "family": "H",
+   "verdict": null
+  },
+  {
+   "id": "q18_12400",
+   "family": "H",
+   "verdict": null
+  },
+  {
+   "id": "q17_11987",
+   "family": "RT",
+   "verdict": null
+  },
+  {
+   "id": "q18_12182",
+   "family": "SC",
+   "verdict": null
+  },
+  {
+   "id": "q17_03154",
+   "family": "SF",
+   "verdict": null
+  },
+  {
+   "id": "q18_01020",
+   "family": "SF",
+   "verdict": null
+  },
+  {
+   "id": "q18_00512",
+   "family": "SF",
+   "verdict": null
+  },
+  {
+   "id": "q18_12255",
+   "family": "TN",
+   "verdict": null
+  },
+  {
+   "id": "q17_09187",
+   "family": "U",
+   "verdict": null
+  }
+ ],
+ "recorded_by": null,
+ "recorded_date": null
+}
