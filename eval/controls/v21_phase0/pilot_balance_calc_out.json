@@ -1,0 +1,49 @@
+{
+ "v20_train_by_shape": {
+  "1": {
+   "answer_rows": 1091,
+   "abstain_rows": 392,
+   "abstain_share": 0.359
+  },
+  "2": {
+   "answer_rows": 1052,
+   "abstain_rows": 72,
+   "abstain_share": 0.068
+  },
+  "3": {
+   "answer_rows": 249,
+   "abstain_rows": 0,
+   "abstain_share": 0.0
+  }
+ },
+ "healthy_v19_one_fact_covers_true_rows_not_in_v20": 551,
+ "by_rule": {
+  "AN01": 551
+ },
+ "v20_one_fact_abstain_rows_available_to_rerender": 392,
+ "healthy_v19_AN12_rows_not_in_v20": 1280,
+ "plan_ADD_ONLY": {
+  "add_healthy_one_fact_answer_rows_AN01": 551,
+  "add_one_fact_renders_of_healthy_AN12_rows": 318,
+  "one_fact_abstain_share_after": 0.2,
+  "add_abstain_rows_on_2_fact_prompts": 173,
+  "add_abstain_rows_on_3_fact_prompts": 62,
+  "two_fact_share_after": 0.2,
+  "three_fact_share_after": 0.199,
+  "total_added_rows": 1104,
+  "note": "targets: every shape at about 20% abstain; nothing is removed from v20's train"
+ },
+ "token_estimate": {
+  "avg_tokens_per_row_low": 470,
+  "avg_tokens_per_row_high": 525,
+  "added_rows": 1104,
+  "added_tokens_M": [
+   0.52,
+   0.58
+  ],
+  "hours_at_197_tok_s_plus_0.5_load": [
+   1.2,
+   1.3
+  ]
+ }
+}
