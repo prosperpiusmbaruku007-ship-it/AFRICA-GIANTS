@@ -9,18 +9,32 @@ import pytest
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 for p in (os.path.join(REPO, "scripts", "qwen17"), os.path.join(REPO, "scripts"), REPO):
     sys.path.insert(0, p)
-os.environ["CHIKE_V19_SOURCES"] = "1"
-
 pytestmark = pytest.mark.skipif(not os.path.exists(os.path.join(REPO, "datasets", "qwen17_v19", "valid.jsonl")), reason="base valid file absent")
 THREE = ("q18_11158", "q18_11159", "q18_11160")
 
 
 @pytest.fixture(scope="module")
 def mods():
+    """R40: the v19-sources flag, the cwd and the fresh `build_dataset` / `audit_dataset` imports are THIS module's, set up here and undone on teardown. They used to be set at IMPORT time (collection), so any test file sharing a
+    pytest process with this one (the pre-push hook deals files into chunks by position) saw CHIKE_V19_SOURCES=1 and the v19 statements as sources: test_qwen17_statement_rows failed in that chunk (2026-12-25)."""
+    saved_env, saved_cwd = os.environ.get("CHIKE_V19_SOURCES"), os.getcwd()
+    names = ("build_dataset", "audit_dataset", "answer_statements", "statement_rows", "w6_gen", "w6_paraphrase_cell", "w6_gold_checks")      # the flag is read at import by answer_statements and statement_rows too
+    saved_mods = {n: sys.modules.pop(n) for n in names if n in sys.modules}          # the flag is read when build_dataset is first imported: import it fresh, under the flag
+    os.environ["CHIKE_V19_SOURCES"] = "1"
     os.chdir(REPO)
-    import build_dataset as B
-    import audit_dataset as AD
-    return B, AD
+    try:
+        import build_dataset as B
+        import audit_dataset as AD
+        yield B, AD
+    finally:
+        for n in names:
+            sys.modules.pop(n, None)
+        sys.modules.update(saved_mods)
+        os.chdir(saved_cwd)
+        if saved_env is None:
+            os.environ.pop("CHIKE_V19_SOURCES", None)
+        else:
+            os.environ["CHIKE_V19_SOURCES"] = saved_env
 
 
 def _rows():

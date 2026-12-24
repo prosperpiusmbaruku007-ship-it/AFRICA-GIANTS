@@ -38,3 +38,7 @@ E1, E3 and E5 of the root-cause document carry it (and a closing "Phase 0c" sect
 3. Approve the two 30-row samples (`docs/founder_sample_pilot_A.md`, `_B.md`) with `pilot_gate.py record`. The gate refuses until then, for that one reason only (a test asserts it).
 4. Push; build the bundles (`make_pilot_bundle.py --arm A|B`), upload as private Kaggle datasets `qwen17-pilot-v21p-a` / `-b`; run the two training cells (R46: about 1.2-1.4 h each, Kaggle free quota); fill the adapter pins in the eval cell; run it (about 1.0-1.5 h).
 The eval's numbers are read once: the DEV set is BURNED when they are (R21).
+
+## 7. A test-hygiene defect the first push attempt exposed (fixed, R40)
+The pre-push hook BLOCKED the first push (chunk 2: `test_qwen17_statement_rows` failed). Cause: `tests/test_a10_valid_df.py` set `os.environ["CHIKE_V19_SOURCES"] = "1"` at IMPORT time, so any file sharing a pytest process with it saw the v19 statements as sources. The hook deals test files into 16 chunks by position; adding `tests/test_pilot_v21p.py` shifted the positions and put the two files in one chunk. The defect pre-dates this work (it was latent). Fix: the env flag, the cwd and the fresh imports of the modules that read the flag at import (`build_dataset`, `audit_dataset`, `answer_statements`, `statement_rows`, `w6_*`) are now set in that module's fixture and undone on teardown; the file passes alone and in either order with the statement-rows test, with no skips. The failing chunk reproduced locally before the fix (1 failed) and passes after (546 passed).
+
