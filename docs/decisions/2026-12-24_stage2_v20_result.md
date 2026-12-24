@@ -148,3 +148,57 @@ What the stored ids do support:
 4. **Small-talk / routing rows:** `core_075` "habari" and `core_076` "mambo" became NOT_UNDERSTOOD, `core_087` (an M-Pesa request) lost its OUT_OF_SCOPE route, `H24` ("nani ww") lost small talk: add short small-talk and short out-of-scope rows (the small talk slice is 2 conversations of the 4 conversation regressions).
 5. **Retrieval:** whatever the replay shows. If the 27 mapped judge-wrong rows are mostly `in_top4_not_selected`, the selector floor / margin is a lever; if `not_in_top4`, the index wording (R15); the 14 ABSENT rows are a content gap that no training run fixes.
 6. **Measurement:** add `answer_kind_by_id` to the sealed aggregate for any future sealed set; do not reuse any sealed v20 item (spent); N1 adjudication (deferred) stays available if a number is wanted.
+
+---
+
+# Diagnosis, part 3: the retrieval replay RAN (added 2026-12-24; Kaggle CPU, clone `ab7438a8`, exit 0; no decision, no index change, no training)
+
+**Replay record:** `eval/controls/stage2_v20_diagnosis_2026_12_24/retrieval_replay_2026_12_24.json` (fetched from the private diagnostics repo, 418,181 bytes, sha256 `fdee2f3baaec5d44...` verified; ids, keys, ranks, scores and judge labels only; key scan clean). **The R24 stop passed:** best score matched on 220 of 220 rows that kept a `phrase` diagnostic and `n_facts` on 159 of 159, so the replay is the system that ran. Hand map and arithmetic: `hand_map_judge_wrong.py`, output `hand_map_judge_wrong_out.json`.
+
+## Hand map of the 44 unmapped judge-wrong rows and the final split of all 96
+The 44 non-sealed gate questions were read against the 383-row index. Each expected key was asserted to exist in the pinned index and the category was derived mechanically from the replay's stored top-4 and shown keys. **Three of the 14 rows the 2026-12-19 hand map had called ABSENT were wrong and are corrected here** (a carried-forward map is a claim, R34): `eval_036` and `eval_045` (`vat_withholding_agent_who` lists exactly the three qualifying buyers and was shown) and `eval_058` (`efd_customer_must_demand_receipt` exists but is outside the top 4). The other 11 inherited ABSENT rows were each re-checked by keyword search of the index text and stay ABSENT. The 27 other inherited mapped rows and the 11 inherited UNCLEAR rows were NOT re-read.
+
+| final split of the 96 judge-wrong rows | rows | of which the reply abstained |
+|---|---|---|
+| **missing from the index** (ABSENT) | **17** | 9 |
+| **not retrieved** (expected fact outside the top 4) | **16** | 5 |
+| **retrieved but not selected** (rank 1-4, not shown to the writer): `eval_027`, `eval_145` | **2** | 1 |
+| **retrieved and shown to the writer, answer still wrong** | **46** | 3 |
+| **unclear** (no row states the gold, or the gold needs no fact) | **15** | 5 |
+| total | 96 | 23 |
+
+Of the 46 shown-but-wrong rows, 43 were answered wrongly and 3 abstained with the fact in front of the model (`eval_036`, `eval_069`, `eval_096`).
+
+## What the split says about the two tracks, and a third the data force
+**(A) Over-abstention from the cut in answer rows (training data; v21 rebalance).** It is real on the valid split and the hold-outs (133 flips; 5 of 5 holdout_v2 regressions) but **on judge400 it accounts for at most 3 of the 96 wrong rows** (abstained with the fact shown), and **the gate got LESS abstaining, not more: 67 non-answer replies in v19 against 57 in v20.** 23 of the 96 wrong replies are abstentions, but 20 of those sit in rows where the fact is missing, outside the top 4, not selected or unclear: they are waiting on content or retrieval, not on the answer-row cut. **Track A is a small judge400 lever.**
+**(B) Missing / unretrieved facts (index + retrieval work).** 17 missing + 16 not retrieved + 2 not selected = **35 rows**.
+**(C) A group the founder's two-track frame does not contain, and the largest: the fact was shown and the reply was still wrong, 43 rows** (30 on the `fact:v2` path, 8 on `fact`, 2 `engine:vat_registration`, 2 `engine:paye:ask` where the model asked for a salary the question had given, 1 multi-engine ask). Typical: `eval_043` answered Ndiyo to a question whose shown fact says the opposite; `eval_315` stated 3% and 15% for a service invoice; `eval_381` said it had no information with the threshold shown. Of the 27 rows wrong in v20 and not in v19, **17 are in this group** (4 ABSENT, 3 not retrieved, 1 not selected, 2 unclear): the v19 to v20 gate regression is mostly writer quality with the fact in front of it, not retrieval and not abstention (the v20.1 index differs from the v19 index used by the v19 stage 2, which this replay cannot separate from the model change). Some of the 43 are probably not defects: `eval_120` and `eval_217` have stale golds (Section 11 already says so) and `eval_018`, `eval_030`, `eval_045` read as consistent with their facts (false-alarm candidates). **None of these five is adjudicated.**
+
+## judge400 upper bounds (UPPER BOUNDS: every named row assumed to become judged-correct; not forecasts)
+Now: judge_augmented upper 271 / 368 = 0.7364. The live bar 0.8189 needs 302 rows: a gap of 31.
+| if recovered | rows | judge400 upper bound |
+|---|---|---|
+| Track A only (abstained with the fact shown) | +3 | 274 / 368 = 0.7446 |
+| **Track B only (missing + not retrieved + not selected)** | **+35** | **306 / 368 = 0.8315** |
+| A and B | +38 | 309 / 368 = 0.8397 |
+| A, B and every UNCLEAR row | +53 | 324 / 368 = 0.8804 |
+| (C only, for scale: the 43 answered-wrong rows) | +43 | 314 / 368 = 0.8533 |
+
+**Reading:** if every Track B row were fixed, judge400 could at best reach 0.8315, about 4 rows above the 0.8189 bar. That assumes 35 of 35 recover; the judge is gold-relative and some golds are stale (R12b); and the replay measured only retrieval and shown-ness, not whether a shown fact then yields a correct answer (the 43 rows show it does not always). The v21 training rebalance (A) cannot by itself close the judge400 gap (at most +3).
+
+## ABSENT_from_index: what would need adding (17 rows; topics only. **The golds are NOT sources: each fact needs a primary-source read under R2 / R28 / R4 before it is authored.**)
+- **VAT (4):** that an unregistered business may not charge VAT on invoices (`eval_016`); the definition of output VAT (`eval_023`); what "rolling 12-month period" means for the threshold (`eval_024`); that no VAT is withheld when the supplier charges none (`eval_375`).
+- **EFD (2):** that the machine transmits transactions to TRA (`eval_061`); how TRA finds businesses that do not issue receipts (`eval_067`).
+- **BRELA (1):** searching for a business name on the BRELA site before registering (`eval_077`).
+- **NSSF (2):** documents an employer submits to register employees (`eval_104`); whether a company director can be personally liable for unpaid NSSF (`eval_109`).
+- **Labour / GN 605A (3):** that the public-sector TZS 500,000 minimum is not from GN 605A (`eval_126`); what to do after underpaying below GN 605A, back pay (`eval_132`); the legal consequences of underpaying (`eval_133`).
+- **GN 487A (4):** the dates of the enforcement exercise, 11 Sep to 8 Oct 2025 (`eval_142`, `eval_143`, `eval_155`; Section 11 holds them, the index does not); the difference between wholesale and retail trade (`eval_161`).
+- **EAC Simplified Trade Regime (1):** the four STR instruments (`eval_223`). **Tier 1B is not started**, so this is a tier decision, not a row.
+
+The 16 "not retrieved" rows are not content gaps: the fact exists and ranks below 4 (for example `vat_refund_when` at rank 9, `nssf_penalty`, `efd_device_failure_steps`, `paye_nonresident_flat_rate`), so the lever there is fact wording (R15: ask-aligned lead, shorter text; measure the rank first) or the selector, not new rows.
+
+## v21 OPTIONS, updated (still none decided)
+1. The Track A rebalance (previous options 1-2) stands for the valid split and the hold-outs, but **judge400 will barely notice it** (at most +3).
+2. **Track B is index work, not training:** add the 17 absent facts after primary-source reads (R15 regen cycle, batched under R48), and re-lead / shorten the 16 not-retrieved rows' facts.
+3. **Track C needs its own look (43 rows, the largest group): writer quality with the fact in context.** Candidates, none measured: the AN12 / AN13 answer-row cut (the "answer from the one fact that answers" behaviour), arithmetic on a shown figure, and the PAYE ask-for-salary route. Neither of the two tracks touches it.
+4. The 15 unclear rows and the five stale-gold / false-alarm candidates need a person to read them before any of these numbers is used as a target.

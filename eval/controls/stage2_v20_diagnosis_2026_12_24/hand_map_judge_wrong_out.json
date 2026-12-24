@@ -1,0 +1,777 @@
+{
+ "final_categories_of_96": {
+  "not_in_top4": 16,
+  "in_top4_selected": 46,
+  "ABSENT_from_index": 17,
+  "in_top4_not_selected": 2,
+  "UNCLEAR": 15
+ },
+ "abstained_by_category": {
+  "not_in_top4": {
+   "rows": 16,
+   "abstained": 5
+  },
+  "in_top4_selected": {
+   "rows": 46,
+   "abstained": 3
+  },
+  "ABSENT_from_index": {
+   "rows": 17,
+   "abstained": 9
+  },
+  "in_top4_not_selected": {
+   "rows": 2,
+   "abstained": 1
+  },
+  "UNCLEAR": {
+   "rows": 15,
+   "abstained": 5
+  }
+ },
+ "split": {
+  "missing_from_index": 17,
+  "not_retrieved_not_in_top4": 16,
+  "retrieved_not_selected": 2,
+  "retrieved_and_shown_but_wrong": 46,
+  "unclear": 15
+ },
+ "track_A_over_abstention_ids": [
+  "eval_036",
+  "eval_069",
+  "eval_096"
+ ],
+ "track_A_n": 3,
+ "shown_but_answered_wrong_ids": [
+  "eval_004",
+  "eval_006",
+  "eval_007",
+  "eval_010",
+  "eval_011",
+  "eval_018",
+  "eval_019",
+  "eval_030",
+  "eval_032",
+  "eval_035",
+  "eval_038",
+  "eval_039",
+  "eval_043",
+  "eval_045",
+  "eval_046",
+  "eval_047",
+  "eval_049",
+  "eval_055",
+  "eval_072",
+  "eval_073",
+  "eval_075",
+  "eval_095",
+  "eval_120",
+  "eval_134",
+  "eval_148",
+  "eval_159",
+  "eval_208",
+  "eval_217",
+  "eval_240",
+  "eval_268",
+  "eval_278",
+  "eval_281",
+  "eval_315",
+  "eval_318",
+  "eval_328",
+  "eval_334",
+  "eval_338",
+  "eval_343",
+  "eval_366",
+  "eval_376",
+  "eval_381",
+  "eval_382",
+  "eval_397"
+ ],
+ "shown_but_answered_wrong_n": 43,
+ "track_B_ids": [
+  "eval_003",
+  "eval_016",
+  "eval_023",
+  "eval_024",
+  "eval_027",
+  "eval_029",
+  "eval_057",
+  "eval_058",
+  "eval_061",
+  "eval_065",
+  "eval_067",
+  "eval_076",
+  "eval_077",
+  "eval_080",
+  "eval_104",
+  "eval_108",
+  "eval_109",
+  "eval_126",
+  "eval_132",
+  "eval_133",
+  "eval_142",
+  "eval_143",
+  "eval_145",
+  "eval_151",
+  "eval_154",
+  "eval_155",
+  "eval_161",
+  "eval_164",
+  "eval_166",
+  "eval_223",
+  "eval_224",
+  "eval_235",
+  "eval_326",
+  "eval_332",
+  "eval_375"
+ ],
+ "track_B_n": 35,
+ "unclear_ids": [
+  "eval_040",
+  "eval_066",
+  "eval_070",
+  "eval_074",
+  "eval_081",
+  "eval_082",
+  "eval_129",
+  "eval_153",
+  "eval_176",
+  "eval_180",
+  "eval_185",
+  "eval_189",
+  "eval_300",
+  "eval_330",
+  "eval_355"
+ ],
+ "judge400_upper_now": {
+  "pass": 271,
+  "total": 368,
+  "acc": 0.7364,
+  "bar_live": 0.8189,
+  "rows_needed_for_bar": 302,
+  "gap_rows": 31
+ },
+ "UPPER_BOUNDS_if_every_row_were_recovered": {
+  "track_B_only": {
+   "pass": 306,
+   "acc": 0.8315
+  },
+  "track_A_only": {
+   "pass": 274,
+   "acc": 0.7446
+  },
+  "A_and_B": {
+   "pass": 309,
+   "acc": 0.8397
+  },
+  "A_and_B_and_every_unclear": {
+   "pass": 324,
+   "acc": 0.8804
+  },
+  "caveat": "UPPER bounds: assumes every recovered row becomes judged-correct; the judge is gold-relative and the gold of some rows is stale or the judge a false alarm (eval_120, eval_217 wrong-gold candidates; eval_018, eval_030, eval_045 false-alarm candidates), so some of these rows would not move."
+ },
+ "absent_rows": {
+  "eval_016": "no row says an unregistered business may not charge VAT",
+  "eval_132": "no row on back pay / what to do after underpaying below GN 605A",
+  "eval_142": "no row holds the GN 487A enforcement-exercise dates",
+  "eval_143": "no row holds the GN 487A enforcement-exercise dates",
+  "eval_155": "no row holds the GN 487A enforcement-exercise dates; the reply abstained",
+  "eval_375": "no row says no VAT is withheld when the supplier charges none"
+ },
+ "rows": {
+  "eval_003": {
+   "category": "not_in_top4",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_004": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_006": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "arithmetic on the 200M annual threshold; fact shown"
+  },
+  "eval_007": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "states both thresholds; shown"
+  },
+  "eval_010": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_011": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "Finance Act 2025 + 3% / 6%; shown"
+  },
+  "eval_016": {
+   "category": "ABSENT_from_index",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "no row says an unregistered business may not charge VAT"
+  },
+  "eval_018": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "states 16% B2C not yet started by TRA; the reply appears consistent with it (judge false alarm candidate, not adjudicated)"
+  },
+  "eval_019": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "states the 100M / 6-month threshold; shown"
+  },
+  "eval_023": {
+   "category": "ABSENT_from_index",
+   "source": "replay_2026_12_19_map",
+   "abstained": true,
+   "note": ""
+  },
+  "eval_024": {
+   "category": "ABSENT_from_index",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_027": {
+   "category": "in_top4_not_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": true,
+   "note": "invoice + 18% split + withholding formula; rank 4, not shown; the reply abstained"
+  },
+  "eval_029": {
+   "category": "not_in_top4",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": true,
+   "note": "refund / carry forward; proxy rank 9"
+  },
+  "eval_030": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "shown; the reply appears consistent (judge false alarm candidate)"
+  },
+  "eval_032": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_035": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_036": {
+   "category": "in_top4_selected",
+   "source": "correction_of_2026_12_19_map",
+   "abstained": true,
+   "note": "CORRECTS the 2026-12-19 'ABSENT': the row lists exactly the three qualifying buyers; shown; the reply abstained"
+  },
+  "eval_038": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "difference 6 minus 3; both shown"
+  },
+  "eval_039": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "both shown"
+  },
+  "eval_040": {
+   "category": "UNCLEAR",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "gold: withholding does not affect the right to claim input VAT; the nearest row (certificate_needed_to_subtract) is about subtracting the withheld amount, not input VAT"
+  },
+  "eval_043": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "who qualifies; shown; the reply said Ndiyo"
+  },
+  "eval_045": {
+   "category": "in_top4_selected",
+   "source": "correction_of_2026_12_19_map",
+   "abstained": false,
+   "note": "CORRECTS the 2026-12-19 'ABSENT': the row names the Ministry responsible for finance; shown; the reply appears consistent (judge false alarm candidate)"
+  },
+  "eval_046": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_047": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_049": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "agent liable for tax not withheld; shown (general WHT row, not VAT-specific)"
+  },
+  "eval_055": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_057": {
+   "category": "not_in_top4",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": true,
+   "note": "report then manual receipts; the gold says TRA permission first, so the row only partly matches"
+  },
+  "eval_058": {
+   "category": "not_in_top4",
+   "source": "correction_of_2026_12_19_map",
+   "abstained": true,
+   "note": "CORRECTS the 2026-12-19 'ABSENT': the row says the receipt holder must demand it; not in the top 4"
+  },
+  "eval_061": {
+   "category": "ABSENT_from_index",
+   "source": "replay_2026_12_19_map",
+   "abstained": true,
+   "note": ""
+  },
+  "eval_065": {
+   "category": "not_in_top4",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_066": {
+   "category": "UNCLEAR",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_067": {
+   "category": "ABSENT_from_index",
+   "source": "replay_2026_12_19_map",
+   "abstained": true,
+   "note": ""
+  },
+  "eval_069": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": true,
+   "note": "penalty / TRA powers; shown; the reply abstained"
+  },
+  "eval_070": {
+   "category": "UNCLEAR",
+   "source": "replay_2026_12_19_map",
+   "abstained": true,
+   "note": ""
+  },
+  "eval_072": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "once a year; shown"
+  },
+  "eval_073": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "sole proprietorship = one owner; shown"
+  },
+  "eval_074": {
+   "category": "UNCLEAR",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": true,
+   "note": "gold: two documents (BRELA certificate + TIN); only tra_company_return_filer relates (BRELA number is the company TIN), not a statement of the two documents"
+  },
+  "eval_075": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_076": {
+   "category": "not_in_top4",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_077": {
+   "category": "ABSENT_from_index",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_080": {
+   "category": "not_in_top4",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_081": {
+   "category": "UNCLEAR",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_082": {
+   "category": "UNCLEAR",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_095": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_096": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": true,
+   "note": "employer must register employees; shown; the reply abstained"
+  },
+  "eval_104": {
+   "category": "ABSENT_from_index",
+   "source": "replay_2026_12_19_map",
+   "abstained": true,
+   "note": ""
+  },
+  "eval_108": {
+   "category": "not_in_top4",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "5% per month; rank beyond 4 (top-4 had the WCF 2% interest row instead)"
+  },
+  "eval_109": {
+   "category": "ABSENT_from_index",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_120": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "range 80,000 to 765,900; shown; the gold calls the top 'mining/energy' (mining is 695,000 per Section 11), so the GOLD is stale: wrong-gold candidate, not adjudicated"
+  },
+  "eval_126": {
+   "category": "ABSENT_from_index",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_129": {
+   "category": "UNCLEAR",
+   "source": "replay_2026_12_19_map",
+   "abstained": true,
+   "note": ""
+  },
+  "eval_132": {
+   "category": "ABSENT_from_index",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "no row on back pay / what to do after underpaying below GN 605A"
+  },
+  "eval_133": {
+   "category": "ABSENT_from_index",
+   "source": "replay_2026_12_19_map",
+   "abstained": true,
+   "note": ""
+  },
+  "eval_134": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_142": {
+   "category": "ABSENT_from_index",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": true,
+   "note": "no row holds the GN 487A enforcement-exercise dates"
+  },
+  "eval_143": {
+   "category": "ABSENT_from_index",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": true,
+   "note": "no row holds the GN 487A enforcement-exercise dates"
+  },
+  "eval_145": {
+   "category": "in_top4_not_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_148": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_151": {
+   "category": "not_in_top4",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_153": {
+   "category": "UNCLEAR",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "gold: GN 487A concerns non-citizens only; gn487a_mgeni_cap357_definition defines non-citizen but no row states citizens are unaffected"
+  },
+  "eval_154": {
+   "category": "not_in_top4",
+   "source": "replay_2026_12_19_map",
+   "abstained": true,
+   "note": ""
+  },
+  "eval_155": {
+   "category": "ABSENT_from_index",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": true,
+   "note": "no row holds the GN 487A enforcement-exercise dates; the reply abstained"
+  },
+  "eval_159": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "28 Jul 2025; shown"
+  },
+  "eval_161": {
+   "category": "ABSENT_from_index",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_164": {
+   "category": "not_in_top4",
+   "source": "replay_2026_12_19_map",
+   "abstained": true,
+   "note": ""
+  },
+  "eval_166": {
+   "category": "not_in_top4",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_176": {
+   "category": "UNCLEAR",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_180": {
+   "category": "UNCLEAR",
+   "source": "replay_2026_12_19_map",
+   "abstained": true,
+   "note": ""
+  },
+  "eval_185": {
+   "category": "UNCLEAR",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_189": {
+   "category": "UNCLEAR",
+   "source": "replay_2026_12_19_map",
+   "abstained": true,
+   "note": ""
+  },
+  "eval_208": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "duplicate of eval_019; shown"
+  },
+  "eval_217": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "no special officer required, a representative above 20; shown; CLAUDE.md Section 11 already flags the gold as stale: wrong-gold candidate, not adjudicated"
+  },
+  "eval_223": {
+   "category": "ABSENT_from_index",
+   "source": "replay_2026_12_19_map",
+   "abstained": true,
+   "note": ""
+  },
+  "eval_224": {
+   "category": "not_in_top4",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_235": {
+   "category": "not_in_top4",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_240": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_268": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "threshold is turnover, not customers; shown"
+  },
+  "eval_278": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_281": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "PAYE bands; shown; the reply asked for a salary that the question gave"
+  },
+  "eval_300": {
+   "category": "UNCLEAR",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "gold is a no-memory clarification, no fact is expected"
+  },
+  "eval_315": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "6% services; shown"
+  },
+  "eval_318": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "three-part question; the VAT limb needs the 200M threshold; shown"
+  },
+  "eval_326": {
+   "category": "not_in_top4",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "resident limb is shown (paye_bands_monthly_2025_26); the non-resident 15% limb is not in the top 4"
+  },
+  "eval_328": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "3% and 6%; shown"
+  },
+  "eval_330": {
+   "category": "UNCLEAR",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_332": {
+   "category": "not_in_top4",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "wholesale prohibited + fine / citizen helper; only the imprisonment limbs are shown"
+  },
+  "eval_334": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "bands; shown; allowances / bonus limb (paye_base_employment_income) is not in the top 4; the reply asked for a salary that the question gave"
+  },
+  "eval_338": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_343": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_355": {
+   "category": "UNCLEAR",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_366": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "'yamefikia' (reaches); shown"
+  },
+  "eval_375": {
+   "category": "ABSENT_from_index",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "no row says no VAT is withheld when the supplier charges none"
+  },
+  "eval_376": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "SDL from 10 employees; shown"
+  },
+  "eval_381": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "states both thresholds; shown; the reply said it had no information"
+  },
+  "eval_382": {
+   "category": "in_top4_selected",
+   "source": "replay_2026_12_19_map",
+   "abstained": false,
+   "note": ""
+  },
+  "eval_397": {
+   "category": "in_top4_selected",
+   "source": "hand_mapped_2026_12_24",
+   "abstained": false,
+   "note": "6% services; shown"
+  }
+ },
+ "v20_only_wrong_27_by_category": {
+  "in_top4_selected": 17,
+  "ABSENT_from_index": 4,
+  "in_top4_not_selected": 1,
+  "not_in_top4": 3,
+  "UNCLEAR": 2
+ },
+ "gate_wide_non_answers": {
+  "v19": 67,
+  "v20": 57
+ },
+ "shown_but_answered_wrong_by_path": {
+  "fact:v2": 30,
+  "fact": 8,
+  "engine:vat_registration": 2,
+  "engine:paye:ask": 2,
+  "engine:sdl+engine:nssf+engine:vat_registration:ask": 1
+ },
+ "abstained_among_96_all_categories": 23
+}
