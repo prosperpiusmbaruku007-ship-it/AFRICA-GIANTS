@@ -1,0 +1,403 @@
+{
+ "fix_type_totals_of_96": {
+  "AB": 9,
+  "AS": 22,
+  "GJ": 12,
+  "IC": 17,
+  "PC": 7,
+  "RT": 14,
+  "UNCL": 15
+ },
+ "rows": {
+  "eval_003": {
+   "fix_type": "RT",
+   "cause": "competing near-duplicate threshold rows (annual / first-day / 6-month)"
+  },
+  "eval_004": {
+   "fix_type": "AS",
+   "cause": "T6"
+  },
+  "eval_006": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_007": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_010": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_011": {
+   "fix_type": "AS",
+   "cause": "T3"
+  },
+  "eval_016": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_018": {
+   "fix_type": "GJ",
+   "cause": "T8"
+  },
+  "eval_019": {
+   "fix_type": "GJ",
+   "cause": "T8"
+  },
+  "eval_023": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_024": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_027": {
+   "fix_type": "PC",
+   "cause": "multi-limb: the formula row is rank 4 within the 0.03 margin but MAX_FACTS = 3 drops it"
+  },
+  "eval_029": {
+   "fix_type": "RT",
+   "cause": "alias: the question says pembejeo / matokeo, the fact says VAT ya ziada"
+  },
+  "eval_030": {
+   "fix_type": "GJ",
+   "cause": "T8"
+  },
+  "eval_032": {
+   "fix_type": "GJ",
+   "cause": "T8"
+  },
+  "eval_035": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_036": {
+   "fix_type": "AB",
+   "cause": "T7"
+  },
+  "eval_038": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_039": {
+   "fix_type": "GJ",
+   "cause": "T8"
+  },
+  "eval_040": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_043": {
+   "fix_type": "AS",
+   "cause": "T2"
+  },
+  "eval_045": {
+   "fix_type": "GJ",
+   "cause": "T8"
+  },
+  "eval_046": {
+   "fix_type": "GJ",
+   "cause": "T8"
+  },
+  "eval_047": {
+   "fix_type": "AS",
+   "cause": "T6"
+  },
+  "eval_049": {
+   "fix_type": "AS",
+   "cause": "T3"
+  },
+  "eval_055": {
+   "fix_type": "AS",
+   "cause": "T6"
+  },
+  "eval_057": {
+   "fix_type": "RT",
+   "cause": "four EFD rows compete; the target row is not in the top 4"
+  },
+  "eval_058": {
+   "fix_type": "RT",
+   "cause": "'VAT-registered business' wording pulls VAT / EFD rows"
+  },
+  "eval_061": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_065": {
+   "fix_type": "RT",
+   "cause": "alias: 'kupata EFD' vs a row about verifying approved suppliers"
+  },
+  "eval_066": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_067": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_069": {
+   "fix_type": "AB",
+   "cause": "T7"
+  },
+  "eval_070": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_072": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_073": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_074": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_075": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_076": {
+   "fix_type": "RT",
+   "cause": "alias: BRELA certificate + TIN comparison; the TIN rows carry neither word"
+  },
+  "eval_077": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_080": {
+   "fix_type": "RT",
+   "cause": "no definitional row; the mapped rows are about structures, not what BRELA is"
+  },
+  "eval_081": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_082": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_095": {
+   "fix_type": "AS",
+   "cause": "T6"
+  },
+  "eval_096": {
+   "fix_type": "AB",
+   "cause": "T7"
+  },
+  "eval_104": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_108": {
+   "fix_type": "RT",
+   "cause": "alias: riba (question) vs adhabu (fact); a WCF interest row outranks"
+  },
+  "eval_109": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_120": {
+   "fix_type": "AB",
+   "cause": "T10"
+  },
+  "eval_126": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_129": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_132": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_133": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_134": {
+   "fix_type": "GJ",
+   "cause": "T8"
+  },
+  "eval_142": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_143": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_145": {
+   "fix_type": "RT",
+   "cause": "alias: nominee wording matches the business-name registration row"
+  },
+  "eval_148": {
+   "fix_type": "GJ",
+   "cause": "T8"
+  },
+  "eval_151": {
+   "fix_type": "RT",
+   "cause": "15 templated sibling rows 'Shughuli ya N iliyozuiwa' compete"
+  },
+  "eval_153": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_154": {
+   "fix_type": "RT",
+   "cause": "alias: 'kibali cha kuingia' vs 'visa na kibali cha ukazi'"
+  },
+  "eval_155": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_159": {
+   "fix_type": "AB",
+   "cause": "T10"
+  },
+  "eval_161": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_164": {
+   "fix_type": "RT",
+   "cause": "GN 487A sibling rows with penalty content compete"
+  },
+  "eval_166": {
+   "fix_type": "RT",
+   "cause": "no GN 487A anchor word in the question; 'faini' rows outrank"
+  },
+  "eval_176": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_180": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_185": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_189": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_208": {
+   "fix_type": "GJ",
+   "cause": "T8"
+  },
+  "eval_217": {
+   "fix_type": "GJ",
+   "cause": "T8"
+  },
+  "eval_223": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_224": {
+   "fix_type": "RT",
+   "cause": "alias: 'hatua ya kwanza' vs 'omba usajili ndani ya siku 30'"
+  },
+  "eval_235": {
+   "fix_type": "PC",
+   "cause": "two-limb question (age + contributions) needs 2-3 facts; the cap and ties"
+  },
+  "eval_240": {
+   "fix_type": "AB",
+   "cause": "T7"
+  },
+  "eval_268": {
+   "fix_type": "AB",
+   "cause": "T10"
+  },
+  "eval_278": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_281": {
+   "fix_type": "PC",
+   "cause": "T9"
+  },
+  "eval_300": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_315": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_318": {
+   "fix_type": "PC",
+   "cause": "T9"
+  },
+  "eval_326": {
+   "fix_type": "PC",
+   "cause": "two-limb question (resident + non-resident PAYE); the non-resident limb is rank 46"
+  },
+  "eval_328": {
+   "fix_type": "GJ",
+   "cause": "T8"
+  },
+  "eval_330": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_332": {
+   "fix_type": "PC",
+   "cause": "three-limb question; only the imprisonment limbs are shown"
+  },
+  "eval_334": {
+   "fix_type": "PC",
+   "cause": "T9"
+  },
+  "eval_338": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_343": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_355": {
+   "fix_type": "UNCL",
+   "cause": "unclear"
+  },
+  "eval_366": {
+   "fix_type": "AS",
+   "cause": "T6"
+  },
+  "eval_375": {
+   "fix_type": "IC",
+   "cause": "ABSENT"
+  },
+  "eval_376": {
+   "fix_type": "AS",
+   "cause": "T5"
+  },
+  "eval_381": {
+   "fix_type": "AB",
+   "cause": "T10"
+  },
+  "eval_382": {
+   "fix_type": "AB",
+   "cause": "T10"
+  },
+  "eval_397": {
+   "fix_type": "AS",
+   "cause": "T5"
+  }
+ },
+ "retrieval_reason_totals": {
+  "competing sibling rows": 6,
+  "multi-limb / cap": 4,
+  "alias/vocabulary": 7,
+  "other": 1
+ }
+}

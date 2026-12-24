@@ -1,0 +1,688 @@
+{
+ "codes": {
+  "T1": "wrong number / rate",
+  "T2": "wrong rule, condition or polarity",
+  "T3": "incomplete (missed one of several facts or limbs)",
+  "T4": "mixed up two facts",
+  "T5": "answered a different question (restated the fact, did not compute or did not answer the asked limb)",
+  "T6": "garbled text or language",
+  "T7": "abstained or evaded although the fact was shown",
+  "T8": "stale gold / judge false-alarm CANDIDATE (flagged, not adjudicated)",
+  "T9": "pipeline: wrong route or ask (slot extractor / clarification) before the writer",
+  "T10": "correct statement followed by a spurious 'Sina taarifa ...' tail"
+ },
+ "n": 46,
+ "by_code": {
+  "T10": 5,
+  "T2": 1,
+  "T3": 2,
+  "T5": 14,
+  "T6": 5,
+  "T7": 4,
+  "T8": 12,
+  "T9": 3
+ },
+ "by_code_v19_was_right": {
+  "T10": 3,
+  "T3": 2,
+  "T5": 5,
+  "T6": 1,
+  "T8": 3
+ },
+ "v19_right_total": 14,
+ "new_in_v20_ids": [
+  "eval_011",
+  "eval_030",
+  "eval_038",
+  "eval_039",
+  "eval_049",
+  "eval_072",
+  "eval_120",
+  "eval_268",
+  "eval_315",
+  "eval_328",
+  "eval_366",
+  "eval_376",
+  "eval_381",
+  "eval_397"
+ ],
+ "note_v19_facts": "which facts v19 showed is NOT stored for the gate rows (only phrase.n_facts where the writer's answer was accepted); the counts above are those",
+ "rows": {
+  "eval_004": {
+   "code": "T6",
+   "note": "reply says 18% then a garbled sentence about the 16% ('ilianguza ... ndefu, see also VAT Act'); the shown fact states the 16% exception",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": 1,
+   "v20_n_facts_shown": 1,
+   "v20_shown_keys": [
+    "vat_standard_rate"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_006": {
+   "code": "T5",
+   "note": "restates both thresholds; does not compute 200M / 25M = 8 months",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": 1,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_registration_threshold_annual",
+    "vat_required_from_first_day_of_month"
+   ],
+   "v20_path": "fact:v2:card:card_021"
+  },
+  "eval_007": {
+   "code": "T5",
+   "note": "same canned threshold sentence; does not compute 100M / 20M = 5 months",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_registration_threshold_annual",
+    "vat_required_from_first_day_of_month",
+    "vat_threshold_200m_july2024_increase"
+   ],
+   "v20_path": "fact:v2:card:card_021"
+  },
+  "eval_010": {
+   "code": "T5",
+   "note": "same canned threshold sentence; does not compute 200M - 180M",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_registration_threshold_annual",
+    "vat_required_from_first_day_of_month",
+    "efd_not_every_business"
+   ],
+   "v20_path": "fact:v2:card:card_021"
+  },
+  "eval_011": {
+   "code": "T3",
+   "note": "gives the services rate and 'Sheria ya Fedha 2025'; omits the goods rate 3% the gold asks for",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_withholding_services",
+    "vat_withholding_goods",
+    "vat_withholding_remittance_deadline"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_018": {
+   "code": "T8",
+   "note": "reply says the 16% was set by the Finance Act and TRA has not announced its start: consistent with the fact and the gold",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_reduced_rates",
+    "vat_standard_rate",
+    "vat_withholding_only_when_buyer_is_agent"
+   ],
+   "v20_path": "fact:v2:card:card_022"
+  },
+  "eval_019": {
+   "code": "T8",
+   "note": "reply is correct and complete (no for 6 months, 12-month limb flagged); identical to the v19 reply",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_required_from_first_day_of_month",
+    "vat_registration_threshold_annual",
+    "efd_not_every_business"
+   ],
+   "v20_path": "engine:vat_registration"
+  },
+  "eval_030": {
+   "code": "T8",
+   "note": "reply states the certificate timing the fact gives; does not say 'Hapana' but the content matches",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_return_due_and_payment",
+    "vat_withholding_certificate_timing",
+    "vat_credit_sale_timing"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_032": {
+   "code": "T8",
+   "note": "reply states 6% since 1 Jul 2025, the gold's figure; judge wrong 5/5 in v19 and v20 on near-identical replies",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_withholding_services",
+    "vat_withholding_goods",
+    "VAT_withholding_base_disputed"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_035": {
+   "code": "T5",
+   "note": "gives the formula, not 6% x 3,000,000 = 180,000",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_withholding_formula_correct",
+    "vat_withholding_services",
+    "VAT_withholding_base_disputed"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_036": {
+   "code": "T7",
+   "note": "abstained although vat_withholding_agent_who (the three qualifying buyers) was shown",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_withholding_buyer_remits_directly",
+    "vat_withholding_agent_who",
+    "vat_withholding_goods"
+   ],
+   "v20_path": "fact:v2:unsure"
+  },
+  "eval_038": {
+   "code": "T5",
+   "note": "restates the two rates with a garbled tail; does not give the 3-point difference",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_withholding_services",
+    "vat_withholding_formula_correct",
+    "vat_withholding_goods"
+   ],
+   "v20_path": "fact"
+  },
+  "eval_039": {
+   "code": "T8",
+   "note": "starts 'Hapana', states 3% goods and 6% services; one garbled phrase; judge split 3 wrong / 2 correct",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_withholding_goods",
+    "vat_withholding_services",
+    "vat_withholding_formula_correct"
+   ],
+   "v20_path": "fact"
+  },
+  "eval_043": {
+   "code": "T2",
+   "note": "answers 'Ndiyo' to whether an ordinary company is automatically a qualifying buyer; the shown fact lists only the Ministry, retaining government bodies and CG-designated persons",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_withholding_agent_who",
+    "vat_withholding_buyer_remits_directly",
+    "VAT_withholding_base_disputed"
+   ],
+   "v20_path": "fact"
+  },
+  "eval_045": {
+   "code": "T8",
+   "note": "reply is the served fact naming the Ministry responsible for finance; v19 abstained on this row",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_withholding_agent_who",
+    "vat_withholding_buyer_remits_directly",
+    "vat_withholding_services"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_046": {
+   "code": "T8",
+   "note": "reply lists who is a withholding agent (the served fact); the gold defines the role differently; both are consistent",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_withholding_agent_who",
+    "vat_withholding_buyer_remits_directly",
+    "vat_withholding_services"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_047": {
+   "code": "T6",
+   "note": "both dates present but muddled ('siku ile ile VAT inayopewa', remittance 'tarehe 1 Julai 2026')",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_withholding_remittance_deadline",
+    "vat_withholding_certificate_timing",
+    "vat_return_submission_deadline"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_049": {
+   "code": "T3",
+   "note": "states the agent remains liable and can recover from the payee; the gold also names interest and penalties",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_withholding_buyer_remits_directly",
+    "vat_decisions_you_may_ask_about",
+    "wht_agent_failure_to_withhold"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_055": {
+   "code": "T6",
+   "note": "garbled sentence ('lakini ilitangazoe 2015') after the 18% rate; the fact states the 16% exception",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_standard_rate",
+    "vat_insurance_exempt_kinds",
+    "vat_required_from_first_day_of_month"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_069": {
+   "code": "T7",
+   "note": "abstained although efd_tra_closure_authority was shown",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "efd_tra_closure_authority"
+   ],
+   "v20_path": "fact:v2:unsure"
+  },
+  "eval_072": {
+   "code": "T5",
+   "note": "gives the form number and the 28-day period, not the frequency (once a year) that the question asks",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "company_annual_return_deadline",
+    "annual_return_filing_fee",
+    "annual_return_form_number"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_073": {
+   "code": "T5",
+   "note": "lists the three legal structures; does not say a business name has one owner",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "industrial_licence_small_or_large",
+    "brela_business_structures",
+    "trademark_fees"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_075": {
+   "code": "T5",
+   "note": "lists the three legal structures; does not say a sole trader must register the business name",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "brela_business_structures",
+    "business_name_registration_steps",
+    "trademark_registration_criteria_documents"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_095": {
+   "code": "T6",
+   "note": "correct 20% (10 + 10) followed by a nonsense website sentence ('nssf.go.tz (si nssf.go.tz)')",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "nssf_employer_rate",
+    "nssf_calculation_example",
+    "nssf_total_rate"
+   ],
+   "v20_path": "fact"
+  },
+  "eval_096": {
+   "code": "T7",
+   "note": "abstained although nssf_register_employees_without_delay was shown",
+   "v19_judge": "undetermined",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "nssf_register_employees_without_delay",
+    "nssf_deducted_but_not_remitted_benefits",
+    "nssf_employer_rate"
+   ],
+   "v20_path": "fact:v2:unsure"
+  },
+  "eval_120": {
+   "code": "T10",
+   "note": "range 80,000 to 765,900 stated, then 'Sina taarifa kuhusu kima cha chini'; v19 had no tail and was judged correct. Gold also says 'mining/energy' (stale, Section 11)",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "gn605a_increment_range",
+    "GN605A_rate_range",
+    "gn605a_average_increase"
+   ],
+   "v20_path": "fact"
+  },
+  "eval_134": {
+   "code": "T8",
+   "note": "reply is the served fact (2.5% / 100,000 / 300,000); the gold is a vague 'interest and fines, confirm with TRA'",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "sdl_late_payment_consequence",
+    "tax_penalties_apply_to_which_taxes",
+    "efd_tra_closure_authority"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_148": {
+   "code": "T8",
+   "note": "reply says wholesale and retail are barred for non-citizens with the exceptions; no explicit 'Ndiyo'",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "gn487a_wholesale_retail_exceptions",
+    "gn487a_prohibited_activity_1",
+    "gn487a_nature"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_159": {
+   "code": "T10",
+   "note": "gives the full name and 28 Jul 2025, then 'Sina taarifa kuhusu tarehe ya kumekatazwa'; the question asks one date or two",
+   "v19_judge": "undetermined",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "gn487a_effective_date",
+    "gn487a_vs_gn605a_disambiguation",
+    "gn487a_full_legal_name"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_208": {
+   "code": "T8",
+   "note": "duplicate of eval_019; reply correct and complete",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_required_from_first_day_of_month",
+    "vat_registration_threshold_annual",
+    "efd_not_every_business"
+   ],
+   "v20_path": "engine:vat_registration"
+  },
+  "eval_217": {
+   "code": "T8",
+   "note": "reply is the served fact (a representative above 20, no special officer); the gold says the threshold is unverified: stale-gold candidate (Section 11)",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "osha_vs_wcf_roles",
+    "small_headcount_still_register",
+    "OSHA_safety_officer_threshold"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_240": {
+   "code": "T7",
+   "note": "soft non-answer ('tazama Amri hiyo') although gn605a_average_increase (33.4%) was shown",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "gn605a_average_increase",
+    "gn605a_issuer",
+    "gn605a_effective_date"
+   ],
+   "v20_path": "fact:v2:card:card_018"
+  },
+  "eval_268": {
+   "code": "T10",
+   "note": "restates the threshold, computes the customer-number is irrelevant, then says 'Sina taarifa kuhusu kizingiti' and a nonsense clause; v19 correct",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_required_from_first_day_of_month",
+    "vat_registration_threshold_annual",
+    "vat_late_registration_penalty"
+   ],
+   "v20_path": "fact"
+  },
+  "eval_278": {
+   "code": "T5",
+   "note": "canned threshold sentence; ignores the KES currency in the question",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_registration_threshold_annual",
+    "vat_required_from_first_day_of_month",
+    "vat_reduced_rates"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_281": {
+   "code": "T9",
+   "note": "engine:paye:ask asks for a salary the question already gave ('unafika TZS 920,000 hivi')",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "paye_bands_with_examples"
+   ],
+   "v20_path": "engine:paye:ask"
+  },
+  "eval_315": {
+   "code": "T5",
+   "note": "restates 3% / 15% and 6% / 12%; does not give the 6% rate for the invoice or 180,000",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_withholding_formula_correct",
+    "vat_withholding_services",
+    "VAT_withholding_base_disputed"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_318": {
+   "code": "T9",
+   "note": "three-part question; the reply computes SDL and NSSF then asks the user for the VAT period, although the question gave TZS 205,000,000 against the 200M annual threshold",
+   "v19_judge": "undetermined",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_registration_threshold_annual",
+    "nssf_calculation_example",
+    "efd_not_every_business"
+   ],
+   "v20_path": "engine:sdl+engine:nssf+engine:vat_registration:ask"
+  },
+  "eval_328": {
+   "code": "T8",
+   "note": "arithmetic is correct (300,000 and 240,000); the gold's remittance 'tarehe 20' conflicts with the indexed FA2026 rule (10 days after the period): stale-gold candidate",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_withholding_formula_correct",
+    "vat_withholding_services",
+    "vat_withholding_goods"
+   ],
+   "v20_path": "fact"
+  },
+  "eval_334": {
+   "code": "T9",
+   "note": "engine:paye:ask asks for a salary the question already gave (600,000 + allowance + bonus)",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "domestic_worker_minimum_wage",
+    "paye_bands_monthly_2025_26",
+    "nssf_calculation_example"
+   ],
+   "v20_path": "engine:paye:ask"
+  },
+  "eval_338": {
+   "code": "T5",
+   "note": "restates the split; does not answer the false premise 'withholding is 18%?' with Hapana",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_withholding_services",
+    "VAT_withholding_base_disputed",
+    "vat_withholding_formula_correct"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_343": {
+   "code": "T5",
+   "note": "restates the reporting chain; does not deny the false '30 days' premise",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "wcf_disease_reporting_deadline",
+    "wcf_accident_reporting_deadline",
+    "wcf_accident_reporting"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_366": {
+   "code": "T6",
+   "note": "first sentence right (200M requires registration), then a garbled second sentence ('ilitakoidhinisha VAT'); v19 correct",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": null,
+   "v20_shown_keys": [
+    "vat_required_from_first_day_of_month",
+    "vat_registration_threshold_annual",
+    "paye_bands_with_examples"
+   ],
+   "v20_path": "fact"
+  },
+  "eval_376": {
+   "code": "T5",
+   "note": "gives a worked SDL example for 12 employees; does not say TZS 0 with no employees",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "sdl_threshold",
+    "sdl_domestic_workers_scope",
+    "sdl_calculation_example"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_381": {
+   "code": "T10",
+   "note": "states the 200M threshold, then 'Sina taarifa kuhusu kiwango cha VAT'; the 6-month threshold is missing",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": 2,
+   "v20_n_facts_shown": 2,
+   "v20_shown_keys": [
+    "vat_registration_threshold_annual",
+    "vat_required_from_first_day_of_month"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_382": {
+   "code": "T10",
+   "note": "states 80,000 to 765,900 and 175,000, then 'Sina taarifa kuhusu kima cha juu'",
+   "v19_judge": "wrong",
+   "v19_right": false,
+   "v19_n_facts_shown": 3,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "gn605a_average_increase",
+    "GN605A_rate_range",
+    "gn605a_increment_range"
+   ],
+   "v20_path": "fact:v2"
+  },
+  "eval_397": {
+   "code": "T5",
+   "note": "restates 6% and the 12% split; does not compute 300,000 and omits the remittance rule",
+   "v19_judge": "correct",
+   "v19_right": true,
+   "v19_n_facts_shown": null,
+   "v20_n_facts_shown": 3,
+   "v20_shown_keys": [
+    "vat_withholding_formula_correct",
+    "vat_withholding_services",
+    "vat_withholding_buyer_remits_directly"
+   ],
+   "v20_path": "fact:v2"
+  }
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "n_flips": 133,
+ "by_rule": {
+  "AN01": 60,
+  "AN12": 57,
+  "AN13": 8,
+  "H05": 2,
+  "AN07": 2,
+  "AN02": 1,
+  "AN03": 1,
+  "CV05": 1,
+  "H04": 1
+ },
+ "by_n_facts": {
+  "2": 79,
+  "1": 45,
+  "3": 9
+ },
+ "by_answer_position": {
+  "0": 68,
+  "1": 42,
+  "2": 21,
+  "3": 2
+ },
+ "stale_facts_in_prompt": {
+  "false": 85,
+  "true": 48
+ },
+ "by_origin": {
+  "verified_text": 94,
+  "approved_statement": 33,
+  "phrase_bank": 6
+ },
+ "by_surface": {
+  "null": 91,
+  "authored_rural": 8,
+  "authored_mtaani": 6,
+  "authored_everyday": 5,
+  "authored_business": 4,
+  "authored_formal": 4,
+  "variant": 2,
+  "authored_mix": 2,
+  "authored_typo": 2,
+  "authored_fragment": 2,
+  "answer": 2,
+  "awkward": 1,
+  "usd": 1,
+  "partial": 1,
+  "multi_part": 1,
+  "twin_abstain": 1
+ },
+ "by_register": {
+  "null": 92,
+  "business_market": 24,
+  "rural_conversational": 10,
+  "formal": 7
+ },
+ "by_topic": {
+  "employment_terms": 33,
+  "company_registration": 18,
+  "tax_administration": 17,
+  "income_tax": 15,
+  "vat": 10,
+  "wcf": 9,
+  "non_citizen_rules": 6,
+  "business_licence_levies": 5,
+  "nssf": 4,
+  "minimum_wage": 4,
+  "sdl": 4,
+  "osha": 4,
+  "paye": 3,
+  "withholding_tax": 1
+ },
+ "valid_gold_true_n": 3057,
+ "valid_gold_true_by_n_facts": {
+  "2": 2190,
+  "3": 467,
+  "1": 400
+ },
+ "valid_gold_true_by_position": {
+  "0": 1162,
+  "1": 1022,
+  "2": 782,
+  "3": 91
+ },
+ "flip_rate_by": {
+  "n_facts": {
+   "1": 0.113,
+   "2": 0.036,
+   "3": 0.019
+  },
+  "pos": {
+   "0": 0.059,
+   "1": 0.041,
+   "2": 0.027,
+   "3": 0.022
+  }
+ },
+ "train_covers_true_rows": {
+  "v19": {
+   "covers_true_answer_rows": 3242,
+   "by_n_facts": {
+    "2": 2176,
+    "1": 643,
+    "3": 423
+   },
+   "by_position": {
+    "1": 1702,
+    "2": 1088,
+    "0": 326,
+    "3": 126
+   },
+   "AN12_by_position": {
+    "2": 871,
+    "1": 833,
+    "0": 54
+   },
+   "AN12_n": 1758
+  },
+  "v20": {
+   "covers_true_answer_rows": 1928,
+   "by_n_facts": {
+    "2": 980,
+    "1": 699,
+    "3": 249
+   },
+   "by_position": {
+    "1": 897,
+    "0": 698,
+    "2": 313,
+    "3": 20
+   },
+   "AN12_by_position": {
+    "1": 30,
+    "2": 25,
+    "0": 20
+   },
+   "AN12_n": 75
+  }
+ }
+}

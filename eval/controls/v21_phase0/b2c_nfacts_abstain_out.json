@@ -1,0 +1,56 @@
+{
+ "v19": {
+  "1": {
+   "answer_rows": 850,
+   "abstain_rows": 207,
+   "abstain_share": 0.244
+  },
+  "2": {
+   "answer_rows": 2576,
+   "abstain_rows": 400,
+   "abstain_share": 0.155
+  },
+  "3": {
+   "answer_rows": 470,
+   "abstain_rows": 47,
+   "abstain_share": 0.1
+  }
+ },
+ "v20": {
+  "1": {
+   "answer_rows": 1091,
+   "abstain_rows": 392,
+   "abstain_share": 0.359
+  },
+  "2": {
+   "answer_rows": 1052,
+   "abstain_rows": 72,
+   "abstain_share": 0.068
+  },
+  "3": {
+   "answer_rows": 249,
+   "abstain_rows": 0,
+   "abstain_share": 0.0
+  }
+ },
+ "v20_one_fact_rows_by_rule": {
+  "RSET/answer": 271,
+  "H11/abstain": 114,
+  "H11/answer": 114,
+  "H10/abstain": 110,
+  "H10/answer": 104,
+  "H12/abstain": 88,
+  "H12/answer": 88,
+  "AN01/answer": 55,
+  "H09/abstain": 50,
+  "SC07/answer": 30,
+  "SC07/abstain": 20,
+  "H05/answer": 10,
+  "H04/abstain": 10,
+  "AN03/answer": 9,
+  "SF09/answer": 7,
+  "AN07/answer": 6,
+  "AN08/answer": 4,
+  "AN09/answer": 1
+ }
+}
