@@ -5,3 +5,12 @@ eval/fidelity/negated_premise_heldout/negated_premise_set2_AUTHORED.jsonl text e
 eval/fidelity/negated_premise_heldout/FROZEN_set2.json text eol=lf
 eval/refusal_gate/preliminary/gate2_prelim_2026_11_22.jsonl text eol=lf
 eval/refusal_gate/preliminary/FROZEN_PRELIM.json text eol=lf
+# v21 pilot (2026-12-25): the pilot datasets and the DEV files are pinned by sha256 in the Kaggle cells; the founder samples are drawn from the dataset hash
+datasets/qwen17_pilot_v21p_A/*.jsonl text eol=lf
+datasets/qwen17_pilot_v21p_B/*.jsonl text eol=lf
+datasets/qwen17_pilot_v21p_A/*.json text eol=lf
+datasets/qwen17_pilot_v21p_B/*.json text eol=lf
+eval/dev_v21/dev_v21.jsonl text eol=lf
+eval/dev_v21/dev_v21_items.json text eol=lf
+docs/founder_sample_pilot_A.json text eol=lf
+docs/founder_sample_pilot_B.json text eol=lf
