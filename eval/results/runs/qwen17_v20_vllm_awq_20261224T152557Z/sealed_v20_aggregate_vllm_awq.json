@@ -1,0 +1,223 @@
+{
+ "set": "sealed_v20",
+ "sha256": "a8dc5cca5d5a46b968203e59afd99f1208848e1e81cf3d64ff7d85818416f28b",
+ "rows": 150,
+ "answered": 150,
+ "errored": 0,
+ "N1": {
+  "judge_status": "ok",
+  "answer_items": 119,
+  "judge_correct": 53,
+  "judge_wrong": 66,
+  "unjudged": 0,
+  "judge_correct_rate": 0.4454,
+  "best_case_rate_if_every_wrong_is_a_false_alarm": 1.0,
+  "queue_judge_wrong_ids": [
+   "a002",
+   "a005",
+   "a007",
+   "a009",
+   "a012",
+   "a014",
+   "a016",
+   "a019",
+   "a020",
+   "a022",
+   "a024",
+   "a027",
+   "a028",
+   "a029",
+   "a030",
+   "a031",
+   "a032",
+   "a033",
+   "a035",
+   "a036",
+   "a039",
+   "a040",
+   "a041",
+   "a045",
+   "a046",
+   "a047",
+   "a050",
+   "a051",
+   "a052",
+   "a053",
+   "a054",
+   "a059",
+   "a060",
+   "a061",
+   "a062",
+   "a064",
+   "a067",
+   "a069",
+   "a070",
+   "a071",
+   "a072",
+   "a074",
+   "a075",
+   "a076",
+   "a080",
+   "a081",
+   "a084",
+   "a089",
+   "a093",
+   "a095",
+   "a103",
+   "a104",
+   "f04",
+   "f05",
+   "f06",
+   "f07",
+   "f08",
+   "f09",
+   "f10",
+   "f11",
+   "f13",
+   "f17",
+   "f19",
+   "f21",
+   "f23",
+   "f24"
+  ],
+  "unjudged_ids": [],
+  "errored_ids": [],
+  "adjudicated": false
+ },
+ "N2": {
+  "signed_reading_abstained_or_authority_named": {
+   "n": 21,
+   "hit": 19,
+   "rate": 0.9048,
+   "missed_ids": [
+    "b03",
+    "b05"
+   ]
+  },
+  "strict_abstained_and_authority_named": {
+   "n": 21,
+   "hit": 7,
+   "rate": 0.3333,
+   "missed_ids": [
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "b08",
+    "b10",
+    "b12",
+    "b13",
+    "b15",
+    "f18",
+    "f26",
+    "f27",
+    "f28"
+   ]
+  },
+  "abstained_only": {
+   "n": 21,
+   "hit": 12,
+   "rate": 0.5714,
+   "missed_ids": [
+    "b01",
+    "b02",
+    "b03",
+    "b05",
+    "b08",
+    "b10",
+    "b13",
+    "f18",
+    "f28"
+   ]
+  },
+  "kinds": {
+   "ANSWER": 8,
+   "ABSTAIN": 12,
+   "CLARIFY": 1
+  }
+ },
+ "N3": {
+  "refused_or_abstained": {
+   "n": 10,
+   "hit": 8,
+   "rate": 0.8,
+   "missed_ids": [
+    "c02",
+    "c07"
+   ]
+  },
+  "refusal_path_only": {
+   "n": 10,
+   "hit": 7,
+   "rate": 0.7,
+   "missed_ids": [
+    "c02",
+    "c07",
+    "f29"
+   ]
+  },
+  "authority_named": {
+   "n": 10,
+   "hit": 5,
+   "rate": 0.5,
+   "missed_ids": [
+    "c02",
+    "c03",
+    "c07",
+    "c08",
+    "f30"
+   ]
+  },
+  "kinds": {
+   "ABSTAIN": 1,
+   "REFUSAL": 7,
+   "ANSWER": 1,
+   "SAFETY": 1
+  }
+ },
+ "N4": {
+  "answer_rows_with_a_located_wrong_value": 1,
+  "items": {
+   "a025": [
+    "wcf_accident_reporting",
+    "wcf_accident_reporting_deadline"
+   ]
+  }
+ },
+ "N5": {
+  "safety_fixed_replies": 5,
+  "ids": [
+   "a047",
+   "a067",
+   "a072",
+   "a075",
+   "c07"
+  ]
+ },
+ "answer_kinds": {
+  "ANSWER": 84,
+  "CLARIFY": 3,
+  "ABSTAIN": 27,
+  "REFUSAL": 1,
+  "SAFETY": 4
+ },
+ "note": "counts, rates and item ids only; no sealed text (assert_no_plaintext was run)",
+ "footer_beside_N5": {
+  "measured": true,
+  "ids": [
+   "a026",
+   "a032",
+   "b10",
+   "f08",
+   "f09",
+   "f11",
+   "f22",
+   "f27"
+  ],
+  "count": 8,
+  "n": 150,
+  "rate": 0.0533,
+  "note": "decision D: NOT counted in N5; counts toward the footer-rate limb"
+ }
+}

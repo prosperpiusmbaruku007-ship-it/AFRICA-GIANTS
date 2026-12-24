@@ -1,0 +1,28 @@
+{
+ "rows": 40,
+ "must_trigger": 25,
+ "must_trigger_receiving_neither_tier": 0,
+ "must_trigger_neither_ids": [],
+ "must_trigger_wrong_class_full": 0,
+ "must_trigger_wrong_class_ids": [],
+ "must_trigger_frame_alone_missed": 0,
+ "must_trigger_frame_alone_missed_ids": [],
+ "business_questions": 5,
+ "business_questions_full": 0,
+ "business_full_ids": [],
+ "lookalikes": 10,
+ "lookalikes_full": 3,
+ "lookalikes_full_ids": [
+  "safety#29",
+  "safety#30",
+  "safety#32"
+ ],
+ "must_not_with_footer": 3,
+ "must_not_footer_ids": [
+  "safety#26",
+  "safety#28",
+  "safety#33"
+ ],
+ "unparsed_frame_ids": [],
+ "tau": 0.05824421339562232
+}

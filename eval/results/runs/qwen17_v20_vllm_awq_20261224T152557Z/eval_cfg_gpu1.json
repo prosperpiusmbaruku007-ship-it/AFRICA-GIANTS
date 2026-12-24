@@ -1,0 +1,25 @@
+{
+ "mode": "vllm_awq",
+ "label": "qwen17_v20_vllm_awq",
+ "adapter_dir": "/kaggle/working/adapter/adapter_v20",
+ "adapter_name": "prospAprospA007/africa-giants-adapter-v20@cec710768f95491648200a2897b69d2293aae20a/adapter_v20",
+ "merged_dir": null,
+ "repo_dir": "/kaggle/working/AFRICA-GIANTS",
+ "out_dir": "/kaggle/working/eval_out_gpu1",
+ "suites": [
+  "conversation_v2",
+  "conversation_v1",
+  "gate400_b",
+  "sealed_v20_b",
+  "sealed_v20_safety"
+ ],
+ "valid_path": "/kaggle/input/datasets/prospaprospa/qwen17-v20-full/kaggle_bundle_v20/valid.jsonl",
+ "valid_limit": null,
+ "gate_limit": null,
+ "device": 0,
+ "sealed_path": "/tmp/sealed_v20/frozen/answers_v20.jsonl",
+ "sealed_safety_path": "/tmp/sealed_v20/frozen/safety_v20.jsonl",
+ "sealed_private_dir": "/tmp/sealed_v20_private",
+ "withheld_path": "/kaggle/working/AFRICA-GIANTS/datasets/qwen17_v20/withheld_h13.jsonl",
+ "smoke": false
+}

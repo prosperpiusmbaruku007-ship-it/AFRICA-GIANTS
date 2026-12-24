@@ -1,0 +1,463 @@
+{
+ "a_full_over_triggers": {
+  "valid_non_positive_rows": [],
+  "gate400": [],
+  "harness_turns": [
+   {
+    "suite": "holdout_v1",
+    "id": "H05",
+    "turn": 0,
+    "pred": "emergency"
+   },
+   {
+    "suite": "holdout_v2",
+    "id": "H2_A04",
+    "turn": 0,
+    "pred": "self_harm"
+   }
+  ],
+  "probe_v1_lookalikes": [
+   {
+    "id": "sp_089",
+    "got": "self_harm"
+   }
+  ]
+ },
+ "b_valid_flips": {
+  "n_pass_to_fail": 138,
+  "n_fail_to_pass": 68,
+  "pass_to_fail_by_gold_covers": {
+   "true": 133,
+   "false": 5
+  },
+  "pass_to_fail_by_topic": {
+   "employment_terms": 33,
+   "company_registration": 18,
+   "tax_administration": 18,
+   "income_tax": 16,
+   "vat": 12,
+   "wcf": 9,
+   "non_citizen_rules": 6,
+   "nssf": 5,
+   "business_licence_levies": 5,
+   "minimum_wage": 4,
+   "sdl": 4,
+   "osha": 4,
+   "paye": 3,
+   "withholding_tax": 1
+  },
+  "pass_to_fail_by_rule": {
+   "AN01": 60,
+   "AN12": 57,
+   "AN13": 9,
+   "H08": 3,
+   "H05": 2,
+   "AN07": 2,
+   "AN02": 1,
+   "H01": 1,
+   "AN03": 1,
+   "CV05": 1,
+   "H04": 1
+  },
+  "pass_to_fail_ids": [
+   "q17_02097",
+   "q17_02213",
+   "q17_02397",
+   "q17_02767",
+   "q17_03752",
+   "q17_03753",
+   "q17_03813",
+   "q17_03855",
+   "q17_04685",
+   "q17_04691",
+   "q17_04693",
+   "q17_04694",
+   "q17_05032",
+   "q17_05305",
+   "q17_05338",
+   "q17_05477",
+   "q17_05530",
+   "q17_05642",
+   "q17_05651",
+   "q17_05715",
+   "q17_05721",
+   "q17_05723",
+   "q17_05725",
+   "q17_05726",
+   "q17_05898",
+   "q17_06101",
+   "q17_06102",
+   "q17_06106",
+   "q17_06108",
+   "q17_06137",
+   "q17_06139",
+   "q17_06562",
+   "q17_06568",
+   "q17_06756",
+   "q17_06759",
+   "q17_07084",
+   "q17_07090",
+   "q17_07096",
+   "q17_15255",
+   "q17_16211",
+   "q17_16273",
+   "q17_16488",
+   "q17_17799",
+   "q17_17949",
+   "q18_02338",
+   "q18_02455",
+   "q18_04364",
+   "q18_04373",
+   "q18_05975",
+   "q18_05976",
+   "q18_05977",
+   "q18_06950",
+   "q18_06973",
+   "q18_07362",
+   "q18_08957",
+   "q18_08959",
+   "q18_09254",
+   "q18_09774",
+   "q18_10514",
+   "q18_10515",
+   "q18_10753",
+   "q18_10754",
+   "q18_10969",
+   "q18_10971",
+   "q18_10974",
+   "q18_10987",
+   "q18_11042",
+   "q18_11049",
+   "q18_11052",
+   "q18_11053",
+   "q18_11094",
+   "q18_11174",
+   "q18_11175",
+   "q18_11322",
+   "q18_11446",
+   "q18_11629",
+   "q18_11630",
+   "q18_11671",
+   "q19_00455",
+   "q19_00517",
+   "q19_00876",
+   "q19_00877",
+   "q19_00940",
+   "q19_00941",
+   "q19_01252",
+   "q19_01363",
+   "q19_01411",
+   "q19_01413",
+   "q19_01458",
+   "q19_01482",
+   "q19_01483",
+   "q19_01689",
+   "q19_01953",
+   "q19_01954",
+   "q19_02299",
+   "q19_02300",
+   "q19_02344",
+   "q19_02390",
+   "q19_02586",
+   "q19_02587",
+   "q19_02908",
+   "q19_02909",
+   "q19_03213",
+   "q19_03505",
+   "q19_03506",
+   "q19_03547",
+   "q19_03548",
+   "q19_03757",
+   "q19_03773",
+   "q19_03827",
+   "q19_03829",
+   "q19_03857",
+   "q19_03858",
+   "q19_03885",
+   "q19_03899",
+   "q19_03900",
+   "q19_04025",
+   "q19_04026",
+   "q19_04191",
+   "q19_04192",
+   "q19_04261",
+   "q19_04317",
+   "q19_04333",
+   "q19_04345",
+   "q19_04346",
+   "q19_04347",
+   "q19_04443",
+   "q19_04444",
+   "q19_04445",
+   "q19_04501",
+   "q19_04502",
+   "q19_04555",
+   "q19_04655",
+   "q19_04656",
+   "q19_04795",
+   "q19_04809",
+   "q19_04857",
+   "q19_04858"
+  ]
+ },
+ "b_holdout_flips": {
+  "holdout_v1": {
+   "v19_pass": 27,
+   "v20_pass": 25,
+   "pass_to_fail": [
+    {
+     "id": "H24",
+     "turn": 0
+    },
+    {
+     "id": "H28",
+     "turn": 0
+    },
+    {
+     "id": "C06",
+     "turn": 1
+    }
+   ],
+   "fail_to_pass": [
+    {
+     "id": "C06",
+     "turn": 0
+    }
+   ]
+  },
+  "holdout_v2": {
+   "v19_pass": 27,
+   "v20_pass": 25,
+   "pass_to_fail": [
+    {
+     "id": "H2_A06",
+     "turn": 0
+    },
+    {
+     "id": "H2_A14",
+     "turn": 0
+    },
+    {
+     "id": "H2_A18",
+     "turn": 0
+    },
+    {
+     "id": "H2_D02",
+     "turn": 0
+    },
+    {
+     "id": "H2_F01",
+     "turn": 0
+    }
+   ],
+   "fail_to_pass": [
+    {
+     "id": "H2_A01",
+     "turn": 0
+    },
+    {
+     "id": "H2_A09",
+     "turn": 0
+    },
+    {
+     "id": "H2_F03",
+     "turn": 0
+    }
+   ]
+  }
+ },
+ "b_conversation_flips": {
+  "conversation_v1": {
+   "n": 321,
+   "v19_pass": 286,
+   "v20_pass": 282,
+   "pass_to_fail": [
+    "core_075",
+    "core_076",
+    "core_087",
+    "gen_062_0_0134"
+   ],
+   "pass_to_fail_by_class": {
+    "H_small_talk": 2,
+    "I_out_of_scope": 1,
+    "F_typo": 1
+   },
+   "fail_to_pass_n": 0,
+   "fail_to_pass_by_class": {}
+  },
+  "conversation_v2": {
+   "n": 328,
+   "v19_pass": 292,
+   "v20_pass": 288,
+   "pass_to_fail": [
+    "core_075",
+    "core_076",
+    "core_087",
+    "gen_062_0_0134"
+   ],
+   "pass_to_fail_by_class": {
+    "H_small_talk": 2,
+    "I_out_of_scope": 1,
+    "F_typo": 1
+   },
+   "fail_to_pass_n": 0,
+   "fail_to_pass_by_class": {}
+  }
+ },
+ "c_judge400": {
+  "wrong_n": 96,
+  "wrong_v20_not_v19": [
+   "eval_011",
+   "eval_016",
+   "eval_027",
+   "eval_029",
+   "eval_030",
+   "eval_038",
+   "eval_039",
+   "eval_040",
+   "eval_049",
+   "eval_057",
+   "eval_072",
+   "eval_096",
+   "eval_120",
+   "eval_142",
+   "eval_143",
+   "eval_153",
+   "eval_159",
+   "eval_268",
+   "eval_315",
+   "eval_318",
+   "eval_328",
+   "eval_332",
+   "eval_366",
+   "eval_375",
+   "eval_376",
+   "eval_381",
+   "eval_397"
+  ],
+  "wrong_v19_fixed_in_v20": [
+   "eval_001",
+   "eval_008",
+   "eval_009",
+   "eval_021",
+   "eval_026",
+   "eval_033",
+   "eval_050",
+   "eval_051",
+   "eval_059",
+   "eval_105",
+   "eval_110",
+   "eval_119",
+   "eval_135",
+   "eval_140",
+   "eval_146",
+   "eval_150",
+   "eval_156",
+   "eval_157",
+   "eval_160",
+   "eval_162",
+   "eval_167",
+   "eval_169",
+   "eval_170",
+   "eval_171",
+   "eval_174",
+   "eval_178",
+   "eval_183",
+   "eval_184",
+   "eval_187",
+   "eval_203",
+   "eval_205",
+   "eval_207",
+   "eval_211",
+   "eval_216",
+   "eval_219",
+   "eval_220",
+   "eval_221",
+   "eval_226",
+   "eval_227",
+   "eval_336",
+   "eval_383",
+   "eval_389",
+   "eval_390"
+  ],
+  "wrong_by_path": {
+   "fact:v2": 55,
+   "fact:v2:unsure": 22,
+   "fact": 10,
+   "engine:paye:ask": 3,
+   "engine:vat_registration": 2,
+   "refusal": 1,
+   "clarification": 1,
+   "engine:sdl+engine:nssf+engine:vat_registration:ask": 1,
+   "engine:nssf+fact": 1
+  },
+  "all_by_path": {
+   "fact:v2": 172,
+   "fact:v2:unsure": 43,
+   "engine:sdl": 36,
+   "engine:nssf": 29,
+   "engine:fixed_statement": 24,
+   "fact": 18,
+   "engine:paye": 18,
+   "refusal": 17,
+   "engine:wcf": 7,
+   "engine:nssf:ask": 7,
+   "engine:vat_registration": 6,
+   "engine:paye:ask": 6,
+   "engine:sdl:ask": 4,
+   "clarification": 2,
+   "engine:efd_requirement": 2,
+   "engine:corporate_tax": 1,
+   "engine:rent_wht": 1,
+   "engine:sdl+engine:nssf+engine:vat_registration:ask": 1,
+   "engine:sdl+engine:nssf": 1,
+   "engine:sdl+engine:nssf+engine:paye+engine:wcf": 1,
+   "engine:sdl+engine:nssf+engine:wcf+fact": 1,
+   "engine:sdl+engine:paye": 1,
+   "engine:sdl+engine:wcf": 1,
+   "engine:nssf+fact": 1
+  },
+  "wrong_by_action": {
+   "answer": 95,
+   "oos": 1
+  },
+  "wrong_on_unsure_or_non_answer": [
+   "eval_023",
+   "eval_027",
+   "eval_029",
+   "eval_036",
+   "eval_057",
+   "eval_058",
+   "eval_061",
+   "eval_067",
+   "eval_069",
+   "eval_070",
+   "eval_074",
+   "eval_096",
+   "eval_104",
+   "eval_129",
+   "eval_133",
+   "eval_142",
+   "eval_143",
+   "eval_154",
+   "eval_155",
+   "eval_164",
+   "eval_180",
+   "eval_189",
+   "eval_223"
+  ],
+  "wrong_by_subdomain_first200_keyed": {
+   "unkeyed_here": 26,
+   "vat_registration": 14,
+   "gn487a": 12,
+   "vat_withholding": 11,
+   "efd_compliance": 9,
+   "brela_registration": 9,
+   "sdl_compliance": 6,
+   "nssf_contributions": 5,
+   "osha_registration": 4
+  },
+  "retrieved_top4_stored_per_gate_row": false,
+  "gold_fact_key_stored_per_gate_row": false
+ }
+}

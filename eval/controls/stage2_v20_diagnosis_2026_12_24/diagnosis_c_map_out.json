@@ -1,0 +1,14 @@
+{
+ "wrong_n": 96,
+ "wrong_by_map_class": {
+  "MAPPED_in_index": 27,
+  "not_in_map": 44,
+  "ABSENT": 14,
+  "UNCLEAR": 11
+ },
+ "v20_only_wrong_n": 27,
+ "v20_only_wrong_by_map_class": {
+  "not_in_map": 27
+ },
+ "note": "MAPPED_in_index = a hand-read index row states the gold (retrieval COULD have served it); ABSENT = no index row states it (content gap, not retrieval); UNCLEAR counted separately; not_in_map = the 2026-12-19 map never covered the row (it covered only live-right/v19-wrong rows), so retrieval for it is UNKNOWN. Whether a MAPPED fact was in the v20 top-4 is NOT stored for any gate row: it needs the retrieval replay."
+}

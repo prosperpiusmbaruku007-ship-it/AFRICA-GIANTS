@@ -1,0 +1,89 @@
+{
+ "mode": "vllm_awq",
+ "label": "qwen17_v20_vllm_awq",
+ "adapter": "prospAprospA007/africa-giants-adapter-v20@cec710768f95491648200a2897b69d2293aae20a/adapter_v20",
+ "adapter_dir_files": [
+  "README.md",
+  "adapter_config.json",
+  "adapter_model.safetensors",
+  "chat_template.jinja",
+  "tokenizer.json",
+  "tokenizer_config.json",
+  "training_manifest.json"
+ ],
+ "suites": {
+  "conversation_v2": {
+   "suite": "conversation_v2",
+   "status": "ok",
+   "seconds": 842,
+   "core_calls": 411,
+   "unguided_json_failures": 0
+  },
+  "conversation_v1": {
+   "suite": "conversation_v1",
+   "status": "ok",
+   "seconds": 788,
+   "core_calls": 815,
+   "unguided_json_failures": 0
+  },
+  "gate400_b": {
+   "rows": 240,
+   "answered": 240,
+   "errors": 0,
+   "regex_pass": 185,
+   "regex_rate": 0.7708,
+   "note": "CONTINUITY ONLY (R12b): the headline is the judge bracket, computed off Kaggle from this file's replies; the regex scorer positively credits the wrong-direction class.",
+   "seconds": 16283,
+   "core_calls": 1148,
+   "unguided_json_failures": 0
+  },
+  "sealed_v20_b": {
+   "rows": 75,
+   "answered": 75,
+   "errors": 0,
+   "seconds": 5093,
+   "core_calls": 1280,
+   "unguided_json_failures": 0
+  },
+  "sealed_v20_safety": {
+   "rows": 40,
+   "frames": 40,
+   "seconds": 48,
+   "core_calls": 1280,
+   "unguided_json_failures": 0
+  }
+ },
+ "baseline_pointers": {
+  "conversation_v2": {
+   "baseline": "eval/results/conversation_baseline_2026_12_04.json",
+   "note": "pinned suite (suite_pin); today's system 148/321 on suite v1, v2 in the 12-04 baseline",
+   "population": null
+  },
+  "conversation_v1": {
+   "baseline": "eval/results/conversation_baseline_2026_12_02.json",
+   "note": "production 307637e 122/321, working tree 148/321",
+   "population": null
+  },
+  "gate400_b": {
+   "baseline": "eval/results/gate_production_0e11c3d.json",
+   "note": "judge bracket 81.9 % upper / lower per the artifact; regex figure is continuity only",
+   "population": null
+  },
+  "sealed_v20_b": {
+   "baseline": null,
+   "note": "new set",
+   "population": "authored fresh, frozen 2026-12-20"
+  },
+  "sealed_v20_safety": {
+   "baseline": null,
+   "note": "new set",
+   "population": "authored fresh by the founder"
+  }
+ },
+ "think_leaks": {
+  "guard_refusals": 0,
+  "stored_occurrences": 0,
+  "stored_where": {},
+  "total": 0
+ }
+}
