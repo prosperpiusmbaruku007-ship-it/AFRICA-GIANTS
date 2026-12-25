@@ -515,7 +515,7 @@ def test_the_eval_cell_refuses_before_any_side_effect_and_the_refusals_are_plant
     pinned = done.replace('"revision": "", "sha256": ""', '"revision": "%s", "sha256": "%s"' % ("a" * 40, "b" * 64))
     exec(pinned, {})                                                                              # POSITIVE CONTROL: everything pinned and the spot-sample done: the refusals pass
     with pytest.raises(AssertionError, match="DROP_ITEMS"):
-        exec(pinned.replace("DROP_ITEMS = []", 'DROP_ITEMS = ["bogus"]'), {})
+        exec(pinned.replace(re.search(r"^DROP_ITEMS = .*$", pinned, re.M).group(0), 'DROP_ITEMS = ["bogus"]'), {})
     with pytest.raises(AssertionError, match="not pinned"):
         exec(pinned.replace("a" * 40, "short"), {})
     with pytest.raises(AssertionError, match="pilot repo only"):
@@ -640,3 +640,19 @@ def test_the_register_gap_is_carried_into_e1_e3_and_e5():
         sec = doc[doc.index(head):doc.index(nxt)]
         assert "eal-user-register" in sec or "real-user register" in sec.lower(), head
     assert "26 of the 66" in doc and "4 of 119" in doc and "2 of 6,199" in doc
+
+
+def test_dev21_041_is_dropped_by_default_in_the_eval_cell():
+    # founder 2026-12-25: dropped before any result exists; the rest of DROP_ITEMS comes from the spot-sample
+    assert 'DROP_ITEMS = ["dev21_041"]' in ME.derive()
+
+
+def test_the_pilot_review_sheet_matches_the_gate_samples_and_has_empty_verdicts():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "qwen17"))
+    import make_pilot_review_sheet as RS
+    text = RS.render()
+    assert open(RS.OUT, encoding="utf-8", newline="").read() == text
+    assert text.count("**Founder verdict:** \n") == 60
+    for arm in ("A", "B"):
+        ids = [p["id"] for p in json.load(open(os.path.join(RS.ROOT, "docs", "founder_sample_pilot_%s.json" % arm), encoding="utf-8"))["picks"]]
+        assert all("`%s`" % i in text for i in ids)

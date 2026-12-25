@@ -47,7 +47,7 @@ DEV_ITEMS_SHA256 = "@@DEVI@@"                                    # eval/dev_v21/
 # THE FOUNDER'S GATE ON THE DEV SET: the 30-item spot-sample (docs/review/dev_v21_spot_sample.md) is done with the advisor BEFORE the DEV set is used. Set True only then, and list every item
 # the founder marked BAD-LABEL / BAD-QUESTION / BAD-FACT in DROP_ITEMS (they are removed from every adapter's denominators; the frozen thresholds are proportions, so they do not move).
 SPOT_SAMPLE_DONE = False
-DROP_ITEMS = []
+DROP_ITEMS = ["dev21_041"]   # founder 2026-12-25: dropped before any result exists (likely mislabel); add the spot-sample's BAD items to this list
 
 # THE ADAPTERS, pinned by revision and weights sha256. v20 is the baseline (the pins stage 2 used); the two pilot arms are filled in from the training logs (the revision of the final upload, the weights sha256 printed by the worker).
 ADAPTERS = {

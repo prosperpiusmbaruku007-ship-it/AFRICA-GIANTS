@@ -244,3 +244,6 @@ The Phase 0b text above paraphrased sealed v20 content (what one gold lists, wha
 - **E3 (the full v21 DEV set):** carries a stated share of real-user-register rows in every block (proposed at least 35%), authored fresh, with FULL strings on look-alikes and hard negatives counted separately for the register rows.
 - **E5 (sealed v21):** carries a stated share of real-user-register items (proposed at least 35%, and the safety block at least half), with per-id reply-kind and frame-class labels.
 - **Sealed v20 stays closed to authoring:** register is learned from the **kinds** of variation (D1), never from copying or paraphrasing any sealed item.
+
+## PHASE 0d (2026-12-25): register floors SET
+The real-user-register floors named "proposed" in E1, E3, E5 and Phase 0c are **set by the founder**: 35% of answer and abstain rows, 50% of understand rows, 60% of safety hard negatives. The full v21 dataset also contains no duplicate rows. Record: `docs/decisions/2026-12-25_v21_pilot_approved_and_built.md` section 8.
