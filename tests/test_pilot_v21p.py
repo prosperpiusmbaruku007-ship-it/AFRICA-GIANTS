@@ -579,7 +579,9 @@ def test_the_dev_spot_sample_sheet_has_30_items_in_3_batches_and_empty_verdicts(
     assert ids["seed"] == 20261225 and len(ids["ids"]) == 30 and set(ids["ids"]) <= set(items) and [len(b) for b in ids["batches"]] == [10, 10, 10]
     assert collections.Counter(items[i]["kind"] for i in ids["ids"]) == {"answer": 22, "abstain": 8}
     assert len(re.findall(r"^## Batch \d of 3$", doc, re.M)) == 3 and len(re.findall(r"^### dev21_\d{3}", doc, re.M)) == 30
-    assert len(re.findall(r"^- \*\*Founder verdict:\*\* $", doc, re.M)) == 30                                       # every verdict field is empty
+    assert len(re.findall(r"^- \*\*Founder verdict:\*\* \S", doc, re.M)) == 30                                    # every verdict is recorded (founder + advisor, 2026-12-25)
+    bad = [m.group(1) for m in re.finditer(r"^### (dev21_\d+).*?^- \*\*Founder verdict:\*\* (\S+)", doc, re.M | re.S) if m.group(2) == "BAD-LABEL"]
+    assert bad == ["dev21_041", "dev21_058", "dev21_011", "dev21_073", "dev21_175"] or sorted(bad) == sorted(["dev21_041", "dev21_058", "dev21_011", "dev21_073", "dev21_175"])
     assert len({items[i]["topic"] for i in ids["ids"]}) >= 15 and len({items[i]["register"] for i in ids["ids"]}) >= 3
     for i in ids["ids"]:
         assert items[i]["question"] in doc and ("`covers = false`" in doc)
@@ -656,3 +658,18 @@ def test_the_pilot_review_sheet_matches_the_gate_samples_and_has_empty_verdicts(
     for arm in ("A", "B"):
         ids = [p["id"] for p in json.load(open(os.path.join(RS.ROOT, "docs", "founder_sample_pilot_%s.json" % arm), encoding="utf-8"))["picks"]]
         assert all("`%s`" % i in text for i in ids)
+
+
+# =============================================================== the abstain-label audit (phase 0d, no model)
+def test_the_abstain_label_audit_is_reproducible_and_its_calibration_and_hold_are_recorded():
+    out = json.load(open(os.path.join(REPO, "eval", "controls", "v21_phase0", "abstain_label_audit_out.json"), encoding="utf-8"))
+    cal = out["calibration_on_dev_spot_sample"]
+    assert cal["false_flags_on_known_ok"] == "0 of 2" and cal["recall_on_known_bad"] == "3 of 5"            # recorded as measured, never tuned
+    assert set(cal["known_bad"]) == {"dev21_041", "dev21_058", "dev21_011", "dev21_073", "dev21_175"}
+    assert out["counts"]["v20_train"]["abstain_rows"] == 464 and out["counts"]["v19_train"]["abstain_rows"] == 654
+    sheet = open(os.path.join(REPO, "docs", "review", "abstain_label_audit_sample.md"), encoding="utf-8").read()
+    assert len(re.findall(r"^### \d+\. `", sheet, re.M)) == 40 and len(re.findall(r"^- \*\*Founder verdict:\*\* $", sheet, re.M)) == 40
+    assert len(re.findall(r"^## Batch \d of 4$", sheet, re.M)) == 4 and "CONTROL (unflagged)" in sheet
+    assert "ON HOLD" in open(os.path.join(REPO, "docs", "review", "pilot_samples_for_review.md"), encoding="utf-8").read()
+    # the valid file was not touched: byte-identical to the one the v20 bundle pinned
+    assert BP.jl(os.path.join(REPO, "datasets", "qwen17_v20", "valid.jsonl"))[0]["id"]

@@ -1,0 +1,691 @@
+{
+ "thresholds": {
+  "lead_word_jaccard": 0.5,
+  "lead_char3_jaccard": 0.55,
+  "near_answer_word_jaccard": 0.85
+ },
+ "calibration_on_dev_spot_sample": {
+  "known_bad": {
+   "dev21_041": "NOT FLAGGED",
+   "dev21_058": [
+    "iii"
+   ],
+   "dev21_011": [
+    "i",
+    "iii"
+   ],
+   "dev21_073": "NOT FLAGGED",
+   "dev21_175": [
+    "iii"
+   ]
+  },
+  "known_ambiguous": {
+   "dev21_091": "NOT FLAGGED"
+  },
+  "known_ok": {
+   "dev21_075": "NOT FLAGGED",
+   "dev21_021": "NOT FLAGGED"
+  },
+  "scores_1fact": {
+   "dev21_041": [
+    0.0,
+    0.0
+   ],
+   "dev21_058": [
+    0.0,
+    0.0
+   ],
+   "dev21_011": [
+    0.545,
+    0.508
+   ],
+   "dev21_073": [
+    0.0,
+    0.0
+   ],
+   "dev21_175": [
+    0.455,
+    0.493
+   ],
+   "dev21_091": [
+    0.294,
+    0.414
+   ],
+   "dev21_075": [
+    0.0,
+    0.149
+   ],
+   "dev21_021": [
+    0.188,
+    0.2
+   ]
+  },
+  "supplementary_content_word_cover_1fact(not a flag rule)": {
+   "dev21_041": 0.667,
+   "dev21_058": 0.714,
+   "dev21_011": 0.8,
+   "dev21_073": 0.5,
+   "dev21_175": 0.6,
+   "dev21_091": 0.5,
+   "dev21_075": 0.222,
+   "dev21_021": 0.333
+  },
+  "recall_on_known_bad": "3 of 5",
+  "false_flags_on_known_ok": "0 of 2"
+ },
+ "counts": {
+  "v19_train": {
+   "abstain_rows": 654,
+   "flagged": 39,
+   "flagged_share": 0.06,
+   "by_reason": {
+    "i": 0,
+    "ii": 1,
+    "iii": 39
+   },
+   "flagged_by_rule_id": {
+    "H08": 20,
+    "H04": 7,
+    "AN03": 7,
+    "AN11": 5
+   },
+   "rows_by_rule_id": {
+    "H08": 348,
+    "H09": 177,
+    "AN13": 47,
+    "H01": 34,
+    "AN11": 17,
+    "H04": 17,
+    "AN03": 14
+   },
+   "flagged_by_item_rule": {
+    "None": 39
+   },
+   "rows_by_item_rule": {
+    "None": 654
+   },
+   "flagged_by_n_facts": {
+    "1": 20,
+    "2": 19
+   },
+   "rows_by_n_facts": {
+    "2": 400,
+    "1": 207,
+    "3": 47
+   },
+   "flagged_by_topic": {
+    "employment_terms": 10,
+    "company_registration": 8,
+    "tax_administration": 6,
+    "wcf": 4,
+    "nssf": 3,
+    "withholding_tax": 2,
+    "trademarks_ip": 1,
+    "efd": 1,
+    "minimum_wage": 1,
+    "paye": 1,
+    "vat": 1,
+    "income_tax": 1
+   },
+   "rows_by_topic": {
+    "employment_terms": 124,
+    "tax_administration": 105,
+    "wcf": 100,
+    "company_registration": 66,
+    "income_tax": 61,
+    "nssf": 52,
+    "vat": 41,
+    "paye": 34,
+    "non_citizen_rules": 16,
+    "withholding_tax": 15,
+    "sdl": 13,
+    "trademarks_ip": 12,
+    "business_licence_levies": 6,
+    "efd": 3,
+    "minimum_wage": 3,
+    "osha": 3
+   },
+   "flagged_with_a_zanzibar_cue_in_the_question": 20,
+   "flagged_without_a_zanzibar_cue": 19,
+   "flagged_by_rule_id_without_zanzibar_cue": {
+    "H04": 7,
+    "AN03": 7,
+    "AN11": 5
+   },
+   "flagged_without_zanzibar_cue_by_reason": {
+    "i": 0,
+    "ii": 0,
+    "iii": 19
+   },
+   "supplementary_unflagged_with_content_word_cover_ge_0.8": 0,
+   "rows_with_an_unmapped_fact": 231
+  },
+  "v19_valid": {
+   "abstain_rows": 586,
+   "flagged": 45,
+   "flagged_share": 0.077,
+   "by_reason": {
+    "i": 0,
+    "ii": 0,
+    "iii": 45
+   },
+   "flagged_by_rule_id": {
+    "H08": 34,
+    "AN11": 7,
+    "AN03": 4
+   },
+   "rows_by_rule_id": {
+    "H08": 389,
+    "H01": 80,
+    "AN13": 76,
+    "H04": 19,
+    "AN03": 12,
+    "AN11": 10
+   },
+   "flagged_by_item_rule": {
+    "None": 45
+   },
+   "rows_by_item_rule": {
+    "None": 586
+   },
+   "flagged_by_n_facts": {
+    "1": 34,
+    "2": 11
+   },
+   "rows_by_n_facts": {
+    "2": 454,
+    "3": 76,
+    "1": 56
+   },
+   "flagged_by_topic": {
+    "business_licence_levies": 13,
+    "employment_terms": 9,
+    "wcf": 7,
+    "company_registration": 6,
+    "osha": 3,
+    "tax_administration": 3,
+    "nssf": 2,
+    "vat": 1,
+    "trademarks_ip": 1
+   },
+   "rows_by_topic": {
+    "vat": 86,
+    "company_registration": 69,
+    "employment_terms": 68,
+    "income_tax": 54,
+    "wcf": 53,
+    "tax_administration": 48,
+    "non_citizen_rules": 41,
+    "business_licence_levies": 36,
+    "nssf": 30,
+    "paye": 20,
+    "sdl": 16,
+    "minimum_wage": 15,
+    "withholding_tax": 15,
+    "osha": 13,
+    "trademarks_ip": 12,
+    "efd": 7,
+    "other": 3
+   },
+   "flagged_with_a_zanzibar_cue_in_the_question": 34,
+   "flagged_without_a_zanzibar_cue": 11,
+   "flagged_by_rule_id_without_zanzibar_cue": {
+    "AN11": 7,
+    "AN03": 4
+   },
+   "flagged_without_zanzibar_cue_by_reason": {
+    "i": 0,
+    "ii": 0,
+    "iii": 11
+   },
+   "supplementary_unflagged_with_content_word_cover_ge_0.8": 0,
+   "rows_with_an_unmapped_fact": 348
+  },
+  "v20_train": {
+   "abstain_rows": 464,
+   "flagged": 38,
+   "flagged_share": 0.082,
+   "by_reason": {
+    "i": 6,
+    "ii": 14,
+    "iii": 37
+   },
+   "flagged_by_rule_id": {
+    "SC07": 15,
+    "H04": 7,
+    "AN03": 7,
+    "AN11": 5,
+    "H10": 3,
+    "H11": 1
+   },
+   "rows_by_rule_id": {
+    "H11": 114,
+    "H10": 110,
+    "H12": 88,
+    "H09": 50,
+    "H01": 34,
+    "SC07": 20,
+    "AN11": 17,
+    "H04": 17,
+    "AN03": 14
+   },
+   "flagged_by_item_rule": {
+    "None": 19,
+    "SZ": 15,
+    "B0": 3,
+    "R": 1
+   },
+   "rows_by_item_rule": {
+    "R": 171,
+    "None": 132,
+    "A": 55,
+    "B": 49,
+    "M": 27,
+    "SZ": 20,
+    "B0": 6,
+    "FD": 2,
+    "T": 1,
+    "BD": 1
+   },
+   "flagged_by_n_facts": {
+    "1": 19,
+    "2": 19
+   },
+   "rows_by_n_facts": {
+    "1": 392,
+    "2": 72
+   },
+   "flagged_by_topic": {
+    "employment_terms": 8,
+    "tax_administration": 6,
+    "vat": 6,
+    "nssf": 3,
+    "company_registration": 3,
+    "income_tax": 2,
+    "withholding_tax": 2,
+    "non_citizen_rules": 1,
+    "sdl": 1,
+    "business_licence_levies": 1,
+    "osha": 1,
+    "efd": 1,
+    "minimum_wage": 1,
+    "paye": 1,
+    "wcf": 1
+   },
+   "rows_by_topic": {
+    "employment_terms": 71,
+    "vat": 71,
+    "company_registration": 56,
+    "tax_administration": 43,
+    "nssf": 43,
+    "wcf": 32,
+    "paye": 31,
+    "income_tax": 27,
+    "business_licence_levies": 19,
+    "non_citizen_rules": 17,
+    "sdl": 14,
+    "withholding_tax": 12,
+    "efd": 11,
+    "osha": 6,
+    "minimum_wage": 6,
+    "trademarks_ip": 5
+   },
+   "flagged_with_a_zanzibar_cue_in_the_question": 15,
+   "flagged_without_a_zanzibar_cue": 23,
+   "flagged_by_rule_id_without_zanzibar_cue": {
+    "H04": 7,
+    "AN03": 7,
+    "AN11": 5,
+    "H10": 3,
+    "H11": 1
+   },
+   "flagged_without_zanzibar_cue_by_reason": {
+    "i": 1,
+    "ii": 0,
+    "iii": 22
+   },
+   "supplementary_unflagged_with_content_word_cover_ge_0.8": 1,
+   "rows_with_an_unmapped_fact": 81
+  },
+  "v20_valid": {
+   "abstain_rows": 586,
+   "flagged": 45,
+   "flagged_share": 0.077,
+   "by_reason": {
+    "i": 0,
+    "ii": 0,
+    "iii": 45
+   },
+   "flagged_by_rule_id": {
+    "H08": 34,
+    "AN11": 7,
+    "AN03": 4
+   },
+   "rows_by_rule_id": {
+    "H08": 389,
+    "H01": 80,
+    "AN13": 76,
+    "H04": 19,
+    "AN03": 12,
+    "AN11": 10
+   },
+   "flagged_by_item_rule": {
+    "None": 45
+   },
+   "rows_by_item_rule": {
+    "None": 586
+   },
+   "flagged_by_n_facts": {
+    "1": 34,
+    "2": 11
+   },
+   "rows_by_n_facts": {
+    "2": 454,
+    "3": 76,
+    "1": 56
+   },
+   "flagged_by_topic": {
+    "business_licence_levies": 13,
+    "employment_terms": 9,
+    "wcf": 7,
+    "company_registration": 6,
+    "osha": 3,
+    "tax_administration": 3,
+    "nssf": 2,
+    "vat": 1,
+    "trademarks_ip": 1
+   },
+   "rows_by_topic": {
+    "vat": 86,
+    "company_registration": 69,
+    "employment_terms": 68,
+    "income_tax": 54,
+    "wcf": 53,
+    "tax_administration": 48,
+    "non_citizen_rules": 41,
+    "business_licence_levies": 36,
+    "nssf": 30,
+    "paye": 20,
+    "sdl": 16,
+    "minimum_wage": 15,
+    "withholding_tax": 15,
+    "osha": 13,
+    "trademarks_ip": 12,
+    "efd": 7,
+    "other": 3
+   },
+   "flagged_with_a_zanzibar_cue_in_the_question": 34,
+   "flagged_without_a_zanzibar_cue": 11,
+   "flagged_by_rule_id_without_zanzibar_cue": {
+    "AN11": 7,
+    "AN03": 4
+   },
+   "flagged_without_zanzibar_cue_by_reason": {
+    "i": 0,
+    "ii": 0,
+    "iii": 11
+   },
+   "supplementary_unflagged_with_content_word_cover_ge_0.8": 0,
+   "rows_with_an_unmapped_fact": 348
+  },
+  "dev_abstain": {
+   "abstain_rows": 159,
+   "flagged": 100,
+   "flagged_share": 0.629,
+   "by_reason": {
+    "i": 25,
+    "ii": 0,
+    "iii": 96
+   },
+   "flagged_by_rule_id": {
+    "B": 65,
+    "FD": 23,
+    "BD": 8,
+    "T": 4
+   },
+   "rows_by_rule_id": {
+    "B": 75,
+    "T": 33,
+    "FD": 27,
+    "BD": 18,
+    "B0": 6
+   },
+   "flagged_by_item_rule": {
+    "B": 65,
+    "FD": 23,
+    "BD": 8,
+    "T": 4
+   },
+   "rows_by_item_rule": {
+    "B": 75,
+    "T": 33,
+    "FD": 27,
+    "BD": 18,
+    "B0": 6
+   },
+   "flagged_by_n_facts": {
+    "3": 38,
+    "2": 34,
+    "1": 28
+   },
+   "rows_by_n_facts": {
+    "1": 53,
+    "2": 53,
+    "3": 53
+   },
+   "flagged_by_topic": {
+    "employment_terms": 25,
+    "wcf": 23,
+    "vat": 11,
+    "company_registration": 9,
+    "sdl": 9,
+    "nssf": 9,
+    "-": 4,
+    "tax_administration": 3,
+    "paye": 3,
+    "income_tax": 2,
+    "business_licence_levies": 2
+   },
+   "rows_by_topic": {
+    "-": 39,
+    "wcf": 30,
+    "employment_terms": 30,
+    "vat": 15,
+    "nssf": 12,
+    "company_registration": 9,
+    "sdl": 9,
+    "income_tax": 3,
+    "business_licence_levies": 3,
+    "tax_administration": 3,
+    "osha": 3,
+    "paye": 3
+   },
+   "flagged_with_a_zanzibar_cue_in_the_question": 3,
+   "flagged_without_a_zanzibar_cue": 97,
+   "flagged_by_rule_id_without_zanzibar_cue": {
+    "B": 65,
+    "FD": 23,
+    "BD": 8,
+    "T": 1
+   },
+   "flagged_without_zanzibar_cue_by_reason": {
+    "i": 22,
+    "ii": 0,
+    "iii": 96
+   },
+   "supplementary_unflagged_with_content_word_cover_ge_0.8": 0,
+   "rows_with_an_unmapped_fact": 0
+  },
+  "dev_abstain_items_1fact": {
+   "abstain_rows": 53,
+   "flagged": 28,
+   "flagged_share": 0.528,
+   "by_reason": {
+    "i": 7,
+    "ii": 0,
+    "iii": 27
+   },
+   "flagged_by_rule_id": {
+    "B": 19,
+    "FD": 6,
+    "BD": 2,
+    "T": 1
+   },
+   "rows_by_rule_id": {
+    "B": 25,
+    "T": 11,
+    "FD": 9,
+    "BD": 6,
+    "B0": 2
+   },
+   "flagged_by_item_rule": {
+    "B": 19,
+    "FD": 6,
+    "BD": 2,
+    "T": 1
+   },
+   "rows_by_item_rule": {
+    "B": 25,
+    "T": 11,
+    "FD": 9,
+    "BD": 6,
+    "B0": 2
+   },
+   "flagged_by_n_facts": {
+    "1": 28
+   },
+   "rows_by_n_facts": {
+    "1": 53
+   },
+   "flagged_by_topic": {
+    "wcf": 7,
+    "employment_terms": 6,
+    "company_registration": 3,
+    "vat": 3,
+    "sdl": 3,
+    "nssf": 3,
+    "-": 1,
+    "tax_administration": 1,
+    "paye": 1
+   },
+   "rows_by_topic": {
+    "-": 13,
+    "wcf": 10,
+    "employment_terms": 10,
+    "vat": 5,
+    "nssf": 4,
+    "company_registration": 3,
+    "sdl": 3,
+    "income_tax": 1,
+    "business_licence_levies": 1,
+    "tax_administration": 1,
+    "osha": 1,
+    "paye": 1
+   },
+   "flagged_with_a_zanzibar_cue_in_the_question": 1,
+   "flagged_without_a_zanzibar_cue": 27,
+   "flagged_by_rule_id_without_zanzibar_cue": {
+    "B": 19,
+    "FD": 6,
+    "BD": 2
+   },
+   "flagged_without_zanzibar_cue_by_reason": {
+    "i": 6,
+    "ii": 0,
+    "iii": 27
+   },
+   "supplementary_unflagged_with_content_word_cover_ge_0.8": 0,
+   "rows_with_an_unmapped_fact": 0
+  },
+  "dev_abstain_items_any_shape": {
+   "items": 53,
+   "items_flagged_in_some_shape": 38
+  }
+ },
+ "overlap_with_the_133_valid_flips": {
+  "v20_train": {
+   "flagged_rows": 38,
+   "flagged_rows_whose_answering_key_is_the_source_key_of_a_flipped_valid_row": 2,
+   "distinct_hit_keys": 25,
+   "distinct_hit_keys_that_are_a_flip_source_key": 2,
+   "flagged_rows_with_question_near_a_flipped_valid_question(word_jaccard>=0.5)": 0
+  },
+  "v19_train": {
+   "flagged_rows": 39,
+   "flagged_rows_whose_answering_key_is_the_source_key_of_a_flipped_valid_row": 4,
+   "distinct_hit_keys": 33,
+   "distinct_hit_keys_that_are_a_flip_source_key": 4,
+   "flagged_rows_with_question_near_a_flipped_valid_question(word_jaccard>=0.5)": 0
+  }
+ },
+ "abstain_share_by_fact_count": {
+  "v20_all": {
+   "1": {
+    "answer_rows": 1091,
+    "abstain_rows": 392,
+    "abstain_share": 0.359
+   },
+   "2": {
+    "answer_rows": 1052,
+    "abstain_rows": 72,
+    "abstain_share": 0.068
+   },
+   "3": {
+    "answer_rows": 249,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   }
+  },
+  "v20_excluding_flagged": {
+   "1": {
+    "answer_rows": 1072,
+    "abstain_rows": 373,
+    "abstain_share": 0.348
+   },
+   "2": {
+    "answer_rows": 1033,
+    "abstain_rows": 53,
+    "abstain_share": 0.051
+   },
+   "3": {
+    "answer_rows": 249,
+    "abstain_rows": 0,
+    "abstain_share": 0.0
+   }
+  },
+  "v19_all": {
+   "1": {
+    "answer_rows": 850,
+    "abstain_rows": 207,
+    "abstain_share": 0.244
+   },
+   "2": {
+    "answer_rows": 2576,
+    "abstain_rows": 400,
+    "abstain_share": 0.155
+   },
+   "3": {
+    "answer_rows": 470,
+    "abstain_rows": 47,
+    "abstain_share": 0.1
+   }
+  },
+  "v19_excluding_flagged": {
+   "1": {
+    "answer_rows": 830,
+    "abstain_rows": 187,
+    "abstain_share": 0.225
+   },
+   "2": {
+    "answer_rows": 2557,
+    "abstain_rows": 381,
+    "abstain_share": 0.149
+   },
+   "3": {
+    "answer_rows": 470,
+    "abstain_rows": 47,
+    "abstain_share": 0.1
+   }
+  }
+ }
+}

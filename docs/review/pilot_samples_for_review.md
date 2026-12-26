@@ -1,5 +1,7 @@
 # Pilot training samples for review (2026-12-25)
 
+> **ON HOLD (founder, 2026-12-25 evening): do not approve these samples and do not run the pilot.** Arm A reuses v20's abstain wordings; the abstain-label audit (`docs/decisions/2026-12-26_abstain_label_audit.md`) decides whether those labels are sound.
+
 **Non-sealed only**: v19 / v20 train rows or re-renders of them. These are the SAME 30 rows per arm the pilot gate expects (`docs/founder_sample_pilot_A.json`, `_B.json`); recording is still done with `python scripts/qwen17/pilot_gate.py record` on your reply. A rebuild voids a sample. Reply per row **approve** or **reject: reason**.
 
 ## Arm A (one-fact answers + abstains, P1-P4)

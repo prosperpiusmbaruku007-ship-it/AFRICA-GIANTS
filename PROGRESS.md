@@ -25880,3 +25880,6 @@ Founder's dry run on ec51c93: 565 needles, 165 hit places (reference fields in t
 
 ## 2026-12-25 (later): v21 pilot founder decisions recorded
 Keep the 318 flagged P2 duplicates in arm A (full v21 dataset: no duplicate rows); arm B length accepted; audit-environment note recorded; `dev21_041` dropped by default (more than 2 wrong labels in the 30-item spot-sample means a full DEV review); register floors SET (35% / 50% / 60%); stage-2 result doc left as is; `docs/review/pilot_samples_for_review.md` written. Nothing run. See `docs/decisions/2026-12-25_v21_pilot_approved_and_built.md` section 8.
+
+## 2026-12-26: v21 abstain-label audit (no training, no GPU)
+DEV spot-sample verdicts recorded (5 BAD-LABEL + 1 ambiguous of 8 abstain items: DEV set not usable as built); pilot ON HOLD. Audit of abstain labels: DEV 28 of 53 abstain items (1-fact prompt) show an answering fact; v20 train only 38 of 464 (8.2%), v19 train 39 of 654, valid 45 of 586; the one-fact abstain excess survives excluding flagged rows (0.359 -> 0.348). Flag recall on the DEV calibration is 3 of 5 (lower bound). 40-row review sheet awaits the founder. See `docs/decisions/2026-12-26_abstain_label_audit.md`.
