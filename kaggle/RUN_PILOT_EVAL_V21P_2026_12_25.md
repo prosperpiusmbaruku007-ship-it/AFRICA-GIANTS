@@ -32,8 +32,8 @@ OUT_JSON = "/kaggle/working/pilot_eval_out.json"                 # the per-promp
 VERDICT_JSON = "/kaggle/working/pilot_eval_verdict.json"
 BASE_MODEL = "Qwen/Qwen3-14B"
 HF_SECRET_NAMES = ("HF_TOKEN", "AFRICA_GIANTS")
-DEV_JSONL_SHA256 = "1c39c8e2465bcd0ade21725d998b16ce7cf5047a1fe24479b4e58bab97213235"                                    # eval/dev_v21/dev_v21.jsonl (630 prompts)
-DEV_ITEMS_SHA256 = "513cb6d3b01e59c0053dcee16c7928e54357f3c766aa1b9716d16f6a14e20674"                                    # eval/dev_v21/dev_v21_items.json (210 items)
+DEV_JSONL_SHA256 = "b8b3249443233d4ade59c09de7d091d8fba2f42486a7d01680ef0271318d69e2"                                    # eval/dev_v21/dev_v21.jsonl (630 prompts)
+DEV_ITEMS_SHA256 = "d35ec03e44abfcefd6060d68c00ee5bb82a9490fae7e920c1200cecf23315dce"                                    # eval/dev_v21/dev_v21_items.json (210 items)
 
 # THE FOUNDER'S GATE ON THE DEV SET: the 30-item spot-sample (docs/review/dev_v21_spot_sample.md) is done with the advisor BEFORE the DEV set is used. Set True only then, and list every item
 # the founder marked BAD-LABEL / BAD-QUESTION / BAD-FACT in DROP_ITEMS (they are removed from every adapter's denominators; the frozen thresholds are proportions, so they do not move).

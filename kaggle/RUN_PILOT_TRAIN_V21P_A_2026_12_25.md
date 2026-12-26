@@ -14,9 +14,9 @@ Founder approval 2026-12-25: the design (both arms, about 4 GPU hours) and the p
 | | value |
 |---|---|
 | dataset directory | `datasets/qwen17_pilot_v21p_A` |
-| train.jsonl sha256 | `a574f242233df3c6168d6304de2e58730be9e7b212291deb5986e1a8b63b9ac3` |
+| train.jsonl sha256 | `10a026536bf3f34fddd2eeb0718564f69bc28116d154e1fa7c86d95f44271efe` |
 | valid.jsonl sha256 (v20's valid file, byte for byte) | `178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf` |
-| train + valid sha256 (the bundle receipt) | `ed18ddda19e2eef14fce6786383b0feb629ab0a4de6e43357ec0bae4fc263b01` |
+| train + valid sha256 (the bundle receipt) | `cbfa6c40834a935f36f00d82bc99d1a68c1e2c843f557734d283f234ec341a15` |
 | start adapter (READ-ONLY) | `prospAprospA007/africa-giants-adapter-v20` / `adapter_v20`, revision `cec710768f95491648200a2897b69d2293aae20a`, weights sha256 `2d3340cc4fef2d76aa49b37aa83e1a293b4d99bfba61492090e5435d08c7e6b7` |
 | write target (the ONLY one) | `prospAprospA007/africa-giants-pilot-v21p` (private), `checkpoints_pilot_A/` and `adapter_pilot_A/`; `NOT_A_CANDIDATE.txt` in both, uploaded before training and again at the end |
 | stop rule | CLEAN-slice (121 rows) eval_loss > 0.0695 at steps 23, 46 and 69: nothing is published as final and a marker is left |
@@ -33,8 +33,8 @@ import sys
 
 GITHUB_URL = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
 CLONE = "/kaggle/working/AFRICA-GIANTS"
-PILOT_DATASET_SHA256 = "ed18ddda19e2eef14fce6786383b0feb629ab0a4de6e43357ec0bae4fc263b01"
-PILOT_TRAIN_SHA256 = "a574f242233df3c6168d6304de2e58730be9e7b212291deb5986e1a8b63b9ac3"
+PILOT_DATASET_SHA256 = "cbfa6c40834a935f36f00d82bc99d1a68c1e2c843f557734d283f234ec341a15"
+PILOT_TRAIN_SHA256 = "10a026536bf3f34fddd2eeb0718564f69bc28116d154e1fa7c86d95f44271efe"
 PILOT_VALID_SHA256 = "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf"
 
 
@@ -103,7 +103,7 @@ RUN_DPO = False                      # only used when DPO_PAIRS exists AND the s
 DPO_PAIRS = "/kaggle/input/qwen17-dpo/dpo_pairs.jsonl"
 SEED = 17
 # THE TOP-UP SETTINGS (pre-registered: docs/decisions/2026-12-10_next_week_kaggle_plan.md step 2; the founder's steps: docs/kaggle_topup_v18_steps_2026_12_12.md)
-APPROVED_DATASET_SHA256 = "ed18ddda19e2eef14fce6786383b0feb629ab0a4de6e43357ec0bae4fc263b01"      # the sha256 (train + valid) of the pilot dataset the pilot gate cleared (pilot_gate.py --data datasets/qwen17_pilot_v21p_A). Any other sha is refused.
+APPROVED_DATASET_SHA256 = "cbfa6c40834a935f36f00d82bc99d1a68c1e2c843f557734d283f234ec341a15"      # the sha256 (train + valid) of the pilot dataset the pilot gate cleared (pilot_gate.py --data datasets/qwen17_pilot_v21p_A). Any other sha is refused.
 INIT_REPO = "prospAprospA007/africa-giants-adapter-v20"      # READ-ONLY: the start adapter is downloaded from here at a pinned revision; nothing is written to it
 # THE START ADAPTER: the v20 adapter, pinned exactly as stage 2 pinned it (docs/decisions/2026-12-22_v20_status_before_stage2.md). Anything not in START_OPTIONS (including None) REFUSES the run before any download or GPU use.
 START = "v20"

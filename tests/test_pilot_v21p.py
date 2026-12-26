@@ -80,7 +80,7 @@ def test_the_abstain_reshowings_add_only_rows_that_pass_the_non_answering_rule()
     sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
     import non_answering as NAm
     NA = NAm.Checker()
-    dev = {i["item_id"]: i for i in json.load(open(BP.DEV_ITEMS, encoding="utf-8"))["items"]}
+    dev = {i["item_id"]: i for i in json.load(open(os.path.join(REPO, "eval", "dev_v21", "v1_superseded", "dev_v21_items.json"), encoding="utf-8"))["items"]}      # the FIRST freeze holds the founder-found bad labels
     for iid in ("dev21_058", "dev21_011", "dev21_175"):                                    # founder-found BAD-LABEL: the frozen shown fact answers, so the rule must reject it
         it = dev[iid]
         assert not NA.fact_ok(it["question"], it["shapes"]["1"]["fact_keys"][0], it["source_id"], None), iid
@@ -92,13 +92,15 @@ def test_the_abstain_reshowings_add_only_rows_that_pass_the_non_answering_rule()
         if x["pilot_kind"] not in ("P3_abstain_k2", "P4_abstain_k3"):
             continue
         n += 1
-        replaced += 1 if x["pilot_added_fact_replaced"] else 0
+        replaced += 1 if x["pilot_added_from"] == "different_topic_family" else 0
+        assert NA.row_family(x) not in (None, NA.key_family(x["pilot_extra_keys"][0])) and all(NA.key_family(k) != NA.row_family(x) for k in x["pilot_extra_keys"]), x["id"]   # advisor 2026-12-26: every ADDED fact is of a DIFFERENT topic family
+        assert x["pilot_src_id"] not in {"q20_00127", "q20_00086", "q20_00328", "q20_00708", "q20_00438", "q20_00907", "q20_00763", "q20_00528", "q20_00728", "q20_00313"}, x["id"]   # base rows read BAD / AMBIGUOUS are dropped
         assert all(NA.fact_ok(x["question"], k, x.get("qid"), x.get("source")) and T[k] in x["facts"] for k in x["pilot_extra_keys"]), x["id"]
         assert not NA.set_flags(x["question"], x["facts"], x.get("qid"), x.get("source"))["reasons"], x["id"]           # the whole shown set is clean under the audit
         assert BP.shown(v20[x["pilot_src_id"]])[0] in x["facts"]                                                    # the original distractor is still shown
         assert len(x["facts"]) == (2 if x["pilot_kind"] == "P3_abstain_k2" else 3) and BP.cov(x) is False
         assert json.loads(x["messages"][-1]["content"]) == json.loads(v20[x["pilot_src_id"]]["messages"][-1]["content"])
-    assert n == 235 and replaced > 0
+    assert n == 235 and replaced == 235
 
 
 def test_the_p2_duplicates_are_flagged_and_the_flag_is_true():
@@ -123,7 +125,7 @@ def test_the_dev_overlap_check_fires_on_a_planted_dev_question_and_passes_clean(
 
 def test_the_dev_set_itself_is_unchanged_and_still_overlap_free_against_every_training_file():
     rep = json.load(open(os.path.join(REPO, "eval", "dev_v21", "overlap_report.json"), encoding="utf-8"))
-    assert rep["overlap"]["exact_overlap_of_chosen"] == 0 and rep["items"] == 210 and rep["prompts"] == 630
+    assert rep["overlap"]["exact_overlap_of_chosen"] == 0 and rep["items"] == 193 and rep["prompts"] == 579 and rep["freeze"].startswith("r2")
 
 
 # =============================================================== the gate
@@ -330,7 +332,7 @@ def test_the_scorer_thresholds_are_the_frozen_ones_of_the_decision_document():
 
 def test_the_scorer_agrees_with_the_dev_items_shape():
     items = json.load(open(BP.DEV_ITEMS, encoding="utf-8"))["items"]
-    assert sum(1 for i in items if i["kind"] == "answer") == 157 and sum(1 for i in items if i["kind"] == "abstain") == 53
+    assert sum(1 for i in items if i["kind"] == "answer") == 157 and sum(1 for i in items if i["kind"] == "abstain") == 36
     assert all(set(i["shapes"]) == {"1", "2", "3"} for i in items)
 
 
@@ -584,7 +586,7 @@ def test_the_frame_token_logic_handles_the_label_split_on_a_stub_tokenizer():
 def test_the_dev_spot_sample_sheet_has_30_items_in_3_batches_and_empty_verdicts():
     doc = open(os.path.join(REPO, "docs", "review", "dev_v21_spot_sample.md"), encoding="utf-8").read()
     ids = json.load(open(os.path.join(REPO, "eval", "dev_v21", "spot_sample_ids.json"), encoding="utf-8"))
-    items = {i["item_id"]: i for i in json.load(open(BP.DEV_ITEMS, encoding="utf-8"))["items"]}
+    items = {i["item_id"]: i for i in json.load(open(os.path.join(REPO, "eval", "dev_v21", "v1_superseded", "dev_v21_items.json"), encoding="utf-8"))["items"]}      # the spot-sample was drawn from the FIRST freeze
     assert ids["seed"] == 20261225 and len(ids["ids"]) == 30 and set(ids["ids"]) <= set(items) and [len(b) for b in ids["batches"]] == [10, 10, 10]
     assert collections.Counter(items[i]["kind"] for i in ids["ids"]) == {"answer": 22, "abstain": 8}
     assert len(re.findall(r"^## Batch \d of 3$", doc, re.M)) == 3 and len(re.findall(r"^### dev21_\d{3}", doc, re.M)) == 30
@@ -608,7 +610,7 @@ def test_the_dev_files_are_pinned_on_LF_bytes_the_committed_blob_and_what_a_linu
         blob = subprocess.run(["git", "show", ":eval/dev_v21/" + fn], cwd=REPO, capture_output=True, timeout=60).stdout
         if blob:                                                                                  # staged / committed blob
             assert hashlib.sha256(blob).hexdigest() == hashlib.sha256(b).hexdigest(), fn
-    assert len(BP.jl(os.path.join(d, "dev_v21.jsonl"))) == 630
+    assert len(BP.jl(os.path.join(d, "dev_v21.jsonl"))) == 579 and len(BP.jl(os.path.join(d, "v1_superseded", "dev_v21.jsonl"))) == 630
 
 
 # =============================================================== the D1 correction of the sealed diagnosis
@@ -698,24 +700,49 @@ def test_the_dev_abstain_rebuild_is_clean_under_its_own_rule_and_does_not_touch_
             assert not f["reasons"] and f["content_word_cover"] < 0.5, (o["item_id"], k)
     doc = open(os.path.join(REPO, "docs", "review", "dev_v21_abstain_full_review.md"), encoding="utf-8").read()
     assert doc.count("Founder verdict") == len(c["items"]) and all(o["item_id"] in doc for o in c["items"])
-    assert len(BP.jl(os.path.join(REPO, "eval", "dev_v21", "dev_v21.jsonl"))) == 630                                # the frozen DEV set is unchanged until the review is done
+    assert len(BP.jl(os.path.join(REPO, "eval", "dev_v21", "dev_v21.jsonl"))) == 579                                # the DEV set r2 (re-frozen after the full review)
 
 
-def test_the_arm_a_abstain_review_sheet_has_every_replaced_render_plus_20_unreplaced():
+def test_the_arm_a_abstain_review_sheet_is_20_random_renders_in_two_batches():
     sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
     import make_pilot_armA_abstain_review as RV
     text = RV.render()
     assert open(RV.OUT, encoding="utf-8", newline="").read() == text
-    rep = [r for r in rows("A") if r.get("pilot_added_fact_replaced")]
-    assert text.count("Founder verdict") == len(rep) + 20 and all("`%s`" % r["id"] in text for r in rep)
+    assert text.count("Founder verdict") == 20 and len(re.findall(r"^## Batch \d of 2$", text, re.M)) == 2
+    old = open(os.path.join(REPO, "docs", "review", "pilot_armA_abstain_renders_review_v1_verdicts.md"), encoding="utf-8").read()
+    assert old.count("Founder verdict:** BAD") == 4 and old.count("Founder verdict:** AMBIGUOUS") == 6 and old.count("Founder verdict:** OK") == 92       # the advisor's verdicts on the first 102 renders
+
+
+def test_the_dev_set_r2_is_the_read_ok_abstain_items_plus_all_answer_items_with_dev21_041_dropped():
+    items = json.load(open(BP.DEV_ITEMS, encoding="utf-8"))["items"]
+    ab = {i["item_id"] for i in items if i["kind"] == "abstain"}
+    out = {"dev21_002", "dev21_049", "dev21_089", "dev21_114", "dev21_075", "dev21_108", "dev21_103", "dev21_105", "dev21_134", "dev21_175", "dev21_176", "dev21_041"}
+    assert len(ab) == 36 and not (ab & out)
+    v1 = json.load(open(os.path.join(REPO, "eval", "dev_v21", "v1_superseded", "dev_v21_items.json"), encoding="utf-8"))["items"]
+    assert [i for i in v1 if i["kind"] == "answer"] == [i for i in items if i["kind"] == "answer"]                      # the answer items are exactly the first freeze's
+    cand = {c["item_id"]: c for c in json.load(open(os.path.join(REPO, "eval", "dev_v21", "dev_v21_abstain_rebuilt_candidate.json"), encoding="utf-8"))["items"]}
+    for i in items:
+        if i["kind"] == "abstain":
+            assert [i["shapes"][k]["fact_keys"] for k in "123"] == [cand[i["item_id"]]["shapes"][k]["fact_keys"] for k in "123"]
+    doc = open(os.path.join(REPO, "docs", "review", "dev_v21_abstain_full_review.md"), encoding="utf-8").read()
+    assert doc.count("Founder verdict:** OK") == 37 and doc.count("Founder verdict:** BAD-LABEL") == 4 and doc.count("Founder verdict:** PARTIAL") == 2 and doc.count("Founder verdict:** AMBIGUOUS") == 5
+
+
+def test_the_an11_and_partial_valid_review_sheets_match_their_generator():
+    sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
+    import make_v21_review_sheets as RS
+    for fn, f in RS.OUTS.items():
+        assert open(os.path.join(REPO, "docs", "review", fn), encoding="utf-8", newline="").read() == f(), fn
+    assert RS.OUTS["partial_valid_candidates.md"]().count("Founder verdict") == 15 and RS.OUTS["an11_abstain_rows_review.md"]().count("Founder verdict") == 14
+    assert open(BP.V20 + "/valid.jsonl", "rb").read() == open(BP.ARM_DIRS["A"] + "/valid.jsonl", "rb").read()           # the valid file is only READ: byte for byte v20's
 
 
 def test_the_v21_do_not_carry_rows_are_real_abstain_rows_of_v19_and_v20_train():
     d = json.load(open(os.path.join(REPO, "docs", "v21_do_not_carry_rows.json"), encoding="utf-8"))
-    assert set(d["clear_bad_abstain_do_not_carry"]) == {"q17_15374", "q17_15461"}
+    assert set(d["clear_bad_abstain_do_not_carry"]) == {"q17_15374", "q17_15461", "q17_15454"}
     for ds in ("v19", "v20"):
         rows = {x["id"]: x for x in BP.jl(os.path.join(REPO, "datasets", "qwen17_" + ds, "train.jsonl"))}
-        for i in list(d["clear_bad_abstain_do_not_carry"]) + ["q17_15454"]:
+        for i in list(d["clear_bad_abstain_do_not_carry"]):
             assert i in rows and BP.cov(rows[i]) is False and rows[i]["rule_id"] == "AN11", (ds, i)
     assert len(d["rule_family_note"]["AN11_abstain_ids_in_v19_v20_train"]) >= 3
 

@@ -1,52 +1,73 @@
 {
- "items": 210,
- "prompts": 630,
+ "freeze": "r2 (2026-12-26)",
+ "items": 193,
+ "prompts": 579,
  "by_kind": {
-  "abstain": 53,
+  "abstain": 36,
   "answer": 157
  },
  "prompts_by_kind_and_n_facts": {
-  "abstain/1": 53,
-  "abstain/2": 53,
-  "abstain/3": 53,
+  "abstain/1": 36,
+  "abstain/2": 36,
+  "abstain/3": 36,
   "answer/1": 157,
   "answer/2": 157,
   "answer/3": 157
  },
  "items_by_topic": {
-  "wcf": 20,
   "employment_terms": 20,
-  "vat": 15,
+  "wcf": 16,
   "nssf": 14,
-  "-": 13,
+  "vat": 13,
   "company_registration": 13,
-  "sdl": 13,
-  "osha": 11,
-  "income_tax": 11,
   "paye": 11,
   "business_licence_levies": 11,
+  "sdl": 11,
   "tax_administration": 11,
   "efd": 10,
+  "osha": 10,
+  "income_tax": 10,
   "trademarks_ip": 10,
   "non_citizen_rules": 10,
   "minimum_wage": 9,
-  "withholding_tax": 8
+  "withholding_tax": 8,
+  "-": 6
  },
  "items_by_register": {
-  "formal": 67,
-  "rural_conversational": 73,
-  "business_market": 66,
+  "formal": 60,
+  "rural_conversational": 71,
+  "business_market": 58,
   "fragment": 4
  },
- "answer_position_counts_k2": {
-  "2": 78,
-  "1": 79
+ "abstain_items_by_authored_rule": {
+  "B0": 2,
+  "FD": 9,
+  "B": 20,
+  "BD": 1,
+  "T": 4
  },
- "answer_position_counts_k3": {
-  "2": 51,
-  "1": 52,
-  "3": 54
+ "reviewed_in_full_and_excluded": {
+  "BAD_LABEL": [
+   "dev21_002",
+   "dev21_049",
+   "dev21_089",
+   "dev21_114"
+  ],
+  "PARTIAL_decision_A": [
+   "dev21_075",
+   "dev21_108"
+  ],
+  "AMBIGUOUS": [
+   "dev21_103",
+   "dev21_105",
+   "dev21_134",
+   "dev21_175",
+   "dev21_176"
+  ]
  },
+ "stays_dropped": [
+  "dev21_041"
+ ],
  "overlap": {
   "reference_questions_checked": 52654,
   "exact_overlap_of_chosen": 0,
@@ -56,6 +77,7 @@
    "exact_match_in_train_valid_gate_holdout": 896,
    "near_duplicate_dropped": 84,
    "pool": 502
-  }
+  },
+  "note": "question wordings unchanged from the first freeze: the first freeze's overlap numbers hold (0 exact; highest near-duplicate score recorded there)"
  }
 }

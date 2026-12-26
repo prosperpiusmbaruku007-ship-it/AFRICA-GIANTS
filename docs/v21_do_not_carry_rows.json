@@ -1,12 +1,12 @@
 {
- "what": "v21 spec exclusions from the abstain-label audit (founder's advisor verdicts, 2026-12-26). These ids are v19 train rows that are also in v20 train; they must NOT be carried into v21 as ABSTAIN rows (a shown fact answers the question). The ambiguous ones await a founder decision.",
+ "what": "v21 spec exclusions from the abstain-label audit (founder's advisor verdicts, 2026-12-26). These ids are v19 train rows that are also in v20 train; they must NOT be carried into v21 as ABSTAIN rows (a shown fact answers the question). The other 14 AN11 abstain rows are on docs/review/an11_abstain_rows_review.md.",
  "clear_bad_abstain_do_not_carry": {
   "q17_15374": "ELRA 1.5x overtime applies to a miner; fact 2 confirms ELRA covers all mainland workers",
-  "q17_15461": "annual return fee TZS 22,000 applies to any company"
+  "q17_15461": "annual return fee TZS 22,000 applies to any company",
+  "q17_15454": "founder's advisor 2026-12-26: the general 5-year record rule answers it (the v19 and the v20 copy of one row; was ambiguous)"
  },
  "ambiguous_founder_decision_needed": {
-  "q17_15454": "does the general 5-year record rule cover a foreign branch's bank records (the v19 and the v20 copy of one row; review sheet #5 and #23)",
-  "dev21_016": "DEV item, two-part question; the fact answers the WCF part only (superseded by the partial-coverage decision A: partial item)"
+  "dev21_016": "superseded by decision A (a partial item); the other DEV ambiguous items are recorded in docs/review/dev_v21_abstain_full_review.md"
  },
  "rule_family_note": {
   "AN11_abstain_ids_in_v19_v20_train": [

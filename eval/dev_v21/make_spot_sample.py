@@ -7,9 +7,9 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 SEED = 20261225
 N_ANS, N_ABS = 22, 8
-items = json.load(open(os.path.join(HERE, "dev_v21_items.json"), encoding="utf-8"))["items"]
+items = json.load(open(os.path.join(HERE, "v1_superseded", "dev_v21_items.json"), encoding="utf-8"))["items"]
 prompts = {}
-for ln in open(os.path.join(HERE, "dev_v21.jsonl"), encoding="utf-8"):
+for ln in open(os.path.join(HERE, "v1_superseded", "dev_v21.jsonl"), encoding="utf-8"):
     r = json.loads(ln); prompts[r["prompt_id"]] = r
 assert len(items) == 210 and len(prompts) == 630
 

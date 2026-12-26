@@ -75,3 +75,67 @@ class Checker:
         own = [x["key"] for x in self._mining[authored_id]["top4"] if x["key"] in self.T] if authored_id in self._mining else []
         extra = sorted((k for k in self._tk.get(topic, {}) if k not in own), key=lambda k: (-self._tk[topic][k], k))
         return own + extra
+
+
+# ---- TOPIC FAMILIES (advisor 2026-12-26: same-topic near-miss distractors are only ~85-90% reliable, so an ADDED distractor comes from a DIFFERENT topic family than the question) ----------------------------------------------
+TOPIC_FAMILY = {"paye": "payroll_labour", "sdl": "payroll_labour", "nssf": "payroll_labour", "wcf": "payroll_labour", "minimum_wage": "payroll_labour", "employment_terms": "payroll_labour", "osha": "payroll_labour",
+                "vat": "tax", "income_tax": "tax", "withholding_tax": "tax", "efd": "tax", "tax_administration": "tax",
+                "company_registration": "business_corporate", "business_licence_levies": "business_corporate", "trademarks_ip": "business_corporate", "non_citizen_rules": "business_corporate"}
+
+
+def _key_topics(self):
+    """index key -> topic: the majority topic of the authored wordings that declare the key as an answering key, then of the v19 / v20 train rows whose source is the key."""
+    if getattr(self, "_kt", None) is None:
+        import collections
+        import json
+        qd = os.path.join(REPO, "docs", "qwen17_authored_questions_v20")
+        kt = collections.defaultdict(collections.Counter)
+        m = json.load(open(os.path.join(qd, "mining_result.json"), encoding="utf-8"))
+        for n in m["input_sha256"]:
+            for it in json.load(open(os.path.join(qd, n), encoding="utf-8"))["items"]:
+                if it["topic"] != "-":
+                    for k in it.get("answering_keys") or []:
+                        kt[k][it["topic"]] += 1
+        for (_, f), rows in self.DS.items():
+            if f == "train":
+                for r in rows:
+                    s = (r.get("source") or "").replace("ap:", "")
+                    if s in self.T and r.get("topic") in TOPIC_FAMILY:
+                        kt[s][r["topic"]] += 1
+        self._kt = {k: c.most_common(1)[0][0] for k, c in kt.items() if c}
+    return self._kt
+
+
+def key_family(self, key):
+    """The topic family of an index key, or None when the key has no known topic (an unknown-family key is never used as a different-family distractor)."""
+    return TOPIC_FAMILY.get(_key_topics(self).get(key))
+
+
+def row_family(self, row):
+    """The topic family of an abstain row's QUESTION: its `topic`, else the topic of its source key or of the keys its authored item declares; None when unknown (the row is then not rendered with an added fact)."""
+    if row.get("topic") in TOPIC_FAMILY:
+        return TOPIC_FAMILY[row["topic"]]
+    for k in sorted(self.declared(row.get("qid"), row.get("source"))):
+        f = self.key_family(k)
+        if f:
+            return f
+    return None
+
+
+def different_family_keys(self, row, need, salt):
+    """`need` index keys of a DIFFERENT topic family than the row's question that also pass `fact_ok`, in a deterministic hash order; None when fewer exist."""
+    import hashlib
+    fam = self.row_family(row)
+    if fam is None:
+        return None
+    cand = sorted((k for k in self.T if self.key_family(k) not in (None, fam)), key=lambda k: hashlib.sha256((salt + "|" + row["id"] + "|" + k).encode("utf-8")).hexdigest())
+    out = []
+    for k in cand:
+        if self.fact_ok(row["question"], k, row.get("qid"), row.get("source")):
+            out.append(k)
+            if len(out) == need:
+                return out
+    return None
+
+
+Checker._key_topics, Checker.key_family, Checker.row_family, Checker.different_family_keys = _key_topics, key_family, row_family, different_family_keys

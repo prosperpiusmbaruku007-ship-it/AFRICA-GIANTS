@@ -39,3 +39,9 @@
 3. The sealed v21 PARTIAL block and its bar (set by the founder; no bar here is set by this document).
 4. The conversation additions (one per spurious-tail id).
 The strict detector is narrow (it finds 9 multi-part rows of 5,047 and none in the conversations, hold-outs or DEV), so these counts are floors: the broad heuristic is the upper side, and neither is a substitute for reading the rows.
+
+## 5. Advisor's review of this proposal (2026-12-26): ACCEPTED with ONE change; STILL UNSIGNED by the founder
+**The change (judge, Q:judge400): any change to the judge instructions applies SYMMETRICALLY.** The live baseline's stored gate replies are re-judged with the SAME new instructions, and that re-judged live score becomes the bar (replacing 0.8189 for this bar), **all before any v21 result exists.** Section 3's judge row is amended accordingly: no new instruction may be applied to v21 replies alone.
+**Valid relabels are a SCORING OVERLAY, not an edit:** the valid file stays byte for byte (a test checks that arm A's valid file, which is v20's, is unchanged); the overlay lists, by id, the rows a person confirmed as PARTIAL (covers true; the gold answer is the covered part plus one S1 line). The candidate list for the founder and advisor is `docs/review/partial_valid_candidates.md`: **15 rows, `q18_09657` plus the 14 broad-heuristic gold-FALSE rows, in 2 batches of 10.** Nothing is relabelled until the verdicts are recorded.
+**Sealed v21 PARTIAL block bar (founder-set): PARTIAL pass-rate >= 0.80** (section 3's N2 row proposed this; it is now the accepted bar). **Conversation additions: accepted** (one `K_live` conversation per spurious-tail id, expecting no S1 line).
+**Not yet signed: this addendum becomes a pre-registration only when the founder signs it, dated, before any v21 result exists.**

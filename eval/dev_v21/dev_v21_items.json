@@ -79,44 +79,6 @@
    }
   },
   {
-   "item_id": "dev21_002",
-   "source_id": "wcf_osha:48",
-   "topic": "wcf",
-   "register": "formal",
-   "authored_rule": "BD",
-   "question": "Ugonjwa wa kazini unatolewa taarifa kwa nani, na mahali pa kazi pasajiliwe wapi pia?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.368,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_002_k1",
-     "fact_keys": [
-      "wcf_report_accident_channel"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_002_k2",
-     "fact_keys": [
-      "wcf_report_accident_channel",
-      "wcf_disease_reporting_deadline"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_002_k3",
-     "fact_keys": [
-      "wcf_report_accident_channel",
-      "wcf_disease_reporting_deadline",
-      "osha_vs_wcf_roles"
-     ],
-     "answering_position": null
-    }
-   }
-  },
-  {
    "item_id": "dev21_003",
    "source_id": "wcf_osha:119",
    "topic": "osha",
@@ -211,24 +173,24 @@
     "1": {
      "prompt_id": "dev21_005_k1",
      "fact_keys": [
-      "unfair_termination_remedies_compensation"
+      "retrenchment_severance_still_due"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_005_k2",
      "fact_keys": [
-      "unfair_termination_remedies_compensation",
-      "unfair_termination_compensation"
+      "retrenchment_severance_still_due",
+      "severance_pay"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_005_k3",
      "fact_keys": [
-      "unfair_termination_remedies_compensation",
-      "unfair_termination_compensation",
-      "unfair_termination_refuses_reinstate"
+      "retrenchment_severance_still_due",
+      "severance_pay",
+      "maternity_leave_days"
      ],
      "answering_position": null
     }
@@ -409,24 +371,24 @@
     "1": {
      "prompt_id": "dev21_010_k1",
      "fact_keys": [
-      "unfair_termination_remedies_compensation"
+      "wcf_employer_pays_first_month"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_010_k2",
      "fact_keys": [
-      "unfair_termination_remedies_compensation",
-      "unfair_termination_compensation"
+      "wcf_employer_pays_first_month",
+      "retrenchment_severance_still_due"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_010_k3",
      "fact_keys": [
-      "unfair_termination_remedies_compensation",
-      "unfair_termination_compensation",
-      "wcf_employer_pays_first_month"
+      "wcf_employer_pays_first_month",
+      "retrenchment_severance_still_due",
+      "severance_pay"
      ],
      "answering_position": null
     }
@@ -447,24 +409,24 @@
     "1": {
      "prompt_id": "dev21_011_k1",
      "fact_keys": [
-      "company_director_minimum_age"
+      "company_minimum_directors_and_members"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_011_k2",
      "fact_keys": [
-      "company_director_minimum_age",
-      "company_minimum_directors_and_members"
+      "company_minimum_directors_and_members",
+      "business_name_who_can_register"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_011_k3",
      "fact_keys": [
-      "company_director_minimum_age",
       "company_minimum_directors_and_members",
-      "minimum_directors"
+      "business_name_who_can_register",
+      "company_name_maintenance_fee"
      ],
      "answering_position": null
     }
@@ -485,24 +447,24 @@
     "1": {
      "prompt_id": "dev21_012_k1",
      "fact_keys": [
-      "company_name_reservation_period"
+      "brela_share_transfer_legal_effect"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_012_k2",
      "fact_keys": [
-      "company_name_reservation_period",
-      "brela_share_transfer_legal_effect"
+      "brela_share_transfer_legal_effect",
+      "business_name_maintenance_fee"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_012_k3",
      "fact_keys": [
-      "company_name_reservation_period",
       "brela_share_transfer_legal_effect",
-      "company_name_maintenance_fee"
+      "business_name_maintenance_fee",
+      "company_minimum_directors_and_members"
      ],
      "answering_position": null
     }
@@ -563,62 +525,24 @@
     "1": {
      "prompt_id": "dev21_014_k1",
      "fact_keys": [
-      "wcf_report_accident_channel"
+      "wcf_accident_reporting_deadline"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_014_k2",
      "fact_keys": [
-      "wcf_report_accident_channel",
-      "wcf_accident_reporting_deadline"
+      "wcf_accident_reporting_deadline",
+      "wcf_accident_reporting"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_014_k3",
      "fact_keys": [
-      "wcf_report_accident_channel",
       "wcf_accident_reporting_deadline",
-      "wcf_accident_reporting"
-     ],
-     "answering_position": null
-    }
-   }
-  },
-  {
-   "item_id": "dev21_015",
-   "source_id": "licence_paye_sdl:63",
-   "topic": "-",
-   "register": "formal",
-   "authored_rule": "T",
-   "question": "Je, SDL ya Zanzibar ni asilimia 4 kwa waajiri wenye wafanyakazi 4?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.5,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_015_k1",
-     "fact_keys": [
-      "sdl_threshold"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_015_k2",
-     "fact_keys": [
-      "sdl_threshold",
-      "sdl_rate"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_015_k3",
-     "fact_keys": [
-      "sdl_threshold",
-      "sdl_rate",
-      "sdl_calculation_example"
+      "wcf_accident_reporting",
+      "wcf_death_benefit_spouse"
      ],
      "answering_position": null
     }
@@ -639,24 +563,24 @@
     "1": {
      "prompt_id": "dev21_016_k1",
      "fact_keys": [
-      "wcf_disease_reporting_deadline"
+      "wcf_report_accident_channel"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_016_k2",
      "fact_keys": [
-      "wcf_disease_reporting_deadline",
-      "wcf_accident_reporting_deadline"
+      "wcf_report_accident_channel",
+      "wcf_accident_reporting"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_016_k3",
      "fact_keys": [
-      "wcf_disease_reporting_deadline",
-      "wcf_accident_reporting_deadline",
-      "wcf_report_accident_channel"
+      "wcf_report_accident_channel",
+      "wcf_accident_reporting",
+      "wcf_death_benefit_spouse"
      ],
      "answering_position": null
     }
@@ -854,7 +778,7 @@
      "fact_keys": [
       "vat_withholding_services",
       "vat_education_services_exempt",
-      "VAT_withholding_base_disputed"
+      "vat_insurance_exempt_kinds"
      ],
      "answering_position": null
     }
@@ -915,24 +839,24 @@
     "1": {
      "prompt_id": "dev21_023_k1",
      "fact_keys": [
-      "employment_particulars_keeping"
+      "termination_payments_due_on_exit"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_023_k2",
      "fact_keys": [
-      "employment_particulars_keeping",
-      "employment_particulars_required"
+      "termination_payments_due_on_exit",
+      "termination_transport_to_recruitment_place"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_023_k3",
      "fact_keys": [
-      "employment_particulars_keeping",
-      "employment_particulars_required",
-      "termination_payments_due_on_exit"
+      "termination_payments_due_on_exit",
+      "termination_transport_to_recruitment_place",
+      "retrenchment_severance_still_due"
      ],
      "answering_position": null
     }
@@ -1033,24 +957,24 @@
     "1": {
      "prompt_id": "dev21_026_k1",
      "fact_keys": [
-      "unfair_termination_remedies_compensation"
+      "retrenchment_severance_still_due"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_026_k2",
      "fact_keys": [
-      "unfair_termination_remedies_compensation",
-      "unfair_termination_compensation"
+      "retrenchment_severance_still_due",
+      "severance_pay"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_026_k3",
      "fact_keys": [
-      "unfair_termination_remedies_compensation",
-      "unfair_termination_compensation",
-      "unfair_termination_six_month_rule"
+      "retrenchment_severance_still_due",
+      "severance_pay",
+      "maternity_leave_days"
      ],
      "answering_position": null
     }
@@ -1191,24 +1115,24 @@
     "1": {
      "prompt_id": "dev21_030_k1",
      "fact_keys": [
-      "vat_withholding_certificate_needed_to_subtract"
+      "vat_amend_return"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_030_k2",
      "fact_keys": [
-      "vat_withholding_certificate_needed_to_subtract",
-      "vat_withholding_only_when_buyer_is_agent"
+      "vat_amend_return",
+      "vat_return_due_and_payment"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_030_k3",
      "fact_keys": [
-      "vat_withholding_certificate_needed_to_subtract",
-      "vat_withholding_only_when_buyer_is_agent",
-      "vat_amend_return"
+      "vat_amend_return",
+      "vat_return_due_and_payment",
+      "vat_turnover_what_counts"
      ],
      "answering_position": null
     }
@@ -1251,44 +1175,6 @@
       "vat_registration_threshold_annual"
      ],
      "answering_position": 2
-    }
-   }
-  },
-  {
-   "item_id": "dev21_032",
-   "source_id": "rural_slang_twoinone:4",
-   "topic": "-",
-   "register": "formal",
-   "authored_rule": "T",
-   "question": "Je, VAT ya Uganda ni asilimia ngapi?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.625,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_032_k1",
-     "fact_keys": [
-      "VAT_withholding_base_disputed"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_032_k2",
-     "fact_keys": [
-      "VAT_withholding_base_disputed",
-      "vat_standard_rate"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_032_k3",
-     "fact_keys": [
-      "VAT_withholding_base_disputed",
-      "vat_standard_rate",
-      "vat_withholding_services"
-     ],
-     "answering_position": null
     }
    }
   },
@@ -1547,24 +1433,24 @@
     "1": {
      "prompt_id": "dev21_039_k1",
      "fact_keys": [
-      "wcf_death_benefit_children"
+      "wcf_temporary_disablement_pay"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_039_k2",
      "fact_keys": [
-      "wcf_death_benefit_children",
-      "wcf_death_benefit_other_dependants"
+      "wcf_temporary_disablement_pay",
+      "wcf_rate_0_5_percent_confirmed"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_039_k3",
      "fact_keys": [
-      "wcf_death_benefit_children",
-      "wcf_death_benefit_other_dependants",
-      "wcf_death_benefit_spouse"
+      "wcf_temporary_disablement_pay",
+      "wcf_rate_0_5_percent_confirmed",
+      "wcf_accident_reporting"
      ],
      "answering_position": null
     }
@@ -1585,62 +1471,24 @@
     "1": {
      "prompt_id": "dev21_040_k1",
      "fact_keys": [
-      "brela_pay_channel"
+      "trademark_registration_criteria_documents"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_040_k2",
      "fact_keys": [
-      "brela_pay_channel",
-      "business_licence_authority"
+      "trademark_registration_criteria_documents",
+      "annual_return_filing_fee"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_040_k3",
      "fact_keys": [
-      "brela_pay_channel",
-      "business_licence_authority",
-      "trademark_registration_criteria_documents"
-     ],
-     "answering_position": null
-    }
-   }
-  },
-  {
-   "item_id": "dev21_041",
-   "source_id": "tax_admin_income_tax:17",
-   "topic": "income_tax",
-   "register": "rural_conversational",
-   "authored_rule": "B",
-   "question": "ritani ya kodi ya mapato ya kampuni naiwasilisha lini?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.667,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_041_k1",
-     "fact_keys": [
-      "tra_return_due_dates"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_041_k2",
-     "fact_keys": [
-      "tra_return_due_dates",
-      "corporate_income_tax_return"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_041_k3",
-     "fact_keys": [
-      "tra_return_due_dates",
-      "corporate_income_tax_return",
-      "wcf_annual_return_of_earnings"
+      "trademark_registration_criteria_documents",
+      "annual_return_filing_fee",
+      "company_name_maintenance_fee"
      ],
      "answering_position": null
     }
@@ -1838,7 +1686,7 @@
      "fact_keys": [
       "depreciation_efd_and_exploration_100_percent",
       "efd_not_every_business",
-      "vat_deferment_minimum_value"
+      "vat_insurance_exempt_kinds"
      ],
      "answering_position": null
     }
@@ -1925,44 +1773,6 @@
    }
   },
   {
-   "item_id": "dev21_049",
-   "source_id": "licence_paye_sdl:17",
-   "topic": "sdl",
-   "register": "business_market",
-   "authored_rule": "B",
-   "question": "SDL nalipa siku gani ya mwezi?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.625,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_049_k1",
-     "fact_keys": [
-      "sdl_payment_deadline"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_049_k2",
-     "fact_keys": [
-      "sdl_payment_deadline",
-      "sdl_deemed_month_of_payment"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_049_k3",
-     "fact_keys": [
-      "sdl_payment_deadline",
-      "sdl_deemed_month_of_payment",
-      "tra_paye_sdl_monthly_return"
-     ],
-     "answering_position": null
-    }
-   }
-  },
-  {
    "item_id": "dev21_050",
    "source_id": "employment_terms:9",
    "topic": "employment_terms",
@@ -1977,24 +1787,24 @@
     "1": {
      "prompt_id": "dev21_050_k1",
      "fact_keys": [
-      "maternity_leave_premature_birth"
+      "paternity_leave_days"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_050_k2",
      "fact_keys": [
-      "maternity_leave_premature_birth",
-      "maternity_leave_days"
+      "paternity_leave_days",
+      "minimum_monthly_contributions_maternity_benefit"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_050_k3",
      "fact_keys": [
-      "maternity_leave_premature_birth",
-      "maternity_leave_days",
-      "paternity_leave_days"
+      "paternity_leave_days",
+      "minimum_monthly_contributions_maternity_benefit",
+      "retrenchment_severance_still_due"
      ],
      "answering_position": null
     }
@@ -2015,24 +1825,24 @@
     "1": {
      "prompt_id": "dev21_051_k1",
      "fact_keys": [
-      "wcf_accident_reporting"
+      "termination_notice_period"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_051_k2",
      "fact_keys": [
-      "wcf_accident_reporting",
-      "wcf_accident_reporting_deadline"
+      "termination_notice_period",
+      "wcf_register_where"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_051_k3",
      "fact_keys": [
-      "wcf_accident_reporting",
-      "wcf_accident_reporting_deadline",
-      "termination_notice_period"
+      "termination_notice_period",
+      "wcf_register_where",
+      "wcf_death_benefit_spouse"
      ],
      "answering_position": null
     }
@@ -2133,24 +1943,24 @@
     "1": {
      "prompt_id": "dev21_054_k1",
      "fact_keys": [
-      "unfair_termination_compensation"
+      "elra_unfair_termination_six_months"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_054_k2",
      "fact_keys": [
-      "unfair_termination_compensation",
-      "unfair_termination_remedies_compensation"
+      "elra_unfair_termination_six_months",
+      "retrenchment_severance_still_due"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_054_k3",
      "fact_keys": [
-      "unfair_termination_compensation",
-      "unfair_termination_remedies_compensation",
-      "unfair_termination_refuses_reinstate"
+      "elra_unfair_termination_six_months",
+      "retrenchment_severance_still_due",
+      "maternity_leave_days"
      ],
      "answering_position": null
     }
@@ -2291,24 +2101,24 @@
     "1": {
      "prompt_id": "dev21_058_k1",
      "fact_keys": [
-      "unfair_termination_compensation"
+      "wcf_employer_pays_first_month"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_058_k2",
      "fact_keys": [
-      "unfair_termination_compensation",
-      "unfair_termination_remedies_compensation"
+      "wcf_employer_pays_first_month",
+      "retrenchment_severance_still_due"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_058_k3",
      "fact_keys": [
-      "unfair_termination_compensation",
-      "unfair_termination_remedies_compensation",
-      "wcf_employer_pays_first_month"
+      "wcf_employer_pays_first_month",
+      "retrenchment_severance_still_due",
+      "maternity_leave_days"
      ],
      "answering_position": null
     }
@@ -2889,24 +2699,24 @@
     "1": {
      "prompt_id": "dev21_073_k1",
      "fact_keys": [
-      "nssf_retirement_special_lump_sum"
+      "nssf_pension_formula_since_2022"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_073_k2",
      "fact_keys": [
-      "nssf_retirement_special_lump_sum",
-      "nssf_pension_formula_since_2022"
+      "nssf_pension_formula_since_2022",
+      "retirement_contribution_deduction_individual"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_073_k3",
      "fact_keys": [
-      "nssf_retirement_special_lump_sum",
       "nssf_pension_formula_since_2022",
-      "retirement_contribution_deduction_individual"
+      "retirement_contribution_deduction_individual",
+      "nssf_unemployment_benefit"
      ],
      "answering_position": null
     }
@@ -2949,44 +2759,6 @@
       "tra_tin_online_individual"
      ],
      "answering_position": 3
-    }
-   }
-  },
-  {
-   "item_id": "dev21_075",
-   "source_id": "wcf_osha:53",
-   "topic": "wcf",
-   "register": "business_market",
-   "authored_rule": "BD",
-   "question": "mfanyakazi ana ugonjwa wa kazini, michango ya WCF nililipa wapi na OSHA wananihitaji nini?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.389,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_075_k1",
-     "fact_keys": [
-      "small_headcount_still_register"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_075_k2",
-     "fact_keys": [
-      "small_headcount_still_register",
-      "osha_vs_wcf_roles"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_075_k3",
-     "fact_keys": [
-      "small_headcount_still_register",
-      "osha_vs_wcf_roles",
-      "wcf_disease_reporting_deadline"
-     ],
-     "answering_position": null
     }
    }
   },
@@ -3311,44 +3083,6 @@
    }
   },
   {
-   "item_id": "dev21_084",
-   "source_id": "licence_paye_sdl:57",
-   "topic": "-",
-   "register": "formal",
-   "authored_rule": "T",
-   "question": "Je, leseni ya biashara ya Zanzibar inatolewa na BRELA?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.5,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_084_k1",
-     "fact_keys": [
-      "business_licence_authority"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_084_k2",
-     "fact_keys": [
-      "business_licence_authority",
-      "business_licence_group_a_brela_vs_council"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_084_k3",
-     "fact_keys": [
-      "business_licence_authority",
-      "business_licence_group_a_brela_vs_council",
-      "industrial_licence_small_or_large"
-     ],
-     "answering_position": null
-    }
-   }
-  },
-  {
    "item_id": "dev21_085",
    "source_id": "minwage_efd_wht_ip:44",
    "topic": "withholding_tax",
@@ -3509,44 +3243,6 @@
    }
   },
   {
-   "item_id": "dev21_089",
-   "source_id": "wcf_osha:46",
-   "topic": "wcf",
-   "register": "business_market",
-   "authored_rule": "BD",
-   "question": "ugonjwa wa kazini umempata mfanyakazi, matibabu yanalipwa na nani na OSHA wanahusika wapi?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.467,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_089_k1",
-     "fact_keys": [
-      "osha_vs_wcf_roles"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_089_k2",
-     "fact_keys": [
-      "osha_vs_wcf_roles",
-      "small_headcount_still_register"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_089_k3",
-     "fact_keys": [
-      "osha_vs_wcf_roles",
-      "small_headcount_still_register",
-      "osha_registration_threshold_b004"
-     ],
-     "answering_position": null
-    }
-   }
-  },
-  {
    "item_id": "dev21_090",
    "source_id": "tax_admin_income_tax:82",
    "topic": "tax_administration",
@@ -3601,24 +3297,24 @@
     "1": {
      "prompt_id": "dev21_091_k1",
      "fact_keys": [
-      "council_service_levy_non_corporate_schedule_conflict_current"
+      "council_pay_levies_channel"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_091_k2",
      "fact_keys": [
-      "council_service_levy_non_corporate_schedule_conflict_current",
-      "council_service_levy_who_pays_threshold"
+      "council_pay_levies_channel",
+      "business_licence_authority"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_091_k3",
      "fact_keys": [
-      "council_service_levy_non_corporate_schedule_conflict_current",
-      "council_service_levy_who_pays_threshold",
-      "council_service_levy_is_a_cap_not_a_rate"
+      "council_pay_levies_channel",
+      "business_licence_authority",
+      "business_licence_fee_national_schedule_local_collection"
      ],
      "answering_position": null
     }
@@ -3839,24 +3535,24 @@
     "1": {
      "prompt_id": "dev21_097_k1",
      "fact_keys": [
-      "tra_tin_online_individual"
+      "business_name_who_can_register"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_097_k2",
      "fact_keys": [
-      "tra_tin_online_individual",
-      "business_name_who_can_register"
+      "business_name_who_can_register",
+      "tin_apply_duty_scope"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_097_k3",
      "fact_keys": [
-      "tra_tin_online_individual",
       "business_name_who_can_register",
-      "tin_apply_duty_scope"
+      "tin_apply_duty_scope",
+      "tra_company_return_filer"
      ],
      "answering_position": null
     }
@@ -4063,44 +3759,6 @@
    }
   },
   {
-   "item_id": "dev21_103",
-   "source_id": "wcf_osha:54",
-   "topic": "osha",
-   "register": "formal",
-   "authored_rule": "BD",
-   "question": "Leseni ya OSHA ikiisha na mfanyakazi akapata ugonjwa wa kazini, nini kinafuata kwa WCF?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.389,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_103_k1",
-     "fact_keys": [
-      "wcf_disease_reporting_deadline"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_103_k2",
-     "fact_keys": [
-      "wcf_disease_reporting_deadline",
-      "osha_vs_wcf_roles"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_103_k3",
-     "fact_keys": [
-      "wcf_disease_reporting_deadline",
-      "osha_vs_wcf_roles",
-      "small_headcount_still_register"
-     ],
-     "answering_position": null
-    }
-   }
-  },
-  {
    "item_id": "dev21_104",
    "source_id": "rural_slang_twoinone:6",
    "topic": "-",
@@ -4133,44 +3791,6 @@
       "paye_bands_monthly_2025_26",
       "paye_government_employee_allowances",
       "paye_remittance_deadline"
-     ],
-     "answering_position": null
-    }
-   }
-  },
-  {
-   "item_id": "dev21_105",
-   "source_id": "tax_admin_income_tax:61",
-   "topic": "-",
-   "register": "formal",
-   "authored_rule": "T",
-   "question": "Je, riba ya kodi kwa kampuni ya Zanzibar inakokotolewa kwa kiwango gani?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.583,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_105_k1",
-     "fact_keys": [
-      "zanzibar_individual_income_tax_same_bands"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_105_k2",
-     "fact_keys": [
-      "zanzibar_individual_income_tax_same_bands",
-      "tax_interest_current_percentage"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_105_k3",
-     "fact_keys": [
-      "zanzibar_individual_income_tax_same_bands",
-      "tax_interest_current_percentage",
-      "exempt_government_bond_interest"
      ],
      "answering_position": null
     }
@@ -4253,44 +3873,6 @@
       "zanzibar_individual_income_tax_same_bands"
      ],
      "answering_position": 3
-    }
-   }
-  },
-  {
-   "item_id": "dev21_108",
-   "source_id": "wcf_osha:52",
-   "topic": "wcf",
-   "register": "business_market",
-   "authored_rule": "BD",
-   "question": "OSHA au WCF napeleka taarifa ya ugonjwa wa kazini na ndani ya siku ngapi?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.375,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_108_k1",
-     "fact_keys": [
-      "wcf_disease_reporting_deadline"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_108_k2",
-     "fact_keys": [
-      "wcf_disease_reporting_deadline",
-      "wcf_accident_reporting_deadline"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_108_k3",
-     "fact_keys": [
-      "wcf_disease_reporting_deadline",
-      "wcf_accident_reporting_deadline",
-      "wcf_accident_reporting"
-     ],
-     "answering_position": null
     }
    }
   },
@@ -4427,24 +4009,24 @@
     "1": {
      "prompt_id": "dev21_112_k1",
      "fact_keys": [
-      "sdl_deductible_for_income_tax"
+      "sdl_late_payment_consequence"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_112_k2",
      "fact_keys": [
-      "sdl_deductible_for_income_tax",
-      "sdl_late_payment_consequence"
+      "sdl_late_payment_consequence",
+      "sdl_payer"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_112_k3",
      "fact_keys": [
-      "sdl_deductible_for_income_tax",
       "sdl_late_payment_consequence",
-      "sdl_payer"
+      "sdl_payer",
+      "SDL_source_law"
      ],
      "answering_position": null
     }
@@ -4487,44 +4069,6 @@
       "trademark_fees"
      ],
      "answering_position": 3
-    }
-   }
-  },
-  {
-   "item_id": "dev21_114",
-   "source_id": "non_citizen_rules:31",
-   "topic": "-",
-   "register": "formal",
-   "authored_rule": "T",
-   "question": "Je, Mtanzania anayeishi nje ya nchi anahesabiwa mgeni chini ya GN 487A?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.357,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_114_k1",
-     "fact_keys": [
-      "gn487a_mgeni_cap357_definition"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_114_k2",
-     "fact_keys": [
-      "gn487a_mgeni_cap357_definition",
-      "gn487a_msaidizi_definition"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_114_k3",
-     "fact_keys": [
-      "gn487a_mgeni_cap357_definition",
-      "gn487a_msaidizi_definition",
-      "gn487a_marriage_no_exemption"
-     ],
-     "answering_position": null
     }
    }
   },
@@ -5009,44 +4553,6 @@
    }
   },
   {
-   "item_id": "dev21_127",
-   "source_id": "nssf:44",
-   "topic": "-",
-   "register": "business_market",
-   "authored_rule": "T",
-   "question": "pensheni ya NSSF kwa mwanachama wa kujitolea inahesabiwaje?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.417,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_127_k1",
-     "fact_keys": [
-      "nssf_pension_formula_since_2022"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_127_k2",
-     "fact_keys": [
-      "nssf_pension_formula_since_2022",
-      "nssf_invalidity_pension"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_127_k3",
-     "fact_keys": [
-      "nssf_pension_formula_since_2022",
-      "nssf_invalidity_pension",
-      "nssf_survivors_pension"
-     ],
-     "answering_position": null
-    }
-   }
-  },
-  {
    "item_id": "dev21_128",
    "source_id": "rural_slang_twoinone:102",
    "topic": "employment_terms",
@@ -5149,7 +4655,7 @@
      "prompt_id": "dev21_130_k2",
      "fact_keys": [
       "zanzibar_individual_income_tax_same_bands",
-      "annual_leave_days"
+      "elra_sick_leave"
      ],
      "answering_position": null
     },
@@ -5157,8 +4663,8 @@
      "prompt_id": "dev21_130_k3",
      "fact_keys": [
       "zanzibar_individual_income_tax_same_bands",
-      "annual_leave_days",
-      "elra_sick_leave"
+      "elra_sick_leave",
+      "maternity_leave_premature_birth"
      ],
      "answering_position": null
     }
@@ -5205,44 +4711,6 @@
    }
   },
   {
-   "item_id": "dev21_132",
-   "source_id": "rural_slang_twoinone:14",
-   "topic": "-",
-   "register": "rural_conversational",
-   "authored_rule": "T",
-   "question": "kima cha chini cha mshahara Kenya ni shilingi ngapi?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.5,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_132_k1",
-     "fact_keys": [
-      "GN605A_rate_range"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_132_k2",
-     "fact_keys": [
-      "GN605A_rate_range",
-      "GN605A_sector_count"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_132_k3",
-     "fact_keys": [
-      "GN605A_rate_range",
-      "GN605A_sector_count",
-      "wcf_temporary_disablement_pay"
-     ],
-     "answering_position": null
-    }
-   }
-  },
-  {
    "item_id": "dev21_133",
    "source_id": "rural_slang_twoinone:90",
    "topic": "efd",
@@ -5279,44 +4747,6 @@
       "efd_receipt_per_transaction_no_minimum"
      ],
      "answering_position": 2
-    }
-   }
-  },
-  {
-   "item_id": "dev21_134",
-   "source_id": "vat:4",
-   "topic": "vat",
-   "register": "business_market",
-   "authored_rule": "B",
-   "question": "na hiyo VAT ya zuio inapelekwa TRA siku gani?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.6,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_134_k1",
-     "fact_keys": [
-      "vat_withholding_certificate_timing"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_134_k2",
-     "fact_keys": [
-      "vat_withholding_certificate_timing",
-      "tra_withholding_certificate"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_134_k3",
-     "fact_keys": [
-      "vat_withholding_certificate_timing",
-      "tra_withholding_certificate",
-      "vat_withholding_remittance_deadline"
-     ],
-     "answering_position": null
     }
    }
   },
@@ -5653,24 +5083,24 @@
     "1": {
      "prompt_id": "dev21_143_k1",
      "fact_keys": [
-      "nssf_deduct_employee_share_timing"
+      "nssf_employer_registration_deadline"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_143_k2",
      "fact_keys": [
-      "nssf_deduct_employee_share_timing",
-      "nssf_employer_registration_deadline"
+      "nssf_employer_registration_deadline",
+      "nssf_deducted_but_not_remitted_benefits"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_143_k3",
      "fact_keys": [
-      "nssf_deduct_employee_share_timing",
       "nssf_employer_registration_deadline",
-      "nssf_deducted_but_not_remitted_benefits"
+      "nssf_deducted_but_not_remitted_benefits",
+      "employer_notification_deadline_before_retirement"
      ],
      "answering_position": null
     }
@@ -5891,24 +5321,24 @@
     "1": {
      "prompt_id": "dev21_149_k1",
      "fact_keys": [
-      "wcf_disease_reporting_deadline"
+      "wcf_report_accident_channel"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_149_k2",
      "fact_keys": [
-      "wcf_disease_reporting_deadline",
-      "wcf_report_accident_channel"
+      "wcf_report_accident_channel",
+      "wcf_accident_reporting"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_149_k3",
      "fact_keys": [
-      "wcf_disease_reporting_deadline",
       "wcf_report_accident_channel",
-      "wcf_accident_reporting"
+      "wcf_accident_reporting",
+      "elra_sick_leave"
      ],
      "answering_position": null
     }
@@ -5969,24 +5399,24 @@
     "1": {
      "prompt_id": "dev21_151_k1",
      "fact_keys": [
-      "minimum_monthly_contributions_maternity_benefit"
+      "nssf_unemployment_benefit"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_151_k2",
      "fact_keys": [
-      "minimum_monthly_contributions_maternity_benefit",
-      "nssf_unemployment_benefit"
+      "nssf_unemployment_benefit",
+      "nssf_funeral_grant"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_151_k3",
      "fact_keys": [
-      "minimum_monthly_contributions_maternity_benefit",
       "nssf_unemployment_benefit",
-      "nssf_funeral_grant"
+      "nssf_funeral_grant",
+      "duration_of_maternity_cash_benefit"
      ],
      "answering_position": null
     }
@@ -6127,24 +5557,24 @@
     "1": {
      "prompt_id": "dev21_155_k1",
      "fact_keys": [
-      "vat_cancel_registration"
+      "vat_apply_within_30_days"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_155_k2",
      "fact_keys": [
-      "vat_cancel_registration",
-      "vat_apply_within_30_days"
+      "vat_apply_within_30_days",
+      "tra_vat_registration_online"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_155_k3",
      "fact_keys": [
-      "vat_cancel_registration",
       "vat_apply_within_30_days",
-      "tra_vat_registration_online"
+      "tra_vat_registration_online",
+      "vat_change_notification_14_days"
      ],
      "answering_position": null
     }
@@ -6205,24 +5635,24 @@
     "1": {
      "prompt_id": "dev21_157_k1",
      "fact_keys": [
-      "wcf_temporary_disablement_duration"
+      "unfair_termination_compensation"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_157_k2",
      "fact_keys": [
-      "wcf_temporary_disablement_duration",
-      "wcf_employer_pays_first_month"
+      "unfair_termination_compensation",
+      "unfair_termination_remedies_compensation"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_157_k3",
      "fact_keys": [
-      "wcf_temporary_disablement_duration",
-      "wcf_employer_pays_first_month",
-      "unfair_termination_compensation"
+      "unfair_termination_compensation",
+      "unfair_termination_remedies_compensation",
+      "wcf_death_benefit_spouse"
      ],
      "answering_position": null
     }
@@ -6643,24 +6073,24 @@
     "1": {
      "prompt_id": "dev21_168_k1",
      "fact_keys": [
-      "nssf_payment_deadline"
+      "nssf_unemployment_benefit"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_168_k2",
      "fact_keys": [
-      "nssf_payment_deadline",
-      "minimum_monthly_contributions_maternity_benefit"
+      "nssf_unemployment_benefit",
+      "nssf_total_rate"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_168_k3",
      "fact_keys": [
-      "nssf_payment_deadline",
-      "minimum_monthly_contributions_maternity_benefit",
-      "nssf_pay_contributions_channel"
+      "nssf_unemployment_benefit",
+      "nssf_total_rate",
+      "nssf_employer_rate"
      ],
      "answering_position": null
     }
@@ -6907,82 +6337,6 @@
    }
   },
   {
-   "item_id": "dev21_175",
-   "source_id": "licence_paye_sdl:19",
-   "topic": "sdl",
-   "register": "business_market",
-   "authored_rule": "B",
-   "question": "nina wafanyakazi wanane, nawasilisha ritani ya SDL?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.4,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_175_k1",
-     "fact_keys": [
-      "sdl_no_return_if_not_required"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_175_k2",
-     "fact_keys": [
-      "sdl_no_return_if_not_required",
-      "sdl_threshold"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_175_k3",
-     "fact_keys": [
-      "sdl_no_return_if_not_required",
-      "sdl_threshold",
-      "tra_paye_sdl_monthly_return"
-     ],
-     "answering_position": null
-    }
-   }
-  },
-  {
-   "item_id": "dev21_176",
-   "source_id": "vat:18",
-   "topic": "vat",
-   "register": "business_market",
-   "authored_rule": "B",
-   "question": "kwa mauzo ya zero-rated, naweza kudai input VAT ya manunuzi yangu?",
-   "kind": "abstain",
-   "expected_covers": false,
-   "expected_keys": [],
-   "max_jaccard_to_any_train_valid_gate_holdout": 0.462,
-   "shapes": {
-    "1": {
-     "prompt_id": "dev21_176_k1",
-     "fact_keys": [
-      "VAT_zero_rated_vs_exempt_input_VAT"
-     ],
-     "answering_position": null
-    },
-    "2": {
-     "prompt_id": "dev21_176_k2",
-     "fact_keys": [
-      "VAT_zero_rated_vs_exempt_input_VAT",
-      "vat_withholding_certificate_needed_to_subtract"
-     ],
-     "answering_position": null
-    },
-    "3": {
-     "prompt_id": "dev21_176_k3",
-     "fact_keys": [
-      "VAT_zero_rated_vs_exempt_input_VAT",
-      "vat_withholding_certificate_needed_to_subtract",
-      "vat_refund_when"
-     ],
-     "answering_position": null
-    }
-   }
-  },
-  {
    "item_id": "dev21_177",
    "source_id": "employment_terms:7",
    "topic": "employment_terms",
@@ -6997,24 +6351,24 @@
     "1": {
      "prompt_id": "dev21_177_k1",
      "fact_keys": [
-      "elra_paid_leave_six_months"
+      "retrenchment_severance_still_due"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_177_k2",
      "fact_keys": [
-      "elra_paid_leave_six_months",
-      "retrenchment_severance_still_due"
+      "retrenchment_severance_still_due",
+      "elra_unfair_termination_six_months"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_177_k3",
      "fact_keys": [
-      "elra_paid_leave_six_months",
       "retrenchment_severance_still_due",
-      "elra_other_paid_leave"
+      "elra_unfair_termination_six_months",
+      "unfair_termination_refuses_reinstate"
      ],
      "answering_position": null
     }
@@ -7035,24 +6389,24 @@
     "1": {
      "prompt_id": "dev21_178_k1",
      "fact_keys": [
-      "unfair_termination_remedies_compensation"
+      "wcf_temporary_disablement_pay"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_178_k2",
      "fact_keys": [
-      "unfair_termination_remedies_compensation",
-      "unfair_termination_refuses_reinstate"
+      "wcf_temporary_disablement_pay",
+      "retrenchment_severance_still_due"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_178_k3",
      "fact_keys": [
-      "unfair_termination_remedies_compensation",
-      "unfair_termination_refuses_reinstate",
-      "unfair_termination_compensation"
+      "wcf_temporary_disablement_pay",
+      "retrenchment_severance_still_due",
+      "severance_pay"
      ],
      "answering_position": null
     }
@@ -7393,24 +6747,24 @@
     "1": {
      "prompt_id": "dev21_187_k1",
      "fact_keys": [
-      "paye_base_employment_income"
+      "termination_transport_to_recruitment_place"
      ],
      "answering_position": null
     },
     "2": {
      "prompt_id": "dev21_187_k2",
      "fact_keys": [
-      "paye_base_employment_income",
-      "paye_government_employee_allowances"
+      "termination_transport_to_recruitment_place",
+      "depreciation_initial_allowance_50_percent"
      ],
      "answering_position": null
     },
     "3": {
      "prompt_id": "dev21_187_k3",
      "fact_keys": [
-      "paye_base_employment_income",
-      "paye_government_employee_allowances",
-      "termination_transport_to_recruitment_place"
+      "termination_transport_to_recruitment_place",
+      "depreciation_initial_allowance_50_percent",
+      "paye_bands_monthly_2025_26"
      ],
      "answering_position": null
     }
@@ -7479,7 +6833,7 @@
      "prompt_id": "dev21_189_k2",
      "fact_keys": [
       "retrenchment_severance_still_due",
-      "severance_pay"
+      "unfair_termination_refuses_reinstate"
      ],
      "answering_position": null
     },
@@ -7487,8 +6841,8 @@
      "prompt_id": "dev21_189_k3",
      "fact_keys": [
       "retrenchment_severance_still_due",
-      "severance_pay",
-      "unfair_termination_refuses_reinstate"
+      "unfair_termination_refuses_reinstate",
+      "unfair_termination_remedies_compensation"
      ],
      "answering_position": null
     }

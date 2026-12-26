@@ -6,7 +6,7 @@
 ARM A (the pilot): 1,104 ADDED rows, nothing removed from v20 (P2). Every row is a committed v19 / v20 train row or a re-render of one (no authored wording, no sealed text, no DEV text):
   P1  551  healthy v19 one-fact answer rows that v20 did not carry (covers true, every fact still in the served index)
   P2  318  one-fact renders of healthy v19 AN12 rows (the answering fact shown alone; the answer is verbatim that fact or a sentence of it)
-  P3  173  the SAME one-fact abstain wordings of v20 shown with 2 facts (the extra fact: the next NON-answering row of the production top-4 of the mining result)
+  P3  173  the SAME one-fact abstain wordings of v20 shown with 2 facts (the extra fact: a non-answering index row of a DIFFERENT topic family than the question (advisor 2026-12-26))
   P4   62  the same shown with 3 facts (other wordings than P3)
 ARM B (the control, same count and the same token length): 1,104 healthy v19 AN12 TWO-FACT answer rows, matched to arm A's rows by token length. It adds answering skill without touching the shape-to-abstain association.
 valid.jsonl of both arms is v20's valid file BYTE FOR BYTE (the CLEAN slice of 121 rows is the forgetting guard).
@@ -124,7 +124,7 @@ def build():
     NA = NAm.Checker()
     dropped = collections.Counter()
     nacheck = collections.Counter()
-    base_flagged_ids, replaced_ids, replaced_from = set(), [], {}
+    base_flagged_ids, replaced_ids, replaced_from, nacheck_seen = set(), [], {}, set()
     # ---- P1
     healthy1 = sorted([r for r in v19 if r["kind"] == "answer" and r["id"] not in ids20 and cov(r) and len(shown(r)) == 1 and all(f in SERVED for f in shown(r))], key=lambda r: H("p1|" + r["id"]))
     dropped["P1_candidates"] = len(healthy1)
@@ -165,43 +165,39 @@ def build():
         out = [x["key"] for x in top if x["key"] in T and not x.get("answers") and x["key"] not in have]
         return out[:need] if len(out) >= need else None
 
+    # ADVISOR 2026-12-26 (review of 102 renders: 4 BAD and 6 AMBIGUOUS bases, and 3 of 20 random un-replaced renders bad: automatic same-topic distractor selection is only about 85-90% reliable):
+    # every ADDED fact comes from a DIFFERENT topic family than the question (the original row's fact stays), and the base rows whose OWN fact the advisor read as BAD or AMBIGUOUS are dropped.
+    BASE_DROPPED = {"q20_00127", "q20_00086", "q20_00328", "q20_00708", "q20_00438", "q20_00907", "q20_00763", "q20_00528", "q20_00728", "q20_00313"}
+
     def fix_extras(r, e, need):
-        """The non-answering check on a render's ADDED facts (run on every render). Returns (keys, replaced?) or (None, False) when the row cannot be rendered cleanly: its own shown fact is flagged by the
-        audit, or no non-answering replacement exists."""
-        if not e:
+        """The added facts of a render: `need` index rows of a DIFFERENT topic family than the question that pass the non-answering rule. (None, False) when the row cannot be rendered cleanly: the advisor dropped it, its own shown fact is
+        flagged by the audit, or its topic family is unknown / no such fact exists."""
+        if r["id"] in BASE_DROPPED:
+            base_flagged_ids.add(r["id"])
+            nacheck["row_skipped_base_read_BAD_or_AMBIGUOUS_by_the_advisor"] += 1 if r["id"] not in nacheck_seen else 0
+            nacheck_seen.add(r["id"])
             return None, False
         q, qid, src, fs = r["question"], r.get("qid"), r.get("source"), shown(r)
         nacheck["renders_checked_%d" % (need + 1)] += 1
         if NA.set_flags(q, fs, qid, src)["reasons"]:
-            nacheck["row_skipped_its_own_shown_fact_is_flagged"] += 1 if r["id"] not in base_flagged_ids else 0
             base_flagged_ids.add(r["id"])
             return None, False
-        full = NA.set_flags(q, fs + [T[k] for k in e], qid, src)
-        bad = [k for k in e if not NA.fact_ok(q, k, qid, src)]
-        if not bad and not full["reasons"]:
-            return e, False
-        nacheck["renders_flagged_%d" % (need + 1)] += 1
-        have = set(e) | {r.get("distractor_key")} | {NA.key_of(f) for f in fs}
-        keep = [k for k in e if k not in bad]
-        pool = [k for k in NA.candidates(qid, r.get("topic") or "-") if k not in have and NA.fact_ok(q, k, qid, src)]
-        new = keep + pool[:need - len(keep)]
-        if len(new) < need or NA.set_flags(q, fs + [T[k] for k in new], qid, src)["reasons"]:
-            nacheck["render_dropped_no_non_answering_replacement"] += 1
+        new = NA.different_family_keys(r, need, "p3p4")
+        if not new or NA.set_flags(q, fs + [T[k] for k in new], qid, src)["reasons"]:
+            nacheck["render_dropped_no_different_family_non_answering_fact"] += 1
             return None, False
-        nacheck["added_facts_replaced_%d" % (need + 1)] += 1
-        replaced_ids.append(r["id"])
-        replaced_from[r["id"]] = list(e)
+        nacheck["added_facts_from_a_different_topic_family_%d" % (need + 1)] += 1
         return new, True
     P3, P4, used_ids = [], [], set()
     for r in ab1:
         if len(P3) < N_P3:
-            e = extras(r, 1)
+            e = [None]
             e, st = fix_extras(r, e, 1)
             if e:
                 pos = len(P3) % 2
                 fs = shown(r)
                 new = ([T[e[0]]] + fs) if pos == 0 else (fs + [T[e[0]]])
-                nr = dict(r, id=r["id"] + "_k2", messages=render(r, new), facts=new, template=str(r.get("template")) + ":pilot_k2", pilot_kind="P3_abstain_k2", pilot_src_id=r["id"], pilot_extra_keys=e, pilot_added_fact_replaced=st, pilot_replaced_from=replaced_from.get(r["id"]))
+                nr = dict(r, id=r["id"] + "_k2", messages=render(r, new), facts=new, template=str(r.get("template")) + ":pilot_k2", pilot_kind="P3_abstain_k2", pilot_src_id=r["id"], pilot_extra_keys=e, pilot_added_from="different_topic_family")
                 if ok_audit(nr):
                     P3.append(nr)
                 else:
@@ -209,14 +205,14 @@ def build():
                 used_ids.add(r["id"])
     for r in ab1:
         if len(P4) < N_P4 and r["id"] not in used_ids:
-            e = extras(r, 2)
+            e = [None]
             e, st = fix_extras(r, e, 2)
             if e:
                 fs = shown(r)
                 pos = len(P4) % 3
                 new = [T[e[0]], T[e[1]]]
                 new.insert(pos, fs[0])               # the original one-fact abstain row's fact rotates over positions 1..3
-                nr = dict(r, id=r["id"] + "_k3", messages=render(r, new), facts=new, template=str(r.get("template")) + ":pilot_k3", pilot_kind="P4_abstain_k3", pilot_src_id=r["id"], pilot_extra_keys=e, pilot_added_fact_replaced=st, pilot_replaced_from=replaced_from.get(r["id"]))
+                nr = dict(r, id=r["id"] + "_k3", messages=render(r, new), facts=new, template=str(r.get("template")) + ":pilot_k3", pilot_kind="P4_abstain_k3", pilot_src_id=r["id"], pilot_extra_keys=e, pilot_added_from="different_topic_family")
                 if ok_audit(nr):
                     P4.append(nr)
                 else:
@@ -241,7 +237,7 @@ def build():
     A.sort(key=lambda r: H("aorder|" + r["id"]))
     assert len(B) == TOTAL
     tokA, tokB = sum(la.values()), sum(lb[r["id"]] for r in B)
-    nacheck["rows_whose_own_shown_fact_is_flagged_and_were_skipped"] = len(base_flagged_ids)
+    nacheck["base_rows_skipped_total_(advisor_dropped_or_own_fact_flagged)"] = len(base_flagged_ids)
     nacheck.pop("row_skipped_its_own_shown_fact_is_flagged", None)
     return {"A": A, "B": B}, {"abstain_render_non_answering_check": dict(nacheck), "p2_renders_that_exactly_duplicate_an_existing_row": sum(1 for r in P2 if r["pilot_duplicates_an_existing_row"]), "token_len_source": tl_name, "tokens_A": tokA, "tokens_B": tokB, "token_ratio_B_over_A": round(tokB / tokA, 4), "token_ratio_B_over_A_minimum_achievable_with_1104_rows": round(sum(sorted(lb.values())[:TOTAL]) / tokA, 4), "token_match_note": "same ROW COUNT (same optimizer steps); B's extra tokens are the second fact each two-fact row carries: even the 1,104 shortest healthy AN12 rows total more than A",
                               "skipped_P2": dict(skipped), "audit_selection": dict(dropped), "P1_rows": len(P1), "P2_rows": len(P2), "abstain_share": {"pilot_rows_only": {"A": round((len(P3) + len(P4)) / TOTAL, 4), "B": 0.0}}}, dev

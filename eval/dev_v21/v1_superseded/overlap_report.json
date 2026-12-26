@@ -1,0 +1,61 @@
+{
+ "items": 210,
+ "prompts": 630,
+ "by_kind": {
+  "abstain": 53,
+  "answer": 157
+ },
+ "prompts_by_kind_and_n_facts": {
+  "abstain/1": 53,
+  "abstain/2": 53,
+  "abstain/3": 53,
+  "answer/1": 157,
+  "answer/2": 157,
+  "answer/3": 157
+ },
+ "items_by_topic": {
+  "wcf": 20,
+  "employment_terms": 20,
+  "vat": 15,
+  "nssf": 14,
+  "-": 13,
+  "company_registration": 13,
+  "sdl": 13,
+  "osha": 11,
+  "income_tax": 11,
+  "paye": 11,
+  "business_licence_levies": 11,
+  "tax_administration": 11,
+  "efd": 10,
+  "trademarks_ip": 10,
+  "non_citizen_rules": 10,
+  "minimum_wage": 9,
+  "withholding_tax": 8
+ },
+ "items_by_register": {
+  "formal": 67,
+  "rural_conversational": 73,
+  "business_market": 66,
+  "fragment": 4
+ },
+ "answer_position_counts_k2": {
+  "2": 78,
+  "1": 79
+ },
+ "answer_position_counts_k3": {
+  "2": 51,
+  "1": 52,
+  "3": 54
+ },
+ "overlap": {
+  "reference_questions_checked": 52654,
+  "exact_overlap_of_chosen": 0,
+  "near_duplicate_threshold": 0.7,
+  "highest_jaccard_of_chosen": 0.667,
+  "pool_screen": {
+   "exact_match_in_train_valid_gate_holdout": 896,
+   "near_duplicate_dropped": 84,
+   "pool": 502
+  }
+ }
+}
