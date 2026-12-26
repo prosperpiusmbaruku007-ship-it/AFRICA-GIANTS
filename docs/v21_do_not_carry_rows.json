@@ -1,0 +1,33 @@
+{
+ "what": "v21 spec exclusions from the abstain-label audit (founder's advisor verdicts, 2026-12-26). These ids are v19 train rows that are also in v20 train; they must NOT be carried into v21 as ABSTAIN rows (a shown fact answers the question). The ambiguous ones await a founder decision.",
+ "clear_bad_abstain_do_not_carry": {
+  "q17_15374": "ELRA 1.5x overtime applies to a miner; fact 2 confirms ELRA covers all mainland workers",
+  "q17_15461": "annual return fee TZS 22,000 applies to any company"
+ },
+ "ambiguous_founder_decision_needed": {
+  "q17_15454": "does the general 5-year record rule cover a foreign branch's bank records (the v19 and the v20 copy of one row; review sheet #5 and #23)",
+  "dev21_016": "DEV item, two-part question; the fact answers the WCF part only (superseded by the partial-coverage decision A: partial item)"
+ },
+ "rule_family_note": {
+  "AN11_abstain_ids_in_v19_v20_train": [
+   "q17_02795",
+   "q17_02801",
+   "q17_02807",
+   "q17_02809",
+   "q17_02841",
+   "q17_02849",
+   "q17_15278",
+   "q17_15285",
+   "q17_15311",
+   "q17_15374",
+   "q17_15391",
+   "q17_15396",
+   "q17_15399",
+   "q17_15405",
+   "q17_15454",
+   "q17_15460",
+   "q17_15461"
+  ],
+  "note": "all three train rows above are AN11 (a qualifier the facts do not carry). 3 of the 17 AN11 abstain rows were in the 30 flagged sample; the founder may want the other AN11 abstains read before any is carried."
+ }
+}

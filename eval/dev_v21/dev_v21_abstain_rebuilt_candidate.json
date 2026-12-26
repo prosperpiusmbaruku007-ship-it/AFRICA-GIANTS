@@ -1,0 +1,2091 @@
+{
+ "report": {
+  "frozen_abstain_items": 53,
+  "rebuilt_items": 48,
+  "dropped_items": 5,
+  "dropped": [
+   {
+    "item_id": "dev21_015",
+    "source_id": "licence_paye_sdl:63",
+    "rule": "T",
+    "topic": "-",
+    "eligible": 2,
+    "reason": "fewer than 3 non-answering rows available"
+   },
+   {
+    "item_id": "dev21_032",
+    "source_id": "rural_slang_twoinone:4",
+    "rule": "T",
+    "topic": "-",
+    "eligible": 2,
+    "reason": "fewer than 3 non-answering rows available"
+   },
+   {
+    "item_id": "dev21_084",
+    "source_id": "licence_paye_sdl:57",
+    "rule": "T",
+    "topic": "-",
+    "eligible": 2,
+    "reason": "fewer than 3 non-answering rows available"
+   },
+   {
+    "item_id": "dev21_127",
+    "source_id": "nssf:44",
+    "rule": "T",
+    "topic": "-",
+    "eligible": 1,
+    "reason": "fewer than 3 non-answering rows available"
+   },
+   {
+    "item_id": "dev21_132",
+    "source_id": "rural_slang_twoinone:14",
+    "rule": "T",
+    "topic": "-",
+    "eligible": 0,
+    "reason": "fewer than 3 non-answering rows available"
+   }
+  ],
+  "items_with_any_shape_changed": 40,
+  "items_unchanged": 8,
+  "by_rule": {
+   "B0": 2,
+   "BD": 6,
+   "FD": 9,
+   "B": 25,
+   "T": 6
+  },
+  "by_topic": {
+   "wcf": 10,
+   "employment_terms": 10,
+   "-": 8,
+   "vat": 5,
+   "nssf": 4,
+   "company_registration": 3,
+   "sdl": 3,
+   "income_tax": 1,
+   "business_licence_levies": 1,
+   "tax_administration": 1,
+   "osha": 1,
+   "paye": 1
+  },
+  "production_top4_rows_rejected_total": 95
+ },
+ "items": [
+  {
+   "item_id": "dev21_000",
+   "source_id": "minwage_efd_wht_ip:7",
+   "topic": "-",
+   "register": "formal",
+   "authored_rule": "B0",
+   "question": "WHT kwa malipo ya wasanii wa muziki inakatwa asilimia ngapi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.4,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_000_k1",
+     "fact_keys": [
+      "wht_director_fees"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_000_k2",
+     "fact_keys": [
+      "wht_director_fees",
+      "wcf_rate_0_5_percent_confirmed"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "3": {
+     "prompt_id": "dev21_000_k3",
+     "fact_keys": [
+      "wht_director_fees",
+      "wcf_rate_0_5_percent_confirmed",
+      "wcf_contribution_base"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_002",
+   "source_id": "wcf_osha:48",
+   "topic": "wcf",
+   "register": "formal",
+   "authored_rule": "BD",
+   "question": "Ugonjwa wa kazini unatolewa taarifa kwa nani, na mahali pa kazi pasajiliwe wapi pia?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.368,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_002_k1",
+     "fact_keys": [
+      "wcf_report_accident_channel"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_002_k2",
+     "fact_keys": [
+      "wcf_report_accident_channel",
+      "osha_vs_wcf_roles"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_002_k3",
+     "fact_keys": [
+      "wcf_report_accident_channel",
+      "osha_vs_wcf_roles",
+      "wcf_death_benefit_spouse"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_005",
+   "source_id": "sc07_fidia:74",
+   "topic": "employment_terms",
+   "register": "rural_conversational",
+   "authored_rule": "FD",
+   "question": "fidia ya kuachishwa kazi isivyo haki inatolewa na nani?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.417,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_005_k1",
+     "fact_keys": [
+      "retrenchment_severance_still_due"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_005_k2",
+     "fact_keys": [
+      "retrenchment_severance_still_due",
+      "severance_pay"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_005_k3",
+     "fact_keys": [
+      "retrenchment_severance_still_due",
+      "severance_pay",
+      "maternity_leave_days"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_010",
+   "source_id": "sc07_fidia:66",
+   "topic": "employment_terms",
+   "register": "rural_conversational",
+   "authored_rule": "FD",
+   "question": "Mahakama ya Kazi ikiona nimefukuzwa isivyo halali, fidia ni ya miezi mingapi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.533,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_010_k1",
+     "fact_keys": [
+      "wcf_employer_pays_first_month"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_010_k2",
+     "fact_keys": [
+      "wcf_employer_pays_first_month",
+      "retrenchment_severance_still_due"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_010_k3",
+     "fact_keys": [
+      "wcf_employer_pays_first_month",
+      "retrenchment_severance_still_due",
+      "severance_pay"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_011",
+   "source_id": "company_registration:3",
+   "topic": "company_registration",
+   "register": "rural_conversational",
+   "authored_rule": "B",
+   "question": "mkurugenzi wa kampuni lazima awe na umri gani?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.375,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_011_k1",
+     "fact_keys": [
+      "company_minimum_directors_and_members"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_011_k2",
+     "fact_keys": [
+      "company_minimum_directors_and_members",
+      "business_name_who_can_register"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_011_k3",
+     "fact_keys": [
+      "company_minimum_directors_and_members",
+      "business_name_who_can_register",
+      "company_name_maintenance_fee"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_012",
+   "source_id": "company_registration:7",
+   "topic": "company_registration",
+   "register": "formal",
+   "authored_rule": "B",
+   "question": "Jina la kampuni nililohifadhi BRELA linakaa kwa siku ngapi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.385,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_012_k1",
+     "fact_keys": [
+      "brela_share_transfer_legal_effect"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_012_k2",
+     "fact_keys": [
+      "brela_share_transfer_legal_effect",
+      "business_name_maintenance_fee"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_012_k3",
+     "fact_keys": [
+      "brela_share_transfer_legal_effect",
+      "business_name_maintenance_fee",
+      "company_minimum_directors_and_members"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_014",
+   "source_id": "wcf_osha:15",
+   "topic": "wcf",
+   "register": "business_market",
+   "authored_rule": "B",
+   "question": "taarifa ya ajali WCF natoa kwa fomu gani na kwa njia ipi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.438,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_014_k1",
+     "fact_keys": [
+      "wcf_accident_reporting_deadline"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_014_k2",
+     "fact_keys": [
+      "wcf_accident_reporting_deadline",
+      "wcf_accident_reporting"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_014_k3",
+     "fact_keys": [
+      "wcf_accident_reporting_deadline",
+      "wcf_accident_reporting",
+      "wcf_death_benefit_spouse"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_016",
+   "source_id": "wcf_osha:44",
+   "topic": "wcf",
+   "register": "business_market",
+   "authored_rule": "BD",
+   "question": "mfanyakazi wangu ana ugonjwa wa kazini, nitoe taarifa WCF lini na pia usalama kazini ufanyeje?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.389,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_016_k1",
+     "fact_keys": [
+      "wcf_report_accident_channel"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_016_k2",
+     "fact_keys": [
+      "wcf_report_accident_channel",
+      "wcf_accident_reporting"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_016_k3",
+     "fact_keys": [
+      "wcf_report_accident_channel",
+      "wcf_accident_reporting",
+      "wcf_death_benefit_spouse"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_021",
+   "source_id": "rural_slang_twoinone:26",
+   "topic": "-",
+   "register": "formal",
+   "authored_rule": "T",
+   "question": "Je, VAT ya huduma za usafiri wa anga inatozwa kiwango gani?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.5,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_021_k1",
+     "fact_keys": [
+      "vat_withholding_services"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_021_k2",
+     "fact_keys": [
+      "vat_withholding_services",
+      "vat_education_services_exempt"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "3": {
+     "prompt_id": "dev21_021_k3",
+     "fact_keys": [
+      "vat_withholding_services",
+      "vat_education_services_exempt",
+      "vat_insurance_exempt_kinds"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_023",
+   "source_id": "employment_terms:3",
+   "topic": "employment_terms",
+   "register": "formal",
+   "authored_rule": "B",
+   "question": "Mwajiri anapaswa kuhifadhi maelezo ya ajira kwa muda gani baada ya mfanyakazi kuondoka?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.667,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_023_k1",
+     "fact_keys": [
+      "termination_payments_due_on_exit"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_023_k2",
+     "fact_keys": [
+      "termination_payments_due_on_exit",
+      "termination_transport_to_recruitment_place"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_023_k3",
+     "fact_keys": [
+      "termination_payments_due_on_exit",
+      "termination_transport_to_recruitment_place",
+      "retrenchment_severance_still_due"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_026",
+   "source_id": "sc07_fidia:69",
+   "topic": "employment_terms",
+   "register": "rural_conversational",
+   "authored_rule": "FD",
+   "question": "fidia ya kufukuzwa kazi kwa ubaguzi ni miezi mingapi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.583,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_026_k1",
+     "fact_keys": [
+      "retrenchment_severance_still_due"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_026_k2",
+     "fact_keys": [
+      "retrenchment_severance_still_due",
+      "severance_pay"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_026_k3",
+     "fact_keys": [
+      "retrenchment_severance_still_due",
+      "severance_pay",
+      "maternity_leave_days"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_030",
+   "source_id": "vat:14",
+   "topic": "vat",
+   "register": "formal",
+   "authored_rule": "B",
+   "question": "Je, ninaweza kupunguza VAT iliyozuiwa kwenye ritani yangu bila kuwa na cheti?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.294,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_030_k1",
+     "fact_keys": [
+      "vat_amend_return"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_030_k2",
+     "fact_keys": [
+      "vat_amend_return",
+      "vat_return_due_and_payment"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_030_k3",
+     "fact_keys": [
+      "vat_amend_return",
+      "vat_return_due_and_payment",
+      "vat_turnover_what_counts"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_039",
+   "source_id": "wcf_osha:11",
+   "topic": "wcf",
+   "register": "rural_conversational",
+   "authored_rule": "B",
+   "question": "na watoto wa mfanyakazi aliyefia kazini wanalipwa kiasi gani kwa mwezi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.4,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_039_k1",
+     "fact_keys": [
+      "wcf_temporary_disablement_pay"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_039_k2",
+     "fact_keys": [
+      "wcf_temporary_disablement_pay",
+      "wcf_rate_0_5_percent_confirmed"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_039_k3",
+     "fact_keys": [
+      "wcf_temporary_disablement_pay",
+      "wcf_rate_0_5_percent_confirmed",
+      "wcf_accident_reporting"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_040",
+   "source_id": "company_registration:9",
+   "topic": "company_registration",
+   "register": "business_market",
+   "authored_rule": "B",
+   "question": "BRELA nalipa kwa M-Pesa au benki tu?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.5,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_040_k1",
+     "fact_keys": [
+      "trademark_registration_criteria_documents"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_040_k2",
+     "fact_keys": [
+      "trademark_registration_criteria_documents",
+      "annual_return_filing_fee"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_040_k3",
+     "fact_keys": [
+      "trademark_registration_criteria_documents",
+      "annual_return_filing_fee",
+      "company_name_maintenance_fee"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_041",
+   "source_id": "tax_admin_income_tax:17",
+   "topic": "income_tax",
+   "register": "rural_conversational",
+   "authored_rule": "B",
+   "question": "ritani ya kodi ya mapato ya kampuni naiwasilisha lini?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.667,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_041_k1",
+     "fact_keys": [
+      "wcf_annual_return_of_earnings"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_041_k2",
+     "fact_keys": [
+      "wcf_annual_return_of_earnings",
+      "presumptive_tax_bands"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_041_k3",
+     "fact_keys": [
+      "wcf_annual_return_of_earnings",
+      "presumptive_tax_bands",
+      "presumptive_tax_ceiling"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_046",
+   "source_id": "vat:12",
+   "topic": "vat",
+   "register": "business_market",
+   "authored_rule": "B",
+   "question": "VAT ya kiasi gani kwa kila mashine ndiyo inastahili ahirisho?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.4,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_046_k1",
+     "fact_keys": [
+      "depreciation_efd_and_exploration_100_percent"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_046_k2",
+     "fact_keys": [
+      "depreciation_efd_and_exploration_100_percent",
+      "efd_not_every_business"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "3": {
+     "prompt_id": "dev21_046_k3",
+     "fact_keys": [
+      "depreciation_efd_and_exploration_100_percent",
+      "efd_not_every_business",
+      "vat_insurance_exempt_kinds"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_049",
+   "source_id": "licence_paye_sdl:17",
+   "topic": "sdl",
+   "register": "business_market",
+   "authored_rule": "B",
+   "question": "SDL nalipa siku gani ya mwezi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.625,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_049_k1",
+     "fact_keys": [
+      "sdl_deemed_month_of_payment"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_049_k2",
+     "fact_keys": [
+      "sdl_deemed_month_of_payment",
+      "tra_paye_sdl_monthly_return"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_049_k3",
+     "fact_keys": [
+      "sdl_deemed_month_of_payment",
+      "tra_paye_sdl_monthly_return",
+      "sdl_no_return_if_not_required"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_050",
+   "source_id": "employment_terms:9",
+   "topic": "employment_terms",
+   "register": "rural_conversational",
+   "authored_rule": "B",
+   "question": "nimejifungua mapema kabla ya wakati, likizo yangu ya uzazi inahesabiwaje?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.545,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_050_k1",
+     "fact_keys": [
+      "paternity_leave_days"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_050_k2",
+     "fact_keys": [
+      "paternity_leave_days",
+      "minimum_monthly_contributions_maternity_benefit"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_050_k3",
+     "fact_keys": [
+      "paternity_leave_days",
+      "minimum_monthly_contributions_maternity_benefit",
+      "retrenchment_severance_still_due"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_051",
+   "source_id": "sc07_fidia:91",
+   "topic": "wcf",
+   "register": "rural_conversational",
+   "authored_rule": "FD",
+   "question": "fidia ya ajali kazini nadai baada ya kutoa taarifa siku ngapi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.5,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_051_k1",
+     "fact_keys": [
+      "termination_notice_period"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_051_k2",
+     "fact_keys": [
+      "termination_notice_period",
+      "wcf_register_where"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_051_k3",
+     "fact_keys": [
+      "termination_notice_period",
+      "wcf_register_where",
+      "wcf_death_benefit_spouse"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_054",
+   "source_id": "sc07_fidia:79",
+   "topic": "employment_terms",
+   "register": "formal",
+   "authored_rule": "FD",
+   "question": "Fidia kwa kufukuzwa kazi kwa sababu isiyo halali ni miezi 12 hadi 18?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.368,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_054_k1",
+     "fact_keys": [
+      "elra_unfair_termination_six_months"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_054_k2",
+     "fact_keys": [
+      "elra_unfair_termination_six_months",
+      "retrenchment_severance_still_due"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_054_k3",
+     "fact_keys": [
+      "elra_unfair_termination_six_months",
+      "retrenchment_severance_still_due",
+      "maternity_leave_days"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_058",
+   "source_id": "sc07_fidia:70",
+   "topic": "employment_terms",
+   "register": "rural_conversational",
+   "authored_rule": "FD",
+   "question": "nimefukuzwa bila sababu na bila utaratibu, fidia ni miezi 12 hadi 20?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.316,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_058_k1",
+     "fact_keys": [
+      "wcf_employer_pays_first_month"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_058_k2",
+     "fact_keys": [
+      "wcf_employer_pays_first_month",
+      "retrenchment_severance_still_due"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_058_k3",
+     "fact_keys": [
+      "wcf_employer_pays_first_month",
+      "retrenchment_severance_still_due",
+      "maternity_leave_days"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_073",
+   "source_id": "nssf:5",
+   "topic": "nssf",
+   "register": "formal",
+   "authored_rule": "B",
+   "question": "Ni michango mingapi inayohitajika ili kupata pensheni ya kustaafu?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.353,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_073_k1",
+     "fact_keys": [
+      "nssf_pension_formula_since_2022"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_073_k2",
+     "fact_keys": [
+      "nssf_pension_formula_since_2022",
+      "retirement_contribution_deduction_individual"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_073_k3",
+     "fact_keys": [
+      "nssf_pension_formula_since_2022",
+      "retirement_contribution_deduction_individual",
+      "nssf_unemployment_benefit"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_075",
+   "source_id": "wcf_osha:53",
+   "topic": "wcf",
+   "register": "business_market",
+   "authored_rule": "BD",
+   "question": "mfanyakazi ana ugonjwa wa kazini, michango ya WCF nililipa wapi na OSHA wananihitaji nini?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.389,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_075_k1",
+     "fact_keys": [
+      "small_headcount_still_register"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_075_k2",
+     "fact_keys": [
+      "small_headcount_still_register",
+      "osha_vs_wcf_roles"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "3": {
+     "prompt_id": "dev21_075_k3",
+     "fact_keys": [
+      "small_headcount_still_register",
+      "osha_vs_wcf_roles",
+      "wcf_disease_reporting_deadline"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_089",
+   "source_id": "wcf_osha:46",
+   "topic": "wcf",
+   "register": "business_market",
+   "authored_rule": "BD",
+   "question": "ugonjwa wa kazini umempata mfanyakazi, matibabu yanalipwa na nani na OSHA wanahusika wapi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.467,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_089_k1",
+     "fact_keys": [
+      "osha_vs_wcf_roles"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_089_k2",
+     "fact_keys": [
+      "osha_vs_wcf_roles",
+      "small_headcount_still_register"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "3": {
+     "prompt_id": "dev21_089_k3",
+     "fact_keys": [
+      "osha_vs_wcf_roles",
+      "small_headcount_still_register",
+      "osha_registration_threshold_b004"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_091",
+   "source_id": "licence_paye_sdl:5",
+   "topic": "business_licence_levies",
+   "register": "formal",
+   "authored_rule": "B",
+   "question": "Nani analipa ushuru wa huduma wa halmashauri na mauzo yanapaswa kuzidi kiasi gani?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.375,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_091_k1",
+     "fact_keys": [
+      "council_pay_levies_channel"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_091_k2",
+     "fact_keys": [
+      "council_pay_levies_channel",
+      "business_licence_authority"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_091_k3",
+     "fact_keys": [
+      "council_pay_levies_channel",
+      "business_licence_authority",
+      "business_licence_fee_national_schedule_local_collection"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_097",
+   "source_id": "tax_admin_income_tax:3",
+   "topic": "tax_administration",
+   "register": "business_market",
+   "authored_rule": "B",
+   "question": "TIN ya biashara ya mtu binafsi naomba wapi na nabandika barua gani?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.357,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_097_k1",
+     "fact_keys": [
+      "business_name_who_can_register"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_097_k2",
+     "fact_keys": [
+      "business_name_who_can_register",
+      "tin_apply_duty_scope"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_097_k3",
+     "fact_keys": [
+      "business_name_who_can_register",
+      "tin_apply_duty_scope",
+      "tra_company_return_filer"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_103",
+   "source_id": "wcf_osha:54",
+   "topic": "osha",
+   "register": "formal",
+   "authored_rule": "BD",
+   "question": "Leseni ya OSHA ikiisha na mfanyakazi akapata ugonjwa wa kazini, nini kinafuata kwa WCF?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.389,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_103_k1",
+     "fact_keys": [
+      "wcf_disease_reporting_deadline"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_103_k2",
+     "fact_keys": [
+      "wcf_disease_reporting_deadline",
+      "osha_vs_wcf_roles"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "3": {
+     "prompt_id": "dev21_103_k3",
+     "fact_keys": [
+      "wcf_disease_reporting_deadline",
+      "osha_vs_wcf_roles",
+      "small_headcount_still_register"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_104",
+   "source_id": "rural_slang_twoinone:6",
+   "topic": "-",
+   "register": "business_market",
+   "authored_rule": "T",
+   "question": "PAYE ya Rwanda inaanzia mshahara gani?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.364,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_104_k1",
+     "fact_keys": [
+      "paye_bands_monthly_2025_26"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_104_k2",
+     "fact_keys": [
+      "paye_bands_monthly_2025_26",
+      "paye_government_employee_allowances"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "3": {
+     "prompt_id": "dev21_104_k3",
+     "fact_keys": [
+      "paye_bands_monthly_2025_26",
+      "paye_government_employee_allowances",
+      "paye_remittance_deadline"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_105",
+   "source_id": "tax_admin_income_tax:61",
+   "topic": "-",
+   "register": "formal",
+   "authored_rule": "T",
+   "question": "Je, riba ya kodi kwa kampuni ya Zanzibar inakokotolewa kwa kiwango gani?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.583,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_105_k1",
+     "fact_keys": [
+      "zanzibar_individual_income_tax_same_bands"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_105_k2",
+     "fact_keys": [
+      "zanzibar_individual_income_tax_same_bands",
+      "exempt_government_bond_interest"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_105_k3",
+     "fact_keys": [
+      "zanzibar_individual_income_tax_same_bands",
+      "exempt_government_bond_interest",
+      "tax_late_payment_interest"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_108",
+   "source_id": "wcf_osha:52",
+   "topic": "wcf",
+   "register": "business_market",
+   "authored_rule": "BD",
+   "question": "OSHA au WCF napeleka taarifa ya ugonjwa wa kazini na ndani ya siku ngapi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.375,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_108_k1",
+     "fact_keys": [
+      "osha_vs_wcf_roles"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_108_k2",
+     "fact_keys": [
+      "osha_vs_wcf_roles",
+      "wcf_death_benefit_spouse"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_108_k3",
+     "fact_keys": [
+      "osha_vs_wcf_roles",
+      "wcf_death_benefit_spouse",
+      "wcf_rate_0_5_percent_confirmed"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_111",
+   "source_id": "licence_paye_sdl:9",
+   "topic": "-",
+   "register": "rural_conversational",
+   "authored_rule": "B0",
+   "question": "leseni ya biashara ya mtandaoni natoa wapi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.571,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_111_k1",
+     "fact_keys": [
+      "business_licence_who_needs"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_111_k2",
+     "fact_keys": [
+      "business_licence_who_needs",
+      "industrial_licence_steps_documents"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "3": {
+     "prompt_id": "dev21_111_k3",
+     "fact_keys": [
+      "business_licence_who_needs",
+      "industrial_licence_steps_documents",
+      "business_licence_fee_national_schedule_local_collection"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_112",
+   "source_id": "licence_paye_sdl:21",
+   "topic": "sdl",
+   "register": "formal",
+   "authored_rule": "B",
+   "question": "Je, SDL iliyolipwa inakatwa kama gharama kwenye kodi ya mapato?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.375,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_112_k1",
+     "fact_keys": [
+      "sdl_late_payment_consequence"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_112_k2",
+     "fact_keys": [
+      "sdl_late_payment_consequence",
+      "sdl_payer"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_112_k3",
+     "fact_keys": [
+      "sdl_late_payment_consequence",
+      "sdl_payer",
+      "SDL_source_law"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_114",
+   "source_id": "non_citizen_rules:31",
+   "topic": "-",
+   "register": "formal",
+   "authored_rule": "T",
+   "question": "Je, Mtanzania anayeishi nje ya nchi anahesabiwa mgeni chini ya GN 487A?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.357,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_114_k1",
+     "fact_keys": [
+      "gn487a_mgeni_cap357_definition"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_114_k2",
+     "fact_keys": [
+      "gn487a_mgeni_cap357_definition",
+      "gn487a_msaidizi_definition"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "3": {
+     "prompt_id": "dev21_114_k3",
+     "fact_keys": [
+      "gn487a_mgeni_cap357_definition",
+      "gn487a_msaidizi_definition",
+      "gn487a_marriage_no_exemption"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_130",
+   "source_id": "employment_terms:44",
+   "topic": "-",
+   "register": "formal",
+   "authored_rule": "T",
+   "question": "Je, mfanyakazi wa mkataba wa Zanzibar ana siku ngapi za likizo ya mwaka?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.5,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_130_k1",
+     "fact_keys": [
+      "zanzibar_individual_income_tax_same_bands"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_130_k2",
+     "fact_keys": [
+      "zanzibar_individual_income_tax_same_bands",
+      "elra_sick_leave"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_130_k3",
+     "fact_keys": [
+      "zanzibar_individual_income_tax_same_bands",
+      "elra_sick_leave",
+      "maternity_leave_premature_birth"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_134",
+   "source_id": "vat:4",
+   "topic": "vat",
+   "register": "business_market",
+   "authored_rule": "B",
+   "question": "na hiyo VAT ya zuio inapelekwa TRA siku gani?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.6,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_134_k1",
+     "fact_keys": [
+      "tra_withholding_certificate"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_134_k2",
+     "fact_keys": [
+      "tra_withholding_certificate",
+      "vat_turnover_what_counts"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_134_k3",
+     "fact_keys": [
+      "tra_withholding_certificate",
+      "vat_turnover_what_counts",
+      "VAT_zero_rated_vs_exempt_input_VAT"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_136",
+   "source_id": "non_citizen_rules:29",
+   "topic": "-",
+   "register": "business_market",
+   "authored_rule": "T",
+   "question": "mgeni akifanya biashara ya kuuza magari yaliyotumika, GN 487A inamzuia?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.375,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_136_k1",
+     "fact_keys": [
+      "gn487a_effective_date"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_136_k2",
+     "fact_keys": [
+      "gn487a_effective_date",
+      "gn487a_legal_authority"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "3": {
+     "prompt_id": "dev21_136_k3",
+     "fact_keys": [
+      "gn487a_effective_date",
+      "gn487a_legal_authority",
+      "gn487a_prohibited_activity_3"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_143",
+   "source_id": "nssf:13",
+   "topic": "nssf",
+   "register": "business_market",
+   "authored_rule": "B",
+   "question": "nimesahau kukata NSSF ya mfanyakazi mwezi huu, naweza kuikata mwezi ujao?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.308,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_143_k1",
+     "fact_keys": [
+      "nssf_employer_registration_deadline"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_143_k2",
+     "fact_keys": [
+      "nssf_employer_registration_deadline",
+      "nssf_deducted_but_not_remitted_benefits"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_143_k3",
+     "fact_keys": [
+      "nssf_employer_registration_deadline",
+      "nssf_deducted_but_not_remitted_benefits",
+      "employer_notification_deadline_before_retirement"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_149",
+   "source_id": "sc07_fidia:92",
+   "topic": "wcf",
+   "register": "formal",
+   "authored_rule": "FD",
+   "question": "Madai ya fidia ya ugonjwa wa kazini yanaanza na taarifa ya lini?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.353,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_149_k1",
+     "fact_keys": [
+      "wcf_report_accident_channel"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_149_k2",
+     "fact_keys": [
+      "wcf_report_accident_channel",
+      "wcf_accident_reporting"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_149_k3",
+     "fact_keys": [
+      "wcf_report_accident_channel",
+      "wcf_accident_reporting",
+      "elra_sick_leave"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_151",
+   "source_id": "nssf:9",
+   "topic": "nssf",
+   "register": "formal",
+   "authored_rule": "B",
+   "question": "Mfanyakazi anapaswa kuwa amechangia miezi mingapi ili kupata fao la uzazi la NSSF?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.333,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_151_k1",
+     "fact_keys": [
+      "nssf_unemployment_benefit"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_151_k2",
+     "fact_keys": [
+      "nssf_unemployment_benefit",
+      "nssf_funeral_grant"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_151_k3",
+     "fact_keys": [
+      "nssf_unemployment_benefit",
+      "nssf_funeral_grant",
+      "duration_of_maternity_cash_benefit"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_155",
+   "source_id": "vat:16",
+   "topic": "vat",
+   "register": "rural_conversational",
+   "authored_rule": "B",
+   "question": "Nimefunga duka langu, nafutaje usajili wa VAT?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.375,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_155_k1",
+     "fact_keys": [
+      "vat_apply_within_30_days"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_155_k2",
+     "fact_keys": [
+      "vat_apply_within_30_days",
+      "tra_vat_registration_online"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_155_k3",
+     "fact_keys": [
+      "vat_apply_within_30_days",
+      "tra_vat_registration_online",
+      "vat_change_notification_14_days"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_157",
+   "source_id": "sc07_fidia:94",
+   "topic": "wcf",
+   "register": "rural_conversational",
+   "authored_rule": "FD",
+   "question": "fidia ya ulemavu wa muda inalipwa kwa miezi mingapi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.583,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_157_k1",
+     "fact_keys": [
+      "unfair_termination_compensation"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_157_k2",
+     "fact_keys": [
+      "unfair_termination_compensation",
+      "unfair_termination_remedies_compensation"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_157_k3",
+     "fact_keys": [
+      "unfair_termination_compensation",
+      "unfair_termination_remedies_compensation",
+      "wcf_death_benefit_spouse"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_168",
+   "source_id": "nssf:3",
+   "topic": "nssf",
+   "register": "business_market",
+   "authored_rule": "B",
+   "question": "na michango ya NSSF inalipwa kufikia lini kila mwezi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.6,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_168_k1",
+     "fact_keys": [
+      "nssf_unemployment_benefit"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_168_k2",
+     "fact_keys": [
+      "nssf_unemployment_benefit",
+      "nssf_total_rate"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_168_k3",
+     "fact_keys": [
+      "nssf_unemployment_benefit",
+      "nssf_total_rate",
+      "nssf_employer_rate"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_175",
+   "source_id": "licence_paye_sdl:19",
+   "topic": "sdl",
+   "register": "business_market",
+   "authored_rule": "B",
+   "question": "nina wafanyakazi wanane, nawasilisha ritani ya SDL?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.4,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_175_k1",
+     "fact_keys": [
+      "sdl_threshold"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_175_k2",
+     "fact_keys": [
+      "sdl_threshold",
+      "tra_paye_sdl_monthly_return"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_175_k3",
+     "fact_keys": [
+      "sdl_threshold",
+      "tra_paye_sdl_monthly_return",
+      "sdl_domestic_workers_scope"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_176",
+   "source_id": "vat:18",
+   "topic": "vat",
+   "register": "business_market",
+   "authored_rule": "B",
+   "question": "kwa mauzo ya zero-rated, naweza kudai input VAT ya manunuzi yangu?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.462,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_176_k1",
+     "fact_keys": [
+      "vat_withholding_certificate_needed_to_subtract"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_176_k2",
+     "fact_keys": [
+      "vat_withholding_certificate_needed_to_subtract",
+      "vat_refund_when"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_176_k3",
+     "fact_keys": [
+      "vat_withholding_certificate_needed_to_subtract",
+      "vat_refund_when",
+      "vat_deferment_minimum_value"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_177",
+   "source_id": "employment_terms:7",
+   "topic": "employment_terms",
+   "register": "rural_conversational",
+   "authored_rule": "B",
+   "question": "Nimefanya kazi miezi minne tu, nina haki ya likizo yenye malipo?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.412,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_177_k1",
+     "fact_keys": [
+      "retrenchment_severance_still_due"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_177_k2",
+     "fact_keys": [
+      "retrenchment_severance_still_due",
+      "elra_unfair_termination_six_months"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_177_k3",
+     "fact_keys": [
+      "retrenchment_severance_still_due",
+      "elra_unfair_termination_six_months",
+      "unfair_termination_refuses_reinstate"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_178",
+   "source_id": "sc07_fidia:83",
+   "topic": "employment_terms",
+   "register": "rural_conversational",
+   "authored_rule": "FD",
+   "question": "nikifukuzwa kazi bila haki napata fidia?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.556,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_178_k1",
+     "fact_keys": [
+      "wcf_temporary_disablement_pay"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_178_k2",
+     "fact_keys": [
+      "wcf_temporary_disablement_pay",
+      "retrenchment_severance_still_due"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_178_k3",
+     "fact_keys": [
+      "wcf_temporary_disablement_pay",
+      "retrenchment_severance_still_due",
+      "severance_pay"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_187",
+   "source_id": "licence_paye_sdl:15",
+   "topic": "paye",
+   "register": "business_market",
+   "authored_rule": "B",
+   "question": "posho za safari zinaingia kwenye PAYE?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.571,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_187_k1",
+     "fact_keys": [
+      "termination_transport_to_recruitment_place"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "2": {
+     "prompt_id": "dev21_187_k2",
+     "fact_keys": [
+      "termination_transport_to_recruitment_place",
+      "depreciation_initial_allowance_50_percent"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_187_k3",
+     "fact_keys": [
+      "termination_transport_to_recruitment_place",
+      "depreciation_initial_allowance_50_percent",
+      "paye_bands_monthly_2025_26"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  },
+  {
+   "item_id": "dev21_189",
+   "source_id": "employment_terms:5",
+   "topic": "employment_terms",
+   "register": "rural_conversational",
+   "authored_rule": "B",
+   "question": "nikiachishwa baada ya miaka mitano napata severance ya siku ngapi?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.308,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_189_k1",
+     "fact_keys": [
+      "retrenchment_severance_still_due"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": false
+    },
+    "2": {
+     "prompt_id": "dev21_189_k2",
+     "fact_keys": [
+      "retrenchment_severance_still_due",
+      "unfair_termination_refuses_reinstate"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    },
+    "3": {
+     "prompt_id": "dev21_189_k3",
+     "fact_keys": [
+      "retrenchment_severance_still_due",
+      "unfair_termination_refuses_reinstate",
+      "unfair_termination_remedies_compensation"
+     ],
+     "answering_position": null,
+     "changed_from_frozen": true
+    }
+   },
+   "rebuilt": true
+  }
+ ]
+}

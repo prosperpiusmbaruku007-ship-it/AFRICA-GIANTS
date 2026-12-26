@@ -74,22 +74,31 @@ def test_every_row_traces_to_a_pinned_v19_or_v20_row_and_nothing_is_authored_or_
         assert rep["train_sha256"] == BP.sha_file(os.path.join(DIRS[a], "train.jsonl"))
 
 
-def test_the_abstain_reshowings_add_only_non_answering_rows_from_the_production_top4():
-    mining = {m["id"]: m for m in json.load(open(BP.MINING, encoding="utf-8"))["results"]}
+def test_the_abstain_reshowings_add_only_rows_that_pass_the_non_answering_rule():
+    """Founder's advisor 2026-12-26: every ADDED fact of every P3 / P4 render passes the non-answering rule (audit flags i-iii, not a declared key or sibling, content-word cover below 0.5); a flagged added fact was REPLACED.
+    POSITIVE CONTROL: the rule rejects a row it must reject (the frozen DEV set's founder-found bad labels)."""
+    sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
+    import non_answering as NAm
+    NA = NAm.Checker()
+    dev = {i["item_id"]: i for i in json.load(open(BP.DEV_ITEMS, encoding="utf-8"))["items"]}
+    for iid in ("dev21_058", "dev21_011", "dev21_175"):                                    # founder-found BAD-LABEL: the frozen shown fact answers, so the rule must reject it
+        it = dev[iid]
+        assert not NA.fact_ok(it["question"], it["shapes"]["1"]["fact_keys"][0], it["source_id"], None), iid
     from scripts.precompute_rag_embeddings import build_fact_texts
     T = dict(zip(build_fact_texts()[1], build_fact_texts()[0]))
     v20 = {x["id"]: x for x in BP.jl(os.path.join(BP.V20, "train.jsonl"))}
-    n = 0
+    n = replaced = 0
     for x in rows("A"):
         if x["pilot_kind"] not in ("P3_abstain_k2", "P4_abstain_k3"):
             continue
         n += 1
-        top = {t["key"]: t for t in mining[x["qid"]]["top4"]}
-        assert all(k in top and not top[k]["answers"] and T[k] in x["facts"] for k in x["pilot_extra_keys"])      # an extra fact never answers the question
+        replaced += 1 if x["pilot_added_fact_replaced"] else 0
+        assert all(NA.fact_ok(x["question"], k, x.get("qid"), x.get("source")) and T[k] in x["facts"] for k in x["pilot_extra_keys"]), x["id"]
+        assert not NA.set_flags(x["question"], x["facts"], x.get("qid"), x.get("source"))["reasons"], x["id"]           # the whole shown set is clean under the audit
         assert BP.shown(v20[x["pilot_src_id"]])[0] in x["facts"]                                                    # the original distractor is still shown
         assert len(x["facts"]) == (2 if x["pilot_kind"] == "P3_abstain_k2" else 3) and BP.cov(x) is False
         assert json.loads(x["messages"][-1]["content"]) == json.loads(v20[x["pilot_src_id"]]["messages"][-1]["content"])
-    assert n == 235
+    assert n == 235 and replaced > 0
 
 
 def test_the_p2_duplicates_are_flagged_and_the_flag_is_true():
@@ -673,3 +682,47 @@ def test_the_abstain_label_audit_is_reproducible_and_its_calibration_and_hold_ar
     assert "ON HOLD" in open(os.path.join(REPO, "docs", "review", "pilot_samples_for_review.md"), encoding="utf-8").read()
     # the valid file was not touched: byte-identical to the one the v20 bundle pinned
     assert BP.jl(os.path.join(REPO, "datasets", "qwen17_v20", "valid.jsonl"))[0]["id"]
+
+
+def test_the_dev_abstain_rebuild_is_clean_under_its_own_rule_and_does_not_touch_the_frozen_files():
+    c = json.load(open(os.path.join(REPO, "eval", "dev_v21", "dev_v21_abstain_rebuilt_candidate.json"), encoding="utf-8"))
+    assert c["report"]["frozen_abstain_items"] == 53 and c["report"]["rebuilt_items"] + c["report"]["dropped_items"] == 53
+    sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
+    import non_answering as NAm
+    NA = NAm.Checker()
+    for o in c["items"]:
+        for k in ("1", "2", "3"):
+            ks = o["shapes"][k]["fact_keys"]
+            assert len(ks) == int(k)
+            f = NA.set_flags(o["question"], [NA.T[x] for x in ks], o["source_id"], None)
+            assert not f["reasons"] and f["content_word_cover"] < 0.5, (o["item_id"], k)
+    doc = open(os.path.join(REPO, "docs", "review", "dev_v21_abstain_full_review.md"), encoding="utf-8").read()
+    assert doc.count("Founder verdict") == len(c["items"]) and all(o["item_id"] in doc for o in c["items"])
+    assert len(BP.jl(os.path.join(REPO, "eval", "dev_v21", "dev_v21.jsonl"))) == 630                                # the frozen DEV set is unchanged until the review is done
+
+
+def test_the_arm_a_abstain_review_sheet_has_every_replaced_render_plus_20_unreplaced():
+    sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
+    import make_pilot_armA_abstain_review as RV
+    text = RV.render()
+    assert open(RV.OUT, encoding="utf-8", newline="").read() == text
+    rep = [r for r in rows("A") if r.get("pilot_added_fact_replaced")]
+    assert text.count("Founder verdict") == len(rep) + 20 and all("`%s`" % r["id"] in text for r in rep)
+
+
+def test_the_v21_do_not_carry_rows_are_real_abstain_rows_of_v19_and_v20_train():
+    d = json.load(open(os.path.join(REPO, "docs", "v21_do_not_carry_rows.json"), encoding="utf-8"))
+    assert set(d["clear_bad_abstain_do_not_carry"]) == {"q17_15374", "q17_15461"}
+    for ds in ("v19", "v20"):
+        rows = {x["id"]: x for x in BP.jl(os.path.join(REPO, "datasets", "qwen17_" + ds, "train.jsonl"))}
+        for i in list(d["clear_bad_abstain_do_not_carry"]) + ["q17_15454"]:
+            assert i in rows and BP.cov(rows[i]) is False and rows[i]["rule_id"] == "AN11", (ds, i)
+    assert len(d["rule_family_note"]["AN11_abstain_ids_in_v19_v20_train"]) >= 3
+
+
+def test_the_partial_coverage_impact_counts_are_reproducible_and_the_five_spurious_tail_ids_are_in_the_gate_replies():
+    out = json.load(open(os.path.join(REPO, "eval", "controls", "v21_phase0", "partial_coverage_impact_out.json"), encoding="utf-8"))
+    g = out["gate400"]
+    assert set(g["founder_named_spurious_tail_ids"]) == {"eval_120", "eval_159", "eval_268", "eval_381", "eval_382"} and set(g["founder_named_spurious_tail_ids"]) <= set(g["S1_line_and_NOT_multi_part"])
+    assert g["reply_carries_an_S1_line"]["n"] == 14 and g["multi_part_by_frame"]["n"] == 14
+    assert out["valid"]["gold_covers_true_with_S1_line"]["n"] == 68

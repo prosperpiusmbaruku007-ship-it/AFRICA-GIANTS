@@ -16,7 +16,6 @@ import random
 import re
 import sys
 
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, REPO)
@@ -65,7 +64,7 @@ def lead_q(text):
     return text[:i + 1] if 0 <= i <= 220 else None
 
 
-def main():
+def setup():
     from scripts.precompute_rag_embeddings import build_fact_texts
     texts, keys, _ = build_fact_texts()
     T = dict(zip(keys, texts))
@@ -132,6 +131,13 @@ def main():
         cover = max((len(qcw & set(norm(f).split())) / len(qcw) for f in facts), default=0.0) if qcw else 0.0
         return {"reasons": reasons, "zanzibar_cue": bool(re.search(r"zanzibar|unguja|pemba|visiwani|zanzibari", norm(question))), "content_word_cover": round(cover, 3), "lead_word_jaccard": round(lead["w"], 3), "lead_char3_jaccard": round(lead["c"], 3), "unmapped_facts": sum(1 for k in keys_shown if not k),
                 "keys_shown": sorted(shown), "hit_keys": sorted(hit) + sorted(set(dk))}
+
+    return T, key_of, DECL, DS, flag, ANS
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")        # a script's main() may set up its world; the import may not (R40)
+    T, key_of, DECL, DS, flag, ANS = setup()
 
     def tag(r):
         return {"rule": r.get("rule_id"), "item_rule": r.get("w6_item_rule"), "topic": r.get("topic") or "-"}

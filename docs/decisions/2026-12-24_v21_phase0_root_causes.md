@@ -247,3 +247,23 @@ The Phase 0b text above paraphrased sealed v20 content (what one gold lists, wha
 
 ## PHASE 0d (2026-12-25): register floors SET
 The real-user-register floors named "proposed" in E1, E3, E5 and Phase 0c are **set by the founder**: 35% of answer and abstain rows, 50% of understand rows, 60% of safety hard negatives. The full v21 dataset also contains no duplicate rows. Record: `docs/decisions/2026-12-25_v21_pilot_approved_and_built.md` section 8.
+
+## PHASE 0e (2026-12-26): spec notes, the PARTIAL row type, founder decision A
+**Spec notes from the abstain-label audit** (`docs/decisions/2026-12-26_abstain_label_audit.md`): `q17_15374` and `q17_15461` are clear-bad abstain rows (a shown fact answers); they are v19 rows also in v20 train and **must not be carried into v21 as abstains** (`docs/v21_do_not_carry_rows.json`). Ambiguous, founder decision pending: `q17_15454` (does the general 5-year record rule cover a foreign branch's bank records). Every v21 abstain row passes the non-answering rule (`scripts/qwen17/non_answering.py`) as a BUILD GATE, and an abstain row must not be a multi-part question whose shown facts cover a part (that is a PARTIAL row).
+
+**FOUNDER DECISION (2026-12-26): PARTIAL COVERAGE = A.** When the shown facts answer only some parts of a multi-part question, Chike **answers the covered parts and names the missing part explicitly (one short line pointing to the right authority); it does NOT abstain on the whole.** (The advisor recommended A.) **Corollary: Chike must NOT append a "Sina taarifa kuhusu ..." line when nothing is missing** (the v20 habit, seen on 5 gate replies: `eval_120`, `eval_159`, `eval_268`, `eval_381`, `eval_382`). This is not new machinery: v18 / v19 already carry the S1 line for an uncovered part (spec rule AN18, the pure detector `scripts/qwen17/v19_parts.py`); the decision makes it the rule for every partial item and closes the spurious-tail defect (T10).
+
+**The PARTIAL row type.** E1 already lists "partial answer with a stated limit, and the stand-alone full-answer twin with NO tail, 200 + 300, authored"; this fixes its spec. **Written NEW, never copied or derived from any eval, sealed or DEV text; the full v21 dataset contains no duplicate rows.**
+
+| item | spec |
+|---|---|
+| **PARTIAL rows** | **200**: a multi-part question (two or three asks: the section ask, the item pair, the ", na X ni kipi" second ask, and free forms) where the shown facts cover at least one part and not all |
+| **Full-coverage NEGATIVES** (the twin with NO missing-part line) | **300**: the same kinds of multi-part question where the shown facts cover EVERY part; the reply answers every part and carries NO "Sina taarifa" line. Pairs of one PARTIAL and its fully covered twin (the missing fact added) teach the difference |
+| topics | all 16 topics, none above 12% of the type; at least the topics where v20 produced the tail (minimum wage, GN 487A, tax administration, EFD) |
+| shown facts | 1-3 facts; the covered part's fact at positions 1, 2 and 3 in equal shares |
+| real-user-register floor | **35%** of the rows, as for answer rows (set by the founder 2026-12-25) |
+| **writer output** | `{"covers": true, "answer": "<the covered parts, each stated from the shown facts only>\nSina taarifa kuhusu <the missing part>. Thibitisha na <authority>."}`. **`covers` is TRUE** (the question is partly covered; `covers = false` stays reserved for "no shown fact answers any part"); ONE missing-part line (the founder-approved S1 wording, authority by code as in `docs/decisions/2026-12-06_answer_rule_banks_proposal.md`), naming the missing part in the user's words and never stating a figure |
+| **negative examples** | a fully covered multi-part question: `covers` true, every part answered, **no "Sina taarifa" line**; a single-part question with an answering fact: no line; a multi-part question answered fully by ONE fact: no line |
+| build gates | the detector (`v19_parts.unanswered`) returns the missing part for every PARTIAL row and nothing for every negative; the non-answering rule for any distractor; the sealed / DEV / hold-out overlap guards |
+
+Nothing is built on this until the founder signs the measurement addendum (proposal: `docs/decisions/2026-12-26_partial_coverage_measurement_impact.md`).

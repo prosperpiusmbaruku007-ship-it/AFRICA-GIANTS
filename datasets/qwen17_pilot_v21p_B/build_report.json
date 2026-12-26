@@ -16,22 +16,31 @@
   "highest_jaccard": 0.667
  },
  "valid_is_v20_valid_byte_for_byte": true,
- "train_sha256": "af974af1e9da2cc3a97018236a7cbfcf67d40a2a2c89ef81a15328e4c8fe4703",
+ "train_sha256": "fe095dd869814ca0c5c65881bda43aaf23e24dd2cb1e7ff8e5b4b5131607d9a8",
  "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
  "sources": {
   "v19_train_sha256": "5b768fbe4b84a412d3a29057c33171cfe7647c61d41a65c83707925ab4cac971",
   "v20_train_sha256": "a75af8289e904cf958a3e1e261c23d4f760e5b161508848d2176512a7d8ec93f",
   "mining_result_sha256": "d72d7eaf8b625e225bb4cf935a2bb2730c246f7b6dacc22a42c6a8cce309f38a",
-  "dev_items_sha256": "0a47a00447da5fa73442796caffdc73a90fd45b7173120b2a5ea96fb519e6670"
+  "dev_items_sha256": "513cb6d3b01e59c0053dcee16c7928e54357f3c766aa1b9716d16f6a14e20674"
  },
  "authored_wording_in_these_rows": 0,
  "sealed_text_in_these_rows": 0,
+ "abstain_render_non_answering_check": {
+  "renders_checked_2": 184,
+  "renders_flagged_2": 59,
+  "added_facts_replaced_2": 59,
+  "renders_checked_3": 77,
+  "renders_flagged_3": 23,
+  "added_facts_replaced_3": 23,
+  "rows_whose_own_shown_fact_is_flagged_and_were_skipped": 15
+ },
  "p2_renders_that_exactly_duplicate_an_existing_row": 318,
  "token_len_source": "qwen3_chat_template_tokens",
- "tokens_A": 464505,
- "tokens_B": 558549,
- "token_ratio_B_over_A": 1.2025,
- "token_ratio_B_over_A_minimum_achievable_with_1104_rows": 1.1998,
+ "tokens_A": 465106,
+ "tokens_B": 559126,
+ "token_ratio_B_over_A": 1.2021,
+ "token_ratio_B_over_A_minimum_achievable_with_1104_rows": 1.1983,
  "token_match_note": "same ROW COUNT (same optimizer steps); B's extra tokens are the second fact each two-fact row carries: even the 1,104 shortest healthy AN12 rows total more than A",
  "skipped_P2": {
   "answering_fact_not_unique_or_not_verbatim": 11
