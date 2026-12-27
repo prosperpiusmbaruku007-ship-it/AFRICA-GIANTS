@@ -29,6 +29,9 @@ sys.path.insert(0, REPO)
 N_P1_MAX = 551
 N_P2, N_P3, N_P4 = 318, 173, 62
 TOTAL = 1104
+# advisor 2026-12-27 (second round): an AN12 base row whose reply answers a DIFFERENT question than its topic is dropped from arm B (and from A's P2 renders: it is in none today). q19_00791: topic company_registration (the BRELA
+# annual-return late fine, TZS 2,500 a month) but the reply gives the TRA tax-return penalty (TZS 300,000), a wrong answer inherited from v19 train.
+AN12_DROPPED = {"q19_00791"}
 ARM_DIRS = {"A": os.path.join(REPO, "datasets", "qwen17_pilot_v21p_A"), "B": os.path.join(REPO, "datasets", "qwen17_pilot_v21p_B")}
 V19, V20 = os.path.join(REPO, "datasets", "qwen17_v19"), os.path.join(REPO, "datasets", "qwen17_v20")
 MINING = os.path.join(REPO, "docs", "qwen17_authored_questions_v20", "mining_result.json")
@@ -135,7 +138,7 @@ def build():
     for r in P1:
         used_q.add(norm(r["question"]))
     # ---- P2 (one-fact renders of healthy AN12)
-    an12 = sorted([r for r in v19 if r["kind"] == "answer" and r.get("rule_id") == "AN12" and r["id"] not in ids20 and cov(r) and len(shown(r)) == 2 and all(f in SERVED for f in shown(r))], key=lambda r: H("p2|" + r["id"]))
+    an12 = sorted([r for r in v19 if r["kind"] == "answer" and r.get("rule_id") == "AN12" and r["id"] not in ids20 and r["id"] not in AN12_DROPPED and cov(r) and len(shown(r)) == 2 and all(f in SERVED for f in shown(r))], key=lambda r: H("p2|" + r["id"]))
     # MEASURED 2026-12-25: every healthy AN12 row has a one-fact TWIN (same question, same fact, same answer) already in v20's train or in P1, so each P2 render is an EXACT duplicate of an existing row (the approved design
     # did not check this). Built as the founder approved it and FLAGGED per row (`pilot_duplicates_an_existing_row`) and counted in the report; the founder decides whether to swap them.
     pairs_seen = {(norm(r["question"]), tuple(shown(r))) for r in v20 if r["kind"] == "answer"} | {(norm(r["question"]), tuple(shown(r))) for r in P1}
@@ -169,6 +172,10 @@ def build():
     # every ADDED fact comes from a DIFFERENT topic family than the question (the original row's fact stays), and the base rows whose OWN fact the advisor read as BAD or AMBIGUOUS are dropped.
     BASE_DROPPED = {"q20_00127", "q20_00086", "q20_00328", "q20_00708", "q20_00438", "q20_00907", "q20_00763", "q20_00528", "q20_00728", "q20_00313",
                     "q20_00288"}      # + advisor 2026-12-27: q20_00288_k3 AMBIGUOUS (the 28 + 56 days fact gives 12 weeks by arithmetic): the base row is dropped from every render
+    # advisor 2026-12-27 (second round, AFTER the founder samples were read): q20_00298_k2 AMBIGUOUS (a shown fact says personal / family expenses are not deductible, which answers part of the question: under decision A it is not a
+    # clean abstain). Dropped from every render, but applied AFTER the P3 / P4 selection so that every OTHER row, above all the 29 rows the advisor approved, stays byte for byte what the advisor read (dropping it inside the
+    # selection loops shifted the fact-position rotation of 175 later rows, 5 of them approved picks, and changed which rows fill P3 and P4). Its slot is refilled in place by the next unused candidate at the same position.
+    BASE_DROPPED_LATE = {"q20_00298"}
 
     def fix_extras(r, e, need):
         """The added facts of a render: `need` index rows of a DIFFERENT topic family than the question that pass the non-answering rule. (None, False) when the row cannot be rendered cleanly: the advisor dropped it, its own shown fact is
@@ -219,6 +226,37 @@ def build():
                 else:
                     dropped["P4_removed_by_audit"] += 1
     assert len(P3) == N_P3 and len(P4) == N_P4, (len(P3), len(P4))
+    # ---- late drops (advisor 2026-12-27, second round): remove the dropped base's render and refill the SAME slot, so no other row changes
+    taken = {r["pilot_src_id"] for r in P3} | {r["pilot_src_id"] for r in P4}
+    nacheck["late_dropped_renders_refilled_in_place"] = 0
+    for P, need, mod, kind, suffix in ((P3, 1, 2, "P3_abstain_k2", "_k2"), (P4, 2, 3, "P4_abstain_k3", "_k3")):
+        for idx, r0 in enumerate(list(P)):
+            if r0["pilot_src_id"] not in BASE_DROPPED_LATE:
+                continue
+            for r in ab1:
+                if r["id"] in taken or r["id"] in BASE_DROPPED or r["id"] in BASE_DROPPED_LATE:
+                    continue
+                e, st = fix_extras(r, [None], need)
+                if not e:
+                    continue
+                fs = shown(r)
+                if need == 1:
+                    new = ([T[e[0]]] + fs) if idx % mod == 0 else (fs + [T[e[0]]])
+                else:
+                    new = [T[e[0]], T[e[1]]]
+                    new.insert(idx % mod, fs[0])
+                nr = dict(r, id=r["id"] + suffix, messages=render(r, new), facts=new, template=str(r.get("template")) + ":pilot" + suffix, pilot_kind=kind, pilot_src_id=r["id"], pilot_extra_keys=e, pilot_added_from="different_topic_family")
+                if not ok_audit(nr):
+                    dropped[kind[:2] + "_removed_by_audit"] += 1
+                    continue
+                P[idx] = nr
+                taken.add(r["id"])
+                nacheck["late_dropped_renders_refilled_in_place"] += 1
+                break
+            else:
+                raise AssertionError("no replacement candidate for the late-dropped slot %d of %s" % (idx, kind))
+    assert not [r for r in P3 + P4 if r["pilot_src_id"] in BASE_DROPPED_LATE]
+    assert len(P3) == N_P3 and len(P4) == N_P4
     for r in P1:
         r["pilot_kind"] = "P1_v19_one_fact"
     A = P1 + P2 + P3 + P4

@@ -169,11 +169,11 @@ def _rewrite_train(f):
     return mutate
 
 
-def test_the_real_directories_are_refused_for_exactly_one_reason_the_pending_founder_sample():
+def test_the_real_directories_clear_with_the_recorded_frozen_sample_of_29_approved_picks():
     for a in "AB":
         ok, rep = PG.check(DIRS[a])
-        assert not ok and len(rep["problems"]) == 1 and "30 of 30 verdicts still awaiting the founder" in rep["problems"][0], rep["problems"]
-        assert rep["audit_failures"] == 0 and rep["dev_overlap"]["exact"] == 0
+        assert ok and not rep["problems"], rep["problems"]
+        assert rep["sample_rows"] == 29 and rep["audit_failures"] == 0 and rep["dev_overlap"]["exact"] == 0
 
 
 def test_POSITIVE_CONTROL_both_arms_clear_with_an_approved_sample_fixture(gate, tmp_path):
@@ -238,31 +238,90 @@ def test_planted_participant_row_without_scrub_stops_the_gate(gate, tmp_path):
 
 def test_the_gate_cli_exits_1_refused_and_2_cannot_evaluate():
     r = subprocess.run([sys.executable, "-I", os.path.join(REPO, "scripts", "qwen17", "pilot_gate.py"), "--data", DIRS["A"]], capture_output=True, text=True, timeout=600)
-    assert r.returncode == 1 and "PILOT GATE: REFUSED" in r.stdout
+    assert r.returncode == 0 and "PILOT GATE: CLEARED" in r.stdout and "sample of 29 approved" in r.stdout
     r = subprocess.run([sys.executable, "-I", os.path.join(REPO, "scripts", "qwen17", "pilot_gate.py"), "--data", os.path.join(REPO, "datasets", "qwen17_v20")], capture_output=True, text=True, timeout=600)
     assert r.returncode == 2 and "NOT a pass" in r.stdout                                      # not a pilot directory: cannot evaluate, never a pass
     r = subprocess.run([sys.executable, "-I", os.path.join(REPO, "scripts", "qwen17", "pilot_gate.py"), "--bogus"], capture_output=True, text=True, timeout=600)
     assert r.returncode == 2
 
 
-def test_the_bundle_maker_refuses_while_the_gate_does_not_clear():
+def test_the_bundle_maker_writes_only_the_two_dataset_files_and_the_receipt_when_the_gate_clears(tmp_path):
     import make_pilot_bundle as MB
-    with pytest.raises(SystemExit, match="REFUSED"):
-        MB.build("A", os.path.join(REPO, "scratch", "kaggle_bundle_pilot_test_must_not_exist"))
-    assert not os.path.exists(os.path.join(REPO, "scratch", "kaggle_bundle_pilot_test_must_not_exist"))
+    for a in "AB":
+        out = str(tmp_path / ("bundle_" + a))
+        r = MB.build(a, out)
+        assert sorted(os.listdir(out)) == ["train.jsonl", "training_receipt.json", "valid.jsonl"] and r["train_rows"] == 1104 and r["sealed_eval_files_in_bundle"] == [] and r["sample_rows"] == 29
+        assert BP.sha_file(os.path.join(out, "train.jsonl")) == BP.sha_file(os.path.join(DIRS[a], "train.jsonl"))
 
 
-def test_the_samples_are_drawn_from_the_train_file_only_for_the_current_bytes_with_every_verdict_pending():
+def test_the_recorded_samples_are_the_original_draw_minus_the_rejected_row_for_the_current_bytes():
+    rejected = {"A": "q20_00298_k2", "B": "q19_00791"}
     for a in "AB":
         s = json.load(open(PG.sample_path(a), encoding="utf-8"))
         train_sha = BP.sha_file(os.path.join(DIRS[a], "train.jsonl"))
-        assert s["train_sha256"] == train_sha and s["valid_sha256"] == BP.sha_file(os.path.join(BP.V20, "valid.jsonl")) == BP.sha_file(os.path.join(DIRS[a], "valid.jsonl")) and len(s["picks"]) == 30
-        assert all(p["verdict"] is None for p in s["picks"]) and s["recorded_by"] is None                      # the assistant records no verdict (R50)
-        assert [p["id"] for p in s["picks"]] == [i for i, _ in PG.draw_train(PG.train_rows_of(DIRS[a]), a, train_sha)]
+        assert s["mode"] == PG.FROZEN_MODE and s["train_sha256"] == train_sha and s["valid_sha256"] == BP.sha_file(os.path.join(BP.V20, "valid.jsonl")) == BP.sha_file(os.path.join(DIRS[a], "valid.jsonl"))
+        assert len(s["picks"]) == 29 == s["n"] and all(p["verdict"] == "approve" for p in s["picks"]) and s["recorded_by"] == "founder" and s["recorded_date"] == "2026-12-27"
+        assert [r["id"] for r in s["rejected"]] == [rejected[a]] and s["rejected"][0]["reason"] and s["rejected"][0]["verdict"].startswith("reject:")
+        assert [p["id"] for p in s["picks"]] == [i for i in s["original_draw"]["ids"] if i != rejected[a]] and len(s["original_draw"]["ids"]) == 30
         train_ids = {r["id"] for r in PG.train_rows_of(DIRS[a])}
-        assert all(p["id"] in train_ids for p in s["picks"]), "every sampled row is a NEW train row, never a v20 valid row"
+        assert all(p["id"] in train_ids for p in s["picks"]), "every approved row is still a train row"
+        assert rejected[a] not in train_ids, "the rejected row is out of the train file"
     sa = json.load(open(PG.sample_path("A"), encoding="utf-8"))
     assert {p["family"] for p in sa["picks"]} == {"P1_v19_one_fact", "P2_one_fact_render", "P3_abstain_k2", "P4_abstain_k3"}
+
+
+def test_the_29_approved_rows_are_byte_for_byte_the_rows_the_advisor_read():
+    """The drop was applied AFTER the P3 / P4 selection precisely so that no approved row changes (applied inside the loops it moved the fact order of 5 approved picks). The advisor's reading is the committed v2 sheet:
+    every approved row's shown facts, in order, must still equal what that sheet printed."""
+    sheet = open(os.path.join(REPO, "docs", "review", "pilot_samples_for_review_v2.md"), encoding="utf-8").read()
+    for a in "AB":
+        s = json.load(open(PG.sample_path(a), encoding="utf-8"))
+        rows = {r["id"]: r for r in PG.train_rows_of(DIRS[a])}
+        for p in s["picks"]:
+            fs = " | ".join(x[:160] for x in rows[p["id"]]["facts"])
+            assert fs in sheet, (a, p["id"], "the facts or their order differ from what the advisor read")
+
+
+def test_planted_frozen_sample_defects_are_refused_each_for_its_own_reason(tmp_path, monkeypatch):
+    base = json.load(open(PG.sample_path("B"), encoding="utf-8"))
+    first_pick = base["picks"][0]["id"]
+
+    def run(name, mutate_sample, mutate_train=None):
+        d, sample = _cleared_copy("B", tmp_path / name, mutate_train)
+        s = json.loads(json.dumps(base))
+        s["train_sha256"] = BP.sha_file(os.path.join(d, "train.jsonl"))
+        mutate_sample(s)
+        json.dump(s, open(sample, "w", encoding="utf-8"))
+        monkeypatch.setattr(PG, "sample_path", lambda a: sample)
+        return PG.check(d)
+
+    ok, rep = run("clean", lambda s: None)
+    assert ok, rep["problems"]                                                                       # POSITIVE CONTROL: the real frozen record, re-pinned to a copy's bytes, clears
+    ok, rep = run("pending", lambda s: s["picks"][0].update(verdict=None))
+    assert not ok and any("still awaiting the founder" in p for p in rep["problems"])
+    ok, rep = run("reject_in_picks", lambda s: s["picks"][0].update(verdict="reject: x"))
+    assert not ok and any("other than approve" in p for p in rep["problems"])
+    ok, rep = run("not_founder", lambda s: s.update(recorded_by="assistant"))
+    assert not ok and any("not recorded as the founder's" in p for p in rep["problems"])
+    ok, rep = run("pick_dropped", lambda s: (s["picks"].pop(), s.update(n=28)))
+    assert not ok and any("not exactly the original draw minus the rejected" in p for p in rep["problems"])
+    ok, rep = run("reject_without_reason", lambda s: s["rejected"][0].update(reason=""))
+    assert not ok and any("with a reject verdict and a reason" in p for p in rep["problems"])
+    ok, rep = run("original_draw_short", lambda s: s["original_draw"].update(ids=s["original_draw"]["ids"][:-1]))
+    assert not ok and any("original draw (30 ids" in p for p in rep["problems"])
+    ok, rep = run("rejected_row_still_in_train", lambda s: None, _rewrite_train(lambda rs: [dict(rs[0], id="q19_00791", pilot_src_id="q19_00791")] + rs[1:]))
+    assert not ok and any("a rejected row is still in the train file" in p for p in rep["problems"])
+    ok, rep = run("approved_pick_missing_from_train", lambda s: None, _rewrite_train(lambda rs: [dict(r, id="zz_filler") if r["id"] == first_pick else r for r in rs]))
+    assert not ok and any("approved picks are not rows of the current train file" in p for p in rep["problems"])
+
+
+def test_the_two_advisor_rejected_bases_are_in_no_row_and_the_balance_and_token_match_are_recorded():
+    a = BP.jl(os.path.join(DIRS["A"], "train.jsonl"))
+    assert not [r for r in a if r["id"].startswith("q20_00298") or r.get("pilot_src_id") == "q20_00298"]
+    b = BP.jl(os.path.join(DIRS["B"], "train.jsonl"))
+    assert not [r for r in a + b if r["id"].startswith("q19_00791") or r.get("pilot_src_id") == "q19_00791"]
+    rep = json.load(open(os.path.join(DIRS["A"], "build_report.json"), encoding="utf-8"))
+    assert rep["abstain_render_non_answering_check"]["late_dropped_renders_refilled_in_place"] == 1 and rep["token_ratio_B_over_A"] == 1.2136
 
 
 def test_the_advisor_dropped_base_q20_00288_is_in_no_arm_a_render_and_the_balance_is_unchanged():
@@ -688,8 +747,8 @@ def test_the_pilot_review_sheet_matches_the_gate_samples_and_has_empty_verdicts(
     assert open(RS.OUT, encoding="utf-8", newline="").read() == text
     assert text.count("**Founder verdict:** \n") == 60
     for arm in ("A", "B"):
-        ids = [p["id"] for p in json.load(open(os.path.join(RS.ROOT, "docs", "founder_sample_pilot_%s.json" % arm), encoding="utf-8"))["picks"]]
-        assert all("`%s`" % i in text for i in ids)
+        ids = json.load(open(os.path.join(RS.ROOT, "docs", "founder_sample_pilot_%s.json" % arm), encoding="utf-8"))["original_draw"]["ids"]
+        assert len(ids) == 30 and all("`%s`" % i in text for i in ids)
 
 
 # =============================================================== the abstain-label audit (phase 0d, no model)
@@ -727,8 +786,14 @@ def test_the_dev_abstain_rebuild_is_clean_under_its_own_rule_and_does_not_touch_
 def test_the_arm_a_abstain_review_sheet_is_20_random_renders_in_two_batches():
     sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
     import make_pilot_armA_abstain_review as RV
-    text = RV.render()
-    assert open(RV.OUT, encoding="utf-8", newline="").read() == text
+    text = open(RV.OUT, encoding="utf-8", newline="").read()                                  # the sheet the advisor read (2026-12-27: 20 of 20 OK); a historical record, no longer regenerated byte for byte
+    rows = {r["id"]: r for r in BP.jl(os.path.join(DIRS["A"], "train.jsonl"))}
+    shown_ids = re.findall(r"^### `([^`]+)`", text, re.M)
+    assert len(shown_ids) == 20 and all(i in rows for i in shown_ids), "none of the 20 rows the advisor read was dropped by the second-round rebuild"
+    for i in shown_ids:                                                                          # and each is still exactly what the advisor read: the question and every shown fact, in order
+        assert "- **Question:** " + rows[i]["question"] in text
+        for n, f in enumerate(BP.shown(rows[i]), 1):
+            assert re.search(r"- \*\*Fact %d[^:]*:\*\* %s" % (n, re.escape(f.replace(chr(10), ' '))), text), (i, n)
     assert text.count("Founder verdict") == 20 and len(re.findall(r"^## Batch \d of 2$", text, re.M)) == 2
     old = open(os.path.join(REPO, "docs", "review", "pilot_armA_abstain_renders_review_v1_verdicts.md"), encoding="utf-8").read()
     assert old.count("Founder verdict:** BAD") == 4 and old.count("Founder verdict:** AMBIGUOUS") == 6 and old.count("Founder verdict:** OK") == 92       # the advisor's verdicts on the first 102 renders
@@ -799,3 +864,13 @@ def test_the_partial_overlay_relabels_exactly_three_rows_and_leaves_every_valid_
     sec = doc[doc.index("## 6. SIGNED BY THE FOUNDER, 2026-12-27"):]
     for needle in ("q17_02122", "q17_02123", "q17_06152", "re-judged live score becomes the bar", ">= 0.80", "live2_07", "N1 and N2 denominators", "has NOT been run"):
         assert needle in sec, needle
+
+
+def test_the_eval_cells_own_dev_count_assertion_matches_the_frozen_dev_r3_files():
+    """FOUND 2026-12-27 by reading the cell: it still asserted 630 prompts / 210 items (the first freeze) after the pins moved to DEV r3, so it would have crashed after the pin check on the real run. Planted: the
+    committed cell is compared with the frozen files' own counts, not with a number typed here."""
+    cell = open(os.path.join(REPO, "kaggle", "RUN_PILOT_EVAL_V21P_2026_12_25.md"), encoding="utf-8").read()
+    n_prompts = len(BP.jl(os.path.join(REPO, "eval", "dev_v21", "dev_v21.jsonl")))
+    n_items = len(json.load(open(os.path.join(REPO, "eval", "dev_v21", "dev_v21_items.json"), encoding="utf-8"))["items"])
+    assert "assert len(PROMPTS) == %d and len(ITEMS) == %d," % (n_prompts, n_items) in cell
+    assert "%d forward passes per adapter x 3 adapters = %s single passes" % (n_prompts, format(3 * n_prompts, ",")) in cell

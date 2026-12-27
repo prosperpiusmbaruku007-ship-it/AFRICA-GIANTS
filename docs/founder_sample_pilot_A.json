@@ -1,163 +1,203 @@
 {
  "scope": "this arm's TRAIN file only (the new rows); valid is v20's byte for byte, approved in the v20 round",
- "train_sha256": "c7b3e8ba4a9d86bb864e8fb65873a05a9dfc182703f3eaaa6e627c3030f2ec15",
+ "mode": "frozen_draw_minus_rejected",
+ "train_sha256": "d0203a3dd01396c8cccbab50f8b18ec44775323251fdc3a9eb2ab9da463fe812",
  "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
- "dataset_sha256": "30520dc7197f559ece3e0a529a8a8b6a498ebf82dbf56ee7ec69f11860480ee8",
- "seed": 3350456506,
- "n": 30,
+ "dataset_sha256": "1c8aca75f9921cf9fcfe7e0c56e2d78b347d3719591b3843da64bdae0d4be27f",
+ "n": 29,
  "strata": "pilot_kind",
+ "original_draw": {
+  "train_sha256": "c7b3e8ba4a9d86bb864e8fb65873a05a9dfc182703f3eaaa6e627c3030f2ec15",
+  "seed": 3350456506,
+  "ids": [
+   "q19_03341",
+   "q19_03383",
+   "q19_03845",
+   "q19_03945",
+   "q19_04145",
+   "q19_03665",
+   "q19_03187",
+   "q19_03901",
+   "q19_04033",
+   "q19_04357",
+   "q19_04313",
+   "q19_03499",
+   "q19_04789",
+   "q19_03611",
+   "q19_03249",
+   "q19_01352_k1",
+   "q19_00934_k1",
+   "q19_02054_k1",
+   "q19_04060_k1",
+   "q19_01034_k1",
+   "q19_01011_k1",
+   "q19_01577_k1",
+   "q19_02421_k1",
+   "q20_01011_k2",
+   "q20_00298_k2",
+   "q20_00955_k2",
+   "q20_00002_k2",
+   "q20_00668_k2",
+   "q20_00157_k3",
+   "q20_00358_k3"
+  ],
+  "strata": "pilot_kind",
+  "drawn_from": "the arm's train file at the original train_sha256 (git 48fbdf0), reproducible with draw_train"
+ },
+ "rejected": [
+  {
+   "id": "q20_00298_k2",
+   "verdict": "reject: AMBIGUOUS: a shown fact states that personal / family expenses are not deductible, which answers part of 'which expenses are not deductible'; under decision A it is not a clean abstain (advisor 2026-12-27)",
+   "reason": "AMBIGUOUS: a shown fact states that personal / family expenses are not deductible, which answers part of 'which expenses are not deductible'; under decision A it is not a clean abstain (advisor 2026-12-27)"
+  }
+ ],
  "picks": [
   {
    "id": "q19_03341",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_03383",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_03845",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_03945",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_04145",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_03665",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_03187",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_03901",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_04033",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_04357",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_04313",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_03499",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_04789",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_03611",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_03249",
    "family": "P1_v19_one_fact",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_01352_k1",
    "family": "P2_one_fact_render",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_00934_k1",
    "family": "P2_one_fact_render",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_02054_k1",
    "family": "P2_one_fact_render",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_04060_k1",
    "family": "P2_one_fact_render",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_01034_k1",
    "family": "P2_one_fact_render",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_01011_k1",
    "family": "P2_one_fact_render",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_01577_k1",
    "family": "P2_one_fact_render",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_02421_k1",
    "family": "P2_one_fact_render",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q20_01011_k2",
    "family": "P3_abstain_k2",
-   "verdict": null
-  },
-  {
-   "id": "q20_00298_k2",
-   "family": "P3_abstain_k2",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q20_00955_k2",
    "family": "P3_abstain_k2",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q20_00002_k2",
    "family": "P3_abstain_k2",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q20_00668_k2",
    "family": "P3_abstain_k2",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q20_00157_k3",
    "family": "P4_abstain_k3",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q20_00358_k3",
    "family": "P4_abstain_k3",
-   "verdict": null
+   "verdict": "approve"
   }
  ],
- "recorded_by": null,
- "recorded_date": null
+ "recorded_by": "founder",
+ "recorded_date": "2026-12-27"
 }

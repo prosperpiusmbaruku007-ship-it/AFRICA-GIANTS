@@ -21,7 +21,7 @@
   "highest_jaccard": 0.6
  },
  "valid_is_v20_valid_byte_for_byte": true,
- "train_sha256": "c7b3e8ba4a9d86bb864e8fb65873a05a9dfc182703f3eaaa6e627c3030f2ec15",
+ "train_sha256": "d0203a3dd01396c8cccbab50f8b18ec44775323251fdc3a9eb2ab9da463fe812",
  "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
  "sources": {
   "v19_train_sha256": "5b768fbe4b84a412d3a29057c33171cfe7647c61d41a65c83707925ab4cac971",
@@ -33,16 +33,17 @@
  "sealed_text_in_these_rows": 0,
  "abstain_render_non_answering_check": {
   "row_skipped_base_read_BAD_or_AMBIGUOUS_by_the_advisor": 11,
-  "renders_checked_2": 184,
-  "added_facts_from_a_different_topic_family_2": 173,
+  "renders_checked_2": 201,
+  "added_facts_from_a_different_topic_family_2": 174,
   "renders_checked_3": 78,
   "added_facts_from_a_different_topic_family_3": 62,
+  "late_dropped_renders_refilled_in_place": 1,
   "base_rows_skipped_total_(advisor_dropped_or_own_fact_flagged)": 27
  },
  "p2_renders_that_exactly_duplicate_an_existing_row": 318,
  "token_len_source": "qwen3_chat_template_tokens",
- "tokens_A": 459746,
- "tokens_B": 557949,
+ "tokens_A": 459752,
+ "tokens_B": 557951,
  "token_ratio_B_over_A": 1.2136,
  "token_ratio_B_over_A_minimum_achievable_with_1104_rows": 1.2122,
  "token_match_note": "same ROW COUNT (same optimizer steps); B's extra tokens are the second fact each two-fact row carries: even the 1,104 shortest healthy AN12 rows total more than A",

@@ -4,6 +4,7 @@
     python scripts/qwen17/pilot_gate.py audit --data datasets/qwen17_pilot_v21p_A     # runs the row audit over ALL rows of this dataset, writes its audit_report.json (never a pass by itself)
     python scripts/qwen17/pilot_gate.py draw  --data datasets/qwen17_pilot_v21p_A     # draws the founder's 30-row sample for THIS arm (docs/founder_sample_pilot_A.json / .md)
     python scripts/qwen17/pilot_gate.py record --data DIR VERDICTS.json               # ONLY on the founder's reply (never on the assistant's initiative)
+    python scripts/qwen17/pilot_gate.py record-frozen --data DIR ORIGINAL.json REJECTS.json   # ONLY on the founder's reply: the original draw minus the rejected rows, pinned to the rebuilt train sha256 (no redraw, 2026-12-27)
     python scripts/qwen17/pilot_gate.py --data datasets/qwen17_pilot_v21p_A           # the gate: exit 0 cleared, 1 REFUSED (names what is missing), 2 could not evaluate (never a pass)
 
   (a) R50 limb (a): the audit report is for the CURRENT train+valid bytes and has 0 failures (the row checks of audit_dataset.W6_CHECKS over EVERY row; the dataset-level H14 ceiling is evaluated on the COMBINED
@@ -92,6 +93,39 @@ def draw_train(train_rows, arm, train_sha, n=N_SAMPLE):
     return out
 
 
+FROZEN_MODE = "frozen_draw_minus_rejected"
+
+
+def frozen_sample_problems(d, arm, s, rep):
+    """R50 limb (b), the FROZEN-DRAW form (advisor and founder, 2026-12-27). The advisor read the 30 rows of an earlier draw and rejected some; the pilot is an instrument, never a candidate, and each defect rate is
+    small, so the sample is NOT redrawn after the rebuild: it is the original draw minus the rejected rows. The record carries the original draw (its train sha256, seed and ids), the rejected rows with their reasons,
+    and the approved picks; this refuses unless picks == original ids minus rejected ids, every pick is a row of the CURRENT train file, no rejected row is, every verdict is approve, and it is recorded as the founder's."""
+    out = []
+    od, rej, picks = s.get("original_draw") or {}, s.get("rejected") or [], s.get("picks") or []
+    oids, rids = list(od.get("ids") or []), [x.get("id") for x in rej]
+    if len(oids) != N_SAMPLE or len(set(oids)) != N_SAMPLE or not od.get("train_sha256") or not od.get("seed"):
+        out.append("sample: the original draw (30 ids, its train sha256 and seed) is not recorded")
+    if len(rids) != len(set(rids)) or not set(rids) <= set(oids) or any(not str(x.get("reason") or "").strip() or not str(x.get("verdict", "")).startswith("reject:") for x in rej):
+        out.append("sample: every rejected row must be one of the original 30 ids with a reject verdict and a reason")
+    if [p.get("id") for p in picks] != [i for i in oids if i not in set(rids)] or s.get("n") != len(picks) or len(picks) != N_SAMPLE - len(rids):
+        out.append("sample: the picks are not exactly the original draw minus the rejected rows")
+    in_train = {r["id"] for r in train_rows_of(d)}
+    gone = [p.get("id") for p in picks if p.get("id") not in in_train]
+    if gone:
+        out.append("sample: %d approved picks are not rows of the current train file (e.g. %s): the rebuild moved them out" % (len(gone), gone[0]))
+    back = [i for i in rids if i in in_train]
+    if back:
+        out.append("sample: a rejected row is still in the train file: " + ", ".join(back))
+    pending = sum(1 for p in picks if p.get("verdict") is None)
+    if pending:
+        out.append("sample: %d of %d verdicts still awaiting the founder" % (pending, len(picks)))
+    if any(p.get("verdict") not in (None, "approve") for p in picks):
+        out.append("sample: a pick carries a verdict other than approve (a rejected row belongs in `rejected`)")
+    if not pending and (s.get("recorded_by") != "founder" or not s.get("recorded_date")):
+        out.append("sample: the verdicts are not recorded as the founder's, with a date")
+    return out
+
+
 def sample_problems(d, arm, rep):
     """R50 limb (b) for the pilot: the founder's approval of the train-only sample, pinned to the train sha256 and to v20's valid sha256."""
     sp = sample_path(arm)
@@ -105,6 +139,8 @@ def sample_problems(d, arm, rep):
         return ["sample: drawn from a different train file (a rebuild voids it: draw again)"]
     if s.get("valid_sha256") != v20_valid or valid_sha != v20_valid:
         return ["sample: the pinned valid sha256 is not v20's valid file (the pilot's valid must be v20's, byte for byte)"]
+    if s.get("mode") == FROZEN_MODE:
+        return frozen_sample_problems(d, arm, s, rep)
     out = []
     if [p.get("id") for p in picks] != [i for i, _ in draw_train(train_rows_of(d), arm, train_sha, s.get("n", N_SAMPLE))] or len(picks) != N_SAMPLE:
         out.append("sample: the ids are not the reproducible train-only draw for this train file's hash")
@@ -200,9 +236,9 @@ def parse(argv):
             d, i = argv[i + 1], i + 2
         elif a.startswith("--data="):
             d, i = a.split("=", 1)[1], i + 1
-        elif cmd is None and a in ("audit", "draw", "record"):
+        elif cmd is None and a in ("audit", "draw", "record", "record-frozen"):
             cmd, i = a, i + 1
-        elif cmd == "record" and not a.startswith("-"):
+        elif cmd in ("record", "record-frozen") and not a.startswith("-"):
             extra.append(a)
             i += 1
         else:
@@ -263,6 +299,35 @@ def cmd_record(d, path):
     return 0
 
 
+def cmd_record_frozen(d, original_path, rejects_path):
+    """ONLY on the founder's reply: converts the sample of the earlier draw (ORIGINAL_PATH: a copy of docs/founder_sample_pilot_<arm>.json as drawn, 30 picks) into the frozen-draw record against THIS rebuilt train file.
+    REJECTS_PATH is {"<row id>": "<reason>"} for the rows the advisor rejected; every other pick is recorded approve. Refuses a reject that is not in the original 30, and a train file in which a rejected row survives
+    or an approved pick is missing (the sample would then not describe this dataset)."""
+    import datetime
+    arm = arm_of(d)
+    orig = json.load(io.open(original_path, encoding="utf-8"))
+    rejects = json.load(io.open(rejects_path, encoding="utf-8"))
+    oids = [p["id"] for p in orig["picks"]]
+    if len(oids) != N_SAMPLE or not set(rejects) <= set(oids) or not rejects:
+        print("REFUSED: the original draw must hold 30 ids and the rejects must be a non-empty subset of them.")
+        return 1
+    train_sha, v20_valid = BP.sha_file(os.path.join(d, "train.jsonl")), BP.sha_file(os.path.join(BP.V20, "valid.jsonl"))
+    rec = {"scope": "this arm's TRAIN file only (the new rows); valid is v20's byte for byte, approved in the v20 round", "mode": FROZEN_MODE, "train_sha256": train_sha, "valid_sha256": v20_valid, "dataset_sha256": AD.dataset_sha256(d),
+           "n": N_SAMPLE - len(rejects), "strata": orig.get("strata"),
+           "original_draw": {"train_sha256": orig["train_sha256"], "seed": orig["seed"], "ids": oids, "strata": orig.get("strata"), "drawn_from": "the arm's train file at the original train_sha256 (git 48fbdf0), reproducible with draw_train"},
+           "rejected": [{"id": i, "verdict": "reject: " + rejects[i], "reason": rejects[i]} for i in oids if i in rejects],
+           "picks": [{"id": p["id"], "family": p["family"], "verdict": "approve"} for p in orig["picks"] if p["id"] not in rejects],
+           "recorded_by": "founder", "recorded_date": datetime.date.today().isoformat()}
+    probs = frozen_sample_problems(d, arm, rec, {})
+    if probs:
+        print("REFUSED: " + "; ".join(probs))
+        return 1
+    with io.open(sample_path(arm), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(rec, f, ensure_ascii=False, indent=1)
+    print("recorded the frozen draw: %d approvals, %d rejected (%s)" % (len(rec["picks"]), len(rec["rejected"]), ", ".join(r["id"] for r in rec["rejected"])))
+    return 0
+
+
 def main(argv):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")      # in main(), never at import (R40)
     try:
@@ -275,6 +340,8 @@ def main(argv):
             return cmd_draw(d)
         if cmd == "record":
             return cmd_record(d, extra[0])
+        if cmd == "record-frozen":
+            return cmd_record_frozen(d, extra[0], extra[1])
         ok, rep = check(d)
     except Exception as e:                                           # noqa: BLE001
         print("PILOT GATE: COULD NOT EVALUATE (%s: %s). This is NOT a pass." % (type(e).__name__, e))

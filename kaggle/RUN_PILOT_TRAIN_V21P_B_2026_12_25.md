@@ -5,18 +5,18 @@
 Founder approval 2026-12-25: the design (both arms, about 4 GPU hours) and the pre-registered prediction, FROZEN, in `docs/decisions/2026-12-24_v21_pilot_and_dev_design.md` section 4.
 
 ## BEFORE YOU RUN IT (founder), in order
-1. **The pilot gate must clear for this arm**: `python scripts/qwen17/pilot_gate.py --data datasets/qwen17_pilot_v21p_B` exits 0 only after you approve the 30-row sample (`docs/founder_sample_pilot_B.md`, then `pilot_gate.py record --data ... VERDICTS.json` with your own verdicts). Today it REFUSES: 30 verdicts pending. The DEV spot-sample (`docs/review/dev_v21_spot_sample.md`) is a separate step and must be done before the DEV set is used for the eval.
+1. **The pilot gate must clear for this arm**: `python scripts/qwen17/pilot_gate.py --data datasets/qwen17_pilot_v21p_B` must exit 0. It CLEARS today for this build: the founder's sample is recorded as the 29 approved picks of the original 30-row draw (the one rejected row is listed with its reason in `docs/founder_sample_pilot_B.json`), pinned to this train file's sha256 (below) and to v20's valid sha256. Any rebuild voids it. The DEV spot-sample (`docs/review/dev_v21_spot_sample.md`) is a separate step and must be done before the DEV set is used for the eval.
 2. Build and upload the bundle: `python scripts/qwen17/make_pilot_bundle.py --arm B` writes `scratch/kaggle_bundle_pilot_B/` (it REFUSES unless the pilot gate clears and the FUTA check passes); Kaggle > Datasets > New > **Private** > name `qwen17-pilot-v21p-b`; attach ONLY it.
 3. Push first (the cell clones `main`): the commit with the dataset directory, the gate and this cell must be on origin. The cell prints the clone's HEAD.
-4. **R46 estimate (Kaggle free quota, no Modal GPU): 1,104 rows, 563k tokens (measured with the Qwen3 chat template), 69 optimizer steps at the measured 184-210 tokens/s: about 0.8-0.9 h of training plus about 0.5 h to load and mirror: about 1.2-1.4 h.** The cell prints its own tokens/s in the first minutes; if it differs materially, stop and tell me.
+4. **R46 estimate (Kaggle free quota, no Modal GPU): 1,104 rows, 558k tokens (measured with the Qwen3 chat template), 69 optimizer steps at the measured 184-210 tokens/s: about 0.8-0.9 h of training plus about 0.5 h to load and mirror: about 1.2-1.4 h.** The cell prints its own tokens/s in the first minutes; if it differs materially, stop and tell me.
 
 ## Pins
 | | value |
 |---|---|
 | dataset directory | `datasets/qwen17_pilot_v21p_B` |
-| train.jsonl sha256 | `46de7eaa8b5fa29aeb44d45de6722da1f1625506d0af21da99e580cc402582a6` |
+| train.jsonl sha256 | `bcc691d97b8e9e27244c0a9a19e6c251979138f552d76d955ed554a1f702519d` |
 | valid.jsonl sha256 (v20's valid file, byte for byte) | `178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf` |
-| train + valid sha256 (the bundle receipt) | `2182ab29e4d67043de63dbac3ea5527e35bd7fe57975897c3c1408018af2890a` |
+| train + valid sha256 (the bundle receipt) | `a52e00a29cf3d584d353ec42d99fdf0a48b9f684967aaee2af29dafd9fb33ae7` |
 | start adapter (READ-ONLY) | `prospAprospA007/africa-giants-adapter-v20` / `adapter_v20`, revision `cec710768f95491648200a2897b69d2293aae20a`, weights sha256 `2d3340cc4fef2d76aa49b37aa83e1a293b4d99bfba61492090e5435d08c7e6b7` |
 | write target (the ONLY one) | `prospAprospA007/africa-giants-pilot-v21p` (private), `checkpoints_pilot_B/` and `adapter_pilot_B/`; `NOT_A_CANDIDATE.txt` in both, uploaded before training and again at the end |
 | stop rule | CLEAN-slice (121 rows) eval_loss > 0.0695 at steps 23, 46 and 69: nothing is published as final and a marker is left |
@@ -33,8 +33,8 @@ import sys
 
 GITHUB_URL = "https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git"
 CLONE = "/kaggle/working/AFRICA-GIANTS"
-PILOT_DATASET_SHA256 = "2182ab29e4d67043de63dbac3ea5527e35bd7fe57975897c3c1408018af2890a"
-PILOT_TRAIN_SHA256 = "46de7eaa8b5fa29aeb44d45de6722da1f1625506d0af21da99e580cc402582a6"
+PILOT_DATASET_SHA256 = "a52e00a29cf3d584d353ec42d99fdf0a48b9f684967aaee2af29dafd9fb33ae7"
+PILOT_TRAIN_SHA256 = "bcc691d97b8e9e27244c0a9a19e6c251979138f552d76d955ed554a1f702519d"
 PILOT_VALID_SHA256 = "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf"
 
 
@@ -103,7 +103,7 @@ RUN_DPO = False                      # only used when DPO_PAIRS exists AND the s
 DPO_PAIRS = "/kaggle/input/qwen17-dpo/dpo_pairs.jsonl"
 SEED = 17
 # THE TOP-UP SETTINGS (pre-registered: docs/decisions/2026-12-10_next_week_kaggle_plan.md step 2; the founder's steps: docs/kaggle_topup_v18_steps_2026_12_12.md)
-APPROVED_DATASET_SHA256 = "2182ab29e4d67043de63dbac3ea5527e35bd7fe57975897c3c1408018af2890a"      # the sha256 (train + valid) of the pilot dataset the pilot gate cleared (pilot_gate.py --data datasets/qwen17_pilot_v21p_B). Any other sha is refused.
+APPROVED_DATASET_SHA256 = "a52e00a29cf3d584d353ec42d99fdf0a48b9f684967aaee2af29dafd9fb33ae7"      # the sha256 (train + valid) of the pilot dataset the pilot gate cleared (pilot_gate.py --data datasets/qwen17_pilot_v21p_B). Any other sha is refused.
 INIT_REPO = "prospAprospA007/africa-giants-adapter-v20"      # READ-ONLY: the start adapter is downloaded from here at a pinned revision; nothing is written to it
 # THE START ADAPTER: the v20 adapter, pinned exactly as stage 2 pinned it (docs/decisions/2026-12-22_v20_status_before_stage2.md). Anything not in START_OPTIONS (including None) REFUSES the run before any download or GPU use.
 START = "v20"

@@ -13,7 +13,8 @@ OUT = os.path.join(ROOT, "docs", "review", "pilot_samples_for_review_v2.md")
 
 def blocks(arm):
     md = io.open(os.path.join(ROOT, "docs", "founder_sample_pilot_%s.md" % arm), encoding="utf-8").read()
-    ids = [p["id"] for p in json.load(io.open(os.path.join(ROOT, "docs", "founder_sample_pilot_%s.json" % arm), encoding="utf-8"))["picks"]]
+    rec = json.load(io.open(os.path.join(ROOT, "docs", "founder_sample_pilot_%s.json" % arm), encoding="utf-8"))
+    ids = list(rec["original_draw"]["ids"]) if rec.get("mode") == "frozen_draw_minus_rejected" else [p["id"] for p in rec["picks"]]      # the sheet the advisor read is the ORIGINAL draw (30)
     parts = re.split(r"(?m)^(?=### \d+\. `)", md)[1:]
     out = []
     for p in parts:

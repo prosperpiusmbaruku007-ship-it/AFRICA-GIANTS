@@ -3,7 +3,7 @@
     python scripts/qwen17/make_pilot_eval_cell.py            # writes the .md
     python scripts/qwen17/make_pilot_eval_cell.py --check    # exit 0 only if the committed .md equals what this script would write now
 What the cell does (design: docs/decisions/2026-12-24_v21_pilot_and_dev_design.md section 3; the prediction is FROZEN, section 4): loads the base model ONCE in the training stack (4-bit NF4), then the three adapters in turn (v20 baseline, arm A,
-arm B), and for each of the 630 DEV prompts renders the v20 writer prompt, appends the forced JSON prefix `{"covers": ` and reads the next-token probabilities of `true` and `false` in ONE forward pass: NO generation. The measurement is written
+arm B), and for each of the 582 DEV prompts (DEV r3) renders the v20 writer prompt, appends the forced JSON prefix `{"covers": ` and reads the next-token probabilities of `true` and `false` in ONE forward pass: NO generation. The measurement is written
 after EVERY prompt and resumes from the existing file (R16: a fault costs one prompt, never the run); a resume restores the MEASUREMENTS only, and every verdict is re-derived from them by scripts/qwen17/score_pilot_v21p.py at the end.
 Refusals, all before any pip / GPU / download: the DEV spot-sample must be recorded done (`SPOT_SAMPLE_DONE`), the clone's DEV files must match their pinned sha256, every adapter pin (repo, revision, weights sha256) must be set and well-formed.
 The cell reads no sealed file, writes nothing to Hugging Face, and prints counts and ids and metric values only (never a DEV question)."""
@@ -41,8 +41,8 @@ OUT_JSON = "/kaggle/working/pilot_eval_out.json"                 # the per-promp
 VERDICT_JSON = "/kaggle/working/pilot_eval_verdict.json"
 BASE_MODEL = "Qwen/Qwen3-14B"
 HF_SECRET_NAMES = ("HF_TOKEN", "AFRICA_GIANTS")
-DEV_JSONL_SHA256 = "@@DEVJ@@"                                    # eval/dev_v21/dev_v21.jsonl (630 prompts)
-DEV_ITEMS_SHA256 = "@@DEVI@@"                                    # eval/dev_v21/dev_v21_items.json (210 items)
+DEV_JSONL_SHA256 = "@@DEVJ@@"                                    # eval/dev_v21/dev_v21.jsonl (582 prompts, DEV r3)
+DEV_ITEMS_SHA256 = "@@DEVI@@"                                    # eval/dev_v21/dev_v21_items.json (194 items, DEV r3)
 
 # THE FOUNDER'S GATE ON THE DEV SET: the 30-item spot-sample (docs/review/dev_v21_spot_sample.md) is done with the advisor BEFORE the DEV set is used. Set True only then, and list every item
 # the founder marked BAD-LABEL / BAD-QUESTION / BAD-FACT in DROP_ITEMS (they are removed from every adapter's denominators; the frozen thresholds are proportions, so they do not move).
@@ -81,7 +81,7 @@ for _rel, _want in (("eval/dev_v21/dev_v21.jsonl", DEV_JSONL_SHA256), ("eval/dev
     assert hashlib.sha256(open(os.path.join(CLONE, *_rel.split("/")), "rb").read()).hexdigest() == _want, "the clone's " + _rel + " is not the pinned DEV file: refused"
 PROMPTS = [json.loads(l) for l in open(os.path.join(CLONE, "eval", "dev_v21", "dev_v21.jsonl"), encoding="utf-8") if l.strip()]
 ITEMS = json.load(open(os.path.join(CLONE, "eval", "dev_v21", "dev_v21_items.json"), encoding="utf-8"))["items"]
-assert len(PROMPTS) == 630 and len(ITEMS) == 210, (len(PROMPTS), len(ITEMS))
+assert len(PROMPTS) == 582 and len(ITEMS) == 194, (len(PROMPTS), len(ITEMS))
 assert set(DROP_ITEMS) <= {i["item_id"] for i in ITEMS}, "DROP_ITEMS names an item that is not in the DEV set"
 KEEP = [p for p in PROMPTS if p["item_id"] not in set(DROP_ITEMS)]
 print("DEV files match their pins | prompts", len(PROMPTS), "| dropped items", len(DROP_ITEMS), "| prompts measured per adapter", len(KEEP))
@@ -236,7 +236,7 @@ FROZEN pre-registered prediction (`docs/decisions/2026-12-24_v21_pilot_and_dev_d
 1. The DEV spot-sample (`docs/review/dev_v21_spot_sample.md`) is done with the advisor; then set `SPOT_SAMPLE_DONE = True` and list the items marked BAD in `DROP_ITEMS`. **The cell refuses before any pip, GPU or download while it is False.**
 2. Both pilot arms have trained (`RUN_PILOT_TRAIN_V21P_A/B`); fill `ADAPTERS["A"]` and `["B"]` with the revision of each final upload and the weights sha256 the worker printed. The cell refuses an unpinned adapter and re-checks every weights sha256 after the download.
 3. Push first (the cell clones `main`); the DEV files must match their pins.
-4. **R46 estimate (Kaggle free quota; no Modal GPU): 630 forward passes per adapter x 3 adapters = 1,890 single passes of about 0.3-0.8 s on a T4, plus loading the 14B NF4 base and the adapters: about 1.0-1.5 h in one session.** The measurement is written after every prompt and resumes if the session dies; a resume restores measurements only and re-derives every verdict.
+4. **R46 estimate (Kaggle free quota; no Modal GPU): 582 forward passes per adapter x 3 adapters = 1,746 single passes of about 0.3-0.8 s on a T4, plus loading the 14B NF4 base and the adapters: about 1.0-1.5 h in one session.** The measurement is written after every prompt and resumes if the session dies; a resume restores measurements only and re-derives every verdict.
 
 ## What the log must show
 `DEV files match their pins`; `adapters fetched and byte-checked`; `base model loaded once (NF4)`; a progress line every 50 prompts per adapter; then one metrics line per adapter, `PREMISE HOLDS`, `VERDICT`, and the near-threshold list. Send me those lines and `pilot_eval_verdict.json`; the DEV set is BURNED once its numbers are read (R21): do not re-run it to tune anything.
