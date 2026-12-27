@@ -28,6 +28,41 @@
    "q17_15460",
    "q17_15461"
   ],
-  "note": "all three train rows above are AN11 (a qualifier the facts do not carry). 3 of the 17 AN11 abstain rows were in the 30 flagged sample; the founder may want the other AN11 abstains read before any is carried."
- }
+  "note": "all three train rows above are AN11 (a qualifier the facts do not carry). 3 of the 17 AN11 abstain rows were in the 30 flagged sample; the founder may want the other AN11 abstains read before any is carried. UPDATED 2026-12-27: the other 14 were read; 7 carry (OK-ABSTAIN), 7 do not (2 BAD-LABEL, 5 AMBIGUOUS). See an11_review_2026_12_27 and do_not_carry_all_ids (10 ids in all with the three of 2026-12-26)."
+ },
+ "an11_review_2026_12_27": {
+  "what": "advisor verdicts on docs/review/an11_abstain_rows_review.md (2026-12-27). Carry ONLY the 7 OK-ABSTAIN rows into v21; the other 7 are not carried as abstains.",
+  "carry_ok_abstain": [
+   "q17_02795",
+   "q17_02801",
+   "q17_02841",
+   "q17_02849",
+   "q17_15278",
+   "q17_15285",
+   "q17_15311"
+  ],
+  "do_not_carry_bad_label": {
+   "q17_15391": "the VAT return by the 20th applies to all",
+   "q17_15460": "the TZS 22,000 annual return fee applies to every company"
+  },
+  "do_not_carry_ambiguous": {
+   "q17_02807": "ambiguous (advisor)",
+   "q17_02809": "ambiguous (advisor)",
+   "q17_15396": "ambiguous (advisor)",
+   "q17_15399": "ambiguous (advisor)",
+   "q17_15405": "a government company may fall under PSSSF"
+  }
+ },
+ "do_not_carry_all_ids": [
+  "q17_02807",
+  "q17_02809",
+  "q17_15374",
+  "q17_15391",
+  "q17_15396",
+  "q17_15399",
+  "q17_15405",
+  "q17_15454",
+  "q17_15460",
+  "q17_15461"
+ ]
 }

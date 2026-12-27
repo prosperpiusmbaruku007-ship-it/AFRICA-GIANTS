@@ -51,3 +51,6 @@ The pre-push hook BLOCKED the first push (chunk 2: `test_qwen17_statement_rows` 
 5. **The real-user-register floors are SET** (no longer proposals): **35% of answer and abstain rows, 50% of understand rows, 60% of safety hard negatives**, in the dataset spec, the full v21 DEV set and sealed v21 (E1, E3, E5 and "Phase 0c" of `2026-12-24_v21_phase0_root_causes.md`, whose word "proposed" is superseded by this line).
 6. **`docs/decisions/2026-12-24_stage2_v20_result.md` is left as is** (ids and public index keys only).
 7. The two 30-row pilot samples are in `docs/review/pilot_samples_for_review.md` (arm A and arm B, batches of 10, empty verdict fields; built by `scripts/qwen17/make_pilot_review_sheet.py`, pinned by a test to the gate's own sample json). Verdicts are recorded only on the founder's reply.
+
+## 9. Advisor verdicts of 2026-12-27 and the DEV r3 freeze
+Arm A renders v2 (20): all OK. `dev21_041` is restored (advisor read the rebuilt item OK), superseding point 4 of section 1: DEV r3 = 37 abstain + 157 answer items (194 items, 582 prompts); `DROP_ITEMS` is empty by default in the eval cell (a test pins it). The two 30-row training samples do not depend on the DEV set or the AN11 / partial verdicts and are unchanged; the pilot stays ON HOLD until the advisor has read `docs/review/pilot_samples_for_review.md`.

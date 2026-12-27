@@ -1,15 +1,15 @@
 {
- "freeze": "r2 (2026-12-26)",
- "items": 193,
- "prompts": 579,
+ "freeze": "r3 (2026-12-27)",
+ "items": 194,
+ "prompts": 582,
  "by_kind": {
-  "abstain": 36,
+  "abstain": 37,
   "answer": 157
  },
  "prompts_by_kind_and_n_facts": {
-  "abstain/1": 36,
-  "abstain/2": 36,
-  "abstain/3": 36,
+  "abstain/1": 37,
+  "abstain/2": 37,
+  "abstain/3": 37,
   "answer/1": 157,
   "answer/2": 157,
   "answer/3": 157
@@ -20,13 +20,13 @@
   "nssf": 14,
   "vat": 13,
   "company_registration": 13,
+  "income_tax": 11,
   "paye": 11,
   "business_licence_levies": 11,
   "sdl": 11,
   "tax_administration": 11,
   "efd": 10,
   "osha": 10,
-  "income_tax": 10,
   "trademarks_ip": 10,
   "non_citizen_rules": 10,
   "minimum_wage": 9,
@@ -35,14 +35,14 @@
  },
  "items_by_register": {
   "formal": 60,
-  "rural_conversational": 71,
+  "rural_conversational": 72,
   "business_market": 58,
   "fragment": 4
  },
  "abstain_items_by_authored_rule": {
   "B0": 2,
   "FD": 9,
-  "B": 20,
+  "B": 21,
   "BD": 1,
   "T": 4
  },
@@ -65,9 +65,11 @@
    "dev21_176"
   ]
  },
- "stays_dropped": [
+ "stays_dropped": [],
+ "restored_in_r3": [
   "dev21_041"
  ],
+ "r2_archived_in": "eval/dev_v21/r2_superseded/",
  "overlap": {
   "reference_questions_checked": 52654,
   "exact_overlap_of_chosen": 0,

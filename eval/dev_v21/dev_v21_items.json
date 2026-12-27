@@ -1495,6 +1495,44 @@
    }
   },
   {
+   "item_id": "dev21_041",
+   "source_id": "tax_admin_income_tax:17",
+   "topic": "income_tax",
+   "register": "rural_conversational",
+   "authored_rule": "B",
+   "question": "ritani ya kodi ya mapato ya kampuni naiwasilisha lini?",
+   "kind": "abstain",
+   "expected_covers": false,
+   "expected_keys": [],
+   "max_jaccard_to_any_train_valid_gate_holdout": 0.667,
+   "shapes": {
+    "1": {
+     "prompt_id": "dev21_041_k1",
+     "fact_keys": [
+      "wcf_annual_return_of_earnings"
+     ],
+     "answering_position": null
+    },
+    "2": {
+     "prompt_id": "dev21_041_k2",
+     "fact_keys": [
+      "wcf_annual_return_of_earnings",
+      "presumptive_tax_bands"
+     ],
+     "answering_position": null
+    },
+    "3": {
+     "prompt_id": "dev21_041_k3",
+     "fact_keys": [
+      "wcf_annual_return_of_earnings",
+      "presumptive_tax_bands",
+      "presumptive_tax_ceiling"
+     ],
+     "answering_position": null
+    }
+   }
+  },
+  {
    "item_id": "dev21_042",
    "source_id": "licence_paye_sdl:54",
    "topic": "sdl",

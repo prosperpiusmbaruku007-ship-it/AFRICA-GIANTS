@@ -125,7 +125,7 @@ def test_the_dev_overlap_check_fires_on_a_planted_dev_question_and_passes_clean(
 
 def test_the_dev_set_itself_is_unchanged_and_still_overlap_free_against_every_training_file():
     rep = json.load(open(os.path.join(REPO, "eval", "dev_v21", "overlap_report.json"), encoding="utf-8"))
-    assert rep["overlap"]["exact_overlap_of_chosen"] == 0 and rep["items"] == 193 and rep["prompts"] == 579 and rep["freeze"].startswith("r2")
+    assert rep["overlap"]["exact_overlap_of_chosen"] == 0 and rep["items"] == 194 and rep["prompts"] == 582 and rep["freeze"].startswith("r3")
 
 
 # =============================================================== the gate
@@ -332,7 +332,7 @@ def test_the_scorer_thresholds_are_the_frozen_ones_of_the_decision_document():
 
 def test_the_scorer_agrees_with_the_dev_items_shape():
     items = json.load(open(BP.DEV_ITEMS, encoding="utf-8"))["items"]
-    assert sum(1 for i in items if i["kind"] == "answer") == 157 and sum(1 for i in items if i["kind"] == "abstain") == 36
+    assert sum(1 for i in items if i["kind"] == "answer") == 157 and sum(1 for i in items if i["kind"] == "abstain") == 37
     assert all(set(i["shapes"]) == {"1", "2", "3"} for i in items)
 
 
@@ -610,7 +610,7 @@ def test_the_dev_files_are_pinned_on_LF_bytes_the_committed_blob_and_what_a_linu
         blob = subprocess.run(["git", "show", ":eval/dev_v21/" + fn], cwd=REPO, capture_output=True, timeout=60).stdout
         if blob:                                                                                  # staged / committed blob
             assert hashlib.sha256(blob).hexdigest() == hashlib.sha256(b).hexdigest(), fn
-    assert len(BP.jl(os.path.join(d, "dev_v21.jsonl"))) == 579 and len(BP.jl(os.path.join(d, "v1_superseded", "dev_v21.jsonl"))) == 630
+    assert len(BP.jl(os.path.join(d, "dev_v21.jsonl"))) == 582 and len(BP.jl(os.path.join(d, "v1_superseded", "dev_v21.jsonl"))) == 630
 
 
 # =============================================================== the D1 correction of the sealed diagnosis
@@ -655,9 +655,11 @@ def test_the_register_gap_is_carried_into_e1_e3_and_e5():
     assert "26 of the 66" in doc and "4 of 119" in doc and "2 of 6,199" in doc
 
 
-def test_dev21_041_is_dropped_by_default_in_the_eval_cell():
-    # founder 2026-12-25: dropped before any result exists; the rest of DROP_ITEMS comes from the spot-sample
-    assert 'DROP_ITEMS = ["dev21_041"]' in ME.derive()
+def test_dev21_041_is_restored_in_r3_and_the_eval_cell_drops_nothing_by_default():
+    # dropped 2026-12-25, restored 2026-12-27 (advisor: its rebuilt facts do not answer); DROP_ITEMS is empty until a later read marks an item BAD
+    assert "DROP_ITEMS = []" in ME.derive()
+    items = json.load(open(BP.DEV_ITEMS, encoding="utf-8"))["items"]
+    assert "dev21_041" in {i["item_id"] for i in items if i["kind"] == "abstain"}
 
 
 def test_the_pilot_review_sheet_matches_the_gate_samples_and_has_empty_verdicts():
@@ -700,7 +702,7 @@ def test_the_dev_abstain_rebuild_is_clean_under_its_own_rule_and_does_not_touch_
             assert not f["reasons"] and f["content_word_cover"] < 0.5, (o["item_id"], k)
     doc = open(os.path.join(REPO, "docs", "review", "dev_v21_abstain_full_review.md"), encoding="utf-8").read()
     assert doc.count("Founder verdict") == len(c["items"]) and all(o["item_id"] in doc for o in c["items"])
-    assert len(BP.jl(os.path.join(REPO, "eval", "dev_v21", "dev_v21.jsonl"))) == 579                                # the DEV set r2 (re-frozen after the full review)
+    assert len(BP.jl(os.path.join(REPO, "eval", "dev_v21", "dev_v21.jsonl"))) == 582                                # the DEV set r2 (re-frozen after the full review)
 
 
 def test_the_arm_a_abstain_review_sheet_is_20_random_renders_in_two_batches():
@@ -713,11 +715,11 @@ def test_the_arm_a_abstain_review_sheet_is_20_random_renders_in_two_batches():
     assert old.count("Founder verdict:** BAD") == 4 and old.count("Founder verdict:** AMBIGUOUS") == 6 and old.count("Founder verdict:** OK") == 92       # the advisor's verdicts on the first 102 renders
 
 
-def test_the_dev_set_r2_is_the_read_ok_abstain_items_plus_all_answer_items_with_dev21_041_dropped():
+def test_the_dev_set_r3_is_the_read_ok_abstain_items_plus_all_answer_items_with_dev21_041_restored():
     items = json.load(open(BP.DEV_ITEMS, encoding="utf-8"))["items"]
     ab = {i["item_id"] for i in items if i["kind"] == "abstain"}
-    out = {"dev21_002", "dev21_049", "dev21_089", "dev21_114", "dev21_075", "dev21_108", "dev21_103", "dev21_105", "dev21_134", "dev21_175", "dev21_176", "dev21_041"}
-    assert len(ab) == 36 and not (ab & out)
+    out = {"dev21_002", "dev21_049", "dev21_089", "dev21_114", "dev21_075", "dev21_108", "dev21_103", "dev21_105", "dev21_134", "dev21_175", "dev21_176"}
+    assert len(ab) == 37 and "dev21_041" in ab and not (ab & out)
     v1 = json.load(open(os.path.join(REPO, "eval", "dev_v21", "v1_superseded", "dev_v21_items.json"), encoding="utf-8"))["items"]
     assert [i for i in v1 if i["kind"] == "answer"] == [i for i in items if i["kind"] == "answer"]                      # the answer items are exactly the first freeze's
     cand = {c["item_id"]: c for c in json.load(open(os.path.join(REPO, "eval", "dev_v21", "dev_v21_abstain_rebuilt_candidate.json"), encoding="utf-8"))["items"]}
@@ -753,3 +755,28 @@ def test_the_partial_coverage_impact_counts_are_reproducible_and_the_five_spurio
     assert set(g["founder_named_spurious_tail_ids"]) == {"eval_120", "eval_159", "eval_268", "eval_381", "eval_382"} and set(g["founder_named_spurious_tail_ids"]) <= set(g["S1_line_and_NOT_multi_part"])
     assert g["reply_carries_an_S1_line"]["n"] == 14 and g["multi_part_by_frame"]["n"] == 14
     assert out["valid"]["gold_covers_true_with_S1_line"]["n"] == 68
+
+
+def test_the_an11_verdicts_of_2026_12_27_are_recorded_and_only_the_seven_ok_rows_are_carried():
+    d = json.load(open(os.path.join(REPO, "docs", "v21_do_not_carry_rows.json"), encoding="utf-8"))
+    a = d["an11_review_2026_12_27"]
+    assert set(a["carry_ok_abstain"]) == {"q17_02795", "q17_02801", "q17_02841", "q17_02849", "q17_15278", "q17_15285", "q17_15311"}
+    assert set(a["do_not_carry_bad_label"]) == {"q17_15391", "q17_15460"} and set(a["do_not_carry_ambiguous"]) == {"q17_02807", "q17_02809", "q17_15396", "q17_15399", "q17_15405"}
+    assert len(d["do_not_carry_all_ids"]) == 10 and not (set(d["do_not_carry_all_ids"]) & set(a["carry_ok_abstain"]))
+    assert set(a["carry_ok_abstain"]) | set(d["do_not_carry_all_ids"]) == set(d["rule_family_note"]["AN11_abstain_ids_in_v19_v20_train"])
+
+
+def test_the_partial_overlay_relabels_exactly_three_rows_and_leaves_every_valid_file_untouched():
+    ov = json.load(open(os.path.join(REPO, "eval", "controls", "v21_phase0", "partial_valid_overlay.json"), encoding="utf-8"))
+    assert set(ov["relabel_to_covers_true_partial"]) == {"q17_02122", "q17_02123", "q17_06152"} and len(ov["stay_abstain"]) == 12
+    assert not (set(ov["stay_abstain"]) & set(ov["relabel_to_covers_true_partial"]))
+    v20 = open(os.path.join(REPO, "datasets", "qwen17_v20", "valid.jsonl"), "rb").read()
+    assert hashlib.sha256(v20).hexdigest() == ov["valid_sha256"]
+    rows = {r["id"]: r for r in (json.loads(l) for l in v20.decode("utf-8").splitlines() if l.strip())}
+    assert all(rows[i]["covers"] is False for i in ov["relabel_to_covers_true_partial"])        # the file still says ABSTAIN: the relabel lives only in the overlay
+    for arm in ("A", "B"):
+        assert open(os.path.join(REPO, "datasets", "qwen17_pilot_v21p_" + arm, "valid.jsonl"), "rb").read() == v20
+    doc = open(os.path.join(REPO, "docs", "decisions", "2026-12-26_partial_coverage_measurement_impact.md"), encoding="utf-8").read()
+    sec = doc[doc.index("## 6. SIGNED BY THE FOUNDER, 2026-12-27"):]
+    for needle in ("q17_02122", "q17_02123", "q17_06152", "re-judged live score becomes the bar", ">= 0.80", "live2_07", "N1 and N2 denominators", "has NOT been run"):
+        assert needle in sec, needle

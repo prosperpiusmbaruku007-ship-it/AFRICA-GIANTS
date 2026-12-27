@@ -1,8 +1,8 @@
 {
  "suite": "suite_2026_12_04.jsonl",
- "sha256_lf": "af7e0aa46ecc54fa264d68ca3795537c5a4936764c18fa094b6ea01f61639b75",
- "rows": 328,
- "turns": 464,
+ "sha256_lf": "96743895d05190e54ae708667e9771d0164d2247c10bb28f0adc3d25ed4ecaf2",
+ "rows": 333,
+ "turns": 469,
  "base": {
   "suite": "suite_2026_12_02.jsonl",
   "sha256_lf": "95555b7cbddb7382c2f692c389b62478e4b371ae53efd3908d93b9885993876d",
@@ -15,7 +15,12 @@
   "live2_03",
   "live2_04",
   "live2_05",
-  "live2_06"
+  "live2_06",
+  "live2_07",
+  "live2_08",
+  "live2_09",
+  "live2_10",
+  "live2_11"
  ],
  "history": [
   {
@@ -32,6 +37,11 @@
    "sha256_lf": "2fe503659317b2369c46e1d304f20ad0f585722ae4b1754a8af72a443f17b0a7",
    "rows": 327,
    "reason": "2026-12-06: appended live2_06 (the GN 605A range read as starting at 175,000, R45). Append-only: the 327 earlier rows are byte-identical."
+  },
+  {
+   "sha256_lf": "96743895d05190e54ae708667e9771d0164d2247c10bb28f0adc3d25ed4ecaf2",
+   "rows": 333,
+   "reason": "2026-12-27: appended live2_07..live2_11, one K_live conversation per spurious-tail id (eval_120, eval_159, eval_268, eval_381, eval_382) expecting NO 'Sina taarifa kuhusu' line (partial-coverage addendum item d, signed by the founder). Append-only: the 328 earlier rows are byte-identical."
   }
  ],
  "generated_by": "eval/conversation/build_suite_v2.py",

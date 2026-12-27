@@ -1,0 +1,25 @@
+{
+ "what": "PARTIAL scoring overlay for the v21 pre-registration addendum signed 2026-12-27. Exactly these three valid-split rows are scored as covers=true PARTIAL (the covered parts plus ONE missing-part line); no other row moves. The valid file is NOT edited.",
+ "valid_file": "datasets/qwen17_v20/valid.jsonl",
+ "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
+ "relabel_to_covers_true_partial": {
+  "q17_02122": "the 5% monthly NSSF penalty is shown, the due date is not",
+  "q17_02123": "the 5% monthly NSSF penalty is shown, the due date is not",
+  "q17_06152": "GN 487A is named, the minimum-wage order is not"
+ },
+ "verified_by": "advisor read of docs/review/partial_valid_candidates.md, 2026-12-27; the other 12 candidates stay ABSTAIN (no shown fact answers any part)",
+ "stay_abstain": [
+  "q18_09657",
+  "q17_02120",
+  "q17_02121",
+  "q18_01336",
+  "q18_10555",
+  "q18_10556",
+  "q18_10990",
+  "q18_11263",
+  "q18_11267",
+  "q18_11288",
+  "q18_11352",
+  "q19_01666"
+ ]
+}

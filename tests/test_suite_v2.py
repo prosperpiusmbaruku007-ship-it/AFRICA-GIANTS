@@ -37,10 +37,10 @@ def test_v2_is_v1_byte_for_byte_plus_the_new_rows_only():
     v1, v2 = _lf_lines(B.V1), _lf_lines(B.V2)
     assert v2[:len(v1)] == v1, "every v1 line is unchanged and in the same place"
     new = [json.loads(l) for l in v2[len(v1):]]
-    assert [r["id"] for r in new] == [f"live2_{i:02d}" for i in range(len(new))] and len(new) == 7
+    assert [r["id"] for r in new] == [f"live2_{i:02d}" for i in range(len(new))] and len(new) == 12
     pin = S.read_pin(B.V2_PIN)
     assert pin["base"]["sha256_lf"] == S.read_pin(B.V1_PIN)["sha256_lf"] and pin["base"]["rows"] == len(v1) and pin["added"] == [r["id"] for r in new]
-    assert pin["rows"] == len(v2) == 328
+    assert pin["rows"] == len(v2) == 333
 
 
 def test_the_new_rows_carry_the_live_specimens_with_the_target_expectation():
@@ -115,7 +115,19 @@ def test_the_repin_is_on_the_record_and_the_corrected_probe_no_longer_matches_th
 def test_live2_05_the_dotted_wcf_specimen_and_its_history_entry():
     """R45 (2026-12-04): 'W.C.F inalipwa na nani?' abstained with 'mamlaka husika'. Appended; the earlier pin's hash and the reason are kept."""
     pin = S.read_pin(B.V2_PIN)
-    assert pin["history"][-2]["sha256_lf"] == "9808a3cb7827632607e674b3ccbf2b2db47d1eaaa6effc80b6a9878a2a4eca2b" and "live2_05" in pin["history"][-2]["reason"]
-    assert pin["history"][-1]["sha256_lf"] == "2fe503659317b2369c46e1d304f20ad0f585722ae4b1754a8af72a443f17b0a7" and "live2_06" in pin["history"][-1]["reason"]
+    assert pin["history"][-3]["sha256_lf"] == "9808a3cb7827632607e674b3ccbf2b2db47d1eaaa6effc80b6a9878a2a4eca2b" and "live2_05" in pin["history"][-3]["reason"]
+    assert pin["history"][-2]["sha256_lf"] == "2fe503659317b2369c46e1d304f20ad0f585722ae4b1754a8af72a443f17b0a7" and "live2_06" in pin["history"][-2]["reason"]
     row = next(r for r in _rows(B.V2) if r["id"] == "live2_05")
     assert row["turns"][0]["u"] == "W.C.F inalipwa na nani?" and "mamlaka husika" in row["turns"][0]["not_contains"]
+
+
+def test_live2_07_to_11_are_the_five_spurious_tail_ids_expecting_no_sina_taarifa_line():
+    # partial-coverage addendum (d), signed 2026-12-27: one K_live conversation per spurious-tail id, TARGET = answer with NO "Sina taarifa kuhusu" line
+    rows = {r["id"]: r for r in _rows(B.V2)}
+    ids = ["live2_%02d" % i for i in range(7, 12)]
+    assert all(i in rows for i in ids)
+    for gid, rid in zip(("eval_120", "eval_159", "eval_268", "eval_381", "eval_382"), ids):
+        assert gid in rows[rid]["source"] and len(rows[rid]["turns"]) == 1
+        assert rows[rid]["turns"][0]["not_contains"] == ["Sina taarifa kuhusu"]
+    pin = S.read_pin(B.V2_PIN)
+    assert "live2_07" in pin["history"][-1]["reason"] and "eval_382" in pin["history"][-1]["reason"] and pin["added"][-5:] == ids

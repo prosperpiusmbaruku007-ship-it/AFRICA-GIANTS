@@ -18,3 +18,7 @@ eval/dev_v21/v1_superseded/*.jsonl text eol=lf
 eval/dev_v21/v1_superseded/*.json text eol=lf
 eval/dev_v21/overlap_report.json text eol=lf
 eval/dev_v21/dev_v21_abstain_rebuilt_candidate.json text eol=lf
+eval/dev_v21/r2_superseded/*.jsonl text eol=lf
+eval/dev_v21/r2_superseded/*.json text eol=lf
+docs/review/an11_abstain_rows_review.md text eol=lf
+docs/review/partial_valid_candidates.md text eol=lf

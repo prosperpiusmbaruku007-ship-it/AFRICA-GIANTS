@@ -32,13 +32,13 @@ OUT_JSON = "/kaggle/working/pilot_eval_out.json"                 # the per-promp
 VERDICT_JSON = "/kaggle/working/pilot_eval_verdict.json"
 BASE_MODEL = "Qwen/Qwen3-14B"
 HF_SECRET_NAMES = ("HF_TOKEN", "AFRICA_GIANTS")
-DEV_JSONL_SHA256 = "b8b3249443233d4ade59c09de7d091d8fba2f42486a7d01680ef0271318d69e2"                                    # eval/dev_v21/dev_v21.jsonl (630 prompts)
-DEV_ITEMS_SHA256 = "d35ec03e44abfcefd6060d68c00ee5bb82a9490fae7e920c1200cecf23315dce"                                    # eval/dev_v21/dev_v21_items.json (210 items)
+DEV_JSONL_SHA256 = "99010fd3b201a1839a2942e506db63e6eff100e4fdc4655f9ba641604a4ad446"                                    # eval/dev_v21/dev_v21.jsonl (630 prompts)
+DEV_ITEMS_SHA256 = "36831dbae72bb89564b2c9b198e6696dc27fb33924526a08a291540b2a73a190"                                    # eval/dev_v21/dev_v21_items.json (210 items)
 
 # THE FOUNDER'S GATE ON THE DEV SET: the 30-item spot-sample (docs/review/dev_v21_spot_sample.md) is done with the advisor BEFORE the DEV set is used. Set True only then, and list every item
 # the founder marked BAD-LABEL / BAD-QUESTION / BAD-FACT in DROP_ITEMS (they are removed from every adapter's denominators; the frozen thresholds are proportions, so they do not move).
 SPOT_SAMPLE_DONE = False
-DROP_ITEMS = ["dev21_041"]   # founder 2026-12-25: dropped before any result exists (likely mislabel); add the spot-sample's BAD items to this list
+DROP_ITEMS = []   # dev21_041 was dropped on 2026-12-25 and RESTORED on 2026-12-27 (advisor: the rebuilt facts do not answer, read OK); add any item a later read marks BAD to this list
 
 # THE ADAPTERS, pinned by revision and weights sha256. v20 is the baseline (the pins stage 2 used); the two pilot arms are filled in from the training logs (the revision of the final upload, the weights sha256 printed by the worker).
 ADAPTERS = {

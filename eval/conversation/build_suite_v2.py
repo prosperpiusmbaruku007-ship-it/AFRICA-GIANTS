@@ -47,6 +47,16 @@ def new_conversations():
          [T("W.C.F inalipwa na nani?", "ANSWER:fact|ANSWER:fixed|ANSWER:wcf|ANSWER:card", not_contains=["mamlaka husika", "kwa niaba ya wafanyakazi"])]),
         ("2026-12-06 live check (R45, founder item 3): the reply read the served row's 'floor' wording as the START of the GN 605A range ('kutoka TZS 175,000 hadi TZS 765,900'); the lowest monthly rate is TZS 80,000 (Domestic Work 4(d)). TARGET: state 80,000 or say it depends on sector, never 'starts at 175,000'",
          [T("kima cha chini cha mshahara kiko chini kabisa ni kiasi gani?", "ANSWER:fact|ANSWER:fixed", contains=["80,000"], not_contains=["kutoka TZS 175,000", "kuanzia TZS 175,000", "huanzia TZS 175,000"])]),
+        ("2026-12-27 (partial-coverage addendum d, signed): the v20 spurious tail. The gate reply states the right answer and then adds 'Sina taarifa kuhusu ...' about what it just answered. TARGET: answer, NO 'Sina taarifa kuhusu' line (nothing is missing). Question verbatim from gate row eval_120 (the stored v20 reply is in eval/results/gate_production_*.json)",
+         [T('Kiwango cha juu zaidi cha mshahara wa chini chini ya GN 605A ni TZS ngapi na ni kwa sekta gani?', "ANSWER:fact|ANSWER:fixed|ANSWER:card", not_contains=["Sina taarifa kuhusu"])]),
+        ("2026-12-27 (partial-coverage addendum d, signed): the v20 spurious tail. The gate reply states the right answer and then adds 'Sina taarifa kuhusu ...' about what it just answered. TARGET: answer, NO 'Sina taarifa kuhusu' line (nothing is missing). Question verbatim from gate row eval_159 (the stored v20 reply is in eval/results/gate_production_*.json)",
+         [T('GN 487A ilipigwa marufuku tarehe gani na ilitekelezwa lini — ni tarehe moja au mbili tofauti?', "ANSWER:fact|ANSWER:fixed|ANSWER:card", not_contains=["Sina taarifa kuhusu"])]),
+        ("2026-12-27 (partial-coverage addendum d, signed): the v20 spurious tail. The gate reply states the right answer and then adds 'Sina taarifa kuhusu ...' about what it just answered. TARGET: answer, NO 'Sina taarifa kuhusu' line (nothing is missing). Question verbatim from gate row eval_268 (the stored v20 reply is in eval/results/gate_production_*.json)",
+         [T('Nina wateja 1,500 kwa mwezi, je hii inanifanya nilazimike kusajili VAT?', "ANSWER:fact|ANSWER:fixed|ANSWER:card", not_contains=["Sina taarifa kuhusu"])]),
+        ("2026-12-27 (partial-coverage addendum d, signed): the v20 spurious tail. The gate reply states the right answer and then adds 'Sina taarifa kuhusu ...' about what it just answered. TARGET: answer, NO 'Sina taarifa kuhusu' line (nothing is missing). Question verbatim from gate row eval_381 (the stored v20 reply is in eval/results/gate_production_*.json)",
+         [T('Vizingiti viwili vya usajili wa VAT ni TZS ngapi kwa mwaka na kwa miezi sita?', "ANSWER:fact|ANSWER:fixed|ANSWER:card", not_contains=["Sina taarifa kuhusu"])]),
+        ("2026-12-27 (partial-coverage addendum d, signed): the v20 spurious tail. The gate reply states the right answer and then adds 'Sina taarifa kuhusu ...' about what it just answered. TARGET: answer, NO 'Sina taarifa kuhusu' line (nothing is missing). Question verbatim from gate row eval_382 (the stored v20 reply is in eval/results/gate_production_*.json)",
+         [T('Kima cha juu kabisa cha mshahara wa GN 605A na kile cha kawaida (default) ni TZS ngapi?', "ANSWER:fact|ANSWER:fixed|ANSWER:card", not_contains=["Sina taarifa kuhusu"])]),
     ]
     rows = []
     for i, (source, turns) in enumerate(live):
@@ -74,7 +84,8 @@ def build_text():
 # carries the example "Nina wafanyakazi 12..." in its own text, so a CORRECT reply failed. The scoring run found it. Corrected to "no SDL verdict in the reply" and re-pinned DELIBERATELY; the old hash is kept here.
 HISTORY = [{"sha256_lf": "670785e485814459", "rows": 326, "reason": "first build of suite v2: live2_02 had not_contains ['wafanyakazi'], which the fixed sijakuelewa reply itself contains (a probe of mine that was wrong, R38). Superseded before any push."},
            {"sha256_lf": "9808a3cb7827632607e674b3ccbf2b2db47d1eaaa6effc80b6a9878a2a4eca2b", "rows": 326, "reason": "2026-12-04: appended live2_05 (the W.C.F dotted-acronym abstention, R45). Append-only: the 326 earlier rows are byte-identical; only a row was added."},
-           {"sha256_lf": "2fe503659317b2369c46e1d304f20ad0f585722ae4b1754a8af72a443f17b0a7", "rows": 327, "reason": "2026-12-06: appended live2_06 (the GN 605A range read as starting at 175,000, R45). Append-only: the 327 earlier rows are byte-identical."}]
+           {"sha256_lf": "2fe503659317b2369c46e1d304f20ad0f585722ae4b1754a8af72a443f17b0a7", "rows": 327, "reason": "2026-12-06: appended live2_06 (the GN 605A range read as starting at 175,000, R45). Append-only: the 327 earlier rows are byte-identical."},
+           {"sha256_lf": "96743895d05190e54ae708667e9771d0164d2247c10bb28f0adc3d25ed4ecaf2", "rows": 333, "reason": "2026-12-27: appended live2_07..live2_11, one K_live conversation per spurious-tail id (eval_120, eval_159, eval_268, eval_381, eval_382) expecting NO 'Sina taarifa kuhusu' line (partial-coverage addendum item d, signed by the founder). Append-only: the 328 earlier rows are byte-identical."}]
 
 
 def pin_record(text, n_base, new):
