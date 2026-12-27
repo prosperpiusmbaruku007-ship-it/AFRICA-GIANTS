@@ -189,6 +189,21 @@ def test_the_real_replay_sample_is_not_recorded_by_the_assistant():
 
 
 # ---- the gate on the real directories and on planted copies -------------------------------------------------------------------------------------------------------------
+def _audit_isolated(d):
+    """P2.audit runs v20's audit setup, which sets CHIKE_V19_SOURCES, chdirs to the repo and points audit_dataset.OUTDIR at v20 (R40). Undo all three so that no later test in the same process sees them."""
+    import audit_dataset as AD
+    cwd, env, outdir = os.getcwd(), os.environ.get("CHIKE_V19_SOURCES"), AD.OUTDIR
+    try:
+        return P2.audit(d, write=True)
+    finally:
+        os.chdir(cwd)
+        AD.OUTDIR = outdir
+        if env is None:
+            os.environ.pop("CHIKE_V19_SOURCES", None)
+        else:
+            os.environ["CHIKE_V19_SOURCES"] = env
+
+
 def _clone(tmp_path, arm, mutate=None):
     d = tmp_path / ("qwen17_pilot_v21p2_" + arm)
     shutil.copytree(DIRS[arm], d)
@@ -197,9 +212,9 @@ def _clone(tmp_path, arm, mutate=None):
         rows = mutate(rows)
         with open(d / "train.jsonl", "wb") as f:
             f.write(B2.file_bytes(rows))
-        P2.audit(str(d), write=True)
+        _audit_isolated(str(d))
     else:
-        P2.audit(str(d), write=True)
+        _audit_isolated(str(d))
     return str(d)
 
 
