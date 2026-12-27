@@ -24,3 +24,7 @@ docs/review/an11_abstain_rows_review.md text eol=lf
 docs/review/partial_valid_candidates.md text eol=lf
 docs/review/pilot_samples_for_review_v1_superseded.md text eol=lf
 docs/review/pilot_samples_for_review_v2.md text eol=lf
+# v21 pilot 2 (2026-12-28): pinned by sha256 in the Kaggle cells
+datasets/qwen17_pilot_v21p2_A/*.jsonl text eol=lf
+datasets/qwen17_pilot_v21p2_B/*.jsonl text eol=lf
+docs/pilot2_replay_manifest.json text eol=lf

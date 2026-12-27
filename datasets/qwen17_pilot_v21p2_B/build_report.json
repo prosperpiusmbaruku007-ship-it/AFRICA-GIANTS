@@ -1,0 +1,54 @@
+{
+ "arm": "B",
+ "rows": 2567,
+ "arm_rows": 1104,
+ "replay_rows": 1463,
+ "dev_overlap": {
+  "dev_items": 194,
+  "rows_checked": 2567,
+  "exact": 0,
+  "near_duplicate_jaccard_ge_0_7": 0,
+  "shared_8gram": 0,
+  "highest_jaccard": 0.667
+ },
+ "valid_is_v20_valid_byte_for_byte": true,
+ "train_sha256": "c202123270659ddd58a57ba1573c907e6d2b2730ff366340efa983133fe566e8",
+ "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
+ "arm_rows_source_train_sha256": "bcc691d97b8e9e27244c0a9a19e6c251979138f552d76d955ed554a1f702519d",
+ "v20_train_sha256": "a75af8289e904cf958a3e1e261c23d4f760e5b161508848d2176512a7d8ec93f",
+ "replay_manifest_sha256": "1b764098ed4ea0f51b5888a9f48dfb1fb593c44058754d63ca38ec403a840463",
+ "exposure_balance_v20_plus_arm_plus_replay": {
+  "1": {
+   "answer_rows": 1561,
+   "abstain_rows": 486,
+   "share": 0.3113
+  },
+  "2": {
+   "answer_rows": 2391,
+   "abstain_rows": 119,
+   "share": 0.0498
+  },
+  "3": {
+   "answer_rows": 249,
+   "abstain_rows": 0,
+   "share": 0.0
+  }
+ },
+ "tokens_arm_rows": 557951,
+ "tokens_replay": 708176,
+ "tokens_total": 1266127,
+ "token_len_source": "qwen3_chat_template_tokens",
+ "optimizer_steps_at_16_rows": 161,
+ "composition_train_file": {
+  "frame: about Chike / small talk (AB)": 47,
+  "frame: engine routing slots (RT)": 74,
+  "frame: memory, follow-up, correction (CV)": 125,
+  "frame: partial-coverage qualifier (AN11)": 9,
+  "frame: safety (SF)": 277,
+  "frame: scope / out-of-scope (SC)": 66,
+  "frame: tone and language (TN)": 33,
+  "frame: topic / task / slots (U)": 127,
+  "writer: abstain (covers false)": 141,
+  "writer: answer (covers true)": 1668
+ }
+}

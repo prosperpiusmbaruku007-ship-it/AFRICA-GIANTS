@@ -1,0 +1,144 @@
+{
+ "recorded_pilot_result": {
+  "source": "founder's relay of the Kaggle run, 2026-12-28 (not recomputed here)",
+  "guard_threshold": 0.0695,
+  "stopped_at_step": 23,
+  "of_steps": 69,
+  "arm_A": {
+   "gate_receipt": "1c8aca75f992",
+   "clean_eval_loss": 0.07398,
+   "info_loss_300_new_v20_rows": 0.01486,
+   "tokens_per_s": 225
+  },
+  "arm_B": {
+   "gate_receipt": "a52e00a29cf3",
+   "clean_eval_loss": 0.08129,
+   "info_loss_300_new_v20_rows": 0.01261,
+   "tokens_per_s": 197
+  },
+  "v20_reference": {
+   "clean_eval_loss_final_step_311": 0.06428,
+   "info_loss": 0.012795
+  }
+ },
+ "clean_slice_ids_sha256_flag_file": "5a7138e6611633dfd33ddeb53e980294a335a75de482ec91febc71242e772145",
+ "clean_slice": {
+  "by_kind": {
+   "understand": {
+    "rows": 86,
+    "share": 0.7107
+   },
+   "writer answer": {
+    "rows": 23,
+    "share": 0.1901
+   },
+   "writer abstain": {
+    "rows": 12,
+    "share": 0.0992
+   }
+  },
+  "by_group": {
+   "frame: engine routing slots (RT)": {
+    "rows": 17,
+    "share": 0.1405
+   },
+   "frame: topic / task / slots (U)": {
+    "rows": 69,
+    "share": 0.5702
+   },
+   "writer: abstain (covers false)": {
+    "rows": 12,
+    "share": 0.0992
+   },
+   "writer: answer (covers true)": {
+    "rows": 23,
+    "share": 0.1901
+   }
+  },
+  "n": 121,
+  "history_len_gt_0": 0,
+  "rule_ids": {
+   "U08": 31,
+   "U10": 12,
+   "RT03": 11,
+   "U07": 8,
+   "AN01": 8,
+   "U06": 7,
+   "U01": 6,
+   "RT05": 6,
+   "H01": 6,
+   "H04": 6,
+   "U03": 3,
+   "CV05": 3,
+   "H03": 3,
+   "U11": 2,
+   "AN03": 2,
+   "AN02": 2,
+   "AN04": 2,
+   "H02": 2,
+   "H05": 1
+  }
+ },
+ "v20_train": {
+  "by_kind": {
+   "understand": {
+    "rows": 2573,
+    "share": 0.5182
+   },
+   "writer answer": {
+    "rows": 1928,
+    "share": 0.3883
+   },
+   "writer abstain": {
+    "rows": 464,
+    "share": 0.0935
+   }
+  },
+  "rows": 4965,
+  "optimizer_steps": 311
+ },
+ "pilot_arm_A_train": {
+  "by_kind": {
+   "understand": {
+    "rows": 0,
+    "share": 0.0
+   },
+   "writer answer": {
+    "rows": 869,
+    "share": 0.7871
+   },
+   "writer abstain": {
+    "rows": 235,
+    "share": 0.2129
+   }
+  },
+  "rows": 1104
+ },
+ "pilot_arm_B_train": {
+  "by_kind": {
+   "understand": {
+    "rows": 0,
+    "share": 0.0
+   },
+   "writer answer": {
+    "rows": 1104,
+    "share": 1.0
+   },
+   "writer abstain": {
+    "rows": 0,
+    "share": 0.0
+   }
+  },
+  "rows": 1104
+ },
+ "understand_rows_in_either_pilot_arm": 0,
+ "v20_start_adapter_note": "v20 itself was a top-up from v19 on its WHOLE 4,965-row train file (all task families together, 311 steps); the pilot is a top-up from v20 on 1,104 writer-only rows (69 steps)",
+ "warmup_steps": {
+  "pilot_69_steps": 2,
+  "v20_311_steps": 9
+ },
+ "tokens": {
+  "arm_A": 459752,
+  "arm_B": 557951
+ }
+}

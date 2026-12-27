@@ -2,6 +2,8 @@
 
 > **2026-12-25: APPROVED by the founder (both arms, about 4 GPU hours) and the prediction of section 4 is FROZEN as written. Artifacts built, NOT run: `docs/decisions/2026-12-25_v21_pilot_approved_and_built.md`.**
 
+> **2026-12-28: RESULT OF THE FIRST RUN (relayed by the founder): the pilot VERDICT IS NOT REACHED.** Both arms (from v20 `cec71076`, clone `60a426f`) were STOPPED BY THE CLEAN-slice rule at step 23 of 69: arm A (gate `1c8aca75f992`) eval_loss 0.07398, arm B (`a52e00a29cf3`) 0.08129, both above 0.0695 (v20 reference 0.06428); information loss on the 300 new v20 rows 0.01486 / 0.01261 (v20 0.012795). The eval was NOT run: DEV r3 is UNBURNED. The control arm drifted MORE than arm A, so the trip is not caused by the one-fact balance change. v21p is not re-run. The frozen prediction of section 4 is untouched. Explanation from stored data and the replay-mixed second pilot: `docs/decisions/2026-12-28_v21_pilot2_design.md` (section 3 of this file says the v20 train is not replayed: pilot 2 adds the replay; the dated addendum records it).
+
 Founder decision D3: the one-fact abstain mechanism is tested by a cheap pilot **before** the full v21 dataset is built, measured on a new NON-sealed DEV set, **not** on the valid split or any stage-2 suite (no tuning on bars). **Nothing is run here: no training, no GPU, no model.** The DEV set below is built (offline, deterministic) because the pilot needs it frozen first; the pilot itself is a design for the founder's approval (R46: cost stated first).
 
 ## 1. The hypothesis being tested
