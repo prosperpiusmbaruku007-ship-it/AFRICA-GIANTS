@@ -140,10 +140,10 @@ def _cleared_copy(arm, tmp_path, mutate=None, refresh_audit=True):
         rep = json.load(open(d / "audit_report.json", encoding="utf-8"))
         rep["dataset_sha256"], rep["failures"] = sha, 0
         json.dump(rep, open(d / "audit_report.json", "w", encoding="utf-8"))
-    rws = AD.load_rows(str(d))
-    picks = FS.draw(rws, sha)
+    train_sha, v20_valid = BP.sha_file(os.path.join(str(d), "train.jsonl")), BP.sha_file(os.path.join(BP.V20, "valid.jsonl"))
+    picks = PG.draw_train(PG.train_rows_of(str(d)), arm, train_sha)
     sample = tmp_path / ("sample_%s.json" % arm)
-    json.dump({"dataset_sha256": sha, "seed": FS.seed_of(sha), "n": FS.N, "picks": [{"id": i, "family": f, "verdict": "approve"} for i, f in picks], "recorded_by": "founder", "recorded_date": "2026-12-25"}, open(sample, "w"))
+    json.dump({"train_sha256": train_sha, "valid_sha256": v20_valid, "dataset_sha256": sha, "seed": int(train_sha[:8], 16), "n": 30, "picks": [{"id": i, "family": f, "verdict": "approve"} for i, f in picks], "recorded_by": "founder", "recorded_date": "2026-12-27"}, open(str(sample), "w", encoding="utf-8"))
     return str(d), str(sample)
 
 
@@ -252,12 +252,31 @@ def test_the_bundle_maker_refuses_while_the_gate_does_not_clear():
     assert not os.path.exists(os.path.join(REPO, "scratch", "kaggle_bundle_pilot_test_must_not_exist"))
 
 
-def test_the_samples_are_drawn_for_the_current_bytes_with_every_verdict_pending():
+def test_the_samples_are_drawn_from_the_train_file_only_for_the_current_bytes_with_every_verdict_pending():
     for a in "AB":
         s = json.load(open(PG.sample_path(a), encoding="utf-8"))
-        assert s["dataset_sha256"] == AD.dataset_sha256(DIRS[a]) and len(s["picks"]) == 30
+        train_sha = BP.sha_file(os.path.join(DIRS[a], "train.jsonl"))
+        assert s["train_sha256"] == train_sha and s["valid_sha256"] == BP.sha_file(os.path.join(BP.V20, "valid.jsonl")) == BP.sha_file(os.path.join(DIRS[a], "valid.jsonl")) and len(s["picks"]) == 30
         assert all(p["verdict"] is None for p in s["picks"]) and s["recorded_by"] is None                      # the assistant records no verdict (R50)
-        assert [p["id"] for p in s["picks"]] == [i for i, _ in FS.draw(AD.load_rows(DIRS[a]), s["dataset_sha256"])]
+        assert [p["id"] for p in s["picks"]] == [i for i, _ in PG.draw_train(PG.train_rows_of(DIRS[a]), a, train_sha)]
+        train_ids = {r["id"] for r in PG.train_rows_of(DIRS[a])}
+        assert all(p["id"] in train_ids for p in s["picks"]), "every sampled row is a NEW train row, never a v20 valid row"
+    sa = json.load(open(PG.sample_path("A"), encoding="utf-8"))
+    assert {p["family"] for p in sa["picks"]} == {"P1_v19_one_fact", "P2_one_fact_render", "P3_abstain_k2", "P4_abstain_k3"}
+
+
+def test_the_advisor_dropped_base_q20_00288_is_in_no_arm_a_render_and_the_balance_is_unchanged():
+    rows = BP.jl(os.path.join(DIRS["A"], "train.jsonl"))
+    assert not [r for r in rows if r["id"].startswith("q20_00288") or r.get("pilot_src_id") == "q20_00288"]
+    b = json.load(open(os.path.join(DIRS["A"], "audit_report.json"), encoding="utf-8"))["dataset_checks"]["combined_view_v20_train_plus_arm"]
+    assert [b["by_n_facts"][k]["share"] for k in "123"] == [0.2, 0.2, 0.1994] and b["overall"]["share"] == 0.1999
+
+
+def test_a_sample_drawn_over_the_old_train_plus_valid_rows_or_a_changed_valid_pin_does_not_clear(gate, tmp_path):
+    ok, rep = gate("A", tmp_path / "x", sample_mutate=lambda s: s.update(valid_sha256="0" * 64))
+    assert not ok and any("pinned valid sha256" in p for p in rep["problems"])
+    ok, rep = gate("A", tmp_path / "y", sample_mutate=lambda s: s.update(train_sha256="0" * 64))
+    assert not ok and any("different train file" in p for p in rep["problems"])
 
 
 # =============================================================== the pre-registered scorer
@@ -683,7 +702,7 @@ def test_the_abstain_label_audit_is_reproducible_and_its_calibration_and_hold_ar
     sheet = open(os.path.join(REPO, "docs", "review", "abstain_label_audit_sample.md"), encoding="utf-8").read()
     assert len(re.findall(r"^### \d+\. `", sheet, re.M)) == 40 and len(re.findall(r"^- \*\*Founder verdict:\*\* $", sheet, re.M)) == 40
     assert len(re.findall(r"^## Batch \d of 4$", sheet, re.M)) == 4 and "CONTROL (unflagged)" in sheet
-    assert "ON HOLD" in open(os.path.join(REPO, "docs", "review", "pilot_samples_for_review.md"), encoding="utf-8").read()
+    assert "ON HOLD" in open(os.path.join(REPO, "docs", "review", "pilot_samples_for_review_v2.md"), encoding="utf-8").read()
     # the valid file was not touched: byte-identical to the one the v20 bundle pinned
     assert BP.jl(os.path.join(REPO, "datasets", "qwen17_v20", "valid.jsonl"))[0]["id"]
 

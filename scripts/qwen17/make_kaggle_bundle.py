@@ -24,9 +24,9 @@ import futa_deletion  # noqa: E402
 import training_gate as TG  # noqa: E402
 
 
-def build(outdir=None, dataset_dir=None, sample_path=None):
+def build(outdir=None, dataset_dir=None, sample_path=None, checker=None):
     src = dataset_dir or AD.OUTDIR
-    ok, rep = TG.check(src, sample_path)
+    ok, rep = checker(src) if checker else TG.check(src, sample_path)      # the pilot passes its own gate (pilot_gate.check); every other caller keeps the R50 gate
     if not ok:
         raise SystemExit("REFUSED: the R50 training gate is not cleared: " + "; ".join(rep["problems"]))
     out = outdir or os.path.join(REPO, "scratch", "kaggle_bundle")

@@ -19,7 +19,7 @@ def build(arm, outdir=None):
     ok, rep = PG.check(d)
     if not ok:
         raise SystemExit("REFUSED: the pilot gate is not cleared: " + "; ".join(rep["problems"]))
-    r = MK.build(outdir or os.path.join(REPO, "scratch", "kaggle_bundle_pilot_" + arm), d, PG.sample_path(arm))
+    r = MK.build(outdir or os.path.join(REPO, "scratch", "kaggle_bundle_pilot_" + arm), d, PG.sample_path(arm), checker=PG.check)
     return r
 
 

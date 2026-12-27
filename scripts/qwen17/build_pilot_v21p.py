@@ -167,7 +167,8 @@ def build():
 
     # ADVISOR 2026-12-26 (review of 102 renders: 4 BAD and 6 AMBIGUOUS bases, and 3 of 20 random un-replaced renders bad: automatic same-topic distractor selection is only about 85-90% reliable):
     # every ADDED fact comes from a DIFFERENT topic family than the question (the original row's fact stays), and the base rows whose OWN fact the advisor read as BAD or AMBIGUOUS are dropped.
-    BASE_DROPPED = {"q20_00127", "q20_00086", "q20_00328", "q20_00708", "q20_00438", "q20_00907", "q20_00763", "q20_00528", "q20_00728", "q20_00313"}
+    BASE_DROPPED = {"q20_00127", "q20_00086", "q20_00328", "q20_00708", "q20_00438", "q20_00907", "q20_00763", "q20_00528", "q20_00728", "q20_00313",
+                    "q20_00288"}      # + advisor 2026-12-27: q20_00288_k3 AMBIGUOUS (the 28 + 56 days fact gives 12 weeks by arithmetic): the base row is dropped from every render
 
     def fix_extras(r, e, need):
         """The added facts of a render: `need` index rows of a DIFFERENT topic family than the question that pass the non-answering rule. (None, False) when the row cannot be rendered cleanly: the advisor dropped it, its own shown fact is

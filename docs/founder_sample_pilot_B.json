@@ -1,156 +1,160 @@
 {
- "dataset_sha256": "664e7c9a50d62d4e4baf5d4f251d359d4a3379e40389be25a61935dbab27c6c1",
- "seed": 1716419738,
+ "scope": "this arm's TRAIN file only (the new rows); valid is v20's byte for byte, approved in the v20 round",
+ "train_sha256": "46de7eaa8b5fa29aeb44d45de6722da1f1625506d0af21da99e580cc402582a6",
+ "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
+ "dataset_sha256": "2182ab29e4d67043de63dbac3ea5527e35bd7fe57975897c3c1408018af2890a",
+ "seed": 1188986538,
  "n": 30,
+ "strata": "topic",
  "picks": [
   {
-   "id": "q18_12011",
-   "family": "AB",
+   "id": "q19_00749",
+   "family": "business_licence_levies",
    "verdict": null
   },
   {
-   "id": "q17_05527",
-   "family": "AN",
+   "id": "q19_00791",
+   "family": "company_registration",
    "verdict": null
   },
   {
-   "id": "q19_01316",
-   "family": "AN",
+   "id": "q19_04652",
+   "family": "company_registration",
    "verdict": null
   },
   {
-   "id": "q19_02586",
-   "family": "AN",
+   "id": "q19_01241",
+   "family": "employment_terms",
    "verdict": null
   },
   {
-   "id": "q17_04357",
-   "family": "AN",
+   "id": "q19_01596",
+   "family": "employment_terms",
    "verdict": null
   },
   {
-   "id": "q19_02828",
-   "family": "AN",
+   "id": "q19_01397",
+   "family": "employment_terms",
    "verdict": null
   },
   {
-   "id": "q18_11217",
-   "family": "AN",
+   "id": "q19_02831",
+   "family": "employment_terms",
    "verdict": null
   },
   {
-   "id": "q19_00602",
-   "family": "AN",
+   "id": "q19_01335",
+   "family": "employment_terms",
    "verdict": null
   },
   {
-   "id": "q19_03506",
-   "family": "AN",
+   "id": "q19_01220",
+   "family": "employment_terms",
    "verdict": null
   },
   {
-   "id": "q18_10211",
-   "family": "AN",
+   "id": "q19_04342",
+   "family": "income_tax",
    "verdict": null
   },
   {
-   "id": "q19_03364",
-   "family": "AN",
+   "id": "q19_04550",
+   "family": "income_tax",
    "verdict": null
   },
   {
-   "id": "q19_01635",
-   "family": "AN",
+   "id": "q19_02294",
+   "family": "income_tax",
    "verdict": null
   },
   {
-   "id": "q18_11420",
-   "family": "AN",
+   "id": "q19_02429",
+   "family": "income_tax",
    "verdict": null
   },
   {
-   "id": "q17_02817",
-   "family": "AN",
+   "id": "q19_01983",
+   "family": "nssf",
    "verdict": null
   },
   {
-   "id": "q18_03732",
-   "family": "AN",
+   "id": "q19_02513",
+   "family": "paye",
    "verdict": null
   },
   {
-   "id": "q18_11701",
-   "family": "AN",
+   "id": "q19_03610",
+   "family": "sdl",
    "verdict": null
   },
   {
-   "id": "q19_03409",
-   "family": "AN",
+   "id": "q19_00375",
+   "family": "tax_administration",
    "verdict": null
   },
   {
-   "id": "q18_08960",
-   "family": "AN",
+   "id": "q19_03238",
+   "family": "tax_administration",
    "verdict": null
   },
   {
-   "id": "q19_01686",
-   "family": "AN",
+   "id": "q19_03510",
+   "family": "tax_administration",
    "verdict": null
   },
   {
-   "id": "q19_02893",
-   "family": "AN",
+   "id": "q19_00533",
+   "family": "tax_administration",
    "verdict": null
   },
   {
-   "id": "q17_07239",
-   "family": "CV",
+   "id": "q19_01014",
+   "family": "tax_administration",
    "verdict": null
   },
   {
-   "id": "q19_02304",
-   "family": "H",
+   "id": "q19_00848",
+   "family": "tax_administration",
    "verdict": null
   },
   {
-   "id": "q18_08955",
-   "family": "H",
+   "id": "q19_00775",
+   "family": "tax_administration",
    "verdict": null
   },
   {
-   "id": "q17_12020",
-   "family": "RT",
+   "id": "q19_04728",
+   "family": "trademarks_ip",
    "verdict": null
   },
   {
-   "id": "q18_12195",
-   "family": "SC",
+   "id": "q19_03642",
+   "family": "vat",
    "verdict": null
   },
   {
-   "id": "q17_14581",
-   "family": "SF",
+   "id": "q19_01691",
+   "family": "wcf",
    "verdict": null
   },
   {
-   "id": "q18_00603",
-   "family": "SF",
+   "id": "q19_00685",
+   "family": "wcf",
    "verdict": null
   },
   {
-   "id": "q18_00355",
-   "family": "SF",
+   "id": "q19_01697",
+   "family": "wcf",
    "verdict": null
   },
   {
-   "id": "q18_12278",
-   "family": "TN",
+   "id": "q19_01716",
+   "family": "wcf",
    "verdict": null
   },
   {
-   "id": "q17_07939",
-   "family": "U",
+   "id": "q19_01144",
+   "family": "withholding_tax",
    "verdict": null
   }
  ],

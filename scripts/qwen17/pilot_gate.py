@@ -8,7 +8,8 @@
 
   (a) R50 limb (a): the audit report is for the CURRENT train+valid bytes and has 0 failures (the row checks of audit_dataset.W6_CHECKS over EVERY row; the dataset-level H14 ceiling is evaluated on the COMBINED
       training view v20 train + this arm's rows, because the pilot trains ON TOP of v20 and its 235 added abstain rows are not a dataset of their own).
-  (b) R50 limb (b): the founder approved a random 30-row sample of THIS arm's dataset, drawn after the final rebuild (scripts/qwen17/training_gate.check with this arm's sample file).
+  (b) R50 limb (b), REDEFINED 2026-12-27 (advisor): the founder approved a 30-row sample drawn from THIS ARM'S TRAIN FILE ONLY (the 1,104 new rows; the valid file is v20's byte for byte and was approved in the v20
+      round), stratified over pilot_kind (arm A: P1 P2 P3 P4) or topic (arm B), seed = the first 8 hex digits of the train file's sha256; the sample records the train sha256 AND the pinned v20 valid sha256.
   (c) PROVENANCE: every train row is one of the arm's declared kinds (A: P1 P2 P3 P4; B: B), each row's source id exists in the pinned v19 / v20 train, the row count is 1,104, valid.jsonl is v20's valid file BYTE FOR BYTE.
   (d) DEV OVERLAP: 0 exact, 0 near-duplicate (word-set Jaccard >= 0.7) and 0 shared 8-gram between any train question and any of the 210 DEV questions (recomputed here, not read from the build report).
   (e) BALANCE (arm A only; the design's stated result): on the combined view v20 train + arm A, the abstain share of the train ANSWER rows is within 0.19-0.21 for one-fact, two-fact and three-fact prompts and at most 0.20 overall.
@@ -18,6 +19,7 @@ import collections
 import io
 import json
 import os
+import random
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -65,6 +67,59 @@ def combined_balance(rows, arm):
     return {"by_n_facts": {str(k): {"answer_rows": a, "abstain_rows": b, "share": round(b / a, 4)} for k, (a, b) in sorted(by.items())}, "overall": {"answer_rows": tot[0], "abstain_rows": tot[1], "share": round(tot[1] / tot[0], 4)}}
 
 
+N_SAMPLE = 30
+
+
+def train_rows_of(d):
+    return [r for r in AD.load_rows(d) if r["_file"] == "train.jsonl"]
+
+
+def strata_of(arm, r):
+    return r["pilot_kind"] if arm == "A" else r["topic"]
+
+
+def draw_train(train_rows, arm, train_sha, n=N_SAMPLE):
+    """-> [(id, stratum)] drawn from the arm's TRAIN rows only. Strata: pilot_kind (A) or topic (B), proportional shares by largest remainder, at least one each, ids drawn from the id-sorted list with
+    random.Random(first 8 hex digits of the train file's sha256). PURE: the same rows and hash give the same 30."""
+    st = collections.defaultdict(list)
+    for r in train_rows:
+        st[strata_of(arm, r)].append(r["id"])
+    share = FS.allocate({k: len(v) for k, v in st.items()}, n)
+    rng = random.Random(int(train_sha[:8], 16))
+    out = []
+    for k in sorted(st):
+        out += [(i, k) for i in rng.sample(sorted(st[k]), share[k])]
+    return out
+
+
+def sample_problems(d, arm, rep):
+    """R50 limb (b) for the pilot: the founder's approval of the train-only sample, pinned to the train sha256 and to v20's valid sha256."""
+    sp = sample_path(arm)
+    if not os.path.exists(sp):
+        return ["sample: no founder sample drawn (python scripts/qwen17/pilot_gate.py draw --data ...)"]
+    s = json.load(io.open(sp, encoding="utf-8"))
+    picks = s.get("picks") or []
+    rep["sample_rows"] = len(picks)
+    train_sha, valid_sha, v20_valid = BP.sha_file(os.path.join(d, "train.jsonl")), BP.sha_file(os.path.join(d, "valid.jsonl")), BP.sha_file(os.path.join(BP.V20, "valid.jsonl"))
+    if s.get("train_sha256") != train_sha:
+        return ["sample: drawn from a different train file (a rebuild voids it: draw again)"]
+    if s.get("valid_sha256") != v20_valid or valid_sha != v20_valid:
+        return ["sample: the pinned valid sha256 is not v20's valid file (the pilot's valid must be v20's, byte for byte)"]
+    out = []
+    if [p.get("id") for p in picks] != [i for i, _ in draw_train(train_rows_of(d), arm, train_sha, s.get("n", N_SAMPLE))] or len(picks) != N_SAMPLE:
+        out.append("sample: the ids are not the reproducible train-only draw for this train file's hash")
+    verdicts = [p.get("verdict") for p in picks]
+    pending = sum(1 for v in verdicts if v is None)
+    rejected = [p["id"] for p in picks if p.get("verdict") not in (None, "approve")]
+    if pending:
+        out.append("sample: %d of %d verdicts still awaiting the founder" % (pending, len(picks)))
+    if rejected:
+        out.append("sample: rejected by the founder: " + ", ".join(rejected))
+    if not pending and not rejected and (s.get("recorded_by") != "founder" or not s.get("recorded_date")):
+        out.append("sample: the verdicts are not recorded as the founder's, with a date")
+    return out
+
+
 def audit(d, write=True):
     _ad, B = BP.audit_setup()                                                           # noqa: N806  (the audit environment v20 ran in; it chdirs to the repo)
     arm = arm_of(d)
@@ -93,7 +148,8 @@ def check(d):
     arm = arm_of(d)
     problems = []
     ok_r50, rep = TG.check(d, sample_path(arm))
-    problems += rep["problems"]
+    problems += [p for p in rep["problems"] if not p.startswith("sample:")]       # the R50 sample limb is replaced by the train-only sample below
+    problems += sample_problems(d, arm, rep)
     rows = AD.load_rows(d)
     train = [r for r in rows if r["_file"] == "train.jsonl"]
     # (c) provenance
@@ -165,15 +221,22 @@ def cmd_draw(d):
         print("REFUSED: draw the sample only after a CLEAN audit of THIS dataset (pilot_gate.py audit --data ...).")
         return 1
     rows = AD.load_rows(d)
-    picks = FS.draw(rows, sha)
+    train_sha, v20_valid = BP.sha_file(os.path.join(d, "train.jsonl")), BP.sha_file(os.path.join(BP.V20, "valid.jsonl"))
+    picks = draw_train(train_rows_of(d), arm, train_sha)
     by_id = {r["id"]: r for r in rows}
-    rec = {"dataset_sha256": sha, "seed": FS.seed_of(sha), "n": FS.N, "picks": [{"id": i, "family": f, "verdict": None} for i, f in picks], "recorded_by": None, "recorded_date": None}
+    seed = int(train_sha[:8], 16)
+    strata = "pilot_kind (P1 / P2 / P3 / P4)" if arm == "A" else "topic"
+    rec = {"scope": "this arm's TRAIN file only (the new rows); valid is v20's byte for byte, approved in the v20 round", "train_sha256": train_sha, "valid_sha256": v20_valid, "dataset_sha256": sha, "seed": seed, "n": N_SAMPLE,
+           "strata": "pilot_kind" if arm == "A" else "topic", "picks": [{"id": i, "family": f, "verdict": None} for i, f in picks], "recorded_by": None, "recorded_date": None}
     with io.open(sample_path(arm), "w", encoding="utf-8", newline="\n") as f:
         json.dump(rec, f, ensure_ascii=False, indent=1)
-    md = FS.render_md(by_id, picks, sha, FS.seed_of(sha)).replace("# Founder sample: 30 rows drawn after the final rebuild", "# PILOT arm %s founder sample: 30 rows drawn after the final rebuild (v21 pilot; the rows are v19 / v20 train rows or re-renders of them)" % arm)
+    lines = FS.render_md(by_id, picks, sha, seed).split("\n")
+    lines[0] = "# PILOT arm %s founder sample: 30 rows drawn from the arm's TRAIN file only (v21 pilot, redrawn 2026-12-27)" % arm
+    lines[2] = ("Train file sha256 `%s`; valid file = v20's, sha256 `%s` (byte for byte, already approved). Seed %d (first 8 hex digits of the train sha256). Strata: %s, proportional, at least one each. "
+                "Reproducible: `python scripts/qwen17/pilot_gate.py draw --data datasets/qwen17_pilot_v21p_%s`." % (train_sha, v20_valid, seed, strata, arm))
     with io.open(sample_md(arm), "w", encoding="utf-8", newline="\n") as f:
-        f.write(md)
-    print("drew %d rows, seed %s: %s" % (len(picks), FS.seed_of(sha), sample_md(arm)))
+        f.write("\n".join(lines))
+    print("drew %d rows, seed %d, strata %s: %s" % (len(picks), seed, collections.Counter(f for _, f in picks), sample_md(arm)))
     return 0
 
 

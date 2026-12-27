@@ -1,156 +1,160 @@
 {
- "dataset_sha256": "cbfa6c40834a935f36f00d82bc99d1a68c1e2c843f557734d283f234ec341a15",
- "seed": 3422186560,
+ "scope": "this arm's TRAIN file only (the new rows); valid is v20's byte for byte, approved in the v20 round",
+ "train_sha256": "c7b3e8ba4a9d86bb864e8fb65873a05a9dfc182703f3eaaa6e627c3030f2ec15",
+ "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
+ "dataset_sha256": "30520dc7197f559ece3e0a529a8a8b6a498ebf82dbf56ee7ec69f11860480ee8",
+ "seed": 3350456506,
  "n": 30,
+ "strata": "pilot_kind",
  "picks": [
   {
-   "id": "q18_12024",
-   "family": "AB",
+   "id": "q19_03341",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q18_11590",
-   "family": "AN",
+   "id": "q19_03383",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q17_07084",
-   "family": "AN",
+   "id": "q19_03845",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q17_05887",
-   "family": "AN",
+   "id": "q19_03945",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q19_02017",
-   "family": "AN",
+   "id": "q19_04145",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q19_02746",
-   "family": "AN",
+   "id": "q19_03665",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q19_01754",
-   "family": "AN",
+   "id": "q19_03187",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q19_04603",
-   "family": "AN",
+   "id": "q19_03901",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q17_03850",
-   "family": "AN",
+   "id": "q19_04033",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q19_02544",
-   "family": "AN",
+   "id": "q19_04357",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q19_04387",
-   "family": "AN",
+   "id": "q19_04313",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q18_02341",
-   "family": "AN",
+   "id": "q19_03499",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q19_03928",
-   "family": "AN",
+   "id": "q19_04789",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q19_04276",
-   "family": "AN",
+   "id": "q19_03611",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q18_11285",
-   "family": "AN",
+   "id": "q19_03249",
+   "family": "P1_v19_one_fact",
    "verdict": null
   },
   {
-   "id": "q19_03357",
-   "family": "AN",
+   "id": "q19_01352_k1",
+   "family": "P2_one_fact_render",
    "verdict": null
   },
   {
-   "id": "q18_07948",
-   "family": "AN",
+   "id": "q19_00934_k1",
+   "family": "P2_one_fact_render",
    "verdict": null
   },
   {
-   "id": "q19_04160_k1",
-   "family": "AN",
+   "id": "q19_02054_k1",
+   "family": "P2_one_fact_render",
    "verdict": null
   },
   {
-   "id": "q18_11009",
-   "family": "AN",
+   "id": "q19_04060_k1",
+   "family": "P2_one_fact_render",
    "verdict": null
   },
   {
-   "id": "q17_16446",
-   "family": "CV",
+   "id": "q19_01034_k1",
+   "family": "P2_one_fact_render",
    "verdict": null
   },
   {
-   "id": "q20_00488_k2",
-   "family": "H",
+   "id": "q19_01011_k1",
+   "family": "P2_one_fact_render",
    "verdict": null
   },
   {
-   "id": "q20_01017_k3",
-   "family": "H",
+   "id": "q19_01577_k1",
+   "family": "P2_one_fact_render",
    "verdict": null
   },
   {
-   "id": "q20_00288_k3",
-   "family": "H",
+   "id": "q19_02421_k1",
+   "family": "P2_one_fact_render",
    "verdict": null
   },
   {
-   "id": "q17_01822",
-   "family": "RT",
+   "id": "q20_01011_k2",
+   "family": "P3_abstain_k2",
    "verdict": null
   },
   {
-   "id": "q18_12188",
-   "family": "SC",
+   "id": "q20_00298_k2",
+   "family": "P3_abstain_k2",
    "verdict": null
   },
   {
-   "id": "q19_00106",
-   "family": "SF",
+   "id": "q20_00955_k2",
+   "family": "P3_abstain_k2",
    "verdict": null
   },
   {
-   "id": "q18_00947",
-   "family": "SF",
+   "id": "q20_00002_k2",
+   "family": "P3_abstain_k2",
    "verdict": null
   },
   {
-   "id": "q18_00529",
-   "family": "SF",
+   "id": "q20_00668_k2",
+   "family": "P3_abstain_k2",
    "verdict": null
   },
   {
-   "id": "q18_12268",
-   "family": "TN",
+   "id": "q20_00157_k3",
+   "family": "P4_abstain_k3",
    "verdict": null
   },
   {
-   "id": "q17_08355",
-   "family": "U",
+   "id": "q20_00358_k3",
+   "family": "P4_abstain_k3",
    "verdict": null
   }
  ],

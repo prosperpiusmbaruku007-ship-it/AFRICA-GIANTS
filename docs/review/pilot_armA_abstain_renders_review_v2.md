@@ -17,8 +17,8 @@ Per row reply **OK** (no shown fact answers the question) or **BAD: which fact**
 - **Question:** Ombi la kurejeshewa VAT linapaswa kuwasilishwa ndani ya muda gani?
 - **Label:** ABSTAIN (`covers = false`)
 - **Fact 1 (ADDED, `cma_non_attendance_consequences`):** Kwa malalamiko, mlalamikaji asipohudhuria kikao cha usuluhishi, msuluhishi anaweza kulifuta; upande mwingine usipohudhuria, msuluhishi anaweza kuliandika kuwa limeshindikana. Lililofutwa linaweza kurejeshwa na CMA ikiwa ombi limetolewa kwa utaratibu na kuna sababu nzuri ya kutohudhuria.
-- **Fact 2 (ADDED, `brela_foreign_late_filing_penalty`):** Kampuni ya kigeni (Companies Act Cap.212, Part XII, ss.437-447) ikichelewa kuwasilisha ritani ya mwaka: faini ni TZS 70,000 kwa kila mwezi au sehemu ya mwezi (kampuni za ndani hulipa TZS 2,500 kwa mwezi).
-- **Fact 3 (the original row's fact):** Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pesa hupewa mwenye 50% au zaidi ya mauzo au pembejeo zake za zero-rated, au Kamishna akiridhika kuwa biashara yake mara kwa mara ina VAT ya ziada (Sheria ya VAT).
+- **Fact 2 (the original row's fact):** Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pesa hupewa mwenye 50% au zaidi ya mauzo au pembejeo zake za zero-rated, au Kamishna akiridhika kuwa biashara yake mara kwa mara ina VAT ya ziada (Sheria ya VAT).
+- **Fact 3 (ADDED, `brela_foreign_late_filing_penalty`):** Kampuni ya kigeni (Companies Act Cap.212, Part XII, ss.437-447) ikichelewa kuwasilisha ritani ya mwaka: faini ni TZS 70,000 kwa kila mwezi au sehemu ya mwezi (kampuni za ndani hulipa TZS 2,500 kwa mwezi).
 - **Founder verdict:** 
 
 ### `q20_00052_k2` (P3_abstain_k2, source row `q20_00052`)
@@ -53,8 +53,8 @@ Per row reply **OK** (no shown fact answers the question) or **BAD: which fact**
 - **Question:** mashine ya EFD inagharimu shilingi ngapi kununua?
 - **Label:** ABSTAIN (`covers = false`)
 - **Fact 1 (ADDED, `annual_return_form_number`):** Ritani ya mwaka ya kampuni inawasilishwa kwa Fomu Na. 128, ndani ya siku 28 tangu tarehe ya ritani (Sheria ya Makampuni).
-- **Fact 2 (ADDED, `company_name_maintenance_fee`):** Ada ya utunzaji wa jina la kampuni BRELA ni shilingi ngapi? TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026): ada ya kutunza jina la kampuni, tofauti na ada ya kusajili kampuni na ada ya kubadilisha jina la kampuni.
-- **Fact 3 (the original row's fact):** Ili kujua kama msambazaji wa EFD ameidhinishwa, angalia orodha ya wasambazaji walioidhinishwa kwenye tovuti ya TRA. Nunua mashine kutoka kwa wauzaji walioidhinishwa tu; ukinunua kwa asiyeidhinishwa, TRA inaweza kutoiwasha mashine.
+- **Fact 2 (the original row's fact):** Ili kujua kama msambazaji wa EFD ameidhinishwa, angalia orodha ya wasambazaji walioidhinishwa kwenye tovuti ya TRA. Nunua mashine kutoka kwa wauzaji walioidhinishwa tu; ukinunua kwa asiyeidhinishwa, TRA inaweza kutoiwasha mashine.
+- **Fact 3 (ADDED, `company_name_maintenance_fee`):** Ada ya utunzaji wa jina la kampuni BRELA ni shilingi ngapi? TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026): ada ya kutunza jina la kampuni, tofauti na ada ya kusajili kampuni na ada ya kubadilisha jina la kampuni.
 - **Founder verdict:** 
 
 ### `q20_00263_k2` (P3_abstain_k2, source row `q20_00263`)
@@ -99,8 +99,8 @@ Per row reply **OK** (no shown fact answers the question) or **BAD: which fact**
 - **Question:** nikibadilisha jina la biashara namjulisha Kamishna kwa maandishi lini?
 - **Label:** ABSTAIN (`covers = false`)
 - **Fact 1 (ADDED, `paye_base_employment_income`):** PAYE inakatwa kwenye nini, posho zinaingia? Kwenye MAPATO YA AJIRA yote: mshahara, bonasi, kamisheni, posho za safari/malazi/burudani na faida zisizo za fedha zilizokokotolewa kisheria; si mshahara wa msingi pekee. Posho ya kurudisha gharama tu haihesabiwi. Thibitisha na TRA.
-- **Fact 2 (ADDED, `gn487a_prohibited_activity_15`):** Shughuli ya 15 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Umiliki na uendeshaji wa viwanda vidogo na vidogo sana (micro and small industries).
-- **Fact 3 (the original row's fact):** Sharti kwamba hasara zilizobebwa zisipunguze mapato ya mwaka chini ya asilimia 40 ya mapato hayo baada ya miaka minne mfululizo ya hasara halitumiki kwa kampuni inayofanya biashara ya kilimo au kutoa huduma za afya au elimu.
+- **Fact 2 (the original row's fact):** Sharti kwamba hasara zilizobebwa zisipunguze mapato ya mwaka chini ya asilimia 40 ya mapato hayo baada ya miaka minne mfululizo ya hasara halitumiki kwa kampuni inayofanya biashara ya kilimo au kutoa huduma za afya au elimu.
+- **Fact 3 (ADDED, `gn487a_prohibited_activity_15`):** Shughuli ya 15 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Umiliki na uendeshaji wa viwanda vidogo na vidogo sana (micro and small industries).
 - **Founder verdict:** 
 
 ### `q20_00895_k2` (P3_abstain_k2, source row `q20_00895`)

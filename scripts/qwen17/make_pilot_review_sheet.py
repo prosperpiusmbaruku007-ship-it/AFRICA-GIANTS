@@ -1,4 +1,4 @@
-"""Writes docs/review/pilot_samples_for_review.md: the two 30-row pilot samples (arm A, arm B), the same rows the gate expects
+"""Writes docs/review/pilot_samples_for_review_v2.md (the first sheet is archived as pilot_samples_for_review_v1_superseded.md): the two 30-row pilot samples (arm A, arm B), the same rows the gate expects
 (docs/founder_sample_pilot_<arm>.json), in batches of 10, with an empty verdict field per row. Reads only the committed sample sheets;
 nothing sealed. The assistant never records verdicts."""
 import io
@@ -8,7 +8,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "docs", "review", "pilot_samples_for_review.md")
+OUT = os.path.join(ROOT, "docs", "review", "pilot_samples_for_review_v2.md")
 
 
 def blocks(arm):
@@ -25,9 +25,9 @@ def blocks(arm):
 
 
 def render():
-    s = ["# Pilot training samples for review (2026-12-25)", "",
+    s = ["# Pilot training samples for review, v2 (2026-12-27): 30 TRAIN rows per arm", "",
          "> **ON HOLD (founder, 2026-12-25 evening): do not approve these samples and do not run the pilot.** Arm A reuses v20's abstain wordings; the abstain-label audit (`docs/decisions/2026-12-26_abstain_label_audit.md`) decides whether those labels are sound.", "",
-         "**Non-sealed only**: v19 / v20 train rows or re-renders of them. These are the SAME 30 rows per arm the pilot gate expects (`docs/founder_sample_pilot_A.json`, `_B.json`); "
+         "**Non-sealed only.** Redrawn 2026-12-27 on the advisor's decision: the first draw covered train + valid and held only 6 (A) and 1 (B) pilot train rows. These are 30 rows per arm drawn from the arm's TRAIN file only (the 1,104 new rows; valid is v20's byte for byte and was approved in the v20 round), stratified over P1-P4 (A) or topic (B), the SAME rows the pilot gate expects (`docs/founder_sample_pilot_A.json`, `_B.json`); "
          "recording is still done with `python scripts/qwen17/pilot_gate.py record` on your reply. A rebuild voids a sample. Reply per row **approve** or **reject: reason**.", ""]
     for arm in ("A", "B"):
         rows = blocks(arm)

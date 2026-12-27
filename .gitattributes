@@ -22,3 +22,5 @@ eval/dev_v21/r2_superseded/*.jsonl text eol=lf
 eval/dev_v21/r2_superseded/*.json text eol=lf
 docs/review/an11_abstain_rows_review.md text eol=lf
 docs/review/partial_valid_candidates.md text eol=lf
+docs/review/pilot_samples_for_review_v1_superseded.md text eol=lf
+docs/review/pilot_samples_for_review_v2.md text eol=lf

@@ -1,5 +1,8 @@
 # Pilot training samples for review (2026-12-25)
 
+> **SUPERSEDED 2026-12-27 by `pilot_samples_for_review_v2.md`** (the draw covered train + valid and held only 6 arm A and 1 arm B pilot TRAIN rows; the rest were v20's valid rows, already approved in the v20 round). Advisor verdicts on the 7 train rows seen here: OK `q19_04603`, `q19_03357`, `q19_04160_k1`, `q20_00488_k2`, `q20_01017_k3`, `q19_03364`; AMBIGUOUS `q20_00288_k3` (the 28 + 56 days fact gives 12 weeks by arithmetic; its base row is dropped from arm A).
+
+
 > **ON HOLD (founder, 2026-12-25 evening): do not approve these samples and do not run the pilot.** Arm A reuses v20's abstain wordings; the abstain-label audit (`docs/decisions/2026-12-26_abstain_label_audit.md`) decides whether those labels are sound.
 
 **Non-sealed only**: v19 / v20 train rows or re-renders of them. These are the SAME 30 rows per arm the pilot gate expects (`docs/founder_sample_pilot_A.json`, `_B.json`); recording is still done with `python scripts/qwen17/pilot_gate.py record` on your reply. A rebuild voids a sample. Reply per row **approve** or **reject: reason**.
