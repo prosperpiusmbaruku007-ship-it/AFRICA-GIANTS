@@ -32,6 +32,6 @@ print('REPLAY EXIT CODE', rc, '(0 = measured and uploaded; 3 = it did not reprod
 ```
 
 ## What to relay
-Copy these printed lines back: the commit line, `R24 agreement with the recorded run`, the four arm lines (`V`, `VA`, `S`, `SA`), `FIRST ARM CLEARING EVERY BAR`, the `uploaded ...` line, and `REPLAY EXIT CODE`. If the code is 3, relay the agreement line only. If it is anything else, relay the last 20 lines.
+Copy these printed lines back: the commit line, `R24 agreement with the recorded run`, the four arm lines (`V`, `VA`, `S`, `SA`) each with its `PC1` line, `FIRST ARM CLEARING EVERY BAR`, the `uploaded ...` line, and `REPLAY EXIT CODE`. If the code is 3, relay the agreement line only. If it is anything else, relay the last 20 lines.
 
 **Expected now:** every arm says `(e) 1 open` and `ALL BARS NOT PASSED` until the anchor in section 4 of the pre-run note is decided. The other bars are still the result.

@@ -142,6 +142,7 @@ def test_the_whole_replay_runs_and_reports_every_bar_for_every_arm(world):
     assert res["agreement"]["top4_match"] == 400 and set(res["arms"]) == set(R.ARMS)
     for r in res["arms"].values():
         assert r["a"]["of"] == 14 and set(r["multi_limb_PC1_not_a_bar"]) == {"eval_027", "eval_235", "eval_326", "eval_332"}
+        assert set(r["PC1"]) == {"eval_" + n for n in ("027", "080", "117", "120", "159", "235", "238", "326", "332", "395", "400")} and all(len(x["after"]) <= 3 for x in r["PC1"].values())
         assert len(r["c"]["ranks"]) == len(r["d"]["ranks"]) == 13 and r["b"]["population"]["gate"] == 400 - 14 - 4 - 12
         assert r["b"]["population"]["guards"] == 109 and r["b"]["population"]["probes"] >= 44
     assert res["arms"]["V"]["alias_rows"] == [] and res["arms"]["VA"]["alias_rows"]

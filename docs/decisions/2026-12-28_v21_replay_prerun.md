@@ -24,3 +24,7 @@ VA and SA exist so that one run answers the likely next question. Their alias wo
 ## 4. One bar already fails: (e)
 The new row `vat_output_tax_meaning` contains "input VAT", which is the whole anchor of the regen guard "Zero-rated input VAT", so that guard now matches 2 facts. It could pass on the wrong one.
 **Proposed fix (R10 file, so the founder decides):** in `kaggle/regenerate_rag_e5.py` change that anchor from `input vat` to `Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT`, which matches exactly one of the 396 rows. **Until then no arm can read "ALL BARS PASS"**; the other bars are measured all the same.
+
+## 5. PC1 in the same run (added with PC1, still before any run)
+For the 9 gate questions with several limbs and the 4 multi-limb rows, each arm also reports the shown facts before and after PC1. It is reported, not a bar: the multi-limb rows gate PC1, not the index.
+**Expected, stated before the run:** PC1 can reach 235 and 332. It cannot reach 027 (one ask; its fact is cut at rank 4 by the cap) or 326 (the recorded reply was the PAYE engine asking for a salary, so that row belongs to PC2).

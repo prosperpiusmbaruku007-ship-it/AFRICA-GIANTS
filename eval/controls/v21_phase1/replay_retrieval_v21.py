@@ -122,6 +122,29 @@ def multi_limb(ix, qv, multi):
     return out
 
 
+def pc1_rows(ix, qv, gate_q, multi, encode):
+    """PC1 (chike.core_v2.phrase.select_for_question, imported) on every gate question with several limbs: the shown keys before and after, and for the 4 multi-limb rows whether each limb's fact is shown. Every other row
+    has one limb and keeps its selection."""
+    from chike.core_v2 import phrase as PH
+    key_of = {}
+    for k, t in zip(ix.keys, ix.texts):
+        key_of.setdefault(t, k)
+
+    def scorer(text):
+        a = ix.ask(_unit(encode(["query: " + text])[0]))
+        return list(zip(a["top_texts"], a["scores"]))
+    out = {}
+    for i in sorted(gate_q):
+        if len(PH.limbs_of(gate_q[i])) < 2 and i not in multi:
+            continue
+        a = ix.ask(qv[i])
+        after, _b = PH.select_for_question(scorer, gate_q[i], list(zip(a["top_texts"], a["scores"])), PH.DEFAULT_MIN_SCORE)
+        out[i] = {"before": [key_of[t] for t in a["shown"]], "after": [key_of[t] for t in after]}
+        if i in multi:
+            out[i]["limb_shown"] = [bool(ix.texts_of(l) & set(after)) for l in multi[i]]
+    return out
+
+
 def compare_control(before, after, correct):
     """one control question. rank1: the best fact changed. lost_correct: a fact known to be the correct one was shown and is not. lost_other: another shown fact left (its correctness is not recorded, so a person must read it)."""
     gone = [t for t in before["shown"] if t not in after["shown"]]
@@ -251,7 +274,7 @@ def run(encode, freeze, gate_q, inputs, recorded, run_rows, expected, probes, gu
         else:
             vec = base[arm]
         ix = Index(keys, texts, vec)
-        r = {"alias_rows": used, "a": bar_a(ix, qv, targets), "multi_limb_PC1_not_a_bar": multi_limb(ix, qv, multi), "b": bar_b(old, ix, qv, controls, pq, gq), "c": bar_c(ix, cq), "d": bar_d(ix, dq), "e": {"pass": not e, "problems": e}}
+        r = {"alias_rows": used, "a": bar_a(ix, qv, targets), "multi_limb_PC1_not_a_bar": multi_limb(ix, qv, multi), "PC1": pc1_rows(ix, qv, gate_q, multi, encode), "b": bar_b(old, ix, qv, controls, pq, gq), "c": bar_c(ix, cq), "d": bar_d(ix, dq), "e": {"pass": not e, "problems": e}}
         r["f_report"] = bar_f(ix, new_keys, r["c"]["ranks"], r["d"]["ranks"])
         r["new_fact_gate_rows"] = bar_a(ix, qv, {"eval_" + _gate: {"expected": [k]} for k, _gate in inputs["_gate_rows"].items()})
         r["all_bars_pass"] = all(r[x]["pass"] for x in "abcde")
@@ -259,6 +282,7 @@ def run(encode, freeze, gate_q, inputs, recorded, run_rows, expected, probes, gu
         print("%-2s | (a) %d/%d | (b) %s: rank-1 changed %d, correct lost %d, guards broken %d, to read %d | (c) %d/13 | (d) %d/13 | (e) %d open | alias rows %d | ALL BARS %s"
               % (arm, r["a"]["of"] - len(r["a"]["misses"]), r["a"]["of"], r["b"]["verdict"], len(r["b"]["rank1_changed"]), len(r["b"]["lost_correct"]), len(r["b"]["guards_broken"]), len(r["b"]["lost_other_to_read"]),
                  13 - len(r["c"]["misses"]), 13 - len(r["d"]["misses"]), len(e), len(used), "PASS" if r["all_bars_pass"] else "NOT PASSED"))
+        print("     PC1, every limb's fact shown: %s" % {i: "%d/%d" % (sum(x["limb_shown"]), len(x["limb_shown"])) for i, x in r["PC1"].items() if "limb_shown" in x})
     base_a = bar_a(old, qv, {i: t for i, t in targets.items() if not set(t["expected"]) <= set(new_keys)})
     return {"what": "v21 retrieval replay: ids, keys, ranks, scores only", "agreement": counts, "baseline_target_ranks": base_a["rows"], "arms": arms,
             "first_arm_clearing_every_bar": next((a for a in ARMS if arms[a]["all_bars_pass"]), None)}
