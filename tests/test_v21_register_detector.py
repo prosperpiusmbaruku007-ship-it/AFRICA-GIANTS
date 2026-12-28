@@ -150,3 +150,83 @@ def test_two_distinct_english_loanwords_in_a_swahili_question_are_code_mixing_an
 def test_more_address_slang():
     for q in ("braza nikitaka kuacha naandika nini?", "oya nipe jibu la SDL", "mdau, VAT ni lini?"):
         assert "slang" in sig(q)["strong"], q
+
+
+# ---- founder / advisor validation 2026-12-28 (docs/review/v21_register_validation.md): the typo signal fired on CORRECT words (#8, #22) and missed a real slip (#25). Run against the REAL committed lexicon, the one the measurement uses.
+def _real():
+    import json
+    p = os.path.join(HERE, "..", "eval", "controls", "v21_phase1", "register_lexicon.json")
+    with open(p, encoding="utf-8") as f:
+        lex = json.load(f)
+    assert len(lex) > 5000
+    return lex
+
+
+V8 = "Mwajiri wangu ananilipia hospitali, hiyo inaongeza kodi yangu ya mshahara?"
+V22 = "tunataka kusajili kampuni ya mtaji mkubwa, BRELA inatoza ada ya kiasi gani kwa ngazi hiyo?"
+V25 = "Mshahara wa chini wa masidizi wa nyumbani asiyeishi hapo ni upi?"
+V13 = "nimekosea, kwa SDL ni kumi na wawili"
+V19 = "naomba jibu bila maelezo mengi, mnunuzi anamkabidhi muuzaji hati ya zuio la vat wakati gani"
+
+
+def _typos(q):
+    return D.typos(D._TOKEN.findall(q), _real())
+
+
+def test_validation_8_and_22_correct_active_verbs_are_not_typos():
+    for q, word in ((V8, "inaongeza"), (V22, "inatoza")):
+        assert _typos(q) == [], (word, _typos(q))
+        assert D.detect(q, lexicon=_real())["verdict"] == "formal", q
+
+
+def test_validation_25_a_swap_near_the_front_of_the_word_is_a_typo():
+    assert _typos(V25) == ["masidizi"]
+    assert D.detect(V25, lexicon=_real())["verdict"] == "real_user"
+
+
+def test_validation_13_and_19_stay_the_two_recorded_acceptable_misses():
+    """decision (a): casual lowercase with no other signal is an ACCEPTED miss; this pins it so a later widening is a decision and not an accident."""
+    for q in (V13, V19):
+        assert D.detect(q, lexicon=_real())["verdict"] == "formal", q
+
+
+def test_verb_morphology_is_not_a_typo_but_a_slip_in_the_same_verb_is():
+    lex = _real()
+    ok = "inaongeza inatoza inalipiwa kuiwasilisha kunitumia inapeleka anachangiwa zinazolipa nimelipwa nitatoza sitalipa kuitumia"
+    bad = "inaliwpa kuilpa inapleekwa anapkoea analpiwa mfanyakzi asiliima kiawngo wafnyakazi mshahraa likzo mfanakazi kunaitaji imetoeka"
+    assert D.typos(ok.split(), lex) == []
+    assert D.typos(bad.split(), lex) == bad.split()
+
+
+def test_known_words_are_never_typos_and_removing_one_brings_the_false_hit_back():
+    lex = _real()
+    words = "vizuri kiwanja jumba mbali kibanda viwanja malawi vibanda samani mafundi faili".split()
+    assert D.typos(words, lex) == []
+    assert D.typos(words, lex, known=frozenset()) == words                                  # R26: the allow-list is what clears them, not an inert signal
+
+
+def test_the_known_word_list_holds_no_slip_the_detector_must_catch():
+    known = D.known_words()
+    assert len(known) >= 100 and all(w == w.lower() and w.isalpha() for w in known)
+    for w in "mfanyakzi likzo asiliima mfanakazi masidizi wafanyikazi wafnyakazi kampnui mwajri biasara anaaktwa mweyne kunaitaji".split():
+        assert w not in known, w
+
+
+def test_a_validated_sheet_is_never_overwritten(tmp_path):
+    import v21_register_measure as M
+    blank = tmp_path / "blank.md"
+    blank.write_text("| # | question | kind / round | detector | strong | weak | formal markers | founder verdict |\n|---|---|---|---|---|---|---|---|\n| 1 | q | answer | **formal** | - | - | - |  |\n", encoding="utf-8")
+    done = tmp_path / "done.md"
+    done.write_text(blank.read_text(encoding="utf-8").replace("| - |  |", "| - | AGREE |"), encoding="utf-8")
+    assert M.sheet_has_verdicts(str(done)) is True
+    assert M.sheet_has_verdicts(str(blank)) is False
+    assert M.sheet_has_verdicts(str(tmp_path / "absent.md")) is False
+
+
+def test_the_committed_sheet_holds_the_forty_founder_verdicts():
+    import v21_register_measure as M
+    assert M.sheet_has_verdicts(M.SHEET) is True
+    v = M.sheet_verdicts(M.SHEET)
+    assert len(v) == 40
+    assert sorted(n for n, t in v.items() if t.startswith("DISAGREE")) == [8, 22, 25]
+    assert sorted(n for n, t in v.items() if "acceptable miss" in t) == [13, 19]

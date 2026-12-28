@@ -89,6 +89,21 @@ def write_sheet(rows40):
     io.open(SHEET, "w", encoding="utf-8", newline="\n").write("\n".join(L))
 
 
+def sheet_verdicts(path):
+    """{row number: founder verdict} of a validation sheet; only rows whose last column is filled."""
+    out = {}
+    if os.path.exists(path):
+        for line in io.open(path, encoding="utf-8"):
+            c = [x.strip() for x in line.strip().strip("|").split("|")]
+            if len(c) == 8 and c[0].isdigit() and c[7]:
+                out[int(c[0])] = c[7]
+    return out
+
+
+def sheet_has_verdicts(path):
+    return bool(sheet_verdicts(path))
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     from v21_g0 import require_g0
@@ -97,10 +112,15 @@ def main():
     lex = build_lexicon(rows)
     io.open(os.path.join(OUT, "register_lexicon.json"), "w", encoding="utf-8", newline="\n").write(json.dumps(lex, ensure_ascii=False, sort_keys=True))
     by, sig = measure(rows, lex)
-    rows40 = draw(rows)
-    write_sheet(rows40)
+    keep = sheet_has_verdicts(SHEET)                                                  # a validated sheet is a record: a re-measure never redraws or overwrites it
+    if keep:
+        sheet_ids = json.load(io.open(os.path.join(OUT, "register_measure_out.json"), encoding="utf-8"))["sheet_ids"]
+    else:
+        rows40 = draw(rows)
+        write_sheet(rows40)
+        sheet_ids = [r["id"] for r in rows40]
     res = {"what": "register detector measured over the unique v17-v20 train rows (counts only)", "unique_rows": len(rows), "lexicon_words": len(lex), "lexicon_sha256": hashlib.sha256(json.dumps(lex, sort_keys=True, ensure_ascii=False).encode()).hexdigest(),
-           "verdict_by_group": by, "signal_counts": sig, "sheet_ids": [r["id"] for r in rows40], "seed": SEED}
+           "verdict_by_group": by, "signal_counts": sig, "sheet_ids": sheet_ids, "seed": SEED}
     io.open(os.path.join(OUT, "register_measure_out.json"), "w", encoding="utf-8", newline="\n").write(json.dumps(res, indent=1, ensure_ascii=False))
     k = res["verdict_by_group"]
     for kind in ("answer", "understand"):
