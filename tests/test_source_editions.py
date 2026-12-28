@@ -289,7 +289,8 @@ def test_undeclared_sources_are_COUNTED_so_the_gap_cannot_go_quiet():
     # 125 -> 127 on 2026-12-15 (v19 batch 2b): two captures declared (bot MPC 244 statement; TRA Act Cap.399 R.E.2019 from mof.go.tz)
     # 127 -> 133 on 2026-12-16 (v19 batch 4): six dated NSSF benefit-page captures declared
     # 133 -> 135 on 2026-12-16 (v19 batch 6): two dated BRELA page captures declared (business names; the industrial-licence page)
-    assert man["counts"]["files"] == 135, (
+    # 135 -> 136 on 2026-12-28 (v21 T1): the DATED live NSSF employer-registration page capture (nssf_page_employers_20261228T1515Z.html, HTTP 200), declared, so `undeclared` did not grow
+    assert man["counts"]["files"] == 136, (
         f"the source tree changed size ({man['counts']['files']} files) -- rebuild the manifest "
         f"and re-derive this number rather than editing it")
     assert undeclared <= 52, (

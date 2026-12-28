@@ -669,6 +669,12 @@ DECLARED = {
         'note': 'Older system page; do not prefer over the BOS capture.',
         'superseded': False,
     },
+    'nssf/nssf_page_employers_20261228T1515Z.html': {
+        'kind': 'portal',
+        'edition': 'live capture of nssf.go.tz/pages/employers (Registration of Employers) at 2026-12-28T15:15Z',
+        'edition_evidence': "fetched with curl (HTTP 200, 95173 bytes) on 2026-12-28 for v21 G1; the capture timestamp is IN THE FILENAME. Reads 'All contributing employers are registered by filling form NSSF/R.1. The NSSF/R1 form shall be attached with a copy of Certificate of incorporation/registration, TIN Certificate, Business license and Certificate of Business name.' The same sentence is in the older archive copy nssf_go_employers.html. The sibling page nssf.go.tz/pages/registration returned HTTP 500 (28 bytes) on the same day and was not kept.",
+        'superseded': False,
+    },
     'nssf/nssf_mobile_taarifa.html': {
         'kind': 'portal',
         'edition': "NSSF 'Mobile Taarifa' page, footer 'Copyright 2018 National Social Security Fund'; contact e-mail on the retired nssf.or.tz domain",
