@@ -16,3 +16,10 @@
 - Section D asks for an author who has read none of the burned sets. The author read the governing documents first, as instructed, and through them saw a few DEV r3 questions, 40 register-validation train questions, quoted fragments, and some v20 train rows (to match the served format). The overlap guards compare wording, not intent: 0 hits is a lower bound on independence.
 - The register shares are the detector's verdicts, not a measurement of real traffic.
 - Both the questions and the checks have one author. The human read is the independent check.
+
+## Follow-up, 2026-12-28 (founder's reply to the T4 report)
+- **Own-fact position.** In the 2-fact shape PARTIAL was 27/14 and its twins 14/27; both are now 21/20. `compute` in the 3-fact shape was 12/13/15 and is now 14/13/13. Fact ORDER changed only: 134 prompts, every fact set the same. `position_problems` stops the build when any block and shape has a gap above 2; planted test.
+- **Independence beyond wording.** `independence.py`: character 3-5-gram TF-IDF cosine, no model, all 730 authored wordings (704 items + 26 WAITING) against 20,200 distinct burned wordings (v17-v20 train and valid, DEV r3, gate, hold-outs, conversations; nothing sealed opened). Nearest-row score: median 0.393, p90 0.565, p95 0.625, p99 0.779, max 0.882; 19 items at 0.7 or above. Scores and row ids for every item: `independence_report.json`.
+- The 30 highest pairs are the last section of the review sheet, with empty verdict fields. That section quotes burned rows (including gate and hold-out text), so nobody who authors v21 data should read it.
+- It is still a surface measure: a paraphrase in wholly different words scores low.
+- **Freeze needs 171 item verdicts + 30 pair verdicts**, then T1's index freeze for the WAITING items.

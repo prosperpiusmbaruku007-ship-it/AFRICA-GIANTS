@@ -23,6 +23,7 @@ def _mod(name):
 
 L = _mod("dev_v21_full_lib")
 B = _mod("build_dev_v21_full")
+I = _mod("independence")
 
 
 @pytest.fixture(scope="module")
@@ -38,6 +39,13 @@ def built():
 
 def _json(n):
     return json.load(io.open(os.path.join(D, n), encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def near(built):
+    every = built["writer"] + built["frames"] + built["waiting"]
+    rows, counts = I.reference_rows(REPO)
+    return {"every": every, "rows": rows, "counts": counts, "near": I.nearest(every, rows)}
 
 
 # ---- the gate and the draft status ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -60,7 +68,7 @@ def test_the_set_is_a_draft_and_never_marked_frozen_without_verdicts():
     s = _json("STATUS.json")
     sheet = io.open(B.REVIEW, encoding="utf-8").read()
     verdicts = re.findall(r"\*\*Founder verdict:\*\* *(.*)", sheet)
-    assert len(verdicts) == s["review_items"] > 0
+    assert len(verdicts) == s["review_items"] + s["independence_pairs"] and s["review_items"] > 0 and s["independence_pairs"] == 30
     assert s["frozen"] is False or all(verdicts)
     assert not [n for n in os.listdir(D) if n.upper().startswith("FROZEN")] or s["frozen"]
 
@@ -96,6 +104,19 @@ def test_every_writer_item_has_three_shapes_and_the_distractor_rule_holds(built)
     for lab in ("ANSWER", "ABSTAIN", "PARTIAL"):                                       # no position predicts the label: each position is used in every label
         for k in ("2", "3"):
             assert {i["shapes"][k]["own_fact_position"] for i in w if i["label"] == lab} == set(range(1, int(k) + 1)), (lab, k)
+
+
+def test_own_fact_position_is_balanced_in_every_block_and_shape(built):
+    w = built["writer"]
+    assert L.MAX_POSITION_GAP == 2 and L.position_problems(w) == []
+    for b in ("PARTIAL", "TWIN"):                                                        # founder, 2026-12-28: 20/21 or 21/20
+        assert sorted(sum(i["shapes"]["2"]["own_fact_position"] == p for i in w if i["block"] == b) for p in (1, 2)) == [20, 21]
+    bad = copy.deepcopy(w)                                                               # planted: 23 against 18 in one block and shape
+    for i in [i for i in bad if i["block"] == "PARTIAL" and i["shapes"]["2"]["own_fact_position"] == 2][:2]:
+        i["shapes"]["2"]["own_fact_position"] = 1
+    assert [p.split(":")[0] for p in L.position_problems(bad)] == ["own fact position, PARTIAL with 2 facts"]
+    for i in w:                                                                          # the recorded position is the real one
+        assert all(s["fact_keys"].index(i["key"]) + 1 == s["own_fact_position"] for s in i["shapes"].values())
 
 
 def test_the_distractor_rule_fires_on_a_same_family_fact_and_on_an_answering_fact(built):
@@ -184,6 +205,54 @@ def test_the_reference_population_holds_every_burned_family_and_no_sealed_file(b
     assert L.internal_hits(every) == []
 
 
+# ---- independence beyond wording -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+def _row(*msgs, **kw):
+    return dict({"family": "x", "file": "f", "row_id": "1", "messages": list(msgs), "target": None}, **kw)
+
+
+def test_the_cosine_ranks_a_reworded_row_above_an_unrelated_one():
+    rows = [_row("Nikichelewa kulipa ushuru wa hoteli natozwa nini?"), _row("Kampuni inahitaji wakurugenzi wangapi?"), _row("Ukichelewesha malipo ya ushuru wa hoteli unatozwaje?")]
+    x = I.nearest([{"item_id": "a", "question": "nikichelewa kulipa USHURU wa hoteli, natozwa nini"}, {"item_id": "b", "question": "nimechelewesha ushuru wa hoteli, nitatozwaje?"}, {"item_id": "c", "question": "zzz qqq"}], rows)
+    s = {i["item_id"]: i for i in x}
+    assert s["a"]["score"] == pytest.approx(1.0, abs=1e-3) and s["a"]["row"] is rows[0]
+    assert s["b"]["row"] is rows[2] and 0.3 < s["b"]["score"] < 1
+    assert s["c"]["score"] == 0
+
+
+def test_history_is_compared_as_one_conversation_too():
+    rows = [_row("Nina wafanyakazi saba", "na WCF je?")]
+    it = {"item_id": "a", "question": "na WCF je?", "history": [["user", "Nina wafanyakazi saba"], ["assistant", "Sawa."]]}
+    assert I.nearest([it], rows)[0]["score"] == pytest.approx(1.0, abs=1e-3)
+    assert I.variants(["x y", "z w"]) == ["z w", "x y z w"] and I.variants(["x y"]) == ["x y"]
+
+
+def test_the_cosine_agrees_with_scikit_learn(near):
+    text = pytest.importorskip("sklearn.feature_extraction.text")
+    docs = [r["messages"][-1] for r in near["rows"][:400]]
+    v = text.TfidfVectorizer(preprocessor=lambda s: " %s " % I.norm(s), analyzer="char", ngram_range=(3, 5))
+    m = v.fit_transform(docs)
+    ix = I.Index(docs)
+    for k in (0, 57, 399):
+        assert abs(ix.scores(docs[k]) - (m @ m[k].T).toarray().ravel()).max() < 1e-4
+
+
+def test_the_reference_rows_hold_every_family_the_founder_named_and_nothing_sealed(near, tmp_path):
+    assert set(near["counts"]) == {"DEV r3", "gate", "hold-out", "conversations", "v20", "v19", "v18", "v17"}
+    assert near["counts"]["DEV r3"] == 194 and near["counts"]["v20"] == 4965 + 5047 and near["counts"]["v17"] == 13454 + 1520
+    assert len(near["rows"]) > 18000 and not [r for r in near["rows"] if "sealed" in r["file"].lower()]
+    (tmp_path / "sealed_v21").mkdir()
+    (tmp_path / "sealed_v21" / "a.jsonl").write_text("not json: opening this file would raise", encoding="utf-8")
+    with pytest.raises(FileNotFoundError):                                                # a sealed file is not opened, and an empty family is an error, never a clean result
+        I.reference_rows(str(tmp_path), (("x", ("sealed_v21/*.jsonl",)),))
+
+
+def test_the_independence_report_is_current_complete_and_quotes_no_burned_text(near):
+    rep = _json("independence_report.json")
+    assert [(x["item_id"], x["row_id"]) for x in rep["nearest"]] == [(x["item_id"], x["row"]["row_id"]) for x in near["near"]]
+    assert rep["distribution"]["all"]["n"] == len(near["every"]) == sum(rep["distribution"]["histogram"].values()) == 730
+    assert set(rep["nearest"][0]) == {"item_id", "score", "family", "file", "row_id"}
+
+
 # ---- composition, register, waiting ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 def test_composition_and_register_floors_hold_and_fire(built):
     items = built["writer"] + built["frames"]
@@ -219,8 +288,8 @@ def test_the_committed_files_are_the_builders_output_and_use_the_served_prompts(
         assert r["messages"][0]["content"] == sys_v20[r["kind"]] and len(r["messages"]) == 2
 
 
-def test_the_review_sheet_holds_every_abstain_and_partial_item_in_full(built):
-    sheet, nb, ids = B.review_sheet(built["writer"], built["chk"].T)
+def test_the_review_sheet_holds_every_abstain_and_partial_item_and_the_top_pairs_in_full(built, near):
+    sheet, nb, ids = B.review_sheet(built["writer"], built["chk"].T, near["near"][:B.I_PAIRS], near["every"])
     assert io.open(B.REVIEW, encoding="utf-8").read() == sheet + "\n"
     want = {i["item_id"] for i in built["writer"] if i["label"] in ("ABSTAIN", "PARTIAL")}
     assert want <= set(ids) and len(ids) == len(want) + 30 and nb == len(re.findall(r"^## Batch ", sheet, re.M))
@@ -228,3 +297,8 @@ def test_the_review_sheet_holds_every_abstain_and_partial_item_in_full(built):
         if i["item_id"] in want:
             block = sheet.split("### %s " % i["item_id"])[1].split("\n### ")[0]
             assert i["question"] in block and all(built["chk"].T[k].replace("\n", " ") in block for k in [i["key"]] + i["added_keys"])
+    pairs = sheet.split("## Independence pairs")[1].split("### Pair ")[1:]
+    q = {i["item_id"]: i["question"] for i in near["every"]}
+    assert len(pairs) == B.I_PAIRS == 30
+    for block, x in zip(pairs, near["near"]):
+        assert q[x["item_id"]].replace("\n", " ") in block and all(m.replace("\n", " ") in block for m in x["row"]["messages"]) and "score %.3f" % x["score"] in block and block.count("**Founder verdict:**") == 1

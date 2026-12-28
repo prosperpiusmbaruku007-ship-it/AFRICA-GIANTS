@@ -9014,11 +9014,11 @@
     "3": {
      "prompt_id": "dv21f_c001_k3",
      "fact_keys": [
-      "sdl_domestic_workers_scope",
       "sdl_rate",
+      "sdl_domestic_workers_scope",
       "vat_deferment_form_number"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -9058,10 +9058,10 @@
      "prompt_id": "dv21f_c002_k3",
      "fact_keys": [
       "SDL_source_law",
-      "deduction_charitable_gifts_limit",
-      "sdl_rate"
+      "sdl_rate",
+      "deduction_charitable_gifts_limit"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "real_user"
@@ -9092,10 +9092,10 @@
     "2": {
      "prompt_id": "dv21f_c003_k2",
      "fact_keys": [
-      "sdl_deemed_month_of_payment",
-      "sdl_calculation_example"
+      "sdl_calculation_example",
+      "sdl_deemed_month_of_payment"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_c003_k3",
@@ -9143,11 +9143,11 @@
     "3": {
      "prompt_id": "dv21f_c004_k3",
      "fact_keys": [
+      "SDL_source_law",
       "sdl_payment_deadline",
-      "gn487a_prohibited_activity_8",
-      "SDL_source_law"
+      "gn487a_prohibited_activity_8"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -9186,11 +9186,11 @@
     "3": {
      "prompt_id": "dv21f_c005_k3",
      "fact_keys": [
-      "sdl_no_return_if_not_required",
       "sdl_payer",
+      "sdl_no_return_if_not_required",
       "exempt_government_bond_interest"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "real_user"
@@ -9221,19 +9221,19 @@
     "2": {
      "prompt_id": "dv21f_c006_k2",
      "fact_keys": [
-      "wcf_rate_0_5_percent_confirmed",
-      "workers_compensation_amendment_rules_citation"
+      "workers_compensation_amendment_rules_citation",
+      "wcf_rate_0_5_percent_confirmed"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_c006_k3",
      "fact_keys": [
-      "wcf_rate_0_5_percent_confirmed",
       "workers_compensation_amendment_rules_citation",
-      "gn487a_effective_date"
+      "gn487a_effective_date",
+      "wcf_rate_0_5_percent_confirmed"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -9350,19 +9350,19 @@
     "2": {
      "prompt_id": "dv21f_c009_k2",
      "fact_keys": [
-      "workers_compensation_rules_citation",
-      "wcf_temporary_disablement_pay"
+      "wcf_temporary_disablement_pay",
+      "workers_compensation_rules_citation"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_c009_k3",
      "fact_keys": [
       "workers_compensation_rules_citation",
-      "wcf_temporary_disablement_pay",
-      "corporate_income_tax_return"
+      "corporate_income_tax_return",
+      "wcf_temporary_disablement_pay"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -9401,11 +9401,11 @@
     "3": {
      "prompt_id": "dv21f_c010_k3",
      "fact_keys": [
-      "nssf_benefit_types",
       "nssf_total_rate",
+      "nssf_benefit_types",
       "council_pay_levies_channel"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -9445,10 +9445,10 @@
      "prompt_id": "dv21f_c011_k3",
      "fact_keys": [
       "pensionable_age",
-      "business_name_registration_steps",
-      "nssf_employer_rate"
+      "nssf_employer_rate",
+      "business_name_registration_steps"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -9479,10 +9479,10 @@
     "2": {
      "prompt_id": "dv21f_c012_k2",
      "fact_keys": [
-      "nssf_calculation_example",
-      "employer_notification_deadline_before_retirement"
+      "employer_notification_deadline_before_retirement",
+      "nssf_calculation_example"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_c012_k3",
@@ -9530,11 +9530,11 @@
     "3": {
      "prompt_id": "dv21f_c013_k3",
      "fact_keys": [
+      "nssf_penalty",
       "nssf_unemployment_benefit",
-      "vat_threshold_200m_july2024_increase",
-      "nssf_penalty"
+      "vat_threshold_200m_july2024_increase"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -9573,11 +9573,11 @@
     "3": {
      "prompt_id": "dv21f_c014_k3",
      "fact_keys": [
-      "nssf_payment_deadline",
       "nssf_deducted_but_not_remitted_benefits",
+      "nssf_payment_deadline",
       "wht_agent_late_interest_not_recoverable"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -9608,19 +9608,19 @@
     "2": {
      "prompt_id": "dv21f_c015_k2",
      "fact_keys": [
-      "nssf_benefit_types",
-      "nssf_total_rate"
+      "nssf_total_rate",
+      "nssf_benefit_types"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_c015_k3",
      "fact_keys": [
-      "nssf_total_rate",
       "nssf_benefit_types",
-      "exempt_scholarship_gift_maintenance"
+      "exempt_scholarship_gift_maintenance",
+      "nssf_total_rate"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 3
     }
    },
    "register": "real_user"
@@ -9737,19 +9737,19 @@
     "2": {
      "prompt_id": "dv21f_c018_k2",
      "fact_keys": [
-      "paye_bands_monthly_2025_26",
-      "paye_car_benefit_value"
+      "paye_car_benefit_value",
+      "paye_bands_monthly_2025_26"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_c018_k3",
      "fact_keys": [
       "paye_car_benefit_value",
-      "paye_bands_monthly_2025_26",
-      "annual_return_filing_fee"
+      "annual_return_filing_fee",
+      "paye_bands_monthly_2025_26"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -9788,11 +9788,11 @@
     "3": {
      "prompt_id": "dv21f_c019_k3",
      "fact_keys": [
-      "paye_benefits_not_taxed",
       "paye_bands_monthly_2025_26",
+      "paye_benefits_not_taxed",
       "individual_income_tax_return"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -9832,10 +9832,10 @@
      "prompt_id": "dv21f_c020_k3",
      "fact_keys": [
       "paye_nonresident_flat_rate",
-      "gn487a_vs_gn605a_disambiguation",
-      "paye_bands_monthly_2025_26"
+      "paye_bands_monthly_2025_26",
+      "gn487a_vs_gn605a_disambiguation"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "real_user"
@@ -9866,10 +9866,10 @@
     "2": {
      "prompt_id": "dv21f_c021_k2",
      "fact_keys": [
-      "paye_personal_relief",
-      "paye_nonresident_flat_rate"
+      "paye_nonresident_flat_rate",
+      "paye_personal_relief"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_c021_k3",
@@ -9917,11 +9917,11 @@
     "3": {
      "prompt_id": "dv21f_c022_k3",
      "fact_keys": [
+      "vat_standard_rate",
       "vat_exempt_education_materials_other",
-      "domestic_worker_minimum_wage",
-      "vat_standard_rate"
+      "domestic_worker_minimum_wage"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -9960,11 +9960,11 @@
     "3": {
      "prompt_id": "dv21f_c023_k3",
      "fact_keys": [
-      "vat_withholding_goods",
       "vat_voluntary_registration",
+      "vat_withholding_goods",
       "nssf_contributions_age_60"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -9995,19 +9995,19 @@
     "2": {
      "prompt_id": "dv21f_c024_k2",
      "fact_keys": [
-      "vat_withholding_services",
-      "vat_deferment_limit_date"
+      "vat_deferment_limit_date",
+      "vat_withholding_services"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_c024_k3",
      "fact_keys": [
-      "vat_withholding_services",
       "vat_deferment_limit_date",
-      "paye_benefits_not_taxed"
+      "paye_benefits_not_taxed",
+      "vat_withholding_services"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 3
     }
    },
    "register": "real_user"
@@ -10124,19 +10124,19 @@
     "2": {
      "prompt_id": "dv21f_c027_k2",
      "fact_keys": [
-      "deduction_interest_when_allowed",
-      "presumptive_tax_bands"
+      "presumptive_tax_bands",
+      "deduction_interest_when_allowed"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_c027_k3",
      "fact_keys": [
       "deduction_interest_when_allowed",
-      "presumptive_tax_bands",
-      "employment_particulars_keeping"
+      "employment_particulars_keeping",
+      "presumptive_tax_bands"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "real_user"
@@ -10175,11 +10175,11 @@
     "3": {
      "prompt_id": "dv21f_c028_k3",
      "fact_keys": [
-      "exempt_primary_cooperative",
       "presumptive_tax_bands",
+      "exempt_primary_cooperative",
       "wcf_annual_return_of_earnings"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -10219,10 +10219,10 @@
      "prompt_id": "dv21f_c029_k3",
      "fact_keys": [
       "deduction_fiscal_receipt_required",
-      "paye_p9_deadline",
-      "presumptive_tax_bands"
+      "presumptive_tax_bands",
+      "paye_p9_deadline"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -10253,10 +10253,10 @@
     "2": {
      "prompt_id": "dv21f_c030_k2",
      "fact_keys": [
-      "minimum_turnover_tax",
-      "depreciation_classes_rates"
+      "depreciation_classes_rates",
+      "minimum_turnover_tax"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_c030_k3",
@@ -10304,11 +10304,11 @@
     "3": {
      "prompt_id": "dv21f_c031_k3",
      "fact_keys": [
+      "rent_wht_rate",
       "wht_deadline",
-      "wcf_annual_return_of_earnings",
-      "rent_wht_rate"
+      "wcf_annual_return_of_earnings"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -10347,11 +10347,11 @@
     "3": {
      "prompt_id": "dv21f_c032_k3",
      "fact_keys": [
-      "professional_service_fee_wht",
       "wht_director_fees",
+      "professional_service_fee_wht",
       "council_service_levy_in_lieu_of_produce_cess"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "real_user"
@@ -10382,19 +10382,19 @@
     "2": {
      "prompt_id": "dv21f_c033_k2",
      "fact_keys": [
-      "wht_agent_late_interest_not_recoverable",
-      "wht_director_fees"
+      "wht_director_fees",
+      "wht_agent_late_interest_not_recoverable"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_c033_k3",
      "fact_keys": [
-      "wht_director_fees",
       "wht_agent_late_interest_not_recoverable",
-      "unfair_termination_remedies_compensation"
+      "unfair_termination_remedies_compensation",
+      "wht_director_fees"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -10511,19 +10511,19 @@
     "2": {
      "prompt_id": "dv21f_c036_k2",
      "fact_keys": [
-      "council_hotel_levy_rate_current",
-      "business_licence_group_a_brela_vs_council"
+      "business_licence_group_a_brela_vs_council",
+      "council_hotel_levy_rate_current"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_c036_k3",
      "fact_keys": [
       "business_licence_group_a_brela_vs_council",
-      "council_hotel_levy_rate_current",
-      "gn605a_average_increase"
+      "gn605a_average_increase",
+      "council_hotel_levy_rate_current"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "real_user"
@@ -10562,11 +10562,11 @@
     "3": {
      "prompt_id": "dv21f_c037_k3",
      "fact_keys": [
-      "brela_pay_channel",
       "late_filing_penalty_monthly_fee",
+      "brela_pay_channel",
       "vat_registration_notification_deadline_commissioner"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -10606,10 +10606,10 @@
      "prompt_id": "dv21f_c038_k3",
      "fact_keys": [
       "registration_certificate_processing_time",
-      "vat_withholding_services",
-      "brela_foreign_late_filing_penalty"
+      "brela_foreign_late_filing_penalty",
+      "vat_withholding_services"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -10640,10 +10640,10 @@
     "2": {
      "prompt_id": "dv21f_c039_k2",
      "fact_keys": [
-      "maternity_leave_days",
-      "overtime_pay_rate"
+      "overtime_pay_rate",
+      "maternity_leave_days"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_c039_k3",
@@ -10691,11 +10691,11 @@
     "3": {
      "prompt_id": "dv21f_c040_k3",
      "fact_keys": [
+      "tax_no_records_penalty",
       "tra_payment_receipt",
-      "workers_compensation_rules_citation",
-      "tax_no_records_penalty"
+      "workers_compensation_rules_citation"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -14928,10 +14928,10 @@
     "2": {
      "prompt_id": "dv21f_p001_k2",
      "fact_keys": [
-      "brela_pay_channel",
-      "paye_remittance_deadline"
+      "paye_remittance_deadline",
+      "brela_pay_channel"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_p001_k3",
@@ -14973,10 +14973,10 @@
     "2": {
      "prompt_id": "dv21f_t001_k2",
      "fact_keys": [
-      "vat_refund_deadline",
-      "paye_remittance_deadline"
+      "paye_remittance_deadline",
+      "vat_refund_deadline"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t001_k3",
@@ -15018,10 +15018,10 @@
     "2": {
      "prompt_id": "dv21f_p002_k2",
      "fact_keys": [
-      "paye_band_2_rate",
-      "gn487a_prohibited_activity_8"
+      "gn487a_prohibited_activity_8",
+      "paye_band_2_rate"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p002_k3",
@@ -15063,10 +15063,10 @@
     "2": {
      "prompt_id": "dv21f_t002_k2",
      "fact_keys": [
-      "paye_band_2_rate",
-      "industrial_licence_steps_documents"
+      "industrial_licence_steps_documents",
+      "paye_band_2_rate"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_t002_k3",
@@ -15117,10 +15117,10 @@
      "prompt_id": "dv21f_p003_k3",
      "fact_keys": [
       "vat_apply_within_30_days",
-      "p45_not_tanzanian",
-      "minimum_turnover_tax"
+      "minimum_turnover_tax",
+      "p45_not_tanzanian"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -15153,10 +15153,10 @@
     "2": {
      "prompt_id": "dv21f_t003_k2",
      "fact_keys": [
-      "depreciation_initial_allowance_50_percent",
-      "p45_not_tanzanian"
+      "p45_not_tanzanian",
+      "depreciation_initial_allowance_50_percent"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t003_k3",
@@ -15206,11 +15206,11 @@
     "3": {
      "prompt_id": "dv21f_p004_k3",
      "fact_keys": [
+      "sdl_threshold",
       "vat_withholding_formula_correct",
-      "brela_business_structures",
-      "sdl_threshold"
+      "brela_business_structures"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -15251,11 +15251,11 @@
     "3": {
      "prompt_id": "dv21f_t004_k3",
      "fact_keys": [
+      "sdl_threshold",
       "efd_receipt_per_transaction_no_minimum",
-      "gn487a_nature",
-      "sdl_threshold"
+      "gn487a_nature"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -15296,11 +15296,11 @@
     "3": {
      "prompt_id": "dv21f_p005_k3",
      "fact_keys": [
-      "sdl_payer",
       "application_fee_patent",
+      "sdl_payer",
       "vat_threshold_200m_july2024_increase"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -15341,11 +15341,11 @@
     "3": {
      "prompt_id": "dv21f_t005_k3",
      "fact_keys": [
-      "sdl_payer",
       "tra_pay_taxes_channel",
+      "sdl_payer",
       "application_fee_patent"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -15378,19 +15378,19 @@
     "2": {
      "prompt_id": "dv21f_p006_k2",
      "fact_keys": [
-      "sdl_payment_deadline",
-      "tra_payment_receipt"
+      "tra_payment_receipt",
+      "sdl_payment_deadline"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p006_k3",
      "fact_keys": [
-      "sdl_payment_deadline",
       "tra_payment_receipt",
-      "tax_false_statement_penalty"
+      "tax_false_statement_penalty",
+      "sdl_payment_deadline"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -15432,10 +15432,10 @@
      "prompt_id": "dv21f_t006_k3",
      "fact_keys": [
       "penalty_fine_tanzanian_citizen",
-      "sdl_payment_deadline",
-      "application_fee_patent"
+      "application_fee_patent",
+      "sdl_payment_deadline"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "real_user"
@@ -15468,19 +15468,19 @@
     "2": {
      "prompt_id": "dv21f_p007_k2",
      "fact_keys": [
-      "tax_interest_penalty_remission",
-      "nssf_penalty"
+      "nssf_penalty",
+      "tax_interest_penalty_remission"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_p007_k3",
      "fact_keys": [
-      "tax_interest_penalty_remission",
       "nssf_penalty",
+      "tax_interest_penalty_remission",
       "company_annual_return_deadline"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -15513,19 +15513,19 @@
     "2": {
      "prompt_id": "dv21f_t007_k2",
      "fact_keys": [
-      "gn487a_visa_revocation",
-      "nssf_penalty"
+      "nssf_penalty",
+      "gn487a_visa_revocation"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t007_k3",
      "fact_keys": [
-      "gn487a_visa_revocation",
       "nssf_penalty",
+      "gn487a_visa_revocation",
       "permit_class_b_employed"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -15558,19 +15558,19 @@
     "2": {
      "prompt_id": "dv21f_p008_k2",
      "fact_keys": [
-      "nssf_total_rate",
-      "company_private_company_meaning"
+      "company_private_company_meaning",
+      "nssf_total_rate"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p008_k3",
      "fact_keys": [
       "company_private_company_meaning",
-      "vat_exempt_unprocessed_agricultural_produce",
-      "nssf_total_rate"
+      "nssf_total_rate",
+      "vat_exempt_unprocessed_agricultural_produce"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "real_user"
@@ -15603,19 +15603,19 @@
     "2": {
      "prompt_id": "dv21f_t008_k2",
      "fact_keys": [
-      "nssf_total_rate",
-      "business_licence_authority"
+      "business_licence_authority",
+      "nssf_total_rate"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_t008_k3",
      "fact_keys": [
       "business_licence_authority",
-      "gn487a_prohibited_activity_10",
-      "nssf_total_rate"
+      "nssf_total_rate",
+      "gn487a_prohibited_activity_10"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "real_user"
@@ -15693,19 +15693,19 @@
     "2": {
      "prompt_id": "dv21f_t009_k2",
      "fact_keys": [
-      "wht_deadline",
-      "minimum_monthly_contributions_for_retirement_pension"
+      "minimum_monthly_contributions_for_retirement_pension",
+      "wht_deadline"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t009_k3",
      "fact_keys": [
-      "minimum_monthly_contributions_for_retirement_pension",
       "wht_deadline",
-      "tin_apply_deadline"
+      "tin_apply_deadline",
+      "minimum_monthly_contributions_for_retirement_pension"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -15918,19 +15918,19 @@
     "2": {
      "prompt_id": "dv21f_p012_k2",
      "fact_keys": [
-      "wcf_annual_return_of_earnings",
-      "tra_company_return_filer"
+      "tra_company_return_filer",
+      "wcf_annual_return_of_earnings"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p012_k3",
      "fact_keys": [
       "tra_company_return_filer",
-      "wcf_annual_return_of_earnings",
-      "tra_file_return_where"
+      "tra_file_return_where",
+      "wcf_annual_return_of_earnings"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "real_user"
@@ -16008,19 +16008,19 @@
     "2": {
      "prompt_id": "dv21f_p013_k2",
      "fact_keys": [
-      "tra_company_return_filer",
-      "wcf_temporary_disablement_pay"
+      "wcf_temporary_disablement_pay",
+      "tra_company_return_filer"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_p013_k3",
      "fact_keys": [
+      "wcf_temporary_disablement_pay",
       "tra_company_return_filer",
-      "gn487a_marriage_no_exemption",
-      "wcf_temporary_disablement_pay"
+      "gn487a_marriage_no_exemption"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -16053,19 +16053,19 @@
     "2": {
      "prompt_id": "dv21f_t013_k2",
      "fact_keys": [
-      "gn487a_legal_authority",
-      "wcf_temporary_disablement_pay"
+      "wcf_temporary_disablement_pay",
+      "gn487a_legal_authority"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t013_k3",
      "fact_keys": [
+      "wcf_temporary_disablement_pay",
       "gn487a_legal_authority",
-      "gn487a_prohibited_activity_5",
-      "wcf_temporary_disablement_pay"
+      "gn487a_prohibited_activity_5"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -16098,19 +16098,19 @@
     "2": {
      "prompt_id": "dv21f_p014_k2",
      "fact_keys": [
-      "vat_return_submission_deadline",
-      "brela_online_account"
+      "brela_online_account",
+      "vat_return_submission_deadline"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p014_k3",
      "fact_keys": [
-      "vat_return_submission_deadline",
       "brela_online_account",
+      "vat_return_submission_deadline",
       "risk_assessment_frequency"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -16143,19 +16143,19 @@
     "2": {
      "prompt_id": "dv21f_t014_k2",
      "fact_keys": [
-      "vat_return_submission_deadline",
-      "nssf_coverage_scope"
+      "nssf_coverage_scope",
+      "vat_return_submission_deadline"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_t014_k3",
      "fact_keys": [
-      "vat_return_submission_deadline",
       "nssf_coverage_scope",
+      "vat_return_submission_deadline",
       "annual_return_form_number"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "real_user"
@@ -16196,11 +16196,11 @@
     "3": {
      "prompt_id": "dv21f_p015_k3",
      "fact_keys": [
-      "vat_registration_threshold_six_months",
       "company_director_minimum_age",
-      "wcf_paid_to_fund_not_tra"
+      "wcf_paid_to_fund_not_tra",
+      "vat_registration_threshold_six_months"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 3
     }
    },
    "register": "real_user"
@@ -16233,19 +16233,19 @@
     "2": {
      "prompt_id": "dv21f_t015_k2",
      "fact_keys": [
-      "company_registration_online_steps",
-      "vat_registration_threshold_six_months"
+      "vat_registration_threshold_six_months",
+      "company_registration_online_steps"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t015_k3",
      "fact_keys": [
       "company_registration_online_steps",
-      "vat_registration_threshold_six_months",
-      "NSSF_split_triggers"
+      "NSSF_split_triggers",
+      "vat_registration_threshold_six_months"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -16286,11 +16286,11 @@
     "3": {
      "prompt_id": "dv21f_p016_k3",
      "fact_keys": [
-      "wcf_assessment_non_payment_offence",
       "vat_withholding_services",
+      "wcf_assessment_non_payment_offence",
       "brela_filing_fees"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -16331,11 +16331,11 @@
     "3": {
      "prompt_id": "dv21f_t016_k3",
      "fact_keys": [
-      "wcf_temporary_disablement_pay",
       "vat_withholding_services",
+      "wcf_temporary_disablement_pay",
       "employment_particulars_keeping"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -16377,10 +16377,10 @@
      "prompt_id": "dv21f_p017_k3",
      "fact_keys": [
       "sdl_threshold",
-      "p45_not_tanzanian",
-      "vat_exports_zero_rated"
+      "vat_exports_zero_rated",
+      "p45_not_tanzanian"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "real_user"
@@ -16422,10 +16422,10 @@
      "prompt_id": "dv21f_t017_k3",
      "fact_keys": [
       "annual_leave_days",
-      "duration_of_maternity_cash_benefit",
-      "vat_exports_zero_rated"
+      "vat_exports_zero_rated",
+      "duration_of_maternity_cash_benefit"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -16458,10 +16458,10 @@
     "2": {
      "prompt_id": "dv21f_p018_k2",
      "fact_keys": [
-      "efd_threshold_tzs_11m",
-      "permit_class_a_investor"
+      "permit_class_a_investor",
+      "efd_threshold_tzs_11m"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p018_k3",
@@ -16511,11 +16511,11 @@
     "3": {
      "prompt_id": "dv21f_t018_k3",
      "fact_keys": [
-      "efd_threshold_tzs_11m",
       "unfair_termination_six_month_rule",
-      "nssf_retirement_special_lump_sum"
+      "nssf_retirement_special_lump_sum",
+      "efd_threshold_tzs_11m"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 3
     }
    },
    "register": "real_user"
@@ -16548,10 +16548,10 @@
     "2": {
      "prompt_id": "dv21f_p019_k2",
      "fact_keys": [
-      "minimum_monthly_contributions_for_retirement_pension",
-      "efd_wrong_entry_correction_20_days"
+      "efd_wrong_entry_correction_20_days",
+      "minimum_monthly_contributions_for_retirement_pension"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_p019_k3",
@@ -16593,10 +16593,10 @@
     "2": {
      "prompt_id": "dv21f_t019_k2",
      "fact_keys": [
-      "gn605a_issuer",
-      "efd_wrong_entry_correction_20_days"
+      "efd_wrong_entry_correction_20_days",
+      "gn605a_issuer"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t019_k3",
@@ -16638,10 +16638,10 @@
     "2": {
      "prompt_id": "dv21f_p020_k2",
      "fact_keys": [
-      "efd_device_failure_steps",
-      "tax_late_filing_penalty"
+      "tax_late_filing_penalty",
+      "efd_device_failure_steps"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p020_k3",
@@ -16683,10 +16683,10 @@
     "2": {
      "prompt_id": "dv21f_t020_k2",
      "fact_keys": [
-      "efd_device_failure_steps",
-      "gn487a_msaidizi_definition"
+      "gn487a_msaidizi_definition",
+      "efd_device_failure_steps"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_t020_k3",
@@ -16737,10 +16737,10 @@
      "prompt_id": "dv21f_p021_k3",
      "fact_keys": [
       "vat_withholding_formula_correct",
-      "domestic_worker_minimum_wage",
-      "objection_extension_statutory_right"
+      "objection_extension_statutory_right",
+      "domestic_worker_minimum_wage"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -16773,10 +16773,10 @@
     "2": {
      "prompt_id": "dv21f_t021_k2",
      "fact_keys": [
-      "gn487a_prohibited_activity_13",
-      "domestic_worker_minimum_wage"
+      "domestic_worker_minimum_wage",
+      "gn487a_prohibited_activity_13"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t021_k3",
@@ -16826,11 +16826,11 @@
     "3": {
      "prompt_id": "dv21f_p022_k3",
      "fact_keys": [
+      "GN605A_key_sector_rates",
       "exempt_scholarship_gift_maintenance",
-      "tax_late_payment_interest",
-      "GN605A_key_sector_rates"
+      "tax_late_payment_interest"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -16871,11 +16871,11 @@
     "3": {
      "prompt_id": "dv21f_t022_k3",
      "fact_keys": [
+      "GN605A_key_sector_rates",
       "business_licence_one_per_place",
-      "business_licence_renewal_tax_clearance",
-      "GN605A_key_sector_rates"
+      "business_licence_renewal_tax_clearance"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -16916,11 +16916,11 @@
     "3": {
      "prompt_id": "dv21f_p023_k3",
      "fact_keys": [
-      "GN605A_effective_date",
       "vat_withholding_mixed_supply",
+      "GN605A_effective_date",
       "tax_interest_penalty_assessment_notice"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "real_user"
@@ -16961,11 +16961,11 @@
     "3": {
      "prompt_id": "dv21f_t023_k3",
      "fact_keys": [
-      "GN605A_effective_date",
       "VAT_withholding_base_disputed",
+      "GN605A_effective_date",
       "penalty_imprisonment_tanzanian_citizen"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "real_user"
@@ -16998,19 +16998,19 @@
     "2": {
      "prompt_id": "dv21f_p024_k2",
      "fact_keys": [
-      "overtime_pay_rate",
-      "gn487a_prohibited_activity_8"
+      "gn487a_prohibited_activity_8",
+      "overtime_pay_rate"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p024_k3",
      "fact_keys": [
-      "overtime_pay_rate",
       "gn487a_prohibited_activity_8",
-      "name_similarity_threshold"
+      "name_similarity_threshold",
+      "overtime_pay_rate"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -17052,10 +17052,10 @@
      "prompt_id": "dv21f_t024_k3",
      "fact_keys": [
       "act_section_12",
-      "overtime_pay_rate",
-      "vat_required_from_first_day_of_month"
+      "vat_required_from_first_day_of_month",
+      "overtime_pay_rate"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -17088,19 +17088,19 @@
     "2": {
      "prompt_id": "dv21f_p025_k2",
      "fact_keys": [
-      "gn487a_prohibited_activity_15",
-      "paternity_leave_days"
+      "paternity_leave_days",
+      "gn487a_prohibited_activity_15"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_p025_k3",
      "fact_keys": [
-      "gn487a_prohibited_activity_15",
       "paternity_leave_days",
+      "gn487a_prohibited_activity_15",
       "gn487a_prohibited_activity_3"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -17133,19 +17133,19 @@
     "2": {
      "prompt_id": "dv21f_t025_k2",
      "fact_keys": [
-      "corporate_income_tax_return",
-      "paternity_leave_days"
+      "paternity_leave_days",
+      "corporate_income_tax_return"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t025_k3",
      "fact_keys": [
-      "corporate_income_tax_return",
       "paternity_leave_days",
+      "corporate_income_tax_return",
       "vat_standard_rate"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -17178,19 +17178,19 @@
     "2": {
      "prompt_id": "dv21f_p026_k2",
      "fact_keys": [
-      "severance_pay",
-      "vat_registration_threshold_annual"
+      "vat_registration_threshold_annual",
+      "severance_pay"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p026_k3",
      "fact_keys": [
       "vat_registration_threshold_annual",
-      "business_licence_authority",
-      "severance_pay"
+      "severance_pay",
+      "business_licence_authority"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -17223,19 +17223,19 @@
     "2": {
      "prompt_id": "dv21f_t026_k2",
      "fact_keys": [
-      "severance_pay",
-      "vat_reduced_rates"
+      "vat_reduced_rates",
+      "severance_pay"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_t026_k3",
      "fact_keys": [
       "vat_reduced_rates",
-      "business_licence_group_a_brela_vs_council",
-      "severance_pay"
+      "severance_pay",
+      "business_licence_group_a_brela_vs_council"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -17313,19 +17313,19 @@
     "2": {
      "prompt_id": "dv21f_t027_k2",
      "fact_keys": [
-      "commissioner_objection_deadline",
-      "cma_mediation_time_limit"
+      "cma_mediation_time_limit",
+      "commissioner_objection_deadline"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t027_k3",
      "fact_keys": [
-      "cma_mediation_time_limit",
       "commissioner_objection_deadline",
-      "gn487a_penalty_noncitizen"
+      "gn487a_penalty_noncitizen",
+      "cma_mediation_time_limit"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -17538,19 +17538,19 @@
     "2": {
      "prompt_id": "dv21f_p030_k2",
      "fact_keys": [
-      "minimum_directors",
-      "vat_late_payment_consequence"
+      "vat_late_payment_consequence",
+      "minimum_directors"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p030_k3",
      "fact_keys": [
       "vat_late_payment_consequence",
-      "minimum_directors",
-      "vat_registration_who_must"
+      "vat_registration_who_must",
+      "minimum_directors"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "real_user"
@@ -17628,19 +17628,19 @@
     "2": {
      "prompt_id": "dv21f_p031_k2",
      "fact_keys": [
-      "unfair_termination_compensation",
-      "tin_apply_deadline"
+      "tin_apply_deadline",
+      "unfair_termination_compensation"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_p031_k3",
      "fact_keys": [
+      "tin_apply_deadline",
       "unfair_termination_compensation",
-      "company_registration_ladder",
-      "tin_apply_deadline"
+      "company_registration_ladder"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -17673,19 +17673,19 @@
     "2": {
      "prompt_id": "dv21f_t031_k2",
      "fact_keys": [
-      "council_hotel_levy_rate_current",
-      "tin_apply_deadline"
+      "tin_apply_deadline",
+      "council_hotel_levy_rate_current"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t031_k3",
      "fact_keys": [
+      "tin_apply_deadline",
       "council_hotel_levy_rate_current",
-      "nssf_penalty",
-      "tin_apply_deadline"
+      "nssf_penalty"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -17718,19 +17718,19 @@
     "2": {
      "prompt_id": "dv21f_p032_k2",
      "fact_keys": [
-      "record_keeping_period",
-      "wcf_serious_misconduct_exception"
+      "wcf_serious_misconduct_exception",
+      "record_keeping_period"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p032_k3",
      "fact_keys": [
-      "record_keeping_period",
       "wcf_serious_misconduct_exception",
+      "record_keeping_period",
       "nssf_total_rate"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -17763,19 +17763,19 @@
     "2": {
      "prompt_id": "dv21f_t032_k2",
      "fact_keys": [
-      "record_keeping_period",
-      "sdl_calculation_example"
+      "sdl_calculation_example",
+      "record_keeping_period"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_t032_k3",
      "fact_keys": [
-      "record_keeping_period",
       "sdl_calculation_example",
+      "record_keeping_period",
       "business_name_maintenance_fee"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "real_user"
@@ -17816,11 +17816,11 @@
     "3": {
      "prompt_id": "dv21f_p033_k3",
      "fact_keys": [
-      "commissioner_objection_deadline",
       "unpaid_contribution_penalty_frequency",
-      "minimum_monthly_contributions_for_retirement_pension"
+      "minimum_monthly_contributions_for_retirement_pension",
+      "commissioner_objection_deadline"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -17853,19 +17853,19 @@
     "2": {
      "prompt_id": "dv21f_t033_k2",
      "fact_keys": [
-      "council_service_levy_rate_current",
-      "commissioner_objection_deadline"
+      "commissioner_objection_deadline",
+      "council_service_levy_rate_current"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t033_k3",
      "fact_keys": [
       "council_service_levy_rate_current",
-      "commissioner_objection_deadline",
-      "cma_what_it_is_and_does"
+      "cma_what_it_is_and_does",
+      "commissioner_objection_deadline"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -17906,11 +17906,11 @@
     "3": {
      "prompt_id": "dv21f_p034_k3",
      "fact_keys": [
-      "paye_employer_loan_benefit",
       "corporate_tax_rate",
+      "paye_employer_loan_benefit",
       "gn605a_effective_date"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -17951,11 +17951,11 @@
     "3": {
      "prompt_id": "dv21f_t034_k3",
      "fact_keys": [
-      "GN605A_sector_count",
       "corporate_tax_rate",
+      "GN605A_sector_count",
       "gn487a_mgeni_cap357_definition"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     }
    },
    "register": "real_user"
@@ -17997,10 +17997,10 @@
      "prompt_id": "dv21f_p035_k3",
      "fact_keys": [
       "gn605a_issuer",
-      "business_licence_group_a_brela_vs_council",
-      "provisional_tax_instalments"
+      "provisional_tax_instalments",
+      "business_licence_group_a_brela_vs_council"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -18042,10 +18042,10 @@
      "prompt_id": "dv21f_t035_k3",
      "fact_keys": [
       "annual_leave_days",
-      "employment_particulars_keeping",
-      "provisional_tax_instalments"
+      "provisional_tax_instalments",
+      "employment_particulars_keeping"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -18078,10 +18078,10 @@
     "2": {
      "prompt_id": "dv21f_p036_k2",
      "fact_keys": [
-      "royalties_wht_rate",
-      "council_service_levy_is_a_cap_not_a_rate"
+      "council_service_levy_is_a_cap_not_a_rate",
+      "royalties_wht_rate"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p036_k3",
@@ -18131,11 +18131,11 @@
     "3": {
      "prompt_id": "dv21f_t036_k3",
      "fact_keys": [
-      "royalties_wht_rate",
       "imprisonment_term_limit",
-      "unfair_termination_refuses_reinstate"
+      "unfair_termination_refuses_reinstate",
+      "royalties_wht_rate"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 3
     }
    },
    "register": "formal"
@@ -18168,10 +18168,10 @@
     "2": {
      "prompt_id": "dv21f_p037_k2",
      "fact_keys": [
-      "tax_penalties_apply_to_which_taxes",
-      "council_service_levy_rate_current"
+      "council_service_levy_rate_current",
+      "tax_penalties_apply_to_which_taxes"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_p037_k3",
@@ -18213,10 +18213,10 @@
     "2": {
      "prompt_id": "dv21f_t037_k2",
      "fact_keys": [
-      "maternity_leave_premature_birth",
-      "council_service_levy_rate_current"
+      "council_service_levy_rate_current",
+      "maternity_leave_premature_birth"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t037_k3",
@@ -18258,10 +18258,10 @@
     "2": {
      "prompt_id": "dv21f_p038_k2",
      "fact_keys": [
-      "business_licence_expiry_30_june",
-      "vat_standard_rate"
+      "vat_standard_rate",
+      "business_licence_expiry_30_june"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_p038_k3",
@@ -18303,10 +18303,10 @@
     "2": {
      "prompt_id": "dv21f_t038_k2",
      "fact_keys": [
-      "business_licence_expiry_30_june",
-      "efd_receipt_per_transaction_no_minimum"
+      "efd_receipt_per_transaction_no_minimum",
+      "business_licence_expiry_30_june"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     },
     "3": {
      "prompt_id": "dv21f_t038_k3",
@@ -18357,10 +18357,10 @@
      "prompt_id": "dv21f_p039_k3",
      "fact_keys": [
       "wcf_annual_return_of_earnings",
-      "gn487a_penalty_noncitizen",
-      "vat_registration_threshold_annual"
+      "vat_registration_threshold_annual",
+      "gn487a_penalty_noncitizen"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 3
     }
    },
    "register": "real_user"
@@ -18393,10 +18393,10 @@
     "2": {
      "prompt_id": "dv21f_t039_k2",
      "fact_keys": [
-      "osha_licence_renewal_frequency",
-      "gn487a_penalty_noncitizen"
+      "gn487a_penalty_noncitizen",
+      "osha_licence_renewal_frequency"
      ],
-     "own_fact_position": 2
+     "own_fact_position": 1
     },
     "3": {
      "prompt_id": "dv21f_t039_k3",
@@ -18446,11 +18446,11 @@
     "3": {
      "prompt_id": "dv21f_p040_k3",
      "fact_keys": [
+      "osha_licence_renewal_frequency",
       "gn487a_prohibited_activity_4",
-      "gn487a_prohibited_activity_7",
-      "osha_licence_renewal_frequency"
+      "gn487a_prohibited_activity_7"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -18491,11 +18491,11 @@
     "3": {
      "prompt_id": "dv21f_t040_k3",
      "fact_keys": [
+      "osha_licence_renewal_frequency",
       "deduction_not_allowed_list",
-      "tra_tin_online_individual",
-      "osha_licence_renewal_frequency"
+      "tra_tin_online_individual"
      ],
-     "own_fact_position": 3
+     "own_fact_position": 1
     }
    },
    "register": "formal"
@@ -18536,11 +18536,11 @@
     "3": {
      "prompt_id": "dv21f_p041_k3",
      "fact_keys": [
-      "application_fee_patent",
       "tin_apply_duty_scope",
+      "application_fee_patent",
       "tax_penalties_apply_to_which_taxes"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "formal"
@@ -18581,11 +18581,11 @@
     "3": {
      "prompt_id": "dv21f_t041_k3",
      "fact_keys": [
-      "application_fee_patent",
       "vat_withholding_services",
+      "application_fee_patent",
       "tra_pay_taxes_channel"
      ],
-     "own_fact_position": 1
+     "own_fact_position": 2
     }
    },
    "register": "formal"

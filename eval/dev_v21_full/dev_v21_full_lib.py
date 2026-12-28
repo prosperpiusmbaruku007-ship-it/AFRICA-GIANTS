@@ -154,9 +154,24 @@ def same_topic_distractor(it, chk, topics):
     return None
 
 
+ROTATE_IN_BLOCK = ("PARTIAL", "TWIN", "compute")          # these blocks sit unevenly in the bank order, so their own fact rotates on the item's place in its block (founder, 2026-12-28)
+MAX_POSITION_GAP = 2
+
+
+def position_problems(items):
+    """in every block and shape the own fact's positions differ by at most MAX_POSITION_GAP items."""
+    n = {}
+    for it in items:
+        for k in ("2", "3"):
+            n.setdefault((it["block"], k), dict.fromkeys(range(1, int(k) + 1), 0))[it["shapes"][k]["own_fact_position"]] += 1
+    return ["own fact position, %s with %s facts: %s" % (b, k, c) for (b, k), c in sorted(n.items()) if max(c.values()) - min(c.values()) > MAX_POSITION_GAP]
+
+
 def build_shapes(items, chk, topics):
     """each item gets its 1, 2 and 3-fact shape; the item's own fact (the answering fact, or the near-miss of an abstain item) sits at a rotated position so no position predicts the label."""
+    seen = {}
     for n, it in enumerate(items):
+        j = seen[it["block"]] = seen.get(it["block"], -1) + 1
         extra = added_facts(it, chk)
         if it["label"] == "ANSWER" and it["block"] not in ("TWIN",):
             near = same_topic_distractor(it, chk, topics)
@@ -165,7 +180,7 @@ def build_shapes(items, chk, topics):
         it["added_keys"] = extra
         it["shapes"] = {}
         for k in (1, 2, 3):
-            keys, pos = extra[:k - 1], (n // 3 + k) % k
+            keys, pos = extra[:k - 1], (j if it["block"] in ROTATE_IN_BLOCK else n // 3) % k
             keys = keys[:pos] + [it["key"]] + keys[pos:]
             it["shapes"][str(k)] = {"prompt_id": "%s_k%d" % (it["item_id"], k), "fact_keys": keys, "own_fact_position": pos + 1}
     return items
