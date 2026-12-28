@@ -21,9 +21,8 @@
 **V** (the plan) · **VA** = V plus a draft alias line on the targeted rows V misses · **S** = every row embedded from its served text · **SA** = S plus the same rule. The first arm that clears every bar is reported.
 VA and SA exist so that one run answers the likely next question. Their alias wordings are **drafts, not approved**, and reach no index without the founder's approval. Four arms are four attempts at the same bars: the control bar (b) applies in full to each.
 
-## 4. One bar already fails: (e)
-The new row `vat_output_tax_meaning` contains "input VAT", which is the whole anchor of the regen guard "Zero-rated input VAT", so that guard now matches 2 facts. It could pass on the wrong one.
-**Proposed fix (R10 file, so the founder decides):** in `kaggle/regenerate_rag_e5.py` change that anchor from `input vat` to `Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT`, which matches exactly one of the 396 rows. **Until then no arm can read "ALL BARS PASS"**; the other bars are measured all the same.
+## 4. Bar (e): one anchor was open, now closed (founder, 2026-12-28, before any run)
+The new row `vat_output_tax_meaning` contains "input VAT", which was the whole anchor of the regen guard "Zero-rated input VAT", so that guard matched 2 facts. The founder approved the anchor `Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT`, which names one row. No anchor is open; the bar itself did not change. Record: `docs/decisions/2026-12-28_v21_guard_anchor.md`.
 
 ## 5. PC1 in the same run (added with PC1, still before any run)
 For the 9 gate questions with several limbs and the 4 multi-limb rows, each arm also reports the shown facts before and after PC1. It is reported, not a bar: the multi-limb rows gate PC1, not the index.

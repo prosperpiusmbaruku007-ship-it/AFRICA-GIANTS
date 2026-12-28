@@ -568,7 +568,7 @@ critical_queries = [
      ['mwajiri analipa asilimia 10']),
     ('BRELA annual return', 'query: Ada ya annual return BRELA ni shilingi ngapi?', ['kila mwaka ni TZS 22,000']),
     ('VAT withholding services', 'query: VAT withholding kwenye huduma ni asilimia ngapi?', ['asilimia 6 ya thamani ya mauzo']),
-    ('Zero-rated input VAT', 'query: Naweza kudai input VAT kwenye bidhaa zilizo zero-rated?', ['input vat']),
+    ('Zero-rated input VAT', 'query: Naweza kudai input VAT kwenye bidhaa zilizo zero-rated?', ['Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT']),
     ('GN487A effective date', 'query: GN487A ilianza kutekelezwa tarehe gani?', ['GN 487A ilianza kutumika lini? Ilianza kutumika tarehe 28 Julai 2025']),
     ('GN487A full name', 'query: Jina kamili la GN487A ni nini?', ['Jina lake kamili ni: The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025']),
     ('Facilitator penalty', 'query: Adhabu ya raia wa Tanzania anayemsaidia mgeni ni nini?', ['milioni tano']),

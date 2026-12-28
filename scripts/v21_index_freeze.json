@@ -25,13 +25,7 @@
   "adopt": "V unless a bar fails; another arm only if it clears EVERY bar and the founder approves it",
   "passages_sha256": "dde719781842ec34e0ec9f1df3161c65563649fd93b78f49ab434407992208ce"
  },
- "open_bar_e": [
-  {
-   "guard": "Zero-rated input VAT",
-   "anchor": "input vat",
-   "matches": 2
-  }
- ],
+ "open_bar_e": [],
  "rows": [
   {
    "row": 0,

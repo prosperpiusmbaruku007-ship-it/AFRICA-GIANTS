@@ -63,9 +63,25 @@ def test_bar_e_fires_on_a_planted_ambiguity_and_a_dead_anchor_and_is_clean_on_th
     assert F.anchor_problems(["abc", "abc", "xyz"], g) == [], "a repeated served text is one fact"
 
 
-def test_the_only_open_anchor_is_the_one_waiting_for_the_founder():
-    """vat_output_tax_meaning also contains 'input VAT'. The regen is an R10 file, so its anchor is changed only on the founder's word; this list may only shrink."""
-    known = [{"guard": "Zero-rated input VAT", "anchor": "input vat", "matches": 2}]
-    assert all(p in known for p in F.build()["open_bar_e"])
-    proposed = "Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT"
-    assert sum(proposed.lower() in t.lower() for t in F.prospective_index()[1]) == 1, "the proposed anchor names one fact"
+def test_every_replay_anchor_names_exactly_one_row_of_the_frozen_index():
+    """Founder, 2026-12-28 (docs/decisions/2026-12-28_v21_guard_anchor.md). The exceptions are the FOUR guards the regen itself adjudicated earlier (every row they match states the same correct fact), listed here with
+    their counts so that a new ambiguity, or a new row under an old exception, fails."""
+    texts = set(F.prospective_index()[1])
+    queries, accepted = F.regen_guards()
+    counts = {(n, a): sum(a.lower() in t.lower() for t in texts) for n, _q, anchors in queries for a in anchors}
+    assert len(queries) == 109 and len(counts) == 116
+    assert {k: c for k, c in counts.items() if c != 1} == {
+        ("OSHA/WCF small-count (Q14 verbatim)", "osha husajili"): 2, ("OSHA/WCF small-count (Q14 verbatim)", "wcf huanza"): 2, ("OSHA/WCF small-count (Q14 verbatim)", "mfanyakazi wa kwanza"): 4,
+        ("Council service levy is 0.25 percent (Finance Act 2025; was the 0.3 ceiling guard)", "asilimia 0.25 ya mauzo"): 2, ("Council service levy non-corporate conflict (new fact)", "non-corporate"): 2,
+        ("PAYE payment deadline (coverage batch 2026-11-13)", "ifikapo tarehe 7 ya mwezi unaofuata"): 3}
+    assert len(accepted) == 4 and "Zero-rated input VAT" not in accepted
+    assert F.build()["open_bar_e"] == []
+
+
+def test_the_zero_rated_guard_names_the_row_that_carries_its_claim():
+    keys, texts, _p = F.prospective_index()
+    anchor = next(a for n, _q, a in F.regen_guards()[0] if n == "Zero-rated input VAT")
+    assert anchor == ["Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT"]
+    hit = [t for t in texts if anchor[0].lower() in t.lower()]
+    assert len(hit) == 1 and hit[0] != texts[keys.index("vat_output_tax_meaning")]
+    assert "input vat" in texts[keys.index("vat_output_tax_meaning")].lower(), "the reason: the old anchor also named the new row"
