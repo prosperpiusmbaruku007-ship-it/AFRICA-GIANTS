@@ -71,7 +71,21 @@ def test_loopback_still_works_the_negative_case():
     socket.getaddrinfo("localhost", 80)
 
 
-def test_a_modal_dict_read_is_blocked_not_just_a_raw_socket():
+@pytest.fixture
+def modal_reaches_the_network(monkeypatch):
+    """Make a Modal call get as far as its connection attempt whatever machine it runs on. Without a
+    token Modal stops first ("Token missing"), and behind a proxy it dials the proxy on localhost,
+    which the guard allows: either way the guard was never exercised (found on a cloud machine,
+    2026-12-28). The credentials are placeholders, not a real token; the guard refuses the
+    connection before they could be sent. monkeypatch restores every variable afterwards."""
+    monkeypatch.setenv("MODAL_TOKEN_ID", "ak-placeholder")
+    monkeypatch.setenv("MODAL_TOKEN_SECRET", "as-placeholder")
+    for name in ("HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY"):
+        monkeypatch.delenv(name, raising=False)
+        monkeypatch.delenv(name.lower(), raising=False)
+
+
+def test_a_modal_dict_read_is_blocked_not_just_a_raw_socket(modal_reaches_the_network):
     """The founding route: modal.Dict -> gRPC -> getaddrinfo. NB `.keys()` is a LAZY GENERATOR --
     a plant that does not consume it never touches the network and 'passes', which is exactly how
     my first version of this test certified nothing. Consume it, as health() does."""
@@ -105,7 +119,8 @@ def test_a_swallowed_violation_still_fails_the_test(tmp_path):
     assert "OFFLINE SUITE VIOLATION" in r.stdout and "1 failed" in r.stdout
 
 
-def test_a_modal_dict_read_fails_a_planted_test_even_when_wrapped(tmp_path):
+def test_a_modal_dict_read_fails_a_planted_test_even_when_wrapped(
+        tmp_path, modal_reaches_the_network):
     pytest.importorskip("modal")
     r = _run_pytester(tmp_path, """
         def test_modal_dict():
