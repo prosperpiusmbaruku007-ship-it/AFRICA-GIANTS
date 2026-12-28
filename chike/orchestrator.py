@@ -793,6 +793,16 @@ class Orchestrator:
         return self._deterministic_answer(
             sq, rules_engine.vat_registration(turnover, period))
 
+    def _exempt_sales_caveat(self, sub: SubAnswer, question: str) -> SubAnswer:
+        """v21 PC7b (founder, 2026-12-28): no unconditional "Ndiyo, unatakiwa kujisajili VAT" when the message names what is sold without saying how VAT treats it, or says part of it is exempt. Read on the WHOLE message:
+        the goods can be in another part than the VAT question. The answer moves to the reviewed fixed_statement route, so it is never auto-sent."""
+        verdict = sub.computation.working if sub.computation is not None else sub.text
+        if sub.sub_question.computation_type != "vat_registration" or not verdict.startswith("Ndiyo"):
+            return sub
+        if not (routing.states_exempt_sales(question) or routing.goods_named_without_vat_status(question)):
+            return sub
+        return self._deterministic_answer(dataclasses.replace(sub.sub_question, computation_type="fixed_statement"), rules_engine.vat_exempt_sales_statement())
+
     def _answer_efd_requirement(self, sq: SubQuestion) -> SubAnswer:
         """EFD: TRA's published rule (2026-12-08; reverses the 2026-08-29 "no turnover figure" engine).
 
@@ -893,8 +903,8 @@ class Orchestrator:
         The topic is re-derived here from the same text rather than carried on the SubQuestion: a sub-question that
         reaches this branch with no resolvable topic (a split that separated the topic word from the ask) must not
         guess one, so it falls back to the fact path's honest behaviour -- a clarification."""
-        if routing.vat_registration_on_exempt_sales(sq.text):      # v21 PC7: the founder-approved statement of 2026-11-25, word for word
-            return self._deterministic_answer(sq, rules_engine.vat_exempt_sales_statement())
+        if routing.vat_registration_on_exempt_sales(sq.text) or routing.vat_registration_on_named_goods(sq.text):      # v21 PC7 / PC7b: approved wording only
+            return self._deterministic_answer(sq, rules_engine.vat_exempt_sales_statement(routing.wholly_exempt_figure(sq.text)))
         topic = routing.fixed_statement_topic(sq.text)
         if topic is None:
             return SubAnswer(sub_question=sq, text=clarification.FIXED_STATEMENT_NO_TOPIC, needs_clarification=True)
@@ -1515,7 +1525,7 @@ class Orchestrator:
             # NEVER folded into the fact generation (that would forfeit the authoritative
             # deterministic figure — the one load-bearing reason per-part generation exists).
             subs = self._unproduced_figure_guard(self._cross_levy_guard(
-                [self._resolve_premise(self._answer_sub(sq)) for sq in compute_parts]))   # D-FIDELITY-31 runs after the cross-levy pass
+                [self._resolve_premise(self._exempt_sales_caveat(self._answer_sub(sq), question)) for sq in compute_parts]))   # D-FIDELITY-31 runs after the cross-levy pass
             if covered_fact_parts:
                 fact_question = " ".join(sq.text for sq in covered_fact_parts)
                 subs.append(self._answer_facts_single_pass(

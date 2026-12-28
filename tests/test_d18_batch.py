@@ -76,12 +76,16 @@ def _spec(i):
 
 # ---- (2) np_22, end to end ----------------------------------------------------------------------------------------------------------------------------------------------------------
 def test_np22_is_answered_by_the_engine_and_says_register():
-    q = _spec("d18_vat_01")["question"]
+    named = _spec("d18_vat_01")["question"]
+    q = named.replace(" ya kuuza vifaa", "")          # v21 PC7b (founder, 2026-12-28): the recorded question NAMES goods, so it no longer gets the plain verdict (last lines); the resolver is tested without them
+    assert q != named
     r, b = _ans(q)
     t = answer_trace.trace(r)
     assert t["path"].startswith("engine:vat_registration") and not t["path"].endswith(":ask"), t
     assert "110,000,000" in r.text and re.search(r"(?i)lazima|unatakiwa|ni wa lazima", r.text), r.text
     assert "niambie" not in r.text.lower(), "it must no longer ask for the sales figures"
+    r, b = _ans(named)
+    assert b.calls == 0 and answer_trace.trace(r)["path"] == "engine:fixed_statement" and r.text.startswith("Kabla ya kulinganisha na kizingiti, toa mauzo ya bidhaa zilizosamehewa VAT."), r.text
 
 
 def test_planted_the_resolver_removed_recreates_the_np22_clarification(monkeypatch):

@@ -517,7 +517,14 @@ def fixed_statement(topic, question=None) -> ComputationResult:
     )
 
 
-def vat_exempt_sales_statement() -> ComputationResult:
-    """v21 PC7: the approved exempt-sales statement as an answer. It gives the rule and no verdict: how much of the asker's sales is taxable is not known."""
-    return ComputationResult(computation="fixed_statement", applicable=True, amount=None, working=VAT_EXEMPT_SALES_THRESHOLD_TEXT,
+# The two openings, approved by the founder with the advisor 2026-12-28 (docs/decisions/2026-12-28_v21_pc7_exempt_sales.md). Zero-rated sales are taxable supplies, so they count: hence "pamoja na za kiwango 0%".
+VAT_EXEMPT_SALES_OPENING_ALL = "Mauzo ya TZS {} uliyotaja ni ya bidhaa zilizosamehewa VAT, kwa hiyo hayahesabiwi kwenye kizingiti cha usajili."
+VAT_EXEMPT_SALES_OPENING_SOME = "Kabla ya kulinganisha na kizingiti, toa mauzo ya bidhaa zilizosamehewa VAT. Niambie mauzo ya bidhaa zinazotozwa VAT tu (pamoja na za kiwango 0%), na kama ni ya miezi 12 au miezi 6."
+
+
+def vat_exempt_sales_statement(all_exempt_figure=None) -> ComputationResult:
+    """v21 PC7: an approved opening, then the approved exempt-sales statement unchanged. No verdict: how much of the asker's sales is taxable is not known. `all_exempt_figure` is the asker's own figure when they say
+    ALL of it is exempt; None means part of it, or goods named with no word on how VAT treats them (PC7b)."""
+    opening = VAT_EXEMPT_SALES_OPENING_SOME if all_exempt_figure is None else VAT_EXEMPT_SALES_OPENING_ALL.format(f"{int(all_exempt_figure):,}")
+    return ComputationResult(computation="fixed_statement", applicable=True, amount=None, working=opening + "\n\n" + VAT_EXEMPT_SALES_THRESHOLD_TEXT,
                              inputs={"topic": "vat_exempt_sales_threshold", "fact": "vat_turnover_what_counts"}, note=VAT_EXEMPT_SALES_THRESHOLD_SOURCE)

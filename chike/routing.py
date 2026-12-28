@@ -33,6 +33,7 @@ fall through to the fact/RAG path, the same honest failure as the current stub.
 import re
 
 from . import swahili_numbers as swn
+from . import goods_named
 
 # The rules-engine computation types. 'ambiguous_multi' is compute-intent with an
 # unresolved specific levy; 'none' means fact/RAG. 'minimum_wage' is not a levy — see path 3
@@ -736,7 +737,45 @@ def vat_registration_on_exempt_sales(text: str) -> bool:
     ql = text.lower()
     if not (re.search(r"\bvat\b", ql) and _REGISTRATION_WORD.search(ql) and _has_money_magnitude(ql)) or any(c in ql for c in _EFD_CUES):
         return False
+    return states_exempt_sales(text)
+
+
+def states_exempt_sales(text: str) -> bool:
+    """True when the asker says that goods they sell are exempt: not negated, and not a waived fine or debt."""
+    ql = text.lower()
     return any(not _EXEMPT_NEGATED.search(ql[:m.start()]) and not _WAIVED_DEBT.search(ql[:m.start()]) for m in _EXEMPT_SALES.finditer(ql))
+
+
+# "part of it is exempt": a part word, or goods joined by "na" / "and". Read widely on purpose: the opening for PART is true for every asker, the opening for ALL is not.
+_PART_EXEMPT = re.compile(r"\b(?:baadhi|nyingine|zingine|mengine|vingine|sehemu|kiasi\s+fulani|nusu|robo|asilimia|pia|pamoja|mchanganyiko|kawaida|nyingi|mengi|karibu|some|part|partly|other|most|mostly|half|also|percent)\b|%"
+                          r"|\b(?:na|and)\s+(?!(?:je|nataka|natakiwa|nahitaji|naomba|nina|nime|mauzo|mapato|sijui|bado|ni|vat|i|my|do|am)\b)[a-z]")
+
+
+def wholly_exempt_figure(text: str):
+    """The asker's one figure when they say ALL of it is sales of exempt goods, else None."""
+    return None if not states_exempt_sales(text) or _PART_EXEMPT.search(text.lower()) else swn.sole_plausible_amount(text)
+
+
+# the asker says how VAT treats the goods: charged, or zero-rated (a taxable supply). "Je, yanatozwa VAT?" asks, it does not say.
+_SAID_TAXABLE = re.compile(r"\b(?:zinazo|yanayo|inayo|vinavyo|zina|yana|vina|hu)tozwa\s+(?:kodi\s+ya\s+)?vat\b|\b(?:zisizo|yasiyo|isiyo|visivyo|hazija|hayaja|haija|havija)samehew\w*|\bzero[\s-]*rated\b|\bkiwango\s+(?:cha\s+)?(?:0|sifuri)\b|\btaxable\b")
+
+
+def goods_named_without_vat_status(text: str) -> bool:
+    """v21 PC7b: the message names what is sold and says neither exempt nor taxable. Nothing is classified and there is no list of goods (chike/goods_named.py)."""
+    ql = text.lower()
+    said = any(not re.search(r"\bje\b[^.?!]{0,60}$", ql[:m.start()]) for m in _SAID_TAXABLE.finditer(ql)) or any(_EXEMPT_NEGATED.search(ql[:m.start()]) for m in _EXEMPT_SALES.finditer(ql))
+    return not said and goods_named.named(text) is not None
+
+
+def vat_registration_on_named_goods(text: str) -> bool:
+    """v21 PC7b, for a question the threshold engine does NOT reach ("Shule yetu inaingiza milioni 500 kwa mwaka, tunatakiwa kujisajili VAT?"): a registration ask, goods or a business named, and a figure at or above a
+    threshold for the period stated. Without this the model answers, and may say "Ndiyo". Where the engine is reached, its own verdict decides (orchestrator._exempt_sales_caveat)."""
+    ql = text.lower()
+    if not (any(c in ql for c in _VAT_REG_CUES) or _VAT_REG_RE.search(ql)) or any(c in ql for c in _EFD_CUES) or _THRESHOLD_ASK_VETO.search(ql) or _FOREIGN_CURRENCY.search(ql) or not _has_money_magnitude(ql):
+        return False
+    period, amounts = turnover_period(text), swn.parse_amounts(text)
+    factor, limit = (12, 200_000_000) if period == "monthly" else (1, 200_000_000 if period == "annual" else 100_000_000)
+    return bool(amounts) and max(amounts) * factor >= limit and goods_named_without_vat_status(text)
 
 
 def states_sales_without_long_period(text: str) -> bool:
@@ -1853,6 +1892,8 @@ def detect_intent(text: str) -> str:
         # EFD needs no figure when registration alone settles it; VAT always needs one.
         if (own and _has_money_magnitude(ql)) or (efd and states_vat_registered(text)):
             return "efd_requirement" if efd else "vat_registration"
+    if vat_registration_on_named_goods(text):           # v21 PC7b: the engine above was not reached
+        return "fixed_statement"
 
     # ── PATH 9 — THE STATEMENT ROUTE: a rate / method / applicability question about an
     # EXPLICITLY named levy, WITH NO FIGURE REQUIRED. (2026-10-09)
