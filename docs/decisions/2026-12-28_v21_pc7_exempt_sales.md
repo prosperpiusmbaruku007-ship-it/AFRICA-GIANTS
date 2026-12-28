@@ -8,7 +8,7 @@
 > definition: "'taxable supply' means- (a) a supply, **other than an exempt supply**, that is made in Mainland Tanzania by a taxable person ..."
 
 So exempt sales are not compared with TZS 200,000,000 (12 months) or TZS 100,000,000 (6 months). Zero-rated sales are taxable supplies and still count. The Act does not say whether a person with ONLY exempt sales may register.
-Finance Acts 2024, 2025 and 2026: not re-read for this change; the 2026-12-04 check in PROGRESS records s.28 as untouched by Finance Act 2026.
+**Unchanged by Finance Acts 2024 (No. 6), 2025 (No. 11) and 2026 (No. 2)**, read 2026-12-28 with each edition asserted. Their VAT parts amend sections 2, 6, 11, 29, 51, 55A, 55B (2024); 2, 5, 29, 46, 51, 56, 57, 70, 71, 72 (2025); 5, 6, 11, 51, 71 (2026). None touches s.28, and the two s.2 amendments add other terms or change "resident", not "taxable supply".
 
 ## Cause
 The registration route read the figure and the period and nothing else. No code read "zilizosamehewa". Only the no-period branch added in PC2 refused such a question.
