@@ -722,6 +722,23 @@ _SALES_WORD = re.compile(r"\b(?:mauzo|mapato|turnover|revenue|sales|\w*uza|\w*in
 _LONG_OR_OTHER_PERIOD = re.compile(r"\bmiaka\b|\btangu\b|\bmiezi\s+(?:\d+|\w+)|\bmtaji\b|\bmkopo\b|\bfaida\b|\bthamani\b|same?he|exempt|zero|zanzibar|\bnje\s+ya\s+nchi")
 
 
+# v21 PC7 (founder, 2026-12-28): sales of EXEMPT goods are outside the registration turnover (VAT Act Cap.148 R.E.2023, the turnover rule excludes "the value of a supply that would not be a taxable supply"; quoted in
+# rules_engine.fixed_statements.VAT_EXEMPT_SALES_THRESHOLD_SOURCE). Zero-rated sales ARE taxable supplies and are not matched. A negated mention, and a waived penalty or debt ("nilisamehewa faini"), are not exempt sales.
+_EXEMPT_SALES = re.compile(r"\b(?:zilizo|yaliyo|iliyo|vilivyo|zime|yame|ime|vime)samehew\w*|\b(?:bidhaa|huduma|mauzo|vitu|mazao|dawa)\s+(?:za|zenye|ya|yenye|vya|vyenye)\s+msamaha\b|\bexempt(?:ed)?\b"
+                           r"|\b(?:ha(?:zi|ya|i|vi)tozwi|(?:zi|ya|i|vi)si[zyvo]*tozwa)\s+(?:kodi\s+ya\s+)?vat\b")
+_EXEMPT_NEGATED = re.compile(r"\b(?:bila|si|sio|siyo|hakuna|sina|not|non|no)(?:\s+|-)(?:(?:ni|ya|za|bidhaa|huduma|mauzo|vat|zote|yoyote|any)(?:\s+|-)){0,3}$")
+_WAIVED_DEBT = re.compile(r"\b(?:faini|adhabu|riba|deni|madeni|penalty)\b[^.?!]{0,25}$")
+_REGISTRATION_WORD = re.compile(r"sajili|\bregist(?:er|ration)")
+
+
+def vat_registration_on_exempt_sales(text: str) -> bool:
+    """True for a VAT-registration question that states a money figure and says the goods sold are exempt (all or some of them). Such a figure cannot be compared with the threshold: only the taxable part counts. Pure."""
+    ql = text.lower()
+    if not (re.search(r"\bvat\b", ql) and _REGISTRATION_WORD.search(ql) and _has_money_magnitude(ql)) or any(c in ql for c in _EFD_CUES):
+        return False
+    return any(not _EXEMPT_NEGATED.search(ql[:m.start()]) and not _WAIVED_DEBT.search(ql[:m.start()]) for m in _EXEMPT_SALES.finditer(ql))
+
+
 def states_sales_without_long_period(text: str) -> bool:
     """True when the figure is called sales/income and no phrase suggests it spans more than 12 months ("tangu", "miaka 4", "miezi 18") or is something else (capital, a loan, profit, a value) or is not all
     taxable Mainland sales (exempt goods, Zanzibar). Used only where the period is unstated
@@ -1828,6 +1845,8 @@ def detect_intent(text: str) -> str:
     vat_reg = any(c in ql for c in _VAT_REG_CUES) or (
         bool(_VAT_REG_RE.search(ql)) and not swn.detect_approximation(text))
     efd = any(c in ql for c in _EFD_CUES)
+    if vat_registration_on_exempt_sales(text):          # v21 PC7: before the threshold comparison, which reads the figure only
+        return "fixed_statement"
     if (vat_reg or efd) and not _THRESHOLD_ASK_VETO.search(ql) \
             and not _FOREIGN_CURRENCY.search(ql):
         own = bool(_OWN_TURNOVER_RE.search(ql))

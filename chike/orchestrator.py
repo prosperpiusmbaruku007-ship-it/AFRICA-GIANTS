@@ -893,6 +893,8 @@ class Orchestrator:
         The topic is re-derived here from the same text rather than carried on the SubQuestion: a sub-question that
         reaches this branch with no resolvable topic (a split that separated the topic word from the ask) must not
         guess one, so it falls back to the fact path's honest behaviour -- a clarification."""
+        if routing.vat_registration_on_exempt_sales(sq.text):      # v21 PC7: the founder-approved statement of 2026-11-25, word for word
+            return self._deterministic_answer(sq, rules_engine.vat_exempt_sales_statement())
         topic = routing.fixed_statement_topic(sq.text)
         if topic is None:
             return SubAnswer(sub_question=sq, text=clarification.FIXED_STATEMENT_NO_TOPIC, needs_clarification=True)

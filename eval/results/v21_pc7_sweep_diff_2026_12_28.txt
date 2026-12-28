@@ -1,0 +1,4 @@
+* Mauzo yangu ni TZS 250,000,000 ya bidhaa zilizosamehewa VAT, je nisajili VAT? <eval/fidelity/vat_denial_probes_2026_11_16.jsonl>
+   - vat_registration ASK Ili nilinganishe na kizingiti cha VAT, niambie kiasi ulichotaja ni cha kipindi gani — je ni jumla ya miezi 12, au ya miezi 6 mfululizo? Vizingiti ni viwili tofauti: TZS 200,000,000 kwa miezi 12, na TZS 100,000,000 kwa miezi 6 mfululizo, hivyo jibu linategemea kipindi.
+   + fixed_statement answer Mauzo ya bidhaa au huduma zilizosamehewa VAT HAYAHESABIWI kwenye mauzo (turnover) yanayolinganishwa na kizingiti cha usajili wa VAT; mauzo ya bidhaa au huduma zinazotozwa VAT (zisizosamehewa) HUHESABIWA (Sheria ya VAT). Kwa hiyo mfanyabiashara anayeuza bidhaa zilizosamehewa na zinazotozwa VAT huhesa
+1 changed of 2394; 1 asks became answers; 0 answers became asks
