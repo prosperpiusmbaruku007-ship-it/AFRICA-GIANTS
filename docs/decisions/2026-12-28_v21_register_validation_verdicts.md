@@ -42,3 +42,8 @@ About 1 in 10 detected real-user calls was false, so a share measured by the det
 | safety hard negatives | 60% | **64%** |
 
 A build below any measured figure REFUSES. A floor is reached by adding rows, never by removing formal ones (P2).
+
+## Later the same day: the known-word list was read again, 6 words taken out (137 -> 131), and the re-check drawn
+
+`hapuui`, `inaipa`, `kuidhuru`, `kutua`, `niumie` and `usaili` look like Swahili words, but every question that holds one meant another word (hapumui, inalipa, kujidhuru, kuua, nitumie, usajili). They count as typos now. Re-measured: answer **1,889** of 7,052 (26.8%), understand **4,241** of 8,967 (47.3%); these replace the counts in the table above, and the percentages do not move.
+The sheet now holds rows 41-80 (fresh) and the 131-word list, unread. **The shares stand only after the founder's verdicts on them.**

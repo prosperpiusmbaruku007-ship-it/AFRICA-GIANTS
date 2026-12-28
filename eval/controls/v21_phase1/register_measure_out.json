@@ -5,16 +5,16 @@
  "lexicon_sha256": "8843670525cc20c14b8f099840db0c222d1575aa99e09879ada9d29d0e6c90c9",
  "verdict_by_group": {
   "answer": {
-   "formal": 5164,
-   "real_user": 1888
+   "formal": 5163,
+   "real_user": 1889
   },
   "family:AB": {
    "formal": 181,
    "real_user": 157
   },
   "family:AN": {
-   "formal": 3967,
-   "real_user": 1225
+   "formal": 3966,
+   "real_user": 1226
   },
   "family:CV": {
    "real_user": 1431,
@@ -33,8 +33,8 @@
    "real_user": 227
   },
   "family:SF": {
-   "real_user": 1324,
-   "formal": 908
+   "real_user": 1327,
+   "formal": 905
   },
   "family:TN": {
    "formal": 218,
@@ -45,8 +45,8 @@
    "real_user": 716
   },
   "register_field:None": {
-   "formal": 2059,
-   "real_user": 1607
+   "formal": 2055,
+   "real_user": 1611
   },
   "register_field:business_market": {
    "formal": 4844,
@@ -65,13 +65,13 @@
    "real_user": 200
   },
   "understand": {
-   "formal": 4729,
-   "real_user": 4238
+   "formal": 4726,
+   "real_user": 4241
   }
  },
  "signal_counts": {
   "casual_opener": 1388,
-  "typo": 1649,
+  "typo": 1656,
   "slang": 2048,
   "loanword": 554,
   "fragment": 2467,

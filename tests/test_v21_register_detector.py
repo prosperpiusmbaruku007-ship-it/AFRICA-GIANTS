@@ -212,6 +212,13 @@ def test_the_known_word_list_holds_no_slip_the_detector_must_catch():
         assert w not in known, w
 
 
+def test_words_that_are_slips_in_every_question_that_holds_them_are_not_on_the_list():
+    """found while writing the re-check sheet: six list words look like Swahili words, but every pool question that holds one meant another word (hapumui, inalipa, kujidhuru, kuua, nitumie, usajili)."""
+    slips = "hapuui inaipa kuidhuru kutua niumie usaili".split()
+    assert not set(slips) & D.known_words()
+    assert D.typos(slips, _real()) == slips
+
+
 def test_a_validated_sheet_is_never_overwritten(tmp_path):
     import v21_register_measure as M
     blank = tmp_path / "blank.md"
@@ -227,6 +234,7 @@ def test_the_committed_sheet_holds_the_forty_founder_verdicts():
     import v21_register_measure as M
     assert M.sheet_has_verdicts(M.SHEET) is True
     v = M.sheet_verdicts(M.SHEET)
+    v = {n: t for n, t in v.items() if n <= 40}                                              # rows 41-80 are the re-check, read later
     assert len(v) == 40
     assert sorted(n for n, t in v.items() if t.startswith("DISAGREE")) == [8, 22, 25]
     assert sorted(n for n, t in v.items() if "acceptable miss" in t) == [13, 19]
