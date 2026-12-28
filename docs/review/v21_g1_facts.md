@@ -1,12 +1,10 @@
 # v21 G1: the 13 sourceable missing facts, for the founder's and advisor's read (T1, 2026-12-28)
 
-**STATUS: DRAFT, NOT APPROVED. Nothing here is in `locked_facts.json`, the served index, a training row or an approval pin. The index is NOT frozen: it freezes only after every verdict below is recorded (plan C1, G1).**
+**STATUS: G1 VERDICTS RECORDED (the founder's, with the advisor, 2026-12-28): 10 approved as written, 3 edited then approved, 0 rejected, 0 deferred.** Pinned by sha256 (text and asking wordings) in `docs/answer_statements/approvals.json` batch 25; decision record `docs/decisions/2026-12-28_v21_g1_verdicts.md`. Nothing here is in `locked_facts.json` or the served index: that is the batched regen, after the replay bars pass.
 
 How each fact was made: the primary instrument was read (edition asserted from `data/source_documents/MANIFEST.json` by `assert_edition`), the fact was authored Swahili-first with the asker's words in the lead, no consolidated-Act section number in the text (R44), and every quote below is **machine-checked to be in its cached source** (`python scripts/v21_g1_facts.py verify`). The gate QUESTION for each row was used only to know which fact was missing; no gate gold and no live answer was read or copied.
 
-**Grades.** **A** = the text is stated in the primary instrument. **B** = the text is a composite or an inference from the instrument's structure, or rests on a page whose edition is weak; the note says exactly what is inferred. Please read every B first.
-
-**Your verdict per fact:** `approve` / `edit: <what>` / `reject` / `defer (needs a person)`. Empty below.
+**Grades.** **A** = the text is stated in the primary instrument. **B** = the text is a composite or an inference from the instrument's structure, or rests on a page whose edition is weak; the note says exactly what is inferred.
 
 **Not authored (plan C1, G0 decision b), no change:** 126 (minimum_wage: TZS 500,000 public-sector minimum is not GN 605A: instrument not located (R4)); 142/143/155 (GN 487A enforcement exercise 11 Sep-8 Oct 2025: no Immigration Services notice located; practitioner alerts are eval-family sources); 223 (Tier 1B EAC Simplified Trade Regime: Tier 1B not opened (G0 decision b)).
 
@@ -16,7 +14,7 @@ How each fact was made: the primary instrument was read (edition asserted from `
 
 ### 1. `vat_unregistered_cannot_charge_vat`  (topic vat, gate row 016, grade **B**)
 
-**Proposed served text** (296 chars):
+**Approved text** (296 chars):
 
 > Biashara isiyosajiliwa VAT inaweza kuweka VAT ya 18% kwenye risiti au ankara na kuikusanya kwa wateja? Hapana: VAT hutozwa na mtu aliyesajiliwa VAT, na ni mtu aliyesajiliwa pekee anayetoa risiti au ankara ya VAT. Ukifikia kizingiti cha usajili, omba usajili ndani ya siku 30 (Sheria ya VAT; TRA).
 
@@ -40,11 +38,11 @@ How each fact was made: the primary instrument was read (edition asserted from `
 
 **Note:** GRADE B. The Act has no clause that says in terms 'an unregistered person shall not charge VAT'; the answer rests on TRA's own sentence (VAT is charged to the person registered for VAT only, corroboration, undeclared edition) and on the Act's structure (only a registered person issues the VAT invoice/fiscal receipt; a person who IS required to register is already a 'taxable person'). I searched the VAT Act and the Tax Administration Act for an offence of charging VAT while unregistered and found none, so the fact states NO penalty. The text deliberately says 'aliyesajiliwa', and the 30-day line covers the person who has reached the threshold. Founder: is 'Hapana' acceptable on this basis?
 
-**VERDICT:** ______
+**VERDICT:** APPROVE (founder (with the advisor), 2026-12-28)
 
 ### 2. `vat_output_tax_meaning`  (topic vat, gate row 023, grade **A**)
 
-**Proposed served text** (298 chars):
+**Approved text** (298 chars):
 
 > VAT ya matokeo (output VAT) ni nini? Ni VAT unayotakiwa kulipa kwa mauzo ya kodi uliyoyafanya (pamoja na huduma za nje ulizoagiza). VAT ya pembejeo (input VAT) ni VAT uliyotozwa kwa manunuzi yako. VAT unayolipa TRA kwa kipindi ni VAT ya matokeo ukitoa VAT ya pembejeo inayoruhusiwa (Sheria ya VAT).
 
@@ -66,11 +64,11 @@ How each fact was made: the primary instrument was read (edition asserted from `
 
 **Note:** GRADE A. The fact says 'ukitoa VAT ya pembejeo inayoruhusiwa' and omits the s.71(1)(c) adjustments (Finance Act 2025 s.132 added advance VAT paid and VAT withheld) on purpose: this is the meaning of the term, not the return computation.
 
-**VERDICT:** ______
+**VERDICT:** APPROVE (founder (with the advisor), 2026-12-28)
 
 ### 3. `vat_rolling_twelve_months_meaning`  (topic vat, gate row 024, grade **A**)
 
-**Proposed served text** (296 chars):
+**Approved text** (296 chars):
 
 > Kipindi cha miezi 12 kinachozunguka (rolling 12-month) katika kizingiti cha VAT ni nini? Kila mwezi, mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita hulinganishwa na kizingiti. Mauzo ni thamani ya mauzo yote ya shughuli yako ya kiuchumi, bila mauzo ya mali ya mtaji (Sheria ya VAT).
 
@@ -92,11 +90,11 @@ How each fact was made: the primary instrument was read (edition asserted from `
 
 **Note:** GRADE A. 'Rolling' is not the Act's word; the Act says 'in respect of any month' and 'twelve months ending at the end of the previous month', which is what the text states. s.28(5)(b) (imported services) and the other s.28(6) exclusions are left out for length. No figure is stated (the TZS 200,000,000 threshold is served by rows 97 and 361). Overlaps row 361 (the trigger); this row is the definition of the term.
 
-**VERDICT:** ______
+**VERDICT:** APPROVE (founder (with the advisor), 2026-12-28)
 
 ### 4. `vat_withholding_none_when_no_vat_charged`  (topic vat, gate row 375, grade **B**)
 
-**Proposed served text** (315 chars):
+**Approved text** (315 chars):
 
 > Msambazaji hajasajiliwa VAT na hatozi VAT; nizuie VAT (withholding) kiasi gani? Hakuna cha kuzuia. Kuzuia VAT hufanywa na wakala wa kuzuia kwenye mauzo yanayotozwa VAT ya kiwango cha kawaida, na ni sehemu ya VAT iliyomo kwenye bei; msambazaji asiyetoza VAT hana VAT ya kuzuiwa (Sheria ya VAT; Sheria ya Fedha 2025).
 
@@ -120,11 +118,11 @@ How each fact was made: the primary instrument was read (edition asserted from `
 
 **Note:** GRADE B. The Act never says in terms 'no VAT is withheld on a supply that carries none'. It follows from s.5(5) (the withholding is a split of the VAT on a supply 'taxable at a standard rate'), from the withholding certificate's contents (s.90B states 'the amount of value added tax included in that consideration' and the supplier's VAT registration number) and from 'withholding agent' (a body, not every buyer). The edge NOT covered, on purpose: a supplier who IS required to register but has not (a 'taxable person' who should be charging VAT): that is a TRA compliance matter. No rate is stated (the rates changed again in Finance Act 2026 s.91(a)). The row-by-row gate answer for this question was wrong in the live v1 system, which is why it is on the list. Founder: is the mechanism sentence enough, or should the fact only say 'Hakuna cha kuzuia'?
 
-**VERDICT:** ______
+**VERDICT:** APPROVE (founder (with the advisor), 2026-12-28)
 
 ### 5. `efd_transmits_to_tra_automatically`  (topic efd, gate row 061, grade **A**)
 
-**Proposed served text** (325 chars):
+**Approved text** (325 chars):
 
 > Mashine ya EFD inatuma taarifa za mauzo TRA yenyewe? Ndiyo: EFD hutuma taarifa za miamala kwa mfumo wa TRA kiotomatiki, na mtumiaji lazima aiunganishe na mfumo. Wewe bado unatoa risiti kwa kila mauzo, unaiweka mashine mahali panapofikika, na ikiharibika au ukikosea unaripoti ndani ya saa 24 (TRA; Kanuni za Utawala wa Kodi).
 
@@ -148,15 +146,15 @@ How each fact was made: the primary instrument was read (edition asserted from `
 - `tra/gn352j_2025_tax_administration_general_amendment_regulations.pdf`, **GN No. 352J**, GN 352J of 2025 reg 6(b), substituting reg 35(2) of GN 101 of 2016:
   > Every user shall connect his fiscal device or any billing system to the system referred to under regulation 34(1), and ensure that all business transactions are electronically transmitted into the system through the fiscal device.
 
-**Note:** GRADE A. R28 caught here: GN 101/2016 reg 35(2) was SUBSTITUTED by GN 352J of 2025 reg 6(b); the quote is the amended text, not the original in the cached GN 101 .doc. The text says 'EFD' for the device the Regulations now call a 'fiscal device' (GN 352J reg 2(a) renames it everywhere). No penalty or turnover figure is stated: TRA's EFD page prints a fine of 200 to 300 currency points while the Tax Administration Act (R.E.2023, s.97(1)) says 20% of the value or 100 currency points, a discrepancy this fact avoids by not stating either (it should be recorded separately).
+**Note:** GRADE A. R28 caught here: GN 101/2016 reg 35(2) was SUBSTITUTED by GN 352J of 2025 reg 6(b); the quote is the amended text, not the original in the cached GN 101 .doc. The text says 'EFD' for the device the Regulations now call a 'fiscal device' (GN 352J reg 2(a) renames it everywhere). No penalty or turnover figure is stated: TRA's EFD page prints a fine of 200 to 300 currency points while the Tax Administration Act (R.E.2023, s.97(1)) says 20% of the value or 100 currency points, a discrepancy this fact avoids by not stating either (it should be recorded separately). FOUNDER 2026-12-28: the fine discrepancy is recorded as a separate finding in docs/decisions/2026-12-28_v21_g1_verdicts.md.
 
-**VERDICT:** ______
+**VERDICT:** APPROVE (founder (with the advisor), 2026-12-28)
 
 ### 6. `efd_how_tra_finds_non_issuers`  (topic efd, gate row 067, grade **B**)
 
-**Proposed served text** (360 chars):
+**Approved text** (389 chars):
 
-> TRA inagunduaje biashara isiyotoa risiti za EFD? Kupitia mfumo wake unaopokea na kufuatilia taarifa za mauzo za mashine zilizounganishwa; kupitia wanunuzi, ambao wanatakiwa kudai risiti na kuripoti wanapokataliwa; na maafisa wa TRA, wanaoruhusiwa kuingia kwenye mahali pa biashara bila taarifa ya awali na kukagua nyaraka na mali (Sheria ya Usimamizi wa Kodi).
+> TRA inagunduaje biashara isiyotoa risiti za EFD? Sheria inaipa TRA njia hizi: kupitia mfumo wake unaopokea na kufuatilia taarifa za mauzo za mashine zilizounganishwa; kupitia wanunuzi, ambao wanatakiwa kudai risiti na kuripoti wanapokataliwa; na maafisa wa TRA, wanaoruhusiwa kuingia kwenye mahali pa biashara bila taarifa ya awali na kukagua nyaraka na mali (Sheria ya Usimamizi wa Kodi).
 
 **Asking wordings** (retrieval text only, never served):
 - TRA wanajuaje mfanyabiashara hatoi risiti
@@ -178,15 +176,21 @@ How each fact was made: the primary instrument was read (edition asserted from `
 - `tra/tra_page_know-about-e-fiscal-devices-efd_20261207T124843Z.html`, **E-Fiscal Devices (EFD) page at 2026-12-07**, TRA E-Fiscal Devices page footer slogan:
   > Whenever you buy, demand receipt
 
-**Note:** GRADE B and the weakest of the 13. No TRA page or instrument says 'this is how TRA finds non-issuers', and the plan's 'four methods' has no source (it is NOT written). The text lists only three mechanisms that exist in the law, each with its own source line; none of them is presented as TRA's own list of detection methods. The device-monitoring limb only covers businesses that HAVE a connected device; for a business with none, the other two limbs are what remain. Founder: publish as 'what the law provides', defer, or skip? Defer or skip leaves eval_067-type questions on ABSTAIN-with-authority.
+**Note:** GRADE B and the weakest of the 13. No TRA page or instrument says 'this is how TRA finds non-issuers', and the plan's 'four methods' has no source (it is NOT written). The text lists only three mechanisms that exist in the law, each with its own source line; none of them is presented as TRA's own list of detection methods. The device-monitoring limb only covers businesses that HAVE a connected device; for a business with none, the other two limbs are what remain. Founder: publish as 'what the law provides', defer, or skip? Defer or skip leaves eval_067-type questions on ABSTAIN-with-authority. FOUNDER EDIT 2026-12-28: the answer now opens 'Sheria inaipa TRA njia hizi:'; published as what the law provides.
 
-**VERDICT:** ______
+**VERDICT:** EDIT, THEN APPROVE (founder (with the advisor), 2026-12-28)
+
+**Founder's edit:** lead with 'Sheria inaipa TRA njia hizi:' so the text is not presented as TRA's own list of detection methods
+
+**Text before the edit:**
+
+> TRA inagunduaje biashara isiyotoa risiti za EFD? Kupitia mfumo wake unaopokea na kufuatilia taarifa za mauzo za mashine zilizounganishwa; kupitia wanunuzi, ambao wanatakiwa kudai risiti na kuripoti wanapokataliwa; na maafisa wa TRA, wanaoruhusiwa kuingia kwenye mahali pa biashara bila taarifa ya awali na kukagua nyaraka na mali (Sheria ya Usimamizi wa Kodi).
 
 ### 7. `brela_search_name_before_registering`  (topic company_registration, gate row 077, grade **B**)
 
-**Proposed served text** (425 chars):
+**Approved text** (395 chars):
 
-> Naweza kutafuta jina la biashara kwenye tovuti ya BRELA kabla ya kusajili, kuona kama limechukuliwa? Ndiyo, BRELA ina huduma ya kutafuta (Search) majina ya biashara na kampuni zilizosajiliwa kwenye mfumo wake wa mtandaoni; 'Free search' ni bila malipo. Matokeo yanaonyesha tu majina yaliyosajiliwa au kusasishwa kupitia mfumo, kwa hiyo jina lisilotokea bado linaweza kuwa limechukuliwa; BRELA huamua unapotuma maombi (BRELA).
+> Naweza kutafuta jina la biashara kwenye tovuti ya BRELA kabla ya kusajili, kuona kama limechukuliwa? Ndiyo, BRELA ina huduma ya kutafuta (Search) majina ya biashara na kampuni zilizosajiliwa kwenye mfumo wake wa mtandaoni. Matokeo yanaonyesha tu majina yaliyosajiliwa au kusasishwa kupitia mfumo, kwa hiyo jina lisilotokea bado linaweza kuwa limechukuliwa; BRELA huamua unapotuma maombi (BRELA).
 
 **Asking wordings** (retrieval text only, never served):
 - nitajuaje kama jina la biashara limeshachukuliwa
@@ -206,9 +210,15 @@ How each fact was made: the primary instrument was read (edition asserted from `
 - `brela/brela_faq_official.pdf`, **BRELA 'Maswali yanayoulizwa mara kwa mara' booklet**, BRELA FAQ booklet, company names:
   > Unaweza kuhifadhi jina la Kampuni kwa kutuma maombi ya jina linalopendekezwa kupitia kwenye mfumo wa ORS na baada ya jina kukubaliwa
 
-**Note:** GRADE B. The ORS page that carries 'Free search' is flagged in the manifest as the OLDER system page (BRELA's own 2026-12-07 page names bos.brela.go.tz as the system), and the BOS page lists 'Search & Information' without saying what it returns or whether it is free. So 'search exists' is read; 'search is free' is read from the older page; 'the search shows only names registered or updated via ORS' is BRELA's own caveat. I did NOT write that the search proves a name is available, and I did not write a fee. NEEDS A PERSON: log in to bos.brela.go.tz and confirm the current search (it is not reachable by curl). If it cannot be confirmed, delete the words 'Free search' ni bila malipo'.
+**Note:** GRADE B. The ORS page that carries 'Free search' is flagged in the manifest as the OLDER system page (BRELA's own 2026-12-07 page names bos.brela.go.tz as the system), and the BOS page lists 'Search & Information' without saying what it returns or whether it is free. So 'search exists' is read; 'search is free' is read from the older page; 'the search shows only names registered or updated via ORS' is BRELA's own caveat. I did NOT write that the search proves a name is available, and I did not write a fee. NEEDS A PERSON: log in to bos.brela.go.tz and confirm the current search (it is not reachable by curl). If it cannot be confirmed, delete the words 'Free search' ni bila malipo'. FOUNDER EDIT 2026-12-28: the 'Free search' clause is removed. The text says nothing about a fee. The asking wording 'BRELA name search ni bure' is retrieval text only, never served, and is kept as approved.
 
-**VERDICT:** ______
+**VERDICT:** EDIT, THEN APPROVE (founder (with the advisor), 2026-12-28)
+
+**Founder's edit:** drop the 'Free search' ni bila malipo clause; it may be restored only if the founder confirms on bos.brela.go.tz
+
+**Text before the edit:**
+
+> Naweza kutafuta jina la biashara kwenye tovuti ya BRELA kabla ya kusajili, kuona kama limechukuliwa? Ndiyo, BRELA ina huduma ya kutafuta (Search) majina ya biashara na kampuni zilizosajiliwa kwenye mfumo wake wa mtandaoni; 'Free search' ni bila malipo. Matokeo yanaonyesha tu majina yaliyosajiliwa au kusasishwa kupitia mfumo, kwa hiyo jina lisilotokea bado linaweza kuwa limechukuliwa; BRELA huamua unapotuma maombi (BRELA).
 
 
 ---
@@ -216,7 +226,7 @@ How each fact was made: the primary instrument was read (edition asserted from `
 
 ### 8. `brela_what_is_brela`  (topic company_registration, gate row 080, grade **A**)
 
-**Proposed served text** (379 chars):
+**Approved text** (379 chars):
 
 > BRELA ni nini na kazi yake kuu ni ipi? BRELA ni Wakala wa Usajili wa Biashara na Leseni, wakala wa Serikali ulioanzishwa chini ya Sheria ya Wakala za Serikali Na. 30 ya 1997. Kazi yake kuu ni kusimamia shughuli za kibiashara kwa mujibu wa sheria: husajili kampuni, majina ya biashara, alama za biashara na huduma, hataza, na hutoa leseni za biashara kundi A na leseni za viwanda.
 
@@ -238,11 +248,11 @@ How each fact was made: the primary instrument was read (edition asserted from `
 
 **Note:** GRADE A for the content, but the BOOKLET is undated (written after mid-2022) and the founding Act is cited by its number as the booklet does, not by a chapter number (the Executive Agencies Act is a consolidated Act and I have not read it). The 'founded 1999' date and the parent ministry are left out: the ministry's name has changed. The row exists because eval_080 ('BRELA ni nini') had no definitional row at all in the index.
 
-**VERDICT:** ______
+**VERDICT:** APPROVE (founder (with the advisor), 2026-12-28)
 
 ### 9. `nssf_employer_registration_documents`  (topic nssf, gate row 104, grade **A**)
 
-**Proposed served text** (354 chars):
+**Approved text** (354 chars):
 
 > Mwajiri anahitaji nyaraka gani kusajiliwa NSSF? Unajaza fomu NSSF/R.1 na kuambatisha nakala ya cheti cha usajili au kuanzishwa (incorporation), cheti cha TIN, leseni ya biashara na cheti cha jina la biashara. Baada ya hapo unasajili kila mfanyakazi bila kuchelewa kwa kutoa taarifa zake kwa NSSF; usajili hufanyika kabla ya kuanza kulipa michango (NSSF).
 
@@ -264,11 +274,11 @@ How each fact was made: the primary instrument was read (edition asserted from `
 
 **Note:** GRADE A. This is the fetch the plan asked for (R30): the live /pages/employers page was fetched on 2026-12-28, hashed and declared in the manifest, and it carries the same sentence as the older archive copy. The page lists four documents with no 'or'; the text states them as the page does. 'Business license' is the page's word; I wrote 'leseni ya biashara'. The sibling live page /pages/registration returned HTTP 500 (not kept), so the 'before contributions' and 'field offices' limbs come from the cached 2026-07-01 capture; the 'field offices' limb is left OUT of the text on purpose (the capture may have been superseded by online registration).
 
-**VERDICT:** ______
+**VERDICT:** APPROVE (founder (with the advisor), 2026-12-28)
 
 ### 10. `nssf_director_liability_unpaid_contributions`  (topic nssf, gate row 109, grade **A**)
 
-**Proposed served text** (387 chars):
+**Approved text** (387 chars):
 
 > Mkurugenzi wa kampuni anaweza kuwajibika binafsi kwa michango ya NSSF isiyolipwa? Kutolipa michango ndani ya muda ni kosa. Kosa likitendwa kwa ufahamu au ushirikiano wa watu wenye udhibiti dhahiri wa kampuni, au likitokana na kitendo au uzembe wao, watu hao na kampuni wanahesabiwa kuwa wametenda kosa. Adhabu: faini hadi TZS 10,000,000 au kifungo hadi miaka 2 au vyote (Sheria ya NSSF).
 
@@ -290,11 +300,11 @@ How each fact was made: the primary instrument was read (edition asserted from `
 
 **Note:** GRADE A, and it answers a narrower question than the one asked: s.83 makes persons in apparent control a party to the OFFENCE. Nothing I read makes a director personally liable for the DEBT (the contributions themselves); the text says 'kosa', never 'deni'. The statute says 'persons in apparent control', not 'directors'; the question's word 'mkurugenzi' is answered by that phrase without equating them. The TZS 10,000,000 and two-year limits are the already-locked fine_limit / imprisonment_term_limit (R.E.2023 s.76(1), edition asserted).
 
-**VERDICT:** ______
+**VERDICT:** APPROVE (founder (with the advisor), 2026-12-28)
 
 ### 11. `gn605a_underpayment_what_to_do`  (topic employment_terms, gate row 132, grade **A**)
 
-**Proposed served text** (403 chars):
+**Approved text** (403 chars):
 
 > Nimegundua nimelipa mishahara chini ya kima cha chini cha GN 605A tangu Januari 2026; nifanye nini? Lipa tofauti kwa kila mfanyakazi tangu Amri ilipoanza kutumika (1 Januari 2026): mfanyakazi aliyelipwa chini ya kima cha chini anaweza kudai tofauti hiyo mahakamani. Afisa kazi akikupa amri ya kutii (compliance order), unaitekeleza ndani ya muda ulioandikwa (Sheria ya Taasisi za Kazi; GN 605A ya 2025).
 
@@ -318,15 +328,15 @@ How each fact was made: the primary instrument was read (edition asserted from `
 - `labour/labour_institutions_act_cap300_2019_tanzlii.pdf`, **Cap. 300 as at 30 November 2019**, s.46(5):
   > An employer shall comply with a compliance order issued in terms of subsection (1) within the period stated in the order.
 
-**Note:** GRADE A for each sentence; 'lipa tofauti' is the consequence of s.41(3) (a worker may recover the amount by which they were underpaid), put as the step to take. EDITION RISK, stated: the cached Labour Institutions Act is 'Cap. 300 as at 30 November 2019 (Act 3 of 2020 not applied)'. I checked the Labour Laws (Amendments) Act 2025, which amends ss.45 and 45A of the Act and not ss.41, 46, 63 or 64, but I could NOT read Act 3 of 2020 (not cached). No figure and no limitation period is stated (none was found). The gate row's live v1 answer was wrong. Founder: please confirm Act 3 of 2020 did not touch s.41(3), or accept the stated risk.
+**Note:** GRADE A for each sentence; 'lipa tofauti' is the consequence of s.41(3) (a worker may recover the amount by which they were underpaid), put as the step to take. EDITION RISK, stated: the cached Labour Institutions Act is 'Cap. 300 as at 30 November 2019 (Act 3 of 2020 not applied)'. I checked the Labour Laws (Amendments) Act 2025, which amends ss.45 and 45A of the Act and not ss.41, 46, 63 or 64, but I could NOT read Act 3 of 2020 (not cached). No figure and no limitation period is stated (none was found). The gate row's live v1 answer was wrong. Founder: please confirm Act 3 of 2020 did not touch s.41(3), or accept the stated risk. FOUNDER 2026-12-28: the stated edition risk (Act 3 of 2020 not read) is ACCEPTED; open verification item.
 
-**VERDICT:** ______
+**VERDICT:** APPROVE (founder (with the advisor), 2026-12-28)
 
 ### 12. `gn605a_underpayment_legal_consequences`  (topic employment_terms, gate row 133, grade **A**)
 
-**Proposed served text** (363 chars):
+**Approved text** (362 chars):
 
-> Matokeo ya kisheria ya mwajiri anayelipa chini ya kima cha chini cha GN 605A ni yapi? Mfanyakazi anaweza kudai tofauti mahakamani (Mahakama ya Wilaya au ya Hakimu Mkazi). Afisa kazi anaweza kutoa amri ya kutii (compliance order), na kutotii amri halali ya afisa kazi ni kosa: faini hadi TZS 10,000,000 au kifungo hadi miezi 6 au vyote (Sheria ya Taasisi za Kazi).
+> Matokeo ya kisheria ya mwajiri anayelipa chini ya kima cha chini cha GN 605A ni yapi? Mfanyakazi anaweza kudai tofauti mahakamani (Mahakama ya Wilaya au ya Hakimu Mkazi). Afisa kazi anaweza kutoa amri ya kutii (compliance order), na kutotii amri halali ya afisa kazi ni kosa: faini hadi TZS 10,000,000 au kifungo cha miezi 6 au vyote (Sheria ya Taasisi za Kazi).
 
 **Asking wordings** (retrieval text only, never served):
 - adhabu ya kulipa chini ya minimum wage
@@ -346,13 +356,19 @@ How each fact was made: the primary instrument was read (edition asserted from `
 - `labour/labour_institutions_act_cap300_2019_tanzlii.pdf`, **Cap. 300 as at 30 November 2019**, s.64(3):
   > (a) a fine not exceeding ten million shillings; (b) imprisonment for a period of 6 months; or (c) both a fine and imprisonment.
 
-**Note:** GRADE A as far as it goes, and it stops where the text stops: I did NOT say that paying below the wage order is itself a criminal offence. s.63(1) makes it an offence to contravene 'sections 36, 49, 59 or any other section' of the Act, and s.41(1) says the wage order is binding, but the Act does not say in terms that underpayment is an offence, so the fact names only the two consequences the text states (recovery by the worker; the offence of disobeying a compliance order). Same Act 3 of 2020 edition risk as the previous fact. Sibling of gn605a_underpayment_what_to_do (same sources, different question).
+**Note:** GRADE A as far as it goes, and it stops where the text stops: I did NOT say that paying below the wage order is itself a criminal offence. s.63(1) makes it an offence to contravene 'sections 36, 49, 59 or any other section' of the Act, and s.41(1) says the wage order is binding, but the Act does not say in terms that underpayment is an offence, so the fact names only the two consequences the text states (recovery by the worker; the offence of disobeying a compliance order). Same Act 3 of 2020 edition risk as the previous fact. Sibling of gn605a_underpayment_what_to_do (same sources, different question). FOUNDER EDIT 2026-12-28: 'kifungo cha miezi 6' follows s.64(3)(b) 'for a period of 6 months'. The founder accepts the edition risk (Act 3 of 2020 not read); open verification item.
 
-**VERDICT:** ______
+**VERDICT:** EDIT, THEN APPROVE (founder (with the advisor), 2026-12-28)
+
+**Founder's edit:** the source says imprisonment 'for a period of 6 months': change 'kifungo hadi miezi 6' to 'kifungo cha miezi 6'
+
+**Text before the edit:**
+
+> Matokeo ya kisheria ya mwajiri anayelipa chini ya kima cha chini cha GN 605A ni yapi? Mfanyakazi anaweza kudai tofauti mahakamani (Mahakama ya Wilaya au ya Hakimu Mkazi). Afisa kazi anaweza kutoa amri ya kutii (compliance order), na kutotii amri halali ya afisa kazi ni kosa: faini hadi TZS 10,000,000 au kifungo hadi miezi 6 au vyote (Sheria ya Taasisi za Kazi).
 
 ### 13. `gn487a_wholesale_retail_meaning`  (topic non_citizen_rules, gate row 161, grade **A**)
 
-**Proposed served text** (455 chars):
+**Approved text** (455 chars):
 
 > Tofauti ya biashara ya jumla na rejareja katika GN 487A ni ipi? Amri ya GN 487A yenyewe haifafanui maneno hayo; inakataza wasio raia 'uuzaji wa bidhaa kwa jumla na rejareja', ukiondoa supermarkets, maduka ya bidhaa maalum na vituo vya jumla vya wazalishaji wa ndani. Sheria ya Leseni za Biashara inafafanua: jumla ni uuzaji wa mara kwa mara wa bidhaa kwa mfanyabiashara ili auze tena; rejareja ni uuzaji wa mara kwa mara wa bidhaa moja kwa moja kwa mlaji.
 
@@ -378,9 +394,9 @@ How each fact was made: the primary instrument was read (edition asserted from `
 
 **Note:** FINDING: the plan's premise ('what wholesale and retail mean in the GN 487A Schedule') is not supported. GN 487A defines only 'non-citizen' and prints item 1 as one activity, 'wholesale and retail basis', with three exclusions; it never says whether 'and' means either or both. The definitions are in the Business Licensing Act, under which the Order was made (para 'Made under section 14A(2)'; in R.E.2023 that section is numbered 15, bracket note [s. 14A]: the renumbering trap, so the Order's own number is quoted as the Order prints it and none is put in the text, R44). The text states both facts and does NOT interpret 'and'. Gate row 161 asked for a difference; the honest answer is 'the Order does not define them; the Act does'.
 
-**VERDICT:** ______
+**VERDICT:** APPROVE (founder (with the advisor), 2026-12-28)
 
 
 ---
 ## What happens next
-Approved texts go into `scripts/v21_index_rows.json` and are pinned by sha256 like `approvals.json`; only then does the retrieval-fix plan and the Kaggle CPU replay (`docs/decisions/2026-12-28_v21_c3_retrieval_plan.md`) run on them. A rejected or deferred fact is NOT written; its questions stay ABSTAIN-with-authority rows.
+Approved texts are in `scripts/v21_index_rows.json` (`scripts/v21_index_rows.py`), pinned by sha256 like `approvals.json`; only then does the retrieval-fix plan and the Kaggle CPU replay (`docs/decisions/2026-12-28_v21_c3_retrieval_plan.md`) run on them. A rejected or deferred fact is NOT written; its questions stay ABSTAIN-with-authority rows.

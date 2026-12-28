@@ -3353,5 +3353,111 @@
    "text_sha256": "77b1dd16c3cddc1777961689f2f19ef5e3376a25a2a97dd9b0a6a396d6fdf95b",
    "source": "v20 structural fix (founder 2026-12-21, after the run of 428ba2a: vat_apply_within_30_days still rank 4): vat_registration_threshold is removed from the INDEX and its citation (GN 448Y ya 2023; Sheria ya VAT) is carried by the two split rows; text in docs/answer_statements/v20_founder_revisions_2026_12_21.json (split_rows)"
   }
+ },
+ "25": {
+  "vat_unregistered_cannot_charge_vat": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 1,
+   "text_sha256": "83bb3745b14c39d721b29c69813cb51d72547ab745c8431a95d01fee733b7da2",
+   "aliases_sha256": "bcb1fa3bf203d9b24b96bccb2fb52678a7dfa71bd86c8e6e512dfae8d01d6b7c",
+   "source": "v21 G1 verdict (APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  },
+  "vat_output_tax_meaning": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 2,
+   "text_sha256": "f326c92099c19e2a518a3f7a46171e81c3e2fdc26abcb0bb71b35bd8bc1b551b",
+   "aliases_sha256": "6609052941c266dc78df6fb6b5a61ce70728458751a0a9d4fe4323f2cd7db7a6",
+   "source": "v21 G1 verdict (APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  },
+  "vat_rolling_twelve_months_meaning": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 3,
+   "text_sha256": "7db63516c00ec35dfc9dc8c8327f48c07d65e3ff8973d9ca0bc7487585b541d3",
+   "aliases_sha256": "8cb2f9c24fe6b181750e15f29c99e4a99070abcf4cb912939e7b1a440950bb3e",
+   "source": "v21 G1 verdict (APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  },
+  "vat_withholding_none_when_no_vat_charged": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 4,
+   "text_sha256": "0f74f204f6822394e03383b8014b21717cd56133e3b69ec18f525fe629016bf0",
+   "aliases_sha256": "abb7723d63c15232386b5ae44882de17faad2858a0a612e17e36c2b7afde638e",
+   "source": "v21 G1 verdict (APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  },
+  "efd_transmits_to_tra_automatically": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 5,
+   "text_sha256": "f562942395a45fe0d76c3037f169dc3bf1b7958eedc7fa00768d79d950887419",
+   "aliases_sha256": "4d4ac77542570d2a0640c036512f13ab5959a22b46f4105666427532dca4a1d3",
+   "source": "v21 G1 verdict (APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  },
+  "efd_how_tra_finds_non_issuers": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 6,
+   "text_sha256": "3afb4457e17d2c8550955f2214f732adb3bc5978ee1c7e9a9d00cd2250b8e819",
+   "aliases_sha256": "4ee9efe750b03a4038dd3029f7a0568ac5ece40e31992485961123d570ab1eef",
+   "source": "v21 G1 verdict (EDIT, THEN APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  },
+  "brela_search_name_before_registering": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 7,
+   "text_sha256": "45e18dfde38788da75ef7d3f47a94abef8e00e2b3a42466d35fb6abacdc0a79f",
+   "aliases_sha256": "d8230c859aad10d5ea71d9b34f387008586886e84908437a1d90b7ab86d73eef",
+   "source": "v21 G1 verdict (EDIT, THEN APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  },
+  "brela_what_is_brela": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 8,
+   "text_sha256": "af2cd984e732d3c4a615e83d5602ee3cf4eca493e0a844673d36701164df250e",
+   "aliases_sha256": "aced12c7065b3d65ebdb3320eb06091701d17056c6068184e01b23b5d9952c67",
+   "source": "v21 G1 verdict (APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  },
+  "nssf_employer_registration_documents": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 9,
+   "text_sha256": "a7390374804f15f8887efd0aace56f0bc0bdd84131ddd5c036d6c7c4ce1588d4",
+   "aliases_sha256": "a58dbf618915219daa22be484b55e18d3cd1117c233f24cc411e9cea8c4c0bc6",
+   "source": "v21 G1 verdict (APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  },
+  "nssf_director_liability_unpaid_contributions": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 10,
+   "text_sha256": "2909e4fcba8b90206b988852057c9b458865a27de63115a140d614816ede589a",
+   "aliases_sha256": "a6cd8713e74bfb1a87396eda42d248802ac9b72b08ba4a0ffccf33ecba0edf6c",
+   "source": "v21 G1 verdict (APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  },
+  "gn605a_underpayment_what_to_do": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 11,
+   "text_sha256": "0524db9d2312260d0b18142f29cd4068a8c6107fa2f57060525c26160a09b9ba",
+   "aliases_sha256": "09e1cb33296c56ad501ac588cd68acaf7a5b15ef4abd42b7d2ea09bd443f3802",
+   "source": "v21 G1 verdict (APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  },
+  "gn605a_underpayment_legal_consequences": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 12,
+   "text_sha256": "b14a1fc2f677fdebdb0ab5cbcf82a5b5bb0b36808c8e4fec73c58644fb83a8c6",
+   "aliases_sha256": "b7082c13da208a16adc516b9a9dbe01d47cbb94a871c320a731972ef49f6edfa",
+   "source": "v21 G1 verdict (EDIT, THEN APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  },
+  "gn487a_wholesale_retail_meaning": {
+   "by": "founder",
+   "date": "2026-12-28",
+   "number": 13,
+   "text_sha256": "5f9a5d20383bb6574a84c7186bf2def7936c7d4050718d24e7dc885b25b252ea",
+   "aliases_sha256": "ecf568ab227d852cd132292669285ade305d91eaa59e25620c1c93a1f1f5f373",
+   "source": "v21 G1 verdict (APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+  }
  }
 }

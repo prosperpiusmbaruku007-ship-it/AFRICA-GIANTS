@@ -5,8 +5,8 @@
     python scripts/v21_g1_facts.py verify    # every quote is in its cached source, every edition is asserted, every text rule holds (exit 1 on any problem)
     python scripts/v21_g1_facts.py sheet     # verify, then write docs/review/v21_g1_facts.md
 
-Source data: docs/answer_statements/v21_g1_facts_draft.json. NOTHING here writes locked_facts.json, the served index or any training row (the facts are proposals until the
-founder's G1 verdicts are recorded). A Phase 1 build step: main() calls require_g0() first (never at import time, R40).
+Source data: docs/answer_statements/v21_g1_facts_draft.json. NOTHING here writes locked_facts.json, the served index or any training row (the founder's
+G1 verdicts of 2026-12-28 are recorded in the draft itself and pinned in approvals.json batch 25; scripts/v21_index_rows.py carries them forward). A Phase 1 build step: main() calls require_g0() first (never at import time, R40).
 
 The quote check is the point (R34, R26): a quote that is not in its source, or that sits in a file whose edition is not the one asserted, fails the run. Matching is on the
 letters and digits only (lower case), because pdftotext glues words in this repo's gazette scans and a line break must not decide a verdict.
@@ -122,10 +122,15 @@ def render_sheet(doc):
     batches = sorted({f["batch"] for f in facts.values()})
     L = []
     L.append("# v21 G1: the 13 sourceable missing facts, for the founder's and advisor's read (T1, 2026-12-28)\n")
-    L.append("**STATUS: DRAFT, NOT APPROVED. Nothing here is in `locked_facts.json`, the served index, a training row or an approval pin. The index is NOT frozen: it freezes only after every verdict below is recorded (plan C1, G1).**\n")
+    verdicts = [f.get("verdict") for f in facts.values()]
+    if all(verdicts):
+        L.append("**STATUS: G1 VERDICTS RECORDED (the founder's, with the advisor, 2026-12-28): %d approved as written, %d edited then approved, 0 rejected, 0 deferred.** Pinned by sha256 (text and asking wordings) in `docs/answer_statements/approvals.json` batch 25; decision record `docs/decisions/2026-12-28_v21_g1_verdicts.md`. Nothing here is in `locked_facts.json` or the served index: that is the batched regen, after the replay bars pass.\n" % (sum(v["verdict"] == "APPROVE" for v in verdicts), sum(v["verdict"] != "APPROVE" for v in verdicts)))
+    else:
+        L.append("**STATUS: DRAFT, NOT APPROVED. Nothing here is in `locked_facts.json`, the served index, a training row or an approval pin. The index is NOT frozen: it freezes only after every verdict below is recorded (plan C1, G1).**\n")
     L.append("How each fact was made: the primary instrument was read (edition asserted from `data/source_documents/MANIFEST.json` by `assert_edition`), the fact was authored Swahili-first with the asker's words in the lead, no consolidated-Act section number in the text (R44), and every quote below is **machine-checked to be in its cached source** (`python scripts/v21_g1_facts.py verify`). The gate QUESTION for each row was used only to know which fact was missing; no gate gold and no live answer was read or copied.\n")
-    L.append("**Grades.** **A** = the text is stated in the primary instrument. **B** = the text is a composite or an inference from the instrument's structure, or rests on a page whose edition is weak; the note says exactly what is inferred. Please read every B first.\n")
-    L.append("**Your verdict per fact:** `approve` / `edit: <what>` / `reject` / `defer (needs a person)`. Empty below.\n")
+    L.append("**Grades.** **A** = the text is stated in the primary instrument. **B** = the text is a composite or an inference from the instrument's structure, or rests on a page whose edition is weak; the note says exactly what is inferred.\n")
+    if not all(verdicts):
+        L.append("**Your verdict per fact:** `approve` / `edit: <what>` / `reject` / `defer (needs a person)`. Empty below.\n")
     na = doc.get("_not_authored", {})
     L.append("**Not authored (plan C1, G0 decision b), no change:** " + "; ".join("%s (%s)" % (k, v) for k, v in na.items()) + ".\n")
     n = 0
@@ -135,15 +140,18 @@ def render_sheet(doc):
         for k, f in rows:
             n += 1
             L.append("### %d. `%s`  (topic %s, gate row %s, grade **%s**)\n" % (n, k, f["topic"], f["gate_row"], f["grade"]))
-            L.append("**Proposed served text** (%d chars):\n\n> %s\n" % (len(f["text"]), f["text"]))
+            L.append("**%s** (%d chars):\n\n> %s\n" % ("Approved text" if f.get("verdict") else "Proposed served text", len(f["text"]), f["text"]))
             L.append("**Asking wordings** (retrieval text only, never served):\n" + "\n".join("- %s" % a for a in f["aliases"]) + "\n")
             L.append("**Source lines quoted** (edition asserted):\n")
             for s in f["sources"]:
                 tag = " (corroboration only)" if s.get("role") == "corroboration" else ""
                 L.append("- `%s`, **%s**, %s%s:\n  > %s" % (s["file"], s["edition"], s["locator"], tag, s["quote"]))
             L.append("\n**Note:** %s\n" % f["note"])
-            L.append("**VERDICT:** ______\n")
-    L.append("\n---\n## What happens next\nApproved texts go into `scripts/v21_index_rows.json` and are pinned by sha256 like `approvals.json`; only then does the retrieval-fix plan and the Kaggle CPU replay (`docs/decisions/2026-12-28_v21_c3_retrieval_plan.md`) run on them. A rejected or deferred fact is NOT written; its questions stay ABSTAIN-with-authority rows.\n")
+            v, e = f.get("verdict"), f.get("founder_edit")
+            L.append("**VERDICT:** %s\n" % ("%s (%s, %s)" % (v["verdict"], v["by"], v["date"]) if v else "______"))
+            if e:
+                L.append("**Founder's edit:** %s\n\n**Text before the edit:**\n\n> %s\n" % (e["instruction"], e["text_before"]))
+    L.append("\n---\n## What happens next\nApproved texts are in `scripts/v21_index_rows.json` (`scripts/v21_index_rows.py`), pinned by sha256 like `approvals.json`; only then does the retrieval-fix plan and the Kaggle CPU replay (`docs/decisions/2026-12-28_v21_c3_retrieval_plan.md`) run on them. A rejected or deferred fact is NOT written; its questions stay ABSTAIN-with-authority rows.\n")
     return "\n".join(L)
 
 
