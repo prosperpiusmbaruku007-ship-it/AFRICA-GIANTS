@@ -133,9 +133,13 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
     diag = {"pending_used": False, "violations": [], "understood_by_model": False, "phrase": None}
     user_texts_before = S.user_texts(sess)
     hist = S.history(sess)
+    asked = {"q": None}                                     # the question handed to the answer path this turn
 
     def finish(res, assistant_text=None):
         """Record the turn. A clarification / fixed reply is remembered VERBATIM (the next message may answer it); an answer is remembered as a placeholder (FLAG OFF) or as a compact copy of the real answer (CORE_V2_FRAME_V2 on: `frame.memory_answer`)."""
+        path = res.get("path") or ""                        # what a bare "kwa nini?" next turn refers to: the question behind this ANSWER, or nothing (v21 PC4)
+        answered = bool(asked["q"]) and not res.get("clarify") and not path.endswith((":ask", ":unsure")) and path.startswith(("engine:", "fact"))
+        sess["last"] = {"q": asked["q"], "path": path} if answered else None
         S.add_turn(sess, "user", text, now)
         S.add_turn(sess, "assistant", assistant_text if assistant_text is not None else (res.get("reply") if res.get("clarify") else F.memory_answer(res.get("reply"))), now)
         res["session"] = S.to_storable(sess)
@@ -144,10 +148,30 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
 
     # 2. PENDING QUESTION FIRST: the new message may simply be the answer to what Chike just asked (no model call)
     pend = sess.get("pending")
+    # 2 (first). A BARE "kwa nini?" (v21 PC4), before the model. It means the previous turn, so it is answered from the previous turn: the same question again for a pending slot; the same engine question (its working is the
+    # reason) or the same fact question plus the why; and with no conversation at all, the fixed clarification. After any other reply (small talk, a refusal, "sina uhakika") it goes the normal way below.
+    if policy.is_bare_why(text):
+        last = sess.get("last") if isinstance(sess.get("last"), dict) and isinstance(sess["last"].get("q"), str) else None
+        fr = {"topic": sess.get("topic") or "other", "task": "other", "multi_topics": [], "is_followup": True, "source": "why_followup"}
+        if pend and pend["kind"] in S.SLOT_KEYS and hist and hist[-1][0] == "assistant":
+            diag["policy"] = "why_pending_asked_again"
+            return finish({"reply": hist[-1][1], "path": "engine:sdl:ask" if pend["topic"] == "sdl" else "clarification", "working": None, "facts": [], "model_calls": 0, "guards": [], "frame": fr, "clarify": True, "action": "clarify"})
+        if last and not pend:
+            engine = str(last.get("path") or "").startswith("engine:")
+            q = last["q"] if engine else last["q"].rstrip(" ?!.") + ", kwa nini?"
+            asked["q"] = last["q"]
+            out = _run_answer(answerer, q)
+            out.update({"frame": fr, "clarify": bool(out.get("path", "").endswith(":ask")), "action": "answer"})
+            diag.update({"policy": "why_followup", "canonical": q})
+            return finish(out)
+        if not hist:
+            diag["policy"] = "bare_fragment_no_context"
+            return finish({"reply": clar.V2_NOT_UNDERSTOOD, "path": clar.V2_ROUTE_NOT_UNDERSTOOD, "working": None, "facts": [], "model_calls": 0, "guards": [], "frame": None, "clarify": False, "action": "not_understood"}, assistant_text=clar.V2_NOT_UNDERSTOOD)
     if pend and pend["kind"] == "menu":                              # the reply to a numbered topic menu: '1' / '2' / '3' (no model call); anything else just clears it and is understood normally
         q = clar.topic_menu_question(pend["topic"], text)
         S.clear_pending(sess)
         if q:
+            asked["q"] = q
             out = _run_answer(answerer, q)
             out["frame"] = {"topic": pend["topic"], "task": "other", "multi_topics": [], "source": "menu_choice"}
             out["clarify"] = bool(out.get("path", "").endswith(":ask"))
@@ -164,6 +188,7 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
             sess["topic"] = topic
             fr = {"topic": topic, "task": "applicability" if topic == "sdl" else "compute", "multi_topics": []}
             q = canonical_question(fr, sess["slots"], text, context=True)       # the pending answer is context by definition
+            asked["q"] = q
             out = _run_answer(answerer, q)
             out["frame"] = {**fr, "slots": dict(sess["slots"]), "source": "pending_question"}
             out["clarify"] = bool(out.get("path", "").endswith(":ask"))
@@ -178,6 +203,7 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
         topic = sess["topic"]
         fr = {"topic": topic, "task": "applicability" if topic == "sdl" else "compute", "multi_topics": []}
         q = canonical_question(fr, sess["slots"], text, context=True)
+        asked["q"] = q
         out = _run_answer(answerer, q)
         out["frame"] = {**fr, "slots": dict(sess["slots"]), "source": "relative_update"}
         out["clarify"] = bool(out.get("path", "").endswith(":ask"))
@@ -262,6 +288,7 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
 
     # 6. ANSWER through the existing engines / fixed statements / fact retrieval
     q = canonical_question(frame, merged, text, context=ctx)
+    asked["q"] = q
     diag["canonical"] = q
     diag["rewritten"] = q != text
     # THE CARD STEP (founder, 2026-12-04): BEFORE the v1 generation so a card hit makes NO v1 call. Only for a plain, single-part, unrewritten fact-path question, only for a sender on the card list (the
@@ -283,6 +310,7 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
     out = _run_answer(answerer, q)
     if not ctx:
         out = _recover(out, frame, merged, text, answerer, diag)
+        asked["q"] = diag.get("recovered_question") or q
     # THE PHRASE / SELECT / COVERS STEPS (founder 2026-12-02 / 2026-12-03), ALL AFTER THE ANSWER PATH (founder 2026-12-04, from two phone failures): each applies ONLY to a question whose final answer is still the
     # plain v1 FACT path, never to an engine / applicability / fixed-statement / clarification result. Deciding by PREDICTION ("the router sees no figure, so it is a fact question") was the defect: "nna
     # wafanyakazi 9 sdl" has no figure the router reads and reaches an engine only through the recovery above, yet a step that ran first refused it ("Sina uhakika"). The first fix moved only the covers gate;
@@ -347,17 +375,19 @@ def _recover(out, frame, merged, text, answerer, diag):
     if topic == "sdl":
         cnt = merged.get("employee_count")
         if (cnt is not None and V.sdl_named(text) and V.first_person(text) and V.grounded(cnt, [text]) and V.count_near_people_noun(cnt, text)):
-            retry = _run_answer(answerer, canonical_question({**frame, "task": "applicability", "multi_topics": []}, merged, text, context=True))
+            rq = canonical_question({**frame, "task": "applicability", "multi_topics": []}, merged, text, context=True)
+            retry = _run_answer(answerer, rq)
             if (retry.get("path") or "").startswith("engine:sdl") and not _engine_missed(retry):
-                diag["recovered_headcount"] = True
+                diag["recovered_headcount"], diag["recovered_question"] = True, rq
                 diag["canonical"] = f"recovered headcount: {cnt}"
                 return retry
     elif topic in ("paye", "nssf", "wcf"):
         wage = merged.get("salary_one_employee")
         if (wage is not None and V.levy_named(topic, text) and V.grounded(wage, [text]) and V.wage_word_near(wage, text)):
-            retry = _run_answer(answerer, canonical_question({**frame, "task": "compute", "multi_topics": []}, merged, text, context=True))
+            rq = canonical_question({**frame, "task": "compute", "multi_topics": []}, merged, text, context=True)
+            retry = _run_answer(answerer, rq)
             if (retry.get("path") or "").startswith(f"engine:{topic}") and not _engine_missed(retry):
-                diag["recovered_wage"] = True
+                diag["recovered_wage"], diag["recovered_question"] = True, rq
                 diag["canonical"] = f"recovered wage: {wage}"
                 return retry
     return out
