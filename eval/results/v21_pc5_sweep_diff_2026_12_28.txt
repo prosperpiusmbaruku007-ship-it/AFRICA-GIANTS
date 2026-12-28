@@ -1,0 +1,13 @@
+* Nina wafanyakazi 6, SDL inanihusu na ada ya BRELA ni ngapi? <eval/conversation/suite_2026_12_02.jsonl>
+   - sdl answer SDL inayolipwa ni TZS 0. Una wafanyakazi 6 (chini ya 10); SDL inahusu waajiri wenye wafanyakazi 10 au zaidi, hivyo jumla ya mishahara haibadilishi jibu. | Thibitisha na TRA (tra.go.tz).
+   + sdl+fact answer Hapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara. |  | MODEL | Thibitisha na TRA (tra.go.tz).
+* Nina wafanyakazi 6, SDL inanihus na ada ya BRELA ni ngapi? <eval/conversation/suite_2026_12_02.jsonl>
+   - sdl answer SDL inayolipwa ni TZS 0. Una wafanyakazi 6 (chini ya 10); SDL inahusu waajiri wenye wafanyakazi 10 au zaidi, hivyo jumla ya mishahara haibadilishi jibu. | Thibitisha na TRA (tra.go.tz).
+   + sdl+fact answer Hapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara. |  | MODEL | Thibitisha na TRA (tra.go.tz).
+* Nina wafanyakazi sita, SDL inanihusu na ada ya BRELA ni ngapi? <eval/conversation/suite_2026_12_02.jsonl>
+   - sdl answer SDL inayolipwa ni TZS 0. Una wafanyakazi 6 (chini ya 10); SDL inahusu waajiri wenye wafanyakazi 10 au zaidi, hivyo jumla ya mishahara haibadilishi jibu. | Thibitisha na TRA (tra.go.tz).
+   + sdl+fact answer Hapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara. |  | MODEL | Thibitisha na TRA (tra.go.tz).
+* Nina wfanyakazi 6, SDL inanihusu na ada ya BRELA ni ngapi? <eval/conversation/suite_2026_12_02.jsonl>
+   - sdl answer SDL inayolipwa ni TZS 0. Una wafanyakazi 6 (chini ya 10); SDL inahusu waajiri wenye wafanyakazi 10 au zaidi, hivyo jumla ya mishahara haibadilishi jibu. | Thibitisha na TRA (tra.go.tz).
+   + sdl+fact answer Hapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara. |  | MODEL | Thibitisha na TRA (tra.go.tz).
+4 changed of 2394; 0 asks became answers; 0 answers became asks

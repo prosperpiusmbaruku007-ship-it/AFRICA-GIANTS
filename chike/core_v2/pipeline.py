@@ -106,6 +106,32 @@ def pending_count(text):
     return int(v) if v and rest and all(re.fullmatch(r"[a-z]+", x) for x in rest) else None
 
 
+def stated_payroll_total(text):
+    """The payroll TOTAL this text states ("mshahara jumla 8,000,000", "mishahara yote ni milioni 8"), else None: one shilling figure, a wage word (typos allowed) and a word for the whole. "mshahara 8,000,000" alone is not
+    a total (it may be one person's), and a figure for sales, capital, a year or in another currency never is (v21 PC5)."""
+    low = typo_repair.repair("sdl " + (text or "").lower())
+    if not re.search(r"\b(?:mshahara|mishahara|payroll)\b", low) or not re.search(r"\b(?:jumla|yote|wote|zote)\b", low):
+        return None
+    if re.search(r"\b(?:mauzo|mapato|mtaji|faida|mkopo|mwaka|miezi|usd|dola|euro|kila|takriban|karibu|kama|hivi)\b|\$", low):
+        return None
+    vals = {int(v) for v in swn.parse_amounts(low) if int(v) >= 10000}
+    return vals.pop() if len(vals) == 1 else None
+
+
+_TOTAL_CLAUSE = {"mshahara", "mishahara", "payroll", "jumla", "yote", "wote", "zote", "ya", "wa", "ni", "kwa", "mwezi", "tzs", "tsh", "sh", "shilingi", "na", "yao", "yetu", "laki", "milioni", "elfu"}
+
+
+def pending_count_and_payroll(text):
+    """(headcount, payroll total) when the message is a headcount followed by nothing but the payroll total ("tuko 12, mshahara jumla 8,000,000"), else None (v21 PC5)."""
+    t = typo_repair.repair("sdl " + (text or "").lower())[4:]
+    m = re.match(r"\s*(.{1,40}?)\s*(?:,(?!\d)|;|\bna\b(?=\s+(?:mshahara|mishahara|payroll|jumla)))\s*(.+)$", t)
+    count, total = (pending_count(m.group(1)), stated_payroll_total(m.group(2))) if m else (None, None)
+    if count is None or total is None:
+        return None
+    rest = [w for w in re.findall(r"[a-z]+", m.group(2)) if w not in _TOTAL_CLAUSE and w not in swn.NUMBER_TOKENS]
+    return None if rest or "?" in t else (count, total)
+
+
 def pending_amount(text):
     """A money figure if the message is only an amount ('800000', 'TZS 800,000', 'laki nane', '800k'), else None. Below 10,000 is not a plausible monthly wage -> None."""
     low = (text or "").lower().strip()
@@ -180,6 +206,10 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
         pend = None
     if pend:
         filled = pending_count(text) if pend["kind"] == "employee_count" else pending_amount(text) if pend["kind"] == "salary_one_employee" else None
+        both = pending_count_and_payroll(text) if filled is None and pend["kind"] == "employee_count" and pend["topic"] == "sdl" else None
+        if both:
+            filled = both[0]
+            S.set_slot(sess, "payroll_total", both[1])
         S.clear_pending(sess)
         if filled is not None:
             S.set_slot(sess, pend["kind"], filled)
@@ -269,6 +299,13 @@ def handle(text, session_raw, *, core, answerer, now, phrase_enabled=False, phra
         if len(amts) == 1:
             S.set_slot(sess, "salary_one_employee", next(iter(amts)))
             diag["correction_override"] = next(iter(amts))
+    # A PAYROLL TOTAL THE MESSAGE ITSELF STATES (v21 PC5): the frame dropped it or filed it as one employee's salary, and the SDL verdict then came without its amount.
+    tot = stated_payroll_total(text) if frame.get("topic") == "sdl" else None
+    if tot is not None and sess["slots"].get("payroll_total") != tot:
+        S.set_slot(sess, "payroll_total", tot)
+        diag["payroll_total_read"] = tot
+    if tot is not None and sess["slots"].get("salary_one_employee") == tot:
+        S.set_slot(sess, "salary_one_employee", None)
     merged = dict(sess["slots"])
     # a stated zero headcount ("sina wafanyakazi") is a slot the model may have missed: read it deterministically
     if frame.get("topic") == "sdl" and swn.states_no_employees(text) and not re.search(r"\d", text) and swn.sole_headcount(text) is None:   # a stated zero also CORRECTS a remembered count

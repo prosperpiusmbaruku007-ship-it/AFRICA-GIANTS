@@ -30,6 +30,9 @@ def _distance(a, b):
 def _nearest(word):
     if len(word) < 6 or word in _TARGETS or word in _REAL:
         return None
+    for i in range(1, len(word)):                            # ONE doubled letter ("msshahara") is the plainest slip: undo it before measuring distance, where it can tie with another target
+        if word[i] == word[i - 1] and word[:i] + word[i + 1:] in _TARGETS:
+            return word[:i] + word[i + 1:]
     best = []
     for target, limit in _TARGETS.items():
         if abs(len(word) - len(target)) > limit:

@@ -33,6 +33,7 @@ ROUTES = [
     ("nina wafanyakazi ishirini na 5, mishahara jumla milioni 10, sdl ni ngapi", "sdl", "350,000"),
     ("mshara wa laki nane paye ni ngapi", "paye", "78,000"),
     ("mshahhara wa laki nane paye ni ngapi", "paye", "78,000"),
+    ("msshahara wa laki nane paye ni ngapi", "paye", "78,000"),                                           # one letter from both mshahara and mishahara
 ]
 
 
