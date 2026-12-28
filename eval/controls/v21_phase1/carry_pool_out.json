@@ -1,0 +1,57 @@
+{
+ "understand": {
+  "AB": 338,
+  "AN": 36,
+  "CV": 2436,
+  "RT": 800,
+  "SC": 500,
+  "SF": 2222,
+  "TN": 169,
+  "U": 2466
+ },
+ "answer_stale": {
+  "AN": 8597,
+  "CV": 152,
+  "H": 2326,
+  "SC": 20,
+  "TN": 206
+ },
+ "answer_healthy": {
+  "AN": 5305,
+  "CV": 192,
+  "H": 2317,
+  "SC": 30,
+  "SF": 10,
+  "TN": 93
+ },
+ "answer_healthy_by_nfacts_covers": {
+  "1f/abstain": 651,
+  "1f/answer": 1663,
+  "2f/abstain": 800,
+  "2f/answer": 4221,
+  "3f/abstain": 65,
+  "3f/answer": 547
+ },
+ "answer_healthy_register": {
+  "None": 4728,
+  "business_market": 1817,
+  "formal": 747,
+  "rural": 15,
+  "rural_conversational": 640
+ },
+ "do_not_carry": {
+  "AN": 10
+ },
+ "unique_rows_by_first_version": {
+  "qwen17": 13453,
+  "qwen17_v18": 9358,
+  "qwen17_v19": 3631,
+  "qwen17_v20": 1783
+ },
+ "unique_rows_total": 28225,
+ "served_index_rows": 381,
+ "understand_TOTAL": 8967,
+ "answer_healthy_TOTAL": 7947,
+ "answer_stale_TOTAL": 11301,
+ "do_not_carry_TOTAL": 10
+}
