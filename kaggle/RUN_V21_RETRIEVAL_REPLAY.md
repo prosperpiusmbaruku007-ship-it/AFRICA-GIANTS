@@ -4,7 +4,7 @@
 It changes nothing and deploys nothing. It uploads one JSON (ids, keys, ranks, scores; no question or fact text) to the private `prospAprospA007/africa-giants-diagnostics-private`, path `v21_phase1/retrieval_replay_v21.json`.
 Bars and how they are read, fixed before the run: `docs/decisions/2026-12-28_v21_replay_prerun.md`.
 
-**Before running:** the branch `v21-t1` must be on GitHub (or merged to main).
+**Before running:** (1) the alias wordings of arms VA and SA must have their verdicts: `docs/decisions/2026-12-28_v21_replay_alias_review.md`; if a verdict changes a wording, the cell is pinned to a new commit first. (2) the pinned commit must be on GitHub.
 
 ## The cell
 ```python
@@ -17,13 +17,15 @@ def sh(args, cwd=None):
     return p.wait()
 
 URL = 'https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git'
+PIN = 'e7043b72137b3ba3347751b31b1cac0f09c55dcd'      # the one commit this cell runs
 SCRIPT = 'eval/controls/v21_phase1/replay_retrieval_v21.py'
 os.chdir('/kaggle/working')
 if not os.path.isdir('AFRICA-GIANTS'):
     assert sh(['git', 'clone', URL]) == 0, 'clone failed'
 os.chdir('AFRICA-GIANTS')
-if not os.path.isfile(SCRIPT):
-    assert sh(['git', 'checkout', 'v21-t1']) == 0, 'the branch v21-t1 is not on GitHub yet'
+assert sh(['git', 'fetch', '-q', 'origin']) == 0, 'fetch failed'
+assert sh(['git', 'checkout', '-q', '--detach', PIN]) == 0, 'the pinned commit is not on GitHub'
+assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == PIN, 'this is not the pinned commit'
 assert os.path.isfile(SCRIPT), 'the clone lacks the replay script'
 sh(['git', 'log', '--oneline', '-1'])
 assert sh([sys.executable, '-m', 'pip', '-q', 'install', 'sentence-transformers', 'huggingface_hub']) == 0
@@ -34,4 +36,4 @@ print('REPLAY EXIT CODE', rc, '(0 = measured and uploaded; 3 = it did not reprod
 ## What to relay
 Copy these printed lines back: the commit line, `R24 agreement with the recorded run`, the four arm lines (`V`, `VA`, `S`, `SA`) each with its `PC1` line, `FIRST ARM CLEARING EVERY BAR`, the `uploaded ...` line, and `REPLAY EXIT CODE`. If the code is 3, relay the agreement line only. If it is anything else, relay the last 20 lines.
 
-**Expected now:** every arm says `(e) 1 open` and `ALL BARS NOT PASSED` until the anchor in section 4 of the pre-run note is decided. The other bars are still the result.
+**Expected now:** `(e) 0 open` in every arm (the anchor was fixed before the run: `docs/decisions/2026-12-28_v21_guard_anchor.md`).

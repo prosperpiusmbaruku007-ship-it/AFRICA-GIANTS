@@ -175,3 +175,30 @@ def test_importing_the_replay_loads_no_model():
     src = open(os.path.join(D, "replay_retrieval_v21.py"), encoding="utf-8").read()
     head = src.split("def main(")[0]
     assert "SentenceTransformer(" not in head and "reconfigure" not in head
+
+
+PINNED_FILES = ["eval/controls/v21_phase1/replay_retrieval_v21.py", "eval/controls/v21_phase1/replay_inputs_v21.json", "kaggle/regenerate_rag_e5.py", "scripts/v21_index_freeze.py", "scripts/v21_index_freeze.json",
+                "scripts/v21_index_rows.py", "scripts/v21_index_rows.json", "scripts/v20_retrieval_passages.json", "scripts/precompute_rag_embeddings.py", "docs/answer_statements/v21_g1_facts_draft.json", "chike/core_v2/phrase.py", "chike/served_dedupe.py"]
+
+
+def test_the_run_note_pins_a_commit_whose_replay_files_are_the_current_ones():
+    """The founder's cell runs ONE named commit. If a file that decides the result changes later, this fails until the cell is pinned again (and the change is approved)."""
+    import re
+    import subprocess
+    root = os.path.normpath(os.path.join(D, "..", "..", ".."))
+    cell = open(os.path.join(root, "kaggle", "RUN_V21_RETRIEVAL_REPLAY.md"), encoding="utf-8").read()
+    pins = re.findall(r"^PIN = '([0-9a-f]{40})'", cell, re.M)
+    assert len(pins) == 1 and "['git', 'checkout', '-q', '--detach', PIN]" in cell and "== PIN" in cell
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    for f in PINNED_FILES:
+        r = subprocess.run(["git", "show", pins[0] + ":" + f], cwd=root, env=env, capture_output=True)
+        assert r.returncode == 0, (f, r.stderr[-200:])
+        assert r.stdout.replace(b"\r\n", b"\n") == open(os.path.join(root, f), "rb").read().replace(b"\r\n", b"\n"), "%s changed since the pinned commit: pin the cell again" % f
+
+
+def test_the_alias_review_lists_exactly_the_wordings_the_replay_would_use():
+    import re
+    root = os.path.normpath(os.path.join(D, "..", "..", ".."))
+    doc = open(os.path.join(root, "docs", "decisions", "2026-12-28_v21_replay_alias_review.md"), encoding="utf-8").read()
+    seen = {b.split("`")[0]: re.findall(r"^\| \d+ \| (.+?) \| ", b, re.M) for b in doc.split("## `")[1:]}
+    assert len(seen) == 12 and seen == json.load(open(os.path.join(D, "replay_inputs_v21.json"), encoding="utf-8"))["alias_candidates"]
