@@ -1,0 +1,280 @@
+{
+ "_what": "INPUTS of the v21 retrieval replay (eval/controls/v21_phase1/replay_retrieval_v21.py), written and committed BEFORE the run. targets: any one expected key in the top 4 AND shown. multi_limb: every limb needs one of its keys shown; reported separately, gates PC1, never the index. alias_candidates: DRAFT retrieval-only wordings (never served) for arms P2 / P3; NOT approved, they enter no index until the founder approves them. register_wordings: 3 real-user-register questions per new fact, authored by Claude Code before the run; NOT in any embedded passage.",
+ "date": "2026-12-28",
+ "targets": {
+  "eval_029": {
+   "family": "A",
+   "expected": [
+    "vat_refund_when"
+   ],
+   "why": "hand-mapped 2026-12-28 from the 2026-12-24 note 'refund / carry forward'"
+  },
+  "eval_065": {
+   "family": "A",
+   "expected": [
+    "efd_approved_supplier_verification"
+   ],
+   "why": "recorded map"
+  },
+  "eval_076": {
+   "family": "A",
+   "expected": [
+    "tin_apply_deadline",
+    "tin_apply_duty_scope"
+   ],
+   "why": "recorded map"
+  },
+  "eval_108": {
+   "family": "A",
+   "expected": [
+    "nssf_penalty",
+    "nssf_payment_deadline"
+   ],
+   "why": "hand-mapped 2026-12-28 from the note '5% per month'"
+  },
+  "eval_154": {
+   "family": "A",
+   "expected": [
+    "gn487a_visa_revocation"
+   ],
+   "why": "recorded map"
+  },
+  "eval_145": {
+   "family": "A",
+   "expected": [
+    "gn487a_penalty_citizen_facilitator",
+    "gn487a_license_lending_is_facilitation",
+    "gn487a_msaidizi_definition"
+   ],
+   "why": "recorded map (rank 4, not shown)"
+  },
+  "eval_224": {
+   "family": "A",
+   "expected": [
+    "tra_vat_registration_online",
+    "vat_late_registration_penalty"
+   ],
+   "why": "recorded map; vat_apply_within_30_days also answers the question but is NOT added, because adding a key would loosen the bar"
+  },
+  "eval_003": {
+   "family": "B",
+   "expected": [
+    "vat_registration_threshold_six_months"
+   ],
+   "why": "recorded map"
+  },
+  "eval_151": {
+   "family": "B",
+   "expected": [
+    "gn487a_prohibited_activity_2"
+   ],
+   "why": "recorded map"
+  },
+  "eval_164": {
+   "family": "B",
+   "expected": [
+    "gn487a_penalty_noncitizen",
+    "gn487a_visa_revocation"
+   ],
+   "why": "recorded map"
+  },
+  "eval_058": {
+   "family": "B",
+   "expected": [
+    "efd_customer_must_demand_receipt"
+   ],
+   "why": "hand-mapped 2026-12-28 from the note 'the receipt holder must demand it'"
+  },
+  "eval_057": {
+   "family": "B",
+   "expected": [
+    "efd_device_failure_steps"
+   ],
+   "why": "hand-mapped 2026-12-28 from the note 'report then manual receipts'"
+  },
+  "eval_166": {
+   "family": "B",
+   "expected": [
+    "gn487a_penalty_noncitizen",
+    "gn487a_visa_revocation"
+   ],
+   "why": "recorded map"
+  },
+  "eval_080": {
+   "family": "C",
+   "expected": [
+    "brela_what_is_brela"
+   ],
+   "why": "the authored definitional row (plan C3); the 2026-12-19 keys are not counted"
+  }
+ },
+ "multi_limb": {
+  "eval_027": [
+   [
+    "vat_withholding_formula_correct"
+   ]
+  ],
+  "eval_235": [
+   [
+    "nssf_retirement_age",
+    "pensionable_age"
+   ],
+   [
+    "minimum_monthly_contributions_for_retirement_pension",
+    "nssf_retirement_age"
+   ]
+  ],
+  "eval_326": [
+   [
+    "paye_bands_monthly_2025_26",
+    "paye_bands_with_examples"
+   ],
+   [
+    "paye_nonresident_flat_rate"
+   ]
+  ],
+  "eval_332": [
+   [
+    "gn487a_prohibited_activity_1",
+    "gn487a_wholesale_retail_exceptions",
+    "gn487a_wholesale_retail_meaning"
+   ],
+   [
+    "gn487a_penalty_noncitizen"
+   ],
+   [
+    "gn487a_penalty_citizen_facilitator",
+    "gn487a_msaidizi_definition"
+   ]
+  ]
+ },
+ "alias_candidates": {
+  "vat_refund_when": [
+   "input VAT kubwa kuliko output VAT",
+   "VAT ya manunuzi (pembejeo) ni nyingi kuliko ya mauzo (matokeo)",
+   "VAT ya ziada inarudishwa au inabebwa mbele"
+  ],
+  "efd_approved_supplier_verification": [
+   "napata wapi mashine ya EFD",
+   "kununua EFD kwa duka jipya",
+   "EFD machine inauzwa na nani"
+  ],
+  "tin_apply_duty_scope": [
+   "nimesajili BRELA, nahitaji TIN pia",
+   "kampuni imesajiliwa lakini haina TIN",
+   "TIN ni lazima hata kama nina cheti cha BRELA"
+  ],
+  "nssf_penalty": [
+   "riba ya NSSF kwa kuchelewa",
+   "michango ya NSSF imechelewa, natozwa ngapi",
+   "NSSF late payment interest"
+  ],
+  "gn487a_visa_revocation": [
+   "kibali cha mgeni kinafutwa lini",
+   "residence permit ya mgeni kufutwa kwa biashara iliyozuiwa",
+   "mgeni akivunja GN 487A anapoteza visa"
+  ],
+  "gn487a_license_lending_is_facilitation": [
+   "Mtanzania kusajili biashara kwa niaba ya mgeni",
+   "mgeni kutumia jina la raia kufungua biashara",
+   "biashara ya mgeni kwa jina la rafiki raia"
+  ],
+  "tra_vat_registration_online": [
+   "nimevuka kizingiti cha VAT nianzie wapi",
+   "hatua za kusajili VAT",
+   "mauzo yamepita kiwango cha VAT, nifanye nini kwanza"
+  ],
+  "vat_registration_threshold_six_months": [
+   "kizingiti cha VAT cha nusu mwaka",
+   "mauzo ya miezi sita VAT ni kiasi gani",
+   "VAT miezi 6 milioni ngapi"
+  ],
+  "gn487a_prohibited_activity_2": [
+   "mgeni kuwa wakala wa M-Pesa au Tigo Pesa",
+   "asiye raia kufungua kibanda cha mobile money",
+   "foreigner mobile money agent Tanzania"
+  ],
+  "gn487a_penalty_noncitizen": [
+   "mgeni mwenye duka lililozuiwa anaadhibiwaje",
+   "faini na kibali kwa mgeni aliyevunja GN 487A",
+   "mgeni akishalipa faini ya GN 487A anaruhusiwa kuendelea"
+  ],
+  "efd_customer_must_demand_receipt": [
+   "mteja ana haki ya kupewa risiti",
+   "mnunuzi anaweza kudai risiti ya EFD dukani",
+   "duka limekataa kunipa risiti"
+  ],
+  "efd_device_failure_steps": [
+   "naweza kuendelea kuuza EFD ikiwa mbovu",
+   "EFD imekufa, niuze bila mashine",
+   "kuomba ruhusa TRA EFD ikiharibika"
+  ]
+ },
+ "register_wordings": {
+  "vat_unregistered_cannot_charge_vat": [
+   "sina VAT namba, naeza ongeza 18% kwa risiti ya mteja?",
+   "nauza bila kusajiliwa vat, nikichaji VAT ni sawa?",
+   "biashara ndogo sijaregister VAT, nichaji VAT kwa invoice?"
+  ],
+  "vat_output_tax_meaning": [
+   "output vat ni kitu gani boss",
+   "vat ya matokeo na ya pembejeo zinatofautianaje jamani",
+   "nimeona output tax kwenye return, maana ake nini"
+  ],
+  "vat_rolling_twelve_months_meaning": [
+   "hiyo miezi 12 ya VAT wanahesabu vip",
+   "rolling 12 months ya vat ndo nini",
+   "mauzo ya mwaka ya vat yanaanzia january au mwezi wowote"
+  ],
+  "vat_withholding_none_when_no_vat_charged": [
+   "supplier wangu hana VAT, nikate withholding ya vat ngapi",
+   "ankara haina vat, kuna vat ya kuzuia hapo?",
+   "nimenunua kwa mtu hajaregister vat, nizuie asilimia ngap"
+  ],
+  "efd_transmits_to_tra_automatically": [
+   "efd inajituma yenyewe tra au natuma mimi",
+   "je tra wanaona mauzo yng kwa mashine ya efd",
+   "mashine ya risiti inaconnect na tra automatic?"
+  ],
+  "efd_how_tra_finds_non_issuers": [
+   "tra watajuaje kama sitoi risiti",
+   "nisipotoa risiti tra wananikamataje",
+   "tra wanafanyaje kujua duka halitoi efd"
+  ],
+  "brela_search_name_before_registering": [
+   "nataka kucheck jina la biashara brela kama lipo",
+   "jina la kampuni nalolitaka limeshachukuliwa? nacheki wapi",
+   "kusearch jina brela kabla ya kuregister"
+  ],
+  "brela_what_is_brela": [
+   "brela ndo nini",
+   "brela wanahusika na nn hasa",
+   "hawa brela kazi yao nini"
+  ],
+  "nssf_employer_registration_documents": [
+   "nataka kuregister NSSF kama mwajiri, nilete documents gani",
+   "form ya NSSF ya mwajiri inataka viambatanisho gani",
+   "kuandikisha kampuni nssf karatasi zipi zinatakiwa"
+  ],
+  "nssf_director_liability_unpaid_contributions": [
+   "kampuni haijalipa nssf, director anaweza shtakiwa?",
+   "mimi ni director, nssf isipolipwa nafungwa mimi?",
+   "deni la nssf la kampuni linamhusu mkurugenzi?"
+  ],
+  "gn605a_underpayment_what_to_do": [
+   "nimekuwa nalipa chini ya kima cha chini tangu january, nirekebishe vp",
+   "nimewalipa wafanyakazi pungufu ya minimum wage, nifanyeje",
+   "mshahara niliowapa ni chini ya GN 605A, niwarudishie tofauti?"
+  ],
+  "gn605a_underpayment_legal_consequences": [
+   "nikilipa chini ya minimum wage nafanywa nn",
+   "mwajiri analipa chini ya kima cha chini, sheria inamfanya nini",
+   "kulipa mshahara mdogo kuliko wa serikali adhabu yake ipi"
+  ],
+  "gn487a_wholesale_retail_meaning": [
+   "jumla na rejareja ni tofauti gani kwa wageni",
+   "wholesale na retail kwa GN 487A zinamaanisha nini",
+   "mgeni akiuza jumla si rejareja inaruhusiwa?"
+  ]
+ }
+}

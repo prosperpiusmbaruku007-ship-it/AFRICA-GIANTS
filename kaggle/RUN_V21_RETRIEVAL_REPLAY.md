@@ -1,0 +1,37 @@
+# v21 retrieval replay: NOT RUN (the founder runs it on Kaggle CPU)
+
+**Accelerator: None. Internet: On. Secret attached: `AFRICA_GIANTS`. One cell.** No GPU cost (R46); about 2,200 short CPU encodings, some minutes.
+It changes nothing and deploys nothing. It uploads one JSON (ids, keys, ranks, scores; no question or fact text) to the private `prospAprospA007/africa-giants-diagnostics-private`, path `v21_phase1/retrieval_replay_v21.json`.
+Bars and how they are read, fixed before the run: `docs/decisions/2026-12-28_v21_replay_prerun.md`.
+
+**Before running:** the branch `v21-t1` must be on GitHub (or merged to main).
+
+## The cell
+```python
+import os, sys, subprocess
+
+def sh(args, cwd=None):
+    p = subprocess.Popen(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    for line in p.stdout:
+        print(line, end='')
+    return p.wait()
+
+URL = 'https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git'
+SCRIPT = 'eval/controls/v21_phase1/replay_retrieval_v21.py'
+os.chdir('/kaggle/working')
+if not os.path.isdir('AFRICA-GIANTS'):
+    assert sh(['git', 'clone', URL]) == 0, 'clone failed'
+os.chdir('AFRICA-GIANTS')
+if not os.path.isfile(SCRIPT):
+    assert sh(['git', 'checkout', 'v21-t1']) == 0, 'the branch v21-t1 is not on GitHub yet'
+assert os.path.isfile(SCRIPT), 'the clone lacks the replay script'
+sh(['git', 'log', '--oneline', '-1'])
+assert sh([sys.executable, '-m', 'pip', '-q', 'install', 'sentence-transformers', 'huggingface_hub']) == 0
+rc = sh([sys.executable, '-X', 'utf8', SCRIPT])
+print('REPLAY EXIT CODE', rc, '(0 = measured and uploaded; 3 = it did not reproduce the recorded run: read nothing; anything else = an error)')
+```
+
+## What to relay
+Copy these printed lines back: the commit line, `R24 agreement with the recorded run`, the four arm lines (`V`, `VA`, `S`, `SA`), `FIRST ARM CLEARING EVERY BAR`, the `uploaded ...` line, and `REPLAY EXIT CODE`. If the code is 3, relay the agreement line only. If it is anything else, relay the last 20 lines.
+
+**Expected now:** every arm says `(e) 1 open` and `ALL BARS NOT PASSED` until the anchor in section 4 of the pre-run note is decided. The other bars are still the result.

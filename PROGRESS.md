@@ -25929,3 +25929,10 @@ Record: `docs/decisions/2026-12-28_v21_g1_verdicts.md`. 10 facts approved as wri
 - **Quotes NOT re-verified after the edits:** the cached source documents (`data/source_documents/`, gitignored) are absent from a cloud clone, so `v21_g1_facts.py verify` cannot run there. The quotes themselves did not change. Must print OK before the index freeze.
 - **FOUND: both git hooks were committed non-executable (100644).** Linux git skips such a hook with only a hint, so a push from ANY cloud clone (v21-t3 and v21-t4 included) would have run no gate. Fixed on v21-t1 (mode 100755) with a planted test. Until those branches carry the fix, run `chmod +x .githooks/*` in their clones.
 - `.gitattributes`: two sha-pinned files are now checked out with CRLF, as their recorded pins hold.
+
+## 2026-12-28 (v21 T1 resumed, branch v21-t1): fact 7 re-worded, the v21 index TEXT frozen, the retrieval replay written with its bars (NOT RUN, nothing deployed)
+- **The quotes of the 13 facts are now re-verified:** `v21_g1_facts.py verify` prints OK (13 facts, 51 quotes) against the 136 cached sources (private `chike-sources` repo, every sha256 equal to `MANIFEST.json`). It first failed on two quotes only because Linux `pdftotext` prints the letter pair "fi" as one ligature character; the reader now maps ligatures.
+- Fact 7: the asking wording that made a price claim is replaced and batch 25 re-pinned.
+- **Freeze:** `scripts/v21_index_freeze.json` pins 396 rows (383 landed + 13). Text frozen; vectors stay a PLAN until the replay bars pass.
+- **Replay:** `eval/controls/v21_phase1/replay_retrieval_v21.py`, run note `kaggle/RUN_V21_RETRIEVAL_REPLAY.md`, readings fixed before the run in `docs/decisions/2026-12-28_v21_replay_prerun.md`. The founder runs it on Kaggle CPU.
+- **Bar (e) already fails, found offline:** the regen guard "Zero-rated input VAT" is anchored on `input vat`, which the new `vat_output_tax_meaning` also contains. The regen is an R10 file: the proposed anchor waits for the founder.
