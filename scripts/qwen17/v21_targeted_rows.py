@@ -5,8 +5,12 @@ It also holds the rule that the alias wordings never enter training data: a v21 
 import json
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import v21_g0                                                               # noqa: E402
+
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 INPUTS = os.path.join(REPO, "eval", "controls", "v21_phase1", "replay_inputs_v21.json")
 # dropped or replaced by the verdicts of 2026-12-28: drafted from the same gate rows, so they are barred from training too
@@ -15,6 +19,7 @@ REJUDGE_FIRST = {"eval_076": "gate answer conflicts with tra_company_return_file
 
 
 def _inputs():
+    v21_g0.require_g0()                                                     # used by the v21 build and by stage 2, so it passes the G0 gate like every v21 step
     with open(INPUTS, encoding="utf-8") as f:
         return json.load(f)
 
