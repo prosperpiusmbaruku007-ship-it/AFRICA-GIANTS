@@ -168,3 +168,16 @@ def test_hooks_path_is_configured_in_this_working_copy():
     assert configured == '.githooks', (
         f'core.hooksPath is {configured!r}, so {HOOK} is INERT in this clone. '
         f'Run python scripts/install_hooks.py')
+
+
+def _hook_modes():
+    out = subprocess.run(["git", "ls-files", "-s", ".githooks"], capture_output=True, text=True).stdout
+    return {ln.split("\t")[1]: ln.split()[0] for ln in out.splitlines() if "\t" in ln}
+
+
+def test_the_hooks_are_committed_executable():
+    """2026-12-28: both hooks were committed as 100644. Git for Windows runs them anyway; Linux git prints a hint and SKIPS a non-executable hook, so every push from a cloud clone would have run no gate
+    and exited 0 (R26: perfect logic, called by nothing). The mode in the git index is what a fresh clone gets, so that is what is asserted."""
+    modes = _hook_modes()
+    assert {".githooks/pre-commit", ".githooks/pre-push"} <= set(modes), modes
+    assert {k: m for k, m in modes.items() if m != "100755"} == {}
