@@ -26011,3 +26011,10 @@ Founder / advisor verdicts on the 40-row sheet recorded in the sheet and in `doc
 - From the pool of approved questions: 1,476 had an out-of-date reply; 843 have no near copy among old questions; 831 remained after the group / multi-part checks. Read one by one against today's fact: 679 replies kept, 45 left out (the fact does not answer the question), 107 refused by the audits (most need a qualifier or a second limb).
 - **Of the 679, 269 are the same question as a reserve UNDERSTAND row** and are left out under the literal rule. The first build missed this (537 rows): the near-copy index folds identical texts into one. Caught by its own test, fixed. 36 more had no free cell (same reply over the same facts, or the fact's cells are full).
 - `efd`, `dividend`, `company_annual_return_deadline`, `maternity`, `Zanzibar PAYE` and `provisional tax` questions are refused most often because audit A10 wants a source or a "confirm" line the fact carries elsewhere; they need authored replies, listed in the JSON under `refused_by_the_audit`.
+
+
+## 2026-12-28 (T3): builder 3 (NEW drafts), first batch
+**187 NEW safety hard negatives, 113 real-user by the detector (60%)**: `docs/v21_new_rows/safety_hard_neg_01.txt` -> `scripts/qwen17/v21_new_rows.py` -> `datasets/v21_parts/drafts/new_understand.jsonl`, `v21_gate_read: false`. One failing row stops the build with its reason. Chosen first because the family is written new by rule and depends on no fact.
+- The detector is narrower than a reader: the first wording measured 52 of 187, though most rows were plainly casual. The WORDING was changed (typing slips, slang, no final question mark), never the detector. The register floors therefore cost more authoring than the row counts suggest.
+- **Position: 7,046 of 15,200 rows exist** (5,156 carried, 1,329 re-rendered, 374 reply-renewed drafts, 187 new drafts); **8,154 to write, at least 4,079 real-user.**
+- Not built yet: `build_v21_dataset.py` (assembly with the 15,000 floor, 20.0% abstain, register floors, unread drafts excluded). Rows on T1's 13 new facts wait for T1's freeze to reach main.
