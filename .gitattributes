@@ -28,3 +28,7 @@ docs/review/pilot_samples_for_review_v2.md text eol=lf
 datasets/qwen17_pilot_v21p2_A/*.jsonl text eol=lf
 datasets/qwen17_pilot_v21p2_B/*.jsonl text eol=lf
 docs/pilot2_replay_manifest.json text eol=lf
+# 2026-12-28: valid_relabel_report_2026_12_15.json pins this script by its raw bytes as checked out on the Windows PC (CRLF, sha 2e10aefd...); a Linux clone must have the same bytes
+scripts/qwen17/relabel_old_conflicts.py text eol=crlf
+# same reason: eval/results/gate_key_sidecar_2026_12_10.json pins the CRLF bytes (90f857dc...); on an LF clone the sidecar refused to apply
+eval/accuracy_gate/eval_questions_001.jsonl text eol=crlf
