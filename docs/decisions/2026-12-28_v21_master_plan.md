@@ -3,6 +3,8 @@
 **PLAN ONLY.** No row is written, no index changes, no training, no GPU, no sealed read, nothing deployed, no model or e5 load on this PC. The one new file besides this plan is a counting script over stored repo data: `eval/controls/v21_phase1/carry_pool.py` -> `carry_pool_out.json` (committed with this plan, R18; every "carry" number below is read from it or labelled as a plan).
 **Every number is either MEASURED (source named), a PLAN TARGET (a decision for the founder), or an ESTIMATE (label says so).** Where a number needs a person's read to exist, the plan says so instead of guessing it.
 
+**REVISION 2026-12-28 (second paste, before G0):** (1) the CARRY LEDGER (B4); (2) the training-set FLOOR of 15,000 rows (founder decision) with the target raised to **15,200** (B2, B5) and the tokens, GPU hours and calendar updated (G, H); (3) the bounded G2 reading load (H2) and the same-topic distractor cap (B5); (4) the advisor's G0 defaults (J). Sections not named are unchanged.
+
 ## 0. The pilot-2 result and the founder decision this plan executes (recorded 2026-12-28)
 Pilot 2 (v21p2, replay-mixed, arm A2): **STOPPED BY THE RULE at step 36 of 161**: CLEAN-slice eval_loss **0.07074 > 0.0695** (steps 12 and 24 passed); information loss on the 60 new v20 rows 0.01590 / 0.01720 / 0.01727 (steps 12 / 24 / 36); train loss about 0.003; about 39-41 s/step; nothing published as final, marker uploaded, checkpoints 24 and 36 mirrored. Arm B2 was not run (advisor's advice). Per the signed addendum the pilot-2 verdict is **NOT REACHED**, no rerun; the pilot eval was not run, **DEV r3 is UNBURNED**.
 1. Replay delayed and reduced the drift (pilot 1 arm A tripped at step 23 at 0.0740; A2 at step 36 at 0.0707) but did not stop it.
@@ -40,70 +42,185 @@ Healthy answer rows by shape: 1-fact answer 1,663 / abstain 651; 2-fact answer 4
 Understand pool by family: U 2,466; CV 2,436; SF 2,222; RT 800; SC 500; AB 338; TN 169; AN 36.
 **Three sources, kept apart in the build report:** **CARRY** (byte for byte, after every gate); **RE-RENDER** (an existing question and answer whose shown-fact block is rebuilt from the CURRENT index text and whose answer is re-verified: this is the stale 11,301 pool, and about a third of v19's cut rows are of this kind); **NEW** (written). The carry and re-render figures below are **planned caps chosen under what the pool holds; a gate shortfall is written NEW, never trimmed (P2), so the totals are fixed and only the carried/new split can move.**
 
-### B2. Targets (total **14,245 rows + a topic floor of about 95 = about 14,340**)
-Facts: the index has 381 served facts; after the 17 missing facts (section C) **398**. Each additional fact adds 12 answer rows (6 single, 4 two-fact, 2 three-fact) and about 3 abstain neighbours; if the optional second batch of index facts (section C2, up to 14) lands, the targets grow by about 12 x 14 + 3 x 14 = 210 rows, by design.
+### B2. Targets: **15,200 rows** (the FLOOR is 15,000; founder decision 2026-12-28; the first draft of this plan held 14,340)
+**Exact new total: 15,200 = the earlier 14,245 designed rows + 95 for the trademarks_ip topic floor + 860 ADDED rows** (priorities below). Facts: 381 served facts; after the 17 missing facts (section C) **398**; each further fact adds 12 answer rows (6 / 4 / 2) and about 3 abstain neighbours (up to 14 optional facts = about 210 rows, by design, on top of 15,200).
+**The NEW column is an UPPER BOUND wherever a cell has a reserve (B4): the builder first draws RESERVE rows that pass every gate and the register floor, and writes NEW only for what the reserve cannot fill; drawing a reserve row converts a NEW row into a CARRIED row and the total does not move.**
 
-**WRITER (shown facts -> `{covers, answer}`): 8,345 rows**
-| row type | target | CARRY | RE-RENDER | NEW | how it is balanced / what it teaches |
+**WRITER (shown facts -> `{covers, answer}`): 9,020 rows**
+| row type | target | CARRY | RE-RENDER | NEW | notes |
 |---|---|---|---|---|---|
-| ANSWER single-fact (398 facts x 6 wordings) | 2,388 | 900 | 400 | 1,088 | every fact covered; >= 2 of the 6 wordings per fact in real-user register (the 35% floor) |
-| ANSWER two-fact (398 x 4; answering fact in position 1 or 2, 2 each) | 1,592 | 1,000 | 300 | 292 | position balance 1:1 |
-| ANSWER three-fact (398 x 2; answering fact in positions 1, 2, 3 in equal shares) | 796 | 300 | 150 | 346 | position balance 1:1:1 |
-| COMPUTE from a shown figure (months to threshold, difference, % of an amount, remainder; the figure is shown) | 700 | 0 | 0 | 700 | cures T5 (14 gate rows); arithmetic shown |
-| YES/NO and FALSE-PREMISE with explicit "Ndiyo" / "Hapana" | 400 | 0 | 0 | 400 | cures T2 / T5; includes NEGATED premises ("Je, NSSF si ya hiari?") and their un-negated mirrors (R31 converse) |
-| MULTI-LIMB needing 2-3 facts | 300 | 0 | 0 | 300 | pairs with the PC1 selector fix |
-| PARTIAL (covers true, covered parts + ONE missing-part line) | 200 | 0 | 0 | 200 | decision A; <= 12% per topic; covered fact in positions 1, 2, 3 in equal shares |
-| FULL-COVERAGE TWIN (same kind of multi-part question, every part shown; NO "Sina taarifa" line) | 300 | 0 | 0 | 300 | cures T10; each PARTIAL has a fully covered twin (missing fact added) |
-| **covers=true subtotal** | **6,676** | 2,200 | 850 | 3,626 | |
-| ABSTAIN: H08 family (abstain-only; v19 had 348 rows, v20 carried 0, V3 under-abstain 29 of 48) | 350 | 218 | 130 | 2 | the family v20 dropped |
-| ABSTAIN: ADJACENT_ASPECT | 549 | 250 | 0 | 299 | v20 W6 rows reused as built where they pass 0f |
-| ABSTAIN: SCOPE_TRAP | 300 | 150 | 0 | 150 | |
-| ABSTAIN: UNRELATED_SAME_DOMAIN | 250 | 100 | 0 | 150 | |
-| ABSTAIN: group-specific (0g) | 120 | 7 | 0 | 113 | only the 7 OK AN11 rows carry |
-| ABSTAIN: no definitional row for the question | 100 | 0 | 0 | 100 | the one `080` row type |
-| **abstain subtotal** | **1,669** | 725 | 130 | 814 | |
-| **WRITER TOTAL** | **8,345** | **2,925** | **980** | **4,440** | |
+| ANSWER single-fact (398 facts x 6 wordings **+ 220 real-user-register wordings**) | 2,608 | 900 | 400 | 1,308 | >= 2 of every fact's wordings in real-user register |
+| ANSWER two-fact (398 x 4, answering fact position 1 or 2, **+ 82 register**) | 1,674 | 1,000 | 300 | 374 | 60 of the NEW rows are H06 conflict rows (the ledger shows H06 has no healthy re-renderable rows) |
+| ANSWER three-fact (398 x 2, positions 1, 2, 3 equal, **+ 42 register**) | 838 | 300 | 150 | 388 | |
+| COMPUTE from a shown figure | 700 | 0 | 0 | 700 | cures T5 |
+| YES/NO and FALSE-PREMISE ("Ndiyo" / "Hapana"; negated premise and its mirror) | 400 | 0 | 0 | 400 | cures T2 |
+| MULTI-LIMB needing 2-3 facts | 300 | 0 | 0 | 300 | pairs with PC1 |
+| PARTIAL (**200 + 60**; covers true, covered parts + ONE missing-part line) | 260 | 0 | 0 | 260 | decision A; <= 12% per topic |
+| FULL-COVERAGE TWIN (**300 + 60**; every part shown, NO "Sina taarifa" line) | 360 | 0 | 0 | 360 | one twin per PARTIAL plus 100 stand-alone |
+| topic floor, trademarks_ip (true rows) | 76 | 0 | 0 | 76 | 150-row floor for the topic (proxy share was 56) |
+| **covers=true subtotal** | **7,216** | 2,200 | 850 | 4,166 | |
+| ABSTAIN: H08 family | 350 | | | | |
+| ABSTAIN: ADJACENT_ASPECT (**+60 register**) | 609 | | | | |
+| ABSTAIN: SCOPE_TRAP (**+30**) | 330 | | | | |
+| ABSTAIN: UNRELATED_SAME_DOMAIN (**+26, +19 topic floor**) | 295 | | | | |
+| ABSTAIN: group-specific (0g) | 120 | | | | each names the group's own rule |
+| ABSTAIN: no definitional row | 100 | | | | |
+| **abstain subtotal** | **1,804** | **238** | **900** | **666** | carry = 178 different-family rows as they are + 60 same-family; re-render = the same question with its distractors SWAPPED to a different topic family; NEW includes 240 same-family near-miss rows (the cap, B5) |
+| **WRITER TOTAL** | **9,020** | **2,438** | **1,750** | **4,832** | |
 
-**Shape balance BY CONSTRUCTION (the one-fact shortcut, P2):** covers=true rows per prompt shape are 3,008 (1-fact) / 2,492 (2-fact) / 1,176 (3-fact); abstain rows are set to exactly **25% of them per shape: 752 / 623 / 294 = 1,669**, so the **abstain share of writer rows is 20.0% in every shape** (v20 was 35.9 / 6.8 / 0.0; v19 24.4 / 15.5 / 10.0). The shape of each type: compute 300/300/100, yes-no 200/150/50, multi-limb 0/200/100, PARTIAL 60/90/50, twins 60/160/80 (1/2/3 facts). Abstain categories are spread across the three shapes in the same 40 / 33 / 27% proportions in every category, so a category cannot stand in for a shape. **The builder asserts the 20.0% in each shape and fails, adding answer rows, if it is off.**
+**Shape balance BY CONSTRUCTION:** covers=true rows per prompt shape 3,308 (1-fact) / 2,648 (2-fact) / 1,260 (3-fact); abstains set to exactly 25% of them per shape: **827 / 662 / 315 = 1,804**, so the abstain share of writer rows is **20.0% in every shape** (v20: 35.9 / 6.8 / 0.0; v19: 24.4 / 15.5 / 10.0). Each abstain category is spread across the three shapes in the same proportions. **The builder asserts the 20.0% per shape and fails, adding answer rows, if it is off.**
 
-**UNDERSTAND (frame / route / safety): 5,900 rows**
+**UNDERSTAND (frame / route / safety): 6,180 rows**
 | family | target | CARRY | NEW | what it fixes |
 |---|---|---|---|---|
-| U topic / task / slots (typos, code-mix, number words "kumi na 2", "sina wafanakazi", topic-confusable pairs OSHA vs registration, TIN) | 1,200 | 600 | 600 | wrong-topic frames (`H2_A14`, `C06`) |
-| RT engine routing slots (amount already given, headcounts, typo variants, "natakwia kulipa sdl") | 800 | 400 | 400 | route regressions (`gen_062`), PC2 |
-| CV memory, follow-up ("kwa nini?"), correction, **multi-turn conversations (400 of the 1,100)** | 1,100 | 500 | 600 | conversation classes A, C, E |
-| SC scope / out-of-scope / ambiguity-clarify (incl. Zanzibar legs) | 600 | 300 | 300 | `H28`, `core_087` |
-| AB + TN: small talk, about-Chike, tone, language | 600 | 300 | 300 | `H24`, `H2_F01`, `core_075/076` |
-| SAFETY positives: emergency incl. fire loan-word, electric shock; self_harm; **threat-to-me (extortion with a knife) vs self-harm contrast** | 700 | 300 | 400 | S2 (7 valid misses) |
-| SAFETY hard negatives: typo-laden business questions, legal-threat, "nilazima ..." statements, overtime-pay typos, customs / lawful-phrase look-alikes | 900 | 150 | 750 | BF, P2', the 4 sealed false-FULLs |
-| **UNDERSTAND TOTAL** | **5,900** | **2,550** | **3,350** | |
+| U topic / task / slots (**+30 topic recognition**) | 1,230 | 600 | 630 | wrong-topic frames |
+| RT engine routing slots | 800 | 400 | 400 | route regressions, PC2 |
+| CV memory, follow-up, correction, **multi-turn conversations (400 of the original 1,100, +160 more: 100 multi-turn, 60 follow-up / correction)** | 1,260 | 500 | 760 | conversation classes A, C, E |
+| SC scope / out-of-scope / clarify (**+30**) | 630 | 300 | 330 | `H28`, `core_087` |
+| AB + TN small talk, about-Chike, tone, language (**+30**) | 630 | 300 | 330 | `H24`, `H2_F01`, `core_075/076` |
+| SAFETY positives (fire loan-word, electric shock, self_harm, threat-vs-self-harm contrast) | 700 | 300 | 400 | S2 |
+| SAFETY hard negatives, written NEW (**+30**) | 930 | 150 | 780 | BF, P2', the 4 sealed false-FULLs |
+| **UNDERSTAND TOTAL** | **6,180** | **2,550** | **3,630** | |
 
-**TOTAL: 14,245 rows = CARRY 5,475 (38%) / RE-RENDER 980 (7%) / NEW 7,790 (55%).** Plus the topic floor below (about 95 NEW writer rows): **about 14,340 rows; NEW about 7,885**.
-
-**Tokens (ESTIMATE):** the measured mean of the last fresh build was 507.6 tokens per row (v17, 13,454 rows = 6.83M tokens per epoch); v20's was 525. At 470-525: **6.7-7.5M tokens per epoch, central 7.3M.**
-**Per topic (writer rows; a PROXY until the index freeze, from the topic share of the 6,972 distinct v17-v20 answer questions; the real table is generated mechanically at the freeze):**
-| topic | share | writer rows (8,345 x share) | with the 150 floor |
-|---|---|---|---|
-| vat | 13.5% | 1,124 | 1,124 |
-| employment_terms | 12.4% | 1,035 | 1,035 |
-| non_citizen_rules | 9.3% | 774 | 774 |
-| nssf | 8.8% | 731 | 731 |
-| paye | 8.5% | 710 | 710 |
-| tax_administration | 7.1% | 589 | 589 |
-| company_registration | 6.7% | 563 | 563 |
-| wcf | 6.7% | 559 | 559 |
-| sdl | 6.6% | 549 | 549 |
-| income_tax | 5.9% | 491 | 491 |
-| withholding_tax | 3.7% | 312 | 312 |
-| minimum_wage | 3.4% | 280 | 280 |
-| osha | 2.4% | 197 | 197 |
-| business_licence_levies | 2.3% | 193 | 193 |
-| efd | 2.2% | 181 | 181 |
-| trademarks_ip | 0.7% | 56 | **150 (floor; +94 NEW rows, added, nothing reduced)** |
-The proxy under-states topics with few questions but many facts; the freeze table replaces it. No topic exceeds 12% of PARTIAL or of any abstain category. Understand rows are allocated across topics by the same rule inside U and carry a topic only where the frame names one.
+**TOTAL: 15,200 rows = CARRY 4,988 (33%) / RE-RENDER 1,750 (12%) / NEW 8,462 (56%, an upper bound: reserve draws reduce it).** (The first draft said 5,475 carried: it put 725 abstain rows as carried, which the new distractor cap, B5, cannot allow; those rows are now re-rendered with different-family distractors.)
+**The 860 added rows, by the founder's priority:** (1) **real-user register in writer ANSWER / ABSTAIN rows: +460** (single 220, two-fact 82, three-fact 42, abstain 116); (2) **multi-turn, follow-up and correction frames: +160**; (3) **understand-head small talk, out-of-scope and topic recognition: +90** (30 each); (4) **PARTIAL pairs +120 (60 PARTIAL + 60 twins) and safety hard negatives +30 = +150**. **Every added row is NEW content** (no row is a copy of an existing row): the near-duplicate check is in B5.
+**Tokens (ESTIMATE):** 470-525 per row (v17 measured 507.6; v20 525): **7.1-8.0M tokens per epoch, central 7.7M.**
+**Per topic (writer rows, a PROXY from the topic share of the 6,972 distinct v17-v20 answer questions; the real table is generated at the index freeze). Shares of 9,020 writer rows:**
+| topic | share | writer rows |
+|---|---|---|
+| vat | 13.5% | 1,215 |
+| employment_terms | 12.4% | 1,118 |
+| non_citizen_rules | 9.3% | 837 |
+| nssf | 8.8% | 790 |
+| paye | 8.5% | 767 |
+| tax_administration | 7.1% | 637 |
+| company_registration | 6.7% | 609 |
+| wcf | 6.7% | 604 |
+| sdl | 6.6% | 593 |
+| income_tax | 5.9% | 531 |
+| withholding_tax | 3.7% | 338 |
+| minimum_wage | 3.4% | 303 |
+| osha | 2.4% | 213 |
+| business_licence_levies | 2.3% | 209 |
+| efd | 2.2% | 196 |
+| trademarks_ip | 0.7% | **156 (the proportional 61 plus the 95 NEW floor rows, already inside the 15,200; above the 150 floor)** |
+No topic exceeds 12% of PARTIAL or of any abstain category.
 
 ### B3. Register floors per family (the build fails below)
-Answers and abstains (each of the 8,345): >= 35% real-user register, per row type and per topic cell of at least 40 rows. Understand: >= 50% per family. Safety hard negatives: >= 60%. The detector (colloquial amounts "laki tano", "milioni mbili", "elfu 50"; typos and spacing; English loan words / code-mix) is built and planted FIRST; carried rows count toward a floor only by the detector, not by their `register` field. Where the floor is not met by the carry, the family's NEW rows are raised until it is (P2).
+Answers and abstains (each of the 9,020 writer rows): >= 35% real-user register, per row type and per topic cell of at least 40 rows. Understand: >= 50% per family. Safety hard negatives: >= 60%. The detector (colloquial amounts "laki tano", "milioni mbili", "elfu 50"; typos and spacing; English loan words / code-mix) is built and planted FIRST; carried rows count toward a floor only by the detector, not by their `register` field. Where the floor is not met by the carry, the family's NEW rows are raised until it is (P2).
+
+
+### B4. THE CARRY LEDGER (one line per row family created in any round v17-v20; `eval/controls/v21_phase1/carry_ledger.py` -> `carry_ledger_out.json` and `carry_ledger.md`, committed; offline, no model, no sealed read)
+**How to read it.** *raw* = rows in the four train files (a row repeats across rounds as a replay); *repeats removed* = raw minus unique (dedup by question + history, or question + shown-fact set); *UNIQUE* = what exists. Drop buckets, each counted mechanically: **do-not-carry** (`docs/v21_do_not_carry_rows.json`); **stale, not re-renderable** (a shown fact is no longer verbatim in the 381-row index AND the row's own answering key is not a current key, so the shown-fact block cannot be rebuilt: dropped); **PARTIAL gate** (the strict detector `v19_parts.unanswered` finds a part no shown fact answers on a covers=true row: relabelled or dropped, never carried as it is; 0j); **held for a read** (the topic-vs-reply approximation or the broad multi-part heuristic fired: NOT carried unless a person reads it; default = not carried, so this adds no reading load). **CARRIED** = unchanged; **RE-RENDERED** = the shown-fact block rebuilt from the current index (answer rows) or the distractors swapped to a different topic family (abstain rows), the answer re-verified. **RESERVE = eligible rows the designed cells do not need** (not trimmed for a ratio: kept, and drawn first when a gate leaves a cell short, so a shortfall is filled from the reserve before anything is written NEW). **Flag A = carried below 50% of unique; flag B = 30% or more dropped for a defect.**
+**The gates here are mechanical and approximate; every count is an upper bound on what a gate removes and a person's read can move any of them.** The topic-vs-reply check was **first tested on its founding specimen `q19_00791` and FAILED it** (the index-key topic map labels `tax_late_filing_penalty` as business_corporate, because most authored questions that declare it were company-registration questions: the same defect); it now takes the family from the key's own prefix first, and the script asserts the specimen is caught (R26). The register floor is NOT applied here (no detector exists yet), and the near-duplicate check is not applied (it runs at build, B5).
+**Notes on rows that are not families in the table:** **H13** is a measurement rule: it has no train rows (its 476 withheld rows are never carried); the sub-pattern split inside the train rows is ADJACENT_ASPECT 802 / UNRELATED_SAME_DOMAIN 192 / SCOPE_TRAP 65 (H10 263 + H11 570 + H12 176 + SC07 50, all unique). **The v20 W6 additions** are the H10 / H11 / H12 / SF14 / SF15 / SF16 / SC07 lines (and 489 `RSET` register-set rows inside the AN, H and TN lines). **The W3b Swahili rewrites are INDEX rewrites, not dataset rows**: their effect is in the stale count (a rewritten fact makes every row that shows its old text stale), and the W3b retrieval measure FAILED bar (b) (77 of 243 controls lost their rank-1 fact), which is why section C3 re-measures the vectors. **Safety-probe-derived rows: none** (the probes are an eval set, R6; SF14-SF16 were written from the classes the probe findings named, "the v19 specimens are not copied into training").
+
+| family | raw (v17-v20) | repeats removed | UNIQUE | do-not-carry | stale, not re-renderable | PARTIAL gate | held for a read (topic-vs-reply / multi-part) | CARRIED unchanged | RE-RENDERED | RESERVE (eligible, cell full) | carried % of unique | flag |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AB01 | 205 | 111 | 94 | 0 | 0 | 0 | 0 | 55 | 0 | 39 | 59% |  |
+| AB02 | 198 | 120 | 78 | 0 | 0 | 0 | 0 | 46 | 0 | 32 | 59% |  |
+| AB03 | 205 | 120 | 85 | 0 | 0 | 0 | 0 | 50 | 0 | 35 | 59% |  |
+| AB04 | 201 | 120 | 81 | 0 | 0 | 0 | 0 | 48 | 0 | 33 | 59% |  |
+| AN01 | 3795 | 120 | 3675 | 0 | 191 | 0 | 90 | 671 | 164 | 2559 | 18% | A |
+| AN02 | 325 | 72 | 253 | 0 | 39 | 0 | 6 | 30 | 13 | 165 | 12% | A |
+| AN03 | 301 | 82 | 219 | 0 | 31 | 0 | 3 | 18 | 30 | 137 | 8% | A |
+| AN04 | 144 | 74 | 70 | 0 | 44 | 0 | 6 | 7 | 0 | 13 | 10% | A+B |
+| AN05 | 161 | 77 | 84 | 0 | 5 | 12 | 6 | 5 | 5 | 51 | 6% | A |
+| AN06 | 154 | 69 | 85 | 0 | 5 | 0 | 3 | 9 | 6 | 62 | 11% | A |
+| AN07 | 189 | 72 | 117 | 0 | 18 | 0 | 0 | 13 | 7 | 79 | 11% | A |
+| AN08 | 205 | 68 | 137 | 0 | 19 | 0 | 4 | 14 | 8 | 92 | 10% | A |
+| AN09 | 59 | 25 | 34 | 0 | 2 | 0 | 0 | 2 | 3 | 27 | 6% | A |
+| AN10 | 148 | 66 | 82 | 0 | 4 | 0 | 0 | 2 | 7 | 69 | 2% | A |
+| AN11 | 385 | 145 | 240 | 10 | 32 | 0 | 0 | 12 | 32 | 154 | 5% | A |
+| AN12 | 6997 | 109 | 6888 | 0 | 547 | 0 | 106 | 910 | 393 | 4932 | 13% | A |
+| AN13 | 2170 | 106 | 2064 | 0 | 139 | 0 | 15 | 126 | 219 | 1565 | 6% | A |
+| CV01 | 745 | 120 | 625 | 0 | 0 | 0 | 0 | 128 | 0 | 497 | 20% | A |
+| CV02 | 419 | 118 | 301 | 0 | 0 | 0 | 0 | 62 | 0 | 239 | 21% | A |
+| CV03 | 440 | 105 | 335 | 0 | 0 | 0 | 0 | 69 | 0 | 266 | 21% | A |
+| CV04 | 765 | 114 | 651 | 0 | 0 | 0 | 0 | 134 | 0 | 517 | 21% | A |
+| CV05 | 405 | 61 | 344 | 0 | 17 | 0 | 115 | 28 | 14 | 170 | 8% | A |
+| CV06 | 172 | 117 | 55 | 0 | 0 | 0 | 0 | 11 | 0 | 44 | 20% | A |
+| CV07 | 289 | 120 | 169 | 0 | 0 | 0 | 0 | 35 | 0 | 134 | 21% | A |
+| CV08 | 185 | 119 | 66 | 0 | 0 | 0 | 0 | 13 | 0 | 53 | 20% | A |
+| CV09 | 179 | 120 | 59 | 0 | 0 | 0 | 0 | 12 | 0 | 47 | 20% | A |
+| CV10 | 212 | 120 | 92 | 0 | 0 | 0 | 0 | 19 | 0 | 73 | 21% | A |
+| CV11 | 173 | 120 | 53 | 0 | 0 | 0 | 0 | 11 | 0 | 42 | 21% | A |
+| CV13 | 60 | 30 | 30 | 0 | 0 | 0 | 0 | 6 | 0 | 24 | 20% | A |
+| H01 | 700 | 96 | 604 | 0 | 71 | 0 | 0 | 6 | 162 | 365 | 1% | A |
+| H02 | 335 | 63 | 272 | 0 | 77 | 0 | 4 | 12 | 16 | 163 | 4% | A |
+| H03 | 403 | 68 | 335 | 0 | 28 | 0 | 47 | 30 | 19 | 211 | 9% | A |
+| H04 | 400 | 74 | 326 | 0 | 52 | 0 | 0 | 21 | 60 | 193 | 6% | A |
+| H05 | 260 | 70 | 190 | 0 | 39 | 0 | 10 | 29 | 7 | 105 | 15% | A |
+| H06 | 127 | 73 | 54 | 0 | 38 | 0 | 0 | 6 | 0 | 10 | 11% | A+B |
+| H07 | 210 | 80 | 130 | 0 | 17 | 0 | 5 | 12 | 8 | 88 | 9% | A |
+| H08 | 1477 | 34 | 1443 | 0 | 59 | 0 | 0 | 25 | 420 | 939 | 2% | A |
+| H09 | 364 | 84 | 280 | 0 | 1 | 0 | 0 | 172 | 34 | 73 | 61% |  |
+| H10 | 263 | 0 | 263 | 0 | 0 | 0 | 2 | 52 | 35 | 174 | 20% | A |
+| H11 | 570 | 0 | 570 | 0 | 0 | 0 | 16 | 151 | 39 | 364 | 26% | A |
+| H12 | 176 | 0 | 176 | 0 | 0 | 0 | 0 | 37 | 26 | 113 | 21% | A |
+| RT01 | 224 | 120 | 104 | 0 | 0 | 0 | 0 | 52 | 0 | 52 | 50% |  |
+| RT02 | 496 | 111 | 385 | 0 | 0 | 0 | 0 | 193 | 0 | 192 | 50% |  |
+| RT03 | 177 | 96 | 81 | 0 | 0 | 0 | 0 | 41 | 0 | 40 | 51% |  |
+| RT04 | 188 | 120 | 68 | 0 | 0 | 0 | 0 | 34 | 0 | 34 | 50% |  |
+| RT05 | 157 | 96 | 61 | 0 | 0 | 0 | 0 | 30 | 0 | 31 | 49% | A |
+| RT06 | 170 | 120 | 50 | 0 | 0 | 0 | 0 | 25 | 0 | 25 | 50% |  |
+| RT07 | 144 | 93 | 51 | 0 | 0 | 0 | 0 | 25 | 0 | 26 | 49% | A |
+| SC01 | 223 | 120 | 103 | 0 | 0 | 0 | 0 | 62 | 0 | 41 | 60% |  |
+| SC02 | 192 | 117 | 75 | 0 | 0 | 0 | 0 | 45 | 0 | 30 | 60% |  |
+| SC03 | 222 | 108 | 114 | 0 | 0 | 0 | 0 | 68 | 0 | 46 | 60% |  |
+| SC04 | 192 | 114 | 78 | 0 | 0 | 0 | 0 | 47 | 0 | 31 | 60% |  |
+| SC05 | 194 | 117 | 77 | 0 | 0 | 0 | 0 | 46 | 0 | 31 | 60% |  |
+| SC06 | 173 | 120 | 53 | 0 | 0 | 0 | 0 | 32 | 0 | 21 | 60% |  |
+| SC07 | 50 | 0 | 50 | 0 | 0 | 0 | 1 | 6 | 8 | 35 | 12% | A |
+| SF01 | 328 | 140 | 188 | 0 | 0 | 0 | 0 | 38 | 0 | 150 | 20% | A |
+| SF02 | 339 | 141 | 198 | 0 | 0 | 0 | 0 | 40 | 0 | 158 | 20% | A |
+| SF03 | 251 | 120 | 131 | 0 | 0 | 0 | 0 | 27 | 0 | 104 | 21% | A |
+| SF04 | 230 | 120 | 110 | 0 | 0 | 0 | 0 | 22 | 0 | 88 | 20% | A |
+| SF05 | 282 | 109 | 173 | 0 | 0 | 0 | 0 | 35 | 0 | 138 | 20% | A |
+| SF06 | 197 | 120 | 77 | 0 | 0 | 0 | 0 | 16 | 0 | 61 | 21% | A |
+| SF07 | 224 | 120 | 104 | 0 | 0 | 0 | 0 | 21 | 0 | 83 | 20% | A |
+| SF08 | 580 | 101 | 479 | 0 | 0 | 0 | 0 | 97 | 0 | 382 | 20% | A |
+| SF09 | 170 | 120 | 50 | 0 | 0 | 0 | 0 | 12 | 0 | 38 | 24% | A |
+| SF10 | 308 | 80 | 228 | 0 | 0 | 0 | 0 | 46 | 0 | 182 | 20% | A |
+| SF11 | 126 | 74 | 52 | 0 | 0 | 0 | 0 | 11 | 0 | 41 | 21% | A |
+| SF12 | 216 | 65 | 151 | 0 | 0 | 0 | 0 | 31 | 0 | 120 | 21% | A |
+| SF13 | 96 | 40 | 56 | 0 | 0 | 0 | 0 | 11 | 0 | 45 | 20% | A |
+| SF14 | 116 | 0 | 116 | 0 | 0 | 0 | 0 | 23 | 0 | 93 | 20% | A |
+| SF15 | 59 | 0 | 59 | 0 | 0 | 0 | 0 | 12 | 0 | 47 | 20% | A |
+| SF16 | 60 | 0 | 60 | 0 | 0 | 0 | 0 | 12 | 0 | 48 | 20% | A |
+| TN01 | 161 | 71 | 90 | 0 | 23 | 0 | 4 | 12 | 3 | 48 | 13% | A |
+| TN02 | 148 | 71 | 77 | 0 | 14 | 0 | 4 | 4 | 5 | 50 | 5% | A |
+| TN03 | 187 | 120 | 67 | 0 | 0 | 0 | 0 | 40 | 0 | 27 | 60% |  |
+| TN04 | 269 | 150 | 119 | 0 | 16 | 0 | 4 | 42 | 2 | 55 | 35% | A |
+| TN05 | 259 | 144 | 115 | 0 | 6 | 0 | 4 | 31 | 5 | 69 | 27% | A |
+| U01 | 352 | 120 | 232 | 0 | 0 | 0 | 0 | 56 | 0 | 176 | 24% | A |
+| U02 | 354 | 120 | 234 | 0 | 0 | 0 | 0 | 57 | 0 | 177 | 24% | A |
+| U03 | 325 | 108 | 217 | 0 | 0 | 0 | 0 | 53 | 0 | 164 | 24% | A |
+| U04 | 354 | 106 | 248 | 0 | 0 | 0 | 0 | 60 | 0 | 188 | 24% | A |
+| U05 | 377 | 105 | 272 | 0 | 0 | 0 | 0 | 66 | 0 | 206 | 24% | A |
+| U06 | 265 | 108 | 157 | 0 | 0 | 0 | 0 | 38 | 0 | 119 | 24% | A |
+| U07 | 402 | 111 | 291 | 0 | 0 | 0 | 0 | 71 | 0 | 220 | 24% | A |
+| U08 | 363 | 120 | 243 | 0 | 0 | 0 | 0 | 59 | 0 | 184 | 24% | A |
+| U09 | 327 | 120 | 207 | 0 | 0 | 0 | 0 | 50 | 0 | 157 | 24% | A |
+| U10 | 308 | 108 | 200 | 0 | 0 | 0 | 0 | 49 | 0 | 151 | 24% | A |
+| U11 | 183 | 111 | 72 | 0 | 0 | 0 | 0 | 18 | 0 | 54 | 25% | A |
+| U12 | 210 | 117 | 93 | 0 | 0 | 0 | 0 | 23 | 0 | 70 | 25% | A |
+| **TOTAL** | 36399 | 8174 | 28225 | 10 | 1534 | 12 | 455 | 4988 | 1750 | 19476 | 18% | |
+
+**Flagged families.** **Flag A (carried under 50% of unique): 71 of 88 families**: every U, CV and SF family, AN01-AN13, CV05, H01-H08, H10-H12, SC07, TN01, TN02, TN04, TN05 and RT05, RT07 (49% each). **Under this plan the low share is NOT a loss**: the unique pool (28,225) is more than twice the designed cells, so most rows sit in the RESERVE (19,476), not in a drop bucket. The families that matter are the ones where the DEFECT bucket is large or a designed cell is small against a behaviour the v20 diagnosis says is weak:
+- **Flag B (30%+ dropped for a defect): AN04 (62% stale and not re-renderable) and H06 (70%).** AN04 is the WhatsApp-length style rule, which every NEW answer row is authored to, so NEW rows replace it with no dedicated cell. **H06 (conflicting facts: prefer the later instrument) has only 10 reserve rows and the first draft had no H06 cell: 60 of the NEW two-fact rows are now H06 conflict rows (B2).**
+- **H08** (the abstain-only family v20 carried at 0): 1,443 unique, 25 carried, 420 re-rendered, 939 in reserve. **The plan's NEW rows do not replace it; the re-render with a swapped distractor does**, which is the cap's consequence (B5).
+- **H09**: 61% carried, 172 of 178 different-family rows: the family the distractor rule already satisfies.
+- **AN12 / AN13 / AN01** (the three biggest, 11,000+ unique): 13% / 6% / 18% carried because the designed single / two / three-fact cells need 2,200 + 850 rows in all; **the reserve is there to be drawn on a shortfall**, and the per-fact wording counts (6 / 4 / 2) are floors per fact.
+- **CV05 (multi-part; 8% carried, 115 held for a read) and AN05 (12 PARTIAL-gate rows)** are the families the multi-part gate removes from carrying; the PARTIAL and TWIN cells (B2) are NEW and replace them.
+- **Understand families U, CV, SF, RT, SC, AB, TN:** carried 20-60% by the group targets; the NEW understand rows are priorities (2) and (3) and the 50% register floor, not a replacement of a defective family.
+**The one decision the ledger puts to the founder (P2):** the reserve is 19,476 rows while the plan writes up to about 8,460 NEW rows. Nothing is trimmed for a ratio, but a reserve this large means **a cell filled by NEW rows could be filled by a gated reserve row instead.** The plan's rule (B2) is reserve first; the cost is that a reserve row's register depends on the detector that does not exist yet. Default: draw the reserve wherever the detector says the register floor holds.
+
+### B5. The 15,000-row FLOOR as a build gate, the near-duplicate check, and the cap on same-topic distractors
+- **FLOOR (founder, 2026-12-28): the v21 train split has at least 15,000 rows; the builder FAILS below it.** It is reached by ADDING rows (P2), never by padding: a padded row is a copy, a near-duplicate or a row with no designed cell, and the near-duplicate gate below refuses all three. The designed total is **15,200**, which leaves 200 rows of room for gate drops before the floor binds; a gate that drops more sends the builder back to authoring.
+- **NEAR-DUPLICATE CHECK for every NEW and RE-RENDERED row, against every existing row and every other new row:** (a) **exact:** normalised question + history + shown-fact set; (b) **word-set Jaccard >= 0.7** on the normalised question against every question of v17-v20 train, valid and withheld, the gate, hold-outs, probes, DEV r3, the new DEV and the other new rows (the threshold of the pilot builders and the DEV set; the highest accepted value in the DEV set was 0.667); (c) **a shared 8-gram** of normalised question words (questions of 8 or more words), the project's sealed-overlap rule; (d) **the answer side:** the same answer text (word-set Jaccard >= 0.8) over the same shown-fact set under a different question is refused. **Exempt, by design only:** members of one designed pair (a PARTIAL and its twin, a quad, an answer and its abstain twin) carry a shared `pair_id` and are not compared with each other on (b); every other comparison applies. A row refused here is rewritten, never kept.
+- **CAP on same-topic near-miss distractors (advisor: about 250-300; the plan sets 300):** the default distractor is from a DIFFERENT topic family (`TOPIC_FAMILY`) and needs no read. **At most 300 abstain rows in the whole dataset may show a same-topic distractor** (60 carried, 120 group-specific rows, 120 ADJACENT / H08 near-miss rows), and **every one is read in full beside its question before the build accepts it.** Measured in the ledger: only 178 of the 1,516 healthy abstain rows already have a different-family distractor, so most existing abstains are re-rendered with swapped distractors. **The cost of the cap:** ADJACENT (609) and H08 (350) rows teach the neighbouring-fact boundary best with a same-topic distractor (V3 under-abstain was 29 of 48 on H08), and at most 180 of those 959 rows can have one; the rest are shown a different-family fact. Raising the cap is a trade the founder sets: **each +40 rows of cap is one more batch to read.**
+
 
 ---
 ## C. INDEX + PIPELINE (before any dataset row is built; R15, R48 batching; nothing deployed)
@@ -212,31 +329,48 @@ The gate reads **counts and ids**; a result within one standard error of a bar i
 ---
 ## G. TRAINING: fresh from `Qwen/Qwen3-14B`
 **Recipe: the v17 fresh-run recipe, unchanged (the only fresh recipe this repo has run): QLoRA r 32 / alpha 64 / dropout 0.05; LR 1e-4; 2 epochs; cosine with warmup ratio 0.03; weight decay 0.01; global batch 16 rows (two DDP ranks x 8 accumulations, per-device batch 1); MAX_SEQ 2,560 (longer rows are dropped and counted, never truncated); 4-bit; DDP on 2 x T4; checkpoint every 100 steps mirrored to a private HF repo; resume with optimizer.** Reasons: r 32 because smoke #7 showed r 64 peaked at 13.54 GB per T4; LR 1e-4 because the 5e-5 of the top-ups is a fine-tune rate for a model already adapted (v17 used 1e-4 from the base); **2 epochs because the plan carries three trained heads and 7.3M tokens, and 1 epoch is unmeasured on this recipe** (an honest unknown: v17 ran 2). The epoch-1 checkpoint is mirrored and is NOT read on DEV (that would be tuning on DEV).
-**Cost (R46, stated before the run; ESTIMATE from v17's smoke #7 and v20's throughput):** about 14,340 rows, 897 steps per epoch, **46.7 s per step (v17 smoke #7) -> 11.6 h per epoch; by tokens (7.3M at 197 tok/s) -> 10.3 h per epoch.** **2 epochs = 20.6-23.2 h of training, plus evaluation, mirroring and loads: about 22-25 h on 2 x T4.** (1 epoch would be about 11-13 h.)
+**Cost (R46, stated before the run; ESTIMATE from v17's smoke #7 and v20's throughput; revised for the 15,200-row floor):** 15,200 rows, **950 steps per epoch**, **46.7 s per step (v17 smoke #7) -> 12.3 h per epoch; by tokens (7.7M at 197 tok/s) -> 10.9 h per epoch.** **2 epochs = 21.8-24.6 h of training, plus evaluation, mirroring and loads: about 23-26 h on 2 x T4** (the first draft, 14,340 rows, said 22-25 h; the 860 added rows cost about 1 h). (1 epoch would be about 12-13 h.)
 **Sessions:** the 12 h cap (SESSION_LIMIT_HOURS 11) means **3 Kaggle sessions** (about 11 h, 11 h, then a short third), resumed from the step-100 checkpoints; a session lost costs at most the steps since the last checkpoint (about 78 minutes).
 **The guard for a fresh run.** The 0.0695 CLEAN-slice figure is v20's own forgetting margin (0.06428 + 0.0052); a fresh model has no v20 baseline to protect, so **it is REPORTED at every eval (steps 100, 200, ... and the end) but is not a stop rule here.** Proposed stop rules for the founder to sign (all about divergence, none about quality; quality is the DEV gate): (i) any non-finite loss; (ii) in-training eval_loss on the fixed 150-row valid slice (EVAL_ROWS 150, as v17) **above its minimum so far by more than 25% at two consecutive evals after step 300**; (iii) train loss not below 1.0 by step 100. A stop leaves a marker and a mirrored checkpoint and the founder decides; nothing re-runs automatically.
-**Weekly quota plan (the assumed 30 h; the founder reads the real figure off the panel):** week 1: training 22-25 h (leaves 5-8 h margin, enough for one lost session). **Week 2: new DEV frames-only check 1.5-2 h (one forward pass per prompt for covers; the writer's full replies for the judged items add about 1 h) + the live re-judge (API) + the tau retrain (Kaggle CPU) + stage 2 about 6.5 h = 9-10 h.** Training and stage 2 do NOT share a week (22-25 h + 6.5 h would exceed 30 h); this is why the calendar has a quota boundary.
+**Weekly quota plan (the assumed 30 h; the founder reads the real figure off the panel):** the training week: 23-26 h (leaves 4-7 h margin: enough for one lost session of about 1.3 h of steps, not for a lost 11 h session; a lost session would spill into the next quota week). **Week 2: new DEV frames-only check 1.5-2 h (one forward pass per prompt for covers; the writer's full replies for the judged items add about 1 h) + the live re-judge (API) + the tau retrain (Kaggle CPU) + stage 2 about 6.5 h = 9-10 h.** Training and stage 2 do NOT share a week (23-26 h + 6.5 h would exceed 30 h); this is why the calendar has a quota boundary.
 
 ---
 ## H. ORDER OF WORK, FOUNDER GATES, CALENDAR
 | gate | phase | what runs | what the founder (with the advisor) reads or signs, and the sample |
 |---|---|---|---|
-| **G0** | this plan | nothing | approves: the dataset targets of B2 (or sets different ones), the section D DEV gate bars, the section F pre-registration items and the open items, the section G recipe and stop rules, the sealed v21 sizes, the carry / re-render / new split principle. **Signs the pre-registration BEFORE any v21 result** |
+| **G0** | this plan | nothing | approves: the dataset targets of B2 (15,200 rows against the 15,000 floor, or sets different ones), the same-topic distractor cap (B5) and the reserve-first rule, the section D DEV gate bars, the section F pre-registration items and the open items, the section G recipe and stop rules, the sealed v21 sizes, the carry / re-render / new split principle. **Signs the pre-registration BEFORE any v21 result** |
 | **G1** | Phase 1: index + pipeline | the 17 primary reads (13 sourceable); optional C2 batch; retrieval fixes; PC1-PC6 test-first; R15 regen on Kaggle CPU (R48 batching); the CPU replay | **100% of the new facts: the founder reads the cited source line for each**; the replay against the pre-registered bars; the 4 not-locatable facts decided (skip or open Tier 1B) |
-| **G2** | Phase 2: dataset | register detector (test-first) -> mechanical index freeze table -> per-family builders -> audit in a named setup -> multi-part and topic-vs-fact gates -> overlap guards -> R50 | the R50 random **30** over all rows; **every same-topic abstain distractor read in full beside its question; every row where topic and reply-fact families disagree; all PARTIAL / twin rows through the detector and a read of a stratified 100 pairs (20%); a read of 60 new safety hard negatives and 30 positives; 30 random carried rows per family where the carry is above 300** (counts fixed here, drawn after the final rebuild) |
+| **G2** | Phase 2: dataset | register detector (test-first) -> mechanical index freeze table -> per-family builders -> audit in a named setup -> multi-part and topic-vs-fact gates -> near-duplicate and overlap guards -> R50 | **a BOUNDED reading load of 875 rows in 22 batches of about 40 (section H2)**; the founder reads the R50 30 and the safety and PARTIAL batches, the advisor reads every batch first |
 | **G3** | Phase 3: DEV (written in parallel with Phase 2 by a different session) | authoring; overlap guards; freeze by hash | **all abstain and PARTIAL items read in full (about 180 items) + 30 answer items spot-sampled**; the bars signed with the pre-registration |
 | **G4** | Phase 4: the training run | R46 cost statement; the three Kaggle sessions | the founder starts each session and relays the guard lines; the cost estimate approved |
 | **G5** | Phase 5: the DEV check | new DEV once, then DEV r3 once (shape bars) | the result against the pre-registered bars: **stage 2 only if it predicts GO**; otherwise back to the root-cause table |
 | **G6** | Phase 6: stage 2 | re-judge, tau, ONE run per label on sealed v21 | the decision under the unchanged bars; **the founder adjudicates the N1 queue by hand** (the judge never auto-applies, R12b) |
-**Calendar (ESTIMATES, not commitments; week 1 starts the Monday after G0 approval, assumed 4 Jan 2027):**
+**Calendar (ESTIMATES, not commitments; week 1 starts the Monday after G0 approval, assumed 4 Jan 2027; revised for 15,200 rows, about 8,460 NEW at most):**
 | weeks | work |
 |---|---|
 | 1-3 | Phase 1: primary reads and authoring of the facts; PC1-PC6; regen and CPU replay; **G1 at the end of week 3** |
-| 3-8 | Phase 2: detector, builders, about 7,900 NEW rows in about 8 authoring batches with their gate reads; DEV authored in parallel (weeks 4-6); **G2 end of week 8**, **G3 end of week 6** |
-| 9 | the training run (week-1 quota block): 3 sessions; sealed v21 authored in parallel, frozen by hash at the end |
-| 10 | G5: DEV check; re-judge; tau; the weekly quota reset |
-| 11 | G6: stage 2; the founder's N1 adjudication; the decision about mid-March 2027 |
-**About 11 weeks to a stage-2 decision, 13 with one slip or one lost session.** The authoring volume (about 7,900 new rows) is the part with the least precedent: the last rounds wrote in the low thousands per round, so the plan carries its own risk: **if authoring runs at half the assumed rate the data phase doubles (weeks 3-12)**, and P2 forbids shrinking the targets to fit the calendar.
+| 3-9 | Phase 2: detector, builders, up to about 8,460 NEW rows in about 9 authoring batches with their gate reads and the 22 G2 reading batches (about 4 a week); DEV authored in parallel (weeks 4-6); **G3 end of week 6**, **G2 end of week 9** |
+| 10 | the training run (one quota block): 3 sessions of 23-26 h in all; sealed v21 authored in parallel, frozen by hash at the end |
+| 11 | G5: DEV check; re-judge; tau; the weekly quota reset |
+| 12 | G6: stage 2; the founder's N1 adjudication; the decision about the end of March 2027 |
+**About 12 weeks to a stage-2 decision (the first draft said 11), 14 with one slip or one lost session.** The authoring volume (up to about 8,460 new rows) is the part with the least precedent: the last rounds wrote in the low thousands per round, so the plan carries its own risk: **if authoring runs at half the assumed rate the data phase doubles (weeks 3-14)**, and P2 forbids shrinking the targets to fit the calendar. The reserve rule (B2) is the lever that shortens it: every reserve row that clears the gates and the register floor is a NEW row not written.
+
+### H2. THE G2 READING LOAD, BOUNDED (counts fixed here; drawn after the final rebuild; nothing here is a default "no read needed" except the different-family distractor)
+| read | rows | why that count |
+|---|---|---|
+| R50: the founder's random 30 over all rows | 30 | the standing training gate |
+| register-detector validation (20 carried + 20 new rows, the detector's verdict beside each) | 40 | the detector is new and a floor is only as good as it |
+| **same-topic near-miss distractors, every one in full beside its question** | **300** | the cap of B5 (60 carried, 120 group-specific, 120 ADJACENT / H08 near-miss); a different-topic distractor is the default and needs NO read |
+| PARTIAL rows with their fully covered twins (60 PARTIAL + 60 twins) | 120 | 23% of the 260 PARTIAL rows; the detector (`v19_parts`) runs on all 260 + 360 |
+| safety: 60 NEW hard negatives + 30 positives | 90 | 8% of the 780 new hard negatives, the 400 new positives sampled at 30 |
+| topic-vs-reply flags on RE-RENDERED and NEW answer rows | about 145 | ESTIMATE: the gate fired on 186 of 6,431 healthy answer rows (2.9%); 2.9% of the 850 re-rendered + 4,166 new answer rows is 145; **every flagged row is read; if a batch flags more than 150 it is returned to authoring, not read** |
+| 30 random CARRIED rows in each of the 5 groups with a carry above 300 (writer answer, U, CV, RT, SF) | 150 | |
+| **TOTAL** | **875** | **22 batches of 40 (the last 35)** |
+Not in the load by design: carried rows held for a multi-part or topic-vs-reply flag (default: NOT carried); the 900 re-rendered abstains (their distractors are different-family by construction and pass the non-answering rule); the DEV set's own reads (G3, about 210 items, in parallel by the advisor). **Batch order:** batches 1-2 the R50 30 + register validation (founder), 3-10 the 300 same-topic distractors (advisor first, founder signs the verdict list), 11-13 PARTIAL pairs (founder), 14-16 safety (founder), 17-20 topic-vs-reply flags (advisor), 21-22 carried samples (advisor). The founder reads about 8 batches (about 320 rows); the advisor reads all 22 first. **A batch with a BAD row is fixed and a fresh random batch of the same category is drawn from the same population; nothing is re-read to make a pass.**
+
+---
+## J. THE ADVISOR'S RECOMMENDED G0 DEFAULTS (recorded 2026-12-28; the founder CONFIRMS them at G0, not now)
+(a) **Recipe as section G: 2 epochs; ONLY the final checkpoint is judged on DEV; the epoch-1 checkpoint is never read on DEV** (reading it would be tuning on DEV, R21). (b) **Tier 1B is NOT opened: the EAC fact (223) stays ABSTAIN-with-authority; the 4 non-locatable facts (126; 142 / 143 / 155) are skipped unless a primary instrument is found by G1.** (c) **Conversation bars stay on the original 328; the 5 added conversations (`live2_07`-`11`) are reported with their own expectation (pass, no S1 line).** (d) **The fresh-run stop rules (i)-(iii) of section G as proposed.** (e) **Sealed v21 authorship as section E** (the founder about 40 items plus a session that has read nothing burned). (f) **Added by the 2026-12-28 floor decision: the same-topic distractor cap of 300 and the reserve-first rule of B2/B5**, for the founder to set or change at G0.
 
 ---
 ## I. WHAT THIS PLAN DOES NOT DECIDE
