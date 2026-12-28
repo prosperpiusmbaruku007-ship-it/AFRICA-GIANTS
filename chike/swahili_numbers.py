@@ -93,8 +93,10 @@ def _value(tokens):
 
 
 _DIGIT_M = re.compile(r"(\d+(?:[.,]\d+)?)\s*m\b", re.IGNORECASE)        # "20m", "2.5m", "2,5m"
+# "800k", "6,000k" (v21 PC2): V._ints_in already read the k suffix for grounding while this parser did not, so a stated salary was asked for again. "12kg", "5km" and a decimal chain do not match.
+_DIGIT_K = re.compile(r"(?<![\d.,a-z])(\d+(?:[.,]\d+)*)\s?k\b", re.IGNORECASE)
 _DIGITS = re.compile(r"\d[\d,\.]*")
-_SCALE_DIGIT = re.compile(r"\b(elfu|laki|milioni|bilioni)\s+(\d[\d,.]*)", re.IGNORECASE)
+_SCALE_DIGIT = re.compile(r"\b(elfu|laki|milioni|bilioni)\s*(\d[\d,.]*)", re.IGNORECASE)   # \s*: "laki8" read as a bare "laki" = 100,000 before v21 PC2
 
 # ── NUMBER BEFORE THE SCALE WORD: "11 milioni", "400 elfu", "1.5 milioni", "11 million" ──────
 #
@@ -331,6 +333,11 @@ def parse_amounts_located(text):
         if digits is None:
             continue
         found.append((m.start(), digits * 1000000))
+
+    for m in _DIGIT_K.finditer(text_l):                  # "800k" -> 800,000 ("1,500k" is grouped thousands)
+        digits = _resolve_figure(m.group(1), after_scale_word=False)
+        if digits is not None:
+            found.append((m.start(), digits * 1000))
 
     # word-number runs (skip any that were already consumed by a scale+digit match)
     consumed = {i for m in _SCALE_DIGIT.finditer(text_l) for i in range(m.start(), m.end())}
@@ -612,6 +619,50 @@ def parse_individual_salaries(text):
     return salaries if len(salaries) == 2 else None
 
 
+# ---- v21 PC2: PAYE figures the question already labels, which the extractor gave up on as "role ambiguous" ------------------------------------------------------------------------------------------------
+_BASIC_PAY = re.compile(r"\b(?:mshahara|msingi|basic|salary)\b")
+_PAY_COMPONENT = re.compile(r"\b(?:posho|allowance|marupurupu|bonasi|bonus|kamisheni|commission|overtime|saa\s+za\s+ziada)\b")
+# Anything here means the sum is not the month's employment income as the law counts it, or not one person's: a reimbursement, an excluded government allowance, a benefit with its own rule, a yearly item, a net figure, a second person.
+_NOT_A_PLAIN_SUM = re.compile(r"kurudisha|kurejesha|marejesho|refund|reimburs|gharama|serikali|halmashauri|manispaa|wizara|\bbima\b|matibabu|mwaka|mwakani|\bbila\b|ukiondoa|ukitoa|isipokuwa|makato|mkononi|take\s+home|\bnet\b|"
+                              r"mwenzake|mwingine|wengine|kila\s+m|\bau\b|pamoja\s+na")
+
+
+def parse_pay_components(text):
+    """[basic, component, ...] when ONE employee's monthly pay is stated as a basic salary plus labelled allowances/bonuses, else None. PAYE is charged on all of them together (locked fact paye_base_employment_income).
+    Every money figure must carry its own label directly before it; one unlabelled figure and nothing is returned."""
+    tl = text.lower()
+    if (_NOT_A_PLAIN_SUM.search(tl) or detect_wrong_base(text, "paye") or detect_foreign_currency(text) or detect_vague_quantity(text)
+            or detect_approximation(text) or detect_period(text)[0] != 1 or (parse_count(text) or 1) != 1 or has_multiple_groups(text)):
+        return None
+    located = [(p, a) for p, a in parse_amounts_located(text) if a > 31]
+    if len(located) < 2 or any(a < MIN_PLAUSIBLE_AMOUNT for _p, a in located):
+        return None
+    prev = 0
+    for i, (pos, _a) in enumerate(located):
+        label = tl[prev:pos]
+        wanted = _PAY_COMPONENT.search(label) if i else (_BASIC_PAY.search(label) and not _PAY_COMPONENT.search(label))
+        if not wanted:
+            return None
+        prev = pos
+    return [a for _p, a in located]
+
+
+_RESIDENCY_MENTION = re.compile(r"\b((?:asiye(?:kuwa)?|si|sio)\s+|non-?\s?)?(?:mka+zi|resident)\b")
+
+
+def parse_salaries_by_residency(text):
+    """([salary, salary], [resident?, resident?]) for "X ni mkazi analipwa A na mwenzake si mkazi analipwa B" (eval_326), else None. Exactly two people, two figures and two residency mentions, one mention directly before each
+    figure; one of them must be non-resident (two residents are the existing individual-salaries path)."""
+    tl = text.lower()
+    located = [(p, a) for p, a in parse_amounts_located(text) if a >= MIN_PLAUSIBLE_AMOUNT]
+    mentions = list(_RESIDENCY_MENTION.finditer(tl))
+    if (len(located) != 2 or len(mentions) != 2 or not re.search(r"\bmwenzake\b|\bmwingine\b", tl) or not mentions[0].start() < located[0][0] < mentions[1].start() < located[1][0]
+            or detect_approximation(text) or detect_foreign_currency(text) or detect_period(text)[0] != 1):
+        return None
+    resident = [m.group(1) is None for m in mentions]
+    return None if all(resident) else ([a for _p, a in located], resident)
+
+
 # PREREQ-2 pattern I. People-nouns parse_count recognises. 'vibarua/kibarua/watumishi' are
 # the INFORMAL employment words PREREQ-1 added to routing._PAYROLL_CTX; they were never added
 # here, so a question could route to a levy and then be told its headcount was missing.
@@ -859,7 +910,8 @@ _WRONG_BASE = [
 # none of them listed. Closing one axis closes that axis (R33). So the extractor also requires WAGE EVIDENCE: a payroll-context word or a wage verb/headcount phrase anywhere in the question.
 # Absent, the figure is not rejected as "not a salary" (that would be asserted about an employee who wrote "mapato yangu"); it is asked about.
 _WAGE_VERBS = re.compile(
-    r"\b(?:w?a?na(?:o)?pata|w?a?na(?:o)?pokea|napokea|\w+lipwa|\w*walipa|namlipa|ninamlipa|kila\s+mmoja|watu\s+\d+|wa\s+kudumu|wa\s+muda)\b")
+    r"\b(?:w?a?na(?:o)?pata|w?a?na(?:o)?pokea|napokea|\w+lipwa|\w*walipa|namlipa|ninamlipa|kila\s+mmoja|watu\s+\d+|wa\s+kudumu|wa\s+muda)\b"
+    r"|\b(?:salary|salaries|wages?|payroll)\s+(?:(?:ya|wa|ni|is|of)\s+)?(?:(?:tzs|tsh)\s*)?(?:\d|laki\b|elfu\b|milioni\b)")   # "salary ya 500k" was asked whether it is a salary (v21 PC2). The word must label the figure: "salary na profit ya 900000" does not count
 
 
 def has_wage_evidence(text):
@@ -912,8 +964,13 @@ def detect_vague_quantity(text):
     return _any(_VAGUE, text.lower())
 
 
+# "unafika TZS 920,000 hivi" (eval_281, v21 PC2): a figure written out to the shilling, then a trailing softener, is the figure the user wants computed; the engine's working names it, so nothing is hidden. ONLY a comma-grouped
+# figure directly before "hivi", and only that softener: every other hedge ("kama TZS 500,000 hivi" = ex_03, "karibu", "laki tano hivi") still vetoes, because it is tested on the text with this one span's "hivi" removed.
+_EXACT_THEN_HIVI = re.compile(r"((?:tzs|tsh|sh)?\s*\d{1,3}(?:,\d{3})+)\s+hivi\b")
+
+
 def detect_approximation(text):
-    return _any(_APPROX, text.lower())
+    return _any(_APPROX, _EXACT_THEN_HIVI.sub(r"\1", text.lower()))
 
 
 # PREREQ-2 pattern H. A demonstrative that MODIFIES a named noun is not a dangling

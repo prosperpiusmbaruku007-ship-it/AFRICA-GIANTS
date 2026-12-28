@@ -52,7 +52,7 @@ def test_an_engine_answer_is_never_replaced_by_a_recovery():
 
 # ---------------- wage recovery ----------------
 
-@pytest.mark.parametrize("text", ["PAYE ya mshahhara wa 800000 ni ngapi?", "what is PAYE kwa salary ya 800000?"])
+@pytest.mark.parametrize("text", ["PAYE ya mshahhara wa 800000 ni ngapi?", "what is PAYE kwa sallary ya 800000?"])          # "salary ya 800000" is read directly since v21 PC2
 def test_a_wage_word_with_a_typo_the_existing_check_refuses_is_recovered(text):
     assert Ans().answer(text)["path"] == "engine:paye:ask", "specimen check: the existing path asks to confirm the amount is a salary"
     core = FakeCore({text: fr("paye", "compute", slots={"salary_one_employee": 800000})})
@@ -129,11 +129,12 @@ EVAL_318 = "Nina wafanyakazi 11 na mishahara TZS 5,500,000 na nataka kujua SDL n
 
 
 def test_a_three_part_question_keeps_all_its_parts_no_recovery_replaces_it():
-    v1 = Ans().answer(EVAL_318)
+    q3 = EVAL_318.replace("205,000,000", "120,000,000")                # v21 PC2 answers the VAT part of the original (over both limbs); at 120M the period still decides, so it is still asked
+    v1 = Ans().answer(q3)
     assert v1["path"] == "engine:sdl+engine:nssf+engine:vat_registration:ask", "specimen check: the existing path answers two parts and asks the third"
-    core = FakeCore({EVAL_318: fr("sdl", "applicability", slots={"employee_count": 11, "payroll_total": 5500000, "amount": 205000000})})
-    r, ans = run(core, EVAL_318)
-    assert ans.questions == [EVAL_318] and not r["v2"].get("recovered_headcount")
+    core = FakeCore({q3: fr("sdl", "applicability", slots={"employee_count": 11, "payroll_total": 5500000, "amount": 120000000})})
+    r, ans = run(core, q3)
+    assert ans.questions == [q3] and not r["v2"].get("recovered_headcount")
     assert r["reply"] == v1["reply"] and "NSSF = 20%" in r["reply"] and "kizingiti cha VAT" in r["reply"], "NSSF and the VAT question were not dropped"
 
 

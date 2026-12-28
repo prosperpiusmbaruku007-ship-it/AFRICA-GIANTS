@@ -544,6 +544,13 @@ class Orchestrator:
                 if individuals:
                     return self._deterministic_answer(sq, rules_engine.compute_paye_each(
                         individuals, resident=routing.paye_resident(sq.text)))
+                if not routing.paye_residency_unclear(sq.text):      # v21 PC2 (eval_326, eval_334): figures the question itself labels
+                    mixed = swn.parse_salaries_by_residency(sq.text)
+                    if mixed:
+                        return self._deterministic_answer(sq, rules_engine.compute_paye_each(mixed[0], resident=mixed[1]))
+                    parts = swn.parse_pay_components(sq.text)
+                    if parts:
+                        return self._deterministic_answer(sq, rules_engine.compute_paye_components(parts, resident=routing.paye_resident(sq.text)))
             grouped = swn.parse_payroll_groups(sq.text)
             if grouped and grouped.get("groups"):
                 inputs = {"gross_monthly_payroll": grouped["payroll"]}
@@ -759,6 +766,9 @@ class Orchestrator:
             return SubAnswer(sub_question=sq, text=text, needs_clarification=not settled)
         period = routing.turnover_period(sq.text)
         if period is None:
+            # v21 PC2 (eval_318): at or above the larger threshold every period the law tests gives the same verdict, so there is nothing to ask.
+            if turnover >= rules_engine.registration_thresholds.VAT_ANNUAL and routing.states_sales_without_long_period(sq.text):
+                return self._deterministic_answer(sq, rules_engine.vat_registration_any_period(turnover))
             return SubAnswer(sub_question=sq, text=clarification.VAT_NO_PERIOD,
                              needs_clarification=True)
         if period == rules_engine.registration_thresholds.MONTHLY:

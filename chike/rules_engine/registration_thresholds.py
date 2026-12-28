@@ -173,6 +173,20 @@ def vat_registration(turnover, period: str) -> ComputationResult:
     )
 
 
+def vat_registration_any_period(turnover) -> ComputationResult:
+    """The verdict when NO period is stated and the figure is at or above the LARGER threshold (v21 PC2, eval_318): 12 months -> over 200M, six consecutive months -> over 100M, so both readings give the same answer and the period need
+    not be asked for. Below the 12-month threshold the readings differ, and the caller asks."""
+    turnover = Decimal(turnover)
+    if turnover < VAT_ANNUAL:
+        raise ValueError("vat_registration_any_period: below the 12-month threshold the verdict depends on the period; ask for it")
+    return ComputationResult(
+        computation=COMPUTATION_VAT, applicable=True, amount=None,
+        working=(f"Ndiyo, unatakiwa kujisajili VAT. Mauzo ya {tzs(turnover)} yamefikia au kuzidi vizingiti vyote viwili: {tzs(VAT_ANNUAL)} kwa miezi 12 na {tzs(VAT_SIX_MONTH)} kwa miezi 6 mfululizo, "
+                 f"hivyo usajili ni wa LAZIMA iwe kiasi hicho ni cha miezi 12 au cha miezi 6. Hatua ya kwanza ni kuomba usajili wa VAT TRA. {_CONFIRM}"),
+        inputs={"turnover": turnover, "period": None, "threshold_annual": VAT_ANNUAL, "threshold_six_month": VAT_SIX_MONTH, "limb_untested": None},
+        note="over both VAT limbs, so the unstated period cannot change the verdict", lead_claim=(premise.OBLIGATION_APPLIES, True))
+
+
 def vat_registration_both_limbs(annual_turnover, six_month_turnover) -> ComputationResult:
     """Is VAT registration compulsory, when the trader STATES BOTH an annual and a six-month turnover (founder-approved 2026-11-17; eval_333 / eval_353).
 

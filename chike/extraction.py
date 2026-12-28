@@ -267,7 +267,7 @@ class SlotExtractor:
         # Parse amounts from a copy with the per-person phrase removed: "kila mmoja"
         # otherwise contributes a spurious "1" ("mmoja") that makes a single stated
         # salary look like multiple figures. per_person is already captured above.
-        amt_source = _PER_PERSON.sub(" ", text)
+        amt_source = _PER_PERSON.sub(" kila_mtu ", text)      # a word, not a space: "wanne kila mmoja laki tatu" must not close up into the one number "wanne laki tatu" (v21 PC2)
         amounts = swn.parse_amounts(amt_source)
         count = swn.parse_count(text)
         if count is not None:                        # don't let the headcount pose as money

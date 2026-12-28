@@ -718,6 +718,18 @@ def turnover_period(text: str):
     return None
 
 
+_SALES_WORD = re.compile(r"\b(?:mauzo|mapato|turnover|revenue|sales|\w*uza|\w*ingiza)\b")
+_LONG_OR_OTHER_PERIOD = re.compile(r"\bmiaka\b|\btangu\b|\bmiezi\s+(?:\d+|\w+)|\bmtaji\b|\bmkopo\b|\bfaida\b|\bthamani\b|same?he|exempt|zero|zanzibar|\bnje\s+ya\s+nchi")
+
+
+def states_sales_without_long_period(text: str) -> bool:
+    """True when the figure is called sales/income and no phrase suggests it spans more than 12 months ("tangu", "miaka 4", "miezi 18") or is something else (capital, a loan, profit, a value) or is not all
+    taxable Mainland sales (exempt goods, Zanzibar). Used only where the period is unstated
+    and the amount is over BOTH VAT limbs; anything it rejects is asked about, as before."""
+    ql = text.lower()
+    return bool(_SALES_WORD.search(ql)) and not _LONG_OR_OTHER_PERIOD.search(ql)
+
+
 # ── A THRESHOLD NAMED INSIDE A NEGATED PREMISE IS A BOUND, NOT THE USER'S FIGURE (2026-11-12) ─────────
 #
 # "Mauzo yangu bado hayajafika TZS 200 milioni kwa mwaka. Ninaweza kusajili VAT kwa hiari?" was answered
