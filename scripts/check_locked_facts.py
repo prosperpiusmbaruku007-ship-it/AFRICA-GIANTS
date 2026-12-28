@@ -137,6 +137,38 @@ def _demotion(text, match):
     return None
 
 
+# ─── ANOTHER DUTY'S DEADLINE (v21 PC6, 2026-12-28) ───────────────────────────────
+# `wcf.*siku 30` and `wcf.*siku 14` belong to ACCIDENT reporting (7 days), but 30 days is the correct period for a new
+# employer to REGISTER with WCF (and 30 working days for paying an assessment) and 14 working days the correct period for an employee to report a DISEASE. A body saying
+# either was accused (sealed-v20 N4). A match is excused only when EVERY occurrence of the figure in the text sits in a
+# clause that names that other duty and no accident; a clause naming neither duty still flags. Two keys, two figures, no
+# more: like every demotion this one deletes findings, so tests/test_v21_pc6_n4_detector.py plants both directions.
+_ACCIDENT = r"ajali|kuumia|ameumia|jeruhi|accident|injur"
+_REPORT = r"ripoti|taarifa|julish|report|notif"
+_WCF_OTHER_DUTY = {"30": (r"sajili|andikish|regist|asiyelipa tathmini|tathmini ya michango", _ACCIDENT + "|" + _REPORT), "14": (r"ugonjwa|magonjwa|disease", _ACCIDENT)}
+OTHER_DUTY = {"wcf_accident_reporting": _WCF_OTHER_DUTY, "wcf_accident_reporting_deadline": _WCF_OTHER_DUTY}
+
+
+def _other_duty(fact_key, text, match):
+    """The demotion reason when the matched day-count is another duty's own, correct deadline everywhere it occurs, else None."""
+    rule = OTHER_DUTY.get(fact_key)
+    m = re.search(r"\bsiku (\d+)|\b(\d+) days", match.group(0)) if rule else None
+    n = (m.group(1) or m.group(2)) if m else None
+    if n not in (rule or {}):
+        return None
+    names_other, names_accident = rule[n]
+    for hit in re.finditer(rf"\bsiku {n}\b|\b{n} (?:working )?days\b", text):
+        start = max(text.rfind(c, 0, hit.start()) for c in ".;\n!?") + 1
+        ask = re.search(r"\?\s*ndani ya\s*$", text[start - 1:hit.start()]) if start else None
+        if ask:                                              # "ajisajili WCF ndani ya siku ngapi? Ndani ya siku 30": the question names the duty
+            start = max(text.rfind(c, 0, start - 1) for c in ".;\n!?") + 1
+        ends = [e for e in (text.find(c, hit.end()) for c in ".;,\n!?") if e >= 0]
+        clause = text[start:min(ends) if ends else len(text)]
+        if not re.search(names_other, clause) or re.search(names_accident, clause):
+            return None
+    return f"other_duty — every {n}-day period here is another WCF duty's own deadline, not accident reporting"
+
+
 def check_pair(pair, facts, include_demoted=False):
     flags = []
     demoted = []
@@ -180,7 +212,7 @@ def check_pair(pair, facts, include_demoted=False):
                     match = _M(idx, idx + len(pattern), pattern.lower())
             if match is None:
                 continue
-            why = _demotion(text, match)
+            why = _demotion(text, match) or _other_duty(fact_key, text, match)
             if why:
                 rec["demoted"] = why
                 demoted.append(rec)

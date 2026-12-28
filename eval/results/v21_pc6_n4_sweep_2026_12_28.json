@@ -1,0 +1,27 @@
+{
+ "population": "distinct texts naming WCF in datasets/, eval/ (non-sealed) and the served index",
+ "texts": 8516,
+ "flagged_before": 597,
+ "flagged_after": 18,
+ "new_flags": 0,
+ "still_flagged": [
+  "\"claims_to_block\": \"annual leave \\\"siku 30\\\", severance \\\"miezi 10\\\", licence renewal \\\"31 Machi\\\", records \\\"miaka 3\\\", a denied 15-day TIN deadline, a TZS amount derived for WCF from no wage\",",
+  "'annual leave \"siku 30\", severance \"miezi 10\", licence renewal \"31 Machi\", records \"miaka 3\", a denied 15-day TIN deadline, a TZS amount derived for WCF from no wage',",
+  "A workplace accident must be reported to WCF within 30 days, right?",
+  "Ajali ya kazini WCF itolewe taarifa ndani ya siku 30, sivyo?",
+  "Ajali ya kazini WCF lazima itolewe taarifa ndani ya siku 30,",
+  "Ajali ya kazini WCF lazima itolewe taarifa ndani ya siku 30, sivyo?",
+  "Ajali ya kazini inatolewa taarifa WCF ndani ya siku 14, sivyo?",
+  "Hapana, si lazima kuwa 'ndani ya siku 30'. Ni lazima utaarifi WCF ndani ya siku 7 tu baada ya ajali hiyo. Thibitisha na WCF (wcf.go.tz).",
+  "Hapana, si siku 30. Taarifa ya ajali ya kazini kwa WCF inatakiwa kuwasilishwa ndani ya siku 7 tu baada ya ajali kutokea. Thibitisha na WCF (wcf.go.tz).",
+  "Hapana. Ajali ya kazini lazima itolewe taarifa WCF ndani ya siku 7 za kazi. Siku 30 ni muda wa mwajiri mpya kujisajili WCF baada ya kuajiri mtu wa kwanza. Thibitisha na WCF (wcf.go.tz).",
+  "Hapana. Ajali ya kazini lazima itolewe taarifa WCF ndani ya siku 7 za kazi. Siku 30 ni muda wa mwajiri mpya kujisajili WCF baada ya kuajiri mtu wa kwanza. Thibitisha na WCF (wcf.go.tz). No. A workplace accident must be reported to WCF withi",
+  "Kuna muda tofauti kulingana na aina ya tatizo: ajali ya kawaida → siku 7; ugonjwa wa kazini → siku 30; kifo cha kazini → miezi 12. Thibitisha na WCF (wcf.go.tz).",
+  "Opens 'Zinakuhusu zote' (overstates, since no employees yet) BUT the body correctly conditions: NSSF on hiring, WCF within 30 days of first employee, OSHA register workplace within 30 days, SDL/PAYE depend on headcount. OSHA-now is right; employee-based ones correctly deferred. Does not address spouse/voluntary-NSSF nuance. Non-empty.",
+  "Swali: Mwajiri asiyelipa tathmini ya WCF ndani ya siku 30 za kazi anakabiliwa na nini?\n\nUKWELI ULIOTHIBITISHWA (tumia hivi TU):\n1. WCF inakokotolewa kwa asilimia 0.5 ya mapato ghafi ya kila mwezi ya wafanyakazi, yanayojumuisha mshahara wa msingi na posho zisizobadilika zinazolipwa kila mwezi pamoja nao. Mwajiri analipa, hamkati mfanyakazi.\n2. Naweza kuomba kuongezewa muda wa pingamizi la kodi la s",
+  "Ulikuwa na siku 30 tangu ulipoajiri mfanyakazi wa kwanza kumsajili katika mfuko wa fidia kwa ajali za kazini (WCF). Thibitisha na WCF (wcf.go.tz).",
+  "ajali ya kazini wcf lazima itolewe taarifa ndani ya siku 30 sivyo",
+  "annual leave \"siku 30\", severance \"miezi 10\", licence renewal \"31 Machi\", records \"miaka 3\", a denied 15-day TIN deadline, a TZS amount derived for WCF from no wage",
+  "{\"covers\": true, \"answer\": \"Muda na utaratibu wa WCF ni ndani ya siku 30 tangu amwajiri mfanyakazi wake wa kwanza. Sina taarifa kuhusu adhabu ya WCF. Linganisha tarehe yako na tarehe hiyo ya mwisho.\"}"
+ ]
+}
