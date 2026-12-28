@@ -23,3 +23,8 @@
 - The 30 highest pairs are the last section of the review sheet, with empty verdict fields. That section quotes burned rows (including gate and hold-out text), so nobody who authors v21 data should read it.
 - It is still a surface measure: a paraphrase in wholly different words scores low.
 - **Freeze needs 171 item verdicts + 30 pair verdicts**, then T1's index freeze for the WAITING items.
+
+## Rewrite of dv21f_y012 (founder, 2026-12-28)
+- `dv21f_y012` -> **`dv21f_y012r1`** (`bank/replaced.txt`, `replaced_items.json`): same fact `VAT_zero_rated_vs_exempt_input_VAT`, same block and shapes, lead still "Hapana". The question is now two traders and a wrong belief that both get the VAT back. Score 0.872 -> 0.229 (nearest v20 `q20_01341`); 0 overlap hits. The two added facts differ, because they are drawn by item id.
+- A first rewrite ("is zero-rated the same as exempt?") passed every guard at 0.475 and was rejected by reading: v20 train `q20_01330` asks exactly that. **So a score near the median can still hide the same question; the 30-pair cut does not catch such cases.**
+- Pair list: `dv21f_y012` left, `dv21f_v018` (0.636, v20 `q17_11363`) entered as the 30th; the other 29 are unchanged. Items at 0.7 or above: 18.

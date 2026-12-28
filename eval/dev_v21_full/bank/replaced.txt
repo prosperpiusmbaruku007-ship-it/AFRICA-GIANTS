@@ -1,0 +1,2 @@
+# old id|new id|why|old question. The item on the old id's line carries the NEW id, so a verdict on the old wording can never be read as one on the new.
+dv21f_y012|dv21f_y012r1|founder 2026-12-28: independence pair 2, 0.872 against v18 train q18_04946, the same question reworded|Nauza bidhaa zilizosamehewa VAT tu; ninaweza kudai VAT niliyolipa kwenye manunuzi?

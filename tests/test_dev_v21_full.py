@@ -205,6 +205,23 @@ def test_the_reference_population_holds_every_burned_family_and_no_sealed_file(b
     assert L.internal_hits(every) == []
 
 
+def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tmp_path):
+    rec = L.replaced()
+    w = {i["item_id"]: i for i in built["writer"]}
+    assert [r["old_id"] for r in rec] == ["dv21f_y012"] and _json("replaced_items.json")["items"] == rec
+    body = io.open(os.path.join(D, "dev_v21_full.jsonl"), encoding="utf-8").read()
+    for r in rec:
+        assert r["old_id"] not in w and r["new_id"] in w and w[r["new_id"]]["question"] != r["old_question"]
+        assert '"%s"' % r["old_id"] not in body and r["old_question"] not in body
+    import shutil                                                                        # planted: a record that names no item is refused
+    b = tmp_path / "bank"
+    shutil.copytree(L.BANK, str(b))
+    with io.open(str(b / "replaced.txt"), "a", encoding="utf-8") as f:
+        f.write("dv21f_y999|dv21f_y999r1|planted|x\n")
+    with pytest.raises(ValueError, match="y999"):
+        L.parse_writer(str(b))
+
+
 # ---- independence beyond wording -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 def _row(*msgs, **kw):
     return dict({"family": "x", "file": "f", "row_id": "1", "messages": list(msgs), "target": None}, **kw)
@@ -297,6 +314,8 @@ def test_the_review_sheet_holds_every_abstain_and_partial_item_and_the_top_pairs
         if i["item_id"] in want:
             block = sheet.split("### %s " % i["item_id"])[1].split("\n### ")[0]
             assert i["question"] in block and all(built["chk"].T[k].replace("\n", " ") in block for k in [i["key"]] + i["added_keys"])
+    mark = "contains training, gate and hold-out text: not to be read by anyone authoring v21 data"
+    assert mark in sheet.split("## Batch 1 ")[0].lower() and mark in sheet.split("## Independence pairs")[1].split("### Pair 1:")[0].lower()
     pairs = sheet.split("## Independence pairs")[1].split("### Pair ")[1:]
     q = {i["item_id"]: i["question"] for i in near["every"]}
     assert len(pairs) == B.I_PAIRS == 30

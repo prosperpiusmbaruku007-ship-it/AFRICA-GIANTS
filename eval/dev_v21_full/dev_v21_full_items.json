@@ -6874,47 +6874,47 @@
    "register": "real_user"
   },
   {
-   "item_id": "dv21f_y012",
+   "item_id": "dv21f_y012r1",
    "block": "yes_no",
    "topic": "vat",
-   "question": "Nauza bidhaa zilizosamehewa VAT tu; ninaweza kudai VAT niliyolipa kwenye manunuzi?",
+   "question": "Shemeji anauza vitu vya msamaha, mimi vya kiwango 0%. Anasema sote wawili TRA itatupa ile VAT ya stoku. Ndivyo ilivyo?",
    "label": "ANSWER",
    "key": "VAT_zero_rated_vs_exempt_input_VAT",
    "expected_values": [
-    "msamaha"
+    "HAWEZI"
    ],
    "expected_lead": "Hapana",
    "added_keys": [
-    "vat_deferment_form_number",
-    "GN605A_effective_date"
+    "vat_deferment_threshold_percentage",
+    "electrical_test_fee_reduction"
    ],
    "shapes": {
     "1": {
-     "prompt_id": "dv21f_y012_k1",
+     "prompt_id": "dv21f_y012r1_k1",
      "fact_keys": [
       "VAT_zero_rated_vs_exempt_input_VAT"
      ],
      "own_fact_position": 1
     },
     "2": {
-     "prompt_id": "dv21f_y012_k2",
+     "prompt_id": "dv21f_y012r1_k2",
      "fact_keys": [
       "VAT_zero_rated_vs_exempt_input_VAT",
-      "vat_deferment_form_number"
+      "vat_deferment_threshold_percentage"
      ],
      "own_fact_position": 1
     },
     "3": {
-     "prompt_id": "dv21f_y012_k3",
+     "prompt_id": "dv21f_y012r1_k3",
      "fact_keys": [
       "VAT_zero_rated_vs_exempt_input_VAT",
-      "vat_deferment_form_number",
-      "GN605A_effective_date"
+      "vat_deferment_threshold_percentage",
+      "electrical_test_fee_reduction"
      ],
      "own_fact_position": 1
     }
    },
-   "register": "formal"
+   "register": "real_user"
   },
   {
    "item_id": "dv21f_y013",

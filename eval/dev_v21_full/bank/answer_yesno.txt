@@ -10,7 +10,7 @@ nssf|nssf_deducted_but_not_remitted_benefits|Hapana|kama imelipwa|Nakatwa NSSF i
 wcf|wcf_threshold_no_minimum|Ndiyo|mfanyakazi wa kwanza|nna msaidizi mmoja tu wa dukani, WCF inanihusu kweli jamani
 wcf|wcf_paid_to_fund_not_tra|Hapana|kosa la jinai|naruhsiwa kugawana mchango wa WCF nusu kwa nusu na mfanyakzi wangu
 vat|input_vat_passenger_vehicle|Hapana|gari la abiria|tumenunua saloon car ya mkurugenzi, input VAT yake tunaidai kwenye return?
-vat|VAT_zero_rated_vs_exempt_input_VAT|Hapana|msamaha|Nauza bidhaa zilizosamehewa VAT tu; ninaweza kudai VAT niliyolipa kwenye manunuzi?
+vat|VAT_zero_rated_vs_exempt_input_VAT|Hapana|HAWEZI|Shemeji anauza vitu vya msamaha, mimi vya kiwango 0%. Anasema sote wawili TRA itatupa ile VAT ya stoku. Ndivyo ilivyo?
 vat|vat_return_due_and_payment|Ndiyo|hata kama hana VAT ya kulipa|mwezi huu sijauza chochote, bado napeleka VAT return
 vat|vat_withholding_certificate_needed_to_subtract|Hapana|cheti halali|Halmashauri ilinizuia VAT lakini hawajanipa cheti. Naweza kuipunguza kwenye ritani hivyo hivyo?
 vat|vat_withholding_only_when_buyer_is_agent|Hapana|si wakala|nimemuuzia jirani mwenye duka mifuko ya simenti ya milioni mbili, naye anapaswa kunizuia VAT?

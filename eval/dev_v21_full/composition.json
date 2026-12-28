@@ -362,8 +362,8 @@
  "register": {
   "answer_abstain": {
    "n": 352,
-   "real_user": 174,
-   "share": 0.4943,
+   "real_user": 175,
+   "share": 0.4972,
    "floor": 0.39
   },
   "partial_twin": {
@@ -387,7 +387,7 @@
  },
  "register_by_block": {
   "single": "58/152",
-  "yes_no": "20/30",
+  "yes_no": "21/30",
   "multi_limb": "19/30",
   "compute": "18/40",
   "ABSTAIN": "59/100",
