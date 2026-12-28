@@ -3408,8 +3408,8 @@
    "date": "2026-12-28",
    "number": 7,
    "text_sha256": "45e18dfde38788da75ef7d3f47a94abef8e00e2b3a42466d35fb6abacdc0a79f",
-   "aliases_sha256": "d8230c859aad10d5ea71d9b34f387008586886e84908437a1d90b7ab86d73eef",
-   "source": "v21 G1 verdict (EDIT, THEN APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
+   "aliases_sha256": "7f9ddac30b82c08c37379bca926baaf452ab7aa6b267c68e8386b0abe9cdf016",
+   "source": "v21 G1 verdict (EDIT, THEN APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md; asking wording 3 replaced and re-pinned on the founder's instruction 2026-12-28"
   },
   "brela_what_is_brela": {
    "by": "founder",

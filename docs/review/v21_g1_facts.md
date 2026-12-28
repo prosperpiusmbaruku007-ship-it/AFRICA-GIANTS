@@ -195,7 +195,7 @@ How each fact was made: the primary instrument was read (edition asserted from `
 **Asking wordings** (retrieval text only, never served):
 - nitajuaje kama jina la biashara limeshachukuliwa
 - kuangalia jina la kampuni BRELA kabla ya kusajili
-- BRELA name search ni bure
+- Nitajuaje kama jina la kampuni bado halijachukuliwa BRELA?
 - jina nililopenda linapatikana? nitaangaliaje
 - kuhakiki jina la biashara kabla ya kusajili
 
@@ -210,7 +210,7 @@ How each fact was made: the primary instrument was read (edition asserted from `
 - `brela/brela_faq_official.pdf`, **BRELA 'Maswali yanayoulizwa mara kwa mara' booklet**, BRELA FAQ booklet, company names:
   > Unaweza kuhifadhi jina la Kampuni kwa kutuma maombi ya jina linalopendekezwa kupitia kwenye mfumo wa ORS na baada ya jina kukubaliwa
 
-**Note:** GRADE B. The ORS page that carries 'Free search' is flagged in the manifest as the OLDER system page (BRELA's own 2026-12-07 page names bos.brela.go.tz as the system), and the BOS page lists 'Search & Information' without saying what it returns or whether it is free. So 'search exists' is read; 'search is free' is read from the older page; 'the search shows only names registered or updated via ORS' is BRELA's own caveat. I did NOT write that the search proves a name is available, and I did not write a fee. NEEDS A PERSON: log in to bos.brela.go.tz and confirm the current search (it is not reachable by curl). If it cannot be confirmed, delete the words 'Free search' ni bila malipo'. FOUNDER EDIT 2026-12-28: the 'Free search' clause is removed. The text says nothing about a fee. The asking wording 'BRELA name search ni bure' is retrieval text only, never served, and is kept as approved.
+**Note:** GRADE B. The ORS page that carries 'Free search' is flagged in the manifest as the OLDER system page (BRELA's own 2026-12-07 page names bos.brela.go.tz as the system), and the BOS page lists 'Search & Information' without saying what it returns or whether it is free. So 'search exists' is read; 'search is free' is read from the older page; 'the search shows only names registered or updated via ORS' is BRELA's own caveat. I did NOT write that the search proves a name is available, and I did not write a fee. NEEDS A PERSON: log in to bos.brela.go.tz and confirm the current search (it is not reachable by curl). If it cannot be confirmed, delete the words 'Free search' ni bila malipo'. FOUNDER EDIT 2026-12-28: the 'Free search' clause is removed. The text says nothing about a fee. The asking wording 'BRELA name search ni bure' was replaced the same day, on the founder's instruction, by one that makes no price claim.
 
 **VERDICT:** EDIT, THEN APPROVE (founder (with the advisor), 2026-12-28)
 
