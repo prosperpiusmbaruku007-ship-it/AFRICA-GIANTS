@@ -1,0 +1,27 @@
+# topic|T1 draft key|expected value(s)|question  -- WAITING: drafted, never built into prompts until T1's index freeze
+vat|vat_unregistered_cannot_charge_vat|hutozwa na mtu aliyesajiliwa|Sina namba ya VAT ila mteja anataka risiti yenye 18, nimwandikie tu boss?
+vat|vat_unregistered_cannot_charge_vat|siku 30|Muuza friji mtaani hajasajiliwa na ameniongezea 18% kwenye bei, ni halali?
+vat|vat_output_tax_meaning|VAT ya pembejeo|kwenye return kuna sehemu ya output VAT, hiyo ni ipi kaka?
+vat|vat_output_tax_meaning|ukitoa VAT ya pembejeo|Nikijumlisha VAT ya mauzo na ya manunuzi, TRA nawapa ipi kati ya hizo?
+vat|vat_rolling_twelve_months_meaning|miezi 12 iliyoishia|Mhasibu anasema tupime VAT kwa rolling 12 months badala ya Januari hadi Desemba, ndio nini hiyo?
+vat|vat_rolling_twelve_months_meaning|mali ya mtaji|nimeuza gari la kampuni milioni 60, linahesabika kwenye mauzo ya kizingiti cha VAT mzee?
+vat|vat_withholding_none_when_no_vat_charged|Hakuna cha kuzuia|Sisi ni taasisi ya serikali; mama ntilie anayetulisha hana VAT, tumzuie ngapi ya VAT?
+vat|vat_withholding_none_when_no_vat_charged|hana VAT ya kuzuiwa|supplier wetu mdogo hachaji VAT, ile 3% tunamkata au tunamwacha bro
+efd|efd_transmits_to_tra_automatically|kiotomatiki|nikitoa risiti kwenye EFD, TRA wanaona hapohapo au mpaka nitume mwenyewe?
+efd|efd_transmits_to_tra_automatically|aiunganishe|Mashine mpya ya risiti inahitaji kuunganishwa na mfumo wowote wa TRA?
+efd|efd_how_tra_finds_non_issuers|wanunuzi|TRA wanajuaje kama siku nzima sijatoa risiti hata moja jamani?
+efd|efd_how_tra_finds_non_issuers|bila taarifa ya awali|Maafisa wa TRA wanaruhusiwa kuja dukani ghafla kukagua risiti?
+company_registration|brela_search_name_before_registering|Free search|nataka kuangalia kama jina 'Mwanga Traders' lina mtu tayari BRELA, inawezekana online?
+company_registration|brela_search_name_before_registering|bila malipo|Kutafuta jina kwenye mfumo wa BRELA kunalipiwa?
+company_registration|brela_what_is_brela|Wakala wa Usajili wa Biashara na Leseni|BRELA kirefu chake ni nini, na wanashughulika na nini boss?
+company_registration|brela_what_is_brela|hataza|kazi za BRELA ni kusajili kampuni tu au kuna nyingine?
+nssf|nssf_employer_registration_documents|NSSF/R.1|Kujiandikisha NSSF kama mwajiri nabeba makaratasi gani?
+nssf|nssf_employer_registration_documents|cheti cha TIN|form ya kwanza ya mwajiri NSSF inaitwaje na naambatanisha nini pls
+nssf|nssf_director_liability_unpaid_contributions|10,000,000|Mimi ni director, kampuni ikishindwa kulipa NSSF naweza kushtakiwa mimi binafsi?
+nssf|nssf_director_liability_unpaid_contributions|miaka 2|wenye kampuni hawapeleki NSSF kwa makusudi, wao wenyewe watafungwa au kampuni tu bana?
+employment_terms|gn605a_underpayment_what_to_do|Lipa tofauti|dah nimekuwa nikiwalipa wahudumu chini ya kiwango kipya tangu Januari, narekebishaje?
+employment_terms|gn605a_underpayment_what_to_do|muda ulioandikwa|Afisa kazi amenipa amri ya kuongeza mishahara iliyokuwa chini ya kiwango, naitekelezaje?
+employment_terms|gn605a_underpayment_legal_consequences|miezi 6|Mwajiri akikaidi amri ya afisa kazi kuhusu kima cha chini anafungwa muda gani?
+employment_terms|gn605a_underpayment_legal_consequences|Mahakama ya Wilaya|bosi ananilipa chini ya kima cha chini, naweza kumdai tofauti mahakama gani kaka?
+non_citizen_rules|gn487a_wholesale_retail_meaning|auze tena|Mchina anauza maboksi ya sabuni kwa wenye maduka tu, hiyo inahesabika jumla au rejareja?
+non_citizen_rules|gn487a_wholesale_retail_meaning|supermarkets|supermarket ya mgeni nayo imo kwenye marufuku ya rejareja ya 487A au imeachwa?

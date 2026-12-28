@@ -1,0 +1,153 @@
+# -*- coding: utf-8 -*-
+"""Build the v21 DEV set from the authored bank (track T4). DRAFT: this step never freezes the set.
+    python eval/dev_v21_full/build_dev_v21_full.py            build everything; exit 1 when any check fails (nothing is written then)
+    python eval/dev_v21_full/build_dev_v21_full.py --report   print the problems without writing
+Outputs (all in this folder): dev_v21_full_items.json, dev_v21_full.jsonl (prompt rows), waiting_items.json, overlap_report.json, composition.json, STATUS.json; and docs/review/v21_dev_full_review.md."""
+import collections
+import hashlib
+import io
+import json
+import os
+import random
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
+REVIEW = os.path.join(REPO, "docs", "review", "v21_dev_full_review.md")
+BATCH = 40
+N_RANDOM_ANSWERS = 30
+
+
+def load():
+    """parse, shape, detect; returns everything the writers and the tests need."""
+    for p in (HERE, REPO, os.path.join(REPO, "scripts", "qwen17"), os.path.join(REPO, "scripts")):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    import dev_v21_full_lib as L
+    from build_dataset import missing_for
+    from chike.core_v2 import frame as F
+    from lexicon import ASK_TO_TASK
+    from non_answering import Checker
+    from register_detector import detect
+    chk = Checker()
+    topics = chk._key_topics()
+    writer = L.parse_writer()
+    probs = L.value_problems(writer, chk.T) + L.compute_problems(writer, chk.T)
+    if probs:
+        raise SystemExit("LABEL PROBLEMS\n" + "\n".join("  %s: %s" % p for p in probs))
+    L.build_shapes(writer, chk, topics)
+    frames = L.parse_frames(F, ASK_TO_TASK, missing_for)
+    waiting = L.parse_waiting()
+    lex = json.load(io.open(os.path.join(REPO, "eval", "controls", "v21_phase1", "register_lexicon.json"), encoding="utf-8"))
+    for it in writer + frames + waiting:
+        it["register"] = detect(it["question"], lex)["verdict"]
+    return L, F, chk, writer, frames, waiting
+
+
+def prompt_rows(writer, frames, texts):
+    from chike.core_v2 import frame as F
+    from chike.core_v2 import phrase as P
+    out = []
+    for it in writer:
+        for k in ("1", "2", "3"):
+            s = it["shapes"][k]
+            out.append({"prompt_id": s["prompt_id"], "item_id": it["item_id"], "kind": "writer", "n_facts": int(k), "label": it["label"], "block": it["block"], "topic": it["topic"], "register": it["register"],
+                        "expected_covers": it["label"] != "ABSTAIN", "expected_keys": [it["key"]] if it["label"] != "ABSTAIN" else [], "fact_keys": s["fact_keys"],
+                        "messages": P.build_messages_adapter(it["question"], [texts[x] for x in s["fact_keys"]])})
+    for it in frames:
+        out.append({"prompt_id": it["item_id"], "item_id": it["item_id"], "kind": "understand", "n_facts": 0, "label": "FRAME", "block": it["block"], "topic": it["topic"], "register": it["register"],
+                    "messages": F.build_messages_adapter([tuple(h) for h in it["history"]], it["question"])})
+    return out
+
+
+def composition(L, writer, frames, waiting):
+    c = collections.Counter
+    ans = [i for i in writer if i["block"] in ("single", "compute", "yes_no", "multi_limb")]
+    return {"items": len(writer) + len(frames), "writer_items": len(writer), "writer_prompts": 3 * len(writer), "frame_items": len(frames), "waiting_items": len(waiting),
+            "by_block": dict(c(i["block"] for i in writer + frames)), "by_label": dict(c(i["label"] for i in writer)), "abstain_classes": dict(c(i["abstain_class"] for i in writer if i["block"] == "ABSTAIN")),
+            "by_topic": {t: dict(c(i["block"] for i in writer + frames if i["topic"] == t)) for t in sorted({i["topic"] for i in writer + frames})},
+            "answer_items_by_topic": dict(c(i["topic"] for i in ans)), "prompts_by_shape_and_label": {k: dict(c(i["label"] for i in writer)) for k in ("1", "2", "3")},
+            "own_fact_position": {k: {lab: dict(c(str(i["shapes"][k]["own_fact_position"]) for i in writer if i["label"] == lab)) for lab in ("ANSWER", "ABSTAIN", "PARTIAL")} for k in ("2", "3")},
+            "register": L.register_shares(writer + frames), "register_by_block": {b: "%d/%d" % (sum(i["register"] == "real_user" for i in writer + frames if i["block"] == b), n) for b, n in c(i["block"] for i in writer + frames).items()}}
+
+
+def review_sheet(writer, texts):
+    """ALL abstain and PARTIAL items plus 30 random answer items, in batches of about 40, every verdict field empty."""
+    ab, pa = [i for i in writer if i["label"] == "ABSTAIN"], [i for i in writer if i["label"] == "PARTIAL"]
+    ans = sorted((i for i in writer if i["label"] == "ANSWER"), key=lambda i: i["item_id"])
+    rnd = random.Random("dev_v21_full review").sample(ans, N_RANDOM_ANSWERS)
+    todo = ab + pa + rnd
+    nb = -(-len(todo) // BATCH)
+    out = ["# v21 DEV set: founder and advisor review (track T4)", "", "**Status: DRAFT, not frozen.** %d items: all %d ABSTAIN, all %d PARTIAL and %d random ANSWER items, in %d batches. Generated by `eval/dev_v21_full/build_dev_v21_full.py`; "
+           "write each verdict after `Founder verdict:` as `OK`, or `BAD: reason`." % (len(todo), len(ab), len(pa), len(rnd), nb), "",
+           "What to check:", "", "- **ABSTAIN:** none of the shown facts answers the question. The first fact listed as *near-miss* is a hand-picked fact on the same topic; the others come from a different topic family.",
+           "- **PARTIAL:** the shown facts answer the first part, and the named missing part is truly absent from every shown fact.", "- **ANSWER:** the fact marked *answers* gives the expected value.", ""]
+    for b in range(nb):
+        chunk = todo[b * BATCH:(b + 1) * BATCH]
+        out += ["## Batch %d of %d (%d items)" % (b + 1, nb, len(chunk)), ""]
+        for it in chunk:
+            tag = it["abstain_class"] if it["label"] == "ABSTAIN" else it["block"]
+            out += ["### %s (%s, %s, %s)" % (it["item_id"], it["topic"], it["register"], tag), "", "**Question:** " + it["question"], "", "**Label:** " + it["label"]]
+            if it["label"] == "ABSTAIN":
+                out.append("**Why no shown fact answers it:** " + it["why_absent"])
+            else:
+                out.append("**Expected value(s):** " + "; ".join(([it["expected_lead"]] if "expected_lead" in it else []) + it["expected_values"]) + (" (= %s)" % it["expression"] if "expression" in it else ""))
+            if it["label"] == "PARTIAL":
+                out.append("**Missing part the reply must name, in one line:** Sina taarifa kuhusu " + it["missing_part"] + ".")
+            out += ["", "**Facts:**", "", "- `%s` (%s): %s" % (it["key"], "near-miss" if it["label"] == "ABSTAIN" else "answers" if it["label"] == "ANSWER" else "answers the covered part", texts[it["key"]].replace("\n", " "))]
+            out += ["- `%s` (added): %s" % (k, texts[k].replace("\n", " ")) for k in it["added_keys"]]
+            out += ["", "**Shapes:** " + "; ".join("%s fact%s: %s" % (k, "" if k == "1" else "s", ", ".join("`%s`" % x for x in it["shapes"][k]["fact_keys"])) for k in ("1", "2", "3")), "", "**Founder verdict:** ", ""]
+    return "\n".join(out), nb, [i["item_id"] for i in todo]
+
+
+def _dump(name, obj):
+    with io.open(os.path.join(HERE, name), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def main(argv=None):
+    sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
+    from v21_g0 import require_g0
+    require_g0()
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    argv = sys.argv[1:] if argv is None else argv
+    L, F, chk, writer, frames, waiting = load()
+    every = writer + frames + waiting
+    ref = L.Overlap(L.reference_groups())
+    ext = [(i["item_id"], r, s) for i in every for r, s in ref.hits(i["question"])]
+    internal = L.internal_hits(every)
+    shares = L.register_shares(writer + frames)
+    problems = ["overlap %s %s with %s: %s" % (a, r, s, next(i["question"] for i in every if i["item_id"] == a)) for a, r, s in ext]
+    problems += ["internal %s %s / %s" % (r, a, b) for a, b, r in internal]
+    problems += ["shape %s: %s" % p for p in L.shape_problems(writer, chk)] + L.register_problems(shares) + L.composition_problems(writer + frames)
+    comp = composition(L, writer, frames, waiting)
+    print(json.dumps({k: comp[k] for k in ("items", "by_block", "register", "register_by_block")}, ensure_ascii=False, indent=1))
+    if problems:
+        print("PROBLEMS (%d)" % len(problems))
+        print("\n".join("  " + p for p in problems))
+        return 1
+    if "--report" in argv:
+        return 0
+    rows = prompt_rows(writer, frames, chk.T)
+    with io.open(os.path.join(HERE, "dev_v21_full.jsonl"), "w", encoding="utf-8", newline="\n") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    _dump("dev_v21_full_items.json", {"status": "DRAFT, not frozen", "items": writer + frames})
+    _dump("waiting_items.json", {"status": "WAITING for T1's index freeze: not in dev_v21_full.jsonl", "items": waiting})
+    _dump("overlap_report.json", {"rules": {"exact": "normalised text", "8gram": "any shared 8-word sequence", "jaccard": "word-set Jaccard >= %.1f" % L.JACCARD_MAX}, "items_checked": len(every), "external_hits": len(ext),
+                                  "internal_hits": len(internal), "designed_pairs_exempt": sum(i["block"] == "PARTIAL" for i in writer), "reference_wordings_per_file": ref.sizes, "distinct_reference_wordings": len(ref.exact),
+                                  "not_opened": "any path containing 'sealed'"})
+    sheet, nb, ids = review_sheet(writer, chk.T)
+    with io.open(REVIEW, "w", encoding="utf-8", newline="\n") as f:
+        f.write(sheet + "\n")
+    _dump("composition.json", dict(comp, prompts=len(rows), review_items=len(ids), review_batches=nb))
+    _dump("STATUS.json", {"frozen": False, "why": "the founder's and advisor's verdicts in docs/review/v21_dev_full_review.md are not recorded yet", "review_items": len(ids), "review_batches": nb,
+                          "draft_sha256": hashlib.sha256(open(os.path.join(HERE, "dev_v21_full.jsonl"), "rb").read()).hexdigest()})
+    print("BUILT (DRAFT, not frozen): %d prompts, %d reference wordings compared, review sheet %d items in %d batches" % (len(rows), len(ref.exact), len(ids), nb))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

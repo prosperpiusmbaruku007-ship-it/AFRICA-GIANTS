@@ -1,0 +1,61 @@
+# history: user turn ^ assistant code (A answered, SDLQ, PAYEQ, M_NSSF, M_PAYE, M_SDL, M_WCF, HELLO, UNSURE), turns separated by ~ |annotation (fu=1 is added by the builder)|new message
+Karakana yangu ya magari iko chini ya SDL?^SDLQ|t=sdl;a=threshold_count;k=applicability;e=17;n=17|jumla tupo 17
+Kiwanda changu cha matofali kinaguswa na SDL?^SDLQ|t=sdl;a=threshold_count;k=applicability;e=5;n=watano|watano tu boss
+SDL inahusu saluni yangu?^SDLQ|t=sdl;a=threshold_count;k=applicability;e=12;n=dazeni moja|dazeni moja kaka
+ofisi yetu ya sheria tunalipa SDL kweli^SDLQ|t=sdl;a=threshold_count;k=applicability;e=21;n=ishirini na mmoja|ishirini na mmoja pamoja na dereva
+shule yetu ya chekechea SDL inatuhusu?^SDLQ|t=sdl;a=threshold_count;k=applicability;e=9;n=9|walimu na wapishi jumla 9
+Nikate PAYE kiasi gani kwa mhudumu wangu?^PAYEQ|t=paye;a=rate_amount;k=compute;s=310000;n=laki tatu na kumi|laki tatu na kumi
+PAYE ya fundi wangu inatoka ngapi?^PAYEQ|t=paye;a=rate_amount;k=compute;s=840000;n=840,000|analipwa 840,000 kabla ya makato
+nihesabie PAYE ya meneja^PAYEQ|t=paye;a=rate_amount;k=compute;s=2300000;n=milioni 2.3|milioni 2.3 kwa mwezi mzee
+Nipigie hesabu ya PAYE ya mlinzi wangu^PAYEQ|t=paye;a=rate_amount;k=compute;s=265000;n=265000|265000 tu
+kodi ya mshahara ya keshia ni ngapi^PAYEQ|t=paye;a=rate_amount;k=compute;s=575000;n=laki tano na sabini na tano elfu|laki tano na sabini na tano elfu
+na NSSF je?^M_NSSF|t=nssf;a=rate_amount|weka hiyo namba 1 kaka
+vipi NSSF?^M_NSSF|t=nssf;a=deadline_when|nataka ile ya 2 kwenye orodha
+NSSF^M_NSSF|t=nssf;a=penalty|ya tatu
+nataka kujua PAYE^M_PAYE|t=paye;a=rate_amount|ya kwanza hapo juu boss
+PAYE?^M_PAYE|t=paye;a=deadline_when|2 boss
+kuhusu PAYE bana^M_PAYE|t=paye;a=penalty|nachagua 3 ya mwisho
+SDL ndio nini^M_SDL|t=sdl;a=rate_amount|moja
+habari za SDL^M_SDL|t=sdl;a=who_pays|hiyo ya 3
+WCF?^M_WCF|t=wcf;a=how_process|chaguo la 2 pls
+kuhusu WCF^M_WCF|t=wcf;a=how_process|hiyo ya kwanza ya kusajili
+VAT ya kawaida ni asilimia ngapi?^A|t=vat;a=deadline_when|sawa na inalipwa lini sasa?
+Nifanye nini EFD ikizima?^A|t=efd;a=penalty|na nisiporipoti je, faini?
+WCF najisajili wapi?^A|t=wcf;a=rate_amount|na kiwango chake ni ngapi kaka
+Leseni ya biashara inadumu muda gani?^A|t=business_licence_levies;a=penalty|ikiisha nisi-renew wananifanya nini
+PAYE inalipwa tarehe ngapi?^A|t=paye;a=penalty|na nikipitisha hiyo tarehe?
+Jina la biashara nasajilije?^A|t=company_registration;a=rate_amount|inagharimu ngapi hiyo?
+Overtime inahesabiwaje?^A|t=employment_terms;a=threshold_count|mwisho ni masaa mangapi kwa wiki?
+Kodi ya zuio ya pango ni ngapi?^A|t=withholding_tax;a=deadline_when|ok naipeleka TRA lini?
+Nani anapaswa kusajili OSHA?^A|t=osha;a=penalty|tusiposajili je bro
+Alama ya biashara ni nini?^A|t=trademarks_ip;a=rate_amount|poa, kusajili moja ni bei gani
+NSSF inalipwa lini?^A|t=sdl;a=deadline_when|na SDL?
+SDL ni asilimia ngapi?^A|t=wcf;a=rate_amount|vipi WCF nayo?
+Adhabu ya kuchelewa PAYE ni ipi?^A|t=nssf;a=penalty|upande wa NSSF wanakaba vipi wakichelewa kulipwa
+Return ya VAT mwisho lini?^A|t=paye;a=deadline_when|sawa, na ile ya PAYE jamani
+Likizo ya uzazi ni siku ngapi?^A|t=employment_terms;a=threshold_count|na kwa baba je?
+TIN nailipia kiasi gani?^A|t=tax_administration;a=how_process|nzuri, naiombaje sasa
+Kampuni inalipa kodi ya mapato ngapi?^A|t=income_tax;a=deadline_when|inalipwa miezi gani hiyo?
+Tuna watu 6, SDL ipo?^A|t=sdl;a=threshold_count;k=applicability;e=14;n=14|tukiongeza tukafika 14?
+Mtu wa laki sita anakatwa PAYE ngapi?^A|t=paye;a=rate_amount;k=compute;s=920000;n=laki tisa na ishirini|na wa laki tisa na ishirini?
+Mauzo ya milioni 90 yanahitaji VAT?^A|t=vat;a=threshold_count;k=applicability;m=230000000;n=milioni 230|yakifika milioni 230 je boss
+Tuko 8 ofisini, SDL inatuhusu?^A|t=sdl;a=threshold_count;k=applicability;e=18;n=18;corr=1|samahani nimekosea kuandika, ni 18
+Nina wafanyakazi 22, SDL natakiwa?^A|t=sdl;a=threshold_count;k=applicability;e=12;n=12;corr=1|hapana si 22 ni 12
+PAYE ya mshahara wa 450000^A|t=paye;a=rate_amount;k=compute;s=540000;n=540000;corr=1|oh nilimaanisha 540000
+Mhasibu analipwa laki nane, PAYE ngapi?^A|t=paye;a=rate_amount;k=compute;s=880000;n=laki nane na themanini;corr=1|sorry ni laki nane na themanini
+VAT ya bidhaa ya 200,000 ni ngapi?^A|t=vat;a=rate_amount;k=compute;m=260000;n=260,000;corr=1|nimekosea bei, ni 260,000
+Mauzo yangu milioni 15 kwa mwaka, kodi ya makadirio ngapi?^A|t=income_tax;a=rate_amount;k=compute;m=51000000;n=milioni 51;corr=1|sio 15 ni milioni 51 mzee
+Nauliza kuhusu mchango^UNSURE|t=nssf;a=rate_amount|wa NSSF, ni asilimia ngapi
+nina shida na kodi^UNSURE|t=vat;a=how_process|kodi ya VAT, nataka kujisajili
+ile karatasi inaisha lini^UNSURE|t=business_licence_levies;a=deadline_when|nilimaanisha karatasi ya leseni ya duka
+mshahara^UNSURE|t=minimum_wage;a=rate_amount|kima cha chini cha mfanyakazi wa shamba ni ngapi
+faini zao zikoje^UNSURE|t=osha;a=penalty|za OSHA kaka
+mambo Chike^HELLO|t=withholding_tax;a=rate_amount|poa, nikimlipa wakili namkata zuio ngapi
+habari yako^HELLO|t=company_registration;a=how_process|nzuri. nataka kufungua kampuni ya usafi, naanzaje?
+hujambo^HELLO|t=employment_terms;a=other|sijambo, bosi anakataa kunipa mkataba wa maandishi ni halali?
+Kiwango cha SDL ni kipi?^A|st=1|asante sana kaka nimeelewa
+TRA napataje control number?^A|st=1|poa mkuu nashukuru
+NSSF ya mtu wa laki nne ni ngapi?^A|oos=1|sawa. eti simba na yanga wanacheza lini?
+Kima cha chini cha hoteli ni kipi?^A|oos=1|ok, na bei ya chumba hoteli za Bagamoyo ni ngapi
+kiwango cha WCF^A~kinalipwa lini^A|t=wcf;a=who_pays|nani hasa anakilipa sasa
+VAT threshold ni ngapi^A~na ya miezi sita^A|t=vat;a=how_process|ok nimevuka, naombaje usajili
