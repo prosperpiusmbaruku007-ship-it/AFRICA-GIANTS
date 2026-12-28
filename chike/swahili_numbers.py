@@ -750,6 +750,16 @@ _NOUN_COPULA_HEADCOUNT = re.compile(
     rf"\b(?:{_PEOPLE_NOUN})\s+(?:wangu|wetu|wake|wako|wao)\s+ni\s+(\d{{1,4}})\b(?!\s*(?:au\s+(?:zaidi|chini)|na\s+(?:zaidi|kuendelea)))")
 
 
+# "kumi na 2" = 12 (v21 PC3). parse_count read it as 10 and the engine stated that wrong headcount back. The digit must be a lone 1-9 that ends the number (not "na 20", "na 2,500", "na 2.5"), and a scale word before the ten
+# ("laki kumi na 2 ...") leaves it alone, because there the ten belongs to the money.
+_MIXED_TENS = re.compile(r"(?<![a-z])(?<!elfu )(?<!laki )(?<!milioni )(?<!bilioni )(kumi|ishirini|thelathini|arobaini|hamsini|sitini|sabini|themanini|tisini)\s+na\s+([1-9])(?![\d%]|[.,]\d|\s?[km]\b)", re.IGNORECASE)
+
+
+def join_mixed_tens(text):
+    """The text with a ten written as a word and its unit as a digit joined into one figure: 'kumi na 2' -> '12'."""
+    return _MIXED_TENS.sub(lambda m: str(UNITS[m.group(1).lower()] + int(m.group(2))), text)
+
+
 def parse_count(text):
     """Best-effort employee/people count (small integer), or None.
 
@@ -757,6 +767,7 @@ def parse_count(text):
     SECOND people-group is mentioned (see _SECOND_GROUP) — a partial headcount asserted as the
     whole is a confident wrong answer, which is exactly what never-guess exists to prevent.
     """
+    text = join_mixed_tens(text)
     text_l = text.lower()
     # 'kila mmoja' is the per-person MARKER, not a second group — strip before that check.
     if _has_second_group(re.sub(r"kila\s+(?:mmoja|mfanyakazi|mtu)", " ", text_l)):

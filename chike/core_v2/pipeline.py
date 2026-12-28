@@ -13,7 +13,7 @@ The model understands and phrases; it is never a source of facts or numbers. If 
 import json
 import re
 
-from chike import clarification as clar, swahili_numbers as swn
+from chike import clarification as clar, swahili_numbers as swn, typo_repair
 from chike.core_v2 import cards as CARDS, checker, frame as F, phrase as PH, policy, relative as R, safety as SAFE, selection as SEL, session as S, validate as V
 
 def _fmt(n):
@@ -93,8 +93,9 @@ def pending_count(text):
     toks = t.split()
     if not toks or len(toks) > 6 or "?" in (text or ""):
         return None
-    if swn.states_no_employees(t) and len(toks) <= 4:
+    if (swn.states_no_employees(t) and len(toks) <= 4) or typo_repair.says_no_employees(t):
         return 0
+    toks = swn.join_mixed_tens(t).split()                       # "kumi na 2" -> 12 (v21 PC3)
     rest = [x for x in toks if x not in _FILLER]
     if len(rest) == 1 and re.fullmatch(r"\d{1,4}", rest[0]):
         return int(rest[0])

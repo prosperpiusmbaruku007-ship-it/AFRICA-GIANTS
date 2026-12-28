@@ -46,6 +46,7 @@ from . import fidelity
 from . import think_guard
 from . import coverage
 from . import locality
+from . import typo_repair
 
 # --- Stage-level configuration ---------------------------------------------
 
@@ -121,6 +122,9 @@ class Reply:
     # unknown (an externally supplied extractor cannot be counted). ZERO means no model-written word is in the reply.
     # FAIL-CLOSED CONSUMER: the review timeout auto-sends only on an explicit 0; None, missing or >0 never does.
     model_calls: Optional[int] = None
+
+
+_LEVY_TYPES = ("sdl", "paye", "nssf", "wcf")
 
 
 class _CountingBackend:
@@ -267,6 +271,9 @@ class Orchestrator:
         surfaces as a never-guess clarification (see _answer_compute)."""
         intent = routing.detect_intent(text)
         if intent == "none":
+            fixed = typo_repair.repair(text)             # v21 PC3: a second look, only at a message no engine claimed
+            if fixed != text and routing.detect_intent(fixed) in _LEVY_TYPES:
+                return SubQuestion(text=fixed, kind="compute", computation_type=routing.detect_intent(fixed))
             return SubQuestion(text=text, kind="fact")
         return SubQuestion(text=text, kind="compute", computation_type=intent)
 
@@ -289,6 +296,12 @@ class Orchestrator:
             return self._validate_and_clean(unreadable)
         sub = (self._answer_compute(sq) if sq.kind == "compute"
                else self._answer_fact(sq))
+        if sub.needs_clarification and sq.computation_type in _LEVY_TYPES:
+            fixed = typo_repair.repair(sq.text)          # v21 PC3: asked for something a mistyped word may already say ("Nina wfanyakazi 6"). Kept only if it ANSWERS.
+            if fixed != sq.text and routing.detect_intent(fixed) == sq.computation_type:
+                retry = self._answer_compute(SubQuestion(text=fixed, kind="compute", computation_type=sq.computation_type))
+                if not retry.needs_clarification:
+                    sub = retry
         return self._validate_and_clean(sub)
 
     def _unreadable_figure_reply(self, sq: SubQuestion) -> Optional[SubAnswer]:

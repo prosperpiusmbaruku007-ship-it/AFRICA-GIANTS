@@ -253,6 +253,7 @@ class SlotExtractor:
         field the deterministic layer has an opinion on (HIGH value or LOW veto), and
         omits fields it found nothing for (those may fall back to the model). global_veto
         is a whole-question clarification reason (vague/approx/antecedent) or None."""
+        text = swn.join_mixed_tens(text)             # "kumi na 2": one headcount, not a 10 and a 2 beside the payroll (v21 PC3)
         tl = text.lower()
         vague = swn.detect_vague_quantity(text)
         approx = swn.detect_approximation(text)

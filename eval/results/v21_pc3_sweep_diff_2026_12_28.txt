@@ -1,0 +1,61 @@
+* mshara wa 800000 paye ni ngapi <eval/conversation/suite_2026_12_02.jsonl>
+   - paye ASK Ili nihesabu PAYE, nahitaji kuthibitisha kwamba kiasi ulichotaja ni MSHAHARA (wa mfanyakazi, kwa mwezi) — si mapato ya biashara, faida, mkopo au kiasi kingine. Kama ni mshahara niambie, au nipe mshahara halisi.
+   + paye answer PAYE = TZS 68,000 + 25% × (TZS 800,000 − TZS 760,000) = TZS 78,000 | Thibitisha na TRA (tra.go.tz).
+* nina wafanyakazi 6, SDL inanihhusu? <eval/conversation/suite_2026_12_02.jsonl>
+   - fact answer MODEL
+   + sdl answer Hapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara. | Thibitisha na TRA (tra.go.tz).
+* nina wafanyekazi 6, SDL inanihusu? <eval/conversation/suite_2026_12_02.jsonl>
+   - sdl ASK Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).
+   + sdl answer Hapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara. | Thibitisha na TRA (tra.go.tz).
+* PAYE ya mshahhara wa 800000 ni ngapi? <eval/conversation/suite_2026_12_02.jsonl>
+   - paye ASK Ili nihesabu PAYE, nahitaji kuthibitisha kwamba kiasi ulichotaja ni MSHAHARA (wa mfanyakazi, kwa mwezi) — si mapato ya biashara, faida, mkopo au kiasi kingine. Kama ni mshahara niambie, au nipe mshahara halisi.
+   + paye answer PAYE = TZS 68,000 + 25% × (TZS 800,000 − TZS 760,000) = TZS 78,000 | Thibitisha na TRA (tra.go.tz).
+* PAYE ya mshagara wa 800000 ni ngapi? <eval/conversation/suite_2026_12_02.jsonl>
+   - paye ASK Ili nihesabu PAYE, nahitaji kuthibitisha kwamba kiasi ulichotaja ni MSHAHARA (wa mfanyakazi, kwa mwezi) — si mapato ya biashara, faida, mkopo au kiasi kingine. Kama ni mshahara niambie, au nipe mshahara halisi.
+   + paye answer PAYE = TZS 68,000 + 25% × (TZS 800,000 − TZS 760,000) = TZS 78,000 | Thibitisha na TRA (tra.go.tz).
+* Nina wafanyakazi 12, SDL inenihusu na NSSF ni asilimia ngapi? <eval/conversation/suite_2026_12_02.jsonl>
+   - fact answer MODEL
+   + sdl+nssf answer Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara. |  | Ndiyo. NSSF haina kizingiti cha idadi ya wafanyakazi — inahusu mwajiri kutoka mfanyakazi wa kwanza. NSSF ni asilimia 20 ya mshahara ghafi (10% mwajiri + 10% mfanyakazi). | Thibitisha na TRA (tra.go.tz), 
+* Nina wfanyakazi 6, SDL inanihusu na ada ya BRELA ni ngapi? <eval/conversation/suite_2026_12_02.jsonl>
+   - sdl ASK Ili nihesabu SDL, niambie idadi ya wafanyakazi walio kwenye orodha ya mishahara.
+   + sdl answer SDL inayolipwa ni TZS 0. Una wafanyakazi 6 (chini ya 10); SDL inahusu waajiri wenye wafanyakazi 10 au zaidi, hivyo jumla ya mishahara haibadilishi jibu. | Thibitisha na TRA (tra.go.tz).
+* nna wafanyakayi 6 nadakiwa kulipa sdl <eval/conversation/suite_2026_12_02.jsonl>
+   - fact answer MODEL
+   + sdl answer Hapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara. | Thibitisha na TRA (tra.go.tz).
+* nna wafanyakayi 6 natakiwwa kulipa sdl <eval/conversation/suite_2026_12_02.jsonl>
+   - fact answer MODEL
+   + sdl answer Hapana. SDL haihusiki: una wafanyakazi 6 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara. | Thibitisha na TRA (tra.go.tz).
+* mshara wa laki nane paye ni ngapi <eval/conversation/suite_2026_12_02.jsonl>
+   - paye ASK Ili nihesabu PAYE, nahitaji kuthibitisha kwamba kiasi ulichotaja ni MSHAHARA (wa mfanyakazi, kwa mwezi) — si mapato ya biashara, faida, mkopo au kiasi kingine. Kama ni mshahara niambie, au nipe mshahara halisi.
+   + paye answer PAYE = TZS 68,000 + 25% × (TZS 800,000 − TZS 760,000) = TZS 78,000 | Thibitisha na TRA (tra.go.tz).
+* mshara wa 800000 paye ni napi <eval/conversation/suite_2026_12_02.jsonl>
+   - paye ASK Ili nihesabu PAYE, nahitaji kuthibitisha kwamba kiasi ulichotaja ni MSHAHARA (wa mfanyakazi, kwa mwezi) — si mapato ya biashara, faida, mkopo au kiasi kingine. Kama ni mshahara niambie, au nipe mshahara halisi.
+   + paye answer PAYE = TZS 68,000 + 25% × (TZS 800,000 − TZS 760,000) = TZS 78,000 | Thibitisha na TRA (tra.go.tz).
+* mshara wa 800000 paye ni ngepi <eval/conversation/suite_2026_12_02.jsonl>
+   - paye ASK Ili nihesabu PAYE, nahitaji kuthibitisha kwamba kiasi ulichotaja ni MSHAHARA (wa mfanyakazi, kwa mwezi) — si mapato ya biashara, faida, mkopo au kiasi kingine. Kama ni mshahara niambie, au nipe mshahara halisi.
+   + paye answer PAYE = TZS 68,000 + 25% × (TZS 800,000 − TZS 760,000) = TZS 78,000 | Thibitisha na TRA (tra.go.tz).
+* mshara wa 800000 paye ni ngap <eval/conversation/suite_2026_12_02.jsonl>
+   - paye ASK Ili nihesabu PAYE, nahitaji kuthibitisha kwamba kiasi ulichotaja ni MSHAHARA (wa mfanyakazi, kwa mwezi) — si mapato ya biashara, faida, mkopo au kiasi kingine. Kama ni mshahara niambie, au nipe mshahara halisi.
+   + paye answer PAYE = TZS 68,000 + 25% × (TZS 800,000 − TZS 760,000) = TZS 78,000 | Thibitisha na TRA (tra.go.tz).
+* nina wafanyekazi 12, sdl inanihusu? <eval/conversation/suite_2026_12_02.jsonl>
+   - sdl ASK Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).
+   + sdl answer Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara. | Thibitisha na TRA (tra.go.tz).
+* nina wafanyakazi 12, sdl inanihussu? <eval/conversation/suite_2026_12_02.jsonl>
+   - fact answer MODEL
+   + sdl answer Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara. | Thibitisha na TRA (tra.go.tz).
+* nina wafanyaakzi 12, sdl inanihusu? <eval/conversation/suite_2026_12_02.jsonl>
+   - sdl ASK Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).
+   + sdl answer Ndiyo. Una wafanyakazi 12 (10 au zaidi), hivyo SDL inatozwa — asilimia 3.5 ya jumla ya mishahara. | Thibitisha na TRA (tra.go.tz).
+* natakiwa kulipa sdl nina wafanyakazii 8 <eval/conversation/suite_2026_12_02.jsonl>
+   - sdl ASK Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).
+   + sdl answer Hapana. SDL haihusiki: una wafanyakazi 8 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara. | Thibitisha na TRA (tra.go.tz).
+* natakiwa kulipa sdl nina wefanyakazi 8 <eval/conversation/suite_2026_12_02.jsonl>
+   - sdl ASK Ili nijue kama SDL inakuhusu, niambie una wafanyakazi wangapi (kizingiti ni wafanyakazi 10).
+   + sdl answer Hapana. SDL haihusiki: una wafanyakazi 8 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara. | Thibitisha na TRA (tra.go.tz).
+* natakwia kulipa sdl nina wafanyakazi 8 <eval/conversation/suite_2026_12_02.jsonl>
+   - fact answer MODEL
+   + sdl answer Hapana. SDL haihusiki: una wafanyakazi 8 (chini ya 10). SDL inahusu waajiri wenye wafanyakazi 10 au zaidi. Ukifikia wafanyakazi 10 au zaidi, SDL ni asilimia 3.5 ya jumla ya mishahara. | Thibitisha na TRA (tra.go.tz).
+* nssf ya mshaharra wa 1000000 ni ngapi <eval/conversation/suite_2026_12_02.jsonl>
+   - nssf ASK Ili nihesabu NSSF, nahitaji kuthibitisha kwamba kiasi ulichotaja ni MSHAHARA (wa mfanyakazi, kwa mwezi) — si mapato ya biashara, faida, mkopo au kiasi kingine. Kama ni mshahara niambie, au nipe mshahara halisi.
+   + nssf answer NSSF = 20% × TZS 1,000,000 = TZS 200,000 (mwajiri TZS 100,000 + mfanyakazi TZS 100,000) | Thibitisha na NSSF (nssf.go.tz).
+20 changed of 2394; 14 asks became answers; 0 answers became asks

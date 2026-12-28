@@ -38,7 +38,7 @@ def test_an_unknown_typo_of_the_headcount_noun_is_recovered_by_the_frame():
 
 def test_the_recovery_path_itself_with_a_spelling_the_existing_parser_cannot_read():
     from chike import swahili_numbers as swn
-    text = "tuna wafanyakzi 6 natakiwa kulipa sdl"
+    text = "tuna wafannyakkayi 6 natakiwa kulipa sdl"                    # a one-letter slip is repaired before this step since v21 PC3; this one is too far from the word for that
     assert swn.parse_count(text) is None, "specimen check: the existing parser really cannot read this spelling"
     core = FakeCore({text: fr("sdl", "applicability", slots={"employee_count": 6})})
     r, ans = run(core, text)

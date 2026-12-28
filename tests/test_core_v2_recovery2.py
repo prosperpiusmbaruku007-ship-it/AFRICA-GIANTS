@@ -17,7 +17,7 @@ from chike.core_v2 import validate as V  # noqa: E402
 # ---------------- SDL headcount recovery ----------------
 
 
-@pytest.mark.parametrize("text", ["nina wafanyakazi 6, SDL inanihhusu?", "nina employees 6 na nataka kulipa SDL", "my staff are 6, SDL inatakiwa?"])
+@pytest.mark.parametrize("text", ["nina wafanyakazi 6, SDL inannihhussu?", "nina employees 6 na nataka kulipa SDL", "my staff are 6, SDL inatakiwa?"])
 def test_a_headcount_sentence_the_existing_router_sends_to_the_fact_path_is_recovered(text):
     assert Ans().answer(text)["path"] == "fact", "specimen check: the existing path really cannot route this"
     core = FakeCore({text: fr("sdl", "applicability", slots={"employee_count": 6})})
@@ -52,7 +52,7 @@ def test_an_engine_answer_is_never_replaced_by_a_recovery():
 
 # ---------------- wage recovery ----------------
 
-@pytest.mark.parametrize("text", ["PAYE ya mshahhara wa 800000 ni ngapi?", "what is PAYE kwa sallary ya 800000?"])          # "salary ya 800000" is read directly since v21 PC2
+@pytest.mark.parametrize("text", ["PAYE ya mshahharraa wa 800000 ni ngapi?", "what is PAYE kwa sallary ya 800000?"])          # "salary ya 800000" is read directly since v21 PC2
 def test_a_wage_word_with_a_typo_the_existing_check_refuses_is_recovered(text):
     assert Ans().answer(text)["path"] == "engine:paye:ask", "specimen check: the existing path asks to confirm the amount is a salary"
     core = FakeCore({text: fr("paye", "compute", slots={"salary_one_employee": 800000})})
@@ -139,7 +139,7 @@ def test_a_three_part_question_keeps_all_its_parts_no_recovery_replaces_it():
 
 
 def test_a_message_the_frame_says_has_several_topics_is_never_recovered_as_one():
-    text = "nina wafanyakazi 6, SDL inanihhusu na NSSF je?"
+    text = "nina wafanyakazi 6, SDL inannihhussu na NSSF je?"
     assert Ans().answer(text)["path"] == "fact"
     core = FakeCore({text: fr("sdl", "applicability", slots={"employee_count": 6}, multi_topics=["sdl", "nssf"])})
     r, ans = run(core, text)
@@ -148,7 +148,7 @@ def test_a_message_the_frame_says_has_several_topics_is_never_recovered_as_one()
 
 def test_the_na_pia_marker_alone_blocks_a_recovery():
     """One '?' and no multi-topic frame: ONLY the 'na pia' (and also) marker says the message asks more than one thing. A pattern that never matched (a literal backspace for \b) would let this through."""
-    text = "nina wafanyakazi 6, SDL inanihhusu na pia ada ya BRELA ni ngapi?"
+    text = "nina wafanyakazi 6, SDL inannihhussu na pia ada ya BRELA ni ngapi?"
     assert Ans().answer(text)["path"] in ("fact", "engine:sdl+fact", "engine:sdl")
     core = FakeCore({text: fr("sdl", "applicability", slots={"employee_count": 6})})
     r, ans = run(core, text)
