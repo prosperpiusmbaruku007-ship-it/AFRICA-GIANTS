@@ -4,7 +4,14 @@
 It changes nothing and deploys nothing. It uploads one JSON (ids, keys, ranks, scores; no question or fact text) to the private `prospAprospA007/africa-giants-diagnostics-private`, path `v21_phase1/retrieval_replay_v21.json`.
 Bars and how they are read, fixed before the run: `docs/decisions/2026-12-28_v21_replay_prerun.md`.
 
-**Before running:** (1) the alias wordings of arms VA and SA must have their verdicts: `docs/decisions/2026-12-28_v21_replay_alias_review.md`; if a verdict changes a wording, the cell is pinned to a new commit first. (2) the pinned commit must be on GitHub.
+**Ready to run.** The alias verdicts are recorded and applied (founder, 2026-12-28: `docs/decisions/2026-12-28_v21_replay_alias_review.md`) and the cell is pinned to the commit that holds them.
+
+## Steps
+1. Kaggle: New Notebook. Settings: Accelerator **None**, Internet **On**.
+2. Add-ons, Secrets: attach `AFRICA_GIANTS` to this notebook.
+3. Paste the cell below into one cell and run it.
+4. Check that the first commit line starts with the first 8 characters of `PIN`.
+5. Copy back the lines listed under "What to relay".
 
 ## The cell
 ```python
@@ -17,7 +24,7 @@ def sh(args, cwd=None):
     return p.wait()
 
 URL = 'https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git'
-PIN = 'e7043b72137b3ba3347751b31b1cac0f09c55dcd'      # the one commit this cell runs
+PIN = '73dbc6e39139cbfead2dd6bc887fda50ab546e9f'      # the one commit this cell runs
 SCRIPT = 'eval/controls/v21_phase1/replay_retrieval_v21.py'
 os.chdir('/kaggle/working')
 if not os.path.isdir('AFRICA-GIANTS'):
