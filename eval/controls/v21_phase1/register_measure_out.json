@@ -1,0 +1,126 @@
+{
+ "what": "register detector measured over the unique v17-v20 train rows (counts only)",
+ "unique_rows": 16019,
+ "lexicon_words": 5362,
+ "lexicon_sha256": "8843670525cc20c14b8f099840db0c222d1575aa99e09879ada9d29d0e6c90c9",
+ "verdict_by_group": {
+  "answer": {
+   "formal": 4926,
+   "real_user": 2126
+  },
+  "family:AB": {
+   "formal": 181,
+   "real_user": 157
+  },
+  "family:AN": {
+   "formal": 3738,
+   "real_user": 1454
+  },
+  "family:CV": {
+   "real_user": 1435,
+   "formal": 1328
+  },
+  "family:H": {
+   "formal": 854,
+   "real_user": 442
+  },
+  "family:RT": {
+   "formal": 355,
+   "real_user": 445
+  },
+  "family:SC": {
+   "formal": 329,
+   "real_user": 221
+  },
+  "family:SF": {
+   "real_user": 1316,
+   "formal": 916
+  },
+  "family:TN": {
+   "formal": 224,
+   "real_user": 158
+  },
+  "family:U": {
+   "formal": 1694,
+   "real_user": 772
+  },
+  "register_field:None": {
+   "formal": 2030,
+   "real_user": 1636
+  },
+  "register_field:business_market": {
+   "formal": 4705,
+   "real_user": 3238
+  },
+  "register_field:formal": {
+   "formal": 1593,
+   "real_user": 849
+  },
+  "register_field:rural": {
+   "formal": 572,
+   "real_user": 437
+  },
+  "register_field:rural_conversational": {
+   "formal": 719,
+   "real_user": 240
+  },
+  "understand": {
+   "formal": 4693,
+   "real_user": 4274
+  }
+ },
+ "signal_counts": {
+  "typo": 1988,
+  "casual_opener": 1388,
+  "slang": 2048,
+  "loanword": 554,
+  "fragment": 2467,
+  "lowercase_nopunct": 3916,
+  "colloquial_amount": 1271,
+  "elongation": 12,
+  "code_mix": 95
+ },
+ "sheet_ids": [
+  "q20_00438",
+  "q20_01225",
+  "q17_13389",
+  "q19_03102",
+  "q20_01285",
+  "q18_01613",
+  "q18_01821",
+  "q19_02465",
+  "q18_01196",
+  "q17_04717",
+  "q18_12302",
+  "q19_00986",
+  "q17_09325",
+  "q19_01216",
+  "q17_01029",
+  "q17_15211",
+  "q19_04975",
+  "q18_01153",
+  "q17_17972",
+  "q19_04941",
+  "q20_01555",
+  "q17_07105",
+  "q18_12301",
+  "q17_07820",
+  "q18_01431",
+  "q17_16628",
+  "q18_12049",
+  "q20_00090",
+  "q18_02035",
+  "q17_09451",
+  "q18_01976",
+  "q17_08288",
+  "q19_04965",
+  "q19_04955",
+  "q20_00080",
+  "q18_02226",
+  "q19_01783",
+  "q18_12311",
+  "q17_03381",
+  "q19_01477"
+ ],
+ "seed": 20261228
+}
