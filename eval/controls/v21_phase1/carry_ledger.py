@@ -104,6 +104,7 @@ def main():
             if own in CUR_KEYS or (CH.declared(r.get("qid"), r.get("source")) & CUR_KEYS):
                 c["stale_re_renderable"] += 1
                 c["rr" + sfx] += 1
+                c["rr%s_n%d" % (sfx, len(fs))] += 1
             else:
                 c["stale_not_re_renderable"] += 1
             continue
@@ -131,6 +132,8 @@ def main():
                 if r["id"] == "q19_00791":
                     caught_planted = True
             c["healthy_held_A" if held else "healthy_free_A"] += 1
+            if not held:
+                c["free_A_n%d" % len(fs)] += 1
         else:
             fam_row = CH.row_family(r)
             fams = [CH.key_family(KEY_OF.get(f)) for f in fs]

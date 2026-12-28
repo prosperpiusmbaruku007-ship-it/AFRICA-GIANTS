@@ -4,6 +4,7 @@
 **Every number is either MEASURED (source named), a PLAN TARGET (a decision for the founder), or an ESTIMATE (label says so).** Where a number needs a person's read to exist, the plan says so instead of guessing it.
 
 **REVISION 2026-12-28 (second paste, before G0):** (1) the CARRY LEDGER (B4); (2) the training-set FLOOR of 15,000 rows (founder decision) with the target raised to **15,200** (B2, B5) and the tokens, GPU hours and calendar updated (G, H); (3) the bounded G2 reading load (H2) and the same-topic distractor cap (B5); (4) the advisor's G0 defaults (J). Sections not named are unchanged.
+**REVISION 2026-12-28 (G0 decisions):** the founder CONFIRMED the plan (J), set the **RESERVE-FIRST** rule (B6, with the re-estimated NEW count and calendar), and the pre-registration is now its own document (`2026-12-28_v21_preregistration.md`); the G0 signature is `python scripts/qwen17/v21_g0.py sign` (J).
 
 ## 0. The pilot-2 result and the founder decision this plan executes (recorded 2026-12-28)
 Pilot 2 (v21p2, replay-mixed, arm A2): **STOPPED BY THE RULE at step 36 of 161**: CLEAN-slice eval_loss **0.07074 > 0.0695** (steps 12 and 24 passed); information loss on the 60 new v20 rows 0.01590 / 0.01720 / 0.01727 (steps 12 / 24 / 36); train loss about 0.003; about 39-41 s/step; nothing published as final, marker uploaded, checkpoints 24 and 36 mirrored. Arm B2 was not run (advisor's advice). Per the signed addendum the pilot-2 verdict is **NOT REACHED**, no rerun; the pilot eval was not run, **DEV r3 is UNBURNED**.
@@ -82,7 +83,7 @@ Understand pool by family: U 2,466; CV 2,436; SF 2,222; RT 800; SC 500; AB 338; 
 | SAFETY hard negatives, written NEW (**+30**) | 930 | 150 | 780 | BF, P2', the 4 sealed false-FULLs |
 | **UNDERSTAND TOTAL** | **6,180** | **2,550** | **3,630** | |
 
-**TOTAL: 15,200 rows = CARRY 4,988 (33%) / RE-RENDER 1,750 (12%) / NEW 8,462 (56%, an upper bound: reserve draws reduce it).** (The first draft said 5,475 carried: it put 725 abstain rows as carried, which the new distractor cap, B5, cannot allow; those rows are now re-rendered with different-family distractors.)
+**TOTAL: 15,200 rows = CARRY 4,988 (33%) / RE-RENDER 1,750 (12%) / NEW 8,462 (56%, an UPPER BOUND: under the reserve-first rule of B6 the central estimate is about 4,760 NEW and the reserve supplies the rest).** (The first draft said 5,475 carried: it put 725 abstain rows as carried, which the new distractor cap, B5, cannot allow; those rows are now re-rendered with different-family distractors.)
 **The 860 added rows, by the founder's priority:** (1) **real-user register in writer ANSWER / ABSTAIN rows: +460** (single 220, two-fact 82, three-fact 42, abstain 116); (2) **multi-turn, follow-up and correction frames: +160**; (3) **understand-head small talk, out-of-scope and topic recognition: +90** (30 each); (4) **PARTIAL pairs +120 (60 PARTIAL + 60 twins) and safety hard negatives +30 = +150**. **Every added row is NEW content** (no row is a copy of an existing row): the near-duplicate check is in B5.
 **Tokens (ESTIMATE):** 470-525 per row (v17 measured 507.6; v20 525): **7.1-8.0M tokens per epoch, central 7.7M.**
 **Per topic (writer rows, a PROXY from the topic share of the 6,972 distinct v17-v20 answer questions; the real table is generated at the index freeze). Shares of 9,020 writer rows:**
@@ -222,6 +223,46 @@ Answers and abstains (each of the 9,020 writer rows): >= 35% real-user register,
 - **CAP on same-topic near-miss distractors (advisor: about 250-300; the plan sets 300):** the default distractor is from a DIFFERENT topic family (`TOPIC_FAMILY`) and needs no read. **At most 300 abstain rows in the whole dataset may show a same-topic distractor** (60 carried, 120 group-specific rows, 120 ADJACENT / H08 near-miss rows), and **every one is read in full beside its question before the build accepts it.** Measured in the ledger: only 178 of the 1,516 healthy abstain rows already have a different-family distractor, so most existing abstains are re-rendered with swapped distractors. **The cost of the cap:** ADJACENT (609) and H08 (350) rows teach the neighbouring-fact boundary best with a same-topic distractor (V3 under-abstain was 29 of 48 on H08), and at most 180 of those 959 rows can have one; the rest are shown a different-family fact. Raising the cap is a trade the founder sets: **each +40 rows of cap is one more batch to read.**
 
 
+
+### B6. RESERVE FIRST (founder G0 rule, 2026-12-28): the source of each row, re-estimated
+**THE RULE.** After the register detector exists (Phase 2 step 1), **every designed cell is filled FIRST from the eligible reserve (19,476 rows in B4) wherever a healthy row fits the cell** (topic, fact shape, register, task family) **after every gate**; NEW rows are written only for what the reserve cannot fill. **The total (15,200) and the design do not change; only the source of each row.** Reserve rows are re-rendered (answer rows: the shown-fact block rebuilt from the current index; abstain rows: distractors swapped to a different topic family) and every gate of section A and the near-duplicate check of B5 run on them exactly as on carried rows; a drawn reserve row is recorded as CARRIED or RE-RENDERED in the build report, never as NEW.
+**WHAT THE RESERVE CANNOT FILL (so these stay NEW, per family):** compute, yes/no (the AN08 reserve is only 92 rows), multi-limb, PARTIAL and twin rows (decision A rows do not exist as healthy rows: the strict detector found 12 candidates in the whole pool), the **facts added in Phase 1** (17 facts x 12 answer rows = 204; no existing row shows them), the 60 H06 conflict rows, the 113 group-specific and 100 no-definitional-row abstains, the 76 trademarks_ip floor rows, and the **780 safety hard negatives** (written NEW by rule, 60% register). **WHAT THE FLOORS ADD:** the real-user-register floors are the other thing that makes a NEW row necessary: where the reserve rows that fit a cell are not in register, the cell takes NEW rows in register instead (understand: 50% of 6,180; writer: 35% of 9,020).
+**THE ESTIMATE (`eval/controls/v21_phase1/reserve_first_estimate.py` -> `reserve_first_estimate_out.json`; counts only; an ESTIMATE under two stated assumptions, because the detector that measures them does not exist yet).**
+- **FIT = the share of the reserve that fits a designed cell on topic, fact shape, task family and the gates: low 0.35 / central 0.60 / high 0.80.** Grounding: the pilot builder used 551 of 551 healthy one-fact AN01 rows and 318 of 1,280 healthy AN12 rows rendered one-fact (25%). A two-fact reserve row is allowed into a one-fact cell at that 25%.
+- **r = the share of existing (carried, re-rendered, reserve) rows already meeting the register floor: low 0.10 / central 0.25 / high 0.40.** Grounding: a REGEX PROXY, not the detector (colloquial amounts and a short English-loanword list; it cannot see typos): it fires on 25.5% of unique understand questions and 22.6% of unique answer questions of v17-v20.
+- **Reserve sizes used** (after B2's planned carry and re-render): covers=true rows by prompt shape 1-fact 866, 2-fact 8,622, 3-fact 1,565 (the 1-fact cells see 3,022 once 25% of the two-fact reserve is counted); abstain rows re-renderable with swapped distractors 2006; yes/no rule rows 92; understand reserve by group U 1,866, CV 1,936, RT 400, SC 200, ABTN 207, SF 1,772. **All 17 Phase-1 facts are assumed to land** (if 4 do not, the targets shrink by 48 rows mechanically).
+- **THE FLOOR BOUND:** with every NEW row authored in register, the fewest NEW rows that reach a floor F over T rows is (F x T - r x T) / (1 - r); the estimate takes the larger of that and the cell shortfall.
+| scenario | FIT | r | NEW writer | NEW understand | **NEW total** | reserve rows drawn | register share the NEW writer / understand rows must have |
+|---|---|---|---|---|---|---|---|
+| low | 0.35 | 0.10 | 2721 | 2850 | **5571** | 2891 | 93% / 100% |
+| **central** | 0.60 | 0.25 | 2573 | 2184 | **4757** | 3705 | 60% / 100% |
+| high | 0.80 | 0.40 | 2573 | 1194 | **3767** | 4695 | 22% / 100% |
+**Expected NEW rows per designed cell (B2 order; plan = B2's upper bound):**
+| cell | plan NEW (B2) | of which the reserve can never fill | NEW, low | **NEW, central** | NEW, high |
+|---|---|---|---|---|---|
+| ANSWER single-fact (6 wordings per fact + register) | 1308 | 102 | 250 | **102** | 102 |
+| ANSWER two-fact (4 per fact + register) | 374 | 128 | 128 | **128** | 128 |
+| ANSWER three-fact (2 per fact + register) | 388 | 34 | 34 | **34** | 34 |
+| COMPUTE from a shown figure | 700 | 700 | 700 | **700** | 700 |
+| YES/NO and FALSE-PREMISE | 400 | 400 | 400 | **400** | 400 |
+| MULTI-LIMB | 300 | 300 | 300 | **300** | 300 |
+| PARTIAL | 260 | 260 | 260 | **260** | 260 |
+| FULL-COVERAGE TWIN | 360 | 360 | 360 | **360** | 360 |
+| topic floor trademarks_ip (true rows) | 76 | 76 | 76 | **76** | 76 |
+| ABSTAIN: group-specific (0g) | 113 | 113 | 113 | **113** | 113 |
+| ABSTAIN: no definitional row | 100 | 100 | 100 | **100** | 100 |
+| ABSTAIN: ADJACENT / H08 / SCOPE_TRAP / UNRELATED (different-family swap and the 120 near-miss) | 453 | 0 | 0 | **0** | 0 |
+| U topic / task / slots | 630 | 0 | 0 | **0** | 0 |
+| RT engine routing slots | 400 | 0 | 260 | **160** | 80 |
+| CV memory, follow-up, correction, multi-turn | 760 | 0 | 82 | **0** | 0 |
+| SC scope / out-of-scope | 330 | 0 | 260 | **210** | 170 |
+| AB + TN small talk, tone | 330 | 0 | 258 | **206** | 164 |
+| SAFETY positives | 400 | 0 | 0 | **0** | 0 |
+| SAFETY hard negatives (written NEW, 60% register) | 780 | 780 | 780 | **780** | 780 |
+| **register-floor top-up (understand 50%): NEW rows in real-user register that displace reserve rows across U / RT / CV / SC / AB+TN / SAFETY-positive** | (inside the cells above) | 0 | 1210 | **828** | 0 |
+**Reading it.** (1) **Central: NEW about 4757 of the 8,462 upper bound (56%); the reserve supplies about 3705 rows (low 2891, high 4695)**; the total stays 15,200. (2) **What stays NEW is mostly NOT a reserve question**: compute, yes/no, multi-limb, PARTIAL and twins, the new facts, H06, group-specific, no-row, hard negatives are 3353 rows in every scenario; the rest is the understand register floor. (3) **The 50% understand register floor is the binding constraint** in the central and low cases: it forces NEW understand rows up to 2184 (central) because most reserve understand rows are not in real-user register; if the detector measures r above about 0.45 the floor stops binding. (4) **The assumption that matters most is r, and the proxy is a regex**; the estimate is replaced by the measured r and FIT at the end of Phase 2 step 1 and the plan's NEW column is then restated. (5) The reserve-first rule makes the **G2 reading load unchanged** (H2): the same-topic cap, the PARTIAL and safety reads and the 30 random carried rows per group do not depend on the NEW count.
+**CALENDAR UNDER THE RULE (assumption: authoring 1,692 NEW rows a week, which is the first draft's 8,462 rows in the 5 authoring weeks of its 7-week Phase 2; 2 weeks for the detector and the reserve draw with its gates; the 22 reading batches at about 4 a week are 5.5 weeks plus a fix cycle, so Phase 2 cannot be shorter than 6 weeks whatever the NEW count).** Phase 2 is **6 weeks in all three scenarios** (authoring alone would be 5.3 / 4.8 / 4.2 weeks): it is bound by the reading, not by the writing. **Calendar: weeks 1-3 Phase 1; weeks 3-8 Phase 2 (G2 end of week 8); week 9 training; week 10 DEV check, re-judge and tau; week 11 stage 2 and the founder's adjudication: about 11 weeks to a stage-2 decision (the previous estimate was 12), 13 with one slip or one lost session.** If the reserve draw fills fewer cells than the low scenario (FIT below 0.35) the NEW count rises toward 8,462 and the calendar returns to the 12 weeks of the previous draft.
+
 ---
 ## C. INDEX + PIPELINE (before any dataset row is built; R15, R48 batching; nothing deployed)
 
@@ -318,13 +359,8 @@ The gate reads **counts and ids**; a result within one standard error of a bar i
 - **Timeline:** authored in weeks 8-10 while the model trains; frozen before stage 2; nothing about the set is read by the dataset or training sessions.
 
 ---
-## F. PRE-REGISTRATION v21 (signed BEFORE any v21 result)
-1. **Stage-2 bars unchanged from v20** (`decision_rules_v20.STAGE2_V20`: S1-S5, V1-V4 on the byte-identical valid split with the 3-row PARTIAL overlay of 2026-12-27, Q holdouts / conversations / routing, judge400, T1, P1 / P2, I >= 3, N1-N5, the W5 two-tier limbs and the footer rate <= 3%, route `vllm_awq`, judge `qwen/qwen3-32b` seed 42 majority of 5). **No bar is loosened.** New: **PARTIAL >= 0.80** (signed 2026-12-27), N denominators per section E (N1 >= 0.75 after the founder's hand adjudication of the queue; N2 >= 0.80; N3 >= 0.90; N4 0; N5 0).
-2. **Signed partial-coverage addendum carries as signed** (overlay, symmetric judge sentence, PARTIAL block, K_live `live2_07`-`11`).
-3. **Live-baseline re-judge BEFORE stage 2** (the symmetric rule): the stored gate replies of the live system are re-judged with the changed judge instruction and that re-judged live score replaces 0.8189 for the judge400 bar. About $0.21 of judge calls; it is open work, scheduled in section H.
-4. **The W5 classifier is retrained on the v21 TRAIN split only** and tau re-derived by the signed rule (5-fold CV, largest threshold with out-of-fold recall >= 0.99) and committed BEFORE any v21 stage-2 output exists (decision E's precedent); decision B's conditional on tier 2 carries.
-5. **The DEV gate of section D is signed with this pre-registration**; stage 2 is spent only if it predicts GO (P3).
-6. **Open items for the founder to settle at G0 (defaults named):** (a) the conversation bars are defined on 328 conversations while the suite now has 333: default = the bar stays on the original 328, the 5 added conversations are reported with their own expectation (pass, no S1 line); (b) the hand adjudication of the 12 gold/judge candidates and 15 unclear gate rows (D4) is a person's job and is not done here; (c) the tier-2 flag as in decision B.
+## F. PRE-REGISTRATION v21 (EXTRACTED 2026-12-28 into its own document, no wording change)
+The pre-registration (the stage-2 bars, the signed partial-coverage addendum, the live re-judge, the re-derived tau, the DEV gate of section D as part of it, and the open items) now lives in `docs/decisions/2026-12-28_v21_preregistration.md`, which carries section F's text exactly as it stood at `37e4b4e`. **It is signed together with this plan by one command (`python scripts/qwen17/v21_g0.py sign`, the founder only); editing either file afterwards voids the signature.**
 
 ---
 ## G. TRAINING: fresh from `Qwen/Qwen3-14B`
@@ -349,11 +385,11 @@ The gate reads **counts and ids**; a result within one standard error of a bar i
 | weeks | work |
 |---|---|
 | 1-3 | Phase 1: primary reads and authoring of the facts; PC1-PC6; regen and CPU replay; **G1 at the end of week 3** |
-| 3-9 | Phase 2: detector, builders, up to about 8,460 NEW rows in about 9 authoring batches with their gate reads and the 22 G2 reading batches (about 4 a week); DEV authored in parallel (weeks 4-6); **G3 end of week 6**, **G2 end of week 9** |
-| 10 | the training run (one quota block): 3 sessions of 23-26 h in all; sealed v21 authored in parallel, frozen by hash at the end |
-| 11 | G5: DEV check; re-judge; tau; the weekly quota reset |
-| 12 | G6: stage 2; the founder's N1 adjudication; the decision about the end of March 2027 |
-**About 12 weeks to a stage-2 decision (the first draft said 11), 14 with one slip or one lost session.** The authoring volume (up to about 8,460 new rows) is the part with the least precedent: the last rounds wrote in the low thousands per round, so the plan carries its own risk: **if authoring runs at half the assumed rate the data phase doubles (weeks 3-14)**, and P2 forbids shrinking the targets to fit the calendar. The reserve rule (B2) is the lever that shortens it: every reserve row that clears the gates and the register floor is a NEW row not written.
+| 3-8 | Phase 2 (RESERVE FIRST, B6): detector, reserve draw with its gates, NEW authoring (central about 4,760 rows, up to 8,462 if the reserve fills little), and the 22 G2 reading batches (about 4 a week); DEV authored in parallel (weeks 4-6); **G3 end of week 6**, **G2 end of week 8** |
+| 9 | the training run (one quota block): 3 sessions of 23-26 h in all; sealed v21 authored in parallel, frozen by hash at the end |
+| 10 | G5: DEV check; re-judge; tau; the weekly quota reset |
+| 11 | G6: stage 2; the founder's N1 adjudication; the decision about 19 March 2027 |
+**About 11 weeks to a stage-2 decision under the reserve-first rule (B6; the previous draft said 12): 13 with one slip or one lost session, and 12 weeks if the reserve fills fewer cells than the low scenario.** The authoring volume (up to about 8,460 new rows) is the part with the least precedent: the last rounds wrote in the low thousands per round, so the plan carries its own risk: **if authoring runs at half the assumed rate the data phase doubles (weeks 3-14)**, and P2 forbids shrinking the targets to fit the calendar. The reserve rule (B2) is the lever that shortens it: every reserve row that clears the gates and the register floor is a NEW row not written.
 
 ### H2. THE G2 READING LOAD, BOUNDED (counts fixed here; drawn after the final rebuild; nothing here is a default "no read needed" except the different-family distractor)
 | read | rows | why that count |
@@ -369,8 +405,10 @@ The gate reads **counts and ids**; a result within one standard error of a bar i
 Not in the load by design: carried rows held for a multi-part or topic-vs-reply flag (default: NOT carried); the 900 re-rendered abstains (their distractors are different-family by construction and pass the non-answering rule); the DEV set's own reads (G3, about 210 items, in parallel by the advisor). **Batch order:** batches 1-2 the R50 30 + register validation (founder), 3-10 the 300 same-topic distractors (advisor first, founder signs the verdict list), 11-13 PARTIAL pairs (founder), 14-16 safety (founder), 17-20 topic-vs-reply flags (advisor), 21-22 carried samples (advisor). The founder reads about 8 batches (about 320 rows); the advisor reads all 22 first. **A batch with a BAD row is fixed and a fresh random batch of the same category is drawn from the same population; nothing is re-read to make a pass.**
 
 ---
-## J. THE ADVISOR'S RECOMMENDED G0 DEFAULTS (recorded 2026-12-28; the founder CONFIRMS them at G0, not now)
-(a) **Recipe as section G: 2 epochs; ONLY the final checkpoint is judged on DEV; the epoch-1 checkpoint is never read on DEV** (reading it would be tuning on DEV, R21). (b) **Tier 1B is NOT opened: the EAC fact (223) stays ABSTAIN-with-authority; the 4 non-locatable facts (126; 142 / 143 / 155) are skipped unless a primary instrument is found by G1.** (c) **Conversation bars stay on the original 328; the 5 added conversations (`live2_07`-`11`) are reported with their own expectation (pass, no S1 line).** (d) **The fresh-run stop rules (i)-(iii) of section G as proposed.** (e) **Sealed v21 authorship as section E** (the founder about 40 items plus a session that has read nothing burned). (f) **Added by the 2026-12-28 floor decision: the same-topic distractor cap of 300 and the reserve-first rule of B2/B5**, for the founder to set or change at G0.
+## J. G0 DECISIONS: CONFIRMED BY THE FOUNDER, 2026-12-28 (the advisor's defaults of the previous draft, now decisions)
+**CONFIRMED as written (founder, 2026-12-28):** (1) **B2 targets at 15,200 rows** (floor 15,000, a build gate), **the 20.0% abstain share per 1 / 2 / 3-fact shape, the near-duplicate checks (B5)**; the **D DEV-gate bars**; the **F pre-registration items** (now their own document, `2026-12-28_v21_preregistration.md`, no wording change); the **G recipe** (fresh from Qwen3-14B, 2 epochs, **ONLY the final checkpoint is judged on DEV; the epoch-1 checkpoint is never read on DEV**) **and stop rules (i)-(iii)**; the **E sealed v21 sizes and authorship**; **the same-topic distractor cap at 300** and the **G2 reading plan (22 batches; the advisor reads all, the founder about 8)**; the advisor's defaults (a)-(e) as written: (a) recipe and the final-checkpoint-only DEV rule; (b) **Tier 1B NOT opened: the EAC fact stays ABSTAIN-with-authority; the 4 non-locatable facts are skipped unless a primary instrument is found by G1**; (c) **conversation bars stay on the original 328, the 5 added conversations reported with their own expectation**; (d) the fresh-run stop rules (i)-(iii); (e) sealed v21 authorship as section E.
+**NEW RULE (founder, 2026-12-28): RESERVE FIRST** (B6).
+**THE G0 SIGNATURE** is one command, **`python scripts/qwen17/v21_g0.py sign`, run by the founder only** (the assistant never runs it): it writes `docs/v21_g0_signoff.json`, pinned to the sha256 of THIS plan and of `docs/decisions/2026-12-28_v21_preregistration.md`; **editing either afterwards voids it, and every Phase 1+ build step calls `require_g0()` first and refuses without a valid signature** (`tests/test_v21_g0.py` finds the build steps by name and fails if one does not). **Until that command is run, nothing in Phase 1 starts.**
 
 ---
 ## I. WHAT THIS PLAN DOES NOT DECIDE

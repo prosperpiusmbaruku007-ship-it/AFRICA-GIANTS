@@ -1,0 +1,484 @@
+{
+ "assumptions": {
+  "fit": {
+   "low": 0.35,
+   "central": 0.6,
+   "high": 0.8
+  },
+  "r": {
+   "low": 0.1,
+   "central": 0.25,
+   "high": 0.4
+  },
+  "throughput_new_rows_per_week": 1692,
+  "all_17_phase1_facts_land": true,
+  "reserve_by_shape_A": {
+   "1": 866,
+   "2": 8622,
+   "3": 1565
+  },
+  "reserve_effective_1fact": 3022,
+  "reserve_abstain_swappable": 2006,
+  "reserve_yes_no_rule_rows": 92,
+  "reserve_understand_by_group": {
+   "U": 1866,
+   "CV": 1936,
+   "RT": 400,
+   "SC": 200,
+   "ABTN": 207,
+   "SF": 1772
+  }
+ },
+ "scenarios": {
+  "low": {
+   "register_share_the_new_writer_rows_must_have": 0.93,
+   "register_share_the_new_understand_rows_must_have": 1.0,
+   "fit": 0.35,
+   "r": 0.1,
+   "new_writer_cell_driven": 2721,
+   "new_writer_floor_bound": 2506,
+   "new_writer": 2721,
+   "new_understand_cell_driven": 1640,
+   "new_understand_floor_bound": 2850,
+   "new_understand": 2850,
+   "new_total": 5571,
+   "reserve_drawn": 2891,
+   "phase2_weeks": 6,
+   "cells": [
+    [
+     "ANSWER single-fact (6 wordings per fact + register)",
+     1308,
+     102,
+     1058,
+     250
+    ],
+    [
+     "ANSWER two-fact (4 per fact + register)",
+     374,
+     128,
+     246,
+     128
+    ],
+    [
+     "ANSWER three-fact (2 per fact + register)",
+     388,
+     34,
+     354,
+     34
+    ],
+    [
+     "COMPUTE from a shown figure",
+     700,
+     700,
+     0,
+     700
+    ],
+    [
+     "YES/NO and FALSE-PREMISE",
+     400,
+     400,
+     0,
+     400
+    ],
+    [
+     "MULTI-LIMB",
+     300,
+     300,
+     0,
+     300
+    ],
+    [
+     "PARTIAL",
+     260,
+     260,
+     0,
+     260
+    ],
+    [
+     "FULL-COVERAGE TWIN",
+     360,
+     360,
+     0,
+     360
+    ],
+    [
+     "topic floor trademarks_ip (true rows)",
+     76,
+     76,
+     0,
+     76
+    ],
+    [
+     "ABSTAIN: group-specific (0g)",
+     113,
+     113,
+     0,
+     113
+    ],
+    [
+     "ABSTAIN: no definitional row",
+     100,
+     100,
+     0,
+     100
+    ],
+    [
+     "ABSTAIN: ADJACENT / H08 / SCOPE_TRAP / UNRELATED (different-family swap and the 120 near-miss)",
+     453,
+     0,
+     453,
+     0
+    ],
+    [
+     "U topic / task / slots",
+     630,
+     0,
+     630,
+     0
+    ],
+    [
+     "RT engine routing slots",
+     400,
+     0,
+     140,
+     260
+    ],
+    [
+     "CV memory, follow-up, correction, multi-turn",
+     760,
+     0,
+     678,
+     82
+    ],
+    [
+     "SC scope / out-of-scope",
+     330,
+     0,
+     70,
+     260
+    ],
+    [
+     "AB + TN small talk, tone",
+     330,
+     0,
+     72,
+     258
+    ],
+    [
+     "SAFETY positives",
+     400,
+     0,
+     400,
+     0
+    ],
+    [
+     "SAFETY hard negatives (written NEW, 60% register)",
+     780,
+     780,
+     0,
+     780
+    ]
+   ]
+  },
+  "central": {
+   "register_share_the_new_writer_rows_must_have": 0.6,
+   "register_share_the_new_understand_rows_must_have": 1.0,
+   "fit": 0.6,
+   "r": 0.25,
+   "new_writer_cell_driven": 2573,
+   "new_writer_floor_bound": 1203,
+   "new_writer": 2573,
+   "new_understand_cell_driven": 1356,
+   "new_understand_floor_bound": 2184,
+   "new_understand": 2184,
+   "new_total": 4757,
+   "reserve_drawn": 3705,
+   "phase2_weeks": 6,
+   "cells": [
+    [
+     "ANSWER single-fact (6 wordings per fact + register)",
+     1308,
+     102,
+     1206,
+     102
+    ],
+    [
+     "ANSWER two-fact (4 per fact + register)",
+     374,
+     128,
+     246,
+     128
+    ],
+    [
+     "ANSWER three-fact (2 per fact + register)",
+     388,
+     34,
+     354,
+     34
+    ],
+    [
+     "COMPUTE from a shown figure",
+     700,
+     700,
+     0,
+     700
+    ],
+    [
+     "YES/NO and FALSE-PREMISE",
+     400,
+     400,
+     0,
+     400
+    ],
+    [
+     "MULTI-LIMB",
+     300,
+     300,
+     0,
+     300
+    ],
+    [
+     "PARTIAL",
+     260,
+     260,
+     0,
+     260
+    ],
+    [
+     "FULL-COVERAGE TWIN",
+     360,
+     360,
+     0,
+     360
+    ],
+    [
+     "topic floor trademarks_ip (true rows)",
+     76,
+     76,
+     0,
+     76
+    ],
+    [
+     "ABSTAIN: group-specific (0g)",
+     113,
+     113,
+     0,
+     113
+    ],
+    [
+     "ABSTAIN: no definitional row",
+     100,
+     100,
+     0,
+     100
+    ],
+    [
+     "ABSTAIN: ADJACENT / H08 / SCOPE_TRAP / UNRELATED (different-family swap and the 120 near-miss)",
+     453,
+     0,
+     453,
+     0
+    ],
+    [
+     "U topic / task / slots",
+     630,
+     0,
+     630,
+     0
+    ],
+    [
+     "RT engine routing slots",
+     400,
+     0,
+     240,
+     160
+    ],
+    [
+     "CV memory, follow-up, correction, multi-turn",
+     760,
+     0,
+     760,
+     0
+    ],
+    [
+     "SC scope / out-of-scope",
+     330,
+     0,
+     120,
+     210
+    ],
+    [
+     "AB + TN small talk, tone",
+     330,
+     0,
+     124,
+     206
+    ],
+    [
+     "SAFETY positives",
+     400,
+     0,
+     400,
+     0
+    ],
+    [
+     "SAFETY hard negatives (written NEW, 60% register)",
+     780,
+     780,
+     0,
+     780
+    ]
+   ]
+  },
+  "high": {
+   "register_share_the_new_writer_rows_must_have": 0.22,
+   "register_share_the_new_understand_rows_must_have": 1.0,
+   "fit": 0.8,
+   "r": 0.4,
+   "new_writer_cell_driven": 2573,
+   "new_writer_floor_bound": 0,
+   "new_writer": 2573,
+   "new_understand_cell_driven": 1194,
+   "new_understand_floor_bound": 1185,
+   "new_understand": 1194,
+   "new_total": 3767,
+   "reserve_drawn": 4695,
+   "phase2_weeks": 6,
+   "cells": [
+    [
+     "ANSWER single-fact (6 wordings per fact + register)",
+     1308,
+     102,
+     1206,
+     102
+    ],
+    [
+     "ANSWER two-fact (4 per fact + register)",
+     374,
+     128,
+     246,
+     128
+    ],
+    [
+     "ANSWER three-fact (2 per fact + register)",
+     388,
+     34,
+     354,
+     34
+    ],
+    [
+     "COMPUTE from a shown figure",
+     700,
+     700,
+     0,
+     700
+    ],
+    [
+     "YES/NO and FALSE-PREMISE",
+     400,
+     400,
+     0,
+     400
+    ],
+    [
+     "MULTI-LIMB",
+     300,
+     300,
+     0,
+     300
+    ],
+    [
+     "PARTIAL",
+     260,
+     260,
+     0,
+     260
+    ],
+    [
+     "FULL-COVERAGE TWIN",
+     360,
+     360,
+     0,
+     360
+    ],
+    [
+     "topic floor trademarks_ip (true rows)",
+     76,
+     76,
+     0,
+     76
+    ],
+    [
+     "ABSTAIN: group-specific (0g)",
+     113,
+     113,
+     0,
+     113
+    ],
+    [
+     "ABSTAIN: no definitional row",
+     100,
+     100,
+     0,
+     100
+    ],
+    [
+     "ABSTAIN: ADJACENT / H08 / SCOPE_TRAP / UNRELATED (different-family swap and the 120 near-miss)",
+     453,
+     0,
+     453,
+     0
+    ],
+    [
+     "U topic / task / slots",
+     630,
+     0,
+     630,
+     0
+    ],
+    [
+     "RT engine routing slots",
+     400,
+     0,
+     320,
+     80
+    ],
+    [
+     "CV memory, follow-up, correction, multi-turn",
+     760,
+     0,
+     760,
+     0
+    ],
+    [
+     "SC scope / out-of-scope",
+     330,
+     0,
+     160,
+     170
+    ],
+    [
+     "AB + TN small talk, tone",
+     330,
+     0,
+     166,
+     164
+    ],
+    [
+     "SAFETY positives",
+     400,
+     0,
+     400,
+     0
+    ],
+    [
+     "SAFETY hard negatives (written NEW, 60% register)",
+     780,
+     780,
+     0,
+     780
+    ]
+   ]
+  }
+ }
+}
