@@ -57,9 +57,7 @@ def sha_file(p):
 
 def sha_text(p):
     """sha256 of a TEXT file with CRLF read as LF: the signature must verify on the founder's CRLF checkout (Windows) and on the LF clone Kaggle makes."""
-    return hashlib.sha256(open(p, "rb").read().replace(b"
-", b"
-")).hexdigest()
+    return hashlib.sha256(open(p, "rb").read().replace(chr(13).encode() + chr(10).encode(), chr(10).encode())).hexdigest()
 
 
 def replay_rows_of(rows):

@@ -395,13 +395,8 @@ def test_frozen_replay_sample_defects_are_refused_each_for_its_own_reason(tmp_pa
 
 
 def test_the_signature_hash_reads_crlf_as_lf_so_it_verifies_on_both_checkouts(tmp_path):
+    lf, crlf = "x" + chr(10) + "y" + chr(10), "x" + chr(13) + chr(10) + "y" + chr(13) + chr(10)
     a, b = tmp_path / "lf.md", tmp_path / "crlf.md"
-    a.write_bytes(b"x
-y
-")
-    b.write_bytes(b"x
-y
-")
-    assert P2.sha_text(str(a)) == P2.sha_text(str(b)) == hashlib.sha256(b"x
-y
-").hexdigest()
+    a.write_bytes(lf.encode())
+    b.write_bytes(crlf.encode())
+    assert P2.sha_text(str(a)) == P2.sha_text(str(b)) == hashlib.sha256(lf.encode()).hexdigest()
