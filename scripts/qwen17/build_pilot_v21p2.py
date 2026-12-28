@@ -37,6 +37,9 @@ DNC = os.path.join(REPO, "docs", "v21_do_not_carry_rows.json")
 AUDIT_ROWS = os.path.join(REPO, "eval", "controls", "v21_phase0", "abstain_label_audit_rows_out.json")
 # the base rows the advisor dropped from the pilot arms (build_pilot_v21p.py: BASE_DROPPED, BASE_DROPPED_LATE, AN12_DROPPED); a test pins this set to that source text
 ADVISOR_DROPPED = {"q20_00127", "q20_00086", "q20_00328", "q20_00708", "q20_00438", "q20_00907", "q20_00763", "q20_00528", "q20_00728", "q20_00313", "q20_00288", "q20_00298", "q19_00791"}
+# advisor 2026-12-28 (the 20-row replay sample): q17_16380 (AN10) is a two-part question (the DSE rate in 2021 AND now); the shown fact gives only the 25%-for-three-years rule and the reply presents it as complete: a partial answer labelled covers=true,
+# against founder decision A. Removed from the replay; its slot is refilled in place by the next row of the same shape pool (nothing else moves).
+REPLAY_REJECTED = {"q17_16380": "AN10: a two-part question (the DSE rate in 2021 AND now); the shown fact gives only the 25%-for-three-years rule and the reply presents it as complete without naming the missing part: a partial answer labelled as full, against founder decision A"}
 WRITER_QUOTA = {(1, False): 376, (1, True): 94, (2, False): 188, (2, True): 47}      # (n facts shown, abstain) -> rows; no 3-fact row
 N_WRITER = sum(WRITER_QUOTA.values())                                                 # 705
 V20_N_WRITER, V20_N_UNDERSTAND = 2392, 2573
@@ -100,6 +103,8 @@ def pools():
         base = r["id"].split("_k")[0]
         if r["id"] in dnc or base in dnc:
             ex["do_not_carry"] += 1
+        elif r["id"] in REPLAY_REJECTED:
+            ex["advisor_rejected_replay_row"] += 1
         elif r["id"] in flagged:
             ex["audit_flagged_abstain"] += 1
         elif base in ADVISOR_DROPPED:

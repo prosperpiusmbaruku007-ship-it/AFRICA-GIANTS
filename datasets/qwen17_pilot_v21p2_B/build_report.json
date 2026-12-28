@@ -12,11 +12,11 @@
   "highest_jaccard": 0.667
  },
  "valid_is_v20_valid_byte_for_byte": true,
- "train_sha256": "c202123270659ddd58a57ba1573c907e6d2b2730ff366340efa983133fe566e8",
+ "train_sha256": "840f9ed1f320ff2be2190a2f3ab643a26b0693d841e1e9dcd9f6a0596d3582e0",
  "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
  "arm_rows_source_train_sha256": "bcc691d97b8e9e27244c0a9a19e6c251979138f552d76d955ed554a1f702519d",
  "v20_train_sha256": "a75af8289e904cf958a3e1e261c23d4f760e5b161508848d2176512a7d8ec93f",
- "replay_manifest_sha256": "1b764098ed4ea0f51b5888a9f48dfb1fb593c44058754d63ca38ec403a840463",
+ "replay_manifest_sha256": "7346ccacd2ed34a7974740877b840711ac58c9d292e3f1a4cbe310afb640e0e8",
  "exposure_balance_v20_plus_arm_plus_replay": {
   "1": {
    "answer_rows": 1561,
@@ -35,8 +35,8 @@
   }
  },
  "tokens_arm_rows": 557951,
- "tokens_replay": 708176,
- "tokens_total": 1266127,
+ "tokens_replay": 708133,
+ "tokens_total": 1266084,
  "token_len_source": "qwen3_chat_template_tokens",
  "optimizer_steps_at_16_rows": 161,
  "composition_train_file": {

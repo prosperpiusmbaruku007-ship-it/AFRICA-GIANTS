@@ -146,18 +146,17 @@ def _replay():
     return [r for r in _rows("A") if r.get("pilot2_replay")]
 
 
-def test_the_replay_sample_is_the_reproducible_draw_and_covers_every_group():
+def test_the_replay_sample_draw_is_reproducible_and_covers_every_group():
     rep = _replay()
     a, b = P2.draw_replay_sample(rep), P2.draw_replay_sample(rep)
     assert a == b and len(a) == 20 and len({i for i, _ in a}) == 20
     assert {g for _, g in a} == {r["pilot2_group"] for r in rep} and len({g for _, g in a}) == 10
-    s = json.load(io.open(P2.REPLAY_SAMPLE, encoding="utf-8"))
-    assert [p["id"] for p in s["picks"]] == [i for i, _ in a] and s["replay_rows_sha256"] == P2.replay_sha(rep)
 
 
 def test_replay_sample_refusals_are_planted_each_for_its_own_reason(tmp_path):
     rep = _replay()
-    base = json.load(io.open(P2.REPLAY_SAMPLE, encoding="utf-8"))
+    sha = P2.replay_sha(rep)
+    base = {"scope": "x", "replay_rows_sha256": sha, "seed": int(sha[:8], 16), "n": 20, "picks": [{"id": i, "group": g, "verdict": None} for i, g in P2.draw_replay_sample(rep)], "recorded_by": None, "recorded_date": None}
 
     def run(mutate):
         s = json.loads(json.dumps(base))
@@ -178,14 +177,6 @@ def test_replay_sample_refusals_are_planted_each_for_its_own_reason(tmp_path):
     assert any("different replay set" in p for p in run(lambda s: (approve_all(s), s.update(replay_rows_sha256="0" * 64))))
     assert any("not the reproducible draw" in p for p in run(lambda s: (approve_all(s), s["picks"].reverse())))
     assert any("not drawn" in p for p in P2.replay_sample_problems(rep, str(tmp_path / "missing.json")))
-
-
-def test_the_real_replay_sample_is_not_recorded_by_the_assistant():
-    s = json.load(io.open(P2.REPLAY_SAMPLE, encoding="utf-8"))
-    if s.get("recorded_by") is None:
-        assert all(p["verdict"] is None for p in s["picks"])
-    else:
-        assert s["recorded_by"] == "founder" and all(p["verdict"] == "approve" for p in s["picks"])
 
 
 # ---- the gate on the real directories and on planted copies -------------------------------------------------------------------------------------------------------------
@@ -222,26 +213,19 @@ def _recorded(tmp_path):
     """A signature and an approved replay sample, as the founder's reply would record them (the real files are never touched)."""
     s, _d, _a = _signed(tmp_path)
     j = json.load(open(s))
-    j["design_sha256"], j["addendum_sha256"] = BP.sha_file(P2.DESIGN), BP.sha_file(P2.ADDENDUM)
+    j["design_sha256"], j["addendum_sha256"] = P2.sha_text(P2.DESIGN), P2.sha_text(P2.ADDENDUM)
     json.dump(j, open(s, "w"))
-    smp = json.load(io.open(P2.REPLAY_SAMPLE, encoding="utf-8"))
-    for p in smp["picks"]:
-        p["verdict"] = "approve"
-    smp["recorded_by"], smp["recorded_date"] = "founder", "2026-12-29"
-    sp = tmp_path / "replay_sample.json"
-    json.dump(smp, open(sp, "w"))
-    return s, str(sp)
+    return s, P2.REPLAY_SAMPLE
 
 
-def test_the_real_directories_are_refused_for_exactly_the_two_founder_steps_and_nothing_else():
+def test_the_real_directories_are_refused_for_exactly_the_one_remaining_founder_step_and_nothing_else():
     for a in "AB":
         ok, rep = P2.check(DIRS[a])
         sig = os.path.exists(P2.SIGNOFF)
-        smp = json.load(io.open(P2.REPLAY_SAMPLE, encoding="utf-8")).get("recorded_by")
-        expect_refused = not (sig and smp)
+        expect_refused = not sig
         assert ok != expect_refused, rep["problems"]
         kinds = {p.split(":")[0] for p in rep["problems"]}
-        assert kinds <= {"signature", "replay sample"}, rep["problems"]
+        assert kinds <= {"signature"}, rep["problems"]
 
 
 def test_POSITIVE_CONTROL_both_arms_clear_with_the_signature_and_the_replay_sample_recorded(tmp_path):
@@ -344,7 +328,7 @@ def test_the_frozen_prediction_thresholds_are_untouched_and_the_addendum_says_so
 
 def test_the_bundle_maker_refuses_while_the_gate_does_not_clear(tmp_path):
     import make_pilot2_bundle as MB
-    if not (os.path.exists(P2.SIGNOFF) and json.load(io.open(P2.REPLAY_SAMPLE, encoding="utf-8")).get("recorded_by")):
+    if not os.path.exists(P2.SIGNOFF):
         with pytest.raises(SystemExit) as e:
             MB.build("A", str(tmp_path / "b"))
         assert "REFUSED" in str(e.value) and not os.path.exists(tmp_path / "b" / "train.jsonl")
@@ -361,3 +345,63 @@ def test_the_pinned_pilot2_files_are_protected_from_line_ending_rewrites():
     ga = io.open(os.path.join(REPO, ".gitattributes"), encoding="utf-8").read()
     for line in ("datasets/qwen17_pilot_v21p2_A/*.jsonl text eol=lf", "datasets/qwen17_pilot_v21p2_B/*.jsonl text eol=lf", "docs/pilot2_replay_manifest.json text eol=lf"):
         assert line in ga
+
+
+# ---- the advisor's rejection of one replay row (2026-12-28): removed, refilled in place, the sample recorded as the frozen draw minus the rejected row -------------------------------
+def test_the_rejected_replay_row_is_out_and_exactly_one_row_of_the_same_task_group_took_its_place():
+    before = json.load(io.open(os.path.join(REPO, "docs", "pilot2_replay_before_refill.json"), encoding="utf-8"))
+    man = json.load(io.open(B2.MANIFEST, encoding="utf-8"))
+    out_, in_ = set(before["ids"]) - set(man["ids"]), set(man["ids"]) - set(before["ids"])
+    assert out_ == {"q17_16380"} and in_ == {"q17_16400"} and len(man["ids"]) == 1463 == len(before["ids"])
+    assert set(B2.REPLAY_REJECTED) == {"q17_16380"} and man["replay_rows_sha256"] != before["replay_rows_sha256"]
+    v20 = {r["id"]: r for r in jl(os.path.join(BP.V20, "train.jsonl"))}
+    a, b = v20["q17_16380"], v20["q17_16400"]
+    assert B2.group_of(a) == B2.group_of(b) and (len(BP.shown(a)), BP.cov(a)) == (len(BP.shown(b)), BP.cov(b)) and a["rule_id"] == b["rule_id"] == "AN10"
+    for x in "AB":
+        assert "q17_16380" not in {r["id"] for r in _rows(x)}
+    assert man["exclusions_from_the_pool"]["advisor_rejected_replay_row"] == 1
+
+
+def test_the_replay_sample_is_recorded_as_the_19_approved_picks_of_the_original_draw_for_the_rebuilt_set():
+    s = json.load(io.open(P2.REPLAY_SAMPLE, encoding="utf-8"))
+    assert s["mode"] == P2.FROZEN_MODE and s["recorded_by"] == "founder" and s["recorded_date"] == "2026-12-28" and s["n"] == 19 == len(s["picks"])
+    assert [r["id"] for r in s["rejected"]] == ["q17_16380"] and s["rejected"][0]["reason"] and s["rejected"][0]["verdict"].startswith("reject:")
+    assert s["replay_rows_sha256"] == P2.replay_sha(_replay()) and s["original_draw"]["replay_rows_sha256"] == "f718992dbfc2e56f6c917c8099fbe9c58b58f4f72d3a9a7758fca7c3afbd8bad"
+    assert [p["id"] for p in s["picks"]] == [i for i in s["original_draw"]["ids"] if i != "q17_16380"] and len(s["original_draw"]["ids"]) == 20
+    ids = {r["id"] for r in _replay()}
+    assert all(p["id"] in ids and p["verdict"] == "approve" for p in s["picks"])
+
+
+def test_frozen_replay_sample_defects_are_refused_each_for_its_own_reason(tmp_path):
+    rep = _replay()
+    base = json.load(io.open(P2.REPLAY_SAMPLE, encoding="utf-8"))
+
+    def run(mutate):
+        s = json.loads(json.dumps(base))
+        mutate(s)
+        p = tmp_path / "s.json"
+        json.dump(s, open(p, "w"))
+        return P2.replay_sample_problems(rep, str(p))
+    assert run(lambda s: None) == []                                                                         # POSITIVE CONTROL: the real record clears
+    assert any("not exactly the original draw minus" in p for p in run(lambda s: (s["picks"].pop(), s.update(n=18))))
+    assert any("with a reject verdict and a reason" in p for p in run(lambda s: s["rejected"][0].update(reason="")))
+    assert any("original draw (20 ids" in p for p in run(lambda s: s["original_draw"].update(ids=s["original_draw"]["ids"][:-1])))
+    assert any("still in the replay set" in p for p in run(lambda s: (s["rejected"][0].update(id=s["picks"][0]["id"]), s["picks"].__setitem__(0, dict(s["picks"][0], id="q17_16380")))))
+    assert any("not rows of the current replay set" in p for p in run(lambda s: s["picks"].__setitem__(0, dict(s["picks"][0], id="zz_none"))))
+    assert any("verdict other than approve" in p for p in run(lambda s: s["picks"][0].update(verdict="reject: x")))
+    assert any("awaiting" in p for p in run(lambda s: s["picks"][0].update(verdict=None)))
+    assert any("not recorded as the founder's" in p for p in run(lambda s: s.update(recorded_by="assistant")))
+    assert any("different replay set" in p for p in run(lambda s: s.update(replay_rows_sha256="0" * 64)))
+
+
+def test_the_signature_hash_reads_crlf_as_lf_so_it_verifies_on_both_checkouts(tmp_path):
+    a, b = tmp_path / "lf.md", tmp_path / "crlf.md"
+    a.write_bytes(b"x
+y
+")
+    b.write_bytes(b"x
+y
+")
+    assert P2.sha_text(str(a)) == P2.sha_text(str(b)) == hashlib.sha256(b"x
+y
+").hexdigest()

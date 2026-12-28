@@ -4,6 +4,7 @@
     python scripts/qwen17/pilot2_gate.py audit --data datasets/qwen17_pilot_v21p2_A       # runs the row audit over ALL rows (v20's audit environment) and writes the dataset's audit_report.json
     python scripts/qwen17/pilot2_gate.py draw-replay                                      # draws the 20-row replay sample for the advisor (docs/pilot2_replay_sample.json / .md; reproducible from the replay manifest)
     python scripts/qwen17/pilot2_gate.py record-replay VERDICTS.json                      # ONLY on the founder's reply: {"<row id>": "approve" | "reject: <reason>"} for the 20 ids
+    python scripts/qwen17/pilot2_gate.py record-replay-frozen ORIGINAL.json REJECTS.json  # ONLY on the founder's reply: the original 20-row draw minus the rejected rows, pinned to the rebuilt replay sha256 (no redraw, 2026-12-28)
     python scripts/qwen17/pilot2_gate.py sign                                             # ONLY on the founder's reply: records the signature of the pilot-2 design AND its addendum, pinned to both files' sha256
     python scripts/qwen17/pilot2_gate.py --data datasets/qwen17_pilot_v21p2_A             # the gate
 
@@ -54,6 +55,13 @@ def sha_file(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 
 
+def sha_text(p):
+    """sha256 of a TEXT file with CRLF read as LF: the signature must verify on the founder's CRLF checkout (Windows) and on the LF clone Kaggle makes."""
+    return hashlib.sha256(open(p, "rb").read().replace(b"
+", b"
+")).hexdigest()
+
+
 def replay_rows_of(rows):
     return [r for r in rows if r.get("pilot2_replay")]
 
@@ -75,13 +83,13 @@ def signoff_problems(path=None, design=None, addendum=None):
     for key, p in (("design_sha256", design), ("addendum_sha256", addendum)):
         if not os.path.exists(p):
             out.append("signature: %s is missing" % os.path.basename(p))
-        elif s.get(key) != sha_file(p):
+        elif s.get(key) != sha_text(p):
             out.append("signature: %s no longer matches the signed text (editing it voids the signature)" % os.path.basename(p))
     return out
 
 
 def cmd_sign():
-    rec = {"what": "the founder's signature of the v21 pilot-2 design and of its dated addendum (the frozen prediction's carried-over wording)", "design_sha256": sha_file(DESIGN), "addendum_sha256": sha_file(ADDENDUM),
+    rec = {"what": "the founder's signature of the v21 pilot-2 design and of its dated addendum (the frozen prediction's carried-over wording)", "design_sha256": sha_text(DESIGN), "addendum_sha256": sha_text(ADDENDUM),
            "signed_by": "founder", "signed_date": datetime.date.today().isoformat()}
     with io.open(SIGNOFF, "w", encoding="utf-8", newline="\n") as f:
         json.dump(rec, f, indent=1)
@@ -103,6 +111,39 @@ def draw_replay_sample(replay_rows, n=N_REPLAY_SAMPLE):
     return out
 
 
+FROZEN_MODE = "frozen_draw_minus_rejected"
+
+
+def frozen_replay_sample_problems(replay_rows, s):
+    """The FROZEN-DRAW form (advisor and founder, 2026-12-28): the advisor read 20 replay rows and rejected one; the row was removed from the replay and its slot refilled in place, so the sample is NOT redrawn: it is the original
+    draw minus the rejected row, pinned to the rebuilt replay set's sha256. Refuses unless picks == original ids minus rejected, every pick is a row of the CURRENT replay, no rejected row is, every verdict is approve, and it is recorded
+    as the founder's with a date."""
+    out = []
+    od, rej, picks = s.get("original_draw") or {}, s.get("rejected") or [], s.get("picks") or []
+    oids, rids = list(od.get("ids") or []), [x.get("id") for x in rej]
+    if len(oids) != N_REPLAY_SAMPLE or len(set(oids)) != N_REPLAY_SAMPLE or not od.get("replay_rows_sha256") or not od.get("seed"):
+        out.append("replay sample: the original draw (20 ids, its replay sha256 and seed) is not recorded")
+    if len(rids) != len(set(rids)) or not set(rids) <= set(oids) or any(not str(x.get("reason") or "").strip() or not str(x.get("verdict", "")).startswith("reject:") for x in rej):
+        out.append("replay sample: every rejected row must be one of the original 20 ids with a reject verdict and a reason")
+    if [p.get("id") for p in picks] != [i for i in oids if i not in set(rids)] or s.get("n") != len(picks) or len(picks) != N_REPLAY_SAMPLE - len(rids):
+        out.append("replay sample: the picks are not exactly the original draw minus the rejected rows")
+    in_replay = {r["id"] for r in replay_rows}
+    gone = [p.get("id") for p in picks if p.get("id") not in in_replay]
+    if gone:
+        out.append("replay sample: %d approved picks are not rows of the current replay set (e.g. %s)" % (len(gone), gone[0]))
+    back = [i for i in rids if i in in_replay]
+    if back:
+        out.append("replay sample: a rejected row is still in the replay set: " + ", ".join(back))
+    pending = sum(1 for p in picks if p.get("verdict") is None)
+    if pending:
+        out.append("replay sample: %d of %d verdicts still awaiting the advisor / founder" % (pending, len(picks)))
+    if any(p.get("verdict") not in (None, "approve") for p in picks):
+        out.append("replay sample: a pick carries a verdict other than approve (a rejected row belongs in `rejected`)")
+    if not pending and (s.get("recorded_by") != "founder" or not s.get("recorded_date")):
+        out.append("replay sample: the verdicts are not recorded as the founder's, with a date")
+    return out
+
+
 def replay_sample_problems(replay_rows, path=None):
     path = path or REPLAY_SAMPLE
     if not os.path.exists(path):
@@ -112,6 +153,8 @@ def replay_sample_problems(replay_rows, path=None):
     out = []
     if s.get("replay_rows_sha256") != replay_sha(replay_rows):
         return ["replay sample: drawn from a different replay set (a rebuild voids it: draw again)"]
+    if s.get("mode") == FROZEN_MODE:
+        return frozen_replay_sample_problems(replay_rows, s)
     if [p.get("id") for p in picks] != [i for i, _ in draw_replay_sample(replay_rows, s.get("n", N_REPLAY_SAMPLE))] or len(picks) != N_REPLAY_SAMPLE:
         out.append("replay sample: the ids are not the reproducible draw for this replay set's hash")
     pending = sum(1 for p in picks if p.get("verdict") is None)
@@ -152,6 +195,31 @@ def cmd_draw_replay():
     with io.open(REPLAY_SAMPLE_MD, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L))
     print("drew %d replay rows over %d groups: %s" % (len(picks), len({g for _, g in picks}), REPLAY_SAMPLE_MD))
+    return 0
+
+
+def cmd_record_replay_frozen(original_path, rejects_path):
+    """ONLY on the founder's reply: converts the sample as drawn (ORIGINAL_PATH: a copy of docs/pilot2_replay_sample.json, 20 picks) into the frozen-draw record against the REBUILT replay set. REJECTS_PATH is {"<row id>": "<reason>"};
+    every other pick is recorded approve. Refuses a reject that is not in the original 20, and a replay set in which a rejected row survives or an approved pick is missing."""
+    orig = json.load(io.open(original_path, encoding="utf-8"))
+    rejects = json.load(io.open(rejects_path, encoding="utf-8"))
+    oids = [p["id"] for p in orig["picks"]]
+    if len(oids) != N_REPLAY_SAMPLE or not set(rejects) <= set(oids) or not rejects:
+        print("REFUSED: the original draw must hold 20 ids and the rejects must be a non-empty subset of them.")
+        return 1
+    rows = replay_rows_of(AD.load_rows(B2.OUT_DIRS["A"]))
+    rec = {"scope": orig.get("scope"), "mode": FROZEN_MODE, "replay_rows_sha256": replay_sha(rows), "seed": int(replay_sha(rows)[:8], 16), "n": N_REPLAY_SAMPLE - len(rejects),
+           "original_draw": {"replay_rows_sha256": orig["replay_rows_sha256"], "seed": orig["seed"], "ids": oids, "drawn_from": "the replay set at the original replay_rows_sha256 (git dfe224c's predecessor 54afd59), reproducible with draw_replay_sample"},
+           "rejected": [{"id": i, "verdict": "reject: " + rejects[i], "reason": rejects[i]} for i in oids if i in rejects],
+           "picks": [{"id": p["id"], "group": p["group"], "verdict": "approve"} for p in orig["picks"] if p["id"] not in rejects],
+           "recorded_by": "founder", "recorded_date": datetime.date.today().isoformat()}
+    probs = frozen_replay_sample_problems(rows, rec)
+    if probs:
+        print("REFUSED: " + "; ".join(probs))
+        return 1
+    with io.open(REPLAY_SAMPLE, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(rec, f, ensure_ascii=False, indent=1)
+    print("recorded the frozen replay sample: %d approvals, %d rejected (%s)" % (len(rec["picks"]), len(rec["rejected"]), ", ".join(r["id"] for r in rec["rejected"])))
     return 0
 
 
@@ -268,6 +336,8 @@ def check(d, signoff=None, replay_sample=None, manifest=None):
                       ("an advisor-dropped base row", [r["id"] for r in replay if r["id"].split("_k")[0] in B2.ADVISOR_DROPPED]), ("a row whose question is an arm row's question", [r["id"] for r in replay if BP.norm(r["question"]) in arms_q])):
         if bad:
             problems.append("replay: %d replay rows are %s (e.g. %s)" % (len(bad), name, bad[0]))
+    if [r["id"] for r in replay if r["id"] in B2.REPLAY_REJECTED]:
+        problems.append("replay: an advisor-rejected replay row is in the replay set: " + ", ".join(sorted(r["id"] for r in replay if r["id"] in B2.REPLAY_REJECTED)))
     if [r["id"] for r in replay if r["kind"] == "answer" and len(BP.shown(r)) >= 3]:
         problems.append("replay: a 3-fact writer row is in the replay (it would pull the 3-fact abstain share below the band)")
     dev = json.load(io.open(BP.DEV_ITEMS, encoding="utf-8"))["items"]
@@ -301,9 +371,9 @@ def parse(argv):
             d, i = argv[i + 1], i + 2
         elif a.startswith("--data="):
             d, i = a.split("=", 1)[1], i + 1
-        elif cmd is None and a in ("audit", "draw-replay", "record-replay", "sign"):
+        elif cmd is None and a in ("audit", "draw-replay", "record-replay", "record-replay-frozen", "sign"):
             cmd, i = a, i + 1
-        elif cmd == "record-replay" and not a.startswith("-"):
+        elif cmd in ("record-replay", "record-replay-frozen") and not a.startswith("-"):
             extra.append(a)
             i += 1
         else:
@@ -323,6 +393,8 @@ def main(argv):
             return 0 if not rep["failures"] else 1
         if cmd == "draw-replay":
             return cmd_draw_replay()
+        if cmd == "record-replay-frozen":
+            return cmd_record_replay_frozen(extra[0], extra[1])
         if cmd == "record-replay":
             return cmd_record_replay(extra[0])
         if cmd == "sign":

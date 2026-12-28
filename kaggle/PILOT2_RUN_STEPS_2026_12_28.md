@@ -12,8 +12,8 @@ cd C:\Users\jhjh\AFRICA-GIANTS
 python scripts/qwen17/pilot2_gate.py sign
 ```
 It writes `docs/pilot2_signoff.json` pinned to the sha256 of the design and of the addendum (editing either afterwards voids it).
-2. The advisor reads `docs/pilot2_replay_sample.md` (20 random replay rows, a light check: v20 train rows approved in the v20 round) and replies per row `approve` or `reject: reason`. On your reply, write the verdicts to a JSON file `{"<row id>": "approve", ...}` for the 20 ids and run `python scripts/qwen17/pilot2_gate.py record-replay VERDICTS.json`. A reject refuses the gate (the row is excluded and the set rebuilt).
-Then commit and push `docs/pilot2_signoff.json` and `docs/pilot2_replay_sample.json` (the cell clones `main` and runs the gate there), one push, confirm with `git ls-remote origin refs/heads/main`.
+2. **DONE 2026-12-28 (recorded as the founder's on the advisor's verdicts):** the advisor read the 20 replay rows, 19 approved and `q17_16380` rejected (a partial answer labelled as full); the row was removed and its slot refilled in place (`q17_16400`), and the sample is recorded as the 19 approved picks against the rebuilt replay sha256 (`docs/pilot2_replay_sample.json`). Nothing further to record here.
+Then commit and push `docs/pilot2_signoff.json` (the cell clones `main` and runs the gate there), one push, confirm with `git ls-remote origin refs/heads/main`.
 
 ## Step 1. On the PC: pull, check, build the bundles (PowerShell)
 ```powershell

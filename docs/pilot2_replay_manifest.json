@@ -571,7 +571,7 @@
   "q17_16336",
   "q17_16361",
   "q17_16363",
-  "q17_16380",
+  "q17_16400",
   "q17_16774",
   "q17_16815",
   "q17_16817",
@@ -1467,7 +1467,7 @@
   "q20_01835",
   "q20_01839"
  ],
- "replay_rows_sha256": "f718992dbfc2e56f6c917c8099fbe9c58b58f4f72d3a9a7758fca7c3afbd8bad",
+ "replay_rows_sha256": "d13b272c91e6e2dea64632c5efc9ee5a728ec38da132342533c7bc6b2c7df75c",
  "v20_train_sha256": "a75af8289e904cf958a3e1e261c23d4f760e5b161508848d2176512a7d8ec93f",
  "writer_quota_by_facts_and_abstain": {
   "1/answer": 376,
@@ -1483,6 +1483,7 @@
   "advisor_dropped_base": 12,
   "audit_flagged_abstain": 34,
   "do_not_carry": 10,
+  "advisor_rejected_replay_row": 1,
   "dev_r3_overlap": 2
  },
  "composition_replay": {
@@ -1509,7 +1510,7 @@
   "writer: abstain (covers false)": 464,
   "writer: answer (covers true)": 1928
  },
- "tokens_replay": 708176,
+ "tokens_replay": 708133,
  "token_len_source": "qwen3_chat_template_tokens",
  "rules_in_v20_train_with_no_replay_row": [
   "AN13",

@@ -1,110 +1,140 @@
 {
  "scope": "the pilot-2 replay set (the same 1,463 rows in both arms): already-approved v20 train rows, a light check",
- "replay_rows_sha256": "f718992dbfc2e56f6c917c8099fbe9c58b58f4f72d3a9a7758fca7c3afbd8bad",
- "seed": 4145584429,
- "n": 20,
+ "mode": "frozen_draw_minus_rejected",
+ "replay_rows_sha256": "d13b272c91e6e2dea64632c5efc9ee5a728ec38da132342533c7bc6b2c7df75c",
+ "seed": 3510314796,
+ "n": 19,
+ "original_draw": {
+  "replay_rows_sha256": "f718992dbfc2e56f6c917c8099fbe9c58b58f4f72d3a9a7758fca7c3afbd8bad",
+  "seed": 4145584429,
+  "ids": [
+   "q17_13030",
+   "q17_17198",
+   "q17_09491",
+   "q18_12041",
+   "q19_00085",
+   "q19_05129",
+   "q19_05016",
+   "q18_00625",
+   "q17_12519",
+   "q17_17175",
+   "q17_17385",
+   "q18_11954",
+   "q20_01343",
+   "q20_01437",
+   "q17_16380",
+   "q17_17907",
+   "q20_00165",
+   "q17_02549",
+   "q20_01455",
+   "q17_15012"
+  ],
+  "drawn_from": "the replay set at the original replay_rows_sha256 (git dfe224c's predecessor 54afd59), reproducible with draw_replay_sample"
+ },
+ "rejected": [
+  {
+   "id": "q17_16380",
+   "verdict": "reject: AN10: a two-part question (the DSE rate in 2021 AND now); the shown fact gives only the 25%-for-three-years rule and the reply presents it as complete without naming the missing part: a partial answer labelled as full, against founder decision A",
+   "reason": "AN10: a two-part question (the DSE rate in 2021 AND now); the shown fact gives only the 25%-for-three-years rule and the reply presents it as complete without naming the missing part: a partial answer labelled as full, against founder decision A"
+  }
+ ],
  "picks": [
   {
    "id": "q17_13030",
    "group": "frame: about Chike / small talk (AB)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q17_17198",
    "group": "frame: engine routing slots (RT)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q17_09491",
    "group": "frame: memory, follow-up, correction (CV)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q18_12041",
    "group": "frame: partial-coverage qualifier (AN11)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_00085",
    "group": "frame: safety (SF)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_05129",
    "group": "frame: safety (SF)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q19_05016",
    "group": "frame: safety (SF)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q18_00625",
    "group": "frame: safety (SF)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q17_12519",
    "group": "frame: scope / out-of-scope (SC)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q17_17175",
    "group": "frame: tone and language (TN)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q17_17385",
    "group": "frame: topic / task / slots (U)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q18_11954",
    "group": "writer: abstain (covers false)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q20_01343",
    "group": "writer: answer (covers true)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q20_01437",
    "group": "writer: answer (covers true)",
-   "verdict": null
-  },
-  {
-   "id": "q17_16380",
-   "group": "writer: answer (covers true)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q17_17907",
    "group": "writer: answer (covers true)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q20_00165",
    "group": "writer: answer (covers true)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q17_02549",
    "group": "writer: answer (covers true)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q20_01455",
    "group": "writer: answer (covers true)",
-   "verdict": null
+   "verdict": "approve"
   },
   {
    "id": "q17_15012",
    "group": "writer: answer (covers true)",
-   "verdict": null
+   "verdict": "approve"
   }
  ],
- "recorded_by": null,
- "recorded_date": null
+ "recorded_by": "founder",
+ "recorded_date": "2026-12-28"
 }
