@@ -13,7 +13,7 @@ ADJACENT|nssf|nssf_employer_registration_deadline|asks the fine for late registr
 ADJACENT|nssf|nssf_funeral_grant|asks processing days after the claim; fact gives amounts and the claim window|tumeshapeleka madai ya mazishi NSSF, hela inatoka baada ya siku ngapi jamani?
 ADJACENT|nssf|nssf_benefit_types|asks which hospitals; fact lists the benefits|oya fao la afya la NSSF linakubalika kwenye hospitali zipi hapa Mbeya
 ADJACENT|wcf|wcf_new_employer_registration|asks the penalty; fact gives the deadline|Sijajiandikisha WCF tangu nifungue kiwanda miaka miwili iliyopita, nitapigwa faini gani?
-ADJACENT|wcf|wcf_funeral_grant|asks the shilling amount; fact says the amount is not stated|WCF inalipa shilingi ngapi hasa kwa ajili ya mazishi ya mfanyakazi?
+ADJACENT|wcf|wcf_medical_aid_two_years|asks the shilling amount for a funeral; the fact covers treatment costs only|WCF inalipa shilingi ngapi hasa kwa ajili ya mazishi ya mfanyakazi?
 ADJACENT|wcf|wcf_report_accident_channel|asks how long WCF takes to pay; fact gives the form|Nimepeleka fomu ya ajali WCF, fidia inaanza kulipwa baada ya siku ngapi?
 ADJACENT|wcf|wcf_medical_aid_two_years|asks for a list of approved hospitals in a town; fact gives duration|kaka hospitali zilizoidhinishwa na WCF hapa Songea ni zipi?
 ADJACENT|vat|vat_return_submission_deadline|asks the form number of the return; fact gives the date|VAT return ya kila mwezi inajazwa kwenye form namba ngapi
@@ -32,7 +32,7 @@ ADJACENT|company_registration|business_name_registration_steps|asks how to trans
 ADJACENT|company_registration|minimum_directors|asks a director's minimum pay; fact gives the number|mkurugenzi wa company anatakiwa kulipwa angalau kiasi gani kwa mwezi
 ADJACENT|company_registration|company_name_reservation_period|asks the refund of the reservation fee; fact gives the period|nikiamua kutotumia jina nililohifadhi BRELA, ile elfu hamsini yangu inarudishwa?
 ADJACENT|tax_administration|tra_tin_online_individual|asks replacing a lost TIN certificate; fact gives the application|nimepotza cheti cha TIN sokoni, nakala mpya inagharmu kiasi gani
-ADJACENT|tax_administration|tra_payment_receipt|asks why the control number expired; fact gives the receipt route|control number ya TRA ime-expire kabla sijalipa, inakaa valid kwa muda gani
+ADJACENT|tax_administration|tra_payment_receipt|asks how long a control number stays valid; fact gives the receipt route|control number ya TRA ime-expire kabla sijalipa, inakaa valid kwa muda gani
 ADJACENT|income_tax|deduction_trading_stock|asks treatment of stolen cash; fact gives stock valuation|Wezi wameiba pesa taslimu dukani laki tisa, naruhusiwa kuzikata kwenye kodi ya mapato?
 ADJACENT|withholding_tax|wht_deadline|asks the certificate form number; fact gives the pay-by date|Cheti cha kodi ya zuio kina fomu namba ngapi?
 ADJACENT|business_licence_levies|business_licence_display_inspection|asks the replacement fee; fact gives the display duty|licence yangu ya duka imeungua na moto, kupata nyingine ni bei gani
@@ -61,7 +61,7 @@ UNRELATED|nssf|nssf_invalidity_pension|asks NSSF housing loans; fact is invalidi
 UNRELATED|wcf|workers_compensation_rules_citation|asks insuring customers; fact is a citation|Mteja akiteleza dukani kwangu akavunjika mguu, WCF inamlipia?
 UNRELATED|vat|vat_insurance_exempt_kinds|asks VAT on petrol; fact is insurance|petrol tunayoweka kwenye bodaboda ina VAT ndani yake au haina?
 UNRELATED|efd|efd_device_not_transferable_and_visible|asks paper roll supplier; fact is transfer and display|Karatasi za roll za mashine ya EFD zinapatikana wapi kwa bei ya jumla?
-UNRELATED|employment_terms|elra_unpaid_leave|asks dress code; fact is unpaid leave|employer anaruhusiwa kunikata pesa ya uniform kwenye salary
+UNRELATED|employment_terms|elra_unpaid_leave|asks about taking the uniform cost out of pay; fact is unpaid leave|employer anaruhusiwa kunikata pesa ya uniform kwenye salary
 UNRELATED|company_registration|industrial_licence_steps_documents|asks NGO registration; fact is industrial licence|NGO ya kusaidia vijana inasajiliwa kwa msajili gani na kwa bei gani?
 UNRELATED|tax_administration|tax_aiding_penalty|asks a tax consultant's fee; fact is the aiding penalty|Mshauri wa kodi aliyesajiliwa anachaji bei gani kunifanyia mahesabu bro?
 UNRELATED|income_tax|deduction_not_allowed_list|asks lottery winnings; fact lists non-deductible costs|Nimeshinda milioni 5 kwenye bahati nasibu, zinakatwa kodi ngapi?
@@ -95,7 +95,7 @@ NO_ROW|business_licence_levies|business_licence_who_needs|TBS certification; no 
 NO_ROW|company_registration|brela_business_structures|loan from a government youth fund; no index row|mkopo wa asilimia kumi wa halmashauri kwa vijana tunauombaje mdau?
 NO_ROW|vat|vat_residential_property_exempt|property tax via LUKU; no index row|Kodi ya jengo inayokatwa kwenye umeme kila mwezi ni shilingi ngapi?
 NO_ROW|efd|efd_threshold_tzs_11m|excise stamps; no index row|Stempu za kielektroniki kwenye chupa za maji nazipataje?
-NO_ROW|non_citizen_rules|permit_class_c_categories|work permit fee; no index row|Work permit ya mpishi wa kigeni inachukua wiki ngapi kutoka jamani?
+NO_ROW|non_citizen_rules|permit_class_c_categories|asks how many weeks a work permit takes; no index row|Work permit ya mpishi wa kigeni inachukua wiki ngapi kutoka jamani?
 NO_ROW|tax_administration|tra_company_return_filer|digital content tax; no index row|mimi ni youtuber, income ya online inakatwaje kodi
 NO_ROW|withholding_tax|wht_director_fees|mobile-money agent commission; no index row|Wakala wa M-Pesa akilipwa commission inakatwa zuio ngapi?
 NO_ROW|osha|OSHA_annual_inspection|fire certificate; no index row|Cheti cha zimamoto kwa duka la ghorofa kinalipiwa bei gani kwa mwaka?

@@ -16,8 +16,8 @@ nssf|nssf_payment_deadline|1200000*5%*2|120,000|Michango ya 1,200,000 imechelewa
 nssf|nssf_total_rate|10*250000*20%|500,000|mzee watu kumi wa laki mbili na nusu kila mmoja, NSSF ya mwezi kwa wote ni ngapi?
 paye|paye_bands_monthly_2025_26|(420000-270000)*8%|12,000|Mshahara wa 420,000 kwa mwezi unakatwa PAYE shilingi ngapi?
 paye|paye_bands_monthly_2025_26|20000+(700000-520000)*20%|56,000|kijana wangu nampa laki saba, PAYE yake inakuwa ngapi boss?
-paye|paye_bands_monthly_2025_26|68000+(900000-760000)*25%|103,000|Nikimlipa mhasibu 900,000 kwa mwezi, kodi yake ya PAYE ni kiasi gani?
-paye|paye_bands_monthly_2025_26|128000+(1500000-1000000)*30%|278,000|salary yangu ni milioni moja na nusu, natolewa PAYE sh ngapi?
+paye|paye_bands_monthly_2025_26|68000+(900000-760000)*25%|103,000|Daktari wa mifugo niliyemwajiri anapokea 900,000. TRA nawapelekea shilingi ngapi za PAYE yake?
+paye|paye_bands_monthly_2025_26|128000+(1500000-1000000)*30%|278,000|tumepandishwa mshahara hadi 1,500,000, sasa PAYE itakula ngapi hapo kaka
 paye|paye_bands_monthly_2025_26|0|0|dada wa mapokezi nampa laki mbili na nusu, PAYE inatoka shilingi ngapi hapo?
 paye|paye_nonresident_flat_rate|2000000*15%|300,000|Mtaalamu asiye mkazi analipwa milioni mbili kwa mwezi, PAYE yake ni shilingi ngapi?
 vat|vat_standard_rate|650000*18%|117,000|Meza ya 650,000 bila VAT, VAT yake inakuwa shilingi ngapi?

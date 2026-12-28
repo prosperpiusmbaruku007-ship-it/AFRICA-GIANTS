@@ -44,6 +44,16 @@ def replaced(bank=BANK):
     return [dict(zip(("old_id", "new_id", "why", "old_question"), _cells(l, 4, "replaced"))) for l in read_bank("replaced", bank)]
 
 
+def _renamed(items, bank, letters):
+    """give the rewritten items their new ids. `letters`: the id letters this parser owns, so a record naming no item is refused by the parser it belongs to."""
+    new = {r["old_id"]: r["new_id"] for r in replaced(bank) if r["old_id"].split("_")[1][0] in letters}
+    for it in items:
+        it["item_id"] = new.pop(it["item_id"], it["item_id"])
+    if new:
+        raise ValueError("replaced.txt names an id that is not in the bank: %s" % sorted(new))
+    return items
+
+
 def parse_writer(bank=BANK):
     """answer, abstain, PARTIAL and twin items, before the shapes are built."""
     out = []
@@ -75,12 +85,7 @@ def parse_writer(bank=BANK):
             raise ValueError("partial: line %d is not a twin line" % (i + 2))
         out.append(_item("dv21f_p%03d" % n, "PARTIAL", t, q, label="PARTIAL", key=k, expected_values=v.split(";"), missing_part=miss, pair_id="pair%03d" % n, human_read=True))
         out.append(_item("dv21f_t%03d" % n, "TWIN", t, tq, label="ANSWER", key=k, expected_values=tv.split(";"), pair_id="pair%03d" % n, no_missing_line=True))
-    new = {r["old_id"]: r["new_id"] for r in replaced(bank)}
-    for it in out:
-        it["item_id"] = new.pop(it["item_id"], it["item_id"])
-    if new:
-        raise ValueError("replaced.txt names an id that is not in the bank: %s" % sorted(new))
-    return out
+    return _renamed(out, bank, "astymcp")
 
 
 def parse_waiting(bank=BANK):
@@ -282,7 +287,7 @@ def parse_frames(F, ask_to_task, missing_for, bank=BANK):
         chat = d.get("st") == "1" or d.get("oos") == "1"
         fr = g(dict(d, fu="1"), m)
         out.append(_item("dv21f_v%03d" % i, "CONVERSATION", fr["topic"], m, history=hist, expected_frame=fr, scored_fields=SCORED + ([] if chat else ["is_followup", "is_correction"])))
-    return out
+    return _renamed(out, bank, "fohelv")
 
 
 # ---- overlap guards ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

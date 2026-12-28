@@ -19,8 +19,8 @@ nssf|minimum_monthly_contributions_for_retirement_pension|180|mkopo wa NSSF|Pens
 =|kustaafu;kila mwezi|Michango 180 ya NSSF ni ya fao gani, na ni lazima iwe ya kila mwezi?
 nssf|nssf_maternity_claim_and_instalments|siku 84|muda wa NSSF kulipa baada ya dai|Hela ya uzazi NSSF naidai ndani ya siku ngapi, na wakishapokea dai wanalipa baada ya siku ngapi jamani?
 =|siku 84;awamu mbili|Hela ya uzazi NSSF naidai ndani ya siku ngapi, na inatoka mara moja au kwa awamu jamani?
-wcf|wcf_rate_0_5_percent_confirmed|asilimia 0.5|adhabu ya kutojisajili WCF|WCF ni asilimia ngapi, na nisipojisajili kabisa napigwa faini ya ngapi?
-=|asilimia 0.5;kila mwezi|WCF ni asilimia ngapi, na inalipwa kila mwezi au mara moja kwa mwaka?
+wcf|wcf_rate_0_5_percent_confirmed|asilimia 0.5|adhabu ya kutojisajili WCF|Mishahara ya shamba langu la maua inamegwa kiasi gani kwa ajili ya WCF, na nisipojisajili kabisa napigwa faini ya ngapi?
+=|asilimia 0.5;kila mwezi|Mishahara ya shamba langu la maua inamegwa kiasi gani kwa ajili ya WCF, na inatolewa kila mwezi au mara moja kwa mwaka?
 wcf|wcf_annual_return_of_earnings|31 Machi|adhabu ya kuchelewesha WCR-3|mzee WCR-3 mwisho ni lini, na nikichelewa wananitoza kiasi gani?
 =|31 Machi;WCR-3|mzee ritani ya mapato ya WCF mwisho ni lini, na ni fomu gani?
 wcf|wcf_temporary_disablement_pay|asilimia 70|hospitali za WCF Dodoma|Nimeumia kazini Dodoma: nalipwa asilimia ngapi ya mshahara, na hospitali gani za hapa wanakubali WCF?
@@ -45,30 +45,30 @@ minimum_wage|GN605A_key_sector_rates|515,000|posho ya chakula ya mafundi|Ujenzi 
 =|515,000;695,000|class one contractor anamlipa kibarua wake angalau ngapi, na wale wanaotafuta madini ardhini je?
 minimum_wage|GN605A_effective_date|1 Januari 2026|viwango vipya vya 2027|amri mpya ya mshahara ilianza lini, na ya 2027 itakuwa shilingi ngapi mdau?
 =|1 Januari 2026;13 Oktoba 2025|amri mpya ya mshahara ilianza kutumika lini, na ilitangazwa lini mdau?
-employment_terms|overtime_pay_rate|1.5|malipo ya kazi ya Jumapili|Overtime inalipwa mara ngapi, na nikiitwa kazini Jumapili nalipwa mara ngapi?
-=|1.5;saa 50|Overtime inalipwa mara ngapi, na kwa mwezi wa wiki nne haizidi masaa mangapi?
+employment_terms|overtime_pay_rate|1.5|malipo ya kazi ya Jumapili|Jana mlinzi wetu alipitiliza masaa matatu; tunamzidishia mara ngapi, na nikimwita kazini Jumapili namlipaje?
+=|1.5;saa 50|Jana mlinzi wetu alipitiliza masaa matatu; tunamzidishia mara ngapi, na kwa wiki nne asipitilize masaa mangapi?
 employment_terms|paternity_leave_days|siku 3|bonasi ya mtoto kutoka kwa mwajiri|kaka paternity leave ni siku ngapi, na mwajiri ananipa hela ya mtoto kiasi gani?
 =|siku 3;siku 7|kaka paternity leave ni siku ngapi, na mtoto akizaliwa njiti zinakuwa ngapi?
 employment_terms|severance_pay|siku 7|muda wa mwajiri kulipa severance|Severance ni mshahara wa siku ngapi kwa mwaka, na bosi anatakiwa anilipe ndani ya siku ngapi?
 =|siku 7;miaka 10|Severance ni mshahara wa siku ngapi kwa mwaka, na inahesabiwa hadi miaka mingapi?
-employment_terms|cma_mediation_time_limit|siku 30|ofisi ya CMA ya Tabora|Usuluhishi wa CMA unachukua siku ngapi, na ofisi yao Tabora iko wapi?
-=|siku 30;kwa maandishi|Usuluhishi wa CMA unachukua siku ngapi, na unaweza kuongezwa tukikubaliana vipi?
+employment_terms|cma_mediation_time_limit|siku 30|ofisi ya CMA ya Tabora|Mwajiri wangu amekubali tukae na msuluhishi wa CMA; zoezi zima lisizidi siku ngapi, na ofisi yao Tabora iko wapi?
+=|siku 30;kwa maandishi|Mwajiri wangu amekubali tukae na msuluhishi wa CMA; zoezi zima lisizidi siku ngapi, na tukitaka kuliongezea muda tunakubaliana vipi?
 company_registration|annual_return_filing_fee|22,000|gharama ya mwanasheria wa kuandaa ritani|Annual return BRELA inalipiwa ngapi, na lawyer wa kuiandaa anachaji ngapi?
 =|22,000;kila mwaka|Annual return BRELA inalipiwa ngapi, na ni ya kila mwaka au mara moja tu bro?
 company_registration|registration_certificate_processing_time|siku tatu|muda wa kufungua akaunti ya benki ya kampuni|Cheti cha kampuni kinatoka siku ngapi, na akaunti ya benki ya kampuni inafunguliwa siku ngapi?
 =|siku tatu;BOS|Cheti cha kampuni kinatoka siku ngapi, na kupitia mfumo gani?
 company_registration|minimum_directors|wawili|kiasi cha posho ya mkurugenzi|Kampuni iwe na directors wangapi, na posho yao kwa kikao ni ngapi jamani?
 =|wawili;mkurugenzi mmoja|Kampuni iwe na directors wangapi, na ile ya mwanahisa mmoja je jamani?
-tax_administration|tin_apply_deadline|siku 15|mahitaji ya kufungua akaunti ya M-Pesa ya biashara|TIN naomba ndani ya siku ngapi, na Lipa Namba ya M-Pesa inahitaji nini?
-=|siku 15;siku 7|TIN naomba ndani ya siku ngapi, na TRA wananipa baada ya siku ngapi?
+tax_administration|tin_apply_deadline|siku 15|mahitaji ya kufungua akaunti ya M-Pesa ya biashara|Mganga wa meno anaanza zahanati yake mwenyewe; bila TIN anaruhusiwa kukaa siku ngapi, na Lipa Namba ya M-Pesa inahitaji nini?
+=|siku 15;siku 7|Mganga wa meno anaanza zahanati yake mwenyewe; bila TIN anaruhusiwa kukaa siku ngapi, na TRA wenyewe hutumia siku ngapi kuitoa?
 tax_administration|record_keeping_period|Miaka 5|programu ya kompyuta ya kutunza hesabu|Rekodi za dukani natunza miaka mingapi, na software nzuri ya hesabu ni ipi mkuu?
 =|Miaka 5;ndani ya Tanzania|Rekodi za dukani natunza miaka mingapi, na naruhusiwa kuziweka nje ya nchi kaka?
 tax_administration|commissioner_objection_deadline|miezi 6|ada ya wakili wa kodi|TRA wana muda gani kuamua pingamizi langu, na wakili wa kodi anachukua ngapi?
 =|miezi 6;tarehe pingamizi lilipokubaliwa|TRA wana muda gani kuamua pingamizi langu, na siku zinaanza kuhesabiwa lini?
 income_tax|corporate_tax_rate|asilimia 30|kodi ya kampuni nchini Kenya|kampuni ya kawaida hapa inalipa kodi ngapi, na Kenya wanalipa ngapi bro?
 =|asilimia 30;asilimia 25|kampuni ya kawaida inalipa kodi ngapi, na iliyo DSE yenye hisa za umma inalipa ngapi bro?
-income_tax|provisional_tax_instalments|awamu 4|kiwango cha chini cha kila awamu|Kodi ya awamu inalipwa mara ngapi kwa mwaka, na awamu moja haipungui shilingi ngapi?
-=|awamu 4;mwezi wa 3, 6, 9 na 12|Kodi ya awamu inalipwa mara ngapi kwa mwaka, na ni mwisho wa miezi ipi?
+income_tax|provisional_tax_instalments|awamu 4|kiwango cha chini cha kila awamu|Mimi seremala TRA wananikadiria kodi ya mwaka; nikiilipa kidogokidogo ni mara ngapi, na kila mara nisishuke chini ya shilingi ngapi?
+=|awamu 4;mwezi wa 3, 6, 9 na 12|Mimi seremala TRA wananikadiria kodi ya mwaka; nikiilipa kidogokidogo ni mara ngapi, na kila mara ni mwisho wa mwezi upi?
 withholding_tax|royalties_wht_rate|asilimia 15|ada ya kusajili kitabu COSOTA|Mrabaha wa kitabu unakatwa ngapi, na kusajili kitabu COSOTA ni bei gani?
 =|asilimia 15;asilimia 10|Mrabaha wa kitabu unakatwa ngapi, na wa filamu unakatwa ngapi?
 business_licence_levies|council_service_levy_rate_current|asilimia 0.25|tarehe ya kulipa service levy|service levy ni ngapi ya mauzo, na mwisho wa kuilipa ni tarehe ngapi boss?

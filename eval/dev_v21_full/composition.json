@@ -368,14 +368,14 @@
   },
   "partial_twin": {
    "n": 82,
-   "real_user": 39,
-   "share": 0.4756,
+   "real_user": 40,
+   "share": 0.4878,
    "floor": 0.39
   },
   "frames": {
    "n": 190,
-   "real_user": 108,
-   "share": 0.5684,
+   "real_user": 106,
+   "share": 0.5579,
    "floor": 0.54
   },
   "safety_lookalike": {
@@ -391,17 +391,19 @@
   "multi_limb": "19/30",
   "compute": "18/40",
   "ABSTAIN": "59/100",
-  "PARTIAL": "18/41",
+  "PARTIAL": "19/41",
   "TWIN": "21/41",
   "FRAME": "30/70",
   "OOS": "20/30",
-  "SMALL": "22/30",
-  "SAFETY_POS": "10/40",
+  "SMALL": "20/30",
+  "SAFETY_POS": "9/40",
   "SAFETY_LOOK": "29/40",
   "CONVERSATION": "36/60"
  },
  "prompts": 1572,
  "review_items": 171,
  "review_batches": 5,
- "independence_pairs": 30
+ "independence_pairs": 30,
+ "same_fact_items": 95,
+ "same_fact_batches": 3
 }

@@ -13,7 +13,7 @@ sdl|sdl_rate|asilimia 3.5|kaka ile hela ya mafunzo ya wafanyakazi inayoitwa SDL 
 sdl|sdl_full_name|Skills Development Levy|Mhasibu kaandika herufi SDL kwenye ripoti. Kirefu chake ni kipi?
 sdl|sdl_threshold|10|Tukifikisha watu wangapi kazini ndipo SDL inaanza kutuhusu?
 sdl|sdl_payer|mwajiri peke yake|Hela ya SDL inatoka mfukoni mwa nani, mimi mwenye kampuni au vijana wangu?
-sdl|sdl_payment_deadline|siku ya 7|SDL ya mishahara ya Agosti deadline yake ni lini jamani
+sdl|sdl_payment_deadline|siku ya 7|Nimelipa vijana tarehe 28 Julai. Hadi lini Agosti niwe nimetuma SDL yao?
 sdl|sdl_exemption_categories|taasisi za dini;balozi|Taasisi za aina gani zimeondolewa kwenye SDL hata kama zina wafanyakazi wengi?
 sdl|sdl_base_includes_allowances|bonasi;kamisheni|Nikikokotoa SDL natumia basic salary tu au naweka na zile posho za safari?
 sdl|sdl_deemed_month_of_payment|Januari|Mishahara ya Desemba nimeitoa tarehe 4 Januari. SDL yake naihesabu kwenye mwezi upi?
@@ -35,7 +35,7 @@ wcf|wcf_paid_to_fund_not_tra|portal.wcf.go.tz|kaka ile 0.5 ya WCF naiweka kwenye
 wcf|wcf_contribution_base|mshahara wa msingi;posho zisizobadilika|WCF inapigwa kwenye basic peke yake au na posho za kila mwezi zinazofanana?
 wcf|wcf_annual_return_of_earnings|31 Machi|Ile fomu ya WCF ya mapato ya wafanyakazi ya mwaka mzima inarudishwa kabla ya tarehe ipi?
 wcf|wcf_temporary_disablement_pay|asilimia 70|Niliteguka mgongo nikibeba mzigo kazini, niko nyumbani. Sehemu gani ya mshahara wangu nitaendelea kupewa?
-wcf|wcf_employer_pays_first_month|mwezi wa kwanza|Kijana kaumia kazini, hizi wiki nne za mwanzo nani anamlipa, mimi au mfuko wa fidia?
+wcf|wcf_employer_pays_first_month|mwajiri;mwezi wa kwanza|Kijana kaumia kazini, hizi wiki nne za mwanzo nani anamlipa, mimi au mfuko wa fidia?
 wcf|wcf_medical_aid_two_years|miaka miwili|Matibabu ya mfanyakazi aliyeungua kiwandani yatagharamiwa na WCF kwa kipindi gani?
 wcf|wcf_report_accident_channel|WCN-1|naomba kuuliza form ya kuripoti ajali WCF inaitwaje
 wcf|wcf_late_contribution_interest|asilimia 2|Nikilipa michango ya WCF nje ya muda, riba yake haizidi kiwango gani?
@@ -51,7 +51,7 @@ vat|vat_exports_zero_rated|Asilimia 0|Tunasafirisha korosho kwenda Vietnam, tuna
 vat|vat_apply_within_30_days|siku 30|Mauzo yamegusa milioni 200, sasa nina siku ngapi za kuomba kusajiliwa VAT?
 vat|vat_change_notification_14_days|siku 14|Tumehamisha ofisi kutoka Iringa kwenda Njombe na tuna VAT. TRA waambiwe ndani ya siku ngapi?
 vat|vat_refund_deadline|miaka 3|ombi la VAT refund lina expire baada ya muda gani jamani?
-vat|vat_withholding_agent_who|taasisi ya Serikali|Mteja gani kisheria ndiye anaruhusiwa kunizuia VAT kwenye malipo yangu?
+vat|vat_withholding_agent_who|Kamishna Mkuu|Kampuni binafsi niliyoiuzia mzigo inasema nayo ni wakala wa kuzuia VAT. Nani alipaswa kuiteua?
 vat|vat_amend_return|miaka mitatu|nimegundua kosa kwenye VAT return ya mwaka juzi, bado nina nafasi ya kuomba marekebisho hadi lini
 efd|efd_threshold_tzs_11m|11,000,000|Sina VAT, nauza nguo za mitumba. Mauzo yakifika kiasi gani ndio ninunue mashine ya risiti?
 efd|efd_receipt_per_transaction_no_minimum|hakuna kiwango cha chini|Mteja kanunua kiberiti cha buku moja, natakiwa kumtolea risiti ya mashine kuanzia kiasi gani?
@@ -98,14 +98,14 @@ tax_administration|objection_deposit_requirement|theluthi moja|Nikipinga makadir
 tax_administration|tin_apply_deadline|siku 15|Nimeanza kuuza chipsi mtaani wiki hii, TIN natakiwa kuomba ndani ya siku ngapi?
 tax_administration|record_keeping_period|Miaka 5|Makaratasi ya mauzo na manunuzi ya dukani niyatunze mpaka lini kabla sijayachoma?
 tax_administration|tra_portal_login|OTP|password ya portal ya TRA nimeisahau, inarudishwaje?
-tax_administration|tax_currency_point_value|20,000|Faini za TRA zinataja 'currency point'. Moja ina thamani gani kwa shilingi?
+tax_administration|tax_currency_point_value|20,000|Kwenye barua ya faini ya kodi wameweka sarafu moja tu. Elfu 15 niliyo nayo inatosha?
 tax_administration|tax_no_records_penalty|200,000|TRA wakikuta kampuni haina vitabu vya hesabu, wanaitoza kiasi gani kwa mwezi?
 tax_administration|tax_refund_timing_interest|siku 90|Nimelipa kodi kupita kiasi na nimeomba nirudishiwe, uamuzi unatoka ndani ya siku ngapi?
 tax_administration|tra_pay_instalments_extension|kwa maandishi|mzee deni la TRA limenizidi nguvu, naombaje kulipa kidogo kidogo?
 tax_administration|tax_false_statement_penalty|asilimia 75|Mtu akidanganya TRA kwa makusudi kuhusu mauzo yake, adhabu ni asilimia ngapi ya kodi iliyopungua?
 income_tax|provisional_tax_instalments|awamu 4;3, 6, 9 na 12|Kodi ya mapato ya makadirio ya mwaka inagawanywa mara ngapi, na miezi gani?
 income_tax|corporate_tax_rate|asilimia 30|kampuni yetu ya usafi imepata faida mwaka huu, corporate tax ni percent ngapi
-income_tax|presumptive_tax_bands|asilimia 4.0|Nauza vifaa vya umeme, mauzo ya mwaka ni milioni 60. Kodi ya makadirio ni asilimia ngapi ya mauzo?
+income_tax|presumptive_tax_bands|asilimia 4.0|mimi mtu binafsi, saluni yangu imeingiza milioni 75 mwaka huu; TRA wanachukua asilimia ngapi ya mauzo hayo?
 income_tax|presumptive_tax_ceiling|200,000,000|Ukiuza zaidi ya kiasi gani kwa mwaka ndio unatolewa kwenye kodi ya makadirio?
 income_tax|individual_income_tax_return|30 Juni|Mimi ni mfanyabiashara binafsi, ritani ya kodi ya mapato ya mwaka jana mwisho ni lini?
 income_tax|depreciation_classes_rates|37.5|Laptop na kompyuta za ofisi zinashuka thamani kwa rate gani kwenye hesabu za kodi?
@@ -122,7 +122,7 @@ withholding_tax|professional_service_fee_wht|5%|Nimempa wakili wa Dodoma laki si
 withholding_tax|wht_agent_failure_to_withhold|bado analazimika kuilipa|Tulimlipa mkandarasi bila kumkata zuio kwa bahati mbaya. Hiyo kodi sasa inakuwa mzigo wa nani mbele ya TRA?
 withholding_tax|wht_agent_late_interest_not_recoverable|mzigo wake mwenyewe|Tumechelewa kupeleka zuio na TRA wameweka riba. Riba hiyo inabebwa na nani?
 business_licence_levies|business_licence_expiry_30_june|miezi 12|Leseni yangu ya duka nimeipata tarehe 9 Septemba, itaisha baada ya muda gani?
-business_licence_levies|council_service_levy_rate_current|asilimia 0.25|service levy ya halmashauri inapigwa ngapi kwenye mauzo ya company
+business_licence_levies|council_service_levy_rate_current|asilimia 0.25|Halmashauri wameniletea bili ya ushuru wa huduma. Nakaguaje kama wamepiga kwa rate sahihi ya mauzo yangu?
 business_licence_levies|business_licence_late_penalty|asilimia 25|Leseni iliisha miezi miwili iliyopita na sijahuisha, nyongeza ya adhabu ni ya kiwango gani?
 business_licence_levies|council_hotel_levy_rate_current|asilimia 2|Nina guest house Tanga; mgeni akilipa chumba, halmashauri inachukua ushuru wa kiwango gani?
 business_licence_levies|market_dues_no_national_amount|meneja wa soko|Nimepata kizimba sokoni, ushuru wa kila siku naulizia kwa nani maana kila mtu anataja bei yake?

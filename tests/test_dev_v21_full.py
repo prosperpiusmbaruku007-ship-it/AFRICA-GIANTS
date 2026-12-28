@@ -68,7 +68,7 @@ def test_the_set_is_a_draft_and_never_marked_frozen_without_verdicts():
     s = _json("STATUS.json")
     sheet = io.open(B.REVIEW, encoding="utf-8").read()
     verdicts = re.findall(r"\*\*Founder verdict:\*\* *(.*)", sheet)
-    assert len(verdicts) == s["review_items"] + s["independence_pairs"] and s["review_items"] > 0 and s["independence_pairs"] == 30
+    assert len(verdicts) == s["review_items"] + s["independence_pairs"] + s["same_fact_items"] and sum(not v for v in verdicts) == s["verdict_fields_empty"] and s["review_items"] > 0 and s["independence_pairs"] == 30
     assert s["frozen"] is False or all(verdicts)
     assert not [n for n in os.listdir(D) if n.upper().startswith("FROZEN")] or s["frozen"]
 
@@ -207,12 +207,16 @@ def test_the_reference_population_holds_every_burned_family_and_no_sealed_file(b
 
 def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tmp_path):
     rec = L.replaced()
-    w = {i["item_id"]: i for i in built["writer"]}
-    assert [r["old_id"] for r in rec] == ["dv21f_y012"] and _json("replaced_items.json")["items"] == rec
+    w = {i["item_id"]: i for i in built["writer"] + built["frames"]}
+    assert len(rec) == len({r["old_id"] for r in rec}) == 51 and _json("replaced_items.json")["items"] == rec
     body = io.open(os.path.join(D, "dev_v21_full.jsonl"), encoding="utf-8").read()
     for r in rec:
-        assert r["old_id"] not in w and r["new_id"] in w and w[r["new_id"]]["question"] != r["old_question"]
-        assert '"%s"' % r["old_id"] not in body and r["old_question"] not in body
+        assert r["old_id"] not in w and r["new_id"] in w and '"%s"' % r["old_id"] not in body
+        if r["old_id"] == "dv21f_a015":                                                  # the founder kept this question and had its near-miss fact swapped
+            assert w[r["new_id"]]["question"] == r["old_question"] and w[r["new_id"]]["key"] != "wcf_funeral_grant"
+        else:
+            assert " / ".join(B.V.talk(w[r["new_id"]])) != r["old_question"]
+            assert w[r["new_id"]]["history"] if " / " in r["old_question"] else json.dumps(r["old_question"], ensure_ascii=False)[1:-1] not in body
     import shutil                                                                        # planted: a record that names no item is refused
     b = tmp_path / "bank"
     shutil.copytree(L.BANK, str(b))
@@ -220,6 +224,81 @@ def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tm
         f.write("dv21f_y999|dv21f_y999r1|planted|x\n")
     with pytest.raises(ValueError, match="y999"):
         L.parse_writer(str(b))
+
+
+# ---- the founder's verdicts of 2026-12-28 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+def test_every_verdict_the_founder_gave_is_recorded_by_id():
+    v = _json("verdicts.json")
+    n = lambda sec, word: sorted(k[6:] for k, x in v[sec].items() if x["verdict"] == word)
+    assert len(v["items"]) == 171 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 169
+    assert n("pairs", "INDEPENDENT") == sorted("v047 v023 h025 v050 v055 m026 v021 h007".split())
+    assert n("pairs", "TOO CLOSE") == sorted("h011 v031 f065 h013 v035 h012 v002 h001 e039 t031 p031 v006 p027 t027 e008 f017 f053 s124 t035 p035 s100 h021 e016 v018".split())
+    new = {r["old_id"] for r in L.replaced()}
+    assert {"dv21f_" + k for k in n("pairs", "TOO CLOSE") + n("items", "BAD")} <= new
+
+
+def test_a_verdict_holds_only_for_the_content_that_was_read(built):
+    v, w = _json("verdicts.json")["items"], {i["item_id"]: i for i in built["writer"]}
+    it = w["dv21f_a001"]
+    assert B.V.current(v, "dv21f_a001", B.V.item_sha(it)).startswith("OK")
+    for change in ({"question": it["question"] + " leo"}, {"added_keys": ["sdl_rate", "sdl_payer"]}, {"key": "sdl_rate"}, {"label": "ANSWER"}):
+        assert B.V.current(v, "dv21f_a001", B.V.item_sha(dict(it, **change))) == ""
+    assert B.V.item_sha(dict(it, why_absent="another note", added_keys=it["added_keys"][::-1])) == B.V.item_sha(it)      # the note and the fact order are not what was judged
+
+
+# ---- containment: the founder's rule --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+def _cls(question, *earlier, history=()):
+    it = {"item_id": "x", "question": question, "history": [["user", h] for h in history]}
+    return [h["cls"] for h in B.K.Earlier([_row(*(e if isinstance(e, tuple) else (e,))) for e in earlier]).contained(it)]
+
+
+def test_containment_fires_on_each_form_and_spares_a_bare_topic_name():
+    assert _cls("TIN naomba ndani ya siku ngapi, na Lipa Namba inahitaji nini?", "TIN naomba ndani ya siku ngapi?") == ["QUESTION"]
+    assert _cls("good morning chike", "good morning") == ["EQUAL"] and _cls("mambo vipi mzee", "oya, mambo vipi") == ["EQUAL"]
+    assert "KEYWORDS" in _cls("nssf mwisho wa kulipa ni tarehe ngapi mzee", "NSSF mwisho wa kulipa")
+    assert _cls("na SDL?", "NSSF inalipwa lini?", history=["NSSF inalipwa lini?"]) == ["QUESTION"]                       # a history turn counts
+    assert _cls("vipi kaka SDL boss ni ngapi", "SDL ni ngapi kwa mwezi") == []                                             # not a whole earlier question
+    assert _cls("SDL kaka ni asilimia ngapi", "SDL ni asilimia ngapi") == ["EQUAL", "QUESTION"]                            # a filler in the middle does not hide it
+    assert _cls("Bosi amepandisha kima cha chini hapa, tumsaini mkataba upya lini?", "kima cha chini") == ["TOPIC"] and "TOPIC" not in B.K.BLOCKING
+    assert _cls("Kampuni inahitaji wakurugenzi wangapi?", "Ada ya leseni ni ngapi?") == [] and _cls("sawa boss", "asante sana kaka") == []
+    assert B.K.strip_fillers("sawa boss") == "sawa boss" and B.K.strip_fillers("Oya Chike, SDL?") == "sdl"
+
+
+def test_no_dev_item_contains_an_earlier_question_unless_the_founder_ruled_on_those_words(near):
+    v = _json("verdicts.json")["pairs"]
+    hits, problems = B.K.containment_report(near["every"], near["rows"], v)
+    assert problems == [] and hits == _json("containment_report.json")["hits"]
+    assert {h["item_id"] for h in hits if h["ruled_independent"]} == {"dv21f_v021", "dv21f_v023", "dv21f_v047"}
+    assert len(B.K.containment_report(near["every"], near["rows"], {})[1]) == 3                                             # without the rulings they block
+    old = [{"item_id": r["old_id"], "question": r["old_question"], "history": []} for r in L.replaced() if r["old_id"][6:] in ("p031", "p011", "s107", "h001", "f017")]
+    assert len(old) == 5 and len(B.K.containment_report(old, near["rows"], {})[1]) >= 5                                     # the real wordings that were ruled out are still caught
+
+
+# ---- same-fact neighbours ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+def test_same_fact_scoring_uses_the_items_own_fact_and_each_part_of_a_two_part_question():
+    qs = {"k1": [{"file": "f", "row_id": "1", "question": "usuluhishi wa CMA unachukua siku ngapi?"}], "k2": [{"file": "f", "row_id": "2", "question": "zzz"}]}
+    docs = ["usuluhishi wa CMA unachukua siku ngapi?", "zzz", "kitu kingine kabisa"]
+    q = "Usuluhishi wa CMA unachukua siku ngapi, na ofisi yao ya mkoa wa Tabora iko mtaa gani hasa?"
+    f = lambda **k: B.K.same_fact([dict({"item_id": "a", "question": q, "label": "PARTIAL", "block": "PARTIAL", "key": "k1"}, **k)], qs, docs)
+    assert f()[0]["score"] == pytest.approx(1.0, abs=1e-3)                                  # the copied first part is seen
+    assert f(label="ANSWER", block="single")[0]["score"] < 0.9 and f(key="k2")[0]["score"] == 0 and f(key="none")[0]["score"] is None
+    assert f(label="ABSTAIN", block="ABSTAIN") == []
+
+
+def test_the_same_fact_section_lists_every_item_from_the_threshold_with_empty_or_current_verdicts(built, near):
+    scored, listed, rep = B.same_fact(built["writer"], built["chk"].T, near["rows"])
+    assert rep == _json("same_fact_report.json") and B.K.SAME_FACT_MIN == 0.45
+    assert len(scored) == sum(i["label"] in ("ANSWER", "PARTIAL") for i in built["writer"]) and [x for x in scored if (x["score"] or 0) >= 0.45] == listed and listed
+    assert not set(rep["sources_without_an_index_key"]) & set(built["chk"].T)
+    sec = io.open(B.REVIEW, encoding="utf-8").read().split("## Same-fact neighbours")[1]
+    q = {i["item_id"]: i["question"] for i in built["writer"]}
+    blocks = sec.split("\n#### ")[1:]
+    assert "not to be read by anyone authoring v21 data" in sec[:600].lower() and len(blocks) == len(listed)
+    for b, x in zip(blocks, listed):
+        assert b.startswith(x["item_id"] + ":") and q[x["item_id"]] in b and all(n["question"].replace("\n", " ") in b for n in x["neighbours"]) and b.count("**Founder verdict:**") == 1
+    assert all(set(n) == {"score", "file", "row_id"} for x in rep["scores"] for n in x["neighbours"])                       # no burned text in the report
+
+
 
 
 # ---- independence beyond wording -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -306,7 +385,7 @@ def test_the_committed_files_are_the_builders_output_and_use_the_served_prompts(
 
 
 def test_the_review_sheet_holds_every_abstain_and_partial_item_and_the_top_pairs_in_full(built, near):
-    sheet, nb, ids = B.review_sheet(built["writer"], built["chk"].T, near["near"][:B.I_PAIRS], near["every"])
+    sheet, nb, ids = B.review_sheet(built["writer"], built["chk"].T, near["near"][:B.I_PAIRS], near["every"], B.same_fact(built["writer"], built["chk"].T, near["rows"])[1], _json("verdicts.json"))
     assert io.open(B.REVIEW, encoding="utf-8").read() == sheet + "\n"
     want = {i["item_id"] for i in built["writer"] if i["label"] in ("ABSTAIN", "PARTIAL")}
     assert want <= set(ids) and len(ids) == len(want) + 30 and nb == len(re.findall(r"^## Batch ", sheet, re.M))
@@ -316,7 +395,7 @@ def test_the_review_sheet_holds_every_abstain_and_partial_item_and_the_top_pairs
             assert i["question"] in block and all(built["chk"].T[k].replace("\n", " ") in block for k in [i["key"]] + i["added_keys"])
     mark = "contains training, gate and hold-out text: not to be read by anyone authoring v21 data"
     assert mark in sheet.split("## Batch 1 ")[0].lower() and mark in sheet.split("## Independence pairs")[1].split("### Pair 1:")[0].lower()
-    pairs = sheet.split("## Independence pairs")[1].split("### Pair ")[1:]
+    pairs = sheet.split("## Independence pairs")[1].split("## Same-fact neighbours")[0].split("### Pair ")[1:]
     q = {i["item_id"]: i["question"] for i in near["every"]}
     assert len(pairs) == B.I_PAIRS == 30
     for block, x in zip(pairs, near["near"]):

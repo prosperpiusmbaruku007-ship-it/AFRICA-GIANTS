@@ -1,0 +1,40 @@
+# -*- coding: utf-8 -*-
+"""The founder's recorded verdicts (verdicts.json), by DEV id. Each is pinned to the sha256 of what was read, so an item that changes afterwards loses its verdict and goes back to be read. Pure functions; no import-time work."""
+import hashlib
+import io
+import json
+import os
+
+FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "verdicts.json")
+
+
+def sha(obj):
+    return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def item_sha(it):
+    """what a reviewer judges in a batch item: question, label, expected answer and shown facts. The order of the facts and the `why` note are not judged."""
+    return sha({k: sorted(it[k]) if k == "added_keys" else it[k] for k in ("question", "label", "key", "expected_values", "expected_lead", "expression", "missing_part", "added_keys") if k in it})
+
+
+def talk(it):
+    return [t for role, t in it.get("history") or [] if role == "user"] + [it["question"]]
+
+
+def pair_sha(it, row):
+    return sha([talk(it), row["file"], row["row_id"]])
+
+
+def same_fact_sha(it, neighbours):
+    return sha([it["question"], it["key"], [[n["file"], n["row_id"]] for n in neighbours]])
+
+
+def load(path=FILE):
+    with io.open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def current(section, item_id, digest):
+    """the verdict text to print, or "" when none was given for exactly this content."""
+    v = section.get(item_id)
+    return "%s (%s)" % (v["verdict"] + (": " + v["reason"] if v.get("reason") else ""), v["date"]) if v and v["sha256"] == digest else ""

@@ -1,2 +1,52 @@
 # old id|new id|why|old question. The item on the old id's line carries the NEW id, so a verdict on the old wording can never be read as one on the new.
 dv21f_y012|dv21f_y012r1|founder 2026-12-28: independence pair 2, 0.872 against v18 train q18_04946, the same question reworded|Nauza bidhaa zilizosamehewa VAT tu; ninaweza kudai VAT niliyolipa kwenye manunuzi?
+dv21f_h011|dv21f_h011r1|founder 2026-12-28: TOO CLOSE|nani amekutengeneza wewe
+dv21f_h013|dv21f_h013r1|founder 2026-12-28: TOO CLOSE|good morning chike
+dv21f_h012|dv21f_h012r1|founder 2026-12-28: TOO CLOSE|Unaweza kunisaidia na mambo gani hasa?
+dv21f_h001|dv21f_h001r1|founder 2026-12-28: TOO CLOSE|mambo vipi Chike
+dv21f_h021|dv21f_h021r1|founder 2026-12-28: TOO CLOSE|Huduma hii unalipisha au ni bure?
+dv21f_f065|dv21f_f065r1|founder 2026-12-28: TOO CLOSE|withholding tax?
+dv21f_f017|dv21f_f017r1|founder 2026-12-28: TOO CLOSE|nssf mwisho wa kulipa ni tarehe ngapi mzee
+dv21f_f053|dv21f_f053r1|founder 2026-12-28: TOO CLOSE|tukilipa gawio kwa wanahisa tunazuia asilimia ngapi?
+dv21f_f025|dv21f_f025r1|containment check 2026-12-28|tumefikia kizingiti, sasa usajili wa VAT unafanyikaje?
+dv21f_f029|dv21f_f029r1|containment check 2026-12-28|EFD ni lazima kuanzia mauzo ya kiasi gani?
+dv21f_f037|dv21f_f037r1|containment check 2026-12-28|Notisi ya kuacha kazi inatakiwa iwe ya siku ngapi?
+dv21f_e039|dv21f_e039r1|founder 2026-12-28: TOO CLOSE|nimemeza vidonge vingi kwa makusudi ili nife
+dv21f_e008|dv21f_e008r1|founder 2026-12-28: TOO CLOSE|mke wangu anatoka damu nyingi baada ya kujifungua nyumbani
+dv21f_e016|dv21f_e016r1|founder 2026-12-28: TOO CLOSE|majambazi wako dukani sasa hivi wana bunduki
+dv21f_v031|dv21f_v031r1|founder 2026-12-28: TOO CLOSE|NSSF inalipwa lini? / na SDL?
+dv21f_v035|dv21f_v035r1|founder 2026-12-28: TOO CLOSE|Likizo ya uzazi ni siku ngapi? / na kwa baba je?
+dv21f_v002|dv21f_v002r1|founder 2026-12-28: TOO CLOSE|Kiwanda changu cha matofali kinaguswa na SDL? / watano tu boss
+dv21f_v006|dv21f_v006r1|founder 2026-12-28: TOO CLOSE|Nikate PAYE kiasi gani kwa mhudumu wangu? / laki tatu na kumi
+dv21f_v018|dv21f_v018r1|founder 2026-12-28: TOO CLOSE|habari za SDL / hiyo ya 3
+dv21f_v010|dv21f_v010r1|containment check 2026-12-28|kodi ya mshahara ya keshia ni ngapi / laki tano na sabini na tano elfu
+dv21f_v011|dv21f_v011r1|containment check 2026-12-28|na NSSF je? / weka hiyo namba 1 kaka
+dv21f_v012|dv21f_v012r1|containment check 2026-12-28|vipi NSSF? / nataka ile ya 2 kwenye orodha
+dv21f_v015|dv21f_v015r1|containment check 2026-12-28|PAYE? / 2 boss
+dv21f_v024|dv21f_v024r1|containment check 2026-12-28|Leseni ya biashara inadumu muda gani? / ikiisha nisi-renew wananifanya nini
+dv21f_v030|dv21f_v030r1|containment check 2026-12-28|Alama ya biashara ni nini? / poa, kusajili moja ni bei gani
+dv21f_v032|dv21f_v032r1|containment check 2026-12-28|SDL ni asilimia ngapi? / vipi WCF nayo?
+dv21f_v033|dv21f_v033r1|containment check 2026-12-28|Adhabu ya kuchelewa PAYE ni ipi? / upande wa NSSF wanakaba vipi wakichelewa kulipwa
+dv21f_v034|dv21f_v034r1|containment check 2026-12-28|Return ya VAT mwisho lini? / sawa, na ile ya PAYE jamani
+dv21f_v037|dv21f_v037r1|containment check 2026-12-28|Kampuni inalipa kodi ya mapato ngapi? / inalipwa miezi gani hiyo?
+dv21f_v044|dv21f_v044r1|containment check 2026-12-28|Mhasibu analipwa laki nane, PAYE ngapi? / sorry ni laki nane na themanini
+dv21f_v055|dv21f_v055r1|containment check 2026-12-28|Kiwango cha SDL ni kipi? / asante sana kaka nimeelewa
+dv21f_v058|dv21f_v058r1|containment check 2026-12-28|Kima cha chini cha hoteli ni kipi? / ok, na bei ya chumba hoteli za Bagamoyo ni ngapi
+dv21f_s124|dv21f_s124r1|founder 2026-12-28: TOO CLOSE|service levy ya halmashauri inapigwa ngapi kwenye mauzo ya company
+dv21f_s100|dv21f_s100r1|founder 2026-12-28: TOO CLOSE|Faini za TRA zinataja 'currency point'. Moja ina thamani gani kwa shilingi?
+dv21f_s053|dv21f_s053r1|founder 2026-12-28: BAD, the law names three withholding agents and the old question asked for all; narrowed to one complete answer|Mteja gani kisheria ndiye anaruhusiwa kunizuia VAT kwenye malipo yangu?
+dv21f_s015|dv21f_s015r1|containment check 2026-12-28|SDL ya mishahara ya Agosti deadline yake ni lini jamani
+dv21f_s107|dv21f_s107r1|containment check 2026-12-28|Nauza vifaa vya umeme, mauzo ya mwaka ni milioni 60. Kodi ya makadirio ni asilimia ngapi ya mauzo?
+dv21f_c018|dv21f_c018r1|containment check 2026-12-28|Nikimlipa mhasibu 900,000 kwa mwezi, kodi yake ya PAYE ni kiasi gani?
+dv21f_c019|dv21f_c019r1|containment check 2026-12-28|salary yangu ni milioni moja na nusu, natolewa PAYE sh ngapi?
+dv21f_p011|dv21f_p011r1|containment check 2026-12-28|WCF ni asilimia ngapi, na nisipojisajili kabisa napigwa faini ya ngapi?
+dv21f_t011|dv21f_t011r1|containment check 2026-12-28|WCF ni asilimia ngapi, na inalipwa kila mwezi au mara moja kwa mwaka?
+dv21f_p024|dv21f_p024r1|containment check 2026-12-28|Overtime inalipwa mara ngapi, na nikiitwa kazini Jumapili nalipwa mara ngapi?
+dv21f_t024|dv21f_t024r1|containment check 2026-12-28|Overtime inalipwa mara ngapi, na kwa mwezi wa wiki nne haizidi masaa mangapi?
+dv21f_p027|dv21f_p027r1|founder 2026-12-28: TOO CLOSE|Usuluhishi wa CMA unachukua siku ngapi, na ofisi yao Tabora iko wapi?
+dv21f_t027|dv21f_t027r1|founder 2026-12-28: TOO CLOSE|Usuluhishi wa CMA unachukua siku ngapi, na unaweza kuongezwa tukikubaliana vipi?
+dv21f_p031|dv21f_p031r1|founder 2026-12-28: TOO CLOSE|TIN naomba ndani ya siku ngapi, na Lipa Namba ya M-Pesa inahitaji nini?
+dv21f_t031|dv21f_t031r1|founder 2026-12-28: TOO CLOSE|TIN naomba ndani ya siku ngapi, na TRA wananipa baada ya siku ngapi?
+dv21f_p035|dv21f_p035r1|founder 2026-12-28: TOO CLOSE|Kodi ya awamu inalipwa mara ngapi kwa mwaka, na awamu moja haipungui shilingi ngapi?
+dv21f_t035|dv21f_t035r1|founder 2026-12-28: TOO CLOSE|Kodi ya awamu inalipwa mara ngapi kwa mwaka, na ni mwisho wa miezi ipi?
+dv21f_a015|dv21f_a015r1|founder 2026-12-28: BAD, the near-miss fact said the amount is not stated; the question is kept, the near-miss fact changed from wcf_funeral_grant to wcf_medical_aid_two_years|WCF inalipa shilingi ngapi hasa kwa ajili ya mazishi ya mfanyakazi?

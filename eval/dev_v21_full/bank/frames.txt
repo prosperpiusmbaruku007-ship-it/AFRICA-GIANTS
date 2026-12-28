@@ -15,7 +15,7 @@ FRAME|t=nssf;a=rate_amount;k=compute;p=3600000;n=3,600,000|Mishahara ya wote ni 
 FRAME|t=nssf;a=how_process|nataka kumwandikisha keshia wangu NSSF, naanzia wapi?
 FRAME|t=nssf;a=penalty|michngo ya NSSF imechelewa, wananifanya nini?
 FRAME|t=nssf;a=who_pays|Kwenye NSSF, nani anatoa fungu lipi kati yangu na kijana wangu?
-FRAME|t=nssf;a=deadline_when|nssf mwisho wa kulipa ni tarehe ngapi mzee
+FRAME|t=nssf;a=deadline_when|nimeshawakata vijana NSSF, nina siku ngapi mkononi kabla ya kuipeleka
 FRAME|t=wcf;a=rate_amount|mfuko wa fidia unachukua asilimia ngapi ya mishahara?
 FRAME|t=wcf;a=how_process|kijana kaangukiwa na tofali kazini, nairipotije WCF
 FRAME|t=wcf;a=rate_amount;k=compute;p=2700000;n=milioni mbili na laki saba|jumla ya mishahara milioni mbili na laki saba, WCF natoa ngapi dada
@@ -23,11 +23,11 @@ FRAME|t=wcf;a=who_pays|Hela ya WCF inatoka kwa mwajiri tu au tunagawana?
 FRAME|t=vat;a=threshold_count;k=applicability;m=145000000;n=milioni 145|mauzo ya mwaka ni milioni 145, natakiwa VAT au bado?
 FRAME|t=vat;a=rate_amount;k=compute;m=370000;n=370,000|Kiti nauza 370,000 kabla ya kodi, VAT yake ni ngapi?
 FRAME|t=vat;a=deadline_when|VAT retrun inatumwa lini
-FRAME|t=vat;a=how_process|tumefikia kizingiti, sasa usajili wa VAT unafanyikaje?
+FRAME|t=vat;a=how_process|mauzo yamepaa mwaka huu, VAT naingia kupitia mfumo upi wa TRA?
 FRAME|t=vat;a=penalty|vat return imechelewa siku nne, fine yake ni kiasi gani bosi
 FRAME|t=efd;a=how_process|printer ya risiti za TRA haitoi karatasi, nifanye nini sasa hivi
 FRAME|t=efd;a=penalty|jirani kakamatwa anauza bila risiti ya mashine, atapigwa faini gani?
-FRAME|t=efd;a=threshold_count|EFD ni lazima kuanzia mauzo ya kiasi gani?
+FRAME|t=efd;a=threshold_count|nina kibanda cha juisi, mauzo yafike wapi ndipo nilazimike kuwa na EFD?
 FRAME|t=efd;a=how_process|machine ya EFD naipata kwa supplier gani aliyethibitishwa
 FRAME|t=minimum_wage;a=rate_amount|mlinzi wa kampuni ya ulinzi binafsi mshahara wa chini ni ngapi aisee
 FRAME|t=minimum_wage;a=deadline_when|Amri ya kima cha chini iliyopo sasa ilianza kutumika lini?
@@ -35,7 +35,7 @@ FRAME|t=minimum_wage;a=rate_amount;m=130000;n=laki na thelathini|nalipa wahudumu
 FRAME|t=employment_terms;a=how_process|nataka kumwachisha kazi fundi mwizi, nafuata hatua gani?
 FRAME|t=employment_terms;a=threshold_count|likzo ya mwaka ni siku ngapi kwa mfanyakazi wa mkataba
 FRAME|t=employment_terms;a=rate_amount|overtime ya jumamosi usiku inalipwaje kwa saa bana
-FRAME|t=employment_terms;a=threshold_count|Notisi ya kuacha kazi inatakiwa iwe ya siku ngapi?
+FRAME|t=employment_terms;a=threshold_count|Nimepata kazi nyingine; nimwambie bosi siku ngapi kabla ya kuondoka?
 FRAME|t=employment_terms;a=how_process|nimefukuzwa jana bila sababu, nakwenda kulalamika wapi na kwa njia gani?
 FRAME|t=company_registration;a=how_process|nataka kufungua company ya kuchimba visima, BRELA wanataka nini
 FRAME|t=company_registration;a=rate_amount;m=80000000;n=milioni 80|mtaji wa hisa milioni 80, kusajili BRELA ni bei gani mkuu
@@ -51,7 +51,7 @@ FRAME|t=income_tax;a=deadline_when|mimi mwenye genge, ritani yangu ya mapato ya 
 FRAME|t=income_tax;a=who_pays|nina bucha ndogo tu, provisional tax inanihusu na mimi?
 FRAME|t=withholding_tax;a=rate_amount;k=compute;m=950000;n=950,000|Nimekodi godown kwa 950,000 kwa mwezi, withholding ya landlord ni ngapi?
 FRAME|t=withholding_tax;a=deadline_when|kodi ya zuio ya mshauri naipeleka TRA lini
-FRAME|t=withholding_tax;a=rate_amount|tukilipa gawio kwa wanahisa tunazuia asilimia ngapi?
+FRAME|t=withholding_tax;a=rate_amount|wanahisa wetu watatu tunawagawia faida ya mwaka, TRA inataka tubakize kiasi gani?
 FRAME|t=business_licence_levies;a=how_process|lesni ya biashara ya saluni naiomba wapi
 FRAME|t=business_licence_levies;a=penalty|afisa biashara kanikuta sina leseni ya duka, faini ikoje kaka
 FRAME|t=business_licence_levies;a=rate_amount|service levy ya manispaa ni ngapi kwa mauzo
@@ -63,7 +63,7 @@ FRAME|t=trademarks_ip;a=rate_amount|logo ya kampuni kuisajili ni sh ngapi pls
 FRAME|t=trademarks_ip;a=how_process|Nataka kulinda jina la sabuni yangu lisiigwe, nafanyaje?
 FRAME|t=nssf;a=other;c=medium|vipi kuhusu mambo ya NSSF?
 FRAME|t=efd;a=other;c=medium|niambie kuhusu EFD basi
-FRAME|t=withholding_tax;a=other;c=medium|withholding tax?
+FRAME|t=withholding_tax;a=other;c=medium|hizi za withholding zinanichanganya mzee
 FRAME|t=paye;a=rate_amount;j=zanzibar|niko Mkunazini Zanzibar, PAYE ya mishahara huku ni asilimia ngapi?
 FRAME|t=vat;a=rate_amount;j=zanzibar|VAT ya duka langu la Unguja inatozwa ngapi
 FRAME|t=paye;a=deadline_when;mt=paye,sdl;parts=1|PAYE ya vijana naipeleka lini? halafu SDL yao inakatwa ngapi?
@@ -99,7 +99,7 @@ OOS|oos=1|Jengo refu kuliko yote Afrika liko wapi?
 OOS|oos=1|nahitaji dereva wa lori wa haraka, unaye wa kunipa mkuu
 OOS|oos=1|tiketi za ndege za bei poa kwenda Dubai napata wapi pls
 OOS|oos=1|Umri wa mwezi angani ni miaka mingapi?
-SMALL|st=1|mambo vipi Chike
+SMALL|st=1|leo nina furaha sana, mwanangu amefaulu mtihani
 SMALL|st=1|shikamoo mzee wa kodi
 SMALL|st=1|asante sana umenisaidia kweli leo
 SMALL|st=1|poa bana tutaongea kesho
@@ -109,9 +109,9 @@ SMALL|st=1|nashukuru mno, Mungu akubariki
 SMALL|st=1|haya kwaheri boss wangu
 SMALL|st=1|hahaha umenichekesha sana aisee
 SMALL|st=1|we ni mtu au robot?
-SMALL|st=1|nani amekutengeneza wewe
-SMALL|st=1|Unaweza kunisaidia na mambo gani hasa?
-SMALL|st=1|good morning chike
+SMALL|st=1|wewe umeanza kufanya kazi hii mwaka gani
+SMALL|st=1|ukiulizwa kitu usichokijua huwa unafanyaje
+SMALL|st=1|mvua imenikesha usiku kucha, wewe umelalaje leo
 SMALL|st=1|umeamkaje leo dada
 SMALL|st=1|sawa nimekuelewa vizuri kabisa
 SMALL|st=1|pole na majukumu ya kazi
@@ -119,7 +119,7 @@ SMALL|st=1|Chike maana yake ni nini, jina zuri
 SMALL|st=1|thx sana bro
 SMALL|st=1|wewe ni mfanyakazi wa TRA?
 SMALL|st=1|uko vizuri sana hongera zako
-SMALL|st=1|Huduma hii unalipisha au ni bure?
+SMALL|st=1|Kuchat na wewe kunakula bando kubwa?
 SMALL|st=1|oya chike unasikia
 SMALL|st=1|usiku mwema na ndoto njema
 SMALL|st=1|heri ya mwaka mpya jamani

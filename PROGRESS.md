@@ -25986,3 +25986,6 @@ Own-fact position gap is now at most 2 in every block and shape (PARTIAL and twi
 
 ## 2026-12-28 (T4, third): dv21f_y012 rewritten as dv21f_y012r1; v21-t4 pushed; still NOT FROZEN
 Score 0.872 -> 0.229 against its nearest burned row; old and new ids in `eval/dev_v21_full/bank/replaced.txt`. A first rewrite passed every guard at 0.475 but repeated v20 `q20_01330` in meaning, found only by reading: the character score is a lower bound. The pairs section of the review sheet is marked as not to be read by anyone authoring v21 data.
+
+## 2026-12-28 (T4, fourth): the founder's DEV verdicts recorded, 50 items rewritten, two closeness checks added; still NOT FROZEN
+169 of 171 items OK, 2 BAD (fixed); 24 items TOO CLOSE (rewritten), 8 INDEPENDENT. New blocking check: a DEV item may not contain a whole earlier question (`eval/dev_v21_full/closeness.py`); it found 23 more, all rewritten. New section on the review sheet: 95 items with their nearest train/valid questions on the same fact. Record: `docs/decisions/2026-12-28_v21_dev_review_verdicts.md`. Waiting on: 127 empty verdict fields (9 changed items, 23 new pairs, 95 same-fact) and T1's index freeze for the 26 WAITING items.
