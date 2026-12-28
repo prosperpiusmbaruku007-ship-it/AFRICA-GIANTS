@@ -1,5 +1,5 @@
 {
- "_what": "INPUTS of the v21 retrieval replay (eval/controls/v21_phase1/replay_retrieval_v21.py), written and committed BEFORE the run. targets: any one expected key in the top 4 AND shown. multi_limb: every limb needs one of its keys shown; reported separately, gates PC1, never the index. alias_candidates: DRAFT retrieval-only wordings (never served) for arms P2 / P3; NOT approved, they enter no index until the founder approves them. register_wordings: 3 real-user-register questions per new fact, authored by Claude Code before the run; NOT in any embedded passage.",
+ "_what": "INPUTS of the v21 retrieval replay (eval/controls/v21_phase1/replay_retrieval_v21.py), written and committed BEFORE the run. targets: any one expected key in the top 4 AND shown. multi_limb: every limb needs one of its keys shown; reported separately, gates PC1, never the index. alias_candidates: retrieval-only wordings (never served, never in training data) for arms VA / SA; verdicts of the founder 2026-12-28 applied (docs/decisions/2026-12-28_v21_replay_alias_review.md). register_wordings: 3 real-user-register questions per new fact, authored by Claude Code before the run; NOT in any embedded passage.",
  "date": "2026-12-28",
  "targets": {
   "eval_029": {
@@ -42,11 +42,10 @@
   "eval_145": {
    "family": "A",
    "expected": [
-    "gn487a_penalty_citizen_facilitator",
-    "gn487a_license_lending_is_facilitation",
-    "gn487a_msaidizi_definition"
+    "gn487a_msaidizi_definition",
+    "gn487a_license_lending_is_facilitation"
    ],
-   "why": "recorded map (rank 4, not shown)"
+   "why": "the founder's correction of the target map, 2026-12-28, BEFORE any run: lending one's NAME is named by gn487a_msaidizi_definition; either key counts; gn487a_penalty_citizen_facilitator, in the recorded map (rank 4, not shown), no longer counts"
   },
   "eval_224": {
    "family": "A",
@@ -160,9 +159,8 @@
    "EFD machine inauzwa na nani"
   ],
   "tin_apply_duty_scope": [
-   "nimesajili BRELA, nahitaji TIN pia",
-   "kampuni imesajiliwa lakini haina TIN",
-   "TIN ni lazima hata kama nina cheti cha BRELA"
+   "nimesajili jina la biashara BRELA, nahitaji TIN pia",
+   "TIN ni lazima hata kama nina cheti cha jina la biashara BRELA"
   ],
   "nssf_penalty": [
    "riba ya NSSF kwa kuchelewa",
@@ -174,7 +172,7 @@
    "residence permit ya mgeni kufutwa kwa biashara iliyozuiwa",
    "mgeni akivunja GN 487A anapoteza visa"
   ],
-  "gn487a_license_lending_is_facilitation": [
+  "gn487a_msaidizi_definition": [
    "Mtanzania kusajili biashara kwa niaba ya mgeni",
    "mgeni kutumia jina la raia kufungua biashara",
    "biashara ya mgeni kwa jina la rafiki raia"

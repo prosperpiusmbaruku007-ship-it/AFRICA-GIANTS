@@ -48,7 +48,9 @@ def test_the_inputs_name_real_rows_and_the_register_wordings_are_not_in_any_pass
 def test_expected_keys_agree_with_the_recorded_map_wherever_it_has_one():
     d, rec = R._read(R.INPUTS), R._read(R.RECORDED)["rows"]
     for i, t in d["targets"].items():
-        if rec[i]["expected_keys"] and i != "eval_080":
+        if i == "eval_145":      # the founder's correction of the target map, 2026-12-28, before any run: the citizen-penalty row no longer counts (a stricter target)
+            assert set(t["expected"]) == {"gn487a_msaidizi_definition", "gn487a_license_lending_is_facilitation"} < set(rec[i]["expected_keys"])
+        elif rec[i]["expected_keys"] and i != "eval_080":
             assert set(t["expected"]) == set(rec[i]["expected_keys"]), i
 
 
@@ -196,9 +198,23 @@ def test_the_run_note_pins_a_commit_whose_replay_files_are_the_current_ones():
         assert r.stdout.replace(b"\r\n", b"\n") == open(os.path.join(root, f), "rb").read().replace(b"\r\n", b"\n"), "%s changed since the pinned commit: pin the cell again" % f
 
 
-def test_the_alias_review_lists_exactly_the_wordings_the_replay_would_use():
+def test_the_alias_review_carries_the_founders_verdicts_and_the_replay_uses_exactly_the_kept_wordings():
     import re
     root = os.path.normpath(os.path.join(D, "..", "..", ".."))
     doc = open(os.path.join(root, "docs", "decisions", "2026-12-28_v21_replay_alias_review.md"), encoding="utf-8").read()
-    seen = {b.split("`")[0]: re.findall(r"^\| \d+ \| (.+?) \| ", b, re.M) for b in doc.split("## `")[1:]}
-    assert len(seen) == 12 and seen == json.load(open(os.path.join(D, "replay_inputs_v21.json"), encoding="utf-8"))["alias_candidates"]
+    want, n = {}, 0
+    for block in doc.split("## `")[1:]:
+        key = block.split("`")[0]
+        for num, w, _why, v in re.findall(r"^\| (\d+) \| (.+?) \| (.+?) \| (.*?) \|$", block, re.M):
+            n += 1
+            assert v.split()[0] in ("KEEP", "DROP", "CHANGE", "RETARGET"), (num, v)
+            if v.startswith("DROP"):
+                continue
+            new = re.search(r"CHANGE to \"(.+?)\"", v)
+            to = re.search(r"RETARGET to `(.+?)`", v)
+            want.setdefault(to.group(1) if to else key, []).append(new.group(1) if new else w)
+    assert n == 36
+    got = R._read(R.INPUTS)["alias_candidates"]
+    assert got == want and sum(map(len, got.values())) == 35 and "gn487a_license_lending_is_facilitation" not in got
+    assert "kampuni imesajiliwa lakini haina TIN" not in json.dumps(got, ensure_ascii=False)
+    assert R.alias_keys(["eval_145"], R._read(R.INPUTS)["targets"], got) == ["gn487a_msaidizi_definition"]
