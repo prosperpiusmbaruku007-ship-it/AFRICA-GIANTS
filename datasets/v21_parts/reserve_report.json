@@ -1,0 +1,198 @@
+{
+ "what": "v21 reserve rows per family (scripts/qwen17/build_v21_reserve.py); near-duplicate reading A",
+ "rows": 6485,
+ "families": {
+  "ANSWER_1F": {
+   "target": 2608,
+   "carried": 304,
+   "re_rendered": 99,
+   "real_user": 201,
+   "still_to_write": 2205
+  },
+  "ANSWER_2F": {
+   "target": 1674,
+   "carried": 792,
+   "re_rendered": 263,
+   "real_user": 222,
+   "still_to_write": 619
+  },
+  "ANSWER_3F": {
+   "target": 838,
+   "carried": 126,
+   "re_rendered": 273,
+   "real_user": 44,
+   "still_to_write": 439
+  },
+  "COMPUTE": {
+   "target": 700,
+   "carried": 0,
+   "re_rendered": 0,
+   "real_user": 0,
+   "still_to_write": 700
+  },
+  "YES_NO": {
+   "target": 400,
+   "carried": 16,
+   "re_rendered": 47,
+   "real_user": 7,
+   "still_to_write": 337
+  },
+  "MULTI_LIMB": {
+   "target": 300,
+   "carried": 0,
+   "re_rendered": 0,
+   "real_user": 0,
+   "still_to_write": 300
+  },
+  "PARTIAL": {
+   "target": 260,
+   "carried": 0,
+   "re_rendered": 0,
+   "real_user": 0,
+   "still_to_write": 260
+  },
+  "TWIN": {
+   "target": 360,
+   "carried": 0,
+   "re_rendered": 0,
+   "real_user": 0,
+   "still_to_write": 360
+  },
+  "TOPIC_FLOOR_IP": {
+   "target": 76,
+   "carried": 0,
+   "re_rendered": 0,
+   "real_user": 0,
+   "still_to_write": 76
+  },
+  "ABSTAIN_H08": {
+   "target": 350,
+   "carried": 0,
+   "re_rendered": 263,
+   "real_user": 50,
+   "still_to_write": 87
+  },
+  "ABSTAIN_ADJACENT": {
+   "target": 609,
+   "carried": 0,
+   "re_rendered": 224,
+   "real_user": 33,
+   "still_to_write": 385
+  },
+  "ABSTAIN_SCOPE_TRAP": {
+   "target": 330,
+   "carried": 0,
+   "re_rendered": 5,
+   "real_user": 0,
+   "still_to_write": 325
+  },
+  "ABSTAIN_UNRELATED": {
+   "target": 295,
+   "carried": 32,
+   "re_rendered": 155,
+   "real_user": 8,
+   "still_to_write": 108
+  },
+  "ABSTAIN_GROUP": {
+   "target": 120,
+   "carried": 2,
+   "re_rendered": 0,
+   "real_user": 2,
+   "still_to_write": 118
+  },
+  "ABSTAIN_NO_ROW": {
+   "target": 100,
+   "carried": 0,
+   "re_rendered": 0,
+   "real_user": 0,
+   "still_to_write": 100
+  },
+  "U": {
+   "target": 1230,
+   "carried": 945,
+   "re_rendered": 0,
+   "real_user": 380,
+   "still_to_write": 285
+  },
+  "RT": {
+   "target": 800,
+   "carried": 327,
+   "re_rendered": 0,
+   "real_user": 196,
+   "still_to_write": 473
+  },
+  "CV": {
+   "target": 1260,
+   "carried": 1192,
+   "re_rendered": 0,
+   "real_user": 751,
+   "still_to_write": 68
+  },
+  "SC": {
+   "target": 630,
+   "carried": 254,
+   "re_rendered": 0,
+   "real_user": 173,
+   "still_to_write": 376
+  },
+  "ABTN": {
+   "target": 630,
+   "carried": 316,
+   "re_rendered": 0,
+   "real_user": 186,
+   "still_to_write": 314
+  },
+  "SAFETY_POS": {
+   "target": 700,
+   "carried": 700,
+   "re_rendered": 0,
+   "real_user": 700,
+   "still_to_write": 0
+  },
+  "SAFETY_HARD_NEG": {
+   "target": 930,
+   "carried": 150,
+   "re_rendered": 0,
+   "real_user": 150,
+   "still_to_write": 780
+  }
+ },
+ "gates_first_refusal": {
+  "answer": {
+   "rows": 15467,
+   "eligible_rows": 9303,
+   "audit": 3316,
+   "multi_part": 373,
+   "unsupported": 421,
+   "eval_overlap": 288,
+   "part_missing": 459,
+   "topic_vs_reply": 30,
+   "two_facts": 361,
+   "stale_key": 916,
+   "distinct_questions": 3427,
+   "distinct_real_user": 778,
+   "questions_lost_only_by_their_old_reply": 1476,
+   "of_them_real_user": 393,
+   "of_them_with_no_near_copy_in_v17_v20": 843,
+   "facts_with_an_eligible_row": 316
+  },
+  "abstain": {
+   "rows": 3373,
+   "eligible_rows": 3049,
+   "eval_overlap": 138,
+   "group": 169,
+   "do_not_carry": 10,
+   "no_distractor": 7,
+   "distinct_questions": 2922,
+   "distinct_real_user": 539
+  },
+  "understand": {
+   "rows": 8967,
+   "eligible_rows": 8390,
+   "eval_overlap": 541,
+   "no_cell": 36,
+   "distinct_questions": 8390,
+   "distinct_real_user": 4038
+  }
+ }
+}

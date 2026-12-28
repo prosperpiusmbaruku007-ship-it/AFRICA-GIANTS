@@ -1,0 +1,82 @@
+# -*- coding: utf-8 -*-
+"""v21 BUILDER 1 (track T3, task 3): the RESERVE rows. Every existing v17-v20 row that fills a designed cell after every gate, under the literal near-duplicate rule (reading A, the founder's, 2026-12-28).
+    python scripts/qwen17/build_v21_reserve.py            # writes datasets/v21_parts/reserve_understand.jsonl, reserve_writer.jsonl, reserve_report.json (about one minute)
+    python scripts/qwen17/build_v21_reserve.py --check    # exit 1 if the committed files are not what the code writes now
+These are PARTS, not a training set: only build_v21_dataset.py assembles the dataset, with the floor, abstain-share, register and reading gates; no part reaches the register floors alone, because the reserve is short of real-user rows and those are written NEW.
+A row keeps its old id in `v21_from`, says how it came (`v21_origin`: carried | re_rendered), and pins the sha256 of every fact it shows (`fact_sha256`), so a later change of one fact names exactly the rows that go stale. The draw is v21_reserve_fit's, so the counts and the rows cannot disagree."""
+import collections
+import hashlib
+import io
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import design_v21 as DS  # noqa: E402
+import v21_reserve_fit as V  # noqa: E402
+
+PARTS = os.path.join(REPO, "datasets", "v21_parts")
+
+
+def sha(t):
+    return hashlib.sha256(t.encode("utf-8")).hexdigest()
+
+
+def part_row(family, u, n):
+    src = u.made[n]
+    r = {k: v for k, v in src.items() if k not in ("id", "split", "_round")}
+    r.update(id="v21_" + sha("%s|%s|%d|%s" % (src["_round"], src["id"], n, src["question"]))[:12], split="train", v21_family=family, v21_origin="carried" if u.shapes[n] == "carry" else "re_rendered", v21_from="%s:%s" % (src["_round"], src["id"]), v21_real_user=u.real)
+    if u.kind != "understand":
+        r.update(topic=u.topic, v21_shape=n, v21_answering_key=u.key, fact_sha256=[sha(f) for f in r["facts"]])
+    return r
+
+
+def lines(rows):
+    return "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows)
+
+
+def counts(rows):
+    out = {}
+    for f in DS.FAMILIES:
+        x = [r for r in rows if r["v21_family"] == f]
+        c = collections.Counter(r["v21_origin"] for r in x)
+        out[f] = {"target": DS.FAMILIES[f][1], "carried": c["carried"], "re_rendered": c["re_rendered"], "real_user": sum(r["v21_real_user"] for r in x), "still_to_write": DS.FAMILIES[f][1] - len(x)}
+    return out
+
+
+def build():
+    units, gates, fpt, _renew = V.build_units(print)
+    drawn = []
+    V.fit(units, V.STRICT, fpt, drawn)
+    rows = [part_row(f, u, n) for f, u, n in drawn]
+    order = {f: i for i, f in enumerate(DS.FAMILIES)}
+    rows.sort(key=lambda r: (order[r["v21_family"]], r["id"]))
+    return {"reserve_understand.jsonl": lines(r for r in rows if r["kind"] == "understand"), "reserve_writer.jsonl": lines(r for r in rows if r["kind"] != "understand"),
+            "reserve_report.json": json.dumps({"what": "v21 reserve rows per family (scripts/qwen17/build_v21_reserve.py); near-duplicate reading A", "rows": len(rows), "families": counts(rows), "gates_first_refusal": gates}, ensure_ascii=False, indent=1) + "\n"}
+
+
+def main(argv):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    from v21_g0 import require_g0
+    require_g0()
+    from dev_isolation import forbid_dev
+    forbid_dev()
+    files = build()
+    if "--check" in argv:
+        bad = [n for n, t in files.items() if not os.path.exists(os.path.join(PARTS, n)) or io.open(os.path.join(PARTS, n), encoding="utf-8", newline="").read() != t]
+        print("OK: the committed reserve parts are what the code writes" if not bad else "STALE: %s" % bad)
+        return 1 if bad else 0
+    os.makedirs(PARTS, exist_ok=True)
+    for n, t in files.items():
+        with io.open(os.path.join(PARTS, n), "w", encoding="utf-8", newline="\n") as f:
+            f.write(t)
+    print(files["reserve_report.json"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -16,13 +16,14 @@ GATES, in this order, each counted by the first one that refuses a row:
   group          0g: an ABSTAIN question that names a group (tourism, private school, ...) and is not one of the 7 rows a person read and approved
   no_distractor  0f: no different-topic-family fact passes the non-answering rule, at any shape
   audit          audit_dataset.W6_CHECKS on the row AS RENDERED, at every shape
-  eval_overlap   B5 (a)-(c) against every evaluation question in the repo (gate, suites, hold-outs, probes, DEV r3) and every v17-v20 valid / withheld question
+  eval_overlap   B5 (a)-(c) against every evaluation question in the repo (gate, suites, hold-outs, probes; never DEV, see dev_isolation.py) and every v17-v20 valid / withheld question
 THE DRAW. Real-user rows first; formal rows only up to 100% minus the measured floor of the family and of the topic, so NEW is never smaller than the real-user rows still owed. A fact takes at most 6 / 4 / 2 wordings at 1 / 2 / 3 shown facts, plus one real-user extra per shape
 (the design's 220 / 82 / 42 extras), and at most 4 formal one-fact wordings. Order inside a cell: fewest near-duplicates first, then a fixed hash. The draw is greedy, so a count can be a little below the best possible one.
 NEAR-DUPLICATES INSIDE THE BUILD (B5 b-d). B5 is written for NEW and RE-RENDERED rows; for existing rows its scope has more than one reading, so the fit is measured under each. STRICT compares every drawn row with every other. Each option relaxes one point:
   kinds    an understand row and a writer row are not compared (different task, different target)
-  lineage  ONE question may appear at several shapes (1 / 2 / 3 shown facts), once each: "one designed pair"; its reworded or misspelled copies are still refused
+  lineage  (REFUSED by the founder, 2026-12-28; kept only as a tested option)  ONE question may appear at several shapes (1 / 2 / 3 shown facts), once each: "one designed pair"; its reworded or misspelled copies are still refused
   history  two messages are duplicates only when their earlier turns are near-duplicates too ("na NSSF je?" after two different conversations is two rows)
+  drawn_only  a re-rendered row is compared with the drawn rows only. STRICT compares it with EVERY v17-v20 question except its own, as B5 says; the first report (6,736 rows) had used this looser form without saying so
   d        the answer-side rule (same reply over the same shown facts, another question) is not applied to the wordings of one fact, because the design asks for 6 wordings of every fact alone
 No import-time side effects (R40)."""
 import collections
@@ -32,7 +33,7 @@ import json
 import os
 import re
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -45,7 +46,7 @@ import v19_parts as VP  # noqa: E402
 OUT = os.path.join(REPO, "eval", "controls", "v21_phase1", "v21_reserve_fit_out.json")
 ROUNDS = ("qwen17_v20", "qwen17_v19", "qwen17_v18", "qwen17")          # newest first
 STRICT = frozenset()
-RELAXED = frozenset({"kinds", "lineage", "history", "d"})
+RELAXED = frozenset({"kinds", "lineage", "history", "d", "drawn_only"})
 PLANNED_FACTS = 398                                                     # 381 served + the 17 facts of plan section C (13 approved so far); no existing row shows a new fact
 NEW_ONLY = {"ANSWER_1F": 17 * 6, "ANSWER_2F": 17 * 4 + 60, "ANSWER_3F": 17 * 2}        # the new facts, and the 60 H06 conflict rows
 PER_FACT = {1: 6, 2: 4, 3: 2}
@@ -209,9 +210,10 @@ class Unit:
     answer: str = ""
     rule: str = ""
     yes_no: bool = False
+    lone: bool = True                                                     # no OTHER question of the v17-v20 train files is a near-duplicate of it (B5: a re-rendered row is compared with every existing question)
     nq: int = -1
     nc: int = -1
-    _: dict = field(default_factory=dict)
+    made: dict = field(default_factory=dict)                               # shape -> the row as it would be trained
 
 
 class Draw:
@@ -231,6 +233,11 @@ class Draw:
         self.answers = collections.defaultdict(list)                                    # shown fact -> reply word sets
         self.rows = []
 
+    @staticmethod
+    def shown(u, n):
+        """the shown-fact set of the row (order does not matter). A unit with no rendered row (a test) counts as its own fact alone, or as a set of its own."""
+        return frozenset(u.made[n]["facts"]) if n in u.made else (u.key if n == 1 else (u.id, n))
+
     def side(self, u):
         return ("understand" if u.kind == "understand" else "writer") if "kinds" in self.opts else "all"
 
@@ -246,16 +253,16 @@ class Draw:
         for m, k, c in used.get(u.nq, ()):
             if self._same_context(u.nc, c) and ("lineage" not in self.opts or u.kind == "understand" or m == n or k != u.kind):
                 return False
-        if u.kind == "answer" and "d" not in self.opts and n == 1:                       # with 2 or 3 facts the shown set differs by its distractors; alone, the fact IS the set
+        if u.kind == "answer" and "d" not in self.opts:                                  # an abstain row has no reply text (its answer is ""), so (d) has nothing to compare there
             w = frozenset(norm(u.answer).split())
-            if any(jaccard(w, x) >= 0.8 for x in self.answers[u.key]):
+            if any(jaccard(w, x) >= 0.8 for x in self.answers[self.shown(u, n)]):
                 return False
         return True
 
     def take(self, u, n):
         self.used[self.side(u)][u.nq].add((n, u.kind, u.nc))
-        if u.kind == "answer" and n == 1:
-            self.answers[u.key].append(frozenset(norm(u.answer).split()))
+        if u.kind == "answer":
+            self.answers[self.shown(u, n)].append(frozenset(norm(u.answer).split()))
         self.rows.append((u, n))
 
     def order(self, units):
@@ -359,9 +366,7 @@ def load_rows():
 
 
 def eval_texts(B):
-    out = set(B.sealed_questions())                                                       # its name is historic: the evaluation questions COMMITTED IN THIS REPO (gate, suites, hold-outs, probes), not the sealed sets
-    with io.open(os.path.join(REPO, "eval", "dev_v21", "dev_v21_items.json"), encoding="utf-8") as f:
-        out |= {i["question"] for i in json.load(f)["items"]}
+    out = set(B.sealed_questions())                                                       # its name is historic: the evaluation questions COMMITTED IN THIS REPO (gate, suites, hold-outs, probes), not the sealed sets. DEV is NOT here (founder, 2026-12-28): the T4 side makes that comparison on the pushed rows
     for v in ROUNDS:
         for n in ("valid.jsonl", "withheld_h13.jsonl"):
             p = os.path.join(REPO, "datasets", v, n)
@@ -387,65 +392,66 @@ def own_key(r, T, key_of, checker):
     return (max(best)[1], None) if best else (None, "stale_key")
 
 
-def build_units(log=lambda *_: None):
-    """-> (units, gate counts, facts per topic)"""
-    import build_pilot_v21p as BP
-    import v21_register_floors as F
-    AD, B = BP.audit_setup()
-    import non_answering as NA
-    CH = NA.Checker()
-    T = CH.T
-    key_of = {t: k for k, t in T.items()}
-    ok = lambda r: not any(fn(r, B) for _n, fn in AD.W6_CHECKS)  # noqa: E731
-    dnc_doc = json.load(io.open(os.path.join(REPO, "docs", "v21_do_not_carry_rows.json"), encoding="utf-8"))
-    dnc, read_ok = set(dnc_doc["do_not_carry_all_ids"]), set(dnc_doc["an11_review_2026_12_27"]["carry_ok_abstain"])
-    ev, lex = EvalIndex(eval_texts(B)), F.load_lexicon()
-    rows = load_rows()
-    log("rows", len(rows), "eval questions", len(ev.t))
-    gates = {k: collections.Counter() for k in ("answer", "abstain", "understand")}
-    units, distractors = {}, {}
-    reply_only = {}                                                                       # question -> real-user?, for answer rows whose fact is served but whose OLD reply fails against its current text
+class Judge:
+    """the per-row gates: one instance per process, `of(row)` is a pure function of the row, so the rows can be judged in parallel."""
 
-    def render(r, facts):
+    def __init__(self):
+        import build_pilot_v21p as BP
+        import v21_register_floors as F
+        self.BP, self.F = BP, F
+        AD, self.B = BP.audit_setup()
+        import non_answering as NA
+        self.CH = NA.Checker()
+        self.T = self.CH.T
+        self.key_of = {t: k for k, t in self.T.items()}
+        self.ok = lambda r: not any(fn(r, self.B) for _n, fn in AD.W6_CHECKS)
+        self.why_not = lambda r: [n for n, fn in AD.W6_CHECKS if fn(r, self.B)]
+        with io.open(os.path.join(REPO, "docs", "v21_do_not_carry_rows.json"), encoding="utf-8") as f:
+            dnc = json.load(f)
+        self.dnc, self.read_ok = set(dnc["do_not_carry_all_ids"]), set(dnc["an11_review_2026_12_27"]["carry_ok_abstain"])
+        self.ev, self.lex = EvalIndex(eval_texts(self.B)), F.load_lexicon()
+        self.distractors = {}
+
+    def render(self, r, facts):
         body = "\n".join("%d. %s" % (i + 1, f) for i, f in enumerate(facts))
         msgs = [dict(m) for m in r["messages"]]
-        msgs[1]["content"], n = BP.FACT_BLOCK.subn(lambda m: m.group(1) + body + m.group(3), msgs[1]["content"])
+        msgs[1]["content"], n = self.BP.FACT_BLOCK.subn(lambda m: m.group(1) + body + m.group(3), msgs[1]["content"])
         assert n == 1
         return dict(r, messages=msgs, facts=list(facts))
 
-    def others(r, k):
-        c = (r["question"], r.get("topic"), k)
-        if c not in distractors:
-            distractors[c] = next((x for x in (CH.different_family_keys(r, m, "v21fit") for m in (3, 2, 1)) if x), [])
-        return distractors[c]
+    def others(self, r, k):
+        c = (norm(r["question"]), r.get("topic"), k, r.get("qid"), r.get("source"))                # everything the choice depends on: it must not depend on which copy of a question a worker meets first
+        if c not in self.distractors:
+            self.distractors[c] = next((x for x in (self.CH.different_family_keys(dict(r, id=norm(r["question"])), m, "v21fit") for m in (3, 2, 1)) if x), [])
+        return self.distractors[c]
 
-    def refuse(kind, why, r):
-        gates[kind][why] += 1
+    def answer_sets(self, r, key):
+        """{shape: shown facts} with the answering fact at a hash-chosen position among different-family facts."""
+        dis, pos = [self.T[k] for k in self.others(r, key)], H("pos|" + r["id"])
+        return {n: dis[:n - 1][:pos % n] + [self.T[key]] + dis[:n - 1][pos % n:] for n in (1, 2, 3) if len(dis) >= n - 1 and len({self.T[key], *dis[:n - 1]}) == n}
 
-    for r in rows:
-        kind = "understand" if r["kind"] == "understand" else ("answer" if r.get("covers") else "abstain")
-        gates[kind]["rows"] += 1
+    def of(self, r):
+        """-> (the gate that refuses the row or None, its Unit or None, its answering key or None)"""
+        kind = kind_of(r)
         q = r["question"]
-        if r["id"] in dnc:
-            refuse(kind, "do_not_carry", r)
-            continue
+        if r["id"] in self.dnc:
+            return "do_not_carry", None, None
+        key, ctx, topic = None, "", r.get("topic")
         if kind == "understand":
             fam = understand_family(r)
             if fam is None:
-                refuse(kind, "no_cell", r)
-                continue
-            if not ok(r):
-                refuse(kind, "audit", r)
-                continue
-            shapes, key, topic, ctx = {0: "carry"}, None, r.get("topic"), norm(" ".join(str(x) for h in (r.get("history") or []) for x in (h.values() if isinstance(h, dict) else [h])))
+                return "no_cell", None, None
+            if not self.ok(r):
+                return "audit", None, None
+            made, shapes = {0: r}, {0: "carry"}
+            ctx = norm(" ".join(str(x) for h in (r.get("history") or []) for x in (h.values() if isinstance(h, dict) else [h])))
         else:
-            facts, key, topic, ctx = r["facts"], None, r.get("topic"), ""
-            native = all(f in key_of for f in facts)
+            facts, T, CH = r["facts"], self.T, self.CH
+            native = all(f in self.key_of for f in facts) and len(set(facts)) == len(facts)      # a row that shows one fact twice is not the shape it claims
             if kind == "answer":
                 if "sina taarifa" in (r["answer"] or "").lower():
-                    refuse(kind, "part_missing", r)
-                    continue
-                key, why = own_key(r, T, key_of, CH)
+                    return "part_missing", None, None
+                key, why = own_key(r, T, self.key_of, CH)
                 if why is None and key not in T:
                     why = "stale_key"
                 if why is None and multi_part(q, [T[key]], r["answer"]):
@@ -455,66 +461,105 @@ def build_units(log=lambda *_: None):
                 if why is None and topic_mismatch(topic, key, CH):
                     why = "topic_vs_reply"
                 if why:
-                    if why == "unsupported":
-                        reply_only[norm(q)] = F.is_real_user(q, lex)
-                    refuse(kind, why, r)
-                    continue
+                    return why, None, key
                 topic = topic if topic in DS.TOPIC_ROWS else CH._key_topics().get(key)
-                dis = [T[k] for k in others(r, key)]
-                pos = H("pos|" + r["id"])
-                sets = {n: dis[:n - 1] for n in (1, 2, 3) if len(dis) >= n - 1}
-                rend = {n: s[:pos % n] + [T[key]] + s[pos % n:] for n, s in sets.items()}
-                fam = None
+                rend, fam = self.answer_sets(r, key), None
             else:
                 fam = abstain_family(r)
-                if r["id"] not in read_ok and (fam == "ABSTAIN_GROUP" or names_a_group(q)):
-                    refuse(kind, "group", r)
-                    continue
-                dis = [T[k] for k in others(r, None)]
-                rend = {n: dis[:n] for n in (1, 2, 3) if len(dis) >= n} if r["id"] not in read_ok else {}
+                if r["id"] not in self.read_ok and (fam == "ABSTAIN_GROUP" or names_a_group(q)):
+                    return "group", None, None
+                dis = [T[k] for k in self.others(r, None)]
+                rend = {n: dis[:n] for n in (1, 2, 3) if len(set(dis[:n])) == n} if r["id"] not in self.read_ok else {}
                 rf = CH.row_family(r)
-                native = native and (r["id"] in read_ok or (rf is not None and all(CH.key_family(key_of[f]) not in (None, rf) and CH.fact_ok(q, key_of[f], r.get("qid"), r.get("source")) for f in facts)))
+                native = native and (r["id"] in self.read_ok or (rf is not None and all(CH.key_family(self.key_of[f]) not in (None, rf) and CH.fact_ok(q, self.key_of[f], r.get("qid"), r.get("source")) for f in facts)))
                 topic = topic if topic in DS.TOPIC_ROWS else None
                 if not rend and not native:
-                    refuse(kind, "no_distractor", r)
-                    continue
-            shapes = {n: "rerender" for n, fs in rend.items() if ok(render(r, fs))}
-            if native and len(facts) in (1, 2, 3) and ok(r):
+                    return "no_distractor", None, None
+            made = {n: self.render(r, fs) for n, fs in rend.items()}
+            shapes = {n: "rerender" for n, x in made.items() if self.ok(x)}
+            if native and len(facts) in (1, 2, 3) and self.ok(r):
                 shapes[len(facts)] = "carry"
+                made[len(facts)] = r
             if not shapes:
-                if kind == "answer":
-                    reply_only[norm(q)] = F.is_real_user(q, lex)
-                refuse(kind, "audit", r)
-                continue
-        if ev.hit(norm(q)):
-            refuse(kind, "eval_overlap", r)
+                return "audit", None, key
+        if self.ev.hit(norm(q)):
+            return "eval_overlap", None, key
+        return None, Unit(id=r["id"], kind=kind, family=fam, key=key, topic=topic, qnorm=norm(q), ctx=ctx, real=self.F.is_real_user(q, self.lex), shapes=shapes, answer=r.get("answer") or "", rule=r["rule_id"],
+                          made={n: made[n] for n in shapes}, yes_no=kind == "answer" and bool(re.match(r"(?:Ndiyo|Hapana)\b", r["answer"] or ""))), key
+
+
+def kind_of(r):
+    return "understand" if r["kind"] == "understand" else ("answer" if r.get("covers") else "abstain")
+
+
+_J = None
+
+
+def _judge(r):
+    return _J.of(r)
+
+
+def build_units(log=lambda *_: None, jobs=None):
+    """-> (units, gate counts, facts per topic, {question: (row, key, real-user)} of the questions lost only by their old reply)"""
+    global _J
+    import multiprocessing
+    _J = J = Judge()
+    rows = load_rows()
+    log("rows", len(rows), "eval questions", len(J.ev.t))
+    J.CH._key_topics()                                                                    # filled once, before the workers are forked
+    jobs = jobs or os.cpu_count() or 1
+    if jobs > 1 and "fork" in multiprocessing.get_all_start_methods():
+        with multiprocessing.get_context("fork").Pool(jobs) as pool:
+            judged = pool.map(_judge, rows, chunksize=200)                                # order kept, each verdict a pure function of its row: the result does not depend on the number of workers
+    else:
+        judged = [J.of(r) for r in rows]
+    gates = {k: collections.Counter() for k in ("answer", "abstain", "understand")}
+    units, reply_only = {}, {}
+    for r, (why, u, key) in zip(rows, judged):
+        kind = kind_of(r)
+        gates[kind]["rows"] += 1
+        if why:
+            gates[kind][why] += 1
+            if kind == "answer" and why in ("unsupported", "audit"):                      # its fact is served but the OLD reply fails against the current text
+                reply_only.setdefault(norm(r["question"]), (r, key))
             continue
         gates[kind]["eligible_rows"] += 1
-        uk = (kind, norm(q), ctx, key, fam)
+        uk = (kind, u.qnorm, u.ctx, u.key, u.family)
         if uk in units:                                                                   # the same question already kept (a newer copy, or another shown-fact set): only its shapes grow
-            for n, how in shapes.items():
-                if units[uk].shapes.get(n) != "carry":
-                    units[uk].shapes[n] = how
+            old = units[uk]
+            for n, how in u.shapes.items():
+                if n not in old.shapes or (how == "carry" and old.shapes[n] != "carry"):
+                    old.shapes[n], old.made[n] = how, u.made[n]
             continue
-        units[uk] = Unit(id=r["id"], kind=kind, family=fam, key=key, topic=topic, qnorm=norm(q), ctx=ctx, real=F.is_real_user(q, lex), shapes=shapes, answer=r.get("answer") or "", rule=r["rule_id"],
-                         yes_no=kind == "answer" and bool(re.match(r"(?:Ndiyo|Hapana)\b", r["answer"] or "")))
+        units[uk] = u
+    pool_q = sorted({norm(r["question"]) for r in rows})
+    ix, nb = {q: i for i, q in enumerate(pool_q)}, near_neighbours(pool_q)
+    for u in units.values():
+        u.lone = not nb.get(ix[u.qnorm])
     for kind in gates:
         gates[kind]["distinct_questions"] = sum(u.kind == kind for u in units.values())
         gates[kind]["distinct_real_user"] = sum(u.kind == kind and u.real for u in units.values())
     have = {u.qnorm for u in units.values() if u.kind == "answer"}
-    lost = {x: ru for x, ru in reply_only.items() if x not in have and not ev.hit(x)}
-    gates["answer"]["questions_lost_only_by_their_old_reply"], gates["answer"]["of_them_real_user"] = len(lost), sum(lost.values())
+    renew = {x: (r, k, J.F.is_real_user(r["question"], J.lex)) for x, (r, k) in reply_only.items() if x not in have and not J.ev.hit(x)}
+    gates["answer"]["questions_lost_only_by_their_old_reply"], gates["answer"]["of_them_real_user"] = len(renew), sum(v[2] for v in renew.values())
+    gates["answer"]["of_them_with_no_near_copy_in_v17_v20"] = sum(not nb.get(ix[x]) for x in renew)
     gates["answer"]["facts_with_an_eligible_row"] = len({u.key for u in units.values() if u.kind == "answer"})
-    facts_per_topic = collections.Counter(CH._key_topics().get(k) for k in T)
-    return list(units.values()), {k: dict(v) for k, v in gates.items()}, {str(k): v for k, v in facts_per_topic.items()}
+    facts_per_topic = collections.Counter(J.CH._key_topics().get(k) for k in J.T)
+    return list(units.values()), {k: dict(v) for k, v in gates.items()}, {str(k): v for k, v in facts_per_topic.items()}, renew
 
 
 # ---- one option set -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-def fit(units, opts, facts_per_topic):
+def fit(units, opts, facts_per_topic, into=None):
+    """-> the counts of one reading; `into` (a list) also receives the drawn rows as (family, unit, shape)."""
+    if "drawn_only" not in opts:                                                          # B5 literally: a RE-RENDERED row is refused when any other v17-v20 question is its near-duplicate, drawn or not
+        units = [u if u.lone else replace(u, shapes={n: h for n, h in u.shapes.items() if h == "carry"}) for u in units]
+        units = [u for u in units if u.shapes]
     d = Draw(units, opts)
     out, topics = {}, collections.defaultdict(collections.Counter)
 
     def record(fam, rows):
+        if into is not None:
+            into.extend((fam, u, n) for u, n in rows)
         tgt, floor = DS.FAMILIES[fam][1], DS.FAMILIES[fam][2]
         real, nd = sum(u.real for u, _ in rows), need(DS.FAMILIES[fam][1], DS.FAMILIES[fam][2])
         out[fam] = {"target": tgt, "filled": len(rows), "carried_byte_for_byte": sum(u.shapes[n] == "carry" for u, n in rows), "re_rendered": sum(u.shapes[n] != "carry" for u, n in rows), "real_user_filled": real, "real_user_needed": nd, "measured_floor": DS.MEASURED_FLOOR[floor],
@@ -527,7 +572,7 @@ def fit(units, opts, facts_per_topic):
     ans = [u for u in units if u.kind == "answer"]
     tt = {t: round(12 * n * (1 + 344 / (PLANNED_FACTS * 12))) for t, n in facts_per_topic.items()}                 # answer rows a topic holds: its facts x 12, plus its share of the 344 real-user extras
     yn_first = {u.id for u in ans if u.rule == "AN08" and u.yes_no}
-    record("YES_NO", draw_simple([u for u in ans if u.id in yn_first], d, DS.FAMILIES["YES_NO"][1], DS.FAMILIES["YES_NO"][1], "writer", (1, 2, 3), by=lambda u: u.key))
+    draw_simple([u for u in ans if u.id in yn_first], d, DS.FAMILIES["YES_NO"][1], DS.FAMILIES["YES_NO"][1], "writer", (1, 2, 3), by=lambda u: u.key)
     first = d.rows[:]
     got = draw_answers([u for u in ans if u.id not in yn_first], opts, {n: DS.FAMILIES[f][1] - NEW_ONLY[f] for n, f in enumerate(WRITER_3, 1)}, tt, d)
     for n, f in enumerate(WRITER_3, 1):
@@ -538,12 +583,6 @@ def fit(units, opts, facts_per_topic):
     pool = [u for u in ans if u.yes_no and u.id not in drawn]
     more = draw_simple([u for u in pool if u.real], d, left, left, "writer", (1, 2, 3), by=lambda u: u.key)
     more += draw_simple([u for u in pool if not u.real], d, 10 ** 6, min(room, left - len(more)), "writer", (1, 2, 3), by=lambda u: u.key)
-    topics_before = {t: dict(c) for t, c in topics.items()}
-    for t in list(topics):
-        topics[t] = collections.Counter(topics_before[t])
-    for u, _n in first:
-        topics[u.topic]["filled"] -= 1
-        topics[u.topic]["real_user"] -= u.real
     record("YES_NO", first + more)
     for f in ("ABSTAIN_GROUP", "ABSTAIN_SCOPE_TRAP", "ABSTAIN_H08", "ABSTAIN_UNRELATED", "ABSTAIN_ADJACENT"):
         record(f, draw_simple([u for u in units if u.kind == "abstain" and u.family == f], d, DS.FAMILIES[f][1], DS.FAMILIES[f][1], "writer", (1, 2, 3), by=lambda u: u.topic))
@@ -563,7 +602,7 @@ def fit(units, opts, facts_per_topic):
     return m
 
 
-MODES = {"strict": STRICT, "strict_but_kinds_apart": frozenset({"kinds"}), "strict_plus_lineage": frozenset({"kinds", "lineage"}), "strict_plus_history": frozenset({"kinds", "history"}), "strict_plus_d_off": frozenset({"kinds", "d"}), "all_but_lineage": frozenset({"kinds", "history", "d"}), "all_four": RELAXED}
+MODES = {"strict": STRICT, "drawn_rows_only": frozenset({"drawn_only"}), "strict_plus_kinds": frozenset({"kinds"}), "strict_plus_history": frozenset({"history"}), "strict_plus_d_off": frozenset({"d"})}          # the founder chose the strict reading on 2026-12-28; the others stay as the measured cost of each point
 
 
 def inputs():
@@ -584,8 +623,10 @@ def main(argv):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     from v21_g0 import require_g0
     require_g0()
+    from dev_isolation import forbid_dev
+    forbid_dev()
     out = os.path.abspath(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
-    units, gates, fpt = build_units(print)
+    units, gates, fpt, _renew = build_units(print)
     rep = {"what": "v21 reserve fit: existing rows that fill the signed design's cells after every build gate (scripts/qwen17/v21_reserve_fit.py). Counts, not rows. filled + new = target in every family.",
            "inputs_sha256": inputs(), "gates_first_refusal": gates, "served_facts_per_topic": fpt, "modes": {}}
     for name, opts in MODES.items():

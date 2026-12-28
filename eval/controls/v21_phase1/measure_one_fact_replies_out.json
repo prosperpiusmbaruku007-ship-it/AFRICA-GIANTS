@@ -1,0 +1,37 @@
+{
+ "facts": 381,
+ "wanted_per_fact": 6,
+ "whole_sentences": {
+  "facts_by_number_of_different_replies": {
+   "1": 155,
+   "2": 38,
+   "3": 102,
+   "4": 8,
+   "5": 23,
+   "6": 25,
+   "7": 30
+  },
+  "facts_with_fewer_than_6": 326,
+  "rows_possible": 1014,
+  "rows_wanted": 2286
+ },
+ "sentences_and_semicolon_parts": {
+  "facts_by_number_of_different_replies": {
+   "1": 106,
+   "2": 36,
+   "3": 98,
+   "4": 6,
+   "5": 25,
+   "6": 30,
+   "7": 80
+  },
+  "facts_with_fewer_than_6": 271,
+  "rows_possible": 1281,
+  "rows_wanted": 2286
+ },
+ "reserve_abstain_rows_that_repeat_a_shown_fact_set": {
+  "1": 70,
+  "2": 0,
+  "3": 0
+ }
+}

@@ -36,3 +36,6 @@ eval/accuracy_gate/eval_questions_001.jsonl text eol=crlf
 eval/controls/v21_phase1/retrieval_replay_v21_v2.json -text
 eval/controls/v21_phase1/retrieval_replay_v21_v2_vectors.npy binary
 scripts/v21_index_frozen.json text eol=lf
+# v21 parts (2026-12-28): rebuilt and compared byte for byte by build_v21_*.py --check
+datasets/v21_parts/*.jsonl text eol=lf
+datasets/v21_parts/*.json text eol=lf
