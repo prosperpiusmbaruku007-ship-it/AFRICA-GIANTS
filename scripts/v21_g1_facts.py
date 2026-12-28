@@ -31,8 +31,11 @@ GRADES = ("A", "B")
 _SECTION_NUMBER = re.compile(r"\b(?:kifungu|vifungu|sehemu\s+ya)\s*(?:cha\s+)?\d|\bs\.\s?\d|\bss\.\s?\d|\bsection\s+\d", re.I)   # R44: no consolidated-Act section number in answer text
 
 
+_LIGATURES = {0xFB00: "ff", 0xFB01: "fi", 0xFB02: "fl", 0xFB03: "ffi", 0xFB04: "ffl"}     # poppler keeps the PDF's single glyph where other pdftotext builds print the letters
+
+
 def _norm(s):
-    return re.sub(r"[^0-9a-z]", "", s.lower())
+    return re.sub(r"[^0-9a-z]", "", s.translate(_LIGATURES).lower())
 
 
 def _strip_html(raw):
