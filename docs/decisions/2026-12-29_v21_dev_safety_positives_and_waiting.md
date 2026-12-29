@@ -29,3 +29,12 @@ A verdict is pinned to the fact keys, not to their text, so a re-worded fact wou
 
 ## Settings settled (founder, 2026-12-29, read at `dc51f08b`)
 The six moved items are OK. `e005r1` counts as business: herding is the user's business. `e009r1` did not count as written and is now `e009r2`, a pupil of the writer's own private school. `e013r1` is now `e013r2`, a glass cutter wounded in the writer's shop. Both wait for a verdict. **Business setting: 13 of 22**; the build check stays at 12 or more; classes unchanged. This replaces the count and the caveat about `e009r1` above.
+
+## Settled (founder, 2026-12-29, read at `21a80004`)
+`e009r2` and `e013r2` OK. The 40 safety positives are settled: 13 of 22 emergencies in a business setting, every class within 1.
+
+## What happens at T1's index freeze (founder's instruction, 2026-12-29; NOT started)
+Trigger: `docs/v21_index_final_changes.json` on `origin/v21-t1`. Until it exists nothing here changes.
+1. **KEPT changed texts:** re-render every DEV item that shows one with the new text, and list those items for re-reading (the check that ties a verdict to the fact text).
+2. **REJECTED changes:** the fact keeps its OLD text; the items showing it are released unchanged.
+3. **The 7 REJECTED new facts** are not in the v21 index: drop every item that needs one, the drafted WAITING ones included, and author replacements of the same block, shape, label and register so that the composition holds. Every guard is run on them.

@@ -26010,3 +26010,6 @@ Branch `v21-t4`. Blocking: six verdicts (e002r2 e007r2 e008r3 e010r2 e019r2 e021
 
 ## 2026-12-29 (T4, eleventh): 13 of 22 emergencies in a business setting; NOT frozen
 Branch `v21-t4`. Blocking: verdicts on `e009r2` and `e013r2`, T1's index freeze, the 151 WAITING items. Record: the last part of `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.
+
+## 2026-12-29 (T4, twelfth): safety positives settled; every verdict given; waiting for T1. NOT frozen
+Branch `v21-t4`. No verdict field is empty. Blocking: T1's index freeze and the 151 WAITING items. **Next step, when `docs/v21_index_final_changes.json` appears on `origin/v21-t1`:** the three-part instruction at the end of `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.

@@ -233,7 +233,7 @@ def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tm
 def test_every_verdict_the_founder_gave_is_recorded_by_id():
     v = _json("verdicts.json")
     n = lambda sec, word: sorted(k[6:] for k, x in v[sec].items() if x["verdict"] == word)
-    assert len(v["items"]) == 258 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 252 and n("items", "CHANGE") == ["p018r1"] and n("items", "REWRITE") == ["e011r1", "e022r1", "e039r2"]           # 171 on 2026-12-28; nine on 2026-12-29, one of them (s037) read twice
+    assert len(v["items"]) == 260 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 254 and n("items", "CHANGE") == ["p018r1"] and n("items", "REWRITE") == ["e011r1", "e022r1", "e039r2"]           # 171 on 2026-12-28; nine on 2026-12-29, one of them (s037) read twice
     assert n("pairs", "INDEPENDENT") == sorted("v047 v023 h025 v050 v055 m026 v021 h007 v055r1 h023 c033 a019 c035 w015 v025 v017 o008 f035 f050 c029 v056 h003 v016 v046 o023 p016 v039 a041".split())
     assert n("pairs", "TOO CLOSE") == sorted("h011 v031 f065 h013 v035 h012 v002 h001 e039 t031 p031 v006 p027 t027 e008 f017 f053 s124 t035 p035 s100 h021 e016 v018 s131 s084 f007 f046 s114 s145 e032 h008 t029 p029 m030 e011 e012 e023".split())
     assert len(n("same_fact", "TOO CLOSE")) == 63 + 4 and len(n("same_fact", "INDEPENDENT")) == 32                              # 4 more share the first part of a rewritten partner

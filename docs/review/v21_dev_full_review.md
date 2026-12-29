@@ -4620,7 +4620,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** asthma: 0 emergencies, 0 other, inhaler: 0 emergencies, 0 other, school: 0 emergencies, 6 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e010: TOO CLOSE
 
@@ -4657,7 +4657,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** glass: 0 emergencies, 1 other, neck: 5 emergencies, 0 other, piece stuck inside: 0 emergencies, 12 other
 
-**Founder verdict:** 
+**Founder verdict:** OK: the only shared noun, "shingoni", belongs to an unrelated hanging message; no earlier emergency involves glass (2026-12-29)
 
 #### dv21f_e014: TOO CLOSE
 

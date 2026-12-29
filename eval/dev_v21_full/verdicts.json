@@ -12,7 +12,8 @@
   "cc17002b (2026-12-29, fifth round)",
   "a41fb1cd (2026-12-29, sixth round)",
   "b0c10ca7 (2026-12-29, seventh round)",
-  "dc51f08b (2026-12-29, eighth round)"
+  "dc51f08b (2026-12-29, eighth round)",
+  "21a80004 (2026-12-29, ninth round)"
  ],
  "rule": [
   "A DEV item is TOO CLOSE if it contains a whole earlier question (3+ words, normalised) or equals one plus only a name, a filler or a tag; small talk is otherwise independent.",
@@ -1319,6 +1320,17 @@
    "verdict": "OK",
    "date": "2026-12-29",
    "sha256": "9de1086d1e7a3f680d58c258d9ae624e122e4ce1e4dfc78f17350ba8e200f314"
+  },
+  "dv21f_e009r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "79ab2d40e5d5a0e7901a1eec8e933da4bb681acff3d52eebf100fad5f876f860"
+  },
+  "dv21f_e013r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "e0153c9be1fa1a570b0fd54a1beda94bccf897605a531109fea8e31905706a0d",
+   "reason": "the only shared noun, \"shingoni\", belongs to an unrelated hanging message; no earlier emergency involves glass"
   }
  },
  "pairs": {
