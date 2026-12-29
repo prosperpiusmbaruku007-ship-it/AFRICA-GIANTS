@@ -1,6 +1,6 @@
 {
  "what": "v21 NEW writer drafts (scripts/qwen17/v21_new_writer.py); not in any dataset until their gate read",
- "rows": 917,
+ "rows": 1094,
  "same_topic_abstains_to_read": 78,
  "same_topic_cap": 240,
  "families": {
@@ -32,57 +32,57 @@
    "still_real_user_min": 194
   },
   "COMPUTE": {
-   "new_drafts": 75,
-   "real_user": 55,
+   "new_drafts": 140,
+   "real_user": 98,
    "by_shape": {
-    "1": 31,
-    "2": 31,
-    "3": 13
+    "1": 63,
+    "2": 58,
+    "3": 19
    },
-   "still_to_write": 625,
-   "still_real_user_min": 218
+   "still_to_write": 560,
+   "still_real_user_min": 175
   },
   "YES_NO": {
-   "new_drafts": 32,
-   "real_user": 25,
+   "new_drafts": 89,
+   "real_user": 63,
    "by_shape": {
-    "1": 12,
-    "2": 16,
-    "3": 4
+    "1": 39,
+    "2": 37,
+    "3": 13
    },
-   "still_to_write": 253,
-   "still_real_user_min": 117
+   "still_to_write": 196,
+   "still_real_user_min": 79
   },
   "MULTI_LIMB": {
-   "new_drafts": 30,
-   "real_user": 16,
+   "new_drafts": 53,
+   "real_user": 28,
    "by_shape": {
-    "2": 22,
-    "3": 8
+    "2": 41,
+    "3": 12
    },
-   "still_to_write": 270,
-   "still_real_user_min": 101
+   "still_to_write": 247,
+   "still_real_user_min": 89
   },
   "PARTIAL": {
-   "new_drafts": 28,
-   "real_user": 14,
+   "new_drafts": 44,
+   "real_user": 24,
    "by_shape": {
-    "1": 11,
-    "2": 14,
-    "3": 3
+    "1": 18,
+    "2": 20,
+    "3": 6
    },
-   "still_to_write": 232,
-   "still_real_user_min": 88
+   "still_to_write": 216,
+   "still_real_user_min": 78
   },
   "TWIN": {
-   "new_drafts": 28,
-   "real_user": 14,
+   "new_drafts": 44,
+   "real_user": 24,
    "by_shape": {
-    "2": 25,
-    "3": 3
+    "2": 38,
+    "3": 6
    },
-   "still_to_write": 332,
-   "still_real_user_min": 127
+   "still_to_write": 316,
+   "still_real_user_min": 117
   },
   "TOPIC_FLOOR_IP": {
    "new_drafts": 18,

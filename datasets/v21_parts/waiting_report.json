@@ -1,7 +1,7 @@
 {
  "what": "rows waiting for T1's index freeze (scripts/qwen17/v21_waiting.py)",
  "facts_waiting": 53,
- "rows_waiting": 595,
+ "rows_waiting": 598,
  "by_family": {
   "ABSTAIN_ADJACENT": 42,
   "ABSTAIN_GROUP": 3,
@@ -12,15 +12,16 @@
   "ANSWER_1F": 158,
   "ANSWER_2F": 153,
   "ANSWER_3F": 67,
-  "COMPUTE": 5,
+  "COMPUTE": 7,
   "MULTI_LIMB": 7,
   "PARTIAL": 5,
   "TWIN": 4,
-  "YES_NO": 53
+  "YES_NO": 54
  },
  "files": {
   "drafts/new_understand.jsonl": [],
   "drafts/new_writer.jsonl": [
+   "v21_031fd573d70f",
    "v21_0779ecf0425e",
    "v21_0e62ad755df6",
    "v21_0f9cc10cf97c",
@@ -53,6 +54,7 @@
    "v21_56c1a0af2b9a",
    "v21_56c7f26e74b3",
    "v21_5c39fbd3b235",
+   "v21_5e3d4bbef8fe",
    "v21_5e5386f78f1b",
    "v21_5fc420dc56a1",
    "v21_6161dc8b1e95",
@@ -76,6 +78,7 @@
    "v21_abbbbb066540",
    "v21_acb4dc9b510d",
    "v21_afb999367622",
+   "v21_b54bf8181b3d",
    "v21_b7271c1bfdac",
    "v21_ba4977e2ee68",
    "v21_baf5aa859a11",

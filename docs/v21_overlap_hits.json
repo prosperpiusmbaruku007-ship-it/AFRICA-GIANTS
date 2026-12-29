@@ -42,18 +42,22 @@
   "docs/v21_new_rows/answer_3f_02.txt": "d8f7d8b23b4fd7450c29aea85813839c744a548829f5159dc5573bed5b6cce81",
   "docs/v21_new_rows/compute_01.txt": "3f491c8d56ed5538cfc4b77555da11f7426d87fb46371cde3855c43d43a7f0cc",
   "docs/v21_new_rows/compute_02.txt": "b349f4e507d7377d445f100263f2619275dea1a9733967bef7eccfbaa6b32ff0",
+  "docs/v21_new_rows/compute_03.txt": "17b6eb1a1ee3759166f0f18efd9372fdbe690e5ae0b5404d01faac278449748a",
   "docs/v21_new_rows/cv_01.txt": "eb0ed6bb84178294bc5cd5a85c35cb1a42af1bdb85d3cff08ab9fd3a998e5980",
   "docs/v21_new_rows/multi_limb_01.txt": "966014b4589053cb6e5a34d73f5508460a91e5732bf8478881b3bf1cd57afe32",
+  "docs/v21_new_rows/multi_limb_02.txt": "718186e390771d372c74c17c44ba8a695c77e9a7e0da8210ff5a7e1cd1892a0b",
   "docs/v21_new_rows/pairs_01.txt": "f0a0ceaff7112b4c13fb3c221456752e5548c2bf95ebbc005746b4c04f8037d9",
+  "docs/v21_new_rows/pairs_02.txt": "2739079844ff082ea262f68c69957b0dd0bb1ff5594bcd2e33b04a8a2ee4ce05",
   "docs/v21_new_rows/rt_01.txt": "f7f6ce478a9fdd2bcbc9fb77052d73dbd5266da053811f58e7cf31223137985a",
   "docs/v21_new_rows/safety_hard_neg_01.txt": "8701cf3a3da8089b9106280df910ebef1e7f7aab4eda3c2df6471a0b4b1ea022",
   "docs/v21_new_rows/safety_hard_neg_02.txt": "b29b5ef251bd603daadd0e556dca55e611b87fecc92ee842019a6d5a267adcea",
   "docs/v21_new_rows/sc_01.txt": "2e2c1c3fc08acecf227783e13193c72c959d4551f80e129731d6188a91b60122",
   "docs/v21_new_rows/topic_floor_ip_01.txt": "b98a7d4bb3f9291960eb333407ea90ecee5ea1096eec9396fe191f43e14ec704",
   "docs/v21_new_rows/u_01.txt": "bc4bcd9adc52b96ec8e326673c952c8286714f3dc7de40cec7f93c98962f6643",
-  "docs/v21_new_rows/yes_no_01.txt": "140110f15f0e6ccbe8b69cb1eed6cebfa98e6d7aa169510f5c75c7a863af0f1b"
+  "docs/v21_new_rows/yes_no_01.txt": "140110f15f0e6ccbe8b69cb1eed6cebfa98e6d7aa169510f5c75c7a863af0f1b",
+  "docs/v21_new_rows/yes_no_02.txt": "ed255fb1f65bb5671da340fb1c324c904f0b631f4ee689fe1a0354918309e711"
  },
- "questions_checked": 15487,
+ "questions_checked": 15648,
  "hits": [
   {
    "question_sha": "aec59fb6f84d2fac",
