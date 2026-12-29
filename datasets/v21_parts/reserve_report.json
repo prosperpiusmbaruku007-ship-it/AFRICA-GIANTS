@@ -3,11 +3,11 @@
  "rows": 6772,
  "families": {
   "ANSWER_1F": {
-   "target": 2323,
+   "target": 2316,
    "carried": 961,
    "re_rendered": 440,
    "real_user": 417,
-   "still_to_write": 922
+   "still_to_write": 915
   },
   "ANSWER_2F": {
    "target": 1553,
@@ -31,11 +31,11 @@
    "still_to_write": 700
   },
   "YES_NO": {
-   "target": 777,
+   "target": 784,
    "carried": 11,
    "re_rendered": 17,
    "real_user": 7,
-   "still_to_write": 749
+   "still_to_write": 756
   },
   "MULTI_LIMB": {
    "target": 391,

@@ -1,0 +1,6 @@
+# ANSWER_1F batch 06: rule|key|ask|question|reply
+AN01|sdl_domestic_workers_scope|o|dereva wa familia na mlinzi wa nyumbani tuwajumlishe kwenye hesabu ya kizingiti cha SDL|Haijathibitishwa kama wafanyakazi wa nyumbani wanahesabiwa kwenye kizingiti cha SDL.
+AN01|sdl_deductible_for_income_tax|o|Kampuni ina deni la SDL ambalo halijalipwa. Deni hilo linaondolewa kama gharama kwenye kodi ya mapato?|Inayoondolewa kama gharama kwenye kodi ya mapato ni SDL iliyotozwa na kulipwa.
+AN01|gn605a_average_increase|r|GN 605A imeongeza kima cha chini cha mshahara kwa wastani wa asilimia ngapi?|Ongezeko la wastani la kima cha chini cha mshahara ni asilimia 33.4, kutoka TZS 275,060 hadi TZS 358,322 kwa mwezi.
+AN01|paye_band_2_rate|r|salary ya laki 4 ipo kwenye kiwango cha pili cha PAYE, hiyo band ni percent ngapi|Kiwango cha pili cha PAYE ni asilimia 8 kwa mapato ya kila mwezi kati ya TZS 270,001 na TZS 520,000.
+AN01|sdl_threshold|t|Kiwanda chetu kina wafanyakazi kumi hasa bila hata mmoja wa ziada; tuko ndani ya SDL?|Wafanyakazi 10 hasa wanalipa SDL (wako ndani).

@@ -27,15 +27,17 @@ The founder's decisions A to D of 2026-12-29, recorded as his. The signed master
 
 **The move:** one fact: 285 to YES_NO. Two facts: 61 to YES_NO, 60 to MULTI_LIMB. Three facts: 31 to YES_NO, 31 to MULTI_LIMB.
 
+**Re-measured when the last plain rows were written (same day): 7 more one-fact rows move to YES_NO, 292 in all, 475 rows in total.** `gn487a_prohibited_activity_2` (5 cells) and `sdl_threshold` and `application_fee_patent` (1 cell each) had free one-fact cells, but each fact is one sentence, and that same reply over that same single fact is already used 6 times across the plain, yes/no and trademark/patent rows. A 7th is refused by the founder's point 3 of 2026-12-29. No gate is loosened; rows by shape are unchanged. The table below holds the re-measured numbers.
+
 **What this leaves tight:** the plain families must now use EVERY free cell of every fact. A cell that no honest new wording can fill becomes a new shortfall, and is reported, never filled with a near copy.
 
 | Family | Signed | Now |
 |---|---|---|
-| ANSWER_1F | 2,608 | 2,323 |
+| ANSWER_1F | 2,608 | 2,316 |
 | ANSWER_2F | 1,674 | 1,553 |
 | ANSWER_3F | 838 | 776 |
 | COMPUTE | 700 | 700 |
-| YES_NO | 400 | 777 |
+| YES_NO | 400 | 784 |
 | MULTI_LIMB | 300 | 391 |
 | PARTIAL | 260 | 260 |
 | TWIN | 360 | 360 |

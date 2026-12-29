@@ -18,9 +18,9 @@ SIGNED_FAMILIES = {
     "SC": ("understand", 630, "understand"), "ABTN": ("understand", 630, "understand"), "SAFETY_POS": ("understand", 700, "understand"),
     "SAFETY_HARD_NEG": ("understand", 930, "hard_negative"),
 }
-# THE FOUNDER'S MOVE (2026-12-29, point B; docs/decisions/2026-12-29_v21_t3_family_split.md): the frozen index's facts x the signed 6 / 4 / 2 wordings cannot hold the three plain answer families, 468 rows short. The rows move to other answer families WITH THE SAME NUMBER OF SHOWN FACTS:
+# THE FOUNDER'S MOVE (2026-12-29, point B; docs/decisions/2026-12-29_v21_t3_family_split.md): the frozen index's facts x the signed 6 / 4 / 2 wordings cannot hold the three plain answer families, 475 rows short. The rows move to other answer families WITH THE SAME NUMBER OF SHOWN FACTS:
 # (from, to, shown facts, rows). Nothing else of the design changes: total, answer rows, rows by shape, abstain share, floors.
-MOVES = (("ANSWER_1F", "YES_NO", 1, 285), ("ANSWER_2F", "YES_NO", 2, 61), ("ANSWER_2F", "MULTI_LIMB", 2, 60), ("ANSWER_3F", "YES_NO", 3, 31), ("ANSWER_3F", "MULTI_LIMB", 3, 31))
+MOVES = (("ANSWER_1F", "YES_NO", 1, 292), ("ANSWER_2F", "YES_NO", 2, 61), ("ANSWER_2F", "MULTI_LIMB", 2, 60), ("ANSWER_3F", "YES_NO", 3, 31), ("ANSWER_3F", "MULTI_LIMB", 3, 31))
 FAMILIES = {f: (k, n + sum(m for _a, b, _s, m in MOVES if b == f) - sum(m for a, _b, _s, m in MOVES if a == f), fl) for f, (k, n, fl) in SIGNED_FAMILIES.items()}
 ANSWER_BY_SHAPE = {1: 3308, 2: 2648, 3: 1260}               # covers=true writer rows by number of shown facts
 ABSTAIN_BY_SHAPE = {1: 827, 2: 662, 3: 315}                 # exactly 20.0% of the writer rows of each shape
