@@ -1,0 +1,36 @@
+# RT: routing (a figure to compute, a missing slot, a rate or duty question, a bare topic, a qualifier): rule|topic|ask|question|options
+RT01|sdl|r|SDL ya staff 19 na payroll ya milioni 13 ni sh ngapi|hc=19;pay=13000000;raw=19,milioni 13;task=compute
+RT01|paye|r|nikilipwa laki 8 na nusu PAYE yangu ni kiasi gani mzee|sal=850000;raw=laki 8 na nusu;task=compute
+RT01|wcf|r|WCF ya mishahara ya jumla ya laki 95 nipigie hesabu kaka|pay=9500000;raw=laki 95;task=compute
+RT01|nssf|r|Mfanyakazi mmoja anapokea TZS 560,000; mchango wake wote wa NSSF ni kiasi gani?|sal=560000;raw=TZS 560,000;task=compute
+RT01|paye|r|nesi wangu nampa milioni 1.15 kwa mwezi, nimkate PAYE ya sh ngapi|sal=1150000;raw=milioni 1.15;task=compute
+RT02|sdl|t|mgahawa wangu una wahudumu 13, SDL inanigusa jamani|raw=13;hc=13
+RT02|sdl|t|payroll imefika staff 11 mwezi huu, SDL naanza kulipa|hc=11;raw=11
+RT02|wcf|t|house girl mmoja tu nyumbani, WCF inanihusu kaka|hc=1;raw=mmoja
+RT02|nssf|w|kibarua wa siku moja moja naye namwandikisha NSSF
+RT02|sdl|t|Tuna wafanyakazi 27 katika matawi matatu; je, tunalipa SDL?|hc=27;raw=27,matatu
+RT02|vat|t|sales zangu ni milioni 240 kwa mwaka, VAT ni lazima|raw=milioni 240
+RT02|wcf|r|kwa mishahara ya jumla milioni 21 mwajiri analeta WCF kiasi gani bana|pay=21000000;raw=milioni 21;task=compute
+RT03|paye|r|nataka kujua PAYE ya staff wangu mmoja itakuwa sh ngapi|task=compute
+RT03|wcf|r|WCF yetu ya mwezi huu itafika hela ngapi jamani|task=compute
+RT03|nssf|r|NSSF ya kijana wangu inatoka sh ngapi kwa mwezi|task=compute
+RT03|sdl|r|naomba nipigie hesabu ya SDL ya company yangu|task=compute
+RT04|nssf|w|nani anapeleka hela ya NSSF, mimi au employer
+RT04|sdl|d|SDL huwa inalipwa wiki ya ngapi ya mwezi
+RT04|paye|p|mwajiri asipopeleka PAYE anapata adhabu gani
+RT04|wcf|o|WCF inahesabiwa kwenye basic au na posho dada
+RT04|efd|h|naripoti vipi mashine ya EFD iliyozimika ghafla kaka
+RT05|vat|o|VAT basi|conf=medium
+RT05|osha|o|mambo ya OSHA|conf=medium
+RT05|efd|o|hizi mashine za EFD|conf=medium
+RT05|company_registration|o|BRELA na kampuni|conf=medium
+RT05|minimum_wage|o|mishahara ya kima cha chini hiyo boss|conf=medium
+RT05|withholding_tax|o|kodi ya zuio hiyo|conf=medium
+RT06|employment_terms|t|mkataba wa kudumu, notisi kabla ya kumwachisha ni siku ngapi|q=mkataba wa kudumu
+RT06|company_registration|d|BRELA wanataka annual return baada ya miezi mingapi pls
+RT06|non_citizen_rules|p|kumkodishia mgeni leseni adhabu yake ni ipi
+RT06|business_licence_levies|w|license ya saluni inatolewa na nani, manispaa au BRELA
+RT07|vat|r|VAT ya vyandarua dukani ni asilimia ngapi|q=vyandarua
+RT07|sdl|r|SDL ya kampuni ya ulinzi ni asilimia ngapi boss|q=kampuni ya ulinzi
+RT07|minimum_wage|r|mfanyakazi wa kiwanda cha nguo analipwa kuanzia elfu ngapi|q=kiwanda cha nguo
+RT07|withholding_tax|r|zuio la msafirishaji wa mizigo ni asilimia ngapi jamani|q=msafirishaji wa mizigo
