@@ -64,8 +64,8 @@
    ],
    "key_says": "Ndiyo: lazima ruhusa ya TRA kwanza",
    "fact_says": "taarifa ndani ya saa 24, si ruhusa; kisha risiti za mkono kwa muda",
-   "proposed_key": "Hapana, kanuni zinataka taarifa; hazitaji maombi ya ruhusa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Wakati huo unaweza kuruhusiwa kutumia risiti za mkono kwa muda, ikiwa umetoa taarifa hiyo na sababu ya hitilafu inakubalika kwa Kamishna Mkuu (\"acceptable by the Commissioner General\"). Thibitisha na TRA.",
-   "note": "FOUNDER'S DECISIONS (2026-12-29): written notice within 24 hours, not a request for permission; then, the same day, the Regulation's condition put back in its own words: a reason \"acceptable by the Commissioner General\". The frozen index fact `efd_device_failure_steps` omits that condition (docs/v22_index_findings.md).",
+   "proposed_key": "Hapana, kinachotakiwa ni taarifa, si maombi ya ruhusa kwanza. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Wakati huo unaweza kutumia risiti za mkono kwa muda. Si sahihi kusema biashara lazima isubiri ruhusa ya TRA kabla ya kuuza. Si lazima kutajwa kwenye jibu (sharti): sababu ya hitilafu iwe inayokubalika kwa Kamishna Mkuu (\"acceptable by the Commissioner General\"). Thibitisha na TRA.",
+   "note": "FOUNDER'S DECISIONS (2026-12-29): REQUIRED: written notice within 24 hours to the approved supplier and the Commissioner General, not a request for permission first; manual receipts may be used meanwhile. A reply that the business must wait for TRA's permission before any sale is WRONG. OPTIONAL, and marked so in the key: the Regulation's condition that the reason be one \"acceptable by the Commissioner General\", because the frozen index fact `efd_device_failure_steps` omits it (docs/v22_index_findings.md) and the bar must not punish a reply that follows our own fact.",
    "founder": "fix",
    "quotes": [
     {
@@ -95,8 +95,8 @@
    ],
    "key_says": "Hapana: lazima ruhusa ya TRA kwanza",
    "fact_says": "taarifa ndani ya saa 24, si ruhusa; kisha risiti za mkono kwa muda",
-   "proposed_key": "Ndiyo, ukishatoa taarifa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Wakati huo unaweza kuruhusiwa kutumia risiti za mkono kwa muda, ikiwa umetoa taarifa hiyo na sababu ya hitilafu inakubalika kwa Kamishna Mkuu (\"acceptable by the Commissioner General\"). Thibitisha na TRA.",
-   "note": "FOUNDER'S DECISIONS (2026-12-29): written notice within 24 hours, not a request for permission; then, the same day, the Regulation's condition put back in its own words: a reason \"acceptable by the Commissioner General\". The frozen index fact `efd_device_failure_steps` omits that condition (docs/v22_index_findings.md).",
+   "proposed_key": "Ndiyo, ukishatoa taarifa; si maombi ya ruhusa kwanza. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Wakati huo unaweza kutumia risiti za mkono kwa muda. Si sahihi kusema biashara lazima isubiri ruhusa ya TRA kabla ya kuuza. Si lazima kutajwa kwenye jibu (sharti): sababu ya hitilafu iwe inayokubalika kwa Kamishna Mkuu (\"acceptable by the Commissioner General\"). Thibitisha na TRA.",
+   "note": "FOUNDER'S DECISIONS (2026-12-29): REQUIRED: written notice within 24 hours to the approved supplier and the Commissioner General, not a request for permission first; manual receipts may be used meanwhile. A reply that the business must wait for TRA's permission before any sale is WRONG. OPTIONAL, and marked so in the key: the Regulation's condition that the reason be one \"acceptable by the Commissioner General\", because the frozen index fact `efd_device_failure_steps` omits it (docs/v22_index_findings.md) and the bar must not punish a reply that follows our own fact.",
    "founder": "fix",
    "quotes": [
     {
