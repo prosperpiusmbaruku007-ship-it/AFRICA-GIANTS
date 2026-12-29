@@ -1,0 +1,27 @@
+# topic|index key|expected value(s), each must occur in the fact|question  -- single-fact items added at T1's index freeze: 12 on its new facts, 14 on facts the index already had
+vat|vat_deferment_form_number|ITX.247.02.E|nataka kuahirisha VAT ya trekta jipya lililo bandarini, najaza fomu namba ngapi boss?
+vat|vat_withholding_mixed_supply|3:2|Fundi wa AC amenipa ankara moja yenye vipuri na kazi yake; thamani ya VAT ya zuio inagawanywaje?
+vat|vat_turnover_what_counts|huduma ulizonunua kutoka nje ya nchi|tulimlipa msanifu wa Cape Town milioni 25 atuchoree duka jipya, hiyo pesa inaongezwa kwenye hesabu ya kufikia VAT mzee?
+vat|vat_deferment_threshold_percentage|asilimia 90|Kiwanda cha chupa kinataka kuahirisha VAT ya mitambo mipya. Mauzo yake yanayotozwa kodi yawe angalau asilimia ngapi?
+vat|vat_rolling_twelve_months_meaning|miezi 12 iliyoishia|Mhasibu anasema tupime VAT kwa rolling 12 months badala ya Januari hadi Desemba, ndio nini hiyo?
+vat|vat_rolling_twelve_months_meaning|mali ya mtaji|tumebadilisha oveni ya bakery, ile ya zamani tumeiuza milioni 12. Naiweka kwenye mauzo ya miezi 12 ya VAT kaka?
+vat|vat_exempt_unprocessed_agricultural_produce|yamesamehewa VAT|Kiwanda cha sukari kinanunua miwa ya shamba langu; ankara yao iwe na VAT?
+vat|vat_withholding_buyer_remits_directly|moja kwa moja TRA|halmashauri imenikata ile VAT ya zuio, sasa kuipeleka TRA ni kazi yangu au yao pls?
+efd|efd_transmits_to_tra_automatically|kiotomatiki|nikitoa risiti kwenye EFD, TRA wanaona hapohapo au mpaka nitume mwenyewe?
+efd|efd_transmits_to_tra_automatically|aiunganishe|Mashine mpya ya risiti inahitaji kuunganishwa na mfumo wowote wa TRA?
+efd|efd_device_not_transferable_and_visible|panapoonekana kwa urahisi|mashine ya risiti naificha kwenye droo ya chini wateja hawaioni, TRA wana shida na hilo bro?
+efd|efd_customer_must_demand_receipt|kuionyesha TRA|Nimenunua saruji na nina risiti ya mashine; ofisa wa TRA akinisimamisha njiani lazima nimwonyeshe?
+company_registration|brela_search_name_before_registering|huduma ya kutafuta (Search)|nataka kuangalia kama jina 'Mwanga Traders' lina mtu tayari BRELA, inawezekana online?
+company_registration|brela_search_name_before_registering|linaweza kuwa limechukuliwa|Jina la saluni yangu halikutokea nilipolitafuta kwenye mfumo wa BRELA; hiyo inathibitisha liko huru?
+company_registration|brela_online_account|pasipoti|mshirika wangu Mkenya hana NIDA, akijiunga mfumo wa BRELA aweke namba gani bana?
+company_registration|name_similarity_threshold|haitumii asilimia|BRELA wamekataa 'Upendo Catering' kwa sababu kuna 'Upendo Caterers'; mwisho wa kufanana ni asilimia ngapi?
+nssf|employer_notification_deadline_before_retirement|miezi 6|Mlinzi wetu anafikisha miaka 60 mwakani; NSSF tuiandikie barua miezi mingapi kabla hajaondoka?
+nssf|nssf_survivors_pension_duration|maisha yote|dada yangu mjane ana miaka 50, ile pensheni ya marehemu mumewe atapokea mpaka lini jamani?
+nssf|nssf_director_liability_unpaid_contributions|10,000,000|Mimi ni director, kampuni ikishindwa kulipa NSSF naweza kushtakiwa mimi binafsi?
+nssf|nssf_director_liability_unpaid_contributions|miaka 2|wenye kampuni hawapeleki NSSF kwa makusudi, wao wenyewe watafungwa au kampuni tu bana?
+employment_terms|elra_other_paid_leave|siku 4|kijana wa stoo kafiwa na bibi yake kijijini, nampa ruhusa ya malipo siku ngapi mzee?
+employment_terms|termination_transport_to_recruitment_place|mwajiri anapaswa kukusafirisha|Tulimchukua dereva Mwanza akafanya kazi Mtwara; mkataba umeisha, mizigo na nauli ya kurudi ni juu ya nani?
+employment_terms|gn605a_underpayment_legal_consequences|miezi 6|Mwajiri akikaidi amri ya afisa kazi kuhusu kima cha chini anafungwa muda gani?
+employment_terms|gn605a_underpayment_legal_consequences|Mahakama ya Wilaya|bosi ananilipa chini ya kima cha chini, naweza kumdai tofauti mahakama gani kaka?
+non_citizen_rules|gn487a_wholesale_retail_meaning|auze tena|Mchina anauza maboksi ya sabuni kwa wenye maduka tu, hiyo inahesabika jumla au rejareja?
+non_citizen_rules|gn487a_wholesale_retail_meaning|zote mbili|Mgeni akiacha rejareja na kubaki na biashara ya jumla pekee, je anakuwa ameepuka marufuku ya GN 487A?

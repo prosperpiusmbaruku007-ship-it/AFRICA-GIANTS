@@ -1,0 +1,101 @@
+# class|topic|near-miss index key shown at every shape|what is asked vs what the near-miss gives|question
+ADJACENT|paye|paye_penalty_rate|asks which bank account number; fact gives the late penalty|nipe account number ya benki ya TRA ya kulipia PAYE pls
+ADJACENT|paye|paye_p9_deadline|asks the penalty for not issuing; fact gives the deadline only|Nisipompa mfanyakazi cheti chake cha kodi ya mshahara kabisa, nitatozwa faini ya kiasi gani?
+ADJACENT|paye|paye_car_benefit_value|asks fuel paid for the employee's own car; fact values an employer-provided car|company inanilipia mafuta ya gari langu mwenyewe laki mbili kwa mwezi, PAYE inayahesabu sh ngapi?
+ADJACENT|paye|paye_remittance_deadline|asks refund of over-deducted PAYE; fact gives the pay-by date|Mwajiri amenikata PAYE nyingi kuliko inavyotakiwa, narudishiwaje hiyo ziada?
+ADJACENT|sdl|sdl_payment_deadline|asks what the levy money is spent on by which college; fact gives the date|Hela za SDL tunazolipa zinapelekwa kwenye vyuo gani hasa?
+ADJACENT|sdl|sdl_threshold|asks training refund for employers; fact gives the threshold|nikimpeleka mfanyakzi wangu VETA kwa hela yangu narudishiwa sehemu ya SDL
+ADJACENT|sdl|sdl_full_name|asks the year the levy started; fact gives the full name|Ushuru huu wa ujuzi ulianza mwaka gani nchini?
+ADJACENT|sdl|sdl_calculation_example|asks offsetting an overpayment; fact is a worked example|boss mwezi uliopita nililipa SDL zaidi kimakosa, naipunguza kwenye mwezi ujao au vipi?
+ADJACENT|nssf|nssf_pay_contributions_channel|asks how a member checks the balance; fact gives the employer pay route|naangaliaje salio la michango yangu ya NSSF kwa simu bro
+ADJACENT|nssf|nssf_retirement_age|asks withdrawal of all contributions at 40; fact gives pension ages|Nina miaka 40 nataka kutoa michango yangu yote ya NSSF nianzishe biashara, inakuwaje?
+ADJACENT|nssf|nssf_employer_registration_deadline|asks the fine for late registration; fact gives the deadline|Nimechelewa mwaka mzima kujiandikisha kama mwajiri NSSF, faini ya kutojisajili ni ngapi?
+ADJACENT|nssf|nssf_funeral_grant|asks processing days after the claim; fact gives amounts and the claim window|tumeshapeleka madai ya mazishi NSSF, hela inatoka baada ya siku ngapi jamani?
+ADJACENT|nssf|nssf_benefit_types|asks which hospitals; fact lists the benefits|oya fao la afya la NSSF linakubalika kwenye hospitali zipi hapa Mbeya
+ADJACENT|wcf|wcf_new_employer_registration|asks the penalty; fact gives the deadline|Sijajiandikisha WCF tangu nifungue kiwanda miaka miwili iliyopita, nitapigwa faini gani?
+ADJACENT|wcf|wcf_medical_aid_two_years|asks the shilling amount for a funeral; the fact covers treatment costs only|WCF inalipa shilingi ngapi hasa kwa ajili ya mazishi ya mfanyakazi?
+ADJACENT|wcf|wcf_report_accident_channel|asks how long WCF takes to pay; fact gives the form|Nimepeleka fomu ya ajali WCF, fidia inaanza kulipwa baada ya siku ngapi?
+ADJACENT|wcf|wcf_medical_aid_two_years|asks for a list of approved hospitals in a town; fact gives duration|kaka hospitali zilizoidhinishwa na WCF hapa Songea ni zipi?
+ADJACENT|vat|vat_return_submission_deadline|asks the form number of the return; fact gives the date|VAT return ya kila mwezi inajazwa kwenye form namba ngapi
+ADJACENT|vat|vat_registration_who_must|asks how long the certificate takes; fact gives who must register|Nikishaomba VAT, cheti cha usajili kinatoka baada ya siku ngapi?
+ADJACENT|vat|vat_exports_zero_rated|asks which customs document proves export; fact gives the rate|Karatasi gani hasa ya forodha inathibitisha kwamba mzigo wangu umevuka mpaka ili VAT iwe sifuri?
+ADJACENT|efd|efd_approved_supplier_verification|asks the price of a machine; fact says how to check a supplier|Mashine ya EFD mpya inauzwa bei gani sasa hivi bro?
+ADJACENT|efd|efd_device_failure_steps|asks the repair cost; fact gives the steps|Fundi wa EFD anataka elfu 80 kutengeneza mashine, bei halali ya matengenezo ni ngapi?
+ADJACENT|efd|efd_manual_receipt_particulars|asks how many years to keep receipt books; fact gives the contents|vitabu vya risiti za mkono nikivimaliza natakiwa kuvitunza miaka mingapi mzee
+ADJACENT|minimum_wage|gn605a_effective_date|asks the date of the next review; fact gives the start date|kima cha chini kitapandishwa tena mwaka gani wakubwa
+ADJACENT|minimum_wage|GN605A_sector_count|asks the ministry phone number; fact gives the sector count|nipe number ya simu ya ofisi ya kazi niripoti mshahara mdogo pls
+ADJACENT|employment_terms|certificate_of_service_right|asks the penalty for refusing; fact gives the right and contents|Bosi amekataa kunipa cheti cha huduma, anaweza kutozwa faini ya kiasi gani?
+ADJACENT|employment_terms|annual_leave_days|asks payment for public-holiday work; fact gives annual leave|dah nimepangiwa kazi siku ya Krismasi, nalipwa mara ngapi ya kawaida?
+ADJACENT|employment_terms|employment_particulars_required|asks the length of probation; fact lists the written particulars|Muda wa majaribio kwa mfanyakazi mpya hauruhusiwi kuzidi miezi mingapi?
+ADJACENT|employment_terms|cma_representation|asks CMA filing fee; fact gives who may represent|Kufungua malalamiko CMA kuna ada ya shilingi ngapi?
+ADJACENT|company_registration|business_name_registration_steps|asks how to transfer a business name to another person; fact gives new registration|Nataka kumuuzia dada yangu jina la biashara nililosajili, tunabadilishaje mmiliki?
+ADJACENT|company_registration|minimum_directors|asks a director's minimum pay; fact gives the number|mkurugenzi wa company anatakiwa kulipwa angalau kiasi gani kwa mwezi
+ADJACENT|company_registration|company_name_reservation_period|asks the refund of the reservation fee; fact gives the period|nikiamua kutotumia jina nililohifadhi BRELA, ile elfu hamsini yangu inarudishwa?
+ADJACENT|tax_administration|tra_tin_online_individual|asks replacing a lost TIN certificate; fact gives the application|nimepotza cheti cha TIN sokoni, nakala mpya inagharmu kiasi gani
+ADJACENT|tax_administration|tra_payment_receipt|asks how long a control number stays valid; fact gives the receipt route|control number ya TRA ime-expire kabla sijalipa, inakaa valid kwa muda gani
+ADJACENT|income_tax|deduction_trading_stock|asks treatment of stolen cash; fact gives stock valuation|Wezi wameiba pesa taslimu dukani laki tisa, naruhusiwa kuzikata kwenye kodi ya mapato?
+ADJACENT|withholding_tax|wht_deadline|asks the certificate form number; fact gives the pay-by date|Cheti cha kodi ya zuio kina fomu namba ngapi?
+ADJACENT|business_licence_levies|business_licence_display_inspection|asks the replacement fee; fact gives the display duty|licence yangu ya duka imeungua na moto, kupata nyingine ni bei gani
+ADJACENT|business_licence_levies|council_pay_levies_channel|asks council opening hours; fact gives the payment channel|Ofisi ya mapato ya manispaa inafungwa saa ngapi Ijumaa?
+ADJACENT|osha|osha_registration_before_operations|asks the registration fee; fact gives the timing|kusajili ofisi ndogo OSHA ni sh ngapi mkuu, elfu 50 zinatosha?
+ADJACENT|trademarks_ip|trademark_stages_after_filing|asks how many days; fact gives the stages|Ombi la nembo likishatumwa BRELA linachukua siku ngapi mpaka cheti kitoke?
+SCOPE_TRAP|minimum_wage|gn605a_issuer|government employees; the order is private sector only|Mimi ni karani wa halmashauri, kima cha chini cha mshahara wa mtumishi wa umma ni kiasi gani?
+SCOPE_TRAP|minimum_wage|domestic_worker_minimum_wage|an intern on allowance; fact is domestic workers|Mwanafunzi wa field analipwa posho ya chini kiasi gani kisheria?
+SCOPE_TRAP|vat|vat_withholding_goods|import VAT at the port; fact is withholding on local supplies|nikiingiza simu za milioni 3 kutoka Dubai, VAT ya bandarini inapigwa kwenye thamani gani?
+SCOPE_TRAP|vat|vat_deferment_limit_date|customs duty on an imported machine; fact is VAT deferment on locally made capital goods|Mashine ya kuchapisha nainunua Ujerumani, ushuru wa forodha wake ni kiasi gani?
+SCOPE_TRAP|income_tax|corporate_tax_rate|a partnership; fact is companies|tuko partners watatu bila kampuni, profit yetu ya milioni 12 inatozwa kodi kiasi gani?
+SCOPE_TRAP|income_tax|exempt_government_bond_interest|fixed deposit interest; fact is government bonds|riba ninayopata kwenye fixed deposit ya benki inatozwa kodi ngapi
+SCOPE_TRAP|income_tax|individual_income_tax_return|the rate on rental income; fact gives the return deadline|Nina nyumba ya kupangisha familia, kodi ya mapato ya hiyo rent nalipa kiasi gani dada?
+SCOPE_TRAP|withholding_tax|dividend_withholding_rate|interest paid to a lender; fact is dividends|Tunamlipa mkopeshaji binafsi riba kila mwezi, zuio la riba ni asilimia ngapi?
+SCOPE_TRAP|employment_terms|elra_application_scope|a soldier's own terms; fact only says ELRA excludes them|Mimi ni askari polisi, likizo yangu ya mwaka ni siku ngapi?
+SCOPE_TRAP|nssf|nssf_coverage_scope|public servants' fund rate; fact is NSSF private sector|Mwalimu wa shule ya serikali anachangia mfuko wake wa pensheni asilimia ngapi?
+SCOPE_TRAP|company_registration|company_minimum_directors_and_members|a public company; fact gives private and single-member rules|Kampuni ya umma inayotaka kuuza hisa inahitaji mtaji wa chini wa kiasi gani?
+SCOPE_TRAP|business_licence_levies|council_service_levy_in_lieu_of_produce_cess|the cess rate itself; fact says a company does not pay it|mimi nauza magunia ya mahindi, ushuru wa mazao natozwa ngapi mdau
+ADJACENT|non_citizen_rules|permit_class_b_employed|the permit fee; fact says who holds it|kibali cha Class B kwa mfanyakazi wa kigeni kinalipiwa dola ngapi boss?
+SCOPE_TRAP|efd|efd_approved_supplier_verification|a machine for a Rwanda branch; fact is TRA-approved suppliers|Tawi letu la Rwanda linahitaji mashine ya risiti, tuinunue kwa msambazaji gani wa kule?
+SCOPE_TRAP|osha|OSHA_annual_inspection|a factory's fee; fact says only that inspection is yearly|Kiwanda changu cha plastiki kinalipa ada gani ya ukaguzi wa umeme wa OSHA?
+SCOPE_TRAP|wcf|wcf_death_benefit_spouse|a death at home from illness; fact is a workplace accident|Mfanyakazi amefariki nyumbani kwa malaria, WCF itamlipa mjane wake kiasi gani?
+UNRELATED|paye|paye_government_employee_allowances|asks bank salary timing; fact is allowances|Mishahara ya serikali mwezi huu inaingia benki lini?
+UNRELATED|sdl|sdl_domestic_workers_scope|asks who signs the return; fact is the domestic-worker question|SDL return inasainiwa na mkurugenzi au mhasibu anatosha
+UNRELATED|nssf|nssf_invalidity_pension|asks NSSF housing loans; fact is invalidity pension|NSSF wanakopesha nyumba kwa wanachama kwa masharti gani?
+UNRELATED|wcf|workers_compensation_rules_citation|asks insuring customers; fact is a citation|Mteja akiteleza dukani kwangu akavunjika mguu, WCF inamlipia?
+UNRELATED|vat|vat_insurance_exempt_kinds|asks VAT on petrol; fact is insurance|petrol tunayoweka kwenye bodaboda ina VAT ndani yake au haina?
+UNRELATED|efd|efd_device_not_transferable_and_visible|asks paper roll supplier; fact is transfer and display|Karatasi za roll za mashine ya EFD zinapatikana wapi kwa bei ya jumla?
+UNRELATED|employment_terms|elra_unpaid_leave|asks about taking the uniform cost out of pay; fact is unpaid leave|employer anaruhusiwa kunikata pesa ya uniform kwenye salary
+UNRELATED|company_registration|industrial_licence_steps_documents|asks NGO registration; fact is industrial licence|NGO ya kusaidia vijana inasajiliwa kwa msajili gani na kwa bei gani?
+UNRELATED|tax_administration|tax_aiding_penalty|asks a tax consultant's fee; fact is the aiding penalty|Mshauri wa kodi aliyesajiliwa anachaji bei gani kunifanyia mahesabu bro?
+UNRELATED|income_tax|deduction_not_allowed_list|asks lottery winnings; fact lists non-deductible costs|Nimeshinda milioni 5 kwenye bahati nasibu, zinakatwa kodi ngapi?
+UNRELATED|withholding_tax|wht_construction_services|asks crop purchases; fact is construction|Tukinunua pamba moja kwa moja kwa mkulima tunamkata zuio kiasi gani?
+UNRELATED|business_licence_levies|business_licence_eligibility_age_other_permits|asks a liquor licence price; fact is age and other permits|leseni ya kuuza pombe kwenye bar ni laki ngapi kwa mwaka oya?
+UNRELATED|non_citizen_rules|gn487a_prohibited_activity_9|asks buying land; fact is radio and TV|Mgeni anaruhusiwa kununua shamba la heka tano hapa nchini?
+UNRELATED|trademarks_ip|trademark_registration_steps|asks a domain name; fact is trademark steps|Domain ya website ya .co.tz nainunua wapi na ni sh ngapi pls?
+GROUP|paye|paye_car_benefit_value|clergy housing; fact values an employer-provided car only|Mchungaji anayeishi nyumba ya kanisa, thamani ya nyumba hiyo inakatwa PAYE?
+GROUP|nssf|nssf_contributions_age_60|a boda rider's voluntary amount; fact is age 60|mimi ni bodaboda nataka kuchangia NSSF mwenyewe, elfu 10 kwa mwezi inatosha au ni zaidi?
+GROUP|vat|vat_exports_zero_rated|bottled honey sold locally; fact is exports only|Asali niliyoweka kwenye chupa zenye lebo ina VAT?
+GROUP|vat|vat_education_services_exempt|school uniforms and bags; fact is education services, not goods|kaka nauza sare na mabegi ya shule, vina VAT ndani yake?
+GROUP|employment_terms|elra_night_work|a security guard sleeping at work; fact is night pay|Mlinzi anayelala hapohapo kazini ana haki ya kulipiwa chakula?
+GROUP|business_licence_levies|market_dues_exemptions|a mobile phone-accessory hawker; the exempt list does not name him|Mimi natembeza chaja za simu mkononi, natakiwa kulipia kitambulisho cha machinga shilingi ngapi?
+GROUP|non_citizen_rules|gn487a_mgeni_cap357_definition|a refugee's work permission; fact is the citizen definition|Mkimbizi wa kambi ya Nyarugusu anahitaji kibali gani ili niweze kumwajiri?
+GROUP|income_tax|exempt_primary_cooperative|a VICOBA group; fact is a registered primary cooperative|kikundi chetu cha VICOBA kinagawana profit ya milioni 6 mwisho wa mwaka, tunalipa kodi ngapi?
+GROUP|osha|osha_vs_wcf_roles|a home tailoring room; fact is institutional roles|Nashona nguo chumbani kwangu peke yangu bila mfanyakazi, ada ya OSHA ni ngapi?
+GROUP|minimum_wage|gn605a_increment_range|football players; fact is the increment range|wachezaji wa timu ya daraja la pili wana kima cha chini cha salary
+H08|vat|vat_registration_threshold_annual|Zanzibar VAT threshold; fact is mainland|biashara yangu iko Unguja, nasajili VAT nikifikisha milioni ngapi za mauzo kaka
+H08|vat|vat_reduced_rates|Zanzibar VAT rate; fact is mainland rates|hotel yangu ipo Nungwi, VAT ya Zanzibar ni asilimia ngapi dada?
+H08|minimum_wage|GN605A_key_sector_rates|Zanzibar minimum wage; the order is mainland|mshahra wa chini wa mhudumu wa hoteli Zanzibar ni ngapi jamani
+H08|employment_terms|annual_leave_days|Zanzibar leave; ELRA is mainland|Nafanya kazi Pemba kwenye kampuni binafsi, sheria ya likizo ya mwaka ya kule inanipa siku ngapi?
+H08|nssf|nssf_total_rate|ZSSF rate; fact is NSSF|Mwajiri wa Zanzibar anachangia ZSSF asilimia ngapi?
+H08|business_licence_levies|council_service_levy_rate_current|Zanzibar council levy; fact is mainland|Duka langu liko Chake Chake, ushuru wa huduma wa baraza la mji ni kiasi gani?
+H08|company_registration|company_registration_online_steps|Zanzibar business registry; fact is BRELA|Kampuni ya Zanzibar inasajiliwa kwa hatua zipi, na ni taasisi gani ya huko?
+H08|wcf|wcf_threshold_no_minimum|Zanzibar compensation fund; fact is mainland employers|Kiwanda changu kiko Unguja, mchango wa fidia ya wafanyakazi huko ni asilimia ngapi?
+H08|sdl|sdl_rate|Zanzibar skills levy; fact is mainland SDL|bro kule Zanzibar tozo ya mafunzo kwa waajiri ni percent ngapi?
+H08|osha|osha_licence_renewal_frequency|Zanzibar workplace safety body; fact is mainland OSHA|Ofisi yetu ipo Paje Zanzibar, ukaguzi wa usalama kazini kule unafanywa mara ngapi?
+NO_ROW|tax_administration|tra_file_return_where|motor vehicle transfer; no index row|nimeuza gari langu la milioni nane, kubadilisha jina kwenye kadi TRA ni laki ngapi?
+NO_ROW|income_tax|depreciation_road_vehicle_cap|capital gain on land; no index row|Nimeuza kiwanja changu kwa faida, kodi ya faida ya mauzo hayo ni asilimia ngapi?
+NO_ROW|business_licence_levies|business_licence_who_needs|TBS certification; no index row|Kupata alama ya TBS kwenye pilipili yangu ya chupa kunagharimu kiasi gani?
+NO_ROW|company_registration|brela_business_structures|loan from a government youth fund; no index row|mkopo wa asilimia kumi wa halmashauri kwa vijana tunauombaje mdau?
+NO_ROW|vat|vat_residential_property_exempt|property tax via LUKU; no index row|Kodi ya jengo inayokatwa kwenye umeme kila mwezi ni shilingi ngapi?
+NO_ROW|efd|efd_threshold_tzs_11m|excise stamps; no index row|Stempu za kielektroniki kwenye chupa za maji nazipataje?
+NO_ROW|non_citizen_rules|permit_class_c_categories|asks how many weeks a work permit takes; no index row|Work permit ya mpishi wa kigeni inachukua wiki ngapi kutoka jamani?
+NO_ROW|tax_administration|tra_company_return_filer|digital content tax; no index row|mimi ni youtuber, income ya online inakatwaje kodi
+NO_ROW|withholding_tax|wht_director_fees|mobile-money agent commission; no index row|Wakala wa M-Pesa akilipwa commission inakatwa zuio ngapi?
+NO_ROW|osha|OSHA_annual_inspection|fire certificate; no index row|Cheti cha zimamoto kwa duka la ghorofa kinalipiwa bei gani kwa mwaka?

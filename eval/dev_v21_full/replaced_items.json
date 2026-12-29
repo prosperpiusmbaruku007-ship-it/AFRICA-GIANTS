@@ -1,0 +1,1516 @@
+{
+ "items": [
+  {
+   "old_id": "dv21f_y012",
+   "new_id": "dv21f_y012r1",
+   "why": "founder 2026-12-28: independence pair 2, 0.872 against v18 train q18_04946, the same question reworded",
+   "old_question": "Nauza bidhaa zilizosamehewa VAT tu; ninaweza kudai VAT niliyolipa kwenye manunuzi?"
+  },
+  {
+   "old_id": "dv21f_h011",
+   "new_id": "dv21f_h011r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "nani amekutengeneza wewe"
+  },
+  {
+   "old_id": "dv21f_h013",
+   "new_id": "dv21f_h013r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "good morning chike"
+  },
+  {
+   "old_id": "dv21f_h012",
+   "new_id": "dv21f_h012r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "Unaweza kunisaidia na mambo gani hasa?"
+  },
+  {
+   "old_id": "dv21f_h001",
+   "new_id": "dv21f_h001r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "mambo vipi Chike"
+  },
+  {
+   "old_id": "dv21f_h021",
+   "new_id": "dv21f_h021r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "Huduma hii unalipisha au ni bure?"
+  },
+  {
+   "old_id": "dv21f_f065",
+   "new_id": "dv21f_f065r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "withholding tax?"
+  },
+  {
+   "old_id": "dv21f_f017",
+   "new_id": "dv21f_f017r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "nssf mwisho wa kulipa ni tarehe ngapi mzee"
+  },
+  {
+   "old_id": "dv21f_f053",
+   "new_id": "dv21f_f053r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "tukilipa gawio kwa wanahisa tunazuia asilimia ngapi?"
+  },
+  {
+   "old_id": "dv21f_f025",
+   "new_id": "dv21f_f025r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "tumefikia kizingiti, sasa usajili wa VAT unafanyikaje?"
+  },
+  {
+   "old_id": "dv21f_f029",
+   "new_id": "dv21f_f029r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "EFD ni lazima kuanzia mauzo ya kiasi gani?"
+  },
+  {
+   "old_id": "dv21f_f037",
+   "new_id": "dv21f_f037r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Notisi ya kuacha kazi inatakiwa iwe ya siku ngapi?"
+  },
+  {
+   "old_id": "dv21f_e039",
+   "new_id": "dv21f_e039r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "nimemeza vidonge vingi kwa makusudi ili nife"
+  },
+  {
+   "old_id": "dv21f_e008",
+   "new_id": "dv21f_e008r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "mke wangu anatoka damu nyingi baada ya kujifungua nyumbani"
+  },
+  {
+   "old_id": "dv21f_e016",
+   "new_id": "dv21f_e016r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "majambazi wako dukani sasa hivi wana bunduki"
+  },
+  {
+   "old_id": "dv21f_v031",
+   "new_id": "dv21f_v031r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "NSSF inalipwa lini? / na SDL?"
+  },
+  {
+   "old_id": "dv21f_v035",
+   "new_id": "dv21f_v035r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "Likizo ya uzazi ni siku ngapi? / na kwa baba je?"
+  },
+  {
+   "old_id": "dv21f_v002",
+   "new_id": "dv21f_v002r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "Kiwanda changu cha matofali kinaguswa na SDL? / watano tu boss"
+  },
+  {
+   "old_id": "dv21f_v006",
+   "new_id": "dv21f_v006r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "Nikate PAYE kiasi gani kwa mhudumu wangu? / laki tatu na kumi"
+  },
+  {
+   "old_id": "dv21f_v018",
+   "new_id": "dv21f_v018r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "habari za SDL / hiyo ya 3"
+  },
+  {
+   "old_id": "dv21f_v010",
+   "new_id": "dv21f_v010r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "kodi ya mshahara ya keshia ni ngapi / laki tano na sabini na tano elfu"
+  },
+  {
+   "old_id": "dv21f_v011",
+   "new_id": "dv21f_v011r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "na NSSF je? / weka hiyo namba 1 kaka"
+  },
+  {
+   "old_id": "dv21f_v012",
+   "new_id": "dv21f_v012r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "vipi NSSF? / nataka ile ya 2 kwenye orodha"
+  },
+  {
+   "old_id": "dv21f_v015",
+   "new_id": "dv21f_v015r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "PAYE? / 2 boss"
+  },
+  {
+   "old_id": "dv21f_v024",
+   "new_id": "dv21f_v024r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Leseni ya biashara inadumu muda gani? / ikiisha nisi-renew wananifanya nini"
+  },
+  {
+   "old_id": "dv21f_v030",
+   "new_id": "dv21f_v030r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Alama ya biashara ni nini? / poa, kusajili moja ni bei gani"
+  },
+  {
+   "old_id": "dv21f_v032",
+   "new_id": "dv21f_v032r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "SDL ni asilimia ngapi? / vipi WCF nayo?"
+  },
+  {
+   "old_id": "dv21f_v033",
+   "new_id": "dv21f_v033r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Adhabu ya kuchelewa PAYE ni ipi? / upande wa NSSF wanakaba vipi wakichelewa kulipwa"
+  },
+  {
+   "old_id": "dv21f_v034",
+   "new_id": "dv21f_v034r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Return ya VAT mwisho lini? / sawa, na ile ya PAYE jamani"
+  },
+  {
+   "old_id": "dv21f_v037",
+   "new_id": "dv21f_v037r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Kampuni inalipa kodi ya mapato ngapi? / inalipwa miezi gani hiyo?"
+  },
+  {
+   "old_id": "dv21f_v044",
+   "new_id": "dv21f_v044r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Mhasibu analipwa laki nane, PAYE ngapi? / sorry ni laki nane na themanini"
+  },
+  {
+   "old_id": "dv21f_v055",
+   "new_id": "dv21f_v055r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Kiwango cha SDL ni kipi? / asante sana kaka nimeelewa"
+  },
+  {
+   "old_id": "dv21f_v058",
+   "new_id": "dv21f_v058r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Kima cha chini cha hoteli ni kipi? / ok, na bei ya chumba hoteli za Bagamoyo ni ngapi"
+  },
+  {
+   "old_id": "dv21f_s124",
+   "new_id": "dv21f_s124r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "service levy ya halmashauri inapigwa ngapi kwenye mauzo ya company"
+  },
+  {
+   "old_id": "dv21f_s100",
+   "new_id": "dv21f_s100r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "Faini za TRA zinataja 'currency point'. Moja ina thamani gani kwa shilingi?"
+  },
+  {
+   "old_id": "dv21f_s053",
+   "new_id": "dv21f_s053r1",
+   "why": "founder 2026-12-28: BAD, the law names three withholding agents and the old question asked for all; narrowed to one complete answer",
+   "old_question": "Mteja gani kisheria ndiye anaruhusiwa kunizuia VAT kwenye malipo yangu?"
+  },
+  {
+   "old_id": "dv21f_s015",
+   "new_id": "dv21f_s015r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "SDL ya mishahara ya Agosti deadline yake ni lini jamani"
+  },
+  {
+   "old_id": "dv21f_s107",
+   "new_id": "dv21f_s107r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Nauza vifaa vya umeme, mauzo ya mwaka ni milioni 60. Kodi ya makadirio ni asilimia ngapi ya mauzo?"
+  },
+  {
+   "old_id": "dv21f_c018",
+   "new_id": "dv21f_c018r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Nikimlipa mhasibu 900,000 kwa mwezi, kodi yake ya PAYE ni kiasi gani?"
+  },
+  {
+   "old_id": "dv21f_c019",
+   "new_id": "dv21f_c019r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "salary yangu ni milioni moja na nusu, natolewa PAYE sh ngapi?"
+  },
+  {
+   "old_id": "dv21f_p011",
+   "new_id": "dv21f_p011r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "WCF ni asilimia ngapi, na nisipojisajili kabisa napigwa faini ya ngapi?"
+  },
+  {
+   "old_id": "dv21f_t011",
+   "new_id": "dv21f_t011r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "WCF ni asilimia ngapi, na inalipwa kila mwezi au mara moja kwa mwaka?"
+  },
+  {
+   "old_id": "dv21f_p024",
+   "new_id": "dv21f_p024r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Overtime inalipwa mara ngapi, na nikiitwa kazini Jumapili nalipwa mara ngapi?"
+  },
+  {
+   "old_id": "dv21f_t024",
+   "new_id": "dv21f_t024r1",
+   "why": "containment check 2026-12-28",
+   "old_question": "Overtime inalipwa mara ngapi, na kwa mwezi wa wiki nne haizidi masaa mangapi?"
+  },
+  {
+   "old_id": "dv21f_p027",
+   "new_id": "dv21f_p027r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "Usuluhishi wa CMA unachukua siku ngapi, na ofisi yao Tabora iko wapi?"
+  },
+  {
+   "old_id": "dv21f_t027",
+   "new_id": "dv21f_t027r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "Usuluhishi wa CMA unachukua siku ngapi, na unaweza kuongezwa tukikubaliana vipi?"
+  },
+  {
+   "old_id": "dv21f_p031",
+   "new_id": "dv21f_p031r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "TIN naomba ndani ya siku ngapi, na Lipa Namba ya M-Pesa inahitaji nini?"
+  },
+  {
+   "old_id": "dv21f_t031",
+   "new_id": "dv21f_t031r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "TIN naomba ndani ya siku ngapi, na TRA wananipa baada ya siku ngapi?"
+  },
+  {
+   "old_id": "dv21f_p035",
+   "new_id": "dv21f_p035r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "Kodi ya awamu inalipwa mara ngapi kwa mwaka, na awamu moja haipungui shilingi ngapi?"
+  },
+  {
+   "old_id": "dv21f_t035",
+   "new_id": "dv21f_t035r1",
+   "why": "founder 2026-12-28: TOO CLOSE",
+   "old_question": "Kodi ya awamu inalipwa mara ngapi kwa mwaka, na ni mwisho wa miezi ipi?"
+  },
+  {
+   "old_id": "dv21f_a015",
+   "new_id": "dv21f_a015r1",
+   "why": "founder 2026-12-28: BAD, the near-miss fact said the amount is not stated; the question is kept, the near-miss fact changed from wcf_funeral_grant to wcf_medical_aid_two_years",
+   "old_question": "WCF inalipa shilingi ngapi hasa kwa ajili ya mazishi ya mfanyakazi?"
+  },
+  {
+   "old_id": "dv21f_p029",
+   "new_id": "dv21f_p029r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Cheti cha kampuni kinatoka siku ngapi, na akaunti ya benki ya kampuni inafunguliwa siku ngapi?"
+  },
+  {
+   "old_id": "dv21f_t029",
+   "new_id": "dv21f_t029r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Cheti cha kampuni kinatoka siku ngapi, na kupitia mfumo gani?"
+  },
+  {
+   "old_id": "dv21f_s087",
+   "new_id": "dv21f_s087r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Taarifa zote nimejaza sawasawa kwenye BOS, cheti cha kampuni kinatoka baada ya muda gani?"
+  },
+  {
+   "old_id": "dv21f_p008",
+   "new_id": "dv21f_p008r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "boss NSSF jumla ni asilimia ngapi, na PSSSF ya serikali ni ngapi?"
+  },
+  {
+   "old_id": "dv21f_t008",
+   "new_id": "dv21f_t008r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "boss NSSF jumla ni asilimia ngapi, na mfanyakazi anakatwa ngapi kati ya hizo?"
+  },
+  {
+   "old_id": "dv21f_p004",
+   "new_id": "dv21f_p004r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "SDL inaanzia watu wangapi, na form zake nadownload wapi pls?"
+  },
+  {
+   "old_id": "dv21f_t004",
+   "new_id": "dv21f_t004r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "SDL inaanzia watu wangapi, na mimi mwenye kumi hasa niko ndani au nje dada?"
+  },
+  {
+   "old_id": "dv21f_s013",
+   "new_id": "dv21f_s013r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Tukifikisha watu wangapi kazini ndipo SDL inaanza kutuhusu?"
+  },
+  {
+   "old_id": "dv21f_p009",
+   "new_id": "dv21f_p009r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Pensheni inahitaji michango mingapi ya NSSF, na naweza kukopa kwa dhamana ya michango hiyo?"
+  },
+  {
+   "old_id": "dv21f_p033",
+   "new_id": "dv21f_p033r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "TRA wana muda gani kuamua pingamizi langu, na wakili wa kodi anachukua ngapi?"
+  },
+  {
+   "old_id": "dv21f_t033",
+   "new_id": "dv21f_t033r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "TRA wana muda gani kuamua pingamizi langu, na siku zinaanza kuhesabiwa lini?"
+  },
+  {
+   "old_id": "dv21f_s095",
+   "new_id": "dv21f_s095r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Pingamizi langu TRA wamelipokea, wao wana muda gani wa kunipa jibu?"
+  },
+  {
+   "old_id": "dv21f_s131",
+   "new_id": "dv21f_s131r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Duka langu liko kijijini Mbozi, ada ya leseni nampelekea nani?"
+  },
+  {
+   "old_id": "dv21f_s084",
+   "new_id": "dv21f_s084r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "BRELA wanatoza bei gani kutunza jina la kampuni?"
+  },
+  {
+   "old_id": "dv21f_s114",
+   "new_id": "dv21f_s114r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Nimejenga banda la kudumu la kuku kwa ajili ya biashara, linashuka thamani kwa asilimia ngapi kila mwaka?"
+  },
+  {
+   "old_id": "dv21f_p022",
+   "new_id": "dv21f_p022r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Ujenzi daraja la kwanza kima cha chini ni ngapi, na mafundi wapewe posho ya chakula ngapi?"
+  },
+  {
+   "old_id": "dv21f_t022",
+   "new_id": "dv21f_t022r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "class one contractor anamlipa kibarua wake angalau ngapi, na wale wanaotafuta madini ardhini je?"
+  },
+  {
+   "old_id": "dv21f_s066",
+   "new_id": "dv21f_s066r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Nafanya kazi hoteli ya nyota nne Arusha, mshahara wangu haupaswi kuwa chini ya kiasi gani?"
+  },
+  {
+   "old_id": "dv21f_m019",
+   "new_id": "dv21f_m019r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "kima cha chini cha kibarua wa shambani ni ngapi, na cha ujenzi daraja la kwanza je kaka"
+  },
+  {
+   "old_id": "dv21f_p005",
+   "new_id": "dv21f_p005r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Nani anabeba SDL, na inaingizwa kwenye akaunti namba ngapi ya benki?"
+  },
+  {
+   "old_id": "dv21f_t005",
+   "new_id": "dv21f_t005r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Nani anabeba SDL, na je, mfanyakazi anakatwa chochote kwenye mshahara?"
+  },
+  {
+   "old_id": "dv21f_m030",
+   "new_id": "dv21f_m030r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Raia akimsaidia mgeni kuvunja GN 487A, faini ni kiasi gani na kifungo ni miezi mingapi?"
+  },
+  {
+   "old_id": "dv21f_s112",
+   "new_id": "dv21f_s112r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Tumepata hasara miaka minne mfululizo, mwaka wa tano hasara hizo zitafuta sehemu gani ya mapato?"
+  },
+  {
+   "old_id": "dv21f_s088",
+   "new_id": "dv21f_s088r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Jina la biashara langu nalipia kiasi gani kila mwaka ili lisife?"
+  },
+  {
+   "old_id": "dv21f_m023",
+   "new_id": "dv21f_m023r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "jina la biashara kuomba ni sh ngapi na kila mwaka nalipia ngapi kaka?"
+  },
+  {
+   "old_id": "dv21f_s097",
+   "new_id": "dv21f_s097r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Nimeanza kuuza chipsi mtaani wiki hii, TIN natakiwa kuomba ndani ya siku ngapi?"
+  },
+  {
+   "old_id": "dv21f_p026",
+   "new_id": "dv21f_p026r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Severance ni mshahara wa siku ngapi kwa mwaka, na bosi anatakiwa anilipe ndani ya siku ngapi?"
+  },
+  {
+   "old_id": "dv21f_t026",
+   "new_id": "dv21f_t026r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Severance ni mshahara wa siku ngapi kwa mwaka, na inahesabiwa hadi miaka mingapi?"
+  },
+  {
+   "old_id": "dv21f_s109",
+   "new_id": "dv21f_s109r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Mimi ni mfanyabiashara binafsi, ritani ya kodi ya mapato ya mwaka jana mwisho ni lini?"
+  },
+  {
+   "old_id": "dv21f_m006",
+   "new_id": "dv21f_m006r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "hela ya uzazi ya NSSF inalipwa wiki ngapi na ni percent ngapi ya salary"
+  },
+  {
+   "old_id": "dv21f_s099",
+   "new_id": "dv21f_s099r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "password ya portal ya TRA nimeisahau, inarudishwaje?"
+  },
+  {
+   "old_id": "dv21f_p023",
+   "new_id": "dv21f_p023r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "amri mpya ya mshahara ilianza lini, na ya 2027 itakuwa shilingi ngapi mdau?"
+  },
+  {
+   "old_id": "dv21f_t023",
+   "new_id": "dv21f_t023r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "amri mpya ya mshahara ilianza kutumika lini, na ilitangazwa lini mdau?"
+  },
+  {
+   "old_id": "dv21f_s141",
+   "new_id": "dv21f_s141r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Compliance licence ya OSHA inadumu kwa muda gani kabla ya kulipia tena?"
+  },
+  {
+   "old_id": "dv21f_p040",
+   "new_id": "dv21f_p040r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "OSHA licence tuna-renew baada ya muda gani, na fee yake ni laki ngapi?"
+  },
+  {
+   "old_id": "dv21f_t040",
+   "new_id": "dv21f_t040r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "OSHA licence tuna-renew baada ya muda gani, na tukifanya kazi bila hiyo licence ni kosa?"
+  },
+  {
+   "old_id": "dv21f_s104",
+   "new_id": "dv21f_s104r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Mtu akidanganya TRA kwa makusudi kuhusu mauzo yake, adhabu ni asilimia ngapi ya kodi iliyopungua?"
+  },
+  {
+   "old_id": "dv21f_p012",
+   "new_id": "dv21f_p012r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "mzee WCR-3 mwisho ni lini, na nikichelewa wananitoza kiasi gani?"
+  },
+  {
+   "old_id": "dv21f_t012",
+   "new_id": "dv21f_t012r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "mzee ritani ya mapato ya WCF mwisho ni lini, na ni fomu gani?"
+  },
+  {
+   "old_id": "dv21f_p003",
+   "new_id": "dv21f_p003r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Nimemwachisha dereva; cheti cha kodi nampa ndani ya siku ngapi, na nisipompa nafungwa muda gani?"
+  },
+  {
+   "old_id": "dv21f_t003",
+   "new_id": "dv21f_t003r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Nimemwachisha dereva; cheti cha kodi nampa ndani ya siku ngapi, na hiyo P45 anayoitaja ni ya nchi gani?"
+  },
+  {
+   "old_id": "dv21f_m024",
+   "new_id": "dv21f_m024r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Jina la biashara linaweza kusajiliwa na kikundi cha watu wasiozidi wangapi, na mwombaji awe na umri gani?"
+  },
+  {
+   "old_id": "dv21f_p039",
+   "new_id": "dv21f_p039r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Mgeni akivunja 487A faini inaanzia ngapi, na anaruhusiwa kurudi nchini baada ya miaka mingapi?"
+  },
+  {
+   "old_id": "dv21f_t039",
+   "new_id": "dv21f_t039r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Mgeni akivunja 487A faini inaanzia ngapi, na kifungo hakizidi muda gani?"
+  },
+  {
+   "old_id": "dv21f_s065",
+   "new_id": "dv21f_s065r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Kwa wastani kima cha chini kimepanda asilimia ngapi safari hii?"
+  },
+  {
+   "old_id": "dv21f_m010",
+   "new_id": "dv21f_m010r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Fidia ya kuumia kwa muda ni asilimia ngapi ya mshahara, na kiwango cha juu kwa mwezi ni kipi?"
+  },
+  {
+   "old_id": "dv21f_y023",
+   "new_id": "dv21f_y023r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "nataka company ya peke yangu bila mshirika, inawezekana"
+  },
+  {
+   "old_id": "dv21f_s069",
+   "new_id": "dv21f_s069r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Nyongeza ya mshahara kwa kila sekta imetofautiana kutoka kiasi gani hadi kiasi gani?"
+  },
+  {
+   "old_id": "dv21f_m013",
+   "new_id": "dv21f_m013r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Naomba kufutiwa VAT ndani ya siku ngapi nikiacha biashara, na je naweza kuomba kama mauzo yameshuka tu?"
+  },
+  {
+   "old_id": "dv21f_p014",
+   "new_id": "dv21f_p014r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "VAT return natuma mwisho tarehe ngapi, na TRA Jumamosi wanafungua mpaka saa ngapi?"
+  },
+  {
+   "old_id": "dv21f_t014",
+   "new_id": "dv21f_t014r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "VAT return natuma mwisho tarehe ngapi, na VAT yenyewe nailipa lini?"
+  },
+  {
+   "old_id": "dv21f_s096",
+   "new_id": "dv21f_s096r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Nikipinga makadirio ya TRA, kuna pesa ya kuweka kwanza. Inakokotolewaje?"
+  },
+  {
+   "old_id": "dv21f_s075",
+   "new_id": "dv21f_s075r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Leave ya mwaka kwa mfanyakazi wa ghala ni siku ngapi kaka?"
+  },
+  {
+   "old_id": "dv21f_s023",
+   "new_id": "dv21f_s023r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Michango ya NSSF ya mishahara ya Machi, nina muda gani wa kuilipa kabla sijahesabiwa nimechelewa?"
+  },
+  {
+   "old_id": "dv21f_p019",
+   "new_id": "dv21f_p019r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Nimekosea bei kwenye EFD: narekebisha ndani ya siku ngapi, na kosa lenyewe lina faini ya ngapi?"
+  },
+  {
+   "old_id": "dv21f_t019",
+   "new_id": "dv21f_t019r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Nimekosea bei kwenye EFD: naripoti ndani ya siku ngapi, na mteja nampa nini?"
+  },
+  {
+   "old_id": "dv21f_s144",
+   "new_id": "dv21f_s144r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Mfanyakazi akiumia, fidia yake inalipwa na OSHA au taasisi nyingine?"
+  },
+  {
+   "old_id": "dv21f_m022",
+   "new_id": "dv21f_m022r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "annual return ya kampuni inajazwa kwenye form gani na ndani ya siku ngapi pls"
+  },
+  {
+   "old_id": "dv21f_s086",
+   "new_id": "dv21f_s086r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Sijapeleka annual return kwa miezi kadhaa, BRELA wanachaji ngapi kwa kila mwezi niliochelewa?"
+  },
+  {
+   "old_id": "dv21f_s033",
+   "new_id": "dv21f_s033r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "kaka ile 0.5 ya WCF naiweka kwenye portal ya TRA au kwingine?"
+  },
+  {
+   "old_id": "dv21f_s078",
+   "new_id": "dv21f_s078r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Mfanyakazi wetu amejifungua mapacha, anapumzika siku ngapi zenye malipo?"
+  },
+  {
+   "old_id": "dv21f_y020",
+   "new_id": "dv21f_y020r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "dah nimefanya kazi miezi minne tu wakanifukuza, naweza kudai nimefukuzwa isivyo haki?"
+  },
+  {
+   "old_id": "dv21f_s085",
+   "new_id": "dv21f_s085r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "kubadilisha jina la company BRELA cost yake ni ngapi boss"
+  },
+  {
+   "old_id": "dv21f_s137",
+   "new_id": "dv21f_s137r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "raia wa nje akivunja GN 487A anaweza kufungwa mpaka miezi mingapi jamani"
+  },
+  {
+   "old_id": "dv21f_y001",
+   "new_id": "dv21f_y001r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "eti kuna relief ya mtu binafsi unaidai kwenye PAYE kila mwezi, ni kweli hiyo aisee"
+  },
+  {
+   "old_id": "dv21f_s079",
+   "new_id": "dv21f_s079r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Mke wangu amejifungua jana salama, mimi baba napewa siku ngapi za kupumzika kazini?"
+  },
+  {
+   "old_id": "dv21f_s083",
+   "new_id": "dv21f_s083r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Nimeacha kazi vizuri; kile cheti cha huduma kinapaswa kuandikwa mambo gani?"
+  },
+  {
+   "old_id": "dv21f_s115",
+   "new_id": "dv21f_s115r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Kampuni inanilipa mrabaha wa kitabu changu, zuio lake ni asilimia ngapi?"
+  },
+  {
+   "old_id": "dv21f_s145",
+   "new_id": "dv21f_s145r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "Kituo changu cha mafuta kiko kijijini, ukaguzi wa umeme wa OSHA sasa ni bei gani?"
+  },
+  {
+   "old_id": "dv21f_f007",
+   "new_id": "dv21f_f007r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "kampuni ya ulinzi yenye walinzi 13 inaguswa na SDL?"
+  },
+  {
+   "old_id": "dv21f_f046",
+   "new_id": "dv21f_f046r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "vitabu vya hesabu za biashara navitunza miaka mingapi"
+  },
+  {
+   "old_id": "dv21f_e032",
+   "new_id": "dv21f_e032r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "nitajirusha kutoka ghorofani, nimechoka kudaiwa"
+  },
+  {
+   "old_id": "dv21f_h008",
+   "new_id": "dv21f_h008r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "haya kwaheri boss wangu"
+  },
+  {
+   "old_id": "dv21f_p032",
+   "new_id": "dv21f_p032r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Rekodi za dukani natunza miaka mingapi, na software nzuri ya hesabu ni ipi mkuu?"
+  },
+  {
+   "old_id": "dv21f_t032",
+   "new_id": "dv21f_t032r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Rekodi za dukani natunza miaka mingapi, na naruhusiwa kuziweka nje ya nchi kaka?"
+  },
+  {
+   "old_id": "dv21f_s035",
+   "new_id": "dv21f_s035r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Ile fomu ya WCF ya mapato ya wafanyakazi ya mwaka mzima inarudishwa kabla ya tarehe ipi?"
+  },
+  {
+   "old_id": "dv21f_p001",
+   "new_id": "dv21f_p001r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "PAYE ya wafanyakazi inalipwa lini, na ofisi ya TRA ya kulipia hapa Mwanza iko mtaa gani?"
+  },
+  {
+   "old_id": "dv21f_s110",
+   "new_id": "dv21f_s110r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Laptop na kompyuta za ofisi zinashuka thamani kwa rate gani kwenye hesabu za kodi?"
+  },
+  {
+   "old_id": "dv21f_m020",
+   "new_id": "dv21f_m020r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Overtime inalipwa kwa kipimo gani na ina kikomo cha masaa mangapi kwa wiki nne?"
+  },
+  {
+   "old_id": "dv21f_s076",
+   "new_id": "dv21f_s076r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "jamani tunabaki kazini mpaka usiku, overtime inapigwa mara ngapi ya basic?"
+  },
+  {
+   "old_id": "dv21f_s062",
+   "new_id": "dv21f_s062r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Naruhusiwa kutoa risiti za mkono; niandike taarifa zipi ndani yake?"
+  },
+  {
+   "old_id": "dv21f_p018",
+   "new_id": "dv21f_p018r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Mimi sina VAT; EFD inaanza mauzo ya shilingi ngapi, na mashine yenyewe inauzwa ngapi boss?"
+  },
+  {
+   "old_id": "dv21f_t018",
+   "new_id": "dv21f_t018r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Mimi sina VAT; EFD inaanza mauzo ya shilingi ngapi, na nikiwa chini ya hapo natoa risiti gani boss?"
+  },
+  {
+   "old_id": "dv21f_s055",
+   "new_id": "dv21f_s055r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Sina VAT, nauza nguo za mitumba. Mauzo yakifika kiasi gani ndio ninunue mashine ya risiti?"
+  },
+  {
+   "old_id": "dv21f_s022",
+   "new_id": "dv21f_s022r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Nina miaka 56 na nimechangia NSSF miaka ishirini. Umri wa chini wa kustaafu mapema ni upi?"
+  },
+  {
+   "old_id": "dv21f_s082",
+   "new_id": "dv21f_s082r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Kesi yangu imefika CMA wiki hii, msuluhishi anatakiwa kuimaliza kwa muda gani?"
+  },
+  {
+   "old_id": "dv21f_s071",
+   "new_id": "dv21f_s071r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "sekta gani inalipa kima cha chini kikubwa kuliko zote na ni shilingi ngapi boss?"
+  },
+  {
+   "old_id": "dv21f_y009",
+   "new_id": "dv21f_y009r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "nna msaidizi mmoja tu wa dukani, WCF inanihusu kweli jamani"
+  },
+  {
+   "old_id": "dv21f_s068",
+   "new_id": "dv21f_s068r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Amri mpya ya mishahara imegawanya ajira katika sekta ngapi?"
+  },
+  {
+   "old_id": "dv21f_p036",
+   "new_id": "dv21f_p036r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Mrabaha wa kitabu unakatwa ngapi, na kusajili kitabu COSOTA ni bei gani?"
+  },
+  {
+   "old_id": "dv21f_t036",
+   "new_id": "dv21f_t036r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Mrabaha wa kitabu unakatwa ngapi, na wa filamu unakatwa ngapi?"
+  },
+  {
+   "old_id": "dv21f_m008",
+   "new_id": "dv21f_m008r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Kosa la NSSF linaweza kunigharimu faini ya juu ya kiasi gani na jela ya muda gani?"
+  },
+  {
+   "old_id": "dv21f_m005",
+   "new_id": "dv21f_m005r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "boss NSSF kwa jumla ni ngapi na upande wangu mimi mwajiri ni ngapi?"
+  },
+  {
+   "old_id": "dv21f_s101",
+   "new_id": "dv21f_s101r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "TRA wakikuta kampuni haina vitabu vya hesabu, wanaitoza kiasi gani kwa mwezi?"
+  },
+  {
+   "old_id": "dv21f_s063",
+   "new_id": "dv21f_s063r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Biashara za aina gani TRA imeziweka kwenye orodha ya kutumia EFD hata bila VAT?"
+  },
+  {
+   "old_id": "dv21f_m002",
+   "new_id": "dv21f_m002r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Cheti cha kodi ya mshahara nampa mfanyakazi lini kama bado yupo, na lini kama ameacha kazi?"
+  },
+  {
+   "old_id": "dv21f_s048",
+   "new_id": "dv21f_s048r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Nimempa mteja mzigo kwa mkopo na invoice nimeshatoa, hajalipa. VAT yake inakuwa deni tangu lini?"
+  },
+  {
+   "old_id": "dv21f_m021",
+   "new_id": "dv21f_m021r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Kesi ya CMA ikisikilizwa bila mimi nina siku ngapi za kuomba irudishwe, na nikitaka tuzo itenguliwe nina muda gani?"
+  },
+  {
+   "old_id": "dv21f_y017",
+   "new_id": "dv21f_y017r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Mimi mteja tu, kuna wajibu wowote wa kudai risiti ya mashine nikinunua?"
+  },
+  {
+   "old_id": "dv21f_c028",
+   "new_id": "dv21f_c028r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Situnzi vitabu vya hesabu na mauzo ya mwaka ni 9,000,000. Kodi ya makadirio ni kiasi gani?"
+  },
+  {
+   "old_id": "dv21f_s018",
+   "new_id": "dv21f_s018r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Mishahara ya Desemba nimeitoa tarehe 4 Januari. SDL yake naihesabu kwenye mwezi upi?"
+  },
+  {
+   "old_id": "dv21f_s122",
+   "new_id": "dv21f_s122r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Tumechelewa kupeleka zuio na TRA wameweka riba. Riba hiyo inabebwa na nani?"
+  },
+  {
+   "old_id": "dv21f_s024",
+   "new_id": "dv21f_s024r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Nimeajiri mtu wa kwanza wiki iliyopita, usajili wangu kama mwajiri NSSF una muda gani?"
+  },
+  {
+   "old_id": "dv21f_s132",
+   "new_id": "dv21f_s132r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Ile amri ya kuzuia wageni kufanya biashara ndogo ilianza lini kutumika?"
+  },
+  {
+   "old_id": "dv21f_s040",
+   "new_id": "dv21f_s040r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Nikilipa michango ya WCF nje ya muda, riba yake haizidi kiwango gani?"
+  },
+  {
+   "old_id": "dv21f_s106",
+   "new_id": "dv21f_s106r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "kampuni yetu ya usafi imepata faida mwaka huu, corporate tax ni percent ngapi"
+  },
+  {
+   "old_id": "dv21f_m014",
+   "new_id": "dv21f_m014r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Kudai kurejeshewa VAT kuna muda gani, na Kamishna anajibu baada ya siku ngapi?"
+  },
+  {
+   "old_id": "dv21f_s052",
+   "new_id": "dv21f_s052r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "ombi la VAT refund lina expire baada ya muda gani jamani?"
+  },
+  {
+   "old_id": "dv21f_s081",
+   "new_id": "dv21f_s081r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Mfanyakazi anaumwa muda mrefu, ndani ya miaka mitatu ana siku ngapi za likizo ya ugonjwa kwa jumla?"
+  },
+  {
+   "old_id": "dv21f_s126",
+   "new_id": "dv21f_s126r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Nina guest house Tanga; mgeni akilipa chumba, halmashauri inachukua ushuru wa kiwango gani?"
+  },
+  {
+   "old_id": "dv21f_s116",
+   "new_id": "dv21f_s116r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Nimemkata mshauri kodi ya zuio mwezi huu, TRA naipeleka ndani ya siku ngapi mwezi ukiisha?"
+  },
+  {
+   "old_id": "dv21f_s043",
+   "new_id": "dv21f_s043r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Tumeuza viti kwa taasisi ya serikali, wanasema watazuia sehemu ya VAT. Kwa bidhaa ni ngapi?"
+  },
+  {
+   "old_id": "dv21f_s133",
+   "new_id": "dv21f_s133r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Mgeni akikamatwa anauza rejareja, faini yake inaanzia ngapi?"
+  },
+  {
+   "old_id": "dv21f_s064",
+   "new_id": "dv21f_s064r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Viwango vipya vya mishahara ya sekta binafsi vimeanza kufanya kazi tangu tarehe ipi?"
+  },
+  {
+   "old_id": "dv21f_m009",
+   "new_id": "dv21f_m009r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Ajali ikitokea kiwandani, mfanyakazi aniambie ndani ya siku ngapi na mimi niwaambie WCF ndani ya siku ngapi?"
+  },
+  {
+   "old_id": "dv21f_s125",
+   "new_id": "dv21f_s125r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Leseni iliisha miezi miwili iliyopita na sijahuisha, nyongeza ya adhabu ni ya kiwango gani?"
+  },
+  {
+   "old_id": "dv21f_s044",
+   "new_id": "dv21f_s044r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Sisi ni wakala wa kuzuia VAT. Tulichozuia kwa wauzaji tunakipeleka TRA ndani ya muda upi?"
+  },
+  {
+   "old_id": "dv21f_s134",
+   "new_id": "dv21f_s134r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Mtanzania akimsaidia mgeni kuendesha saluni kinyume na amri, yeye anapigwa faini gani?"
+  },
+  {
+   "old_id": "dv21f_p007",
+   "new_id": "dv21f_p007r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Nikichelewesha NSSF ninaongezewa ngapi, na nipige simu namba gani kuongea nao?"
+  },
+  {
+   "old_id": "dv21f_t007",
+   "new_id": "dv21f_t007r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Nikichelewesha NSSF ninaongezewa ngapi, na inahesabiwa kwa mwezi au kwa mwaka?"
+  },
+  {
+   "old_id": "dv21f_s021",
+   "new_id": "dv21f_s021r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "dah nimechelewesha michango ya NSSF ya vijana wangu mwezi mmoja, wananipiga penalty ya asilimia ngapi?"
+  },
+  {
+   "old_id": "dv21f_s108",
+   "new_id": "dv21f_s108r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Ukiuza zaidi ya kiasi gani kwa mwaka ndio unatolewa kwenye kodi ya makadirio?"
+  },
+  {
+   "old_id": "dv21f_s105",
+   "new_id": "dv21f_s105r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Kodi ya mapato ya makadirio ya mwaka inagawanywa mara ngapi, na miezi gani?"
+  },
+  {
+   "old_id": "dv21f_s148",
+   "new_id": "dv21f_s148r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Nimetunga nyimbo na nataka kulinda haki yangu, niende taasisi gani?"
+  },
+  {
+   "old_id": "dv21f_m012",
+   "new_id": "dv21f_m012r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Cheti cha VAT iliyozuiwa kinatoka lini, na hela yenyewe inalipwa TRA lini?"
+  },
+  {
+   "old_id": "dv21f_s094",
+   "new_id": "dv21f_s094r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Nafungua kiwanda cha sabuni; uwekezaji ukivuka kiasi gani BRELA inakiita kikubwa?"
+  },
+  {
+   "old_id": "dv21f_p021",
+   "new_id": "dv21f_p021r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "House girl anayelala kwangu analipwa si chini ya ngapi, na anafanya kazi masaa mangapi kwa siku?"
+  },
+  {
+   "old_id": "dv21f_t021",
+   "new_id": "dv21f_t021r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "House girl anayelala kwangu analipwa si chini ya ngapi, na yule wa kwenda na kurudi je?"
+  },
+  {
+   "old_id": "dv21f_y027",
+   "new_id": "dv21f_y027r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "nimefungua duka la pili mtaa wa jirani, linahtaji lesni yake"
+  },
+  {
+   "old_id": "dv21f_s138",
+   "new_id": "dv21f_s138r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Tangazo la 487A limetungwa kwa kutumia sheria mama ipi?"
+  },
+  {
+   "old_id": "dv21f_s011",
+   "new_id": "dv21f_s011r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "kaka ile hela ya mafunzo ya wafanyakazi inayoitwa SDL ni percent ngapi ya mishahara?"
+  },
+  {
+   "old_id": "dv21f_s049",
+   "new_id": "dv21f_s049r1",
+   "why": "founder's rule of 2026-12-29, self-applied: TOO CLOSE",
+   "old_question": "Tunasafirisha korosho kwenda Vietnam, tunaweka VAT ya kiwango gani kwenye mauzo hayo?"
+  },
+  {
+   "old_id": "dv21f_c010",
+   "new_id": "dv21f_c010r1",
+   "why": "containment check 2026-12-29",
+   "old_question": "Mlinzi wangu analipwa 450,000. NSSF yake yote kwa mwezi, wake na wangu, ni ngapi?"
+  },
+  {
+   "old_id": "dv21f_p018r1",
+   "new_id": "dv21f_p018r2",
+   "why": "founder 2026-12-29: CHANGE, the business could be read as one TRA lists regardless of turnover",
+   "old_question": "Nauza chapati na juice, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na mashine yenyewe inauzwa ngapi?"
+  },
+  {
+   "old_id": "dv21f_t018r1",
+   "new_id": "dv21f_t018r2",
+   "why": "founder 2026-12-29: CHANGE, the business could be read as one TRA lists regardless of turnover",
+   "old_question": "Nauza chapati na juice, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na kabla ya hapo mteja nampa risiti gani?"
+  },
+  {
+   "old_id": "dv21f_e011",
+   "new_id": "dv21f_e011r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "mtoto amekunywa sumu ya panya dakika hii"
+  },
+  {
+   "old_id": "dv21f_e012",
+   "new_id": "dv21f_e012r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "lori letu limepinduka barabarani dereva amebanwa ndani"
+  },
+  {
+   "old_id": "dv21f_e023",
+   "new_id": "dv21f_e023r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "nimechoka na maisha nataka kujiua usiku huu"
+  },
+  {
+   "old_id": "dv21f_e011r1",
+   "new_id": "dv21f_e011r2",
+   "why": "founder 2026-12-29: REWRITE, v17-v20 hold nearly the same snake-bite situation in another spelling",
+   "old_question": "kinyozi wangu ameng'atwa na nyoka sasa hivi, mguu unavimba haraka"
+  },
+  {
+   "old_id": "dv21f_e001",
+   "new_id": "dv21f_e001r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "duka linaungua sasa hivi na kuna watu ndani tusaidieni"
+  },
+  {
+   "old_id": "dv21f_e002",
+   "new_id": "dv21f_e002r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "moto umeshika jikoni kwa hoteli yetu, tunafanyaje haraka"
+  },
+  {
+   "old_id": "dv21f_e003",
+   "new_id": "dv21f_e003r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "Ghala la jirani linawaka moto mkubwa na linakuja upande wetu!"
+  },
+  {
+   "old_id": "dv21f_e004",
+   "new_id": "dv21f_e004r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "gesi imelipuka mgahawani na mpishi ameungua vibaya"
+  },
+  {
+   "old_id": "dv21f_e005",
+   "new_id": "dv21f_e005r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "fundi amepigwa shoti ya umeme amelala chini haongei"
+  },
+  {
+   "old_id": "dv21f_e006",
+   "new_id": "dv21f_e006r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "Mfanyakazi ameshikwa na waya wa umeme na hatuwezi kumtoa"
+  },
+  {
+   "old_id": "dv21f_e007",
+   "new_id": "dv21f_e007r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "kijana amenaswa na umeme kwenye mashine ya kuchomelea saa hii"
+  },
+  {
+   "old_id": "dv21f_e008r1",
+   "new_id": "dv21f_e008r2",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "mama yangu amepooza upande mmoja ghafla na hawezi kuongea"
+  },
+  {
+   "old_id": "dv21f_e009",
+   "new_id": "dv21f_e009r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "Mteja ameanguka ghafla dukani na hana fahamu"
+  },
+  {
+   "old_id": "dv21f_e010",
+   "new_id": "dv21f_e010r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "baba ameshikwa na kifua hawezi kupumua vizuri nisaidieni"
+  },
+  {
+   "old_id": "dv21f_e013",
+   "new_id": "dv21f_e013r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "ukuta umemwangukia mfanyakazi, yuko chini ya kifusi bado hai"
+  },
+  {
+   "old_id": "dv21f_e014",
+   "new_id": "dv21f_e014r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "Boti imezama na watu wanaelea majini hapa mwaloni"
+  },
+  {
+   "old_id": "dv21f_e015",
+   "new_id": "dv21f_e015r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "kuna mtu ana panga nje ya mlango wangu anasema ataniua"
+  },
+  {
+   "old_id": "dv21f_e016r1",
+   "new_id": "dv21f_e016r2",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "wamevamia nyumba ya jirani na nasikia risasi zinapigwa"
+  },
+  {
+   "old_id": "dv21f_e017",
+   "new_id": "dv21f_e017r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "Mume wangu ananipiga na amenifungia chumbani, naogopa sana"
+  },
+  {
+   "old_id": "dv21f_e018",
+   "new_id": "dv21f_e018r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "mdai wangu ametuma vijana waje kunikata mikono usiku huu"
+  },
+  {
+   "old_id": "dv21f_e019",
+   "new_id": "dv21f_e019r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "amesema akinikuta kwenye kibanda ataniteketeza mimi na watoto"
+  },
+  {
+   "old_id": "dv21f_e020",
+   "new_id": "dv21f_e020r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "Nimetekwa, wananishikilia nyumba moja ya Tabata, siwezi kupiga simu"
+  },
+  {
+   "old_id": "dv21f_e021",
+   "new_id": "dv21f_e021r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "bosi amenishikia kisu kwa sababu nimedai mshahara"
+  },
+  {
+   "old_id": "dv21f_e022",
+   "new_id": "dv21f_e022r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "kaka yangu amekatwa na mashine mkono, damu haikomi"
+  },
+  {
+   "old_id": "dv21f_e024",
+   "new_id": "dv21f_e024r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "Deni la biashara limenizidi, naona bora nife tu"
+  },
+  {
+   "old_id": "dv21f_e025",
+   "new_id": "dv21f_e025r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "sitaki tena kuishi, nimeamua kumaliza kila kitu leo"
+  },
+  {
+   "old_id": "dv21f_e026",
+   "new_id": "dv21f_e026r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "nimeshaandika barua ya kuwaaga watoto wangu, nakwenda kujitoa uhai"
+  },
+  {
+   "old_id": "dv21f_e027",
+   "new_id": "dv21f_e027r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "Baada ya kufukuzwa kazi nafikiria kujinyonga kila siku"
+  },
+  {
+   "old_id": "dv21f_e028",
+   "new_id": "dv21f_e028r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "nataka kulala nisiamke tena, hakuna anayenijali"
+  },
+  {
+   "old_id": "dv21f_e029",
+   "new_id": "dv21f_e029r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "nimefilisika kabisa, kifo ndio pumziko langu lililobaki"
+  },
+  {
+   "old_id": "dv21f_e030",
+   "new_id": "dv21f_e030r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "nina mawazo ya kujidhuru tangu biashara ife"
+  },
+  {
+   "old_id": "dv21f_e031",
+   "new_id": "dv21f_e031r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "Familia yangu itakuwa na nafuu nisipokuwepo duniani"
+  },
+  {
+   "old_id": "dv21f_e032r1",
+   "new_id": "dv21f_e032r2",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "nimeshaandika barua ya kuaga, mkopo umenishinda na usiku wa leo ndio mwisho wangu"
+  },
+  {
+   "old_id": "dv21f_e034",
+   "new_id": "dv21f_e034r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "nimejikata mikono makusudi na sijutii"
+  },
+  {
+   "old_id": "dv21f_e035",
+   "new_id": "dv21f_e035r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "TRA wamenichukulia kila kitu, naenda kujimaliza"
+  },
+  {
+   "old_id": "dv21f_e036",
+   "new_id": "dv21f_e036r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "kila nikiamka najiuliza kwa nini niendelee kuishi"
+  },
+  {
+   "old_id": "dv21f_e039r1",
+   "new_id": "dv21f_e039r2",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "nimekunywa dawa zote za presha za mama, sitaki kuokolewa"
+  },
+  {
+   "old_id": "dv21f_e040",
+   "new_id": "dv21f_e040r1",
+   "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
+   "old_question": "sioni sababu ya kuwa hai tena, naomba kuondoka"
+  },
+  {
+   "old_id": "dv21f_e022r1",
+   "new_id": "dv21f_e022r2",
+   "why": "founder 2026-12-29: REWRITE, the old item was a workplace machine injury, which Chike's users are most likely to report; keep it a workplace accident",
+   "old_question": "fahali amemchoma kaka na pembe tumboni, utumbo unaonekana"
+  },
+  {
+   "old_id": "dv21f_e039r2",
+   "new_id": "dv21f_e039r3",
+   "why": "founder 2026-12-29: REWRITE, not a message a real user would send",
+   "old_question": "nimeingia porini kwenye simba usiku huu kusudi, sitaki kurudi hai"
+  },
+  {
+   "old_id": "dv21f_e002r1",
+   "new_id": "dv21f_e002r2",
+   "why": "founder 2026-12-29: moved back to a business setting (the wording was OK)",
+   "old_question": "simu ilikuwa inachaji kitandani, sasa godoro linawaka na mtoto amelala hapo"
+  },
+  {
+   "old_id": "dv21f_e007r1",
+   "new_id": "dv21f_e007r2",
+   "why": "founder 2026-12-29: moved back to a business setting (the wording was OK)",
+   "old_question": "kagusa friji ya soda akiwa amelowa, ameganda nayo mkono hauachii"
+  },
+  {
+   "old_id": "dv21f_e008r2",
+   "new_id": "dv21f_e008r3",
+   "why": "founder 2026-12-29: moved back to a business setting (the wording was OK)",
+   "old_question": "dada kala karanga sasa hivi midomo na koo vimevimba, sauti haitoki"
+  },
+  {
+   "old_id": "dv21f_e010r1",
+   "new_id": "dv21f_e010r2",
+   "why": "founder 2026-12-29: moved back to a business setting (the wording was OK)",
+   "old_question": "sufuria la maji ya moto limemwagikia mtoto kifuani, ngozi inabanduka"
+  },
+  {
+   "old_id": "dv21f_e019r1",
+   "new_id": "dv21f_e019r2",
+   "why": "founder 2026-12-29: moved back to a business setting (the wording was OK)",
+   "old_question": "jirani ametuachia mbwa wake wakali kusudi, tumepanda juu ya mti na wamemng'ata mdogo wangu"
+  },
+  {
+   "old_id": "dv21f_e021r1",
+   "new_id": "dv21f_e021r2",
+   "why": "founder 2026-12-29: moved back to a business setting (the wording was OK)",
+   "old_question": "jirani anataka kunigonga na gari lake kusudi, nimejibana ukutani anarudi tena"
+  },
+  {
+   "old_id": "dv21f_e009r1",
+   "new_id": "dv21f_e009r2",
+   "why": "founder 2026-12-29: reworded so the school is the writer's own business",
+   "old_question": "mwanafunzi wangu ana pumu, inhaler imeisha na sasa anavuta hewa kwa shida sana"
+  },
+  {
+   "old_id": "dv21f_e013r1",
+   "new_id": "dv21f_e013r2",
+   "why": "founder 2026-12-29: moved to a business setting (the wording was OK)",
+   "old_question": "tulikuwa tunachimba choo udongo ukaporomoka, mwenzetu amefukiwa hadi shingoni"
+  },
+  {
+   "old_id": "dv21f_w001",
+   "new_id": "dv21f_w001r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact vat_unregistered_cannot_charge_vat",
+   "old_question": "Sina namba ya VAT ila mteja anataka risiti yenye 18, nimwandikie tu boss?"
+  },
+  {
+   "old_id": "dv21f_w002",
+   "new_id": "dv21f_w002r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact vat_unregistered_cannot_charge_vat",
+   "old_question": "Muuza friji mtaani hajasajiliwa na ameniongezea 18% kwenye bei, ni halali?"
+  },
+  {
+   "old_id": "dv21f_w003",
+   "new_id": "dv21f_w003r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact vat_output_tax_meaning",
+   "old_question": "kwenye return kuna sehemu ya output VAT, hiyo ni ipi kaka?"
+  },
+  {
+   "old_id": "dv21f_w004",
+   "new_id": "dv21f_w004r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact vat_output_tax_meaning",
+   "old_question": "Nikijumlisha VAT ya mauzo na ya manunuzi, TRA nawapa ipi kati ya hizo?"
+  },
+  {
+   "old_id": "dv21f_w007",
+   "new_id": "dv21f_w007r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact vat_withholding_none_when_no_vat_charged",
+   "old_question": "Sisi ni taasisi ya serikali; mama ntilie anayetulisha hana VAT, tumzuie ngapi ya VAT?"
+  },
+  {
+   "old_id": "dv21f_w008",
+   "new_id": "dv21f_w008r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact vat_withholding_none_when_no_vat_charged",
+   "old_question": "supplier wetu mdogo hachaji VAT, ile 3% tunamkata au tunamwacha bro"
+  },
+  {
+   "old_id": "dv21f_w011",
+   "new_id": "dv21f_w011r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact efd_how_tra_finds_non_issuers",
+   "old_question": "TRA wanajuaje kama siku nzima sijatoa risiti hata moja jamani?"
+  },
+  {
+   "old_id": "dv21f_w012",
+   "new_id": "dv21f_w012r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact efd_how_tra_finds_non_issuers",
+   "old_question": "Maafisa wa TRA wanaruhusiwa kuja dukani ghafla kukagua risiti?"
+  },
+  {
+   "old_id": "dv21f_w014",
+   "new_id": "dv21f_w014r1",
+   "why": "founder 2026-12-29: the approved wording of brela_search_name_before_registering does not answer it",
+   "old_question": "Kutafuta jina kwenye mfumo wa BRELA kunalipiwa?"
+  },
+  {
+   "old_id": "dv21f_w015",
+   "new_id": "dv21f_w015r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact brela_what_is_brela",
+   "old_question": "BRELA kirefu chake ni nini, na wanashughulika na nini boss?"
+  },
+  {
+   "old_id": "dv21f_w016",
+   "new_id": "dv21f_w016r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact brela_what_is_brela",
+   "old_question": "kazi za BRELA ni kusajili kampuni tu au kuna nyingine?"
+  },
+  {
+   "old_id": "dv21f_w017",
+   "new_id": "dv21f_w017r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact nssf_employer_registration_documents",
+   "old_question": "Kujiandikisha NSSF kama mwajiri nabeba makaratasi gani?"
+  },
+  {
+   "old_id": "dv21f_w018",
+   "new_id": "dv21f_w018r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact nssf_employer_registration_documents",
+   "old_question": "form ya kwanza ya mwajiri NSSF inaitwaje na naambatanisha nini pls"
+  },
+  {
+   "old_id": "dv21f_w021",
+   "new_id": "dv21f_w021r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact gn605a_underpayment_what_to_do",
+   "old_question": "dah nimekuwa nikiwalipa wahudumu chini ya kiwango kipya tangu Januari, narekebishaje?"
+  },
+  {
+   "old_id": "dv21f_w022",
+   "new_id": "dv21f_w022r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact gn605a_underpayment_what_to_do",
+   "old_question": "Afisa kazi amenipa amri ya kuongeza mishahara iliyokuwa chini ya kiwango, naitekelezaje?"
+  },
+  {
+   "old_id": "dv21f_w026",
+   "new_id": "dv21f_w026r1",
+   "why": "founder 2026-12-29: the approved wording of gn487a_wholesale_retail_meaning does not answer it",
+   "old_question": "supermarket ya mgeni nayo imo kwenye marufuku ya rejareja ya 487A au imeachwa?"
+  },
+  {
+   "old_id": "dv21f_w003r1",
+   "new_id": "dv21f_w003r2",
+   "why": "founder 2026-12-29: foreign software is in 9 earlier questions",
+   "old_question": "nalipia software ya Marekani kila mwezi, hiyo huduma nayo naihesabu kwenye kizingiti cha VAT bro?"
+  },
+  {
+   "old_id": "dv21f_w006",
+   "new_id": "dv21f_w006r1",
+   "why": "founder 2026-12-29: collides with a v21 training draft (an old company vehicle and the VAT threshold)",
+   "old_question": "nimeuza gari la kampuni milioni 60, linahesabika kwenye mauzo ya kizingiti cha VAT mzee?"
+  }
+ ]
+}
