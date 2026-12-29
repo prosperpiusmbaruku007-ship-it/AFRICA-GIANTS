@@ -7,8 +7,8 @@ MARGIN = 4
 MEASURED_FLOOR = {k: v + MARGIN for k, v in FOUNDER_FLOOR.items()}
 TOPIC_CELL_MIN = 40                                         # a writer topic with at least this many rows must meet the floor on its own
 
-# family -> (kind, target rows, floor group)
-FAMILIES = {
+# family -> (kind, target rows, floor group), AS SIGNED
+SIGNED_FAMILIES = {
     "ANSWER_1F": ("answer", 2608, "writer"), "ANSWER_2F": ("answer", 1674, "writer"), "ANSWER_3F": ("answer", 838, "writer"),
     "COMPUTE": ("answer", 700, "writer"), "YES_NO": ("answer", 400, "writer"), "MULTI_LIMB": ("answer", 300, "writer"),
     "PARTIAL": ("answer", 260, "writer"), "TWIN": ("answer", 360, "writer"), "TOPIC_FLOOR_IP": ("answer", 76, "writer"),
@@ -18,6 +18,10 @@ FAMILIES = {
     "SC": ("understand", 630, "understand"), "ABTN": ("understand", 630, "understand"), "SAFETY_POS": ("understand", 700, "understand"),
     "SAFETY_HARD_NEG": ("understand", 930, "hard_negative"),
 }
+# THE FOUNDER'S MOVE (2026-12-29, point B; docs/decisions/2026-12-29_v21_t3_family_split.md): the frozen index's facts x the signed 6 / 4 / 2 wordings cannot hold the three plain answer families, 468 rows short. The rows move to other answer families WITH THE SAME NUMBER OF SHOWN FACTS:
+# (from, to, shown facts, rows). Nothing else of the design changes: total, answer rows, rows by shape, abstain share, floors.
+MOVES = (("ANSWER_1F", "YES_NO", 1, 285), ("ANSWER_2F", "YES_NO", 2, 61), ("ANSWER_2F", "MULTI_LIMB", 2, 60), ("ANSWER_3F", "YES_NO", 3, 31), ("ANSWER_3F", "MULTI_LIMB", 3, 31))
+FAMILIES = {f: (k, n + sum(m for _a, b, _s, m in MOVES if b == f) - sum(m for a, _b, _s, m in MOVES if a == f), fl) for f, (k, n, fl) in SIGNED_FAMILIES.items()}
 ANSWER_BY_SHAPE = {1: 3308, 2: 2648, 3: 1260}               # covers=true writer rows by number of shown facts
 ABSTAIN_BY_SHAPE = {1: 827, 2: 662, 3: 315}                 # exactly 20.0% of the writer rows of each shape
 TOPIC_ROWS = {"vat": 1215, "employment_terms": 1118, "non_citizen_rules": 837, "nssf": 790, "paye": 767, "tax_administration": 637, "company_registration": 609, "wcf": 604, "sdl": 593, "income_tax": 531,

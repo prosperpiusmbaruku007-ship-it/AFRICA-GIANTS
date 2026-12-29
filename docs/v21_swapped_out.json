@@ -1,0 +1,341 @@
+{
+ "what": "formal reserve rows swapped out for new real-user rows of the same rule and topic (founder, 2026-12-29, point C): U 26, ABSTAIN_H08 22 (19 short, 22 once address-word rows beyond 20% count as formal). Chosen by a fixed hash, one per cell for U and at most two for H08; scripts/qwen17/build_v21_reserve.py refuses a name that is no longer such a row.",
+ "rows": [
+  {
+   "row": "qwen17_v18:q18_01914",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "business_licence_levies"
+  },
+  {
+   "row": "qwen17_v18:q18_04616",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "company_registration"
+  },
+  {
+   "row": "qwen17_v18:q18_05431",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "company_registration"
+  },
+  {
+   "row": "qwen17_v18:q18_06936",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "employment_terms"
+  },
+  {
+   "row": "qwen17_v18:q18_09103",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "income_tax"
+  },
+  {
+   "row": "qwen17_v18:q18_08143",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "non_citizen_rules"
+  },
+  {
+   "row": "qwen17_v18:q18_10905",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "non_citizen_rules"
+  },
+  {
+   "row": "qwen17_v18:q18_02438",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "nssf"
+  },
+  {
+   "row": "qwen17_v19:q19_00319",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "nssf"
+  },
+  {
+   "row": "qwen17_v18:q18_07242",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "osha"
+  },
+  {
+   "row": "qwen17_v18:q18_07269",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "osha"
+  },
+  {
+   "row": "qwen17_v18:q18_02256",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "paye"
+  },
+  {
+   "row": "qwen17_v18:q18_03350",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "paye"
+  },
+  {
+   "row": "qwen17_v18:q18_04937",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "sdl"
+  },
+  {
+   "row": "qwen17_v18:q18_04941",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "sdl"
+  },
+  {
+   "row": "qwen17_v19:q19_00773",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "tax_administration"
+  },
+  {
+   "row": "qwen17_v18:q18_04540",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "vat"
+  },
+  {
+   "row": "qwen17_v18:q18_05878",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "vat"
+  },
+  {
+   "row": "qwen17_v18:q18_03451",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "wcf"
+  },
+  {
+   "row": "qwen17_v19:q19_00695",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "wcf"
+  },
+  {
+   "row": "qwen17_v18:q18_02755",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "withholding_tax"
+  },
+  {
+   "row": "qwen17_v18:q18_09372",
+   "kind": "answer",
+   "family": "ABSTAIN_H08",
+   "rule": "H08",
+   "topic": "withholding_tax"
+  },
+  {
+   "row": "qwen17:q17_01039",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U01",
+   "topic": "business_licence_levies"
+  },
+  {
+   "row": "qwen17:q17_00903",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U01",
+   "topic": "employment_terms"
+  },
+  {
+   "row": "qwen17_v20:q17_00775",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U01",
+   "topic": "nssf"
+  },
+  {
+   "row": "qwen17:q17_01107",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U01",
+   "topic": "osha"
+  },
+  {
+   "row": "qwen17:q17_00753",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U01",
+   "topic": "paye"
+  },
+  {
+   "row": "qwen17_v20:q17_00953",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U01",
+   "topic": "tax_administration"
+  },
+  {
+   "row": "qwen17:q17_01009",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U01",
+   "topic": "withholding_tax"
+  },
+  {
+   "row": "qwen17:q17_00917",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U02",
+   "topic": "company_registration"
+  },
+  {
+   "row": "qwen17:q17_00886",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U02",
+   "topic": "efd"
+  },
+  {
+   "row": "qwen17:q17_01086",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U02",
+   "topic": "non_citizen_rules"
+  },
+  {
+   "row": "qwen17:q17_00796",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U02",
+   "topic": "nssf"
+  },
+  {
+   "row": "qwen17:q17_00740",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U02",
+   "topic": "sdl"
+  },
+  {
+   "row": "qwen17:q17_00961",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U02",
+   "topic": "tax_administration"
+  },
+  {
+   "row": "qwen17:q17_01120",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U02",
+   "topic": "trademarks_ip"
+  },
+  {
+   "row": "qwen17_v20:q17_00805",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U02",
+   "topic": "wcf"
+  },
+  {
+   "row": "qwen17_v20:q17_01017",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U02",
+   "topic": "withholding_tax"
+  },
+  {
+   "row": "qwen17:q17_01261",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U05",
+   "topic": "paye"
+  },
+  {
+   "row": "qwen17:q17_01256",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U05",
+   "topic": "tax_administration"
+  },
+  {
+   "row": "qwen17:q17_08079",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U05",
+   "topic": "wcf"
+  },
+  {
+   "row": "qwen17:q17_08616",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U07",
+   "topic": "nssf"
+  },
+  {
+   "row": "qwen17:q17_08621",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U07",
+   "topic": "sdl"
+  },
+  {
+   "row": "qwen17_v20:q17_08517",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U07",
+   "topic": "tax_administration"
+  },
+  {
+   "row": "qwen17:q17_08598",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U07",
+   "topic": "vat"
+  },
+  {
+   "row": "qwen17:q17_08549",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U07",
+   "topic": "wcf"
+  },
+  {
+   "row": "qwen17:q17_00088",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U08",
+   "topic": "paye"
+  },
+  {
+   "row": "qwen17_v20:q17_00643",
+   "kind": "understand",
+   "family": "U",
+   "rule": "U08",
+   "topic": "vat"
+  }
+ ]
+}

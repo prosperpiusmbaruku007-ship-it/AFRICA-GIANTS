@@ -18,6 +18,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import build_v21_reserve as R  # noqa: E402
 import design_v21 as DS  # noqa: E402
+import v21_index as IX  # noqa: E402
 import v21_reserve_fit as V  # noqa: E402
 
 REPLIES = os.path.join(REPO, "docs", "v21_renewed_replies.json")
@@ -126,6 +127,7 @@ def build():
                 break
         if not done:
             refused["no_free_cell:" + "+".join(sorted(blocked))] += 1
+    IX.refuse_unfrozen(rows)
     order = {f: i for i, f in enumerate(DS.FAMILIES)}
     rows.sort(key=lambda r: (order[r["v21_family"]], r["id"]))
     rep = {"what": "v21 reply-renewed DRAFTS (scripts/qwen17/build_v21_renewed.py): old question, new reply from the current fact; counts as NEW; not in any dataset until its gate read", "rows": len(rows), "real_user": sum(r["v21_real_user"] for r in rows), "replies_written": len(replies),

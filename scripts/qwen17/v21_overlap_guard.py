@@ -43,8 +43,10 @@ def read_dev(repo=REPO, files=None, refs=REFS):
         if raw is None:
             raise DevUnavailable(name)
         raw = raw.replace(b"\r\n", b"\n")
-        got = json.loads(raw.decode("utf-8"))["items"]
-        if not got or not all(x.get("item_id") and x.get("question") for x in got):
+        d = json.loads(raw.decode("utf-8"))
+        got = d["items"]
+        none_waits = name == "new_dev_waiting" and got == [] and str(d.get("status")).startswith("none:")      # T4 empties this file, and says so, once its items are built into the main set
+        if not (got or none_waits) or not all(x.get("item_id") and x.get("question") for x in got):
             raise DevUnavailable(name + ": empty or malformed")
         items.update({x["item_id"]: x["question"] for x in got})
         pins[name] = {"path": path, "items": len(got), "sha256": hashlib.sha256(raw).hexdigest(), "from": src}

@@ -49,6 +49,18 @@ def test_a_missing_or_broken_dev_is_never_a_pass_and_never_quoted(tmp_path):
     assert r.returncode == 2 and "not a pass" in r.stdout and "zebra" not in r.stdout + r.stderr
 
 
+def test_only_the_waiting_set_may_be_empty_and_only_when_its_file_says_so(tmp_path):
+    f = {"new_dev": "a.json", "new_dev_waiting": "w.json"}
+    put = lambda n, d: (tmp_path / n).write_text(json.dumps(d), encoding="utf-8")  # noqa: E731
+    main_set, none = {"items": [{"item_id": "dv_1", "question": "swali"}]}, {"items": [], "status": "none: built at the index freeze"}
+    put("a.json", main_set), put("w.json", none)
+    assert O.read_dev(str(tmp_path), f, ())[1]["new_dev_waiting"]["items"] == 0
+    for a, w in ((main_set, {"items": []}), (main_set, {"items": [], "status": "WAITING"}), (main_set, {"items": [{}], "status": "none: x"}), (none, none)):
+        put("a.json", a), put("w.json", w)
+        with pytest.raises(O.DevUnavailable):
+            O.read_dev(str(tmp_path), f, ())
+
+
 def test_the_committed_hits_are_current_and_a_changed_source_refuses(tmp_path):
     h = V.load_hits()
     with open(V.HITS, encoding="utf-8") as f:

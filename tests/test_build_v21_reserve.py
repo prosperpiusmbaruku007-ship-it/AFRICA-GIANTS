@@ -80,8 +80,8 @@ def test_a_carried_row_is_byte_for_byte_and_a_re_render_changes_only_the_facts(r
 
 
 def test_every_shown_fact_is_a_current_index_row_and_is_pinned(rows):
-    from scripts.precompute_rag_embeddings import build_fact_texts
-    texts = set(build_fact_texts()[0])
+    import v21_index as IX
+    texts = set(IX.load().values())                                                                         # the FROZEN v21 index, not the served one (founder, 2026-12-29)
     w = [r for r in rows if r["kind"] == "answer"]
     for r in w:
         shown = [ln.split(". ", 1)[1] for ln in FACTS.search(r["messages"][1]["content"]).group(1).split("\n")]
@@ -96,5 +96,36 @@ def test_do_not_carry_rows_are_absent_and_the_counts_match_the_report_and_the_fi
     rep = json.load(open(os.path.join(R.PARTS, "reserve_report.json"), encoding="utf-8"))
     assert rep["rows"] == len(rows) and rep["families"] == json.loads(json.dumps(R.counts(rows)))
     fit = json.load(open(V.OUT, encoding="utf-8"))["modes"]["strict"]["families"]
+    out = collections.Counter(s["family"] for s in R.load_swaps())                                           # the formal rows that left for new real-user rows (founder, 2026-12-29, C)
+    assert set(out) == {"U", "ABSTAIN_H08"}
     for f, c in rep["families"].items():
-        assert (c["carried"], c["re_rendered"], c["real_user"], c["still_to_write"]) == (fit[f]["carried_byte_for_byte"], fit[f]["re_rendered"], fit[f]["real_user_filled"], fit[f]["new"]), f
+        assert (c["carried"] + c["re_rendered"] + out[f], c["real_user"], c["still_to_write"] - out[f]) == (fit[f]["carried_byte_for_byte"] + fit[f]["re_rendered"], fit[f]["real_user_filled"], fit[f]["new"]), f
+        if not out[f]:
+            assert (c["carried"], c["re_rendered"]) == (fit[f]["carried_byte_for_byte"], fit[f]["re_rendered"]), f
+
+
+def _swap_rows():
+    base = {"kind": "understand", "v21_family": "U", "rule_id": "U01", "topic": "vat", "v21_real_user": False}
+    return [dict(base, v21_from="v17:a"), dict(base, v21_from="v17:b", v21_real_user=True), dict(base, v21_from="v17:c")]
+
+
+def test_a_named_formal_row_leaves_and_nothing_else():
+    s = {"row": "v17:a", "kind": "understand", "family": "U", "rule": "U01", "topic": "vat"}
+    assert [r["v21_from"] for r in R.swap_out(_swap_rows(), [s])] == ["v17:b", "v17:c"]
+    assert R.swap_out(_swap_rows(), []) == _swap_rows()
+
+
+@pytest.mark.parametrize("change", [{"row": "v17:zzz"}, {"row": "v17:b"}, {"rule": "U02"}, {"topic": "sdl"}, {"family": "RT"}, {"kind": "answer"}, "twice"])
+def test_a_swap_that_is_not_a_formal_row_of_that_cell_is_refused(change):
+    s = {"row": "v17:a", "kind": "understand", "family": "U", "rule": "U01", "topic": "vat"}
+    with pytest.raises(ValueError, match="not a formal reserve row"):
+        R.swap_out(_swap_rows(), [s, dict(s)] if change == "twice" else [dict(s, **change)])
+
+
+def test_every_swapped_cell_has_its_new_real_user_rows(rows):
+    """each formal row that left is made good by a new real-user row of the same family, rule and topic."""
+    new = [r for n in ("new_understand.jsonl", "new_writer.jsonl") for r in _rows(os.path.join("drafts", n))]
+    have = collections.Counter((r["v21_family"], r["rule_id"], r["topic"]) for r in new if r["v21_real_user"])
+    need = collections.Counter((s["family"], s["rule"], s["topic"]) for s in R.load_swaps())
+    assert sum(need.values()) == 48 and {k: (n, have[k]) for k, n in need.items() if have[k] < n} == {}
+    assert not {s["row"] for s in R.load_swaps()} & {r["v21_from"] for r in rows if r["v21_family"] in ("U", "ABSTAIN_H08")}

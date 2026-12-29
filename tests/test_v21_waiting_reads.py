@@ -10,6 +10,7 @@ import pytest
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
 import v21_abstain_reads as AR  # noqa: E402
+import v21_index as IX  # noqa: E402
 import v21_waiting as WT  # noqa: E402
 
 W = {hashlib.sha256(b"ukweli unaosubiri").hexdigest(): "k1"}
@@ -37,16 +38,19 @@ def test_a_damaged_list_is_an_error_and_a_frozen_one_waits_for_nothing(tmp_path)
             assert WT.load(str(p)) == want
 
 
-def test_the_committed_report_is_current_and_the_list_is_not_empty():
-    assert len(WT.load()) >= 40
+def test_the_committed_list_has_ended_and_the_report_is_current():
+    assert WT.load() == {} and len(WT.listed()) >= 40
     assert WT.main(["--check"]) == 0
 
 
-def test_from_batch_02_no_distractor_waits():
+def test_from_batch_02_no_distractor_came_from_the_list():
     with open(AR.DRAFT, encoding="utf-8") as f:
         rows = [json.loads(ln) for ln in f]
-    late = [r for r in rows if not r["v21_from"].split(":")[0].endswith("_01") and r["v21_waiting"]]
-    assert all(set(r["v21_waiting"]) <= set((r["v21_answering_key"] or "").split("+")) for r in late), late[:1]
+    T = IX.load()
+    on = {T[k]: k for k in WT.listed() if k in T}
+    late = [r for r in rows if r["v21_from"].split(":")[0] in IX.PRE_FREEZE and not r["v21_from"].split(":")[0].endswith("_01")]
+    named = lambda r: set((r["v21_answering_key"] or "").split("+")) | ({f for f in on.values() if r["v21_family"] == "ABSTAIN_GROUP"})  # noqa: E731
+    assert len(late) > 500 and not [r["v21_from"] for r in late if {on[f] for f in r["facts"] if f in on} - named(r)]
 
 
 def test_an_unread_or_changed_abstain_batch_is_named():

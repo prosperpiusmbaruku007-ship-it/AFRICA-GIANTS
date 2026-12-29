@@ -51,11 +51,12 @@ def test_a_question_figure_alone_does_not_pass_without_an_equation():
 
 
 def test_order_of_operations_chains_and_division_by_zero():
-    assert EQ.equations("TZS 20,000 + 20% × TZS 120,000 = TZS 44,000")[0][2] is True
-    assert EQ.equations("TZS 20,000 + 20% × TZS 120,000 = TZS 28,000")[0][2] is False
-    assert EQ.equations("10 ÷ 0 = 10")[0][2] is False
+    fact = ["TZS 20,000 + 20% ya kinachozidi; 120,000"]
+    assert EQ.check("", fact, "TZS 20,000 + 20% × TZS 120,000 = TZS 44,000") == ({"44000", "20000", "120000", "20"}, None)
+    assert EQ.check("", fact, "TZS 20,000 + 20% × TZS 120,000 = TZS 28,000")[1]
+    assert EQ.check("nina 10 na 0", [], "10 ÷ 0 = 10")[1]
     got, why = EQ.check("nina 9", ["7 na 3"], "9 − 7 = 2, kisha 3 × 2 = 6.")
-    assert why is None and got == {"2", "6"}
+    assert why is None and {"2", "6"} <= got
 
 
 def test_the_committed_v20_dataset_gets_the_same_verdicts_as_before():
@@ -77,3 +78,24 @@ def test_a_band_row_quoted_from_the_fact_is_a_range_not_a_subtraction():
     assert EQ.check("PAYE", [fact], fact) == (set(), None)
     assert EQ.check("PAYE", [fact], "520,000-270,000 = 8% ya kinachozidi 270,000.")[1]                     # not the fact's own text
     assert EQ.check("PAYE", ["270,001 - 520,000 = 8%"], "270,001 - 520,000 = 8%")[1]                       # a spaced minus is a subtraction even when quoted
+
+
+def test_the_audit_uses_productions_own_function():
+    """what the audit proves, production's figure checker accepts, and the other way round: one function (chike.worked_equation), founder 2026-12-29."""
+    from chike import worked_equation as WE
+    for reply, ok in ((GOOD, True), (GOOD.replace("150,000", "160,000"), False), ("10 × TZS 60,000,000 = TZS 600,000,000", False)):
+        got, why = EQ.check(Q, F, reply)
+        assert (why is None) == ok and ({"150000"} <= WE.settle(reply, [Q] + F)[0]) == ok
+    assert EQ.check("wafanyakazi 5", ["ada ni TZS 1,000"], "5% × TZS 1,000 = TZS 50")[1], "5 people are not a rate of 5%"
+
+
+def test_every_compute_row_passes_production_too():
+    import json
+    from chike import worked_equation as WE
+    n = 0
+    with open(os.path.join(REPO, "datasets", "v21_parts", "drafts", "new_writer.jsonl"), encoding="utf-8") as f:
+        for r in map(json.loads, f):
+            if r["v21_family"] == "COMPUTE":
+                n += 1
+                assert EQ.check(r["question"], r["facts"], r["answer"])[1] is None and WE.settle(r["answer"], [r["question"]] + r["facts"])[0], r["v21_from"]
+    assert n >= 140

@@ -32,8 +32,8 @@ def family(key):
 
 
 class Checker:
-    def __init__(self):
-        self.T, self.key_of, self.DECL, self.DS, self.flag, self.ANS = _audit_module().setup()
+    def __init__(self, texts=None):
+        self.T, self.key_of, self.DECL, self.DS, self.flag, self.ANS = _audit_module().setup(texts)
 
     def declared(self, authored_id, source=None):
         ks = set(self.DECL.get(authored_id) or []) if authored_id else set()

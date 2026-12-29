@@ -118,14 +118,21 @@ def test_the_gate_checks_the_g0_signature_first(monkeypatch):
 ONLY_BY_ADDRESS = "SDL ni asilimia ngapi kaka"
 
 
-def test_the_address_word_cap_refuses_above_20_percent_and_passes_at_it():
+def test_address_word_rows_beyond_20_percent_are_counted_as_formal():
+    """founder 2026-12-29 (D): a measuring rule. The rows stay; only the floor sees fewer real-user rows."""
     assert F.address_only(ONLY_BY_ADDRESS, LEX) and not F.address_only(REAL, LEX) and not F.address_only(FORMAL, LEX)
     assert not F.address_only(REAL + " kaka", LEX)                                                # real-user without the word too
 
-    def fam(k):
-        return [{"id": str(i), "v21_family": "CV", "topic": TOPICS[0], "question": ONLY_BY_ADDRESS if i < k else REAL} for i in range(100)]
-    assert F.problems(fam(20), LEX) == []
-    p = F.problems(fam(21), LEX)
-    assert len(p) == 1 and "21 of 100" in p[0] and "address word" in p[0]
+    def fam(address, real, formal):
+        return [{"id": str(i), "v21_family": "CV", "topic": TOPICS[0], "question": q} for i, q in enumerate([ONLY_BY_ADDRESS] * address + [REAL] * real + [FORMAL] * formal)]
+    m = lambda *a: F.measure(fam(*a), LEX)["family:CV"]  # noqa: E731
+    assert (m(12, 48, 40)["raw"], m(12, 48, 40)["real_user"]) == (60, 60)                          # exactly 20% of 60: all count
+    assert (m(13, 47, 40)["raw"], m(13, 47, 40)["real_user"]) == (60, 59)                          # one more: one counts as formal
+    assert m(60, 0, 0)["real_user"] == 12
+    x = m(20, 40, 40)
+    assert (x["raw_share"], x["share"], x["floor"], x["ok"]) == (60.0, 52.0, 54, False)             # raw above the floor, capped below it
+    p = F.problems(fam(20, 40, 40), LEX)
+    assert len(p) == 1 and "52 of 100" in p[0] and "8 more only by an address word" in p[0]
     with pytest.raises(SystemExit):
-        F.require_register_floors(fam(21), LEX)
+        F.require_register_floors(fam(20, 40, 40), LEX)
+    assert F.problems(fam(30, 60, 0), LEX) == []                                                   # a third by address words alone, and still above the floor: no refusal

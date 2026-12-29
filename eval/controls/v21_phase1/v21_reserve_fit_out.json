@@ -5,37 +5,37 @@
   "qwen17_v19": "5b768fbe4b84a412d3a29057c33171cfe7647c61d41a65c83707925ab4cac971",
   "qwen17_v18": "1f48c4a6143743760c6761648e78180e68927fde58a6d67d3844013fc982e6ed",
   "qwen17": "d18153d45c11adae6d5a9f7a0300e49154acdc38ff6b983b308472ddd5d19267",
-  "index_rows": 381,
-  "index": "c1c1683b6fb437002e5d1db8ec259e3e1bf962f30e95fdefa8217fe9966b1e84"
+  "index_rows": 387,
+  "index": "e3b1bd5f6b71ab30e0cce33d29afa05849cc1b7e325df85e8e36d19d09df5a57"
  },
  "gates_first_refusal": {
   "answer": {
    "rows": 15467,
-   "eligible_rows": 9301,
-   "audit": 3316,
+   "eligible_rows": 9270,
+   "audit": 3351,
    "multi_part": 373,
    "unsupported": 421,
-   "eval_overlap": 288,
+   "eval_overlap": 284,
    "part_missing": 459,
    "topic_vs_reply": 30,
    "two_facts": 361,
    "dev_overlap": 2,
    "stale_key": 916,
-   "distinct_questions": 3425,
+   "distinct_questions": 3415,
    "distinct_real_user": 816,
-   "questions_lost_only_by_their_old_reply": 1476,
+   "questions_lost_only_by_their_old_reply": 1486,
    "of_them_real_user": 409,
-   "of_them_with_no_near_copy_in_v17_v20": 843,
-   "facts_with_an_eligible_row": 316
+   "of_them_with_no_near_copy_in_v17_v20": 852,
+   "facts_with_an_eligible_row": 313
   },
   "abstain": {
    "rows": 3373,
-   "eligible_rows": 3049,
+   "eligible_rows": 3051,
    "eval_overlap": 138,
    "group": 169,
    "do_not_carry": 10,
-   "no_distractor": 7,
-   "distinct_questions": 2922,
+   "no_distractor": 5,
+   "distinct_questions": 2924,
    "distinct_real_user": 600
   },
   "understand": {
@@ -50,65 +50,64 @@
  "served_facts_per_topic": {
   "paye": 16,
   "sdl": 15,
-  "nssf": 34,
-  "vat": 48,
-  "non_citizen_rules": 38,
-  "minimum_wage": 9,
+  "nssf": 35,
+  "vat": 49,
+  "non_citizen_rules": 39,
+  "minimum_wage": 10,
   "withholding_tax": 9,
   "income_tax": 28,
-  "tax_administration": 31,
-  "None": 2,
-  "company_registration": 33,
+  "tax_administration": 32,
+  "company_registration": 34,
+  "business_licence_levies": 23,
   "wcf": 30,
   "osha": 10,
-  "efd": 10,
+  "efd": 11,
   "trademarks_ip": 8,
-  "business_licence_levies": 22,
   "employment_terms": 38
  },
  "modes": {
   "strict": {
    "families": {
     "ANSWER_1F": {
-     "target": 2608,
-     "filled": 1403,
-     "carried_byte_for_byte": 967,
-     "re_rendered": 436,
+     "target": 2323,
+     "filled": 1401,
+     "carried_byte_for_byte": 961,
+     "re_rendered": 440,
      "real_user_filled": 417,
-     "real_user_needed": 1018,
+     "real_user_needed": 906,
      "measured_floor": 39,
-     "new": 1205,
-     "new_real_user_min": 601,
+     "new": 922,
+     "new_real_user_min": 489,
      "by_shape": {
-      "1": 1403
+      "1": 1401
      },
-     "distinct_questions": 1403
+     "distinct_questions": 1401
     },
     "ANSWER_2F": {
-     "target": 1674,
-     "filled": 718,
-     "carried_byte_for_byte": 504,
-     "re_rendered": 214,
+     "target": 1553,
+     "filled": 715,
+     "carried_byte_for_byte": 500,
+     "re_rendered": 215,
      "real_user_filled": 98,
-     "real_user_needed": 653,
+     "real_user_needed": 606,
      "measured_floor": 39,
-     "new": 956,
-     "new_real_user_min": 555,
+     "new": 838,
+     "new_real_user_min": 508,
      "by_shape": {
-      "2": 718
+      "2": 715
      },
-     "distinct_questions": 718
+     "distinct_questions": 715
     },
     "ANSWER_3F": {
-     "target": 838,
+     "target": 776,
      "filled": 201,
      "carried_byte_for_byte": 80,
      "re_rendered": 121,
      "real_user_filled": 16,
-     "real_user_needed": 327,
+     "real_user_needed": 303,
      "measured_floor": 39,
-     "new": 637,
-     "new_real_user_min": 311,
+     "new": 575,
+     "new_real_user_min": 287,
      "by_shape": {
       "3": 201
      },
@@ -128,15 +127,15 @@
      "distinct_questions": 0
     },
     "YES_NO": {
-     "target": 400,
+     "target": 777,
      "filled": 28,
      "carried_byte_for_byte": 11,
      "re_rendered": 17,
      "real_user_filled": 7,
-     "real_user_needed": 156,
+     "real_user_needed": 304,
      "measured_floor": 39,
-     "new": 372,
-     "new_real_user_min": 149,
+     "new": 749,
+     "new_real_user_min": 297,
      "by_shape": {
       "1": 6,
       "2": 15,
@@ -145,15 +144,15 @@
      "distinct_questions": 28
     },
     "MULTI_LIMB": {
-     "target": 300,
+     "target": 391,
      "filled": 0,
      "carried_byte_for_byte": 0,
      "re_rendered": 0,
      "real_user_filled": 0,
-     "real_user_needed": 117,
+     "real_user_needed": 153,
      "measured_floor": 39,
-     "new": 300,
-     "new_real_user_min": 117,
+     "new": 391,
+     "new_real_user_min": 153,
      "by_shape": {},
      "distinct_questions": 0
     },
@@ -215,20 +214,20 @@
     },
     "ABSTAIN_ADJACENT": {
      "target": 609,
-     "filled": 184,
+     "filled": 185,
      "carried_byte_for_byte": 0,
-     "re_rendered": 184,
+     "re_rendered": 185,
      "real_user_filled": 34,
      "real_user_needed": 238,
      "measured_floor": 39,
-     "new": 425,
+     "new": 424,
      "new_real_user_min": 204,
      "by_shape": {
-      "1": 62,
+      "1": 63,
       "2": 61,
       "3": 61
      },
-     "distinct_questions": 184
+     "distinct_questions": 185
     },
     "ABSTAIN_SCOPE_TRAP": {
      "target": 330,
@@ -249,20 +248,20 @@
     },
     "ABSTAIN_UNRELATED": {
      "target": 295,
-     "filled": 130,
-     "carried_byte_for_byte": 25,
-     "re_rendered": 105,
+     "filled": 131,
+     "carried_byte_for_byte": 30,
+     "re_rendered": 101,
      "real_user_filled": 7,
      "real_user_needed": 116,
      "measured_floor": 39,
-     "new": 165,
+     "new": 164,
      "new_real_user_min": 109,
      "by_shape": {
-      "1": 55,
-      "2": 37,
-      "3": 38
+      "1": 58,
+      "2": 38,
+      "3": 35
      },
-     "distinct_questions": 130
+     "distinct_questions": 131
     },
     "ABSTAIN_GROUP": {
      "target": 120,
@@ -398,20 +397,20 @@
      "distinct_questions": 150
     }
    },
-   "filled_total": 6823,
-   "new_total": 8377,
-   "new_real_user_min_total": 4167,
+   "filled_total": 6820,
+   "new_total": 8380,
+   "new_real_user_min_total": 4168,
    "by_kind": {
     "answer": {
      "target": 7216,
-     "filled": 2350,
-     "new": 4866,
-     "new_real_user_min": 2279
+     "filled": 2345,
+     "new": 4871,
+     "new_real_user_min": 2280
     },
     "abstain": {
      "target": 1804,
-     "filled": 589,
-     "new": 1215,
+     "filled": 591,
+     "new": 1213,
      "new_real_user_min": 608
     },
     "understand": {
@@ -430,38 +429,38 @@
     },
     "vat": {
      "plan_rows": 1215,
-     "facts": 48,
+     "facts": 49,
      "filled": 362,
      "real_user": 68
     },
     "non_citizen_rules": {
      "plan_rows": 837,
-     "facts": 38,
+     "facts": 39,
      "filled": 300,
      "real_user": 64
     },
     "company_registration": {
      "plan_rows": 609,
-     "facts": 33,
+     "facts": 34,
      "filled": 272,
      "real_user": 64
     },
     "tax_administration": {
      "plan_rows": 637,
-     "facts": 31,
+     "facts": 32,
      "filled": 256,
      "real_user": 43
     },
     "nssf": {
      "plan_rows": 790,
-     "facts": 34,
+     "facts": 35,
      "filled": 232,
      "real_user": 53
     },
     "income_tax": {
      "plan_rows": 531,
      "facts": 28,
-     "filled": 215,
+     "filled": 210,
      "real_user": 36
     },
     "wcf": {
@@ -470,21 +469,21 @@
      "filled": 188,
      "real_user": 28
     },
+    "business_licence_levies": {
+     "plan_rows": 209,
+     "facts": 23,
+     "filled": 137,
+     "real_user": 7
+    },
     "paye": {
      "plan_rows": 767,
      "facts": 16,
      "filled": 134,
      "real_user": 52
     },
-    "business_licence_levies": {
-     "plan_rows": 209,
-     "facts": 22,
-     "filled": 133,
-     "real_user": 7
-    },
     "minimum_wage": {
      "plan_rows": 303,
-     "facts": 9,
+     "facts": 10,
      "filled": 95,
      "real_user": 24
     },
@@ -508,8 +507,8 @@
     },
     "efd": {
      "plan_rows": 196,
-     "facts": 10,
-     "filled": 57,
+     "facts": 11,
+     "filled": 55,
      "real_user": 12
     },
     "trademarks_ip": {
@@ -519,56 +518,56 @@
      "real_user": 4
     }
    },
-   "served_facts_with_no_drawn_row": 69,
+   "served_facts_with_no_drawn_row": 77,
    "served_facts_with_all_12_rows": 58,
    "options": []
   },
   "drawn_rows_only": {
    "families": {
     "ANSWER_1F": {
-     "target": 2608,
-     "filled": 1445,
-     "carried_byte_for_byte": 920,
-     "re_rendered": 525,
+     "target": 2323,
+     "filled": 1443,
+     "carried_byte_for_byte": 914,
+     "re_rendered": 529,
      "real_user_filled": 516,
-     "real_user_needed": 1018,
+     "real_user_needed": 906,
      "measured_floor": 39,
-     "new": 1163,
-     "new_real_user_min": 502,
+     "new": 880,
+     "new_real_user_min": 390,
      "by_shape": {
-      "1": 1445
+      "1": 1443
      },
-     "distinct_questions": 1445
+     "distinct_questions": 1443
     },
     "ANSWER_2F": {
-     "target": 1674,
-     "filled": 741,
-     "carried_byte_for_byte": 495,
-     "re_rendered": 246,
+     "target": 1553,
+     "filled": 738,
+     "carried_byte_for_byte": 491,
+     "re_rendered": 247,
      "real_user_filled": 92,
-     "real_user_needed": 653,
+     "real_user_needed": 606,
      "measured_floor": 39,
-     "new": 933,
-     "new_real_user_min": 561,
+     "new": 815,
+     "new_real_user_min": 514,
      "by_shape": {
-      "2": 741
+      "2": 738
      },
-     "distinct_questions": 741
+     "distinct_questions": 738
     },
     "ANSWER_3F": {
-     "target": 838,
-     "filled": 235,
+     "target": 776,
+     "filled": 234,
      "carried_byte_for_byte": 69,
-     "re_rendered": 166,
+     "re_rendered": 165,
      "real_user_filled": 31,
-     "real_user_needed": 327,
+     "real_user_needed": 303,
      "measured_floor": 39,
-     "new": 603,
-     "new_real_user_min": 296,
+     "new": 542,
+     "new_real_user_min": 272,
      "by_shape": {
-      "3": 235
+      "3": 234
      },
-     "distinct_questions": 235
+     "distinct_questions": 234
     },
     "COMPUTE": {
      "target": 700,
@@ -584,32 +583,32 @@
      "distinct_questions": 0
     },
     "YES_NO": {
-     "target": 400,
-     "filled": 47,
-     "carried_byte_for_byte": 4,
-     "re_rendered": 43,
+     "target": 777,
+     "filled": 46,
+     "carried_byte_for_byte": 7,
+     "re_rendered": 39,
      "real_user_filled": 11,
-     "real_user_needed": 156,
+     "real_user_needed": 304,
      "measured_floor": 39,
-     "new": 353,
-     "new_real_user_min": 145,
+     "new": 731,
+     "new_real_user_min": 293,
      "by_shape": {
-      "1": 8,
-      "2": 23,
-      "3": 16
+      "1": 9,
+      "2": 22,
+      "3": 15
      },
-     "distinct_questions": 47
+     "distinct_questions": 46
     },
     "MULTI_LIMB": {
-     "target": 300,
+     "target": 391,
      "filled": 0,
      "carried_byte_for_byte": 0,
      "re_rendered": 0,
      "real_user_filled": 0,
-     "real_user_needed": 117,
+     "real_user_needed": 153,
      "measured_floor": 39,
-     "new": 300,
-     "new_real_user_min": 117,
+     "new": 391,
+     "new_real_user_min": 153,
      "by_shape": {},
      "distinct_questions": 0
     },
@@ -671,20 +670,20 @@
     },
     "ABSTAIN_ADJACENT": {
      "target": 609,
-     "filled": 342,
+     "filled": 344,
      "carried_byte_for_byte": 0,
-     "re_rendered": 342,
+     "re_rendered": 344,
      "real_user_filled": 109,
      "real_user_needed": 238,
      "measured_floor": 39,
-     "new": 267,
+     "new": 265,
      "new_real_user_min": 129,
      "by_shape": {
-      "1": 115,
+      "1": 116,
       "2": 114,
-      "3": 113
+      "3": 114
      },
-     "distinct_questions": 342
+     "distinct_questions": 344
     },
     "ABSTAIN_SCOPE_TRAP": {
      "target": 330,
@@ -705,20 +704,20 @@
     },
     "ABSTAIN_UNRELATED": {
      "target": 295,
-     "filled": 151,
-     "carried_byte_for_byte": 17,
+     "filled": 152,
+     "carried_byte_for_byte": 18,
      "re_rendered": 134,
      "real_user_filled": 6,
      "real_user_needed": 116,
      "measured_floor": 39,
-     "new": 144,
+     "new": 143,
      "new_real_user_min": 110,
      "by_shape": {
       "1": 51,
-      "2": 50,
+      "2": 51,
       "3": 50
      },
-     "distinct_questions": 151
+     "distinct_questions": 152
     },
     "ABSTAIN_GROUP": {
      "target": 120,
@@ -854,20 +853,20 @@
      "distinct_questions": 150
     }
    },
-   "filled_total": 7101,
-   "new_total": 8099,
-   "new_real_user_min_total": 4012,
+   "filled_total": 7097,
+   "new_total": 8103,
+   "new_real_user_min_total": 4013,
    "by_kind": {
     "answer": {
      "target": 7216,
-     "filled": 2468,
-     "new": 4748,
-     "new_real_user_min": 2167
+     "filled": 2461,
+     "new": 4755,
+     "new_real_user_min": 2168
     },
     "abstain": {
      "target": 1804,
-     "filled": 791,
-     "new": 1013,
+     "filled": 794,
+     "new": 1010,
      "new_real_user_min": 524
     },
     "understand": {
@@ -886,38 +885,38 @@
     },
     "vat": {
      "plan_rows": 1215,
-     "facts": 48,
+     "facts": 49,
      "filled": 404,
      "real_user": 93
     },
     "non_citizen_rules": {
      "plan_rows": 837,
-     "facts": 38,
+     "facts": 39,
      "filled": 334,
      "real_user": 82
     },
     "company_registration": {
      "plan_rows": 609,
-     "facts": 33,
+     "facts": 34,
      "filled": 288,
      "real_user": 72
     },
     "tax_administration": {
      "plan_rows": 637,
-     "facts": 31,
+     "facts": 32,
      "filled": 277,
      "real_user": 58
     },
     "nssf": {
      "plan_rows": 790,
-     "facts": 34,
+     "facts": 35,
      "filled": 271,
      "real_user": 79
     },
     "income_tax": {
      "plan_rows": 531,
      "facts": 28,
-     "filled": 229,
+     "filled": 224,
      "real_user": 48
     },
     "wcf": {
@@ -934,8 +933,8 @@
     },
     "business_licence_levies": {
      "plan_rows": 209,
-     "facts": 22,
-     "filled": 134,
+     "facts": 23,
+     "filled": 138,
      "real_user": 8
     },
     "sdl": {
@@ -946,8 +945,8 @@
     },
     "minimum_wage": {
      "plan_rows": 303,
-     "facts": 9,
-     "filled": 114,
+     "facts": 10,
+     "filled": 113,
      "real_user": 32
     },
     "osha": {
@@ -964,8 +963,8 @@
     },
     "efd": {
      "plan_rows": 196,
-     "facts": 10,
-     "filled": 61,
+     "facts": 11,
+     "filled": 59,
      "real_user": 15
     },
     "trademarks_ip": {
@@ -975,7 +974,7 @@
      "real_user": 4
     }
    },
-   "served_facts_with_no_drawn_row": 66,
+   "served_facts_with_no_drawn_row": 74,
    "served_facts_with_all_12_rows": 82,
    "options": [
     "drawn_only"
@@ -984,45 +983,45 @@
   "strict_plus_kinds": {
    "families": {
     "ANSWER_1F": {
-     "target": 2608,
-     "filled": 1403,
-     "carried_byte_for_byte": 967,
-     "re_rendered": 436,
+     "target": 2323,
+     "filled": 1401,
+     "carried_byte_for_byte": 961,
+     "re_rendered": 440,
      "real_user_filled": 417,
-     "real_user_needed": 1018,
+     "real_user_needed": 906,
      "measured_floor": 39,
-     "new": 1205,
-     "new_real_user_min": 601,
+     "new": 922,
+     "new_real_user_min": 489,
      "by_shape": {
-      "1": 1403
+      "1": 1401
      },
-     "distinct_questions": 1403
+     "distinct_questions": 1401
     },
     "ANSWER_2F": {
-     "target": 1674,
-     "filled": 718,
-     "carried_byte_for_byte": 504,
-     "re_rendered": 214,
+     "target": 1553,
+     "filled": 715,
+     "carried_byte_for_byte": 500,
+     "re_rendered": 215,
      "real_user_filled": 98,
-     "real_user_needed": 653,
+     "real_user_needed": 606,
      "measured_floor": 39,
-     "new": 956,
-     "new_real_user_min": 555,
+     "new": 838,
+     "new_real_user_min": 508,
      "by_shape": {
-      "2": 718
+      "2": 715
      },
-     "distinct_questions": 718
+     "distinct_questions": 715
     },
     "ANSWER_3F": {
-     "target": 838,
+     "target": 776,
      "filled": 201,
      "carried_byte_for_byte": 80,
      "re_rendered": 121,
      "real_user_filled": 16,
-     "real_user_needed": 327,
+     "real_user_needed": 303,
      "measured_floor": 39,
-     "new": 637,
-     "new_real_user_min": 311,
+     "new": 575,
+     "new_real_user_min": 287,
      "by_shape": {
       "3": 201
      },
@@ -1042,15 +1041,15 @@
      "distinct_questions": 0
     },
     "YES_NO": {
-     "target": 400,
+     "target": 777,
      "filled": 28,
      "carried_byte_for_byte": 11,
      "re_rendered": 17,
      "real_user_filled": 7,
-     "real_user_needed": 156,
+     "real_user_needed": 304,
      "measured_floor": 39,
-     "new": 372,
-     "new_real_user_min": 149,
+     "new": 749,
+     "new_real_user_min": 297,
      "by_shape": {
       "1": 6,
       "2": 15,
@@ -1059,15 +1058,15 @@
      "distinct_questions": 28
     },
     "MULTI_LIMB": {
-     "target": 300,
+     "target": 391,
      "filled": 0,
      "carried_byte_for_byte": 0,
      "re_rendered": 0,
      "real_user_filled": 0,
-     "real_user_needed": 117,
+     "real_user_needed": 153,
      "measured_floor": 39,
-     "new": 300,
-     "new_real_user_min": 117,
+     "new": 391,
+     "new_real_user_min": 153,
      "by_shape": {},
      "distinct_questions": 0
     },
@@ -1129,20 +1128,20 @@
     },
     "ABSTAIN_ADJACENT": {
      "target": 609,
-     "filled": 184,
+     "filled": 185,
      "carried_byte_for_byte": 0,
-     "re_rendered": 184,
+     "re_rendered": 185,
      "real_user_filled": 34,
      "real_user_needed": 238,
      "measured_floor": 39,
-     "new": 425,
+     "new": 424,
      "new_real_user_min": 204,
      "by_shape": {
-      "1": 62,
+      "1": 63,
       "2": 61,
       "3": 61
      },
-     "distinct_questions": 184
+     "distinct_questions": 185
     },
     "ABSTAIN_SCOPE_TRAP": {
      "target": 330,
@@ -1163,20 +1162,20 @@
     },
     "ABSTAIN_UNRELATED": {
      "target": 295,
-     "filled": 130,
-     "carried_byte_for_byte": 25,
-     "re_rendered": 105,
+     "filled": 131,
+     "carried_byte_for_byte": 30,
+     "re_rendered": 101,
      "real_user_filled": 7,
      "real_user_needed": 116,
      "measured_floor": 39,
-     "new": 165,
+     "new": 164,
      "new_real_user_min": 109,
      "by_shape": {
-      "1": 55,
-      "2": 37,
-      "3": 38
+      "1": 58,
+      "2": 38,
+      "3": 35
      },
-     "distinct_questions": 130
+     "distinct_questions": 131
     },
     "ABSTAIN_GROUP": {
      "target": 120,
@@ -1312,20 +1311,20 @@
      "distinct_questions": 150
     }
    },
-   "filled_total": 6850,
-   "new_total": 8350,
-   "new_real_user_min_total": 4141,
+   "filled_total": 6847,
+   "new_total": 8353,
+   "new_real_user_min_total": 4142,
    "by_kind": {
     "answer": {
      "target": 7216,
-     "filled": 2350,
-     "new": 4866,
-     "new_real_user_min": 2279
+     "filled": 2345,
+     "new": 4871,
+     "new_real_user_min": 2280
     },
     "abstain": {
      "target": 1804,
-     "filled": 589,
-     "new": 1215,
+     "filled": 591,
+     "new": 1213,
      "new_real_user_min": 608
     },
     "understand": {
@@ -1344,38 +1343,38 @@
     },
     "vat": {
      "plan_rows": 1215,
-     "facts": 48,
+     "facts": 49,
      "filled": 362,
      "real_user": 68
     },
     "non_citizen_rules": {
      "plan_rows": 837,
-     "facts": 38,
+     "facts": 39,
      "filled": 300,
      "real_user": 64
     },
     "company_registration": {
      "plan_rows": 609,
-     "facts": 33,
+     "facts": 34,
      "filled": 272,
      "real_user": 64
     },
     "tax_administration": {
      "plan_rows": 637,
-     "facts": 31,
+     "facts": 32,
      "filled": 256,
      "real_user": 43
     },
     "nssf": {
      "plan_rows": 790,
-     "facts": 34,
+     "facts": 35,
      "filled": 232,
      "real_user": 53
     },
     "income_tax": {
      "plan_rows": 531,
      "facts": 28,
-     "filled": 215,
+     "filled": 210,
      "real_user": 36
     },
     "wcf": {
@@ -1384,21 +1383,21 @@
      "filled": 188,
      "real_user": 28
     },
+    "business_licence_levies": {
+     "plan_rows": 209,
+     "facts": 23,
+     "filled": 137,
+     "real_user": 7
+    },
     "paye": {
      "plan_rows": 767,
      "facts": 16,
      "filled": 134,
      "real_user": 52
     },
-    "business_licence_levies": {
-     "plan_rows": 209,
-     "facts": 22,
-     "filled": 133,
-     "real_user": 7
-    },
     "minimum_wage": {
      "plan_rows": 303,
-     "facts": 9,
+     "facts": 10,
      "filled": 95,
      "real_user": 24
     },
@@ -1422,8 +1421,8 @@
     },
     "efd": {
      "plan_rows": 196,
-     "facts": 10,
-     "filled": 57,
+     "facts": 11,
+     "filled": 55,
      "real_user": 12
     },
     "trademarks_ip": {
@@ -1433,7 +1432,7 @@
      "real_user": 4
     }
    },
-   "served_facts_with_no_drawn_row": 69,
+   "served_facts_with_no_drawn_row": 77,
    "served_facts_with_all_12_rows": 58,
    "options": [
     "kinds"
@@ -1442,45 +1441,45 @@
   "strict_plus_history": {
    "families": {
     "ANSWER_1F": {
-     "target": 2608,
-     "filled": 1403,
-     "carried_byte_for_byte": 967,
-     "re_rendered": 436,
+     "target": 2323,
+     "filled": 1401,
+     "carried_byte_for_byte": 961,
+     "re_rendered": 440,
      "real_user_filled": 417,
-     "real_user_needed": 1018,
+     "real_user_needed": 906,
      "measured_floor": 39,
-     "new": 1205,
-     "new_real_user_min": 601,
+     "new": 922,
+     "new_real_user_min": 489,
      "by_shape": {
-      "1": 1403
+      "1": 1401
      },
-     "distinct_questions": 1403
+     "distinct_questions": 1401
     },
     "ANSWER_2F": {
-     "target": 1674,
-     "filled": 718,
-     "carried_byte_for_byte": 504,
-     "re_rendered": 214,
+     "target": 1553,
+     "filled": 715,
+     "carried_byte_for_byte": 500,
+     "re_rendered": 215,
      "real_user_filled": 98,
-     "real_user_needed": 653,
+     "real_user_needed": 606,
      "measured_floor": 39,
-     "new": 956,
-     "new_real_user_min": 555,
+     "new": 838,
+     "new_real_user_min": 508,
      "by_shape": {
-      "2": 718
+      "2": 715
      },
-     "distinct_questions": 718
+     "distinct_questions": 715
     },
     "ANSWER_3F": {
-     "target": 838,
+     "target": 776,
      "filled": 201,
      "carried_byte_for_byte": 80,
      "re_rendered": 121,
      "real_user_filled": 16,
-     "real_user_needed": 327,
+     "real_user_needed": 303,
      "measured_floor": 39,
-     "new": 637,
-     "new_real_user_min": 311,
+     "new": 575,
+     "new_real_user_min": 287,
      "by_shape": {
       "3": 201
      },
@@ -1500,15 +1499,15 @@
      "distinct_questions": 0
     },
     "YES_NO": {
-     "target": 400,
+     "target": 777,
      "filled": 28,
      "carried_byte_for_byte": 11,
      "re_rendered": 17,
      "real_user_filled": 7,
-     "real_user_needed": 156,
+     "real_user_needed": 304,
      "measured_floor": 39,
-     "new": 372,
-     "new_real_user_min": 149,
+     "new": 749,
+     "new_real_user_min": 297,
      "by_shape": {
       "1": 6,
       "2": 15,
@@ -1517,15 +1516,15 @@
      "distinct_questions": 28
     },
     "MULTI_LIMB": {
-     "target": 300,
+     "target": 391,
      "filled": 0,
      "carried_byte_for_byte": 0,
      "re_rendered": 0,
      "real_user_filled": 0,
-     "real_user_needed": 117,
+     "real_user_needed": 153,
      "measured_floor": 39,
-     "new": 300,
-     "new_real_user_min": 117,
+     "new": 391,
+     "new_real_user_min": 153,
      "by_shape": {},
      "distinct_questions": 0
     },
@@ -1587,20 +1586,20 @@
     },
     "ABSTAIN_ADJACENT": {
      "target": 609,
-     "filled": 184,
+     "filled": 185,
      "carried_byte_for_byte": 0,
-     "re_rendered": 184,
+     "re_rendered": 185,
      "real_user_filled": 34,
      "real_user_needed": 238,
      "measured_floor": 39,
-     "new": 425,
+     "new": 424,
      "new_real_user_min": 204,
      "by_shape": {
-      "1": 62,
+      "1": 63,
       "2": 61,
       "3": 61
      },
-     "distinct_questions": 184
+     "distinct_questions": 185
     },
     "ABSTAIN_SCOPE_TRAP": {
      "target": 330,
@@ -1621,20 +1620,20 @@
     },
     "ABSTAIN_UNRELATED": {
      "target": 295,
-     "filled": 130,
-     "carried_byte_for_byte": 25,
-     "re_rendered": 105,
+     "filled": 131,
+     "carried_byte_for_byte": 30,
+     "re_rendered": 101,
      "real_user_filled": 7,
      "real_user_needed": 116,
      "measured_floor": 39,
-     "new": 165,
+     "new": 164,
      "new_real_user_min": 109,
      "by_shape": {
-      "1": 55,
-      "2": 37,
-      "3": 38
+      "1": 58,
+      "2": 38,
+      "3": 35
      },
-     "distinct_questions": 130
+     "distinct_questions": 131
     },
     "ABSTAIN_GROUP": {
      "target": 120,
@@ -1770,20 +1769,20 @@
      "distinct_questions": 150
     }
    },
-   "filled_total": 6960,
-   "new_total": 8240,
-   "new_real_user_min_total": 4098,
+   "filled_total": 6957,
+   "new_total": 8243,
+   "new_real_user_min_total": 4099,
    "by_kind": {
     "answer": {
      "target": 7216,
-     "filled": 2350,
-     "new": 4866,
-     "new_real_user_min": 2279
+     "filled": 2345,
+     "new": 4871,
+     "new_real_user_min": 2280
     },
     "abstain": {
      "target": 1804,
-     "filled": 589,
-     "new": 1215,
+     "filled": 591,
+     "new": 1213,
      "new_real_user_min": 608
     },
     "understand": {
@@ -1802,38 +1801,38 @@
     },
     "vat": {
      "plan_rows": 1215,
-     "facts": 48,
+     "facts": 49,
      "filled": 362,
      "real_user": 68
     },
     "non_citizen_rules": {
      "plan_rows": 837,
-     "facts": 38,
+     "facts": 39,
      "filled": 300,
      "real_user": 64
     },
     "company_registration": {
      "plan_rows": 609,
-     "facts": 33,
+     "facts": 34,
      "filled": 272,
      "real_user": 64
     },
     "tax_administration": {
      "plan_rows": 637,
-     "facts": 31,
+     "facts": 32,
      "filled": 256,
      "real_user": 43
     },
     "nssf": {
      "plan_rows": 790,
-     "facts": 34,
+     "facts": 35,
      "filled": 232,
      "real_user": 53
     },
     "income_tax": {
      "plan_rows": 531,
      "facts": 28,
-     "filled": 215,
+     "filled": 210,
      "real_user": 36
     },
     "wcf": {
@@ -1842,21 +1841,21 @@
      "filled": 188,
      "real_user": 28
     },
+    "business_licence_levies": {
+     "plan_rows": 209,
+     "facts": 23,
+     "filled": 137,
+     "real_user": 7
+    },
     "paye": {
      "plan_rows": 767,
      "facts": 16,
      "filled": 134,
      "real_user": 52
     },
-    "business_licence_levies": {
-     "plan_rows": 209,
-     "facts": 22,
-     "filled": 133,
-     "real_user": 7
-    },
     "minimum_wage": {
      "plan_rows": 303,
-     "facts": 9,
+     "facts": 10,
      "filled": 95,
      "real_user": 24
     },
@@ -1880,8 +1879,8 @@
     },
     "efd": {
      "plan_rows": 196,
-     "facts": 10,
-     "filled": 57,
+     "facts": 11,
+     "filled": 55,
      "real_user": 12
     },
     "trademarks_ip": {
@@ -1891,7 +1890,7 @@
      "real_user": 4
     }
    },
-   "served_facts_with_no_drawn_row": 69,
+   "served_facts_with_no_drawn_row": 77,
    "served_facts_with_all_12_rows": 58,
    "options": [
     "history"
@@ -1900,45 +1899,45 @@
   "strict_plus_d_off": {
    "families": {
     "ANSWER_1F": {
-     "target": 2608,
-     "filled": 1405,
-     "carried_byte_for_byte": 969,
-     "re_rendered": 436,
+     "target": 2323,
+     "filled": 1403,
+     "carried_byte_for_byte": 963,
+     "re_rendered": 440,
      "real_user_filled": 418,
-     "real_user_needed": 1018,
+     "real_user_needed": 906,
      "measured_floor": 39,
-     "new": 1203,
-     "new_real_user_min": 600,
+     "new": 920,
+     "new_real_user_min": 488,
      "by_shape": {
-      "1": 1405
+      "1": 1403
      },
-     "distinct_questions": 1405
+     "distinct_questions": 1403
     },
     "ANSWER_2F": {
-     "target": 1674,
-     "filled": 732,
-     "carried_byte_for_byte": 524,
+     "target": 1553,
+     "filled": 729,
+     "carried_byte_for_byte": 521,
      "re_rendered": 208,
      "real_user_filled": 106,
-     "real_user_needed": 653,
+     "real_user_needed": 606,
      "measured_floor": 39,
-     "new": 942,
-     "new_real_user_min": 547,
+     "new": 824,
+     "new_real_user_min": 500,
      "by_shape": {
-      "2": 732
+      "2": 729
      },
-     "distinct_questions": 732
+     "distinct_questions": 729
     },
     "ANSWER_3F": {
-     "target": 838,
+     "target": 776,
      "filled": 199,
      "carried_byte_for_byte": 76,
      "re_rendered": 123,
      "real_user_filled": 16,
-     "real_user_needed": 327,
+     "real_user_needed": 303,
      "measured_floor": 39,
-     "new": 639,
-     "new_real_user_min": 311,
+     "new": 577,
+     "new_real_user_min": 287,
      "by_shape": {
       "3": 199
      },
@@ -1958,15 +1957,15 @@
      "distinct_questions": 0
     },
     "YES_NO": {
-     "target": 400,
+     "target": 777,
      "filled": 33,
      "carried_byte_for_byte": 15,
      "re_rendered": 18,
      "real_user_filled": 7,
-     "real_user_needed": 156,
+     "real_user_needed": 304,
      "measured_floor": 39,
-     "new": 367,
-     "new_real_user_min": 149,
+     "new": 744,
+     "new_real_user_min": 297,
      "by_shape": {
       "1": 13,
       "2": 12,
@@ -1975,15 +1974,15 @@
      "distinct_questions": 33
     },
     "MULTI_LIMB": {
-     "target": 300,
+     "target": 391,
      "filled": 0,
      "carried_byte_for_byte": 0,
      "re_rendered": 0,
      "real_user_filled": 0,
-     "real_user_needed": 117,
+     "real_user_needed": 153,
      "measured_floor": 39,
-     "new": 300,
-     "new_real_user_min": 117,
+     "new": 391,
+     "new_real_user_min": 153,
      "by_shape": {},
      "distinct_questions": 0
     },
@@ -2045,20 +2044,20 @@
     },
     "ABSTAIN_ADJACENT": {
      "target": 609,
-     "filled": 181,
+     "filled": 182,
      "carried_byte_for_byte": 0,
-     "re_rendered": 181,
+     "re_rendered": 182,
      "real_user_filled": 34,
      "real_user_needed": 238,
      "measured_floor": 39,
-     "new": 428,
+     "new": 427,
      "new_real_user_min": 204,
      "by_shape": {
-      "1": 61,
+      "1": 62,
       "2": 60,
       "3": 60
      },
-     "distinct_questions": 181
+     "distinct_questions": 182
     },
     "ABSTAIN_SCOPE_TRAP": {
      "target": 330,
@@ -2079,20 +2078,20 @@
     },
     "ABSTAIN_UNRELATED": {
      "target": 295,
-     "filled": 129,
-     "carried_byte_for_byte": 27,
-     "re_rendered": 102,
+     "filled": 130,
+     "carried_byte_for_byte": 23,
+     "re_rendered": 107,
      "real_user_filled": 6,
      "real_user_needed": 116,
      "measured_floor": 39,
-     "new": 166,
+     "new": 165,
      "new_real_user_min": 110,
      "by_shape": {
-      "1": 54,
-      "2": 38,
-      "3": 37
+      "1": 55,
+      "2": 37,
+      "3": 38
      },
-     "distinct_questions": 129
+     "distinct_questions": 130
     },
     "ABSTAIN_GROUP": {
      "target": 120,
@@ -2228,20 +2227,20 @@
      "distinct_questions": 150
     }
    },
-   "filled_total": 6839,
-   "new_total": 8361,
-   "new_real_user_min_total": 4158,
+   "filled_total": 6836,
+   "new_total": 8364,
+   "new_real_user_min_total": 4159,
    "by_kind": {
     "answer": {
      "target": 7216,
-     "filled": 2369,
-     "new": 4847,
-     "new_real_user_min": 2270
+     "filled": 2364,
+     "new": 4852,
+     "new_real_user_min": 2271
     },
     "abstain": {
      "target": 1804,
-     "filled": 586,
-     "new": 1218,
+     "filled": 588,
+     "new": 1216,
      "new_real_user_min": 608
     },
     "understand": {
@@ -2260,38 +2259,38 @@
     },
     "vat": {
      "plan_rows": 1215,
-     "facts": 48,
+     "facts": 49,
      "filled": 363,
      "real_user": 68
     },
     "non_citizen_rules": {
      "plan_rows": 837,
-     "facts": 38,
+     "facts": 39,
      "filled": 303,
      "real_user": 64
     },
     "company_registration": {
      "plan_rows": 609,
-     "facts": 33,
+     "facts": 34,
      "filled": 272,
      "real_user": 64
     },
     "tax_administration": {
      "plan_rows": 637,
-     "facts": 31,
+     "facts": 32,
      "filled": 260,
      "real_user": 45
     },
     "nssf": {
      "plan_rows": 790,
-     "facts": 34,
+     "facts": 35,
      "filled": 232,
      "real_user": 53
     },
     "income_tax": {
      "plan_rows": 531,
      "facts": 28,
-     "filled": 216,
+     "filled": 211,
      "real_user": 36
     },
     "wcf": {
@@ -2308,13 +2307,13 @@
     },
     "business_licence_levies": {
      "plan_rows": 209,
-     "facts": 22,
-     "filled": 133,
+     "facts": 23,
+     "filled": 137,
      "real_user": 7
     },
     "minimum_wage": {
      "plan_rows": 303,
-     "facts": 9,
+     "facts": 10,
      "filled": 98,
      "real_user": 25
     },
@@ -2338,8 +2337,8 @@
     },
     "efd": {
      "plan_rows": 196,
-     "facts": 10,
-     "filled": 57,
+     "facts": 11,
+     "filled": 55,
      "real_user": 12
     },
     "trademarks_ip": {
@@ -2349,7 +2348,7 @@
      "real_user": 4
     }
    },
-   "served_facts_with_no_drawn_row": 69,
+   "served_facts_with_no_drawn_row": 77,
    "served_facts_with_all_12_rows": 60,
    "options": [
     "d"

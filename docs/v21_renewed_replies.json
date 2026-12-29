@@ -579,92 +579,92 @@
    "question": "muuzaji wa EFD halali",
    "old_row": "qwen17:q17_04790",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
-   "reply": "Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers."
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
+   "reply": "Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers."
   },
   {
    "question": "msambazji wa efd aliyeidhinishwa nawezaje kumjua",
    "old_row": "qwen17_v18:q18_04742",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
-   "reply": "Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
+   "reply": "Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
   },
   {
    "question": "nikinunua mashine ya risiti kwa mtu asiyeidhinishwa, kuna hatari gani?",
    "old_row": "qwen17_v18:q18_04738",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
    "reply": "Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
   },
   {
    "question": "nimenunua mashine ya efdkwa mtu wa mtaani, nahofia isifanye kazi",
    "old_row": "qwen17_v18:q18_04756",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
    "reply": "Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
   },
   {
    "question": "nataka kununua mashine ya EFD, nitajuaje muuzaji ni halali?",
    "old_row": "qwen17_v18:q18_04736",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
-   "reply": "Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers."
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
+   "reply": "Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers."
   },
   {
    "question": "Wauzaji wa EFD walioidhinishwa naweza kuwaona wapi?",
    "old_row": "qwen17_v18:q18_11744",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
-   "reply": "Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
+   "reply": "Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
   },
   {
    "question": "Naomba kufahamu hatua za kuhakiki uhalali wa msambazaji wa vifaa vya kutolea risiti za kielektroniki.",
    "old_row": "qwen17_v18:q18_04765",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
-   "reply": "Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
+   "reply": "Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
   },
   {
    "question": "Mkuu, mashine ya risiti ambayo jamaa anauza mtaani ni sawa kununua au nitumie wauzaji rasmi tu?",
    "old_row": "qwen17_v18:q18_04760",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
-   "reply": "Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
+   "reply": "Nunua kwa muuzaji aliyeidhinishwa na TRA tu. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
   },
   {
    "question": "Orodha ya wauzaji EFD wa kweli wapi?",
    "old_row": "qwen17_v18:q18_04751",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
-   "reply": "Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers."
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
+   "reply": "Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers."
   },
   {
    "question": "ni-verify vipi kama EFD supplier ame-approve-iwa na TRA?",
    "old_row": "qwen17_v20:q20_00203",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
-   "reply": "Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers."
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
+   "reply": "Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers."
   },
   {
    "question": "orodha ya wasambazaji wa EFD iko wapi?",
    "old_row": "qwen17_v20:q20_01156",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
-   "reply": "Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
+   "reply": "Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
   },
   {
    "question": "Where do I find the list ya EFD suppliers authorised na TRA?",
    "old_row": "qwen17_v18:q18_04758",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
-   "reply": "Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers."
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
+   "reply": "Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers."
   },
   {
    "question": "nawezaje ku-verify EFD supplier ni approved?",
    "old_row": "qwen17:q17_04792",
    "key": "efd_approved_supplier_verification",
-   "fact_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
-   "reply": "Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers."
+   "fact_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
+   "reply": "Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers."
   },
   {
    "question": "nauza mahindi kijijini, sina VAT, mauzo yangu ni madogo, natumia mashine au karatasi?",
@@ -1482,106 +1482,106 @@
    "question": "oya braza, mgeni anaweza kuendesha huduma ya mobile money?",
    "old_row": "qwen17_v18:q18_08122",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "mgeni anaruhusiwa kuendesh huduma ya mobile money",
    "old_row": "qwen17_v18:q18_08118",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "Mgeni anaweza kuwa wakala wa kupokea na kutuma pesa kwa simu kwenye kibanda?",
    "old_row": "qwen17_v18:q18_08129",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "Huduma ya M-Pesa au Tigo Pesa ya duka la mgeni, sheria ya wageni inasema nini?",
    "old_row": "qwen17_v18:q18_08134",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "rafiki yangu mgeni anataka kuendesha huduma ya mobile money hapa kwetu, sheria inasemaje?",
    "old_row": "qwen17_v18:q18_08112",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "Je, mgeni anaruhusiwa kuendesha huduma ya mobile money Tanzania?",
    "old_row": "qwen17_v20:q17_06226",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "mgen na huduma za pesa kwa simu sheria inasemaje",
    "old_row": "qwen17_v18:q18_08140",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "Naomba ufafanuzi kama asiye mzawa anaruhusiwa kutoa huduma za fedha za kidijitali kupitia simu.",
    "old_row": "qwen17_v18:q18_08126",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "wakala wa pesa za simu mgeni",
    "old_row": "qwen17_v18:q18_08144",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "mgeni anaweza kuwa agent wa mobile money?",
    "old_row": "qwen17_v20:q20_01237",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "mgeni anaweza kuwa wakala wa M-Pesa?",
    "old_row": "qwen17_v20:q20_01184",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "mgeni anaweza kufanya biashara ya pesa za simu?",
    "old_row": "qwen17_v20:q20_00250",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "mimi si raia wa Tanzania, naweza kuendesha huduma ya mobile money?",
    "old_row": "qwen17_v18:q18_08107",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "kampuni yetu ya wageni inataka kuendesha huduma ya mobile money, tunaruhusiwa?",
    "old_row": "qwen17_v18:q18_08109",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Hapana. Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "mobile money wageni GN 487A",
    "old_row": "qwen17_v18:q18_08120",
    "key": "gn487a_prohibited_activity_2",
-   "fact_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
-   "reply": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A."
+   "fact_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "reply": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A."
   },
   {
    "question": "Je, ukarabati wa vifaa vya kielektroniki umezuiwa kwa wasio raia?",

@@ -23,8 +23,21 @@ def _target(label):
 
 
 def test_every_family_target_is_the_plan_table():
-    assert set(ROW) == set(DS.FAMILIES)
-    assert {f: _target(lab) for f, lab in ROW.items()} == {f: v[1] for f, v in DS.FAMILIES.items()}
+    assert set(ROW) == set(DS.SIGNED_FAMILIES)
+    assert {f: _target(lab) for f, lab in ROW.items()} == {f: v[1] for f, v in DS.SIGNED_FAMILIES.items()}
+
+
+def test_the_founders_move_changes_the_split_between_answer_families_and_nothing_else():
+    assert set(DS.FAMILIES) == set(DS.SIGNED_FAMILIES) and all(DS.FAMILIES[f][::2] == DS.SIGNED_FAMILIES[f][::2] for f in DS.FAMILIES)
+    plain = {"ANSWER_1F": 1, "ANSWER_2F": 2, "ANSWER_3F": 3}
+    for a, b, shown, rows in DS.MOVES:
+        assert plain[a] == shown and rows > 0 and b in (("YES_NO", "COMPUTE") if shown == 1 else ("YES_NO", "COMPUTE", "MULTI_LIMB"))
+    assert sum(m[3] for m in DS.MOVES) == 468
+    diff = {f: DS.FAMILIES[f][1] - DS.SIGNED_FAMILIES[f][1] for f in DS.FAMILIES}
+    assert {f: d for f, d in diff.items() if d} == {"ANSWER_1F": -285, "ANSWER_2F": -121, "ANSWER_3F": -62, "YES_NO": 377, "MULTI_LIMB": 91}
+    doc = open(os.path.join(REPO, "docs", "decisions", "2026-12-29_v21_t3_family_split.md"), encoding="utf-8").read()
+    for f in DS.FAMILIES:
+        assert "| %s | %s | %s |" % (f, format(DS.SIGNED_FAMILIES[f][1], ","), format(DS.FAMILIES[f][1], ",")) in doc, f
 
 
 def test_the_totals_shapes_and_the_twenty_percent_abstain_share():

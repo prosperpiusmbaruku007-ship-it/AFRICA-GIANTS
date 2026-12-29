@@ -85,8 +85,9 @@ def test_arithmetic_must_be_shown_right_and_from_known_figures(reply, ok):
 
 
 def test_multiplication_comes_before_addition():
-    assert [k for _o, _r, k in WW.equations("TZS 20,000 + 20% × TZS 120,000 = TZS 44,000")] == [True]
-    assert [k for _o, _r, k in WW.equations("TZS 20,000 + 20% × TZS 120,000 = TZS 28,000")] == [False]
+    facts = ["PAYE ni TZS 20,000 + 20% ya kinachozidi 520,000."]
+    assert WW.compute_problem("kinachozidi ni TZS 120,000", facts, "TZS 20,000 + 20% × TZS 120,000 = TZS 44,000") is None
+    assert "wrong equation" in WW.compute_problem("kinachozidi ni TZS 120,000", facts, "TZS 20,000 + 20% × TZS 120,000 = TZS 28,000")
 
 
 def test_a_clean_answer_passes(ctx, tmp_path):

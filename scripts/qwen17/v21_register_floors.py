@@ -2,7 +2,8 @@
 """The v21 REGISTER FLOOR GATE (master plan B3 + the 4-point margin): a build whose detected real-user share is below 39% (writer), 54% (understand) or 64% (safety hard negatives) REFUSES.
 WHERE it applies: every row family of the design on its own, the answer rows and the abstain rows as wholes, and every writer topic of at least 40 rows (answer and abstain rows of the topic together).
 Every row must carry `v21_family` (a family of design_v21.FAMILIES) and every writer row a `topic`; an unknown or missing one refuses: a row the gate cannot place is not a row that passed. The share is counted by register_detector on the QUESTION, never from the row's own `register` field.
-THE ADDRESS-WORD CAP (founder, 2026-12-29): in each family at most 20% of the real-user rows may be real-user ONLY because of an address word (kaka, bro, jamani, boss, mkuu ...): take the word out, and the detector calls the question formal.
+THE ADDRESS-WORD CAP, A MEASURING RULE (founder, 2026-12-29, point D): rows that are real-user ONLY because of an address word (kaka, bro, jamani, boss, mkuu ...: take the word out, and the detector calls the question formal) count as real-user up to 20% of
+the group's real-user rows; the rest are COUNTED AS FORMAL when the floor is measured. The rows stay. `share` is the capped share, the one the floor reads; `raw_share` is the plain one. The same count is made in every group (family, whole kind, topic).
 A shortfall is closed by ADDING real-user rows (P2); the report says how many. Import `require_register_floors(rows)` in every builder that writes a v21 dataset."""
 import ast
 import collections
@@ -41,13 +42,18 @@ def address_only(question, lexicon):
 
 
 def address_share(rows, lexicon):
-    """{family: {real_user, address_only, share, ok}}"""
+    """{family: {real_user, address_only, share, counted_formal}}"""
     n, a = collections.Counter(), collections.Counter()
     for r in rows:
         if is_real_user(r["question"], lexicon):
             n[r["v21_family"]] += 1
             a[r["v21_family"]] += address_only(r["question"], lexicon)
-    return {f: {"real_user": n[f], "address_only": a[f], "share": round(100.0 * a[f] / n[f], 1), "ok": 100 * a[f] <= ADDRESS_CAP * n[f]} for f in sorted(n)}
+    return {f: {"real_user": n[f], "address_only": a[f], "share": round(100.0 * a[f] / n[f], 1), "counted_formal": n[f] - capped(n[f], a[f])} for f in sorted(n)}
+
+
+def capped(real, address):
+    """the real-user rows that count: at most ADDRESS_CAP percent of the group's `real` rows may be real-user by an address word alone."""
+    return real - max(0, address - ADDRESS_CAP * real // 100)
 
 
 def need_at(floor, n):
@@ -74,19 +80,21 @@ def groups_of(row):
 
 
 def measure(rows, lexicon):
-    """-> {group: {floor, rows, real_user, share, need, short, add, applies, ok}}; `short` = rows of the group to turn real-user at the same size, `add` = real-user rows to add on top."""
-    n, h, fl = collections.Counter(), collections.Counter(), {}
+    """-> {group: {floor, rows, raw, raw_share, real_user, share, need, short, add, applies, ok}}; `short` = rows of the group to turn real-user at the same size, `add` = real-user rows to add on top."""
+    n, raw, ad, fl = collections.Counter(), collections.Counter(), collections.Counter(), {}
     for r in rows:
         ru = is_real_user(r["question"], lexicon)
+        only = ru and address_only(r["question"], lexicon)
         for g, f in groups_of(r):
             n[g] += 1
-            h[g] += ru
+            raw[g] += ru
+            ad[g] += only
             fl[g] = DS.MEASURED_FLOOR[f]
-    out = {}
+    out, h = {}, {g: capped(raw[g], ad[g]) for g in n}
     for g in sorted(n):
         applies = not g.startswith("topic:") or n[g] >= DS.TOPIC_CELL_MIN
         need = need_at(fl[g], n[g])
-        out[g] = {"floor": fl[g], "rows": n[g], "real_user": h[g], "share": round(100.0 * h[g] / n[g], 1), "need": need, "short": max(0, need - h[g]), "add": rows_to_add(fl[g], n[g], h[g]), "applies": applies, "ok": h[g] >= need or not applies}
+        out[g] = {"floor": fl[g], "rows": n[g], "raw": raw[g], "raw_share": round(100.0 * raw[g] / n[g], 1), "real_user": h[g], "share": round(100.0 * h[g] / n[g], 1), "need": need, "short": max(0, need - h[g]), "add": rows_to_add(fl[g], n[g], h[g]), "applies": applies, "ok": h[g] >= need or not applies}
     return out
 
 
@@ -99,8 +107,7 @@ def problems(rows, lexicon):
         m = measure(rows, lexicon)
     except ValueError as e:
         return [str(e)]
-    return ["%s: %d of %d real-user (%.1f%%), below the measured floor of %d%%; ADD %d real-user rows" % (g, x["real_user"], x["rows"], x["share"], x["floor"], x["add"]) for g, x in m.items() if not x["ok"]] + [
-        "family:%s: %d of %d real-user rows are real-user only by an address word (%.1f%%), above %d%%" % (f, x["address_only"], x["real_user"], x["share"], ADDRESS_CAP) for f, x in address_share(rows, lexicon).items() if not x["ok"]]
+    return ["%s: %d of %d real-user (%.1f%%)%s, below the measured floor of %d%%; ADD %d real-user rows" % (g, x["real_user"], x["rows"], x["share"], " (%d more only by an address word, counted as formal)" % (x["raw"] - x["real_user"]) if x["raw"] > x["real_user"] else "", x["floor"], x["add"]) for g, x in m.items() if not x["ok"]]
 
 
 def load_lexicon():

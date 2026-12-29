@@ -30,6 +30,7 @@ import build_v21_renewed as RN  # noqa: E402
 import build_v21_reserve as R  # noqa: E402
 import design_v21 as DS  # noqa: E402
 import equation_rule as EQ  # noqa: E402
+import v21_index as IX  # noqa: E402
 import v21_new_rows as W  # noqa: E402
 import v21_reserve_fit as V  # noqa: E402
 import v21_waiting as WT  # noqa: E402
@@ -156,8 +157,7 @@ def make(J, BD, b):
         return None, "not a served fact: " + ",".join(lost)
     topic = b["topic"] or CH._key_topics().get(b["keys"][0])
     probe = {"id": V.norm(q), "question": q, "topic": topic, "qid": None, "source": "+".join(b["keys"] + b["missing_keys"])}
-    waits = WT.load()
-    avoid = set() if b["batch"].endswith("_01") else {k for k in T if R.sha(T[k]) in waits}           # from batch 02 on, no distractor is taken from T1's waiting list; the approved first batches keep the facts they were read with
+    waits, avoid = WT.load(), IX.avoid_for(b["batch"], WT.listed())
     if b["keys"]:
         n = shape(b, len(b["keys"]))
         shown = list(b["keys"])
@@ -332,6 +332,7 @@ def build(src=None):
             sys.stderr.write("REFUSED %s | %s | %s\n" % x)
         sys.stderr.write("%d refused of %d\n" % (len(bad), len(batch)))
         raise SystemExit(1)
+    IX.refuse_unfrozen(rows)
     order = {f: i for i, f in enumerate(DS.FAMILIES)}
     rows.sort(key=lambda r: (order[r["v21_family"]], r["id"]))
     fams = {}

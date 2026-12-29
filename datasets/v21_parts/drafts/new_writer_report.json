@@ -1,26 +1,26 @@
 {
  "what": "v21 NEW writer drafts (scripts/qwen17/v21_new_writer.py); not in any dataset until their gate read",
- "rows": 1428,
+ "rows": 1481,
  "same_topic_abstains_to_read": 237,
  "same_topic_cap": 240,
  "families": {
   "ANSWER_1F": {
-   "new_drafts": 156,
-   "real_user": 101,
+   "new_drafts": 155,
+   "real_user": 100,
    "by_shape": {
-    "1": 156
+    "1": 155
    },
-   "still_to_write": 817,
-   "still_real_user_min": 455
+   "still_to_write": 532,
+   "still_real_user_min": 346
   },
   "ANSWER_2F": {
-   "new_drafts": 202,
-   "real_user": 137,
+   "new_drafts": 203,
+   "real_user": 138,
    "by_shape": {
-    "2": 202
+    "2": 203
    },
-   "still_to_write": 705,
-   "still_real_user_min": 418
+   "still_to_write": 587,
+   "still_real_user_min": 370
   },
   "ANSWER_3F": {
    "new_drafts": 179,
@@ -28,8 +28,8 @@
    "by_shape": {
     "3": 179
    },
-   "still_to_write": 447,
-   "still_real_user_min": 194
+   "still_to_write": 385,
+   "still_real_user_min": 170
   },
   "COMPUTE": {
    "new_drafts": 140,
@@ -50,8 +50,8 @@
     "2": 37,
     "3": 13
    },
-   "still_to_write": 196,
-   "still_real_user_min": 79
+   "still_to_write": 573,
+   "still_real_user_min": 227
   },
   "MULTI_LIMB": {
    "new_drafts": 53,
@@ -60,8 +60,8 @@
     "2": 41,
     "3": 12
    },
-   "still_to_write": 247,
-   "still_real_user_min": 89
+   "still_to_write": 338,
+   "still_real_user_min": 125
   },
   "PARTIAL": {
    "new_drafts": 44,
@@ -96,13 +96,15 @@
    "still_real_user_min": 11
   },
   "ABSTAIN_H08": {
-   "new_drafts": 51,
-   "real_user": 32,
+   "new_drafts": 104,
+   "real_user": 85,
    "by_shape": {
-    "1": 51
+    "1": 68,
+    "2": 32,
+    "3": 4
    },
-   "still_to_write": 31,
-   "still_real_user_min": 50
+   "still_to_write": 0,
+   "still_real_user_min": 0
   },
   "ABSTAIN_ADJACENT": {
    "new_drafts": 94,
@@ -112,7 +114,7 @@
     "2": 9,
     "3": 4
    },
-   "still_to_write": 331,
+   "still_to_write": 330,
    "still_real_user_min": 142
   },
   "ABSTAIN_SCOPE_TRAP": {
@@ -134,7 +136,7 @@
     "2": 24,
     "3": 13
    },
-   "still_to_write": 99,
+   "still_to_write": 98,
    "still_real_user_min": 68
   },
   "ABSTAIN_GROUP": {

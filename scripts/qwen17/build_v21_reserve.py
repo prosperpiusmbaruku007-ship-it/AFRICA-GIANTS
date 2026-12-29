@@ -16,9 +16,11 @@ REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import design_v21 as DS  # noqa: E402
+import v21_index as IX  # noqa: E402
 import v21_reserve_fit as V  # noqa: E402
 
 PARTS = os.path.join(REPO, "datasets", "v21_parts")
+SWAPS = os.path.join(REPO, "docs", "v21_swapped_out.json")
 
 
 def sha(t):
@@ -47,11 +49,29 @@ def counts(rows):
     return out
 
 
+def swap_out(rows, swaps):
+    """THE REAL-USER SWAP (founder, 2026-12-29, point C): the formal reserve rows named in docs/v21_swapped_out.json leave, and new real-user rows of the same rule and topic take their places. Refuses a name that is no reserve row, is real-user, or sits in another cell than the file says."""
+    by = {(r["v21_from"], r["kind"]): r for r in rows}
+    out = set()
+    for s in swaps:
+        r = by.get((s["row"], s["kind"]))
+        if r is None or r["v21_real_user"] or (r["v21_family"], r["rule_id"], r["topic"]) != (s["family"], s["rule"], s["topic"]) or id(r) in out:
+            raise ValueError("not a formal reserve row of that cell: %s" % s)
+        out.add(id(r))
+    return [r for r in rows if id(r) not in out]
+
+
+def load_swaps():
+    with io.open(SWAPS, encoding="utf-8") as f:
+        return json.load(f)["rows"]
+
+
 def build():
     units, gates, fpt, _renew = V.build_units(print)
     drawn = []
     V.fit(units, V.STRICT, fpt, drawn)
-    rows = [part_row(f, u, n) for f, u, n in drawn]
+    rows = swap_out([part_row(f, u, n) for f, u, n in drawn], load_swaps())
+    IX.refuse_unfrozen(rows)
     order = {f: i for i, f in enumerate(DS.FAMILIES)}
     rows.sort(key=lambda r: (order[r["v21_family"]], r["id"]))
     return {"reserve_understand.jsonl": lines(r for r in rows if r["kind"] == "understand"), "reserve_writer.jsonl": lines(r for r in rows if r["kind"] != "understand"),

@@ -32,6 +32,12 @@ def load(path=None):
     return {v["served_text_sha256_today"]: k for k, v in d["keys"].items()}
 
 
+def listed():
+    """the keys of the list, ended or not: the batches written while it stood took no distractor from it, and keep the facts they were read with."""
+    with io.open(LIST, encoding="utf-8") as f:
+        return set(json.load(f)["keys"])
+
+
 def keys_shown(row, waiting):
     import hashlib
     return sorted({waiting[h] for h in (hashlib.sha256(t.encode("utf-8")).hexdigest() for t in row.get("facts") or []) if h in waiting})

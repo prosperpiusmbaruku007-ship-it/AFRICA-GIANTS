@@ -43,8 +43,14 @@
    "read_on": "2026-12-29",
    "result": "no shown fact answers its question"
   },
+  "abstain_h08_03": {
+   "digest": "908b40f7b05eb2cf26787128b2bc03011f6b116b3c8ae8af31ebff3f6aced37d",
+   "rows": 53,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
   "abstain_no_row_01": {
-   "digest": "ac803105d347d92039547e2de0f45cd8c0abfaed64fb0696796562f2910057bd",
+   "digest": "0bbbd4a10754f0c0dc127ab5252cd6c9778d6121429ad1a0635340911b32c9fd",
    "rows": 41,
    "read_on": "2026-12-29",
    "result": "no shown fact answers its question"
@@ -68,7 +74,7 @@
    "result": "no shown fact answers its question"
   },
   "abstain_unrelated_01": {
-   "digest": "d3e2c763672c6422c7e2aa734ba075195d92bad1470665a16fa561ccdab93fab",
+   "digest": "171827c009faca22e0fc4962a435ac43095537090384ed70ac7edc27a238c329",
    "rows": 31,
    "read_on": "2026-12-29",
    "result": "no shown fact answers its question"

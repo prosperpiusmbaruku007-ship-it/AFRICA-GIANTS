@@ -436,8 +436,8 @@ class Judge:
         import v21_register_floors as F
         self.BP, self.F = BP, F
         AD, self.B = BP.audit_setup()
-        import non_answering as NA
-        self.CH = NA.Checker()
+        import v21_index as IX
+        self.CH, self.avoid = IX.checker(), set(IX.NEW_KEYS) | set(IX.NO_TOPIC_BEFORE)                                      # the FROZEN v21 index
         self.T = self.CH.T
         self.key_of = {t: k for k, t in self.T.items()}
         self.ok = lambda r: not any(fn(r, self.B) for _n, fn in AD.W6_CHECKS)
@@ -458,7 +458,7 @@ class Judge:
     def others(self, r, k):
         c = (norm(r["question"]), r.get("topic"), k, r.get("qid"), r.get("source"))                # everything the choice depends on: it must not depend on which copy of a question a worker meets first
         if c not in self.distractors:
-            self.distractors[c] = next((x for x in (self.CH.different_family_keys(dict(r, id=norm(r["question"])), m, "v21fit") for m in (3, 2, 1)) if x), [])
+            self.distractors[c] = next((x for x in (self.CH.different_family_keys(dict(r, id=norm(r["question"])), m, "v21fit", self.avoid) for m in (3, 2, 1)) if x), [])
         return self.distractors[c]
 
     def answer_sets(self, r, key):
@@ -645,14 +645,14 @@ MODES = {"strict": STRICT, "drawn_rows_only": frozenset({"drawn_only"}), "strict
 
 def inputs():
     """what the measurement was taken on (text files read with LF line ends, so Windows and Linux agree)."""
-    from scripts.precompute_rag_embeddings import build_fact_texts
+    import v21_index as IX
     out = {}
     for v in ROUNDS:
         with open(os.path.join(REPO, "datasets", v, "train.jsonl"), "rb") as f:
             out[v] = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
-    texts, keys, _ = build_fact_texts()
-    out["index_rows"] = len(texts)
-    out["index"] = hashlib.sha256(json.dumps(list(zip(keys, texts)), ensure_ascii=False).encode("utf-8")).hexdigest()
+    T = IX.load()
+    out["index_rows"] = len(T)
+    out["index"] = hashlib.sha256(json.dumps(list(T.items()), ensure_ascii=False).encode("utf-8")).hexdigest()
     return out
 
 
