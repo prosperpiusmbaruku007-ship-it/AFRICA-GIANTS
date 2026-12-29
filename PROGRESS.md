@@ -26025,3 +26025,9 @@ Verdicts: `docs/decisions/2026-12-29_v21_t3_verdicts.md`. Second read: precision
 
 **Same day, the two rules:** B5(d) as resolved (up to 6 one-fact rows share a reply, a 7th refused) and the DEV overlap guard (`v21_overlap_guard.py`, own process, ids/scores/hashes only; 2 of 14,426 questions refused; builders refuse a source the guard has not seen). Position: 5,473 carried, 1,350 re-rendered, 379 reply-renewed, 187 new = **7,389 of 15,200**; 7,811 to write, at least 3,999 real-user. `f73cc761` is recorded as within the corrected rule.
 - After adding or editing a batch in `docs/v21_new_rows/`: run `v21_overlap_guard.py`, then `v21_new_rows.py`.
+
+## 2026-12-29 (v21 T3): the first batch of every family drafted; both NEW-row builders; nothing in a dataset
+Record: `docs/decisions/2026-12-29_v21_t3_first_batches.md` (counts per family, four points to judge) and `docs/decisions/2026-12-29_v21_t3_verdicts.md` (the founder's verdicts). 20 new batches, 639 rows, all drafts until their gate read; 8,028 of 15,200 rows exist, 7,172 to write (at least 3,595 real-user).
+OPEN: COMPUTE replies hold a worked-out figure, which spec AN02, the production figure checker and audits A1 / A17 refuse. `audit_dataset.py` and production are unchanged.
+The DEV overlap guard now also checks the questions of the new writer batches. T4's DEV files are not frozen: re-run the guard when they change and before the final assembly.
+A push from a linked git worktree ran the hook with GIT_DIR set, so `tests/test_prepush_logdir.py` acted on this repo (`core.bare true`, a stray local branch). Repaired; nothing reached GitHub. Push from a full clone, never from a linked worktree.
