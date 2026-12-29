@@ -239,10 +239,35 @@
    ],
    "key_says": "ushirikiano husajiliwa chini ya Companies Act",
    "fact_says": "ushirika (firm) husajiliwa kama jina la biashara chini ya Sheria ya Majina ya Biashara (Usajili)",
-   "proposed_key": "Ndiyo. Ushirikiano wa biashara unahitajika kusajiliwa na BRELA kama jina la biashara chini ya Sheria ya Majina ya Biashara (Usajili). Ushirikiano usiosajiliwa unakabiliwa na hatari za kisheria na unaweza kuathiri mgawanyo wa mali iwapo kutoelewana kutatokea. Thibitisha na BRELA kwenye brela.go.tz.",
-   "note": "",
-   "founder": "",
-   "open_because": "STILL OPEN after the founder's files of 2026-12-29: the Act's text was not among them. GN 434 of 2021 only appoints deputy registrars and GN 127 of 2014 is five rules about forms; neither says who must register. The proposed key may be too flat: search results quote the Act as requiring registration of a firm whose business name \"does not consist of the true surnames of all partners\", so the answer may depend on the name. Not usable until the Act itself is held."
+   "proposed_key": "Ndiyo. Ushirikiano (firm) wenye mahali pa biashara Tanzania lazima usajiliwe chini ya Sheria ya Majina ya Biashara; usajili unafanywa BRELA. Thibitisha na BRELA kwenye brela.go.tz.",
+   "note": "From section 4(a) of the Act, R.E. 2023 (official print from brela.go.tz). Older texts add a condition about the partners' surnames; the 2023 edition does not. The old key's claims about unregistered partnerships were taken out: no quoted line supports them.",
+   "founder": "fix",
+   "quotes": [
+    {
+     "file": "brela/business_names_act_cap213_re2023.pdf",
+     "edition": "R.E. 2023",
+     "sha256": "ecce6480c76304fda341400e6ea6b353d3bbb103b17fa66088f712ef0ebd2f27",
+     "quote": "every firm having a place of business in Tanzania"
+    },
+    {
+     "file": "brela/business_names_act_cap213_re2023.pdf",
+     "edition": "R.E. 2023",
+     "sha256": "ecce6480c76304fda341400e6ea6b353d3bbb103b17fa66088f712ef0ebd2f27",
+     "quote": "shall be registered in the manner directed by this Act"
+    },
+    {
+     "file": "brela/business_names_act_cap213_re2023.pdf",
+     "edition": "R.E. 2023",
+     "sha256": "ecce6480c76304fda341400e6ea6b353d3bbb103b17fa66088f712ef0ebd2f27",
+     "quote": "who have entered into partnership with one another with a view to carry on business for profit"
+    },
+    {
+     "file": "brela/brela_services_registration-of-business-names_20261216T0118Z.html",
+     "edition": "live capture of brela.go.tz/services/registration-of-business-names at 2026-12-16 (about 01:18Z)",
+     "sha256": "179bb4e5752c7a3a8a8d5d04261c89f64e38dcf5e65bf4569c593946da8bc126",
+     "quote": "wanaweza kusajili jina la biashara"
+    }
+   ]
   },
   "eval_089": {
    "answer_type": "number",

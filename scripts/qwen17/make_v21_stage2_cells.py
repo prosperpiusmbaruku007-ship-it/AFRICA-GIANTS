@@ -35,7 +35,7 @@ HEAD = {"rejudge": '''# RE-JUDGE THE LIVE BASELINE FOR v21 STAGE 2: NOT RUN. %(s
 
 **What it does.** It grades the live system's stored replies to the 400 gate questions again, with the signed judge sentence and your settled answer keys. That number replaces 0.8189 as the judge400 bar for v21. No model of ours runs and nothing is uploaded.
 
-**When.** After you have answered `docs/review/v21_gate_key_conflicts.md` (I record the answers and pin this cell again), and **before stage 2**. It may be run again only if the judge API failed.
+**When.** Now: all 41 answer keys are settled (`docs/review/v21_gate_key_conflicts.md`). It must run **before stage 2**. It may be run again only if the judge API failed.
 
 **Send me** the lines that start with `RELAY |`. The long `RELAY | RESULT {...}` line is the record: ids and one letter each, no text.
 

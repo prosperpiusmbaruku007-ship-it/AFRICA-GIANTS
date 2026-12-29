@@ -678,6 +678,14 @@ DECLARED = {
         'note': "s.11(1) is internally inconsistent as printed: 'more than twenty employees' in the opening words, 'exceeds four' in paragraph (c).",
         'superseded': False,
     },
+    'brela/business_names_act_cap213_re2023.pdf': {
+        'kind': 'statute',
+        'edition': 'R.E. 2023',
+        'edition_evidence': "running page header: 'THE BUSINESS NAMES ACT [CAP. 213 R.E. 2023]'; cover 'CHAPTER 213 THE BUSINESS NAMES ACT ... Acts Nos. 4 of 1975, 13 of 1991, 3 of 2012, 5 of 2021, 5 of 2022'. Official print hosted by BRELA, fetched with curl (HTTP 200, 606180 bytes) on 2026-12-29T15:38Z.",
+        'source_url': 'https://www.brela.go.tz/uploads/documents/sw-1758107506-THE%20BUSINESS%20NAMES%20ACT,%20CAP%20213%20R.E%202023.pdf',
+        'note': "s.4(a) reads 'every firm having a place of business in Tanzania' with no condition on the partners' surnames. Older texts found on the web still carry that condition; the margin notes name Act 5 of 2022 s.10 as an amendment of s.4. Do not verify against an older copy.",
+        'superseded': False,
+    },
     'brela/gn434_2021_business_names_deputy_registrars_notice.pdf': {
         'kind': 'gazette',
         'edition': 'GN No. 434, published 11/6/2021',

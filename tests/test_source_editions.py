@@ -291,7 +291,8 @@ def test_undeclared_sources_are_COUNTED_so_the_gap_cannot_go_quiet():
     # 133 -> 135 on 2026-12-16 (v19 batch 6): two dated BRELA page captures declared (business names; the industrial-licence page)
     # 135 -> 136 on 2026-12-28 (v21 T1): the DATED live NSSF employer-registration page capture (nssf_page_employers_20261228T1515Z.html, HTTP 200), declared, so `undeclared` did not grow
     # 136 -> 139 on 2026-12-29 (founder): the OHS Act Cap.297 (TanzLII, 31 Dec 2023) and two instruments under the Business Names Act (GN 434 of 2021, GN 127 of 2014), all declared, so `undeclared` did not grow
-    assert man["counts"]["files"] == 139, (
+    # 139 -> 140 on 2026-12-29: the Business Names Act Cap.213 R.E.2023 (brela.go.tz), declared, so `undeclared` did not grow
+    assert man["counts"]["files"] == 140, (
         f"the source tree changed size ({man['counts']['files']} files) -- rebuild the manifest "
         f"and re-derive this number rather than editing it")
     assert undeclared <= 52, (

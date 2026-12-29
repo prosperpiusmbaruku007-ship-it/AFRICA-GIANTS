@@ -96,7 +96,7 @@ def _settled():
     return v
 
 
-OPEN = {"eval_079"}
+OPEN = set()       # settled on 2026-12-29; a new open row belongs here
 
 
 def test_a_key_is_fixed_only_on_a_quoted_source_line_and_the_rest_are_open(L):
@@ -118,7 +118,7 @@ def test_a_key_is_fixed_only_on_a_quoted_source_line_and_the_rest_are_open(L):
 def test_the_audit_names_a_bare_fix_a_silent_open_row_and_a_wrong_edition(K, monkeypatch, tmp_path):
     v = _verdicts()
     v["conflicts"]["eval_164"]["quotes"] = []
-    v["conflicts"]["eval_079"]["open_because"] = ""
+    v["conflicts"]["eval_079"].update(founder="", quotes=[])
     v["conflicts"]["eval_098"]["quotes"][0]["edition"] = "R.E. 2015"
     p = tmp_path / "v.json"
     p.write_text(json.dumps(v), encoding="utf-8")
@@ -175,6 +175,17 @@ def test_the_safety_officer_keys_name_no_officer_and_the_efd_keys_ask_for_notice
     c = _verdicts()["conflicts"]
     assert c["eval_176"]["proposed_key"] == c["eval_217"]["proposed_key"] and all("haitaji" in c[i]["proposed_key"] and "zaidi ya 20" in c[i]["proposed_key"] for i in ("eval_176", "eval_190", "eval_217"))
     assert c["eval_057"]["proposed_key"].startswith("Hapana") and c["eval_062"]["proposed_key"].startswith("Ndiyo") and all("saa 24" in c[i]["proposed_key"] and "taarifa" in c[i]["proposed_key"] for i in ("eval_057", "eval_062"))
+
+
+def test_the_partnership_key_rests_on_the_2023_edition_of_the_business_names_act(L):
+    c = _verdicts()["conflicts"]["eval_079"]
+    assert c["proposed_key"].startswith("Ndiyo.") and "Companies Act" not in c["proposed_key"]
+    assert any(q["edition"] == "R.E. 2023" and "every firm having a place of business in Tanzania" in q["quote"] for q in c["quotes"])
+
+
+def test_all_41_are_settled_so_the_committed_keys_load(L):
+    rows, s = L.questions(REPO)
+    assert len(rows) == 400 and len(s["fixed"]) == 41 and s["kept"] == []
 
 
 def test_the_self_employed_keys_say_the_law_does_not_settle_it():

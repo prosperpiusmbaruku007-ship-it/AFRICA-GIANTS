@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 139,
-    "declared": 92,
+    "files": 140,
+    "declared": 93,
     "undeclared": 47,
     "superseded": 4
   },
@@ -240,6 +240,17 @@
       "superseded": true,
       "superseded_by": "Cap. 101 R.E. 2023, brela/business_licensing_act_cap101_re2023.pdf (sha256 650aa1c7...). s.7 (Validity of licences) was amended by Act 2 of 2014 s.6 to twelve months from issuance; the section number did not move (s.7 in both).",
       "do_not_verify_against": "THIS EDITION PRODUCED THE 30 JUNE ERROR in locked fact business_licence_expiry_30_june, which read CONFIRMED for three months. s.7 here says 30 June; s.7 of R.E.2023 says twelve months. The chapter number also changed (208 -> 101), so a search for Cap.208 now finds a different Act."
+    },
+    "brela/business_names_act_cap213_re2023.pdf": {
+      "sha256": "ecce6480c76304fda341400e6ea6b353d3bbb103b17fa66088f712ef0ebd2f27",
+      "bytes": 606180,
+      "captured_local_mtime_utc": "2026-12-29T15:38:21Z",
+      "kind": "statute",
+      "edition": "R.E. 2023",
+      "edition_evidence": "running page header: 'THE BUSINESS NAMES ACT [CAP. 213 R.E. 2023]'; cover 'CHAPTER 213 THE BUSINESS NAMES ACT ... Acts Nos. 4 of 1975, 13 of 1991, 3 of 2012, 5 of 2021, 5 of 2022'. Official print hosted by BRELA, fetched with curl (HTTP 200, 606180 bytes) on 2026-12-29T15:38Z.",
+      "superseded": false,
+      "note": "s.4(a) reads 'every firm having a place of business in Tanzania' with no condition on the partners' surnames. Older texts found on the web still carry that condition; the margin notes name Act 5 of 2022 s.10 as an amendment of s.4. Do not verify against an older copy.",
+      "source_url": "https://www.brela.go.tz/uploads/documents/sw-1758107506-THE%20BUSINESS%20NAMES%20ACT,%20CAP%20213%20R.E%202023.pdf"
     },
     "brela/companies_act_cap212_re2023.pdf": {
       "sha256": "3bce27e43b7a9d68ff3d86eaef08f77f61aef93dc0f9353b21cf65d5f18881a2",

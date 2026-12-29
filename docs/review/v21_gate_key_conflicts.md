@@ -1,6 +1,6 @@
 # Gate answer keys that disagree with the frozen v21 index
 
-**State (founder's rule, 2026-12-29: a key is changed only on a quoted line of a primary source): 40 fixed with a quote, 1 open for the advisor.** Open: eval_079.
+**State (founder's rule, 2026-12-29: a key is changed only on a quoted line of a primary source): 41 fixed with a quote, 0 open for the advisor.** Open: none.
 
 **For the founder's read, before the live re-judge.** All 400 answer keys were compared with the 389 frozen facts: six mechanical checks (87 hits on 51 questions), then a full read of every key beside its two nearest facts. **41 keys disagree with the index.** The other 35 questions the checks hit are not conflicts. The gate files are not edited: approved fixes go into a separate file that the re-judge and stage 2 both load, so the live system and v21 are graded by the same keys.
 
@@ -18,7 +18,7 @@ A clean row is not a proof: a disagreement worded in a way neither the checks no
 | eval_073 | fix | mtu mmoja tu | mtu mmoja au kikundi cha watu wasiozidi 20; ushirika nao husajiliwa kama jina la biashara | `business_name_who_can_register`, `brela_business_structures` |
 | eval_074 | fix | nyaraka mbili tofauti, zote za lazima | kwa kampuni, namba ya usajili kutoka BRELA ndiyo TIN | `tra_company_return_filer` |
 | eval_076 | fix | nyaraka mbili tofauti; pata zote mbili | kwa kampuni, namba ya usajili kutoka BRELA ndiyo TIN | `tra_company_return_filer` |
-| eval_079 | **OPEN** | ushirikiano husajiliwa chini ya Companies Act | ushirika (firm) husajiliwa kama jina la biashara chini ya Sheria ya Majina ya Biashara (Usajili) | `brela_business_structures` |
+| eval_079 | fix | ushirikiano husajiliwa chini ya Companies Act | ushirika (firm) husajiliwa kama jina la biashara chini ya Sheria ya Majina ya Biashara (Usajili) | `brela_business_structures` |
 | eval_089 | fix | kwa vitendo ifikapo siku ya 10 | mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 10 | `nssf_payment_deadline` |
 | eval_093 | fix | kwa vitendo ifikapo siku ya 10 | mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 10 | `nssf_payment_deadline` |
 | eval_095 | fix | "mwanachama wa hiari" | sheria haisemi kama ni lazima au kwa hiari, wala haitaji kiwango cha aliyejiajiri | `nssf_coverage_scope` |
@@ -156,11 +156,15 @@ A clean row is not a proof: a disagreement worded in a way neither the checks no
 
 - **Question:** Je, ushirikiano (partnership) wa watu wawili wanaomiliki duka pamoja unahitaji kusajiliwa BRELA?
 - **Old key:** Ndiyo. Ushirikiano wa biashara unahitajika kusajiliwa na BRELA chini ya Companies Act na sheria za Tanzania. Ushirikiano usiosajiliwa unakabiliwa na hatari za kisheria na unaweza kuathiri mgawanyo wa mali iwapo kutoelewana kutatokea. Thibitisha na BRELA kwenye brela.go.tz.
-- **Proposed key:** Ndiyo. Ushirikiano wa biashara unahitajika kusajiliwa na BRELA kama jina la biashara chini ya Sheria ya Majina ya Biashara (Usajili). Ushirikiano usiosajiliwa unakabiliwa na hatari za kisheria na unaweza kuathiri mgawanyo wa mali iwapo kutoelewana kutatokea. Thibitisha na BRELA kwenye brela.go.tz.
+- **Proposed key:** Ndiyo. Ushirikiano (firm) wenye mahali pa biashara Tanzania lazima usajiliwe chini ya Sheria ya Majina ya Biashara; usajili unafanywa BRELA. Thibitisha na BRELA kwenye brela.go.tz.
 - **Index, `brela_business_structures`:** BRELA inasajili biashara katika aina gani za kisheria? Aina tatu kuu: (1) mmiliki mmoja (sole proprietorship), aliyesajiliwa kama jina la biashara chini ya Sheria ya Majina ya Biashara (Usajili); (2) ushirika (firm), unaosajiliwa pia kama jina la biashara chini ya sheria hiyo, ambapo firm ni watu wawili au zaidi walio kwenye ushirika; (3) kampuni yenye dhima ndogo, inayoanzishwa chini ya Sheria ya Makampuni. Uchaguzi kati ya jina la biashara na kampuni unategemea muundo wa kisheria na dhima unayotaka, si idadi ya wafanyakazi wala kiasi cha mtaji; hakuna kiwango cha wafanyakazi au mtaji kinacholazimisha kuanzisha kampuni. BRELA pia inasimamia alama za biashara, hataza na miundo ya viwanda (mali bunifu); hizo si aina za muundo wa biashara.
-- **Why it is open:** STILL OPEN after the founder's files of 2026-12-29: the Act's text was not among them. GN 434 of 2021 only appoints deputy registrars and GN 127 of 2014 is five rules about forms; neither says who must register. The proposed key may be too flat: search results quote the Act as requiring registration of a firm whose business name "does not consist of the true surnames of all partners", so the answer may depend on the name. Not usable until the Act itself is held.
+- **Source line, `brela/business_names_act_cap213_re2023.pdf` (R.E. 2023):** "every firm having a place of business in Tanzania"
+- **Source line, `brela/business_names_act_cap213_re2023.pdf` (R.E. 2023):** "shall be registered in the manner directed by this Act"
+- **Source line, `brela/business_names_act_cap213_re2023.pdf` (R.E. 2023):** "who have entered into partnership with one another with a view to carry on business for profit"
+- **Source line, `brela/brela_services_registration-of-business-names_20261216T0118Z.html` (live capture of brela.go.tz/services/registration-of-business-names at 2026-12-16 (about 01:18Z)):** "wanaweza kusajili jina la biashara"
+- **Note:** From section 4(a) of the Act, R.E. 2023 (official print from brela.go.tz). Older texts add a condition about the partners' surnames; the 2023 edition does not. The old key's claims about unregistered partnerships were taken out: no quoted line supports them.
 - **Found by:** the read only
-- **Founder:** (open)
+- **Founder:** fix
 
 ### eval_089
 
