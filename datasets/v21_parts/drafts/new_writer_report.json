@@ -1,7 +1,7 @@
 {
  "what": "v21 NEW writer drafts (scripts/qwen17/v21_new_writer.py); not in any dataset until their gate read",
- "rows": 4547,
- "same_topic_abstains_to_read": 237,
+ "rows": 5241,
+ "same_topic_abstains_to_read": 238,
  "same_topic_cap": 240,
  "families": {
   "ANSWER_1F": {
@@ -107,56 +107,56 @@
    "still_real_user_min": 0
   },
   "ABSTAIN_ADJACENT": {
-   "new_drafts": 94,
-   "real_user": 62,
+   "new_drafts": 424,
+   "real_user": 204,
    "by_shape": {
-    "1": 81,
-    "2": 9,
-    "3": 4
+    "1": 207,
+    "2": 182,
+    "3": 35
    },
-   "still_to_write": 330,
-   "still_real_user_min": 142
+   "still_to_write": 0,
+   "still_real_user_min": 0
   },
   "ABSTAIN_SCOPE_TRAP": {
-   "new_drafts": 77,
-   "real_user": 34,
+   "new_drafts": 325,
+   "real_user": 187,
    "by_shape": {
-    "1": 38,
-    "2": 24,
-    "3": 15
+    "1": 121,
+    "2": 156,
+    "3": 48
    },
-   "still_to_write": 248,
-   "still_real_user_min": 95
+   "still_to_write": 0,
+   "still_real_user_min": 0
   },
   "ABSTAIN_UNRELATED": {
-   "new_drafts": 66,
-   "real_user": 41,
+   "new_drafts": 164,
+   "real_user": 125,
    "by_shape": {
-    "1": 29,
-    "2": 24,
-    "3": 13
+    "1": 63,
+    "2": 72,
+    "3": 29
    },
-   "still_to_write": 98,
-   "still_real_user_min": 68
+   "still_to_write": 0,
+   "still_real_user_min": 0
   },
   "ABSTAIN_GROUP": {
-   "new_drafts": 117,
-   "real_user": 67,
+   "new_drafts": 118,
+   "real_user": 68,
    "by_shape": {
-    "1": 117
+    "1": 118
    },
-   "still_to_write": 1,
+   "still_to_write": 0,
    "still_real_user_min": 0
   },
   "ABSTAIN_NO_ROW": {
-   "new_drafts": 83,
-   "real_user": 43,
+   "new_drafts": 100,
+   "real_user": 53,
    "by_shape": {
-    "1": 43,
-    "2": 24,
-    "3": 16
+    "1": 46,
+    "2": 36,
+    "3": 18
    },
-   "still_to_write": 17,
+   "still_to_write": 0,
    "still_real_user_min": 0
   }
  }

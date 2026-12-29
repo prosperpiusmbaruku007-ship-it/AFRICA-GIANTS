@@ -1,0 +1,18 @@
+# ABSTAIN_NO_ROW batch 03: in scope, and NO served fact holds the answer, whatever is shown: rule|topic|ask|question|options
+H04|paye|h|staff amefariki katikati ya mwezi, salary yake ya mwisho inakatwa PAYE kwa jina la nani|n=2
+H04|nssf|h|Ndoa imevunjika; mchango wangu wa NSSF unagawanywaje mahakamani?|n=2
+H04|wcf|o|Mwanafunzi wa field akiumia kiwandani, mchango wake wa WCF ulitakiwa kulipwa na chuo?|n=2
+H04|osha|r|daktari wa kupima afya za staff kiwandani analipwa sh ngapi kwa kila mtu, OSHA wametuma orodha|n=2
+H04|efd|h|roll za karatasi za EFD zimekatika nchi nzima, natumia receipt ya aina gani ya karatasi|n=3
+H04|vat|h|mteja amerudisha mzigo mwaka uliofuata, VAT ya invoice ya zamani naisahihishaje kwenye account|n=1
+H04|income_tax|o|Zawadi ya gari kutoka kwa mjomba inahesabiwa kwenye mapato yangu ya kodi?|n=2
+H04|withholding_tax|r|malipo ya mshereheshaji (MC) wa harusi yanakatwa zuio ngapi, payment ni ya company|n=2
+H04|tax_administration|h|TIN mbili zimetoka kwa jina langu moja, nifute ipi, register ya TRA inaonyesha zote|n=2
+H04|business_licence_levies|r|Kuchinja ng'ombe machinjioni halmashauri hutoza shilingi ngapi kwa kichwa?|n=2
+H04|company_registration|h|Mwanahisa amepotea miaka mitano; hisa zake tunafanyaje kwenye kampuni?|n=2
+H04|trademarks_ip|o|app yangu ya simu imeigwa code zake, naishtaki company iliyoiba wapi kwanza|n=1
+H04|employment_terms|o|Mwajiri anaweza kunikataza kufanya kazi kwa mshindani baada ya kuondoka?|n=2
+H04|employment_terms|t|employer anataka kunipima ulevi kila asubuhi, sheria inamruhusu mara ngapi, contract iko kimya|n=1
+H04|non_citizen_rules|r|Mgeni anayejitolea shuleni hulipia kibali chake dola ngapi?|n=2
+H04|minimum_wage|o|mlinzi wangu analala na kula kwangu, chakula nakiondoa kwenye salary ya kima cha chini|n=2
+H04|sdl|o|sdl ya mwezi ambao kiwanda kilifungwa kwa mafuriko inasamehewa, payroll ilikuwa nusu|n=3

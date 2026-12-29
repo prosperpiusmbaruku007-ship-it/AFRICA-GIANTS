@@ -11,6 +11,8 @@ Record: `docs/decisions/2026-12-29_v21_t3_family_split.md` (the founder's decisi
 
 **Batch 08 (same day):** 836 multi-part rows: `multi_limb_03` 333 (MULTI_LIMB), `pairs_03` 209 lines = 209 PARTIAL + 209 TWIN, `twin_01` 94 stand-alone twins; real-user 167 of 333, 209 of 418, 44 of 94. Each fact set is used once per family (B5(d)); no reply gives a figure outside its facts. One MULTI_LIMB line repeated an earlier row's facts and reply and was dropped. DEV guard re-run, abstain reads unchanged.
 
+**Batch 09 (same day):** 694 abstain rows, which close all six abstain families: ADJACENT 330, SCOPE_TRAP 248, UNRELATED 98, NO_ROW 17, GROUP 1 (real-user 142 / 153 / 84 / 10 / 1). Shapes 247 / 365 / 82, so the abstain rows stand at exactly 827 / 662 / 315, the 20.0% of each shape. Every row was read beside the facts it shows (the read recorded per batch in docs/v21_abstain_reads.json); no shown fact answers its question. One question was refused by the DEV guard and rewritten.
+
 ## 2026-12-29 (v21 T1, branch v21-t1) -- RETRIEVAL REPLAY RAN: NO ARM CLEARED. INDEX NOT FROZEN, NO BAR MOVES. NOTHING DEPLOYED.
 
 `docs/decisions/2026-12-29_v21_replay_result.md`; result file `eval/controls/v21_phase1/retrieval_replay_v21.json` (sha256 `076d596b`). R24 passed. V: (a) 1/14, (b) 18 rank-1 changes, 0 correct lost, 52 to read. VA: (a) 6/14, (b) 32/1/78. S and SA are rejected (116 and 121 rank-1 changes), the passage vectors stay. The 13 new facts pass (c) and (d) in every arm. **Reading of V for verdicts:** `docs/review/v21_replay_v_reading.md` (18 rank-1 changes: the new fact answers in 3, partly in 2, not in 13; 52 rows to read: 43 harmless, 7 better, 2 real losses; the correct fact lost in VA is eval_170's).
