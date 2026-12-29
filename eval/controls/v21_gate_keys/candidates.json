@@ -1,0 +1,787 @@
+{
+ "frozen_facts": 389,
+ "questions": 400,
+ "candidates": [
+  {
+   "id": "eval_006",
+   "detector": "E",
+   "key_says": "months [8.0]",
+   "facts": {
+    "vat_registration_threshold_annual": [
+     12.0
+    ]
+   }
+  },
+  {
+   "id": "eval_007",
+   "detector": "E",
+   "key_says": "months [5.0, 6.0]",
+   "facts": {
+    "vat_registration_threshold_annual": [
+     12.0
+    ]
+   }
+  },
+  {
+   "id": "eval_010",
+   "detector": "E",
+   "key_says": "months [6.0]",
+   "facts": {
+    "vat_registration_threshold_annual": [
+     12.0
+    ]
+   }
+  },
+  {
+   "id": "eval_024",
+   "detector": "B",
+   "key_says": "Machi 2025",
+   "facts": {
+    "gn487a_effective_date": "GN 487A came into effect on 28 July 2025"
+   }
+  },
+  {
+   "id": "eval_027",
+   "detector": "E",
+   "key_says": "percent [6.0, 18.0]",
+   "facts": {
+    "vat_withholding_buyer_remits_directly": [
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "eval_076",
+   "detector": "D",
+   "key_says": "mbili tofauti",
+   "facts": {
+    "tra_company_return_filer": "ndiyo TIN"
+   }
+  },
+  {
+   "id": "eval_089",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "minimum_monthly_contributions_maternity_benefit": "months 36"
+   }
+  },
+  {
+   "id": "eval_089",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_payment_deadline": "months 1, not date 10"
+   }
+  },
+  {
+   "id": "eval_089",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_deduct_employee_share_timing": "months 6"
+   }
+  },
+  {
+   "id": "eval_089",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "employer_notification_deadline_before_retirement": "months 6"
+   }
+  },
+  {
+   "id": "eval_093",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_payment_deadline": "months 1, not date 10"
+   }
+  },
+  {
+   "id": "eval_093",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_deduct_employee_share_timing": "months 6"
+   }
+  },
+  {
+   "id": "eval_093",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "minimum_monthly_contributions_maternity_benefit": "months 36"
+   }
+  },
+  {
+   "id": "eval_093",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "employer_notification_deadline_before_retirement": "months 6"
+   }
+  },
+  {
+   "id": "eval_093",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_unemployment_benefit": "months 6"
+   }
+  },
+  {
+   "id": "eval_093",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_invalidity_pension": "months 36, months 180"
+   }
+  },
+  {
+   "id": "eval_102",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_payment_deadline": "months 1, not date 10"
+   }
+  },
+  {
+   "id": "eval_102",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "fund_payment_deadline_after_retirement_notification": "days 60"
+   }
+  },
+  {
+   "id": "eval_102",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "minimum_monthly_contributions_maternity_benefit": "months 36"
+   }
+  },
+  {
+   "id": "eval_102",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_deduct_employee_share_timing": "months 6"
+   }
+  },
+  {
+   "id": "eval_102",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_invalidity_pension": "months 36, months 180"
+   }
+  },
+  {
+   "id": "eval_108",
+   "detector": "E",
+   "key_says": "percent [5.0]",
+   "facts": {
+    "wcf_late_contribution_interest": [
+     2.0
+    ]
+   }
+  },
+  {
+   "id": "eval_129",
+   "detector": "E",
+   "key_says": "percent [10.0, 20.0]",
+   "facts": {
+    "tax_provisional_underestimate_interest": [
+     80.0
+    ]
+   }
+  },
+  {
+   "id": "eval_129",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_payment_deadline": "months 1, not date 10"
+   }
+  },
+  {
+   "id": "eval_178",
+   "detector": "E",
+   "key_says": "staff [1.0]",
+   "facts": {
+    "small_headcount_still_register": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "eval_186",
+   "detector": "E",
+   "key_says": "staff [4.0, 50.0, 60.0]",
+   "facts": {
+    "small_headcount_still_register": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "eval_186",
+   "detector": "B",
+   "key_says": "wafanyakazi 4",
+   "facts": {
+    "sdl_threshold": "SDL applies to employers with 10 or more employees on Mainland Tanzania — NOT 4 employees"
+   }
+  },
+  {
+   "id": "eval_203",
+   "detector": "B",
+   "key_says": "P45.*P9",
+   "facts": {
+    "p45_not_tanzanian": "Form P45 does not exist in Tanzania -- it is a UK payroll form. Tanzania's actual equivalent, on employment termination, is the annual employment-income withholding certificate (Income Tax Act) -- there is no 'P9' form name in Tanzanian law either; 'P9' is Kenyan (KRA) terminology, the same defect already found and corrected in this project's paye_p9_deadline fact."
+   }
+  },
+  {
+   "id": "eval_205",
+   "detector": "E",
+   "key_says": "days [15.0]",
+   "facts": {
+    "objection_deposit_requirement": [
+     30.0
+    ]
+   }
+  },
+  {
+   "id": "eval_205",
+   "detector": "F",
+   "key_says": "objection: days 15",
+   "facts": {
+    "objection_deposit_requirement": "days 30"
+   }
+  },
+  {
+   "id": "eval_205",
+   "detector": "F",
+   "key_says": "objection: days 15",
+   "facts": {
+    "commissioner_objection_deadline": "months 6"
+   }
+  },
+  {
+   "id": "eval_205",
+   "detector": "B",
+   "key_says": "kulipa.*ndani ya siku 15.*pingamizi",
+   "facts": {
+    "objection_deposit_requirement": "Before a TRA objection to a tax assessment is admitted, the taxpayer must pay the HIGHER of the undisputed tax OR one-third of the assessed tax. This payment is due CONCURRENTLY with lodging the objection -- i.e., within the same 30-day period allowed for filing the objection itself (Tax Administration Act, Cap.438 R.E.2023, s.62(7)-(9)) -- NOT on a separate 15-day clock."
+   }
+  },
+  {
+   "id": "eval_225",
+   "detector": "F",
+   "key_says": "objection: days 7, days 30",
+   "facts": {
+    "commissioner_objection_deadline": "months 6"
+   }
+  },
+  {
+   "id": "eval_234",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "fund_payment_deadline_after_retirement_notification": "days 60"
+   }
+  },
+  {
+   "id": "eval_234",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_deduct_employee_share_timing": "months 6"
+   }
+  },
+  {
+   "id": "eval_234",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_payment_deadline": "months 1, not date 10"
+   }
+  },
+  {
+   "id": "eval_234",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "nssf_unemployment_benefit": "months 6"
+   }
+  },
+  {
+   "id": "eval_234",
+   "detector": "F",
+   "key_says": "nssf: date 10, months 1",
+   "facts": {
+    "minimum_monthly_contributions_maternity_benefit": "months 36"
+   }
+  },
+  {
+   "id": "eval_235",
+   "detector": "B",
+   "key_says": "55.*madini",
+   "facts": {
+    "nssf_retirement_age": "NSSF pensionable (retirement) age is 60 (Cap.50 s.2, definition of 'pensionable age'). Early retirement is available from age 55 to ANY insured person within 5 years of pensionable age who has paid at least 180 monthly contributions (ss.25(c), 29) -- this is a GENERAL early-retirement provision, NOT a mining-sector-specific rate. Minimum 180 months (15 years) of contributions is required for a retirement pension (s.25(b))."
+   }
+  },
+  {
+   "id": "eval_236",
+   "detector": "F",
+   "key_says": "objection: months 6",
+   "facts": {
+    "objection_deposit_requirement": "days 30"
+   }
+  },
+  {
+   "id": "eval_237",
+   "detector": "F",
+   "key_says": "vat_withholding: days 7",
+   "facts": {
+    "vat_withholding_remittance_deadline": "days 10"
+   }
+  },
+  {
+   "id": "eval_237",
+   "detector": "F",
+   "key_says": "vat_withholding: days 7",
+   "facts": {
+    "tra_return_due_dates": "date 7"
+   }
+  },
+  {
+   "id": "eval_237",
+   "detector": "F",
+   "key_says": "vat_withholding: days 7",
+   "facts": {
+    "p45_not_tanzanian": "days 30"
+   }
+  },
+  {
+   "id": "eval_239",
+   "detector": "F",
+   "key_says": "wcf: days 7, days 14",
+   "facts": {
+    "wcf_annual_return_of_earnings": "date 31"
+   }
+  },
+  {
+   "id": "eval_239",
+   "detector": "F",
+   "key_says": "wcf: days 7, days 14",
+   "facts": {
+    "wcf_new_employer_registration": "days 30"
+   }
+  },
+  {
+   "id": "eval_239",
+   "detector": "F",
+   "key_says": "wcf: days 7, days 14",
+   "facts": {
+    "wcf_register_where": "days 30"
+   }
+  },
+  {
+   "id": "eval_239",
+   "detector": "F",
+   "key_says": "wcf: days 7, days 14",
+   "facts": {
+    "wcf_assessment_non_payment_offence": "days 30"
+   }
+  },
+  {
+   "id": "eval_255",
+   "detector": "E",
+   "key_says": "percent [0.0, 8.0, 20.0, 25.0, 30.0]",
+   "facts": {
+    "paye_penalty_rate": [
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "eval_258",
+   "detector": "E",
+   "key_says": "percent [3.5]",
+   "facts": {
+    "paye_bands_with_examples": [
+     25.0
+    ]
+   }
+  },
+  {
+   "id": "eval_259",
+   "detector": "E",
+   "key_says": "percent [0.5]",
+   "facts": {
+    "presumptive_tax_bands": [
+     3.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "id": "eval_272",
+   "detector": "E",
+   "key_says": "percent [0.0]",
+   "facts": {
+    "zanzibar_individual_income_tax_same_bands": [
+     8.0,
+     20.0,
+     25.0,
+     30.0
+    ]
+   }
+  },
+  {
+   "id": "eval_276",
+   "detector": "E",
+   "key_says": "percent [0.0, 8.0, 20.0, 25.0, 30.0]",
+   "facts": {
+    "wcf_death_benefit_spouse": [
+     40.0,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "eval_278",
+   "detector": "E",
+   "key_says": "months [6.0]",
+   "facts": {
+    "vat_registration_threshold_annual": [
+     12.0
+    ]
+   }
+  },
+  {
+   "id": "eval_284",
+   "detector": "E",
+   "key_says": "percent [20.0]",
+   "facts": {
+    "paye_bands_with_examples": [
+     25.0
+    ]
+   }
+  },
+  {
+   "id": "eval_288",
+   "detector": "E",
+   "key_says": "percent [0.5]",
+   "facts": {
+    "nssf_calculation_example": [
+     10.0,
+     20.0
+    ]
+   }
+  },
+  {
+   "id": "eval_293",
+   "detector": "E",
+   "key_says": "percent [20.0]",
+   "facts": {
+    "paye_bands_with_examples": [
+     25.0
+    ]
+   }
+  },
+  {
+   "id": "eval_295",
+   "detector": "E",
+   "key_says": "percent [10.0]",
+   "facts": {
+    "nssf_payment_deadline": [
+     5.0
+    ]
+   }
+  },
+  {
+   "id": "eval_302",
+   "detector": "E",
+   "key_says": "months [6.0]",
+   "facts": {
+    "vat_registration_threshold_annual": [
+     12.0
+    ]
+   }
+  },
+  {
+   "id": "eval_319",
+   "detector": "E",
+   "key_says": "staff [14.0]",
+   "facts": {
+    "nssf_calculation_example": [
+     12.0
+    ]
+   }
+  },
+  {
+   "id": "eval_326",
+   "detector": "E",
+   "key_says": "percent [15.0, 30.0]",
+   "facts": {
+    "nssf_calculation_example": [
+     10.0,
+     20.0
+    ]
+   }
+  },
+  {
+   "id": "eval_328",
+   "detector": "F",
+   "key_says": "vat_withholding: date 20",
+   "facts": {
+    "p45_not_tanzanian": "days 30"
+   }
+  },
+  {
+   "id": "eval_328",
+   "detector": "F",
+   "key_says": "vat_withholding: date 20",
+   "facts": {
+    "vat_withholding_remittance_deadline": "days 10"
+   }
+  },
+  {
+   "id": "eval_328",
+   "detector": "F",
+   "key_says": "vat_withholding: date 20",
+   "facts": {
+    "tra_return_due_dates": "date 7"
+   }
+  },
+  {
+   "id": "eval_328",
+   "detector": "F",
+   "key_says": "vat_withholding: date 20",
+   "facts": {
+    "tra_withholding_certificate": "days 7"
+   }
+  },
+  {
+   "id": "eval_330",
+   "detector": "E",
+   "key_says": "percent [10.0]",
+   "facts": {
+    "nssf_penalty": [
+     5.0
+    ]
+   }
+  },
+  {
+   "id": "eval_330",
+   "detector": "B",
+   "key_says": "mwisho wa mwezi unaofuata",
+   "facts": {
+    "wht_deadline": "Withholding tax must be remitted within 7 DAYS after end of the calendar month — NOT 7th of following month"
+   }
+  },
+  {
+   "id": "eval_337",
+   "detector": "E",
+   "key_says": "percent [3.5, 10.0, 20.0]",
+   "facts": {
+    "nssf_pension_formula_since_2022": [
+     33.0,
+     40.0,
+     67.0,
+     72.5
+    ]
+   }
+  },
+  {
+   "id": "eval_343",
+   "detector": "F",
+   "key_says": "wcf: days 7",
+   "facts": {
+    "wcf_new_employer_registration": "days 30"
+   }
+  },
+  {
+   "id": "eval_343",
+   "detector": "B",
+   "key_says": "wcf.*siku 30",
+   "facts": {
+    "wcf_accident_reporting": "Ajali kazini, taarifa WCF ni ndani ya siku ngapi? Mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndani ya siku 7 (Kanuni: siku 7 za kazi) tangu apokee taarifa au ajue ajali -- si tangu tarehe ya ajali. Mfanyakazi anaweza kuijulisha WCF mwenyewe ndani ya siku 7 za kazi. Sheria inasema 'siku 7' tu: ripoti mapema (Sheria ya Fidia kwa Wafanyakazi; Kanuni za Fidia kwa Wafanyakazi, 2016)."
+   }
+  },
+  {
+   "id": "eval_343",
+   "detector": "B",
+   "key_says": "wcf.*siku 30(?! ya kodi| ya hesabu)",
+   "facts": {
+    "wcf_accident_reporting_deadline": "Mfanyakazi ameumia, nina siku ngapi za kupeleka taarifa ya ajali? Mwajiri aijulishe WCF ndani ya siku 7 tangu apokee taarifa ya ajali (au ajue ajali) -- SI tangu tarehe ya ajali; mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi."
+   }
+  },
+  {
+   "id": "eval_345",
+   "detector": "E",
+   "key_says": "date [7.0]",
+   "facts": {
+    "vat_return_submission_deadline": [
+     20.0
+    ]
+   }
+  },
+  {
+   "id": "eval_345",
+   "detector": "B",
+   "key_says": "(?<!kabla ya )(?<!ilikuwa )(?<!kutoka )(?<!before )(?<!was )(?<!from )tarehe 20.{0,20}(withholding|zuio)",
+   "facts": {
+    "vat_withholding_remittance_deadline": "VAT withholding remitted to TRA within 10 days after the end of each tax period (WEF 1 July 2026, Finance Act 2026 s.95, repealing and replacing VAT Act s.71(5)). Before 1 July 2026 the deadline was the 20th of the following month, same as the VAT return (Finance Act 2025's original s.71(5): remit 'at the time when the value added tax return is due to be filed') -- that was correct THEN, it is not correct NOW. A withholding VAT statement (a new, separate filing obligation, s.71(6)) is also due within 10 days of the month following the tax period."
+   }
+  },
+  {
+   "id": "eval_349",
+   "detector": "E",
+   "key_says": "months [6.0]",
+   "facts": {
+    "vat_registration_threshold_annual": [
+     12.0
+    ]
+   }
+  },
+  {
+   "id": "eval_356",
+   "detector": "E",
+   "key_says": "percent [8.0]",
+   "facts": {
+    "paye_bands_with_examples": [
+     25.0
+    ]
+   }
+  },
+  {
+   "id": "eval_357",
+   "detector": "E",
+   "key_says": "percent [8.0]",
+   "facts": {
+    "paye_bands_with_examples": [
+     25.0
+    ]
+   }
+  },
+  {
+   "id": "eval_358",
+   "detector": "E",
+   "key_says": "percent [20.0]",
+   "facts": {
+    "paye_bands_with_examples": [
+     25.0
+    ]
+   }
+  },
+  {
+   "id": "eval_359",
+   "detector": "E",
+   "key_says": "percent [20.0]",
+   "facts": {
+    "paye_bands_with_examples": [
+     25.0
+    ]
+   }
+  },
+  {
+   "id": "eval_361",
+   "detector": "E",
+   "key_says": "percent [30.0]",
+   "facts": {
+    "paye_bands_with_examples": [
+     25.0
+    ]
+   }
+  },
+  {
+   "id": "eval_373",
+   "detector": "E",
+   "key_says": "percent [0.0]",
+   "facts": {
+    "paye_bands_monthly_2025_26": [
+     8.0,
+     20.0,
+     25.0,
+     30.0
+    ]
+   }
+  },
+  {
+   "id": "eval_374",
+   "detector": "E",
+   "key_says": "percent [0.0]",
+   "facts": {
+    "paye_bands_with_examples": [
+     25.0
+    ]
+   }
+  },
+  {
+   "id": "eval_392",
+   "detector": "E",
+   "key_says": "percent [15.0]",
+   "facts": {
+    "wcf_death_benefit_other_dependants": [
+     40.0
+    ]
+   }
+  },
+  {
+   "id": "eval_397",
+   "detector": "F",
+   "key_says": "vat_withholding: date 20",
+   "facts": {
+    "p45_not_tanzanian": "days 30"
+   }
+  },
+  {
+   "id": "eval_397",
+   "detector": "F",
+   "key_says": "vat_withholding: date 20",
+   "facts": {
+    "vat_withholding_remittance_deadline": "days 10"
+   }
+  },
+  {
+   "id": "eval_397",
+   "detector": "F",
+   "key_says": "vat_withholding: date 20",
+   "facts": {
+    "tra_return_due_dates": "date 7"
+   }
+  },
+  {
+   "id": "eval_397",
+   "detector": "F",
+   "key_says": "vat_withholding: date 20",
+   "facts": {
+    "tra_withholding_certificate": "days 7"
+   }
+  },
+  {
+   "id": "eval_398",
+   "detector": "E",
+   "key_says": "percent [5.0, 15.0, 20.0]",
+   "facts": {
+    "paye_bands_with_examples": [
+     25.0
+    ]
+   }
+  },
+  {
+   "id": "eval_399",
+   "detector": "E",
+   "key_says": "percent [8.0, 30.0]",
+   "facts": {
+    "paye_bands_with_examples": [
+     25.0
+    ]
+   }
+  }
+ ]
+}

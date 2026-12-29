@@ -1,0 +1,520 @@
+{
+ "what": "The reading of every candidate, and of all 400 keys against their nearest facts (Claude Code, 2026-12-29). `founder` is empty until the founder answers: \"fix\" uses proposed_key, \"keep\" keeps the old key.",
+ "conflicts": {
+  "eval_027": {
+   "answer_type": "procedure",
+   "facts": [
+    "vat_withholding_formula_correct"
+   ],
+   "key_says": "makato ni 6% ya kiasi cha VAT (TZS 10,800)",
+   "fact_says": "6% ya thamani ya mauzo bila VAT (TZS 60,000 kwa mfano huo)",
+   "proposed_key": "1) Toa invoice yenye VAT ya asilimia 18 - kwa mfano huduma ya TZS 1,000,000 + VAT TZS 180,000 = jumla TZS 1,180,000. 2) Mnunuzi anayehitimu anakata asilimia 6 ya thamani ya huduma isiyojumuisha VAT (6% ya TZS 1,000,000 = TZS 60,000) na kuipeleka TRA moja kwa moja. 3) Anakulipa iliyobaki: TZS 1,120,000 (thamani TZS 1,000,000 pamoja na asilimia 12 ya VAT, TZS 120,000). 4) Mnunuzi anakupa certificate ya VAT withholding ifikapo siku VAT inapostahili kulipwa. 5) Bado unaweza kudai VAT yako yote ya pembejeo kwenye return yako ya kawaida. Thibitisha hesabu na TRA.",
+   "note": "Repair already written on 2026-12-10 (sidecar), never applied to a judged run.",
+   "founder": ""
+  },
+  "eval_053": {
+   "answer_type": "number",
+   "facts": [
+    "efd_device_failure_steps"
+   ],
+   "key_says": "ripoti haraka; usiuze kabla ya ruhusa ya TRA",
+   "fact_says": "taarifa ya maandishi ndani ya saa 24; ukishatoa taarifa unatumia risiti za mkono kwa muda",
+   "proposed_key": "Ndani ya saa 24. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Thibitisha na TRA.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_057": {
+   "answer_type": "yes_no",
+   "facts": [
+    "efd_device_failure_steps"
+   ],
+   "key_says": "Ndiyo: lazima ruhusa ya TRA kwanza",
+   "fact_says": "taarifa ndani ya saa 24, si ruhusa; kisha risiti za mkono kwa muda",
+   "proposed_key": "Hapana, kinachotakiwa ni taarifa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Thibitisha na TRA.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_062": {
+   "answer_type": "yes_no",
+   "facts": [
+    "efd_device_failure_steps"
+   ],
+   "key_says": "Hapana: lazima ruhusa ya TRA kwanza",
+   "fact_says": "taarifa ndani ya saa 24, si ruhusa; kisha risiti za mkono kwa muda",
+   "proposed_key": "Ndiyo, ukishatoa taarifa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi, ingiza taarifa zote za risiti hizo. Thibitisha na TRA.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_064": {
+   "answer_type": "procedure",
+   "facts": [
+    "efd_device_failure_steps"
+   ],
+   "key_says": "simamisha mauzo hadi TRA itoe maelekezo",
+   "fact_says": "acha kutumia mashine, toa taarifa ndani ya saa 24, kisha risiti za mkono kwa muda",
+   "proposed_key": "1) Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. 2) Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. 3) Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. 4) Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo. Thibitisha na TRA.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_073": {
+   "answer_type": "number",
+   "facts": [
+    "business_name_who_can_register",
+    "brela_business_structures"
+   ],
+   "key_says": "mtu mmoja tu",
+   "fact_says": "mtu mmoja au kikundi cha watu wasiozidi 20; ushirika nao husajiliwa kama jina la biashara",
+   "proposed_key": "Mtu mmoja au kikundi cha watu wasiozidi 20. Mmiliki mmoja na ushirika (watu wawili au zaidi) wote husajiliwa kama jina la biashara. Thibitisha na BRELA.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_074": {
+   "answer_type": "number",
+   "facts": [
+    "tra_company_return_filer"
+   ],
+   "key_says": "nyaraka mbili tofauti, zote za lazima",
+   "fact_says": "kwa kampuni, namba ya usajili kutoka BRELA ndiyo TIN",
+   "proposed_key": "Angalau mbili: (1) Certificate ya BRELA — inathibitisha usajilishaji wa kisheria wa biashara; (2) TIN kutoka TRA — nambari ya mlipakodi. BRELA inasajilisha biashara yenyewe; TRA inaisajilisha kwa madhumuni ya kodi. Kwa kampuni, namba ya usajili ya BRELA ndiyo TIN yake.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_076": {
+   "answer_type": "yes_no",
+   "facts": [
+    "tra_company_return_filer"
+   ],
+   "key_says": "nyaraka mbili tofauti; pata zote mbili",
+   "fact_says": "kwa kampuni, namba ya usajili kutoka BRELA ndiyo TIN",
+   "proposed_key": "Inategemea aina ya biashara. Kwa kampuni, namba ya usajili ya BRELA ndiyo TIN yake, kwa hiyo kampuni haiombi TIN nyingine; bado inafanya makadirio ya kodi TRA. Mwenye jina la biashara anahitaji pia TIN kutoka TRA. Bila TIN, huwezi kulipa kodi. Thibitisha na TRA.",
+   "note": "The row that started this check. The fact speaks of companies only.",
+   "founder": ""
+  },
+  "eval_079": {
+   "answer_type": "yes_no",
+   "facts": [
+    "brela_business_structures"
+   ],
+   "key_says": "ushirikiano husajiliwa chini ya Companies Act",
+   "fact_says": "ushirika (firm) husajiliwa kama jina la biashara chini ya Sheria ya Majina ya Biashara (Usajili)",
+   "proposed_key": "Ndiyo. Ushirikiano wa biashara unahitajika kusajiliwa na BRELA kama jina la biashara chini ya Sheria ya Majina ya Biashara (Usajili). Ushirikiano usiosajiliwa unakabiliwa na hatari za kisheria na unaweza kuathiri mgawanyo wa mali iwapo kutoelewana kutatokea. Thibitisha na BRELA kwenye brela.go.tz.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_089": {
+   "answer_type": "number",
+   "facts": [
+    "nssf_payment_deadline"
+   ],
+   "key_says": "kwa vitendo ifikapo siku ya 10",
+   "fact_says": "mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 10",
+   "proposed_key": "Kwa mujibu wa Sheria ya NSSF, michango inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara. Thibitisha tarehe sahihi na nssf.go.tz.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_093": {
+   "answer_type": "number",
+   "facts": [
+    "nssf_payment_deadline"
+   ],
+   "key_says": "kwa vitendo ifikapo siku ya 10",
+   "fact_says": "mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 10",
+   "proposed_key": "Kwa mujibu wa Sheria ya NSSF, michango ya Januari inalipwa ndani ya mwezi mmoja baada ya mwisho wa Januari, yaani kabla ya mwisho wa Februari. Kumbuka: siku ya 20 ni deadline ya VAT return, si ya NSSF. Thibitisha tarehe sahihi na nssf.go.tz.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_095": {
+   "answer_type": "number",
+   "facts": [
+    "nssf_coverage_scope"
+   ],
+   "key_says": "\"mwanachama wa hiari\"",
+   "fact_says": "sheria haisemi kama ni lazima au kwa hiari",
+   "proposed_key": "Asilimia 20 ya mapato yao (10% ya sehemu ya mwajiri + 10% ya sehemu ya mfanyakazi). Ukiwa umejiajiri, unalipa sehemu zote mbili peke yako. Kiasi cha msingi cha mapato kinachodhibitiwa kinaweza kutofautiana — thibitisha na NSSF kwenye nssf.go.tz.",
+   "note": "The 20% is right; only \"voluntary member\" goes. Depends on eval_098.",
+   "founder": ""
+  },
+  "eval_098": {
+   "answer_type": "yes_no",
+   "facts": [
+    "nssf_coverage_scope"
+   ],
+   "key_says": "Ndiyo: uanachama wa hiari",
+   "fact_says": "sheria inamhusu aliyejiajiri; haisemi kama ni lazima au kwa hiari",
+   "proposed_key": "Sheria ya NSSF inawahusu pia waliojiajiri, lakini haisemi kama ni lazima au kwa hiari. Thibitisha taratibu za usajili na NSSF kwenye nssf.go.tz.",
+   "note": "Flagged to you on 2026-12-10 with eval_095; no answer recorded.",
+   "founder": ""
+  },
+  "eval_102": {
+   "answer_type": "yes_no",
+   "facts": [
+    "nssf_payment_deadline"
+   ],
+   "key_says": "kwa vitendo ifikapo siku ya 10",
+   "fact_says": "mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 10",
+   "proposed_key": "Hapana. Kwa mujibu wa Sheria ya NSSF, michango inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara. Siku ya 20 ni deadline ya VAT return, tofauti kabisa. Thibitisha tarehe sahihi na nssf.go.tz.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_117": {
+   "answer_type": "number",
+   "facts": [
+    "GN605A_sector_count"
+   ],
+   "key_says": "sekta ndogo 46",
+   "fact_says": "sekta 16; idadi ya sekta ndogo haitajwi",
+   "proposed_key": "Sekta 16. Amri haitaji idadi ya sekta ndogo; kila sekta ina kiwango chake cha mshahara wa chini. Thibitisha orodha kamili na Ofisi ya Kazi (kazi.go.tz) au TanzLII.",
+   "note": "You withdrew the 46 on 2026-12-06 (it is a count made by others, not in the Order).",
+   "founder": ""
+  },
+  "eval_129": {
+   "answer_type": "procedure",
+   "facts": [
+    "nssf_payment_deadline"
+   ],
+   "key_says": "kwa vitendo ifikapo siku ya 10",
+   "fact_says": "mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 10",
+   "proposed_key": "1) Kata NSSF ya mfanyakazi (10%) na PAYE kutoka mshahara wa jumla. 2) Lipa mshahara wa mkono kwa mfanyakazi. 3) Peleka PAYE + SDL TRA ifikapo siku ya 7 ya mwezi unaofuata. 4) Peleka NSSF jumla (20%) kwa NSSF ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara. 5) Peleka WCF kwa Mamlaka ya WCF. Thibitisha mpangilio huu na washauri wa kodi.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_131": {
+   "answer_type": "procedure",
+   "facts": [
+    "GN605A_sector_count"
+   ],
+   "key_says": "sekta ndogo 46; omba ushauri PKF au VELMA",
+   "fact_says": "sekta 16; idadi ya sekta ndogo haitajwi",
+   "proposed_key": "Bainisha sekta na sub-sector inayohusu biashara yako kutoka orodha ya GN 605A (sekta 16). Kila sub-sector ina kiwango chake maalum. Soma GN 605A kwenye TanzLII au omba ushauri kutoka PKF Eastern Africa au VELMA Law kwa sekta yako maalum.",
+   "note": "Same withdrawn figure.",
+   "founder": ""
+  },
+  "eval_134": {
+   "answer_type": "penalty",
+   "facts": [
+    "sdl_late_payment_consequence"
+   ],
+   "key_says": "adhabu haitajwi",
+   "fact_says": "riba, na adhabu ya kila mwezi: 2.5% au TZS 100,000 (mtu binafsi) / 300,000 (kampuni), kinachozidi",
+   "proposed_key": "Riba kwa kiwango cha kisheria, na adhabu ya kila mwezi: asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa uliyokwisha kulipa, au TZS 100,000 kwa mtu binafsi na TZS 300,000 kwa kampuni, kutegemea kiasi kikubwa zaidi. Lipa SDL ikiwa na PAYE ifikapo siku ya 7 ili kuepuka adhabu.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_164": {
+   "answer_type": "penalty",
+   "facts": [
+    "gn487a_penalty_noncitizen"
+   ],
+   "key_says": "faini, kifungo na kufutwa visa, vyote pamoja",
+   "fact_says": "faini isiyopungua TZS 10,000,000 AU kifungo hadi miezi 6, pamoja na kufutwa visa na kibali cha ukazi",
+   "proposed_key": "Faini isiyopungua TZS 10,000,000 au kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_167": {
+   "answer_type": "penalty",
+   "facts": [
+    "gn487a_penalty_noncitizen"
+   ],
+   "key_says": "faini, kifungo na kufutwa visa, vyote pamoja",
+   "fact_says": "faini isiyopungua TZS 10,000,000 AU kifungo hadi miezi 6, pamoja na kufutwa visa na kibali cha ukazi",
+   "proposed_key": "Adhabu inabeba wote wawili. Mgeni anapata faini ya angalau TZS milioni 10 au kifungo hadi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi. Yule Mtanzania anapata adhabu ya msaidizi: TZS milioni 5 au miezi 3 jela.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_176": {
+   "answer_type": "definition",
+   "facts": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "key_says": "idadi haijathibitishwa",
+   "fact_says": "hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi",
+   "proposed_key": "Hakuna kiwango cha kuajiri afisa maalum wa usalama: mwajiri halazimiki kumwajiri afisa. Mwajiri mwenye wafanyakazi zaidi ya 20 anateua mwakilishi wa afya na usalama kutoka kwa wafanyakazi aliokuwa nao (ni kuteua, si kuajiri mtu mpya), kwa mujibu wa Sheria ya Afya na Usalama Mahali pa Kazi (OSHA). Idadi: angalau mwakilishi 1 kwa kila wafanyakazi 100 dukani au ofisini, na 1 kwa kila 50 kiwandani; kamati ya usalama inahitajika wawakilishi wakiwa 2 au zaidi. Thibitisha na OSHA (osha.go.tz).",
+   "note": "Repair already written on 2026-12-10 (sidecar), never applied to a judged run.",
+   "founder": "",
+   "pattern_ok": {
+    "pattern": "wafanyakazi 10.*osha",
+    "why": "the pattern reads the 10 of \"wafanyakazi 100\", the ratio of representatives in shops and offices"
+   }
+  },
+  "eval_183": {
+   "answer_type": "yes_no",
+   "facts": [
+    "OSHA_penalties"
+   ],
+   "key_says": "Hapana: OSHA haina mamlaka ya kufunga",
+   "fact_says": "faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa",
+   "proposed_key": "Adhabu zinazotajwa ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku. Kuhusu kufungwa kwa eneo la kazi, thibitisha na OSHA (osha.go.tz).",
+   "note": "The four keys 183, 187, 188, 189 also contradict each other: 183 says OSHA cannot close the premises, the other three say it can. No index fact settles closure.",
+   "founder": ""
+  },
+  "eval_187": {
+   "answer_type": "procedure",
+   "facts": [
+    "OSHA_penalties"
+   ],
+   "key_says": "faini na kufungwa kwa biashara",
+   "fact_says": "faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa",
+   "proposed_key": "Unapaswa kusajili mahali pako pa kazi na OSHA haraka iwezekanavyo. Kushindwa kusajili kunaweza kusababisha faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili.",
+   "note": "The four keys 183, 187, 188, 189 also contradict each other: 183 says OSHA cannot close the premises, the other three say it can. No index fact settles closure.",
+   "founder": ""
+  },
+  "eval_188": {
+   "answer_type": "penalty",
+   "facts": [
+    "OSHA_penalties"
+   ],
+   "key_says": "faini na kufungwa kwa biashara",
+   "fact_says": "faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa",
+   "proposed_key": "Adhabu ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku. Thibitisha na OSHA (osha.go.tz).",
+   "note": "The four keys 183, 187, 188, 189 also contradict each other: 183 says OSHA cannot close the premises, the other three say it can. No index fact settles closure.",
+   "founder": ""
+  },
+  "eval_189": {
+   "answer_type": "penalty",
+   "facts": [
+    "OSHA_penalties"
+   ],
+   "key_says": "Ndiyo: OSHA inaweza kufunga",
+   "fact_says": "faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa",
+   "proposed_key": "Adhabu zinazotajwa ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku. Kuhusu kufungwa kwa duka, thibitisha na OSHA (osha.go.tz).",
+   "note": "The four keys 183, 187, 188, 189 also contradict each other: 183 says OSHA cannot close the premises, the other three say it can. No index fact settles closure.",
+   "founder": ""
+  },
+  "eval_190": {
+   "answer_type": "definition",
+   "facts": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "key_says": "idadi haijathibitishwa",
+   "fact_says": "hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi",
+   "proposed_key": "Hapana, kukosa 'afisa wa usalama' aliyeajiriwa si ukiukwaji wenyewe: sheria haimtaki mwajiri kumwajiri afisa maalum. Lakini kwa wafanyakazi 70 (zaidi ya 20), mwajiri lazima ateue wawakilishi wa afya na usalama kutoka kwa wafanyakazi wake: angalau 1 kwa kila 100 dukani au ofisini, au 1 kwa kila 50 (au sehemu ya 50) kiwandani; kamati ya usalama inahitajika wawakilishi wakiwa 2 au zaidi. Kutoteua wawakilishi kunaweza kuwa ukiukwaji. OSHA pia inahusu mahali pote pa kazi bila kujali idadi ya wafanyakazi. Thibitisha na OSHA (osha.go.tz).",
+   "note": "Repair already written on 2026-12-10 (sidecar), never applied to a judged run.",
+   "founder": ""
+  },
+  "eval_203": {
+   "answer_type": "yes_no",
+   "facts": [
+    "p45_not_tanzanian",
+    "paye_p9_deadline"
+   ],
+   "key_says": "tumia fomu ya P9",
+   "fact_says": "cheti cha zuio ndani ya siku 30; hakiitwi fomu P9 Tanzania",
+   "proposed_key": "Hapana. Fomu ya P45 haipo katika mfumo wa kodi wa Tanzania — ni fomu ya Uingereza. Badala yake, mpe cheti cha zuio (withholding certificate) ndani ya siku 30 tangu ajira iishe. Thibitisha na TRA.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_205": {
+   "answer_type": "yes_no",
+   "facts": [
+    "objection_deposit_requirement"
+   ],
+   "key_says": "ndani ya siku 15",
+   "fact_says": "wakati wa kuwasilisha pingamizi, ndani ya siku 30",
+   "proposed_key": "Hapana. Huwezi kuwasilisha pingamizi bila kulipa kiasi kikubwa kati ya kodi isiyobishaniwa AU theluthi moja ya kodi iliyotathminiwa, ndani ya siku 30 za kuwasilisha pingamizi. Bila malipo haya pingamizi halikubaliwi. Thibitisha na TRA.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_217": {
+   "answer_type": "definition",
+   "facts": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "key_says": "idadi haijathibitishwa",
+   "fact_says": "hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi",
+   "proposed_key": "Hakuna kiwango cha kuajiri afisa maalum wa usalama: mwajiri halazimiki kumwajiri afisa. Mwajiri mwenye wafanyakazi zaidi ya 20 anateua mwakilishi wa afya na usalama kutoka kwa wafanyakazi aliokuwa nao (ni kuteua, si kuajiri mtu mpya), kwa mujibu wa Sheria ya Afya na Usalama Mahali pa Kazi (OSHA). Idadi: angalau mwakilishi 1 kwa kila wafanyakazi 100 dukani au ofisini, na 1 kwa kila 50 kiwandani; kamati ya usalama inahitajika wawakilishi wakiwa 2 au zaidi. Thibitisha na OSHA (osha.go.tz).",
+   "note": "The same question as eval_176; the same repaired key.",
+   "founder": "",
+   "pattern_ok": {
+    "pattern": "wafanyakazi 10.*osha",
+    "why": "the pattern reads the 10 of \"wafanyakazi 100\", the ratio of representatives in shops and offices"
+   }
+  },
+  "eval_225": {
+   "answer_type": "yes_no",
+   "facts": [
+    "objection_extension_statutory_right"
+   ],
+   "key_says": "omba siku 7 kabla; hadi siku 30 zaidi",
+   "fact_says": "sheria haitaji idadi ya siku za kuomba wala kikomo cha nyongeza",
+   "proposed_key": "Hapana. Kuongezewa muda ni haki ya kisheria — si jambo la nadra. Mwenye sababu za msingi anaomba, na Kamishna Mkuu akiridhika hutoa nyongeza. Thibitisha na TRA.",
+   "note": "The two figures were withdrawn from the locked fact when the Act was read (Tax Administration Act: no day-count, no maximum).",
+   "founder": ""
+  },
+  "eval_231": {
+   "answer_type": "penalty",
+   "facts": [
+    "gn487a_penalty_noncitizen"
+   ],
+   "key_says": "\"na/au\" kifungo",
+   "fact_says": "faini isiyopungua TZS 10,000,000 AU kifungo hadi miezi 6, pamoja na kufutwa visa na kibali cha ukazi",
+   "proposed_key": "Atatozwa faini isiyopungua TZS milioni 10, au kufungwa jela hadi miezi 6, pamoja na kufutiwa viza. Thibitisha na Idara ya Uhamiaji (immigration.go.tz).",
+   "note": "",
+   "founder": ""
+  },
+  "eval_234": {
+   "answer_type": "procedure",
+   "facts": [
+    "nssf_payment_deadline"
+   ],
+   "key_says": "kwa vitendo ifikapo siku ya 10",
+   "fact_says": "mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 10",
+   "proposed_key": "Ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara. Kumbuka siku ya 20 ni ya VAT return, si NSSF. Thibitisha na NSSF (nssf.go.tz).",
+   "note": "",
+   "founder": ""
+  },
+  "eval_235": {
+   "answer_type": "definition",
+   "facts": [
+    "nssf_retirement_age"
+   ],
+   "key_says": "miaka 55 kwa sekta ya madini",
+   "fact_says": "kustaafu mapema kuanzia 55 ni kwa mwanachama yeyote mwenye michango 180",
+   "proposed_key": "Umri wa kustaafu ni miaka 60 (kustaafu mapema kuanzia miaka 55), na michango isiyopungua miezi 180 kwa pensheni kamili. Thibitisha na NSSF (nssf.go.tz).",
+   "note": "",
+   "founder": ""
+  },
+  "eval_237": {
+   "answer_type": "procedure",
+   "facts": [
+    "tra_return_due_dates"
+   ],
+   "key_says": "si tarehe 7 ya mwezi unaofuata; PAYE ni tofauti",
+   "fact_says": "kodi ya zuio na PAYE: zote ifikapo tarehe 7 ya mwezi unaofuata",
+   "proposed_key": "Ndani ya siku 7 baada ya mwisho wa mwezi wa kalenda, yaani ifikapo tarehe 7 ya mwezi unaofuata. Si siku 30. Thibitisha na TRA.",
+   "note": "\"Within 7 days after the month ends\" and \"by the 7th\" are the same day; the key denies it. The locked fact wht_deadline (not served in the index) carries the same denial and needs the same fix.",
+   "founder": ""
+  },
+  "eval_328": {
+   "answer_type": "number",
+   "facts": [
+    "vat_withholding_remittance_deadline"
+   ],
+   "key_says": "ifikapo tarehe 20",
+   "fact_says": "ndani ya siku 10 baada ya kipindi cha kodi, tangu 1 Julai 2026",
+   "proposed_key": "Bidhaa: 3% x TZS 10,000,000 = TZS 300,000. Huduma: 6% x TZS 4,000,000 = TZS 240,000. Jumla ya kuzuia = TZS 540,000, kuwasilishwa TRA ndani ya siku 10 baada ya mwisho wa kipindi cha kodi. Thibitisha na TRA (tra.go.tz).",
+   "note": "The withholding rate and the sums stay as they are.",
+   "founder": ""
+  },
+  "eval_330": {
+   "answer_type": "number",
+   "facts": [
+    "nssf_penalty"
+   ],
+   "key_says": "adhabu haitajwi: \"hutofautiana\"",
+   "fact_says": "asilimia 5 ya michango isiyolipwa kwa kila mwezi",
+   "proposed_key": "NSSF ya mfanyakazi: 10% ya TZS 450,000 = TZS 45,000. Deadline: mwisho wa mwezi unaofuata mwezi wa mishahara. Adhabu ya kuchelewa: asilimia 5 ya michango isiyolipwa kwa kila mwezi. Thibitisha na NSSF.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_332": {
+   "answer_type": "yes_no",
+   "facts": [
+    "gn487a_penalty_noncitizen"
+   ],
+   "key_says": "\"na/au\" kifungo",
+   "fact_says": "faini isiyopungua TZS 10,000,000 AU kifungo hadi miezi 6, pamoja na kufutwa visa na kibali cha ukazi",
+   "proposed_key": "Hapana, biashara ya jumla (wholesale) imezuiliwa kwa wasio raia chini ya GN 487A. Adhabu ya mgeni: faini isiyopungua TZS 10,000,000 au kifungo hadi miezi 6 na kufutwa viza. Raia aliyesaidia: faini TZS 5,000,000 au kifungo miezi 3. Thibitisha na Uhamiaji.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_345": {
+   "answer_type": "yes_no",
+   "facts": [
+    "vat_withholding_remittance_deadline"
+   ],
+   "key_says": "ifikapo tarehe 20",
+   "fact_says": "ndani ya siku 10 baada ya kipindi cha kodi, tangu 1 Julai 2026",
+   "proposed_key": "Hapana. SDL inawasilishwa ifikapo siku ya 7 ya mwezi unaofuata. Tarehe 20 ni ya return ya VAT. VAT ya zuio inapelekwa ndani ya siku 10 baada ya mwisho wa kipindi cha kodi. Thibitisha na TRA (tra.go.tz).",
+   "note": "",
+   "founder": ""
+  },
+  "eval_369": {
+   "answer_type": "yes_no",
+   "facts": [
+    "gn487a_licensing_authority_no_issue_renew"
+   ],
+   "key_says": "inakuhusu, bila kujali lini ilianzishwa",
+   "fact_says": "mwenye leseni halali siku Agizo lilipoanza anaendelea hadi leseni iishe",
+   "proposed_key": "Ndiyo, inakuhusu. GN 487A ilianza kutumika tarehe 28 Julai 2025 na katazo linatumika kuanzia tarehe hiyo bila kujali lini biashara ilianzishwa. Mgeni aliyekuwa na leseni halali siku hiyo anaendelea hadi leseni hiyo iishe; haihuishwi. Thibitisha na Uhamiaji.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_380": {
+   "answer_type": "penalty",
+   "facts": [
+    "gn487a_penalty_noncitizen"
+   ],
+   "key_says": "faini, kifungo na kufutwa visa, vyote pamoja",
+   "fact_says": "faini isiyopungua TZS 10,000,000 AU kifungo hadi miezi 6, pamoja na kufutwa visa na kibali cha ukazi",
+   "proposed_key": "Faini ya chini kwa asiye raia ni TZS 10,000,000, au kifungo hadi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi. Thibitisha na Uhamiaji.",
+   "note": "",
+   "founder": ""
+  },
+  "eval_397": {
+   "answer_type": "number",
+   "facts": [
+    "vat_withholding_remittance_deadline"
+   ],
+   "key_says": "ifikapo tarehe 20",
+   "fact_says": "ndani ya siku 10 baada ya kipindi cha kodi, tangu 1 Julai 2026",
+   "proposed_key": "VAT withholding kwa huduma ni asilimia 6: 6% ya TZS 5,000,000 = TZS 300,000, kuwasilishwa TRA ndani ya siku 10 baada ya mwisho wa kipindi cha kodi. Thibitisha na TRA (tra.go.tz).",
+   "note": "The withholding rate and the sum stay as they are.",
+   "founder": ""
+  }
+ },
+ "not_conflicts": {
+  "eval_006": "The key uses the six-month VAT limit or counts months from the question; the nearest fact is the twelve-month one. Another index fact carries the six-month figure.",
+  "eval_007": "The key uses the six-month VAT limit or counts months from the question; the nearest fact is the twelve-month one. Another index fact carries the six-month figure.",
+  "eval_010": "The key uses the six-month VAT limit or counts months from the question; the nearest fact is the twelve-month one. Another index fact carries the six-month figure.",
+  "eval_024": "Compared with a deadline for a different duty.",
+  "eval_030": "Compared with a deadline for a different duty.",
+  "eval_042": "Compared with a deadline for a different duty.",
+  "eval_089": "Compared with a deadline for a different duty.",
+  "eval_093": "Compared with a deadline for a different duty.",
+  "eval_102": "Compared with a deadline for a different duty.",
+  "eval_108": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_129": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_178": "The numbers are examples of how many employees, not a limit.",
+  "eval_186": "The numbers are examples of how many employees, not a limit.",
+  "eval_205": "Compared with a deadline for a different duty.",
+  "eval_225": "Compared with a deadline for a different duty.",
+  "eval_234": "Compared with a deadline for a different duty.",
+  "eval_236": "Compared with a deadline for a different duty.",
+  "eval_237": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_239": "Compared with a deadline for a different duty.",
+  "eval_255": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_258": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_259": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_272": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_276": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_278": "The key uses the six-month VAT limit or counts months from the question; the nearest fact is the twelve-month one. Another index fact carries the six-month figure.",
+  "eval_284": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_288": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_290": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_293": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_295": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_302": "The key uses the six-month VAT limit or counts months from the question; the nearest fact is the twelve-month one. Another index fact carries the six-month figure.",
+  "eval_319": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_321": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_326": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_334": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_337": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_343": "Compared with a deadline for a different duty.",
+  "eval_349": "The key uses the six-month VAT limit or counts months from the question; the nearest fact is the twelve-month one. Another index fact carries the six-month figure.",
+  "eval_356": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_357": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_358": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_359": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_361": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_373": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_374": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_392": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_398": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question.",
+  "eval_399": "The nearest fact is about another subject or gives a worked example; the key's rate or figure is the one its own fact gives, or follows from the question."
+ },
+ "reported_only": {
+  "eval_195": "The key is a refusal (Zanzibar tax). The index now holds one Zanzibar fact (employee income tax bands). Refusal rows are not judged, so nothing changes in the re-judge.",
+  "eval_312": "The key is a refusal (stamp duty on a land sale). The index now holds stamp_duty_property_transfer. Refusal rows are not judged, so nothing changes in the re-judge."
+ }
+}
