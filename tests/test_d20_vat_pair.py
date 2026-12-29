@@ -108,7 +108,7 @@ def test_PLANTED_with_the_pair_reader_disabled_the_engine_asks_again(monkeypatch
 
 def test_the_earlier_paths_are_untouched():
     np22 = "Mimi nina biashara ya kuuza vifaa, mauzo yangu ya mwaka bado hayajafika milioni 200 lakini ndani ya miezi 6 nimeuza milioni 110. Sihitaji kujisajili VAT kwa sababu mwaka bado haujaisha, siyo?"
-    r, b = _ans(np22)
+    r, b = _ans(np22.replace(" ya kuuza vifaa", ""))          # v21 PC7b (founder, 2026-12-28): with the goods named the plain verdict is withheld (tests/test_v21_pc7_exempt_sales_registration.py)
     assert b.calls == 0 and "TZS 110,000,000 kwa miezi 6" in r.text
     r, b = _ans("Biashara yangu inauza kwa wastani wa milioni 18 kila mwezi. Je nijisajili VAT?")
     assert b.calls == 0 and "216,000,000" in r.text

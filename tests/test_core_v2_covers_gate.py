@@ -119,7 +119,7 @@ def test_R45_nna_wafanyakazi_9_sdl_reaches_the_engine_even_when_the_judge_says_n
 
 
 def test_an_engine_answer_reached_by_recovery_is_never_gated():
-    text = "tuna wafanyakzi 6 natakiwa kulipa sdl"
+    text = "tuna wafannyakkayi 6 natakiwa kulipa sdl"                    # beyond the v21 PC3 repair, so the recovery step still runs
     core = _no_cover_core(text, fr("sdl", "applicability", slots={"employee_count": 6}))
     r = P.handle(text, None, core=core, answerer=ScoredAns([(SW, 0.93)]), now=NOW, covers_enabled=True, phrase_min_score=0.8)
     assert r["v2"].get("recovered_headcount") is True and r["path"].startswith("engine:sdl") and not _gate_ran(r)

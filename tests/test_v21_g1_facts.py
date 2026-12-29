@@ -100,6 +100,13 @@ def test_the_normaliser_ignores_line_breaks_but_not_words():
     assert g1._norm("a person shall") != g1._norm("a person shell")
 
 
+def test_the_normaliser_reads_a_typographic_ligature_as_its_letters():
+    """2026-12-28: poppler prints the Labour Institutions Act's "officer" / "fine" with the single glyph U+FB01; the founder's pdftotext prints two letters. The glyph was DROPPED, so a real quote failed on Linux only."""
+    assert g1._norm("labour of\ufb01cer, a \ufb01ne") == g1._norm("labour officer, a fine")
+    assert g1._norm("\ufb00 \ufb02 \ufb03 \ufb04") == "ffflffiffl"
+    assert g1._norm("a \ufb01ne") != g1._norm("a line")                   # still a different word
+
+
 def test_main_refuses_without_the_g0_signature(monkeypatch, tmp_path):
     import v21_g0
     monkeypatch.setattr(v21_g0, "SIGNOFF", str(tmp_path / "absent.json"))

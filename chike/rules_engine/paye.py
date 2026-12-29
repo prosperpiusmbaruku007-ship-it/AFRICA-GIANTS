@@ -10,7 +10,7 @@ from .rates import PAYE_BANDS, PAYE_NONRESIDENT_RATE
 from .results import ComputationResult, to_shillings, tzs
 
 
-def compute_paye_each(salaries, resident: bool = True) -> ComputationResult:
+def compute_paye_each(salaries, resident=True) -> ComputationResult:
     """PAYE for each of several INDIVIDUALS, answered separately (PREREQ-2, eval_399).
 
     "Watu wawili: mmoja anapata TZS 400,000 na mwingine TZS 1,200,000 — PAYE ya KILA MMOJA?"
@@ -21,8 +21,13 @@ def compute_paye_each(salaries, resident: bool = True) -> ComputationResult:
 
     `amount` is the TOTAL PAYE across the individuals (what the employer remits); each
     person's figure is spelled out in `working`, which is what the user asked for.
+
+    `resident` is one flag for everybody, or a list with one flag per person (eval_326: one resident, one not).
     """
-    results = [compute_paye(s, resident=resident) for s in salaries]
+    flags = list(resident) if isinstance(resident, (list, tuple)) else [resident] * len(salaries)
+    if len(flags) != len(salaries):
+        raise ValueError(f"compute_paye_each: {len(salaries)} salaries but {len(flags)} residency flags")
+    results = [compute_paye(s, resident=f) for s, f in zip(salaries, flags)]
     total = sum(r.amount for r in results)
     lines = [f"Mfanyakazi {i}: {r.working}" for i, r in enumerate(results, start=1)]
     return ComputationResult(
@@ -33,6 +38,19 @@ def compute_paye_each(salaries, resident: bool = True) -> ComputationResult:
         inputs={"salaries": [Decimal(s) for s in salaries], "resident": resident},
         note="per-individual PAYE (progressive bands are not additive across people)",
     )
+
+
+def compute_paye_components(components, resident: bool = True) -> ComputationResult:
+    """PAYE on a basic salary plus the allowances/bonuses paid with it in the month (v21 PC2, eval_334). The base is ALL employment income (locked fact paye_base_employment_income), so the parts are added, the addition is shown,
+    and the one part that would not count (a pure reimbursement) is named."""
+    parts = [Decimal(c) for c in components]
+    total = sum(parts)
+    one = compute_paye(total, resident=resident)
+    return ComputationResult(
+        computation="paye", applicable=one.applicable, amount=one.amount,
+        working=(f"Mapato ya ajira ya mwezi = {' + '.join(tzs(p) for p in parts)} = {tzs(total)} (mshahara pamoja na posho au bonasi). {one.working}. "
+                 f"Posho ya kurudisha gharama tu haihesabiwi; kama ipo hapa, niambie kiasi chake."),
+        inputs={"monthly_salary": total, "components": parts, "resident": resident}, note="PAYE on the sum of the stated pay components")
 
 
 def compute_paye(monthly_salary, resident: bool = True) -> ComputationResult:

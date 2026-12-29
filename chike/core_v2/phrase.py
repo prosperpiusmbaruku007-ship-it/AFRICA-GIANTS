@@ -124,6 +124,66 @@ def select_facts(scored, min_score):
     return keep, best
 
 
+# LIMBS (v21 PC1, 2026-12-28). A question that asks two or three things showed the writer the facts nearest to the WHOLE question, so the fact for one part was dropped (rank 4) or never retrieved.
+_ASK = r"(?:gani|ngapi|mingapi|wangapi|mangapi|kingapi|lini|nani|nini|upi|ipi|yupi|vipi|wapi)"
+_ASK_NA_ASK = re.compile(r"\b%s\s*,?\s+na\s+(?=(?:\S+\s+){0,6}?%s\b)" % (_ASK, _ASK), re.I)      # "umri gani na michango ya miezi mingapi": an ask word, `na`, then a second ask word close by
+_HAS_ASK = re.compile(r"\?|\bje\b|\b%s\b|\bnaweza\b|\bnahitaji\b|\bnatakiwa\b" % _ASK, re.I)
+_SUBJECT = re.compile(r"\b(?:GN\s*\d{3}[A-Z]?|VAT|EFD|PAYE|SDL|NSSF|WCF|OSHA|BRELA|TIN)\b", re.I)
+_ROLE = re.compile(r"^\s*(?:kama\s+(?:mimi\s+(?:ni\s+)?)?|mimi\s+ni\s+)(mgeni|raia|mwajiri|mfanyakazi|mkurugenzi|mfanyabiashara|mteja)\b", re.I)
+
+
+def limbs_of(question):
+    """The separate asks of a question, each usable alone as a retrieval query; [question] when it asks one thing. PURE.
+    A limb that names no body (NSSF, VAT ...) or no asker ("kama mgeni ...") carries the question's own."""
+    from chike.decomposition import decompose_query
+    q = (question or "").strip()
+    if not q:
+        return []
+    parts = [p for p in decompose_query(q) if _HAS_ASK.search(p)]
+    if len(parts) < 2:
+        m = _ASK_NA_ASK.search(q)
+        if not m:
+            return [q]
+        first, second = q[:m.end()], q[m.end():].strip()
+        first = re.sub(r"\s*,?\s+na\s+$", "", first, flags=re.I)
+        if len(second.rstrip("?").split()) == 1:                                          # "... kiasi gani na lini?": the second ask shares the whole clause
+            second = re.sub(r"\s+(?:ni\s+)?(?:kiasi\s+|shilingi\s+|asilimia\s+)?%s$" % _ASK, "", first, flags=re.I) + " " + second
+        elif len(second.rstrip("?").split()) <= 4 and not _SUBJECT.search(q):             # a short second ask in a question that names no body would be looked up on nothing: keep the first clause
+            second = re.sub(r"\s+%s$" % _ASK, "", first, flags=re.I) + " " + second
+        parts = [first, second]
+    subjects = list(dict.fromkeys(m.group(0) for m in _SUBJECT.finditer(q)))
+    role = _ROLE.search(q)
+    out = []
+    for p in parts:
+        lead = []
+        if role and role.group(1).lower() not in p.lower():
+            lead.append(role.group(1))
+        if len(subjects) == 1 and not _SUBJECT.search(p):
+            lead.append(subjects[0])
+        out.append(" ".join(lead) + ": " + p if lead else p)
+    return out
+
+
+def select_for_question(scorer, question, scored, floor):
+    """(facts to show, best score of the whole question). One limb: exactly `select_facts`. Several: the best fact of the whole question and of each limb, the limbs first when they fill the cap,
+    then the old selection in its order; never more than MAX_FACTS. A failed limb lookup changes nothing."""
+    base, best = select_facts(scored, floor)
+    limbs = limbs_of(question)
+    if len(limbs) < 2 or best is None:
+        return base, best
+    tops = []
+    for limb in limbs:
+        try:
+            got, _b = select_facts(scorer(limb), floor)
+        except Exception:                                            # noqa: BLE001
+            return base, best
+        tops.extend(got[:1])
+    tops = distinct_texts(tops)
+    if len(tops) < MAX_FACTS:
+        tops = distinct_texts(base[:1] + tops)
+    return distinct_texts(tops + base)[:MAX_FACTS], best
+
+
 def distinct_by_text(ordered_pairs):
     """[(text, score)] best first -> the same list with a repeated text dropped after its FIRST (best) occurrence. PURE. A fact never fills two slots: a RETRIEVAL-ONLY index entry (a second vector that serves another
     row's text, 2026-12-21) would otherwise put the same sentence in the context twice. With no repeated text the list is returned unchanged, so every replay of an index without such entries is byte-identical."""
@@ -237,11 +297,12 @@ def run(core, answerer, question, user_texts, min_score=None):
         scored = scorer(question)
     except Exception as e:                                           # noqa: BLE001
         return out("fallback", "", 0, "retrieval_error:" + type(e).__name__)
-    facts, best = select_facts(scored, floor)
+    facts, best = select_for_question(scorer, question, scored, floor)
     diag["best_score"] = None if best is None else round(best, 4)
     if best is None:
         return out("fallback", "", 0, "no_scores")
-    evidence.extend(distinct_texts([it[0] for it in scored])[:EVIDENCE_FACTS])
+    served = distinct_texts([it[0] for it in scored])[:EVIDENCE_FACTS]
+    evidence.extend(served + [f for f in facts if f not in served])      # R41: a fact found for one limb is shown to the reviewer too
     if not facts:                                                    # nothing retrieved is close enough: NO model call, never a guess
         return out("unsure", unsure_reply(authority_for(question)), 0, "below_floor")
     # ANSWERABILITY IS NOT SCOPE (founder, 2026-12-02): a supported term only avoids refusal. For a question that names a subject in chike.locality.SUBJECTS the retrieved facts must be ABOUT it and carry the

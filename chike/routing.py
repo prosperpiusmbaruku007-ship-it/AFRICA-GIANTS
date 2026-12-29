@@ -33,6 +33,7 @@ fall through to the fact/RAG path, the same honest failure as the current stub.
 import re
 
 from . import swahili_numbers as swn
+from . import goods_named
 
 # The rules-engine computation types. 'ambiguous_multi' is compute-intent with an
 # unresolved specific levy; 'none' means fact/RAG. 'minimum_wage' is not a levy — see path 3
@@ -716,6 +717,73 @@ def turnover_period(text: str):
         if re.search(pattern, ql):
             return period
     return None
+
+
+_SALES_WORD = re.compile(r"\b(?:mauzo|mapato|turnover|revenue|sales|\w*uza|\w*ingiza)\b")
+_LONG_OR_OTHER_PERIOD = re.compile(r"\bmiaka\b|\btangu\b|\bmiezi\s+(?:\d+|\w+)|\bmtaji\b|\bmkopo\b|\bfaida\b|\bthamani\b|same?he|exempt|zero|zanzibar|\bnje\s+ya\s+nchi")
+
+
+# v21 PC7 (founder, 2026-12-28): sales of EXEMPT goods are outside the registration turnover (VAT Act Cap.148 R.E.2023, the turnover rule excludes "the value of a supply that would not be a taxable supply"; quoted in
+# rules_engine.fixed_statements.VAT_EXEMPT_SALES_THRESHOLD_SOURCE). Zero-rated sales ARE taxable supplies and are not matched. A negated mention, and a waived penalty or debt ("nilisamehewa faini"), are not exempt sales.
+_EXEMPT_SALES = re.compile(r"\b(?:zilizo|yaliyo|iliyo|vilivyo|zime|yame|ime|vime)samehew\w*|\b(?:bidhaa|huduma|mauzo|vitu|mazao|dawa)\s+(?:za|zenye|ya|yenye|vya|vyenye)\s+msamaha\b|\bexempt(?:ed)?\b"
+                           r"|\b(?:ha(?:zi|ya|i|vi)tozwi|(?:zi|ya|i|vi)si[zyvo]*tozwa)\s+(?:kodi\s+ya\s+)?vat\b")
+_EXEMPT_NEGATED = re.compile(r"\b(?:bila|si|sio|siyo|hakuna|sina|not|non|no)(?:\s+|-)(?:(?:ni|ya|za|bidhaa|huduma|mauzo|vat|zote|yoyote|any)(?:\s+|-)){0,3}$")
+_WAIVED_DEBT = re.compile(r"\b(?:faini|adhabu|riba|deni|madeni|penalty)\b[^.?!]{0,25}$")
+_REGISTRATION_WORD = re.compile(r"sajili|\bregist(?:er|ration)")
+
+
+def vat_registration_on_exempt_sales(text: str) -> bool:
+    """True for a VAT-registration question that states a money figure and says the goods sold are exempt (all or some of them). Such a figure cannot be compared with the threshold: only the taxable part counts. Pure."""
+    ql = text.lower()
+    if not (re.search(r"\bvat\b", ql) and _REGISTRATION_WORD.search(ql) and _has_money_magnitude(ql)) or any(c in ql for c in _EFD_CUES):
+        return False
+    return states_exempt_sales(text)
+
+
+def states_exempt_sales(text: str) -> bool:
+    """True when the asker says that goods they sell are exempt: not negated, and not a waived fine or debt."""
+    ql = text.lower()
+    return any(not _EXEMPT_NEGATED.search(ql[:m.start()]) and not _WAIVED_DEBT.search(ql[:m.start()]) for m in _EXEMPT_SALES.finditer(ql))
+
+
+# "part of it is exempt": a part word, or goods joined by "na" / "and". Read widely on purpose: the opening for PART is true for every asker, the opening for ALL is not.
+_PART_EXEMPT = re.compile(r"\b(?:baadhi|nyingine|zingine|mengine|vingine|sehemu|kiasi\s+fulani|nusu|robo|asilimia|pia|pamoja|mchanganyiko|kawaida|nyingi|mengi|karibu|some|part|partly|other|most|mostly|half|also|percent)\b|%"
+                          r"|\b(?:na|and)\s+(?!(?:je|nataka|natakiwa|nahitaji|naomba|nina|nime|mauzo|mapato|sijui|bado|ni|vat|i|my|do|am)\b)[a-z]")
+
+
+def wholly_exempt_figure(text: str):
+    """The asker's one figure when they say ALL of it is sales of exempt goods, else None."""
+    return None if not states_exempt_sales(text) or _PART_EXEMPT.search(text.lower()) else swn.sole_plausible_amount(text)
+
+
+# the asker says how VAT treats the goods: charged, or zero-rated (a taxable supply). "Je, yanatozwa VAT?" asks, it does not say.
+_SAID_TAXABLE = re.compile(r"\b(?:zinazo|yanayo|inayo|vinavyo|zina|yana|vina|hu)tozwa\s+(?:kodi\s+ya\s+)?vat\b|\b(?:zisizo|yasiyo|isiyo|visivyo|hazija|hayaja|haija|havija)samehew\w*|\bzero[\s-]*rated\b|\bkiwango\s+(?:cha\s+)?(?:0|sifuri)\b|\btaxable\b")
+
+
+def goods_named_without_vat_status(text: str) -> bool:
+    """v21 PC7b: the message names what is sold and says neither exempt nor taxable. Nothing is classified and there is no list of goods (chike/goods_named.py)."""
+    ql = text.lower()
+    said = any(not re.search(r"\bje\b[^.?!]{0,60}$", ql[:m.start()]) for m in _SAID_TAXABLE.finditer(ql)) or any(_EXEMPT_NEGATED.search(ql[:m.start()]) for m in _EXEMPT_SALES.finditer(ql))
+    return not said and goods_named.named(text) is not None
+
+
+def vat_registration_on_named_goods(text: str) -> bool:
+    """v21 PC7b, for a question the threshold engine does NOT reach ("Shule yetu inaingiza milioni 500 kwa mwaka, tunatakiwa kujisajili VAT?"): a registration ask, goods or a business named, and a figure at or above a
+    threshold for the period stated. Without this the model answers, and may say "Ndiyo". Where the engine is reached, its own verdict decides (orchestrator._exempt_sales_caveat)."""
+    ql = text.lower()
+    if not (any(c in ql for c in _VAT_REG_CUES) or _VAT_REG_RE.search(ql)) or any(c in ql for c in _EFD_CUES) or _THRESHOLD_ASK_VETO.search(ql) or _FOREIGN_CURRENCY.search(ql) or not _has_money_magnitude(ql):
+        return False
+    period, amounts = turnover_period(text), swn.parse_amounts(text)
+    factor, limit = (12, 200_000_000) if period == "monthly" else (1, 200_000_000 if period == "annual" else 100_000_000)
+    return bool(amounts) and max(amounts) * factor >= limit and goods_named_without_vat_status(text)
+
+
+def states_sales_without_long_period(text: str) -> bool:
+    """True when the figure is called sales/income and no phrase suggests it spans more than 12 months ("tangu", "miaka 4", "miezi 18") or is something else (capital, a loan, profit, a value) or is not all
+    taxable Mainland sales (exempt goods, Zanzibar). Used only where the period is unstated
+    and the amount is over BOTH VAT limbs; anything it rejects is asked about, as before."""
+    ql = text.lower()
+    return bool(_SALES_WORD.search(ql)) and not _LONG_OR_OTHER_PERIOD.search(ql)
 
 
 # ── A THRESHOLD NAMED INSIDE A NEGATED PREMISE IS A BOUND, NOT THE USER'S FIGURE (2026-11-12) ─────────
@@ -1816,12 +1884,16 @@ def detect_intent(text: str) -> str:
     vat_reg = any(c in ql for c in _VAT_REG_CUES) or (
         bool(_VAT_REG_RE.search(ql)) and not swn.detect_approximation(text))
     efd = any(c in ql for c in _EFD_CUES)
+    if vat_registration_on_exempt_sales(text):          # v21 PC7: before the threshold comparison, which reads the figure only
+        return "fixed_statement"
     if (vat_reg or efd) and not _THRESHOLD_ASK_VETO.search(ql) \
             and not _FOREIGN_CURRENCY.search(ql):
         own = bool(_OWN_TURNOVER_RE.search(ql))
         # EFD needs no figure when registration alone settles it; VAT always needs one.
         if (own and _has_money_magnitude(ql)) or (efd and states_vat_registered(text)):
             return "efd_requirement" if efd else "vat_registration"
+    if vat_registration_on_named_goods(text):           # v21 PC7b: the engine above was not reached
+        return "fixed_statement"
 
     # ── PATH 9 — THE STATEMENT ROUTE: a rate / method / applicability question about an
     # EXPLICITLY named levy, WITH NO FIGURE REQUIRED. (2026-10-09)

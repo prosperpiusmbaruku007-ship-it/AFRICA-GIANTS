@@ -46,6 +46,7 @@ from . import fidelity
 from . import think_guard
 from . import coverage
 from . import locality
+from . import typo_repair
 
 # --- Stage-level configuration ---------------------------------------------
 
@@ -121,6 +122,9 @@ class Reply:
     # unknown (an externally supplied extractor cannot be counted). ZERO means no model-written word is in the reply.
     # FAIL-CLOSED CONSUMER: the review timeout auto-sends only on an explicit 0; None, missing or >0 never does.
     model_calls: Optional[int] = None
+
+
+_LEVY_TYPES = ("sdl", "paye", "nssf", "wcf")
 
 
 class _CountingBackend:
@@ -267,6 +271,9 @@ class Orchestrator:
         surfaces as a never-guess clarification (see _answer_compute)."""
         intent = routing.detect_intent(text)
         if intent == "none":
+            fixed = typo_repair.repair(text)             # v21 PC3: a second look, only at a message no engine claimed
+            if fixed != text and routing.detect_intent(fixed) in _LEVY_TYPES:
+                return SubQuestion(text=fixed, kind="compute", computation_type=routing.detect_intent(fixed))
             return SubQuestion(text=text, kind="fact")
         return SubQuestion(text=text, kind="compute", computation_type=intent)
 
@@ -289,6 +296,12 @@ class Orchestrator:
             return self._validate_and_clean(unreadable)
         sub = (self._answer_compute(sq) if sq.kind == "compute"
                else self._answer_fact(sq))
+        if sub.needs_clarification and sq.computation_type in _LEVY_TYPES:
+            fixed = typo_repair.repair(sq.text)          # v21 PC3: asked for something a mistyped word may already say ("Nina wfanyakazi 6"). Kept only if it ANSWERS.
+            if fixed != sq.text and routing.detect_intent(fixed) == sq.computation_type:
+                retry = self._answer_compute(SubQuestion(text=fixed, kind="compute", computation_type=sq.computation_type))
+                if not retry.needs_clarification:
+                    sub = retry
         return self._validate_and_clean(sub)
 
     def _unreadable_figure_reply(self, sq: SubQuestion) -> Optional[SubAnswer]:
@@ -544,6 +557,13 @@ class Orchestrator:
                 if individuals:
                     return self._deterministic_answer(sq, rules_engine.compute_paye_each(
                         individuals, resident=routing.paye_resident(sq.text)))
+                if not routing.paye_residency_unclear(sq.text):      # v21 PC2 (eval_326, eval_334): figures the question itself labels
+                    mixed = swn.parse_salaries_by_residency(sq.text)
+                    if mixed:
+                        return self._deterministic_answer(sq, rules_engine.compute_paye_each(mixed[0], resident=mixed[1]))
+                    parts = swn.parse_pay_components(sq.text)
+                    if parts:
+                        return self._deterministic_answer(sq, rules_engine.compute_paye_components(parts, resident=routing.paye_resident(sq.text)))
             grouped = swn.parse_payroll_groups(sq.text)
             if grouped and grouped.get("groups"):
                 inputs = {"gross_monthly_payroll": grouped["payroll"]}
@@ -759,6 +779,9 @@ class Orchestrator:
             return SubAnswer(sub_question=sq, text=text, needs_clarification=not settled)
         period = routing.turnover_period(sq.text)
         if period is None:
+            # v21 PC2 (eval_318): at or above the larger threshold every period the law tests gives the same verdict, so there is nothing to ask.
+            if turnover >= rules_engine.registration_thresholds.VAT_ANNUAL and routing.states_sales_without_long_period(sq.text):
+                return self._deterministic_answer(sq, rules_engine.vat_registration_any_period(turnover))
             return SubAnswer(sub_question=sq, text=clarification.VAT_NO_PERIOD,
                              needs_clarification=True)
         if period == rules_engine.registration_thresholds.MONTHLY:
@@ -769,6 +792,16 @@ class Orchestrator:
                              needs_clarification=True)
         return self._deterministic_answer(
             sq, rules_engine.vat_registration(turnover, period))
+
+    def _exempt_sales_caveat(self, sub: SubAnswer, question: str) -> SubAnswer:
+        """v21 PC7b (founder, 2026-12-28): no unconditional "Ndiyo, unatakiwa kujisajili VAT" when the message names what is sold without saying how VAT treats it, or says part of it is exempt. Read on the WHOLE message:
+        the goods can be in another part than the VAT question. The answer moves to the reviewed fixed_statement route, so it is never auto-sent."""
+        verdict = sub.computation.working if sub.computation is not None else sub.text
+        if sub.sub_question.computation_type != "vat_registration" or not verdict.startswith("Ndiyo"):
+            return sub
+        if not (routing.states_exempt_sales(question) or routing.goods_named_without_vat_status(question)):
+            return sub
+        return self._deterministic_answer(dataclasses.replace(sub.sub_question, computation_type="fixed_statement"), rules_engine.vat_exempt_sales_statement())
 
     def _answer_efd_requirement(self, sq: SubQuestion) -> SubAnswer:
         """EFD: TRA's published rule (2026-12-08; reverses the 2026-08-29 "no turnover figure" engine).
@@ -870,6 +903,8 @@ class Orchestrator:
         The topic is re-derived here from the same text rather than carried on the SubQuestion: a sub-question that
         reaches this branch with no resolvable topic (a split that separated the topic word from the ask) must not
         guess one, so it falls back to the fact path's honest behaviour -- a clarification."""
+        if routing.vat_registration_on_exempt_sales(sq.text) or routing.vat_registration_on_named_goods(sq.text):      # v21 PC7 / PC7b: approved wording only
+            return self._deterministic_answer(sq, rules_engine.vat_exempt_sales_statement(routing.wholly_exempt_figure(sq.text)))
         topic = routing.fixed_statement_topic(sq.text)
         if topic is None:
             return SubAnswer(sub_question=sq, text=clarification.FIXED_STATEMENT_NO_TOPIC, needs_clarification=True)
@@ -1490,7 +1525,7 @@ class Orchestrator:
             # NEVER folded into the fact generation (that would forfeit the authoritative
             # deterministic figure — the one load-bearing reason per-part generation exists).
             subs = self._unproduced_figure_guard(self._cross_levy_guard(
-                [self._resolve_premise(self._answer_sub(sq)) for sq in compute_parts]))   # D-FIDELITY-31 runs after the cross-levy pass
+                [self._resolve_premise(self._exempt_sales_caveat(self._answer_sub(sq), question)) for sq in compute_parts]))   # D-FIDELITY-31 runs after the cross-levy pass
             if covered_fact_parts:
                 fact_question = " ".join(sq.text for sq in covered_fact_parts)
                 subs.append(self._answer_facts_single_pass(

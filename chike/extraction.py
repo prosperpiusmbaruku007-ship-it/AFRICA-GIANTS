@@ -253,6 +253,7 @@ class SlotExtractor:
         field the deterministic layer has an opinion on (HIGH value or LOW veto), and
         omits fields it found nothing for (those may fall back to the model). global_veto
         is a whole-question clarification reason (vague/approx/antecedent) or None."""
+        text = swn.join_mixed_tens(text)             # "kumi na 2": one headcount, not a 10 and a 2 beside the payroll (v21 PC3)
         tl = text.lower()
         vague = swn.detect_vague_quantity(text)
         approx = swn.detect_approximation(text)
@@ -267,7 +268,7 @@ class SlotExtractor:
         # Parse amounts from a copy with the per-person phrase removed: "kila mmoja"
         # otherwise contributes a spurious "1" ("mmoja") that makes a single stated
         # salary look like multiple figures. per_person is already captured above.
-        amt_source = _PER_PERSON.sub(" ", text)
+        amt_source = _PER_PERSON.sub(" kila_mtu ", text)      # a word, not a space: "wanne kila mmoja laki tatu" must not close up into the one number "wanne laki tatu" (v21 PC2)
         amounts = swn.parse_amounts(amt_source)
         count = swn.parse_count(text)
         if count is not None:                        # don't let the headcount pose as money

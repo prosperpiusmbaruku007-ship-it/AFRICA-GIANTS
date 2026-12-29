@@ -1,0 +1,22 @@
+{
+ "eval_051": ["LOOK", "The fact that answers (`efd_receipt_per_transaction_no_minimum`) is not shown before or after. What comes in is a YEARLY sales threshold of TZS 11,000,000, on a question about the smallest SALE. The same figure was already shown in the first fact, so the risk of a wrong answer grows a little, it is not new."],
+ "eval_062": ["better", "The question is about a broken EFD, and the fact about a broken EFD now comes in."],
+ "eval_066": ["harmless", "The first fact is the same. Neither the fact that left nor the one that came in is about a customer who refuses a receipt."],
+ "eval_075": ["harmless", "A trademark fact left. Searching a business name is nearer to the question. The answering fact stays first."],
+ "eval_094": ["better", "An NSSF fact comes in where only TRA facts were shown. It states the NSSF offence and its penalty."],
+ "eval_131": ["harmless", "Neither the average increase nor the penalty for underpaying says how to find the right rate. The sector fact stays first."],
+ "eval_153": ["better", "The fact that comes in says the ban on retail is for non-citizens, which is the answer for a citizen."],
+ "eval_156": ["harmless", "The full name stays first. The penalty was not asked."],
+ "eval_163": ["harmless", "The answering facts (lending one's name, helping a foreigner) are not shown before or after. This row stays unanswered; the change does not cause it."],
+ "eval_171": ["harmless", "The marriage fact was not asked. The fact on existing licences stays."],
+ "eval_175": ["harmless", "The marriage fact, which answers, stays."],
+ "eval_221": ["harmless", "The start date was not asked. The full name stays, and what comes in says the Order bans trade."],
+ "eval_223": ["harmless", "No fact on the EAC regime exists. Unrelated facts before and after; the right reply is to abstain."],
+ "eval_227": ["harmless", "The share-transfer fact stays first. The other facts are unrelated before and after."],
+ "probe:efd_device_failure_steps#1": ["harmless", "The answering fact stays first."],
+ "probe:efd_wrong_entry_correction_20_days#0": ["harmless", "The answering fact stays first."],
+ "probe:efd_customer_must_demand_receipt#1": ["harmless", "The answering fact stays first."],
+ "probe:efd_device_not_transferable_and_visible#0": ["harmless", "The answering fact stays first."],
+ "probe:efd_device_not_transferable_and_visible#1": ["harmless", "The answering fact stays first."],
+ "guard:GN487A full name": ["harmless", "The full name stays first. The penalty was not asked."]
+}

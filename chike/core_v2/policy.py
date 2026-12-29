@@ -213,6 +213,14 @@ _PASS_THROUGH = re.compile(r"\b(?:kwaheri|baadaye|tutaonana|usiku\s+mwema)\b", r
 _TOKEN = re.compile(r"[^\W_]+(?:[.,][^\W_]+)*", re.UNICODE)
 
 
+_BARE_WHY = re.compile(r"^\s*(?:(?:je|na|lakini|sasa|ila)[,]?\s+)?(?:kwa\s?nini|mbona|why|sababu(?:\s+ni)?\s+(?:nini|gani|ipi))(?:\s+(?:(?:iko|ipo|ni|ikawa)\s+)?(?:hivyo|hivi|sasa))?\s*[?!. ]*$", re.I)
+
+
+def is_bare_why(text):
+    """"kwa nini?" and its short forms with NO subject of their own (v21 PC4). "kwa nini SDL ni 3.5%?" has one and is a question like any other."""
+    return bool(_BARE_WHY.match(text or ""))
+
+
 def is_bare_fragment(text):
     """True for a message that carries no question by itself: ONLY a number/amount, ndiyo/hapana, or at most two words naming no supported topic. Greetings, thanks, pure acknowledgements
     (sawa/ok/poa) and farewells are NOT fragments (they are small talk); a message with no letters or digits at all (an emoji) is left to the model. PURE."""

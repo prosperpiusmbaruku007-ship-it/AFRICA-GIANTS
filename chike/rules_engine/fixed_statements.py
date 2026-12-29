@@ -432,7 +432,7 @@ STATEMENTS[PAYE_RESIDENCY] = (
     "FINAL (the founder required its own quoted provision): s.111(1)(e) lists as final withholding payments 'payments made to non-resident persons other than through a domestic permanent establishment of the person that are subject to withholding under Subdivision A' (the employer's s.104 withholding is in Subdivision A), and s.111(2): 'Income tax (a) withheld from a final withholding payment under Subdivision A of Division II of this Part ... satisfies the withholdee's income tax liability'. "
     "Finance Acts 2024/2025/2026 searched for the residence provision and the non-resident withholdee paragraph: no amendment found. OMITTED, accepted by the founder: the rule for a person resident two years or less in total, and double-tax-treaty effects. Terminology (founder): 'ukaazi wa kikodi' (doubled 'a'), never the single-'a' bare word for 'residence' or 'resident' on its own, which reads as the immigration residence permit. Founding specimen: build 16f0a43 live, 'Does a foreign employee pay PAYE at a different rate from a citizen?' -> 'A foreigner ... pays a flat rate of 15% ...' (wrong).",
 )
-# The threshold statement is NOT a routed topic (no question owns it yet): it is the replacement text for the PHARMACY REGISTRATION LIMB of the medicines guard (clarification.constants_restated_for), founder-approved with amendments 2026-11-25.
+# The threshold statement is not a topic of STATEMENTS. Since v21 PC7 (2026-12-28) it answers a VAT-registration question about EXEMPT sales (routing.vat_registration_on_exempt_sales); it is also the replacement text for the PHARMACY REGISTRATION LIMB of the medicines guard (clarification.constants_restated_for), founder-approved with amendments 2026-11-25.
 VAT_EXEMPT_SALES_THRESHOLD_TEXT = "Mauzo ya bidhaa au huduma zilizosamehewa VAT HAYAHESABIWI kwenye mauzo (turnover) yanayolinganishwa na kizingiti cha usajili wa VAT; mauzo ya bidhaa au huduma zinazotozwa VAT (zisizosamehewa) HUHESABIWA (Sheria ya VAT). Kwa hiyo mfanyabiashara anayeuza bidhaa zilizosamehewa na zinazotozwa VAT huhesabu mauzo ya zile zinazotozwa tu; kizingiti ni TZS 200,000,000 kwa miezi 12 au TZS 100,000,000 kwa miezi 6. Kama shughuli ni huduma za kitaalamu kwa maana ya Sheria, kanuni ya usajili wa huduma za kitaalamu inaweza kutumika bila kujali kizingiti: thibitisha na TRA. Sheria haielezi wazi kama anayeuza bidhaa za msamaha pekee anaweza au lazima ajisajili; thibitisha na TRA."
 VAT_EXEMPT_SALES_THRESHOLD_SOURCE = (
     "VAT Act Cap.148 R.E.2023 (assert_edition passed, read directly 2026-11-25): s.28(5) 'a person's turnover shall be the sum of- (a) total value of supplies made, or to be made, by the person in the course of an economic activity carried out during that period; and (b) total value of supplies of imported services ...'; "
@@ -515,3 +515,16 @@ def fixed_statement(topic, question=None) -> ComputationResult:
         inputs={"topic": topic, "fact": key},
         note=note,
     )
+
+
+# The two openings, approved by the founder with the advisor 2026-12-28 (docs/decisions/2026-12-28_v21_pc7_exempt_sales.md). Zero-rated sales are taxable supplies, so they count: hence "pamoja na za kiwango 0%".
+VAT_EXEMPT_SALES_OPENING_ALL = "Mauzo ya TZS {} uliyotaja ni ya bidhaa zilizosamehewa VAT, kwa hiyo hayahesabiwi kwenye kizingiti cha usajili."
+VAT_EXEMPT_SALES_OPENING_SOME = "Kabla ya kulinganisha na kizingiti, toa mauzo ya bidhaa zilizosamehewa VAT. Niambie mauzo ya bidhaa zinazotozwa VAT tu (pamoja na za kiwango 0%), na kama ni ya miezi 12 au miezi 6."
+
+
+def vat_exempt_sales_statement(all_exempt_figure=None) -> ComputationResult:
+    """v21 PC7: an approved opening, then the approved exempt-sales statement unchanged. No verdict: how much of the asker's sales is taxable is not known. `all_exempt_figure` is the asker's own figure when they say
+    ALL of it is exempt; None means part of it, or goods named with no word on how VAT treats them (PC7b)."""
+    opening = VAT_EXEMPT_SALES_OPENING_SOME if all_exempt_figure is None else VAT_EXEMPT_SALES_OPENING_ALL.format(f"{int(all_exempt_figure):,}")
+    return ComputationResult(computation="fixed_statement", applicable=True, amount=None, working=opening + "\n\n" + VAT_EXEMPT_SALES_THRESHOLD_TEXT,
+                             inputs={"topic": "vat_exempt_sales_threshold", "fact": "vat_turnover_what_counts"}, note=VAT_EXEMPT_SALES_THRESHOLD_SOURCE)

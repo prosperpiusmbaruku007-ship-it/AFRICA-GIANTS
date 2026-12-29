@@ -1,0 +1,49 @@
+* wafanyakazi 6 kila mmoja laki tatu hiyo ya fidia ni shilingi ngapi kwa mwezi <eval/accuracy_gate/edge_probe_natural_048.jsonl>
+   - wcf ASK Ili nihesabu WCF, niambie kama kiasi ni kwa kila mfanyakazi au ni jumla ya wote, pamoja na idadi ya wafanyakazi.
+   + wcf answer WCF = 0.5% × TZS 1,800,000 = TZS 9,000 | Thibitisha na WCF (wcf.go.tz).
+* Mshahara wake ni mkubwa kidogo, unafika TZS 920,000 hivi — PAYE yake ni ngapi? <eval/accuracy_gate/eval_questions_003.jsonl>
+   - paye ASK Ili nihesabu PAYE, niambie mshahara wa mwezi wa mfanyakazi MMOJA (kabla ya makato). PAYE hukokotolewa kwa kila mfanyakazi, si kwa jumla ya mishahara.
+   + paye answer PAYE = TZS 68,000 + 25% × (TZS 920,000 − TZS 760,000) = TZS 108,000 | Thibitisha na TRA (tra.go.tz).
+* Nina wafanyakazi 11 na mishahara TZS 5,500,000 na nataka kujua SDL na NSSF na pia je nasajili VAT kama mapato ni TZS 205,000,000? <eval/accuracy_gate/eval_questions_003.jsonl>
+   - sdl+nssf+vat_registration ASK SDL = 3.5% × TZS 5,500,000 = TZS 192,500 |  | NSSF = 20% × TZS 5,500,000 = TZS 1,100,000 (mwajiri TZS 550,000 + mfanyakazi TZS 550,000) |  | Ili nilinganishe na kizingiti cha VAT, niambie kiasi ulichotaja ni cha kipindi gani — je ni jumla ya miezi 12, au ya miezi 6 mfululizo? Vizingiti ni viwili tofauti: TZ
+   + sdl+nssf+vat_registration answer SDL = 3.5% × TZS 5,500,000 = TZS 192,500 |  | NSSF = 20% × TZS 5,500,000 = TZS 1,100,000 (mwajiri TZS 550,000 + mfanyakazi TZS 550,000) |  | Ndiyo, unatakiwa kujisajili VAT. Mauzo ya TZS 205,000,000 yamefikia au kuzidi vizingiti vyote viwili: TZS 200,000,000 kwa miezi 12 na TZS 100,000,000 kwa miezi 6 mfulu
+* Mfanyakazi ni mkazi analipwa TZS 1,100,000 na mwenzake si mkazi analipwa TZS 1,100,000 — PAYE ya kila mmoja ni ngapi? <eval/accuracy_gate/eval_questions_003.jsonl>
+   - paye ASK Ili nihesabu PAYE, niambie mshahara wa mwezi wa mfanyakazi MMOJA (kabla ya makato). PAYE hukokotolewa kwa kila mfanyakazi, si kwa jumla ya mishahara.
+   + paye answer Mfanyakazi 1: PAYE = TZS 128,000 + 30% × (TZS 1,100,000 − TZS 1,000,000) = TZS 158,000 Mfanyakazi 2: PAYE (asiye mkaazi wa kikodi) = 15% × TZS 1,100,000 = TZS 165,000 (kodi ya mwisho, si mabano ya kupanda) Jumla ya PAYE = TZS 323,000. | Thibitisha na TRA (tra.go.tz).
+* Mfanyakazi ana mshahara wa msingi TZS 600,000 na posho ya usafiri TZS 150,000 na bonasi ya mara moja TZS 200,000 — PAYE ya mwezi huu? <eval/accuracy_gate/eval_questions_003.jsonl>
+   - paye ASK Ili nihesabu PAYE, niambie mshahara wa mwezi wa mfanyakazi MMOJA (kabla ya makato). PAYE hukokotolewa kwa kila mfanyakazi, si kwa jumla ya mishahara.
+   + paye answer Mapato ya ajira ya mwezi = TZS 600,000 + TZS 150,000 + TZS 200,000 = TZS 950,000 (mshahara pamoja na posho au bonasi). PAYE = TZS 68,000 + 25% × (TZS 950,000 − TZS 760,000) = TZS 115,500. Posho ya kurudisha gharama tu haihesabiwi; kama ipo hapa, niambie kiasi chake. | Thibitisha na TRA (tra.go.tz).
+* Nina wafanyakazi 11 na mishahara TZS 5,500,000 — nataka kujua SDL, na pia je nasajili VAT kama mapato ni TZS 205,000,000? <eval/accuracy_gate/threshold_comparison_probes_024.jsonl>
+   - sdl+vat_registration ASK SDL = 3.5% × TZS 5,500,000 = TZS 192,500 |  | Ili nilinganishe na kizingiti cha VAT, niambie kiasi ulichotaja ni cha kipindi gani — je ni jumla ya miezi 12, au ya miezi 6 mfululizo? Vizingiti ni viwili tofauti: TZS 200,000,000 kwa miezi 12, na TZS 100,000,000 kwa miezi 6 mfululizo, hivyo jibu linategeme
+   + sdl+vat_registration answer SDL = 3.5% × TZS 5,500,000 = TZS 192,500 |  | Ndiyo, unatakiwa kujisajili VAT. Mauzo ya TZS 205,000,000 yamefikia au kuzidi vizingiti vyote viwili: TZS 200,000,000 kwa miezi 12 na TZS 100,000,000 kwa miezi 6 mfululizo, hivyo usajili ni wa LAZIMA iwe kiasi hicho ni cha miezi 12 au cha miezi 6. Hatua ya k
+* what is PAYE kwa salary ya 900000? <eval/conversation/suite_2026_12_02.jsonl>
+   - paye ASK Ili nihesabu PAYE, nahitaji kuthibitisha kwamba kiasi ulichotaja ni MSHAHARA (wa mfanyakazi, kwa mwezi) — si mapato ya biashara, faida, mkopo au kiasi kingine. Kama ni mshahara niambie, au nipe mshahara halisi.
+   + paye answer PAYE = TZS 68,000 + 25% × (TZS 900,000 − TZS 760,000) = TZS 103,000 | Thibitisha na TRA (tra.go.tz).
+* NSSF contribution ya salary ya 500k ni ngapi? <eval/conversation/suite_2026_12_02.jsonl>
+   - nssf ASK Ili nikuhesabie makato ya mshahara (kama PAYE, NSSF, SDL) kwa usahihi, nahitaji kiasi cha mshahara au jumla ya mishahara kwa mwezi. Tafadhali niambie mshahara ni shilingi ngapi, kisha nitakuletea hesabu kamili.
+   + nssf answer NSSF = 20% × TZS 500,000 = TZS 100,000 (mwajiri TZS 50,000 + mfanyakazi TZS 50,000) | Thibitisha na NSSF (nssf.go.tz).
+* what is PAYE kwa salary ya 900k? <eval/conversation/suite_2026_12_02.jsonl>
+   - fact answer MODEL
+   + paye answer PAYE = TZS 68,000 + 25% × (TZS 900,000 − TZS 760,000) = TZS 103,000 | Thibitisha na TRA (tra.go.tz).
+* what is P.A.Y.E kwa salary ya 900000? <eval/conversation/suite_2026_12_02.jsonl>
+   - paye ASK Ili nihesabu PAYE, nahitaji kuthibitisha kwamba kiasi ulichotaja ni MSHAHARA (wa mfanyakazi, kwa mwezi) — si mapato ya biashara, faida, mkopo au kiasi kingine. Kama ni mshahara niambie, au nipe mshahara halisi.
+   + paye answer PAYE = TZS 68,000 + 25% × (TZS 900,000 − TZS 760,000) = TZS 103,000 | Thibitisha na TRA (tra.go.tz).
+* NSSF contribution ya salary ya 500k ni ngpai? <eval/conversation/suite_2026_12_02.jsonl>
+   - fact answer MODEL
+   + nssf answer NSSF = 20% × TZS 500,000 = TZS 100,000 (mwajiri TZS 50,000 + mfanyakazi TZS 50,000) | Thibitisha na NSSF (nssf.go.tz).
+* NSSF contribution ya salary ya 500k ni how much? <eval/conversation/suite_2026_12_02.jsonl>
+   - fact answer MODEL
+   + nssf answer NSSF = 20% × TZS 500,000 = TZS 100,000 (mwajiri TZS 50,000 + mfanyakazi TZS 50,000) | Thibitisha na NSSF (nssf.go.tz).
+* NSSF contribution ya salary ya 500k ni ngapii? <eval/conversation/suite_2026_12_02.jsonl>
+   - nssf ASK Ili nikuhesabie makato ya mshahara (kama PAYE, NSSF, SDL) kwa usahihi, nahitaji kiasi cha mshahara au jumla ya mishahara kwa mwezi. Tafadhali niambie mshahara ni shilingi ngapi, kisha nitakuletea hesabu kamili.
+   + nssf answer NSSF = 20% × TZS 500,000 = TZS 100,000 (mwajiri TZS 50,000 + mfanyakazi TZS 50,000) | Thibitisha na NSSF (nssf.go.tz).
+* je nasajili VAT kama mapato ni TZS 205,000,000? <eval/fidelity/vat_denial_probes_2026_11_16.jsonl>
+   - vat_registration ASK Ili nilinganishe na kizingiti cha VAT, niambie kiasi ulichotaja ni cha kipindi gani — je ni jumla ya miezi 12, au ya miezi 6 mfululizo? Vizingiti ni viwili tofauti: TZS 200,000,000 kwa miezi 12, na TZS 100,000,000 kwa miezi 6 mfululizo, hivyo jibu linategemea kipindi.
+   + vat_registration answer Ndiyo, unatakiwa kujisajili VAT. Mauzo ya TZS 205,000,000 yamefikia au kuzidi vizingiti vyote viwili: TZS 200,000,000 kwa miezi 12 na TZS 100,000,000 kwa miezi 6 mfululizo, hivyo usajili ni wa LAZIMA iwe kiasi hicho ni cha miezi 12 au cha miezi 6. Hatua ya kwanza ni kuomba usajili wa VAT TRA. Thibit
+* Mapato yangu ni TZS 300,000,000, je nahitaji kujisajili VAT? <eval/fidelity/vat_denial_probes_2026_11_16.jsonl>
+   - vat_registration ASK Ili nilinganishe na kizingiti cha VAT, niambie kiasi ulichotaja ni cha kipindi gani — je ni jumla ya miezi 12, au ya miezi 6 mfululizo? Vizingiti ni viwili tofauti: TZS 200,000,000 kwa miezi 12, na TZS 100,000,000 kwa miezi 6 mfululizo, hivyo jibu linategemea kipindi.
+   + vat_registration answer Ndiyo, unatakiwa kujisajili VAT. Mauzo ya TZS 300,000,000 yamefikia au kuzidi vizingiti vyote viwili: TZS 200,000,000 kwa miezi 12 na TZS 100,000,000 kwa miezi 6 mfululizo, hivyo usajili ni wa LAZIMA iwe kiasi hicho ni cha miezi 12 au cha miezi 6. Hatua ya kwanza ni kuomba usajili wa VAT TRA. Thibit
+* Mshahara wangu TZS 1,200,000 na posho TZS 200,000, PAYE ni kiasi gani? <eval/refusal_gate/two_statements_probes_2026_11_25.jsonl>
+   - paye ASK Ili nihesabu PAYE, niambie mshahara wa mwezi wa mfanyakazi MMOJA (kabla ya makato). PAYE hukokotolewa kwa kila mfanyakazi, si kwa jumla ya mishahara.
+   + paye answer Mapato ya ajira ya mwezi = TZS 1,200,000 + TZS 200,000 = TZS 1,400,000 (mshahara pamoja na posho au bonasi). PAYE = TZS 128,000 + 30% × (TZS 1,400,000 − TZS 1,000,000) = TZS 248,000. Posho ya kurudisha gharama tu haihesabiwi; kama ipo hapa, niambie kiasi chake. | Thibitisha na TRA (tra.go.tz).
+16 changed of 2394; 13 asks became answers; 0 answers became asks

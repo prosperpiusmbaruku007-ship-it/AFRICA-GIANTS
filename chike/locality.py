@@ -12,8 +12,11 @@ TWO RULES, ONE MODULE, used by BOTH the v1-written fact path (orchestrator._vali
 NARROW BY CONSTRUCTION (R17, R21): both rules act ONLY on a question that names a subject in SUBJECTS (a closed, founder-named list, each backed by a live specimen). A question about anything else is
 untouched by the coverage rule, and the locality rule then accepts a figure from ANY retrieved fact (the pre-existing behaviour of the phrase checker). Extending the list is adding a specimen, not guessing.
 A mechanism that can decline to answer a real user is priced on a held-out population before it is believed (R21); see eval/results/locality_*.json for what was measured and on which population.
+PC8 (founder, 2026-12-29): `trace` also accepts the result of a worked equation whose operands come from the SAME pool (chike.worked_equation), and rejects an equation that does not compute.
 """
 import re
+
+from chike import worked_equation as WE
 
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _ENUM = re.compile(r"(?m)^\s*\d{1,2}[.)]\s")          # a list marker ("1. ", "2) ") is not a figure the reply asserts
@@ -120,9 +123,12 @@ def trace(reply, question, facts, user_texts=()):
     subj = subjects_in(question)
     pool = [f for f in (facts or ()) if any(_about(f, s) for s in subj)] if subj else list(facts or ())
     allowed = set()
-    for t in list(pool) + list(user_texts or ()) + [question or ""]:
+    sources = list(pool) + list(user_texts or ()) + [question or ""]
+    for t in sources:
         allowed |= numbers(t)
-    untraced = sorted(min(g, key=lambda x: (len(x), x)) for g in figure_groups(reply) if not (g & allowed))
+    worked, false = WE.settle(reply, sources)
+    allowed |= worked
+    untraced = sorted({min(g, key=lambda x: (len(x), x)) for g in figure_groups(reply) if not (g & allowed)} | set(false))
     if untraced:
         reasons.append("untraced_number:" + ",".join(untraced)[:60])
     if _PERCENT.search(reply or ""):

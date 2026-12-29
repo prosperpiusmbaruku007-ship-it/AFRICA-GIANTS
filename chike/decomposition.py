@@ -24,6 +24,8 @@ gain v16 capabilities; tests/test_pipeline_v15.py enumerates the intended diverg
 import re
 from typing import List
 
+from . import typo_repair
+
 # Swahili connectors that signal a second question inside one message.
 MULTI_PART_SIGNALS = [
     r'\bna pia\b', r'\bpia\b', r'\bvilevile\b', r'\bzaidi ya hayo\b',
@@ -281,6 +283,24 @@ def _merge_dependent_fragments(parts: List[str]) -> List[str]:
     return out
 
 
+# An obligation question joined to an UNRELATED one by a bare "na": "SDL inanihusu na ada ya BRELA ni ngapi?" (v21 PC5). Read as one question, the "ngapi" of the second half turned the yes/no of the first into an amount
+# question, and the second half was never answered. Split only when the first half ENDS in the obligation verb of a payroll levy and the second half names another body or licence, names no payroll levy, and asks its own question.
+_OBLIGATION_THEN_NA = re.compile(r'\s+na\s+(?=(?:ada|tozo|leseni|usajili|brela|vat|efd|osha|tin)\b)', re.IGNORECASE)
+_PAYROLL_LEVY = re.compile(r'\b(?:SDL|PAYE|NSSF|WCF)\b', re.IGNORECASE)
+_OTHER_BODY = re.compile(r'\b(?:BRELA|VAT|EFD|OSHA|TIN|leseni)\b', re.IGNORECASE)
+_OBLIGATION_END = re.compile(r'\b(?:inanihusu|inatuhusu|(?:natakiwa|tunatakiwa|nitatakiwa|ninatakiwa)\s+kulipa\s+(?:SDL|PAYE|NSSF|WCF))$', re.IGNORECASE)
+
+
+def _split_obligation_na_other(message: str) -> list:
+    """[obligation question, other question] for that shape, else []."""
+    for m in _OBLIGATION_THEN_NA.finditer(message):
+        head, tail = message[:m.start()].strip(), message[m.end():].strip()
+        if (_PAYROLL_LEVY.search(head) and _OBLIGATION_END.search(typo_repair.repair(head)) and not _PAYROLL_LEVY.search(tail)
+                and _OTHER_BODY.search(tail) and re.search(r'\b(?:ngapi|gani|lini|nini)\b', tail, re.IGNORECASE)):
+            return [head + '?', tail]
+    return []
+
+
 def decompose_query(message: str) -> List[str]:
     """Split a multi-part message into sub-queries for separate RAG retrieval.
 
@@ -293,6 +313,11 @@ def decompose_query(message: str) -> List[str]:
     has_connector = any(re.search(p, message_lower) for p in MULTI_PART_SIGNALS)
     enum_parts = _split_enumeration(message)
     ordinal_parts = _split_ordinal_enumeration(message)
+
+    if question_marks <= 1 and not has_connector:
+        joined = _split_obligation_na_other(message)
+        if joined:
+            return joined
 
     if question_marks <= 1 and not has_connector and not enum_parts and not ordinal_parts:
         return [message]  # single question — no decomposition needed

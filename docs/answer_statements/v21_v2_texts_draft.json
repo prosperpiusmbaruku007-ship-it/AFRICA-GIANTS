@@ -1,0 +1,422 @@
+{
+ "_what": "V2 texts of the v21 retrieval replay. VERDICTS RECORDED (founder with the advisor, 2026-12-29): 36 approved as written, 2 changed (nssf_penalty, efd_device_failure_steps). Pinned in approvals.json batch 26. A candidate here is NOT served and NOT in the index: the per-change adoption run decides which ones enter it (docs/decisions/2026-12-29_v21_v2_preregistration.md). Verdict record: docs/decisions/2026-12-29_v21_v2_verdicts.md.",
+ "left_unchanged": {
+  "vat_registration_threshold_annual": "132 characters, already opens with its own question, and rank 1 on 15 control rows.",
+  "vat_apply_within_30_days": "Opens with its own question; it answers 224 too.",
+  "vat_voluntary_registration": "Rank 4 on 003 only. Its length is the qualification itself.",
+  "efd_tra_closure_authority": "Its landed vector is of an older text (TRA may close a shop) while it now serves the penalty. It is rank 1 on 7 control rows, and any new text re-embeds it. Rank 1 on 057 is not a problem once the failure fact reaches the top 3.",
+  "efd_device_not_transferable_and_visible": "Rank 4 on 065 only.",
+  "deduction_fiscal_receipt_required": "Not in the EFD threshold family; it already opens with its own subject.",
+  "gn487a_prohibited_activity_3": "Already leads with its activity word; two regen guards name its text."
+ },
+ "rows": {
+  "vat_registration_threshold_six_months": {
+   "role": "target 003",
+   "levers": [
+    1
+   ],
+   "old_text_sha256": "77b1dd16c3cddc1777961689f2f19ef5e3376a25a2a97dd9b0a6a396d6fdf95b",
+   "text": "Kizingiti cha VAT cha miezi 6 ni mauzo ya TZS ngapi? Kizingiti cha kusajili VAT: mauzo ya TZS 100,000,000 kwa miezi 6 (GN 448Y ya 2023; Sheria ya VAT).",
+   "why": "Now opens with the question it answers. The second sentence is unchanged, because a regen guard names it.",
+   "removed": ""
+  },
+  "vat_refund_when": {
+   "role": "target 029",
+   "levers": [
+    1
+   ],
+   "old_text_sha256": "41842fe79327d3d6f9ef422f46e2800f688826e9a01410b5afb6228666e15551",
+   "text": "VAT ya pembejeo ikizidi VAT ya matokeo, narudishiwa (VAT refund) au nabeba mbele? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pesa hupewa mwenye 50% au zaidi ya mauzo au pembejeo zake za zero-rated, au Kamishna akiridhika kuwa biashara yake mara kwa mara ina VAT ya ziada (Sheria ya VAT).",
+   "why": "The asker says pembejeo and matokeo; the old opening said only 'VAT refund'. The rule itself is word for word the same.",
+   "removed": ""
+  },
+  "efd_approved_supplier_verification": {
+   "role": "target 065",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "3f3855740c4b860c5db477c933c32646d7c0dbbc568abce9425cb5e1866106d1",
+   "text": "Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.",
+   "why": "Opens with getting a machine, which is what a new business asks; checking the supplier stays. 506 characters before.",
+   "removed": "Import, distribution, integration and 'related support' from TRA's definition of an approved supplier."
+  },
+  "tin_apply_duty_scope": {
+   "role": "target 076",
+   "levers": [
+    1
+   ],
+   "old_text_sha256": "de3bbb63cf0202ce72d1765c564ee377cd9f3d9c5a3f95cde171952a847a9885",
+   "text": "Nani anatakiwa kuomba TIN ya TRA, hata akiwa na cheti cha jina la biashara cha BRELA? Mtu yeyote anayeanza ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi anaomba TIN ndani ya siku 15 tangu aanze shughuli hiyo (Sheria ya Usimamizi wa Kodi, kama ilivyobadilishwa na Sheria ya Fedha 2026).",
+   "why": "Adds the BRELA certificate to the question only, and only for a business NAME (your alias verdict): for a company the BRELA number is the TIN (tra_company_return_filer). The answer is unchanged.",
+   "removed": ""
+  },
+  "nssf_penalty": {
+   "role": "target 108",
+   "levers": [
+    1
+   ],
+   "old_text_sha256": "9733cc30cb9b637211990f0b7d4ee62676204d4a8766116adb6f5a5aab07f3bd",
+   "text": "NSSF inatoza kiasi gani mwajiri akichelewa kulipa michango (adhabu, wengi huiita riba)? Ni asilimia 5 ya michango isiyolipwa kwa kila mwezi.",
+   "why": "The asker says riba and mwajiri. The rate is unchanged. The embedded passage of this row was still English; it becomes this text plus the existing wordings.",
+   "removed": "",
+   "founder_edit": "the law calls it a penalty; the asker's word (riba) stays in the question, not as the answer's name"
+  },
+  "gn487a_visa_revocation": {
+   "role": "target 154, 166",
+   "levers": [
+    1
+   ],
+   "old_text_sha256": "6ef479d14f82908e4181700eaa354a6e22148301cbed9d2c0d669c117b563224",
+   "text": "Mgeni aliyefanya biashara iliyozuiwa, hata akilipa faini, visa na kibali chake vinafutwa? Akipatikana na hatia chini ya GN 487A, ndiyo: anawajibika kufutiwa visa na kibali cha ukazi pamoja na faini au kifungo. Hutokea baada ya kuhukumiwa tu, si kwa tuhuma tu.",
+   "why": "Covers both askers: the one arrested (154) and the one who has paid the fine (166). 'Yes' still depends on a conviction, as before.",
+   "removed": ""
+  },
+  "gn487a_msaidizi_definition": {
+   "role": "target 145",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "fb2e30314407193c127d69a0a13f1afc20a0dacf4fe35e45e9fa341a083b5e8c",
+   "text": "Raia akimpa mgeni jina lake kusajili biashara, ni msaidizi (facilitator) chini ya GN 487A? Ndiyo, kama biashara hiyo ni kati ya shughuli 15 zilizozuiwa. Msaidizi ni raia wa Tanzania anayemsaidia au kumwezesha mgeni kufanya shughuli hizo, ikiwemo kumkopesha jina, leseni au utambulisho wake. Adhabu ya msaidizi: faini ya TZS 5,000,000 au kifungo kisichozidi miezi 3. Faini ya mgeni mwenyewe: si chini ya TZS 10,000,000.",
+   "why": "The asker wants a friend to register a business in the friend's name. The definition and both penalties stay. 475 characters before.",
+   "removed": "'Msaidizi na mgeni wote wawili wanaadhibiwa' and 'inaweza kujumuisha mengine' (both now follow from the penalties and 'ikiwemo')."
+  },
+  "tra_vat_registration_online": {
+   "role": "target 224",
+   "levers": [
+    1
+   ],
+   "old_text_sha256": "2c647185cebca5bc82536434c7d44a5e72675e272a3ae545113c3281fca67d63",
+   "text": "Nimevuka kizingiti cha VAT, nianze na hatua gani? Omba usajili wa VAT kupitia Taxpayer Portal (IDRAS) ya TRA baada ya kuingia kwenye mfumo; ukisajiliwa unapewa Cheti cha Usajili wa VAT.",
+   "why": "The old text had no question and no 'nimevuka kizingiti'. The steps are unchanged.",
+   "removed": ""
+  },
+  "gn487a_penalty_noncitizen": {
+   "role": "target 164, 166",
+   "levers": [
+    1
+   ],
+   "old_text_sha256": "ac2b33b26bb7b56c23082c99c61a316bf3b7adaee689904c3771b82215f67d6b",
+   "text": "Adhabu kamili kwa mgeni anayevunja GN 487A, mfano kwa duka la rejareja, ni ipi? Faini ya chini kabisa kwa mgeni (asiye raia) ni TZS 10,000,000 (milioni kumi) AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi. Kiwango cha juu cha faini hakijatajwa. TZS 5,000,000 ni faini ya raia anayemsaidia mgeni.",
+   "why": "Opens with the whole penalty, not only the fine. The sentence on the citizen's fine stays: eval_170 compares the two, and it is the row VA lost.",
+   "removed": ""
+  },
+  "efd_customer_must_demand_receipt": {
+   "role": "target 058",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "a6d9ea8fa20302391447951cb55ae6908c538a68e37087f407a6ade7a7d858b2",
+   "text": "Mteja anaweza kudai risiti ya EFD kisheria? Ndiyo, na ni wajibu wake: anayepewa risiti ya mashine anapaswa kuidai, kuihifadhi na kuionyesha TRA ikimtaka. Ukinyimwa risiti, toa taarifa haraka kwa Kamishna Mkuu. Anayeshindwa kudai au kutoa taarifa: faini ya asilimia 20 ya kodi iliyokwepwa au alama 2 (TZS 40,000), kiasi kikubwa zaidi (Sheria ya Usimamizi wa Kodi; Sheria ya Fedha 2024).",
+   "why": "The asker asks about a right, the law states a duty. The text says a customer may demand it because the law obliges the customer to. Please check that sentence. 508 characters before.",
+   "removed": "How a currency point is worth TZS 20,000 (the TZS 40,000 stays)."
+  },
+  "efd_device_failure_steps": {
+   "role": "target 057",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "b04356bac630ecac1fca9f81a844d58255979a4077b4db8a19f6d7d9b22d6827",
+   "text": "EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).",
+   "why": "Adds the question of continuing to sell. The order of the duties is unchanged. 512 characters before.",
+   "removed": "",
+   "founder_edit": "the right to use manual receipts starts once the report is made, not after 24 hours",
+   "founder_correction": "2026-12-29, founder with the advisor, before any V2 run: 'na kwa Kamishna Mkuu'. Two reports, to the approved supplier and to the Commissioner General (GN 101/2016 reg 35(7)). Corrects a drafting error."
+  },
+  "gn487a_prohibited_activity_1": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "53c7a0b99bbd91e2c71299f212c86c3b8fb4593b49bf8718ceb74da7e8ddfdb9",
+   "text": "Kuuza bidhaa kwa jumla na rejareja ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A, isipokuwa supermarket, maduka ya bidhaa maalum na vituo vya jumla vya wazalishaji wa ndani (shughuli ya 1).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_2": {
+   "role": "target 151",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "b4bea467922f623ed0bfd696623d4a47387a6c9e85019e31ad1eafe528114b1c",
+   "text": "Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 2).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_4": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "99bae5246d2bffb38940595d864742c81a372165700666c4b1576efb26f6bd1a",
+   "text": "Biashara ya saluni ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A, isipokuwa ikiendeshwa hotelini au kwa madhumuni ya utalii (shughuli ya 4).",
+   "why": "Leads with its own activity word. Row 381 serves the same text and changes with it, so the two stay one served text.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_5": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "5b3a77b52dd9bd013b01777a084da6259c126af0a18954642999ef9498bcf4e8",
+   "text": "Usafi wa nyumba, ofisi na mazingira ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 5).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_6": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "3177b07aa7a1b9d86a691a71209eb49704040fa03d5e58e34524991330202cfc",
+   "text": "Uchimbaji mdogo wa madini (small-scale mining) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 6).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_7": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "25efc5b2cf2239ab9ad0c9b954db291cc8b24e4cc32d6e145d1323651fe73b82",
+   "text": "Huduma za posta na usafirishaji wa vifurushi ndani ya nchi ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 7).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_8": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "fb2b4581c7132b12a8f94bb4f1a03fd77fbe4f4f109c353646f3f5247de0cea8",
+   "text": "Uongozaji wa watalii ndani ya nchi ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 8).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_9": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "1c03c84caa8d8b23575835ad706e7de49e3b26c028903e26bc8af534f3404ee6",
+   "text": "Kuanzisha na kuendesha redio na televisheni ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 9).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_10": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "618a93f80aaf3cde1f50c1e7f48f4ca326b0c8cf0cf4aafbab5226225328c297",
+   "text": "Uendeshaji wa makumbusho au maduka ya curio ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 10).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_11": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "be89cf255c1fb6d6abb7061fc30f1e0e150d74ddf5532aa447d6ddc1b7f12eea",
+   "text": "Udalali au uwakala katika biashara na mali isiyohamishika ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 11).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_12": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "e2ae9f501a15948d2a9a303df5d816f5ef79bc61cf726b17c484094ee11cb0a5",
+   "text": "Clearing and forwarding ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 12).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_13": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "8f34cd08428486330313897cf5c8f9e51fdd86623474389584b13248a3597fcb",
+   "text": "Ununuzi wa mazao shambani (on-farm crop purchasing) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 13).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_14": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "2eefe800019aceaf77dac8a3418daeefebf3f9898ced1eaca143198bb9ac95b0",
+   "text": "Umiliki au uendeshaji wa mashine au vifaa vya kamari ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A, isipokuwa ndani ya majengo ya kasino (shughuli ya 14).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "gn487a_prohibited_activity_15": {
+   "role": "sibling (GN 487A list)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "a8341f0f8dd40e5e89840be93df6cbb042b4d34335017a554f9ae2a36ab12c42",
+   "text": "Umiliki na uendeshaji wa viwanda vidogo na vidogo sana (micro and small industries) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 15).",
+   "why": "Leads with its own activity word; before, all these rows opened with the same sentence.",
+   "removed": ""
+  },
+  "efd_not_every_business": {
+   "role": "sibling (EFD)",
+   "levers": [
+    3
+   ],
+   "old_text_sha256": "2dc0ed41fa14b0e4a25f6a670040de8a2db4014cbca2db8200e549314cd22e66",
+   "text": "Je, biashara yangu inahitaji mashine ya risiti (EFD)? Mwenye namba ya VAT: ndiyo, kila mara. Asiye na namba ya VAT: ndiyo ikiwa mauzo ya mwaka ni TZS 11,000,000 au zaidi, au biashara yake imeorodheshwa na TRA (mfano vipuri, vifaa vya ujenzi, vituo vya mafuta, mini supermarkets, maduka ya simu, maduka ya dawa, maduka ya elektroniki, maduka ya jumla ndogo, baa na migahawa; pia maeneo ya kati kulingana na kodi ya pango). Wengine: risiti ya mkono yenye nakala. Mwongozo wa TRA.",
+   "why": "It stands above 057, 058 and 065 without answering them. 622 characters before; every rule stays.",
+   "removed": "The sentence spelling out who 'wengine' are."
+  },
+  "efd_threshold_tzs_11m": {
+   "role": "sibling (EFD)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "5c4df2daad03aed12324d9722543ccedba7958924bccb6595b93a76807b307f9",
+   "text": "Kizingiti cha EFD ni mauzo ya TZS ngapi kwa mwaka? Asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi; aliyesajiliwa VAT bila kujali kiasi; TRA pia imeorodhesha maduka ya dawa, baa na migahawa. Wengine: risiti ya mkono yenye nakala.",
+   "why": "Narrowed to its own question, the amount. It stands above 058 and 065.",
+   "removed": ""
+  },
+  "depreciation_efd_and_exploration_100_percent": {
+   "role": "sibling (EFD)",
+   "levers": [
+    1
+   ],
+   "old_text_sha256": "69538445da3eb63f3ec4a068ecd8f6dd06ab66780cba109ef7695254e32c6072",
+   "text": "Gharama ya kununua EFD inakatwa vipi kwenye kodi ya mapato? Kwa mfanyabiashara asiyesajiliwa VAT, mashine ya EFD iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100. Kundi hilo lina pia mitambo ya kilimo kama mashine za upepo na jenereta, na vifaa vya kutafuta madini au mafuta.",
+   "why": "It is about the tax deduction but opened with the machine, so it was rank 1 on 065 ('how do I get one').",
+   "removed": ""
+  },
+  "vat_required_from_first_day_of_month": {
+   "role": "sibling (VAT threshold)",
+   "levers": [
+    3
+   ],
+   "old_text_sha256": "1d4f6b84979e5eb308a634a60c185358163f56ea787bad409344a464444fe9f9",
+   "text": "Nitatakiwa kusajiliwa VAT kuanzia tarehe gani? Siku ya kwanza ya mwezi ambao mauzo yako yamefikia TZS 200,000,000 kwa miezi 12 iliyoishia mwishoni mwa mwezi uliopita, au TZS 100,000,000 kwa miezi 6 iliyoishia mwishoni mwa mwezi uliopita (Sheria ya VAT; GN 448Y ya 2023).",
+   "why": "It stands above 003, 029 and 224. The rule is the same with fewer words. It is also rank 1 on 8 control rows, so this change carries risk.",
+   "removed": ""
+  },
+  "vat_unregistered_cannot_charge_vat": {
+   "role": "new fact (rank 1 on 020, 025, one guard)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "83bb3745b14c39d721b29c69813cb51d72547ab745c8431a95d01fee733b7da2",
+   "text": "Sijasajiliwa VAT, naweza kumtoza mteja VAT ya 18% kwenye risiti au ankara? Hapana: VAT hutozwa na mtu aliyesajiliwa VAT, na ni yeye pekee anayetoa risiti au ankara ya VAT (Sheria ya VAT; TRA).",
+   "why": "Without the sentence on applying for registration it no longer looks like a 'who must register' fact.",
+   "removed": "'Ukifikia kizingiti cha usajili, omba usajili ndani ya siku 30' (the fact vat_apply_within_30_days holds it)."
+  },
+  "vat_output_tax_meaning": {
+   "role": "new fact (rank 1 on 008)",
+   "levers": [
+    3
+   ],
+   "old_text_sha256": "f326c92099c19e2a518a3f7a46171e81c3e2fdc26abcb0bb71b35bd8bc1b551b",
+   "text": "VAT ya matokeo (output VAT) ni nini? Ni VAT ya mauzo ya kodi uliyoyafanya (pamoja na huduma za nje ulizoagiza). VAT ya pembejeo (input VAT) ni VAT uliyotozwa kwa manunuzi yako. VAT unayolipa TRA kwa kipindi ni ya matokeo ukitoa ya pembejeo inayoruhusiwa (Sheria ya VAT).",
+   "why": "Shorter only. **It answers eval_008, so it will probably stay rank 1 there and bar (b) will count it.** The one way to avoid that is to delete the last sentence, which makes the fact worse; I did not do it.",
+   "removed": ""
+  },
+  "vat_withholding_none_when_no_vat_charged": {
+   "role": "new fact (rank 1 on 040, 048, 050, 207)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "0f74f204f6822394e03383b8014b21717cd56133e3b69ec18f525fe629016bf0",
+   "text": "Msambazaji asiyesajiliwa VAT, ankara yake haina VAT: nizuie kiasi gani? Hakuna cha kuzuia, kwa sababu msambazaji asiyetoza VAT hana VAT ya kuzuiwa: zuio (withholding) ni sehemu ya VAT iliyomo kwenye bei (Sheria ya VAT; Sheria ya Fedha 2025).",
+   "why": "Leads with the unregistered supplier; the four rows it took are all about a registered one.",
+   "removed": "'Kuzuia VAT hufanywa na wakala wa kuzuia kwenye mauzo yanayotozwa VAT ya kiwango cha kawaida' (the facts vat_withholding_agent_who and vat_withholding_only_when_buyer_is_agent hold it)."
+  },
+  "efd_transmits_to_tra_automatically": {
+   "role": "new fact (rank 1 on 053)",
+   "levers": [
+    3
+   ],
+   "old_text_sha256": "f562942395a45fe0d76c3037f169dc3bf1b7958eedc7fa00768d79d950887419",
+   "text": "Mashine ya EFD inatuma taarifa za mauzo TRA yenyewe? Ndiyo: EFD hutuma taarifa za miamala kwa mfumo wa TRA kiotomatiki, na mtumiaji lazima aiunganishe na mfumo. Wewe bado unatoa risiti kwa kila mauzo (TRA; Kanuni za Utawala wa Kodi).",
+   "why": "Without the breakdown duty it no longer matches 'EFD ikiharibika'. That duty is the subject of efd_device_failure_steps, which should take 053 instead.",
+   "removed": "Where the machine stands, and reporting a breakdown within 24 hours (the facts efd_device_not_transferable_and_visible and efd_device_failure_steps hold them)."
+  },
+  "efd_how_tra_finds_non_issuers": {
+   "role": "new fact (rank 1 on 062)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "3afb4457e17d2c8550955f2214f732adb3bc5978ee1c7e9a9d00cd2250b8e819",
+   "text": "TRA inajuaje duka lisilotoa risiti za EFD? Sheria inaipa TRA njia hizi: mfumo wake unaopokea na kufuatilia taarifa za mauzo za mashine zilizounganishwa; wanunuzi, ambao wanatakiwa kudai risiti na kuripoti wanapokataliwa; na maafisa wa TRA, wanaoruhusiwa kuingia mahali pa biashara bila taarifa ya awali na kukagua nyaraka na mali (Sheria ya Usimamizi wa Kodi).",
+   "why": "Shorter, and opens with finding a shop. The three ways are unchanged.",
+   "removed": ""
+  },
+  "brela_what_is_brela": {
+   "role": "new fact (rank 1 on 071, 073, 074; target 080)",
+   "levers": [
+    3
+   ],
+   "old_text_sha256": "af2cd984e732d3c4a615e83d5602ee3cf4eca493e0a844673d36701164df250e",
+   "text": "BRELA ni nini na kazi yake kuu ni ipi? Ni Wakala wa Usajili wa Biashara na Leseni, wakala wa Serikali chini ya Sheria ya Wakala za Serikali Na. 30 ya 1997. Husajili kampuni, majina ya biashara, alama za biashara na huduma, na hataza; hutoa leseni za biashara kundi A na leseni za viwanda.",
+   "why": "Shorter. It must stay rank 1 on 080 and leave the rows about how many forms, owners or papers.",
+   "removed": "'kusimamia shughuli za kibiashara kwa mujibu wa sheria'."
+  },
+  "nssf_employer_registration_documents": {
+   "role": "new fact (rank 1 on 107)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "a7390374804f15f8887efd0aace56f0bc0bdd84131ddd5c036d6c7c4ce1588d4",
+   "text": "Mwajiri analeta nyaraka gani kujisajili NSSF? Fomu NSSF/R.1 pamoja na nakala ya cheti cha usajili au kuanzishwa (incorporation), cheti cha TIN, leseni ya biashara na cheti cha jina la biashara. Usajili hufanyika kabla ya kuanza kulipa michango (NSSF).",
+   "why": "Papers only, so it leaves the rows on joining by yourself and on registering workers.",
+   "removed": "Registering each employee without delay (the fact nssf_register_employees_without_delay holds it)."
+  },
+  "gn605a_underpayment_what_to_do": {
+   "role": "new fact (rank 1 on 135, 265)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "0524db9d2312260d0b18142f29cd4068a8c6107fa2f57060525c26160a09b9ba",
+   "text": "Nimelipa mishahara chini ya kima cha chini cha GN 605A, nifanye nini? Lipa tofauti kwa kila mfanyakazi tangu Amri ilipoanza kutumika (1 Januari 2026): aliyelipwa pungufu anaweza kudai tofauti hiyo mahakamani. Afisa kazi akikupa amri ya kutii (compliance order), itekeleze ndani ya muda ulioandikwa (Sheria ya Taasisi za Kazi; GN 605A ya 2025).",
+   "why": "Shorter, and opens with the underpayment itself.",
+   "removed": ""
+  },
+  "gn487a_wholesale_retail_meaning": {
+   "role": "new fact (rank 1 on 156, one probe)",
+   "levers": [
+    1,
+    3
+   ],
+   "old_text_sha256": "5f9a5d20383bb6574a84c7186bf2def7936c7d4050718d24e7dc885b25b252ea",
+   "text": "Jumla na rejareja maana yake nini katika GN 487A? Amri haifafanui maneno hayo. Kwa Sheria ya Leseni za Biashara, jumla ni kuuza bidhaa mara kwa mara kwa mfanyabiashara ili auze tena; rejareja ni kuuza bidhaa mara kwa mara moja kwa moja kwa mlaji. GN 487A inakataza wasio raia kufanya zote mbili, isipokuwa vighairi vilivyotajwa kwenye Amri.",
+   "why": "Definitions first. It leaves the name of the Order (156) and the supermarket question, each of which has its own fact.",
+   "removed": "The three exceptions by name (the facts gn487a_wholesale_retail_exceptions and gn487a_prohibited_activity_1 hold them)."
+  }
+ }
+}
