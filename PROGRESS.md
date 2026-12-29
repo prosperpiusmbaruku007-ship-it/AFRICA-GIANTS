@@ -1,3 +1,10 @@
+## 2026-12-29 (v21 T1, branch v21-t1) -- RUN APPARATUS BUILT (TRAINING, DEV CHECK, STAGE 2). NOTHING RUN, NOTHING DEPLOYED.
+
+`docs/decisions/2026-12-29_v21_run_apparatus.md`. Training: `kaggle/RUN_V21_TRAIN.md`. DEV check: `kaggle/RUN_V21_DEV_CHECK.md`. Stage 2: `kaggle/RUN_V21_STAGE2.md`, with the live re-judge (`RUN_V21_LIVE_REJUDGE.md`) and the classifier (`RUN_V21_W5_CLASSIFIER.md`) before it.
+**Ready now:** the three SMOKE runs. **Waiting:** every full run, for the frozen dataset (T3), the frozen DEV set (T4), the sealed v21 sets (`docs/sealed_v21_schema.md`) and the founder's answers.
+**For the founder:** (1) the 41 gate answer keys that contradict the frozen index (`docs/review/v21_gate_key_conflicts.md`); (2) whether a "wrong value" that an index fact itself states for another duty is excused, on DEV and in N4.
+**Order:** keys, live re-judge; dataset, classifier, training, DEV check; then stage 2, once.
+
 ## 2026-12-29 (v21 T1, branch v21-t1) -- RETRIEVAL REPLAY RAN: NO ARM CLEARED. INDEX NOT FROZEN, NO BAR MOVES. NOTHING DEPLOYED.
 
 `docs/decisions/2026-12-29_v21_replay_result.md`; result file `eval/controls/v21_phase1/retrieval_replay_v21.json` (sha256 `076d596b`). R24 passed. V: (a) 1/14, (b) 18 rank-1 changes, 0 correct lost, 52 to read. VA: (a) 6/14, (b) 32/1/78. S and SA are rejected (116 and 121 rank-1 changes), the passage vectors stay. The 13 new facts pass (c) and (d) in every arm. **Reading of V for verdicts:** `docs/review/v21_replay_v_reading.md` (18 rank-1 changes: the new fact answers in 3, partly in 2, not in 13; 52 rows to read: 43 harmless, 7 better, 2 real losses; the correct fact lost in VA is eval_170's).

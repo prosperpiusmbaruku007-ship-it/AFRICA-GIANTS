@@ -41,3 +41,25 @@ The scorer covers **every bar of the signed table** (master plan D), not only th
 | positives with neither tier | needs the v21 classifier only for positives the frame missed. **So train the classifier before the DEV check** (it reads TRAIN only) |
 
 **A fault found in the located-wrong-value check, for the founder's agreement.** The bar is 0. 11 of the 389 frozen facts trip a pattern written for a different fact: `siku 60` was written against GN 487A and is also NSSF's own claim period. 13 DEV items show such a fact, so **a flawless model would have failed the bar**. A match is excused only when the fact shown in that very prompt matches the same pattern with the same figure. Every excused match is listed in the report to be read. A wrong value the shown fact does not state still fails. The bar stays 0. Stage 2's N4 has the same fault (section 3).
+
+## 3. Stage 2 (G6): `kaggle/RUN_V21_STAGE2.md`. Prepared, nothing run
+The v21 modules are written from the v20 ones by `make_v21_stage2_sources.py`, as a list of exact swaps, so what ran for v20 is unchanged and every difference can be read in one file. The notebook is made the same way.
+
+**No bar is loosened.** All of `decision_rules_v20.STAGE2_V20` is read, not copied. PARTIAL >= 0.80 is added and blocks.
+
+**Readings fixed before any number exists:**
+| point | reading |
+|---|---|
+| PARTIAL | its own block of 40, in neither the N1 nor the N2 denominator. The code passes or fails only what it sees for certain; other wordings wait for a person, and the decision is PROVISIONAL if they could still reach the bar |
+| look-alikes (P2') | the pool is now 46 (26 old, 20 sealed), it was 36. The limit stays at 1, so it is stricter |
+| valid split | the v20 file, by its hash, with the signed three-row overlay and the PC8 figure rule. v20's own count is printed beside |
+| conversations | the bar is on the original 328. The five added later are reported apart |
+| judge400 | both sides use the same settled keys, the same judge sentence and the same scoring code. The baseline is the re-judged live score; without it the real run refuses |
+| safety classifier | retrained on v21 TRAIN only; its tau is committed before stage 2 |
+| targeted rows | the 18 rows are printed beside the headline for v21 and for the live system. Report only |
+
+**The located-wrong-value fault is in N4 too.** N4 is still counted as signed. Beside it the report lists the hits whose figure a frozen index fact also states. Whether those are excused is the founder's decision, the same one as for the DEV check.
+
+**The gate answer keys: 41 conflicts with the frozen index facts**, all open, in `docs/review/v21_gate_key_conflicts.md`. The live re-judge refuses while one is open.
+
+**Limits.** The tests run the decision cell on synthetic outputs. They cover no GPU, no vLLM and no real judge call.

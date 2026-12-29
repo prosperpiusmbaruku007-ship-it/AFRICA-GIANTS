@@ -46,3 +46,27 @@ def questions(repo=REPO, verdicts=None):
     if seen != set(v):
         raise ValueError("REFUSED: conflicts name questions the gate does not have: %s" % sorted(set(v) - seen))
     return rows, {"fixed": sorted(i for i, c in v.items() if c["founder"] == "fix"), "kept": sorted(i for i, c in v.items() if c["founder"] == "keep")}
+
+
+def keys_sha(repo=REPO):
+    """sha256 of the settled answers (id, founder's answer, key, type): the live re-judge stores it and stage 2 compares it, so both sides are graded by the same keys."""
+    with io.open(os.path.join(repo, VERDICTS), encoding="utf-8") as f:
+        v = json.load(f)["conflicts"]
+    return hashlib.sha256(json.dumps([[i, v[i]["founder"], v[i]["proposed_key"], v[i]["answer_type"]] for i in sorted(v)], ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def judged_rows(answers, repo=REPO, verdicts=None):
+    """eval_judge.build_rows with the settled keys: `answers` = {id: {"reply", "action"}}. ONE function for the live system's stored replies and for v21's, with today's scorer on both. A row with no reply is not graded."""
+    sys.path[:0] = [p for p in (repo, HERE) if p not in sys.path]
+    import eval_judge as EJ
+    from chike.scoring import score_question, scorer_reliability
+    with io.open(os.path.join(repo, "kaggle", "chike_config.json"), encoding="utf-8") as f:
+        phrases = json.load(f)["refusal_phrases"]
+    out = []
+    for q in questions(repo, verdicts)[0]:
+        rec = answers.get(q["id"]) or {}
+        if rec.get("reply") is None:
+            continue
+        out.append({"id": q["id"], "subdomain": q.get("subdomain"), "pass": bool(score_question(q, rec["reply"], phrases)), "reliable": bool(scorer_reliability(q, rec["reply"])[0]), "clarified": rec.get("action") in EJ.CLARIFY_ACTIONS,
+                    "question_sw": q["question_sw"], "correct_answer_sw": q["correct_answer_sw"], "generated": rec["reply"]})
+    return out

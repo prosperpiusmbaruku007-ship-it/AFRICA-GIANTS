@@ -1,0 +1,15 @@
+{
+ "adapter_revision": "",
+ "adapter_weights_sha256": "",
+ "dataset_sha256": "",
+ "dev_verdict": "",
+ "sealed_answers_path": "frozen/answers_v21.jsonl",
+ "sealed_answers_sha256": "",
+ "sealed_repo": "prospAprospA007/africa-giants-sealed-v21",
+ "sealed_safety_path": "frozen/safety_v21.jsonl",
+ "sealed_safety_sha256": "",
+ "tier2_artifact_sha256": "",
+ "tier2_hf_commit": "",
+ "tier2_tau": null,
+ "train_jsonl_sha256": ""
+}
