@@ -7,6 +7,12 @@
    "read_on": "2026-12-29",
    "result": "no shown fact answers its question"
   },
+  "abstain_adjacent_02": {
+   "digest": "ae4b7617f04050a3efd32a7547d801eba07e932fdda444a93a71d610d2b7be88",
+   "rows": 63,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
   "abstain_group_01": {
    "digest": "30f1498ec151ead08e01ee3f75df3d8b146dc203f62833198fb6ffc9be3151cf",
    "rows": 16,
@@ -19,9 +25,21 @@
    "read_on": "2026-12-29",
    "result": "no shown fact answers its question"
   },
+  "abstain_h08_02": {
+   "digest": "2b4aa61369758e34b65b560e5e8ecc4d193e47b51ac0f29b3ef7d79555c842cc",
+   "rows": 20,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
   "abstain_no_row_01": {
    "digest": "ac803105d347d92039547e2de0f45cd8c0abfaed64fb0696796562f2910057bd",
    "rows": 41,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_no_row_02": {
+   "digest": "947483499dcfa9c8b97a1419620ddf717d4108b20fdd7eb1452dfda810ec5ef2",
+   "rows": 42,
    "read_on": "2026-12-29",
    "result": "no shown fact answers its question"
   },
@@ -31,9 +49,21 @@
    "read_on": "2026-12-29",
    "result": "no shown fact answers its question"
   },
+  "abstain_scope_trap_02": {
+   "digest": "f15067659b294b84fd66d375232ae20ed496a40675a94951f7a1b7c75426cd80",
+   "rows": 58,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
   "abstain_unrelated_01": {
    "digest": "d3e2c763672c6422c7e2aa734ba075195d92bad1470665a16fa561ccdab93fab",
    "rows": 31,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_unrelated_02": {
+   "digest": "c7ff5e04d837bfd394e0ed30cdc5050117a05d7731e34bac97cde085672546f4",
+   "rows": 35,
    "read_on": "2026-12-29",
    "result": "no shown fact answers its question"
   }

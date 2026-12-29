@@ -1,0 +1,43 @@
+# ABSTAIN_NO_ROW batch 02: in scope, and NO served fact holds the answer, whatever is shown: rule|topic|ask|question
+H04|paye|h|staff alikuwa anafanya kazi kwa employer mwingine mwezi nusu, PAYE ya mwezi huo tunagawanaje kwenye payroll
+H04|paye|o|Mfanyakazi aliyelipwa mshahara mara mbili kimakosa anarekebishiwaje PAYE yake?
+H04|sdl|h|SDL ya staff walioazimwa na company nyingine kwa mwezi mmoja inalipwa na employer yupi
+H04|nssf|h|jina langu NSSF limeandikwa vibaya kwenye account, nalirekebisha kwa hatua gani
+H04|nssf|t|Mwanachama aliyehamia nje ya nchi anaweza kuchukua michango yake ya NSSF baada ya muda gani?
+H04|nssf|h|employer wangu wa zamani amefunga company, contributions za NSSF ambazo hakupeleka nazifuatilia wapi
+H04|wcf|o|dereva wetu alipata ajali akienda nyumbani baada ya shift, WCF inahesabu kama ajali ya kazini
+H04|wcf|h|company imefungwa kabisa, account ya WCF naifunga kwa utaratibu gani
+H04|osha|o|staff wa ofisini anayekaa kwenye computer siku nzima, OSHA wanataka tumpime macho mara ngapi
+H04|osha|t|Kelele za kiwandani hazitakiwi kuzidi kiwango gani cha decibel?
+H04|osha|h|first aid box ya ofisi OSHA wanataka iwe na vitu gani ndani
+H04|efd|t|battery ya mashine ya EFD inatakiwa kudumu masaa mangapi, yangu ya stock ya zamani inazima haraka
+H04|efd|h|nimebadilisha jina la business, receipt za EFD zinaendelea na jina la zamani, nafanyaje
+H04|vat|o|vocha za zawadi tunazouza supermarket, VAT inaingia siku ya kuuza voucher au ya kuitumia
+H04|vat|o|Bidhaa zilizoibiwa ghalani zinahitaji marekebisho ya input VAT?
+H04|vat|h|nimelipa VAT ya mwezi kwenye control number ya mwezi mwingine, kurekebisha payment naandika nini
+H04|withholding_tax|r|malipo ya matangazo ya online kwa Facebook tunakata zuio la asilimia ngapi
+H04|withholding_tax|r|Malipo ya bima ya mizigo kwa kampuni ya nje hukatwa zuio gani?
+H04|withholding_tax|r|interest ya fixed deposit yangu benki inakatwa kodi ya zuio ya asilimia ngapi
+H04|income_tax|o|crypto nilizouza faida laki 9, TRA wanaichukulia kama income ya biashara
+H04|income_tax|o|Mkopo uliosamehewa na benki unahesabiwa kama mapato ya kampuni?
+H04|income_tax|r|nimeuza gari la company kwa bei zaidi ya thamani ya kwenye vitabu, tax ya tofauti ni kiasi gani
+H04|tax_administration|t|installment za kulipa deni la zamani la kodi TRA wanaruhusu hadi miezi mingapi, account iko chini
+H04|tax_administration|h|Mfanyabiashara aliyepoteza cheti cha TIN anapataje nakala?
+H04|tax_administration|o|TRA wanaweza kufunga account yangu ya benki kwa deni la kodi bila kuniambia
+H04|company_registration|h|director wetu amefariki, kumwondoa kwenye register ya BRELA tunapeleka documents gani
+H04|company_registration|h|Kampuni inahamishaje ofisi yake iliyosajiliwa kwenye rejista ya BRELA kutoka mkoa mmoja kwenda mwingine?
+H04|company_registration|o|shareholder anataka kuuza hisa zake kwa mtu wa nje, wengine tuna haki ya kwanza ya kununua
+H04|company_registration|h|kubadili business name kuwa company kamili naanza na order gani BRELA
+H04|business_licence_levies|r|license ya bar ya pombe kwa mwaka ni sh ngapi, council bado hawajanipa bill
+H04|business_licence_levies|h|Leseni ya biashara iliyopotea inabadilishwa vipi?
+H04|business_licence_levies|r|machinga ID ya mtaani inalipiwa elfu ngapi mwaka huu
+H04|employment_terms|t|probation ya miezi 9 kwenye contract yangu ni halali
+H04|employment_terms|o|Mwajiri anaweza kufuatilia simu ya mfanyakazi bila ruhusa?
+H04|employment_terms|o|employer anakataa kunipa payslip, sheria inamlazimisha
+H04|employment_terms|o|tumeajiriwa shift ya sikukuu ya Idd, tunalipwa salary mara mbili ya siku ya kawaida
+H04|minimum_wage|o|staff analipwa kwa kipande (piece rate) kiwandani, minimum wage inahesabiwaje kwake
+H04|minimum_wage|p|Mwajiri anayelipa chini ya kima cha chini anatozwa faini ya kiasi gani?
+H04|non_citizen_rules|h|mke wa mfanyakazi mgeni anataka kufanya kazi, kibali chake anaombea ofisi gani na form ipi
+H04|non_citizen_rules|r|Ada ya kibali cha kazi cha daraja la pili kwa mhandisi wa kigeni ni dola ngapi?
+H04|trademarks_ip|h|trademark yangu nataka kuihamisha kwa mwanangu kama zawadi, contract ya aina gani inatakiwa
+H04|trademarks_ip|t|Ombi la hataza huchukua miezi mingapi kujibiwa na BRELA?
