@@ -13,7 +13,7 @@ U02|nssf|o|NSSF inanisaidia nini mimi mwenye staff wawili wa shop
 U02|sdl|o|SDL inaenda kufanya kazi gani, naona ipo kwenye payroll template
 U02|tax_administration|h|nimepewa tax bill nisiyokubaliana nayo, process ya kupinga ikoje
 U02|trademarks_ip|o|trademark na business name vinatofautiana kivipi, naona watu wanachanganya
-U02|wcf|o|WCF inamlinda staff wangu dhidi ya nini hasa
+U02|wcf|o|staff wangu WCF inamlinda dhidi ya nini hasa
 U02|withholding_tax|o|kwa nini client amenilipa pungufu ya invoice na kuniambia ni withholding
 U05|paye|r|salary mpya ni laki 7 na elfu 80, PAYE yake kwa mwezi inakuja sh ngapi|sal=780000;raw=laki 7 na elfu 80;task=compute
 U05|tax_administration|p|nadaiwa tax ya milioni 3.4 na nimechelewa, interest itafika sh ngapi|raw=milioni 3.4
@@ -53,7 +53,7 @@ U03|non_citizen_rules|o|mzaliwa wa Kenya mwenye uraia wa Tanzania anaguswa na or
 U03|wcf|r|WCF ya public sector ni percent sawa na ya private|q=public sector
 U03|paye|r|staff mgeni asiye resident anakatwa PAYE ya percent ngapi|q=asiye resident
 U03|efd|o|duka la dawa la hospitali ya mission linatoa receipt za EFD pia|q=hospitali ya mission
-U03|osha|r|OSHA fee ya kiwanda kidogo cha mikate ni sh ngapi|q=kiwanda kidogo cha mikate
+U03|osha|r|kiwanda kidogo cha mikate na staff watano, OSHA fee ni sh ngapi|q=kiwanda kidogo cha mikate
 U03|minimum_wage|r|salary ya chini ya mfanyakazi wa mgodi mdogo ni ngapi mwaka huu|q=mgodi mdogo
 U03|business_licence_levies|r|license ya wholesale ya vinywaji ni sh ngapi council|q=wholesale ya vinywaji
 U03|company_registration|r|kusajili company isiyo na share capital ni sh ngapi BRELA|q=isiyo na share capital

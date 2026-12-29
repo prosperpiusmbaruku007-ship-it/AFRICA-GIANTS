@@ -4,10 +4,10 @@
  "families": {
   "U": {
    "new_drafts": 310,
-   "real_user": 271,
+   "real_user": 286,
    "reserve": 920,
    "still_to_write": 0,
-   "still_real_user_min": 13
+   "still_real_user_min": 0
   },
   "RT": {
    "new_drafts": 474,
@@ -32,7 +32,7 @@
   },
   "ABTN": {
    "new_drafts": 314,
-   "real_user": 169,
+   "real_user": 172,
    "reserve": 316,
    "still_to_write": 0,
    "still_real_user_min": 0

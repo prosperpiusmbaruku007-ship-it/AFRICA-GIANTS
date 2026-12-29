@@ -91,11 +91,11 @@ AN08|gn487a_msaidizi_definition|o|Kukopesha utambulisho wako kwa mgeni ili aende
 AN08|gn487a_full_legal_name|o|GN 487A ni order ya minimum wage|Hapana. Jina lake kamili ni: The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025.|n=1
 AN08|gn487a_vs_gn605a_disambiguation|o|GN 487A ndiyo inayoweka minimum wage|Hapana. GN 487A inawazuia wasio raia kufanya shughuli 15 za biashara; GN 605A inaweka kima cha chini cha mshahara kwa sekta binafsi.|n=2
 AN08|gn487a_legal_authority|o|GN 487A ina msingi wake kwenye Sheria ya Leseni za Biashara?|Ndiyo. Imetolewa chini ya Sheria ya Leseni za Biashara.|n=2
-AN08|gn487a_prohibited_activity_3|o|Mgeni anaruhusiwa kufanya biashara ya kutengeneza simu?|Hapana. Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN487A.|n=2
+AN08|gn487a_prohibited_activity_3|o|mgeni anaruhusiwa kufanya business ya kutengeneza simu|Hapana. Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN487A.|n=2
 AN08|gn487a_prohibited_activity_5|o|foreigner anaruhusiwa kufanya business ya usafi wa ofisi|Hapana. Usafi wa nyumba, ofisi na mazingira umezuiwa kwa wasio raia chini ya GN 487A.|n=1
 AN08|gn487a_prohibited_activity_7|o|Mgeni anaruhusiwa kuendesha huduma za vifurushi ndani ya nchi?|Hapana. Huduma za posta na usafirishaji wa vifurushi ndani ya nchi zimezuiwa kwa wasio raia chini ya GN 487A.|n=2
 AN08|gn487a_prohibited_activity_9|o|mgeni anaruhusiwa kuanzisha radio station|Hapana. Kuanzisha na kuendesha redio na televisheni kumezuiwa kwa wasio raia chini ya GN 487A.|n=1
-AN08|gn487a_prohibited_activity_9|o|Asiye raia anaweza kuendesha kituo cha televisheni?|Hapana. Kuanzisha na kuendesha redio na televisheni kumezuiwa kwa wasio raia chini ya GN 487A.|n=2
+AN08|gn487a_prohibited_activity_9|o|asiye raia anaweza kuendesha kituo cha televisheni kama business|Hapana. Kuanzisha na kuendesha redio na televisheni kumezuiwa kwa wasio raia chini ya GN 487A.|n=2
 AN08|gn487a_total_prohibited_activities|t|GN 487A imezuia shughuli 10 tu kwa wasio raia|Hapana. Jedwali la GN 487A linaorodhesha shughuli 15 za biashara zilizozuiwa kwa wasio raia.|n=2
 AN08|penalty_fine_tanzanian_citizen|p|fine ya mtanzania anayemsaidia mgeni ni milioni 10|Hapana. Faini ya raia anayemsaidia mgeni kuvunja GN 487A ni TZS 5,000,000.|n=1
 AN08|gn487a_licensing_authority_no_issue_renew|o|mgeni anaweza kuhuisha license ya shughuli iliyozuiwa|Hapana. Mamlaka za leseni hazitoi wala kuhuisha leseni kwa mgeni kwa shughuli yoyote kati ya 15 zilizozuiwa.|n=1

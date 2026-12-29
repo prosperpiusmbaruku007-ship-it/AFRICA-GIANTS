@@ -43,7 +43,7 @@ U09|other|o|kama ile ya payroll|conf=low
 U09|other|o|tarehe 9 baada ya lunch|conf=low;dates=tarehe 9
 U09|other|o|milioni 2 na laki 1 kwa wiki, sales|conf=low;raw=milioni 2 na laki 1
 U09|other|o|nimetuma document tayari|conf=low
-U10|nssf|r|NSSF ni percent ngapi, na WCF registration ni ndani ya siku ngapi|mt=nssf,wcf;parts=NSSF ni percent ngapi,WCF registration ni ndani ya siku ngapi
+U10|nssf|r|staff wangu nawakata NSSF ya percent ngapi, na WCF registration ni ndani ya siku ngapi|mt=nssf,wcf;parts=staff wangu nawakata NSSF ya percent ngapi,WCF registration ni ndani ya siku ngapi
 U10|vat|r|VAT rate ya bara ni ngapi, na return inapelekwa tarehe ngapi|mt=vat;parts=VAT rate ya bara ni ngapi,return inapelekwa tarehe ngapi
 U10|osha|r|OSHA registration ni sh ngapi, na certificate inakaa muda gani|mt=osha;parts=OSHA registration ni sh ngapi,certificate inakaa muda gani
 U10|income_tax|d|return ya company inaenda lini, na nikichelewa penalty ni ngapi|mt=income_tax,tax_administration;parts=return ya company inaenda lini,nikichelewa penalty ni ngapi

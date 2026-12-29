@@ -6,7 +6,7 @@
  "families": {
   "ANSWER_1F": {
    "new_drafts": 680,
-   "real_user": 451,
+   "real_user": 469,
    "by_shape": {
     "1": 680
    },
@@ -15,7 +15,7 @@
   },
   "ANSWER_2F": {
    "new_drafts": 790,
-   "real_user": 545,
+   "real_user": 563,
    "by_shape": {
     "2": 790
    },
@@ -24,7 +24,7 @@
   },
   "ANSWER_3F": {
    "new_drafts": 564,
-   "real_user": 298,
+   "real_user": 314,
    "by_shape": {
     "3": 564
    },
@@ -44,7 +44,7 @@
   },
   "YES_NO": {
    "new_drafts": 669,
-   "real_user": 363,
+   "real_user": 367,
    "by_shape": {
     "1": 332,
     "2": 232,

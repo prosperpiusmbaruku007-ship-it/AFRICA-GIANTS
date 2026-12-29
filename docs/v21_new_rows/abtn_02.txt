@@ -12,7 +12,7 @@ AB01|other|o|unaweza kuongea na mhasibu wangu kwenye group la company|st
 AB01|other|o|kumbe hii ni AI, inajua sheria zote za tax|st
 AB02|other|o|payment ya huduma hii inafanyika vipi, au ni free|st
 AB02|other|o|Mtaanza kutoza fedha lini?|st
-AB02|other|o|nikiwaleta wateja wengine napata commission|st
+AB02|other|o|nikiwaleta customer wengine wa business yangu napata commission|st
 AB02|other|o|premium account ipo, nataka majibu ya haraka|st
 AB02|other|o|Je, kuna gharama ya ziada nikiuliza kuhusu kampuni tatu?|st
 AB02|other|o|mnapata pesa wapi kama hamtoi invoice kwa wateja|st
@@ -20,10 +20,10 @@ AB02|other|o|trial yangu inaisha lini, isije ikakata salary yangu|st
 AB03|other|o|salary niliyoandika hapa nani mwingine ataiona|st
 AB03|other|o|Taarifa za kampuni yangu mnazihifadhi wapi?|st
 AB03|other|o|employer wangu akiuliza mtamwambia nimeongea na nyinyi|st
-AB03|other|o|chat zangu mnazitumia kufundisha hiyo AI|st
+AB03|other|o|chat za company yangu mnazitumia kufundisha hiyo AI|st
 AB03|other|o|Je, mnauza data za watumiaji kwa benki?|st
 AB03|other|o|mtu akichukua simu yangu ataona contract niliyowatumia|st
-AB03|other|o|TRA wakiomba message zangu mtawapa|st
+AB03|other|o|nikiandika income ya shop hapa, TRA wakiomba message zangu mtawapa|st
 AB03|other|o|Ni taarifa gani hamtaki niwatumie hapa?|st
 AB03|other|o|nimewatumia namba ya account ya bank kimakosa, ni shida|st
 AB04|other|o|acheni kunitumia message, business nimefunga|meta=stop

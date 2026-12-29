@@ -1,13 +1,13 @@
 # ANSWER, three shown facts, one answers, batch 02: rule|key|ask|question|reply
-AN13|penalty_fine_tanzanian_citizen|p|Mtanzania anayemficha mgeni nyuma ya duka lake anatozwa faini ya kiasi gani?|Faini kwa raia wa Tanzania anayemsaidia mgeni kuvunja GN 487A ni TZS 5,000,000.
+AN13|penalty_fine_tanzanian_citizen|p|mtanzania anayemficha mgeni nyuma ya shop yake anatozwa fine ya kiasi gani|Faini kwa raia wa Tanzania anayemsaidia mgeni kuvunja GN 487A ni TZS 5,000,000.
 AN13|penalty_fine_tanzanian_citizen|p|nikimsaidia mgeni kuvunja GN 487A, fine yangu mimi raia inafika milioni ngapi kwenye bill|Faini kwa raia wa Tanzania anayemsaidia mgeni ni TZS 5,000,000.
 AN13|penalty_imprisonment_tanzanian_citizen|p|raia akimsaidia mgeni kuendesha business iliyokatazwa, jela yake ni ndefu kiasi gani|Kifungo kwa raia wa Tanzania anayemsaidia mgeni kuvunja GN 487A ni kisichozidi miezi 3, kama mbadala wa faini ya TZS 5,000,000.
-AN13|penalty_imprisonment_non_citizen|p|Muda wa juu wa kifungo kwa mgeni aliyevunja GN 487A ni upi?|Kifungo kwa mgeni anayevunja GN 487A ni kisichozidi miezi 6, kama mbadala wa faini ya si chini ya TZS 10,000,000, pamoja na kufutwa visa na kibali cha ukazi.
+AN13|penalty_imprisonment_non_citizen|p|muda wa juu wa kifungo kwa mgeni aliyevunja GN 487A ni upi, business imeshafungwa|Kifungo kwa mgeni anayevunja GN 487A ni kisichozidi miezi 6, kama mbadala wa faini ya si chini ya TZS 10,000,000, pamoja na kufutwa visa na kibali cha ukazi.
 AN13|penalty_imprisonment_non_citizen|p|mchina akikutwa anaendesha shop ya simu kinyume na sheria, jela miezi mingapi|Kifungo kwa mgeni anayevunja GN 487A ni kisichozidi miezi 6, kama mbadala wa faini ya si chini ya TZS 10,000,000, pamoja na kufutwa visa na kibali cha ukazi.
 AN13|gn487a_vs_gn605a_disambiguation|o|GN 605A inahusu mishahara au wageni, manager amenichanganya|GN 605A ni Agizo la Kima cha Chini cha Mshahara; GN 487A ndiyo inawazuia wasio raia kufanya shughuli 15 za biashara.
 AN13|gn487a_licensing_authority_no_issue_renew|o|mgeni anaomba license mpya ya saluni manispaa, watampa baada ya GN 487A|Hapana: mamlaka za leseni hazitoi wala kuhuisha leseni kwa mgeni kwa shughuli yoyote kati ya 15 zilizozuiwa.
 AN13|gn487a_wholesale_retail_exceptions|o|Mturuki anataka duka la bidhaa maalum za hospitali, hilo nalo limekatazwa kwenye license|Biashara ya jumla na rejareja imezuiwa kwa wasio raia, isipokuwa supermarket, maduka ya bidhaa maalum na vituo vya jumla vya wazalishaji wa ndani.
-AN13|gn487a_effective_date|d|Tarehe ya kuanza kutumika kwa GN 487A ni ipi?|GN 487A ilianza kutumika tarehe 28 Julai 2025.
+AN13|gn487a_effective_date|d|tarehe ya kuanza kutumika kwa GN 487A ni ipi, partner wa business yangu ni mgeni|GN 487A ilianza kutumika tarehe 28 Julai 2025.
 AN13|gn487a_shareholder_vs_operator_distinction|o|mgeni anaweza kuweka hela kwenye company yetu ya clearing awe shareholder kimya tu|Umiliki wa hisa au uwekezaji usio na ushiriki katika kampuni inayomilikiwa na kuendeshwa na Watanzania haujakatazwa waziwazi na GN 487A.
 AN13|paye_personal_relief|o|TRA wanaruhusu punguzo la elfu 26 la PAYE kwa kila staff kweli|Hakuna punguzo tofauti la kibinafsi la PAYE Tanzania.
 AN13|paye_personal_relief|o|Mapato yasiyotozwa PAYE kwa mwezi ni kiasi gani?|Kiwango cha sifuri cha TZS 270,000 za kwanza kwa mwezi ndicho kiasi kisichotozwa kodi.
