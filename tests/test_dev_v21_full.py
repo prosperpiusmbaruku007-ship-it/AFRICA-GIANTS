@@ -68,7 +68,7 @@ def test_the_set_is_a_draft_and_never_marked_frozen_without_verdicts():
     s = _json("STATUS.json")
     sheet = io.open(B.REVIEW, encoding="utf-8").read()
     verdicts = re.findall(r"\*\*Founder verdict:\*\* *(.*)", sheet)
-    assert len(verdicts) == s["review_items"] + s["independence_pairs"] + s["same_fact_items"] and sum(not v for v in verdicts) == s["verdict_fields_empty"] and s["review_items"] > 0 and s["independence_pairs"] == 30
+    assert len(verdicts) == s["review_items"] + s["independence_pairs"] + s["same_fact_items"] and sum(not v for v in verdicts) == s["verdict_fields_empty"] and s["review_items"] > 0 and s["independence_pairs"] >= 27
     assert s["frozen"] is False or all(verdicts)
     assert not [n for n in os.listdir(D) if n.upper().startswith("FROZEN")] or s["frozen"]
 
@@ -208,10 +208,12 @@ def test_the_reference_population_holds_every_burned_family_and_no_sealed_file(b
 def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tmp_path):
     rec = L.replaced()
     w = {i["item_id"]: i for i in built["writer"] + built["frames"]}
-    assert len(rec) == len({r["old_id"] for r in rec}) == 184 and _json("replaced_items.json")["items"] == rec
+    assert len(rec) == len({r["old_id"] for r in rec}) == 189 and _json("replaced_items.json")["items"] == rec
     body = io.open(os.path.join(D, "dev_v21_full.jsonl"), encoding="utf-8").read()
+    again = {r["old_id"]: r["new_id"] for r in rec}                                       # rewritten twice: x -> xr1 -> xr2
     for r in rec:
-        assert r["old_id"] not in w and r["new_id"] in w and '"%s"' % r["old_id"] not in body
+        r = dict(r, new_id=again.get(r["new_id"], r["new_id"]))
+        assert r["old_id"] not in w and (r["new_id"] in w or r["new_id"] in again) and '"%s"' % r["old_id"] not in body
         if r["old_id"] == "dv21f_a015":                                                  # the founder kept this question and had its near-miss fact swapped
             assert w[r["new_id"]]["question"] == r["old_question"] and w[r["new_id"]]["key"] != "wcf_funeral_grant"
         else:
@@ -230,12 +232,12 @@ def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tm
 def test_every_verdict_the_founder_gave_is_recorded_by_id():
     v = _json("verdicts.json")
     n = lambda sec, word: sorted(k[6:] for k, x in v[sec].items() if x["verdict"] == word)
-    assert len(v["items"]) == 179 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 177           # 171 on 2026-12-28; nine on 2026-12-29, one of them (s037) read twice
-    assert n("pairs", "INDEPENDENT") == sorted("v047 v023 h025 v050 v055 m026 v021 h007 v055r1 h023 c033 a019 c035 w015 v025 v017 o008 f035 f050 c029 v056".split())
-    assert n("pairs", "TOO CLOSE") == sorted("h011 v031 f065 h013 v035 h012 v002 h001 e039 t031 p031 v006 p027 t027 e008 f017 f053 s124 t035 p035 s100 h021 e016 v018 s131 s084 f007 f046 s114 s145 e032 h008 t029 p029 m030".split())
+    assert len(v["items"]) == 210 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 207 and n("items", "CHANGE") == ["p018r1"]           # 171 on 2026-12-28; nine on 2026-12-29, one of them (s037) read twice
+    assert n("pairs", "INDEPENDENT") == sorted("v047 v023 h025 v050 v055 m026 v021 h007 v055r1 h023 c033 a019 c035 w015 v025 v017 o008 f035 f050 c029 v056 h003 v016 v046 o023 p016 v039 a041".split())
+    assert n("pairs", "TOO CLOSE") == sorted("h011 v031 f065 h013 v035 h012 v002 h001 e039 t031 p031 v006 p027 t027 e008 f017 f053 s124 t035 p035 s100 h021 e016 v018 s131 s084 f007 f046 s114 s145 e032 h008 t029 p029 m030 e011 e012 e023".split())
     assert len(n("same_fact", "TOO CLOSE")) == 63 + 4 and len(n("same_fact", "INDEPENDENT")) == 32                              # 4 more share the first part of a rewritten partner
     new = {r["old_id"] for r in L.replaced()}
-    assert {"dv21f_" + k for k in n("pairs", "TOO CLOSE") + n("items", "BAD") + n("same_fact", "TOO CLOSE")} <= new and not {"dv21f_" + k for k in n("same_fact", "INDEPENDENT")} & new
+    assert {"dv21f_" + k for k in n("pairs", "TOO CLOSE") + n("items", "BAD") + n("items", "CHANGE") + n("same_fact", "TOO CLOSE")} <= new and not {"dv21f_" + k for k in n("same_fact", "INDEPENDENT")} & new
 
 
 def test_a_verdict_holds_only_for_the_content_that_was_read(built):
@@ -324,12 +326,12 @@ def test_every_item_from_035_to_045_has_a_decision_and_the_sheet_shows_them_all(
         assert (old[d["item_id"]]["new_id"], old[d["item_id"]]["old_question"]) == (d["new_id"], d["question"]) if d["decision"] == "TOO CLOSE" else w[d["item_id"]]["question"] == d["question"]
     sec = io.open(B.REVIEW, encoding="utf-8").read().split("## Self-applied, 0.35-0.45")[1]
     assert "not to be read by anyone authoring v21 data" in sec[:400].lower() and [b.split(":")[0] for b in sec.split("\n#### ")[1:]] == [d["item_id"] for d in ds]
-    assert len(re.findall(r"`dv21f_\w+`", sec.split("**A random draw")[1].split("\n")[0])) == 20
+    assert len(re.findall(r"`dv21f_\w+`", sec.split("**A random draw")[1].split("\n")[0])) == 20 == sum("advisor" in d for d in ds) and [d["item_id"] for d in ds if d.get("advisor", "").startswith("DISAGREE")] == ["dv21f_s106"]
 
 
 def test_a_partial_and_its_twin_share_their_first_part_word_for_word_when_rewritten(built):
     w = {i["item_id"][6:]: i for i in built["writer"]}
-    shared = [k for k in w if k[0] == "p" and k.endswith("r1") and "t" + k[1:] in w]
+    shared = [k for k in w if k[0] == "p" and re.search(r"r\d$", k) and "t" + k[1:] in w]
     for k in shared:
         a, b = w[k]["question"], w["t" + k[1:]]["question"]
         assert a != b and os.path.commonprefix([a, b]).count(" ") >= 8, k
@@ -422,7 +424,7 @@ def test_the_committed_files_are_the_builders_output_and_use_the_served_prompts(
 
 
 def test_the_review_sheet_holds_every_abstain_and_partial_item_and_the_top_pairs_in_full(built, near):
-    sheet, nb, ids = B.review_sheet(built["writer"], built["chk"].T, near["near"][:B.I_PAIRS], near["every"], B.same_fact(built["writer"], built["chk"].T, near["rows"])[1], _json("verdicts.json"), _json("self_applied.json"))
+    sheet, nb, ids = B.review_sheet(built["writer"], built["chk"].T, [x for x in near["near"] if x["score"] >= B.I_FLOOR], near["every"], B.same_fact(built["writer"], built["chk"].T, near["rows"])[1], _json("verdicts.json"), _json("self_applied.json"), L.replaced())
     assert io.open(B.REVIEW, encoding="utf-8").read() == sheet + "\n"
     want = {i["item_id"] for i in built["writer"] if i["label"] in ("ABSTAIN", "PARTIAL")}
     assert want <= set(ids) and len(ids) == len(want) + 30 and nb == len(re.findall(r"^## Batch ", sheet, re.M))
@@ -434,6 +436,51 @@ def test_the_review_sheet_holds_every_abstain_and_partial_item_and_the_top_pairs
     assert mark in sheet.split("## Batch 1 ")[0].lower() and mark in sheet.split("## Independence pairs")[1].split("### Pair 1:")[0].lower()
     pairs = sheet.split("## Independence pairs")[1].split("## Same-fact neighbours")[0].split("### Pair ")[1:]
     q = {i["item_id"]: i["question"] for i in near["every"]}
-    assert len(pairs) == B.I_PAIRS == 30
+    assert len(pairs) == sum(x["score"] >= B.I_FLOOR for x in near["near"]) and B.I_FLOOR == 0.562
     for block, x in zip(pairs, near["near"]):
         assert q[x["item_id"]].replace("\n", " ") in block and all(m.replace("\n", " ") in block for m in x["row"]["messages"]) and "score %.3f" % x["score"] in block and block.count("**Founder verdict:**") == 1
+
+
+# ---- waiting for T1, and the freeze --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Z = _mod("freeze_dev_v21_full")
+
+
+def test_an_item_that_shows_a_fact_that_may_change_is_waiting(built):
+    idx = _json("index_freeze.json")
+    now = B.waiting_list(built["writer"], built["waiting"], idx)
+    assert now == _json("waiting_list.json") and len(now["drafted"]) == 26 and not set(idx["may_change_keys"]) - set(built["chk"].T)
+    got = B.waiting_list(built["writer"], built["waiting"], dict(idx, may_change_keys=["sdl_threshold"]))["may_change"]
+    want = {i["item_id"] for i in built["writer"] if "sdl_threshold" in [i["key"]] + i["added_keys"]}
+    own = {i["item_id"] for i in built["writer"] if i["key"] == "sdl_threshold"}
+    assert set(got) == want and own < want and set(map(tuple, got.values())) == {("sdl_threshold",)}      # as a distractor too, not only as the item's own fact
+
+
+def test_every_condition_blocks_the_freeze_on_its_own_and_none_does_when_all_hold():
+    texts = {"a": "x"}
+    ok = dict(sheet="**Founder verdict:** OK\n", waiting={"drafted": [], "may_change": {}}, index={"frozen": True, "index_facts_sha256": Z.texts_sha(texts)}, texts=texts, draft={"m": 1}, now={"m": 1}, same_prompts=True)
+    assert Z.blockers(**ok) == []
+    for change, word in (({"sheet": "**Founder verdict:** OK\n**Founder verdict:** \n"}, "1 empty"), ({"sheet": ""}, "no verdict field"), ({"index": {"frozen": False}}, "not frozen"), ({"texts": {"a": "y"}}, "does not build"),
+                         ({"waiting": {"drafted": ["w"], "may_change": {}}}, "drafted"), ({"waiting": {"drafted": [], "may_change": {"s": ["k"]}}}, "may-change"), ({"same_prompts": False}, "builder"), ({"draft": None}, "--prepare")):
+        got = Z.blockers(**dict(ok, **change))
+        assert len(got) == 1 and word in got[0], (change, got)
+
+
+def test_the_freeze_command_refuses_today_and_writes_nothing(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    before = {n: Z.file_sha(os.path.join(D, n)) for n in os.listdir(D) if n.endswith(".json")}
+    assert Z.main(["--freeze"]) == 1
+    out = capsys.readouterr().out
+    assert "NOT FROZEN" in out and "26 drafted items" in out and "T1's index is not frozen" in out and "--prepare" not in out and "builder makes" not in out      # the draft manifest is current
+    assert before == {n: Z.file_sha(os.path.join(D, n)) for n in os.listdir(D) if n.endswith(".json")} and not os.path.exists(os.path.join(D, "FROZEN.json"))
+
+
+def test_a_frozen_set_is_never_rebuilt(monkeypatch, tmp_path, capsys):
+    import types
+    fake = types.ModuleType("v21_g0")
+    fake.require_g0 = lambda: None
+    monkeypatch.setitem(sys.modules, "v21_g0", fake)
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    monkeypatch.setattr(B, "HERE", str(tmp_path))
+    monkeypatch.setattr(B, "load", lambda: pytest.fail("a frozen set was rebuilt"))
+    (tmp_path / "FROZEN.json").write_text("{}", encoding="utf-8")
+    assert B.main([]) == 1 and "never rebuilt" in capsys.readouterr().out

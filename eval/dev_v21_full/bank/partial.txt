@@ -33,8 +33,8 @@ vat|vat_withholding_services|asilimia 6|kodi ya zuio ya mapato kwa huduma|nafany
 =|asilimia 6;asilimia 12|nafanya cleaning kwa wizara, withholding VAT ni ngapi na mimi nabaki na VAT ngapi?
 vat|vat_exports_zero_rated|Asilimia 0|kibali cha kusafirisha maparachichi|Nauza maparachichi Ulaya: VAT ni ngapi, na kibali cha kusafirisha nje nakipata wapi?
 =|Asilimia 0;ushahidi wa nyaraka|Mtalii akinunua duka la duty-free: VAT ni ngapi, na ni ushahidi gani unahitajika?
-efd|efd_threshold_tzs_11m|11,000,000|bei ya mashine ya EFD|Nauza chapati na juice, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na mashine yenyewe inauzwa ngapi?
-=|11,000,000;risiti ya mkono|Nauza chapati na juice, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na kabla ya hapo mteja nampa risiti gani?
+efd|efd_threshold_tzs_11m|11,000,000|bei ya mashine ya EFD|Nauza nguo za mitumba mnadani, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na mashine yenyewe inauzwa ngapi?
+=|11,000,000;risiti ya mkono|Nauza nguo za mitumba mnadani, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na kabla ya hapo mteja nampa risiti gani?
 efd|efd_wrong_entry_correction_20_days|siku 20|adhabu ya kosa la kuandika|Cashier aliingiza soda 10 badala ya 1 kwenye EFD; kumbukumbu ya kosa iende kwa Kamishna kabla ya siku ngapi, na kosa hilo lina faini ya ngapi?
 =|siku 20;risiti sahihi|Cashier aliingiza soda 10 badala ya 1 kwenye EFD; kumbukumbu ya kosa iende kwa Kamishna kabla ya siku ngapi, na mteja aondoke na nini?
 efd|efd_device_failure_steps|saa 24|gharama ya kutengeneza mashine|EFD imegoma: niseme TRA ndani ya muda gani, na matengenezo yanagharimu kiasi gani?

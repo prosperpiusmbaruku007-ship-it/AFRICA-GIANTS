@@ -403,7 +403,7 @@
  "prompts": 1572,
  "review_items": 171,
  "review_batches": 5,
- "independence_pairs": 30,
+ "independence_pairs": 27,
  "self_applied": 76,
  "same_fact_items": 29,
  "same_fact_batches": 1

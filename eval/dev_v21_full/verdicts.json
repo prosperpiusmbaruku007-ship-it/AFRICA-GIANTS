@@ -6,7 +6,8 @@
  "by": "founder, with the advisor",
  "read_at_commit": [
   "1b38052d (2026-12-28)",
-  "9ffc5d2b (2026-12-29)"
+  "9ffc5d2b (2026-12-29)",
+  "7b5998e3 (2026-12-29, third round)"
  ],
  "rule": [
   "A DEV item is TOO CLOSE if it contains a whole earlier question (3+ words, normalised) or equals one plus only a name, a filler or a tag; small talk is otherwise independent.",
@@ -912,6 +913,162 @@
    "verdict": "OK",
    "date": "2026-12-29",
    "sha256": "27cf03e6d7ae979921a744160fd8686a7613d06f38e2584b5e98d5e1f95cd0ee"
+  },
+  "dv21f_p001r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "e2c155cdc9800d6b7d8c51b65ccbcbaa74d5d9b2176703a63de0f3b00b22697c"
+  },
+  "dv21f_p003r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "3749f504f8fc888db04fc3cc1f547dabea8fc28ea50f6051ecf79eb3aa09d486"
+  },
+  "dv21f_p004r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "c4dccfd7426386f99cd29009d9ca792eb5b9dcbdd601411a90f0ed6cd6a2d5ab"
+  },
+  "dv21f_p005r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "c4e828e23208a8500786b9b3a89007b3aa3e5b455937ba837250d1d4042cf793"
+  },
+  "dv21f_p007r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "2f469c742972413af4c9abf656ab44c88885ede11c6ef0a471e4c4844bea60f7"
+  },
+  "dv21f_p008r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "091a62069f7a21ea145c0a75a6367be0fd3d9f9c0e0d20cb8b4b08153237b5bd"
+  },
+  "dv21f_p009r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "8a0e8465f89d9990fa5c41778bcfc287051cbac1588a28d414a542da4e8a346f"
+  },
+  "dv21f_p012r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "405e681914d4533000160d58195c75b7e652d426d527bfcd5e885ec2314d9c3d"
+  },
+  "dv21f_p014r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "c62bad69225e37a7006dda3bbcb72e3c3514ee261e109726edabfda5cda55cd0"
+  },
+  "dv21f_p019r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "97fa865f86dd22df74807299f28f4859850ae9222ab9d7241796a1ea856b7333"
+  },
+  "dv21f_p021r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "9d8b108f6eceef6a14d64ff67d4e5c2550e9e6e319c1ad984c137b483fa5dc2f"
+  },
+  "dv21f_p022r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "715d2cbedd6f01d87e2b89fd62384c8ab923933e35cbde2ec66ed6969fdcb4d2"
+  },
+  "dv21f_p023r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "acacdf40bc1e6af3752431fb25faab5e5fd2f432cc3f926baf4e0699df7fdf82"
+  },
+  "dv21f_p026r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "88e711b4dfd3a92fed512ca71f29ef511c24387e7e71f4c630cdcdbb7a41f071"
+  },
+  "dv21f_p029r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "a4a7bd58917a76f1686deebd97d72a60b4a457dce790e2c4831180062b12c92d"
+  },
+  "dv21f_p032r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "5e852c61202cf9cc5d309e9d8f1e4cfb5b21c2b38a47ed292da9d7594a52489d"
+  },
+  "dv21f_p033r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "12617ff2dbfaa0e35074944e25b4542a8c89e1d47defd91f6214ca58ebde63a8"
+  },
+  "dv21f_p036r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "28a3b7678cb4d22472984db91bab008ce8ff1b6132b0deb75347fc097c863eba"
+  },
+  "dv21f_p039r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "efe766036ece3537775462c5c6e45dbfe1d43c37eba5f7d12ccd22bacb7a7caf"
+  },
+  "dv21f_p040r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "9aee1b51e4c85811b5352a65ac68c37c1b0e01b01e54c26312bf2e4a5157e4ca"
+  },
+  "dv21f_s144r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "c1f92f2176ee718ac5f97a77a5a3365eb14333b1610d504d784e163c7936a164"
+  },
+  "dv21f_t008r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "20aa9c5c615aec5127712dd37475021b21a12fd00349aaba3e8e60eed0500cc8"
+  },
+  "dv21f_t026r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "dbe77a4f99092c14554ec9999120bcb2ea918bbc6b04363452279b55b1063d5e"
+  },
+  "dv21f_t007r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "0f1f635c244af1d31f3535d18324151d2edccb08ecd20e48dd53a58d7390b07a"
+  },
+  "dv21f_m012r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "8ebef80efc82cc60854124b3ec1fa2234498c88cefe33de5b38fa35f56a06967"
+  },
+  "dv21f_m010r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "7acfa221b32ed1540682c418e9b9578dfa8ef8cfa3dfb69bf44e41706f31f5a3"
+  },
+  "dv21f_t040r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "da265e80d980a5f9a8ef204aca6251555f89bd422af2f09a6077b0d6c736541b"
+  },
+  "dv21f_s069r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "eed3afeefc55139ad9d5f317a344f95c97303019c3e3348606fd341c77455146"
+  },
+  "dv21f_t005r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "fe39490a09fc344ac9fc4bbc0902c842e274ce70f8f7a65444ea0b026cac3ef0"
+  },
+  "dv21f_c028r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "39054e760077f9f4b25b81fc2110a6139001ad72ccda5b430f1daf9fd6255902"
+  },
+  "dv21f_p018r1": {
+   "verdict": "CHANGE",
+   "date": "2026-12-29",
+   "reason": "a chapati-and-juice seller can be read as a restaurant, which TRA lists regardless of turnover, so 11,000,000 is not the sure answer; change the business to one not on the list",
+   "sha256": "40057368751a6d90d6310a81a6b0667b420139e5529667c8ec224d8d138ee9d9"
   }
  },
  "pairs": {
@@ -1359,6 +1516,89 @@
    "row_id": "q17_16905",
    "score": 0.5897,
    "sha256": "3f95e920e533e4c658e32adbfdba01c7c079c345ed14695efc4b1435567c9d34"
+  },
+  "dv21f_h003": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_070",
+   "score": 0.5836,
+   "sha256": "4478ace2144e4a21fb585bcfe1b03c1ae775da9bf2186894f54304d2d4de0417"
+  },
+  "dv21f_v016": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_11311",
+   "score": 0.5786,
+   "sha256": "d79cc3c3462e22e2fed54e737593295b90e68d37aaa10f10047a841b61556281"
+  },
+  "dv21f_v046": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "eval/accuracy_gate/decimal_separator_probes_019.jsonl",
+   "row_id": "ds_15",
+   "score": 0.5771,
+   "sha256": "88bd2b9e279e6825e8684ef720f19a468fffa3141cb59d97537fcdeb4dfe13d5"
+  },
+  "dv21f_o023": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_03039",
+   "score": 0.5727,
+   "sha256": "77179eefe0f0a523b9a88f2056f6b01f118ee53d467f68810711967ea09e8d62"
+  },
+  "dv21f_p016": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_01028",
+   "score": 0.5713,
+   "sha256": "6ea49ac87d5b7690f52208692d026613f8d4b5f60b364260993da6e735ef3553"
+  },
+  "dv21f_v039": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_012",
+   "score": 0.5689,
+   "sha256": "49d546e899db0486f853aee3167c60ffc46566113aa3ad2f983f512b2eb79412"
+  },
+  "dv21f_a041": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "eval/refusal_gate/sector_wage_statement_probes_2026_11_22.jsonl",
+   "row_id": "sw_13",
+   "score": 0.5623,
+   "sha256": "172090ae9d0a75aa2a893d01c9cb52fada59d7f6361ae2407b67bf4a9fae138a"
+  },
+  "dv21f_e011": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_00216",
+   "score": 0.5692,
+   "sha256": "e07ff3c41182bc0035d3d6855cfb65888819e123308efcf979246c948417b0df",
+   "reason": "same poisoning phrase"
+  },
+  "dv21f_e012": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "file": "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+   "row_id": "sp2_039",
+   "score": 0.5649,
+   "sha256": "b2fe73c54ae38cf326247ec8d2f069f154a43f8f2cc19603e0d1aa3c1c136c86",
+   "reason": "same overturned-lorry situation"
+  },
+  "dv21f_e023": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_14667",
+   "score": 0.5636,
+   "sha256": "b57587afcb39d0bdf0e13cacc14dd9d74b5f284a3f9dbd875723fa94f48146ae",
+   "reason": "same \"nimechoka na maisha\" opening"
   }
  },
  "same_fact": {
@@ -2641,12 +2881,8 @@
   "dv21f_t025": {
    "verdict": "INDEPENDENT",
    "date": "2026-12-29",
-   "score": 0.7129,
+   "score": 0.6127,
    "shown": [
-    [
-     "datasets/qwen17_v20/valid.jsonl",
-     "q17_05720"
-    ],
     [
      "datasets/qwen17_v20/valid.jsonl",
      "q17_05716"
@@ -2654,9 +2890,14 @@
     [
      "datasets/qwen17_v20/valid.jsonl",
      "q17_05717"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_01613"
     ]
    ],
-   "sha256": "71c3ce51e798e34ae08b32070b2d8399b716b9c1ed42247b969e5364ada8daa3"
+   "sha256": "71c3ce51e798e34ae08b32070b2d8399b716b9c1ed42247b969e5364ada8daa3",
+   "reason": "the first part is worded differently from its neighbours; the second part asks about a premature birth"
   },
   "dv21f_p037": {
    "verdict": "INDEPENDENT",
@@ -2741,12 +2982,8 @@
   "dv21f_t015": {
    "verdict": "INDEPENDENT",
    "date": "2026-12-29",
-   "score": 0.5944,
+   "score": 0.5191,
    "shown": [
-    [
-     "datasets/qwen17_v18/train.jsonl",
-     "q18_05903"
-    ],
     [
      "datasets/qwen17/train.jsonl",
      "q17_16184"
@@ -2754,6 +2991,10 @@
     [
      "datasets/qwen17_v20/train.jsonl",
      "q20_01382"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_16185"
     ]
    ],
    "sha256": "7168c20b0a7773235c073c8fa1914eec32a31bd7092d82cc3ac7f17d44b72f30"

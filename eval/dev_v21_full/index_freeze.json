@@ -1,0 +1,9 @@
+{
+ "frozen": false,
+ "index_facts_sha256": null,
+ "index_commit": null,
+ "may_change_published": false,
+ "may_change_source": null,
+ "may_change_keys": [],
+ "note": "Filled from session T1. may_change_keys: index keys whose text may still change; every DEV item that shows one is WAITING too. frozen + index_facts_sha256: set at T1's index freeze (the hash is freeze_dev_v21_full.texts_sha of the served facts)."
+}

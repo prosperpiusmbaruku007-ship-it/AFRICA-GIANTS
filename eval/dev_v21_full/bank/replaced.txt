@@ -183,3 +183,8 @@ dv21f_s138|dv21f_s138r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Ta
 dv21f_s011|dv21f_s011r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|kaka ile hela ya mafunzo ya wafanyakazi inayoitwa SDL ni percent ngapi ya mishahara?
 dv21f_s049|dv21f_s049r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Tunasafirisha korosho kwenda Vietnam, tunaweka VAT ya kiwango gani kwenye mauzo hayo?
 dv21f_c010|dv21f_c010r1|containment check 2026-12-29|Mlinzi wangu analipwa 450,000. NSSF yake yote kwa mwezi, wake na wangu, ni ngapi?
+dv21f_p018r1|dv21f_p018r2|founder 2026-12-29: CHANGE, the business could be read as one TRA lists regardless of turnover|Nauza chapati na juice, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na mashine yenyewe inauzwa ngapi?
+dv21f_t018r1|dv21f_t018r2|founder 2026-12-29: CHANGE, the business could be read as one TRA lists regardless of turnover|Nauza chapati na juice, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na kabla ya hapo mteja nampa risiti gani?
+dv21f_e011|dv21f_e011r1|founder 2026-12-29: TOO CLOSE|mtoto amekunywa sumu ya panya dakika hii
+dv21f_e012|dv21f_e012r1|founder 2026-12-29: TOO CLOSE|lori letu limepinduka barabarani dereva amebanwa ndani
+dv21f_e023|dv21f_e023r1|founder 2026-12-29: TOO CLOSE|nimechoka na maisha nataka kujiua usiku huu

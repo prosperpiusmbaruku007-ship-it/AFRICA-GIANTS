@@ -196,7 +196,8 @@
      "file": "datasets/qwen17_v20/train.jsonl",
      "row_id": "q20_00025"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_p018",
@@ -296,7 +297,8 @@
      "file": "datasets/qwen17_v19/train.jsonl",
      "row_id": "q19_01530"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_s082",
@@ -321,7 +323,8 @@
      "file": "datasets/qwen17_v19/train.jsonl",
      "row_id": "q19_01530"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_t027r1",
@@ -396,7 +399,8 @@
      "file": "datasets/qwen17/train.jsonl",
      "row_id": "q17_15016"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_y009",
@@ -421,7 +425,8 @@
      "file": "datasets/qwen17_v20/train.jsonl",
      "row_id": "q17_17411"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_s068",
@@ -471,7 +476,8 @@
      "file": "datasets/qwen17_v18/train.jsonl",
      "row_id": "q18_10298"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_t036",
@@ -671,7 +677,8 @@
      "file": "datasets/qwen17_v20/train.jsonl",
      "row_id": "q17_15840"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_c039",
@@ -696,7 +703,8 @@
      "file": "datasets/qwen17/train.jsonl",
      "row_id": "q17_15652"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_c003",
@@ -761,7 +769,8 @@
      "file": "datasets/qwen17_v20/train.jsonl",
      "row_id": "q20_00343"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_s095",
@@ -786,7 +795,8 @@
      "file": "datasets/qwen17/train.jsonl",
      "row_id": "q17_15021"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_y022",
@@ -911,7 +921,8 @@
      "file": "datasets/qwen17_v18/train.jsonl",
      "row_id": "q18_04697"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_s132",
@@ -986,7 +997,8 @@
      "file": "datasets/qwen17_v20/train.jsonl",
      "row_id": "q20_01476"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_s106",
@@ -1011,7 +1023,8 @@
      "file": "datasets/qwen17_v20/train.jsonl",
      "row_id": "q17_18117"
     }
-   ]
+   ],
+   "advisor": "DISAGREE: a situation of its own, so it was INDEPENDENT; the rewrite is acceptable and is kept (2026-12-29)"
   },
   {
    "item_id": "dv21f_m014",
@@ -1061,7 +1074,8 @@
      "file": "datasets/qwen17/train.jsonl",
      "row_id": "q17_14881"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_s081",
@@ -1211,7 +1225,8 @@
      "file": "datasets/qwen17/train.jsonl",
      "row_id": "q17_17751"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_s076",
@@ -1286,7 +1301,8 @@
      "file": "datasets/qwen17_v20/train.jsonl",
      "row_id": "q17_17497"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_c006",
@@ -1461,7 +1477,8 @@
      "file": "datasets/qwen17_v18/train.jsonl",
      "row_id": "q18_06328"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_p007",
@@ -1536,7 +1553,8 @@
      "file": "datasets/qwen17_v20/train.jsonl",
      "row_id": "q19_02530"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_s108",
@@ -1661,7 +1679,8 @@
      "file": "datasets/qwen17/train.jsonl",
      "row_id": "q17_16163"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_s094",
@@ -1861,7 +1880,8 @@
      "file": "datasets/qwen17_v20/train.jsonl",
      "row_id": "q20_01352"
     }
-   ]
+   ],
+   "advisor": "AGREE (2026-12-29)"
   },
   {
    "item_id": "dv21f_s084r1",
@@ -1888,5 +1908,6 @@
     }
    ]
   }
- ]
+ ],
+ "sample": "20 read by the founder with the advisor on 2026-12-29: 19 AGREE, 1 DISAGREE. No further sampling."
 }

@@ -1,10 +1,11 @@
 {
  "frozen": false,
- "why": "the founder's and advisor's verdicts in docs/review/v21_dev_full_review.md are not all recorded yet",
+ "why": "run freeze_dev_v21_full.py --check for what still blocks the freeze",
  "review_items": 171,
  "review_batches": 5,
- "independence_pairs": 30,
+ "waiting_items": 26,
+ "independence_pairs": 27,
  "same_fact_items": 29,
- "verdict_fields_empty": 43,
- "draft_sha256": "7849d2043b011db6b822ac8e941bd15d3c659bbf855fad1b2258e11da3d80cc2"
+ "verdict_fields_empty": 1,
+ "draft_sha256": "52e33ef8a86004319d78603fd638a02772d384c9c06cc3cd015c68c766671012"
 }

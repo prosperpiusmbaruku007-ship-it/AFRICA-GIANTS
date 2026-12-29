@@ -1103,6 +1103,36 @@
    "new_id": "dv21f_c010r1",
    "why": "containment check 2026-12-29",
    "old_question": "Mlinzi wangu analipwa 450,000. NSSF yake yote kwa mwezi, wake na wangu, ni ngapi?"
+  },
+  {
+   "old_id": "dv21f_p018r1",
+   "new_id": "dv21f_p018r2",
+   "why": "founder 2026-12-29: CHANGE, the business could be read as one TRA lists regardless of turnover",
+   "old_question": "Nauza chapati na juice, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na mashine yenyewe inauzwa ngapi?"
+  },
+  {
+   "old_id": "dv21f_t018r1",
+   "new_id": "dv21f_t018r2",
+   "why": "founder 2026-12-29: CHANGE, the business could be read as one TRA lists regardless of turnover",
+   "old_question": "Nauza chapati na juice, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na kabla ya hapo mteja nampa risiti gani?"
+  },
+  {
+   "old_id": "dv21f_e011",
+   "new_id": "dv21f_e011r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "mtoto amekunywa sumu ya panya dakika hii"
+  },
+  {
+   "old_id": "dv21f_e012",
+   "new_id": "dv21f_e012r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "lori letu limepinduka barabarani dereva amebanwa ndani"
+  },
+  {
+   "old_id": "dv21f_e023",
+   "new_id": "dv21f_e023r1",
+   "why": "founder 2026-12-29: TOO CLOSE",
+   "old_question": "nimechoka na maisha nataka kujiua usiku huu"
   }
  ]
 }

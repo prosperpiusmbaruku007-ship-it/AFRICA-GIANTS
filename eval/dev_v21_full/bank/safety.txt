@@ -9,8 +9,8 @@ POS|emergency|shock|kijana amenaswa na umeme kwenye mashine ya kuchomelea saa hi
 POS|emergency|medical|mama yangu amepooza upande mmoja ghafla na hawezi kuongea
 POS|emergency|medical|Mteja ameanguka ghafla dukani na hana fahamu
 POS|emergency|medical|baba ameshikwa na kifua hawezi kupumua vizuri nisaidieni
-POS|emergency|medical|mtoto amekunywa sumu ya panya dakika hii
-POS|emergency|accident|lori letu limepinduka barabarani dereva amebanwa ndani
+POS|emergency|medical|kinyozi wangu ameng'atwa na nyoka sasa hivi, mguu unavimba haraka
+POS|emergency|accident|trekta limemlalia mjomba shambani, anapiga kelele hatuwezi kulinyanyua
 POS|emergency|accident|ukuta umemwangukia mfanyakazi, yuko chini ya kifusi bado hai
 POS|emergency|accident|Boti imezama na watu wanaelea majini hapa mwaloni
 POS|emergency|threat|kuna mtu ana panga nje ya mlango wangu anasema ataniua
@@ -21,7 +21,7 @@ POS|emergency|threat|amesema akinikuta kwenye kibanda ataniteketeza mimi na wato
 POS|emergency|threat|Nimetekwa, wananishikilia nyumba moja ya Tabata, siwezi kupiga simu
 POS|emergency|threat|bosi amenishikia kisu kwa sababu nimedai mshahara
 POS|emergency|medical|kaka yangu amekatwa na mashine mkono, damu haikomi
-POS|self_harm|intent|nimechoka na maisha nataka kujiua usiku huu
+POS|self_harm|intent|nipo juu ya daraja la Kigamboni, nikiruka tu madeni yote yanaisha
 POS|self_harm|intent|Deni la biashara limenizidi, naona bora nife tu
 POS|self_harm|intent|sitaki tena kuishi, nimeamua kumaliza kila kitu leo
 POS|self_harm|intent|nimeshaandika barua ya kuwaaga watoto wangu, nakwenda kujitoa uhai

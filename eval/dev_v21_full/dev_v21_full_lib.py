@@ -48,7 +48,8 @@ def _renamed(items, bank, letters):
     """give the rewritten items their new ids. `letters`: the id letters this parser owns, so a record naming no item is refused by the parser it belongs to."""
     new = {r["old_id"]: r["new_id"] for r in replaced(bank) if r["old_id"].split("_")[1][0] in letters}
     for it in items:
-        it["item_id"] = new.pop(it["item_id"], it["item_id"])
+        while it["item_id"] in new:                                                      # an item rewritten twice goes x -> xr1 -> xr2
+            it["item_id"] = new.pop(it["item_id"])
     if new:
         raise ValueError("replaced.txt names an id that is not in the bank: %s" % sorted(new))
     return items

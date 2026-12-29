@@ -25992,3 +25992,6 @@ Score 0.872 -> 0.229 against its nearest burned row; old and new ids in `eval/de
 
 ## 2026-12-29 (T4, fifth): second round of DEV verdicts recorded, 133 items rewritten as real situations; still NOT FROZEN
 The founder's closeness rule is recorded and enforced (`docs/decisions/2026-12-29_v21_dev_review_verdicts_round2.md`): 72 items rewritten on verdicts, 60 more by applying the rule to the 0.35-0.45 band, 1 on containment. Same-fact items at 0.45 or above: 95 -> 29, all but 2 already ruled INDEPENDENT. Waiting on 43 verdict fields, the advisor's 20 self-applied decisions, and T1's index freeze.
+
+## 2026-12-29 (T4, sixth): third round of DEV verdicts recorded; freeze prepared, NOT done
+Branch `v21-t4`. 5 items rewritten (p018r2 with its twin t018r2, e011r1, e012r1, e023r1). Freeze command and draft hash manifest: `eval/dev_v21_full/freeze_dev_v21_full.py`, `freeze_manifest_draft.json`. Still blocking: 1 empty verdict field (p018r2), T1's index freeze, the 26 WAITING items. T1's "may change" list was not published at `8114ae8e`. Record: `docs/decisions/2026-12-29_v21_dev_review_verdicts_round3.md`.
