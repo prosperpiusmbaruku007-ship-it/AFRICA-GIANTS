@@ -1,0 +1,32 @@
+# ABSTAIN_NO_ROW: in scope, and NO served fact holds the answer, whatever is shown: rule|topic|ask|question
+H04|paye|h|nimekata PAYE zaidi mwezi uliopita, namrudishiaje staff wangu
+H04|paye|o|mfanyakazi ana ajira mbili, PAYE ya kazi ya pili inakatwaje
+H04|sdl|h|cheti cha nusu mwaka cha SDL nakijaza sehemu gani za payroll
+H04|nssf|r|mama lishe aliyejiajiri akijiunga NSSF anachangia elfu ngapi kwa mwezi
+H04|nssf|o|naweza kukopa kwenye michango yangu ya NSSF kaka
+H04|nssf|d|Kadi ya uanachama ya NSSF inatolewa baada ya wiki ngapi?
+H04|wcf|h|WCF wamenikatalia dai, narufaa wapi
+H04|wcf|t|Je, mwanafunzi wa field anayeumia kiwandani anafidiwa na WCF?
+H04|osha|r|mafunzo ya huduma ya kwanza ya OSHA kwa staff mmoja ni elfu ngapi
+H04|osha|o|OSHA wanataka fire extinguisher ngapi kwa shop ya ghorofa moja
+H04|efd|r|service ya mashine ya EFD kwa mwaka mafundi wanachaji laki ngapi
+H04|efd|h|nahamisha duka mkoa mwingine, EFD yangu naisajili upya vipi boss
+H04|vat|o|nimefuta deni la customer aliyegoma kulipa, VAT yake narudishiwa
+H04|vat|o|nikitoa discount baada ya invoice kutoka, VAT naipunguzaje dada
+H04|withholding_tax|r|msanii wa nje akija kufanya show, zuio la malipo yake ni asilimia ngapi
+H04|withholding_tax|r|zuio la kamisheni ya wakala wa pesa kwa simu ni asilimia ngapi
+H04|income_tax|o|Hasara ya fedha za kigeni kwenye mkopo wa kampuni inakatwa kwenye kodi ya mapato?
+H04|income_tax|o|nimebadilisha mwaka wa hesabu wa kampuni, tax ya miezi ya katikati inalipwaje mkuu
+H04|tax_administration|h|wizi umetokea dukani na vitabu vya hesabu vimeibwa, TRA natoa taarifa vipi pls
+H04|tax_administration|w|ndugu yangu amefariki na alikuwa na deni la TRA la laki 6, nani analilipa
+H04|company_registration|h|Naunganisha kampuni mbili kuwa moja; BRELA inataka nyaraka gani?
+H04|company_registration|r|kuongeza mtaji wa hisa kutoka mil 5 hadi milioni 50, BRELA natoa sh ngapi
+H04|business_licence_levies|r|license ya boda boda ya abiria ni elfu ngapi kwa mwaka
+H04|business_licence_levies|r|bango la duka barabarani halmashauri wanatoza sh ngapi kwa mita
+H04|employment_terms|o|bosi amenihamishia mkoa mwingine bila kuniuliza, ana haki hiyo kaka
+H04|employment_terms|o|simu ya kazi nimeiharibu, employer anaweza kukata salary yangu yote
+H04|minimum_wage|r|Mwanafunzi wa mafunzo kwa vitendo analipwa kima gani cha chini kwa mwezi?
+H04|non_citizen_rules|h|kibali cha kazi cha mgeni wetu kimeisha, renewal naanzia ofisi gani
+H04|non_citizen_rules|r|mgeni akizidisha muda wa kibali chake, fine ya kila siku ni sh ngapi
+H04|trademarks_ip|h|mtu anatumia logo yangu iliyosajiliwa bila ruhusa, namshtaki wapi
+H04|trademarks_ip|o|naweza kumkodishia mtu trademark yangu kwa mkataba wa mwaka mmoja
