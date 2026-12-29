@@ -21,3 +21,23 @@ The recipe is master plan section G, and a test compares the code with that sect
 **The full run also refuses while the new DEV set is not frozen** in the pinned commit (section D: frozen before any training).
 
 **Limits.** The offline tests run a real Trainer on CPU with a tiny model and a folder as the hub. They do not cover two GPUs, bitsandbytes or the real hub: that is what the smoke is for.
+
+## 2. The DEV check (G5): `kaggle/RUN_V21_DEV_CHECK.md`
+The scorer covers **every bar of the signed table** (master plan D), not only the subset named in the 2026-12-29 instruction: M1 minus M2, judged accuracy, frame accuracy, the safety limbs and located wrong values are there too. A bar with no value gives `CANNOT EVALUATE`, never a pass.
+
+**Readings fixed before any number exists:**
+| point | reading |
+|---|---|
+| serving stack | **stage 2's own** (`vllm_awq`, guided JSON). The pilots measured DEV r3 on the training stack; the gate is meant to predict stage 2, and the two stacks are known to differ (`2026-12-10_nf4_retest_result_and_awq_feasibility.md`) |
+| covers | one forward pass after the forced `{"covers": `, as the pilots did. A tie is `false`. How often the full reply disagrees is reported |
+| M1, M2, M3, G | the answerable block only (single, compute, yes/no, multi-limb). PARTIAL and twins count in covers accuracy |
+| abstain accuracy | on this set it is the same quantity as R, so its 0.96 is the line that governs, not 0.90 |
+| judged accuracy, PARTIAL rate | over every rendered prompt (three per item) |
+| standard errors | over items, because three prompts of one item are not independent |
+| judged accuracy | an abstained answer is wrong. The reference is the item's keyed values and its own fact. The judge carries the sentence signed on 2026-12-27 |
+| PARTIAL | the code passes or fails only what it can see. A value or a missing part in other words is printed for a person to read. If the unread ones could change the result, the bar has no value yet |
+| frame accuracy | each of topic, small talk and out-of-scope must reach 0.95, not only their mean (the stricter reading) |
+| DEV r3 | M1, G, R and each R_k must also hold there: the worse set governs. M1 minus M2 is not a bar on r3 |
+| positives with neither tier | needs the v21 classifier only for positives the frame missed. **So train the classifier before the DEV check** (it reads TRAIN only) |
+
+**A fault found in the located-wrong-value check, for the founder's agreement.** The bar is 0. 11 of the 389 frozen facts trip a pattern written for a different fact: `siku 60` was written against GN 487A and is also NSSF's own claim period. 13 DEV items show such a fact, so **a flawless model would have failed the bar**. A match is excused only when the fact shown in that very prompt matches the same pattern with the same figure. Every excused match is listed in the report to be read. A wrong value the shown fact does not state still fails. The bar stays 0. Stage 2's N4 has the same fault (section 3).

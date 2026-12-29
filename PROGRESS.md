@@ -26027,3 +26027,7 @@ Branch `v21-t4`, rebased onto `origin/main` with T1 merged; built from `scripts/
 ## 2026-12-29 (v21 T1, G4): the training notebook is built, nothing run
 - `kaggle/RUN_V21_TRAIN.md`: one cell, SMOKE and FULL, pinned to a commit. **SMOKE can run now** (about 30-45 GPU minutes, writes only to the private `-v21-smoke` repo). **FULL refuses** until the dataset has its frozen hash, `training_gate.py` exits 0 and the new DEV set is frozen; then `python scripts/qwen17/make_v21_train_cell.py --pin COMMIT`.
 - Record, with the readings of the stop rules and the four faults of the old cells now closed: `docs/decisions/2026-12-29_v21_run_apparatus.md`.
+
+## 2026-12-29 (v21 T1, G5): the DEV check is built, nothing run
+- `kaggle/RUN_V21_DEV_CHECK.md`: SMOKE can run now (about 15-25 GPU minutes, no DEV file opened); FULL refuses until T4's `FROZEN.json` and the final adapter are pinned; SCORE re-scores stored measurements without a GPU. Each DEV set is read once.
+- All signed bars are scored. Readings: section 2 of `docs/decisions/2026-12-29_v21_run_apparatus.md`. **Founder to agree:** the located-wrong-value check excuses a match that only repeats the shown fact (11 frozen facts trip another fact's pattern).
