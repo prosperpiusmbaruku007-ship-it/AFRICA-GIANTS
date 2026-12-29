@@ -11,7 +11,7 @@
 **If it says REFUSED**, send me that line. Nothing was spent.
 
 ```python
-PIN = "06c2a12a7cb6b77b42e2d0456207a056bcde9216"
+PIN = "7028146fd7101b773c1f2ddaddb42149d2f13a2c"
 
 import os
 import subprocess
