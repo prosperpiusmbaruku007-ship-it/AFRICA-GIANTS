@@ -16,6 +16,7 @@ import v21_g0  # noqa: E402
 NEW_KEYS = {"brela_search_name_before_registering": "company_registration", "efd_transmits_to_tra_automatically": "efd", "gn487a_wholesale_retail_meaning": "non_citizen_rules", "gn605a_underpayment_legal_consequences": "minimum_wage",
             "nssf_director_liability_unpaid_contributions": "nssf", "vat_rolling_twelve_months_meaning": "vat"}                              # key -> topic
 NO_TOPIC_BEFORE = {"stamp_duty_property_transfer": "tax_administration", "tmda_replaces_tfda": "business_licence_levies"}                                # served keys that no old row or wording gives a topic; the register floors need one
+ROW_TOPIC = {"tax_late_filing_penalty": "tax_administration"}                                                                                                   # the old rows label this TAX fact "company_registration", so every honest row of it failed the topic-against-fact rule; only the topic of a NEW row that answers from it changes
 PRE_FREEZE = frozenset("""abstain_adjacent_01 abstain_adjacent_02 abstain_group_01 abstain_group_02 abstain_group_03 abstain_h08_01 abstain_h08_02 abstain_no_row_01 abstain_no_row_02 abstain_scope_trap_01 abstain_scope_trap_02
 abstain_unrelated_01 abstain_unrelated_02 answer_1f_01 answer_1f_02 answer_2f_01 answer_2f_02 answer_3f_01 answer_3f_02 compute_01 compute_02 compute_03 multi_limb_01 multi_limb_02 pairs_01 pairs_02 topic_floor_ip_01 topic_floor_ip_02 yes_no_01 yes_no_02""".split())
 _cache = {}

@@ -61,3 +61,9 @@ U was 26 real-user rows short and ABSTAIN_H08 19. Under D the H08 number is 22, 
 ## D. The address-word cap is a measuring rule
 
 In each group the rows that are real-user ONLY because of an address word count as real-user up to 20% of the group's real-user rows; the rest are counted as formal when the floor (39 / 54 / 64) is measured. The rows stay. This replaces the refusal above 20%. The same count is made for each family, for the answer and abstain rows as wholes, and for each topic (`scripts/qwen17/v21_register_floors.py`).
+
+## Addendum: batch 03 and one topic label corrected (2026-12-29)
+
+- **Topic label.** The older rows label the fact `tax_late_filing_penalty` as `company_registration`. It is a tax administration fact. `scripts/qwen17/v21_index.py` now holds `ROW_TOPIC`, which gives new rows the correct topic. No existing row was answered from this fact, so none changed. Test: `tests/test_v21_index_gate.py`.
+- **Batch 03** adds 714 new answer rows (one-fact 231, two-fact 218, three-fact 132, yes/no 117, compute 16). It covers A4: the GN 487A penalty shown and answered, no per-sale EFD minimum, and lending a name.
+- Two questions were refused by the DEV guard as too close (ids and scores only) and were replaced by different questions. Three others were refused by the reply audit or the same-reply cap; two were rewritten and one was removed.

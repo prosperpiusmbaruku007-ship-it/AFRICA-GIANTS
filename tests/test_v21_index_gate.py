@@ -58,3 +58,11 @@ def test_the_new_facts_have_a_topic():
     C = IX.checker()
     assert C.T == T and all(C.key_family(k) for k in IX.NEW_KEYS) and C.fact_ok("mkate ni bei gani", "gn487a_wholesale_retail_meaning")
     assert len(NA.Checker().T) == 381, "older builds keep the served index"
+
+
+def test_a_corrected_row_topic_is_the_facts_own_family():
+    """ROW_TOPIC mends a label, it opens nothing: the topic-against-fact rule refused the old label and passes the new one, and refuses a wrong new one."""
+    import v21_reserve_fit as V
+    ch = IX.checker()
+    for k, t in IX.ROW_TOPIC.items():
+        assert k in IX.load() and V.topic_mismatch(ch._key_topics()[k], k, ch) and not V.topic_mismatch(t, k, ch) and V.topic_mismatch("osha", k, ch)

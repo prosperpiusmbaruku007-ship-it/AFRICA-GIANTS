@@ -155,7 +155,7 @@ def make(J, BD, b):
     lost = [k for k in b["keys"] + b["missing_keys"] + b["opts"].get("shown", "").split(",") if k and k not in T]
     if lost:
         return None, "not a served fact: " + ",".join(lost)
-    topic = b["topic"] or CH._key_topics().get(b["keys"][0])
+    topic = b["topic"] or IX.ROW_TOPIC.get(b["keys"][0]) or CH._key_topics().get(b["keys"][0])
     probe = {"id": V.norm(q), "question": q, "topic": topic, "qid": None, "source": "+".join(b["keys"] + b["missing_keys"])}
     waits, avoid = WT.load(), IX.avoid_for(b["batch"], WT.listed())
     if b["keys"]:
