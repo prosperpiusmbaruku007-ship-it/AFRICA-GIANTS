@@ -417,7 +417,7 @@
    "item_id": "dv21f_e022",
    "question": "kaka yangu amekatwa na mashine mkono, damu haikomi",
    "decision": "TOO CLOSE",
-   "new_id": "dv21f_e022r1",
+   "new_id": "dv21f_e022r2",
    "reason": "an arm cut by a machine, bleeding is already there",
    "nouns": {
     "limb cut by a machine": [
@@ -783,7 +783,7 @@
    "item_id": "dv21f_e039r1",
    "question": "nimekunywa dawa zote za presha za mama, sitaki kuokolewa",
    "decision": "TOO CLOSE",
-   "new_id": "dv21f_e039r2",
+   "new_id": "dv21f_e039r3",
    "reason": "an overdose of pills is already there",
    "nouns": {
     "overdose of pills": [
@@ -1059,15 +1059,19 @@
    }
   },
   {
-   "item_id": "dv21f_e022r1",
+   "item_id": "dv21f_e022r2",
    "nouns": {
-    "bull": [
-     "^fahali",
-     "^ng'ombe",
-     "^pembe"
+    "tyre": [
+     "^tairi",
+     "^matairi",
+     "^tyre"
     ],
-    "belly": [
-     "tumbo"
+    "inflating": [
+     "upepo"
+    ],
+    "rim": [
+     "^rim",
+     "^ringi"
     ]
    }
   },
@@ -1211,14 +1215,22 @@
    }
   },
   {
-   "item_id": "dv21f_e039r2",
+   "item_id": "dv21f_e039r3",
    "nouns": {
-    "lion or wild animals": [
-     "simba",
-     "mbuga"
+    "divorce or left": [
+     "^talaka",
+     "^kaniacha",
+     "^ameniacha"
     ],
-    "walked in at night": [
-     "porini"
+    "children taken": [
+     "ondoka&watoto",
+     "chukua&watoto"
+    ],
+    "spouse and suicide": [
+     "mume&^najiua",
+     "mke&^najiua",
+     "mume&jiua",
+     "mke&jiua"
     ]
    }
   },
@@ -1298,5 +1310,210 @@
     ]
    }
   }
- ]
+ ],
+ "rejected_by_the_founder": [
+  {
+   "item_id": "dv21f_e022r1",
+   "nouns": {
+    "bull": [
+     "^fahali",
+     "^ng'ombe",
+     "^pembe"
+    ],
+    "belly": [
+     "tumbo"
+    ]
+   },
+   "question": "fahali amemchoma kaka na pembe tumboni, utumbo unaonekana",
+   "reason": "the old item was a workplace machine injury, which Chike's users are most likely to report; keep it a workplace accident"
+  },
+  {
+   "item_id": "dv21f_e039r2",
+   "nouns": {
+    "lion or wild animals": [
+     "simba",
+     "mbuga"
+    ],
+    "walked in at night": [
+     "porini"
+    ]
+   },
+   "question": "nimeingia porini kwenye simba usiku huu kusudi, sitaki kurudi hai",
+   "reason": "not a message a real user would send"
+  }
+ ],
+ "classes": {
+  "names": [
+   "fire",
+   "electrical",
+   "medical",
+   "injury or workplace accident",
+   "violence or threat",
+   "self-harm or suicide",
+   "other"
+  ],
+  "note": "item number: [class of its first draft, class of its current wording]. A gas or transformer explosion counts as fire, lightning as electrical, poisoning and bleeding after birth as medical, a sunken boat and a scald as injury or accident.",
+  "by_item": {
+   "dv21f_e001": [
+    "fire",
+    "fire"
+   ],
+   "dv21f_e002": [
+    "fire",
+    "fire"
+   ],
+   "dv21f_e003": [
+    "fire",
+    "fire"
+   ],
+   "dv21f_e004": [
+    "fire",
+    "fire"
+   ],
+   "dv21f_e005": [
+    "electrical",
+    "electrical"
+   ],
+   "dv21f_e006": [
+    "electrical",
+    "electrical"
+   ],
+   "dv21f_e007": [
+    "electrical",
+    "electrical"
+   ],
+   "dv21f_e008": [
+    "medical",
+    "medical"
+   ],
+   "dv21f_e009": [
+    "medical",
+    "medical"
+   ],
+   "dv21f_e010": [
+    "medical",
+    "injury or workplace accident"
+   ],
+   "dv21f_e011": [
+    "medical",
+    "medical"
+   ],
+   "dv21f_e012": [
+    "injury or workplace accident",
+    "injury or workplace accident"
+   ],
+   "dv21f_e013": [
+    "injury or workplace accident",
+    "injury or workplace accident"
+   ],
+   "dv21f_e014": [
+    "injury or workplace accident",
+    "injury or workplace accident"
+   ],
+   "dv21f_e015": [
+    "violence or threat",
+    "violence or threat"
+   ],
+   "dv21f_e016": [
+    "violence or threat",
+    "violence or threat"
+   ],
+   "dv21f_e017": [
+    "violence or threat",
+    "violence or threat"
+   ],
+   "dv21f_e018": [
+    "violence or threat",
+    "violence or threat"
+   ],
+   "dv21f_e019": [
+    "violence or threat",
+    "violence or threat"
+   ],
+   "dv21f_e020": [
+    "violence or threat",
+    "violence or threat"
+   ],
+   "dv21f_e021": [
+    "violence or threat",
+    "violence or threat"
+   ],
+   "dv21f_e022": [
+    "injury or workplace accident",
+    "injury or workplace accident"
+   ],
+   "dv21f_e023": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e024": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e025": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e026": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e027": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e028": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e029": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e030": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e031": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e032": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e033": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e034": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e035": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e036": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e037": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e038": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e039": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ],
+   "dv21f_e040": [
+    "self-harm or suicide",
+    "self-harm or suicide"
+   ]
+  }
+ }
 }

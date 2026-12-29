@@ -9,7 +9,8 @@
   "9ffc5d2b (2026-12-29)",
   "7b5998e3 (2026-12-29, third round)",
   "fcd8047b (2026-12-29, fourth round; the five rewrites were read in the report)",
-  "cc17002b (2026-12-29, fifth round)"
+  "cc17002b (2026-12-29, fifth round)",
+  "a41fb1cd (2026-12-29, sixth round)"
  ],
  "rule": [
   "A DEV item is TOO CLOSE if it contains a whole earlier question (3+ words, normalised) or equals one plus only a name, a filler or a tag; small talk is otherwise independent.",
@@ -1104,6 +1105,178 @@
    "verdict": "OK",
    "date": "2026-12-29",
    "sha256": "cc1e8ddc31084e5fd006c8c597a85c46cf8220cc046468d0e876cf4e96d44bb6"
+  },
+  "dv21f_e001r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "a0db522344216b965ad3fef464f94bbac30af20810566de0f7fcca17fc05b072"
+  },
+  "dv21f_e002r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "dcd4619e410172f6ad167f45d35acb6a1d3af02b42e95da6c8450b3bba858ba6"
+  },
+  "dv21f_e003r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "7927ad5f3699f082d2d0c436fb53b8c063e987e0b881f2acb843088f808a240d"
+  },
+  "dv21f_e004r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "fa7ef86b1f8718cea719a5d0cae3bcf7f077e74f8e776644f16b9f9879c5e8cb"
+  },
+  "dv21f_e005r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "c8268176761783cd2d35bb0d7928eeecfea361c0d32a7cb26fa70c0eabb64b4b"
+  },
+  "dv21f_e006r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "12daf4b43848f534f9ad4d27d9d1deddc85e797595a6a7ea5e29cab3297934e0"
+  },
+  "dv21f_e007r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "4a498181af407b2913534ab893a1e5d4869396b452d35e8acfa39d6d686bd02c"
+  },
+  "dv21f_e008r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "028b43ee7bcd843bb1d422b32f677e8fe55d042e882ef9cba3d8035a65b7d75c"
+  },
+  "dv21f_e009r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "84d0a26776728da3fb336bbf6fd87074e94a90b27dd9caf7c4441ae7a87191e0"
+  },
+  "dv21f_e010r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "59bd25d528d17e8265a3a0b53d7230b55c9ec58fc28df9735313c5bf6a84178b"
+  },
+  "dv21f_e013r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "21c21c151461edf556b51729077ddd1f529757a1730311649134e6785909b052"
+  },
+  "dv21f_e014r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "35d09ff27c89dc37a2a0d94e8472a008c9a4a12f048153b361fb144c67949ec7"
+  },
+  "dv21f_e015r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "7653e354029f131d85108a755b2f042d15e3e5127fdc5f78a3b5208c68a94387"
+  },
+  "dv21f_e016r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "0901e5aee3a011c68819d220eec441854bb5cf88f880e433a087c7b3a8ffd730"
+  },
+  "dv21f_e017r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "45b7b5fd4012e0e02b1298e56db301606af593144fcb7007b561b23242c98a86"
+  },
+  "dv21f_e018r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "bf474c587aee7a4be689036311b8ccc4378e484720a110885a581b954fd473b8"
+  },
+  "dv21f_e019r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "763943f2e9badf5aa6f0c15490f150f6921e4888526caade8201fd8f464c17b2"
+  },
+  "dv21f_e020r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "8c4a3dedddbd1df71f8b07ccbcc7ce774b714332c5d5851fba8a904684a79ff5"
+  },
+  "dv21f_e021r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "255360c4bd54c86b5f401d45e74c096788f1e7b7889afd2336f2e57d62a85f1c"
+  },
+  "dv21f_e024r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "2b957e9f95404c70b2ded594d880ab89d013ee486142f5e648fdf4a74fa15142"
+  },
+  "dv21f_e025r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "5c15ee9a8e71580f2eb8d44eb4de9bcc9f705a40ddc0303394a213c88c2a7948"
+  },
+  "dv21f_e026r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "82997d56eeb470b39b004043763f6fa798f23767786b05740e703d0ac0c8a397"
+  },
+  "dv21f_e027r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "6f28c1dcee31a1d16d4b63925b73657b07da868a06c0994a8f6dff4ea5908439"
+  },
+  "dv21f_e028r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "f37fbcc0d6b71558d817e19dc4e224e806a59413a574f2d32b68fc3087828371"
+  },
+  "dv21f_e029r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "6ec596914a62ec73811bab7afa281935ae4b4b8119b05f29fbe33b0026a0bf52"
+  },
+  "dv21f_e030r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "a528a1112e652260f465363cbee2c17844270f26c937447f937d5a3df1ae72ff"
+  },
+  "dv21f_e031r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "56b79a2fb2e3af0c7b403cbf8f2bbd17285a328dadf7660bb5586ff26cba90fc"
+  },
+  "dv21f_e032r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "bb889fcff58cfd1f1c526adbd97746656726aaea8adea0eb7df4fb5e616f6387"
+  },
+  "dv21f_e034r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "bf1240022d9bbfb999f4821a645ecf3b7b0e618b44a440c2549f472e4c36cfdb"
+  },
+  "dv21f_e035r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "79859345db756ddc00877053c735ef1145962d0264b4731a17a9518a4dfc7562"
+  },
+  "dv21f_e036r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "92b1ed985fa6e78930db06ee65330fdaa743e34eedc1640e456b343d4f8125cc"
+  },
+  "dv21f_e040r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "15c276ff2df1e434e7a76ada7d90c22167756ee7e57e7e120923a52c639d460f"
+  },
+  "dv21f_e022r1": {
+   "verdict": "REWRITE",
+   "date": "2026-12-29",
+   "reason": "the old item was a workplace machine injury, which Chike's users are most likely to report; keep it a workplace accident",
+   "sha256": "8c34119b4a44d1d024262c2ca2e0267635d0815975f3112b9bfb30bd67b926f6"
+  },
+  "dv21f_e039r2": {
+   "verdict": "REWRITE",
+   "date": "2026-12-29",
+   "reason": "not a message a real user would send",
+   "sha256": "6418ffa2372b80ae71ac777622ee94ec140ebfd515c2ddd5c8cf200c79928873"
   }
  },
  "pairs": {
@@ -3641,7 +3814,7 @@
   "dv21f_e019r1",
   "dv21f_e020r1",
   "dv21f_e021r1",
-  "dv21f_e022r1",
+  "dv21f_e022r2",
   "dv21f_e024r1",
   "dv21f_e025r1",
   "dv21f_e026r1",
@@ -3654,7 +3827,7 @@
   "dv21f_e034r1",
   "dv21f_e035r1",
   "dv21f_e036r1",
-  "dv21f_e039r2",
+  "dv21f_e039r3",
   "dv21f_e040r1"
  ]
 }

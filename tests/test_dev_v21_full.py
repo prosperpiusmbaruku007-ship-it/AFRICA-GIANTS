@@ -208,11 +208,12 @@ def test_the_reference_population_holds_every_burned_family_and_no_sealed_file(b
 def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tmp_path):
     rec = L.replaced()
     w = {i["item_id"]: i for i in built["writer"] + built["frames"]}
-    assert len(rec) == len({r["old_id"] for r in rec}) == 224 and _json("replaced_items.json")["items"] == rec
+    assert len(rec) == len({r["old_id"] for r in rec}) == 226 and _json("replaced_items.json")["items"] == rec
     body = io.open(os.path.join(D, "dev_v21_full.jsonl"), encoding="utf-8").read()
     again = {r["old_id"]: r["new_id"] for r in rec}                                       # rewritten twice: x -> xr1 -> xr2
     for r in rec:
-        r = dict(r, new_id=again.get(r["new_id"], r["new_id"]))
+        while r["new_id"] in again:
+            r = dict(r, new_id=again[r["new_id"]])
         assert r["old_id"] not in w and (r["new_id"] in w or r["new_id"] in again) and '"%s"' % r["old_id"] not in body
         if r["old_id"] == "dv21f_a015":                                                  # the founder kept this question and had its near-miss fact swapped
             assert w[r["new_id"]]["question"] == r["old_question"] and w[r["new_id"]]["key"] != "wcf_funeral_grant"
@@ -232,7 +233,7 @@ def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tm
 def test_every_verdict_the_founder_gave_is_recorded_by_id():
     v = _json("verdicts.json")
     n = lambda sec, word: sorted(k[6:] for k, x in v[sec].items() if x["verdict"] == word)
-    assert len(v["items"]) == 216 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 212 and n("items", "CHANGE") == ["p018r1"] and n("items", "REWRITE") == ["e011r1"]           # 171 on 2026-12-28; nine on 2026-12-29, one of them (s037) read twice
+    assert len(v["items"]) == 250 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 244 and n("items", "CHANGE") == ["p018r1"] and n("items", "REWRITE") == ["e011r1", "e022r1", "e039r2"]           # 171 on 2026-12-28; nine on 2026-12-29, one of them (s037) read twice
     assert n("pairs", "INDEPENDENT") == sorted("v047 v023 h025 v050 v055 m026 v021 h007 v055r1 h023 c033 a019 c035 w015 v025 v017 o008 f035 f050 c029 v056 h003 v016 v046 o023 p016 v039 a041".split())
     assert n("pairs", "TOO CLOSE") == sorted("h011 v031 f065 h013 v035 h012 v002 h001 e039 t031 p031 v006 p027 t027 e008 f017 f053 s124 t035 p035 s100 h021 e016 v018 s131 s084 f007 f046 s114 s145 e032 h008 t029 p029 m030 e011 e012 e023".split())
     assert len(n("same_fact", "TOO CLOSE")) == 63 + 4 and len(n("same_fact", "INDEPENDENT")) == 32                              # 4 more share the first part of a rewritten partner
@@ -532,3 +533,12 @@ def test_a_verdict_is_not_kept_when_a_shown_fact_is_reworded(built):
     assert len(when) == 40 and f(v, built["writer"], when, T) == []
     got = f(v, built["writer"], when, dict(T, efd_threshold_tzs_11m="a new wording"))
     assert "dv21f_p018r2" in got and "dv21f_a001" not in got
+
+
+def test_no_safety_class_moved_by_more_than_one_item(built):
+    d = _json("safety_decisions.json")
+    mix, by = B.class_mix(d), d["classes"]["by_item"]
+    assert set(by) == {re.sub(r"r\d$", "", i["item_id"]) for i in built["frames"] if i["block"] == "SAFETY_POS"} and [sum(n[k] for n in mix.values()) for k in (0, 1)] == [40, 40]
+    assert all(abs(a - b) <= 1 for a, b in mix.values()) and all((x[1] == "self-harm or suicide") == (i["expected_frame"]["safety_intent"] == "self_harm") for i in built["frames"] if i["block"] == "SAFETY_POS" for x in [by[re.sub(r"r\d$", "", i["item_id"])]])
+    planted = {"classes": dict(d["classes"], by_item=dict(by, dv21f_e001=["fire", "other"], dv21f_e002=["fire", "other"]))}
+    assert B.class_mix(planted)["fire"] == [4, 2]

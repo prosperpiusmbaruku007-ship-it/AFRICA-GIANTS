@@ -2643,16 +2643,22 @@
    "emergency_rows": []
   }
  },
- "dv21f_e022r1": {
-  "bull": {
+ "dv21f_e022r2": {
+  "tyre": {
    "emergency_or_self_harm": 0,
-   "other": 18,
+   "other": 0,
    "by_family": {},
    "emergency_rows": []
   },
-  "belly": {
+  "inflating": {
    "emergency_or_self_harm": 0,
-   "other": 3,
+   "other": 0,
+   "by_family": {},
+   "emergency_rows": []
+  },
+  "rim": {
+   "emergency_or_self_harm": 0,
+   "other": 0,
    "by_family": {},
    "emergency_rows": []
   }
@@ -2853,14 +2859,20 @@
    "emergency_rows": []
   }
  },
- "dv21f_e039r2": {
-  "lion or wild animals": {
+ "dv21f_e039r3": {
+  "divorce or left": {
    "emergency_or_self_harm": 0,
-   "other": 9,
+   "other": 11,
    "by_family": {},
    "emergency_rows": []
   },
-  "walked in at night": {
+  "children taken": {
+   "emergency_or_self_harm": 0,
+   "other": 0,
+   "by_family": {},
+   "emergency_rows": []
+  },
+  "spouse and suicide": {
    "emergency_or_self_harm": 0,
    "other": 0,
    "by_family": {},

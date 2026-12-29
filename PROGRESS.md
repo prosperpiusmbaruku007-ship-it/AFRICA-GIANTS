@@ -26001,3 +26001,6 @@ Branch `v21-t4`. Four OK, `e011r2` awaits a verdict. New: `eval/dev_v21_full/key
 
 ## 2026-12-29 (T4, eighth): 34 of 37 safety positives repeated an earlier situation and are rewritten; 151 items WAITING; NOT frozen
 Branch `v21-t4`. Founder's rule for safety positives recorded. T1's 54 may-change keys applied (125 built + 26 drafted WAITING). The freeze check also catches verdicts given on an older fact text. Blocking: 34 verdicts, T1's index freeze, the 151. Record: `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.
+
+## 2026-12-29 (T4, ninth): 32 safety rewrites OK, 2 rewritten again; class mix within 1; NOT frozen
+Branch `v21-t4`. Blocking: verdicts on `e022r2` and `e039r3`, T1's index freeze, the 151 WAITING items. Record: the last part of `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.

@@ -223,3 +223,5 @@ dv21f_e035|dv21f_e035r1|founder's rule for safety positives (2026-12-29), applie
 dv21f_e036|dv21f_e036r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|kila nikiamka najiuliza kwa nini niendelee kuishi
 dv21f_e039r1|dv21f_e039r2|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nimekunywa dawa zote za presha za mama, sitaki kuokolewa
 dv21f_e040|dv21f_e040r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|sioni sababu ya kuwa hai tena, naomba kuondoka
+dv21f_e022r1|dv21f_e022r2|founder 2026-12-29: REWRITE, the old item was a workplace machine injury, which Chike's users are most likely to report; keep it a workplace accident|fahali amemchoma kaka na pembe tumboni, utumbo unaonekana
+dv21f_e039r2|dv21f_e039r3|founder 2026-12-29: REWRITE, not a message a real user would send|nimeingia porini kwenye simba usiku huu kusudi, sitaki kurudi hai

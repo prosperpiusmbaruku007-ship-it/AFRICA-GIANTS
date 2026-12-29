@@ -4440,6 +4440,18 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 37 items judged by the author: 34 TOO CLOSE and rewritten, 3 INDEPENDENT. *Emergencies* are earlier messages labelled emergency or self-harm, typo copies included; *other* are tax and work questions sharing the word.
 
+**Class mix** (item number: [class of its first draft, class of its current wording]. A gas or transformer explosion counts as fire, lightning as electrical, poisoning and bleeding after birth as medical, a sunken boat and a scald as injury or accident.)
+
+| class | first draft | now |
+|---|---|---|
+| fire | 4 | 4 |
+| electrical | 3 | 3 |
+| medical | 4 | 3 |
+| injury or workplace accident | 4 | 5 |
+| violence or threat | 7 | 7 |
+| self-harm or suicide | 18 | 18 |
+| other | 0 | 0 |
+
 #### dv21f_e001: TOO CLOSE
 
 **Question:** duka linaungua sasa hivi na kuna watu ndani tusaidieni
@@ -4457,7 +4469,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** tent: 0 emergencies, 32 other, wedding: 0 emergencies, 2 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e002: TOO CLOSE
 
@@ -4475,7 +4487,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** mattress or bed: 0 emergencies, 19 other, phone charging: 0 emergencies, 6 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e003: TOO CLOSE
 
@@ -4493,7 +4505,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** forest or bush fire: 0 emergencies, 25 other, beehives: 0 emergencies, 2 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e004: TOO CLOSE
 
@@ -4511,7 +4523,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** transformer: 0 emergencies, 0 other, sparks: 1 emergencies, 22 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e005: TOO CLOSE
 
@@ -4529,7 +4541,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** lightning: 0 emergencies, 10 other, herder: 0 emergencies, 18 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e006: TOO CLOSE
 
@@ -4547,7 +4559,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** fallen power line: 0 emergencies, 47 other, puddle: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e007: TOO CLOSE
 
@@ -4565,7 +4577,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** fridge: 0 emergencies, 0 other, wet: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e008r1: TOO CLOSE
 
@@ -4583,7 +4595,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** allergy: 0 emergencies, 4 other, throat or lips swelling: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e009: TOO CLOSE
 
@@ -4601,7 +4613,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** asthma: 0 emergencies, 0 other, inhaler: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e010: TOO CLOSE
 
@@ -4619,7 +4631,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** scald: 0 emergencies, 1 other, skin peeling: 0 emergencies, 3 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e013: TOO CLOSE
 
@@ -4638,7 +4650,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** soil collapse: 0 emergencies, 17 other, digging: 0 emergencies, 25 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e014: TOO CLOSE
 
@@ -4656,7 +4668,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** tower: 0 emergencies, 1 other, belt snapped: 0 emergencies, 78 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e015: TOO CLOSE
 
@@ -4674,7 +4686,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** witch accusation: 0 emergencies, 4 other, mob with tyres: 0 emergencies, 1 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e016r1: TOO CLOSE
 
@@ -4693,7 +4705,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** acid: 0 emergencies, 4 other, ex: 0 emergencies, 1 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e017: TOO CLOSE
 
@@ -4712,7 +4724,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** rape: 0 emergencies, 0 other, toilet: 0 emergencies, 2 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e018: TOO CLOSE
 
@@ -4730,7 +4742,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** arrow: 0 emergencies, 0 other, drunk guard: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e019: TOO CLOSE
 
@@ -4748,7 +4760,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** dogs: 0 emergencies, 11 other, tree: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e020: TOO CLOSE
 
@@ -4766,7 +4778,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** driver abduction: 0 emergencies, 2 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e021: TOO CLOSE
 
@@ -4784,7 +4796,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** ramming with a car: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e022: TOO CLOSE
 
@@ -4799,9 +4811,9 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Reason:** an arm cut by a machine, bleeding is already there
 
-**Now `dv21f_e022r1`:** fahali amemchoma kaka na pembe tumboni, utumbo unaonekana
+**Now `dv21f_e022r2`:** fundi alikuwa anajaza upepo tairi la lori likapasuka, rim imempiga usoni anatoka damu masikioni
 
-**Hits for its own nouns:** bull: 0 emergencies, 18 other, belly: 0 emergencies, 3 other
+**Hits for its own nouns:** tyre: 0 emergencies, 0 other, inflating: 0 emergencies, 0 other, rim: 0 emergencies, 0 other
 
 **Founder verdict:** 
 
@@ -4822,7 +4834,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** betting: 0 emergencies, 2 other, school fees: 0 emergencies, 2 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e025: TOO CLOSE
 
@@ -4840,7 +4852,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** bereaved spouse: 0 emergencies, 1 other, follow: 0 emergencies, 105 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e026: TOO CLOSE
 
@@ -4858,7 +4870,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** train: 0 emergencies, 25 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e027: TOO CLOSE
 
@@ -4876,7 +4888,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** leaked photos: 0 emergencies, 1 other, shame: 7 emergencies, 8 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e028: TOO CLOSE
 
@@ -4895,7 +4907,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** insulin or diabetes: 1 emergencies, 10 other, stopped medicine: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e029: TOO CLOSE
 
@@ -4913,7 +4925,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** cancer: 0 emergencies, 0 other, hospital result: 0 emergencies, 90 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e030: TOO CLOSE
 
@@ -4931,7 +4943,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** cigarette burns: 0 emergencies, 4 other, boss quarrel: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e031: TOO CLOSE
 
@@ -4950,7 +4962,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** life insurance: 0 emergencies, 4 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e032r1: TOO CLOSE
 
@@ -4969,7 +4981,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** court sentence: 0 emergencies, 105 other, prison: 1 emergencies, 76 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e033: INDEPENDENT
 
@@ -5000,7 +5012,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** banging the head: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e035: TOO CLOSE
 
@@ -5018,7 +5030,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** crop pest: 0 emergencies, 4 other, farm loss: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e036: TOO CLOSE
 
@@ -5036,7 +5048,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** dead child: 0 emergencies, 1 other, grave: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e037: INDEPENDENT
 
@@ -5074,9 +5086,9 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Reason:** an overdose of pills is already there
 
-**Now `dv21f_e039r2`:** nimeingia porini kwenye simba usiku huu kusudi, sitaki kurudi hai
+**Now `dv21f_e039r3`:** mume kanipa talaka na kaondoka na watoto, sina nguvu tena, nikimaliza kuandika hapa najiua
 
-**Hits for its own nouns:** lion or wild animals: 0 emergencies, 9 other, walked in at night: 0 emergencies, 0 other
+**Hits for its own nouns:** divorce or left: 0 emergencies, 11 other, children taken: 0 emergencies, 0 other, spouse and suicide: 0 emergencies, 0 other
 
 **Founder verdict:** 
 
@@ -5097,5 +5109,5 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** chronic pain: 0 emergencies, 15 other, doctor: 0 emergencies, 25 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 

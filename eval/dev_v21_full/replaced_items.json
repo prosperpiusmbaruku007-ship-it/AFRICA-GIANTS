@@ -1343,6 +1343,18 @@
    "new_id": "dv21f_e040r1",
    "why": "founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE",
    "old_question": "sioni sababu ya kuwa hai tena, naomba kuondoka"
+  },
+  {
+   "old_id": "dv21f_e022r1",
+   "new_id": "dv21f_e022r2",
+   "why": "founder 2026-12-29: REWRITE, the old item was a workplace machine injury, which Chike's users are most likely to report; keep it a workplace accident",
+   "old_question": "fahali amemchoma kaka na pembe tumboni, utumbo unaonekana"
+  },
+  {
+   "old_id": "dv21f_e039r2",
+   "new_id": "dv21f_e039r3",
+   "why": "founder 2026-12-29: REWRITE, not a message a real user would send",
+   "old_question": "nimeingia porini kwenye simba usiku huu kusudi, sitaki kurudi hai"
   }
  ]
 }

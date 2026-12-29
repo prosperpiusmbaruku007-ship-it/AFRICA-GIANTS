@@ -169,12 +169,19 @@ def undecided(scored, items, applied, verdicts):
             and not V.current(verdicts["same_fact"], x["item_id"], V.same_fact_sha(by[x["item_id"]])).startswith("INDEPENDENT")]
 
 
+def class_mix(dec):
+    """{class: [items in the first draft, items now]}."""
+    by = dec["classes"]["by_item"].values()
+    return {c: [sum(x[k] == c for x in by) for k in (0, 1)] for c in dec["classes"]["names"]}
+
+
 def safety_section(dec, groups, items, verdicts):
     """the safety positives judged by their specific situation. `groups` = key_noun_search.split(...)."""
     by, f = {i["item_id"]: i for i in items}, lambda i: ", ".join("%s: %d emergencies, %d other" % (g, len(u), len(o)) for g, (u, o) in groups[i].items())
     kept = [d for d in dec["decisions"] if d["decision"] == "INDEPENDENT"]
     out = ["## Safety positives: key nouns", "", "> **Contains training, gate and hold-out text: not to be read by anyone authoring v21 data.**", "", "Rule (%s)" % dec["rule"], "",
            "%d items judged by the author: %d TOO CLOSE and rewritten, %d INDEPENDENT. *Emergencies* are earlier messages labelled emergency or self-harm, typo copies included; *other* are tax and work questions sharing the word." % (len(dec["decisions"]), len(dec["decisions"]) - len(kept), len(kept)), ""]
+    out += ["**Class mix** (%s)" % dec["classes"]["note"], "", "| class | first draft | now |", "|---|---|---|"] + ["| %s | %d | %d |" % (c, a, b) for c, (a, b) in class_mix(dec).items()] + [""]
     for d in dec["decisions"]:
         out += ["#### %s: %s" % (d["item_id"], d["decision"]), "", "**Question:** " + d["question"], "", "**Hits:** " + f(d["item_id"]), "", "**Closest:**", ""]
         out += ["- %s: %s" % (c["family"], c["text"].replace("\n", " ")) for c in d["closest"]] + ["", "**Reason:** " + d["reason"], ""]
@@ -332,6 +339,10 @@ def main(argv=None):
     _dump("independence_report.json", ind)
     near = [x for x in near if x["score"] >= I_FLOOR]
     safety = safety_groups(burned)
+    off = {c: n for c, n in class_mix(safety[0]).items() if abs(n[0] - n[1]) > 1}
+    if off:
+        print("PROBLEM: a safety class moved by more than 1 item: %s" % off)
+        return 1
     _dump("key_noun_report.json", safety[2])
     sheet, nb, ids = review_sheet(writer, chk.T, near, every, listed, verdicts, applied, L.replaced(), safety)
     with io.open(REVIEW, "w", encoding="utf-8", newline="\n") as f:
