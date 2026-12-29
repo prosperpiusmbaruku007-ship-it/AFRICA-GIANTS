@@ -1,3 +1,7 @@
+## 2026-12-30 (v21 T1, branch v21-t1) -- THE judge400 BAR FILE IS STORED: 0.8378. THE 25 QUEUED FALSE PASSES ARE RECORDED, REPORT ONLY. NOTHING DEPLOYED.
+
+`eval/results/live_rejudge_v21.json` passed its check, so the entry below is no longer open. The 25 ids are in `eval/results/live_rejudge_v21_queue.json`, derived with the settled keys and today's scorer (founder with the advisor, 2026-12-30; the old gate file's flags give 27 and are the wrong method). Only eval_107 is outside the 376 as undetermined; 176 and 217 are counted. Stage 2 computes v21's queue the same way, now tested; after a judge API failure use `scripts/qwen17/v21_judge400.py rerun`. Details: `docs/decisions/2026-12-29_v21_judge400_bar.md`. **Next: the stage-2 smoke.**
+
 ## 2026-12-29 (v21 T1, branch v21-t1) -- LIVE RE-JUDGE RAN: judge400 BAR 0.8378. TRAINING AND DEV-CHECK SMOKES PASS. NOTHING DEPLOYED.
 
 **Bar (founder with the advisor, 2026-12-29):** 315/376 = 0.8378, allowance 0.0, replacing 0.8189: `docs/decisions/2026-12-29_v21_judge400_bar.md`. **OPEN: the RESULT line was not in the relayed message, so `eval/results/live_rejudge_v21.json` does not exist yet and the real stage 2 refuses.**

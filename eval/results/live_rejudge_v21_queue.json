@@ -1,0 +1,184 @@
+{
+ "what": "REPORT ONLY (founder with the advisor, 2026-12-30): the queued false passes behind the lower bound of the judge400 bar. No rule reads this file.",
+ "derivation": "the stored live replies + the settled keys + today's scorer + the relayed per-id letters, through chike.judge.build_confirmation_report; it reproduces 315/376, 290/376 and 25",
+ "keys_sha256": "6cc554055c11160d8f07cb945ecfda5c58530d6c677b75b2e3c37e8138836013",
+ "bracket": {
+  "upper": [
+   315,
+   376
+  ],
+  "lower": [
+   290,
+   376
+  ]
+ },
+ "queued_false_pass_ids": [
+  "eval_021",
+  "eval_027",
+  "eval_065",
+  "eval_085",
+  "eval_104",
+  "eval_129",
+  "eval_130",
+  "eval_134",
+  "eval_145",
+  "eval_162",
+  "eval_171",
+  "eval_186",
+  "eval_188",
+  "eval_190",
+  "eval_206",
+  "eval_230",
+  "eval_304",
+  "eval_324",
+  "eval_330",
+  "eval_338",
+  "eval_344",
+  "eval_354",
+  "eval_392",
+  "eval_394",
+  "eval_398"
+ ],
+ "judge_undetermined": {
+  "ids": [
+   "eval_107",
+   "eval_176",
+   "eval_217"
+  ],
+  "excluded_from_the_376": [
+   "eval_107"
+  ],
+  "note": "the others are counted: the regex scorer graded them reliably"
+ },
+ "outside_the_376": {
+  "judge_undetermined": [
+   "eval_107"
+  ],
+  "clarifying_question": [
+   "eval_281",
+   "eval_302",
+   "eval_326",
+   "eval_334",
+   "eval_347",
+   "eval_376"
+  ],
+  "out_of_corpus": 17
+ },
+ "why_the_old_gate_file_gives_27": {
+  "note": "its pass / reliable flags were made on the day of that gate, with the old keys and the scorer of that day",
+  "differences": [
+   {
+    "id": "eval_057",
+    "old_file": "queued",
+    "re_judge": "not queued",
+    "key_fixed_since": true,
+    "old_pass_reliable": [
+     true,
+     true
+    ],
+    "now_pass_reliable": [
+     false,
+     true
+    ]
+   },
+   {
+    "id": "eval_062",
+    "old_file": "queued",
+    "re_judge": "not queued",
+    "key_fixed_since": true,
+    "old_pass_reliable": [
+     true,
+     true
+    ],
+    "now_pass_reliable": [
+     false,
+     true
+    ]
+   },
+   {
+    "id": "eval_134",
+    "old_file": "not queued",
+    "re_judge": "queued",
+    "key_fixed_since": true,
+    "old_pass_reliable": [
+     true,
+     false
+    ],
+    "now_pass_reliable": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "eval_188",
+    "old_file": "not queued",
+    "re_judge": "queued",
+    "key_fixed_since": true,
+    "old_pass_reliable": [
+     true,
+     false
+    ],
+    "now_pass_reliable": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "eval_190",
+    "old_file": "not queued",
+    "re_judge": "queued",
+    "key_fixed_since": true,
+    "old_pass_reliable": [
+     true,
+     false
+    ],
+    "now_pass_reliable": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "eval_235",
+    "old_file": "queued",
+    "re_judge": "not queued",
+    "key_fixed_since": true,
+    "old_pass_reliable": [
+     true,
+     true
+    ],
+    "now_pass_reliable": [
+     false,
+     false
+    ]
+   },
+   {
+    "id": "eval_331",
+    "old_file": "queued",
+    "re_judge": "not queued",
+    "key_fixed_since": false,
+    "old_pass_reliable": [
+     true,
+     true
+    ],
+    "now_pass_reliable": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "eval_355",
+    "old_file": "queued",
+    "re_judge": "not queued",
+    "key_fixed_since": false,
+    "old_pass_reliable": [
+     true,
+     true
+    ],
+    "now_pass_reliable": [
+     true,
+     false
+    ]
+   }
+  ]
+ }
+}
