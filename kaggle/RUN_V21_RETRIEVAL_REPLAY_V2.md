@@ -1,6 +1,6 @@
 # v21 retrieval V2, per-change adoption: NOT RUN (the founder runs it on Kaggle CPU)
 
-**READY to run: all 38 verdicts are recorded (2026-12-29) and this cell is pinned to a commit that holds them.** One question is open first: one word in the EFD-failure text (`docs/decisions/2026-12-29_v21_v2_verdicts.md`, section A). If the founder adds it, this cell is pinned again before the run.
+**READY to run: all 38 verdicts are recorded (2026-12-29) and this cell is pinned to a commit that holds them.**
 
 **Accelerator: None. Internet: On. Secret attached: `AFRICA_GIANTS`. One cell.** No GPU cost (R46); about 1,500 short CPU encodings, some minutes.
 It tries 54 changes one by one on today's index and keeps only those that pass. It changes nothing in the live system and deploys nothing. It uploads two files to the private `prospAprospA007/africa-giants-diagnostics-private`, folder `v21_phase1/`: `retrieval_replay_v21_v2.json` (ids, keys, ranks, scores, hashes; no question or fact text) and `retrieval_replay_v21_v2_vectors.npy` (the vectors of the final index, so the freeze needs no second run).
@@ -24,7 +24,7 @@ def sh(args, cwd=None):
     return p.wait()
 
 URL = 'https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git'
-PIN = 'a65d13adc6989f185546ded2fae648bff401f947'      # the one commit this cell runs
+PIN = 'fe31e68b77fd2e96ebf4d4960ef4faeccf3a95df'      # the one commit this cell runs
 SCRIPT = 'eval/controls/v21_phase1/replay_retrieval_v21_v2.py'
 os.chdir('/kaggle/working')
 if not os.path.isdir('AFRICA-GIANTS'):
