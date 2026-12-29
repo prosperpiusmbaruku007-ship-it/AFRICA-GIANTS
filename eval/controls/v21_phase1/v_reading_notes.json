@@ -1,0 +1,287 @@
+{
+ "_what": "The assistant's reading of the V control rows (2026-12-29). A reading, not a verdict: the verdict columns in docs/review/v21_replay_v_reading.md are the founder's.",
+ "rank1_changes": {
+  "eval_008": [
+   "ANSWERS",
+   "It says the VAT you pay is output VAT less allowed input VAT, which is the whole calculation asked for. The old rank 1 was the late-return penalty."
+  ],
+  "eval_020": [
+   "DOES NOT ANSWER",
+   "It is about charging VAT without being registered. The right fact, vat_registration_who_must (professionals whatever their sales), was rank 1 and is still shown."
+  ],
+  "eval_025": [
+   "DOES NOT ANSWER",
+   "Same as eval_020: vat_registration_who_must was rank 1 and is still shown."
+  ],
+  "eval_040": [
+   "DOES NOT ANSWER",
+   "The supplier here IS VAT registered. The new fact is about an unregistered supplier and opens with 'Hakuna cha kuzuia', which could mislead."
+  ],
+  "eval_048": [
+   "PARTLY",
+   "It does say withholding is only a part of the VAT, but it gives no 3% or 6% and its lead is about an unregistered supplier."
+  ],
+  "eval_050": [
+   "DOES NOT ANSWER",
+   "The question is about a false VAT rate on an invoice. No fact shown before answered it either."
+  ],
+  "eval_053": [
+   "ANSWERS",
+   "It states the deadline asked for: report within 24 hours. The complete fact is efd_device_failure_steps, which is not shown before or after."
+  ],
+  "eval_062": [
+   "DOES NOT ANSWER",
+   "It explains how TRA finds shops that issue no receipts. The right fact is efd_device_failure_steps, not shown before or after."
+  ],
+  "eval_071": [
+   "DOES NOT ANSWER",
+   "It names what BRELA registers but not the three legal forms. The right fact, brela_business_structures, was rank 4 and is still not shown."
+  ],
+  "eval_073": [
+   "DOES NOT ANSWER",
+   "It says nothing about how many people may own a business name. The right fact is business_name_who_can_register, not shown before or after."
+  ],
+  "eval_074": [
+   "DOES NOT ANSWER",
+   "It covers BRELA's side only and has no TIN. None of the facts shown before had both papers."
+  ],
+  "eval_107": [
+   "DOES NOT ANSWER",
+   "It is the EMPLOYER's registration papers; the asker is self-employed. nssf_coverage_scope was rank 1 and is still shown."
+  ],
+  "eval_135": [
+   "PARTLY",
+   "It gives the date GN 605A started and that the worker can claim the difference, but not that the 2022 order was revoked. The old rank 1 (reinstatement) did not help at all."
+  ],
+  "eval_156": [
+   "DOES NOT ANSWER",
+   "It never gives the Order's name. gn487a_full_legal_name, the right fact, was rank 1 and is still shown, now at rank 2 or 3."
+  ],
+  "eval_207": [
+   "DOES NOT ANSWER",
+   "Same as eval_040."
+  ],
+  "eval_265": [
+   "DOES NOT ANSWER",
+   "It is about paying below the minimum wage. This row is answered by the PAYE engine, so the reply does not use it."
+  ],
+  "probe:gn487a_wholesale_retail_exceptions#1": [
+   "ANSWERS",
+   "It says supermarkets are excluded from the ban, which is the question. No shown fact left this row."
+  ],
+  "guard:VAT registration: professionals regardless of turnover": [
+   "DOES NOT ANSWER",
+   "Same as eval_020. The guard itself is not broken: its fact is still in the top 3."
+  ]
+ },
+ "needs_reading": {
+  "eval_008": [
+   "BETTER",
+   "PAYE bands left a VAT question; the gained fact answers it."
+  ],
+  "eval_017": [
+   "HARMLESS",
+   "The zero-rated input VAT fact, which answers, is still shown. The refund fact was a useful extra."
+  ],
+  "eval_020": [
+   "HARMLESS",
+   "Medical services do not concern an accountant."
+  ],
+  "eval_025": [
+   "HARMLESS",
+   "The 14-day notice of a forced registration is not what is asked."
+  ],
+  "eval_036": [
+   "HARMLESS",
+   "The three buyer types are in vat_withholding_agent_who, still shown."
+  ],
+  "eval_040": [
+   "HARMLESS",
+   "The rate on services is not what is asked."
+  ],
+  "eval_044": [
+   "HARMLESS",
+   "Both rate facts (6% services, 3% goods) are still shown."
+  ],
+  "eval_048": [
+   "REAL LOSS",
+   "The 6% / 12% split explains 'not all of the VAT' better than what replaced it."
+  ],
+  "eval_050": [
+   "HARMLESS",
+   "Zero-rated or exempt sales are not the question."
+  ],
+  "eval_052": [
+   "HARMLESS",
+   "The 18% fact is still shown."
+  ],
+  "eval_053": [
+   "BETTER",
+   "The penalty for issuing no receipt left; the gained fact has the 24-hour deadline."
+  ],
+  "eval_062": [
+   "HARMLESS",
+   "The turnover threshold is not what is asked. The gained fact does not help either."
+  ],
+  "eval_071": [
+   "HARMLESS",
+   "Trademark steps left a question on business structures."
+  ],
+  "eval_073": [
+   "HARMLESS",
+   "Trademark fees left a question on who owns a business name."
+  ],
+  "eval_074": [
+   "HARMLESS",
+   "The rule on foreigners' trademarks is not what is asked."
+  ],
+  "eval_075": [
+   "HARMLESS",
+   "The registration steps say how, not whether. brela_business_structures is still shown."
+  ],
+  "eval_079": [
+   "HARMLESS",
+   "brela_business_structures, which says a firm is registered, is still shown."
+  ],
+  "eval_084": [
+   "HARMLESS",
+   "The steps for a business name are still shown; trademark papers left."
+  ],
+  "eval_094": [
+   "BETTER",
+   "An EFD penalty left; the gained fact says unpaid NSSF is an offence under the NSSF Act."
+  ],
+  "eval_096": [
+   "HARMLESS",
+   "nssf_register_employees_without_delay, which holds the duty, is still shown."
+  ],
+  "eval_098": [
+   "HARMLESS",
+   "nssf_coverage_scope, on the self-employed, is still shown."
+  ],
+  "eval_106": [
+   "HARMLESS",
+   "The member number is in nssf_register_employees_without_delay, still shown."
+  ],
+  "eval_107": [
+   "HARMLESS",
+   "The timing of the employee deduction is not what is asked."
+  ],
+  "eval_110": [
+   "HARMLESS",
+   "The timing of the employee deduction is not what is asked."
+  ],
+  "eval_131": [
+   "HARMLESS",
+   "The average increase does not tell an employer which rate applies."
+  ],
+  "eval_135": [
+   "BETTER",
+   "Record-keeping left; the gained fact gives the start date of GN 605A and the claim for the difference."
+  ],
+  "eval_136": [
+   "HARMLESS",
+   "The count of 15 is still shown."
+  ],
+  "eval_153": [
+   "HARMLESS",
+   "The licence rule for foreigners is not what a citizen asks."
+  ],
+  "eval_156": [
+   "HARMLESS",
+   "The full-name fact is still shown."
+  ],
+  "eval_159": [
+   "HARMLESS",
+   "The effective-date fact is still shown."
+  ],
+  "eval_171": [
+   "HARMLESS",
+   "The licence rule (existing licences run to expiry) is still shown; the marriage rule left."
+  ],
+  "eval_185": [
+   "BETTER",
+   "The gained fact says what BRELA registers, one half of the comparison."
+  ],
+  "eval_206": [
+   "BETTER",
+   "Share transfers left; the gained fact says what BRELA registers."
+  ],
+  "eval_207": [
+   "REAL LOSS",
+   "It was the only shown fact that says who may claim input VAT. It does not settle the question alone, but its replacement is about an unregistered supplier."
+  ],
+  "eval_210": [
+   "HARMLESS",
+   "The start date of GN 605A is still shown."
+  ],
+  "eval_219": [
+   "HARMLESS",
+   "The list of 15 activities is still shown."
+  ],
+  "eval_221": [
+   "HARMLESS",
+   "The full name and the legal basis are still shown."
+  ],
+  "eval_227": [
+   "HARMLESS",
+   "The share-transfer fact is still shown."
+  ],
+  "eval_265": [
+   "HARMLESS",
+   "The PAYE engine answers this row."
+  ],
+  "eval_268": [
+   "HARMLESS",
+   "Both thresholds are still shown."
+  ],
+  "eval_328": [
+   "HARMLESS",
+   "vat_withholding_formula_correct, still shown, has both rates."
+  ],
+  "eval_365": [
+   "HARMLESS",
+   "The employer deadline is still shown, and the gained fact repeats 'register each employee without delay'."
+  ],
+  "probe:vat_turnover_what_counts#1": [
+   "HARMLESS",
+   "The EFD fact has no bearing on this question."
+  ],
+  "probe:vat_change_notification_14_days#1": [
+   "HARMLESS",
+   "Zero-rated or exempt sales are not the question."
+  ],
+  "probe:vat_cancel_registration#0": [
+   "HARMLESS",
+   "Applying to register is the opposite of what is asked."
+  ],
+  "probe:vat_withholding_only_when_buyer_is_agent#0": [
+   "HARMLESS",
+   "Who sends the money to TRA matters only when the buyer is an agent; a private buyer is not."
+  ],
+  "probe:vat_withholding_certificate_needed_to_subtract#1": [
+   "HARMLESS",
+   "The calculation base is not what is asked."
+  ],
+  "probe:efd_device_not_transferable_and_visible#1": [
+   "BETTER",
+   "The failure steps left; the gained fact also says the device is placed where it can be reached."
+  ],
+  "guard:Licence authority": [
+   "HARMLESS",
+   "business_licence_authority, which answers the question in full, is still in the top 3 (the guard passes)."
+  ],
+  "guard:GN487A full name": [
+   "HARMLESS",
+   "The full-name fact is still in the top 3."
+  ],
+  "guard:VAT registration: professionals regardless of turnover": [
+   "HARMLESS",
+   "The 14-day notice is not what is asked."
+  ],
+  "guard:Input VAT zero-rated vs exempt (rewritten row, batch)": [
+   "HARMLESS",
+   "The 3% on goods is not what is asked."
+  ]
+ }
+}

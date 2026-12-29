@@ -1,6 +1,6 @@
 ## 2026-12-29 (v21 T1, branch v21-t1) -- RETRIEVAL REPLAY RAN: NO ARM CLEARED. INDEX NOT FROZEN, NO BAR MOVES. NOTHING DEPLOYED.
 
-`docs/decisions/2026-12-29_v21_replay_result.md`; result file `eval/controls/v21_phase1/retrieval_replay_v21.json` (sha256 `076d596b`). R24 passed. V: (a) 1/14, (b) 18 rank-1 changes, 0 correct lost, 52 to read. VA: (a) 6/14, (b) 32/1/78. S and SA are rejected (116 and 121 rank-1 changes), the passage vectors stay. The 13 new facts pass (c) and (d) in every arm.
+`docs/decisions/2026-12-29_v21_replay_result.md`; result file `eval/controls/v21_phase1/retrieval_replay_v21.json` (sha256 `076d596b`). R24 passed. V: (a) 1/14, (b) 18 rank-1 changes, 0 correct lost, 52 to read. VA: (a) 6/14, (b) 32/1/78. S and SA are rejected (116 and 121 rank-1 changes), the passage vectors stay. The 13 new facts pass (c) and (d) in every arm. **Reading of V for verdicts:** `docs/review/v21_replay_v_reading.md` (18 rank-1 changes: the new fact answers in 3, partly in 2, not in 13; 52 rows to read: 43 harmless, 7 better, 2 real losses; the correct fact lost in VA is eval_170's).
 
 ## 2026-12-28 (v21 T2, branch v21-t1) -- PC1 TO PC7 WRITTEN AND TESTED OFFLINE. NOTHING DEPLOYED. THE CONVERSATION SUITE HAS NOT BEEN RE-RUN WITH THE MODEL.
 

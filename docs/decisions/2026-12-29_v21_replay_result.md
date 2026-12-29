@@ -21,7 +21,7 @@ R24 stop passed: top 4 400/400, best score 220/220, shown count 159/159, landed 
 
 No regen guard was broken in any arm. **First arm clearing every bar: none.**
 
-PC1 (reported, not a bar), limbs whose fact is shown, in V: 027 0/1, 235 2/2, 326 1/2, 332 2/3. 027 and 326 are as predicted. **332 was predicted reachable and got 2 of 3.**
+PC1 (reported, not a bar), limbs whose fact is shown, in V: 027 0/1, 235 2/2, 326 1/2, 332 2/3. 027 and 326 are as predicted. **332 was predicted reachable and got 2 of 3.** The missing limb is the foreigner's own penalty: `gn487a_penalty_noncitizen` is rank 13 there, while its sibling `penalty_imprisonment_non_citizen`, which states the same penalty, was shown.
 
 ## What the file cannot say
 It records the rank of each expected fact, not the names of the facts above it. The reading in `docs/review/v21_replay_v_reading.md` says where a name is certain and where it is not. The V2 script records the top 10 keys and scores of every row that matters.
