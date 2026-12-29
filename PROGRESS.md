@@ -6,6 +6,7 @@ Record: `docs/decisions/2026-12-29_v21_t3_family_split.md` (the founder's decisi
 
 **Batch 04 (same day):** 577 new answer rows for NSSF, WCF, VAT and withholding tax (one-fact 171, two-fact 212, three-fact 119, yes/no 74, compute 1).
 **Batch 05 (same day):** 424 rows on labour, SDL, PAYE, tax administration and income tax (one fact 118, two facts 154, three facts 131, yes/no 7, compute 14); every build gate clean, affected tests green.
+**Batch 06 (same day):** 320 yes/no rows across all topics (the founder's move B); every build gate clean, affected tests green.
 
 ## 2026-12-29 (v21 T1, branch v21-t1) -- RETRIEVAL REPLAY RAN: NO ARM CLEARED. INDEX NOT FROZEN, NO BAR MOVES. NOTHING DEPLOYED.
 

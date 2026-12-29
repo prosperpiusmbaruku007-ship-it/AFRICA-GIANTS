@@ -1,6 +1,6 @@
 {
  "what": "v21 NEW writer drafts (scripts/qwen17/v21_new_writer.py); not in any dataset until their gate read",
- "rows": 3196,
+ "rows": 3516,
  "same_topic_abstains_to_read": 237,
  "same_topic_cap": 240,
  "families": {
@@ -43,15 +43,15 @@
    "still_real_user_min": 157
   },
   "YES_NO": {
-   "new_drafts": 287,
-   "real_user": 163,
+   "new_drafts": 607,
+   "real_user": 332,
    "by_shape": {
-    "1": 169,
-    "2": 86,
-    "3": 32
+    "1": 317,
+    "2": 226,
+    "3": 64
    },
-   "still_to_write": 375,
-   "still_real_user_min": 127
+   "still_to_write": 55,
+   "still_real_user_min": 0
   },
   "MULTI_LIMB": {
    "new_drafts": 53,

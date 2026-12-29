@@ -87,9 +87,10 @@
   "docs/v21_new_rows/yes_no_02.txt": "ed255fb1f65bb5671da340fb1c324c904f0b631f4ee689fe1a0354918309e711",
   "docs/v21_new_rows/yes_no_03.txt": "d05ac7855b6a2cdcb0a6a805caaae4c1692d3f5364488a63977ba15a359e17ff",
   "docs/v21_new_rows/yes_no_04.txt": "1e6c8b017fdd98021e75b8402d4d03375f6cfeaca83bc8e7a0a5126ecb83b901",
-  "docs/v21_new_rows/yes_no_05.txt": "8b6c2927f6a13dcbeea97898a64f4c26ab2cb6f94bb26743ac603faccb255f40"
+  "docs/v21_new_rows/yes_no_05.txt": "8b6c2927f6a13dcbeea97898a64f4c26ab2cb6f94bb26743ac603faccb255f40",
+  "docs/v21_new_rows/yes_no_06.txt": "195bf5e4806f6aefa4e2311bc8618b55623db7a3608cceecbbd20b51045df921"
  },
- "questions_checked": 18476,
+ "questions_checked": 18796,
  "hits": [
   {
    "question_sha": "aec59fb6f84d2fac",
