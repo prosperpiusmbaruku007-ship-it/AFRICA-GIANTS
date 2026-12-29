@@ -1,6 +1,6 @@
 {
  "what": "v21 NEW drafts (scripts/qwen17/v21_new_rows.py); not in any dataset until their gate read",
- "rows": 1897,
+ "rows": 2322,
  "families": {
   "U": {
    "new_drafts": 310,
@@ -38,11 +38,11 @@
    "still_real_user_min": 0
   },
   "SAFETY_HARD_NEG": {
-   "new_drafts": 355,
-   "real_user": 219,
+   "new_drafts": 780,
+   "real_user": 458,
    "reserve": 150,
-   "still_to_write": 425,
-   "still_real_user_min": 227
+   "still_to_write": 0,
+   "still_real_user_min": 0
   }
  }
 }
