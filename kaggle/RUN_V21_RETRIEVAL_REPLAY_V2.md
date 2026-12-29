@@ -1,17 +1,17 @@
-# v21 retrieval replay, arm V2: NOT RUN (the founder runs it on Kaggle CPU)
+# v21 retrieval V2, per-change adoption: NOT RUN (the founder runs it on Kaggle CPU)
 
-**NOT READY: the 38 changed texts have no verdicts yet** (`docs/review/v21_v2_texts.md`). If you run the cell now it refuses with exit code 4 and uploads nothing. When the verdicts are recorded, this cell is pinned again to the commit that holds them, and this line says so.
+**READY to run: all 38 verdicts are recorded (2026-12-29) and this cell is pinned to a commit that holds them.** One question is open first: one word in the EFD-failure text (`docs/decisions/2026-12-29_v21_v2_verdicts.md`, section A). If the founder adds it, this cell is pinned again before the run.
 
-**Accelerator: None. Internet: On. Secret attached: `AFRICA_GIANTS`. One cell.** No GPU cost (R46); about 2,300 short CPU encodings, some minutes.
-It changes nothing and deploys nothing. It uploads one JSON (ids, keys, ranks, scores; no question or fact text) to the private `prospAprospA007/africa-giants-diagnostics-private`, path `v21_phase1/retrieval_replay_v21_v2.json`.
-Bars and expectations, written before the run: `docs/decisions/2026-12-29_v21_v2_preregistration.md`.
+**Accelerator: None. Internet: On. Secret attached: `AFRICA_GIANTS`. One cell.** No GPU cost (R46); about 1,500 short CPU encodings, some minutes.
+It tries 54 changes one by one on today's index and keeps only those that pass. It changes nothing in the live system and deploys nothing. It uploads two files to the private `prospAprospA007/africa-giants-diagnostics-private`, folder `v21_phase1/`: `retrieval_replay_v21_v2.json` (ids, keys, ranks, scores, hashes; no question or fact text) and `retrieval_replay_v21_v2_vectors.npy` (the vectors of the final index, so the freeze needs no second run).
+The rule, the order and the expectations, written before the run: `docs/decisions/2026-12-29_v21_v2_preregistration.md`.
 
 ## Steps
 1. Kaggle: New Notebook. Settings: Accelerator **None**, Internet **On**.
 2. Add-ons, Secrets: attach `AFRICA_GIANTS` to this notebook.
 3. Paste the cell below into one cell and run it.
 4. Check that the first commit line starts with the first 8 characters of `PIN`.
-5. Copy back the lines listed under "What to relay", and attach the JSON file.
+5. Copy back the lines listed under "What to relay", and attach BOTH files.
 
 ## The cell
 ```python
@@ -24,7 +24,7 @@ def sh(args, cwd=None):
     return p.wait()
 
 URL = 'https://github.com/prosperpiusmbaruku007-ship-it/AFRICA-GIANTS.git'
-PIN = '5e5bb810ff360dd0d33745646994030806829787'      # the one commit this cell runs
+PIN = 'a65d13adc6989f185546ded2fae648bff401f947'      # the one commit this cell runs
 SCRIPT = 'eval/controls/v21_phase1/replay_retrieval_v21_v2.py'
 os.chdir('/kaggle/working')
 if not os.path.isdir('AFRICA-GIANTS'):
@@ -41,4 +41,5 @@ print('REPLAY EXIT CODE', rc, '(0 = measured and uploaded; 3 = it did not reprod
 ```
 
 ## What to relay
-Copy these printed lines back: the commit line, `R24 agreement with the recorded run`, `Arm V again`, the two arm lines (`V2`, `V2A`) each with its `PC1` line, `FIRST ARM CLEARING EVERY BAR`, the `uploaded ...` line, and `REPLAY EXIT CODE`. If the code is 3, relay the agreement line only. If it is 4, relay the REFUSED line. If it is anything else, relay the last 20 lines.
+Copy these printed lines back: the commit line, `R24 agreement with the recorded run`, the 54 numbered step lines, `KEPT ... of 54`, the 14 `target` lines, `FINAL INDEX`, `PC1`, `FREEZE ALLOWED`, `result sha256`, the `uploaded ...` line, and `REPLAY EXIT CODE`.
+Code 3: relay the agreement line only. Code 4: relay the REFUSED line. Any other code but 0: relay the last 20 lines.

@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
-"""The V2 replay, OFFLINE with a stub encoder: same bars as the first replay, facts compared by key, refusal before the verdicts, and a record that can name what outranks a fact."""
-import copy
+"""Per-change adoption, OFFLINE with a stub encoder: the fixed order, every keep rule seen to reject and to accept, a rejected step leaves no trace, refusal before the verdicts, and the final check."""
 import json
 import os
 import re
@@ -20,102 +19,205 @@ import replay_retrieval_v21_v2 as W                                             
 from scripts import v21_v2_texts as T                                           # noqa: E402
 from test_replay_retrieval_v21 import _hash_vec, _ix, world                     # noqa: E402,F401
 
+DOC = os.path.join(REPO, "docs", "decisions", "2026-12-29_v21_v2_preregistration.md")
+
 
 def _swap(ix, key, text):
     return R.Index(ix.keys, [text if k == key else t for k, t in zip(ix.keys, ix.texts)], ix.nf)
 
 
-def test_a_reworded_fact_is_the_same_fact():
-    old, q = _ix({"a": 0.95, "b": 0.94, "c": 0.93, "z": 0.10})
-    ix = _swap(old, "a", "new words for a")
-    with pytest.raises(KeyError):                                               # the first script compares texts: it cannot read a reworded fact at all
-        R.bar_b(old, ix, {"r": q}, {"r": ["a"]}, [], [])
-    r = W.bar_b(old, ix, {"r": q}, {"r": ["a"]}, [], [])
-    assert r["verdict"] == "PASS" and not r["rank1_detail"]
+def _controls(old, q, correct, key="c", anchors=("text of b",)):
+    return W.Controls(old, {"r": q}, {"r": correct}, [("p", q, key)], [("g", q, list(anchors))])
 
 
-def test_bar_b_on_keys_fails_and_reads_exactly_like_the_first_script():
+# ---- bar (b)
+def test_bar_b_on_keys_counts_exactly_what_the_first_script_counts():
     old, q = _ix({"a": 0.95, "b": 0.94, "c": 0.93, "z": 0.10})
-    g = [("g", q, ["text of b"])]
+    c, seen = _controls(old, q, ["b"]), set()
     for rows in ({"a": 0.95, "b": 0.94, "c": 0.93, "z": 0.10}, {"a": 0.95, "b": 0.96, "c": 0.93, "z": 0.10}, {"a": 0.95, "b": 0.90, "c": 0.93, "z": 0.94}, {"a": 0.95, "b": 0.94, "c": 0.90, "z": 0.93}, {"a": 0.95, "b": 0.1, "c": 0.93, "z": 0.94}):
         ix, _ = _ix(rows)
-        one, two = R.bar_b(old, ix, {"r": q}, {"r": ["b"]}, [("p", q, "c")], g), W.bar_b(old, ix, {"r": q}, {"r": ["b"]}, [("p", q, "c")], g)
-        detail = two.pop("rank1_detail")
-        assert one == two and [x["id"] for x in detail] == one["rank1_changed"]
-    ix, _ = _ix({"a": 0.95, "b": 0.96, "c": 0.93, "z": 0.10})
-    assert W.bar_b(old, ix, {"r": q}, {"r": []}, [], [])["rank1_detail"] == [{"id": "r", "before": "a", "after": "b"}]
+        one, two = R.bar_b(old, ix, {"r": q}, {"r": ["b"]}, [("p", q, "c")], [("g", q, ["text of b"])]), c.bar_b(ix)
+        assert all(one[f] == two[f] for f in ("rank1_changed", "lost_correct", "guards_broken", "lost_other_to_read", "gained", "population"))
+        assert two["zero"] is (one["verdict"] != "FAIL") and [x["id"] for x in two["rank1_detail"]] == two["rank1_changed"]
+        seen.add((bool(two["rank1_changed"]), bool(two["lost_correct"]), bool(two["guards_broken"]), two["zero"]))
+    assert {True, False} == {s[0] for s in seen} == {s[1] for s in seen} == {s[2] for s in seen} == {s[3] for s in seen}, "each limb was seen both ways"
 
 
-def test_a_text_on_two_rows_is_one_fact():
-    old, q = _ix({"a": 0.95, "b": 0.94, "c": 0.93})
-    old = _swap(old, "b", "text of a")
-    assert W.by_key(old, q)["order"] == ["a", "c"]
-    r = W.record(old, {"r": q}, ["b", "c"])["r"]
-    assert [k for k, _s in r["top"]] == ["a", "c"] and r["changed"] == [0.94, 0.93]
+def test_a_reworded_fact_is_the_same_fact_and_a_text_on_two_rows_is_one():
+    old, q = _ix({"a": 0.95, "b": 0.94, "c": 0.93, "z": 0.10})
+    assert _controls(old, q, ["a"]).bar_b(_swap(old, "a", "new words for a"))["zero"]
+    two = _swap(old, "b", "text of a")
+    assert W.by_key(two, q)["order"] == ["a", "c", "z"] and [k for k, _s in W.top10(two, {"r": q})["r"]] == ["a", "c", "z"]
 
 
+# ---- the keep rule, one limb at a time
+def _r(rank, reached=False):
+    return {"rank": rank, "in_top4": reached, "shown": reached}
+
+
+def test_raised_and_fell():
+    b = {"x": _r(9), "y": _r(4), "z": _r(None), "w": _r(2, True)}
+    assert W.raised(b, {"x": _r(5), "y": _r(4, True), "z": _r(7), "w": _r(2, True)}) == ["x", "y", "z"]
+    assert W.raised(b, b) == [] and W.fell(b, b) == []
+    a = {"x": _r(10), "y": _r(4), "z": _r(None), "w": _r(2)}
+    assert W.fell(b, a) == ["w", "x"] and W.raised(b, a) == []
+    assert not W.reached({"in_top4": True, "shown": False}) and not W.reached({"in_top4": False, "shown": True})
+
+
+def _world(base, cand, kind, target=None, own=None, reg=None, correct=("a",), anchors=("text of a",), problems=lambda t: []):
+    """a small index: `base` {key: cosine to the one query}; the candidate changes one row to the cosine `cand` (key, cosine). Returns the step and the final state."""
+    keys = list(base) + ([cand[0]] if kind == W.FACT else [])
+    n = len(keys) + 2
+
+    def row(j, c):
+        v = np.zeros(n)
+        v[0], v[j + 1] = c, (1 - c * c) ** 0.5
+        return v
+    vec = np.vstack([row(j, c) for j, c in enumerate(base.values())])
+    q0 = row(0, 1.0)
+    texts, passages = ["text of " + k for k in keys], ["passage: %s." % k for k in keys]
+    st = W.State(keys, texts, passages, vec)
+    old = st.index()
+    c = W.Controls(old, {"ctl": q0}, {"ctl": list(correct)}, [], [("g", q0, list(anchors))])
+    j = keys.index(cand[0])
+    far = row(n - 2, 0.0)
+    t = {"T": {"expected": [target or cand[0]]}}
+    steps = W.adopt(st, [(1, kind, cand[0])], ["NEW " + x for x in texts], ["passage: NEW %s." % k for k in keys], {}, lambda ps: np.vstack([row(j, cand[1])]), c.bar_b, problems, {"T": q0, "own": far if own is False else q0}, t,
+                    {cand[0]: [q0] * 5}, {cand[0]: [q0 if x else -q0 for x in (reg or (1, 1, 1))]}, {cand[0]: "own"}, {cand[0]: ["wording"]}, say=lambda *_: None)
+    return steps[1][0], steps[0], st
+
+
+BASE = {"a": 0.95, "b": 0.90, "c": 0.89, "d": 0.88, "e": 0.87, "t": 0.50}
+
+
+def test_a_text_that_raises_its_target_and_moves_no_control_is_kept():
+    step, final, _ = _world(BASE, ("t", 0.895), W.TEXT)
+    assert step["kept"] and step["targets_raised"] == ["T"] and step["target_ranks"] == {"T": [6, 3]}
+    ix = final.index()
+    assert ix.texts[5] == "NEW text of t" and final.passages[5] == "passage: NEW t."
+
+
+@pytest.mark.parametrize("cand, why", [(("t", 0.97), "(b) rank-1 changed on ctl"), (("t", 0.40), "raises no target row"), (("a", 0.91), None)])
+def test_a_text_is_rejected_and_leaves_no_trace(cand, why):
+    if why is None:                                                              # a control fact made weaker, and no target raised by it: both the loss of nothing and the missing gain are read
+        step, final, st = _world(dict(BASE, b=0.93), cand, W.TEXT, target="a")
+        assert not step["kept"] and any("rank-1 changed" in w for w in step["why"]) and step["targets_fell"] == ["T"]
+    else:
+        step, final, st = _world(BASE, cand, W.TEXT)
+        assert not step["kept"] and any(why in w for w in step["why"])
+    assert final is st and final.texts == ["text of " + k for k in BASE] and np.array_equal(final.vec, st.vec)
+
+
+def test_a_lost_correct_fact_a_broken_guard_and_an_unclear_anchor_each_reject():
+    base = {"a": 0.95, "b": 0.94, "c": 0.93, "d": 0.88, "t": 0.50}
+    step, _f, _s = _world(base, ("t", 0.945), W.TEXT, correct=("c",), anchors=("text of zz", "text of a"))
+    assert [w for w in step["why"] if "correct fact lost on ctl" in w] and not [w for w in step["why"] if "guard broken" in w]
+    step, _f, _s = _world(base, ("t", 0.945), W.TEXT, correct=("a",), anchors=("text of c",))
+    assert [w for w in step["why"] if "guard broken: g" in w]
+    step, _f, _s = _world(BASE, ("t", 0.895), W.TEXT, problems=lambda t: ["x"])
+    assert step["why"] == ["(e) 1 anchors no longer name one fact"]
+
+
+def test_a_new_fact_needs_c_d_and_its_own_gate_row():
+    base = {"a": 0.95, "b": 0.94, "c": 0.60, "d": 0.55, "e": 0.50}
+    keep = _world(base, ("n", 0.945), W.FACT, target="n")[0]
+    assert not keep["kept"] and keep["why"] == ["(c) own wordings"], "rank 2 on its own wordings"
+    q_first = _world({"a": 0.95, "b": 0.30}, ("n", 0.96), W.FACT, target="n")[0]
+    assert not q_first["kept"] and all("rank-1" in w for w in q_first["why"]) and q_first["own_gate_row"]["shown"]
+    assert "(d) register wordings" in _world(base, ("n", 0.945), W.FACT, target="n", reg=(1, 0, 0))[0]["why"]
+    assert "(d) register wordings" not in _world(base, ("n", 0.945), W.FACT, target="n", reg=(1, 1, 0))[0]["why"]
+    assert "own gate row own not reached" in _world(base, ("n", 0.945), W.FACT, target="n", own=False)[0]["why"]
+
+
+def test_a_new_fact_that_meets_every_rule_is_kept_and_enters_the_index():
+    """two questions: the control sits on axis 0, the fact's own questions on axis 1."""
+    e = np.eye(4)
+    st = W.State(["a", "b", "n"], ["text of a", "text of b", "old n"], ["passage: a.", "passage: b.", "passage: old n."], np.vstack([e[0], e[2]]))
+    c = W.Controls(st.index(), {"ctl": e[0]}, {"ctl": ["a"]}, [], [])
+    args = (["-", "-", "text of n"], ["-", "-", "passage: n."], {}, lambda ps: np.vstack([e[1]]), c.bar_b, lambda t: [], {"own": e[1]}, {"T": {"expected": ["n"]}}, {"n": [e[1]] * 5}, {"n": [e[1]] * 3}, {"n": "own"}, {})
+    final, steps = W.adopt(st, [(3, W.FACT, "n")], *(args[:6] + ({"own": e[1], "T": e[1]},) + args[7:]), say=lambda *_: None)
+    assert steps[0]["kept"] and steps[0]["why"] == [] and final.index().keys == ["a", "b", "n"] and final.index().texts[2] == "text of n" and st.index().keys == ["a", "b"]
+
+
+def test_an_alias_is_tried_only_while_a_target_row_still_needs_it():
+    step, final, _ = _world(BASE, ("t", 0.895), W.ALIAS)
+    assert step["kept"] and final.passages[5] == "passage: t. Maneno ya kawaida ya swali: wording." and final.texts[5] == "text of t", "an alias never changes the served text"
+    step, final, st = _world(dict(BASE, b=0.94), ("b", 0.945), W.ALIAS)
+    assert not step["kept"] and step["why"][0].startswith("not needed") and final is st
+
+
+# ---- the fixed order
+def test_the_order_is_the_registered_one():
+    keys, _t, _p, changed = T.index_v2()
+    inp = R._read(R.INPUTS)
+    c = W.candidates(keys, 383, changed, inp["targets"], inp["alias_candidates"])
+    assert [sum(x[0] == s for x in c) for s in (1, 2, 3, 4)] == [17, 12, 13, 12] and len(set(c)) == 54
+    assert [k for s, _k, k in c if s == 1] == sorted(k for s, _k, k in c if s == 1) and [k for s, _k, k in c if s == 3] == sorted(keys[383:])
+    want = ["vat_registration_threshold_six_months", "vat_refund_when", "efd_device_failure_steps", "efd_customer_must_demand_receipt", "efd_approved_supplier_verification", "tin_apply_duty_scope", "nssf_penalty", "gn487a_msaidizi_definition",
+            "gn487a_prohibited_activity_2", "gn487a_visa_revocation", "gn487a_penalty_noncitizen", "tra_vat_registration_online"]                # rows 003 029 057 058 065 076 108 145 151 154 164 224
+    assert [k for s, _k, k in c if s == 2] == want == [k for s, _k, k in c if s == 4]
+    assert W.candidates(keys, 383, changed[::-1], dict(reversed(list(inp["targets"].items()))), inp["alias_candidates"]) == c, "the order does not depend on how the files are sorted"
+    doc = open(DOC, encoding="utf-8").read()
+    listed = re.findall(r"(?m)^(\d+)\. \((\d)\) (text|new fact|alias) `(.+)`$", doc)
+    assert [(int(n), int(s), kind, k) for n, s, kind, k in listed] == [(n, s, kind, k) for n, (s, kind, k) in enumerate(c, 1)], "the pre-run doc lists the same order"
+
+
+# ---- the whole run on the stub world
 @pytest.fixture(scope="module")
 def result(world):                                                              # noqa: F811
     encode, args = world
-    return W.run(encode, T.index_v2(), *args), encode, args
+    res, vec = W.run(encode, T.index_v2(), *args, twins=T.TWINS)
+    return res, vec, encode, args
 
 
-def test_the_whole_run_reports_every_bar_and_names_the_top_ten(result):
-    res, _e, args = result
-    assert res["agreement"]["top4_match"] == 400 and list(res["arms"]) == ["V2", "V2A"]
-    keys = set(args[0][0])
-    for r in res["arms"].values():
-        assert r["a"]["of"] == 14 and r["b"]["population"] == {"gate": 370, "probes": len(args[6]), "guards": 109} and len(r["c"]["ranks"]) == len(r["d"]["ranks"]) == 13 and r["e"]["pass"]
-    assert res["arms"]["V2"]["alias_rows"] == [] and set(res["arms"]["V2A"]["alias_rows"]) == set(R.alias_keys(res["arms"]["V2"]["a"]["misses"], args[2]["targets"], args[2]["alias_candidates"]))
-    rec = res["record"]
-    assert len(rec["changed_rows"]) == 38 and len(rec["today_changed_rows"]) == 29
+def test_the_whole_run_reports_every_step_every_bar_and_every_top_ten(result):
+    res, vec, _e, args = result
+    assert len(res["steps"]) == 54 and any(s["kept"] for s in res["steps"]) and any(not s["kept"] for s in res["steps"]) and all(s["kept"] is (s["why"] == []) for s in res["steps"])
+    f, b = res["final_index"], res["final_bars"]
+    assert vec.shape == (len(f["keys"]), 768) and f["keys"][:383] == args[0][0][:383] and vec.dtype == np.float32
+    assert set(f["keys"][383:]) == {s["key"] for s in res["steps"] if s["kind"] == W.FACT and s["kept"]}
+    assert b["b"]["population"] == {"gate": 370, "probes": len(args[6]), "guards": 109} and len(b["a_reported"]["rows"]) == 14 and {"b", "c", "d", "e", "f_report", "PC1", "multi_limb"} <= set(b)
+    assert b["b"]["zero"] and b["e"]["pass"] and res["freeze_allowed"], "true by construction, and checked"
     n = 400 + len(args[6]) + 109 + 13 * 8
-    for arm, m in (("today", 29), ("V", 38), ("V2", 38), ("V2A", 38)):
-        assert len(rec[arm]) == n and all(len(x["top"]) == 10 and len(x["changed"]) == m and {k for k, _s in x["top"]} <= keys for x in rec[arm].values())
-    for i, r in res["arms"]["V2"]["a"]["rows"].items():                         # the record and the bar agree on the rank of a target
-        top = [k for k, _s in rec["V2"][i]["top"]]
-        if r["rank"] <= 10:
-            assert top[r["rank"] - 1] in args[2]["targets"][i]["expected"] + ["gn487a_prohibited_activity_4"], i
+    assert all(len(t) == n and all(len(x) == 10 for x in t.values()) for t in res["top10"].values())
+    for i, r in b["a_reported"]["rows"].items():
+        rank = r["final"]["rank"]
+        assert rank is None or rank > 10 or res["top10"]["final"][i][rank - 1][0] in args[2]["targets"][i]["expected"]
 
 
-def test_only_ids_keys_and_numbers_leave_the_run(result):
-    res, _e, args = result
+def test_the_final_index_is_today_plus_exactly_the_kept_changes(result):
+    res, _v, _e, args = result
+    keys, texts2, _p, _c = T.index_v2()
+    sha = dict(zip(res["final_index"]["keys"], res["final_index"]["text_sha256"]))
+    kept = {(s["kind"], s["key"]) for s in res["steps"] if s["kept"]}
+    for k, t0, t2 in zip(keys, args[0][1], texts2):
+        if k in sha:
+            new = (W.TEXT, k) in kept or (W.FACT, k) in kept or (W.TEXT, T.TWINS.get(k)) in kept
+            assert sha[k] == T.sha(t2 if new else t0), k
+
+
+def test_only_ids_keys_and_numbers_are_in_the_json(result):
+    res, _v, _e, args = result
     blob = json.dumps(res, ensure_ascii=False)
-    keys, texts, _p, _c = T.index_v2()
-    assert not [q for q in args[1].values() if q in blob] and not [t for t in texts + args[0][1] if t in blob]
+    assert not [q for q in args[1].values() if q in blob] and not [t for t in T.index_v2()[1] + args[0][1] if t in blob]
 
 
-def test_unchanged_rows_keep_their_landed_vectors(result, monkeypatch):
-    _res, encode, args = result
-    seen = []
-
-    def spy(xs):
-        seen.extend(x for x in xs if x.startswith("passage: "))
-        return encode(xs)
-    W.run(spy, T.index_v2(), *args)
-    keys, _t, passages, changed = T.index_v2()
-    allowed = set(args[0][2][383:]) | {passages[keys.index(k)] for k in changed} | {args[0][2][j] for j in R.VECTOR_SAMPLE}
-    extra = [p for p in set(seen) - allowed if "Maneno ya kawaida ya swali:" not in p]
-    assert not extra
-    aliased = [p for p in set(seen) - allowed]
-    assert len(aliased) <= len(args[2]["alias_candidates"])
+def test_the_twin_row_follows_its_text_and_keeps_its_vector():
+    keys, texts, passages = ["x", "twin"], ["old", "old"], ["passage: x.", "passage: twin."]
+    e = np.eye(3)
+    st = W.State(keys, texts, passages, np.vstack([e[2], e[1]]))
+    c = W.Controls(st.index(), {}, {}, [], [])
+    final, steps = W.adopt(st, [(1, W.TEXT, "x")], ["new", "new"], ["passage: new x.", "-"], {"twin": "x"}, lambda ps: np.vstack([e[0]]), c.bar_b, lambda t: [], {"T": W.R._unit(e[0] + 0.1 * e[2])}, {"T": {"expected": ["x"]}}, {}, {}, {}, {}, say=lambda *_: None)
+    assert final.texts == (["new", "new"] if steps[0]["kept"] else ["old", "old"]) and np.array_equal(final.vec[1], e[1]) and final.passages[1] == "passage: twin."
 
 
 def test_it_stops_like_the_first_one(result):
-    _res, encode, args = result
+    _r0, _v, encode, args = result
     b = list(args)
     b[8] = np.array(args[8], copy=True)
     b[8][300] = _hash_vec("another passage")
-    assert set(W.run(encode, T.index_v2(), *b)) == {"STOPPED", "agreement"}
-
-
-def test_the_repeat_of_arm_v_is_compared_with_the_committed_result():
-    first = R._read(W.FIRST_RESULT)
-    v = copy.deepcopy(first["arms"]["V"])
-    assert all(W.same_as_first(v, first).values())
-    v["a"]["rows"]["eval_029"]["rank"] = 1
-    v["b"]["rank1_changed"].pop()
-    assert W.same_as_first(v, first) == {"a": False, "b": False, "c": True, "d": True}
+    res, vec = W.run(encode, T.index_v2(), *b)
+    assert set(res) == {"STOPPED", "agreement"} and vec is None
 
 
 def test_main_refuses_without_verdicts_and_encodes_nothing(tmp_path, monkeypatch, capsys):
@@ -127,13 +229,23 @@ def test_main_refuses_without_verdicts_and_encodes_nothing(tmp_path, monkeypatch
     assert os.listdir(tmp_path) == [] and "REFUSED" in capsys.readouterr().out
 
 
+def test_main_writes_the_two_files_and_their_hashes_agree(result, tmp_path, monkeypatch):
+    import hashlib
+    r0, v0, encode, args = result
+    seen = []
+    monkeypatch.setattr(W, "run", lambda enc, *a, **k: seen.append((enc, len(a), k)) or (r0, v0))        # the run itself is measured above
+    assert W.main(encode=encode, out_dir=str(tmp_path), upload=False) == 0
+    assert seen == [(encode, 10, {"twins": T.TWINS})], "main hands the run the real, approved inputs"
+    res, vec = json.load(open(tmp_path / W.NAME, encoding="utf-8")), np.load(tmp_path / W.VEC_NAME)
+    assert hashlib.sha256(vec.tobytes()).hexdigest() == res["final_index"]["vectors_sha256"]
+
+
 def test_importing_it_loads_no_model():
     head = open(os.path.join(D, "replay_retrieval_v21_v2.py"), encoding="utf-8").read().split("def main(")[0]
     assert "SentenceTransformer(" not in head and "reconfigure" not in head
 
-
 NOTE = os.path.join(REPO, "kaggle", "RUN_V21_RETRIEVAL_REPLAY_V2.md")
-PINNED_FILES = ["eval/controls/v21_phase1/replay_retrieval_v21_v2.py", "eval/controls/v21_phase1/replay_retrieval_v21.py", "eval/controls/v21_phase1/replay_inputs_v21.json", "eval/controls/v21_phase1/retrieval_replay_v21.json",
+PINNED_FILES = ["eval/controls/v21_phase1/replay_retrieval_v21_v2.py", "eval/controls/v21_phase1/replay_retrieval_v21.py", "eval/controls/v21_phase1/replay_inputs_v21.json",
                 "scripts/v21_v2_texts.py", "docs/answer_statements/v21_v2_texts_draft.json", "kaggle/regenerate_rag_e5.py", "scripts/v21_index_freeze.py", "scripts/v21_index_freeze.json", "scripts/v21_index_rows.py", "scripts/v21_index_rows.json",
                 "scripts/v20_retrieval_passages.json", "scripts/precompute_rag_embeddings.py", "docs/answer_statements/v21_g1_facts_draft.json", "chike/core_v2/phrase.py", "chike/served_dedupe.py"]
 
